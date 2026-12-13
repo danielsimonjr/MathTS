@@ -19,12 +19,8 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixVector } from '../../shared/vector-transform.js';
-import {
-  mean as _mean,
-  std as _std,
-  type VectorMatrix,
-  vectorCoordinates,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+import { mean as _mean, std as _std } from '@danielsimonjr/mathts-arithmetic/internal';
+import { type VectorMatrix, vectorCoordinates } from '@danielsimonjr/mathts-matrix/internal';
 
 import { digamma as _digamma, lgamma as _lgamma } from '../../typed/special.js';
 import { secant } from '../numeric/open-root-finders.js';

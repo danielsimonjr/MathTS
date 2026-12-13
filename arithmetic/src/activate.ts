@@ -1,23 +1,51 @@
 /** Activate the factories used by typed arithmetic in dependency order. */
-import type { BigNumber } from '@danielsimonjr/mathts-core';
+import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
+import {
+  complexRows,
+  mixedOrderRows,
+  scalarEquality,
+  unitComparisonRow,
+  comparisonRows,
+  factoryMatrix,
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
+  registerCollectionBinary,
+  acceleratedInv,
+  buildEigs,
+  createFlatten,
+  createSize,
+  createDot,
+  createTranspose,
+  createCtranspose,
+  createIdentity,
+  createZeros,
+  createDiag,
+  createDet,
+  createReshape,
+  createMapSlices,
+  createInv,
+  createUsolve,
+  createQr,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { factoryScope } from './scope.js';
-import { add, multiply } from './arithmetic.js';
-import { registerCollectionBinary } from './collection-binary.js';
+import {
+  add,
+  multiply,
+  compare,
+  larger,
+  smaller,
+  largerEq,
+  smallerEq,
+  standaloneReductions,
+} from './arithmetic.js';
 import { registerDivideInverse } from './divide-inverse.js';
 import { registerExactReductions } from './exact-reductions.js';
-import { acceleratedInv } from './collection-factories/native-inverse.js';
-import { buildEigs } from './collection-factories/eigs.js';
-import { createVarianceDdof } from './reduction-factories/variance.js';
 import { createAddScalar } from './arith-factories/addScalar.js';
 import { createMultiplyScalar } from './arith-factories/multiplyScalar.js';
 import { createSubtractScalar } from './arith-factories/subtractScalar.js';
-import { createConj } from './collection-factories/conj.js';
-import { createIm } from './collection-factories/im.js';
-import { createRe } from './collection-factories/re.js';
-import { createFlatten } from './collection-factories/flatten.js';
-import { createSize } from './collection-factories/size.js';
-import { createEqualScalar } from './comparison-factories/equalScalar.js';
 import {
+  type TypedFunction,
+  configView,
   createIsNaN,
   createIsNegative,
   createIsZero,
@@ -34,44 +62,21 @@ import { createSquare } from './arith-factories/square.js';
 import { createDivideScalar } from './arith-factories/divideScalar.js';
 import { createUnaryMinus } from './arith-factories/unaryMinus.js';
 import { createUnaryPlus } from './arith-factories/unaryPlus.js';
-import { createDot } from './collection-factories/dot.js';
-import { createTranspose } from './collection-factories/transpose.js';
-import { createCtranspose } from './collection-factories/ctranspose.js';
-import { createIdentity } from './collection-factories/identity.js';
-import { createZeros } from './collection-factories/zeros.js';
-import { createDiag } from './collection-factories/diag.js';
-import { createDet } from './collection-factories/det.js';
-import { createReshape } from './collection-factories/reshape.js';
-import { createEqual } from './comparison-factories/equal.js';
-import { createMapSlices } from './collection-factories/mapSlices.js';
-import { createInv } from './collection-factories/inv.js';
 import { createCbrt } from './arith-factories/cbrt.js';
 import { createRound } from './arith-factories/round.js';
 import { createLog } from './arith-factories/log.js';
-import { createSum } from './reduction-factories/sum.js';
-import { createUsolve } from './collection-factories/usolve.js';
 import { buildGcd } from './arith-factories/gcd.js';
 import { createLcm } from './arith-factories/lcm.js';
-import { createCompare } from './comparison-factories/compare.js';
-import { createLarger } from './comparison-factories/larger.js';
-import { createLargerEq } from './comparison-factories/largerEq.js';
-import { createSmaller } from './comparison-factories/smaller.js';
-import { createSmallerEq } from './comparison-factories/smallerEq.js';
 import { createNthRoot } from './arith-factories/nthRoot.js';
 import { createCeil } from './arith-factories/ceil.js';
 import { createFloor } from './arith-factories/floor.js';
 import { createFix } from './arith-factories/fix.js';
-import { createQr } from './collection-factories/qr.js';
-import { createMax } from './reduction-factories/max.js';
-import { createMin } from './reduction-factories/min.js';
 import { createPow } from './arith-factories/pow.js';
 import { createSubtract } from './arith-factories/subtract.js';
 import { createSelectedDivide } from './arith-factories/divide.js';
-import { createMean } from './reduction-factories/mean.js';
-import { createVariance } from './reduction-factories/variance.js';
 import { createNorm } from './arith-factories/norm.js';
 
-// Keep the scalar bindings captured by det, inv and sum before upgrading to
+// Keep the scalar bindings captured by det and inv before upgrading to
 // collection arithmetic. The host reuses these instances in its larger graph.
 function bind<D, T>(create: ((deps: D) => T) & { fn: string }): T {
   const value = create(factoryScope as D);
@@ -82,12 +87,47 @@ function bind<D, T>(create: ((deps: D) => T) & { fn: string }): T {
 const addScalar = bind(createAddScalar);
 const multiplyScalar = bind(createMultiplyScalar);
 const subtractScalar = bind(createSubtractScalar);
-const conj = bind(createConj);
-const im = bind(createIm);
-const re = bind(createRe);
+// Standalone solvers need only these projections and scalar ordering. The host
+// supplies its complete complex and relational dispatch tables on activation.
+const typed = factoryScope.typed as TypedFunction;
+const equalScalar = scalarEquality(typed, configView);
+Object.assign(factoryScope, {
+  conj: complexRows(typed, 'conj'),
+  re: complexRows(typed, 're'),
+  im: complexRows(typed, 'im'),
+  equalScalar,
+  equal: typed(
+    'equal',
+    comparisonRows(typed, factoryMatrix, BridgeDenseMatrix, BridgeSparseMatrix, equalScalar)
+  ),
+});
+for (const [name, scalar] of Object.entries({ compare, smaller, larger, smallerEq, largerEq })) {
+  // Matrix comparisons preserve the scalar type of the sign, regardless of the configured default.
+  const order = name === 'compare';
+  factoryScope[name] = typed(
+    name,
+    {
+      'number, number': scalar.signatures['number,number'],
+      'boolean, boolean': (a: boolean, b: boolean) => scalar(+a, +b),
+      'BigNumber, BigNumber': (a: BigNumber, b: BigNumber) =>
+        order ? new BigNumber(Number(compare(a, b))) : scalar(a, b),
+      'Fraction, Fraction': (a: Fraction, b: Fraction) =>
+        order ? new Fraction(a.compare(b)) : scalar(a, b),
+      'bigint, bigint': (a: bigint, b: bigint) =>
+        order ? BigInt(Number(compare(a, b))) : scalar(a, b),
+      ...(scalar === smaller || scalar === larger
+        ? mixedOrderRows((x: Fraction) => BigNumber.fromFraction(x), scalar)
+        : {}),
+      'Complex, Complex': () => {
+        throw new TypeError('No ordering relation is defined for complex numbers');
+      },
+    },
+    unitComparisonRow(typed),
+    comparisonRows(typed, factoryMatrix, BridgeDenseMatrix, order ? undefined : BridgeSparseMatrix)
+  );
+}
 const flatten = bind(createFlatten);
 const size = bind(createSize);
-const equalScalar = bind(createEqualScalar);
 const isNaN = bind(createIsNaN);
 const isNegative = bind(createIsNegative);
 const numeric = bind(createNumeric);
@@ -114,19 +154,12 @@ factoryScope.multiply = multiplyScalar;
 factoryScope.isInteger = (x: unknown) => typeof x === 'number' && Number.isInteger(x);
 const det = bind(createDet);
 const reshape = bind(createReshape);
-const equal = bind(createEqual);
 const mapSlices = bind(createMapSlices);
 const inv = bind(createInv);
 const cbrt = bind(createCbrt);
 const round = bind(createRound);
 const log = bind(createLog);
-const sum = bind(createSum);
 const usolve = bind(createUsolve);
-const compare = bind(createCompare);
-const larger = bind(createLarger);
-const largerEq = bind(createLargerEq);
-const smaller = bind(createSmaller);
-const smallerEq = bind(createSmallerEq);
 const gcd = buildGcd(factoryScope as Parameters<typeof buildGcd>[0]);
 factoryScope.gcd = gcd;
 const lcm = bind(createLcm);
@@ -135,15 +168,11 @@ const ceil = bind(createCeil);
 const floor = bind(createFloor);
 const fix = bind(createFix);
 const qr = bind(createQr);
-const max = bind(createMax);
-const min = bind(createMin);
 factoryScope.add = add;
 factoryScope.multiply = multiply;
 const pow = bind(createPow);
 const subtract = bind(createSubtract);
-bind(createSelectedDivide);
-const mean = bind(createMean);
-const variance = bind(createVariance);
+const divide = bind(createSelectedDivide);
 // Only the BigNumber branch of the symmetric solver needs transcendental
 // operations. The core decimal methods preserve precision without a trig edge.
 const eigs = buildEigs({
@@ -159,16 +188,11 @@ registerCollectionBinary(factoryScope);
 const inverse = (m: unknown) => acceleratedInv(m, inv as unknown as (x: unknown) => unknown);
 registerDivideInverse(inverse);
 registerExactReductions({
-  sum,
-  mean,
-  min,
-  max,
-  variance,
   sqrt,
   dot,
   isNaN,
   transpose,
-  varianceDdof: createVarianceDdof(factoryScope as Parameters<typeof createVarianceDdof>[0]),
+  ...standaloneReductions({ addScalar, divide, subtract, mapSlices, parseNumberWithConfig, isNaN }),
 });
 
 /** Default factory instances shared with the functions host. */
@@ -176,12 +200,8 @@ export const arithmeticFactories = {
   addScalar,
   multiplyScalar,
   subtractScalar,
-  conj,
-  im,
-  re,
   flatten,
   size,
-  equalScalar,
   isNaN,
   isNegative,
   numeric,
@@ -205,20 +225,13 @@ export const arithmeticFactories = {
   diag,
   det,
   reshape,
-  equal,
   mapSlices,
   inverse,
   eigs,
   cbrt,
   round,
   log,
-  sum,
   usolve,
-  compare,
-  larger,
-  largerEq,
-  smaller,
-  smallerEq,
   gcd,
   lcm,
   nthRoot,
@@ -226,11 +239,7 @@ export const arithmeticFactories = {
   floor,
   fix,
   qr,
-  max,
-  min,
   pow,
   subtract,
-  mean,
-  variance,
   norm,
 };

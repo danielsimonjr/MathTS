@@ -11,14 +11,13 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
+import { euclidSnap, factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
-  euclidSnap,
-  factoryScope,
   numberVector,
   type ScientificVector,
   type VectorMatrix,
   vectorCoordinates,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   binaryVectorTransform,
   matrixVector,

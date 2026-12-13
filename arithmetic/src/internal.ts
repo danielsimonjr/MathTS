@@ -1,7 +1,6 @@
 // Typed operations, their factory creators and the helpers shared with the host.
 export * from './arithmetic.js';
 export type * from './overloads.generated.js';
-export type { BridgeMatrix, BridgeMatrixValue as MatrixValue } from './bridge-matrix.js';
 export { arithmeticFactories } from './activate.js';
 export { createAbs } from './arith-factories/abs.js';
 export { createAddScalar } from './arith-factories/addScalar.js';
@@ -46,94 +45,8 @@ export { createCompatUnaryMinus, createUnaryMinus } from './arith-factories/unar
 export { createUnaryPlus } from './arith-factories/unaryPlus.js';
 export { createNodeOperations, type MathNode } from './arith-factories/utils/nodeOperations.js';
 export { createSelectedXgcd, createXgcd } from './arith-factories/xgcd.js';
-export { collectionBinaryRows, unitSiValue, unitsEqual } from './collection-binary.js';
-export { createConj } from './collection-factories/conj.js';
-export { createCtranspose } from './collection-factories/ctranspose.js';
-export { createDet, unscaledDet } from './collection-factories/det.js';
-export { determinantFromPivots } from './collection-factories/determinant-scale.js';
-export { createDiag, createDiagForCompat } from './collection-factories/diag.js';
-export { orderedDenseDot, orderedSparseDot } from './collection-factories/dot-traversal.js';
-export { createDot } from './collection-factories/dot.js';
-export { createEigs, defineRemovedVectorsGetter } from './collection-factories/eigs.js';
-export { createFlatten } from './collection-factories/flatten.js';
-export { createIdentity } from './collection-factories/identity.js';
-export { createIm } from './collection-factories/im.js';
-export { createInv, createInvForCompat } from './collection-factories/inv.js';
-export { createCompatMapSlices } from './collection-factories/mapSlices.js';
-export {
-  NATIVE_MATRIX_THRESHOLD,
-  isLargeNumericSquare,
-} from './collection-factories/native-inverse.js';
-export {
-  LUSOLVE_SINGULAR_MESSAGE,
-  isBadLuFactorPivot,
-  pivotTolerance,
-} from './collection-factories/pivot-tolerance.js';
-export { createQr } from './collection-factories/qr.js';
-export { createRe } from './collection-factories/re.js';
-export { createReshape } from './collection-factories/reshape.js';
-export { createSize } from './collection-factories/size.js';
-export {
-  createSolveNumberOps,
-  type SolveNumberOps,
-} from './collection-factories/solveNumberOps.js';
-export {
-  createSolveValidation,
-  denseRightHandSide,
-  nonSquareSolveError,
-} from './collection-factories/solveValidation.js';
-export { createTranspose } from './collection-factories/transpose.js';
-export { createUsolve } from './collection-factories/usolve.js';
-export { createZeros } from './collection-factories/zeros.js';
-export { createZerosAndOnes, type Dependencies } from './collection-factories/zerosAndOnes.js';
-export { createCompare } from './comparison-factories/compare.js';
-export { createEqual } from './comparison-factories/equal.js';
-export { createEqualScalar } from './comparison-factories/equalScalar.js';
-export { createLarger } from './comparison-factories/larger.js';
-export { createLargerEq } from './comparison-factories/largerEq.js';
-export { createSmaller } from './comparison-factories/smaller.js';
-export { createSmallerEq } from './comparison-factories/smallerEq.js';
-export { dimensionNumber } from './dimension-number.js';
 export { euclidSnap } from './euclid.js';
-export { exactReductions } from './exact-reductions.js';
+export { exactReductions, registerExactReductions } from './exact-reductions.js';
 export { factoryImplementation, factorySignatures } from './factory-signatures.js';
-export { tolEqualBigNumber, tolEqualComplex, tolEqualNumber } from './live-tolerance.js';
-export {
-  assertNumberScalar,
-  collectionSize,
-  hasNaN,
-  isNumberMatrix,
-  matrixRows,
-  numberVector,
-  sparseToArray,
-  squareOrder,
-  type MatrixArgument,
-  type ScientificVector,
-  type SparseLike,
-  type VectorMatrix,
-  vectorCoordinates,
-  vectorMatrixEntries,
-} from './number-matrix.js';
-export {
-  exactOrder,
-  finiteNumbers,
-  flattenForStatistics,
-  isFloatTyped,
-  normalizationFromSecondArg,
-  numberGrid,
-  readSkip,
-  reduceNumericMatrix,
-  type FloatTyped,
-  type NumericVectorInput,
-  type StatReduceOptions,
-  typedArrayPairToNumbers,
-} from './numeric-data.js';
-export { improveErrorMessage } from './reduction-factories/improveErrorMessage.js';
-export { createMax } from './reduction-factories/max.js';
-export { createMean } from './reduction-factories/mean.js';
-export { createMin } from './reduction-factories/min.js';
-export { rejectMisusedIndexedSum } from './reduction-factories/sum-indexed-guard.js';
-export { createCompatBridgeSum, createSum } from './reduction-factories/sum.js';
-export { createVariance } from './reduction-factories/variance.js';
 export { matrixWithNumber, nativeRoundingResult } from './rounding-matrix-result.js';
 export { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from './scope.js';

@@ -3495,19 +3495,64 @@
       "BridgeDenseMatrix": {
         "kind": "function"
       },
+      "BridgeMatrix": {
+        "kind": "type"
+      },
       "BridgeSparseMatrix": {
         "kind": "function"
+      },
+      "Dependencies": {
+        "kind": "type"
       },
       "ElementwiseLeaf": {
         "kind": "type"
       },
+      "FloatTyped": {
+        "kind": "type"
+      },
+      "LUSOLVE_SINGULAR_MESSAGE": {
+        "kind": "string"
+      },
       "MAX_ALLOC_ELEMENTS": {
+        "kind": "number"
+      },
+      "MatrixArgument": {
+        "kind": "type"
+      },
+      "MatrixValue": {
+        "kind": "type"
+      },
+      "NATIVE_MATRIX_THRESHOLD": {
         "kind": "number"
       },
       "NumberTypedArray": {
         "kind": "type"
       },
+      "NumericVectorInput": {
+        "kind": "type"
+      },
+      "ScientificVector": {
+        "kind": "type"
+      },
+      "SolveNumberOps": {
+        "kind": "type"
+      },
+      "SparseLike": {
+        "kind": "type"
+      },
+      "StatReduceOptions": {
+        "kind": "type"
+      },
       "UnaryRealSpec": {
+        "kind": "type"
+      },
+      "VarianceNorm": {
+        "kind": "type"
+      },
+      "VarianceRequest": {
+        "kind": "type"
+      },
+      "VectorMatrix": {
         "kind": "type"
       },
       "WASM_ELEMENTWISE_OPS": {
@@ -3516,13 +3561,28 @@
       "WasmElementwiseOp": {
         "kind": "type"
       },
+      "acceleratedInv": {
+        "kind": "function"
+      },
       "acceptsMatrix": {
+        "kind": "function"
+      },
+      "accumulateScalars": {
         "kind": "function"
       },
       "adaptSparse": {
         "kind": "function"
       },
       "assertAllocSize": {
+        "kind": "function"
+      },
+      "assertInnerDimensions": {
+        "kind": "function"
+      },
+      "assertNumberScalar": {
+        "kind": "function"
+      },
+      "assertRectangular": {
         "kind": "function"
       },
       "binaryRows": {
@@ -3534,10 +3594,91 @@
       "boxedOfNative": {
         "kind": "function"
       },
+      "buildEigs": {
+        "kind": "function"
+      },
+      "collectionBinaryRows": {
+        "kind": "function"
+      },
       "collectionSize": {
         "kind": "function"
       },
+      "comparisonRows": {
+        "kind": "function"
+      },
+      "complexRows": {
+        "kind": "function"
+      },
+      "copyToNumberArray": {
+        "kind": "function"
+      },
+      "createCompatMapSlices": {
+        "kind": "function"
+      },
+      "createCtranspose": {
+        "kind": "function"
+      },
+      "createDet": {
+        "kind": "function"
+      },
+      "createDiag": {
+        "kind": "function"
+      },
+      "createDiagForCompat": {
+        "kind": "function"
+      },
+      "createDot": {
+        "kind": "function"
+      },
+      "createEigs": {
+        "kind": "function"
+      },
+      "createFlatten": {
+        "kind": "function"
+      },
+      "createIdentity": {
+        "kind": "function"
+      },
+      "createInv": {
+        "kind": "function"
+      },
+      "createInvForCompat": {
+        "kind": "function"
+      },
+      "createMapSlices": {
+        "kind": "function"
+      },
       "createMatrixBridge": {
+        "kind": "function"
+      },
+      "createQr": {
+        "kind": "function"
+      },
+      "createReshape": {
+        "kind": "function"
+      },
+      "createSize": {
+        "kind": "function"
+      },
+      "createSolveNumberOps": {
+        "kind": "function"
+      },
+      "createSolveValidation": {
+        "kind": "function"
+      },
+      "createTranspose": {
+        "kind": "function"
+      },
+      "createUsolve": {
+        "kind": "function"
+      },
+      "createZeros": {
+        "kind": "function"
+      },
+      "createZerosAndOnes": {
+        "kind": "function"
+      },
+      "cscProduct": {
         "kind": "function"
       },
       "cscToPublic": {
@@ -3546,10 +3687,22 @@
       "csrToCsc": {
         "kind": "function"
       },
+      "defineRemovedVectorsGetter": {
+        "kind": "function"
+      },
       "denseOfSize": {
         "kind": "function"
       },
+      "denseRightHandSide": {
+        "kind": "function"
+      },
       "denseToPublic": {
+        "kind": "function"
+      },
+      "determinantFromPivots": {
+        "kind": "function"
+      },
+      "dimensionNumber": {
         "kind": "function"
       },
       "f64Unary": {
@@ -3564,7 +3717,25 @@
       "factoryTyped": {
         "kind": "function"
       },
+      "finiteNumbers": {
+        "kind": "function"
+      },
+      "flattenNumeric": {
+        "kind": "function"
+      },
       "fractionAsNumberRow": {
+        "kind": "function"
+      },
+      "hasNaN": {
+        "kind": "function"
+      },
+      "isBadLuFactorPivot": {
+        "kind": "function"
+      },
+      "isFloatTyped": {
+        "kind": "function"
+      },
+      "isLargeNumericSquare": {
         "kind": "function"
       },
       "isNumberMatrix": {
@@ -3573,19 +3744,109 @@
       "isStructuralZero": {
         "kind": "function"
       },
+      "isVarianceNorm": {
+        "kind": "function"
+      },
       "mapEachLeaf": {
         "kind": "function"
       },
       "mapEachLeafOfSecond": {
         "kind": "function"
       },
+      "matrixRows": {
+        "kind": "function"
+      },
+      "mixedOrderRows": {
+        "kind": "function"
+      },
+      "nonSquareSolveError": {
+        "kind": "function"
+      },
+      "normalizationFromSecondArg": {
+        "kind": "function"
+      },
+      "normalizationFromStringAndOptions": {
+        "kind": "function"
+      },
+      "numberGrid": {
+        "kind": "function"
+      },
+      "numberVector": {
+        "kind": "function"
+      },
+      "orderedDenseDot": {
+        "kind": "function"
+      },
+      "orderedSparseDot": {
+        "kind": "function"
+      },
+      "parseStatOptions": {
+        "kind": "function"
+      },
+      "pivotTolerance": {
+        "kind": "function"
+      },
+      "readSkip": {
+        "kind": "function"
+      },
+      "reduceNumericMatrix": {
+        "kind": "function"
+      },
+      "reductionError": {
+        "kind": "function"
+      },
+      "registerCollectionBinary": {
+        "kind": "function"
+      },
       "registerUnaryDispatch": {
+        "kind": "function"
+      },
+      "scalarEquality": {
         "kind": "function"
       },
       "sparseOfSize": {
         "kind": "function"
       },
+      "sparseProduct": {
+        "kind": "function"
+      },
+      "sparseToArray": {
+        "kind": "function"
+      },
+      "squareOrder": {
+        "kind": "function"
+      },
+      "tolEqualBigNumber": {
+        "kind": "function"
+      },
+      "tolEqualComplex": {
+        "kind": "function"
+      },
+      "tolEqualNumber": {
+        "kind": "function"
+      },
       "unaryCollection": {
+        "kind": "function"
+      },
+      "unitComparisonRow": {
+        "kind": "function"
+      },
+      "unitSiValue": {
+        "kind": "function"
+      },
+      "unitValuesCompare": {
+        "kind": "function"
+      },
+      "unitsEqual": {
+        "kind": "function"
+      },
+      "unscaledDet": {
+        "kind": "function"
+      },
+      "vectorCoordinates": {
+        "kind": "function"
+      },
+      "vectorMatrixEntries": {
         "kind": "function"
       }
     }
@@ -11177,16 +11438,7 @@
       "AddCallable": {
         "kind": "type"
       },
-      "BridgeMatrix": {
-        "kind": "type"
-      },
       "CoshCallable": {
-        "kind": "type"
-      },
-      "Dependencies": {
-        "kind": "type"
-      },
-      "DetCallable": {
         "kind": "type"
       },
       "ExactData": {
@@ -11195,17 +11447,11 @@
       "ExpCallable": {
         "kind": "type"
       },
-      "FloatTyped": {
-        "kind": "type"
-      },
       "FractionParts": {
         "kind": "type"
       },
       "GcdFunction": {
         "kind": "type"
-      },
-      "LUSOLVE_SINGULAR_MESSAGE": {
-        "kind": "string"
       },
       "Log10Callable": {
         "kind": "type"
@@ -11216,19 +11462,7 @@
       "MathNode": {
         "kind": "type"
       },
-      "MatrixArgument": {
-        "kind": "type"
-      },
-      "MatrixValue": {
-        "kind": "type"
-      },
       "MeanCallable": {
-        "kind": "type"
-      },
-      "NATIVE_MATRIX_THRESHOLD": {
-        "kind": "number"
-      },
-      "NumericVectorInput": {
         "kind": "type"
       },
       "PublicAbs": {
@@ -11238,9 +11472,6 @@
         "kind": "type"
       },
       "PublicCosh": {
-        "kind": "type"
-      },
-      "PublicDet": {
         "kind": "type"
       },
       "PublicExp": {
@@ -11270,22 +11501,10 @@
       "PublicVariance": {
         "kind": "type"
       },
-      "ScientificVector": {
-        "kind": "type"
-      },
       "SinhCallable": {
         "kind": "type"
       },
-      "SolveNumberOps": {
-        "kind": "type"
-      },
-      "SparseLike": {
-        "kind": "type"
-      },
       "SqrtCallable": {
-        "kind": "type"
-      },
-      "StatReduceOptions": {
         "kind": "type"
       },
       "StdCallable": {
@@ -11303,9 +11522,6 @@
       "VarianceCallable": {
         "kind": "type"
       },
-      "VectorMatrix": {
-        "kind": "type"
-      },
       "abs": {
         "kind": "function"
       },
@@ -11315,19 +11531,10 @@
       "arithmeticFactories": {
         "kind": "object"
       },
-      "assertNumberScalar": {
-        "kind": "function"
-      },
       "cbrt": {
         "kind": "function"
       },
       "ceil": {
-        "kind": "function"
-      },
-      "collectionBinaryRows": {
-        "kind": "function"
-      },
-      "collectionSize": {
         "kind": "function"
       },
       "compare": {
@@ -11351,15 +11558,6 @@
       "createCeilNumber": {
         "kind": "function"
       },
-      "createCompare": {
-        "kind": "function"
-      },
-      "createCompatBridgeSum": {
-        "kind": "function"
-      },
-      "createCompatMapSlices": {
-        "kind": "function"
-      },
       "createCompatSqrt": {
         "kind": "function"
       },
@@ -11369,31 +11567,13 @@
       "createCompatUnaryMinus": {
         "kind": "function"
       },
-      "createConj": {
-        "kind": "function"
-      },
-      "createCtranspose": {
-        "kind": "function"
-      },
       "createCube": {
-        "kind": "function"
-      },
-      "createDet": {
-        "kind": "function"
-      },
-      "createDiag": {
-        "kind": "function"
-      },
-      "createDiagForCompat": {
         "kind": "function"
       },
       "createDivide": {
         "kind": "function"
       },
       "createDivideScalar": {
-        "kind": "function"
-      },
-      "createDot": {
         "kind": "function"
       },
       "createDotDivide": {
@@ -11403,15 +11583,6 @@
         "kind": "function"
       },
       "createDotPow": {
-        "kind": "function"
-      },
-      "createEigs": {
-        "kind": "function"
-      },
-      "createEqual": {
-        "kind": "function"
-      },
-      "createEqualScalar": {
         "kind": "function"
       },
       "createExp": {
@@ -11426,9 +11597,6 @@
       "createFixNumber": {
         "kind": "function"
       },
-      "createFlatten": {
-        "kind": "function"
-      },
       "createFloor": {
         "kind": "function"
       },
@@ -11441,25 +11609,7 @@
       "createHypot": {
         "kind": "function"
       },
-      "createIdentity": {
-        "kind": "function"
-      },
-      "createIm": {
-        "kind": "function"
-      },
-      "createInv": {
-        "kind": "function"
-      },
-      "createInvForCompat": {
-        "kind": "function"
-      },
       "createInvmod": {
-        "kind": "function"
-      },
-      "createLarger": {
-        "kind": "function"
-      },
-      "createLargerEq": {
         "kind": "function"
       },
       "createLcm": {
@@ -11475,15 +11625,6 @@
         "kind": "function"
       },
       "createLog2": {
-        "kind": "function"
-      },
-      "createMax": {
-        "kind": "function"
-      },
-      "createMean": {
-        "kind": "function"
-      },
-      "createMin": {
         "kind": "function"
       },
       "createMod": {
@@ -11505,15 +11646,6 @@
         "kind": "function"
       },
       "createPow": {
-        "kind": "function"
-      },
-      "createQr": {
-        "kind": "function"
-      },
-      "createRe": {
-        "kind": "function"
-      },
-      "createReshape": {
         "kind": "function"
       },
       "createRound": {
@@ -11540,21 +11672,6 @@
       "createSign": {
         "kind": "function"
       },
-      "createSize": {
-        "kind": "function"
-      },
-      "createSmaller": {
-        "kind": "function"
-      },
-      "createSmallerEq": {
-        "kind": "function"
-      },
-      "createSolveNumberOps": {
-        "kind": "function"
-      },
-      "createSolveValidation": {
-        "kind": "function"
-      },
       "createSqrt": {
         "kind": "function"
       },
@@ -11567,46 +11684,16 @@
       "createSubtractScalar": {
         "kind": "function"
       },
-      "createSum": {
-        "kind": "function"
-      },
-      "createTranspose": {
-        "kind": "function"
-      },
       "createUnaryMinus": {
         "kind": "function"
       },
       "createUnaryPlus": {
         "kind": "function"
       },
-      "createUsolve": {
-        "kind": "function"
-      },
-      "createVariance": {
-        "kind": "function"
-      },
       "createXgcd": {
         "kind": "function"
       },
-      "createZeros": {
-        "kind": "function"
-      },
-      "createZerosAndOnes": {
-        "kind": "function"
-      },
       "cube": {
-        "kind": "function"
-      },
-      "defineRemovedVectorsGetter": {
-        "kind": "function"
-      },
-      "denseRightHandSide": {
-        "kind": "function"
-      },
-      "determinantFromPivots": {
-        "kind": "function"
-      },
-      "dimensionNumber": {
         "kind": "function"
       },
       "divide": {
@@ -11619,9 +11706,6 @@
         "kind": "function"
       },
       "euclidSnap": {
-        "kind": "function"
-      },
-      "exactOrder": {
         "kind": "function"
       },
       "exactReductions": {
@@ -11642,13 +11726,7 @@
       "factorySignatures": {
         "kind": "function"
       },
-      "finiteNumbers": {
-        "kind": "function"
-      },
       "fix": {
-        "kind": "function"
-      },
-      "flattenForStatistics": {
         "kind": "function"
       },
       "floor": {
@@ -11669,25 +11747,7 @@
       "getComputePool": {
         "kind": "function"
       },
-      "hasNaN": {
-        "kind": "function"
-      },
-      "improveErrorMessage": {
-        "kind": "function"
-      },
       "initializePool": {
-        "kind": "function"
-      },
-      "isBadLuFactorPivot": {
-        "kind": "function"
-      },
-      "isFloatTyped": {
-        "kind": "function"
-      },
-      "isLargeNumericSquare": {
-        "kind": "function"
-      },
-      "isNumberMatrix": {
         "kind": "function"
       },
       "larger": {
@@ -11712,9 +11772,6 @@
         "kind": "function"
       },
       "matmul": {
-        "kind": "function"
-      },
-      "matrixRows": {
         "kind": "function"
       },
       "matrixWithNumber": {
@@ -11750,49 +11807,22 @@
       "nativeRoundingResult": {
         "kind": "function"
       },
-      "nonSquareSolveError": {
-        "kind": "function"
-      },
       "norm": {
-        "kind": "function"
-      },
-      "normalizationFromSecondArg": {
         "kind": "function"
       },
       "nthRoot": {
         "kind": "function"
       },
-      "numberGrid": {
-        "kind": "function"
-      },
-      "numberVector": {
-        "kind": "function"
-      },
-      "orderedDenseDot": {
-        "kind": "function"
-      },
-      "orderedSparseDot": {
-        "kind": "function"
-      },
       "outer": {
-        "kind": "function"
-      },
-      "pivotTolerance": {
         "kind": "function"
       },
       "pow": {
         "kind": "function"
       },
-      "readSkip": {
-        "kind": "function"
-      },
-      "reduceNumericMatrix": {
-        "kind": "function"
-      },
       "registerCompatFactoryTypes": {
         "kind": "function"
       },
-      "rejectMisusedIndexedSum": {
+      "registerExactReductions": {
         "kind": "function"
       },
       "round": {
@@ -11819,16 +11849,13 @@
       "snapNumber": {
         "kind": "function"
       },
-      "sparseToArray": {
-        "kind": "function"
-      },
       "sqrt": {
         "kind": "function"
       },
       "square": {
         "kind": "function"
       },
-      "squareOrder": {
+      "standaloneReductions": {
         "kind": "function"
       },
       "std": {
@@ -11846,23 +11873,11 @@
       "terminatePool": {
         "kind": "function"
       },
-      "tolEqualBigNumber": {
-        "kind": "function"
-      },
-      "tolEqualComplex": {
-        "kind": "function"
-      },
-      "tolEqualNumber": {
-        "kind": "function"
-      },
       "transpose": {
         "kind": "function"
       },
       "typedArithmetic": {
         "kind": "object"
-      },
-      "typedArrayPairToNumbers": {
-        "kind": "function"
       },
       "unaryMinus": {
         "kind": "function"
@@ -11870,22 +11885,7 @@
       "unaryPlus": {
         "kind": "function"
       },
-      "unitSiValue": {
-        "kind": "function"
-      },
-      "unitsEqual": {
-        "kind": "function"
-      },
-      "unscaledDet": {
-        "kind": "function"
-      },
       "variance": {
-        "kind": "function"
-      },
-      "vectorCoordinates": {
-        "kind": "function"
-      },
-      "vectorMatrixEntries": {
         "kind": "function"
       },
       "xgcd": {

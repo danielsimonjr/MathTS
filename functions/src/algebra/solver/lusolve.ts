@@ -26,9 +26,9 @@ import {
   createSolveValidation,
   denseRightHandSide,
   nonSquareSolveError,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+  BridgeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { csIpvec } from '../sparse/csIpvec.js';
-import { BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import {
   validatePackedUpperTriangularPivots,
   validateUpperTriangularPivots,

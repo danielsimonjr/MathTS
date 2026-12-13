@@ -7,7 +7,7 @@ import {
   pairwiseDot,
   squareSumsKeepDigits,
 } from '@danielsimonjr/mathts-core';
-import { typedArrayPairToNumbers } from '@danielsimonjr/mathts-arithmetic/internal';
+import { typedArrayPairToNumbers } from './numeric-data.js';
 
 // Type definitions for corr
 interface MatrixType {

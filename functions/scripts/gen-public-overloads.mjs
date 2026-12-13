@@ -348,7 +348,7 @@ function optionKeys(source, typeName) {
 }
 
 function assertOptionSync() {
-  const stats = readFileSync(join(ROOT, '../arithmetic/src/numeric-data.ts'), 'utf8');
+  const stats = readFileSync(join(ROOT, '../matrix/src/reduction-input.ts'), 'utf8');
   const statsPublic = readFileSync(join(ROOT, 'types/stat-reduce-options.d.ts'), 'utf8');
   const evaluate = readFileSync(join(ROOT, 'src/factories/evaluate.ts'), 'utf8');
   const evaluatePublic = readFileSync(join(ROOT, 'types/physics-evaluate-options.d.ts'), 'utf8');
@@ -380,7 +380,7 @@ function buildFile(manifest) {
     ...common,
     'export type { ElementwiseLeaf, NumberTypedArray };',
     "import type { StatReduceOptions } from './stat-reduce-options.js';",
-    "import type { BridgeMatrix, MatrixValue, ExactData } from '@danielsimonjr/mathts-arithmetic/internal';",
+    "import type { BridgeMatrix, MatrixValue } from '@danielsimonjr/mathts-matrix/internal';\nimport type { ExactData } from '@danielsimonjr/mathts-arithmetic/internal';",
     "import type { PhysicsEvaluateOptions } from './physics-evaluate-options.js';",
     '',
     'export type Matrix = DenseMatrix | SparseMatrix;',
@@ -465,8 +465,8 @@ function buildFile(manifest) {
       join(ROOT, '../arithmetic/src/overloads.generated.ts'),
       [
         ...common,
-        "import type { StatReduceOptions } from './numeric-data.js';",
-        "import type { BridgeMatrixValue as MatrixValue } from './bridge-matrix.js';",
+        "import type { StatReduceOptions } from '@danielsimonjr/mathts-matrix/internal';",
+        "import type { MatrixValue } from '@danielsimonjr/mathts-matrix/internal';",
         'type Matrix = DenseMatrix | SparseMatrix;',
         '/** A flat or nested array of exact values of one type, for the element-typed reduction overloads. */',
         'export type ExactData<T> = readonly T[] | readonly (readonly T[])[];',

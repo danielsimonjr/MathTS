@@ -1,5 +1,5 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**

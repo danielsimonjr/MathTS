@@ -1,4 +1,4 @@
-import { BigNumber } from '../types/bignumber.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
 import { ROOT_SAFE_MIN, powerOfTwoBelow } from '../numeric/stable.js';
 
 /**

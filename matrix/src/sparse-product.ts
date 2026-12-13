@@ -13,14 +13,9 @@
  * @packageDocumentation
  */
 
-import { SparseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
-import {
-  BridgeDenseMatrix,
-  BridgeSparseMatrix,
-  denseOfSize,
-  csrToCsc,
-  cscToPublic,
-} from '@danielsimonjr/mathts-matrix/internal';
+import { SparseMatrix, isSparseMatrix } from './index.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix, denseOfSize } from './matrix-bridge.js';
+import { csrToCsc, cscToPublic } from './sparse-adapter.js';
 import { collectionSize } from './number-matrix.js';
 
 /** A binary operation on two scalars of any type. */

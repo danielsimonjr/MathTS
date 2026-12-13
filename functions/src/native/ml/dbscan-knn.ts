@@ -2,13 +2,14 @@ import { vertexStatistic } from '../graph/vertex-results.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
 import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
-import { denseOfSize, sparseOfSize } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import {
+  denseOfSize,
+  sparseOfSize,
   collectionSize,
   vectorMatrixEntries,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor

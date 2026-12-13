@@ -1,33 +1,6 @@
-/**
- * Shared numeric-vector handling for statistics reductions (G19).
- *
- * Empty-input convention (documented in statistics/README): `mean`, `median`,
- * `mode`, `variance`, and `std` return `NaN` on length 0 (no throw). `mode`
- * otherwise returns the list of modes.
- */
-import { flatten } from '@danielsimonjr/mathts-core/internal';
-import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
-import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
-const { isNumber } = factoryChecks;
-
-type Exact = { cmp(other: unknown): number };
-
-/**
- * An exact order for order statistics. Numbers and BigNumbers compare exactly; every other
- * type (Fraction, Unit) uses `compare`. `compare` treats values within the config `relTol` as
- * equal, so a selection with it gives a result that depends on the input order (#1292).
- */
-export function exactOrder(
-  compare: (a: unknown, b: unknown) => unknown
-): (a: unknown, b: unknown) => number {
-  return (a, b) => {
-    if (isBigNumber(a) && (isBigNumber(b) || isNumber(b))) return (a as unknown as Exact).cmp(b);
-    if (isNumber(a) && isBigNumber(b)) return -(b as unknown as Exact).cmp(a);
-    if (isNumber(a) && isNumber(b)) return a < b ? -1 : a > b ? 1 : 0;
-    return Number(compare(a, b));
-  };
-}
-
+import { deepForEach } from '@danielsimonjr/mathts-core/internal';
+import { factoryTypeOf } from '@danielsimonjr/mathts-core/factory-substrate';
+/** Shared input validation and axis traversal for typed vector and matrix reductions. */
 /** A `Float32Array` or `Float64Array` numeric column. */
 export type FloatTyped = Float32Array | Float64Array;
 
@@ -63,25 +36,6 @@ export function copyToNumberArray(a: ArrayLike<number>): number[] {
   const out = new Array<number>(a.length);
   for (let i = 0; i < a.length; i++) out[i] = a[i];
   return out;
-}
-
-interface MatrixLike {
-  valueOf(): unknown[] | unknown[][];
-}
-
-/** Flatten factory inputs: plain array, matrix `toArray`/`valueOf`, or typed array (no `Array.from`). */
-export function flattenForStatistics(array: unknown[] | MatrixLike | FloatTyped): unknown[] {
-  if (isFloatTyped(array)) {
-    return copyToNumberArray(array) as unknown[];
-  }
-  if (
-    array &&
-    typeof array === 'object' &&
-    typeof (array as { toArray?: unknown }).toArray === 'function'
-  ) {
-    return flatten((array as unknown as { toArray(): unknown }).toArray()) as unknown[];
-  }
-  return flatten((array as MatrixLike).valueOf()) as unknown[];
 }
 
 /** Optionally drop NaN entries before a reduction. `±Infinity` is kept (NumPy `nanmean`). */
@@ -324,23 +278,40 @@ export function reduceNumericMatrix(
   throw new TypeError('expected a numeric vector or matrix');
 }
 
-/** True when every element strictly equals the first (variance is exactly 0). */
-export function isConstantArrayLike(xs: ArrayLike<number>): boolean {
-  const n = xs.length;
-  if (n < 2) return true;
-  const x0 = xs[0];
-  for (let i = 1; i < n; i++) {
-    if (xs[i] !== x0) return false;
-  }
-  return true;
+/** Describe a scalar dispatch failure in terms of the outer collection operation. */
+export function reductionError(err: unknown, name: string, value?: unknown): Error {
+  const error = err as Error & { data?: { actual: string } };
+  const unexpected = String(error).includes('Unexpected type');
+  if (!unexpected && !String(error).includes('complex numbers')) return error;
+  const details =
+    value !== undefined
+      ? ` (type: ${factoryTypeOf(value)}, value: ${JSON.stringify(value)})`
+      : unexpected
+        ? ` (type: ${error.data?.actual ?? 'unknown'})`
+        : '';
+  const reason = unexpected
+    ? 'unexpected type of argument'
+    : 'no ordering relation is defined for complex numbers';
+  return new TypeError(`Cannot calculate ${name}, ${reason}${details}`);
 }
 
-/** Copy two equally-sized typed arrays into `number[]` pairs for Pearson `corr`. */
-export function typedArrayPairToNumbers(A: FloatTyped, B: FloatTyped): [number[], number[]] {
-  if (A.length !== B.length) {
-    throw new SyntaxError(
-      `Dimension mismatch. Array A and B must have the same number of elements.`
-    );
-  }
-  return [copyToNumberArray(A), copyToNumberArray(B)];
+/** Accumulate mixed scalar leaves without coercing the first value to a number. */
+export function accumulateScalars(
+  input: Parameters<typeof deepForEach>[0],
+  name: string,
+  add: (a: unknown, b: unknown) => unknown,
+  parseNumber: (x: string) => unknown
+) {
+  let sum: unknown;
+  let num = 0;
+  deepForEach(input, (value: unknown) => {
+    try {
+      const x = typeof value === 'string' ? parseNumber(value) : value;
+      sum = sum === undefined ? x : add(sum, x);
+      num++;
+    } catch (err) {
+      throw reductionError(err, name, value);
+    }
+  });
+  return { sum, num };
 }

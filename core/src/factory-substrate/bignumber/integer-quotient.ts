@@ -1,4 +1,5 @@
-import { BigNumber, decimalRoundingFromCode } from '../../types/bignumber.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
+import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import { runWithBigNumberConfig } from './config.js';
 
 /** Truncate a decimal quotient before rounding its integer digits in the requested mode. */

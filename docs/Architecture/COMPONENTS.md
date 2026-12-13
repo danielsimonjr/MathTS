@@ -142,6 +142,11 @@ the helper does not double it). Empty min/max return NaN. Public `matrix` /
 the factory/registry system. "All libraries build on core." Seeded streams:
 `createSeededRng`, `mulberry32`, and `boxMuller` in `core/src/numeric/rng.ts`.
 
+The core internal entries use ESM package self-references to share public numeric
+constructors and scalar operations. The Unit factory and the internal entry receive
+the same cached scalar dependencies. The development build preserves whitespace
+and function names in all three entries.
+
 ```typescript
 // Numeric types (with type guards + constants)
 export class Complex        // bigint-free f64 complex
@@ -193,6 +198,12 @@ export class WASMBackend          // AssemblyScript (manager SIMD matmul; decomp
 export class GPUBackend           // experimental WebGPU compute (re-exports the gpu foundation)
 export class WasmLoader           // per-package loader (SHA-384 verify via core/internal)
 ```
+
+The separate `/internal` entry exposes the matrix and linear algebra factories in
+`matrix/src/matrix-factories/`. They receive scalar operations through factory dependencies.
+Both the standalone arithmetic package and the functions host use the same bridge classes,
+sparse products and matrix input checks. The internal build imports native constructors and
+solvers from the already built public entry.
 
 Decompositions (`matrix/src/operations/*`) are the maintained, oracle-pinned primitives that the `functions`
 factory layer routes to (the "prefer the accelerated primitive" pattern). Nested-array helpers `matMul` and
@@ -399,6 +410,13 @@ Depends on `core`, `functions`, `expression`.
 ## Arithmetic
 
 `@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its root re-exports 46 bindings, including `typedArithmetic`. The functions host shares these bindings, factory creators and the activated scope through `/internal`.
+
+Arithmetic uses the matrix factories for division, powers, norms and dot products.
+Its typed reductions handle numeric data directly and use scalar folds for exact inputs
+when loaded alone. During activation, functions registers the full reduction factories from
+`functions/src/statistics/` and installs the comparison and complex factories from
+`functions/src/relational/` and `functions/src/complex/` into the shared scope. This preserves
+the identity of the typed exports across both entry points.
 
 ## Trigonometry
 

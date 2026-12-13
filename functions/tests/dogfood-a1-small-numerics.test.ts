@@ -10,7 +10,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import * as F from '../src/index.js';
-import { norm, numberVector } from '@danielsimonjr/mathts-arithmetic/internal';
+import { norm } from '@danielsimonjr/mathts-arithmetic/internal';
+import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
 import { singularValues } from '../src/typed/matrix-ops.js';
 import { factory_norm } from '../src/factories/index.js';
 

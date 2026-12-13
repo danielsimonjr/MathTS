@@ -1,4 +1,4 @@
-import { readSkip } from '@danielsimonjr/mathts-arithmetic/internal';
+import { readSkip } from '@danielsimonjr/mathts-matrix/internal';
 import { minFrom, quickSelectInPlace } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**

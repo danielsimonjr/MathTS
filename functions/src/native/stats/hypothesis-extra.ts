@@ -11,11 +11,10 @@ import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/matht
 import {
   assertNumberScalar,
   hasNaN,
-  mean as _mean,
   numberVector,
   type VectorMatrix,
-  variance as _variance,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { mean as _mean, variance as _variance } from '@danielsimonjr/mathts-arithmetic/internal';
 import { skewness, kurtosis, rankdata } from './moments.js';
 import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
 import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../../typed/distributions.js';

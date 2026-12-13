@@ -1,6 +1,6 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { gradient as sampleGradient } from '../native/numeric/calculus-extra.js';
-import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
+import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { vectorResult } from '../shared/vector-transform.js';
 
 type Samples = readonly number[] | Float64Array;

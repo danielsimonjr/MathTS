@@ -3,6 +3,7 @@ import {
   gcdBigInt,
   roundNumberTol,
   roundNumberWide,
+  reduce,
   arraySize,
   broadcastTo,
   nearlyEqualBigNumber as bigNearlyEqual,
@@ -38,6 +39,8 @@ import type { PublicSinh, PublicCosh, PublicTanh } from './overloads.generated.j
  */
 
 import {
+  reductionError,
+  accumulateScalars,
   assertRectangular,
   collectionSize,
   isNumberMatrix,
@@ -45,7 +48,35 @@ import {
   sparseToArray,
   squareOrder,
   type SparseLike,
-} from './number-matrix.js';
+  f64Unary,
+  f64UnaryDispatched,
+  mapEachLeaf,
+  mapEachLeafOfSecond,
+  unaryCollection,
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
+  boxedOfNative,
+  denseOfSize,
+  sparseOfSize,
+  fractionAsNumberRow,
+  finiteNumbers,
+  normalizationFromSecondArg,
+  normalizationFromStringAndOptions,
+  reduceNumericMatrix,
+  type StatReduceOptions,
+  type NumericVectorInput,
+  type VarianceRequest,
+  tolEqualBigNumber,
+  tolEqualComplex,
+  tolEqualNumber,
+  assertAllocSize,
+  assertInnerDimensions,
+  sparseProduct,
+  collectionBinaryRows,
+  unitSiValue,
+  unitValuesCompare,
+  unitsEqual,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { factoryScope } from './scope.js';
 import {
   mathTyped,
@@ -64,19 +95,6 @@ import { fractionGcd, fractionLcm } from './arith-factories/fraction-gcd.js';
 import { xgcd } from './arith-factories/xgcd.js';
 import { euclidSnap } from './euclid.js';
 import {
-  f64Unary,
-  f64UnaryDispatched,
-  mapEachLeaf,
-  mapEachLeafOfSecond,
-  unaryCollection,
-  BridgeDenseMatrix,
-  BridgeSparseMatrix,
-  boxedOfNative,
-  denseOfSize,
-  sparseOfSize,
-  fractionAsNumberRow,
-} from '@danielsimonjr/mathts-matrix/internal';
-import {
   pairwiseSum,
   pairwiseSumChecked,
   neumaierSum,
@@ -88,15 +106,6 @@ import {
   ROOT_SAFE_MIN,
   SQUARES_SAFE_MIN,
 } from '@danielsimonjr/mathts-core';
-import {
-  finiteNumbers,
-  normalizationFromSecondArg,
-  normalizationFromStringAndOptions,
-  reduceNumericMatrix,
-  type StatReduceOptions,
-  type NumericVectorInput,
-  type VarianceRequest,
-} from './numeric-data.js';
 // Bucket-C "temperature split": rich-type (BigNumber/Fraction/Complex) POLICY cases
 // delegate to core's oracle-pinned scalar primitives instead of re-implementing the
 // policy here (where the copies had DIVERGED into three live bugs). Hot number/bigint
@@ -124,19 +133,10 @@ import { createSelectedMultiply } from './arith-factories/selectedMultiply.js';
 
 import { computePool, ComputePool, matmulSequential } from '@danielsimonjr/mathts-parallel';
 import { numericOperand, withBinaryScalarGuards } from './invalid-scalar-guards.js';
-import { tolEqualBigNumber, tolEqualComplex, tolEqualNumber } from './live-tolerance.js';
 import { snapBig, snapNumber } from './arith-factories/snap-to-round.js';
 import { modWithFloor } from './arith-factories/mod-with-floor.js';
-import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 
 import { divideInverse } from './divide-inverse.js';
-import { assertInnerDimensions, sparseProduct } from './sparse-product.js';
-import {
-  collectionBinaryRows,
-  unitSiValue,
-  unitValuesCompare,
-  unitsEqual,
-} from './collection-binary.js';
 import { exactReductions } from './exact-reductions.js';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import { matrixWithNumber, nativeRoundingResult } from './rounding-matrix-result.js';
@@ -169,7 +169,7 @@ import {
   staysRealSqrt,
   powReal,
   nthRootReal,
-} from './complex-promotion.js';
+} from './arithmetic-promotion.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -4354,3 +4354,96 @@ export const typedArithmetic = {
 };
 
 export { xgcd };
+
+/**
+ * Exact scalar folds for standalone use. Numeric inputs already take the kernels above.
+ * The functions host registers its own typed factories for compatibility dispatch.
+ */
+export function standaloneReductions(ops: {
+  addScalar: (x: unknown, y: unknown) => unknown;
+  divide: (x: unknown, y: unknown) => unknown;
+  subtract: (x: unknown, y: unknown) => unknown;
+  mapSlices: (...args: unknown[]) => unknown;
+  parseNumberWithConfig: (x: string) => unknown;
+  isNaN: (x: unknown) => unknown;
+}) {
+  const parse = (x: unknown) => (typeof x === 'string' ? ops.parseNumberWithConfig(x) : x);
+  const leaves = (input: unknown) => exactLeaves(statData(input) ?? [], false, ops.isNaN);
+  const extreme =
+    (name: 'min' | 'max') =>
+    (...args: unknown[]) => {
+      const [input, dim] = args;
+      const collection = statData(input);
+      const better = factoryScope[name === 'min' ? 'smaller' : 'larger'] as (
+        a: unknown,
+        b: unknown
+      ) => boolean;
+      const along = collection && dim !== undefined;
+      const pick = (a: unknown, b: unknown) => {
+        try {
+          if (along) return better(a, b) ? a : b;
+          return ops.isNaN(b) || a === undefined || (!ops.isNaN(a) && better(b, a)) ? b : a;
+        } catch (err) {
+          throw reductionError(err, name, b);
+        }
+      };
+      if (along) return reduce(input as unknown[], Number(dim), pick);
+      const best = (collection ? leaves(input) : args).reduce(pick, undefined);
+      if (best === undefined) throw new Error(`Cannot calculate ${name} of an empty array`);
+      return parse(best);
+    };
+  const total = (input: unknown, name: string) =>
+    accumulateScalars(
+      input as unknown[],
+      name,
+      name === 'sum' ? ops.addScalar : add,
+      ops.parseNumberWithConfig
+    );
+  const average = (input: unknown, name: string) => {
+    const { sum, num } = total(input, name);
+    return ops.divide(sum, num);
+  };
+  const spread = (input: unknown, norm: unknown = 'unbiased'): unknown => {
+    const values = leaves(input);
+    const center = average(values, 'variance');
+    const squares = values.map((x) => {
+      const d = ops.subtract(parse(x), center);
+      const sq = multiply(d, isComplex(d) ? d.conjugate() : d);
+      return isComplex(sq) ? sq.re : sq;
+    });
+    const ss = squares.reduce((a, b) => add(a, b));
+    if (ops.isNaN(ss)) return ss;
+    if (norm === 'unbiased' && values.length === 1) return isBigNumber(ss) ? ss.mul(0) : 0;
+    const offset =
+      typeof norm === 'number' ? norm : norm === 'biased' ? -1 : norm === 'uncorrected' ? 0 : 1;
+    return ops.divide(ss, values.length - offset);
+  };
+  return {
+    min: extreme('min'),
+    max: extreme('max'),
+    sum: (input: unknown, dim?: unknown) => {
+      if (dim === undefined) return total(input, 'sum').sum;
+      try {
+        return reduce(input as unknown[], Number(dim), ops.addScalar);
+      } catch (err) {
+        throw reductionError(err, 'sum');
+      }
+    },
+    mean: (input: unknown, dim?: unknown) =>
+      dim === undefined
+        ? average(input, 'mean')
+        : ops.divide(
+            reduce(input as unknown[], Number(dim), (a, b) => add(parse(a), parse(b))),
+            collectionSize(input)[Number(dim)]
+          ),
+    variance: (input: unknown, dim?: unknown, norm?: unknown) => {
+      if (dim === undefined || typeof dim === 'string') return spread(input, dim);
+      try {
+        return ops.mapSlices(input, dim, (slice: unknown) => spread(slice, norm));
+      } catch (err) {
+        throw reductionError(err, 'variance');
+      }
+    },
+    varianceDdof: spread,
+  };
+}

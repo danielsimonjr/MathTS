@@ -7,11 +7,41 @@
  * instantiated with core's `unitDependencies`, ready to use.
  */
 import { createUnitClass } from './Unit.js';
-import { unitDependencies } from './dependencies.js';
+import { defaultUnitDependencies } from './dependencies.js';
+import {
+  addScalar,
+  subtractScalar,
+  multiplyScalar,
+  divideScalar,
+  pow,
+  abs,
+  fix,
+  round,
+  equal,
+  isNumeric,
+  number,
+} from '../../scalar-arithmetic/scalar.js';
+import { Complex, I, isComplex } from '../complex.js';
 import type { UnitConstructor } from './unit-types.js';
 
 export { createUnitClass, unitReadingSearchSteps, MAX_UNIT_STRING_LENGTH } from './Unit.js';
-export { unitDependencies } from './dependencies.js';
+/** The default scalar operations injected into the Unit factory. */
+const unitDependencies = defaultUnitDependencies({
+  addScalar,
+  subtractScalar,
+  multiplyScalar,
+  divideScalar,
+  pow,
+  abs,
+  fix,
+  round,
+  equal,
+  isNumeric,
+  number,
+  Complex,
+  I,
+  isComplex,
+});
 export type {
   BigNumberValue,
   ComplexValue,

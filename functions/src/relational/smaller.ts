@@ -1,17 +1,12 @@
+import { unorderedComplex } from './complex-order.js';
 import {
   nearlyEqualBigNumber as bigNearlyEqual,
   nearlyEqual,
   factory,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
-import {
-  createMatAlgo03xDSf,
-  createMatAlgo07xSSf,
-  createMatAlgo12xSfs,
-  createMatrixAlgorithmSuite,
-  type TypedFunction,
-  type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { comparisonRows, mixedOrderRows } from '@danielsimonjr/mathts-matrix/internal';
 import { createCompareUnits } from './compareUnits.js';
 
 // Type definitions for smaller
@@ -61,13 +56,6 @@ export const createSmaller = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, config, bignumber, matrix, DenseMatrix, SparseMatrix }: SmallerDependencies) => {
-    const matAlgo03xDSf = createMatAlgo03xDSf({ typed });
-    const matAlgo07xSSf = createMatAlgo07xSSf({ typed, SparseMatrix });
-    const matAlgo12xSfs = createMatAlgo12xSfs({ typed, DenseMatrix });
-    const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
-      typed,
-      matrix,
-    });
     const compareUnits = createCompareUnits({ typed });
 
     /**
@@ -117,24 +105,11 @@ export const createSmaller = /* #__PURE__ */ factory(
 
         'Fraction, Fraction': (x: FractionType, y: FractionType): boolean => x.compare(y) === -1,
 
-        'Fraction, BigNumber': function (x: FractionType, y: BigNumberType): boolean {
-          return bignumSmaller(bignumber(x), y);
-        },
-
-        'BigNumber, Fraction': function (x: BigNumberType, y: FractionType): boolean {
-          return bignumSmaller(x, bignumber(y));
-        },
-
-        'Complex, Complex': function (_x: unknown, _y: unknown): never {
-          throw new TypeError('No ordering relation is defined for complex numbers');
-        },
+        ...mixedOrderRows(bignumber, bignumSmaller),
+        'Complex, Complex': unorderedComplex,
       },
       compareUnits,
-      matrixAlgorithmSuite({
-        SS: matAlgo07xSSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      })
+      comparisonRows(typed, matrix, DenseMatrix, SparseMatrix)
     );
   }
 );

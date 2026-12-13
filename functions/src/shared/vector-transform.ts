@@ -5,14 +5,15 @@ import {
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { denseOfSize, sparseOfSize } from '@danielsimonjr/mathts-matrix/internal';
-import { isMatrix } from '../utils/is.js';
-import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
+  denseOfSize,
+  sparseOfSize,
   collectionSize,
   vectorMatrixEntries,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { isMatrix } from '../utils/is.js';
+import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** Matrix representation returned by native numerical transforms. */
 export type OutputMatrix =

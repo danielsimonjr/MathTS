@@ -162,60 +162,61 @@ import {
   boxForScalarConversion,
   BridgeDenseMatrix,
   BridgeSparseMatrix,
+  createCompatMapSlices,
+  createCtranspose,
+  createDet,
+  createDiag,
+  createDiagForCompat,
+  createDot,
+  createEigs,
+  createFlatten,
+  createIdentity,
+  createInv,
+  createInvForCompat,
+  createQr,
+  createReshape,
+  createSize,
+  createTranspose,
+  createUsolve,
+  createZeros,
+  createZerosAndOnes,
+  type BridgeMatrix,
+  unscaledDet,
+  registerUnaryDispatch,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { fractionPart } from '../shared/fraction-part.js';
 import FractionJS from 'fraction.js';
 import {
+  registerExactReductions,
+  exactReductions,
   add,
   arithmeticFactories,
   createAbs,
   createAddScalar,
   createCbrt,
   createCeil,
-  createCompare,
-  createCompatBridgeSum,
-  createCompatMapSlices,
   createCompatSqrt,
   createCompatSubtract,
   createCompatUnaryMinus,
-  createConj,
-  createCtranspose,
   createCube,
-  createDet,
-  createDiag,
-  createDiagForCompat,
   createDivide,
   createDivideScalar,
-  createDot,
   createDotDivide,
   createDotMultiply,
   createDotPow,
-  createEigs,
-  createEqual,
-  createEqualScalar,
   createExp,
   createExpm1,
   createFix,
-  createFlatten,
   createFloor,
   createGcd,
   createHypot,
-  createIdentity,
-  createIm,
-  createInv,
-  createInvForCompat,
   createInvmod,
-  createLarger,
-  createLargerEq,
   createLcm,
   createLog,
   createLog10,
   createLog1p,
   createLog2,
-  createMax,
-  createMean,
-  createMin,
   createMod,
   createMultiplyScalar,
   createNodeOperations,
@@ -223,9 +224,6 @@ import {
   createNthRoot,
   createNthRoots,
   createPow,
-  createQr,
-  createRe,
-  createReshape,
   createRound,
   createSelectedAdd,
   createSelectedDivide,
@@ -234,30 +232,34 @@ import {
   createSelectedMultiply,
   createSelectedXgcd,
   createSign,
-  createSize,
-  createSmaller,
-  createSmallerEq,
   createSqrt,
   createSquare,
   createSubtract,
   createSubtractScalar,
-  createSum,
-  createTranspose,
   createUnaryMinus,
   createUnaryPlus,
-  createUsolve,
-  createVariance,
   createXgcd,
-  createZeros,
-  createZerosAndOnes,
   factoryScope,
   fractionNumDen,
   multiply,
   registerCompatFactoryTypes,
-  type BridgeMatrix,
   type TypedBuilder,
-  unscaledDet,
 } from '@danielsimonjr/mathts-arithmetic/internal';
+import { createCompare } from '../relational/compare.js';
+import { createCompatBridgeSum, createSum } from '../statistics/sum.js';
+import { createConj } from '../complex/conj.js';
+import { createEqual } from '../relational/equal.js';
+import { createEqualScalar } from '../relational/equalScalar.js';
+import { createIm } from '../complex/im.js';
+import { createLarger } from '../relational/larger.js';
+import { createLargerEq } from '../relational/largerEq.js';
+import { createMax } from '../statistics/max.js';
+import { createMean } from '../statistics/mean.js';
+import { createMin } from '../statistics/min.js';
+import { createRe } from '../complex/re.js';
+import { createSmaller } from '../relational/smaller.js';
+import { createSmallerEq } from '../relational/smallerEq.js';
+import { createVarianceDdof, createVariance } from '../statistics/variance.js';
 import { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js';
 import type { MathNode } from '@danielsimonjr/mathts-expression';
 import {
@@ -278,7 +280,6 @@ import {
 
 import { runWithConfig } from '../config-api.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
-import { registerUnaryDispatch } from '@danielsimonjr/mathts-matrix/internal';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import type {
   PublicDet,
@@ -419,9 +420,16 @@ const bitNot = createBitNot(factoryScope as Parameters<typeof createBitNot>[0]);
 
 // complex (activated factories — superseded by typed/complex; kept internal for factoryScope wiring)
 const arg = createArg(factoryScope as Parameters<typeof createArg>[0]);
-const conj = arithmeticFactories.conj;
-const im = arithmeticFactories.im;
-const re = arithmeticFactories.re;
+function activate<D, T>(creator: ((deps: D) => T) & { fn: string }): T {
+  const value = creator(factoryScope as D);
+  factoryScope[creator.fn] = value;
+  return value;
+}
+
+activate(createEqualScalar);
+const conj = activate(createConj);
+const im = activate(createIm);
+const re = activate(createRe);
 
 // logical (activated factory — superseded by typed/logical; kept internal for factoryScope wiring)
 const not = createNot(factoryScope as Parameters<typeof createNot>[0]);
@@ -724,7 +732,7 @@ import { createCumSum } from '../statistics/cumsum.js';
 // --- Activate tier 4 ---
 
 // relational (needed by others)
-export const factory_equal = arithmeticFactories.equal;
+export const factory_equal = activate(createEqual);
 
 // isInteger needs `equal` — the real factory replaces the tier-3 inline stub
 export const isInteger = createIsInteger(factoryScope as Parameters<typeof createIsInteger>[0]);
@@ -781,7 +789,7 @@ factoryScope.bernoulli = bernoulli_factory;
 export const zpk2tf = createZpk2tf(factoryScope as Parameters<typeof createZpk2tf>[0]);
 factoryScope.zpk2tf = zpk2tf;
 
-export const factory_sum = arithmeticFactories.sum;
+export const factory_sum = activate(createSum);
 
 // algebra/sparse
 export const csCounts = createCsCounts(factoryScope as Parameters<typeof createCsCounts>[0]);
@@ -835,7 +843,7 @@ import { createTo } from '../unit/to.js';
 // --- Activate tier 5 ---
 
 // relational (needed by later tiers)
-export const factory_compare = arithmeticFactories.compare;
+export const factory_compare = activate(createCompare);
 
 // compareText (activated factory — superseded by typed/relational; kept internal for factoryScope wiring)
 const compareText = createCompareText(factoryScope as Parameters<typeof createCompareText>[0]);
@@ -845,13 +853,13 @@ factoryScope.compareText = compareText;
 const deepEqual = createDeepEqual(factoryScope as Parameters<typeof createDeepEqual>[0]);
 factoryScope.deepEqual = deepEqual;
 
-export const factory_larger = arithmeticFactories.larger;
+export const factory_larger = activate(createLarger);
 
-export const factory_largerEq = arithmeticFactories.largerEq;
+export const factory_largerEq = activate(createLargerEq);
 
-export const factory_smaller = arithmeticFactories.smaller;
+export const factory_smaller = activate(createSmaller);
 
-export const factory_smallerEq = arithmeticFactories.smallerEq;
+export const factory_smallerEq = activate(createSmallerEq);
 
 // unequal (activated factory — superseded by typed/relational; kept internal for factoryScope wiring)
 const unequal = createUnequal(factoryScope as Parameters<typeof createUnequal>[0]);
@@ -1019,9 +1027,9 @@ export const gamma = createGamma(factoryScope as Parameters<typeof createGamma>[
 factoryScope.gamma = gamma;
 
 // statistics
-export const factory_max = arithmeticFactories.max;
+export const factory_max = activate(createMax);
 
-export const factory_min = arithmeticFactories.min;
+export const factory_min = activate(createMin);
 
 // trigonometry
 export const factory_hypot = createHypot(factoryScope as Parameters<typeof createHypot>[0]);
@@ -1480,14 +1488,23 @@ factoryScope.csSpsolve = csSpsolve;
 export const intersect = createIntersect(factoryScope as Parameters<typeof createIntersect>[0]);
 factoryScope.intersect = intersect;
 
-export const factory_mean = arithmeticFactories.mean;
+export const factory_mean = activate(createMean);
 
 export const median = createMedian(
   factoryScope as Parameters<typeof createMedian>[0]
 ) as PublicMedian;
 factoryScope.median = median;
 
-export const factory_variance = arithmeticFactories.variance;
+export const factory_variance = activate(createVariance);
+registerExactReductions({
+  ...exactReductions('variance'),
+  sum: factory_sum,
+  mean: factory_mean,
+  min: factory_min,
+  max: factory_max,
+  variance: factory_variance,
+  varianceDdof: createVarianceDdof(factoryScope as Parameters<typeof createVarianceDdof>[0]),
+});
 
 export const quantileSeq = createQuantileSeq(
   factoryScope as Parameters<typeof createQuantileSeq>[0]

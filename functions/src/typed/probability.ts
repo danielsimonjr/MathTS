@@ -33,6 +33,9 @@ import {
   boxForScalarConversion,
   denseOfSize,
   sparseOfSize,
+  collectionSize,
+  dimensionNumber,
+  type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   bigintToNumber,
@@ -46,12 +49,7 @@ import {
 import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { Fraction } from '@danielsimonjr/mathts-core';
-import {
-  collectionSize,
-  dimensionNumber,
-  factorySignatures,
-  type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+import { factorySignatures } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   factorialBigInt,
   fallingProductBigInt,

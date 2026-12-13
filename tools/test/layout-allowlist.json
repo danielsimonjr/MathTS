@@ -32,6 +32,10 @@
       "reason": "Embedded help mirrors the combinatorics factories.",
       "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
     },
+    "complex": {
+      "reason": "Embedded help mirrors the complex factories.",
+      "paths": ["expression/src/embeddedDocs/function/complex", "functions/src/complex"]
+    },
     "core": {
       "reason": "Documentation, embedded help and benchmarks mirror the core package.",
       "paths": ["core", "docs/core", "expression/src/embeddedDocs/core", "tools/benchmark/core"]

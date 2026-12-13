@@ -3,7 +3,7 @@
  * and partial correlation (gap-analysis 2026-11-04, Batch A).
  */
 import { divideByScale, powerOfTwoScaleOf, squareSumsKeepDigits } from '@danielsimonjr/mathts-core';
-import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
+import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 
 type SampleArray = readonly number[] | Float64Array;

@@ -6,7 +6,7 @@ import {
 import {
   isBadLuFactorPivot,
   LUSOLVE_SINGULAR_MESSAGE,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 
 interface DenseMatrix {
   _data: unknown[][];

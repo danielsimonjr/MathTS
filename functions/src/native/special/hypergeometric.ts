@@ -17,10 +17,7 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import {
-  vectorCoordinates,
-  type ScientificVector,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 
 /** Hard cap on the number of series terms accumulated. */
 const MAX_TERMS = 500;

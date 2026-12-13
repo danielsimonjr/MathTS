@@ -4,7 +4,7 @@ import {
   numberVector,
   type VectorMatrix,
   vectorMatrixEntries,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 /**
  * Digital filter design + application (Wave D / remaining). FIR window design
  * (`firwin`), IIR Butterworth design (`butter`), the direct-form filter (`lfilter`),

@@ -20,7 +20,7 @@ import {
   defineRemovedVectorsGetter,
   determinantFromPivots,
   isLargeNumericSquare,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { isFraction } from '@danielsimonjr/mathts-core/internal';
 import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
 import { DenseMatrix, lu, eig, balanceForEig } from '@danielsimonjr/mathts-matrix';

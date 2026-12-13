@@ -16,7 +16,7 @@ import {
   numberVector,
   type VectorMatrix,
   vectorMatrixEntries,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from './filter-design.js';
 import { convDirect } from './conv.js';

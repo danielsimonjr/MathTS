@@ -18,13 +18,11 @@ import { unaryVectorTransform } from '../shared/vector-transform.js';
 import { rankdata } from '../native/stats/moments.js';
 import {
   hasNaN,
-  mean as _mean,
   numberVector,
   readSkip,
-  std as _std,
-  sum as _sum,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { mean as _mean, std as _std, sum as _sum } from '@danielsimonjr/mathts-arithmetic/internal';
 import { deviationSums, scaledDeviationSums } from '@danielsimonjr/mathts-core/factory-substrate';
 import { quantileSeq as _quantileSeqRaw } from '../factories/index.js';
 import { studentTCDF as _studentTCDF } from '../native/stats/distribution-functions.js';

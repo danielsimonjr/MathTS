@@ -20,7 +20,7 @@
  * `alpha=α`.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
+import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { cholesky } from '../../typed/matrix-ops.js';
 

@@ -3,7 +3,7 @@
  *
  * @packageDocumentation
  */
-import { numberVector } from '@danielsimonjr/mathts-arithmetic/internal';
+import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
 
 type Vec = readonly number[] | Float64Array;
 

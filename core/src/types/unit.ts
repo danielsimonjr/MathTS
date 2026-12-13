@@ -26,7 +26,6 @@
 export {
   Unit,
   createUnitClass,
-  unitDependencies,
   unitReadingSearchSteps,
   MAX_UNIT_STRING_LENGTH,
 } from './unit/index.js';

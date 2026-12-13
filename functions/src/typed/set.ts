@@ -18,10 +18,9 @@
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
-import { isNumberMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
+import { isNumberMatrix, denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixResult } from '../shared/vector-transform.js';
 import { flatten as flattenArray } from '@danielsimonjr/mathts-core/internal';
-import { denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import { compareNatural } from './relational.js';
 
 // =============================================================================

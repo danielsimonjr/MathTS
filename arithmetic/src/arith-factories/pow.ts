@@ -10,7 +10,7 @@ import {
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fractionNumDen } from './fraction-num.js';
 import { Fraction, rationalPow, type BigNumber } from '@danielsimonjr/mathts-core';
-import { powBigNumberWith } from '../complex-promotion.js';
+import { powBigNumberWith } from '../arithmetic-promotion.js';
 
 // Type definitions for pow
 interface BigNumberType {

@@ -1,13 +1,6 @@
-import { factory, deepMap } from '@danielsimonjr/mathts-core/internal';
-import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { BridgeMatrix as Matrix } from '../bridge-matrix.js';
-import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
-
-// Type definitions for real part operation
-interface ComplexType {
-  re: number;
-}
-
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { complexRows } from '@danielsimonjr/mathts-matrix/internal';
 interface ReDependencies {
   typed: TypedFunction;
 }
@@ -43,15 +36,5 @@ export const createRe = /* #__PURE__ */ factory(name, dependencies, ({ typed }: 
    *            A complex number or array with complex numbers
    * @return {number | BigNumber | Array | Matrix} The real part of x
    */
-  return typed(name, {
-    'number | BigNumber | Fraction': (
-      x: number | BigNumber | Fraction
-    ): number | BigNumber | Fraction => x,
-    Complex: (x: ComplexType): number => x.re,
-    'Array | Matrix': typed.referToSelf(
-      (self: TypedFunction) =>
-        (x: unknown[] | Matrix): unknown[] | Matrix =>
-          deepMap(x, self) as unknown[] | Matrix
-    ),
-  });
+  return complexRows(typed, name);
 });

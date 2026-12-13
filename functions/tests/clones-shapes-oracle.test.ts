@@ -13,11 +13,11 @@ import {
   matrix,
   bignumber,
 } from '../src/factories/index.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
-  factoryScope,
   isLargeNumericSquare,
   NATIVE_MATRIX_THRESHOLD,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { createIndexClass } from '@danielsimonjr/mathts-core/factory-substrate';
 import { matrixFromVectorList } from '../src/matrix/from-vectors.js';
 

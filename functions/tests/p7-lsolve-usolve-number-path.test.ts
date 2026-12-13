@@ -6,7 +6,8 @@
 import { describe, it, expect } from 'vitest';
 import { Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { bignumber, complex, lsolve, lusolve, matrix, usolve } from '../src/factories/index.js';
-import { createUsolve, factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
+import { createUsolve } from '@danielsimonjr/mathts-matrix/internal';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { createLsolve } from '../src/algebra/solver/lsolve.js';
 import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 

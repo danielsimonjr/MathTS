@@ -53,8 +53,8 @@ import {
   factoryScope,
   matrixWithNumber,
   nativeRoundingResult,
-  type BridgeMatrix,
 } from '@danielsimonjr/mathts-arithmetic/internal';
+import { type BridgeMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
 

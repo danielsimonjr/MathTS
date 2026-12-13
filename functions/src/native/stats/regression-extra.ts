@@ -1,4 +1,4 @@
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 /**
  * Ordinary least-squares regression (Wave D / regression primitives).

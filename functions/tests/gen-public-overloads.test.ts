@@ -19,7 +19,7 @@ const GENERATED = join(FUNCTIONS_DIR, 'types/public-overloads.generated.d.ts');
 
 /** Files that the script reads from every root, to check that the public option types agree. */
 const OPTION_FILES = [
-  '../arithmetic/src/numeric-data.ts',
+  '../matrix/src/reduction-input.ts',
   'types/stat-reduce-options.d.ts',
   'src/factories/evaluate.ts',
   'types/physics-evaluate-options.d.ts',
@@ -42,7 +42,7 @@ type Run = { out: string; error: string };
 function generate(source: string, entry: Record<string, unknown>): Run {
   const root = join(scratch, `root-${counter++}`);
   mkdirSync(join(root, 'src/typed'), { recursive: true });
-  mkdirSync(join(root, '../arithmetic/src'), { recursive: true });
+  mkdirSync(join(root, '../matrix/src'), { recursive: true });
   mkdirSync(join(root, 'src/factories'), { recursive: true });
   mkdirSync(join(root, 'types'), { recursive: true });
   for (const file of OPTION_FILES) copyFileSync(join(FUNCTIONS_DIR, file), join(root, file));
@@ -208,10 +208,7 @@ describe('gen-public-overloads: leadingOverloads', () => {
   });
 
   it('the committed det block keeps its two number[][] lines ahead of the generic line', () => {
-    const text = readFileSync(
-      join(FUNCTIONS_DIR, '../arithmetic/src/overloads.generated.ts'),
-      'utf8'
-    );
+    const text = readFileSync(GENERATED, 'utf8');
     const start = text.indexOf('export interface DetCallable {');
     const lines = text
       .slice(start, text.indexOf('\n}\n', start))

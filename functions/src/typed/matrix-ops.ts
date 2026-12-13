@@ -43,13 +43,14 @@ import {
 import { mathTyped, BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import {
   collectionSize,
-  factoryScope,
   isNumberMatrix,
   sparseToArray,
   squareOrder,
   type SparseLike,
-} from '@danielsimonjr/mathts-arithmetic/internal';
-import { denseOfSize, sparseOfSize } from '@danielsimonjr/mathts-matrix/internal';
+  denseOfSize,
+  sparseOfSize,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

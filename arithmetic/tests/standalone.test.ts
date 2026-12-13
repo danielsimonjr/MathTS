@@ -8,6 +8,11 @@ import {
   gcd,
   lcm,
   mean,
+  min,
+  max,
+  std,
+  dot,
+  compare,
   norm,
   pow,
   sqrt,
@@ -29,6 +34,27 @@ describe('arithmetic without the host', () => {
         0
       )
     ).toEqual([4, 6]);
+  });
+  it('keeps exact extrema, scalar types and complex deviations without host registration', () => {
+    const x = new Fraction(1, 4);
+    const y = new Fraction(3, 4);
+    expect(min([y, x])).toBe(x);
+    expect(max([x, y])).toBe(y);
+    expect(sum([x, y])).toEqual(new Fraction(1));
+    expect(compare([x], [y])).toEqual([new Fraction(-1)]);
+    expect(() => min([new Complex(1, 2), 1])).toThrow(
+      'Cannot calculate min, no ordering relation is defined for complex numbers (type: number, value: 1)'
+    );
+    expect(std([new Complex(1, 2), new Complex(3, 4)])).toBe(2);
+    expect(String(dot([9007199254740993n, 1n], [1n, 1n]))).toBe('9007199254740994');
+  });
+  it('handles NaN and unit errors before host activation', () => {
+    const half = new Fraction(1, 2);
+    expect(min([NaN, half], 0)).toBe(half);
+    expect(max([NaN, new Complex(1, 2)])).toBeNaN();
+    const quantities = [new Unit(1, 'm'), new Unit(1, 's')];
+    expect(() => min(quantities)).toThrow('Cannot compare units with different base');
+    expect(() => mean(quantities)).toThrow('Cannot add/subtract units with different dimensions');
   });
   it('uses the comparison, rounding and inverse factories', () => {
     expect(equal([1, 2], 1)).toEqual([true, false]);

@@ -33,7 +33,6 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import {
   collectionSize,
-  factoryScope,
   matrixRows,
   pivotTolerance,
   squareOrder,
@@ -41,7 +40,8 @@ import {
   type ScientificVector,
   type VectorMatrix,
   vectorCoordinates,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   binaryVectorTransform,
   matrixResult,

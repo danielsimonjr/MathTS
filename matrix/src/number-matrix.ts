@@ -18,11 +18,11 @@ import {
   type DecompositionMatrixInput,
   type DenseMatrix,
   type SparseMatrix,
-} from '@danielsimonjr/mathts-matrix';
-import { collectionSize } from '@danielsimonjr/mathts-matrix/internal';
+} from './index.js';
+import { collectionSize } from './collection-shape.js';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isMatrix } = factoryChecks;
-export { isNumberMatrix, collectionSize } from '@danielsimonjr/mathts-matrix/internal';
+export { isNumberMatrix, collectionSize } from './collection-shape.js';
 
 /**
  * Checks that a 2-D array is rectangular, with the message of the numeric backend.

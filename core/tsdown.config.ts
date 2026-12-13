@@ -25,9 +25,9 @@ export default defineConfig({
   fixedExtension: false,
   // tsup (esbuild) dropped JSDoc from the JS output; tsc already carries it into the .d.ts.
   outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
+  // Internal consumers share the public numeric constructors through ESM package exports.
+  deps: { neverBundle: ['@danielsimonjr/mathts-core', '@danielsimonjr/mathts-core/internal'] },
   clean: true,
   sourcemap: true,
-  // Compact whitespace while preserving function names used by serialized worker kernels.
-  minify: { compress: false, mangle: false, codegen: { legalComments: 'inline' } },
   define: { __PKG_VERSION__: JSON.stringify(version) },
 });

@@ -5,7 +5,7 @@ import {
   createSolveNumberOps,
   createSolveValidation,
   type SolveNumberOps,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 
 // Type definitions
 interface MatrixConstructor {

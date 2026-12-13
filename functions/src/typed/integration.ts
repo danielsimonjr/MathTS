@@ -46,7 +46,7 @@
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { isDeterministic, pairwiseSum } from '@danielsimonjr/mathts-core';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { assertLoopOrder } from '../utils/limits.js';
 import { parameterName, readParameterList } from '@danielsimonjr/mathts-core/factory-substrate';
 

@@ -18,7 +18,7 @@ import {
   normalizationFromSecondArg,
   type ScientificVector,
   vectorCoordinates,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { unaryVectorTransform } from '../shared/vector-transform.js';
 import { mathTyped, neumaierCumsum, norm2, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';

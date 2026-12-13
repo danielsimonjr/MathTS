@@ -1,4 +1,4 @@
-import { BigNumber, isBigNumber } from '../../types/bignumber.js';
+import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 
 /**
  * The members of a BigNumber that the floored remainder uses. The BigNumber of

@@ -13,8 +13,18 @@ import {
   type NumericScalar,
 } from '@danielsimonjr/mathts-core';
 
-import { binaryRows, type BinaryFn } from '@danielsimonjr/mathts-matrix/internal';
+import { binaryRows, type BinaryFn } from './collection-rows.js';
 export type { BinaryFn };
+
+import {
+  createMatAlgo03xDSf,
+  createMatAlgo05xSfSf,
+  createMatAlgo07xSSf,
+  createMatAlgo12xSfs,
+  createMatrixAlgorithmSuite,
+  type AlgorithmFunction,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 type UnitSiLike = {
   equalBase(o: unknown): boolean;
@@ -136,4 +146,24 @@ export function collectionBinaryRows(
     return collectionBinary(name)(a, b);
   };
   return binaryRows(call);
+}
+
+/** Dense and sparse signatures for a scalar comparison, with broadcasting. */
+export function comparisonRows(
+  typed: TypedFunction,
+  matrix: Parameters<typeof createMatrixAlgorithmSuite>[0]['matrix'],
+  DenseMatrix: Parameters<typeof createMatAlgo12xSfs>[0]['DenseMatrix'],
+  SparseMatrix?: Parameters<typeof createMatAlgo07xSSf>[0]['SparseMatrix'],
+  elop?: Parameters<ReturnType<typeof createMatrixAlgorithmSuite>>[0]['elop']
+): ReturnType<ReturnType<typeof createMatrixAlgorithmSuite>> {
+  const suite = createMatrixAlgorithmSuite({ typed, matrix });
+  const SS = SparseMatrix
+    ? createMatAlgo07xSSf({ typed, SparseMatrix })
+    : createMatAlgo05xSfSf({ typed });
+  return suite({
+    elop,
+    SS: SS as unknown as AlgorithmFunction,
+    DS: createMatAlgo03xDSf({ typed }) as unknown as AlgorithmFunction,
+    Ss: createMatAlgo12xSfs({ typed, DenseMatrix }) as unknown as AlgorithmFunction,
+  });
 }

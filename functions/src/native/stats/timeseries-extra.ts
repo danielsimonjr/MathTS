@@ -10,11 +10,8 @@ import {
   powerOfTwoScaleOf,
   SQUARES_SAFE_MIN,
 } from '@danielsimonjr/mathts-core';
-import {
-  mean as _mean,
-  numberVector,
-  type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 import { unaryVectorTransform, type OutputMatrix } from '../../shared/vector-transform.js';
 

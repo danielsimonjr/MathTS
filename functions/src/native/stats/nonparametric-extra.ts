@@ -11,7 +11,7 @@ import {
   numberVector,
   vectorMatrixEntries,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector } from '../../shared/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { medianOf as median } from './robust-stats.js';

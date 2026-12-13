@@ -42,7 +42,7 @@ import {
   vectorMatrixEntries,
   type VectorMatrix,
   numberVector,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;

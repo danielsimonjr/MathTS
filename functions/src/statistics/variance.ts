@@ -1,3 +1,4 @@
+import { accumulateScalars } from '@danielsimonjr/mathts-matrix/internal';
 import { deepForEach, factory } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsBigNumber as isBigNumber,
@@ -65,20 +66,10 @@ function sumOfSquaredDeviations(
 ): { sum: unknown; num: number } {
   const { add, subtract, multiply, divide, conj, re, parseNumberWithConfig } = ops;
   const toValue = (v: unknown): unknown => (typeof v === 'string' ? parseNumberWithConfig(v) : v);
-  let sum: unknown;
-  let num = 0;
-  deepForEach(array, function (value: unknown) {
-    try {
-      const x = toValue(value);
-      sum = sum === undefined ? x : add(sum, x);
-      num++;
-    } catch (err) {
-      throw improveErrorMessage(err, 'variance', value);
-    }
-  });
+  const { sum: total, num } = accumulateScalars(array, 'variance', add, parseNumberWithConfig);
   if (num === 0) throw new Error('Cannot calculate variance of an empty array');
-  const mean = divide(sum, num);
-  sum = undefined;
+  const mean = divide(total, num);
+  let sum: unknown;
   deepForEach(array, function (value: unknown) {
     const diff = subtract(toValue(value), mean);
     const sq = isComplex(diff) ? re(multiply(diff, conj(diff))) : multiply(diff, diff);

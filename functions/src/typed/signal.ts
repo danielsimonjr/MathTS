@@ -26,7 +26,7 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   windowFunctionCore,

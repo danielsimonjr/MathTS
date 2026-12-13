@@ -1,4 +1,4 @@
-import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
+import { densifyForSolver } from '../index.js';
 import {
   isArray,
   arraySize,

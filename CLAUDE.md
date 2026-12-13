@@ -149,7 +149,7 @@ Every package builds JS with tsdown and declarations with tsc: `tsdown src/index
 
 Everything remaining in `functions/src/` is reachable from `functions/src/index.ts` — there is **one** active code graph, not the old active/dormant split:
 
-- **Arithmetic** lives in `arithmetic/src/`. The root and the functions host re-export the same typed functions from `/internal`. The shared factory scope, activated arithmetic and `arith-factories/` creators live there.
+- **Arithmetic** lives in `arithmetic/src/`. The root and the functions host re-export the same typed functions from `/internal`. The shared factory scope, activated arithmetic and `arith-factories/` creators live there. Matrix solvers and collection helpers come from `@danielsimonjr/mathts-matrix/internal`. The functions host registers its statistics and relational factories when it loads.
 - **Trigonometry** lives in `trigonometry/src/`. Its root re-exports the typed operations from its own `/internal` entry. Functions imports those same objects and uses the internal factory creators. Shared collection kernels and the matrix bridge live in `matrix/src/` behind `/internal`.
 - **Typed functions** (`functions/src/typed/`): parallel-first implementations using `@danielsimonjr/mathts-core` typed dispatch (e.g. `statistics.ts`, `signal.ts`, `cas.ts`). Exported directly from `index.ts`.
 - **Activated mathjs factories** (`functions/src/factories/index.ts` + the category dirs it imports — `algebra/`, `type/`, `utils/`, etc.): factory-pattern functions that originated from the mathjs fork and have since been **wired into the live graph** via `factories/index.ts` (re-exported from `index.ts`). These ARE built and shipped.

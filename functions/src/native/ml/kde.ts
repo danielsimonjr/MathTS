@@ -17,7 +17,7 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import type { OutputMatrix } from '../../shared/vector-transform.js';
 
 import { stdFromSquaredDeviations } from '@danielsimonjr/mathts-core';

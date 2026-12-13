@@ -4,7 +4,8 @@ import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { ElementwiseLeaf, NumberTypedArray } from '@danielsimonjr/mathts-matrix/internal';
 export type { ElementwiseLeaf, NumberTypedArray };
 import type { StatReduceOptions } from './stat-reduce-options.js';
-import type { BridgeMatrix, MatrixValue, ExactData } from '@danielsimonjr/mathts-arithmetic/internal';
+import type { BridgeMatrix, MatrixValue } from '@danielsimonjr/mathts-matrix/internal';
+import type { ExactData } from '@danielsimonjr/mathts-arithmetic/internal';
 import type { PhysicsEvaluateOptions } from './physics-evaluate-options.js';
 
 export type Matrix = DenseMatrix | SparseMatrix;
@@ -34,7 +35,15 @@ export type { CosCallable, PublicCos } from '@danielsimonjr/mathts-trigonometry/
 
 export type { TanCallable, PublicTan } from '@danielsimonjr/mathts-trigonometry/internal';
 
-export type { DetCallable, PublicDet } from '@danielsimonjr/mathts-arithmetic/internal';
+export interface DetCallable {
+  (A: number[][]): number;
+  (A: readonly number[][]): number;
+  (a: number[] | Matrix): number | BigNumber | Complex;
+  (a: unknown): number | BigNumber | Complex;
+  readonly name: string;
+  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
+}
+export type PublicDet = DetCallable;
 
 export interface MedianCallable {
   (a: readonly number[] | readonly (readonly number[])[] | Matrix): number;

@@ -13,14 +13,15 @@ import {
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import type { BridgeDenseMatrix, BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { isMatrix } from '../../utils/is.js';
 import {
+  type BridgeDenseMatrix,
+  type BridgeSparseMatrix,
   assertNumberScalar,
   numberVector,
-  sum as _sum,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { isMatrix } from '../../utils/is.js';
+import { sum as _sum } from '@danielsimonjr/mathts-arithmetic/internal';
 
 type Vec = readonly number[] | Float64Array;
 

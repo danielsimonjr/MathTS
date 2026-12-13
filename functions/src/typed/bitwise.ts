@@ -18,9 +18,8 @@ import { rejectBigNumberShift } from '../bitwise/rightLogShift.js';
  * @packageDocumentation
  */
 
-import { collectionBinaryRows } from '@danielsimonjr/mathts-arithmetic/internal';
+import { collectionBinaryRows, mapEachLeaf } from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped, BigNumber } from '@danielsimonjr/mathts-core';
-import { mapEachLeaf } from '@danielsimonjr/mathts-matrix/internal';
 import {
   bitAnd as bitAndOp,
   bitOr as bitOrOp,

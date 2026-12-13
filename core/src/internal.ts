@@ -130,7 +130,42 @@ export type {
 // retires its own copy (Unit-merge Phase 3). `CoreUnit` is the value export; the
 // `Unit` *type* continues to come from `is.js`.
 export { createCompatUnitClass, exactUnitValueIn } from './types/unit/Unit.js';
-export { createUnitClass, unitDependencies, Unit as CoreUnit } from './types/unit/index.js';
+export { createUnitClass } from './types/unit/Unit.js';
+import {
+  addScalar,
+  subtractScalar,
+  multiplyScalar,
+  divideScalar,
+  pow,
+  abs,
+  fix,
+  round,
+  equal,
+  isNumeric,
+  number,
+  Complex,
+  I,
+  isComplex,
+} from '@danielsimonjr/mathts-core';
+import { defaultUnitDependencies } from './types/unit/dependencies.js';
+export { Unit as CoreUnit } from '@danielsimonjr/mathts-core';
+/** Reuse the public numeric constructors and operations for custom unit factories. */
+export const unitDependencies = defaultUnitDependencies({
+  addScalar,
+  subtractScalar,
+  multiplyScalar,
+  divideScalar,
+  pow,
+  abs,
+  fix,
+  round,
+  equal,
+  isNumeric,
+  number,
+  Complex,
+  I,
+  isComplex,
+});
 
 // Cold array/collection/map utilities (Bucket B slice 2), consolidated from the
 // duplicate copies formerly in expression/src/utils/{array,collection,map}.ts and

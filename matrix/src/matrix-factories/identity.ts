@@ -3,7 +3,7 @@ import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
+import { assertAllocSize } from '../allocation.js';
 import { dimensionNumber } from '../dimension-number.js';
 
 // Type definitions

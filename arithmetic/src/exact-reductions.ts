@@ -1,10 +1,8 @@
 /**
- * The factory functions that the typed functions call for input that is not plain numbers: the
- * exact reductions of `sum`, `mean` and the others, and the matrix `transpose`. The factory layer
- * imports the typed arithmetic module, so the typed module cannot import the factories itself. The factory
- * layer registers them once, when it is defined. This module is internal: it is not re-exported.
+ * Typed arithmetic reads these operations at call time. Standalone activation supplies
+ * scalar folds and matrix operations. The host can install its exact reduction factories
+ * later without replacing the typed functions that callers already hold.
  */
-
 /** A factory reduction, called with the arguments of the public function. */
 export type ExactReductionFn = (...args: unknown[]) => unknown;
 
@@ -25,7 +23,7 @@ export interface ExactReductions {
 const registered: { fns?: ExactReductions } = {};
 
 /**
- * Register the exact reductions. Called once by the factory layer.
+ * Install the exact operations for the active factory scope.
  *
  * @param fns - The factory reductions that the typed functions fall back to.
  */

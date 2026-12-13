@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { matrix, qr } from '../src/factories/index.js';
-import { createQr, factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
+import { createQr } from '@danielsimonjr/mathts-matrix/internal';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 const fixturePath = join(dirname(fileURLToPath(import.meta.url)), 'fixtures/p7-qr-golden.jsonl');
 

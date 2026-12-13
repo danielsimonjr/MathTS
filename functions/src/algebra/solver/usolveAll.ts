@@ -1,7 +1,7 @@
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { isZeroEntry } from '@danielsimonjr/mathts-core/factory-substrate';
-import { createSolveValidation } from '@danielsimonjr/mathts-arithmetic/internal';
+import { createSolveValidation } from '@danielsimonjr/mathts-matrix/internal';
 
 // Type definitions
 type ScalarValue = number | bigint | { re: number; im: number } | unknown;

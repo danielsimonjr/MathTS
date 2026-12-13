@@ -1,4 +1,4 @@
-import { dimensionNumber } from '@danielsimonjr/mathts-arithmetic/internal';
+import { dimensionNumber } from '@danielsimonjr/mathts-matrix/internal';
 import { assertAllocSize } from '../../utils/limits.js';
 
 // Recursive type for nested arrays

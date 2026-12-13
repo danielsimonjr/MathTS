@@ -4,8 +4,11 @@ import {
   createMatAlgo11xS0s,
   createMatAlgo14xDs,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { cscProduct } from '../sparse-product.js';
+import {
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
+  cscProduct,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isMatrix } = factoryChecks;
 import { multiplyMatrixEntries } from './matrix-product.js';

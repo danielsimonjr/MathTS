@@ -1,7 +1,7 @@
 import { factory, type ConfigOptions, bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
-import { sqrtBigNumberWith, sqrtNumberWith } from '../complex-promotion.js';
+import { sqrtBigNumberWith, sqrtNumberWith } from '../arithmetic-promotion.js';
 
 interface UnitType {
   pow(value: number): UnitType;

@@ -2,8 +2,8 @@
 import type { Complex, Fraction, BigNumber, Dual, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { ElementwiseLeaf, NumberTypedArray } from '@danielsimonjr/mathts-matrix/internal';
-import type { StatReduceOptions } from './numeric-data.js';
-import type { BridgeMatrixValue as MatrixValue } from './bridge-matrix.js';
+import type { StatReduceOptions } from '@danielsimonjr/mathts-matrix/internal';
+import type { MatrixValue } from '@danielsimonjr/mathts-matrix/internal';
 type Matrix = DenseMatrix | SparseMatrix;
 /** A flat or nested array of exact values of one type, for the element-typed reduction overloads. */
 export type ExactData<T> = readonly T[] | readonly (readonly T[])[];
@@ -250,18 +250,6 @@ export interface StdCallable {
 }
 /** Public type of the typed std operation. */
 export type PublicStd = StdCallable;
-
-/** Scalar and collection call signatures for det. */
-export interface DetCallable {
-  (A: number[][]): number;
-  (A: readonly number[][]): number;
-  (a: number[] | Matrix): number | BigNumber | Complex;
-  (a: unknown): number | BigNumber | Complex;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-/** Public type of the typed det operation. */
-export type PublicDet = DetCallable;
 
 /** Scalar and collection call signatures for sinh. */
 export interface SinhCallable {

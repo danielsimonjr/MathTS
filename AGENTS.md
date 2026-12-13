@@ -97,9 +97,9 @@ input-position param types). Trust the **export surface in
 | Vector transforms and fraction parts                                                       | `functions/src/shared/`                                                                         |
 | Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate`                 |
 | Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                                     |
-| Typed arithmetic, factory scope, matrix input checks, promotion and sparse products        | `arithmetic/src/` and `arithmetic/src/arith-factories/` via the package root and `/internal`    |
+| Typed arithmetic, factory scope and arithmetic promotion                                   | `arithmetic/src/` and `arithmetic/src/arith-factories/` via the package root and `/internal`    |
 | Typed trigonometry and leaf factories                                                      | `trigonometry/src/` and `trigonometry/src/trig-factories/` via the package root and `/internal` |
-| Matrix bridge, sparse adapter and unary collection kernels                                 | `matrix/src/` via `@danielsimonjr/mathts-matrix/internal`                                       |
+| Matrix factories, solvers, bridge, input checks, sparse products and collection kernels    | `matrix/src/` via `@danielsimonjr/mathts-matrix/internal`                                       |
 | Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                                   |
 | **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                                        |
 | **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `functions/src/gpu/`                                                                            |

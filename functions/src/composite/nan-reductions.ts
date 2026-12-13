@@ -3,7 +3,7 @@ import {
   finiteNumbers,
   reduceNumericMatrix,
   type NumericVectorInput,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 
 /** `median` with NaN omitted (`numpy.nanmedian`). A `dim` reduces along that axis. */
 export function nanmedian(x: NumericVectorInput | number[][], dim?: number): number | number[] {

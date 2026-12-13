@@ -3,7 +3,7 @@ import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isMatrix } = factoryChecks;
 import { arraySize, isInteger, factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
+import { assertAllocSize } from '../allocation.js';
 
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 

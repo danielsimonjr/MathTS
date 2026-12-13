@@ -7,17 +7,16 @@ import {
   medianInPlace,
   medianNumbers,
 } from '@danielsimonjr/mathts-core/factory-substrate';
+import { exactOrder, flattenForStatistics } from './numeric-data.js';
 import {
-  exactOrder,
   finiteNumbers,
-  flattenForStatistics,
-  improveErrorMessage,
   isFloatTyped,
   numberGrid,
   reduceNumericMatrix,
   type FloatTyped,
   type StatReduceOptions,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { improveErrorMessage } from './improveErrorMessage.js';
 import { arrayHasNaN } from '../utils/sort-numbers.js';
 
 // Type definitions for median

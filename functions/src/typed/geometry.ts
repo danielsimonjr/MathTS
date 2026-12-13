@@ -16,10 +16,7 @@ import {
   vectorResult,
   type OutputMatrix,
 } from '../shared/vector-transform.js';
-import {
-  vectorCoordinates,
-  type ScientificVector,
-} from '@danielsimonjr/mathts-arithmetic/internal';
+import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   mathTyped,
