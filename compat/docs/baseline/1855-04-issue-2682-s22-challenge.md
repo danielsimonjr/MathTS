@@ -3,7 +3,7 @@
 Refs #2682, Refs #1855
 
 Scope audited: `git diff origin/main...b9808bde0` (7 files, pure move of `decimate`
-from `native/signal/spectral-peaks.ts` to `composite/signal-filter-extra.ts`).
+from the spectral peaks module (now `signal/spectral-peaks.ts`) to `composite/signal-filter-extra.ts`).
 
 Checks:
 

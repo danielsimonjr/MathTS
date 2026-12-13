@@ -5,9 +5,12 @@
  *
  * @packageDocumentation
  */
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { signalVectorFunction } from '../../shared/vector-transform.js';
-import { assertAllocSize } from '../../utils/limits.js';
+import {
+  assertAllocSize,
+  numberVector,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { signalVectorFunction } from '../shared/vector-transform.js';
 
 type Vec = readonly number[] | Float64Array;
 const TWO_PI = 2 * Math.PI;

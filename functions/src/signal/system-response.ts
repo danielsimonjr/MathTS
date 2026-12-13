@@ -7,13 +7,16 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { lfilter, realPolyMul } from './filter-design.js';
 import type { ComplexNumber } from './fft.js';
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { binaryVectorTransform } from '../../shared/vector-transform.js';
+import {
+  assertAllocSize,
+  numberVector,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { binaryVectorTransform } from '../shared/vector-transform.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { assertAllocSize } from '../../utils/limits.js';
 import { complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 
 type Vec = readonly number[] | Float64Array;
