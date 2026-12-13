@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import * as mathjsNamed from 'mathjs';
 import * as compatNamed from '../src/index.js';
 import { isMathjsIdentifierValue, createCompatGeometry } from '../src/mathjs-geometry-parity.js';
-import { toMathjsTypedError } from '../src/mathjs-typed-errors.js';
+import { toMathjsTypedError } from '../src/errors/mathjs-typed-errors.js';
 
 /**
  * The typed-error boundary that the geometry functions share with every compat function

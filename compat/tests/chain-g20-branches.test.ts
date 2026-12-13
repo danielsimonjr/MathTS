@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { chainTypedFromInstance, createChain } from '../src/chain-create.js';
+import { chainTypedFromInstance, createChain } from '../src/instance/chain-create.js';
 
 describe('G20 chain implementation branches (#1575)', () => {
   it('chainTypedFromInstance rejects non-typed values', () => {

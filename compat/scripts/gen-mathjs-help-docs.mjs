@@ -7,7 +7,9 @@ import { runGenerator } from './generated-file.mjs';
 
 const require = createRequire(import.meta.url);
 const mathjsDirectory = dirname(require.resolve('mathjs/package.json'));
-const output = fileURLToPath(new URL('../src/mathjs-docs-15.3.0.generated.ts', import.meta.url));
+const output = fileURLToPath(
+  new URL('../src/help/mathjs-docs-15.3.0.generated.ts', import.meta.url)
+);
 
 // Eight tokens share a control byte. A set bit encodes a 12-bit backward distance
 // and a four-bit match length in two bytes. A clear bit encodes a literal byte.

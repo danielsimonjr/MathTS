@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { isMatrix } from '@danielsimonjr/mathts-matrix';
-import { complexJsAtan, complexJsAcot } from '../src/complex-js-trig.js';
+import { complexJsAtan, complexJsAcot } from '../src/complex/complex-js-trig.js';
 
 const math = create(all);
 

@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import { bignumber } from '../../src/index.js';
 import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
-import { BigNumber } from '../../src/bignumber.js';
+import { BigNumber } from '../../src/bignumber/bignumber.js';
 import {
   createCompatBigNumberTrigWrap,
   DECIMAL_HYPERBOLIC_LIMIT,
-} from '../../src/compat-bignumber-trig.js';
+} from '../../src/bignumber/compat-bignumber-trig.js';
 
 describe('hyperbolic BigNumber cutoff', () => {
   const route = createCompatBigNumberTrigWrap(

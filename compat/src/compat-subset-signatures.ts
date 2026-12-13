@@ -1,7 +1,7 @@
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
-import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
-import { withMathjsErrors } from './error-mapping.js';
+import { createDefaultCompatRegistry } from './dispatch/compat-dispatch-registry.js';
+import { withMathjsErrors } from './errors/error-mapping.js';
 import { withLazyTypedSurface } from './function-metadata.js';
 import { keepSurface } from './mathjs-parity-g02.js';
 

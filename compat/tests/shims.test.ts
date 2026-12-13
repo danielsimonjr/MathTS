@@ -24,7 +24,7 @@ import {
   SQRT1_2,
   Infinity_,
   NaN_,
-} from '../src/shims.js';
+} from '../src/factories/shims.js';
 // #1853: the arithmetic functions are the named exports, the functions of the default
 // instance (built from the mathjs factories); shims.ts no longer holds its own copies.
 import {

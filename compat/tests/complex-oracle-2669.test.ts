@@ -6,7 +6,7 @@
  * NaN}: before this change the instance `sqrt`, `exp`, `log`, `abs` and `sign` of a Complex
  * differed from mathjs on 86 calls, because the mathjs factories call the prototype methods
  * and the compat class inherited the native kernels (IEEE signed zeros, scaled `hypot`). The
- * native kernels differ by design, so `CompatComplexBase` in `src/mathjs-complex-prototype.ts`
+ * native kernels differ by design, so `CompatComplexBase` in `src/complex/mathjs-complex-prototype.ts`
  * carries the complex.js formulas for those five methods.
  */
 import { describe, expect, it } from 'vitest';

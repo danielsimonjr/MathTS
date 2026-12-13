@@ -91,7 +91,7 @@ test('only compat test files and accompanying changelog fragments skip benchmark
 });
 
 test('only shim source changes bypass the native base-against-head comparison', () => {
-  const source = 'compat/src/instance-core.ts';
+  const source = 'compat/src/instance/instance-core.ts';
   const testCase = 'compat/tests/parity/bignumber-atan2-finite-rounding.test.ts';
   const changeset = '.changeset/compat-atan2.md';
   const fragment = 'changelog-fragments/compat-atan2.md';

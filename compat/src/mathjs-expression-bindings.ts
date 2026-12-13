@@ -3,7 +3,7 @@
  * Lives in compat so `functions` does not import `help` from a cycle with `evaluate`.
  */
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
-import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
+import { compatHelpDocForSearch, createCompatHelpClass } from './help/compat-help.js';
 
 type HelpResult = ReturnType<ReturnType<typeof createCompatHelpClass>['fromJSON']>;
 type HelpCtor = new (doc: unknown) => HelpResult;

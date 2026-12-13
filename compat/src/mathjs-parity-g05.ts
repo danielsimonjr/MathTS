@@ -1,6 +1,6 @@
 /** The MathJS-compatible ODE solver and the G05 linear algebra adapters. */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { instanceSymbols } from './instance-symbols.js';
+import { instanceSymbols } from './instance/instance-symbols.js';
 import { createTyped } from './mathjs-linalg/typed.js';
 import { compatLinalg } from './mathjs-linalg/index.js';
 import { createMathjsSolveODE } from './mathjs-solveode.js';

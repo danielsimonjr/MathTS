@@ -1,5 +1,5 @@
 import type { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { newOperatorGuard } from './constructors-without-new.js';
+import { newOperatorGuard } from './instance/constructors-without-new.js';
 
 type Constructors = typeof factory_compatBridge.constructors;
 

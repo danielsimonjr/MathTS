@@ -1,5 +1,5 @@
-import { createProjectedFactory as factory } from './compat-factory-boundary.js';
-import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
+import { createProjectedFactory as factory } from './factories/compat-factory-boundary.js';
+import { createDefaultCompatRegistry } from './dispatch/compat-dispatch-registry.js';
 import { createMathjsPartitionSelect } from './partition-select-core.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import { isNaN, isNumeric, partitionSelect } from '@danielsimonjr/mathts-functions';

@@ -1,13 +1,13 @@
 /**
  * #2669 part 1, compat-pow row: Complex^Complex on the compat instance against the
  * pinned mathjs 15.3.0, and the measured inputs where core `Complex#pow` differs (the
- * reason `compat/src/mathjs-compat-pow.ts` stays a port).
+ * reason `compat/src/complex/mathjs-compat-pow.ts` stays a port).
  */
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { all, create } from '../src/index.js';
-import { compatComplexPow } from '../src/mathjs-compat-pow.js';
+import { compatComplexPow } from '../src/complex/mathjs-compat-pow.js';
 
 const VALUES = [0, -0, 1, -1, 2, -0.5, 3000, -3001, 1e-300, Infinity, -Infinity, NaN, 1.5];
 

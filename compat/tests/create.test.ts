@@ -3,7 +3,7 @@ import * as oracle from 'mathjs';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
 import { mathjsNames } from '../src/parity-names.generated.js';
-import { COMPAT_INTERNAL_NAMES } from '../src/internal-names.generated.js';
+import { COMPAT_INTERNAL_NAMES } from '../src/instance/internal-names.generated.js';
 
 describe('compat create(all)', () => {
   it('exports the same selectable factories as mathjs', () => {

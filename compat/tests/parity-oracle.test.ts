@@ -1,7 +1,7 @@
 /**
  * compat parity guard — numpy oracle + functions cross-check.
  *
- * `compat/src/shims.ts` REIMPLEMENTS several homonyms independently of their
+ * `compat/src/factories/shims.ts` REIMPLEMENTS several homonyms independently of their
  * `functions`/`core` twins so it can pin mathjs semantics (e.g. the 2x2/3x3/LU
  * det, the Math.* trig wrappers, the Complex-method conj/re/im/arg). Those
  * independent bodies are allowlisted in

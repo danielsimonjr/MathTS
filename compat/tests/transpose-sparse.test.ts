@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { all, create } from '../src/index.js';
-import { transpose } from '../src/shims.js';
+import { transpose } from '../src/factories/shims.js';
 
 describe('compat transpose of a sparse matrix', () => {
   it('returns the transposed sparse matrix', () => {

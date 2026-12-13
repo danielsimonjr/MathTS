@@ -5,7 +5,7 @@
  * so a shim that tests with `instanceof` wraps the value again and loses its parts or digits.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { bignumber, complex, fraction } from '../src/shims.js';
+import { bignumber, complex, fraction } from '../src/factories/shims.js';
 
 type Core = typeof import('@danielsimonjr/mathts-core');
 let core2: Core;

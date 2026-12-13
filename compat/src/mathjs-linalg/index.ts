@@ -11,8 +11,8 @@ import {
   isNativeMatrix,
   promoteToCompatMatrix,
 } from '../compat-matrix-model.js';
-import { toMathjsError } from '../error-mapping.js';
-import { compatMatrixConstructors } from '../instance-symbols.js';
+import { toMathjsError } from '../errors/error-mapping.js';
+import { compatMatrixConstructors } from '../instance/instance-symbols.js';
 import { lazyScopeFunction } from './scope.js';
 import {
   isDense,

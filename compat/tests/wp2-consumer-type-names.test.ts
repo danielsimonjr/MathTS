@@ -192,7 +192,7 @@ describe('WP2 consumer-style type names (Refs #2484)', () => {
   });
 
   it('keeps MathJsStatic as the instance type (mathjs deprecated alias)', () => {
-    type Same = MathJsStatic extends import('../src/instance-core.js').MathJsInstance
+    type Same = MathJsStatic extends import('../src/instance/instance-core.js').MathJsInstance
       ? true
       : false;
     const same: Same = true;

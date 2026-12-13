@@ -26,7 +26,7 @@ import {
   runWithMathjsErrors,
   toMathjsError,
   withMathjsErrors,
-} from '../src/error-mapping.js';
+} from '../src/errors/error-mapping.js';
 
 /** The loose surface the cases call: mathjs and compat take the same calls. */
 interface Surface {

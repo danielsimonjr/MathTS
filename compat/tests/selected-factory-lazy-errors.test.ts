@@ -3,7 +3,7 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/f
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import { all, create, factory } from '../src/index.js';
-import { FACTORY_DIAGNOSTIC_ORDER } from '../src/factory-diagnostic-order.generated.js';
+import { FACTORY_DIAGNOSTIC_ORDER } from '../src/factories/factory-diagnostic-order.generated.js';
 
 const complete = mathjs.all as NonNullable<typeof mathjs.all>;
 

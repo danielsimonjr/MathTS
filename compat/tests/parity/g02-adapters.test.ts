@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 import { Fraction, Complex, BigNumber } from '@danielsimonjr/mathts-core';
-import { BigNumber as CompatBigNumber } from '../../src/bignumber.js';
+import { BigNumber as CompatBigNumber } from '../../src/bignumber/bignumber.js';
 import {
   createCompatArg,
   createCompatErfExpression,

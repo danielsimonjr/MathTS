@@ -1,7 +1,7 @@
 import * as oracle from 'mathjs';
 import { config as nativeConfig } from '@danielsimonjr/mathts-functions';
 import { describe, expect, it } from 'vitest';
-import { lazyDefaultObject } from '../src/lazy-default-object.js';
+import { lazyDefaultObject } from '../src/instance/lazy-default-object.js';
 
 describe('lazy default compatibility object', () => {
   it('creates one instance on the first read and preserves accessor receivers', () => {

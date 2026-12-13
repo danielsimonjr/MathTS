@@ -12,8 +12,8 @@
  * so a result is a matrix of the same class as `math.matrix(...)` returns.
  */
 import { resize } from '@danielsimonjr/mathts-core/internal';
-import * as allFactories from '../all-factories.js';
-import { compatMatrixConstructors } from '../instance-symbols.js';
+import * as allFactories from '../factories/all-factories.js';
+import { compatMatrixConstructors } from '../instance/instance-symbols.js';
 import {
   factory,
   hasFlag,

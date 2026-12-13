@@ -2,7 +2,7 @@ import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as oracle from 'mathjs';
 import { expect, it } from 'vitest';
-import { createInstanceBigNumberClass } from '../../src/compat-bignumber-instance.js';
+import { createInstanceBigNumberClass } from '../../src/bignumber/compat-bignumber-instance.js';
 
 it('sets Decimal constructor settings independently of math and native configuration', () => {
   const math = compat.create(compat.all, { precision: 12 });

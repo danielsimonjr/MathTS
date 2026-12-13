@@ -9,7 +9,7 @@ import {
   complexJsAsec,
   complexJsAsech,
   complexJsAtanh,
-} from '../src/complex-js-inverse-hyperbolic.js';
+} from '../src/complex/complex-js-inverse-hyperbolic.js';
 
 /**
  * Edge-coverage for the G08 complex.js inverse-hyperbolic adapters: the

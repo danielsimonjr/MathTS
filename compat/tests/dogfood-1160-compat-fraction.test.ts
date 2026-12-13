@@ -11,7 +11,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { fraction } from '../src/shims.js';
+import { fraction } from '../src/factories/shims.js';
 import { create as mjCreate, all as mjAll } from 'mathjs';
 
 /** The compat instance seen through the loose shape that this file needs. */

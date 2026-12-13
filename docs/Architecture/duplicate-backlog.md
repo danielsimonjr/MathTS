@@ -217,7 +217,7 @@ caps = 4, §1 `qr` = 1) — since resolved in §7 above. Dispositions:
   (functions→core, no cycle). One genuine merge; the rest are legitimate independence.
 - **Hot-path type guards → allowlisted** (is.ts policy): the class-adjacent / dispatch-adjacent
   `isX`/`typeOf` PLAIN definers in `core/src/types/*.ts`, `core/src/typed-function/mathts-typed.ts`,
-  `matrix/src/types/*.ts`, `compat/src/shims.ts`.
+  `matrix/src/types/*.ts`, `compat/src/factories/shims.ts`.
 - **Distinct-by-domain (same name, different function) → allowlisted:** `scatter` (sparse/plot/tensor),
   `area`/`histogram` (stats vs plot), `line` (svg vs mark), `derivative`/`jacobian` (autodiff vs CAS),
   `topologicalSort`/`dispatch` (workbook vs functions/parallel), `get`/`clone`/`format`/`reduce`/`norm2`/

@@ -11,9 +11,12 @@
  * mathjs 15.3.0 (`lib/esm/function/statistics/`) statement by statement, on the
  * dependencies of the instance kernel (see `mathjs-kernel.ts`).
  */
-import type { KernelResolver } from './compat-types.js';
+import type { KernelResolver } from './types/compat-types.js';
 import { createMathjsPartitionSelect } from './partition-select-core.js';
-import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
+import {
+  withMathjsDispatchOrder,
+  type DispatchRegistry,
+} from './dispatch/mathjs-dispatch-order.js';
 
 import {
   countNumberLeaves,

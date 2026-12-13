@@ -3,7 +3,7 @@ import { help as nativeHelp } from '@danielsimonjr/mathts-functions';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { describe, expect, it } from 'vitest';
 import { create, all, help } from '../src/index.js';
-import { createHelpClass } from '../src/native-factory-exports.js';
+import { createHelpClass } from '../src/factories/native-factory-exports.js';
 
 describe('JSON tags for compatibility Help values', () => {
   it('preserves MathJS field order across direct, expression and revived Help', () => {

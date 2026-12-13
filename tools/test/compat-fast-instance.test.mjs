@@ -13,10 +13,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const { create, all } = await import(pathToFileURL(join(ROOT, 'compat/dist/index.js')).href);
 
-// The cap has one source: compat/src/instance-layout.ts.
-const layoutSource = readFileSync(join(ROOT, 'compat/src/instance-layout.ts'), 'utf8');
+// The cap has one source: compat/src/instance/instance-layout.ts.
+const layoutSource = readFileSync(join(ROOT, 'compat/src/instance/instance-layout.ts'), 'utf8');
 const capMatch = /export const PROTOTYPE_LEVEL_CAP = (\d+);/.exec(layoutSource);
-assert.ok(capMatch, 'PROTOTYPE_LEVEL_CAP not found in compat/src/instance-layout.ts');
+assert.ok(capMatch, 'PROTOTYPE_LEVEL_CAP not found in compat/src/instance/instance-layout.ts');
 const CAP = Number(capMatch[1]);
 
 /** V8's limit: an object with more own properties is in dictionary mode. */

@@ -275,8 +275,8 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   `linalg/`, `statistics/`, `signal/`) contain
   **no implementation** — edit the source package they re-export, not these.
 - **Conflict-resistant shared files.** `compat/src/index.ts` is wiring only: the
-  function re-export list lives in `compat/src/function-reexports.ts` (one name
-  per line, sorted) and the wrappers in `compat/src/named-instance-exports.ts`;
+  function re-export list lives in `compat/src/factories/function-reexports.ts` (one name
+  per line, sorted) and the wrappers in `compat/src/factories/named-instance-exports.ts`;
   parity gap labels go into the per-issue JSON files under
   `compat/tests/parity/known-gaps/`, and changelog entries go into
   `changelog-fragments/`. Do not reintroduce hand-edited shared-list files —

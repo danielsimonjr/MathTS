@@ -5,7 +5,7 @@ import {
   asMathjsExpressionScopeValue,
   unwrapMathjsExpressionScopeValue,
 } from '../src/mathjs-factory-expression.js';
-import { remapMathjsSandboxEvaluateError } from '../src/mathjs-sandbox-errors.js';
+import { remapMathjsSandboxEvaluateError } from '../src/errors/mathjs-sandbox-errors.js';
 
 const math = create(all);
 

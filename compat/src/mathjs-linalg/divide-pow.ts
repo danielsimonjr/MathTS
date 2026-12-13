@@ -9,8 +9,8 @@
 import { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { arraySize } from '@danielsimonjr/mathts-core/internal';
 import type { runWithConfig } from '@danielsimonjr/mathts-functions';
-import { compatDecimalPow } from '../compat-bignumber-trig.js';
-import { compatComplexPow } from '../mathjs-compat-pow.js';
+import { compatDecimalPow } from '../bignumber/compat-bignumber-trig.js';
+import { compatComplexPow } from '../complex/mathjs-compat-pow.js';
 import { jsGreaterOrEqual } from './js-operators.js';
 import { createMatAlgo11xS0s, createMatAlgo14xDs } from './multiply.js';
 import { newDense } from './structure.js';

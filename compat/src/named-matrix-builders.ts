@@ -1,18 +1,18 @@
-import type { CompatVectorBuilder } from './collection-types.js';
+import type { CompatVectorBuilder } from './types/collection-types.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import {
   matrixFromColumns as nativeMatrixFromColumns,
   matrixFromRows as nativeMatrixFromRows,
 } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { compatMatrixConstructors } from './instance-symbols.js';
+import { compatMatrixConstructors } from './instance/instance-symbols.js';
 import { createCompatMatrixFromRows } from './mathjs-parity-1785-surfaces.js';
 import {
   installMathjsTypedErrors,
   isMathjsIdentifierValue,
   type TypedRegistryLike,
-} from './mathjs-typed-errors.js';
-import { matrix } from './shims.js';
+} from './errors/mathjs-typed-errors.js';
+import { matrix } from './factories/shims.js';
 
 function createVectorBuilder<T extends object>(name: string, native: T): CompatVectorBuilder & T {
   const typed = factory_compatBridge.createCompatTyped();
