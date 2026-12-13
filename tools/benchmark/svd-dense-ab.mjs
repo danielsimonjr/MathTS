@@ -6,7 +6,7 @@
 // the converted rows are allocated.
 //
 // Run with the expose-gc flag, from the repo root, after `bun run build` for matrix:
-//   node --expose-gc tools/benchmarks/svd-dense-ab.mjs [n] [reps]
+//   node --expose-gc tools/benchmark/svd-dense-ab.mjs [n] [reps]
 // Settings come from argv, then from environment variables:
 //   MATHTS_AB_N      matrix size            (default 500)
 //   MATHTS_AB_REPS   reps per arm           (default 5)

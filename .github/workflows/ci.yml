@@ -522,7 +522,7 @@ jobs:
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.compat_test_only != 'true'
         run: |
           node --test tools/test/sprint-baseline.test.mjs
-          node tools/benchmarks/sprint-baseline.mjs --check
+          node tools/benchmark/sprint-baseline.mjs --check
 
       # The self-test runs each gate with an injected slowdown (it must fail) and with the
       # A/A control (it must measure a ratio of about 1). It runs before the gates, so a broken

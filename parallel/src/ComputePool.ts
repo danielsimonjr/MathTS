@@ -327,7 +327,7 @@ export const DEFAULT_THRESHOLD_BY_OP: ThresholdByOp = {
 
   // Added 2026-07-04 (WS-2 completion): the five OpNames that were absent from
   // this map and silently rode the untested 50 000 global default. Benchmarked
-  // (tools/benchmarks/ws2-missing-ops.mjs, medians of 9 interleaved reps):
+  // (tools/benchmark/ws2-missing-ops.mjs, medians of 9 interleaved reps):
   // histogram 0.23-0.56x, transpose 0.01-0.28x, matvec 0.00-0.05x, outer
   // 0.01-0.50x at every size up to 4.2M elements - memory-bound / copy-dominated,
   // no break-even -> 'never'. Their ComputePool methods previously dispatched to
@@ -345,7 +345,7 @@ export const DEFAULT_THRESHOLD_BY_OP: ThresholdByOp = {
   integrateChunk: 'never',
   // Added 2026-07-05 (WS-2 addendum): the bitwise family gated via a NAMELESS
   // shouldParallelize(len) -> the untested global 50k. Benchmarked
-  // (tools/benchmarks/ws2-bitwise-ops.mjs, medians of 9 interleaved reps):
+  // (tools/benchmark/ws2-bitwise-ops.mjs, medians of 9 interleaved reps):
   // bitAnd 0.07-0.15x, bitNot 0.06-0.09x, leftShift 0.04-0.07x at every size up
   // to 4M elements - Int32Array element-wise is maximally memory-bound; the
   // worker path loses 7-25x. All seven -> 'never'; the methods now pass their

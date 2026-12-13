@@ -23,14 +23,12 @@ CDG generates; QDG queries. Deliberately kept separate (heavy parse vs instant r
 | `generate-wasm-manifest.mjs`       | SHA-384-hash every `.wasm` → `wasm-manifest.json` (feeds the WASM integrity invariant).                                                                                                                    | `node tools/generate-wasm-manifest.mjs <dir>` (no `--check`; CI hashes via consumer-typecheck / wasm tests) |
 | `roadmap-check/`                   | ROADMAP/TODO consistency (npm-version claims + stale-TODO).                                                                                                                                                | `bun run docs:roadmap-check`                                                                                |
 
-## Benchmarks — **two separate trees** (mind the singular/plural)
+## Benchmarks
 
-| Dir                     | Style                              | What                                                                                                                                 | Run                                                                        |
-| ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| `benchmark/` (singular) | TypeScript via `bun`, npm-scripted | Maintained suite: `parallel/` (worker break-even), `tensor/`, `wasm/` (JS-vs-AS), `gpu/`.                                            | `bun run bench:parallel\|tensor\|wasm\|elementwise\|special\|sort\|matrix` |
-| `benchmarks/` (plural)  | MJS, ad-hoc                        | One-off micro-benches: `backend-audit`, `decomp-audit`, `matmul-*`, `elementwise-wasm-*`, `ws2-*`. Needs `npm run build:wasm` first. | `node tools/benchmarks/<file>.mjs`                                         |
-
-Source-code provenance comments cite **both** dirs. (Consolidation is a known cleanup candidate.)
+| Dir               | Style                              | What                                                                                                                                 | Run                                                                        |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `benchmark/`      | TypeScript via `bun`, npm-scripted | Maintained suite: `parallel/` (worker break-even), `tensor/`, `wasm/` (JS-vs-AS), `gpu/`.                                            | `bun run bench:parallel\|tensor\|wasm\|elementwise\|special\|sort\|matrix` |
+| `benchmark/*.mjs` | MJS, ad-hoc                        | One-off micro-benches: `backend-audit`, `decomp-audit`, `matmul-*`, `elementwise-wasm-*`, `ws2-*`. Needs `npm run build:wasm` first. | `node tools/benchmark/<file>.mjs`                                          |
 
 **3-way backend bench (JS/TS vs WASM vs WebGPU)** — `benchmark/gpu/bench-3way.{entry.ts,html}`.
 Drives the REAL matrix backends (`jsBackend.multiply`, `WASMBackend.multiply` AS-SIMD,

@@ -5,11 +5,11 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spellFingerprint } from '../benchmarks/sprint-baseline.mjs';
+import { spellFingerprint } from '../benchmark/sprint-baseline.mjs';
 import { Fraction } from '@danielsimonjr/mathts-core';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const script = join(repoRoot, 'tools', 'benchmarks', 'sprint-baseline.mjs');
+const script = join(repoRoot, 'tools', 'benchmark', 'sprint-baseline.mjs');
 const baselinePath = join(repoRoot, 'docs', 'benchmarks', 'core-sprint-baseline.json');
 
 test('spellFingerprint handles -0 and NaN', () => {

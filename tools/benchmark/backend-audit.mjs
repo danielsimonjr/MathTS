@@ -1,5 +1,5 @@
 // Backend audit: JS vs WASM(SIMD) vs Parallel, per matrix op. Drives the "which backend for
-// which op" verdict (2026-07-01). Run: `node tools/benchmarks/backend-audit.mjs` from repo
+// which op" verdict (2026-07-01). Run: `node tools/benchmark/backend-audit.mjs` from repo
 // root (needs `npm run build` for matrix's dist + wasm binary). WASM loads async — the
 // script awaits wasmBackend.initialize() or it would silently measure the JS fallback.
 import { DenseMatrix, jsBackend, wasmBackend, parallelBackend } from '../../matrix/dist/index.js';

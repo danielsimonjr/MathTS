@@ -287,7 +287,7 @@ patch/minor releases per package.
 > - **`taylor` fix uses the in-package symbolic `derivative`, not `autograd`** — `functions` has no
 >   `autograd` dependency and adding one is ADR-level; exact derivatives are already available in-package.
 >
-> Detailed, oracle-pinned plan: [`docs/superpowers/plans/2026-07-15-phase0-correctness-fixes.md`](../superpowers/plans/2026-07-15-phase0-correctness-fixes.md) (9 tasks).
+> Detailed, oracle-pinned plan: [`docs/archive/plans/2026-07-15-phase0-correctness-fixes.md`](../archive/plans/2026-07-15-phase0-correctness-fixes.md) (9 tasks).
 
 ### Phase 1 — Foundational numeric primitives — ✅ RELEASED `functions@0.29.0` (2026-07-15)
 
@@ -407,6 +407,6 @@ arithmetic** leaf type (M–L). **Sets:** superset/equal/disjoint (S). **≈ XL.
 Per the standing directive (comprehensive scope, autonomous per-phase execution), Phase 0 is planned in
 detail and executed first via `superpowers:writing-plans` → `subagent-driven-development`, shipping the
 correctness fixes as releases, then checking in at the phase boundary before Phase 1. Each subsequent
-phase gets its own detailed plan doc under `docs/superpowers/plans/` when reached — writing all eight in
+phase gets its own detailed plan doc under `docs/archive/plans/` when reached — writing all eight in
 advance would produce stale plans. Every function added or fixed is oracle-pinned (mpmath/scipy/numpy,
 all installed) with implementation-independent references, never round-trips.

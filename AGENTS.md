@@ -242,7 +242,7 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   - **f32 tolerances must come from the WGSL spec, not from your card.** WGSL only promises
     `sin`/`cos` to 2⁻¹¹ (~4.9e-4) _absolute_; SwiftShader spends that allowance where NVIDIA does
     not. Use `F32_REL_TOL` / `PEAK_REL_TOL`, which are adapter-gated.
-- Wall-clock CPU benchmarks live in `tests/benchmark/` and run **isolated** via
+- Wall-clock CPU benchmarks live in `tests/performance/` and run **isolated** via
   `npm run test:bench` (`vitest.config.bench.ts`, single-threaded). In the aggregate they measure
   machine contention, not code.
 

@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { unit, splitUnit, speedOfLight } from '../src/index.js';
 
 /**
- * Phase 0 characterization net for the Unit MERGE (docs/superpowers/plans/
+ * Phase 0 characterization net for the Unit MERGE (docs/archive/plans/
  * 2026-07-03-unit-merge.md). The mathjs-derived `Unit` (what `unit()` returns) has
  * rich features — parser, unit systems, `toSI`/`simplify`, `splitUnit`, angle/bit
  * dimensions, physical constants — that carry only THIN direct test coverage. These

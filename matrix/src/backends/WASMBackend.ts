@@ -535,7 +535,7 @@ export class WASMBackend implements MatrixBackend {
 
   /**
    * WASM is only worth its copy/alloc overhead for compute-dense ops. The 2026-07-01
-   * backend audit (`tools/benchmarks/backend-audit`) measured element-wise / transpose
+   * backend audit (`tools/benchmark/backend-audit`) measured element-wise / transpose
    * ops 4–6× SLOWER on WASM than JS (memory-bound; the SIMD matmul kernel is the only
    * clear win, 9–12×). So WASM is reserved for `opKind: 'matmul'`; everything else stays
    * on JS via each method's existing `jsBackend` fallback.
@@ -558,7 +558,7 @@ export class WASMBackend implements MatrixBackend {
 
   // Element-wise ops run on JS. The AS element-wise kernels (matrix_add/sub/mul/div/scale/neg,
   // array_abs) were measured 4–6× SLOWER than JS (memory-bound + copy/alloc overhead —
-  // tools/benchmarks/backend-audit) and retired via `shouldUseWasm` (returns false for
+  // tools/benchmark/backend-audit) and retired via `shouldUseWasm` (returns false for
   // non-matmul). These delegate to `jsBackend`; the dead WASM branches were removed 2026-07-02.
   add(a: DenseMatrix, b: DenseMatrix): DenseMatrix {
     return jsBackend.add(a, b);

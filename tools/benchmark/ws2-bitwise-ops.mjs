@@ -4,7 +4,7 @@
  * threshold. Inline JS vs the worker path (forced via thresholdElements: 1),
  * medians of 9 interleaved reps. Run from repo root after a build:
  *
- *   node tools/benchmarks/ws2-bitwise-ops.mjs
+ *   node tools/benchmark/ws2-bitwise-ops.mjs
  */
 import { computePool } from '../../parallel/dist/index.js';
 

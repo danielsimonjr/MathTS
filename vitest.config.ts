@@ -68,7 +68,7 @@ export default defineConfig({
       'tests/docs/**/*.test.ts',
       'tests/integration/**/*.test.ts',
       'tests/wasm/**/*.test.ts',
-      // NOTE: `tests/benchmark/**` is deliberately NOT here — see `vitest.config.bench.ts`.
+      // NOTE: `tests/performance/**` is deliberately NOT here — see `vitest.config.bench.ts`.
       // Those are WALL-CLOCK assertions ("100 ops under 200ms"). Run inside the
       // concurrent gate, alongside ~8,900 other tests, they measure machine contention
       // rather than the code: `DenseMatrix transpose 100x100` passes at ~100ms in

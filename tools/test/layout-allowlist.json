@@ -172,6 +172,10 @@
         "functions/tests/parity"
       ]
     },
+    "plans": {
+      "reason": "Active plans stay in docs/plans. Completed and historical plans live in docs/archive/plans.",
+      "paths": ["docs/archive/plans", "docs/plans"]
+    },
     "probability": {
       "reason": "Embedded help mirrors the probability factories.",
       "paths": ["expression/src/embeddedDocs/function/probability", "functions/src/probability"]
@@ -292,26 +296,5 @@
       "paths": ["packages/workerpool", "tools/benchmark/workerpool"]
     }
   },
-  "baseline": {
-    "benchmark": {
-      "targetPR": "14",
-      "resolution": "Rename tests/benchmark to tests/performance.",
-      "paths": ["tests/benchmark", "tools/benchmark"]
-    },
-    "benchmarks": {
-      "targetPR": "14",
-      "resolution": "Merge tools/benchmarks into tools/benchmark and keep result JSON under docs/benchmarks/results.",
-      "paths": ["docs/benchmarks", "tools/benchmarks"]
-    },
-    "plans": {
-      "targetPR": "14",
-      "resolution": "Keep active plans in docs/plans and consolidate historical plans in docs/archive/plans.",
-      "paths": ["docs/archive/plans", "docs/plans", "docs/superpowers/plans"]
-    },
-    "refactoring": {
-      "targetPR": "14",
-      "resolution": "Consolidate refactoring documents in docs/archive/refactoring.",
-      "paths": ["docs/archive/refactoring", "docs/refactoring"]
-    }
-  }
+  "baseline": {}
 }

@@ -25,7 +25,7 @@ import {
  * - `missing`: no native way to reach it: a gap.
  *
  * Decisions (see `docs/migration-guide.md`, "Native packages vs mathjs 15.3.0: what lives
- * where", and `docs/superpowers/plans/2026-11-25-mathjs-parity-plan.md` G12/G13/G16):
+ * where", and `docs/archive/plans/2026-11-25-mathjs-parity-plan.md` G12/G13/G16):
  */
 const DECIDED: Readonly<Record<string, { status: 'alias' | 'by-design'; ref: string }>> = {
   Index: { status: 'alias', ref: 'MatrixIndex on functions (#1818)' },

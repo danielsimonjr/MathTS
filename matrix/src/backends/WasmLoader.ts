@@ -513,7 +513,7 @@ export interface WasmModule {
 
   // NOTE: the WASM SVD / eig kernels (matrix_svd, matrix_singular_values,
   // matrix_eig_symmetric, matrix_eig_general, matrix_spectral_radius) were REMOVED
-  // (2026-07-01) — scalar + async, 0.2–0.7× the JS path (tools/benchmarks/decomp-audit).
+  // (2026-07-01) — scalar + async, 0.2–0.7× the JS path (tools/benchmark/decomp-audit).
   // matrix's eig/svd run in JS; eig-wasm.ts/svd-wasm.ts delegate to it. See CHANGELOG.
 
   // Memory management — AssemblyScript managed runtime.

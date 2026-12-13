@@ -231,19 +231,19 @@ Historical snapshots:
 | [Planning/CORRECTIVE_ACTION_PLAN.md](Planning/CORRECTIVE_ACTION_PLAN.md)                                         | 🗄️ Superseded by the consolidated v2 above.          |
 | [Planning/MATHTS_BUILDING_PLAN.md](Planning/MATHTS_BUILDING_PLAN.md)                                             | 🗄️ Original Dec-2025 building plan (planning phase). |
 
-## 12. Refactoring (active) ✅
+## 12. Refactoring (archived) 🗄️
 
 Completed refactoring reports were moved to [`archive/refactoring/`](archive/refactoring/).
 
-| Doc                                                                                                          | What it covers                            |
-| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
-| [refactoring/DUPLICATION_AUDIT.md](refactoring/DUPLICATION_AUDIT.md)                                         | Duplication audit (generated 2026-06-26). |
-| [refactoring/DEFERRED_WORK_IMPLEMENTATION_PLAN.md](refactoring/DEFERRED_WORK_IMPLEMENTATION_PLAN.md)         | Plan for deferred work.                   |
-| [refactoring/PARALLEL_COMPUTING_IMPROVEMENT_PLAN.md](refactoring/PARALLEL_COMPUTING_IMPROVEMENT_PLAN.md)     | Parallel-computing improvement plan.      |
-| [refactoring/SCIENTIFIC_COMPUTING_IMPROVEMENT_PLAN.md](refactoring/SCIENTIFIC_COMPUTING_IMPROVEMENT_PLAN.md) | Scientific-computing improvement plan.    |
+| Doc                                                                                                                          | What it covers                            |
+| ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| [archive/refactoring/DUPLICATION_AUDIT.md](archive/refactoring/DUPLICATION_AUDIT.md)                                         | Duplication audit (generated 2026-06-26). |
+| [archive/refactoring/DEFERRED_WORK_IMPLEMENTATION_PLAN.md](archive/refactoring/DEFERRED_WORK_IMPLEMENTATION_PLAN.md)         | Plan for deferred work.                   |
+| [archive/refactoring/PARALLEL_COMPUTING_IMPROVEMENT_PLAN.md](archive/refactoring/PARALLEL_COMPUTING_IMPROVEMENT_PLAN.md)     | Parallel-computing improvement plan.      |
+| [archive/refactoring/SCIENTIFIC_COMPUTING_IMPROVEMENT_PLAN.md](archive/refactoring/SCIENTIFIC_COMPUTING_IMPROVEMENT_PLAN.md) | Scientific-computing improvement plan.    |
 
-> Candidate data files: `refactoring/ASSEMBLYSCRIPT_CANDIDATES.json`,
-> `refactoring/WASM_REFACTORING_CANDIDATES.json`.
+> Candidate data files: `archive/refactoring/ASSEMBLYSCRIPT_CANDIDATES.json`,
+> `archive/refactoring/WASM_REFACTORING_CANDIDATES.json`.
 
 ## 13. Repo-root operational docs
 
@@ -262,30 +262,30 @@ Completed refactoring reports were moved to [`archive/refactoring/`](archive/ref
 Agent-authored execution plans and design specs (2026-06/07). Kept for traceability;
 most work is landed or superseded by `docs/roadmap/` and package changelogs.
 
-### Plans (`superpowers/plans/`, 20 files)
+### Selected plans ([archive/plans/](archive/plans/))
 
-| Doc                                                                                                                                                        | Topic                          |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| [superpowers/plans/2026-07-03-unit-merge.md](superpowers/plans/2026-07-03-unit-merge.md)                                                                   | Unit merge into core           |
-| [superpowers/plans/2026-07-07-plotting.md](superpowers/plans/2026-07-07-plotting.md)                                                                       | Plot package                   |
-| [superpowers/plans/2026-07-08-plot-tikz-backend.md](superpowers/plans/2026-07-08-plot-tikz-backend.md)                                                     | TikZ backend                   |
-| [superpowers/plans/2026-07-08-workbook-tex-export.md](superpowers/plans/2026-07-08-workbook-tex-export.md)                                                 | Workbook TeX export            |
-| [superpowers/plans/2026-07-09-export-formats-expansion.md](superpowers/plans/2026-07-09-export-formats-expansion.md)                                       | Export formats expansion       |
-| [superpowers/plans/2026-07-10-extract-mathts-gpu-foundation.md](superpowers/plans/2026-07-10-extract-mathts-gpu-foundation.md)                             | GPU foundation extraction      |
-| [superpowers/plans/2026-07-10-webgpu-spec1a-extract-gpu.md](superpowers/plans/2026-07-10-webgpu-spec1a-extract-gpu.md)                                     | WebGPU Spec 1a                 |
-| [superpowers/plans/2026-07-15-phase0-correctness-fixes.md](superpowers/plans/2026-07-15-phase0-correctness-fixes.md)                                       | Phase 0 correctness            |
-| [superpowers/plans/2026-07-15-phase1-foundational-primitives.md](superpowers/plans/2026-07-15-phase1-foundational-primitives.md)                           | Phase 1 primitives             |
-| [superpowers/plans/2026-07-15-phase2-optimization-core.md](superpowers/plans/2026-07-15-phase2-optimization-core.md)                                       | Phase 2 optimization           |
-| [superpowers/plans/2026-07-16-phase3-regression-ml.md](superpowers/plans/2026-07-16-phase3-regression-ml.md)                                               | Phase 3 regression / ML        |
-| [superpowers/plans/2026-07-16-phase4-statistics-inference.md](superpowers/plans/2026-07-16-phase4-statistics-inference.md)                                 | Phase 4 statistics             |
-| [superpowers/plans/2026-07-16-phase5-special-functions.md](superpowers/plans/2026-07-16-phase5-special-functions.md)                                       | Phase 5 special functions      |
-| [superpowers/plans/2026-07-16-phase6-signal-breadth.md](superpowers/plans/2026-07-16-phase6-signal-breadth.md)                                             | Phase 6 signal                 |
-| [superpowers/plans/2026-07-16-phase7-advanced-linalg.md](superpowers/plans/2026-07-16-phase7-advanced-linalg.md)                                           | Phase 7 linalg                 |
-| [superpowers/plans/2026-07-16-phase8-graph-geometry-cas-intervals.md](superpowers/plans/2026-07-16-phase8-graph-geometry-cas-intervals.md)                 | Phase 8 graph / geometry / CAS |
-| [superpowers/plans/2026-07-20-factorization-layer1-univariate.md](superpowers/plans/2026-07-20-factorization-layer1-univariate.md)                         | Factorization layer 1          |
-| [superpowers/plans/2026-07-20-factorization-layer2-multivariate-kronecker.md](superpowers/plans/2026-07-20-factorization-layer2-multivariate-kronecker.md) | Factorization layer 2          |
-| [superpowers/plans/2026-07-20-risch-layer1-rational-integration.md](superpowers/plans/2026-07-20-risch-layer1-rational-integration.md)                     | Risch layer 1                  |
-| [superpowers/plans/2026-11-05-upt-integration-gaps.md](superpowers/plans/2026-11-05-upt-integration-gaps.md)                                               | UPT integration gaps           |
+| Doc                                                                                                                                                | Topic                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| [archive/plans/2026-07-03-unit-merge.md](archive/plans/2026-07-03-unit-merge.md)                                                                   | Unit merge into core           |
+| [archive/plans/2026-07-07-plotting.md](archive/plans/2026-07-07-plotting.md)                                                                       | Plot package                   |
+| [archive/plans/2026-07-08-plot-tikz-backend.md](archive/plans/2026-07-08-plot-tikz-backend.md)                                                     | TikZ backend                   |
+| [archive/plans/2026-07-08-workbook-tex-export.md](archive/plans/2026-07-08-workbook-tex-export.md)                                                 | Workbook TeX export            |
+| [archive/plans/2026-07-09-export-formats-expansion.md](archive/plans/2026-07-09-export-formats-expansion.md)                                       | Export formats expansion       |
+| [archive/plans/2026-07-10-extract-mathts-gpu-foundation.md](archive/plans/2026-07-10-extract-mathts-gpu-foundation.md)                             | GPU foundation extraction      |
+| [archive/plans/2026-07-10-webgpu-spec1a-extract-gpu.md](archive/plans/2026-07-10-webgpu-spec1a-extract-gpu.md)                                     | WebGPU Spec 1a                 |
+| [archive/plans/2026-07-15-phase0-correctness-fixes.md](archive/plans/2026-07-15-phase0-correctness-fixes.md)                                       | Phase 0 correctness            |
+| [archive/plans/2026-07-15-phase1-foundational-primitives.md](archive/plans/2026-07-15-phase1-foundational-primitives.md)                           | Phase 1 primitives             |
+| [archive/plans/2026-07-15-phase2-optimization-core.md](archive/plans/2026-07-15-phase2-optimization-core.md)                                       | Phase 2 optimization           |
+| [archive/plans/2026-07-16-phase3-regression-ml.md](archive/plans/2026-07-16-phase3-regression-ml.md)                                               | Phase 3 regression / ML        |
+| [archive/plans/2026-07-16-phase4-statistics-inference.md](archive/plans/2026-07-16-phase4-statistics-inference.md)                                 | Phase 4 statistics             |
+| [archive/plans/2026-07-16-phase5-special-functions.md](archive/plans/2026-07-16-phase5-special-functions.md)                                       | Phase 5 special functions      |
+| [archive/plans/2026-07-16-phase6-signal-breadth.md](archive/plans/2026-07-16-phase6-signal-breadth.md)                                             | Phase 6 signal                 |
+| [archive/plans/2026-07-16-phase7-advanced-linalg.md](archive/plans/2026-07-16-phase7-advanced-linalg.md)                                           | Phase 7 linalg                 |
+| [archive/plans/2026-07-16-phase8-graph-geometry-cas-intervals.md](archive/plans/2026-07-16-phase8-graph-geometry-cas-intervals.md)                 | Phase 8 graph / geometry / CAS |
+| [archive/plans/2026-07-20-factorization-layer1-univariate.md](archive/plans/2026-07-20-factorization-layer1-univariate.md)                         | Factorization layer 1          |
+| [archive/plans/2026-07-20-factorization-layer2-multivariate-kronecker.md](archive/plans/2026-07-20-factorization-layer2-multivariate-kronecker.md) | Factorization layer 2          |
+| [archive/plans/2026-07-20-risch-layer1-rational-integration.md](archive/plans/2026-07-20-risch-layer1-rational-integration.md)                     | Risch layer 1                  |
+| [archive/plans/2026-11-05-upt-integration-gaps.md](archive/plans/2026-11-05-upt-integration-gaps.md)                                               | UPT integration gaps           |
 
 ### Specs (`superpowers/specs/`, 15 files)
 
@@ -312,9 +312,8 @@ most work is landed or superseded by `docs/roadmap/` and package changelogs.
 Completed/superseded work, moved out of the active tree. See
 [archive/README.md](archive/README.md).
 
-| Folder                                                   | Contents                                                      |
-| -------------------------------------------------------- | ------------------------------------------------------------- |
-| [archive/plans/](archive/plans/)                         | 12 dated one-off design/plan docs (`2026-03-*`, `2026-04-*`). |
-| [archive/superpowers-plans/](archive/superpowers-plans/) | 4 agent execution-note plans (2026-04).                       |
-| [archive/refactoring/](archive/refactoring/)             | 6 completed refactoring status/plan/summary reports.          |
-| [archive/sprints/](archive/sprints/)                     | 50 sprint TODO JSON files (Phases 1–10, all complete).        |
+| Folder                                       | Contents                                               |
+| -------------------------------------------- | ------------------------------------------------------ |
+| [archive/plans/](archive/plans/)             | 43 historical designs and plans.                       |
+| [archive/refactoring/](archive/refactoring/) | 10 refactoring documents and 2 candidate data files.   |
+| [archive/sprints/](archive/sprints/)         | 50 sprint TODO JSON files (Phases 1–10, all complete). |

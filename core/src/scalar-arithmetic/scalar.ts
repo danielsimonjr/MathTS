@@ -2,7 +2,7 @@
  * Polymorphic scalar arithmetic over core's numeric primitives.
  *
  * This module is the load-bearing dependency for relocating the feature-complete
- * `Unit` class into `core` (see `docs/superpowers/plans/2026-07-03-unit-merge.md`).
+ * `Unit` class into `core` (see `docs/archive/plans/2026-07-03-unit-merge.md`).
  * The Unit factory is closed over injected `addScalar`/`subtractScalar`/… helpers
  * that must operate uniformly over `number | bigint | Complex | Fraction |
  * BigNumber`. Core already owns those numeric types; this module gives it the
