@@ -4,7 +4,7 @@
  * - `sqrt`, `square` and `exp` of a CSC matrix return a `BridgeSparseMatrix` (pins, green at
  *   base).
  * - `sqrt` of a matrix with a negative entry gave a plain Array of Complex. The cause is
- *   `unaryOnMatrix` (`typed/f64-kernels.ts`), shared by every function of `unaryCollection`
+ *   `unaryOnMatrix` (`matrix/src/f64-kernels.ts`), shared by every function of `unaryCollection`
  *   (`log`, `asin`, ...): a leaf that leaves the real domain returned the nested array for EVERY
  *   matrix class. A factory matrix now keeps its class with the Complex entries. A matrix of the
  *   matrix package (Float64 storage) keeps the nested array, which its published overload

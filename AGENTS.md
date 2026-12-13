@@ -92,27 +92,29 @@ input-position param types). Trust the **export surface in
 
 ## Where to find X (navigation hub)
 
-| You want…                                                                                  | Look in                                                                         |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| Matrix input checks, vector transforms, complex promotion and sparse products              | `functions/src/shared/`                                                         |
-| Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate` |
-| Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                     |
-| Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                   |
-| **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                        |
-| **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `functions/src/gpu/`                                                            |
-| Rank-N Tensor (Float64Array)                                                               | `tensor/src/`                                                                   |
-| Autodiff (forward DualTensor, reverse Tape)                                                | `autograd/src/`                                                                 |
-| **Live** math functions (arithmetic, trig, stats, signal, CAS, …)                          | `functions/src/typed/`, `functions/src/factories/`                              |
-| ComputePool / WebWorker ops                                                                | `parallel/src/`                                                                 |
-| Expression parser/compiler/evaluator                                                       | `expression/src/` (wired via `functions/src/factories/evaluate.ts`)             |
-| `.mtsw` notebook runtime (parser, graph, executor)                                         | `workbook/src/`                                                                 |
-| mathjs-compat shim (`create(all)`)                                                         | `compat/src/`                                                                   |
-| AssemblyScript WASM source (the sole WASM backend — functions + matrix)                    | `assembly/src/`                                                                 |
-| Forked typed-function / workerpool                                                         | `packages/typed-function/`, `packages/workerpool/`                              |
-| Thin re-export packages (parser, ast, units, linalg, arithmetic, …)                        | top-level dirs; they re-export, no impl                                         |
-| Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/inventory/`                            |
-| Roadmaps, gap analyses, WASM plans                                                         | `docs/roadmap/` (active); dated one-off plans archived in `docs/archive/plans/` |
-| Standalone tools (dep-graph, benchmarks, mathjs-port)                                      | `tools/`                                                                        |
+| You want…                                                                                  | Look in                                                                                         |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Matrix input checks, vector transforms, complex promotion and sparse products              | `functions/src/shared/`                                                                         |
+| Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate`                 |
+| Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                                     |
+| Typed trigonometry and leaf factories                                                      | `trigonometry/src/` and `trigonometry/src/trig-factories/` via the package root and `/internal` |
+| Matrix bridge, sparse adapter and unary collection kernels                                 | `matrix/src/` via `@danielsimonjr/mathts-matrix/internal`                                       |
+| Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                                   |
+| **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                                        |
+| **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `functions/src/gpu/`                                                                            |
+| Rank-N Tensor (Float64Array)                                                               | `tensor/src/`                                                                                   |
+| Autodiff (forward DualTensor, reverse Tape)                                                | `autograd/src/`                                                                                 |
+| **Live** math functions (arithmetic, trig, stats, signal, CAS, …)                          | `functions/src/typed/`, `functions/src/factories/`                                              |
+| ComputePool / WebWorker ops                                                                | `parallel/src/`                                                                                 |
+| Expression parser/compiler/evaluator                                                       | `expression/src/` (wired via `functions/src/factories/evaluate.ts`)                             |
+| `.mtsw` notebook runtime (parser, graph, executor)                                         | `workbook/src/`                                                                                 |
+| mathjs-compat shim (`create(all)`)                                                         | `compat/src/`                                                                                   |
+| AssemblyScript WASM source (the sole WASM backend — functions + matrix)                    | `assembly/src/`                                                                                 |
+| Forked typed-function / workerpool                                                         | `packages/typed-function/`, `packages/workerpool/`                                              |
+| Thin re-export packages (parser, ast, units, linalg, arithmetic, …)                        | top-level dirs; they re-export, no impl                                                         |
+| Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/inventory/`                                            |
+| Roadmaps, gap analyses, WASM plans                                                         | `docs/roadmap/` (active); dated one-off plans archived in `docs/archive/plans/`                 |
+| Standalone tools (dep-graph, benchmarks, mathjs-port)                                      | `tools/`                                                                                        |
 
 Dependency graph and per-package details live in **`CLAUDE.md` → Monorepo
 Structure**. Don't duplicate it here — reference it.
@@ -268,7 +270,7 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   `camelCase`, constants `UPPER_SNAKE_CASE`.
 - **Commits:** Conventional Commits (`feat(matrix):`, `fix(workbook):`). Atomic.
 - **Re-export packages** (`parser/`, `ast/`, `evaluator/`, `units/`, `numbers/`,
-  `linalg/`, `arithmetic/`, `trigonometry/`, `statistics/`, `signal/`) contain
+  `linalg/`, `arithmetic/`, `statistics/`, `signal/`) contain
   **no implementation** — edit the source package they re-export, not these.
 - **Conflict-resistant shared files.** `compat/src/index.ts` is wiring only: the
   function re-export list lives in `compat/src/function-reexports.ts` (one name

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BridgeSparseMatrix, createMatrixBridge } from '../src/shared/matrix-bridge.js';
+import { BridgeSparseMatrix, createMatrixBridge } from '@danielsimonjr/mathts-matrix/internal';
 
 /** Duck-type markers attached to bridge matrix instances. */
 type MatrixMarkers = {

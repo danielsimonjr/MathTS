@@ -13,6 +13,9 @@ import {
   type NumericScalar,
 } from '@danielsimonjr/mathts-core';
 
+import { binaryRows, type BinaryFn } from '@danielsimonjr/mathts-matrix/internal';
+export type { BinaryFn };
+
 type UnitSiLike = {
   equalBase(o: unknown): boolean;
   value: unknown;
@@ -87,9 +90,6 @@ export function unitValuesCompare(va: unknown, vb: unknown): -1 | 0 | 1 {
   return nx > ny ? 1 : nx < ny ? -1 : 0;
 }
 
-/** A binary operation. */
-export type BinaryFn = (a: unknown, b: unknown) => unknown;
-
 const registered: { scope?: Record<string, unknown> } = {};
 
 /**
@@ -135,12 +135,5 @@ export function collectionBinaryRows(
     if (whenNullish !== undefined && (a == null || b == null)) return whenNullish;
     return collectionBinary(name)(a, b);
   };
-  return {
-    'Array, any': call,
-    'any, Array': call,
-    'DenseMatrix, any': call,
-    'any, DenseMatrix': call,
-    'SparseMatrix, any': call,
-    'any, SparseMatrix': call,
-  };
+  return binaryRows(call);
 }

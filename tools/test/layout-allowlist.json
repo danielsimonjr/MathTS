@@ -184,6 +184,10 @@
         "matrix/tests/types"
       ]
     },
+    "trigonometry": {
+      "reason": "Top-level trigonometry package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
+      "paths": ["expression/src/embeddedDocs/function/trigonometry", "trigonometry"]
+    },
     "units": {
       "reason": "The public units facade exports core Unit and embedded help mirrors its domain.",
       "paths": ["expression/src/embeddedDocs/function/units", "units"]
@@ -346,15 +350,6 @@
         "functions/src/statistics",
         "functions/tests/statistics",
         "statistics"
-      ]
-    },
-    "trigonometry": {
-      "targetPR": "5",
-      "resolution": "Move functions trigonometry to trigonometry/src.",
-      "paths": [
-        "expression/src/embeddedDocs/function/trigonometry",
-        "functions/src/trigonometry",
-        "trigonometry"
       ]
     },
     "typed": {

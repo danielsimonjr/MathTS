@@ -12,7 +12,7 @@ import {
   sqrt,
   tanh,
 } from '../src/typed/arithmetic.js';
-import { atan, cos, sin, tan } from '../src/typed/trigonometry.js';
+import { atan, cos, sin, tan } from '@danielsimonjr/mathts-trigonometry';
 import { ScalarEvalError, evaluateScalar, scalar } from '../src/native/scalar/scalar-eval.js';
 import { evaluateScalar as evaluateFromIndex, scalar as scalarFromIndex } from '../src/index.js';
 

@@ -7,7 +7,6 @@
 
 import {
   mathTyped,
-  registerNativeTypes,
   Complex,
   Fraction,
   BigNumber,
@@ -17,11 +16,13 @@ import {
 } from '@danielsimonjr/mathts-core';
 import { readRadixLiteral, radixLiteralDecimalText } from '@danielsimonjr/mathts-core/internal';
 import { configView } from '@danielsimonjr/mathts-core/factory-substrate';
-import { BridgeDenseMatrix, BridgeSparseMatrix, createMatrixBridge } from './matrix-bridge.js';
-import { acceptsMatrix, adaptSparse, boxForScalarConversion } from './sparse-adapter.js';
-
-// Initialize type bridge so typed-function recognizes native types
-registerNativeTypes();
+import {
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
+  factoryMatrix,
+  factoryTyped,
+  boxForScalarConversion,
+} from '@danielsimonjr/mathts-matrix/internal';
 
 // Register extra types that mathjs factories reference in their typed() signatures
 // but aren't in the default MathTS typed-function instance.
@@ -152,25 +153,6 @@ export function registerCompatFactoryTypes(typed: typeof mathTyped): void {
 }
 
 registerCompatFactoryTypes(mathTyped);
-
-/**
- * The scope object passed to each factory's assertAndCreate().
- * Keys match the dependency names factories declare.
- */
-/**
- * `typed` as the factories see it. Calling it builds the typed function as usual. A function
- * that declares a matrix type is wrapped once so that it accepts the public CSR
- * `SparseMatrix` (see sparse-adapter.ts); every other property reads through to `mathTyped`.
- */
-const factoryTyped = new Proxy(mathTyped, {
-  apply(target, thisArg, args: unknown[]) {
-    const fn = Reflect.apply(target as (...a: unknown[]) => unknown, thisArg, args);
-    if (typeof fn !== 'function' || !acceptsMatrix(fn)) return fn;
-    const name =
-      typeof args[0] === 'string' ? args[0] : (fn as { name?: string }).name || 'function';
-    return adaptSparse(fn as (...a: never[]) => unknown, name);
-  },
-});
 
 /** The largest magnitude of the binary exponent `p` in a radix string. */
 const MAX_BINARY_EXPONENT = 100_000;
@@ -497,7 +479,7 @@ export const factoryScope: Record<string, unknown> = {
   SparseMatrix: BridgeSparseMatrix,
 
   // Matrix factory function — creates BridgeDenseMatrix/BridgeSparseMatrix
-  matrix: createMatrixBridge(),
+  matrix: factoryMatrix,
 
   // Helper factory functions (lowercase) — factories call `complex(re, im)` etc.
   complex: complexFn,

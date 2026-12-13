@@ -5,7 +5,7 @@ import {
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import type { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
+import type { BridgeDenseMatrix, BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from './native-matrix-rows.js';
 
 import {

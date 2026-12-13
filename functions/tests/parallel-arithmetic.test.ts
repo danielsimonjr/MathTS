@@ -34,7 +34,7 @@ import {
   sin as parallelSin,
   cos as parallelCos,
   tan as parallelTan,
-} from '../src/typed/trigonometry.js';
+} from '@danielsimonjr/mathts-trigonometry';
 
 describe('Parallel Arithmetic Functions', () => {
   // Initialize and terminate pool for parallel tests

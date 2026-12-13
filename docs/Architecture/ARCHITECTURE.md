@@ -16,53 +16,33 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 - **0 runtime circular dependencies** and **0 type-only circular dependencies**
 - All 24 packages have a `build` script. 23 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
-- `tsconfig.base.json` sets `strict: true`. Thirteen TypeScript packages use `strict: true`. The ten thin re-export packages set `strict: false` in their own `tsconfig.json`.
+- `tsconfig.base.json` sets `strict: true`. Fourteen TypeScript packages use `strict: true`. The nine thin re-export packages set `strict: false` in their own `tsconfig.json`.
 - `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
 - `functions` ships TypeScript declarations (emitted via `tsc`).
 
 ## Package Dependency Graph
 
 ```
-typed-function --> core --> matrix --> functions
-                    |         ^           |
-workerpool --> parallel ------+           |
-                    ^                     |
-                    +---------------------+
-               matrix --> tensor --> autograd
-               functions --> workbook
-               core, matrix, functions, parallel --> compat
+typed-function --> core --> matrix --> trigonometry --> functions
+workerpool, core --> parallel
+parallel, gpu --> matrix
+core --> expression
+core, matrix, expression, parallel, gpu --> functions
+matrix --> tensor --> autograd
+functions --> workbook
+core, matrix, functions, parallel --> compat
 
 Focused re-export packages (leaf; each depends only on the package it re-exports):
                core       --> numbers, units
                expression --> parser, ast, evaluator
                matrix     --> linalg
-               functions  --> arithmetic, trigonometry, statistics, signal
+               functions  --> arithmetic, statistics, signal
 ```
 
-### Cross-Package Import Counts
-
-| Package      | Dependencies                                                                                                                                                                |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| core         | @danielsimonjr/mathts-core (1)                                                                                                                                              |
-| matrix       | @danielsimonjr/mathts-core (5), @danielsimonjr/mathts-parallel (3)                                                                                                          |
-| functions    | @danielsimonjr/mathts-core (5), @danielsimonjr/mathts-parallel (4)                                                                                                          |
-| parallel     | @danielsimonjr/mathts-workerpool (1), @danielsimonjr/mathts-parallel (1)                                                                                                    |
-| compat       | @danielsimonjr/mathts-core (3), @danielsimonjr/mathts-compat (2), @danielsimonjr/mathts-matrix (2), @danielsimonjr/mathts-parallel (1), @danielsimonjr/mathts-functions (1) |
-| parser       | @danielsimonjr/mathts-expression (1)                                                                                                                                        |
-| ast          | @danielsimonjr/mathts-expression (1)                                                                                                                                        |
-| evaluator    | @danielsimonjr/mathts-expression (1)                                                                                                                                        |
-| units        | @danielsimonjr/mathts-core (1)                                                                                                                                              |
-| numbers      | @danielsimonjr/mathts-core (1)                                                                                                                                              |
-| linalg       | @danielsimonjr/mathts-matrix (1)                                                                                                                                            |
-| arithmetic   | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-| trigonometry | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-| statistics   | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-| signal       | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-
-The 10 packages above are thin re-export entry points (one re-export each). The
-table omits other workspace packages (`tensor`, `autograd`, `workbook`, …) that
-import only their single upstream — see the generated `DEPENDENCY_GRAPH.md` for the
-complete per-file breakdown.
+The trigonometry package imports core and matrix. Its internal entry shares
+factory creators with functions. The nine focused re-export packages remain
+leaves. Run `bun run docs:deps` for the full cross-package import table in
+`DEPENDENCY_GRAPH.md`.
 
 ### Circular Dependencies
 
@@ -362,30 +342,10 @@ also waits on `matrix` and `functions` builds.
 
 ## Module Summary
 
-Source-file counts below are the files under `src/` in each workspace package,
-per `dependency-graph.json`. The generated `DEPENDENCY_GRAPH.md` gives the
-per-file breakdown. Regenerate with `npm run docs:deps:full`. The report counts
-**1,190 TypeScript files** in total, all reachable from package entry points,
-with **0 unused** files and **6,145 exports**.
-
-| Package                          | Reachable Files |
-| -------------------------------- | --------------- |
-| core                             | 48              |
-| matrix                           | 45              |
-| tensor                           | 21              |
-| autograd                         | 6               |
-| functions                        | 478             |
-| parallel                         | 14              |
-| expression                       | 477             |
-| workbook                         | 25              |
-| compat                           | 3               |
-| assembly (wasm)                  | 27              |
-| typed-function                   | 1               |
-| workerpool                       | 6               |
-| gpu                              | 8               |
-| plot                             | 21              |
-| thin re-export packages (10 × 1) | 10              |
-| **Total**                        | **1,190**       |
+The generated `DEPENDENCY_GRAPH.md` lists active and dormant files per package.
+Run `bun run docs:deps` to refresh it. The typed trigonometry implementation
+and its factories count toward the trigonometry package, and shared collection
+kernels count toward matrix.
 
 ## Verification
 

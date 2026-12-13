@@ -19,7 +19,7 @@ import {
   runCentralityRestarts,
 } from '../src/typed/centrality-restarts.js';
 import { column, row, matrixFromColumns, matrixFromRows } from '../src/factories/index.js';
-import { BridgeSparseMatrix, createMatrixBridge } from '../src/shared/matrix-bridge.js';
+import { BridgeSparseMatrix, createMatrixBridge } from '@danielsimonjr/mathts-matrix/internal';
 import { fft, ifft } from '../src/index.js';
 import { kdTreeKNN } from '../src/native/geometry/geometry-extra.js';
 import { knnClassify, rankNearest } from '../src/native/ml/dbscan-knn.js';

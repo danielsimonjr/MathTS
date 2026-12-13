@@ -23,7 +23,7 @@ import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../shared/scope.js';
 import { gammaG, gammaP } from '@danielsimonjr/mathts-core/internal';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
-import { f64Unary } from './f64-kernels.js';
+import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { kernelSource } from './parallel-map.js';
 import {
   MAX_CHEBYSHEV_ORDER,

@@ -69,7 +69,14 @@ import {
   mapEachLeaf,
   mapEachLeafOfSecond,
   unaryCollection,
-} from './f64-kernels.js';
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
+  boxedOfNative,
+  denseOfSize,
+  sparseOfSize,
+  fractionAsNumberRow,
+  registerUnaryDispatch,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   pairwiseSum,
   pairwiseSumChecked,
@@ -112,20 +119,13 @@ import {
   isSparseMatrix,
   singularValues,
 } from '@danielsimonjr/mathts-matrix';
-import {
-  BridgeDenseMatrix,
-  BridgeSparseMatrix,
-  boxedOfNative,
-  denseOfSize,
-  sparseOfSize,
-} from '../shared/matrix-bridge.js';
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
 import { createCompatSubtract } from '../arithmetic/subtract.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
 
 import { computePool, ComputePool, matmulSequential } from '@danielsimonjr/mathts-parallel';
 import { numericOperand, withBinaryScalarGuards } from './invalid-scalar-guards.js';
-import { fractionAsNumberRow } from './exact-integers.js';
+import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import {
   tolEqualBigNumber,
   tolEqualComplex,
@@ -175,6 +175,9 @@ import {
   powReal,
   nthRootReal,
 } from '../shared/complex-promotion.js';
+
+// The host supplies the optional WASM tier to all synchronous unary signatures.
+registerUnaryDispatch(elementwiseUnaryDispatch);
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

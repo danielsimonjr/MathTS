@@ -1,5 +1,5 @@
 /**
- * Coverage tests for functions/src/typed/trigonometry.ts.
+ * Coverage tests for typed trigonometry.
  *
  * Targets the Complex and BigNumber scalar branches plus the sequential
  * Float64Array fallback (small arrays below the parallel threshold) that the
@@ -28,7 +28,7 @@ import {
   toRadians,
   toDegrees,
   hypot,
-} from '../src/typed/trigonometry.js';
+} from '../src/trigonometry.js';
 
 const C = (re: number, im: number) => new Complex(re, im);
 const B = (n: number) => BigNumber.fromNumber(n);

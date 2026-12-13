@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { BridgeDenseMatrix } from '../src/shared/matrix-bridge.js';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import { BridgeDenseMatrix, csrToCsc, cscToPublic } from '@danielsimonjr/mathts-matrix/internal';
+
+describe('matrix entry point identity', () => {
+  it('uses the public constructors for both bridge conversions', () => {
+    const dense = new BridgeDenseMatrix([[1]]).toNative();
+    const sparse = cscToPublic(csrToCsc(SparseMatrix.identity(1)));
+    expect(dense).toBeInstanceOf(DenseMatrix);
+    expect(sparse).toBeInstanceOf(SparseMatrix);
+  });
+});
 
 /**
  * Accelerated matrix-bridge multiply/transpose (EXPANSION_PLAN W6).

@@ -7,7 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { gcd, lcm, mod, xgcd, nthRoot, norm } from '../src/typed/arithmetic.js';
-import { hypot } from '../src/typed/trigonometry.js';
+import { hypot } from '@danielsimonjr/mathts-trigonometry';
 
 describe('Extended Arithmetic Functions (Sprint 18)', () => {
   describe('Greatest Common Divisor (gcd)', () => {

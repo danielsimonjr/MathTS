@@ -15,15 +15,10 @@
  * dense out). Nothing inside a factory sees the public dense class.
  */
 
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathTyped, registerNativeTypes } from '@danielsimonjr/mathts-core';
 import { isEmpty2DSize } from '@danielsimonjr/mathts-core/internal';
-import {
-  DenseMatrix,
-  SparseMatrix,
-  isDenseMatrix,
-  isSparseMatrix,
-} from '@danielsimonjr/mathts-matrix';
-import { isMatrix as isBoxedMatrix } from '../utils/is.js';
+import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
+import { DenseMatrix, SparseMatrix, isDenseMatrix, isSparseMatrix } from './index.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix, denseOfSize } from './matrix-bridge.js';
 
 /** Convert the public CSR `SparseMatrix` to the CSC form. Exact zeros are dropped. */
@@ -237,7 +232,7 @@ export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name
     if (
       columnSolve &&
       converted[0] === 0 &&
-      !isBoxedMatrix(args[1]) &&
+      !factoryChecks.isMatrix(args[1]) &&
       result instanceof BridgeDenseMatrix
     ) {
       // A sparse coefficient matrix gives a dense solution column. Preserve exact scalars.
@@ -323,3 +318,20 @@ export function acceptsMatrix(fn: unknown): boolean {
     typedArrayMode(fn) !== TypedArrayMode.Never
   );
 }
+
+registerNativeTypes();
+/**
+ * `typed` as the factories see it. Calling it builds the typed function as usual. A function
+ * that declares a matrix type is wrapped once so that it accepts the public CSR
+ * `SparseMatrix` (see sparse-adapter.ts); every other property reads through to `mathTyped`.
+ */
+export const factoryTyped: typeof mathTyped = new Proxy(mathTyped, {
+  /** Adapt only signatures accepting matrix inputs. */
+  apply(target, thisArg, args: unknown[]) {
+    const fn = Reflect.apply(target as (...a: unknown[]) => unknown, thisArg, args);
+    if (typeof fn !== 'function' || !acceptsMatrix(fn)) return fn;
+    const name =
+      typeof args[0] === 'string' ? args[0] : (fn as { name?: string }).name || 'function';
+    return adaptSparse(fn as (...a: never[]) => unknown, name);
+  },
+});

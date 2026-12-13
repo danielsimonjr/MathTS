@@ -1,4 +1,42 @@
+/**
+ * Typed Trigonometric Functions
+ *
+ * Polymorphic trigonometric operations using typed-function.
+ * Supports Complex, BigNumber, and Float64Array types.
+ *
+ * Every Float64Array signature in this file is synchronous and returns a new Float64Array.
+ * One shared `Array | Matrix` signature (`unaryCollection`) re-enters this function per leaf.
+ * The host may install an optional WASM bridge for sin, cos, tan, csc, sec, cot, atan and atanh.
+ *
+ * @packageDocumentation
+ */
+
+import { factoryAtan2 } from './factory-atan2.js';
+import { mathTyped, Complex, BigNumber, Dual, isFraction } from '@danielsimonjr/mathts-core';
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
+
+import {
+  acscReal,
+  asecReal,
+  staysRealAbsAtLeastOne,
+  staysRealAcosh,
+  staysRealUnitInterval,
+} from './complex-promotion.js';
+import {
+  bigHypot as scaledBigHypot,
+  hypotList,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  f64Unary,
+  f64UnaryDispatched,
+  unaryCollection,
+  binaryRows,
+  fractionAsNumberRow,
+} from '@danielsimonjr/mathts-matrix/internal';
 import type {
+  PublicCos,
+  PublicSin,
+  PublicTan,
   PublicCsc,
   PublicSec,
   PublicCot,
@@ -11,41 +49,9 @@ import type {
   PublicAsinh,
   PublicAcosh,
   PublicAtanh,
-} from './public-type-exports.js';
-/**
- * Typed Trigonometric Functions
- *
- * Polymorphic trigonometric operations using typed-function.
- * Supports Complex, BigNumber, and Float64Array types.
- *
- * Every Float64Array signature in this file is synchronous and returns a new Float64Array.
- * One shared `Array | Matrix` signature (`unaryCollection`) re-enters this function per leaf.
- * sin, cos, tan, csc, sec, cot, atan and atanh ask the WASM tier first, after `loadWasm()`
- * loads the tier. For worker threads, use `parallelMap` or `computePool.applyKernel`
- * from `@danielsimonjr/mathts-parallel`.
- *
- * @packageDocumentation
- */
+} from './overloads.generated.js';
 
-import { collectionBinaryRows } from './collection-binary.js';
-import { mathTyped, Complex, BigNumber, Dual, isFraction } from '@danielsimonjr/mathts-core';
-import type { UnitInstance } from '@danielsimonjr/mathts-core';
-
-import {
-  acscReal,
-  asecReal,
-  staysRealAbsAtLeastOne,
-  staysRealAcosh,
-  staysRealUnitInterval,
-} from '../shared/complex-promotion.js';
-import {
-  bigHypot as scaledBigHypot,
-  hypotList,
-} from '@danielsimonjr/mathts-core/factory-substrate';
-import { f64Unary, f64UnaryDispatched, unaryCollection } from './f64-kernels.js';
-import type { PublicCos, PublicSin, PublicTan } from './public-type-exports.js';
 import { trigFromAngleUnit } from './trig-angle-unit.js';
-import { fractionAsNumberRow } from './exact-integers.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -256,7 +262,7 @@ export const atan = mathTyped('atan', {
  * Arc tangent with two arguments (atan2)
  */
 export const atan2 = mathTyped('atan2', {
-  ...collectionBinaryRows('atan2'),
+  ...binaryRows(factoryAtan2),
   'number, number': (y: number, x: number) => Math.atan2(y, x),
   'BigNumber, BigNumber': (y: BigNumber, x: BigNumber): BigNumber => y.atan2(x),
 });

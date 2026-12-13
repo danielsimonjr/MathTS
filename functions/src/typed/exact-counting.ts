@@ -18,9 +18,8 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import type { Fraction, TypedFunction } from '@danielsimonjr/mathts-core';
-import { mapEachLeaf } from './f64-kernels.js';
+import { mapEachLeaf, boxedOfNative, denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import { isSparseMatrix as isNativeSparseMatrix } from '@danielsimonjr/mathts-matrix';
-import { boxedOfNative, denseOfSize } from '../shared/matrix-bridge.js';
 import { DomainError } from '@danielsimonjr/mathts-core/internal';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import {

@@ -37,13 +37,13 @@ import {
   callbackArity,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from './allocation.js';
 import {
-  DenseMatrix,
   backendManager,
+  DenseMatrix,
   isNativeMatrix,
   isSparseMatrix as isNativeSparseMatrix,
-} from '@danielsimonjr/mathts-matrix';
+} from './index.js';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 
 // Do not call `backendManager.initialize()` at import time. That compiles and
@@ -2329,3 +2329,6 @@ function inferSize(data: unknown[]): number[] {
   // `[[[]], [[]]]` is 2x1x0, as in mathjs.
   return arraySize(data);
 }
+
+/** Shared default matrix constructor for factory operations. */
+export const factoryMatrix = createMatrixBridge();

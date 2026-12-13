@@ -23,7 +23,17 @@ import {
   sinh,
   tanh,
 } from '../src/typed/arithmetic.js';
-import { asin, acos, atan, asinh, acosh, atanh, csc, sec, cot } from '../src/typed/trigonometry.js';
+import {
+  asin,
+  acos,
+  atan,
+  asinh,
+  acosh,
+  atanh,
+  csc,
+  sec,
+  cot,
+} from '@danielsimonjr/mathts-trigonometry';
 
 type UnaryF64 = (a: Float64Array) => Float64Array;
 

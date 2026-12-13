@@ -22,8 +22,8 @@ import {
   divide,
   evaluate,
 } from '@danielsimonjr/mathts-functions';
-/** Re-export package surface (#834) — same impl as typed/trigonometry. */
-import { sin as tsin, cos as tcos } from '../../trigonometry/src/index.js';
+/** Standalone typed trigonometry (#834). */
+import { sin as tsin, cos as tcos } from '@danielsimonjr/mathts-trigonometry';
 import {
   Unit,
   Complex,

@@ -1,7 +1,11 @@
 import { SparseMatrix, isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { DenseMatrix } from '@danielsimonjr/mathts-matrix';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
-import { cscToPublic, denseToPublic } from '../shared/sparse-adapter.js';
+import {
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
+  cscToPublic,
+  denseToPublic,
+} from '@danielsimonjr/mathts-matrix/internal';
 
 /** Find the matrix-package operand of a call with exactly one JavaScript number. */
 export function matrixWithNumber(

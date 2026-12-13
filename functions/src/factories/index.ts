@@ -159,7 +159,11 @@ import {
   compatCreateWeakMixingAngle,
   compatCreateWienDisplacement,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { boxForScalarConversion } from '../shared/sparse-adapter.js';
+import {
+  boxForScalarConversion,
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { fractionPart } from '../shared/fraction-part.js';
 import FractionJS from 'fraction.js';
@@ -187,7 +191,6 @@ import {
 import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from '../shared/scope.js';
 import { runWithConfig } from '../config-api.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 import { add, multiply } from '../typed/arithmetic.js';
 import { registerDivideInverse } from '../typed/divide-inverse.js';
 import { registerCollectionBinary } from '../typed/collection-binary.js';
@@ -287,30 +290,34 @@ import { createFormat } from '../string/format.js';
 import { createPrint } from '../string/print.js';
 
 // trigonometry
-import { createAcos } from '../trigonometry/acos.js';
-import { createAcosh } from '../trigonometry/acosh.js';
-import { createAcot } from '../trigonometry/acot.js';
-import { createAcoth } from '../trigonometry/acoth.js';
-import { createAcsc } from '../trigonometry/acsc.js';
-import { createAcsch } from '../trigonometry/acsch.js';
-import { createAsec } from '../trigonometry/asec.js';
-import { createAsech } from '../trigonometry/asech.js';
-import { createAsin } from '../trigonometry/asin.js';
-import { createAsinh } from '../trigonometry/asinh.js';
-import { createAtan } from '../trigonometry/atan.js';
-import { createAtanh } from '../trigonometry/atanh.js';
-import { createCos } from '../trigonometry/cos.js';
-import { createCosh } from '../trigonometry/cosh.js';
-import { createCot } from '../trigonometry/cot.js';
-import { createCoth } from '../trigonometry/coth.js';
-import { createCsc } from '../trigonometry/csc.js';
-import { createCsch } from '../trigonometry/csch.js';
-import { createSec } from '../trigonometry/sec.js';
-import { createSech } from '../trigonometry/sech.js';
-import { createSin } from '../trigonometry/sin.js';
-import { createSinh } from '../trigonometry/sinh.js';
-import { createTan } from '../trigonometry/tan.js';
-import { createTanh } from '../trigonometry/tanh.js';
+import {
+  factoryAtan2 as factory_atan2,
+  createAcos,
+  createAcosh,
+  createAcot,
+  createAcoth,
+  createAcsc,
+  createAcsch,
+  createAsec,
+  createAsech,
+  createAsin,
+  createAsinh,
+  createAtan,
+  createAtan2,
+  createAtanh,
+  createCos,
+  createCosh,
+  createCot,
+  createCoth,
+  createCsc,
+  createCsch,
+  createSec,
+  createSech,
+  createSin,
+  createSinh,
+  createTan,
+  createTanh,
+} from '@danielsimonjr/mathts-trigonometry/internal';
 
 // unit
 import { createCompatToBest, createToBest } from '../unit/toBest.js';
@@ -883,9 +890,6 @@ import { createSmaller } from '../relational/smaller.js';
 import { createSmallerEq } from '../relational/smallerEq.js';
 import { createUnequal } from '../relational/unequal.js';
 
-// trigonometry
-import { createAtan2 } from '../trigonometry/atan2.js';
-
 // unit
 import { createTo } from '../unit/to.js';
 
@@ -989,7 +993,7 @@ const xor = createXor(factoryScope as Parameters<typeof createXor>[0]);
 factoryScope.xor = xor;
 
 // trigonometry
-export const factory_atan2 = createAtan2(factoryScope as Parameters<typeof createAtan2>[0]);
+export { factory_atan2 };
 factoryScope.atan2 = factory_atan2;
 
 // unit

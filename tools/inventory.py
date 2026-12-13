@@ -101,7 +101,7 @@ def inventory_typed_functions():
     if not typed_dir.exists():
         return result
 
-    for f in sorted(typed_dir.glob("*.ts")):
+    for f in sorted([*typed_dir.glob("*.ts"), ROOT / "trigonometry/src/trigonometry.ts"]):
         if f.name == "index.ts":
             continue
         content = f.read_text(encoding="utf-8", errors="replace")
@@ -157,7 +157,7 @@ def inventory_synced_factories():
     ]
 
     for cat in categories:
-        cat_dir = funcs_dir / cat
+        cat_dir = ROOT / "trigonometry/src/trig-factories" if cat == "trigonometry" else funcs_dir / cat
         if not cat_dir.exists():
             continue
 

@@ -1,25 +1,54 @@
 /**
  * Shared element-wise kernel for the synchronous typed Float64Array signatures.
  *
- * This module is internal: `typed/index.ts` does not re-export it.
+ * Shared by the typed domains through the matrix internal entry.
  *
  * @packageDocumentation
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import {
-  DenseMatrix,
-  isDenseMatrix,
-  SparseMatrix,
-  isSparseMatrix,
-} from '@danielsimonjr/mathts-matrix';
+import { DenseMatrix, isDenseMatrix, SparseMatrix, isSparseMatrix } from './index.js';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
-import { assertAllocSize } from '../utils/limits.js';
-import { collectionSize, isNumberMatrix } from '../shared/number-matrix.js';
-import {
-  elementwiseUnaryDispatch,
-  type WasmElementwiseOp,
-} from '../wasm/elementwise/wasm-bridge.js';
+import { assertAllocSize } from './allocation.js';
+import { collectionSize, isNumberMatrix } from './collection-shape.js';
+/**
+ * Unary ops with an `array_<op>_ptr` kernel that is benchmark-confirmed
+ * net-faster than JS (see tools/benchmark/wasm/{elementwise,transcendental}.bench.mjs).
+ * Excluded after measuring (JS wins): sqrt, cbrt, asin, acos, cosh, asinh, acosh.
+ */
+export const WASM_ELEMENTWISE_OPS = [
+  'abs',
+  'sin',
+  'cos',
+  'tan',
+  'exp',
+  'log',
+  // extended transcendentals (Tier 1, all win at every benchmarked size)
+  'atan',
+  'sinh',
+  'tanh',
+  'atanh',
+  'expm1',
+  'log1p',
+  'log2',
+  'log10',
+  'sec',
+  'csc',
+  'cot',
+  // expensive special with an existing libm kernel (Tier 2, ~5–7× — its JS is a
+  // continued-fraction scalar, far costlier than Math.*)
+  'erfc',
+] as const;
+/** Name of an element-wise operation that has a WebAssembly kernel. */
+export type WasmElementwiseOp = (typeof WASM_ELEMENTWISE_OPS)[number];
+
+type UnaryDispatch = (op: WasmElementwiseOp, input: Float64Array) => Float64Array | null;
+let dispatch: UnaryDispatch | undefined;
+
+/** Install the optional unary WASM bridge supplied by the host. */
+export function registerUnaryDispatch(bridge: UnaryDispatch): void {
+  dispatch = bridge;
+}
 
 /** Real kernel used when every leaf is a number inside the real domain. */
 export interface UnaryRealSpec {
@@ -63,7 +92,7 @@ export function f64UnaryDispatched(
   f: (x: number) => number
 ): Float64Array {
   if (wasmKernel) {
-    return elementwiseUnaryDispatch(wasmKernel, a) ?? f64Unary(a, f);
+    return dispatch?.(wasmKernel, a) ?? f64Unary(a, f);
   }
   return f64Unary(a, f);
 }

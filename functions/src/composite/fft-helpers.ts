@@ -20,7 +20,7 @@ import { collectionSize, type VectorMatrix } from '../shared/number-matrix.js';
 import { isMatrix } from '../utils/is.js';
 import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
-import { boxedOfNative, denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
+import { boxedOfNative, denseOfSize, sparseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import {
   fftshift as fftshiftGeneric,
   ifftshift as ifftshiftGeneric,

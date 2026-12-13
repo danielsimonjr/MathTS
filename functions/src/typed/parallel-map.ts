@@ -4,7 +4,7 @@
  * `kernelSource` builds a self-contained worker kernel string (used by hypothesis.ts).
  * `mapBinaryF64` is the shared sequential/worker loop of the async `parallelFFTMagnitude`
  * and `parallelFFTPower`. The synchronous typed Float64Array signatures use `f64Unary`
- * (`./f64-kernels.ts`) instead.
+ * (`matrix/src/f64-kernels.ts`) instead.
  *
  * Both helpers run on the main thread, so they may import freely. The scalar functions
  * whose `.toString()` `kernelSource` embeds must stay self-contained.

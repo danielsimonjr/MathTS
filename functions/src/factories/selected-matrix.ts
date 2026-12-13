@@ -5,7 +5,7 @@ import {
   createMatrixBridge,
   type BridgeDenseMatrix,
   type BridgeSparseMatrix,
-} from '../shared/matrix-bridge.js';
+} from '@danielsimonjr/mathts-matrix/internal';
 
 interface SelectedMatrixDependencies {
   DenseMatrix: typeof BridgeDenseMatrix;

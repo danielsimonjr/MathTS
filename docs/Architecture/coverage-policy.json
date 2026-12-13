@@ -12,7 +12,6 @@
         "functions/src/bitwise/",
         "functions/src/logical/",
         "functions/src/relational/",
-        "functions/src/trigonometry/",
         "functions/src/statistics/",
         "functions/src/set/",
         "functions/src/special/",

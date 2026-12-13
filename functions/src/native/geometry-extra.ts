@@ -4,7 +4,7 @@
  */
 import { binaryVectorTransform } from '../shared/vector-transform.js';
 
-import { toRadians as _toRadians } from '../typed/trigonometry.js';
+import { toRadians as _toRadians } from '@danielsimonjr/mathts-trigonometry';
 
 const toRad = (deg: number): number => _toRadians(deg) as number;
 

@@ -64,17 +64,17 @@
     },
     {
       "name": "sin",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "cos",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "tan",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
@@ -141,62 +141,62 @@
     },
     {
       "name": "csc",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "sec",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "cot",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "asin",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "acos",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "atan",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "acsc",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "asec",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "acot",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "asinh",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "acosh",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "atanh",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {

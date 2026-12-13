@@ -22,7 +22,11 @@ Every public export of `@danielsimonjr/mathts-functions` belongs to one declared
 
 The dependency loader, typed factory, configuration view, operator table, chain and unit factories, matrix algorithms and BigNumber helpers live in `core/src/factory-substrate/`. They use structural types for injected constructors. Import them through `@danielsimonjr/mathts-core/factory-substrate`.
 
-The functions host binds `bindFactoryCreator` to its event emitter and `runWithConfig`. The latter coordinates configuration overlays with the seeded random generator. Matrix storage, sparse conversion and native chaining depend on higher layers and stay here. The three hot guards in `src/utils/is.ts` stay local for inlining.
+The functions host binds `bindFactoryCreator` to its event emitter and `runWithConfig`. The latter coordinates configuration overlays with the seeded random generator. Native chaining stays in this package. The three hot guards in `src/utils/is.ts` stay local for inlining.
+
+The trigonometry package owns the typed operations, angle units, inverse-function promotion and leaf factories. Both typed barrels explicitly re-export its public bindings so bundlers can discard unused functions. The default `atan2` factory handles collections even when only the standalone package is loaded. The functions host registers its optional WASM dispatch with the shared unary kernels. Standalone calls use the same JS fallback.
+
+The matrix package exposes the bridge classes, sparse conversion, factory dispatch, collection signatures, allocation guards and unary kernels through `@danielsimonjr/mathts-matrix/internal`. Both packages use the same matrix constructors.
 
 The following helpers stay in `functions/src/shared/` because each depends on `@danielsimonjr/mathts-matrix`, directly or through the factory scope (#2757).
 
@@ -41,7 +45,7 @@ Functions and expression import their error classes directly from `@danielsimonj
 
 1. **Definition of typed:** A function belongs in `typed/` only if it is created with `mathTyped` (or a typed group) and dispatches on argument types. Plain functions over `number[]` / `Float64Array` belong in `native/`, not `typed/`.
 2. **Three declared barrels (`typed/`, `factories/`, `native/`) plus `support/`:** Avoids forcing ~650 plain functions through `mathTyped` dispatch overhead while keeping every public export accounted for by a declared barrel.
-3. **Shared infrastructure in `src/shared/`:** `scope`, `matrix-bridge`, `sparse-adapter` and `fraction-part` live in `src/shared/`. Both `typed/` and `factories/` may import `shared/`; `shared/` imports neither layer.
+3. **Shared infrastructure in `src/shared/`:** `scope` and `fraction-part` live in `src/shared/`. Both `typed/` and `factories/` may import `shared/`; `shared/` imports neither layer.
 4. **Factory surface moved to `./internal/factories`:** The 65 `factory_*` names, `factory_compatBridge`, and `create*ForCompat` factories move to `@danielsimonjr/mathts-functions/internal/factories` and are dropped from `.`.
 5. **Matrix decompositions removed from `functions`:** `svd`, `qrPivoted`, `lq`, `rq`, `ql`, `condest`, `eigvals`, `powerIteration`, `matrixPinv`, and `lstsq` are no longer re-exported from `@danielsimonjr/mathts-functions`; users import them from `@danielsimonjr/mathts-matrix` or `@danielsimonjr/mathts-linalg`.
 
