@@ -1,0 +1,61 @@
+// Challenge pin for #2682 slice 14 and #2757. Check the actual domain barrels
+// independently of the dependency graph. A re-export outside the domain could
+// bypass the factory import restriction in rule 5 of functions/ARCHITECTURE.md.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const factoriesDir = resolve(root, 'functions/src/factories');
+const domains = [
+  'geometry',
+  'graph',
+  'ml',
+  'numbertheory',
+  'numeric',
+  'scalar',
+  'signal',
+  'special',
+  'statistics',
+];
+
+function specifiers(file) {
+  const src = readFileSync(file, 'utf8');
+  const pattern = /^\s*(?:import|export)\s+(?:[^;]*?\bfrom\s*)?['"]([^'"]+)['"]/gm;
+  return Array.from(src.matchAll(pattern), (match) => match[1]);
+}
+
+function toTs(from, spec) {
+  return resolve(dirname(from), spec).replace(/\.js$/, '.ts');
+}
+
+for (const domain of domains) {
+  const dir = resolve(root, 'functions/src', domain);
+  const barrel = resolve(dir, 'index.ts');
+
+  test(`${domain}/index.ts re-exports only modules inside its domain`, () => {
+    const outside = specifiers(barrel).filter(
+      (spec) => !spec.startsWith('.') || !toTs(barrel, spec).startsWith(dir + sep)
+    );
+    assert.deepEqual(outside, []);
+  });
+
+  test(`no module re-exported by ${domain}/index.ts imports functions/src/factories/ directly`, () => {
+    const edges = [];
+    const modules = specifiers(barrel)
+      .filter((s) => s.startsWith('.'))
+      .map((s) => toTs(barrel, s));
+    for (const mod of new Set(modules)) {
+      for (const s of specifiers(mod)) {
+        if (!s.startsWith('.')) continue;
+        const target = toTs(mod, s);
+        if (target.startsWith(factoriesDir + sep)) {
+          edges.push(`${relative(root, mod)} -> ${relative(root, target)}`);
+        }
+      }
+    }
+    assert.deepEqual([...new Set(edges)].sort(), []);
+  });
+}

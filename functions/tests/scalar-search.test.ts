@@ -22,12 +22,12 @@ import {
   type ScalarSearchResult,
   type SearchProgress,
 } from '../src/index.js';
-import type { RationalDimension } from '../src/native/scalar/scalar-dimension.js';
+import type { RationalDimension } from '../src/scalar/scalar-dimension.js';
 import {
   inferScalarDimension,
   rationalDimensionsEqual,
   solveParameterDimensions,
-} from '../src/native/scalar/scalar-dimension.js';
+} from '../src/scalar/scalar-dimension.js';
 import {
   ComplexityFrequency,
   migrateIslands,
@@ -37,7 +37,7 @@ import {
   hallFrontForTest,
   type EvaluatedIndividual,
   type Island,
-} from '../src/native/scalar/scalar-search.js';
+} from '../src/scalar/scalar-search.js';
 
 // Records the temperature every mutation is given and otherwise passes through, so the
 // search runs exactly as shipped. `failMutations` is for the crossover wiring test:
@@ -50,8 +50,8 @@ const seenTemperatures = vi.hoisted(() => ({
   forceCrossover: undefined as unknown,
   replaceMutation: undefined as unknown,
 }));
-vi.mock('../src/native/scalar/scalar-mutate.js', async (importOriginal) => {
-  const original = await importOriginal<typeof import('../src/native/scalar/scalar-mutate.js')>();
+vi.mock('../src/scalar/scalar-mutate.js', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../src/scalar/scalar-mutate.js')>();
   return {
     ...original,
     crossoverSubtrees: (...args: Parameters<typeof original.crossoverSubtrees>) => {
@@ -2601,7 +2601,7 @@ describe('searchScalars: simplify', () => {
     // the real scalar subset (ScalarBuildError). Drive the throw with a spy so
     // the pin does not depend on which folds produce Complex: log(-1) still
     // does; an exact odd root of a negative no longer does.
-    const { setScalarSimplifier } = await import('../src/native/scalar/scalar-simplifier.js');
+    const { setScalarSimplifier } = await import('../src/scalar/scalar-simplifier.js');
     setScalarSimplifier(() => {
       throw new ScalarBuildError('scalar bridge: Complex');
     });
@@ -2736,7 +2736,7 @@ describe('searchScalars: simplify', () => {
   });
 
   it('RangeError from simplifyScalar keeps the original tree', async () => {
-    const { setScalarSimplifier } = await import('../src/native/scalar/scalar-simplifier.js');
+    const { setScalarSimplifier } = await import('../src/scalar/scalar-simplifier.js');
     setScalarSimplifier(() => {
       throw new RangeError('stack');
     });

@@ -1,7 +1,7 @@
 /**
  * Time-series inference (Phase 4 Task 3) — model-diagnostic statistics that sit
  * on top of the existing time-series basics (`./timeseries-extra.ts`) and the
- * general OLS engine (`../native/ml/ols.ts`).
+ * general OLS engine (`../ml/ols.ts`).
  *
  * `pacf` extends `acf` (biased, ÷n, like `statsmodels.tsa.stattools.acf`) with
  * the partial autocorrelation via the Levinson-Durbin recursion — matches
@@ -22,7 +22,7 @@
  */
 import { acf } from './timeseries-extra.js';
 import { chiSquaredSF } from './distribution-functions.js';
-import { ols } from '../native/ml/ols.js';
+import { ols } from '../ml/ols.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { unaryVectorTransform } from '../shared/vector-transform.js';
 import { numberVector, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';

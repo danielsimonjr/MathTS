@@ -14,7 +14,7 @@ import {
   ParetoFrontError,
   type FrontCandidate,
   type ScoredCandidate,
-} from '../src/native/scalar/pareto-front.js';
+} from '../src/scalar/pareto-front.js';
 import { paretoFront as paretoFrontFromIndex } from '../src/index.js';
 
 function row<T>(item: T, complexity: number, loss: number): FrontCandidate<T> {

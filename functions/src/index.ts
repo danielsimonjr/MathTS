@@ -13,10 +13,13 @@
 export * from './typed/index.js';
 export type * from './typed/public-type-exports.js';
 
-// Native modules and domain barrels
-export * from './native/index.js';
+// Domain barrels
 export * from './geometry/index.js';
+export * from './graph/index.js';
+export * from './ml/index.js';
+export * from './numbertheory/index.js';
 export * from './numeric/index.js';
+export * from './scalar/index.js';
 export * from './signal/index.js';
 export * from './special/index.js';
 export * from './statistics/index.js';

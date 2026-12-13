@@ -6,8 +6,8 @@
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector } from '../../shared/vector-transform.js';
-import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
+import { matrixVector } from '../shared/vector-transform.js';
+import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 
 /** Number of continued-fraction steps after which pellSolve stops. */

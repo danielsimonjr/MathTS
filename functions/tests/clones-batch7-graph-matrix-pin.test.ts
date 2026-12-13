@@ -22,7 +22,7 @@ import { column, row, matrixFromColumns, matrixFromRows } from '../src/factories
 import { BridgeSparseMatrix, createMatrixBridge } from '@danielsimonjr/mathts-matrix/internal';
 import { fft, ifft } from '../src/index.js';
 import { kdTreeKNN } from '../src/geometry/point-sets.js';
-import { knnClassify, rankNearest } from '../src/native/ml/dbscan-knn.js';
+import { knnClassify, rankNearest } from '../src/ml/dbscan-knn.js';
 import { renderCoeffTimes } from '../src/cas/render-coeff-times.js';
 import { complexToInterleaved } from '../src/matrix/complex-to-interleaved.js';
 import { slice2d } from '../src/matrix/slice-2d.js';

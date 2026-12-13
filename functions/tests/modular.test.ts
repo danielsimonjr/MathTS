@@ -5,7 +5,7 @@ import {
   legendreSymbol,
   sqrtMod,
   isCarmichael,
-} from '../src/native/numbertheory/modular.js';
+} from '../src/numbertheory/modular.js';
 
 describe('modPow', () => {
   it('computes modular exponentiation', () => {

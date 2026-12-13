@@ -8,13 +8,13 @@
  *   - typedImportsFactories: `functions/src/typed/**` importing `functions/src/factories/**`
  *   - factoriesImportsTyped: `functions/src/factories/**` importing `functions/src/typed/**`
  *     (excluding named registration hooks)
- *   - sharedImportsLayer: `functions/src/shared/**` importing `typed/`, `factories/`, `native/`, `geometry/`, `numeric/`, `signal/`, `special/`, or `statistics/`
- *   - nativeImportsFactories: native, geometry, numeric, signal, special and statistics modules importing `functions/src/factories/**`
+ *   - sharedImportsLayer: shared modules importing typed, factories or a domain
+ *   - nativeImportsFactories: domain modules importing `functions/src/factories/**`
  *   - layerImportsCas: every `functions/src/**` module outside `cas/` (except the
  *     root `index.ts`, which re-exports the `cas/index.ts` barrel) importing `functions/src/cas/**`
  *   - layerImportsComposite: every `functions/src/**` module outside `composite/` (except the
  *     root `index.ts`) importing `functions/src/composite/**`
- *   - barrelReexportsOutsideLayer: a layer barrel (`native/`, `geometry/`, `numeric/`, `signal/`, `special/`, `statistics/`, `composite/`, `cas/` `index.ts`)
+ *   - barrelReexportsOutsideLayer: a domain, composite or CAS barrel
  *     re-exporting a module outside its own directory. A barrel's re-export targets are
  *     members of its layer, so a target outside the directory would escape that
  *     layer's import rules.
@@ -45,17 +45,28 @@ const DEFAULT_BASELINE_PATH = join(
   'functions-layers-baseline.json'
 );
 
+const DOMAINS = [
+  'geometry',
+  'graph',
+  'ml',
+  'numbertheory',
+  'numeric',
+  'scalar',
+  'signal',
+  'special',
+  'statistics',
+];
+
+function isDomainModule(path) {
+  return DOMAINS.some((domain) => path.startsWith(`functions/src/${domain}/`));
+}
+
 /** Declared barrels allowed in `functions/src/index.ts`. */
 export const ALLOWED_INDEX_REEXPORT_TARGETS = new Set([
   './typed/index.js',
   './typed/public-type-exports.js',
   './factories/index.js',
-  './native/index.js',
-  './geometry/index.js',
-  './numeric/index.js',
-  './signal/index.js',
-  './special/index.js',
-  './statistics/index.js',
+  ...DOMAINS.map((domain) => `./${domain}/index.js`),
   './composite/index.js',
   './cas/index.js',
   './support/index.js',
@@ -73,12 +84,7 @@ export const ALLOWED_REGISTRATION_HOOKS = new Set([
 
 /** Layer barrels whose re-export targets must stay inside the barrel's directory. */
 export const LAYER_BARRELS = [
-  'functions/src/native/index.ts',
-  'functions/src/geometry/index.ts',
-  'functions/src/numeric/index.ts',
-  'functions/src/signal/index.ts',
-  'functions/src/special/index.ts',
-  'functions/src/statistics/index.ts',
+  ...DOMAINS.map((domain) => `functions/src/${domain}/index.ts`),
   'functions/src/composite/index.ts',
   'functions/src/cas/index.ts',
 ];
@@ -206,25 +212,12 @@ export function analyzeFunctionsLayers(graph) {
         filePath.startsWith('functions/src/shared/') &&
         (target.startsWith('functions/src/typed/') ||
           target.startsWith('functions/src/factories/') ||
-          target.startsWith('functions/src/native/') ||
-          target.startsWith('functions/src/geometry/') ||
-          target.startsWith('functions/src/numeric/') ||
-          target.startsWith('functions/src/signal/') ||
-          target.startsWith('functions/src/special/') ||
-          target.startsWith('functions/src/statistics/'))
+          isDomainModule(target))
       ) {
         sharedImportsLayer.add(edge);
       }
 
-      if (
-        (filePath.startsWith('functions/src/native/') ||
-          filePath.startsWith('functions/src/geometry/') ||
-          filePath.startsWith('functions/src/numeric/') ||
-          filePath.startsWith('functions/src/signal/') ||
-          filePath.startsWith('functions/src/special/') ||
-          filePath.startsWith('functions/src/statistics/')) &&
-        target.startsWith('functions/src/factories/')
-      ) {
+      if (isDomainModule(filePath) && target.startsWith('functions/src/factories/')) {
         nativeImportsFactories.add(edge);
       }
 

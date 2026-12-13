@@ -7,20 +7,20 @@ import {
   type ScalarNode,
 } from '@danielsimonjr/mathts-expression';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
-import { compileScalar } from '../src/native/scalar/scalar-compile.js';
+import { compileScalar } from '../src/scalar/scalar-compile.js';
 import {
   scalarParallelWorkerCount,
   SCALAR_PARALLEL_MIN_ROWS,
-} from '../src/native/scalar/scalar-batch-parallel.js';
+} from '../src/scalar/scalar-batch-parallel.js';
 // The public entry loads `factories/`, which registers the algebraic simplifier that
-// `simplify: 'algebraic'` uses (native/ cannot import it; #2682).
+// `simplify: 'algebraic'` uses (scalar/ cannot import it; #2682).
 import { searchScalars } from '../src/index.js';
 import {
   type ScalarSearchOptions,
   type ScalarSearchProblem,
   type ScalarSearchResult,
   type SearchProgress,
-} from '../src/native/scalar/scalar-search.js';
+} from '../src/scalar/scalar-search.js';
 
 interface FakePoolRecord {
   readonly script: string;
@@ -48,7 +48,7 @@ vi.mock('@danielsimonjr/mathts-parallel', async (importOriginal) => {
     async execute(data: unknown, _transferables?: unknown, timeoutMs?: unknown): Promise<unknown> {
       // Loaded here and not in the factory: that module reaches the mocked package, and a
       // factory that waits for a module that waits for the factory never finishes.
-      const { runScalarBatchTask } = await import('../src/native/scalar/scalar-batch-task.js');
+      const { runScalarBatchTask } = await import('../src/scalar/scalar-batch-task.js');
       const task = structuredClone(data) as Parameters<typeof runScalarBatchTask>[0];
       this.record.calls.push({
         timeoutMs,
@@ -369,7 +369,7 @@ describe('searchScalars with parallel evaluation', { timeout: LOADED_TIMEOUT_MS 
     const pool = {
       execute: async (data: unknown, _t?: unknown, timeoutMs?: unknown) => {
         calls.push(timeoutMs);
-        const { runScalarBatchTask } = await import('../src/native/scalar/scalar-batch-task.js');
+        const { runScalarBatchTask } = await import('../src/scalar/scalar-batch-task.js');
         return runScalarBatchTask(data as Parameters<typeof runScalarBatchTask>[0]);
       },
     } as unknown as Pick<WorkerPool, 'execute'>;

@@ -5,8 +5,8 @@
  * `quantileSeq`, `median`, `fft`/`ifft`/`complex`): descriptive statistics,
  * structured-matrix constructors, linalg extras, named optimizers, clustering,
  * filter design and numpy.fft-style helpers. They import `factories/`, so they
- * cannot live in `native/` (rule 5 of `functions/ARCHITECTURE.md`); this layer
- * sits above `typed/`, `native/` and `factories/`. `src/index.ts` re-exports it
+ * cannot live in a domain directory (rule 5 of `functions/ARCHITECTURE.md`); this layer
+ * sits above the domains, `typed/` and `factories/`. `src/index.ts` re-exports it
  * with `export *`.
  *
  * @packageDocumentation

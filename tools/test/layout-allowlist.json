@@ -1,7 +1,7 @@
 {
   "forbiddenPaths": {
     "functions/src/plain": "active",
-    "functions/src/native": "pending"
+    "functions/src/native": "active"
   },
   "accepted": {
     "arithmetic": {
@@ -305,11 +305,6 @@
         "functions/src/matrix",
         "matrix"
       ]
-    },
-    "native": {
-      "targetPR": "10-12",
-      "resolution": "Flatten remaining native domains into functions/src and delete the native barrel and directory.",
-      "paths": ["functions/src/native"]
     },
     "ops": {
       "targetPR": "13",
