@@ -4,7 +4,10 @@ import { vertexStatistic } from '../graph/vertex-results.js';
  * latter reusing the `laplacianMatrix` connector and the corrected `eigs`. k-means
  * uses a deterministic maximin (Gonzalez) seeding so results are reproducible.
  */
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { eigs as _eigsRaw } from '../factories/index.js';
 import { laplacianMatrix } from './linalg-extra.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';

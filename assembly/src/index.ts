@@ -239,7 +239,7 @@ export {
   matrix_cholesky,
   matrix_inverse,
   matrix_determinant,
-} from './algebra/decomposition';
+} from './matrix-kernels/decomposition';
 
 // =============================================================================
 // Special Functions (orthogonal polynomials, integral functions)

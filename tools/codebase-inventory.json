@@ -4436,7 +4436,7 @@
     }
   },
   "wasm_operations": {
-    "algebra/decomposition.ts": {
+    "matrix-kernels/decomposition.ts": {
       "lines": 402,
       "exports": [
         "matrix_lu_decompose",

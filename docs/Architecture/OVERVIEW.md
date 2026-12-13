@@ -112,11 +112,11 @@ Categories (examples, not exhaustive):
 MathTS has JS and WASM matrix backends via `BackendManager`, plus separate opt-in
 WebGPU paths in `@danielsimonjr/mathts-functions` / `@danielsimonjr/mathts-gpu`:
 
-| Backend             | Source                             | Status                | Description                                                                                                                                 |
-| ------------------- | ---------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| JavaScript          | `matrix/src/backends/JSBackend.ts` | Always available      | Pure TypeScript fallback                                                                                                                    |
-| AssemblyScript WASM | `assembly/`                        | **Sole WASM backend** | counts in `wasm-pairing.md` (generated); SIMD where measured                                                                                |
-| WebGPU (opt-in)     | `gpu/src/`, `functions/src/gpu/`   | Per-kernel f32 gates  | Fused ops: `enableGpu()` + `GPU_MIN_ELEMENTS` (65,536); GPU FFT: 262,144; explicit `gpuMatmul` without `enableGpu()` — not `BackendManager` |
+| Backend             | Source                                   | Status                | Description                                                                                                                                 |
+| ------------------- | ---------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| JavaScript          | `matrix/src/backends/JSBackend.ts`       | Always available      | Pure TypeScript fallback                                                                                                                    |
+| AssemblyScript WASM | `assembly/`                              | **Sole WASM backend** | counts in `wasm-pairing.md` (generated); SIMD where measured                                                                                |
+| WebGPU (opt-in)     | `gpu/src/`, `functions/src/gpu-kernels/` | Per-kernel f32 gates  | Fused ops: `enableGpu()` + `GPU_MIN_ELEMENTS` (65,536); GPU FFT: 262,144; explicit `gpuMatmul` without `enableGpu()` — not `BackendManager` |
 
 The AssemblyScript backend compiles `assembly/src/` (27 `.ts` sources per
 `wasm-pairing.md`) to a single `mathts-as.wasm` binary,

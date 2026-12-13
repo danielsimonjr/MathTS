@@ -37,7 +37,7 @@
  */
 
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
-import { bigintToNumber } from '../typed/number-input.js';
+import { bigintToNumber } from '../typed-function/number-input.js';
 import typedFunction from 'typed-function';
 import { factory } from '../factory.js';
 import {

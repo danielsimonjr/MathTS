@@ -1,4 +1,4 @@
-import { isUnaryCollectionCallback } from '../typed/collection-callback.js';
+import { isUnaryCollectionCallback } from '../typed-function/collection-callback.js';
 import typed from 'typed-function';
 import { get, arraySize } from '../array.js';
 import { typeOf as _typeOf } from './factory-guards.js';

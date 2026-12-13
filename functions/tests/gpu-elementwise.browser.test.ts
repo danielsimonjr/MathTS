@@ -15,7 +15,7 @@ import {
   elementwiseChainGpuDispatch,
   GPU_ELEMENTWISE_OPS,
   type GpuElementwiseOp,
-} from '../src/gpu/elementwise-gpu.js';
+} from '../src/gpu-kernels/elementwise-gpu.js';
 import { fuseUnaryChain, fuseUnaryChainAsync } from '../src/typed/fused.js';
 import { enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 import { F32_REL_TOL, F32_REL_TOL_CHAIN } from './helpers/gpu-hardware.js';

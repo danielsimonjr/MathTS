@@ -16,7 +16,7 @@
     "src/types/bignumber.ts",
     "src/types/interfaces.ts",
     "src/types/index.ts",
-    "src/typed/**/*.ts",
+    "src/typed-function/**/*.ts",
     "src/factory/**/*.ts",
     "src/typed-function.d.ts",
     "tests/**/*.ts"

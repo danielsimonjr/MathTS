@@ -2,7 +2,7 @@
  * AssemblyScript WASM Decomposition Kernels
  *
  * End-to-end tests for the five AS decomposition exports added in
- * `assembly/src/algebra/decomposition.ts`:
+ * `assembly/src/matrix-kernels/decomposition.ts`:
  *   - matrix_lu_decompose
  *   - matrix_qr_decompose
  *   - matrix_cholesky

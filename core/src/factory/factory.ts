@@ -10,8 +10,12 @@
  * @packageDocumentation
  */
 
-import type { TypedFunction, TypedInstance, SignatureRecord } from '../typed/mathts-typed.js';
-import { mathTyped } from '../typed/mathts-typed.js';
+import type {
+  TypedFunction,
+  TypedInstance,
+  SignatureRecord,
+} from '../typed-function/mathts-typed.js';
+import { mathTyped } from '../typed-function/mathts-typed.js';
 
 /**
  * Configuration for MathTS instance

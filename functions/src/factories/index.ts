@@ -325,11 +325,11 @@ import { createArg } from './complex-arg.js';
 import { createNot } from '../logical/not.js';
 
 // matrix
-import { createFilter } from '../matrix/filter.js';
-import { createForEach } from '../matrix/forEach.js';
-import { createGetMatrixDataType } from '../matrix/getMatrixDataType.js';
-import { createMap, createMapWithSparseResult } from '../matrix/map.js';
-import { createSqueeze } from '../matrix/squeeze.js';
+import { createFilter } from '../matrix-functions/filter.js';
+import { createForEach } from '../matrix-functions/forEach.js';
+import { createGetMatrixDataType } from '../matrix-functions/getMatrixDataType.js';
+import { createMap, createMapWithSparseResult } from '../matrix-functions/map.js';
+import { createSqueeze } from '../matrix-functions/squeeze.js';
 
 // probability
 // One implementation of combinations, combinationsWithRep, permutations and multinomial: the
@@ -382,7 +382,7 @@ import {
 } from '@danielsimonjr/mathts-trigonometry/internal';
 
 // unit
-import { createCompatToBest, createToBest } from '../unit/toBest.js';
+import { createCompatToBest, createToBest } from '../unit-functions/toBest.js';
 
 // utils
 import { createIsPrime } from '../utils/isPrime.js';
@@ -618,14 +618,18 @@ factoryScope.filter = filter;
 // Tier 3: matrix-dependent factories (enabled by matrix bridge)
 // ---------------------------------------------------------------------------
 
-import { createOnes } from '../matrix/ones.js';
-import { createKron } from '../matrix/kron.js';
-import { createMatrixFromFunction } from '../matrix/matrixFromFunction.js';
-import { createMatrixFromColumns } from '../matrix/matrixFromColumns.js';
-import { createMatrixFromRows } from '../matrix/matrixFromRows.js';
-import { createCount } from '../matrix/count.js';
-import { createTrace } from '../matrix/trace.js';
-import { acceleratedDet, correctEigs, correctEigsOfMatrix } from '../matrix/native-accel.js';
+import { createOnes } from '../matrix-functions/ones.js';
+import { createKron } from '../matrix-functions/kron.js';
+import { createMatrixFromFunction } from '../matrix-functions/matrixFromFunction.js';
+import { createMatrixFromColumns } from '../matrix-functions/matrixFromColumns.js';
+import { createMatrixFromRows } from '../matrix-functions/matrixFromRows.js';
+import { createCount } from '../matrix-functions/count.js';
+import { createTrace } from '../matrix-functions/trace.js';
+import {
+  acceleratedDet,
+  correctEigs,
+  correctEigsOfMatrix,
+} from '../matrix-functions/native-accel.js';
 
 // Simple matrix factories (no deep dependency chains)
 export const factory_transpose = arithmeticFactories.transpose;
@@ -716,9 +720,9 @@ import { createUsolveAll } from '../algebra/solver/usolveAll.js';
 import { createCatalan } from '../combinatorics/catalan.js';
 
 // matrix
-import { createConcatForCompat, createConcat } from '../matrix/concat.js';
-import { createCompatResize, createResize } from '../matrix/resize.js';
-import { createSubset } from '../matrix/subset.js';
+import { createConcatForCompat, createConcat } from '../matrix-functions/concat.js';
+import { createCompatResize, createResize } from '../matrix-functions/resize.js';
+import { createSubset } from '../matrix-functions/subset.js';
 
 // probability
 import { createBernoulli } from '../probability/bernoulli.js';
@@ -838,7 +842,7 @@ import { createDeepEqual } from '../relational/deepEqual.js';
 import { createUnequal } from '../relational/unequal.js';
 
 // unit
-import { createTo } from '../unit/to.js';
+import { createTo } from '../unit-functions/to.js';
 
 // --- Activate tier 5 ---
 
@@ -944,9 +948,12 @@ import { createAnd } from '../logical/and.js';
 import { createComposition } from '../combinatorics/composition.js';
 
 // matrix
-import { createPartitionSelect, partitionSelectInPlace } from '../matrix/partitionSelect.js';
-import { createPinv, rankFactorizationPinv } from '../matrix/pinv.js';
-import { createRange } from '../matrix/range.js';
+import {
+  createPartitionSelect,
+  partitionSelectInPlace,
+} from '../matrix-functions/partitionSelect.js';
+import { createPinv, rankFactorizationPinv } from '../matrix-functions/pinv.js';
+import { createRange } from '../matrix-functions/range.js';
 
 // probability
 import { createGamma, createSelectedGamma } from '../probability/gamma.js';
@@ -1041,7 +1048,7 @@ factoryScope.hypot = factory_hypot;
 
 import { createFactorial, createSelectedFactorial } from '../probability/factorial.js';
 import { createSetSize } from '../set/setSize.js';
-import { createSort } from '../matrix/sort.js';
+import { createSort } from '../matrix-functions/sort.js';
 
 // The public `factorial` adds exact rows to this factory (typed/exact-counting.ts, #1860).
 const factorialFactory = createFactorial(factoryScope as Parameters<typeof createFactorial>[0]);
@@ -1251,7 +1258,7 @@ import {
   createSelectedSimplifyConstant,
 } from '../algebra/simplifyConstant.js';
 import { createUtil as createSimplifyUtil } from '../algebra/simplify/util.js';
-import { createFft, createSelectedFft } from '../matrix/fft.js';
+import { createFft, createSelectedFft } from '../matrix-functions/fft.js';
 
 export const nodeOperations = createNodeOperations(
   factoryScope as Parameters<typeof createNodeOperations>[0]
@@ -1295,7 +1302,7 @@ Chain.pendingProxies = (): Record<string, unknown> => factoryScope;
 // Tier 12: subtract, divide, and dependent types
 // ---------------------------------------------------------------------------
 
-import { createIfft, createSelectedIfft } from '../matrix/ifft.js';
+import { createIfft, createSelectedIfft } from '../matrix-functions/ifft.js';
 import {
   type BigNumber as CoreBigNumber,
   type Complex as CoreComplex,
@@ -1394,11 +1401,11 @@ factoryScope.unit = unit;
 // Tier 13: factories unlocked by subtract, divide, Index
 // ---------------------------------------------------------------------------
 
-import { createColumn } from '../matrix/column.js';
-import { createRow } from '../matrix/row.js';
-import { createCross } from '../matrix/cross.js';
-import { createDiff } from '../matrix/diff.js';
-import { createSqrtm, createSqrtmForCompat } from '../matrix/sqrtm.js';
+import { createColumn } from '../matrix-functions/column.js';
+import { createRow } from '../matrix-functions/row.js';
+import { createCross } from '../matrix-functions/cross.js';
+import { createDiff } from '../matrix-functions/diff.js';
+import { createSqrtm, createSqrtmForCompat } from '../matrix-functions/sqrtm.js';
 import { createLup } from '../algebra/decomposition/lup.js';
 import { createSlu } from '../algebra/decomposition/slu.js';
 import { createCsChol } from '../algebra/sparse/csChol.js';
@@ -1684,7 +1691,7 @@ factoryScope.symbolicEqual = symbolicEqual;
 // Tier 16: factories unlocked by tier 15
 // ---------------------------------------------------------------------------
 
-import { createRotationMatrix } from '../matrix/rotationMatrix.js';
+import { createRotationMatrix } from '../matrix-functions/rotationMatrix.js';
 import { createSchur } from '../algebra/decomposition/schur.js';
 
 export const rotationMatrix = createRotationMatrix(
@@ -1699,7 +1706,7 @@ factoryScope.schur = schur;
 // Tier 17: factories unlocked by tier 16
 // ---------------------------------------------------------------------------
 
-import { createRotate } from '../matrix/rotate.js';
+import { createRotate } from '../matrix-functions/rotate.js';
 import { createSylvester } from '../algebra/sylvester.js';
 
 export const rotate = createRotate(factoryScope as Parameters<typeof createRotate>[0]);

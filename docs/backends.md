@@ -166,16 +166,16 @@ entry; `fallbackOnError` is a field on extended backend hints inside the manager
 
 ## Backend Comparison
 
-| Feature         | JS      | WASM-AS                       | GPU (opt-in)         |
-| --------------- | ------- | ----------------------------- | -------------------- |
-| Initialization  | Instant | ~10ms                         | ~100ms               |
-| `DenseMatrix.*` | Always  | Not used                      | Not used             |
-| Manager matmul  | Small n | SIMD GEMM when gated          | N/A in manager       |
-| `eig` / `svd`   | Yes     | JS delegates (`*Wasm` names)  | N/A                  |
-| SIMD support    | No      | Yes (matmul / decomp kernels) | N/A                  |
-| Browser support | 100%    | 95%+                          | Chromium-class       |
-| Status          | Default | Active (sole WASM)            | Live, not in manager |
-| Binary location | —       | `mathts-as.wasm`              | WGSL in matrix/gpu   |
+| Feature         | JS      | WASM-AS                       | GPU (opt-in)                    |
+| --------------- | ------- | ----------------------------- | ------------------------------- |
+| Initialization  | Instant | ~10ms                         | ~100ms                          |
+| `DenseMatrix.*` | Always  | Not used                      | Not used                        |
+| Manager matmul  | Small n | SIMD GEMM when gated          | N/A in manager                  |
+| `eig` / `svd`   | Yes     | JS delegates (`*Wasm` names)  | N/A                             |
+| SIMD support    | No      | Yes (matmul / decomp kernels) | N/A                             |
+| Browser support | 100%    | 95%+                          | Chromium-class                  |
+| Status          | Default | Active (sole WASM)            | Live, not in manager            |
+| Binary location | —       | `mathts-as.wasm`              | WGSL in matrix/src/backends/gpu |
 
 ## Troubleshooting
 

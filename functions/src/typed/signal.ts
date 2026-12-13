@@ -27,15 +27,18 @@ import {
   type ScientificVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../utils/limits.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { PublicParallelFFT } from './public-type-exports.js';
 import { fftCoreFloat64, fftExactFloat64, fftRealCoreFloat64 } from '../signal/fft-core-f64.js';
-import { fftGpuDispatch } from '../gpu/fft-gpu.js';
-import { implicitGpuAllowed } from '../gpu/implicit.js';
+import { fftGpuDispatch } from '../gpu-kernels/fft-gpu.js';
+import { implicitGpuAllowed } from '../gpu-kernels/implicit.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { mapBinaryF64 } from './parallel-map.js';
 import {
@@ -214,7 +217,7 @@ type FftResultPromise = Promise<{ real: Float64Array; imag: Float64Array; origin
  * Return shape (both signatures): `{ real: Float64Array, imag: Float64Array, originalLength: number }`.
  * `real` and `imag` have length `nextPowerOf2(n)` (zero-padded when `n` is not a power of two).
  * `originalLength` is the input length `n`. This is not NumPy's length-n `np.fft.fft`; the
- * factory `fft` in `functions/src/matrix/fft.ts` is the length-n `Complex[]` transform.
+ * factory `fft` in `functions/src/matrix-functions/fft.ts` is the length-n `Complex[]` transform.
  * `parallelIFFT` of this object inverts the padded spectrum, so the first `originalLength`
  * samples of `.real` recover a real input.
  */

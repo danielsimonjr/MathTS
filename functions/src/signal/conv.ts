@@ -6,7 +6,10 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { fft, ifft, fft2, ifft2, complex, type ComplexNumber } from './fft.js';
 
 /**

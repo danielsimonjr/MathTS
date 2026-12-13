@@ -43,4 +43,4 @@ synchronous and returns false when capabilities are omitted.
 
 Tracked by CDG/DGT (`create-dependency-graph`) as a leaf: `matrix → gpu` and
 `functions → gpu` (functions re-exports `enableGpu` / `GPU_MIN_ELEMENTS` and hosts
-domain WGSL in `functions/src/gpu/`), with no back-edge from `gpu` to those packages.
+domain WGSL in `functions/src/gpu-kernels/`), with no back-edge from `gpu` to those packages.

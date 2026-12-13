@@ -14,7 +14,10 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { divideByScale, norm2, powerOfTwoScaleOf } from '@danielsimonjr/mathts-core';
 import { linsolve } from '../typed/numeric.js';
 

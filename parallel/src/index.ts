@@ -109,9 +109,9 @@ export {
   leftShift,
   rightArithShift,
   rightLogShift,
-} from './ops/bitwise.js';
+} from './operations/bitwise.js';
 
-export type { BitwiseBinaryOp } from './ops/bitwise.js';
+export type { BitwiseBinaryOp } from './operations/bitwise.js';
 
 // =============================================================================
 // Strategies

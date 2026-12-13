@@ -42,7 +42,7 @@
  *   dot                 dotProduct(aPtr,bPtr,n)            array_dot(a,b)
  *
  *   AssemblyScript also exports LU / QR / Cholesky / inverse / determinant
- *   (see assembly/src/algebra/decomposition.ts); the methods below dispatch
+ *   (see assembly/src/matrix-kernels/decomposition.ts); the methods below dispatch
  *   to them when present and fall back to the in-process JS implementation
  *   otherwise.
  *
@@ -71,7 +71,7 @@ const AS_ABORT_TEXT = 'AS WASM abort';
 /**
  * A pivot is zero when it is at most this multiple of its cancellation sum (see
  * {@link cancellationSum}). The AssemblyScript kernels use the same constant
- * (`PIVOT_REL_TOL` in `assembly/src/algebra/decomposition.ts`).
+ * (`PIVOT_REL_TOL` in `assembly/src/matrix-kernels/decomposition.ts`).
  */
 const PIVOT_REL_TOL = 1e-14;
 
@@ -79,14 +79,14 @@ const PIVOT_REL_TOL = 1e-14;
  * 2^-500. A Householder column whose largest entry is below it has squares that can underflow
  * (they do below about 2.2e-162), so its norm is taken from the entries divided by that
  * largest entry. An ordinary column keeps the plain sum of squares, so its bits do not change.
- * Same value as `TINY_COLUMN` in `assembly/src/algebra/decomposition.ts`.
+ * Same value as `TINY_COLUMN` in `assembly/src/matrix-kernels/decomposition.ts`.
  */
 const TINY_COLUMN = 2 ** -500;
 
 /**
  * 2^500. A column whose largest finite entry is above it has squares that can overflow (they do
  * above about 1.34e154), so its norm is taken the same way. Same value as `HUGE_COLUMN` in
- * `assembly/src/algebra/decomposition.ts`.
+ * `assembly/src/matrix-kernels/decomposition.ts`.
  */
 const HUGE_COLUMN = 2 ** 500;
 
@@ -179,7 +179,7 @@ interface AsModule {
     resultPtr: number
   ) => void;
 
-  // Dense decompositions — see assembly/src/algebra/decomposition.ts. Used by this backend's
+  // Dense decompositions — see assembly/src/matrix-kernels/decomposition.ts. Used by this backend's
   // lu/qr/cholesky/inverse/determinant methods (probed at call time; JS fallback when absent).
   matrix_lu_decompose?: (
     aHdr: number,
@@ -651,7 +651,7 @@ export class WASMBackend implements MatrixBackend {
   // LU / QR / Cholesky / Inverse / Determinant
   // -------------------------------------------------------------------------
   // AssemblyScript exports these (see
-  // assembly/src/algebra/decomposition.ts). Each method dispatches to
+  // assembly/src/matrix-kernels/decomposition.ts). Each method dispatches to
   // the AS export when the loaded module exposes it; otherwise it falls
   // back to the in-process JS implementation that previously handled
   // every call. The probe is per-call (not per-instance) so older AS

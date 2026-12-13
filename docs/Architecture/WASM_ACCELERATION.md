@@ -34,7 +34,7 @@ WASM acceleration is **selective, opt-in and size-gated**, not universal:
   `js-fallback` when it has none, and `unknown` when the scan finds no
   definition of the dispatch. Of 41 wasm-routed functions, **39 are `wasm`, 0 are
   `js-fallback` and 2 are `unknown`**. The 2 (`parallelFFT`, `parallelIFFT`) route
-  through `fftGpuDispatch`, which `functions/src/gpu/` defines, outside the
+  through `fftGpuDispatch`, which `functions/src/gpu-kernels/` defines, outside the
   directory that the scan reads. A `wasm` entry still takes its JS path where
   the size bands say so.
 

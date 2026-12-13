@@ -39,7 +39,10 @@ import {
   powerOfTwoScaleOf,
   sumSquaredDeviations,
 } from '@danielsimonjr/mathts-core';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { createRng } from '../probability/util/seededRNG.js';
 
 type f64 = number;

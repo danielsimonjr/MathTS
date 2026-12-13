@@ -4,6 +4,10 @@
     "functions/src/native": "active"
   },
   "accepted": {
+    "algebra": {
+      "reason": "Embedded help mirrors the algebra functions.",
+      "paths": ["expression/src/embeddedDocs/function/algebra", "functions/src/algebra"]
+    },
     "arithmetic": {
       "reason": "Top-level arithmetic package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
       "paths": ["arithmetic", "expression/src/embeddedDocs/function/arithmetic"]
@@ -107,6 +111,10 @@
       "reason": "Assembly and functions keep separate golden test cases.",
       "paths": ["assembly/tests/golden", "functions/tests/golden"]
     },
+    "gpu": {
+      "reason": "The GPU package, matrix backend, backend tests and benchmarks share the GPU name.",
+      "paths": ["gpu", "matrix/src/backends/gpu", "matrix/tests/gpu", "tools/benchmark/gpu"]
+    },
     "helpers": {
       "reason": "Each package owns its test helpers directory.",
       "paths": [
@@ -121,6 +129,15 @@
     "logical": {
       "reason": "Embedded help mirrors the logical factories.",
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
+    },
+    "matrix": {
+      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests.",
+      "paths": [
+        "core/src/types/matrix",
+        "core/tests/types/matrix",
+        "expression/src/embeddedDocs/function/matrix",
+        "matrix"
+      ]
     },
     "numeric": {
       "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms, mirrored by embedded help.",
@@ -204,6 +221,15 @@
         "functions/src/wasm/special"
       ]
     },
+    "statistics": {
+      "reason": "The statistics package is a thin curated wrapper over functions/src/statistics. Tests and embedded help mirror the domain.",
+      "paths": [
+        "expression/src/embeddedDocs/function/statistics",
+        "functions/src/statistics",
+        "functions/tests/statistics",
+        "statistics"
+      ]
+    },
     "strategies": {
       "reason": "Tests mirror the strategies implementation.",
       "paths": ["parallel/src/strategies", "parallel/tests/strategies"]
@@ -211,6 +237,14 @@
     "tensor": {
       "reason": "Benchmarks are grouped by the tensor package they measure.",
       "paths": ["tensor", "tools/benchmark/tensor"]
+    },
+    "trigonometry": {
+      "reason": "Top-level trigonometry package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
+      "paths": ["expression/src/embeddedDocs/function/trigonometry", "trigonometry"]
+    },
+    "typed-function": {
+      "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
+      "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
     },
     "types": {
       "reason": "Local types and their tests belong to each package.",
@@ -223,9 +257,9 @@
         "matrix/tests/types"
       ]
     },
-    "trigonometry": {
-      "reason": "Top-level trigonometry package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
-      "paths": ["expression/src/embeddedDocs/function/trigonometry", "trigonometry"]
+    "unit": {
+      "reason": "Core unit types, type tests and unit integration tests share the domain name.",
+      "paths": ["core/src/types/unit", "core/tests/types/unit", "core/tests/unit"]
     },
     "units": {
       "reason": "The public units facade exports core Unit and embedded help mirrors its domain.",
@@ -259,15 +293,6 @@
     }
   },
   "baseline": {
-    "algebra": {
-      "targetPR": "13",
-      "resolution": "Rename assembly/src/algebra to assembly/src/matrix-kernels. Keep embedded help.",
-      "paths": [
-        "assembly/src/algebra",
-        "expression/src/embeddedDocs/function/algebra",
-        "functions/src/algebra"
-      ]
-    },
     "benchmark": {
       "targetPR": "14",
       "resolution": "Rename tests/benchmark to tests/performance.",
@@ -278,39 +303,6 @@
       "resolution": "Merge tools/benchmarks into tools/benchmark and keep result JSON under docs/benchmarks/results.",
       "paths": ["docs/benchmarks", "tools/benchmarks"]
     },
-    "function": {
-      "targetPR": "13",
-      "resolution": "Rename expression/src/function to parser-factory. Embedded help keeps its function categories.",
-      "paths": ["expression/src/embeddedDocs/function", "expression/src/function"]
-    },
-    "gpu": {
-      "targetPR": "13",
-      "resolution": "Rename functions/src/gpu to gpu-kernels and move matrix/gpu/shaders into matrix/src/backends/gpu/shaders.",
-      "paths": [
-        "functions/src/gpu",
-        "gpu",
-        "matrix/gpu",
-        "matrix/src/backends/gpu",
-        "matrix/tests/gpu",
-        "tools/benchmark/gpu"
-      ]
-    },
-    "matrix": {
-      "targetPR": "13",
-      "resolution": "Rename functions/src/matrix to matrix-functions. Keep core Range and its tests.",
-      "paths": [
-        "core/src/types/matrix",
-        "core/tests/types/matrix",
-        "expression/src/embeddedDocs/function/matrix",
-        "functions/src/matrix",
-        "matrix"
-      ]
-    },
-    "ops": {
-      "targetPR": "13",
-      "resolution": "Move parallel/src/ops/bitwise.ts to parallel/src/operations.",
-      "paths": ["assembly/src/ops", "parallel/src/ops"]
-    },
     "plans": {
       "targetPR": "14",
       "resolution": "Keep active plans in docs/plans and consolidate historical plans in docs/archive/plans.",
@@ -320,31 +312,6 @@
       "targetPR": "14",
       "resolution": "Consolidate refactoring documents in docs/archive/refactoring.",
       "paths": ["docs/archive/refactoring", "docs/refactoring"]
-    },
-    "statistics": {
-      "targetPR": "7-8",
-      "resolution": "Move functions statistics and their probability helpers into statistics/src.",
-      "paths": [
-        "expression/src/embeddedDocs/function/statistics",
-        "functions/src/statistics",
-        "functions/tests/statistics",
-        "statistics"
-      ]
-    },
-    "typed": {
-      "targetPR": "13",
-      "resolution": "Rename core/src/typed to core/src/typed-function and keep functions dispatch in functions/src/typed.",
-      "paths": ["core/src/typed", "core/tests/typed", "functions/src/typed"]
-    },
-    "unit": {
-      "targetPR": "13",
-      "resolution": "Rename functions/src/unit to unit-functions. Keep core unit types and tests.",
-      "paths": [
-        "core/src/types/unit",
-        "core/tests/types/unit",
-        "core/tests/unit",
-        "functions/src/unit"
-      ]
     }
   }
 }

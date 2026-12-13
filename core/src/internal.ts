@@ -291,7 +291,11 @@ export type { EntryRange } from './pow2-scale.js';
 // `Complex.inverse`, for code that keeps complex numbers as plain `{ re, im }` pairs.
 export { complexDivideParts, complexInverseParts } from './types/complex-kernels.js';
 export type { ComplexOut } from './types/complex-kernels.js';
-export { bigintToNumber, convertToNumber, isNumberTypedArray } from './typed/number-input.js';
+export {
+  bigintToNumber,
+  convertToNumber,
+  isNumberTypedArray,
+} from './typed-function/number-input.js';
 export { NATIVE_MATRIX_BRAND } from './types/type-marker.js';
 
 // The type tag of serialized values (`{ mathts: 'Complex', ... }`): the one place that
@@ -309,7 +313,10 @@ export {
 export type { JsonTagged, JsonTypeKey, JsonTypeTag } from './json-tag.js';
 export { notSquareError } from './square-error.js';
 
-export { isUnaryCollectionCallback, unaryCollectionCallback } from './typed/collection-callback.js';
+export {
+  isUnaryCollectionCallback,
+  unaryCollectionCallback,
+} from './typed-function/collection-callback.js';
 
 export { nearlyEqualBigNumber } from './scalar-arithmetic/nearly-equal-bignumber.js';
 export {

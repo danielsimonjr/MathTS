@@ -134,7 +134,7 @@ value. **Retired:** `eig-wasm.ts`/`svd-wasm.ts` gate the WASM path behind `WASM_
 delegate to JS (this also un-pessimizes tensor's `tensorEigWasm`/`tensorSvdWasm`). The
 WASM-dispatch tests are `describe.skip`/`it.skip` with the reason; matrix suite 747 pass / 20 skip.
 **Net: the WASM backend's entire remaining value is the one SIMD matmul kernel.** Follow-up: delete
-the dead AS decomposition kernels (`matrix_eig_*`, `matrix_svd`, `algebra/decomposition.ts` lu/qr/
+the dead AS decomposition kernels (`matrix_eig_*`, `matrix_svd`, `matrix-kernels/decomposition.ts` lu/qr/
 cholesky) + the disabled WASM branches — a from-scratch SIMD version would be new code anyway.
 _(Follow-up done 2026-07-01: the AS eig/svd kernels were deleted; lu/qr/cholesky kept — WASMBackend
 uses them. See CHANGELOG.)_

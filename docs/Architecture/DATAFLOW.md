@@ -84,7 +84,7 @@ backendManager.multiply(a, b)   // WASM GEMM path after initialize()
   3. GPUBackend thresholds in BackendManager are dormant. Explicit exports
      (`gpuMatmul`, `gpuAdd`, `gpuTranspose`, `gpuScale`) call gpuMatrixBackend
      directly (minElements 65,536) and do not require enableGpu(). enableGpu()
-     gates implicit fused GPU paths in functions/src/gpu/ (element-wise, FFT).
+     gates implicit fused GPU paths in functions/src/gpu-kernels/ (element-wise, FFT).
   4. executeWithFallback(op, backend):
        - Tries selected backend
        - On failure or unavailability, falls back to next lower backend

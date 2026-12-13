@@ -240,7 +240,7 @@ function applyKernel2Chunk(
 
 /**
  * Binary bitwise op code shared by the worker-side kernel and the
- * `parallel/src/ops/bitwise.ts` in-process driver.
+ * `parallel/src/operations/bitwise.ts` in-process driver.
  */
 type BitwiseBinaryOpCode =
   'bitAnd' | 'bitOr' | 'bitXor' | 'leftShift' | 'rightArithShift' | 'rightLogShift';
@@ -252,7 +252,7 @@ type BitwiseBinaryOpCode =
  * shared start offset (always 0 from `MathWorkerPool` since each chunk owns
  * its own buffer — see `chunkInt32Array`), a length, and the op code.
  *
- * The pure semantics live in `parallel/src/ops/bitwise.ts` (`applyBinaryChunk`),
+ * The pure semantics live in `parallel/src/operations/bitwise.ts` (`applyBinaryChunk`),
  * but that file isn't reachable from this worker (workerpool sits below
  * parallel in the dep graph). The op switch is inlined here verbatim so the
  * worker has zero non-worker imports.

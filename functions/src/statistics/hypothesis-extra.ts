@@ -1,4 +1,7 @@
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 /**
  * Additional hypothesis tests (Wave B / bridge C9).
  *

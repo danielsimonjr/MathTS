@@ -2314,7 +2314,7 @@ export function generateMarkdown(
     )
     .slice(0, 40); // Top 40 by connectivity
   for (const [filePath, deps] of matrixEntries) {
-    // Use relative path (e.g., "core/src/typed/mathts-typed") instead of just basename
+    // Use relative path (e.g., "core/src/typed-function/mathts-typed") instead of just basename
     const shortPath = filePath.replace(/\.ts$/, '');
     const importsCount = deps.importsFrom.length;
     const exportsCount = deps.exportsTo.length;
@@ -3308,7 +3308,7 @@ function analyzeWebGPUPairing(rootDir: string): WebGPUPairing | null {
   const standaloneAccelerated: WebGPUPairingEntry[] = [];
   const standaloneDirs = [
     join(rootDir, 'functions', 'src', 'typed'),
-    join(rootDir, 'functions', 'src', 'gpu'),
+    join(rootDir, 'functions', 'src', 'gpu-kernels'),
   ].filter((d) => existsSync(d));
 
   // Match BOTH exported and private functions: a public function often reaches the

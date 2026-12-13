@@ -13,7 +13,7 @@ export * from './keywords.js';
 export * from './operators.js';
 export * from './parse.js';
 export * from './Parser.js';
-export { createParser } from './function/parser.js';
+export { createParser } from './parser-factory/parser.js';
 export * from './Help.js';
 export { embeddedDocs } from './embeddedDocs/embeddedDocs.js';
 // The mathjs name for the embedded-docs map (#1569): same object as `embeddedDocs`.
