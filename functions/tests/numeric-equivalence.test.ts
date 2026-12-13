@@ -4,9 +4,9 @@ import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 import {
   numericallyEquivalent,
   NumericEquivalenceError,
-} from '../src/native/scalar/numeric-equivalence.js';
+} from '../src/scalar/numeric-equivalence.js';
 import * as barrel from '../src/index.js';
-import { scalar, ScalarEvalError } from '../src/native/scalar/scalar-eval.js';
+import { scalar, ScalarEvalError } from '../src/scalar/scalar-eval.js';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 
 describe('numericallyEquivalent', () => {

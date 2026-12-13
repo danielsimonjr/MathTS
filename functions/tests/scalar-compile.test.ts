@@ -1,12 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
-import { compileScalar } from '../src/native/scalar/scalar-compile.js';
-import type {
-  CompileScalarOptions,
-  ScalarBatchResult,
-} from '../src/native/scalar/scalar-compile.js';
+import { compileScalar } from '../src/scalar/scalar-compile.js';
+import type { CompileScalarOptions, ScalarBatchResult } from '../src/scalar/scalar-compile.js';
 import { compileScalar as compileFromIndex } from '../src/index.js';
-import { ScalarEvalError, evaluateScalar, scalar } from '../src/native/scalar/scalar-eval.js';
+import { ScalarEvalError, evaluateScalar, scalar } from '../src/scalar/scalar-eval.js';
 
 function mulberry32(seed: number): () => number {
   return () => {

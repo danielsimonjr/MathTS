@@ -7,8 +7,8 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
-import { linsolve } from '../../typed/numeric.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { linsolve } from '../typed/numeric.js';
 
 /** Options for `logisticRegression`. */
 export interface LogisticRegressionOptions {
