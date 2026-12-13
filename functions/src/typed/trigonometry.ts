@@ -37,7 +37,7 @@ import {
   staysRealAbsAtLeastOne,
   staysRealAcosh,
   staysRealUnitInterval,
-} from './complex-promotion.js';
+} from '../shared/complex-promotion.js';
 import {
   bigHypot as scaledBigHypot,
   hypotList,

@@ -12,7 +12,7 @@ import { describe, it, expect } from 'vitest';
 import * as F from '../src/index.js';
 import { norm } from '../src/typed/arithmetic.js';
 import { singularValues } from '../src/typed/matrix-ops.js';
-import { numberVector } from '../src/typed/number-matrix.js';
+import { numberVector } from '../src/shared/number-matrix.js';
 import { factory_norm } from '../src/factories/index.js';
 
 const V = [1, 2, 3, 4, 5, 6];

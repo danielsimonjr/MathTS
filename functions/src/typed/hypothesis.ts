@@ -60,8 +60,8 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from './number-matrix.js';
-import { matrixVector } from './vector-transform.js';
+} from '../shared/number-matrix.js';
+import { matrixVector } from '../shared/vector-transform.js';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */
 const MAX_BINOMIAL_TEST_N = 100_000_000_000;

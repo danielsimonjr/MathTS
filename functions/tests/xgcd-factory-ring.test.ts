@@ -1,5 +1,5 @@
 /**
- * Pins for createXgcd BigNumber / Fraction factory paths (not typed xgcd in typed/arithmetic.ts).
+ * Pins for createXgcd BigNumber / Fraction factory paths (separate from the direct xgcd entry point).
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';

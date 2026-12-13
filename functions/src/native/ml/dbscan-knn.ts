@@ -3,12 +3,12 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
 import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
 import { denseOfSize, sparseOfSize } from '../../shared/matrix-bridge.js';
-import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import {
   collectionSize,
   vectorMatrixEntries,
   type VectorMatrix,
-} from '../../typed/number-matrix.js';
+} from '../../shared/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor

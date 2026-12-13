@@ -20,9 +20,13 @@ import {
   unaryVectorTransform,
   binaryVectorTransform,
   optionalVectorTransform,
-} from './vector-transform.js';
-import { matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
-import { vectorCoordinates, type ScientificVector, type VectorMatrix } from './number-matrix.js';
+} from '../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+} from '../shared/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   windowFunctionCore,

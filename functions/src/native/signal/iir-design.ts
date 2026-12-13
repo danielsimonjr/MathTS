@@ -37,8 +37,12 @@ import {
   vectorResult,
   matrixResult,
   type OutputMatrix,
-} from '../../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix, numberVector } from '../../typed/number-matrix.js';
+} from '../../shared/vector-transform.js';
+import {
+  vectorMatrixEntries,
+  type VectorMatrix,
+  numberVector,
+} from '../../shared/number-matrix.js';
 import { assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;

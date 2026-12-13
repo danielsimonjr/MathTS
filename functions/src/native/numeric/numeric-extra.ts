@@ -16,7 +16,7 @@ import {
 import type { BridgeDenseMatrix, BridgeSparseMatrix } from '../../shared/matrix-bridge.js';
 import { isMatrix } from '../../utils/is.js';
 import { sum as _sum } from '../../typed/arithmetic.js';
-import { assertNumberScalar, numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
+import { assertNumberScalar, numberVector, type VectorMatrix } from '../../shared/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 

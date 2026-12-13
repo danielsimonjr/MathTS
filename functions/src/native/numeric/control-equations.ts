@@ -1,6 +1,6 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixResult, matrixVector, type OutputMatrix } from '../../typed/vector-transform.js';
-import type { VectorMatrix } from '../../typed/number-matrix.js';
+import { matrixResult, matrixVector, type OutputMatrix } from '../../shared/vector-transform.js';
+import type { VectorMatrix } from '../../shared/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
 

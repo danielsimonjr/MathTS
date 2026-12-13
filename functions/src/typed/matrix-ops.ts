@@ -48,7 +48,7 @@ import {
   squareOrder,
   sparseToArray,
   type SparseLike,
-} from './number-matrix.js';
+} from '../shared/number-matrix.js';
 import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 
 // =============================================================================

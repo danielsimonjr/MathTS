@@ -1,5 +1,5 @@
 import { chirpZTransform } from './signal.js';
-import { signalVectorFunction } from './vector-transform.js';
+import { signalVectorFunction } from '../shared/vector-transform.js';
 
 /** The expression evaluator returns the Fourier coefficients as ordinary numeric arrays. */
 export const chirpZExpression = /* @__PURE__ */ signalVectorFunction(

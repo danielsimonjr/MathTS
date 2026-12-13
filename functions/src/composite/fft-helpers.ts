@@ -16,7 +16,7 @@ import {
   isNativeMatrix,
   isSparseMatrix as nativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { collectionSize, type VectorMatrix } from '../typed/number-matrix.js';
+import { collectionSize, type VectorMatrix } from '../shared/number-matrix.js';
 import { isMatrix } from '../utils/is.js';
 import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';

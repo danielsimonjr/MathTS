@@ -1,5 +1,5 @@
 /**
- * mathjs-compatible complex promotion for real scalar kernels in the typed layer.
+ * mathjs-compatible complex promotion for real scalar kernels and arithmetic factories.
  * Reads the live factory config (including {@link runWithConfig} overlays).
  */
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
@@ -10,7 +10,7 @@ import {
   powNumber,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
-import { factoryScope } from '../shared/scope.js';
+import { factoryScope } from './scope.js';
 
 /** The live factory config, including {@link runWithConfig} overlays. */
 export function liveConfig(): ConfigOptions {
