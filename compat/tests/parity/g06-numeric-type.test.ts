@@ -176,7 +176,7 @@ describe('G06 #1554 — BigNumber-config evaluate rows from the issue', () => {
 // ===========================================================================
 // Source-instance coverage: `expectSame` runs both sides through the compat
 // package entry (the built `dist`), so the adapter code in
-// `src/mathjs-parity-g06.ts` needs its own rows against a source-built
+// `src/parity/mathjs-parity-g06.ts` needs its own rows against a source-built
 // instance. The oracle is the same mathjs 15.3.0 instance.
 // ===========================================================================
 

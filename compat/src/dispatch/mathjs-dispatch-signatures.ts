@@ -18,9 +18,9 @@ import {
 } from '@danielsimonjr/mathts-core';
 import { reshape as reshapeArray } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { tryDecimalJsBinary } from '../mathjs-parity-1787-arithmetic.js';
+import { tryDecimalJsBinary } from '../parity/mathjs-parity-1787-arithmetic.js';
 import { compatComplexPow } from '../complex/mathjs-compat-pow.js';
-import { isBigNumberLike } from '../mathjs-parity-g02.js';
+import { isBigNumberLike } from '../parity/mathjs-parity-g02.js';
 import { complexJsLog } from '../complex/complex-js-inverse-hyperbolic.js';
 import { complexJsDivide } from '../complex/mathjs-complex.js';
 import { withMathjsErrors } from '../errors/error-mapping.js';

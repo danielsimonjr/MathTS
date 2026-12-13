@@ -5,7 +5,7 @@
  * argument errors): the native `partitionSelect` of `@danielsimonjr/mathts-functions` returns the
  * same element and error in every case, but it does not reorder the caller's array (2,281 cases
  * differ in the array that mathjs leaves partitioned in place). mathjs's contract is that
- * partition, so `src/partition-select-core.ts` stays (class: differs by design).
+ * partition, so `src/matrix/partition-select-core.ts` stays (class: differs by design).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';

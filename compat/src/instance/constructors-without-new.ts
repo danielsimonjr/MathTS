@@ -1,4 +1,4 @@
-import { isOwnedMatrixResult } from '../compat-matrix-ownership.js';
+import { isOwnedMatrixResult } from '../matrix/compat-matrix-ownership.js';
 
 /**
  * Constructor parity with mathjs 15.3.0 (#1774): the public constructor symbols

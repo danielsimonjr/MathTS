@@ -1,4 +1,4 @@
-import { bindUndefinedCallback } from '../compat-function-node-callback.js';
+import { bindUndefinedCallback } from '../expression/compat-function-node-callback.js';
 
 type AnyClass = new (...args: unknown[]) => object;
 

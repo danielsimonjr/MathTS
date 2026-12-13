@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { all as oracleAll, create as createOracle } from 'mathjs';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import { all, create } from '../src/index.js';
-import { MATHJS_UNIT_CONSTANTS } from '../src/parity-names.generated.js';
+import { MATHJS_UNIT_CONSTANTS } from '../src/parity/parity-names.generated.js';
 
 describe('mathjs 15.2 instance constants and configuration', () => {
   it('matches own names and configured scalar constants', () => {

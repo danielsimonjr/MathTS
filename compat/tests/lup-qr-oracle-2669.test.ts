@@ -8,7 +8,7 @@
  * error; native differs on 37 (beyond the JSON type key): `qr` accepts SparseMatrix where
  * mathjs throws, accepts empty and Fraction input, drops a -0 imaginary part, and `lup` rejects
  * Fraction, accepts an empty matrix and words dimension errors differently. So the ports in
- * `src/mathjs-linalg/lup.ts` and `qr.ts` stay (differs by design); this file pins the compat
+ * `src/linear-algebra/lup.ts` and `qr.ts` stay (differs by design); this file pins the compat
  * agreement and the native differences.
  */
 import { describe, expect, it } from 'vitest';

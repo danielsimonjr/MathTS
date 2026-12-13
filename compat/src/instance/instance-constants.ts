@@ -2,7 +2,7 @@ import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts
 import { BigNumber, compatDecimalResult } from '../bignumber/bignumber.js';
 import { evaluate, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { MATHJS_UNIT_CONSTANTS } from '../parity-names.generated.js';
+import { MATHJS_UNIT_CONSTANTS } from '../parity/parity-names.generated.js';
 
 const mathConstants = [
   'E',

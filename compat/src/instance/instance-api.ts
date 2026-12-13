@@ -32,7 +32,7 @@ import { createCompatHelpEvaluate } from '../help/help-evaluate.js';
 import { createCompatHelpClass, createCompatTypedHelp } from '../help/compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';
 import type { MathJSConfig } from '../types/config-types.js';
-import { parserToJSON } from '../compat-parser-json.js';
+import { parserToJSON } from '../expression/compat-parser-json.js';
 import { compatReplacer, compatReviver } from '../serialization/serialization.js';
 import { COMPAT_INTERNAL_NAMES } from './internal-names.generated.js';
 const INTERNAL_NAMES: ReadonlySet<string> = new Set<string>(COMPAT_INTERNAL_NAMES);
@@ -75,10 +75,13 @@ import {
   createMathjsExpressionBindings,
   type CompatEvaluatorEvaluate,
   type CompatExpressionApi,
-} from '../mathjs-expression-bindings.js';
-import { createParseScopeNumber, createParseScopeNumeric } from '../mathjs-number-literal.js';
-import { createCompatScopedParse } from '../compat-scoped-parse.js';
-import { buildCompatExpressionNodeConstructors } from '../compat-expression-nodes.js';
+} from '../expression/mathjs-expression-bindings.js';
+import {
+  createParseScopeNumber,
+  createParseScopeNumeric,
+} from '../expression/mathjs-number-literal.js';
+import { createCompatScopedParse } from '../expression/compat-scoped-parse.js';
+import { buildCompatExpressionNodeConstructors } from '../expression/compat-expression-nodes.js';
 import {
   sanitizeMathjsConfigOptions,
   scrubConfigCloneFunction,
@@ -87,25 +90,25 @@ import { numeric as functionsNumeric } from '@danielsimonjr/mathts-functions';
 import {
   installCompatNodeCompile,
   type CompatFactoryCompileContext,
-} from '../mathjs-factory-expression.js';
-import { wrapBlockArrayAsResultSet } from '../g12-mathjs-parity.js';
-import { wrapCompatUnitConstructor } from '../mathjs-unit.js';
+} from '../expression/mathjs-factory-expression.js';
+import { wrapBlockArrayAsResultSet } from '../parity/g12-mathjs-parity.js';
+import { wrapCompatUnitConstructor } from '../units/mathjs-unit.js';
 import {
   runWithMathjsErrors,
   wrapFactoryCreator,
   type CompatFactory,
 } from '../errors/error-mapping.js';
-import { installCompatSymbolToTex } from '../totex-parity.js';
+import { installCompatSymbolToTex } from '../parity/totex-parity.js';
 import {
   buildExpressionTransforms,
   mathWithTransformValue,
   MATH_WITH_TRANSFORM_EXCLUDED,
-} from '../g13-transforms.js';
+} from '../expression/g13-transforms.js';
 import {
   asMathjsExpressionScopeValue,
   compileWithMathjsFactory,
   evaluateWithMathjsFactoryCompile,
-} from '../mathjs-factory-expression.js';
+} from '../expression/mathjs-factory-expression.js';
 
 /** Compat instance evaluate options: adds `{ safe: true }` mathjs opt-in (#1549). */
 export type CompatEvaluateOptions = PhysicsEvaluateOptions & { safe?: boolean };

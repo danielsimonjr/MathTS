@@ -20,7 +20,7 @@
  */
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { withTypedSurface } from '../function-metadata.js';
-import { mathjsNames } from '../parity-names.generated.js';
+import { mathjsNames } from '../parity/parity-names.generated.js';
 import {
   AmbiguousUnitError,
   DimensionMismatchError,

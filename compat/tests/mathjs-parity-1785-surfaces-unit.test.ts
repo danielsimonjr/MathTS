@@ -15,7 +15,7 @@ import {
   forwardSubsetArgs,
   guardCompatRangeZeroStep,
   normalizeCompatRotationMatrix,
-} from '../src/mathjs-parity-1785-surfaces.js';
+} from '../src/parity/mathjs-parity-1785-surfaces.js';
 import {
   bindCompatMatrixPromotion,
   inheritMatrixDatatype,
@@ -24,7 +24,7 @@ import {
   readMatrixDatatype,
   stampMatrixDatatype,
   type CompatMatrixCtors,
-} from '../src/compat-matrix-model.js';
+} from '../src/matrix/compat-matrix-model.js';
 
 const math = create(all);
 const matrixCtors = {

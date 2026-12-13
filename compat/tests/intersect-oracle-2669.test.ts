@@ -12,7 +12,7 @@
  * - Fraction arguments: native throws `a.multiply is not a function`;
  * - SparseMatrix arguments: mathjs returns a DenseMatrix vector, native a SparseMatrix;
  * - a non-collection argument: mathjs labels a string `identifier | string`.
- * So the port in `src/mathjs-geometry-parity.ts` stays (differs by design); this file pins
+ * So the port in `src/geometry/mathjs-geometry-parity.ts` stays (differs by design); this file pins
  * both the agreement and every difference.
  */
 import { describe, expect, it } from 'vitest';

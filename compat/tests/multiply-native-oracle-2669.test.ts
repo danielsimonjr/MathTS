@@ -1,6 +1,6 @@
 /**
  * #2669 part 1, multiply row: the dense number product of the compat instance now runs on the
- * native `backendManager.multiply` (`src/mathjs-linalg/native-multiply.ts`). Each case is
+ * native `backendManager.multiply` (`src/linear-algebra/native-multiply.ts`). Each case is
  * compared with the pinned mathjs 15.3.0 bit for bit (`Object.is`, so `-0` counts), with the
  * native JS kernel and again after `backendManager.initialize()` (WASM above 13,824 flops).
  */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../src/index.js';
-import { MATHJS_UNIT_CONSTANTS } from '../src/parity-names.generated.js';
+import { MATHJS_UNIT_CONSTANTS } from '../src/parity/parity-names.generated.js';
 
 describe('named physical constants', () => {
   type PhysicalConstant = {

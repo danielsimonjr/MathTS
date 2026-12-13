@@ -15,7 +15,7 @@ import {
 } from '../serialization/compat-result-set.js';
 import { defaultSparseBignumber } from '../bignumber/compat-instance-bignumber-source.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
-import { wrapCompatSpa } from '../compat-spa.js';
+import { wrapCompatSpa } from '../matrix/compat-spa.js';
 import { CompatDimensionError } from '../errors/compat-dimension-error.js';
 import { CompatArgumentsError } from '../errors/compat-arguments-error.js';
 import { CompatIndexError } from '../errors/compat-index-error.js';
@@ -50,13 +50,13 @@ import {
   buildCompatMatrixWrappers,
   wrapCompatIndexClass,
   type MatrixCtorForCompat,
-} from '../compat-matrix-model.js';
+} from '../matrix/compat-matrix-model.js';
 import {
   mathjsComplexProxy,
   type MathjsComplexConstructor,
 } from '../complex/mathjs-complex-class.js';
 import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
-import { createTyped } from '../mathjs-linalg/typed.js';
+import { createTyped } from '../linear-algebra/typed.js';
 import packageMetadata from '../../package.json' with { type: 'json' };
 
 /**

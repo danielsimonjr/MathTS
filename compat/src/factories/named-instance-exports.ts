@@ -49,7 +49,7 @@ import { setFunctionMetadata, withLazyTypedSurface } from '../function-metadata.
 import { withMathjsTypedArity, installBigintConversions } from '../dispatch/compat-typed-arity.js';
 import { arityDescriptor } from '../instance/constructors-without-new.js';
 import { namedMatrixOwners } from './named-matrix-constructors.js';
-import type { CompatMatrixCtors } from '../compat-matrix-model.js';
+import type { CompatMatrixCtors } from '../matrix/compat-matrix-model.js';
 import { defaultInstanceClass } from '../instance/default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;
@@ -357,7 +357,7 @@ export const namedUnitClass: typeof instanceSymbols.Unit = /* #__PURE__ */ named
 
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
-export * from '../named-physical-constants.generated.js';
+export * from '../units/named-physical-constants.generated.js';
 
 const defaultTyped: typeof mathTyped & { isTypedFunction: (value: unknown) => boolean } =
   /* #__PURE__ */ withMathjsTypedArity(

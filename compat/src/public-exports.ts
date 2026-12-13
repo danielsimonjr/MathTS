@@ -1,4 +1,4 @@
-import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
+import { withMatrixConstructorSignatures } from './matrix/compat-matrix-factory.js';
 /**
  * @danielsimonjr/mathts-compat - mathjs Compatibility Layer
  *
@@ -24,11 +24,11 @@ import {
   namedSparseMatrix,
   namedSparseTolerance,
 } from './factories/named-matrix-constructors.js';
-import { compatTo } from './compat-unit-conversion.js';
+import { compatTo } from './units/compat-unit-conversion.js';
 import {
   namedCompatMatrixFromColumns,
   namedCompatMatrixFromRows,
-} from './named-matrix-builders.js';
+} from './matrix/named-matrix-builders.js';
 import { lazyDefaultObject } from './instance/lazy-default-object.js';
 import { matrix as baseMatrix, sparse as baseSparse } from './factories/shims.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
@@ -38,7 +38,7 @@ import {
   type MathjsFraction,
 } from './fraction/mathjs-fraction-class.js';
 import { withNamedTypedErrors } from './errors/error-mapping.js';
-import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
+import { compatMathjsSolveODE } from './parity/mathjs-parity-g05.js';
 import {
   Chain,
   chain,
@@ -78,7 +78,7 @@ import {
   zeta as namedZeta,
 } from './factories/named-instance-exports.js';
 import { namedRange } from './factories/named-dispatch-exports.js';
-import { withSparseFactoryTolerance } from './compat-sparse-construction.js';
+import { withSparseFactoryTolerance } from './matrix/compat-sparse-construction.js';
 import { compatArgDefault, createDefaultCompatInstance } from './instance/instance-core.js';
 export { all, type MathInstance, type MathJsInstance } from './instance/instance-core.js';
 export type { MathJSConfig, MathJSConfig as ConfigOptions } from './types/config-types.js';
@@ -213,7 +213,7 @@ const namedSolveODE = /* #__PURE__ */ setFunctionMetadata(
 );
 export { namedSolveODE as solveODE };
 
-// #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). The explicit
+// #1791 / #1843: the mathjs 15.3.0 linear algebra (see linear-algebra/scope.ts). The explicit
 // export shadows the star exports of the same names below.
 export {
   cross,
@@ -241,12 +241,12 @@ export {
   transpose,
   usolve,
   usolveAll,
-} from './mathjs-linalg/named.js';
+} from './linear-algebra/named.js';
 
 export {
   namedDistance as distance,
   namedIntersect as intersect,
-} from './named-geometry-exports.js';
+} from './geometry/named-geometry-exports.js';
 
 export { namedFormat as format } from './factories/named-dispatch-exports.js';
 export { namedConcat as concat } from './factories/named-dispatch-exports.js';
@@ -261,11 +261,11 @@ export {
   namedNumber as number,
   namedNumeric as numeric,
 } from './factories/named-dispatch-exports.js';
-export * from './named-physical-constants.generated.js';
+export * from './units/named-physical-constants.generated.js';
 
 // Mathematical functions shared with the functions package: one name per line, in
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
-export { compatFlatten as flatten } from './compat-flatten.js';
+export { compatFlatten as flatten } from './matrix/compat-flatten.js';
 export {
   namedBellNumbers as bellNumbers,
   namedMultinomial as multinomial,
@@ -314,7 +314,7 @@ export {
 export * from './errors/error-boundary-exports.js';
 
 // #1790, #1846: the named symbolic functions are the members of the default instance.
-export * from './symbolic-algebra-exports.js';
+export * from './expression/symbolic-algebra-exports.js';
 
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).

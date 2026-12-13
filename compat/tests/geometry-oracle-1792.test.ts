@@ -11,7 +11,10 @@ import assert from 'node:assert';
 import { describe, expect, it } from 'vitest';
 import * as mathjsNamed from 'mathjs';
 import * as compatNamed from '../src/index.js';
-import { isMathjsIdentifierValue, createCompatGeometry } from '../src/mathjs-geometry-parity.js';
+import {
+  isMathjsIdentifierValue,
+  createCompatGeometry,
+} from '../src/geometry/mathjs-geometry-parity.js';
 import { toMathjsTypedError } from '../src/errors/mathjs-typed-errors.js';
 
 /**

@@ -2,7 +2,7 @@
  * #2669 part 1, kron/dot row: `kron` and `dot` of the compat instance against the pinned
  * mathjs 15.3.0. Both already run on native kernels (`createKronArrayKernel`,
  * `orderedDenseDot`, `orderedSparseDot` of `@danielsimonjr/mathts-functions`); the factories
- * in `src/mathjs-linalg/products.ts` only keep the mathjs signatures and dimension errors.
+ * in `src/linear-algebra/products.ts` only keep the mathjs signatures and dimension errors.
  * Measured 2026-12-11: every pair of 16 operands (vectors, columns, matrices, empty, 3-D,
  * -0, Complex, Fraction, BigNumber, bigint, NaN/Infinity, a scalar) in Array, DenseMatrix and
  * SparseMatrix form gives the same value, type and error as mathjs (6,912 cases with multiply).
