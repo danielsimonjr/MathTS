@@ -60,8 +60,8 @@ export function isTypedWasmAvailable(): boolean {
   return typed.isWasmEnabled?.() ?? wasmAvailable;
 }
 
-import { Complex, isComplex as _isComplex } from '../types/complex.js';
-import { isDual } from '../types/dual.js';
+import { Complex, isComplex as _isComplex } from '../types/complex/complex.js';
+import { isDual } from '../types/dual/dual.js';
 import { digits } from '../numeric/number.js';
 import {
   bigNumberToNumber,

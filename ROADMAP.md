@@ -158,7 +158,7 @@ the Definition of Ready (see the process doc). Add here so ideas aren't lost.
 - **2026-11-29 — Core error framework + native naming cleanup (#1799, #1800).**
   Unified hierarchy under `core/src/error/` (`MathError`, `messages.ts` catalog);
   `MathjsError.ts` removed. Native packages shed `mathjs` filenames and export
-  names; JSON tag defaults to `mathts` (`core/src/json-tag.ts`). Evidence: PR
+  names; JSON tag defaults to `mathts` (`core/src/types/json-tag.ts`). Evidence: PR
   #1841–#1842, `compat/tests/error-mapping-1799.test.ts`,
   `changelog-fragments/2026-11-29-core-error-framework.md`.
 

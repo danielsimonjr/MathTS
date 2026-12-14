@@ -53,10 +53,12 @@
       "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
     },
     "complex": {
-      "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name; compat/tests/complex mirrors compat/src/complex and holds its tests.",
+      "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name; compat/tests/complex mirrors compat/src/complex and holds its tests. core/src/types/complex holds core's native Complex class and its kernels, and core/tests/types/complex mirrors it (#2757 PR #26).",
       "paths": [
         "compat/src/complex",
         "compat/tests/complex",
+        "core/src/types/complex",
+        "core/tests/types/complex",
         "expression/src/embeddedDocs/function/complex",
         "functions/src/complex"
       ]

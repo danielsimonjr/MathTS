@@ -264,7 +264,7 @@ def build_core_types():
     """Inventory Complex, Fraction, BigNumber."""
     result = {}
     for type_name, filename in [
-        ("Complex", "complex.ts"),
+        ("Complex", "complex/complex.ts"),
         ("Fraction", "fraction.ts"),
         ("BigNumber", "bignumber.ts"),
     ]:

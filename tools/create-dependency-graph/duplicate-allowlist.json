@@ -67,10 +67,10 @@
       "names": ["DEFAULT_CONFIG"],
       "filesGlob": [
         "core/src/config/config.ts",
-        "core/src/factory/factory.ts",
+        "core/src/function-registry/registry.ts",
         "matrix/src/config.ts"
       ],
-      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/factory/factory.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields)."
+      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/function-registry/registry.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields)."
     },
     {
       "names": [
@@ -172,7 +172,7 @@
       "filesGlob": [
         "compat/src/types/config-types.ts",
         "core/src/factory.ts",
-        "core/src/factory/factory.ts",
+        "core/src/function-registry/registry.ts",
         "expression/src/utils/factory.ts"
       ],
       "reason": "Expression retains its local factory typing. Core shares the callable factory with functions, independently of the registry object and compat consumer types."
@@ -226,7 +226,7 @@
     },
     {
       "names": ["UnitDef"],
-      "filesGlob": ["core/src/types/unit-definitions.ts", "core/src/types/unit/unit-types.ts"],
+      "filesGlob": ["core/src/types/unit/unit-definitions.ts", "core/src/types/unit/unit-types.ts"],
       "reason": "two coexisting unit-table shapes within core: unit-definitions.ts's legacy multiplier/offset/dimensions/prefixable table vs unit/unit-types.ts's active mathjs-derived name/base/prefixes/value/offset/dimensions/reciprocal table for the merged Unit factory. 2026-07 type-dedup pass; possible follow-up to fully retire the legacy table is out of scope here."
     },
     {
@@ -368,7 +368,7 @@
       "filesGlob": [
         "core/src/typed-function/mathts-typed.ts",
         "core/src/types/bignumber.ts",
-        "core/src/types/complex.ts",
+        "core/src/types/complex/complex.ts",
         "core/src/types/fraction.ts",
         "matrix/src/types/Matrix.ts",
         "matrix/src/types/DenseMatrix.ts",
@@ -424,7 +424,7 @@
     {
       "names": ["createTypedFunction"],
       "filesGlob": ["core/src/typed-function/mathts-typed.ts"],
-      "reason": "two distinct core subsystems (mirrors the already-allowlisted DEFAULT_CONFIG / FactoryFunction core-internal splits): core/src/typed-function/mathts-typed.ts's createTypedFunction builds a MathTSTyped dispatch instance; core/src/factory/factory.ts's is the factory-registry helper. Different shapes for different subsystems. 2026-07 dedup campaign, closing tail slice."
+      "reason": "two distinct core subsystems (mirrors the already-allowlisted DEFAULT_CONFIG / FactoryFunction core-internal splits): core/src/typed-function/mathts-typed.ts's createTypedFunction builds a MathTSTyped dispatch instance; core/src/function-registry/registry.ts's is the factory-registry helper. Different shapes for different subsystems. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["reduce"],

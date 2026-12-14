@@ -9,7 +9,7 @@ import type {
   ImmutableDenseMatrixJSON,
   ImmutableDenseMatrixConstructorData,
 } from './matrix-types.js';
-import { jsonTagged } from '../json-tag.js';
+import { jsonTagged } from '../types/json-tag.js';
 
 const name = 'ImmutableDenseMatrix';
 const dependencies = ['smaller', 'DenseMatrix'];

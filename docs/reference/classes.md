@@ -247,7 +247,7 @@ Dual.variable(2); // value 2, derivative 1 (the variable to differentiate w.r.t.
 | `sinh()` `cosh()` `tanh()`          | `Dual`   | Hyperbolic                          |
 | `toString()`                        | `string` | Render                              |
 
-Elementary methods such as `sin()` apply `DUAL_UNARY_RULES` internally (`core/src/types/dual-rules.ts`); `unary` is not part of the public API.
+Elementary methods such as `sin()` apply `DUAL_UNARY_RULES` internally (`core/src/types/dual/dual-rules.ts`); `unary` is not part of the public API.
 
 ### Type guard
 

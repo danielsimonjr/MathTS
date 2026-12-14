@@ -6,7 +6,7 @@
 import type { Scalar, IFraction } from './interfaces.js';
 import { FRACTION_BRAND, defineTypeMarkers } from './type-marker.js';
 import { gcdBigInt } from './bigint-gcd.js';
-import { jsonTagged, type JsonTagged } from '../json-tag.js';
+import { jsonTagged, type JsonTagged } from './json-tag.js';
 
 /** A BigNumber, seen through its type marker, so this module does not import the BigNumber module. */
 interface BigNumberLike {

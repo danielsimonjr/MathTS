@@ -14,7 +14,7 @@ npm install @danielsimonjr/mathts-autograd
 ## Overview
 
 `DualTensor` takes its elementary-function primal/derivative pairs from core's
-shared `DUAL_UNARY_RULES` table (`core/src/types/dual-rules.ts`). `TapedTensor` does
+shared `DUAL_UNARY_RULES` table (`core/src/types/dual/dual-rules.ts`). `TapedTensor` does
 not use that table: its elementary functions write their own adjoints in
 `autograd/src/tape.ts`.
 

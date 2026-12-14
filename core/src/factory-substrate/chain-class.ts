@@ -3,7 +3,7 @@ import { format } from '../text-format/string.js';
 import { hasOwnProperty, lazy } from '../collections/object.js';
 import { factory } from '../factory.js';
 import type { TypedFunction } from './typed.js';
-import { jsonTagged, type JsonTagged } from '../json-tag.js';
+import { jsonTagged, type JsonTagged } from '../types/json-tag.js';
 
 /**
  * JSON representation of a Chain

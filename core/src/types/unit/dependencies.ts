@@ -20,7 +20,7 @@ import { DEFAULT_CONFIG } from '../../config/config.js';
 import { isUnit } from '../../type-guards/is.js';
 import { format, type FormatOptions } from '../../numeric/number.js';
 import { BigNumber, isBigNumber } from '../bignumber.js';
-import type { Complex } from '../complex.js';
+import type { Complex } from '../complex/complex.js';
 import { Fraction, isFraction } from '../fraction.js';
 import type {
   BigNumberConstructor,
@@ -36,7 +36,7 @@ import type {
 } from './unit-types.js';
 
 type UnitScalars = typeof import('../../scalar-arithmetic/scalar.js') &
-  Pick<typeof import('../complex.js'), 'Complex' | 'I' | 'isComplex'>;
+  Pick<typeof import('../complex/complex.js'), 'Complex' | 'I' | 'isComplex'>;
 let defaults: UnitDependencies | undefined;
 
 /** Supply the same default dependencies to the public Unit and custom unit factories. */

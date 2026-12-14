@@ -4,7 +4,7 @@
  * a shannon, equal to exactly `ln2` nat.
  */
 import { describe, it, expect } from 'vitest';
-import { Unit } from '../../src/types/unit';
+import { Unit } from '../../src/types/unit/unit-reexports';
 import {
   LN2_EXACT_SCALE,
   PI_EXACT_SCALE,

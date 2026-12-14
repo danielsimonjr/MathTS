@@ -20,7 +20,7 @@ import {
 } from '../../src/numeric/number.js';
 import { round } from '../../src/scalar-arithmetic/scalar.js';
 import { BigNumber } from '../../src/types/bignumber.js';
-import { Complex } from '../../src/types/complex.js';
+import { Complex } from '../../src/types/complex/complex.js';
 import { Fraction } from '../../src/types/fraction.js';
 
 const REL = 1e-12;

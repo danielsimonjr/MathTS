@@ -1,6 +1,6 @@
 import { isComplex, isFraction, isUnit, typeOf } from '../../type-guards/is.js';
 import { factory } from '../../factory.js';
-import { jsonTagged } from '../../json-tag.js';
+import { jsonTagged } from '../json-tag.js';
 import { clone } from '../../collections/object.js';
 import { endsWith, hasOwnProperty, warnOnce, isPollutingKey } from '../../type-guards/shared.js';
 import { BigNumber as CoreBigNumber } from '../bignumber.js';

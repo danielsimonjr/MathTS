@@ -8,7 +8,7 @@
  *
  * Call registerNativeTypes() once at initialization.
  */
-import { Complex } from '../types/complex.js';
+import { Complex } from '../types/complex/complex.js';
 import { Fraction } from '../types/fraction.js';
 import { BigNumber } from '../types/bignumber.js';
 

@@ -23,7 +23,7 @@ import { DEFAULT_CONFIG } from '../config/config.js';
 import { nearlyEqual, roundNumberWide } from '../numeric/number.js';
 import { ROUND_DECIMALS_NOT_INTEGER, roundBigNumberDecimals } from './round-bignumber.js';
 import { BigNumber, isBigNumber } from '../types/bignumber.js';
-import { Complex, isComplex } from '../types/complex.js';
+import { Complex, isComplex } from '../types/complex/complex.js';
 import { Fraction, isFraction, rationalPow } from '../types/fraction.js';
 
 /** Any scalar core can do arithmetic on. */

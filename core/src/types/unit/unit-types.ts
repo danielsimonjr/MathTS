@@ -9,10 +9,10 @@
  * @module @danielsimonjr/mathts-core/types/unit/unit-types
  */
 import type { ExactScale } from './exact-scale.js';
-import type { JsonTagged } from '../../json-tag.js';
+import type { JsonTagged } from '../json-tag.js';
 import type { Complex as ComplexShape } from '../../type-guards/is.js';
 import type { BigNumber } from '../bignumber.js';
-import type { Complex } from '../complex.js';
+import type { Complex } from '../complex/complex.js';
 import type { Fraction } from '../fraction.js';
 
 /** A complex number value (re/im pair), as produced by the `Complex` type. */

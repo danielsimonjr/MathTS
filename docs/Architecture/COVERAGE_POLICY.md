@@ -104,8 +104,8 @@ and the individual numeric, factory and utility files in `coverage-policy.json`.
 The functions tests exercise number kernels through factories, typed dispatch and serialized workers.
 
 **Why it isn't direct-tested:** hand-ported analogues of mathjs's own
-utilities. Exercised through the active `core/src/numeric/` (`BigNumber`,
-`Complex`, `Fraction`), `core/src/typed-function/`, and `core/src/factory/`
+utilities. Exercised through the active `core/src/types/` (`BigNumber`,
+`Complex`, `Fraction`), `core/src/typed-function/`, and `core/src/function-registry/`
 modules, which all have direct test files (`BigNumber.test.ts`,
 `Complex.test.ts`, `Fraction.test.ts`, `typed.test.ts`, etc.).
 

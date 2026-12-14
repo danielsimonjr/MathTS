@@ -27,7 +27,7 @@ import {
   exactScaleNumberCacheHas,
   EXACT_SCALE_NUMBER_CACHE_LIMIT,
 } from '../../src/types/unit/exact-scale';
-import { Unit } from '../../src/types/unit';
+import { Unit } from '../../src/types/unit/unit-reexports';
 
 /** Independent base-2 round of num/den (den > 0), ties to even. */
 function binaryRound(num: bigint, den: bigint): number {
