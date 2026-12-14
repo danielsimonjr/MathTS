@@ -1,6 +1,6 @@
 /**
  * Factory pattern tests
- * @module @danielsimonjr/mathts-core/tests/function-registry/factory
+ * @module @danielsimonjr/mathts-core/tests/function-registry/registry
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';

@@ -5,14 +5,14 @@
  * series in `bignumber.ts`.
  */
 import { describe, it, expect } from 'vitest';
-import { Unit } from '../../src/types/unit/unit-reexports';
+import { Unit } from '../../../../src/types/unit/unit-reexports';
 import {
   BigNumber,
   BIGNUMBER_PI,
   BIGNUMBER_E,
   BIGNUMBER_LN2,
   BIGNUMBER_LN10,
-} from '../../src/types/bignumber';
+} from '../../../../src/types/bignumber';
 
 const PI =
   '3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117';
