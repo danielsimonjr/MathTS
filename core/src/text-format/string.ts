@@ -10,15 +10,15 @@
  * (`core/tests/helpers/equivalence.ts`) before the redirect — see
  * `functions/tests/dedup-bucketB-equivalence.test.ts`. `endsWith` is NOT redefined here:
  * both prior copies' local `endsWith` were already identical to (and hence redundant with)
- * `./shared.ts`'s `endsWith`, already exported from `internal.ts` — packages redirect to that.
+ * `../type-guards/shared.ts`'s `endsWith`, already exported from `internal.ts` — packages redirect to that.
  *
- * NOTE: exported as `formatGeneric` from `internal.ts` (aliased) — `./number.ts` already
+ * NOTE: exported as `formatGeneric` from `internal.ts` (aliased) — `../numeric/number.ts` already
  * publicly exports a `format` for plain numbers, and `export *` from both modules in the
  * same barrel would collide (TS2308). Each package's `utils/string.ts` shim re-imports the
  * aliased name and re-exports it as `format`, preserving the original local export name.
  */
-import { isBigNumber, isString, typeOf } from './is.js';
-import { format as formatNumber, type FormatOptions } from './number.js';
+import { isBigNumber, isString, typeOf } from '../type-guards/is.js';
+import { format as formatNumber, type FormatOptions } from '../numeric/number.js';
 import { format as formatBigNumber } from './bignumber-formatter.js';
 
 /**

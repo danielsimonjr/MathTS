@@ -1,5 +1,5 @@
 import { factory } from '../factory.js';
-import { deepMap } from '../collection.js';
+import { deepMap } from '../collections/collection.js';
 import type { TypedFunction } from './typed.js';
 type MathCollection = Parameters<typeof deepMap<unknown, unknown>>[0];
 

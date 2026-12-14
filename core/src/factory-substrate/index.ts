@@ -6,7 +6,7 @@ export {
   liveAbsTol,
   liveRelTol,
 } from './scope.js';
-export { getSafeProperty, setSafeProperty, isSafeProperty } from '../customs.js';
+export { getSafeProperty, setSafeProperty, isSafeProperty } from '../type-guards/customs.js';
 export { runWithBigNumberConfig } from './bignumber/config.js';
 export * as factoryChecks from './factory-guards.js';
 export { promoteLogarithm } from './bigint.js';

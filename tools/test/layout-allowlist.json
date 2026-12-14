@@ -12,6 +12,13 @@
       "reason": "Top-level arithmetic package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
       "paths": ["arithmetic", "expression/src/embeddedDocs/function/arithmetic"]
     },
+    "arithmetic-and-rounding": {
+      "reason": "BigNumber arithmetic and rounding tests, one bucket per package: compat/tests/bignumber/arithmetic-and-rounding tests compat's mathjs BigNumber adapter, core/tests/types/bignumber/arithmetic-and-rounding tests core's BigNumber type (#2757 PR #25).",
+      "paths": [
+        "compat/tests/bignumber/arithmetic-and-rounding",
+        "core/tests/types/bignumber/arithmetic-and-rounding"
+      ]
+    },
     "audit": {
       "reason": "Assembly audit tests and repository audit documents serve different purposes.",
       "paths": ["assembly/tests/audit", "docs/audit"]
@@ -21,11 +28,12 @@
       "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
     },
     "bignumber": {
-      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber factory substrate share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests.",
+      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber factory substrate share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests; core/tests/types/bignumber holds the tests of core's BigNumber type (core/src/types/bignumber.ts).",
       "paths": [
         "compat/src/bignumber",
         "compat/tests/bignumber",
-        "core/src/factory-substrate/bignumber"
+        "core/src/factory-substrate/bignumber",
+        "core/tests/types/bignumber"
       ]
     },
     "bitwise": {

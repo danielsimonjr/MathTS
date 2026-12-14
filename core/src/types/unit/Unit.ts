@@ -1,8 +1,8 @@
-import { isComplex, isFraction, isUnit, typeOf } from '../../is.js';
+import { isComplex, isFraction, isUnit, typeOf } from '../../type-guards/is.js';
 import { factory } from '../../factory.js';
 import { jsonTagged } from '../../json-tag.js';
-import { clone } from '../../object.js';
-import { endsWith, hasOwnProperty, warnOnce, isPollutingKey } from '../../shared.js';
+import { clone } from '../../collections/object.js';
+import { endsWith, hasOwnProperty, warnOnce, isPollutingKey } from '../../type-guards/shared.js';
 import { BigNumber as CoreBigNumber } from '../bignumber.js';
 import type {
   BaseUnitDef,

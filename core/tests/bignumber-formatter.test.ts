@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { BigNumber } from '../src/types/bignumber.js';
-import { format, toEngineering, toExponential, toFixed } from '../src/bignumber-formatter.js';
-import type { FormatOptions } from '../src/number.js';
+import {
+  format,
+  toEngineering,
+  toExponential,
+  toFixed,
+} from '../src/text-format/bignumber-formatter.js';
+import type { FormatOptions } from '../src/numeric/number.js';
 
 /**
  * Unit coverage for the canonical BigNumber (decimal.js-shaped) formatter.
@@ -10,7 +15,7 @@ import type { FormatOptions } from '../src/number.js';
  * dead-ship expression/src/utils/bignumber/formatter.ts and
  * functions/src/utils/bignumber/formatter.ts re-export shims were retired. Those shims
  * simply re-exported these same core functions, so this test targets the canonical
- * core/src/bignumber-formatter.ts directly — the coverage the shims' tests provided,
+ * core/src/text-format/bignumber-formatter.ts directly — the coverage the shims' tests provided,
  * with no loss.
  */
 

@@ -1,5 +1,5 @@
 import { factory } from '../factory.js';
-import { extend } from '../object.js';
+import { extend } from '../collections/object.js';
 import { createMatAlgo13xDD } from './mat-algo13x-dd.js';
 import { createMatAlgo14xDs } from './mat-algo14x-ds.js';
 import { createMatAlgo15xAs } from './mat-algo15x-as.js';

@@ -6,7 +6,7 @@ import type {
   RangeMapCallback,
 } from '../types/matrix/Range.js';
 export type { RangeForEachCallback, RangeFormatOptions, RangeJSON, RangeMapCallback };
-import type { NestedArray as CoreNestedArray } from '../array.js';
+import type { NestedArray as CoreNestedArray } from '../collections/array.js';
 import type { JsonTagged } from '../json-tag.js';
 
 // =============================================================================

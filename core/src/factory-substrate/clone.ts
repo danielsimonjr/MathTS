@@ -1,4 +1,4 @@
-import { clone as objectClone } from '../object.js';
+import { clone as objectClone } from '../collections/object.js';
 import { factory } from '../factory.js';
 import type { TypedFunction } from './typed.js';
 

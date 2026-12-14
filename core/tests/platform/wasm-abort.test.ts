@@ -8,7 +8,7 @@
  * accessor functions), so they need no build.
  */
 import { describe, it, expect } from 'vitest';
-import { guardWasmAborts, translateWasmAbort } from '../src/wasm-loader.js';
+import { guardWasmAborts, translateWasmAbort } from '../../src/platform/wasm-loader.js';
 
 /** Write an AssemblyScript string (UTF-16, byte length at pointer - 4) into `buffer`. */
 function putString(buffer: ArrayBuffer, pointer: number, text: string): void {

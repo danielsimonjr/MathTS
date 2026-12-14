@@ -13,7 +13,7 @@ import { Complex, isComplex } from '../src/types/complex.js';
 import { Fraction, isFraction } from '../src/types/fraction.js';
 import { BigNumber, isBigNumber } from '../src/types/bignumber.js';
 import { Dual, isDual } from '../src/types/dual.js';
-import * as is from '../src/is.js';
+import * as is from '../src/type-guards/is.js';
 import {
   isComplex as typedIsComplex,
   isFraction as typedIsFraction,

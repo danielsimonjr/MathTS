@@ -230,7 +230,7 @@ verified to <1e-9 vs mpmath for the special-function kernels (see
   (`bridges/`, `elementwise/`, `special/`, `poly/`, `sort/`, `signal/`,
   `interpolation/`, `bitwise/`, …) plus `functions/src/wasm/WasmLoader.ts`,
   which loads the package-local `mathts-as.wasm` copy. Dispatch is AS → JS.
-- **`core/src/wasm-loader.ts`** (exported via `@danielsimonjr/mathts-core/internal`):
+- **`core/src/platform/wasm-loader.ts`** (exported via `@danielsimonjr/mathts-core/internal`):
   the **shared** SHA-384 integrity logic (`sha384OfBuffer` / `loadWasmManifest` /
   `verifyWasmIntegrity`), packaged-artifact resolution
   (`resolvePackagedWasm` / `defaultWasmLocation`), and `WasmModuleLoader`

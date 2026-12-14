@@ -265,7 +265,7 @@ Newest/most-actionable first. Detailed history for each area is in its section b
       packages, MemoryJS style); `docs/Architecture/API.md` 456→**1088 lines** (verified method-level signatures for
       every package, extracted from built `.d.ts`); **6 new `docs/api/`** references (gpu/tensor/autograd/expression/
       workbook/plot) + README index; ARCHITECTURE.md §6b + CLAUDE.md WASM-security-invariant pointer synced to the
-      `core/src/wasm-loader.ts` consolidation. Generator-owned export-index untouched (`docs:functions:check` green).
+      `core/src/platform/wasm-loader.ts` consolidation. Generator-owned export-index untouched (`docs:functions:check` green).
 
 ### 🗺️ Oracle Gap Roadmap (comprehensive functionality + accuracy sweep vs numpy/scipy/mpmath/MATLAB/Mathematica)
 
@@ -417,8 +417,8 @@ CDG tool did NOT create these — it accurately surfaces them; the duplication i
     regressions; `npm run typecheck` still 32/32. - [x] ✅ **Slice 1/2 dead-ship leftover cleanup DONE 2026-07-18.** Retired the consolidation leftovers that
     survived only via their own unit tests (no runtime consumer): `expression/src/utils/switch.ts` (copy of
     core's `_switch`), `expression/src/utils/bignumber/formatter.ts` + `functions/src/utils/bignumber/
-formatter.ts` (re-export shims of `core/src/bignumber-formatter.ts`). Coverage migrated (no loss) into
-    `core/tests/switch.test.ts` (8) + `core/tests/bignumber-formatter.test.ts` (28); redundant expression
+formatter.ts` (re-export shims of `core/src/text-format/bignumber-formatter.ts`). Coverage migrated (no loss) into
+    `core/tests/collections/transpose-2d.test.ts` (8) + `core/tests/bignumber-formatter.test.ts` (28); redundant expression
     formatter/switch tests deleted; the `bignumber/formatter` section of `dedup-bucketB-equivalence.test.ts`
     retired (pinned deleted shims ≡ core). **`expression/src/error/DimensionError.ts` KEPT** — a live slice-2
     fixture (`fixtures/dedup-bucketB-slice2/expression-array-original.ts`) still imports it. `unused-analysis.md`
@@ -472,7 +472,7 @@ formatter.ts` (re-export shims of `core/src/bignumber-formatter.ts`). Coverage m
   - [x] ✅ **Transcendental temperature-split slice DONE 2026-07-18.** `TRUE_DUPLICATE` **116 → 104**
         (12 flipped: `sinh cosh tanh asinh acosh atanh cbrt log2 log10 log1p expm1 sign`). These are
         name-collisions, not accidental dups: `functions` inlines `Math.*` in the `number` case (V8
-        hot-path guard, kept local); `core/src/number.ts` exports the scalar primitive for cold consumers.
+        hot-path guard, kept local); `core/src/numeric/number.ts` exports the scalar primitive for cold consumers.
         Allowlisted the sole `PLAIN` core definer (functions side already `DISPATCH_VARIANT`). **Oracle
         audit of every rich-type case (mpmath/NumPy) found + fixed 2 real public-API bugs at root in `core`:**
         (1) `BigNumber.divide` large-divisor precision (catastrophic `cbrt(bignumber(2))→~0`; ~11-digit
@@ -499,7 +499,7 @@ formatter.ts` (re-export shims of `core/src/bignumber-formatter.ts`). Coverage m
         dispositioned every remaining non-ADR cluster; the 12 that remain are **exactly** the three surfaced
         HUMAN-DECISION clusters (WasmLoader SHA-384 security ×7, workerpool caps / paused-#27 ×4, `qr` ×1) —
         nothing else is actionable without a Daniel ADR. **Eliminated (1 genuine merge):** `_switch`
-        (`functions/src/utils/switch.ts` → re-export of canonical `core/src/switch.ts` via
+        (`functions/src/utils/switch.ts` → re-export of canonical `core/src/collections/transpose-2d.ts` via
         `@danielsimonjr/mathts-core/internal`, no cycle; cumsum cast). **Allowlisted the rest** with reasons +
         parity guards where reimplementation: factory-layer scalar/array ops (new
         `functions/tests/gap-factory-core-parity.test.ts`, functions≡core≡oracle); compat homonyms
@@ -525,7 +525,7 @@ formatter.ts` (re-export shims of `core/src/bignumber-formatter.ts`). Coverage m
         guarded by new `functions/tests/gap-qr-parity.test.ts` (functions≡matrix≡numpy on |diag R| + A=QR +
         QᵀQ=I; no divergence). **D3 (WasmLoader consolidate shared, keep divergent):** byte-identical SHA-384
         integrity + resolve logic (`sha384OfBuffer`/`loadWasmManifest`/`verifyWasmIntegrity`/
-        `resolvePackagedWasm`/`defaultWasmLocation`) moved to `core/src/wasm-loader.ts` (via `core/internal`,
+        `resolvePackagedWasm`/`defaultWasmLocation`) moved to `core/src/platform/wasm-loader.ts` (via `core/internal`,
         both pkgs reach core, no cycle); integrity.ts/resolve.ts now re-export + inject own `import.meta.url`;
         **SHA-384 verify-before-instantiate preserved byte-for-byte**; lazy `import()` keeps core `.` entry
         browser-safe; `WasmLoader` class + singleton stay per-pkg (allowlist — different alloc models). **D4
@@ -543,7 +543,7 @@ formatter.ts` (re-export shims of `core/src/bignumber-formatter.ts`). Coverage m
         (`FactoryMeta`; `Range{ForEachCallback,MapCallback,FormatOptions,JSON}`; `NestedArray`
         in `functions`+`tensor`; `MatrixDimensions`; `ComplexValue`; `ImportOptions`;
         `PoolOptions`/`ExecOptions`/`PoolStats`; `LoadingMetrics`/`WasmManifest` via a new
-        `core/src/types/wasm-loader.ts`), ~40+ names across ~20 allowlist entries confirmed
+        `core/src/platform/wasm-loader-types.ts`), ~40+ names across ~20 allowlist entries confirmed
         genuinely distinct (the AST-node/duck-type guards riding with the hot-path `is*` family —
         same Bucket-A reasoning, extended to types — plus per-subsystem shapes like
         `FactoryFunction`/`CreateFunction`, `TypeDef`/`ConversionDef`, `ConfigOptions`,
@@ -3030,7 +3030,7 @@ number,matrix/,unit/}`). Active typed-function code stays strict.
 - [x] **`npx prettier --write .`** normalized formatting across 1500+
       TS / 120+ MD / 60+ JSON / 4 YAML / 1 shell / 1 HTML file. Purely
       cosmetic — no semantic changes.
-- [x] **`core/src/is.ts:313`** — literal `\!isMap(object)` (escaped
+- [x] **`core/src/type-guards/is.ts:313`** — literal `\!isMap(object)` (escaped
       exclamation) replaced with `!isMap(object)`. The escape was a
       paste/sync error that ESLint's parser refused.
 - [x] **`tools/benchmark/wasm/{matmul,elementwise}.bench.ts`** — calls

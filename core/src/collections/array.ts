@@ -14,18 +14,26 @@
  * the shim's back-compat surface matches each package's ORIGINAL export list,
  * not an invented new one).
  *
- * `IndexError`/`DimensionError` are thrown from here via `./error/IndexError.js`
- * / `./error/DimensionError.js` — internal-only copies scoped to this file (see
+ * `IndexError`/`DimensionError` are thrown from here via `../error/IndexError.js`
+ * / `../error/DimensionError.js` — internal-only copies scoped to this file (see
  * their headers); the packages' own `error/IndexError.ts` / `error/DimensionError.ts`
  * remain untouched and are a FUTURE dedup slice, not this one.
  */
-import { isInteger } from './number.js';
-import { isNumber, isBigNumber, isArray, isString, Index, Matrix, IndexDimension } from './is.js';
-import { format } from './string.js';
-import { DimensionError } from './error/DimensionError.js';
-import { IndexError } from './error/IndexError.js';
+import { isInteger } from '../numeric/number.js';
+import {
+  isNumber,
+  isBigNumber,
+  isArray,
+  isString,
+  Index,
+  Matrix,
+  IndexDimension,
+} from '../type-guards/is.js';
+import { format } from '../text-format/string.js';
+import { DimensionError } from '../error/DimensionError.js';
+import { IndexError } from '../error/IndexError.js';
 import { deepStrictEqual } from './object.js';
-import { NATIVE_MATRIX_BRAND } from './types/type-marker.js';
+import { NATIVE_MATRIX_BRAND } from '../types/type-marker.js';
 
 // Type definitions
 /**

@@ -7,7 +7,7 @@ import {
   isUnit,
 } from './factory-guards.js';
 import { isFactory, stripOptionalNotation, FactoryFunction, FactoryMeta } from '../factory.js';
-import { hasOwnProperty, lazy } from '../object.js';
+import { hasOwnProperty, lazy } from '../collections/object.js';
 import { ArgumentsError } from '../error/index.js';
 import type { TypedFunction } from './typed.js';
 

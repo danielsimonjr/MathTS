@@ -1,4 +1,4 @@
-import { DEFAULT_CONFIG, type ConfigOptions } from '../config.js';
+import { DEFAULT_CONFIG, type ConfigOptions } from '../config/config.js';
 
 /** Synchronous config overlay stack for {@link runWithConfig} (see config-api.ts). */
 const configOverlayStack: ConfigOptions[] = [];

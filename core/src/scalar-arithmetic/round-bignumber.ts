@@ -1,5 +1,5 @@
 import type { BigNumber, RoundingMode } from '../types/bignumber.js';
-import { splitNumber } from '../number.js';
+import { splitNumber } from '../numeric/number.js';
 import { nearlyEqualBigNumber } from './nearly-equal-bignumber.js';
 
 /** The message of a decimal count that is not an integer, as in mathjs. */

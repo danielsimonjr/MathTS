@@ -1,6 +1,6 @@
 import { isChain } from './factory-guards.js';
-import { format } from '../string.js';
-import { hasOwnProperty, lazy } from '../object.js';
+import { format } from '../text-format/string.js';
+import { hasOwnProperty, lazy } from '../collections/object.js';
 import { factory } from '../factory.js';
 import type { TypedFunction } from './typed.js';
 import { jsonTagged, type JsonTagged } from '../json-tag.js';

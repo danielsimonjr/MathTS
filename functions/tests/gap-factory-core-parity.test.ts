@@ -5,7 +5,7 @@
  * (`math.create({...})` plugin escape-hatch) REIMPLEMENTS several scalar and
  * array symbols that also have a canonical primitive in
  * `@danielsimonjr/mathts-core` (`core/src/scalar-arithmetic/scalar.ts`,
- * `core/src/array.ts`). Those independent bodies are allowlisted in
+ * `core/src/collections/array.ts`). Those independent bodies are allowlisted in
  * tools/create-dependency-graph/duplicate-allowlist.json as intentional
  * (the factory layer is a distinct public surface) — but "allowlist alone is
  * negligent" (feedback-allowlist-needs-parity-guard): a divergent factory impl

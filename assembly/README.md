@@ -39,7 +39,7 @@ console.log(sin_f64(Math.PI / 2)); // 1
 ```
 
 `matrix` and `functions` load the same binary as `mathts-as.wasm` via their own
-loaders and SHA-384 verification (`core/src/wasm-loader.ts`).
+loaders and SHA-384 verification (`core/src/platform/wasm-loader.ts`).
 
 ### Entry points
 

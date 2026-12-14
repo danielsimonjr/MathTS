@@ -19,8 +19,8 @@
  * computes `(3+0i) − i` in the right order. Same-type operands (the only case the
  * Unit's internal arithmetic actually produces) stay exact.
  */
-import { DEFAULT_CONFIG } from '../config.js';
-import { nearlyEqual, roundNumberWide } from '../number.js';
+import { DEFAULT_CONFIG } from '../config/config.js';
+import { nearlyEqual, roundNumberWide } from '../numeric/number.js';
 import { ROUND_DECIMALS_NOT_INTEGER, roundBigNumberDecimals } from './round-bignumber.js';
 import { BigNumber, isBigNumber } from '../types/bignumber.js';
 import { Complex, isComplex } from '../types/complex.js';

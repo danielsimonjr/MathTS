@@ -1,4 +1,4 @@
-import { acosh, asinh, atanh, cosh, sign, sinh, tanh } from '../../number.js';
+import { acosh, asinh, atanh, cosh, sign, sinh, tanh } from '../../numeric/number.js';
 
 /** Return the inverse cosine of `x`, in radians (`Math.acos`). */
 export function acosNumber(x: number): number {

@@ -3,7 +3,7 @@
  *
  * The shared runtime logic (`sha384OfBuffer` / `loadWasmManifest` /
  * `verifyWasmIntegrity`) is now consolidated in
- * `@danielsimonjr/mathts-core/internal` (`core/src/wasm-loader.ts`) so `functions`
+ * `@danielsimonjr/mathts-core/internal` (`core/src/platform/wasm-loader.ts`) so `functions`
  * and `matrix` build on ONE copy — see docs/Architecture/duplicate-symbols.json.
  * This module re-exports it (plus the `WasmManifest` type) to preserve the local
  * `./integrity.js` import surface used by WasmLoader.ts.

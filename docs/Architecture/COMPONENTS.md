@@ -120,7 +120,7 @@ asc src/index.ts  →  mathts-as.wasm   (built by `npm run build:wasm`)
 
 Compiled + type-checked by `asc`, not `tsc` (its `@inline`/`i32`/`f64`/`usize` source is eslint-excluded).
 The JS-side loaders live in `functions`/`matrix`; the shared SHA-384 integrity + resolution logic lives in
-`core/src/wasm-loader.ts`. Package name `@danielsimonjr/mathts-wasm`.
+`core/src/platform/wasm-loader.ts`. Package name `@danielsimonjr/mathts-wasm`.
 
 Sprint 2R clone-merge G0–G5 keeps the wasm export names `array_min` / `matrix_min`,
 `array_max` / `matrix_max`, `array_add` / `matrix_add` / `complex_array_add`,

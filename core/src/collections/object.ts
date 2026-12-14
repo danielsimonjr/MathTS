@@ -1,5 +1,5 @@
-import { isBigNumber, isObject } from './is.js';
-import { hasOwnProperty, isPollutingKey, isPrototypeKey } from './shared.js';
+import { isBigNumber, isObject } from '../type-guards/is.js';
+import { hasOwnProperty, isPollutingKey, isPrototypeKey } from '../type-guards/shared.js';
 
 /**
  * Clone an object

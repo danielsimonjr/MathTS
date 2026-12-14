@@ -36,7 +36,7 @@
     {
       "names": ["is*"],
       "filesGlob": [
-        "core/src/is.ts",
+        "core/src/type-guards/is.ts",
         "expression/src/utils/is.ts",
         "functions/src/utils/is.ts",
         "core/src/factory-substrate/factory-guards.ts",
@@ -47,7 +47,7 @@
     {
       "names": ["NestedArray"],
       "filesGlob": [
-        "core/src/array.ts",
+        "core/src/collections/array.ts",
         "core/src/factory-substrate/matrix-types.ts",
         "tensor/src/Tensor.ts"
       ],
@@ -65,8 +65,12 @@
     },
     {
       "names": ["DEFAULT_CONFIG"],
-      "filesGlob": ["core/src/config.ts", "core/src/factory/factory.ts", "matrix/src/config.ts"],
-      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/factory/factory.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields)."
+      "filesGlob": [
+        "core/src/config/config.ts",
+        "core/src/factory/factory.ts",
+        "matrix/src/config.ts"
+      ],
+      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/factory/factory.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields)."
     },
     {
       "names": [
@@ -82,7 +86,7 @@
         "DenseMatrix"
       ],
       "filesGlob": [
-        "core/src/is.ts",
+        "core/src/type-guards/is.ts",
         "expression/src/utils/is.ts",
         "core/src/factory-substrate/factory-guards.ts"
       ],
@@ -214,7 +218,10 @@
     },
     {
       "names": ["BigNumberValue"],
-      "filesGlob": ["core/src/bignumber-formatter.ts", "core/src/types/unit/unit-types.ts"],
+      "filesGlob": [
+        "core/src/text-format/bignumber-formatter.ts",
+        "core/src/types/unit/unit-types.ts"
+      ],
       "reason": "two distinct structural views within core itself: bignumber-formatter.ts's is a decimal.js-shaped formatting view (e/isFinite/isNaN/gt/...), unit-types.ts's is a minimal {div, times} view for the Unit factory's angle constants. 2026-07 type-dedup pass."
     },
     {
@@ -234,7 +241,7 @@
     },
     {
       "names": ["ConfigOptions"],
-      "filesGlob": ["core/src/config.ts", "core/src/factory-substrate/config-function.ts"],
+      "filesGlob": ["core/src/config/config.ts", "core/src/factory-substrate/config-function.ts"],
       "reason": "The factory overload uses a Partial of core's ConfigOptions plus {epsilon}, a legacy-compat partial wrapper for the config() function's overload \u2014 not a copy of core's full ConfigOptions."
     },
     {
@@ -329,8 +336,8 @@
         "expm1",
         "sign"
       ],
-      "filesGlob": ["core/src/number.ts"],
-      "reason": "hot-path typed-dispatch: arithmetic/src/arithmetic.ts and trigonometry/src/trigonometry.ts inline Math.* in the `number` case for V8 inlining (is.ts precedent, project-all-libraries-build-on-core); core/src/number.ts exports the scalar `number\u2192number` primitive for cold consumers. The functions definer is already auto-tagged DISPATCH_VARIANT (a mathTyped registration), so only the core PLAIN primitive needs allowlisting; the collision is by NAME not role. The rich-type (BigNumber/Complex/Fraction/Dual) cases delegate to the class methods and are guarded by functions/tests/gap-transcendental-richtype-oracle.test.ts (mpmath/NumPy oracle parity) \u2014 that audit found and fixed two real public-API bugs: BigNumber.divide precision for large-digit divisors (cbrt/sqrt/asinh) and the Complex.acosh branch cut. 2026-07 dedup campaign, transcendental temperature-split slice."
+      "filesGlob": ["core/src/numeric/number.ts"],
+      "reason": "hot-path typed-dispatch: arithmetic/src/arithmetic.ts and trigonometry/src/trigonometry.ts inline Math.* in the `number` case for V8 inlining (is.ts precedent, project-all-libraries-build-on-core); core/src/numeric/number.ts exports the scalar `number\u2192number` primitive for cold consumers. The functions definer is already auto-tagged DISPATCH_VARIANT (a mathTyped registration), so only the core PLAIN primitive needs allowlisting; the collision is by NAME not role. The rich-type (BigNumber/Complex/Fraction/Dual) cases delegate to the class methods and are guarded by functions/tests/gap-transcendental-richtype-oracle.test.ts (mpmath/NumPy oracle parity) \u2014 that audit found and fixed two real public-API bugs: BigNumber.divide precision for large-digit divisors (cbrt/sqrt/asinh) and the Complex.acosh branch cut. 2026-07 dedup campaign, transcendental temperature-split slice."
     },
     {
       "names": ["pinv", "lowRankApprox", "singularValues", "normFro", "cond"],
@@ -373,7 +380,7 @@
     {
       "names": ["typeOf"],
       "filesGlob": [
-        "core/src/is.ts",
+        "core/src/type-guards/is.ts",
         "expression/src/utils/is.ts",
         "core/src/factory-substrate/factory-guards.ts",
         "functions/src/factories/index.ts"
@@ -382,33 +389,37 @@
     },
     {
       "names": ["deepMap", "deepForEach"],
-      "filesGlob": ["core/src/collection.ts"],
-      "reason": "matrix-aware wrapper, not a copy: core/src/collection.ts's deepMap/deepForEach dispatch over `T[] | Matrix<T>` and delegate the array case to core/src/array.ts's canonical primitive (imported as arrayDeepMap/arrayDeepForEach) \u2014 a different (superset) domain, not a duplicated body. Allowlisting the collection wrapper leaves core/src/array.ts as the single canonical array primitive. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/collections/collection.ts"],
+      "reason": "matrix-aware wrapper, not a copy: core/src/collections/collection.ts's deepMap/deepForEach dispatch over `T[] | Matrix<T>` and delegate the array case to core/src/collections/array.ts's canonical primitive (imported as arrayDeepMap/arrayDeepForEach) \u2014 a different (superset) domain, not a duplicated body. Allowlisting the collection wrapper leaves core/src/collections/array.ts as the single canonical array primitive. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["get"],
-      "filesGlob": ["core/src/object.ts"],
-      "reason": "same name, different function: core/src/object.ts's get(object, path) reads an object property by dotted path; core/src/array.ts's get(array, index[]) reads a nested-array element by numeric index. Distinct-by-domain; allowlisting the object one leaves the array primitive canonical. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/collections/object.ts"],
+      "reason": "same name, different function: core/src/collections/object.ts's get(object, path) reads an object property by dotted path; core/src/collections/array.ts's get(array, index[]) reads a nested-array element by numeric index. Distinct-by-domain; allowlisting the object one leaves the array primitive canonical. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["clone"],
-      "filesGlob": ["core/src/array.ts", "functions/src/factories/index.ts"],
-      "reason": "three distinct clone contracts: core/src/array.ts's clone(T[]) is a shallow array copy (Object.assign([], a)); functions/src/factories/index.ts's is the mathjs `clone` factory (deep, type-aware, plugin API). Both allowlisted, leaving core/src/object.ts's generic deep clone(x) as the canonical primitive. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/collections/array.ts", "functions/src/factories/index.ts"],
+      "reason": "three distinct clone contracts: core/src/collections/array.ts's clone(T[]) is a shallow array copy (Object.assign([], a)); functions/src/factories/index.ts's is the mathjs `clone` factory (deep, type-aware, plugin API). Both allowlisted, leaving core/src/collections/object.ts's generic deep clone(x) as the canonical primitive. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["format"],
-      "filesGlob": ["core/src/number.ts", "core/src/bignumber-formatter.ts", "core/src/string.ts"],
-      "reason": "type-specific formatters within core, not copies: core/src/number.ts formats a number, core/src/bignumber-formatter.ts formats a BigNumber (arbitrary precision), core/src/string.ts is the generic value dispatcher over them. Different input types; functions/src/typed/string.ts is the auto-tagged DISPATCH_VARIANT over the same. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": [
+        "core/src/numeric/number.ts",
+        "core/src/text-format/bignumber-formatter.ts",
+        "core/src/text-format/string.ts"
+      ],
+      "reason": "type-specific formatters within core, not copies: core/src/numeric/number.ts formats a number, core/src/text-format/bignumber-formatter.ts formats a BigNumber (arbitrary precision), core/src/text-format/string.ts is the generic value dispatcher over them. Different input types; functions/src/typed/string.ts is the auto-tagged DISPATCH_VARIANT over the same. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["toEngineering", "toExponential", "toFixed"],
-      "filesGlob": ["core/src/bignumber-formatter.ts"],
-      "reason": "BigNumber (arbitrary-precision) formatters, distinct by input type from the number formatters in core/src/number.ts (which stays canonical). 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/text-format/bignumber-formatter.ts"],
+      "reason": "BigNumber (arbitrary-precision) formatters, distinct by input type from the number formatters in core/src/numeric/number.ts (which stays canonical). 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["createMap"],
       "filesGlob": ["functions/src/matrix-functions/map.ts"],
-      "reason": "same name, different function: functions/src/matrix-functions/map.ts's createMap is the mathjs `map` factory (element-wise map over Matrix/array); core/src/map.ts's createMap builds a JS Map from entries. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: functions/src/matrix-functions/map.ts's createMap is the mathjs `map` factory (element-wise map over Matrix/array); core/src/collections/map.ts's createMap builds a JS Map from entries. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["createTypedFunction"],
@@ -418,7 +429,7 @@
     {
       "names": ["reduce"],
       "filesGlob": ["functions/src/typed/algebra.ts"],
-      "reason": "same name, different function: functions/src/typed/algebra.ts's reduce(expr: string) is the CAS symbolic-simplification reduce; core/src/collection.ts's reduce<T,U> is the array/matrix fold. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: functions/src/typed/algebra.ts's reduce(expr: string) is the CAS symbolic-simplification reduce; core/src/collections/collection.ts's reduce<T,U> is the array/matrix fold. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["norm2"],
@@ -427,13 +438,13 @@
     },
     {
       "names": ["round", "fix", "equal", "compareText"],
-      "filesGlob": ["core/src/scalar-arithmetic/scalar.ts", "core/src/string.ts"],
-      "reason": "hot-path scalar `number` primitives (Bucket-C temperature split, same pattern as the transcendental slice): core owns the inline number\u2192number body (round/fix/equal in core/src/scalar-arithmetic/scalar.ts; compareText in core/src/string.ts); functions/src/typed/{arithmetic,relational}.ts register the auto-tagged DISPATCH_VARIANT that handles rich types and delegates the number case. Kept local per project-all-libraries-build-on-core. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/scalar-arithmetic/scalar.ts", "core/src/text-format/string.ts"],
+      "reason": "hot-path scalar `number` primitives (Bucket-C temperature split, same pattern as the transcendental slice): core owns the inline number\u2192number body (round/fix/equal in core/src/scalar-arithmetic/scalar.ts; compareText in core/src/text-format/string.ts); functions/src/typed/{arithmetic,relational}.ts register the auto-tagged DISPATCH_VARIANT that handles rich types and delegates the number case. Kept local per project-all-libraries-build-on-core. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["scatter"],
-      "filesGlob": ["core/src/collection.ts", "plot/src/marks2d.ts"],
-      "reason": "three unrelated functions sharing a name: core/src/collection.ts's scatter is the sparse-matrix scatter primitive; plot/src/marks2d.ts's scatter emits an SVG scatter-plot mark; tensor/src/operations/scatter.ts (left canonical) is the tensor scatter op. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/collections/collection.ts", "plot/src/marks2d.ts"],
+      "reason": "three unrelated functions sharing a name: core/src/collections/collection.ts's scatter is the sparse-matrix scatter primitive; plot/src/marks2d.ts's scatter emits an SVG scatter-plot mark; tensor/src/operations/scatter.ts (left canonical) is the tensor scatter op. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["area"],
@@ -523,7 +534,7 @@
         "squeeze"
       ],
       "filesGlob": ["functions/src/factories/index.ts"],
-      "reason": "mathjs factory-layer reimplementations (the `math.create({...})` plugin escape-hatch) of the core primitives in core/src/scalar-arithmetic/scalar.ts / core/src/array.ts. The scalar arith ops (add/subtract/multiply/divideScalar) + isNumeric are the SAME semantics as core and are guarded functions\u2261core\u2261oracle by functions/tests/gap-factory-core-parity.test.ts; the array ops (concat/filter/flatten/forEach/map/reshape/resize/squeeze) are the mathjs Matrix-aware factory contracts over core's pure-array primitives (oracle-pinned in the same test); `number` is distinct-by-contract (functions parses strings/units, core coerces a NumericScalar). core stays canonical. NOTE (surfaced): the deeper 'collapse the factory layer into typed' ADR is an open call \u2014 allowlist-with-parity is the interim divergence guard, not a resolution. 2026-07 dedup campaign, closing tail slice."
+      "reason": "mathjs factory-layer reimplementations (the `math.create({...})` plugin escape-hatch) of the core primitives in core/src/scalar-arithmetic/scalar.ts / core/src/collections/array.ts. The scalar arith ops (add/subtract/multiply/divideScalar) + isNumeric are the SAME semantics as core and are guarded functions\u2261core\u2261oracle by functions/tests/gap-factory-core-parity.test.ts; the array ops (concat/filter/flatten/forEach/map/reshape/resize/squeeze) are the mathjs Matrix-aware factory contracts over core's pure-array primitives (oracle-pinned in the same test); `number` is distinct-by-contract (functions parses strings/units, core coerces a NumericScalar). core stays canonical. NOTE (surfaced): the deeper 'collapse the factory layer into typed' ADR is an open call \u2014 allowlist-with-parity is the interim divergence guard, not a resolution. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["zeros", "ones", "size", "matrix", "identity", "bignumber", "fraction", "sparse"],
@@ -589,7 +600,7 @@
     {
       "names": ["WasmLoader", "wasmLoader"],
       "filesGlob": ["functions/src/wasm/WasmLoader.ts", "matrix/src/backends/WasmLoader.ts"],
-      "reason": "genuinely different runtime, not copy-paste: the two WasmLoader classes have DIFFERENT allocation responsibilities \u2014 functions/src/wasm/WasmLoader.ts only loads/verifies/instantiates (its never-populated single-pointer allocation pool was removed together with the dead legacy-WASM call sites that were its only users; the functions bridges marshal through functions/src/wasm/bridges/common.ts), while matrix/src/backends/WasmLoader.ts implements the AssemblyScript managed-runtime model (a 12-byte header + separate data block, an `Allocation<T>` handle with ptr/dataPtr/array, plus `readReturnedFloat64Array`/`initWasm`) \u2014 and each binds its own package-scoped `WasmModule` ABI subset (already allowlisted as a distinct type). matrix can't import from functions (cycle). The SHARED, byte-identical parts (SHA-384 integrity `sha384OfBuffer`/`verifyWasmIntegrity`/`loadWasmManifest` + path resolution `resolvePackagedWasm`/`defaultWasmLocation`) WERE consolidated to @danielsimonjr/mathts-core/internal (core/src/wasm-loader.ts); both packages' integrity.ts/resolve.ts now re-export it and inject their own import.meta.url. Only the allocation-divergent class + its singleton remain per-package. SHA-384 verify-before-instantiate preserved byte-for-byte; guarded by functions+matrix tests/security/wasm-integrity.test.ts. 2026-07 dedup campaign, floor-decisions slice (Daniel security ADR = consolidate shared logic, keep divergent loaders)."
+      "reason": "genuinely different runtime, not copy-paste: the two WasmLoader classes have DIFFERENT allocation responsibilities \u2014 functions/src/wasm/WasmLoader.ts only loads/verifies/instantiates (its never-populated single-pointer allocation pool was removed together with the dead legacy-WASM call sites that were its only users; the functions bridges marshal through functions/src/wasm/bridges/common.ts), while matrix/src/backends/WasmLoader.ts implements the AssemblyScript managed-runtime model (a 12-byte header + separate data block, an `Allocation<T>` handle with ptr/dataPtr/array, plus `readReturnedFloat64Array`/`initWasm`) \u2014 and each binds its own package-scoped `WasmModule` ABI subset (already allowlisted as a distinct type). matrix can't import from functions (cycle). The SHARED, byte-identical parts (SHA-384 integrity `sha384OfBuffer`/`verifyWasmIntegrity`/`loadWasmManifest` + path resolution `resolvePackagedWasm`/`defaultWasmLocation`) WERE consolidated to @danielsimonjr/mathts-core/internal (core/src/platform/wasm-loader.ts); both packages' integrity.ts/resolve.ts now re-export it and inject their own import.meta.url. Only the allocation-divergent class + its singleton remain per-package. SHA-384 verify-before-instantiate preserved byte-for-byte; guarded by functions+matrix tests/security/wasm-integrity.test.ts. 2026-07 dedup campaign, floor-decisions slice (Daniel security ADR = consolidate shared logic, keep divergent loaders)."
     },
     {
       "names": ["canUseWasm", "canUseSharedMemory"],
@@ -752,7 +763,7 @@
       "names": ["FormatOptions", "CreateUnitOptions", "UnitComponent", "Distribution"],
       "filesGlob": [
         "compat/src/types/config-types.ts",
-        "core/src/number.ts",
+        "core/src/numeric/number.ts",
         "core/src/types/unit/unit-types.ts",
         "functions/src/typed/dist-objects.ts"
       ],

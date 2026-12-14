@@ -1,10 +1,10 @@
-import { deepMap } from '../collection.js';
+import { deepMap } from '../collections/collection.js';
 import { factory } from '../factory.js';
 import { isNegativeNumber } from '../kernels/number/index.js';
 import { nearlyEqualBigNumber as bigNearlyEqual } from '../scalar-arithmetic/nearly-equal-bignumber.js';
-import { nearlyEqual } from '../number.js';
+import { nearlyEqual } from '../numeric/number.js';
 import type { TypedFunction } from './typed.js';
-import type { ConfigOptions } from '../config.js';
+import type { ConfigOptions } from '../config/config.js';
 
 // Type definitions for isNegative
 interface BigNumberType {

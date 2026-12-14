@@ -1,6 +1,6 @@
 import { isArray, isMatrix, isRange, isNumber, isString } from './factory-guards.js';
-import { clone } from '../object.js';
-import { isInteger } from '../number.js';
+import { clone } from '../collections/object.js';
+import { isInteger } from '../numeric/number.js';
 import { factory } from '../factory.js';
 import type { IndexJSON, RangeInterface, MatrixValue } from './matrix-types.js';
 import { jsonTagged } from '../json-tag.js';

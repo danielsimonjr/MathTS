@@ -1,4 +1,4 @@
-import { isInteger } from '../../number.js';
+import { isInteger } from '../../numeric/number.js';
 
 /** Return true if `x` is a finite integer. */
 export function isIntegerNumber(x: number): boolean {

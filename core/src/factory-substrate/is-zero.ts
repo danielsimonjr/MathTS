@@ -1,4 +1,4 @@
-import { deepMap } from '../collection.js';
+import { deepMap } from '../collections/collection.js';
 import { factory } from '../factory.js';
 import type { TypedFunction } from './typed.js';
 

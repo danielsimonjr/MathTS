@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { _switch } from '../src/switch.js';
+import { _switch } from '../../src/collections/transpose-2d.js';
 
 // ---------------------------------------------------------------------------
 // _switch  (matrix transpose) — canonical core copy.

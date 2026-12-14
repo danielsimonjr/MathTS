@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { hasOwnProperty, endsWith, warnOnce, memoize } from '../src/shared.js';
+import { hasOwnProperty, endsWith, warnOnce, memoize } from '../../src/type-guards/shared.js';
 
 describe('hasOwnProperty', () => {
   it('should return true for own property', () => {

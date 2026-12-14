@@ -3,7 +3,7 @@
  *
  * The shared runtime logic (`sha384OfBuffer` / `loadWasmManifest` /
  * `verifyWasmIntegrity`) is consolidated in
- * `@danielsimonjr/mathts-core/internal` (`core/src/wasm-loader.ts`) so `matrix`
+ * `@danielsimonjr/mathts-core/internal` (`core/src/platform/wasm-loader.ts`) so `matrix`
  * and `functions` build on ONE copy — see docs/Architecture/duplicate-symbols.json.
  * matrix can't import from functions (that would invert the dep edge and create a
  * cycle), but both packages depend on core, so core/internal is a shared home

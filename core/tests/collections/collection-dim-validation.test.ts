@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { reduce, validateDimension } from '../src/collection.js';
-import { IndexError } from '../src/error/IndexError.js';
+import { reduce, validateDimension } from '../../src/collections/collection.js';
+import { IndexError } from '../../src/error/IndexError.js';
 
 const add = (a: unknown, b: unknown) => (a as number) + (b as number);
 

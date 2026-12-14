@@ -9,13 +9,13 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber } from '../src/types/bignumber.js';
-import { format as formatBigNumber } from '../src/bignumber-formatter.js';
+import { BigNumber } from '../../../../src/types/bignumber.js';
+import { format as formatBigNumber } from '../../../../src/text-format/bignumber-formatter.js';
 
 type Row = [string, number, string, string, string];
 const rows = JSON.parse(
   readFileSync(
-    fileURLToPath(new URL('./fixtures/bignumber-round-1118.json', import.meta.url)),
+    fileURLToPath(new URL('../../../fixtures/bignumber-round-1118.json', import.meta.url)),
     'utf8'
   )
 ) as Row[];

@@ -17,7 +17,7 @@ import {
   roundNumberTol,
   roundNumberTolExact,
   roundNumberWide,
-} from '../src/number.js';
+} from '../src/numeric/number.js';
 import { round } from '../src/scalar-arithmetic/scalar.js';
 import { BigNumber } from '../src/types/bignumber.js';
 import { Complex } from '../src/types/complex.js';
