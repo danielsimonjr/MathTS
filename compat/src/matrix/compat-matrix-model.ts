@@ -26,12 +26,12 @@ import {
 import {
   G09_MATRIX_SUBSET_PATCHED,
   installG09BridgeMatrixSubsetPatch,
-} from '../parity/mathjs-parity-g09.js';
+} from '../parity/parity-g09.js';
 import {
   applyCompatLegacySubsetGet,
   forwardSubsetArgs,
   applySubsetGetMatrixShape,
-} from '../parity/mathjs-parity-1785-surfaces.js';
+} from '../parity/parity-1785-surfaces.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 import { wrapCompatSparseMatrixClass } from './compat-sparse-matrix.js';
 import {

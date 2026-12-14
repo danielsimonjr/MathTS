@@ -3,7 +3,7 @@ import * as internalFactories from '@danielsimonjr/mathts-functions/internal/fac
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
 import { withMathjsErrors } from '../errors/error-mapping.js';
 import { withLazyTypedSurface } from '../function-metadata.js';
-import { keepSurface } from '../parity/mathjs-parity-g02.js';
+import { keepSurface } from '../parity/parity-g02.js';
 
 let projectedSubset: typeof mathFunctions.subset | undefined;
 

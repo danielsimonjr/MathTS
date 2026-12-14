@@ -5,7 +5,7 @@ import namedDefault, {
   factory as namedFactory,
 } from '@danielsimonjr/mathts-compat';
 import { create as createMathjs, all as mathjsAll, factory as oracleFactory } from 'mathjs';
-import { compatMathjsSchur, compatMathjsSolveODE } from '../../../src/parity/mathjs-parity-g05.js';
+import { compatMathjsSchur, compatMathjsSolveODE } from '../../../src/parity/parity-g05.js';
 import { isCompatFactory } from '../../../src/instance/create-factory-validation.js';
 import { MathError } from '@danielsimonjr/mathts-core/internal';
 

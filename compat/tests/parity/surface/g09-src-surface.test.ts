@@ -4,11 +4,11 @@ import {
   createCompatSubsetG09,
   installG09BridgeMatrixSubsetPatch,
   reshapeG09AssignmentRhsInPlace,
-} from '../../../src/parity/mathjs-parity-g09.js';
+} from '../../../src/parity/parity-g09.js';
 
 /**
  * Drive G09 adapters through the compat *source* graph (not dist) so Coverage
- * records `mathjs-parity-g09.ts`. The oracle files import the published entry.
+ * records `parity-g09.ts`. The oracle files import the published entry.
  */
 
 type EvaluateFn = (expr: string, scope?: unknown) => unknown;

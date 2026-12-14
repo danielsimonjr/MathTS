@@ -387,7 +387,7 @@ jobs:
         run: |
           node compat/scripts/generators/gen-parity-names.mjs --check
           node compat/scripts/generators/gen-internal-names.mjs --check
-          node compat/scripts/generators/gen-mathjs-help-docs.mjs --check
+          node compat/scripts/generators/gen-help-docs.mjs --check
 
       - name: compat fast-instance test
         if: steps.changes.outputs.non_code != 'true'

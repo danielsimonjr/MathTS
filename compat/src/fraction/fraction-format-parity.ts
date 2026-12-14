@@ -15,8 +15,8 @@ import {
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import type { StringOptions } from '@danielsimonjr/mathts-expression';
 import Frac from 'fraction.js';
-import { isMathjsFraction } from './mathjs-fraction-class.js';
-import { FRACTION_TO_BIGNUMBER_ERROR } from '../parity/mathjs-parity-g02.js';
+import { isMathjsFraction } from './fraction-class.js';
+import { FRACTION_TO_BIGNUMBER_ERROR } from '../parity/parity-g02.js';
 
 function isCompatFraction(value: unknown): value is Fraction {
   return isMathjsFraction(value) || isCoreFraction(value);

@@ -10,7 +10,7 @@ import {
   type CompatDecimalBigNumberCtor,
 } from '../bignumber/bignumber.js';
 import { wrapParseNodeForCompatToString } from '../fraction/fraction-format-parity.js';
-import { isMathjsFraction, mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 /**
  * mathjs instance methods on `create(all)`: import, typed, compile, and
@@ -75,24 +75,18 @@ import {
   createMathjsExpressionBindings,
   type CompatEvaluatorEvaluate,
   type CompatExpressionApi,
-} from '../expression/mathjs-expression-bindings.js';
-import {
-  createParseScopeNumber,
-  createParseScopeNumeric,
-} from '../expression/mathjs-number-literal.js';
+} from '../expression/expression-bindings.js';
+import { createParseScopeNumber, createParseScopeNumeric } from '../expression/number-literal.js';
 import { createCompatScopedParse } from '../expression/compat-scoped-parse.js';
 import { buildCompatExpressionNodeConstructors } from '../expression/compat-expression-nodes.js';
-import {
-  sanitizeMathjsConfigOptions,
-  scrubConfigCloneFunction,
-} from '../help/mathjs-config-sanitize.js';
+import { sanitizeMathjsConfigOptions, scrubConfigCloneFunction } from '../help/config-sanitize.js';
 import { numeric as functionsNumeric } from '@danielsimonjr/mathts-functions';
 import {
   installCompatNodeCompile,
   type CompatFactoryCompileContext,
-} from '../expression/mathjs-factory-expression.js';
-import { wrapBlockArrayAsResultSet } from '../parity/g12-mathjs-parity.js';
-import { wrapCompatUnitConstructor } from '../units/mathjs-unit.js';
+} from '../expression/factory-expression.js';
+import { wrapBlockArrayAsResultSet } from '../parity/g12-parity.js';
+import { wrapCompatUnitConstructor } from '../units/unit.js';
 import {
   runWithMathjsErrors,
   wrapFactoryCreator,
@@ -108,7 +102,7 @@ import {
   asMathjsExpressionScopeValue,
   compileWithMathjsFactory,
   evaluateWithMathjsFactoryCompile,
-} from '../expression/mathjs-factory-expression.js';
+} from '../expression/factory-expression.js';
 
 /** Compat instance evaluate options: adds `{ safe: true }` mathjs opt-in (#1549). */
 export type CompatEvaluateOptions = PhysicsEvaluateOptions & { safe?: boolean };

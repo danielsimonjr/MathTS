@@ -20,7 +20,7 @@ import {
   SIMPLIFY_CORE_INPUTS,
   SIMPLIFY_INPUTS,
   SYMBOLIC_EQUAL_INPUTS,
-} from '../../helpers/mathjs-algebra-unit-inputs.js';
+} from '../../helpers/algebra-unit-inputs.js';
 import {
   describeValue,
   outcome,

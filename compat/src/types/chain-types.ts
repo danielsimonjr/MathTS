@@ -13,7 +13,7 @@ import type {
   MathNumericType,
   MathScalarType,
 } from './collection-types.js';
-import type { mathjsFractionClass as Fraction } from '../fraction/mathjs-fraction-class.js';
+import type { mathjsFractionClass as Fraction } from '../fraction/fraction-class.js';
 import type { MathNode, MathScope } from './expression-types.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import type { MathJsInstance } from '../instance/instance-core.js';

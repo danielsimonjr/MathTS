@@ -4,7 +4,7 @@
  *
  * In mathjs 15.3.0 a named export such as `import { mod } from 'mathjs'` is the function
  * of the default instance. The compat instance builds these 45 functions from the mathjs
- * factories (`mathjs-dispatch-bundle.ts`), so every operand combination takes the mathjs
+ * factories (`dispatch-bundle.ts`), so every operand combination takes the mathjs
  * signature. The named exports used to be the native functions or the earlier compat
  * shims, which dispatch differently (`mod(8, fraction(3))` threw, `mod(true,
  * bignumber(3))` returned a number). Each export here forwards its call and its typed
@@ -258,7 +258,7 @@ const forwardedRightArithShift: Reexports['rightArithShift'] =
 const forwardedRightLogShift: Reexports['rightLogShift'] = /* #__PURE__ */ forward('rightLogShift');
 
 // #1788: the named relational exports are the functions of the default instance too,
-// which come from the mathjs kernel of that instance (`mathjs-kernel.ts`).
+// which come from the mathjs kernel of that instance (`kernel.ts`).
 const forwardedEqual: Relational = /* #__PURE__ */ forward('equal');
 const forwardedUnequal: Relational = /* #__PURE__ */ forward('unequal');
 const forwardedEqualScalar: Relational = /* #__PURE__ */ forward('equalScalar');

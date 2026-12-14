@@ -7,7 +7,7 @@ import {
   compatMathjsSchur,
   compatMathjsSolveODE,
   compatMathjsSylvester,
-} from '../../../src/parity/mathjs-parity-g05.js';
+} from '../../../src/parity/parity-g05.js';
 
 /**
  * Branch coverage for G05 compat adapters (oracle rows live in g05-* and

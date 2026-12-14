@@ -7,7 +7,7 @@
  */
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
-import { isMathjsFraction, mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
 
 type UnitConvertersHost = {
   typeConverters: Record<string, (x: unknown) => unknown>;

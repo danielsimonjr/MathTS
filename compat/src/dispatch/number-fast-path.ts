@@ -49,7 +49,7 @@ const binaryFastPaths = new WeakMap<object, BinaryNumberFastPath>();
 /**
  * Record that `fn` returns `op(a, b)` for a call with exactly two number arguments.
  *
- * A wrapper of `fn` (the expression-scope wrapper of `mathjs-factory-expression.ts`) reads
+ * A wrapper of `fn` (the expression-scope wrapper of `factory-expression.ts`) reads
  * it with {@link binaryNumberFastPathOf} and computes two numbers itself. A wrapper that
  * forwards such a call reads `arguments`; V8 then keeps the arguments object of every call
  * alive for the deoptimization of the untaken branch, which costs more than the add.

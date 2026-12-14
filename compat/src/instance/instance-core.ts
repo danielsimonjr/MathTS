@@ -27,7 +27,7 @@ import {
   copyDispatchProperties,
   copyFunctionSurface,
 } from '../function-metadata.js';
-import { deferSetFunction, isLazySetOperation } from '../parity/mathjs-parity-set.js';
+import { deferSetFunction, isLazySetOperation } from '../parity/parity-set.js';
 import type { CompatUnitFunction } from '../types/compat-unit-function-type.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
 import type {
@@ -59,15 +59,12 @@ import {
 import * as allFactories from '../factories/all-factories.js';
 import { isBigNumberLike } from '../bignumber/foreign-decimal.js';
 import { createTyped as createRelationalTyped } from '../linear-algebra/typed.js';
-import {
-  toMathjsTypedError,
-  type TypedErrorBoundaryOptions,
-} from '../errors/mathjs-typed-errors.js';
+import { toMathjsTypedError, type TypedErrorBoundaryOptions } from '../errors/typed-errors.js';
 import {
   MATHJS_DISPATCH_NAMES,
   createMathjsDispatchBundle,
   createMathjsDispatchFunction,
-} from '../dispatch/mathjs-dispatch-bundle.js';
+} from '../dispatch/dispatch-bundle.js';
 import type * as Arithmetic from '../types/compat-arithmetic-types.js';
 import type { PublicSin } from '@danielsimonjr/mathts-functions';
 import {
@@ -91,7 +88,7 @@ import {
   createCompatReshape,
   guardCompatRangeZeroStep,
   normalizeCompatRotationMatrix,
-} from '../parity/mathjs-parity-1785-surfaces.js';
+} from '../parity/parity-1785-surfaces.js';
 import { TRANSFORM_KEYS } from '../expression/g13-transforms.js';
 import { applyG08CompatOverrides } from '../complex/g08-inverse-hyperbolic-compat.js';
 import { createCompatAtan2 } from '../dispatch/compat-atan2-sparse.js';
@@ -111,7 +108,7 @@ import {
   normalizeInstanceFormatOptions,
   wrapParseNodeForCompatToString,
 } from '../fraction/fraction-format-parity.js';
-import { CompatComplexBase, toCompatComplex } from '../complex/mathjs-complex-prototype.js';
+import { CompatComplexBase, toCompatComplex } from '../complex/complex-prototype.js';
 import { compatConstantReaders, type CompatConstantName } from './instance-constants.js';
 import type { BigNumber as ConfiguredBigNumber } from '@danielsimonjr/mathts-core';
 import {
@@ -120,7 +117,7 @@ import {
   isBigNumber,
   mathTyped,
 } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction, mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
 import {
   wireMathjsInstanceApi,
   type CompatCompileWithOptions,
@@ -139,11 +136,11 @@ import {
   subset as namedSubset,
 } from '../errors/error-boundary-exports.js';
 import { bindInstanceSerialization } from '../serialization/serialization.js';
-import { parseMathjsNumberLiteral } from '../expression/mathjs-number-literal.js';
-import { wrapCompatUnitSources } from '../units/mathjs-unit.js';
+import { parseMathjsNumberLiteral } from '../expression/number-literal.js';
+import { wrapCompatUnitSources } from '../units/unit.js';
 import { patchCompatUnitDenormalize } from '../units/patch-unit-denormalize.js';
 import { createG07LogicalParity } from '../parity/g07-logical-parity.js';
-import { createCompatBernoulli } from '../parity/mathjs-parity-g06.js';
+import { createCompatBernoulli } from '../parity/parity-g06.js';
 import {
   compatLinalg,
   isNativeMatrix,
@@ -167,7 +164,7 @@ import {
   withIdentityValidation,
   withFractionRejection,
   isMatrixLikeValue,
-} from '../parity/mathjs-parity-g02.js';
+} from '../parity/parity-g02.js';
 import {
   adoptCompatMatrix,
   removeCompatImmutableOwnMarkers,
@@ -178,19 +175,16 @@ import {
   type CompatMatrixCtors,
   promoteToCompatMatrix,
 } from '../matrix/compat-matrix-promotion.js';
-import { createCompatNumeric, createCompatRandomInstance } from '../errors/mathjs-parity-errors.js';
+import { createCompatNumeric, createCompatRandomInstance } from '../errors/parity-errors.js';
 import { isComplex } from '@danielsimonjr/mathts-core';
-import {
-  createCompatSubsetG09,
-  installG09BridgeMatrixSubsetPatch,
-} from '../parity/mathjs-parity-g09.js';
+import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from '../parity/parity-g09.js';
 import {
   createSymbolicAlgebra,
   registerNodesOnlySimplifyConstant,
 } from '../expression/symbolic-algebra.js';
 import { rebuildWithNodeClasses } from '../expression/compat-node-rebuild.js';
-import { compatMathjsSolveODE } from '../parity/mathjs-parity-g05.js';
-import { createCompatGeometry } from '../geometry/mathjs-geometry-parity.js';
+import { compatMathjsSolveODE } from '../parity/parity-g05.js';
+import { createCompatGeometry } from '../geometry/geometry-parity.js';
 import {
   compareText as namedCompareText,
   combinations as namedCombinations,
@@ -226,9 +220,9 @@ import {
   toMathjsKernelError,
   type KernelBinding,
   type KernelResolver,
-} from '../dispatch/mathjs-kernel.js';
-import { mathjsStatisticsOverrides } from '../statistics/mathjs-statistics.js';
-import { sharedKernelFunction } from '../dispatch/mathjs-shared-kernel.js';
+} from '../dispatch/kernel.js';
+import { mathjsStatisticsOverrides } from '../statistics/statistics.js';
+import { sharedKernelFunction } from '../dispatch/shared-kernel.js';
 import { bindSparseCellZeroTest } from '../matrix/sparse-structural-zero.js';
 import {
   withSparseConstructorTolerance,
@@ -1060,7 +1054,7 @@ export function createCompatInstance(
     );
   }
   // #1788: the relational and the statistics functions come from the mathjs kernel of
-  // this instance (mathjs-kernel.ts), built on first use.
+  // this instance (kernel.ts), built on first use.
   let kernelResolver: KernelResolver | undefined;
   const kernelBinding: KernelBinding = {
     kernel: () =>

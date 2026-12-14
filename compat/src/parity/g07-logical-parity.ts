@@ -16,8 +16,8 @@ import {
   createXor,
 } from '../factories/all-factories.js';
 import { BigNumber } from '../bignumber/bignumber.js';
-import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
-import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import { CompatComplexBase } from '../complex/complex-prototype.js';
+import { mathjsFractionClass } from '../fraction/fraction-class.js';
 import type { CompatMatrixCtors } from '../matrix/compat-matrix-promotion.js';
 import { createTyped } from '../linear-algebra/typed.js';
 

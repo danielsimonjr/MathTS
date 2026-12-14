@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import Decimal from 'decimal.js';
 import { create, all } from '../../../src/index.js';
 import { bignumber as shimBignumber } from '../../../src/factories/shims.js';
-import { withMatrixMapHintOnUnary } from '../../../src/errors/mathjs-parity-errors.js';
+import { withMatrixMapHintOnUnary } from '../../../src/errors/parity-errors.js';
 import { setCompatSparseBignumberFactory } from '../../../src/matrix/compat-sparse-matrix.js';
 
 describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => {

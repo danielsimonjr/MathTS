@@ -5,7 +5,7 @@
 import mathjsDocs1530 from './compat-embedded-docs.js';
 import { clone, hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import { createHelpClass } from '@danielsimonjr/mathts-expression';
-import { unwrapMathjsExpressionScopeValue } from '../expression/mathjs-factory-expression.js';
+import { unwrapMathjsExpressionScopeValue } from '../expression/factory-expression.js';
 
 /** Create a shim-owned Help class using the native document clone and MathJS's serialization tag. */
 export function createCompatHelpClass(

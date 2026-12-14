@@ -35,7 +35,7 @@ import {
   installMathjsTypedErrors,
   isMathjsIdentifierValue,
   type TypedRegistryLike,
-} from '../errors/mathjs-typed-errors.js';
+} from '../errors/typed-errors.js';
 import { isCompatWrappedMatrix } from './compat-matrix-ownership.js';
 import {
   promoteToCompatMatrix,

@@ -31,10 +31,7 @@ import {
   type InstanceBigNumberCtor,
 } from '../bignumber/compat-bignumber-instance.js';
 import { Range, isNumber, isUnit } from '@danielsimonjr/mathts-core';
-import {
-  mathjsFractionClass,
-  type MathjsFractionConstructor,
-} from '../fraction/mathjs-fraction-class.js';
+import { mathjsFractionClass, type MathjsFractionConstructor } from '../fraction/fraction-class.js';
 import {
   DimensionError,
   IndexError,
@@ -48,11 +45,8 @@ import { newOperatorGuard } from './constructors-without-new.js';
 import { buildCompatMatrixWrappers, wrapCompatIndexClass } from '../matrix/compat-matrix-model.js';
 import type { MatrixCtorForCompat } from '../matrix/compat-matrix-ownership.js';
 import { bindCompatMatrixPromotion } from '../matrix/compat-matrix-promotion.js';
-import {
-  mathjsComplexProxy,
-  type MathjsComplexConstructor,
-} from '../complex/mathjs-complex-class.js';
-import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
+import { mathjsComplexProxy, type MathjsComplexConstructor } from '../complex/complex-class.js';
+import { CompatComplexBase } from '../complex/complex-prototype.js';
 import { createTyped } from '../linear-algebra/typed.js';
 import packageMetadata from '../../package.json' with { type: 'json' };
 

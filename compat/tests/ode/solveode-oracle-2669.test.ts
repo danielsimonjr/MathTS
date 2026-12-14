@@ -1,7 +1,7 @@
 /**
  * #2669 part 1, solveODE row: `solveODE` of the compat instance against the pinned mathjs
  * 15.3.0, and the native `solveODE` against the same oracle. The native step control differs
- * by design, so `src/ode/mathjs-solveode.ts` stays (see its header).
+ * by design, so `src/ode/solveode.ts` stays (see its header).
  */
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';

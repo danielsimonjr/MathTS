@@ -14,11 +14,11 @@
  * reach a native throw site of one of those classes.
  *
  * The message is never rewritten here: the native text already equals the
- * mathjs text. The adapters of `mathjs-parity-errors.ts` and
- * `mathjs-parity-g02.ts` are a different thing: they depend on the arguments of
+ * mathjs text. The adapters of `parity-errors.ts` and
+ * `parity-g02.ts` are a different thing: they depend on the arguments of
  * one function and rewrite a message.
  */
-import { toMathjsTypedError } from './mathjs-typed-errors.js';
+import { toMathjsTypedError } from './typed-errors.js';
 import { withTypedSurface } from '../function-metadata.js';
 import { mathjsNames } from '../parity/parity-names.generated.js';
 import {

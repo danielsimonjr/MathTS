@@ -14,8 +14,8 @@ import * as compatNamed from '../../src/index.js';
 import {
   isMathjsIdentifierValue,
   createCompatGeometry,
-} from '../../src/geometry/mathjs-geometry-parity.js';
-import { toMathjsTypedError } from '../../src/errors/mathjs-typed-errors.js';
+} from '../../src/geometry/geometry-parity.js';
+import { toMathjsTypedError } from '../../src/errors/typed-errors.js';
 
 /**
  * The typed-error boundary that the geometry functions share with every compat function

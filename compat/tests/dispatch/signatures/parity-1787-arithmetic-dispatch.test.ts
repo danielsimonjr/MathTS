@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import Decimal from 'decimal.js';
 import { create, all } from '../../../src/index.js';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
-import { tryDecimalJsBinary } from '../../../src/parity/mathjs-parity-1787-arithmetic.js';
+import { tryDecimalJsBinary } from '../../../src/parity/parity-1787-arithmetic.js';
 
 const math = create(all);
 

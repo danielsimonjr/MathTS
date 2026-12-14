@@ -1,7 +1,7 @@
 /**
  * The compat configuration types, in a module of their own.
  *
- * `instance-api.ts` and `mathjs-kernel.ts` need `MathJSConfig`, and `index.ts` imports
+ * `instance-api.ts` and `kernel.ts` need `MathJSConfig`, and `index.ts` imports
  * both of them. With the interface declared in `index.ts`, each of those type imports
  * closed a type-only import cycle through the barrel.
  */

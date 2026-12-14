@@ -11,8 +11,8 @@
 import type { BigNumber, Complex, TypedFunction, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
 import type { CollectionMatrix, MathArray, MathNumericType } from './collection-types.js';
-import type { MathjsFraction } from '../fraction/mathjs-fraction-class.js';
-import type { MathjsComplexValue } from '../complex/mathjs-complex-class.js';
+import type { MathjsFraction } from '../fraction/fraction-class.js';
+import type { MathjsComplexValue } from '../complex/complex-class.js';
 import type {
   BridgeMatrix,
   PublicAbs,

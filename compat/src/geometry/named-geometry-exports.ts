@@ -1,5 +1,5 @@
 import { setFunctionMetadata } from '../function-metadata.js';
-import { createCompatGeometry, type GeometryTypedFunction } from './mathjs-geometry-parity.js';
+import { createCompatGeometry, type GeometryTypedFunction } from './geometry-parity.js';
 import { defaultInstanceMember, moduleDefaults } from '../factories/named-instance-exports.js';
 
 let namedGeometry: ReturnType<typeof createCompatGeometry> | undefined;

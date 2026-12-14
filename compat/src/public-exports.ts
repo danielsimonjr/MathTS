@@ -36,9 +36,9 @@ import {
   isMathjsFraction,
   mathjsFractionClass,
   type MathjsFraction,
-} from './fraction/mathjs-fraction-class.js';
+} from './fraction/fraction-class.js';
 import { withNamedTypedErrors } from './errors/error-mapping.js';
-import { compatMathjsSolveODE } from './parity/mathjs-parity-g05.js';
+import { compatMathjsSolveODE } from './parity/parity-g05.js';
 import {
   Chain,
   chain,

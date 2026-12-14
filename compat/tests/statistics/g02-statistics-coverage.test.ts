@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createCompatArg } from '../../src/parity/mathjs-parity-g02.js';
+import { createCompatArg } from '../../src/parity/parity-g02.js';
 import { all, create } from '../../src/index.js';
 import * as mathjs from 'mathjs';
 

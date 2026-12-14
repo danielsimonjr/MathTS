@@ -3,10 +3,7 @@ import { withMathjsArity } from './constructors-without-new.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import { instanceSymbols } from './instance-symbols.js';
-import {
-  createZetaFactorial,
-  createZetaSmallerEq,
-} from '../parity/mathjs-parity-1787-arithmetic.js';
+import { createZetaFactorial, createZetaSmallerEq } from '../parity/parity-1787-arithmetic.js';
 import {
   createCompatBaseFormat,
   createCompatFormat,
@@ -18,7 +15,7 @@ import {
   createMathjsRange,
   createMathjsRangeEvaluate,
   createMathjsZeta,
-} from '../parity/mathjs-parity-1585.js';
+} from '../parity/parity-1585.js';
 import {
   namedSetCartesian,
   namedSetDifference,
@@ -30,7 +27,7 @@ import {
   namedSetSize,
   namedSetSymDifference,
   namedSetUnion,
-} from '../parity/mathjs-parity-set.js';
+} from '../parity/parity-set.js';
 
 const namedString = internalFactories.factory_compatBridge.string as typeof mathFunctions.string;
 const namedCompatString = /* #__PURE__ */ createCompatString(namedString);

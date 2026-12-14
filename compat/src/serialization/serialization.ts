@@ -4,7 +4,7 @@ import {
   findJsonTypeKey,
   readJsonTypeTag,
 } from '@danielsimonjr/mathts-core/internal';
-import { isMathjsFraction } from '../fraction/mathjs-fraction-class.js';
+import { isMathjsFraction } from '../fraction/fraction-class.js';
 import { reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { instanceSymbols } from '../instance/instance-symbols.js';

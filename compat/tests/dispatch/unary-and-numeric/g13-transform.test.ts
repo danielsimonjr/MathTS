@@ -11,7 +11,7 @@ import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-
  *
  * Compat keeps the expression denylist (#1549/#1216: `evaluate`, `parse`,
  * `compile`, `typed`, `import`, …) out of `mathWithTransform` — pinned by
- * `dogfood-g16-mathjs-compat-surface.test.ts` — so the key set is asserted
+ * `dogfood-g16-compat-surface.test.ts` — so the key set is asserted
  * against the oracle minus those names, plus the documented compat-only
  * `compatBlockResultSet` compiler gate (#1556).
  */

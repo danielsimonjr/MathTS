@@ -13,7 +13,7 @@ import {
   isUnit,
   type Fraction,
 } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction } from '../fraction/mathjs-fraction-class.js';
+import { isMathjsFraction } from '../fraction/fraction-class.js';
 
 type FactorLists = { numerators: string[]; denominators: string[] };
 

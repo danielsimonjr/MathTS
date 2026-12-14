@@ -4,7 +4,7 @@ import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { adaptSparseElementwiseBinary } from '@danielsimonjr/mathts-matrix/sparse-elementwise-binary';
 import { defineLazyTypedSurface } from '../function-metadata.js';
-import type { MathjsTypedErrorData } from '../errors/mathjs-typed-errors.js';
+import type { MathjsTypedErrorData } from '../errors/typed-errors.js';
 
 type MatrixCtor = new (data: unknown) => unknown;
 

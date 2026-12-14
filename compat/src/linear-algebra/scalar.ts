@@ -24,7 +24,7 @@ import {
   complexJsDivide,
   complexJsMultiply,
   complexJsSubtract,
-} from '../complex/mathjs-complex.js';
+} from '../complex/complex.js';
 import { copyTrigFunctionSurface } from '../complex/compat-trig-complex.js';
 import {
   complexJsSqrt as complexJsSqrtPair,
@@ -41,7 +41,7 @@ interface ComplexValue {
 type ComplexJsBinary = (a: ComplexValue, z: ComplexValue) => { re: number; im: number };
 
 /**
- * A complex.js 2.4.3 operation of `mathjs-complex.ts` (`add`, `sub`, `mul`, `div`), with the
+ * A complex.js 2.4.3 operation of `complex.ts` (`add`, `sub`, `mul`, `div`), with the
  * result in the class of the left operand: the Complex class of the scope.
  */
 function inClassOfLeft(
