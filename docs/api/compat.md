@@ -449,7 +449,7 @@ See [Migration Guide](../migration/guide.md) for complete details.
 `zeta`, `symbolicEqual`, and `range` (including mathjs quirks), via adapters in
 `compat/src/parity/mathjs-parity-1585.ts`. Importing the same names from
 `@danielsimonjr/mathts-functions` keeps the more accurate MathTS behavior.
-Pinned by `compat/tests/parity/g18-parity.test.ts`. (#1585)
+Pinned by `compat/tests/dispatch/signatures/g18-parity.test.ts`. (#1585)
 
 ### `zeta(-3)`
 

@@ -61,7 +61,7 @@
       "reason": "Full CI mathjs oracle probes; docs/api/compat.md assertions run with the G18 suite, not docs-only CI."
     },
     {
-      "file": "compat/tests/parity/g18-parity.test.ts",
+      "file": "compat/tests/dispatch/signatures/g18-parity.test.ts",
       "reason": "Full CI mathjs oracle probes; docs/api/compat.md assertions run with the G18 suite, not docs-only CI."
     }
   ]

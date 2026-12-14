@@ -3639,7 +3639,7 @@
       "sig": "Array,Array",
       "cls": "value-differs",
       "verdict": "native-better",
-      "note": "the zeros/poles [[1,2],[3,4]] are 2-D: an entry [1,2] is no complex root, so the factor (s - root) and every coefficient it enters are undefined. Native returns NaN there (the IEEE value of an undefined result); mathjs 15.3.0 returns Infinity + Infinity i, a magnitude claim the input does not support. Native does not throw: compat matches mathjs through this path (compat/tests/parity/g19-zpk2tf.test.ts). SciPy zpk2tf defines a 2-D z as one numerator per row, which neither library implements",
+      "note": "the zeros/poles [[1,2],[3,4]] are 2-D: an entry [1,2] is no complex root, so the factor (s - root) and every coefficient it enters are undefined. Native returns NaN there (the IEEE value of an undefined result); mathjs 15.3.0 returns Infinity + Infinity i, a magnitude claim the input does not support. Native does not throw: compat matches mathjs through this path (compat/tests/dispatch/unary-and-numeric/g19-zpk2tf.test.ts). SciPy zpk2tf defines a 2-D z as one numerator per row, which neither library implements",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",

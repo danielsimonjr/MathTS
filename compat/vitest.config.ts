@@ -22,8 +22,8 @@ export default defineConfig({
     exclude: [
       '**/*.browser.test.ts',
       'node_modules/**',
-      // Bun-only mock.module setup; vitest runs tests/unary-fast-path.vitest-spec.ts instead.
-      'tests/unary-fast-path.test.ts',
+      // Bun-only mock.module setup; vitest runs tests/dispatch/unary-and-numeric/unary-fast-path.vitest-spec.ts instead.
+      'tests/dispatch/unary-and-numeric/unary-fast-path.test.ts',
     ],
   },
 });

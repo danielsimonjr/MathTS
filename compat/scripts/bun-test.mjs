@@ -6,7 +6,7 @@
  * `bun test` process per batch. All processes run at the same time. `COMPAT_TEST_BATCHES`
  * sets the number of batches; a value of 1 gives one process for all files.
  *
- * `unary-fast-path.test.ts` always gets its own process: `mock.module('@danielsimonjr/mathts-functions')`
+ * `tests/dispatch/unary-and-numeric/unary-fast-path.test.ts` always gets its own process: `mock.module('@danielsimonjr/mathts-functions')`
  * must install before the shims load, and the other suites import the real package at top
  * level. That process runs without coverage; the batches measure the src coverage.
  *
@@ -42,7 +42,7 @@ import { mergeLcov } from './lcov-merge.mjs';
 const scriptsDir = fileURLToPath(new URL('.', import.meta.url));
 const root = join(scriptsDir, '..');
 const testsDir = join(root, 'tests');
-const unary = join(testsDir, 'unary-fast-path.test.ts');
+const unary = join(testsDir, 'dispatch', 'unary-and-numeric', 'unary-fast-path.test.ts');
 const weightsPath = join(scriptsDir, 'bun-test-weights.json');
 const isolateFlag = ['--isolate', '--timeout', '240000'];
 const extra = process.argv.slice(2);

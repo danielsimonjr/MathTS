@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
-import { sweepPool } from '../parity/sweep.js';
+import { sweepPool } from '../parity/oracle-harness/sweep.js';
 
 it('matches complex over the differential argument pool', () => {
   expect([...sweepPool({ only: ['complex'] }).labels]).toEqual([]);

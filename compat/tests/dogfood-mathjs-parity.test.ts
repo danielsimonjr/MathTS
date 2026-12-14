@@ -51,7 +51,7 @@ describe('dogfood mathjs parity (#889, #891, #892)', () => {
     for (const x of [0, 0.5, -1.25, Math.PI]) {
       expect(mt.sin(x)).toBe(mj.sin(x));
     }
-    // The speed property is pinned by tests/unary-fast-path.test.ts (a counter, not a clock).
+    // The speed property is pinned by tests/dispatch/unary-and-numeric/unary-fast-path.test.ts (a counter, not a clock).
   });
 
   describe('#891 matrix toString: every entry type matches mathjs', () => {

@@ -9,7 +9,7 @@ import {
   isBigNumber,
 } from '../../src/index.js';
 import { expectSame } from './differential.js';
-import { pair } from './oracle.js';
+import { pair } from './oracle-harness/oracle.js';
 
 /**
  * G06 — the compat instance keeps BigNumber / Fraction / Complex results for
@@ -182,7 +182,7 @@ describe('G06 #1554 — BigNumber-config evaluate rows from the issue', () => {
 
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { all as srcAll } from '../../src/index.js';
-import { show } from './oracle.js';
+import { show } from './oracle-harness/oracle.js';
 
 type Lib = Record<string, (...args: unknown[]) => unknown> & {
   typeOf(value: unknown): string;

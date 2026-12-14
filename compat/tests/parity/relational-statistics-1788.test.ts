@@ -19,7 +19,7 @@ import {
   statisticsCases,
   type SweepCase,
   type SweepLib,
-} from './sweep-1788.js';
+} from './oracle-harness/sweep-1788.js';
 import {
   EXPECTED_OUTSIDE_COUNTS,
   compatOf,
@@ -27,7 +27,7 @@ import {
   mismatches,
   oracleOf,
   outsideReason,
-} from './oracle-compare-1788.js';
+} from './oracle-harness/oracle-compare-1788.js';
 
 /**
  * #1788 and #1844 through the compat layer: relational compares and statistics of a

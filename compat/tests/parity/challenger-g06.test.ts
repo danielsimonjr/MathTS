@@ -16,7 +16,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
-import { pair, show, type HarnessInstance } from './oracle.js';
+import { pair, show, type HarnessInstance } from './oracle-harness/oracle.js';
 
 const BIG = { number: 'BigNumber' } as const;
 const FRAC = { number: 'Fraction' } as const;

@@ -1,10 +1,10 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
-import { show, type HarnessInstance } from './oracle.js';
+import { show, type HarnessInstance } from './oracle-harness/oracle.js';
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
-import { oracleSignature } from './oracle-signature.js';
-import { docsExamples } from './sweep.js';
+import { oracleSignature } from './oracle-harness/oracle-signature.js';
+import { docsExamples } from './oracle-harness/sweep.js';
 
 // Each selected MathJS 15.3.0 example is a self-contained, deterministic direct call.
 // The generic named pool reaches these functions with arguments they reject. The full

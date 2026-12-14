@@ -1,4 +1,4 @@
 import { testEmbeddedDocs } from './embedded-docs-config.js';
-import { DOC_CONFIGS } from './sweep.js';
+import { DOC_CONFIGS } from './oracle-harness/sweep.js';
 
 testEmbeddedDocs(DOC_CONFIGS[0]);

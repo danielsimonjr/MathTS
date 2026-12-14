@@ -74,8 +74,7 @@ export function needsDocsGates(paths) {
   return (
     isNonCodeChange(files) &&
     files.some(
-      (path) =>
-        isDocsOnlyPath(path) && !/^(?:changelog-fragments|\.changeset)\//.test(path)
+      (path) => isDocsOnlyPath(path) && !/^(?:changelog-fragments|\.changeset)\//.test(path)
     )
   );
 }
@@ -97,7 +96,7 @@ export function isCompatTestOnlyChange(paths) {
 export function isCompatSourceOnlyChange(paths) {
   const source = /^compat\/src\/.+\.ts$/;
   const testCase = /^compat\/tests\/.+\.test\.ts$/;
-  const consumer = /^compat\/tests\/[^/]+-type-consumer\.mts$/;
+  const consumer = /^compat\/tests\/(?:[^/]+\/)*[^/]+-type-consumer\.mts$/;
   const metadata = /^(?:\.changeset|changelog-fragments)\/[^/]+\.md$/;
   return (
     paths.some((path) => source.test(path)) &&
@@ -185,7 +184,9 @@ function main() {
 
   const event = process.env.GITHUB_EVENT_NAME ?? '';
   if (event && event !== 'pull_request') {
-    process.stdout.write('docs_only=false\nnon_code=false\ndocs_gates=false\ncompat_test_only=false\ncompat_source_only=false\n');
+    process.stdout.write(
+      'docs_only=false\nnon_code=false\ndocs_gates=false\ncompat_test_only=false\ncompat_source_only=false\n'
+    );
     return;
   }
 

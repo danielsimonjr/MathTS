@@ -1,5 +1,5 @@
 import { expect } from 'vitest';
-import { pair, show } from './oracle.js';
+import { pair, show } from './oracle-harness/oracle.js';
 
 type Lib = {
   typeOf(v: unknown): string;

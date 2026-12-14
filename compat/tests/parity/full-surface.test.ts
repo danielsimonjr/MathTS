@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
 import { create, all } from 'mathjs';
-import { sweepPool, sweepDocs, docsExamples, DOC_CONFIGS } from './sweep.js';
+import { sweepPool, sweepDocs, docsExamples, DOC_CONFIGS } from './oracle-harness/sweep.js';
 import { INTENTIONAL } from './intentional.js';
 import { FUNCTION_ISSUE } from './issue-map.js';
 import { GAPS, ALL_GAPS } from './known-gaps/index.js';

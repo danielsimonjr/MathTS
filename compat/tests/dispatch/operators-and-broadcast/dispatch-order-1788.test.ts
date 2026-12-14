@@ -6,7 +6,7 @@ import {
   mathjsSignatureOrder,
   type DispatchRegistry,
 } from '../../../src/dispatch/mathjs-dispatch-order.js';
-import { outcome, type SweepLib } from '../../parity/sweep-1788.js';
+import { outcome, type SweepLib } from '../../parity/oracle-harness/sweep-1788.js';
 
 /**
  * #1788: the conversions of `quantileSeq` follow typed-function 4.2.1, the version of

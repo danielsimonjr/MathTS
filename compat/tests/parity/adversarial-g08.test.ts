@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { expectSame } from './differential.js';
-import { pair } from './oracle.js';
+import { pair } from './oracle-harness/oracle.js';
 
 /**
  * Adversarial probes for the G08 inverse trig/hyperbolic PR (branch

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { withFixedRandom } from './sweep-1788.js';
+import { withFixedRandom } from './oracle-harness/sweep-1788.js';
 import { expectSame } from './differential.js';
-import { pair } from './oracle.js';
+import { pair } from './oracle-harness/oracle.js';
 
 /**
  * G10 — `eigs` precision and vector scale (#1561).

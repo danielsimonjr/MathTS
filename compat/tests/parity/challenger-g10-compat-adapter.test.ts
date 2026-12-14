@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { pair, show } from './oracle.js';
+import { pair, show } from './oracle-harness/oracle.js';
 
 /**
  * G10 CHALLENGER — the compat adapter must own mathjs's `eigs` quirks, and only compat.
