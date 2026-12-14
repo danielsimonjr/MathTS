@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 import {
   format,
   toEngineering,

@@ -21,7 +21,7 @@
  */
 
 import type { Dimensions } from './unit-definitions.js';
-import { Fraction, isFraction } from '../fraction.js';
+import { Fraction, isFraction } from '../fraction/fraction.js';
 
 /** Length of a `Unit` exponent vector. */
 export const UNIT_DIMENSION_LENGTH = 10;

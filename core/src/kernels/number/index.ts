@@ -4,7 +4,7 @@ import * as logical from './logical.js';
 import * as probability from './probability.js';
 import * as relational from './relational.js';
 import * as trigonometry from './trigonometry.js';
-import * as utils from './utils.js';
+import * as utils from './number-predicates.js';
 
 export { logNumber, nthRootNumber, roundNumber } from './arithmetic.js';
 export * from './constants.js';

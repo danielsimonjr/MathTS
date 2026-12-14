@@ -10,8 +10,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { Complex, isComplex } from '../../src/types/complex/complex.js';
-import { Fraction, isFraction } from '../../src/types/fraction.js';
-import { BigNumber, isBigNumber } from '../../src/types/bignumber.js';
+import { Fraction, isFraction } from '../../src/types/fraction/fraction.js';
+import { BigNumber, isBigNumber } from '../../src/types/bignumber/bignumber.js';
 import { Dual, isDual } from '../../src/types/dual/dual.js';
 import * as is from '../../src/type-guards/is.js';
 import {

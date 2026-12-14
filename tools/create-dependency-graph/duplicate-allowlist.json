@@ -99,7 +99,7 @@
     },
     {
       "names": ["BigNumber"],
-      "filesGlob": ["compat/src/bignumber/bignumber.ts", "core/src/types/bignumber.ts"],
+      "filesGlob": ["compat/src/bignumber/bignumber.ts", "core/src/types/bignumber/bignumber.ts"],
       "reason": "The published compat BigNumber is a function shell around the core class so its [[Prototype]], writable prototype, and own static names match mathjs 15.3.0 Decimal. It constructs the core-backed CompatBigNumber class. compat/tests/types/numeric-prototype-markers-2432.test.ts pins the reflection (Refs #2432)."
     },
     {
@@ -373,9 +373,9 @@
       "names": ["is*"],
       "filesGlob": [
         "core/src/typed-function/mathts-typed.ts",
-        "core/src/types/bignumber.ts",
+        "core/src/types/bignumber/bignumber.ts",
         "core/src/types/complex/complex.ts",
-        "core/src/types/fraction.ts",
+        "core/src/types/fraction/fraction.ts",
         "matrix/src/types/Matrix.ts",
         "matrix/src/types/DenseMatrix.ts",
         "matrix/src/types/SparseMatrix.ts",

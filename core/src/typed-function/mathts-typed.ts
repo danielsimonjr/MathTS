@@ -71,8 +71,8 @@ import {
   isNumberTypedArray,
   stringToNumber,
 } from './number-input.js';
-import { Fraction, isFraction as _isFraction } from '../types/fraction.js';
-import { BigNumber, isBigNumber as _isBigNumber } from '../types/bignumber.js';
+import { Fraction, isFraction as _isFraction } from '../types/fraction/fraction.js';
+import { BigNumber, isBigNumber as _isBigNumber } from '../types/bignumber/bignumber.js';
 
 // =============================================================================
 // Re-export typed-function types for convenience

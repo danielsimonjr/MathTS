@@ -9,7 +9,7 @@
  *    every in-range exponent is exact and a larger sum overflows or underflows.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (s: string): BigNumber => BigNumber.parse(s);
 

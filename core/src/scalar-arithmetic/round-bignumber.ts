@@ -1,4 +1,4 @@
-import type { BigNumber, RoundingMode } from '../types/bignumber.js';
+import type { BigNumber, RoundingMode } from '../types/bignumber/bignumber.js';
 import { splitNumber } from '../numeric/number.js';
 import { nearlyEqualBigNumber } from './nearly-equal-bignumber.js';
 

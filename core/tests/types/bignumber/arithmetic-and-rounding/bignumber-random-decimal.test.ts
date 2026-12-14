@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 it('preserves all sampled digits on the decimal grid', () => {
   const draws = [0.12345675, 0.76543215, 0.99999995];

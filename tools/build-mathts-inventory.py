@@ -265,8 +265,8 @@ def build_core_types():
     result = {}
     for type_name, filename in [
         ("Complex", "complex/complex.ts"),
-        ("Fraction", "fraction.ts"),
-        ("BigNumber", "bignumber.ts"),
+        ("Fraction", "fraction/fraction.ts"),
+        ("BigNumber", "bignumber/bignumber.ts"),
     ]:
         path = ROOT / "core" / "src" / "types" / filename
         if not path.exists():

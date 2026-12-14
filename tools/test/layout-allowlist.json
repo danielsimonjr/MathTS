@@ -28,7 +28,7 @@
       "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
     },
     "bignumber": {
-      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber type share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests; core/tests/types/bignumber holds the tests of core's BigNumber type (core/src/types/bignumber.ts). Core's decimal engine moved from core/src/factory-substrate/bignumber to core/src/decimal/engine (#2757 PR #27).",
+      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber type share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests; core/src/types/bignumber holds core's BigNumber class (bignumber.ts, #2757 PR #28) and core/tests/types/bignumber mirrors it. Core's decimal engine moved from core/src/factory-substrate/bignumber to core/src/decimal/engine (#2757 PR #27).",
       "paths": ["compat/src/bignumber", "compat/tests/bignumber", "core/tests/types/bignumber"]
     },
     "bitwise": {
@@ -117,6 +117,15 @@
     "format": {
       "reason": "BigNumber formatting tests, one bucket per package: compat/tests/bignumber/format tests compat's mathjs BigNumber adapter, core/tests/types/bignumber/format tests core's BigNumber formatter (core/src/text-format/bignumber-formatter.ts) (#2757 PR #25).",
       "paths": ["compat/tests/bignumber/format", "core/tests/types/bignumber/format"]
+    },
+    "fraction": {
+      "reason": "compat's mathjs Fraction adapters (the fraction.js class, factory, predicates and format parity) and core's native Fraction class share the Fraction domain name in different packages; compat/tests/fraction mirrors compat/src/fraction, and core/tests/types/fraction mirrors core/src/types/fraction (#2757 PR #28).",
+      "paths": [
+        "compat/src/fraction",
+        "compat/tests/fraction",
+        "core/src/types/fraction",
+        "core/tests/types/fraction"
+      ]
     },
     "functions": {
       "reason": "Benchmarks are grouped by the functions package they measure.",
@@ -289,10 +298,6 @@
         "matrix/tests/types"
       ]
     },
-    "unit": {
-      "reason": "Core unit types, type tests and unit integration tests share the domain name.",
-      "paths": ["core/src/types/unit", "core/tests/types/unit", "core/tests/unit"]
-    },
     "units": {
       "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name; compat/tests/units mirrors compat/src/units and holds its tests.",
       "paths": [
@@ -306,7 +311,6 @@
       "reason": "Helpers are scoped to their parent modules, including embedded help.",
       "paths": [
         "arithmetic/src/arith-factories/utils",
-        "core/src/types/matrix/utils",
         "expression/src/embeddedDocs/function/utils",
         "expression/src/node/utils",
         "expression/src/transform/utils",

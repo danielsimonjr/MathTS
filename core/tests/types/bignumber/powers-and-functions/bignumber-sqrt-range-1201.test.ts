@@ -6,7 +6,7 @@
  * Oracle: exact powers of ten, and root(x)^n == x to the configured precision.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (v: string): BigNumber => BigNumber.parse(v);
 

@@ -421,7 +421,7 @@
       "method_count": 89
     },
     "Fraction": {
-      "file": "core/src/types/fraction.ts",
+      "file": "core/src/types/fraction/fraction.ts",
       "lines": 621,
       "instance_methods": [
         "BigInt",
@@ -502,7 +502,7 @@
       "method_count": 66
     },
     "BigNumber": {
-      "file": "core/src/types/bignumber.ts",
+      "file": "core/src/types/bignumber/bignumber.ts",
       "lines": 1557,
       "instance_methods": [
         "1",

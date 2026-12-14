@@ -2574,8 +2574,12 @@ function generateTestCoverageMarkdown(coverage: TestCoverageAnalysis): string {
       lines.push(`### ${module}/`);
       lines.push('');
       for (const file of files.sort()) {
-        const fileName = basename(file, '.ts');
-        lines.push(`- \`${file}\` → Expected test: \`tests/unit/${module}/${fileName}.test.ts\``);
+        // Tests mirror src (tools/test/check-layout.mjs): <pkg>/src/<path>/<name>.ts is tested by
+        // <pkg>/tests/<path>/<name>.test.ts.
+        const expected = file.includes('/src/')
+          ? file.replace('/src/', '/tests/').replace(/\.ts$/, '.test.ts')
+          : `tests/${file.replace(/\.ts$/, '.test.ts')}`;
+        lines.push(`- \`${file}\` → Expected test: \`${expected}\``);
       }
       lines.push('');
     }

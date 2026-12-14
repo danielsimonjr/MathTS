@@ -1,8 +1,8 @@
 name: Unit oracle (full corpus)
 
 # The two oracle tests in core compare the unit lookup with an exhaustive linear scan:
-# core/tests/unit/unit-find-unit.test.ts (_findUnit) and
-# core/tests/unit/unit-readings-matcher.test.ts (Unit.readings). Every CI run executes a fixed
+# core/tests/types/unit/unit-find-unit.test.ts (_findUnit) and
+# core/tests/types/unit/unit-readings-matcher.test.ts (Unit.readings). Every CI run executes a fixed
 # seeded sample of each corpus (about 11% of the 47,532 strings and 25% of the 3,000 tokens),
 # so the run time does not depend on the load of the runner. UNIT_ORACLE_FULL=1 runs the whole
 # corpus. This workflow runs it on demand and once a week, on Bun and on Node.
@@ -55,11 +55,11 @@ jobs:
         working-directory: core
         env:
           UNIT_ORACLE_FULL: '1'
-        run: bun test --isolate --timeout 120000 tests/unit/unit-find-unit.test.ts tests/unit/unit-readings-matcher.test.ts
+        run: bun test --isolate --timeout 120000 tests/types/unit/unit-find-unit.test.ts tests/types/unit/unit-readings-matcher.test.ts
 
       # Plain `node`: a `bun run` script would run vitest on Bun again.
       - name: Full oracle (Node runtime, vitest)
         working-directory: core
         env:
           UNIT_ORACLE_FULL: '1'
-        run: node ../node_modules/vitest/vitest.mjs run tests/unit/unit-find-unit.test.ts tests/unit/unit-readings-matcher.test.ts
+        run: node ../node_modules/vitest/vitest.mjs run tests/types/unit/unit-find-unit.test.ts tests/types/unit/unit-readings-matcher.test.ts

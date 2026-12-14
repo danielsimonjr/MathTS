@@ -22,9 +22,9 @@
 import { DEFAULT_CONFIG } from '../config/config.js';
 import { nearlyEqual, roundNumberWide } from '../numeric/number.js';
 import { ROUND_DECIMALS_NOT_INTEGER, roundBigNumberDecimals } from './round-bignumber.js';
-import { BigNumber, isBigNumber } from '../types/bignumber.js';
+import { BigNumber, isBigNumber } from '../types/bignumber/bignumber.js';
 import { Complex, isComplex } from '../types/complex/complex.js';
-import { Fraction, isFraction, rationalPow } from '../types/fraction.js';
+import { Fraction, isFraction, rationalPow } from '../types/fraction/fraction.js';
 
 /** Any scalar core can do arithmetic on. */
 export type NumericScalar = number | bigint | Complex | Fraction | BigNumber;

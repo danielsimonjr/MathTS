@@ -19,9 +19,9 @@
 import { DEFAULT_CONFIG } from '../../config/config.js';
 import { isUnit } from '../../type-guards/is.js';
 import { format, type FormatOptions } from '../../numeric/number.js';
-import { BigNumber, isBigNumber } from '../bignumber.js';
+import { BigNumber, isBigNumber } from '../bignumber/bignumber.js';
 import type { Complex } from '../complex/complex.js';
-import { Fraction, isFraction } from '../fraction.js';
+import { Fraction, isFraction } from '../fraction/fraction.js';
 import type {
   BigNumberConstructor,
   ComplexConstructor,

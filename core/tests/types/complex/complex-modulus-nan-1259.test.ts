@@ -8,7 +8,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { Complex } from '../../../src/types/complex/complex.js';
-import { BigNumber } from '../../../src/types/bignumber.js';
+import { BigNumber } from '../../../src/types/bignumber/bignumber.js';
 import { norm2, scaledDistance } from '../../../src/numeric/stable.js';
 
 const pairs: Array<[number, number]> = [

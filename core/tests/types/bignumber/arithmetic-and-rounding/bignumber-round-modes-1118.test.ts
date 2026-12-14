@@ -9,8 +9,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
-import type { RoundingMode } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
+import type { RoundingMode } from '../../../../src/types/bignumber/bignumber.js';
 
 type Row = [string, number, RoundingMode, string, string, string];
 const rows = JSON.parse(

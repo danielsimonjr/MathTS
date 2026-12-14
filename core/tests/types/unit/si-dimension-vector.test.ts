@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { Unit } from '../../../src/types/unit/unit-reexports';
-import { Fraction, FRACTION_ZERO } from '../../../src/types/fraction';
+import { Fraction, FRACTION_ZERO } from '../../../src/types/fraction/fraction';
 import * as siDim from '../../../src/types/unit/si-dimension-vector';
 import {
   UNIT_DIMENSION_LENGTH,

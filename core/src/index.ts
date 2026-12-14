@@ -97,8 +97,8 @@ export {
   FRACTION_HALF,
   FRACTION_THIRD,
   FRACTION_QUARTER,
-} from './types/fraction.js';
-export type { FractionOperand } from './types/fraction.js';
+} from './types/fraction/fraction.js';
+export type { FractionOperand } from './types/fraction/fraction.js';
 
 // BigNumber (arbitrary precision decimals)
 export {
@@ -113,8 +113,8 @@ export {
   BIGNUMBER_E,
   BIGNUMBER_LN2,
   BIGNUMBER_LN10,
-} from './types/bignumber.js';
-export type { BigNumberConfig, RoundingMode } from './types/bignumber.js';
+} from './types/bignumber/bignumber.js';
+export type { BigNumberConfig, RoundingMode } from './types/bignumber/bignumber.js';
 
 // Polymorphic scalar arithmetic (over number | bigint | Complex | Fraction | BigNumber)
 export {

@@ -111,7 +111,7 @@ test('only shim source changes bypass the native base-against-head comparison', 
   );
   for (const path of [
     'assembly/src/exports.ts',
-    'core/src/types/bignumber.ts',
+    'core/src/types/bignumber/bignumber.ts',
     'core/src/decimal/engine/decimal-sum.ts',
     'functions/src/utils/limits.ts',
     'matrix/src/index.ts',

@@ -1,4 +1,4 @@
-import type { BigNumber } from './bignumber.js';
+import type { BigNumber } from './bignumber/bignumber.js';
 
 const wordSize = 7;
 const nativeFields = ['_sign', '_coefficient', '_exponent', '_isNaN', '_isInfinite'] as const;
@@ -30,7 +30,7 @@ type Fields = BigNumber & {
 };
 
 function decode(
-  BigNumber: typeof import('./bignumber.js').BigNumber,
+  BigNumber: typeof import('./bignumber/bignumber.js').BigNumber,
   { s, e, d }: Fields,
   useDisplayOrder = false
 ): BigNumber {
@@ -67,7 +67,7 @@ export function preserveZeroAddOrder(result: BigNumber, left: BigNumber, right: 
 
 /** Resolve a nonzero decimal's display order after an explicit edit of its coefficient fields. */
 export function decimalFieldDisplayValue(
-  BigNumber: typeof import('./bignumber.js').BigNumber,
+  BigNumber: typeof import('./bignumber/bignumber.js').BigNumber,
   value: BigNumber
 ): BigNumber | undefined {
   if (decimalFieldOrderOffset(value) === 0) return undefined;
@@ -88,7 +88,7 @@ function sameWords(digits: number[] | null, snapshot: number[] | null): boolean 
 
 /** Attach mutable coefficient fields to a native-backed decimal. */
 export function makeDecimalFieldsMutable(
-  BigNumber: typeof import('./bignumber.js').BigNumber,
+  BigNumber: typeof import('./bignumber/bignumber.js').BigNumber,
   value: BigNumber,
   zeroSigns: WeakSet<BigNumber>
 ): Fields {

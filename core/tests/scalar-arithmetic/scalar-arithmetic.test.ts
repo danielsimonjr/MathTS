@@ -27,8 +27,8 @@ import {
   number,
 } from '../../src/scalar-arithmetic/scalar';
 import { Complex } from '../../src/types/complex/complex';
-import { Fraction } from '../../src/types/fraction';
-import { BigNumber } from '../../src/types/bignumber';
+import { Fraction } from '../../src/types/fraction/fraction';
+import { BigNumber } from '../../src/types/bignumber/bignumber';
 
 const C = (re: number, im = 0) => new Complex(re, im);
 const F = (n: number | bigint, d: number | bigint = 1) => new Fraction(n, d);

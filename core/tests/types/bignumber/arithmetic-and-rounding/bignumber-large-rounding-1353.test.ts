@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const exponent = 4000;
 const decade = 10n ** BigInt(exponent);

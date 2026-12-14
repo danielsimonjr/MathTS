@@ -28,8 +28,8 @@ import {
   MATHTS_CONVERSIONS,
 } from '../../src/typed-function/mathts-typed.js';
 import { Complex } from '../../src/types/complex/complex.js';
-import { Fraction } from '../../src/types/fraction.js';
-import { BigNumber } from '../../src/types/bignumber.js';
+import { Fraction } from '../../src/types/fraction/fraction.js';
+import { BigNumber } from '../../src/types/bignumber/bignumber.js';
 
 describe('type guard functions', () => {
   describe('isNumber', () => {

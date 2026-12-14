@@ -1,4 +1,4 @@
-import type { BigNumber } from '../../types/bignumber.js';
+import type { BigNumber } from '../../types/bignumber/bignumber.js';
 
 /** Native unary operations exposed by compatibility decimal constructors. */
 export const unaryTranscendentals = [
