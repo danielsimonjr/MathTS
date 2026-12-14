@@ -12,7 +12,7 @@
  * consolidated here (cross-package type-dedup pass,
  * docs/Architecture/duplicate-symbols.json).
  *
- * @module @danielsimonjr/mathts-core/types/wasm-loader
+ * @module @danielsimonjr/mathts-core/platform/wasm-loader-types
  */
 
 /**

@@ -3,7 +3,7 @@ import { clone } from '../collections/object.js';
 import { isInteger } from '../numeric/number.js';
 import { factory } from '../factory.js';
 import type { IndexJSON, RangeInterface, MatrixValue } from './matrix-types.js';
-import { jsonTagged } from '../json-tag.js';
+import { jsonTagged } from '../types/json-tag.js';
 
 const name = 'Index';
 const dependencies = ['ImmutableDenseMatrix', 'getMatrixDataType'];

@@ -26,7 +26,7 @@ import {
   readScaleExpression,
   type ExactScale,
 } from '../../src/types/unit/exact-scale';
-import { Unit } from '../../src/types/unit';
+import { Unit } from '../../src/types/unit/unit-reexports';
 
 const known: Record<string, ExactScale> = {
   lbf: ratioExactScale(45359237n * 980665n, 10n ** 13n),

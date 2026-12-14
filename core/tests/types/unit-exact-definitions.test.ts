@@ -12,7 +12,7 @@
  * name here that the table does not define fails.
  */
 import { describe, it, expect } from 'vitest';
-import { Unit } from '../../src/types/unit';
+import { Unit } from '../../src/types/unit/unit-reexports';
 import { Fraction } from '../../src/types/fraction';
 import { BigNumber } from '../../src/types/bignumber';
 import {

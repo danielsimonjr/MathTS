@@ -1758,7 +1758,7 @@ bitNot/shift*` gate via nameless `shouldParallelize(len)` → the untested globa
   core scalar arithmetic, absorbing core's `unit-definitions`/`unit-prefixes`), + port core's nicer canonical `toBest`
   (`0.1 mm` not `100 µm`). Both already SI-normalize `.value`. **Progress:**
   ✅ **Phase 0** — characterization safety net: mathjs features (`functions/tests/unit-characterization.test.ts`, 8
-  oracles) + core canonical semantics (existing `core/tests/types/unit.test.ts`, 96 asserts, serves as the net).
+  oracles) + core canonical semantics (existing `core/tests/types/unit/unit.test.ts`, 96 asserts, serves as the net).
   ✅ **Phase 1.1 dep audit** — the 19 injected `UnitDependencies` mapped to core: core HAS Complex/BigNumber/Fraction,
   `config`(`DEFAULT_CONFIG`), `format`, number-only `isNumeric`; **the load-bearing GAP is polymorphic scalar
   arithmetic** (`addScalar`/`subtractScalar`/`multiplyScalar`/`divideScalar`/`pow`/`abs`/`fix`/`round`/`equal` over
@@ -2968,7 +2968,7 @@ most complex). Kept here as a checklist of what was done.
       `readonly isBigNumber = true` duck-typing marker. Rewrote
       `utils-bignumber-formatter.test.ts` to drop the mock; 16/16 pass
       against the real BigNumber. 42 new direct tests in
-      `core/tests/BigNumber-formatter-api.test.ts`.
+      `core/tests/types/bignumber/format/BigNumber-formatter-api.test.ts`.
 
 - [x] **(Opus, medium) Int32Array-aware workerpool kernel slot.** The
       `packages/workerpool/src/worker.ts` kernel registry was Float64Array-

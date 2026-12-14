@@ -345,7 +345,7 @@ fromSiDimensionVector(nums); // length-10 Unit exponent vector
 
 ## Dual unary rules
 
-`DUAL_UNARY_RULES` and type `DualUnaryRule` describe elementary unary ops used internally when you call public `Dual` methods such as `sin()` (`core/src/types/dual-rules.ts`). The `unary` helper is private and not part of the published API.
+`DUAL_UNARY_RULES` and type `DualUnaryRule` describe elementary unary ops used internally when you call public `Dual` methods such as `sin()` (`core/src/types/dual/dual-rules.ts`). The `unary` helper is private and not part of the published API.
 
 ## Internal subpath (`@danielsimonjr/mathts-core/internal`)
 

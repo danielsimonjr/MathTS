@@ -1,7 +1,7 @@
 /**
  * #1283 through `complex(string)` of functions: the string reader is `Complex.parse` of core
  * (grammar of the mathjs string parser). The full table is in
- * `core/tests/complex-parse-1283.test.ts`; these cases pin the issue repros at this surface.
+ * `core/tests/types/complex/complex-parse-1283.test.ts`; these cases pin the issue repros at this surface.
  */
 import { describe, it, expect } from 'vitest';
 import { complex } from '../src/index.js';

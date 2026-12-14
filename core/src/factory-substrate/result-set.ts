@@ -1,5 +1,5 @@
 import { factory } from '../factory.js';
-import { jsonTagged, type JsonTagged } from '../json-tag.js';
+import { jsonTagged, type JsonTagged } from '../types/json-tag.js';
 
 const name = 'ResultSet';
 const dependencies: string[] = [];

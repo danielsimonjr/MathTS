@@ -1,4 +1,4 @@
-import type { JsonTagged } from '../json-tag.js';
+import type { JsonTagged } from '../types/json-tag.js';
 
 /**
  * JSON representation of a Complex number

@@ -1,6 +1,6 @@
 /**
  * Typed error classes for the Unit. Kept in their own module (with no Unit
- * imports) so both the merged `Unit` (`Unit.ts`) and the `core/src/types/unit.ts`
+ * imports) so both the merged `Unit` (`Unit.ts`) and the `core/src/types/unit/unit-reexports.ts`
  * compatibility surface can import them without a circular dependency, and so
  * callers can `catch (e) { if (e instanceof UnitParseError) … }` as before the
  * two Unit implementations merged.

@@ -7,7 +7,7 @@ import type {
 } from '../types/matrix/Range.js';
 export type { RangeForEachCallback, RangeFormatOptions, RangeJSON, RangeMapCallback };
 import type { NestedArray as CoreNestedArray } from '../collections/array.js';
-import type { JsonTagged } from '../json-tag.js';
+import type { JsonTagged } from '../types/json-tag.js';
 
 // =============================================================================
 // External Type Imports (avoid circular dependencies)

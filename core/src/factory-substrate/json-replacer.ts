@@ -1,4 +1,4 @@
-import { jsonTagged, type JsonTypeKey } from '../json-tag.js';
+import { jsonTagged, type JsonTypeKey } from '../types/json-tag.js';
 
 /**
  * `JSON.stringify` replacer that preserves non-finite numbers and bigint values as tagged

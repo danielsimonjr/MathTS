@@ -310,7 +310,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
 export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'Complex.prototype.valueOf()': v(
     'by-design',
-    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.'
+    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex/complex.test.ts.'
   ),
   'BigNumber.prototype.valueOf()': v(
     'by-design',

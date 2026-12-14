@@ -17,7 +17,7 @@ import {
   TypeRegistry,
   type ConversionDef,
 } from '../../src/typed-function/mathts-typed';
-import { Complex } from '../../src/types/complex';
+import { Complex } from '../../src/types/complex/complex';
 import { Fraction } from '../../src/types/fraction';
 import { BigNumber } from '../../src/types/bignumber';
 

@@ -1,4 +1,4 @@
-import type { UnitInstance } from '../types/unit.js';
+import type { UnitInstance } from '../types/unit/unit-reexports.js';
 import { factory } from '../factory.js';
 import type { ConfigOptions } from '../config/config.js';
 import type { Decimal } from './bignumber/decimal.js';

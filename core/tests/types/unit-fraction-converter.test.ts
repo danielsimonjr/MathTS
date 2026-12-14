@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BigNumber } from '../../src/types/bignumber.js';
 import { Fraction } from '../../src/types/fraction.js';
-import { Unit } from '../../src/types/unit.js';
+import { Unit } from '../../src/types/unit/unit-reexports.js';
 
 describe('Unit.typeConverters.BigNumber (#1551)', () => {
   it('converts a MathTS Fraction through numerator/denominator', () => {

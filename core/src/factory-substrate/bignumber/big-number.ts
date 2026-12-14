@@ -1,5 +1,5 @@
 import type { Decimal, DecimalConfig } from './decimal.js';
-import type { JsonTagged } from '../../json-tag.js';
+import type { JsonTagged } from '../../types/json-tag.js';
 
 /**
  * JSON representation of a BigNumber

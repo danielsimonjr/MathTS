@@ -116,7 +116,7 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'asech(-3+0i) lies on the cut (-inf, 0]: the two values are its two edges. Native follows ' +
       'the sign of the zero (C99 Annex G): 1/(-3+0i) = -1/3 - 0i and acosh(-1/3 - 0i) = ' +
       '-1.9106i, the limit from the upper half-plane (asech(-3 + 1e-300i) = -1.9106i, checked ' +
-      'against a 448-bit reference in core/tests/types/complex-reciprocal-inverses-1847.test.ts). ' +
+      'against a 448-bit reference in core/tests/types/complex/complex-reciprocal-inverses-1847.test.ts). ' +
       'mathjs, SymPy and the native number path evaluate the real -3: +1.9106i'
   ),
   'acsc(Complex)': INVERSE_OF_COMPLEX_ZERO,

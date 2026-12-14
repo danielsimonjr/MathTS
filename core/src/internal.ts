@@ -25,7 +25,7 @@ export type { MemoizedFunction } from './type-guards/shared.js';
 // mathjs-compatible tolerance/matrix/number config (ConfigOptions/DEFAULT_CONFIG),
 // shared by the factory substrate and its hosts. Distinct from — and NOT to be
 // confused with — the publicly-exported `MathTSConfig`/`DEFAULT_CONFIG` from
-// `./factory/factory.ts` (the factory-registry/backend-routing config); the two
+// `./function-registry/registry.ts` (the factory-registry/backend-routing config); the two
 // serve different subsystems and are intentionally NOT merged.
 export type { ConfigOptions } from './config/config.js';
 export { DEFAULT_CONFIG } from './config/config.js';
@@ -313,8 +313,8 @@ export {
 export type { EntryRange } from './numeric/pow2-scale.js';
 // Allocation-free complex division and reciprocal: the kernels behind `Complex.divide` and
 // `Complex.inverse`, for code that keeps complex numbers as plain `{ re, im }` pairs.
-export { complexDivideParts, complexInverseParts } from './types/complex-kernels.js';
-export type { ComplexOut } from './types/complex-kernels.js';
+export { complexDivideParts, complexInverseParts } from './types/complex/complex-kernels.js';
+export type { ComplexOut } from './types/complex/complex-kernels.js';
 export {
   bigintToNumber,
   convertToNumber,
@@ -333,8 +333,8 @@ export {
   jsonTagged,
   readJsonTypeTag,
   setJsonTypeKey,
-} from './json-tag.js';
-export type { JsonTagged, JsonTypeKey, JsonTypeTag } from './json-tag.js';
+} from './types/json-tag.js';
+export type { JsonTagged, JsonTypeKey, JsonTypeTag } from './types/json-tag.js';
 export { notSquareError } from './error/square-error.js';
 
 export {

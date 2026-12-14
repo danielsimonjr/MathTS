@@ -21,7 +21,7 @@ import {
   isNumeric,
   number,
 } from '../../scalar-arithmetic/scalar.js';
-import { Complex, I, isComplex } from '../complex.js';
+import { Complex, I, isComplex } from '../complex/complex.js';
 import type { UnitConstructor } from './unit-types.js';
 
 export { createUnitClass, unitReadingSearchSteps, MAX_UNIT_STRING_LENGTH } from './Unit.js';

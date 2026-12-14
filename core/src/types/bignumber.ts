@@ -7,7 +7,7 @@ import type { Scalar, MathTSValue } from './interfaces.js';
 import { BIGNUMBER_BRAND, defineTypeMarkers } from './type-marker.js';
 import { gcdBigInt } from './bigint-gcd.js';
 import { isFraction } from './fraction.js';
-import { jsonTagged, type JsonTagged } from '../json-tag.js';
+import { jsonTagged, type JsonTagged } from './json-tag.js';
 
 /**
  * Check if a value is a BigNumber.

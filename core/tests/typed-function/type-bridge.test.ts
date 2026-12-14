@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { Complex } from '../../src/types/complex.js';
+import { Complex } from '../../src/types/complex/complex.js';
 import { Fraction } from '../../src/types/fraction.js';
 import { BigNumber } from '../../src/types/bignumber.js';
 import { registerNativeTypes } from '../../src/typed-function/type-bridge.js';

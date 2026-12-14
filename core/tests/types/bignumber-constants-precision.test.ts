@@ -5,7 +5,7 @@
  * series in `bignumber.ts`.
  */
 import { describe, it, expect } from 'vitest';
-import { Unit } from '../../src/types/unit';
+import { Unit } from '../../src/types/unit/unit-reexports';
 import {
   BigNumber,
   BIGNUMBER_PI,

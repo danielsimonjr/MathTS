@@ -11,13 +11,12 @@
   "include": [
     "src/index.ts",
     "src/config/config.ts",
-    "src/types/complex.ts",
+    "src/types/complex/complex.ts",
     "src/types/fraction.ts",
     "src/types/bignumber.ts",
     "src/types/interfaces.ts",
-    "src/types/index.ts",
     "src/typed-function/**/*.ts",
-    "src/factory/**/*.ts",
+    "src/function-registry/**/*.ts",
     "src/typed-function/typed-function.d.ts"
   ],
   "exclude": ["node_modules", "dist", "tests"]
