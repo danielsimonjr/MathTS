@@ -12,7 +12,6 @@
     "**/dist/**",
     "**/build/**",
     "**/coverage/**",
-    "!compat/tests/parity/coverage/**",
     "docs/**",
     ".remember/**",
     "**/*.js",

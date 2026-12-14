@@ -171,8 +171,8 @@
       ]
     },
     "instance": {
-      "reason": "Tests mirror compat's mathjs instance implementation; compat/tests/instance mirrors compat/src/instance, and compat/tests/instance/instance holds the instance tests beside compat/tests/instance/chain.",
-      "paths": ["compat/src/instance", "compat/tests/instance", "compat/tests/instance/instance"]
+      "reason": "Tests mirror compat's mathjs instance implementation; compat/tests/instance mirrors compat/src/instance.",
+      "paths": ["compat/src/instance", "compat/tests/instance"]
     },
     "linear-algebra": {
       "reason": "Tests mirror compat's mathjs linear-algebra factory graph; compat/tests/linear-algebra mirrors compat/src/linear-algebra and holds its tests.",
