@@ -138,7 +138,7 @@
     },
     {
       "names": ["Chain"],
-      "filesGlob": ["compat/src/chain.ts"],
+      "filesGlob": ["compat/src/types/chain-types.ts"],
       "reason": "compat's Chain is the real chain-wrapper object contract (done/valueOf/toString/method-chaining proxy), genuinely different from the is.ts guard-adjacent Chain (a minimal {constructor.prototype.isChain} duck type) \u2014 additional to the is.ts guard pair in the AST-node group below. 2026-07 type-dedup pass."
     },
     {
