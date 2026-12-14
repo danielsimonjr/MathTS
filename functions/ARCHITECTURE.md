@@ -30,7 +30,7 @@ The nine domain barrels live directly under `src/` in `geometry/`, `graph/`, `ml
 
 The factory host imports matrix operations from `src/matrix-functions/` and unit conversions from `src/unit-functions/`. The typed layer imports WebGPU kernels from `src/gpu-kernels/`. These directories have no separate public barrels.
 
-The dependency loader, typed factory, configuration view, operator table, chain and unit factories, matrix algorithms and BigNumber helpers live in `core/src/factory-substrate/`. They use structural types for injected constructors. Import them through `@danielsimonjr/mathts-core/factory-substrate`.
+The dependency loader, typed factory, configuration view, operator table, chain and unit factories, matrix algorithms and BigNumber helpers live in `core/src/factory-substrate/` (the decimal engine behind the BigNumber helpers in `core/src/decimal/engine/`). They use structural types for injected constructors. Import them through `@danielsimonjr/mathts-core/factory-substrate`.
 
 The functions host binds `bindFactoryCreator` to its event emitter and `runWithConfig`. The latter coordinates configuration overlays with the seeded random generator. Native chaining stays in this package. The three hot guards in `src/utils/is.ts` stay local for inlining.
 

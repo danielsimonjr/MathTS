@@ -22,7 +22,7 @@ import {
   type ErrorCode,
   type ErrorMessageParams,
 } from '../../src/error/index.js';
-import { assertDependencies } from '../../src/factory.js';
+import { assertDependencies } from '../../src/factory-substrate/runtime/factory.js';
 import { Unit } from '../../src/types/unit/unit-reexports.js';
 
 /**

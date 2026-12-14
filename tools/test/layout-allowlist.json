@@ -28,13 +28,8 @@
       "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
     },
     "bignumber": {
-      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber factory substrate share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests; core/tests/types/bignumber holds the tests of core's BigNumber type (core/src/types/bignumber.ts).",
-      "paths": [
-        "compat/src/bignumber",
-        "compat/tests/bignumber",
-        "core/src/factory-substrate/bignumber",
-        "core/tests/types/bignumber"
-      ]
+      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber type share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests; core/tests/types/bignumber holds the tests of core's BigNumber type (core/src/types/bignumber.ts). Core's decimal engine moved from core/src/factory-substrate/bignumber to core/src/decimal/engine (#2757 PR #27).",
+      "paths": ["compat/src/bignumber", "compat/tests/bignumber", "core/tests/types/bignumber"]
     },
     "bitwise": {
       "reason": "Embedded help mirrors the factories and the WASM bridge adapts the same operations.",
@@ -45,8 +40,12 @@
       ]
     },
     "chain": {
-      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); functions/src/type/chain is the functions Chain type factory. Same domain name, one per package.",
-      "paths": ["compat/tests/instance/chain", "functions/src/type/chain"]
+      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); functions/src/type/chain is the functions Chain type factory; core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
+      "paths": [
+        "compat/tests/instance/chain",
+        "core/src/factory-substrate/chain",
+        "functions/src/type/chain"
+      ]
     },
     "combinatorics": {
       "reason": "Embedded help mirrors the combinatorics factories.",

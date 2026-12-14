@@ -1,0 +1,15 @@
+import { nearlyEqual } from '../../numeric/number.js';
+import type { Complex } from '../../type-guards/is.js';
+
+/**
+ * Test whether two complex values are equal provided a given relTol and absTol.
+ * Does not use or change the global Complex.EPSILON setting
+ * @param {Complex} x - The first complex number for comparison.
+ * @param {Complex} y - The second complex number for comparison.
+ * @param {number} relTol - The relative tolerance for comparison.
+ * @param {number} absTol - The absolute tolerance for comparison.
+ * @returns {boolean} - Returns true if the two complex numbers are equal within the given tolerances, otherwise returns false.
+ */
+export function complexEquals(x: Complex, y: Complex, relTol: number, absTol: number): boolean {
+  return nearlyEqual(x.re, y.re, relTol, absTol) && nearlyEqual(x.im, y.im, relTol, absTol);
+}

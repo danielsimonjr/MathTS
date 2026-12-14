@@ -59,7 +59,7 @@ What remains in `functions/src/` is **all reachable from
   `parse`, backed by the `expression` package)
 
 A few legacy synced files were intentionally KEPT because direct tests exercise
-them: `functions/src/signal/{fft,conv}.ts` and `core/src/factory-substrate/bignumber/decimal.ts`.
+them: `functions/src/signal/{fft,conv}.ts` and `core/src/decimal/engine/decimal.ts`.
 
 > ⚠️ **There are THREE different `fft`s in this repo. Know which one you are touching.**
 >

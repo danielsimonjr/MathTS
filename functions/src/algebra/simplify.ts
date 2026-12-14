@@ -32,7 +32,7 @@ import type {
 
 /**
  * Structural node guards, narrowed to the node types of this file. They test the
- * node's flag and its constructor prototype (see core/src/factory-substrate/factory-guards.ts) and never its class,
+ * node's flag and its constructor prototype (see core/src/factory-substrate/predicates/factory-guards.ts) and never its class,
  * so a node built by another parse is matched like an own node (#937).
  */
 function nodeGuard<T>(test: (x: unknown) => boolean): (x: unknown) => x is T {
