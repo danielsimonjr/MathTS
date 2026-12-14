@@ -66,14 +66,15 @@ def inventory_core_types():
     result = {}
     types_dir = ROOT / "core" / "src" / "types"
 
-    for type_file in ["complex.ts", "fraction.ts", "bignumber.ts"]:
+    for class_name, type_file in [
+        ("Complex", "complex/complex.ts"),
+        ("Fraction", "fraction.ts"),
+        ("BigNumber", "bignumber.ts"),
+    ]:
         path = types_dir / type_file
         if not path.exists():
             continue
         content = path.read_text(encoding="utf-8", errors="replace")
-        class_name = type_file.replace(".ts", "").title()
-        if class_name == "Bignumber":
-            class_name = "BigNumber"
 
         methods = extract_class_methods(content, class_name)
         lines = len(content.split("\n"))
