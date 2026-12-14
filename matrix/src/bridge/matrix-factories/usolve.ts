@@ -1,8 +1,8 @@
 import { NumericError, factory } from '@danielsimonjr/mathts-core/internal';
 import { isZeroEntry, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { densifyForSolver } from '../index.js';
-import { createSolveValidation } from './solveValidation.js';
-import { createSolveNumberOps, type SolveNumberOps } from './solveNumberOps.js';
+import { densifyForSolver } from '../../index.js';
+import { createSolveValidation } from './solve-validation.js';
+import { createSolveNumberOps, type SolveNumberOps } from './solve-number-ops.js';
 import { LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 
 // Type definitions

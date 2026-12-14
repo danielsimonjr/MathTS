@@ -1,47 +1,54 @@
 /** Shared matrix factory and collection support for typed domains. */
-export * from './allocation.js';
-export * from './collection-rows.js';
-export * from './collection-shape.js';
-export * from './f64-kernels.js';
-export * from './matrix-bridge.js';
-export * from './sparse-adapter.js';
-export type * from './elementwise-types.js';
-export type { BridgeMatrix, BridgeMatrixValue as MatrixValue } from './bridge-matrix.js';
-export { createCtranspose } from './matrix-factories/ctranspose.js';
-export { createDet, unscaledDet } from './matrix-factories/det.js';
-export { determinantFromPivots } from './matrix-factories/determinant-scale.js';
-export { createDiag, createDiagForCompat } from './matrix-factories/diag.js';
-export { orderedDenseDot, orderedSparseDot } from './matrix-factories/dot-traversal.js';
-export { createDot } from './matrix-factories/dot.js';
-export { buildEigs, createEigs, defineRemovedVectorsGetter } from './matrix-factories/eigs.js';
-export { createFlatten } from './matrix-factories/flatten.js';
-export { createIdentity } from './matrix-factories/identity.js';
-export { createInv, createInvForCompat } from './matrix-factories/inv.js';
-export { createMapSlices, createCompatMapSlices } from './matrix-factories/mapSlices.js';
+export * from './bridge/allocation.js';
+export * from './bridge/collection-rows.js';
+export * from './bridge/collection-shape.js';
+export * from './bridge/f64-kernels.js';
+export * from './bridge/matrix-bridge.js';
+export * from './bridge/sparse-adapter.js';
+export type * from './bridge/elementwise-types.js';
+export type { BridgeMatrix, BridgeMatrixValue as MatrixValue } from './bridge/bridge-matrix.js';
+export { createCtranspose } from './bridge/matrix-factories/ctranspose.js';
+export { createDet, unscaledDet } from './bridge/matrix-factories/det.js';
+export { determinantFromPivots } from './bridge/matrix-factories/determinant-scale.js';
+export { createDiag, createDiagForCompat } from './bridge/matrix-factories/diag.js';
+export { orderedDenseDot, orderedSparseDot } from './bridge/matrix-factories/dot-traversal.js';
+export { createDot } from './bridge/matrix-factories/dot.js';
+export {
+  buildEigs,
+  createEigs,
+  defineRemovedVectorsGetter,
+} from './bridge/matrix-factories/eigs.js';
+export { createFlatten } from './bridge/matrix-factories/flatten.js';
+export { createIdentity } from './bridge/matrix-factories/identity.js';
+export { createInv, createInvForCompat } from './bridge/matrix-factories/inv.js';
+export { createMapSlices, createCompatMapSlices } from './bridge/matrix-factories/mapSlices.js';
 export {
   acceleratedInv,
   NATIVE_MATRIX_THRESHOLD,
   isLargeNumericSquare,
-} from './matrix-factories/native-inverse.js';
+} from './bridge/matrix-factories/native-inverse.js';
 export {
   LUSOLVE_SINGULAR_MESSAGE,
   isBadLuFactorPivot,
   pivotTolerance,
-} from './matrix-factories/pivot-tolerance.js';
-export { createQr } from './matrix-factories/qr.js';
-export { createReshape } from './matrix-factories/reshape.js';
-export { createSize } from './matrix-factories/size.js';
-export { createSolveNumberOps, type SolveNumberOps } from './matrix-factories/solveNumberOps.js';
+} from './bridge/matrix-factories/pivot-tolerance.js';
+export { createQr } from './bridge/matrix-factories/qr.js';
+export { createReshape } from './bridge/matrix-factories/reshape.js';
+export { createSize } from './bridge/matrix-factories/size.js';
+export {
+  createSolveNumberOps,
+  type SolveNumberOps,
+} from './bridge/matrix-factories/solve-number-ops.js';
 export {
   createSolveValidation,
   denseRightHandSide,
   nonSquareSolveError,
-} from './matrix-factories/solveValidation.js';
-export { createTranspose } from './matrix-factories/transpose.js';
-export { createUsolve } from './matrix-factories/usolve.js';
-export { createZeros } from './matrix-factories/zeros.js';
-export { createZerosAndOnes, type Dependencies } from './matrix-factories/zerosAndOnes.js';
-export { dimensionNumber } from './dimension-number.js';
+} from './bridge/matrix-factories/solve-validation.js';
+export { createTranspose } from './bridge/matrix-factories/transpose.js';
+export { createUsolve } from './bridge/matrix-factories/usolve.js';
+export { createZeros } from './bridge/matrix-factories/zeros.js';
+export { createZerosAndOnes, type Dependencies } from './bridge/matrix-factories/zeros-and-ones.js';
+export { dimensionNumber } from './bridge/dimension-number.js';
 export {
   mixedOrderRows,
   scalarEquality,
@@ -49,7 +56,7 @@ export {
   tolEqualBigNumber,
   tolEqualComplex,
   tolEqualNumber,
-} from './live-tolerance.js';
+} from './bridge/live-tolerance.js';
 export {
   assertRectangular,
   assertNumberScalar,
@@ -66,7 +73,7 @@ export {
   type VectorMatrix,
   vectorCoordinates,
   vectorMatrixEntries,
-} from './number-matrix.js';
+} from './bridge/number-matrix.js';
 export {
   collectionBinaryRows,
   unitSiValue,
@@ -74,7 +81,7 @@ export {
   comparisonRows,
   registerCollectionBinary,
   unitValuesCompare,
-} from './collection-binary.js';
-export { assertInnerDimensions, sparseProduct, cscProduct } from './sparse-product.js';
-export * from './reduction-input.js';
-export { complexRows } from './complex-rows.js';
+} from './bridge/collection-binary.js';
+export { assertInnerDimensions, sparseProduct, cscProduct } from './bridge/sparse-product.js';
+export * from './bridge/reduction-input.js';
+export { complexRows } from './bridge/complex-rows.js';

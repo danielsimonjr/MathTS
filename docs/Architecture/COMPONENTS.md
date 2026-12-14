@@ -200,7 +200,7 @@ export class WasmLoader           // per-package loader (SHA-384 verify via core
 ```
 
 The separate `/internal` entry exposes the matrix and linear algebra factories in
-`matrix/src/matrix-factories/`. They receive scalar operations through factory dependencies.
+`matrix/src/bridge/matrix-factories/`. They receive scalar operations through factory dependencies.
 Both the standalone arithmetic package and the functions host use the same bridge classes,
 sparse products and matrix input checks. The internal build imports native constructors and
 solvers from the already built public entry.

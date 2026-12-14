@@ -18,7 +18,7 @@ import {
   type DecompositionMatrixInput,
   type DenseMatrix,
   type SparseMatrix,
-} from './index.js';
+} from '../index.js';
 import { collectionSize } from './collection-shape.js';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isMatrix } = factoryChecks;

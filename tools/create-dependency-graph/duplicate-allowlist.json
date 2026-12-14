@@ -105,10 +105,10 @@
     {
       "names": ["BigNumber"],
       "filesGlob": [
-        "matrix/src/matrix-factories/zerosAndOnes.ts",
+        "matrix/src/bridge/matrix-factories/zeros-and-ones.ts",
         "core/src/decimal/engine/big-number.ts"
       ],
-      "reason": "additional minimal per-consumer structural views of BigNumber beyond the is.ts guard pair \u2014 zerosAndOnes.ts needs only what its zeros/ones construction path reads; type/bignumber/BigNumber.ts is the local mathjs-mirror BigNumber type. 2026-07 type-dedup pass."
+      "reason": "additional minimal per-consumer structural views of BigNumber beyond the is.ts guard pair \u2014 zeros-and-ones.ts needs only what its zeros/ones construction path reads; type/bignumber/BigNumber.ts is the local mathjs-mirror BigNumber type. 2026-07 type-dedup pass."
     },
     {
       "names": ["Complex"],
@@ -119,9 +119,9 @@
       "names": ["Matrix"],
       "filesGlob": [
         "functions/src/matrix-functions/sqrtm.ts",
-        "matrix/src/matrix-factories/zerosAndOnes.ts"
+        "matrix/src/bridge/matrix-factories/zeros-and-ones.ts"
       ],
-      "reason": "additional minimal per-consumer structural views of Matrix beyond the is.ts guard pair \u2014 each file declares only the fields/methods it actually reads (sqrtm.ts's spectral helpers; zerosAndOnes.ts's construction path). 2026-07 type-dedup pass."
+      "reason": "additional minimal per-consumer structural views of Matrix beyond the is.ts guard pair \u2014 each file declares only the fields/methods it actually reads (sqrtm.ts's spectral helpers; zeros-and-ones.ts's construction path). 2026-07 type-dedup pass."
     },
     {
       "names": ["DenseMatrix"],
@@ -207,7 +207,7 @@
       "names": ["BigNumberConstructor"],
       "filesGlob": [
         "core/src/types/unit/unit-types.ts",
-        "matrix/src/matrix-factories/zerosAndOnes.ts"
+        "matrix/src/bridge/matrix-factories/zeros-and-ones.ts"
       ],
       "reason": "core's is a minimal new-only constructor view for the Unit factory's angle math; functions' additionally has a callable (non-new) signature needed for its zeros/ones construction path. 2026-07 type-dedup pass."
     },
@@ -259,8 +259,11 @@
     },
     {
       "names": ["MatrixConstructor"],
-      "filesGlob": ["matrix/src/matrix-factories/zerosAndOnes.ts", "functions/src/types.ts"],
-      "reason": "zerosAndOnes.ts's is a callable matrix-factory shape; types.ts's is a constructible-with-index-signature shape \u2014 different contracts. 2026-07 type-dedup pass."
+      "filesGlob": [
+        "matrix/src/bridge/matrix-factories/zeros-and-ones.ts",
+        "functions/src/types.ts"
+      ],
+      "reason": "zeros-and-ones.ts's is a callable matrix-factory shape; types.ts's is a constructible-with-index-signature shape \u2014 different contracts. 2026-07 type-dedup pass."
     },
     {
       "names": ["MathNode"],
@@ -601,7 +604,7 @@
     {
       "names": ["qr"],
       "filesGlob": ["functions/src/factories/index.ts", "matrix/src/operations/qr.ts"],
-      "reason": "distinct-contract dispatch-variant, KEEP both (routing would drop the mathjs Matrix contract): matrix/src/matrix-factories/qr.ts (`createQr`, wired via functions/src/factories/index.ts) is the mathjs `Matrix`/`SparseMatrix` factory \u2014 Householder QR (full Q m\u00d7m, R m\u00d7n; its former legacy-WASM `qrDecomposition` branch was dead \u2014 the AS binary never exported that kernel \u2014 and was removed), Array input \u21d2 {Q:number[][],R:number[][]}; matrix/src/operations/qr.ts is the DenseMatrix primitive (Gram-Schmidt w/ re-orthogonalisation, reduced|full mode). Different call contracts, different algorithms, both needed. Guarded by functions/tests/gap-qr-parity.test.ts, which pins functions \u2261 matrix \u2261 NumPy on |diag R| (sign-invariant) + A=Q\u00b7R reconstruction + Q\u1d40\u00b7Q=I \u2014 no divergence found (full double precision). 2026-07 dedup campaign, floor-decisions slice (Daniel keep-vs-route ADR = keep)."
+      "reason": "distinct-contract dispatch-variant, KEEP both (routing would drop the mathjs Matrix contract): matrix/src/bridge/matrix-factories/qr.ts (`createQr`, wired via functions/src/factories/index.ts) is the mathjs `Matrix`/`SparseMatrix` factory \u2014 Householder QR (full Q m\u00d7m, R m\u00d7n; its former legacy-WASM `qrDecomposition` branch was dead \u2014 the AS binary never exported that kernel \u2014 and was removed), Array input \u21d2 {Q:number[][],R:number[][]}; matrix/src/operations/qr.ts is the DenseMatrix primitive (Gram-Schmidt w/ re-orthogonalisation, reduced|full mode). Different call contracts, different algorithms, both needed. Guarded by functions/tests/gap-qr-parity.test.ts, which pins functions \u2261 matrix \u2261 NumPy on |diag R| (sign-invariant) + A=Q\u00b7R reconstruction + Q\u1d40\u00b7Q=I \u2014 no divergence found (full double precision). 2026-07 dedup campaign, floor-decisions slice (Daniel keep-vs-route ADR = keep)."
     },
     {
       "names": ["WasmLoader", "wasmLoader"],

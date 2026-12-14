@@ -12,8 +12,8 @@ import {
   factoryIsBigNumber as isBigNumber,
   isExactZero,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { createComplexEigs } from './complexEigs.js';
-import { createRealSymmetric } from './realSymmetric.js';
+import { createComplexEigs } from './complex-eigs.js';
+import { createRealSymmetric } from './real-symmetric.js';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isNumber, isComplex } = factoryChecks;
 

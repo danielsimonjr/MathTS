@@ -1,4 +1,4 @@
-import { densifyForSolver } from '../index.js';
+import { densifyForSolver } from '../../index.js';
 import {
   isArray,
   arraySize,

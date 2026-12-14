@@ -6,7 +6,7 @@
  * Each overload is derived from a live `mathTyped` / `typed(name, …)` signature
  * key and the return annotation on that signature. `Array | Matrix` and the
  * element-wise array/matrix keys follow the container rule in
- * `../matrix/src/f64-kernels.ts` (number stays number[], a Matrix stays that Matrix,
+ * `../matrix/src/bridge/f64-kernels.ts` (number stays number[], a Matrix stays that Matrix,
  * and sqrt/log-style `number | Complex` scalar returns widen the array).
  *
  * Manifest entry keys: `name`, `source`, `mathTypedPattern` (where the signature block starts),
@@ -348,7 +348,7 @@ function optionKeys(source, typeName) {
 }
 
 function assertOptionSync() {
-  const stats = readFileSync(join(ROOT, '../matrix/src/reduction-input.ts'), 'utf8');
+  const stats = readFileSync(join(ROOT, '../matrix/src/bridge/reduction-input.ts'), 'utf8');
   const statsPublic = readFileSync(join(ROOT, 'types/stat-reduce-options.d.ts'), 'utf8');
   const evaluate = readFileSync(join(ROOT, 'src/factories/evaluate.ts'), 'utf8');
   const evaluatePublic = readFileSync(join(ROOT, 'types/physics-evaluate-options.d.ts'), 'utf8');
