@@ -13,7 +13,7 @@
  * @packageDocumentation
  */
 
-import { SparseMatrix, isSparseMatrix } from './index.js';
+import { SparseMatrix, isSparseMatrix } from '../index.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix, denseOfSize } from './matrix-bridge.js';
 import { csrToCsc, cscToPublic } from './sparse-adapter.js';
 import { collectionSize } from './number-matrix.js';

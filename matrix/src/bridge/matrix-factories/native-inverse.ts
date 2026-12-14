@@ -1,4 +1,4 @@
-import { DenseMatrix, lu } from '../index.js';
+import { DenseMatrix, lu } from '../../index.js';
 /** Below this dimension the factory path is already sub-millisecond; native
  *  conversion overhead isn't worth it and the well-tested factory path runs. */
 export const NATIVE_MATRIX_THRESHOLD = 8;

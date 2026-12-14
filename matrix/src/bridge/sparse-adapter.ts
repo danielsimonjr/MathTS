@@ -18,7 +18,7 @@
 import { mathTyped, registerNativeTypes } from '@danielsimonjr/mathts-core';
 import { isEmpty2DSize } from '@danielsimonjr/mathts-core/internal';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
-import { DenseMatrix, SparseMatrix, isDenseMatrix, isSparseMatrix } from './index.js';
+import { DenseMatrix, SparseMatrix, isDenseMatrix, isSparseMatrix } from '../index.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix, denseOfSize } from './matrix-bridge.js';
 
 /** Convert the public CSR `SparseMatrix` to the CSC form. Exact zeros are dropped. */

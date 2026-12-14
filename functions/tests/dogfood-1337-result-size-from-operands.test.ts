@@ -223,7 +223,7 @@ describe('S8 the class guard: one constructor, no size read from the result data
   // Allowed: matrix-bridge.ts defines the boxed class and the one constructor (`denseOfSize`);
   // scope.ts holds `createDenseMatrix`, the constructor that the mathjs factories call with their
   // own `{ data, size }` storage object.
-  const allowed = new Set(['matrix/src/matrix-bridge.ts', 'arithmetic/src/scope.ts']);
+  const allowed = new Set(['matrix/src/bridge/matrix-bridge.ts', 'arithmetic/src/scope.ts']);
   it('no file under arithmetic/src, functions/src, matrix/src or compat/src but the two allowed calls `new BridgeDenseMatrix(`', () => {
     const hits = files
       .filter((file) => readFileSync(file, 'utf8').includes('new BridgeDenseMatrix('))

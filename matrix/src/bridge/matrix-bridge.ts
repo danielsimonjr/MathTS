@@ -43,7 +43,7 @@ import {
   DenseMatrix,
   isNativeMatrix,
   isSparseMatrix as isNativeSparseMatrix,
-} from './index.js';
+} from '../index.js';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 
 // Do not call `backendManager.initialize()` at import time. That compiles and

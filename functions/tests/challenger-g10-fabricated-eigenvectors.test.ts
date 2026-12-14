@@ -2,7 +2,7 @@
  * G10 CHALLENGER — fabricated eigenvectors (defective blocks).
  *
  * The builder's block-triangular assembly (`solveIndependentBlocks` in
- * `matrix/src/matrix-factories/eigs.ts`) returns a "direction" for a defective block that is not an
+ * `matrix/src/bridge/matrix-factories/eigs.ts`) returns a "direction" for a defective block that is not an
  * eigenvector at all: for `[[1,1],[0,1]]` it emits `[0, 0, 1]` (i.e. e3), whose residual
  * `||A v - 1 v||` is 1.0 — a 100% error. `mathjs 15.3.0` returns 2 vectors here (the defect
  * is reported by omitting a direction) and `main` returned 2. The builder returns 3, and

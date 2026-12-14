@@ -7,7 +7,7 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { DenseMatrix, isDenseMatrix, SparseMatrix, isSparseMatrix } from './index.js';
+import { DenseMatrix, isDenseMatrix, SparseMatrix, isSparseMatrix } from '../index.js';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from './allocation.js';
 import { collectionSize, isNumberMatrix } from './collection-shape.js';

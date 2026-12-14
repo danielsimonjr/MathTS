@@ -19,7 +19,7 @@ const GENERATED = join(FUNCTIONS_DIR, 'types/public-overloads.generated.d.ts');
 
 /** Files that the script reads from every root, to check that the public option types agree. */
 const OPTION_FILES = [
-  '../matrix/src/reduction-input.ts',
+  '../matrix/src/bridge/reduction-input.ts',
   'types/stat-reduce-options.d.ts',
   'src/factories/evaluate.ts',
   'types/physics-evaluate-options.d.ts',
@@ -42,7 +42,7 @@ type Run = { out: string; error: string };
 function generate(source: string, entry: Record<string, unknown>): Run {
   const root = join(scratch, `root-${counter++}`);
   mkdirSync(join(root, 'src/typed'), { recursive: true });
-  mkdirSync(join(root, '../matrix/src'), { recursive: true });
+  mkdirSync(join(root, '../matrix/src/bridge'), { recursive: true });
   mkdirSync(join(root, 'src/factories'), { recursive: true });
   mkdirSync(join(root, 'types'), { recursive: true });
   for (const file of OPTION_FILES) copyFileSync(join(FUNCTIONS_DIR, file), join(root, file));

@@ -79,7 +79,7 @@
     },
     {
       "name": "det",
-      "source": "../matrix/src/matrix-factories/det.ts",
+      "source": "../matrix/src/bridge/matrix-factories/det.ts",
       "mathTypedPattern": "return typed(name,",
       "leadingOverloads": {
         "Array | Matrix": ["(A: number[][]): number;", "(A: readonly number[][]): number;"]
