@@ -1,4 +1,4 @@
-import packed, { length } from './mathjs-docs-15.3.0.generated.js';
+import packed, { length } from './docs-15.3.0.generated.js';
 
 type PackedDocs = {
   fields: string[][];

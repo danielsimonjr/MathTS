@@ -15,7 +15,7 @@ import {
   factory_sinh,
   factory_cosh,
 } from '@danielsimonjr/mathts-functions/internal/factories';
-import { CompatComplexBase } from './mathjs-complex-prototype.js';
+import { CompatComplexBase } from './complex-prototype.js';
 import { withCompatComplexResults } from './complex-results.js';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 

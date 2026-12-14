@@ -5,7 +5,7 @@ import type {
 } from '@danielsimonjr/mathts-expression';
 import type { MathCollection } from './collection-types.js';
 import type { BigNumber } from '../bignumber/bignumber.js';
-import type { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import type { mathjsFractionClass } from '../fraction/fraction-class.js';
 import type {
   BridgeMatrix,
   clone,

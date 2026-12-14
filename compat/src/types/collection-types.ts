@@ -11,7 +11,7 @@ import type {
   rotationMatrix,
 } from '@danielsimonjr/mathts-functions';
 import type { BigNumber } from '../bignumber/bignumber.js';
-import type { mathjsFractionClass as Fraction } from '../fraction/mathjs-fraction-class.js';
+import type { mathjsFractionClass as Fraction } from '../fraction/fraction-class.js';
 
 /** Drops numeric, string, and boolean literal types to their primitive types. */
 export type NoLiteralType<T> = T extends number

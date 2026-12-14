@@ -16,13 +16,13 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import type { CompatMatrixSlice } from '../types/collection-types.js';
 import type { CompatSlu } from '../linear-algebra/named.js';
-import { sharedKernelFunction } from '../dispatch/mathjs-shared-kernel.js';
+import { sharedKernelFunction } from '../dispatch/shared-kernel.js';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { createCompatGamma } from '../statistics/gamma.js';
 import { instanceSymbols } from '../instance/instance-symbols.js';
 import { setFunctionMetadata } from '../function-metadata.js';
 import { runWithMathjsErrors, withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
-import { keepSurface } from '../parity/mathjs-parity-g02.js';
+import { keepSurface } from '../parity/parity-g02.js';
 import { getSubsetWithMathjsSignatures } from '../matrix/compat-subset-signatures.js';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
 

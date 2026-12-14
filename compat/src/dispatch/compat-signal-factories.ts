@@ -8,10 +8,10 @@ import { signalSignatures, compatZpkRoots } from './compat-signal-dispatch.js';
 
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { compatMatrixConstructors } from '../instance/instance-symbols.js';
-import { withMathjsComplexBinary } from '../complex/mathjs-complex.js';
+import { withMathjsComplexBinary } from '../complex/complex.js';
 import { withCompatComplexResults } from '../complex/complex-results.js';
 import { setFunctionShape, withLazyTypedSurface } from '../function-metadata.js';
-import { keepSurface } from '../parity/mathjs-parity-g02.js';
+import { keepSurface } from '../parity/parity-g02.js';
 
 const { createFreqz, createZpk2tf } = internalFactories.factory_compatBridge.compatFactoryExports();
 

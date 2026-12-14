@@ -13,7 +13,7 @@ const scripts = join(dirname(fileURLToPath(import.meta.url)), '../../../scripts/
 
 describe('challenge #1836 oracle loader covers all mathjs src imports', () => {
   it('redirects is.js, object.js, and physicalConstants.js used by unit1784 files', () => {
-    const loader = readFileSync(join(scripts, 'mathjs-unit-oracle-loader.mjs'), 'utf8');
+    const loader = readFileSync(join(scripts, 'mocha-oracle-loader.mjs'), 'utf8');
     expect(loader).toContain('/src/utils/is.js');
     expect(loader).toContain('/src/utils/object.js');
     expect(loader).toContain('/src/type/unit/physicalConstants.js');

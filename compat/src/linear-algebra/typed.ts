@@ -1,4 +1,4 @@
-import { matrixHintMessage } from '../errors/mathjs-typed-errors.js';
+import { matrixHintMessage } from '../errors/typed-errors.js';
 import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction/fraction-conversion-diagnostic.js';
 /**
  * The typed-function registry of the mathjs linear-algebra scope: mathjs 15.3.0

@@ -1,6 +1,6 @@
 import { namedUnitClass } from './named-instance-exports.js';
 import type { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
-import type { MathjsComplexValue } from '../complex/mathjs-complex-class.js';
+import type { MathjsComplexValue } from '../complex/complex-class.js';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import {
   compatVersion,

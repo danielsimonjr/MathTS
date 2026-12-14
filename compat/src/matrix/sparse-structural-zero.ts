@@ -6,7 +6,7 @@
  */
 
 import { BigNumber, Fraction, Complex } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction } from '../fraction/mathjs-fraction-class.js';
+import { isMathjsFraction } from '../fraction/fraction-class.js';
 
 const VALUELESS_UNIT_ERROR = 'Signature not found (signature: isZero(null))';
 

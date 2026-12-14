@@ -162,4 +162,4 @@ jobs:
         if: steps.scope.outputs.run == 'true'
         env:
           MATHJS_SOURCE_ROOT: ${{ github.workspace }}/.oracle/mathjs
-        run: node compat/scripts/oracle/run-mathjs-unit-oracle.mjs all
+        run: node compat/scripts/oracle/run-mocha-oracle.mjs all

@@ -4,8 +4,8 @@ import * as mathjs from 'mathjs';
 import {
   asMathjsExpressionScopeValue,
   unwrapMathjsExpressionScopeValue,
-} from '../../../src/expression/mathjs-factory-expression.js';
-import { remapMathjsSandboxEvaluateError } from '../../../src/errors/mathjs-sandbox-errors.js';
+} from '../../../src/expression/factory-expression.js';
+import { remapMathjsSandboxEvaluateError } from '../../../src/errors/sandbox-errors.js';
 
 const math = create(all);
 

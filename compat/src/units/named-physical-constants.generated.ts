@@ -3,7 +3,7 @@ import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { MATHJS_UNIT_CONSTANTS } from '../parity/parity-names.generated.js';
 import { readCompatibilityDefaults } from '../types/compat-default-config.js';
-import { ownCompatUnitJson } from './mathjs-unit.js';
+import { ownCompatUnitJson } from './unit.js';
 
 let constantUnit: typeof factory_compatBridge.constructors.Unit | undefined;
 

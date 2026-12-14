@@ -1,7 +1,7 @@
 /**
  * Recognizes a foreign decimal.js value. It is a module of its own
- * because both `bignumber.ts` and `mathjs-parity-g02.ts` need it and the second
- * imports the first: with the function in `mathjs-parity-g02.ts`, the two files
+ * because both `bignumber.ts` and `parity-g02.ts` need it and the second
+ * imports the first: with the function in `parity-g02.ts`, the two files
  * imported each other at run time.
  */
 

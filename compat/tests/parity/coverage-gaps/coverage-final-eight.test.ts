@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 import * as oracle from 'mathjs';
-import { withCountBoolean } from '../../../src/parity/mathjs-parity-g02.js';
+import { withCountBoolean } from '../../../src/parity/parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 describe('final eight lines — index compare, G02 count/variance/reduce', () => {

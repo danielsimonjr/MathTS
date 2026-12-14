@@ -6,12 +6,12 @@ import {
 } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatMatrixConstructors } from '../instance/instance-symbols.js';
-import { createCompatMatrixFromRows } from '../parity/mathjs-parity-1785-surfaces.js';
+import { createCompatMatrixFromRows } from '../parity/parity-1785-surfaces.js';
 import {
   installMathjsTypedErrors,
   isMathjsIdentifierValue,
   type TypedRegistryLike,
-} from '../errors/mathjs-typed-errors.js';
+} from '../errors/typed-errors.js';
 import { matrix } from '../factories/shims.js';
 
 function createVectorBuilder<T extends object>(name: string, native: T): CompatVectorBuilder & T {

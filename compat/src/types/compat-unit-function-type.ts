@@ -1,7 +1,7 @@
 import type { BigNumber, Complex, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { BridgeMatrix, unit } from '@danielsimonjr/mathts-functions';
 import type { CollectionMatrix, MathArray } from './collection-types.js';
-import type { MathjsFraction } from '../fraction/mathjs-fraction-class.js';
+import type { MathjsFraction } from '../fraction/fraction-class.js';
 
 type UnitMagnitude = number | BigNumber | MathjsFraction;
 type UnitEntry = string | UnitMagnitude | bigint | UnitInstance;

@@ -1,7 +1,7 @@
 /**
  * complex.js 2.4.2 direct and inverse trig formulas for mathjs 15.3.0 compat (#1789).
  *
- * Pure formulas with no compat imports, so `mathjs-complex-prototype.ts` can use them
+ * Pure formulas with no compat imports, so `complex-prototype.ts` can use them
  * without an import cycle through `bignumber.ts`.
  *
  * mathjs calls complex.js for every Complex trig argument. The native `Complex`

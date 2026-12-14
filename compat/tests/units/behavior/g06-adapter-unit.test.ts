@@ -3,7 +3,7 @@ import { create, all } from '../../../src/index.js';
 import {
   createCompatBernoulli,
   type CompatBernoulliDependencies,
-} from '../../../src/parity/mathjs-parity-g06.js';
+} from '../../../src/parity/parity-g06.js';
 
 describe('G06 adapter unit coverage', () => {
   const instance = create(all);

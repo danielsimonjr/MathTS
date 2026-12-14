@@ -87,7 +87,7 @@ On `create(all)`, `eigs` is the mathjs 15.3.0 factory (precision options, non-un
 ### `schur`, `sylvester`, `lyap` and `solveODE` (#1553, #1584)
 
 On `create(all)` these four run the mathjs 15.3.0 algorithms ported in-tree in
-`compat/src/linear-algebra/` (`schur`, `sylvester`, `lyap`) and `compat/src/ode/mathjs-solveode.ts` (`solveODE`), re-exported by `compat/src/parity/mathjs-parity-g05.ts`
+`compat/src/linear-algebra/` (`schur`, `sylvester`, `lyap`) and `compat/src/ode/solveode.ts` (`solveODE`), re-exported by `compat/src/parity/parity-g05.ts`
 own implementations):
 
 - `schur` is mathjs's unshifted QR iteration (`qr`, then `R·Q`, until the L2 norm
@@ -128,10 +128,10 @@ On a `create(all)` instance, `equal`, `unequal`, `larger`, `largerEq`, `smaller`
 `compare`, `compareNatural`, `compareText`, `deepEqual`, `equalText`, `equalScalar` and `min`,
 `max`, `sum`, `prod`, `mean`, `median`, `mode`, `mad`, `variance`, `std`, `cumsum`,
 `quantileSeq`, `corr` come from the mathjs kernel of the instance
-(`compat/src/dispatch/mathjs-kernel.ts`): the activated mathjs factories, built on first use on a
+(`compat/src/dispatch/kernel.ts`): the activated mathjs factories, built on first use on a
 typed-function registry that holds the mathjs types, in the mathjs order, with the mathjs
 conversions. The statistics follow the mathjs 15.3.0 source statement by statement
-(`compat/src/statistics/mathjs-statistics.ts`). So a call gives the mathjs result and, when it has no
+(`compat/src/statistics/statistics.ts`). So a call gives the mathjs result and, when it has no
 signature, the mathjs error: `relTol` / `absTol` of the instance apply to every compare,
 `prod(A, dim)` and `median(A, dim)` throw `... is not yet supported`, `std([1, NaN])` is NaN,
 a dimension out of range is an `IndexError`. The expression language uses the same
@@ -408,7 +408,7 @@ async function parallelSum(data) {
 
 `create(all)` routes **Unit–Unit** comparisons for `equal`, `unequal`, `equalScalar`,
 `deepEqual`, `compare`, `larger`, `smaller`, `largerEq`, and `smallerEq` through thin
-the mathjs kernel (`compat/src/dispatch/mathjs-kernel.ts`, #1788). They use the activated mathjs
+the mathjs kernel (`compat/src/dispatch/kernel.ts`, #1788). They use the activated mathjs
 factories so results match mathjs 15.3.0 (for
 example `50cm == 0.5m` under `number: 'BigNumber'`, dimension mismatches throw
 `Cannot compare units with different base`, and `deepEqual` of two Units follows
@@ -447,7 +447,7 @@ See [Migration Guide](../migration/guide.md) for complete details.
 
 `create(all)` on `@danielsimonjr/mathts-compat` matches mathjs 15.3.0 for
 `zeta`, `symbolicEqual`, and `range` (including mathjs quirks), via adapters in
-`compat/src/parity/mathjs-parity-1585.ts`. Importing the same names from
+`compat/src/parity/parity-1585.ts`. Importing the same names from
 `@danielsimonjr/mathts-functions` keeps the more accurate MathTS behavior.
 Pinned by `compat/tests/dispatch/signatures/g18-parity.test.ts`. (#1585)
 

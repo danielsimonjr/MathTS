@@ -4,7 +4,7 @@ import {
   createCompatSubsetG09,
   installG09BridgeMatrixSubsetPatch,
   reshapeG09AssignmentRhsInPlace,
-} from '../../../src/parity/mathjs-parity-g09.js';
+} from '../../../src/parity/parity-g09.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 
 /**

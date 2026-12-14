@@ -19,7 +19,7 @@ import {
 } from '../bignumber/compat-bignumber-trig.js';
 import { wrapCompatArcNumberBranch, wrapCompatTrigComplexBranch } from './compat-trig-complex.js';
 import { COMPLEX_JS_TRIG, complexJsAcos, complexJsAsin } from './complex-js-trig.js';
-import { withFractionRejection } from '../parity/mathjs-parity-g02.js';
+import { withFractionRejection } from '../parity/parity-g02.js';
 
 type UnaryFn = (...args: unknown[]) => unknown;
 

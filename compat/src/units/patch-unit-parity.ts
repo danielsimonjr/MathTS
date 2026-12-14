@@ -20,7 +20,7 @@ import {
   createMathjsUnitParse,
   type MathjsUnitParse,
   type MathjsUnitParseHost,
-} from './mathjs-unit-parse.js';
+} from './unit-parse.js';
 
 /** The offset that mathjs 15.3.0 `Unit.prototype.toBest` uses when the caller gives none. */
 export const MATHJS_TO_BEST_OFFSET = 1.2;

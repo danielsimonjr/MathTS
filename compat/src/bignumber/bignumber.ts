@@ -16,8 +16,8 @@ import {
   readDecimal,
   preserveZeroAddOrder,
 } from '@danielsimonjr/mathts-core/internal/decimal-fields';
-import { toCompatComplex } from '../complex/mathjs-complex-prototype.js';
-import { isMathjsFraction, mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import { toCompatComplex } from '../complex/complex-prototype.js';
+import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 

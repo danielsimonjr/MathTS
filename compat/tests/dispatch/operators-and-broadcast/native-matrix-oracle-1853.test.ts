@@ -14,7 +14,7 @@ import {
   SparseMatrix as NativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
 import * as compatNamed from '../../../src/index.js';
-import { MATHJS_DISPATCH_NAMES } from '../../../src/dispatch/mathjs-dispatch-bundle.js';
+import { MATHJS_DISPATCH_NAMES } from '../../../src/dispatch/dispatch-bundle.js';
 
 /** A value or function of either library, read through the same loose surface. */
 interface Lib {

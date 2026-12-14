@@ -1,5 +1,5 @@
 import { defineLazyTypedSurface } from '../function-metadata.js';
-import { isMatrixLikeValue, keepSurface } from '../parity/mathjs-parity-g02.js';
+import { isMatrixLikeValue, keepSurface } from '../parity/parity-g02.js';
 
 type ShapeFn = (...args: unknown[]) => unknown;
 

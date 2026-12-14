@@ -26,9 +26,9 @@ import {
   ownMatrixResults,
   ownMatrixStatics,
 } from './compat-matrix-ownership.js';
-import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
+import { CompatComplexBase } from '../complex/complex-prototype.js';
 import { NEW_OPERATOR_MESSAGE } from '../instance/constructors-without-new.js';
-import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import { mathjsFractionClass } from '../fraction/fraction-class.js';
 import {
   assertSparseCellStorable,
   assertSparseDataStorable,

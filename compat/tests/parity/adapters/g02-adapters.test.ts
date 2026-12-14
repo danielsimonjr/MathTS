@@ -18,7 +18,7 @@ import {
   withFractionRejection,
   withIdentityValidation,
   FRACTION_TO_BIGNUMBER_ERROR,
-} from '../../../src/parity/mathjs-parity-g02.js';
+} from '../../../src/parity/parity-g02.js';
 
 /**
  * Unit tests for the G02 compat adapters themselves (the differential behavior

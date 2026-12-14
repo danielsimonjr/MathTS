@@ -1,5 +1,5 @@
 import { createCompatFilledShape } from '../matrix/compat-filled-shape.js';
-import type { MathjsComplexValue } from '../complex/mathjs-complex-class.js';
+import type { MathjsComplexValue } from '../complex/complex-class.js';
 import { withNamedTypedErrors } from '../errors/error-mapping.js';
 import { withMathjsArity } from '../instance/constructors-without-new.js';
 import {
@@ -26,11 +26,7 @@ import {
   type CompatExtremum,
   type CompatSum,
 } from '../types/compat-statistics-types.js';
-import {
-  keepSurface,
-  tooFewArgumentsError,
-  tooManyArgumentsError,
-} from '../parity/mathjs-parity-g02.js';
+import { keepSurface, tooFewArgumentsError, tooManyArgumentsError } from '../parity/parity-g02.js';
 /**
  * mathjs Compatibility Shims
  *
@@ -67,15 +63,12 @@ import type {
   PublicTan,
 } from '@danielsimonjr/mathts-functions';
 
-import {
-  compatFractionFnExport,
-  type CompatFractionFn,
-} from '../fraction/mathjs-compat-fraction.js';
+import { compatFractionFnExport, type CompatFractionFn } from '../fraction/compat-fraction.js';
 import {
   isMathjsFraction,
   mathjsFractionClass,
   type MathjsFraction,
-} from '../fraction/mathjs-fraction-class.js';
+} from '../fraction/fraction-class.js';
 import {
   add as _add,
   subtract as _subtract,
@@ -137,7 +130,7 @@ import {
   compatFractionIsPositive,
   compatFractionIsPrime,
   compatFractionIsZero,
-} from '../fraction/mathjs-fraction-unary-predicates.js';
+} from '../fraction/fraction-unary-predicates.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from '../dispatch/number-fast-path.js';
 import { sanitizeSparseNestedInput } from '../matrix/compat-sparse-matrix.js';
 import {
@@ -150,7 +143,7 @@ import {
   multiply as _matMultiply,
 } from '@danielsimonjr/mathts-matrix';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
-import { CompatComplexBase, toCompatComplex } from '../complex/mathjs-complex-prototype.js';
+import { CompatComplexBase, toCompatComplex } from '../complex/complex-prototype.js';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
 
 // =============================================================================

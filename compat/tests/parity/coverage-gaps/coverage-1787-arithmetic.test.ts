@@ -8,7 +8,7 @@ import {
   createZetaFactorial,
   createZetaSmallerEq,
   tryDecimalJsBinary,
-} from '../../../src/parity/mathjs-parity-1787-arithmetic.js';
+} from '../../../src/parity/parity-1787-arithmetic.js';
 
 describe('coverage — #1787 arithmetic parity helpers', () => {
   const math = create(all);

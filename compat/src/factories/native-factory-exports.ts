@@ -6,7 +6,7 @@ import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';
 import { createParse as createExpressionParse } from '@danielsimonjr/mathts-expression';
 import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
 import { withMathjsTypedArity } from '../dispatch/compat-typed-arity.js';
-import { createCompatArg } from '../parity/mathjs-parity-g02.js';
+import { createCompatArg } from '../parity/parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from '../bignumber/bignumber.js';
 import {
@@ -14,8 +14,8 @@ import {
   selectedSelfScopedConstructors,
 } from '../bignumber/compat-bignumber-instance.js';
 import type { MathJSConfig } from '../types/config-types.js';
-import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
-import { compatFractionFnExport } from '../fraction/mathjs-compat-fraction.js';
+import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionFnExport } from '../fraction/compat-fraction.js';
 import { createTyped as createMathjsRegistry } from '../linear-algebra/typed.js';
 import {
   installMathjsFactoryTypedErrors,
@@ -24,16 +24,16 @@ import {
   mathjsRegistryTests,
   type TypedRegistryLike,
   type DispatchSignature,
-} from '../errors/mathjs-typed-errors.js';
-import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
+} from '../errors/typed-errors.js';
+import { CompatComplexBase } from '../complex/complex-prototype.js';
 import { type BigNumber as NativeBigNumber, type Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from '../complex/complex-trig-signatures.js';
 import {
   editSignatureTable,
   isEmptyStatisticsInput,
   type SignatureContext,
-} from '../dispatch/mathjs-dispatch-signatures.js';
-import { createMathjsSymbolicEqual } from '../parity/mathjs-parity-1585.js';
+} from '../dispatch/dispatch-signatures.js';
+import { createMathjsSymbolicEqual } from '../parity/parity-1585.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatHelpDocForSearch, createCompatHelpClass } from '../help/compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
@@ -57,8 +57,8 @@ import {
   createLusolve as scopedLusolve,
   createUsolve as scopedUsolve,
 } from '../linear-algebra/solve.js';
-import { createMathjsMedian, createMathjsQuantileSeq } from '../statistics/mathjs-statistics.js';
-import { createMathjsSolveODE } from '../ode/mathjs-solveode.js';
+import { createMathjsMedian, createMathjsQuantileSeq } from '../statistics/statistics.js';
+import { createMathjsSolveODE } from '../ode/solveode.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from '../serialization/serialization.js';
 import { compatSignalFactory } from '../dispatch/compat-signal-dispatch.js';

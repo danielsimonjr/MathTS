@@ -17,7 +17,7 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/f
 import { BigNumber, compatDecimalResult } from '../bignumber/bignumber.js';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
 import { withNamedTypedErrors } from '../errors/error-mapping.js';
-import { CompatComplexBase, toCompatComplex } from '../complex/mathjs-complex-prototype.js';
+import { CompatComplexBase, toCompatComplex } from '../complex/complex-prototype.js';
 
 // mathjs 15.3.0 Lanczos g and coefficients (plain/number/probability.js gammaG / gammaP).
 const LANCZOS_P =

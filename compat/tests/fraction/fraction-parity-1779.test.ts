@@ -12,7 +12,7 @@ import {
   reviver,
   type MathjsFraction,
 } from '../../src/index.js';
-import { isMathjsFraction } from '../../src/fraction/mathjs-fraction-class.js';
+import { isMathjsFraction } from '../../src/fraction/fraction-class.js';
 import { isSparseStructuralZero } from '../../src/matrix/sparse-structural-zero.js';
 import FractionJS from 'fraction.js';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';

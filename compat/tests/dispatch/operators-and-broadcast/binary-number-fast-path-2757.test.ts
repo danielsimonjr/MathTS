@@ -1,7 +1,7 @@
 /**
  * The two-number fast path of `add` and `subtract` (#2757).
  *
- * The expression-scope wrapper (`scopeFn` of `mathjs-factory-expression.ts`) is the value of
+ * The expression-scope wrapper (`scopeFn` of `factory-expression.ts`) is the value of
  * `instance.add` once the instance has read `mathWithTransform`. For exactly two numbers it
  * now returns the result of the dispatch entry itself (`BINARY_NUMBER_FAST_PATH`) instead of
  * forwarding the call. Every other call must reach the dispatch entry as before, and every
@@ -18,7 +18,7 @@ import {
 import {
   asMathjsExpressionScopeValue,
   unwrapMathjsExpressionScopeValue,
-} from '../../../src/expression/mathjs-factory-expression.js';
+} from '../../../src/expression/factory-expression.js';
 
 type Fn = (...args: unknown[]) => unknown;
 type Instance = Record<string, unknown>;

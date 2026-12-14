@@ -1,5 +1,5 @@
 import type { mathTyped } from '@danielsimonjr/mathts-core';
-import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
+import { mathjsFractionClass } from '../fraction/fraction-class.js';
 import { setFunctionMetadata } from '../function-metadata.js';
 
 type Registry = {

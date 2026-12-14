@@ -4,7 +4,7 @@ import {
   tooFewArgumentsError,
   withFixedArity,
   withMaxArity,
-} from '../../../src/parity/mathjs-parity-g02.js';
+} from '../../../src/parity/parity-g02.js';
 
 const echo = (...args: unknown[]): unknown => args;
 const first = (...args: unknown[]): unknown => args[0];

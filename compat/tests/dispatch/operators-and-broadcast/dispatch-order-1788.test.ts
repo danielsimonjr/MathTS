@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { create, all } from '../../../src/index.js';
-import { createMathjsKernel } from '../../../src/dispatch/mathjs-kernel.js';
+import { createMathjsKernel } from '../../../src/dispatch/kernel.js';
 import {
   mathjsSignatureOrder,
   type DispatchRegistry,
-} from '../../../src/dispatch/mathjs-dispatch-order.js';
+} from '../../../src/dispatch/dispatch-order.js';
 import { outcome, type SweepLib } from '../../parity/oracle-harness/sweep-1788.js';
 
 /**

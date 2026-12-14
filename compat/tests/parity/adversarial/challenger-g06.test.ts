@@ -63,7 +63,7 @@ function expectSameAsOracle(
 // 0, 1, or any odd index throws `TypeError: Cannot read properties of
 // undefined (reading '2')` instead of returning the exact Fraction / BigNumber.
 //
-// Root cause: `bernoulliCore` in `compat/src/parity/mathjs-parity-g06.ts` is a port of
+// Root cause: `bernoulliCore` in `compat/src/parity/parity-g06.ts` is a port of
 // mathjs `_bernoulli` that OMITS the three early returns the mathjs original
 // has before the recurrence:
 //
