@@ -9,6 +9,8 @@ out/
 
 # Coverage
 coverage/
+# A test folder, not a coverage report: compat/tests/parity/coverage holds coverage-gap tests (#2757).
+!compat/tests/parity/coverage/
 
 # Cache
 .cache/

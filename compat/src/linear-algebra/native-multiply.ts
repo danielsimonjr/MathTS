@@ -2,7 +2,7 @@
  * Dense number product of mathjs `multiply` on the native `backendManager.multiply` of
  * `@danielsimonjr/mathts-matrix` (#2669 part 1, multiply row: "rarely differs").
  *
- * Measured against mathjs 15.3.0 (`compat/tests/multiply-native-oracle-2669.test.ts`): the
+ * Measured against mathjs 15.3.0 (`compat/tests/linear-algebra/solvers-and-products/multiply-native-oracle-2669.test.ts`): the
  * native JS kernel sums each entry from 0 and adds the products in index order, and the
  * WASM kernel (after `backendManager.initialize()`) gives the same digits, so the only
  * difference is the sign of a zero entry. mathjs starts each sum with the first product,

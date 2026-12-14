@@ -10,6 +10,6 @@
   "files": ["test/unit-tests/function/matrix/eigs.test.js"],
   "excludedTest": {
     "title": "eigs diagonalizes matrix with bigNumber",
-    "reason": "The upstream approximate comparator recurses into private BigNumber representation fields. The public-precision equivalent runs in compat/tests/parity/g10-eigs.test.ts."
+    "reason": "The upstream approximate comparator recurses into private BigNumber representation fields. The public-precision equivalent runs in compat/tests/linear-algebra/solvers-and-products/g10-eigs.test.ts."
   }
 }
