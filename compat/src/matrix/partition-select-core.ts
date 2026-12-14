@@ -3,7 +3,7 @@
  * Measured 2026-12-11 over 2,317 seeded cases: the native `partitionSelect` of
  * `@danielsimonjr/mathts-functions` returns the same element and error, but it leaves the
  * caller's array unchanged, while mathjs partitions it in place. Pinned by
- * `tests/linear-algebra/partition-select/partition-select-oracle-2669.test.ts`.
+ * `tests/matrix/partition-select/partition-select-oracle-2669.test.ts`.
  */
 type Fn = (...args: unknown[]) => unknown;
 type TypedBuilder = (name: string, signatures: Record<string, (...args: never[]) => unknown>) => Fn;
