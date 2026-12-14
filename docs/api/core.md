@@ -305,7 +305,7 @@ See [typed-function documentation](https://github.com/josdejong/typed-function) 
 
 ## Scalar arithmetic
 
-Polymorphic scalar helpers in `core/src/arithmetic/scalar.ts`: `addScalar`, `subtractScalar`, `multiplyScalar`, `divideScalar`, `pow`, `abs`, `fix`, `round`, `equal`, `isNumeric`, `number`, and type `NumericScalar`. Use `equal(a, b, relTol?, absTol?)` for tolerant comparisons; default tolerances come from `@danielsimonjr/mathts-core/internal` `DEFAULT_CONFIG`, not `MathTSConfig.epsilon`.
+Polymorphic scalar helpers in `core/src/scalar-arithmetic/scalar.ts`: `addScalar`, `subtractScalar`, `multiplyScalar`, `divideScalar`, `pow`, `abs`, `fix`, `round`, `equal`, `isNumeric`, `number`, and type `NumericScalar`. Use `equal(a, b, relTol?, absTol?)` for tolerant comparisons; default tolerances come from `@danielsimonjr/mathts-core/internal` `DEFAULT_CONFIG`, not `MathTSConfig.epsilon`.
 
 ## Stable reductions
 

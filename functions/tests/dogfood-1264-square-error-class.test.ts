@@ -99,7 +99,7 @@ describe('source guard: no square throw outside notSquareError', () => {
     [...src.matchAll(throwText)].some(
       ([, text]) => squareRule.test(text) && !text.includes('non-empty')
     );
-  it('every square rule throws through the core helper (core/src/square-error.ts is the one site)', () => {
+  it('every square rule throws through the core helper (core/src/error/square-error.ts is the one site)', () => {
     const hits = dirs
       .flatMap((d) => walk(join(root, d)))
       .filter((file) => !file.endsWith('square-error.ts'))

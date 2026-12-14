@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { BigNumber } from '../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber.js';
 import {
   format,
   toEngineering,
   toExponential,
   toFixed,
-} from '../src/text-format/bignumber-formatter.js';
-import type { FormatOptions } from '../src/numeric/number.js';
+} from '../../../../src/text-format/bignumber-formatter.js';
+import type { FormatOptions } from '../../../../src/numeric/number.js';
 
 /**
  * Unit coverage for the canonical BigNumber (decimal.js-shaped) formatter.

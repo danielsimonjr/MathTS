@@ -113,6 +113,10 @@
         "packages/workerpool/tests/fixtures"
       ]
     },
+    "format": {
+      "reason": "BigNumber formatting tests, one bucket per package: compat/tests/bignumber/format tests compat's mathjs BigNumber adapter, core/tests/types/bignumber/format tests core's BigNumber formatter (core/src/text-format/bignumber-formatter.ts) (#2757 PR #25).",
+      "paths": ["compat/tests/bignumber/format", "core/tests/types/bignumber/format"]
+    },
     "functions": {
       "reason": "Benchmarks are grouped by the functions package they measure.",
       "paths": ["functions", "tools/benchmark/functions"]

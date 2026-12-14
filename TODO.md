@@ -418,7 +418,7 @@ CDG tool did NOT create these — it accurately surfaces them; the duplication i
     survived only via their own unit tests (no runtime consumer): `expression/src/utils/switch.ts` (copy of
     core's `_switch`), `expression/src/utils/bignumber/formatter.ts` + `functions/src/utils/bignumber/
 formatter.ts` (re-export shims of `core/src/text-format/bignumber-formatter.ts`). Coverage migrated (no loss) into
-    `core/tests/collections/transpose-2d.test.ts` (8) + `core/tests/bignumber-formatter.test.ts` (28); redundant expression
+    `core/tests/collections/transpose-2d.test.ts` (8) + `core/tests/types/bignumber/format/bignumber-formatter.test.ts` (28); redundant expression
     formatter/switch tests deleted; the `bignumber/formatter` section of `dedup-bucketB-equivalence.test.ts`
     retired (pinned deleted shims ≡ core). **`expression/src/error/DimensionError.ts` KEPT** — a live slice-2
     fixture (`fixtures/dedup-bucketB-slice2/expression-array-original.ts`) still imports it. `unused-analysis.md`
