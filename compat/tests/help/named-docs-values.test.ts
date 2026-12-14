@@ -2,7 +2,7 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import { show, type HarnessInstance } from '../parity/oracle-harness/oracle.js';
-import witnesses from '../parity/named-overload-witnesses.json' with { type: 'json' };
+import witnesses from '../parity/overload-witnesses/named-overload-witnesses.json' with { type: 'json' };
 import { oracleSignature } from '../parity/oracle-harness/oracle-signature.js';
 import { docsExamples } from '../parity/oracle-harness/sweep.js';
 

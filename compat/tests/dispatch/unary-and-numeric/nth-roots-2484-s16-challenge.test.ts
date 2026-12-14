@@ -9,7 +9,7 @@ import { all, bignumber, create } from '../../../src/index.js';
 // precise signature with `typeof nthRoots`, so the native overloads still accept
 // arguments that mathjs 15.3.0 declares invalid and both runtimes throw on.
 const fixture = fileURLToPath(
-  new URL('../../nth-roots-2484-s16-challenge-invalid.mts', import.meta.url)
+  new URL('./nth-roots-2484-s16-challenge-invalid.mts', import.meta.url)
 );
 
 function tscErrorLines(file: string): Set<number> {

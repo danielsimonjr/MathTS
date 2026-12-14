@@ -7,7 +7,7 @@
  * and the option errors): 225 differ. Native picks its own first step and step control (so
  * every `t` grid differs), counts `maxIter` as accepted steps and throws its own text, and
  * lists more methods in the unknown-method error. The port stays;
- * `compat/tests/solveode-oracle-2669.test.ts` pins it to mathjs and pins those differences.
+ * `compat/tests/ode/solveode-oracle-2669.test.ts` pins it to mathjs and pins those differences.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';

@@ -137,7 +137,7 @@ signature, the mathjs error: `relTol` / `absTol` of the instance apply to every 
 a dimension out of range is an `IndexError`. The expression language uses the same
 functions.
 
-Differences that remain, each pinned by `compat/tests/parity/relational-statistics-1788.test.ts`:
+Differences that remain, each pinned by `compat/tests/statistics/relational-statistics-1788.test.ts`:
 
 - `std` and `variance` of finite numbers keep the native computation, which rescales data whose
   squared deviations leave the range of a double (#1280): `std([1e308, 1e308])` is `0`, where

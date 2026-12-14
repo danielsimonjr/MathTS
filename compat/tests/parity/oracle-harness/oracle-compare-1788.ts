@@ -20,7 +20,7 @@ export const compatOf = (config: Record<string, unknown>): SweepLib =>
  * Data whose squared deviations leave the range of a double. The mathjs formula
  * overflows there: `variance([1e308, 1e308])` is Infinity. Since #1280 compat keeps
  * the native variance for data of finite numbers, which rescales such data, and
- * `compat/tests/std-variance.test.ts` pins that. These cases assert the correct value
+ * `compat/tests/statistics/std-variance.test.ts` pins that. These cases assert the correct value
  * (the two values are equal, so the variance is 0), not the mathjs one.
  */
 export const OVERFLOW_DATA =

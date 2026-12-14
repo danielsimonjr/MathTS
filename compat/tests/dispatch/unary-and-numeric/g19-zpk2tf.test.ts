@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BigNumber, type Complex } from '@danielsimonjr/mathts-core';
 import { zpk2tf as nativeZpk2tf } from '@danielsimonjr/mathts-functions';
 import { bignumber, typeOf, zpk2tf } from '../../../src/index.js';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 
 /**
  * #1589 — `zpk2tf` of a 2-D matrix produced `NaN + NaNi` where the mathjs 15.3.0 oracle

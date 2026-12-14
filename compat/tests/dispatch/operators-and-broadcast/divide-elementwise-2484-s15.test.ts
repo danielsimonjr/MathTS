@@ -8,8 +8,8 @@ import { all, create } from '../../../src/index.js';
 // Slice 15 (Refs #2484, Refs #1855): `divide`, `dotDivide`, `dotMultiply` and
 // `dotPow` declare the results that both runtimes return, instead of `unknown`.
 const fixtures = [
-  '../../divide-elementwise-2484-s15-type-consumer.mts',
-  '../../divide-elementwise-2484-s15-invalid.mts',
+  './divide-elementwise-2484-s15-type-consumer.mts',
+  './divide-elementwise-2484-s15-invalid.mts',
 ].map((file) => fileURLToPath(new URL(file, import.meta.url)));
 
 function tscErrors(file: string): string[] {

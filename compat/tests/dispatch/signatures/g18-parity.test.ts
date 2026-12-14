@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { create, all, type MathJsInstance as OracleInstance } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 import { pair } from '../../parity/oracle-harness/oracle.js';
 import { zeta as nativeZeta } from '@danielsimonjr/mathts-functions';
 

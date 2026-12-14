@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 // Challenge for PR #2728 (Refs #2484, Refs #1855); findings in
 // compat/docs/baseline/1855-07-issue-2484-s11-challenge.md.
 const invalid = fileURLToPath(
-  new URL('../../cube-cbrt-2484-s11-challenge-invalid.mts', import.meta.url)
+  new URL('./cube-cbrt-2484-s11-challenge-invalid.mts', import.meta.url)
 );
 
 function tscErrors(file: string): string[] {

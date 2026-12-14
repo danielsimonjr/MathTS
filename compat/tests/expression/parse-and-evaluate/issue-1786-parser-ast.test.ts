@@ -30,7 +30,7 @@ import {
   SEEDS,
   generate,
   numberLiterals,
-} from '../../parity/issue-1786-corpus.js';
+} from '../../parity/oracle-harness/issue-1786-corpus.js';
 
 interface CompiledLike {
   evaluate(scope?: unknown): unknown;

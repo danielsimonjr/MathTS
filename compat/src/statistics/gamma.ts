@@ -1,7 +1,7 @@
 /**
  * gamma and lgamma for the compat instance (#2669 part 1, gamma row: measured 2026-12-11 against
  * mathjs 15.3.0 over numbers, BigNumbers, Complex and collections). The kernels are native. The
- * adapter keeps four mathjs paths, each pinned in `tests/gamma-oracle-2669.test.ts`, because the
+ * adapter keeps four mathjs paths, each pinned in `tests/statistics/gamma-oracle-2669.test.ts`, because the
  * native kernels differ by design (they are more accurate): the reflection of a real argument
  * below 0.5 uses `sin(pi z)` of the rounded product, as mathjs does (gamma(-3.3) differs
  * in the last digit), a Complex with im != 0 runs the mathjs Lanczos on the compat Complex, a BigNumber factorial at or above 8 uses the mathjs product, which
@@ -28,7 +28,7 @@ const C = (re: number, im = 0): CompatComplexBase => new CompatComplexBase(re, i
 
 /**
  * mathjs gammaComplex: the native Complex kernel is more accurate and differs in the last digit
- * (pinned by `tests/gamma-challenge-2669.test.ts`), so the mathjs Lanczos runs on the compat
+ * (pinned by `tests/statistics/gamma-challenge-2669.test.ts`), so the mathjs Lanczos runs on the compat
  * Complex, whose sin/div/pow/exp follow complex.js.
  */
 function lanczosComplex(re: number, im: number): CoreComplex {
