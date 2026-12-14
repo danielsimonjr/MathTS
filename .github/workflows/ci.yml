@@ -331,7 +331,7 @@ jobs:
           node --test tools/test/functions-shard-partition.test.mjs
           node --test tools/test/coverage-suite-scope.test.mjs
           node --test tools/test/prepush-report.test.mjs
-          node --test compat/scripts/bun-test-batches.test.mjs compat/scripts/lcov-merge.test.mjs
+          node --test compat/scripts/test-runner/bun-test-batches.test.mjs compat/scripts/test-runner/lcov-merge.test.mjs
 
       - name: Source map backfill tests
         if: steps.changes.outputs.non_code != 'true'
@@ -385,9 +385,9 @@ jobs:
       - name: compat generated metadata checks
         if: steps.changes.outputs.non_code != 'true'
         run: |
-          node compat/scripts/gen-parity-names.mjs --check
-          node compat/scripts/gen-internal-names.mjs --check
-          node compat/scripts/gen-mathjs-help-docs.mjs --check
+          node compat/scripts/generators/gen-parity-names.mjs --check
+          node compat/scripts/generators/gen-internal-names.mjs --check
+          node compat/scripts/generators/gen-mathjs-help-docs.mjs --check
 
       - name: compat fast-instance test
         if: steps.changes.outputs.non_code != 'true'

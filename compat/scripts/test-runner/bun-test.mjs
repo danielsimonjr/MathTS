@@ -40,7 +40,7 @@ import {
 import { mergeLcov } from './lcov-merge.mjs';
 
 const scriptsDir = fileURLToPath(new URL('.', import.meta.url));
-const root = join(scriptsDir, '..');
+const root = join(scriptsDir, '..', '..');
 const testsDir = join(root, 'tests');
 const unary = join(testsDir, 'dispatch', 'unary-and-numeric', 'unary-fast-path.test.ts');
 const weightsPath = join(scriptsDir, 'bun-test-weights.json');

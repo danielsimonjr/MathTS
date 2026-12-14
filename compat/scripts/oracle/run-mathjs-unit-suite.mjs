@@ -5,7 +5,7 @@
  *
  * Usage:
  *   MATHJS_SOURCE_ROOT=/path/to/mathjs-15.3.0 \
- *     node compat/scripts/run-mathjs-unit-suite.mjs --out results.json \
+ *     node compat/scripts/oracle/run-mathjs-unit-suite.mjs --out results.json \
  *       [--file-timeout-ms 180000] [--jobs 1] [--only <substring>] [--baseline results.json]
  *
  * `MATHJS_SOURCE_ROOT` is as for `run-mathjs-unit-oracle.mjs`: the mathjs sources at tag
@@ -80,7 +80,7 @@ function parseArgs(argv) {
 
 const options = parseArgs(process.argv.slice(2));
 
-const compatDist = resolve(process.env.MATHTS_COMPAT_DIST ?? join(here, '../dist/index.js'));
+const compatDist = resolve(process.env.MATHTS_COMPAT_DIST ?? join(here, '../../dist/index.js'));
 if (!existsSync(compatDist)) fail(`compat dist not found: ${compatDist} (run the compat build)`);
 
 const mathjsRoot = process.env.MATHJS_SOURCE_ROOT;

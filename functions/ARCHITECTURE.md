@@ -4,7 +4,7 @@ This document records the accepted architectural decisions for `@danielsimonjr/m
 
 ## Hard constraint
 
-**`@danielsimonjr/mathts-compat` must remain drop-in compatible with `mathjs` 15.3.0.** After every refactor step, the compat test suite, the pinned MathJS unit suite, compat's entries in `tools/test/export-lock.json`, `compat/scripts/gen-parity-names.mjs --check`, and `compat/scripts/gen-internal-names.mjs --check` must stay green.
+**`@danielsimonjr/mathts-compat` must remain drop-in compatible with `mathjs` 15.3.0.** After every refactor step, the compat test suite, the pinned MathJS unit suite, compat's entries in `tools/test/export-lock.json`, `compat/scripts/generators/gen-parity-names.mjs --check`, and `compat/scripts/generators/gen-internal-names.mjs --check` must stay green.
 
 ## Layer model
 

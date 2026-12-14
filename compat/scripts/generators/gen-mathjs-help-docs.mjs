@@ -1,5 +1,5 @@
 // Pack the pinned MathJS embedded help catalog without repeating its field names.
-// Run: node compat/scripts/gen-mathjs-help-docs.mjs [--check]
+// Run: node compat/scripts/generators/gen-mathjs-help-docs.mjs [--check]
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,7 +8,7 @@ import { runGenerator } from './generated-file.mjs';
 const require = createRequire(import.meta.url);
 const mathjsDirectory = dirname(require.resolve('mathjs/package.json'));
 const output = fileURLToPath(
-  new URL('../src/help/mathjs-docs-15.3.0.generated.ts', import.meta.url)
+  new URL('../../src/help/mathjs-docs-15.3.0.generated.ts', import.meta.url)
 );
 
 // Eight tokens share a control byte. A set bit encodes a 12-bit backward distance

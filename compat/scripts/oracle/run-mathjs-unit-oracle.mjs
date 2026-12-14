@@ -4,7 +4,7 @@
  *
  * Usage:
  *   MATHJS_SOURCE_ROOT=/path/to/mathjs-15.3.0 \
- *     node compat/scripts/run-mathjs-unit-oracle.mjs <suite|all>
+ *     node compat/scripts/oracle/run-mathjs-unit-oracle.mjs <suite|all>
  *
  * Use `all` to check every manifest in a separate process, preserving suite isolation.
  *
@@ -77,7 +77,7 @@ if (!Object.hasOwn(MANIFESTS, suite)) {
 
 const manifest = JSON.parse(readFileSync(join(here, MANIFESTS[suite]), 'utf8'));
 
-const compatDist = resolve(process.env.MATHTS_COMPAT_DIST ?? join(here, '../dist/index.js'));
+const compatDist = resolve(process.env.MATHTS_COMPAT_DIST ?? join(here, '../../dist/index.js'));
 if (!existsSync(compatDist)) {
   console.error(`[oracle ${suite}] compat dist not found: ${compatDist} (run the compat build)`);
   process.exit(2);
