@@ -68,8 +68,8 @@ def inventory_core_types():
 
     for class_name, type_file in [
         ("Complex", "complex/complex.ts"),
-        ("Fraction", "fraction.ts"),
-        ("BigNumber", "bignumber.ts"),
+        ("Fraction", "fraction/fraction.ts"),
+        ("BigNumber", "bignumber/bignumber.ts"),
     ]:
         path = types_dir / type_file
         if not path.exists():

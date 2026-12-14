@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 it('keeps the sign of a negative input rounded to fixed-point zero', () => {
   expect(BigNumber.from('-0.001').toFixed(1)).toBe('-0.0');

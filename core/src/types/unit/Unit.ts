@@ -3,7 +3,7 @@ import { factory } from '../../factory-substrate/runtime/factory.js';
 import { jsonTagged } from '../json-tag.js';
 import { clone } from '../../collections/object.js';
 import { endsWith, hasOwnProperty, warnOnce, isPollutingKey } from '../../type-guards/shared.js';
-import { BigNumber as CoreBigNumber } from '../bignumber.js';
+import { BigNumber as CoreBigNumber } from '../bignumber/bignumber.js';
 import type {
   BaseUnitDef,
   BigNumberValue,

@@ -7,7 +7,7 @@
  * Oracle: decimal.js, whose sqrt and cbrt round the exact root once.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (v: string): BigNumber => BigNumber.parse(v);
 const nines = (n: number): string => '9'.repeat(n);

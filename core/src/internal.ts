@@ -17,7 +17,7 @@ export type {
 export * from './type-guards/is.js';
 export * from './numeric/number.js';
 export * from './text-format/radix-literal.js';
-export { decimalRoundingFromCode } from './types/bignumber.js';
+export { decimalRoundingFromCode } from './types/bignumber/bignumber.js';
 export * from './collections/object.js';
 export { hasOwnProperty, endsWith, warnOnce, memoize } from './type-guards/shared.js';
 export type { MemoizedFunction } from './type-guards/shared.js';

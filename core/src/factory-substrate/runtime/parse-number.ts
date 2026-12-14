@@ -1,6 +1,6 @@
 import { factory } from './factory.js';
-import type { BigNumber } from '../../types/bignumber.js';
-import type { Fraction } from '../../types/fraction.js';
+import type { BigNumber } from '../../types/bignumber/bignumber.js';
+import type { Fraction } from '../../types/fraction/fraction.js';
 
 const name = 'parseNumberWithConfig';
 const dependencies = ['config', '?bignumber', '?fraction'];

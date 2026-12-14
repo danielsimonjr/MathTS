@@ -32,7 +32,7 @@
  * decimal.js.
  */
 
-import { BigNumber as NativeBigNumber } from '../types/bignumber.js';
+import { BigNumber as NativeBigNumber } from '../types/bignumber/bignumber.js';
 import { integerSqrt } from './integer-sqrt.js';
 
 /** Exact decimal `s · c · 10^e` with `c >= 0`. */

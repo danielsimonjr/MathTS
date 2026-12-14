@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BigNumber, type RoundingMode } from '../../../../src/types/bignumber.js';
+import { BigNumber, type RoundingMode } from '../../../../src/types/bignumber/bignumber.js';
 
 it('uses rounded quotient parity for both signs at exact half-even ties', () => {
   const divisor = new BigNumber(3);

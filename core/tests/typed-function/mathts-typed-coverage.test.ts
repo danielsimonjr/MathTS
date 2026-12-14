@@ -18,8 +18,8 @@ import {
   type ConversionDef,
 } from '../../src/typed-function/mathts-typed';
 import { Complex } from '../../src/types/complex/complex';
-import { Fraction } from '../../src/types/fraction';
-import { BigNumber } from '../../src/types/bignumber';
+import { Fraction } from '../../src/types/fraction/fraction';
+import { BigNumber } from '../../src/types/bignumber/bignumber';
 
 function convert(from: string, to: string): (v: unknown) => unknown {
   const def = MATHTS_CONVERSIONS.find((c: ConversionDef) => c.from === from && c.to === to);

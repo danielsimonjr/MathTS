@@ -6,7 +6,7 @@
  * bigint sum that the test rounds in each rounding mode.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber, type RoundingMode } from '../../../../src/types/bignumber.js';
+import { BigNumber, type RoundingMode } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (s: string): BigNumber => BigNumber.parse(s);
 /** Both sides go through the same formatter, so `1e+5` and `100000` compare as equal values. */

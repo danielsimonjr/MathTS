@@ -61,8 +61,8 @@
         "core/src/type-guards/is.ts",
         "core/src/numeric/number.ts",
         "core/src/collections/object.ts",
-        "core/src/types/bignumber.ts",
-        "core/src/types/fraction.ts"
+        "core/src/types/bignumber/bignumber.ts",
+        "core/src/types/fraction/fraction.ts"
       ]
     },
     "assemblyscript_sources": {

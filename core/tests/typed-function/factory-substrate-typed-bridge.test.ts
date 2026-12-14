@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Complex } from '../../src/types/complex/complex.js';
-import { Fraction } from '../../src/types/fraction.js';
-import { BigNumber } from '../../src/types/bignumber.js';
+import { Fraction } from '../../src/types/fraction/fraction.js';
+import { BigNumber } from '../../src/types/bignumber/bignumber.js';
 import { registerNativeTypes as initTypeBridge } from '../../src/typed-function/type-bridge.js';
 
 describe('Typed Bridge', () => {

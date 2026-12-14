@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 it('converts binary fractions to exact decimal coefficients', () => {
   expect(BigNumber.fromBinaryFraction(3n, 2).toFixed()).toBe('0.75');

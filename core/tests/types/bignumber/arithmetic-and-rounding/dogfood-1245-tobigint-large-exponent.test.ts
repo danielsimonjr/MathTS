@@ -5,7 +5,7 @@
  * digits or more).
  */
 import { describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (s: string): BigNumber => BigNumber.parse(s);
 

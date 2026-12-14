@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 it.each([
   [Infinity, Infinity, Math.PI / 4],

@@ -5,7 +5,7 @@
  * Oracle: mpmath 1.3.0 (every constant below has 64 significant digits).
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (s: string): BigNumber => BigNumber.parse(s);
 /** Both sides go through the same formatter, so `1e+5` and `100000` compare as equal values. */

@@ -7,7 +7,7 @@
  * consumer that compares a BigNumber against a number literal (isPrime, quantiles, etc.).
  */
 import { describe, it, expect } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (v: string | number): BigNumber =>
   typeof v === 'number' ? BigNumber.fromNumber(v) : BigNumber.parse(v);

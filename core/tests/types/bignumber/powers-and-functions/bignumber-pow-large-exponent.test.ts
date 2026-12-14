@@ -7,7 +7,7 @@
  * Oracle: mpmath 1.3.0, rounded half up to the precision.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (s: string): BigNumber => BigNumber.parse(s);
 

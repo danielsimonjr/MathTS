@@ -127,7 +127,7 @@ test('control: tests, documents and paths outside the packages are not reads', (
 });
 
 test('control: a name in a comment, a test title or a prefix is not an input', () => {
-  // The shape of core/tests/dist-public-api.test.ts: the package is named in a doc comment with
+  // The shape of core/tests/public-api/dist-public-api.test.ts: the package is named in a doc comment with
   // backticks and in a test title, and the test imports only its own dist.
   const text = [
     ' * and was not rebuilt before publish. Downstream `@danielsimonjr/mathts-functions`',

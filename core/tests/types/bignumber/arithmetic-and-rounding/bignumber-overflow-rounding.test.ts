@@ -4,7 +4,7 @@
  * `#allocate` returned. The result is Infinity, as for an operand that fits the precision.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 afterEach(() => BigNumber.resetConfig());
 

@@ -6,7 +6,7 @@
  * or BigNumber exponent as an integer and returned a wrong value (`2 ** 0.5` gave 1).
  */
 import { afterEach, describe, it, expect } from 'vitest';
-import { BigNumber } from '../../../../src/types/bignumber.js';
+import { BigNumber } from '../../../../src/types/bignumber/bignumber.js';
 
 const bn = (v: string | number): BigNumber =>
   typeof v === 'number' ? BigNumber.fromNumber(v) : BigNumber.parse(v);
