@@ -384,7 +384,7 @@ export interface MathInstance, MathJSConfig
 ```
 
 Intentionally reimplements some homonyms to guarantee mathjs behavior (guarded by
-`compat/tests/parity-oracle.test.ts` pinning compat ≡ mathjs/numpy). Single-arg `zeros(n)`/`ones(n)` return a
+`compat/tests/parity/oracle-harness/parity-oracle.test.ts` pinning compat ≡ mathjs/numpy). Single-arg `zeros(n)`/`ones(n)` return a
 length-`n` vector (mathjs parity). Depends on `core`, `matrix`, `parallel`, `functions`.
 
 `create(all, config)` seeds a per-instance config record and wraps surfaced methods with

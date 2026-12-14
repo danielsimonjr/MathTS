@@ -203,7 +203,7 @@ DECISION 1 the `compat.zeros(n)/ones(n)` mathjs-parity bug (below). **`TRUE_DUPL
   `zeros(n)`/`ones(n)` now return a length-`n` **vector** matching mathjs (`math.zeros(3).toArray()` ===
   `[0,0,0]`, size `[3]`), instead of the former n×n square (`cols ?? rows`). Two-arg `zeros(r,c)`/`ones(r,c)`
   keeps the r×c DenseMatrix. matrix's DenseMatrix is strictly 2-D, so the vector case returns a `number[]`.
-  Pinned in `compat/tests/parity-oracle.test.ts` (the test that formerly pinned the square bug now asserts
+  Pinned in `compat/tests/parity/oracle-harness/parity-oracle.test.ts` (the test that formerly pinned the square bug now asserts
   mathjs parity). Public behavior change → warrants a **compat release**.
 
 ## 6. Closing tail slice — **RESOLVED 2026-07-18 (`TRUE_DUPLICATE` 89 → 12)**
@@ -229,7 +229,7 @@ caps = 4, §1 `qr` = 1) — since resolved in §7 above. Dispositions:
     `isNumeric`/`isInteger`/`factorial`/`concat`/`filter`/`flatten`/`forEach`/`map`/`reshape`/`resize`/
     `squeeze`) — guarded functions≡core≡oracle by `functions/tests/gap-factory-core-parity.test.ts`.
   - compat homonyms (`zeros`/`ones`/`size`/`matrix`/`identity`/`bignumber`/`fraction`/`sparse`/`complex`/
-    `e`/`pi`/`phi`/`tau`) — guarded by `compat/tests/parity-oracle.test.ts` (extended).
+    `e`/`pi`/`phi`/`tau`) — guarded by `compat/tests/parity/oracle-harness/parity-oracle.test.ts` (extended).
 - **Coherent-but-unreferenced accelerator → allowlisted, NOT deleted** ([[feedback-dont-auto-delete-coherent-api]]):
   the matrix WASM-FFT bridge (`matrix/src/backends/wasm/fft-wasm.ts`: `fft`/`ifft`/`rfft`/`convolve`) — a
   coherent split-`Float64Array` accelerator module, currently unreferenced from matrix's public surface but

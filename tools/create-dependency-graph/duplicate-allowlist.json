@@ -294,7 +294,7 @@
     {
       "names": ["det", "conj", "re", "im", "arg", "acos", "asin", "atan", "atan2"],
       "filesGlob": ["compat/src/factories/shims.ts"],
-      "reason": "compat intentionally pins mathjs semantics independently of the functions/core twins (self-contained 2\u00d72/3\u00d73/LU det; Math.* trig wrappers; Complex-method conj/re/im/arg) \u2014 a divergent compat impl is exactly how a past 10^6\u00d7 variance bug hid, so this is NOT rubber-stamped: guarded by compat/tests/parity-oracle.test.ts, which anchors each to the numpy oracle AND cross-checks compat.X \u2261 functions.X (all three agree to full double precision today). The std and variance twins are gone: compat delegates to the functions implementations (#1280), because a copy without the subnormal and overflow rescue is exactly how the std of data of order 1e-170 came back 0. 2026-07 dedup campaign, compat-parity slice."
+      "reason": "compat intentionally pins mathjs semantics independently of the functions/core twins (self-contained 2\u00d72/3\u00d73/LU det; Math.* trig wrappers; Complex-method conj/re/im/arg) \u2014 a divergent compat impl is exactly how a past 10^6\u00d7 variance bug hid, so this is NOT rubber-stamped: guarded by compat/tests/parity/oracle-harness/parity-oracle.test.ts, which anchors each to the numpy oracle AND cross-checks compat.X \u2261 functions.X (all three agree to full double precision today). The std and variance twins are gone: compat delegates to the functions implementations (#1280), because a copy without the subnormal and overflow rescue is exactly how the std of data of order 1e-170 came back 0. 2026-07 dedup campaign, compat-parity slice."
     },
     {
       "names": [
@@ -528,7 +528,7 @@
     {
       "names": ["zeros", "ones", "size", "matrix", "identity", "bignumber", "fraction", "sparse"],
       "filesGlob": ["compat/src/factories/shims.ts", "functions/src/factories/index.ts"],
-      "reason": "compat mathjs-API shim (compat/src/factories/shims.ts) vs the functions mathjs factory (functions/src/factories/index.ts) \u2014 self-contained independent bodies with DIFFERENT return types (compat matrix constructors return DenseMatrix; functions return arrays / mathjs types; matrix/src/typed-operations.ts is the auto-tagged DISPATCH_VARIANT). compat's zeros/ones(n) return a length-n VECTOR matching mathjs (single-arg), and zeros/ones(r,c) an r\u00d7c matrix (fixed 2026-07-18 floor-decisions slice \u2014 formerly an n\u00d7n square, which diverged from mathjs). Guarded by compat/tests/parity-oracle.test.ts (each pinned to the mathjs/numpy oracle). 2026-07 dedup campaign."
+      "reason": "compat mathjs-API shim (compat/src/factories/shims.ts) vs the functions mathjs factory (functions/src/factories/index.ts) \u2014 self-contained independent bodies with DIFFERENT return types (compat matrix constructors return DenseMatrix; functions return arrays / mathjs types; matrix/src/typed-operations.ts is the auto-tagged DISPATCH_VARIANT). compat's zeros/ones(n) return a length-n VECTOR matching mathjs (single-arg), and zeros/ones(r,c) an r\u00d7c matrix (fixed 2026-07-18 floor-decisions slice \u2014 formerly an n\u00d7n square, which diverged from mathjs). Guarded by compat/tests/parity/oracle-harness/parity-oracle.test.ts (each pinned to the mathjs/numpy oracle). 2026-07 dedup campaign."
     },
     {
       "names": ["fix", "isPositive", "isNegative", "isInteger"],
@@ -544,7 +544,7 @@
         "matrix/src/typed-operations.ts",
         "matrix/src/types/dense/arithmetic.ts"
       ],
-      "reason": "cross-package arithmetic homonyms: compat/src/factories/shims.ts is the mathjs shim; arithmetic/src/arithmetic.ts is the mathTyped dispatch surface (pre-dispatch scalar guard wrapper in G03 does not change the contract); matrix/ exposes DenseMatrix ops and typed-operations DISPATCH_VARIANT; integer-poly.add is polynomial-ring addition, not scalar add. Distinct-by-domain; parity pinned in compat/tests/parity-oracle.test.ts and functions/tests/dogfood-g03-null-scalar-dispatch.test.ts."
+      "reason": "cross-package arithmetic homonyms: compat/src/factories/shims.ts is the mathjs shim; arithmetic/src/arithmetic.ts is the mathTyped dispatch surface (pre-dispatch scalar guard wrapper in G03 does not change the contract); matrix/ exposes DenseMatrix ops and typed-operations DISPATCH_VARIANT; integer-poly.add is polynomial-ring addition, not scalar add. Distinct-by-domain; parity pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts and functions/tests/dogfood-g03-null-scalar-dispatch.test.ts."
     },
     {
       "names": ["transpose"],
@@ -554,17 +554,17 @@
         "matrix/src/operations/common.ts",
         "matrix/src/types/dense/arithmetic.ts"
       ],
-      "reason": "same name, different functions: compat/src/factories/shims.ts's transpose flips a mathjs number[][]; arithmetic/src/arithmetic.ts's transpose(data: Float64Array, rows, cols) is the async PARALLEL ComputePool primitive; matrix/src/operations/common.ts + matrix/src/types/dense/arithmetic.ts are the DenseMatrix transpose op/method (matrix/src/typed-operations.ts is the auto-tagged DISPATCH_VARIANT). Distinct signatures/domains. compat's array transpose pinned to the numpy .T oracle in compat/tests/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different functions: compat/src/factories/shims.ts's transpose flips a mathjs number[][]; arithmetic/src/arithmetic.ts's transpose(data: Float64Array, rows, cols) is the async PARALLEL ComputePool primitive; matrix/src/operations/common.ts + matrix/src/types/dense/arithmetic.ts are the DenseMatrix transpose op/method (matrix/src/typed-operations.ts is the auto-tagged DISPATCH_VARIANT). Distinct signatures/domains. compat's array transpose pinned to the numpy .T oracle in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["complex"],
       "filesGlob": ["compat/src/factories/shims.ts", "functions/src/signal/fft.ts"],
-      "reason": "the Complex constructor homonym: compat/src/factories/shims.ts's complex(re,im) is the compat factory; functions/src/signal/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "reason": "the Complex constructor homonym: compat/src/factories/shims.ts's complex(re,im) is the compat factory; functions/src/signal/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["e", "pi", "phi", "tau"],
       "filesGlob": ["compat/src/factories/shims.ts"],
-      "reason": "trivial mathematical constants (Math.PI / Math.E / 2\u03c0 / golden ratio): compat/src/factories/shims.ts's public copies vs core/src/kernels/number/constants.ts's plain-number internal copies (left canonical; not re-exported from the functions index). Pinned to closed-form oracles in compat/tests/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "reason": "trivial mathematical constants (Math.PI / Math.E / 2\u03c0 / golden ratio): compat/src/factories/shims.ts's public copies vs core/src/kernels/number/constants.ts's plain-number internal copies (left canonical; not re-exported from the functions index). Pinned to closed-form oracles in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["fft", "ifft"],
@@ -698,7 +698,7 @@
         "usolveAll"
       ],
       "filesGlob": ["compat/src/linear-algebra/**"],
-      "reason": "#1791 / #1843: compat/src/linear-algebra/ is the mathjs 15.3.0 linear-algebra factory graph ported in compat (the factories of qr, lup, slu, the solvers, det, inv, pinv, eigs, schur, sqrtm, expm, norm, lyap, sylvester, dot, kron, divide, multiply, pow and the complex.js scalar functions they call), dispatched by typed-function 4.2.1, and its named exports (named.ts, the functions of that graph under the default config). The digits of a decomposition follow from the algorithm and the scalar functions, so compat runs the mathjs algorithm while the native packages keep their own (critical libraries are not changed to match mathjs). Replaces the G10 compat/src/mathjs-eigs/ port (#1561). Guarded by compat/tests/linalg-oracle-1791*.test.ts against the live mathjs 15.3.0 package."
+      "reason": "#1791 / #1843: compat/src/linear-algebra/ is the mathjs 15.3.0 linear-algebra factory graph ported in compat (the factories of qr, lup, slu, the solvers, det, inv, pinv, eigs, schur, sqrtm, expm, norm, lyap, sylvester, dot, kron, divide, multiply, pow and the complex.js scalar functions they call), dispatched by typed-function 4.2.1, and its named exports (named.ts, the functions of that graph under the default config). The digits of a decomposition follow from the algorithm and the scalar functions, so compat runs the mathjs algorithm while the native packages keep their own (critical libraries are not changed to match mathjs). Replaces the G10 compat/src/mathjs-eigs/ port (#1561). Guarded by compat/tests/linear-algebra/solvers-and-products/linalg-oracle-1791*.test.ts against the live mathjs 15.3.0 package."
     },
     {
       "names": ["Parser"],

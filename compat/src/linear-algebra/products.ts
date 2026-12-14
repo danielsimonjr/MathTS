@@ -4,7 +4,7 @@
  * `dot` and `kron` delegate to native kernels of `@danielsimonjr/mathts-functions`
  * (`orderedDenseDot`, `orderedSparseDot`, `createKronArrayKernel`); these factories keep only
  * the mathjs signatures and dimension errors. #2669 part 1 measured them identical to mathjs
- * 15.3.0 (values, types, -0 and errors), pinned by `tests/kron-dot-oracle-2669.test.ts`.
+ * 15.3.0 (values, types, -0 and errors), pinned by `tests/linear-algebra/solvers-and-products/kron-dot-oracle-2669.test.ts`.
  *
  * `slu` runs the CSparse port of the functions package (`csSqr`, `csLu`) against the scalar
  * functions of the scope, and reads the result as mathjs does: a singular matrix makes `csLu`
@@ -14,7 +14,7 @@
  * 2026-12-11, 24 of 104 calls over 13 inputs x 8 order/threshold pairs): native throws a
  * `NumericError` for a singular matrix and a `RangeError` for a rectangular one where mathjs
  * throws the TypeError above, and rejects Fraction entries. Pinned by
- * `tests/slu-oracle-2669.test.ts`.
+ * `tests/linear-algebra/solvers-and-products/slu-oracle-2669.test.ts`.
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { orderedDenseDot, orderedSparseDot } from '@danielsimonjr/mathts-functions/internal/dot';

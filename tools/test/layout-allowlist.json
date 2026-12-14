@@ -40,6 +40,10 @@
         "functions/src/wasm/bitwise"
       ]
     },
+    "chain": {
+      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); functions/src/type/chain is the functions Chain type factory. Same domain name, one per package.",
+      "paths": ["compat/tests/instance/chain", "functions/src/type/chain"]
+    },
     "combinatorics": {
       "reason": "Embedded help mirrors the combinatorics factories.",
       "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
@@ -134,9 +138,10 @@
       "paths": ["functions", "tools/benchmark/functions"]
     },
     "geometry": {
-      "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name.",
+      "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests.",
       "paths": [
         "compat/src/geometry",
+        "compat/tests/geometry",
         "expression/src/embeddedDocs/function/geometry",
         "functions/src/geometry",
         "functions/tests/geometry"
@@ -150,6 +155,10 @@
       "reason": "The GPU package, matrix backend, backend tests and benchmarks share the GPU name.",
       "paths": ["gpu", "matrix/src/backends/gpu", "matrix/tests/gpu", "tools/benchmark/gpu"]
     },
+    "help": {
+      "reason": "Tests mirror compat's mathjs help and embedded-docs adapters; compat/tests/help mirrors compat/src/help and holds its tests.",
+      "paths": ["compat/src/help", "compat/tests/help"]
+    },
     "helpers": {
       "reason": "Each package owns its test helpers directory.",
       "paths": [
@@ -161,14 +170,23 @@
         "matrix/tests/helpers"
       ]
     },
+    "instance": {
+      "reason": "Tests mirror compat's mathjs instance implementation; compat/tests/instance mirrors compat/src/instance.",
+      "paths": ["compat/src/instance", "compat/tests/instance"]
+    },
+    "linear-algebra": {
+      "reason": "Tests mirror compat's mathjs linear-algebra factory graph; compat/tests/linear-algebra mirrors compat/src/linear-algebra and holds its tests.",
+      "paths": ["compat/src/linear-algebra", "compat/tests/linear-algebra"]
+    },
     "logical": {
       "reason": "Embedded help mirrors the logical factories.",
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
     },
     "matrix": {
-      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name.",
+      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests.",
       "paths": [
         "compat/src/matrix",
+        "compat/tests/matrix",
         "core/src/types/matrix",
         "core/tests/types/matrix",
         "expression/src/embeddedDocs/function/matrix",
@@ -236,6 +254,10 @@
       "reason": "Each package owns its test security directory.",
       "paths": ["expression/tests/security", "functions/tests/security", "matrix/tests/security"]
     },
+    "serialization": {
+      "reason": "Tests mirror compat's mathjs JSON serialization; compat/tests/serialization mirrors compat/src/serialization and holds its tests.",
+      "paths": ["compat/src/serialization", "compat/tests/serialization"]
+    },
     "set": {
       "reason": "Embedded help mirrors the set factories.",
       "paths": ["expression/src/embeddedDocs/function/set", "functions/src/set"]
@@ -251,8 +273,8 @@
       ]
     },
     "sparse": {
-      "reason": "Algebra owns the CSparse port and matrix owns sparse matrix tests.",
-      "paths": ["functions/src/algebra/sparse", "matrix/tests/sparse"]
+      "reason": "Algebra owns the CSparse port, matrix owns sparse matrix tests, and compat/tests/matrix/sparse holds the tests of compat's mathjs SparseMatrix adapters.",
+      "paths": ["compat/tests/matrix/sparse", "functions/src/algebra/sparse", "matrix/tests/sparse"]
     },
     "special": {
       "reason": "Embedded help mirrors the special functions, and the WASM bridge adapts their operations.",
