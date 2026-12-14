@@ -63,7 +63,8 @@ export default defineConfig({
     // `bun run test` runs that and then this config. The former glob over every
     // `*/tests` directory ran all packages a second time, under vitest, whatever
     // runner the package declares, and it made a CLI filter such as
-    // `vitest run tests/wasm/` also pick up `matrix/tests/wasm/**`.
+    // `vitest run tests/wasm/` also pick up `matrix/tests/wasm/**` (the matrix WASM tests,
+    // now under `matrix/tests/backends/wasm/`).
     include: [
       'tests/docs/**/*.test.ts',
       'tests/integration/**/*.test.ts',

@@ -73,10 +73,6 @@
         "docs/reports/2026-11-25-six-system-parity/data"
       ]
     },
-    "decomposition": {
-      "reason": "Matrix decomposition tests and algebra factories belong to separate packages.",
-      "paths": ["functions/src/algebra/decomposition", "matrix/tests/decomposition"]
-    },
     "docs": {
       "reason": "Repository and compat documentation have a dedicated test suite.",
       "paths": ["compat/docs", "docs", "tests/docs"]
@@ -147,7 +143,7 @@
     },
     "gpu": {
       "reason": "The GPU package, matrix backend, backend tests and benchmarks share the GPU name.",
-      "paths": ["gpu", "matrix/src/backends/gpu", "matrix/tests/gpu", "tools/benchmark/gpu"]
+      "paths": ["gpu", "matrix/src/backends/gpu", "tools/benchmark/gpu"]
     },
     "helpers": {
       "reason": "Each package owns its test helpers directory.",
@@ -216,6 +212,10 @@
     "probability": {
       "reason": "Embedded help mirrors the probability factories.",
       "paths": ["expression/src/embeddedDocs/function/probability", "functions/src/probability"]
+    },
+    "public-api": {
+      "reason": "Each package keeps its package-level tests (public API smoke, built entry checks) in its own tests/public-api directory.",
+      "paths": ["core/tests/public-api", "matrix/tests/public-api"]
     },
     "relational": {
       "reason": "Embedded help mirrors the relational factories.",
@@ -323,7 +323,6 @@
       "paths": [
         "functions/src/wasm",
         "matrix/src/backends/wasm",
-        "matrix/tests/wasm",
         "tests/wasm",
         "tools/benchmark/wasm"
       ]

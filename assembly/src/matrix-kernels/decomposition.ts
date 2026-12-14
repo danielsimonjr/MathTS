@@ -286,7 +286,7 @@ export function matrix_qr_decompose(
 
   // NOTE: q_out is stored as `Q^T` (Householder reflectors applied from
   // the left to the identity), so `Q^T * R = A`. The matrix-package
-  // QR API documents this — see matrix/tests/wasm/accuracy.test.ts and
+  // QR API documents this — see matrix/tests/backends/wasm/accuracy.test.ts and
   // `WASMBackend.qrDecompositionJS` (the JS reference) for the same
   // convention. Callers wanting Q itself should transpose q_out.
 
