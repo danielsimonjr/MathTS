@@ -4,14 +4,14 @@
  * (`createMap`/`createEmptyMap`/`toObject`/`assign`).
  *
  * Consolidated onto core: the implementation lives once in
- * `@danielsimonjr/mathts-core/internal` (see `core/src/map.ts` and the
+ * `@danielsimonjr/mathts-core/internal` (see `core/src/collections/map.ts` and the
  * `project-all-libraries-build-on-core` principle). Thin re-export so existing
  * `../utils/map.js` imports keep working while the single source of truth lives
  * in core. Proven equivalent to the prior local copy (and to `functions`'s copy)
  * via a fast-check property harness before the redirect — see
  * `functions/tests/dedup-bucketB-equivalence.test.ts`.
  *
- * TWO divergences were found and reconciled onto core (see `core/src/map.ts`'s
+ * TWO divergences were found and reconciled onto core (see `core/src/collections/map.ts`'s
  * header for the full writeup):
  *  1. `[Symbol.iterator]` — THIS package's prior copy assigned it dynamically via
  *     a type-erasing cast, which type-checked but was a latent `implements Map<K,

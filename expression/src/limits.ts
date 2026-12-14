@@ -1,7 +1,7 @@
 /**
  * Caps for untrusted expression text and hand-built trees.
  * Chosen by the measurement in expression/tests/security/limits.test.ts.
- * They are finite on purpose. ConfigOptions in core/src/config.ts is not extended.
+ * They are finite on purpose. ConfigOptions in core/src/config/config.ts is not extended.
  */
 export const MAX_EXPRESSION_LENGTH = 1_000_000;
 

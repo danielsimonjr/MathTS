@@ -1,5 +1,5 @@
 import { isArray, isMatrix, isString, typeOf } from './factory-guards.js';
-import { clone } from '../object.js';
+import { clone } from '../collections/object.js';
 import { factory } from '../factory.js';
 import type {
   DenseMatrixData,

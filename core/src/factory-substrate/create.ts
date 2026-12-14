@@ -45,9 +45,9 @@ import {
   isUndefined,
   isUnit,
 } from './factory-guards.js';
-import { deepFlatten, isLegacyFactory } from '../object.js';
-import { isObjectWrappingMap } from '../map.js';
-import { DEFAULT_CONFIG, type ConfigOptions } from '../config.js';
+import { deepFlatten, isLegacyFactory } from '../collections/object.js';
+import { isObjectWrappingMap } from '../collections/map.js';
+import { DEFAULT_CONFIG, type ConfigOptions } from '../config/config.js';
 
 // Re-export ConfigOptions for backward compatibility
 export type { ConfigOptions };

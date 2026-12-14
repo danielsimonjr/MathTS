@@ -58,9 +58,9 @@
       "pathPrefixes": ["core/src/types/matrix/", "core/src/kernels/number/"],
       "exactPaths": [
         "core/src/factory.ts",
-        "core/src/is.ts",
-        "core/src/number.ts",
-        "core/src/object.ts",
+        "core/src/type-guards/is.ts",
+        "core/src/numeric/number.ts",
+        "core/src/collections/object.ts",
         "core/src/types/bignumber.ts",
         "core/src/types/fraction.ts"
       ]

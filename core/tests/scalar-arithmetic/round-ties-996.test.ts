@@ -17,11 +17,11 @@ import {
   roundNumberTol,
   roundNumberTolExact,
   roundNumberWide,
-} from '../src/number.js';
-import { round } from '../src/scalar-arithmetic/scalar.js';
-import { BigNumber } from '../src/types/bignumber.js';
-import { Complex } from '../src/types/complex.js';
-import { Fraction } from '../src/types/fraction.js';
+} from '../../src/numeric/number.js';
+import { round } from '../../src/scalar-arithmetic/scalar.js';
+import { BigNumber } from '../../src/types/bignumber.js';
+import { Complex } from '../../src/types/complex.js';
+import { Fraction } from '../../src/types/fraction.js';
 
 const REL = 1e-12;
 const ABS = 1e-15;

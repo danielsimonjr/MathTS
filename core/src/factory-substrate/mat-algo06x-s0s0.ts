@@ -1,6 +1,6 @@
 import { factory } from '../factory.js';
 import { DimensionError } from '../error/index.js';
-import { scatter } from '../collection.js';
+import { scatter } from '../collections/collection.js';
 import type {
   DataType,
   MatrixValue,

@@ -1,4 +1,4 @@
-import { isInteger } from '../../number.js';
+import { isInteger } from '../../numeric/number.js';
 
 /**
  * Return the bitwise AND `x & y` of two integers.

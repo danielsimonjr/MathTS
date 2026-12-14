@@ -37,7 +37,7 @@ import {
  * NOTE: the `bignumber/formatter` section was retired once both packages' local
  * copies became thin re-export shims of core and were deleted — pinning a shim
  * against the core it re-exports is a museum piece. Core's formatter is now unit-
- * covered directly by `core/tests/bignumber-formatter.test.ts`.
+ * covered directly by `core/tests/types/bignumber/format/bignumber-formatter.test.ts`.
  */
 
 // ---------------------------------------------------------------------------

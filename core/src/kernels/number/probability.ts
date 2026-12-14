@@ -1,4 +1,4 @@
-import { isInteger } from '../../number.js';
+import { isInteger } from '../../numeric/number.js';
 import { product } from './product.js';
 import { sinPiScalar } from './trigonometry.js';
 

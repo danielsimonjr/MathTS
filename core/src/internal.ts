@@ -9,22 +9,26 @@
  * helpers shared across the monorepo. See the `project-all-libraries-build-on-core`
  * principle: keep the implementation in the standard layer once and let it propagate.
  */
-export type { WasmMemoryHandle, CompiledWasmModule, AbortSignalLike } from './platform-types.js';
-export * from './is.js';
-export * from './number.js';
-export * from './radix-literal.js';
+export type {
+  WasmMemoryHandle,
+  CompiledWasmModule,
+  AbortSignalLike,
+} from './platform/platform-types.js';
+export * from './type-guards/is.js';
+export * from './numeric/number.js';
+export * from './text-format/radix-literal.js';
 export { decimalRoundingFromCode } from './types/bignumber.js';
-export * from './object.js';
-export { hasOwnProperty, endsWith, warnOnce, memoize } from './shared.js';
-export type { MemoizedFunction } from './shared.js';
+export * from './collections/object.js';
+export { hasOwnProperty, endsWith, warnOnce, memoize } from './type-guards/shared.js';
+export type { MemoizedFunction } from './type-guards/shared.js';
 
 // mathjs-compatible tolerance/matrix/number config (ConfigOptions/DEFAULT_CONFIG),
 // shared by the factory substrate and its hosts. Distinct from — and NOT to be
 // confused with — the publicly-exported `MathTSConfig`/`DEFAULT_CONFIG` from
 // `./factory/factory.ts` (the factory-registry/backend-routing config); the two
 // serve different subsystems and are intentionally NOT merged.
-export type { ConfigOptions } from './config.js';
-export { DEFAULT_CONFIG } from './config.js';
+export type { ConfigOptions } from './config/config.js';
+export { DEFAULT_CONFIG } from './config/config.js';
 
 // Error classes (Bucket B, commit 1), consolidated from the 2-3 way duplicated
 // copies formerly in expression/src/error/ (base, DimensionError, IndexError)
@@ -88,7 +92,7 @@ export type {
 export * from './factory.js';
 
 // Generic-value string formatting, consolidated from expression/src/utils/string.ts
-// and functions/src/utils/string.ts. Aliased to `formatGeneric` because `./number.js`
+// and functions/src/utils/string.ts. Aliased to `formatGeneric` because `./numeric/number.js`
 // already exports a `format` (for plain numbers) from this same barrel via `export *`
 // above — an unaliased `export *` here would collide (TS2308).
 export {
@@ -97,11 +101,11 @@ export {
   escape,
   compareText,
   type GeneralFormatOptions,
-} from './string.js';
+} from './text-format/string.js';
 
 // BigNumber (decimal.js-shaped) formatting, consolidated from
 // expression/src/utils/bignumber/formatter.ts and functions/src/utils/bignumber/formatter.ts.
-// Aliased for the same reason as the string formatter above: `./number.js` already exports
+// Aliased for the same reason as the string formatter above: `./numeric/number.js` already exports
 // `format`/`toEngineering`/`toExponential`/`toFixed` for plain numbers.
 export {
   format as formatBigNumber,
@@ -109,7 +113,7 @@ export {
   toExponential as toExponentialBigNumber,
   toFixed as toFixedBigNumber,
   type BigNumberValue,
-} from './bignumber-formatter.js';
+} from './text-format/bignumber-formatter.js';
 
 // Unit factory type contract (relocated here as the Unit merges into core; consumed
 // by the mathjs-derived Unit while it still lives in the functions package).
@@ -200,7 +204,7 @@ export const unitDependencies = defaultUnitDependencies({
 // generic `clone`/`get` already exported above. Aliased below to keep every name
 // in this barrel unambiguous; collection.ts's `deepMap`/`deepForEach` keep the
 // plain names since they are the ones most call sites want (Matrix-aware).
-export type { NestedArray, IdentifiedValue } from './array.js';
+export type { NestedArray, IdentifiedValue } from './collections/array.js';
 export {
   arraySize,
   isEmpty2DSize,
@@ -235,7 +239,7 @@ export {
   deepMap as deepMapArray,
   deepForEach as deepForEachArray,
   clone as cloneArray,
-} from './array.js';
+} from './collections/array.js';
 
 export {
   containsCollections,
@@ -244,8 +248,8 @@ export {
   reduce,
   scatter,
   validateDimension,
-} from './collection.js';
-export { _switch } from './switch.js';
+} from './collections/collection.js';
+export { _switch } from './collections/transpose-2d.js';
 
 export {
   ObjectWrappingMap,
@@ -255,14 +259,14 @@ export {
   toObject,
   assign as assignMap,
   isObjectWrappingMap,
-} from './map.js';
+} from './collections/map.js';
 
 // Shared WASM-loader type shapes, consolidated from the byte-identical copies
 // formerly in functions/src/wasm/WasmLoader.ts + integrity.ts and
 // matrix/src/backends/WasmLoader.ts + wasm/integrity.ts (see
 // docs/Architecture/duplicate-symbols.json). `CompiledWasmModule` itself stays local to
 // each package — it genuinely differs (package-scoped ABI subsets).
-export type { LoadingMetrics, WasmManifest } from './types/wasm-loader.js';
+export type { LoadingMetrics, WasmManifest } from './platform/wasm-loader-types.js';
 
 // Shared WASM-loader RUNTIME logic (SHA-384 integrity verification + packaged
 // artifact path resolution), consolidated from the byte-identical `integrity.ts`
@@ -287,10 +291,10 @@ export {
   translateWasmAbort,
   guardWasmAborts,
   WasmModuleLoader,
-} from './wasm-loader.js';
+} from './platform/wasm-loader.js';
 
-export { allocAsHeader } from './wasm-as-header.js';
-export { importModule } from './node-module-import.js';
+export { allocAsHeader } from './platform/wasm-as-header.js';
+export { importModule } from './platform/node-module-import.js';
 
 // Power-of-2 scaling for kernels that square their entries, shared by matrix and functions (#1104, #1122).
 export {
@@ -305,8 +309,8 @@ export {
   entryRange,
   allFinite,
   withPow2Scale,
-} from './pow2-scale.js';
-export type { EntryRange } from './pow2-scale.js';
+} from './numeric/pow2-scale.js';
+export type { EntryRange } from './numeric/pow2-scale.js';
 // Allocation-free complex division and reciprocal: the kernels behind `Complex.divide` and
 // `Complex.inverse`, for code that keeps complex numbers as plain `{ re, im }` pairs.
 export { complexDivideParts, complexInverseParts } from './types/complex-kernels.js';
@@ -331,7 +335,7 @@ export {
   setJsonTypeKey,
 } from './json-tag.js';
 export type { JsonTagged, JsonTypeKey, JsonTypeTag } from './json-tag.js';
-export { notSquareError } from './square-error.js';
+export { notSquareError } from './error/square-error.js';
 
 export {
   isUnaryCollectionCallback,

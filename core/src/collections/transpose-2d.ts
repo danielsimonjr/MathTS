@@ -1,5 +1,5 @@
 /**
- * Transpose a 2D array. Used by `core/src/collection.ts` `_reduce` and by
+ * Transpose a 2D array. Used by `core/src/collections/collection.ts` `_reduce` and by
  * `functions` `mapSlices` (imported from `@danielsimonjr/mathts-core/internal`).
  * @private
  */

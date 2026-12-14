@@ -21,8 +21,8 @@ import {
   isFraction,
   isBigNumber,
   isMatrix,
-} from '../src/index.js';
-import { typeOf } from '../src/is.js';
+} from '../../src/index.js';
+import { typeOf } from '../../src/type-guards/is.js';
 
 describe('typeOf — canonical names for core numeric types (bundler-mangling proof)', () => {
   it('returns the merge/dispatch names, not the (possibly mangled) constructor name', () => {

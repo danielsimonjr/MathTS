@@ -27,7 +27,11 @@ import {
   complexSqrtParts,
   logAbs,
 } from './complex-kernels.js';
-import { format as formatNumber, normalizeFormatOptions, type FormatOptions } from '../number.js';
+import {
+  format as formatNumber,
+  normalizeFormatOptions,
+  type FormatOptions,
+} from '../numeric/number.js';
 import type { Scalar, IComplex } from './interfaces.js';
 import { COMPLEX_BRAND, defineTypeMarkers } from './type-marker.js';
 import { jsonTagged, type JsonTagged } from '../json-tag.js';

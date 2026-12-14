@@ -7,8 +7,8 @@ import { captureStack, formatErrorMessage, type ErrorCode } from './messages.js'
  * exposed via the `@danielsimonjr/mathts-core/internal` subpath. `expression/src/error/
  * IndexError.ts` and `functions/src/error/IndexError.ts` are now thin re-export shims
  * of this class — an `IndexError` thrown in one package is `instanceof IndexError`
- * in any other, since there is only ever one class identity. `core/src/array.ts` /
- * `core/src/collection.ts` (and the many other call sites across concat, subset,
+ * in any other, since there is only ever one class identity. `core/src/collections/array.ts` /
+ * `core/src/collections/collection.ts` (and the many other call sites across concat, subset,
  * cumsum, mapSlices, ...) all throw this same class.
  *
  * @extends RangeError

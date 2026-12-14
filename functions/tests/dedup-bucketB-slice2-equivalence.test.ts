@@ -70,7 +70,7 @@ import {
  * and reported) with `fast-check` before it is redirected — mirroring
  * `dedup-bucketB-equivalence.test.ts` (slice 1). See `CHANGELOG.md` / the
  * consolidation commit message for the adjudication notes, and each of
- * `core/src/array.ts` / `core/src/collection.ts` / `core/src/map.ts`'s headers
+ * `core/src/collections/array.ts` / `core/src/collections/collection.ts` / `core/src/collections/map.ts`'s headers
  * for the full divergence writeups.
  *
  * KNOWN, PROVEN DIVERGENCES (redirected onto the CORRECT/reconciled behavior,

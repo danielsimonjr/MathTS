@@ -40,7 +40,7 @@
  * @module @danielsimonjr/mathts-core/internal (wasm-loader)
  */
 
-import type { LoadingMetrics, WasmManifest } from './types/wasm-loader.js';
+import type { LoadingMetrics, WasmManifest } from './wasm-loader-types.js';
 import { importModule } from './node-module-import.js';
 import type { CompiledWasmModule } from './platform-types.js';
 export type { WasmManifest };

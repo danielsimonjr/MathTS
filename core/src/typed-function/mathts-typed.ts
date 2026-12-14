@@ -62,7 +62,7 @@ export function isTypedWasmAvailable(): boolean {
 
 import { Complex, isComplex as _isComplex } from '../types/complex.js';
 import { isDual } from '../types/dual.js';
-import { digits } from '../number.js';
+import { digits } from '../numeric/number.js';
 import {
   bigNumberToNumber,
   bigintToNumber,

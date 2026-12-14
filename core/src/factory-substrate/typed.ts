@@ -83,7 +83,7 @@ import {
   isUndefined,
   isUnit,
 } from './factory-guards.js';
-import { digits } from '../number.js';
+import { digits } from '../numeric/number.js';
 
 /**
  * Type definition for a signature map used in typed functions

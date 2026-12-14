@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ObjectWrappingMap, PartitionedMap } from '../src/map.js';
+import { ObjectWrappingMap, PartitionedMap } from '../../src/collections/map.js';
 
 /**
  * Drain an iterator with next(). Exercises the raw iterator protocol; iterability (spread,

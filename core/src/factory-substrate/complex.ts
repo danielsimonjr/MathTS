@@ -1,5 +1,5 @@
-import { nearlyEqual } from '../number.js';
-import type { Complex } from '../is.js';
+import { nearlyEqual } from '../numeric/number.js';
+import type { Complex } from '../type-guards/is.js';
 
 /**
  * Test whether two complex values are equal provided a given relTol and absTol.

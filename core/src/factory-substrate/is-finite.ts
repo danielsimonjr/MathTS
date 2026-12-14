@@ -1,6 +1,6 @@
 import { factory } from '../factory.js';
 import type { TypedFunction } from './typed.js';
-import type { Matrix } from '../is.js';
+import type { Matrix } from '../type-guards/is.js';
 
 // Type definitions for isFinite
 interface IsFiniteDependencies {

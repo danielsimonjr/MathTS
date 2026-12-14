@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { ObjectWrappingMap, PartitionedMap } from '../src/map.js';
+import { ObjectWrappingMap, PartitionedMap } from '../../src/collections/map.js';
 
 /**
  * A real Map's keys()/values()/entries() return iterable iterators: each one can be spread,
  * looped with for-of, passed to Array.from, and its [Symbol.iterator]() returns itself.
- * These tests hold both Map-like classes in core/src/map.ts to that contract.
+ * These tests hold both Map-like classes in core/src/collections/map.ts to that contract.
  */
 type MapLike = Map<string, number>;
 

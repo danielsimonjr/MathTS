@@ -1,7 +1,7 @@
 import { describe, it, expect, expectTypeOf } from 'vitest';
-import type { NestedArray } from '../src/array.js';
-import { deepForEach, deepMap, reduce } from '../src/collection.js';
-import { IndexError } from '../src/error/IndexError.js';
+import type { NestedArray } from '../../src/collections/array.js';
+import { deepForEach, deepMap, reduce } from '../../src/collections/collection.js';
+import { IndexError } from '../../src/error/IndexError.js';
 
 describe('collection nested types (runtime)', () => {
   it('deepMap preserves nested shape', () => {

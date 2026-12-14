@@ -1,4 +1,4 @@
-import { pickShallow } from './object.js';
+import { pickShallow } from './collections/object.js';
 import { MathError } from './error/MathError.js';
 import { formatErrorMessage } from './error/messages.js';
 

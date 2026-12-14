@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
-import { clone, deepExtend, extend, mapObject } from '../src/object.js';
+import { clone, deepExtend, extend, mapObject } from '../../src/collections/object.js';
 
 const FC = { seed: 0x5eed, numRuns: 100 } as const;
 

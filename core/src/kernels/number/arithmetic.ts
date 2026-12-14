@@ -8,7 +8,7 @@ import {
   sign,
   toFixed,
   isPowZeroAtInfinity,
-} from '../../number.js';
+} from '../../numeric/number.js';
 
 /** Return the absolute value of `a`. */
 export function absNumber(a: number): number {

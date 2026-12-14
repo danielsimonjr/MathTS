@@ -9,21 +9,21 @@
  * redundant cast; see `functions/tests/dedup-bucketB-equivalence.test.ts`), so
  * every export here is a straight consolidation with no reconciliation needed.
  *
- * `_switch` (2D transpose) is imported from `./switch.js` — an internal-only copy
+ * `_switch` (2D transpose) is imported from `./transpose-2d.js` — an internal-only copy
  * scoped to this file (see its header); `expression`/`functions`'s own
  * `utils/switch.ts` remain untouched, a future dedup slice.
  */
-import { isCollection, isMatrix as isMatrixInstance } from './is.js';
-import { IndexError } from './error/IndexError.js';
+import { isCollection, isMatrix as isMatrixInstance } from '../type-guards/is.js';
+import { IndexError } from '../error/IndexError.js';
 import {
   type NestedArray,
   arraySize,
   deepMap as arrayDeepMap,
   deepForEach as arrayDeepForEach,
 } from './array.js';
-import { _switch } from './switch.js';
+import { _switch } from './transpose-2d.js';
 
-// Type definitions for Matrix interface (local duck-type; distinct from `./is.js` `Matrix`)
+// Type definitions for Matrix interface (local duck-type; distinct from `../type-guards/is.js` `Matrix`)
 interface Matrix<T = unknown> {
   forEach(callback: (value: T) => void, skipZeros: boolean, recurse: boolean): void;
   map<U>(callback: (value: T) => U, skipZeros: boolean, recurse: boolean): Matrix<U>;

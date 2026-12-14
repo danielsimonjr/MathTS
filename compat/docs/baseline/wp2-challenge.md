@@ -133,7 +133,7 @@ compat/tests/wp2-consumer-type-names.test.ts(137,7): error TS2322: Type 'string'
 
 **Severity:** major
 
-**Evidence.** mathjs `FormatOptions` includes `fraction?: string` and `precision?: number | BigNumber`. Native `core/src/number.ts` `FormatOptions` is `{ notation, precision?: number, wordSize, lowerExp, upperExp }`. `{ notation: 'fixed', precision: 3 }` works. Adding `fraction: 'ratio'` does not.
+**Evidence.** mathjs `FormatOptions` includes `fraction?: string` and `precision?: number | BigNumber`. Native `core/src/numeric/number.ts` `FormatOptions` is `{ notation, precision?: number, wordSize, lowerExp, upperExp }`. `{ notation: 'fixed', precision: 3 }` works. Adding `fraction: 'ratio'` does not.
 
 ```
 compat/tests/wp2-consumer-type-names.test.ts(42,7): error TS2353: 'fraction' does not exist in type 'FormatOptions'.

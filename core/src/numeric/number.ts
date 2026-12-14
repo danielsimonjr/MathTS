@@ -1,4 +1,4 @@
-import { isBigNumber, isNumber, isObject } from './is.js';
+import { isBigNumber, isNumber, isObject } from '../type-guards/is.js';
 
 /**
  * Split value representation with sign, coefficients, and exponent

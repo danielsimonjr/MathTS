@@ -47,12 +47,12 @@ export { DUAL_UNARY_RULES } from './types/dual-rules.js';
 export type { DualUnaryRule, DualUnaryRuleName } from './types/dual-rules.js';
 
 // Named mathematical constants (plain numbers): PI, E, TAU, PHI, SQRT2, …
-export { PI, E, TAU, PHI, SQRT2, SQRT1_2, LN2, LN10, LOG2E, LOG10E } from './constants.js';
+export { PI, E, TAU, PHI, SQRT2, SQRT1_2, LN2, LN10, LOG2E, LOG10E } from './numeric/constants.js';
 
 // mathjs-named lowercase aliases of the constants above (#1571): mathjs exports
 // `pi`, `e`, `tau`, `phi`, `i`; MathTS spells them `PI`, `E`, `TAU`, `PHI`, `I`.
 // Same values, no second constant — the aliases are the uppercase bindings.
-export { PI as pi, E as e, TAU as tau, PHI as phi } from './constants.js';
+export { PI as pi, E as e, TAU as tau, PHI as phi } from './numeric/constants.js';
 export { I as i } from './types/complex.js';
 
 // Canonical error classes (#1567). One `DimensionError`/`IndexError` identity for
@@ -290,7 +290,7 @@ export type {
 export { factory } from './factory.js';
 
 // mathjs scope maps (#1822): the same classes `/internal` exports.
-export { ObjectWrappingMap, PartitionedMap } from './map.js';
+export { ObjectWrappingMap, PartitionedMap } from './collections/map.js';
 
 // =============================================================================
 // Version
@@ -350,4 +350,4 @@ export { mulberry32, boxMuller, createSeededRng, type SeededRng } from './numeri
 export { rowMajorStrides } from './numeric/strides.js';
 
 // Deterministic mode (process-wide switch for reproducible implicit routing)
-export { setDeterministic, isDeterministic } from './deterministic.js';
+export { setDeterministic, isDeterministic } from './config/deterministic.js';

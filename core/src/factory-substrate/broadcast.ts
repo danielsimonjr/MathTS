@@ -1,5 +1,5 @@
-import { broadcastSizes, broadcastTo } from '../array.js';
-import { deepStrictEqual } from '../object.js';
+import { broadcastSizes, broadcastTo } from '../collections/array.js';
+import { deepStrictEqual } from '../collections/object.js';
 
 // Type definitions for Matrix interface
 interface Matrix {

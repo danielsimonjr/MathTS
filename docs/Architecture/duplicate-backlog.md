@@ -118,7 +118,7 @@ follow-up slice. No behavior change expected — verify against the matrix-layer
 
 Names: `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`, `cbrt`, `log2`, `log10`, `log1p`, `expm1`, `sign`.
 
-The established Bucket-C pattern: `core/src/number.ts` (and `core/src/scalar-arithmetic/scalar.ts`) own the
+The established Bucket-C pattern: `core/src/numeric/number.ts` (and `core/src/scalar-arithmetic/scalar.ts`) own the
 **hot `number` primitive** (kept inline for V8 inlining), and `arithmetic/src/arithmetic.ts and trigonometry/src/trigonometry.ts`
 register a `mathTyped` dispatch that handles the **rich types** (`BigNumber`/`Complex`/`Fraction`) and should
 delegate the `number` case to the core primitive. This is the same temperature-split already applied to
@@ -139,7 +139,7 @@ from `functions` (that would invert the dependency edge and create a cycle); bot
 Verification showed the two `integrity.ts` files were **byte-identical** and `resolvePackagedWasm` /
 `defaultWasmLocation` in the two `resolve.ts` files were **byte-identical** — so the 5 security/resolution
 functions (`sha384OfBuffer`, `loadWasmManifest`, `verifyWasmIntegrity`, `resolvePackagedWasm`,
-`defaultWasmLocation`) moved to **`core/src/wasm-loader.ts`**, exported via
+`defaultWasmLocation`) moved to **`core/src/platform/wasm-loader.ts`**, exported via
 `@danielsimonjr/mathts-core/internal` (reachable from both packages, no cycle). Each package's
 `integrity.ts`/`resolve.ts` now re-exports the shared logic and injects its own `import.meta.url` for path
 resolution. The SHA-384 hash-and-compare-before-instantiate is preserved **byte-for-byte** (algorithm and
@@ -194,7 +194,7 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
 ## 7. Floor-decisions slice — **RESOLVED 2026-07-18 (`TRUE_DUPLICATE` 12 → 0)**
 
 Daniel took the 4 HUMAN-DECISION calls and they were executed (this slice): §1 `qr` (KEEP + parity guard),
-§3 WasmLoader security (consolidate shared logic to `core/src/wasm-loader.ts`, allowlist the divergent
+§3 WasmLoader security (consolidate shared logic to `core/src/platform/wasm-loader.ts`, allowlist the divergent
 loaders), §4 workerpool caps (allowlist — node/browser-shim + distinct-by-target pool wrappers) plus
 DECISION 1 the `compat.zeros(n)/ones(n)` mathjs-parity bug (below). **`TRUE_DUPLICATE` is now 0** — the
 `check:duplicates` baseline was re-seeded to empty (`0 runtime, 0 type`). 0 cycles; browser-safety 23/23.
@@ -213,7 +213,7 @@ were **exactly** the three surfaced HUMAN-DECISION clusters (§3 WasmLoader secu
 caps = 4, §1 `qr` = 1) — since resolved in §7 above. Dispositions:
 
 - **Eliminated (consolidated):** `_switch` — `functions/src/utils/switch.ts`'s byte-equivalent 2-D
-  transpose now re-exports the canonical `core/src/switch.ts` body via `@danielsimonjr/mathts-core/internal`
+  transpose now re-exports the canonical `core/src/collections/transpose-2d.ts` body via `@danielsimonjr/mathts-core/internal`
   (functions→core, no cycle). One genuine merge; the rest are legitimate independence.
 - **Hot-path type guards → allowlisted** (is.ts policy): the class-adjacent / dispatch-adjacent
   `isX`/`typeOf` PLAIN definers in `core/src/types/*.ts`, `core/src/typed-function/mathts-typed.ts`,

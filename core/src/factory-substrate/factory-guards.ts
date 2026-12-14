@@ -21,7 +21,7 @@ import {
   type Range,
   type Index,
   isMap,
-} from '../is.js';
+} from '../type-guards/is.js';
 export {
   isNumber,
   isBigInt,
@@ -37,7 +37,7 @@ export {
   isMap,
   isNull,
   isUndefined,
-} from '../is.js';
+} from '../type-guards/is.js';
 /** Structural type of a ResultSet, which holds the results of an evaluation in `entries`. */
 export interface ResultSet<T = unknown> {
   entries: T[];

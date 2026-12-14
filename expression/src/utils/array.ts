@@ -3,7 +3,7 @@
  * deepForEach/clone/...).
  *
  * Consolidated onto core: the implementation lives once in
- * `@danielsimonjr/mathts-core/internal` (see `core/src/array.ts` and the
+ * `@danielsimonjr/mathts-core/internal` (see `core/src/collections/array.ts` and the
  * `project-all-libraries-build-on-core` principle). Thin re-export so existing
  * `../utils/array.js` imports keep working while the single source of truth lives
  * in core. Proven equivalent to the prior local copy (and to `functions`'s copy)

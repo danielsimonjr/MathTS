@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { allocAsHeader, type AsHeaderRuntime } from '../src/wasm-as-header.js';
+import { allocAsHeader, type AsHeaderRuntime } from '../../src/platform/wasm-as-header.js';
 
 /**
  * P6-9 pins for the shared AssemblyScript array-header writer. Three callers rely on its exact

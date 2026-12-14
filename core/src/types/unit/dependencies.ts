@@ -16,9 +16,9 @@
  * `splitUnit` subtracts two Units, so the injected op is Unit-aware (same-base
  * subtraction of SI-normalized values) and otherwise delegates to the scalar op.
  */
-import { DEFAULT_CONFIG } from '../../config.js';
-import { isUnit } from '../../is.js';
-import { format, type FormatOptions } from '../../number.js';
+import { DEFAULT_CONFIG } from '../../config/config.js';
+import { isUnit } from '../../type-guards/is.js';
+import { format, type FormatOptions } from '../../numeric/number.js';
 import { BigNumber, isBigNumber } from '../bignumber.js';
 import type { Complex } from '../complex.js';
 import { Fraction, isFraction } from '../fraction.js';

@@ -322,7 +322,7 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
 From the 2026-05-01 security release. Any change touching these must preserve them
 (regression tests guard each):
 
-1. **WASM SHA-384 verification.** Canonical logic is `core/src/wasm-loader.ts`
+1. **WASM SHA-384 verification.** Canonical logic is `core/src/platform/wasm-loader.ts`
    (`sha384OfBuffer` / `verifyWasmIntegrity`). `WasmModuleLoader` in the same
    module runs the compare in `precompile`, `loadNodeWasm`, and `loadBrowserWasm`
    before compile/instantiate; `functions` and `matrix` `WasmLoader` subclasses

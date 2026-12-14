@@ -10,7 +10,7 @@
  */
 import type { ExactScale } from './exact-scale.js';
 import type { JsonTagged } from '../../json-tag.js';
-import type { Complex as ComplexShape } from '../../is.js';
+import type { Complex as ComplexShape } from '../../type-guards/is.js';
 import type { BigNumber } from '../bignumber.js';
 import type { Complex } from '../complex.js';
 import type { Fraction } from '../fraction.js';

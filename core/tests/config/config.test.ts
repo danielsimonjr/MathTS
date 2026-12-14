@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { DEFAULT_CONFIG } from '../src/config.js';
-import type { ConfigOptions } from '../src/config.js';
+import { DEFAULT_CONFIG } from '../../src/config/config.js';
+import type { ConfigOptions } from '../../src/config/config.js';
 
 describe('DEFAULT_CONFIG', () => {
   it('should have expected default values', () => {

@@ -112,7 +112,7 @@ A member marked "text-identical" shares its `textHash` with another member of th
    - `autograd/src/tape.ts:2345 _batchedMatmulGradA`
    - `autograd/src/tape.ts:2388 _batchedMatmulGradB`
 4. 3 units, 70 nodes each:
-   - `core/src/customs.ts:113 isSafeMethod` (text-identical)
+   - `core/src/type-guards/customs.ts:113 isSafeMethod` (text-identical)
    - `expression/src/utils/customs.ts:104 isSafeMethod`
    - `functions/src/utils/customs.ts:102 isSafeMethod` (text-identical)
 5. 3 units, 69 nodes each:
@@ -135,7 +135,7 @@ A member marked "text-identical" shares its `textHash` with another member of th
 
 ## Text-identical groups (4)
 
-- `core/src/customs.ts:113 isSafeMethod` = `functions/src/utils/customs.ts:102 isSafeMethod`
+- `core/src/type-guards/customs.ts:113 isSafeMethod` = `functions/src/utils/customs.ts:102 isSafeMethod`
 - `core/src/numeric/rng.ts:27 mulberry32` = `packages/workerpool/src/worker-numerics.ts:42 _workerMulberry32`
 - `expression/src/utils/factory.ts:94 factory` = `functions/src/utils/factory.ts:104 factory`
 - `expression/src/utils/is.ts:291 isBigNumber` = `functions/src/utils/is.ts:226 isBigNumber`
@@ -197,8 +197,8 @@ Every pair the run reported, in bands by `jStruct`, highest first. `contain` is 
 - `autograd/src/tape.ts:2302 _batchedMatmul` ↔ `autograd/src/tape.ts:2345 _batchedMatmulGradA` (j 1.000, contain 1.000, names 0.630)
 - `autograd/src/tape.ts:2302 _batchedMatmul` ↔ `autograd/src/tape.ts:2388 _batchedMatmulGradB` (j 1.000, contain 1.000, names 0.630)
 - `autograd/src/tape.ts:2345 _batchedMatmulGradA` ↔ `autograd/src/tape.ts:2388 _batchedMatmulGradB` (j 1.000, contain 1.000, names 0.630)
-- `core/src/customs.ts:113 isSafeMethod` ↔ `expression/src/utils/customs.ts:104 isSafeMethod` (j 1.000, contain 1.000, names 1.000)
-- `core/src/customs.ts:113 isSafeMethod` ↔ `functions/src/utils/customs.ts:102 isSafeMethod` (j 1.000, contain 1.000, names 1.000)
+- `core/src/type-guards/customs.ts:113 isSafeMethod` ↔ `expression/src/utils/customs.ts:104 isSafeMethod` (j 1.000, contain 1.000, names 1.000)
+- `core/src/type-guards/customs.ts:113 isSafeMethod` ↔ `functions/src/utils/customs.ts:102 isSafeMethod` (j 1.000, contain 1.000, names 1.000)
 - `core/src/factory.ts:83 factory` ↔ `expression/src/utils/factory.ts:94 factory` (j 1.000, contain 1.000, names 1.000)
 - `core/src/factory.ts:83 factory` ↔ `functions/src/utils/factory.ts:104 factory` (j 1.000, contain 1.000, names 1.000)
 - `core/src/numeric/rng.ts:27 mulberry32` ↔ `packages/workerpool/src/worker-numerics.ts:42 _workerMulberry32` (j 1.000, contain 1.000, names 1.000)
@@ -315,8 +315,8 @@ Every pair the run reported, in bands by `jStruct`, highest first. `contain` is 
 - `functions/src/algebra/solver/lsolveAll.ts:149 _denseForwardSubstitution` ↔ `functions/src/algebra/solver/usolveAll.ts:149 _denseBackwardSubstitution` (j 0.869, contain 0.942, names 1.000)
 - `functions/src/algebra/solver/lsolveAll.ts:218 _sparseForwardSubstitution` ↔ `functions/src/algebra/solver/usolveAll.ts:218 _sparseBackwardSubstitution` (j 0.867, contain 0.958, names 1.000)
 - `packages/workerpool/src/index.ts:927 scale` ↔ `packages/workerpool/src/index.ts:1115 bitwiseNot` (j 0.862, contain 0.932, names 0.735)
-- `core/src/is.ts:155 isBigNumber` ↔ `expression/src/utils/is.ts:291 isBigNumber` (j 0.861, contain 0.939, names 1.000)
-- `core/src/is.ts:155 isBigNumber` ↔ `functions/src/utils/is.ts:226 isBigNumber` (j 0.861, contain 0.939, names 1.000)
+- `core/src/type-guards/is.ts:155 isBigNumber` ↔ `expression/src/utils/is.ts:291 isBigNumber` (j 0.861, contain 0.939, names 1.000)
+- `core/src/type-guards/is.ts:155 isBigNumber` ↔ `functions/src/utils/is.ts:226 isBigNumber` (j 0.861, contain 0.939, names 1.000)
 - `assembly/src/ops/complex-array.ts:120 complex_array_mul` ↔ `assembly/src/ops/complex-array.ts:165 complex_array_scale_complex` (j 0.855, contain 0.973, names 0.667)
 - `assembly/src/sort.ts:98 _siftDown` ↔ `assembly/src/sort.ts:200 _siftDownIdx` (j 0.852, contain 0.920, names 0.545)
 - `assembly/src/special.ts:544 _ellipticK` ↔ `functions/src/wasm/special/scalars.ts:333 ellipticKScalar` (j 0.849, contain 0.918, names 1.000)
@@ -554,7 +554,7 @@ Every pair the run reported, in bands by `jStruct`, highest first. `contain` is 
 - `matrix/src/backends/JSBackend.ts:76 multiplyElementwise` ↔ `matrix/src/backends/JSBackend.ts:177 transpose` (j 0.699, contain 0.927, names 0.818)
 - `matrix/src/backends/JSBackend.ts:92 divideElementwise` ↔ `matrix/src/backends/JSBackend.ts:177 transpose` (j 0.699, contain 0.927, names 0.818)
 - `autograd/src/tape.ts:230 scale` ↔ `autograd/src/tape.ts:922 square` (j 0.690, contain 0.870, names 0.867)
-- `core/src/collection.ts:183 _reduce` ↔ `functions/src/matrix/mapSlices.ts:100 _mapSlices` (j 0.688, contain 0.877, names 0.769)
+- `core/src/collections/collection.ts:183 _reduce` ↔ `functions/src/matrix/mapSlices.ts:100 _mapSlices` (j 0.688, contain 0.877, names 0.769)
 - `matrix/src/backends/ParallelBackend.ts:124 scale` ↔ `matrix/src/backends/ParallelBackend.ts:180 transpose` (j 0.687, contain 0.821, names 0.769)
 - `core/src/numeric/stable.ts:46 pairwiseSum` ↔ `core/src/numeric/stable.ts:167 pairwiseDot` (j 0.686, contain 0.850, names 0.762)
 - `matrix/src/operations/sqrtm.ts:91 sqrtmSymmetric` ↔ `matrix/src/operations/sqrtm.ts:185 sqrtmGeneral` (j 0.686, contain 0.923, names 0.700)
@@ -690,7 +690,7 @@ Every pair the run reported, in bands by `jStruct`, highest first. `contain` is 
 - `packages/workerpool/src/index.ts:1115 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1655 applyKernel2` (j 0.617, contain 0.864, names 0.625)
 - `functions/src/signal/wavelets.ts:86 rickerWavelet` ↔ `functions/src/signal/wavelets.ts:99 morletWavelet` (j 0.615, contain 0.766, names 0.750)
 - `parallel/src/ParallelMatrix.ts:288 elementwise` ↔ `parallel/src/ParallelMatrix.ts:356 scale` (j 0.615, contain 0.798, names 0.789)
-- `core/src/array.ts:985 recursiveMapWithIndex` ↔ `core/src/array.ts:1003 recursiveMap` (j 0.614, contain 0.896, names 0.615)
+- `core/src/collections/array.ts:985 recursiveMapWithIndex` ↔ `core/src/collections/array.ts:1003 recursiveMap` (j 0.614, contain 0.896, names 0.615)
 - `packages/workerpool/src/index.ts:984 bitwiseBinary` ↔ `packages/workerpool/src/index.ts:1655 applyKernel2` (j 0.612, contain 0.823, names 0.750)
 - `functions/src/typed/arithmetic.ts:1343 Float64Array` ↔ `functions/src/typed/arithmetic.ts:1366 Float64Array` (j 0.610, contain 0.766, names 0.800)
 - `packages/workerpool/src/index.ts:777 sum` ↔ `packages/workerpool/src/index.ts:1462 norm` (j 0.610, contain 0.847, names 0.750)
@@ -726,7 +726,7 @@ Every pair the run reported, in bands by `jStruct`, highest first. `contain` is 
 - `matrix/src/operations/logm.ts:234 validateEigenvalues` ↔ `matrix/src/operations/logm.ts:264 logmEig` (j 0.350, contain 0.913, names 0.455)
 - `assembly/src/elementwise.ts:34 _erfSeries` ↔ `functions/src/wasm/special/scalars.ts:69 erfcSelfContained` (j 0.335, contain 0.957, names 0.450)
 - `functions/src/numeric/control-equations.ts:172 vecRowMajor` ↔ `matrix/src/operations/expm.ts:139 matrixExpm` (j 0.247, contain 0.902, names 0.097)
-- `core/src/wasm-loader.ts:425 getImports` ↔ `matrix/src/backends/WASMBackend.ts:404 loadAsModule` (j 0.232, contain 0.956, names 0.324)
+- `core/src/platform/wasm-loader.ts:425 getImports` ↔ `matrix/src/backends/WASMBackend.ts:404 loadAsModule` (j 0.232, contain 0.956, names 0.324)
 - `autograd/src/tape.ts:1970 _eigSymBackward` ↔ `tensor/src/operations/cholesky.ts:45 transposeSquare` (j 0.221, contain 0.919, names 0.174)
 - `functions/src/numeric/nnls.ts:94 gradient` ↔ `functions/src/numeric/nnls.ts:189 lsqBounded` (j 0.220, contain 0.949, names 0.300)
 - `functions/src/numeric/bfgs.ts:92 matVec` ↔ `functions/src/numeric/nnls.ts:189 lsqBounded` (j 0.194, contain 1.000, names 0.143)

@@ -30,8 +30,8 @@
  * shim only — the shims preserve each package's ORIGINAL export list, not an
  * invented new one.
  */
-import { getSafeProperty, isSafeProperty, setSafeProperty } from './customs.js';
-import { isMap, isObject } from './is.js';
+import { getSafeProperty, isSafeProperty, setSafeProperty } from '../type-guards/customs.js';
+import { isMap, isObject } from '../type-guards/is.js';
 
 /**
  * A map facade on a bare object.

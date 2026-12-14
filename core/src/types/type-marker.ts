@@ -10,7 +10,7 @@
  *   core sees the same symbol, and the object of another library does not carry it.
  * - `Complex`, `Fraction` and `BigNumber` also carry the mathjs marker (`isComplex`, `isFraction`,
  *   `isBigNumber`). Code written for the mathjs duck-typing convention reads it, for example
- *   `core/src/is.ts`. A mathjs object carries the same marker with a different layout (a mathjs
+ *   `core/src/type-guards/is.ts`. A mathjs object carries the same marker with a different layout (a mathjs
  *   `Fraction` has `s`, `n` and `d`), so the marker does not prove that a value has the core
  *   layout. The type tests of core do not read it.
  *

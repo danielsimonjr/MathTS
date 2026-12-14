@@ -266,7 +266,7 @@ Excluded from both gaps; documented so they are not re-surveyed:
 
 ## 10. Constraints & risks for any follow-up work
 
-- **SHA-384 manifest invariant** — `core/src/wasm-loader.ts` (`verifyWasmIntegrity`)
+- **SHA-384 manifest invariant** — `core/src/platform/wasm-loader.ts` (`verifyWasmIntegrity`)
   is invoked by `functions/src/wasm/WasmLoader.ts` and
   `matrix/src/backends/WasmLoader.ts` before instantiate. Any new build **must**
   regenerate the manifest (`tools/generate-wasm-manifest.mjs`); the check must not

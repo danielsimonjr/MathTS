@@ -10,7 +10,7 @@
   },
   "include": [
     "src/index.ts",
-    "src/config.ts",
+    "src/config/config.ts",
     "src/types/complex.ts",
     "src/types/fraction.ts",
     "src/types/bignumber.ts",
@@ -18,7 +18,7 @@
     "src/types/index.ts",
     "src/typed-function/**/*.ts",
     "src/factory/**/*.ts",
-    "src/typed-function.d.ts",
+    "src/typed-function/typed-function.d.ts",
     "tests/**/*.ts"
   ],
   "exclude": ["node_modules", "dist"]

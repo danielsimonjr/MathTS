@@ -86,7 +86,7 @@ export type {
 export { AmbiguousUnitError, DimensionMismatchError, UnitParseError } from './unit/errors.js';
 
 // Duck-typed guard (works across module boundaries and on the merged Unit).
-export { isUnit } from '../is.js';
+export { isUnit } from '../type-guards/is.js';
 
 // Dimension helpers — unchanged, sourced from their canonical home.
 export { DIMENSIONLESS, dim } from './unit-definitions.js';

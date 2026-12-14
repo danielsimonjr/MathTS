@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
-import { deepForEach, deepMap, reduce } from '../src/collection.js';
+import { deepForEach, deepMap, reduce } from '../../src/collections/collection.js';
 
 const FC = { seed: 0x5eed, numRuns: 100 } as const;
 

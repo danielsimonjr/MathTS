@@ -1,5 +1,5 @@
 import { factory } from '../factory.js';
-import { deepMap } from '../array.js';
+import { deepMap } from '../collections/array.js';
 import type { MatrixCallback, MatrixValue } from './matrix-types.js';
 
 const name = 'matAlgo15xAs';

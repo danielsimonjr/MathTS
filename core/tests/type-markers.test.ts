@@ -13,7 +13,7 @@ import { Complex, isComplex } from '../src/types/complex.js';
 import { Fraction, isFraction } from '../src/types/fraction.js';
 import { BigNumber, isBigNumber } from '../src/types/bignumber.js';
 import { Dual, isDual } from '../src/types/dual.js';
-import * as is from '../src/is.js';
+import * as is from '../src/type-guards/is.js';
 import {
   isComplex as typedIsComplex,
   isFraction as typedIsFraction,
@@ -152,7 +152,7 @@ describe('type tests reject what is not a core value', () => {
   });
 });
 
-describe('core/src/is.ts follows the mathjs duck-typing convention', () => {
+describe('core/src/type-guards/is.ts follows the mathjs duck-typing convention', () => {
   it('accepts a core value, the value of a second copy and a mathjs object', () => {
     expect(is.isComplex(new Complex(1, 2))).toBe(true);
     expect(is.isFraction(new Fraction(1, 2))).toBe(true);

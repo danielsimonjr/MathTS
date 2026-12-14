@@ -10,14 +10,14 @@
  * see `functions/tests/dedup-bucketB-equivalence.test.ts`.
  *
  * NOTE: exported under aliased names from `internal.ts` (`formatBigNumber`, `toEngineeringBigNumber`,
- * `toExponentialBigNumber`, `toFixedBigNumber`) — `./number.ts` already publicly exports `format`,
+ * `toExponentialBigNumber`, `toFixedBigNumber`) — `../numeric/number.ts` already publicly exports `format`,
  * `toEngineering`, `toExponential`, and `toFixed` for PLAIN numbers, and `export *` from both modules
  * in the same barrel would collide (TS2308). Each package's `utils/bignumber/formatter.ts` shim
  * re-imports the aliased names and re-exports them under the original local names, so no consumer
  * of either package needs to change anything.
  */
-import { isBigNumber, isNumber } from './is.js';
-import { isInteger, normalizeFormatOptions, type FormatOptions } from './number.js';
+import { isBigNumber, isNumber } from '../type-guards/is.js';
+import { isInteger, normalizeFormatOptions, type FormatOptions } from '../numeric/number.js';
 
 /**
  * Structural contract for the BigNumber values handled by this formatter.
