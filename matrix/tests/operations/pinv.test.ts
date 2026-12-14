@@ -20,7 +20,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { pinv } from '../../src/operations/pinv.js';
+import { pinv } from '../../src/operations/svd/pinv.js';
 
 // ---------------------------------------------------------------------------
 // Helpers

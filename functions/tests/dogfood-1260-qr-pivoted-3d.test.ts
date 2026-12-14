@@ -2,7 +2,7 @@
  * #1260 through `@danielsimonjr/mathts-functions`: `qrPivoted` of a 3-D nested array.
  *
  * `qrPivoted` of `@danielsimonjr/mathts-functions` is the function of the matrix package.
- * The matrix test (`matrix/tests/dogfood-1260-decomposition-3d.test.ts`) runs every function
+ * The matrix test (`matrix/tests/operations/dogfood-1260-decomposition-3d.test.ts`) runs every function
  * of the class; this file pins the surface that the issue names.
  */
 import { describe, it, expect } from 'vitest';

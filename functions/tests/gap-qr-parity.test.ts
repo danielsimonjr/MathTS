@@ -8,7 +8,7 @@
  *  - functions/src/algebra/decomposition/qr.ts — `createQr` factory over the
  *    mathjs `Matrix`/`SparseMatrix` bridge, Householder QR.
  *    Array input ⇒ `{Q: number[][], R: number[][]}` (full Q: m×m, R: m×n).
- *  - matrix/src/operations/qr.ts — DenseMatrix primitive, Gram-Schmidt with
+ *  - matrix/src/operations/qr/qr.ts — DenseMatrix primitive, Gram-Schmidt with
  *    re-orthogonalisation, 'reduced' (default) or 'full' mode.
  *
  * Both are allowlisted as distinct-contract dispatch-variants. Per

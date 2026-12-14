@@ -16,7 +16,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { matrixSchur, schurInternal } from '../../src/operations/schur.js';
+import { matrixSchur, schurInternal } from '../../src/operations/eigen/schur.js';
 
 // ---------------------------------------------------------------------------
 // Helpers

@@ -16,7 +16,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { matrixExpm } from '../../src/operations/expm.js';
+import { matrixExpm } from '../../src/operations/matrix-function/expm.js';
 
 // ---------------------------------------------------------------------------
 // Helpers

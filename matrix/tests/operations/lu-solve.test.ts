@@ -16,8 +16,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { lu } from '../../src/operations/lu.js';
-import { luSolve } from '../../src/operations/lu.js';
+import { lu } from '../../src/operations/triangular/lu.js';
+import { luSolve } from '../../src/operations/triangular/lu.js';
 
 function fromNested(rows: number[][]): DenseMatrix {
   return DenseMatrix.fromArray(rows);

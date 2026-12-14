@@ -1,6 +1,6 @@
 /**
  * Shared type-only shapes for the two independent WASM loader implementations
- * (`functions/src/wasm/WasmLoader.ts` and `matrix/src/backends/WasmLoader.ts`).
+ * (`functions/src/wasm/WasmLoader.ts` and `matrix/src/backends/wasm/WasmLoader.ts`).
  *
  * Both packages bind to the same `mathts-as.wasm` AssemblyScript binary but each
  * declares its own package-scoped subset of the exported function ABI (`WasmModule`

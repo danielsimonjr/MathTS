@@ -16,7 +16,10 @@
 
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { matrixSqrtm, matrixSqrtNewtonInternal } from '../../src/operations/sqrtm.js';
+import {
+  matrixSqrtm,
+  matrixSqrtNewtonInternal,
+} from '../../src/operations/matrix-function/sqrtm.js';
 
 // ---------------------------------------------------------------------------
 // Helpers

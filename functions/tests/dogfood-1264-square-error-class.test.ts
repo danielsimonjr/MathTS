@@ -47,7 +47,7 @@ describe('a matrix that is not square throws a RangeError, as mathjs does', () =
 
 // One rule, one class (L3): every function that needs a square matrix throws the RangeError of
 // `notSquareError` (core), whatever the container of the argument. Before, expm of an Array and of
-// a native DenseMatrix threw a plain Error (matrix/src/operations/expm.ts), and expm of a boxed
+// a native DenseMatrix threw a plain Error (matrix/src/operations/matrix-function/expm.ts), and expm of a boxed
 // matrix threw a RangeError (number-matrix.ts squareOrder). mathjs throws RangeError for each.
 describe('the square rule has one class for every container (mathjs RangeError)', () => {
   const A23 = [

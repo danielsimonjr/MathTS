@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { GPUBackend } from '../../src/backends/GPUBackend.js';
+import { GPUBackend } from '../../src/backends/gpu/GPUBackend.js';
 
 describe('GPUBackend.scale readback size', () => {
   it('returns one element per input element for a non-power-of-two size', async () => {

@@ -128,7 +128,7 @@ describe('lowRankApprox — best rank-k approximation', () => {
   it('rank-k of an exactly-rank-k matrix reproduces it (rank-1 outer product)', async () => {
     // [[1,2],[2,4]] = [1,2]ᵀ·[1,2] is exactly rank 1. This exercises the SVD's
     // rank-deficient path — previously it returned σ₁ = √5 (should be 5) and a wrong
-    // V; the one-sided Jacobi fallback (matrix/src/operations/svd.ts) now makes it exact.
+    // V; the one-sided Jacobi fallback (matrix/src/operations/svd/svd.ts) now makes it exact.
     const A: Mat = [
       [1, 2],
       [2, 4],

@@ -15,8 +15,8 @@
  * Run:    serve the repo on localhost, open the page, click Run.
  */
 import { jsBackend } from '../../../matrix/src/backends/JSBackend.js';
-import { WASMBackend } from '../../../matrix/src/backends/WASMBackend.js';
-import { getGlobalGPUBackend } from '../../../matrix/src/backends/GPUBackend.js';
+import { WASMBackend } from '../../../matrix/src/backends/wasm/WASMBackend.js';
+import { getGlobalGPUBackend } from '../../../matrix/src/backends/gpu/GPUBackend.js';
 import { DenseMatrix } from '../../../matrix/src/types/DenseMatrix.js';
 
 // Served from the repo root by the local static server.

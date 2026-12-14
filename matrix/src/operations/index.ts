@@ -14,7 +14,7 @@ export {
   type EigResult,
   type EigOptions,
   type RepeatedEigenvalue,
-} from './eig.js';
+} from './eigen/eig.js';
 
 // Singular Value Decomposition
 export {
@@ -27,53 +27,53 @@ export {
   normFro,
   type SVDResult,
   type SVDOptions,
-} from './svd.js';
+} from './svd/svd.js';
 
 // WASM-accelerated eigendecomposition
-export { eigWasm, eigvalsWasm, spectralRadiusWasm } from './eig-wasm.js';
+export { eigWasm, eigvalsWasm, spectralRadiusWasm } from './eigen/eig-wasm.js';
 
 // WASM-accelerated SVD
-export { svdWasm } from './svd-wasm.js';
+export { svdWasm } from './svd/svd-wasm.js';
 
 // Moore-Penrose pseudoinverse (DenseMatrix primitive — Slice 4.2)
 // Re-exported as `matrixPinv` to avoid collision with `pinv` from svd.js above.
-export { pinv as matrixPinv, type PinvOptions } from './pinv.js';
+export { pinv as matrixPinv, type PinvOptions } from './svd/pinv.js';
 
 // QR decomposition (DenseMatrix primitive — Gram-Schmidt with re-orthogonalisation)
-export { qr, type QRResult, type QROptions } from './qr.js';
+export { qr, type QRResult, type QROptions } from './qr/qr.js';
 
 // Linear least squares (column-pivoted Householder QR, minimum-norm for rank-deficient input)
-export { lstsq } from './lstsq.js';
+export { lstsq } from './svd/lstsq.js';
 
 // Densify a sparse matrix for the dense solvers, with one configurable size limit
 export { densifyForSolver, DEFAULT_SOLVER_MAX_ELEMENTS, type DensifyOptions } from './densify.js';
 
 // LU decomposition (DenseMatrix primitive — Doolittle with partial pivoting)
-export { lu, luSolve, type LUResult } from './lu.js';
+export { lu, luSolve, type LUResult } from './triangular/lu.js';
 
 // Cholesky decomposition (DenseMatrix primitive — right-looking algorithm)
-export { cholesky, type CholeskyResult } from './cholesky.js';
+export { cholesky, type CholeskyResult } from './triangular/cholesky.js';
 
 // Matrix exponential (DenseMatrix primitive — Padé-13 scaling-and-squaring, Slice 5.9)
-export { matrixExpm, type ExpmOptions } from './expm.js';
+export { matrixExpm, type ExpmOptions } from './matrix-function/expm.js';
 
 // Matrix logarithm (DenseMatrix primitive — inverse scaling-and-squaring, Slice 5.9a)
-export { matrixLogm, type LogmOptions } from './logm.js';
+export { matrixLogm, type LogmOptions } from './matrix-function/logm.js';
 
 // Matrix square root (DenseMatrix primitive — Schur-Björck-Hammarling, Slices 5.9a + 6.1)
-export { matrixSqrtm, type SqrtmOptions } from './sqrtm.js';
+export { matrixSqrtm, type SqrtmOptions } from './matrix-function/sqrtm.js';
 
 // Schur decomposition primitive (Slice 6.1)
-export { matrixSchur, type SchurResult, type SchurOptions } from './schur.js';
+export { matrixSchur, type SchurResult, type SchurOptions } from './eigen/schur.js';
 
 // Rank-revealing column-pivoted QR (DenseMatrix primitive — Businger-Golub pivoting)
-export { qrPivoted, type QRPivotedResult, type QRPivotedOptions } from './qr-pivoted.js';
+export { qrPivoted, type QRPivotedResult, type QRPivotedOptions } from './qr/qr-pivoted.js';
 
 // QR-family decompositions (DenseMatrix primitives — reductions to qr())
-export { lq, rq, ql, type LQResult, type RQResult, type QLResult } from './qr-family.js';
+export { lq, rq, ql, type LQResult, type RQResult, type QLResult } from './qr/qr-family.js';
 
 // Condition-number estimate (DenseMatrix primitive — Hager/Higham 1-norm power iteration)
-export { condest } from './condest.js';
+export { condest } from './triangular/condest.js';
 
 // Dense nested-array helpers (shared by decompositions and @danielsimonjr/mathts-functions).
 // `transpose` is published as `transposeNestedArray` because `transpose` is already

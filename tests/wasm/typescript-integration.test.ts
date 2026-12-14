@@ -59,7 +59,7 @@ describe('TypeScript + WASM Integration Tests', { timeout: 15000 }, () => {
   describeWasm('WASM Module Types', () => {
     it('should have proper WasmLoader interface', async () => {
       try {
-        const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+        const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
         const loader = WasmLoader.getInstance();
         const wasmModule = await loader.load();
 
@@ -75,7 +75,7 @@ describe('TypeScript + WASM Integration Tests', { timeout: 15000 }, () => {
 
     it('should handle WasmLoader type definitions', async () => {
       try {
-        const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+        const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
 
         const loader = WasmLoader.getInstance();
 

@@ -34,7 +34,7 @@ it('the AS wasm binary is present (a missing binary fails here, not as a silent 
 describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
   describe('Module Loading', () => {
     it('should load WASM module successfully', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
       const wasmModule = await loader.load();
 
@@ -47,7 +47,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     });
 
     it('the loaded module executes an AS kernel on loader-allocated memory', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
       const exports = (await loader.load()) as unknown as Record<string, unknown>;
       const arrayDot = exports.array_dot;
@@ -66,7 +66,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     });
 
     it('should return cached module on subsequent loads', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
       const module1 = await loader.load();
       const module2 = await loader.load();
@@ -77,7 +77,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     it('should report the module that load() resolved', async () => {
       // The check has no wall-clock budget: load time measures the machine, not the loader. The runner's
       // test timeout still fails a load that does not resolve.
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
       const module = await loader.load();
 
@@ -88,7 +88,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
 
   describe('WasmLoader Class', () => {
     it('should have singleton instance', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
 
       const instance1 = WasmLoader.getInstance();
       const instance2 = WasmLoader.getInstance();
@@ -97,7 +97,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     });
 
     it('should expose module status', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
 
       assert.ok(
@@ -112,7 +112,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     // not available in this build". The AS binary — the only one — always exports
     // its managed allocator (__new/__pin), so an abort is now a real failure.
     it('should provide memory allocation utilities', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
       await loader.load();
 
@@ -127,7 +127,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     });
 
     it('should provide Int32Array allocation', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
       await loader.load();
 
@@ -146,7 +146,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     // released allocation is freed, not recycled; the second allocation just has
     // to be valid.
     it('allocate → release → allocate again yields a valid array', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
       await loader.load();
 
@@ -166,12 +166,12 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
 
   describe('Error Handling', () => {
     it('should handle invalid WASM gracefully', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       assert.ok(WasmLoader, 'WasmLoader should be importable');
     });
 
     it('should handle loading', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
 
       const loadPromise = loader.load();
@@ -183,7 +183,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
 
   describe('Module Cleanup', () => {
     it('should support reset if available', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
 
       await loader.load();
@@ -198,7 +198,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
     });
 
     it('should reinitialize after reset', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
 
       await loader.load();
@@ -214,7 +214,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
 
   describe('Configuration', () => {
     it('should support configuration options if available', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
 
       if (typeof loader.configure === 'function') {
@@ -229,7 +229,7 @@ describeWasm('WASM Loader Tests', { timeout: 15000 }, () => {
 
   describe('Concurrent Loading', () => {
     it('should handle concurrent load calls', async () => {
-      const { WasmLoader } = await import('../../matrix/src/backends/WasmLoader.js');
+      const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
       const loader = WasmLoader.getInstance();
 
       const [module1, module2, module3] = await Promise.all([

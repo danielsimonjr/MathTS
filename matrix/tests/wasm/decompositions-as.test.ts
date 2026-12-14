@@ -29,7 +29,7 @@
 
 import { describe, it, expect, beforeAll } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { createWASMBackend, type WASMBackend } from '../../src/backends/WASMBackend.js';
+import { createWASMBackend, type WASMBackend } from '../../src/backends/wasm/WASMBackend.js';
 
 const TOL = 1e-9;
 

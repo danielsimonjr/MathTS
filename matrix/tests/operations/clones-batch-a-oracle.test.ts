@@ -7,10 +7,13 @@ import { describe, it, expect } from 'vitest';
 import * as MatrixPublic from '../../src/index.js';
 import * as OperationsPublic from '../../src/operations/index.js';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { schurInternal } from '../../src/operations/schur.js';
-import { matrixExpm } from '../../src/operations/expm.js';
-import { matrixSqrtm, matrixSqrtNewtonInternal } from '../../src/operations/sqrtm.js';
-import { givensRotation } from '../../src/operations/givens.js';
+import { schurInternal } from '../../src/operations/eigen/schur.js';
+import { matrixExpm } from '../../src/operations/matrix-function/expm.js';
+import {
+  matrixSqrtm,
+  matrixSqrtNewtonInternal,
+} from '../../src/operations/matrix-function/sqrtm.js';
+import { givensRotation } from '../../src/operations/qr/givens.js';
 import { gaussJordanContinue } from '../../src/operations/common.js';
 
 // ---------------------------------------------------------------------------

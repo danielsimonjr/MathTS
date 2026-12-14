@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { GPUBackend, destroyGlobalGPUBackend } from '../../src/backends/GPUBackend.js';
+import { GPUBackend, destroyGlobalGPUBackend } from '../../src/backends/gpu/GPUBackend.js';
 
 /**
  * CPU reference implementations for verification

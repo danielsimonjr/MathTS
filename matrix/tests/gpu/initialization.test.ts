@@ -21,7 +21,7 @@ import {
   GPUBackend,
   getGlobalGPUBackend,
   destroyGlobalGPUBackend,
-} from '../../src/backends/GPUBackend.js';
+} from '../../src/backends/gpu/GPUBackend.js';
 
 describe('GPU Detection', () => {
   describe('hasWebGPU', () => {

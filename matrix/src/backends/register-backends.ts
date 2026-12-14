@@ -17,7 +17,7 @@
 
 import { backendRegistry } from './Backend.js';
 import { jsBackend } from './JSBackend.js';
-import { wasmBackend } from './WASMBackend.js';
+import { wasmBackend } from './wasm/WASMBackend.js';
 
 backendRegistry.register(jsBackend);
 // Phase 7b: the legacy second WASM backend was retired. The AssemblyScript

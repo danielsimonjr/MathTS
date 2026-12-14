@@ -72,7 +72,7 @@ as a keep-vs-route design call for Daniel (see below).
 
 `qr` has two genuinely independent bodies with **different contracts**: `functions/src/algebra/decomposition/qr.ts`
 (`createQr`, ~425 lines — mathjs factory over the mathjs `Matrix`/`SparseMatrix` bridge, **with a
-WASM fast path** `qr_wasm`) vs `matrix/src/operations/qr.ts` (DenseMatrix primitive). Routing the factory
+WASM fast path** `qr_wasm`) vs `matrix/src/operations/qr/qr.ts` (DenseMatrix primitive). Routing the factory
 `qr` to the matrix layer (as `cholesky` was) would drop the mathjs Matrix contract AND the WASM path.
 **Decision (Daniel): KEEP both** — allowlisted as a distinct-contract dispatch-variant, guarded by
 `functions/tests/gap-qr-parity.test.ts` which pins `functions` qr ≡ `matrix` qr ≡ NumPy on |diag R|
@@ -100,12 +100,12 @@ the matrix primitive` reason (once each is spot-verified to actually delegate, p
   keep the parity-guard discipline focused.
 - **Genuine independent bodies** (real consolidation candidates, not just re-tagging):
   - `cholesky` — `functions/src/typed/matrix-ops.ts` carries its **own** `number[][]` Cholesky (`export
-function cholesky`), distinct from `matrix/src/operations/cholesky.ts`'s `DenseMatrix`-based one (the
+function cholesky`), distinct from `matrix/src/operations/triangular/cholesky.ts`'s `DenseMatrix`-based one (the
     two `CholeskyResult` shapes are already allowlisted as different representations). Route the `functions`
     surface to the matrix primitive (accel pattern) rather than maintaining two factorizations.
   - `cond` — **three** definers: `functions/src/typed/matrix-ops.ts` (`mathTyped`, delegates to
     `matrix` svd) **and** `functions/src/typed/numeric.ts` (`export function cond(A: number[][]): f64`, an
-    independent body) **and** `matrix/src/operations/svd.ts`. The two `functions`-internal `cond`s are a
+    independent body) **and** `matrix/src/operations/svd/svd.ts`. The two `functions`-internal `cond`s are a
     real intra-package duplication to reconcile first.
   - `convolve`, `ifft` — `functions` signal path vs `matrix/src/backends/wasm/fft-wasm.ts`; part of the
     Bucket-D domain-FFT case-by-case (see §5 note below), needs the canonical-vs-dead-WASM-bridge decision.

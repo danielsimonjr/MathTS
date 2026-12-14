@@ -91,7 +91,7 @@ whole JS-only families: they also carry WASM and/or parallel paths, and
 ## Acceleration outside the typed API
 
 - **Matrix linear algebra** uses the **`matrix` package** WASM backend
-  (`matrix/src/backends/WASMBackend.ts`, `mathts-as.wasm`), not
+  (`matrix/src/backends/wasm/WASMBackend.ts`, `mathts-as.wasm`), not
   `functions/src/typed/matrix-ops.ts`. **Reachable today:** SIMD GEMM via
   `backendManager.multiply` / `wasmBackend.multiply` / `Tensor.matMul` after
   `initialize()` — manager compares multiply WASM threshold **256** to flop count
