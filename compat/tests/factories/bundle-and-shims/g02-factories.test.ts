@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { type MathJsInstance as OracleInstance } from 'mathjs';
 import { create as createCompat } from '../../../src/index.js';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 import { pair } from '../../parity/oracle-harness/oracle.js';
 
 /**

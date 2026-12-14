@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 import { pair } from '../../parity/oracle-harness/oracle.js';
 
 /**

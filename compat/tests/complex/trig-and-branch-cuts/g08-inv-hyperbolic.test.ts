@@ -1,5 +1,5 @@
 import { describe, it } from 'vitest';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 
 // Issue rows: #1558 (acoth/acsc/asec at 0), #1559 (asech branch cut), #1560 (Complex acsch).
 

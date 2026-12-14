@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 // Challenge for PR #2723 (Refs #2484, Refs #1855); findings in
 // compat/docs/baseline/1855-07-issue-2484-s9-challenge.md.
 const invalid = fileURLToPath(
-  new URL('../../number-theory-2484-s9-challenge-invalid.mts', import.meta.url)
+  new URL('../../types/number-theory-2484-s9-challenge-invalid.mts', import.meta.url)
 );
 const valid = fileURLToPath(
-  new URL('../../number-theory-2484-s9-challenge-valid.mts', import.meta.url)
+  new URL('../../types/number-theory-2484-s9-challenge-valid.mts', import.meta.url)
 );
 
 function tscErrors(file: string): string[] {

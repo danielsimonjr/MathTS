@@ -202,6 +202,10 @@
         "functions/src/numeric"
       ]
     },
+    "ode": {
+      "reason": "Tests mirror compat's mathjs solveODE adapter; compat/tests/ode mirrors compat/src/ode and holds its tests.",
+      "paths": ["compat/src/ode", "compat/tests/ode"]
+    },
     "operations": {
       "reason": "Package-specific operations and their corresponding tests.",
       "paths": [
@@ -285,9 +289,10 @@
       ]
     },
     "statistics": {
-      "reason": "The statistics package is a thin curated wrapper over functions/src/statistics. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name.",
+      "reason": "The statistics package is a thin curated wrapper over functions/src/statistics. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests.",
       "paths": [
         "compat/src/statistics",
+        "compat/tests/statistics",
         "expression/src/embeddedDocs/function/statistics",
         "functions/src/statistics",
         "functions/tests/statistics",
@@ -311,10 +316,11 @@
       "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
     },
     "types": {
-      "reason": "Local types and their tests belong to each package.",
+      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests.",
       "paths": [
         "assembly/src/types",
         "compat/src/types",
+        "compat/tests/types",
         "core/src/types",
         "core/tests/types",
         "functions/types",
@@ -327,8 +333,13 @@
       "paths": ["core/src/types/unit", "core/tests/types/unit", "core/tests/unit"]
     },
     "units": {
-      "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name.",
-      "paths": ["compat/src/units", "expression/src/embeddedDocs/function/units", "units"]
+      "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name; compat/tests/units mirrors compat/src/units and holds its tests.",
+      "paths": [
+        "compat/src/units",
+        "compat/tests/units",
+        "expression/src/embeddedDocs/function/units",
+        "units"
+      ]
     },
     "utils": {
       "reason": "Helpers are scoped to their parent modules, including embedded help.",

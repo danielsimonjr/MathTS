@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create, all, type MathJsInstance as OracleInstance } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
-import { expectSame } from '../parity/differential.js';
+import { expectSame } from '../parity/oracle-harness/differential.js';
 
 /**
  * Differential tests for issue #1551 (G03): `isPositive` / `isNegative` on Fractions.

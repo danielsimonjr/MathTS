@@ -7,7 +7,7 @@ import { all, create } from '../../../src/index.js';
 // Slice 15 challenge (Refs #2484, Refs #1855): pins mathjs 15.3.0 result types for
 // SparseMatrix, Matrix-by-Unit and Complex element-wise operands.
 const fixture = fileURLToPath(
-  new URL('../../divide-elementwise-2484-s15-challenge-type-consumer.mts', import.meta.url)
+  new URL('./divide-elementwise-2484-s15-challenge-type-consumer.mts', import.meta.url)
 );
 
 function kinds(m: object): string[] {

@@ -7,10 +7,9 @@ import { all, create } from '../../../src/index.js';
 
 // Slice 16 (Refs #2484, Refs #1855): `nthRoots` declares the Complex array that
 // both runtimes return, instead of `unknown`.
-const fixtures = [
-  '../../nth-roots-2484-s16-type-consumer.mts',
-  '../../nth-roots-2484-s16-invalid.mts',
-].map((file) => fileURLToPath(new URL(file, import.meta.url)));
+const fixtures = ['./nth-roots-2484-s16-type-consumer.mts', './nth-roots-2484-s16-invalid.mts'].map(
+  (file) => fileURLToPath(new URL(file, import.meta.url))
+);
 
 function tscErrors(file: string): string[] {
   const run = spawnSync(

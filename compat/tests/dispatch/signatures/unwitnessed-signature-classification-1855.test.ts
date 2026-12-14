@@ -6,7 +6,7 @@ import {
   type SweepLib,
 } from '../../parity/oracle-harness/arithmetic-bitwise-sweep.js';
 import baseline from '../../../docs/baseline/mathjs-15.3.0-baseline-2026-12-08.json' with { type: 'json' };
-import classification from '../../parity/unwitnessed-signature-classification-1855.json' with { type: 'json' };
+import classification from '../../parity/overload-witnesses/unwitnessed-signature-classification-1855.json' with { type: 'json' };
 import { oracleSignature } from '../../parity/oracle-harness/oracle-signature.js';
 
 /**

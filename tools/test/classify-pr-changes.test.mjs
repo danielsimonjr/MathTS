@@ -102,7 +102,7 @@ test('only shim source changes bypass the native base-against-head comparison', 
   assert.equal(
     isCompatSourceOnlyChange([
       source,
-      'compat/tests/collection-type-consumer.mts',
+      'compat/tests/types/collection-type-consumer.mts',
       'compat/tests/expression/parse-and-evaluate/expression-type-consumer.mts',
       changeset,
       fragment,

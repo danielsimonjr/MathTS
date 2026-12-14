@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 
 /**
  * G05 — BigNumber matrix `pow`, `sylvester` and `lyap` (#1553).

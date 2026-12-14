@@ -7,20 +7,20 @@ import {
   OPERANDS,
   type SweepLib,
 } from '../../parity/oracle-harness/arithmetic-bitwise-sweep.js';
-import arithBinaryWitnesses from '../../parity/named-arith-binary-overload-witnesses.json' with { type: 'json' };
-import arithmeticWitnesses from '../../parity/named-arithmetic-overload-witnesses.json' with { type: 'json' };
-import combinatoricsSpecialWitnesses from '../../parity/named-combinatorics-special-overload-witnesses.json' with { type: 'json' };
-import conversionsUnitsWitnesses from '../../parity/named-conversions-units-overload-witnesses.json' with { type: 'json' };
-import expLogPowerWitnesses from '../../parity/named-exp-log-power-overload-witnesses.json' with { type: 'json' };
-import gcdLcmUnaryWitnesses from '../../parity/named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
-import linsolveDecompWitnesses from '../../parity/named-linsolve-decomp-overload-witnesses.json' with { type: 'json' };
-import logicalTrigWitnesses from '../../parity/named-logical-trig-overload-witnesses.json' with { type: 'json' };
-import matrixConstructWitnesses from '../../parity/named-matrix-construct-overload-witnesses.json' with { type: 'json' };
-import matrixOpsGeometryWitnesses from '../../parity/named-matrix-ops-geometry-overload-witnesses.json' with { type: 'json' };
-import witnesses from '../../parity/named-overload-witnesses.json' with { type: 'json' };
-import predicatesComplexWitnesses from '../../parity/named-predicates-complex-overload-witnesses.json' with { type: 'json' };
-import relationalWitnesses from '../../parity/named-relational-overload-witnesses.json' with { type: 'json' };
-import statisticsWitnesses from '../../parity/named-statistics-overload-witnesses.json' with { type: 'json' };
+import arithBinaryWitnesses from '../../parity/overload-witnesses/named-arith-binary-overload-witnesses.json' with { type: 'json' };
+import arithmeticWitnesses from '../../parity/overload-witnesses/named-arithmetic-overload-witnesses.json' with { type: 'json' };
+import combinatoricsSpecialWitnesses from '../../parity/overload-witnesses/named-combinatorics-special-overload-witnesses.json' with { type: 'json' };
+import conversionsUnitsWitnesses from '../../parity/overload-witnesses/named-conversions-units-overload-witnesses.json' with { type: 'json' };
+import expLogPowerWitnesses from '../../parity/overload-witnesses/named-exp-log-power-overload-witnesses.json' with { type: 'json' };
+import gcdLcmUnaryWitnesses from '../../parity/overload-witnesses/named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
+import linsolveDecompWitnesses from '../../parity/overload-witnesses/named-linsolve-decomp-overload-witnesses.json' with { type: 'json' };
+import logicalTrigWitnesses from '../../parity/overload-witnesses/named-logical-trig-overload-witnesses.json' with { type: 'json' };
+import matrixConstructWitnesses from '../../parity/overload-witnesses/named-matrix-construct-overload-witnesses.json' with { type: 'json' };
+import matrixOpsGeometryWitnesses from '../../parity/overload-witnesses/named-matrix-ops-geometry-overload-witnesses.json' with { type: 'json' };
+import witnesses from '../../parity/overload-witnesses/named-overload-witnesses.json' with { type: 'json' };
+import predicatesComplexWitnesses from '../../parity/overload-witnesses/named-predicates-complex-overload-witnesses.json' with { type: 'json' };
+import relationalWitnesses from '../../parity/overload-witnesses/named-relational-overload-witnesses.json' with { type: 'json' };
+import statisticsWitnesses from '../../parity/overload-witnesses/named-statistics-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from '../../parity/oracle-harness/oracle.js';
 import { oracleSignature } from '../../parity/oracle-harness/oracle-signature.js';
 import { buildPool, sweepPool } from '../../parity/oracle-harness/sweep.js';

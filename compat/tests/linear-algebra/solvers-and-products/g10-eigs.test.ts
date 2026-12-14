@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { withFixedRandom } from '../../parity/oracle-harness/sweep-1788.js';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 import { pair } from '../../parity/oracle-harness/oracle.js';
 
 /**

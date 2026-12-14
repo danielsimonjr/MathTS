@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
-import { expectSame } from '../../parity/differential.js';
+import { expectSame } from '../../parity/oracle-harness/differential.js';
 
 /**
  * G01 — compat expression policy (#1549, #1562, #1556, #1580).
