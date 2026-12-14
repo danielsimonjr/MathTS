@@ -251,8 +251,8 @@
       ]
     },
     "sparse": {
-      "reason": "Algebra owns the CSparse port, matrix owns sparse matrix tests, and compat/tests/matrix/sparse holds the tests of compat's mathjs SparseMatrix adapters.",
-      "paths": ["compat/tests/matrix/sparse", "functions/src/algebra/sparse", "matrix/tests/sparse"]
+      "reason": "Algebra owns the CSparse port, and compat/tests/matrix/sparse holds the tests of compat's mathjs SparseMatrix adapters. matrix's SparseMatrix tests live in matrix/tests/types, mirroring matrix/src/types/SparseMatrix.ts (#2757 PR #31).",
+      "paths": ["compat/tests/matrix/sparse", "functions/src/algebra/sparse"]
     },
     "special": {
       "reason": "Embedded help mirrors the special functions, and the WASM bridge adapts their operations.",
