@@ -41,7 +41,7 @@
       ]
     },
     "chain": {
-      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts, native-chain.ts); functions/src/type/chain is the functions Chain type factory. Same domain name, one per package.",
+      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); functions/src/type/chain is the functions Chain type factory. Same domain name, one per package.",
       "paths": ["compat/tests/instance/chain", "functions/src/type/chain"]
     },
     "combinatorics": {
