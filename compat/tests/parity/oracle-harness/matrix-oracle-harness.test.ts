@@ -1,10 +1,10 @@
 /**
  * Durable mathjs v15.3.0 mocha oracle harness (#1785).
  *
- * Canonical loader: `compat/scripts/oracle/unit-oracle-loader.mjs` redirects every
+ * Canonical loader: `compat/scripts/oracle/mocha-oracle-loader.mjs` redirects every
  * mathjs `src/` module that the pinned tests import to `compat/dist/index.js` and
  * refuses any other one, so no mathjs code stands in for compat
- * (`unit-oracle-loader.test.ts` pins that behaviour without the mathjs sources).
+ * (`mocha-oracle-loader.test.ts` pins that behaviour without the mathjs sources).
  * Redirecting only `defaultInstance.js` leaves mathjs error classes on the import path
  * and breaks `assert.throws(fn, ArgumentsError)`.
  */
@@ -40,7 +40,7 @@ function loadManifest(name: string): {
 function runOracle(
   suite: 'matrix' | 'unit1784' | 'arithmetic1787' | 'algebra1790' | 'expression1786'
 ): ReturnType<typeof spawnSync> {
-  return spawnSync(realNode(), [join(scripts, 'run-unit-oracle.mjs'), suite], {
+  return spawnSync(realNode(), [join(scripts, 'run-mocha-oracle.mjs'), suite], {
     cwd: repoRoot,
     env: { ...process.env, MATHTS_COMPAT_DIST: distIndex, MATHJS_SOURCE_ROOT: mathjsRoot },
     encoding: 'utf8',
@@ -50,7 +50,7 @@ function runOracle(
 
 describe('mathjs matrix oracle harness (#1785)', () => {
   it('pins the canonical loader and matrix manifest (29 files)', () => {
-    expect(readFileSync(join(scripts, 'unit-oracle-loader.mjs'), 'utf8')).toContain(
+    expect(readFileSync(join(scripts, 'mocha-oracle-loader.mjs'), 'utf8')).toContain(
       '/src/error/ArgumentsError.js'
     );
     const matrix = loadManifest('matrix-oracle-files.json');

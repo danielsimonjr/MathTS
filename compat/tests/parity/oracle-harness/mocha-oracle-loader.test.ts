@@ -10,8 +10,8 @@
  * `src/type/unit/physicalConstants.js` through, so those tests ran mathjs code.
  *
  * A second stand-in checkout pins the runner of the whole mathjs unit suite
- * (`run-unit-suite.mjs`). Its `node_modules/mocha` is a small script that runs the
- * `it` calls of one file through the real reporter (`unit-suite-reporter.cjs`).
+ * (`run-mocha-suite.mjs`). Its `node_modules/mocha` is a small script that runs the
+ * `it` calls of one file through the real reporter (`mocha-suite-reporter.cjs`).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
@@ -24,8 +24,8 @@ import { realNode } from '../../helpers/real-node.js';
 const compatRoot = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const scripts = join(compatRoot, 'scripts', 'oracle');
 const distIndex = join(compatRoot, 'dist/index.js');
-const register = join(scripts, 'unit-oracle-register.mjs');
-const suiteRunner = join(scripts, 'run-unit-suite.mjs');
+const register = join(scripts, 'mocha-oracle-register.mjs');
+const suiteRunner = join(scripts, 'run-mocha-suite.mjs');
 const MARK = '[mathjs internal, not applicable to compat]';
 
 /** Every mathjs `src/` module that a pinned oracle test file imports (v15.3.0). */
@@ -480,7 +480,7 @@ console.log(add(), math.add(), math.create().add());`
   });
 
   it('lists every mathjs src module that the oracle files import', () => {
-    const loader = readFileSync(join(scripts, 'unit-oracle-loader.mjs'), 'utf8');
+    const loader = readFileSync(join(scripts, 'mocha-oracle-loader.mjs'), 'utf8');
     for (const path of [
       ...IMPORTED_BY_PINNED_TESTS,
       ...IMPORTED_BY_THE_WHOLE_SUITE,
@@ -491,7 +491,7 @@ console.log(add(), math.add(), math.create().add());`
   });
 
   it('the runner refuses to run without a mathjs checkout and without a tally', () => {
-    const runner = join(scripts, 'run-unit-oracle.mjs');
+    const runner = join(scripts, 'run-mocha-oracle.mjs');
     const env = { ...process.env, MATHTS_COMPAT_DIST: distIndex };
     const noRoot = spawnSync(realNode(), [runner, 'matrix'], {
       env: { ...env, MATHJS_SOURCE_ROOT: '' },

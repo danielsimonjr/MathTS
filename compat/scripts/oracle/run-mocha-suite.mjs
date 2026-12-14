@@ -5,21 +5,21 @@
  *
  * Usage:
  *   MATHJS_SOURCE_ROOT=/path/to/mathjs-15.3.0 \
- *     node compat/scripts/oracle/run-unit-suite.mjs --out results.json \
+ *     node compat/scripts/oracle/run-mocha-suite.mjs --out results.json \
  *       [--file-timeout-ms 180000] [--jobs 1] [--only <substring>] [--baseline results.json]
  *
- * `MATHJS_SOURCE_ROOT` is as for `run-unit-oracle.mjs`: the mathjs sources at tag
+ * `MATHJS_SOURCE_ROOT` is as for `run-mocha-oracle.mjs`: the mathjs sources at tag
  * `v15.3.0` (`src/`, `test/`, `tools/`, `package.json`) with mocha and the test dependencies
  * (`sinon`, `decimal.js`, `fraction.js`) in its `node_modules`.
  *
- * The loader (`unit-oracle-loader.mjs`) redirects every mathjs `src/` import to
+ * The loader (`mocha-oracle-loader.mjs`) redirects every mathjs `src/` import to
  * compat and refuses the rest, so no mathjs code stands in for compat. Per file the status
  * is one of:
  *
  * - `not-applicable`: the file imports a mathjs-internal module (no export on the mathjs
  *   public API). It is not run; the import and the reason are recorded.
  * - `ran`: mocha reported a tally (passing / pending / failing, with every failure) through
- *   `unit-suite-reporter.cjs`. A
+ *   `mocha-suite-reporter.cjs`. A
  *   failure whose message starts with the loader's not-applicable mark touched a
  *   mathjs-internal name; it is counted as `internal`, not as `failing`.
  * - `crashed-at-import`: mocha reported no tally (a link error, a refused import, an
@@ -101,7 +101,7 @@ if (mathjsVersion !== MATHJS_VERSION) {
 // The loader reads both variables when it is imported.
 process.env.MATHTS_COMPAT_DIST = compatDist;
 process.env.MATHJS_SOURCE_ROOT = mathjsRoot;
-const { classifyModule, NOT_APPLICABLE_MARK } = await import('./unit-oracle-loader.mjs');
+const { classifyModule, NOT_APPLICABLE_MARK } = await import('./mocha-oracle-loader.mjs');
 
 /**
  * Lists the mathjs test files under a directory.
@@ -160,8 +160,8 @@ function notApplicableImport(file) {
 }
 
 const scratch = mkdtempSync(join(tmpdir(), 'mathjs-unit-suite-'));
-const register = join(here, 'unit-oracle-register.mjs');
-const reporter = join(here, 'unit-suite-reporter.cjs');
+const register = join(here, 'mocha-oracle-register.mjs');
+const reporter = join(here, 'mocha-suite-reporter.cjs');
 
 /**
  * Truncates a message to the report limit.

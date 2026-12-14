@@ -1,5 +1,5 @@
 /**
- * mocha reporter of `run-unit-suite.mjs`: writes the tally and every failure of one
+ * mocha reporter of `run-mocha-suite.mjs`: writes the tally and every failure of one
  * run as JSON to the file of `--reporter-option output=<file>`.
  *
  * mocha's own `json` reporter cannot stand in: it serialises `err.actual` and
@@ -51,7 +51,7 @@ module.exports = class MathjsUnitSuiteReporter {
   constructor(runner, options) {
     const output = options?.reporterOptions?.output ?? options?.reporterOption?.output;
     if (!output)
-      throw new Error('unit-suite-reporter needs --reporter-option output=<file>');
+      throw new Error('mocha-suite-reporter needs --reporter-option output=<file>');
     let passes = 0;
     let pending = 0;
     const failures = [];

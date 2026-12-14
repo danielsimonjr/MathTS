@@ -11,10 +11,10 @@
  *   exports of the same name, and a name that compat lacks is a link error.
  * - A module of {@link INTERNAL_REDIRECTS} gives a public-API test a mathjs-internal name
  *   that is not on the mathjs public API (so compat must not export it). It resolves to a
- *   stand-in module: helpers of `unit-oracle-internals.mjs`, aliases of public compat
+ *   stand-in module: helpers of `mocha-oracle-internals.mjs`, aliases of public compat
  *   exports, and names that throw because only mathjs code can provide them.
  * - A module of {@link NOT_APPLICABLE_MODULES} has no public export at all. It is REFUSED:
- *   a test file that imports it tests a mathjs internal, and `run-unit-suite.mjs`
+ *   a test file that imports it tests a mathjs internal, and `run-mocha-suite.mjs`
  *   records the file as not applicable instead of running it.
  * - Any other module under `<mathjs root>/src/` is REFUSED with an error. A new test file
  *   whose import is not listed here cannot silently run mathjs code in place of compat
@@ -24,7 +24,7 @@
  * path and breaks `assert.throws(fn, ArgumentsError)` (class mismatch).
  *
  * Environment: `MATHTS_COMPAT_DIST` (compat `dist/index.js`) and `MATHJS_SOURCE_ROOT` (the
- * checkout of the mathjs v15.3.0 sources). `run-unit-oracle.mjs` sets both.
+ * checkout of the mathjs v15.3.0 sources). `run-mocha-oracle.mjs` sets both.
  */
 
 import witnesses from './arithmetic-overload-witnesses.json' with { type: 'json' };
@@ -56,7 +56,7 @@ const witnessFiles = new Map(
       ])
     : []
 );
-const internalsUrl = new URL('./unit-oracle-internals.mjs', import.meta.url).href;
+const internalsUrl = new URL('./mocha-oracle-internals.mjs', import.meta.url).href;
 
 /**
  * mathjs `src/` modules whose named exports are public compat exports. Each is re-exported
@@ -84,7 +84,7 @@ export const COMPAT_REDIRECTS = [
  *   names, so a same-named compat function cannot stand in for a mathjs helper
  *   (`flatten` of `utils/array.js` is not `math.flatten`; `createMap` of `utils/map.js` is
  *   not the factory of `math.map`).
- * - `standIns`: helper names implemented in `unit-oracle-internals.mjs`. A helper is
+ * - `standIns`: helper names implemented in `mocha-oracle-internals.mjs`. A helper is
  *   never the behaviour under test.
  * - `aliases`: a mathjs source name that the package exports under another public name
  *   (`embeddedDocs` is `docs`): the value is the compat export.
@@ -228,7 +228,7 @@ export async function resolve(specifier, context, nextResolve) {
       `${path}, which is not redirected to compat. The oracle must not execute mathjs code: ` +
       'add the module to COMPAT_REDIRECTS (public compat exports only), INTERNAL_REDIRECTS ' +
       '(a test imports a mathjs-internal name from it) or NOT_APPLICABLE_MODULES (it has no ' +
-      'public export) in compat/scripts/oracle/unit-oracle-loader.mjs.'
+      'public export) in compat/scripts/oracle/mocha-oracle-loader.mjs.'
   );
 }
 

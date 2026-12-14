@@ -1,7 +1,7 @@
 /**
  * Stand-ins for the mathjs-internal names that the pinned unit tests import by source path
  * and that are NOT on the mathjs public API, so compat (a drop-in for that public API) does
- * not export them. {@link ./unit-oracle-loader.mjs} maps them here so that the mathjs
+ * not export them. {@link ./mocha-oracle-loader.mjs} maps them here so that the mathjs
  * source module does not load. Everything public resolves to compat itself.
  *
  * Keep this file to helpers that are not behaviour under test. A test that imports another

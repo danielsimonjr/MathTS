@@ -4,7 +4,7 @@
  *
  * Usage:
  *   MATHJS_SOURCE_ROOT=/path/to/mathjs-15.3.0 \
- *     node compat/scripts/oracle/run-unit-oracle.mjs <suite|all>
+ *     node compat/scripts/oracle/run-mocha-oracle.mjs <suite|all>
  *
  * Use `all` to check every manifest in a separate process, preserving suite isolation.
  *
@@ -13,7 +13,7 @@
  * contain the tests. `MATHTS_COMPAT_DIST` defaults to `compat/dist/index.js` of this repo.
  *
  * The loader redirects every mathjs `src/` import of the tests to compat and refuses any
- * other one, so no mathjs code stands in for compat (see `unit-oracle-loader.mjs`).
+ * other one, so no mathjs code stands in for compat (see `mocha-oracle-loader.mjs`).
  *
  * Exit code 0 only when mocha passed AND its tally equals the `expected` tally of the
  * manifest. A run that prints no tally (a crash before the first test) fails.
@@ -23,7 +23,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyMathjsUnitInventory } from './verify-unit-inventory.mjs';
+import { verifyMathjsUnitInventory } from './verify-mocha-inventory.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -50,7 +50,7 @@ if (suite === 'all') {
   const inventory = verifyMathjsUnitInventory(
     mathjsRoot,
     Object.values(MANIFESTS).map(readManifest),
-    readManifest('unit-oracle-inapplicable-1855.json')
+    readManifest('mocha-oracle-inapplicable-1855.json')
   );
   console.log(
     `[oracle all] ${inventory.files} upstream files classified: ${inventory.covered} covered, ${inventory.inapplicable} inapplicable`
@@ -71,7 +71,7 @@ if (suite === 'all') {
   process.exit(0);
 }
 if (!Object.hasOwn(MANIFESTS, suite)) {
-  console.error(`Usage: node run-unit-oracle.mjs <${Object.keys(MANIFESTS).join('|')}|all>`);
+  console.error(`Usage: node run-mocha-oracle.mjs <${Object.keys(MANIFESTS).join('|')}|all>`);
   process.exit(2);
 }
 
@@ -108,7 +108,7 @@ if (mathjsVersion !== manifest.mathjsVersion) {
   process.exit(2);
 }
 
-const mochaArgs = ['--import', join(here, 'unit-oracle-register.mjs'), mocha];
+const mochaArgs = ['--import', join(here, 'mocha-oracle-register.mjs'), mocha];
 const escapeTitle = (title) => title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 if (manifest.includedTests) {
   if (
