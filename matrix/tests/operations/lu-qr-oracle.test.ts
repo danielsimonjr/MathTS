@@ -7,8 +7,8 @@
 import { describe, it, expect } from 'vitest';
 
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { lu } from '../../src/operations/lu.js';
-import { qr } from '../../src/operations/qr.js';
+import { lu } from '../../src/operations/triangular/lu.js';
+import { qr } from '../../src/operations/qr/qr.js';
 
 function close(a: number, b: number, tol = 1e-9): void {
   expect(Math.abs(a - b)).toBeLessThan(tol);

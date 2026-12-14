@@ -9,8 +9,8 @@ import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha384OfBuffer } from '../../src/backends/wasm/integrity.js';
-import { WasmLoader } from '../../src/backends/WasmLoader.js';
-import { WASMBackend } from '../../src/backends/WASMBackend.js';
+import { WasmLoader } from '../../src/backends/wasm/WasmLoader.js';
+import { WASMBackend } from '../../src/backends/wasm/WASMBackend.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const asWasmPath = resolve(here, '../../../assembly/build/mathts.wasm');

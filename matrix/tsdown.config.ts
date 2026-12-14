@@ -1,4 +1,6 @@
 import { defineConfig } from 'tsdown';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const options = {
   format: 'esm',
@@ -8,15 +10,19 @@ const options = {
   sourcemap: true,
 } as const;
 
+const publicEntry = fileURLToPath(new URL('./src/index.ts', import.meta.url));
+
+// Import the public entry as built. Bundling it again would duplicate constructors,
+// and splitting its exports into a shared chunk would add a second export list.
+// A list of strings matches the specifier as written, so it needs one pattern per folder
+// depth and also catches any other folder's './index.js'. This matches the resolved path
+// instead: an import is external exactly when it names src/index.ts.
+function importsPublicEntry(id: string, parentId: string | undefined, isResolved: boolean) {
+  const path = !isResolved && parentId && id.startsWith('.') ? resolve(dirname(parentId), id) : id;
+  return path.replace(/\.js$/, '.ts') === publicEntry;
+}
+
 export default defineConfig([
   { ...options, entry: ['src/index.ts', 'src/sparse-elementwise-binary.ts'] },
-  // Import the public entry as built. Bundling it again would duplicate constructors,
-  // and splitting its exports into a shared chunk would add a second export list.
-  // The patterns match the raw specifier, so there is one per folder depth that imports it
-  // (src/bridge/ and src/bridge/matrix-factories/).
-  {
-    ...options,
-    entry: ['src/internal.ts'],
-    deps: { neverBundle: ['./index.js', '../index.js', '../../index.js'] },
-  },
+  { ...options, entry: ['src/internal.ts'], deps: { neverBundle: importsPublicEntry } },
 ]);

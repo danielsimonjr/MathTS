@@ -123,9 +123,9 @@ The AssemblyScript backend compiles `assembly/src/` (27 `.ts` sources per
 bundled into both `matrix/dist/wasm/` and `functions/dist/wasm/`. There is no
 backend-selection step — AssemblyScript is the sole WASM toolchain.
 
-`matrix/src/backends/WASMBackend.ts` is the sole WASM matrix backend and handles
+`matrix/src/backends/wasm/WASMBackend.ts` is the sole WASM matrix backend and handles
 automatic JS-vs-WASM selection based on per-operation size thresholds.
-`matrix/src/backends/WasmLoader.ts` loads the AssemblyScript binary
+`matrix/src/backends/wasm/WasmLoader.ts` loads the AssemblyScript binary
 (`mathts-as.wasm`) and manages a memory pool using the AS managed allocator.
 
 ## Technology Stack

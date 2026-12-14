@@ -13,7 +13,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { WASMBackend } from '../../src/backends/WASMBackend.js';
+import { WASMBackend } from '../../src/backends/wasm/WASMBackend.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const asWasmPath = path.resolve(here, '../../dist/wasm/mathts-as.wasm');

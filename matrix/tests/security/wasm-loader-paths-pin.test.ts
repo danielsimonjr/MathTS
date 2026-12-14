@@ -19,7 +19,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sha384OfBuffer } from '../../src/backends/wasm/integrity.js';
-import { WasmLoader } from '../../src/backends/WasmLoader.js';
+import { WasmLoader } from '../../src/backends/wasm/WasmLoader.js';
 
 const EMPTY_MODULE = new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
 // The same module plus a custom section (id 0, size 1, empty name): valid, different bytes.

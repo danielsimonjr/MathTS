@@ -11,7 +11,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { GPUBackend, destroyGlobalGPUBackend } from '../../src/backends/GPUBackend.js';
+import { GPUBackend, destroyGlobalGPUBackend } from '../../src/backends/gpu/GPUBackend.js';
 
 /**
  * Relative f32 tolerance: the software-adapter bound of `F32_REL_TOL` in

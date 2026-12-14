@@ -12,8 +12,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { eigWasm } from '../../src/operations/eig-wasm.js';
-import { eig } from '../../src/operations/eig.js';
+import { eigWasm } from '../../src/operations/eigen/eig-wasm.js';
+import { eig } from '../../src/operations/eigen/eig.js';
 
 // ---- helpers ---------------------------------------------------------------
 

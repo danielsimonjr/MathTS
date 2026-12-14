@@ -19,7 +19,7 @@ import {
   onConfigChange,
   type MatrixConfig,
   type OperationType,
-} from '../config.js';
+} from './config.js';
 // Side-effect import: makes sure JS / AS-WASM backends are
 // registered in `backendRegistry` even when consumers import this module
 // without first touching `./index.ts`. Cheap (no WASM load until init()).

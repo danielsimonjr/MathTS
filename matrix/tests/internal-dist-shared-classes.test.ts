@@ -1,9 +1,10 @@
 /**
  * Guard for matrix/tsdown.config.ts: the ./internal build must import the public entry, not
  * bundle a second copy of its classes (a second DenseMatrix would break instanceof checks
- * between the two entries). rolldown matches deps.neverBundle against the import string as
- * written, so code at a new folder depth that imports the entry through a path the list does
- * not name would silently bundle it again (#2757 PR #29). Requires the matrix build.
+ * between the two entries). The config marks an import external when it resolves to
+ * src/index.ts. A miss bundles the entry again (#2757 PR #29); a false match, such as another
+ * folder's './index.js', leaves an import of a file that dist does not hold (#2757 PR #30).
+ * Requires the matrix build.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -21,5 +22,13 @@ describe('matrix ./internal dist shares the public entry', () => {
 
   it.each(['DenseMatrix', 'SparseMatrix'])('does not define its own %s class', (name) => {
     expect(internal).not.toMatch(new RegExp(`class ${name}\\b`));
+  });
+
+  it('imports no relative module other than the public entry', () => {
+    const relative = [
+      ...internal.matchAll(/(?:\bfrom|\bimport\s*\(?)\s*["'](\.{1,2}\/[^"']*)["']/g),
+    ].map((m) => m[1]);
+    expect(relative.length).toBeGreaterThan(0);
+    expect(relative.filter((specifier) => specifier !== './index.js')).toEqual([]);
   });
 });

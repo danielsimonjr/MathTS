@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
 import { jsBackend } from '../../src/backends/JSBackend.js';
-import { WASMBackend, createWASMBackend } from '../../src/backends/WASMBackend.js';
+import { WASMBackend, createWASMBackend } from '../../src/backends/wasm/WASMBackend.js';
 
 describe('WASM Operations', () => {
   let wasmBackend: WASMBackend;

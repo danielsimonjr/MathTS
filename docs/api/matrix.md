@@ -238,7 +238,7 @@ only.
 
 `DenseMatrix.multiply` always uses JS. The AssemblyScript SIMD GEMM loads only after
 `await backendManager.initialize()`; `backendManager.multiply` then dispatches to it when
-`rows(A) * cols(A) * cols(B) >= 13,824` (24³, `DEFAULT_CONFIG` in `matrix/src/config.ts`),
+`rows(A) * cols(A) * cols(B) >= 13,824` (24³, `DEFAULT_CONFIG` in `matrix/src/backends/config.ts`),
 and stays on JS below that or before `initialize()`:
 
 ```typescript

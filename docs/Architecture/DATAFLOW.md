@@ -155,7 +155,7 @@ When the WASM backend is active (`mathts-as.wasm` loaded, operation size above
 threshold), the matrix backend flow is extended:
 
 ```text
-typed-function dispatch -> WASMBackend (matrix/src/backends/WASMBackend.ts)
+typed-function dispatch -> WASMBackend (matrix/src/backends/wasm/WASMBackend.ts)
   1. Threshold check:
        element_count < threshold  -> skip to JSBackend immediately
        element_count >= threshold -> proceed to WASM path

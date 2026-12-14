@@ -68,9 +68,9 @@
       "filesGlob": [
         "core/src/config/config.ts",
         "core/src/function-registry/registry.ts",
-        "matrix/src/config.ts"
+        "matrix/src/backends/config.ts"
       ],
-      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/function-registry/registry.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields)."
+      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/function-registry/registry.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/backends/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields)."
     },
     {
       "names": [
@@ -231,7 +231,10 @@
     },
     {
       "names": ["CholeskyResult"],
-      "filesGlob": ["functions/src/typed/matrix-ops.ts", "matrix/src/operations/cholesky.ts"],
+      "filesGlob": [
+        "functions/src/typed/matrix-ops.ts",
+        "matrix/src/operations/triangular/cholesky.ts"
+      ],
       "reason": "functions' L is a plain number[][]; matrix's L is a DenseMatrix instance \u2014 different representations for different consumers. 2026-07 type-dedup pass."
     },
     {
@@ -254,7 +257,7 @@
     },
     {
       "names": ["WasmModule"],
-      "filesGlob": ["functions/src/wasm/WasmLoader.ts", "matrix/src/backends/WasmLoader.ts"],
+      "filesGlob": ["functions/src/wasm/WasmLoader.ts", "matrix/src/backends/wasm/WasmLoader.ts"],
       "reason": "matrix cannot import from functions (functions depends on matrix; importing the other way would create a cycle), and each package's WasmModule binds a genuinely different subset of the AssemblyScript exports (functions declares the AS kernels its bridges dispatch \u2014 signal/special-function/polynomial/interpolation/sort/bitwise; matrix only needs matrix-relevant exports) \u2014 a real content difference, not just an artifact of the import-cycle constraint. `LoadingMetrics`/`WasmManifest` (same architectural constraint, but byte-identical shapes) have been consolidated onto `@danielsimonjr/mathts-core/internal` instead of allowlisted here (2026-07 type-dedup pass) \u2014 core/internal is reachable from both packages without creating the functions<->matrix cycle."
     },
     {
@@ -350,22 +353,25 @@
     },
     {
       "names": ["pinv", "lowRankApprox", "singularValues", "normFro", "cond"],
-      "filesGlob": ["matrix/src/operations/svd.ts", "matrix/src/operations/pinv.ts"],
+      "filesGlob": ["matrix/src/operations/svd/svd.ts", "matrix/src/operations/svd/pinv.ts"],
       "reason": "dispatch-variant: the functions typed wrapper (functions/src/typed/matrix-ops.ts) is a `mathTyped(...)` registration that routes to these matrix-package SVD/pinv primitives (matrixCond/matrixPinv/matrixSingularValues/matrixLowRankApprox/matrixNormFro), verified by reading the call chain \u2014 the matrix package owns the single canonical body, so there is no second implementation to drift (native-accel pattern, project-two-decomposition-layers-prefer-matrix). The functions definer is auto-tagged DISPATCH_VARIANT; only these matrix PLAIN primitives need allowlisting. `cond`'s former shadowed power-iteration body in functions/src/typed/numeric.ts was removed (dead/unreachable) in the same slice. 2026-07 dedup campaign, matrix-domain routing slice."
     },
     {
       "names": ["matrixExpm", "matrixLogm", "matrixSqrtm"],
       "filesGlob": [
-        "matrix/src/operations/expm.ts",
-        "matrix/src/operations/logm.ts",
-        "matrix/src/operations/sqrtm.ts"
+        "matrix/src/operations/matrix-function/expm.ts",
+        "matrix/src/operations/matrix-function/logm.ts",
+        "matrix/src/operations/matrix-function/sqrtm.ts"
       ],
       "reason": "dispatch-variant: functions/src/typed/matrix-ops.ts `mathTyped` wrappers route to these matrix-package DenseMatrix primitives (matrixExpm/matrixLogm/matrixSqrtm, imported and called directly, verified by call chain). Matrix owns the canonical body; the functions definer is auto-tagged DISPATCH_VARIANT. 2026-07 dedup campaign, matrix-domain routing slice."
     },
     {
       "names": ["cholesky"],
-      "filesGlob": ["matrix/src/operations/cholesky.ts", "functions/src/typed/matrix-ops.ts"],
-      "reason": "matrix/src/operations/cholesky.ts is the canonical, oracle-pinned DenseMatrix Cholesky primitive. functions/src/typed/matrix-ops.ts's `number[][]` cholesky was an independent body; it now ROUTES to the matrix primitive (native-accel, project-two-decomposition-layers-prefer-matrix), keeping only a symmetry pre-check (the matrix primitive reads the lower triangle only, so it would silently accept asymmetric input this surface must reject) and converting DenseMatrix\u2192number[][] for its contract. Pre-routing NumPy audit (np.linalg.cholesky over an SPD corpus) confirmed BOTH bodies were already correct to full double precision \u2014 no bug. Guarded by functions/tests/gap-matrix-domain-dedup-parity.test.ts (NumPy oracle + functions\u2261matrix parity). 2026-07 dedup campaign, matrix-domain routing slice."
+      "filesGlob": [
+        "matrix/src/operations/triangular/cholesky.ts",
+        "functions/src/typed/matrix-ops.ts"
+      ],
+      "reason": "matrix/src/operations/triangular/cholesky.ts is the canonical, oracle-pinned DenseMatrix Cholesky primitive. functions/src/typed/matrix-ops.ts's `number[][]` cholesky was an independent body; it now ROUTES to the matrix primitive (native-accel, project-two-decomposition-layers-prefer-matrix), keeping only a symmetry pre-check (the matrix primitive reads the lower triangle only, so it would silently accept asymmetric input this surface must reject) and converting DenseMatrix\u2192number[][] for its contract. Pre-routing NumPy audit (np.linalg.cholesky over an SPD corpus) confirmed BOTH bodies were already correct to full double precision \u2014 no bug. Guarded by functions/tests/gap-matrix-domain-dedup-parity.test.ts (NumPy oracle + functions\u2261matrix parity). 2026-07 dedup campaign, matrix-domain routing slice."
     },
     {
       "names": ["trace", "diag", "dotMultiply", "row", "column", "subset"],
@@ -442,8 +448,8 @@
     },
     {
       "names": ["norm2"],
-      "filesGlob": ["core/src/numeric/stable.ts", "matrix/src/operations/svd.ts"],
-      "reason": "same name, different function: core/src/numeric/stable.ts's norm2(xs: ArrayLike<number>) is the stable vector 2-norm (pairwise); matrix/src/operations/svd.ts's norm2(matrix, options) is the matrix spectral 2-norm (largest singular value). functions/src/typed/matrix-ops.ts is the auto-tagged DISPATCH_VARIANT. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/numeric/stable.ts", "matrix/src/operations/svd/svd.ts"],
+      "reason": "same name, different function: core/src/numeric/stable.ts's norm2(xs: ArrayLike<number>) is the stable vector 2-norm (pairwise); matrix/src/operations/svd/svd.ts's norm2(matrix, options) is the matrix spectral 2-norm (largest singular value). functions/src/typed/matrix-ops.ts is the auto-tagged DISPATCH_VARIANT. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["round", "fix", "equal", "compareText"],
@@ -603,13 +609,13 @@
     },
     {
       "names": ["qr"],
-      "filesGlob": ["functions/src/factories/index.ts", "matrix/src/operations/qr.ts"],
-      "reason": "distinct-contract dispatch-variant, KEEP both (routing would drop the mathjs Matrix contract): matrix/src/bridge/matrix-factories/qr.ts (`createQr`, wired via functions/src/factories/index.ts) is the mathjs `Matrix`/`SparseMatrix` factory \u2014 Householder QR (full Q m\u00d7m, R m\u00d7n; its former legacy-WASM `qrDecomposition` branch was dead \u2014 the AS binary never exported that kernel \u2014 and was removed), Array input \u21d2 {Q:number[][],R:number[][]}; matrix/src/operations/qr.ts is the DenseMatrix primitive (Gram-Schmidt w/ re-orthogonalisation, reduced|full mode). Different call contracts, different algorithms, both needed. Guarded by functions/tests/gap-qr-parity.test.ts, which pins functions \u2261 matrix \u2261 NumPy on |diag R| (sign-invariant) + A=Q\u00b7R reconstruction + Q\u1d40\u00b7Q=I \u2014 no divergence found (full double precision). 2026-07 dedup campaign, floor-decisions slice (Daniel keep-vs-route ADR = keep)."
+      "filesGlob": ["functions/src/factories/index.ts", "matrix/src/operations/qr/qr.ts"],
+      "reason": "distinct-contract dispatch-variant, KEEP both (routing would drop the mathjs Matrix contract): matrix/src/bridge/matrix-factories/qr.ts (`createQr`, wired via functions/src/factories/index.ts) is the mathjs `Matrix`/`SparseMatrix` factory \u2014 Householder QR (full Q m\u00d7m, R m\u00d7n; its former legacy-WASM `qrDecomposition` branch was dead \u2014 the AS binary never exported that kernel \u2014 and was removed), Array input \u21d2 {Q:number[][],R:number[][]}; matrix/src/operations/qr/qr.ts is the DenseMatrix primitive (Gram-Schmidt w/ re-orthogonalisation, reduced|full mode). Different call contracts, different algorithms, both needed. Guarded by functions/tests/gap-qr-parity.test.ts, which pins functions \u2261 matrix \u2261 NumPy on |diag R| (sign-invariant) + A=Q\u00b7R reconstruction + Q\u1d40\u00b7Q=I \u2014 no divergence found (full double precision). 2026-07 dedup campaign, floor-decisions slice (Daniel keep-vs-route ADR = keep)."
     },
     {
       "names": ["WasmLoader", "wasmLoader"],
-      "filesGlob": ["functions/src/wasm/WasmLoader.ts", "matrix/src/backends/WasmLoader.ts"],
-      "reason": "genuinely different runtime, not copy-paste: the two WasmLoader classes have DIFFERENT allocation responsibilities \u2014 functions/src/wasm/WasmLoader.ts only loads/verifies/instantiates (its never-populated single-pointer allocation pool was removed together with the dead legacy-WASM call sites that were its only users; the functions bridges marshal through functions/src/wasm/bridges/common.ts), while matrix/src/backends/WasmLoader.ts implements the AssemblyScript managed-runtime model (a 12-byte header + separate data block, an `Allocation<T>` handle with ptr/dataPtr/array, plus `readReturnedFloat64Array`/`initWasm`) \u2014 and each binds its own package-scoped `WasmModule` ABI subset (already allowlisted as a distinct type). matrix can't import from functions (cycle). The SHARED, byte-identical parts (SHA-384 integrity `sha384OfBuffer`/`verifyWasmIntegrity`/`loadWasmManifest` + path resolution `resolvePackagedWasm`/`defaultWasmLocation`) WERE consolidated to @danielsimonjr/mathts-core/internal (core/src/platform/wasm-loader.ts); both packages' integrity.ts/resolve.ts now re-export it and inject their own import.meta.url. Only the allocation-divergent class + its singleton remain per-package. SHA-384 verify-before-instantiate preserved byte-for-byte; guarded by functions+matrix tests/security/wasm-integrity.test.ts. 2026-07 dedup campaign, floor-decisions slice (Daniel security ADR = consolidate shared logic, keep divergent loaders)."
+      "filesGlob": ["functions/src/wasm/WasmLoader.ts", "matrix/src/backends/wasm/WasmLoader.ts"],
+      "reason": "genuinely different runtime, not copy-paste: the two WasmLoader classes have DIFFERENT allocation responsibilities \u2014 functions/src/wasm/WasmLoader.ts only loads/verifies/instantiates (its never-populated single-pointer allocation pool was removed together with the dead legacy-WASM call sites that were its only users; the functions bridges marshal through functions/src/wasm/bridges/common.ts), while matrix/src/backends/wasm/WasmLoader.ts implements the AssemblyScript managed-runtime model (a 12-byte header + separate data block, an `Allocation<T>` handle with ptr/dataPtr/array, plus `readReturnedFloat64Array`/`initWasm`) \u2014 and each binds its own package-scoped `WasmModule` ABI subset (already allowlisted as a distinct type). matrix can't import from functions (cycle). The SHARED, byte-identical parts (SHA-384 integrity `sha384OfBuffer`/`verifyWasmIntegrity`/`loadWasmManifest` + path resolution `resolvePackagedWasm`/`defaultWasmLocation`) WERE consolidated to @danielsimonjr/mathts-core/internal (core/src/platform/wasm-loader.ts); both packages' integrity.ts/resolve.ts now re-export it and inject their own import.meta.url. Only the allocation-divergent class + its singleton remain per-package. SHA-384 verify-before-instantiate preserved byte-for-byte; guarded by functions+matrix tests/security/wasm-integrity.test.ts. 2026-07 dedup campaign, floor-decisions slice (Daniel security ADR = consolidate shared logic, keep divergent loaders)."
     },
     {
       "names": ["canUseWasm", "canUseSharedMemory"],

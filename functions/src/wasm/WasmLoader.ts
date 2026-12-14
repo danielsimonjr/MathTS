@@ -250,7 +250,7 @@ export interface WasmModule {
   // flat-memory pointer arguments (removed). The live AS exports use AS-runtime header references
   // that carry their own length, so the signatures here take `number` headers
   // because calling these through `instance.exports` passes the header pointer,
-  // not a JS typed array. The matrix backend (matrix/src/backends/WASMBackend.ts)
+  // not a JS typed array. The matrix backend (matrix/src/backends/wasm/WASMBackend.ts)
   // probes for these at runtime and falls through to JS when the loaded binary
   // is not the AS one.
   matrix_lu_decompose?: (
@@ -281,7 +281,7 @@ export interface WasmModule {
 
 // `LoadingMetrics` consolidated onto `@danielsimonjr/mathts-core/internal`'s
 // byte-identical definition, formerly duplicated with
-// `matrix/src/backends/WasmLoader.ts` (see
+// `matrix/src/backends/wasm/WasmLoader.ts` (see
 // docs/Architecture/duplicate-symbols.json).
 
 /**

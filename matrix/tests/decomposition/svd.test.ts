@@ -13,7 +13,7 @@ import {
   cond,
   norm2,
   normFro as normFroFn,
-} from '../../src/operations/svd.js';
+} from '../../src/operations/svd/svd.js';
 
 /**
  * Helper: Frobenius norm

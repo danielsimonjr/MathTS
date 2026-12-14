@@ -9,10 +9,10 @@
 
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { svd, pinv, lowRankApprox, cond, normFro } from '../../src/operations/svd.js';
-import { pinv as pinvDense } from '../../src/operations/pinv.js';
-import { qrPivoted } from '../../src/operations/qr-pivoted.js';
-import { matrixSchur } from '../../src/operations/schur.js';
+import { svd, pinv, lowRankApprox, cond, normFro } from '../../src/operations/svd/svd.js';
+import { pinv as pinvDense } from '../../src/operations/svd/pinv.js';
+import { qrPivoted } from '../../src/operations/qr/qr-pivoted.js';
+import { matrixSchur } from '../../src/operations/eigen/schur.js';
 
 /** Properties a kernel may read from a DenseMatrix: raw storage fields, plus the typeof check of the storage guard. */
 const ALLOWED_READS = new Set([

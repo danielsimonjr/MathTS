@@ -21,14 +21,14 @@ export {
   wasmBackend,
   createWASMBackend,
   type WASMBackendConfig,
-} from './WASMBackend.js';
+} from './wasm/WASMBackend.js';
 
 export {
   GPUMatrixBackend,
   gpuMatrixBackend,
   createGPUMatrixBackend,
   type GPUMatrixBackendConfig,
-} from './GPUMatrixBackend.js';
+} from './gpu/GPUMatrixBackend.js';
 
 export {
   GPUBackend,
@@ -37,7 +37,7 @@ export {
   destroyGlobalGPUBackend,
   type GPUBackendOptions,
   type GPUBackendStatus,
-} from './GPUBackend.js';
+} from './gpu/GPUBackend.js';
 
 export {
   BackendManager,

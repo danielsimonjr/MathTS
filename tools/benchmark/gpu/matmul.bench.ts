@@ -13,7 +13,7 @@
 import {
   getGlobalGPUBackend,
   destroyGlobalGPUBackend,
-} from '../../../matrix/src/backends/GPUBackend.js';
+} from '../../../matrix/src/backends/gpu/GPUBackend.js';
 
 /**
  * CPU matrix multiplication (reference)

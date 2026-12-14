@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { eig } from '../../src/operations/eig.js';
+import { eig } from '../../src/operations/eigen/eig.js';
 
 type Cplx = { re: number; im: number };
 

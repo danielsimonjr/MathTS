@@ -263,7 +263,7 @@ export {
 
 // Shared WASM-loader type shapes, consolidated from the byte-identical copies
 // formerly in functions/src/wasm/WasmLoader.ts + integrity.ts and
-// matrix/src/backends/WasmLoader.ts + wasm/integrity.ts (see
+// matrix/src/backends/wasm/WasmLoader.ts + wasm/integrity.ts (see
 // docs/Architecture/duplicate-symbols.json). `CompiledWasmModule` itself stays local to
 // each package — it genuinely differs (package-scoped ABI subsets).
 export type { LoadingMetrics, WasmManifest } from './platform/wasm-loader-types.js';

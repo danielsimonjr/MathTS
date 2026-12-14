@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { WASMBackend, createWASMBackend } from '../../src/backends/WASMBackend.js';
-import { svdWasm } from '../../src/operations/svd-wasm.js';
+import { WASMBackend, createWASMBackend } from '../../src/backends/wasm/WASMBackend.js';
+import { svdWasm } from '../../src/operations/svd/svd-wasm.js';
 
 /**
  * WS-1 P2 — closed-form ENTRY pins for the two matrix-layer paths the oracle

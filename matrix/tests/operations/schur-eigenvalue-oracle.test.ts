@@ -17,7 +17,7 @@
 import { describe, it, expect } from 'vitest';
 
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { matrixSchur } from '../../src/operations/schur.js';
+import { matrixSchur } from '../../src/operations/eigen/schur.js';
 
 /** Ascending diagonal of a (quasi-)triangular matrix. */
 function sortedDiag(A: DenseMatrix): number[] {

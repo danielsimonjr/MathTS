@@ -16,7 +16,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { cholesky } from '../../src/operations/cholesky.js';
+import { cholesky } from '../../src/operations/triangular/cholesky.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
