@@ -228,7 +228,7 @@ export async function resolve(specifier, context, nextResolve) {
       `${path}, which is not redirected to compat. The oracle must not execute mathjs code: ` +
       'add the module to COMPAT_REDIRECTS (public compat exports only), INTERNAL_REDIRECTS ' +
       '(a test imports a mathjs-internal name from it) or NOT_APPLICABLE_MODULES (it has no ' +
-      'public export) in compat/scripts/mathjs-unit-oracle-loader.mjs.'
+      'public export) in compat/scripts/oracle/mathjs-unit-oracle-loader.mjs.'
   );
 }
 

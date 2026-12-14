@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const scripts = join(dirname(fileURLToPath(import.meta.url)), '../../../scripts');
+const scripts = join(dirname(fileURLToPath(import.meta.url)), '../../../scripts/oracle');
 
 describe('challenge #1836 oracle loader covers all mathjs src imports', () => {
   it('redirects is.js, object.js, and physicalConstants.js used by unit1784 files', () => {

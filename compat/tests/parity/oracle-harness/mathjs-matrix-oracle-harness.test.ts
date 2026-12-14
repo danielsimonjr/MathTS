@@ -1,7 +1,7 @@
 /**
  * Durable mathjs v15.3.0 mocha oracle harness (#1785).
  *
- * Canonical loader: `compat/scripts/mathjs-unit-oracle-loader.mjs` redirects every
+ * Canonical loader: `compat/scripts/oracle/mathjs-unit-oracle-loader.mjs` redirects every
  * mathjs `src/` module that the pinned tests import to `compat/dist/index.js` and
  * refuses any other one, so no mathjs code stands in for compat
  * (`mathjs-unit-oracle-loader.test.ts` pins that behaviour without the mathjs sources).
@@ -18,7 +18,7 @@ import { realNode } from '../../helpers/real-node.js';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const compatRoot = join(repoRoot, 'compat');
-const scripts = join(compatRoot, 'scripts');
+const scripts = join(compatRoot, 'scripts', 'oracle');
 const distIndex = join(compatRoot, 'dist/index.js');
 const mathjsRoot = process.env.MATHJS_SOURCE_ROOT ?? '/tmp/mathjs-15.3.0';
 

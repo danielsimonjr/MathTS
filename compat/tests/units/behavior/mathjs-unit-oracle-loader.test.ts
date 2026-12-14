@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { realNode } from '../../helpers/real-node.js';
 
 const compatRoot = join(dirname(fileURLToPath(import.meta.url)), '../../..');
-const scripts = join(compatRoot, 'scripts');
+const scripts = join(compatRoot, 'scripts', 'oracle');
 const distIndex = join(compatRoot, 'dist/index.js');
 const register = join(scripts, 'mathjs-unit-oracle-register.mjs');
 const suiteRunner = join(scripts, 'run-mathjs-unit-suite.mjs');

@@ -3,7 +3,7 @@
  * wrapper (runWithConfig) or the typed function. The functions package is wrapped with
  * counters; the compat instance is built on the wrapped package.
  *
- * CI runs this file in a dedicated `bun test` process (`scripts/bun-test.mjs`) so
+ * CI runs this file in a dedicated `bun test` process (`scripts/test-runner/bun-test.mjs`) so
  * `mock.module` installs before shims import `@danielsimonjr/mathts-functions`. Vitest uses
  * tests/dispatch/unary-and-numeric/unary-fast-path.vitest-spec.ts with a hoisted vi.mock instead.
  */
