@@ -8,11 +8,11 @@
     // TS5107 config error above was fixed - a config-level error ABORTS the compile before any
     // type-checking runs, so this tsconfig reported exactly ONE error while hiding 83.
     "types": ["node"],
-    // ESM, type-checked only. These tools are run straight from source - `bun tools/.../x.ts`
-    // or `#!/usr/bin/env node` - and NOTHING builds or references tools/*/dist, so the previous
-    // CommonJS + outDir settings described a compilation that never happens, in a package whose
-    // root package.json declares "type": "module". `moduleResolution: "Node"` is node10, which
-    // TS 7.0 drops (TS5107), and that deprecation was the only error this config produced.
+    // ESM, type-checked only (`npm run build:ts`). The tools run straight from source -
+    // `bun tools/.../x.ts` - and tsc emits nothing: `npm run build:bundle` (esbuild) writes the
+    // one CommonJS file dist/<tool>.cjs that `npm run build:exe` hands to pkg.
+    // `moduleResolution: "Node"` is node10, which TS 7.0 drops (TS5107), and that deprecation
+    // was the only error this config produced.
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "noEmit": true,

@@ -341,8 +341,9 @@ The **active graph** (everything reachable from each package's `src/index.ts`) i
   - `node-safety [pkg]` — node:-using files reachable from a browser-safe `.` entry
   - `cycles` — circular dependencies
   - Gate: `npm run check:browser-safety` (exit 1 if plot's `.` entry reaches node: code).
-- `compress-for-context/` - compresses code for LLM context windows
-- `chunking-for-files/` - splits large files into chunks
+- `compress-for-context/` - compresses files for LLM context windows; `-d` restores them (byte-identical at `light`/`medium`, after the documented lossy steps at `aggressive`)
+- `chunking-for-files/` - splits large files into chunks that are verbatim slices; `merge` restores the file byte for byte
+- Both round trips are pinned by `node --test tools/test/compress-for-context.test.mjs tools/test/chunking-for-files.test.mjs` (CI step "Context tool round-trip tests"). These two tools and `create-dependency-graph/` build a standalone executable with `npm run build:exe` (Windows) or `npm run build:exe:linux` in their folder (esbuild bundle to `dist/<tool>.cjs`, then pkg); see `tools/README.md`.
 - `mathjs-port/` - one-off JS→TS porting scaffolding/drafts for pulling new upstream mathjs work now that the `.ts→.ts` sync model is dead (see "Syncing from mathjs"). Not a workspace member; not built.
 
 ## Versioning
