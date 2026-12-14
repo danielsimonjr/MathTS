@@ -16,10 +16,6 @@
       "reason": "Assembly audit tests and repository audit documents serve different purposes.",
       "paths": ["assembly/tests/audit", "docs/audit"]
     },
-    "backends": {
-      "reason": "Tests mirror the backends implementation.",
-      "paths": ["matrix/src/backends", "matrix/tests/backends"]
-    },
     "baseline": {
       "reason": "Compat reference reports and native parity test inputs are scoped separately.",
       "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
@@ -72,25 +68,9 @@
       "reason": "Matrix decomposition tests and algebra factories belong to separate packages.",
       "paths": ["functions/src/algebra/decomposition", "matrix/tests/decomposition"]
     },
-    "dense": {
-      "reason": "Tests mirror the dense implementation.",
-      "paths": ["matrix/src/types/dense", "matrix/tests/types/dense"]
-    },
-    "dispatch": {
-      "reason": "Tests mirror compat's mathjs dispatch implementation.",
-      "paths": ["compat/src/dispatch", "compat/tests/dispatch"]
-    },
     "docs": {
       "reason": "Repository and compat documentation have a dedicated test suite.",
       "paths": ["compat/docs", "docs", "tests/docs"]
-    },
-    "error": {
-      "reason": "Tests mirror the error implementation.",
-      "paths": ["core/src/error", "core/tests/error"]
-    },
-    "errors": {
-      "reason": "Tests mirror compat's mathjs error mapping and parity error classes.",
-      "paths": ["compat/src/errors", "compat/tests/errors"]
     },
     "evaluator": {
       "reason": "The public evaluator facade re-exports the expression evaluator.",
@@ -117,10 +97,6 @@
       "reason": "Tests mirror the factorization implementation.",
       "paths": ["functions/src/typed/factorization", "functions/tests/factorization"]
     },
-    "factory": {
-      "reason": "Tests mirror the factory implementation.",
-      "paths": ["core/src/factory", "core/tests/factory"]
-    },
     "fixtures": {
       "reason": "Each package owns its test fixtures directory.",
       "paths": [
@@ -128,10 +104,6 @@
         "functions/tests/fixtures",
         "packages/workerpool/tests/fixtures"
       ]
-    },
-    "fraction": {
-      "reason": "Tests mirror compat's mathjs Fraction adapters.",
-      "paths": ["compat/src/fraction", "compat/tests/fraction"]
     },
     "functions": {
       "reason": "Benchmarks are grouped by the functions package they measure.",
@@ -155,10 +127,6 @@
       "reason": "The GPU package, matrix backend, backend tests and benchmarks share the GPU name.",
       "paths": ["gpu", "matrix/src/backends/gpu", "matrix/tests/gpu", "tools/benchmark/gpu"]
     },
-    "help": {
-      "reason": "Tests mirror compat's mathjs help and embedded-docs adapters; compat/tests/help mirrors compat/src/help and holds its tests.",
-      "paths": ["compat/src/help", "compat/tests/help"]
-    },
     "helpers": {
       "reason": "Each package owns its test helpers directory.",
       "paths": [
@@ -169,14 +137,6 @@
         "gpu/tests/helpers",
         "matrix/tests/helpers"
       ]
-    },
-    "instance": {
-      "reason": "Tests mirror compat's mathjs instance implementation; compat/tests/instance mirrors compat/src/instance.",
-      "paths": ["compat/src/instance", "compat/tests/instance"]
-    },
-    "linear-algebra": {
-      "reason": "Tests mirror compat's mathjs linear-algebra factory graph; compat/tests/linear-algebra mirrors compat/src/linear-algebra and holds its tests.",
-      "paths": ["compat/src/linear-algebra", "compat/tests/linear-algebra"]
     },
     "logical": {
       "reason": "Embedded help mirrors the logical factories.",
@@ -201,10 +161,6 @@
         "expression/src/embeddedDocs/function/numeric",
         "functions/src/numeric"
       ]
-    },
-    "ode": {
-      "reason": "Tests mirror compat's mathjs solveODE adapter; compat/tests/ode mirrors compat/src/ode and holds its tests.",
-      "paths": ["compat/src/ode", "compat/tests/ode"]
     },
     "operations": {
       "reason": "Package-specific operations and their corresponding tests.",
@@ -258,10 +214,6 @@
       "reason": "Each package owns its test security directory.",
       "paths": ["expression/tests/security", "functions/tests/security", "matrix/tests/security"]
     },
-    "serialization": {
-      "reason": "Tests mirror compat's mathjs JSON serialization; compat/tests/serialization mirrors compat/src/serialization and holds its tests.",
-      "paths": ["compat/src/serialization", "compat/tests/serialization"]
-    },
     "set": {
       "reason": "Embedded help mirrors the set factories.",
       "paths": ["expression/src/embeddedDocs/function/set", "functions/src/set"]
@@ -298,10 +250,6 @@
         "functions/tests/statistics",
         "statistics"
       ]
-    },
-    "strategies": {
-      "reason": "Tests mirror the strategies implementation.",
-      "paths": ["parallel/src/strategies", "parallel/tests/strategies"]
     },
     "tensor": {
       "reason": "Benchmarks are grouped by the tensor package they measure.",
@@ -368,5 +316,16 @@
       "paths": ["packages/workerpool", "tools/benchmark/workerpool"]
     }
   },
-  "baseline": {}
+  "baseline": {},
+  "flatDirectoryExceptions": [
+    {
+      "path": "expression/src/transform",
+      "reason": "One file per mathjs transform plus index.ts: a uniform registry (27 files)."
+    },
+    {
+      "path": "expression/src/embeddedDocs",
+      "recursive": true,
+      "reason": "Embedded help is documentation data (one file per documented function or constant), and its paths are never renamed."
+    }
+  ]
 }
