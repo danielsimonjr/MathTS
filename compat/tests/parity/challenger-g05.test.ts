@@ -30,7 +30,7 @@
  *        the diagonal where mathjs returns an exact `-1i`.
  */
 import { describe, expect, it } from 'vitest';
-import { pair, show, type HarnessInstance } from './oracle.js';
+import { pair, show, type HarnessInstance } from './oracle-harness/oracle.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 type Outcome = { value: string } | { error: string; message: string };

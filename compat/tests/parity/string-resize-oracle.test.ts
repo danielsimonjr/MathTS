@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
-import { sweepPool } from './sweep.js';
+import { sweepPool } from './oracle-harness/sweep.js';
 
 it('matches resize over the differential argument pool', () => {
   expect([...sweepPool({ only: ['resize'] }).labels]).toEqual([]);

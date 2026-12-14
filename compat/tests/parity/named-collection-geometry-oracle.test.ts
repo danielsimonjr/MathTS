@@ -1,7 +1,7 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
-import { oracleSignature } from './oracle-signature.js';
+import { oracleSignature } from './oracle-harness/oracle-signature.js';
 
 type Surface = Record<string, (...args: unknown[]) => unknown>;
 

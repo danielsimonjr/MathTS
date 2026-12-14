@@ -149,7 +149,7 @@ describe('errorTransform - an IndexError without an upper bound (#1786)', () => 
       'Index out of range (0 < 1)',
     ]);
     // compat compares the same error with the mathjs package itself
-    // (compat/tests/parity/issue-1786-config-and-assignment.test.ts, sparse assignments).
+    // (compat/tests/expression/parse-and-evaluate/issue-1786-config-and-assignment.test.ts, sparse assignments).
     // An index above the lower bound without an upper bound names only the index.
     const above = errorTransform(new IndexError(4)) as IndexError;
     expect([above.index, above.min, above.max]).toEqual([5, 1, undefined]);

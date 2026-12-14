@@ -12,7 +12,7 @@
  * changing a critical library to match mathjs; the adapter belongs in compat.
  */
 import { describe, expect, it } from 'vitest';
-import { pair, show, type HarnessInstance } from './oracle.js';
+import { pair, show, type HarnessInstance } from './oracle-harness/oracle.js';
 
 type Outcome = { value: string } | { error: string; message: string };
 

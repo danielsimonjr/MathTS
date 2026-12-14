@@ -84,6 +84,10 @@
       "reason": "Tests mirror the error implementation.",
       "paths": ["core/src/error", "core/tests/error"]
     },
+    "errors": {
+      "reason": "Tests mirror compat's mathjs error mapping and parity error classes.",
+      "paths": ["compat/src/errors", "compat/tests/errors"]
+    },
     "evaluator": {
       "reason": "The public evaluator facade re-exports the expression evaluator.",
       "paths": ["evaluator", "expression/src/evaluator"]
@@ -93,16 +97,17 @@
       "paths": ["docs/migration/examples", "examples"]
     },
     "expression": {
-      "reason": "Embedded help mirrors the expression package, and compat's mathjs expression adapters (parse, nodes, transforms, symbolic algebra) group under the same domain name.",
+      "reason": "Embedded help mirrors the expression package, and compat's mathjs expression adapters (parse, nodes, transforms, symbolic algebra) group under the same domain name; compat/tests/expression mirrors compat/src/expression and holds its tests.",
       "paths": [
         "compat/src/expression",
+        "compat/tests/expression",
         "expression",
         "expression/src/embeddedDocs/function/expression"
       ]
     },
     "factories": {
-      "reason": "compat's factory and named-export wiring for the mathjs surface and functions' activated mathjs factories are both factory layers, one per package.",
-      "paths": ["compat/src/factories", "functions/src/factories"]
+      "reason": "compat's factory and named-export wiring for the mathjs surface and functions' activated mathjs factories are both factory layers, one per package; compat/tests/factories mirrors compat/src/factories and holds its tests.",
+      "paths": ["compat/src/factories", "compat/tests/factories", "functions/src/factories"]
     },
     "factorization": {
       "reason": "Tests mirror the factorization implementation.",
@@ -119,6 +124,10 @@
         "functions/tests/fixtures",
         "packages/workerpool/tests/fixtures"
       ]
+    },
+    "fraction": {
+      "reason": "Tests mirror compat's mathjs Fraction adapters.",
+      "paths": ["compat/src/fraction", "compat/tests/fraction"]
     },
     "functions": {
       "reason": "Benchmarks are grouped by the functions package they measure.",

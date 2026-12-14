@@ -1,7 +1,7 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as oracle from 'mathjs';
 import { expect, it } from 'vitest';
-import { sweepPool } from '../../parity/sweep.js';
+import { sweepPool } from '../../parity/oracle-harness/sweep.js';
 
 it.each(['combinations', 'composition', 'permutations'])(
   'matches %s on inputs built by each library',

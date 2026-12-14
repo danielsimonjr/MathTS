@@ -10,8 +10,8 @@ import { zeta as nativeZeta, bignumber as nativeBignumber } from '@danielsimonjr
 import { INTENTIONAL } from './intentional.js';
 import { GAPS } from './known-gaps/index.js';
 import { expectSame } from './differential.js';
-import { show } from './oracle.js';
-import { sweepPool } from './sweep.js';
+import { show } from './oracle-harness/oracle.js';
+import { sweepPool } from './oracle-harness/sweep.js';
 
 /**
  * Adversarial probes for G18 / #1585 under the Nov 25 policy: compat must match

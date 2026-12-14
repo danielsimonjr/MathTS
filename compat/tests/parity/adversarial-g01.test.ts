@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 import { ALL_GAPS } from './known-gaps/index.js';
-import { sweepDocs } from './sweep.js';
+import { sweepDocs } from './oracle-harness/sweep.js';
 
 /**
  * Adversarial probes for the G01 compat expression-policy PR (head `2c83f088`, #1549 / #1556 /
@@ -187,7 +187,7 @@ describe('SECURITY: index assignment must not replace the variable', () => {
 });
 
 // ---------------------------------------------------------------------------
-// PARITY: the docs-sweep harness (`compat/tests/parity/sweep.ts` `sweepDocs`)
+// PARITY: the docs-sweep harness (`compat/tests/parity/oracle-harness/sweep.ts` `sweepDocs`)
 // ---------------------------------------------------------------------------
 //
 // `sweepDocs` reuses ONE mathjs instance and ONE compat instance for every example of a config

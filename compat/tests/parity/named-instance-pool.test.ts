@@ -2,7 +2,11 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
 import { expect, it } from 'vitest';
-import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
+import {
+  describeValue,
+  OPERANDS,
+  type SweepLib,
+} from './oracle-harness/arithmetic-bitwise-sweep.js';
 import arithBinaryWitnesses from './named-arith-binary-overload-witnesses.json' with { type: 'json' };
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
 import combinatoricsSpecialWitnesses from './named-combinatorics-special-overload-witnesses.json' with { type: 'json' };
@@ -17,9 +21,9 @@ import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import predicatesComplexWitnesses from './named-predicates-complex-overload-witnesses.json' with { type: 'json' };
 import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
 import statisticsWitnesses from './named-statistics-overload-witnesses.json' with { type: 'json' };
-import { show, type HarnessInstance } from './oracle.js';
-import { oracleSignature } from './oracle-signature.js';
-import { buildPool, sweepPool } from './sweep.js';
+import { show, type HarnessInstance } from './oracle-harness/oracle.js';
+import { oracleSignature } from './oracle-harness/oracle-signature.js';
+import { buildPool, sweepPool } from './oracle-harness/sweep.js';
 import { ALL_GAPS } from './known-gaps/index.js';
 
 it('matches the default instance across the shared named function surface', () => {

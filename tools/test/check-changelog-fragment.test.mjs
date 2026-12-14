@@ -28,7 +28,7 @@ test('docs-only changes need no fragment', () => {
 test('code, test and tool changes require a fragment', () => {
   for (const file of [
     'functions/src/typed/signal.ts',
-    'compat/tests/parity/oracle.ts',
+    'compat/tests/parity/oracle-harness/oracle.ts',
     'tools/test/check-bundle-budget.mjs',
     'core/package.json',
     'matrix/vitest.config.ts',

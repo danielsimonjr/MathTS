@@ -218,7 +218,7 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
       '(s - root) and every coefficient it enters are undefined. Native returns NaN there (the ' +
       'IEEE value of an undefined result); mathjs 15.3.0 returns Infinity + Infinity i, a ' +
       'magnitude claim the input does not support. Native does not throw: compat matches ' +
-      'mathjs through this path (compat/tests/parity/g19-zpk2tf.test.ts). SciPy zpk2tf defines ' +
+      'mathjs through this path (compat/tests/dispatch/unary-and-numeric/g19-zpk2tf.test.ts). SciPy zpk2tf defines ' +
       'a 2-D z as one numerator per row, which neither library implements'
   ),
   'zpk2tf(Array,Array,number)': v('native-better', 'see zpk2tf(Array,Array)'),

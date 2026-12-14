@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
-import { show } from '../parity/oracle.js';
+import { show } from '../parity/oracle-harness/oracle.js';
 
 type L = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 

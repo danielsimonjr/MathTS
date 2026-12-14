@@ -1,6 +1,10 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { STATISTICS_NAMES, SWEEP_CONFIGS, statisticsCases } from './sweep-1788.js';
-import { expectNativeConfigUnchanged, functionOf, mismatches } from './oracle-compare-1788.js';
+import { STATISTICS_NAMES, SWEEP_CONFIGS, statisticsCases } from './oracle-harness/sweep-1788.js';
+import {
+  expectNativeConfigUnchanged,
+  functionOf,
+  mismatches,
+} from './oracle-harness/oracle-compare-1788.js';
 
 afterEach(expectNativeConfigUnchanged);
 

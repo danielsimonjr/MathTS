@@ -4,7 +4,7 @@
  * name is in the label), so it runs on the mathjs oracle and on compat alike. The
  * expected value is whatever the oracle returns: nothing is pinned here.
  */
-import { each, type SweepCase, type SweepLib } from './sweep-1788.js';
+import { each, type SweepCase, type SweepLib } from './oracle-harness/sweep-1788.js';
 
 type Fn = (...args: unknown[]) => unknown;
 const f = (L: SweepLib, name: string): Fn => L[name] as Fn;

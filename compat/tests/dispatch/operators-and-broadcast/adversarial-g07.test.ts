@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { expectSame } from '../../parity/differential.js';
-import { pair } from '../../parity/oracle.js';
+import { pair } from '../../parity/oracle-harness/oracle.js';
 
 /**
  * G07 adversarial probes (#1555: `nullish` must not convert a Fraction).

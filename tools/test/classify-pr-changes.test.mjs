@@ -69,14 +69,14 @@ test('empty diff is not docs-only', () => {
 });
 
 test('only compat test files and accompanying changelog fragments skip benchmarks', () => {
-  const compatTest = 'compat/tests/parity/bundled-export-metadata.test.ts';
+  const compatTest = 'compat/tests/factories/bundle-and-shims/bundled-export-metadata.test.ts';
   const fragment = 'changelog-fragments/compat-oracle.md';
   assert.equal(isCompatTestOnlyChange([compatTest]), true);
   assert.equal(isCompatTestOnlyChange([compatTest, fragment]), true);
   assert.equal(isCompatTestOnlyChange([fragment]), false);
   assert.equal(isCompatTestOnlyChange([]), false);
   for (const file of [
-    'compat/tests/parity/sweep.ts',
+    'compat/tests/parity/oracle-harness/sweep.ts',
     'compat/tests/parity/snapshot.json',
     'compat/src/index.ts',
     'compat/package.json',
@@ -92,7 +92,8 @@ test('only compat test files and accompanying changelog fragments skip benchmark
 
 test('only shim source changes bypass the native base-against-head comparison', () => {
   const source = 'compat/src/instance/instance-core.ts';
-  const testCase = 'compat/tests/bignumber/trig-and-functions/bignumber-atan2-finite-rounding.test.ts';
+  const testCase =
+    'compat/tests/bignumber/trig-and-functions/bignumber-atan2-finite-rounding.test.ts';
   const changeset = '.changeset/compat-atan2.md';
   const fragment = 'changelog-fragments/compat-atan2.md';
   assert.equal(isCompatSourceOnlyChange([source, testCase, changeset, fragment]), true);
@@ -102,6 +103,7 @@ test('only shim source changes bypass the native base-against-head comparison', 
     isCompatSourceOnlyChange([
       source,
       'compat/tests/collection-type-consumer.mts',
+      'compat/tests/expression/parse-and-evaluate/expression-type-consumer.mts',
       changeset,
       fragment,
     ]),

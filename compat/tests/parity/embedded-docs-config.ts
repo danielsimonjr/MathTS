@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { ALL_GAPS } from './known-gaps/index.js';
-import { docsExamples, sweepDocs } from './sweep.js';
+import { docsExamples, sweepDocs } from './oracle-harness/sweep.js';
 
 export function testEmbeddedDocs(config: Record<string, unknown>): void {
   const tag = JSON.stringify(config);

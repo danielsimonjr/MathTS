@@ -1,5 +1,5 @@
 /**
- * Shared module mock for tests/unary-fast-path*. Builds a @danielsimonjr/mathts-functions
+ * Shared module mock for tests/dispatch/unary-and-numeric/unary-fast-path*. Builds a @danielsimonjr/mathts-functions
  * export object with call counters on unary exports and runWithConfig.
  */
 export type UnaryFastPathCounts = { runWithConfig: number; typed: Record<string, number> };

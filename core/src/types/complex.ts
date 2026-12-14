@@ -857,7 +857,7 @@ export class Complex implements IComplex {
    * (−π/2, π/2], is the one of mpmath, SymPy (`acot(-2) = -acot(2)`) and Mathematica (NumPy and
    * SciPy have no complex arc cotangent). It is not used here because compat shares this method
    * with mathjs 15.3.0, whose complex.js 2.4.2 `acot` returns `atan2(1, re)` on the real axis, and
-   * compat's instance-method parity test (`compat/tests/named-functions-parity.test.ts`, "inverse
+   * compat's instance-method parity test (`compat/tests/factories/named/named-functions-parity.test.ts`, "inverse
    * reciprocal trigonometry on complex instances", `complex(-2, 0).acot()`) pins that value.
    */
   acot(): Complex {

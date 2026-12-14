@@ -533,7 +533,7 @@
     {
       "names": ["fix", "isPositive", "isNegative", "isInteger"],
       "filesGlob": ["compat/src/factories/shims.ts", "functions/src/factories/index.ts"],
-      "reason": "compat mathjs-API shims (#1551): compat/src/factories/shims.ts wraps the functions factories with MathTS Fraction API leaves (isPositive/isNegative/isInteger/fix on numerator/denominator); functions/src/factories/index.ts remains the mathjs factory graph. Pinned in compat/tests/parity/g03-fraction-sign.test.ts and adversarial-g03.test.ts."
+      "reason": "compat mathjs-API shims (#1551): compat/src/factories/shims.ts wraps the functions factories with MathTS Fraction API leaves (isPositive/isNegative/isInteger/fix on numerator/denominator); functions/src/factories/index.ts remains the mathjs factory graph. Pinned in compat/tests/fraction/g03-fraction-sign.test.ts and adversarial-g03.test.ts."
     },
     {
       "names": ["add", "multiply"],
@@ -746,7 +746,7 @@
         "functions/src/help.ts",
         "functions/src/factories/evaluate.ts"
       ],
-      "reason": "#1786: compat's named node classes, help and reviver are forwarding stand-ins for the members of the lazily created default compat instance (the classes built under the mathjs policy of the expression package), not independent bodies; expression/src/node/classes.ts holds the native classes at the default policy and functions holds the native help/reviver. Guarded by compat/tests/parity/issue-1786-parser-ast.test.ts against live mathjs 15.3.0."
+      "reason": "#1786: compat's named node classes, help and reviver are forwarding stand-ins for the members of the lazily created default compat instance (the classes built under the mathjs policy of the expression package), not independent bodies; expression/src/node/classes.ts holds the native classes at the default policy and functions holds the native help/reviver. Guarded by compat/tests/expression/parse-and-evaluate/issue-1786-parser-ast.test.ts against live mathjs 15.3.0."
     },
     {
       "names": ["FormatOptions", "CreateUnitOptions", "UnitComponent", "Distribution"],

@@ -366,7 +366,7 @@ try {
     for (const [name, fixture] of [
       ['collections', 'collection-type-consumer.mts'],
       ['vector-callbacks', 'vector-callback-type-consumer.mts'],
-      ['expressions', 'expression-type-consumer.mts'],
+      ['expressions', 'expression/parse-and-evaluate/expression-type-consumer.mts'],
       ['units', 'unit-type-consumer.mts'],
       ['public-type-scan', 'public-type-scan-consumer.mts'],
     ]) {

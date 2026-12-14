@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
-import { pair, show } from './oracle.js';
-import { docsExamples, sweepDocs, outcome, DOC_CONFIGS } from './sweep.js';
+import { pair, show } from './oracle-harness/oracle.js';
+import { docsExamples, sweepDocs, outcome, DOC_CONFIGS } from './oracle-harness/sweep.js';
 import { ALL_GAPS } from './known-gaps/index.js';
 
 /**
