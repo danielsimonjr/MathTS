@@ -361,6 +361,13 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/scalar-search-harness.test.mjs
 
+      # The LLM-context tools must restore what they wrote: compress-for-context -d and
+      # chunking-for-files split + merge, byte for byte (#2757). The tests run the tools from
+      # source under bun, as tools/README.md documents.
+      - name: Context tool round-trip tests
+        if: steps.changes.outputs.non_code != 'true'
+        run: node --test tools/test/compress-for-context.test.mjs tools/test/chunking-for-files.test.mjs
+
       # docs/BENCHMARK_RESULTS.md must be the render of docs/benchmarks/wasm-public-call.json.
       - name: Benchmark results generator tests
         if: steps.changes.outputs.non_code != 'true'

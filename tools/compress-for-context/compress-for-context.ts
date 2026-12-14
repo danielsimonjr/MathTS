@@ -3,11 +3,13 @@
  * CTON Context Compressor
  * Compresses files for LLM context windows using format-specific strategies.
  *
- * Usage: npx tsx compress-for-context.ts <input> [options]
+ * Usage: bun compress-for-context.ts <input> [options]   (or the binary of `npm run build:exe`)
  *
  * Self-contained - no external dependencies beyond Node.js built-ins.
+ * Output format CTON/2 (see "CTON/2 compressed format" below): light and medium are
+ * lossless, aggressive is lossless after its documented normalization.
  *
- * @version 2.0.0
+ * @version 3.0.0
  * @license MIT
  */
 
@@ -95,42 +97,40 @@ function estimateTokens(text: string): number {
 }
 
 /**
- * Generate abbreviation for a key based on its structure.
+ * Is `key` a canonical array index ("0", "17")? JavaScript orders such object keys before
+ * every other key, so renaming a key into or out of this form would reorder the object.
  */
-function generateAbbreviation(key: string, existingAbbrevs: Set<string>): string {
-  // Strategy 1: First letter of each camelCase/snake_case word
+function isArrayIndexKey(key: string): boolean {
+  return /^(?:0|[1-9]\d*)$/.test(key);
+}
+
+/**
+ * Generate an abbreviation for a JSON key. `usable` decides whether a candidate may be used
+ * (unique, not a real key of the document, shorter than the key); returns null when no
+ * strategy yields a usable candidate.
+ */
+function generateAbbreviation(key: string, usable: (abbrev: string) => boolean): string | null {
   const words = key.split(/(?=[A-Z])|[_\-\s]+/);
-  let abbrev = words.map((w) => w[0]?.toLowerCase() || '').join('');
-
-  if (abbrev.length >= 1 && !existingAbbrevs.has(abbrev)) {
-    return abbrev;
+  const candidates = [
+    // Strategy 1: first letter of each camelCase/snake_case word
+    words.map((w) => w[0]?.toLowerCase() || '').join(''),
+    // Strategy 2: first 2 chars
+    key.slice(0, 2).toLowerCase(),
+    // Strategy 3: first char + last char
+    (key[0] + key[key.length - 1]).toLowerCase(),
+    // Strategy 4: first 3 chars
+    key.slice(0, 3).toLowerCase(),
+  ];
+  for (const abbrev of candidates) {
+    if (abbrev.length >= 1 && usable(abbrev)) return abbrev;
   }
 
-  // Strategy 2: First 2 chars
-  abbrev = key.slice(0, 2).toLowerCase();
-  if (!existingAbbrevs.has(abbrev)) {
-    return abbrev;
+  // Strategy 5: number suffix, on a base that cannot form an array index
+  const base = /^\d*$/.test(key.slice(0, 2)) ? 'k' : key.slice(0, 2).toLowerCase();
+  for (let counter = 1; `${base}${counter}`.length < key.length; counter++) {
+    if (usable(`${base}${counter}`)) return `${base}${counter}`;
   }
-
-  // Strategy 3: First char + last char
-  abbrev = (key[0] + key[key.length - 1]).toLowerCase();
-  if (!existingAbbrevs.has(abbrev)) {
-    return abbrev;
-  }
-
-  // Strategy 4: First 3 chars
-  abbrev = key.slice(0, 3).toLowerCase();
-  if (!existingAbbrevs.has(abbrev)) {
-    return abbrev;
-  }
-
-  // Strategy 5: Add number suffix
-  let counter = 1;
-  const base = key.slice(0, 2).toLowerCase();
-  while (existingAbbrevs.has(`${base}${counter}`)) {
-    counter++;
-  }
-  return `${base}${counter}`;
+  return null;
 }
 
 /**
@@ -252,30 +252,6 @@ function findRepeatedSubstrings(
 }
 
 /**
- * Apply substring replacements to text.
- */
-function applySubstringCompression(
-  text: string,
-  substrings: Array<{ substring: string; count: number; savings: number }>
-): { compressed: string; legend: Record<string, string> } {
-  const legend: Record<string, string> = {};
-  let compressed = text;
-
-  // Sort by length descending to replace longer substrings first
-  const sorted = [...substrings].sort((a, b) => b.substring.length - a.substring.length);
-
-  sorted.forEach((item, index) => {
-    const abbrev = `§${index.toString(36)}`; // §0, §1, ... §a, §b, etc.
-    legend[abbrev] = item.substring;
-
-    // Replace all occurrences
-    compressed = compressed.split(item.substring).join(abbrev);
-  });
-
-  return { compressed, legend };
-}
-
-/**
  * Calculate compression statistics.
  */
 function calculateStats(original: string, compressed: string): CompressionStats {
@@ -296,96 +272,636 @@ function calculateStats(original: string, compressed: string): CompressionStats 
   };
 }
 
-/**
- * Decompress a CTON-compressed file back to original.
- */
-function decompress(content: string, format: FileFormat): string {
-  let result = content;
-  let legend: Record<string, string> = {};
+// ============================================================================
+// CTON/2 compressed format
+// ============================================================================
+//
+// Every text-format file this version writes starts with ONE header line:
+//
+//   <open>CTON/2 {"legend":{"§0":"value","§1":"value",...}}<close>
+//
+// where <open>/<close> is the format's comment syntax (`<!-- `/` -->` for markdown, html and
+// xml; `# ` for yaml, csv and tsv; `// ` for typescript and javascript; nothing for text, log
+// and JSON whose layout JSON.stringify cannot reproduce). The JSON of the header escapes `<`
+// and `>`, so it cannot close the comment, and has no raw line break. The rest of the file
+// is the BODY, read left to right:
+//
+//   - `§` followed by exactly W base-36 digits is a legend token (W is the same for every
+//     token of the file: the token length in the legend minus 1); it stands for its value;
+//   - `§§` stands for one literal `§`;
+//   - every other character stands for itself.
+//
+// The encoder writes the body in one pass over the source, so a `§` of the source is always
+// written as `§§` and can never be read as a token; the decoder expands the body in one pass,
+// so an expanded value is never scanned again. Nothing else is abbreviated: there are no bare
+// tokens that could also occur in ordinary text.
+//
+// JSON whose exact text JSON.stringify reproduces (indent of 2 or 4 spaces, a tab, or none;
+// LF or CRLF; any trailing whitespace) stays JSON:
+//
+//   {"_cton":{"v":2,"keys":{"abbr":"key",...},"layout":{...}},"data":<data, keys renamed>}
+//
+// and is restored by walking the parsed structure and renaming KEYS (never values). No
+// abbreviation equals a key of the document, so a real key is never renamed by mistake.
+//
+// A file without the header (and JSON without `_cton`) is the unversioned format of the
+// earlier tool; decompress() still reads it (best effort, see decompressLegacy).
 
-  // Extract legend based on format
-  if (format === 'json') {
-    try {
-      const data = JSON.parse(content);
-      if (data._legend) {
-        legend = data._legend;
-        delete data._legend;
-        result = JSON.stringify(data, null, 2);
-      }
-    } catch {
-      return content; // Return as-is if not valid JSON
+const CTON_TAG = 'CTON/2';
+const SENTINEL = '§';
+
+type LegendMap = Record<string, string>;
+
+/** Comment syntax that wraps the header line of a format. */
+function headerSyntax(format: FileFormat): { open: string; close: string } {
+  switch (format) {
+    case 'markdown':
+    case 'html':
+    case 'xml':
+      return { open: '<!-- ', close: ' -->' };
+    case 'yaml':
+    case 'csv':
+    case 'tsv':
+      return { open: '# ', close: '' };
+    case 'typescript':
+    case 'javascript':
+      return { open: '// ', close: '' };
+    default:
+      return { open: '', close: '' };
+  }
+}
+
+/** JSON for the header line: no `<`/`>` (they could close an HTML comment), no line break. */
+function headerJson(value: unknown): string {
+  return JSON.stringify(value).replace(
+    /[<>\u2028\u2029]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`
+  );
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+/**
+ * Read the CTON/2 header line. Returns null when the first line is not a header (an older,
+ * unversioned file); throws when it is a header but cannot be read, so a damaged file is
+ * reported instead of being "restored" by the legacy path.
+ */
+function parseHeader(content: string): { legend: LegendMap; body: string } | null {
+  const end = content.indexOf('\n');
+  const line = (end === -1 ? content : content.slice(0, end)).replace(/\r$/, '');
+  const match = /^(?:<!-- |# |\/\/ )?CTON\/2 (\{.*\})(?: -->)?$/.exec(line);
+  if (!match) return null;
+
+  let meta: unknown;
+  try {
+    meta = JSON.parse(match[1]);
+  } catch {
+    throw new Error('Corrupt CTON/2 header: the legend is not valid JSON');
+  }
+  const legend = isPlainObject(meta) ? meta.legend : undefined;
+  if (!isPlainObject(legend)) throw new Error('Corrupt CTON/2 header: no legend object');
+  const tokens = Object.keys(legend);
+  for (const token of tokens) {
+    if (
+      !/^§[0-9a-z]+$/.test(token) ||
+      token.length !== tokens[0].length ||
+      typeof legend[token] !== 'string'
+    ) {
+      throw new Error(`Corrupt CTON/2 header: bad legend entry "${token}"`);
     }
-  } else if (format === 'markdown' || format === 'html' || format === 'xml') {
-    // Extract legend from HTML comment: <!-- §: §0=value | §1=value -->
-    const legendMatch = result.match(/<!--\s*§:\s*([^>]+)\s*-->\n?/);
-    if (legendMatch) {
-      result = result.replace(legendMatch[0], '');
-      // Split on | but be careful not to trim values (spaces matter!)
-      const entries = legendMatch[1].split(' | ');
-      for (const entry of entries) {
-        const eqIndex = entry.indexOf('=');
-        if (eqIndex > 0) {
-          const abbrev = entry.slice(0, eqIndex).trim();
-          const value = entry.slice(eqIndex + 1); // Don't trim - spaces matter!
-          if (abbrev && value) {
-            legend[abbrev] = value;
-          }
+  }
+  return { legend: legend as LegendMap, body: end === -1 ? '' : content.slice(end + 1) };
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Cut `text` into literal runs and candidate occurrences in ONE left-to-right pass. The
+ * candidates are sorted longest first, so at each position the alternation takes the
+ * longest candidate that matches there.
+ */
+function segment(
+  text: string,
+  candidates: string[]
+): { parts: Array<string | number>; counts: number[] } {
+  const counts = candidates.map(() => 0);
+  if (candidates.length === 0) return { parts: [text], counts };
+  const index = new Map(candidates.map((c, i) => [c, i]));
+  const pattern = new RegExp(candidates.map(escapeRegExp).join('|'), 'g');
+  const parts: Array<string | number> = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    const i = index.get(match[0])!;
+    parts.push(i);
+    counts[i]++;
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return { parts, counts };
+}
+
+/** Base-36 digits needed to number `n` legend entries (at least 1). */
+function tokenWidth(n: number): number {
+  let width = 1;
+  while (36 ** width < n) width++;
+  return width;
+}
+
+/**
+ * Encode `text` as a CTON/2 body. Only candidates whose occurrences save more than their
+ * legend entry costs are kept; dropping one can move the matches of the others, so the
+ * selection repeats until every kept candidate pays (each round only removes, so it ends).
+ */
+function encodeLegend(text: string, candidateList: string[]): { body: string; legend: LegendMap } {
+  let candidates = [...new Set(candidateList)]
+    // A candidate that starts or ends inside a surrogate pair would leave half a pair in the
+    // body, which UTF-8 cannot store.
+    .filter((c) => c.length > 0 && !/^[\uDC00-\uDFFF]/.test(c) && !/[\uD800-\uDBFF]$/.test(c))
+    .sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
+
+  let seg = segment(text, candidates);
+  for (;;) {
+    const width = tokenWidth(candidates.length);
+    const keep = candidates.filter(
+      (c, i) => seg.counts[i] * (c.length - 1 - width) > JSON.stringify(c).length + width + 5
+    );
+    if (keep.length === candidates.length) break;
+    candidates = keep;
+    seg = segment(text, candidates);
+  }
+
+  const width = tokenWidth(candidates.length);
+  const tokens = candidates.map((_, i) => SENTINEL + i.toString(36).padStart(width, '0'));
+  const legend: LegendMap = {};
+  candidates.forEach((c, i) => {
+    legend[tokens[i]] = c;
+  });
+  const body = seg.parts
+    .map((part) =>
+      typeof part === 'number' ? tokens[part] : part.split(SENTINEL).join(SENTINEL + SENTINEL)
+    )
+    .join('');
+  return { body, legend };
+}
+
+/** Expand a CTON/2 body in one left-to-right pass; replaced text is never scanned again. */
+function decodeLegend(body: string, legend: LegendMap): string {
+  const tokens = Object.keys(legend);
+  const width = tokens.length === 0 ? 0 : tokens[0].length - 1;
+  const pattern = width === 0 ? /§(§)?/g : new RegExp(`§(§|[0-9a-z]{${width}})?`, 'g');
+  return body.replace(pattern, (token: string, rest: string | undefined, offset: number) => {
+    if (rest === SENTINEL) return SENTINEL;
+    if (rest !== undefined && Object.hasOwn(legend, token)) return legend[token];
+    throw new Error(`Corrupt CTON/2 body: unknown token "${token}" at offset ${offset}`);
+  });
+}
+
+// ============================================================================
+// Lossy normalization (level "aggressive" only)
+// ============================================================================
+
+/**
+ * The ONLY lossy step of the compressor. light and medium never call it, so they restore
+ * byte for byte; aggressive applies it before encoding, and -d then restores exactly the
+ * normalized text. What each format loses here is listed in the help text.
+ */
+function normalizeAggressive(content: string, format: FileFormat): string {
+  let text = content;
+  switch (format) {
+    case 'markdown':
+      text = text.replace(/\n{3,}/g, '\n\n'); // runs of blank lines -> one blank line
+      text = text.replace(/^[-*_]{3,}$/gm, '---'); // horizontal rules -> ---
+      text = text.replace(/[ \t]+$/gm, ''); // trailing spaces and tabs
+      text = text.replace(/<!--[\s\S]*?-->/g, ''); // HTML comments
+      return text;
+    case 'text':
+    case 'log':
+      text = text.replace(/\r\n/g, '\n'); // CRLF -> LF
+      text = text.replace(/[ \t]+/g, ' '); // runs of spaces and tabs -> one space
+      text = text.replace(/\n{3,}/g, '\n\n'); // runs of blank lines -> one blank line
+      return text;
+    case 'typescript':
+    case 'javascript':
+      text = text.replace(/(?<!:)\/\/(?!\/)[^\n]*/g, ''); // // comments (not ///, not after :)
+      text = text.replace(/\/\*[\s\S]*?\*\//g, ''); // /* */ and /** */ comments
+      text = text.replace(/[ \t]+$/gm, ''); // trailing spaces and tabs
+      text = text.replace(/\n{3,}/g, '\n\n'); // runs of blank lines -> one blank line
+      text = text.trim(); // leading and trailing whitespace of the file
+      text = text.replace(/\s*{\s*/g, '{'); // whitespace around {
+      text = text.replace(/\s*}\s*/g, '}'); // whitespace around }
+      text = text.replace(/;\s+/g, ';'); // whitespace after ;
+      return text;
+    case 'xml':
+    case 'html':
+      text = text.replace(/<!--[\s\S]*?-->/g, ''); // comments
+      text = text.replace(/>\s+</g, '><'); // whitespace between tags
+      return text;
+    default:
+      // json, yaml, csv, tsv: nothing is discarded at any level.
+      return text;
+  }
+}
+
+// ============================================================================
+// Legend candidates
+// ============================================================================
+
+const SUBSTRING_PARAMS: Record<
+  CompressionLevel,
+  { minLength: number; minOccurrences: number; maxSubstrings: number; keyMinLength: number }
+> = {
+  light: { minLength: 8, minOccurrences: 5, maxSubstrings: 10, keyMinLength: 6 },
+  medium: { minLength: 6, minOccurrences: 4, maxSubstrings: 25, keyMinLength: 4 },
+  aggressive: { minLength: 5, minOccurrences: 3, maxSubstrings: 50, keyMinLength: 3 },
+};
+
+/** Split one CSV/TSV line into cells (used only to pick legend candidates). */
+function parseDelimitedLine(line: string, delimiter: string): string[] {
+  const result: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (const char of line) {
+    if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === delimiter && !inQuotes) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+/**
+ * Strings worth a legend entry: repeated substrings for every format, plus the structural
+ * names of a format (YAML keys, CSV headers and repeated values, XML tags, log timestamps and
+ * levels). Every candidate goes through the same lossless encoder, so a candidate only
+ * changes how much is saved, never what is restored.
+ */
+function legendCandidates(text: string, format: FileFormat, level: CompressionLevel): string[] {
+  const p = SUBSTRING_PARAMS[level];
+  const candidates = findRepeatedSubstrings(
+    text,
+    p.minLength,
+    p.minOccurrences,
+    p.maxSubstrings
+  ).map((s) => s.substring);
+
+  switch (format) {
+    case 'yaml': {
+      for (const match of text.matchAll(/^[ \t]*([a-zA-Z_][a-zA-Z0-9_]*)[ \t]*:/gm)) {
+        if (match[1].length >= p.keyMinLength) candidates.push(`${match[1]}:`);
+      }
+      break;
+    }
+    case 'csv':
+    case 'tsv': {
+      const delimiter = format === 'csv' ? ',' : '\t';
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      if (lines.length > 0) {
+        for (const col of parseDelimitedLine(lines[0], delimiter)) {
+          if (col.length >= p.keyMinLength) candidates.push(col);
         }
       }
+      if (level === 'aggressive') {
+        const counts = new Map<string, number>();
+        for (const line of lines.slice(1)) {
+          for (const val of parseDelimitedLine(line, delimiter)) {
+            counts.set(val, (counts.get(val) || 0) + 1);
+          }
+        }
+        for (const [val, count] of counts) if (count >= 3 && val.length > 5) candidates.push(val);
+      }
+      break;
     }
-  } else if (format === 'yaml') {
-    // Extract legend from YAML comments
-    const lines = result.split('\n');
-    const legendLines: string[] = [];
+    case 'xml':
+    case 'html': {
+      if (level === 'aggressive') {
+        const tags = new Map<string, number>();
+        for (const match of text.matchAll(/<\/?([a-zA-Z][a-zA-Z0-9_-]*)/g)) {
+          tags.set(match[1], (tags.get(match[1]) || 0) + 1);
+        }
+        for (const [tag, count] of tags) {
+          if (tag.length > 6 && count >= 2) candidates.push(`<${tag}`, `</${tag}>`);
+        }
+      }
+      break;
+    }
+    case 'text':
+    case 'log': {
+      if (level === 'aggressive') {
+        candidates.push(...(text.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z?/g) || []));
+        candidates.push('ERROR', 'WARNING', 'WARN', 'INFO', 'DEBUG', 'TRACE');
+      }
+      break;
+    }
+    default:
+      break;
+  }
+  return candidates;
+}
+
+// ============================================================================
+// Compressors
+// ============================================================================
+
+/**
+ * Throw unless the compressed text decompresses to `expected`. Every compressor ends with
+ * this check, so a defect in the encoder fails the compression instead of writing a file
+ * that cannot be restored.
+ */
+function verifyRoundTrip(compressed: string, format: FileFormat, expected: string): void {
+  if (decompress(compressed, format) !== expected) {
+    throw new Error(
+      `internal error: the ${format} output does not decompress to its input; nothing was written`
+    );
+  }
+}
+
+/** Text formats: optional aggressive normalization, then the lossless legend encoding. */
+class LegendCompressor implements Compressor {
+  constructor(private readonly format: FileFormat) {}
+
+  compress(content: string, level: CompressionLevel): CompressionResult {
+    const text = level === 'aggressive' ? normalizeAggressive(content, this.format) : content;
+    const { body, legend } = encodeLegend(text, legendCandidates(text, this.format, level));
+    const { open, close } = headerSyntax(this.format);
+    const compressed = `${open}${CTON_TAG} ${headerJson({ legend })}${close}\n${body}`;
+    verifyRoundTrip(compressed, this.format, text);
+    return { compressed, legend, stats: calculateStats(content, compressed) };
+  }
+}
+
+interface JsonLayout {
+  indent: string;
+  eol: string;
+  tail: string;
+}
+
+function renderJson(data: unknown, layout: JsonLayout): string {
+  // JSON.stringify writes a line break only as layout: a break inside a string is escaped.
+  return JSON.stringify(data, null, layout.indent).replace(/\n/g, layout.eol) + layout.tail;
+}
+
+/** The layout that reproduces `content` exactly from its parsed value, or null. */
+function detectJsonLayout(content: string, data: unknown): JsonLayout | null {
+  const eol = content.includes('\r\n') ? '\r\n' : '\n';
+  const tail = /\s*$/.exec(content)![0];
+  for (const indent of ['  ', '    ', '\t', '']) {
+    const layout = { indent, eol, tail };
+    if (renderJson(data, layout) === content) return layout;
+  }
+  return null;
+}
+
+/** Rebuild a parsed JSON value with its object keys renamed through `keyMap`. */
+function renameKeys(value: unknown, keyMap: Map<string, string>): unknown {
+  if (Array.isArray(value)) return value.map((item) => renameKeys(item, keyMap));
+  if (isPlainObject(value)) {
+    // A null-prototype object stores a "__proto__" key as an ordinary own key.
+    const result: Record<string, unknown> = Object.create(null);
+    for (const [key, item] of Object.entries(value)) {
+      result[keyMap.get(key) ?? key] = renameKeys(item, keyMap);
+    }
+    return result;
+  }
+  return value;
+}
+
+class JSONCompressor implements Compressor {
+  compress(content: string, level: CompressionLevel): CompressionResult {
+    const structural = this.compressStructural(content, level);
+    if (structural !== null && decompress(structural.compressed, 'json') === content) {
+      return { ...structural, stats: calculateStats(content, structural.compressed) };
+    }
+    // Invalid JSON, or a layout JSON.stringify cannot reproduce (custom spacing, `1.0`,
+    // `é` escapes, duplicate keys, ...): keep every byte with the lossless text encoding.
+    return new LegendCompressor('json').compress(content, level);
+  }
+
+  private compressStructural(
+    content: string,
+    level: CompressionLevel
+  ): { compressed: string; legend: LegendMap } | null {
+    let data: unknown;
+    try {
+      data = JSON.parse(content);
+    } catch {
+      return null;
+    }
+    const layout = detectJsonLayout(content, data);
+    if (layout === null) return null;
+
+    const keyFrequency = new Map<string, number>();
+    this.collectKeys(data, keyFrequency);
+    // An abbreviation must not equal ANY key of the document: restoring renames every key
+    // that equals an abbreviation.
+    const taken = new Set(keyFrequency.keys());
+    const minLength = SUBSTRING_PARAMS[level].keyMinLength;
+
+    // Array-index keys are never renamed and never produced: either would reorder the object.
+    const sortedKeys = [...keyFrequency.entries()]
+      .filter(([key]) => key.length >= minLength && !isArrayIndexKey(key))
+      .sort((a, b) => b[1] * b[0].length - a[1] * a[0].length);
+
+    const keyMap = new Map<string, string>();
+    const legend: LegendMap = Object.create(null);
+    for (const [key, count] of sortedKeys) {
+      const abbrev = generateAbbreviation(
+        key,
+        (a) => !taken.has(a) && !isArrayIndexKey(a) && a.length < key.length
+      );
+      if (abbrev === null) continue;
+      const legendCost = JSON.stringify(abbrev).length + JSON.stringify(key).length + 2;
+      if (count * (key.length - abbrev.length) <= legendCost) continue;
+      keyMap.set(key, abbrev);
+      legend[abbrev] = key;
+      taken.add(abbrev);
+    }
+
+    const compressed = JSON.stringify({
+      _cton: { v: 2, keys: legend, layout },
+      data: renameKeys(data, keyMap),
+    });
+    return { compressed, legend };
+  }
+
+  private collectKeys(obj: unknown, freq: Map<string, number>): void {
+    if (Array.isArray(obj)) {
+      obj.forEach((item) => this.collectKeys(item, freq));
+    } else if (isPlainObject(obj)) {
+      for (const [key, value] of Object.entries(obj)) {
+        freq.set(key, (freq.get(key) || 0) + 1);
+        this.collectKeys(value, freq);
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Decompression
+// ============================================================================
+
+/**
+ * Restore a compressed file. CTON/2 files (header line, or JSON with `_cton`) are restored
+ * exactly; anything else is read as the unversioned format of the earlier tool.
+ */
+function decompress(content: string, format: FileFormat): string {
+  const header = parseHeader(content);
+  if (header) return decodeLegend(header.body, header.legend);
+
+  if (content.startsWith('{"_cton":')) {
+    return decodeJsonStructural(JSON.parse(content));
+  }
+
+  return decompressLegacy(content, format);
+}
+
+function decodeJsonStructural(doc: unknown): string {
+  const meta = isPlainObject(doc) ? doc._cton : undefined;
+  if (!isPlainObject(meta) || meta.v !== 2) throw new Error('Corrupt CTON/2 JSON: bad _cton');
+  const { keys, layout } = meta;
+  if (
+    !isPlainObject(keys) ||
+    !Object.values(keys).every((v) => typeof v === 'string') ||
+    !isPlainObject(layout) ||
+    typeof layout.indent !== 'string' ||
+    !/^(?: *|\t)$/.test(layout.indent) ||
+    (layout.eol !== '\n' && layout.eol !== '\r\n') ||
+    typeof layout.tail !== 'string' ||
+    !/^\s*$/.test(layout.tail)
+  ) {
+    throw new Error('Corrupt CTON/2 JSON: bad keys or layout');
+  }
+  const keyMap = new Map(Object.entries(keys as LegendMap));
+  return renderJson(renameKeys((doc as Record<string, unknown>).data, keyMap), {
+    indent: layout.indent,
+    eol: layout.eol,
+    tail: layout.tail,
+  });
+}
+
+// ----------------------------------------------------------------------------
+// Unversioned (pre-CTON/2) format, read best effort
+// ----------------------------------------------------------------------------
+//
+// The earlier tool wrote no version marker, abbreviated JSON/YAML/CSV keys with bare words and
+// restored by replacing every legend token anywhere in the text, again and again, which
+// corrupted the output (a 7 KB package.json came back as 9.4 MB). Its files are still read,
+// but each abbreviation is undone where that tool put it, in one pass:
+//   - JSON: keys of the parsed structure are renamed (the legend held only keys); the result
+//     is printed with a 2-space indent, as that tool printed it;
+//   - YAML: a key at the start of a line is renamed;
+//   - CSV/TSV: a cell equal to a legend token is replaced;
+//   - markdown/html/xml and text/log: `§N`/`@…` tokens are replaced in one pass, the longest
+//     token first at each position.
+// Whatever that tool discarded when it compressed (minified JSON layout, CSV quotes) cannot be
+// recovered.
+
+function replaceLegacyTokens(text: string, legend: LegendMap): string {
+  const tokens = Object.keys(legend).sort((a, b) => b.length - a.length);
+  if (tokens.length === 0) return text;
+  const pattern = new RegExp(tokens.map(escapeRegExp).join('|'), 'g');
+  return text.replace(pattern, (token) => legend[token]);
+}
+
+function decompressLegacy(content: string, format: FileFormat): string {
+  const legend: LegendMap = Object.create(null);
+
+  if (format === 'json') {
+    let doc: unknown;
+    try {
+      doc = JSON.parse(content);
+    } catch {
+      return content; // not JSON: nothing to restore
+    }
+    if (!isPlainObject(doc) || !isPlainObject(doc._legend)) return content;
+    const keyMap = new Map(
+      Object.entries(doc._legend).filter((e): e is [string, string] => typeof e[1] === 'string')
+    );
+    const data: Record<string, unknown> = Object.create(null);
+    for (const [key, value] of Object.entries(doc)) if (key !== '_legend') data[key] = value;
+    return JSON.stringify(renameKeys(data, keyMap), null, 2);
+  }
+
+  if (format === 'markdown' || format === 'html' || format === 'xml') {
+    // <!-- §: §0=value | §1=value -->
+    const legendMatch = content.match(/<!--\s*§:\s*([^>]+)\s*-->\n?/);
+    if (!legendMatch) return content;
+    for (const entry of legendMatch[1].split(' | ')) {
+      const eqIndex = entry.indexOf('=');
+      if (eqIndex > 0) {
+        const abbrev = entry.slice(0, eqIndex).trim();
+        const value = entry.slice(eqIndex + 1); // not trimmed: spaces are part of the value
+        if (abbrev && value) legend[abbrev] = value;
+      }
+    }
+    const body =
+      content.slice(0, legendMatch.index) +
+      content.slice(legendMatch.index! + legendMatch[0].length);
+    return replaceLegacyTokens(body, legend);
+  }
+
+  if (format === 'yaml') {
+    const lines = content.split('\n');
     let i = 0;
     while (i < lines.length && lines[i].startsWith('#')) {
       const match = lines[i].match(/^#\s*(\S+):\s*(.+)$/);
-      if (match) {
-        legend[match[1]] = match[2];
-      }
-      legendLines.push(lines[i]);
+      if (match) legend[match[1]] = match[2];
       i++;
     }
     if (lines[i] === '---') i++;
-    result = lines.slice(i).join('\n');
-  } else if (format === 'text' || format === 'log') {
-    // Extract legend from text block
-    const legendMatch = result.match(/=== Legend ===\n([\s\S]*?)\n=+\n\n?/);
-    if (legendMatch) {
-      result = result.replace(legendMatch[0], '');
-      const entries = legendMatch[1].split('\n');
-      for (const entry of entries) {
-        const [abbrev, ...valueParts] = entry.split(' = ');
-        if (abbrev && valueParts.length > 0) {
-          legend[abbrev.trim()] = valueParts.join(' = ').trim();
-        }
-      }
+    return lines
+      .slice(i)
+      .map((line) =>
+        line.replace(/^(\s*)([a-zA-Z_][a-zA-Z0-9_]*)\s*:/, (whole, indent: string, key: string) =>
+          Object.hasOwn(legend, key) ? `${indent}${legend[key]}:` : whole
+        )
+      )
+      .join('\n');
+  }
+
+  if (format === 'text' || format === 'log') {
+    const legendMatch = content.match(/=== Legend ===\n([\s\S]*?)\n=+\n\n?/);
+    if (!legendMatch) return content;
+    for (const entry of legendMatch[1].split('\n')) {
+      const [abbrev, ...valueParts] = entry.split(' = ');
+      if (abbrev && valueParts.length > 0) legend[abbrev.trim()] = valueParts.join(' = ').trim();
     }
-  } else if (format === 'csv' || format === 'tsv') {
-    // Extract legend from CSV comments
-    const lines = result.split('\n');
+    const body =
+      content.slice(0, legendMatch.index) +
+      content.slice(legendMatch.index! + legendMatch[0].length);
+    return replaceLegacyTokens(body, legend);
+  }
+
+  if (format === 'csv' || format === 'tsv') {
+    const delimiter = format === 'csv' ? ',' : '\t';
     const dataLines: string[] = [];
-    for (const line of lines) {
-      if (line.startsWith('#')) {
-        const match = line.match(/^#\s*(\S+)=(.+)$/);
-        if (match) {
-          legend[match[1]] = match[2];
-        }
-      } else {
-        dataLines.push(line);
-      }
+    for (const line of content.split('\n')) {
+      const match = line.match(/^#\s*(\S+)=(.+)$/);
+      if (match) legend[match[1]] = match[2];
+      else if (!line.startsWith('#')) dataLines.push(line);
     }
-    result = dataLines.join('\n');
+    return dataLines
+      .map((line) =>
+        line
+          .split(delimiter)
+          .map((cell) => (Object.hasOwn(legend, cell) ? legend[cell] : cell))
+          .join(delimiter)
+      )
+      .join('\n');
   }
 
-  // Apply legend replacements (reverse substring compression)
-  // Sort by abbrev length descending to handle §10 before §1
-  const sortedLegend = Object.entries(legend).sort((a, b) => b[0].length - a[0].length);
-  for (const [abbrev, original] of sortedLegend) {
-    result = result.split(abbrev).join(original);
-  }
-
-  return result;
+  // typescript/javascript: the earlier tool wrote no legend for code.
+  return content;
 }
 
 /**
@@ -476,518 +992,6 @@ function processBatch(files: string[], options: CLIOptions): BatchResult[] {
 
   return results;
 }
-
-// ============================================================================
-// JSON Compressor
-// ============================================================================
-
-class JSONCompressor implements Compressor {
-  compress(content: string, level: CompressionLevel): CompressionResult {
-    const data = JSON.parse(content);
-    const legend: Record<string, string> = {};
-    const existingAbbrevs = new Set<string>();
-
-    // Collect all keys and their frequencies
-    const keyFrequency = new Map<string, number>();
-    this.collectKeys(data, keyFrequency);
-
-    // Sort by frequency * length (prioritize high-impact keys)
-    const sortedKeys = [...keyFrequency.entries()]
-      .filter(([key]) => this.shouldAbbreviate(key, level))
-      .sort((a, b) => b[1] * b[0].length - a[1] * a[0].length);
-
-    // Generate abbreviations
-    const keyMap = new Map<string, string>();
-    for (const [key] of sortedKeys) {
-      const abbrev = generateAbbreviation(key, existingAbbrevs);
-      keyMap.set(key, abbrev);
-      legend[abbrev] = key;
-      existingAbbrevs.add(abbrev);
-    }
-
-    // Apply abbreviations
-    const compressed = this.transformKeys(data, keyMap);
-
-    // Add legend to output
-    const output =
-      typeof compressed === 'object' && compressed !== null
-        ? { _legend: legend, ...(compressed as Record<string, unknown>) }
-        : { _legend: legend, data: compressed };
-    const compressedStr = JSON.stringify(output);
-
-    return {
-      compressed: compressedStr,
-      legend,
-      stats: calculateStats(content, compressedStr),
-    };
-  }
-
-  private collectKeys(obj: unknown, freq: Map<string, number>): void {
-    if (Array.isArray(obj)) {
-      obj.forEach((item) => this.collectKeys(item, freq));
-    } else if (obj !== null && typeof obj === 'object') {
-      for (const key of Object.keys(obj)) {
-        freq.set(key, (freq.get(key) || 0) + 1);
-        this.collectKeys((obj as Record<string, unknown>)[key], freq);
-      }
-    }
-  }
-
-  private shouldAbbreviate(key: string, level: CompressionLevel): boolean {
-    const minLength = level === 'light' ? 6 : level === 'medium' ? 4 : 3;
-    return key.length >= minLength;
-  }
-
-  private transformKeys(obj: unknown, keyMap: Map<string, string>): unknown {
-    if (Array.isArray(obj)) {
-      return obj.map((item) => this.transformKeys(item, keyMap));
-    } else if (obj !== null && typeof obj === 'object') {
-      const result: Record<string, unknown> = {};
-      for (const [key, value] of Object.entries(obj)) {
-        const newKey = keyMap.get(key) || key;
-        result[newKey] = this.transformKeys(value, keyMap);
-      }
-      return result;
-    }
-    return obj;
-  }
-}
-
-// ============================================================================
-// YAML Compressor (Simple YAML-like handling)
-// ============================================================================
-
-class YAMLCompressor implements Compressor {
-  compress(content: string, level: CompressionLevel): CompressionResult {
-    const lines = content.split('\n');
-    const legend: Record<string, string> = {};
-    const existingAbbrevs = new Set<string>();
-    const keyFrequency = new Map<string, number>();
-
-    // Collect keys (lines that end with : or have : followed by value)
-    const keyPattern = /^(\s*)([a-zA-Z_][a-zA-Z0-9_]*)\s*:/;
-
-    for (const line of lines) {
-      const match = line.match(keyPattern);
-      if (match) {
-        const key = match[2];
-        keyFrequency.set(key, (keyFrequency.get(key) || 0) + 1);
-      }
-    }
-
-    // Generate abbreviations
-    const minLength = level === 'light' ? 6 : level === 'medium' ? 4 : 3;
-    const keyMap = new Map<string, string>();
-
-    for (const [key] of keyFrequency.entries()) {
-      if (key.length >= minLength) {
-        const abbrev = generateAbbreviation(key, existingAbbrevs);
-        keyMap.set(key, abbrev);
-        legend[abbrev] = key;
-        existingAbbrevs.add(abbrev);
-      }
-    }
-
-    // Apply abbreviations
-    const compressedLines = lines.map((line) => {
-      const match = line.match(keyPattern);
-      if (match) {
-        const [fullMatch, indent, key] = match;
-        const newKey = keyMap.get(key) || key;
-        return line.replace(fullMatch, `${indent}${newKey}:`);
-      }
-      return line;
-    });
-
-    // Build output with legend as YAML comment
-    const legendComment = Object.entries(legend)
-      .map(([abbrev, full]) => `# ${abbrev}: ${full}`)
-      .join('\n');
-
-    const compressed = legendComment + '\n---\n' + compressedLines.join('\n');
-
-    return {
-      compressed,
-      legend,
-      stats: calculateStats(content, compressed),
-    };
-  }
-}
-
-// ============================================================================
-// Markdown Compressor
-// ============================================================================
-
-class MarkdownCompressor implements Compressor {
-  compress(content: string, level: CompressionLevel): CompressionResult {
-    let compressed = content;
-    let legend: Record<string, string> = {};
-
-    // Level-based transformations
-    if (level === 'aggressive' || level === 'medium') {
-      // Remove excessive blank lines (keep max 1)
-      compressed = compressed.replace(/\n{3,}/g, '\n\n');
-
-      // Compress horizontal rules
-      compressed = compressed.replace(/^[-*_]{3,}$/gm, '---');
-
-      // Remove trailing whitespace
-      compressed = compressed.replace(/[ \t]+$/gm, '');
-    }
-
-    if (level === 'aggressive') {
-      // Remove HTML comments
-      compressed = compressed.replace(/<!--[\s\S]*?-->/g, '');
-    }
-
-    // Use substring compression for repeated patterns
-    const minLength = level === 'light' ? 8 : level === 'medium' ? 6 : 5;
-    const minOccurrences = level === 'light' ? 5 : level === 'medium' ? 4 : 3;
-    const maxSubstrings = level === 'light' ? 10 : level === 'medium' ? 25 : 50;
-
-    const substrings = findRepeatedSubstrings(compressed, minLength, minOccurrences, maxSubstrings);
-
-    if (substrings.length > 0) {
-      const totalSavings = substrings.reduce((sum, s) => sum + s.savings, 0);
-
-      // Only apply if we save at least 50 characters
-      if (totalSavings > 50) {
-        const result = applySubstringCompression(compressed, substrings);
-        compressed = result.compressed;
-        legend = result.legend;
-
-        // Add legend at top as HTML comment
-        const legendStr =
-          '<!-- §: ' +
-          Object.entries(legend)
-            .map(([a, f]) => `${a}=${f}`)
-            .join(' | ') +
-          ' -->\n';
-        compressed = legendStr + compressed;
-      }
-    }
-
-    return {
-      compressed,
-      legend,
-      stats: calculateStats(content, compressed),
-    };
-  }
-}
-
-// ============================================================================
-// CSV Compressor
-// ============================================================================
-
-class CSVCompressor implements Compressor {
-  private delimiter: string;
-
-  constructor(delimiter: string = ',') {
-    this.delimiter = delimiter;
-  }
-
-  compress(content: string, level: CompressionLevel): CompressionResult {
-    const lines = content.split('\n').filter((l) => l.trim());
-    if (lines.length === 0) {
-      return { compressed: content, legend: {}, stats: calculateStats(content, content) };
-    }
-
-    const legend: Record<string, string> = {};
-    const existingAbbrevs = new Set<string>();
-
-    // Parse header
-    const header = this.parseLine(lines[0]);
-    const headerMap = new Map<number, string>();
-
-    // Abbreviate headers
-    const minLength = level === 'light' ? 6 : level === 'medium' ? 4 : 3;
-    const newHeader = header.map((col, idx) => {
-      if (col.length >= minLength) {
-        const abbrev = generateAbbreviation(col, existingAbbrevs);
-        legend[abbrev] = col;
-        existingAbbrevs.add(abbrev);
-        headerMap.set(idx, abbrev);
-        return abbrev;
-      }
-      return col;
-    });
-
-    // Find repeated values in columns (for aggressive mode)
-    const columnValues = new Map<number, Map<string, number>>();
-
-    if (level === 'aggressive') {
-      for (let i = 1; i < lines.length; i++) {
-        const row = this.parseLine(lines[i]);
-        row.forEach((val, idx) => {
-          if (!columnValues.has(idx)) {
-            columnValues.set(idx, new Map());
-          }
-          const valMap = columnValues.get(idx)!;
-          valMap.set(val, (valMap.get(val) || 0) + 1);
-        });
-      }
-    }
-
-    // Create value abbreviations for frequently repeated values
-    const valueMap = new Map<string, string>();
-
-    if (level === 'aggressive') {
-      for (const [, valMap] of columnValues.entries()) {
-        for (const [val, count] of valMap.entries()) {
-          if (count >= 3 && val.length > 5 && !valueMap.has(val)) {
-            const abbrev = generateAbbreviation(val, existingAbbrevs);
-            valueMap.set(val, abbrev);
-            legend[abbrev] = val;
-            existingAbbrevs.add(abbrev);
-          }
-        }
-      }
-    }
-
-    // Rebuild CSV
-    const compressedLines = [newHeader.join(this.delimiter)];
-
-    for (let i = 1; i < lines.length; i++) {
-      const row = this.parseLine(lines[i]);
-      const newRow = row.map((val) => valueMap.get(val) || val);
-      compressedLines.push(newRow.join(this.delimiter));
-    }
-
-    // Add legend as comment at top
-    const legendComment = Object.entries(legend)
-      .map(([abbrev, full]) => `# ${abbrev}=${full}`)
-      .join('\n');
-
-    const compressed = legendComment + '\n' + compressedLines.join('\n');
-
-    return {
-      compressed,
-      legend,
-      stats: calculateStats(content, compressed),
-    };
-  }
-
-  private parseLine(line: string): string[] {
-    const result: string[] = [];
-    let current = '';
-    let inQuotes = false;
-
-    for (const char of line) {
-      if (char === '"') {
-        inQuotes = !inQuotes;
-      } else if (char === this.delimiter && !inQuotes) {
-        result.push(current.trim());
-        current = '';
-      } else {
-        current += char;
-      }
-    }
-    result.push(current.trim());
-
-    return result;
-  }
-}
-
-// ============================================================================
-// Text/Log Compressor
-// ============================================================================
-
-class TextCompressor implements Compressor {
-  compress(content: string, level: CompressionLevel): CompressionResult {
-    let compressed = content;
-    const legend: Record<string, string> = {};
-
-    // Normalize line endings
-    compressed = compressed.replace(/\r\n/g, '\n');
-
-    // Remove excessive whitespace
-    if (level !== 'light') {
-      compressed = compressed.replace(/[ \t]+/g, ' ');
-      compressed = compressed.replace(/\n{3,}/g, '\n\n');
-    }
-
-    // Compress timestamps (common log formats)
-    if (level === 'aggressive') {
-      // ISO timestamps: 2025-12-15T10:30:45.123Z -> @ts1
-      const timestamps = compressed.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z?/g) || [];
-      const uniqueTimestamps = [...new Set(timestamps)];
-
-      uniqueTimestamps.forEach((ts, idx) => {
-        const abbrev = `@t${idx}`;
-        legend[abbrev] = ts;
-        compressed = compressed.split(ts).join(abbrev);
-      });
-
-      // Common log levels
-      const logLevels: Record<string, string> = {
-        ERROR: '@E',
-        WARNING: '@W',
-        WARN: '@W',
-        INFO: '@I',
-        DEBUG: '@D',
-        TRACE: '@T',
-      };
-
-      for (const [full, abbrev] of Object.entries(logLevels)) {
-        if (compressed.includes(full)) {
-          legend[abbrev] = full;
-          compressed = compressed.replace(new RegExp(`\\b${full}\\b`, 'g'), abbrev);
-        }
-      }
-    }
-
-    // Use substring compression for repeated patterns
-    const minLength = level === 'medium' ? 6 : 5;
-    const minOccurrences = level === 'medium' ? 4 : 3;
-    const maxSubstrings = level === 'medium' ? 30 : 50;
-
-    const substrings = findRepeatedSubstrings(compressed, minLength, minOccurrences, maxSubstrings);
-
-    if (substrings.length > 0) {
-      const totalSavings = substrings.reduce((sum, s) => sum + s.savings, 0);
-
-      if (totalSavings > 30) {
-        const result = applySubstringCompression(compressed, substrings);
-        // Merge with existing legend (timestamps, log levels)
-        Object.assign(legend, result.legend);
-        compressed = result.compressed;
-      }
-    }
-
-    // Add legend at top
-    if (Object.keys(legend).length > 0) {
-      const legendStr =
-        '=== Legend ===\n' +
-        Object.entries(legend)
-          .map(([a, f]) => `${a} = ${f}`)
-          .join('\n') +
-        '\n=============\n\n';
-      compressed = legendStr + compressed;
-    }
-
-    return {
-      compressed,
-      legend,
-      stats: calculateStats(content, compressed),
-    };
-  }
-}
-
-// ============================================================================
-// Code Compressor (TypeScript/JavaScript)
-// ============================================================================
-
-class CodeCompressor implements Compressor {
-  compress(content: string, level: CompressionLevel): CompressionResult {
-    let compressed = content;
-    const legend: Record<string, string> = {};
-
-    // Remove single-line comments (but not URLs with //)
-    if (level !== 'light') {
-      compressed = compressed.replace(/(?<!:)\/\/(?!\/)[^\n]*/g, '');
-    }
-
-    // Remove multi-line comments
-    if (level !== 'light') {
-      compressed = compressed.replace(/\/\*[\s\S]*?\*\//g, '');
-    }
-
-    // Remove JSDoc comments in aggressive mode
-    if (level === 'aggressive') {
-      compressed = compressed.replace(/\/\*\*[\s\S]*?\*\//g, '');
-    }
-
-    // Normalize whitespace
-    if (level !== 'light') {
-      // Remove trailing whitespace
-      compressed = compressed.replace(/[ \t]+$/gm, '');
-
-      // Reduce multiple blank lines to one
-      compressed = compressed.replace(/\n{3,}/g, '\n\n');
-
-      // Remove blank lines at start/end
-      compressed = compressed.trim();
-    }
-
-    // Aggressive: collapse some whitespace
-    if (level === 'aggressive') {
-      // Remove space before/after braces where safe
-      compressed = compressed.replace(/\s*{\s*/g, '{');
-      compressed = compressed.replace(/\s*}\s*/g, '}');
-      compressed = compressed.replace(/;\s+/g, ';');
-    }
-
-    return {
-      compressed,
-      legend,
-      stats: calculateStats(content, compressed),
-    };
-  }
-}
-
-// ============================================================================
-// XML/HTML Compressor
-// ============================================================================
-
-class XMLCompressor implements Compressor {
-  compress(content: string, level: CompressionLevel): CompressionResult {
-    let compressed = content;
-    const legend: Record<string, string> = {};
-    const existingAbbrevs = new Set<string>();
-
-    // Remove XML comments
-    if (level !== 'light') {
-      compressed = compressed.replace(/<!--[\s\S]*?-->/g, '');
-    }
-
-    // Normalize whitespace between tags
-    if (level !== 'light') {
-      compressed = compressed.replace(/>\s+</g, '><');
-    }
-
-    // Abbreviate long tag names
-    if (level === 'aggressive') {
-      const tagPattern = /<\/?([a-zA-Z][a-zA-Z0-9_-]*)/g;
-      const tags = new Map<string, number>();
-
-      let match;
-      while ((match = tagPattern.exec(content)) !== null) {
-        const tag = match[1];
-        tags.set(tag, (tags.get(tag) || 0) + 1);
-      }
-
-      for (const [tag, count] of tags.entries()) {
-        if (tag.length > 6 && count >= 2) {
-          const abbrev = generateAbbreviation(tag, existingAbbrevs);
-          legend[abbrev] = tag;
-          existingAbbrevs.add(abbrev);
-
-          // Replace opening and closing tags
-          compressed = compressed.replace(new RegExp(`<${tag}([ >])`, 'g'), `<${abbrev}$1`);
-          compressed = compressed.replace(new RegExp(`</${tag}>`, 'g'), `</${abbrev}>`);
-        }
-      }
-    }
-
-    // Add legend as XML comment
-    if (Object.keys(legend).length > 0) {
-      const legendStr =
-        '<!-- Legend: ' +
-        Object.entries(legend)
-          .map(([a, f]) => `${a}=${f}`)
-          .join(', ') +
-        ' -->\n';
-      compressed = legendStr + compressed;
-    }
-
-    return {
-      compressed,
-      legend,
-      stats: calculateStats(content, compressed),
-    };
-  }
-}
-
 // ============================================================================
 // Format Detection & Compressor Factory
 // ============================================================================
@@ -1022,29 +1026,7 @@ function detectFormat(filePath: string): FileFormat {
 }
 
 function getCompressor(format: FileFormat): Compressor {
-  switch (format) {
-    case 'json':
-      return new JSONCompressor();
-    case 'yaml':
-      return new YAMLCompressor();
-    case 'markdown':
-      return new MarkdownCompressor();
-    case 'csv':
-      return new CSVCompressor(',');
-    case 'tsv':
-      return new CSVCompressor('\t');
-    case 'text':
-    case 'log':
-      return new TextCompressor();
-    case 'typescript':
-    case 'javascript':
-      return new CodeCompressor();
-    case 'xml':
-    case 'html':
-      return new XMLCompressor();
-    default:
-      return new TextCompressor();
-  }
+  return format === 'json' ? new JSONCompressor() : new LegendCompressor(format);
 }
 
 // ============================================================================
@@ -1106,13 +1088,14 @@ function parseArgs(args: string[]): CLIOptions {
 
 function printHelp(): void {
   console.log(`
-CTON Context Compressor v2.0.0
+CTON Context Compressor v3.0.0
 Compresses files for LLM context windows using format-specific strategies.
 Supports compression, decompression, and batch processing.
 
 Usage:
-  node compress-for-context.js <input> [options]
-  node compress-for-context.js -b -p "*.json" [options]     # Batch mode
+  compress-for-context <input> [options]
+  compress-for-context -b -p "*.json" [options]            # Batch mode
+  (from source: bun tools/compress-for-context/compress-for-context.ts ...)
 
 Arguments:
   <input>              Input file(s) to compress (multiple files for batch)
@@ -1122,7 +1105,7 @@ Options:
   -f, --format <fmt>   Force format: json|yaml|markdown|csv|tsv|text|log|typescript|javascript|xml|html
                        (default: auto-detect from extension)
   -l, --level <lvl>    Compression level: light|medium|aggressive (default: medium)
-  --no-legend          Don't include legend in output
+  --no-legend          Accepted for compatibility; has no effect (-d needs the legend)
   --no-stats           Don't show compression statistics
   --dry-run            Preview compression without writing file
   -h, --help           Show this help message
@@ -1136,32 +1119,51 @@ Decompress Options:
   -d, --decompress     Decompress/restore a .compact file to original
 
 Compression Levels:
-  light       Minimal changes, preserve readability
-  medium      Balance between size and readability (default)
-  aggressive  Maximum compression, may reduce readability
+  light       Fewest legend entries. Lossless: -d restores the input byte for byte.
+  medium      More legend entries (default). Lossless: -d restores the input byte for byte.
+  aggressive  Most legend entries, plus the lossy steps below. -d restores the input
+              AFTER those steps, exactly; what they removed cannot be restored.
+
+Lossy steps (aggressive only):
+  markdown     runs of blank lines -> one; ---/***/___ rules -> ---;
+               trailing spaces/tabs (also markdown hard line breaks); HTML comments
+  text, log    CRLF -> LF; runs of spaces/tabs -> one space; runs of blank lines -> one
+  ts, js       all comments (also comment-like text inside strings); trailing spaces/tabs;
+               runs of blank lines -> one; leading/trailing whitespace of the file;
+               whitespace around { } and after ; (also inside strings)
+  xml, html    comments; whitespace between tags
+  json, yaml, csv, tsv  none: lossless at every level
+
+Round trip:
+  Every output starts with a CTON/2 header line holding the legend (JSON whose layout
+  JSON.stringify reproduces stays JSON, with the legend in "_cton"). Legend tokens are
+  § plus a fixed number of base-36 digits; a literal § of the input is written
+  as §§. -d expands the tokens in one pass, and JSON keys are renamed in the
+  parsed structure, never in values. Compression checks that -d restores its input before
+  it writes anything. Files of the earlier, unversioned format are still read (best effort).
 
 Examples:
   # Single file compression
-  node compress-for-context.js data.json
-  node compress-for-context.js README.md -l aggressive
-  node compress-for-context.js log.txt -o log.min.txt --dry-run
+  compress-for-context data.json
+  compress-for-context README.md -l aggressive
+  compress-for-context log.txt -o log.min.txt --dry-run
 
   # Batch compression
-  node compress-for-context.js -b -p "*.json" ./src        # All JSON in ./src
-  node compress-for-context.js -b -r -p "*.md" ./docs      # Recursive markdown
+  compress-for-context -b -p "*.json" ./src        # All JSON in ./src
+  compress-for-context -b -r -p "*.md" ./docs      # Recursive markdown
 
   # Decompression
-  node compress-for-context.js -d data.compact.json        # Restore original
-  node compress-for-context.js -d -b -p "*.compact.json"   # Batch decompress
+  compress-for-context -d data.compact.json        # Restore original
+  compress-for-context -d -b -p "*.compact.json"   # Batch decompress
 
 Supported Formats:
-  JSON (.json)           Key abbreviation, minification (best: ~50% savings)
-  YAML (.yaml, .yml)     Key abbreviation
-  Markdown (.md)         Substring compression, whitespace normalization
-  CSV/TSV (.csv, .tsv)   Header/value abbreviation
-  Text/Log (.txt, .log)  Phrase compression, timestamp abbreviation
-  Code (.ts, .js)        Comment removal, whitespace normalization (~25% savings)
-  XML/HTML (.xml, .html) Tag abbreviation, comment removal
+  JSON (.json)           Key abbreviation, minification (layout recorded, restored exactly)
+  YAML (.yaml, .yml)     Key and substring legend
+  Markdown (.md)         Substring legend
+  CSV/TSV (.csv, .tsv)   Header/value legend
+  Text/Log (.txt, .log)  Phrase legend, timestamp and log-level legend (aggressive)
+  Code (.ts, .js)        Substring legend
+  XML/HTML (.xml, .html) Substring legend, tag legend (aggressive)
 `);
 }
 

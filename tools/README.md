@@ -48,6 +48,35 @@ artifact). JS-vs-WASM validated headless (~11× at n=256, f64-exact).
 | `compress-for-context/` | CTON compressor — format-specific compression for context windows. | `bun tools/compress-for-context/compress-for-context.ts <input>`            |
 | `chunking-for-files/`   | Split large files into editable chunks + merge back.               | `bun tools/chunking-for-files/chunking-for-files.ts split\|merge\|status …` |
 
+Both round-trip. `compress-for-context -d` restores the input byte for byte at `light` and
+`medium` (the default) for every format. At `aggressive` it restores the input after the
+documented lossy steps (comment and whitespace removal for markdown, text/log, code, xml/html;
+`--help` lists them); JSON, YAML, CSV and TSV stay lossless at every level. Files of the earlier,
+unversioned compressed format are still read. `chunking-for-files` writes each chunk as a verbatim
+slice of the source, so `merge` of unedited chunks restores the file byte for byte, line endings
+and final newline included. `node --test tools/test/compress-for-context.test.mjs
+tools/test/chunking-for-files.test.mjs` pins both (CI: "Context tool round-trip tests").
+
+## Standalone executables (`build:exe`)
+
+`create-dependency-graph/`, `compress-for-context/` and `chunking-for-files/` are standalone
+npm projects (own `package.json` and `package-lock.json`). Each can also be built into a
+single executable with [`@yao-pkg/pkg`](https://github.com/yao-pkg/pkg):
+
+```bash
+cd tools/<tool>
+npm ci
+npm run build:ts          # type-check only (tsc, noEmit)
+npm run build:bundle      # esbuild: <tool>.ts -> dist/<tool>.cjs (one CommonJS file, dependencies inlined)
+npm run build:exe         # bundle + pkg: dist/<tool>.exe (node22-win-x64)
+npm run build:exe:linux   # bundle + pkg: dist/<tool> (node22-linux-x64)
+npm run build             # build:ts + build:exe
+```
+
+`dist/` is git-ignored, so the bundle and the executables are never committed. pkg downloads
+its Node base binary on the first build of a target (cached in `~/.pkg-cache`). The tools
+still run from source with `bun` as shown above; the executables are for machines without it.
+
 ## Correctness & porting
 
 | Tool                      | What                                                                                                                                            |

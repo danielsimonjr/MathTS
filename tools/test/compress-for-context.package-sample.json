@@ -1,0 +1,163 @@
+{
+  "name": "mathts",
+  "version": "0.1.0",
+  "packageManager": "bun@1.4.2",
+  "description": "A high-performance TypeScript mathematics library with WASM/WebGPU/WebWorker acceleration",
+  "author": "Daniel Simon Jr.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "core",
+    "matrix",
+    "tensor",
+    "autograd",
+    "functions",
+    "expression",
+    "parser",
+    "units",
+    "numbers",
+    "ast",
+    "evaluator",
+    "linalg",
+    "arithmetic",
+    "trigonometry",
+    "statistics",
+    "signal",
+    "parallel",
+    "workbook",
+    "assembly",
+    "compat",
+    "gpu",
+    "plot"
+  ],
+  "engines": {
+    "bun": ">=1.4.2"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "build:wasm": "bun run --filter @danielsimonjr/mathts-wasm asbuild",
+    "dev": "turbo run dev",
+    "test": "turbo run test && vitest run",
+    "test:browser": "vitest --config vitest.config.browser.ts",
+    "test:wasm": "bun run --filter @danielsimonjr/mathts-wasm test",
+    "test:wasm:integration": "vitest run tests/wasm/",
+    "test:coverage": "turbo run test:coverage && vitest run",
+    "prepush": "node tools/ci/prepush.mjs",
+    "bench:ab:base": "node tools/benchmark/ab/make-base.mjs",
+    "bench:ab": "node tools/benchmark/ab/run.mjs",
+    "bench:core": "node tools/benchmark/core-hot-paths.mjs",
+    "bench:sprint": "node tools/benchmark/sprint-baseline.mjs",
+    "bench:parallel": "bun tools/benchmark/parallel/run.ts",
+    "bench:tensor": "bun tools/benchmark/tensor/contract.bench.ts && bun tools/benchmark/tensor/contract-network.bench.ts && bun tools/benchmark/tensor/tensordot.bench.ts && bun tools/benchmark/tensor/decompositions.bench.ts",
+    "bench:wasm": "bun tools/benchmark/wasm/run.ts",
+    "bench:scalar-search": "node tools/benchmark/scalar-search/run.mjs --engine node",
+    "bench:scalar-search:bun": "bun --tsconfig-override=tsconfig.base.json tools/benchmark/scalar-search/run.mjs --engine bun",
+    "bench:elementwise": "bun tools/benchmark/wasm/elementwise.bench.ts",
+    "bench:special": "bun tools/benchmark/wasm/special.bench.ts",
+    "bench:sort": "bun tools/benchmark/wasm/sort.bench.ts",
+    "bench:matrix": "bun tools/benchmark/wasm/matrix.bench.ts",
+    "bench:backends:build": "bunx esbuild tools/benchmark/gpu/bench-3way.entry.ts --bundle --platform=browser --format=esm --outfile=tools/benchmark/gpu/bench-3way.bundle.js --external:fs --external:util --external:url --external:node:url --external:crypto --external:path --external:node:fs --external:node:path --external:node:crypto --external:node:util",
+    "bench:backends:serve": "bun run bench:backends:build && bunx http-server . -p 8099 -c-1 -s -o /tools/benchmark/gpu/bench-3way.html",
+    "docs:deps": "bun tools/create-dependency-graph/create-dependency-graph.ts --root=. --include-tests && bun run docs:deps:derive",
+    "docs:deps:full": "bun run docs:deps",
+    "docs:deps:derive": "node tools/query-dependency-graph/query-dependency-graph.mjs --emit",
+    "check:bun-version": "node tools/test/check-bun-version.mjs",
+    "check:layout": "node tools/test/check-layout.mjs",
+    "check:file-census": "bun tools/create-dependency-graph/create-dependency-graph.ts --check-census --root=.",
+    "docs:duplicates": "bun run docs:deps",
+    "docs:graph": "node tools/query-dependency-graph/query-dependency-graph.mjs",
+    "docs:deps:test": "bun test ./tools/create-dependency-graph/",
+    "docs:graph:test": "bun test ./tools/query-dependency-graph/query-dependency-graph.test.mjs",
+    "check:browser-safety": "node tools/query-dependency-graph/query-dependency-graph.mjs --check-browser-safety",
+    "check:browser-bundle-neutral": "node tools/test/browser-bundle-neutral.mjs",
+    "check:packaging": "node tools/sync-package-packaging.mjs --check",
+    "sync:packaging": "node tools/sync-package-packaging.mjs --write",
+    "sync:readme-functions-stats": "node tools/sync-readme-functions-stats.mjs",
+    "check:duplicates": "node tools/create-dependency-graph/check-duplicates.mjs",
+    "check:duplicates:fast": "node tools/create-dependency-graph/check-duplicates.mjs --no-regen",
+    "docs:functions": "bun tools/run-docs-functions.mjs",
+    "docs:landing": "node tools/generate-landing-site.mjs",
+    "docs:site": "node tools/generate-landing-site.mjs && node tools/generate-api-index.mjs --out=site/api",
+    "docs:roadmap-check": "node tools/roadmap-check/roadmap-check.mjs",
+    "docs:roadmap-check:test": "bun test ./tools/roadmap-check/roadmap-check.test.mjs",
+    "docs:code-check": "node tools/test/check-code-docs.mjs",
+    "docs:code-check:test": "node --test tools/test/check-code-docs.test.mjs",
+    "docs:functions:check": "bun tools/run-docs-functions.mjs --check",
+    "typecheck": "turbo run typecheck",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "turbo run lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "prepare": "bun --bun husky",
+    "build:prod": "turbo run build:prod",
+    "release": "changeset version && bun run build",
+    "version-packages": "changeset version && node tools/release/assemble-changelog.mjs && bun run sync:readme-functions-stats && bun install --lockfile-only",
+    "test:bench": "vitest run --config vitest.config.bench.ts"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.1",
+    "@types/bun": "^1.4.1",
+    "@types/node": "^26.4.0",
+    "@vitest/browser": "^5.0.5",
+    "@vitest/browser-playwright": "^5.0.5",
+    "@vitest/coverage-v8": "^5.0.5",
+    "esbuild": "^0.28.1",
+    "fast-check": "^4.9.0",
+    "husky": "^9.0.0",
+    "js-yaml": "^5.5.0",
+    "lint-staged": "^17.4.1",
+    "oxlint": "^1.82.0",
+    "playwright": "^1.62.1",
+    "prettier": "^3.9.8",
+    "turbo": "^2.10.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "oxlint --fix --deny-warnings --no-error-on-unmatched-pattern",
+      "prettier --write"
+    ],
+    "*.{mts,cts,mjs}": [
+      "oxlint --fix --deny-warnings --no-error-on-unmatched-pattern"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danielsimonjr/mathts"
+  },
+  "bugs": {
+    "url": "https://github.com/danielsimonjr/mathts/issues"
+  },
+  "homepage": "https://github.com/danielsimonjr/mathts#readme",
+  "keywords": [
+    "math",
+    "mathematics",
+    "typescript",
+    "wasm",
+    "webgpu",
+    "matrix",
+    "tensor",
+    "linear-algebra",
+    "scientific-computing",
+    "physics"
+  ],
+  "dependencies": {
+    "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
+    "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
+  },
+  "overrides": {
+    "js-yaml": "^5.5.0",
+    "shell-quote": "^1.11.0",
+    "source-map-js": "^1.2.2"
+  },
+  "patchedDependencies": {
+    "@danielsimonjr/workerpool@10.2.2": "patches/@danielsimonjr%2Fworkerpool@10.2.2.patch"
+  }
+}
