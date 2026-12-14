@@ -17,6 +17,12 @@
  * `--expose-gc` (a gate with `gcBetween` collects between rounds) and it has no
  * V8 coverage or vitest worker state from the parent environment.
  *
+ * A gate with `initialProcesses`, `blockProcesses` and `maxProcesses` in the list
+ * is replicated: its script runs in fresh processes, started in blocks, and the
+ * verdict is the sequential rule of wall-clock-perf-gate.mjs (`processDecision`)
+ * on the median ratio of each process. Rounds inside one process share its JIT
+ * and memory layout, so they cannot show the noise between processes (#2757).
+ *
  * Exit code 0: every gate passed. Exit code 1: a gate failed, crashed or
  * printed no verdict. All gates run before the exit, so one report lists them.
  * Exit code 2: a bad argument or an unreadable gate list; no gate ran.
@@ -24,13 +30,20 @@
  * Each result line shows the median ratio, its confidence bounds, the headroom
  * (limit / median: the slowdown of the candidate that brings the median to the
  * limit), the rounds taken and the median ms of the baseline and candidate arms.
+ * A replicated gate shows the processes taken, the median of their ms, and the
+ * ratio of each process.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PERF_GATE_NODE_FLAGS, isolatedPerfGateChildEnv } from './perf-gate-spawn.mjs';
-import { loadGateList } from './wall-clock-perf-gate.mjs';
+import {
+  isReplicatedGate,
+  loadGateList,
+  median,
+  processDecision,
+} from './wall-clock-perf-gate.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -56,7 +69,7 @@ function fmt(x) {
 }
 
 /**
- * Run one gate process and read its verdict.
+ * Run one gate: one process, or fresh processes in blocks for a replicated gate.
  * @param {ReturnType<typeof loadGateList>[number]} gate
  * @param {string} nodeBin
  */
@@ -65,6 +78,63 @@ export function runGate(gate, nodeBin) {
   if (missing.length > 0) {
     return { gate: gate.name, error: `built output required: ${missing.join(', ')}` };
   }
+  return isReplicatedGate(gate) ? runReplicatedGate(gate, nodeBin) : runGateProcess(gate, nodeBin);
+}
+
+/**
+ * Run a replicated gate: each process reports its own median ratio, and
+ * `processDecision` takes processes until the across-process median is decided.
+ * A process that crashes or prints no verdict ends the gate with an error.
+ * @param {ReturnType<typeof loadGateList>[number]} gate
+ * @param {string} nodeBin
+ */
+function runReplicatedGate(gate, nodeBin) {
+  const t0 = performance.now();
+  const runs = [];
+  let error;
+  class ProcessError extends Error {}
+  const takeProcesses = (count) => {
+    const ratios = [];
+    for (let i = 0; i < count; i++) {
+      const res = runGateProcess(gate, nodeBin);
+      if (res.error) throw new ProcessError(`process ${runs.length + 1}: ${res.error}`);
+      if (!Number.isFinite(res.ratio))
+        throw new ProcessError(`process ${runs.length + 1}: ratio is not finite: ${res.ratio}`);
+      runs.push(res);
+      ratios.push(res.ratio);
+    }
+    return ratios;
+  };
+  let decision;
+  try {
+    decision = processDecision(takeProcesses, gate);
+  } catch (e) {
+    if (!(e instanceof ProcessError)) throw e;
+    error = e.message;
+  }
+  const seconds = (performance.now() - t0) / 1000;
+  if (error) return { gate: gate.name, seconds, error };
+  const { processRatios, ...verdict } = decision;
+  return {
+    gate: gate.name,
+    ...verdict,
+    limit: gate.limit,
+    alpha: gate.alpha,
+    aa: runs.every((r) => r.aa === true),
+    rounds: runs.reduce((sum, r) => sum + r.rounds, 0),
+    processRatios,
+    baselineMs: median(runs.map((r) => r.baselineMs)),
+    candidateMs: median(runs.map((r) => r.candidateMs)),
+    seconds,
+  };
+}
+
+/**
+ * Run one gate process and read its verdict.
+ * @param {ReturnType<typeof loadGateList>[number]} gate
+ * @param {string} nodeBin
+ */
+function runGateProcess(gate, nodeBin) {
   const t0 = performance.now();
   const r = spawnSync(nodeBin, [...PERF_GATE_NODE_FLAGS, join(repoRoot, gate.script)], {
     cwd: repoRoot,
@@ -136,22 +206,32 @@ function main() {
       Number.isFinite(res.ratio) && res.ratio > 0
         ? `  headroom ${fmt(res.limit / res.ratio)}x`
         : '';
+    const cap = res.processes === undefined ? 'round cap' : 'process cap';
     const note = res.conclusive
       ? ''
       : res.verdict === 'fail'
-        ? '  (at the round cap: the interval holds the limit, the median is at or above it)'
-        : '  (at the round cap: the interval holds the limit, the median is below it)';
+        ? `  (at the ${cap}: the interval holds the limit, the median is at or above it)`
+        : `  (at the ${cap}: the interval holds the limit, the median is below it)`;
     // Median ms of each arm: a shifted ratio shows which arm moved (#1198).
     const arms = `  arms ${fmt(res.baselineMs)} / ${fmt(res.candidateMs)} ms`;
+    const taken =
+      res.processes === undefined
+        ? `rounds ${res.rounds}`
+        : `processes ${res.processes} (rounds ${res.rounds})`;
     console.log(
-      `${tag}  ${gate.name}  limit ${res.limit}  ${bound}${headroom}  rounds ${res.rounds}${arms}  ${res.seconds.toFixed(1)} s${note}`
+      `${tag}  ${gate.name}  limit ${res.limit}  ${bound}${headroom}  ${taken}${arms}  ${res.seconds.toFixed(1)} s${note}`
     );
+    if (res.processRatios) {
+      console.log(`      ${gate.name}  per-process ratios ${res.processRatios.map(fmt).join(' ')}`);
+    }
     if (res.verdict === 'fail') {
       failed++;
       if (ci) {
         const why = res.conclusive
           ? `lower bound ${fmt(res.lower)} >= limit ${res.limit}`
-          : `at the round cap (${res.rounds}), median >= limit ${res.limit}`;
+          : res.processes === undefined
+            ? `at the round cap (${res.rounds}), median >= limit ${res.limit}`
+            : `at the process cap (${res.processes}), median >= limit ${res.limit}`;
         console.log(
           `::error title=wall-clock gate ${gate.name}::median ratio ${fmt(res.ratio)}, ${why}`
         );

@@ -105,7 +105,7 @@ import { compatFreqz, compatZpk2tf } from '../dispatch/compat-signal-factories.j
 import { mathjsNames, type MathJsRuntimeName } from '../parity/parity-names.generated.js';
 import { COMPAT_INTERNAL_NAMES, type CompatInternalName } from './internal-names.generated.js';
 import { createPrototypeLevels, definePrototypeAccessor } from './instance-layout.js';
-import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from '../dispatch/unary-fast-path.js';
+import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from '../dispatch/number-fast-path.js';
 import { chainTypedFromInstance, createChain } from './chain-create.js';
 import {
   normalizeInstanceFormatOptions,

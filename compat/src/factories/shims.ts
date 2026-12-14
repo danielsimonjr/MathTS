@@ -138,7 +138,7 @@ import {
   compatFractionIsPrime,
   compatFractionIsZero,
 } from '../fraction/mathjs-fraction-unary-predicates.js';
-import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from '../dispatch/unary-fast-path.js';
+import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from '../dispatch/number-fast-path.js';
 import { sanitizeSparseNestedInput } from '../matrix/compat-sparse-matrix.js';
 import {
   DenseMatrix,
