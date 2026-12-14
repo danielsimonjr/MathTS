@@ -4,14 +4,15 @@
  *
  *   node --test tools/test/wall-clock-perf-gate.test.mjs
  *
- * The statistics tests feed fixed numbers, so no clock decides them. The last
- * two groups time real code: an injected slowdown must fail (3x, or the
+ * The statistics tests feed fixed numbers, so no clock decides them. The runner
+ * replication tests start fake gate scripts that print fixed ratios. The last
+ * groups time real code: an injected slowdown must fail (3x, or the
  * `selfTestScale` of a gate whose real ratio is far below its limit), and an A/A
  * control must measure a ratio of about 1 and, when the limit is above 1, pass.
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execIsolatedPerfGate, isolatedPerfGateChildEnv } from './perf-gate-spawn.mjs';
 import { runGate } from './run-wall-clock-gates.mjs';
@@ -21,11 +22,14 @@ import { after, describe, test } from 'node:test';
 import {
   aaControl,
   decideGate,
+  isReplicatedGate,
   loadGateConfig,
   loadGateList,
   measuredCandidateInjectionFactor,
   median,
   medianBounds,
+  MIN_GATE_PROCESSES,
+  processDecision,
   sequentialDecision,
   symmetricWarmup,
   wallClockAbGate,
@@ -290,6 +294,71 @@ describe('sequentialDecision', () => {
   });
 });
 
+describe('processDecision (replicated gates)', () => {
+  const PROC = { limit: 2, alpha: 0.01, initialProcesses: 8, blockProcesses: 4, maxProcesses: 24 };
+
+  test('a clear pass and a clear fail are decided by the first 8 processes', () => {
+    const pass = scripted([1.1, 1.05, 1.2, 1.15]);
+    const d = processDecision(pass.take, PROC);
+    assert.equal(d.verdict, 'pass');
+    assert.equal(d.conclusive, true);
+    assert.equal(d.processes, 8);
+    assert.deepEqual(pass.calls, [8]);
+    assert.equal(d.processRatios.length, 8);
+    assert.equal(d.rounds, undefined);
+    const fail = scripted([2.4, 2.2, 2.5]);
+    const f = processDecision(fail.take, PROC);
+    assert.equal(f.verdict, 'fail');
+    assert.equal(f.conclusive, true);
+    assert.equal(f.processes, 8);
+  });
+
+  test('one slow process among 8 is not a verdict: more processes follow, then the gate passes', () => {
+    // The 8-process bounds are the minimum and the maximum, so one outlier keeps the
+    // interval over the limit; at 12 the bounds move inwards and exclude it.
+    const s = scripted([1.1, 1.1, 1.1, 9.7, 1.1, 1.1, 1.1, 1.1, 1.1]);
+    const d = processDecision(s.take, PROC);
+    assert.equal(d.verdict, 'pass');
+    assert.equal(d.conclusive, true);
+    assert.deepEqual(s.calls, [8, 4]);
+    assert.equal(d.processes, 12);
+  });
+
+  test('at the process cap the median decides', () => {
+    // Processes alternate at 1.5 and 2.5 (with the given share above the limit): every
+    // interval holds the limit, so the gate walks to 24 processes.
+    const walk = (high) => {
+      const series = Array.from({ length: 24 }, (_, i) => (i % 4 < high ? 2.5 : 1.5));
+      const s = scripted(series);
+      const d = processDecision(s.take, PROC);
+      assert.equal(d.conclusive, false);
+      assert.equal(d.processes, 24);
+      assert.deepEqual(d.processRatios, series);
+      assert.deepEqual(s.calls, [8, 4, 4, 4, 4]);
+      return d;
+    };
+    assert.equal(walk(1).verdict, 'pass');
+    assert.equal(walk(3).verdict, 'fail');
+  });
+
+  test('fewer than 8 initial processes and other bad parameters are rejected', () => {
+    assert.equal(MIN_GATE_PROCESSES, 8);
+    const s = scripted([1]);
+    assert.throws(
+      () => processDecision(s.take, { ...PROC, initialProcesses: 7 }),
+      /initialProcesses must be >= 8/
+    );
+    assert.throws(
+      () => processDecision(s.take, { ...PROC, maxProcesses: 4 }),
+      /maxProcesses must be >= initialProcesses/
+    );
+    assert.throws(() => processDecision(s.take, { ...PROC, blockProcesses: 0 }), RangeError);
+    assert.throws(() => processDecision(s.take, { ...PROC, maxProcesses: 9.5 }), RangeError);
+    assert.throws(() => processDecision(s.take, { ...PROC, alpha: 0.5 }), RangeError);
+    assert.deepEqual(s.calls, [], 'no process starts before the parameters are checked');
+  });
+});
+
 describe('gate list', () => {
   test('the shipped list is valid and every script and built output path is named', () => {
     const gates = loadGateList();
@@ -299,6 +368,11 @@ describe('gate list', () => {
       assert.ok(g.needs.length > 0, `${g.name}: needs is empty`);
     }
     assert.equal(loadGateConfig('lusolve').limit, 1.2);
+    // Only compat-add samples fresh processes (#2757); every other gate stays single-process.
+    assert.deepEqual(
+      gates.filter(isReplicatedGate).map((g) => g.name),
+      ['compat-add']
+    );
   });
 
   test('a missing or malformed list fails loudly', () => {
@@ -361,6 +435,33 @@ describe('gate list', () => {
       assert.throws(() => load({ ...good, maxRounds: 8 }), /maxRounds must be >= initialRounds/);
       assert.throws(() => load({ ...good, blockRounds: 2.5 }), /blockRounds must be an integer/);
       assert.throws(() => load({ ...good, needs: 'a.js' }), /needs must be an array/);
+      // Process replication: all three keys or none, 8 or more initial processes.
+      const replicated = { initialProcesses: 8, blockProcesses: 4, maxProcesses: 24 };
+      const [one] = load({ ...good, ...replicated });
+      assert.equal(isReplicatedGate(one), true);
+      assert.equal(one.maxProcesses, 24);
+      assert.equal(isReplicatedGate(load(good)[0]), false);
+      assert.throws(
+        () => load({ ...good, initialProcesses: 8, maxProcesses: 24 }),
+        /initialProcesses, blockProcesses, maxProcesses must be set together/
+      );
+      assert.throws(
+        () => load({ ...good, ...replicated, initialProcesses: 7 }),
+        /initialProcesses must be >= 8/
+      );
+      assert.throws(
+        () => load({ ...good, ...replicated, maxProcesses: 4 }),
+        /maxProcesses must be >= initialProcesses/
+      );
+      assert.throws(
+        () => load({ ...good, ...replicated, blockProcesses: '4' }),
+        /blockProcesses must be an integer/
+      );
+      assert.throws(
+        () => load({ ...good, ...replicated, maxProcesses: 12.5 }),
+        /maxProcesses must be an integer/
+      );
+      assert.throws(() => load({ ...good, maxProcess: 24 }), /unknown key "maxProcess"/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -497,7 +598,14 @@ const selfTestConfig = join(selfTestDir, 'wall-clock-gates.json');
 writeFileSync(
   selfTestConfig,
   JSON.stringify({
-    gates: gatesInList.map((g) => ({ ...g, initialRounds: 8, blockRounds: 4, maxRounds: 16 })),
+    gates: gatesInList.map((g) => ({
+      ...g,
+      initialRounds: 8,
+      blockRounds: 4,
+      maxRounds: 16,
+      // A replicated gate takes at most one block of processes after the first look.
+      ...(isReplicatedGate(g) ? { maxProcesses: g.initialProcesses + g.blockProcesses } : {}),
+    })),
   })
 );
 after(() => rmSync(selfTestDir, { recursive: true, force: true }));
@@ -546,6 +654,127 @@ describe('runner spawn point', () => {
     assert.equal(existsSync(covDir), false, 'the gate child wrote V8 coverage');
     assert.deepEqual(res.vitest, []);
     assert.equal(res.kept, 'kept');
+  });
+});
+
+// A fake replicated gate: each process takes the next ratio of PERF_FAKE_RATIOS (a counter
+// file numbers the processes) and prints it as its verdict line, or exits 3 at PERF_FAKE_CRASH_AT.
+const fakeGateScript = join(selfTestDir, 'fake-replicated-gate.mjs');
+writeFileSync(
+  fakeGateScript,
+  [
+    "import { existsSync, readFileSync, writeFileSync } from 'node:fs';",
+    "import { join } from 'node:path';",
+    "const counter = join(process.env.PERF_FAKE_DIR, 'count');",
+    "const index = existsSync(counter) ? Number(readFileSync(counter, 'utf8')) : 0;",
+    'writeFileSync(counter, String(index + 1));',
+    'if (String(index) === process.env.PERF_FAKE_CRASH_AT) process.exit(3);',
+    'const ratios = JSON.parse(process.env.PERF_FAKE_RATIOS);',
+    'const ratio = ratios[Math.min(index, ratios.length - 1)];',
+    'console.log(JSON.stringify({',
+    "  gate: 'fake', verdict: 'pass', conclusive: true, ratio, lower: ratio, upper: ratio,",
+    '  rounds: 16, limit: 2, alpha: 0.01, aa: false, baselineMs: 1, candidateMs: ratio,',
+    '}));',
+    '',
+  ].join('\n')
+);
+
+describe('runner replication across processes', () => {
+  const fakeGate = {
+    name: 'fake',
+    script: relative(repoRoot, fakeGateScript),
+    needs: [],
+    limit: 2,
+    alpha: 0.01,
+    initialRounds: 16,
+    blockRounds: 8,
+    maxRounds: 64,
+    timeoutMs: 60_000,
+    gcBetween: false,
+    initialProcesses: 8,
+    blockProcesses: 4,
+    maxProcesses: 16,
+  };
+  /** Run the fake gate with the given per-process ratios; returns the verdict and the process count. */
+  const replicate = (ratios, extra = {}) => {
+    const dir = mkdtempSync(join(selfTestDir, 'fake-'));
+    const res = withEnv(
+      { PERF_FAKE_DIR: dir, PERF_FAKE_RATIOS: JSON.stringify(ratios), ...extra },
+      () => runGate(fakeGate, process.execPath)
+    );
+    const count = Number(readFileSync(join(dir, 'count'), 'utf8'));
+    return { res, count };
+  };
+
+  test('fresh processes that agree decide at the first look', () => {
+    const { res, count } = replicate([1.1, 1.2, 1.05]);
+    assert.equal(res.error, undefined, res.error);
+    assert.equal(count, 8);
+    assert.equal(res.verdict, 'pass');
+    assert.equal(res.conclusive, true);
+    assert.equal(res.processes, 8);
+    assert.equal(res.rounds, 8 * 16);
+    assert.deepEqual(res.processRatios, [1.1, 1.2, 1.05, 1.05, 1.05, 1.05, 1.05, 1.05]);
+    assert.equal(res.candidateMs, 1.05);
+    const slow = replicate([2.6, 2.3]);
+    assert.equal(slow.res.verdict, 'fail');
+    assert.equal(slow.res.conclusive, true);
+    assert.equal(slow.count, 8);
+  });
+
+  test('the verdict of each process is ignored: only the across-process median counts', () => {
+    // Every fake process says "pass", but its ratio is far above the limit.
+    const { res } = replicate([3]);
+    assert.equal(res.verdict, 'fail');
+  });
+
+  test('a split sample takes more processes, up to the cap, where the median decides', () => {
+    // One process in four (or three in four) above the limit, for all 16 processes.
+    const split = (high) =>
+      Array.from({ length: 16 }, (_, i) => ((i % 4 === 1) === high ? 2.5 : 1.5));
+    const below = replicate(split(true));
+    assert.equal(below.count, 16);
+    assert.equal(below.res.processes, 16);
+    assert.equal(below.res.conclusive, false);
+    assert.equal(below.res.verdict, 'pass');
+    const above = replicate(split(false));
+    assert.equal(above.count, 16);
+    assert.equal(above.res.verdict, 'fail');
+  });
+
+  test('a crashed process ends the gate with an error that names the process', () => {
+    const { res, count } = replicate([1.1], { PERF_FAKE_CRASH_AT: '5' });
+    assert.equal(count, 6, 'no process starts after the crash');
+    assert.match(res.error, /^process 6: exit 3/);
+    assert.equal(res.verdict, undefined);
+  });
+
+  test('the runner prints the processes, the per-process ratios and the verdict', () => {
+    const dir = mkdtempSync(join(selfTestDir, 'fake-cli-'));
+    const config = join(dir, 'gates.json');
+    writeFileSync(config, JSON.stringify({ gates: [fakeGate] }));
+    const run = (ratios) =>
+      spawnSync(
+        process.execPath,
+        [join(__dirname, 'run-wall-clock-gates.mjs'), '--config', config],
+        {
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            PERF_NODE: process.execPath,
+            PERF_FAKE_DIR: mkdtempSync(join(dir, 'run-')),
+            PERF_FAKE_RATIOS: JSON.stringify(ratios),
+          },
+        }
+      );
+    const pass = run([1.1]);
+    assert.equal(pass.status, 0, pass.stdout + pass.stderr);
+    assert.match(pass.stdout, /pass {2}fake {2}limit 2 {2}median 1\.100 {2}\[1\.100, 1\.100\]/);
+    assert.match(pass.stdout, /headroom 1\.818x {2}processes 8 \(rounds 128\)/);
+    assert.match(pass.stdout, /fake {2}per-process ratios( 1\.100){8}\n/);
+    const fail = run(Array.from({ length: 16 }, (_, i) => (i % 4 === 1 ? 1.5 : 2.5)));
+    assert.equal(fail.status, 1, fail.stdout + fail.stderr);
+    assert.match(fail.stdout, /FAIL {2}fake .*processes 16 .*at the process cap/);
   });
 });
 
@@ -641,6 +870,42 @@ describe('isolated gates measure a ratio of about 1 under the A/A control', () =
       if (gate.limit > 1) {
         assert.equal(payload.verdict, 'pass', `${gate.name} A/A ratio ${payload.ratio}`);
       }
+    });
+  }
+});
+
+// A replicated gate decides on fresh processes, so its self-tests go through the runner: the
+// injected slowdown must fail the across-process median, and the A/A control must pass it.
+describe('replicated gates across processes: injected slowdown fails, A/A passes', () => {
+  for (const gate of loadGateList(selfTestConfig).filter(isReplicatedGate)) {
+    test(`${gate.name}: injection`, () => {
+      const measured = runGateScript(gate, {
+        PERF_GATE_CANDIDATE_TIME_SCALE: '',
+        PERF_GATE_AA: '',
+      });
+      const needed = measured.ratio > 0 ? (3 * gate.limit) / measured.ratio : 0;
+      const scale = Math.max(gate.selfTestScale ?? 3, needed);
+      const res = withEnv(
+        {
+          PERF_GATE_CONFIG: selfTestConfig,
+          PERF_GATE_CANDIDATE_TIME_SCALE: String(scale),
+          PERF_GATE_AA: '',
+        },
+        () => runGate(gate, process.execPath)
+      );
+      assert.equal(res.error, undefined, res.error);
+      assert.equal(res.verdict, 'fail', `${gate.name} must fail at ${scale}x: ${res.ratio}`);
+      assert.ok(res.processes >= gate.initialProcesses);
+    });
+    test(`${gate.name}: A/A`, () => {
+      const res = withEnv(
+        { PERF_GATE_CONFIG: selfTestConfig, PERF_GATE_CANDIDATE_TIME_SCALE: '', PERF_GATE_AA: '1' },
+        () => runGate(gate, process.execPath)
+      );
+      assert.equal(res.error, undefined, res.error);
+      assert.equal(res.aa, true);
+      assert.ok(res.ratio > 0.5 && res.ratio < 2, `${gate.name} A/A ratio ${res.ratio}`);
+      if (gate.limit > 1) assert.equal(res.verdict, 'pass', `${gate.name} A/A ratio ${res.ratio}`);
     });
   }
 });

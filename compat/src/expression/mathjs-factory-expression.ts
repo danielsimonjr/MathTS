@@ -15,6 +15,7 @@ import { keywords } from '@danielsimonjr/mathts-expression';
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
 import { createMap } from '@danielsimonjr/mathts-core/internal';
 import { remapMathjsSandboxEvaluateError } from '../errors/mathjs-sandbox-errors.js';
+import { binaryNumberFastPathOf } from '../dispatch/unary-fast-path.js';
 
 type ScopedParse = (expr: string) => MathNode;
 
@@ -184,6 +185,9 @@ export function asMathjsExpressionScopeValue(value: unknown): unknown {
   if (ownProto?.constructor === fn) return fn;
   const cached = scopeFnWrapperCache.get(fn);
   if (cached !== undefined) return cached;
+  // Two numbers get the result of `fn` here: forwarding them through `arguments` would
+  // cost more than the operation itself (#2757, see registerBinaryNumberFastPath).
+  const binary = binaryNumberFastPathOf(fn);
   function scopeFn(this: unknown, a?: unknown, b?: unknown): unknown {
     if (new.target !== undefined) {
       return Reflect.construct(
@@ -193,7 +197,12 @@ export function asMathjsExpressionScopeValue(value: unknown): unknown {
       );
     }
     const argc = arguments.length;
-    if (argc === 2) return (fn as (x: unknown, y: unknown) => unknown).call(this, a, b);
+    if (argc === 2) {
+      if (binary !== undefined && typeof a === 'number' && typeof b === 'number') {
+        return binary(a, b);
+      }
+      return (fn as (x: unknown, y: unknown) => unknown).call(this, a, b);
+    }
     if (argc === 1) return (fn as (x: unknown) => unknown).call(this, a);
     if (argc === 0) return (fn as () => unknown).call(this);
     return fn.apply(this, Array.prototype.slice.call(arguments) as never[]);

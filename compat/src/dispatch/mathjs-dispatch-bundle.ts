@@ -20,7 +20,12 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/f
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { InstanceConfigScope } from '../bignumber/compat-bignumber-instance.js';
 import { isBigNumberLike } from '../parity/mathjs-parity-g02.js';
-import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
+import {
+  BINARY_NUMBER_FAST_PATH,
+  registerBinaryNumberFastPath,
+  UNARY_NUMBER_FAST_PATH,
+  type UnaryNumberFastPath,
+} from './unary-fast-path.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { installMathjsFactoryTypedErrors } from '../errors/mathjs-typed-errors.js';
 
@@ -277,5 +282,12 @@ export function createMathjsDispatchFunction(
 
   setFunctionMetadata(entry, 'name', name);
   defineLazyTypedSurface(entry, materialize);
+  // The entry computes two numbers itself (above); a wrapper of it may do the same (#2757).
+  if (Object.hasOwn(BINARY_NUMBER_FAST_PATH, name)) {
+    registerBinaryNumberFastPath(
+      entry,
+      BINARY_NUMBER_FAST_PATH[name as keyof typeof BINARY_NUMBER_FAST_PATH]
+    );
+  }
   return entry;
 }
