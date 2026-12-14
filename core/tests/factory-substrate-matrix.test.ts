@@ -13,7 +13,7 @@ import {
 import type {
   DenseMatrixConstructorData,
   SparseMatrixConstructorData,
-} from '../src/factory-substrate/matrix-types.js';
+} from '../src/factory-substrate/matrix-model/matrix-types.js';
 import { Range } from '../src/types/matrix/Range.js';
 
 const smaller = (a: number, b: number) => a < b;

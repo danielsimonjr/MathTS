@@ -57,7 +57,7 @@
       "rationale": "Hand-ported analogues of mathjs utils that share the same factory pattern. Core tests exercise numeric, typed and factory helpers. Functions tests exercise number kernels through dispatch, factories and serialized workers.",
       "pathPrefixes": ["core/src/types/matrix/", "core/src/kernels/number/"],
       "exactPaths": [
-        "core/src/factory.ts",
+        "core/src/factory-substrate/runtime/factory.ts",
         "core/src/type-guards/is.ts",
         "core/src/numeric/number.ts",
         "core/src/collections/object.ts",

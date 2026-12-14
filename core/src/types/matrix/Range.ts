@@ -1,6 +1,6 @@
 import { isBigInt, isBigNumber } from '../../type-guards/is.js';
 import { format, sign, nearlyEqual } from '../../numeric/number.js';
-import { factory } from '../../factory.js';
+import { factory } from '../../factory-substrate/runtime/factory.js';
 import { jsonTagged, type JsonTagged } from '../json-tag.js';
 
 // BigNumber type (avoid circular dependency)

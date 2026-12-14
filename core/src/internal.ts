@@ -89,7 +89,7 @@ export type {
 
 // Dependency factories and their DAG loader. The callable factory accepts
 // both indexed dependency records and named dependency interfaces.
-export * from './factory.js';
+export * from './factory-substrate/runtime/factory.js';
 
 // Generic-value string formatting, consolidated from expression/src/utils/string.ts
 // and functions/src/utils/string.ts. Aliased to `formatGeneric` because `./numeric/number.js`

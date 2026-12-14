@@ -37,7 +37,7 @@ import {
  * don't depend on `factory()`'s generic constraint (they only operate on already-
  * constructed `FactoryFunction`/`LegacyFactory` values), so they aren't blocked by
  * the divergence above. Core's `sortFactories` throws on ANY circular dependency —
- * direct or indirect (see `core/tests/factory-sort.test.ts`) — which is a
+ * direct or indirect (see `core/tests/factory-substrate/runtime/factory-sort.test.ts`) — which is a
  * deliberate fix over this file's FORMER local copy, which only special-cased
  * direct 2-cycles and otherwise silently broke longer cycles via a visited-set
  * guard without throwing (see `functions/tests/dedup-bucketB-equivalence.test.ts`'s

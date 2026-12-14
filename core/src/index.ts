@@ -293,10 +293,10 @@ export type {
 
 // mathjs-shaped `factory(name, dependencies, create, meta?)` helper (#1820). The
 // same function `/internal` exports; only `factory` is named here, because
-// `./factory.js` also exports a `create` that would collide with the
+// `./factory-substrate/runtime/factory.js` also exports a `create` that would collide with the
 // typed-function `create` above, and its `FactoryFunction` type differs from the
 // registry `FactoryFunction` exported from `./function-registry/index.js`.
-export { factory } from './factory.js';
+export { factory } from './factory-substrate/runtime/factory.js';
 
 // mathjs scope maps (#1822): the same classes `/internal` exports.
 export { ObjectWrappingMap, PartitionedMap } from './collections/map.js';

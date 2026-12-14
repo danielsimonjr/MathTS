@@ -64,7 +64,7 @@ describe('core root exports factory (#1820)', () => {
   it('leaves the root create and createFactory unchanged', () => {
     const names: Record<string, unknown> = { ...core };
 
-    // root `create` is the typed-function create, not the `create` of ./factory.js
+    // root `create` is the typed-function create, not the `create` of ./factory-substrate/runtime/factory.js
     expect(typeof core.create).toBe('function');
     expect(names.create).not.toBe(core.factory);
     expect(names.create).not.toBe(internal.create);
