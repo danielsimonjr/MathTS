@@ -42,7 +42,7 @@
     "test:diff": "node tests/diff-special.test.mjs && node tests/diff-decomposition.test.mjs",
     "coverage:matrix": "python -X utf8 tests/audit/coverage_matrix.py",
     "golden:gen": "python -X utf8 tests/golden/generate_goldens.py",
-    "benchmark": "node --experimental-wasm-simd benchmarks/run.js"
+    "benchmark": "node --experimental-wasm-simd ../tools/benchmark/wasm/run-node.mjs"
   },
   "devDependencies": {
     "@assemblyscript/loader": "^0.28.20",
