@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Fraction, Complex } from '../src/index.js';
+import { Fraction, Complex } from '../../src/index.js';
 
 /**
  * Regression tests for the G02 native fixes (#1550): the Fraction and Complex

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 // `matrixSize` is the one reader of the size that a matrix reports (#1337). The nested array of a
 // matrix does not carry the size of an empty matrix: `toArray()` of a 0 x 3 matrix is `[]`.
 // `notSquareError` is the one error of the square rule (RangeError, as in mathjs).
-import { isEmpty2DSize, matrixSize, notSquareError } from '../src/internal.js';
+import { isEmpty2DSize, matrixSize, notSquareError } from '../../src/internal.js';
 
 describe('matrixSize: the size that a matrix reports', () => {
   it('reads size(), then the size property {rows, cols}, then numeric rows and cols', () => {

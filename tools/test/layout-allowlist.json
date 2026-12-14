@@ -311,7 +311,6 @@
       "reason": "Helpers are scoped to their parent modules, including embedded help.",
       "paths": [
         "arithmetic/src/arith-factories/utils",
-        "core/src/types/matrix/utils",
         "expression/src/embeddedDocs/function/utils",
         "expression/src/node/utils",
         "expression/src/transform/utils",
