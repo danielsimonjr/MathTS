@@ -25,7 +25,7 @@ import {
   registerBinaryNumberFastPath,
   UNARY_NUMBER_FAST_PATH,
   type UnaryNumberFastPath,
-} from './unary-fast-path.js';
+} from './number-fast-path.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { installMathjsFactoryTypedErrors } from '../errors/mathjs-typed-errors.js';
 

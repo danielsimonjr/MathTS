@@ -1,6 +1,9 @@
 /**
  * Number fast paths of the scalar shims: unary (#889) and binary (#2757).
  *
+ * The file is `number-fast-path.ts` because it holds both tables; it was
+ * `unary-fast-path.ts` while it held only the unary one.
+ *
  * Internal: not re-exported from the package entry, so the public export surface is unchanged.
  * `shims.ts` builds each unary shim from the unary table, and `index.ts` reads it to skip the
  * config wrapper for a lone number argument. The binary table holds the result of two numbers

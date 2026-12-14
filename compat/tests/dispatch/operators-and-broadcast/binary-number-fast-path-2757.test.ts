@@ -14,7 +14,7 @@ import {
   BINARY_NUMBER_FAST_PATH,
   binaryNumberFastPathOf,
   registerBinaryNumberFastPath,
-} from '../../../src/dispatch/unary-fast-path.js';
+} from '../../../src/dispatch/number-fast-path.js';
 import {
   asMathjsExpressionScopeValue,
   unwrapMathjsExpressionScopeValue,

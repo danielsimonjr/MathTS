@@ -15,7 +15,7 @@ import { keywords } from '@danielsimonjr/mathts-expression';
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
 import { createMap } from '@danielsimonjr/mathts-core/internal';
 import { remapMathjsSandboxEvaluateError } from '../errors/mathjs-sandbox-errors.js';
-import { binaryNumberFastPathOf } from '../dispatch/unary-fast-path.js';
+import { binaryNumberFastPathOf } from '../dispatch/number-fast-path.js';
 
 type ScopedParse = (expr: string) => MathNode;
 
