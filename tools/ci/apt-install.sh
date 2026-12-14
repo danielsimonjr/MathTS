@@ -6,6 +6,11 @@
 # security.ubuntu.com. A non-retriable apt failure is returned as apt's own
 # exit code. Nothing here is optional: a failed install fails the caller.
 # If every requested package is already configured, no mirror access is needed.
+# A third-party source (any host outside ubuntu.com, such as
+# packages.microsoft.com) that fails apt update (HTTP 403, an unsigned or
+# expired Release file, a failed fetch) is moved aside to
+# <file>.mathts-ci-bak, and apt is retried without it. Ubuntu sources are never
+# disabled, and neither is a file that also lists an Ubuntu source.
 set -euo pipefail
 
 APT_ETC="${MATHTS_APT_ETC:-/etc/apt}"
@@ -28,6 +33,7 @@ APT_OPTS=(
 
 MIRRORS_SWITCHED=0
 US_MIRROR_ADDED=0
+THIRD_PARTY_DISABLED=0
 
 log() {
   printf 'apt-install.sh: %s\n' "$*" >&2
@@ -80,6 +86,51 @@ maybe_preflight_drop_azure() {
   fi
 }
 
+# Hosts of the third-party sources that apt names as failing: the URL of an
+# Err: line, or of an E:/W: line that reports a failed fetch, an HTTP 403 or an
+# unsigned repository. Hit lines are never read. Ubuntu hosts (*.ubuntu.com)
+# are left to the mirror fallback.
+failing_third_party_hosts() {
+  local logfile=$1
+  grep -E '^Err:|^[EW]: .*(Failed to fetch|403|[Ff]orbidden|no longer signed|is not signed)' "$logfile" |
+    grep -oE 'https?://[^/[:space:]'"'"']+' |
+    sed -E 's|^https?://||; s|:[0-9]+$||' |
+    tr 'A-Z' 'a-z' |
+    grep -vE '(^|\.)ubuntu\.com$' |
+    sort -u || true
+}
+
+lists_ubuntu_source() {
+  grep -qE 'https?://([^/[:space:]]*\.)?ubuntu\.com|mirror\+file:' "$1"
+}
+
+# Moves aside every sources.list.d file (.list or deb822 .sources) that names
+# a failing third-party host. Sets THIRD_PARTY_DISABLED=1 when one was moved.
+disable_failing_third_party_sources() {
+  local logfile=$1 host f bak
+  while IFS= read -r host; do
+    [[ -n $host ]] || continue
+    for f in "${APT_ETC}/sources.list.d/"*.list "${APT_ETC}/sources.list.d/"*.sources; do
+      [[ -f $f ]] || continue
+      grep -qiF "://${host}" "$f" || continue
+      if lists_ubuntu_source "$f"; then
+        log "not disabling ${f}: it also lists an Ubuntu source (${host} failed)"
+        continue
+      fi
+      bak="${f}.mathts-ci-bak"
+      if [[ -e $bak ]]; then
+        bak="${f}.$(date +%s).mathts-ci-bak"
+      fi
+      mv "$f" "$bak"
+      THIRD_PARTY_DISABLED=1
+      log "disabled third-party apt source ${f} (moved to ${bak}): ${host} failed"
+    done
+    if grep -qiF "://${host}" "${APT_ETC}/sources.list" 2>/dev/null; then
+      log "not disabling ${APT_ETC}/sources.list: ${host} failed, but the file holds the Ubuntu sources"
+    fi
+  done < <(failing_third_party_hosts "$logfile")
+}
+
 # Runs apt-get. Returns 0 on success, 101 when the failure is a mirror/DNS/fetch
 # problem worth a fallback, otherwise apt-get's own status. 101 is not an apt
 # status (apt uses 100 for both fetch errors and missing packages), so the
@@ -96,6 +147,12 @@ run_apt_get() {
   if [[ $rc -eq 0 ]]; then
     rm -f "$logfile"
     return 0
+  fi
+  # A broken third-party source fails apt for every caller; drop it and retry.
+  disable_failing_third_party_sources "$logfile"
+  if [[ $THIRD_PARTY_DISABLED -eq 1 ]]; then
+    rm -f "$logfile"
+    return 101
   fi
   if apt_log_is_retriable "$logfile" || apt_log_has_install_fetch_errors "$logfile"; then
     rm -f "$logfile"
@@ -222,8 +279,12 @@ switch_to_official_mirrors() {
 apt_get_with_fallback() {
   ensure_apt_dns
   maybe_preflight_drop_azure
-  local attempt rc=0
-  for attempt in 1 2 3; do
+  # Three tries for mirror and network failures. Disabling a broken third-party
+  # source does not use one up: it changes the sources, so apt runs again
+  # (each disable removes at least one file, so this ends).
+  local attempt=0 max_attempts=3 rc=0
+  while ((attempt < max_attempts)); do
+    attempt=$((attempt + 1))
     # A failed `if` has status 0 when it has no else, so the status has to be
     # captured from the call itself. set -e stays off only for that call.
     set +e
@@ -238,20 +299,31 @@ apt_get_with_fallback() {
     if [[ $rc -ne 101 ]]; then
       return "$rc"
     fi
+    if [[ $THIRD_PARTY_DISABLED -eq 1 ]]; then
+      THIRD_PARTY_DISABLED=0
+      max_attempts=$((max_attempts + 1))
+      log "retrying without the failing third-party sources"
+      continue
+    fi
     if [[ $MIRRORS_SWITCHED -eq 0 ]]; then
       switch_to_official_mirrors
       continue
     fi
-    if [[ $attempt -eq 2 ]]; then
+    if [[ $attempt -eq $((max_attempts - 1)) ]]; then
       add_us_archive_mirror
     fi
-    if [[ $attempt -lt 3 ]]; then
-      log "apt transient failure (attempt ${attempt}/3); retrying in ${RETRY_SLEEP}s"
+    if [[ $attempt -lt $max_attempts ]]; then
+      log "apt transient failure (attempt ${attempt}/${max_attempts}); retrying in ${RETRY_SLEEP}s"
       sleep "$RETRY_SLEEP"
       continue
     fi
     return 100
   done
+  # The last try failed in a retriable way and switched sources with no try
+  # left to use them: report apt's fetch failure status.
+  if [[ $rc -eq 101 ]]; then
+    return 100
+  fi
   return "$rc"
 }
 
