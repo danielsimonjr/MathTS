@@ -3,11 +3,15 @@
  * vs direct zero-based function calls.
  */
 import { describe, it, expect } from 'vitest';
-import { evaluate } from '../../functions/src/factories/evaluate.js';
-import { cumsum, mapSlices, factory_sum as sum } from '../../functions/src/factories/index.js';
+import { evaluate } from '../../../../functions/src/factories/evaluate.js';
+import {
+  cumsum,
+  mapSlices,
+  factory_sum as sum,
+} from '../../../../functions/src/factories/index.js';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { IndexError } from '@danielsimonjr/mathts-core/internal';
-import { dimToZeroBase } from '../src/transform/utils/dimToZeroBase.js';
+import { dimToZeroBase } from '../../../src/transform/callbacks/dimToZeroBase.js';
 
 const A = [
   [1, 2],

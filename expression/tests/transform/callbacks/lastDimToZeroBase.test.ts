@@ -7,9 +7,9 @@
  * arguments after the collection.
  */
 import { describe, it, expect } from 'vitest';
-import { evaluate } from '../../functions/src/factories/evaluate.js';
-import { factory_std, factory_variance } from '../../functions/src/factories/index.js';
-import { lastDimToZeroBase } from '../src/transform/utils/lastDimToZeroBase.js';
+import { evaluate } from '../../../../functions/src/factories/evaluate.js';
+import { factory_std, factory_variance } from '../../../../functions/src/factories/index.js';
+import { lastDimToZeroBase } from '../../../src/transform/callbacks/lastDimToZeroBase.js';
 
 const A = [
   [1, 2],

@@ -3,7 +3,7 @@
  * reads a value written under `mathts` or under the mathjs key `mathjs`.
  */
 import { describe, it, expect } from 'vitest';
-import { ResultSet, createHelpClass, createParserClass, parse } from '../src/index.js';
+import { ResultSet, createHelpClass, createParserClass, parse } from '../../src/index.js';
 
 type Tagged = Record<string, unknown>;
 

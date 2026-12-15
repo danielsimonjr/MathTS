@@ -25,8 +25,8 @@ import {
   assertSandboxReceiver,
   assertParameterCallable,
 } from '../sandbox/customs.js';
-import { accessFactory } from '../node/utils/access.js';
-import { assignFactory } from '../node/utils/assign.js';
+import { accessFactory } from '../node/subset/access.js';
+import { assignFactory } from '../node/subset/assign.js';
 import { MAX_COMPILE_DEPTH } from '../sandbox/limits.js';
 import type { MathNode } from '../node/Node.js';
 

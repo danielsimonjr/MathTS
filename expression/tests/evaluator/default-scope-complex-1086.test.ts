@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { evaluate as mathjsEvaluate } from 'mathjs';
 import { isComplex } from '@danielsimonjr/mathts-core';
-import { evaluate, parse, compileExpression } from '../src/index.js';
+import { evaluate, parse, compileExpression } from '../../src/index.js';
 
 /** Two numbers are the same value: `Object.is`, and a NaN equals a NaN. */
 function sameNumber(a: number, b: number): boolean {

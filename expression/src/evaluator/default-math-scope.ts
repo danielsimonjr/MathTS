@@ -18,7 +18,7 @@ import { Complex, I, isComplex } from '@danielsimonjr/mathts-core';
 import { compile } from '../compiler/compile.js';
 import type { Scope } from '../compiler/compile.js';
 import { EXPRESSION_SCOPE_OMIT } from '../sandbox/scope-denylist.js';
-import { compileInlineExpression } from '../transform/utils/compileInlineExpression.js';
+import { compileInlineExpression } from '../transform/callbacks/compileInlineExpression.js';
 import type { MathNode } from '../node/Node.js';
 
 export { EXPRESSION_SCOPE_OMIT };

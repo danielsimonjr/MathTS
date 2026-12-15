@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parse, evaluate, compileExpression, createParse } from '../src/index.js';
+import { parse, evaluate, compileExpression, createParse } from '../../src/index.js';
 
 /** Issues #715 #796 — thin parser/evaluator packages work standalone. */
 describe('dogfood G20 default parse/evaluate', () => {
@@ -90,7 +90,7 @@ describe('dogfood G20 default parse/evaluate', () => {
   });
 
   it('README shows the ready-to-call entry and the sandbox', () => {
-    const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+    const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
     expect(readme).toContain("from '@danielsimonjr/mathts-expression'");
     expect(readme).toContain("evaluate('2+3')");
     expect(readme).toContain("compileExpression('2+3')()");

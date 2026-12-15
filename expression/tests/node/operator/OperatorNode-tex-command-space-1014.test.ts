@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parse } from './helpers/bootstrap.js';
+import { parse } from '../../helpers/bootstrap.js';
 
 // #1014 item 5: the LaTeX of an operator that is a command (\neg, \cdot, \wedge, \mod) joined the
 // command directly to an operand whose TeX starts with a letter (true, false, null print bare), so

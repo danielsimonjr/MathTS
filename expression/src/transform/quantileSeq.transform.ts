@@ -1,5 +1,5 @@
 import { factory } from '../factory/factory.js';
-import { lastDimToZeroBase } from './utils/lastDimToZeroBase.js';
+import { lastDimToZeroBase } from './callbacks/lastDimToZeroBase.js';
 
 interface TypedFunction<T = unknown> {
   (...args: unknown[]): T;

@@ -4,7 +4,7 @@
 // across a module boundary. A cross-module re-export measured ~40% slower on the
 // functions studentized-range path (tipped gap-tukey past its timeout); the same
 // inlining cost applies here. Cold utilities (number/object) live in core/internal;
-// hot-path guards stay local. Enforced by `tests/is-guards-local.test.ts`.
+// hot-path guards stay local. Enforced by `tests/guards/is-local.test.ts`.
 //
 // type checks for all known types
 //

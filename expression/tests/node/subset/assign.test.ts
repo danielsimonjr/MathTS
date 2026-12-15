@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { assignFactory } from '../src/node/utils/assign.js';
+import { assignFactory } from '../../../src/node/subset/assign.js';
 
 // ── Mock index helpers ────────────────────────────────────────────────────
 

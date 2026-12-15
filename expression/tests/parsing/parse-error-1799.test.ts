@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { ParseError, isMathError } from '@danielsimonjr/mathts-core';
-import { parse } from '../src/index.js';
+import { parse } from '../../src/index.js';
 
 /** Run `thunk` and return what it throws. */
 function thrownBy(thunk: () => unknown): unknown {

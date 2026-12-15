@@ -7,7 +7,7 @@
  * Every case below is a chain (params.length >= 3) so it hits renderRelational.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from './helpers/bootstrap.js';
+import { parse } from '../../helpers/bootstrap.js';
 
 function relational(expr: string): {
   isRelationalNode?: boolean;

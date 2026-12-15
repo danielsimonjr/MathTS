@@ -1,6 +1,6 @@
 import { factory } from '../factory/factory.js';
-import { errorTransform } from './utils/errorTransform.js';
-import { lastDimToZeroBase } from './utils/lastDimToZeroBase.js';
+import { errorTransform } from './callbacks/errorTransform.js';
+import { lastDimToZeroBase } from './callbacks/lastDimToZeroBase.js';
 
 interface TypedFunction<T = unknown> {
   (...args: unknown[]): T;

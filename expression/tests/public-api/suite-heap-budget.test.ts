@@ -52,7 +52,7 @@ describe('expression suite heap budget (#878)', () => {
   });
 
   it('importing the functions bundle does not instantiate WASM', () => {
-    const entry = new URL('../../functions/dist/index.js', import.meta.url);
+    const entry = new URL('../../../functions/dist/index.js', import.meta.url);
     const script = `
       let hits = 0;
       const compile = WebAssembly.compile.bind(WebAssembly);

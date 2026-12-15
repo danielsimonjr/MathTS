@@ -5,7 +5,7 @@
  * API are present and have the expected types.
  */
 import { describe, it, expect } from 'vitest';
-import * as expr from '../src/index.js';
+import * as expr from '../../src/index.js';
 
 describe('expression/src/index.ts – package entry smoke test', () => {
   it('exports compile as a function (via compiler barrel)', () => {

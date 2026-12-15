@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parse } from './helpers/bootstrap.js';
+import { parse } from '../helpers/bootstrap.js';
 
 describe('Node.toDOT', () => {
   it('emits a digraph with a node per AST node and parent→child edges', () => {

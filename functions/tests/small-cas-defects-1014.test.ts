@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { evaluate, factor, symbolicPartialDerivative } from '../src/index.js';
 
 // #1014 items 1 and 2 (items 3, 4 and 5 are pinned in symbolic-equal-exact-1178.test.ts,
-// real-roots.test.ts and expression/tests/operator-tex-command-space-1014.test.ts).
+// real-roots.test.ts and expression/tests/node/operator/OperatorNode-tex-command-space-1014.test.ts).
 
 function valueAt(text: string, x: number): number {
   return Number(evaluate(text, { x }));

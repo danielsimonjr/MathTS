@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { accessFactory } from '../src/node/utils/access.js';
+import { accessFactory } from '../../../src/node/subset/access.js';
 
 // ── Minimal mock Index object ─────────────────────────────────────────────
 

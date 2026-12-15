@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Complex } from '@danielsimonjr/mathts-core';
-import { evaluate } from '../src/index.js';
+import { evaluate } from '../../src/index.js';
 
 /** Real and imaginary parts of an evaluated result (a number or a Complex). */
 function parts(value: unknown): { re: number; im: number } {

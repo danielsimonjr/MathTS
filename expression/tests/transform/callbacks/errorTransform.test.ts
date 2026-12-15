@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { errorTransform } from '../src/transform/utils/errorTransform.js';
+import { errorTransform } from '../../../src/transform/callbacks/errorTransform.js';
 import { IndexError } from '@danielsimonjr/mathts-core/internal';
 
 describe('errorTransform - non-IndexError passthrough', () => {

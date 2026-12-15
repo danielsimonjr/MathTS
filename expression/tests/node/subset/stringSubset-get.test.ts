@@ -2,8 +2,8 @@
  * Oracle pins for getStringSubset / functions subset string path (clone G17).
  */
 import { describe, it, expect } from 'vitest';
-import { getStringSubset, type IndexLike } from '../src/node/utils/stringSubset.js';
-import { index, subset } from '../../functions/src/factories/index.js';
+import { getStringSubset, type IndexLike } from '../../../src/node/subset/stringSubset.js';
+import { index, subset } from '../../../../functions/src/factories/index.js';
 
 describe('getStringSubset / subset string oracle (clone G17)', () => {
   it('getStringSubset: invalid index throws Index expected', () => {

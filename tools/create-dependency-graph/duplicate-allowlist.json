@@ -651,7 +651,7 @@
         "expression/src/evaluator/default-instance.ts",
         "functions/src/factories/evaluate.ts"
       ],
-      "reason": "G20 dogfood: default thin-package wired instance (minimal arithmetic scope, lazy createParse) vs functions public evaluate with the full activated math graph \u2014 distinct entry points; expression/tests/dogfood-g20-parser-evaluator.test.ts pins evaluate('2+3')===5 on the default path."
+      "reason": "G20 dogfood: default thin-package wired instance (minimal arithmetic scope, lazy createParse) vs functions public evaluate with the full activated math graph \u2014 distinct entry points; expression/tests/public-api/dogfood-g20-parser-evaluator.test.ts pins evaluate('2+3')===5 on the default path."
     },
     {
       "names": ["Transfer", "ExecOptions", "PoolOptions", "PoolStats"],
