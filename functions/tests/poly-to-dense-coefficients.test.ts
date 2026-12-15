@@ -3,7 +3,7 @@ import {
   polyFromExpression,
   polyToDenseCoefficients,
   type Poly,
-} from '../src/typed/polynomial-ideal.js';
+} from '../src/typed/polynomial/ideal.js';
 import { parseRationalFunction } from '../src/cas/rational-integrate.js';
 import { factorPolynomialUnivariate } from '../src/typed/factorization/index.js';
 import { symbolicIntegral } from '../src/cas/integration.js';

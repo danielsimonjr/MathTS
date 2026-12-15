@@ -297,7 +297,7 @@ import {
   composition,
   factorial,
   stirlingS2,
-} from '../src/typed/exact-counting.js';
+} from '../src/typed/exact/counting.js';
 
 // bitAnd/bitOr/bitXor/leftShift moved from factories/ to typed/ — import them from the typed layer
 import { bitAnd, bitOr, bitXor, leftShift } from '../src/typed/bitwise.js';

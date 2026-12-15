@@ -18,7 +18,7 @@ import {
   symTridiagEigenvalues,
   symTridiagEigenvector,
 } from '../src/numeric/tridiagonal-eigen.js';
-import { workerKernel } from '../src/typed/worker-kernels.js';
+import { workerKernel } from '../src/typed/fast-paths/worker-kernels.js';
 import { besselYnJS } from '../src/wasm/special/wasm-bridge.js';
 import {
   sphericalBesselJ,

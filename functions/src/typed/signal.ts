@@ -40,7 +40,7 @@ import { fftCoreFloat64, fftExactFloat64, fftRealCoreFloat64 } from '../signal/f
 import { fftGpuDispatch } from '../gpu-kernels/fft-gpu.js';
 import { implicitGpuAllowed } from '../gpu-kernels/implicit.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';
-import { mapBinaryF64 } from './parallel-map.js';
+import { mapBinaryF64 } from './fast-paths/parallel-map.js';
 import {
   applyWindowDispatch,
   bartlettPSDDispatch,

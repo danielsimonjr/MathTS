@@ -17,8 +17,8 @@ import { WASM_SPECIAL_THRESHOLD, lgammaDispatch, lgammaJS } from '../wasm/specia
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '../wasm/special/scalars.js';
 import { gammaDist, type GammaDistOptions } from './dist-objects.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
-import { kernelSource } from './parallel-map.js';
-import { numberLiteral, registerWorkerKernels } from './worker-kernels.js';
+import { kernelSource } from './fast-paths/parallel-map.js';
+import { numberLiteral, registerWorkerKernels } from './fast-paths/worker-kernels.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -624,7 +624,7 @@ export const noncentralChi2PDF = mathTyped('noncentralChi2PDF', {
 // Named Export Collection
 // =============================================================================
 
-// Worker kernel sources for `workerKernel` (see worker-kernels.ts). Each source holds the
+// Worker kernel sources for `workerKernel` (see fast-paths/worker-kernels.ts). Each source holds the
 // scalar that the synchronous function runs. The worker result is equal bit for bit.
 registerWorkerKernels({
   normalPDF: [

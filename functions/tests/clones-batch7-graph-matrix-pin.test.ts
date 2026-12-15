@@ -17,7 +17,7 @@ import {
 import {
   CENTRALITY_WORKER_THRESHOLD as HELPER_THRESHOLD,
   runCentralityRestarts,
-} from '../src/typed/centrality-restarts.js';
+} from '../src/typed/fast-paths/centrality-restarts.js';
 import { column, row, matrixFromColumns, matrixFromRows } from '../src/factories/index.js';
 import { BridgeSparseMatrix, createMatrixBridge } from '@danielsimonjr/mathts-matrix/internal';
 import { fft, ifft } from '../src/index.js';

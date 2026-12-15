@@ -5,8 +5,9 @@
  * itself reads the `typed/` barrel, so it is its own layer: `cas/` may import
  * domain modules, `typed/`, `factories/` and `shared/`. No other layer may import
  * `cas/` (checker rule `layerImportsCas`). The polynomial leaves that `typed/`
- * and `algebra/` need (`render-polynomial`, `polynomial-limits`,
- * `polynomial-canonical`, `exact-identity`, `real-roots`) live in `typed/`.
+ * and `algebra/` need (`polynomial/render`, `polynomial/size-limits`,
+ * `polynomial/canonical-form`, `exact/polynomial-identity`, `polynomial/real-roots`)
+ * live in `typed/`.
  *
  * @packageDocumentation
  */

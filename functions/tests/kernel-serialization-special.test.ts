@@ -15,7 +15,7 @@ import {
   incompleteBetaFraction,
   betaincScalar,
 } from '../src/wasm/special/scalars.js';
-import { kernelSource } from '../src/typed/parallel-map.js';
+import { kernelSource } from '../src/typed/fast-paths/parallel-map.js';
 
 /** Evaluate a `kernelSource` bundle the same way workers do. */
 function evalKernel(src: string): (x: number) => number {
@@ -189,7 +189,7 @@ describe('kernelSource serialization — betainc', () => {
 
 import * as scalars from '../src/wasm/special/scalars.js';
 import '../src/typed/distributions.js';
-import { workerKernel } from '../src/typed/worker-kernels.js';
+import { workerKernel } from '../src/typed/fast-paths/worker-kernels.js';
 import { lgamma, besselJ, besselY, besselI, besselK } from '../src/typed/special.js';
 import { gammainc, gammaincp, beta } from '../src/index.js';
 

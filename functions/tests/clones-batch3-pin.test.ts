@@ -13,7 +13,7 @@ import {
   nearlyEqualBigNumber as bigNearlyEqual,
   DEFAULT_CONFIG,
 } from '@danielsimonjr/mathts-core/internal';
-import { fuseUnaryChainReduceAsync } from '../src/typed/fused.js';
+import { fuseUnaryChainReduceAsync } from '../src/typed/fast-paths/fused.js';
 import { reduceNumbers } from '../src/gpu-kernels/elementwise-gpu.js';
 import { snapBig, snapNumber } from '@danielsimonjr/mathts-arithmetic/internal';
 import { hermiteCubic } from '../src/numeric/hermite.js';

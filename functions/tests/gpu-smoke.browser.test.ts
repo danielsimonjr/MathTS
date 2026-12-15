@@ -18,7 +18,7 @@
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix, gpuMatrixBackend, BUILTIN_SHADERS } from '@danielsimonjr/mathts-matrix';
 import { getGlobalGPUContext } from '@danielsimonjr/mathts-gpu';
-import { gpuMatmul } from '../src/typed/gpu.js';
+import { gpuMatmul } from '../src/typed/fast-paths/gpu.js';
 
 /** f32 carries ~7 significant digits; allow for accumulation over K terms. */
 // Adapter-aware: WGSL only guarantees sin/cos to ~4.9e-4 ABSOLUTE error, and

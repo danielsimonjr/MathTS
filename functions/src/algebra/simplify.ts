@@ -15,7 +15,7 @@ import {
   isNumericNode,
   isConstantExpression,
 } from './simplify/wildcards.js';
-import { tryPolynomialCanonicalForm } from '../typed/polynomial-canonical.js';
+import { tryPolynomialCanonicalForm } from '../typed/polynomial/canonical-form.js';
 import { createUtil } from './simplify/util.js';
 import type {
   MathNode,

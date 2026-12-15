@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parse, symbolicEqual } from '../src/index.js';
-import { isExactPolynomialIdentity } from '../src/typed/exact-identity.js';
+import { isExactPolynomialIdentity } from '../src/typed/exact/polynomial-identity.js';
 import type { MathNode } from '../src/algebra/symbolic/node-types.js';
 
 // #1178 (and #1014 item 3): symbolicEqual decided only by `simplify(e1 - e2)` being the constant 0.

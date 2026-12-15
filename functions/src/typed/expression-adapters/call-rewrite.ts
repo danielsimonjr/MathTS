@@ -1,5 +1,5 @@
 /**
- * Balanced-parenthesis call rewriter shared by the string rewrites in `algebra.ts`.
+ * Balanced-parenthesis call rewriter shared by the string rewrites in `typed/algebra.ts`.
  *
  * @internal Not exported from the package index.
  * @packageDocumentation

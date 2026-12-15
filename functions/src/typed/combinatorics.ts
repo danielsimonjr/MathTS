@@ -42,7 +42,7 @@ import {
   risingFactorialFraction,
   subfactorialBigInt,
   unaryExactRows,
-} from './exact-integers.js';
+} from './exact/integers.js';
 
 /** Largest n with a finite n!! as a double (301!! overflows). */
 const DOUBLE_FACTORIAL_MAX_FINITE = 300;

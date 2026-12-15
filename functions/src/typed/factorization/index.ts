@@ -6,14 +6,14 @@
  *
  * This module is deliberately self-contained (it does not import `algebra.ts`)
  * so wiring it into `factor()` introduces no import cycle. It reuses the shared
- * polynomial parser from `../polynomial-ideal.js` and the `bigint` engine from
+ * polynomial parser from `../polynomial/ideal.js` and the `bigint` engine from
  * this directory.
  *
  * Part of the univariate factorization engine
  * (`functions/src/typed/factorization/`).
  */
 
-import { polyFromExpression, polyToDenseCoefficients, type Poly } from '../polynomial-ideal.js';
+import { polyFromExpression, polyToDenseCoefficients, type Poly } from '../polynomial/ideal.js';
 import { degree, type IntPoly } from './integer-poly.js';
 import { factorUnivariateZ } from './zassenhaus.js';
 import { fromAlgebraExpr, toAlgebraString } from './multi-poly.js';
@@ -24,7 +24,7 @@ import { renderDescendingUnivariate } from './render-univariate.js';
 const INT_TOLERANCE = 1e-7;
 
 /**
- * Convert a single-variable `Poly` (from `polynomial-ideal.ts`) to a dense
+ * Convert a single-variable `Poly` (from `typed/polynomial/ideal.ts`) to a dense
  * ascending coefficient array (index = power), trimming trailing near-zeros.
  * Mirrors `algebra.ts`'s private `polyToDense` (kept local to avoid an import
  * cycle).

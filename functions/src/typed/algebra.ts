@@ -40,7 +40,7 @@ import {
   normalize as normalizePoly,
   polyToString as idealPolyToString,
   type Poly,
-} from './polynomial-ideal.js';
+} from './polynomial/ideal.js';
 import {
   factorPolynomialUnivariate,
   cleanUnivariatePoly,
@@ -48,21 +48,24 @@ import {
 } from './factorization/index.js';
 import { polyGcdZ } from './factorization/integer-poly.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
-import { renderPolynomial } from './render-polynomial.js';
+import { renderPolynomial } from './polynomial/render.js';
 import {
   PolynomialDegreeError,
   PolynomialSizeError,
   polynomialDegreeMessage,
   polynomialSizeMessage,
-} from './polynomial-limits.js';
-import { derivativeOfAdditiveTerms } from './string-derivative.js';
+} from './polynomial/size-limits.js';
+import { derivativeOfAdditiveTerms } from './expression-adapters/string-derivative.js';
 import {
   rewriteCalls,
   topLevelFactors,
   isParenthesised,
   hasTopLevelComma,
-} from './call-rewrite.js';
-import { collapseIdenticalFactors, tryPolynomialCanonicalForm } from './polynomial-canonical.js';
+} from './expression-adapters/call-rewrite.js';
+import {
+  collapseIdenticalFactors,
+  tryPolynomialCanonicalForm,
+} from './polynomial/canonical-form.js';
 
 // =============================================================================
 // Type Aliases
@@ -696,7 +699,7 @@ export function variables(expr: string): string[] {
 // otherwise. For the univariate case — a polynomial or rational function in
 // exactly one variable — each of these four now routes through EXACT
 // polynomial arithmetic first: `polyFromExpression`/`polyToString` (from
-// `polynomial-ideal.ts`) parse/format the polynomial, and the dense
+// `polynomial/ideal.ts`) parse/format the polynomial, and the dense
 // coefficient-array helpers above (`polynomialQuotient`, `polynomialRemainder`,
 // `polyder`, `degree`) drive division and root-finding. When the univariate
 // path cannot handle the input (more than one variable, non-integer
@@ -710,7 +713,7 @@ function isNearInt(c: number): boolean {
   return Math.abs(c - Math.round(c)) < 1e-7;
 }
 
-/** Convert a single-variable `Poly` (from `polynomial-ideal.ts`) to a dense,
+/** Convert a single-variable `Poly` (from `polynomial/ideal.ts`) to a dense,
  *  ascending coefficient array (index = power) — this file's `number[]`
  *  polynomial convention. */
 function polyToDense(p: Poly): number[] {

@@ -15,15 +15,15 @@
 import {
   elementwiseChainDispatch,
   type WasmElementwiseOp,
-} from '../wasm/elementwise/wasm-bridge.js';
+} from '../../wasm/elementwise/wasm-bridge.js';
 import {
   elementwiseChainGpuDispatch,
   elementwiseChainReduceGpuDispatch,
   reduceNumbers,
   type GpuChainOptions,
   type GpuReduceOp,
-} from '../gpu-kernels/elementwise-gpu.js';
-import { erfcScalar } from './special.js';
+} from '../../gpu-kernels/elementwise-gpu.js';
+import { erfcScalar } from '../special.js';
 
 /** Scalar implementation of every fusable op, for the JS fallback path. */
 const SCALAR: Record<WasmElementwiseOp, (x: number) => number> = {

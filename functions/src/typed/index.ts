@@ -66,7 +66,7 @@ export {
   dot,
   typedArithmetic,
 } from '@danielsimonjr/mathts-arithmetic';
-export { num, den } from './fraction-parts.js';
+export { num, den } from './exact/fraction-parts.js';
 export {
   floorDivide,
   fsum,
@@ -149,13 +149,13 @@ export {
 
 // Special functions (erf, beta, bessel, etc.)
 export * from './special.js';
-export * from './fused.js';
+export * from './fast-paths/fused.js';
 export { typedSpecial } from './special.js';
 
 // Probability distribution functions
 export * from './distributions.js';
 export { typedDistributions } from './distributions.js';
-export { workerKernel } from './worker-kernels.js';
+export { workerKernel } from './fast-paths/worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
@@ -171,7 +171,7 @@ export {
   descartesSignChanges,
   isolateRealRoots,
   realRoots,
-} from './real-roots.js';
+} from './polynomial/real-roots.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
@@ -211,7 +211,7 @@ export * from './matrix-ops.js';
 export { matrixExpm as expm } from './matrix-ops.js';
 
 // WebGPU-accelerated matrix operations (gpuMatmul, gpuAdd, gpuTranspose, gpuScale)
-export * from './gpu.js';
+export * from './fast-paths/gpu.js';
 
 // WebGPU opt-in surface. The GPU tier computes in f32 and is OFF by default;
 // `enableGpu()` is how a caller opts in (see `fuseUnaryChainAsync`).
@@ -261,7 +261,7 @@ export {
   composition,
   invmod,
   isPrime,
-} from './exact-counting.js';
+} from './exact/counting.js';
 
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
@@ -343,6 +343,13 @@ export const typedFunctions = {
 };
 
 // Sampled-data reductions, numeric gradient and numeric Hessian / Jacobian (#2682).
-export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
-export { gradient } from './sample-gradient.js';
-export { hessian, numericJacobian } from './numeric-derivatives.js';
+export {
+  logsumexp,
+  softmax,
+  cumprod,
+  cummax,
+  cummin,
+  cumtrapz,
+} from './expression-adapters/sample-reductions.js';
+export { gradient } from './expression-adapters/sample-gradient.js';
+export { hessian, numericJacobian } from './expression-adapters/numeric-derivatives.js';

@@ -36,7 +36,7 @@ import {
 } from '../src/gpu-kernels/elementwise-gpu.js';
 import { elementwiseChainDispatch } from '../src/wasm/elementwise/wasm-bridge.js';
 import { wasmLoader } from '../src/wasm/WasmLoader.js';
-import { fuseUnaryChainAsync } from '../src/typed/fused.js';
+import { fuseUnaryChainAsync } from '../src/typed/fast-paths/fused.js';
 import { enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 import { isRealGpu, F32_REL_TOL } from './helpers/gpu-hardware.js';
 

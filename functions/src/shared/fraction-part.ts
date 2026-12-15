@@ -5,7 +5,7 @@ import { fractionNumDen } from '@danielsimonjr/mathts-arithmetic/internal';
 
 /**
  * Build a typed numerator or denominator function for scalars and collections. Shared by
- * the typed `num`/`den` (`typed/fraction-parts.ts`) and the factory scope's BigNumber-aware
+ * the typed `num`/`den` (`typed/exact/fraction-parts.ts`) and the factory scope's BigNumber-aware
  * `num`/`den` (`factories/index.ts`), so neither layer imports the other.
  */
 export function fractionPart(

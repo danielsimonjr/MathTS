@@ -51,7 +51,7 @@ import {
   gammaincScalar,
 } from '../wasm/special/scalars.js';
 import { erfcScalar } from './special.js';
-import { kernelSource } from './parallel-map.js';
+import { kernelSource } from './fast-paths/parallel-map.js';
 import { studentTQuantile, normalQuantile } from '../statistics/distribution-functions.js';
 import { multipleTest } from '../statistics/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../shared/limits.js';

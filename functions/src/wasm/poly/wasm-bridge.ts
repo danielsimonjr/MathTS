@@ -33,7 +33,7 @@ import {
   type RawWasm,
 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
-import { solveAugmentedNormalEquations } from '../../typed/normal-equations-solve.js';
+import { solveAugmentedNormalEquations } from '../../typed/polynomial/normal-equations-solve.js';
 
 /**
  * Coefficient-count threshold above which we attempt the WASM kernel.

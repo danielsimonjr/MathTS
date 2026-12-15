@@ -1,7 +1,7 @@
 /**
  * Typed surface for `factories/evaluate.ts` and the `@danielsimonjr/mathts-functions/evaluate`
  * subpath — same symbols as `typed/index.ts` but without the WebGPU opt-in graph
- * (`@danielsimonjr/mathts-gpu`, `gpu.js`, fused GPU dispatch).
+ * (`@danielsimonjr/mathts-gpu`, `fast-paths/gpu.js`, fused GPU dispatch).
  *
  * @packageDocumentation
  */
@@ -58,7 +58,7 @@ export {
   dot,
   typedArithmetic,
 } from '@danielsimonjr/mathts-arithmetic';
-export { num, den } from './fraction-parts.js';
+export { num, den } from './exact/fraction-parts.js';
 export {
   floorDivide,
   fsum,
@@ -108,7 +108,7 @@ export { multipleTest } from '../statistics/inference-extra.js';
 export { fitDistribution } from '../statistics/fit-distribution.js';
 export { gaussianKDE } from '../ml/kde.js';
 export { tukeyHSD } from '../statistics/hypothesis-extra.js';
-export * from './robust-distance-expressions.js';
+export * from './expression-adapters/robust-distance-expressions.js';
 export { iqr } from '../composite/descriptive-stats.js';
 export { pacf, ljungBox, durbinWatson, adfuller } from '../statistics/timeseries.js';
 export { circmean, circstd, circvar } from '../statistics/inference-extra2.js';
@@ -138,7 +138,7 @@ export {
 export * from './signal.js';
 export { firls, remez, savgol, wiener, deconvolve } from '../signal/fir-smoothing.js';
 export { zpk2sos, sosfilt, bilinear } from '../signal/iir-design.js';
-export { chirpZExpression as chirpZTransform } from './chirp-z-expression.js';
+export { chirpZExpression as chirpZTransform } from './expression-adapters/chirp-z-expression.js';
 export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
 export { findPeaks, peakWidths, csd, coherence, stft, istft } from '../signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
@@ -177,7 +177,7 @@ export {
 
 // Special functions (erf, beta, bessel, etc.)
 export * from './special.js';
-export * from './fused.js';
+export * from './fast-paths/fused.js';
 export { typedSpecial } from './special.js';
 
 // Probability distribution functions
@@ -186,7 +186,7 @@ export { mvnPdf } from '../statistics/mvn.js';
 export { dirichletPdf } from '../statistics/multivariate-sampling.js';
 export { pFq } from '../special/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
-export { workerKernel } from './worker-kernels.js';
+export { workerKernel } from './fast-paths/worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
@@ -230,10 +230,17 @@ export { fftshift, ifftshift, rfft, irfft } from '../composite/fft-helpers.js';
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
 
-export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
+export {
+  logsumexp,
+  softmax,
+  cumprod,
+  cummax,
+  cummin,
+  cumtrapz,
+} from './expression-adapters/sample-reductions.js';
 
 export { clamp, sigmoid } from '../numeric/numeric-extra.js';
-export { gradient } from './sample-gradient.js';
+export { gradient } from './expression-adapters/sample-gradient.js';
 export { funm } from '../numeric/matrix-functions.js';
 
 // Numerical integration functions (plain exports - callback arguments)
@@ -249,7 +256,7 @@ export * from './numeric.js';
 export { fsolve, root } from '../numeric/fsolve.js';
 export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
 export { gradientAtExpression as gradientAt } from '../scalar/grad-forward.js';
-export { hessian, numericJacobian } from './numeric-derivatives.js';
+export { hessian, numericJacobian } from './expression-adapters/numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../numeric/optimization-extra.js';
 export { differentialEvolution, simulatedAnnealing } from '../numeric/global-optimizers.js';
@@ -272,7 +279,7 @@ export {
   resultantExpression as resultant,
   residueExpression as residue,
   padeApproximantExpression as padeApproximant,
-} from './polynomial-root-expressions.js';
+} from './expression-adapters/polynomial-root-expressions.js';
 
 // Extended combinatorics functions (mathTyped dispatch)
 export * from './combinatorics.js';
@@ -335,7 +342,7 @@ export {
   composition,
   invmod,
   isPrime,
-} from './exact-counting.js';
+} from './exact/counting.js';
 
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
@@ -343,7 +350,7 @@ export { typedUnit } from './unit.js';
 export {
   covarianceExpression as cov,
   correlationMatrixExpression as corrcoef,
-} from './covariance-expressions.js';
+} from './expression-adapters/covariance-expressions.js';
 
 export { lfilter } from '../signal/filter-design.js';
 export { lfilterZi, filtfilt, decimate } from '../composite/signal-filter-extra.js';
@@ -360,7 +367,7 @@ export {
   dirichletSampleExpression as dirichletSample,
   wishartSampleExpression as wishartSample,
   glmExpression as glm,
-} from './multivariate-expressions.js';
+} from './expression-adapters/multivariate-expressions.js';
 export {
   gmeanExpression as gmean,
   hmeanExpression as hmean,
@@ -377,7 +384,7 @@ export {
   jarqueBeraExpression as jarqueBera,
   kruskalWallisExpression as kruskalWallis,
   wilcoxonExpression as wilcoxon,
-} from './descriptive-expressions.js';
+} from './expression-adapters/descriptive-expressions.js';
 export {
   circulant,
   companion,

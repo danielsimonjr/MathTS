@@ -39,8 +39,8 @@
 import { parse as _parseRaw } from '../factories/evaluate.js';
 import { evaluate as _evaluateRaw } from '../factories/evaluate.js';
 import { apart, variables } from '../typed/algebra.js';
-import { renderPolynomial } from '../typed/render-polynomial.js';
-import { polyFromExpression, polyToDenseCoefficients } from '../typed/polynomial-ideal.js';
+import { renderPolynomial } from '../typed/polynomial/render.js';
+import { polyFromExpression, polyToDenseCoefficients } from '../typed/polynomial/ideal.js';
 import { integrateRationalFunction } from './rational-integrate.js';
 
 interface Node {

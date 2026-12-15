@@ -1,7 +1,7 @@
 /**
  * The size limit of a polynomial that the CAS builds from an expression.
  *
- * The module imports nothing, so the low-level polynomial code (`typed/polynomial-ideal.ts`) and
+ * The module imports nothing, so the low-level polynomial code (`typed/polynomial/ideal.ts`) and
  * the syntax-tree reader (`cas/syntax-tree.ts`) share one limit without a dependency cycle.
  */
 

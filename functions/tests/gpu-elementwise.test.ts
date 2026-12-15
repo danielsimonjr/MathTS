@@ -14,7 +14,7 @@ import {
   isGpuChainSupported,
   GPU_ELEMENTWISE_OPS,
 } from '../src/gpu-kernels/elementwise-gpu.js';
-import { fuseUnaryChain, fuseUnaryChainAsync } from '../src/typed/fused.js';
+import { fuseUnaryChain, fuseUnaryChainAsync } from '../src/typed/fast-paths/fused.js';
 import { enableGpu, disableGpu, isGpuEnabled, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 
 /** Comfortably above the dispatch threshold, so only the flag/device gate it. */
