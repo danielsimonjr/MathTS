@@ -1,4 +1,7 @@
-import { accumulateScalars } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  accumulateScalars,
+  reductionError as improveErrorMessage,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   containsCollections,
   reduce,
@@ -10,7 +13,6 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { pairwiseSum } from '@danielsimonjr/mathts-core';
-import { improveErrorMessage } from './improveErrorMessage.js';
 import { rejectMisusedIndexedSum } from './sum-indexed-guard.js';
 
 // Minimum array length for WASM to be beneficial

@@ -16,8 +16,8 @@ import {
   reduceNumericMatrix,
   type FloatTyped,
   type StatReduceOptions,
+  reductionError as improveErrorMessage,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { improveErrorMessage } from './improveErrorMessage.js';
 
 // Type definitions for median
 interface MatrixType {

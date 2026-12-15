@@ -21,7 +21,7 @@
  * filesystem. `WasmLoader#getDefaultWasmPath` now calls it for the browser
  * branch instead of the old single-hop guess.
  *
- * The SHA-384 manifest check (`verifyWasmIntegrity`, functions/src/wasm/integrity.ts)
+ * The SHA-384 manifest check (`verifyWasmIntegrity`, core/src/platform/wasm-loader.ts)
  * is untouched — it still runs against whichever path is resolved, so this
  * fix only changes WHERE the loader looks, never whether the tamper check
  * runs.

@@ -22,7 +22,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from './filter-design.js';
 import { convDirect } from './conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertLoopOrder } from '../shared/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 

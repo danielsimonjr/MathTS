@@ -6,7 +6,7 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { findTypedImpl, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { reduceExtreme } from './extreme.js';
-import { improveErrorMessage } from './improveErrorMessage.js';
+import { reductionError as improveErrorMessage } from '@danielsimonjr/mathts-matrix/internal';
 
 // Type definitions for max
 interface MatrixType {

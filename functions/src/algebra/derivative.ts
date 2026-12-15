@@ -12,7 +12,7 @@ import type {
   FunctionNode,
   OperatorNode,
   FunctionAssignmentNode,
-} from '../utils/node.js';
+} from './symbolic/node-types.js';
 
 // Type definitions for derivative
 interface ConstantNodeConstructor {

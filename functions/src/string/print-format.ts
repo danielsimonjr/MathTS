@@ -1,6 +1,6 @@
 import { formatGeneric as format, isString } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertLoopOrder } from './limits.js';
+import { assertLoopOrder } from '../shared/limits.js';
 
 /**
  * Throw a RangeError when the precision in `options` (a number, a BigNumber or the

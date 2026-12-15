@@ -10,7 +10,7 @@ import {
   type NativeMatrixInput,
 } from '../matrix-functions/native-matrix-rows.js';
 import { Complex } from '@danielsimonjr/mathts-core';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 

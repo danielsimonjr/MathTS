@@ -8,7 +8,7 @@ import type {
   SymbolNode,
   OperatorNode,
   ParenthesisNode,
-} from '../utils/node.js';
+} from './symbolic/node-types.js';
 
 // Type definitions for rationalize
 interface ConstantNodeConstructor {

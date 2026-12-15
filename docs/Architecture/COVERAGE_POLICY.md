@@ -55,7 +55,11 @@ table here mirrors that file with prose.
 **What it covers:** every file under
 `functions/src/{arithmetic, algebra, bitwise, logical, relational,
 trigonometry, statistics, set, special, matrix, signal, combinatorics,
-complex, probability, string, geometry, unit, utils, type, numeric}/`.
+complex, probability, string, geometry, unit, numeric}/`, plus five
+files listed by name that left the former `functions/src/utils/` and
+`functions/src/type/` folders (#2757 PR #35): `factories/emitter.ts`,
+`numbertheory/isPrime.ts`, `shared/is.ts`, `shared/limits.ts` and
+`support/native-chain.ts`.
 
 **Why it isn't direct-tested:** these are factory-pattern category
 implementations (`create*` factories) originally synced from upstream
@@ -76,9 +80,8 @@ will surface as a typed-function test failure.
 ### `synced_wasm_bindings`
 
 **What it covers:** every directory under `functions/src/wasm/` EXCEPT
-the four active files at the root (`WasmLoader.ts`, `integrity.ts`,
-`MatrixWasmBridge.ts`, `bitwise/wasm-bridge.ts`), all of which DO have
-direct tests.
+the active files `WasmLoader.ts` and `bitwise/wasm-bridge.ts`, both of
+which DO have direct tests.
 
 **Why it isn't direct-tested:** synced from the upstream WASM bindings.
 Exercised through the active bridge files above plus the cross-package
@@ -125,7 +128,7 @@ suite at `tests/wasm/` invoked by `npm run test:wasm:integration`
 
 ### `type_only_barrels`
 
-**What it covers:** `functions/src/types.ts` (a
+**What it covers:** `functions/src/shared/types.ts` (a
 type-only re-export barrel).
 
 **Why it isn't direct-tested:** no runtime to test. A direct-import

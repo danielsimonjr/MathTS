@@ -9,7 +9,7 @@
  *
  * Security:
  * - Optional SHA-384 integrity verification against a sibling
- *   `wasm-manifest.json`. See `./integrity.ts`. When the manifest is
+ *   `wasm-manifest.json`. See `core/src/platform/wasm-loader.ts`. When the manifest is
  *   present any tampered .wasm payload is rejected before instantiation.
  */
 

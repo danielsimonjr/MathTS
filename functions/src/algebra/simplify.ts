@@ -28,7 +28,7 @@ import type {
   IndexNode,
   ObjectNode,
   FunctionNode,
-} from '../utils/node.js';
+} from './symbolic/node-types.js';
 
 /**
  * Structural node guards, narrowed to the node types of this file. They test the

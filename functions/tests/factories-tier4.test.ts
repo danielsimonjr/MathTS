@@ -26,7 +26,7 @@ import {
   usolve,
   usolveAll,
 } from '../src/factories/index.js';
-import type { Matrix } from '../src/types.js';
+import type { Matrix } from '../src/shared/types.js';
 
 // bernoulli moved from factories/ to typed/ — import from the typed layer
 import { bernoulli } from '../src/typed/probability.js';

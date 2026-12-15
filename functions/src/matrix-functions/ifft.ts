@@ -2,7 +2,7 @@ import { Complex } from '@danielsimonjr/mathts-core';
 import { arraySize, factory } from '@danielsimonjr/mathts-core/internal';
 import { fftCoreFloat64 } from '../signal/fft-core-f64.js';
 import { complexToInterleaved } from './complex-to-interleaved.js';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 
 // Minimum array size for WASM to be beneficial
 const FAST_IFFT_THRESHOLD = 64; // At least 64 elements

@@ -4,7 +4,7 @@ import {
   atWorkPrecision,
   type PrecisionClass,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { BigNumber as BigNumberType } from '../types.js';
+import type { BigNumber as BigNumberType } from '../shared/types.js';
 import { cosPiScalar, sinPiScalar } from '../wasm/special/scalars.js';
 
 // Type definitions for zeta function

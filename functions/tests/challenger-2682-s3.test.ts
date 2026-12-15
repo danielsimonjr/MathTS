@@ -26,7 +26,7 @@ describe('Challenger #2682 slice 3 (PR #2701) findings', () => {
 
   it('F2: stale factory_ handling is removed from native-chain.ts and generate-functions-reference.mjs', () => {
     const nativeChain = readFileSync(
-      resolve(REPO_ROOT, 'functions/src/type/chain/native-chain.ts'),
+      resolve(REPO_ROOT, 'functions/src/support/native-chain.ts'),
       'utf8'
     );
     const genRef = readFileSync(

@@ -22,7 +22,7 @@ import { skewness, kurtosis, rankdata } from './moments.js';
 import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
 import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../typed/distributions.js';
 import { lgamma as _lgamma } from '../typed/special.js';
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertLoopOrder } from '../shared/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 const sampleVar = (x: number[]): number => _variance(x) as number; // default: unbiased (n−1)

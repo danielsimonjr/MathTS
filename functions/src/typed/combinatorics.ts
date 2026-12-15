@@ -16,7 +16,7 @@
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import type { Fraction } from '@danielsimonjr/mathts-core';
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertLoopOrder } from '../shared/limits.js';
 import {
   carmichaelLambdaBigInt,
   divisorSigmaBigInt,

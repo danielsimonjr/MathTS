@@ -7,7 +7,7 @@
  * density math is duplicated. `mvnSample` reuses the existing public
  * `cholesky` factorization (`typed/matrix-ops.ts`, `Σ = LLᵀ`) and draws
  * `x = μ + L·z` for standard normal `z`, using the package's existing
- * seeded-RNG infrastructure (`probability/util/seededRNG.ts`) for
+ * seeded-RNG infrastructure (`probability/rng/seeded.ts`) for
  * reproducibility.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
@@ -23,7 +23,7 @@ import {
 } from '../matrix-functions/native-matrix-rows.js';
 import { multivariateNormal } from '../typed/dist-objects.js';
 import { cholesky } from '../typed/matrix-ops.js';
-import { createRng } from '../probability/util/seededRNG.js';
+import { createRng } from '../probability/rng/seeded.js';
 import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 
 /** A vector given either as a scalar (1-D case) or an array (k-D case). */

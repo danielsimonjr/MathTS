@@ -4,14 +4,14 @@
  *
  * - **Dirichlet** draws use the Gamma-normalization method: `gᵢ ~ Gamma(αᵢ,1)`,
  *   then `xᵢ = gᵢ / Σⱼ gⱼ`, reusing the shared Marsaglia & Tsang gamma sampler
- *   (`probability/util/gammaSample.ts`) already backing the distribution
+ *   (`probability/gamma-sample.ts`) already backing the distribution
  *   objects. `dirichletPdf` uses the closed-form density with `lgammaNumber`.
  * - **Wishart** draws use the Bartlett decomposition: `W = (L·A)(L·A)ᵀ` where
  *   `L = chol(scale)` and `A` is lower-triangular with `√χ²(df−i)` on the
  *   diagonal (0-indexed) and N(0,1) below.
  *
  * All samplers accept a `seed` for reproducible draws via the package's seeded
- * RNG (`probability/util/seededRNG.ts`), matching {@link mvnSample}. Being
+ * RNG (`probability/rng/seeded.ts`), matching {@link mvnSample}. Being
  * random, they are oracle-pinned by implementation-independent statistical
  * invariants (simplex/SPD membership, moment convergence), while
  * `dirichletPdf` is pinned exactly against `scipy.stats.dirichlet.pdf`.
@@ -28,8 +28,8 @@ import {
   type NativeMatrixInput,
 } from '../matrix-functions/native-matrix-rows.js';
 import { cholesky } from '../typed/matrix-ops.js';
-import { createRng } from '../probability/util/seededRNG.js';
-import { gammaSampleRng, normalSampleRng } from '../probability/util/gammaSample.js';
+import { createRng } from '../probability/rng/seeded.js';
+import { gammaSampleRng, normalSampleRng } from '../probability/gamma-sample.js';
 import { lgammaNumber, notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 

@@ -9,12 +9,12 @@
  * @packageDocumentation
  */
 
-export { config, runWithConfig } from '../config-api.js'; // GC12: runtime config accessor
+export { config, runWithConfig } from './config-api.js'; // GC12: runtime config accessor
 // Every public function is a chain method (audit work package 7); overrides the factory `chain`.
-export { chain } from '../type/chain/native-chain.js';
-export type { PublicConfigOptions } from '../config-api.js';
-export { MatrixIndex } from '../matrix-index-api.js'; // #1818: the mathjs matrix `Index` class
-export type { MatrixIndexInstance } from '../matrix-index-api.js';
+export { chain } from './native-chain.js';
+export type { PublicConfigOptions } from './config-api.js';
+export { MatrixIndex } from './matrix-index-api.js'; // #1818: the mathjs matrix `Index` class
+export type { MatrixIndexInstance } from './matrix-index-api.js';
 export {
   importFactory,
   type ImportObject,
@@ -29,7 +29,7 @@ export { ArgumentsError } from '@danielsimonjr/mathts-core/internal';
 // `await loadWasm()` resolves true, every function runs its JavaScript path.
 export { loadWasm, isWasmLoaded } from '../wasm/WasmLoader.js';
 
-export { isNumber, isComplex } from '../utils/is.js';
+export { isNumber, isComplex } from '../shared/is.js';
 export {
   isBigInt,
   isFraction,
@@ -76,22 +76,22 @@ export {
   isCollection,
   isDenseMatrix,
   isSparseMatrix,
-} from '../utils/matrix-predicates.js';
+} from '../matrix-functions/shape/matrix-predicates.js';
 export { isObjectWrappingMap } from '@danielsimonjr/mathts-core/internal';
 
-export { frontToJson, frontToLatexTable } from '../front-export.js';
+export { frontToJson, frontToLatexTable } from './front-export.js';
 export type {
   FrontJson,
   FrontJsonNumber,
   FrontJsonRow,
   FrontLatexTableOptions,
-} from '../front-export.js';
+} from './front-export.js';
 // CODATA 2022 absolute uncertainty of a physical constant by name. The dimensionless
 // constants (`fineStructure`, ...) are plain numbers, so their uncertainty lives here (#1860).
 export { codataUncertainty } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
-export { help, Help } from '../help.js';
+export { help, Help } from './help.js';
 
 // Expression evaluator (wired to full math scope)
 export {

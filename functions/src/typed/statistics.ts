@@ -28,7 +28,7 @@ import {
   minFrom,
   quickSelectInPlace,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from '../shared/limits.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

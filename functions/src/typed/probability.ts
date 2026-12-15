@@ -57,10 +57,10 @@ import {
   integerOfFraction,
 } from './exact-integers.js';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
-import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
-import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
-import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
+import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
+import { binomialBigInt, rangeProductBigInt } from '../combinatorics/bigint-binomial.js';
+import { binomialLoop, roundedLoop } from '../combinatorics/rounded-loop.js';
+import { activeRng, seedProcessRng } from '../probability/rng/live.js';
 import {
   DenseMatrix,
   SparseMatrix,
@@ -68,7 +68,7 @@ import {
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { multinomialExact } from '../probability/multinomial-exact.js';
+import { multinomialExact } from '../combinatorics/multinomial-exact.js';
 
 type CountCollection = unknown[] | Matrix | DenseMatrix | SparseMatrix;
 
@@ -801,7 +801,7 @@ export const permutations = /* #__PURE__ */ unaryCollectionCallback(
 // Seeded random number generation
 //
 // random / randomInt / pickRandom draw from the generator of the live config
-// (`probability/util/live-rng.ts`): `config({ randomSeed })` restarts it, and a
+// (`probability/rng/live.ts`): `config({ randomSeed })` restarts it, and a
 // `runWithConfig({ randomSeed }, fn)` overlay has its own (#1860).
 // =============================================================================
 

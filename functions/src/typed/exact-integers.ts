@@ -15,9 +15,9 @@
  * Not exported from the package barrel.
  */
 import { Fraction } from '@danielsimonjr/mathts-core';
-import { assertLoopOrder } from '../utils/limits.js';
-import { rangeProductBigInt } from '../probability/bigint-binomial.js';
-import { isPrimeBigInt } from '../utils/isPrime.js';
+import { assertLoopOrder } from '../shared/limits.js';
+import { rangeProductBigInt } from '../combinatorics/bigint-binomial.js';
+import { isPrimeBigInt } from '../numbertheory/isPrime.js';
 
 /**
  * Largest n of an exact product of about n factors (n!, n!!, a rising or falling factorial):

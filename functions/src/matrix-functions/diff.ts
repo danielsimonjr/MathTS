@@ -1,8 +1,8 @@
 import { factory, isInteger } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 
-import type { Matrix } from '../types.js';
+import type { Matrix } from '../shared/types.js';
 
 /** Callable matrix factory dependency (mathjs `matrix(data, format?)`) */
 type MatrixFn = (data: unknown, format?: string) => Matrix;

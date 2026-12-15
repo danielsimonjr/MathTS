@@ -12,7 +12,7 @@ import {
   type EntryRange,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 import { DenseMatrix, matrixSqrtm } from '@danielsimonjr/mathts-matrix';
 
 // Type definitions

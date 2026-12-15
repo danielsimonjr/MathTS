@@ -5,7 +5,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { factory_xgcd } from '../src/factories/index.js';
 import { runWithConfig } from '../src/index.js';
-import type { Matrix } from '../src/types.js';
+import type { Matrix } from '../src/shared/types.js';
 
 const bn = (n: number) => BigNumber.fromNumber(n);
 

@@ -3,7 +3,7 @@
  * is the cheaper one. A loop of k products of numbers of b bits ends with k * b bits, and each step
  * costs time in that size, so an exact loop costs O(k^2): C(1e6, 6e4) took 20 s, C(1e6, 1e5)
  * minutes. The loop limit of the file (10 million steps) bounds the steps, not the size. Where the
- * cost model of `probability/rounded-loop.ts` (limb operations of each loop) says that the exact
+ * cost model of `combinatorics/rounded-loop.ts` (limb operations of each loop) says that the exact
  * loop is the dearer one, the loops run at a working precision, which costs O(k), and the rounding
  * proof of that loop keeps the value equal to the exact value rounded one time. The working
  * precision depends on the count of steps only, not on the digits of the operand, so a short loop

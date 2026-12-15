@@ -18,7 +18,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { sha384OfBuffer } from '../../src/wasm/integrity.js';
+import { sha384OfBuffer } from '@danielsimonjr/mathts-core/internal';
 import { WasmLoader } from '../../src/wasm/WasmLoader.js';
 
 const EMPTY_MODULE = new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);

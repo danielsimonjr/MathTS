@@ -8,7 +8,7 @@
  * @packageDocumentation
  */
 import { fft, ifft, complex } from '../factories/index.js';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from '../shared/limits.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   DenseMatrix,
@@ -23,7 +23,7 @@ import {
   denseOfSize,
   sparseOfSize,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftshift as fftshiftGeneric, ifftshift as ifftshiftGeneric } from '../signal/fft.js';

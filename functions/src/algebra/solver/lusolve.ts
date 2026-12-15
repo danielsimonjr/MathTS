@@ -20,7 +20,7 @@ import {
   densifyForSolver,
 } from '@danielsimonjr/mathts-matrix';
 import type { PackedMatrixDescriptor } from '@danielsimonjr/mathts-matrix';
-import { isMatrix } from '../../utils/is.js';
+import { isMatrix } from '../../shared/is.js';
 import {
   LUSOLVE_SINGULAR_MESSAGE,
   createSolveValidation,

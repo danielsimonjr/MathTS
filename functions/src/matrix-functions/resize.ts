@@ -12,8 +12,8 @@ import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix } from '../utils/is.js';
-import { assertAllocSize } from '../utils/limits.js';
+import { isMatrix } from '../shared/is.js';
+import { assertAllocSize } from '../shared/limits.js';
 
 interface MatrixType {
   valueOf(): unknown[];

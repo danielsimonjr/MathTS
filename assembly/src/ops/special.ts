@@ -10,7 +10,7 @@ const EULER: f64 = 0.5772156649015329;
 // These kernels follow chebyshevTScalar, hermiteHScalar, laguerreLScalar and legendrePScalar
 // in functions/src/typed/special.ts: a non-finite order gives NaN, a NaN x gives NaN, a value
 // that leaves the double range is the signed Infinity of the leading term (never NaN), and an
-// order above the family limit of functions/src/utils/limits.ts aborts (the binding throws an
+// order above the family limit of functions/src/shared/limits.ts aborts (the binding throws an
 // `Error`; the message names the function), where the JS scalar throws a RangeError.
 // legendreP and chebyshevT try an equivalent step with no early overflow when the usual step is
 // not finite, so a finite result keeps its bits. hermiteH and laguerreL run on a copy that is

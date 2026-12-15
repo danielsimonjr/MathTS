@@ -36,7 +36,7 @@ import {
   type NativeMatrixInput,
 } from '../matrix-functions/native-matrix-rows.js';
 import { mulberry32 } from '@danielsimonjr/mathts-core';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from '../shared/limits.js';
 import { aggregateRestartVectors, type RestartAggregation } from './aggregate-restart.js';
 import { CENTRALITY_WORKER_THRESHOLD, runCentralityRestarts } from './centrality-restarts.js';
 

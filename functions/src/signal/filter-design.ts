@@ -14,7 +14,7 @@ import {
  * `scipy.signal`. `butter` reuses the core `Complex` type for the analog-pole bilinear-transform pipeline.
  */
 import { Complex } from '@danielsimonjr/mathts-core';
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertLoopOrder } from '../shared/limits.js';
 
 /** A real coefficient or sample vector. */
 export type Vec = readonly number[] | Float64Array;

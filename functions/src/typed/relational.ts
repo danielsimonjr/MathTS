@@ -40,7 +40,7 @@ import {
   factoryIsDenseMatrix as isDenseMatrix,
   factoryIsSparseMatrix as isSparseMatrix,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix as isPublicMatrix } from '../utils/matrix-predicates.js';
+import { isMatrix as isPublicMatrix } from '../matrix-functions/shape/matrix-predicates.js';
 import {
   denseOfSize,
   collectionBinaryRows,

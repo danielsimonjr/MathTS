@@ -4,7 +4,7 @@
  */
 import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsCollection as isCollection } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix } from '../../../src/utils/is.js';
+import { isMatrix } from '../../../src/shared/is.js';
 import {
   arraySize,
   deepMap as arrayDeepMap,

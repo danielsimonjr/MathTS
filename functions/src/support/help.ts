@@ -6,7 +6,7 @@
  * doc examples) and exposes the bare `help` name mathjs users expect.
  */
 import { createHelpClass, embeddedDocs } from '@danielsimonjr/mathts-expression';
-import { evaluate } from './factories/evaluate.js';
+import { evaluate } from '../factories/evaluate.js';
 
 type HelpResult = ReturnType<ReturnType<typeof createHelpClass>['fromJSON']>;
 type HelpCtor = new (doc: unknown) => HelpResult;

@@ -50,7 +50,7 @@ import {
   MAX_LAGUERRE_ORDER,
   MAX_SPHERICAL_BESSEL_ORDER,
   MAX_BESSEL_J_SWEEP,
-} from '../src/utils/limits.js';
+} from '../src/shared/limits.js';
 
 const MAX = Number.MAX_VALUE;
 const RECURRENCE = new RegExp(`exceeds the supported maximum of ${MAX_RECURRENCE_ORDER}$`);

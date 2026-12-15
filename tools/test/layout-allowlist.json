@@ -40,12 +40,8 @@
       ]
     },
     "chain": {
-      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); functions/src/type/chain is the functions Chain type factory; core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
-      "paths": [
-        "compat/tests/instance/chain",
-        "core/src/factory-substrate/chain",
-        "functions/src/type/chain"
-      ]
+      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
+      "paths": ["compat/tests/instance/chain", "core/src/factory-substrate/chain"]
     },
     "combinatorics": {
       "reason": "Embedded help mirrors the combinatorics factories.",
@@ -290,6 +286,10 @@
         "statistics"
       ]
     },
+    "symbolic": {
+      "reason": "compat/tests/expression/symbolic holds the tests of compat's mathjs symbolic algebra adapters (compat/src/expression/symbolic-algebra.ts: simplify, rationalize, derivative parity); functions/src/algebra/symbolic holds the native symbolic manipulation of the functions algebra (the MathNode types its simplify, derivative and rationalize factories share; #2757 PR #35, the factories follow in #39). Same domain name, one per package.",
+      "paths": ["compat/tests/expression/symbolic", "functions/src/algebra/symbolic"]
+    },
     "tensor": {
       "reason": "Benchmarks are grouped by the tensor package they measure.",
       "paths": ["tensor", "tools/benchmark/tensor"]
@@ -328,8 +328,7 @@
       "reason": "Helpers are scoped to their parent modules, including embedded help.",
       "paths": [
         "arithmetic/src/arith-factories/utils",
-        "expression/src/embeddedDocs/function/utils",
-        "functions/src/utils"
+        "expression/src/embeddedDocs/function/utils"
       ]
     },
     "wasm": {

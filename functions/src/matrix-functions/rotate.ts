@@ -1,7 +1,7 @@
 import { factory, arraySize } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
-import type { Matrix, BigNumber, Complex, Unit } from '../types.js';
+import type { Matrix, BigNumber, Complex, Unit } from '../shared/types.js';
 
 const name = 'rotate';
 const dependencies = ['typed', 'multiply', 'rotationMatrix'];

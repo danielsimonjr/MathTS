@@ -1,9 +1,9 @@
 import { factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { randomMatrix } from './util/randomMatrix.js';
-import { createRng } from './util/seededRNG.js';
-import { liveRng } from './util/live-rng.js';
-import { isMatrix } from '../utils/is.js';
+import { randomMatrix } from './random-matrix.js';
+import { createRng } from './rng/seeded.js';
+import { liveRng } from './rng/live.js';
+import { isMatrix } from '../shared/is.js';
 
 // Type definitions for randomInt
 interface MatrixType {

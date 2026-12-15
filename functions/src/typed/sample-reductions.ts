@@ -1,7 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
 import * as kernels from '../numeric/numeric-extra.js';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { vectorResult } from '../shared/vector-transform.js';
 

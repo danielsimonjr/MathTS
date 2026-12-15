@@ -1,6 +1,6 @@
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { Matrix } from '../types.js';
+import type { Matrix } from '../shared/types.js';
 
 interface CountDependencies {
   typed: TypedFunction;

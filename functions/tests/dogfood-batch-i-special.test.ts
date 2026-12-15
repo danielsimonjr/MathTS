@@ -7,7 +7,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { besselJ, besselY, chebyshevT, laguerreL, legendreP } from '../src/typed/special.js';
-import { MAX_CHEBYSHEV_ORDER } from '../src/utils/limits.js';
+import { MAX_CHEBYSHEV_ORDER } from '../src/shared/limits.js';
 import { bernoulli, catalan, zeros } from '../src/index.js';
 import { siegelZ } from '../src/special/wave-functions.js';
 import { sphericalHarmonic } from '../src/special/angular-momentum.js';

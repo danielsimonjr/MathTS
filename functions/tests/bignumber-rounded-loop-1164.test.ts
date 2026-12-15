@@ -11,9 +11,9 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import type { RoundingMode } from '@danielsimonjr/mathts-core';
-import { bellLoop, catalanLoop, roundedWorkLoop } from '../src/probability/rounded-loop.js';
+import { bellLoop, catalanLoop, roundedWorkLoop } from '../src/combinatorics/rounded-loop.js';
 import { bellNumbers, catalan } from '../src/index.js';
-import { binomialBigInt, rangeProductBigInt } from '../src/probability/bigint-binomial.js';
+import { binomialBigInt, rangeProductBigInt } from '../src/combinatorics/bigint-binomial.js';
 
 /** C(total, steps) by the multiplicative loop at the current precision (the loop of the source). */
 function binomialLoop(total: bigint, steps: bigint): BigNumber {

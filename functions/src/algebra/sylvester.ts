@@ -1,5 +1,5 @@
 import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from '../shared/limits.js';
 import { factory, notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 

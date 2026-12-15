@@ -21,7 +21,7 @@ import {
 } from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixResult, matrixVector, type OutputMatrix } from '../shared/vector-transform.js';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from '../shared/limits.js';
 
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];
 const _eigs = _eigsRaw as unknown as (m: number[][]) => {

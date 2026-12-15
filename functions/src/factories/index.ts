@@ -184,7 +184,7 @@ import {
   unscaledDet,
   registerUnaryDispatch,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { MAX_LOOP_ORDER } from '../utils/limits.js';
+import { MAX_LOOP_ORDER } from '../shared/limits.js';
 import { fractionPart } from '../shared/fraction-part.js';
 import FractionJS from 'fraction.js';
 import {
@@ -278,8 +278,8 @@ import {
  * conflicts with the active typed implementations.
  */
 
-import { runWithConfig } from '../config-api.js';
-import { mixin as attachEmitter } from '../utils/emitter.js';
+import { runWithConfig } from '../support/config-api.js';
+import { mixin as attachEmitter } from './emitter.js';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import type {
   PublicDet,
@@ -385,7 +385,7 @@ import {
 import { createCompatToBest, createToBest } from '../unit-functions/toBest.js';
 
 // utils
-import { createIsPrime } from '../utils/isPrime.js';
+import { createIsPrime } from '../numbertheory/isPrime.js';
 
 // ---------------------------------------------------------------------------
 // Tier 2: all imports

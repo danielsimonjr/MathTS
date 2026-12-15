@@ -15,7 +15,7 @@
  * @packageDocumentation
  */
 
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
 import { symTridiagEigenvalues } from './tridiagonal-eigen.js';
 
 /**

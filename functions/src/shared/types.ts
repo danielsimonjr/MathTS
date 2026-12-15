@@ -8,7 +8,7 @@ export type {
   MathNumericType,
   MathScalarType,
   MathArray,
-} from '../types/index.js';
+} from '../../types/index.js';
 
 // Type aliases for common types used internally
 /** The BigNumber type: the local Decimal class. */

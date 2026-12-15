@@ -1,4 +1,4 @@
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 import { isInteger, factory } from '@danielsimonjr/mathts-core/internal';
 import { findTypedImpl } from '@danielsimonjr/mathts-core/factory-substrate';
 

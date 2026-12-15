@@ -10,8 +10,8 @@ import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix, isNumber } from '../utils/is.js';
-import type { Matrix } from '../types.js';
+import { isMatrix, isNumber } from '../shared/is.js';
+import type { Matrix } from '../shared/types.js';
 
 interface ConcatDependencies {
   typed: TypedFunction;

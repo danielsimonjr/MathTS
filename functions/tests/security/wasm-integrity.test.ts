@@ -2,7 +2,11 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { tmpdir } from 'os';
 import { mkdtempSync, writeFileSync, rmSync } from 'fs';
 import { join } from 'path';
-import { sha384OfBuffer, verifyWasmIntegrity, loadWasmManifest } from '../../src/wasm/integrity.js';
+import {
+  sha384OfBuffer,
+  verifyWasmIntegrity,
+  loadWasmManifest,
+} from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Integrity test for the WASM SHA-384 manifest mechanism.

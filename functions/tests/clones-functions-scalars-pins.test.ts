@@ -27,7 +27,7 @@ import {
   erfcSelfContained,
   gammaincScalar,
 } from '../src/wasm/special/scalars.js';
-import { trialPrime } from '../src/utils/isPrime.js';
+import { trialPrime } from '../src/numbertheory/isPrime.js';
 
 /** Independent round-before-Euclid oracle (iltGcd semantics). */
 function roundEuclidOracle(a: number, b: number): number {

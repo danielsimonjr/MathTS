@@ -4,7 +4,7 @@ import {
   isOperatorNode,
   isParenthesisNode,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { MathNode } from '../../utils/node.js';
+import type { MathNode } from '../symbolic/node-types.js';
 
 const name = 'simplifyUtil';
 const dependencies = ['FunctionNode', 'OperatorNode', 'SymbolNode'] as const;
