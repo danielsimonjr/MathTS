@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import * as E from '../src/index.js';
+import * as E from '../../src/index.js';
 
 type Fn = (...args: never[]) => unknown;
 const isFn = (v: unknown): v is Fn => typeof v === 'function';

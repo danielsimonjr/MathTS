@@ -1,7 +1,7 @@
 import { factory } from '../factory/factory.js';
 import { isFunctionAssignmentNode, isSymbolNode } from '../guards/is.js';
-import { compileInlineExpression } from './utils/compileInlineExpression.js';
-import { createTransformCallback } from './utils/transformCallback.js';
+import { compileInlineExpression } from './callbacks/compileInlineExpression.js';
+import { createTransformCallback } from './callbacks/transformCallback.js';
 
 interface TypedFunction<T = unknown> {
   (...args: unknown[]): T;

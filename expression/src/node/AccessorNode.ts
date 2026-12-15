@@ -12,7 +12,7 @@ import {
 } from '../guards/is.js';
 import { customsFor } from '../sandbox/customs.js';
 import { factory } from '../factory/factory.js';
-import { accessFactory } from './utils/access.js';
+import { accessFactory } from './subset/access.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 

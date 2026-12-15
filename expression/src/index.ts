@@ -58,8 +58,8 @@ export { createRelationalNode } from './node/RelationalNode.js';
 export { createSymbolNode } from './node/SymbolNode.js';
 // One public entry for the shared string-index helpers. functions subset
 // imports getStringSubset from this barrel (functions → expression is allowed).
-export { getStringSubset, setStringSubset } from './node/utils/stringSubset.js';
-export type { IndexLike } from './node/utils/stringSubset.js';
+export { getStringSubset, setStringSubset } from './node/subset/stringSubset.js';
+export type { IndexLike } from './node/subset/stringSubset.js';
 
 // Scalar expression trees; callers build nodes directly (no formula string).
 export {

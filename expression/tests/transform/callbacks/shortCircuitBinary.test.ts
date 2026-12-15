@@ -2,7 +2,7 @@
  * Sprint 2R clone-merge (and/or/bitAnd/bitOr transforms) — short-circuit oracles.
  */
 import { describe, it, expect } from 'vitest';
-import { evaluate } from '../../functions/src/factories/evaluate.js';
+import { evaluate } from '../../../../functions/src/factories/evaluate.js';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 const and = factoryScope.and as (a: unknown, b: unknown) => unknown;

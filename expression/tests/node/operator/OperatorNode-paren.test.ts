@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parse, OperatorNode, ConstantNode, SymbolNode } from './helpers/bootstrap.js';
+import { parse, OperatorNode, ConstantNode, SymbolNode } from '../../helpers/bootstrap.js';
 
 /**
  * Supplements OperatorNode-render.test.ts, specifically targeting the

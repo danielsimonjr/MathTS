@@ -1,5 +1,5 @@
 import { factory } from '../factory/factory.js';
-import { errorTransform } from './utils/errorTransform.js';
+import { errorTransform } from './callbacks/errorTransform.js';
 import { isNumber } from '../guards/is.js';
 
 interface TypedFunction<T = unknown> {

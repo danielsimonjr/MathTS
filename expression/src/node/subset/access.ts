@@ -1,4 +1,4 @@
-import { errorTransform } from '../../transform/utils/errorTransform.js';
+import { errorTransform } from '../../transform/callbacks/errorTransform.js';
 import { strictCustoms, type Customs } from '../../sandbox/customs.js';
 import { describeType } from './describeType.js';
 import { getStringSubset } from './stringSubset.js';

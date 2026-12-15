@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parse } from './helpers/bootstrap.js';
+import { parse } from '../helpers/bootstrap.js';
 
 describe('Node.toMarkdown', () => {
   it('wraps toTex in display math by default', () => {

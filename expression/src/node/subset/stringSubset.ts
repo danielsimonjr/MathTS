@@ -106,7 +106,7 @@ export function setStringSubset(
   // (size/min/max/isScalar/dimension), and the check above has already established it.
   // The target type is derived from the helper rather than imported by name: `Index` is
   // declared in expression's guards/is.ts AND in core's, and these helpers come from core
-  // via utils/array.js, so naming it here risks silently picking the wrong one.
+  // (`@danielsimonjr/mathts-core/internal`), so naming it here risks silently picking the wrong one.
   const idx = index as unknown as Parameters<typeof isEmptyIndex>[0];
   if (isEmptyIndex(idx)) {
     return str;

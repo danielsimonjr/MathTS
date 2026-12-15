@@ -1,4 +1,4 @@
-import { errorTransform } from './utils/errorTransform.js';
+import { errorTransform } from './callbacks/errorTransform.js';
 import { factory } from '../factory/factory.js';
 import { isNumber } from '../guards/is.js';
 

@@ -7,8 +7,8 @@
  * delegates to expression setStringSubset.
  */
 import { describe, it, expect } from 'vitest';
-import { setStringSubset, type IndexLike } from '../src/node/utils/stringSubset.js';
-import { index, range, subset } from '../../functions/src/factories/index.js';
+import { setStringSubset, type IndexLike } from '../../../src/node/subset/stringSubset.js';
+import { index, range, subset } from '../../../../functions/src/factories/index.js';
 import { DimensionError, IndexError } from '@danielsimonjr/mathts-core/internal';
 
 /** Duck-typed index like assign.test.ts (must pass isIndex === true guard, not isIndex()). */
