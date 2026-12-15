@@ -1,5 +1,5 @@
 import { factory } from '../factory/factory.js';
-import { printTemplate } from '../utils/print.js';
+import { printTemplate } from './callbacks/print.js';
 
 interface TypedFunction<T = unknown> {
   (...args: unknown[]): T;

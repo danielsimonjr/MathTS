@@ -1,7 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isBigNumber, isComplex, isNode, isUnit, typeOf } from '../guards/is.js';
 import { factory } from '../factory/factory.js';
-import { getPrecedence } from '../operators.js';
+import { getPrecedence } from './operators.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 

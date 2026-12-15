@@ -1,4 +1,8 @@
-import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
+import {
+  NATIVE_MATRIX_BRAND,
+  ObjectWrappingMap,
+  PartitionedMap,
+} from '@danielsimonjr/mathts-core/internal';
 /**
  * Tree-walking AST compiler/evaluator for MathTS expressions.
  *
@@ -13,7 +17,6 @@ import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
  * @packageDocumentation
  */
 
-import { ObjectWrappingMap, PartitionedMap } from '../utils/map.js';
 import {
   getSafeProperty,
   setSafeProperty,

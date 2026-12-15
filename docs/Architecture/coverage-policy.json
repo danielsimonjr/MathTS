@@ -49,7 +49,7 @@
     },
     "synced_expression_utils": {
       "label": "Synced expression utils + transforms",
-      "rationale": "Synced from mathjs. expression/src/utils/ has its own direct tests (utils-array, utils-bignumber-formatter, …); only files NOT covered there fall into this bucket — exercised transitively via the parser and compiler tests.",
+      "rationale": "Synced from mathjs. Only the transforms (expression/src/transform/) fall into this bucket — exercised transitively via the parser and compiler tests. The former expression/src/utils/ helpers have direct tests: #2757 PR #33 deleted the re-export shims of core (their tests now test the core helpers in core/tests) and moved the LaTeX/MathML serializers, with their tests, to expression/src/node/serialization/.",
       "pathPrefixes": ["expression/src/transform/"]
     },
     "synced_core_helpers": {

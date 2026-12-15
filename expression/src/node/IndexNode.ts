@@ -1,5 +1,4 @@
 import { nodeDefaults } from './default-node.js';
-import { map } from '../utils/array.js';
 import { customsFor } from '../sandbox/customs.js';
 import { factory } from '../factory/factory.js';
 import {
@@ -12,11 +11,10 @@ import {
   isSymbolNode,
   typeOf,
 } from '../guards/is.js';
-import { escape } from '../utils/string.js';
-import { toMathMLSymbol } from '../utils/mathml.js';
+import { toMathMLSymbol } from './serialization/mathml.js';
 import type { MathNode } from './Node.js';
 import { mapChildArray } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import { jsonTagged, type JsonTagged, map, escape } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 

@@ -7,7 +7,10 @@ import { assertEquivalent } from '../../core/tests/helpers/equivalence.js';
 // this test proves equivalence independent of how the shims end up wired.
 import * as exprFactory from '../../expression/src/factory/factory.js';
 import * as fnFactory from '@danielsimonjr/mathts-core/internal';
-import * as exprString from '../../expression/src/utils/string.js';
+// expression's string shim was deleted in #2757 PR #33. It re-exported these names from
+// core/src/text-format/string.ts (`formatGeneric` under its own name `format`), so the
+// expression column now reads that module.
+import * as exprString from '../../core/src/text-format/string.js';
 import * as fnString from '@danielsimonjr/mathts-core/internal';
 
 import {

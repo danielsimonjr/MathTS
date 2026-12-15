@@ -2,11 +2,15 @@ import { nodeDefaults } from './default-node.js';
 import { customsFor } from '../sandbox/customs.js';
 import { factory } from '../factory/factory.js';
 import { isNode } from '../guards/is.js';
-import { hasOwnProperty } from '../utils/object.js';
-import { escape, stringify } from '../utils/string.js';
-import { escapeMathML } from '../utils/mathml.js';
+import { escapeMathML } from './serialization/mathml.js';
 import type { MathNode } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import {
+  jsonTagged,
+  type JsonTagged,
+  hasOwnProperty,
+  escape,
+  stringify,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 

@@ -8,16 +8,16 @@ import {
   isSymbolNode,
   rule2Node,
 } from '../guards/is.js';
-import { deepMap } from '../utils/collection.js';
-import { safeNumberType } from '../utils/number.js';
-import type { NumberTypeConfig } from '../utils/number.js';
 import {
   ParseError,
   isRadixLiteralText,
   radixLiteralDecimalText,
   readRadixLiteral,
+  deepMap,
+  safeNumberType,
+  type NumberTypeConfig,
+  hasOwnProperty,
 } from '@danielsimonjr/mathts-core/internal';
-import { hasOwnProperty } from '../utils/object.js';
 import { isMathjsPolicyNode, isSafeProperty, setSafeProperty } from '../sandbox/customs.js';
 import {
   MAX_EXPRESSION_LENGTH,

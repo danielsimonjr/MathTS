@@ -1,8 +1,11 @@
 import { isHelp } from '../guards/is.js';
-import { clone } from '../utils/object.js';
-import { format } from '../utils/string.js';
 import { factory } from '../factory/factory.js';
-import { getJsonTypeKey, isJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
+import {
+  getJsonTypeKey,
+  isJsonTypeKey,
+  clone,
+  formatGeneric as format,
+} from '@danielsimonjr/mathts-core/internal';
 import { getDefaultEvaluate } from '../evaluator/evaluate.js';
 
 const name = 'Help';

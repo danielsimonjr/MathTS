@@ -1,4 +1,3 @@
-import { pickShallow } from '../utils/object.js';
 import {
   type LegacyFactory,
   type DependencyName,
@@ -9,6 +8,7 @@ import {
   stripOptionalNotation,
   sortFactories as coreSortFactories,
   create as coreCreate,
+  pickShallow,
 } from '@danielsimonjr/mathts-core/internal';
 
 /**

@@ -1,16 +1,14 @@
 import { nodeDefaults } from './default-node.js';
 import { isNode, isConstantNode, isOperatorNode, isParenthesisNode } from '../guards/is.js';
-import { map } from '../utils/array.js';
 import { createSubScope } from '../evaluator/scope.js';
-import { escape } from '../utils/string.js';
 import { customsFor } from '../sandbox/customs.js';
-import { getAssociativity, getPrecedence, isAssociativeWith, properties } from '../operators.js';
-import { latexOperators } from '../utils/latex.js';
-import { escapeMathML, inlineOperator, parenthesizeLower } from '../utils/mathml.js';
+import { getAssociativity, getPrecedence, isAssociativeWith, properties } from './operators.js';
+import { latexOperators } from './serialization/latex.js';
+import { escapeMathML, inlineOperator, parenthesizeLower } from './serialization/mathml.js';
 import { factory } from '../factory/factory.js';
 import type { MathNode } from './Node.js';
 import { mapChildArray } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import { jsonTagged, type JsonTagged, map, escape } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 

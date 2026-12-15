@@ -6,8 +6,12 @@ import {
 } from '../evaluator/evaluate.js';
 import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
 import { isFunction } from '../guards/is.js';
-import { createEmptyMap, toObject } from '../utils/map.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import {
+  jsonTagged,
+  type JsonTagged,
+  createEmptyMap,
+  toObject,
+} from '@danielsimonjr/mathts-core/internal';
 
 const name = 'Parser';
 const dependencies = ['evaluate', 'parse'] as const;

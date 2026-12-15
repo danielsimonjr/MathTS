@@ -1,5 +1,5 @@
 import { isSymbolNode } from '../../guards/is.js';
-import { PartitionedMap } from '../../utils/map.js';
+import { PartitionedMap } from '@danielsimonjr/mathts-core/internal';
 
 interface CompilableExpression {
   filter(callback: (node: unknown) => boolean): { name: string }[];

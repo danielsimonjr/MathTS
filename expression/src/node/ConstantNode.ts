@@ -1,11 +1,14 @@
 import { nodeDefaults } from './default-node.js';
-import { format } from '../utils/string.js';
 import { typeOf } from '../guards/is.js';
-import { escapeLatex } from '../utils/latex.js';
-import { constantToMathML } from '../utils/mathml.js';
+import { escapeLatex } from './serialization/latex.js';
+import { constantToMathML } from './serialization/mathml.js';
 import { factory } from '../factory/factory.js';
 import type { MathNode, StringOptions } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import {
+  jsonTagged,
+  type JsonTagged,
+  formatGeneric as format,
+} from '@danielsimonjr/mathts-core/internal';
 
 const name = 'ConstantNode';
 const dependencies = ['Node', 'isBounded'];

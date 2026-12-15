@@ -1,11 +1,10 @@
 import { nodeDefaults } from './default-node.js';
 import { isArrayNode, isNode } from '../guards/is.js';
-import { map } from '../utils/array.js';
 import { factory } from '../factory/factory.js';
 import { currentConfig } from '../factory/current-config.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { mapChildArray } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import { jsonTagged, type JsonTagged, map } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'ArrayNode';
 const dependencies = ['Node'];
