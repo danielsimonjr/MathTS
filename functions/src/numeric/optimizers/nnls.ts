@@ -2,7 +2,7 @@
  * Constrained least squares: `nnls` (Lawson–Hanson active-set non-negative
  * least squares) and `lsqBounded` (projected-gradient box-constrained least
  * squares). Both minimize `||Ax - b||_2` subject to simple bound constraints
- * on `x`, complementing the unconstrained `leastSquares` (`../typed/numeric.ts`).
+ * on `x`, complementing the unconstrained `leastSquares` (`../../typed/numeric.ts`).
  *
  * @packageDocumentation
  */
@@ -12,8 +12,8 @@ import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
-import { leastSquares } from '../typed/numeric.js';
+} from '../../matrix-functions/native-matrix-rows.js';
+import { leastSquares } from '../../typed/numeric.js';
 
 /** Options shared by `nnls` and `lsqBounded`. */
 export interface NnlsOptions {

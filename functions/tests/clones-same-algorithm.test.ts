@@ -4,9 +4,9 @@
  * edges the two old copies had to agree on.
  */
 import { describe, it, expect } from 'vitest';
-import { centralDifferenceGradient } from '../src/numeric/numeric-jacobian.js';
-import { bfgs } from '../src/numeric/bfgs.js';
-import { gradientDescent } from '../src/numeric/optimization-extra.js';
+import { centralDifferenceGradient } from '../src/numeric/root-finding/numeric-jacobian.js';
+import { bfgs } from '../src/numeric/optimizers/bfgs.js';
+import { gradientDescent } from '../src/numeric/optimizers/local-optimizers.js';
 import { indexCombinations } from '../src/typed/factorization/zassenhaus.js';
 import { matrixRank, jordanForm } from '../src/typed/matrix-ops.js';
 import { cummax, cummin } from '../src/numeric/numeric-extra.js';

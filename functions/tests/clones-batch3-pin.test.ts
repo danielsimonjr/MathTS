@@ -16,7 +16,7 @@ import {
 import { fuseUnaryChainReduceAsync } from '../src/typed/fast-paths/fused.js';
 import { reduceNumbers } from '../src/gpu-kernels/elementwise-gpu.js';
 import { snapBig, snapNumber } from '@danielsimonjr/mathts-arithmetic/internal';
-import { hermiteCubic } from '../src/numeric/hermite.js';
+import { hermiteCubic } from '../src/numeric/ode/hermite-cubic.js';
 import { disableGpu, enableGpu } from '@danielsimonjr/mathts-gpu';
 
 const nm = factory_norm as (x: unknown, p?: unknown) => number;

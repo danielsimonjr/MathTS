@@ -54,8 +54,8 @@
  */
 
 import { _factorSolver } from './solveODE.js';
-import { numericJacobian } from './numeric-jacobian.js';
-import { odeRmsNorm } from './ode-norm.js';
+import { numericJacobian } from '../root-finding/numeric-jacobian.js';
+import { odeRmsNorm } from './rms-norm.js';
 
 /** Differential forcing `y' = f(t, y, z)`. Returns the `y'` vector (a scalar is accepted for 1-D y). */
 export type DAEDifferential = (t: number, y: number[], z: number[]) => number[] | number;

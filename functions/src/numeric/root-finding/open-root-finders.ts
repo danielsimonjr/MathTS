@@ -2,7 +2,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Open (non-bracketing) scalar root-finders.
  *
- * Complements the bracketing `findRoot` (bisection/Brent, `../typed/numeric.ts`)
+ * Complements the bracketing `findRoot` (bisection/Brent, `../../typed/numeric.ts`)
  * with classic open methods that iterate from a starting point (or two)
  * without requiring a sign-change bracket: Newton–Raphson, secant, and
  * Halley's method (cubic convergence).

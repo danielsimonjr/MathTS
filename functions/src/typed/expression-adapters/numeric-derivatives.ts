@@ -6,7 +6,7 @@ import {
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
 import { hessian as hessianArray } from '../../numeric/calculus-extra.js';
-import { numericJacobian as jacobianArray } from '../../numeric/numeric-jacobian.js';
+import { numericJacobian as jacobianArray } from '../../numeric/root-finding/numeric-jacobian.js';
 import {
   denseOfSize,
   sparseOfSize,

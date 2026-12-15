@@ -51,7 +51,7 @@ describe('control-theory matrix equations', () => {
       [[1]]
     );
     // Pinned against scipy.linalg.solve_discrete_are(A, B, Q, R) for this
-    // exact (A, B, Q, R) — see functions/src/numeric/control-equations.ts docstring.
+    // exact (A, B, Q, R) — see functions/src/numeric/matrix-numerics/control-equations.ts docstring.
     expect(X[0][0]).toBeCloseTo(2.94712297, 6);
     expect(X[0][1]).toBeCloseTo(2.36920541, 6);
     expect(X[1][0]).toBeCloseTo(2.36920541, 6);

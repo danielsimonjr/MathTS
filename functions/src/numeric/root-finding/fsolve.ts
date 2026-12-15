@@ -3,7 +3,7 @@
  * search) for `F: R^n -> R^n`. Complements the scalar open root-finders
  * (`./open-root-finders.ts`) and reuses the two Phase 1 foundations:
  * `numericJacobian` (Task 1, central-difference Jacobian) and `linsolve`
- * (`../typed/numeric.ts`, LU with partial pivoting) for the Newton step.
+ * (`../../typed/numeric.ts`, LU with partial pivoting) for the Newton step.
  *
  * @packageDocumentation
  */
@@ -11,9 +11,9 @@
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 import { numericJacobian, type VectorField } from './numeric-jacobian.js';
-import { vectorResult } from '../shared/vector-transform.js';
+import { vectorResult } from '../../shared/vector-transform.js';
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { linsolve } from '../typed/numeric.js';
+import { linsolve } from '../../typed/numeric.js';
 
 /** Residual map for `fsolve` — vector form, or scalar in 1-D when `x0` is a number. */
 export type FsolveField = ((x: number[]) => number | number[]) | ((x: number) => number);

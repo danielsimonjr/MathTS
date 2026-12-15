@@ -14,7 +14,7 @@
  * A mode needs more harmonics at a large `q` and at a high order (it spreads over about
  * `(10 + 2√(2n+1))·|q|^{1/4}` harmonics), so every function builds the matrix of the size
  * `harmonicsNeeded(n, q)` and takes one eigenvalue by Sturm bisection and, for `ce` and `se`, one
- * eigenvector by inverse iteration (`numeric/tridiagonal-eigen.ts`). A call of `ce` or `se` that
+ * eigenvector by inverse iteration (`numeric/matrix-numerics/tridiagonal-eigen.ts`). A call of `ce` or `se` that
  * needs more than `MAX_MATHIEU_HARMONICS` harmonics throws a RangeError. For
  * `|q| ≥ max(1e5, 10 s⁴)` the characteristic values `a_n` and `b_n` use the asymptotic series
  * DLMF 28.8.1, whose cost does not grow with `q`.
@@ -33,7 +33,10 @@
  * @packageDocumentation
  */
 
-import { symTridiagEigenvalue, symTridiagEigenvector } from '../numeric/tridiagonal-eigen.js';
+import {
+  symTridiagEigenvalue,
+  symTridiagEigenvector,
+} from '../numeric/matrix-numerics/tridiagonal-eigen.js';
 import { MAX_MATHIEU_HARMONICS } from '../shared/limits.js';
 
 /** 64-bit float (default for decimals) */

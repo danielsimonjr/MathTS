@@ -40,8 +40,8 @@
  * @packageDocumentation
  */
 
-import { hermiteCubic } from './hermite.js';
-import { odeRmsNorm } from './ode-norm.js';
+import { hermiteCubic } from './hermite-cubic.js';
+import { odeRmsNorm } from './rms-norm.js';
 
 /**
  * Forcing function `y'(t) = f(t, y, yDelayed)`.

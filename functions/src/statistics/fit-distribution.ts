@@ -23,7 +23,7 @@ import { mean as _mean, std as _std } from '@danielsimonjr/mathts-arithmetic/int
 import { type VectorMatrix, vectorCoordinates } from '@danielsimonjr/mathts-matrix/internal';
 
 import { digamma as _digamma, lgamma as _lgamma } from '../typed/special.js';
-import { secant } from '../numeric/open-root-finders.js';
+import { secant } from '../numeric/root-finding/open-root-finders.js';
 
 /** Supported distribution families for {@link fitDistribution}. */
 export type DistributionName = 'normal' | 'exponential' | 'lognormal' | 'poisson' | 'gamma';

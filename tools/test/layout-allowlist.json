@@ -185,6 +185,10 @@
         "functions/src/numeric"
       ]
     },
+    "ode": {
+      "reason": "compat/src/ode holds compat's mathjs-compatible solveODE adapter (solveode.ts) and compat/tests/ode its tests; functions/src/numeric/ode holds the native ODE, DAE, DDE and parabolic PDE solvers and their shared step helpers (#2757 PR #37). Same domain name, one per package.",
+      "paths": ["compat/src/ode", "compat/tests/ode", "functions/src/numeric/ode"]
+    },
     "operations": {
       "reason": "Package-specific operations and their corresponding tests.",
       "paths": [

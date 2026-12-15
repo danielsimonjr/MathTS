@@ -2,12 +2,12 @@
  * Named optimizers (Wave D / remaining). Derivative-free simplex (`nelderMead`;
  * `minimize` is the absolute-step wrapper), gradient descent, and Levenberg–Marquardt
  * nonlinear least squares. LM solves the damped normal equations with the pivoted
- * elimination that `linsolve` uses (`solve-pivoted.ts`).
+ * elimination that `linsolve` uses (`numeric/matrix-numerics/solve-pivoted.ts`).
  */
 import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
-import { solvePivoted } from './solve-pivoted.js';
-import { centralDifferenceGradient, numericJacobian } from './numeric-jacobian.js';
+import { solvePivoted } from '../matrix-numerics/solve-pivoted.js';
+import { centralDifferenceGradient, numericJacobian } from '../root-finding/numeric-jacobian.js';
 
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 

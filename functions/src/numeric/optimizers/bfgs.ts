@@ -27,7 +27,7 @@
  */
 
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
-import { centralDifferenceGradient } from './numeric-jacobian.js';
+import { centralDifferenceGradient } from '../root-finding/numeric-jacobian.js';
 
 type f64 = number;
 

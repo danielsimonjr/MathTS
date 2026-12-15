@@ -57,24 +57,24 @@ import {
   optimizerPoint,
   type OptimizerBounds,
   type OptimizerPoint,
-} from '../numeric/optimizer-inputs.js';
-import { numericJacobian } from '../numeric/numeric-jacobian.js';
-import { rosenbrockSolve } from '../numeric/solveODE.js';
-import { odeRmsNorm } from '../numeric/ode-norm.js';
+} from '../numeric/optimizers/inputs.js';
+import { numericJacobian } from '../numeric/root-finding/numeric-jacobian.js';
+import { rosenbrockSolve } from '../numeric/ode/solveODE.js';
+import { odeRmsNorm } from '../numeric/ode/rms-norm.js';
 import {
   odeAcceptedBudget,
   odeFastestDecayRate,
   odeMaxAttempts,
   odeMaxStepsError,
-} from '../numeric/ode-step-limit.js';
-import { quadValue } from '../numeric/adaptive-quad.js';
-import { levenbergMarquardt, nelderMead } from '../numeric/optimization-extra.js';
-import { solvePivoted } from '../numeric/solve-pivoted.js';
+} from '../numeric/ode/step-limit.js';
+import { quadValue } from '../numeric/quadrature/adaptive-quad.js';
+import { levenbergMarquardt, nelderMead } from '../numeric/optimizers/local-optimizers.js';
+import { solvePivoted } from '../numeric/matrix-numerics/solve-pivoted.js';
 export {
   rationalNullspace,
   type RationalNullspaceOptions,
   type RationalNullspaceResult,
-} from '../numeric/rational-nullspace.js';
+} from '../numeric/matrix-numerics/rational-nullspace.js';
 
 // General 1-D parabolic PDE via method-of-lines onto the BDF stiff solver (new
 // public entry, distinct from the legacy explicit-Euler heat-only `solvePDE`).
@@ -86,7 +86,7 @@ export {
   type SpaceCoefficient,
   type BoundaryDatum,
   type ParabolicSource,
-} from '../numeric/solveParabolicPDE.js';
+} from '../numeric/ode/solveParabolicPDE.js';
 
 // Semi-explicit index-1 DAE solver (BDF + coupled Newton on the algebraic constraint).
 export {
@@ -96,7 +96,7 @@ export {
   type DAEDifferential,
   type DAEConstraint,
   type DAEJacobianBlocks,
-} from '../numeric/solveDAE.js';
+} from '../numeric/ode/solveDAE.js';
 
 // Constant-delay DDE solver (method of steps: adaptive BS23 + cubic-Hermite continuous extension).
 export {
@@ -105,7 +105,7 @@ export {
   type DDESolution,
   type DDEForcing,
   type DDEHistory,
-} from '../numeric/solveDDE.js';
+} from '../numeric/ode/solveDDE.js';
 
 // Symplectic 2-stage Gauss–Legendre RK (order 4). Not quadrature (`gaussQuad`).
 export {
@@ -116,7 +116,7 @@ export {
   GL4ConvergenceError,
   type GaussLegendre4Options,
   type GaussLegendre4Solution,
-} from '../numeric/gauss-legendre4.js';
+} from '../numeric/ode/gauss-legendre4.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -541,7 +541,7 @@ function leastSquaresValue(
 
 /**
  * Adaptive numerical integration via Gauss-Kronrod (G7-K15) quadrature (see
- * {@link quad} in `../numeric/adaptive-quad.js`). Previously used a fixed
+ * {@link quad} in `../numeric/quadrature/adaptive-quad.js`). Previously used a fixed
  * 5-point Gauss-Legendre panel with Richardson-extrapolation adaptivity,
  * which converged slowly on endpoint singularities (e.g. `x^-1/2` near 0,
  * ~1.7e-6 error); G7-K15's embedded error estimate resolves those panels
@@ -1460,7 +1460,7 @@ function _resolveStiffODEArgs(
  * Solve stiff ODE systems.
  *
  * Delegates to the shared L-stable Rosenbrock (ode23s) engine (`rosenbrockSolve`,
- * `functions/src/numeric/solveODE.ts` — the same engine `solveODE(..., {method:'Rosenbrock'})`
+ * `functions/src/numeric/ode/solveODE.ts` — the same engine `solveODE(..., {method:'Rosenbrock'})`
  * uses). The previous implementation was fixed-step implicit Euler solved by fixed-point
  * iteration, which cannot converge when `h·|∂f/∂y|` is large — exactly the stiff regime this
  * function targets (71% error on `y'=-15y`; `null`/NaN on the stiff mode of `diag(-1,-1000)`).

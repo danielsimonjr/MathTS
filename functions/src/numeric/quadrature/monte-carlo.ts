@@ -7,7 +7,7 @@
  * box, times the box volume. Three sampling methods:
  *
  * - `'uniform'` (default): plain pseudo-random sampling via the package's
- *   existing seeded RNG (`../probability/rng/seeded.ts`), for
+ *   existing seeded RNG (`../../probability/rng/seeded.ts`), for
  *   reproducibility. `stderr` is the usual `sqrt(sample variance / n)`,
  *   scaled by the box volume — a genuine confidence-interval radius since
  *   samples are i.i.d.
@@ -42,8 +42,8 @@ import {
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
-import { createRng } from '../probability/rng/seeded.js';
+} from '../../matrix-functions/native-matrix-rows.js';
+import { createRng } from '../../probability/rng/seeded.js';
 
 type f64 = number;
 type i32 = number;
