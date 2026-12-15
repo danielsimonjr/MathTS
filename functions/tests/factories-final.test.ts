@@ -300,7 +300,8 @@ describe('Tier 15: Algebra and norm', () => {
   it('factory_norm should be a function', () => {
     expect(typeof factory_norm).toBe('function');
     // Note: factory norm expects mathjs Matrix objects, not plain arrays
-    // The typed norm from arithmetic/src/arithmetic.ts handles plain arrays/Float64Arrays
+    // The typed norm from arithmetic/src/arith-dispatch/arithmetic.ts handles plain
+    // arrays/Float64Arrays
   });
 
   it('rationalize should be a function', () => {

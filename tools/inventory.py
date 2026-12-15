@@ -102,7 +102,7 @@ def inventory_typed_functions():
     if not typed_dir.exists():
         return result
 
-    for f in sorted([*typed_dir.rglob("*.ts"), ROOT / "arithmetic/src/arithmetic.ts", ROOT / "trigonometry/src/trigonometry.ts"]):
+    for f in sorted([*typed_dir.rglob("*.ts"), ROOT / "arithmetic/src/arith-dispatch/arithmetic.ts", ROOT / "trigonometry/src/trigonometry.ts"]):
         if f.name == "index.ts":
             continue
         content = f.read_text(encoding="utf-8", errors="replace")

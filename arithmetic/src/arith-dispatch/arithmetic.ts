@@ -21,7 +21,7 @@ import {
   flooredModSnappedBigNumber,
   pNormSumInRange,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { PublicSinh, PublicCosh, PublicTanh } from './overloads.generated.js';
+import type { PublicSinh, PublicCosh, PublicTanh } from '../overloads.generated.js';
 /**
  * Typed Arithmetic Functions
  *
@@ -77,7 +77,7 @@ import {
   unitValuesCompare,
   unitsEqual,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { factoryScope } from './scope.js';
+import { factoryScope } from '../factory-scope/scope.js';
 import {
   mathTyped,
   Complex,
@@ -90,9 +90,9 @@ import {
   isFraction,
   isComplex,
 } from '@danielsimonjr/mathts-core';
-import { multiplyMatrixEntries } from './arith-factories/matrix-product.js';
-import { fractionGcd, fractionLcm } from './arith-factories/fraction-gcd.js';
-import { xgcd } from './arith-factories/xgcd.js';
+import { multiplyMatrixEntries } from '../arith-factories/basic-ops/matrix-product.js';
+import { fractionGcd, fractionLcm } from '../arith-factories/integer/fraction-gcd-lcm.js';
+import { xgcd } from '../arith-factories/integer/xgcd.js';
 import { euclidSnap } from './euclid.js';
 import {
   pairwiseSum,
@@ -127,18 +127,18 @@ import {
   isSparseMatrix,
   singularValues,
 } from '@danielsimonjr/mathts-matrix';
-import { createSelectedAdd } from './arith-factories/selectedAdd.js';
-import { createCompatSubtract } from './arith-factories/subtract.js';
-import { createSelectedMultiply } from './arith-factories/selectedMultiply.js';
+import { createSelectedAdd } from '../arith-factories/basic-ops/selectedAdd.js';
+import { createCompatSubtract } from '../arith-factories/basic-ops/subtract.js';
+import { createSelectedMultiply } from '../arith-factories/basic-ops/selectedMultiply.js';
 
 import { computePool, ComputePool, matmulSequential } from '@danielsimonjr/mathts-parallel';
 import { numericOperand, withBinaryScalarGuards } from './invalid-scalar-guards.js';
-import { snapBig, snapNumber } from './arith-factories/snap-to-round.js';
-import { modWithFloor } from './arith-factories/mod-with-floor.js';
+import { snapBig, snapNumber } from '../arith-factories/rounding/snap-to-round.js';
+import { modWithFloor } from '../arith-factories/integer/mod-with-floor.js';
 
 import { divideInverse } from './divide-inverse.js';
 import { exactReductions } from './exact-reductions.js';
-import { factoryImplementation, factorySignatures } from './factory-signatures.js';
+import { factoryImplementation, factorySignatures } from '../factory-scope/factory-signatures.js';
 import { matrixWithNumber, nativeRoundingResult } from './rounding-matrix-result.js';
 import type {
   PublicAbs,
@@ -150,7 +150,7 @@ import type {
   PublicSqrt,
   PublicStd,
   PublicVariance,
-} from './overloads.generated.js';
+} from '../overloads.generated.js';
 import {
   logReal,
   logRealBase,

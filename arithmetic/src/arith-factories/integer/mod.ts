@@ -11,7 +11,7 @@ import {
   type TypedFunction,
   type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { createFloor } from './floor.js';
+import { createFloor } from '../rounding/floor.js';
 import { modWithFloor } from './mod-with-floor.js';
 
 // Type definitions for mod

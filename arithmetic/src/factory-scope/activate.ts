@@ -37,12 +37,12 @@ import {
   largerEq,
   smallerEq,
   standaloneReductions,
-} from './arithmetic.js';
-import { registerDivideInverse } from './divide-inverse.js';
-import { registerExactReductions } from './exact-reductions.js';
-import { createAddScalar } from './arith-factories/addScalar.js';
-import { createMultiplyScalar } from './arith-factories/multiplyScalar.js';
-import { createSubtractScalar } from './arith-factories/subtractScalar.js';
+} from '../arith-dispatch/arithmetic.js';
+import { registerDivideInverse } from '../arith-dispatch/divide-inverse.js';
+import { registerExactReductions } from '../arith-dispatch/exact-reductions.js';
+import { createAddScalar } from '../arith-factories/basic-ops/addScalar.js';
+import { createMultiplyScalar } from '../arith-factories/basic-ops/multiplyScalar.js';
+import { createSubtractScalar } from '../arith-factories/basic-ops/subtractScalar.js';
 import {
   type TypedFunction,
   configView,
@@ -53,28 +53,28 @@ import {
   createParseNumberWithConfig,
   createTypeOf,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { createAbs } from './arith-factories/abs.js';
-import { createCube } from './arith-factories/cube.js';
-import { createExpm1 } from './arith-factories/expm1.js';
-import { createSign } from './arith-factories/sign.js';
-import { createSqrt } from './arith-factories/sqrt.js';
-import { createSquare } from './arith-factories/square.js';
-import { createDivideScalar } from './arith-factories/divideScalar.js';
-import { createUnaryMinus } from './arith-factories/unaryMinus.js';
-import { createUnaryPlus } from './arith-factories/unaryPlus.js';
-import { createCbrt } from './arith-factories/cbrt.js';
-import { createRound } from './arith-factories/round.js';
-import { createLog } from './arith-factories/log.js';
-import { buildGcd } from './arith-factories/gcd.js';
-import { createLcm } from './arith-factories/lcm.js';
-import { createNthRoot } from './arith-factories/nthRoot.js';
-import { createCeil } from './arith-factories/ceil.js';
-import { createFloor } from './arith-factories/floor.js';
-import { createFix } from './arith-factories/fix.js';
-import { createPow } from './arith-factories/pow.js';
-import { createSubtract } from './arith-factories/subtract.js';
-import { createSelectedDivide } from './arith-factories/divide.js';
-import { createNorm } from './arith-factories/norm.js';
+import { createAbs } from '../arith-factories/basic-ops/abs.js';
+import { createCube } from '../arith-factories/powers-roots/cube.js';
+import { createExpm1 } from '../arith-factories/powers-roots/expm1.js';
+import { createSign } from '../arith-factories/basic-ops/sign.js';
+import { createSqrt } from '../arith-factories/powers-roots/sqrt.js';
+import { createSquare } from '../arith-factories/powers-roots/square.js';
+import { createDivideScalar } from '../arith-factories/basic-ops/divideScalar.js';
+import { createUnaryMinus } from '../arith-factories/basic-ops/unaryMinus.js';
+import { createUnaryPlus } from '../arith-factories/basic-ops/unaryPlus.js';
+import { createCbrt } from '../arith-factories/powers-roots/cbrt.js';
+import { createRound } from '../arith-factories/rounding/round.js';
+import { createLog } from '../arith-factories/logarithms/log.js';
+import { buildGcd } from '../arith-factories/integer/gcd.js';
+import { createLcm } from '../arith-factories/integer/lcm.js';
+import { createNthRoot } from '../arith-factories/powers-roots/nthRoot.js';
+import { createCeil } from '../arith-factories/rounding/ceil.js';
+import { createFloor } from '../arith-factories/rounding/floor.js';
+import { createFix } from '../arith-factories/rounding/fix.js';
+import { createPow } from '../arith-factories/powers-roots/pow.js';
+import { createSubtract } from '../arith-factories/basic-ops/subtract.js';
+import { createSelectedDivide } from '../arith-factories/basic-ops/divide.js';
+import { createNorm } from '../arith-factories/basic-ops/norm.js';
 
 // Keep the scalar bindings captured by det and inv before upgrading to
 // collection arithmetic. The host reuses these instances in its larger graph.

@@ -1,5 +1,5 @@
 /**
- * Tests for arithmetic/src/scope.ts
+ * Tests for arithmetic/src/factory-scope/scope.ts
  *
  * Validates the shape, keys, and runtime behaviour of `factoryScope` —
  * the dependency-injection object that seeds every synced mathjs factory.

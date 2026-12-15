@@ -307,8 +307,12 @@
       ]
     },
     "symbolic": {
-      "reason": "compat/tests/expression/symbolic holds the tests of compat's mathjs symbolic algebra adapters (compat/src/expression/symbolic-algebra.ts: simplify, rationalize, derivative parity); functions/src/algebra/symbolic holds the native symbolic manipulation factories of the functions algebra (derivative, simplify, simplifyCore, simplifyConstant, simplifyUtil and the simplify rule wildcards, rationalize, resolve, substitute, leafCount, polynomialRoot, symbolicEqual) and the MathNode types they share (#2757 PR #35, PR #39). Same domain name, one per package.",
-      "paths": ["compat/tests/expression/symbolic", "functions/src/algebra/symbolic"]
+      "reason": "compat/tests/expression/symbolic holds the tests of compat's mathjs symbolic algebra adapters (compat/src/expression/symbolic-algebra.ts: simplify, rationalize, derivative parity); functions/src/algebra/symbolic holds the native symbolic manipulation factories of the functions algebra (derivative, simplify, simplifyCore, simplifyConstant, simplifyUtil and the simplify rule wildcards, rationalize, resolve, substitute, leafCount, polynomialRoot, symbolicEqual) and the MathNode types they share (#2757 PR #35, PR #39).; arithmetic/src/arith-factories/symbolic holds the nodeOperations factory, through which the arithmetic operator factories (subtract, divide) accept expression-tree Node operands and return an OperatorNode instead of a number (#2757 PR #40). Same domain name (symbolic expression trees), one per package: symbolic algebra parity tests, symbolic algebra transforms, and operator-node construction for arithmetic share no code.",
+      "paths": [
+        "arithmetic/src/arith-factories/symbolic",
+        "compat/tests/expression/symbolic",
+        "functions/src/algebra/symbolic"
+      ]
     },
     "tensor": {
       "reason": "Benchmarks are grouped by the tensor package they measure.",
@@ -346,13 +350,6 @@
         "compat/tests/units",
         "expression/src/embeddedDocs/function/units",
         "units"
-      ]
-    },
-    "utils": {
-      "reason": "Helpers are scoped to their parent modules, including embedded help.",
-      "paths": [
-        "arithmetic/src/arith-factories/utils",
-        "expression/src/embeddedDocs/function/utils"
       ]
     },
     "wasm": {

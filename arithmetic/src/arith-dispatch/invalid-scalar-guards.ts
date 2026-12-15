@@ -9,7 +9,7 @@
  */
 import { isBigNumber, isComplex, isDual, isFraction, mathTyped } from '@danielsimonjr/mathts-core';
 import { safeNumberType, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
-import { factoryScope } from './scope.js';
+import { factoryScope } from '../factory-scope/scope.js';
 import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
 
 /** Human-readable label for a rejected operand in a `TypeError` message. */

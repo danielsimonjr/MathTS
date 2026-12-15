@@ -677,7 +677,7 @@
       "export_count": 37
     },
     "arithmetic": {
-      "file": "arithmetic/src/arithmetic.ts",
+      "file": "arithmetic/src/arith-dispatch/arithmetic.ts",
       "lines": 1179,
       "exports": [
         "add",

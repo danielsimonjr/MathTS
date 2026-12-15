@@ -321,7 +321,7 @@ math.add(a, b)
      - Duck-typing is NOT used here (native path only)
   5. Returns typed result
 
-The arithmetic factories are activated by arithmetic/src/activate.ts. Other
+The arithmetic factories are activated by arithmetic/src/factory-scope/activate.ts. Other
 mathjs factories (functions/src/{algebra,type,utils,...}/) are wired via
 functions/src/factories/index.ts (re-exported from index.ts) and registered
 through the factory path. The dormant, unreachable synced remnant is no longer in

@@ -7,7 +7,7 @@ import {
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { fractionGcd } from './fraction-gcd.js';
+import { fractionGcd } from './fraction-gcd-lcm.js';
 import { createMod } from './mod.js';
 
 // Type definitions for gcd

@@ -2760,7 +2760,7 @@ function generatePackageDependencySection(
 /**
  * WASM-accelerator ↔ function pairing analysis.
  *
- * Scans the `functions` package's public typed API (every `.ts` under `functions/src/typed/`, `arithmetic/src/arithmetic.ts` and `trigonometry/src/trigonometry.ts`)
+ * Scans the `functions` package's public typed API (every `.ts` under `functions/src/typed/`, `arithmetic/src/arith-dispatch/arithmetic.ts` and `trigonometry/src/trigonometry.ts`)
  * and determines, per `mathTyped` export, whether it routes to a WASM bridge
  * (a `*Dispatch` call inside its definition) or runs pure-JS. This makes the
  * "which functions are WASM-accelerated" map a generated artifact instead of a
@@ -3045,12 +3045,27 @@ function typedFileLabel(typedDir: string, path: string): string {
   return rel.startsWith('..') ? basename(path) : rel;
 }
 
-/** Typed implementations exported by the functions host, including standalone domains. */
+/**
+ * The typed module of each standalone domain package, by repo-relative path. The path is listed,
+ * not derived from the package name: arithmetic keeps it under `src/arith-dispatch/` (#2757).
+ */
+const STANDALONE_TYPED_SOURCES: Readonly<Record<string, string>> = {
+  arithmetic: 'arithmetic/src/arith-dispatch/arithmetic.ts',
+  trigonometry: 'trigonometry/src/trigonometry.ts',
+};
+
+/**
+ * Typed implementations exported by the functions host, including standalone domains. A domain
+ * package that is present must hold its listed module: a moved module fails the report instead
+ * of silently dropping out of the pairing tables.
+ */
 function typedSources(rootDir: string, typedDir: string): string[] {
   const files = tsFilesUnder(typedDir);
-  for (const domain of ['arithmetic', 'trigonometry']) {
-    const path = join(rootDir, domain, 'src', `${domain}.ts`);
+  for (const [domain, source] of Object.entries(STANDALONE_TYPED_SOURCES)) {
+    const path = join(rootDir, source);
     if (existsSync(path)) files.push(path);
+    else if (existsSync(join(rootDir, domain, 'package.json')))
+      throw new Error(`typed sources: ${source} does not exist; update STANDALONE_TYPED_SOURCES`);
   }
   return files;
 }
@@ -3213,7 +3228,7 @@ function generateWasmPairingMarkdown(p: WasmPairing): string {
  * WebGPU accelerator ↔ function pairing analysis.
  *
  * The GPU analog of {@link analyzeWasmPairing}. Scans the SAME public typed API
- * (every `.ts` under `functions/src/typed/`, `arithmetic/src/arithmetic.ts` and `trigonometry/src/trigonometry.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
+ * (every `.ts` under `functions/src/typed/`, `arithmetic/src/arith-dispatch/arithmetic.ts` and `trigonometry/src/trigonometry.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
  * bridge (mirroring the `*Dispatch` WASM convention) or a GPU pool/backend
  * reference (`gpuPool` / `getGlobalGPUBackend` / `GPUBackend`).
  *
@@ -3487,7 +3502,7 @@ function generateWebGPUPairingMarkdown(p: WebGPUPairing): string {
  * Parallel (worker-pool) ↔ function pairing analysis.
  *
  * The parallel analog of {@link analyzeWasmPairing}. Scans the `functions`
- * package's public typed API (every `.ts` under `functions/src/typed/`, `arithmetic/src/arithmetic.ts` and `trigonometry/src/trigonometry.ts`) and determines, per
+ * package's public typed API (every `.ts` under `functions/src/typed/`, `arithmetic/src/arith-dispatch/arithmetic.ts` and `trigonometry/src/trigonometry.ts`) and determines, per
  * `mathTyped` export, whether it dispatches to the worker pool — via a
  * `computePool.<op>()` call (a named op with a tunable threshold) or a generic
  * kernel path (`applyKernel` / `mapArray` / a bare `parallel*` helper / a

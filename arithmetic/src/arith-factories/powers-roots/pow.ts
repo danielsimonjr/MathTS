@@ -8,9 +8,9 @@ import {
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { fractionNumDen } from './fraction-num.js';
+import { fractionNumDen } from '../integer/fraction-num-den.js';
 import { Fraction, rationalPow, type BigNumber } from '@danielsimonjr/mathts-core';
-import { powBigNumberWith } from '../arithmetic-promotion.js';
+import { powBigNumberWith } from '../../arith-dispatch/arithmetic-promotion.js';
 
 // Type definitions for pow
 interface BigNumberType {
