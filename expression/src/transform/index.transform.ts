@@ -1,5 +1,5 @@
-import { isArray, isBigInt, isBigNumber, isMatrix, isNumber, isRange } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
+import { isArray, isBigInt, isBigNumber, isMatrix, isNumber, isRange } from '../guards/is.js';
+import { factory } from '../factory/factory.js';
 
 interface IndexClass {
   new (...args: unknown[]): unknown;

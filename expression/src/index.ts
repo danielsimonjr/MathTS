@@ -6,27 +6,27 @@
  * @packageDocumentation
  */
 
-export * from './types.js';
+export * from './factory/types.js';
 export type { MathNode, StringOptions } from './node/Node.js';
-export type { ParseOptions } from './parse.js';
-export * from './keywords.js';
+export type { ParseOptions } from './parsing/parse.js';
+export * from './parsing/keywords.js';
 export * from './operators.js';
-export * from './parse.js';
-export * from './Parser.js';
-export { createParser } from './parser-factory/parser.js';
-export * from './Help.js';
+export * from './parsing/parse.js';
+export * from './parsing/Parser.js';
+export { createParser } from './parsing/parser-factory.js';
+export * from './help/Help.js';
 export { embeddedDocs } from './embeddedDocs/embeddedDocs.js';
 // The mathjs name for the embedded-docs map (#1569): same object as `embeddedDocs`.
 export { embeddedDocs as docs } from './embeddedDocs/embeddedDocs.js';
 // The canonical block-result and node classes (#1567, #1571), in addition to the
-// `create<X>` factories. `Parser` comes from the `./Parser.js` barrel above.
-export { ResultSet } from './ResultSet.js';
-export type { ResultSetJSON } from './ResultSet.js';
+// `create<X>` factories. `Parser` comes from the `./parsing/Parser.js` barrel above.
+export { ResultSet } from './evaluator/ResultSet.js';
+export type { ResultSetJSON } from './evaluator/ResultSet.js';
 export * from './node/classes.js';
 export * from './compiler/index.js';
 export * from './evaluator/index.js';
-export { defaultMathScope } from './default-instance.js';
-export { EXPRESSION_SCOPE_OMIT } from './default-math-scope.js';
+export { defaultMathScope } from './evaluator/default-instance.js';
+export { EXPRESSION_SCOPE_OMIT } from './evaluator/default-math-scope.js';
 
 // MathML serialization (alongside node .toTex()/.toHTML()): `toMathML` is a
 // per-node method; these are the helpers to wrap a node's fragment in a <math>

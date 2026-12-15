@@ -28,7 +28,7 @@ import { createConditionalNode } from '../../src/node/ConditionalNode.js';
 import { createRangeNode } from '../../src/node/RangeNode.js';
 import { createRelationalNode } from '../../src/node/RelationalNode.js';
 import { createBlockNode } from '../../src/node/BlockNode.js';
-import { createParse } from '../../src/parse.js';
+import { createParse } from '../../src/parsing/parse.js';
 import { createEvaluate } from '../../src/evaluator/evaluate.js';
 
 const fScope = factoryScope as Record<string, unknown>;

@@ -1,7 +1,7 @@
 import { nodeDefaults } from './default-node.js';
-import { isAccessorNode, isIndexNode, isNode, isSymbolNode } from '../utils/is.js';
-import { customsFor } from '../utils/customs.js';
-import { factory } from '../utils/factory.js';
+import { isAccessorNode, isIndexNode, isNode, isSymbolNode } from '../guards/is.js';
+import { customsFor } from '../sandbox/customs.js';
+import { factory } from '../factory/factory.js';
 import { accessFactory } from './utils/access.js';
 import { assignFactory } from './utils/assign.js';
 import { getPrecedence } from '../operators.js';

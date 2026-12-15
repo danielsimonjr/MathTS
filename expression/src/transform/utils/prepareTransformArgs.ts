@@ -1,4 +1,4 @@
-import { isFunctionAssignmentNode, isSymbolNode } from '../../utils/is.js';
+import { isFunctionAssignmentNode, isSymbolNode } from '../../guards/is.js';
 import { compileInlineExpression } from './compileInlineExpression.js';
 
 interface TransformArgNode {

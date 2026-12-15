@@ -114,7 +114,7 @@ The mathjs-derived factories are wired into the graph via
 `functions/src/factories/index.ts`. Matrix and unit factories live in
 `functions/src/matrix-functions/` and `functions/src/unit-functions/`.
 Core adapts typed-function in `core/src/typed-function/`. The expression
-package exports `createParser` from `expression/src/parser-factory/parser.ts`.
+package exports `createParser` from `expression/src/parsing/parser-factory.ts`.
 
 Clone-merge batch 4 (Sprint 2R) shares internals across those factories without
 changing public names: `mapSlices` calls core `_switch`; `matrixFromColumns` /
@@ -273,7 +273,7 @@ Parser ported from mathjs (15 node classes plus the `Node` base, in
 `expression/src/node/`). The package builds successfully and is **fully
 functional end-to-end**: the compiler (an AST interpreter) and evaluator (`evaluate()`, `compileExpression()`)
 work. The evaluator uses a sandbox (safe-access helpers in
-`expression/src/utils/customs.ts`).
+`expression/src/sandbox/customs.ts`).
 
 **ScalarNode toolkit** (`expression/src/scalar-structure.ts`, barrel
 `expression/src/index.ts`): `forEachScalar`, `mapScalar`, `scalarSize`,

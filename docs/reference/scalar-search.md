@@ -178,7 +178,7 @@ The hall keeps one evaluated tree per `scalarCanonicalKey` at add time: smaller 
 
 ## Expression node extension
 
-`createNode({ mathWithTransform })` returns a base class meant to be subclassed for custom AST nodes. A minimal child-plus-tag node exercises `isNode`, `forEach`, `map`, `traverse`, `clone`, `toJSON`, and `_toString`. The regression pin is `expression/tests/node-extension.test.ts`.
+`createNode({ mathWithTransform })` returns a base class meant to be subclassed for custom AST nodes. A minimal child-plus-tag node exercises `isNode`, `forEach`, `map`, `traverse`, `clone`, `toJSON`, and `_toString`. The regression pin is `expression/tests/node/node-extension.test.ts`.
 
 ## Autodiff and heterogeneous forward ops
 

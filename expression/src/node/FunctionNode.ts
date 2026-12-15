@@ -4,13 +4,13 @@ import {
   isIndexNode,
   isNode,
   isSymbolNode,
-} from '../utils/is.js';
+} from '../guards/is.js';
 import { escape, format } from '../utils/string.js';
 import { hasOwnProperty } from '../utils/object.js';
-import { customsFor } from '../utils/customs.js';
-import { createSubScope } from '../utils/scope.js';
-import { factory } from '../utils/factory.js';
-import type { DefaultDependencies } from '../utils/factory.js';
+import { customsFor } from '../sandbox/customs.js';
+import { createSubScope } from '../evaluator/scope.js';
+import { factory } from '../factory/factory.js';
+import type { DefaultDependencies } from '../factory/factory.js';
 import { nodeDefaults } from './default-node.js';
 import { createSymbolNode } from './SymbolNode.js';
 import { defaultTemplate, latexFunctions } from '../utils/latex.js';

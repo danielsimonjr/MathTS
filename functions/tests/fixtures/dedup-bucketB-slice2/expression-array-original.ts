@@ -15,7 +15,7 @@ import {
   Index,
   Matrix,
   IndexDimension,
-} from '../../../../expression/src/utils/is.js';
+} from '../../../../expression/src/guards/is.js';
 import { format } from '../../../../expression/src/utils/string.js';
 import { DimensionError, IndexError } from '@danielsimonjr/mathts-core/internal';
 import { deepStrictEqual } from '../../../../expression/src/utils/object.js';

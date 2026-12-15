@@ -1,7 +1,7 @@
 import { nodeDefaults } from './default-node.js';
-import { isNode } from '../utils/is.js';
+import { isNode } from '../guards/is.js';
 import { forEach, map } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 

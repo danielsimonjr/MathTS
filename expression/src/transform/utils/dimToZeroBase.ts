@@ -1,4 +1,4 @@
-import { isNumber, isBigNumber } from '../../utils/is.js';
+import { isNumber, isBigNumber } from '../../guards/is.js';
 
 interface BigNumberDim {
   sub?(n: number): unknown;

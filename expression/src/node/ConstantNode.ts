@@ -1,9 +1,9 @@
 import { nodeDefaults } from './default-node.js';
 import { format } from '../utils/string.js';
-import { typeOf } from '../utils/is.js';
+import { typeOf } from '../guards/is.js';
 import { escapeLatex } from '../utils/latex.js';
 import { constantToMathML } from '../utils/mathml.js';
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 

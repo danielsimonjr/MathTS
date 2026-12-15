@@ -37,7 +37,7 @@
       "names": ["is*"],
       "filesGlob": [
         "core/src/type-guards/is.ts",
-        "expression/src/utils/is.ts",
+        "expression/src/guards/is.ts",
         "functions/src/utils/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts",
         "packages/typed-function/src/index.ts"
@@ -87,7 +87,7 @@
       ],
       "filesGlob": [
         "core/src/type-guards/is.ts",
-        "expression/src/utils/is.ts",
+        "expression/src/guards/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts"
       ],
       "reason": "rides with keep-local hot-path is* guard types (project-all-libraries-build-on-core); byte-identical duck-typing interfaces paired 1:1 with the already-allowlisted is* functions in the same 3 files. 2026-07 type-dedup pass."
@@ -165,7 +165,7 @@
         "SymbolNode"
       ],
       "filesGlob": [
-        "expression/src/utils/is.ts",
+        "expression/src/guards/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts"
       ],
       "reason": "AST-node / collection duck-type guard interfaces, byte-identical, paired 1:1 with the keep-local hot-path is* guard functions in the same 2 files (project-all-libraries-build-on-core). 2026-07 type-dedup pass."
@@ -176,7 +176,7 @@
         "compat/src/types/config-types.ts",
         "core/src/factory-substrate/runtime/factory.ts",
         "core/src/function-registry/registry.ts",
-        "expression/src/utils/factory.ts"
+        "expression/src/factory/factory.ts"
       ],
       "reason": "Expression retains its local factory typing. Core shares the callable factory with functions, independently of the registry object and compat consumer types."
     },
@@ -192,7 +192,7 @@
     {
       "names": ["TypedFunction"],
       "filesGlob": [
-        "expression/src/types.ts",
+        "expression/src/factory/types.ts",
         "core/src/factory-substrate/runtime/typed.ts",
         "core/src/factory-substrate/matrix-model/matrix-types.ts"
       ],
@@ -396,7 +396,7 @@
       "names": ["typeOf"],
       "filesGlob": [
         "core/src/type-guards/is.ts",
-        "expression/src/utils/is.ts",
+        "expression/src/guards/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts",
         "functions/src/factories/index.ts"
       ],
@@ -503,7 +503,7 @@
     },
     {
       "names": ["factory"],
-      "filesGlob": ["expression/src/utils/factory.ts"],
+      "filesGlob": ["expression/src/factory/factory.ts"],
       "reason": "Expression retains its local factory typing. Core shares the callable factory with functions, independently of the registry object and compat consumer types."
     },
     {
@@ -647,7 +647,10 @@
     },
     {
       "names": ["parse", "evaluate"],
-      "filesGlob": ["expression/src/default-instance.ts", "functions/src/factories/evaluate.ts"],
+      "filesGlob": [
+        "expression/src/evaluator/default-instance.ts",
+        "functions/src/factories/evaluate.ts"
+      ],
       "reason": "G20 dogfood: default thin-package wired instance (minimal arithmetic scope, lazy createParse) vs functions public evaluate with the full activated math graph \u2014 distinct entry points; expression/tests/dogfood-g20-parser-evaluator.test.ts pins evaluate('2+3')===5 on the default path."
     },
     {
@@ -731,7 +734,7 @@
       "filesGlob": [
         "compat/src/index.ts",
         "compat/src/factories/named-instance-exports.ts",
-        "expression/src/Parser.ts",
+        "expression/src/parsing/Parser.ts",
         "functions/src/factories/evaluate.ts"
       ],
       "reason": "#1571: compat's Parser is the callable instance-proxy constructor for create(all) (Reflect.construct of the wired instance's parser); expression's Parser is the ready-made class at the package's default config. Different surfaces by design; #1568 records events/instance members as compat-only. #1860: functions' Parser is the same expression class factory (createParserClass) instantiated with the functions evaluate and sandboxed function reviver, no independent body; functions/tests/parser-class-1860.test.ts pins its members, policy and JSON round trip."
@@ -740,7 +743,7 @@
       "names": ["ResultSetJSON"],
       "filesGlob": [
         "compat/src/index.ts",
-        "expression/src/ResultSet.ts",
+        "expression/src/evaluator/ResultSet.ts",
         "core/src/factory-substrate/matrix-model/result-set.ts"
       ],
       "reason": "#1567: functions' createResultSet factory and expression's canonical ResultSet class are two independent implementations of the mathjs JSON shape; merging them is a consolidation-backlog item, not a G12 behavior change."
@@ -786,8 +789,8 @@
     },
     {
       "names": ["ParseOptions"],
-      "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parse.ts"],
-      "reason": "Two native option bags share the spelling and must stay split. core/src/types/unit/unit-types.ts is Unit.parse ({ allowNoUnits?, affine? }) and stays on @danielsimonjr/mathts-core/internal. expression/src/parse.ts is { nodes?: Record<string, NodeConstructor> }, which is the mathjs 15.3.0 public ParseOptions (types/index.d.ts types that field as MathNode instances; the parser stores constructors). Compat publishes the expression bag. Merging them would type Unit.parse options as node constructors."
+      "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parsing/parse.ts"],
+      "reason": "Two native option bags share the spelling and must stay split. core/src/types/unit/unit-types.ts is Unit.parse ({ allowNoUnits?, affine? }) and stays on @danielsimonjr/mathts-core/internal. expression/src/parsing/parse.ts is { nodes?: Record<string, NodeConstructor> }, which is the mathjs 15.3.0 public ParseOptions (types/index.d.ts types that field as MathNode instances; the parser stores constructors). Compat publishes the expression bag. Merging them would type Unit.parse options as node constructors."
     }
   ]
 }

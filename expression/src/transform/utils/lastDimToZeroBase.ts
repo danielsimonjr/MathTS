@@ -1,4 +1,4 @@
-import { isCollection } from '../../utils/is.js';
+import { isCollection } from '../../guards/is.js';
 import { dimToZeroBase, isNumberOrBigNumber } from './dimToZeroBase.js';
 
 const denseMatrixBrand = Symbol.for('mathts.matrix.DenseMatrix');

@@ -1,8 +1,8 @@
 /**
  * Minimal `createParse` wiring shared by parse unit tests and security fuzz tests.
- * Mirrors the bootstrap in `expression/tests/parse.test.ts` (factory node chain + mathTyped).
+ * Mirrors the bootstrap in `expression/tests/parsing/parse.test.ts` (factory node chain + mathTyped).
  */
-import { createParse } from '../../src/parse.js';
+import { createParse } from '../../src/parsing/parse.js';
 import { createNode } from '../../src/node/Node.js';
 import { createAccessorNode } from '../../src/node/AccessorNode.js';
 import { createArrayNode } from '../../src/node/ArrayNode.js';
@@ -109,7 +109,7 @@ Object.assign(mathScope, {
   ConditionalNode: _ConditionalNode,
 });
 
-/** Fully wired parse from `expression/src/parse.ts`. */
+/** Fully wired parse from `expression/src/parsing/parse.ts`. */
 export const parse = createParse({
   typed: mathTyped,
   numeric,

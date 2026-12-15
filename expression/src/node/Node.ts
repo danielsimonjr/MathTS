@@ -4,15 +4,15 @@ import {
   isSymbolNode,
   isOperatorNode,
   isFunctionNode,
-} from '../utils/is.js';
+} from '../guards/is.js';
 import { escapeMathML } from '../utils/mathml.js';
 
-import { keywords } from '../keywords.js';
+import { keywords } from '../parsing/keywords.js';
 import { deepStrictEqual } from '../utils/object.js';
-import { factory } from '../utils/factory.js';
-import { markMathjsPolicyNode } from '../utils/customs.js';
+import { factory } from '../factory/factory.js';
+import { markMathjsPolicyNode } from '../sandbox/customs.js';
 import { createMap } from '../utils/map.js';
-import { getDefaultMathScope } from '../default-math-scope.js';
+import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
 
 // Type definitions
 type Scope = Map<string, unknown>;

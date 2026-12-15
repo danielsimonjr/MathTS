@@ -1,4 +1,4 @@
-import { isSymbolNode } from '../../utils/is.js';
+import { isSymbolNode } from '../../guards/is.js';
 import { PartitionedMap } from '../../utils/map.js';
 
 interface CompilableExpression {

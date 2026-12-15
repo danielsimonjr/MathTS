@@ -8,11 +8,11 @@
  */
 
 import { compile } from '../compiler/compile.js';
-import { MAX_COMPILE_DEPTH } from '../limits.js';
-import { sanitizeEvaluateResult, trustedMathFunctions } from '../utils/safe-result.js';
-import { createParse } from '../parse.js';
-import { getDefaultMathScope } from '../default-math-scope.js';
-import { MUTATING_LIST_METHODS } from '../utils/customs.js';
+import { MAX_COMPILE_DEPTH } from '../sandbox/limits.js';
+import { sanitizeEvaluateResult, trustedMathFunctions } from '../sandbox/safe-result.js';
+import { createParse } from '../parsing/parse.js';
+import { getDefaultMathScope } from './default-math-scope.js';
+import { MUTATING_LIST_METHODS } from '../sandbox/customs.js';
 import type { CompiledExpression, Scope } from '../compiler/compile.js';
 import type { MathNode } from '../node/Node.js';
 

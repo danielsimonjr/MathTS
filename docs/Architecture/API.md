@@ -898,14 +898,14 @@ object). `EvaluateOptions = {unsafe?: boolean}`.
 ### Security sandbox (invariant)
 
 `getSafeProperty`, `setSafeProperty`, `getSafeMethod` (+ `isSafeProperty`,
-`isSafeMethod`, `isPlainObject`) live in `expression/src/utils/customs.ts` and are
+`isSafeMethod`, `isPlainObject`) live in `expression/src/sandbox/customs.ts` and are
 imported directly by call sites. **Every** property/method/index access in the
 compiler routes through these — direct `obj[name]` access is a sandbox bypass.
 `getSafeProperty` only allows plain-object/array/whitelisted-native reads and blocks
 `Object.prototype`/`Function.prototype` inheritance; `setSafeProperty` blocks
 `__proto__`/`constructor` pollution; `getSafeMethod` additionally rejects "ghosted"
 own-property method overrides. This is a **second, independent** defense layer
-alongside `validateAst`. Regression-guarded by `expression/tests/security/sandbox.test.ts`.
+alongside `validateAst`. Regression-guarded by `expression/tests/sandbox/sandbox.test.ts`.
 
 ### Operators, transforms, helpers
 

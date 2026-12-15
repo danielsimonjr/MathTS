@@ -1,4 +1,4 @@
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import { printTemplate } from '../utils/print.js';
 
 interface TypedFunction<T = unknown> {

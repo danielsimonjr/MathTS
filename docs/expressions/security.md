@@ -98,15 +98,15 @@ Each of these is the caller's own choice, and each stays inside the sandbox:
 
 ## Methods an expression may call
 
-A method call `value.name(...)` goes through `getSafeMethod` (`expression/src/utils/customs.ts`).
+A method call `value.name(...)` goes through `getSafeMethod` (`expression/src/sandbox/customs.ts`).
 Under the default (native) policy:
 
 - A method whose name starts with `_` is never callable, on any receiver (`M._fit(...)`,
   `M._setSubset(...)`, `u._normalize()`: #1874).
 - On a value of the kinds below, a method is callable only when the table lists it (default
   deny): a method added to one of these classes stays refused until it is listed here and in
-  `EXPRESSION_METHODS` (`expression/src/utils/customs.ts`).
-  `expression/tests/security/method-allowlist.test.ts` enumerates the prototypes and fails on
+  `EXPRESSION_METHODS` (`expression/src/sandbox/customs.ts`).
+  `expression/tests/sandbox/method-allowlist.test.ts` enumerates the prototypes and fails on
   a method that is in neither list.
 - A listed method returns a new value or reads one. It does not change its receiver or an
   argument, does not return the receiver's storage by reference and does not take a property
@@ -141,7 +141,7 @@ as in mathjs: `twice(square, 2)` is 16. The value of a parameter is whatever its
 an expression can only pass what it can name (scope values, math functions, expression
 functions; `evaluate`, `parse`, `import` and the other builders are not in the namespace), but
 host code may call the defined function with any value. So a call of a parameter is checked
-(`assertParameterCallable` in `expression/src/utils/customs.ts`): it refuses a host function
+(`assertParameterCallable` in `expression/src/sandbox/customs.ts`): it refuses a host function
 (native code: `Function`, `eval`, a bound method of a host object), a class constructor, and a
 function named in the expression denylist (`evaluate`, `parse`, `import`, `compile`, ...). A
 function of the math namespace and an expression-defined function are always callable. A

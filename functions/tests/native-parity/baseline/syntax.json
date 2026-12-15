@@ -315,7 +315,7 @@
       "key": "doc|numbers#7: \"1e309\"",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parse.ts); mathjs documents Infinity",
+      "note": "pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parsing/parse.ts); mathjs documents Infinity",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":\"Infinity\"}",
         "native": "ParseError: Numeric overflow: \"1e309\" is out of IEEE-754 range"

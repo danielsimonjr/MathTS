@@ -334,7 +334,7 @@ are `runCentralityRestarts` (each wrapper keeps `restarts === 1` with seed 0 and
 // parse(str) → AST node tree → compile(node) → evaluate(scope)
 // Node types: Constant / Symbol / Operator / Function / Accessor / Assignment / … Nodes
 // Security: ALL property/method access routes through getSafeProperty / setSafeProperty / getSafeMethod
-//           (expression/src/utils/customs.ts) — direct obj[name] is a sandbox bypass.
+//           (expression/src/sandbox/customs.ts) — direct obj[name] is a sandbox bypass.
 ```
 
 **Scalar toolkit** (`scalar-structure.ts`): `forEachScalar`, `mapScalar`, `scalarSize`,
@@ -343,7 +343,7 @@ are `runCentralityRestarts` (each wrapper keeps `restarts === 1` with seed 0 and
 
 **Batch compile / gradients / fitting / Pareto / node bridge / numeric equivalence** live in `functions` (`scalar-compile.ts` for `compileScalar` and `compileScalarGradient`, `fit-scalar.ts` for `fitScalarParameters`, `scalar-node-bridge.ts`, `pareto-front.ts`, `numeric-equivalence.ts`). `numericallyEquivalent` samples with `SeededRng.next`, evaluates via `compileScalar`, and compares with core `nearlyEqual` (`consistent` is evidence, not proof).
 
-Depends on `core`. The 477-file graph includes the full evaluator; `security/sandbox.test.ts` is the
+Depends on `core`. The 477-file graph includes the full evaluator; `sandbox/sandbox.test.ts` is the
 regression guard for safe-access. `RelationalNode` `_toString` / `_toTex` share `renderRelational`
 (one precedence walk; string joins `' ' + op + ' '`, TeX uses `latexOperators` and `\left(\right)`
 wraps). `filterTransform` / `forEachTransform` share `prepareTransformArrayAndCallback` for collection

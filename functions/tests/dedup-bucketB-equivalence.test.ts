@@ -5,7 +5,7 @@ import { assertEquivalent } from '../../core/tests/helpers/equivalence.js';
 
 // The ORIGINAL (pre-redirect) local copies, imported directly by relative path so
 // this test proves equivalence independent of how the shims end up wired.
-import * as exprFactory from '../../expression/src/utils/factory.js';
+import * as exprFactory from '../../expression/src/factory/factory.js';
 import * as fnFactory from '@danielsimonjr/mathts-core/internal';
 import * as exprString from '../../expression/src/utils/string.js';
 import * as fnString from '@danielsimonjr/mathts-core/internal';

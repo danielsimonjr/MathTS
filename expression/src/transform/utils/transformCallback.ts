@@ -1,7 +1,7 @@
 import { isUnaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
-import { factory } from '../../utils/factory.js';
+import { factory } from '../../factory/factory.js';
 
-import { TypedFunction } from '../../types.js';
+import { TypedFunction } from '../../factory/types.js';
 
 type AnyFunction = (...args: unknown[]) => unknown;
 type TypedWithGuard = TypedFunction & { isTypedFunction(fn: unknown): boolean };

@@ -25,7 +25,7 @@
  *    own `K = string` default (already identical in both packages) and the
  *    semantically sensible default for a "scope" map keyed by variable names.
  *
- * `toObject` existed ONLY in expression's copy (consumed by `expression/src/Parser.ts`);
+ * `toObject` existed ONLY in expression's copy (consumed by `expression/src/parsing/Parser.ts`);
  * functions never had it and doesn't need it, so it is re-exported from expression's
  * shim only — the shims preserve each package's ORIGINAL export list, not an
  * invented new one.

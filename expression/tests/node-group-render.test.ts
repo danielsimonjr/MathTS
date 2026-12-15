@@ -100,7 +100,7 @@ function dotIndex(propName: string) {
   return new IndexNode([c(propName)], true);
 }
 
-// Mock numeric types that satisfy the duck-typed is* guards in utils/is.
+// Mock numeric types that satisfy the duck-typed is* guards in guards/is.
 class MockBigNumber {
   isBigNumber = true;
   private v: number;

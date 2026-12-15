@@ -6,7 +6,7 @@ The expression engine for MathTS: a parser (string → AST), an AST node set, a 
 
 String subset operations use `DimensionError` from core. When the evaluator converts an out-of-range index to one-based notation, it uses core’s `IndexError`. Import these classes from `@danielsimonjr/mathts-core` for `instanceof` checks.
 
-**Limits on untrusted strings:** max length **1,000,000** characters, max parenthesis nesting **125** (and **500** nested unary, power, assignment or conditional rules), max compile depth **512**, which `evaluate` also applies before validation (see [limits regression tests](https://github.com/danielsimonjr/MathTS/blob/main/expression/tests/security/limits.test.ts) and the [expression API index](https://github.com/danielsimonjr/MathTS/blob/main/docs/api/expression.md)).
+**Limits on untrusted strings:** max length **1,000,000** characters, max parenthesis nesting **125** (and **500** nested unary, power, assignment or conditional rules), max compile depth **512**, which `evaluate` also applies before validation (see [limits regression tests](https://github.com/danielsimonjr/MathTS/blob/main/expression/tests/sandbox/limits.test.ts) and the [expression API index](https://github.com/danielsimonjr/MathTS/blob/main/docs/api/expression.md)).
 
 ## Install
 

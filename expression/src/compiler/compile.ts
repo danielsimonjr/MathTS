@@ -21,10 +21,10 @@ import {
   isSafeProperty,
   assertSandboxReceiver,
   assertParameterCallable,
-} from '../utils/customs.js';
+} from '../sandbox/customs.js';
 import { accessFactory } from '../node/utils/access.js';
 import { assignFactory } from '../node/utils/assign.js';
-import { MAX_COMPILE_DEPTH } from '../limits.js';
+import { MAX_COMPILE_DEPTH } from '../sandbox/limits.js';
 import type { MathNode } from '../node/Node.js';
 
 /**

@@ -1,5 +1,5 @@
 import { errorTransform } from './utils/errorTransform.js';
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import { dimToZeroBase, isNumberOrBigNumber } from './utils/dimToZeroBase.js';
 
 interface TypedFunction<T = unknown> {

@@ -145,6 +145,15 @@
       "reason": "The GPU package, matrix backend, backend tests and benchmarks share the GPU name.",
       "paths": ["gpu", "matrix/src/backends/gpu", "tools/benchmark/gpu"]
     },
+    "help": {
+      "reason": "compat/src/help holds compat's mathjs help adapters (embedded docs of mathjs 15.3.0, help evaluate and the named help); expression/src/help holds the native Help class (#2757 PR #32). Same domain name, one per package; each tests/help mirrors its src/help.",
+      "paths": [
+        "compat/src/help",
+        "compat/tests/help",
+        "expression/src/help",
+        "expression/tests/help"
+      ]
+    },
     "helpers": {
       "reason": "Each package owns its test helpers directory.",
       "paths": [
@@ -201,7 +210,6 @@
         "compat/src/parity",
         "compat/tests/parity",
         "core/tests/parity",
-        "expression/tests/parity",
         "functions/tests/parity"
       ]
     },
@@ -215,7 +223,7 @@
     },
     "public-api": {
       "reason": "Each package keeps its package-level tests (public API smoke, built entry checks) in its own tests/public-api directory.",
-      "paths": ["core/tests/public-api", "matrix/tests/public-api"]
+      "paths": ["core/tests/public-api", "expression/tests/public-api", "matrix/tests/public-api"]
     },
     "relational": {
       "reason": "Embedded help mirrors the relational factories.",
@@ -234,7 +242,7 @@
     },
     "security": {
       "reason": "Each package owns its test security directory.",
-      "paths": ["expression/tests/security", "functions/tests/security", "matrix/tests/security"]
+      "paths": ["functions/tests/security", "matrix/tests/security"]
     },
     "set": {
       "reason": "Embedded help mirrors the set factories.",

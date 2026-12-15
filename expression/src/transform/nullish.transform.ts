@@ -1,5 +1,5 @@
-import { factory } from '../utils/factory.js';
-import { isCollection } from '../utils/is.js';
+import { factory } from '../factory/factory.js';
+import { isCollection } from '../guards/is.js';
 
 interface Node {
   compile(): CompiledExpression;
