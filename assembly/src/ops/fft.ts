@@ -4,7 +4,7 @@
  *
  * AssemblyScript `fft` / `rfft` / `powerSpectrum` kernels — same radix-2
  * Cooley-Tukey structure as the JS core in
- * `functions/src/signal/fft-core-f64.ts` (bit-reversal, twiddle recurrence,
+ * `functions/src/signal/transforms/fft-core-f64.ts` (bit-reversal, twiddle recurrence,
  * direction sign, 1/n inverse scaling). This AS FFT is not exposed through a
  * public JS export in `matrix` or `functions`.
  *

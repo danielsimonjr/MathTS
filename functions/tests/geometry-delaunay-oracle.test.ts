@@ -8,8 +8,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { delaunay } from '../src/geometry/delaunay.js';
-import { convexHull } from '../src/geometry/hull.js';
+import { delaunay } from '../src/geometry/hulls-tessellation/delaunay.js';
+import { convexHull } from '../src/geometry/hulls-tessellation/hull.js';
 
 const RANDOM20_2D = [
   [0.08564916714362436, 0.2368105065960997],

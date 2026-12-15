@@ -14,7 +14,7 @@
  * itself ~6x SLOWER than the flat JS core. It now routes to the flat core.
  *
  * NOTE the trap this test exists to prevent: an earlier fix benchmarked
- * `functions/src/signal/fft.ts` — a DIFFERENT, non-exported `fft`. Always measure the symbol
+ * `functions/src/signal/transforms/fft.ts` — a DIFFERENT, non-exported `fft`. Always measure the symbol
  * a consumer actually imports.
  */
 import { describe, it, expect } from 'vitest';

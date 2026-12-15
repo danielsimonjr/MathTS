@@ -5,7 +5,7 @@ import {
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { hessian as hessianArray } from '../../numeric/calculus-extra.js';
+import { hessian as hessianArray } from '../../numeric/elementwise-and-fitting/gradient-and-hessian.js';
 import { numericJacobian as jacobianArray } from '../../numeric/root-finding/numeric-jacobian.js';
 import {
   denseOfSize,

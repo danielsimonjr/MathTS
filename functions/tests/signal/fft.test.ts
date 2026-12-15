@@ -21,7 +21,7 @@ import {
   complexAbs,
   complexArg,
   type ComplexNumber,
-} from '../../src/signal/fft.js';
+} from '../../src/signal/transforms/fft.js';
 
 describe('FFT', () => {
   describe('Basic FFT', () => {

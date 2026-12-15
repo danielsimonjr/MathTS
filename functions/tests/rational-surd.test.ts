@@ -12,7 +12,7 @@ import {
   surdMul,
   surdDiv,
   type Surd,
-} from '../src/cas/rational-integrate.js';
+} from '../src/cas/integration/rational-integrate.js';
 
 const R = (n: number, d = 1) => ({ num: BigInt(n), den: BigInt(d) });
 const val = (s: Surd, delta: number) =>

@@ -6,7 +6,7 @@ export type {
   SolveODEFunction,
 } from './ode/solveODE.js';
 
-export { clamp, sigmoid } from './numeric-extra.js';
+export { clamp, sigmoid } from './elementwise-and-fitting/cumulative-and-log-domain.js';
 
 export type { VectorField, NumericJacobianOptions } from './root-finding/numeric-jacobian.js';
 
@@ -71,11 +71,11 @@ export type { MinimizeScalarOptions, MinimizeScalarResult } from './optimizers/m
 export { quad } from './quadrature/adaptive-quad.js';
 export type { QuadOptions, QuadResult } from './quadrature/adaptive-quad.js';
 
-export { interpn } from './interpn.js';
-export type { NDArrayInput } from './interpn.js';
+export { interpn } from './elementwise-and-fitting/interpn.js';
+export type { NDArrayInput } from './elementwise-and-fitting/interpn.js';
 
-export { bsplineFit, bsplineEval } from './bspline.js';
-export type { BSplineFitOptions, BSplineTuple } from './bspline.js';
+export { bsplineFit, bsplineEval } from './elementwise-and-fitting/bspline.js';
+export type { BSplineFitOptions, BSplineTuple } from './elementwise-and-fitting/bspline.js';
 
 export { monteCarloIntegrate } from './quadrature/monte-carlo.js';
 export type { Bound, MonteCarloOptions, MonteCarloResult } from './quadrature/monte-carlo.js';
@@ -97,7 +97,7 @@ export type { BoxLcpOptions, BoxLcpResult } from './optimizers/box-lcp.js';
 export { rootsLegendre } from './quadrature/gauss-nodes.js';
 export type { RootsLegendreResult } from './quadrature/gauss-nodes.js';
 
-export { interval, Interval } from './interval.js';
+export { interval, Interval } from './elementwise-and-fitting/interval.js';
 
 export { differentialEvolution, simulatedAnnealing } from './optimizers/global-optimizers.js';
 export type {

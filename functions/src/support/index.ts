@@ -109,4 +109,4 @@ export {
 } from '../factories/evaluate.js';
 export type { PhysicsEvaluateOptions, ParserScopeInstance } from '../factories/evaluate.js';
 // Public simplify options type (the mathjs `simplify` factory's option bag).
-export type { SimplifyOptions } from '../algebra/simplify.js';
+export type { SimplifyOptions } from '../algebra/symbolic/simplify.js';

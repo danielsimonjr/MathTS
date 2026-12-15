@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { groebnerBasis, laplacian } from '../src/cas/symbolic.js';
+import { groebnerBasis, laplacian } from '../src/cas/symbolic-core/symbolic.js';
 import { eliminate } from '../src/typed/algebra.js';
 
 /**

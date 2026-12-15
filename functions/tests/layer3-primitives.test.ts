@@ -7,7 +7,7 @@ import {
   residueIntegral,
   rothsteinTrager,
   integrateLayer3,
-} from '../src/cas/layer3.js';
+} from '../src/cas/integration/hermite-rothstein-trager.js';
 
 describe('detZ', () => {
   it('empty matrix is 1', () => {

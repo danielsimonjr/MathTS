@@ -9,7 +9,10 @@ import { bfgs } from '../src/numeric/optimizers/bfgs.js';
 import { gradientDescent } from '../src/numeric/optimizers/local-optimizers.js';
 import { indexCombinations } from '../src/typed/factorization/zassenhaus.js';
 import { matrixRank, jordanForm } from '../src/typed/matrix-ops.js';
-import { cummax, cummin } from '../src/numeric/numeric-extra.js';
+import {
+  cummax,
+  cummin,
+} from '../src/numeric/elementwise-and-fitting/cumulative-and-log-domain.js';
 import { gammainc, gammaincp } from '../src/typed/special.js';
 
 const CBRT_EPS = Math.cbrt(2.220446049250313e-16);

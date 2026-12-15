@@ -1,21 +1,41 @@
-export type { FrequencyResponse, FreqzFunction } from './freqz.js';
-export type { TransferFunction, ZPKValue, Zpk2tfFunction } from './zpk2tf.js';
+export type { FrequencyResponse, FreqzFunction } from './spectral/freqz.js';
+export type { TransferFunction, ZPKValue, Zpk2tfFunction } from './systems/zpk2tf.js';
 
 // Digital filter design + application (vs scipy.signal); lfilterZi/filtfilt are in ../composite.
-export { firwin, butter, lfilter, sinc } from './filter-design.js';
-export { cheby1, cheby2, ellip, sosfilt, zpk2sos, bilinear, buttord } from './iir-design.js';
+export { firwin, butter, lfilter, sinc } from './filters/filter-design.js';
+export {
+  cheby1,
+  cheby2,
+  ellip,
+  sosfilt,
+  zpk2sos,
+  bilinear,
+  buttord,
+} from './filters/iir-design.js';
 
-export { firwinBandpass, firls, remez, savgol, wiener, deconvolve } from './fir-smoothing.js';
-export type { DeconvolveResult } from './fir-smoothing.js';
-export type { RemezType } from './remez-exchange.js';
+export {
+  firwinBandpass,
+  firls,
+  remez,
+  savgol,
+  wiener,
+  deconvolve,
+} from './filters/fir-smoothing.js';
+export type { DeconvolveResult } from './filters/fir-smoothing.js';
+export type { RemezType } from './filters/remez-exchange.js';
 
-export { idwt, wavedec, waverec, cwt } from './wavelets.js';
+export { idwt, wavedec, waverec, cwt } from './wavelets/wavelet-transforms.js';
 
-export { findPeaks, peakWidths, csd, coherence, stft, istft } from './spectral-peaks.js';
-export type { FindPeaksOptions, CsdOptions, StftOptions, StftResult } from './spectral-peaks.js';
+export { findPeaks, peakWidths, csd, coherence, stft, istft } from './spectral/spectral-peaks.js';
+export type {
+  FindPeaksOptions,
+  CsdOptions,
+  StftOptions,
+  StftResult,
+} from './spectral/spectral-peaks.js';
 
-export { conv2 } from './conv.js';
-export type { ConvMode } from './conv.js';
+export { conv2 } from './correlation/conv.js';
+export type { ConvMode } from './correlation/conv.js';
 
 export {
   kaiserWindow,
@@ -29,14 +49,21 @@ export {
   cosineWindow,
   exponentialWindow,
   getWindow,
-} from './windows-extra.js';
-export type { ExtraWindowName, WindowOptions } from './windows-extra.js';
+} from './windows-waveforms/windows.js';
+export type { ExtraWindowName, WindowOptions } from './windows-waveforms/windows.js';
 
-export { chirp, squareWave, sawtooth, gaussPulse, unitImpulse, sweepPoly } from './waveforms.js';
-export type { ChirpMethod, ChirpOptions } from './waveforms.js';
+export {
+  chirp,
+  squareWave,
+  sawtooth,
+  gaussPulse,
+  unitImpulse,
+  sweepPoly,
+} from './windows-waveforms/waveforms.js';
+export type { ChirpMethod, ChirpOptions } from './windows-waveforms/waveforms.js';
 
-export { lombScargle } from './lomb-scargle.js';
-export type { LombScargleOptions } from './lomb-scargle.js';
+export { lombScargle } from './spectral/lomb-scargle.js';
+export type { LombScargleOptions } from './spectral/lomb-scargle.js';
 
 export {
   impulseResponse,
@@ -48,8 +75,12 @@ export {
   iirPeak,
   tf2zpk,
   sos2tf,
-} from './system-response.js';
-export type { StateSpace, DiscretizeMethod, BiquadCoefficients } from './system-response.js';
+} from './systems/system-response.js';
+export type {
+  StateSpace,
+  DiscretizeMethod,
+  BiquadCoefficients,
+} from './systems/system-response.js';
 
-export { dtw } from './dtw.js';
-export type { DtwOptions, DtwResult } from './dtw.js';
+export { dtw } from './correlation/dtw.js';
+export type { DtwOptions, DtwResult } from './correlation/dtw.js';

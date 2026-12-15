@@ -292,7 +292,7 @@ special functions. The host imports arithmetic and trigonometry from their domai
 //   statistics/  fit · inference · mvn · power · timeseries
 //   ml/          ols · glm · logistic · kde · dbscan · regularized
 //   graph/       traversal · community · optimization
-//   special/     hypergeometric · jacobi · polygamma · niche
+//   special/     hypergeometric · jacobi · polygamma · polylog-struve-kelvin-barnes
 ```
 
 Compiles under `strict: true`; ships its `.d.ts` tree via `tsc -p tsconfig.dts.json` (rollup-dts can't bundle

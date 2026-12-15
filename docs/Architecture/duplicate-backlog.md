@@ -179,7 +179,7 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
   `core/src/decimal/engine/bitwise.ts` (the BigNumber bit op) is a separate core
   concern from the `functions/typed` ↔ `parallel` dispatch pair. Reconcile the BigNumber bitwise layer
   separately.
-- **`fft`/`ifft`/`rfft` (Bucket D domain-FFT):** `functions/src/signal/fft.ts` (Complex-object) vs
+- **`fft`/`ifft`/`rfft` (Bucket D domain-FFT):** `functions/src/signal/transforms/fft.ts` (Complex-object) vs
   `matrix/src/backends/wasm/fft-wasm.ts` (split Float64Array) vs `assembly/src/ops/fft.ts` (AS mirror,
   already allowlisted). Case-by-case: pick the canonical, redirect, retire the unreachable matrix WASM-FFT
   bridge if dead. Distinct from the `fftshift`/`ifftshift` roll helpers consolidated this slice.

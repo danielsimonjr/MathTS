@@ -1,7 +1,7 @@
 /**
  * The twiddle table of the radix-2 cores.
  *
- * Two copies of the core exist: `functions/src/signal/fft-core-f64.ts` and
+ * Two copies of the core exist: `functions/src/signal/transforms/fft-core-f64.ts` and
  * `packages/workerpool/src/fft-core.ts`. The workerpool package is published without the
  * functions package, so the two cannot share code. These tests pin the copies to the same
  * bits, bound the round-trip error of each copy, and pin the cache rules of each copy.
@@ -12,7 +12,7 @@ import {
   fftCoreFloat64,
   setTwiddleCacheMaxBytes,
   twiddleCacheState,
-} from '../src/signal/fft-core-f64.js';
+} from '../src/signal/transforms/fft-core-f64.js';
 import {
   TWIDDLE_CACHE_DEFAULT_MAX_BYTES as POOL_DEFAULT_MAX_BYTES,
   fftFrameInPlace,

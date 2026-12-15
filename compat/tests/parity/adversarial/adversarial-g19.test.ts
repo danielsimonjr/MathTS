@@ -89,7 +89,7 @@ describe('F1: freqz keeps the complex.js semantics divergence the PR fixed only 
 /**
  * F2 — the root-cause fix is a private copy, so the public Complex arithmetic still diverges.
  *
- * `functions/src/signal/zpk2tf.ts` now carries private `mulComplexJS`/`addComplexJS` helpers (and
+ * `functions/src/signal/systems/zpk2tf.ts` now carries private `mulComplexJS`/`addComplexJS` helpers (and
  * drops `multiply`/`add` from its destructured parameters). The public `multiply`, `add`,
  * `subtract`, `divide` and `dotMultiply` of the compat instance are unchanged, so the same
  * non-finite operands give the mathjs result at one entry point and a different result at

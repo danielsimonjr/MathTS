@@ -4,7 +4,7 @@ import {
   PolynomialDegreeError,
   parseTree,
   polynomialCoefficients,
-} from '../src/cas/syntax-tree.js';
+} from '../src/cas/symbolic-core/syntax-tree.js';
 
 function coefficients(expr: string, variable = 'x'): number[] | null {
   const tree = parseTree(expr);

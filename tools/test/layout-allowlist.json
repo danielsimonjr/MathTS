@@ -161,6 +161,10 @@
         "matrix/tests/helpers"
       ]
     },
+    "integration": {
+      "reason": "Two meanings of integration in different trees: functions/src/cas/integration holds the CAS symbolic integration (symbolicIntegral, the shared antiderivatives, the Layer 1 rational-function integrator and the Layer 3 Hermite reduction with Rothstein-Trager); tests/integration holds the repository's cross-package integration tests (section 2 rule 3 of the #2757 plan). One is a calculus concern inside the functions package, the other a test tier at the repository root (#2757 PR #39).",
+      "paths": ["functions/src/cas/integration", "tests/integration"]
+    },
     "linear-algebra": {
       "reason": "compat/src/linear-algebra holds compat's mathjs-compatible linear-algebra adapters (det/inv, lup, qr, eigs, solve, multiply, kron and products) and compat/tests/linear-algebra their tests; functions/src/matrix-functions/linear-algebra holds the native matrix factories cross, kron, pinv, sqrtm and trace (#2757 PR #38). Same domain name, one per package.",
       "paths": [
@@ -287,6 +291,10 @@
         "functions/src/wasm/special"
       ]
     },
+    "spectral": {
+      "reason": "Two different concerns of the frequency domain in functions: functions/src/matrix-functions/spectral holds the mathjs fft and ifft matrix factories (N-dimensional transforms of matrices bound by the factory host) and the complex-array packing they share (#2757 PR #38); functions/src/signal/spectral holds spectral analysis of 1-D signals built on the transform: freqz, the Lomb-Scargle periodogram, peak finding and widths, cross-spectral density, coherence, the STFT and the shared Welch segment windows (#2757 PR #39). The transform is not in signal/spectral and the analysis is not in matrix-functions/spectral.",
+      "paths": ["functions/src/matrix-functions/spectral", "functions/src/signal/spectral"]
+    },
     "statistics": {
       "reason": "The statistics package is a thin curated wrapper over functions/src/statistics. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests.",
       "paths": [
@@ -299,12 +307,16 @@
       ]
     },
     "symbolic": {
-      "reason": "compat/tests/expression/symbolic holds the tests of compat's mathjs symbolic algebra adapters (compat/src/expression/symbolic-algebra.ts: simplify, rationalize, derivative parity); functions/src/algebra/symbolic holds the native symbolic manipulation of the functions algebra (the MathNode types its simplify, derivative and rationalize factories share; #2757 PR #35, the factories follow in #39). Same domain name, one per package.",
+      "reason": "compat/tests/expression/symbolic holds the tests of compat's mathjs symbolic algebra adapters (compat/src/expression/symbolic-algebra.ts: simplify, rationalize, derivative parity); functions/src/algebra/symbolic holds the native symbolic manipulation factories of the functions algebra (derivative, simplify, simplifyCore, simplifyConstant, simplifyUtil and the simplify rule wildcards, rationalize, resolve, substitute, leafCount, polynomialRoot, symbolicEqual) and the MathNode types they share (#2757 PR #35, PR #39). Same domain name, one per package.",
       "paths": ["compat/tests/expression/symbolic", "functions/src/algebra/symbolic"]
     },
     "tensor": {
       "reason": "Benchmarks are grouped by the tensor package they measure.",
       "paths": ["tensor", "tools/benchmark/tensor"]
+    },
+    "transforms": {
+      "reason": "Two meanings of transform in functions: functions/src/geometry/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39).",
+      "paths": ["functions/src/geometry/transforms", "functions/src/signal/transforms"]
     },
     "trigonometry": {
       "reason": "Top-level trigonometry package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",

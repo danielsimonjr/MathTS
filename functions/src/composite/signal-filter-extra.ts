@@ -1,7 +1,7 @@
 /**
  * Steady-state initial conditions (`lfilterZi`) and zero-phase filtering (`filtfilt`).
  * They solve with the factory `inv`, so they sit in the composite layer; the filter
- * kernels they share live in `signal/filter-design.ts`.
+ * kernels they share live in `signal/filters/filter-design.ts`.
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { binaryVectorTransform, unaryVectorTransform } from '../shared/vector-transform.js';
@@ -14,7 +14,7 @@ import {
   lfilterState,
   padCoeffs,
   type Vec,
-} from '../signal/filter-design.js';
+} from '../signal/filters/filter-design.js';
 
 function isNumberRows(value: unknown): value is number[][] {
   return (
