@@ -86,7 +86,7 @@
   {
     "id": "multiply",
     "tier": "matrix-wasm",
-    "test": "matrix/tests/wasm/operations.test.ts",
+    "test": "matrix/tests/backends/wasm/operations.test.ts",
     "symbol": "jsBackend.multiply"
   },
   {

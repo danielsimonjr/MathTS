@@ -4,7 +4,7 @@
  * Two causes, in two packages:
  *   - matrix `eig`: the hqr2 deflation test used the norm of the whole matrix as its scale when
  *     both diagonal entries beside a coupling were zero, so the coupling 1 of [[0,1],[-1,0]]
- *     beside 1e16 read as zero (tests in `matrix/tests/eig-zero-diagonal-deflation.test.ts`).
+ *     beside 1e16 read as zero (tests in `matrix/tests/operations/eigen/eig-zero-diagonal-deflation.test.ts`).
  *   - functions `eigs`: the tolerance that decides whether an eigenvalue is real (`im` is rounding
  *     noise) was relative to the largest entry of the whole matrix, so `1e-5 +- i` beside 1e20 was
  *     read as real. The tolerance is now relative to the entries of the rows whose Gershgorin disc
