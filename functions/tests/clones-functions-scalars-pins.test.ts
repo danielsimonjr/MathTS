@@ -16,9 +16,9 @@ import {
   type PageRankRestartResult,
   type BetweennessRestartResult,
 } from '../src/index.js';
-import { aggregateRestartVectors } from '../src/typed/aggregate-restart.js';
+import { aggregateRestartVectors } from '../src/typed/fast-paths/aggregate-restart.js';
 import { euclidSnap } from '@danielsimonjr/mathts-arithmetic/internal';
-import { kernelSource } from '../src/typed/parallel-map.js';
+import { kernelSource } from '../src/typed/fast-paths/parallel-map.js';
 import {
   _lgamma,
   betaincClosedScalar,

@@ -3,7 +3,7 @@ import { isConstantNode, type TypedFunction } from '@danielsimonjr/mathts-core/f
 import {
   isExactPolynomialIdentity,
   isSyntacticPolynomialIdentity,
-} from '../typed/exact-identity.js';
+} from '../typed/exact/polynomial-identity.js';
 import type { MathNode } from './symbolic/node-types.js';
 
 // Type definitions for symbolicEqual

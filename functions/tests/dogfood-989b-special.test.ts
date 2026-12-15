@@ -40,7 +40,7 @@ import {
 import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/special/mathieu.js';
 import { discreteLog } from '../src/numbertheory/extra.js';
 import { gaussQuad } from '../src/typed/integration.js';
-import { workerKernel } from '../src/typed/worker-kernels.js';
+import { workerKernel } from '../src/typed/fast-paths/worker-kernels.js';
 import {
   MAX_RECURRENCE_ORDER,
   MAX_JACOBI_ORDER,

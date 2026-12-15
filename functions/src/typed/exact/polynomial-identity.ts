@@ -21,10 +21,10 @@ import {
   negMP,
   totalDegree,
   type MultiPoly,
-} from './factorization/multi-poly.js';
-import { bigintGcd } from './factorization/integer-poly.js';
-import type { MathNode } from '../algebra/symbolic/node-types.js';
-import { MAX_POLYNOMIAL_DEGREE, MAX_POLYNOMIAL_TERMS } from './polynomial-limits.js';
+} from '../factorization/multi-poly.js';
+import { bigintGcd } from '../factorization/integer-poly.js';
+import type { MathNode } from '../../algebra/symbolic/node-types.js';
+import { MAX_POLYNOMIAL_DEGREE, MAX_POLYNOMIAL_TERMS } from '../polynomial/size-limits.js';
 
 /** The part of a syntax-tree node that this module reads (duck typing, so a foreign node works). */
 interface Node {

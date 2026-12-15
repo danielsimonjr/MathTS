@@ -1,7 +1,7 @@
 import { isInteger, factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { expand as algebraExpand } from '../typed/algebra.js';
-import { polyFromExpression, polyToDenseCoefficients } from '../typed/polynomial-ideal.js';
+import { polyFromExpression, polyToDenseCoefficients } from '../typed/polynomial/ideal.js';
 import type {
   MathNode,
   ConstantNode,
@@ -392,7 +392,7 @@ const buildRationalize =
      * per power), or null when the rule engine path must read it: the expansion is not larger than
      * DIRECT_READ_TERM_LIMIT, or the expression is not one that the exact reader accepts.
      * The coefficients come from exact polynomial arithmetic, so they are exact up to double rounding.
-     * The reader lives in typed/polynomial-ideal.ts: cas/syntax-tree.ts imports the evaluator, and an
+     * The reader lives in typed/polynomial/ideal.ts: cas/syntax-tree.ts imports the evaluator, and an
      * import of it here would make a load cycle through factories/index.ts.
      */
     function directCanonical(node: MathNode, variable: string): MathNode | null {

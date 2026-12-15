@@ -24,14 +24,14 @@ import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { gammaG, gammaP } from '@danielsimonjr/mathts-core/internal';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
-import { kernelSource } from './parallel-map.js';
+import { kernelSource } from './fast-paths/parallel-map.js';
 import {
   MAX_CHEBYSHEV_ORDER,
   MAX_LAGUERRE_ORDER,
   MAX_RECURRENCE_ORDER,
   assertArrayWork,
 } from '../shared/limits.js';
-import { numberLiteral, registerWorkerKernels } from './worker-kernels.js';
+import { numberLiteral, registerWorkerKernels } from './fast-paths/worker-kernels.js';
 import {
   _lgamma,
   sinPiScalar,
@@ -1489,7 +1489,7 @@ export const ellipticPi = mathTyped('ellipticPi', {
 // Named Export Collection
 // =============================================================================
 
-// Worker kernel sources for `workerKernel` (see worker-kernels.ts). Each source holds the
+// Worker kernel sources for `workerKernel` (see fast-paths/worker-kernels.ts). Each source holds the
 // scalar that the synchronous function runs. The worker result is equal bit for bit.
 registerWorkerKernels({
   erfc: [0, 0, () => kernelSource([erfcSelfContained, erfcScalar], '(x) => erfcScalar(x)')],

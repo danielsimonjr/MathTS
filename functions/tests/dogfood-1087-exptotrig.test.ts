@@ -6,12 +6,13 @@ import {
   topLevelFactors,
   isParenthesised,
   hasTopLevelComma,
-} from '../src/typed/call-rewrite.js';
+} from '../src/typed/expression-adapters/call-rewrite.js';
 
 // Count the scans of rewriteCalls, so the nesting test does not depend on the wall clock.
 const scans = vi.hoisted(() => ({ count: 0 }));
-vi.mock('../src/typed/call-rewrite.js', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../src/typed/call-rewrite.js')>();
+vi.mock('../src/typed/expression-adapters/call-rewrite.js', async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import('../src/typed/expression-adapters/call-rewrite.js')>();
   return {
     ...actual,
     rewriteCalls: (...args: Parameters<typeof actual.rewriteCalls>) => {

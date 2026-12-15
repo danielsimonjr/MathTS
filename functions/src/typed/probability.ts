@@ -55,7 +55,7 @@ import {
   fallingProductBigInt,
   fractionOf,
   integerOfFraction,
-} from './exact-integers.js';
+} from './exact/integers.js';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
 import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
 import { binomialBigInt, rangeProductBigInt } from '../combinatorics/bigint-binomial.js';

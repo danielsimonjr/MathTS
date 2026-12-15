@@ -4,14 +4,14 @@
  * Coefficients are ascending (`coeffs[i]` multiplies x^i), as in `polyval`:
  * `[1, 0, -4]` is `1 - 4x^2` (roots +-1/2); `[-4, 0, 1]` is `x^2 - 4` (roots +-2).
  */
-import { polyval } from './algebra.js';
+import { polyval } from '../algebra.js';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import {
   matrixResult,
   matrixVector,
   vectorResult,
   type OutputMatrix,
-} from '../shared/vector-transform.js';
+} from '../../shared/vector-transform.js';
 
 type Coefficients = readonly number[] | VectorMatrix;
 

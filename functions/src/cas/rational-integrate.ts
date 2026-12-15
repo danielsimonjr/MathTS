@@ -19,7 +19,7 @@ import {
   polyFromExpression,
   polyToDenseCoefficients,
   type Poly,
-} from '../typed/polynomial-ideal.js';
+} from '../typed/polynomial/ideal.js';
 import {
   trim as trimIntPoly,
   mul as mulIntPoly,

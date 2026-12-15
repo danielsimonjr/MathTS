@@ -25,7 +25,7 @@ import {
   elementwiseChainGpuDispatch,
   type GpuElementwiseOp,
 } from '../src/gpu-kernels/elementwise-gpu.js';
-import { fuseUnaryChainReduceAsync } from '../src/typed/fused.js';
+import { fuseUnaryChainReduceAsync } from '../src/typed/fast-paths/fused.js';
 import { wasmLoader } from '../src/wasm/WasmLoader.js';
 import { getGpuDevice, enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 import { REAL_GPU, F32_REL_TOL } from './helpers/gpu-hardware.js';

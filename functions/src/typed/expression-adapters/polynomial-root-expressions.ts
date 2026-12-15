@@ -1,7 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import * as roots from './real-roots.js';
-import { residue, padeApproximant } from './numeric.js';
-import { polyval, degree, discriminant, resultant } from './algebra.js';
+import * as roots from '../polynomial/real-roots.js';
+import { residue, padeApproximant } from '../numeric.js';
+import { polyval, degree, discriminant, resultant } from '../algebra.js';
 
 /** Evaluate Sturm and Descartes rules with vector coefficients in their original storage. */
 export const sturmSequenceExpression = /* @__PURE__ */ mathTyped('sturmSequence', {

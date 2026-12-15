@@ -11,7 +11,7 @@
   "nativeImportsFactories": [],
   "layerImportsCas": [],
   "layerImportsComposite": [
-    "functions/src/typed/descriptive-expressions.ts -> functions/src/composite/descriptive-stats.ts",
+    "functions/src/typed/expression-adapters/descriptive-expressions.ts -> functions/src/composite/descriptive-stats.ts",
     "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/clustering-extra.ts",
     "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/descriptive-stats.ts",
     "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/fft-helpers.ts",

@@ -6,7 +6,7 @@
 
 import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../shared/limits.js';
 import { trialFactorize as factorize } from './modular.js';
-import { divisorSigmaBigInt } from '../typed/exact-integers.js';
+import { divisorSigmaBigInt } from '../typed/exact/integers.js';
 
 // The exact integer square root lives in core next to the native decimal engine that uses it.
 export { integerSqrt } from '@danielsimonjr/mathts-core/internal';

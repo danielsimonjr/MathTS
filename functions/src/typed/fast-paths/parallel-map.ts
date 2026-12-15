@@ -1,7 +1,7 @@
 /**
  * Shared parallel array-evaluation helpers for the typed math surfaces.
  *
- * `kernelSource` builds a self-contained worker kernel string (used by hypothesis.ts).
+ * `kernelSource` builds a self-contained worker kernel string (used by typed/hypothesis.ts).
  * `mapBinaryF64` is the shared sequential/worker loop of the async `parallelFFTMagnitude`
  * and `parallelFFTPower`. The synchronous typed Float64Array signatures use `f64Unary`
  * (`matrix/src/bridge/f64-kernels.ts`) instead.

@@ -475,7 +475,7 @@ export const isNaN = arithmeticFactories.isNaN;
 export const isNegative = arithmeticFactories.isNegative;
 export const isNumeric = createIsNumeric(factoryScope as Parameters<typeof createIsNumeric>[0]);
 export const isPositive = createIsPositive(factoryScope as Parameters<typeof createIsPositive>[0]);
-// The public `isPrime` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+// The public `isPrime` adds exact rows to this factory (typed/exact/counting.ts, #1860).
 const isPrimeFactory = createIsPrime(factoryScope as Parameters<typeof createIsPrime>[0]);
 export const numeric = arithmeticFactories.numeric as {
   (value: unknown, outputType?: 'number'): number;
@@ -781,7 +781,7 @@ factoryScope.xgcd = factory_xgcd;
 export const factory_log = arithmeticFactories.log;
 
 // combinatorics
-// The public `catalan` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+// The public `catalan` adds exact rows to this factory (typed/exact/counting.ts, #1860).
 const catalanFactory = createCatalan(factoryScope as Parameters<typeof createCatalan>[0]);
 factoryScope.catalan = catalanFactory;
 
@@ -991,7 +991,7 @@ factoryScope.dotPow = dotPow;
 
 export const factory_fix = arithmeticFactories.fix;
 
-// The public `invmod` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+// The public `invmod` adds exact rows to this factory (typed/exact/counting.ts, #1860).
 const invmodFactory = createInvmod(factoryScope as Parameters<typeof createInvmod>[0]);
 factoryScope.invmod = invmodFactory;
 
@@ -1003,7 +1003,7 @@ const nullish = createNullish(factoryScope as Parameters<typeof createNullish>[0
 factoryScope.nullish = nullish;
 
 // combinatorics
-// The public `composition` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+// The public `composition` adds exact rows to this factory (typed/exact/counting.ts, #1860).
 const compositionFactory = createComposition(
   factoryScope as Parameters<typeof createComposition>[0]
 );
@@ -1050,7 +1050,7 @@ import { createFactorial, createSelectedFactorial } from '../probability/factori
 import { createSetSize } from '../set/setSize.js';
 import { createSort } from '../matrix-functions/sort.js';
 
-// The public `factorial` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+// The public `factorial` adds exact rows to this factory (typed/exact/counting.ts, #1860).
 const factorialFactory = createFactorial(factoryScope as Parameters<typeof createFactorial>[0]);
 factoryScope.factorial = factorialFactory;
 
@@ -1067,7 +1067,7 @@ factoryScope.sort = sort;
 
 import { createRoundedStirlingS2, createStirlingS2 } from '../combinatorics/stirlingS2.js';
 
-// The public `stirlingS2` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+// The public `stirlingS2` adds exact rows to this factory (typed/exact/counting.ts, #1860).
 const stirlingS2Factory = createStirlingS2(factoryScope as Parameters<typeof createStirlingS2>[0]);
 factoryScope.stirlingS2 = stirlingS2Factory;
 
@@ -1079,7 +1079,7 @@ factoryScope.permutations = typedPermutations;
 
 import { createBellNumbers } from '../combinatorics/bellNumbers.js';
 
-// The public `bellNumbers` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+// The public `bellNumbers` adds exact rows to this factory (typed/exact/counting.ts, #1860).
 const bellNumbersFactory = createBellNumbers(
   factoryScope as Parameters<typeof createBellNumbers>[0]
 );

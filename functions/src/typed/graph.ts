@@ -37,8 +37,14 @@ import {
 } from '../matrix-functions/native-matrix-rows.js';
 import { mulberry32 } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../shared/limits.js';
-import { aggregateRestartVectors, type RestartAggregation } from './aggregate-restart.js';
-import { CENTRALITY_WORKER_THRESHOLD, runCentralityRestarts } from './centrality-restarts.js';
+import {
+  aggregateRestartVectors,
+  type RestartAggregation,
+} from './fast-paths/aggregate-restart.js';
+import {
+  CENTRALITY_WORKER_THRESHOLD,
+  runCentralityRestarts,
+} from './fast-paths/centrality-restarts.js';
 
 export { CENTRALITY_WORKER_THRESHOLD };
 

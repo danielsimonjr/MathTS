@@ -334,7 +334,7 @@ SHA-384 integrity verification of the AS binary is enforced before instantiation
 ### WebGPU (opt-in, f32 only)
 
 `@danielsimonjr/mathts-functions` exports `gpuMatmul`, `gpuAdd`,
-`gpuTranspose`, and `gpuScale` from `functions/src/typed/gpu.ts`. Each is
+`gpuTranspose`, and `gpuScale` from `functions/src/typed/fast-paths/gpu.ts`. Each is
 `async` and falls back to CPU when no WebGPU adapter is present. WGSL has no
 f64, so these are additive exports — the existing f64 `multiply`/`transpose`
 are unaffected.

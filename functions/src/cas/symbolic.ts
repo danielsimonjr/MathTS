@@ -26,7 +26,7 @@ import {
   polyFromExpression,
   buchberger,
   polyToString as idealPolyToString,
-} from '../typed/polynomial-ideal.js';
+} from '../typed/polynomial/ideal.js';
 // Real polynomial/rational CAS engines — casExpand/casFactor delegate to these
 // (they were formerly crude string-manipulation stubs).
 import {
@@ -43,9 +43,9 @@ import {
   simplify as factorySimplify,
 } from '../factories/index.js';
 import { antiderivativeReciprocal } from './antiderivative.js';
-import { tryPolynomialCanonicalForm } from '../typed/polynomial-canonical.js';
+import { tryPolynomialCanonicalForm } from '../typed/polynomial/canonical-form.js';
 import { solveElementary } from './elementary-solve.js';
-import { PolynomialSizeError } from '../typed/polynomial-limits.js';
+import { PolynomialSizeError } from '../typed/polynomial/size-limits.js';
 import {
   type AstNode,
   MAX_POLYNOMIAL_DEGREE,
@@ -58,9 +58,9 @@ import {
   polynomialCoefficients,
 } from './syntax-tree.js';
 import { closedFormRoots, snapRoot } from './closed-form-roots.js';
-import { coefficientTexts, renderPolynomial } from '../typed/render-polynomial.js';
+import { coefficientTexts, renderPolynomial } from '../typed/polynomial/render.js';
 import { gcdNumber } from '@danielsimonjr/mathts-core/internal';
-import { realRoots } from '../typed/real-roots.js';
+import { realRoots } from '../typed/polynomial/real-roots.js';
 import { jetCoefficients, jetValueIsZero } from './taylor-jet.js';
 import {
   exactLinearRoot,
@@ -2873,7 +2873,7 @@ export function groebnerBasis(polys: string[], vars: string[]): string[] {
   // implementation returned the inputs "normalized" (no S-polynomials at all)
   // through an evaluation-based coefficient extractor that could not tell x
   // from x² — ⟨x²+y²−1, x−y⟩ came back containing x+y−1, which does not even
-  // vanish on the system's solutions. See typed/polynomial-ideal.ts.
+  // vanish on the system's solutions. See typed/polynomial/ideal.ts.
   const parsed = polys.map((s) => polyFromExpression(s, vars));
   const basis = buchberger(parsed);
   return basis.map((b) => idealPolyToString(b, vars));

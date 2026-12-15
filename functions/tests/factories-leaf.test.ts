@@ -33,7 +33,7 @@ import {
   typeOf,
 } from '../src/factories/index.js';
 // isPrime adds a Fraction row to its factory (#1860); the public function is in the typed layer.
-import { isPrime } from '../src/typed/exact-counting.js';
+import { isPrime } from '../src/typed/exact/counting.js';
 
 // Import factory-prefixed versions of functions that conflict with typed/
 import {

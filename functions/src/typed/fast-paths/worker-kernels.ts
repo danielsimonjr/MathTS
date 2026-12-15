@@ -16,7 +16,7 @@
  * The source holds the same scalar code as the synchronous function. The worker result is
  * equal to the synchronous result bit for bit.
  *
- * `special.ts` and `distributions.ts` add their builders when the files load. Only
+ * `typed/special.ts` and `typed/distributions.ts` add their builders when the files load. Only
  * `workerKernel` is public.
  */
 

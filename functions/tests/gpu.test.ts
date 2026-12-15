@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { gpuMatmul, gpuAdd, gpuTranspose, gpuScale } from '../src/typed/gpu.js';
+import { gpuMatmul, gpuAdd, gpuTranspose, gpuScale } from '../src/typed/fast-paths/gpu.js';
 import { DenseMatrix, gpuMatrixBackend } from '@danielsimonjr/mathts-matrix';
 
 describe('WebGPU-accelerated matrix operations (CPU fallback)', () => {

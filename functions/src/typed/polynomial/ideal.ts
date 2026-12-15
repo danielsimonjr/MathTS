@@ -12,13 +12,13 @@
  * basis-size caps throw an honest error instead of returning wrong results.
  */
 
-import { coefficientTexts, renderPolynomial } from './render-polynomial.js';
+import { coefficientTexts, renderPolynomial } from './render.js';
 import {
   MAX_POLYNOMIAL_DEGREE,
   MAX_POLYNOMIAL_TERMS,
   PolynomialDegreeError,
   PolynomialSizeError,
-} from './polynomial-limits.js';
+} from './size-limits.js';
 
 /** One monomial: coefficient × Π varsᵢ^powersᵢ (dense exponent vector). */
 export interface Term {
@@ -178,8 +178,8 @@ function constPolynomial(value: number, nVars: number): Poly {
 //
 // Deliberately dependency-free: importing the factory-scope `parse` from
 // `factories/evaluate.js` created the runtime cycle
-//   factories/evaluate → typed/index → typed/algebra → polynomial-ideal → factories/evaluate
-// (the same cycle `cas.ts` avoids only by being excluded from typed/index).
+//   factories/evaluate → typed/index → typed/algebra → typed/polynomial/ideal → factories/evaluate
+// (the same cycle `cas/` avoids only by being excluded from typed/index).
 // The polynomial grammar is small enough to parse exactly here:
 //
 //   expr   := term (('+' | '-') term)*

@@ -14,8 +14,8 @@
  */
 
 import { bigintGcd } from './integer-poly.js';
-import { renderPolynomial } from '../render-polynomial.js';
-import { polyFromExpression, type Poly } from '../polynomial-ideal.js';
+import { renderPolynomial } from '../polynomial/render.js';
+import { polyFromExpression, type Poly } from '../polynomial/ideal.js';
 
 /** Sparse multivariate polynomial over ℤ. */
 export interface MultiPoly {
@@ -298,7 +298,7 @@ export function fromAlgebraExpr(expr: string, vars: string[]): MultiPoly | null 
 
 /**
  * Renders `p` back to an expression string in the canonical polynomial form
- * ({@link renderPolynomial}), the same text as `polynomial-ideal.polyToString` gives for the
+ * ({@link renderPolynomial}), the same text as `polyToString` of `typed/polynomial/ideal.ts` gives for the
  * same polynomial. The coefficients are written directly from `bigint`, so a value above
  * 2^53 stays exact; routing through `polyToString` would need `Number(v)`, which rounds.
  */
