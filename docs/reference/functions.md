@@ -2607,7 +2607,7 @@ Geometric operations on 2D/3D/nD coordinate arrays.
 
 ### Quaternions
 
-Quaternions are `[w, x, y, z]` arrays (scalar-first). The product is the Hamilton product. A quaternion rotates a vector actively (`v' = q·v·q⁻¹`, right-hand rule). `quaternionMultiply(a, b)` applies `b` first. The rotation functions accept a quaternion of any finite, non-zero magnitude. The rotation functions throw on the zero quaternion and on a quaternion that is not finite. The source module `functions/src/geometry/quaternion.ts` states the full convention.
+Quaternions are `[w, x, y, z]` arrays (scalar-first). The product is the Hamilton product. A quaternion rotates a vector actively (`v' = q·v·q⁻¹`, right-hand rule). `quaternionMultiply(a, b)` applies `b` first. The rotation functions accept a quaternion of any finite, non-zero magnitude. The rotation functions throw on the zero quaternion and on a quaternion that is not finite. The source module `functions/src/geometry/transforms/quaternion.ts` states the full convention.
 
 | Function                                  | Description                                                                                  |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------- |

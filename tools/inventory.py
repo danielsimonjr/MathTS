@@ -220,7 +220,7 @@ def inventory_matrix_backends():
             result[f.stem] = {
                 "file": str(f.relative_to(ROOT)),
                 "lines": lines,
-                "methods": list(set(methods)),
+                "methods": sorted(set(methods)),
             }
 
     # Operations

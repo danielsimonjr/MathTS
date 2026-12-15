@@ -3,7 +3,7 @@ import { csd, coherence, welchPSD } from '../src/index.js';
 
 /**
  * Implementation-independent invariants for `csd`/`coherence`
- * (`functions/src/signal/spectral-peaks.ts`) — neither was hard-pinned before.
+ * (`functions/src/signal/spectral/spectral-peaks.ts`) — neither was hard-pinned before.
  * A seeded numpy RNG will NOT reproduce JS's PRNG stream, so this pins
  * mathematical invariants any correct Welch cross-spectral estimator must
  * satisfy, rather than exact numbers from an external oracle.

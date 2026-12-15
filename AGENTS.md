@@ -67,9 +67,9 @@ them: `functions/src/signal/{fft,conv}.ts` and `core/src/decimal/engine/decimal.
 > | -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 > | `fft` (**the public one**) | `functions/src/matrix-functions/spectral/fft.ts` (mathjs factory) | `import { fft } from '@danielsimonjr/mathts-functions'`                         |
 > | `parallelFFT`              | `functions/src/typed/signal.ts`                                   | exported as `parallelFFT`; Float64Array in/out; routes to the GPU when opted in |
-> | `fft` (**not exported**)   | `functions/src/signal/fft.ts`                                     | internal — backs `conv.ts` only                                                 |
+> | `fft` (**not exported**)   | `functions/src/signal/transforms/fft.ts`                          | internal — backs `conv.ts` only                                                 |
 >
-> All three now share one core: **`functions/src/signal/fft-core-f64.ts`**. Optimising the wrong
+> All three now share one core: **`functions/src/signal/transforms/fft-core-f64.ts`**. Optimising the wrong
 > one and publishing a claim about it is a mistake that has already been made here — verify with
 > `import * as F from '@danielsimonjr/mathts-functions'; F.fft === F.parallelFFT` (it is `false`).
 > (The vestigial pre-migration AssemblyScript-source-as-`.ts` under `functions/src/wasm/`

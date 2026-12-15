@@ -200,7 +200,7 @@ test('positive control: the allocating twin quaternionMultiply triggers GC', asy
   assert.ok(n > 0, `expected GC entries from the allocating twin, saw ${n}`);
 });
 
-/** Hand-written allocation-free functions next to the generated kernels (geometry/sym3.ts, geometry/mat4.ts, geometry/frustum.ts, numeric/optimizers/box-lcp.ts). */
+/** Hand-written allocation-free functions next to the generated kernels (geometry/transforms/sym3.ts, geometry/transforms/mat4.ts, geometry/intersections/frustum.ts, numeric/optimizers/box-lcp.ts). */
 const EXTRA_NAMES = [
   'eigSym3',
   'rotateTensor',

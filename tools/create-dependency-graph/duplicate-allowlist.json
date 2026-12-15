@@ -12,7 +12,10 @@
     },
     {
       "names": ["TWIDDLE_CACHE_DEFAULT_MAX_BYTES", "setTwiddleCacheMaxBytes", "twiddleCacheState"],
-      "filesGlob": ["functions/src/signal/fft-core-f64.ts", "packages/workerpool/src/fft-core.ts"],
+      "filesGlob": [
+        "functions/src/signal/transforms/fft-core-f64.ts",
+        "packages/workerpool/src/fft-core.ts"
+      ],
       "reason": "the published workerpool package cannot import functions; functions/tests/fft-twiddle-table.test.ts pins both copies to the same bits, the same cache order and the same byte cap"
     },
     {
@@ -331,7 +334,7 @@
     {
       "names": ["fftshift", "ifftshift"],
       "filesGlob": ["functions/src/composite/fft-helpers.ts"],
-      "reason": "toolkit-vs-public-surface split: after the 2026-07 consolidation both fftshift/ifftshift route through ONE roll algorithm (rollBy<T> in functions/src/signal/fft.ts) \u2014 fft.ts keeps the generic <T> toolkit member used by the complex-FFT toolkit and its tests, fft-helpers.ts keeps the thin public number[] surface (exported from the package index) that delegates to it. The static scanner still counts each `export function fftshift` as an own declaration; allowlisting the public wrapper leaves fft.ts's generic as the single canonical algorithm. Guarded by functions/tests/signal/fftshift-parity.test.ts (asserts both surfaces produce identical rolls). 2026-07 dedup campaign."
+      "reason": "toolkit-vs-public-surface split: after the 2026-07 consolidation both fftshift/ifftshift route through ONE roll algorithm (rollBy<T> in functions/src/signal/transforms/fft.ts) \u2014 fft.ts keeps the generic <T> toolkit member used by the complex-FFT toolkit and its tests, fft-helpers.ts keeps the thin public number[] surface (exported from the package index) that delegates to it. The static scanner still counts each `export function fftshift` as an own declaration; allowlisting the public wrapper leaves fft.ts's generic as the single canonical algorithm. Guarded by functions/tests/signal/fftshift-parity.test.ts (asserts both surfaces produce identical rolls). 2026-07 dedup campaign."
     },
     {
       "names": [
@@ -584,8 +587,8 @@
     },
     {
       "names": ["complex"],
-      "filesGlob": ["compat/src/factories/shims.ts", "functions/src/signal/fft.ts"],
-      "reason": "the Complex constructor homonym: compat/src/factories/shims.ts's complex(re,im) is the compat factory; functions/src/signal/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["compat/src/factories/shims.ts", "functions/src/signal/transforms/fft.ts"],
+      "reason": "the Complex constructor homonym: compat/src/factories/shims.ts's complex(re,im) is the compat factory; functions/src/signal/transforms/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["e", "pi", "phi", "tau"],
@@ -594,8 +597,8 @@
     },
     {
       "names": ["fft", "ifft"],
-      "filesGlob": ["functions/src/factories/index.ts", "functions/src/signal/fft.ts"],
-      "reason": "Bucket-D domain-FFT split: functions/src/signal/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/index.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["functions/src/factories/index.ts", "functions/src/signal/transforms/fft.ts"],
+      "reason": "Bucket-D domain-FFT split: functions/src/signal/transforms/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/index.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["to", "toBest"],

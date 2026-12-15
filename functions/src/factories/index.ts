@@ -345,7 +345,7 @@ import { createPickRandom } from '../probability/pickRandom.js';
 import { createRandom } from '../probability/random.js';
 
 // special
-import { createErf } from '../special/erf.js';
+import { createErf } from '../special/integrals-and-elliptic/erf.js';
 
 // string
 import { createFormat } from '../string/format.js';
@@ -728,7 +728,7 @@ import { createSubset } from '../matrix-functions/shape/subset.js';
 import { createBernoulli } from '../probability/bernoulli.js';
 
 // signal
-import { createZpk2tf } from '../signal/zpk2tf.js';
+import { createZpk2tf } from '../signal/systems/zpk2tf.js';
 
 // statistics
 import { createCumSum } from '../statistics/reductions/cumsum.js';
@@ -972,7 +972,7 @@ import {
   orderedEuclideanDistance,
   pointLineDistance2d,
   mapPairwiseDistances,
-} from '../geometry/distance.js';
+} from '../geometry/polygons-predicates/distance.js';
 
 // --- Activate tier 6 ---
 
@@ -1249,15 +1249,15 @@ factoryScope.math = factoryScope;
 // Tier 11: expression-dependent factories (nodeOperations, simplify utils, etc.)
 // ---------------------------------------------------------------------------
 
-import { createLeafCount } from '../algebra/leafCount.js';
-import { createResolve } from '../algebra/resolve.js';
-import { createSubstitute } from '../algebra/substitute.js';
+import { createLeafCount } from '../algebra/symbolic/leafCount.js';
+import { createResolve } from '../algebra/symbolic/resolve.js';
+import { createSubstitute } from '../algebra/symbolic/substitute.js';
 import {
   createSimplifyConstant,
   createReferenceSimplifyConstant,
   createSelectedSimplifyConstant,
-} from '../algebra/simplifyConstant.js';
-import { createUtil as createSimplifyUtil } from '../algebra/simplify/util.js';
+} from '../algebra/symbolic/simplifyConstant.js';
+import { createUtil as createSimplifyUtil } from '../algebra/symbolic/simplifyUtil.js';
 import { createFft, createSelectedFft } from '../matrix-functions/spectral/fft.js';
 
 export const nodeOperations = createNodeOperations(
@@ -1416,11 +1416,11 @@ import {
   createIntersect,
   createIntersection3d,
   createSelectedIntersect,
-} from '../geometry/intersect.js';
+} from '../geometry/intersections/intersect.js';
 import { createMedian } from '../statistics/reductions/median.js';
 import { createQuantileSeq } from '../statistics/reductions/quantileSeq.js';
 import { createKldivergence } from '../probability/kldivergence.js';
-import { createFreqz } from '../signal/freqz.js';
+import { createFreqz } from '../signal/spectral/freqz.js';
 import { createSetCartesian } from '../set/setCartesian.js';
 import { createSetDifference } from '../set/setDifference.js';
 import { createSetDistinct } from '../set/setDistinct.js';
@@ -1428,10 +1428,10 @@ import { createSetIntersect } from '../set/setIntersect.js';
 import { createSetIsSubset } from '../set/setIsSubset.js';
 import { createSetMultiplicity } from '../set/setMultiplicity.js';
 import { createSetPowerset } from '../set/setPowerset.js';
-import { createSimplifyCore } from '../algebra/simplifyCore.js';
-import { createPolynomialRoot } from '../algebra/polynomialRoot.js';
+import { createSimplifyCore } from '../algebra/symbolic/simplifyCore.js';
+import { createPolynomialRoot } from '../algebra/symbolic/polynomialRoot.js';
 import { createSolveODE, rungeKuttaTableau } from '../numeric/ode/solveODE.js';
-import { createZeta } from '../special/zeta.js';
+import { createZeta } from '../special/gamma-zeta/zeta.js';
 
 // Spa needs FibonacciHeap
 const _Spa: ReturnType<typeof createSpaClass> = createSpaClass(
@@ -1588,7 +1588,7 @@ import { createCorr, createSelectedCorr } from '../statistics/association/corr.j
 import { createMad } from '../statistics/reductions/mad.js';
 import { createStd } from '../statistics/reductions/std.js';
 import { createSetSymDifference } from '../set/setSymDifference.js';
-import { createRuleListSimplify, createSimplify } from '../algebra/simplify.js';
+import { createRuleListSimplify, createSimplify } from '../algebra/symbolic/simplify.js';
 
 const factoryEigs = arithmeticFactories.eigs;
 // The mathjs factory `eigs` returns WRONG eigenvalues for every non-symmetric
@@ -1663,10 +1663,10 @@ export type { MathNode, StringOptions, SimplifyOptions } from '../scalar/scalar-
 // Tier 15: factories unlocked by tier 14
 // ---------------------------------------------------------------------------
 
-import { createDerivative } from '../algebra/derivative.js';
-import { createRationalize, createRuleEngineRationalize } from '../algebra/rationalize.js';
+import { createDerivative } from '../algebra/symbolic/derivative.js';
+import { createRationalize, createRuleEngineRationalize } from '../algebra/symbolic/rationalize.js';
 import { createSetUnion } from '../set/setUnion.js';
-import { createSymbolicEqual } from '../algebra/symbolicEqual.js';
+import { createSymbolicEqual } from '../algebra/symbolic/symbolicEqual.js';
 
 export const derivative = createDerivative(factoryScope as Parameters<typeof createDerivative>[0]);
 factoryScope.derivative = derivative;
@@ -1707,7 +1707,7 @@ factoryScope.schur = schur;
 // ---------------------------------------------------------------------------
 
 import { createRotate } from '../matrix-functions/shape/rotate.js';
-import { createSylvester } from '../algebra/sylvester.js';
+import { createSylvester } from '../algebra/matrix-equations/sylvester.js';
 
 export const rotate = createRotate(factoryScope as Parameters<typeof createRotate>[0]);
 factoryScope.rotate = rotate;
@@ -1719,7 +1719,7 @@ factoryScope.sylvester = sylvester;
 // Tier 18: factories unlocked by tier 17
 // ---------------------------------------------------------------------------
 
-import { createLyap } from '../algebra/lyap.js';
+import { createLyap } from '../algebra/matrix-equations/lyap.js';
 
 export const lyap = createLyap(factoryScope as Parameters<typeof createLyap>[0]);
 factoryScope.lyap = lyap;

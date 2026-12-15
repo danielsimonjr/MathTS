@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { NoClosedFormError } from '../src/cas/no-closed-form.js';
+import { NoClosedFormError } from '../src/cas/symbolic-core/no-closed-form.js';
 import {
   summation,
   symbolicProduct,

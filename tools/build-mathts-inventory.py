@@ -151,7 +151,7 @@ def extract_class_methods(content, class_name):
         ):
             continue
         methods.append(name)
-    return list(set(methods))
+    return sorted(set(methods))
 
 
 def build_metadata():
@@ -341,7 +341,7 @@ def build_synced_factories():
         }.get(cat, funcs_dir / cat)
         if not cat_dir.exists():
             continue
-        files = list(cat_dir.rglob("*.ts"))
+        files = sorted(cat_dir.rglob("*.ts"))
         factories = []
         total_lines = 0
         for f in files:

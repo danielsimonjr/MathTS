@@ -4,7 +4,7 @@ import {
   polynomialPart,
   factorDenominator,
   partialFractions,
-} from '../src/cas/rational-integrate.js';
+} from '../src/cas/integration/rational-integrate.js';
 
 // Evaluate the PF decomposition numerically and compare to remainder/denom.
 function pfValue(terms: ReturnType<typeof partialFractions>, x: number): number {

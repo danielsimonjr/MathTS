@@ -12,9 +12,9 @@
  * @packageDocumentation
  */
 
-export * from './symbolic.js';
+export * from './symbolic-core/symbolic.js';
 
-export { symbolicIntegral } from './integration.js';
+export { symbolicIntegral } from './integration/symbolic-integral.js';
 
 // First-order uncertainty propagation: it evaluates expressions with the
 // evaluator (`factories/evaluate.ts`) and differentiates them symbolically, so it
@@ -24,4 +24,4 @@ export {
   type UncertaintyExpression,
   type UncertaintyPropagationOptions,
   type UncertaintyPropagationResult,
-} from './propagate-uncertainty.js';
+} from './symbolic-core/propagate-uncertainty.js';

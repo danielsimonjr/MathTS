@@ -16,7 +16,7 @@ import {
   toRadicals,
   PolynomialDegreeError,
 } from '../src/index.js';
-import { integratePolynomial } from '../src/cas/rational-integrate.js';
+import { integratePolynomial } from '../src/cas/integration/rational-integrate.js';
 import { coefficientTexts, renderPolynomial } from '../src/typed/polynomial/render.js';
 import { polyFromExpression, polyToString } from '../src/typed/polynomial/ideal.js';
 import {
@@ -265,7 +265,7 @@ describe('#887 one canonical polynomial form', () => {
 
     it('casSimplify and the factory simplify reach the polynomial through expand', () => {
       // tryPolynomialCanonicalForm calls expand and factor; casSimplify, simplify (algebra) and
-      // the factory simplify (algebra/simplify.ts) all call tryPolynomialCanonicalForm.
+      // the factory simplify (algebra/symbolic/simplify.ts) all call tryPolynomialCanonicalForm.
       expect(casSimplify('3+2*x+x^2')).toBe('x^2 + 2*x + 3');
       expect(casSimplify('x^2+x^2+3')).toBe('2*x^2 + 3');
       expect(String(simplify('3 + x^2 + 2*x'))).toBe('x ^ 2 + 2 * x + 3');

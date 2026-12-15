@@ -8,7 +8,7 @@ import {
   parzenWindow,
   exponentialWindow,
   getWindow,
-} from '../src/signal/windows-extra.js';
+} from '../src/signal/windows-waveforms/windows.js';
 import { windowFunction } from '../src/typed/signal.js';
 
 describe('extra windows', () => {

@@ -145,14 +145,27 @@ export {
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
-export { firls, remez, savgol, wiener, deconvolve } from '../signal/fir-smoothing.js';
-export { zpk2sos, sosfilt, bilinear } from '../signal/iir-design.js';
+export { firls, remez, savgol, wiener, deconvolve } from '../signal/filters/fir-smoothing.js';
+export { zpk2sos, sosfilt, bilinear } from '../signal/filters/iir-design.js';
 export { chirpZExpression as chirpZTransform } from './expression-adapters/chirp-z-expression.js';
-export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
-export { findPeaks, peakWidths, csd, coherence, stft, istft } from '../signal/spectral-peaks.js';
+export { cwt, idwt, wavedec, waverec } from '../signal/wavelets/wavelet-transforms.js';
+export {
+  findPeaks,
+  peakWidths,
+  csd,
+  coherence,
+  stft,
+  istft,
+} from '../signal/spectral/spectral-peaks.js';
 export { typedSignal } from './signal.js';
 
-export { chirp, squareWave, sawtooth, gaussPulse, sweepPoly } from '../signal/waveforms.js';
+export {
+  chirp,
+  squareWave,
+  sawtooth,
+  gaussPulse,
+  sweepPoly,
+} from '../signal/windows-waveforms/waveforms.js';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
 export * from './bitwise.js';
@@ -193,20 +206,20 @@ export { typedSpecial } from './special.js';
 export * from './distributions.js';
 export { mvnPdf } from '../statistics/distributions/mvn.js';
 export { dirichletPdf } from '../statistics/distributions/multivariate-sampling.js';
-export { pFq } from '../special/hypergeometric.js';
+export { pFq } from '../special/integrals-and-elliptic/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
 export { workerKernel } from './fast-paths/worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
 export { knnClassify, knnRegress } from '../ml/dbscan-knn.js';
-export { slerp } from '../geometry/geodesy.js';
+export { slerp } from '../geometry/transforms/geodesy.js';
 export {
   rayTriangleIntersect,
   rayPlaneIntersect,
   segmentSegmentClosest,
-} from '../geometry/intersect3d.js';
-export { kdTreeKNN, kdTreeRadius } from '../geometry/point-sets.js';
+} from '../geometry/intersections/intersect3d.js';
+export { kdTreeKNN, kdTreeRadius } from '../geometry/hulls-tessellation/point-sets.js';
 export {
   orient2D,
   orient3D,
@@ -214,7 +227,7 @@ export {
   barycentricCoordinates,
   pointInTriangle,
   polygonIsConvex,
-} from '../geometry/predicates.js';
+} from '../geometry/polygons-predicates/predicates.js';
 export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
@@ -231,7 +244,7 @@ export {
   quaternionExp,
   quaternionPow,
   quaternionFromEuler,
-} from '../geometry/quaternion.js';
+} from '../geometry/transforms/quaternion.js';
 
 export { fftshift, ifftshift, rfft, irfft } from '../composite/fft-helpers.js';
 
@@ -248,7 +261,7 @@ export {
   cumtrapz,
 } from './expression-adapters/sample-reductions.js';
 
-export { clamp, sigmoid } from '../numeric/numeric-extra.js';
+export { clamp, sigmoid } from '../numeric/elementwise-and-fitting/cumulative-and-log-domain.js';
 export { gradient } from './expression-adapters/sample-gradient.js';
 export { funm } from '../numeric/matrix-numerics/complex-matrix-functions.js';
 
@@ -320,7 +333,7 @@ export {
   ss2tf,
   sos2tf,
   cont2discrete,
-} from '../signal/system-response.js';
+} from '../signal/systems/system-response.js';
 
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
@@ -372,10 +385,10 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './expression-adapters/covariance-expressions.js';
 
-export { lfilter } from '../signal/filter-design.js';
+export { lfilter } from '../signal/filters/filter-design.js';
 export { lfilterZi, filtfilt, decimate } from '../composite/signal-filter-extra.js';
 export { fftn } from '../composite/fft-helpers.js';
-export { bsplineFit, bsplineEval } from '../numeric/bspline.js';
+export { bsplineFit, bsplineEval } from '../numeric/elementwise-and-fitting/bspline.js';
 export { dlyap, care, dare } from '../numeric/matrix-numerics/control-equations.js';
 export { orth } from '../composite/linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
@@ -428,7 +441,7 @@ export {
 } from '../graph/community-coloring.js';
 export { spectralClustering, kmeans } from '../composite/clustering-extra.js';
 export { dbscan } from '../ml/dbscan-knn.js';
-export { voronoi } from '../geometry/voronoi.js';
+export { voronoi } from '../geometry/hulls-tessellation/voronoi.js';
 export {
   spearman,
   kendallTau,
@@ -439,17 +452,17 @@ export {
   kendallTauTest,
 } from '../composite/descriptive-stats.js';
 export { linearRegression } from '../statistics/regression/linear-regression.js';
-export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
-export { convexHull } from '../geometry/hull.js';
-export { delaunay } from '../geometry/delaunay.js';
-export { alphaShape } from '../geometry/alpha-shape.js';
-export { sphericalVoronoi } from '../geometry/spherical-voronoi.js';
-export { boundingBox, procrustes } from '../geometry/point-sets.js';
+export { halfspaceIntersection } from '../geometry/intersections/halfspace-intersection.js';
+export { convexHull } from '../geometry/hulls-tessellation/hull.js';
+export { delaunay } from '../geometry/hulls-tessellation/delaunay.js';
+export { alphaShape } from '../geometry/hulls-tessellation/alpha-shape.js';
+export { sphericalVoronoi } from '../geometry/hulls-tessellation/spherical-voronoi.js';
+export { boundingBox, procrustes } from '../geometry/hulls-tessellation/point-sets.js';
 export { fisherExact } from '../statistics/inference/hypothesis-tests.js';
 export { chi2Contingency } from '../statistics/inference/contingency-and-multiple-testing.js';
 export { cochranQ, mcnemar } from '../statistics/inference/noncentral-circular-categorical.js';
 export { acf, detrend, ewma, movingAverage } from '../statistics/regression/timeseries-basics.js';
-export { interpn } from '../numeric/interpn.js';
+export { interpn } from '../numeric/elementwise-and-fitting/interpn.js';
 export { zscore } from '../composite/descriptive-stats.js';
 export { rankdata } from '../statistics/reductions/moments.js';
 export {

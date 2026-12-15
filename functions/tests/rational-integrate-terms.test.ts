@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { integrateRationalFunction } from '../src/cas/rational-integrate.js';
+import { integrateRationalFunction } from '../src/cas/integration/rational-integrate.js';
 import { evaluate } from '../src/index.js';
 const f = (e: string, x: number) => evaluate(e, { x }) as number;
 // central difference of the produced antiderivative

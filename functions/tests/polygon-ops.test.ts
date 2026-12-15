@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { polygonArea, convexHull2D } from '../src/typed/geometry.js';
-import { polygonClip, minkowskiSum, earClipping } from '../src/geometry/polygon-ops.js';
+import {
+  polygonClip,
+  minkowskiSum,
+  earClipping,
+} from '../src/geometry/polygons-predicates/polygon-ops.js';
 
 const square = [
   [0, 0],

@@ -1,7 +1,7 @@
 /**
  * Quaternion module: convention pins, one block for each exported function,
  * and round trips between axis-angle, quaternion, rotation matrix and Euler
- * angles. The conventions are stated in `src/geometry/quaternion.ts`.
+ * angles. The conventions are stated in `src/geometry/transforms/quaternion.ts`.
  */
 import { describe, it, expect } from 'vitest';
 import {

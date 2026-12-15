@@ -3,11 +3,11 @@
  * added to `dwt`/`idwt`/`wavedec`/`waverec`. All reference values were
  * regenerated with PyWavelets 1.8.0 (`pywt.dwt(x, name, mode='periodization')`,
  * `pywt.Wavelet(name).dec_lo` / `.dec_hi` / `.rec_lo` / `.rec_hi`) — see
- * `functions/src/signal/wavelet-filters.ts` for the derivation notes.
+ * `functions/src/signal/wavelets/wavelet-filters.ts` for the derivation notes.
  */
 import { describe, it, expect } from 'vitest';
 import { dwt, idwt, wavedec, waverec } from '../src/index.js';
-import { getWaveletFilters, SUPPORTED_WAVELETS } from '../src/signal/wavelet-filters.js';
+import { getWaveletFilters, SUPPORTED_WAVELETS } from '../src/signal/wavelets/wavelet-filters.js';
 
 const FAMILIES = ['haar', 'db1', 'db2', 'db3', 'db4', 'sym2', 'sym3', 'sym4', 'coif1', 'coif2'];
 

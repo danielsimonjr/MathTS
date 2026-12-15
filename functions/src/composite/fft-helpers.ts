@@ -26,7 +26,10 @@ import {
 import { isMatrix } from '../shared/is.js';
 import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
-import { fftshift as fftshiftGeneric, ifftshift as ifftshiftGeneric } from '../signal/fft.js';
+import {
+  fftshift as fftshiftGeneric,
+  ifftshift as ifftshiftGeneric,
+} from '../signal/transforms/fft.js';
 
 /** Minimal complex shape used to normalize typed-function outputs (number or Complex). */
 interface ComplexLike {

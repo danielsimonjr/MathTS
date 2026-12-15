@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Complex } from '@danielsimonjr/mathts-core';
-import { closedFormRoots, snapRoot } from '../src/cas/closed-form-roots.js';
+import { closedFormRoots, snapRoot } from '../src/cas/equation-solving/closed-form-roots.js';
 
 const complexParts = (r: number | Complex): [number, number] =>
   typeof r === 'number' ? [r, 0] : [r.re, r.im];

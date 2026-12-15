@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Fraction, Complex } from '@danielsimonjr/mathts-core';
-import { taylor, seriesCoefficient } from '../src/cas/symbolic.js';
+import { taylor, seriesCoefficient } from '../src/cas/symbolic-core/symbolic.js';
 
 const center = (v: unknown): number => v as number;
 

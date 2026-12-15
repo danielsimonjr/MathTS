@@ -3,7 +3,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
  * Eigenvalues and eigenvectors of a real symmetric tridiagonal matrix.
  *
  * Internal module (not exported from the package). It serves the Gauss rules of
- * `numeric/quadrature/weighted-gauss-nodes.ts` (Golub–Welsch) and the Mathieu functions of `special/mathieu.ts`:
+ * `numeric/quadrature/weighted-gauss-nodes.ts` (Golub–Welsch) and the Mathieu functions of `special/wave-and-other/mathieu.ts`:
  *
  * - {@link symTridiagEigenvalues}: every eigenvalue, by the implicit QL method with Wilkinson
  *   shifts (O(n²), ascending order).

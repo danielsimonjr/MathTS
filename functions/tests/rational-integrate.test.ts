@@ -3,7 +3,7 @@ import {
   parseRationalFunction,
   polynomialPart,
   integratePolynomial,
-} from '../src/cas/rational-integrate.js';
+} from '../src/cas/integration/rational-integrate.js';
 
 describe('rational-integrate: parse + polynomial part', () => {
   it('parses a rational function to integer numer/denom', () => {

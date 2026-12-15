@@ -4,7 +4,7 @@
  * There are two typed surfaces over the SAME roll algorithm:
  *   - the PUBLIC `number[]` contract (`../../src/signal/fft-helpers.ts`,
  *     re-exported from the package `index.ts`), and
- *   - the generic `<T>` toolkit member (`../../src/signal/fft.ts`), used by the
+ *   - the generic `<T>` toolkit member (`../../src/signal/transforms/fft.ts`), used by the
  *     complex-FFT toolkit and its own tests.
  *
  * After the dedup consolidation (one `rollBy` algorithm, two thin typed
@@ -20,7 +20,7 @@ import {
 import {
   fftshift as fftshiftGeneric,
   ifftshift as ifftshiftGeneric,
-} from '../../src/signal/fft.js';
+} from '../../src/signal/transforms/fft.js';
 
 // Shared corpus: even and odd lengths (the floor/ceil split only matters for odd
 // lengths), plus empty and single-element edge cases.

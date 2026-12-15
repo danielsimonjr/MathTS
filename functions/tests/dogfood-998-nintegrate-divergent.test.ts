@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { nintegrate } from '../src/typed/numeric.js';
-import { integrate } from '../src/cas/symbolic.js';
+import { integrate } from '../src/cas/symbolic-core/symbolic.js';
 import { quad } from '../src/numeric/quadrature/adaptive-quad.js';
 import {
   dblquad,

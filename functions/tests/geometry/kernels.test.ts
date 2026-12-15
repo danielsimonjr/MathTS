@@ -61,7 +61,7 @@ function flat(rowsM: Arr[]): Arr {
   return out;
 }
 
-/** The `length` formula of geometry/quaternion.ts, inlined as the oracle. */
+/** The `length` formula of geometry/transforms/quaternion.ts, inlined as the oracle. */
 function lengthOracle(v: Arr): number {
   let s = 0;
   for (const x of v) s += x * x;
