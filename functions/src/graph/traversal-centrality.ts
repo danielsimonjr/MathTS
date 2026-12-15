@@ -5,7 +5,7 @@ import { vertexStatistic } from './vertex-results.js';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 /**
  * Graph Traversal, All-Pairs Shortest Paths, and Distance-Based Centrality
  *

@@ -19,7 +19,7 @@ import {
   NATIVE_MATRIX_THRESHOLD,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { createIndexClass } from '@danielsimonjr/mathts-core/factory-substrate';
-import { matrixFromVectorList } from '../src/matrix-functions/from-vectors.js';
+import { matrixFromVectorList } from '../src/matrix-functions/builders/from-vectors.js';
 
 type SparseMatrix = {
   storage(): string;

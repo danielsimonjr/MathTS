@@ -1,6 +1,6 @@
 /**
  * numpy.fft-style helpers built on top of the package's own exported `fft`/`ifft`
- * (the typed-function factories in `../matrix-functions/fft.ts` / `../matrix-functions/ifft.ts`, wired
+ * (the typed-function factories in `../matrix-functions/spectral/fft.ts` / `../matrix-functions/spectral/ifft.ts`, wired
  * as the public `fft`/`ifft` in `../factories/index.ts`). Those already handle
  * non-power-of-2 lengths correctly (via chirp-z transform), so the helpers here
  * never need to zero-pad.

@@ -3,7 +3,7 @@ import { quantileSeq, bignumber, matrix, fraction, unit } from '../src/factories
 import {
   quantileOfSorted,
   type NumpyQuantileMethod,
-} from '../src/statistics/quantile-numpy-methods.js';
+} from '../src/statistics/reductions/quantile-numpy-methods.js';
 import { evaluate } from '../src/factories/evaluate.js';
 
 const q = quantileSeq as (...a: unknown[]) => unknown;

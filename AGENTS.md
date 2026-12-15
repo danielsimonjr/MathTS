@@ -63,11 +63,11 @@ them: `functions/src/signal/{fft,conv}.ts` and `core/src/decimal/engine/decimal.
 
 > ⚠️ **There are THREE different `fft`s in this repo. Know which one you are touching.**
 >
-> | symbol                     | where                                                    | who reaches it                                                                  |
-> | -------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
-> | `fft` (**the public one**) | `functions/src/matrix-functions/fft.ts` (mathjs factory) | `import { fft } from '@danielsimonjr/mathts-functions'`                         |
-> | `parallelFFT`              | `functions/src/typed/signal.ts`                          | exported as `parallelFFT`; Float64Array in/out; routes to the GPU when opted in |
-> | `fft` (**not exported**)   | `functions/src/signal/fft.ts`                            | internal — backs `conv.ts` only                                                 |
+> | symbol                     | where                                                             | who reaches it                                                                  |
+> | -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+> | `fft` (**the public one**) | `functions/src/matrix-functions/spectral/fft.ts` (mathjs factory) | `import { fft } from '@danielsimonjr/mathts-functions'`                         |
+> | `parallelFFT`              | `functions/src/typed/signal.ts`                                   | exported as `parallelFFT`; Float64Array in/out; routes to the GPU when opted in |
+> | `fft` (**not exported**)   | `functions/src/signal/fft.ts`                                     | internal — backs `conv.ts` only                                                 |
 >
 > All three now share one core: **`functions/src/signal/fft-core-f64.ts`**. Optimising the wrong
 > one and publishing a claim about it is a mistake that has already been made here — verify with

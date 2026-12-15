@@ -10,7 +10,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { DenseMatrix, lu, matrixSchur } from '@danielsimonjr/mathts-matrix';
 import { inv as _invRaw, eigs as _eigsRaw, qr as _qrRaw } from '../factories/index.js';
 import { multiply as _multiplyRaw } from '@danielsimonjr/mathts-arithmetic/internal';
@@ -77,7 +77,7 @@ export function generalizedEig(
   return _eigs(M);
 }
 
-export { tril, triu } from '../matrix-functions/triangular-part.js';
+export { tril, triu } from '../matrix-functions/shape/triangular-part.js';
 
 /**
  * Vandermonde matrix of `x`: column `j` is `xᵢ` to a power. With `increasing`

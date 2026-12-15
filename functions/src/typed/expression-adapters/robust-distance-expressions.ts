@@ -1,6 +1,10 @@
 /** Statistical expression overloads pass matrix samples intact to their native kernels. */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { ecdf, energyDistance, wassersteinDistance } from '../../statistics/distances.js';
+import {
+  ecdf,
+  energyDistance,
+  wassersteinDistance,
+} from '../../statistics/association/distances.js';
 import {
   gstd,
   gzscore,
@@ -8,7 +12,7 @@ import {
   pmean,
   siegelSlopes,
   theilSen,
-} from '../../statistics/robust-stats.js';
+} from '../../statistics/regression/robust-stats.js';
 
 const gstdExpression = mathTyped('gstd', { any: gstd, 'any, Object': gstd });
 const gzscoreExpression = mathTyped('gzscore', { any: gzscore, 'any, Object': gzscore });

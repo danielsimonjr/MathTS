@@ -3,7 +3,7 @@ import { multipleComparison, multipleTest } from '../src/index.js';
 
 /**
  * `multipleComparison` (`typed/hypothesis.ts`) and `multipleTest`
- * (`statistics/inference-extra.ts`) were two independent implementations of the
+ * (`statistics/inference/contingency-and-multiple-testing.ts`) were two independent implementations of the
  * identical Bonferroni/Holm/Benjamini-Hochberg p-value correction. They now
  * share one algorithm (`multipleComparison` delegates to `multipleTest`); this
  * test locks that the two public names stay in lockstep and pins a known

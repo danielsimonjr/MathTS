@@ -30,7 +30,7 @@ import {
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../shared/limits.js';
@@ -217,7 +217,7 @@ type FftResultPromise = Promise<{ real: Float64Array; imag: Float64Array; origin
  * Return shape (both signatures): `{ real: Float64Array, imag: Float64Array, originalLength: number }`.
  * `real` and `imag` have length `nextPowerOf2(n)` (zero-padded when `n` is not a power of two).
  * `originalLength` is the input length `n`. This is not NumPy's length-n `np.fft.fft`; the
- * factory `fft` in `functions/src/matrix-functions/fft.ts` is the length-n `Complex[]` transform.
+ * factory `fft` in `functions/src/matrix-functions/spectral/fft.ts` is the length-n `Complex[]` transform.
  * `parallelIFFT` of this object inverts the padded spectrum, so the first `originalLength`
  * samples of `.real` recover a real input.
  */

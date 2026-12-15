@@ -34,7 +34,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { mulberry32 } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../shared/limits.js';
 import {

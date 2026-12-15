@@ -4,7 +4,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 /**
  * Graph Coloring, Cliques, Community Detection, Katz Centrality, Isomorphism
  *

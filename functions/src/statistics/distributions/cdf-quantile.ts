@@ -1,0 +1,128 @@
+/**
+ * Standalone distribution CDF / quantile functions (Wave B / bridge C4).
+ *
+ * The distribution *objects* (`normalDist(μ,σ)`, `chiSquaredDist(k)`, …) already
+ * expose `.cdf`/`.quantile`/`.pdf` — backed by the accurate `betainc`/`gammainc`/
+ * `erfcScalar` primitives. These free functions are thin wrappers giving the
+ * SciPy-style standalone surface (`chi2.cdf(x, k)` → `chiSquaredCDF(x, k)`) and the
+ * quantile symmetry the gap analysis flagged (`normalCDF` existed; `normalQuantile`
+ * did not). No distribution math is re-implemented here.
+ */
+import {
+  normalDist as normal,
+  tDist as studentT,
+  chiSquaredDist as chiSquared,
+  fDist as fisherF,
+  gammaDist as gammaD,
+  type GammaDistOptions,
+  betaDist as betaD,
+} from '../../typed/dist-objects.js';
+import { betaincScalar, gammaincpScalar } from '../../wasm/special/scalars.js';
+
+/** True when any argument is NaN. The distribution constructors throw on a NaN parameter. */
+function nanIn(...xs: number[]): boolean {
+  return xs.some((x) => Number.isNaN(x));
+}
+
+/** Standard (or general) normal quantile (inverse CDF). */
+export const normalQuantile = (p: number, mu = 0, sigma = 1): number =>
+  normal(mu, sigma).quantile(p);
+
+/** Student-t CDF and quantile with `df` degrees of freedom. */
+export const studentTCDF = (x: number, df: number): number => studentT(df).cdf(x);
+export const studentTQuantile = (p: number, df: number): number =>
+  nanIn(p, df) ? NaN : studentT(df).quantile(p);
+
+/** Chi-squared PDF / CDF / quantile with `df` degrees of freedom. */
+export const chiSquaredCDF = (x: number, df: number): number => chiSquared(df).cdf(x);
+export const chiSquaredQuantile = (p: number, df: number): number => chiSquared(df).quantile(p);
+
+/**
+ * Chi-square survival function P(X > x) with `df` degrees of freedom, computed directly
+ * in the tail as Q(df/2, x/2). `1 - chiSquaredCDF(x, df)` rounds a far tail to 0.
+ */
+export const chiSquaredSF = (x: number, df: number): number => {
+  if (!(df > 0) || Number.isNaN(x)) return NaN;
+  if (x <= 0) return 1;
+  return gammaincpScalar(df / 2, x / 2);
+};
+
+/** F-distribution CDF / quantile with `d1`, `d2` degrees of freedom. */
+export const fCDF = (x: number, d1: number, d2: number): number => fisherF(d1, d2).cdf(x);
+export const fQuantile = (p: number, d1: number, d2: number): number =>
+  nanIn(p, d1, d2) ? NaN : fisherF(d1, d2).quantile(p);
+
+/**
+ * F survival function P(X > x) with `d1`, `d2` degrees of freedom, computed directly
+ * in the tail as I_{d2/(d2 + d1·x)}(d2/2, d1/2). `1 - fCDF(x, d1, d2)` rounds a far
+ * tail to 0.
+ */
+export const fSF = (x: number, d1: number, d2: number): number => {
+  if (!(d1 > 0) || !(d2 > 0) || Number.isNaN(x)) return NaN;
+  if (x <= 0) return 1;
+  if (x === Number.POSITIVE_INFINITY) return 0;
+  return betaincScalar(d2 / 2, d1 / 2, d2 / (d2 + d1 * x));
+};
+
+/**
+ * Gamma CDF / quantile (shape `k`, rate `θ⁻¹`).
+ * A non-finite argument returns NaN. `gammaDist` throws on invalid parameters;
+ * this free function keeps the plain-scalar NaN contract.
+ */
+export const gammaCDF = (x: number, shape: number, rate: number | GammaDistOptions = 1): number =>
+  !Number.isFinite(shape) || (typeof rate === 'number' && !Number.isFinite(rate)) || Number.isNaN(x)
+    ? NaN
+    : gammaD(shape, rate).cdf(x);
+export const gammaQuantile = (
+  p: number,
+  shape: number,
+  rate: number | GammaDistOptions = 1
+): number =>
+  nanIn(p, shape) || (typeof rate === 'number' && Number.isNaN(rate))
+    ? NaN
+    : gammaD(shape, rate).quantile(p);
+
+/** Beta CDF / quantile with shape parameters `a`, `b`. */
+export const betaCDF = (x: number, a: number, b: number): number => betaD(a, b).cdf(x);
+export const betaQuantile = (p: number, a: number, b: number): number => betaD(a, b).quantile(p);
+
+// --- Distribution breadth (Wave D): closed-form heavy-tail / location families ---
+
+/** Cauchy (Lorentz) PDF / CDF / quantile — location `x0`, scale `gamma`. */
+export const cauchyPDF = (x: number, x0 = 0, gamma = 1): number =>
+  1 / (Math.PI * gamma * (1 + ((x - x0) / gamma) ** 2));
+export const cauchyCDF = (x: number, x0 = 0, gamma = 1): number =>
+  0.5 + Math.atan((x - x0) / gamma) / Math.PI;
+export const cauchyQuantile = (p: number, x0 = 0, gamma = 1): number =>
+  x0 + gamma * Math.tan(Math.PI * (p - 0.5));
+
+/** Laplace (double-exponential) PDF / CDF / quantile — location `mu`, scale `b`. */
+export const laplacePDF = (x: number, mu = 0, b = 1): number =>
+  Math.exp(-Math.abs(x - mu) / b) / (2 * b);
+export const laplaceCDF = (x: number, mu = 0, b = 1): number =>
+  x < mu ? 0.5 * Math.exp((x - mu) / b) : 1 - 0.5 * Math.exp(-(x - mu) / b);
+export const laplaceQuantile = (p: number, mu = 0, b = 1): number =>
+  p < 0.5 ? mu + b * Math.log(2 * p) : mu - b * Math.log(2 - 2 * p);
+
+/** Logistic PDF / CDF / quantile — location `mu`, scale `s`. */
+export const logisticPDF = (x: number, mu = 0, s = 1): number => {
+  const e = Math.exp(-(x - mu) / s);
+  return e / (s * (1 + e) ** 2);
+};
+export const logisticCDF = (x: number, mu = 0, s = 1): number => 1 / (1 + Math.exp(-(x - mu) / s));
+export const logisticQuantile = (p: number, mu = 0, s = 1): number =>
+  mu + s * Math.log(p / (1 - p));
+
+/**
+ * Two-sided p-value of a Student-t statistic `t` with `df` degrees of freedom,
+ * computed DIRECTLY in the tail as the regularized incomplete beta
+ * `I_{df/(df+t²)}(df/2, 1/2)`. `2·(1 − studentTCDF(|t|, df))` rounds a far
+ * tail to 0, and a steep regression's slope test IS that tail.
+ */
+export function studentTTwoSidedP(t: number, df: number): number {
+  if (!(df > 0)) return NaN;
+  if (Number.isNaN(t)) return NaN;
+  if (!Number.isFinite(t)) return 0;
+  if (t === 0) return 1;
+  return betaincScalar(df / 2, 0.5, df / (df + t * t));
+}

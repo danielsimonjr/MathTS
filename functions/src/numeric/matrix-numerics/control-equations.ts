@@ -4,7 +4,7 @@ import type { VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../../matrix-functions/native-matrix-rows.js';
+} from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
 
 /**

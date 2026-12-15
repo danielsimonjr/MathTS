@@ -9,7 +9,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { fft, ifft, fft2, ifft2, complex, type ComplexNumber } from './fft.js';
 
 /**

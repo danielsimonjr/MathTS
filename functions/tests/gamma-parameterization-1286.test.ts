@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gammaCDF, gammaQuantile } from '../src/statistics/distribution-functions.js';
+import { gammaCDF, gammaQuantile } from '../src/statistics/distributions/cdf-quantile.js';
 import { gammaDist } from '../src/typed/dist-objects.js';
 import { gammaPDF } from '../src/typed/distributions.js';
 

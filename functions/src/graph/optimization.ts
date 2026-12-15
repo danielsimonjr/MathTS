@@ -2,7 +2,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Graph Optimization — Max-Flow/Min-Cut, A* Search, Hungarian Assignment

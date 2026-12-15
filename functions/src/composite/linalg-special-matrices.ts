@@ -8,7 +8,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
 

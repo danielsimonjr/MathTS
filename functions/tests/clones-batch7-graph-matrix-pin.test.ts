@@ -24,9 +24,9 @@ import { fft, ifft } from '../src/index.js';
 import { kdTreeKNN } from '../src/geometry/point-sets.js';
 import { knnClassify, rankNearest } from '../src/ml/dbscan-knn.js';
 import { renderCoeffTimes } from '../src/cas/render-coeff-times.js';
-import { complexToInterleaved } from '../src/matrix-functions/complex-to-interleaved.js';
-import { slice2d } from '../src/matrix-functions/slice-2d.js';
-import { buildSparseCscFromEntries } from '../src/matrix-functions/sparse-csc-tail.js';
+import { complexToInterleaved } from '../src/matrix-functions/spectral/complex-to-interleaved.js';
+import { slice2d } from '../src/matrix-functions/shape/slice-2d.js';
+import { buildSparseCscFromEntries } from '../src/matrix-functions/builders/sparse-csc-from-entries.js';
 
 type MatrixLike = { size(): number[]; subset(index: unknown): unknown; valueOf?: () => unknown };
 type TestMatrixCtor = (data: unknown[][]) => MatrixLike;

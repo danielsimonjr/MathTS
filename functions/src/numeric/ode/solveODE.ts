@@ -263,7 +263,7 @@ function _inlineLuSolve(A: number[][], b: number[]): number[] {
  * tiny iteration matrices typical of stiff ODEs (n = 1–3 across the whole test corpus) the inline
  * elimination is 1.8×–8× faster — the matrix `DenseMatrix`/`lu()` allocation overhead dwarfs the
  * trivial O(n³) factorisation. Factor-once via the matrix primitive only overtakes it at n ≈ 8
- * (up to 4× faster by n = 40), the same crossover the `matrix-functions/native-accel.ts` `det`/`inv`
+ * (up to 4× faster by n = 40), the same crossover the `matrix-functions/acceleration/native-det-eigs.ts` `det`/`inv`
  * fast-paths use. So we keep inline below and route above.
  */
 const LU_ROUTE_THRESHOLD = 8;

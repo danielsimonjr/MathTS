@@ -10,7 +10,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixResult, matrixVector, type OutputMatrix } from '../shared/vector-transform.js';
 import type { VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
