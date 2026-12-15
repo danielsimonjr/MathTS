@@ -11,8 +11,9 @@
  * KNOWN DIVERGENCE: `initial()` existed ONLY in expression's copy (dead code
  * there too — unused outside its own definition). Moved here and re-exported
  * from `expression/src/utils/array.ts`'s shim only (functions never had it —
- * the shim's back-compat surface matches each package's ORIGINAL export list,
- * not an invented new one).
+ * the shim's back-compat surface matched each package's ORIGINAL export list,
+ * not an invented new one). That shim was deleted in #2757 PR #33; expression
+ * imports from `@danielsimonjr/mathts-core/internal` directly.
  *
  * `IndexError`/`DimensionError` are thrown from here via `../error/IndexError.js`
  * / `../error/DimensionError.js` — internal-only copies scoped to this file (see
@@ -797,8 +798,8 @@ export function last<T>(array: T[]): T {
  *
  * KNOWN DIVERGENCE (Bucket B slice 2): only `expression/src/utils/array.ts` had
  * this; `functions/src/utils/array.ts` never defined it, and it was dead code
- * even in expression (unused outside its own definition). Re-exported from
- * expression's shim only — see the module header.
+ * even in expression (unused outside its own definition). It was re-exported
+ * from expression's shim only (deleted in #2757 PR #33) — see the module header.
  * @param array
  * @returns
  */

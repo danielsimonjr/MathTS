@@ -244,6 +244,15 @@
       "reason": "Each package owns its test security directory.",
       "paths": ["functions/tests/security", "matrix/tests/security"]
     },
+    "serialization": {
+      "reason": "compat/src/serialization holds compat's mathjs JSON serialization (JSON type key, reviver, result set); expression/src/node/serialization holds the node-to-text serializers (the LaTeX and MathML helpers behind toTex and toMathML) (#2757 PR #33). Both turn values into text, one per package; each tests folder mirrors its src folder.",
+      "paths": [
+        "compat/src/serialization",
+        "compat/tests/serialization",
+        "expression/src/node/serialization",
+        "expression/tests/node/serialization"
+      ]
+    },
     "set": {
       "reason": "Embedded help mirrors the set factories.",
       "paths": ["expression/src/embeddedDocs/function/set", "functions/src/set"]
@@ -322,7 +331,6 @@
         "expression/src/embeddedDocs/function/utils",
         "expression/src/node/utils",
         "expression/src/transform/utils",
-        "expression/src/utils",
         "functions/src/utils"
       ]
     },

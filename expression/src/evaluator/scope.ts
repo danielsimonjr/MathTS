@@ -1,4 +1,4 @@
-import { ObjectWrappingMap, PartitionedMap } from '../utils/map.js';
+import { ObjectWrappingMap, PartitionedMap } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Create a new scope which can access the parent scope,

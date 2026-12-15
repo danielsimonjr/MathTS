@@ -1,8 +1,7 @@
-import { hasOwnProperty } from '../utils/object.js';
 import { isExactStorageArray } from './plain-numeric-buffer.js';
 import { isBigNumber, isComplex, isFraction, isMatrix, isResultSet, isUnit } from '../guards/is.js';
 import { EXPRESSION_SCOPE_OMIT } from './scope-denylist.js';
-import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
+import { NATIVE_MATRIX_BRAND, hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Values the expression sandbox may read or call methods on.

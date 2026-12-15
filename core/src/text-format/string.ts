@@ -4,8 +4,9 @@
  * Consolidated onto core (Bucket B, slice 1): `expression/src/utils/string.ts` and
  * `functions/src/utils/string.ts` carried duplicate bodies (mathjs-derived, dead `.ts→.ts`
  * sync residue) for `format`/`stringify`/`compareText`/`escape`. This is the ONE
- * implementation; both packages re-export it via `@danielsimonjr/mathts-core/internal`
- * (see `number.ts`/`object.ts` and the `project-all-libraries-build-on-core` principle).
+ * implementation; both packages import it from `@danielsimonjr/mathts-core/internal`
+ * (see `number.ts`/`object.ts` and the `project-all-libraries-build-on-core` principle;
+ * expression's re-export shim `expression/src/utils/string.ts` was deleted in #2757 PR #33).
  * Proven equivalent to both prior copies via a fast-check property harness
  * (`core/tests/helpers/equivalence.ts`) before the redirect — see
  * `functions/tests/dedup-bucketB-equivalence.test.ts`. `endsWith` is NOT redefined here:

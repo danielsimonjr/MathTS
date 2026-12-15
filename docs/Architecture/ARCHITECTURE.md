@@ -275,14 +275,14 @@ functional end-to-end**: the compiler (an AST interpreter) and evaluator (`evalu
 work. The evaluator uses a sandbox (safe-access helpers in
 `expression/src/sandbox/customs.ts`).
 
-**ScalarNode toolkit** (`expression/src/scalar-structure.ts`, barrel
+**ScalarNode toolkit** (`expression/src/scalar-tree/scalar-structure.ts`, barrel
 `expression/src/index.ts`): `forEachScalar`, `mapScalar`, `scalarSize`,
 `scalarDepth`, `scalarComplexity`, `scalarSymbols`, `scalarCanonical`,
 `scalarCanonicalKey`, `scalarEquals`, and `ScalarComplexityWeights`.
 Canonical keys flatten `+` and `*`, rewrite `a-b` to `a+(-1)*b` and `a/b` to
 `a*b^-1`, and do not constant-fold `^` (for example `2^3` stays a power node).
 
-**Batch scalar compile** (`functions/src/scalar-compile.ts`): `compileScalar`
+**Batch scalar compile** (`functions/src/scalar/scalar-compile.ts`): `compileScalar`
 lowers a `ScalarNode` to a register tape over column `Float64Array`s with a
 per-row validity mask; `compileScalarGradient` extends the same interpreter with
 one gradient lane per parameter (unaries from `DUAL_UNARY_RULES`, explicit `^`
@@ -290,14 +290,14 @@ partials). `fit-scalar.ts` freezes valid rows and fits parameters with
 `levenbergMarquardt`, `bfgs`, or `nelderMead` on compiled residuals and gradients.
 No `eval` / `new Function` and no WASM load.
 
-**Scalar node bridge** (`functions/src/scalar-node-bridge.ts`): `scalarToNode`,
+**Scalar node bridge** (`functions/src/scalar/scalar-node-bridge.ts`): `scalarToNode`,
 `nodeToScalar`, `simplifyScalar`, and `scalarToTex` call the wired node
 constructors and `simplify` / `Node.toTex`; they do not parse a formula string.
 
-**Pareto front** (`functions/src/pareto-front.ts`): `paretoFront`, `scoreFront`,
+**Pareto front** (`functions/src/scalar/pareto-front.ts`): `paretoFront`, `scoreFront`,
 `selectFrontModel` — not `paretoDist`.
 
-**Numerical equivalence** (`functions/src/numeric-equivalence.ts`):
+**Numerical equivalence** (`functions/src/scalar/numeric-equivalence.ts`):
 `numericallyEquivalent` draws sample points with `SeededRng.next`, batch-evaluates
 both `ScalarNode` trees through `compileScalar`, and compares rows with core
 `nearlyEqual`. A `consistent` verdict is evidence, not proof of symbolic equality.

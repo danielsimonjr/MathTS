@@ -10,7 +10,7 @@ export * from './factory/types.js';
 export type { MathNode, StringOptions } from './node/Node.js';
 export type { ParseOptions } from './parsing/parse.js';
 export * from './parsing/keywords.js';
-export * from './operators.js';
+export * from './node/operators.js';
 export * from './parsing/parse.js';
 export * from './parsing/Parser.js';
 export { createParser } from './parsing/parser-factory.js';
@@ -32,7 +32,12 @@ export { EXPRESSION_SCOPE_OMIT } from './evaluator/default-math-scope.js';
 // per-node method; these are the helpers to wrap a node's fragment in a <math>
 // document / report a parse error. (Document/chart/markdown rendering lives in
 // the workbook package, where the .mtsw document model is.)
-export { mathMLDocument, mathMLError, escapeMathML, toMathMLSymbol } from './utils/mathml.js';
+export {
+  mathMLDocument,
+  mathMLError,
+  escapeMathML,
+  toMathMLSymbol,
+} from './node/serialization/mathml.js';
 
 // Node constructors (for bootstrapping parse outside the expression package)
 export { createNode } from './node/Node.js';
@@ -62,14 +67,14 @@ export {
   SCALAR_FUNCTIONS,
   SCALAR_FUNCTION_LOWERING,
   ScalarBuildError,
-} from './scalar-builder.js';
+} from './scalar-tree/scalar-builder.js';
 export type {
   LoweredScalarFn,
   ScalarBuilder,
   ScalarFunctionName,
   ScalarNode,
   ScalarOperator,
-} from './scalar-builder.js';
+} from './scalar-tree/scalar-builder.js';
 export {
   forEachScalar,
   mapScalar,
@@ -80,10 +85,14 @@ export {
   scalarCanonical,
   scalarCanonicalKey,
   scalarEquals,
-} from './scalar-structure.js';
-export type { ScalarComplexityWeights } from './scalar-structure.js';
-export { enumerateScalars, scalarGrammarAccepts } from './scalar-enumerate.js';
-export type { EnumerationBudget, EnumerationStop, ScalarGrammar } from './scalar-enumerate.js';
+} from './scalar-tree/scalar-structure.js';
+export type { ScalarComplexityWeights } from './scalar-tree/scalar-structure.js';
+export { enumerateScalars, scalarGrammarAccepts } from './scalar-tree/scalar-enumerate.js';
+export type {
+  EnumerationBudget,
+  EnumerationStop,
+  ScalarGrammar,
+} from './scalar-tree/scalar-enumerate.js';
 
 // Expression-language transforms (1-based indices/dims, lazy logical operators).
 // Each factory takes its base function as an injected dependency; hosts assemble

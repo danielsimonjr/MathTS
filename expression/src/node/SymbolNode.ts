@@ -1,12 +1,11 @@
 import { EXPRESSION_SCOPE_OMIT } from '../evaluator/default-math-scope.js';
 import { nodeDefaults } from './default-node.js';
-import { escape } from '../utils/string.js';
 import { customsFor } from '../sandbox/customs.js';
 import { factory } from '../factory/factory.js';
-import { toSymbol } from '../utils/latex.js';
-import { toMathMLSymbol } from '../utils/mathml.js';
+import { toSymbol } from './serialization/latex.js';
+import { toMathMLSymbol } from './serialization/mathml.js';
 import type { MathNode } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import { jsonTagged, type JsonTagged, escape } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 

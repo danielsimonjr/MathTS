@@ -1,6 +1,10 @@
 import { isIndex } from '../../guards/is.js';
-import { isEmptyIndex, validateIndex, validateIndexSourceSize } from '../../utils/array.js';
-import { DimensionError } from '@danielsimonjr/mathts-core/internal';
+import {
+  DimensionError,
+  isEmptyIndex,
+  validateIndex,
+  validateIndexSourceSize,
+} from '@danielsimonjr/mathts-core/internal';
 
 /** A Range-like dimension within an Index */
 interface DimensionRange {

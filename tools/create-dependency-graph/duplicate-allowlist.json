@@ -523,12 +523,12 @@
     {
       "names": ["getOperator", "properties"],
       "filesGlob": ["core/src/factory-substrate/expression-operators.ts"],
-      "reason": "mathjs operator-precedence table + lookup, kept local to the functions expression-node helpers; expression/src/operators.ts (left canonical) is the parser's copy. Pinned identical by expression\u2194functions operator tables in their own suites; a divergence here is inert (each package reads its own). 2026-07 dedup campaign, closing tail slice."
+      "reason": "mathjs operator-precedence table + lookup, kept local to the functions expression-node helpers; expression/src/node/operators.ts (left canonical) is the parser's copy. Pinned identical by expression\u2194functions operator tables in their own suites; a divergence here is inert (each package reads its own). 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["printTemplate"],
       "filesGlob": ["functions/src/utils/print.ts"],
-      "reason": "mathjs print-template helper, kept local to the functions print path; expression/src/utils/print.ts (left canonical) is the expression copy. Distinct consumers. 2026-07 dedup campaign, closing tail slice."
+      "reason": "mathjs print-template helper, kept local to the functions print path; expression/src/transform/callbacks/print.ts (left canonical) is the expression copy. Distinct consumers. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": [

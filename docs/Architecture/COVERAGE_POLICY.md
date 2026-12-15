@@ -87,10 +87,13 @@ WASM integration suite invoked by `npm run test:wasm:integration`
 
 ### `synced_expression_utils`
 
-**What it covers:** `expression/src/transform/**`. The corresponding
-`expression/src/utils/` directory already has its own direct test
-files (`utils-array.test.ts`, `utils-bignumber-formatter.test.ts`,
-etc.); only the transforms remain in this bucket.
+**What it covers:** `expression/src/transform/**`. The helpers of the
+former `expression/src/utils/` directory have their own direct test
+files: #2757 PR #33 deleted the re-export shims of core, and their tests
+(`utils-array.test.ts`, `utils-number.test.ts`, etc.) test the core helpers
+in `core/tests/`; the LaTeX and MathML serializers moved to
+`expression/src/node/serialization/` with their tests. Only the transforms
+remain in this bucket.
 
 **Why it isn't direct-tested:** synced. Exercised transitively by
 the parser, evaluator, and node tests (every AST node has its own

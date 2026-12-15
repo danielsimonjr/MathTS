@@ -5,13 +5,12 @@ import {
   isOperatorNode,
   isFunctionNode,
 } from '../guards/is.js';
-import { escapeMathML } from '../utils/mathml.js';
+import { escapeMathML } from './serialization/mathml.js';
 
 import { keywords } from '../parsing/keywords.js';
-import { deepStrictEqual } from '../utils/object.js';
+import { deepStrictEqual, createMap } from '@danielsimonjr/mathts-core/internal';
 import { factory } from '../factory/factory.js';
 import { markMathjsPolicyNode } from '../sandbox/customs.js';
-import { createMap } from '../utils/map.js';
 import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
 
 // Type definitions

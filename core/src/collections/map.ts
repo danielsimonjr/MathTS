@@ -26,9 +26,10 @@
  *    semantically sensible default for a "scope" map keyed by variable names.
  *
  * `toObject` existed ONLY in expression's copy (consumed by `expression/src/parsing/Parser.ts`);
- * functions never had it and doesn't need it, so it is re-exported from expression's
- * shim only — the shims preserve each package's ORIGINAL export list, not an
- * invented new one.
+ * functions never had it and doesn't need it, so it was re-exported from expression's
+ * shim only — the shims preserved each package's ORIGINAL export list, not an
+ * invented new one. That shim was deleted in #2757 PR #33; `Parser.ts` imports
+ * `toObject` from `@danielsimonjr/mathts-core/internal` directly.
  */
 import { getSafeProperty, isSafeProperty, setSafeProperty } from '../type-guards/customs.js';
 import { isMap, isObject } from '../type-guards/is.js';

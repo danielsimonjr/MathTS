@@ -190,7 +190,7 @@ forbidden-function blocklist: `import`, `createUnit`, `evaluate`, `parse`,
 
 ## Operators & Precedence
 
-`expression/src/operators.ts`:
+`expression/src/node/operators.ts`:
 
 | Export              | Signature                                                 | Description                                       |
 | ------------------- | --------------------------------------------------------- | ------------------------------------------------- |

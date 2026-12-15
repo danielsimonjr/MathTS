@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createSubScope } from '../../src/evaluator/scope.js';
-import { PartitionedMap } from '../../src/utils/map.js';
+import { PartitionedMap } from '@danielsimonjr/mathts-core/internal';
 
 // ---------------------------------------------------------------------------
 // createSubScope
