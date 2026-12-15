@@ -90,7 +90,7 @@ WASM integration suite invoked by `npm run test:wasm:integration`
 **What it covers:** `expression/src/transform/**`. The helpers of the
 former `expression/src/utils/` directory have their own direct test
 files: #2757 PR #33 deleted the re-export shims of core, and their tests
-(`utils-array.test.ts`, `utils-number.test.ts`, etc.) test the core helpers
+(`array.test.ts`, `number.test.ts`, etc.) test the core helpers
 in `core/tests/`; the LaTeX and MathML serializers moved to
 `expression/src/node/serialization/` with their tests. Only the transforms
 remain in this bucket.
