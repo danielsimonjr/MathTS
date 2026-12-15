@@ -28,7 +28,7 @@
  * Mathieu family) in `functions/tests/gap-special-mathieu-oracle.test.ts`.
  *
  * These follow the same plain-exported-function pattern as `wave-functions.ts`
- * and `niche.ts` — pure real-valued `number`-in/`number`-out math.
+ * and `polylog-struve-kelvin-barnes.ts` — pure real-valued `number`-in/`number`-out math.
  *
  * @packageDocumentation
  */

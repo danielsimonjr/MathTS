@@ -3,7 +3,7 @@
  * transcendent, the parabolic-cylinder function D_ν, and the regular Coulomb
  * wave function F_L.
  *
- * These follow the same plain-exported-function pattern as `niche.ts` and
+ * These follow the same plain-exported-function pattern as `polylog-struve-kelvin-barnes.ts` and
  * `hypergeometric.ts` — pure real-valued `number -> number` math with no
  * typed-function array/WASM dispatch overloads. Each is oracle-pinned against
  * `mpmath` (dps=30) in `functions/tests/gap-special-wave-oracle.test.ts`.

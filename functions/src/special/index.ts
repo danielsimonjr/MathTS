@@ -8,7 +8,7 @@ export {
   kelvinBer,
   kelvinBei,
   barnesG,
-} from './wave-and-other/niche.js';
+} from './wave-and-other/polylog-struve-kelvin-barnes.js';
 export {
   siegelZ,
   riemannSiegelZ,
