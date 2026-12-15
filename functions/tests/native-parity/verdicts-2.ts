@@ -380,7 +380,7 @@ export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
   'doc|bigint-config#2: "7 / 2"': BIGINT_QUOTIENT,
   'doc|numbers#7: "1e309"': v(
     'native-stricter',
-    'pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parse.ts); mathjs documents Infinity'
+    'pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parsing/parse.ts); mathjs documents Infinity'
   ),
   'doc|numbers#8: "-1e309"': v('native-stricter', 'as 1e309'),
   'doc|evaluate-in-expr#0: "evaluate(\\"2 + 3\\")"': SANDBOX,

@@ -23,7 +23,7 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { getDefaultMathScope } from '../default-math-scope.js';
+import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
 import { nodeBaseFor } from './default-node.js';
 import { createAccessorNode } from './AccessorNode.js';
 import { createArrayNode } from './ArrayNode.js';
@@ -40,7 +40,7 @@ import { createParenthesisNode } from './ParenthesisNode.js';
 import { createRangeNode } from './RangeNode.js';
 import { createRelationalNode } from './RelationalNode.js';
 import { createSymbolNode } from './SymbolNode.js';
-import { ResultSet } from '../ResultSet.js';
+import { ResultSet } from '../evaluator/ResultSet.js';
 
 const math = getDefaultMathScope();
 const isBounded = (value: unknown): boolean => Number.isFinite(Number(value));

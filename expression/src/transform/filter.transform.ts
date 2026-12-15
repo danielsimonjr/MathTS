@@ -1,4 +1,4 @@
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import { applyArrayCallbackTransform } from './utils/prepareTransformArgs.js';
 import { createTransformCallback } from './utils/transformCallback.js';
 

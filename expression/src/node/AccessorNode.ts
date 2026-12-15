@@ -9,9 +9,9 @@ import {
   isObjectNode,
   isParenthesisNode,
   isSymbolNode,
-} from '../utils/is.js';
-import { customsFor } from '../utils/customs.js';
-import { factory } from '../utils/factory.js';
+} from '../guards/is.js';
+import { customsFor } from '../sandbox/customs.js';
+import { factory } from '../factory/factory.js';
 import { accessFactory } from './utils/access.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';

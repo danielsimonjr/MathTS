@@ -331,8 +331,8 @@ From the 2026-05-01 security release. Any change touching these must preserve th
    `matrix/tests/security/wasm-integrity.test.ts`.
 2. **Expression sandbox.** All property/method access in `expression/src/` must
    go through `getSafeProperty`/`setSafeProperty`/`getSafeMethod`
-   (`expression/src/utils/customs.ts`). No direct `obj[name]`. Test:
-   `expression/tests/security/sandbox.test.ts`.
+   (`expression/src/sandbox/customs.ts`). No direct `obj[name]`. Test:
+   `expression/tests/sandbox/sandbox.test.ts`.
 3. **WorkerPool timeout.** `parallel/src/WorkerPool.ts#execute()` `timeoutMs` +
    hung-worker replacement plumbing must stay.
 

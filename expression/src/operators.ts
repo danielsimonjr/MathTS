@@ -17,7 +17,7 @@
 //                  in parentheses
 // latexRightParens: the same for the right argument
 import { hasOwnProperty } from './utils/object.js';
-import { isConstantNode, isParenthesisNode, rule2Node } from './utils/is.js';
+import { isConstantNode, isParenthesisNode, rule2Node } from './guards/is.js';
 
 /**
  * Metadata for a single operator/node identifier in the precedence table.

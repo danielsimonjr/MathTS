@@ -8,8 +8,8 @@ import {
   canDefineProperty,
   traverse,
 } from '../src/utils/object.js';
-import { sortFactories, factory, isFactory } from '../src/utils/factory.js';
-import type { LegacyFactory } from '../src/utils/factory.js';
+import { sortFactories, factory, isFactory } from '../src/factory/factory.js';
+import type { LegacyFactory } from '../src/factory/factory.js';
 
 // ---------------------------------------------------------------------------
 // utils/string.format - BigNumber and Fraction branches
@@ -140,7 +140,7 @@ describe('object utils - extra branches', () => {
 });
 
 // ---------------------------------------------------------------------------
-// utils/factory - sortFactories ordering / circular handling
+// factory/factory - sortFactories ordering / circular handling
 // ---------------------------------------------------------------------------
 describe('factory - sortFactories', () => {
   it('orders factories so dependencies come first', () => {

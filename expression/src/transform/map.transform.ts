@@ -1,5 +1,5 @@
-import { factory } from '../utils/factory.js';
-import { isFunctionAssignmentNode, isSymbolNode } from '../utils/is.js';
+import { factory } from '../factory/factory.js';
+import { isFunctionAssignmentNode, isSymbolNode } from '../guards/is.js';
 import { compileInlineExpression } from './utils/compileInlineExpression.js';
 import { createTransformCallback } from './utils/transformCallback.js';
 

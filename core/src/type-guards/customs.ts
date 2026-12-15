@@ -1,5 +1,5 @@
 /** Property guards shared by ObjectWrappingMap and the dependency factories.
- * The expression sandbox owns its own checks in expression/src/utils/customs.ts.
+ * The expression sandbox owns its own checks in expression/src/sandbox/customs.ts.
  */
 import { hasOwnProperty } from './shared.js';
 

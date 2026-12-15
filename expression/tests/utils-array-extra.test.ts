@@ -10,7 +10,7 @@ import {
   broadcastArrays,
   getArrayDataType,
 } from '../src/utils/array.js';
-import type { Index } from '../src/utils/is.js';
+import type { Index } from '../src/guards/is.js';
 
 const typeOf = (v: unknown): string => (Array.isArray(v) ? 'Array' : typeof v);
 

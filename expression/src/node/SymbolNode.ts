@@ -1,8 +1,8 @@
-import { EXPRESSION_SCOPE_OMIT } from '../default-math-scope.js';
+import { EXPRESSION_SCOPE_OMIT } from '../evaluator/default-math-scope.js';
 import { nodeDefaults } from './default-node.js';
 import { escape } from '../utils/string.js';
-import { customsFor } from '../utils/customs.js';
-import { factory } from '../utils/factory.js';
+import { customsFor } from '../sandbox/customs.js';
+import { factory } from '../factory/factory.js';
 import { toSymbol } from '../utils/latex.js';
 import { toMathMLSymbol } from '../utils/mathml.js';
 import type { MathNode } from './Node.js';

@@ -1,5 +1,5 @@
 import { createTransformCallback } from './utils/transformCallback.js';
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import { applyArrayCallbackTransform } from './utils/prepareTransformArgs.js';
 
 interface TypedFunction<T = unknown> {

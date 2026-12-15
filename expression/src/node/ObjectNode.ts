@@ -1,7 +1,7 @@
 import { nodeDefaults } from './default-node.js';
-import { customsFor } from '../utils/customs.js';
-import { factory } from '../utils/factory.js';
-import { isNode } from '../utils/is.js';
+import { customsFor } from '../sandbox/customs.js';
+import { factory } from '../factory/factory.js';
+import { isNode } from '../guards/is.js';
 import { hasOwnProperty } from '../utils/object.js';
 import { escape, stringify } from '../utils/string.js';
 import { escapeMathML } from '../utils/mathml.js';

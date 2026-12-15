@@ -3,7 +3,7 @@
  * commit BEFORE the Bucket B slice 2 redirect. See `expression-array-original.ts`'s
  * header.
  */
-import { isCollection, isMatrix } from '../../../../expression/src/utils/is.js';
+import { isCollection, isMatrix } from '../../../../expression/src/guards/is.js';
 import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import {
   arraySize,

@@ -15,7 +15,7 @@ import { create as createCompat, all as compatAll } from '../../../src/index.js'
  * Every `it` here is a real failing test on the PR head `0dd7ef6f`, compared against the
  * pinned 15.3.0 oracle. None is skipped. Findings are numbered F1..Fn in the PR body.
  * (Native-only findings — the expression package's exported classes — live in
- * `expression/tests/parity/adversarial-g12-native.test.ts`.)
+ * `expression/tests/public-api/adversarial-g12-native.test.ts`.)
  */
 
 type Compat = ReturnType<typeof createCompat>;

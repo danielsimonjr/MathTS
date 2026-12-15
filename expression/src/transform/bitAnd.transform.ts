@@ -1,4 +1,4 @@
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import { evalShortCircuitBinary } from './utils/shortCircuitBinary.js';
 
 interface Node {

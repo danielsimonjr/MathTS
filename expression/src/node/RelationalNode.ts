@@ -1,10 +1,10 @@
 import { nodeDefaults } from './default-node.js';
 import { getPrecedence } from '../operators.js';
 import { escape } from '../utils/string.js';
-import { customsFor } from '../utils/customs.js';
+import { customsFor } from '../sandbox/customs.js';
 import { latexOperators } from '../utils/latex.js';
 import { escapeMathML, inlineOperator } from '../utils/mathml.js';
-import { factory } from '../utils/factory.js';
+import { factory } from '../factory/factory.js';
 import type { MathNode } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 

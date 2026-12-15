@@ -1,4 +1,4 @@
-import { isIndex } from '../../utils/is.js';
+import { isIndex } from '../../guards/is.js';
 import { isEmptyIndex, validateIndex, validateIndexSourceSize } from '../../utils/array.js';
 import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 
@@ -101,7 +101,7 @@ export function setStringSubset(
   // helpers below only ever touch the structural surface IndexLike declares
   // (size/min/max/isScalar/dimension), and the check above has already established it.
   // The target type is derived from the helper rather than imported by name: `Index` is
-  // declared in expression's utils/is.ts AND in core's, and these helpers come from core
+  // declared in expression's guards/is.ts AND in core's, and these helpers come from core
   // via utils/array.js, so naming it here risks silently picking the wrong one.
   const idx = index as unknown as Parameters<typeof isEmptyIndex>[0];
   if (isEmptyIndex(idx)) {

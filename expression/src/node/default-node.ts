@@ -11,8 +11,8 @@
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { createNode } from './Node.js';
-import { getDefaultMathScope } from '../default-math-scope.js';
-import type { DefaultDependencies } from '../utils/factory.js';
+import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
+import type { DefaultDependencies } from '../factory/factory.js';
 
 type NodeBase = ReturnType<typeof createNode>;
 

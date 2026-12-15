@@ -1,5 +1,5 @@
 import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
-import { isCollection } from '../../utils/is.js';
+import { isCollection } from '../../guards/is.js';
 
 interface EvalNode {
   compile(): { evaluate(scope: unknown): unknown };

@@ -24,7 +24,7 @@
  *     original default, matching `ObjectWrappingMap`/`PartitionedMap`'s own
  *     `K = string` default already shared by both packages).
  *
- * `toObject` is consumed by `expression/src/Parser.ts` and re-exported here;
+ * `toObject` is consumed by `expression/src/parsing/Parser.ts` and re-exported here;
  * `functions` never had it and doesn't get it in its own shim.
  */
 export {

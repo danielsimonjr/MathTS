@@ -1,6 +1,6 @@
 import { nodeDefaults } from './default-node.js';
-import { isNode, isSymbolNode } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
+import { isNode, isSymbolNode } from '../guards/is.js';
+import { factory } from '../factory/factory.js';
 import { getPrecedence } from '../operators.js';
 import type { MathNode } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
