@@ -19,7 +19,7 @@ import {
   popConfigOverlay,
   translateDeprecatedEpsilon,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { enterSeedFrame, exitSeedFrame, reseedProcessRng } from './probability/util/live-rng.js';
+import { enterSeedFrame, exitSeedFrame, reseedProcessRng } from '../probability/rng/live.js';
 
 /**
  * Run `fn` while factories see `overlay` merged on the config proxy stack.

@@ -62,7 +62,7 @@ import {
   ellipticECompleteScalar,
 } from './scalars.js';
 import { wasmPolicyAllows } from '../policy.js';
-import { MAX_BESSEL_J_SWEEP, MAX_RECURRENCE_ORDER, assertArrayWork } from '../../utils/limits.js';
+import { MAX_BESSEL_J_SWEEP, MAX_RECURRENCE_ORDER, assertArrayWork } from '../../shared/limits.js';
 
 /**
  * Element-count threshold above which we attempt the WASM Bessel kernels.

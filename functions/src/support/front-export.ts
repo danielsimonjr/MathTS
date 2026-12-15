@@ -8,8 +8,8 @@
 
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 import { scalarCanonicalKey } from '@danielsimonjr/mathts-expression';
-import { scalarToTex } from './factories/index.js';
-import type { ScoredCandidate } from './scalar/pareto-front.js';
+import { scalarToTex } from '../factories/index.js';
+import type { ScoredCandidate } from '../scalar/pareto-front.js';
 
 const DEFAULT_PRECISION = 6;
 const MAX_PRECISION = 100;

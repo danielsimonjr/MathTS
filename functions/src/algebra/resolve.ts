@@ -7,7 +7,7 @@ import {
   isSymbolNode,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { MathNode } from '../utils/node.js';
+import type { MathNode } from './symbolic/node-types.js';
 
 // Type definitions for resolve
 interface SymbolNodeType extends MathNode {

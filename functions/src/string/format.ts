@@ -1,6 +1,6 @@
 import { formatGeneric as formatString, factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { formatWithOptions } from '../utils/print.js';
+import { formatWithOptions } from './print-format.js';
 
 // Type definitions for format function
 interface FormatDependencies {

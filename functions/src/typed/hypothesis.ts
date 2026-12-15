@@ -54,7 +54,7 @@ import { erfcScalar } from './special.js';
 import { kernelSource } from './parallel-map.js';
 import { studentTQuantile, normalQuantile } from '../statistics/distribution-functions.js';
 import { multipleTest } from '../statistics/inference-extra.js';
-import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
+import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../shared/limits.js';
 import {
   assertNumberScalar,
   collectionSize,
@@ -239,7 +239,7 @@ const HYPOTHESIS_THRESHOLD = 4096;
 /**
  * Maximum number of multinomial draws that the `chiSquareTest` bootstrap makes: the bootstrap
  * count times the total observed count. The loop makes about 1.1e7 draws per second
- * (3e8 draws took 27 s), so 2e8 draws take about 18 s: the limit of `utils/limits.ts` is the order
+ * (3e8 draws took 27 s), so 2e8 draws take about 18 s: the limit of `shared/limits.ts` is the order
  * that returns in about 20 s.
  */
 const CHI_BOOTSTRAP_MAX_DRAWS = 20 * MAX_LOOP_ORDER;

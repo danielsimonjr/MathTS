@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { mulberry32 } from '@danielsimonjr/mathts-core';
 import { normalDist, chiSquaredDist, logNormalDist, tDist } from '../src/typed/dist-objects.js';
-import { gammaSampleRng, normalSampleRng } from '../src/probability/util/gammaSample.js';
+import { gammaSampleRng, normalSampleRng } from '../src/probability/gamma-sample.js';
 
 const SEED = 0xdeadbeef;
 

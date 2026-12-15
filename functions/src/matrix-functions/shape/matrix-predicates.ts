@@ -13,7 +13,7 @@
  * matrix of either family (#1878): before, `isMatrix(DenseMatrix.diagonal([2, 2], [1, 2]))` and
  * `isCollection` of the result of a matrix-package function were false.
  *
- * @module @danielsimonjr/mathts-functions/utils/matrix-predicates
+ * @module @danielsimonjr/mathts-functions/matrix-functions/shape/matrix-predicates
  */
 import {
   isNativeMatrix,
@@ -23,7 +23,7 @@ import {
   type DenseMatrix as NativeDenseMatrix,
   type SparseMatrix as NativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import { isMatrix as isBoxedMatrix } from './is.js';
+import { isMatrix as isBoxedMatrix } from '../../shared/is.js';
 import {
   type Matrix,
   type DenseMatrix,

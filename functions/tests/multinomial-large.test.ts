@@ -9,7 +9,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { multinomial } from '../src/typed/probability.js';
-import { multinomialExact } from '../src/probability/multinomial-exact.js';
+import { multinomialExact } from '../src/combinatorics/multinomial-exact.js';
 import { parse, matrix, bignumber } from '../src/index.js';
 
 const bigFactorial = (n: number): bigint => {

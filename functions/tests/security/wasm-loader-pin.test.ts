@@ -7,7 +7,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
-import { sha384OfBuffer } from '../../src/wasm/integrity.js';
+import { sha384OfBuffer } from '@danielsimonjr/mathts-core/internal';
 import { WasmLoader } from '../../src/wasm/WasmLoader.js';
 import { AS_WASM_PATH } from '../helpers/wasm-spy.js';
 

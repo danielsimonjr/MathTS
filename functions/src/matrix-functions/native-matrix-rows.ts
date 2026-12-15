@@ -4,7 +4,7 @@ import {
   isSparseMatrix,
   type DecompositionMatrixInput,
 } from '@danielsimonjr/mathts-matrix';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 
 type MatrixContainer = Extract<DecompositionMatrixInput, { toArray(): unknown }>;
 

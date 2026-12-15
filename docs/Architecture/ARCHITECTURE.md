@@ -235,8 +235,9 @@ verified to <1e-9 vs mpmath for the special-function kernels (see
   `verifyWasmIntegrity`), packaged-artifact resolution
   (`resolvePackagedWasm` / `defaultWasmLocation`), and `WasmModuleLoader`
   (`load` / cached `loadModule` / `getImports`) are single-sourced here; each
-  package's `wasm/integrity.ts` + `wasm/resolve.ts` re-export the integrity and
-  path helpers and inject their own `import.meta.url`. Node `fs`/`crypto` stay
+  package's `wasm/resolve.ts` re-exports the path helpers and injects its own
+  `import.meta.url`, and matrix's `backends/wasm/integrity.ts` re-exports the integrity
+  helpers. Node `fs`/`crypto` stay
   behind lazy dynamic `import()`, so this stays off core's browser-safe `.` entry.
   The two `WasmLoader` **classes** above remain per-package — they subclass
   `WasmModuleLoader` and keep their Node/browser load arms (where

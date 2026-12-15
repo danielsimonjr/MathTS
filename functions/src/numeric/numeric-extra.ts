@@ -20,7 +20,7 @@ import {
   numberVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 import { sum as _sum } from '@danielsimonjr/mathts-arithmetic/internal';
 
 type Vec = readonly number[] | Float64Array;

@@ -1,6 +1,6 @@
 import { factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { MathNumericType } from '../types.js';
+import type { MathNumericType } from '../shared/types.js';
 
 // Type definitions for intersect
 interface Matrix {

@@ -4,7 +4,7 @@
  * prime-power tests, exact integer roots, digit sums, Collatz and primorial.
  */
 
-import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../utils/limits.js';
+import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../shared/limits.js';
 import { trialFactorize as factorize } from './modular.js';
 import { divisorSigmaBigInt } from '../typed/exact-integers.js';
 

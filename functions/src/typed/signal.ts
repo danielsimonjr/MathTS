@@ -33,7 +33,7 @@ import {
 } from '../matrix-functions/native-matrix-rows.js';
 import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from '../shared/limits.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { PublicParallelFFT } from './public-type-exports.js';
 import { fftCoreFloat64, fftExactFloat64, fftRealCoreFloat64 } from '../signal/fft-core-f64.js';

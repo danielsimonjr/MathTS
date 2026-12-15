@@ -30,7 +30,7 @@ import {
   MAX_LAGUERRE_ORDER,
   MAX_RECURRENCE_ORDER,
   assertArrayWork,
-} from '../utils/limits.js';
+} from '../shared/limits.js';
 import { numberLiteral, registerWorkerKernels } from './worker-kernels.js';
 import {
   _lgamma,
@@ -292,7 +292,7 @@ function hermiteHScalar(n: f64, x: f64): f64 {
   if (ni === 0) return 1;
   if (ni === 1) return 2 * x;
   // The scalar is serialized into worker kernels, so it cannot import the shared limit.
-  // The literal is MAX_RECURRENCE_ORDER of utils/limits.ts. The values leave the double range
+  // The literal is MAX_RECURRENCE_ORDER of shared/limits.ts. The values leave the double range
   // after a few hundred steps, but the sign of H_n(x) oscillates with n (H_1000(1.5) < 0 and
   // H_1001(1.5) < 0 with H_300(10) > 0), so the recurrence runs to the end on a rescaled copy.
   if (ni > 2500000000) {
@@ -339,7 +339,7 @@ function laguerreLScalar(n: f64, x: f64): f64 {
   if (ni === 0) return 1;
   if (ni === 1) return 1 - x;
   // The scalar is serialized into worker kernels, so it cannot import the shared limit.
-  // The literal is MAX_LAGUERRE_ORDER of utils/limits.ts.
+  // The literal is MAX_LAGUERRE_ORDER of shared/limits.ts.
   if (ni > 1000000000) {
     throw new RangeError(`laguerreL: n = ${ni} exceeds the supported maximum of 1000000000`);
   }

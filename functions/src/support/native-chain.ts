@@ -26,9 +26,9 @@ import {
   type ChainInstance,
   factoryChecks as typeGuards,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { Chain, chain as factoryChain } from '../../factories/index.js';
-import { chainableNamespace } from '../../factories/evaluate.js';
-import { help } from '../../help.js';
+import { Chain, chain as factoryChain } from '../factories/index.js';
+import { chainableNamespace } from '../factories/evaluate.js';
+import { help } from './help.js';
 
 /** Names that never become chain methods, and why (see the module comment). */
 const NOT_CHAINED: ReadonlySet<string> = new Set(['isChain']);

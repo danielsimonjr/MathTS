@@ -34,9 +34,9 @@ import {
   lazyExactNumbers,
   stirlingS2BigInt,
 } from './exact-integers.js';
-import { binomialBigInt } from '../probability/bigint-binomial.js';
-import { bellLoop } from '../probability/rounded-loop.js';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { binomialBigInt } from '../combinatorics/bigint-binomial.js';
+import { bellLoop } from '../combinatorics/rounded-loop.js';
+import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
 
 /** Largest n of an exact Bell number: the triangle has n^2 / 2 additions (as the BigNumber path). */
 const BELL_EXACT_MAX = 2000;

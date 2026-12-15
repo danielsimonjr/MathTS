@@ -8,7 +8,12 @@ export {
   isConstantNode,
   isSymbolNode as isVariableNode,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { MathNode, OperatorNode, FunctionNode, ParenthesisNode } from '../../utils/node.js';
+import type {
+  MathNode,
+  OperatorNode,
+  FunctionNode,
+  ParenthesisNode,
+} from '../symbolic/node-types.js';
 
 /**
  * Return true if `x` is a ConstantNode, or a unary OperatorNode whose operand is a

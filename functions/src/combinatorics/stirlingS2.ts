@@ -3,8 +3,8 @@ import {
   type TypedFunction,
   type BigNumberInstance as BigNumber,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isNumber } from '../utils/is.js';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { isNumber } from '../shared/is.js';
+import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
 
 // Type definitions for combinatorics
 type BigNumberType = BigNumber;

@@ -416,7 +416,7 @@ const CHAIN_OTHER_EXTRAS: ReadonlySet<string> = new Set([
 
 /**
  * True for a name that the native `chain` proxies as a method: the rule of
- * `src/type/chain/native-chain.ts` (a function, not a class, not a factory constructor and
+ * `src/support/native-chain.ts` (a function, not a class, not a factory constructor and
  * not `isChain`).
  */
 function isChainableFunction(name: string, value: unknown): boolean {

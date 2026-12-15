@@ -10,7 +10,7 @@
 import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 import { windowFunction } from '../typed/signal.js';
 import { besselIScalar } from '../wasm/special/scalars.js';
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertLoopOrder } from '../shared/limits.js';
 
 /** Window names accepted by {@link getWindow}. */
 export type ExtraWindowName =

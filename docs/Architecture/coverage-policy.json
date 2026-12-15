@@ -23,14 +23,19 @@
         "functions/src/string/",
         "functions/src/geometry/",
         "functions/src/unit-functions/",
-        "functions/src/utils/",
-        "functions/src/type/",
         "functions/src/numeric/"
+      ],
+      "exactPaths": [
+        "functions/src/factories/emitter.ts",
+        "functions/src/numbertheory/isPrime.ts",
+        "functions/src/shared/is.ts",
+        "functions/src/shared/limits.ts",
+        "functions/src/support/native-chain.ts"
       ]
     },
     "synced_wasm_bindings": {
       "label": "Synced WASM binding helpers under functions/src/wasm/",
-      "rationale": "Same sync source as the mathjs categories. Exercised via the active functions/src/wasm/{WasmLoader,integrity,MatrixWasmBridge}.ts files and functions/src/wasm/bitwise/wasm-bridge.ts, all of which DO have direct tests.",
+      "rationale": "Same sync source as the mathjs categories. Exercised via the active functions/src/wasm/WasmLoader.ts and functions/src/wasm/bitwise/wasm-bridge.ts, both of which DO have direct tests.",
       "pathPrefixes": [
         "functions/src/wasm/plain/",
         "functions/src/wasm/matrix/",
@@ -73,7 +78,7 @@
     "type_only_barrels": {
       "label": "Type-only files",
       "rationale": "Pure interface / type declarations with no runtime to exercise. A vitest test would be a no-op.",
-      "exactPaths": ["functions/src/types.ts"]
+      "exactPaths": ["functions/src/shared/types.ts"]
     }
   }
 }

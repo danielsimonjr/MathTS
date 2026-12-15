@@ -1,4 +1,4 @@
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from '../shared/is.js';
 import {
   arraySize,
   factory,

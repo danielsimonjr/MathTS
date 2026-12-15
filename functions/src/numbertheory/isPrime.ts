@@ -1,6 +1,6 @@
 import { deepMap, factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { modPow } from '../numbertheory/modular.js';
+import { modPow } from './modular.js';
 
 // Type definitions for isPrime.
 // Uses MathTS core's BigNumber method names (lessThanOrEqual/lessThan/equals/toBigInt), not

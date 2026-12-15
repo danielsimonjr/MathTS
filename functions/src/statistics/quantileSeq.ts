@@ -5,7 +5,7 @@ import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertLoopOrder } from '../shared/limits.js';
 import { exactOrder } from './numeric-data.js';
 import { isFloatTyped, type FloatTyped } from '@danielsimonjr/mathts-matrix/internal';
 import {

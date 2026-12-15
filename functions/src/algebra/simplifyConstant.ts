@@ -12,9 +12,9 @@ import {
   noFraction,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isComplex, isMatrix } from '../utils/is.js';
+import { isComplex, isMatrix } from '../shared/is.js';
 import { createUtil } from './simplify/util.js';
-import type { MathNode, ConstantNode, ArrayNode, OperatorNode } from '../utils/node.js';
+import type { MathNode, ConstantNode, ArrayNode, OperatorNode } from './symbolic/node-types.js';
 import { fractionNumDen } from '@danielsimonjr/mathts-arithmetic/internal';
 
 /** Core `Fraction` (or compatible) injected by the factory scope */

@@ -4,7 +4,7 @@ import {
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { improveErrorMessage } from './improveErrorMessage.js';
+import { reductionError as improveErrorMessage } from '@danielsimonjr/mathts-matrix/internal';
 
 interface MatrixType {
   forEach(callback: (value: unknown) => void, skipZeros: boolean, recurse: boolean): void;

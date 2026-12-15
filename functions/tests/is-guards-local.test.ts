@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 /**
- * Architectural guardrail (PERF). The type guards in `src/utils/is.ts` must stay DEFINED
+ * Architectural guardrail (PERF). The type guards in `src/shared/is.ts` must stay DEFINED
  * LOCALLY — they must NOT be consolidated into a re-export shim of
  * `@danielsimonjr/mathts-core`. They are called in hot numerical loops (the studentized-
  * range / Tukey Simpson integration), where V8 inlines local guards but will NOT inline
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
  * This is a STRUCTURAL check, not a timing benchmark — deterministic, not flaky. It fails
  * the moment someone turns `is.ts` into `export * from '@danielsimonjr/mathts-core/...'`.
  */
-const isSrc = readFileSync(fileURLToPath(new URL('../src/utils/is.ts', import.meta.url)), 'utf8');
+const isSrc = readFileSync(fileURLToPath(new URL('../src/shared/is.ts', import.meta.url)), 'utf8');
 
 describe('is.ts guards stay local (hot-path inlining guardrail)', () => {
   it('defines the core guards locally', () => {

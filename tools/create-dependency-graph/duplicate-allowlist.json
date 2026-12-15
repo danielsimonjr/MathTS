@@ -38,7 +38,7 @@
       "filesGlob": [
         "core/src/type-guards/is.ts",
         "expression/src/guards/is.ts",
-        "functions/src/utils/is.ts",
+        "functions/src/shared/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts",
         "packages/typed-function/src/index.ts"
       ],
@@ -94,8 +94,8 @@
     },
     {
       "names": ["BigNumber", "Complex", "Fraction", "SparseMatrix", "Unit"],
-      "filesGlob": ["functions/src/types.ts"],
-      "reason": "functions/src/types.ts's own mathjs-mirror duck-type re-declaration, additional to the is.ts guard pair above (same minimal shape, kept local rather than imported to avoid a dependency from this low-level types barrel back onto the is.ts guard files). 2026-07 type-dedup pass."
+      "filesGlob": ["functions/src/shared/types.ts"],
+      "reason": "functions/src/shared/types.ts's own mathjs-mirror duck-type re-declaration, additional to the is.ts guard pair above (same minimal shape, kept local rather than imported to avoid a dependency from this low-level types barrel back onto the is.ts guard files). 2026-07 type-dedup pass."
     },
     {
       "names": ["BigNumber"],
@@ -264,7 +264,7 @@
       "names": ["MatrixConstructor"],
       "filesGlob": [
         "matrix/src/bridge/matrix-factories/zeros-and-ones.ts",
-        "functions/src/types.ts"
+        "functions/src/shared/types.ts"
       ],
       "reason": "zeros-and-ones.ts's is a callable matrix-factory shape; types.ts's is a constructible-with-index-signature shape \u2014 different contracts. 2026-07 type-dedup pass."
     },
@@ -527,7 +527,7 @@
     },
     {
       "names": ["printTemplate"],
-      "filesGlob": ["functions/src/utils/print.ts"],
+      "filesGlob": ["functions/src/string/print-format.ts"],
       "reason": "mathjs print-template helper, kept local to the functions print path; expression/src/transform/callbacks/print.ts (left canonical) is the expression copy. Distinct consumers. 2026-07 dedup campaign, closing tail slice."
     },
     {
@@ -772,7 +772,7 @@
       "filesGlob": [
         "compat/src/factories/named-instance-exports.ts",
         "expression/src/node/classes.ts",
-        "functions/src/help.ts",
+        "functions/src/support/help.ts",
         "functions/src/factories/evaluate.ts"
       ],
       "reason": "#1786: compat's named node classes, help and reviver are forwarding stand-ins for the members of the lazily created default compat instance (the classes built under the mathjs policy of the expression package), not independent bodies; expression/src/node/classes.ts holds the native classes at the default policy and functions holds the native help/reviver. Guarded by compat/tests/expression/parse-and-evaluate/issue-1786-parser-ast.test.ts against live mathjs 15.3.0."

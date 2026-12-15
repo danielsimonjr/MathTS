@@ -862,7 +862,7 @@ function _besselY1(x: f64): f64 {
 
 // The kernels below follow besselJScalar / besselYScalar in
 // functions/src/wasm/special/scalars.ts. The order of an i32 kernel is at most 2147483647,
-// which is below MAX_RECURRENCE_ORDER (2.5e9) of functions/src/utils/limits.ts, so only the
+// which is below MAX_RECURRENCE_ORDER (2.5e9) of functions/src/shared/limits.ts, so only the
 // downward sweep (MAX_BESSEL_J_SWEEP) needs a limit here. A kernel that exceeds it aborts (the
 // binding throws an `Error`; the message names the function), where the JS scalar throws a
 // RangeError. A loop stops at the first NaN and a zero result keeps the sign of the order,

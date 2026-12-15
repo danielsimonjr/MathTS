@@ -5,7 +5,7 @@
  * Supports `number`, `BigNumber`, and `string` types as appropriate for each op.
  *
  * These are clean implementations using mathTyped dispatch. Template
- * interpolation for `print` is `fillPrintTemplate` in `utils/print.ts`, shared
+ * interpolation for `print` is `fillPrintTemplate` in `string/print-format.ts`, shared
  * with the factory `createPrint`.
  *
  * Semantics follow the mathjs convention:
@@ -26,7 +26,7 @@ import {
   formatGeneric as formatValue,
 } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { formatWithOptions, fillPrintTemplate } from '../utils/print.js';
+import { formatWithOptions, fillPrintTemplate } from '../string/print-format.js';
 
 // =============================================================================
 // Internal helpers

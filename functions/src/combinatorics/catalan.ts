@@ -3,8 +3,8 @@ import {
   type TypedFunction,
   type BigNumberInstance as BigNumber,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
-import { roundedCatalan } from '../probability/rounded-loop.js';
+import { assertLoopOrder, MAX_LOOP_ORDER } from '../shared/limits.js';
+import { roundedCatalan } from './rounded-loop.js';
 import type { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
 
 // Type definitions for combinatorics

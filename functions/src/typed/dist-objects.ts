@@ -41,8 +41,8 @@ import {
   gammaincScalar,
 } from '../wasm/special/scalars.js';
 import { erfcScalar } from './special.js';
-import { assertAllocSize } from '../utils/limits.js';
-import { gammaSampleRng, normalSampleRng } from '../probability/util/gammaSample.js';
+import { assertAllocSize } from '../shared/limits.js';
+import { gammaSampleRng, normalSampleRng } from '../probability/gamma-sample.js';
 
 // ======================================================================// Type Definitions
 // ======================================================================

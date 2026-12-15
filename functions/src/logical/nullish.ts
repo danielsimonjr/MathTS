@@ -14,7 +14,7 @@ import type {
   BigNumber,
   Fraction,
   Unit,
-} from '../types.js';
+} from '../shared/types.js';
 
 // Type definitions for nullish operation
 interface DenseMatrix {

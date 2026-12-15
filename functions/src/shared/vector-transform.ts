@@ -12,7 +12,7 @@ import {
   vectorMatrixEntries,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { isMatrix } from '../utils/is.js';
+import { isMatrix } from './is.js';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** Matrix representation returned by native numerical transforms. */

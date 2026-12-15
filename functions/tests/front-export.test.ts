@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
-import { frontToJson, frontToLatexTable } from '../src/front-export.js';
-import type { FrontJson } from '../src/front-export.js';
+import { frontToJson, frontToLatexTable } from '../src/support/front-export.js';
+import type { FrontJson } from '../src/support/front-export.js';
 import { paretoFront, scoreFront } from '../src/scalar/pareto-front.js';
 import type { ScoredCandidate } from '../src/scalar/pareto-front.js';
 import { scalarToTex } from '../src/factories/index.js';

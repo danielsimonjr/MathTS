@@ -33,8 +33,8 @@ import {
   unscaleLinregress,
 } from '../statistics/regression-extra.js';
 import { normalCDF as _normalCDF } from '../typed/distributions.js';
-import { kendallPExact, kendallShouldUseExact } from '../kendall-exact.js';
-import { assertAllocSize } from '../utils/limits.js';
+import { kendallPExact, kendallShouldUseExact } from '../statistics/kendall-exact.js';
+import { assertAllocSize } from '../shared/limits.js';
 import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 
 const _quantileSeq = _quantileSeqRaw as (

@@ -4,7 +4,7 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
-import type { Matrix, BigNumber, Complex, Unit } from '../types.js';
+import type { Matrix, BigNumber, Complex, Unit } from '../shared/types.js';
 
 /** Rotation angle scalar */
 type Scalar = number | BigNumber | Complex | Unit;

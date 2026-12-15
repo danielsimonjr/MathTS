@@ -1,4 +1,7 @@
-import { accumulateScalars } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  accumulateScalars,
+  reductionError as improveErrorMessage,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { deepForEach, factory } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsBigNumber as isBigNumber,
@@ -6,7 +9,6 @@ import {
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isComplex } = factoryChecks;
-import { improveErrorMessage } from './improveErrorMessage.js';
 import { sumSquaredDeviations } from '@danielsimonjr/mathts-core';
 
 /**

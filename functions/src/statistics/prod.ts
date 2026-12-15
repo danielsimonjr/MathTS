@@ -9,7 +9,7 @@ import {
   findTypedImpl,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { improveErrorMessage } from './improveErrorMessage.js';
+import { reductionError as improveErrorMessage } from '@danielsimonjr/mathts-matrix/internal';
 
 // Type definitions for prod
 interface MatrixType {

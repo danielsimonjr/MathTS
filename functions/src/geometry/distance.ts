@@ -8,7 +8,7 @@ import {
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
 import { scaledDistance } from '@danielsimonjr/mathts-core';
-import type { MathNumericType } from '../types.js';
+import type { MathNumericType } from '../shared/types.js';
 
 // Type definitions for distance
 interface DistanceDependencies {

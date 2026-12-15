@@ -1,4 +1,7 @@
-import { accumulateScalars } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  accumulateScalars,
+  reductionError as improveErrorMessage,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   containsCollections,
   reduce,
@@ -6,7 +9,6 @@ import {
   factory,
 } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { improveErrorMessage } from './improveErrorMessage.js';
 
 // Type definitions for mean
 interface MatrixType {

@@ -9,7 +9,7 @@
  *
  * Kept in its own file (not factories/index.ts), like `config-api.ts`.
  */
-import { factory_compatBridge } from './factories/index.js';
+import { factory_compatBridge } from '../factories/index.js';
 import type { createIndexClass } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**

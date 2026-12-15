@@ -20,7 +20,7 @@ import { complexDivideParts, complexInverseParts } from '@danielsimonjr/mathts-c
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, rgammaScalar } from '../wasm/special/scalars.js';
 import { hyp1f1 } from './hypergeometric.js';
-import { MAX_SIEGEL_Z_T, assertLoopOrder } from '../utils/limits.js';
+import { MAX_SIEGEL_Z_T, assertLoopOrder } from '../shared/limits.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;

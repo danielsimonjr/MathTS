@@ -19,7 +19,7 @@ import {
   deepStrictEqual,
 } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isNumber } from '../../../src/utils/is.js';
+import { isNumber } from '../../../src/shared/is.js';
 
 // Type definitions
 export type NestedArray<T> = T | NestedArray<T>[];
