@@ -2,34 +2,34 @@
   "exports": [
     {
       "name": "add",
-      "source": "../arithmetic/src/arithmetic.ts"
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts"
     },
     {
       "name": "abs",
-      "source": "../arithmetic/src/arithmetic.ts"
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts"
     },
     {
       "name": "sqrt",
-      "source": "../arithmetic/src/arithmetic.ts"
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts"
     },
     {
       "name": "exp",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "log",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "fallback": ["(a: Fraction): number | Complex;"]
     },
     {
       "name": "log10",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "fallback": ["(a: Fraction): number | Complex;"]
     },
     {
       "name": "mean",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "leadingOverloads": {
         "...number | bigint | Fraction | BigNumber | Complex | Unit": [
           "(...values: bigint[]): Fraction;"
@@ -43,7 +43,7 @@
     },
     {
       "name": "variance",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "fallback": [
         "<T extends Fraction | BigNumber>(a: ExactData<T>): T;",
         "(a: ExactData<Complex | bigint>): number;",
@@ -53,7 +53,7 @@
     },
     {
       "name": "std",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "mathTypedPattern": "const stdSignatures",
       "fallback": [
         "(a: ExactData<BigNumber>): BigNumber;",
@@ -201,17 +201,17 @@
     },
     {
       "name": "sinh",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "cosh",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "tanh",
-      "source": "../arithmetic/src/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/arithmetic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     }
   ]

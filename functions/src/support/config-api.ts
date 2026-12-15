@@ -2,8 +2,8 @@
  * Runtime configuration accessor (GC12) — standalone module.
  *
  * `factoryScope.config` is a proxy over the same logical config every activated
- * factory captured as its `config` dependency (see arithmetic/src/scope.ts). Functions
- * read it live at call time — e.g. `identity`/`range`'s `config.matrix === 'Array'`
+ * factory captured as its `config` dependency (see arithmetic/src/factory-scope/scope.ts).
+ * Functions read it live at call time — e.g. `identity`/`range`'s `config.matrix === 'Array'`
  * return-type switch and `parseNumber`'s `config.number`. Process-wide updates go
  * through `config()` and mutate `DEFAULT_CONFIG` in place; synchronous per-call
  * overlays use {@link runWithConfig}.

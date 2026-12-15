@@ -9,7 +9,7 @@ import {
   atWorkPrecision,
   type PrecisionClass,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { fractionLcm } from './fraction-gcd.js';
+import { fractionLcm } from './fraction-gcd-lcm.js';
 
 // Type definitions for lcm
 interface BigNumberType {

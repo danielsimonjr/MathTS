@@ -41,8 +41,8 @@ import {
 
 /**
  * #1860 work package 1: the public typed functions take the signatures they lack from the
- * mathjs-derived factory of the same name (`arithmetic/src/factory-signatures.ts`), and keep
- * every signature they had. The values are checked against exact arithmetic (Fraction, BigNumber,
+ * mathjs-derived factory of the same name (`arithmetic/src/factory-scope/factory-signatures.ts`),
+ * and keep every signature they had. The values are checked against exact arithmetic (Fraction, BigNumber,
  * bigint, closed forms), not against the factory.
  */
 

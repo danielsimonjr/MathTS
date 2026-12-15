@@ -1,5 +1,5 @@
 /**
- * Coverage tests for arithmetic/src/arithmetic.ts.
+ * Coverage tests for arithmetic/src/arith-dispatch/arithmetic.ts.
  *
  * Targets the uncovered branches the existing arithmetic suites miss:
  * bigint / Fraction / BigNumber / Complex scalar signatures, mixed-type

@@ -297,7 +297,7 @@ describe('Bucket C — typed dispatcher ≡ core scalar primitive', () => {
 // Slice 2 — the remaining core-backed scalar ops: add / subtract / multiply /
 // divide / abs (the full inventory of ops appearing BOTH as a plain primitive
 // in core/src/scalar-arithmetic/scalar.ts AND as a mathTyped dispatcher case in
-// arithmetic/src/arithmetic.ts, excluding slice 1's pow/round/equal/fix).
+// arithmetic/src/arith-dispatch/arithmetic.ts, excluding slice 1's pow/round/equal/fix).
 //
 // DELEGATE-vs-GUARD-BY-TEST RULE (stated, not just applied): slice 1 found real
 // bugs in pow/round/fix/equal because the typed dispatcher's rich-type case

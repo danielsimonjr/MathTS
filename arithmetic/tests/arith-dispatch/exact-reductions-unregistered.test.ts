@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { exactReductions, registerExactReductions } from '../src/exact-reductions.js';
+import {
+  exactReductions,
+  registerExactReductions,
+} from '../../src/arith-dispatch/exact-reductions.js';
 import { exactReductions as activated } from '@danielsimonjr/mathts-arithmetic/internal';
 
 describe('exactReductions', () => {

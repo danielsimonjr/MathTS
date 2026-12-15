@@ -8,7 +8,7 @@
  * number holds the exact quantity it denotes, so the value in the target unit is an exact
  * rational (2567/10 cm) and the rounding needs no tolerance at all.
  *
- * @module @danielsimonjr/mathts-arithmetic/arith-factories/round-unit-exact
+ * @module @danielsimonjr/mathts-arithmetic/arith-factories/rounding/round-unit-exact
  */
 import { exactScaleToNumber, ratioExactScale } from '@danielsimonjr/mathts-core';
 import { exactUnitValueIn } from '@danielsimonjr/mathts-core/internal';

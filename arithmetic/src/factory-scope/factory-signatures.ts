@@ -3,10 +3,10 @@
  *
  * The public typed functions (`arithmetic.ts` and the others) keep their own signatures: the
  * Float64Array overloads, the number fast paths and the parallel and WASM dispatch. The factories
- * (`arithmetic/src/arith-factories/*.ts`, built in `activate.ts`) also accept forms that a public
- * function lacks: a decimal count with a collection, a valueless unit, a collection of roots.
- * {@link factorySignatures} gives a public function those forms, each one served by the factory's
- * implementation of the same signature key.
+ * (`arithmetic/src/arith-factories/<concern>/*.ts`, built in `activate.ts`) also accept forms that
+ * a public function lacks: a decimal count with a collection, a valueless unit, a collection of
+ * roots. {@link factorySignatures} gives a public function those forms, each one served by the
+ * factory's implementation of the same signature key.
  *
  * The factory layer imports the typed modules, so a typed module cannot read a factory when it is
  * defined. Each signature resolves the factory implementation on its first call, from

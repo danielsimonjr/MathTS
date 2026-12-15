@@ -10,7 +10,7 @@ import {
   powNumber,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
-import { factoryScope } from './scope.js';
+import { factoryScope } from '../factory-scope/scope.js';
 
 /** The live factory config, including {@link runWithConfig} overlays. */
 export function liveConfig(): ConfigOptions {
