@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { gammaDist } from '../src/typed/dist-objects.js';
-import { gammaCDF } from '../src/statistics/distribution-functions.js';
+import { gammaCDF } from '../src/statistics/distributions/cdf-quantile.js';
 
 /**
  * SciPy `scipy.stats.gamma(a, scale=scale)` reference values (SciPy 1.17).

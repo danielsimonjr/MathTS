@@ -13,7 +13,7 @@ import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor
  * (Phase 3 Task 4 — ML primitives).

@@ -4,7 +4,7 @@ import { matrixVector, matrixResult, type OutputMatrix } from '../shared/vector-
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 /**
  * Regular-grid N-D multilinear interpolation — `scipy.interpolate.interpn`
  * (default `method='linear'`, `bounds_error=True`).

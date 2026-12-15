@@ -5,7 +5,7 @@ import { quantileSeq } from '../src/factories/index.js';
 import {
   quantileOfSorted,
   type NumpyQuantileMethod,
-} from '../src/statistics/quantile-numpy-methods.js';
+} from '../src/statistics/reductions/quantile-numpy-methods.js';
 
 // Quickselect must cost O(n log n) at worst, on any input (#1005). A fixed pivot from the first,
 // middle and last value gave O(n^2) on a sorted array that was rotated: 19 s for 1e6 values at

@@ -11,7 +11,7 @@ import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-ma
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { matMul, svd } from '@danielsimonjr/mathts-matrix';
 import { rankNearest } from '../ml/dbscan-knn.js';
 

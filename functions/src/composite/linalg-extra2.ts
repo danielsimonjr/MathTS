@@ -5,7 +5,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { matrixExpm, matrixLogm, singularValues } from '../typed/matrix-ops.js';
 
 type Vec = readonly number[] | Float64Array;

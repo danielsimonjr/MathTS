@@ -104,35 +104,44 @@ export {
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
-export { multipleTest } from '../statistics/inference-extra.js';
-export { fitDistribution } from '../statistics/fit-distribution.js';
+export { multipleTest } from '../statistics/inference/contingency-and-multiple-testing.js';
+export { fitDistribution } from '../statistics/distributions/fit-distribution.js';
 export { gaussianKDE } from '../ml/kde.js';
-export { tukeyHSD } from '../statistics/hypothesis-extra.js';
+export { tukeyHSD } from '../statistics/inference/hypothesis-tests.js';
 export * from './expression-adapters/robust-distance-expressions.js';
 export { iqr } from '../composite/descriptive-stats.js';
-export { pacf, ljungBox, durbinWatson, adfuller } from '../statistics/timeseries.js';
-export { circmean, circstd, circvar } from '../statistics/inference-extra2.js';
+export {
+  pacf,
+  ljungBox,
+  durbinWatson,
+  adfuller,
+} from '../statistics/regression/timeseries-diagnostics.js';
+export {
+  circmean,
+  circstd,
+  circvar,
+} from '../statistics/inference/noncentral-circular-categorical.js';
 export { typedStatistics } from './statistics.js';
 export {
   weightedMean,
   weightedVariance,
   weightedMedian,
   weightedQuantile,
-} from '../statistics/weighted-stats.js';
+} from '../statistics/reductions/weighted-stats.js';
 export {
   gTest,
   moodMedianTest,
   powerDivergence,
   runsTest,
   signTest,
-} from '../statistics/nonparametric-extra.js';
+} from '../statistics/inference/nonparametric-tests.js';
 export {
   cohensD,
   hedgesG,
   glassDelta,
   rankBiserial,
   etaSquared,
-} from '../statistics/effect-sizes.js';
+} from '../statistics/inference/effect-sizes.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
@@ -182,8 +191,8 @@ export { typedSpecial } from './special.js';
 
 // Probability distribution functions
 export * from './distributions.js';
-export { mvnPdf } from '../statistics/mvn.js';
-export { dirichletPdf } from '../statistics/multivariate-sampling.js';
+export { mvnPdf } from '../statistics/distributions/mvn.js';
+export { dirichletPdf } from '../statistics/distributions/multivariate-sampling.js';
 export { pFq } from '../special/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
 export { workerKernel } from './fast-paths/worker-kernels.js';
@@ -300,7 +309,7 @@ export * from './graph.js';
 export { astar, maxFlow, minCut, hungarian } from '../graph/optimization.js';
 export { bellmanFord } from '../graph/traversal-centrality.js';
 export { isIsomorphic } from '../graph/community-coloring.js';
-export { tril, triu } from '../matrix-functions/triangular-part.js';
+export { tril, triu } from '../matrix-functions/shape/triangular-part.js';
 
 // Filter responses and transfer-function / state-space conversions.
 export {
@@ -318,7 +327,7 @@ export * from './dist-objects.js';
 
 // Statistical hypothesis tests
 export * from './hypothesis.js';
-export { jackknife } from '../statistics/nonparametric-extra.js';
+export { jackknife } from '../statistics/inference/nonparametric-tests.js';
 
 /** Preserve matrix operands when an expression calls the asynchronous chi-square test. */
 const expressionChiSquareTest = /* @__PURE__ */ mathTyped('chiSquareTest', {
@@ -429,22 +438,25 @@ export {
   kendalltau,
   kendallTauTest,
 } from '../composite/descriptive-stats.js';
-export { linearRegression } from '../statistics/regression-extra.js';
+export { linearRegression } from '../statistics/regression/linear-regression.js';
 export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
 export { convexHull } from '../geometry/hull.js';
 export { delaunay } from '../geometry/delaunay.js';
 export { alphaShape } from '../geometry/alpha-shape.js';
 export { sphericalVoronoi } from '../geometry/spherical-voronoi.js';
 export { boundingBox, procrustes } from '../geometry/point-sets.js';
-export { fisherExact } from '../statistics/hypothesis-extra.js';
-export { chi2Contingency } from '../statistics/inference-extra.js';
-export { cochranQ, mcnemar } from '../statistics/inference-extra2.js';
-export { acf, detrend, ewma, movingAverage } from '../statistics/timeseries-extra.js';
+export { fisherExact } from '../statistics/inference/hypothesis-tests.js';
+export { chi2Contingency } from '../statistics/inference/contingency-and-multiple-testing.js';
+export { cochranQ, mcnemar } from '../statistics/inference/noncentral-circular-categorical.js';
+export { acf, detrend, ewma, movingAverage } from '../statistics/regression/timeseries-basics.js';
 export { interpn } from '../numeric/interpn.js';
 export { zscore } from '../composite/descriptive-stats.js';
-export { rankdata } from '../statistics/moments.js';
-export { gaussianProcessRegression, gpRegression } from '../statistics/gaussian-process.js';
+export { rankdata } from '../statistics/reductions/moments.js';
+export {
+  gaussianProcessRegression,
+  gpRegression,
+} from '../statistics/regression/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
-export { mutualInformation } from '../statistics/distances.js';
+export { mutualInformation } from '../statistics/association/distances.js';
 export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';

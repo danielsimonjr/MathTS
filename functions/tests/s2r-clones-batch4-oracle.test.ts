@@ -20,7 +20,10 @@ import {
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { print as typedPrint } from '../src/typed/string.js';
 import { Decimal } from '@danielsimonjr/mathts-core/factory-substrate';
-import { matrixFromVectorList, vectorLength } from '../src/matrix-functions/from-vectors.js';
+import {
+  matrixFromVectorList,
+  vectorLength,
+} from '../src/matrix-functions/builders/from-vectors.js';
 
 const factoryPrint = factoryScope.print as (
   template: string,

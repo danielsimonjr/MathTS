@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { cov } from '../src/statistics/covariance.js';
+import { cov } from '../src/statistics/association/covariance.js';
 
 it('computes finite covariances when intermediates overflow', () => {
   expect(cov([1e308, 1e308])).toBe(0);

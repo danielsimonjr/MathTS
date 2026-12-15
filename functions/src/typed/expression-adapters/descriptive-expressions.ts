@@ -2,9 +2,9 @@
  * callables also support use as callbacks, including Array.map's extra arguments.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import * as inference from '../../statistics/hypothesis-extra.js';
+import * as inference from '../../statistics/inference/hypothesis-tests.js';
 import * as stats from '../../composite/descriptive-stats.js';
-import * as moments from '../../statistics/moments.js';
+import * as moments from '../../statistics/reductions/moments.js';
 
 /** Expression binding for {@link stats.gmean}. */
 export const gmeanExpression = /* @__PURE__ */ mathTyped('gmean', {

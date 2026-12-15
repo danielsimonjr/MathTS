@@ -20,7 +20,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { mathTyped, Complex, isComplex } from '@danielsimonjr/mathts-core';
 import {
   analogToDigital,

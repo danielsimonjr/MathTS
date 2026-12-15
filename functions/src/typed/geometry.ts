@@ -20,7 +20,7 @@ import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import {
   mathTyped,
   divideByScale,

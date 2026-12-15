@@ -7,7 +7,7 @@ import { vertexStatistic } from '../graph/vertex-results.js';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { eigs as _eigsRaw } from '../factories/index.js';
 import { laplacianMatrix } from './linalg-extra.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';

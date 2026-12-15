@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { quantileSeq, median, bignumber, partitionSelect } from '../src/factories/index.js';
-import { partitionSelectInPlace } from '../src/matrix-functions/partitionSelect.js';
+import { partitionSelectInPlace } from '../src/matrix-functions/iteration/partitionSelect.js';
 
 const q = quantileSeq as (...a: unknown[]) => unknown;
 const med = median as (...a: unknown[]) => unknown;

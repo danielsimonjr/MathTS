@@ -22,11 +22,11 @@ export {
   logisticPDF,
   logisticCDF,
   logisticQuantile,
-} from './distribution-functions.js';
+} from './distributions/cdf-quantile.js';
 
-export { moment, skewness, kurtosis, rankdata } from './moments.js';
+export { moment, skewness, kurtosis, rankdata } from './reductions/moments.js';
 
-export { cov, corrcoef } from './covariance.js';
+export { cov, corrcoef } from './association/covariance.js';
 export {
   fTest,
   jarqueBera,
@@ -36,7 +36,7 @@ export {
   studentizedRangeCDF,
   studentizedRangeQuantile,
   tukeyHSD,
-} from './hypothesis-extra.js';
+} from './inference/hypothesis-tests.js';
 export type {
   FTestResult,
   JarqueBeraResult,
@@ -44,25 +44,25 @@ export type {
   WilcoxonResult,
   FisherExactResult,
   TukeyComparison,
-} from './hypothesis-extra.js';
+} from './inference/hypothesis-tests.js';
 
-export { movingAverage, ewma, detrend, acf } from './timeseries-extra.js';
+export { movingAverage, ewma, detrend, acf } from './regression/timeseries-basics.js';
 
-export { pacf, ljungBox, durbinWatson, adfuller } from './timeseries.js';
-export type { LjungBoxResult, AdfullerResult } from './timeseries.js';
+export { pacf, ljungBox, durbinWatson, adfuller } from './regression/timeseries-diagnostics.js';
+export type { LjungBoxResult, AdfullerResult } from './regression/timeseries-diagnostics.js';
 
-export { linearRegression } from './regression-extra.js';
-export type { LinregressResult } from './regression-extra.js';
+export { linearRegression } from './regression/linear-regression.js';
+export type { LinregressResult } from './regression/linear-regression.js';
 
-export { chi2Contingency, multipleTest } from './inference-extra.js';
+export { chi2Contingency, multipleTest } from './inference/contingency-and-multiple-testing.js';
 export type {
   Chi2ContingencyOptions,
   Chi2ContingencyResult,
   MultipleTestMethod,
-} from './inference-extra.js';
+} from './inference/contingency-and-multiple-testing.js';
 
-export { fitDistribution } from './fit-distribution.js';
-export type { DistributionName, FitDistributionResult } from './fit-distribution.js';
+export { fitDistribution } from './distributions/fit-distribution.js';
+export type { DistributionName, FitDistributionResult } from './distributions/fit-distribution.js';
 
 export {
   noncentralChi2CDF,
@@ -74,34 +74,42 @@ export {
   vonMisesPDF,
   mcnemar,
   cochranQ,
-} from './inference-extra2.js';
+} from './inference/noncentral-circular-categorical.js';
 export type {
   CircularOptions,
   McNemarOptions,
   McNemarResult,
   CochranQResult,
-} from './inference-extra2.js';
+} from './inference/noncentral-circular-categorical.js';
 
-export { wilsonInterval, newcombePairedInterval, cohensKappa } from './proportion-intervals.js';
+export {
+  wilsonInterval,
+  newcombePairedInterval,
+  cohensKappa,
+} from './inference/proportion-intervals.js';
 
-export { mvnPdf, mvnSample } from './mvn.js';
-export type { MvnVector, MvnCov, MvnSampleOptions } from './mvn.js';
+export { mvnPdf, mvnSample } from './distributions/mvn.js';
+export type { MvnVector, MvnCov, MvnSampleOptions } from './distributions/mvn.js';
 
-export { tTestPower } from './power-analysis.js';
-export type { TTestPowerAlternative, TTestPowerOptions } from './power-analysis.js';
+export { tTestPower } from './inference/power-analysis.js';
+export type { TTestPowerAlternative, TTestPowerOptions } from './inference/power-analysis.js';
 
-export { gaussianProcessRegression, gpRegression } from './gaussian-process.js';
-export type { GPKernel, GPOptions, GPPrediction, GPModel } from './gaussian-process.js';
+export { gaussianProcessRegression, gpRegression } from './regression/gaussian-process.js';
+export type { GPKernel, GPOptions, GPPrediction, GPModel } from './regression/gaussian-process.js';
 
-export { dirichletSample, dirichletPdf, wishartSample } from './multivariate-sampling.js';
-export type { SampleSeedOptions } from './multivariate-sampling.js';
+export {
+  dirichletSample,
+  dirichletPdf,
+  wishartSample,
+} from './distributions/multivariate-sampling.js';
+export type { SampleSeedOptions } from './distributions/multivariate-sampling.js';
 
 export {
   weightedMean,
   weightedVariance,
   weightedMedian,
   weightedQuantile,
-} from './weighted-stats.js';
+} from './reductions/weighted-stats.js';
 
 export {
   pmean,
@@ -110,9 +118,15 @@ export {
   theilSen,
   siegelSlopes,
   partialCorrelation,
-} from './robust-stats.js';
+} from './regression/robust-stats.js';
 
-export { cohensD, hedgesG, glassDelta, etaSquared, rankBiserial } from './effect-sizes.js';
+export {
+  cohensD,
+  hedgesG,
+  glassDelta,
+  etaSquared,
+  rankBiserial,
+} from './inference/effect-sizes.js';
 
 export {
   owensT,
@@ -129,7 +143,7 @@ export {
   zipfPMF,
   nakagamiPDF,
   ricePDF,
-} from './distributions-extra.js';
+} from './distributions/specialized-families.js';
 
 export {
   signTest,
@@ -138,6 +152,11 @@ export {
   powerDivergence,
   gTest,
   jackknife,
-} from './nonparametric-extra.js';
+} from './inference/nonparametric-tests.js';
 
-export { wassersteinDistance, energyDistance, mutualInformation, ecdf } from './distances.js';
+export {
+  wassersteinDistance,
+  energyDistance,
+  mutualInformation,
+  ecdf,
+} from './association/distances.js';

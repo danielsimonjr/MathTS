@@ -7,7 +7,7 @@
  * native output to match mathjs: where mathjs and NumPy disagree, NumPy /
  * SciPy / fraction.js wins for a critical library (Daniel, 2026-11-25).
  *
- * Finding N1 — `functions/src/statistics/variance.ts` (critical library) was
+ * Finding N1 — `functions/src/statistics/reductions/variance.ts` (critical library) was
  * changed to mathjs's `diff * diff` complex square. The variance of complex
  * data is `E[|x - mu|^2]`, a real, non-negative number: NumPy
  * `np.var([1+2j, 2], ddof=1)` is `2.5` and `np.var([1+0j, 0+1j, -1+2j])` is

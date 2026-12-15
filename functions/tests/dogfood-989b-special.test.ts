@@ -28,7 +28,7 @@ import { ferrersP } from '../src/special/spheroidal.js';
 import { sphericalHarmonic } from '../src/special/angular-momentum.js';
 import { expn } from '../src/special/exp-integrals.js';
 import { siegelZ } from '../src/special/wave-functions.js';
-import { zipfPMF } from '../src/statistics/distributions-extra.js';
+import { zipfPMF } from '../src/statistics/distributions/specialized-families.js';
 import { binomialTest } from '../src/typed/hypothesis.js';
 import { rootsLegendre } from '../src/numeric/quadrature/gauss-nodes.js';
 import {

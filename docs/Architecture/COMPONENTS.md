@@ -288,8 +288,8 @@ special functions. The host imports arithmetic and trigonometry from their domai
 // Representative domains (each a src subtree under functions/src/):
 //   numeric/     fsolve · minimize · quad · bspline · krylov · eigsh · interpn · monte · hermiteCubic …
 //   signal/      internal fft (conv) · fir · iir · spectral · wavelets
-// Public fft: factory matrix/fft.ts; parallelFFT in typed/signal.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
-//   stats/       fit · inference · mvn · power · timeseries
+// Public fft: factory matrix-functions/spectral/fft.ts; parallelFFT in typed/signal.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
+//   statistics/  fit · inference · mvn · power · timeseries
 //   ml/          ols · glm · logistic · kde · dbscan · regularized
 //   graph/       traversal · community · optimization
 //   special/     hypergeometric · jacobi · polygamma · niche

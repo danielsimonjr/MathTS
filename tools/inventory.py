@@ -161,6 +161,8 @@ def inventory_synced_factories():
         cat_dir = {
             "arithmetic": ROOT / "arithmetic/src/arith-factories",
             "trigonometry": ROOT / "trigonometry/src/trig-factories",
+            "matrix": funcs_dir / "matrix-functions",
+            "unit": funcs_dir / "unit-functions",
         }.get(cat, funcs_dir / cat)
         if not cat_dir.exists():
             continue

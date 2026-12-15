@@ -24,7 +24,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { convexHull3D } from '../typed/geometry.js';
 
 /** Structured convex-hull result (mirrors `scipy.spatial.ConvexHull`). */

@@ -161,6 +161,14 @@
         "matrix/tests/helpers"
       ]
     },
+    "linear-algebra": {
+      "reason": "compat/src/linear-algebra holds compat's mathjs-compatible linear-algebra adapters (det/inv, lup, qr, eigs, solve, multiply, kron and products) and compat/tests/linear-algebra their tests; functions/src/matrix-functions/linear-algebra holds the native matrix factories cross, kron, pinv, sqrtm and trace (#2757 PR #38). Same domain name, one per package.",
+      "paths": [
+        "compat/src/linear-algebra",
+        "compat/tests/linear-algebra",
+        "functions/src/matrix-functions/linear-algebra"
+      ]
+    },
     "logical": {
       "reason": "Embedded help mirrors the logical factories.",
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
