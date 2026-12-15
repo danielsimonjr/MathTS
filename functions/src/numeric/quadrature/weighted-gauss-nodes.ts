@@ -3,7 +3,7 @@
  *
  * - Hermite (weight `e^{−x²}` on ℝ) and Laguerre (weight `x^α e^{−x}` on `[0, ∞)`):
  *   the Golub–Welsch method. The nodes are the eigenvalues of the symmetric tridiagonal
- *   Jacobi matrix of the weight (O(n²), `tridiagonal-eigen.ts`), refined by Newton steps
+ *   Jacobi matrix of the weight (O(n²), `numeric/matrix-numerics/tridiagonal-eigen.ts`), refined by Newton steps
  *   on the orthonormal polynomial `p_n`; the weights come from the Christoffel formula
  *   `w_i = 1 / Σ_{k<n} p_k(x_i)²` with orthonormal `p_k`, rescaled so that the sum does
  *   not overflow.
@@ -15,8 +15,8 @@
  * @packageDocumentation
  */
 
-import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
-import { symTridiagEigenvalues } from './tridiagonal-eigen.js';
+import { assertAllocSize, assertLoopOrder } from '../../shared/limits.js';
+import { symTridiagEigenvalues } from '../matrix-numerics/tridiagonal-eigen.js';
 
 /**
  * Largest `n` for the Golub–Welsch rules (`rootsHermite`, `rootsLaguerre`). The cost is O(n²):

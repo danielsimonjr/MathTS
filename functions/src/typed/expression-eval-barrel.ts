@@ -241,31 +241,42 @@ export {
 
 export { clamp, sigmoid } from '../numeric/numeric-extra.js';
 export { gradient } from './expression-adapters/sample-gradient.js';
-export { funm } from '../numeric/matrix-functions.js';
+export { funm } from '../numeric/matrix-numerics/complex-matrix-functions.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
 
-export { monteCarloIntegrate } from '../numeric/monte-carlo.js';
+export { monteCarloIntegrate } from '../numeric/quadrature/monte-carlo.js';
 
 // Interpolation functions (plain exports - return functions)
 export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
-export { fsolve, root } from '../numeric/fsolve.js';
-export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
+export { fsolve, root } from '../numeric/root-finding/fsolve.js';
+export {
+  thomasSolve,
+  toeplitzSolve,
+  solveBanded,
+} from '../numeric/matrix-numerics/structured-solvers.js';
 export { gradientAtExpression as gradientAt } from '../scalar/grad-forward.js';
 export { hessian, numericJacobian } from './expression-adapters/numeric-derivatives.js';
-export { bfgs } from '../numeric/bfgs.js';
-export { gradientDescent, levenbergMarquardt, nelderMead } from '../numeric/optimization-extra.js';
-export { differentialEvolution, simulatedAnnealing } from '../numeric/global-optimizers.js';
-export { minimizeConstrained } from '../numeric/constrained.js';
-export { eigsh } from '../numeric/eigsh.js';
-export { nnls, lsqBounded } from '../numeric/nnls.js';
-export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
+export { bfgs } from '../numeric/optimizers/bfgs.js';
+export {
+  gradientDescent,
+  levenbergMarquardt,
+  nelderMead,
+} from '../numeric/optimizers/local-optimizers.js';
+export {
+  differentialEvolution,
+  simulatedAnnealing,
+} from '../numeric/optimizers/global-optimizers.js';
+export { minimizeConstrained } from '../numeric/optimizers/constrained.js';
+export { eigsh } from '../numeric/matrix-numerics/eigsh.js';
+export { nnls, lsqBounded } from '../numeric/optimizers/nnls.js';
+export { cg, minres, gmres, bicgstab } from '../numeric/matrix-numerics/krylov.js';
 
-export { finiteDifferenceCoefficients } from '../numeric/finite-differences.js';
+export { finiteDifferenceCoefficients } from '../numeric/root-finding/finite-differences.js';
 export { frobeniusNumber } from '../numbertheory/diophantine.js';
 export {
   sturmSequenceExpression as sturmSequence,
@@ -356,12 +367,12 @@ export { lfilter } from '../signal/filter-design.js';
 export { lfilterZi, filtfilt, decimate } from '../composite/signal-filter-extra.js';
 export { fftn } from '../composite/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../numeric/bspline.js';
-export { dlyap, care, dare } from '../numeric/control-equations.js';
+export { dlyap, care, dare } from '../numeric/matrix-numerics/control-equations.js';
 export { orth } from '../composite/linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
-export { svds } from '../numeric/svds.js';
-export { incompleteLU, incompleteCholesky } from '../numeric/krylov.js';
-export { cosm, sinm } from '../numeric/matrix-functions.js';
+export { svds } from '../numeric/matrix-numerics/svds.js';
+export { incompleteLU, incompleteCholesky } from '../numeric/matrix-numerics/krylov.js';
+export { cosm, sinm } from '../numeric/matrix-numerics/complex-matrix-functions.js';
 export {
   normalSampleExpression as mvnSample,
   dirichletSampleExpression as dirichletSample,
@@ -394,7 +405,7 @@ export {
   qz,
   logdet,
 } from '../composite/linalg-extra.js';
-export { ldl } from '../numeric/structured-solvers.js';
+export { ldl } from '../numeric/matrix-numerics/structured-solvers.js';
 export {
   floydWarshall,
   harmonicCentrality,

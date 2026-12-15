@@ -3,7 +3,7 @@ import {
   finiteDifferenceCoefficients,
   ridders,
   fixedPoint,
-} from '../src/numeric/finite-differences.js';
+} from '../src/numeric/root-finding/finite-differences.js';
 
 describe('finiteDifferenceCoefficients', () => {
   it('second derivative on [-1, 0, 1]', () => {

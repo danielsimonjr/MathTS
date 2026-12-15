@@ -12,12 +12,12 @@ import { bernoulli, catalan, zeros } from '../src/index.js';
 import { siegelZ } from '../src/special/wave-functions.js';
 import { sphericalHarmonic } from '../src/special/angular-momentum.js';
 import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/special/mathieu.js';
-import { rootsHermite, rootsLaguerre } from '../src/numeric/gauss-nodes-extra.js';
+import { rootsHermite, rootsLaguerre } from '../src/numeric/quadrature/weighted-gauss-nodes.js';
 import {
   symTridiagEigenvalue,
   symTridiagEigenvalues,
   symTridiagEigenvector,
-} from '../src/numeric/tridiagonal-eigen.js';
+} from '../src/numeric/matrix-numerics/tridiagonal-eigen.js';
 import { workerKernel } from '../src/typed/fast-paths/worker-kernels.js';
 import { besselYnJS } from '../src/wasm/special/wasm-bridge.js';
 import {

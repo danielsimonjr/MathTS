@@ -21,7 +21,7 @@ import {
   optimizerPoint,
   type OptimizerBounds,
   type OptimizerPoint,
-} from './optimizer-inputs.js';
+} from './inputs.js';
 import { bfgs } from './bfgs.js';
 
 /** Options for {@link minimizeConstrained}. */

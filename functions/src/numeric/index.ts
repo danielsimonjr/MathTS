@@ -4,46 +4,72 @@ export type {
   ODEOptions,
   ForcingFunction,
   SolveODEFunction,
-} from './solveODE.js';
+} from './ode/solveODE.js';
 
 export { clamp, sigmoid } from './numeric-extra.js';
 
-export type { VectorField, NumericJacobianOptions } from './numeric-jacobian.js';
+export type { VectorField, NumericJacobianOptions } from './root-finding/numeric-jacobian.js';
 
-export { newton, secant, halley } from './open-root-finders.js';
-export type { NewtonOptions, SecantOptions, HalleyOptions } from './open-root-finders.js';
+export { newton, secant, halley } from './root-finding/open-root-finders.js';
+export type {
+  NewtonOptions,
+  SecantOptions,
+  HalleyOptions,
+} from './root-finding/open-root-finders.js';
 
-export { fsolve, root } from './fsolve.js';
-export type { FsolveOptions } from './fsolve.js';
+export { fsolve, root } from './root-finding/fsolve.js';
+export type { FsolveOptions } from './root-finding/fsolve.js';
 
-export { cg, minres, gmres, bicgstab, incompleteLU, incompleteCholesky } from './krylov.js';
+export {
+  cg,
+  minres,
+  gmres,
+  bicgstab,
+  incompleteLU,
+  incompleteCholesky,
+} from './matrix-numerics/krylov.js';
 export type {
   LinearOperatorInput,
   Preconditioner,
   KrylovOptions,
   GmresOptions,
   KrylovResult,
-} from './krylov.js';
+} from './matrix-numerics/krylov.js';
 
-export { eigsh } from './eigsh.js';
-export type { EigshOperatorInput, EigshOptions, EigshResult } from './eigsh.js';
+export { eigsh } from './matrix-numerics/eigsh.js';
+export type { EigshOperatorInput, EigshOptions, EigshResult } from './matrix-numerics/eigsh.js';
 
-export { svds } from './svds.js';
-export type { SvdsOptions, SvdsResult } from './svds.js';
+export { svds } from './matrix-numerics/svds.js';
+export type { SvdsOptions, SvdsResult } from './matrix-numerics/svds.js';
 
-export { thomasSolve, solveBanded, toeplitzSolve, ldl } from './structured-solvers.js';
-export type { LDLResult } from './structured-solvers.js';
+export {
+  thomasSolve,
+  solveBanded,
+  toeplitzSolve,
+  ldl,
+} from './matrix-numerics/structured-solvers.js';
+export type { LDLResult } from './matrix-numerics/structured-solvers.js';
 
-export { funm, cosm, sinm, complexCos, complexSin } from './matrix-functions.js';
-export type { ComplexValue, ComplexMatrix, ScalarComplexFunction } from './matrix-functions.js';
+export {
+  funm,
+  cosm,
+  sinm,
+  complexCos,
+  complexSin,
+} from './matrix-numerics/complex-matrix-functions.js';
+export type {
+  ComplexValue,
+  ComplexMatrix,
+  ScalarComplexFunction,
+} from './matrix-numerics/complex-matrix-functions.js';
 
-export { dlyap, care, dare } from './control-equations.js';
+export { dlyap, care, dare } from './matrix-numerics/control-equations.js';
 
-export { minimizeScalar } from './minimize-scalar.js';
-export type { MinimizeScalarOptions, MinimizeScalarResult } from './minimize-scalar.js';
+export { minimizeScalar } from './optimizers/minimize-scalar.js';
+export type { MinimizeScalarOptions, MinimizeScalarResult } from './optimizers/minimize-scalar.js';
 
-export { quad } from './adaptive-quad.js';
-export type { QuadOptions, QuadResult } from './adaptive-quad.js';
+export { quad } from './quadrature/adaptive-quad.js';
+export type { QuadOptions, QuadResult } from './quadrature/adaptive-quad.js';
 
 export { interpn } from './interpn.js';
 export type { NDArrayInput } from './interpn.js';
@@ -51,32 +77,37 @@ export type { NDArrayInput } from './interpn.js';
 export { bsplineFit, bsplineEval } from './bspline.js';
 export type { BSplineFitOptions, BSplineTuple } from './bspline.js';
 
-export { monteCarloIntegrate } from './monte-carlo.js';
-export type { Bound, MonteCarloOptions, MonteCarloResult } from './monte-carlo.js';
+export { monteCarloIntegrate } from './quadrature/monte-carlo.js';
+export type { Bound, MonteCarloOptions, MonteCarloResult } from './quadrature/monte-carlo.js';
 
-export { bfgs } from './bfgs.js';
-export type { BfgsOptions, BfgsResult } from './bfgs.js';
+export { bfgs } from './optimizers/bfgs.js';
+export type { BfgsOptions, BfgsResult } from './optimizers/bfgs.js';
 
-export { nnls, lsqBounded } from './nnls.js';
-export type { NnlsOptions, NnlsResult, LsqBoundedOptions, LsqBoundedResult } from './nnls.js';
+export { nnls, lsqBounded } from './optimizers/nnls.js';
+export type {
+  NnlsOptions,
+  NnlsResult,
+  LsqBoundedOptions,
+  LsqBoundedResult,
+} from './optimizers/nnls.js';
 
-export { solveBoxLcp } from './box-lcp.js';
-export type { BoxLcpOptions, BoxLcpResult } from './box-lcp.js';
+export { solveBoxLcp } from './optimizers/box-lcp.js';
+export type { BoxLcpOptions, BoxLcpResult } from './optimizers/box-lcp.js';
 
-export { rootsLegendre } from './gauss-nodes.js';
-export type { RootsLegendreResult } from './gauss-nodes.js';
+export { rootsLegendre } from './quadrature/gauss-nodes.js';
+export type { RootsLegendreResult } from './quadrature/gauss-nodes.js';
 
 export { interval, Interval } from './interval.js';
 
-export { differentialEvolution, simulatedAnnealing } from './global-optimizers.js';
+export { differentialEvolution, simulatedAnnealing } from './optimizers/global-optimizers.js';
 export type {
   GlobalOptimizeOptions,
   GlobalOptimizeResult,
   SimulatedAnnealingOptions,
-} from './global-optimizers.js';
+} from './optimizers/global-optimizers.js';
 
-export { minimizeConstrained } from './constrained.js';
-export type { ConstrainedOptions, ConstrainedResult } from './constrained.js';
+export { minimizeConstrained } from './optimizers/constrained.js';
+export type { ConstrainedOptions, ConstrainedResult } from './optimizers/constrained.js';
 
 export {
   rootsHermite,
@@ -86,20 +117,29 @@ export {
   rootsJacobi,
   gaussHermiteIntegrate,
   gaussLaguerreIntegrate,
-} from './gauss-nodes-extra.js';
-export type { GaussRule } from './gauss-nodes-extra.js';
+} from './quadrature/weighted-gauss-nodes.js';
+export type { GaussRule } from './quadrature/weighted-gauss-nodes.js';
 
-export { tanhSinh, clenshawCurtis, dblquad, tplquad } from './quadrature-extra.js';
-export type { TanhSinhOptions, Limit1, Limit2 } from './quadrature-extra.js';
+export {
+  tanhSinh,
+  clenshawCurtis,
+  dblquad,
+  tplquad,
+} from './quadrature/rules-and-multiple-integrals.js';
+export type { TanhSinhOptions, Limit1, Limit2 } from './quadrature/rules-and-multiple-integrals.js';
 
-export { finiteDifferenceCoefficients, ridders, fixedPoint } from './finite-differences.js';
-export type { ScalarSolveOptions, FixedPointOptions } from './finite-differences.js';
+export {
+  finiteDifferenceCoefficients,
+  ridders,
+  fixedPoint,
+} from './root-finding/finite-differences.js';
+export type { ScalarSolveOptions, FixedPointOptions } from './root-finding/finite-differences.js';
 
 // Gap-analysis Wave D — named optimizers + nonlinear least squares.
-export { nelderMead, gradientDescent, levenbergMarquardt } from './optimization-extra.js';
+export { nelderMead, gradientDescent, levenbergMarquardt } from './optimizers/local-optimizers.js';
 export type {
   OptimizeResult,
   LMResult,
   LMOptions,
   NelderMeadOptions,
-} from './optimization-extra.js';
+} from './optimizers/local-optimizers.js';

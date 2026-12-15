@@ -20,7 +20,7 @@
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../../matrix-functions/native-matrix-rows.js';
 import { norm2 } from '@danielsimonjr/mathts-core';
 import { eigsh } from './eigsh.js';
 

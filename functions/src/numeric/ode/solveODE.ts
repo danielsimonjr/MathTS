@@ -1,21 +1,21 @@
-import { hermiteCubic } from './hermite.js';
-import { odeRmsNorm } from './ode-norm.js';
+import { hermiteCubic } from './hermite-cubic.js';
+import { odeRmsNorm } from './rms-norm.js';
 import {
   odeAcceptedBudget,
   odeFastestDecayRate,
   odeForwardJacobian,
   odeMaxAttempts,
   odeMaxStepsError,
-} from './ode-step-limit.js';
+} from './step-limit.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsUnit as isUnit,
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isNumber } from '../shared/is.js';
+import { isNumber } from '../../shared/is.js';
 import { DenseMatrix, lu, luSolve, matMul as _matMul } from '@danielsimonjr/mathts-matrix';
-import type { MathNumericType, MathArray, Matrix, Unit, BigNumber } from '../shared/types.js';
+import type { MathNumericType, MathArray, Matrix, Unit, BigNumber } from '../../shared/types.js';
 
 interface SolveODEDependencies {
   typed: TypedFunction;

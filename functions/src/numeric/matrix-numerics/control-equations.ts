@@ -1,10 +1,10 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixResult, matrixVector, type OutputMatrix } from '../shared/vector-transform.js';
+import { matrixResult, matrixVector, type OutputMatrix } from '../../shared/vector-transform.js';
 import type { VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
-} from '../matrix-functions/native-matrix-rows.js';
+} from '../../matrix-functions/native-matrix-rows.js';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
 
 /**
@@ -40,7 +40,7 @@ import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
  *     eigenvectors near defectiveness), which is why LAPACK/scipy use ordered
  *     Schur, not eigenvectors. The self-contained sign-function method is
  *     therefore retained. (`funm`/`cosm`/`sinm` likewise use eigen*values*,
- *     not eigenvectors — see `matrix-functions.ts`.)
+ *     not eigenvectors — see `complex-matrix-functions.ts`.)
  *   - {@link dare} — discrete algebraic Riccati equation
  *     `AᵀXA − X − AᵀXB(R + BᵀXB)⁻¹BᵀXA + Q = 0`, solved via the
  *     **structure-preserving doubling algorithm** (SDA), the discrete-time
@@ -55,7 +55,7 @@ import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
  * @packageDocumentation
  */
 
-import { linsolve } from '../typed/numeric.js';
+import { linsolve } from '../../typed/numeric.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // ---------------------------------------------------------------------------

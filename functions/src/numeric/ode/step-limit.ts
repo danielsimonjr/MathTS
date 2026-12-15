@@ -1,5 +1,5 @@
 import { eigvals } from '@danielsimonjr/mathts-matrix';
-import { numericJacobian } from './numeric-jacobian.js';
+import { numericJacobian } from '../root-finding/numeric-jacobian.js';
 
 /** Context when an ODE driver exhausts its step budget. */
 export interface ODEStepLimitContext {
