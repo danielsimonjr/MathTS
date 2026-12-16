@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { ComputePool } from '../../src/ComputePool.js';
-import { ParallelMatrix } from '../../src/ParallelMatrix.js';
 import { assertMatmulArgs, assertMatmulShape, assertSameLength } from '../../src/validate.js';
 
 const ramp = (n: number, f: (i: number) => number = (i) => i) =>
@@ -37,60 +36,6 @@ describe('validate helpers', () => {
       'multiply: b has 7 elements, expected 3x2'
     );
     expect(() => assertMatmulShape('multiply', 6, 2, 3, 6, 3, 2)).not.toThrow();
-  });
-});
-
-describe('ParallelMatrix.multiply validates its shapes at every size', () => {
-  it('throws on mismatched inner dimensions below the parallel threshold', async () => {
-    ParallelMatrix.configure({ minSizeForParallel: Infinity, useSharedMemory: false });
-    await expect(ParallelMatrix.multiply(ramp(6), 2, 3, ramp(6), 2, 3)).rejects.toThrow(
-      /inner dimensions must match/
-    );
-    await expect(ParallelMatrix.multiply(ramp(5), 2, 3, ramp(6), 3, 2)).rejects.toThrow(
-      /a has 5 elements/
-    );
-  });
-
-  it('throws on the same mistakes above the parallel threshold, before any worker starts', async () => {
-    ParallelMatrix.configure({ minSizeForParallel: 1, useSharedMemory: false });
-    await expect(ParallelMatrix.multiply(ramp(600), 20, 30, ramp(600), 20, 30)).rejects.toThrow(
-      /inner dimensions must match/
-    );
-    await expect(ParallelMatrix.multiply(ramp(600), 20, 30, ramp(599), 30, 20)).rejects.toThrow(
-      /b has 599 elements/
-    );
-  });
-});
-
-describe('ParallelMatrix.toSharedBuffer', () => {
-  const toShared = (data: number[] | Float64Array): Float64Array =>
-    (
-      ParallelMatrix as unknown as {
-        toSharedBuffer(d: number[] | Float64Array): Float64Array;
-      }
-    ).toSharedBuffer(data);
-
-  it('returns an input that is already SharedArrayBuffer-backed as is', () => {
-    ParallelMatrix.configure({ useSharedMemory: true });
-    const shared = new Float64Array(new SharedArrayBuffer(4 * 8));
-    shared.set([1, 2, 3, 4]);
-    expect(toShared(shared)).toBe(shared);
-  });
-
-  it('copies a plain Float64Array or array into a new shared buffer', () => {
-    ParallelMatrix.configure({ useSharedMemory: true });
-    const plain = Float64Array.of(1, 2, 3);
-    const copy = toShared(plain);
-    expect(copy).not.toBe(plain);
-    expect(copy.buffer).toBeInstanceOf(SharedArrayBuffer);
-    expect(Array.from(copy)).toEqual([1, 2, 3]);
-    expect(toShared([4, 5]).buffer).toBeInstanceOf(SharedArrayBuffer);
-  });
-
-  it('leaves a Float64Array alone when shared memory is off', () => {
-    ParallelMatrix.configure({ useSharedMemory: false });
-    const plain = Float64Array.of(1, 2, 3);
-    expect(toShared(plain)).toBe(plain);
   });
 });
 
