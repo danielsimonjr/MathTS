@@ -17,14 +17,14 @@ function readDefinedPkgVersion(): string {
   }
 }
 
-export type { Data, PlotOptions, AxisSpec, Layer2D } from './types.js';
-export { plot, toTikZ } from './plot.js';
-export { update } from './update.js';
-export { line, scatter, bar, area, step, errorbar, quiver } from './marks2d.js';
-export { histogram } from './histogram.js';
-export { heatmap } from './heatmap.js';
-export { contour } from './contour.js';
-export { overlay } from './overlay.js';
+export type { Data, PlotOptions, AxisSpec, Layer2D } from './render/types.js';
+export { plot, toTikZ } from './charts/plot.js';
+export { update } from './charts/update.js';
+export { line, scatter, bar, area, step, errorbar, quiver } from './charts/marks2d.js';
+export { histogram } from './charts/histogram.js';
+export { heatmap } from './charts/heatmap.js';
+export { contour } from './charts/contour.js';
+export { overlay } from './charts/overlay.js';
 export { surface } from './three/surface.js';
 export { scatter3d, curve3d } from './three/points3d.js';
-export { viridis } from './palette.js';
+export { viridis } from './render/palette.js';

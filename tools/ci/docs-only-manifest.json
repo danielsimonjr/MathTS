@@ -3,9 +3,9 @@
   "vitest": [
     "tests/docs/readme-fences.test.ts",
     "tests/docs/async-samples.test.ts",
-    "tests/integration/examples-smoke.test.ts",
-    "tests/integration/export-index-completeness.test.ts",
-    "tests/integration/dogfood-g27-packaging.test.ts",
+    "tests/integration/packaging-and-examples/examples-smoke.test.ts",
+    "tests/integration/packaging-and-examples/export-index-completeness.test.ts",
+    "tests/integration/packaging-and-examples/dogfood-g27-packaging.test.ts",
     "functions/tests/docs-reference-completeness.test.ts",
     "functions/tests/docs-sync.test.ts",
     "functions/tests/docs-partial-derivative-example.test.ts",

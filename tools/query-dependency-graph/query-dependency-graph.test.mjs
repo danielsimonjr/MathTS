@@ -75,7 +75,7 @@ test('browserSafePackages = main entries minus Node runtimes (workbook)', () => 
       { file: 'core/src/index.ts', type: 'main' },
       { file: 'workbook/src/index.ts', type: 'main' },
       { file: 'packages/typed-function/src/index.ts', type: 'main' },
-      { file: 'plot/src/render-file.ts', type: 'subpath' }, // non-main → ignored
+      { file: 'plot/src/render/render-file.ts', type: 'subpath' }, // non-main → ignored
     ],
   };
   const bsp = browserSafePackages(graph);

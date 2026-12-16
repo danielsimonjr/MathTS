@@ -461,23 +461,23 @@
     },
     {
       "names": ["scatter"],
-      "filesGlob": ["core/src/collections/collection.ts", "plot/src/marks2d.ts"],
-      "reason": "three unrelated functions sharing a name: core/src/collections/collection.ts's scatter is the sparse-matrix scatter primitive; plot/src/marks2d.ts's scatter emits an SVG scatter-plot mark; tensor/src/operations/scatter.ts (left canonical) is the tensor scatter op. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/collections/collection.ts", "plot/src/charts/marks2d.ts"],
+      "reason": "three unrelated functions sharing a name: core/src/collections/collection.ts's scatter is the sparse-matrix scatter primitive; plot/src/charts/marks2d.ts's scatter emits an SVG scatter-plot mark; tensor/src/operations/scatter.ts (left canonical) is the tensor scatter op. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["area"],
-      "filesGlob": ["plot/src/marks2d.ts"],
-      "reason": "same name, different function: plot/src/marks2d.ts's area emits an SVG area-chart mark; functions/src/typed/geometry.ts's area (left canonical) computes the polygon/triangle area (shoelace). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["plot/src/charts/marks2d.ts"],
+      "reason": "same name, different function: plot/src/charts/marks2d.ts's area emits an SVG area-chart mark; functions/src/typed/geometry.ts's area (left canonical) computes the polygon/triangle area (shoelace). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["histogram"],
-      "filesGlob": ["plot/src/histogram.ts"],
-      "reason": "same name, different function: plot/src/histogram.ts renders an SVG histogram; functions/src/composite/descriptive-stats.ts's histogram (left canonical) computes bin counts/edges (HistogramResult). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["plot/src/charts/histogram.ts"],
+      "reason": "same name, different function: plot/src/charts/histogram.ts renders an SVG histogram; functions/src/composite/descriptive-stats.ts's histogram (left canonical) computes bin counts/edges (HistogramResult). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["line"],
-      "filesGlob": ["plot/src/svg.ts"],
-      "reason": "two levels within plot: plot/src/svg.ts's line is the low-level SVG `<line>` element primitive; plot/src/marks2d.ts's line (left canonical) is the high-level line-chart mark. Distinct-by-role. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["plot/src/render/svg.ts"],
+      "reason": "two levels within plot: plot/src/render/svg.ts's line is the low-level SVG `<line>` element primitive; plot/src/charts/marks2d.ts's line (left canonical) is the high-level line-chart mark. Distinct-by-role. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["derivative", "jacobian"],

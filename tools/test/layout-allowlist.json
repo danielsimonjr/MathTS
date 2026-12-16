@@ -158,7 +158,8 @@
         "expression/tests/helpers",
         "functions/tests/helpers",
         "gpu/tests/helpers",
-        "matrix/tests/helpers"
+        "matrix/tests/helpers",
+        "plot/tests/helpers"
       ]
     },
     "integration": {
@@ -235,11 +236,21 @@
     },
     "public-api": {
       "reason": "Each package keeps its package-level tests (public API smoke, built entry checks) in its own tests/public-api directory.",
-      "paths": ["core/tests/public-api", "expression/tests/public-api", "matrix/tests/public-api"]
+      "paths": [
+        "core/tests/public-api",
+        "expression/tests/public-api",
+        "matrix/tests/public-api",
+        "parallel/tests/public-api",
+        "plot/tests/public-api"
+      ]
     },
     "relational": {
       "reason": "Embedded help mirrors the relational factories.",
       "paths": ["expression/src/embeddedDocs/function/relational", "functions/src/relational"]
+    },
+    "render": {
+      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43).",
+      "paths": ["plot/src/render", "workbook/src/render"]
     },
     "scripts": {
       "reason": "Workflow and package scripts are local to their owners.",

@@ -13,7 +13,7 @@ const { version } = JSON.parse(
 export default defineConfig({
   define: { __PKG_VERSION__: JSON.stringify(version) },
   test: {
-    setupFiles: ['./tests/vitest-dom-setup.ts'],
+    setupFiles: ['./tests/helpers/vitest-dom-setup.ts'],
     include: ['tests/**/*.test.ts'],
     exclude: ['**/*.browser.test.ts', 'node_modules/**'],
     // Calibrated for the CONCURRENT gate. `npm run test` runs EVERY package's
@@ -29,9 +29,9 @@ export default defineConfig({
     // A genuine hang still fails, at 30s instead of 5s.
     testTimeout: 30_000,
     hookTimeout: 30_000,
-    // `bun test` owns `tests/__snapshots__/*.snap` (Bun snapshot format). Vitest cannot read
+    // `bun test` owns `tests/render/__snapshots__/*.snap` (Bun snapshot format). Vitest cannot read
     // that header, so the vitest run on Node keeps its own copy under `__snapshots__/vitest/`.
-    // `tests/snapshot-parity.test.ts` asserts that both copies hold identical values.
+    // `tests/render/snapshot-parity.test.ts` asserts that both copies hold identical values.
     resolveSnapshotPath: (testPath, ext) =>
       join(dirname(testPath), '__snapshots__', 'vitest', basename(testPath) + ext),
   },
