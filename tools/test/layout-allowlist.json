@@ -9,8 +9,12 @@
       "paths": ["expression/src/embeddedDocs/function/algebra", "functions/src/algebra"]
     },
     "arithmetic": {
-      "reason": "Top-level arithmetic package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
-      "paths": ["arithmetic", "expression/src/embeddedDocs/function/arithmetic"]
+      "reason": "The embedded help and functions tests follow the arithmetic package categories.",
+      "paths": [
+        "arithmetic",
+        "expression/src/embeddedDocs/function/arithmetic",
+        "functions/tests/arithmetic"
+      ]
     },
     "arithmetic-and-rounding": {
       "reason": "BigNumber arithmetic and rounding tests, one bucket per package: compat/tests/bignumber/arithmetic-and-rounding tests compat's mathjs BigNumber adapter, core/tests/types/bignumber/arithmetic-and-rounding tests core's BigNumber type (#2757 PR #25).",
@@ -26,6 +30,10 @@
     "baseline": {
       "reason": "Compat reference reports and native parity test inputs are scoped separately.",
       "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
+    },
+    "basic-ops": {
+      "reason": "The functions tests mirror the arithmetic factory folder for basic operations.",
+      "paths": ["arithmetic/src/arith-factories/basic-ops", "functions/tests/arithmetic/basic-ops"]
     },
     "bignumber": {
       "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber type share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests; core/src/types/bignumber holds core's BigNumber class (bignumber.ts, #2757 PR #28) and core/tests/types/bignumber mirrors it. Core's decimal engine moved from core/src/factory-substrate/bignumber to core/src/decimal/engine (#2757 PR #27).",
@@ -162,6 +170,10 @@
         "plot/tests/helpers"
       ]
     },
+    "integer": {
+      "reason": "The functions tests mirror the arithmetic factory folder for integer operations.",
+      "paths": ["arithmetic/src/arith-factories/integer", "functions/tests/arithmetic/integer"]
+    },
     "integration": {
       "reason": "Two meanings of integration in different trees: functions/src/cas/integration holds the CAS symbolic integration (symbolicIntegral, the shared antiderivatives, the Layer 1 rational-function integrator and the Layer 3 Hermite reduction with Rothstein-Trager); tests/integration holds the repository's cross-package integration tests (section 2 rule 3 of the #2757 plan). One is a calculus concern inside the functions package, the other a test tier at the repository root (#2757 PR #39).",
       "paths": ["functions/src/cas/integration", "tests/integration"]
@@ -172,6 +184,13 @@
         "compat/src/linear-algebra",
         "compat/tests/linear-algebra",
         "functions/src/matrix-functions/linear-algebra"
+      ]
+    },
+    "logarithms": {
+      "reason": "The functions tests mirror the arithmetic factory folder for logarithms.",
+      "paths": [
+        "arithmetic/src/arith-factories/logarithms",
+        "functions/tests/arithmetic/logarithms"
       ]
     },
     "logical": {
@@ -230,6 +249,13 @@
       "reason": "Active plans stay in docs/plans. Completed and historical plans live in docs/archive/plans.",
       "paths": ["docs/archive/plans", "docs/plans"]
     },
+    "powers-roots": {
+      "reason": "The functions tests mirror the arithmetic factory folder for powers and roots.",
+      "paths": [
+        "arithmetic/src/arith-factories/powers-roots",
+        "functions/tests/arithmetic/powers-roots"
+      ]
+    },
     "probability": {
       "reason": "Embedded help mirrors the probability factories.",
       "paths": ["expression/src/embeddedDocs/function/probability", "functions/src/probability"]
@@ -251,6 +277,10 @@
     "render": {
       "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43).",
       "paths": ["plot/src/render", "workbook/src/render"]
+    },
+    "rounding": {
+      "reason": "The functions tests mirror the arithmetic factory folder for rounding.",
+      "paths": ["arithmetic/src/arith-factories/rounding", "functions/tests/arithmetic/rounding"]
     },
     "scripts": {
       "reason": "Workflow and package scripts are local to their owners.",

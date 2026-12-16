@@ -75,7 +75,7 @@ as a keep-vs-route design call for Daniel (see below).
 WASM fast path** `qr_wasm`) vs `matrix/src/operations/qr/qr.ts` (DenseMatrix primitive). Routing the factory
 `qr` to the matrix layer (as `cholesky` was) would drop the mathjs Matrix contract AND the WASM path.
 **Decision (Daniel): KEEP both** — allowlisted as a distinct-contract dispatch-variant, guarded by
-`functions/tests/gap-qr-parity.test.ts` which pins `functions` qr ≡ `matrix` qr ≡ NumPy on |diag R|
+`functions/tests/algebra/decomposition/gap-qr-parity.test.ts` which pins `functions` qr ≡ `matrix` qr ≡ NumPy on |diag R|
 (sign-invariant) + A=Q·R reconstruction + Qᵀ·Q=I. **No divergence found** — the three agree to full
 double precision (|diag R| = [3.162…,0.632…], [2.236…,1.673…,1.069…], [14,175,35] for the corpus).
 

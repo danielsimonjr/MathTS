@@ -4,7 +4,7 @@
  * A second copy of the core package has its own classes, so `instanceof` fails for its values.
  * Each class carries a brand on its prototype, a `Symbol.for` symbol that every copy shares, and
  * the type tests read the brand. The tests build a foreign class that carries only the brand.
- * `functions/tests/cross-copy-core.test.ts` runs values of a real second copy through typed
+ * `functions/tests/arithmetic/basic-ops/addition-and-identities/cross-copy-core.test.ts` runs values of a real second copy through typed
  * dispatch.
  */
 

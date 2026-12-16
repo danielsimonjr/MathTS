@@ -3,7 +3,7 @@
  * instance: `evaluate(...)` runs the typed functions, and `parse(...).evaluate()` runs the scope of
  * the mathjs-port factories. After F2 both run one implementation of `multinomial`,
  * `permutations`, `combinations` and `xgcd`. The typed-function rows (direct API calls) are in
- * `functions/tests/bignumber-integer-f2.test.ts`.
+ * `functions/tests/arithmetic/integer/bignumber-integer-f2.test.ts`.
  *
  * Oracle: mathjs 15.2.0.
  */
