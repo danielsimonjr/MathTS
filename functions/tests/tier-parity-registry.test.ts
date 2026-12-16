@@ -20,7 +20,7 @@ export interface TierParityRow {
   symbol: string;
 }
 
-/** ComputePool methods exercised in `parallel/tests/ComputePool.coverage.test.ts`. */
+/** ComputePool methods exercised in `parallel/tests/compute-pool/ComputePool.coverage.test.ts`. */
 export const COMPUTE_POOL_COVERAGE_OPS = [
   'exec',
   'prod',

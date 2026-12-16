@@ -296,16 +296,14 @@ const BUNDLERS = ['tsdown', 'tsup'] as const;
 /**
  * Bundler entry points declared in a package's config-driven
  * `tsdown.config.ts` (or `tsup.config.ts`)
- * (`entry: [ 'src/index.ts', 'src/render-file.ts', … ]`), returned as
- * repo-relative source paths (e.g. "plot/src/render-file.ts").
+ * (`entry: [ 'src/index.ts', 'src/run-worker.ts', … ]`), returned as
+ * repo-relative source paths (e.g. "workbook/src/run-worker.ts").
  *
  * Needed because the bundler can take its entries EITHER on the command line
  * (`tsdown src/index.ts src/worker.ts`, parsed from the build-script string in
  * `exportsSubpathEntries`) OR from its config file when the script is a bare
- * `tsdown`. plot/workbook moved their multi-entry lists into the config,
- * which the script-string parser can't see — a build-root REGRESSION that
- * silently dropped `plot/src/render-file.ts` and `workbook/src/run-worker.ts`
- * from the module graph (1088 → 1086). This restores them by reading the config.
+ * `tsdown`. Workbook lists its entries in the config. Plot uses named entries.
+ * The declaration configs seed plot/src/index.ts and plot/src/render/render-file.ts.
  */
 function bundlerConfigEntries(rootDir: string, pkgDir: string): string[] {
   const cfgPath = BUNDLERS.map((b) => join(rootDir, pkgDir, `${b}.config.ts`)).find((f) =>
@@ -320,8 +318,7 @@ function bundlerConfigEntries(rootDir: string, pkgDir: string): string[] {
   }
   // Grab the `entry: [ … ]` array literal, then pull its string literals that
   // end in `.ts` (each is a build root emitting its own bundle). Only the array
-  // form is supported (the idiom these packages use); an object-map `entry` form
-  // would need extending here if a package adopts it.
+  // form is supported. Named entries need another build root, as in plot.
   const arr = /entry\s*:\s*\[([^\]]*)\]/.exec(code);
   if (!arr) return [];
   const out: string[] = [];

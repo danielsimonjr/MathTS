@@ -182,91 +182,91 @@
   {
     "id": "exec",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.exec"
   },
   {
     "id": "prod",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.prod"
   },
   {
     "id": "pow",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.pow"
   },
   {
     "id": "sign",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.sign"
   },
   {
     "id": "applyKernel",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.applyKernel"
   },
   {
     "id": "applyKernel2",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.applyKernel2"
   },
   {
     "id": "tensordot",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.tensordot"
   },
   {
     "id": "integrateFanOut",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.integrateFanOut"
   },
   {
     "id": "distributionSampleFanOut",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.distributionSampleFanOut"
   },
   {
     "id": "fftBatch",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.fftBatch"
   },
   {
     "id": "distanceMatrix",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.distanceMatrix"
   },
   {
     "id": "bitOr",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.bitOr"
   },
   {
     "id": "bitXor",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.bitXor"
   },
   {
     "id": "rightArithShift",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.rightArithShift"
   },
   {
     "id": "rightLogShift",
     "tier": "parallel",
-    "test": "parallel/tests/ComputePool.coverage.test.ts",
+    "test": "parallel/tests/compute-pool/ComputePool.coverage.test.ts",
     "symbol": "pool.rightLogShift"
   }
 ]

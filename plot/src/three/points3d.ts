@@ -1,9 +1,9 @@
-import { coerce1d } from '../coerce.js';
+import { coerce1d } from '../render/coerce.js';
 import { project, type Camera } from './project.js';
-import { THEMES } from '../svg.js';
-import type { Prim, Scene } from '../scene.js';
-import { emit } from '../emit.js';
-import type { PlotOptions } from '../types.js';
+import { THEMES } from '../render/svg.js';
+import type { Prim, Scene } from '../render/scene.js';
+import { emit } from '../render/emit.js';
+import type { PlotOptions } from '../render/types.js';
 
 const MARGIN = 40;
 

@@ -27,9 +27,10 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
-    "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
-    "dev": "tsdown --watch --on-success \"tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs\"",
+    "build": "tsdown && bun run build:types",
+    "build:prod": "tsdown --minify && bun run build:types",
+    "build:types": "tsc -p tsconfig.dts.json && tsc -p tsconfig.render.json && node ../tools/ensure-js-sourcemaps.mjs",
+    "dev": "tsdown --watch --on-success \"bun run build:types\"",
     "test": "bun test --isolate --timeout 30000",
     "test:watch": "vitest",
     "test:coverage": "bun test --isolate --timeout 30000 --coverage",
