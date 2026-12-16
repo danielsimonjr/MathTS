@@ -74,7 +74,7 @@ export class WorkerPool {
     if (typeof workerScript !== 'string' || workerScript.length === 0) {
       throw new TypeError('WorkerPool requires a workerScript URL or path');
     }
-    // 0 (and undefined) mean auto-detect, the convention `ParallelConfig` documents.
+    // 0 and undefined select automatic worker detection.
     if (maxWorkers !== undefined && (!Number.isInteger(maxWorkers) || maxWorkers < 0)) {
       throw new RangeError(
         `WorkerPool: maxWorkers must be a non-negative integer, 0 for auto (got ${maxWorkers})`

@@ -229,7 +229,7 @@ describe('WorkerPool: construction and ids', () => {
     );
   });
 
-  it('treats maxWorkers = 0 as auto-detect (the ParallelConfig convention)', async () => {
+  it('treats maxWorkers = 0 as auto-detect (0 and undefined select automatic worker detection)', async () => {
     spawned = [];
     const pool = new FakePool('/* fake */', 0);
     await tick();
