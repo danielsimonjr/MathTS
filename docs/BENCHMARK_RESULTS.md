@@ -324,7 +324,7 @@ Matrix Multiplication (n×n → n elements total):
 The implementation includes WebWorker support for parallel execution:
 
 - `WasmWorkerPool`: Enhanced worker pool with WASM acceleration
-- `ParallelMatrix`: Parallel matrix operations
+- `parallelMatrix` and the other `parallel*` operations in `matrix/src/parallel-matrix.ts`: parallel matrix operations
 - Automatic fallback for small datasets
 
 ## Future Optimizations
