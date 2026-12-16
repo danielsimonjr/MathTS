@@ -400,9 +400,8 @@ export function guardWasmAborts<T extends object>(exports: T, text?: string): T 
 }
 
 /**
- * Shared load / instantiate orchestration for the two package-local
- * `WasmLoader` singletons (`functions` and `matrix`). Subclasses keep their own
- * `WasmModule` ABI type and path resolution; the Node and browser load arms
+ * The functions loader supplies the module ABI and path resolution.
+ * The Node and browser load paths
  * (`precompile`, `loadNodeWasm`, `loadBrowserWasm`) live here and call
  * {@link verifyWasmIntegrity} before every compile/instantiate (G45–G47, P6-10).
  */

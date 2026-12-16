@@ -448,10 +448,7 @@ export class WASMBackend implements MatrixBackend {
     this.features = await detectWasmFeatures();
 
     try {
-      // Load the AS artifact directly. This backend owns its own instance
-      // (separate from the shared `WasmLoader` singleton that the heavy-op
-      // consumers — svd/eig/fft — use) so element-wise ops and the heavy-op
-      // paths never contend over a single cached module.
+      // Each backend instance loads its own AssemblyScript module.
       const path = this.config.wasmPath || (await this.resolveAsWasmPath());
       const loaded = await this.loadAsModule(path);
 

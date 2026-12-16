@@ -3,7 +3,7 @@
 Hand-maintained aggregate API reference for all 24 workspace packages. Signatures
 below are verified against the built `dist/*.d.ts` declarations (or, for the
 AssemblyScript `assembly/` package, against `src/index.ts`). WASM loads go through
-`functions`/`matrix` `WasmLoader` plus `core/src/platform/wasm-loader.ts` (SHA-384 verify).
+the functions `WasmLoader` and matrix `WASMBackend`. Both use SHA-384 verification from `core/src/platform/wasm-loader.ts`.
 Per-package deep-dives live in `docs/api/<pkg>.md`; this file is the
 cross-package overview.
 
@@ -263,8 +263,8 @@ in `core/src/platform/wasm-loader.ts` and surfaced via `core/internal` (not the 
 `loadWasmManifest(wasmPath)`, `resolvePackagedWasm(metaUrl, wasmFile)`,
 `defaultWasmLocation(metaUrl, wasmFile, opts?)`. Abstract class
 `WasmModuleLoader<TModule>` holds the shared `load` / cached `loadModule` /
-`getImports` orchestration; each package's `WasmLoader` subclasses it and keeps
-the Node/browser arms that call `verifyWasmIntegrity`. Types `WasmManifest`,
+`getImports` orchestration for the functions loader. Matrix calls
+`verifyWasmIntegrity` from `WASMBackend.loadAsModule`. Types `WasmManifest`,
 `LoadingMetrics`.
 
 ---

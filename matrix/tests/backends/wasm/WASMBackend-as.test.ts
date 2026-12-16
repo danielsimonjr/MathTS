@@ -478,3 +478,32 @@ describe('WASMBackend — JS fallback paths (no module / sub-threshold)', () => 
     expect(new WASMBackend().isAvailable()).toBe(typeof WebAssembly !== 'undefined');
   });
 });
+
+describe('WASMBackend: abort text (#1019)', () => {
+  it.skipIf(!fs.existsSync(path.resolve(here, '../../../../assembly/build/mathts.wasm')))(
+    "an abort of the binary throws Error('AS WASM abort'), the text of origin/main",
+    async () => {
+      const backend = new WASMBackend();
+      await backend.initialize();
+      const wasm = (
+        backend as unknown as { wasmModule: Record<string, (...args: number[]) => number> | null }
+      ).wasmModule;
+      expect(wasm).not.toBeNull();
+      let abort: unknown;
+      try {
+        wasm!.legendreP!(5e9, 0.5);
+      } catch (error) {
+        abort = error;
+      }
+      // On origin/main the `env.abort` of `loadAsModule` threw `Error('AS WASM abort')`; the
+      // message and the position of the abort are now its `cause`.
+      expect(abort).toBeInstanceOf(Error);
+      expect((abort as Error).name).toBe('Error');
+      expect((abort as Error).message).toBe('AS WASM abort');
+      expect(((abort as Error).cause as Error).message).toMatch(
+        /^legendreP: order exceeds the supported maximum in src\/ops\/special\.ts:\d+:\d+$/
+      );
+      expect(wasm!.legendreP!(2, 0.5)).toBeCloseTo(-0.125, 12);
+    }
+  );
+});
