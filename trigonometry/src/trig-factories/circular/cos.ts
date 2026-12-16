@@ -1,45 +1,45 @@
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { createTrigUnit } from './trigUnit.js';
+import { createTrigUnit } from '../trigUnit.js';
 
-// Type definitions for sin
+// Type definitions for cos
 interface BigNumberType {
-  sin(): BigNumberType;
+  cos(): BigNumberType;
 }
 
 interface ComplexType {
-  sin(): ComplexType;
+  cos(): ComplexType;
 }
 
-interface SinDependencies {
+interface CosDependencies {
   typed: TypedFunction;
 }
 
-const name = 'sin';
+const name = 'cos';
 const dependencies = ['typed'];
 
-export const createSin = /* #__PURE__ */ factory(
+export const createCos = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed }: SinDependencies) => {
+  ({ typed }: CosDependencies) => {
     const trigUnit = createTrigUnit({ typed });
 
     /**
-     * Calculate the sine of a value.
+     * Calculate the cosine of a value.
      *
-     * To avoid confusion with the matrix sine, this function does not apply
-     * to matrices.
+     * To avoid confusion with the matrix cosine, this function does not
+     * apply to matrices.
      *
      * Syntax:
      *
-     *    math.sin(x)
+     *    math.cos(x)
      *
      * Examples:
      *
-     *    math.sin(2)                      // returns number 0.9092974268256813
-     *    math.sin(math.pi / 4)            // returns number 0.7071067811865475
-     *    math.sin(math.unit(90, 'deg'))   // returns number 1
-     *    math.sin(math.unit(30, 'deg'))   // returns number 0.5
+     *    math.cos(2)                      // returns number -0.4161468365471422
+     *    math.cos(math.pi / 4)            // returns number  0.7071067811865475
+     *    math.cos(math.unit(180, 'deg'))  // returns number -1
+     *    math.cos(math.unit(60, 'deg'))   // returns number  0.5
      *
      *    const angle = 0.2
      *    math.pow(math.sin(angle), 2) + math.pow(math.cos(angle), 2) // returns number 1
@@ -49,14 +49,14 @@ export const createSin = /* #__PURE__ */ factory(
      *    cos, tan
      *
      * @param {number | BigNumber | Complex | Unit} x  Function input
-     * @return {number | BigNumber | Complex} Sine of x
+     * @return {number | BigNumber | Complex} Cosine of x
      */
     return typed(
       name,
       {
-        number: Math.sin,
+        number: Math.cos,
         'Complex | BigNumber': (x: ComplexType | BigNumberType): ComplexType | BigNumberType =>
-          x.sin(),
+          x.cos(),
       },
       trigUnit
     );

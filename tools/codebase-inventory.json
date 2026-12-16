@@ -1288,7 +1288,7 @@
       "export_count": 6
     },
     "trigonometry": {
-      "file": "trigonometry/src/trigonometry.ts",
+      "file": "trigonometry/src/trig-dispatch/trigonometry.ts",
       "lines": 382,
       "exports": [
         "sin",

@@ -1,6 +1,6 @@
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { createTrigUnit } from './trigUnit.js';
+import { createTrigUnit } from '../trigUnit.js';
 
 // Type definitions for tan
 interface BigNumberType {

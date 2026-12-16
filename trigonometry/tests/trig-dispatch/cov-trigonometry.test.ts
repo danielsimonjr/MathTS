@@ -28,7 +28,7 @@ import {
   toRadians,
   toDegrees,
   hypot,
-} from '../src/trigonometry.js';
+} from '../../src/trig-dispatch/trigonometry.js';
 
 const C = (re: number, im: number) => new Complex(re, im);
 const B = (n: number) => BigNumber.fromNumber(n);

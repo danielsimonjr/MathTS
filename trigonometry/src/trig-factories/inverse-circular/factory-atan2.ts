@@ -4,7 +4,7 @@ import {
   factoryMatrix,
   factoryTyped,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { createAtan2 } from './trig-factories/atan2.js';
+import { createAtan2 } from './atan2.js';
 
 /** The default factory used for collection arguments, including standalone calls. */
 export const factoryAtan2 = createAtan2({
