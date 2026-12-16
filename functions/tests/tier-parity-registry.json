@@ -92,91 +92,91 @@
   {
     "id": "abs",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "sin",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "cos",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "tan",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "exp",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "atan",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "sinh",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "tanh",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "log",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "log2",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "log10",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "atanh",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "sec",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "csc",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {
     "id": "cot",
     "tier": "gpu",
-    "test": "functions/tests/gpu-elementwise.browser.test.ts",
+    "test": "functions/tests/gpu-kernels/gpu-elementwise.browser.test.ts",
     "symbol": "GPU_ELEMENTWISE_OPS"
   },
   {

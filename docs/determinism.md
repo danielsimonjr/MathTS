@@ -35,7 +35,7 @@ This kernel gives the same bits as its JS path. Measured on 2026-11-11 on Node 2
 | --------------- | ------------------------- |
 | `array_abs_ptr` | `abs` on a `Float64Array` |
 
-The test `functions/tests/deterministic.test.ts` pins this list. When the list changes, measure again and update the test and this table.
+The test `functions/tests/gpu-kernels/deterministic.test.ts` pins this list. When the list changes, measure again and update the test and this table.
 
 ## List B: kernels that the mode forces to JS
 

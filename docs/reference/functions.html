@@ -1932,7 +1932,7 @@
       ### Measurement: the GPU wins, but you pay for it in precision
 
       Chain `sin→exp→tanh→cos`, Chrome on an NVIDIA Pascal adapter, 5 reps. Pinned by
-      `functions/tests/gpu-vs-wasm.browser.test.ts`, which measures all three tiers in
+      `functions/tests/gpu-kernels/gpu-vs-wasm.browser.test.ts`, which measures all three tiers in
       one run and fails if the ranking changes:
 
       | n         | JS     | WASM   | GPU        | GPU vs WASM |
@@ -2011,7 +2011,7 @@
       `enableGpu()`; with the flag off (the default) they are bit-identical f64 as before.
 
       Measured against `fftCoreFloat64` — the flat f64 core `parallelFFT` runs on this thread — warm
-      JIT, Chrome / NVIDIA Pascal. Regenerate with `functions/tests/gpu-fft-bench.browser.test.ts`:
+      JIT, Chrome / NVIDIA Pascal. Regenerate with `functions/tests/gpu-kernels/gpu-fft-bench.browser.test.ts`:
 
       | n         | CPU f64  | GPU f32  | speedup   |
       | --------- | -------- | -------- | --------- |
