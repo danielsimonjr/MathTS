@@ -4,7 +4,7 @@ import {
   type BigNumberInstance as BigNumber,
   type FactoryComplex as Complex,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { createTrigUnit } from './trigUnit.js';
+import { createTrigUnit } from '../trigUnit.js';
 
 // Type definitions for sec
 interface BigNumberConstructor {

@@ -2,7 +2,8 @@
  * Oracle parity guard for the rich-type (BigNumber / Complex) cases of the 12
  * transcendental scalars whose NAMES collide between `@danielsimonjr/mathts-core`
  * (scalar `number→number` primitive) and `arithmetic/src/arith-dispatch/arithmetic.ts`
- * and `trigonometry/src/trigonometry.ts` (full typed dispatch). The collision is by name, not role —
+ * and `trigonometry/src/trig-dispatch/trigonometry.ts` (full typed dispatch). The
+ * collision is by name, not role —
  * the `number` case inlines `Math.*` as a V8 hot-path guard (kept local per
  * [[project-all-libraries-build-on-core]]), while the rich-type cases delegate to
  * the `Complex` / `BigNumber` class methods. This test PINS every rich-type case

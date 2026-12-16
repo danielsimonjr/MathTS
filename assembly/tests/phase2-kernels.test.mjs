@@ -115,7 +115,8 @@ function linspace(lo, hi, n) {
 // ---------------------------------------------------------------------------
 // JS scalar references.
 //   - simple Math.* for the transcendentals (the bridge / typed defns)
-//   - sec/csc/cot: 1/Math.cos, 1/Math.sin, 1/Math.tan (trigonometry/src/trigonometry.ts)
+//   - sec/csc/cot: 1/Math.cos, 1/Math.sin, 1/Math.tan
+//     (trigonometry/src/trig-dispatch/trigonometry.ts)
 //   - erfc: validated continued-fraction scalar (typed/special.ts)
 // ---------------------------------------------------------------------------
 function _erfSeries(a) {

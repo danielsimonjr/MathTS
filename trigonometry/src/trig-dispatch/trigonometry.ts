@@ -11,7 +11,7 @@
  * @packageDocumentation
  */
 
-import { factoryAtan2 } from './factory-atan2.js';
+import { factoryAtan2 } from '../trig-factories/inverse-circular/factory-atan2.js';
 import { mathTyped, Complex, BigNumber, Dual, isFraction } from '@danielsimonjr/mathts-core';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 
@@ -49,7 +49,7 @@ import type {
   PublicAsinh,
   PublicAcosh,
   PublicAtanh,
-} from './overloads.generated.js';
+} from '../overloads.generated.js';
 
 import { trigFromAngleUnit } from './trig-angle-unit.js';
 
