@@ -8,8 +8,8 @@
  *    (worker path), strides from `worker-numerics`, buffers unwrapped by the caller.
  */
 import { rowMajorStrides } from '@danielsimonjr/mathts-core';
-import { forEachMultiIndex } from '../../src/multi-index.js';
-import { _tdRowMajorStrides } from '../../src/worker-numerics.js';
+import { forEachMultiIndex } from '../../src/numeric-kernels/multi-index.js';
+import { _tdRowMajorStrides } from '../../src/numeric-kernels/worker-numerics.js';
 
 function flatIndex(idx: readonly number[], strides: readonly number[]): number {
   let flat = 0;

@@ -8,10 +8,10 @@
  */
 
 import { compileFunctionSource } from './compile-function-source.js';
-import { fftFrameInPlace } from './fft-core.js';
-import { matmulRowBlock } from './matmul-sequential.js';
-import { tensordotRange } from './tensordot-range.js';
-import { UNARY_KERNELS, type UnaryFn } from './unary-kernels.js';
+import { fftFrameInPlace } from './numeric-kernels/fft-core.js';
+import { matmulRowBlock } from './numeric-kernels/matmul-sequential.js';
+import { tensordotRange } from './numeric-kernels/tensordot-range.js';
+import { UNARY_KERNELS, type UnaryFn } from './numeric-kernels/unary-kernels.js';
 import {
   _workerMulberry32,
   _workerPairwiseSum,
@@ -19,7 +19,7 @@ import {
   _workerScaledSsq,
   _workerScaledSsqDiff,
   _workerExtrema,
-} from './worker-numerics.js';
+} from './numeric-kernels/worker-numerics.js';
 import { worker, Transfer } from 'workerpool';
 
 /**

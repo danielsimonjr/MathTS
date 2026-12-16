@@ -17,6 +17,7 @@
     "**/*.js",
     "**/*.cjs",
     "assembly/src/*.ts",
+    "assembly/src/array-kernels/**",
     "assembly/src/matrix-kernels/**",
     "assembly/src/ops/**",
     "assembly/src/env/**",

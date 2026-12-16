@@ -17,7 +17,7 @@
  *      `node tools/benchmark/wasm/run-node.mjs opt-in`), call the AS managed kernel.
  *   2. Otherwise run the pure-JS implementation (including when the module is loaded).
  *
- * AS parity (Slice 4.9): `assembly/src/special.ts` implements the Bessel/Y and
+ * AS parity (Slice 4.9): `assembly/src/array-kernels/special.ts` implements the Bessel/Y and
  *   lgamma/elliptic kernels with the same algorithms, validated ≤1e-12 vs the JS
  *   reference. (Airy was the last holdout — its AS asymptotic series needed the
  *   Phase 6 truncation cap, after which AS vs JS agree to ≈4e-16; see the note
@@ -411,7 +411,7 @@ export function besselYDispatch(order: number, xs: Float64Array): Float64Array {
  * The AS Airy asymptotic kernel now mirrors the JS reference exactly: its
  * asymptotic sum is capped at the same 13-term (u_0..u_12) truncation as the
  * JS `_airyAsymPos` / `_airyAsymNeg` table (see `AIRY_U_MAX` in
- * assembly/src/special.ts). Previously the AS kernel generated u_k by recurrence
+ * assembly/src/array-kernels/special.ts). Previously the AS kernel generated u_k by recurrence
  * and ran to its own optimal truncation (k≈15 near x≈5), diverging ~1e-7 from
  * the JS value it is meant to match. With the cap, AS vs JS agree to ≈4e-16
  * (relative) across the |x|>5 region (verified Phase 6), so these are repointed
@@ -820,7 +820,7 @@ export function ellipticPiIncompleteScalar(n: number, phi: number, m: number): n
 // WASM dispatch helpers — Carlson R-forms (Slice 6.4)
 //
 // Multi-array AS kernels use the managed typed-array calling convention (same
-// function signatures as the AS exports in assembly/src/special.ts), marshalled
+// function signatures as the AS exports in assembly/src/array-kernels/special.ts), marshalled
 // via the shared `withAsF64` helper.
 // ---------------------------------------------------------------------------
 

@@ -152,9 +152,9 @@ allocation models (functions = simple single-pointer `__new(n,2)`; matrix = AS m
 
 ## 4. workerpool capability caps — **RESOLVED 2026-07-18 (allowlist; both are distinct, not consolidatable)**
 
-Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
+Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/pool.ts` vs
 `…/workerpool-browser-shim.ts`), `initializePool`, `terminatePool` (`arithmetic/src/arith-dispatch/arithmetic.ts` vs
-`packages/workerpool/src/index.ts`).
+`packages/workerpool/src/pool.ts`).
 
 **Decision (Daniel): allowlist — this is a local dedup within existing structure, independent of #27.**
 
@@ -166,7 +166,7 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
   the original dedup hypothesis ("functions delegates to workerpool's") does **not hold**. Verified —
   `arithmetic/src/arith-dispatch/arithmetic.ts`'s versions are thin wrappers over the **`computePool`** singleton (a
   `ComputePool` from `@danielsimonjr/mathts-parallel`, the pool functions' own parallel matmul/transpose/
-  matvec/outer actually use), while `packages/workerpool/src/index.ts`'s operate on the **`mathWorkerPool`**
+  matvec/outer actually use), while `packages/workerpool/src/pool.ts`'s operate on the **`mathWorkerPool`**
   singleton (a `MathWorkerPool`). `ComputePool` wraps its _own_ `MathWorkerPool` instance, distinct from
   workerpool's module-global — so delegating functions→workerpool would initialise the **wrong** pool and
   leave functions' `ComputePool` uninitialised (a real regression). Two thin wrappers over two different

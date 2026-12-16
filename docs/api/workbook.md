@@ -165,7 +165,7 @@ class Session // fields: workbook: Workbook | null, path: string | null, dirty: 
 ## JSON-RPC Router
 
 Pure and unit-testable (no stdio). Only `handleRequest` (and `Session`) are exported from the
-package root; the JSON-RPC type names below are declared in `workbook/src/rpc.ts` and are not
+package root; the JSON-RPC type names below are declared in `workbook/src/execution/rpc.ts` and are not
 root exports.
 
 | Export            | Definition                                                                                                             |

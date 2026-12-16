@@ -230,7 +230,7 @@ Added to fix a measured ~46,000× accuracy gap vs NumPy: `pairwiseSum` (NumPy
 `Tensor.rowMajorStrides` forwards to core; `randomTensor` uses core `mulberry32`
 (`tensor/src/operations/random.ts`). The worker bundle keeps copies as
 `_workerMulberry32` and `_tdRowMajorStrides` in
-`packages/workerpool/src/worker-numerics.ts` (no worker `boxMuller`).
+`packages/workerpool/src/numeric-kernels/worker-numerics.ts` (no worker `boxMuller`).
 
 ### Scalar dispatch helpers & constants
 

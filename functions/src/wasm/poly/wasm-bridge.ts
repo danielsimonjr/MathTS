@@ -422,7 +422,7 @@ function legendreFitJSFallback(xs: Float64Array, ys: Float64Array, degree: numbe
  * Generic dispatch helper for fit kernels — AS managed → JS (Phase 6).
  *
  * The AS managed fit kernels (poly_fit_f64 / cheb_fit_f64 / legendre_fit_f64)
- * are now CORRECT: the Householder-QR least-squares solver in assembly/src/poly.ts
+ * are now CORRECT: the Householder-QR least-squares solver in assembly/src/array-kernels/poly.ts
  * was fixed (the reflection was being applied to its own pivot column, which
  * overwrote the Householder vector before the trailing columns and RHS consumed
  * it — see `householderQRSolve`). It now recovers the coefficients to ≈1e-14 vs

@@ -73,10 +73,10 @@ describe('three-term recurrences refuse an order above the limit (#989)', () => 
       if (!m) throw new Error(`${name} not found in assembly/src/${file}`);
       return Number(m[1]);
     };
-    expect(literal('special.ts', '_BESSEL_J_MAX_SWEEP')).toBe(MAX_BESSEL_J_SWEEP);
+    expect(literal('array-kernels/special.ts', '_BESSEL_J_MAX_SWEEP')).toBe(MAX_BESSEL_J_SWEEP);
     expect(literal('ops/special.ts', '_ORDER_MAX_LAGUERRE')).toBe(MAX_LAGUERRE_ORDER);
     expect(literal('ops/special.ts', '_ORDER_MAX_I32')).toBe(2 ** 31 - 2);
-    expect(Object.is(literal('special.ts', '_BESSEL_J_DOWN'), 2 ** -700)).toBe(true);
+    expect(Object.is(literal('array-kernels/special.ts', '_BESSEL_J_DOWN'), 2 ** -700)).toBe(true);
   });
   it.each([
     ['besselJ', () => besselJ(MAX, MAX)],
