@@ -13,27 +13,39 @@ import { readFileSync, writeFileSync, lstatSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { basename } from 'node:path';
 import { createInterface } from 'node:readline';
-import { writeFileAtomic } from './fs-atomic.js';
-import { Session } from './session.js';
-import { handleRequest, type JsonRpcRequest } from './rpc.js';
-import { parseWorkbook, serializeWorkbook, stripOutputs, importWorkbook } from './parser.js';
-import { createExecutor } from './executor.js';
-import { buildDependencyGraph, detectCycles, toMermaid, toDOT } from './graph.js';
-import { formatResult } from './formatter.js';
-import { SCHEMA_VERSION, VERSION } from './contract.js';
-import { describeData } from './doc.js';
-import { capabilitiesInfo, listFunctions } from './introspect.js';
-import { addCell, editCell, removeCell, moveCell, renameCell, setMetadata } from './edit.js';
-import type { CellPosition } from './edit.js';
+import { writeFileAtomic } from './execution/fs-atomic.js';
+import { Session } from './execution/session.js';
+import { handleRequest, type JsonRpcRequest } from './execution/rpc.js';
+import {
+  parseWorkbook,
+  serializeWorkbook,
+  stripOutputs,
+  importWorkbook,
+} from './document/parser.js';
+import { createExecutor } from './execution/executor.js';
+import { buildDependencyGraph, detectCycles, toMermaid, toDOT } from './document/graph.js';
+import { formatResult } from './render/formatter.js';
+import { SCHEMA_VERSION, VERSION } from './document/contract.js';
+import { describeData } from './document/doc.js';
+import { capabilitiesInfo, listFunctions } from './document/introspect.js';
+import {
+  addCell,
+  editCell,
+  removeCell,
+  moveCell,
+  renameCell,
+  setMetadata,
+} from './document/edit.js';
+import type { CellPosition } from './document/edit.js';
 import type { CellResult, Workbook, ParseResult, CellType, RunResult } from './types.js';
 import { parse } from '@danielsimonjr/mathts-functions';
-import { toHTML } from './html.js';
-import { toTeX } from './tex.js';
-import { toPDF } from './pdf.js';
-import { toIpynb } from './ipynb.js';
+import { toHTML } from './render/html.js';
+import { toTeX } from './render/tex.js';
+import { toPDF } from './render/pdf.js';
+import { toIpynb } from './render/ipynb.js';
 import { runWorkbookWithTimeout } from './timeout-runner.js';
-import type { RenderDoc, RenderCell } from './html.js';
-import { parseYamlSafe } from './yaml-safe.js';
+import type { RenderDoc, RenderCell } from './render/html.js';
+import { parseYamlSafe } from './document/yaml-safe.js';
 
 /**
  * Result of one CLI command handler. `main()` writes `stdout` and `stderr` to the

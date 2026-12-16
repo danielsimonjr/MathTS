@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 // Mirror the build-time `define` from tsdown.config.ts so tests that import the
 // package SOURCE (not dist) still resolve the injected __PKG_VERSION__ global
-// used by src/contract.ts's `export const VERSION`.
+// used by src/document/contract.ts's `export const VERSION`.
 const { version } = JSON.parse(
   readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8')
 ) as { version: string };

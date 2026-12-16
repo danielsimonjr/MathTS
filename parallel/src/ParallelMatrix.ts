@@ -51,7 +51,7 @@ export interface ParallelConfig {
  * point the pool at the built artifact regardless of whether `ParallelMatrix`
  * itself is loaded from `src/` (tests) or `dist/`.
  *
- * Mirrors `resolveDefaultWorkerScript` in `packages/workerpool/src/index.ts`.
+ * Mirrors `resolveDefaultWorkerScript` in `packages/workerpool/src/pool.ts`.
  *
  * @returns Absolute path (Node) or URL href (browser) to the worker script.
  */

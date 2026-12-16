@@ -305,7 +305,7 @@ export {
   bartlett_psd_f64,
   goertzel_f64,
   chirp_z_transform_f64,
-} from './signal';
+} from './array-kernels/signal';
 
 // =============================================================================
 // Extra Linear Algebra (RREF, characteristic polynomial)
@@ -431,7 +431,7 @@ export {
   legendre_fit_f64,
   poly_resultant_f64,
   poly_discriminant_f64,
-} from './poly';
+} from './array-kernels/poly';
 
 // =============================================================================
 // Elementwise transcendental array kernels — POINTER-ABI (Phase 2)
@@ -457,13 +457,13 @@ export {
   array_csc_ptr,
   array_cot_ptr,
   array_erfc_ptr,
-} from './elementwise';
+} from './array-kernels/elementwise';
 
 // =============================================================================
 // Tridiagonal-solve kernel (Slice 3.10b) + Divided-difference kernel (Slice 5.5)
 // =============================================================================
 
-export { tridiag_solve_f64, divided_difference_f64 } from './tridiag';
+export { tridiag_solve_f64, divided_difference_f64 } from './array-kernels/tridiag';
 
 // =============================================================================
 // Bessel J/Y, Airy Ai/Bi, lgamma array kernels
@@ -491,13 +491,13 @@ export {
   elliptic_f_incomplete_f64,
   elliptic_e_incomplete_f64,
   elliptic_pi_incomplete_f64,
-} from './special';
+} from './array-kernels/special';
 
 // =============================================================================
 // Sort kernels (Slice 5.7a): sort_f64, argsort_f64, rank_f64
 // =============================================================================
 
-export { sort_f64, argsort_f64, rank_f64 } from './sort';
+export { sort_f64, argsort_f64, rank_f64 } from './array-kernels/sort';
 
 // =============================================================================
 // Complex Array Operations

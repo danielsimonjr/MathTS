@@ -217,7 +217,7 @@ describeIfAS('poly bridge — AssemblyScript managed dispatch (Phase 3b)', () =>
 
   it('polyFit/chebFit/legendreFit execute the AS QR solver and recover the fit (n ≥ 1024)', () => {
     // Phase 6: the AS Householder-QR least-squares solver in
-    // assembly/src/poly.ts was fixed (the reflection was corrupting its own
+    // assembly/src/array-kernels/poly.ts was fixed (the reflection was corrupting its own
     // pivot column). The bridge now routes fit to the AS kernel above threshold;
     // it must be invoked (counter > 0) AND recover the least-squares solution.
     const n = WASM_POLY_FIT_THRESHOLD; // 1024

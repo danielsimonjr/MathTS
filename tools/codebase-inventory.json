@@ -4466,7 +4466,7 @@
       ],
       "export_count": 4
     },
-    "elementwise.ts": {
+    "array-kernels/elementwise.ts": {
       "lines": 201,
       "exports": [
         "array_abs_ptr",
@@ -5198,7 +5198,7 @@
       ],
       "export_count": 1
     },
-    "poly.ts": {
+    "array-kernels/poly.ts": {
       "lines": 452,
       "exports": [
         "poly_mul_f64",
@@ -5211,7 +5211,7 @@
       ],
       "export_count": 7
     },
-    "signal.ts": {
+    "array-kernels/signal.ts": {
       "lines": 363,
       "exports": [
         "apply_window_f64",
@@ -5222,7 +5222,7 @@
       ],
       "export_count": 5
     },
-    "sort.ts": {
+    "array-kernels/sort.ts": {
       "lines": 319,
       "exports": [
         "sort_f64",
@@ -5231,7 +5231,7 @@
       ],
       "export_count": 3
     },
-    "special.ts": {
+    "array-kernels/special.ts": {
       "lines": 871,
       "exports": [
         "lgamma_f64",
@@ -5257,7 +5257,7 @@
       ],
       "export_count": 20
     },
-    "tridiag.ts": {
+    "array-kernels/tridiag.ts": {
       "lines": 121,
       "exports": [
         "tridiag_solve_f64",

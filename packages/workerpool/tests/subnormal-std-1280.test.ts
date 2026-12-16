@@ -12,7 +12,10 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { SQUARES_SAFE_MIN, powerOfTwoBelow } from '@danielsimonjr/mathts-core';
 import { MathWorkerPool } from '../src/index.js';
-import { _workerPowerOfTwoBelow, _WORKER_SQUARES_SAFE_MIN } from '../src/worker-numerics.js';
+import {
+  _workerPowerOfTwoBelow,
+  _WORKER_SQUARES_SAFE_MIN,
+} from '../src/numeric-kernels/worker-numerics.js';
 
 const EPS4 = 4 * Number.EPSILON;
 const rel = (a: number, b: number): number => (a === b ? 0 : Math.abs(a - b) / Math.abs(b));
