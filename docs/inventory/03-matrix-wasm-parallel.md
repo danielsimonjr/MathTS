@@ -193,11 +193,12 @@ Exports: `WorkerPool`
 - `parallelForEach`, `parallelSome`, `parallelEvery`, `parallelCount`
 - Type: `MapOptions`
 
-### ParallelMatrix (`parallel/src/ParallelMatrix.ts`, 269 lines)
+### Parallel matrix operations (`matrix/src/parallel-matrix.ts`, 1078 lines)
 
-Exports: `ParallelMatrix`, `MatrixData`, `ParallelConfig`
+The unexported `ParallelMatrix` class (`parallel/src/ParallelMatrix.ts`) and its `MatrixData` and `ParallelConfig` types were removed (#2757 PR #52). The kept matrix-side API lives in `matrix/src/parallel-matrix.ts`.
 
-- Matrix wrapper that auto-selects parallel execution
+- Typed-function `parallel*` operations on `Float64Array` matrices that run through the `ComputePool` worker infrastructure (for example `parallelMatrix`, `parallelMatrixMultiply`, `parallelMatrixAdd`)
+- `initializeParallelMatrix` / `terminateParallelMatrix` — initialize and terminate the shared compute pool
 
 ### Chunking Strategies (`parallel/src/strategies/chunk.ts`, 386 lines)
 
@@ -230,4 +231,4 @@ Exports: `ParallelMatrix`, `MatrixData`, `ParallelConfig`
 ### Workers
 
 - `parallel/src/workers/compute.worker.ts` (255 lines) — web worker entry point
-- `parallel/src/matrix.worker.ts` (135 lines) — matrix-specific worker entry
+- `packages/workerpool/src/worker.ts` — worker entry built as `@danielsimonjr/mathts-workerpool/worker` (`parallel/src/matrix.worker.ts` was removed with `ParallelMatrix`, #2757 PR #52)
