@@ -173,14 +173,14 @@ describe('F3: pow in predictable mode with a Fraction base or exponent', () => {
 // F4 — the builder's source-scan guard is vacuous for a multi-line signature
 // ---------------------------------------------------------------------------
 //
-// `functions/tests/fraction-sign-fields.test.ts` only inspects source *lines* that START
+// `functions/tests/arithmetic/rounding/fraction-sign-fields.test.ts` only inspects source *lines* that START
 // with a `Fraction:` key and then looks for `.s`/`.n`/`.d` on that SAME line. Every real
 // Fraction signature in the guarded files is written across several lines, so
 // re-introducing the exact bug the guard exists to prevent passes the scan. It is also
 // blind to `x['s']`. This test copies the guard's two regexes verbatim and asserts that it
 // catches the multi-line shapes. It does not, so the guard cannot protect the fix.
 describe('F4: the source-scan guard catches multi-line Fraction signatures', () => {
-  // Shared with functions/tests/fraction-sign-fields.test.ts (multiline-aware).
+  // Shared with functions/tests/arithmetic/rounding/fraction-sign-fields.test.ts (multiline-aware).
   const scanModule = new URL('../../helpers/fraction-signature-field-scan.ts', import.meta.url)
     .href;
   let scanFractionFieldReads: (source: string) => string[];

@@ -8,7 +8,7 @@
     "tests/integration/packaging-and-examples/dogfood-g27-packaging.test.ts",
     "functions/tests/docs-reference-completeness.test.ts",
     "functions/tests/docs-sync.test.ts",
-    "functions/tests/docs-partial-derivative-example.test.ts",
+    "functions/tests/algebra/symbolic/docs-partial-derivative-example.test.ts",
     "functions/tests/deterministic.test.ts",
     "evaluator/tests/dogfood-796.test.ts",
     "expression/tests/public-api/dogfood-g20-parser-evaluator.test.ts",
