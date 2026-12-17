@@ -1,0 +1,238 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../../matrix-functions/acceleration/native-matrix-rows.js';
+import {
+  type ScientificVector,
+  type VectorMatrix,
+  vectorCoordinates,
+} from '@danielsimonjr/mathts-matrix/internal';
+import {
+  matrixResult,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '../../shared/vector-transform.js';
+import {
+  optimizerBounds,
+  optimizerPoint,
+  type OptimizerBounds,
+  type OptimizerPoint,
+} from '../../numeric/optimizers/inputs.js';
+import { nelderMead } from '../../numeric/optimizers/local-optimizers.js';
+import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
+type f64 = number;
+type i32 = number;
+
+// =============================================================================
+// Optimization
+// =============================================================================
+
+/**
+ * Options for optimization algorithms.
+ */
+export interface MinimizeOptions {
+  /** Absolute tolerance (default 1e-8) */
+  tol?: f64;
+  /** Maximum iterations (default 1000) */
+  maxIter?: i32;
+  /** Initial simplex step size (default 0.1) */
+  step?: f64;
+}
+
+type Objective = (x: number[]) => number;
+
+/** Dispatch a callback optimizer and restore its coordinate result to matrix storage. */
+function optimizerWithMatrixResult<Input, Options>(
+  name: string,
+  kernel: (objective: Objective, input: Input, opts?: Options) => number[],
+  pack: (input: VectorMatrix, values: number[]) => OutputMatrix
+) {
+  const run = (objective: Objective, input: Input, opts?: Options) => {
+    const values = kernel(objective, input, opts);
+    return matrixVector(input) ? pack(input, values) : values;
+  };
+  return mathTyped(name, {
+    'function, any': run,
+    'function, any, any': run,
+  }) as unknown as <T extends Input>(
+    objective: Objective,
+    input: T,
+    opts?: Options
+  ) => T extends VectorMatrix ? OutputMatrix : number[];
+}
+
+function minimizeArray(
+  f: (x: number[]) => f64,
+  x0: OptimizerPoint,
+  opts?: MinimizeOptions
+): number[] {
+  const tol = opts?.tol ?? 1e-8;
+  const maxIter = opts?.maxIter ?? 1000;
+  const step = opts?.step ?? 0.1;
+  return nelderMead(f, optimizerPoint('minimize', x0), {
+    tol,
+    maxIter,
+    step,
+    stepRule: 'absolute',
+    tolRule: 'absolute',
+  }).x;
+}
+
+/**
+ * Minimize a function using the Nelder-Mead simplex method.
+ *
+ * Delegates to {@link nelderMead} with an absolute simplex step and absolute vertex
+ * spread tolerance (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
+ * and a full result object, use `nelderMead` directly.
+ *
+ * @param f - Objective function (n-dimensional input)
+ * @param x0 - Initial coordinates as an array or matrix vector
+ * @param opts - Options
+ * @returns The minimizer, preserving the starting vector’s storage and orientation
+ *
+ * @example
+ * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
+ */
+export const minimize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'minimize',
+  minimizeArray,
+  vectorResult
+);
+
+/**
+ * Maximize a function using Nelder-Mead (negates objective).
+ *
+ * @param f - Objective function
+ * @param x0 - Initial coordinates as an array or matrix vector
+ * @param opts - Options
+ * @returns Approximate maximizer
+ */
+export const maximize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'maximize',
+  (f: Objective, x0: OptimizerPoint, opts?: MinimizeOptions) =>
+    minimizeArray((x) => -f(x), x0, opts),
+  vectorResult
+);
+
+function globalMinimizeArray(
+  f: (x: number[]) => f64,
+  boundsInput: OptimizerBounds,
+  opts?: MinimizeOptions & { nHops?: i32 }
+): number[] {
+  const bounds = optimizerBounds(boundsInput);
+  const nHops = opts?.nHops ?? 20;
+
+  // Random initial point within bounds
+  function randomPoint(): number[] {
+    return bounds.map(([lo, hi]) => lo + Math.random() * (hi - lo));
+  }
+
+  let bestX = randomPoint();
+  let bestF = f(bestX);
+
+  for (let hop = 0; hop < nHops; hop++) {
+    const x0 = hop === 0 ? bestX : randomPoint();
+    const localMin = minimizeArray(f, x0, { ...opts, maxIter: opts?.maxIter ?? 200 });
+    const fv = f(localMin);
+    if (fv < bestF) {
+      bestF = fv;
+      bestX = localMin;
+    }
+  }
+
+  return bestX;
+}
+
+/**
+ * Global minimization using basin-hopping (random perturbation + local min).
+ *
+ * @param f - Objective function
+ * @param boundsInput - One row of lower and upper bounds per dimension
+ * @param opts - Number of hops and local minimizer options
+ * @returns The minimizing coordinates as an array, or as a column in the bounds matrix’s storage
+ */
+export const globalMinimize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'globalMinimize',
+  globalMinimizeArray,
+  (input, values) =>
+    matrixResult(
+      input,
+      values.map((value) => [value]),
+      [values.length, 1]
+    )
+);
+
+/**
+ * Pivot limit for the column-equilibrated normal equations of {@link leastSquares}.
+ * The diagonal of the scaled AᵀA is 1, and a pivot is compared with the largest term that
+ * cancelled in it, so the limit is relative to the column scale.
+ */
+const LEAST_SQUARES_PIVOT_TOL = 1e-13;
+
+/**
+ * Least squares solution: minimize ||Ax - b||^2 via normal equations.
+ *
+ * @param AInput - Matrix (m x n), m >= n
+ * @param b - Right-hand side (length m)
+ * @returns Least squares solution x (length n)
+ */
+export const leastSquares = /* @__PURE__ */ mathTyped('leastSquares', {
+  'any, any': leastSquaresValue,
+}) as typeof leastSquaresValue;
+
+function leastSquaresValue(AInput: NativeMatrixInput<number[][]>, rhs: number[]): number[];
+function leastSquaresValue(AInput: NativeMatrixInput<number[][]>, rhs: VectorMatrix): OutputMatrix;
+function leastSquaresValue(
+  AInput: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): number[] | OutputMatrix;
+function leastSquaresValue(
+  AInput: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): number[] | OutputMatrix {
+  const b = vectorCoordinates('leastSquares', rhs);
+  const A: number[][] = nativeMatrixRows(AInput);
+  const m = A.length;
+  const n = A[0].length;
+
+  // Equilibrate columns so the pivot test is scale-free; the solution is unscaled at the end.
+  const norms: number[] = new Array(n);
+  for (let i = 0; i < n; i++) {
+    // Scaled sum of squares: no overflow, no underflow, no argument spread over m rows.
+    let big = 0;
+    for (let k = 0; k < m; k++) big = Math.max(big, Math.abs(A[k][i]));
+    let s = 0;
+    if (big > 0) for (let k = 0; k < m; k++) s += (A[k][i] / big) ** 2;
+    norms[i] = big * Math.sqrt(s);
+    if (norms[i] === 0)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'linsolve',
+        message: 'linsolve: singular matrix',
+      });
+  }
+
+  // (A D^-1)^T (A D^-1) and (A D^-1)^T b, with D = diag(norms)
+  const AtA: number[][] = Array.from({ length: n }, () => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      let s = 0;
+      for (let k = 0; k < m; k++) s += (A[k][i] / norms[i]) * (A[k][j] / norms[j]);
+      AtA[i][j] = s;
+    }
+  }
+
+  const Atb: number[] = new Array(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    for (let k = 0; k < m; k++) s += (A[k][i] / norms[i]) * b[k];
+    Atb[i] = s;
+  }
+
+  const y = solvePivoted(AtA, Atb, LEAST_SQUARES_PIVOT_TOL);
+  const solution = y.map((v, i) => v / norms[i]);
+  return matrixVector(rhs) ? vectorResult(rhs, solution) : solution;
+}

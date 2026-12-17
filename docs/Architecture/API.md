@@ -636,7 +636,7 @@ element-wise ops, and variadic `any, any, ...any` forms.
 `sin`, `cos`, `tan`, `csc`, `sec`, `cot`, `asin`, `acos`, `atan`, `atan2`, `acsc`,
 `asec`, `acot`, `acoth`, `acsch`, `asech`, `asinh`, `acosh`, `atanh`, `toRadians`,
 `toDegrees`, `hypot`, `typedTrigonometry`. (Hyperbolic `sinh`/`cosh`/`tanh` live
-in `arithmetic/src/arith-dispatch/arithmetic.ts`.)
+in `arithmetic/src/arith-dispatch/hyperbolic.ts`.)
 
 ### Statistics — descriptive
 
@@ -721,7 +721,7 @@ decompositions routed to matrix-package primitives: `qr`, `lup`, `slu`.
 
 ### Numeric methods
 
-`typed/numeric.ts`: `findRoot`, `linsolve`, `minimize`, `maximize`, `globalMinimize`,
+`typed/numeric/` (re-exported by `typed/numeric.ts`): `findRoot`, `linsolve`, `minimize`, `maximize`, `globalMinimize`,
 `leastSquares`, `nintegrate`, `simpsons`, `interpolate`, `cspline`, `pchip`,
 `bezierCurve`, `bspline`, `loess`, `griddata`, `rbfInterpolate`,
 `curvefit`/`expfit`/`logfit`/`powerfit` (`linearFit` internally; exp keeps
@@ -743,7 +743,7 @@ output for `solveODE` events and `solveDDE`), `newton`/`secant`/`halley`,
 `bsplineFit`/`bsplineEval`, `monteCarloIntegrate`, `bfgs`, `nnls`/`lsqBounded`,
 `rootsLegendre`, `interval`/`Interval` (outward-rounded interval arithmetic).
 Optimization extras: `nelderMead`, `gradientDescent`, `levenbergMarquardt`. The
-`minimize` entry in `typed/numeric.ts` is a thin wrapper: it calls `nelderMead` with
+`minimize` entry in `typed/numeric/optimization.ts` is a thin wrapper: it calls `nelderMead` with
 absolute simplex step and absolute vertex-spread tolerance; both public names remain.
 
 ### Regression / ML / clustering

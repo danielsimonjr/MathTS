@@ -16,7 +16,7 @@ npm install @danielsimonjr/mathts-autograd
 `DualTensor` takes its elementary-function primal/derivative pairs from core's
 shared `DUAL_UNARY_RULES` table (`core/src/types/dual/dual-rules.ts`). `TapedTensor` does
 not use that table: its elementary functions write their own adjoints in
-`autograd/src/tape.ts`.
+`autograd/src/tape/taped-tensor.ts`.
 
 > Functions passed to `forwardGrad` / `reverseGrad` / the JAX layer must be
 > written using `Tensor` / `TapedTensor` methods (add/sub/mul/scale/...) — NOT
