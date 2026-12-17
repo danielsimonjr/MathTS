@@ -9,8 +9,8 @@
  *      require max abs diff < 1e-12. For the 5 ops with a managed twin
  *      (abs/sin/cos/exp/log) ALSO require bit-identity to managed `array_<op>`.
  *   2. General integer-order Bessel `bessel_j_f64` / `bessel_y_f64` — vs the JS
- *      `_besselJn` / `_besselYn` reference (ported verbatim from
- *      functions/src/wasm/special/wasm-bridge.ts), require max abs diff < 1e-9.
+ *      `besselJScalar` / `besselYScalar` reference (ported verbatim from
+ *      functions/src/wasm/special/bessel.ts), require max abs diff < 1e-9.
  *   3. Poly aliases `poly_resultant_f64` / `poly_discriminant_f64` — present and
  *      numerically correct on a known case.
  *

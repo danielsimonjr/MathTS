@@ -75,7 +75,7 @@ function cSin(a: Cx): Cx {
   return { re: Math.sin(a.re) * Math.cosh(a.im), im: Math.cos(a.re) * Math.sinh(a.im) };
 }
 
-// Lanczos g=7, n=9 — identical coefficients to `_lgamma` in scalars.ts, used
+// Lanczos g=7, n=9 — identical coefficients to `_lgamma` in wasm/special/log-gamma-dd.ts, used
 // here for the *complex* log-gamma needed by the Riemann–Siegel theta and the
 // Coulomb normalization constant.
 const LANCZOS_G = 7;

@@ -526,8 +526,8 @@
     },
     {
       "names": ["factorial"],
-      "filesGlob": ["functions/src/wasm/special/scalars.ts"],
-      "reason": "intra-functions, distinct roles: functions/src/wasm/special/scalars.ts's factorial(n: number) is the scalar primitive shared with the WASM special-function bridge; functions/src/factories/index.ts's is the mathjs `factorial` factory (BigNumber/Complex-aware), left canonical. Oracle-guarded (=120,=720) in gap-factory-core-parity.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["functions/src/wasm/special/gamma-beta.ts"],
+      "reason": "intra-functions, distinct roles: functions/src/wasm/special/gamma-beta.ts's factorial(n: number) is the scalar primitive shared with the WASM special-function bridge; functions/src/factories/index.ts's is the mathjs `factorial` factory (BigNumber/Complex-aware), left canonical. Oracle-guarded (=120,=720) in gap-factory-core-parity.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["factory"],
