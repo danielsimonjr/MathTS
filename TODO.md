@@ -785,7 +785,7 @@ dde.test.ts` (14 cases). Variable/state-dependent delays + neutral DDEs = furthe
   (functions@0.37.0). ✅ **`constants` updated CODATA-2018 → CODATA-2022** (2026-07-18): 27 measured
   constants (masses/α/permittivities/Planck-units/etc.) oracle-pinned to `scipy.constants`; the 5
   SI-fixed constants (c/h/e/k/N_A) and constants derived purely from them left untouched; standing
-  oracle guard added (`functions/tests/physical-constants-codata2022.test.ts`).
+  oracle guard added (`functions/tests/unit-functions/physical-constants-codata2022.test.ts`).
 
 ### 🔧 Forked dependency libs (typed-function, workerpool) — standing grant 2026-07-16
 
@@ -851,7 +851,7 @@ consumed by MathTS wrapper packages via bare `github:` refs. [[feedback-manage-f
       Fraction/numeric-like). `bitwise` ops on BigNumbers **verified already working** (the
       decimal.js code in `utils/bignumber/bitwise.ts` is shadowed/dormant, like floor/ceil/expm1/
       log1p/gcd — the typed layer handles the public path). Regression-tested in
-      `functions/tests/bignumber-operations.test.ts`.
+      `functions/tests/statistics/reductions/bignumber-operations.test.ts`.
 - [x] ✅ **`variance`/`std` were ~10⁶× less accurate than NumPy — FIXED** (2026-07-15). On large-mean
       data variance was relErr ~1e-7 (NumPy ~1e-13, exact representable). Public typed path used
       **Welford** (`m2OfArray`), parallel path a **naive mean + uncorrected two-pass**, factory/std
@@ -1757,7 +1757,7 @@ bitNot/shift*` gate via nameless `shouldParallelize(len)` → the untested globa
   single class, DEEPLY INTEGRATED** (satisfied by core's own `Complex`/`BigNumber`/`Fraction` + config + format + new
   core scalar arithmetic, absorbing core's `unit-definitions`/`unit-prefixes`), + port core's nicer canonical `toBest`
   (`0.1 mm` not `100 µm`). Both already SI-normalize `.value`. **Progress:**
-  ✅ **Phase 0** — characterization safety net: mathjs features (`functions/tests/unit-characterization.test.ts`, 8
+  ✅ **Phase 0** — characterization safety net: mathjs features (`functions/tests/unit-functions/unit-characterization.test.ts`, 8
   oracles) + core canonical semantics (existing `core/tests/types/unit/unit.test.ts`, 96 asserts, serves as the net).
   ✅ **Phase 1.1 dep audit** — the 19 injected `UnitDependencies` mapped to core: core HAS Complex/BigNumber/Fraction,
   `config`(`DEFAULT_CONFIG`), `format`, number-only `isNumeric`; **the load-bearing GAP is polymorphic scalar

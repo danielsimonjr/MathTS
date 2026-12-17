@@ -40,7 +40,7 @@ interface NumberFactoryDependencies {
 // The 2019 SI redefinition fixed c, h, e, k, N_A EXACTLY — those (and constants
 // derived purely from them) are identical in CODATA-2018 and 2022. Only measured
 // constants (masses, alpha, G-derived permittivities, etc.) shifted in 2022.
-// Guarded by functions/tests/physical-constants-codata2022.test.ts.
+// Guarded by functions/tests/unit-functions/physical-constants-codata2022.test.ts.
 
 // Universal constants
 export const createSpeedOfLight = /* #__PURE__ */ unitFactory(

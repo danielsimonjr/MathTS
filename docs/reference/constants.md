@@ -63,7 +63,7 @@ a number); dimensionless constants (`fineStructure`, `weakMixingAngle`,
 `efimovFactor`, `sackurTetrode`) are plain numbers.
 
 The values are CODATA 2022 (`scipy.constants`, pinned by
-`functions/tests/physical-constants-codata2022.test.ts`). The CODATA absolute
+`functions/tests/unit-functions/physical-constants-codata2022.test.ts`). The CODATA absolute
 uncertainty of a constant is `codataUncertainty(name)`; it is `0` for the
 exact constants of the 2019 SI and `undefined` for `efimovFactor`. A Unit
 constant also carries it as `.uncertainty` (alias `.unc`).
