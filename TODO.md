@@ -405,7 +405,7 @@ CDG tool did NOT create these — it accurately surfaces them; the duplication i
     (their real canonical homes — `error/IndexError.ts`, `error/DimensionError.ts`,
     `utils/customs.ts`, `utils/switch.ts` — stay package-local, untouched, a future slice).
     Proven equivalent via 43 new fast-check/example tests against a frozen pre-redirect
-    snapshot (`functions/tests/dedup-bucketB-slice2-equivalence.test.ts` +
+    snapshot (`functions/tests/shared/dedup-bucketB-slice2-equivalence.test.ts` +
     `functions/tests/fixtures/dedup-bucketB-slice2/*-original.ts`). `duplicate-symbols.json`
     runtime count 280→256 (types 70→69). **Divergences found + reconciled (reported):**
     `ObjectWrappingMap`/`PartitionedMap`'s `[Symbol.iterator]` (functions had already fixed a
@@ -652,10 +652,10 @@ or a documented scope limit worth revisiting.
       McClellan-Parks-Rabiner program (scipy's `_sigtoolsmodule.cc` `pre_remez`+`remez`) replacing the
       Lawson-IRLS approximation, in `functions/src/signal/remez-exchange.ts`; scipy convention (0.5=Nyquist,
       per-band desired/weight, `type` bandpass/differentiator/hilbert); taps match `scipy.signal.remez` to
-      machine precision (~1e-16) for Type I/II/III/IV (`functions/tests/remez-pm.test.ts`). ✅ **`buttord`
+      machine precision (~1e-16) for Type I/II/III/IV (`functions/tests/signal/filters/remez-pm.test.ts`). ✅ **`buttord`
       bandpass/bandstop array form — DONE 2026-07-18** (functions): `wp`/`ws` as `[lo,hi]` pairs → `[lo,hi]`
       `Wn`; ports scipy's bandstop passband-edge `fminbound` optimizer + `band_stop_obj`; order exact,
-      `Wn` matches scipy to ~1e-8 (`functions/tests/iir-design.test.ts`). Signal breadth CLOSED.
+      `Wn` matches scipy to ~1e-8 (`functions/tests/signal/filters/iir-design.test.ts`). Signal breadth CLOSED.
 - [x] ✅ **Graph breadth — DONE 2026-07-16.** `graphColoring` (Welsh-Powell), `maxClique`
       (Bron-Kerbosch), `louvainCommunities` (deterministic Louvain), `katzCentrality`
       (networkx-exact), `isIsomorphic` (backtracking), and `betweennessCentrality`'s `normalized`
@@ -703,7 +703,7 @@ volume}`, scipy-pinned area/volume), **`delaunay`** (2-D Bowyer–Watson, empty-
       smoothing for `s>0`) and `monteCarloIntegrate` (uniform + Halton/Sobol quasi-MC over an
       axis-aligned box), `functions/src/numeric/{bspline,monte-carlo}.ts`. Oracle-pinned vs scipy
       `splrep`/`splev` + known integrals within a 4-sigma band
-      (`functions/tests/gap-numerics-bspline-mc-oracle.test.ts`, 18 tests).
+      (`functions/tests/numeric/quadrature/gap-numerics-bspline-mc-oracle.test.ts`, 18 tests).
 - [x] ✅ **Stiff-ODE breadth: BDF + Radau + `solveODESystem` adaptive control — DONE 2026-07-19.**
       `solveODE(..., {method:'BDF'})` = scipy's default variable-order (1–5) variable-step NDF-BDF
       (faithful port: difference-array `D`, `change_D`, simplified-Newton on `(I−c·J)`);
@@ -875,12 +875,12 @@ consumed by MathTS wrapper packages via bare `github:` refs. [[feedback-manage-f
       WASM-less consumers always broke). Now combines stages term-by-term (`stageCombo`), works for
       scalar + vector systems, both RK23/RK45, forward/backward. Also added a Hairer initial-step
       heuristic (was using the whole interval as step 1 → RK23 silently returned 1/3 for y'=-y).
-      Verified vs closed forms; `functions/tests/solveode-jspath.test.ts`.
+      Verified vs closed forms; `functions/tests/numeric/ode/solveode-jspath.test.ts`.
 - [x] ✅ **Stiff ODE solver (Rosenbrock/ode23s) — ADDED** (2026-07-15). `solveODE(..., {method:
 'Rosenbrock'})` — linearly-implicit ode23s (Shampine-Reichelt), L-stable, FD Jacobian + LU
       solve of I−hγJ per step, adaptive. Verified vs a linear stiff system's exact solution and vs
       scipy BDF on stiff Van der Pol(μ=1000). Plain-number state; RK45 stays default for non-stiff.
-      `functions/tests/solveode-jspath.test.ts`.
+      `functions/tests/numeric/ode/solveode-jspath.test.ts`.
 - [x] ✅ **[follow-up] Stiff solver niceties — COMPLETE.** ✅ **RODAS (4th-order L-stable Rosenbrock) + analytic-
       Jacobian (`jac`) option + Robertson test DONE 2026-07-16 (functions@0.41.0)** — RODAS reaches
       tol 1e-8 in 256 steps vs ode23s's 1487; verified vs exact linear-stiff + scipy Radau.
@@ -892,7 +892,7 @@ consumed by MathTS wrapper packages via bare `github:` refs. [[feedback-manage-f
         `lu()`+`luSolve` factor-once for n≥8 (crossover matches `native-accel` threshold; up to 4× faster
         by n=40). Small-path numerics bit-for-bit unchanged (verified on the full stiff corpus); large path
         pinned to the exact heat-equation mode. `matrix/tests/operations/lu-solve.test.ts`,
-        `functions/tests/solveode-jspath.test.ts`.
+        `functions/tests/numeric/ode/solveode-jspath.test.ts`.
   - [x] ✅ **Event detection (`events` option) DONE 2026-07-18.** scipy `solve_ivp`-style: one
         `g(t, y)` event function or an array; zero crossings between accepted steps are located by
         cubic-Hermite dense interpolation + bisection and returned in `tEvents`/`yEvents` (one list per
@@ -900,7 +900,7 @@ consumed by MathTS wrapper packages via bare `github:` refs. [[feedback-manage-f
         filters the crossing sign; attributes on the function or `{event, terminal, direction}` object
         form. Method-agnostic (post-pass over the accepted trajectory — RK + stiff alike); plain-number
         state. Pinned to scipy `solve_ivp(..., events=)`: projectile ground-hit to 4e-15, harmonic
-        up-crossings to ~3e-13, multi-event sin/cos to ~4e-9 (`functions/tests/solveode-events.test.ts`).
+        up-crossings to ~3e-13, multi-event sin/cos to ~4e-9 (`functions/tests/numeric/ode/solveode-events.test.ts`).
         **Stiff-solver niceties follow-up now COMPLETE.**
 
 ### Special-function / distribution accuracy audit (2026-07-15, vs mpmath dps=50 + scipy)
@@ -1370,7 +1370,7 @@ Hygiene/guardrails first (bounded), then the B8 acceleration thread (the actual 
   built `dist/` not `src/`; rebuild the dep first or use `npm run test` via turbo) + the partial-`tsup`
   gotcha (hand `--clean` skips the wasm copy). Also saved to memory `feedback-stale-dist-false-failures`.
 - ✅ **[guardrail] lock in the hot-vs-cold rule** — `// PERF: keep local` banner on both
-  `utils/is.ts` files + a deterministic structural guardrail test (`tests/is-guards-local.test.ts`
+  `utils/is.ts` files + a deterministic structural guardrail test (`tests/shared/is-guards-local.test.ts`
   in functions + expression) that fails if is.ts is turned into a core re-export shim. Chose
   structural over timing (a micro-benchmark wouldn't reliably reflect hot-loop inlining); verified
   the guard catches a shim.

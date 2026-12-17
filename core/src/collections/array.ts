@@ -6,7 +6,7 @@
  * copies `expression/src/utils/array.ts` (1038 lines, 31 exports) and
  * `functions/src/utils/array.ts` (1029 lines, 30 exports). Proven equivalent
  * per-function via the fast-check property harness before the redirect — see
- * `functions/tests/dedup-bucketB-equivalence.test.ts`.
+ * `functions/tests/shared/dedup-bucketB-equivalence.test.ts`.
  *
  * KNOWN DIVERGENCE: `initial()` existed ONLY in expression's copy (dead code
  * there too — unused outside its own definition). Moved here and re-exported

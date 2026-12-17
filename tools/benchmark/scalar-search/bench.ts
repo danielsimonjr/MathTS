@@ -54,7 +54,7 @@ if (!Number.isInteger(minReps) || minReps < 2) {
 const PINNED_ROWS = pinnedFixture.rows;
 
 // ---------------------------------------------------------------------------
-// The pinned problem, byte-for-byte the fixture of functions/tests/scalar-search.test.ts
+// The pinned problem, byte-for-byte the fixture of functions/tests/scalar/scalar-search.test.ts
 // ---------------------------------------------------------------------------
 
 const b = createScalarBuilder();

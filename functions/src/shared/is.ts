@@ -4,7 +4,7 @@
 // local guards but will NOT inline them across a module boundary. A cross-module
 // re-export measured ~40% slower on that path (tipped gap-tukey past its timeout).
 // Cold utilities (number/object) live in core/internal; hot-path guards stay here.
-// Enforced by `tests/is-guards-local.test.ts`.
+// Enforced by `tests/shared/is-guards-local.test.ts`.
 //
 import type { Complex, Matrix } from '@danielsimonjr/mathts-core/internal';
 /** Return true if `x` is a primitive number. */
