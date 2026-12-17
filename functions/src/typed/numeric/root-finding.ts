@@ -15,7 +15,8 @@ import {
 } from '@danielsimonjr/mathts-matrix/internal';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
-import type { f64, i32 } from './types.js';
+type f64 = number;
+type i32 = number;
 
 /** A typed array with number elements (every kind except the bigint kinds), as `isNumberTypedArray` reads it. */
 type NumberTypedArray = ArrayLike<number> & ArrayBufferView;

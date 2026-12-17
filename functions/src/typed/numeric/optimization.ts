@@ -23,7 +23,8 @@ import {
 } from '../../numeric/optimizers/inputs.js';
 import { nelderMead } from '../../numeric/optimizers/local-optimizers.js';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
-import type { f64, i32 } from './types.js';
+type f64 = number;
+type i32 = number;
 
 // =============================================================================
 // Optimization

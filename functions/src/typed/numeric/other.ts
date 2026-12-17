@@ -19,7 +19,8 @@ import {
   vectorCoordinates,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
-import type { f64, i32 } from './types.js';
+type f64 = number;
+type i32 = number;
 import { linsolve } from './root-finding.js';
 
 // =============================================================================

@@ -1,5 +1,6 @@
 import { quadValue } from '../../numeric/quadrature/adaptive-quad.js';
-import type { f64, i32 } from './types.js';
+type f64 = number;
+type i32 = number;
 
 // =============================================================================
 // Integration (Wrappers)

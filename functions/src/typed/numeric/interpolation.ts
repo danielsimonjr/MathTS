@@ -5,7 +5,8 @@ import {
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import { type ScientificVector, vectorCoordinates } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixResult, matrixVector, type OutputMatrix } from '../../shared/vector-transform.js';
-import type { f64, i32 } from './types.js';
+type f64 = number;
+type i32 = number;
 import { linsolve } from './root-finding.js';
 
 // =============================================================================

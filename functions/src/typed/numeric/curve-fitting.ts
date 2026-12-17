@@ -11,7 +11,7 @@ import {
   type OutputMatrix,
 } from '../../shared/vector-transform.js';
 import { levenbergMarquardt } from '../../numeric/optimizers/local-optimizers.js';
-import type { f64 } from './types.js';
+type f64 = number;
 
 // =============================================================================
 // Curve Fitting

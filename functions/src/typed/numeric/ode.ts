@@ -13,7 +13,8 @@ import {
   odeMaxAttempts,
   odeMaxStepsError,
 } from '../../numeric/ode/step-limit.js';
-import type { f64, i32 } from './types.js';
+type f64 = number;
+type i32 = number;
 import { linsolve } from './root-finding.js';
 
 // =============================================================================
