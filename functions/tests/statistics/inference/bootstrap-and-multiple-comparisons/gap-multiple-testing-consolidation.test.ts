@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { multipleComparison, multipleTest } from '../../../../src/index.js';
 
 /**
- * `multipleComparison` (`typed/hypothesis.ts`) and `multipleTest`
+ * `multipleComparison` (`typed/hypothesis-tests/multiple-comparison.ts`) and `multipleTest`
  * (`statistics/inference/contingency-and-multiple-testing.ts`) were two independent implementations of the
  * identical Bonferroni/Holm/Benjamini-Hochberg p-value correction. They now
  * share one algorithm (`multipleComparison` delegates to `multipleTest`); this
