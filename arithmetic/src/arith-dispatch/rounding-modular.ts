@@ -1,0 +1,602 @@
+import {
+  type f64,
+  type i64,
+  type ScalarOp,
+  modForNumberPath,
+  scalarCollectionSignatures,
+  modKernels,
+} from './arithmetic-helpers.js';
+import {
+  bigintToNumber,
+  gcdBigInt,
+  roundNumberTol,
+  ROUND_DECIMALS_NOT_INTEGER,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  atWorkPrecision,
+  flooredModSnappedBigNumber,
+  pNormSumInRange,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  collectionSize,
+  f64Unary,
+  mapEachLeaf,
+  mapEachLeafOfSecond,
+  unaryCollection,
+  collectionBinaryRows,
+} from '@danielsimonjr/mathts-matrix/internal';
+import {
+  factoryScope,
+  fractionGcd,
+  fractionLcm,
+  euclidSnap,
+  modWithFloor,
+  factorySignatures,
+  liveConfig,
+} from './dependencies.js';
+import {
+  mathTyped,
+  Complex,
+  Fraction,
+  BigNumber,
+  pairwiseSum,
+  norm2,
+  SQUARES_SAFE_MIN,
+  round as coreRound,
+  fix as coreFix,
+  type UnitInstance as Unit,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core';
+import { singularValues } from '@danielsimonjr/mathts-matrix';
+import {
+  roundBigNumberLive,
+  roundNumberLive,
+  floorNumberSnapped,
+  ceilNumberSnapped,
+  fixNumberSnapped,
+  snappedNumbersOfCall,
+  floorBigNumberSnapped,
+  ceilBigNumberSnapped,
+  directedDecimalRows,
+  DIRECTED_FACTORY_KEYS,
+  nativeDirectedCollection,
+  assertIntegerDecimals,
+} from './exp-log.js';
+
+// =============================================================================
+// Rounding Operations
+// =============================================================================
+
+/**
+ * Round to a decimal count (default 0), with the tie rule of mathjs 15.2.0 for each type (#996):
+ * a number and a BigNumber round a tie away from zero, after a snap to the live `relTol`
+ * (`round(-2.5)` is -3, `round(1.005, 2)` is 1.01); a Fraction rounds it toward +Infinity
+ * (fraction.js); a Complex rounds each part toward +Infinity (complex.js).
+ */
+export const round = mathTyped('round', {
+  bigint: (a: bigint): bigint => a,
+  'bigint, number | BigNumber | bigint': (a: bigint): bigint => a,
+  number: (a: f64): f64 => roundNumberLive(a, 0),
+  Fraction: (a: Fraction): Fraction => coreRound(a) as Fraction,
+  BigNumber: (a: BigNumber): BigNumber => roundBigNumberLive(a, 0),
+  Complex: (a: Complex): Complex => coreRound(a) as Complex,
+  'number, number': (a: f64, decimals: f64): f64 => roundNumberLive(a, decimals),
+  'BigNumber, number': (a: BigNumber, decimals: f64): BigNumber => roundBigNumberLive(a, decimals),
+  'BigNumber, BigNumber': (a: BigNumber, decimals: BigNumber): BigNumber => {
+    if (!decimals.isInteger()) throw new TypeError(ROUND_DECIMALS_NOT_INTEGER);
+    return roundBigNumberLive(a, decimals.toNumber());
+  },
+  // Without this row the Complex and Fraction rows below take `round(2.55, bignumber(1))`,
+  // because the number converts to Complex before it converts to BigNumber.
+  'number, BigNumber': (a: f64, decimals: BigNumber): BigNumber => {
+    if (!decimals.isInteger()) throw new TypeError(ROUND_DECIMALS_NOT_INTEGER);
+    return roundBigNumberLive(BigNumber.fromNumber(a), decimals.toNumber());
+  },
+  'Fraction, number': (a: Fraction, decimals: f64): Fraction => a.round(decimals),
+  'Fraction, BigNumber': (a: Fraction, decimals: BigNumber): Fraction => {
+    if (!decimals.isInteger()) throw new TypeError(ROUND_DECIMALS_NOT_INTEGER);
+    return a.round(decimals.toNumber());
+  },
+  'Complex, number': (a: Complex, decimals: f64): Complex => {
+    assertIntegerDecimals(decimals);
+    return a.round(decimals);
+  },
+  'Complex, BigNumber': (a: Complex, decimals: BigNumber): Complex => {
+    if (!decimals.isInteger()) throw new TypeError(ROUND_DECIMALS_NOT_INTEGER);
+    return a.round(decimals.toNumber());
+  },
+
+  // Float64Array round, synchronous. Each element takes the 'number' overload (so -0 gives 0);
+  // the config is read once per call.
+  Float64Array: (a: Float64Array): Float64Array => {
+    const { relTol, absTol } = liveConfig();
+    return f64Unary(a, (x) => roundNumberTol(x, 0, relTol, absTol));
+  },
+  // An Array or a Matrix copies a zero element as it is: mathjs maps them with
+  // `deepMap(x, self, true)`, whose callback is `x === 0 ? x : self(x)`. So `round([-0])` is
+  // `[-0]`, and the scalar `round(-0)` is 0. `Math.round` gave -0 here before #996.
+  'Array | Matrix': unaryCollection({
+    real: (x: f64): f64 => (x === 0 ? x : roundNumberLive(x, 0)),
+  }),
+  // A decimal count with a collection maps the scalar rows over the leaves, as mathjs does
+  // (`matAlgo14xDs` and `matAlgo11xS0s` call the scalar function). A zero leaf goes through the
+  // scalar row here, so `round([-0], 2)` is `[0]`, as in mathjs.
+  'Array | Matrix, number | BigNumber': mapEachLeaf((self, x, n) => self(x, n)),
+  'Array | Matrix | Unit, Unit': (value: unknown, target: Unit): unknown =>
+    (factoryScope.round as ScalarOp)(value, target),
+  'Array | Matrix | Unit, number | BigNumber, Unit': (
+    value: unknown,
+    decimals: number | BigNumber,
+    target: Unit
+  ): unknown =>
+    (factoryScope.round as (x: unknown, n: number | BigNumber, unit: Unit) => unknown)(
+      value,
+      decimals,
+      target
+    ),
+  'number | bigint | BigNumber | Fraction | Complex, Array | Matrix': mapEachLeafOfSecond(
+    (self, x, n) => self(x, n)
+  ),
+});
+
+/**
+ * Floor (round down)
+ */
+export const floor = mathTyped('floor', {
+  // A number and a BigNumber snap to an integer within the live tolerance (mathjs parity). A
+  // Fraction is exact, and a Complex does not snap in mathjs.
+  number: floorNumberSnapped,
+  Fraction: (a: Fraction): Fraction => a.floor(),
+  BigNumber: floorBigNumberSnapped,
+  Complex: (a: Complex): Complex => new Complex(Math.floor(a.re), Math.floor(a.im)),
+
+  // Float64Array floor (synchronous)
+  Float64Array: (a: Float64Array): Float64Array => f64Unary(a, snappedNumbersOfCall('floor')),
+  'Array | Matrix': unaryCollection({
+    real: floorNumberSnapped,
+    realOfCall: () => snappedNumbersOfCall('floor'),
+  }),
+  ...directedDecimalRows('floor'),
+  ...factorySignatures('floor', DIRECTED_FACTORY_KEYS),
+  'DenseMatrix,number': nativeDirectedCollection('floor', 'DenseMatrix,number'),
+  'SparseMatrix,number': nativeDirectedCollection('floor', 'SparseMatrix,number'),
+  'number,Matrix': nativeDirectedCollection('floor', 'number,Matrix'),
+});
+
+/**
+ * Ceiling (round up)
+ */
+export const ceil = mathTyped('ceil', {
+  number: ceilNumberSnapped,
+  Fraction: (a: Fraction): Fraction => a.ceil(),
+  BigNumber: ceilBigNumberSnapped,
+  Complex: (a: Complex): Complex => new Complex(Math.ceil(a.re), Math.ceil(a.im)),
+
+  // Float64Array ceil (synchronous)
+  Float64Array: (a: Float64Array): Float64Array => f64Unary(a, snappedNumbersOfCall('ceil')),
+  'Array | Matrix': unaryCollection({
+    real: ceilNumberSnapped,
+    realOfCall: () => snappedNumbersOfCall('ceil'),
+  }),
+  ...directedDecimalRows('ceil'),
+  ...factorySignatures('ceil', DIRECTED_FACTORY_KEYS),
+  'DenseMatrix,number': nativeDirectedCollection('ceil', 'DenseMatrix,number'),
+  'SparseMatrix,number': nativeDirectedCollection('ceil', 'SparseMatrix,number'),
+  'number,Matrix': nativeDirectedCollection('ceil', 'number,Matrix'),
+});
+
+/**
+ * Truncate (round toward zero)
+ */
+export const fix = mathTyped('fix', {
+  number: fixNumberSnapped,
+  // Fraction and Complex DELEGATE to core's scalar `fix` (truncate toward zero: floor for
+  // non-negative, ceil for negative). Removes the duplicated policy. A BigNumber takes the
+  // snapped floor or ceiling, as mathjs does.
+  Fraction: (a: Fraction): Fraction => coreFix(a) as Fraction,
+  BigNumber: (a: BigNumber): BigNumber =>
+    a.isNegative() ? ceilBigNumberSnapped(a) : floorBigNumberSnapped(a),
+  Complex: (a: Complex): Complex => coreFix(a) as Complex,
+
+  // Float64Array fix, synchronous (the 'number' overload on each element)
+  Float64Array: (a: Float64Array): Float64Array => f64Unary(a, snappedNumbersOfCall('fix')),
+  'Array | Matrix': unaryCollection({
+    real: fixNumberSnapped,
+    realOfCall: () => snappedNumbersOfCall('fix'),
+  }),
+  ...directedDecimalRows('fix'),
+  // The keys of the fix factory differ from those of ceil and floor: a number with a BigNumber
+  // count, a BigNumber with a number count, and one Matrix row for both storages.
+  ...factorySignatures('fix', [
+    'number,BigNumber',
+    'BigNumber,number',
+    'BigNumber,BigNumber',
+    'Fraction,number',
+    'Fraction,BigNumber',
+    'Unit,number,Unit',
+    'Unit,BigNumber,Unit',
+    'Array,number,Unit',
+    'Array,BigNumber,Unit',
+    'Matrix,number,Unit',
+    'Matrix,BigNumber,Unit',
+    'Array,Unit',
+    'Matrix,Unit',
+    'Unit,Unit',
+    'Array,number',
+    'Array,BigNumber',
+    'Matrix,number',
+    'Matrix,BigNumber',
+    'number,Array',
+    'Complex,Array',
+    'Fraction,Array',
+    'BigNumber,Array',
+    'number,Matrix',
+    'Complex,Matrix',
+    'Fraction,Matrix',
+    'BigNumber,Matrix',
+  ]),
+  'Matrix,number': nativeDirectedCollection('fix', 'Matrix,number'),
+  'number,Matrix': nativeDirectedCollection('fix', 'number,Matrix'),
+});
+
+// =============================================================================
+// Modular Operations
+// =============================================================================
+
+/** The scalar types of `mod`. Each one combines with an Array or a matrix. */
+const MOD_SCALAR_TYPES = ['number', 'bigint', 'Fraction', 'BigNumber'] as const;
+
+/**
+ * Modulo operation. The result has the sign of the divisor. A zero divisor returns the dividend
+ * (mathjs rule, #923).
+ *
+ * An Array or a matrix applies the rule to each element, as `add` and `subtract` do. The
+ * operands are two collections of the same shape, or a collection and a scalar in either order
+ * (`mod([10, 20], 0)` is `[10, 20]`). A matrix operand gives a matrix: dense unless an operand is
+ * sparse. The operands do not broadcast: arrays of different lengths throw a `RangeError`.
+ */
+function modBigintCanonical(x: i64, y: i64): i64 {
+  if (y === 0n) return x;
+  const m = x % y;
+  return m !== 0n && m < 0n !== y < 0n ? m + y : m;
+}
+
+export const mod = mathTyped('mod', {
+  // The kernel is shared with the factory `mod`: exact for two integers, else the mathjs
+  // formula with the snapped floor.
+  'number, number': (a: f64, b: f64): f64 => modWithFloor(a, b, floorNumberSnapped),
+  'bigint, bigint': (a: i64, b: i64): i64 => modBigintCanonical(a, b),
+  'number, bigint': (n: f64, b: i64): i64 | f64 =>
+    Number.isInteger(n)
+      ? modBigintCanonical(BigInt(n), b)
+      : modWithFloor(n, bigintToNumber(b), floorNumberSnapped),
+  'bigint, number': (b: i64, n: f64): i64 | f64 =>
+    Number.isInteger(n)
+      ? modBigintCanonical(b, BigInt(n))
+      : modWithFloor(bigintToNumber(b), n, floorNumberSnapped),
+  'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => (b.isZero() ? a : a.mod(b)),
+  // The floored remainder of the BigNumber, with the snapped floor of the number kernel.
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber =>
+    flooredModSnappedBigNumber(a, b, floorBigNumberSnapped),
+
+  'Array, Array': modKernels.array,
+  'DenseMatrix, DenseMatrix': modKernels.matrix,
+  'SparseMatrix, SparseMatrix': modKernels.matrix,
+  'DenseMatrix, SparseMatrix': modKernels.matrix,
+  'SparseMatrix, DenseMatrix': modKernels.matrix,
+  'Array, DenseMatrix': modKernels.matrix,
+  'DenseMatrix, Array': modKernels.matrix,
+  'Array, SparseMatrix': modKernels.matrix,
+  'SparseMatrix, Array': modKernels.matrix,
+  ...scalarCollectionSignatures(
+    { scalarFirst: modKernels, collectionFirst: modKernels },
+    MOD_SCALAR_TYPES
+  ),
+});
+
+/**
+ * Floored integer division: the largest integer q with q·b ≤ a for b > 0 (the smallest with
+ * q·b ≥ a for b < 0), so that `a = floorDivide(a, b) * b + mod(a, b)` with the floored `mod`
+ * (the sign of the divisor). Two bigints give the exact bigint (`divide` of two bigints is the
+ * exact Fraction since #1872), a Fraction or a BigNumber the integer of its type, two numbers a
+ * number. A zero divisor: a RangeError for bigints, Infinity/NaN for numbers (floor of a / 0).
+ *
+ * @example
+ * floorDivide(7n, 2n)   // 3n
+ * floorDivide(-7n, 2n)  // -4n
+ * floorDivide(7, -2)    // -4
+ */
+export const floorDivide = mathTyped('floorDivide', {
+  'number, number': (a: f64, b: f64): f64 => {
+    if (b === 0 || !Number.isFinite(a) || !Number.isFinite(b)) return Math.floor(a / b);
+    // a − mod(a, b) is a multiple of b; its quotient is an integer up to rounding.
+    return Math.round((a - modWithFloor(a, b, floorNumberSnapped)) / b);
+  },
+  'bigint, bigint': (a: i64, b: i64): i64 => {
+    if (b === 0n) throw new RangeError('floorDivide: division by zero');
+    const q = a / b;
+    return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
+  },
+  'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => a.divide(b).floor(),
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber => a.div(b).floor(),
+});
+modForNumberPath.fn = mod;
+
+/**
+ * These are the call signatures of `gcd`. Each signature returns the type of its arguments: two
+ * or more values of one type.
+ */
+interface GcdOverloads {
+  (a: number, b: number, ...rest: number[]): number;
+  (a: bigint, b: bigint, ...rest: bigint[]): bigint;
+  (a: BigNumber, b: BigNumber, ...rest: BigNumber[]): BigNumber;
+  (a: Fraction, b: Fraction, ...rest: Fraction[]): Fraction;
+}
+
+/** The scalar and collection types accepted by variadic gcd and lcm. */
+const GCD_OPERANDS = 'number | bigint | BigNumber | Fraction | Matrix | Array';
+
+/**
+ * The signature of `gcd` and `lcm` for three or more values: the function folds over the values
+ * from left to right. The typed function passes the values after the second one as an array.
+ */
+const variadicGcdSignature = () =>
+  mathTyped.referToSelf((self) => (a: unknown, b: unknown, rest: unknown[]) => {
+    const pair = self as (x: unknown, y: unknown) => unknown;
+    let result = pair(a, b);
+    for (const value of rest) result = pair(result, value);
+    return result;
+  });
+
+/** `gcd` with its precise call signatures. `gcd` is still a `TypedFunction`. */
+export type GcdFunction = GcdOverloads & TypedFunction;
+
+/**
+ * Greatest common divisor
+ */
+export const gcd: GcdFunction = mathTyped('gcd', {
+  ...collectionBinaryRows('gcd'),
+  'number, number': (a: f64, b: f64): f64 => {
+    if (!Number.isInteger(a) || !Number.isInteger(b)) {
+      throw new Error('Parameters in function gcd must be integer numbers');
+    }
+    return euclidSnap(a, b, Math.floor);
+  },
+  'bigint, bigint': (a: i64, b: i64): i64 => gcdBigInt(a, b),
+  'Fraction, Fraction': fractionGcd,
+  'Fraction, number': (a: Fraction, b: f64): Fraction => fractionGcd(a, Fraction.fromNumber(b)),
+  'number, Fraction': (a: f64, b: Fraction): Fraction => fractionGcd(Fraction.fromNumber(a), b),
+  [`${GCD_OPERANDS}, ${GCD_OPERANDS}, ...${GCD_OPERANDS}`]: variadicGcdSignature(),
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber => {
+    // NaN, Infinity and a fraction have no integer gcd. The loop below never ends on them.
+    if (!a.isInteger() || !b.isInteger()) {
+      throw new Error('Parameters in function gcd must be integer numbers');
+    }
+    let x = a.abs();
+    let y = b.abs();
+    while (!y.isZero()) {
+      const t = y;
+      y = x.mod(y);
+      x = t;
+    }
+    return x;
+  },
+  // The gcd of the entries of a vector, as in mathjs. A matrix of two or more dimensions throws.
+  'Array | Matrix': mathTyped.referToSelf((self) => (input: unknown[] | { toArray(): unknown }) => {
+    const v = (Array.isArray(input) ? input : input.toArray()) as unknown[];
+    if (v.length === 0) throw new TypeError('gcd: expects at least one value');
+    if (v.some(Array.isArray)) throw new TypeError('gcd: expects a vector (1-D), not a matrix');
+    return v.reduce((acc, x) => (self as (a: unknown, b: unknown) => unknown)(acc, x));
+  }),
+}) as GcdFunction;
+
+/**
+ * Least common multiple
+ */
+export const lcm = mathTyped('lcm', {
+  ...collectionBinaryRows('lcm'),
+  'number, number': (a: f64, b: f64): f64 => {
+    if (!Number.isInteger(a) || !Number.isInteger(b)) {
+      throw new Error('Parameters in function lcm must be integer numbers');
+    }
+    const g = gcd(a, b);
+    return g === 0 ? 0 : Math.abs(a * b) / g;
+  },
+  'bigint, bigint': (a: i64, b: i64): i64 => {
+    const g = gcd(a, b);
+    if (g === 0n) return 0n;
+    const absA = a < 0n ? -a : a;
+    const absB = b < 0n ? -b : b;
+    return (absA * absB) / g;
+  },
+  'Fraction, Fraction': fractionLcm,
+  'Fraction, number': (a: Fraction, b: f64): Fraction => fractionLcm(a, Fraction.fromNumber(b)),
+  'number, Fraction': (a: f64, b: Fraction): Fraction => fractionLcm(Fraction.fromNumber(a), b),
+  [`${GCD_OPERANDS}, ${GCD_OPERANDS}, ...${GCD_OPERANDS}`]: variadicGcdSignature(),
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber => {
+    if (!a.isInteger() || !b.isInteger()) {
+      throw new Error('Parameters in function lcm must be integer numbers');
+    }
+    const g = gcd(a, b);
+    if (g.isZero()) return BigNumber.fromNumber(0);
+    // The product rounds to the precision (#1118). With the digits of a and b together, the
+    // product and the quotient are exact, and the result rounds one time.
+    return atWorkPrecision(BigNumber, a.e + b.e + 4, () => a.abs().multiply(b.abs()).divide(g));
+  },
+});
+
+/**
+ * Vector/array norm (Euclidean norm by default). The Float64Array signature is synchronous.
+ */
+/** Is `arr` a 2-D (matrix) array rather than a flat vector? */
+function is2DArray(arr: unknown[]): boolean {
+  return Array.isArray(arr[0]);
+}
+
+/**
+ * The largest (`max` true) or the smallest absolute value of `arr`, as `Math.max` / `Math.min`
+ * of the absolute values (a NaN gives NaN; an empty list gives -Infinity / Infinity). A loop, not
+ * a spread: a spread of a long list overflows the call stack.
+ */
+function extremeAbs(arr: readonly f64[], max: boolean): f64 {
+  let m = max ? -Infinity : Infinity;
+  for (const x of arr) {
+    const a = Math.abs(x);
+    if (a !== a) return NaN;
+    if (max ? a > m : a < m) m = a;
+  }
+  return m;
+}
+
+/** Vector p-norm (`p` defaults to 2). */
+function vectorNorm(arr: f64[], p: f64 = 2): f64 {
+  if (p === Infinity || p === -Infinity) return extremeAbs(arr, p > 0);
+  if (p === 0) return arr.filter((x) => x !== 0).length;
+
+  // 2-norm via LAPACK's dnrm2 scaling, NOT `sqrt(sum(x*x))`.
+  //
+  // Squaring before adding dies well inside the representable range:
+  //   norm([1e200 x 4])  -> Infinity   (the true answer, 2e200, is representable)
+  //   norm([1e-200 x 4]) -> 0          (silently wrong, which is worse than Infinity)
+  // NumPy has this bug too — `np.linalg.norm([1e200]*4)` is `inf`. We don't.
+  if (p === 2) return norm2(arr);
+
+  // General p-norm: still accumulate PAIRWISE so the sum does not drift as O(n)*eps.
+  const terms = new Array<f64>(arr.length);
+  for (let i = 0; i < arr.length; i++) terms[i] = Math.pow(Math.abs(arr[i]), p);
+  const sum = pairwiseSum(terms);
+  const plain = Math.pow(sum, 1 / p);
+  return p === 1 || pNormSumInRange(sum) ? plain : scaledPNorm(arr, p, terms, plain);
+}
+
+/**
+ * The p-norm of `arr` when the plain sum of p-th powers is out of range. It is a function of its
+ * own so that `vectorNorm`, the path of every in-range call, stays small.
+ */
+function scaledPNorm(arr: f64[], p: f64, terms: f64[], plain: f64): f64 {
+  // A sum of p-th powers can overflow or underflow when the norm is in range (#1255). Then the
+  // norm is m * norm(x / m, p). The scale m is max(abs(x)) for a positive p and min(abs(x)) for a
+  // negative p, so each scaled term is at most 1. A NaN, an infinite or a zero scale keeps `plain`.
+  let m = p > 0 ? 0 : Infinity;
+  for (let i = 0; i < arr.length; i++) {
+    const a = Math.abs(arr[i]);
+    if (Number.isNaN(a)) return plain;
+    if (p > 0 ? a > m : a < m) m = a;
+  }
+  if (!Number.isFinite(m) || m === 0) return plain;
+  for (let i = 0; i < arr.length; i++) terms[i] = Math.pow(Math.abs(arr[i]) / m, p);
+  return m * Math.pow(pairwiseSum(terms), 1 / p);
+}
+
+/**
+ * Matrix norm of a 2-D array. Supports Frobenius (`'fro'`/`'frobenius'`), the
+ * max-column-sum 1-norm, the max-row-sum ∞-norm, and the spectral 2-norm (largest
+ * singular value). The 2-norm is the default, as in mathjs.
+ */
+function matrixNorm(data: f64[][], p: f64 | string = 2): f64 {
+  const rows = data.length;
+  const cols = rows > 0 ? data[0].length : 0;
+  if (p === 'fro' || p === 'frobenius') {
+    let s = 0;
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) s += data[i][j] * data[i][j];
+    // The sum of squares overflows above about 1e154 and loses its digits below about
+    // 1e-150 (#1104), and it is NaN for an infinite entry with a NaN entry. Then the scaled norm
+    // is returned; `norm2` also applies the IEEE rule to a non-finite entry (#1259).
+    if (s >= SQUARES_SAFE_MIN && s < Infinity) return Math.sqrt(s);
+    return norm2(data.flat());
+  }
+  if (p === 1) {
+    let max = 0;
+    for (let j = 0; j < cols; j++) {
+      let s = 0;
+      for (let i = 0; i < rows; i++) s += Math.abs(data[i][j]);
+      if (s > max) max = s;
+    }
+    return max;
+  }
+  if (p === Infinity || p === 'inf') {
+    let max = 0;
+    for (let i = 0; i < rows; i++) {
+      let s = 0;
+      for (let j = 0; j < cols; j++) s += Math.abs(data[i][j]);
+      if (s > max) max = s;
+    }
+    return max;
+  }
+  if (p === 2) {
+    // An infinite entry gives Infinity, also with a NaN entry; else a NaN entry gives NaN (the
+    // IEEE rule of `hypot`, #1259). The singular value iteration cannot read a non-finite entry
+    // (#1285).
+    let nan = false;
+    for (const row of data) {
+      for (const x of row) {
+        if (x === Infinity || x === -Infinity) return Infinity;
+        if (Number.isNaN(x)) nan = true;
+      }
+    }
+    if (nan) return NaN;
+    // spectral norm = largest singular value
+    const sv = singularValues(data);
+    return sv.length > 0 ? Math.max(...sv) : 0;
+  }
+  throw new Error(`Unsupported matrix norm p=${String(p)} (use 'fro', 1, 2, or Infinity)`);
+}
+
+/** True when every leaf of a 1-D or 2-D array is a number. */
+function isNumberArrayDeep(arr: readonly unknown[]): boolean {
+  return arr.every((x) =>
+    Array.isArray(x) ? x.every((y) => typeof y === 'number') : typeof x === 'number'
+  );
+}
+
+/**
+ * The norm of an array with exact entries, by the factory norm, which keeps a BigNumber result
+ * at the configured precision (#1043). The factory is read at call time from `factoryScope`.
+ */
+function exactNorm(arr: unknown[], p?: number | string): unknown {
+  const factoryNorm = factoryScope.norm as ((x: unknown, p?: unknown) => unknown) | undefined;
+  if (factoryNorm === undefined) throw new Error('norm: the factory norm is not loaded');
+  return p === undefined ? factoryNorm(arr) : factoryNorm(arr, p);
+}
+
+/** The norm of a 1-D or 2-D array; see {@link norm}. */
+function arrayNorm(arr: unknown[], p?: f64 | string): unknown {
+  if (!isNumberArrayDeep(arr)) return exactNorm(arr, p);
+  if (is2DArray(arr)) {
+    const rows = arr as f64[][];
+    if (rows[0].length === 0) throw new RangeError('Invalid matrix dimensions');
+    return matrixNorm(rows, p);
+  }
+  if (p === 'inf' || p === '-inf')
+    return vectorNorm(arr as f64[], p === 'inf' ? Infinity : -Infinity);
+  if (typeof p === 'string') return matrixNorm([arr as f64[]], p);
+  return vectorNorm(arr as f64[], p);
+}
+
+function boxedNorm(m: { toArray(): unknown }, p?: number | string): unknown {
+  const size = collectionSize(m);
+  if (size.length === 2 && size.includes(0)) throw new RangeError('Invalid matrix dimensions');
+  return arrayNorm(m.toArray() as unknown[], p);
+}
+
+export const norm = mathTyped('norm', {
+  number: (a: f64): f64 => Math.abs(a),
+  Complex: (a: Complex): f64 => a.abs(),
+  BigNumber: (a: BigNumber): BigNumber => a.abs(),
+
+  // Array: a flat vector uses the vector norm; a 2-D array is a matrix, whose default is the
+  // 2-norm (largest singular value), as in mathjs. An array with a BigNumber, Fraction or Complex
+  // entry takes the exact factory norm (#1043). A matrix uses the same rows as its array.
+  Array: (arr: unknown[]): unknown => arrayNorm(arr),
+  'Array, number': (arr: unknown[], p: f64): unknown => arrayNorm(arr, p),
+  'Array, string': (arr: unknown[], p: string): unknown => arrayNorm(arr, p),
+  'DenseMatrix | SparseMatrix': (m: { toArray(): unknown }): unknown => boxedNorm(m),
+  'DenseMatrix | SparseMatrix, number | string': boxedNorm,
+
+  // Float64Array norm (Euclidean), synchronous. The worker version is computePool.norm.
+  Float64Array: (a: Float64Array): f64 => {
+    // Scaled (LAPACK dnrm2), not `sqrt(sum(x*x))` — squaring before adding overflows to Infinity
+    // around 1e200 and flushes to ZERO around 1e-200. See `norm2`.
+    return norm2(a);
+  },
+});
