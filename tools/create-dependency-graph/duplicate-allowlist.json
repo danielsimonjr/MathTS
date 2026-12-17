@@ -5,7 +5,7 @@
       "names": ["round", "ceil", "floor"],
       "filesGlob": [
         "compat/src/factories/shims.ts",
-        "arithmetic/src/arith-dispatch/arithmetic.ts",
+        "arithmetic/src/arith-dispatch/rounding-modular.ts",
         "core/src/scalar-arithmetic/scalar.ts"
       ],
       "reason": "#1550: compat/src/factories/shims.ts binds the activated mathjs factory (functions factory_round/ceil/floor) as the compat shim - a re-export adapter with no independent body, not a duplicate implementation."
@@ -347,7 +347,7 @@
         "sign"
       ],
       "filesGlob": ["core/src/numeric/number.ts"],
-      "reason": "hot-path typed-dispatch: arithmetic/src/arith-dispatch/arithmetic.ts and trigonometry/src/trig-dispatch/trigonometry.ts inline Math.* in the `number` case for V8 inlining (is.ts precedent, project-all-libraries-build-on-core); core/src/numeric/number.ts exports the scalar `number\u2192number` primitive for cold consumers. The functions definer is already auto-tagged DISPATCH_VARIANT (a mathTyped registration), so only the core PLAIN primitive needs allowlisting; the collision is by NAME not role. The rich-type (BigNumber/Complex/Fraction/Dual) cases delegate to the class methods and are guarded by functions/tests/arithmetic/logarithms/gap-transcendental-richtype-oracle.test.ts (mpmath/NumPy oracle parity) \u2014 that audit found and fixed two real public-API bugs: BigNumber.divide precision for large-digit divisors (cbrt/sqrt/asinh) and the Complex.acosh branch cut. 2026-07 dedup campaign, transcendental temperature-split slice."
+      "reason": "hot-path typed-dispatch: arithmetic/src/arith-dispatch/ and trigonometry/src/trig-dispatch/trigonometry.ts inline Math.* in the `number` case for V8 inlining (is.ts precedent, project-all-libraries-build-on-core); core/src/numeric/number.ts exports the scalar `number\u2192number` primitive for cold consumers. The functions definer is already auto-tagged DISPATCH_VARIANT (a mathTyped registration), so only the core PLAIN primitive needs allowlisting; the collision is by NAME not role. The rich-type (BigNumber/Complex/Fraction/Dual) cases delegate to the class methods and are guarded by functions/tests/arithmetic/logarithms/gap-transcendental-richtype-oracle.test.ts (mpmath/NumPy oracle parity) \u2014 that audit found and fixed two real public-API bugs: BigNumber.divide precision for large-digit divisors (cbrt/sqrt/asinh) and the Complex.acosh branch cut. 2026-07 dedup campaign, transcendental temperature-split slice."
     },
     {
       "names": ["pinv", "lowRankApprox", "singularValues", "normFro", "cond"],
@@ -492,10 +492,10 @@
     {
       "names": ["shouldParallelize"],
       "filesGlob": [
-        "arithmetic/src/arith-dispatch/arithmetic.ts",
+        "arithmetic/src/arith-dispatch/pool-lifecycle.ts",
         "parallel/src/strategies/chunk.ts"
       ],
-      "reason": "parallelization threshold heuristic: arithmetic/src/arith-dispatch/arithmetic.ts inlines the i32 hot-path check; parallel/src/strategies/chunk.ts and .../threshold.ts (threshold.ts left canonical) are the strategy-layer copies. Kept local per project-all-libraries-build-on-core. 2026-07 dedup campaign, closing tail slice."
+      "reason": "parallelization threshold heuristic: arithmetic/src/arith-dispatch/pool-lifecycle.ts inlines the i32 hot-path check; parallel/src/strategies/chunk.ts and .../threshold.ts (threshold.ts left canonical) are the strategy-layer copies. Kept local per project-all-libraries-build-on-core. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["factorial"],
@@ -566,22 +566,23 @@
       "names": ["add", "multiply"],
       "filesGlob": [
         "compat/src/factories/shims.ts",
-        "arithmetic/src/arith-dispatch/arithmetic.ts",
+        "arithmetic/src/arith-dispatch/add-subtract.ts",
+        "arithmetic/src/arith-dispatch/multiply-divide-unary.ts",
         "functions/src/typed/factorization/integer-poly.ts",
         "matrix/src/typed-operations.ts",
         "matrix/src/types/dense/arithmetic.ts"
       ],
-      "reason": "cross-package arithmetic homonyms: compat/src/factories/shims.ts is the mathjs shim; arithmetic/src/arith-dispatch/arithmetic.ts is the mathTyped dispatch surface (pre-dispatch scalar guard wrapper in G03 does not change the contract); matrix/ exposes DenseMatrix ops and typed-operations DISPATCH_VARIANT; integer-poly.add is polynomial-ring addition, not scalar add. Distinct-by-domain; parity pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts and functions/tests/arithmetic/basic-ops/addition-and-identities/dogfood-g03-null-scalar-dispatch.test.ts."
+      "reason": "cross-package arithmetic homonyms: compat/src/factories/shims.ts is the mathjs shim; arithmetic/src/arith-dispatch/ is the mathTyped dispatch surface (pre-dispatch scalar guard wrapper in G03 does not change the contract); matrix/ exposes DenseMatrix ops and typed-operations DISPATCH_VARIANT; integer-poly.add is polynomial-ring addition, not scalar add. Distinct-by-domain; parity pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts and functions/tests/arithmetic/basic-ops/addition-and-identities/dogfood-g03-null-scalar-dispatch.test.ts."
     },
     {
       "names": ["transpose"],
       "filesGlob": [
         "compat/src/factories/shims.ts",
-        "arithmetic/src/arith-dispatch/arithmetic.ts",
+        "arithmetic/src/arith-dispatch/matrix-operations.ts",
         "matrix/src/operations/common.ts",
         "matrix/src/types/dense/arithmetic.ts"
       ],
-      "reason": "same name, different functions: compat/src/factories/shims.ts's transpose flips a mathjs number[][]; arithmetic/src/arith-dispatch/arithmetic.ts's transpose(data: Float64Array, rows, cols) is the async PARALLEL ComputePool primitive; matrix/src/operations/common.ts + matrix/src/types/dense/arithmetic.ts are the DenseMatrix transpose op/method (matrix/src/typed-operations.ts is the auto-tagged DISPATCH_VARIANT). Distinct signatures/domains. compat's array transpose pinned to the numpy .T oracle in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different functions: compat/src/factories/shims.ts's transpose flips a mathjs number[][]; arithmetic/src/arith-dispatch/matrix-operations.ts's transpose(data: Float64Array, rows, cols) is the async PARALLEL ComputePool primitive; matrix/src/operations/common.ts + matrix/src/types/dense/arithmetic.ts are the DenseMatrix transpose op/method (matrix/src/typed-operations.ts is the auto-tagged DISPATCH_VARIANT). Distinct signatures/domains. compat's array transpose pinned to the numpy .T oracle in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["complex"],
@@ -624,10 +625,10 @@
     {
       "names": ["initializePool", "terminatePool"],
       "filesGlob": [
-        "arithmetic/src/arith-dispatch/arithmetic.ts",
+        "arithmetic/src/arith-dispatch/pool-lifecycle.ts",
         "packages/workerpool/src/pool.ts"
       ],
-      "reason": "same name, DIFFERENT pool target (distinct-by-target, NOT a reimplementation to consolidate): arithmetic/src/arith-dispatch/arithmetic.ts's initializePool/terminatePool are thin lifecycle wrappers over the `computePool` singleton (a ComputePool from @danielsimonjr/mathts-parallel \u2014 the pool that functions' own parallel matmul/transpose/matvec/outer actually use); packages/workerpool/src/pool.ts's operate on the `mathWorkerPool` singleton (a MathWorkerPool). Verified (RFL R4): ComputePool wraps its OWN MathWorkerPool instance, distinct from workerpool's module-global \u2014 so delegating functions\u2192workerpool (the original dedup hypothesis) would initialize the WRONG pool and leave functions' ComputePool uninitialised, a real regression. Two thin wrappers over two different pool singletons that coincidentally share a name; distinct-by-domain like the other lifecycle homonyms. Independent of #27 (structure unchanged). 2026-07 dedup campaign, floor-decisions slice."
+      "reason": "same name, DIFFERENT pool target (distinct-by-target, NOT a reimplementation to consolidate): arithmetic/src/arith-dispatch/pool-lifecycle.ts's initializePool/terminatePool are thin lifecycle wrappers over the `computePool` singleton (a ComputePool from @danielsimonjr/mathts-parallel \u2014 the pool that functions' own parallel matmul/transpose/matvec/outer actually use); packages/workerpool/src/pool.ts's operate on the `mathWorkerPool` singleton (a MathWorkerPool). Verified (RFL R4): ComputePool wraps its OWN MathWorkerPool instance, distinct from workerpool's module-global \u2014 so delegating functions\u2192workerpool (the original dedup hypothesis) would initialize the WRONG pool and leave functions' ComputePool uninitialised, a real regression. Two thin wrappers over two different pool singletons that coincidentally share a name; distinct-by-domain like the other lifecycle homonyms. Independent of #27 (structure unchanged). 2026-07 dedup campaign, floor-decisions slice."
     },
     {
       "names": ["degree", "derivative", "evaluate", "isZero"],
