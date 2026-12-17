@@ -124,31 +124,31 @@
     "substring": "mpmath"
   },
   "carlsonRC": {
-    "test": "functions/tests/typed-special-carlson.test.ts",
+    "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   },
   "carlsonRF": {
-    "test": "functions/tests/typed-special-carlson.test.ts",
+    "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   },
   "carlsonRD": {
-    "test": "functions/tests/typed-special-carlson.test.ts",
+    "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   },
   "carlsonRJ": {
-    "test": "functions/tests/typed-special-carlson.test.ts",
+    "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   },
   "ellipticF": {
-    "test": "functions/tests/typed-special-carlson.test.ts",
+    "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   },
   "ellipticEIncomplete": {
-    "test": "functions/tests/typed-special-carlson.test.ts",
+    "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   },
   "ellipticPi": {
-    "test": "functions/tests/typed-special-carlson.test.ts",
+    "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   }
 }

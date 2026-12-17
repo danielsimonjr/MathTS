@@ -52,8 +52,8 @@ import {
   ellipticKJS,
   ellipticEJS,
   resetEllipticWasm,
-} from '../src/wasm/special/wasm-bridge.js';
-import { overrideWasmPolicy } from '../src/wasm/policy.js';
+} from '../../../src/wasm/special/wasm-bridge.js';
+import { overrideWasmPolicy } from '../../../src/wasm/policy.js';
 
 // These tests prove the AS kernels themselves (they run, and they match JS), so they let
 // every bridge reach its kernel. In production the measured dispatch policy
@@ -89,7 +89,7 @@ function linspace(lo: number, hi: number, n: number): Float64Array {
 // ---------------------------------------------------------------------------
 // De-flake: warm the typed-module dynamic import once, up front.
 //
-// The suites below reach the typed wrappers via `await import('../src/typed/
+// The suites below reach the typed wrappers via `await import('../../../src/typed/
 // special.js')`. The *first* such import transforms + evaluates a large
 // dependency graph (typed-function + core); measured at ~4.6s of esbuild work
 // even on an idle machine. Under heavy concurrent CPU load that first import
@@ -103,7 +103,7 @@ function linspace(lo: number, hi: number, n: number): Float64Array {
 // load-induced timeout race.
 // ---------------------------------------------------------------------------
 beforeAll(async () => {
-  await import('../src/typed/special.js');
+  await import('../../../src/typed/special.js');
 }, 120_000);
 
 // ---------------------------------------------------------------------------
@@ -337,13 +337,13 @@ describe('typed/special.ts bessel array overloads use bridge', () => {
   // exercised in the existing typed-special.test.ts.
 
   it('besselJ0 typed scalar overload is unchanged', async () => {
-    const { besselJ0 } = await import('../src/typed/special.js');
+    const { besselJ0 } = await import('../../../src/typed/special.js');
     const r = besselJ0(1.0);
     expect(Math.abs((r as number) - 0.7651976865579666)).toBeLessThan(TOL_J);
   });
 
   it('besselJ0 typed array overload (< threshold) resolves correctly', async () => {
-    const { besselJ0 } = await import('../src/typed/special.js');
+    const { besselJ0 } = await import('../../../src/typed/special.js');
     const xs = linspace(0.1, 5.0, 50);
     const result = await (besselJ0(xs) as Float64Array);
     const js = besselJ0JS(xs);
@@ -353,7 +353,7 @@ describe('typed/special.ts bessel array overloads use bridge', () => {
   });
 
   it('besselJ0 typed array overload (≥ threshold) uses bridge and resolves correctly', async () => {
-    const { besselJ0 } = await import('../src/typed/special.js');
+    const { besselJ0 } = await import('../../../src/typed/special.js');
     const xs = linspace(0.1, 10.0, WASM_SPECIAL_THRESHOLD);
     const result = await (besselJ0(xs) as Float64Array);
     const js = besselJ0JS(xs);
@@ -363,7 +363,7 @@ describe('typed/special.ts bessel array overloads use bridge', () => {
   });
 
   it('besselJ typed (n=5, xs ≥ threshold) resolves correctly', async () => {
-    const { besselJ } = await import('../src/typed/special.js');
+    const { besselJ } = await import('../../../src/typed/special.js');
     const xs = linspace(1.0, 15.0, WASM_SPECIAL_THRESHOLD);
     const result = await (besselJ(5, xs) as Float64Array);
     const js = besselJnJS(5, xs);
@@ -373,7 +373,7 @@ describe('typed/special.ts bessel array overloads use bridge', () => {
   });
 
   it('besselY0 typed array overload (≥ threshold) resolves correctly', async () => {
-    const { besselY0 } = await import('../src/typed/special.js');
+    const { besselY0 } = await import('../../../src/typed/special.js');
     const xs = linspace(0.5, 10.0, WASM_SPECIAL_THRESHOLD);
     const result = await (besselY0(xs) as Float64Array);
     const js = besselY0JS(xs);
@@ -538,19 +538,19 @@ describe('Airy dispatch threshold behaviour', () => {
   });
 
   it('airyAi typed scalar overload returns correct value', async () => {
-    const { airyAi } = await import('../src/typed/special.js');
+    const { airyAi } = await import('../../../src/typed/special.js');
     const r = airyAi(0.0) as number;
     expect(Math.abs(r - 0.3550280538878172)).toBeLessThan(TOL_AIRY);
   });
 
   it('airyBi typed scalar overload returns correct value', async () => {
-    const { airyBi } = await import('../src/typed/special.js');
+    const { airyBi } = await import('../../../src/typed/special.js');
     const r = airyBi(0.0) as number;
     expect(Math.abs(r - 0.6149266274460007)).toBeLessThan(TOL_AIRY);
   });
 
   it('airyAi typed array overload (≥ threshold) resolves correctly', async () => {
-    const { airyAi } = await import('../src/typed/special.js');
+    const { airyAi } = await import('../../../src/typed/special.js');
     const xs = linspace(-2.0, 2.0, WASM_SPECIAL_THRESHOLD);
     const result = await (airyAi(xs) as Float64Array);
     const jr = airyAiJS(xs);
@@ -560,7 +560,7 @@ describe('Airy dispatch threshold behaviour', () => {
   });
 
   it('airyBi typed array overload (≥ threshold) resolves correctly', async () => {
-    const { airyBi } = await import('../src/typed/special.js');
+    const { airyBi } = await import('../../../src/typed/special.js');
     const xs = linspace(-2.0, 2.0, WASM_SPECIAL_THRESHOLD);
     const result = await (airyBi(xs) as Float64Array);
     const jr = airyBiJS(xs);
@@ -724,19 +724,19 @@ describe('Elliptic K/E dispatch threshold behaviour', () => {
   });
 
   it('ellipticK typed scalar overload returns correct value', async () => {
-    const { ellipticK } = await import('../src/typed/special.js');
+    const { ellipticK } = await import('../../../src/typed/special.js');
     const r = ellipticK(0.5) as number;
     expect(Math.abs(r - 1.8540746773013719)).toBeLessThan(TOL_ELLIPTIC);
   });
 
   it('ellipticE typed scalar overload returns correct value', async () => {
-    const { ellipticE } = await import('../src/typed/special.js');
+    const { ellipticE } = await import('../../../src/typed/special.js');
     const r = ellipticE(0.5) as number;
     expect(Math.abs(r - 1.3506438810476755)).toBeLessThan(TOL_ELLIPTIC);
   });
 
   it('ellipticK typed array overload (≥ threshold) resolves correctly', async () => {
-    const { ellipticK } = await import('../src/typed/special.js');
+    const { ellipticK } = await import('../../../src/typed/special.js');
     const ms = linspace(0.01, 0.9, WASM_SPECIAL_THRESHOLD);
     const result = await (ellipticK(ms) as Float64Array);
     const jr = ellipticKJS(ms);
@@ -746,7 +746,7 @@ describe('Elliptic K/E dispatch threshold behaviour', () => {
   });
 
   it('ellipticE typed array overload (≥ threshold) resolves correctly', async () => {
-    const { ellipticE } = await import('../src/typed/special.js');
+    const { ellipticE } = await import('../../../src/typed/special.js');
     const ms = linspace(0.0, 0.99, WASM_SPECIAL_THRESHOLD);
     const result = await (ellipticE(ms) as Float64Array);
     const jr = ellipticEJS(ms);
@@ -886,14 +886,14 @@ describe('lgamma WASM dispatch (Slice 5.8)', () => {
 
   // Test 3: typed lgamma scalar overload
   it('lgamma typed scalar overload: lgamma(1) = 0', async () => {
-    const { lgamma } = await import('../src/typed/special.js');
+    const { lgamma } = await import('../../../src/typed/special.js');
     const r = lgamma(1) as number;
     expect(Math.abs(r)).toBeLessThan(1e-14);
   });
 
   // Test 4: typed lgamma array overload above threshold resolves correctly
   it('lgamma typed array overload (≥ threshold) resolves within 1e-12 of JS', async () => {
-    const { lgamma } = await import('../src/typed/special.js');
+    const { lgamma } = await import('../../../src/typed/special.js');
     const xs = linspace(1.0, 20.0, WASM_SPECIAL_THRESHOLD);
     const result = await (lgamma(xs) as Float64Array);
     const jr = lgammaJS(xs);
@@ -904,7 +904,7 @@ describe('lgamma WASM dispatch (Slice 5.8)', () => {
 
   // Test 5: typed lgamma array overload below threshold resolves correctly
   it('lgamma typed array overload (< threshold) resolves correctly', async () => {
-    const { lgamma } = await import('../src/typed/special.js');
+    const { lgamma } = await import('../../../src/typed/special.js');
     const xs = new Float64Array([1, 2, 0.5, 10]);
     const result = await (lgamma(xs) as Float64Array);
     expect(Math.abs(result[0])).toBeLessThan(1e-14); // lgamma(1)=0

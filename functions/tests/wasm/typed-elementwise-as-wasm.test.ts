@@ -24,16 +24,16 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { existsSync } from 'node:fs';
-import { wasmLoader } from '../src/wasm/WasmLoader.js';
-import { resetScratch } from '../src/wasm/bridges/common.js';
+import { wasmLoader } from '../../src/wasm/WasmLoader.js';
+import { resetScratch } from '../../src/wasm/bridges/common.js';
 import {
   elementwiseUnaryDispatch,
   elementwiseChainDispatch,
   WASM_ELEMENTWISE_THRESHOLD,
   WASM_ELEMENTWISE_OPS,
   type WasmElementwiseOp,
-} from '../src/wasm/elementwise/wasm-bridge.js';
-import { overrideWasmPolicy } from '../src/wasm/policy.js';
+} from '../../src/wasm/elementwise/wasm-bridge.js';
+import { overrideWasmPolicy } from '../../src/wasm/policy.js';
 
 // These tests prove the AS kernels themselves (they run, and they match JS), so they let
 // every bridge reach its kernel. In production the measured dispatch policy
@@ -50,7 +50,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 
 /** Locate the AS binary (functions' own copy first, then matrix's). */
 const AS_PATH = (() => {
-  for (const rel of ['../dist/wasm/mathts-as.wasm', '../../matrix/dist/wasm/mathts-as.wasm']) {
+  for (const rel of [
+    '../../dist/wasm/mathts-as.wasm',
+    '../../../matrix/dist/wasm/mathts-as.wasm',
+  ]) {
     const c = resolve(here, rel);
     if (existsSync(c)) return c;
   }
@@ -209,7 +212,7 @@ describeIfAS('elementwise AS pointer-kernel dispatch (Phase 3a)', () => {
  * the no-arg load resolves to `mathts-as.wasm` (exporting array_sin_ptr).
  * Requires the package's own dist copy (created by scripts/copy-wasm.mjs).
  */
-const FUNCTIONS_AS = resolve(here, '../dist/wasm/mathts-as.wasm');
+const FUNCTIONS_AS = resolve(here, '../../dist/wasm/mathts-as.wasm');
 const describeIfDist = existsSync(FUNCTIONS_AS) ? describe : describe.skip;
 
 describeIfDist('functions WASM loader default backend (Phase 3a cutover)', () => {

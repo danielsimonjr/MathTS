@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { chebyshevFit, legendreFit } from '../src/typed/interpolation.js';
+import { chebyshevFit, legendreFit } from '../../src/typed/interpolation.js';
 import {
   chebFitDispatch,
   legendreFitDispatch,
@@ -12,19 +12,19 @@ import {
   resetPolyWasm,
   chebBasisRow,
   legendreBasisRow,
-} from '../src/wasm/poly/wasm-bridge.js';
+} from '../../src/wasm/poly/wasm-bridge.js';
 import {
   asReadReturnedF64,
   asReadReturnedI32,
   withAsF64,
   withAsI32,
   type RawWasm,
-} from '../src/wasm/bridges/common.js';
-import { argsortF64Dispatch, WASM_SORT_THRESHOLD } from '../src/wasm/sort/wasm-bridge.js';
-import { wasmLoader } from '../src/wasm/WasmLoader.js';
-import { loadWasm } from '../src/index.js';
-import { overrideWasmPolicy, wasmPolicyAllows } from '../src/wasm/policy.js';
-import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE } from './helpers/wasm-spy.js';
+} from '../../src/wasm/bridges/common.js';
+import { argsortF64Dispatch, WASM_SORT_THRESHOLD } from '../../src/wasm/sort/wasm-bridge.js';
+import { wasmLoader } from '../../src/wasm/WasmLoader.js';
+import { loadWasm } from '../../src/index.js';
+import { overrideWasmPolicy, wasmPolicyAllows } from '../../src/wasm/policy.js';
+import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE } from '../helpers/wasm-spy.js';
 
 function linspace(lo: number, hi: number, n: number): number[] {
   const xs: number[] = [];
