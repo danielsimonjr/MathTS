@@ -28,7 +28,7 @@ function readHeaderWords(
 }
 
 describe('S2R batch4 — AS type ids from shared helper', () => {
-  it('WASMBackend and WasmLoader import AS ids from wasm/as-typed-array.ts', () => {
+  it('WASMBackend imports AS ids from wasm/as-typed-array.ts', () => {
     const backendSrc = fs.readFileSync(wasmBackendSrc, 'utf8');
     expect(backendSrc).toMatch(/from '\.\/as-typed-array\.js'/);
     expect(backendSrc).not.toMatch(/const AS_ID_FLOAT64_ARRAY =/);

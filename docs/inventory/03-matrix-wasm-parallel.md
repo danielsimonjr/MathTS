@@ -10,9 +10,9 @@
 
 ### WASMBackend
 
-- File: `matrix/src/backends/WASMBackend.ts` (886 lines)
+- File: `matrix/src/backends/wasm/WASMBackend.ts` (1,166 lines)
 - Methods: `add`, `subtract`, `multiplyElementwise`, `divideElementwise`, `scale`, `multiply`, `transpose`, `dot`, `sum`, `sumAxis`, `norm`, `negate`, `abs`, `isAvailable`, `initialize`, `luDecomposition`, `luDecompositionJS`, `qrDecomposition`, `qrDecompositionJS`, `choleskyDecomposition`, `choleskyDecompositionJS`, `inverse`, `inverseJS`, `determinantWasm`, `determinantJS`, `getConfig`, `updateConfig`, `getFeatures`, `shouldUseWasm`, `createWASMBackend`, `doInitialize`
-- Status: Real — uses `WasmLoader` to allocate memory and call SIMD-capable WASM functions; JS fallbacks for all decompositions
+- Status: Real — loads the AssemblyScript binary directly (`loadAsModule`, which verifies the SHA-384 manifest first) and calls its WASM functions; JS fallbacks for all decompositions
 - Activation threshold: >1,000 elements (default)
 
 ### GPUBackend / GPUMatrixBackend
@@ -39,16 +39,6 @@
   - GPU: >= 100,000 elements
   - Operation-specific override: decomposition WASM at 100 elements, GPU at 10,000 elements
 - Adaptive tuning: samples runtime performance, adjusts WASM/GPU thresholds dynamically; GPU threshold floor at 1,000 elements
-
-### MatrixWasmBridge
-
-- File: `matrix/src/backends/MatrixWasmBridge.ts` (851 lines)
-- Methods: `init`, `configure`, `cleanup`, `multiply`, `multiplyWasm`, `multiplyJS`, `eigsSymmetric`, `eigsSymmetricWasm`, `eigsSymmetricJS`, `fft`, `fftWasm`, `sqrtm`, `sqrtmWasm`, `sqrtmJS`, `expm`, `expmWasm`, `expmJS`, `luDecomposition`, `luDecompositionWasm`, `luDecompositionJS`, `inverse` (2x2, 3x3 variants), `cond1`, `cond1Wasm`, `cond1JS`, `condInf`, `condInfWasm`, `condInfJS`, `getCapabilities`, `operations`
-
-### WasmLoader
-
-- File: `matrix/src/backends/WasmLoader.ts` (1,070 lines)
-- Methods: `load`, `loadModule`, `loadBrowserWasm`, `loadNodeWasm`, `getInstance`, `getModule`, `getCompiledModule`, `isLoaded`, `isPrecompiled`, `precompile`, `allocateFloat64Array`, `allocateFloat64ArrayEmpty`, `allocateInt32Array`, `allocateInt32ArrayEmpty`, `free`, `release`, `collect`, `getFromPool`, `clearPool`, `getPoolStats`, `getImports`, `getDefaultWasmPath`, `getLoadingMetrics`, `initWasm`, `reset`
 
 ---
 
