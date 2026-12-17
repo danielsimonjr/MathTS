@@ -661,7 +661,7 @@ or a documented scope limit worth revisiting.
       (networkx-exact), `isIsomorphic` (backtracking), and `betweennessCentrality`'s `normalized`
       option all shipped in `functions/src/graph/community-coloring.ts` +
       `functions/src/typed/graph.ts`, oracle-pinned vs networkx 3.6.1
-      (`functions/tests/gap-graph-breadth-oracle.test.ts`). `adjacencyMatrix`'s `directed` option
+      (`functions/tests/graph/gap-graph-breadth-oracle.test.ts`). `adjacencyMatrix`'s `directed` option
       was already implemented (this note was stale — verified with a test, no code change needed).
       **Root-cause fix:** `betweennessCentrality`'s undirected normalization was dividing by
       `(n-1)(n-2)/2` instead of `(n-1)(n-2)`, making normalised undirected betweenness 2x too
@@ -671,7 +671,7 @@ or a documented scope limit worth revisiting.
       `quaternionPow` (`functions/src/geometry/geometry-extra.ts`, scalar-first `[w,x,y,z]`) and
       `rayTriangleIntersect`/`rayPlaneIntersect`/`segmentSegmentClosest`
       (`functions/src/geometry/intersect3d.ts`) shipped, oracle-pinned vs scipy
-      `Rotation`/closed-form geometry (`functions/tests/gap-geometry-breadth-oracle.test.ts`, 15
+      `Rotation`/closed-form geometry (`functions/tests/geometry/transforms/gap-geometry-breadth-oracle.test.ts`, 15
       tests).
 - [x] ✅ **Computational-geometry engine — DONE 2026-07-19.** Built the foundation + tractable
       consumers, all in `functions/src/geometry/`, oracle-pinned vs `scipy.spatial`
@@ -695,7 +695,7 @@ volume}`, scipy-pinned area/volume), **`delaunay`** (2-D Bowyer–Watson, empty-
       decided by the dual-space **origin lying strictly inside the dual hull**; unbounded input
       throws (mirroring scipy's `QhullError`). **2-D and 3-D only** — n-D still needs an n-D hull or
       the double-description method, and throws a clear error rather than half-shipping. Oracle-pinned
-      vs `scipy.spatial.HalfspaceIntersection` (`functions/tests/geometry-halfspace-oracle.test.ts`,
+      vs `scipy.spatial.HalfspaceIntersection` (`functions/tests/geometry/intersections/geometry-halfspace-oracle.test.ts`,
       14 tests; hexagon vertex set verified byte-identical to scipy). - **Perfectly-cocircular Delaunay degeneracy** — Bowyer–Watson (like Qhull without joggle)
       mis-triangulates exact concentric rings; needs a joggle or symbolic perturbation. Documented. - **`delaunay_wasm` kernel** — fix or replace the AssemblyScript kernel, then re-enable dispatch.
 - [x] ✅ **Numerics: B-spline fit/eval + Monte-Carlo/QMC integration — DONE 2026-07-17.**
@@ -1002,7 +1002,7 @@ defects found + fixed:
       typed-array inputs: the f64→f32 input, the f32→f64 return trip, and `jsChain`'s copy (which
       slowed the **JS tier for everyone**). Sites taking `number[]` (autograd, the bench harness) were
       NOT affected — a plain array has no fast path to reach — and were left alone.
-      Guard: `functions/tests/gpu-dispatch-overhead.browser.test.ts`.
+      Guard: `functions/tests/gpu-kernels/gpu-dispatch-overhead.browser.test.ts`.
       ✅ **RELEASED** in `functions@0.19.0` + `matrix@0.4.0` (2026-07-13) — verified in the published
       npm tarball, not just the repo: `Float32Array.from(xs)` absent from dist, and
       `fuseUnaryChainAsync` calls the GPU dispatch first and widens with `new Float64Array(gpu)`.
@@ -1265,7 +1265,7 @@ defects found + fixed:
 > 7 (code-simplifier). Running them retroactively (7 reviewers). Single recurring
 > root cause: the new functions silently returned `NaN`/`Infinity`/garbage on
 > degenerate input. Hardening file-by-file as atomic commits (throw on invalid
-> input, scipy/numpy parity), tests in `functions/tests/gap-degenerate-inputs.test.ts`.
+> input, scipy/numpy parity), tests in `functions/tests/composite/gap-degenerate-inputs.test.ts`.
 > Progress (✅ = committed): descriptive-stats ✅ · numeric-extra ✅ · hypothesis-extra ✅ ·
 > linalg-extra ✅ (`companion` a[0]=0 guard + realSchur quasi-tri postcondition) · geometry-extra ✅ ·
 > timeseries-extra ✅ · regression-extra ✅ · optimization-extra ✅ · clustering-extra ✅
@@ -1996,7 +1996,7 @@ Detail — Open Actions items 1–8:
 - [x] **Add a browser smoke test for the WebGPU paths.** ✅ LANDED
       via Wave-6 Slice 6.5 (`3aac312`). `@vitest/browser` +
       Playwright wired at repo root, `vitest.config.browser.ts`
-      gated to `*.browser.test.ts`, `functions/tests/gpu-smoke.browser.test.ts`
+      gated to `*.browser.test.ts`, `functions/tests/gpu-kernels/gpu-smoke.browser.test.ts`
       verifies `gpuMatmul` on 4×4 input matches the CPU reference
       within float32 precision (falls back to CPU when no WebGPU
       adapter), CI job runs the suite on a Mesa lavapipe runner.
@@ -3078,7 +3078,7 @@ least → most complex). Kept as a checklist of what was done.
       cubic), `solveQuarticRadicals(A,B,C,D,E,fm2…f2)` (Ferrari via
       resolvent cubic, same rational-root short-circuit). `_fm2` prefix
       dropped; `fm2` now read at 7 sites. 6 new tests in
-      `functions/tests/cas.test.ts` cover the three-rational-roots
+      `functions/tests/cas/symbolic-core/cas.test.ts` cover the three-rational-roots
       cubic, one-real Cardano cubic, repeated-root + fm2-short-circuit
       cubic, four-rational-roots quartic, fm2-short-circuit quartic,
       and a two-real-two-complex quartic.

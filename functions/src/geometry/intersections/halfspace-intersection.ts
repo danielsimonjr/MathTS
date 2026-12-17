@@ -50,7 +50,7 @@
  *
  * Pinned against `scipy.spatial.HalfspaceIntersection(halfspaces,
  * interior_point).intersections` (the vertex set, order-independent to ~1e-9) in
- * `functions/tests/geometry-halfspace-oracle.test.ts`.
+ * `functions/tests/geometry/intersections/geometry-halfspace-oracle.test.ts`.
  *
  * @packageDocumentation
  */

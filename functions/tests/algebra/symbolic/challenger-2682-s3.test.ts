@@ -9,7 +9,7 @@ describe('Challenger #2682 slice 3 (PR #2701) findings', () => {
     const files = [
       'functions/tests/arithmetic/powers-roots/complex-pow-1086.test.ts',
       'functions/tests/arithmetic/powers-roots/hypot-nan-1259.test.ts',
-      'functions/tests/round-ties-996.test.ts',
+      'functions/tests/arithmetic/rounding/round-ties-996.test.ts',
     ];
     const forbidden = /internalFactories\.factory_\w+\s+as\s+unknown\s+as/;
     const hits: string[] = [];

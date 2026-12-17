@@ -10,7 +10,7 @@
  * The triangulation is not unique on cocircular points, so it is pinned by
  * implementation-independent invariants (every input point is a vertex, the
  * triangles partition the convex hull, and the empty-circumcircle property) —
- * see `functions/tests/geometry-delaunay-oracle.test.ts`.
+ * see `functions/tests/geometry/hulls-tessellation/geometry-delaunay-oracle.test.ts`.
  *
  * @packageDocumentation
  */

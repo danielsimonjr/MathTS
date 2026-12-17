@@ -10,7 +10,7 @@
  * Pinned via implementation-independent invariants (Voronoi vertices are the
  * Delaunay circumcenters; each vertex's three generators are its nearest
  * generators — the dual empty-circumcircle property) in
- * `functions/tests/geometry-consumers-oracle.test.ts`.
+ * `functions/tests/geometry/hulls-tessellation/geometry-consumers-oracle.test.ts`.
  *
  * @packageDocumentation
  */
