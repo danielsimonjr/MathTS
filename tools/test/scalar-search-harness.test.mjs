@@ -84,7 +84,7 @@ describe('parseArgs()', () => {
 });
 
 describe('pinned-rows.json', () => {
-  test('matches the seed-7 contract in functions/tests/scalar-search.test.ts', () => {
+  test('matches the seed-7 contract in functions/tests/scalar/scalar-search.test.ts', () => {
     assert.deepEqual(pinnedFixture.rows, TEST_PINNED_ROWS);
     assert.equal(pinnedFixture.expectedEvaluations, 120);
     assert.equal(pinnedFixture.expectedSeed, 7);
