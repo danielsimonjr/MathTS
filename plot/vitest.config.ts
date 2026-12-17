@@ -25,7 +25,7 @@ export default defineConfig({
     //
     // Not a blind threshold widen: the variance source is named (CPU + worker
     // contention during the concurrent gate), and worker-pool correctness under
-    // saturation is pinned separately by functions/tests/workerpool-stress.test.ts.
+    // saturation is pinned separately by functions/tests/public-api/workerpool-stress.test.ts.
     // A genuine hang still fails, at 30s instead of 5s.
     testTimeout: 30_000,
     hookTimeout: 30_000,

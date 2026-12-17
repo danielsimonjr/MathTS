@@ -17,7 +17,7 @@ import {
  * `stripOptionalNotation`, and the plain-data types `LegacyFactory`/`FactoryMeta`/
  * `DependencyName` are byte-for-byte equivalent to
  * `@danielsimonjr/mathts-core/internal`'s copies (proven via a fast-check property
- * harness — see `functions/tests/dedup-bucketB-equivalence.test.ts`) and are
+ * harness — see `functions/tests/shared/dedup-bucketB-equivalence.test.ts`) and are
  * re-exported from there. (`FactoryMeta` used to be re-declared locally here
  * despite this comment already claiming it was consolidated — cross-package
  * type-dedup pass, docs/Architecture/duplicate-symbols.json, fixed the
@@ -40,7 +40,7 @@ import {
  * direct or indirect (see `core/tests/factory-substrate/runtime/factory-sort.test.ts`) — which is a
  * deliberate fix over this file's FORMER local copy, which only special-cased
  * direct 2-cycles and otherwise silently broke longer cycles via a visited-set
- * guard without throwing (see `functions/tests/dedup-bucketB-equivalence.test.ts`'s
+ * guard without throwing (see `functions/tests/shared/dedup-bucketB-equivalence.test.ts`'s
  * former "PROVEN DIVERGENCE" block, now updated to reflect the adoption). Verified
  * this package's real `factory()` call sites are never fed through `sortFactories`/
  * `create` in production (both are otherwise-unused mathjs legacy machinery here —

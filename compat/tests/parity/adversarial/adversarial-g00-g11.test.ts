@@ -171,7 +171,7 @@ describe('#1566 bigint conversion guard coverage: every typed function shares on
 });
 
 describe('G11 multinomial overflow: the result is NaN, as mathjs 15.3.0 (a pinned test asserts Infinity)', () => {
-  // The updated `functions/tests/multinomial-large.test.ts` still pins `Infinity` for
+  // The updated `functions/tests/probability/multinomial-large.test.ts` still pins `Infinity` for
   // `[515, 515]` and `[1e7, 1e7]`. mathjs 15.3.0's product of binomial coefficients overflows to
   // NaN (`combinations(2n, n)` is NaN once the true value exceeds the double range, and a
   // later multiply is `Infinity * 0`). The plan's own rule compares the precision-14 format, and

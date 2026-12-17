@@ -10,7 +10,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
  * `desired`/`weight` carry one value per band (length `bands.length / 2`), and
  * `type` is `'bandpass'` (symmetric), `'differentiator'`, or `'hilbert'`
  * (antisymmetric). Coefficients are pinned against `scipy.signal.remez` in
- * `functions/tests/remez-pm.test.ts`.
+ * `functions/tests/signal/filters/remez-pm.test.ts`.
  *
  * The port preserves the original's 1-based array indexing and control flow
  * (the extremal-search `goto` block is expressed as a small state machine) so

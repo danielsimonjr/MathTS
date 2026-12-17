@@ -9,7 +9,7 @@
  * expression's re-export shim `expression/src/utils/string.ts` was deleted in #2757 PR #33).
  * Proven equivalent to both prior copies via a fast-check property harness
  * (`core/tests/helpers/equivalence.ts`) before the redirect — see
- * `functions/tests/dedup-bucketB-equivalence.test.ts`. `endsWith` is NOT redefined here:
+ * `functions/tests/shared/dedup-bucketB-equivalence.test.ts`. `endsWith` is NOT redefined here:
  * both prior copies' local `endsWith` were already identical to (and hence redundant with)
  * `../type-guards/shared.ts`'s `endsWith`, already exported from `internal.ts` — packages redirect to that.
  *

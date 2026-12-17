@@ -5,7 +5,7 @@
  *
  * Bucket B slice 2 canonical — consolidated from `expression/src/utils/map.ts`
  * (270 lines) and `functions/src/utils/map.ts` (274 lines). Two real divergences
- * found and reconciled (see `functions/tests/dedup-bucketB-equivalence.test.ts`
+ * found and reconciled (see `functions/tests/shared/dedup-bucketB-equivalence.test.ts`
  * for the equivalence + regression proof):
  *
  * 1. `[Symbol.iterator]` — expression's copy assigned it dynamically in the
