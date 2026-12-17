@@ -636,7 +636,7 @@ element-wise ops, and variadic `any, any, ...any` forms.
 `sin`, `cos`, `tan`, `csc`, `sec`, `cot`, `asin`, `acos`, `atan`, `atan2`, `acsc`,
 `asec`, `acot`, `acoth`, `acsch`, `asech`, `asinh`, `acosh`, `atanh`, `toRadians`,
 `toDegrees`, `hypot`, `typedTrigonometry`. (Hyperbolic `sinh`/`cosh`/`tanh` live
-in `arithmetic/src/arith-dispatch/arithmetic.ts`.)
+in `arithmetic/src/arith-dispatch/hyperbolic.ts`.)
 
 ### Statistics — descriptive
 

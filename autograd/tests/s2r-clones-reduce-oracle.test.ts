@@ -1,7 +1,7 @@
 /**
  * Sprint clone-merge M16 (TapedTensor.sum / mean backward scatter) — independent
  * oracles with Object.is on every gradient element. Reference scatter is
- * duplicated here (not imported from tape.ts) so refactors cannot drift silently.
+ * duplicated here (not imported from tape/backward-reductions.ts) so refactors cannot drift silently.
  */
 import { describe, it, expect } from 'vitest';
 import { Tensor } from '@danielsimonjr/mathts-tensor';
