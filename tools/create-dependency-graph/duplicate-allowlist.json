@@ -16,7 +16,7 @@
         "functions/src/signal/transforms/fft-core-f64.ts",
         "packages/workerpool/src/numeric-kernels/fft-core.ts"
       ],
-      "reason": "the published workerpool package cannot import functions; functions/tests/fft-twiddle-table.test.ts pins both copies to the same bits, the same cache order and the same byte cap"
+      "reason": "the published workerpool package cannot import functions; functions/tests/signal/transforms/fft-twiddle-table.test.ts pins both copies to the same bits, the same cache order and the same byte cap"
     },
     {
       "names": [

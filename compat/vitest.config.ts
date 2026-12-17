@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     // Worker-pool suites need real headroom. vitest's DEFAULT testTimeout is
     // 5000ms, which was never calibrated for tests that dispatch to a worker
-    // pool: `functions/tests/special.test.ts` runs in ~486ms unloaded but
+    // pool: `functions/tests/special/wave-and-other/special.test.ts` runs in ~486ms unloaded but
     // ~3.3s under CPU contention (measured), and the full `npm run test` gate
     // runs EVERY package's suite concurrently — each with its own worker pool.
     // That left <10x headroom and produced a real, intermittent flake.
