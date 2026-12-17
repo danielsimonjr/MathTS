@@ -1,6 +1,6 @@
 /* eslint-disable no-loss-of-precision -- oracle literals are IEEE-754 doubles captured from V8 before refactor */
 import { describe, it, expect } from 'vitest';
-import { airyAiScalar, airyBiScalar } from '../src/wasm/special/scalars.js';
+import { airyAiScalar, airyBiScalar } from '../../../src/wasm/special/scalars.js';
 
 /**
  * V8-captured oracles are Object.is-equal on Node; Bun/JSC differs by at most

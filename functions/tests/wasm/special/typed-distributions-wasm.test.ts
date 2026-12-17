@@ -14,7 +14,7 @@
  */
 
 import { describe, it, expect, beforeAll } from 'vitest';
-import { WASM_SPECIAL_THRESHOLD } from '../src/wasm/special/wasm-bridge.js';
+import { WASM_SPECIAL_THRESHOLD } from '../../../src/wasm/special/wasm-bridge.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -55,7 +55,7 @@ const TOL_AGREE = 1e-12;
 // ---------------------------------------------------------------------------
 // De-flake: warm the typed-module dynamic import once, up front.
 //
-// Every suite reaches the typed PDFs via `await import('../src/typed/
+// Every suite reaches the typed PDFs via `await import('../../../src/typed/
 // distributions.js')`. The *first* such import transforms + evaluates a large
 // dependency graph (typed-function + core); measured at several seconds of
 // esbuild work even on an idle machine. Under heavy concurrent CPU load that
@@ -68,7 +68,7 @@ const TOL_AGREE = 1e-12;
 // removes the load-induced timeout race.
 // ---------------------------------------------------------------------------
 beforeAll(async () => {
-  await import('../src/typed/distributions.js');
+  await import('../../../src/typed/distributions.js');
 }, 120_000);
 
 // ===========================================================================
@@ -78,28 +78,28 @@ beforeAll(async () => {
 describe('betaPDF (Slice 5.8)', () => {
   // Test 1: scalar reference — betaPDF(0.5, 2, 2) = 1.5
   it('betaPDF(0.5, 2, 2) = 1.5 (scalar)', async () => {
-    const { betaPDF } = await import('../src/typed/distributions.js');
+    const { betaPDF } = await import('../../../src/typed/distributions.js');
     const r = betaPDF(0.5, 2, 2) as number;
     expect(Math.abs(r - 1.5)).toBeLessThan(TOL);
   });
 
   // Test 2: betaPDF(0.5, 1, 1) = 1 (Uniform distribution)
   it('betaPDF(0.5, 1, 1) = 1 (Uniform)', async () => {
-    const { betaPDF } = await import('../src/typed/distributions.js');
+    const { betaPDF } = await import('../../../src/typed/distributions.js');
     const r = betaPDF(0.5, 1, 1) as number;
     expect(Math.abs(r - 1.0)).toBeLessThan(TOL);
   });
 
   // Test 3: boundary — x = 0 returns 0
   it('betaPDF(0, 2, 2) = 0 (boundary)', async () => {
-    const { betaPDF } = await import('../src/typed/distributions.js');
+    const { betaPDF } = await import('../../../src/typed/distributions.js');
     const r = betaPDF(0, 2, 2) as number;
     expect(r).toBe(0);
   });
 
   // Test 4: small array below threshold
   it('betaPDF Float64Array below threshold returns correct values', async () => {
-    const { betaPDF } = await import('../src/typed/distributions.js');
+    const { betaPDF } = await import('../../../src/typed/distributions.js');
     const xs = new Float64Array([0.1, 0.3, 0.5, 0.7, 0.9]);
     const alpha = 2,
       beta_ = 3;
@@ -114,7 +114,7 @@ describe('betaPDF (Slice 5.8)', () => {
 
   // Test 5: large array (≥ threshold) agrees with scalar loop
   it('betaPDF Float64Array ≥ threshold agrees with scalar loop within 1e-12', async () => {
-    const { betaPDF } = await import('../src/typed/distributions.js');
+    const { betaPDF } = await import('../../../src/typed/distributions.js');
     const xs = linspace(0.01, 0.99, WASM_SPECIAL_THRESHOLD);
     const alpha = 3,
       beta_ = 5;
@@ -130,7 +130,7 @@ describe('betaPDF (Slice 5.8)', () => {
 
   // Test 6: symmetry — betaPDF(x, α, β) = betaPDF(1-x, β, α)
   it('betaPDF symmetry: betaPDF(x, 2, 3) = betaPDF(1-x, 3, 2)', async () => {
-    const { betaPDF } = await import('../src/typed/distributions.js');
+    const { betaPDF } = await import('../../../src/typed/distributions.js');
     const x = 0.3;
     const r1 = betaPDF(x, 2, 3) as number;
     const r2 = betaPDF(1 - x, 3, 2) as number;
@@ -145,28 +145,28 @@ describe('betaPDF (Slice 5.8)', () => {
 describe('gammaPDF (Slice 5.8)', () => {
   // Test 1: gammaPDF(1, 1, 1) = exp(-1) ≈ 0.3679 (Exponential(1))
   it('gammaPDF(1, 1, 1) ≈ exp(-1) — scalar', async () => {
-    const { gammaPDF } = await import('../src/typed/distributions.js');
+    const { gammaPDF } = await import('../../../src/typed/distributions.js');
     const r = gammaPDF(1, 1, 1) as number;
     expect(Math.abs(r - Math.exp(-1))).toBeLessThan(TOL);
   });
 
   // Test 2: boundary — x = 0 returns 0
   it('gammaPDF(0, 2, 1) = 0 (boundary)', async () => {
-    const { gammaPDF } = await import('../src/typed/distributions.js');
+    const { gammaPDF } = await import('../../../src/typed/distributions.js');
     const r = gammaPDF(0, 2, 1) as number;
     expect(r).toBe(0);
   });
 
   // Test 3: negative x returns 0
   it('gammaPDF(-1, 2, 1) = 0 (negative x)', async () => {
-    const { gammaPDF } = await import('../src/typed/distributions.js');
+    const { gammaPDF } = await import('../../../src/typed/distributions.js');
     const r = gammaPDF(-1, 2, 1) as number;
     expect(r).toBe(0);
   });
 
   // Test 4: small array below threshold
   it('gammaPDF Float64Array below threshold returns correct values', async () => {
-    const { gammaPDF } = await import('../src/typed/distributions.js');
+    const { gammaPDF } = await import('../../../src/typed/distributions.js');
     const xs = new Float64Array([0.5, 1.0, 2.0, 3.0, 5.0]);
     const k = 2,
       theta = 2;
@@ -180,7 +180,7 @@ describe('gammaPDF (Slice 5.8)', () => {
 
   // Test 5: large array (≥ threshold) agrees with scalar loop
   it('gammaPDF Float64Array ≥ threshold agrees with scalar loop within 1e-12', async () => {
-    const { gammaPDF } = await import('../src/typed/distributions.js');
+    const { gammaPDF } = await import('../../../src/typed/distributions.js');
     const xs = linspace(0.01, 10.0, WASM_SPECIAL_THRESHOLD);
     const k = 3,
       theta = 1.5;
@@ -194,7 +194,7 @@ describe('gammaPDF (Slice 5.8)', () => {
 
   // Test 6: Erlang(2,1) mean = 2, f(2; 2, 1) = 2·exp(-2) ≈ 0.2707
   it('gammaPDF(2, 2, 1) = 2·exp(-2)', async () => {
-    const { gammaPDF } = await import('../src/typed/distributions.js');
+    const { gammaPDF } = await import('../../../src/typed/distributions.js');
     // Gamma(k=2, theta=1): f(x) = x·exp(-x)  → f(2) = 2·e^{-2}
     const r = gammaPDF(2, 2, 1) as number;
     const ref = 2 * Math.exp(-2);
@@ -209,7 +209,7 @@ describe('gammaPDF (Slice 5.8)', () => {
 describe('studentTPDF (Slice 5.8)', () => {
   // Test 1: scalar — studentTPDF(0, 5) — peak of t(5)
   it('studentTPDF(0, 5) matches reference', async () => {
-    const { studentTPDF } = await import('../src/typed/distributions.js');
+    const { studentTPDF } = await import('../../../src/typed/distributions.js');
     const r = studentTPDF(0, 5) as number;
     // Ref: Γ(3)/( √(5π) · Γ(5/2) ) = 2 / (√(5π) · (3π/4)) — easier to compute directly
     const lgHalfNu1 = refLgamma(3); // lgamma((5+1)/2) = lgamma(3) = ln(2!)
@@ -220,7 +220,7 @@ describe('studentTPDF (Slice 5.8)', () => {
 
   // Test 2: symmetry — studentTPDF(x, ν) = studentTPDF(-x, ν)
   it('studentTPDF is symmetric: t(2, 5) = t(-2, 5)', async () => {
-    const { studentTPDF } = await import('../src/typed/distributions.js');
+    const { studentTPDF } = await import('../../../src/typed/distributions.js');
     const r1 = studentTPDF(2, 5) as number;
     const r2 = studentTPDF(-2, 5) as number;
     expect(Math.abs(r1 - r2)).toBeLessThan(TOL);
@@ -228,14 +228,14 @@ describe('studentTPDF (Slice 5.8)', () => {
 
   // Test 3: df = 1 is Cauchy — studentTPDF(0, 1) = 1/π
   it('studentTPDF(0, 1) = 1/π (Cauchy)', async () => {
-    const { studentTPDF } = await import('../src/typed/distributions.js');
+    const { studentTPDF } = await import('../../../src/typed/distributions.js');
     const r = studentTPDF(0, 1) as number;
     expect(Math.abs(r - 1 / Math.PI)).toBeLessThan(TOL);
   });
 
   // Test 4: array of known values [−2, 0, 2] with df=5
   it('studentTPDF Float64Array [-2, 0, 2] with df=5 matches reference', async () => {
-    const { studentTPDF } = await import('../src/typed/distributions.js');
+    const { studentTPDF } = await import('../../../src/typed/distributions.js');
     const xs = new Float64Array([-2, 0, 2]);
     const df = 5;
     const result = await (studentTPDF(xs, df) as Float64Array);
@@ -248,7 +248,7 @@ describe('studentTPDF (Slice 5.8)', () => {
 
   // Test 5: large array (≥ threshold) agrees with scalar loop
   it('studentTPDF Float64Array ≥ threshold agrees with scalar loop within 1e-12', async () => {
-    const { studentTPDF } = await import('../src/typed/distributions.js');
+    const { studentTPDF } = await import('../../../src/typed/distributions.js');
     const xs = linspace(-5.0, 5.0, WASM_SPECIAL_THRESHOLD);
     const df = 10;
     const result = await (studentTPDF(xs, df) as Float64Array);
@@ -261,7 +261,7 @@ describe('studentTPDF (Slice 5.8)', () => {
 
   // Test 6: invalid df returns NaN
   it('studentTPDF(0, -1) returns NaN', async () => {
-    const { studentTPDF } = await import('../src/typed/distributions.js');
+    const { studentTPDF } = await import('../../../src/typed/distributions.js');
     const r = studentTPDF(0, -1) as number;
     expect(isNaN(r)).toBe(true);
   });
@@ -274,7 +274,7 @@ describe('studentTPDF (Slice 5.8)', () => {
 describe('noncentralChi2PDF (Slice 5.8)', () => {
   // Test 1: ncp = 0 reduces to central chi-squared
   it('noncentralChi2PDF(x, df, 0) matches central chi2 formula', async () => {
-    const { noncentralChi2PDF } = await import('../src/typed/distributions.js');
+    const { noncentralChi2PDF } = await import('../../../src/typed/distributions.js');
     const x = 2,
       df = 4;
     const r = noncentralChi2PDF(x, df, 0) as number;
@@ -288,14 +288,14 @@ describe('noncentralChi2PDF (Slice 5.8)', () => {
 
   // Test 2: x = 0 returns 0
   it('noncentralChi2PDF(0, 2, 1) = 0', async () => {
-    const { noncentralChi2PDF } = await import('../src/typed/distributions.js');
+    const { noncentralChi2PDF } = await import('../../../src/typed/distributions.js');
     const r = noncentralChi2PDF(0, 2, 1) as number;
     expect(r).toBe(0);
   });
 
   // Test 3: scalar correctness for known value
   it('noncentralChi2PDF(1, 2, 1) ≈ 0.2220 (reference check)', async () => {
-    const { noncentralChi2PDF } = await import('../src/typed/distributions.js');
+    const { noncentralChi2PDF } = await import('../../../src/typed/distributions.js');
     const r = noncentralChi2PDF(1, 2, 1) as number;
     // Approximate reference from numerical tables: ~0.2220
     expect(r).toBeGreaterThan(0.21);
@@ -304,7 +304,7 @@ describe('noncentralChi2PDF (Slice 5.8)', () => {
 
   // Test 4: array below threshold returns correct values
   it('noncentralChi2PDF Float64Array below threshold returns correct values', async () => {
-    const { noncentralChi2PDF } = await import('../src/typed/distributions.js');
+    const { noncentralChi2PDF } = await import('../../../src/typed/distributions.js');
     const xs = new Float64Array([1, 2, 3, 4, 5]);
     const df = 4,
       ncp = 2;
@@ -318,7 +318,7 @@ describe('noncentralChi2PDF (Slice 5.8)', () => {
 
   // Test 5: large array (≥ threshold) agrees with scalar loop within 1e-12
   it('noncentralChi2PDF Float64Array ≥ threshold agrees with scalar loop within 1e-12', async () => {
-    const { noncentralChi2PDF } = await import('../src/typed/distributions.js');
+    const { noncentralChi2PDF } = await import('../../../src/typed/distributions.js');
     const xs = linspace(0.1, 20.0, WASM_SPECIAL_THRESHOLD);
     const df = 3,
       ncp = 4;
@@ -331,7 +331,7 @@ describe('noncentralChi2PDF (Slice 5.8)', () => {
 
   // Test 6: invalid parameters return NaN
   it('noncentralChi2PDF with df ≤ 0 returns NaN', async () => {
-    const { noncentralChi2PDF } = await import('../src/typed/distributions.js');
+    const { noncentralChi2PDF } = await import('../../../src/typed/distributions.js');
     const r = noncentralChi2PDF(1, -2, 1) as number;
     expect(isNaN(r)).toBe(true);
   });

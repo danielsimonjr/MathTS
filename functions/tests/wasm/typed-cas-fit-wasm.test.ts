@@ -16,22 +16,22 @@
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 
-import { polyFit, chebyshevFit, legendreFit } from '../src/typed/interpolation.js';
+import { polyFit, chebyshevFit, legendreFit } from '../../src/typed/interpolation.js';
 import {
   polyFitDispatch,
   chebFitDispatch,
   legendreFitDispatch,
   WASM_POLY_FIT_THRESHOLD,
   resetPolyWasm,
-} from '../src/wasm/poly/wasm-bridge.js';
-import { wasmLoader } from '../src/wasm/WasmLoader.js';
+} from '../../src/wasm/poly/wasm-bridge.js';
+import { wasmLoader } from '../../src/wasm/WasmLoader.js';
 import {
   AS_WASM_PATH,
   AS_WASM_MISSING_MESSAGE,
   countExportCalls,
   maxAbsDiff,
-} from './helpers/wasm-spy.js';
-import { overrideWasmPolicy } from '../src/wasm/policy.js';
+} from '../helpers/wasm-spy.js';
+import { overrideWasmPolicy } from '../../src/wasm/policy.js';
 
 // These tests prove the AS kernels themselves (they run, and they match JS), so they let
 // every bridge reach its kernel. In production the measured dispatch policy

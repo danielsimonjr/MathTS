@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
-import { resolvePackagedWasm, defaultWasmLocation } from '../src/wasm/resolve.js';
+import { resolvePackagedWasm, defaultWasmLocation } from '../../src/wasm/resolve.js';
 
 describe('packaged wasm resolution (functions copy)', () => {
   it('resolves the co-located AS wasm to an existing file', async () => {

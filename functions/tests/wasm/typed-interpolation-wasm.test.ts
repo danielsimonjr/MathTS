@@ -32,7 +32,7 @@
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 
-import { cubicSpline, lagrangeInterp, newtonInterp } from '../src/typed/interpolation.js';
+import { cubicSpline, lagrangeInterp, newtonInterp } from '../../src/typed/interpolation.js';
 import {
   tridiagSolveDispatch,
   tridiagSolveJS,
@@ -41,10 +41,10 @@ import {
   dividedDifferenceDispatch,
   dividedDifferenceJS,
   WASM_INTERP_THRESHOLD,
-} from '../src/wasm/interpolation/wasm-bridge.js';
-import { wasmLoader } from '../src/wasm/WasmLoader.js';
-import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from './helpers/wasm-spy.js';
-import { overrideWasmPolicy } from '../src/wasm/policy.js';
+} from '../../src/wasm/interpolation/wasm-bridge.js';
+import { wasmLoader } from '../../src/wasm/WasmLoader.js';
+import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from '../helpers/wasm-spy.js';
+import { overrideWasmPolicy } from '../../src/wasm/policy.js';
 
 // These tests prove the AS kernels themselves (they run, and they match JS), so they let
 // every bridge reach its kernel. In production the measured dispatch policy
