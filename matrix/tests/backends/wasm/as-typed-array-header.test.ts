@@ -1,13 +1,11 @@
 /**
  * Issue #473 / M7 — oracle for AssemblyScript typed-array header layout
- * (`allocHeader` in WASMBackend, `makeAs` in WasmLoader) before consolidation.
  */
 
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { WasmLoader } from '../../../src/backends/wasm/WasmLoader.js';
 import { createWASMBackend } from '../../../src/backends/wasm/WASMBackend.js';
 import {
   AS_ID_ARRAY_BUFFER,
@@ -55,46 +53,6 @@ function readAsHeader(
 function readAsRtId(buffer: ArrayBuffer, headerPtr: number): number {
   return new DataView(buffer).getUint32(headerPtr - 8, true);
 }
-
-describe('M7 — WasmLoader makeAs header bytes', () => {
-  let loader: WasmLoader;
-
-  beforeAll(async () => {
-    loader = WasmLoader.getInstance();
-    loader.reset();
-    await loader.load(asWasmPath);
-  });
-
-  afterAll(() => {
-    loader.reset();
-  });
-
-  it('Float64Array: header is [bufferPtr, bufferPtr, length<<3]', () => {
-    loader.clearPool();
-    const length = 9;
-    const alloc = loader.allocateFloat64ArrayEmpty(length);
-    const mem = loader.getModule()!.memory.buffer;
-    const h = readAsHeader(mem, alloc.ptr);
-    expect(h.byteLength).toBe(length * 8);
-    expect(h.dataStart0).toBe(alloc.dataPtr);
-    expect(h.dataStart1).toBe(alloc.dataPtr);
-    expect(readAsRtId(mem, alloc.ptr)).toBe(AS_ID_FLOAT64_ARRAY);
-    loader.release(alloc.ptr, true);
-  });
-
-  it('Int32Array: header is [bufferPtr, bufferPtr, length<<2]', () => {
-    loader.clearPool();
-    const length = 13;
-    const alloc = loader.allocateInt32ArrayEmpty(length);
-    const mem = loader.getModule()!.memory.buffer;
-    const h = readAsHeader(mem, alloc.ptr);
-    expect(h.byteLength).toBe(length * 4);
-    expect(h.dataStart0).toBe(alloc.dataPtr);
-    expect(h.dataStart1).toBe(alloc.dataPtr);
-    expect(readAsRtId(mem, alloc.ptr)).toBe(AS_ID_INT32_ARRAY);
-    loader.release(alloc.ptr, false);
-  });
-});
 
 describe('M7 — WASMBackend allocHeader header bytes', () => {
   let backend: ReturnType<typeof createWASMBackend>;

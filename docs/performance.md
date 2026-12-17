@@ -190,7 +190,7 @@ destroyGlobalGPU();
 
 (`destroyGlobalGPU` is re-exported from `@danielsimonjr/mathts-matrix`.)
 
-WASM allocation helpers on `WasmLoader` are internal to the matrix package and not
+WASM allocation helpers on `WASMBackend` are internal to the matrix package and not
 exported from the public entry.
 
 ## Profiling

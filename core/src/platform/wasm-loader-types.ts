@@ -1,16 +1,6 @@
 /**
- * Shared type-only shapes for the two independent WASM loader implementations
- * (`functions/src/wasm/WasmLoader.ts` and `matrix/src/backends/wasm/WasmLoader.ts`).
- *
- * Both packages bind to the same `mathts-as.wasm` AssemblyScript binary but each
- * declares its own package-scoped subset of the exported function ABI (`WasmModule`
- * genuinely differs between the two — matrix only needs matrix-relevant exports,
- * functions needs the full breadth including signal/geometry/special-function
- * kernels — so `WasmModule` stays local to each package). `LoadingMetrics` (perf
- * timings) and `WasmManifest` (the SHA-384 integrity manifest shape) were,
- * however, byte-for-byte identical copies with no principled reason to diverge;
- * consolidated here (cross-package type-dedup pass,
- * docs/Architecture/duplicate-symbols.json).
+ * Load metrics for the functions loader and the integrity manifest shared
+ * by the functions loader and the matrix backend.
  *
  * @module @danielsimonjr/mathts-core/platform/wasm-loader-types
  */

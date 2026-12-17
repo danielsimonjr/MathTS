@@ -11,15 +11,12 @@
  */
 import assert from 'assert';
 import { describe, it } from 'vitest';
-import { wasmArtifactAvailable, warnWasmArtifactsMissing } from './wasm-artifact-check.js';
+import { WASM_ARTIFACT_MISSING_MESSAGE, wasmArtifactAvailable } from './wasm-artifact-check.js';
 
-// Most tests here guard their dynamic imports with `shouldSkip`. The
-// `WASM Module Types` block, however, calls `WasmLoader.load()` directly — and
-// a missing `.wasm` artifact surfaces as an `ENOENT` that `shouldSkip` does not
-// (and should not) match. Skip that block loudly when the artifact is absent.
 const hasWasm = wasmArtifactAvailable();
-if (!hasWasm) warnWasmArtifactsMissing(1);
-const describeWasm = hasWasm ? describe : describe.skip;
+it('the AS wasm binary is present (a missing binary fails here, not as a silent skip)', () => {
+  assert.ok(hasWasm, WASM_ARTIFACT_MISSING_MESSAGE);
+});
 
 function shouldSkip(err: Error): boolean {
   return (
@@ -49,44 +46,6 @@ describe('TypeScript + WASM Integration Tests', { timeout: 15000 }, () => {
       } catch (err) {
         if (shouldSkip(err as Error)) {
           assert.ok(true, 'Module not available - skipping (run: npm run build:wasm)');
-        } else {
-          throw err;
-        }
-      }
-    });
-  });
-
-  describeWasm('WASM Module Types', () => {
-    it('should have proper WasmLoader interface', async () => {
-      try {
-        const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
-        const loader = WasmLoader.getInstance();
-        const wasmModule = await loader.load();
-
-        assert.ok(typeof wasmModule === 'object', 'WASM module should be an object');
-      } catch (err) {
-        if (shouldSkip(err as Error)) {
-          assert.ok(true, 'Module not available - skipping');
-        } else {
-          throw err;
-        }
-      }
-    });
-
-    it('should handle WasmLoader type definitions', async () => {
-      try {
-        const { WasmLoader } = await import('../../matrix/src/backends/wasm/WasmLoader.js');
-
-        const loader = WasmLoader.getInstance();
-
-        assert.ok(typeof loader.load === 'function', 'load should be a method');
-        assert.ok(
-          typeof loader.isLoaded === 'function' || typeof loader.isLoaded === 'boolean',
-          'isLoaded should exist'
-        );
-      } catch (err) {
-        if (shouldSkip(err as Error)) {
-          assert.ok(true, 'Module not available - skipping');
         } else {
           throw err;
         }

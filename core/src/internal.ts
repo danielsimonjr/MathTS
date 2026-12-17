@@ -261,11 +261,7 @@ export {
   isObjectWrappingMap,
 } from './collections/map.js';
 
-// Shared WASM-loader type shapes, consolidated from the byte-identical copies
-// formerly in functions/src/wasm/WasmLoader.ts + integrity.ts and
-// matrix/src/backends/wasm/WasmLoader.ts + wasm/integrity.ts (see
-// docs/Architecture/duplicate-symbols.json). `CompiledWasmModule` itself stays local to
-// each package — it genuinely differs (package-scoped ABI subsets).
+// WASM loading metrics and shared integrity manifest types.
 export type { LoadingMetrics, WasmManifest } from './platform/wasm-loader-types.js';
 
 // Shared WASM-loader RUNTIME logic (SHA-384 integrity verification + packaged
@@ -273,14 +269,9 @@ export type { LoadingMetrics, WasmManifest } from './platform/wasm-loader-types.
 // and `resolve.ts` copies formerly duplicated in functions/src/wasm/ and
 // matrix/src/backends/wasm/ (see docs/Architecture/duplicate-symbols.json). Each
 // package now re-exports these and injects its own `import.meta.url` for path
-// resolution. The SHA-384 hash-and-compare-before-instantiate runs inside
-// `WasmModuleLoader` (`precompile`, `loadNodeWasm`, `loadBrowserWasm`) before
-// compile/instantiate (CLAUDE.md / AGENTS.md Security Invariant #1); guarded by
-// both packages' tests/security/wasm-integrity.test.ts and wasm-loader-pin tests.
-// Each package's `WasmLoader` CLASS + singleton stay LOCAL — genuinely different
-// allocation models (functions: simple id=2 single-pointer; matrix: AS managed
-// header+data). Node fs/crypto access is via lazy dynamic import(), so this
-// stays off core's browser-facing `.` entry and adds no static node: taint.
+// resolution. Both WasmModuleLoader and matrix WASMBackend.loadAsModule
+// verify the binary before compilation when a manifest exists.
+// Lazy imports keep Node fs and crypto off the browser-facing entry.
 export {
   sha384OfBuffer,
   loadWasmManifest,

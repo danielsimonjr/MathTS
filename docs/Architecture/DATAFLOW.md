@@ -159,7 +159,7 @@ typed-function dispatch -> WASMBackend (matrix/src/backends/wasm/WASMBackend.ts)
   1. Threshold check:
        element_count < threshold  -> skip to JSBackend immediately
        element_count >= threshold -> proceed to WASM path
-  2. Memory allocation (WasmLoader, AssemblyScript managed allocator):
+  2. Memory allocation (WASMBackend, AssemblyScript managed allocator):
        __new(byteLength) reserves space in the WASM linear memory pool
        Input Float64Arrays written to WASM memory via copyToWasm()
   3. WASM function call:

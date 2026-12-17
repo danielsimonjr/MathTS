@@ -125,8 +125,7 @@ backend-selection step — AssemblyScript is the sole WASM toolchain.
 
 `matrix/src/backends/wasm/WASMBackend.ts` is the sole WASM matrix backend and handles
 automatic JS-vs-WASM selection based on per-operation size thresholds.
-`matrix/src/backends/wasm/WasmLoader.ts` loads the AssemblyScript binary
-(`mathts-as.wasm`) and manages a memory pool using the AS managed allocator.
+The backend loads `mathts-as.wasm` directly and uses the AssemblyScript managed allocator.
 
 ## Technology Stack
 

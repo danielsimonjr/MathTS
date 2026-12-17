@@ -1,20 +1,14 @@
-/**
- * Sprint 2R clone-merge batch 4 (G54–G56, G59, G60) — independent oracles.
- * Pins AS allocation headers, WasmLoader pool reuse, and parallel dense-pair errors
- * before deduplicating WASMBackend / WasmLoader / parallel-matrix helpers.
- */
+/** Independent oracles for AS allocation headers and parallel dense-pair errors. */
 
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DenseMatrix } from '../../../src/types/DenseMatrix.js';
-import { WasmLoader } from '../../../src/backends/wasm/WasmLoader.js';
 import { createWASMBackend } from '../../../src/backends/wasm/WASMBackend.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const asWasmPath = path.resolve(here, '../../../dist/wasm/mathts-as.wasm');
-const wasmLoaderSrc = path.resolve(here, '../../../src/backends/wasm/WasmLoader.ts');
 const wasmBackendSrc = path.resolve(here, '../../../src/backends/wasm/WASMBackend.ts');
 
 it('the AS wasm binary is present (a missing binary fails here, not as a silent skip)', () => {
@@ -34,93 +28,10 @@ function readHeaderWords(
 }
 
 describe('S2R batch4 — AS type ids from shared helper', () => {
-  it('WASMBackend and WasmLoader import AS ids from wasm/as-typed-array.ts', () => {
-    const loaderSrc = fs.readFileSync(wasmLoaderSrc, 'utf8');
+  it('WASMBackend imports AS ids from wasm/as-typed-array.ts', () => {
     const backendSrc = fs.readFileSync(wasmBackendSrc, 'utf8');
-    expect(loaderSrc).toMatch(/from '\.\/as-typed-array\.js'/);
     expect(backendSrc).toMatch(/from '\.\/as-typed-array\.js'/);
-    expect(loaderSrc).not.toMatch(/const AS_ID_FLOAT64_ARRAY =/);
     expect(backendSrc).not.toMatch(/const AS_ID_FLOAT64_ARRAY =/);
-  });
-});
-
-describe('S2R batch4 — WasmLoader AS headers (G55/G56 oracle)', () => {
-  let loader: WasmLoader;
-
-  beforeAll(async () => {
-    loader = WasmLoader.getInstance();
-    loader.reset();
-    await loader.load(asWasmPath);
-  });
-
-  afterAll(() => {
-    if (loader) loader.reset();
-  });
-
-  it('Float64 header byteLength is n<<3 with [buf,buf,nbytes]', () => {
-    loader.clearPool();
-    const n = 7;
-    const alloc = loader.allocateFloat64ArrayEmpty(n);
-    const module = loader.getModule()!;
-    const h = readHeaderWords(module.memory.buffer, alloc.ptr);
-    expect(h.byteLength).toBe(n << 3);
-    expect(h.word0).toBe(alloc.dataPtr);
-    expect(h.word1).toBe(alloc.dataPtr);
-    loader.release(alloc.ptr, true);
-  });
-
-  it('Int32 header byteLength is n<<2 with [buf,buf,nbytes]', () => {
-    loader.clearPool();
-    const n = 11;
-    const alloc = loader.allocateInt32ArrayEmpty(n);
-    const module = loader.getModule()!;
-    const h = readHeaderWords(module.memory.buffer, alloc.ptr);
-    expect(h.byteLength).toBe(n << 2);
-    expect(h.word0).toBe(alloc.dataPtr);
-    expect(h.word1).toBe(alloc.dataPtr);
-    loader.release(alloc.ptr, false);
-  });
-
-  it('second same-size alloc reuses dataPtr after release; larger length does not reuse a short block', () => {
-    loader.clearPool();
-    const small = loader.allocateFloat64ArrayEmpty(4);
-    const smallDataPtr = small.dataPtr;
-    loader.release(small.ptr, true);
-
-    const again = loader.allocateFloat64ArrayEmpty(4);
-    expect(again.dataPtr).toBe(smallDataPtr);
-
-    const larger = loader.allocateFloat64ArrayEmpty(8);
-    expect(larger.dataPtr).not.toBe(smallDataPtr);
-
-    loader.release(again.ptr, true);
-    loader.release(larger.ptr, true);
-  });
-
-  it('recycle of a larger-enough block rewrites header byteLength to the request', () => {
-    loader.clearPool();
-    const big = loader.allocateFloat64ArrayEmpty(8);
-    const module = loader.getModule()!;
-    expect(readHeaderWords(module.memory.buffer, big.ptr).byteLength).toBe(8 << 3);
-    loader.release(big.ptr, true);
-    // 4 f64s = 32 bytes; the 64-byte block is within the 2x waste bound.
-    const small = loader.allocateFloat64ArrayEmpty(4);
-    expect(small.dataPtr).toBe(big.dataPtr);
-    expect(readHeaderWords(module.memory.buffer, small.ptr).byteLength).toBe(4 << 3);
-    loader.release(small.ptr, true);
-  });
-
-  it('fresh block is the requested length and is not tracked above the 1 MiB pool cap', () => {
-    loader.clearPool();
-    const n = (2 * 1024 * 1024) / 8; // 2 MiB > 1 MiB cap
-    const first = loader.allocateFloat64ArrayEmpty(n);
-    expect(first.length).toBe(n);
-    expect(loader.getPoolStats().float64.total).toBe(0);
-    const firstDataPtr = first.dataPtr;
-    loader.release(first.ptr, true);
-    const second = loader.allocateFloat64ArrayEmpty(n);
-    expect(second.dataPtr).not.toBe(firstDataPtr);
-    loader.release(second.ptr, true);
   });
 });
 

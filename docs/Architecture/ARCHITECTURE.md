@@ -208,15 +208,6 @@ verified to <1e-9 vs mpmath for the special-function kernels (see
 
 #### 6b. WASM Bridge Layer
 
-- **`matrix/src/backends/wasm/WasmLoader.ts`**: Loads and instantiates the
-  AssemblyScript WASM binary (`mathts-as.wasm`), manages a shared linear memory
-  pool, and handles allocation/deallocation. It uses the AssemblyScript managed
-  runtime: buffers are allocated via `__new(byteLength, id)` and typed-array
-  exports take a 12-byte header pointer; callers receive an opaque `Allocation`
-  handle so they need not do pointer arithmetic. The Int32 runtime type id
-  passed to `__new` is 4 here (mirrored from `assembly/build/mathts.js`) and 6
-  in `WASMBackend.ts`; Float64 is 5 in both. The two files do not share an alloc
-  helper, so those ids are not reconciled.
 - **`matrix/src/backends/wasm/WASMBackend.ts`**: The sole WASM matrix backend. It
   decides JS vs. WASM per operation (manager multiply uses flop count ≥256 from
   `DEFAULT_CONFIG`; `WASMBackend.multiply` also requires stored-element count ≥100)
@@ -239,11 +230,8 @@ verified to <1e-9 vs mpmath for the special-function kernels (see
   `import.meta.url`, and matrix's `backends/wasm/integrity.ts` re-exports the integrity
   helpers. Node `fs`/`crypto` stay
   behind lazy dynamic `import()`, so this stays off core's browser-safe `.` entry.
-  The two `WasmLoader` **classes** above remain per-package — they subclass
-  `WasmModuleLoader` and keep their Node/browser load arms (where
-  `verifyWasmIntegrity` runs) because they wrap genuinely different AssemblyScript
-  allocation models (simple single-pointer vs the managed-runtime header+data
-  handle).
+  The functions loader extends `WasmModuleLoader`. The matrix backend loads
+  its own binary in `loadAsModule` and uses the same integrity helpers.
 
 (The earlier alternate native-WASM backend, its loader and bridge, and the
 WASM backend-selection env var were all removed — there is no longer a backend
