@@ -51,6 +51,14 @@
       "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
       "paths": ["compat/tests/instance/chain", "core/src/factory-substrate/chain"]
     },
+    "collections": {
+      "reason": "Core defines and tests collection utilities. Functions tests collection inputs to matrix operations.",
+      "paths": [
+        "core/src/collections",
+        "core/tests/collections",
+        "functions/tests/matrix-functions/shape/collections"
+      ]
+    },
     "combinatorics": {
       "reason": "Embedded help mirrors the combinatorics factories.",
       "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
@@ -321,8 +329,12 @@
       ]
     },
     "sparse": {
-      "reason": "Algebra owns the CSparse port, and compat/tests/matrix/sparse holds the tests of compat's mathjs SparseMatrix adapters. matrix's SparseMatrix tests live in matrix/tests/types, mirroring matrix/src/types/SparseMatrix.ts (#2757 PR #31).",
-      "paths": ["compat/tests/matrix/sparse", "functions/src/algebra/sparse"]
+      "reason": "Functions tests sparse matrix shapes in matrix-functions/shape/sparse. Algebra owns the CSparse port, and compat/tests/matrix/sparse holds the tests of compat's mathjs SparseMatrix adapters. matrix's SparseMatrix tests live in matrix/tests/types, mirroring matrix/src/types/SparseMatrix.ts (#2757 PR #31).",
+      "paths": [
+        "compat/tests/matrix/sparse",
+        "functions/src/algebra/sparse",
+        "functions/tests/matrix-functions/shape/sparse"
+      ]
     },
     "special": {
       "reason": "Embedded help mirrors the special functions, and the WASM bridge adapts their operations.",

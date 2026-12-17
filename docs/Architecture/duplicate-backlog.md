@@ -53,7 +53,7 @@ as a keep-vs-route design call for Daniel (see below).
   primitive (native-accel), keeping only a symmetry pre-check + DenseMatrix→`number[][]` conversion.
   Pre-routing NumPy audit (`np.linalg.cholesky`, SPD corpus) confirmed BOTH bodies were already correct
   to full double precision — **no bug found**. Guarded by
-  `functions/tests/gap-matrix-domain-dedup-parity.test.ts`.
+  `functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts`.
 - **(c/intra-package) `cond` second definer removed.** The shadowed power-iteration `cond` in
   `functions/src/typed/numeric.ts` was **dead** (unreachable via the public barrel — the `export *`
   collision + explicit override made matrix-ops' `cond` win; no internal caller) and was deleted at
@@ -65,7 +65,7 @@ as a keep-vs-route design call for Daniel (see below).
   matrix typed-op definer is auto-tagged `DISPATCH_VARIANT`; the functions factory bodies (+ the
   `DenseMatrix.trace()` primitive in `matrix/src/types/dense/reduction.ts`) are allowlisted as
   intentional reimplementations, **pinned together** by
-  `functions/tests/gap-matrix-domain-dedup-parity.test.ts` per [[feedback-allowlist-needs-parity-guard]].
+  `functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts` per [[feedback-allowlist-needs-parity-guard]].
 - **`convolve`, `ifft`** were NOT part of this slice — they are fft-domain (Bucket D §5), not matrix-domain.
 
 ### `qr` — RESOLVED 2026-07-18 (Daniel ADR = KEEP both + parity guard)
@@ -227,7 +227,7 @@ caps = 4, §1 `qr` = 1) — since resolved in §7 above. Dispositions:
 - **Intentional reimplementation + PARITY GUARD → allowlisted** ([[feedback-allowlist-needs-parity-guard]]):
   - factory-layer scalar/array ops (`addScalar`/`subtractScalar`/`multiplyScalar`/`divideScalar`/
     `isNumeric`/`isInteger`/`factorial`/`concat`/`filter`/`flatten`/`forEach`/`map`/`reshape`/`resize`/
-    `squeeze`) — guarded functions≡core≡oracle by `functions/tests/gap-factory-core-parity.test.ts`.
+    `squeeze`) — guarded functions≡core≡oracle by `functions/tests/matrix-functions/shape/gap-factory-core-parity.test.ts`.
   - compat homonyms (`zeros`/`ones`/`size`/`matrix`/`identity`/`bignumber`/`fraction`/`sparse`/`complex`/
     `e`/`pi`/`phi`/`tau`) — guarded by `compat/tests/parity/oracle-harness/parity-oracle.test.ts` (extended).
 - **Coherent-but-unreferenced accelerator → allowlisted, NOT deleted** ([[feedback-dont-auto-delete-coherent-api]]):
