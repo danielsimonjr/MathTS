@@ -110,8 +110,11 @@ active graph reachable from `functions/src/index.ts`:
 | Native typed functions     | `functions/src/typed/`      | Active, exported |
 | Activated mathjs factories | `functions/src/<category>/` | Active, exported |
 
-The mathjs-derived factories are wired into the graph via
-`functions/src/factories/index.ts`. Matrix and unit factories live in
+`functions/src/factories/index.ts` activates the 19 modules in `tiers/` in order.
+Each tier reads the shared scope after the previous tier updates it.
+`conversions.ts`, `aliases.ts`, and `expression-transforms.ts` run after tier 19.
+The functions build combines these modules in the same order to preserve the registry namespace and chunk bindings.
+Matrix and unit factories live in
 `functions/src/matrix-functions/` and `functions/src/unit-functions/`.
 Core adapts typed-function in `core/src/typed-function/`. The expression
 package exports `createParser` from `expression/src/parsing/parser-factory.ts`.
