@@ -3004,7 +3004,7 @@ bitwise.ts` — seven brand-new kernels, AS module had no bitwise
       → in-process. New bridge at
       `functions/src/wasm/bitwise/wasm-bridge.ts` swallows WASM-load
       failures and falls through to ComputePool. 9 new tests in
-      `functions/tests/typed-bitwise-wasm.test.ts`.
+      `functions/tests/wasm/typed-bitwise-wasm.test.ts`.
 
 ## 🔧 Repo-wide Cleanup (2026-05-22)
 

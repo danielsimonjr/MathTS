@@ -343,7 +343,8 @@
       "paths": [
         "expression/src/embeddedDocs/function/special",
         "functions/src/special",
-        "functions/src/wasm/special"
+        "functions/src/wasm/special",
+        "functions/tests/wasm/special"
       ]
     },
     "spectral": {
@@ -415,6 +416,7 @@
       "reason": "Package bridges, backend tests, integration tests and benchmarks share the backend name.",
       "paths": [
         "functions/src/wasm",
+        "functions/tests/wasm",
         "matrix/src/backends/wasm",
         "tests/wasm",
         "tools/benchmark/wasm"

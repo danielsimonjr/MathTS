@@ -18,10 +18,10 @@ import {
   cubicSpline,
   bitAnd,
   fuseUnaryChain,
-} from '../src/index.js';
-import { wasmLoader } from '../src/wasm/WasmLoader.js';
-import { wasmPolicyAllows, overrideWasmPolicy, wasmDispatchPolicy } from '../src/wasm/policy.js';
-import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from './helpers/wasm-spy.js';
+} from '../../src/index.js';
+import { wasmLoader } from '../../src/wasm/WasmLoader.js';
+import { wasmPolicyAllows, overrideWasmPolicy, wasmDispatchPolicy } from '../../src/wasm/policy.js';
+import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from '../helpers/wasm-spy.js';
 
 const ramp = (n: number, lo = 0.1, hi = 0.9): Float64Array =>
   Float64Array.from({ length: n }, (_, i) => lo + ((hi - lo) * i) / n);

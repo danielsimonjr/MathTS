@@ -39,7 +39,7 @@ import {
   ellipticKJS,
   ellipticEJS,
   WASM_SPECIAL_THRESHOLD,
-} from '../src/wasm/special/wasm-bridge.js';
+} from '../../../src/wasm/special/wasm-bridge.js';
 
 const TOL = 1e-9;
 const TOL_AGREE = 1e-12;
@@ -48,7 +48,7 @@ const PI = Math.PI;
 // ---------------------------------------------------------------------------
 // De-flake: warm the typed-module dynamic import once, up front.
 //
-// Suite 10 reaches the typed wrappers via `await import('../src/typed/
+// Suite 10 reaches the typed wrappers via `await import('../../../src/typed/
 // special.js')`. The *first* such import transforms + evaluates a large
 // dependency graph (typed-function + core); measured at ~4.6s of esbuild work
 // even on an idle machine. Under heavy concurrent CPU load that first import
@@ -61,7 +61,7 @@ const PI = Math.PI;
 // load-induced timeout race.
 // ---------------------------------------------------------------------------
 beforeAll(async () => {
-  await import('../src/typed/special.js');
+  await import('../../../src/typed/special.js');
 }, 120_000);
 
 // ---------------------------------------------------------------------------
@@ -368,52 +368,52 @@ describe('Large array path (≥ 1024) — WASM vs JS agreement', () => {
 
 describe('Typed exports — scalar and array overloads', () => {
   it('carlsonRC typed scalar: RC(0, 1) = π/2', async () => {
-    const { carlsonRC } = await import('../src/typed/special.js');
+    const { carlsonRC } = await import('../../../src/typed/special.js');
     const r = carlsonRC(0, 1) as number;
     expect(Math.abs(r - PI / 2)).toBeLessThan(TOL);
   });
 
   it('carlsonRF typed scalar: RF(0, 1, 2) ≈ 1.311028777146', async () => {
-    const { carlsonRF } = await import('../src/typed/special.js');
+    const { carlsonRF } = await import('../../../src/typed/special.js');
     const r = carlsonRF(0, 1, 2) as number;
     expect(Math.abs(r - 1.3110287771460598)).toBeLessThan(TOL);
   });
 
   it('carlsonRD typed scalar: RD(0, 2, 1) ≈ 1.797210352', async () => {
-    const { carlsonRD } = await import('../src/typed/special.js');
+    const { carlsonRD } = await import('../../../src/typed/special.js');
     const r = carlsonRD(0, 2, 1) as number;
     expect(Math.abs(r - 1.7972103521033)).toBeLessThan(1e-7);
   });
 
   it('carlsonRJ typed scalar: RJ(0, 1, 2, 3) ≈ 0.776886234', async () => {
-    const { carlsonRJ } = await import('../src/typed/special.js');
+    const { carlsonRJ } = await import('../../../src/typed/special.js');
     const r = carlsonRJ(0, 1, 2, 3) as number;
     expect(Math.abs(r - 0.7768862345082)).toBeLessThan(1e-6);
   });
 
   it('ellipticF typed scalar: F(π/2, 0.5) = K(0.5)', async () => {
-    const { ellipticF, ellipticK } = await import('../src/typed/special.js');
+    const { ellipticF, ellipticK } = await import('../../../src/typed/special.js');
     const f = ellipticF(PI / 2, 0.5) as number;
     const k = ellipticK(0.5) as number;
     expect(Math.abs(f - k)).toBeLessThan(TOL);
   });
 
   it('ellipticEIncomplete typed scalar: E_incomplete(π/2, 0.5) = E(0.5)', async () => {
-    const { ellipticEIncomplete, ellipticE } = await import('../src/typed/special.js');
+    const { ellipticEIncomplete, ellipticE } = await import('../../../src/typed/special.js');
     const eInc = ellipticEIncomplete(PI / 2, 0.5) as number;
     const eComp = ellipticE(0.5) as number;
     expect(Math.abs(eInc - eComp)).toBeLessThan(1e-7);
   });
 
   it('ellipticPi typed scalar: Pi(0, π/2, 0.5) = K(0.5)', async () => {
-    const { ellipticPi, ellipticK } = await import('../src/typed/special.js');
+    const { ellipticPi, ellipticK } = await import('../../../src/typed/special.js');
     const pi = ellipticPi(0, PI / 2, 0.5) as number;
     const k = ellipticK(0.5) as number;
     expect(Math.abs(pi - k)).toBeLessThan(TOL);
   });
 
   it('ellipticF typed array overload (≥ threshold) resolves correctly', async () => {
-    const { ellipticF } = await import('../src/typed/special.js');
+    const { ellipticF } = await import('../../../src/typed/special.js');
     const phis = linspace(0.1, PI / 2, WASM_SPECIAL_THRESHOLD);
     const ms = linspace(0.1, 0.9, WASM_SPECIAL_THRESHOLD);
     const result = ellipticF(phis, ms) as Float64Array;
@@ -424,7 +424,7 @@ describe('Typed exports — scalar and array overloads', () => {
   });
 
   it('carlsonRF typed array overload (≥ threshold) resolves correctly', async () => {
-    const { carlsonRF } = await import('../src/typed/special.js');
+    const { carlsonRF } = await import('../../../src/typed/special.js');
     const N = WASM_SPECIAL_THRESHOLD;
     const xs = linspace(0.1, 1.0, N);
     const ys = linspace(0.5, 1.5, N);

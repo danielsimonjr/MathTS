@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { loadWasm, welchPSD, bartlettPSD } from '../src/index.js';
-import { overrideWasmPolicy } from '../src/wasm/policy.js';
-import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from './helpers/wasm-spy.js';
+import { loadWasm, welchPSD, bartlettPSD } from '../../src/index.js';
+import { overrideWasmPolicy } from '../../src/wasm/policy.js';
+import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from '../helpers/wasm-spy.js';
 
 /**
  * `welch_psd_f64` and `bartlett_psd_f64` in the AS binary zero-pad each frame to the next power of
