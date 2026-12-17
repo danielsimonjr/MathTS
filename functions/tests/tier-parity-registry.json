@@ -74,13 +74,13 @@
   {
     "id": "lgamma_f64",
     "tier": "wasm",
-    "test": "functions/tests/special-as-wasm.test.ts",
+    "test": "functions/tests/wasm/special-as-wasm.test.ts",
     "symbol": "lgamma_f64"
   },
   {
     "id": "sort_f64",
     "tier": "wasm",
-    "test": "functions/tests/sort-as-wasm.test.ts",
+    "test": "functions/tests/wasm/sort-as-wasm.test.ts",
     "symbol": "sort_f64"
   },
   {

@@ -6,7 +6,7 @@
  * Note on arithmetic: the merged Unit does add/subtract/multiply/divide at the
  * OPERATOR level (the `functions` package `add`/`subtract`/`multiply`/`divide`),
  * not as Unit methods — so unit arithmetic is covered by
- * `functions/tests/unit-operators.test.ts`, not here (core cannot import functions).
+ * `functions/tests/unit-functions/unit-operators.test.ts`, not here (core cannot import functions).
  *
  * @module @danielsimonjr/mathts-core/tests/types/unit/unit
  */
