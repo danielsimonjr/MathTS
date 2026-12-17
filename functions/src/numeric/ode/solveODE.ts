@@ -391,7 +391,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
      * @return {Object} Return an object with t and y values as arrays
      */
 
-    // The Rosenbrock engine in stiff.ts also serves stiffODESolver in typed/numeric.ts.
+    // The Rosenbrock engine in stiff.ts also serves stiffODESolver in typed/numeric/ode.ts.
 
     function _rk(rkMethod: RungeKuttaMethod) {
       // generates an adaptive runge kutta method from it's butcher tableau

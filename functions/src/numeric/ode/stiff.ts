@@ -277,7 +277,7 @@ function _linearlyImplicitDriver(
  * the result to `tol`, just with more steps). The default maxIter is 1e5 for this reason.
  *
  * Module-level (not factory-nested) so it can be called directly both by `createSolveODE`'s
- * `Rosenbrock` method branch and by `stiffODESolver` (`functions/src/typed/numeric.ts`) — a
+ * `Rosenbrock` method branch and by `stiffODESolver` (`functions/src/typed/numeric/ode.ts`) — a
  * single shared engine instead of two divergent implementations.
  */
 export function rosenbrockSolve(

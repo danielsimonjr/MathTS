@@ -3,7 +3,7 @@
  *
  * Before, `lgamma` used the Lanczos approximation g = 7, n = 9 (`lgamma(0.5)` about 5 ulps off,
  * and 4e16 ulps of the small result next to 1). Now ln|Γ| is evaluated in double-double arithmetic
- * and rounded once (`lgammaScalar` and `gammaLogAbsDD` in `src/wasm/special/scalars.ts`). The public `gamma` is
+ * and rounded once (`lgammaScalar` and `gammaLogAbsDD` in `src/wasm/special/log-gamma-dd.ts`). The public `gamma` is
  * not switched to the new kernel (compat pins its mathjs values; see the describe below).
  *
  * Reference: `helpers/gamma-reference.ts`, decimal.js at 110 digits, Stirling's series with 40

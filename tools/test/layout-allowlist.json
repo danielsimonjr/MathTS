@@ -231,12 +231,13 @@
       ]
     },
     "numeric": {
-      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms, mirrored by embedded help.",
+      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms and their typed wrappers. Embedded help mirrors the algorithms.",
       "paths": [
         "core/src/numeric",
         "core/tests/numeric",
         "expression/src/embeddedDocs/function/numeric",
-        "functions/src/numeric"
+        "functions/src/numeric",
+        "functions/src/typed/numeric"
       ]
     },
     "ode": {

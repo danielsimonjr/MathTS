@@ -8,7 +8,7 @@
  * it exceeds tolerance the interval is bisected and each half is refined
  * recursively. This adapts naturally to endpoint singularities and peaked
  * integrands, unlike a fixed-order Gauss-Legendre rule (see `gaussLegendre5`
- * in `../../typed/numeric.ts`, whose Richardson-extrapolation adaptivity still
+ * in `../../typed/numeric/integration.ts`, whose Richardson-extrapolation adaptivity still
  * converges slowly on e.g. `x^-1/2` near 0).
  *
  * @packageDocumentation

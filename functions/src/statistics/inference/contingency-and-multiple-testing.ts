@@ -2,11 +2,11 @@
  * Chi-square test of independence + multiple-testing correction (Phase 3 Task 6).
  *
  * `chi2Contingency` complements the existing `chiSquareTest` 2D form
- * (`typed/hypothesis.ts`) by adding the Yates continuity correction (2x2 tables)
+ * (`typed/hypothesis-tests/chi-square.ts`) by adding the Yates continuity correction (2x2 tables)
  * and Cramér's V effect size, matching `scipy.stats.chi2_contingency`.
  *
  * `multipleTest` complements the existing `multipleComparison`
- * (`typed/hypothesis.ts`) with the same three corrections under the name used
+ * (`typed/hypothesis-tests/multiple-comparison.ts`) with the same three corrections under the name used
  * by `statsmodels.stats.multitest.multipletests`.
  */
 import { optionalVectorTransform } from '../../shared/vector-transform.js';
