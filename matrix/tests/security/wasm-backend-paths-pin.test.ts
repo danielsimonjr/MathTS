@@ -1,7 +1,7 @@
 /** Verify the SHA-384 check before compilation on both WASMBackend load paths. */
 import { WASMBackend } from '../../src/backends/wasm/WASMBackend.js';
 import { stubGlobal, unstubAllGlobals } from '../helpers/stub-global.js';
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import {
   copyFileSync,
   existsSync,
@@ -83,7 +83,42 @@ function backendLoad() {
   return backend.loadAsModule.bind(backend);
 }
 
+/**
+ * Node 22's bundled undici compiles and, a few turns later, instantiates its llhttp
+ * WebAssembly module the first time a `Response` is used. The browser cases build
+ * `Response` objects in the stubbed `fetch`, so that one-time lazy init would be
+ * counted as a loader compile or instantiate. Trigger it once before any counting
+ * starts, and wait until its instantiate has run. Node 24+ and Bun do not do this,
+ * so nothing is counted there and the wait is skipped.
+ */
+async function warmUpFetchRuntime(): Promise<void> {
+  let compiled = false;
+  let instantiated = false;
+  const originalCompile = WebAssembly.compile;
+  const originalInstantiate = WebAssembly.instantiate;
+  WebAssembly.compile = (...args: Parameters<typeof WebAssembly.compile>) => {
+    compiled = true;
+    return originalCompile(...args);
+  };
+  WebAssembly.instantiate = (async (...args: Parameters<typeof WebAssembly.instantiate>) => {
+    instantiated = true;
+    return originalInstantiate(...(args as Parameters<typeof originalInstantiate>));
+  }) as typeof WebAssembly.instantiate;
+  try {
+    await new Response('').arrayBuffer();
+    const deadline = Date.now() + 5000;
+    while (compiled && !instantiated && Date.now() < deadline) {
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+  } finally {
+    WebAssembly.compile = originalCompile;
+    WebAssembly.instantiate = originalInstantiate;
+  }
+}
+
 describe('WasmModuleLoader load paths keep the integrity check first (P6-10)', () => {
+  beforeAll(warmUpFetchRuntime);
+
   const realFetch = globalThis.fetch;
   let watch: ReturnType<typeof watchWebAssembly>;
   let fetched: string[];
