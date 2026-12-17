@@ -11,7 +11,7 @@ import {
 } from '../../../src/typed/hypothesis.js';
 
 /**
- * External-oracle pins for the core `hypothesis.ts` tests the WS-1 audit flagged
+ * External-oracle pins for the core `typed/hypothesis-tests/` tests the WS-1 audit flagged
  * as SELF-REF (`docs/roadmap/ORACLE_COVERAGE_MATRIX.md`). The oracle is
  * independent of the implementation:
  *

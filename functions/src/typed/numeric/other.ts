@@ -1,0 +1,1160 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  complexDivideParts,
+  ABS_CUTOFF_LO,
+  SQUARED,
+  entryRange,
+  ldexp,
+  pow2ScaleExponent,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../../matrix-functions/acceleration/native-matrix-rows.js';
+import { singularValues as matrixSingularValues } from '@danielsimonjr/mathts-matrix';
+import {
+  matrixRows,
+  type ScientificVector,
+  type VectorMatrix,
+  vectorCoordinates,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
+type f64 = number;
+type i32 = number;
+import { linsolve } from './root-finding.js';
+
+// =============================================================================
+// Other Numerical Methods
+// =============================================================================
+
+/**
+ * A copy of `A` scaled by an exact power of 2 so that its largest entry is inside
+ * [2^-20, 2^400]. The pivot tests of `rank` (with an explicit tolerance) and of the
+ * `nullspace` elimination compare to an absolute cutoff, so a matrix of tiny entries
+ * reads as zero (#1122). A matrix inside the window, or one with a NaN or infinite
+ * entry, is copied unchanged.
+ */
+function scaledCopyForAbsoluteCutoff(A: number[][]): number[][] {
+  const range = entryRange(A);
+  const e = range.finite ? pow2ScaleExponent(range.amax, ABS_CUTOFF_LO, SQUARED) : 0;
+  return e === 0 ? A.map((row) => row.slice()) : A.map((row) => row.map((v) => ldexp(v, e)));
+}
+
+/**
+ * Rank of a matrix of finite entries by the singular values, and the cutoff that gave it: the
+ * number of singular values above `max(S) * max(m, n) * eps` (NumPy `matrix_rank`). The cutoff
+ * is relative to the matrix, so it is the same for a matrix and for any multiple of it (#1157).
+ * The SVD costs about 15 times the elimination of the same matrix, so {@link rankAndCutoff}
+ * calls it only when the cheaper QR decision is not certain.
+ */
+function svdRankOf(M: number[][]): { rank: i32; cut: f64 } {
+  const s = matrixSingularValues(M);
+  let largest = 0;
+  for (let i = 0; i < s.length; i++) if (s[i] > largest) largest = s[i];
+  const cut = largest * Math.max(M.length, M[0].length) * Number.EPSILON;
+  let r = 0;
+  for (let i = 0; i < s.length; i++) if (s[i] > cut) r++;
+  return { rank: r, cut };
+}
+
+/** Distance of the QR decision from the singular-value cutoff that it must keep (a factor). */
+const QRCP_MARGIN = 2;
+
+/**
+ * The rank that {@link svdRankOf} gives, from a Householder QR with column pivoting, or `null`
+ * when the QR cannot certify it. Rank `r` is certified by two bounds on the singular values `s`
+ * of `M` (`R11` is the leading `r x r` block of the triangular factor, `R22` the rest):
+ *
+ * - `s[r+1] <= ||R22||F` : a trailing block with `||R22||F <= cut / MARGIN` leaves no more than
+ *   `r` singular values above the cutoff. The cutoff is at least `max(m, n) * eps * rho`, with
+ *   `rho` the largest column norm, because `s[1] >= rho`.
+ * - `s[r] >= 1 / ||inv(R11)||F` : `R11` is a submatrix of `M` after the column permutation, so its
+ *   smallest singular value bounds `s[r]` from below. The cutoff is at most
+ *   `max(m, n) * eps * ||M||F`, because `s[1] <= ||M||F`. Both bounds keep the factor MARGIN
+ *   for the rounding error of the QR.
+ *
+ * A matrix with a singular value near the cutoff fails a bound and goes to the SVD.
+ * `cut` is the upper bound of the cutoff, for the pivot test of `nullspace`.
+ */
+function qrcpRankOf(M: number[][]): { rank: i32; cut: f64 } | null {
+  const m = M.length;
+  const n = M[0].length;
+  const p = Math.min(m, n);
+  const a = new Float64Array(m * n); // column-major
+  const colNorm2 = new Float64Array(n); // squared norm of the part of a column not yet reduced
+  let total = 0;
+  let maxColNorm2 = 0;
+  for (let j = 0; j < n; j++) {
+    let sum = 0;
+    for (let i = 0; i < m; i++) {
+      const v = M[i][j];
+      a[i + j * m] = v;
+      sum += v * v;
+    }
+    colNorm2[j] = sum;
+    total += sum;
+    if (sum > maxColNorm2) maxColNorm2 = sum;
+  }
+  const scale = Math.max(m, n) * Number.EPSILON;
+  const cutLower = (scale * Math.sqrt(maxColNorm2)) / QRCP_MARGIN;
+  const cutUpper = scale * Math.sqrt(total);
+  const tailLimit = cutLower * cutLower;
+
+  let r = p;
+  for (let k = 0; k < p; k++) {
+    let tail = 0;
+    for (let j = k; j < n; j++) tail += colNorm2[j];
+    if (tail <= tailLimit) {
+      r = k;
+      break;
+    }
+    let pivot = k;
+    for (let j = k + 1; j < n; j++) if (colNorm2[j] > colNorm2[pivot]) pivot = j;
+    if (pivot !== k) {
+      const ok = k * m;
+      const op = pivot * m;
+      for (let i = 0; i < m; i++) {
+        const t = a[ok + i];
+        a[ok + i] = a[op + i];
+        a[op + i] = t;
+      }
+      const t = colNorm2[k];
+      colNorm2[k] = colNorm2[pivot];
+      colNorm2[pivot] = t;
+    }
+    // Householder reflector of a[k.., k]; the reduced column keeps its R entry on top.
+    const ok = k * m;
+    let norm2 = 0;
+    for (let i = k; i < m; i++) norm2 += a[ok + i] * a[ok + i];
+    const alpha = a[ok + k] > 0 ? -Math.sqrt(norm2) : Math.sqrt(norm2);
+    a[ok + k] -= alpha;
+    let vv = 0;
+    for (let i = k; i < m; i++) vv += a[ok + i] * a[ok + i];
+    for (let j = k + 1; j < n; j++) {
+      const oj = j * m;
+      let dot = 0;
+      for (let i = k; i < m; i++) dot += a[ok + i] * a[oj + i];
+      const f = (2 * dot) / vv;
+      a[oj + k] -= f * a[ok + k];
+      let sum = 0;
+      for (let i = k + 1; i < m; i++) {
+        const v = a[oj + i] - f * a[ok + i];
+        a[oj + i] = v;
+        sum += v * v;
+      }
+      colNorm2[j] = sum;
+    }
+    a[ok + k] = alpha;
+  }
+  if (r === 0) return { rank: 0, cut: cutUpper };
+
+  // Lower bound of s[r]: 1 / ||inv(R11)||F, with R11 = a[0..r, 0..r] upper triangular.
+  const x = new Float64Array(r);
+  let inverse2 = 0;
+  for (let j = 0; j < r; j++) {
+    x[j] = 1 / a[j + j * m];
+    inverse2 += x[j] * x[j];
+    for (let i = j - 1; i >= 0; i--) {
+      let sum = 0;
+      for (let l = i + 1; l <= j; l++) sum += a[i + l * m] * x[l];
+      x[i] = -sum / a[i + i * m];
+      inverse2 += x[i] * x[i];
+    }
+  }
+  if (!(1 / Math.sqrt(inverse2) > QRCP_MARGIN * cutUpper)) return null;
+  return { rank: r, cut: cutUpper };
+}
+
+/** Rank and cutoff of a matrix of finite entries: the QR decision when certain, else the SVD. */
+function rankAndCutoff(M: number[][]): { rank: i32; cut: f64 } {
+  return qrcpRankOf(M) ?? svdRankOf(M);
+}
+
+/**
+ * Numerical rank of a matrix.
+ *
+ * @param AInput - Matrix (m x n)
+ * @param tol - Explicit absolute tolerance on the pivots of a Gaussian elimination. Without
+ *   it, the rank is the number of singular values above `max(S) * max(m, n) * eps`, as NumPy
+ *   `matrix_rank` counts. A matrix with a NaN or infinite entry has no singular values, so
+ *   it is eliminated after a power-of-2 scale into [2^-20, 2^400] with the tolerance 1e-10.
+ * @returns Numerical rank
+ */
+export function rank(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32 {
+  const A: number[][] = nativeMatrixRows(AInput);
+  const m = A.length;
+  if (m === 0) return 0;
+  const n = A[0].length;
+  if (n === 0) return 0;
+  if (tol === undefined && entryRange(A).finite) {
+    return rankAndCutoff(scaledCopyForAbsoluteCutoff(A)).rank;
+  }
+
+  // Use Gaussian elimination to count pivots
+  const M = tol === undefined ? scaledCopyForAbsoluteCutoff(A) : A.map((row) => row.slice());
+  tol ??= 1e-10;
+  let r = 0;
+
+  for (let col = 0; col < n && r < m; col++) {
+    let maxRow = r;
+    let maxVal = Math.abs(M[r][col]);
+    for (let row = r + 1; row < m; row++) {
+      if (Math.abs(M[row][col]) > maxVal) {
+        maxVal = Math.abs(M[row][col]);
+        maxRow = row;
+      }
+    }
+    if (maxVal < tol) continue;
+    if (maxRow !== r) [M[r], M[maxRow]] = [M[maxRow], M[r]];
+
+    for (let row = r + 1; row < m; row++) {
+      const factor = M[row][col] / M[r][col];
+      for (let j = col; j < n; j++) M[row][j] -= factor * M[r][j];
+    }
+    r++;
+  }
+
+  return r;
+}
+
+/**
+ * Reduced row echelon form of `M`, in place. A column is a pivot column when its largest
+ * entry below the current row satisfies `accept`, and at most `limit` columns are. An
+ * entry of a pivot column is eliminated only when its absolute value is above `elimTol`.
+ * Returns the pivot columns.
+ */
+function rrefPivots(
+  M: number[][],
+  accept: (maxVal: f64) => boolean,
+  limit: i32,
+  elimTol: f64
+): i32[] {
+  const m = M.length;
+  const n = M[0].length;
+  const pivotCols: i32[] = [];
+  let r = 0;
+
+  for (let col = 0; col < n && r < m; col++) {
+    let maxRow = r;
+    let maxVal = Math.abs(M[r][col]);
+    for (let row = r + 1; row < m; row++) {
+      if (Math.abs(M[row][col]) > maxVal) {
+        maxVal = Math.abs(M[row][col]);
+        maxRow = row;
+      }
+    }
+    if (pivotCols.length >= limit || !accept(maxVal)) continue;
+    if (maxRow !== r) [M[r], M[maxRow]] = [M[maxRow], M[r]];
+
+    const pivot = M[r][col];
+    for (let j = 0; j < n; j++) M[r][j] /= pivot;
+
+    for (let row = 0; row < m; row++) {
+      if (row !== r && Math.abs(M[row][col]) > elimTol) {
+        const factor = M[row][col];
+        for (let j = 0; j < n; j++) M[row][j] -= factor * M[r][j];
+      }
+    }
+
+    pivotCols.push(col);
+    r++;
+  }
+
+  return pivotCols;
+}
+
+/**
+ * Null space basis of a matrix.
+ *
+ * For a matrix of finite entries, the number of basis vectors is `n - rank(A)`, with the
+ * rank of {@link rank}: the elimination takes at most that many pivots, and a pivot must
+ * be above the singular-value cutoff of the matrix. A matrix with a NaN or infinite entry
+ * is eliminated with the absolute pivot tolerance 1e-10.
+ *
+ * @param AInput - Matrix (m x n)
+ * @returns Array of basis vectors spanning the null space
+ */
+export function nullspace(AInput: NativeMatrixInput<number[][]>): number[][] {
+  const A: number[][] = nativeMatrixRows(AInput);
+  const m = A.length;
+  if (m === 0) return [];
+  const n = A[0].length;
+
+  const scaled = scaledCopyForAbsoluteCutoff(A);
+  let M = scaled.map((row) => row.slice());
+  let pivotCols: i32[];
+  if (n > 0 && entryRange(A).finite) {
+    const { rank: r, cut } = rankAndCutoff(scaled);
+    pivotCols = rrefPivots(M, (v) => v > cut, r, 0);
+    if (pivotCols.length < r) {
+      // Rounding left a pivot below the cutoff: take the largest nonzero pivots instead.
+      M = scaled.map((row) => row.slice());
+      pivotCols = rrefPivots(M, (v) => v > 0, r, 0);
+    }
+  } else {
+    pivotCols = rrefPivots(M, (v) => !(v < 1e-10), n, 1e-15);
+  }
+
+  // Free variables
+  const freeCols = [];
+  for (let j = 0; j < n; j++) {
+    if (!pivotCols.includes(j)) freeCols.push(j);
+  }
+
+  const basis: number[][] = [];
+  for (const fc of freeCols) {
+    const v = new Array(n).fill(0);
+    v[fc] = 1;
+    for (let i = 0; i < pivotCols.length; i++) {
+      v[pivotCols[i]] = -M[i][fc];
+    }
+    basis.push(v);
+  }
+
+  return basis;
+}
+
+/**
+ * Partial fraction decomposition residues for P(x)/Q(x).
+ * Assumes Q has distinct real roots. Returns residues at roots.
+ *
+ * @param numerator - Numerator polynomial coefficients [a0, a1, ..., an] for a0 + a1*x + ...
+ * @param denominator - Denominator polynomial coefficients
+ * @returns `{ residues: number[], poles: number[] }`
+ */
+export function residue(
+  numerator: ScientificVector,
+  denominator: ScientificVector
+): { residues: number[]; poles: number[] } {
+  const p = vectorCoordinates('residue', numerator);
+  const q = vectorCoordinates('residue', denominator);
+  // Find roots of q using companion matrix eigenvalues (simple for small degree)
+  // For simplicity, use Durand-Kerner for roots
+  const poles = polyRoots(q);
+
+  function evalPoly(coeffs: number[], x: f64): f64 {
+    let s = 0;
+    for (let i = coeffs.length - 1; i >= 0; i--) {
+      s = s * x + coeffs[i];
+    }
+    return s;
+  }
+
+  function evalPolyDeriv(coeffs: number[], x: f64): f64 {
+    let s = 0;
+    for (let i = coeffs.length - 1; i >= 1; i--) {
+      s = s * x + i * coeffs[i];
+    }
+    return s;
+  }
+
+  const residues = poles.map((pole) => evalPoly(p, pole) / evalPolyDeriv(q, pole));
+
+  return { residues, poles };
+}
+
+/** Find real roots of a polynomial using Durand-Kerner method */
+function polyRoots(coeffs: number[]): number[] {
+  const n = coeffs.length - 1;
+  if (n <= 0) return [];
+
+  // Normalize
+  const lc = coeffs[n];
+  const c = coeffs.map((v) => v / lc);
+
+  // Initial guesses on unit circle
+  const roots: { re: f64; im: f64 }[] = [];
+  const quotient = { re: 0, im: 0 };
+  for (let i = 0; i < n; i++) {
+    const angle = (2 * Math.PI * i) / n + 0.4;
+    roots.push({ re: 0.4 * Math.cos(angle), im: 0.4 * Math.sin(angle) });
+  }
+
+  for (let iter = 0; iter < 100; iter++) {
+    for (let i = 0; i < n; i++) {
+      // Evaluate polynomial at roots[i]
+      let pRe = c[n],
+        pIm = 0;
+      for (let j = n - 1; j >= 0; j--) {
+        const newRe = pRe * roots[i].re - pIm * roots[i].im + c[j];
+        const newIm = pRe * roots[i].im + pIm * roots[i].re;
+        pRe = newRe;
+        pIm = newIm;
+      }
+
+      // Product of (roots[i] - roots[j])
+      let dRe = 1,
+        dIm = 0;
+      for (let j = 0; j < n; j++) {
+        if (i === j) continue;
+        const diffRe = roots[i].re - roots[j].re;
+        const diffIm = roots[i].im - roots[j].im;
+        const newDRe = dRe * diffRe - dIm * diffIm;
+        const newDIm = dRe * diffIm + dIm * diffRe;
+        dRe = newDRe;
+        dIm = newDIm;
+      }
+
+      // roots[i] -= p(roots[i]) / prod (the core division: |prod|² is not formed, so it
+      // cannot overflow or underflow).
+      if (dRe * dRe + dIm * dIm > 1e-30) {
+        complexDivideParts(pRe, pIm, dRe, dIm, quotient);
+        roots[i].re -= quotient.re;
+        roots[i].im -= quotient.im;
+      }
+    }
+  }
+
+  // Return only real roots
+  return roots.filter((r) => Math.abs(r.im) < 1e-8).map((r) => r.re);
+}
+
+/**
+ * Chebyshev polynomial approximation of a function on [a, b].
+ *
+ * @param f - Function to approximate
+ * @param a - Lower bound
+ * @param b - Upper bound
+ * @param n - Number of terms (default 10)
+ * @returns Evaluation function
+ */
+export function chebyshevApprox(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 10): (x: f64) => f64 {
+  // Chebyshev nodes on [-1, 1]
+  const nodes: number[] = [];
+  const fVals: number[] = [];
+  for (let k = 0; k < n; k++) {
+    const tk = Math.cos((Math.PI * (k + 0.5)) / n);
+    nodes.push(tk);
+    fVals.push(f(((b - a) * tk + (a + b)) / 2));
+  }
+
+  // Chebyshev coefficients
+  const coeffs: number[] = [];
+  for (let j = 0; j < n; j++) {
+    let c = 0;
+    for (let k = 0; k < n; k++) {
+      c += fVals[k] * Math.cos((Math.PI * j * (k + 0.5)) / n);
+    }
+    coeffs.push((2 / n) * c);
+  }
+  coeffs[0] /= 2;
+
+  return (x: f64): f64 => {
+    const t = (2 * x - a - b) / (b - a);
+    // Clenshaw recurrence
+    let b1 = 0,
+      b2 = 0;
+    for (let j = n - 1; j >= 1; j--) {
+      const tmp = 2 * t * b1 - b2 + coeffs[j];
+      b2 = b1;
+      b1 = tmp;
+    }
+    return t * b1 - b2 + coeffs[0];
+  };
+}
+
+/**
+ * Pade approximant [m/n] from Taylor coefficients.
+ *
+ * @param coeffs - Taylor series coefficients [c0, c1, c2, ...]
+ * @param m - Numerator degree
+ * @param n - Denominator degree
+ * @returns `{ num: number[], den: number[] }` polynomial coefficients
+ */
+export function padeApproximant(
+  coeffs: ScientificVector,
+  m: i32,
+  n: i32
+): { num: number[]; den: number[] } {
+  // Need at least m + n + 1 coefficients
+  const c = [...vectorCoordinates('padeApproximant', coeffs)];
+  while (c.length < m + n + 1) c.push(0);
+
+  // Solve for denominator coefficients b[1..n]
+  // Sum_{j=1}^{n} b[j] * c[m+i-j] = -c[m+i] for i = 1..n
+  if (n > 0) {
+    const A: number[][] = [];
+    const rhs: number[] = [];
+    for (let i = 1; i <= n; i++) {
+      const row: number[] = [];
+      for (let j = 1; j <= n; j++) {
+        const idx = m + i - j;
+        row.push(idx >= 0 && idx < c.length ? c[idx] : 0);
+      }
+      A.push(row);
+      rhs.push(-c[m + i]);
+    }
+
+    let b: number[];
+    try {
+      b = linsolve(A, rhs);
+    } catch {
+      b = new Array(n).fill(0);
+    }
+
+    const den = [1, ...b];
+
+    // Compute numerator: a[i] = c[i] + Sum_{j=1}^{min(i,n)} b[j] * c[i-j]
+    const num: number[] = [];
+    for (let i = 0; i <= m; i++) {
+      let s = c[i];
+      for (let j = 1; j <= Math.min(i, n); j++) {
+        s += b[j - 1] * (i - j >= 0 ? c[i - j] : 0);
+      }
+      num.push(s);
+    }
+
+    return { num, den };
+  }
+
+  return { num: c.slice(0, m + 1), den: [1] };
+}
+
+type ProgramSolution<V extends ScientificVector> = V extends VectorMatrix ? OutputMatrix : number[];
+
+/** A positional solution has one coordinate per entry in the objective vector. */
+function programSolution<V extends ScientificVector>(
+  objective: V,
+  x: number[]
+): ProgramSolution<V> {
+  return (matrixVector(objective) ? vectorResult(objective, x) : x) as ProgramSolution<V>;
+}
+
+/**
+ * Quadratic programming: minimize 0.5 * x^T H x + f^T x subject to A x <= b.
+ * Uses projected gradient descent.
+ *
+ * @param HInput - Hessian matrix (n x n, positive definite)
+ * @param objective - Linear term (length n)
+ * @param AInput - Inequality constraint matrix (m x n)
+ * @param rhs - Inequality constraint bounds (length m)
+ * @returns Solution vector x, preserving the objective vector representation
+ */
+export const quadprog = /* @__PURE__ */ mathTyped('quadprog', {
+  'any, any, any, any': quadprogValue,
+}) as typeof quadprogValue;
+
+function quadprogValue<V extends ScientificVector>(
+  HInput: NativeMatrixInput<number[][]>,
+  objective: V,
+  AInput: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): ProgramSolution<V> {
+  const f = vectorCoordinates('quadprog', objective);
+  const b = vectorCoordinates('quadprog', rhs);
+  const A: number[][] = nativeMatrixRows(AInput);
+  const H: number[][] = nativeMatrixRows(HInput);
+  const n = f.length;
+  const mConstraints = A.length;
+  let x = new Array(n).fill(0);
+  const lr = 0.01;
+
+  for (let iter = 0; iter < 2000; iter++) {
+    // Gradient: Hx + f
+    const grad = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      grad[i] = f[i];
+      for (let j = 0; j < n; j++) grad[i] += H[i][j] * x[j];
+    }
+
+    // Gradient step
+    const xNew = x.map((xi, i) => xi - lr * grad[i]);
+
+    // Project onto feasible region (simple clipping for each constraint)
+    for (let c = 0; c < mConstraints; c++) {
+      let ax = 0;
+      for (let j = 0; j < n; j++) ax += A[c][j] * xNew[j];
+      if (ax > b[c]) {
+        // Project
+        let aNorm = 0;
+        for (let j = 0; j < n; j++) aNorm += A[c][j] * A[c][j];
+        if (aNorm > 1e-15) {
+          const scale = (ax - b[c]) / aNorm;
+          for (let j = 0; j < n; j++) xNew[j] -= scale * A[c][j];
+        }
+      }
+    }
+
+    let maxDiff = 0;
+    for (let i = 0; i < n; i++) maxDiff = Math.max(maxDiff, Math.abs(xNew[i] - x[i]));
+    x = xNew;
+    if (maxDiff < 1e-10) break;
+  }
+
+  return programSolution(objective, x);
+}
+
+/**
+ * Options form of {@link linprog}: minimize c^T x subject to A_ub x <= b_ub,
+ * A_eq x = b_eq, and per-variable bounds.
+ */
+export interface LinprogOptions {
+  A_ub?: NativeMatrixInput<number[][]>;
+  b_ub?: ScientificVector;
+  A_eq?: NativeMatrixInput<number[][]>;
+  b_eq?: ScientificVector;
+  /** Per-variable [lower, upper] bounds; null = unbounded. Default: [0, null] for every variable. */
+  bounds?: NativeMatrixInput<readonly (readonly [number | null, number | null])[]>;
+}
+
+/** Result of the options form of {@link linprog}. */
+export interface LinprogResult {
+  x: number[];
+  fun: number;
+  success: boolean;
+  status: 'optimal' | 'infeasible' | 'unbounded';
+}
+
+/**
+ * Linear programming: minimize c^T x subject to Ax <= b, x >= 0.
+ * Simple simplex method implementation (legacy one-phase path).
+ *
+ * @param c - Objective coefficients (length n)
+ * @param A - Constraint matrix (m x n)
+ * @param b - Constraint bounds (length m, non-negative)
+ * @returns Solution vector x, or null if infeasible
+ */
+function linprogOnePhaseLegacy(c: number[], A: number[][], b: number[]): number[] | null {
+  const m = A.length;
+  const n = c.length;
+
+  // Add slack variables: [A | I] x' = b
+  const tableau: number[][] = [];
+  for (let i = 0; i < m; i++) {
+    const row = [...A[i]];
+    for (let j = 0; j < m; j++) row.push(i === j ? 1 : 0);
+    row.push(b[i]);
+    tableau.push(row);
+  }
+
+  // Objective row: [-c | 0 | 0] for minimization
+  // In simplex, z = c^T x, row is: -c_1, ..., -c_n, 0, ..., 0, 0
+  // We look for the most negative entry to enter basis (maximization of z)
+  // For minimization of c^T x, we negate: max -c^T x, so row is: c_1, ..., c_n, 0, ..., 0
+  const objRow = [...c];
+  for (let j = 0; j < m; j++) objRow.push(0);
+  objRow.push(0);
+  tableau.push(objRow);
+
+  const totalVars = n + m;
+
+  // Simplex iterations
+  for (let iter = 0; iter < 1000; iter++) {
+    // Find entering variable (most negative in objective row)
+    let pivotCol = -1;
+    let minVal = -1e-10;
+    for (let j = 0; j < totalVars; j++) {
+      if (tableau[m][j] < minVal) {
+        minVal = tableau[m][j];
+        pivotCol = j;
+      }
+    }
+    if (pivotCol === -1) break; // optimal
+
+    // Find leaving variable (minimum ratio test)
+    let pivotRow = -1;
+    let minRatio = Infinity;
+    for (let i = 0; i < m; i++) {
+      if (tableau[i][pivotCol] > 1e-10) {
+        const ratio = tableau[i][totalVars] / tableau[i][pivotCol];
+        if (ratio < minRatio) {
+          minRatio = ratio;
+          pivotRow = i;
+        }
+      }
+    }
+    if (pivotRow === -1) return null; // unbounded
+
+    // Pivot
+    const pivotVal = tableau[pivotRow][pivotCol];
+    for (let j = 0; j <= totalVars; j++) tableau[pivotRow][j] /= pivotVal;
+
+    for (let i = 0; i <= m; i++) {
+      if (i === pivotRow) continue;
+      const factor = tableau[i][pivotCol];
+      for (let j = 0; j <= totalVars; j++) {
+        tableau[i][j] -= factor * tableau[pivotRow][j];
+      }
+    }
+  }
+
+  // Extract solution: each constraint row provides exactly one basic variable.
+  const x = new Array(n).fill(0);
+  const usedRows = new Array(m).fill(false);
+  for (let j = 0; j < n; j++) {
+    let basicRow = -1;
+    let isBasic = true;
+    for (let i = 0; i <= m; i++) {
+      if (Math.abs(tableau[i][j] - 1) < 1e-10) {
+        if (basicRow !== -1) {
+          isBasic = false;
+          break;
+        }
+        basicRow = i;
+      } else if (Math.abs(tableau[i][j]) > 1e-10) {
+        isBasic = false;
+        break;
+      }
+    }
+    // basic only if its unit column sits in a constraint row not already claimed
+    if (isBasic && basicRow !== -1 && basicRow < m && !usedRows[basicRow]) {
+      x[j] = tableau[basicRow][totalVars];
+      usedRows[basicRow] = true;
+    }
+  }
+
+  return x;
+}
+
+const LINPROG_TOL = 1e-9;
+
+/** How an original variable j maps onto the working (>=0) columns of the two-phase tableau. */
+type LinprogVarExpansion =
+  { kind: 'shift'; col: number; shift: number } | { kind: 'split'; colPos: number; colNeg: number };
+
+interface LinprogRawResult {
+  xWork: number[];
+  status: 'optimal' | 'infeasible' | 'unbounded';
+}
+
+/**
+ * Core two-phase primal simplex over an equality-form system `Aeq x = beq`
+ * (x >= 0). `hasSlack[i]`/`slackCol[i]` identify rows that already carry a
+ * natural +1 slack column (built by the caller for `<=` rows); all other
+ * rows get an artificial variable for Phase 1.
+ */
+function linprogSolveTwoPhase(
+  costWork: number[],
+  Aeq: number[][],
+  beq: number[],
+  hasSlack: boolean[],
+  slackCol: number[]
+): LinprogRawResult {
+  const m = Aeq.length;
+  const nw = costWork.length;
+
+  if (m === 0) {
+    for (let j = 0; j < nw; j++) {
+      if (costWork[j] < -LINPROG_TOL) return { xWork: [], status: 'unbounded' };
+    }
+    return { xWork: new Array(nw).fill(0), status: 'optimal' };
+  }
+
+  // Copy rows, flipping sign where the RHS is negative (so every row has b >= 0).
+  const rows: number[][] = [];
+  const rhs: number[] = [];
+  const flipped: boolean[] = [];
+  for (let i = 0; i < m; i++) {
+    let row = [...Aeq[i]];
+    let b = beq[i];
+    let f = false;
+    if (b < 0) {
+      row = row.map((v) => -v);
+      b = -b;
+      f = true;
+    }
+    rows.push(row);
+    rhs.push(b);
+    flipped.push(f);
+  }
+
+  // Assign an initial basis: the row's natural slack if it's already +1, else a fresh artificial.
+  const basis: number[] = new Array(m).fill(-1);
+  const artificialCols: number[] = [];
+  let nextCol = nw;
+  for (let i = 0; i < m; i++) {
+    if (hasSlack[i] && !flipped[i]) {
+      basis[i] = slackCol[i];
+    } else {
+      const col = nextCol++;
+      artificialCols.push(col);
+      basis[i] = col;
+    }
+  }
+  const totalCols = nextCol;
+  const isArtificial = new Array(totalCols).fill(false);
+  for (const col of artificialCols) isArtificial[col] = true;
+
+  const width = totalCols + 1; // + RHS column
+  const tableau: number[][] = [];
+  for (let i = 0; i < m; i++) {
+    const row = new Array(width).fill(0);
+    for (let j = 0; j < nw; j++) row[j] = rows[i][j];
+    if (isArtificial[basis[i]]) row[basis[i]] = 1;
+    row[totalCols] = rhs[i];
+    tableau.push(row);
+  }
+
+  const pivot = (pr: number, pc: number, objRow: number[]): void => {
+    const pivotVal = tableau[pr][pc];
+    for (let j = 0; j < width; j++) tableau[pr][j] /= pivotVal;
+    for (let i = 0; i < tableau.length; i++) {
+      if (i === pr) continue;
+      const factor = tableau[i][pc];
+      if (factor === 0) continue;
+      for (let j = 0; j < width; j++) tableau[i][j] -= factor * tableau[pr][j];
+    }
+    const factor = objRow[pc];
+    if (factor !== 0) {
+      for (let j = 0; j < width; j++) objRow[j] -= factor * tableau[pr][j];
+    }
+  };
+
+  const buildObjRow = (costFull: number[]): number[] => {
+    const row = new Array(width).fill(0);
+    for (let j = 0; j < totalCols; j++) row[j] = costFull[j];
+    for (let i = 0; i < tableau.length; i++) {
+      const cb = costFull[basis[i]];
+      if (cb === 0) continue;
+      for (let j = 0; j < width; j++) row[j] -= cb * tableau[i][j];
+    }
+    return row;
+  };
+
+  const runSimplex = (
+    objRow: number[],
+    excluded: boolean[],
+    maxIter = 2000
+  ): 'optimal' | 'unbounded' => {
+    for (let iter = 0; iter < maxIter; iter++) {
+      let pivotCol = -1;
+      let minVal = -LINPROG_TOL;
+      for (let j = 0; j < totalCols; j++) {
+        if (excluded[j]) continue;
+        if (objRow[j] < minVal) {
+          minVal = objRow[j];
+          pivotCol = j;
+        }
+      }
+      if (pivotCol === -1) return 'optimal';
+
+      let pivotRow = -1;
+      let minRatio = Infinity;
+      for (let i = 0; i < tableau.length; i++) {
+        if (tableau[i][pivotCol] > LINPROG_TOL) {
+          const ratio = tableau[i][totalCols] / tableau[i][pivotCol];
+          if (ratio < minRatio - 1e-12) {
+            minRatio = ratio;
+            pivotRow = i;
+          }
+        }
+      }
+      if (pivotRow === -1) return 'unbounded';
+
+      basis[pivotRow] = pivotCol;
+      pivot(pivotRow, pivotCol, objRow);
+    }
+    return 'optimal';
+  };
+
+  // Phase 1: drive the artificial variables to zero.
+  const noExclusions = new Array(totalCols).fill(false);
+  const cost1 = new Array(totalCols).fill(0);
+  for (const col of artificialCols) cost1[col] = 1;
+  const objRow1 = buildObjRow(cost1);
+  const phase1Status = runSimplex(objRow1, noExclusions);
+  if (phase1Status === 'unbounded') return { xWork: [], status: 'infeasible' };
+
+  let phase1Obj = 0;
+  for (let i = 0; i < tableau.length; i++) phase1Obj += cost1[basis[i]] * tableau[i][totalCols];
+  if (phase1Obj > 1e-7) return { xWork: [], status: 'infeasible' };
+
+  // Pivot out any artificial that is still (degenerately) basic at zero; drop redundant rows.
+  let i = 0;
+  while (i < tableau.length) {
+    if (!isArtificial[basis[i]]) {
+      i++;
+      continue;
+    }
+    let pc = -1;
+    for (let j = 0; j < nw; j++) {
+      if (Math.abs(tableau[i][j]) > 1e-8) {
+        pc = j;
+        break;
+      }
+    }
+    if (pc === -1) {
+      tableau.splice(i, 1);
+      basis.splice(i, 1);
+      continue; // row was redundant (0 = 0); don't advance, next row shifted into place
+    }
+    basis[i] = pc;
+    pivot(i, pc, new Array(width).fill(0)); // scratch objRow — rebuilt fresh for phase 2
+    i++;
+  }
+
+  // Phase 2: optimize the real objective, locking artificial columns out.
+  const costFull2 = new Array(totalCols).fill(0);
+  for (let j = 0; j < nw; j++) costFull2[j] = costWork[j];
+  const objRow2 = buildObjRow(costFull2);
+  const excludeArtificial = isArtificial.slice();
+  const phase2Status = runSimplex(objRow2, excludeArtificial);
+  if (phase2Status === 'unbounded') return { xWork: [], status: 'unbounded' };
+
+  const xWork = new Array(nw).fill(0);
+  for (let r = 0; r < tableau.length; r++) {
+    if (basis[r] < nw) xWork[basis[r]] = Math.max(0, tableau[r][totalCols]);
+  }
+  return { xWork, status: 'optimal' };
+}
+
+/**
+ * Options-form linear programming: minimize c^T x subject to `A_ub x <= b_ub`,
+ * `A_eq x = b_eq`, and per-variable bounds (default `[0, null]` = x >= 0).
+ * Uses a two-phase simplex (artificial variables in Phase 1) so it can start
+ * from equality constraints and negative-RHS/`>=`-style rows directly.
+ */
+function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
+  const n = c.length;
+  const boundsResolved: [number | null, number | null][] = [];
+  const bounds = matrixVector(opts.bounds) ? matrixRows('linprog', opts.bounds) : opts.bounds;
+  for (let j = 0; j < n; j++) {
+    const [low, high] = bounds?.[j] ?? [0, null];
+    if ((low !== null && typeof low !== 'number') || (high !== null && typeof high !== 'number')) {
+      throw new TypeError('linprog: bounds must be pairs of numbers or null');
+    }
+    boundsResolved.push([low, high]);
+  }
+
+  // Pass 1: assign working columns for each original variable (shift for a
+  // finite lower bound, split into (+)/(-) parts for a free/-Infinity lower bound).
+  let col = 0;
+  const expansions: LinprogVarExpansion[] = [];
+  for (let j = 0; j < n; j++) {
+    const low = boundsResolved[j][0];
+    if (low === null) {
+      const colPos = col++;
+      const colNeg = col++;
+      expansions.push({ kind: 'split', colPos, colNeg });
+    } else {
+      const c0 = col++;
+      expansions.push({ kind: 'shift', col: c0, shift: low });
+    }
+  }
+  const nx = col;
+
+  const expandRow = (row: number[]): number[] => {
+    const out = new Array(nx).fill(0);
+    for (let j = 0; j < n; j++) {
+      const coeff = row[j] ?? 0;
+      if (coeff === 0) continue;
+      const e = expansions[j];
+      if (e.kind === 'shift') out[e.col] += coeff;
+      else {
+        out[e.colPos] += coeff;
+        out[e.colNeg] -= coeff;
+      }
+    }
+    return out;
+  };
+  const shiftedRhs = (row: number[], rhsVal: number): number => {
+    let r = rhsVal;
+    for (let j = 0; j < n; j++) {
+      const e = expansions[j];
+      if (e.kind === 'shift' && e.shift !== 0) r -= (row[j] ?? 0) * e.shift;
+    }
+    return r;
+  };
+
+  let constant = 0;
+  const cWork = new Array(nx).fill(0);
+  for (let j = 0; j < n; j++) {
+    const e = expansions[j];
+    if (e.kind === 'shift') {
+      cWork[e.col] = c[j];
+      constant += c[j] * e.shift;
+    } else {
+      cWork[e.colPos] = c[j];
+      cWork[e.colNeg] = -c[j];
+    }
+  }
+
+  // `<=` rows: caller-provided A_ub/b_ub, plus one extra row per finite upper bound.
+  const ubRows: number[][] = [];
+  const ubRhs: number[] = [];
+  const A_ub = nativeMatrixRows(opts.A_ub ?? []);
+  const b_ub = vectorCoordinates('linprog', opts.b_ub ?? []);
+  for (let i = 0; i < A_ub.length; i++) {
+    ubRows.push(expandRow(A_ub[i]));
+    ubRhs.push(shiftedRhs(A_ub[i], b_ub[i]));
+  }
+  for (let j = 0; j < n; j++) {
+    const high = boundsResolved[j][1];
+    if (high === null) continue;
+    const e = expansions[j];
+    const row = new Array(nx).fill(0);
+    let rhsVal: number;
+    if (e.kind === 'shift') {
+      row[e.col] = 1;
+      rhsVal = high - e.shift;
+    } else {
+      row[e.colPos] = 1;
+      row[e.colNeg] = -1;
+      rhsVal = high;
+    }
+    ubRows.push(row);
+    ubRhs.push(rhsVal);
+  }
+
+  const A_eq = nativeMatrixRows(opts.A_eq ?? []);
+  const b_eq = vectorCoordinates('linprog', opts.b_eq ?? []);
+  const eqRows: number[][] = [];
+  const eqRhs: number[] = [];
+  for (let i = 0; i < A_eq.length; i++) {
+    eqRows.push(expandRow(A_eq[i]));
+    eqRhs.push(shiftedRhs(A_eq[i], b_eq[i]));
+  }
+
+  const mUb = ubRows.length;
+  const mEq = eqRows.length;
+  const nw = nx + mUb;
+
+  const Aeq: number[][] = [];
+  const beq: number[] = [];
+  const hasSlack: boolean[] = [];
+  const slackCol: number[] = [];
+  for (let i = 0; i < mUb; i++) {
+    const row = new Array(nw).fill(0);
+    for (let j = 0; j < nx; j++) row[j] = ubRows[i][j];
+    row[nx + i] = 1;
+    Aeq.push(row);
+    beq.push(ubRhs[i]);
+    hasSlack.push(true);
+    slackCol.push(nx + i);
+  }
+  for (let i = 0; i < mEq; i++) {
+    const row = new Array(nw).fill(0);
+    for (let j = 0; j < nx; j++) row[j] = eqRows[i][j];
+    Aeq.push(row);
+    beq.push(eqRhs[i]);
+    hasSlack.push(false);
+    slackCol.push(-1);
+  }
+
+  const costWorkFull = new Array(nw).fill(0);
+  for (let j = 0; j < nx; j++) costWorkFull[j] = cWork[j];
+
+  const raw = linprogSolveTwoPhase(costWorkFull, Aeq, beq, hasSlack, slackCol);
+  if (raw.status !== 'optimal') {
+    return { x: new Array(n).fill(NaN), fun: NaN, success: false, status: raw.status };
+  }
+
+  const x = new Array(n).fill(0);
+  for (let j = 0; j < n; j++) {
+    const e = expansions[j];
+    x[j] =
+      e.kind === 'shift' ? raw.xWork[e.col] + e.shift : raw.xWork[e.colPos] - raw.xWork[e.colNeg];
+  }
+  let fun = constant;
+  for (let j = 0; j < nx; j++) fun += cWork[j] * raw.xWork[j];
+
+  return { x, fun, success: true, status: 'optimal' };
+}
+
+/**
+ * Linear programming: minimize c^T x.
+ *
+ * Two overloads:
+ * - Legacy positional form `linprog(c, A_ub, b_ub)` — subject to `A_ub x <= b_ub`,
+ *   `x >= 0`; returns the solution vector `x` (or `null` if unbounded).
+ * - Options form `linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })` — a two-phase
+ *   simplex supporting equality constraints, variable bounds, and negative-RHS
+ *   rows; returns `{ x, fun, success, status }`.
+ */
+export const linprog = /* @__PURE__ */ mathTyped('linprog', {
+  'any, any, any': linprogPositional,
+  'any, Object': linprogOptions,
+}) as typeof linprogPositional & typeof linprogOptions;
+
+function linprogPositional<V extends ScientificVector>(
+  objective: V,
+  constraints: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): ProgramSolution<V> | null {
+  const x = linprogOnePhaseLegacy(
+    vectorCoordinates('linprog', objective),
+    nativeMatrixRows(constraints),
+    vectorCoordinates('linprog', rhs)
+  );
+  return x === null ? null : programSolution(objective, x);
+}
+
+function linprogOptions(objective: ScientificVector, opts: LinprogOptions): LinprogResult {
+  return linprogTwoPhase(vectorCoordinates('linprog', objective), opts);
+}
+
+/**
+ * Simple 1D PDE solver using finite differences (heat equation).
+ *
+ * Solves `u_t = α u_xx` on `[0, L]` with the forward-time central-space (explicit Euler)
+ * scheme. That scheme is stable if and only if the mesh Fourier number
+ * `r = α Δt / Δx²` lies in `[0, 0.5]`. There is no second spatial dimension and no
+ * other time scheme on this entry point, so the 2-D sum-of-`r` bound and implicit
+ * (Crank–Nicolson / BDF) limits do not apply — use {@link solveParabolicPDE} for an
+ * implicit method of lines.
+ *
+ * `{ allowUnstable: true }` is an explicit opt-out for callers who want the legacy
+ * integrator anyway (a demonstration of the instability, not a solution of the PDE).
+ * It does not bypass non-finite `r` or a malformed boundary object. The default
+ * throws `RangeError` so a CFL violation cannot come back as a finite wrong field.
+ *
+ * @param pde - `{ alpha: diffusion coefficient }` (`α`; negative `α` makes `r < 0`, which is unstable)
+ * @param domain - `{ L: domain length, nx: spatial points, nt: time steps, T: final time }`
+ * @param bc - `{ left, right }` finite Dirichlet values and `initial(x)`
+ * @param options - `{ allowUnstable?: boolean }` — default false
+ * @returns `{ x: number[], u: number[] }` solution at final time
+ */
+export function solvePDE(
+  pde: { alpha: f64 },
+  domain: { L: f64; nx: i32; nt: i32; T: f64 },
+  bc: { left: f64; right: f64; initial: (x: f64) => f64 },
+  options?: { allowUnstable?: boolean }
+): { x: number[]; u: number[] } {
+  if (
+    typeof bc?.initial !== 'function' ||
+    !Number.isFinite(bc.left) ||
+    !Number.isFinite(bc.right)
+  ) {
+    throw new TypeError(
+      'solvePDE: bc must be { left: number, right: number, initial: (x: number) => number } with finite left and right'
+    );
+  }
+
+  const { alpha } = pde;
+  const { L, nx, nt, T } = domain;
+  const dx = L / (nx - 1);
+  const dt = T / nt;
+  const r = (alpha * dt) / (dx * dx);
+
+  if (!Number.isFinite(r)) {
+    throw new RangeError(
+      `solvePDE: explicit Euler CFL number r=${String(r)} is not finite (check alpha, L, nx, nt, T); stable band is [0, 0.5]`
+    );
+  }
+  if ((r < 0 || r > 0.5) && !options?.allowUnstable) {
+    throw new RangeError(
+      `solvePDE: explicit Euler heat step violates CFL stability (r=${r} outside [0, 0.5]); use smaller Δt, coarser nx, or pass { allowUnstable: true }`
+    );
+  }
+
+  const x: number[] = [];
+  let u: number[] = [];
+
+  for (let i = 0; i < nx; i++) {
+    x[i] = i * dx;
+    u[i] = bc.initial(x[i]);
+  }
+
+  // Explicit forward Euler
+  for (let step = 0; step < nt; step++) {
+    const uNew = u.slice();
+    uNew[0] = bc.left;
+    uNew[nx - 1] = bc.right;
+    for (let i = 1; i < nx - 1; i++) {
+      uNew[i] = u[i] + r * (u[i + 1] - 2 * u[i] + u[i - 1]);
+    }
+    u = uNew;
+  }
+
+  return { x, u };
+}

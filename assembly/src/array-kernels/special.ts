@@ -21,7 +21,7 @@
 
 // ===========================================================================
 // Log-gamma function (#1872): a line-for-line port of `lgammaScalar` and its double-double helpers in
-// functions/src/wasm/special/scalars.ts (see the section comment there for the algorithm and its
+// functions/src/wasm/special/log-gamma-dd.ts (see the section comment there for the algorithm and its
 // error bound). The same IEEE operations in the same order, so `lgamma_f64` returns the same bits
 // as the JS scalar; the JS functions return their two-double results in an `out` array, these in
 // the module globals `_gOut0`, `_gOut1`, `_gOut2` (scalars, not heap objects: see CLAUDE.md on the
@@ -653,7 +653,7 @@ function _besselHankel(nu: f64, x: f64, wantY: bool): f64 {
 
 // J_nu(x) or Y_nu(x) for nu = 0 or 1 and 4 < x < 17: CF1 (Lentz) for J'/J, Steed's CF2 for
 // p + i q, and the Wronskian (Numerical Recipes `bessjy`, the x >= 2 branch with no recurrence).
-// The same steps as besselJYTemme of functions/src/wasm/special/scalars.ts for these orders. The
+// The same steps as besselJYTemme of functions/src/wasm/special/bessel.ts for these orders. The
 // ascending series cancels from about x = 6 (88820 units of 2^-52 for Y1(12.999999)), and the
 // Hankel expansion is not accurate below 17.
 function _besselJYSteed(nu: f64, x: f64, wantY: bool): f64 {
@@ -861,7 +861,7 @@ function _besselY1(x: f64): f64 {
 // ---------------------------------------------------------------------------
 
 // The kernels below follow besselJScalar / besselYScalar in
-// functions/src/wasm/special/scalars.ts. The order of an i32 kernel is at most 2147483647,
+// functions/src/wasm/special/bessel.ts. The order of an i32 kernel is at most 2147483647,
 // which is below MAX_RECURRENCE_ORDER (2.5e9) of functions/src/shared/limits.ts, so only the
 // downward sweep (MAX_BESSEL_J_SWEEP) needs a limit here. A kernel that exceeds it aborts (the
 // binding throws an `Error`; the message names the function), where the JS scalar throws a
@@ -1068,7 +1068,7 @@ function _besselYn(n: i32, x: f64): f64 {
   if (ni == 0) return sign * _besselY0(x);
   if (ni == 1) return sign * _besselY1(x);
   if (x == Infinity) return sign * 0.0;
-  // The lower bound of ln|Y_n(x)| of besselYLogBound (functions/src/wasm/special/scalars.ts):
+  // The lower bound of ln|Y_n(x)| of besselYLogBound (functions/src/wasm/special/bessel.ts):
   // Y_n(x) < 0 and |Y_n(x)| >= 2^n Gamma(n) / (pi x^n) for 0 < x <= n - 1. Above 709.79 the value
   // is -Infinity (Y2(5e-324) was NaN: Y0 and Y1 of that x are NaN).
   const nf: f64 = <f64>ni;
@@ -1110,9 +1110,8 @@ function _besselYn(n: i32, x: f64): f64 {
 // removes that error.
 //
 // AIRY_U_MAX caps the asymptotic sum at k = 12 so the AS kernel uses EXACTLY the
-// same 13-term (u_0..u_12) truncation as the JS reference (`_airyAsymPos` /
-// `_airyAsymNeg` in functions/src/wasm/special/wasm-bridge.ts, whose `_AIRY_U`
-// table has 13 entries). Both also stop early on the first magnitude increase
+// same 13-term (u_0..u_12) truncation as airyUCoeffs in functions/src/wasm/special/airy.ts.
+// Both also stop early on the first magnitude increase
 // (optimal-truncation guard), so the two implementations agree to ≈1e-15 across
 // the |x|>5 region. Without the cap, AS would run to k≈15 near x≈5 (its optimal
 // truncation) and diverge ~1e-7 from the JS value it is meant to mirror.
@@ -1289,7 +1288,7 @@ export function bessel_yn_f64(n: i32, xs: Float64Array): Float64Array {
 // General-order array exports `bessel_j_f64` / `bessel_y_f64`. These take a
 // fixed integer `order`, so they reuse the existing integer-order
 // recurrence/Hankel logic (`_besselJn` / `_besselYn`), mirroring the JS
-// general-order reference in functions/src/wasm/special/wasm-bridge.ts.
+// general-order reference in functions/src/wasm/special/bessel.ts.
 // ---------------------------------------------------------------------------
 
 /** Apply J_order(x) element-wise (fixed integer order). */

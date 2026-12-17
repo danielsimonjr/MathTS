@@ -1,7 +1,7 @@
 /**
  * B-spline curve **fitting** (`bsplineFit`) and **evaluation** (`bsplineEval`)
  * to/from tabulated `(x, y)` data — as opposed to the existing
- * `bspline(controlPoints, degree, t)` in `../../typed/numeric.ts`, which
+ * `bspline(controlPoints, degree, t)` in `../../typed/numeric/interpolation.ts`, which
  * evaluates a control-point B-spline curve and takes no data to fit.
  *
  * `bsplineFit` returns scipy's `tck` tuple shape (`{ t, c, k }`: knot
@@ -23,7 +23,7 @@
  *   substantially larger algorithm out of scope for this chunk.
  *
  * Both branches reuse the existing linear-solve primitives
- * (`linsolve`/`leastSquares` in `../../typed/numeric.ts`) rather than
+ * (`linsolve`/`leastSquares` in `../../typed/numeric/`) rather than
  * reimplementing Gaussian elimination.
  *
  * @packageDocumentation

@@ -3,7 +3,7 @@
  * search) for `F: R^n -> R^n`. Complements the scalar open root-finders
  * (`./open-root-finders.ts`) and reuses the two Phase 1 foundations:
  * `numericJacobian` (Task 1, central-difference Jacobian) and `linsolve`
- * (`../../typed/numeric.ts`, LU with partial pivoting) for the Newton step.
+ * (`../../typed/numeric/root-finding.ts`, LU with partial pivoting) for the Newton step.
  *
  * @packageDocumentation
  */
