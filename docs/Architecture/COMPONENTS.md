@@ -248,7 +248,6 @@ kernels. The middle tier of the acceleration model.
 
 ```typescript
 export class ComputePool          // the pool `functions` parallel ops use (matmul/transpose/matvec/outer)
-export class ParallelMatrix
 export class ThresholdDispatcher  // decides serial vs parallel by size
 export class WorkerPool           // execute(task, { timeoutMs }) — terminates + replaces hung workers
 export const computePool          // shared instance

@@ -8,7 +8,7 @@
  * right `alpha`, an annulus-shaped point cloud yields a shape with a hole.
  *
  * Pinned on a known shape (annulus → recovers the hole: two boundary loops) in
- * `functions/tests/geometry-consumers-oracle.test.ts`.
+ * `functions/tests/geometry/hulls-tessellation/geometry-consumers-oracle.test.ts`.
  *
  * @packageDocumentation
  */

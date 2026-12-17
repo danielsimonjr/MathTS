@@ -658,7 +658,7 @@ Low-level pool of `Worker` instances running one script. Use `ComputePool` unles
 ```typescript
 import { WorkerPool } from '@danielsimonjr/mathts-parallel';
 
-const pool = new WorkerPool('/workers/matrix.worker.js', 4); // worker script and max workers
+const pool = new WorkerPool('/workers/custom.worker.js', 4); // worker script and max workers
 const out = await pool.execute(payload, undefined, 5000); // payload is the worker's input
 await pool.terminate();
 ```

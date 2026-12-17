@@ -16,7 +16,7 @@
  *   enclosed **volume**.
  *
  * Pinned against `scipy.spatial.ConvexHull` (vertex set + area/volume) in
- * `functions/tests/geometry-hull-oracle.test.ts`.
+ * `functions/tests/geometry/hulls-tessellation/geometry-hull-oracle.test.ts`.
  *
  * @packageDocumentation
  */

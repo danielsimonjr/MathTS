@@ -10,7 +10,7 @@
  *
  * Pinned against `scipy.spatial.SphericalVoronoi` (vertex count `= 2N − 4` and
  * region areas summing to `4πr²`) in
- * `functions/tests/geometry-consumers-oracle.test.ts`.
+ * `functions/tests/geometry/hulls-tessellation/geometry-consumers-oracle.test.ts`.
  *
  * @packageDocumentation
  */

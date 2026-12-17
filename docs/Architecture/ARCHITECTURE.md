@@ -332,7 +332,6 @@ Most packages run `tsdown src/index.ts --format esm`, then `tsc -p tsconfig.dts.
 | arithmetic, trigonometry | Root and internal entries                             |
 | core, plot               | No entry argument for `tsdown`                        |
 | functions, matrix        | Also runs `scripts/copy-wasm.mjs`                     |
-| parallel                 | Two entries (`index.ts`, `matrix.worker.ts`)          |
 | workerpool               | Two entries, then `scripts/postbuild.mjs`             |
 | workbook                 | Three entries (`index.ts`, `cli.ts`, `run-worker.ts`) |
 | assembly                 | AssemblyScript (`asc`) only                           |

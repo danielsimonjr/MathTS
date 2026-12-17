@@ -9,7 +9,7 @@ import { evaluate, compile, parse, parser, reviver, isNode } from '../../src/ind
  * - `rawArgs` on a function the caller puts in the scope (the caller's own code).
  * - AST nodes revived from JSON.
  * - The block `ResultSet` of the node API.
- * (Revived parsers: `functions/tests/parser-class-1860.test.ts`.)
+ * (Revived parsers: `functions/tests/factories/parser-class-1860.test.ts`.)
  */
 
 type RawFn = ((...args: unknown[]) => unknown) & { rawArgs?: boolean };
