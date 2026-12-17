@@ -1,6 +1,6 @@
 // Real polynomial and rational CAS engines for casExpand and casFactor.
 import { expand as algebraExpand, factor as algebraFactor } from '../../typed/algebra.js';
-import { derivative as factoryDerivative } from '../../factories/index.js';
+import { _casDerivativeOne } from './helpers.js';
 import { tryPolynomialCanonicalForm } from '../../typed/polynomial/canonical-form.js';
 import { _evalNumeric, type ParsedNode as MathNode } from './helpers.js';
 
@@ -133,23 +133,6 @@ function _combineLikeTerms(expr: string): string {
 
   if (parts.length === 0) return '0';
   return parts.join(' + ').replace(/\+\s*-/g, '- ');
-}
-
-/**
- * Self-contained derivative kernel.
- *
- * Computes a symbolic derivative using power rule, trig, exp, and log patterns.
- * Returns `d/d<var>(<term>)` as a placeholder for unrecognised forms.
- *
- * @internal
- */
-export function _casDerivativeOne(expr: string, variable: string): string {
-  const d: unknown = factoryDerivative(expr, variable);
-  if (typeof d === 'string') return d;
-  if (d != null && typeof (d as { toString: () => string }).toString === 'function') {
-    return (d as { toString: () => string }).toString();
-  }
-  return String(d);
 }
 
 // ---------------------------------------------------------------------------

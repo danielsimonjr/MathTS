@@ -2,15 +2,11 @@ import { renderPolynomial, coefficientTexts } from '../../typed/polynomial/rende
 import { quadValue } from '../../numeric/quadrature/adaptive-quad.js';
 import { type VectorField, numericJacobian } from '../../numeric/root-finding/numeric-jacobian.js';
 import { compileAt, evalAt, numericalDerivative } from './helpers.js';
-import {
-  antiderivativeReciprocal,
-  type AstNode,
-  parseTree,
-  operatorName,
-  jetValueIsZero,
-  powerRuleText,
-  _casDerivativeOne,
-} from './internal.js';
+import { antiderivativeReciprocal } from '../integration/antiderivative.js';
+import { type AstNode, parseTree, operatorName } from './syntax-tree.js';
+import { jetValueIsZero } from '../series/taylor-jet.js';
+import { powerRuleText } from '../equation-solving/exact-roots.js';
+import { _casDerivativeOne } from './helpers.js';
 
 /** Double-precision numeric value used by the CAS. */
 type f64 = number;

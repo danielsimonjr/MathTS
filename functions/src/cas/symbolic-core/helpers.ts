@@ -1,6 +1,8 @@
 import { parse, evaluate, compileExpr } from '../../factories/evaluate.js';
 import { Complex } from '@danielsimonjr/mathts-core';
-import { parseTree, jetCoefficients, _casDerivativeOne } from './internal.js';
+import { parseTree } from './syntax-tree.js';
+import { jetCoefficients } from '../series/taylor-jet.js';
+import { derivative as factoryDerivative } from '../../factories/index.js';
 
 // =============================================================================
 // Type Aliases
@@ -331,3 +333,20 @@ export function buildTerm(c: f64, varName: string, x0: f64, power: number): stri
 export const assumptions: Map<string, Set<string>> = new Map();
 
 export { factorial as casFactorial, type MathNode as ParsedNode };
+
+/**
+ * Self-contained derivative kernel.
+ *
+ * Computes a symbolic derivative using power rule, trig, exp, and log patterns.
+ * Returns `d/d<var>(<term>)` as a placeholder for unrecognised forms.
+ *
+ * @internal
+ */
+export function _casDerivativeOne(expr: string, variable: string): string {
+  const d: unknown = factoryDerivative(expr, variable);
+  if (typeof d === 'string') return d;
+  if (d != null && typeof (d as { toString: () => string }).toString === 'function') {
+    return (d as { toString: () => string }).toString();
+  }
+  return String(d);
+}
