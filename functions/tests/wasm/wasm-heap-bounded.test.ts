@@ -10,10 +10,10 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { loadWasm, lgamma, bitAnd, welchPSD } from '../src/index.js';
-import { wasmLoader } from '../src/wasm/WasmLoader.js';
-import { overrideWasmPolicy } from '../src/wasm/policy.js';
-import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from './helpers/wasm-spy.js';
+import { loadWasm, lgamma, bitAnd, welchPSD } from '../../src/index.js';
+import { wasmLoader } from '../../src/wasm/WasmLoader.js';
+import { overrideWasmPolicy } from '../../src/wasm/policy.js';
+import { AS_WASM_PATH, AS_WASM_MISSING_MESSAGE, countExportCalls } from '../helpers/wasm-spy.js';
 
 const CALLS = 200;
 /** One call's footprint is well under this; the old leak added ~50 MiB over 200 calls. */

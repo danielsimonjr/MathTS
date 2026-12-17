@@ -8,10 +8,10 @@ import { mkdtempSync, mkdirSync, readFileSync, existsSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { wasmDispatchPolicy, type WasmBand } from '../src/wasm/policy.js';
-import { GPU_ELEMENTWISE_OPS } from '../src/gpu-kernels/elementwise-gpu.js';
-import { WASM_ELEMENTWISE_OPS } from '../src/wasm/elementwise/wasm-bridge.js';
-import registry from './tier-parity-registry.json' with { type: 'json' };
+import { wasmDispatchPolicy, type WasmBand } from '../../src/wasm/policy.js';
+import { GPU_ELEMENTWISE_OPS } from '../../src/gpu-kernels/elementwise-gpu.js';
+import { WASM_ELEMENTWISE_OPS } from '../../src/wasm/elementwise/wasm-bridge.js';
+import registry from '../tier-parity-registry.json' with { type: 'json' };
 
 export interface TierParityRow {
   id: string;
@@ -42,7 +42,7 @@ export const COMPUTE_POOL_COVERAGE_OPS = [
 const MATRIX_WASM_OPS = ['multiply'] as const;
 
 const here = dirname(fileURLToPath(import.meta.url));
-const repoRoot = resolve(here, '../..');
+const repoRoot = resolve(here, '../../..');
 
 function requiredTierIds(
   wasmPolicy: Readonly<Record<string, WasmBand>>,

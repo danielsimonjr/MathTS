@@ -5,7 +5,7 @@ import { withAsF64, withAsI32 } from '../../../src/wasm/bridges/common.js';
  * P6-9: `withAsTyped` allocates its managed arrays through core's `allocAsHeader`. The stub
  * AssemblyScript runtime stands in for the binary and logs every call, so the order the bridge
  * relies on (buffer, header, copy-in, body, unpin per allocation, then `heap_reset`) is pinned.
- * `functions/tests/wasm-heap-bounded.test.ts` covers the same path against the real binary.
+ * `functions/tests/wasm/wasm-heap-bounded.test.ts` covers the same path against the real binary.
  */
 
 function makeRuntime() {

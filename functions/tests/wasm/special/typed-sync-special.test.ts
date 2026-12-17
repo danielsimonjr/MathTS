@@ -7,8 +7,8 @@
  * under the shipped policy). For worker threads, use parallelMap.
  */
 import { describe, it, expect } from 'vitest';
-import * as F from '../src/index.js';
-import { WASM_SPECIAL_THRESHOLD } from '../src/wasm/special/wasm-bridge.js';
+import * as F from '../../../src/index.js';
+import { WASM_SPECIAL_THRESHOLD } from '../../../src/wasm/special/wasm-bridge.js';
 
 type Fn = (...args: unknown[]) => unknown;
 const fn = (name: string): Fn => (F as unknown as Record<string, Fn>)[name];

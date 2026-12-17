@@ -102,7 +102,21 @@ def inventory_typed_functions():
     if not typed_dir.exists():
         return result
 
-    for f in sorted([*typed_dir.rglob("*.ts"), ROOT / "arithmetic/src/arith-dispatch/arithmetic.ts", ROOT / "trigonometry/src/trig-dispatch/trigonometry.ts"]):
+    for f in sorted([
+        *typed_dir.rglob("*.ts"),
+        ROOT / "arithmetic/src/arith-dispatch/add-subtract.ts",
+        ROOT / "arithmetic/src/arith-dispatch/multiply-divide-unary.ts",
+        ROOT / "arithmetic/src/arith-dispatch/power-root.ts",
+        ROOT / "arithmetic/src/arith-dispatch/exp-log.ts",
+        ROOT / "arithmetic/src/arith-dispatch/rounding-modular.ts",
+        ROOT / "arithmetic/src/arith-dispatch/hyperbolic.ts",
+        ROOT / "arithmetic/src/arith-dispatch/comparison.ts",
+        ROOT / "arithmetic/src/arith-dispatch/statistical.ts",
+        ROOT / "arithmetic/src/arith-dispatch/matrix-operations.ts",
+        ROOT / "arithmetic/src/arith-dispatch/pool-lifecycle.ts",
+        ROOT / "arithmetic/src/arith-dispatch/operations.ts",
+        ROOT / "trigonometry/src/trig-dispatch/trigonometry.ts",
+    ]):
         if f.name == "index.ts":
             continue
         content = f.read_text(encoding="utf-8", errors="replace")
