@@ -7,8 +7,6 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { callbackArity } from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import type { BridgeDenseMatrix } from './dense-bridge.js';
-import type { BridgeSparseMatrix } from './sparse-bridge.js';
 
 /** Check both row indices before a dense or sparse row swap. */
 export function validateRowSwap(i: number, j: number, size: number[]): void {
@@ -289,7 +287,7 @@ export function inferSize(data: unknown[]): number[] {
 }
 
 /** Both classes use this predicate. The sparse module binds it after both classes exist. */
-export let isBridgeMatrix: (x: unknown) => x is BridgeDenseMatrix | BridgeSparseMatrix;
+export let isBridgeMatrix: (x: unknown) => x is { valueOf(): unknown };
 
 /** Bind the predicate without importing either constructor at runtime. */
 export function registerBridgeCheck(check: typeof isBridgeMatrix): void {
