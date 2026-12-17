@@ -10,7 +10,7 @@ import {
   _selectInitialStep,
   _underflowError,
 } from './stiff.js';
-import type { ForcingFunction, ODEOptions } from './solveODE.js';
+import type { ForcingFunction, ODEOptions } from './types.js';
 
 // ---------------------------------------------------------------------------------------------
 // Radau IIA — 3-stage, order-5, L-stable implicit Runge-Kutta (scipy's `method='Radau'`). scipy

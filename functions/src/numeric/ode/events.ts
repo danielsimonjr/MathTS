@@ -1,6 +1,6 @@
 import { hermiteCubic } from './hermite-cubic.js';
 import { _fArr } from './stiff.js';
-import type { ForcingFunction, ODEOptions, SolveODESolution } from './solveODE.js';
+import type { ForcingFunction, ODEOptions, SolveODESolution } from './types.js';
 
 type ODEEvents = NonNullable<ODEOptions['events']>;
 

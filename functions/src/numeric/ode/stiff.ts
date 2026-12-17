@@ -6,7 +6,7 @@ import {
   odeMaxStepsError,
 } from './step-limit.js';
 import { DenseMatrix, lu, luSolve } from '@danielsimonjr/mathts-matrix';
-import type { ForcingFunction, ODEOptions } from './solveODE.js';
+import type { ForcingFunction, ODEOptions } from './types.js';
 
 /**
  * Inline dense solve of `A·x = b` by Gaussian elimination with partial pivoting (A and b copied,

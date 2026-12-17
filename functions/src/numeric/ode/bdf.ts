@@ -11,7 +11,7 @@ import {
   _selectInitialStep,
   _underflowError,
 } from './stiff.js';
-import type { ForcingFunction, ODEOptions } from './solveODE.js';
+import type { ForcingFunction, ODEOptions } from './types.js';
 
 // ---------------------------------------------------------------------------------------------
 // BDF — variable-order (1–5) variable-step backward differentiation (scipy's default stiff method,
