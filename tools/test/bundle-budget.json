@@ -43,7 +43,7 @@
     "linalg/dist/index.js": 512,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
-    "arithmetic/dist/internal.js": 192512,
+    "arithmetic/dist/internal.js": 196608,
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 256,
     "trigonometry/dist/internal.js": 21504,

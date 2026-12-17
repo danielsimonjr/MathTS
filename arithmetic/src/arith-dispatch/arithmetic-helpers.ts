@@ -40,9 +40,6 @@ import {
   isDenseMatrix,
   isSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-// The leaf closures below read these live bindings only after all operators initialize.
-import { add, subtract, multiply, divide, mod } from './arithmetic.js';
-
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
 // =============================================================================
@@ -679,19 +676,21 @@ function toNested(m: unknown): unknown {
   return typeof t === 'function' ? t.call(m) : m;
 }
 
-// Leaf operations for the element-wise walks above — deferred closures so they
-// resolve the binary `add` / `subtract` / `multiply` at call time (after all are defined).
-export const addOp: ScalarOp = (x, y) => (add as unknown as ScalarOp)(x, y);
-export const subOp: ScalarOp = (x, y) => (subtract as unknown as ScalarOp)(x, y);
-export const mulOp: ScalarOp = (x, y) => (multiply as unknown as ScalarOp)(x, y);
-
 export const addForNumberPath: { fn?: object } = {};
 export const subtractForNumberPath: { fn?: object } = {};
 export const multiplyForNumberPath: { fn?: object } = {};
 export const divideForNumberPath: { fn?: object } = {};
-const divOp: ScalarOp = (x, y) => (divide as unknown as ScalarOp)(x, y);
 export const modForNumberPath: { fn?: object } = {};
-const modOp: ScalarOp = (x, y) => (mod as unknown as ScalarOp)(x, y);
+
+// Leaf operations for the element-wise walks above — deferred closures so they
+// read the binary add / subtract / multiply / divide / mod at call time
+// (after all are defined). Each operator family stores its function on the holder
+// above, so this module does not import the barrel and the split adds no cycle.
+export const addOp: ScalarOp = (x, y) => (addForNumberPath.fn as unknown as ScalarOp)(x, y);
+export const subOp: ScalarOp = (x, y) => (subtractForNumberPath.fn as unknown as ScalarOp)(x, y);
+export const mulOp: ScalarOp = (x, y) => (multiplyForNumberPath.fn as unknown as ScalarOp)(x, y);
+const divOp: ScalarOp = (x, y) => (divideForNumberPath.fn as unknown as ScalarOp)(x, y);
+const modOp: ScalarOp = (x, y) => (modForNumberPath.fn as unknown as ScalarOp)(x, y);
 
 // =============================================================================
 // Scalar x collection signatures
@@ -785,9 +784,9 @@ function divideScalarByCollection(scalar: unknown, collection: unknown): unknown
     isDenseMatrix(collection) &&
     inverse instanceof BridgeDenseMatrix
   ) {
-    return (multiply as unknown as ScalarOp)(scalar, inverse.toNative());
+    return mulOp(scalar, inverse.toNative());
   }
-  return (multiply as unknown as ScalarOp)(scalar, inverse);
+  return mulOp(scalar, inverse);
 }
 
 export const scalarOverCollection: CollectionKernels = {
@@ -854,7 +853,6 @@ function unitAddSub(a: unknown, b: unknown, op: ScalarOp): unknown {
 }
 
 export const unitAdd = (a: unknown, b: unknown): unknown => unitAddSub(a, b, addOp);
-export const unitSub = (a: unknown, b: unknown): unknown =>
-  unitAddSub(a, b, (x, y) => subtract(x, y));
+export const unitSub = (a: unknown, b: unknown): unknown => unitAddSub(a, b, subOp);
 export const unitMul = (a: unknown, b: unknown): unknown => asUnit(a).multiply(b);
 export const unitDiv = (a: unknown, b: unknown): unknown => asUnit(a).divide(b);
