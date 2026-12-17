@@ -2,7 +2,7 @@
  * Smoke + parity oracles for the relocated `Unit` (Unit-merge Phase 1.2).
  *
  * These pin the SAME expected strings/numbers as the functions-package
- * characterization net (`functions/tests/unit-characterization.test.ts`), proving
+ * characterization net (`functions/tests/unit-functions/unit-characterization.test.ts`), proving
  * the core-wired Unit — instantiated from `unitDependencies` (core scalar ops,
  * numeric types, format, config) — behaves identically to the still-in-functions
  * original. If a dependency adapter is subtly wrong (e.g. a broken BigNumber ctor

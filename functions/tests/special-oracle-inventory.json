@@ -52,7 +52,7 @@
     "substring": "mpmath"
   },
   "betainc": {
-    "test": "functions/tests/betainc-order.test.ts",
+    "test": "functions/tests/wasm/special/betainc-order.test.ts",
     "substring": "mpmath"
   },
   "gammaincp": {

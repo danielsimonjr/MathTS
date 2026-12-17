@@ -124,7 +124,7 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'asec(number)': v(
     'equivalent',
     'asec(0) is complex infinity on the cut: native acos(1/0) with the IEEE 1/0 = +inf, C99 ' +
-      'cacos(+inf + 0i) = +0 - i inf (pinned by functions/tests/g08-inverse-special-zero.test.ts); ' +
+      'cacos(+inf + 0i) = +0 - i inf (pinned by functions/tests/trigonometry/g08-inverse-special-zero.test.ts); ' +
       'mathjs gives the other edge, 0 + inf i'
   ),
   'cot(Complex)': POLE_INFINITY,

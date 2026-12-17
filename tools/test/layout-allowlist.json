@@ -51,6 +51,10 @@
       "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
       "paths": ["compat/tests/instance/chain", "core/src/factory-substrate/chain"]
     },
+    "circular": {
+      "reason": "Functions tests mirror the trigonometry factories.",
+      "paths": ["functions/tests/trigonometry/circular", "trigonometry/src/trig-factories/circular"]
+    },
     "collections": {
       "reason": "Core defines and tests collection utilities. Functions tests collection inputs to matrix operations.",
       "paths": [
@@ -109,10 +113,6 @@
     "factories": {
       "reason": "compat's factory and named-export wiring for the mathjs surface and functions' activated mathjs factories are both factory layers, one per package; compat/tests/factories mirrors compat/src/factories and holds its tests.",
       "paths": ["compat/src/factories", "compat/tests/factories", "functions/src/factories"]
-    },
-    "factorization": {
-      "reason": "Tests mirror the factorization implementation.",
-      "paths": ["functions/src/typed/factorization", "functions/tests/factorization"]
     },
     "fixtures": {
       "reason": "Each package owns its test fixtures directory.",
@@ -186,6 +186,20 @@
       "reason": "Two meanings of integration in different trees: functions/src/cas/integration holds the CAS symbolic integration (symbolicIntegral, the shared antiderivatives, the Layer 1 rational-function integrator and the Layer 3 Hermite reduction with Rothstein-Trager); tests/integration holds the repository's cross-package integration tests (section 2 rule 3 of the #2757 plan). One is a calculus concern inside the functions package, the other a test tier at the repository root (#2757 PR #39).",
       "paths": ["functions/src/cas/integration", "tests/integration"]
     },
+    "inverse-circular": {
+      "reason": "Functions tests mirror the trigonometry factories.",
+      "paths": [
+        "functions/tests/trigonometry/inverse-circular",
+        "trigonometry/src/trig-factories/inverse-circular"
+      ]
+    },
+    "inverse-hyperbolic": {
+      "reason": "Functions tests mirror the trigonometry factories.",
+      "paths": [
+        "functions/tests/trigonometry/inverse-hyperbolic",
+        "trigonometry/src/trig-factories/inverse-hyperbolic"
+      ]
+    },
     "linear-algebra": {
       "reason": "compat/src/linear-algebra holds compat's mathjs-compatible linear-algebra adapters (det/inv, lup, qr, eigs, solve, multiply, kron and products) and compat/tests/linear-algebra their tests; functions/src/matrix-functions/linear-algebra holds the native matrix factories cross, kron, pinv, sqrtm and trace (#2757 PR #38). Same domain name, one per package.",
       "paths": [
@@ -241,8 +255,12 @@
       ]
     },
     "parallel": {
-      "reason": "Benchmarks are grouped by the parallel package they measure.",
-      "paths": ["parallel", "tools/benchmark/parallel"]
+      "reason": "The parallel package, benchmarks and reduction tests share the execution model.",
+      "paths": [
+        "functions/tests/statistics/reductions/parallel",
+        "parallel",
+        "tools/benchmark/parallel"
+      ]
     },
     "parity": {
       "reason": "Each package owns its test parity directory, and compat's mathjs parity adapters (one module per parity issue group) group under the same name in its source tree.",
@@ -380,8 +398,12 @@
       ]
     },
     "trigonometry": {
-      "reason": "Top-level trigonometry package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
-      "paths": ["expression/src/embeddedDocs/function/trigonometry", "trigonometry"]
+      "reason": "Functions tests and embedded help mirror the trigonometry package.",
+      "paths": [
+        "expression/src/embeddedDocs/function/trigonometry",
+        "functions/tests/trigonometry",
+        "trigonometry"
+      ]
     },
     "typed-function": {
       "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
