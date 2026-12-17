@@ -1460,7 +1460,7 @@ function _resolveStiffODEArgs(
  * Solve stiff ODE systems.
  *
  * Delegates to the shared L-stable Rosenbrock (ode23s) engine (`rosenbrockSolve`,
- * `functions/src/numeric/ode/solveODE.ts` — the same engine `solveODE(..., {method:'Rosenbrock'})`
+ * `functions/src/numeric/ode/stiff.ts` — the same engine `solveODE(..., {method:'Rosenbrock'})`
  * uses). The previous implementation was fixed-step implicit Euler solved by fixed-point
  * iteration, which cannot converge when `h·|∂f/∂y|` is large — exactly the stiff regime this
  * function targets (71% error on `y'=-15y`; `null`/NaN on the stiff mode of `diag(-1,-1000)`).
