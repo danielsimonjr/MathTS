@@ -724,7 +724,7 @@ function _linearlyImplicitDriver(
  * the result to `tol`, just with more steps). The default maxIter is 1e5 for this reason.
  *
  * Module-level (not factory-nested) so it can be called directly both by `createSolveODE`'s
- * `Rosenbrock` method branch and by `stiffODESolver` (`functions/src/typed/numeric.ts`) — a
+ * `Rosenbrock` method branch and by `stiffODESolver` (`functions/src/typed/numeric/ode.ts`) — a
  * single shared engine instead of two divergent implementations.
  */
 export function rosenbrockSolve(
@@ -1701,7 +1701,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
 
     // odeRmsNorm, _luSolve, _fArr, _fdJacobian, and the Rosenbrock engine itself now live at module
     // scope as `rosenbrockSolve` (below) — they are pure numeric helpers with no factory-scope
-    // dependency, and `stiffODESolver` (functions/src/typed/numeric.ts) needs to call the same
+    // dependency, and `stiffODESolver` (functions/src/typed/numeric/ode.ts) needs to call the same
     // engine directly without depending on this factory instance.
 
     function _rk(rkMethod: RungeKuttaMethod) {
