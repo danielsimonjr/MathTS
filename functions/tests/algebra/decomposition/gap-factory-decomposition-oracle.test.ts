@@ -12,7 +12,7 @@ import { BridgeDenseMatrix } from '@danielsimonjr/mathts-matrix/internal';
  *
  * Writing these oracles surfaced real bugs, all fixed alongside this file:
  *
- *  1. `BridgeDenseMatrix` (the factory-scope `DenseMatrix`, in `matrix-bridge.ts`)
+ *  1. `BridgeDenseMatrix` (the factory-scope `DenseMatrix`, in `dense-bridge.ts`)
  *     lacked the static `_swapRows` the dense `lup` partial-pivoting step calls —
  *     any LU needing a pivot swap threw.
  *  2. `BridgeDenseMatrix.get` accepted only the mathjs array form `get([i,j])`,
