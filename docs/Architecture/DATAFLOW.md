@@ -257,7 +257,7 @@ and keep their own `z < 0` error text. Kelvin ber/bei share one recurrence
 (`term0` and `denom(k)`). Nothing in `functions` loads WASM until `loadWasm()`;
 `functions/src/wasm/policy.ts` keeps most bridges on JS (no Bessel band — Bessel
 stays JS; `lgamma_f64` only for `n >= 1048576`). `normalCDF` still uses `erfc`
-(`normalCDFScalar` in `functions/src/wasm/special/scalars.ts`). Canonical
+(`normalCDFScalar` in `functions/src/wasm/special/log-gamma-dd.ts`). Canonical
 log-gamma is `_lgamma` in that file (reflection uses `abs(sin)`). See
 `docs/Architecture/WASM_ACCELERATION.md` for measured dispatch tiers.
 

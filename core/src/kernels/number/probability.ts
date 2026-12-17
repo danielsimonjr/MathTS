@@ -98,7 +98,7 @@ export const lgammaSeries: number[] = [
  *
  * For `log|Γ(x)|` with `+Infinity` at non-positive integer poles and finite values at
  * negative non-integers (e.g. `lgamma(-0.5) = ln(2√π)`), use the typed `lgamma` export
- * (`_lgamma` in `wasm/special/scalars.ts`).
+ * (`_lgamma` in `wasm/special/log-gamma-dd.ts`).
  */
 export function lgammaNumber(n: number): number {
   if (n < 0) return NaN;
