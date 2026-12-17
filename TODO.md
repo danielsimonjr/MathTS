@@ -491,7 +491,7 @@ formatter.ts` (re-export shims of `core/src/text-format/bignumber-formatter.ts`)
         `functions/typed/numeric.ts` (unreachable, no caller) deleted at root; **independent-by-design**
         `trace`/`diag`/`dotMultiply`/`row`/`column`/`subset` (mathjs-factory vs DenseMatrix typed-op,
         different contracts) allowlisted **with a parity guard**. New
-        `functions/tests/gap-matrix-domain-dedup-parity.test.ts` (16 tests, NumPy oracle + cross-package
+        `functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts` (16 tests, NumPy oracle + cross-package
         parity). Baseline re-seeded 89; `check:duplicates:fast` passes; 0 cycles. **`qr` surfaced as a
         keep-vs-route ADR** (mathjs factory + WASM path vs DenseMatrix primitive — routing would drop both)
         → `docs/Architecture/duplicate-backlog.md` §1. No release warranted (no behavior change / no bug).
@@ -502,7 +502,7 @@ formatter.ts` (re-export shims of `core/src/text-format/bignumber-formatter.ts`)
         (`functions/src/utils/switch.ts` → re-export of canonical `core/src/collections/transpose-2d.ts` via
         `@danielsimonjr/mathts-core/internal`, no cycle; cumsum cast). **Allowlisted the rest** with reasons +
         parity guards where reimplementation: factory-layer scalar/array ops (new
-        `functions/tests/gap-factory-core-parity.test.ts`, functions≡core≡oracle); compat homonyms
+        `functions/tests/matrix-functions/shape/gap-factory-core-parity.test.ts`, functions≡core≡oracle); compat homonyms
         (`zeros`/`ones`/`size`/`matrix`/`identity`/`transpose`/`bignumber`/`fraction`/`sparse`/`complex`/
         constants — `compat/tests/parity-oracle.test.ts` extended); hot-path `is*`/`typeOf`; distinct-by-domain
         (`scatter`/`area`/`histogram`/`line`/`derivative`/`jacobian`/`topologicalSort`/`dispatch`/`get`/`clone`/
@@ -733,7 +733,7 @@ volume}`, scipy-pinned area/volume), **`delaunay`** (2-D Bowyer–Watson, empty-
       NEW public entry (`functions/src/numeric/solveDAE.ts`). Oracle-pinned (scipy has no DAE):
       manufactured/closed-form max abs err 2.35e-7 @ tol1e-9; **constraint residual ≤8.9e-16 over the
       whole trajectory**; reduce-to-ODE cross-check Δ2.13e-7; RC-circuit + vector (non-identity ∂g/∂z)
-      cases. `functions/tests/dae.test.ts` (11 cases). Higher-index/2-D = further extensions.
+      cases. `functions/tests/numeric/ode/dae.test.ts` (11 cases). Higher-index/2-D = further extensions.
       **(3) DDE (delay ODEs). ✅ DONE 2026-07-19 (`solveDDE`).** Constant-delay `y'(t)=f(t,y(t),
 [y(t−τ₁),…])` via the **method of steps**: adaptive **BS23** (Bogacki–Shampine, the `dde23` pair)
   - **cubic-Hermite continuous extension** (dense output) as the history interpolant; step **capped
@@ -2709,7 +2709,7 @@ below are limited to operations that genuinely clear that bar.
 
                           Implementations remain sequential and exported in
                           `functions/src/typed/{interpolation.ts,numeric.ts}`. Strengthened
-                          correctness tests live in `functions/tests/typed-regression.test.ts`
+                          correctness tests live in `functions/tests/numeric/elementwise-and-fitting/typed-regression.test.ts`
                           (clean polynomial recovery, noisy recovery within `1e-6` /
                           `1e-3`, multi-parameter linear models, singular-system error path).
                           The probe is checked in so future re-measurement on different
@@ -3158,7 +3158,7 @@ pursued`** with measured evidence (see also the existing
 - [x] **`polyFit` / `leastSquares` re-validated `deferred`** with
       measured evidence. New probe
       `tools/benchmark/parallel/regression-probe.ts` checked in;
-      8 new tests in `functions/tests/typed-regression.test.ts`.
+      8 new tests in `functions/tests/numeric/elementwise-and-fitting/typed-regression.test.ts`.
 
 - [x] **+12 active files moved from untested → tested** at commit
       `122c590`. Source-file coverage **27.5% → 29.9%** (135/491 →

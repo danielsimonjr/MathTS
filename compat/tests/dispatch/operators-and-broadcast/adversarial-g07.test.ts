@@ -9,7 +9,7 @@ import { pair } from '../../parity/oracle-harness/oracle.js';
  *
  * F3 (Fraction `format` / `2/1`) is owned by G15 (#1721); those rows live there, not here.
  *
- * Native typed logical is asserted in `functions/tests/typed-logical.test.ts`. Compat
+ * Native typed logical is asserted in `functions/tests/logical/typed-logical.test.ts`. Compat
  * `create(all)` is the mathjs 15.3.0 surface (F1/F2/F4). F3 is G15.
  *
  *  F1  `math.nullish` must be element-wise on collections (same implementation as `??`).
