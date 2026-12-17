@@ -1,0 +1,83 @@
+/**
+ * Shared ODE solver option, forcing-function, and solution types.
+ */
+
+import type { MathNumericType, MathArray, Unit } from '../../shared/types.js';
+
+/**
+ * An event function `g(t, y)` whose zero crossings `solveODE` locates. May carry scipy-style
+ * `terminal`/`direction` attributes directly on the function object.
+ *
+ * - `terminal`: `true` (stop at the first crossing), a positive integer (stop after that many
+ *   crossings), or omitted/`false` (record every crossing, never stop).
+ * - `direction`: `+1` (trigger only on `−`→`+` crossings), `−1` (only `+`→`−`), or `0`/omitted
+ *   (either direction).
+ *
+ * The state `y` is passed in the same shape the forcing function receives it (a `number[]` — a
+ * length-1 array for a scalar ODE).
+ */
+interface EventFunction {
+  (t: number, y: number[]): number;
+  terminal?: boolean | number;
+  direction?: number;
+}
+
+/** Object form of an ODE event: the function plus its `terminal`/`direction` attributes. */
+interface EventSpec {
+  event: (t: number, y: number[]) => number;
+  terminal?: boolean | number;
+  direction?: number;
+}
+
+/** One event, or an array of events, accepted by the `events` option. */
+type ODEEvents = EventFunction | EventSpec | Array<EventFunction | EventSpec>;
+
+/**
+ * Options for ODE solver
+ */
+export interface ODEOptions {
+  method?: 'RK23' | 'RK45' | 'Rosenbrock' | 'RODAS' | 'BDF' | 'Radau';
+  /** Finite, strictly positive error tolerance. */
+  tol?: number;
+  firstStep?: number | Unit;
+  minStep?: number | Unit;
+  maxStep?: number | Unit;
+  minDelta?: number;
+  maxDelta?: number;
+  maxIter?: number;
+  /**
+   * Analytic Jacobian ∂fᵢ/∂yⱼ of the forcing function, used by the stiff methods (`Rosenbrock`
+   * and `RODAS`) in place of the default finite-difference Jacobian. Must return an n×n matrix
+   * (n = state dimension). Ignored by the explicit RK23/RK45 methods.
+   */
+  jac?: (t: number, y: number[]) => number[][];
+  /**
+   * Event detection (scipy `solve_ivp`-style). One event function `g(t, y)` or an array of them;
+   * `solveODE` locates each zero crossing between accepted steps and reports it in `tEvents`/
+   * `yEvents`. A `terminal` event stops the integration at its crossing; `direction` filters the
+   * crossing sign. Requires plain-number state (throws otherwise). See {@link EventFunction}.
+   */
+  events?: ODEEvents;
+}
+
+/**
+ * Solution result from ODE solver
+ */
+export interface SolveODESolution<T = unknown> {
+  /** Times of the accepted steps, starting at `tspan[0]`. */
+  t: T[];
+  /** States: `y[i]` is the state vector (length of `y0`) at `t[i]`, so `y.length === t.length`. */
+  y: T[];
+  /** Event crossing times, one array per event function (present only when `events` was given). */
+  tEvents?: number[][];
+  /** Event states, one array per event function, aligned with `tEvents`. */
+  yEvents?: T[][];
+}
+
+/**
+ * Forcing function type for ODE
+ */
+export type ForcingFunction = (
+  t: MathNumericType,
+  y: MathNumericType | MathArray
+) => MathNumericType | MathArray;
