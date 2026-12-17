@@ -5,7 +5,7 @@
  * reuses its shared zpk→transfer-function plumbing (`analogToDigital`,
  * `polyFromRoots`). Matches `scipy.signal` — every coefficient set pinned
  * against `scipy.signal.{cheby1,cheby2,ellip,bilinear,buttord}` (see
- * `functions/tests/iir-design.test.ts`).
+ * `functions/tests/signal/filters/iir-design.test.ts`).
  *
  * The elliptic prototype (`ellipap`) follows Orfanidis, "Lecture Notes on
  * Elliptic Filter Design" (the algorithm scipy itself implements): the filter
@@ -294,7 +294,7 @@ function ellipap(N: number, rp: number, rs: number): AnalogProto {
  * IIR families for a given order. `Wn` is the cutoff (scalar) or `[low, high]`
  * band edges, normalized to Nyquist. Matches `scipy.signal.ellip(N, rp, rs, Wn,
  * btype)` exactly (verified against `scipy.signal` 1.17.1 — see
- * `functions/tests/iir-design.test.ts`); this is a full port of scipy's
+ * `functions/tests/signal/filters/iir-design.test.ts`); this is a full port of scipy's
  * closed-form (nome-based) elliptic design, not an approximation.
  */
 export function ellip(

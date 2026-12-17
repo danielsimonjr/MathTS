@@ -6,7 +6,7 @@
  * Bucket B slice 2 canonical — consolidated from `expression/src/utils/collection.ts`
  * (240 lines) and `functions/src/utils/collection.ts` (237 lines): the two copies
  * were proven functionally IDENTICAL (the line-count delta is comment-only plus one
- * redundant cast; see `functions/tests/dedup-bucketB-equivalence.test.ts`), so
+ * redundant cast; see `functions/tests/shared/dedup-bucketB-equivalence.test.ts`), so
  * every export here is a straight consolidation with no reconciliation needed.
  *
  * `_switch` (2D transpose) is imported from `./transpose-2d.js` — an internal-only copy
