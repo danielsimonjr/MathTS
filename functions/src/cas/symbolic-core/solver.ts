@@ -3,7 +3,7 @@ import { Complex } from '@danielsimonjr/mathts-core';
 import { simplify as factorySimplify } from '../../factories/index.js';
 import { realRoots } from '../../typed/polynomial/real-roots.js';
 import { findRoot } from '../../typed/numeric.js';
-import { type f64, compileAt, evalAt } from './helpers.js';
+import { compileAt, evalAt } from './helpers.js';
 import { partialDerivative } from './calculus.js';
 import {
   solveElementary,
@@ -20,6 +20,9 @@ import {
   toRadicals,
   _casDerivativeOne,
 } from './internal.js';
+
+/** Double-precision numeric value used by the CAS. */
+type f64 = number;
 
 // =============================================================================
 // SOLVER (4 functions)

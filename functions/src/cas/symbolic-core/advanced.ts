@@ -8,11 +8,14 @@ import {
 import { Complex } from '@danielsimonjr/mathts-core';
 import { renderPolynomial } from '../../typed/polynomial/render.js';
 import { gcdNumber } from '@danielsimonjr/mathts-core/internal';
-import { type f64, evalAt, formatCoeff, evalWith, type ParsedNode as MathNode } from './helpers.js';
+import { evalAt, formatCoeff, evalWith, type ParsedNode as MathNode } from './helpers.js';
 import { limit, partialDerivative } from './calculus.js';
 import { hasInseparablePoles } from './transforms.js';
 import { solve, readPolynomial } from './solver.js';
 import { parseTree } from './internal.js';
+
+/** Double-precision numeric value used by the CAS. */
+type f64 = number;
 
 // =============================================================================
 // ADVANCED (8 functions)

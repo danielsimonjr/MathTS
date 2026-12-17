@@ -1,5 +1,5 @@
 import { Complex } from '@danielsimonjr/mathts-core';
-import { casFactorial as factorial, formatCoeff, type f64, evalAt, compileAt } from './helpers.js';
+import { casFactorial as factorial, formatCoeff, evalAt, compileAt } from './helpers.js';
 import { unwrapParens } from './calculus.js';
 import {
   type AstNode,
@@ -14,6 +14,9 @@ import {
   polishRoot,
   inverseLaplaceTransform,
 } from './internal.js';
+
+/** Double-precision numeric value used by the CAS. */
+type f64 = number;
 
 // =============================================================================
 // TRANSFORMS (4 functions)

@@ -7,7 +7,7 @@ import { parseTree, jetCoefficients, _casDerivativeOne } from './internal.js';
 // =============================================================================
 
 /** Double-precision numeric value used by the CAS. */
-export type f64 = number;
+type f64 = number;
 /** Expression node returned by the parser. */
 type MathNode = ReturnType<typeof parse>;
 

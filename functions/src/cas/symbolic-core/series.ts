@@ -1,6 +1,5 @@
 import { Complex } from '@danielsimonjr/mathts-core';
 import {
-  type f64,
   taylorCoefficients,
   buildTerm,
   evalWith,
@@ -8,6 +7,8 @@ import {
   numericalDerivative,
 } from './helpers.js';
 import { partialDerivative } from './calculus.js';
+/** Double-precision numeric value used by the CAS. */
+type f64 = number;
 
 // =============================================================================
 // SERIES (4 functions)

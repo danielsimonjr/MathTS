@@ -1,7 +1,7 @@
 import { renderPolynomial, coefficientTexts } from '../../typed/polynomial/render.js';
 import { quadValue } from '../../numeric/quadrature/adaptive-quad.js';
 import { type VectorField, numericJacobian } from '../../numeric/root-finding/numeric-jacobian.js';
-import { type f64, compileAt, evalAt, numericalDerivative } from './helpers.js';
+import { compileAt, evalAt, numericalDerivative } from './helpers.js';
 import {
   antiderivativeReciprocal,
   type AstNode,
@@ -11,6 +11,9 @@ import {
   powerRuleText,
   _casDerivativeOne,
 } from './internal.js';
+
+/** Double-precision numeric value used by the CAS. */
+type f64 = number;
 
 // =============================================================================
 // CALCULUS (8 functions)
