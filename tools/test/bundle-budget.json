@@ -26,7 +26,7 @@
     "functions/dist/dot.js": 1536,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 2560,
-    "functions/package.json": 4096,
+    "functions/package.json": 4352,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
     "expression/package.json": 2304,

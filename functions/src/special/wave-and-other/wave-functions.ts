@@ -6,7 +6,7 @@
  * These follow the same plain-exported-function pattern as `polylog-struve-kelvin-barnes.ts` and
  * `hypergeometric.ts` — pure real-valued `number -> number` math with no
  * typed-function array/WASM dispatch overloads. Each is oracle-pinned against
- * `mpmath` (dps=30) in `functions/tests/gap-special-wave-oracle.test.ts`.
+ * `mpmath` (dps=30) in `functions/tests/special/wave-and-other/gap-special-wave-oracle.test.ts`.
  *
  * The self-contained complex-arithmetic helpers here (complex log-gamma via
  * Lanczos, and a critical-line Borwein ζ evaluator) exist so these functions

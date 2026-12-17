@@ -2,85 +2,85 @@
   {
     "id": "array_abs_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "array_log10_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "array_sin_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "array_log1p_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "array_cos_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "array_atanh_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "array_log_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "array_sec_ptr",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "WASM_ELEMENTWISE_OPS"
   },
   {
     "id": "fused_chain",
     "tier": "wasm",
-    "test": "functions/tests/typed-elementwise-as-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-elementwise-as-wasm.test.ts",
     "symbol": "elementwiseChainDispatch"
   },
   {
     "id": "poly_fit_f64",
     "tier": "wasm",
-    "test": "functions/tests/typed-cas-fit-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-cas-fit-wasm.test.ts",
     "symbol": "poly_fit_f64"
   },
   {
     "id": "cheb_fit_f64",
     "tier": "wasm",
-    "test": "functions/tests/typed-cas-fit-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-cas-fit-wasm.test.ts",
     "symbol": "cheb_fit_f64"
   },
   {
     "id": "legendre_fit_f64",
     "tier": "wasm",
-    "test": "functions/tests/typed-cas-fit-wasm.test.ts",
+    "test": "functions/tests/wasm/typed-cas-fit-wasm.test.ts",
     "symbol": "legendre_fit_f64"
   },
   {
     "id": "lgamma_f64",
     "tier": "wasm",
-    "test": "functions/tests/special-as-wasm.test.ts",
+    "test": "functions/tests/wasm/special-as-wasm.test.ts",
     "symbol": "lgamma_f64"
   },
   {
     "id": "sort_f64",
     "tier": "wasm",
-    "test": "functions/tests/sort-as-wasm.test.ts",
+    "test": "functions/tests/wasm/sort-as-wasm.test.ts",
     "symbol": "sort_f64"
   },
   {

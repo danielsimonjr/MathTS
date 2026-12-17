@@ -36,7 +36,7 @@ const isCompatSpec = (name, rel) =>
  * `**\/*.browser.test.ts` and `node_modules/**`.
  * @param {string} [packageDir] absolute package directory
  * @param {(name: string, rel: string) => boolean} [accept] the include rule of its config
- * @returns {string[]} slash-separated paths such as `tests/algebra.test.ts`
+ * @returns {string[]} slash-separated paths such as `tests/wasm/poly/algebra.test.ts`
  */
 function collectedSpecs(packageDir = FUNCTIONS_DIR, accept = isFunctionsSpec) {
   /** @type {string[]} */

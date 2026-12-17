@@ -14,7 +14,7 @@ export default defineConfig({
   test: {
     // Calibrated for the CONCURRENT gate. `npm run test` runs EVERY package's
     // suite at once (turbo), each with its own worker pool, so vitest's 5000ms
-    // default is far too tight: measured, functions/tests/special.test.ts takes
+    // default is far too tight: measured, functions/tests/special/wave-and-other/special.test.ts takes
     // ~486ms alone but ~3.3s under that contention. This produced a real,
     // intermittent flake across several packages.
     //

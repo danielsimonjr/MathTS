@@ -1,4 +1,4 @@
-// Worker for tests/nonfinite-inputs.test.ts.
+// Worker for tests/trigonometry/inverse-hyperbolic/nonfinite-inputs.test.ts.
 // It loads the built functions package (dist/index.js) and runs each job in order.
 // Before each call it posts the job, so the parent can name a call that does not return.
 import { parentPort, workerData } from 'node:worker_threads';

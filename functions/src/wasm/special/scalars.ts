@@ -56,7 +56,7 @@ export function cosPiScalar(x: f64): f64 {
 // `lgammaScalar` (the public `lgamma`) and `gammaNonIntegerScalar` evaluate ln|Γ(x)| as an unevaluated sum hi + lo of two doubles
 // (double-double arithmetic: Dekker 1971, Knuth's two-sum), with an absolute error of about
 // 1e-20 + 1e-30·|ln Γ|, and round once at the end, so the result is within one ulp (measured:
-// see `functions/tests/special-gamma-accuracy-1872.test.ts`). The pieces:
+// see `functions/tests/wasm/special/special-gamma-accuracy-1872.test.ts`). The pieces:
 //
 // - ln x (`gammaLnDD`): x = m·2^k with m in [1/√2, √2), ln m = 2·atanh(s), s = (m − 1)/(m + 1),
 //   |s| ≤ 0.1716; s, s² and s²/3 as double-doubles, the remaining series s⁴/5 + … in double.
