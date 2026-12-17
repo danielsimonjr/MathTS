@@ -19,7 +19,7 @@ MathTS ships a **ScalarNode** toolkit: build trees with `createScalarBuilder` (`
 
 ## Running a search
 
-The walkthrough below fits the planted law `x^2 + x` from 20 samples on `[-1, 1]`. The tree is built with `createScalarBuilder` (a formula string is rejected), the data column is generated from that same tree, and `runScalarSearch` consumes the search to its final result. This is the same problem, grammar, seed, and budget as the recorded pin in `functions/tests/scalar-search.test.ts` (`PINNED_ROWS`).
+The walkthrough below fits the planted law `x^2 + x` from 20 samples on `[-1, 1]`. The tree is built with `createScalarBuilder` (a formula string is rejected), the data column is generated from that same tree, and `runScalarSearch` consumes the search to its final result. This is the same problem, grammar, seed, and budget as the recorded pin in `functions/tests/scalar/scalar-search.test.ts` (`PINNED_ROWS`).
 
 ```ts
 import {
@@ -166,7 +166,7 @@ The hall keeps one evaluated tree per `scalarCanonicalKey` at add time: smaller 
 
 ## ScalarNode ↔ expression Node
 
-`scalarToNode` / `nodeToScalar` live in `functions/src/scalar/scalar-node-bridge.ts`. Lowered call names are derived from `SCALAR_FUNCTION_LOWERING` (including `sqrt` and `atan`), so the bridge cannot drift from the builder. A round trip keeps `scalarCanonicalKey`. Natural `log` becomes expression `log(x)`; `log10` stays `log10(x)`. Unary minus is `(-1)*x`. `ParenthesisNode` unwraps; any other node type, including `ConditionalNode`, throws `ScalarBuildError`. `simplifyScalar` does not round-trip through a formula string; `a/(b/c)` and `a·c/b`, and `a·a` and `a²`, share keys after simplify. The pin is `functions/tests/scalar-node-bridge.test.ts`.
+`scalarToNode` / `nodeToScalar` live in `functions/src/scalar/scalar-node-bridge.ts`. Lowered call names are derived from `SCALAR_FUNCTION_LOWERING` (including `sqrt` and `atan`), so the bridge cannot drift from the builder. A round trip keeps `scalarCanonicalKey`. Natural `log` becomes expression `log(x)`; `log10` stays `log10(x)`. Unary minus is `(-1)*x`. `ParenthesisNode` unwraps; any other node type, including `ConditionalNode`, throws `ScalarBuildError`. `simplifyScalar` does not round-trip through a formula string; `a/(b/c)` and `a·c/b`, and `a·a` and `a²`, share keys after simplify. The pin is `functions/tests/scalar/scalar-node-bridge.test.ts`.
 
 `compileScalarGradient`'s row `valid` mask matches `compileScalar` (primal rows only). Non-finite parameter partials store `NaN` in `grad` without dropping the row; `fitScalarParameters` scores on that primal mask and treats non-finite Jacobian entries as a failed optimizer step.
 

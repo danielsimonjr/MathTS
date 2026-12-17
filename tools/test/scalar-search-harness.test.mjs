@@ -18,7 +18,7 @@ import { measurePair, median, nodeBinary, parseArgs } from '../benchmark/scalar-
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Matches `functions/tests/scalar-search.test.ts` PINNED_ROWS — do not edit the test copy. */
+/** Matches `functions/tests/scalar/scalar-search.test.ts` PINNED_ROWS — do not edit the test copy. */
 const TEST_PINNED_ROWS = [
   { complexity: 1, loss: 4.870097681877825, key: '{"k":"s","v":"x"}' },
   {
@@ -84,7 +84,7 @@ describe('parseArgs()', () => {
 });
 
 describe('pinned-rows.json', () => {
-  test('matches the seed-7 contract in functions/tests/scalar-search.test.ts', () => {
+  test('matches the seed-7 contract in functions/tests/scalar/scalar-search.test.ts', () => {
     assert.deepEqual(pinnedFixture.rows, TEST_PINNED_ROWS);
     assert.equal(pinnedFixture.expectedEvaluations, 120);
     assert.equal(pinnedFixture.expectedSeed, 7);

@@ -25,7 +25,7 @@
  * and the sign of DLMF 28.2(vi): the sign at `q = 0`, carried to every real `q` by continuity.
  * That sign is `ce_n(0, q) > 0` and `se_n'(0, q) > 0` for every `q` (see `anchorSign`).
  * Oracle-pinned against `scipy.special` (the installed `mpmath` 1.3.0 lacks the
- * Mathieu family) in `functions/tests/gap-special-mathieu-oracle.test.ts`.
+ * Mathieu family) in `functions/tests/special/wave-and-other/gap-special-mathieu-oracle.test.ts`.
  *
  * These follow the same plain-exported-function pattern as `wave-functions.ts`
  * and `polylog-struve-kelvin-barnes.ts` — pure real-valued `number`-in/`number`-out math.

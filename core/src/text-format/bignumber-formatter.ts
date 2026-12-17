@@ -7,7 +7,7 @@
  * `@danielsimonjr/mathts-core/internal` (see `number.ts`/`object.ts` and the
  * `project-all-libraries-build-on-core` principle). Proven equivalent to both prior copies via a
  * fast-check property harness (`core/tests/helpers/equivalence.ts`) before the redirect —
- * see `functions/tests/dedup-bucketB-equivalence.test.ts`.
+ * see `functions/tests/shared/dedup-bucketB-equivalence.test.ts`.
  *
  * NOTE: exported under aliased names from `internal.ts` (`formatBigNumber`, `toEngineeringBigNumber`,
  * `toExponentialBigNumber`, `toFixedBigNumber`) — `../numeric/number.ts` already publicly exports `format`,

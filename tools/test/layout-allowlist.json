@@ -291,6 +291,7 @@
       "paths": [
         "core/tests/public-api",
         "expression/tests/public-api",
+        "functions/tests/public-api",
         "matrix/tests/public-api",
         "parallel/tests/public-api",
         "plot/tests/public-api"
@@ -324,12 +325,13 @@
       "paths": ["functions/tests/security", "matrix/tests/security"]
     },
     "serialization": {
-      "reason": "compat/src/serialization holds compat's mathjs JSON serialization (JSON type key, reviver, result set); expression/src/node/serialization holds the node-to-text serializers (the LaTeX and MathML helpers behind toTex and toMathML) (#2757 PR #33). Both turn values into text, one per package; each tests folder mirrors its src folder.",
+      "reason": "compat/src/serialization holds compat's mathjs JSON serialization (JSON type key, reviver, result set); expression/src/node/serialization holds the node-to-text serializers (the LaTeX and MathML helpers behind toTex and toMathML) (#2757 PR #33). Functions tests the JSON type key in its serialization folder.",
       "paths": [
         "compat/src/serialization",
         "compat/tests/serialization",
         "expression/src/node/serialization",
-        "expression/tests/node/serialization"
+        "expression/tests/node/serialization",
+        "functions/tests/serialization"
       ]
     },
     "set": {
