@@ -6,7 +6,7 @@ import { Tensor } from '../src/Tensor';
  *
  * This is the single shared implementation for Duplication Audit Cluster H —
  * formerly duplicated in `tensor/src/operations/kron.ts` and
- * `autograd/src/tape.ts` (both now delegate here). `parallel`'s local copy is
+ * `autograd/src/tape/` (both now delegate here). `parallel`'s local copy is
  * retained by design across a dependency boundary; these tests pin the exact
  * row-major contract so any divergence would surface.
  */

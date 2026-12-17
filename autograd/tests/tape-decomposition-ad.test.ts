@@ -13,7 +13,7 @@
  *     eig; equal singular values for SVD) and verify the gradient is finite.
  *
  * The subgradient choice at degeneracies (REL_TOL = 1e-10 masking of the
- * F-matrix denominators) is documented in tape.ts.
+ * F-matrix denominators) is documented in tape/backward-linalg.ts.
  */
 import { describe, it, expect } from 'vitest';
 import { Tensor, tensorEig } from '@danielsimonjr/mathts-tensor';
