@@ -189,17 +189,17 @@ function digammaScalar(x: f64): f64 {
 
 // ---------------------------------------------------------------------------
 // Bessel J0/J1/Y0/Y1 scalars (besselHankelReal, besselJYTemme, besselJ*Series/besselY*Series and
-// besselJ0/J1/Y0/Y1/J/Y scalars) live in ../wasm/special/scalars.ts — single
+// besselJ0/J1/Y0/Y1/J/Y scalars) live in ../wasm/special/bessel.ts — single
 // source of truth shared with the WASM-bridge JS fallbacks. They stay
 // self-contained (inlined literals) so kernelSource can serialize them.
 // ---------------------------------------------------------------------------
 
 // Modified Bessel K_nu for a real order: `besselKScalar` and `besselKReal` in
-// ../wasm/special/scalars.ts, next to the negative-order I that needs them. A kernel serializes a
+// ../wasm/special/gamma-beta.ts, next to the negative-order I that needs them. A kernel serializes a
 // function with its source, so a scalar must call its helpers in its own module.
 
 // Complete elliptic integrals K(m) and E(m) — ellipticKScalar /
-// ellipticECompleteScalar — live in ../wasm/special/scalars.ts (shared with the
+// ellipticECompleteScalar — live in ../wasm/special/elliptic.ts (shared with the
 // WASM-bridge JS fallbacks). The 2-arg Simpson form below is special.ts-only.
 
 /** Incomplete elliptic integral of the second kind E(phi, m) via Simpson's rule. */
@@ -578,7 +578,7 @@ function fresnelCScalar(x: f64): f64 {
 }
 
 // Airy scalars airyUCoeffs / airyAsymPQ / airyAiScalar / airyBiScalar live
-// in ../wasm/special/scalars.ts (shared with the WASM-bridge JS fallbacks).
+// in ../wasm/special/airy.ts (shared with the WASM-bridge JS fallbacks).
 
 /** Fresnel sine integral S(x). */
 function fresnelSScalar(x: f64): f64 {
