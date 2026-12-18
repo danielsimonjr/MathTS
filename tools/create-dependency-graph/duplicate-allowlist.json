@@ -235,7 +235,7 @@
     {
       "names": ["CholeskyResult"],
       "filesGlob": [
-        "functions/src/typed/matrix-ops.ts",
+        "functions/src/typed/matrix-ops/decompositions.ts",
         "matrix/src/operations/triangular/cholesky.ts"
       ],
       "reason": "functions' L is a plain number[][]; matrix's L is a DenseMatrix instance \u2014 different representations for different consumers. 2026-07 type-dedup pass."
@@ -352,7 +352,7 @@
     {
       "names": ["pinv", "lowRankApprox", "singularValues", "normFro", "cond"],
       "filesGlob": ["matrix/src/operations/svd/svd.ts", "matrix/src/operations/svd/pinv.ts"],
-      "reason": "dispatch-variant: the functions typed wrapper (functions/src/typed/matrix-ops.ts) is a `mathTyped(...)` registration that routes to these matrix-package SVD/pinv primitives (matrixCond/matrixPinv/matrixSingularValues/matrixLowRankApprox/matrixNormFro), verified by reading the call chain \u2014 the matrix package owns the single canonical body, so there is no second implementation to drift (native-accel pattern, project-two-decomposition-layers-prefer-matrix). The functions definer is auto-tagged DISPATCH_VARIANT; only these matrix PLAIN primitives need allowlisting. `cond`'s former shadowed power-iteration body in functions/src/typed/numeric.ts was removed (dead/unreachable) in the same slice. 2026-07 dedup campaign, matrix-domain routing slice."
+      "reason": "dispatch-variant: the functions typed wrapper (functions/src/typed/matrix-ops/svd-derived.ts) is a `mathTyped(...)` registration that routes to these matrix-package SVD/pinv primitives (matrixCond/matrixPinv/matrixSingularValues/matrixLowRankApprox/matrixNormFro), verified by reading the call chain \u2014 the matrix package owns the single canonical body, so there is no second implementation to drift (native-accel pattern, project-two-decomposition-layers-prefer-matrix). The functions definer is auto-tagged DISPATCH_VARIANT; only these matrix PLAIN primitives need allowlisting. `cond`'s former shadowed power-iteration body in functions/src/typed/numeric.ts was removed (dead/unreachable) in the same slice. 2026-07 dedup campaign, matrix-domain routing slice."
     },
     {
       "names": ["matrixExpm", "matrixLogm", "matrixSqrtm"],
@@ -361,15 +361,15 @@
         "matrix/src/operations/matrix-function/logm.ts",
         "matrix/src/operations/matrix-function/sqrtm.ts"
       ],
-      "reason": "dispatch-variant: functions/src/typed/matrix-ops.ts `mathTyped` wrappers route to these matrix-package DenseMatrix primitives (matrixExpm/matrixLogm/matrixSqrtm, imported and called directly, verified by call chain). Matrix owns the canonical body; the functions definer is auto-tagged DISPATCH_VARIANT. 2026-07 dedup campaign, matrix-domain routing slice."
+      "reason": "dispatch-variant: functions/src/typed/matrix-ops/matrix-functions.ts `mathTyped` wrappers route to these matrix-package DenseMatrix primitives (matrixExpm/matrixLogm/matrixSqrtm, imported and called directly, verified by call chain). Matrix owns the canonical body; the functions definer is auto-tagged DISPATCH_VARIANT. 2026-07 dedup campaign, matrix-domain routing slice."
     },
     {
       "names": ["cholesky"],
       "filesGlob": [
         "matrix/src/operations/triangular/cholesky.ts",
-        "functions/src/typed/matrix-ops.ts"
+        "functions/src/typed/matrix-ops/decompositions.ts"
       ],
-      "reason": "matrix/src/operations/triangular/cholesky.ts is the canonical, oracle-pinned DenseMatrix Cholesky primitive. functions/src/typed/matrix-ops.ts's `number[][]` cholesky was an independent body; it now ROUTES to the matrix primitive (native-accel, project-two-decomposition-layers-prefer-matrix), keeping only a symmetry pre-check (the matrix primitive reads the lower triangle only, so it would silently accept asymmetric input this surface must reject) and converting DenseMatrix\u2192number[][] for its contract. Pre-routing NumPy audit (np.linalg.cholesky over an SPD corpus) confirmed BOTH bodies were already correct to full double precision \u2014 no bug. Guarded by functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts (NumPy oracle + functions\u2261matrix parity). 2026-07 dedup campaign, matrix-domain routing slice."
+      "reason": "matrix/src/operations/triangular/cholesky.ts is the canonical, oracle-pinned DenseMatrix Cholesky primitive. functions/src/typed/matrix-ops/decompositions.ts's `number[][]` cholesky was an independent body; it now ROUTES to the matrix primitive (native-accel, project-two-decomposition-layers-prefer-matrix), keeping only a symmetry pre-check (the matrix primitive reads the lower triangle only, so it would silently accept asymmetric input this surface must reject) and converting DenseMatrix\u2192number[][] for its contract. Pre-routing NumPy audit (np.linalg.cholesky over an SPD corpus) confirmed BOTH bodies were already correct to full double precision \u2014 no bug. Guarded by functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts (NumPy oracle + functions\u2261matrix parity). 2026-07 dedup campaign, matrix-domain routing slice."
     },
     {
       "names": ["trace", "diag"],
@@ -474,7 +474,7 @@
     {
       "names": ["norm2"],
       "filesGlob": ["core/src/numeric/stable.ts", "matrix/src/operations/svd/svd.ts"],
-      "reason": "same name, different function: core/src/numeric/stable.ts's norm2(xs: ArrayLike<number>) is the stable vector 2-norm (pairwise); matrix/src/operations/svd/svd.ts's norm2(matrix, options) is the matrix spectral 2-norm (largest singular value). functions/src/typed/matrix-ops.ts is the auto-tagged DISPATCH_VARIANT. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: core/src/numeric/stable.ts's norm2(xs: ArrayLike<number>) is the stable vector 2-norm (pairwise); matrix/src/operations/svd/svd.ts's norm2(matrix, options) is the matrix spectral 2-norm (largest singular value). functions/src/typed/matrix-ops/svd-derived.ts is the auto-tagged DISPATCH_VARIANT. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["round", "fix", "equal", "compareText"],
@@ -489,7 +489,7 @@
     {
       "names": ["area"],
       "filesGlob": ["plot/src/charts/marks2d.ts"],
-      "reason": "same name, different function: plot/src/charts/marks2d.ts's area emits an SVG area-chart mark; functions/src/typed/geometry.ts's area (left canonical) computes the polygon/triangle area (shoelace). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: plot/src/charts/marks2d.ts's area emits an SVG area-chart mark; functions/src/typed/shapes/extended.ts's area (left canonical) computes the polygon/triangle area (shoelace). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["histogram"],
@@ -509,7 +509,7 @@
     {
       "names": ["topologicalSort"],
       "filesGlob": ["workbook/src/document/graph.ts"],
-      "reason": "same name, different function: workbook/src/document/graph.ts topo-sorts a Map<string, DependencyNode> (cell dependency graph); functions/src/typed/graph.ts (left canonical) runs Kahn's algorithm over a number[][] adjacency list. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: workbook/src/document/graph.ts topo-sorts a Map<string, DependencyNode> (cell dependency graph); functions/src/typed/networks/algorithms.ts (left canonical) runs Kahn's algorithm over a number[][] adjacency list. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["dispatch"],
