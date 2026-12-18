@@ -327,7 +327,7 @@ describe('Bessel edge cases', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Section 4 — Integration: typed/special.ts array overloads
+// Section 4 — Integration: typed/special/bessel.ts array overloads
 // ---------------------------------------------------------------------------
 
 describe('typed/special.ts bessel array overloads use bridge', () => {

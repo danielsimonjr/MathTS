@@ -3,7 +3,7 @@
  *
  * Promotes genuinely-missing exports from the activated `probability/` layer that
  * are not already surfaced by `typed/distributions.ts` (PDF/PMF/CDF/entropy) or
- * `typed/special.ts` (erf, beta, bessel, …).
+ * `typed/special/` (erf, beta, bessel, …).
  *
  * After dedup audit (2026-05-24):
  *

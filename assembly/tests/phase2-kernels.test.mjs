@@ -117,7 +117,7 @@ function linspace(lo, hi, n) {
 //   - simple Math.* for the transcendentals (the bridge / typed defns)
 //   - sec/csc/cot: 1/Math.cos, 1/Math.sin, 1/Math.tan
 //     (trigonometry/src/trig-dispatch/trigonometry.ts)
-//   - erfc: validated continued-fraction scalar (typed/special.ts)
+//   - erfc: validated continued-fraction scalar (wasm/special/log-gamma-dd.ts)
 // ---------------------------------------------------------------------------
 function _erfSeries(a) {
   const c = 2 / Math.sqrt(Math.PI);

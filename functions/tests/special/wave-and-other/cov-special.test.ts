@@ -1,5 +1,5 @@
 /**
- * Coverage tests for functions/src/typed/special.ts.
+ * Coverage tests for functions/src/typed/special/.
  *
  * Targets branches the existing special / special-extended suites miss:
  *   - the large-|x| asymptotic branches of the Bessel J/Y/I/K functions,

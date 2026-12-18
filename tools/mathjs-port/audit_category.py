@@ -23,7 +23,15 @@ from rlm_query import llm_query  # noqa: E402
 
 # Map mathjs category dir -> MathTS typed/<file>.ts (one or many)
 CATEGORY_MAP = {
-    "special": ["functions/src/typed/special.ts"],
+    "special": [
+        "functions/src/typed/special.ts",
+        "functions/src/typed/special/bessel.ts",
+        "functions/src/typed/special/carlson.ts",
+        "functions/src/typed/special/elliptic.ts",
+        "functions/src/typed/special/error-beta-gamma.ts",
+        "functions/src/typed/special/lambert-integrals-airy.ts",
+        "functions/src/typed/special/orthogonal-polynomials.ts",
+    ],
     "signal": ["functions/src/typed/signal.ts"],
     "statistics": ["functions/src/typed/statistics.ts", "functions/src/typed/hypothesis.ts", "functions/src/typed/distributions.ts", "functions/src/typed/dist-objects.ts"],
     "numeric": ["functions/src/typed/numeric.ts", "functions/src/typed/integration.ts", "functions/src/typed/interpolation.ts"],
