@@ -513,8 +513,8 @@
     },
     {
       "names": ["dispatch"],
-      "filesGlob": ["workbook/src/cli.ts"],
-      "reason": "same name, different function: workbook/src/cli.ts's dispatch(argv) is the CLI command router; parallel/src/strategies/threshold.ts's dispatch (left canonical) selects a parallel execution strategy. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["workbook/src/cli/dispatch.ts"],
+      "reason": "same name, different function: workbook/src/cli/dispatch.ts's dispatch(argv) is the CLI command router; parallel/src/strategies/threshold.ts's dispatch (left canonical) selects a parallel execution strategy. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["shouldParallelize"],
@@ -860,7 +860,7 @@
         "compat/src/types/config-types.ts",
         "core/src/numeric/number.ts",
         "core/src/types/unit/unit-types.ts",
-        "functions/src/typed/dist-objects.ts"
+        "functions/src/typed/dist-objects/types.ts"
       ],
       "reason": "compat/src/types/config-types.ts declares the mathjs 15.3.0 consumer shapes (types/index.d.ts) under the public compat names. core FormatOptions has no fraction key, core CreateUnitOptions is only override, core UnitComponent.prefix is PrefixDef, and functions Distribution is a pdf/cdf object. Those native types stay as other packages use them (Refs #2484)."
     },

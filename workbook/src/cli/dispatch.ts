@@ -1,0 +1,139 @@
+import { VERSION } from '../document/contract.js';
+import { type CommandResult } from './types.js';
+import { jsonEnvelope } from './helpers.js';
+import { runCommand } from './run.js';
+import { validateCommand } from './validate.js';
+import { describeCommand } from './describe.js';
+import { capabilitiesCommand, templatesCommand, functionsCommand } from './info.js';
+import { metaCommand } from './meta.js';
+import { exportCommand } from './export.js';
+import { serveCommand } from './server.js';
+import { graphCommand } from './graph.js';
+import { stripCommand } from './strip.js';
+import { newCommand } from './new.js';
+import { importCommand } from './import.js';
+import { cellCommand } from './cell.js';
+
+const HELP = `
+mtsw - MathTS Workbook CLI
+
+Usage:
+  mtsw run <file> [-c <id>] [-v] [--json] [--write] [--timeout <ms>]
+                 [--expect-hash <sha256>]
+                                            Execute a workbook (or one cell + its
+                                            deps with -c/--cell). -v: events,
+                                            --json: machine output, --write: persist
+                                            outputs back to the file. --timeout runs
+                                            the whole workbook in a worker thread and
+                                            kills it (WorkbookTimeoutError) if it
+                                            exceeds the budget — a runaway cell can't
+                                            hang the process. Incompatible with -c/-v.
+                                            --expect-hash refuses to run unless the
+                                            file's SHA-256 matches (optimistic lock).
+  mtsw describe <file> [--json]             Structured document model (cells, graph)
+  mtsw validate <file> [--json]             Validate structure (ids, deps, cycles)
+  mtsw graph <file> [-f mermaid|dot]        Print the dependency graph
+  mtsw strip <file> [-w|--write]            Strip outputs (stdout, or -w to rewrite)
+  mtsw new <name> [-t basic|empty|chart] [--empty] [-o <path>] [--force]
+                                            Scaffold a new workbook (-o for any path)
+  mtsw import [<file>] [-o out.mtsw] [--json]
+                                            Build a .mtsw from a JSON/YAML doc
+                                            ({metadata,cells:[{id,type,content,dependsOn}]};
+                                            file or stdin; stdout if no -o)
+  mtsw capabilities [--json]                Engine version + feature flags
+  mtsw templates [--json]                   List scaffold templates
+  mtsw cell <verb> <file> ...               Edit cells (atomic, in-place):
+      cell add <file> --type <t> --id <id> [--content <s> | --content-file <p|->]
+                                  [--depends-on a,b] [--before|--after <id> | --at <n>]
+      cell edit <file> <id> [--content <s> | --content-file <p|->] [--type <t>] [--depends-on a,b]
+      cell rm <file> <id> [--force]         (--force detaches dependents)
+      cell move <file> <id> (--before|--after <id> | --at <n>)
+      cell rename <file> <oldId> <newId>
+      (any cell verb accepts --json and --dry-run)
+  mtsw functions [--json]                    List functions/constants cells can call
+  mtsw meta get <file> [--json]             Show workbook metadata
+  mtsw meta set <file> [--title s] [--author s] [--description s] [--tags a,b]
+  mtsw export <file> [--format html|tex|json|pdf|ipynb] [--fragment] [-o out] [--no-run]
+                                            Render to a self-contained HTML or LaTeX
+                                            document (MathML/TikZ equations + charts,
+                                            no external deps), a Jupyter notebook
+                                            (nbformat v4, default extension .ipynb), a
+                                            PDF (requires -o), or emit the executed
+                                            run report as JSON. --fragment (tex only)
+                                            omits the preamble for \\input; --no-run is
+                                            incompatible with --format json.
+  mtsw serve [<file>]                        JSON-RPC over stdio (persistent session
+                                            w/ streaming events + incremental run)
+
+Options:
+  -h, --help     Show this help
+  -V, --version  Show version
+
+Notes:
+  --json output is a single envelope on stdout: { schemaVersion, command, ok,
+  data, problems }. The envelope is emitted even on failure; exit code mirrors
+  'ok' (GUI clients should read 'ok', not the exit code).
+  Writes (run --write, strip -w, new) are atomic but drop YAML comments / key
+  order. Dependency scope is direct-only (non-transitive); cell ids must be
+  valid identifiers ([A-Za-z_][A-Za-z0-9_]*).
+`.trimStart();
+
+/**
+ * Route argv to a command handler. Pure — returns a CommandResult.
+ */
+export async function dispatch(argv: string[]): Promise<CommandResult> {
+  if (argv.length === 0 || argv.includes('-h') || argv.includes('--help')) {
+    return { stdout: HELP, stderr: '', exitCode: 0 };
+  }
+  if (argv.includes('-V') || argv.includes('--version')) {
+    return { stdout: `mtsw version ${VERSION}`, stderr: '', exitCode: 0 };
+  }
+
+  const [command, ...rest] = argv;
+  try {
+    switch (command) {
+      case 'run':
+        return await runCommand(rest);
+      case 'validate':
+        return validateCommand(rest);
+      case 'graph':
+        return graphCommand(rest);
+      case 'describe':
+        return describeCommand(rest);
+      case 'strip':
+        return stripCommand(rest);
+      case 'new':
+        return newCommand(rest);
+      case 'capabilities':
+        return capabilitiesCommand(rest);
+      case 'templates':
+        return templatesCommand(rest);
+      case 'cell':
+        return cellCommand(rest);
+      case 'functions':
+        return functionsCommand(rest);
+      case 'meta':
+        return metaCommand(rest);
+      case 'import':
+        return importCommand(rest);
+      case 'export':
+        return exportCommand(rest);
+      case 'serve':
+        return serveCommand();
+      default:
+        return { stdout: '', stderr: `Unknown command: ${command}\n${HELP}`, exitCode: 1 };
+    }
+  } catch (error) {
+    // Defense-in-depth: handlers shouldn't throw, but if one does, still honor
+    // the envelope contract when --json was requested.
+    const message = error instanceof Error ? error.message : String(error);
+    if (rest.includes('--json')) {
+      return {
+        stdout: jsonEnvelope(command, false, null, [`Internal error: ${message}`]),
+        stderr: '',
+        exitCode: 1,
+      };
+    }
+    return { stdout: '', stderr: `Internal error: ${message}`, exitCode: 1 };
+  }
+}
