@@ -489,7 +489,7 @@
     {
       "names": ["area"],
       "filesGlob": ["plot/src/charts/marks2d.ts"],
-      "reason": "same name, different function: plot/src/charts/marks2d.ts's area emits an SVG area-chart mark; functions/src/typed/geometry.ts's area (left canonical) computes the polygon/triangle area (shoelace). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: plot/src/charts/marks2d.ts's area emits an SVG area-chart mark; functions/src/typed/shapes/extended.ts's area (left canonical) computes the polygon/triangle area (shoelace). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["histogram"],
@@ -509,7 +509,7 @@
     {
       "names": ["topologicalSort"],
       "filesGlob": ["workbook/src/document/graph.ts"],
-      "reason": "same name, different function: workbook/src/document/graph.ts topo-sorts a Map<string, DependencyNode> (cell dependency graph); functions/src/typed/graph.ts (left canonical) runs Kahn's algorithm over a number[][] adjacency list. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: workbook/src/document/graph.ts topo-sorts a Map<string, DependencyNode> (cell dependency graph); functions/src/typed/networks/algorithms.ts (left canonical) runs Kahn's algorithm over a number[][] adjacency list. Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["dispatch"],
