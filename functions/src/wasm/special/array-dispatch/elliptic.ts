@@ -377,7 +377,7 @@ export function ellipticPiIncompleteScalar(n: number, phi: number, m: number): n
 // WASM dispatch helpers — Carlson R-forms (Slice 6.4)
 //
 // Multi-array AS kernels use the managed typed-array calling convention (same
-// function signatures as the AS exports in assembly/src/array-kernels/special.ts), marshalled
+// function signatures as the AS exports in assembly/src/array-kernels/specfun/elliptic-carlson.ts), marshalled
 // via the shared `withAsF64` helper.
 // ---------------------------------------------------------------------------
 

@@ -17,7 +17,7 @@
  *      `node tools/benchmark/wasm/run-node.mjs opt-in`), call the AS managed kernel.
  *   2. Otherwise run the pure-JS implementation (including when the module is loaded).
  *
- * AS parity (Slice 4.9): `assembly/src/array-kernels/special.ts` implements the Bessel/Y and
+ * AS parity (Slice 4.9): `assembly/src/array-kernels/specfun/` implements the Bessel/Y and
  *   lgamma/elliptic kernels with the same algorithms, validated ≤1e-12 vs the JS
  *   reference. (Airy was the last holdout — its AS asymptotic series needed the
  *   Phase 6 truncation cap, after which AS vs JS agree to ≈4e-16; see the note

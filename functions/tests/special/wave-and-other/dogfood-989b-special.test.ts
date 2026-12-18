@@ -77,12 +77,14 @@ describe('three-term recurrences refuse an order above the limit (#989)', () => 
   it('the AS kernels hold the same limits as utils/limits.ts (#1113)', () => {
     // The AS source cannot import limits.ts, so it holds its own copies of the literals.
     const literal = (file: string, name: string): number => {
+      // The array barrel re-exports the Bessel kernels. Read their constants at the definition.
+      const source = file === 'array-kernels/special.ts' ? 'array-kernels/specfun/bessel.ts' : file;
       const text = readFileSync(
-        new URL(`../../../../assembly/src/${file}`, import.meta.url),
+        new URL(`../../../../assembly/src/${source}`, import.meta.url),
         'utf8'
       );
       const m = new RegExp(`const ${name}: f64 = ([0-9.e+-]+);`).exec(text);
-      if (!m) throw new Error(`${name} not found in assembly/src/${file}`);
+      if (!m) throw new Error(`${name} not found in assembly/src/${source}`);
       return Number(m[1]);
     };
     expect(literal('array-kernels/special.ts', '_BESSEL_J_MAX_SWEEP')).toBe(MAX_BESSEL_J_SWEEP);
