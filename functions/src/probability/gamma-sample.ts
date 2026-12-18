@@ -1,7 +1,7 @@
 /**
  * Shared RNG-driven Gamma / standard-normal variate generators.
  *
- * Extracted so the distribution objects (`typed/dist-objects.ts`) and the
+ * Extracted so the distribution objects (`typed/dist-objects/random.ts`) and the
  * multivariate samplers (`statistics/distributions/multivariate-sampling.ts`) share ONE
  * Marsaglia & Tsang gamma implementation rather than each carrying a copy.
  */

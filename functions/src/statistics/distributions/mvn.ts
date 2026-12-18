@@ -3,7 +3,7 @@
  * (`mvnSample`) (Stats-breadth chunk).
  *
  * `mvnPdf` is a thin, dimension-flexible wrapper over the existing
- * `multivariateNormal` distribution object (`typed/dist-objects.ts`) — no
+ * `multivariateNormal` distribution object (`typed/dist-objects/multivariate-normal.ts`) — no
  * density math is duplicated. `mvnSample` reuses the existing public
  * `cholesky` factorization (`typed/matrix-ops.ts`, `Σ = LLᵀ`) and draws
  * `x = μ + L·z` for standard normal `z`, using the package's existing
