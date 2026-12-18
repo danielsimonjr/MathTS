@@ -21,7 +21,7 @@ function polyToDenseFillOracle(p: Poly): number[] {
   return dense;
 }
 
-/** Mirrors `trimPoly` in `algebra.ts` (exact trailing zeros only). */
+/** Mirrors `trimPoly` in `algebra/polynomial-cas.ts` (exact trailing zeros only). */
 function trimPolyExactOracle(coeffs: number[]): number[] {
   let end = coeffs.length - 1;
   while (end > 0 && coeffs[end] === 0) end--;

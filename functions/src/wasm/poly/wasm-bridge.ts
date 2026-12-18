@@ -50,7 +50,7 @@ export const WASM_POLY_THRESHOLD = 256;
  * Canonical O(n·m) coefficient convolution on `Float64Array` operands.
  *
  * Not public API — consumed by {@link polyMulDispatch} and `polymul`'s small path
- * in `typed/algebra.ts`. Returns untrimmed coefficients (high-end zeros retained).
+ * in `typed/algebra/polynomial-cas.ts`. Returns untrimmed coefficients (high-end zeros retained).
  */
 export function polyMulJS(a: Float64Array, b: Float64Array): Float64Array {
   if (a.length === 0 || b.length === 0) return new Float64Array([0]);

@@ -5,8 +5,11 @@
  * of univariate integer-coefficient polynomials.
  */
 
-import { expand, factor, variables } from '../algebra.js';
+import { expand, factor, variables } from '../algebra/operations.js';
+import { collapseIdenticalFactors } from '../algebra/repeated-factors.js';
 import { polyFromExpression, polyToDenseCoefficients } from './ideal.js';
+
+export { collapseIdenticalFactors };
 
 /**
  * `factor` enumerates every divisor of each integer coefficient (`divisorsOf`).
@@ -30,19 +33,6 @@ function smallIntegerPolynomial(expr: string, variable: string): boolean {
   return dense.every(
     (c) => Number.isFinite(c) && Number.isInteger(c) && Math.abs(c) <= MAX_ABS_COEFF
   );
-}
-
-/** Collapse `(expr)*(expr)` → `(expr)^2`, including chained products. */
-export function collapseIdenticalFactors(expr: string): string {
-  let prev = '';
-  let r = expr.trim();
-  while (r !== prev) {
-    prev = r;
-    r = r.replace(/\(([^()]+)\)\s*\*\s*\(\1\)/g, '($1)^2');
-    const m = r.match(/^(\w+)\s*\*\s*\1$/);
-    if (m) r = `${m[1]}^2`;
-  }
-  return r;
 }
 
 /**
