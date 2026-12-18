@@ -21,6 +21,11 @@ import {
 import { Index } from './named-index.js';
 import { resolveReshapeShape } from './reshape-shape.js';
 import { slice as sliceTensor, type SliceRange } from './operations/slice.js';
+import { broadcastShape, broadcastOp } from './broadcasting.js';
+import { reduceAxes } from './reductions.js';
+import { einsum, type EinsumSpec } from './einsum.js';
+
+export type { EinsumSpec } from './einsum.js';
 
 /** Optional row-major view metadata (default: offset 0, C-contiguous strides). */
 export interface TensorStorage {
@@ -37,18 +42,6 @@ export type TensorDtype = 'float64';
  * docs/Architecture/duplicate-symbols.json.
  */
 export type NestedArray = CoreNestedArray<number>;
-
-/**
- * Describes an einsum contraction for `Tensor.einsum`: contracted axis pairs and output (free) axes.
- * Each contraction pair names two operand axes that must have the same size, or `einsum` throws.
- * Every axis of an operand with rank >= 1 must occur in the spec, or `einsum` throws.
- */
-export interface EinsumSpec {
-  readonly contractions: ReadonlyArray<{
-    readonly pair: readonly [readonly [number, number], readonly [number, number]];
-  }>;
-  readonly free: ReadonlyArray<{ readonly operand: number; readonly axis: number }>;
-}
 
 const TAPED_OPS: ReadonlySet<string> = new Set([
   'add',
@@ -629,28 +622,7 @@ export class Tensor {
    * Throws with message including both shape arrays on incompatibility.
    */
   static broadcastShape(a: ReadonlyArray<number>, b: ReadonlyArray<number>): number[] {
-    const rank = Math.max(a.length, b.length);
-    const out = new Array<number>(rank);
-    for (let i = 0; i < rank; i++) {
-      // right-align: index from right
-      const ai = a.length - rank + i;
-      const bi = b.length - rank + i;
-      const da = ai >= 0 ? a[ai] : 1;
-      const db = bi >= 0 ? b[bi] : 1;
-      if (da === db) {
-        out[i] = da;
-      } else if (da === 1) {
-        out[i] = db;
-      } else if (db === 1) {
-        out[i] = da;
-      } else {
-        throw new Error(
-          `shapes [${a}] and [${b}] cannot be broadcast: ` +
-            `dimension mismatch ${da} vs ${db} at axis ${i} of the aligned shape`
-        );
-      }
-    }
-    return out;
+    return broadcastShape(a, b);
   }
 
   /**
@@ -664,50 +636,7 @@ export class Tensor {
     _opName: string,
     f: (x: number, y: number) => number
   ): Tensor {
-    const outShape = Tensor.broadcastShape(a.shape, b.shape);
-    const rank = outShape.length;
-    const outSize = Tensor.sizeOf(outShape);
-    const aStrides = Tensor.rowMajorStrides(a.shape);
-    const bStrides = Tensor.rowMajorStrides(b.shape);
-
-    // Effective strides for broadcasting: if the dimension in the original
-    // shape is 1 (or the rank is shorter), the stride becomes 0 so repeated
-    // index accesses return the same element.
-    const aRankOffset = rank - a.shape.length;
-    const bRankOffset = rank - b.shape.length;
-    const aEffStrides = new Array<number>(rank).fill(0);
-    const bEffStrides = new Array<number>(rank).fill(0);
-    for (let i = 0; i < rank; i++) {
-      const ai = i - aRankOffset;
-      if (ai >= 0 && a.shape[ai] !== 1) {
-        aEffStrides[i] = aStrides[ai];
-      }
-      const bi = i - bRankOffset;
-      if (bi >= 0 && b.shape[bi] !== 1) {
-        bEffStrides[i] = bStrides[bi];
-      }
-    }
-
-    const aData = a.data;
-    const bData = b.data;
-    const out = new Float64Array(outSize);
-    const coords = new Array<number>(rank).fill(0);
-    for (let n = 0; n < outSize; n++) {
-      // compute flat indices for a and b from broadcast coords
-      let aFlat = 0;
-      let bFlat = 0;
-      for (let k = 0; k < rank; k++) {
-        aFlat += coords[k] * aEffStrides[k];
-        bFlat += coords[k] * bEffStrides[k];
-      }
-      out[n] = f(aData[aFlat], bData[bFlat]);
-      // increment coords (row-major)
-      for (let k = rank - 1; k >= 0; k--) {
-        if (++coords[k] < outShape[k]) break;
-        coords[k] = 0;
-      }
-    }
-    return new Tensor(outShape, out);
+    return broadcastOp(Tensor, a, b, _opName, f);
   }
 
   // -------------------------------------------------------------------------
@@ -728,96 +657,7 @@ export class Tensor {
     combine: (acc: number, val: number) => number,
     finalise?: (acc: number, count: number) => number
   ): Tensor {
-    const rank = this.shape.length;
-    const axisSet = new Set(axes);
-
-    // Validate axes
-    for (const ax of axes) {
-      if (!Number.isInteger(ax) || ax < 0 || ax >= rank) {
-        throw new Error(`Tensor.reduce: axis ${ax} out of range for rank-${rank} tensor`);
-      }
-    }
-    if (axisSet.size !== axes.length) {
-      throw new Error(`Tensor.reduce: duplicate axes in [${axes}]`);
-    }
-
-    // Build output shape
-    const outShape: number[] = [];
-    for (let k = 0; k < rank; k++) {
-      if (axisSet.has(k)) {
-        if (keepDims) outShape.push(1);
-        // else omit this axis
-      } else {
-        outShape.push(this.shape[k]);
-      }
-    }
-
-    // How many elements are in the reduced axes?
-    const reduceCount = axes.reduce((prod, ax) => prod * this.shape[ax], 1);
-
-    const outSize = Tensor.sizeOf(outShape);
-    const out = new Float64Array(outSize).fill(init);
-    const outStrides = Tensor.rowMajorStrides(outShape.length > 0 ? outShape : [1]);
-
-    // Per-input-axis contribution to the output offset (0 for reduced axes),
-    // computed once; the odometer below then tracks outFlat incrementally.
-    const contrib = new Array<number>(rank).fill(0);
-    {
-      let outDim = 0;
-      for (let k = 0; k < rank; k++) {
-        if (axisSet.has(k)) {
-          if (keepDims) outDim++;
-        } else {
-          contrib[k] = outStrides[outDim];
-          outDim++;
-        }
-      }
-    }
-
-    // Iterate over all input elements (row-major odometer)
-    const inCoords = new Array<number>(rank).fill(0);
-    const inSize = this.data.length;
-    const data = this.data;
-    let outFlat = 0;
-    for (let n = 0; n < inSize; n++) {
-      out[outFlat] = combine(out[outFlat], data[n]);
-      for (let k = rank - 1; k >= 0; k--) {
-        if (++inCoords[k] < this.shape[k]) {
-          outFlat += contrib[k];
-          break;
-        }
-        outFlat -= contrib[k] * (this.shape[k] - 1);
-        inCoords[k] = 0;
-      }
-    }
-
-    if (finalise !== undefined) {
-      for (let i = 0; i < out.length; i++) {
-        out[i] = finalise(out[i], reduceCount);
-      }
-    }
-
-    // Propagate axisLabels: keep labels for surviving axes only.
-    // With keepDims=true the reduced axes become length-1 slots in outShape,
-    // but we have no label for those slots — so we drop axisLabels entirely
-    // when keepDims is true (the count would not match the output rank).
-    // Without keepDims: carry the surviving labels iff there are any.
-    let resultLabels: ReadonlyArray<Index> | undefined;
-    if (!keepDims && this.axisLabels !== undefined) {
-      const surviving: Index[] = [];
-      for (let k = 0; k < rank; k++) {
-        if (!axisSet.has(k)) {
-          surviving.push(this.axisLabels[k]);
-        }
-      }
-      // Only attach labels when they cover all surviving axes (all non-reduced axes
-      // had labels) — i.e. surviving.length === outShape.length.
-      if (surviving.length === outShape.length) {
-        resultLabels = surviving;
-      }
-    }
-
-    return new Tensor(outShape, out, resultLabels);
+    return reduceAxes(Tensor, this, axes, keepDims, init, combine, finalise);
   }
 
   // -------------------------------------------------------------------------
@@ -1174,116 +1014,7 @@ export class Tensor {
   }
 
   static einsum(spec: EinsumSpec, ...operands: Tensor[]): Tensor {
-    const nOps = operands.length;
-    const seenRefs = new Set<string>();
-    const checkRef = (what: string, operand: number, axis: number): void => {
-      if (!Number.isInteger(operand) || operand < 0 || operand >= nOps) {
-        throw new Error(
-          `Tensor.einsum: ${what} references operand ${operand}, but only ${nOps} operand(s) were given`
-        );
-      }
-      const rank = operands[operand].shape.length;
-      if (!Number.isInteger(axis) || axis < 0 || axis >= rank) {
-        throw new Error(
-          `Tensor.einsum: ${what} references axis ${axis} of operand ${operand}, which has rank ${rank}`
-        );
-      }
-      const ref = operand + ':' + axis;
-      if (seenRefs.has(ref)) {
-        throw new Error(
-          `Tensor.einsum: ${what} references axis ${axis} of operand ${operand} a second time; each operand axis may appear once`
-        );
-      }
-      seenRefs.add(ref);
-    };
-    spec.free.forEach((fa, v) => checkRef(`free[${v}]`, fa.operand, fa.axis));
-    spec.contractions.forEach((c, v) => {
-      checkRef(`contractions[${v}] (first)`, c.pair[0][0], c.pair[0][1]);
-      checkRef(`contractions[${v}] (second)`, c.pair[1][0], c.pair[1][1]);
-    });
-
-    const inStrides = operands.map((o) => Tensor.rowMajorStrides(o.shape));
-    const freeSizes = spec.free.map((fa) => operands[fa.operand].shape[fa.axis]);
-    const contractSizes = spec.contractions.map((c) => {
-      const [[oa, axa], [ob, axb]] = c.pair;
-      const sa = operands[oa].shape[axa];
-      const sb = operands[ob].shape[axb];
-      if (sa !== sb) {
-        throw new Error(`Tensor.einsum: contraction pair size mismatch`);
-      }
-      return sa;
-    });
-    const out = new Float64Array(Tensor.sizeOf(freeSizes));
-    // Guard (mirrors Float64ReferenceEngine): every rank-≥1 operand axis must
-    // be referenced by the spec. Rank-0 operands are allowed and contribute a
-    // scalar factor.
-    for (let o = 0; o < nOps; o++) {
-      if (operands[o].shape.length === 0) continue;
-      const covered = new Set<number>();
-      spec.free.forEach((fa) => {
-        if (fa.operand === o) covered.add(fa.axis);
-      });
-      spec.contractions.forEach((c) => {
-        const [[oa, axa], [ob, axb]] = c.pair;
-        if (oa === o) covered.add(axa);
-        if (ob === o) covered.add(axb);
-      });
-      if (covered.size !== operands[o].shape.length) {
-        throw new Error(`Tensor.einsum: operand ${o} has axes not referenced by the spec`);
-      }
-    }
-
-    // Per-operand offset contribution of one step along each free / contracted
-    // variable, computed once so the loops below advance offsets incrementally.
-    const nFree = freeSizes.length;
-    const nCon = contractSizes.length;
-    const freeContrib: number[][] = operands.map(() => new Array<number>(nFree).fill(0));
-    const conContrib: number[][] = operands.map(() => new Array<number>(nCon).fill(0));
-    spec.free.forEach((fa, v) => {
-      freeContrib[fa.operand][v] += inStrides[fa.operand][fa.axis];
-    });
-    spec.contractions.forEach((c, v) => {
-      const [[oa, axa], [ob, axb]] = c.pair;
-      conContrib[oa][v] += inStrides[oa][axa];
-      conContrib[ob][v] += inStrides[ob][axb];
-    });
-
-    const outSize = out.length;
-    const conSize = Tensor.sizeOf(contractSizes);
-    const datas = operands.map((o) => o.data);
-    const base = new Array<number>(nOps).fill(0);
-    const cur = new Array<number>(nOps).fill(0);
-    const freeCoords = new Array<number>(nFree).fill(0);
-    const conCoords = new Array<number>(nCon).fill(0);
-
-    for (let outN = 0; outN < outSize; outN++) {
-      for (let o = 0; o < nOps; o++) cur[o] = base[o];
-      conCoords.fill(0);
-      let acc = 0;
-      for (let cn = 0; cn < conSize; cn++) {
-        let product = 1;
-        for (let o = 0; o < nOps; o++) product *= datas[o][cur[o]];
-        acc += product;
-        for (let k = nCon - 1; k >= 0; k--) {
-          if (++conCoords[k] < contractSizes[k]) {
-            for (let o = 0; o < nOps; o++) cur[o] += conContrib[o][k];
-            break;
-          }
-          for (let o = 0; o < nOps; o++) cur[o] -= conContrib[o][k] * (contractSizes[k] - 1);
-          conCoords[k] = 0;
-        }
-      }
-      out[outN] = acc;
-      for (let k = nFree - 1; k >= 0; k--) {
-        if (++freeCoords[k] < freeSizes[k]) {
-          for (let o = 0; o < nOps; o++) base[o] += freeContrib[o][k];
-          break;
-        }
-        for (let o = 0; o < nOps; o++) base[o] -= freeContrib[o][k] * (freeSizes[k] - 1);
-        freeCoords[k] = 0;
-      }
-    }
-    return new Tensor(freeSizes, out);
+    return einsum(Tensor, spec, operands);
   }
 
   // -------------------------------------------------------------------------
