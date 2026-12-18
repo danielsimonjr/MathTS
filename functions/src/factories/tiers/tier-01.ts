@@ -127,7 +127,7 @@ export const map = createMap(factoryScope as Parameters<typeof createMap>[0]);
 export const size = arithmeticFactories.size;
 export const squeeze = createSqueeze(factoryScope as Parameters<typeof createSqueeze>[0]);
 
-// lgamma superseded by typed/special.ts (WASM-backed); kept internal for factoryScope wiring
+// lgamma superseded by typed/special/error-beta-gamma.ts (WASM-backed); kept internal for factoryScope wiring
 const lgamma = createLgamma(factoryScope as Parameters<typeof createLgamma>[0]);
 const pickRandom = createPickRandom(factoryScope as Parameters<typeof createPickRandom>[0]);
 const random = createRandom(factoryScope as Parameters<typeof createRandom>[0]);

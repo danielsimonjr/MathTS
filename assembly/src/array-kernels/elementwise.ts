@@ -18,12 +18,12 @@
  *
  * For abs/sin/cos/exp/log the math mirrors the managed `array_<op>` impls in
  * ops/array.ts exactly (bit-identical). For erfc the validated continued-fraction
- * scalar is ported from functions/src/typed/special.ts (`erfcScalar`), NOT the
+ * scalar is ported from functions/src/wasm/special/log-gamma-dd.ts (`erfcScalar`), NOT the
  * cheap Abramowitz-&-Stegun rational (~1.5e-7) in functions/src/wasm/special.
  */
 
 // ---------------------------------------------------------------------------
-// erfc — validated continued-fraction scalar (port of typed/special.ts).
+// erfc — validated continued-fraction scalar (port of wasm/special/log-gamma-dd.ts).
 //
 // _erfSeries: erf(|a|) by Maclaurin series (machine-accurate for a <~ 2).
 // _erfcCF:    erfc(a>0) via A&S 7.1.14 continued fraction (modified Lentz);

@@ -12,7 +12,7 @@ import {
 // ---------------------------------------------------------------------------
 
 // The element-wise JS fallbacks below delegate to the canonical scalars in
-// functions/src/wasm/special/ (shared with typed/special.ts), so
+// functions/src/wasm/special/ (shared with typed/special/bessel.ts), so
 // the ≥-threshold array fallback can never numerically diverge from the scalar
 // / sub-threshold path.
 

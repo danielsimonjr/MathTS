@@ -2,7 +2,7 @@
  * Canonical special-function scalar implementations.
  *
  * Single source of truth for the special-function scalars that are needed by
- * BOTH the typed dispatch surface (`functions/src/typed/special.ts`) and the
+ * BOTH the typed dispatch surface (`functions/src/typed/special/`) and the
  * WASM dispatch bridge JS fallbacks (`functions/src/wasm/special/array-dispatch/`).
  * Previously each of these scalars existed in two near-identical copies, so a
  * numeric fix to one could silently diverge `f(x)` (scalar / sub-threshold path)
@@ -12,7 +12,7 @@
  *   Every function in these modules is a standalone declaration that references
  *   ONLY `Math.*`, its own arguments, and other declarations included in the worker
  *   kernel (including the standalone sinPiScalar from core). No module-level constants.
- *   This is required because `typed/special.ts` serializes these into self-contained worker
+ *   This is required because `typed/special/` serializes these into self-contained worker
  *   kernels via `Function.prototype.toString()` (the worker `eval`s the text in
  *   an isolated context — see `kernelSource` / `packages/workerpool/src/worker.ts`).
  *   Numeric constants are therefore inlined as literals:
