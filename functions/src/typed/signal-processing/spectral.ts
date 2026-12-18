@@ -1,5 +1,6 @@
 import { signalVectorFunction, unaryVectorTransform } from '../../shared/vector-transform.js';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
+import { nextPowerOf2, resolvePsdFrameLength } from './helpers.js';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
@@ -13,24 +14,6 @@ import { windowFunction } from './windows.js';
 type f64 = number;
 /** 32-bit signed integer */
 type i32 = number;
-
-/**
- * Frame length for a PSD or spectrogram call. An explicit length is used as given and validated.
- * A defaulted one is 256 clamped to the signal length, as `scipy.signal.welch` clamps
- * `nperseg`. An empty signal keeps the 256 default, so it still returns an empty result.
- */
-function resolvePsdFrameLength(signalLength: i32, requested: i32 | undefined): i32 {
-  if (requested !== undefined) return requested;
-  return signalLength === 0 ? 256 : Math.min(256, signalLength);
-}
-
-/**
- * Next power of 2
- */
-function nextPowerOf2(n: i32): i32 {
-  if (n <= 1) return 1;
-  return Math.pow(2, Math.ceil(Math.log2(n))) as i32;
-}
 
 // =============================================================================
 // 2D FFT

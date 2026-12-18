@@ -6,6 +6,7 @@ import { fftGpuDispatch } from '../../gpu-kernels/fft-gpu.js';
 import { implicitGpuAllowed } from '../../gpu-kernels/implicit.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { mapBinaryF64 } from '../fast-paths/parallel-map.js';
+import { nextPowerOf2 } from './helpers.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
@@ -21,14 +22,6 @@ type i32 = number;
  */
 function isPowerOf2(n: i32): boolean {
   return n > 0 && (n & (n - 1)) === 0;
-}
-
-/**
- * Next power of 2
- */
-function nextPowerOf2(n: i32): i32 {
-  if (n <= 1) return 1;
-  return Math.pow(2, Math.ceil(Math.log2(n))) as i32;
 }
 
 // =============================================================================

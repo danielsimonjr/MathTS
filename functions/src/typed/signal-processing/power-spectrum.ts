@@ -1,4 +1,5 @@
 import { signalVectorFunction } from '../../shared/vector-transform.js';
+import { resolvePsdFrameLength } from './helpers.js';
 import {
   windowFunctionCore,
   type SpectralSegmentOptions,
@@ -40,16 +41,6 @@ function assertPsdFrameLength(
       `${name}: frameLength must be at least 2 (got ${frameLength}); a defaulted frameLength is min(256, signal length)`
     );
   }
-}
-
-/**
- * Frame length for a PSD or spectrogram call. An explicit length is used as given and validated.
- * A defaulted one is 256 clamped to the signal length, as `scipy.signal.welch` clamps
- * `nperseg`. An empty signal keeps the 256 default, so it still returns an empty result.
- */
-function resolvePsdFrameLength(signalLength: i32, requested: i32 | undefined): i32 {
-  if (requested !== undefined) return requested;
-  return signalLength === 0 ? 256 : Math.min(256, signalLength);
 }
 
 /**
