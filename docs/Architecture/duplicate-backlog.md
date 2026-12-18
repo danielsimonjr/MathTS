@@ -44,12 +44,12 @@ as a keep-vs-route design call for Daniel (see below).
 
 - **(a) Already dispatch-variants — ALLOWLISTED the matrix primitive.** `pinv`, `singularValues`,
   `normFro`, `lowRankApprox`, `matrixExpm`, `matrixLogm`, `matrixSqrtm`, and `cond`: the
-  `functions/src/typed/matrix-ops.ts` `mathTyped(...)` wrappers were verified (call chain read) to route
+  `functions/src/typed/matrix-ops/svd-derived.ts` and `functions/src/typed/matrix-ops/matrix-functions.ts` `mathTyped(...)` wrappers were verified (call chain read) to route
   to the matrix-package primitives (`matrixCond`/`matrixPinv`/`matrixSingularValues`/… in
   `matrix/src/operations/{svd,pinv,expm,logm,sqrtm}.ts`). Matrix owns the single canonical body → no
   drift → allowlisted as `dispatch-variant`.
 - **(b) Genuine independent body, routed to the matrix primitive.** `cholesky`: the
-  `functions/src/typed/matrix-ops.ts` `number[][]` body now delegates to the matrix DenseMatrix
+  `functions/src/typed/matrix-ops/decompositions.ts` `number[][]` body now delegates to the matrix DenseMatrix
   primitive (native-accel), keeping only a symmetry pre-check + DenseMatrix→`number[][]` conversion.
   Pre-routing NumPy audit (`np.linalg.cholesky`, SPD corpus) confirmed BOTH bodies were already correct
   to full double precision — **no bug found**. Guarded by
@@ -88,7 +88,7 @@ Names: `qr`, `cholesky`, `cond`, `pinv`, `trace`, `diag`, `row`, `column`, `subs
 
 - **Already dispatch-variants** (a thin `functions` `mathTyped('X', {...})` wrapper that delegates to the
   canonical `matrix` primitive it imports): `normFro`, `pinv`, `lowRankApprox`, `singularValues`,
-  `matrixExpm` (and the matrix-ops `cond`) in `functions/src/typed/matrix-ops.ts` import
+  `matrixExpm` (and the matrix-ops `cond`) in `functions/src/typed/matrix-ops/svd-derived.ts` and `functions/src/typed/matrix-ops/matrix-functions.ts` import
   `matrixNormFro`/`matrixLowRankApprox`/`matrixSingularValues`/`matrixExpmPrimitive`/… and just call them;
   the `matrix/typed-operations.ts` group (`trace`/`diag`/`row`/`column`/`subset`/`dotMultiply`) is likewise
   the typed surface over `matrix`'s own operations. These are **not** copy-paste bodies — they are the
@@ -99,11 +99,11 @@ the matrix primitive` reason (once each is spot-verified to actually delegate, p
   **NOT** done in this slice — the compat/bitwise/fft slice explicitly scoped the matrix-domain set out to
   keep the parity-guard discipline focused.
 - **Genuine independent bodies** (real consolidation candidates, not just re-tagging):
-  - `cholesky` — `functions/src/typed/matrix-ops.ts` carries its **own** `number[][]` Cholesky (`export
+  - `cholesky` — `functions/src/typed/matrix-ops/decompositions.ts` carries its **own** `number[][]` Cholesky (`export
 function cholesky`), distinct from `matrix/src/operations/triangular/cholesky.ts`'s `DenseMatrix`-based one (the
     two `CholeskyResult` shapes are already allowlisted as different representations). Route the `functions`
     surface to the matrix primitive (accel pattern) rather than maintaining two factorizations.
-  - `cond` — **three** definers: `functions/src/typed/matrix-ops.ts` (`mathTyped`, delegates to
+  - `cond` — **three** definers: `functions/src/typed/matrix-ops/svd-derived.ts` (`mathTyped`, delegates to
     `matrix` svd) **and** `functions/src/typed/numeric.ts` (`export function cond(A: number[][]): f64`, an
     independent body) **and** `matrix/src/operations/svd/svd.ts`. The two `functions`-internal `cond`s are a
     real intra-package duplication to reconcile first.
