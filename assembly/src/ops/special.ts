@@ -8,7 +8,7 @@ const EULER: f64 = 0.5772156649015329;
 // --- Orthogonal polynomials -------------------------------------------------
 
 // These kernels follow chebyshevTScalar, hermiteHScalar, laguerreLScalar and legendrePScalar
-// in functions/src/typed/special.ts: a non-finite order gives NaN, a NaN x gives NaN, a value
+// in functions/src/typed/special/orthogonal-polynomials.ts: a non-finite order gives NaN, a NaN x gives NaN, a value
 // that leaves the double range is the signed Infinity of the leading term (never NaN), and an
 // order above the family limit of functions/src/shared/limits.ts aborts (the binding throws an
 // `Error`; the message names the function), where the JS scalar throws a RangeError.
@@ -20,7 +20,7 @@ const EULER: f64 = 0.5772156649015329;
 // aborts where JS computes. No bridge calls these kernels.
 const _ORDER_MAX_I32: f64 = 2147483646.0;
 const _ORDER_MAX_LAGUERRE: f64 = 1000000000.0;
-// 2^600 and 2^-600, as the scalars of functions/src/typed/special.ts compute them.
+// 2^600 and 2^-600, as the scalars of functions/src/typed/special/orthogonal-polynomials.ts compute them.
 const _SCALE_BIG: f64 = 4.149515568880993e180;
 const _SCALE_SMALL: f64 = 2.409919865102884e-181;
 

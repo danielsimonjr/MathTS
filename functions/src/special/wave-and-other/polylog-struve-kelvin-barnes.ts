@@ -1,12 +1,12 @@
 /* eslint-disable no-loss-of-precision -- the Glaisher-Kinkelin constant (Barnes
    G asymptotic expansion) is written at full precision and rounds to the
-   nearest IEEE-754 double, matching the pattern in typed/special.ts. */
+   nearest IEEE-754 double, matching the pattern in typed/special/. */
 /**
  * Niche special functions: polylogarithm, Struve H/L, Kelvin ber/bei (order
  * 0), and the Barnes G-function.
  *
  * These are lower-traffic special functions with narrower validity domains
- * than the Bessel/Airy/elliptic families in `typed/special.ts`. They follow
+ * than the Bessel/Airy/elliptic families in `typed/special/`. They follow
  * the same plain-exported-function pattern as `hypergeometric.ts` and
  * `polygamma-orthopoly.ts` — pure `number -> number` (or `number, number ->
  * number`) math, no typed-function array/WASM dispatch overloads.

@@ -327,10 +327,10 @@ describe('Bessel edge cases', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Section 4 — Integration: typed/special.ts array overloads
+// Section 4 — Integration: typed/special/bessel.ts array overloads
 // ---------------------------------------------------------------------------
 
-describe('typed/special.ts bessel array overloads use bridge', () => {
+describe('typed/special/bessel.ts bessel array overloads use bridge', () => {
   // Import the typed functions to exercise the besselJ0 / besselJ1 etc.
   // typed-function wrappers which delegate to the bridge above threshold.
   // We only test the synchronous overload path; the parallel path is

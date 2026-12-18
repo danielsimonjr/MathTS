@@ -1,0 +1,349 @@
+/* eslint-disable no-loss-of-precision -- special-function math constants (Airy, etc.)
+   are written at full precision and round to the nearest IEEE-754 double. */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
+import { kernelSource } from '../fast-paths/parallel-map.js';
+import {
+  MAX_CHEBYSHEV_ORDER,
+  MAX_LAGUERRE_ORDER,
+  MAX_RECURRENCE_ORDER,
+  assertArrayWork,
+} from '../../shared/limits.js';
+import { numberLiteral, type registerWorkerKernels } from '../fast-paths/worker-kernels.js';
+
+/** 64-bit float (default for decimals) */
+type f64 = number;
+
+/** Chebyshev polynomial of the first kind T_n(x). */
+function chebyshevTScalar(n: f64, x: f64): f64 {
+  // A non-finite order has no defined value, and the recurrence below would never end.
+  if (!Number.isFinite(n)) return NaN;
+  const ni = Math.round(n);
+  if (ni === 0) return 1;
+  if (ni === 1) return x;
+  // The scalar is serialized into worker kernels, so it cannot import the shared limit.
+  // chebyshevT has its own limit: one step is cheaper (chebyshevT(3.5e9, 0.5) took 17.5 s).
+  if (ni > 4000000000) {
+    throw new RangeError(`chebyshevT: n = ${ni} exceeds the supported maximum of 4000000000`);
+  }
+  let prev = 1,
+    curr = x;
+  for (let k = 2; k <= ni; k++) {
+    let next = 2 * x * curr - prev;
+    if (!Number.isFinite(next)) {
+      // The product 2 x T_{k-1} is about twice the result, so it can leave the range one step
+      // before T_k does. 2 (x T_{k-1} - prev / 2) is the same value (scaling by 2 is exact) with
+      // no such intermediate. It is computed only here, so every finite result keeps its bits.
+      next = 2 * (x * curr - 0.5 * prev);
+      if (Number.isNaN(next)) return NaN;
+      // For |x| > 1, |T_k(x)| grows with k and T_k(x) has the sign (-1)^k when x < -1, so the
+      // first overflow decides the result. A further step would compute Infinity - Infinity.
+      if (!Number.isFinite(next)) return x < 0 && ni % 2 === 1 ? -Infinity : Infinity;
+    }
+    prev = curr;
+    curr = next;
+  }
+  return curr;
+}
+
+/**
+ * Certify a signed overflow, or return NaN to leave the answer to the recurrence.
+ * For u = exp(-x²/2) H_n(x), u'' + q²u = 0 with q² = 2n + 1 - x².
+ * In phase coordinates (u, u'/q), the radius is nondecreasing for x >= 0 and
+ * the phase derivative differs from q by at most |q'/q|/2. Its integrated
+ * error is log(q(0)/q(x))/2. At this order the initial radius exceeds 2^4000,
+ * so any certified nonzero normalized component above the smallest double
+ * is larger than the overflow threshold after restoring the radius.
+ */
+function hermiteOverflow(n: f64, x: f64): f64 {
+  if (n < 1024 || Number.isNaN(x)) return NaN;
+  const ax = Math.abs(x);
+  const odd = n % 2 === 1;
+  const k2 = 2 * n + 1;
+  const k = Math.sqrt(k2);
+  if (ax >= k) {
+    // The Jacobi matrix bounds every Hermite root by sqrt(2(n-1)).
+    // Pairing opposite roots gives factors x² - root² >= 3 here.
+    return odd && x < 0 ? -Infinity : Infinity;
+  }
+  if (odd && ax === 0) return 0;
+  const fraction = ax / k;
+  const error = -0.25 * Math.log1p(-fraction * fraction);
+  if (error >= 1) return NaN;
+  const q = Math.sqrt((k - ax) * (k + ax));
+  const phase = (k2 * Math.asin(fraction) + ax * q) / 2;
+  const wave = odd ? Math.sin(phase) : Math.cos(phase);
+  const roundoff = 1.7763568394002505e-15 * phase;
+  if (Math.abs(wave) <= error + roundoff + 5e-324) return NaN;
+  const sign = Math.floor(n / 2) % 2 === 0 ? wave : -wave;
+  return sign < 0 !== (odd && x < 0) ? -Infinity : Infinity;
+}
+
+/** Hermite polynomial H_n(x) (physicist's convention). */
+function hermiteHScalar(n: f64, x: f64): f64 {
+  // A non-finite order has no defined value, and the recurrence below would never end.
+  if (!Number.isFinite(n) || n < 0) return NaN;
+  const ni = Math.round(n);
+  if (ni === 0) return 1;
+  if (ni === 1) return 2 * x;
+  // The scalar is serialized into worker kernels, so it cannot import the shared limit.
+  // The literal is MAX_RECURRENCE_ORDER of shared/limits.ts. The values leave the double range
+  // after a few hundred steps, but the sign of H_n(x) oscillates with n (H_1000(1.5) < 0 and
+  // H_1001(1.5) < 0 with H_300(10) > 0), so the recurrence runs to the end on a rescaled copy.
+  if (ni > 2500000000) {
+    throw new RangeError(`hermiteH: n = ${ni} exceeds the supported maximum of 2500000000`);
+  }
+  const certified = hermiteOverflow(ni, x);
+  if (!Number.isNaN(certified)) return certified;
+  if (Number.isNaN(x)) return NaN;
+  // Close to a zero or turning point the phase bound can be inconclusive.
+  if (ni > 10000000) {
+    throw new RangeError('hermiteH: uncertified overflow requires degree at most 10000000');
+  }
+  // Scaling by a power of 2 is exact. `curr` stays at or below 2^600 after each step, so a step
+  // leaves the range only when |x| is above about 2^422 (or infinite); the true value is then the
+  // leading term (2 x)^n, with its sign. `e` counts the scales: H_n(x) = curr * 2^(600 e).
+  const big = Math.pow(2, 600);
+  const small = Math.pow(2, -600);
+  let prev = 1,
+    curr = 2 * x,
+    e = 0;
+  for (let k = 2; k <= ni; k++) {
+    const next = 2 * x * curr - 2 * (k - 1) * prev;
+    if (Number.isNaN(next)) return NaN;
+    if (!Number.isFinite(next)) return x < 0 && ni % 2 === 1 ? -Infinity : Infinity;
+    prev = curr;
+    curr = next;
+    if (Math.abs(curr) > big) {
+      prev *= small;
+      curr *= small;
+      e++;
+    }
+  }
+  // Scale back in steps: the value is +-Infinity (with the sign of the scaled recurrence) when it
+  // is out of range. There is no shortcut "e >= 2 gives Infinity": H_1001(0) is exactly 0.
+  for (let i = 0; i < e && curr !== 0 && Number.isFinite(curr); i++) curr *= big;
+  return curr;
+}
+
+/** Laguerre polynomial L_n(x). */
+function laguerreLScalar(n: f64, x: f64): f64 {
+  // A non-finite order has no defined value, and the recurrence below would never end.
+  if (!Number.isFinite(n)) return NaN;
+  const ni = Math.round(n);
+  if (ni === 0) return 1;
+  if (ni === 1) return 1 - x;
+  // The scalar is serialized into worker kernels, so it cannot import the shared limit.
+  // The literal is MAX_LAGUERRE_ORDER of shared/limits.ts.
+  if (ni > 1000000000) {
+    throw new RangeError(`laguerreL: n = ${ni} exceeds the supported maximum of 1000000000`);
+  }
+  // Rescaled recurrence (see hermiteHScalar): the values overflow and their sign oscillates with
+  // n (L_1001(3000) < 0 and L_2000(3000) > 0). The numerator (2k - 1 - x) L_{k-1} is about k times
+  // the result, so it overflowed before the result did.
+  const big = Math.pow(2, 600);
+  const small = Math.pow(2, -600);
+  let prev = 1,
+    curr = 1 - x,
+    e = 0;
+  for (let k = 2; k <= ni; k++) {
+    const next = ((2 * k - 1 - x) * curr - (k - 1) * prev) / k;
+    if (Number.isNaN(next)) return NaN;
+    // A step out of range means |x| above about 2^422: the value is the leading term
+    // (-x)^n / n! with its sign.
+    if (!Number.isFinite(next)) return x > 0 && ni % 2 === 1 ? -Infinity : Infinity;
+    prev = curr;
+    curr = next;
+    if (Math.abs(curr) > big) {
+      prev *= small;
+      curr *= small;
+      e++;
+    }
+  }
+  for (let i = 0; i < e && curr !== 0 && Number.isFinite(curr); i++) curr *= big;
+  return curr;
+}
+
+/** Legendre polynomial P_n(x). */
+function legendrePScalar(n: f64, x: f64): f64 {
+  // A non-finite order has no defined value, and the recurrence below would never end.
+  if (!Number.isFinite(n)) return NaN;
+  const ni = Math.round(n);
+  if (ni === 0) return 1;
+  if (ni === 1) return x;
+  // The scalar is serialized into worker kernels, so it cannot import the shared limit.
+  if (ni > 2500000000) {
+    throw new RangeError(`legendreP: n = ${ni} exceeds the supported maximum of 2500000000`);
+  }
+  let prev = 1,
+    curr = x;
+  for (let k = 2; k <= ni; k++) {
+    let next = ((2 * k - 1) * x * curr - (k - 1) * prev) / k;
+    if (!Number.isFinite(next)) {
+      // The numerator (2k - 1) x P_{k-1} is about k times the result, so it can leave the range
+      // before P_k does (legendreP(741, 1.5) gave NaN). x P_{k-1} + ((k - 1) / k) (x P_{k-1} - prev)
+      // is the same value with no such intermediate. It is computed only here, so every finite
+      // result keeps its bits.
+      next = x * curr + ((k - 1) / k) * (x * curr - prev);
+      if (Number.isNaN(next)) return NaN;
+      // For |x| > 1, P_k is monotone in k (|P_k(x)| >= |x|^k) with the sign of x^k, so the first
+      // overflow decides. |x| <= 1 never overflows. A further step would compute Infinity - Infinity.
+      if (!Number.isFinite(next)) return x < 0 && ni % 2 === 1 ? -Infinity : Infinity;
+    }
+    prev = curr;
+    curr = next;
+  }
+  return curr;
+}
+
+// =============================================================================
+// Orthogonal Polynomials
+// =============================================================================
+
+/** The per-call budget of each polynomial family: the order limit of its scalar (#1290). */
+const POLYNOMIAL_CALL_BUDGET = {
+  chebyshevT: MAX_CHEBYSHEV_ORDER,
+  hermiteH: 10_000_000,
+  laguerreL: MAX_LAGUERRE_ORDER,
+  legendreP: MAX_RECURRENCE_ORDER,
+} as const;
+
+/**
+ * Recurrence steps that `chebyshevTScalar` and `legendrePScalar` run for the degree `ni` at `x`.
+ * For `|x| > 1` both stop at the first overflow: `|T_k(x)| >= (|x| + sqrt(x^2 - 1))^k / 2` and
+ * `P_k(x) >= |x|^k` (the mean of `(x + sqrt(x^2 - 1) cos t)^k`, by Jensen), so the value
+ * is above the largest double after about `709.8 / ln|x|` steps. A NaN `x` ends at the first step.
+ */
+function overflowSteps(kind: 'chebyshevT' | 'legendreP', ni: number, x: number): number {
+  if (Number.isNaN(x)) return 0;
+  const ax = Math.abs(x);
+  if (ax <= 1) return ni;
+  const rate = kind === 'chebyshevT' ? Math.acosh(ax) : Math.log(ax);
+  return Math.min(ni, Math.ceil(709.8 / rate) + 3);
+}
+
+/**
+ * Throw a RangeError when one array call of `chebyshevT`, `hermiteH`, `legendreP` or `laguerreL`
+ * needs more recurrence steps than the order limit of its scalar. The scalar limit bounds one
+ * element, so an array of 1000 elements at the largest degree ran for hours. A degree that the
+ * scalar rejects keeps the message of the scalar. `laguerreL` and `hermiteH` count the full degree
+ * for every element that is not NaN.
+ *
+ * @param kind - Polynomial family
+ * @param n - Degree
+ * @param xs - Arguments
+ * @throws RangeError if the total work is above the budget of the family
+ */
+function assertPolynomialArrayWork(
+  kind: keyof typeof POLYNOMIAL_CALL_BUDGET,
+  n: number,
+  xs: Float64Array
+): void {
+  if (!Number.isFinite(n)) return;
+  const ni = Math.round(n);
+  const max = POLYNOMIAL_CALL_BUDGET[kind];
+  if (ni < 2 || ni > max || ni * xs.length <= max) return;
+  let steps = 0;
+  for (let i = 0; i < xs.length; i++) {
+    if (Number.isNaN(xs[i])) continue;
+    steps +=
+      kind === 'laguerreL'
+        ? ni
+        : kind === 'hermiteH'
+          ? Number.isNaN(hermiteOverflow(ni, xs[i]))
+            ? ni
+            : 0
+          : overflowSteps(kind, ni, xs[i]);
+  }
+  assertArrayWork(kind, n, xs.length, Math.ceil(steps), max);
+}
+
+/**
+ * Chebyshev polynomial of the first kind T_n(x).
+ *
+ * @param n - Degree
+ * @param x - Input value, or Float64Array of values
+ * @returns T_n(x)
+ */
+export const chebyshevT = mathTyped('chebyshevT', {
+  'number, number': chebyshevTScalar,
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
+    assertPolynomialArrayWork('chebyshevT', n, x);
+    return f64Unary(x, (v) => chebyshevTScalar(n, v));
+  },
+});
+
+/**
+ * Hermite polynomial H_n(x) (physicist's convention).
+ *
+ * @param n - Degree
+ * @param x - Input value, or Float64Array of values
+ * @returns H_n(x)
+ */
+export const hermiteH = mathTyped('hermiteH', {
+  'number, number': hermiteHScalar,
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
+    assertPolynomialArrayWork('hermiteH', n, x);
+    return f64Unary(x, (v) => hermiteHScalar(n, v));
+  },
+});
+
+/**
+ * Laguerre polynomial L_n(x).
+ *
+ * @param n - Degree
+ * @param x - Input value, or Float64Array of values
+ * @returns L_n(x)
+ */
+export const laguerreL = mathTyped('laguerreL', {
+  'number, number': laguerreLScalar,
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
+    assertPolynomialArrayWork('laguerreL', n, x);
+    return f64Unary(x, (v) => laguerreLScalar(n, v));
+  },
+});
+
+/**
+ * Legendre polynomial P_n(x).
+ *
+ * @param n - Degree
+ * @param x - Input value in [-1, 1], or Float64Array of values
+ * @returns P_n(x)
+ */
+export const legendreP = mathTyped('legendreP', {
+  'number, number': legendrePScalar,
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
+    assertPolynomialArrayWork('legendreP', n, x);
+    return f64Unary(x, (v) => legendrePScalar(n, v));
+  },
+});
+
+export default {
+  chebyshevT: [
+    1,
+    1,
+    (n: number) =>
+      kernelSource([chebyshevTScalar], `(x) => chebyshevTScalar(${numberLiteral(n)}, x)`),
+  ],
+  hermiteH: [
+    1,
+    1,
+    (n: number) =>
+      kernelSource(
+        [hermiteOverflow, hermiteHScalar],
+        `(x) => hermiteHScalar(${numberLiteral(n)}, x)`
+      ),
+  ],
+  laguerreL: [
+    1,
+    1,
+    (n: number) =>
+      kernelSource([laguerreLScalar], `(x) => laguerreLScalar(${numberLiteral(n)}, x)`),
+  ],
+  legendreP: [
+    1,
+    1,
+    (n: number) =>
+      kernelSource([legendrePScalar], `(x) => legendrePScalar(${numberLiteral(n)}, x)`),
+  ],
+} satisfies Parameters<typeof registerWorkerKernels>[0];

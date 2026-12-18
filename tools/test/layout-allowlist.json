@@ -362,10 +362,11 @@
       ]
     },
     "special": {
-      "reason": "Embedded help mirrors the special functions, and the WASM bridge adapts their operations.",
+      "reason": "Typed modules implement special functions, embedded help documents them, and the WASM bridge adapts their operations.",
       "paths": [
         "expression/src/embeddedDocs/function/special",
         "functions/src/special",
+        "functions/src/typed/special",
         "functions/src/wasm/special",
         "functions/tests/wasm/special"
       ]

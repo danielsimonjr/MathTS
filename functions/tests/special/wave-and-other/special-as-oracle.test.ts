@@ -4,7 +4,7 @@
  * constants (not to the function-under-test). Regenerate with mpmath at dps=25;
  * CI does not run Python.
  *
- * ellipticK / ellipticE: TSDoc in `functions/src/typed/special.ts` uses parameter
+ * ellipticK / ellipticE: TSDoc in `functions/src/typed/special/elliptic.ts` uses parameter
  * `m` (not modulus k). DLMF §19.6 reference values below use that same `m`.
  *
  * Regenerate the literals on a machine with mpmath installed (`pip install mpmath`):
