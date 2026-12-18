@@ -6,7 +6,7 @@
  * points import — the goal here is a single source of truth in `src/`.
  *
  * NOTE: The canonical JS FFT core lives in `functions/src/signal/transforms/fft-core-f64.ts`
- * (imported by `functions/src/typed/signal.ts`). Pulling it across the package
+ * (imported by `functions/src/typed/signal-processing/fft.ts`). Pulling it across the package
  * boundary would violate the layering rules, so this file stays a separate copy.
  *
  * @packageDocumentation
