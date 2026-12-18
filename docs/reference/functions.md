@@ -2899,7 +2899,7 @@ minimumSpanningTree(adj); // MST edge list
 
 All return structured result objects. Four tests — `chiSquareTest`, `kolmogorovSmirnovTest`,
 `mannWhitneyTest`, and `shapiroWilkTest` — dispatch to the worker pool for `n ≥ 4096` (named ops
-in `DEFAULT_THRESHOLD_BY_OP`; `functions/src/typed/hypothesis.ts`); below that they run inline.
+in `DEFAULT_THRESHOLD_BY_OP`; `functions/src/typed/hypothesis-tests/shared.ts`); below that they run inline.
 
 | Function                                               | Returns                              | Description                                                                                                                                                                                                    | Accel               |
 | ------------------------------------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |

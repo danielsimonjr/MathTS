@@ -34,7 +34,7 @@ import { computePool } from '@danielsimonjr/mathts-parallel';
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** Mulberry32 — mirrors the seeded PRNG used in hypothesis.ts */
+/** Mulberry32 — mirrors the seeded PRNG used in typed/hypothesis-tests/ */
 function mulberry32(seed: number): () => number {
   let s = seed | 0;
   return (): number => {

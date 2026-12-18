@@ -8,7 +8,7 @@ import {
  * Each reuses existing machinery — `variance` (typed), `skewness`/`kurtosis`
  * (Wave A descriptive stats), and the standalone distribution CDFs — rather than
  * re-deriving statistics or tail probabilities. Results follow the existing
- * `{ statistic, pValue, … }` shape used in `typed/hypothesis.ts`.
+ * `{ statistic, pValue, … }` shape used in `typed/hypothesis-tests/`.
  */
 import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import {
