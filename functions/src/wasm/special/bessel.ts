@@ -20,7 +20,7 @@ type f64 = number;
 // Bessel J0/J1/Y0/Y1: ascending series (x <= 4), Temme and Steed (4 < x < 17), and the Hankel
 // expansion with the exactly reduced phase (x >= 17: the smallest term is below 1e-15 there).
 // The ascending series cancels from about x = 6 (5e-12 relative at x = 13), so it stops at 4.
-// The AssemblyScript mirror (assembly/src/array-kernels/special.ts) keeps the series to 13 and the Hankel
+// The AssemblyScript mirror (assembly/src/array-kernels/specfun/bessel.ts) keeps the series to 13 and the Hankel
 // expansion above.
 // =============================================================================
 

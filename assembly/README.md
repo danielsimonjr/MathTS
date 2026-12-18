@@ -133,7 +133,11 @@ assembly/
 ├── src/
 │   ├── index.ts              # AS export surface
 │   ├── matrix-kernels/decomposition.ts
-│   ├── elementwise.ts, heap.ts, poly.ts, signal.ts, sort.ts, special.ts, tridiag.ts
+│   ├── heap.ts
+│   ├── array-kernels/
+│   │   ├── elementwise.ts, poly.ts, signal.ts, sort.ts, tridiag.ts
+│   │   ├── special.ts        # Re-exports the special function kernels
+│   │   └── specfun/ # Log-gamma, Bessel, Airy, elliptic integrals and Carlson forms
 │   ├── types/complex.ts
 │   └── ops/                  # scalar, array, matrix, complex-ops, fft, …
 ├── build/                    # mathts.wasm, mathts.js, mathts.d.ts
