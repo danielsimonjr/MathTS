@@ -108,7 +108,7 @@ describe('polymul', () => {
   });
 });
 
-/** Mirrors `trimPoly` in algebra.ts — strips high-end zeros, keeps one coeff. */
+/** Mirrors `trimPoly` in algebra/polynomial-cas.ts — strips high-end zeros, keeps one coeff. */
 function trimPolyOracle(coeffs: number[]): number[] {
   let end = coeffs.length - 1;
   while (end > 0 && coeffs[end] === 0) end--;

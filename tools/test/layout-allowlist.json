@@ -5,8 +5,12 @@
   },
   "accepted": {
     "algebra": {
-      "reason": "Embedded help mirrors the algebra functions.",
-      "paths": ["expression/src/embeddedDocs/function/algebra", "functions/src/algebra"]
+      "reason": "Embedded help mirrors the algebra functions. Typed polynomial and symbolic operations sit apart from the algebra factories.",
+      "paths": [
+        "expression/src/embeddedDocs/function/algebra",
+        "functions/src/algebra",
+        "functions/src/typed/algebra"
+      ]
     },
     "arithmetic": {
       "reason": "The embedded help and functions tests follow the arithmetic package categories.",

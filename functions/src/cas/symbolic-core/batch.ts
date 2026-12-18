@@ -252,7 +252,7 @@ export function casDerivative(
  * terms (CAS batch-capable variant).
  *
  * Delegates to the real polynomial engine {@link algebraExpand} (`expand` from
- * `algebra.ts`): polynomials in one OR MORE variables are expanded EXACTLY
+ * `typed/algebra/expressions.ts`): polynomials in one OR MORE variables are expanded EXACTLY
  * (`'(x+1)^2'` → `'x^2 + 2*x + 1'`, `'(x+y)^2'` → `'x^2 + 2*x*y + y^2'`).
  * Non-polynomial pieces fall back to that engine's regex distributor.
  *
@@ -301,7 +301,7 @@ export function casExpand(
  * Factor an expression (CAS batch-capable variant).
  *
  * Delegates to the real factoring engine {@link algebraFactor} (`factor` from
- * `algebra.ts`): univariate polynomials are factored over ℚ via the
+ * `typed/algebra/polynomial-cas.ts`): univariate polynomials are factored over ℚ via the
  * rational-root theorem (`'x^2 - 1'` → `'(x - 1)*(x + 1)'`), multivariate
  * polynomials get integer-content / common-monomial / difference-of-squares
  * extraction (`'x^2*y + x*y^2'` → `'x*y*(x + y)'`), and anything else falls
