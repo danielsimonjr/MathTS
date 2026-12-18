@@ -99,12 +99,13 @@ function auditAssembly() {
 // 2. Curated pairing table — implemented acceleration paths
 // ---------------------------------------------------------------------------
 const TYPED = 'functions/src/typed';
+const ARITHMETIC = 'arithmetic/src/arithmetic.ts';
 const POLICY = 'functions/src/wasm/policy.ts';
 /** The matrix package's WASM multiply gate, `matrix/src/config.ts`
  * `backends.wasm.operationThresholds.multiply`. `BackendManager.multiply` counts
  * `rows(A) × cols(A) × cols(B)` (multiply-adds) and picks the WASM backend at or above
  * this value; 13 824 = 24³, the first measured clear win of two Node 24 runs of
- * `tools/benchmarks/matmul-threshold.mjs` (commit 25ce9aa5, #1420). This was `256`
+ * `tools/benchmark/matmul-threshold.mjs` (commit 25ce9aa5, #1420). This was `256`
  * before that commit; do not hard-code the number in prose again. */
 const MATRIX_WASM_MULTIPLY_FLOPS = 13_824;
 const MATRIX_WASM_MULTIPLY_TEXT = 'flop count ≥ 13824 (24³)';
@@ -137,27 +138,27 @@ const ewf = (op, typedFile, anchor) => ({
   path: `${typedFile} → ${EW_BRIDGE} elementwiseUnaryDispatch → assembly/src/elementwise.ts array_${op}_ptr`,
   evidence: [
     { file: EW_BRIDGE, anchor: 'export function elementwiseUnaryDispatch' },
-    { file: `${TYPED}/f64-kernels.ts`, anchor: 'export function f64UnaryDispatched' },
+    { file: 'matrix/src/f64-kernels.ts', anchor: 'export function f64UnaryDispatched' },
     ...(typedFile ? [{ file: typedFile, anchor }] : []),
     ...(POLICY_BANDS[`array_${op}_ptr`] ? [{ file: POLICY, anchor: `array_${op}_ptr` }] : []),
   ],
 });
 
 const PAIRED_FUNCTIONS = {
-  abs: { wasm: ewf('abs', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'abs'") },
+  abs: { wasm: ewf('abs', ARITHMETIC, "f64UnaryDispatched(a, 'abs'") },
   sin: { wasm: ewf('sin', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'sin'") },
   cos: { wasm: ewf('cos', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'cos'") },
   tan: { wasm: ewf('tan', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'tan'") },
-  exp: { wasm: ewf('exp', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'exp'") },
-  log: { wasm: ewf('log', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'log'") },
+  exp: { wasm: ewf('exp', ARITHMETIC, "f64UnaryDispatched(a, 'exp'") },
+  log: { wasm: ewf('log', ARITHMETIC, "f64UnaryDispatched(a, 'log'") },
   atan: { wasm: ewf('atan', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'atan'") },
-  sinh: { wasm: ewf('sinh', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'sinh'") },
-  tanh: { wasm: ewf('tanh', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'tanh'") },
+  sinh: { wasm: ewf('sinh', ARITHMETIC, "f64UnaryDispatched(a, 'sinh'") },
+  tanh: { wasm: ewf('tanh', ARITHMETIC, "f64UnaryDispatched(a, 'tanh'") },
   atanh: { wasm: ewf('atanh', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'atanh'") },
-  expm1: { wasm: ewf('expm1', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'expm1'") },
-  log1p: { wasm: ewf('log1p', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'log1p'") },
-  log2: { wasm: ewf('log2', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'log2'") },
-  log10: { wasm: ewf('log10', `${TYPED}/arithmetic.ts`, "f64UnaryDispatched(a, 'log10'") },
+  expm1: { wasm: ewf('expm1', ARITHMETIC, "f64UnaryDispatched(a, 'expm1'") },
+  log1p: { wasm: ewf('log1p', ARITHMETIC, "f64UnaryDispatched(a, 'log1p'") },
+  log2: { wasm: ewf('log2', ARITHMETIC, "f64UnaryDispatched(a, 'log2'") },
+  log10: { wasm: ewf('log10', ARITHMETIC, "f64UnaryDispatched(a, 'log10'") },
   sec: { wasm: ewf('sec', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'sec'") },
   csc: { wasm: ewf('csc', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'csc'") },
   cot: { wasm: ewf('cot', `${TYPED}/trigonometry.ts`, "f64UnaryDispatched(a, 'cot'") },
@@ -237,9 +238,9 @@ const PAIRED_FUNCTIONS = {
       default: `wasm via the matrix backend for square-matrix powers (backendManager GEMM, ${MATRIX_WASM_MULTIPLY_TEXT}; JS below)`,
       kernel: 'matrix_multiply_simd_ptr',
       kernelNote: 'the matrix package backend kernel, not a typed-dispatch one',
-      path: `${TYPED}/arithmetic.ts matrixPowNumber → backendManager.multiply → WASMBackend SIMD GEMM`,
+      path: `${ARITHMETIC} matrixPowNumber → backendManager.multiply → WASMBackend SIMD GEMM`,
       evidence: [
-        { file: `${TYPED}/arithmetic.ts`, anchor: 'backendManager.multiply(result, base)' },
+        { file: ARITHMETIC, anchor: 'backendManager.multiply(x, y)' },
         { file: 'matrix/src/config.ts', anchor: 'multiply: 13_824' },
       ],
     },
@@ -385,7 +386,7 @@ Object.assign(PAIRED_FUNCTIONS, {
       path: `${TYPED}/signal.ts parallelFFT → fftGpuDispatch (FFT_GPU_MIN_ELEMENTS = 262_144)`,
       evidence: [
         { file: `${TYPED}/signal.ts`, anchor: 'fftGpuDispatch(real, imag, false)' },
-        { file: 'functions/src/gpu/fft-gpu.ts', anchor: 'FFT_GPU_MIN_ELEMENTS = 262_144' },
+        { file: 'functions/src/gpu-kernels/fft-gpu.ts', anchor: 'FFT_GPU_MIN_ELEMENTS = 262_144' },
       ],
     },
   },
@@ -404,7 +405,7 @@ Object.assign(PAIRED_FUNCTIONS, {
           file: `${TYPED}/signal.ts`,
           anchor: 'fftGpuDispatch(spectrum.real, spectrum.imag, true)',
         },
-        { file: 'functions/src/gpu/fft-gpu.ts', anchor: 'FFT_GPU_MIN_ELEMENTS = 262_144' },
+        { file: 'functions/src/gpu-kernels/fft-gpu.ts', anchor: 'FFT_GPU_MIN_ELEMENTS = 262_144' },
       ],
     },
   },
@@ -543,7 +544,7 @@ Object.assign(PAIRED_FUNCTIONS, {
       evidence: [
         { file: `${TYPED}/fused.ts`, anchor: 'export async function fuseUnaryChainAsync' },
         {
-          file: 'functions/src/gpu/elementwise-gpu.ts',
+          file: 'functions/src/gpu-kernels/elementwise-gpu.ts',
           anchor: 'export function elementwiseChainGpuDispatch',
         },
       ],
@@ -557,7 +558,7 @@ Object.assign(PAIRED_FUNCTIONS, {
       evidence: [
         { file: `${TYPED}/fused.ts`, anchor: 'export async function fuseUnaryChainReduceAsync' },
         {
-          file: 'functions/src/gpu/elementwise-gpu.ts',
+          file: 'functions/src/gpu-kernels/elementwise-gpu.ts',
           anchor: 'export function elementwiseChainReduceGpuDispatch',
         },
       ],
@@ -693,7 +694,7 @@ const FAMILY_KEYWORDS = [
     'signal.spectral',
   ],
   // `square` is NOT here: the only public `square` is the arithmetic `x²`
-  // (functions/src/typed/arithmetic.ts:1503) — there is no square-wave export, so the
+  // (arithmetic/src/arithmetic.ts:1754) — there is no square-wave export, so the
   // old `^square$` alternative mis-familied it and gave it a "window fill" reason.
   [/(Window$|^chirp$|^sawtooth$|^pulseTrain$|^gaussPulse$)/, 'signal.windows-waveforms'],
   [/^(dwt|idwt|wavedec|waverec|wmaxlev|cwt|dtw)$/, 'signal.wavelets-multirate'],
@@ -1259,7 +1260,7 @@ const fallbackClass = {
 const OVERRIDES = {
   matmul: {
     workpool: CAND(
-      'the flat Float64Array helper is sequential JS (functions/src/typed/arithmetic.ts matmulSequential); routing through computePool.matmul pays above 7,077,888 multiply-adds (≈ 192³, measured forceParallel ≤ 0.90× sequential)'
+      'the flat Float64Array helper is sequential JS (arithmetic/src/arithmetic.ts matmulSequential); routing through computePool.matmul pays above 7,077,888 multiply-adds (≈ 192³, measured forceParallel ≤ 0.90× sequential)'
     ),
     wasm: CAND(
       'route through backendManager GEMM (SIMD, flop count ≥ 13824 = 24³) instead of the plain JS triple loop — the matrix package already ships that path'
@@ -1380,7 +1381,7 @@ const MISMATCHES = [
     claim:
       'add/subtract/multiply/divide/unaryMinus/sqrt/square/exp/norm/dot/outer/matvec = parallel†; sign/cube/cbrt/expm1/log2/log10/log1p/round/floor/ceil/fix = parallel; matmul = parallel',
     actual:
-      'none of these Float64Array paths reference the worker pool — f64Unary/f64Binary (functions/src/typed/f64-kernels.ts:41-64), matmulSequential (functions/src/typed/arithmetic.ts:~3668), pairwise* JS kernels; the typed module doc itself says "no worker pool" (arithmetic.ts:9-11). The cells predate the synchronous-Float64Array cutover.',
+      'none of these Float64Array paths reference the worker pool — f64Unary/f64Binary (matrix/src/f64-kernels.ts:41-64), matmulSequential (arithmetic/src/arithmetic.ts:4158), pairwise* JS kernels; the typed module doc itself says "no worker pool" (arithmetic.ts:9-11). The cells predate the synchronous-Float64Array cutover.',
     severity: 'high',
     status: 'fixed in this PR',
     fix: 'curated table cells → "—" (keep the real WASM cells: abs/log/log10/log1p)',
@@ -1400,7 +1401,7 @@ const MISMATCHES = [
     doc: 'generated webgpu-pairing.md — standalone GPU list (7)',
     claim: 'elementwiseChainGpuDispatch / elementwiseChainReduceGpuDispatch missing',
     actual:
-      'generator defect: analyzeWebGPUPairing pass 1 extracts each function body by brace-matching from the FIRST "{" after the name (tools/create-dependency-graph/create-dependency-graph.ts ~line 3321); runChainLifecycle\'s signature contains an object-type literal `(sizes: { bytes: number; workgroups: number })` (functions/src/gpu/elementwise-gpu.ts:314), so its extracted "body" is the type literal and the real body (getResources → getGpuDevice, :254/:255) is never scanned — the transitive-marker propagation never reaches the two dispatchers (:471/:560).',
+      'generator defect: analyzeWebGPUPairing pass 1 extracts each function body by brace-matching from the FIRST "{" after the name (tools/create-dependency-graph/create-dependency-graph.ts ~line 3321); runChainLifecycle\'s signature contains an object-type literal `(sizes: { bytes: number; workgroups: number })` (functions/src/gpu-kernels/elementwise-gpu.ts:314), so its extracted "body" is the type literal and the real body (getResources → getGpuDevice, :254/:255) is never scanned — the transitive-marker propagation never reaches the two dispatchers (:471/:560).',
     severity: 'medium',
     status:
       'open — fixing requires a tools/create-dependency-graph change (out of scope for this docs-only PR)',
@@ -1433,7 +1434,7 @@ const MISMATCHES = [
     doc: 'docs/reference/functions.md — Arithmetic table, pow row',
     claim: 'Accel cell "—"',
     actual:
-      'the matrix-power path routes through backendManager.multiply → WASMBackend SIMD GEMM at flop count ≥ 13824 = 24³ (functions/src/typed/arithmetic.ts matrixPowNumber) — under-claim',
+      'the matrix-power path routes through backendManager.multiply → WASMBackend SIMD GEMM at flop count ≥ 13824 = 24³ (arithmetic/src/arithmetic.ts matrixPowNumber) — under-claim',
     severity: 'low',
     status: 'fixed in this PR',
     fix: 'curated table cell',
@@ -1485,7 +1486,7 @@ const MISMATCHES = [
     doc: 'this inventory — `pairings.workpool` for parallelStatMedian/Quantile/Percentile and `asStandalone` for `sort`',
     claim: '`sort` and the `parallelStat*` sort users are backed by `sort_f64`',
     actual:
-      'true only above the policy band (n ≥ 1 048 576) and only on the typed statistics path; the public `sort` factory (functions/src/matrix/sort.ts) never calls `sortF64Dispatch`, so its row is `existing` for the kernel file but unpaired for dispatch — the notes now say so.',
+      'true only above the policy band (n ≥ 1 048 576) and only on the typed statistics path; the public `sort` factory (functions/src/matrix-functions/sort.ts) never calls `sortF64Dispatch`, so its row is `existing` for the kernel file but unpaired for dispatch — the notes now say so.',
     severity: 'low',
     status:
       'fixed in this PR (asImpl note distinguishes a standalone kernel from a dispatch pairing)',
@@ -1564,73 +1565,74 @@ function asKernelLine(file, kernel) {
 // WebGPU implementation paths (shader / gpu-path) for the GPU-paired functions.
 const GPU_IMPLS = {
   fuseUnaryChainAsync: {
-    path: 'functions/src/gpu/elementwise-gpu.ts elementwiseChainGpuDispatch',
+    path: 'functions/src/gpu-kernels/elementwise-gpu.ts elementwiseChainGpuDispatch',
     shader:
-      'WGSL generated inline: wgslFor() per-op kernels (functions/src/gpu/elementwise-gpu.ts:145) via gpu/src ShaderManager',
+      'WGSL generated inline: wgslFor() per-op kernels (functions/src/gpu-kernels/elementwise-gpu.ts:145) via gpu/src ShaderManager',
     evidence: [
       {
-        file: 'functions/src/gpu/elementwise-gpu.ts',
+        file: 'functions/src/gpu-kernels/elementwise-gpu.ts',
         anchor: 'export function elementwiseChainGpuDispatch',
       },
       {
-        file: 'functions/src/gpu/elementwise-gpu.ts',
+        file: 'functions/src/gpu-kernels/elementwise-gpu.ts',
         anchor: 'function wgslFor(op: GpuElementwiseOp)',
       },
     ],
   },
   fuseUnaryChainReduceAsync: {
-    path: 'functions/src/gpu/elementwise-gpu.ts elementwiseChainReduceGpuDispatch',
+    path: 'functions/src/gpu-kernels/elementwise-gpu.ts elementwiseChainReduceGpuDispatch',
     shader:
-      'WGSL generated inline: wgslForReduce() tree-reduction kernels (functions/src/gpu/elementwise-gpu.ts:202)',
+      'WGSL generated inline: wgslForReduce() tree-reduction kernels (functions/src/gpu-kernels/elementwise-gpu.ts:202)',
     evidence: [
       {
-        file: 'functions/src/gpu/elementwise-gpu.ts',
+        file: 'functions/src/gpu-kernels/elementwise-gpu.ts',
         anchor: 'export function elementwiseChainReduceGpuDispatch',
       },
-      { file: 'functions/src/gpu/elementwise-gpu.ts', anchor: 'function wgslForReduce' },
+      { file: 'functions/src/gpu-kernels/elementwise-gpu.ts', anchor: 'function wgslForReduce' },
     ],
   },
   parallelFFT: {
-    path: 'functions/src/gpu/fft-gpu.ts fftGpuDispatch',
+    path: 'functions/src/gpu-kernels/fft-gpu.ts fftGpuDispatch',
     shader:
-      'inline STOCKHAM_WGSL Stockham-autosort FFT kernel (functions/src/gpu/fft-gpu.ts:99, registered via ShaderManager)',
-    evidence: [{ file: 'functions/src/gpu/fft-gpu.ts', anchor: 'const STOCKHAM_WGSL' }],
+      'inline STOCKHAM_WGSL Stockham-autosort FFT kernel (functions/src/gpu-kernels/fft-gpu.ts:99, registered via ShaderManager)',
+    evidence: [{ file: 'functions/src/gpu-kernels/fft-gpu.ts', anchor: 'const STOCKHAM_WGSL' }],
   },
   parallelIFFT: {
-    path: 'functions/src/gpu/fft-gpu.ts fftGpuDispatch (inverse flag)',
-    shader: 'inline STOCKHAM_WGSL Stockham-autosort FFT kernel (functions/src/gpu/fft-gpu.ts:99)',
-    evidence: [{ file: 'functions/src/gpu/fft-gpu.ts', anchor: 'const STOCKHAM_WGSL' }],
+    path: 'functions/src/gpu-kernels/fft-gpu.ts fftGpuDispatch (inverse flag)',
+    shader:
+      'inline STOCKHAM_WGSL Stockham-autosort FFT kernel (functions/src/gpu-kernels/fft-gpu.ts:99)',
+    evidence: [{ file: 'functions/src/gpu-kernels/fft-gpu.ts', anchor: 'const STOCKHAM_WGSL' }],
   },
   gpuMatmul: {
     path: 'matrix GPUMatrixBackend (via functions/src/typed/gpu.ts gpuMatmul)',
-    shader: 'matrix/gpu/shaders/matmul.wgsl',
+    shader: 'matrix/src/backends/gpu/shaders/matmul.wgsl',
     evidence: [
       { file: 'functions/src/typed/gpu.ts', anchor: 'export async function gpuMatmul' },
-      { file: 'matrix/gpu/shaders/matmul.wgsl', anchor: 'fn' },
+      { file: 'matrix/src/backends/gpu/shaders/matmul.wgsl', anchor: 'fn' },
     ],
   },
   gpuAdd: {
     path: 'matrix GPUMatrixBackend (via functions/src/typed/gpu.ts gpuAdd)',
-    shader: 'matrix/gpu/shaders/elementwise.wgsl',
+    shader: 'matrix/src/backends/gpu/shaders/elementwise.wgsl',
     evidence: [
       { file: 'functions/src/typed/gpu.ts', anchor: 'export async function gpuAdd' },
-      { file: 'matrix/gpu/shaders/elementwise.wgsl', anchor: 'fn' },
+      { file: 'matrix/src/backends/gpu/shaders/elementwise.wgsl', anchor: 'fn' },
     ],
   },
   gpuTranspose: {
     path: 'matrix GPUMatrixBackend (via functions/src/typed/gpu.ts gpuTranspose)',
-    shader: 'matrix/gpu/shaders/transpose.wgsl',
+    shader: 'matrix/src/backends/gpu/shaders/transpose.wgsl',
     evidence: [
       { file: 'functions/src/typed/gpu.ts', anchor: 'export async function gpuTranspose' },
-      { file: 'matrix/gpu/shaders/transpose.wgsl', anchor: 'fn' },
+      { file: 'matrix/src/backends/gpu/shaders/transpose.wgsl', anchor: 'fn' },
     ],
   },
   gpuScale: {
     path: 'matrix GPUMatrixBackend (via functions/src/typed/gpu.ts gpuScale)',
-    shader: 'matrix/gpu/shaders/elementwise.wgsl',
+    shader: 'matrix/src/backends/gpu/shaders/elementwise.wgsl',
     evidence: [
       { file: 'functions/src/typed/gpu.ts', anchor: 'export async function gpuScale' },
-      { file: 'matrix/gpu/shaders/elementwise.wgsl', anchor: 'fn' },
+      { file: 'matrix/src/backends/gpu/shaders/elementwise.wgsl', anchor: 'fn' },
     ],
   },
 };
@@ -2387,7 +2389,7 @@ const rankedCandidates = [
     backend:
       'wasm (route public matrix product through backendManager) + workpool (≥ 7M multiply-adds)',
     gain: 'SIMD GEMM ≈ 2–4× vs `gemmF64` / `matmulSequential` at flop count ≥ 13824 = 24³ (the matrix package ships and measures `backendManager.multiply`); pool fan-out ≤ 0.90× sequential at ≥ 192³ multiply-adds',
-    why: 'native `DenseMatrix.multiply` and the flat `matmul` helper stay on JS (`arithmetic.multiply → gemmF64` and `matmulSequential`, functions/src/typed/arithmetic.ts:3668; matrix/src/types/dense/arithmetic.ts:90). `backendManager.multiply` already accelerates `functions.multiply`, `functions.pow`, and `Tensor.matmul` — the public matrix API never calls it. Wiring is a delegation, not a kernel.',
+    why: 'native `DenseMatrix.multiply` and the flat `matmul` helper stay on JS (`arithmetic.multiply → gemmF64` and `matmulSequential`, arithmetic/src/arithmetic.ts:4158; matrix/src/types/dense/arithmetic.ts:90). `backendManager.multiply` already accelerates `functions.multiply`, `functions.pow`, and `Tensor.matmul` — the public matrix API never calls it. Wiring is a delegation, not a kernel.',
   },
   {
     rank: 2,
@@ -2438,7 +2440,7 @@ const rankedCandidates = [
     name: 'fft2d / batched FFT on GPU',
     backend: 'webgpu (new kernel — extend fftGpuDispatch to row/column batches)',
     gain: 'log₂(n) passes amortize the upload per frame — the single-FFT GPU precedent (2.2–3.4×) carries to batches',
-    why: 'STOCKHAM_WGSL exists but `fft2d` (`functions/src/matrix/fft.ts`) has no GPU dispatch today; frame-batching is new shader work, so this is a candidate, not a pairing',
+    why: 'STOCKHAM_WGSL exists but `fft2d` (`functions/src/matrix-functions/fft.ts`) has no GPU dispatch today; frame-batching is new shader work, so this is a candidate, not a pairing',
   },
   {
     rank: 9,

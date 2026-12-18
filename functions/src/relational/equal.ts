@@ -1,10 +1,6 @@
-import { factory } from '../utils/factory.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo07xSSf } from '../type/matrix/utils/matAlgo07xSSf.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { comparisonRows } from '@danielsimonjr/mathts-matrix/internal';
 
 // Type definitions for equal
 interface MatrixFactory {
@@ -47,11 +43,6 @@ export const createEqual = /* #__PURE__ */ factory(
     concat: _concat,
     SparseMatrix,
   }: EqualDependencies) => {
-    const matAlgo03xDSf = createMatAlgo03xDSf({ typed });
-    const matAlgo07xSSf = createMatAlgo07xSSf({ typed, SparseMatrix });
-    const matAlgo12xSfs = createMatAlgo12xSfs({ typed, DenseMatrix });
-    const matrixAlgorithmSuite = createMatrixAlgorithmSuite({ typed, matrix });
-
     /**
      * Test whether two values are equal.
      *
@@ -99,12 +90,7 @@ export const createEqual = /* #__PURE__ */ factory(
     return typed(
       name,
       createEqualNumber({ typed, equalScalar }),
-      matrixAlgorithmSuite({
-        elop: equalScalar,
-        SS: matAlgo07xSSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      })
+      comparisonRows(typed, matrix, DenseMatrix, SparseMatrix, equalScalar)
     );
   }
 );

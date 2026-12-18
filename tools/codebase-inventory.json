@@ -318,7 +318,7 @@
   },
   "core_types": {
     "Complex": {
-      "file": "core/src/types/complex.ts",
+      "file": "core/src/types/complex/complex.ts",
       "lines": 663,
       "instance_methods": [
         "Complex",
@@ -421,7 +421,7 @@
       "method_count": 89
     },
     "Fraction": {
-      "file": "core/src/types/fraction.ts",
+      "file": "core/src/types/fraction/fraction.ts",
       "lines": 621,
       "instance_methods": [
         "BigInt",
@@ -502,7 +502,7 @@
       "method_count": 66
     },
     "BigNumber": {
-      "file": "core/src/types/bignumber.ts",
+      "file": "core/src/types/bignumber/bignumber.ts",
       "lines": 1557,
       "instance_methods": [
         "1",
@@ -677,7 +677,7 @@
       "export_count": 37
     },
     "arithmetic": {
-      "file": "functions/src/typed/arithmetic.ts",
+      "file": "arithmetic/src/arith-dispatch/arithmetic.ts",
       "lines": 1179,
       "exports": [
         "add",
@@ -1288,7 +1288,7 @@
       "export_count": 6
     },
     "trigonometry": {
-      "file": "functions/src/typed/trigonometry.ts",
+      "file": "trigonometry/src/trig-dispatch/trigonometry.ts",
       "lines": 382,
       "exports": [
         "sin",
@@ -4436,7 +4436,7 @@
     }
   },
   "wasm_operations": {
-    "algebra/decomposition.ts": {
+    "matrix-kernels/decomposition.ts": {
       "lines": 402,
       "exports": [
         "matrix_lu_decompose",
@@ -4466,7 +4466,7 @@
       ],
       "export_count": 4
     },
-    "elementwise.ts": {
+    "array-kernels/elementwise.ts": {
       "lines": 201,
       "exports": [
         "array_abs_ptr",
@@ -5198,7 +5198,7 @@
       ],
       "export_count": 1
     },
-    "poly.ts": {
+    "array-kernels/poly.ts": {
       "lines": 452,
       "exports": [
         "poly_mul_f64",
@@ -5211,7 +5211,7 @@
       ],
       "export_count": 7
     },
-    "signal.ts": {
+    "array-kernels/signal.ts": {
       "lines": 363,
       "exports": [
         "apply_window_f64",
@@ -5222,7 +5222,7 @@
       ],
       "export_count": 5
     },
-    "sort.ts": {
+    "array-kernels/sort.ts": {
       "lines": 319,
       "exports": [
         "sort_f64",
@@ -5231,7 +5231,7 @@
       ],
       "export_count": 3
     },
-    "special.ts": {
+    "array-kernels/special.ts": {
       "lines": 871,
       "exports": [
         "lgamma_f64",
@@ -5257,7 +5257,7 @@
       ],
       "export_count": 20
     },
-    "tridiag.ts": {
+    "array-kernels/tridiag.ts": {
       "lines": 121,
       "exports": [
         "tridiag_solve_f64",

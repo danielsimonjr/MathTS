@@ -57,7 +57,7 @@ separate path (`gpuMatrixBackend` in this package, `enableGpu()` in functions).
 columns in the table below are stored for a future registry hook but are **not read**
 while `'gpu'` is unregistered.
 
-Live thresholds come from one table: `matrix/src/config.ts` `DEFAULT_CONFIG`.
+Live thresholds come from one table: `matrix/src/backends/config.ts` `DEFAULT_CONFIG`.
 `DEFAULT_EXTENDED_HINTS` is derived from that table at load, and `setConfig`
 resyncs `backendManager.getHints().operationThresholds`.
 
@@ -127,7 +127,7 @@ backendManager.forceBackend(null); // restore auto-selection
 ```
 
 `setBackendThreshold`, `setBackendPreference`, `setConfig`, `getConfig`,
-`enableAdaptiveTuning`, and `configureAdaptiveTuning` live in `matrix/src/config.ts`
+`enableAdaptiveTuning`, and `configureAdaptiveTuning` live in `matrix/src/backends/config.ts`
 and are **not** exported from `@danielsimonjr/mathts-matrix`. Prefer
 `backendManager.forceBackend` and the documented hints above.
 
@@ -166,16 +166,16 @@ entry; `fallbackOnError` is a field on extended backend hints inside the manager
 
 ## Backend Comparison
 
-| Feature         | JS      | WASM-AS                       | GPU (opt-in)         |
-| --------------- | ------- | ----------------------------- | -------------------- |
-| Initialization  | Instant | ~10ms                         | ~100ms               |
-| `DenseMatrix.*` | Always  | Not used                      | Not used             |
-| Manager matmul  | Small n | SIMD GEMM when gated          | N/A in manager       |
-| `eig` / `svd`   | Yes     | JS delegates (`*Wasm` names)  | N/A                  |
-| SIMD support    | No      | Yes (matmul / decomp kernels) | N/A                  |
-| Browser support | 100%    | 95%+                          | Chromium-class       |
-| Status          | Default | Active (sole WASM)            | Live, not in manager |
-| Binary location | —       | `mathts-as.wasm`              | WGSL in matrix/gpu   |
+| Feature         | JS      | WASM-AS                       | GPU (opt-in)                    |
+| --------------- | ------- | ----------------------------- | ------------------------------- |
+| Initialization  | Instant | ~10ms                         | ~100ms                          |
+| `DenseMatrix.*` | Always  | Not used                      | Not used                        |
+| Manager matmul  | Small n | SIMD GEMM when gated          | N/A in manager                  |
+| `eig` / `svd`   | Yes     | JS delegates (`*Wasm` names)  | N/A                             |
+| SIMD support    | No      | Yes (matmul / decomp kernels) | N/A                             |
+| Browser support | 100%    | 95%+                          | Chromium-class                  |
+| Status          | Default | Active (sole WASM)            | Live, not in manager            |
+| Binary location | —       | `mathts-as.wasm`              | WGSL in matrix/src/backends/gpu |
 
 ## Troubleshooting
 

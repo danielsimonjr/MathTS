@@ -1,0 +1,174 @@
+import { Complex } from '@danielsimonjr/mathts-core';
+import {
+  taylorCoefficients,
+  buildTerm,
+  evalWith,
+  formatCoeff,
+  numericalDerivative,
+} from './helpers.js';
+import { partialDerivative } from './calculus.js';
+/** Double-precision numeric value used by the CAS. */
+type f64 = number;
+
+// =============================================================================
+// SERIES (4 functions)
+// =============================================================================
+
+/**
+ * The center of an expansion as a finite real number: a BigNumber or a Fraction is its value,
+ * and a Complex with a zero imaginary part is its real part.
+ *
+ * @throws TypeError for a Complex off the real line or a value that is not a finite number
+ */
+function realCenter(fnName: string, x0: unknown): f64 {
+  let v: unknown = x0;
+  if (v instanceof Complex) {
+    if (v.im !== 0) throw new TypeError(`${fnName}: the center must be real, got ${v.toString()}`);
+    v = v.re;
+  }
+  const n = Number(v);
+  if (!Number.isFinite(n)) throw new TypeError(`${fnName}: the center must be a finite number`);
+  return n;
+}
+
+/**
+ * Compute the Taylor series expansion of an expression around a point.
+ *
+ * The coefficients come from three tiers (see {@link taylorCoefficients}). First, power-series
+ * arithmetic on the syntax tree handles + - * / ^ and exp, log, sqrt, sin, cos, tan, sinh,
+ * cosh, tanh, asin, acos and atan, so `1/(1-x)` has the coefficients 1, 1, 1, ... at any
+ * order. Next, symbolic derivatives evaluated at x0 (f^(k)(x0) / k!) give the coefficients of
+ * other functions up to order 24. Last, the Cauchy integral on a complex contour around x0
+ * fills the remaining orders; it doubles its points until the sum converges. A coefficient
+ * that is rounding noise is left out; a small true coefficient (1/15!) stays.
+ *
+ * @param expr - Expression string
+ * @param varName - Variable name
+ * @param x0 - Center of expansion (default 0, i.e., Maclaurin series)
+ * @param n - Order of expansion (default 5)
+ * @returns Taylor polynomial as an expression string
+ * @throws TypeError when `x0` is not a finite real number (a BigNumber or Fraction is accepted)
+ *
+ * @example
+ * taylor('sin(x)', 'x', 0, 5)  // => 'x - 0.1666666667*x^3 + 0.008333333333*x^5'
+ * taylor('exp(x)', 'x', 0, 4)  // => '1 + x + 0.5*x^2 + 0.1666666667*x^3 + 0.04166666667*x^4'
+ */
+export function taylor(expr: string, varName: string, x0: f64 = 0, n: number = 5): string {
+  x0 = realCenter('taylor', x0);
+  const coeffs = taylorCoefficients(expr, varName, x0, n);
+
+  const terms = coeffs.map((c, k) => buildTerm(c, varName, x0, k)).filter(Boolean);
+
+  return terms.join(' + ').replace(/\+ -/g, '- ') || '0';
+}
+
+/**
+ * Compute a multivariate Taylor expansion.
+ *
+ * Returns first-order (linear) approximation for multiple variables:
+ * f(x0) + sum_i df/dx_i * (x_i - x0_i) + ...
+ *
+ * @param expr - Expression string
+ * @param vars - Variable names
+ * @param x0 - Center point values
+ * @param n - Order (currently supports order 1)
+ * @returns Taylor approximation as expression string
+ *
+ * @example
+ * multivariateTaylor('x*y', ['x', 'y'], [1, 1], 1) // => '1 + (x - 1)*y0 + (y - 1)*x0'
+ */
+export function multivariateTaylor(expr: string, vars: string[], x0: f64[], n: number = 1): string {
+  if (vars.length !== x0.length) {
+    throw new Error('vars and x0 must have the same length');
+  }
+
+  const scope: Record<string, f64> = {};
+  for (let i = 0; i < vars.length; i++) {
+    scope[vars[i]] = x0[i];
+  }
+
+  // f(x0)
+  const f0 = evalWith(expr, scope);
+  const terms: string[] = [formatCoeff(f0)];
+
+  if (n >= 1) {
+    // First-order terms
+    for (let i = 0; i < vars.length; i++) {
+      const pd = partialDerivative(expr, vars[i], scope);
+      if (Math.abs(pd) < 1e-12) continue;
+      const xPart = x0[i] === 0 ? vars[i] : `(${vars[i]} - ${formatCoeff(x0[i])})`;
+      terms.push(`${formatCoeff(pd)}*${xPart}`);
+    }
+  }
+
+  if (n >= 2) {
+    // Second-order terms (Hessian diagonal + cross terms)
+    for (let i = 0; i < vars.length; i++) {
+      // Diagonal: d^2f/dx_i^2
+      const d2 = numericalDerivative(expr, vars[i], x0[i], 2, 1e-4, scope);
+      const coeff = d2 / 2;
+      if (Math.abs(coeff) < 1e-12) continue;
+      const xPart = x0[i] === 0 ? vars[i] : `(${vars[i]} - ${formatCoeff(x0[i])})`;
+      terms.push(`${formatCoeff(coeff)}*${xPart}^2`);
+    }
+
+    // Cross terms
+    for (let i = 0; i < vars.length; i++) {
+      for (let j = i + 1; j < vars.length; j++) {
+        // d^2f/(dx_i dx_j) via finite differences
+        const h = 1e-4;
+        const s = { ...scope };
+        s[vars[i]] = x0[i] + h;
+        s[vars[j]] = x0[j] + h;
+        const fpp = evalWith(expr, s);
+        s[vars[j]] = x0[j] - h;
+        const fpm = evalWith(expr, s);
+        s[vars[i]] = x0[i] - h;
+        s[vars[j]] = x0[j] + h;
+        const fmp = evalWith(expr, s);
+        s[vars[j]] = x0[j] - h;
+        const fmm = evalWith(expr, s);
+        const cross = (fpp - fpm - fmp + fmm) / (4 * h * h);
+        if (Math.abs(cross) < 1e-12) continue;
+        const xi = x0[i] === 0 ? vars[i] : `(${vars[i]} - ${formatCoeff(x0[i])})`;
+        const xj = x0[j] === 0 ? vars[j] : `(${vars[j]} - ${formatCoeff(x0[j])})`;
+        terms.push(`${formatCoeff(cross)}*${xi}*${xj}`);
+      }
+    }
+  }
+
+  return terms.join(' + ').replace(/\+ -/g, '- ') || '0';
+}
+
+/**
+ * Power series expansion (alias for taylor).
+ *
+ * @param expr - Expression string
+ * @param varName - Variable name
+ * @param x0 - Center of expansion (default 0)
+ * @param n - Order (default 5)
+ * @returns Power series as expression string
+ */
+export function series(expr: string, varName: string, x0: f64 = 0, n: number = 5): string {
+  return taylor(expr, varName, x0, n);
+}
+
+/**
+ * Extract the kth coefficient of the Taylor series expansion.
+ *
+ * Returns c_k where f(x) = sum c_k * (x - x0)^k.
+ *
+ * @param expr - Expression string
+ * @param varName - Variable name
+ * @param x0 - Center of expansion
+ * @param k - Index of coefficient to extract
+ * @returns The kth Taylor coefficient
+ *
+ * @example
+ * seriesCoefficient('exp(x)', 'x', 0, 3) // => 1/6 = 0.1667
+ * seriesCoefficient('sin(x)', 'x', 0, 1) // => 1
+ */
+export function seriesCoefficient(expr: string, varName: string, x0: f64, k: number): f64 {
+  x0 = realCenter('seriesCoefficient', x0);
+  return taylorCoefficients(expr, varName, x0, k)[k];
+}

@@ -44,9 +44,7 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-trigonometry#build",
-        "@danielsimonjr/mathts-units#build",
-        "@danielsimonjr/mathts-arithmetic#build"
+        "@danielsimonjr/mathts-units#build"
       ],
       "outputs": []
     },
@@ -56,9 +54,7 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-trigonometry#build",
-        "@danielsimonjr/mathts-units#build",
-        "@danielsimonjr/mathts-arithmetic#build"
+        "@danielsimonjr/mathts-units#build"
       ],
       "outputs": ["coverage/**"]
     },
@@ -89,9 +85,7 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-trigonometry#build",
-        "@danielsimonjr/mathts-units#build",
-        "@danielsimonjr/mathts-arithmetic#build"
+        "@danielsimonjr/mathts-units#build"
       ],
       "outputs": []
     },

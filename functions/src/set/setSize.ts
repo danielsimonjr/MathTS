@@ -1,14 +1,14 @@
-import { flatten } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import type { SetComparisonDeps } from './flatten-pair.js';
+import { flatten, factory } from '@danielsimonjr/mathts-core/internal';
 import type { MathArray, Matrix } from '../../types/index.js';
 
 const name = 'setSize';
-const dependencies = ['typed', 'compareNatural'];
+const dependencies = ['typed', 'compareNatural'] as const;
 
 export const createSetSize = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed, compareNatural }) => {
+  ({ typed, compareNatural }: Pick<SetComparisonDeps, (typeof dependencies)[number]>) => {
     /**
      * Count the number of elements of a (multi)set. When a second parameter is 'true', count only the unique values.
      * A multi-dimension array will be converted to a single-dimension array before the operation.

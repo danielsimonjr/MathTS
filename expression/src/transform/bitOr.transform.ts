@@ -1,5 +1,5 @@
-import { factory } from '../utils/factory.js';
-import { evalShortCircuitBinary } from './utils/shortCircuitBinary.js';
+import { factory } from '../factory/factory.js';
+import { evalShortCircuitBinary } from './callbacks/shortCircuitBinary.js';
 
 interface Node {
   compile(): CompiledExpression;

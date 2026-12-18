@@ -33,7 +33,7 @@ const workerpoolDir = dirname(
 const browserBuildPlugin = {
   name: 'mathts-workerpool-browser',
   transform(code: string, id: string) {
-    if (!/[\\/]src[\\/]index\.ts$/.test(id)) return null;
+    if (!/[\\/]src[\\/]pool\.ts$/.test(id)) return null;
     const patched = code
       .replaceAll(
         "new URL('./worker.js', import.meta.url)",

@@ -24,6 +24,11 @@
       "import": "./dist/dot.js",
       "default": "./dist/dot.js"
     },
+    "./internal/factories": {
+      "import": "./dist/factories/internal.js",
+      "types": "./dist/factories/internal.d.ts",
+      "default": "./dist/factories/internal.js"
+    },
     "./internal/kron-arrays": {
       "import": "./dist/matrix/kron-arrays.js",
       "types": "./dist/matrix/kron-arrays.d.ts",
@@ -47,7 +52,7 @@
     "dev": "tsdown --watch --on-success \"tsc -p tsconfig.dts.json && node scripts/copy-public-types.mjs && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs\"",
     "test": "vitest run",
     "parity:native:write": "node scripts/write-native-parity-baseline.mjs",
-    "test:diff": "node tests/diff-special.test.mjs && node tests/diff-elementwise.test.mjs && node tests/diff-fusion.test.mjs",
+    "test:diff": "node tests/special/integrals-and-elliptic/diff-special.test.mjs && node tests/special/wave-and-other/diff-elementwise.test.mjs && node tests/typed/fast-paths/diff-fusion.test.mjs",
     "golden:gen": "python -X utf8 tests/golden/gen_special_goldens.py",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -58,14 +63,15 @@
     "build:prod": "node scripts/gen-public-overloads.mjs && tsdown --minify && tsc -p tsconfig.dts.json && node scripts/copy-public-types.mjs && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
+    "@danielsimonjr/mathts-arithmetic": "^0.2.4",
     "@danielsimonjr/mathts-core": "^0.30.3",
     "@danielsimonjr/mathts-expression": "^0.14.5",
     "@danielsimonjr/mathts-gpu": "^0.4.1",
     "@danielsimonjr/mathts-matrix": "^0.13.1",
     "@danielsimonjr/mathts-parallel": "^0.12.2",
+    "@danielsimonjr/mathts-trigonometry": "^0.2.4",
     "bignumber.js": "^11.1.5",
     "complex.js": "^2.2.5",
-    "decimal.js": "^10.4.3",
     "escape-latex": "^1.2.0",
     "fraction.js": "^5.2.1",
     "seedrandom": "^3.0.5",
@@ -75,6 +81,7 @@
   "devDependencies": {
     "@types/node": "^26.4.0",
     "@webgpu/types": "^0.1.72",
+    "magic-string": "^1.4.3",
     "tsdown": "^0.23.0",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"

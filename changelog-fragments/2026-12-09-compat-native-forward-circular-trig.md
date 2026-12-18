@@ -1,0 +1,3 @@
+### Changed
+
+- **compat: finite BigNumber `sin`, `cos`, `tan`, `cot`, `sec`, and `csc` run natively (#2416):** `compat/src/native-decimal-trig.ts` adds `nativeForwardCircularTrig` using `NativeBigNumber` at `pr + 25 + max(0, order)` working digits with boundary-margin checking (`1e-4` ulp), and `compat/src/compat-bignumber-trig.ts` routes `sin`, `cos`, `tan` and their instance-owned reciprocals `cot`, `sec`, `csc` through the native path under default exponent bounds while preserving decimal.js fallback near rounding boundaries, poles/zeros, or above the pi-table precision limit (`max(0, order) + pr <= 980`).

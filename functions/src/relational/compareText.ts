@@ -1,7 +1,8 @@
-import { compareText as _compareText } from '../utils/string.js';
-import { factory } from '../utils/factory.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import { compareText as _compareText, factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatrixAlgorithmSuite,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for compareText
 interface MatrixFactory {

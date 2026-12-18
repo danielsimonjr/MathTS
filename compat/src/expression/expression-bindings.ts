@@ -1,0 +1,78 @@
+/**
+ * mathjs-policy expression names for compat `create(all)` only (#1549, #1562).
+ * Lives in compat so `functions` does not import `help` from a cycle with `evaluate`.
+ */
+import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
+import { compatHelpDocForSearch, createCompatHelpClass } from '../help/compat-help.js';
+
+type HelpResult = ReturnType<ReturnType<typeof createCompatHelpClass>['fromJSON']>;
+type HelpCtor = new (doc: unknown) => HelpResult;
+
+/** Compat instance evaluate / compile / parser surface used by mathjs-policy bindings. */
+export type CompatExpressionApi = {
+  evaluate(
+    expr: string,
+    scope?: Record<string, unknown>,
+    options?: PhysicsEvaluateOptions & { safe?: boolean }
+  ): unknown;
+  compile(
+    expr: string,
+    options?: PhysicsEvaluateOptions & { safe?: boolean }
+  ): {
+    evaluate(scope?: Record<string, unknown>): unknown;
+  };
+  parser(options?: PhysicsEvaluateOptions & { safe?: boolean }): {
+    evaluate(expr: string): unknown;
+    scope: Record<string, unknown>;
+  };
+};
+
+/**
+ * Bindings for {@link createInstanceEvaluator}'s optional `expressionUnsafeBindings`
+ * (help, evaluate, compile, parser on the mathjs-policy unsafe scope).
+ */
+/** Compat instance evaluator used for unsafe-scope expression calls (#1776). */
+export type CompatEvaluatorEvaluate = (
+  expr: string | string[],
+  scope?: Record<string, unknown>,
+  options?: PhysicsEvaluateOptions
+) => unknown;
+
+/** Build `help` / `evaluate` / `compile` / `parser` bindings for the mathjs unsafe expression scope. */
+export function createMathjsExpressionBindings(
+  getApi: () => CompatExpressionApi,
+  mathWithTransform: () => Record<string, unknown>,
+  _getEvaluatorEvaluate: () => CompatEvaluatorEvaluate,
+  getCreateUnit: () => (...args: unknown[]) => unknown
+): Record<string, unknown> {
+  let savedConfig: Record<string, unknown> = {};
+
+  const helpEvaluate = (expr: unknown, scope?: Record<string, unknown>): unknown => {
+    const text = String(expr).trim();
+    if (text === 'config()') return { ...savedConfig };
+    if (text.startsWith('config(')) {
+      const next = scope && (scope.newConfig ?? scope.originalConfig);
+      if (next && typeof next === 'object') savedConfig = { ...(next as Record<string, unknown>) };
+      return { ...savedConfig };
+    }
+    return getApi().evaluate(text, scope);
+  };
+
+  const Help = (createCompatHelpClass as unknown as (deps: { evaluate: unknown }) => HelpCtor)({
+    evaluate: helpEvaluate,
+  });
+
+  function help(search: unknown): HelpResult {
+    const doc = compatHelpDocForSearch(search, mathWithTransform());
+    return new Help(doc);
+  }
+
+  return {
+    createUnit: (...args: unknown[]) => getCreateUnit()(...args),
+    help,
+    // `evaluate` inside an expression is the `evaluate` of the instance, as in mathjs.
+    evaluate: (...args: unknown[]) => (getApi().evaluate as (...a: unknown[]) => unknown)(...args),
+    compile: (expr: string, options?: PhysicsEvaluateOptions) => getApi().compile(expr, options),
+    parser: (options?: PhysicsEvaluateOptions) => getApi().parser(options),
+  };
+}

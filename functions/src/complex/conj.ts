@@ -1,12 +1,6 @@
-import { factory } from '../utils/factory.js';
-import { deepMap } from '../utils/collection.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { Matrix, BigNumber, Fraction, Unit } from '../types.js';
-
-interface ComplexType {
-  conjugate(): ComplexType;
-}
-
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { complexRows } from '@danielsimonjr/mathts-matrix/internal';
 interface ConjDependencies {
   typed: TypedFunction;
 }
@@ -43,21 +37,6 @@ export const createConj = /* #__PURE__ */ factory(
      * @return {number | BigNumber | Complex | Array | Matrix | Unit}
      *            The complex conjugate of x
      */
-    return typed(name, {
-      'number | BigNumber | Fraction': (
-        x: number | BigNumber | Fraction
-      ): number | BigNumber | Fraction => x,
-      Complex: (x: ComplexType): ComplexType => x.conjugate(),
-      Unit: typed.referToSelf((self: TypedFunction) => (x: Unit): Unit => {
-        const ctor = (x as unknown as { constructor: new (value: unknown, units: unknown) => Unit })
-          .constructor;
-        return new ctor(self(x.toNumeric()), x.formatUnits());
-      }),
-      'Array | Matrix': typed.referToSelf(
-        (self: TypedFunction) =>
-          (x: unknown[] | Matrix): unknown[] | Matrix =>
-            deepMap(x, self) as unknown[] | Matrix
-      ),
-    });
+    return complexRows(typed, name);
   }
 );

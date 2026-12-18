@@ -70,7 +70,7 @@ export const arg = mathTyped('arg', {
   },
 
   // A BigNumber gives a BigNumber angle (0 or π at the configured precision), as in mathjs.
-  BigNumber: (x: BigNumber): BigNumber => BigNumber.atan2(BigNumber.fromNumber(0), x),
+  BigNumber: (x: BigNumber): BigNumber => BigNumber.atan2(new BigNumber(0), x),
 
   Complex: (x: Complex): number => x.arg(),
 
@@ -116,7 +116,7 @@ export const conj = mathTyped('conj', {
     const out = x.clone();
     if (out.value instanceof Complex) {
       out.value = out.value.conjugate();
-      out._exactSI = undefined;
+      out.clearExactSI();
     }
     return out;
   },
@@ -153,7 +153,7 @@ export const im = mathTyped('im', {
 
   Fraction: (_x: Fraction): Fraction => new Fraction(0),
 
-  BigNumber: (_x: BigNumber): BigNumber => BigNumber.fromNumber(0),
+  BigNumber: (_x: BigNumber): BigNumber => new BigNumber(0),
 
   Complex: (x: Complex): number => x.im,
 

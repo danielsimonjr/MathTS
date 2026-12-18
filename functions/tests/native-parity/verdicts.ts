@@ -116,7 +116,7 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'asech(-3+0i) lies on the cut (-inf, 0]: the two values are its two edges. Native follows ' +
       'the sign of the zero (C99 Annex G): 1/(-3+0i) = -1/3 - 0i and acosh(-1/3 - 0i) = ' +
       '-1.9106i, the limit from the upper half-plane (asech(-3 + 1e-300i) = -1.9106i, checked ' +
-      'against a 448-bit reference in core/tests/types/complex-reciprocal-inverses-1847.test.ts). ' +
+      'against a 448-bit reference in core/tests/types/complex/complex-reciprocal-inverses-1847.test.ts). ' +
       'mathjs, SymPy and the native number path evaluate the real -3: +1.9106i'
   ),
   'acsc(Complex)': INVERSE_OF_COMPLEX_ZERO,
@@ -124,7 +124,7 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'asec(number)': v(
     'equivalent',
     'asec(0) is complex infinity on the cut: native acos(1/0) with the IEEE 1/0 = +inf, C99 ' +
-      'cacos(+inf + 0i) = +0 - i inf (pinned by functions/tests/g08-inverse-special-zero.test.ts); ' +
+      'cacos(+inf + 0i) = +0 - i inf (pinned by functions/tests/trigonometry/g08-inverse-special-zero.test.ts); ' +
       'mathjs gives the other edge, 0 + inf i'
   ),
   'cot(Complex)': POLE_INFINITY,
@@ -218,7 +218,7 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
       '(s - root) and every coefficient it enters are undefined. Native returns NaN there (the ' +
       'IEEE value of an undefined result); mathjs 15.3.0 returns Infinity + Infinity i, a ' +
       'magnitude claim the input does not support. Native does not throw: compat matches ' +
-      'mathjs through this path (compat/tests/parity/g19-zpk2tf.test.ts). SciPy zpk2tf defines ' +
+      'mathjs through this path (compat/tests/dispatch/unary-and-numeric/g19-zpk2tf.test.ts). SciPy zpk2tf defines ' +
       'a 2-D z as one numerator per row, which neither library implements'
   ),
   'zpk2tf(Array,Array,number)': v('native-better', 'see zpk2tf(Array,Array)'),

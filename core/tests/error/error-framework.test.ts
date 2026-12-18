@@ -22,8 +22,8 @@ import {
   type ErrorCode,
   type ErrorMessageParams,
 } from '../../src/error/index.js';
-import { assertDependencies } from '../../src/factory.js';
-import { Unit } from '../../src/types/unit.js';
+import { assertDependencies } from '../../src/factory-substrate/runtime/factory.js';
+import { Unit } from '../../src/types/unit/unit-reexports.js';
 
 /**
  * #1799: the unified error framework. The message text and the public shape of

@@ -1,0 +1,1 @@
+- Move `factory_*` functions and `factory_compatBridge` from the `@danielsimonjr/mathts-functions` root barrel to the `@danielsimonjr/mathts-functions/internal/factories` subpath and update `@danielsimonjr/mathts-compat` and test imports accordingly. (Refs #2682, Refs #1855)

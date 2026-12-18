@@ -12,7 +12,7 @@
  *   node tools/generate-wasm-manifest.mjs assembly/build functions/lib/wasm
  *
  * The runtime loaders in functions/src/wasm/WasmLoader.ts and
- * matrix/src/backends/WasmLoader.ts discover the resulting
+ * matrix/src/backends/wasm/WASMBackend.ts discover the resulting
  * `wasm-manifest.json` beside the .wasm payload (via core's
  * verifyWasmIntegrity) and reject any tampered binary before instantiation.
  */

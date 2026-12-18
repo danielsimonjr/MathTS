@@ -12,15 +12,23 @@
  * @packageDocumentation
  */
 
-import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
-import { unaryVectorTransform } from './vector-transform.js';
+import {
+  assertNumberScalar,
+  hasNaN,
+  normalizationFromSecondArg,
+  type ScientificVector,
+  vectorCoordinates,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { unaryVectorTransform } from '../shared/vector-transform.js';
 import { mathTyped, neumaierCumsum, norm2, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { sortF64Dispatch } from '../wasm/sort/wasm-bridge.js';
-import { medianInPlace, minFrom, quickSelectInPlace } from '../utils/median-numbers.js';
-import { assertAllocSize } from '../utils/limits.js';
-import { assertNumberScalar, hasNaN } from './number-matrix.js';
-import { normalizationFromSecondArg } from '../statistics/numeric-data.js';
+import {
+  medianInPlace,
+  minFrom,
+  quickSelectInPlace,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { assertAllocSize } from '../shared/limits.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

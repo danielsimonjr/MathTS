@@ -1,10 +1,8 @@
-import { flatten } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import { isMatrix, isNumber } from '../utils/is.js';
-import { createRng } from './util/seededRNG.js';
-import { liveRng } from './util/live-rng.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import { flatten, factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { isMatrix, isNumber } from '../shared/is.js';
+import { createRng } from './rng/seeded.js';
+import { liveRng } from './rng/live.js';
 
 // Type definitions for pickRandom
 interface MatrixType {

@@ -23,14 +23,12 @@ CDG generates; QDG queries. Deliberately kept separate (heavy parse vs instant r
 | `generate-wasm-manifest.mjs`       | SHA-384-hash every `.wasm` → `wasm-manifest.json` (feeds the WASM integrity invariant).                                                                                                                    | `node tools/generate-wasm-manifest.mjs <dir>` (no `--check`; CI hashes via consumer-typecheck / wasm tests) |
 | `roadmap-check/`                   | ROADMAP/TODO consistency (npm-version claims + stale-TODO).                                                                                                                                                | `bun run docs:roadmap-check`                                                                                |
 
-## Benchmarks — **two separate trees** (mind the singular/plural)
+## Benchmarks
 
-| Dir                     | Style                              | What                                                                                                                                 | Run                                                                        |
-| ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| `benchmark/` (singular) | TypeScript via `bun`, npm-scripted | Maintained suite: `parallel/` (worker break-even), `tensor/`, `wasm/` (JS-vs-AS), `gpu/`.                                            | `bun run bench:parallel\|tensor\|wasm\|elementwise\|special\|sort\|matrix` |
-| `benchmarks/` (plural)  | MJS, ad-hoc                        | One-off micro-benches: `backend-audit`, `decomp-audit`, `matmul-*`, `elementwise-wasm-*`, `ws2-*`. Needs `npm run build:wasm` first. | `node tools/benchmarks/<file>.mjs`                                         |
-
-Source-code provenance comments cite **both** dirs. (Consolidation is a known cleanup candidate.)
+| Dir               | Style                              | What                                                                                                                                 | Run                                                                        |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `benchmark/`      | TypeScript via `bun`, npm-scripted | Maintained suite: `parallel/` (worker break-even), `tensor/`, `wasm/` (JS-vs-AS), `gpu/`.                                            | `bun run bench:parallel\|tensor\|wasm\|elementwise\|special\|sort\|matrix` |
+| `benchmark/*.mjs` | MJS, ad-hoc                        | One-off micro-benches: `backend-audit`, `decomp-audit`, `matmul-*`, `elementwise-wasm-*`, `ws2-*`. Needs `npm run build:wasm` first. | `node tools/benchmark/<file>.mjs`                                          |
 
 **3-way backend bench (JS/TS vs WASM vs WebGPU)** — `benchmark/gpu/bench-3way.{entry.ts,html}`.
 Drives the REAL matrix backends (`jsBackend.multiply`, `WASMBackend.multiply` AS-SIMD,
@@ -49,6 +47,35 @@ artifact). JS-vs-WASM validated headless (~11× at n=256, f64-exact).
 | ----------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | `compress-for-context/` | CTON compressor — format-specific compression for context windows. | `bun tools/compress-for-context/compress-for-context.ts <input>`            |
 | `chunking-for-files/`   | Split large files into editable chunks + merge back.               | `bun tools/chunking-for-files/chunking-for-files.ts split\|merge\|status …` |
+
+Both round-trip. `compress-for-context -d` restores the input byte for byte at `light` and
+`medium` (the default) for every format. At `aggressive` it restores the input after the
+documented lossy steps (comment and whitespace removal for markdown, text/log, code, xml/html;
+`--help` lists them); JSON, YAML, CSV and TSV stay lossless at every level. Files of the earlier,
+unversioned compressed format are still read. `chunking-for-files` writes each chunk as a verbatim
+slice of the source, so `merge` of unedited chunks restores the file byte for byte, line endings
+and final newline included. `node --test tools/test/compress-for-context.test.mjs
+tools/test/chunking-for-files.test.mjs` pins both (CI: "Context tool round-trip tests").
+
+## Standalone executables (`build:exe`)
+
+`create-dependency-graph/`, `compress-for-context/` and `chunking-for-files/` are standalone
+npm projects (own `package.json` and `package-lock.json`). Each can also be built into a
+single executable with [`@yao-pkg/pkg`](https://github.com/yao-pkg/pkg):
+
+```bash
+cd tools/<tool>
+npm ci
+npm run build:ts          # type-check only (tsc, noEmit)
+npm run build:bundle      # esbuild: <tool>.ts -> dist/<tool>.cjs (one CommonJS file, dependencies inlined)
+npm run build:exe         # bundle + pkg: dist/<tool>.exe (node22-win-x64)
+npm run build:exe:linux   # bundle + pkg: dist/<tool> (node22-linux-x64)
+npm run build             # build:ts + build:exe
+```
+
+`dist/` is git-ignored, so the bundle and the executables are never committed. pkg downloads
+its Node base binary on the first build of a target (cached in `~/.pkg-cache`). The tools
+still run from source with `bun` as shown above; the executables are for machines without it.
 
 ## Correctness & porting
 

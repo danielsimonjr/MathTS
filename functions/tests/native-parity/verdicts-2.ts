@@ -310,7 +310,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
 export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'Complex.prototype.valueOf()': v(
     'by-design',
-    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.'
+    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex/complex.test.ts.'
   ),
   'BigNumber.prototype.valueOf()': v(
     'by-design',
@@ -380,7 +380,7 @@ export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
   'doc|bigint-config#2: "7 / 2"': BIGINT_QUOTIENT,
   'doc|numbers#7: "1e309"': v(
     'native-stricter',
-    'pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parse.ts); mathjs documents Infinity'
+    'pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parsing/parse.ts); mathjs documents Infinity'
   ),
   'doc|numbers#8: "-1e309"': v('native-stricter', 'as 1e309'),
   'doc|evaluate-in-expr#0: "evaluate(\\"2 + 3\\")"': SANDBOX,

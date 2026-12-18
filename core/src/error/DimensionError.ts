@@ -10,7 +10,7 @@ import { captureStack, formatErrorMessage, type ErrorCode } from './messages.js'
  * DimensionError.ts` and `functions/src/error/DimensionError.ts` are now thin
  * re-export shims of this class — a `DimensionError` thrown in one package is
  * `instanceof DimensionError` in any other, since there is only ever one class
- * identity. `core/src/array.ts` (and the ~20 other call sites across matrix algos,
+ * identity. `core/src/collections/array.ts` (and the ~20 other call sites across matrix algos,
  * subset, resize, concat, reshape, ...) all throw this same class.
  */
 export class DimensionError extends RangeError {

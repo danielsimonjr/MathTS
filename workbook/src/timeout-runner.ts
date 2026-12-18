@@ -18,13 +18,13 @@
  * default for every existing caller.
  */
 import { Worker } from 'node:worker_threads';
-import type { SerializedRunResult, WorkerMessage } from './worker-protocol.js';
+import type { SerializedRunResult, WorkerMessage } from './execution/worker-protocol.js';
 
 export type {
   SerializedCellResult,
   SerializedRunResult,
   WorkerMessage,
-} from './worker-protocol.js';
+} from './execution/worker-protocol.js';
 
 /**
  * Options for `runWorkbookWithTimeout()`.

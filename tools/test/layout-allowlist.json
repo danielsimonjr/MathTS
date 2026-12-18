@@ -1,0 +1,469 @@
+{
+  "forbiddenPaths": {
+    "functions/src/plain": "active",
+    "functions/src/native": "active"
+  },
+  "accepted": {
+    "algebra": {
+      "reason": "Embedded help mirrors the algebra functions. Typed polynomial and symbolic operations sit apart from the algebra factories.",
+      "paths": [
+        "expression/src/embeddedDocs/function/algebra",
+        "functions/src/algebra",
+        "functions/src/typed/algebra"
+      ]
+    },
+    "arithmetic": {
+      "reason": "The embedded help and functions tests follow the arithmetic package categories.",
+      "paths": [
+        "arithmetic",
+        "expression/src/embeddedDocs/function/arithmetic",
+        "functions/tests/arithmetic"
+      ]
+    },
+    "arithmetic-and-rounding": {
+      "reason": "BigNumber arithmetic and rounding tests, one bucket per package: compat/tests/bignumber/arithmetic-and-rounding tests compat's mathjs BigNumber adapter, core/tests/types/bignumber/arithmetic-and-rounding tests core's BigNumber type (#2757 PR #25).",
+      "paths": [
+        "compat/tests/bignumber/arithmetic-and-rounding",
+        "core/tests/types/bignumber/arithmetic-and-rounding"
+      ]
+    },
+    "audit": {
+      "reason": "Assembly audit tests and repository audit documents serve different purposes.",
+      "paths": ["assembly/tests/audit", "docs/audit"]
+    },
+    "baseline": {
+      "reason": "Compat reference reports and native parity test inputs are scoped separately.",
+      "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
+    },
+    "basic-ops": {
+      "reason": "The functions tests mirror the arithmetic factory folder for basic operations.",
+      "paths": ["arithmetic/src/arith-factories/basic-ops", "functions/tests/arithmetic/basic-ops"]
+    },
+    "bignumber": {
+      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber type share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests; core/src/types/bignumber holds core's BigNumber class (bignumber.ts, #2757 PR #28) and core/tests/types/bignumber mirrors it. Core's decimal engine moved from core/src/factory-substrate/bignumber to core/src/decimal/engine (#2757 PR #27).",
+      "paths": ["compat/src/bignumber", "compat/tests/bignumber", "core/tests/types/bignumber"]
+    },
+    "bitwise": {
+      "reason": "Embedded help mirrors the factories and the WASM bridge adapts the same operations.",
+      "paths": [
+        "expression/src/embeddedDocs/function/bitwise",
+        "functions/src/bitwise",
+        "functions/src/wasm/bitwise"
+      ]
+    },
+    "chain": {
+      "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
+      "paths": ["compat/tests/instance/chain", "core/src/factory-substrate/chain"]
+    },
+    "circular": {
+      "reason": "Functions tests mirror the trigonometry factories.",
+      "paths": ["functions/tests/trigonometry/circular", "trigonometry/src/trig-factories/circular"]
+    },
+    "collections": {
+      "reason": "Core defines and tests collection utilities. Functions tests collection inputs to matrix operations.",
+      "paths": [
+        "core/src/collections",
+        "core/tests/collections",
+        "functions/tests/matrix-functions/shape/collections"
+      ]
+    },
+    "combinatorics": {
+      "reason": "Embedded help mirrors the combinatorics factories.",
+      "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
+    },
+    "complex": {
+      "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name; compat/tests/complex mirrors compat/src/complex and holds its tests. core/src/types/complex holds core's native Complex class and its kernels, and core/tests/types/complex mirrors it (#2757 PR #26).",
+      "paths": [
+        "compat/src/complex",
+        "compat/tests/complex",
+        "core/src/types/complex",
+        "core/tests/types/complex",
+        "expression/src/embeddedDocs/function/complex",
+        "functions/src/complex"
+      ]
+    },
+    "core": {
+      "reason": "Documentation, embedded help and benchmarks mirror the core package.",
+      "paths": ["core", "docs/core", "expression/src/embeddedDocs/core", "tools/benchmark/core"]
+    },
+    "data": {
+      "reason": "Each parity report keeps its own data.",
+      "paths": [
+        "docs/reports/2026-11-25-mathjs-parity/data",
+        "docs/reports/2026-11-25-six-system-parity/data"
+      ]
+    },
+    "docs": {
+      "reason": "Repository and compat documentation have a dedicated test suite.",
+      "paths": ["compat/docs", "docs", "tests/docs"]
+    },
+    "evaluator": {
+      "reason": "The public evaluator facade re-exports the expression evaluator.",
+      "paths": ["evaluator", "expression/src/evaluator"]
+    },
+    "examples": {
+      "reason": "Migration examples accompany the guide independently of runnable repository examples.",
+      "paths": ["docs/migration/examples", "examples"]
+    },
+    "expression": {
+      "reason": "Embedded help mirrors the expression package, and compat's mathjs expression adapters (parse, nodes, transforms, symbolic algebra) group under the same domain name; compat/tests/expression mirrors compat/src/expression and holds its tests.",
+      "paths": [
+        "compat/src/expression",
+        "compat/tests/expression",
+        "expression",
+        "expression/src/embeddedDocs/function/expression"
+      ]
+    },
+    "factories": {
+      "reason": "compat's factory and named-export wiring for the mathjs surface and functions' activated mathjs factories are both factory layers, one per package; compat/tests/factories mirrors compat/src/factories and holds its tests.",
+      "paths": ["compat/src/factories", "compat/tests/factories", "functions/src/factories"]
+    },
+    "fixtures": {
+      "reason": "Each package owns its test fixtures directory.",
+      "paths": [
+        "core/tests/fixtures",
+        "functions/tests/fixtures",
+        "packages/workerpool/tests/fixtures"
+      ]
+    },
+    "format": {
+      "reason": "BigNumber formatting tests, one bucket per package: compat/tests/bignumber/format tests compat's mathjs BigNumber adapter, core/tests/types/bignumber/format tests core's BigNumber formatter (core/src/text-format/bignumber-formatter.ts) (#2757 PR #25).",
+      "paths": ["compat/tests/bignumber/format", "core/tests/types/bignumber/format"]
+    },
+    "fraction": {
+      "reason": "compat's mathjs Fraction adapters (the fraction.js class, factory, predicates and format parity) and core's native Fraction class share the Fraction domain name in different packages; compat/tests/fraction mirrors compat/src/fraction, and core/tests/types/fraction mirrors core/src/types/fraction (#2757 PR #28).",
+      "paths": [
+        "compat/src/fraction",
+        "compat/tests/fraction",
+        "core/src/types/fraction",
+        "core/tests/types/fraction"
+      ]
+    },
+    "functions": {
+      "reason": "Benchmarks are grouped by the functions package they measure.",
+      "paths": ["functions", "tools/benchmark/functions"]
+    },
+    "geometry": {
+      "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests.",
+      "paths": [
+        "compat/src/geometry",
+        "compat/tests/geometry",
+        "expression/src/embeddedDocs/function/geometry",
+        "functions/src/geometry",
+        "functions/tests/geometry"
+      ]
+    },
+    "golden": {
+      "reason": "Assembly and functions keep separate golden test cases.",
+      "paths": ["assembly/tests/golden", "functions/tests/golden"]
+    },
+    "gpu": {
+      "reason": "The GPU package, matrix backend, backend tests and benchmarks share the GPU name.",
+      "paths": ["gpu", "matrix/src/backends/gpu", "tools/benchmark/gpu"]
+    },
+    "help": {
+      "reason": "compat/src/help holds compat's mathjs help adapters (embedded docs of mathjs 15.3.0, help evaluate and the named help); expression/src/help holds the native Help class (#2757 PR #32). Same domain name, one per package; each tests/help mirrors its src/help.",
+      "paths": [
+        "compat/src/help",
+        "compat/tests/help",
+        "expression/src/help",
+        "expression/tests/help"
+      ]
+    },
+    "helpers": {
+      "reason": "Each package owns its test helpers directory.",
+      "paths": [
+        "compat/tests/helpers",
+        "core/tests/helpers",
+        "expression/tests/helpers",
+        "functions/tests/helpers",
+        "gpu/tests/helpers",
+        "matrix/tests/helpers",
+        "plot/tests/helpers"
+      ]
+    },
+    "integer": {
+      "reason": "The functions tests mirror the arithmetic factory folder for integer operations.",
+      "paths": ["arithmetic/src/arith-factories/integer", "functions/tests/arithmetic/integer"]
+    },
+    "integration": {
+      "reason": "Two meanings of integration in different trees: functions/src/cas/integration holds the CAS symbolic integration (symbolicIntegral, the shared antiderivatives, the Layer 1 rational-function integrator and the Layer 3 Hermite reduction with Rothstein-Trager); tests/integration holds the repository's cross-package integration tests (section 2 rule 3 of the #2757 plan). One is a calculus concern inside the functions package, the other a test tier at the repository root (#2757 PR #39).",
+      "paths": ["functions/src/cas/integration", "tests/integration"]
+    },
+    "inverse-circular": {
+      "reason": "Functions tests mirror the trigonometry factories.",
+      "paths": [
+        "functions/tests/trigonometry/inverse-circular",
+        "trigonometry/src/trig-factories/inverse-circular"
+      ]
+    },
+    "inverse-hyperbolic": {
+      "reason": "Functions tests mirror the trigonometry factories.",
+      "paths": [
+        "functions/tests/trigonometry/inverse-hyperbolic",
+        "trigonometry/src/trig-factories/inverse-hyperbolic"
+      ]
+    },
+    "linear-algebra": {
+      "reason": "compat/src/linear-algebra holds compat's mathjs-compatible linear-algebra adapters (det/inv, lup, qr, eigs, solve, multiply, kron and products) and compat/tests/linear-algebra their tests; functions/src/matrix-functions/linear-algebra holds the native matrix factories cross, kron, pinv, sqrtm and trace (#2757 PR #38). Same domain name, one per package.",
+      "paths": [
+        "compat/src/linear-algebra",
+        "compat/tests/linear-algebra",
+        "functions/src/matrix-functions/linear-algebra"
+      ]
+    },
+    "logarithms": {
+      "reason": "The functions tests mirror the arithmetic factory folder for logarithms.",
+      "paths": [
+        "arithmetic/src/arith-factories/logarithms",
+        "functions/tests/arithmetic/logarithms"
+      ]
+    },
+    "logical": {
+      "reason": "Embedded help mirrors the logical factories.",
+      "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
+    },
+    "matrix": {
+      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests.",
+      "paths": [
+        "compat/src/matrix",
+        "compat/tests/matrix",
+        "core/src/types/matrix",
+        "core/tests/types/matrix",
+        "expression/src/embeddedDocs/function/matrix",
+        "matrix"
+      ]
+    },
+    "numeric": {
+      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms and their typed wrappers. Embedded help mirrors the algorithms.",
+      "paths": [
+        "core/src/numeric",
+        "core/tests/numeric",
+        "expression/src/embeddedDocs/function/numeric",
+        "functions/src/numeric",
+        "functions/src/typed/numeric"
+      ]
+    },
+    "ode": {
+      "reason": "compat/src/ode holds compat's mathjs-compatible solveODE adapter (solveode.ts) and compat/tests/ode its tests; functions/src/numeric/ode holds the native ODE, DAE, DDE and parabolic PDE solvers and their shared step helpers (#2757 PR #37). Same domain name, one per package.",
+      "paths": ["compat/src/ode", "compat/tests/ode", "functions/src/numeric/ode"]
+    },
+    "operations": {
+      "reason": "Package-specific operations and their corresponding tests.",
+      "paths": [
+        "matrix/src/operations",
+        "matrix/tests/operations",
+        "parallel/src/operations",
+        "parallel/tests/operations",
+        "tensor/src/operations",
+        "tensor/tests/operations"
+      ]
+    },
+    "parallel": {
+      "reason": "The parallel package, benchmarks and reduction tests share the execution model.",
+      "paths": [
+        "functions/tests/statistics/reductions/parallel",
+        "parallel",
+        "tools/benchmark/parallel"
+      ]
+    },
+    "parity": {
+      "reason": "Each package owns its test parity directory, and compat's mathjs parity adapters (one module per parity issue group) group under the same name in its source tree.",
+      "paths": [
+        "compat/src/parity",
+        "compat/tests/parity",
+        "core/tests/parity",
+        "functions/tests/parity"
+      ]
+    },
+    "plans": {
+      "reason": "Active plans stay in docs/plans. Completed and historical plans live in docs/archive/plans.",
+      "paths": ["docs/archive/plans", "docs/plans"]
+    },
+    "powers-roots": {
+      "reason": "The functions tests mirror the arithmetic factory folder for powers and roots.",
+      "paths": [
+        "arithmetic/src/arith-factories/powers-roots",
+        "functions/tests/arithmetic/powers-roots"
+      ]
+    },
+    "probability": {
+      "reason": "Embedded help mirrors the probability factories.",
+      "paths": ["expression/src/embeddedDocs/function/probability", "functions/src/probability"]
+    },
+    "public-api": {
+      "reason": "Each package keeps its package-level tests (public API smoke, built entry checks) in its own tests/public-api directory.",
+      "paths": [
+        "core/tests/public-api",
+        "expression/tests/public-api",
+        "functions/tests/public-api",
+        "matrix/tests/public-api",
+        "parallel/tests/public-api",
+        "plot/tests/public-api"
+      ]
+    },
+    "relational": {
+      "reason": "Embedded help mirrors the relational factories.",
+      "paths": ["expression/src/embeddedDocs/function/relational", "functions/src/relational"]
+    },
+    "render": {
+      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43).",
+      "paths": ["plot/src/render", "workbook/src/render"]
+    },
+    "rounding": {
+      "reason": "The functions tests mirror the arithmetic factory folder for rounding.",
+      "paths": ["arithmetic/src/arith-factories/rounding", "functions/tests/arithmetic/rounding"]
+    },
+    "scripts": {
+      "reason": "Workflow and package scripts are local to their owners.",
+      "paths": [
+        ".github/scripts",
+        "assembly/scripts",
+        "compat/scripts",
+        "functions/scripts",
+        "matrix/scripts",
+        "packages/workerpool/scripts"
+      ]
+    },
+    "security": {
+      "reason": "Each package owns its test security directory.",
+      "paths": ["functions/tests/security", "matrix/tests/security"]
+    },
+    "serialization": {
+      "reason": "compat/src/serialization holds compat's mathjs JSON serialization (JSON type key, reviver, result set); expression/src/node/serialization holds the node-to-text serializers (the LaTeX and MathML helpers behind toTex and toMathML) (#2757 PR #33). Functions tests the JSON type key in its serialization folder.",
+      "paths": [
+        "compat/src/serialization",
+        "compat/tests/serialization",
+        "expression/src/node/serialization",
+        "expression/tests/node/serialization",
+        "functions/tests/serialization"
+      ]
+    },
+    "set": {
+      "reason": "Embedded help mirrors the set factories.",
+      "paths": ["expression/src/embeddedDocs/function/set", "functions/src/set"]
+    },
+    "signal": {
+      "reason": "The signal package wraps the functions implementation. Tests and embedded help mirror the domain, and the WASM bridge adapts its operations.",
+      "paths": [
+        "expression/src/embeddedDocs/function/signal",
+        "functions/src/signal",
+        "functions/src/wasm/signal",
+        "functions/tests/signal",
+        "signal"
+      ]
+    },
+    "sparse": {
+      "reason": "Functions tests sparse matrix shapes in matrix-functions/shape/sparse. Algebra owns the CSparse port, and compat/tests/matrix/sparse holds the tests of compat's mathjs SparseMatrix adapters. matrix's SparseMatrix tests live in matrix/tests/types, mirroring matrix/src/types/SparseMatrix.ts (#2757 PR #31).",
+      "paths": [
+        "compat/tests/matrix/sparse",
+        "functions/src/algebra/sparse",
+        "functions/tests/matrix-functions/shape/sparse"
+      ]
+    },
+    "special": {
+      "reason": "Embedded help mirrors the special functions, and the WASM bridge adapts their operations.",
+      "paths": [
+        "expression/src/embeddedDocs/function/special",
+        "functions/src/special",
+        "functions/src/wasm/special",
+        "functions/tests/wasm/special"
+      ]
+    },
+    "spectral": {
+      "reason": "Two different concerns of the frequency domain in functions: functions/src/matrix-functions/spectral holds the mathjs fft and ifft matrix factories (N-dimensional transforms of matrices bound by the factory host) and the complex-array packing they share (#2757 PR #38); functions/src/signal/spectral holds spectral analysis of 1-D signals built on the transform: freqz, the Lomb-Scargle periodogram, peak finding and widths, cross-spectral density, coherence, the STFT and the shared Welch segment windows (#2757 PR #39). The transform is not in signal/spectral and the analysis is not in matrix-functions/spectral.",
+      "paths": ["functions/src/matrix-functions/spectral", "functions/src/signal/spectral"]
+    },
+    "statistics": {
+      "reason": "The statistics package is a thin curated wrapper over functions/src/statistics. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests.",
+      "paths": [
+        "compat/src/statistics",
+        "compat/tests/statistics",
+        "expression/src/embeddedDocs/function/statistics",
+        "functions/src/statistics",
+        "functions/tests/statistics",
+        "statistics"
+      ]
+    },
+    "symbolic": {
+      "reason": "compat/tests/expression/symbolic holds the tests of compat's mathjs symbolic algebra adapters (compat/src/expression/symbolic-algebra.ts: simplify, rationalize, derivative parity); functions/src/algebra/symbolic holds the native symbolic manipulation factories of the functions algebra (derivative, simplify, simplifyCore, simplifyConstant, simplifyUtil and the simplify rule wildcards, rationalize, resolve, substitute, leafCount, polynomialRoot, symbolicEqual) and the MathNode types they share (#2757 PR #35, PR #39).; arithmetic/src/arith-factories/symbolic holds the nodeOperations factory, through which the arithmetic operator factories (subtract, divide) accept expression-tree Node operands and return an OperatorNode instead of a number (#2757 PR #40). Same domain name (symbolic expression trees), one per package: symbolic algebra parity tests, symbolic algebra transforms, and operator-node construction for arithmetic share no code.",
+      "paths": [
+        "arithmetic/src/arith-factories/symbolic",
+        "compat/tests/expression/symbolic",
+        "functions/src/algebra/symbolic"
+      ]
+    },
+    "tensor": {
+      "reason": "Benchmarks are grouped by the tensor package they measure.",
+      "paths": ["tensor", "tools/benchmark/tensor"]
+    },
+    "transforms": {
+      "reason": "The CAS tests cover symbolic transforms (#2757 PR #45). The other folders cover geometry and signals: functions/src/geometry/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39).",
+      "paths": [
+        "functions/src/geometry/transforms",
+        "functions/src/signal/transforms",
+        "functions/tests/cas/transforms"
+      ]
+    },
+    "trigonometry": {
+      "reason": "Functions tests and embedded help mirror the trigonometry package.",
+      "paths": [
+        "expression/src/embeddedDocs/function/trigonometry",
+        "functions/tests/trigonometry",
+        "trigonometry"
+      ]
+    },
+    "typed-function": {
+      "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
+      "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
+    },
+    "types": {
+      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests.",
+      "paths": [
+        "assembly/src/types",
+        "compat/src/types",
+        "compat/tests/types",
+        "core/src/types",
+        "core/tests/types",
+        "functions/types",
+        "matrix/src/types",
+        "matrix/tests/types"
+      ]
+    },
+    "units": {
+      "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name; compat/tests/units mirrors compat/src/units and holds its tests.",
+      "paths": [
+        "compat/src/units",
+        "compat/tests/units",
+        "expression/src/embeddedDocs/function/units",
+        "units"
+      ]
+    },
+    "wasm": {
+      "reason": "Package bridges, backend tests, integration tests and benchmarks share the backend name.",
+      "paths": [
+        "functions/src/wasm",
+        "functions/tests/wasm",
+        "matrix/src/backends/wasm",
+        "tests/wasm",
+        "tools/benchmark/wasm"
+      ]
+    },
+    "workerpool": {
+      "reason": "Benchmarks are grouped by the workerpool package they measure.",
+      "paths": ["packages/workerpool", "tools/benchmark/workerpool"]
+    }
+  },
+  "baseline": {},
+  "flatDirectoryExceptions": [
+    {
+      "path": "expression/src/transform",
+      "reason": "One file per mathjs transform plus index.ts: a uniform registry (27 files)."
+    },
+    {
+      "path": "expression/src/embeddedDocs",
+      "recursive": true,
+      "reason": "Embedded help is documentation data (one file per documented function or constant), and its paths are never renamed."
+    }
+  ]
+}

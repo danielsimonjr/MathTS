@@ -1,11 +1,12 @@
-import { factory } from '../utils/factory.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
-import { createMatAlgo13xDD } from '../type/matrix/utils/matAlgo13xDD.js';
-import { DimensionError } from '../error/DimensionError.js';
-
+import { factory, DimensionError } from '@danielsimonjr/mathts-core/internal';
 import {
-  TypedFunction,
+  createMatAlgo03xDSf,
+  createMatAlgo14xDs,
+  createMatAlgo13xDD,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+
+import type {
   Matrix,
   SparseMatrix,
   MatrixConstructor,
@@ -13,7 +14,7 @@ import {
   BigNumber,
   Fraction,
   Unit,
-} from '../types.js';
+} from '../shared/types.js';
 
 // Type definitions for nullish operation
 interface DenseMatrix {

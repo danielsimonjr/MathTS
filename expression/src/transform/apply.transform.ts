@@ -1,6 +1,6 @@
-import { errorTransform } from './utils/errorTransform.js';
-import { factory } from '../utils/factory.js';
-import { dimToZeroBase, isNumberOrBigNumber } from './utils/dimToZeroBase.js';
+import { errorTransform } from './callbacks/errorTransform.js';
+import { factory } from '../factory/factory.js';
+import { dimToZeroBase, isNumberOrBigNumber } from './callbacks/dimToZeroBase.js';
 
 interface TypedFunction<T = unknown> {
   (...args: unknown[]): T;

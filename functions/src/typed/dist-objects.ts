@@ -23,8 +23,15 @@
  * @packageDocumentation
  */
 
-import { prefixedDomainError } from '../utils/domain-error.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { isFraction } from '@danielsimonjr/mathts-core/internal';
+import {
+  prefixedDomainError,
+  factoryIsBigNumber as isBigNumber,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { isDeterministic, mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import {
@@ -34,9 +41,8 @@ import {
   gammaincScalar,
 } from '../wasm/special/scalars.js';
 import { erfcScalar } from './special.js';
-import { assertAllocSize } from '../utils/limits.js';
-import { isBigNumber, isFraction } from '../utils/is.js';
-import { gammaSampleRng, normalSampleRng } from '../probability/util/gammaSample.js';
+import { assertAllocSize } from '../shared/limits.js';
+import { gammaSampleRng, normalSampleRng } from '../probability/gamma-sample.js';
 
 // ======================================================================// Type Definitions
 // ======================================================================

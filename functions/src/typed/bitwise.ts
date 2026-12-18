@@ -6,21 +6,20 @@ import { rejectBigNumberShift } from '../bitwise/rightLogShift.js';
  * dispatch. Supports `number`, `BigNumber`, `bigint`, and `Int32Array`.
  *
  * Every Int32Array signature in this file is synchronous and returns a new Int32Array.
- * The loops are the in-process drivers of `@danielsimonjr/mathts-parallel` (`ops/bitwise.ts`).
+ * The loops are the in-process drivers of `@danielsimonjr/mathts-parallel` (`operations/bitwise.ts`).
  * A length mismatch throws RangeError.
  *
  * BigNumber bitwise semantics: a finite integer operand goes through native `bigint`,
  * and the result is a BigNumber. A NaN operand gives a BigNumber NaN, and a non-integer
  * operand throws, as in mathjs. An infinite operand throws here. The expression parser
- * scope runs the helpers of `functions/src/utils/bignumber/bitwise.ts`, which also read
+ * scope runs the helpers of `core/src/decimal/engine/bitwise.ts`, which also read
  * the infinite operands by the mathjs tables.
  *
  * @packageDocumentation
  */
 
-import { collectionBinaryRows } from './collection-binary.js';
+import { collectionBinaryRows, mapEachLeaf } from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped, BigNumber } from '@danielsimonjr/mathts-core';
-import { mapEachLeaf } from './f64-kernels.js';
 import {
   bitAnd as bitAndOp,
   bitOr as bitOrOp,
@@ -72,7 +71,7 @@ function bigNumberToBigInt(value: BigNumber, fnName: string): bigint {
 
 /**
  * Convert a native `bigint` back into a `BigNumber`. Avoids the lossy
- * `BigNumber.fromNumber(Number(x))` round-trip for values outside the
+ * `new BigNumber(Number(x))` round-trip for values outside the
  * safe-integer range.
  */
 function bigIntToBigNumber(value: bigint): BigNumber {

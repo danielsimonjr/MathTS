@@ -4,9 +4,12 @@
  * prime-power tests, exact integer roots, digit sums, Collatz and primorial.
  */
 
-import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../utils/limits.js';
+import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../shared/limits.js';
 import { trialFactorize as factorize } from './modular.js';
-import { divisorSigmaBigInt } from '../typed/exact-integers.js';
+import { divisorSigmaBigInt } from '../typed/exact/integers.js';
+
+// The exact integer square root lives in core next to the native decimal engine that uses it.
+export { integerSqrt } from '@danielsimonjr/mathts-core/internal';
 
 /** Largest `n` for primorial (n = 1e7 takes about 2 s). */
 const PRIMORIAL_MAX_N = 10_000_000;
@@ -107,31 +110,6 @@ export function isPerfect(n: number | bigint): boolean {
   }
   assertPositiveInt(n, 'n');
   return n >= 2 && sigma(n) - n === n;
-}
-
-/**
- * Floor of the square root of a non-negative bigint (Newton iteration). A finite number
- * is floored first, so the result is always a bigint.
- */
-export function integerSqrt(value: bigint | number): bigint {
-  let n: bigint;
-  if (typeof value === 'number') {
-    if (!Number.isFinite(value)) throw new RangeError('integerSqrt: n must be finite');
-    n = BigInt(Math.floor(value));
-  } else {
-    n = value;
-  }
-  if (n < 0n) throw new RangeError('integerSqrt requires a non-negative argument');
-  if (n < 2n) return n;
-  // Newton iteration from a power of two that is not below the root. The sequence
-  // decreases until it reaches floor(sqrt(n)). A float estimate is wrong for a big
-  // bigint, so the code does not use one.
-  let x = 1n << BigInt((n.toString(2).length + 1) >> 1);
-  for (;;) {
-    const y = (x + n / x) >> 1n;
-    if (y >= x) return x;
-    x = y;
-  }
 }
 
 /** Floor of the k-th root of a non-negative bigint (binary search). */

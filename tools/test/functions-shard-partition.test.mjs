@@ -22,13 +22,13 @@ import { repoRoot } from './workspaces.mjs';
 const FUNCTION_SHARDS = 4;
 const FUNCTIONS_DIR = join(repoRoot, 'functions');
 // `compat` is cut the same way on every Node. Its config also collects `*.vitest-spec.ts`
-// and excludes the Bun-only `tests/unary-fast-path.test.ts`.
+// and excludes the Bun-only `tests/dispatch/unary-and-numeric/unary-fast-path.test.ts`.
 const COMPAT_SHARDS = 4;
 const COMPAT_DIR = join(repoRoot, 'compat');
 const isFunctionsSpec = (name) => name.endsWith('.test.ts');
 const isCompatSpec = (name, rel) =>
   (name.endsWith('.test.ts') || name.endsWith('.vitest-spec.ts')) &&
-  rel !== 'tests/unary-fast-path.test.ts';
+  rel !== 'tests/dispatch/unary-and-numeric/unary-fast-path.test.ts';
 
 /**
  * Every test file vitest would collect for `functions`, relative to the package root.
@@ -36,7 +36,7 @@ const isCompatSpec = (name, rel) =>
  * `**\/*.browser.test.ts` and `node_modules/**`.
  * @param {string} [packageDir] absolute package directory
  * @param {(name: string, rel: string) => boolean} [accept] the include rule of its config
- * @returns {string[]} slash-separated paths such as `tests/algebra.test.ts`
+ * @returns {string[]} slash-separated paths such as `tests/wasm/poly/algebra.test.ts`
  */
 function collectedSpecs(packageDir = FUNCTIONS_DIR, accept = isFunctionsSpec) {
   /** @type {string[]} */
@@ -121,7 +121,10 @@ test('the four functions shards partition every test file exactly once', () => {
 test('the four compat shards partition every test file exactly once', () => {
   const specs = collectedSpecs(COMPAT_DIR, isCompatSpec);
   assert.ok(specs.length > 0, 'the fixture walk must find the compat test files');
-  assert.ok(!specs.includes('tests/unary-fast-path.test.ts'), 'the Bun-only file is excluded');
+  assert.ok(
+    !specs.includes('tests/dispatch/unary-and-numeric/unary-fast-path.test.ts'),
+    'the Bun-only file is excluded'
+  );
 
   /** @type {string[]} */
   const assigned = [];

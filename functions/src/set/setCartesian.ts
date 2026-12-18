@@ -1,8 +1,9 @@
-import { flatten } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import { flatten, factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type IndexInterface,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathArray, Matrix, MathNumericType } from '../../types/index.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { IndexInterface } from '../type/matrix/types.js';
 
 // Type definitions for setCartesian
 type Index = IndexInterface;

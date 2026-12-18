@@ -9,7 +9,12 @@ const { version } = JSON.parse(
 ) as { version: string };
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/internal.ts', 'src/types/decimal-fields.ts'],
+  entry: {
+    index: 'src/index.ts',
+    internal: 'src/internal.ts',
+    'factory-substrate': 'src/factory-substrate/index.ts',
+    'types/decimal-fields': 'src/types/decimal-fields.ts',
+  },
   format: 'esm',
   // Declarations come from tsc (tsconfig.dts.json), not tsdown: rolldown-plugin-dts
 
@@ -20,6 +25,8 @@ export default defineConfig({
   fixedExtension: false,
   // tsup (esbuild) dropped JSDoc from the JS output; tsc already carries it into the .d.ts.
   outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
+  // Internal consumers share the public numeric constructors through ESM package exports.
+  deps: { neverBundle: ['@danielsimonjr/mathts-core', '@danielsimonjr/mathts-core/internal'] },
   clean: true,
   sourcemap: true,
   define: { __PKG_VERSION__: JSON.stringify(version) },

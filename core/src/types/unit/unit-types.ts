@@ -9,11 +9,11 @@
  * @module @danielsimonjr/mathts-core/types/unit/unit-types
  */
 import type { ExactScale } from './exact-scale.js';
-import type { JsonTagged } from '../../json-tag.js';
-import type { Complex as ComplexShape } from '../../is.js';
-import type { BigNumber } from '../bignumber.js';
-import type { Complex } from '../complex.js';
-import type { Fraction } from '../fraction.js';
+import type { JsonTagged } from '../json-tag.js';
+import type { Complex as ComplexShape } from '../../type-guards/is.js';
+import type { BigNumber } from '../bignumber/bignumber.js';
+import type { Complex } from '../complex/complex.js';
+import type { Fraction } from '../fraction/fraction.js';
 
 /** A complex number value (re/im pair), as produced by the `Complex` type. */
 export type ComplexValue = ComplexShape;
@@ -103,6 +103,9 @@ export interface UnitSystemEntry {
 
 /** A unit system (e.g. `si`, `cgs`, `us`, `auto`), keyed by base-dimension. */
 export type UnitSystem = Record<string, UnitSystemEntry>;
+
+/** Names `Unit.setUnitSystem` accepts. These are the keys of the built-in system table. */
+export type UnitSystemName = 'si' | 'cgs' | 'us' | 'auto';
 
 /** JSON serialization shape produced by `Unit#toJSON`. */
 export type UnitJSON = JsonTagged<
@@ -244,6 +247,11 @@ export interface UnitInstance {
    * while `value` is still the double this quantity rounds to.
    */
   _exactSI?: ExactScale;
+  /**
+   * Clear the exact SI quantity. A compatibility unit (`useExactScales === false`)
+   * has no own `_exactSI` name; this does not create one.
+   */
+  clearExactSI(): void;
   /** Cycle bridge k used by the last `to()` (1 for Hz->rad/s, -1 for rad/s->Hz); 0 otherwise. */
   cycles: number;
   units: UnitComponent[];

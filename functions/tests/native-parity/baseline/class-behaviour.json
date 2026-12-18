@@ -42,7 +42,7 @@
       "key": "Complex.prototype.valueOf()",
       "cls": "value-differs",
       "verdict": "by-design",
-      "note": "Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.",
+      "note": "Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex/complex.test.ts.",
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"0.5 + 0.25i\"}",
         "native": "{\"k\":\"number\",\"v\":0.5590169944}"

@@ -29,7 +29,7 @@ export {
   COMPLEX_ZERO,
   COMPLEX_ONE,
   COMPLEX_NEG_ONE,
-} from './types/complex.js';
+} from './types/complex/complex.js';
 
 // Range (lazy start:step:end numeric sequence — mathjs parity)
 export { createRangeClass, Range } from './types/matrix/Range.js';
@@ -41,19 +41,19 @@ export type {
 } from './types/matrix/Range.js';
 
 // Dual numbers (forward-mode automatic differentiation)
-export { Dual, isDual } from './types/dual.js';
+export { Dual, isDual } from './types/dual/dual.js';
 // Shared elementary-function derivative table (used by Dual + autograd's DualTensor)
-export { DUAL_UNARY_RULES } from './types/dual-rules.js';
-export type { DualUnaryRule, DualUnaryRuleName } from './types/dual-rules.js';
+export { DUAL_UNARY_RULES } from './types/dual/dual-rules.js';
+export type { DualUnaryRule, DualUnaryRuleName } from './types/dual/dual-rules.js';
 
 // Named mathematical constants (plain numbers): PI, E, TAU, PHI, SQRT2, …
-export { PI, E, TAU, PHI, SQRT2, SQRT1_2, LN2, LN10, LOG2E, LOG10E } from './constants.js';
+export { PI, E, TAU, PHI, SQRT2, SQRT1_2, LN2, LN10, LOG2E, LOG10E } from './numeric/constants.js';
 
 // mathjs-named lowercase aliases of the constants above (#1571): mathjs exports
 // `pi`, `e`, `tau`, `phi`, `i`; MathTS spells them `PI`, `E`, `TAU`, `PHI`, `I`.
 // Same values, no second constant — the aliases are the uppercase bindings.
-export { PI as pi, E as e, TAU as tau, PHI as phi } from './constants.js';
-export { I as i } from './types/complex.js';
+export { PI as pi, E as e, TAU as tau, PHI as phi } from './numeric/constants.js';
+export { I as i } from './types/complex/complex.js';
 
 // Canonical error classes (#1567). One `DimensionError`/`IndexError` identity for
 // the whole monorepo: `functions` and `expression` import these, so a mismatch
@@ -97,8 +97,8 @@ export {
   FRACTION_HALF,
   FRACTION_THIRD,
   FRACTION_QUARTER,
-} from './types/fraction.js';
-export type { FractionOperand } from './types/fraction.js';
+} from './types/fraction/fraction.js';
+export type { FractionOperand } from './types/fraction/fraction.js';
 
 // BigNumber (arbitrary precision decimals)
 export {
@@ -113,8 +113,8 @@ export {
   BIGNUMBER_E,
   BIGNUMBER_LN2,
   BIGNUMBER_LN10,
-} from './types/bignumber.js';
-export type { BigNumberConfig, RoundingMode } from './types/bignumber.js';
+} from './types/bignumber/bignumber.js';
+export type { BigNumberConfig, RoundingMode } from './types/bignumber/bignumber.js';
 
 // Polymorphic scalar arithmetic (over number | bigint | Complex | Fraction | BigNumber)
 export {
@@ -129,8 +129,8 @@ export {
   equal,
   isNumeric,
   number,
-} from './arithmetic/scalar.js';
-export type { NumericScalar } from './arithmetic/scalar.js';
+} from './scalar-arithmetic/scalar.js';
+export type { NumericScalar } from './scalar-arithmetic/scalar.js';
 
 // Units (dimensional analysis)
 export {
@@ -143,8 +143,13 @@ export {
   dim,
   unitReadingSearchSteps,
   MAX_UNIT_STRING_LENGTH,
-} from './types/unit.js';
-export type { Dimensions, UnitDef, UnitInstance, UnitReadingFactor } from './types/unit.js';
+} from './types/unit/unit-reexports.js';
+export type {
+  Dimensions,
+  UnitDef,
+  UnitInstance,
+  UnitReadingFactor,
+} from './types/unit/unit-reexports.js';
 export {
   UNIT_EXACT_SCALE,
   PI_EXACT_SCALE,
@@ -181,7 +186,7 @@ export {
   UNIT_PREFIX_SETS,
   unitPrefixExactScale,
   getUnitPrefix,
-} from './types/unit.js';
+} from './types/unit/unit-reexports.js';
 export type {
   ExactScale,
   IrrationalName,
@@ -190,7 +195,7 @@ export type {
   UnitBaseKey,
   UnitPrefixSetKey,
   UnitPrefix,
-} from './types/unit.js';
+} from './types/unit/unit-reexports.js';
 export {
   UNIT_DIMENSION_LENGTH,
   SI_DIMENSION_LENGTH,
@@ -198,16 +203,20 @@ export {
   toSiDimensionVector,
   fromSiDimensions,
   fromSiDimensionVector,
-} from './types/unit.js';
-export type { SiDimensionVector, SiDimensionOptions, SiDimensionExponent } from './types/unit.js';
+} from './types/unit/unit-reexports.js';
+export type {
+  SiDimensionVector,
+  SiDimensionOptions,
+  SiDimensionExponent,
+} from './types/unit/unit-reexports.js';
 export {
   BASE_UNITS,
   DERIVED_UNITS,
   ALL_UNITS,
   UNIT_ALIASES,
   getUnitDef,
-} from './types/unit-definitions.js';
-export { SI_PREFIXES, BEST_PREFIXES, getPrefix } from './types/unit-prefixes.js';
+} from './types/unit/unit-definitions.js';
+export { SI_PREFIXES, BEST_PREFIXES, getPrefix } from './types/unit/unit-prefixes.js';
 
 // =============================================================================
 // typed-function integration
@@ -251,7 +260,7 @@ export {
 
   // Type compatibility bridge for mathjs duck-typing
   registerNativeTypes,
-} from './typed/index.js';
+} from './typed-function/index.js';
 
 export type {
   TypedFunction,
@@ -261,7 +270,7 @@ export type {
   SignatureFunction,
   ReferTo,
   ReferToSelf,
-} from './typed/index.js';
+} from './typed-function/index.js';
 
 // =============================================================================
 // Factory pattern
@@ -273,24 +282,24 @@ export {
   registry,
   math,
   DEFAULT_CONFIG,
-} from './factory/index.js';
+} from './function-registry/index.js';
 
 export type {
   MathTSConfig,
   FactoryFunction,
   FactoryDependencies,
   FactoryImport,
-} from './factory/index.js';
+} from './function-registry/index.js';
 
 // mathjs-shaped `factory(name, dependencies, create, meta?)` helper (#1820). The
 // same function `/internal` exports; only `factory` is named here, because
-// `./factory.js` also exports a `create` that would collide with the
+// `./factory-substrate/runtime/factory.js` also exports a `create` that would collide with the
 // typed-function `create` above, and its `FactoryFunction` type differs from the
-// registry `FactoryFunction` exported from `./factory/index.js`.
-export { factory } from './factory.js';
+// registry `FactoryFunction` exported from `./function-registry/index.js`.
+export { factory } from './factory-substrate/runtime/factory.js';
 
 // mathjs scope maps (#1822): the same classes `/internal` exports.
-export { ObjectWrappingMap, PartitionedMap } from './map.js';
+export { ObjectWrappingMap, PartitionedMap } from './collections/map.js';
 
 // =============================================================================
 // Version
@@ -350,4 +359,4 @@ export { mulberry32, boxMuller, createSeededRng, type SeededRng } from './numeri
 export { rowMajorStrides } from './numeric/strides.js';
 
 // Deterministic mode (process-wide switch for reproducible implicit routing)
-export { setDeterministic, isDeterministic } from './deterministic.js';
+export { setDeterministic, isDeterministic } from './config/deterministic.js';

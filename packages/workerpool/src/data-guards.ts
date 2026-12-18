@@ -9,7 +9,7 @@
  * so a call gives the same result on both.
  *
  * The accept and reject set is the one of `assertArrayLike` in core: an object whose `length` is a
- * non-negative integer. This package has core as a devDependency only (see `worker-numerics.ts`),
+ * non-negative integer. This package has core as a devDependency only (see `numeric-kernels/worker-numerics.ts`),
  * so the predicate is a copy. `tests/data-guards.test.ts` compares it with core `pairwiseSum`,
  * which calls `assertArrayLike`.
  *

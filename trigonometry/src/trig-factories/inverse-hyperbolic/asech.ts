@@ -1,0 +1,79 @@
+import { factory, type ConfigOptions, asechNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type FactoryComplex as Complex,
+  type BigNumberInstance as BigNumber,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+
+// Type definitions for asech
+interface ComplexConstructor {
+  new (re: number, im: number): Complex;
+}
+
+interface BigNumberConstructor {
+  new (value: number): BigNumber;
+}
+
+interface AsechDependencies {
+  typed: TypedFunction;
+  config: ConfigOptions;
+  Complex: ComplexConstructor;
+  BigNumber: BigNumberConstructor;
+}
+
+const name = 'asech';
+const dependencies = ['typed', 'config', 'Complex', 'BigNumber'];
+
+export const createAsech = /* #__PURE__ */ factory(
+  name,
+  dependencies,
+  ({ typed, config, Complex, BigNumber }: AsechDependencies) => {
+    /**
+     * Calculate the hyperbolic arcsecant of a value,
+     * defined as `asech(x) = acosh(1/x) = ln(sqrt(1/x^2 - 1) + 1/x)`.
+     *
+     * To avoid confusion with the matrix hyperbolic arcsecant, this function
+     * does not apply to matrices.
+     *
+     * Syntax:
+     *
+     *    math.asech(x)
+     *
+     * Examples:
+     *
+     *    math.asech(0.5)       // returns 1.3169578969248166
+     *
+     * See also:
+     *
+     *    acsch, acoth
+     *
+     * @param {number | BigNumber | Complex} x  Function input
+     * @return {number | BigNumber | Complex} Hyperbolic arcsecant of x
+     */
+    return typed(name, {
+      number: function (x: number) {
+        if ((x <= 1 && x >= -1) || config.predictable) {
+          const xInv = 1 / x;
+          if (xInv > 0 || config.predictable) {
+            return asechNumber(x);
+          }
+
+          // A negative real approaches the upper side of the real acosh cut.
+          if (x === 0) return new Complex(Infinity, Math.PI);
+          return new Complex(x, -0).asech();
+        }
+
+        return new Complex(1 / x, 0).acosh();
+      },
+
+      Complex: function (x: Complex) {
+        // The Complex method stays finite where 1/x overflows (|x| < 2^-1000).
+        return x.asech();
+      },
+
+      BigNumber: function (x: BigNumber) {
+        return new BigNumber(1).div(x).acosh();
+      },
+    }) as TypedFunction;
+  }
+);

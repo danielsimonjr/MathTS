@@ -17,10 +17,14 @@
  * the Worker — see timeout-runner.ts.
  */
 import { parentPort, workerData } from 'node:worker_threads';
-import { parseWorkbook } from './parser.js';
-import { createExecutor } from './executor.js';
-import { formatResult } from './formatter.js';
-import type { RunWorkerData, WorkerMessage, SerializedCellResult } from './worker-protocol.js';
+import { parseWorkbook } from './document/parser.js';
+import { createExecutor } from './execution/executor.js';
+import { formatResult } from './render/formatter.js';
+import type {
+  RunWorkerData,
+  WorkerMessage,
+  SerializedCellResult,
+} from './execution/worker-protocol.js';
 
 async function main(): Promise<void> {
   const port = parentPort;

@@ -3,7 +3,7 @@
 Hand-maintained aggregate API reference for all 24 workspace packages. Signatures
 below are verified against the built `dist/*.d.ts` declarations (or, for the
 AssemblyScript `assembly/` package, against `src/index.ts`). WASM loads go through
-`functions`/`matrix` `WasmLoader` plus `core/src/wasm-loader.ts` (SHA-384 verify).
+the functions `WasmLoader` and matrix `WASMBackend`. Both use SHA-384 verification from `core/src/platform/wasm-loader.ts`.
 Per-package deep-dives live in `docs/api/<pkg>.md`; this file is the
 cross-package overview.
 
@@ -230,7 +230,7 @@ Added to fix a measured ~46,000× accuracy gap vs NumPy: `pairwiseSum` (NumPy
 `Tensor.rowMajorStrides` forwards to core; `randomTensor` uses core `mulberry32`
 (`tensor/src/operations/random.ts`). The worker bundle keeps copies as
 `_workerMulberry32` and `_tdRowMajorStrides` in
-`packages/workerpool/src/worker-numerics.ts` (no worker `boxMuller`).
+`packages/workerpool/src/numeric-kernels/worker-numerics.ts` (no worker `boxMuller`).
 
 ### Scalar dispatch helpers & constants
 
@@ -238,6 +238,11 @@ Added to fix a measured ~46,000× accuracy gap vs NumPy: `pairwiseSum` (NumPy
 `fix`, `round`, `equal(x, y, relTol?, absTol?)`, `isNumeric` (excludes `Complex`),
 `number(x)` (throws on non-real Complex). Type `NumericScalar`. Named `number`
 constants: `PI`, `E`, `TAU`, `PHI`, `SQRT2`, `SQRT1_2`, `LN2`, `LN10`, `LOG2E`, `LOG10E`.
+
+### `@danielsimonjr/mathts-core/factory-substrate` subpath
+
+The functions host imports the typed factory, configuration view, matrix algorithms,
+chain and unit factories, and BigNumber helpers through this entry.
 
 ### `@danielsimonjr/mathts-core/internal` subpath
 
@@ -253,13 +258,13 @@ utilities (`clone`, `memoize`, `deepStrictEqual`, `arraySize`, `resize`, `reshap
 and unit factory internals.
 
 **WASM integrity helpers** (JS side of the SHA-384 manifest security invariant),
-in `core/src/wasm-loader.ts` and surfaced via `core/internal` (not the `.` entry):
+in `core/src/platform/wasm-loader.ts` and surfaced via `core/internal` (not the `.` entry):
 `sha384OfBuffer(buffer)`, `verifyWasmIntegrity(buffer, wasmPath, options?)`,
 `loadWasmManifest(wasmPath)`, `resolvePackagedWasm(metaUrl, wasmFile)`,
 `defaultWasmLocation(metaUrl, wasmFile, opts?)`. Abstract class
 `WasmModuleLoader<TModule>` holds the shared `load` / cached `loadModule` /
-`getImports` orchestration; each package's `WasmLoader` subclasses it and keeps
-the Node/browser arms that call `verifyWasmIntegrity`. Types `WasmManifest`,
+`getImports` orchestration for the functions loader. Matrix calls
+`verifyWasmIntegrity` from `WASMBackend.loadAsModule`. Types `WasmManifest`,
 `LoadingMetrics`.
 
 ---
@@ -621,12 +626,17 @@ Each is a single `mathTyped` function resolving ~20 overloads spanning
 (parallel via `computePool`), broadcasting nested arrays, dense/sparse matrix
 element-wise ops, and variadic `any, any, ...any` forms.
 
-### Trigonometry
+### Arithmetic
+
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its 46 root bindings are
+`add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`. Functions shares the same bindings and imports the factory creators through `/internal`.
+
+## Trigonometry
 
 `sin`, `cos`, `tan`, `csc`, `sec`, `cot`, `asin`, `acos`, `atan`, `atan2`, `acsc`,
 `asec`, `acot`, `acoth`, `acsch`, `asech`, `asinh`, `acosh`, `atanh`, `toRadians`,
 `toDegrees`, `hypot`, `typedTrigonometry`. (Hyperbolic `sinh`/`cosh`/`tanh` live
-in `typed/arithmetic.ts`.)
+in `arithmetic/src/arith-dispatch/hyperbolic.ts`.)
 
 ### Statistics — descriptive
 
@@ -676,10 +686,10 @@ Standalone CDF/quantile: `normalQuantile`, `studentTCDF`/`Quantile`,
 ### Signal Processing
 
 Three different `fft` symbols: the public factory export
-(`functions/src/matrix/fft.ts` via `factories/index.ts`), `parallelFFT` in
-`functions/src/typed/signal.ts`, and an internal `functions/src/signal/fft.ts`
+(`functions/src/matrix-functions/spectral/fft.ts` via `factories/index.ts`), `parallelFFT` in
+`functions/src/typed/signal.ts`, and an internal `functions/src/signal/transforms/fft.ts`
 (not on the barrel; imported by `conv.ts`, `fft-helpers.ts`, and
-`spectral-peaks.ts`) — all share `functions/src/signal/fft-core-f64.ts`; the AS
+`spectral-peaks.ts`) — all share `functions/src/signal/transforms/fft-core-f64.ts`; the AS
 kernel is `assembly/src/ops/fft.ts` (`matrix/src/backends/wasm/fft-wasm.ts` was
 removed in #413).
 
@@ -711,7 +721,7 @@ decompositions routed to matrix-package primitives: `qr`, `lup`, `slu`.
 
 ### Numeric methods
 
-`typed/numeric.ts`: `findRoot`, `linsolve`, `minimize`, `maximize`, `globalMinimize`,
+`typed/numeric/` (re-exported by `typed/numeric.ts`): `findRoot`, `linsolve`, `minimize`, `maximize`, `globalMinimize`,
 `leastSquares`, `nintegrate`, `simpsons`, `interpolate`, `cspline`, `pchip`,
 `bezierCurve`, `bspline`, `loess`, `griddata`, `rbfInterpolate`,
 `curvefit`/`expfit`/`logfit`/`powerfit` (`linearFit` internally; exp keeps
@@ -733,7 +743,7 @@ output for `solveODE` events and `solveDDE`), `newton`/`secant`/`halley`,
 `bsplineFit`/`bsplineEval`, `monteCarloIntegrate`, `bfgs`, `nnls`/`lsqBounded`,
 `rootsLegendre`, `interval`/`Interval` (outward-rounded interval arithmetic).
 Optimization extras: `nelderMead`, `gradientDescent`, `levenbergMarquardt`. The
-`minimize` entry in `typed/numeric.ts` is a thin wrapper: it calls `nelderMead` with
+`minimize` entry in `typed/numeric/optimization.ts` is a thin wrapper: it calls `nelderMead` with
 absolute simplex step and absolute vertex-spread tolerance; both public names remain.
 
 ### Regression / ML / clustering
@@ -888,14 +898,14 @@ object). `EvaluateOptions = {unsafe?: boolean}`.
 ### Security sandbox (invariant)
 
 `getSafeProperty`, `setSafeProperty`, `getSafeMethod` (+ `isSafeProperty`,
-`isSafeMethod`, `isPlainObject`) live in `expression/src/utils/customs.ts` and are
+`isSafeMethod`, `isPlainObject`) live in `expression/src/sandbox/customs.ts` and are
 imported directly by call sites. **Every** property/method/index access in the
 compiler routes through these — direct `obj[name]` access is a sandbox bypass.
 `getSafeProperty` only allows plain-object/array/whitelisted-native reads and blocks
 `Object.prototype`/`Function.prototype` inheritance; `setSafeProperty` blocks
 `__proto__`/`constructor` pollution; `getSafeMethod` additionally rejects "ghosted"
 own-property method overrides. This is a **second, independent** defense layer
-alongside `validateAst`. Regression-guarded by `expression/tests/security/sandbox.test.ts`.
+alongside `validateAst`. Regression-guarded by `expression/tests/sandbox/sandbox.test.ts`.
 
 ### Operators, transforms, helpers
 
@@ -1066,23 +1076,30 @@ plot itself): they coerce workbook value types and delegate rendering to plot's
 
 ---
 
-## Focused re-export packages (10)
+## Arithmetic
+
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its 46 root bindings are
+`add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`. Functions shares the same bindings and imports the factory creators through `/internal`.
+
+## Trigonometry
+
+`@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
+
+## Focused re-export packages (8)
 
 Each is a single `src/index.ts` re-exporting from exactly one parent package — no
 implementation of its own. Versions track independently.
 
-| Package                        | Re-exports from | Surface                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mathts-parser` (0.1.18)       | expression      | Parser factories (`createParse`/`createParserClass`/`createParser`), all 15 `create*Node` constructors, operator/keyword metadata (`keywords`, `properties`, `getPrecedence`, `getAssociativity`, `isAssociativeWith`, `getOperator`), full type surface. Superset of `ast`                                                                                                                                                          |
-| `mathts-ast` (0.1.17)          | expression      | The same 15 `create*Node` constructors + full type surface. No parser/operator metadata — for building/walking/transforming trees                                                                                                                                                                                                                                                                                                    |
-| `mathts-evaluator` (0.1.17)    | expression      | `compile`, `createEvaluate`, `compileExpression`; types `CompiledExpression`, `Scope`. The evaluation half only                                                                                                                                                                                                                                                                                                                      |
-| `mathts-units` (0.1.14)        | core            | `Unit`, `isUnit`, `isUnitValue`, `DimensionMismatchError`, `UnitParseError`, `DIMENSIONLESS`, `dim`, `BASE_UNITS`/`DERIVED_UNITS`/`ALL_UNITS`, `UNIT_ALIASES`, `getUnitDef`, `SI_PREFIXES`, `BEST_PREFIXES`, `getPrefix`; types `Dimensions`, `UnitDef`                                                                                                                                                                              |
-| `mathts-numbers` (0.1.14)      | core            | `Complex`/`Fraction`/`BigNumber` + their guards and constants; types `IComplex`, `IFraction`, `IBigNumber`, `BigNumberConfig`, `RoundingMode`                                                                                                                                                                                                                                                                                        |
-| `mathts-linalg` (0.1.18)       | matrix          | `eig`/`eigvals`/`powerIteration`, `svd`/`singularValues`/`pinv`/`lowRankApprox`/`cond`/`norm2`/`normFro`, WASM-shim variants (`eigWasm`/`svdWasm`/…), DenseMatrix primitives (`matrixPinv`/`qr`/`lu`/`cholesky`), matrix functions (`matrixExpm`/`Logm`/`Sqrtm`/`Schur`), + decomposition types. The maintained oracle-pinned layer                                                                                                  |
-| `mathts-arithmetic` (0.1.44)   | functions       | `add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`                                                                                         |
-| `mathts-trigonometry` (0.1.44) | functions       | `sin`/`cos`/`tan`/`csc`/`sec`/`cot`, `asin`/`acos`/`atan`/`atan2`/`acsc`/`asec`/`acot`, `asinh`/`acosh`/`atanh`, `toRadians`/`toDegrees`, `hypot`, `typedTrigonometry`                                                                                                                                                                                                                                                               |
-| `mathts-statistics` (0.3.27)   | functions       | The largest re-export package: descriptive stats, parallel-first stats + selection (`quickSelect`/`medianSelect`/…), distribution objects + PDF/CDF/quantile surface, hypothesis tests, probability/combinatorics, regression/time-series/clustering, plus result types. Every function is externally-oracle-pinned in the `functions` test suite                                                                                    |
-| `mathts-signal` (0.1.44)       | functions       | `parallelFFT`/`IFFT`/`FFTMagnitude`/`FFTPower`/`Conv`/`XCorr`/`AutoCorr`, `crossCorrelation`/`autoCorrelation`, `groupDelay`/`unwrapPhase`, `dct`/`idct`/`dst`/`idst`/`dwt`, `fourier`/`invFourier`, `hilbertTransform`, `periodogram`, `lowpass`/`highpass`/`bandpassFilter`, `resample`/`medfilt`/`windowFunction`, `convolve`/`correlate`, `welchPSD`/`bartlettPSD`/`multiTaperPSD`, `goertzel`, `chirpZTransform`, `typedSignal` |
+| Package                      | Re-exports from | Surface                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mathts-parser` (0.1.18)     | expression      | Parser factories (`createParse`/`createParserClass`/`createParser`), all 15 `create*Node` constructors, operator/keyword metadata (`keywords`, `properties`, `getPrecedence`, `getAssociativity`, `isAssociativeWith`, `getOperator`), full type surface. Superset of `ast`                                                                                                                                                          |
+| `mathts-ast` (0.1.17)        | expression      | The same 15 `create*Node` constructors + full type surface. No parser/operator metadata — for building/walking/transforming trees                                                                                                                                                                                                                                                                                                    |
+| `mathts-evaluator` (0.1.17)  | expression      | `compile`, `createEvaluate`, `compileExpression`; types `CompiledExpression`, `Scope`. The evaluation half only                                                                                                                                                                                                                                                                                                                      |
+| `mathts-units` (0.1.14)      | core            | `Unit`, `isUnit`, `isUnitValue`, `DimensionMismatchError`, `UnitParseError`, `DIMENSIONLESS`, `dim`, `BASE_UNITS`/`DERIVED_UNITS`/`ALL_UNITS`, `UNIT_ALIASES`, `getUnitDef`, `SI_PREFIXES`, `BEST_PREFIXES`, `getPrefix`; types `Dimensions`, `UnitDef`                                                                                                                                                                              |
+| `mathts-numbers` (0.1.14)    | core            | `Complex`/`Fraction`/`BigNumber` + their guards and constants; types `IComplex`, `IFraction`, `IBigNumber`, `BigNumberConfig`, `RoundingMode`                                                                                                                                                                                                                                                                                        |
+| `mathts-linalg` (0.1.18)     | matrix          | `eig`/`eigvals`/`powerIteration`, `svd`/`singularValues`/`pinv`/`lowRankApprox`/`cond`/`norm2`/`normFro`, WASM-shim variants (`eigWasm`/`svdWasm`/…), DenseMatrix primitives (`matrixPinv`/`qr`/`lu`/`cholesky`), matrix functions (`matrixExpm`/`Logm`/`Sqrtm`/`Schur`), + decomposition types. The maintained oracle-pinned layer                                                                                                  |
+| `mathts-statistics` (0.3.27) | functions       | The largest re-export package: descriptive stats, parallel-first stats + selection (`quickSelect`/`medianSelect`/…), distribution objects + PDF/CDF/quantile surface, hypothesis tests, probability/combinatorics, regression/time-series/clustering, plus result types. Every function is externally-oracle-pinned in the `functions` test suite                                                                                    |
+| `mathts-signal` (0.1.44)     | functions       | `parallelFFT`/`IFFT`/`FFTMagnitude`/`FFTPower`/`Conv`/`XCorr`/`AutoCorr`, `crossCorrelation`/`autoCorrelation`, `groupDelay`/`unwrapPhase`, `dct`/`idct`/`dst`/`idst`/`dwt`, `fourier`/`invFourier`, `hilbertTransform`, `periodogram`, `lowpass`/`highpass`/`bandpassFilter`, `resample`/`medfilt`/`windowFunction`, `convolve`/`correlate`, `welchPSD`/`bartlettPSD`/`multiTaperPSD`, `goertzel`, `chirpZTransform`, `typedSignal` |
 
 ---
 
@@ -1129,7 +1146,7 @@ creation/arithmetic. Note the AS binary holds no eig/SVD kernels (they measured 
 only manager-driven matmul is WASM-accelerated on the public `matrix` API today; dense factored decompositions on `WASMBackend` are opt-in.
 
 > **Security invariant — WASM SHA-384 manifest verification.** Canonical logic is
-> `core/src/wasm-loader.ts` (`sha384OfBuffer` / `verifyWasmIntegrity`). The
+> `core/src/platform/wasm-loader.ts` (`sha384OfBuffer` / `verifyWasmIntegrity`). The
 > `functions` and `matrix` package loaders hash the `.wasm` buffer and compare to
 > `wasm-manifest.json` (generated by `tools/generate-wasm-manifest.mjs`) before
 > compile/instantiate. Do not bypass, weaken to a non-cryptographic check, or skip

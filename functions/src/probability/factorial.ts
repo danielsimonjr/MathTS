@@ -1,7 +1,5 @@
-import { bigintToNumber, DomainError } from '@danielsimonjr/mathts-core/internal';
-import { deepMap } from '../utils/collection.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import { bigintToNumber, DomainError, deepMap, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for factorial
 interface BigNumberType {
@@ -13,6 +11,7 @@ interface BigNumberType {
 }
 
 interface BigNumberConstructor {
+  new (value: number): BigNumberType;
   fromNumber(n: number): BigNumberType;
 }
 
@@ -87,7 +86,7 @@ export const createFactorial = /* #__PURE__ */ factory(
         // BigNumber constructor is an optional dependency, so a scope without it keeps `add`.
         const value = n.toNumber();
         return gamma(
-          BigNumber && Number.isSafeInteger(value) ? BigNumber.fromNumber(value + 1) : n.add(1)
+          BigNumber && Number.isSafeInteger(value) ? new BigNumber(value + 1) : n.add(1)
         );
       },
 

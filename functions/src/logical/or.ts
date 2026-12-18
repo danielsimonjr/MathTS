@@ -1,11 +1,12 @@
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatAlgo05xSfSf } from '../type/matrix/utils/matAlgo05xSfSf.js';
-import { factory } from '../utils/factory.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { orNumber } from '../plain/number/index.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
+import { factory, orNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatAlgo03xDSf,
+  createMatAlgo12xSfs,
+  createMatAlgo05xSfSf,
+  createMatrixAlgorithmSuite,
+  type TypedFunction,
+  type AlgorithmFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical or operation
 interface Complex {

@@ -53,7 +53,7 @@ as a keep-vs-route design call for Daniel (see below).
   primitive (native-accel), keeping only a symmetry pre-check + DenseMatrix→`number[][]` conversion.
   Pre-routing NumPy audit (`np.linalg.cholesky`, SPD corpus) confirmed BOTH bodies were already correct
   to full double precision — **no bug found**. Guarded by
-  `functions/tests/gap-matrix-domain-dedup-parity.test.ts`.
+  `functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts`.
 - **(c/intra-package) `cond` second definer removed.** The shadowed power-iteration `cond` in
   `functions/src/typed/numeric.ts` was **dead** (unreachable via the public barrel — the `export *`
   collision + explicit override made matrix-ops' `cond` win; no internal caller) and was deleted at
@@ -65,17 +65,17 @@ as a keep-vs-route design call for Daniel (see below).
   matrix typed-op definer is auto-tagged `DISPATCH_VARIANT`; the functions factory bodies (+ the
   `DenseMatrix.trace()` primitive in `matrix/src/types/dense/reduction.ts`) are allowlisted as
   intentional reimplementations, **pinned together** by
-  `functions/tests/gap-matrix-domain-dedup-parity.test.ts` per [[feedback-allowlist-needs-parity-guard]].
+  `functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts` per [[feedback-allowlist-needs-parity-guard]].
 - **`convolve`, `ifft`** were NOT part of this slice — they are fft-domain (Bucket D §5), not matrix-domain.
 
 ### `qr` — RESOLVED 2026-07-18 (Daniel ADR = KEEP both + parity guard)
 
 `qr` has two genuinely independent bodies with **different contracts**: `functions/src/algebra/decomposition/qr.ts`
 (`createQr`, ~425 lines — mathjs factory over the mathjs `Matrix`/`SparseMatrix` bridge, **with a
-WASM fast path** `qr_wasm`) vs `matrix/src/operations/qr.ts` (DenseMatrix primitive). Routing the factory
+WASM fast path** `qr_wasm`) vs `matrix/src/operations/qr/qr.ts` (DenseMatrix primitive). Routing the factory
 `qr` to the matrix layer (as `cholesky` was) would drop the mathjs Matrix contract AND the WASM path.
 **Decision (Daniel): KEEP both** — allowlisted as a distinct-contract dispatch-variant, guarded by
-`functions/tests/gap-qr-parity.test.ts` which pins `functions` qr ≡ `matrix` qr ≡ NumPy on |diag R|
+`functions/tests/algebra/decomposition/gap-qr-parity.test.ts` which pins `functions` qr ≡ `matrix` qr ≡ NumPy on |diag R|
 (sign-invariant) + A=Q·R reconstruction + Qᵀ·Q=I. **No divergence found** — the three agree to full
 double precision (|diag R| = [3.162…,0.632…], [2.236…,1.673…,1.069…], [14,175,35] for the corpus).
 
@@ -100,12 +100,12 @@ the matrix primitive` reason (once each is spot-verified to actually delegate, p
   keep the parity-guard discipline focused.
 - **Genuine independent bodies** (real consolidation candidates, not just re-tagging):
   - `cholesky` — `functions/src/typed/matrix-ops.ts` carries its **own** `number[][]` Cholesky (`export
-function cholesky`), distinct from `matrix/src/operations/cholesky.ts`'s `DenseMatrix`-based one (the
+function cholesky`), distinct from `matrix/src/operations/triangular/cholesky.ts`'s `DenseMatrix`-based one (the
     two `CholeskyResult` shapes are already allowlisted as different representations). Route the `functions`
     surface to the matrix primitive (accel pattern) rather than maintaining two factorizations.
   - `cond` — **three** definers: `functions/src/typed/matrix-ops.ts` (`mathTyped`, delegates to
     `matrix` svd) **and** `functions/src/typed/numeric.ts` (`export function cond(A: number[][]): f64`, an
-    independent body) **and** `matrix/src/operations/svd.ts`. The two `functions`-internal `cond`s are a
+    independent body) **and** `matrix/src/operations/svd/svd.ts`. The two `functions`-internal `cond`s are a
     real intra-package duplication to reconcile first.
   - `convolve`, `ifft` — `functions` signal path vs `matrix/src/backends/wasm/fft-wasm.ts`; part of the
     Bucket-D domain-FFT case-by-case (see §5 note below), needs the canonical-vs-dead-WASM-bridge decision.
@@ -118,8 +118,8 @@ follow-up slice. No behavior change expected — verify against the matrix-layer
 
 Names: `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`, `cbrt`, `log2`, `log10`, `log1p`, `expm1`, `sign`.
 
-The established Bucket-C pattern: `core/src/number.ts` (and `core/src/arithmetic/scalar.ts`) own the
-**hot `number` primitive** (kept inline for V8 inlining), and `functions/src/typed/{arithmetic,trigonometry}.ts`
+The established Bucket-C pattern: `core/src/numeric/number.ts` (and `core/src/scalar-arithmetic/scalar.ts`) own the
+**hot `number` primitive** (kept inline for V8 inlining), and `arithmetic/src/arith-dispatch/` (the operator-family files) and `trigonometry/src/trig-dispatch/trigonometry.ts`
 register a `mathTyped` dispatch that handles the **rich types** (`BigNumber`/`Complex`/`Fraction`) and should
 delegate the `number` case to the core primitive. This is the same temperature-split already applied to
 `round`/`pow`/`equal` (Bucket C slice 1, which fixed 3 real BigNumber bugs). **Disposition:** delegate the
@@ -139,7 +139,7 @@ from `functions` (that would invert the dependency edge and create a cycle); bot
 Verification showed the two `integrity.ts` files were **byte-identical** and `resolvePackagedWasm` /
 `defaultWasmLocation` in the two `resolve.ts` files were **byte-identical** — so the 5 security/resolution
 functions (`sha384OfBuffer`, `loadWasmManifest`, `verifyWasmIntegrity`, `resolvePackagedWasm`,
-`defaultWasmLocation`) moved to **`core/src/wasm-loader.ts`**, exported via
+`defaultWasmLocation`) moved to **`core/src/platform/wasm-loader.ts`**, exported via
 `@danielsimonjr/mathts-core/internal` (reachable from both packages, no cycle). Each package's
 `integrity.ts`/`resolve.ts` now re-exports the shared logic and injects its own `import.meta.url` for path
 resolution. The SHA-384 hash-and-compare-before-instantiate is preserved **byte-for-byte** (algorithm and
@@ -152,9 +152,9 @@ allocation models (functions = simple single-pointer `__new(n,2)`; matrix = AS m
 
 ## 4. workerpool capability caps — **RESOLVED 2026-07-18 (allowlist; both are distinct, not consolidatable)**
 
-Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
-`…/workerpool-browser-shim.ts`), `initializePool`, `terminatePool` (`functions/src/typed/arithmetic.ts` vs
-`packages/workerpool/src/index.ts`).
+Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/pool.ts` vs
+`…/workerpool-browser-shim.ts`), `initializePool`, `terminatePool` (`arithmetic/src/arith-dispatch/pool-lifecycle.ts` vs
+`packages/workerpool/src/pool.ts`).
 
 **Decision (Daniel): allowlist — this is a local dedup within existing structure, independent of #27.**
 
@@ -164,9 +164,9 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
   targets — intentional environment split. Allowlisted.
 - **`initializePool` / `terminatePool`** — **distinct-by-target, NOT a reimplementation** (RFL R4 catch):
   the original dedup hypothesis ("functions delegates to workerpool's") does **not hold**. Verified —
-  `functions/src/typed/arithmetic.ts`'s versions are thin wrappers over the **`computePool`** singleton (a
+  `arithmetic/src/arith-dispatch/pool-lifecycle.ts`'s versions are thin wrappers over the **`computePool`** singleton (a
   `ComputePool` from `@danielsimonjr/mathts-parallel`, the pool functions' own parallel matmul/transpose/
-  matvec/outer actually use), while `packages/workerpool/src/index.ts`'s operate on the **`mathWorkerPool`**
+  matvec/outer actually use), while `packages/workerpool/src/pool.ts`'s operate on the **`mathWorkerPool`**
   singleton (a `MathWorkerPool`). `ComputePool` wraps its _own_ `MathWorkerPool` instance, distinct from
   workerpool's module-global — so delegating functions→workerpool would initialise the **wrong** pool and
   leave functions' `ComputePool` uninitialised (a real regression). Two thin wrappers over two different
@@ -176,10 +176,10 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
 ## 5. Other residual clusters (smaller, mixed)
 
 - **`bitXor`** stays `TRUE_DUPLICATE` even after the bitwise allowlist: its third definer
-  `functions/src/utils/bignumber/bitwise.ts` (the BigNumber bit op) is a separate `functions`-internal
+  `core/src/decimal/engine/bitwise.ts` (the BigNumber bit op) is a separate core
   concern from the `functions/typed` ↔ `parallel` dispatch pair. Reconcile the BigNumber bitwise layer
   separately.
-- **`fft`/`ifft`/`rfft` (Bucket D domain-FFT):** `functions/src/signal/fft.ts` (Complex-object) vs
+- **`fft`/`ifft`/`rfft` (Bucket D domain-FFT):** `functions/src/signal/transforms/fft.ts` (Complex-object) vs
   `matrix/src/backends/wasm/fft-wasm.ts` (split Float64Array) vs `assembly/src/ops/fft.ts` (AS mirror,
   already allowlisted). Case-by-case: pick the canonical, redirect, retire the unreachable matrix WASM-FFT
   bridge if dead. Distinct from the `fftshift`/`ifftshift` roll helpers consolidated this slice.
@@ -194,7 +194,7 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
 ## 7. Floor-decisions slice — **RESOLVED 2026-07-18 (`TRUE_DUPLICATE` 12 → 0)**
 
 Daniel took the 4 HUMAN-DECISION calls and they were executed (this slice): §1 `qr` (KEEP + parity guard),
-§3 WasmLoader security (consolidate shared logic to `core/src/wasm-loader.ts`, allowlist the divergent
+§3 WasmLoader security (consolidate shared logic to `core/src/platform/wasm-loader.ts`, allowlist the divergent
 loaders), §4 workerpool caps (allowlist — node/browser-shim + distinct-by-target pool wrappers) plus
 DECISION 1 the `compat.zeros(n)/ones(n)` mathjs-parity bug (below). **`TRUE_DUPLICATE` is now 0** — the
 `check:duplicates` baseline was re-seeded to empty (`0 runtime, 0 type`). 0 cycles; browser-safety 23/23.
@@ -203,7 +203,7 @@ DECISION 1 the `compat.zeros(n)/ones(n)` mathjs-parity bug (below). **`TRUE_DUPL
   `zeros(n)`/`ones(n)` now return a length-`n` **vector** matching mathjs (`math.zeros(3).toArray()` ===
   `[0,0,0]`, size `[3]`), instead of the former n×n square (`cols ?? rows`). Two-arg `zeros(r,c)`/`ones(r,c)`
   keeps the r×c DenseMatrix. matrix's DenseMatrix is strictly 2-D, so the vector case returns a `number[]`.
-  Pinned in `compat/tests/parity-oracle.test.ts` (the test that formerly pinned the square bug now asserts
+  Pinned in `compat/tests/parity/oracle-harness/parity-oracle.test.ts` (the test that formerly pinned the square bug now asserts
   mathjs parity). Public behavior change → warrants a **compat release**.
 
 ## 6. Closing tail slice — **RESOLVED 2026-07-18 (`TRUE_DUPLICATE` 89 → 12)**
@@ -213,11 +213,11 @@ were **exactly** the three surfaced HUMAN-DECISION clusters (§3 WasmLoader secu
 caps = 4, §1 `qr` = 1) — since resolved in §7 above. Dispositions:
 
 - **Eliminated (consolidated):** `_switch` — `functions/src/utils/switch.ts`'s byte-equivalent 2-D
-  transpose now re-exports the canonical `core/src/switch.ts` body via `@danielsimonjr/mathts-core/internal`
+  transpose now re-exports the canonical `core/src/collections/transpose-2d.ts` body via `@danielsimonjr/mathts-core/internal`
   (functions→core, no cycle). One genuine merge; the rest are legitimate independence.
 - **Hot-path type guards → allowlisted** (is.ts policy): the class-adjacent / dispatch-adjacent
-  `isX`/`typeOf` PLAIN definers in `core/src/types/*.ts`, `core/src/typed/mathts-typed.ts`,
-  `matrix/src/types/*.ts`, `compat/src/shims.ts`.
+  `isX`/`typeOf` PLAIN definers in `core/src/types/*.ts`, `core/src/typed-function/mathts-typed.ts`,
+  `matrix/src/types/*.ts`, `compat/src/factories/shims.ts`.
 - **Distinct-by-domain (same name, different function) → allowlisted:** `scatter` (sparse/plot/tensor),
   `area`/`histogram` (stats vs plot), `line` (svg vs mark), `derivative`/`jacobian` (autodiff vs CAS),
   `topologicalSort`/`dispatch` (workbook vs functions/parallel), `get`/`clone`/`format`/`reduce`/`norm2`/
@@ -227,14 +227,14 @@ caps = 4, §1 `qr` = 1) — since resolved in §7 above. Dispositions:
 - **Intentional reimplementation + PARITY GUARD → allowlisted** ([[feedback-allowlist-needs-parity-guard]]):
   - factory-layer scalar/array ops (`addScalar`/`subtractScalar`/`multiplyScalar`/`divideScalar`/
     `isNumeric`/`isInteger`/`factorial`/`concat`/`filter`/`flatten`/`forEach`/`map`/`reshape`/`resize`/
-    `squeeze`) — guarded functions≡core≡oracle by `functions/tests/gap-factory-core-parity.test.ts`.
+    `squeeze`) — guarded functions≡core≡oracle by `functions/tests/matrix-functions/shape/gap-factory-core-parity.test.ts`.
   - compat homonyms (`zeros`/`ones`/`size`/`matrix`/`identity`/`bignumber`/`fraction`/`sparse`/`complex`/
-    `e`/`pi`/`phi`/`tau`) — guarded by `compat/tests/parity-oracle.test.ts` (extended).
+    `e`/`pi`/`phi`/`tau`) — guarded by `compat/tests/parity/oracle-harness/parity-oracle.test.ts` (extended).
 - **Coherent-but-unreferenced accelerator → allowlisted, NOT deleted** ([[feedback-dont-auto-delete-coherent-api]]):
   the matrix WASM-FFT bridge (`matrix/src/backends/wasm/fft-wasm.ts`: `fft`/`ifft`/`rfft`/`convolve`) — a
   coherent split-`Float64Array` accelerator module, currently unreferenced from matrix's public surface but
   kept as scaffolding rather than deleted to satisfy the metric.
-- **`bitXor`** cleared by allowlisting its functions-internal BigNumber body (`functions/src/utils/bignumber/bitwise.ts`) —
+- **`bitXor`** cleared by allowlisting its BigNumber implementation in core (`core/src/decimal/engine/bitwise.ts`) —
   it was never an ADR, just the last BigNumber-bitwise sibling.
 
 ### SURFACED for Daniel (not fixed — outward-facing / design)

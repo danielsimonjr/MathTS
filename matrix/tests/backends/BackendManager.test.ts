@@ -16,7 +16,7 @@ import {
   backendManager,
 } from '../../src/backends/BackendManager.js';
 import { DenseMatrix } from '../../src/types/DenseMatrix.js';
-import { resetConfig, setConfig, configureAdaptiveTuning } from '../../src/config.js';
+import { resetConfig, setConfig, configureAdaptiveTuning } from '../../src/backends/config.js';
 import {
   backendRegistry,
   type MatrixBackend,

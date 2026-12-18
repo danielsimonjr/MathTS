@@ -162,7 +162,7 @@ const thresholds = backendManager.getHints().operationThresholds;
 backendManager.forceBackend('wasm'); // or null to reset
 ```
 
-Internal `matrix/src/config.ts` holds another threshold table used only if that
+Internal `matrix/src/backends/config.ts` holds another threshold table used only if that
 module is subscribed — it is not on the public barrel.
 
 ## Memory Management
@@ -190,7 +190,7 @@ destroyGlobalGPU();
 
 (`destroyGlobalGPU` is re-exported from `@danielsimonjr/mathts-matrix`.)
 
-WASM allocation helpers on `WasmLoader` are internal to the matrix package and not
+WASM allocation helpers on `WASMBackend` are internal to the matrix package and not
 exported from the public entry.
 
 ## Profiling

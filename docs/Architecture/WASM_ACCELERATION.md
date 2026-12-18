@@ -34,7 +34,7 @@ WASM acceleration is **selective, opt-in and size-gated**, not universal:
   `js-fallback` when it has none, and `unknown` when the scan finds no
   definition of the dispatch. Of 41 wasm-routed functions, **39 are `wasm`, 0 are
   `js-fallback` and 2 are `unknown`**. The 2 (`parallelFFT`, `parallelIFFT`) route
-  through `fftGpuDispatch`, which `functions/src/gpu/` defines, outside the
+  through `fftGpuDispatch`, which `functions/src/gpu-kernels/` defines, outside the
   directory that the scan reads. A `wasm` entry still takes its JS path where
   the size bands say so.
 
@@ -91,7 +91,7 @@ whole JS-only families: they also carry WASM and/or parallel paths, and
 ## Acceleration outside the typed API
 
 - **Matrix linear algebra** uses the **`matrix` package** WASM backend
-  (`matrix/src/backends/WASMBackend.ts`, `mathts-as.wasm`), not
+  (`matrix/src/backends/wasm/WASMBackend.ts`, `mathts-as.wasm`), not
   `functions/src/typed/matrix-ops.ts`. **Reachable today:** SIMD GEMM via
   `backendManager.multiply` / `wasmBackend.multiply` / `Tensor.matMul` after
   `initialize()` — manager compares multiply WASM threshold **256** to flop count

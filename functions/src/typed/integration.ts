@@ -46,9 +46,9 @@
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { isDeterministic, pairwiseSum } from '@danielsimonjr/mathts-core';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from './number-matrix.js';
-import { assertLoopOrder } from '../utils/limits.js';
-import { parameterName, readParameterList } from '../utils/function-source.js';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import { assertLoopOrder } from '../shared/limits.js';
+import { parameterName, readParameterList } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** Largest sub-interval count that `gaussQuad` runs (n = 1e9 of a trivial `f` took 26.1 s). */
 const MAX_GAUSS_QUAD_INTERVALS = 800_000_000;

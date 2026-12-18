@@ -1,9 +1,8 @@
 import { decimalSchur } from './decimal-schur.js';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
-import { factory } from '../../utils/factory.js';
+import { factory, notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { matrixSchur, DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
-import type { TypedFunction } from '../../core/function/typed.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Check if a 2D array contains only plain numbers

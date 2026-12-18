@@ -48,13 +48,13 @@ Turborepo, changesets. New dependencies (e.g. a property-testing lib) are
 (2026-05-23)" and never re-run; the WASM audit was a one-off. Without a repeatable
 harness, WS-1/WS-2 findings silently rot. This unblocks WS-2's retune.
 
-**Files:** `tools/benchmark/parallel/run.ts` (exists — extend), `tools/benchmarks/`
+**Files:** `tools/benchmark/parallel/run.ts` (exists — extend), `tools/benchmark/`
 (exists), new `tools/benchmark/accuracy/` (oracle-error harness), a generated
 `docs/Architecture/benchmarks.md` (new report, mirror the pairing-report pattern).
 
 **Atomic commits (sequential):**
 
-- [x] `bench(parallel): stable-hardware harness emitting JSON per op` — deterministic warmup/iteration counts, machine-tagged output; no threshold change yet. **DONE** — `--json[=path]` writes a `buildBenchReport` artifact with per-op `recommendedThreshold` (number or `'never'`); pure transform unit-tested in `tests/benchmark/parallel-report.test.ts`.
+- [x] `bench(parallel): stable-hardware harness emitting JSON per op` — deterministic warmup/iteration counts, machine-tagged output; no threshold change yet. **DONE** — `--json[=path]` writes a `buildBenchReport` artifact with per-op `recommendedThreshold` (number or `'never'`); pure transform unit-tested in `tests/performance/parallel-report.test.ts`.
 - [ ] `bench(accuracy): ULP/relative-error harness vs pinned oracle values` — reuse the `gap-*.test.ts` oracle fixtures as the reference set.
 - [ ] `docs(bench): generated benchmarks.md report + docs:bench script` — the perf/accuracy analog of `parallel-pairing.md`.
 - [ ] `chore(ci): document the benchmarks:check step for the maintainer` — snippet only; do **not** edit `.github/workflows/` (surface to maintainer).

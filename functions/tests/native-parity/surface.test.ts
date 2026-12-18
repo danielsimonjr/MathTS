@@ -25,7 +25,7 @@ import {
  * - `missing`: no native way to reach it: a gap.
  *
  * Decisions (see `docs/migration-guide.md`, "Native packages vs mathjs 15.3.0: what lives
- * where", and `docs/superpowers/plans/2026-11-25-mathjs-parity-plan.md` G12/G13/G16):
+ * where", and `docs/archive/plans/2026-11-25-mathjs-parity-plan.md` G12/G13/G16):
  */
 const DECIDED: Readonly<Record<string, { status: 'alias' | 'by-design'; ref: string }>> = {
   Index: { status: 'alias', ref: 'MatrixIndex on functions (#1818)' },
@@ -416,7 +416,7 @@ const CHAIN_OTHER_EXTRAS: ReadonlySet<string> = new Set([
 
 /**
  * True for a name that the native `chain` proxies as a method: the rule of
- * `src/type/chain/native-chain.ts` (a function, not a class, not a factory constructor and
+ * `src/support/native-chain.ts` (a function, not a class, not a factory constructor and
  * not `isChain`).
  */
 function isChainableFunction(name: string, value: unknown): boolean {

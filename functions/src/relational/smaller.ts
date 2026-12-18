@@ -1,14 +1,13 @@
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
-import { nearlyEqual } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo07xSSf } from '../type/matrix/utils/matAlgo07xSSf.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
+import { unorderedComplex } from './complex-order.js';
+import {
+  nearlyEqualBigNumber as bigNearlyEqual,
+  nearlyEqual,
+  factory,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { comparisonRows, mixedOrderRows } from '@danielsimonjr/mathts-matrix/internal';
 import { createCompareUnits } from './compareUnits.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
 
 // Type definitions for smaller
 interface BigNumberType {
@@ -57,13 +56,6 @@ export const createSmaller = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, config, bignumber, matrix, DenseMatrix, SparseMatrix }: SmallerDependencies) => {
-    const matAlgo03xDSf = createMatAlgo03xDSf({ typed });
-    const matAlgo07xSSf = createMatAlgo07xSSf({ typed, SparseMatrix });
-    const matAlgo12xSfs = createMatAlgo12xSfs({ typed, DenseMatrix });
-    const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
-      typed,
-      matrix,
-    });
     const compareUnits = createCompareUnits({ typed });
 
     /**
@@ -113,24 +105,11 @@ export const createSmaller = /* #__PURE__ */ factory(
 
         'Fraction, Fraction': (x: FractionType, y: FractionType): boolean => x.compare(y) === -1,
 
-        'Fraction, BigNumber': function (x: FractionType, y: BigNumberType): boolean {
-          return bignumSmaller(bignumber(x), y);
-        },
-
-        'BigNumber, Fraction': function (x: BigNumberType, y: FractionType): boolean {
-          return bignumSmaller(x, bignumber(y));
-        },
-
-        'Complex, Complex': function (_x: unknown, _y: unknown): never {
-          throw new TypeError('No ordering relation is defined for complex numbers');
-        },
+        ...mixedOrderRows(bignumber, bignumSmaller),
+        'Complex, Complex': unorderedComplex,
       },
       compareUnits,
-      matrixAlgorithmSuite({
-        SS: matAlgo07xSSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      })
+      comparisonRows(typed, matrix, DenseMatrix, SparseMatrix)
     );
   }
 );

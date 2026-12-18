@@ -6,7 +6,6 @@
  * import paths below were adjusted (fixture lives outside the expression package);
  * the function bodies are untouched. Do not import this file from `src/`.
  */
-import { isInteger } from '../../../../expression/src/utils/number.js';
 import {
   isNumber,
   isBigNumber,
@@ -15,11 +14,14 @@ import {
   Index,
   Matrix,
   IndexDimension,
-} from '../../../../expression/src/utils/is.js';
-import { format } from '../../../../expression/src/utils/string.js';
-import { DimensionError } from '../../../../expression/src/error/DimensionError.js';
-import { IndexError } from '../../../../expression/src/error/IndexError.js';
-import { deepStrictEqual } from '../../../../expression/src/utils/object.js';
+} from '../../../../expression/src/guards/is.js';
+import {
+  DimensionError,
+  IndexError,
+  isInteger,
+  formatGeneric as format,
+  deepStrictEqual,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 export type NestedArray<T> = T | NestedArray<T>[];

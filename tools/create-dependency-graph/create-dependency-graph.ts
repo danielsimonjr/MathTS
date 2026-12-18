@@ -296,16 +296,14 @@ const BUNDLERS = ['tsdown', 'tsup'] as const;
 /**
  * Bundler entry points declared in a package's config-driven
  * `tsdown.config.ts` (or `tsup.config.ts`)
- * (`entry: [ 'src/index.ts', 'src/render-file.ts', … ]`), returned as
- * repo-relative source paths (e.g. "plot/src/render-file.ts").
+ * (`entry: [ 'src/index.ts', 'src/run-worker.ts', … ]`), returned as
+ * repo-relative source paths (e.g. "workbook/src/run-worker.ts").
  *
  * Needed because the bundler can take its entries EITHER on the command line
  * (`tsdown src/index.ts src/worker.ts`, parsed from the build-script string in
  * `exportsSubpathEntries`) OR from its config file when the script is a bare
- * `tsdown`. plot/workbook moved their multi-entry lists into the config,
- * which the script-string parser can't see — a build-root REGRESSION that
- * silently dropped `plot/src/render-file.ts` and `workbook/src/run-worker.ts`
- * from the module graph (1088 → 1086). This restores them by reading the config.
+ * `tsdown`. Workbook lists its entries in the config. Plot uses named entries.
+ * The declaration configs seed plot/src/index.ts and plot/src/render/render-file.ts.
  */
 function bundlerConfigEntries(rootDir: string, pkgDir: string): string[] {
   const cfgPath = BUNDLERS.map((b) => join(rootDir, pkgDir, `${b}.config.ts`)).find((f) =>
@@ -320,8 +318,7 @@ function bundlerConfigEntries(rootDir: string, pkgDir: string): string[] {
   }
   // Grab the `entry: [ … ]` array literal, then pull its string literals that
   // end in `.ts` (each is a build root emitting its own bundle). Only the array
-  // form is supported (the idiom these packages use); an object-map `entry` form
-  // would need extending here if a package adopts it.
+  // form is supported. Named entries need another build root, as in plot.
   const arr = /entry\s*:\s*\[([^\]]*)\]/.exec(code);
   if (!arr) return [];
   const out: string[] = [];
@@ -2314,7 +2311,7 @@ export function generateMarkdown(
     )
     .slice(0, 40); // Top 40 by connectivity
   for (const [filePath, deps] of matrixEntries) {
-    // Use relative path (e.g., "core/src/typed/mathts-typed") instead of just basename
+    // Use relative path (e.g., "core/src/typed-function/mathts-typed") instead of just basename
     const shortPath = filePath.replace(/\.ts$/, '');
     const importsCount = deps.importsFrom.length;
     const exportsCount = deps.exportsTo.length;
@@ -2574,8 +2571,12 @@ function generateTestCoverageMarkdown(coverage: TestCoverageAnalysis): string {
       lines.push(`### ${module}/`);
       lines.push('');
       for (const file of files.sort()) {
-        const fileName = basename(file, '.ts');
-        lines.push(`- \`${file}\` → Expected test: \`tests/unit/${module}/${fileName}.test.ts\``);
+        // Tests mirror src (tools/test/check-layout.mjs): <pkg>/src/<path>/<name>.ts is tested by
+        // <pkg>/tests/<path>/<name>.test.ts.
+        const expected = file.includes('/src/')
+          ? file.replace('/src/', '/tests/').replace(/\.ts$/, '.test.ts')
+          : `tests/${file.replace(/\.ts$/, '.test.ts')}`;
+        lines.push(`- \`${file}\` → Expected test: \`${expected}\``);
       }
       lines.push('');
     }
@@ -2756,7 +2757,7 @@ function generatePackageDependencySection(
 /**
  * WASM-accelerator ↔ function pairing analysis.
  *
- * Scans the `functions` package's public typed API (`functions/src/typed/*.ts`)
+ * Scans the `functions` package's public typed API (every `.ts` under `functions/src/typed/`, `arithmetic/src/arith-dispatch/` and `trigonometry/src/trig-dispatch/trigonometry.ts`)
  * and determines, per `mathTyped` export, whether it routes to a WASM bridge
  * (a `*Dispatch` call inside its definition) or runs pure-JS. This makes the
  * "which functions are WASM-accelerated" map a generated artifact instead of a
@@ -3024,6 +3025,58 @@ function probeWasmBinary(rootDir: string): WasmBinaryProbe | null {
   };
 }
 
+/** Every `.ts` file under `dir`, its subfolders included (`typed/exact/`, ...), in sorted order. */
+function tsFilesUnder(dir: string): string[] {
+  const files: string[] = [];
+  for (const entry of readDirEntriesSorted(dir)) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...tsFilesUnder(path));
+    else if (entry.name.endsWith('.ts')) files.push(path);
+  }
+  return files;
+}
+
+/** Report label of a typed source: its path under `typed/` (`exact/counting.ts`), or the file name of a standalone domain. */
+function typedFileLabel(typedDir: string, path: string): string {
+  const rel = relative(typedDir, path).replace(/\\/g, '/');
+  return rel.startsWith('..') ? basename(path) : rel;
+}
+
+/**
+ * Typed sources by standalone package. List the operator families behind the arithmetic barrel.
+ */
+const STANDALONE_TYPED_SOURCES = [
+  ['arithmetic', 'arithmetic/src/arith-dispatch/arithmetic.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/add-subtract.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/multiply-divide-unary.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/power-root.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/exp-log.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/rounding-modular.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/hyperbolic.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/comparison.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/statistical.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/matrix-operations.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/pool-lifecycle.ts'],
+  ['arithmetic', 'arithmetic/src/arith-dispatch/operations.ts'],
+  ['trigonometry', 'trigonometry/src/trig-dispatch/trigonometry.ts'],
+] as const;
+
+/**
+ * Typed implementations exported by the functions host, including standalone domains. A domain
+ * package that is present must hold its listed module: a moved module fails the report instead
+ * of silently dropping out of the pairing tables.
+ */
+function typedSources(rootDir: string, typedDir: string): string[] {
+  const files = tsFilesUnder(typedDir);
+  for (const [domain, source] of STANDALONE_TYPED_SOURCES) {
+    const path = join(rootDir, source);
+    if (existsSync(path)) files.push(path);
+    else if (existsSync(join(rootDir, domain, 'package.json')))
+      throw new Error(`typed sources: ${source} does not exist; update STANDALONE_TYPED_SOURCES`);
+  }
+  return files;
+}
+
 function analyzeWasmPairing(rootDir: string): WasmPairing | null {
   const candidates = [join(rootDir, 'functions', 'src', 'typed'), join(rootDir, 'src', 'typed')];
   const typedDir = candidates.find((d) => existsSync(d));
@@ -3042,9 +3095,9 @@ function analyzeWasmPairing(rootDir: string): WasmPairing | null {
   const jsOnly: string[] = [];
   const byFile: Record<string, { wasm: number; parallel: number; jsOnly: number }> = {};
 
-  for (const fname of readDirSorted(typedDir)) {
-    if (!fname.endsWith('.ts')) continue;
-    const src = readFileSync(join(typedDir, fname), 'utf-8');
+  for (const path of typedSources(rootDir, typedDir)) {
+    const fname = typedFileLabel(typedDir, path);
+    const src = readFileSync(path, 'utf-8');
     const re = /export const (\w+) = mathTyped\(\s*'\w+'\s*,\s*\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(src)) !== null) {
@@ -3119,7 +3172,7 @@ function analyzeWasmPairing(rootDir: string): WasmPairing | null {
 function generateWasmPairingMarkdown(p: WasmPairing): string {
   let md = '# WASM Accelerator ↔ Function Pairing\n\n';
   md += `**Generated**: ${p.generated} (by tools/create-dependency-graph)\n\n`;
-  md += `Per public \`mathTyped\` function in \`functions/src/typed/\`, its acceleration `;
+  md += `Per public \`mathTyped\` function exported by the host, its acceleration `;
   md += `routing: **wasm** (a \`*Dispatch\` bridge), **parallel** (worker pool via `;
   md += `\`computePool\`/\`shouldParallelize\`), or **js-only**. WASM engages for `;
   md += `\`Float64Array\` inputs above threshold; the functions dispatch is AS → JS.\n\n`;
@@ -3182,7 +3235,7 @@ function generateWasmPairingMarkdown(p: WasmPairing): string {
  * WebGPU accelerator ↔ function pairing analysis.
  *
  * The GPU analog of {@link analyzeWasmPairing}. Scans the SAME public typed API
- * (`functions/src/typed/*.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
+ * (every `.ts` under `functions/src/typed/`, `arithmetic/src/arith-dispatch/` and `trigonometry/src/trig-dispatch/trigonometry.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
  * bridge (mirroring the `*Dispatch` WASM convention) or a GPU pool/backend
  * reference (`gpuPool` / `getGlobalGPUBackend` / `GPUBackend`).
  *
@@ -3248,9 +3301,9 @@ function analyzeWebGPUPairing(rootDir: string): WebGPUPairing | null {
   const gpuDispatchRe = /\b\w+GpuDispatch\b/g;
   const gpuRefRe = /\b(?:gpuPool|getGlobalGPUBackend|GPUBackend|gpuMatrixBackend|getGpuDevice)\b/;
 
-  for (const fname of readDirSorted(typedDir)) {
-    if (!fname.endsWith('.ts')) continue;
-    const src = readFileSync(join(typedDir, fname), 'utf-8');
+  for (const path of typedSources(rootDir, typedDir)) {
+    const fname = typedFileLabel(typedDir, path);
+    const src = readFileSync(path, 'utf-8');
     const re = /export const (\w+) = mathTyped\(\s*'\w+'\s*,\s*\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(src)) !== null) {
@@ -3296,7 +3349,7 @@ function analyzeWebGPUPairing(rootDir: string): WebGPUPairing | null {
   const standaloneAccelerated: WebGPUPairingEntry[] = [];
   const standaloneDirs = [
     join(rootDir, 'functions', 'src', 'typed'),
-    join(rootDir, 'functions', 'src', 'gpu'),
+    join(rootDir, 'functions', 'src', 'gpu-kernels'),
   ].filter((d) => existsSync(d));
 
   // Match BOTH exported and private functions: a public function often reaches the
@@ -3306,9 +3359,9 @@ function analyzeWebGPUPairing(rootDir: string): WebGPUPairing | null {
   const anyFnRe = /(export\s+)?(?:async\s+)?function\s+(\w+)/g;
   for (const dir of standaloneDirs) {
     const rel = relative(join(rootDir, 'functions', 'src'), dir).replace(/\\/g, '/');
-    for (const fname of readDirSorted(dir)) {
-      if (!fname.endsWith('.ts')) continue;
-      const src = readFileSync(join(dir, fname), 'utf-8');
+    for (const path of tsFilesUnder(dir)) {
+      const fname = relative(dir, path).replace(/\\/g, '/');
+      const src = readFileSync(path, 'utf-8');
 
       // Pass 1 — every function in the file, its body, and its own direct markers.
       const fns: Array<{ name: string; exported: boolean; body: string; markers: string[] }> = [];
@@ -3456,7 +3509,7 @@ function generateWebGPUPairingMarkdown(p: WebGPUPairing): string {
  * Parallel (worker-pool) ↔ function pairing analysis.
  *
  * The parallel analog of {@link analyzeWasmPairing}. Scans the `functions`
- * package's public typed API (`functions/src/typed/*.ts`) and determines, per
+ * package's public typed API (every `.ts` under `functions/src/typed/`, `arithmetic/src/arith-dispatch/` and `trigonometry/src/trig-dispatch/trigonometry.ts`) and determines, per
  * `mathTyped` export, whether it dispatches to the worker pool — via a
  * `computePool.<op>()` call (a named op with a tunable threshold) or a generic
  * kernel path (`applyKernel` / `mapArray` / a bare `parallel*` helper / a
@@ -3607,9 +3660,9 @@ function analyzeParallelPairing(rootDir: string): ParallelPairing | null {
   const byFile: Record<string, { effective: number; disabled: number; none: number }> = {};
   const opUsers = new Map<string, Set<string>>();
 
-  for (const fname of readDirSorted(typedDir)) {
-    if (!fname.endsWith('.ts')) continue;
-    const src = readFileSync(join(typedDir, fname), 'utf-8');
+  for (const path of typedSources(rootDir, typedDir)) {
+    const fname = typedFileLabel(typedDir, path);
+    const src = readFileSync(path, 'utf-8');
     const re = /export const (\w+) = mathTyped\(\s*'\w+'\s*,\s*\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(src)) !== null) {
@@ -3705,7 +3758,7 @@ function analyzeParallelPairing(rootDir: string): ParallelPairing | null {
 function generateParallelPairingMarkdown(p: ParallelPairing): string {
   let md = '# Parallel (Worker-Pool) ↔ Function Pairing\n\n';
   md += `**Generated**: ${p.generated} (by tools/create-dependency-graph)\n\n`;
-  md += `Per public \`mathTyped\` function in \`functions/src/typed/\`, its worker-pool `;
+  md += `Per public \`mathTyped\` function exported by the host, its worker-pool `;
   md += `routing: a **named op** (\`computePool.<op>()\`, which consults a tunable threshold) `;
   md += `or a **generic kernel** path (\`applyKernel\`/\`mapArray\`/\`shouldParallelize\`/a bare `;
   md += `\`parallel*\` helper — gated by the global \`thresholdElements\`). A function counts as `;
@@ -3780,8 +3833,8 @@ function generateParallelPairingMarkdown(p: ParallelPairing): string {
  * one name across packages/files" problem — three `fft`s; `sum`/`distance`/
  * `cumsum`/`variance` duplicated across the typed/factory/compat layers;
  * `fftshift`/`ifftshift` defined independently in both
- * `functions/src/signal/fft.ts` (generic `<T>`) and
- * `functions/src/signal/fft-helpers.ts` (`number[]`). This is the measurement
+ * `functions/src/signal/transforms/fft.ts` (generic `<T>`) and
+ * `functions/src/composite/fft-helpers.ts` (`number[]`). This is the measurement
  * that scopes a consolidation campaign — later it can gate CI directly.
  *
  * A "definer" is a file that OWNS a symbol's implementation body — the name is
@@ -4016,7 +4069,7 @@ function collectImportedLocalNames(code: string): Set<string> {
 
 /** `export const NAME = someIdentifier;` (optional type annotation) where the
  *  RHS is a BARE identifier bound by an `import` elsewhere in the file — a
- *  delegation/re-export, not an independent body (e.g. `compat/src/shims.ts`'s
+ *  delegation/re-export, not an independent body (e.g. `compat/src/factories/shims.ts`'s
  *  `export const abs = _abs;`, `_abs` imported as `abs as _abs`). */
 function isAliasDelegationBody(
   code: string,
@@ -4096,8 +4149,8 @@ function collectOwnDefiners(
  * by a wildcard `export *` chain from a package root) OR its specific name is
  * in `publicSurface.publicNamed` (`${file}::${name}`, a NAMED re-export chain
  * to a root). This is what correctly resolves cases like `fftshift`, which is
- * OWN-defined in both `functions/src/signal/fft.ts` and
- * `functions/src/signal/fft-helpers.ts` — only the latter is named-re-exported
+ * OWN-defined in both `functions/src/signal/transforms/fft.ts` and
+ * `functions/src/composite/fft-helpers.ts` — only the latter is named-re-exported
  * by `functions/src/index.ts`, so only it is flagged public; a coarser "is the
  * NAME present anywhere in the package's export surface" check would wrongly
  * call both public (package-export-surfaces.json is a flat per-package name
@@ -4154,8 +4207,8 @@ function finalizeDuplicateEntry(
  * by a wildcard `export *` chain from a package root) OR its specific name is
  * in `publicSurface.publicNamed` (`${file}::${name}`, a NAMED re-export chain
  * to a root). This is what correctly resolves cases like `fftshift`, which is
- * OWN-defined in both `functions/src/signal/fft.ts` and
- * `functions/src/signal/fft-helpers.ts` — only the latter is named-re-exported
+ * OWN-defined in both `functions/src/signal/transforms/fft.ts` and
+ * `functions/src/composite/fft-helpers.ts` — only the latter is named-re-exported
  * by `functions/src/index.ts`, so only it is flagged public; a coarser "is the
  * NAME present anywhere in the package's export surface" check would wrongly
  * call both public (package-export-surfaces.json is a flat per-package name
@@ -5053,7 +5106,7 @@ async function main(): Promise<void> {
   // subpaths, `bin`, or build-script entries). The file-granularity analog of
   // the unused-export list. Split into:
   //   - test-only: reachable from a test file (exercised but ships nothing —
-  //     e.g. functions/src/signal/fft.ts, kept for its direct test)
+  //     e.g. functions/src/signal/transforms/fft.ts, kept for its direct test)
   //   - orphaned: reachable from nothing at all — the true delete/wire candidates.
   const testReachable = dormantSet
     ? findReachableFiles(

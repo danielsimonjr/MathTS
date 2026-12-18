@@ -1,0 +1,82 @@
+import { describe, it, expect } from 'vitest';
+import { create, all } from '../../../src/index.js';
+import * as oracle from 'mathjs';
+import { withCountBoolean } from '../../../src/parity/parity-g02.js';
+import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+
+describe('final eight lines — index compare, G02 count/variance/reduce', () => {
+  it('mad partitionSelect uses fraction compare in index.ts', () => {
+    const math = create(all);
+    const fr = Array.from({ length: 9 }, (_, i) => math.fraction(i + 1, 10));
+    expect(math.mad(fr)).toBeDefined();
+    expect(math.mad([math.fraction(1, 4), math.fraction(1, 2), math.fraction(3, 4)])).toBeDefined();
+  });
+
+  it('withCountBoolean reports the first-arg error before too-many', () => {
+    const math = create(all);
+    const count = withCountBoolean(math.count.bind(math));
+    expect(() => count(math.unit('5 m'), 0)).toThrow();
+    expect(() => count([1, 2, 3], 2)).toThrow(/Too many arguments/);
+  });
+
+  it('#1787 arithmetic surface smoke (addScalar, norm, log, bitwise)', () => {
+    const math = create(all);
+    expect(math.addScalar(math.fraction(1, 3), math.fraction(1, 6))).toBeDefined();
+    expect(math.norm(math.matrix([3, 4]), 2)).toBe(5);
+    expect(math.log(math.bignumber(2))).toBeDefined();
+    expect(math.evaluate('bitXor(5, 1)')).toBeDefined();
+    expect(math.evaluate('bitNot(4)')).toBeDefined();
+    expect(math.unaryPlus(math.fraction(-1, 2))).toBeDefined();
+  });
+
+  it('BigNumber unary bind and sparse QR empty-axis shim paths', () => {
+    const bn = create(all, { number: 'BigNumber' });
+    const logged = bn.log(bn.bignumber(10));
+    expect(bn.isBigNumber(logged)).toBe(true);
+    const fine = create(all, { number: 'BigNumber', precision: 30 });
+    expect(fine.sin(fine.bignumber(0.25))).toBeDefined();
+    const math = create(all);
+    expect(math.fix(math.matrix([math.fraction(4, 3)]))).toBeDefined();
+    expect(
+      math.fraction(
+        math.matrix([
+          [1, 2],
+          [3, 4],
+        ])
+      )
+    ).toBeDefined();
+    expect(
+      math.fraction(
+        new DenseMatrix([
+          [1, 2],
+          [3, 4],
+        ])
+      )
+    ).toBeDefined();
+    // #1791: mathjs 15.3.0 rejects both (its `identity(0)` and its sparse qr throw); the
+    // expected errors are the oracle's.
+    interface QrSurface {
+      matrix(data: unknown[]): { resize(size: number[], value: number): unknown };
+      sparse(data: unknown[]): { resize(size: number[], value: number): unknown };
+      qr(matrix: unknown): unknown;
+    }
+    // The one cast of this test: compat and mathjs are read through the same loose surface.
+    for (const lib of [math, oracle] as unknown as QrSurface[]) {
+      const empty = lib.matrix([]);
+      empty.resize([0, 2], 0);
+      expect(() => lib.qr(empty)).toThrow(
+        'Parameters in function identity must be positive integers'
+      );
+      const sparse = lib.sparse([]);
+      sparse.resize([0, 2], 0);
+      expect(() => lib.qr(sparse)).toThrow('qr not implemented for sparse matrices yet');
+    }
+    const left = math.matrix([]);
+    left.resize([0, 2], 0);
+    const right = math.matrix([]);
+    right.resize([0, 2], 0);
+    expect(math.add(left, right)).toBeDefined();
+    expect(math.isNegative(math.matrix([-1, -2]))).toBeDefined();
+    expect(() => math.multiply([1, 2], [1, 2, 3])).toThrow(/Dimension mismatch/);
+  });
+});

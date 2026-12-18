@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-core",
   "version": "0.30.3",
-  "description": "Core types, utilities, and configuration for MathTS",
+  "description": "MathTS core types, utilities and config",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -19,6 +19,11 @@
       "types": "./dist/internal.d.ts",
       "default": "./dist/internal.js"
     },
+    "./factory-substrate": {
+      "import": "./dist/factory-substrate.js",
+      "types": "./dist/factory-substrate.d.ts",
+      "default": "./dist/factory-substrate.js"
+    },
     "./internal/decimal-fields": {
       "import": "./dist/types/decimal-fields.js",
       "types": "./dist/types/decimal-fields.d.ts",
@@ -32,8 +37,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
-    "dev": "tsdown --watch --on-success \"tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs\"",
+    "build": "tsdown && bun run dts",
+    "dev": "tsdown --watch --on-success \"bun run dts\"",
     "test": "bun test --isolate --timeout 30000",
     "test:watch": "vitest",
     "test:coverage": "bun test --isolate --timeout 30000 --coverage",
@@ -41,7 +46,8 @@
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
-    "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
+    "build:prod": "tsdown --minify && bun run dts",
+    "dts": "tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
     "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"

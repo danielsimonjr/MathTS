@@ -151,7 +151,7 @@ def extract_class_methods(content, class_name):
         ):
             continue
         methods.append(name)
-    return list(set(methods))
+    return sorted(set(methods))
 
 
 def build_metadata():
@@ -264,9 +264,9 @@ def build_core_types():
     """Inventory Complex, Fraction, BigNumber."""
     result = {}
     for type_name, filename in [
-        ("Complex", "complex.ts"),
-        ("Fraction", "fraction.ts"),
-        ("BigNumber", "bignumber.ts"),
+        ("Complex", "complex/complex.ts"),
+        ("Fraction", "fraction/fraction.ts"),
+        ("BigNumber", "bignumber/bignumber.ts"),
     ]:
         path = ROOT / "core" / "src" / "types" / filename
         if not path.exists():
@@ -291,7 +291,21 @@ def build_typed_functions():
     if not typed_dir.exists():
         return result
 
-    for f in sorted(typed_dir.glob("*.ts")):
+    for f in sorted([
+        *typed_dir.rglob("*.ts"),
+        ROOT / "arithmetic/src/arith-dispatch/add-subtract.ts",
+        ROOT / "arithmetic/src/arith-dispatch/multiply-divide-unary.ts",
+        ROOT / "arithmetic/src/arith-dispatch/power-root.ts",
+        ROOT / "arithmetic/src/arith-dispatch/exp-log.ts",
+        ROOT / "arithmetic/src/arith-dispatch/rounding-modular.ts",
+        ROOT / "arithmetic/src/arith-dispatch/hyperbolic.ts",
+        ROOT / "arithmetic/src/arith-dispatch/comparison.ts",
+        ROOT / "arithmetic/src/arith-dispatch/statistical.ts",
+        ROOT / "arithmetic/src/arith-dispatch/matrix-operations.ts",
+        ROOT / "arithmetic/src/arith-dispatch/pool-lifecycle.ts",
+        ROOT / "arithmetic/src/arith-dispatch/operations.ts",
+        ROOT / "trigonometry/src/trig-dispatch/trigonometry.ts",
+    ]):
         if f.name == "index.ts":
             continue
         content = f.read_text(encoding="utf-8", errors="replace")
@@ -333,10 +347,15 @@ def build_synced_factories():
 
     all_factories = []
     for cat in categories:
-        cat_dir = funcs_dir / cat
+        cat_dir = {
+            "arithmetic": ROOT / "arithmetic/src/arith-factories",
+            "trigonometry": ROOT / "trigonometry/src/trig-factories",
+            "matrix": funcs_dir / "matrix-functions",
+            "unit": funcs_dir / "unit-functions",
+        }.get(cat, funcs_dir / cat)
         if not cat_dir.exists():
             continue
-        files = list(cat_dir.rglob("*.ts"))
+        files = sorted(cat_dir.rglob("*.ts"))
         factories = []
         total_lines = 0
         for f in files:

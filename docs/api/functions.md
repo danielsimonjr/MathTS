@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1504 exports).
+> `@danielsimonjr/mathts-functions` (1429 exports).
 
 ### Functions by category
 
@@ -1163,7 +1163,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `wishartSample`
 `zipfPMF`
 
-**Linear Algebra** (123):
+**Linear Algebra** (111):
 `bicgstab`
 `blockDiag`
 `care`
@@ -1174,8 +1174,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `choleskyUpdate`
 `circulant`
 `companion`
-`cond`
-`condest`
 `cosm`
 `cross`
 `csAmd`
@@ -1194,7 +1192,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `dlyap`
 `eigs`
 `eigsh`
-`eigvals`
 `elementwiseChainGpuDispatch`
 `elementwiseChainReduceGpuDispatch`
 `enableGpu`
@@ -1230,17 +1227,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `linsolve`
 `logdet`
 `lowRankApprox`
-`lq`
 `lsolve`
 `lsolveAll`
-`lstsq`
 `lup`
 `lusolve`
 `lyap`
 `matrixExpm`
 `matrixLog`
 `matrixLogm`
-`matrixPinv`
 `matrixRank`
 `matrixSqrtm`
 `minres`
@@ -1252,12 +1246,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `pascalMatrix`
 `pinv`
 `polarDecomposition`
-`powerIteration`
-`ql`
 `qr`
-`qrPivoted`
 `qz`
-`rank`
 `rationalNullspace`
 `reduce`
 `resetGpuElementwise`
@@ -1265,7 +1255,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rotate`
 `rotationMatrix`
 `rowReduce`
-`rq`
 `schur`
 `signm`
 `singularValues`
@@ -1274,7 +1263,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `solveBanded`
 `sqrtm`
 `subspaceAngles`
-`svd`
 `svds`
 `sylvester`
 `thomasSolve`
@@ -1465,8 +1453,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `powerfit`
 `rbfInterpolate`
 
-**Numerical Methods** (47):
+**Numerical Methods** (49):
 `bfgs`
+`cond`
 `derivativeAt`
 `differentialEvolution`
 `eventDetection`
@@ -1499,6 +1488,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `odeAdaptiveStep`
 `propagateUncertainty`
 `quadprog`
+`rank`
 `residue`
 `ridders`
 `root`
@@ -2139,76 +2129,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `MatrixIndex`
 `Parser`
 `Spa`
-
-### Factory-shadowed (`factory_*`, 65)
-
-These duplicate a typed export under a `factory_` prefix.
-
-`factory_abs`
-`factory_acos`
-`factory_acosh`
-`factory_acot`
-`factory_acsc`
-`factory_asec`
-`factory_asin`
-`factory_asinh`
-`factory_atan`
-`factory_atan2`
-`factory_atanh`
-`factory_cbrt`
-`factory_ceil`
-`factory_compare`
-`factory_compatBridge`
-`factory_cos`
-`factory_cosh`
-`factory_cot`
-`factory_createUnit`
-`factory_csc`
-`factory_ctranspose`
-`factory_cube`
-`factory_cumsum`
-`factory_divide`
-`factory_dot`
-`factory_equal`
-`factory_exp`
-`factory_expm1`
-`factory_fix`
-`factory_floor`
-`factory_gcd`
-`factory_hypot`
-`factory_larger`
-`factory_largerEq`
-`factory_lcm`
-`factory_log`
-`factory_log10`
-`factory_log1p`
-`factory_log2`
-`factory_max`
-`factory_mean`
-`factory_min`
-`factory_mod`
-`factory_norm`
-`factory_nthRoot`
-`factory_pow`
-`factory_round`
-`factory_sec`
-`factory_sign`
-`factory_sin`
-`factory_sinh`
-`factory_smaller`
-`factory_smallerEq`
-`factory_sqrt`
-`factory_square`
-`factory_std`
-`factory_subtract`
-`factory_sum`
-`factory_tan`
-`factory_tanh`
-`factory_transpose`
-`factory_unaryMinus`
-`factory_unaryPlus`
-`factory_variance`
-`factory_xgcd`
 
 ### Namespace aggregates (16)
 

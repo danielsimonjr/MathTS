@@ -20,7 +20,12 @@ export type {
 } from './types.js';
 
 // Parser
-export { parseWorkbook, serializeWorkbook, stripOutputs, detectCellType } from './parser.js';
+export {
+  parseWorkbook,
+  serializeWorkbook,
+  stripOutputs,
+  detectCellType,
+} from './document/parser.js';
 
 // Dependency graph
 export {
@@ -31,33 +36,40 @@ export {
   getAncestors,
   toMermaid,
   toDOT,
-} from './graph.js';
+} from './document/graph.js';
 
 // Executor
-export { WorkbookExecutor, createExecutor } from './executor.js';
+export { WorkbookExecutor, createExecutor } from './execution/executor.js';
 
 // Result formatting
-export { formatResult } from './formatter.js';
+export { formatResult } from './render/formatter.js';
 
 // Document export (TeX; HTML helpers stay CLI-internal)
-export { toTeX } from './tex.js';
-export type { ToTexOptions } from './tex.js';
-export type { RenderDoc, RenderCell } from './html.js';
+export { toTeX } from './render/tex.js';
+export type { ToTexOptions } from './render/tex.js';
+export type { RenderDoc, RenderCell } from './render/html.js';
 
 // Cell mutation (pure, immutable)
-export { addCell, editCell, removeCell, moveCell, renameCell, setMetadata } from './edit.js';
-export type { CellPosition, RemoveResult } from './edit.js';
+export {
+  addCell,
+  editCell,
+  removeCell,
+  moveCell,
+  renameCell,
+  setMetadata,
+} from './document/edit.js';
+export type { CellPosition, RemoveResult } from './document/edit.js';
 
 // Machine contract
-export { SCHEMA_VERSION, VERSION } from './contract.js';
+export { SCHEMA_VERSION, VERSION } from './document/contract.js';
 
 // Serve session + JSON-RPC router
-export { Session } from './session.js';
-export { handleRequest } from './rpc.js';
+export { Session } from './execution/session.js';
+export { handleRequest } from './execution/rpc.js';
 
 // SVG math typesetting (MathML → SVG)
-export { mathMLToSVG } from './svg-math.js';
-export type { MathSvgOptions } from './svg-math.js';
+export { mathMLToSVG } from './render/svg-math.js';
+export type { MathSvgOptions } from './render/svg-math.js';
 
 // Kill-able worker-thread execution with a hard timeout
 export { runWorkbookWithTimeout, WorkbookTimeoutError } from './timeout-runner.js';

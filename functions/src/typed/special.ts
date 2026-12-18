@@ -20,18 +20,18 @@ import { logSinPiForReflection } from '../probability/log-sin-pi.js';
 
 import { mathTyped, Complex } from '@danielsimonjr/mathts-core';
 import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../factories/scope.js';
-import { gammaG, gammaP } from '../plain/number/index.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
+import { gammaG, gammaP } from '@danielsimonjr/mathts-core/internal';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
-import { f64Unary } from './f64-kernels.js';
-import { kernelSource } from './parallel-map.js';
+import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
+import { kernelSource } from './fast-paths/parallel-map.js';
 import {
   MAX_CHEBYSHEV_ORDER,
   MAX_LAGUERRE_ORDER,
   MAX_RECURRENCE_ORDER,
   assertArrayWork,
-} from '../utils/limits.js';
-import { numberLiteral, registerWorkerKernels } from './worker-kernels.js';
+} from '../shared/limits.js';
+import { numberLiteral, registerWorkerKernels } from './fast-paths/worker-kernels.js';
 import {
   _lgamma,
   sinPiScalar,
@@ -189,17 +189,17 @@ function digammaScalar(x: f64): f64 {
 
 // ---------------------------------------------------------------------------
 // Bessel J0/J1/Y0/Y1 scalars (besselHankelReal, besselJYTemme, besselJ*Series/besselY*Series and
-// besselJ0/J1/Y0/Y1/J/Y scalars) live in ../wasm/special/scalars.ts — single
+// besselJ0/J1/Y0/Y1/J/Y scalars) live in ../wasm/special/bessel.ts — single
 // source of truth shared with the WASM-bridge JS fallbacks. They stay
 // self-contained (inlined literals) so kernelSource can serialize them.
 // ---------------------------------------------------------------------------
 
 // Modified Bessel K_nu for a real order: `besselKScalar` and `besselKReal` in
-// ../wasm/special/scalars.ts, next to the negative-order I that needs them. A kernel serializes a
+// ../wasm/special/gamma-beta.ts, next to the negative-order I that needs them. A kernel serializes a
 // function with its source, so a scalar must call its helpers in its own module.
 
 // Complete elliptic integrals K(m) and E(m) — ellipticKScalar /
-// ellipticECompleteScalar — live in ../wasm/special/scalars.ts (shared with the
+// ellipticECompleteScalar — live in ../wasm/special/elliptic.ts (shared with the
 // WASM-bridge JS fallbacks). The 2-arg Simpson form below is special.ts-only.
 
 /** Incomplete elliptic integral of the second kind E(phi, m) via Simpson's rule. */
@@ -292,7 +292,7 @@ function hermiteHScalar(n: f64, x: f64): f64 {
   if (ni === 0) return 1;
   if (ni === 1) return 2 * x;
   // The scalar is serialized into worker kernels, so it cannot import the shared limit.
-  // The literal is MAX_RECURRENCE_ORDER of utils/limits.ts. The values leave the double range
+  // The literal is MAX_RECURRENCE_ORDER of shared/limits.ts. The values leave the double range
   // after a few hundred steps, but the sign of H_n(x) oscillates with n (H_1000(1.5) < 0 and
   // H_1001(1.5) < 0 with H_300(10) > 0), so the recurrence runs to the end on a rescaled copy.
   if (ni > 2500000000) {
@@ -339,7 +339,7 @@ function laguerreLScalar(n: f64, x: f64): f64 {
   if (ni === 0) return 1;
   if (ni === 1) return 1 - x;
   // The scalar is serialized into worker kernels, so it cannot import the shared limit.
-  // The literal is MAX_LAGUERRE_ORDER of utils/limits.ts.
+  // The literal is MAX_LAGUERRE_ORDER of shared/limits.ts.
   if (ni > 1000000000) {
     throw new RangeError(`laguerreL: n = ${ni} exceeds the supported maximum of 1000000000`);
   }
@@ -578,7 +578,7 @@ function fresnelCScalar(x: f64): f64 {
 }
 
 // Airy scalars airyUCoeffs / airyAsymPQ / airyAiScalar / airyBiScalar live
-// in ../wasm/special/scalars.ts (shared with the WASM-bridge JS fallbacks).
+// in ../wasm/special/airy.ts (shared with the WASM-bridge JS fallbacks).
 
 /** Fresnel sine integral S(x). */
 function fresnelSScalar(x: f64): f64 {
@@ -1489,7 +1489,7 @@ export const ellipticPi = mathTyped('ellipticPi', {
 // Named Export Collection
 // =============================================================================
 
-// Worker kernel sources for `workerKernel` (see worker-kernels.ts). Each source holds the
+// Worker kernel sources for `workerKernel` (see fast-paths/worker-kernels.ts). Each source holds the
 // scalar that the synchronous function runs. The worker result is equal bit for bit.
 registerWorkerKernels({
   erfc: [0, 0, () => kernelSource([erfcSelfContained, erfcScalar], '(x) => erfcScalar(x)')],

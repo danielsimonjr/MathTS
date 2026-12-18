@@ -1,7 +1,5 @@
-import { factory } from '../utils/factory.js';
-import { isInteger } from '../utils/number.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import { factory, isInteger, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bernoulli
 

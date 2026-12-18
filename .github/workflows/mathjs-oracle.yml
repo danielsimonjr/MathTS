@@ -58,8 +58,8 @@ jobs:
             const body =
               `mathjs ${latest} is on npm; the compat parity oracle pins ${pinned} ` +
               `(\`compat/package.json\`).\n\n` +
-              `Bump the pin, regenerate \`compat/src/parity-names.generated.ts\` ` +
-              `(\`node compat/scripts/gen-parity-names.mjs\`), diff the mathjs ` +
+              `Bump the pin, regenerate \`compat/src/parity/parity-names.generated.ts\` ` +
+              `(\`node compat/scripts/generators/gen-parity-names.mjs\`), diff the mathjs ` +
               `HISTORY.md for behavior changes, and file `[parity]` issues for each ` +
               `behavior change before updating the differential expectations.\n\n` +
               `Opened by the scheduled \`mathjs oracle check\` workflow (#1574).`;
@@ -162,4 +162,4 @@ jobs:
         if: steps.scope.outputs.run == 'true'
         env:
           MATHJS_SOURCE_ROOT: ${{ github.workspace }}/.oracle/mathjs
-        run: node compat/scripts/run-mathjs-unit-oracle.mjs all
+        run: node compat/scripts/oracle/run-mocha-oracle.mjs all

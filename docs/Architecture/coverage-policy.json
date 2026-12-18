@@ -5,37 +5,37 @@
   "categories": {
     "synced_mathjs_functions": {
       "label": "Synced mathjs categories in functions/",
-      "rationale": "Mechanically synced from upstream mathjs by ~/.claude/scripts/sync_mathjs_to_mathts.py. Exercised end-to-end through the active functions/src/typed/ dispatch layer (1,774 functions tests). Per CLAUDE.md: 'synced files are dormant — they are NOT exported from functions/src/index.ts directly; only functions/src/typed/ contains active implementations.'",
+      "rationale": "The activated mathjs factories are exercised through functions/src/factories/index.ts and the typed dispatch layer.",
       "pathPrefixes": [
-        "functions/src/arithmetic/",
+        "arithmetic/src/arith-factories/",
         "functions/src/algebra/",
         "functions/src/bitwise/",
         "functions/src/logical/",
         "functions/src/relational/",
-        "functions/src/trigonometry/",
         "functions/src/statistics/",
         "functions/src/set/",
         "functions/src/special/",
-        "functions/src/matrix/",
+        "functions/src/matrix-functions/",
         "functions/src/signal/",
         "functions/src/combinatorics/",
         "functions/src/complex/",
         "functions/src/probability/",
         "functions/src/string/",
         "functions/src/geometry/",
-        "functions/src/unit/",
-        "functions/src/utils/",
-        "functions/src/plain/",
-        "functions/src/type/",
-        "functions/src/expression/",
-        "functions/src/error/",
-        "functions/src/numeric/",
-        "functions/src/core/function/"
+        "functions/src/unit-functions/",
+        "functions/src/numeric/"
+      ],
+      "exactPaths": [
+        "functions/src/factories/emitter.ts",
+        "functions/src/numbertheory/isPrime.ts",
+        "functions/src/shared/is.ts",
+        "functions/src/shared/limits.ts",
+        "functions/src/support/native-chain.ts"
       ]
     },
     "synced_wasm_bindings": {
       "label": "Synced WASM binding helpers under functions/src/wasm/",
-      "rationale": "Same sync source as the mathjs categories. Exercised via the active functions/src/wasm/{WasmLoader,integrity,MatrixWasmBridge}.ts files and functions/src/wasm/bitwise/wasm-bridge.ts, all of which DO have direct tests.",
+      "rationale": "Same sync source as the mathjs categories. Exercised via the active functions/src/wasm/WasmLoader.ts and functions/src/wasm/bitwise/wasm-bridge.ts, both of which DO have direct tests.",
       "pathPrefixes": [
         "functions/src/wasm/plain/",
         "functions/src/wasm/matrix/",
@@ -54,20 +54,20 @@
     },
     "synced_expression_utils": {
       "label": "Synced expression utils + transforms",
-      "rationale": "Synced from mathjs. expression/src/utils/ has its own direct tests (utils-array, utils-bignumber-formatter, …); only files NOT covered there fall into this bucket — exercised transitively via the parser and compiler tests.",
+      "rationale": "Synced from mathjs. Only the transforms (expression/src/transform/) fall into this bucket — exercised transitively via the parser and compiler tests. The former expression/src/utils/ helpers have direct tests: #2757 PR #33 deleted the re-export shims of core (their tests now test the core helpers in core/tests) and moved the LaTeX/MathML serializers, with their tests, to expression/src/node/serialization/.",
       "pathPrefixes": ["expression/src/transform/"]
     },
     "synced_core_helpers": {
       "label": "Synced helpers in core/src/",
-      "rationale": "Hand-ported analogues of mathjs utils that share the same factory pattern. Exercised through core/src/{numeric,typed,factory}/ which DO have direct tests.",
-      "pathPrefixes": ["core/src/types/matrix/"],
+      "rationale": "Hand-ported analogues of mathjs utils that share the same factory pattern. Core tests exercise numeric, typed and factory helpers. Functions tests exercise number kernels through dispatch, factories and serialized workers.",
+      "pathPrefixes": ["core/src/types/matrix/", "core/src/kernels/number/"],
       "exactPaths": [
-        "core/src/factory.ts",
-        "core/src/is.ts",
-        "core/src/number.ts",
-        "core/src/object.ts",
-        "core/src/types/bignumber.ts",
-        "core/src/types/fraction.ts"
+        "core/src/factory-substrate/runtime/factory.ts",
+        "core/src/type-guards/is.ts",
+        "core/src/numeric/number.ts",
+        "core/src/collections/object.ts",
+        "core/src/types/bignumber/bignumber.ts",
+        "core/src/types/fraction/fraction.ts"
       ]
     },
     "assemblyscript_sources": {
@@ -78,7 +78,7 @@
     "type_only_barrels": {
       "label": "Type-only files",
       "rationale": "Pure interface / type declarations with no runtime to exercise. A vitest test would be a no-op.",
-      "exactPaths": ["functions/src/core/config.ts", "functions/src/types.ts"]
+      "exactPaths": ["functions/src/shared/types.ts"]
     }
   }
 }

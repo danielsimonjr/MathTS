@@ -73,7 +73,7 @@ typically ~1.05–1.15× `ml-matrix` wall time with residuals matching to ~1e-14
 | **WASM** | `backendManager.multiply`, `wasmBackend.multiply`, `Tensor.matMul` | SIMD GEMM (+ unused-by-public decomp methods on `WASMBackend`) |
 | **GPU** | `gpuMatrixBackend.multiplyAsync`; `@danielsimonjr/mathts-functions` with `enableGpu()` | f32 opt-in; **not** registered on `BackendManager` |
 
-Live defaults come from one table: `matrix/src/config.ts` `DEFAULT_CONFIG` (multiply
+Live defaults come from one table: `matrix/src/backends/config.ts` `DEFAULT_CONFIG` (multiply
 WASM **256** flop count; `gpu.enabled` **false**). `DEFAULT_EXTENDED_HINTS` on
 `BackendManager` is derived from that table at load time. GPU hint **65536** is
 dormant until a GPU backend registers. Element-wise WASM paths were retired as

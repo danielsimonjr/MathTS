@@ -45,7 +45,7 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
    (parenthesised numbers are src/*.ts file counts)
 
    Thin re-export surfaces (1 file each): parser · ast · evaluator · units ·
-   numbers · linalg · arithmetic · trigonometry · statistics · signal
+   numbers · linalg · statistics · signal
 ```
 
 ---
@@ -120,7 +120,7 @@ asc src/index.ts  →  mathts-as.wasm   (built by `npm run build:wasm`)
 
 Compiled + type-checked by `asc`, not `tsc` (its `@inline`/`i32`/`f64`/`usize` source is eslint-excluded).
 The JS-side loaders live in `functions`/`matrix`; the shared SHA-384 integrity + resolution logic lives in
-`core/src/wasm-loader.ts`. Package name `@danielsimonjr/mathts-wasm`.
+`core/src/platform/wasm-loader.ts`. Package name `@danielsimonjr/mathts-wasm`.
 
 Sprint 2R clone-merge G0–G5 keeps the wasm export names `array_min` / `matrix_min`,
 `array_max` / `matrix_max`, `array_add` / `matrix_add` / `complex_array_add`,
@@ -141,6 +141,11 @@ the helper does not double it). Empty min/max return NaN. Public `matrix` /
 **Purpose**: The foundation every other package builds on — numeric types, the typed-function integration, and
 the factory/registry system. "All libraries build on core." Seeded streams:
 `createSeededRng`, `mulberry32`, and `boxMuller` in `core/src/numeric/rng.ts`.
+
+The core internal entries use ESM package self-references to share public numeric
+constructors and scalar operations. The Unit factory and the internal entry receive
+the same cached scalar dependencies. The development build preserves whitespace
+and function names in all three entries.
 
 ```typescript
 // Numeric types (with type guards + constants)
@@ -163,6 +168,9 @@ export const DEFAULT_CONFIG
 
 // Error classes
 export class MathError, ArgumentsError, IndexError, DimensionError, DomainError, NumericError, ParseError, DimensionMismatchError, UnitParseError
+
+// Subpath: @danielsimonjr/mathts-core/factory-substrate — typed factory, configuration view,
+// matrix algorithms, chain and unit factories, and BigNumber helpers.
 
 // Subpath: @danielsimonjr/mathts-core/internal — cold shared utils (is/number/object/array/
 // collection/map/string/customs/switch), WASM integrity + WasmModuleLoader, and shared types.
@@ -188,8 +196,13 @@ export class BackendManager       // per-op JS/WASM selection
 export class JSBackend            // pure TS, always available
 export class WASMBackend          // AssemblyScript (manager SIMD matmul; decomp methods opt-in)
 export class GPUBackend           // experimental WebGPU compute (re-exports the gpu foundation)
-export class WasmLoader           // per-package loader (SHA-384 verify via core/internal)
 ```
+
+The separate `/internal` entry exposes the matrix and linear algebra factories in
+`matrix/src/bridge/matrix-factories/`. They receive scalar operations through factory dependencies.
+Both the standalone arithmetic package and the functions host use the same bridge classes,
+sparse products and matrix input checks. The internal build imports native constructors and
+solvers from the already built public entry.
 
 Decompositions (`matrix/src/operations/*`) are the maintained, oracle-pinned primitives that the `functions`
 factory layer routes to (the "prefer the accelerated primitive" pattern). Nested-array helpers `matMul` and
@@ -197,7 +210,7 @@ factory layer routes to (the "prefer the accelerated primitive" pattern). Nested
 `matInv` stays internal to the package. `GPUBackend.add` / `matmul` / `transpose` share an internal
 `runShader` helper (`backends/gpu/run-shader.ts`; not on the barrel). `GPUMatrixBackend.addAsync` /
 `scaleAsync` / `multiplyAsync` share `gpuOrJs`; the sync `scale` path stays on JS. Schur and SVD share
-`applyGivensCols` (`operations/givens.ts`; not on the barrel). Depends on `core`, `parallel`, `gpu`.
+`applyGivensCols` (`operations/qr/givens.ts`; not on the barrel). Depends on `core`, `parallel`, `gpu`.
 
 ### @danielsimonjr/mathts-tensor (`tensor/`)
 
@@ -235,7 +248,6 @@ kernels. The middle tier of the acceleration model.
 
 ```typescript
 export class ComputePool          // the pool `functions` parallel ops use (matmul/transpose/matvec/outer)
-export class ParallelMatrix
 export class ThresholdDispatcher  // decides serial vs parallel by size
 export class WorkerPool           // execute(task, { timeoutMs }) — terminates + replaces hung workers
 export const computePool          // shared instance
@@ -259,12 +271,12 @@ op name into `shouldParallelize` so per-op `'never'` entries govern.
 
 **Purpose**: The math-function library — hundreds of functions via typed dispatch, spanning arithmetic,
 trigonometry, statistics, signal processing, linear algebra, calculus, optimization, ML, graph algorithms, and
-special functions. The largest package (478 src files).
+special functions. The host imports arithmetic and trigonometry from their domain packages.
 
 ```typescript
 // Single active graph reachable from src/index.ts, in three layers:
-//   typed/       parallel-first typed implementations (arithmetic, trigonometry, statistics, signal, cas)
-//   factories/   activated mathjs-derived factory functions (algebra, type, utils, plain, …)
+//   typed/       parallel-first typed implementations (statistics, signal, cas)
+//   factories/   activated mathjs-derived factory functions (algebra, type, utils, …) using core/src/kernels/number
 //   wasm/        JS-side *Dispatch bridges + WasmLoader (backend is assembly/src)
 //                bridges/common.ts: asReadReturned / withAsTyped (f64 id 5, 8 B; i32 id 6, 4 B;
 //                finally asUnpin + heap_reset). poly chebBasisRow / legendreBasisRow also
@@ -274,11 +286,11 @@ special functions. The largest package (478 src files).
 // Representative domains (each a src subtree under functions/src/):
 //   numeric/     fsolve · minimize · quad · bspline · krylov · eigsh · interpn · monte · hermiteCubic …
 //   signal/      internal fft (conv) · fir · iir · spectral · wavelets
-// Public fft: factory matrix/fft.ts; parallelFFT in typed/signal.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
-//   stats/       fit · inference · mvn · power · timeseries
+// Public fft: factory matrix-functions/spectral/fft.ts; parallelFFT in typed/signal.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
+//   statistics/  fit · inference · mvn · power · timeseries
 //   ml/          ols · glm · logistic · kde · dbscan · regularized
 //   graph/       traversal · community · optimization
-//   special/     hypergeometric · jacobi · polygamma · niche
+//   special/     hypergeometric · jacobi · polygamma · polylog-struve-kelvin-barnes
 ```
 
 Compiles under `strict: true`; ships its `.d.ts` tree via `tsc -p tsconfig.dts.json` (rollup-dts can't bundle
@@ -320,7 +332,7 @@ are `runCentralityRestarts` (each wrapper keeps `restarts === 1` with seed 0 and
 // parse(str) → AST node tree → compile(node) → evaluate(scope)
 // Node types: Constant / Symbol / Operator / Function / Accessor / Assignment / … Nodes
 // Security: ALL property/method access routes through getSafeProperty / setSafeProperty / getSafeMethod
-//           (expression/src/utils/customs.ts) — direct obj[name] is a sandbox bypass.
+//           (expression/src/sandbox/customs.ts) — direct obj[name] is a sandbox bypass.
 ```
 
 **Scalar toolkit** (`scalar-structure.ts`): `forEachScalar`, `mapScalar`, `scalarSize`,
@@ -329,7 +341,7 @@ are `runCentralityRestarts` (each wrapper keeps `restarts === 1` with seed 0 and
 
 **Batch compile / gradients / fitting / Pareto / node bridge / numeric equivalence** live in `functions` (`scalar-compile.ts` for `compileScalar` and `compileScalarGradient`, `fit-scalar.ts` for `fitScalarParameters`, `scalar-node-bridge.ts`, `pareto-front.ts`, `numeric-equivalence.ts`). `numericallyEquivalent` samples with `SeededRng.next`, evaluates via `compileScalar`, and compares with core `nearlyEqual` (`consistent` is evidence, not proof).
 
-Depends on `core`. The 477-file graph includes the full evaluator; `security/sandbox.test.ts` is the
+Depends on `core`. The 477-file graph includes the full evaluator; `sandbox/sandbox.test.ts` is the
 regression guard for safe-access. `RelationalNode` `_toString` / `_toTex` share `renderRelational`
 (one precedence walk; string joins `' ' + op + ' '`, TeX uses `latexOperators` and `\left(\right)`
 wraps). `filterTransform` / `forEachTransform` share `prepareTransformArrayAndCallback` for collection
@@ -370,7 +382,7 @@ export interface MathInstance, MathJSConfig
 ```
 
 Intentionally reimplements some homonyms to guarantee mathjs behavior (guarded by
-`compat/tests/parity-oracle.test.ts` pinning compat ≡ mathjs/numpy). Single-arg `zeros(n)`/`ones(n)` return a
+`compat/tests/parity/oracle-harness/parity-oracle.test.ts` pinning compat ≡ mathjs/numpy). Single-arg `zeros(n)`/`ones(n)` return a
 length-`n` vector (mathjs parity). Depends on `core`, `matrix`, `parallel`, `functions`.
 
 `create(all, config)` seeds a per-instance config record and wraps surfaced methods with
@@ -393,23 +405,36 @@ Depends on `core`, `functions`, `expression`.
 
 ---
 
+## Arithmetic
+
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its root re-exports 46 bindings, including `typedArithmetic`. The functions host shares these bindings, factory creators and the activated scope through `/internal`.
+
+Arithmetic uses the matrix factories for division, powers, norms and dot products.
+Its typed reductions handle numeric data directly and use scalar folds for exact inputs
+when loaded alone. During activation, functions registers the full reduction factories from
+`functions/src/statistics/` and installs the comparison and complex factories from
+`functions/src/relational/` and `functions/src/complex/` into the shared scope. This preserves
+the identity of the typed exports across both entry points.
+
+## Trigonometry
+
+`@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
+
 ## Focused Re-export Packages
 
 Thin single-file entry points (1 src file each) that re-export a curated slice of a parent package's surface —
 no duplicated implementation. They let consumers install a focused domain.
 
-| Package                              | Re-exports from | Surface                              |
-| ------------------------------------ | --------------- | ------------------------------------ |
-| `@danielsimonjr/mathts-parser`       | `expression`    | expression parser                    |
-| `@danielsimonjr/mathts-ast`          | `expression`    | AST node constructors                |
-| `@danielsimonjr/mathts-evaluator`    | `expression`    | compile / evaluate                   |
-| `@danielsimonjr/mathts-units`        | `core`          | `Unit` / dimensional analysis        |
-| `@danielsimonjr/mathts-numbers`      | `core`          | `Complex` / `Fraction` / `BigNumber` |
-| `@danielsimonjr/mathts-linalg`       | `matrix`        | matrix decompositions                |
-| `@danielsimonjr/mathts-arithmetic`   | `functions`     | arithmetic domain                    |
-| `@danielsimonjr/mathts-trigonometry` | `functions`     | trigonometry domain                  |
-| `@danielsimonjr/mathts-statistics`   | `functions`     | statistics domain                    |
-| `@danielsimonjr/mathts-signal`       | `functions`     | signal-processing domain             |
+| Package                            | Re-exports from | Surface                              |
+| ---------------------------------- | --------------- | ------------------------------------ |
+| `@danielsimonjr/mathts-parser`     | `expression`    | expression parser                    |
+| `@danielsimonjr/mathts-ast`        | `expression`    | AST node constructors                |
+| `@danielsimonjr/mathts-evaluator`  | `expression`    | compile / evaluate                   |
+| `@danielsimonjr/mathts-units`      | `core`          | `Unit` / dimensional analysis        |
+| `@danielsimonjr/mathts-numbers`    | `core`          | `Complex` / `Fraction` / `BigNumber` |
+| `@danielsimonjr/mathts-linalg`     | `matrix`        | matrix decompositions                |
+| `@danielsimonjr/mathts-statistics` | `functions`     | statistics domain                    |
+| `@danielsimonjr/mathts-signal`     | `functions`     | signal-processing domain             |
 
 ---
 
@@ -431,11 +456,13 @@ core
     │     ├── tensor
     │     │     └── autograd ── (also → core)
     │     └── compat ── parallel · functions ── (also → core)
-    ├── functions ── matrix · parallel · expression · gpu
+    ├── arithmetic ── matrix · parallel
+    ├── trigonometry ── matrix
+    ├── functions ── arithmetic · trigonometry · matrix · parallel · expression · gpu
     │     ├── workbook ── expression · plot ── (also → core)
     │     └── plot ── expression ── (also → core)
     ├── numbers · units          (re-export core)
-    └── arithmetic · trigonometry · statistics · signal   (re-export functions)
+    └── statistics · signal   (re-export functions)
 
 gpu          ← matrix                 (shared WebGPU foundation)
 assembly     → mathts-as.wasm         (built artifact loaded by functions + matrix)

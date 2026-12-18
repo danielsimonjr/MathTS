@@ -18,7 +18,7 @@ artefacts) and `@danielsimonjr/mathts-typed-function` (fork consumed via npm ali
 
 <!-- BEGIN GENERATED FUNCTIONS STATS (tools/sync-readme-functions-stats.mjs) -->
 
-The function layer (`@danielsimonjr/mathts-functions` 0.89.22) exposes **1,504 exports** in
+The function layer (`@danielsimonjr/mathts-functions` 0.89.22) exposes **1,429 exports** in
 27 categories — arithmetic through CAS, special functions, statistics and hypothesis tests,
 quadrature and optimisation, number theory, signal processing, linear algebra and geometry.
 <!-- END GENERATED FUNCTIONS STATS -->
@@ -270,7 +270,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | `@danielsimonjr/mathts-gpu`            | Shared WebGPU foundation — `GPUContext`, `BufferPool`, `detect`, generic `ShaderManager` (no domain kernels)                                                      |
 | `@danielsimonjr/mathts-tensor`         | Rank-N Float64Array-backed dense Tensor; einsum/contraction                                                                                                       |
 | `@danielsimonjr/mathts-autograd`       | Forward-mode (DualTensor) + reverse-mode (Tape) AD over Tensor                                                                                                    |
-| `@danielsimonjr/mathts-functions`      | 1,504 exports in 27 categories; typed dispatch + `evaluate()` — see `docs/reference/functions.md` / [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/) |
+| `@danielsimonjr/mathts-functions`      | 1,429 exports in 27 categories; typed dispatch + `evaluate()` — see `docs/reference/functions.md` / [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/) |
 | `@danielsimonjr/mathts-parallel`       | ComputePool; 40+ parallel ops; Int32Array bitwise dispatch                                                                                                        |
 | `@danielsimonjr/mathts-expression`     | Expression parser, compiler, sandboxed evaluator (15 node classes + `Node` base)                                                                                  |
 | `@danielsimonjr/mathts-workbook`       | `.mtsw` reactive YAML notebook runtime + CLI                                                                                                                      |
@@ -310,7 +310,7 @@ Dispatch is **measured per operation**, not a single JS → WASM → worker ladd
   keeps most kernels on JS even when loaded.
 - **WebGPU**: explicit `gpuMatmul` et al. (size gate 65,536, no `enableGpu()`);
   fused element-wise after `enableGpu()` at `GPU_MIN_ELEMENTS` (65,536); GPU FFT
-  at 262,144 (`FFT_GPU_MIN_ELEMENTS` in `functions/src/gpu/fft-gpu.ts`).
+  at 262,144 (`FFT_GPU_MIN_ELEMENTS` in `functions/src/gpu-kernels/fft-gpu.ts`).
 
 `ComputePool.shouldParallelize(n, op?)` resolves per-op thresholds via `thresholdByOp`.
 
@@ -334,7 +334,7 @@ SHA-384 integrity verification of the AS binary is enforced before instantiation
 ### WebGPU (opt-in, f32 only)
 
 `@danielsimonjr/mathts-functions` exports `gpuMatmul`, `gpuAdd`,
-`gpuTranspose`, and `gpuScale` from `functions/src/typed/gpu.ts`. Each is
+`gpuTranspose`, and `gpuScale` from `functions/src/typed/fast-paths/gpu.ts`. Each is
 `async` and falls back to CPU when no WebGPU adapter is present. WGSL has no
 f64, so these are additive exports — the existing f64 `multiply`/`transpose`
 are unaffected.
@@ -456,7 +456,7 @@ message conventions (Conventional Commits), and the pre-commit hook setup.
 | [`docs/migration-guide.md`](./docs/migration-guide.md)                                 | Migrating from mathjs v15                                                 |
 | [`docs/reference/scalar-search.md`](./docs/reference/scalar-search.md)                 | ScalarNode toolkit, Pareto selection, and search                          |
 | [`TODO.md`](./TODO.md)                                                                 | Open items and deferred decisions                                         |
-| [`docs/reference/functions.md`](./docs/reference/functions.md)                         | Full typed-function export reference (1,504 exports) with Accel column    |
+| [`docs/reference/functions.md`](./docs/reference/functions.md)                         | Full typed-function export reference (1,429 exports) with Accel column    |
 | [`docs/README.md`](./docs/README.md)                                                   | Index of every document in `docs/`                                        |
 | [`docs/getting-started.md`](./docs/getting-started.md)                                 | Install, first computations, function categories                          |
 | [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/)                          | Searchable **functions** reference (`bun run docs:site`)                  |

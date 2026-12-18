@@ -9,6 +9,11 @@
  * ratio is at or above the limit. Import from the isolated Node gate scripts
  * under the package test helpers. Limits and round counts live in
  * `wall-clock-gates.json`, not in the scripts.
+ *
+ * A gate whose noise lies between processes rather than between rounds (#2757)
+ * names `initialProcesses`, `blockProcesses` and `maxProcesses`: the runner then
+ * starts its script in that many fresh processes and decides on the per-process
+ * median ratios with the same sequential rule ({@link processDecision}).
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -228,6 +233,68 @@ export function sequentialDecision(takeRounds, p) {
 }
 
 /**
+ * Fewest processes of a replicated gate. With 7 or fewer samples the one-sided 99%
+ * sign-test bounds are the minimum and maximum or unbounded, so a single process
+ * would decide; 8 is the smallest count the gate list accepts.
+ */
+export const MIN_GATE_PROCESSES = 8;
+
+/**
+ * @typedef {object} ProcessParams
+ * @property {number} limit exclusive upper bound for the median ratio
+ * @property {number} alpha one-sided error rate of each look
+ * @property {number} initialProcesses processes before the first look (>= {@link MIN_GATE_PROCESSES})
+ * @property {number} blockProcesses processes added between looks
+ * @property {number} maxProcesses processes at the final look
+ */
+
+/**
+ * Throw a RangeError when `p` cannot drive a replicated gate.
+ * @param {ProcessParams} p
+ */
+function checkProcessParams(p) {
+  for (const key of ['initialProcesses', 'blockProcesses', 'maxProcesses']) {
+    if (!Number.isInteger(p[key]) || p[key] < 1)
+      throw new RangeError(`${key} must be an integer >= 1`);
+  }
+  if (p.initialProcesses < MIN_GATE_PROCESSES)
+    throw new RangeError(`initialProcesses must be >= ${MIN_GATE_PROCESSES}`);
+  if (p.maxProcesses < p.initialProcesses)
+    throw new RangeError('maxProcesses must be >= initialProcesses');
+}
+
+/**
+ * Decide a replicated gate: the unit of independence is the process. Each process
+ * of the gate script reports the median ratio of its own rounds; this takes such
+ * ratios in blocks and applies {@link sequentialDecision} to them, so the gate
+ * fails early only when the lower confidence bound of the across-process median
+ * reaches the limit, passes early when the upper bound is below it, and at
+ * `maxProcesses` the median decides.
+ *
+ * @param {(count: number) => number[]} takeProcesses starts `count` new processes and returns their ratios
+ * @param {ProcessParams} p
+ */
+export function processDecision(takeProcesses, p) {
+  checkProcessParams(p);
+  const { rounds, roundRatios, ...decision } = sequentialDecision(takeProcesses, {
+    limit: p.limit,
+    alpha: p.alpha,
+    initialRounds: p.initialProcesses,
+    blockRounds: p.blockProcesses,
+    maxRounds: p.maxProcesses,
+  });
+  return { ...decision, processes: rounds, processRatios: roundRatios };
+}
+
+/**
+ * True when a gate of the list runs in several processes ({@link processDecision}).
+ * @param {{ maxProcesses?: number }} gate
+ */
+export function isReplicatedGate(gate) {
+  return gate.maxProcesses !== undefined;
+}
+
+/**
  * True when the A/A control is on: the candidate arm runs the baseline function.
  * A gate must pass in this mode, whatever the machine does.
  */
@@ -341,7 +408,12 @@ const GATE_KEYS = new Set([
   'gcBetween',
   'discard',
   'selfTestScale',
+  'initialProcesses',
+  'blockProcesses',
+  'maxProcesses',
 ]);
+
+const PROCESS_KEYS = ['initialProcesses', 'blockProcesses', 'maxProcesses'];
 
 /**
  * Read and validate the gate list. Every gate is `defaults` overlaid with its
@@ -352,8 +424,12 @@ const GATE_KEYS = new Set([
  * `selfTestScale` (optional) is the candidate slowdown that the self-test
  * injects, for a gate whose real ratio is far below its limit.
  *
+ * `initialProcesses`, `blockProcesses` and `maxProcesses` (optional, all three or
+ * none) make the gate replicated: the runner decides on the median ratios of fresh
+ * processes ({@link processDecision}). A gate without them runs in one process.
+ *
  * @param {string} [path]
- * @returns {Array<SequentialParams & { name: string, script: string, needs: string[], timeoutMs: number, gcBetween: boolean, selfTestScale?: number }>}
+ * @returns {Array<SequentialParams & Partial<Omit<ProcessParams, 'limit' | 'alpha'>> & { name: string, script: string, needs: string[], timeoutMs: number, gcBetween: boolean, selfTestScale?: number }>}
  */
 export function loadGateList(path = gateConfigPath()) {
   let parsed;
@@ -406,6 +482,17 @@ export function loadGateList(path = gateConfigPath()) {
       !(Number.isFinite(gate.selfTestScale) && gate.selfTestScale > 1)
     ) {
       throw new Error(`${where}: selfTestScale must be a number greater than 1`);
+    }
+    const processKeys = PROCESS_KEYS.filter((key) => key in gate);
+    if (processKeys.length > 0) {
+      if (processKeys.length !== PROCESS_KEYS.length) {
+        throw new Error(`${where}: ${PROCESS_KEYS.join(', ')} must be set together`);
+      }
+      try {
+        checkProcessParams(gate);
+      } catch (e) {
+        throw new Error(`${where}: ${e.message}`);
+      }
     }
     return gate;
   });

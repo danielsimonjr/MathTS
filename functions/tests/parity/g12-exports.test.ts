@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import * as functions from '../../src/index.js';
+import * as internalFactories from '../../src/factories/internal.js';
 import * as core from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
 import { factory_compatBridge } from '../../src/factories/index.js';
-import { factoryScope } from '../../src/factories/scope.js';
-import type { FactoryFunction } from '../../src/utils/factory.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
+import type { FactoryFunction } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * G12 typed-package surface decisions (#1567, #1568, #1570).
@@ -160,7 +161,7 @@ const COMPAT_VARIANTS: ReadonlySet<string> = new Set([
   'createXgcd',
 ]);
 
-type LazyFactory = FactoryFunction<Record<string, unknown>, (...args: unknown[]) => unknown>;
+type LazyFactory = FactoryFunction<(...args: unknown[]) => unknown>;
 
 /** A barrel export, narrowed to the mathjs factory shape (asserted by the first test). */
 function lazyFactory(name: string): LazyFactory {
@@ -184,14 +185,12 @@ describe('G12 functions export surface (#1567, #1568, #1570)', () => {
 
   it('exports the 63 mathjs create* names as lazy factories (#1570, #1821)', () => {
     expect(A2_FACTORIES).toHaveLength(63);
-    const fns = functions as unknown as Record<string, unknown>;
     for (const [name, constructed] of A2_FACTORIES) {
-      const value = fns[name];
+      const value: unknown = Reflect.get(functions, name);
+      const constructedFn: unknown = Reflect.get(internalFactories, constructed);
       expect(typeof value, `${name} must be exported`).toBe('function');
-      expect(typeof fns[constructed], `${constructed} must stay exported`).toBe('function');
-      expect(value, `${name} must not be the constructed ${constructed}`).not.toBe(
-        fns[constructed]
-      );
+      expect(typeof constructedFn, `${constructed} must stay exported`).toBe('function');
+      expect(value, `${name} must not be the constructed ${constructed}`).not.toBe(constructedFn);
       expect((value as LazyFactory).isFactory, `${name}.isFactory`).toBe(true);
     }
   });
@@ -216,14 +215,19 @@ describe('G12 functions export surface (#1567, #1568, #1570)', () => {
   });
 
   it('each create* builds a working function from a dependency scope (#1821)', () => {
-    const fns = functions as unknown as Record<string, (...args: unknown[]) => unknown>;
     for (const [name, constructed, args] of A2_FACTORIES) {
+      const constructedFn: unknown = Reflect.get(internalFactories, constructed);
+      if (typeof constructedFn !== 'function') {
+        throw new TypeError(`Missing internal factory: ${constructed}`);
+      }
       const built = lazyFactory(name)(factoryScope);
       expect(typeof built, `${name}(scope)`).toBe('function');
-      expect(built, `${name}(scope) is a new function`).not.toBe(fns[constructed]);
+      expect(built, `${name}(scope) is a new function`).not.toBe(constructedFn);
       if (args === null) continue;
       const result = built(...args);
-      expect(result, `${name}(scope)(${JSON.stringify(args)})`).toEqual(fns[constructed](...args));
+      expect(result, `${name}(scope)(${JSON.stringify(args)})`).toEqual(
+        Reflect.apply(constructedFn, undefined, args)
+      );
       expect(result, `${name}(scope) returns a value`).toBeDefined();
     }
     expect(lazyFactory('createAbs')({ typed: factoryScope.typed })(-2)).toBe(2);

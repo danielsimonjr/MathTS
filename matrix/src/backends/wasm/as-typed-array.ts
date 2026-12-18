@@ -1,10 +1,9 @@
 /**
  * Shared AssemblyScript managed-runtime allocation for typed arrays.
  *
- * Both {@link ../WASMBackend.ts} and {@link ../WasmLoader.ts} pin a data
- * buffer, allocate a 12-byte header, and write `[dataStart, dataStart,
- * byteLength]` as little-endian u32s before constructing the JS view. Not
- * exported from the package barrel.
+ * The backend pins a data buffer, allocates a 12-byte header, and
+ * writes `[dataStart, dataStart, byteLength]` as little-endian u32s.
+ * The package barrel does not export these helpers.
  */
 
 import { allocAsHeader } from '@danielsimonjr/mathts-core/internal';

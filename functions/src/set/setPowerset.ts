@@ -1,14 +1,20 @@
-import { flatten } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import type { SetComparisonDeps } from './flatten-pair.js';
+import { flatten, factory } from '@danielsimonjr/mathts-core/internal';
 import type { MathArray, Matrix, MathNumericType } from '../../types/index.js';
 
 const name = 'setPowerset';
-const dependencies = ['typed', 'size', 'subset', 'compareNatural', 'Index'];
+const dependencies = ['typed', 'size', 'subset', 'compareNatural', 'Index'] as const;
 
 export const createSetPowerset = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed, size, subset, compareNatural, Index }) => {
+  ({
+    typed,
+    size,
+    subset,
+    compareNatural,
+    Index,
+  }: Pick<SetComparisonDeps, (typeof dependencies)[number]>) => {
     /**
      * Create the powerset of a (multi)set. (The powerset contains very possible subsets of a (multi)set.)
      * A multi-dimension array will be converted to a single-dimension array before the operation.

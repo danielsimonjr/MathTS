@@ -2,8 +2,9 @@
  * Frozen snapshot of `functions/src/utils/collection.ts` as it stood at the commit
  * BEFORE the Bucket B slice 2 redirect. See `functions-array-original.ts`'s header.
  */
-import { isCollection, isMatrix } from '../../../src/utils/is.js';
-import { DimensionError } from '../../../src/error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsCollection as isCollection } from '@danielsimonjr/mathts-core/factory-substrate';
+import { isMatrix } from '../../../src/shared/is.js';
 import {
   arraySize,
   deepMap as arrayDeepMap,

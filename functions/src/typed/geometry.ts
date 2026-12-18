@@ -15,9 +15,12 @@ import {
   matrixVector,
   vectorResult,
   type OutputMatrix,
-} from './vector-transform.js';
-import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+} from '../shared/vector-transform.js';
+import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import {
   mathTyped,
   divideByScale,
@@ -188,7 +191,7 @@ export function polygonArea(verticesInput: NativeMatrixInput<number[][]>): f64 {
  *
  * Internal, WASM-sort-accelerated 2-D hull. The public, structured hull API
  * (indices + area/volume, 2-D and 3-D) is `convexHull` in
- * `../geometry/hull.ts`.
+ * `../geometry/hulls-tessellation/hull.ts`.
  *
  * @param pointsInput - Array of [x, y] points
  * @returns Convex hull vertices (coordinates) in CCW order

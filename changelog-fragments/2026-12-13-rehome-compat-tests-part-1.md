@@ -1,0 +1,3 @@
+### Changed
+
+- Re-home 139 `compat/tests` files to mirror the `compat/src` concern folders: the BigNumber tests move into `compat/tests/bignumber/` (`arithmetic-and-rounding/`, `constructor-and-config/`, `format/`, `holes/`, `operations-and-dispatch/`, `powers/`, `statics/`, `trig-and-functions/`), the Complex tests into `compat/tests/complex/` (and `trig-and-branch-cuts/`), and the dispatch tests into `compat/tests/dispatch/` (`collections-and-reductions/`, `integer-and-rounding/`, `operators-and-broadcast/`). Only import specifiers and path strings change; no file is renamed and the suite runs the same tests (#2757 PR #17).

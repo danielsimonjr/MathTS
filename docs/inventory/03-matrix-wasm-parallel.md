@@ -10,9 +10,9 @@
 
 ### WASMBackend
 
-- File: `matrix/src/backends/WASMBackend.ts` (886 lines)
+- File: `matrix/src/backends/wasm/WASMBackend.ts` (1,166 lines)
 - Methods: `add`, `subtract`, `multiplyElementwise`, `divideElementwise`, `scale`, `multiply`, `transpose`, `dot`, `sum`, `sumAxis`, `norm`, `negate`, `abs`, `isAvailable`, `initialize`, `luDecomposition`, `luDecompositionJS`, `qrDecomposition`, `qrDecompositionJS`, `choleskyDecomposition`, `choleskyDecompositionJS`, `inverse`, `inverseJS`, `determinantWasm`, `determinantJS`, `getConfig`, `updateConfig`, `getFeatures`, `shouldUseWasm`, `createWASMBackend`, `doInitialize`
-- Status: Real — uses `WasmLoader` to allocate memory and call SIMD-capable WASM functions; JS fallbacks for all decompositions
+- Status: Real — loads the AssemblyScript binary directly (`loadAsModule`, which verifies the SHA-384 manifest first) and calls its WASM functions; JS fallbacks for all decompositions
 - Activation threshold: >1,000 elements (default)
 
 ### GPUBackend / GPUMatrixBackend
@@ -39,16 +39,6 @@
   - GPU: >= 100,000 elements
   - Operation-specific override: decomposition WASM at 100 elements, GPU at 10,000 elements
 - Adaptive tuning: samples runtime performance, adjusts WASM/GPU thresholds dynamically; GPU threshold floor at 1,000 elements
-
-### MatrixWasmBridge
-
-- File: `matrix/src/backends/MatrixWasmBridge.ts` (851 lines)
-- Methods: `init`, `configure`, `cleanup`, `multiply`, `multiplyWasm`, `multiplyJS`, `eigsSymmetric`, `eigsSymmetricWasm`, `eigsSymmetricJS`, `fft`, `fftWasm`, `sqrtm`, `sqrtmWasm`, `sqrtmJS`, `expm`, `expmWasm`, `expmJS`, `luDecomposition`, `luDecompositionWasm`, `luDecompositionJS`, `inverse` (2x2, 3x3 variants), `cond1`, `cond1Wasm`, `cond1JS`, `condInf`, `condInfWasm`, `condInfJS`, `getCapabilities`, `operations`
-
-### WasmLoader
-
-- File: `matrix/src/backends/WasmLoader.ts` (1,070 lines)
-- Methods: `load`, `loadModule`, `loadBrowserWasm`, `loadNodeWasm`, `getInstance`, `getModule`, `getCompiledModule`, `isLoaded`, `isPrecompiled`, `precompile`, `allocateFloat64Array`, `allocateFloat64ArrayEmpty`, `allocateInt32Array`, `allocateInt32ArrayEmpty`, `free`, `release`, `collect`, `getFromPool`, `clearPool`, `getPoolStats`, `getImports`, `getDefaultWasmPath`, `getLoadingMetrics`, `initWasm`, `reset`
 
 ---
 
@@ -193,11 +183,12 @@ Exports: `WorkerPool`
 - `parallelForEach`, `parallelSome`, `parallelEvery`, `parallelCount`
 - Type: `MapOptions`
 
-### ParallelMatrix (`parallel/src/ParallelMatrix.ts`, 269 lines)
+### Parallel matrix operations (`matrix/src/parallel-matrix.ts`, 1078 lines)
 
-Exports: `ParallelMatrix`, `MatrixData`, `ParallelConfig`
+The unexported `ParallelMatrix` class (`parallel/src/ParallelMatrix.ts`) and its `MatrixData` and `ParallelConfig` types were removed (#2757 PR #52). The kept matrix-side API lives in `matrix/src/parallel-matrix.ts`.
 
-- Matrix wrapper that auto-selects parallel execution
+- Typed-function `parallel*` operations on `Float64Array` matrices that run through the `ComputePool` worker infrastructure (for example `parallelMatrix`, `parallelMatrixMultiply`, `parallelMatrixAdd`)
+- `initializeParallelMatrix` / `terminateParallelMatrix` — initialize and terminate the shared compute pool
 
 ### Chunking Strategies (`parallel/src/strategies/chunk.ts`, 386 lines)
 
@@ -230,4 +221,4 @@ Exports: `ParallelMatrix`, `MatrixData`, `ParallelConfig`
 ### Workers
 
 - `parallel/src/workers/compute.worker.ts` (255 lines) — web worker entry point
-- `parallel/src/matrix.worker.ts` (135 lines) — matrix-specific worker entry
+- `packages/workerpool/src/worker.ts` — worker entry built as `@danielsimonjr/mathts-workerpool/worker` (`parallel/src/matrix.worker.ts` was removed with `ParallelMatrix`, #2757 PR #52)

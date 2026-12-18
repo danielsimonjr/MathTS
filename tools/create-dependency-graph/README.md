@@ -19,7 +19,16 @@ bun run docs:deps
 
 # Or run the entry directly
 bun tools/create-dependency-graph/create-dependency-graph.ts --root=.
+
+# Or build a standalone executable (from tools/create-dependency-graph, after `npm ci`)
+npm run build:exe         # dist/create-dependency-graph.exe (node22-win-x64)
+npm run build:exe:linux   # dist/create-dependency-graph (node22-linux-x64)
+dist/create-dependency-graph --root=<repo root>
 ```
+
+`build:exe` first bundles the source and `js-yaml` into `dist/create-dependency-graph.cjs`
+with esbuild (`npm run build:bundle`), then packs that file with pkg; see
+[`tools/README.md`](../README.md#standalone-executables-buildexe).
 
 **Output:** (the repository does not commit these files; `.gitignore` names each of them.
 `docs:deps` needs `functions/dist/wasm/mathts-as.wasm`, so run `bun run build` first:

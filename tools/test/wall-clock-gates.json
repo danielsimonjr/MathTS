@@ -88,6 +88,9 @@
       "name": "compat-add",
       "script": "compat/tests/helpers/compat-add-perf-gate.mjs",
       "limit": 2.0,
+      "initialProcesses": 8,
+      "blockProcesses": 4,
+      "maxProcesses": 24,
       "needs": ["compat/dist/index.js"]
     },
     {

@@ -32,9 +32,9 @@ There is one active code graph. Every file is reachable from a package `src/inde
 
 ## Packages
 
-The monorepo has **24 npm packages**. The 14 primary packages are listed below;
-the other 10 are thin re-export leaf packages (`parser`, `ast`, `evaluator`,
-`units`, `numbers`, `linalg`, `arithmetic`, `trigonometry`, `statistics`,
+The monorepo has **24 npm packages**. The 16 primary packages are listed below;
+the other 8 are thin re-export leaf packages (`parser`, `ast`, `evaluator`,
+`units`, `numbers`, `linalg`, `statistics`,
 `signal`) — see `ARCHITECTURE.md`. AssemblyScript (`assembly/`) is the sole WASM
 toolchain. The Active Files column counts the `src/` files of each package, per
 `dependency-graph.json`; regenerate with `npm run docs:deps:full`.
@@ -42,32 +42,33 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | Package                                   | Description                                                  | Active Files |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------ |
 | `@danielsimonjr/mathts-typed-function`    | Type dispatch system (forked)                                | 1            |
-| `@danielsimonjr/mathts-workerpool`        | Worker pool management (forked)                              | 6            |
-| `@danielsimonjr/mathts-gpu`               | Shared WebGPU device, buffer pool and shader manager         | 8            |
-| `@danielsimonjr/mathts-core`              | Types, typed-function, factory, seeded RNG                   | 48           |
-| `@danielsimonjr/mathts-matrix`            | DenseMatrix, SparseMatrix, backends                          | 45           |
-| `@danielsimonjr/mathts-tensor`            | Rank-N Float64Array-backed dense Tensor (einsum/contraction) | 21           |
-| `@danielsimonjr/mathts-autograd`          | Forward + reverse-mode automatic differentiation over Tensor | 6            |
-| `@danielsimonjr/mathts-functions`         | Math functions via typed dispatch                            | 478          |
-| `@danielsimonjr/mathts-parallel`          | ComputePool, WebWorker operations                            | 14           |
-| `@danielsimonjr/mathts-expression`        | Parser/compiler/evaluator (fully functional)                 | 477          |
-| `@danielsimonjr/mathts-plot`              | Headless SVG 2D/3D plotting for MathTS                       | 21           |
+| `@danielsimonjr/mathts-workerpool`        | Worker pool management (forked)                              | 13           |
+| `@danielsimonjr/mathts-gpu`               | Shared WebGPU device, buffer pool and shader manager         | 9            |
+| `@danielsimonjr/mathts-core`              | Types, typed-function, factory, seeded RNG                   | 160          |
+| `@danielsimonjr/mathts-matrix`            | DenseMatrix, SparseMatrix, backends                          | 72           |
+| `@danielsimonjr/mathts-tensor`            | Rank-N Float64Array-backed dense Tensor (einsum/contraction) | 23           |
+| `@danielsimonjr/mathts-autograd`          | Forward + reverse-mode automatic differentiation over Tensor | 7            |
+| `@danielsimonjr/mathts-arithmetic`        | Typed arithmetic and factories                               | 109          |
+| `@danielsimonjr/mathts-trigonometry`      | Typed trigonometry and factories                             | 33           |
+| `@danielsimonjr/mathts-functions`         | Math functions via typed dispatch                            | 424          |
+| `@danielsimonjr/mathts-parallel`          | ComputePool, WebWorker operations                            | 16           |
+| `@danielsimonjr/mathts-expression`        | Parser/compiler/evaluator (fully functional)                 | 492          |
+| `@danielsimonjr/mathts-plot`              | Headless SVG 2D/3D plotting for MathTS                       | 22           |
 | `@danielsimonjr/mathts-workbook`          | .mtsw notebook runtime + CLI                                 | 25           |
-| `@danielsimonjr/mathts-compat`            | mathjs compatibility shim                                    | 3            |
-| `@danielsimonjr/mathts-wasm` (`assembly`) | WASM backend (AssemblyScript) — sole WASM toolchain          | 27           |
+| `@danielsimonjr/mathts-compat`            | mathjs compatibility shim                                    | 178          |
+| `@danielsimonjr/mathts-wasm` (`assembly`) | WASM backend (AssemblyScript) — sole WASM toolchain          | 29           |
 
 Versions are not listed here. Each package's `package.json` gives its version.
 
 ## Single Active Code Graph
 
-MathTS is **one active code graph**. Every file is reachable from a package
-`src/index.ts`. The `src/` tree of every workspace package has 1,269 files and
-0 unused files, per `dependency-graph.json` (regenerate with `npm run docs:deps:full`).
+MathTS is **one active code graph**. Package roots and internal entry points supply the
+graph roots. Run `bun run docs:deps` for current reachability counts.
 The mathjs-derived factories are wired into the graph via
 `functions/src/factories/index.ts`. Highlights:
 
 - **3 numeric types**: Complex (83 methods), Fraction (61 methods), BigNumber (96 methods including 22 math functions)
-- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) holds 40 files, including `factorization/`. They span arithmetic, trigonometry, statistics, signal, special, distributions, combinatorics, geometry, algebra, CAS, hypothesis tests, numeric/optimization, bitwise, relational, and set domains.
+- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) includes `factorization/`. Its barrels re-export arithmetic and trigonometry. Local modules span statistics, signal, special, distributions, combinatorics, geometry, algebra, CAS, hypothesis tests, numeric/optimization, bitwise, relational, and set domains.
 - **mathjs factory layer**: the mathjs-derived factory functions are wired into the graph via `functions/src/factories/index.ts` (reachable from `functions/src/index.ts`).
 - **Matrix system**: DenseMatrix / SparseMatrix methods and public `lu`/`qr`/`cholesky` stay JS; WASM GEMM is `backendManager` (GPU is opt-in, not registered)
 - **Parallel**: ComputePool with 40+ parallel operations
@@ -75,12 +76,12 @@ The mathjs-derived factories are wired into the graph via
 
 ### ScalarNode toolkit, batch compile, and Pareto front (Sprint 1R)
 
-- **`expression/src/scalar-structure.ts`**: `forEachScalar`, `mapScalar`, `scalarSize`, `scalarDepth`, `scalarComplexity`, `scalarSymbols`, `scalarCanonical`, `scalarCanonicalKey`, `scalarEquals`, and `ScalarComplexityWeights` — canonical keys (`+`/`*` flattening; `a-b` → `a+(-1)*b`; `a/b` → `a*b^-1`; no constant-fold of `^`).
-- **`functions/src/scalar-compile.ts`**: `compileScalar` builds a register tape over column `Float64Array`s with a per-row `valid` mask; `compileScalarGradient` reuses that tape with one forward lane per fitted parameter for exact ∂f/∂param batch values; no `eval` / `new Function`; does not load WASM.
-- **`functions/src/fit-scalar.ts`**: `fitScalarParameters` fits `ScalarNode` parameters to columnar data via `levenbergMarquardt`, `bfgs`, or `nelderMead`, using `compileScalarGradient` for residuals and (for `l2`) standard errors from \((J^\top J)^{-1}\sigma^2\); does not load WASM.
-- **`functions/src/scalar-node-bridge.ts`**: `scalarToNode`, `nodeToScalar`, `simplifyScalar`, and `scalarToTex` convert between `ScalarNode` and wired expression nodes via the factory `ConstantNode` / `SymbolNode` / `OperatorNode` / `FunctionNode` classes and `simplify` / `Node.toTex` (no formula string).
-- **`functions/src/pareto-front.ts`**: `paretoFront`, `scoreFront`, `selectFrontModel` (not `paretoDist`).
-- **`functions/src/numeric-equivalence.ts`**: `numericallyEquivalent` samples with `SeededRng.next`, evaluates both trees via `compileScalar`, compares with core `nearlyEqual`; a `consistent` verdict is evidence, not proof.
+- **`expression/src/scalar-tree/scalar-structure.ts`**: `forEachScalar`, `mapScalar`, `scalarSize`, `scalarDepth`, `scalarComplexity`, `scalarSymbols`, `scalarCanonical`, `scalarCanonicalKey`, `scalarEquals`, and `ScalarComplexityWeights` — canonical keys (`+`/`*` flattening; `a-b` → `a+(-1)*b`; `a/b` → `a*b^-1`; no constant-fold of `^`).
+- **`functions/src/scalar/scalar-compile.ts`**: `compileScalar` builds a register tape over column `Float64Array`s with a per-row `valid` mask; `compileScalarGradient` reuses that tape with one forward lane per fitted parameter for exact ∂f/∂param batch values; no `eval` / `new Function`; does not load WASM.
+- **`functions/src/scalar/fit-scalar.ts`**: `fitScalarParameters` fits `ScalarNode` parameters to columnar data via `levenbergMarquardt`, `bfgs`, or `nelderMead`, using `compileScalarGradient` for residuals and (for `l2`) standard errors from \((J^\top J)^{-1}\sigma^2\); does not load WASM.
+- **`functions/src/scalar/scalar-node-bridge.ts`**: `scalarToNode`, `nodeToScalar`, `simplifyScalar`, and `scalarToTex` convert between `ScalarNode` and wired expression nodes via the factory `ConstantNode` / `SymbolNode` / `OperatorNode` / `FunctionNode` classes and `simplify` / `Node.toTex` (no formula string).
+- **`functions/src/scalar/pareto-front.ts`**: `paretoFront`, `scoreFront`, `selectFrontModel` (not `paretoDist`).
+- **`functions/src/scalar/numeric-equivalence.ts`**: `numericallyEquivalent` samples with `SeededRng.next`, evaluates both trees via `compileScalar`, compares with core `nearlyEqual`; a `consistent` verdict is evidence, not proof.
 
 ### Beyond the mathjs API surface
 
@@ -111,21 +112,20 @@ Categories (examples, not exhaustive):
 MathTS has JS and WASM matrix backends via `BackendManager`, plus separate opt-in
 WebGPU paths in `@danielsimonjr/mathts-functions` / `@danielsimonjr/mathts-gpu`:
 
-| Backend             | Source                             | Status                | Description                                                                                                                                 |
-| ------------------- | ---------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| JavaScript          | `matrix/src/backends/JSBackend.ts` | Always available      | Pure TypeScript fallback                                                                                                                    |
-| AssemblyScript WASM | `assembly/`                        | **Sole WASM backend** | counts in `wasm-pairing.md` (generated); SIMD where measured                                                                                |
-| WebGPU (opt-in)     | `gpu/src/`, `functions/src/gpu/`   | Per-kernel f32 gates  | Fused ops: `enableGpu()` + `GPU_MIN_ELEMENTS` (65,536); GPU FFT: 262,144; explicit `gpuMatmul` without `enableGpu()` — not `BackendManager` |
+| Backend             | Source                                   | Status                | Description                                                                                                                                 |
+| ------------------- | ---------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| JavaScript          | `matrix/src/backends/JSBackend.ts`       | Always available      | Pure TypeScript fallback                                                                                                                    |
+| AssemblyScript WASM | `assembly/`                              | **Sole WASM backend** | counts in `wasm-pairing.md` (generated); SIMD where measured                                                                                |
+| WebGPU (opt-in)     | `gpu/src/`, `functions/src/gpu-kernels/` | Per-kernel f32 gates  | Fused ops: `enableGpu()` + `GPU_MIN_ELEMENTS` (65,536); GPU FFT: 262,144; explicit `gpuMatmul` without `enableGpu()` — not `BackendManager` |
 
 The AssemblyScript backend compiles `assembly/src/` (27 `.ts` sources per
 `wasm-pairing.md`) to a single `mathts-as.wasm` binary,
 bundled into both `matrix/dist/wasm/` and `functions/dist/wasm/`. There is no
 backend-selection step — AssemblyScript is the sole WASM toolchain.
 
-`matrix/src/backends/WASMBackend.ts` is the sole WASM matrix backend and handles
+`matrix/src/backends/wasm/WASMBackend.ts` is the sole WASM matrix backend and handles
 automatic JS-vs-WASM selection based on per-operation size thresholds.
-`matrix/src/backends/WasmLoader.ts` loads the AssemblyScript binary
-(`mathts-as.wasm`) and manages a memory pool using the AS managed allocator.
+The backend loads `mathts-as.wasm` directly and uses the AssemblyScript managed allocator.
 
 ## Technology Stack
 
@@ -156,18 +156,18 @@ math.add(1, 2);
 
 ## Current Status
 
-| Package    | Status      | Notes                                                                                                                                                                                                                                                     |
-| ---------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core       | Stable      | Types with full method sets, factory, typed dispatch                                                                                                                                                                                                      |
-| Matrix     | Stable      | Dense/Sparse; `BackendManager` registers JS + WASM only (`register-backends.ts`); GPU via explicit opt-in paths                                                                                                                                           |
-| Tensor     | Active      | Rank-N Float64Array-backed dense Tensor with einsum/contraction                                                                                                                                                                                           |
-| Autograd   | Active      | Forward + reverse-mode automatic differentiation over Tensor                                                                                                                                                                                              |
-| Functions  | Active      | typed dispatch (`typed/`, 40 files) plus the mathjs factory layer, all in one live graph (arithmetic, trig, stats, signal, special, distributions, combinatorics, geometry, algebra, CAS, graph theory, hypothesis tests, numerical/optimizers, and more) |
-| Parallel   | Active      | ComputePool, 57 named operations (`OpName`), 7 threshold categories                                                                                                                                                                                       |
-| Workbook   | Active      | YAML parsing, dep graphs, executor; `executeCode()` evaluates cells via `evaluate()` from functions                                                                                                                                                       |
-| Expression | Active      | Parser (15 node classes), compiler, and evaluator fully functional; sandbox-hardened                                                                                                                                                                      |
-| Compat     | Active      | mathjs-compatible shims wired to real implementations                                                                                                                                                                                                     |
-| Assembly   | **Primary** | Sole WASM backend — export counts in `wasm-pairing.md` (generated); `matrix` SIMD matmul via `backendManager` (public `DenseMatrix.multiply` / `lu`/`qr`/`cholesky` stay JS); `functions` kernels (AS → JS dispatch)                                      |
+| Package    | Status      | Notes                                                                                                                                                                                                                                           |
+| ---------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core       | Stable      | Types with full method sets, factory, typed dispatch                                                                                                                                                                                            |
+| Matrix     | Stable      | Dense/Sparse; `BackendManager` registers JS + WASM only (`register-backends.ts`); GPU via explicit opt-in paths                                                                                                                                 |
+| Tensor     | Active      | Rank-N Float64Array-backed dense Tensor with einsum/contraction                                                                                                                                                                                 |
+| Autograd   | Active      | Forward + reverse-mode automatic differentiation over Tensor                                                                                                                                                                                    |
+| Functions  | Active      | typed dispatch (`typed/`) plus the mathjs factory layer, all in one live graph (arithmetic, trig, stats, signal, special, distributions, combinatorics, geometry, algebra, CAS, graph theory, hypothesis tests, numerical/optimizers, and more) |
+| Parallel   | Active      | ComputePool, 57 named operations (`OpName`), 7 threshold categories                                                                                                                                                                             |
+| Workbook   | Active      | YAML parsing, dep graphs, executor; `executeCode()` evaluates cells via `evaluate()` from functions                                                                                                                                             |
+| Expression | Active      | Parser (15 node classes), compiler, and evaluator fully functional; sandbox-hardened                                                                                                                                                            |
+| Compat     | Active      | mathjs-compatible shims wired to real implementations                                                                                                                                                                                           |
+| Assembly   | **Primary** | Sole WASM backend — export counts in `wasm-pairing.md` (generated); `matrix` SIMD matmul via `backendManager` (public `DenseMatrix.multiply` / `lu`/`qr`/`cholesky` stay JS); `functions` kernels (AS → JS dispatch)                            |
 
 ## Integration Status
 
@@ -201,5 +201,5 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | Claim                | Value | Source                                                                                                       |
 | -------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules         | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| runtimeCircularDeps  | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| typeOnlyCircularDeps | 2     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| runtimeCircularDeps  | 1     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| typeOnlyCircularDeps | 4     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |

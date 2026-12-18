@@ -2,7 +2,7 @@
  * Shared sweep driver for the Complex accuracy tests (#1847, #1852): evaluates a `Complex` method
  * on a grid of inputs and measures each part against the high-precision reference, in ulps.
  */
-import { Complex } from '../../src/types/complex.js';
+import { Complex } from '../../src/types/complex/complex.js';
 import { toNumber, ulpError } from './bigfloat.js';
 import { fromParts, precisionFor, type RefComplex } from './complex-reference.js';
 

@@ -31,7 +31,7 @@ root:
    consumers use (no DI bootstrapping needed).
 
 > The package also exports a default-instance `parse`, `evaluate` and `compileExpression`
-> (`expression/src/evaluator/index.ts`, `expression/src/default-instance.ts`) that use
+> (`expression/src/evaluator/index.ts`, `expression/src/evaluator/default-instance.ts`) that use
 > `defaultMathScope`; `evaluate('2+3')` returns `5`. The factory-built `parse` and the
 > `createEvaluate` / `compileExpression` builders take an explicit parser and scope, and
 > the factory-injected names need a host to bootstrap them.
@@ -39,9 +39,9 @@ root:
 ## Security Sandbox
 
 String property and method access in the compiler routes through helpers in
-`expression/src/utils/customs.ts` (`getSafeProperty`, `setSafeProperty`,
+`expression/src/sandbox/customs.ts` (`getSafeProperty`, `setSafeProperty`,
 `getSafeMethod` — internal, not package exports). They block prototype pollution
-and ghosted methods. `isSafeMethod` (`expression/src/utils/customs.ts:172`) refuses a name
+and ghosted methods. `isSafeMethod` (`expression/src/sandbox/customs.ts:172`) refuses a name
 that starts with `_` (line 175), a ghosted method (own property shadowing a prototype method),
 and a name on `Object.prototype` or `Function.prototype`. Two receivers are checked before the
 sandbox-receiver test: a `toString` on an expression-defined function (`customs.ts:176-182`),
@@ -63,9 +63,9 @@ If `math.subset` is present (the functions-wired evaluator), indexing goes throu
 `getSafeProperty`. Do not add unguarded string `obj[name]` reads elsewhere in
 `expression/src/`.
 
-Regression-guarded by `expression/tests/security/sandbox.test.ts`.
+Regression-guarded by `expression/tests/sandbox/sandbox.test.ts`.
 
-**Expression size and depth caps** (constants in `expression/src/limits.ts`, not exported
+**Expression size and depth caps** (constants in `expression/src/sandbox/limits.ts`, not exported
 from the package root and not wired to `ConfigOptions`):
 
 | Limit                   | Value                  | Failure                                                                                         |
@@ -77,7 +77,7 @@ from the package root and not wired to `ConfigOptions`):
 
 An object literal key `__proto__` in user text creates no key: `{__proto__: 1}` evaluates to `{}`.
 Hand-built `ObjectNode` values use the same `setSafeProperty` checks in `map` and
-`clone`. Regression-guarded by `expression/tests/security/limits.test.ts`.
+`clone`. Regression-guarded by `expression/tests/sandbox/limits.test.ts`.
 
 A **second, independent** layer is `evaluator/evaluate.ts`'s `validateAst` — an
 AST-shape rejection before compile (see [`createEvaluate`](#compilation--evaluation)).
@@ -115,7 +115,7 @@ is the `MathNode` type alias.
 
 `createNode` (dep: `mathWithTransform`) returns a base class meant to be subclassed for custom AST
 nodes. A minimal child-plus-tag subclass exercises `isNode`, `forEach`, `map`, `traverse`, `clone`,
-`toJSON`, and `_toString`; the pin is `expression/tests/node-extension.test.ts`.
+`toJSON`, and `_toString`; the pin is `expression/tests/node/node-extension.test.ts`.
 
 Instance methods:
 
@@ -190,7 +190,7 @@ forbidden-function blocklist: `import`, `createUnit`, `evaluate`, `parse`,
 
 ## Operators & Precedence
 
-`expression/src/operators.ts`:
+`expression/src/node/operators.ts`:
 
 | Export              | Signature                                                 | Description                                       |
 | ------------------- | --------------------------------------------------------- | ------------------------------------------------- |

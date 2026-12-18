@@ -6,32 +6,38 @@
  * @packageDocumentation
  */
 
-export * from './types.js';
+export * from './factory/types.js';
 export type { MathNode, StringOptions } from './node/Node.js';
-export * from './keywords.js';
-export * from './operators.js';
-export * from './parse.js';
-export * from './Parser.js';
-export { createParser } from './function/parser.js';
-export * from './Help.js';
+export type { ParseOptions } from './parsing/parse.js';
+export * from './parsing/keywords.js';
+export * from './node/operators.js';
+export * from './parsing/parse.js';
+export * from './parsing/Parser.js';
+export { createParser } from './parsing/parser-factory.js';
+export * from './help/Help.js';
 export { embeddedDocs } from './embeddedDocs/embeddedDocs.js';
 // The mathjs name for the embedded-docs map (#1569): same object as `embeddedDocs`.
 export { embeddedDocs as docs } from './embeddedDocs/embeddedDocs.js';
 // The canonical block-result and node classes (#1567, #1571), in addition to the
-// `create<X>` factories. `Parser` comes from the `./Parser.js` barrel above.
-export { ResultSet } from './ResultSet.js';
-export type { ResultSetJSON } from './ResultSet.js';
+// `create<X>` factories. `Parser` comes from the `./parsing/Parser.js` barrel above.
+export { ResultSet } from './evaluator/ResultSet.js';
+export type { ResultSetJSON } from './evaluator/ResultSet.js';
 export * from './node/classes.js';
 export * from './compiler/index.js';
 export * from './evaluator/index.js';
-export { defaultMathScope } from './default-instance.js';
-export { EXPRESSION_SCOPE_OMIT } from './default-math-scope.js';
+export { defaultMathScope } from './evaluator/default-instance.js';
+export { EXPRESSION_SCOPE_OMIT } from './evaluator/default-math-scope.js';
 
 // MathML serialization (alongside node .toTex()/.toHTML()): `toMathML` is a
 // per-node method; these are the helpers to wrap a node's fragment in a <math>
 // document / report a parse error. (Document/chart/markdown rendering lives in
 // the workbook package, where the .mtsw document model is.)
-export { mathMLDocument, mathMLError, escapeMathML, toMathMLSymbol } from './utils/mathml.js';
+export {
+  mathMLDocument,
+  mathMLError,
+  escapeMathML,
+  toMathMLSymbol,
+} from './node/serialization/mathml.js';
 
 // Node constructors (for bootstrapping parse outside the expression package)
 export { createNode } from './node/Node.js';
@@ -52,8 +58,8 @@ export { createRelationalNode } from './node/RelationalNode.js';
 export { createSymbolNode } from './node/SymbolNode.js';
 // One public entry for the shared string-index helpers. functions subset
 // imports getStringSubset from this barrel (functions → expression is allowed).
-export { getStringSubset, setStringSubset } from './node/utils/stringSubset.js';
-export type { IndexLike } from './node/utils/stringSubset.js';
+export { getStringSubset, setStringSubset } from './node/subset/stringSubset.js';
+export type { IndexLike } from './node/subset/stringSubset.js';
 
 // Scalar expression trees; callers build nodes directly (no formula string).
 export {
@@ -61,14 +67,14 @@ export {
   SCALAR_FUNCTIONS,
   SCALAR_FUNCTION_LOWERING,
   ScalarBuildError,
-} from './scalar-builder.js';
+} from './scalar-tree/scalar-builder.js';
 export type {
   LoweredScalarFn,
   ScalarBuilder,
   ScalarFunctionName,
   ScalarNode,
   ScalarOperator,
-} from './scalar-builder.js';
+} from './scalar-tree/scalar-builder.js';
 export {
   forEachScalar,
   mapScalar,
@@ -79,10 +85,14 @@ export {
   scalarCanonical,
   scalarCanonicalKey,
   scalarEquals,
-} from './scalar-structure.js';
-export type { ScalarComplexityWeights } from './scalar-structure.js';
-export { enumerateScalars, scalarGrammarAccepts } from './scalar-enumerate.js';
-export type { EnumerationBudget, EnumerationStop, ScalarGrammar } from './scalar-enumerate.js';
+} from './scalar-tree/scalar-structure.js';
+export type { ScalarComplexityWeights } from './scalar-tree/scalar-structure.js';
+export { enumerateScalars, scalarGrammarAccepts } from './scalar-tree/scalar-enumerate.js';
+export type {
+  EnumerationBudget,
+  EnumerationStop,
+  ScalarGrammar,
+} from './scalar-tree/scalar-enumerate.js';
 
 // Expression-language transforms (1-based indices/dims, lazy logical operators).
 // Each factory takes its base function as an injected dependency; hosts assemble

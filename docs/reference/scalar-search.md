@@ -4,22 +4,22 @@ MathTS ships a **ScalarNode** toolkit: build trees with `createScalarBuilder` (`
 
 ## Export surface
 
-| Area          | Home                                                                                                     | Exports                                                                                                                                                                                                                             |
-| ------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Structure     | `expression/src/scalar-structure.ts`                                                                     | `forEachScalar`, `mapScalar`, `scalarSize`, `scalarDepth`, `scalarComplexity`, `scalarSymbols`, `scalarCanonical`, `scalarCanonicalKey`, `scalarEquals`, `ScalarComplexityWeights`                                                  |
-| Batch and fit | `functions/src/scalar-compile.ts`, `functions/src/fit-scalar.ts`                                         | `compileScalar`, `compileScalarGradient`, `fitScalarParameters`                                                                                                                                                                     |
-| Bridge        | `functions/src/scalar-node-bridge.ts`                                                                    | `scalarToNode`, `nodeToScalar`, `simplifyScalar`, `scalarToTex`                                                                                                                                                                     |
-| Front         | `functions/src/pareto-front.ts`, `functions/src/front-export.ts`                                         | `paretoFront`, `scoreFront`, `selectFrontModel`, `frontToLatexTable`, `frontToJson`                                                                                                                                                 |
-| Compare       | `functions/src/numeric-equivalence.ts`                                                                   | `numericallyEquivalent` (`consistent` is evidence, not proof)                                                                                                                                                                       |
-| Dimension     | `functions` scalar-dimension modules, `core/src/types/si-dimension-vector.ts`                            | `inferScalarDimension`, `solveParameterDimensions`, `unitToRationalDimension`, `SiDimensionVector` of seven `Fraction`s in BIPM order `[L, M, T, I, Θ, N, J]`                                                                       |
-| Search        | `expression/src/scalar-enumerate.ts`, `functions/src/scalar-mutate.ts`, `functions/src/scalar-search.ts` | `enumerateScalars`, the mutation operators, `searchScalars`, `runScalarSearch`                                                                                                                                                      |
-| Units         | `core/src/types/unit/unit-table.ts`, `Unit.ts`                                                           | Supplementary units and spellings in the unit table (`nat`, `percent`, `ppm`, `ppb`, `d` as day, `Angstrom`, cycle rates, exact scales, the ISO 80000 solidus). Storage `bit` stays 8 per byte, not an information bit of `ln2` nat |
+| Area          | Home                                                                                                                               | Exports                                                                                                                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Structure     | `expression/src/scalar-tree/scalar-structure.ts`                                                                                   | `forEachScalar`, `mapScalar`, `scalarSize`, `scalarDepth`, `scalarComplexity`, `scalarSymbols`, `scalarCanonical`, `scalarCanonicalKey`, `scalarEquals`, `ScalarComplexityWeights`                                                  |
+| Batch and fit | `functions/src/scalar/scalar-compile.ts`, `functions/src/scalar/fit-scalar.ts`                                                     | `compileScalar`, `compileScalarGradient`, `fitScalarParameters`                                                                                                                                                                     |
+| Bridge        | `functions/src/scalar/scalar-node-bridge.ts`                                                                                       | `scalarToNode`, `nodeToScalar`, `simplifyScalar`, `scalarToTex`                                                                                                                                                                     |
+| Front         | `functions/src/scalar/pareto-front.ts`, `functions/src/support/front-export.ts`                                                    | `paretoFront`, `scoreFront`, `selectFrontModel`, `frontToLatexTable`, `frontToJson`                                                                                                                                                 |
+| Compare       | `functions/src/scalar/numeric-equivalence.ts`                                                                                      | `numericallyEquivalent` (`consistent` is evidence, not proof)                                                                                                                                                                       |
+| Dimension     | `functions` scalar-dimension modules, `core/src/types/unit/si-dimension-vector.ts`                                                 | `inferScalarDimension`, `solveParameterDimensions`, `unitToRationalDimension`, `SiDimensionVector` of seven `Fraction`s in BIPM order `[L, M, T, I, Θ, N, J]`                                                                       |
+| Search        | `expression/src/scalar-tree/scalar-enumerate.ts`, `functions/src/scalar/scalar-mutate.ts`, `functions/src/scalar/scalar-search.ts` | `enumerateScalars`, the mutation operators, `searchScalars`, `runScalarSearch`                                                                                                                                                      |
+| Units         | `core/src/types/unit/unit-table.ts`, `Unit.ts`                                                                                     | Supplementary units and spellings in the unit table (`nat`, `percent`, `ppm`, `ppb`, `d` as day, `Angstrom`, cycle rates, exact scales, the ISO 80000 solidus). Storage `bit` stays 8 per byte, not an information bit of `ln2` nat |
 
 `searchScalars` is the shipped evolutionary driver over `ScalarNode` trees; it is not extended here. The expansion contract is [`docs/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md`](../plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md). This page stays the record of the shipped surface.
 
 ## Running a search
 
-The walkthrough below fits the planted law `x^2 + x` from 20 samples on `[-1, 1]`. The tree is built with `createScalarBuilder` (a formula string is rejected), the data column is generated from that same tree, and `runScalarSearch` consumes the search to its final result. This is the same problem, grammar, seed, and budget as the recorded pin in `functions/tests/scalar-search.test.ts` (`PINNED_ROWS`).
+The walkthrough below fits the planted law `x^2 + x` from 20 samples on `[-1, 1]`. The tree is built with `createScalarBuilder` (a formula string is rejected), the data column is generated from that same tree, and `runScalarSearch` consumes the search to its final result. This is the same problem, grammar, seed, and budget as the recorded pin in `functions/tests/scalar/scalar-search.test.ts` (`PINNED_ROWS`).
 
 ```ts
 import {
@@ -91,7 +91,7 @@ Formula strings are not accepted. `searchScalars` takes a `ScalarNode` tree and 
 
 ## Pareto scores and model selection
 
-Definitions match `functions/src/pareto-front.ts`.
+Definitions match `functions/src/scalar/pareto-front.ts`.
 
 **`scoreFront`** on the log scale walks the array in the order given. It does not sort and it does not drop rows. The first row scores `0`. Each later row with `loss > 0` scores `-Math.log(loss / previousLoss) / (complexity - previousComplexity)`. `loss <= 0` scores `+Infinity`. A zero complexity gap is IEEE division (`NaN` or an infinity); there is no special case. On the linear scale every score is `null`, and a zero loss does not become `+Infinity`. Any other `lossScale` throws `ParetoFrontError`.
 
@@ -99,7 +99,7 @@ Definitions match `functions/src/pareto-front.ts`.
 
 ## Mutation weights
 
-`DEFAULT_MUTATION_WEIGHTS` in `functions/src/scalar-mutate.ts` keeps these numbers. Draw order is the module-internal `MUTATION_DRAW_ORDER` (not exported), the same as the object key order. Optimize and backsolve are omitted (weight 0).
+`DEFAULT_MUTATION_WEIGHTS` in `functions/src/scalar/scalar-mutate.ts` keeps these numbers. Draw order is the module-internal `MUTATION_DRAW_ORDER` (not exported), the same as the object key order. Optimize and backsolve are omitted (weight 0).
 
 | Operator            | Weight     |
 | ------------------- | ---------- |
@@ -117,7 +117,7 @@ Definitions match `functions/src/pareto-front.ts`.
 
 The negation probability on perturbed constants is `MUTATE_CONSTANT_NEGATE_PROBABILITY` (`0.00743`).
 
-`searchScalars` defaults in `functions/src/scalar-search.ts`: `populationSize` 27, `tournamentSize` 15, `tournamentP` 0.982, `crossoverProbability` 0, `loss` `'l2'`, `fractionReplaced` 0.00036, annealing `initialTemperature` 3.17 decaying by 0.995 each generation, `adaptiveParsimonyScaling` 1040, migrant pool 12, frequency window 100000.
+`searchScalars` defaults in `functions/src/scalar/scalar-search.ts`: `populationSize` 27, `tournamentSize` 15, `tournamentP` 0.982, `crossoverProbability` 0, `loss` `'l2'`, `fractionReplaced` 0.00036, annealing `initialTemperature` 3.17 decaying by 0.995 each generation, `adaptiveParsimonyScaling` 1040, migrant pool 12, frequency window 100000.
 
 ## Opt-in SI dimension filter (SR-9)
 
@@ -152,7 +152,7 @@ The hall keeps one evaluated tree per `scalarCanonicalKey` at add time: smaller 
 
 ## Opt-in complexity weights
 
-`complexityWeights` is a `ScalarComplexityWeights` (defined in `expression/src/scalar-structure.ts`, exported by `@danielsimonjr/mathts-expression`): per-node weights with optional `op` (per `ScalarOperator`), `call` (per lowered name), `number`, and `symbol` (one number or a per-name record) fields; an omitted field weighs 1. The hall, the elitist-truncation complexity tie-break, and adaptive parsimony's complexity key all call `scalarComplexity(node, weights)`. An omitted option, or `{}`, is today's node count, so the seed-7 pin is unchanged. Before the first yield the search normalizes caller weights into a frozen snapshot: the top level and every `op`, `call`, or per-name `symbol` record must be a plain data object (prototype `Object.prototype` or `null` — not `Map`, typed arrays, `Date`, or class instances). Each own key is read once with `Reflect.ownKeys`; non-enumerable own keys and accessor properties throw `RangeError`. Every weight that is set must be a finite number `>= 0`; weights that would make a tree of `grammar.maxSize` raw nodes sum to a non-finite value also throw before the first yield, rather than silently emptying the hall via `+Infinity` complexity. Zero weights are accepted — they are summed and `Math.round`ed like any other weight, and the front stays ordered by the resulting complexity; rounding can merge distinct trees into one hall slot. Hall dedup by canonical key uses loss first, not weighted complexity. An explicitly `undefined` data property is the omitted weight. Keys on nested records must use lowered call names (`ln` is stored as `log`); keys with no matching node kind are kept but ignored at scoring time. `grammar.maxSize` limits raw node count in the grammar, not weighted complexity. The weights change no loss and no random draw: with the same seed, a weighted run equals itself event by event and equals a parallel run of itself.
+`complexityWeights` is a `ScalarComplexityWeights` (defined in `expression/src/scalar-tree/scalar-structure.ts`, exported by `@danielsimonjr/mathts-expression`): per-node weights with optional `op` (per `ScalarOperator`), `call` (per lowered name), `number`, and `symbol` (one number or a per-name record) fields; an omitted field weighs 1. The hall, the elitist-truncation complexity tie-break, and adaptive parsimony's complexity key all call `scalarComplexity(node, weights)`. An omitted option, or `{}`, is today's node count, so the seed-7 pin is unchanged. Before the first yield the search normalizes caller weights into a frozen snapshot: the top level and every `op`, `call`, or per-name `symbol` record must be a plain data object (prototype `Object.prototype` or `null` — not `Map`, typed arrays, `Date`, or class instances). Each own key is read once with `Reflect.ownKeys`; non-enumerable own keys and accessor properties throw `RangeError`. Every weight that is set must be a finite number `>= 0`; weights that would make a tree of `grammar.maxSize` raw nodes sum to a non-finite value also throw before the first yield, rather than silently emptying the hall via `+Infinity` complexity. Zero weights are accepted — they are summed and `Math.round`ed like any other weight, and the front stays ordered by the resulting complexity; rounding can merge distinct trees into one hall slot. Hall dedup by canonical key uses loss first, not weighted complexity. An explicitly `undefined` data property is the omitted weight. Keys on nested records must use lowered call names (`ln` is stored as `log`); keys with no matching node kind are kept but ignored at scoring time. `grammar.maxSize` limits raw node count in the grammar, not weighted complexity. The weights change no loss and no random draw: with the same seed, a weighted run equals itself event by event and equals a parallel run of itself.
 
 ## Opt-in simplify before scoring
 
@@ -166,7 +166,7 @@ The hall keeps one evaluated tree per `scalarCanonicalKey` at add time: smaller 
 
 ## ScalarNode ↔ expression Node
 
-`scalarToNode` / `nodeToScalar` live in `functions/src/scalar-node-bridge.ts`. Lowered call names are derived from `SCALAR_FUNCTION_LOWERING` (including `sqrt` and `atan`), so the bridge cannot drift from the builder. A round trip keeps `scalarCanonicalKey`. Natural `log` becomes expression `log(x)`; `log10` stays `log10(x)`. Unary minus is `(-1)*x`. `ParenthesisNode` unwraps; any other node type, including `ConditionalNode`, throws `ScalarBuildError`. `simplifyScalar` does not round-trip through a formula string; `a/(b/c)` and `a·c/b`, and `a·a` and `a²`, share keys after simplify. The pin is `functions/tests/scalar-node-bridge.test.ts`.
+`scalarToNode` / `nodeToScalar` live in `functions/src/scalar/scalar-node-bridge.ts`. Lowered call names are derived from `SCALAR_FUNCTION_LOWERING` (including `sqrt` and `atan`), so the bridge cannot drift from the builder. A round trip keeps `scalarCanonicalKey`. Natural `log` becomes expression `log(x)`; `log10` stays `log10(x)`. Unary minus is `(-1)*x`. `ParenthesisNode` unwraps; any other node type, including `ConditionalNode`, throws `ScalarBuildError`. `simplifyScalar` does not round-trip through a formula string; `a/(b/c)` and `a·c/b`, and `a·a` and `a²`, share keys after simplify. The pin is `functions/tests/scalar/scalar-node-bridge.test.ts`.
 
 `compileScalarGradient`'s row `valid` mask matches `compileScalar` (primal rows only). Non-finite parameter partials store `NaN` in `grad` without dropping the row; `fitScalarParameters` scores on that primal mask and treats non-finite Jacobian entries as a failed optimizer step.
 
@@ -178,7 +178,7 @@ The hall keeps one evaluated tree per `scalarCanonicalKey` at add time: smaller 
 
 ## Expression node extension
 
-`createNode({ mathWithTransform })` returns a base class meant to be subclassed for custom AST nodes. A minimal child-plus-tag node exercises `isNode`, `forEach`, `map`, `traverse`, `clone`, `toJSON`, and `_toString`. The regression pin is `expression/tests/node-extension.test.ts`.
+`createNode({ mathWithTransform })` returns a base class meant to be subclassed for custom AST nodes. A minimal child-plus-tag node exercises `isNode`, `forEach`, `map`, `traverse`, `clone`, `toJSON`, and `_toString`. The regression pin is `expression/tests/node/node-extension.test.ts`.
 
 ## Autodiff and heterogeneous forward ops
 

@@ -1,4 +1,8 @@
-import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
+import {
+  NATIVE_MATRIX_BRAND,
+  ObjectWrappingMap,
+  PartitionedMap,
+} from '@danielsimonjr/mathts-core/internal';
 /**
  * Tree-walking AST compiler/evaluator for MathTS expressions.
  *
@@ -13,7 +17,6 @@ import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
  * @packageDocumentation
  */
 
-import { ObjectWrappingMap, PartitionedMap } from '../utils/map.js';
 import {
   getSafeProperty,
   setSafeProperty,
@@ -21,10 +24,10 @@ import {
   isSafeProperty,
   assertSandboxReceiver,
   assertParameterCallable,
-} from '../utils/customs.js';
-import { accessFactory } from '../node/utils/access.js';
-import { assignFactory } from '../node/utils/assign.js';
-import { MAX_COMPILE_DEPTH } from '../limits.js';
+} from '../sandbox/customs.js';
+import { accessFactory } from '../node/subset/access.js';
+import { assignFactory } from '../node/subset/assign.js';
+import { MAX_COMPILE_DEPTH } from '../sandbox/limits.js';
 import type { MathNode } from '../node/Node.js';
 
 /**

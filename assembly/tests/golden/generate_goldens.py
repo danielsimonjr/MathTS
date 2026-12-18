@@ -10,7 +10,7 @@
 Run:  python -X utf8 generate_goldens.py
 Regenerates both JSON fixtures in this directory. Deterministic — no RNG.
 
-Conventions verified against assembly/src/special.ts:
+Conventions verified against assembly/src/array-kernels/special.ts:
   elliptic uses PARAMETER m = k**2 (matches mpmath ellipk(m)/ellipe(m));
   incomplete F/E take (phi, m); Pi takes (n, phi, m); Carlson are the
   standard DLMF symmetric forms RC/RF/RD/RJ.

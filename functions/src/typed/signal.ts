@@ -20,20 +20,34 @@ import {
   unaryVectorTransform,
   binaryVectorTransform,
   optionalVectorTransform,
-} from './vector-transform.js';
-import { matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
-import { vectorCoordinates, type ScientificVector, type VectorMatrix } from './number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
+} from '../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
+import {
+  windowFunctionCore,
+  type SpectralSegmentOptions,
+} from '../signal/spectral/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { assertAllocSize } from '../utils/limits.js';
-import { toSamples } from '../utils/samples.js';
+import { assertAllocSize } from '../shared/limits.js';
+import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { PublicParallelFFT } from './public-type-exports.js';
-import { fftCoreFloat64, fftExactFloat64, fftRealCoreFloat64 } from '../signal/fft-core-f64.js';
-import { fftGpuDispatch } from '../gpu/fft-gpu.js';
-import { implicitGpuAllowed } from '../gpu/implicit.js';
+import {
+  fftCoreFloat64,
+  fftExactFloat64,
+  fftRealCoreFloat64,
+} from '../signal/transforms/fft-core-f64.js';
+import { fftGpuDispatch } from '../gpu-kernels/fft-gpu.js';
+import { implicitGpuAllowed } from '../gpu-kernels/implicit.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';
-import { mapBinaryF64 } from './parallel-map.js';
+import { mapBinaryF64 } from './fast-paths/parallel-map.js';
 import {
   applyWindowDispatch,
   bartlettPSDDispatch,
@@ -44,7 +58,7 @@ import {
   windowTypeCode,
   WASM_SIGNAL_THRESHOLD,
 } from '../wasm/signal/wasm-bridge.js';
-import { dwtPeriodization } from '../signal/wavelet-filters.js';
+import { dwtPeriodization } from '../signal/wavelets/wavelet-filters.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -210,7 +224,7 @@ type FftResultPromise = Promise<{ real: Float64Array; imag: Float64Array; origin
  * Return shape (both signatures): `{ real: Float64Array, imag: Float64Array, originalLength: number }`.
  * `real` and `imag` have length `nextPowerOf2(n)` (zero-padded when `n` is not a power of two).
  * `originalLength` is the input length `n`. This is not NumPy's length-n `np.fft.fft`; the
- * factory `fft` in `functions/src/matrix/fft.ts` is the length-n `Complex[]` transform.
+ * factory `fft` in `functions/src/matrix-functions/spectral/fft.ts` is the length-n `Complex[]` transform.
  * `parallelIFFT` of this object inverts the padded spectrum, so the first `originalLength`
  * samples of `.real` recover a real input.
  */
@@ -758,13 +772,13 @@ export const idst = /* @__PURE__ */ unaryVectorTransform('idst', (X: number[]): 
  *
  * Haar/db1 use a dedicated closed-form 2-tap path.
  * All other supported families (db2-4, sym2-4, coif1-2) route through the
- * general orthogonal filter bank in `../signal/wavelet-filters.ts`, which is
+ * general orthogonal filter bank in `../signal/wavelets/wavelet-filters.ts`, which is
  * verified to reproduce this same Haar/db1 result bit-for-bit and to match
  * `pywt.dwt(..., mode='periodization')` for every family.
  *
  * @param x - Input signal (length >= 2)
  * @param wavelet - Wavelet name; see `SUPPORTED_WAVELETS` in
- *   `../signal/wavelet-filters.ts` for the full list
+ *   `../signal/wavelets/wavelet-filters.ts` for the full list
  * @returns `{ approx: number[], detail: number[] }`
  */
 export const dwt = /* @__PURE__ */ mathTyped('dwt', {

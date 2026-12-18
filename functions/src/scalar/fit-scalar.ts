@@ -1,0 +1,941 @@
+/**
+ * Nonlinear fitting of {@link ScalarNode} parameters to columnar data.
+ *
+ * Reuses {@link compileScalarGradient}, {@link levenbergMarquardt}, {@link bfgs},
+ * and {@link nelderMead}; loss sums use core {@link pairwiseSum} / {@link pairwiseDot}.
+ *
+ * @packageDocumentation
+ */
+
+import {
+  divideByScale,
+  norm2,
+  pairwiseDot,
+  pairwiseSum,
+  powerOfTwoScaleOf,
+  type SeededRng,
+} from '@danielsimonjr/mathts-core';
+import type { ScalarNode } from '@danielsimonjr/mathts-expression';
+import { bfgs } from '../numeric/optimizers/bfgs.js';
+import {
+  nelderMead,
+  levenbergMarquardt,
+  type LMOptions,
+} from '../numeric/optimizers/local-optimizers.js';
+import { compileScalarGradient } from './scalar-compile.js';
+import { lstsq, qr } from '@danielsimonjr/mathts-matrix';
+
+/**
+ * Residual a frozen row pays inside the fitter when the tree is invalid or
+ * non-finite there. The search's `'penalize'` ranker reuses this exact number so
+ * a penalized rank is comparable with a refit loss.
+ *
+ * @internal Used by the search ranker; not the package barrel.
+ */
+export const INVALID_ROW_PENALTY = 1e8;
+
+/** Named residual losses shared by {@link fitScalarParameters} and {@link searchScalars}. */
+export type NamedScalarLoss = 'l2' | 'l1' | 'huber';
+
+/** Huber threshold used by both the fitter and the search ranker. */
+export const HUBER_DELTA = 1;
+
+/**
+ * One row of a named residual loss. `l1` and `huber` live here so the search
+ * ranker and the fitter cannot drift apart. `l2` is `weight * residual²`.
+ *
+ * @internal Used by the search ranker; not the package barrel.
+ */
+export function namedScalarLossTerm(
+  loss: NamedScalarLoss,
+  pred: number,
+  obs: number,
+  weight: number
+): number {
+  const a = pred - obs;
+  if (loss === 'l2') {
+    return weight * a * a;
+  }
+  if (loss === 'l1') {
+    return weight * Math.abs(a);
+  }
+  const abs = Math.abs(a);
+  const rho = abs <= HUBER_DELTA ? a * a : 2 * abs - 1;
+  return weight * rho;
+}
+
+/**
+ * Hall / ranking loss for a compiled batch. `'l2'` with weights omitted is the
+ * search's sum of squares (`pairwiseSum` of `d²` over every row); any invalid
+ * row, or a non-finite sum, is `+Infinity`. A zero weight drops that row. Other
+ * named losses use {@link namedScalarLossTerm}.
+ *
+ * @internal Used by the search ranker; not the package barrel.
+ */
+export function rankScalarBatchLoss(
+  loss: NamedScalarLoss,
+  values: Float64Array,
+  valid: Uint8Array,
+  observed: Float64Array,
+  weights?: Float64Array
+): number {
+  if (loss === 'l2' && weights === undefined) {
+    const terms = new Float64Array(observed.length);
+    for (let i = 0; i < observed.length; i += 1) {
+      if (valid[i] === 0) {
+        return Number.POSITIVE_INFINITY;
+      }
+      const d = values[i]! - observed[i]!;
+      terms[i] = d * d;
+    }
+    const total = pairwiseSum(terms);
+    return Number.isFinite(total) ? total : Number.POSITIVE_INFINITY;
+  }
+  const terms: number[] = [];
+  for (let i = 0; i < observed.length; i += 1) {
+    const w = weights === undefined ? 1 : weights[i]!;
+    if (w === 0) {
+      continue;
+    }
+    if (valid[i] === 0) {
+      return Number.POSITIVE_INFINITY;
+    }
+    terms.push(namedScalarLossTerm(loss, values[i]!, observed[i]!, w));
+  }
+  if (terms.length === 0) {
+    return Number.POSITIVE_INFINITY;
+  }
+  const total = pairwiseSum(terms);
+  return Number.isFinite(total) ? total : Number.POSITIVE_INFINITY;
+}
+
+function prefix(msg: string): string {
+  return `fitScalarParameters: ${msg}`;
+}
+
+/** Options for {@link fitScalarParameters}. */
+export interface FitScalarOptions {
+  readonly parameters: readonly string[];
+  readonly initial?: ArrayLike<number>;
+  readonly loss?: 'l2' | 'l1' | 'huber' | ((pred: number, obs: number, w: number) => number);
+  readonly weights?: Float64Array;
+  readonly algorithm?: 'lm' | 'bfgs' | 'nelder-mead';
+  readonly restarts?: number;
+  readonly maxIterations?: number;
+  readonly bounds?: readonly (readonly [number, number])[];
+  readonly rng?: SeededRng;
+}
+
+/** Result of {@link fitScalarParameters}. */
+export interface FitScalarResult {
+  readonly parameters: Float64Array;
+  readonly loss: number;
+  readonly converged: boolean;
+  readonly evaluations: number;
+  readonly validRows: number;
+  readonly standardErrors: Float64Array | null;
+}
+
+function isFiniteBound(v: number): boolean {
+  return Number.isFinite(v);
+}
+
+function isFixedBound(lo: number, hi: number): boolean {
+  return isFiniteBound(lo) && isFiniteBound(hi) && lo === hi;
+}
+
+function nudgeInterior(x: number, lo: number, hi: number): number {
+  if (isFiniteBound(lo) && isFiniteBound(hi)) {
+    const width = hi - lo;
+    const scale = Number.isFinite(width) ? width : Math.max(Math.abs(lo), Math.abs(hi));
+    const eps = Math.min(width / 4, 1e-8 * Math.max(1, scale));
+    return Math.min(hi - eps, Math.max(lo + eps, x));
+  }
+  if (isFiniteBound(lo) && !isFiniteBound(hi)) {
+    const interior = lo + 1e-8 * Math.max(1, Math.abs(lo));
+    return Math.max(Number.isFinite(interior) ? interior : lo, x);
+  }
+  if (!isFiniteBound(lo) && isFiniteBound(hi)) {
+    const interior = hi - 1e-8 * Math.max(1, Math.abs(hi));
+    return Math.min(Number.isFinite(interior) ? interior : hi, x);
+  }
+  return x;
+}
+
+function xToZ(x: number, lo: number, hi: number): number {
+  if (isFiniteBound(lo) && isFiniteBound(hi)) {
+    const width = hi - lo;
+    const t = Number.isFinite(width) ? (x - lo) / width : (x / 2 - lo / 2) / (hi / 2 - lo / 2);
+    const clamped = Math.min(1 - 1e-15, Math.max(1e-15, t));
+    return Math.log(clamped / (1 - clamped));
+  }
+  if (isFiniteBound(lo) && !isFiniteBound(hi)) {
+    return Math.log(Math.max(x - lo, 1e-300));
+  }
+  if (!isFiniteBound(lo) && isFiniteBound(hi)) {
+    return Math.log(Math.max(hi - x, 1e-300));
+  }
+  return x;
+}
+
+function zToX(z: number, lo: number, hi: number): number {
+  if (isFiniteBound(lo) && isFiniteBound(hi)) {
+    const s = 1 / (1 + Math.exp(-z));
+    const width = hi - lo;
+    return Number.isFinite(width) ? Math.min(hi, lo + width * s) : lo * (1 - s) + hi * s;
+  }
+  if (isFiniteBound(lo) && !isFiniteBound(hi)) {
+    return lo + Math.exp(z);
+  }
+  if (!isFiniteBound(lo) && isFiniteBound(hi)) {
+    return hi - Math.exp(z);
+  }
+  return z;
+}
+
+function dxDz(_x: number, z: number, lo: number, hi: number): number {
+  if (isFiniteBound(lo) && isFiniteBound(hi)) {
+    const ez = Math.exp(-z);
+    const denom = (1 + ez) ** 2;
+    const width = hi - lo;
+    if (Number.isFinite(width)) return (width * ez) / denom;
+    const s = 1 / (1 + Math.exp(-Math.abs(z)));
+    const derivative = s * s * Math.exp(-Math.abs(z));
+    return hi * derivative - lo * derivative;
+  }
+  if (isFiniteBound(lo) && !isFiniteBound(hi)) {
+    return Math.exp(z);
+  }
+  if (!isFiniteBound(lo) && isFiniteBound(hi)) {
+    return -Math.exp(z);
+  }
+  return 1;
+}
+
+// Classify the expression in the free parameters. Calls and powers are
+// treated conservatively whenever they depend on a free parameter.
+function parameterDegree(node: ScalarNode, free: ReadonlySet<string>): number {
+  switch (node.kind) {
+    case 'number':
+      return 0;
+    case 'symbol':
+      return free.has(node.name) ? 1 : 0;
+    case 'call':
+      return parameterDegree(node.arg, free) === 0 ? 0 : Infinity;
+    case 'op': {
+      const degrees = node.args.map((child) => parameterDegree(child, free));
+      if (node.op === '+') return Math.max(...degrees);
+      if (node.op === '*') return degrees.reduce((sum, degree) => sum + degree, 0);
+      return degrees.every((degree) => degree === 0) ? 0 : Infinity;
+    }
+  }
+}
+
+function sameParams(a: ArrayLike<number>, b: ArrayLike<number>): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (!Object.is(a[i], b[i])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Fit free parameters of a scalar expression to observed data.
+ *
+ * @example
+ * ```ts
+ * import { fitScalarParameters, scalar } from '@danielsimonjr/mathts-functions';
+ * const node = scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]);
+ * const x = new Float64Array([1, 2, 3]);
+ * const y = new Float64Array([2, 4, 6]);
+ * const { parameters } = fitScalarParameters(node, [x], y, ['x'], {
+ *   parameters: ['a'],
+ *   restarts: 0,
+ * });
+ * parameters[0]; // 2
+ * ```
+ */
+export function fitScalarParameters(
+  node: ScalarNode,
+  columns: readonly Float64Array[],
+  observed: Float64Array,
+  variables: readonly string[],
+  options: FitScalarOptions
+): FitScalarResult {
+  const paramNames = options.parameters;
+  const p = paramNames.length;
+  const lossOpt = options.loss ?? 'l2';
+  const customLoss = typeof lossOpt === 'function' ? lossOpt : null;
+  const lossTag: 'l2' | 'l1' | 'huber' | 'custom' = customLoss
+    ? 'custom'
+    : (lossOpt as 'l2' | 'l1' | 'huber');
+
+  if (lossTag !== 'l2' && lossTag !== 'l1' && lossTag !== 'huber' && lossTag !== 'custom') {
+    throw new RangeError(prefix(`unknown loss '${String(lossOpt)}'`));
+  }
+
+  const algorithm = options.algorithm ?? (lossTag === 'l2' ? 'lm' : 'bfgs');
+
+  if (algorithm !== 'lm' && algorithm !== 'bfgs' && algorithm !== 'nelder-mead') {
+    throw new RangeError(prefix(`unknown algorithm '${String(options.algorithm)}'`));
+  }
+  if (lossTag !== 'l2' && algorithm === 'lm') {
+    throw new RangeError(prefix("'lm' is only valid for loss 'l2'"));
+  }
+
+  const restartsRaw = options.restarts ?? 2;
+  if (!Number.isInteger(restartsRaw) || restartsRaw < 0) {
+    throw new RangeError(prefix('restarts must be a non-negative integer'));
+  }
+  const restarts = restartsRaw;
+  if (p > 0 && restarts > 0 && options.rng === undefined) {
+    throw new TypeError(prefix('rng is required when restarts > 0'));
+  }
+  const rng = options.rng;
+
+  if (!(observed instanceof Float64Array)) {
+    throw new RangeError(prefix('observed must be a Float64Array'));
+  }
+  const n = observed.length;
+  if (options.weights !== undefined && !(options.weights instanceof Float64Array)) {
+    throw new RangeError(prefix('weights must be a Float64Array when provided'));
+  }
+  if (options.weights !== undefined && options.weights.length !== n) {
+    throw new RangeError(prefix('weights length must match observed length'));
+  }
+  const weights = options.weights;
+  if (weights !== undefined) {
+    for (let i = 0; i < n; i++) {
+      const w = weights[i];
+      if (!Number.isFinite(w) || w < 0) {
+        throw new RangeError(prefix('weights must be finite and non-negative'));
+      }
+    }
+  }
+
+  if (options.initial !== undefined && options.initial.length !== p) {
+    throw new RangeError(prefix('initial length must match parameters length'));
+  }
+  if (options.bounds !== undefined && options.bounds.length !== p) {
+    throw new RangeError(prefix('bounds length must match parameters length'));
+  }
+
+  const boundsLo: number[] = new Array(p);
+  const boundsHi: number[] = new Array(p);
+  const fixed: boolean[] = new Array(p);
+  for (let i = 0; i < p; i++) {
+    if (options.bounds === undefined) {
+      boundsLo[i] = Number.NEGATIVE_INFINITY;
+      boundsHi[i] = Number.POSITIVE_INFINITY;
+      fixed[i] = false;
+    } else {
+      const [lo, hi] = options.bounds[i];
+      if (!isFiniteBound(lo) && lo !== Number.NEGATIVE_INFINITY) {
+        throw new RangeError(prefix('bounds endpoints must be finite or ±Infinity'));
+      }
+      if (!isFiniteBound(hi) && hi !== Number.POSITIVE_INFINITY) {
+        throw new RangeError(prefix('bounds endpoints must be finite or ±Infinity'));
+      }
+      if (isFiniteBound(lo) && isFiniteBound(hi) && lo > hi) {
+        throw new RangeError(prefix('bounds lo must not exceed hi'));
+      }
+      boundsLo[i] = lo;
+      boundsHi[i] = hi;
+      fixed[i] = isFixedBound(lo, hi);
+    }
+  }
+
+  const xBase = new Float64Array(p);
+  for (let i = 0; i < p; i++) {
+    const v = options.initial !== undefined ? Number(options.initial[i]) : 1;
+    if (!Number.isFinite(v)) {
+      throw new RangeError(prefix('initial values must be finite'));
+    }
+    xBase[i] = v;
+  }
+
+  for (let i = 0; i < p; i++) {
+    if (fixed[i]) {
+      xBase[i] = boundsLo[i];
+    } else if (options.bounds !== undefined) {
+      xBase[i] = nudgeInterior(xBase[i], boundsLo[i], boundsHi[i]);
+    }
+  }
+
+  const compiled = compileScalarGradient(node, {
+    variables,
+    parameters: paramNames,
+  });
+
+  const valuesBuf = new Float64Array(n);
+  const gradBuf = new Float64Array(n * p);
+  let evaluations = 0;
+  let cacheKey: Float64Array | null = null;
+  let cacheVal: { values: Float64Array; grad: Float64Array; valid: Uint8Array } | null = null;
+
+  function evaluateAt(x: ArrayLike<number>): {
+    values: Float64Array;
+    grad: Float64Array;
+    valid: Uint8Array;
+  } {
+    if (cacheVal !== null && cacheKey !== null && sameParams(x, cacheKey)) {
+      return cacheVal;
+    }
+    evaluations++;
+    const batch = compiled.evaluate(columns, x, { values: valuesBuf, grad: gradBuf });
+    cacheKey = Float64Array.from(x);
+    cacheVal = {
+      values: Float64Array.from(batch.values),
+      grad: Float64Array.from(batch.grad),
+      valid: Uint8Array.from(batch.valid),
+    };
+    return cacheVal;
+  }
+
+  function rowIncluded(
+    row: number,
+    batch: { values: Float64Array; valid: Uint8Array },
+    atFreeze: boolean,
+    frozenValid: boolean
+  ): boolean {
+    if (!atFreeze) {
+      return frozenValid;
+    }
+    if (batch.valid[row] !== 1) {
+      return false;
+    }
+    const pred = batch.values[row];
+    if (!Number.isFinite(pred)) {
+      return false;
+    }
+    const obs = observed[row];
+    if (!Number.isFinite(obs)) {
+      return false;
+    }
+    if (weights !== undefined) {
+      const w = weights[row];
+      if (!Number.isFinite(w)) {
+        throw new RangeError(prefix('weights must be finite'));
+      }
+      if (w < 0) {
+        throw new RangeError(prefix('weights must be non-negative'));
+      }
+      if (w === 0) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  const freezeBatch = evaluateAt(xBase);
+  const frozenRows: number[] = [];
+  for (let i = 0; i < n; i++) {
+    if (rowIncluded(i, freezeBatch, true, true)) {
+      frozenRows.push(i);
+    }
+  }
+  const m = frozenRows.length;
+  if (m === 0) {
+    throw new RangeError(prefix('no valid rows to fit'));
+  }
+
+  const freeIdx: number[] = [];
+  for (let i = 0; i < p; i++) {
+    if (!fixed[i]) {
+      freeIdx.push(i);
+    }
+  }
+  const pFree = freeIdx.length;
+
+  if (p === 0) {
+    const loss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
+    return {
+      parameters: new Float64Array(0),
+      loss,
+      converged: true,
+      evaluations,
+      validRows: m,
+      standardErrors: null,
+    };
+  }
+
+  if (pFree === 0) {
+    const loss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
+    const se = lossTag === 'l2' && m >= 1 ? new Float64Array(p) : null;
+    return {
+      parameters: Float64Array.from(xBase),
+      loss,
+      converged: true,
+      evaluations,
+      validRows: m,
+      standardErrors: se,
+    };
+  }
+
+  function rowActive(row: number, batch: { values: Float64Array; valid: Uint8Array }): boolean {
+    if (batch.valid[row] !== 1) {
+      return false;
+    }
+    const pred = batch.values[row];
+    return Number.isFinite(pred);
+  }
+
+  function sqrtW(row: number): number {
+    return weights === undefined ? 1 : Math.sqrt(weights[row]);
+  }
+
+  function wAt(row: number): number {
+    return weights === undefined ? 1 : weights[row];
+  }
+
+  function computeLoss(
+    tag: 'l2' | 'l1' | 'huber' | 'custom',
+    custom: ((pred: number, obs: number, w: number) => number) | null,
+    batch: { values: Float64Array; valid: Uint8Array },
+    rows: number[],
+    wts: Float64Array | undefined,
+    strictFreeze: boolean
+  ): number {
+    if (tag === 'l2') {
+      const rVec: number[] = [];
+      for (const row of rows) {
+        if (!rowActive(row, batch)) {
+          if (strictFreeze) {
+            continue;
+          }
+          return Number.POSITIVE_INFINITY;
+        }
+        rVec.push(sqrtW(row) * (batch.values[row] - observed[row]));
+      }
+      if (rVec.length === 0) {
+        return Number.POSITIVE_INFINITY;
+      }
+      return pairwiseDot(rVec, rVec);
+    }
+    const terms: number[] = [];
+    for (const row of rows) {
+      if (!rowActive(row, batch)) {
+        if (strictFreeze) {
+          continue;
+        }
+        return Number.POSITIVE_INFINITY;
+      }
+      const pred = batch.values[row];
+      const obs = observed[row];
+      const w = wts === undefined ? 1 : wts[row];
+      if (tag === 'l1' || tag === 'huber') {
+        terms.push(namedScalarLossTerm(tag, pred, obs, w));
+      } else if (custom) {
+        const t = custom(pred, obs, w);
+        if (!Number.isFinite(t)) {
+          throw new RangeError(prefix('custom loss returned a non-finite value'));
+        }
+        terms.push(t);
+      }
+    }
+    if (terms.length === 0) {
+      return Number.POSITIVE_INFINITY;
+    }
+    return pairwiseSum(terms);
+  }
+
+  type EvalBatch = { values: Float64Array; grad: Float64Array; valid: Uint8Array };
+
+  function buildLmResiduals(batch: EvalBatch): number[] {
+    const r = new Array<number>(m);
+    for (let j = 0; j < m; j++) {
+      const row = frozenRows[j];
+      if (!rowActive(row, batch)) {
+        r[j] = INVALID_ROW_PENALTY;
+      } else {
+        const pred = batch.values[row];
+        r[j] = sqrtW(row) * (pred - observed[row]);
+      }
+    }
+    return r;
+  }
+
+  function buildJacobianColumns(
+    x: number[],
+    batch: EvalBatch,
+    inZ: boolean,
+    zVec: number[] | null
+  ): number[][] {
+    const cols: number[][] = freeIdx.map(() => new Array<number>(m).fill(0));
+    for (let j = 0; j < m; j++) {
+      const row = frozenRows[j];
+      if (!rowActive(row, batch)) {
+        continue;
+      }
+      const sw = sqrtW(row);
+      for (let fi = 0; fi < freeIdx.length; fi++) {
+        const pi = freeIdx[fi];
+        const dPred = batch.grad[row * p + pi];
+        if (!Number.isFinite(dPred)) {
+          cols[fi][j] = Number.NaN;
+          continue;
+        }
+        let dX = sw * dPred;
+        if (inZ && zVec) {
+          dX *= dxDz(x[pi], zVec[fi], boundsLo[pi], boundsHi[pi]);
+        }
+        cols[fi][j] = dX;
+      }
+    }
+    return cols;
+  }
+
+  function jacobianMatrix(cols: number[][]): number[][] {
+    const J: number[][] = new Array(m);
+    for (let i = 0; i < m; i++) {
+      J[i] = cols.map((col) => col[i]);
+    }
+    return J;
+  }
+
+  function scaledJacobian(cols: number[][]) {
+    const scales = cols.map((col) => powerOfTwoScaleOf(col));
+    return { J: jacobianMatrix(cols.map((col, i) => divideByScale(col, scales[i]))), scales };
+  }
+
+  /**
+   * One undamped GLS step from the least-squares problem J Δx = -r.
+   * Returns null if a frozen row is inactive or the step is nonfinite.
+   */
+  function glsStep(x: Float64Array): { x: Float64Array<ArrayBuffer>; loss: number } | null {
+    const batch = evaluateAt(x);
+    const rVec = new Array<number>(m);
+    for (let j = 0; j < m; j++) {
+      const row = frozenRows[j];
+      if (!rowActive(row, batch)) {
+        return null;
+      }
+      rVec[j] = sqrtW(row) * (batch.values[row] - observed[row]);
+    }
+    const cols = buildJacobianColumns(Array.from(x), batch, false, null);
+    if (cols.some((col) => col.some((x) => !Number.isFinite(x)))) return null;
+    if (rVec.some((r) => !Number.isFinite(r))) return null;
+    const { J, scales } = scaledJacobian(cols);
+    const correction = lstsq(J, rVec);
+    const xNew = new Float64Array(x.length);
+    xNew.set(x);
+    for (let fi = 0; fi < pFree; fi++) {
+      const step = -correction[fi] / scales[fi];
+      if (!Number.isFinite(step)) {
+        return null;
+      }
+      xNew[freeIdx[fi]] += step;
+    }
+    if (options.bounds !== undefined) {
+      for (const pi of freeIdx) {
+        xNew[pi] = nudgeInterior(xNew[pi], boundsLo[pi], boundsHi[pi]);
+      }
+    }
+    const lossNew = computeLoss(lossTag, customLoss, evaluateAt(xNew), frozenRows, weights, false);
+    if (!Number.isFinite(lossNew)) {
+      return null;
+    }
+    return { x: xNew, loss: lossNew };
+  }
+
+  function gradL2(x: number[], batch: EvalBatch): number[] {
+    const rVec = new Array<number>(m);
+    for (let j = 0; j < m; j++) {
+      const row = frozenRows[j];
+      if (!rowActive(row, batch)) {
+        return freeIdx.map(() => Number.POSITIVE_INFINITY);
+      }
+      const pred = batch.values[row];
+      rVec[j] = sqrtW(row) * (pred - observed[row]);
+    }
+    const cols = buildJacobianColumns(x, batch, false, null);
+    return cols.map((col) => {
+      if (col.some((v) => !Number.isFinite(v))) {
+        return Number.POSITIVE_INFINITY;
+      }
+      return 2 * pairwiseDot(rVec, col);
+    });
+  }
+
+  function gradRobust(_x: number[], batch: EvalBatch, loss: 'l1' | 'huber'): number[] {
+    const mRows = frozenRows.length;
+    const r = new Array<number>(mRows);
+    const ws = new Array<number>(mRows);
+    for (let j = 0; j < mRows; j++) {
+      const row = frozenRows[j];
+      if (!rowActive(row, batch)) {
+        return freeIdx.map(() => Number.POSITIVE_INFINITY);
+      }
+      r[j] = batch.values[row] - observed[row];
+    }
+    if (loss === 'l1') {
+      for (let j = 0; j < mRows; j++) {
+        const row = frozenRows[j];
+        ws[j] = wAt(row) * (r[j] === 0 ? 0 : Math.sign(r[j]));
+      }
+    } else {
+      for (let j = 0; j < mRows; j++) {
+        const row = frozenRows[j];
+        ws[j] = wAt(row) * (2 * Math.max(-1, Math.min(1, r[j])));
+      }
+    }
+    const g = new Array<number>(freeIdx.length);
+    for (let fi = 0; fi < freeIdx.length; fi++) {
+      const pi = freeIdx[fi];
+      const terms: number[] = [];
+      for (let j = 0; j < mRows; j++) {
+        const row = frozenRows[j];
+        const dPred = batch.grad[row * p + pi];
+        if (!Number.isFinite(dPred)) {
+          return freeIdx.map(() => Number.POSITIVE_INFINITY);
+        }
+        terms.push(ws[j] * dPred);
+      }
+      g[fi] = pairwiseSum(terms);
+    }
+    return g;
+  }
+
+  function scatterFreeGrad(gFree: number[]): number[] {
+    const gFull = new Array<number>(p).fill(0);
+    for (let fi = 0; fi < freeIdx.length; fi++) {
+      gFull[freeIdx[fi]] = gFree[fi];
+    }
+    return gFull;
+  }
+
+  function xFromFreeZ(z: number[]): Float64Array {
+    const x = Float64Array.from(xBase);
+    for (let fi = 0; fi < freeIdx.length; fi++) {
+      const pi = freeIdx[fi];
+      x[pi] = zToX(z[fi], boundsLo[pi], boundsHi[pi]);
+    }
+    return x;
+  }
+
+  function perturbStart(base: Float64Array, attempt: number): Float64Array {
+    if (attempt === 0) {
+      return Float64Array.from(base);
+    }
+    const out = Float64Array.from(base);
+    for (const pi of freeIdx) {
+      const initial = base[pi];
+      const sign = rng!.next() < 0.5 ? -1 : 1;
+      const mag = Math.exp((rng!.next() * 2 - 1) * Math.LN10);
+      const scale = initial === 0 ? 1 : Math.abs(initial);
+      out[pi] = sign * mag * scale;
+      if (!fixed[pi] && options.bounds !== undefined) {
+        out[pi] = nudgeInterior(out[pi], boundsLo[pi], boundsHi[pi]);
+      }
+    }
+    return out;
+  }
+
+  function runAttempt(startX: Float64Array): {
+    x: Float64Array;
+    loss: number;
+    converged: boolean;
+  } {
+    const maxIter = options.maxIterations;
+
+    if (maxIter === 0) {
+      const batch = evaluateAt(startX);
+      const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      return { x: startX, loss, converged: false };
+    }
+
+    if (algorithm === 'bfgs') {
+      const bfgsBounds: [number, number][] = [];
+      for (let i = 0; i < p; i++) {
+        const lo = boundsLo[i];
+        const hi = boundsHi[i];
+        bfgsBounds.push([
+          isFiniteBound(lo) ? lo : Number.NEGATIVE_INFINITY,
+          isFiniteBound(hi) ? hi : Number.POSITIVE_INFINITY,
+        ]);
+      }
+      const x0 = Array.from(startX);
+      const objective = (xv: number[]) => {
+        const batch = evaluateAt(xv);
+        return computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      };
+      const gradFn =
+        lossTag === 'l2'
+          ? (xv: number[]) => scatterFreeGrad(gradL2(xv, evaluateAt(xv)))
+          : lossTag === 'l1'
+            ? (xv: number[]) => scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'l1'))
+            : lossTag === 'huber'
+              ? (xv: number[]) => scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'huber'))
+              : undefined;
+
+      const opts: {
+        maxIter?: number;
+        bounds?: [number, number][];
+        grad?: (x: number[]) => number[];
+      } = { bounds: bfgsBounds };
+      if (maxIter !== undefined) {
+        opts.maxIter = maxIter;
+      }
+      if (gradFn) {
+        opts.grad = gradFn;
+      }
+      const res = bfgs(objective, x0, opts);
+      const xOut = Float64Array.from(res.x);
+      const batch = evaluateAt(xOut);
+      const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      return { x: xOut, loss, converged: res.converged };
+    }
+
+    if (algorithm === 'lm') {
+      const z0 = freeIdx.map((pi) => xToZ(startX[pi], boundsLo[pi], boundsHi[pi]));
+      const residual = (z: number[]) => {
+        const xFull = xFromFreeZ(z);
+        const batch = evaluateAt(xFull);
+        return buildLmResiduals(batch);
+      };
+      const jac = (z: number[]) => {
+        const xFull = xFromFreeZ(z);
+        const batch = evaluateAt(xFull);
+        const cols = buildJacobianColumns(Array.from(xFull), batch, true, z);
+        return jacobianMatrix(cols);
+      };
+      const lmOpts: LMOptions = {
+        jacobian: jac,
+        tol: 1e-12,
+      };
+      if (maxIter !== undefined) {
+        lmOpts.maxIter = maxIter;
+      }
+      const lmRes = levenbergMarquardt(residual, z0, lmOpts);
+      const xOut = xFromFreeZ(lmRes.x);
+      const batch = evaluateAt(xOut);
+      const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      return { x: xOut, loss, converged: lmRes.converged };
+    }
+
+    // nelder-mead
+    const z0 = freeIdx.map((pi) => xToZ(startX[pi], boundsLo[pi], boundsHi[pi]));
+    const objective = (z: number[]) => {
+      const xFull = xFromFreeZ(z);
+      const batch = evaluateAt(xFull);
+      return computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+    };
+    const nmOpts: { maxIter?: number; step?: number } = { step: 0.5 };
+    if (maxIter !== undefined) {
+      nmOpts.maxIter = maxIter;
+    }
+    const res = nelderMead(objective, z0, nmOpts);
+    const xOut = xFromFreeZ(res.x);
+    const batch = evaluateAt(xOut);
+    const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+    return { x: xOut, loss, converged: res.converged };
+  }
+
+  let bestX = Float64Array.from(xBase);
+  let bestLoss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
+  let bestConverged = pFree === 0;
+  const attempts = restarts + 1;
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const start = perturbStart(xBase, attempt);
+    const { x, loss, converged } = runAttempt(start);
+    if (Number.isFinite(loss) && loss < bestLoss) {
+      bestLoss = loss;
+      bestX = Float64Array.from(x);
+      bestConverged = converged;
+    } else if (converged && loss === bestLoss && sameParams(x, bestX)) {
+      bestConverged = true;
+    }
+  }
+
+  if (!Number.isFinite(bestLoss)) {
+    const batch = evaluateAt(bestX);
+    bestLoss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+  }
+
+  // Closed-form GLS update (same (JᵀJ)⁻¹ Jᵀr as standard errors), not a
+  // second iterative optimizer. LM's damped float cost test stalls ~1e-11
+  // from the real-arithmetic OLS on short weighted linear problems, and can
+  // underflow residuals so a step from the LM point does not land on the
+  // exact linear fit; one step from the start covers that case. Skip when
+  // the caller asked for zero iterations.
+  if (algorithm === 'lm' && lossTag === 'l2' && pFree > 0 && options.maxIterations !== 0) {
+    const fromBest = glsStep(bestX);
+    // The affine, unconstrained QR solve gives the least-squares
+    // minimizer even when evaluation rounds its objective slightly above LM's.
+    const affine =
+      freeIdx.every((pi) => !isFiniteBound(boundsLo[pi]) && !isFiniteBound(boundsHi[pi])) &&
+      parameterDegree(node, new Set(freeIdx.map((pi) => paramNames[pi]))) <= 1;
+    if (
+      fromBest &&
+      (fromBest.loss < bestLoss ||
+        (affine && fromBest.loss - bestLoss <= Number.EPSILON * bestLoss))
+    ) {
+      bestX = fromBest.x;
+      bestLoss = fromBest.loss;
+    }
+    const fromInit = glsStep(xBase);
+    if (fromInit && fromInit.loss < bestLoss) {
+      bestX = fromInit.x;
+      bestLoss = fromInit.loss;
+    }
+  }
+
+  let standardErrors: Float64Array | null = null;
+  if (lossTag === 'l2') {
+    if (pFree === 0 && m >= 1) {
+      standardErrors = new Float64Array(p);
+    } else if (pFree > 0 && m > pFree) {
+      const batch = evaluateAt(bestX);
+      const rVec = new Array<number>(m);
+      let ok = true;
+      for (let j = 0; j < m; j++) {
+        const row = frozenRows[j];
+        if (!rowActive(row, batch)) {
+          ok = false;
+          break;
+        }
+        const pred = batch.values[row];
+        rVec[j] = sqrtW(row) * (pred - observed[row]);
+      }
+      if (ok) {
+        const cols = buildJacobianColumns(Array.from(bestX), batch, false, null);
+        const { J, scales } = scaledJacobian(cols);
+        if (J.every((row) => row.every(Number.isFinite))) {
+          const R = qr(J, { mode: 'reduced' }).R.toArray();
+          const cutoff = Number.EPSILON * Math.max(m, pFree) * Math.sqrt(m);
+          if (R.every((row, i) => Math.abs(row[i]) > cutoff)) {
+            const residualScale = powerOfTwoScaleOf(rVec);
+            const standardDeviation =
+              residualScale * (norm2(divideByScale(rVec, residualScale)) / Math.sqrt(m - pFree));
+            const errors = new Float64Array(p);
+            for (let i = 0; i < pFree; i++) {
+              // Row i of R^-1, from forward substitution with the transpose of R.
+              const inverseRow = new Array<number>(pFree).fill(0);
+              for (let j = i; j < pFree; j++) {
+                let value = j === i ? 1 : 0;
+                for (let k = i; k < j; k++) value -= R[k][j] * inverseRow[k];
+                inverseRow[j] = value / R[j][j];
+              }
+              errors[freeIdx[i]] = standardDeviation * (norm2(inverseRow) / scales[i]);
+            }
+            if (errors.every(Number.isFinite)) standardErrors = errors;
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    parameters: bestX,
+    loss: bestLoss,
+    converged: bestConverged,
+    evaluations,
+    validRows: m,
+    standardErrors,
+  };
+}

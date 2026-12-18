@@ -9,8 +9,8 @@
  *      require max abs diff < 1e-12. For the 5 ops with a managed twin
  *      (abs/sin/cos/exp/log) ALSO require bit-identity to managed `array_<op>`.
  *   2. General integer-order Bessel `bessel_j_f64` / `bessel_y_f64` — vs the JS
- *      `_besselJn` / `_besselYn` reference (ported verbatim from
- *      functions/src/wasm/special/wasm-bridge.ts), require max abs diff < 1e-9.
+ *      `besselJScalar` / `besselYScalar` reference (ported verbatim from
+ *      functions/src/wasm/special/bessel.ts), require max abs diff < 1e-9.
  *   3. Poly aliases `poly_resultant_f64` / `poly_discriminant_f64` — present and
  *      numerically correct on a known case.
  *
@@ -115,7 +115,8 @@ function linspace(lo, hi, n) {
 // ---------------------------------------------------------------------------
 // JS scalar references.
 //   - simple Math.* for the transcendentals (the bridge / typed defns)
-//   - sec/csc/cot: 1/Math.cos, 1/Math.sin, 1/Math.tan (typed/trigonometry.ts)
+//   - sec/csc/cot: 1/Math.cos, 1/Math.sin, 1/Math.tan
+//     (trigonometry/src/trig-dispatch/trigonometry.ts)
 //   - erfc: validated continued-fraction scalar (typed/special.ts)
 // ---------------------------------------------------------------------------
 function _erfSeries(a) {

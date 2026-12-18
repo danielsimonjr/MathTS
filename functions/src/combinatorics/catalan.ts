@@ -1,8 +1,10 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
-import { assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
-import { roundedCatalan } from '../probability/rounded-loop.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type BigNumberInstance as BigNumber,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { assertLoopOrder, MAX_LOOP_ORDER } from '../shared/limits.js';
+import { roundedCatalan } from './rounded-loop.js';
 import type { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
 
 // Type definitions for combinatorics

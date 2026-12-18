@@ -12,8 +12,11 @@
  * @packageDocumentation
  */
 
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { NumericError, arraySize, notSquareError } from '@danielsimonjr/mathts-core/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import {
   eig,
   svd,
@@ -41,17 +44,16 @@ import {
   transposeNestedArray as transpose,
 } from '@danielsimonjr/mathts-matrix';
 import { mathTyped, BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../factories/scope.js';
 import {
   collectionSize,
   isNumberMatrix,
-  squareOrder,
   sparseToArray,
+  squareOrder,
   type SparseLike,
-} from './number-matrix.js';
-import { arraySize } from '../utils/array.js';
-import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+  denseOfSize,
+  sparseOfSize,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -1093,7 +1095,7 @@ export const pinv = mathTyped('pinv', {
   // The pseudo-inverse of a nonzero scalar is its reciprocal; of zero, zero (mathjs). Each
   // scalar type keeps its type, so BigNumber and Fraction stay exact.
   number: (x: number): number => (x === 0 ? 0 : 1 / x),
-  BigNumber: (x: BigNumber): BigNumber => (x.isZero() ? x : BigNumber.fromNumber(1).divide(x)),
+  BigNumber: (x: BigNumber): BigNumber => (x.isZero() ? x : new BigNumber(1).divide(x)),
   Fraction: (x: Fraction): Fraction => (x.isZero() ? x : x.inverse()),
   Complex: complexPseudoInverse,
   // A native DenseMatrix goes to the SVD path. A boxed matrix (from `matrix()`) of numbers goes
@@ -1311,6 +1313,13 @@ export const matrixExpm = mathTyped('matrixExpm', {
   SparseMatrix: expmSparse,
   Array: expmArray,
 });
+
+// The canonical `expm` is this native `matrixExpm` (DenseMatrix/Array dispatch,
+// backend-accelerated); `typed/index.ts` re-exports it under that name. The former
+// factory-Padé `createExpm` captured a scalar-only `multiply` and threw on every matrix
+// input, and it had no `Array` signature (B2). The factory scope reads the same function,
+// so the parse path and the API agree.
+factoryScope.expm = matrixExpm;
 
 /**
  * The exponential of a dense matrix argument, in the class of the argument. A native

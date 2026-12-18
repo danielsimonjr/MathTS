@@ -6,8 +6,8 @@ import {
   getSafeProperty,
   isSafeProperty,
   setSafeProperty,
-} from '../../../../expression/src/utils/customs.js';
-import { isMap, isObject } from '../../../../expression/src/utils/is.js';
+} from '../../../../expression/src/sandbox/customs.js';
+import { isMap, isObject } from '../../../../expression/src/guards/is.js';
 
 /**
  * A map facade on a bare object.

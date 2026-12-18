@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.dts.json",
+  "compilerOptions": { "rootDir": "./src/render" },
+  "include": ["src/render/render-file.ts", "types/**/*.d.ts", "src/**/*.d.ts"]
+}

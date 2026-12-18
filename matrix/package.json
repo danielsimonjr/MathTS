@@ -19,6 +19,11 @@
       "types": "./dist/sparse-elementwise-binary.d.ts",
       "default": "./dist/sparse-elementwise-binary.js"
     },
+    "./internal": {
+      "import": "./dist/internal.js",
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -38,23 +43,6 @@
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
     "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs"
-  },
-  "tsdown": {
-    "entry": [
-      "src/index.ts",
-      "src/sparse-elementwise-binary.ts"
-    ],
-    "format": "esm",
-    "fixedExtension": false,
-    "dts": false,
-    "outputOptions": {
-      "comments": {
-        "legal": true,
-        "annotation": true,
-        "jsdoc": false
-      }
-    },
-    "sourcemap": true
   },
   "dependencies": {
     "@danielsimonjr/mathts-core": "^0.30.1",

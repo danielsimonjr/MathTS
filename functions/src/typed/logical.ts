@@ -17,7 +17,7 @@
  * @packageDocumentation
  */
 
-import { collectionBinaryRows } from './collection-binary.js';
+import { collectionBinaryRows, mapEachLeaf } from '@danielsimonjr/mathts-matrix/internal';
 import {
   mathTyped,
   Complex,
@@ -29,7 +29,6 @@ import {
   isUnitValue,
 } from '@danielsimonjr/mathts-core';
 import type { UnitInstance as Unit } from '@danielsimonjr/mathts-core';
-import { mapEachLeaf } from './f64-kernels.js';
 
 // =============================================================================
 // Internal helpers

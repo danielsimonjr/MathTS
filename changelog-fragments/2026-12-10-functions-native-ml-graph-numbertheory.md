@@ -1,0 +1,1 @@
+- **functions**: Move plain `ml/`, `graph/`, and `numbertheory/` modules into `functions/src/native/` and re-export them via the `native/` barrel (Refs #2682, Refs #1855).

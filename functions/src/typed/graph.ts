@@ -31,11 +31,20 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { mulberry32 } from '@danielsimonjr/mathts-core';
-import { assertAllocSize } from '../utils/limits.js';
-import { aggregateRestartVectors, type RestartAggregation } from './aggregate-restart.js';
-import { CENTRALITY_WORKER_THRESHOLD, runCentralityRestarts } from './centrality-restarts.js';
+import { assertAllocSize } from '../shared/limits.js';
+import {
+  aggregateRestartVectors,
+  type RestartAggregation,
+} from './fast-paths/aggregate-restart.js';
+import {
+  CENTRALITY_WORKER_THRESHOLD,
+  runCentralityRestarts,
+} from './fast-paths/centrality-restarts.js';
 
 export { CENTRALITY_WORKER_THRESHOLD };
 

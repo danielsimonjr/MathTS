@@ -1,6 +1,6 @@
-import { errorTransform } from './utils/errorTransform.js';
-import { factory } from '../utils/factory.js';
-import { isNumber } from '../utils/is.js';
+import { errorTransform } from './callbacks/errorTransform.js';
+import { factory } from '../factory/factory.js';
+import { isNumber } from '../guards/is.js';
 
 interface TypedFunction<T = unknown> {
   (...args: unknown[]): T;

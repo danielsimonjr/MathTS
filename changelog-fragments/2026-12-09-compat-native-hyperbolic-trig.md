@@ -1,0 +1,1 @@
+- `compat`: evaluate finite BigNumber `sinh`, `cosh`, `tanh`, `coth`, `sech`, and `csch` through native MathTS BigNumber hyperbolic kernels inside proven precision and margin bounds (Refs #2416, Refs #1855).

@@ -2,18 +2,18 @@
  * Public entry point of the univariate factorization engine: parse an
  * expression string into an integer polynomial, run the Zassenhaus pipeline
  * (`factorUnivariateZ`), and render the irreducible factorization back to a
- * string that matches `algebra.ts`'s `factor()` output conventions.
+ * string that matches `algebra/polynomial-cas.ts`'s `factor()` output conventions.
  *
- * This module is deliberately self-contained (it does not import `algebra.ts`)
+ * This module is deliberately self-contained (it does not import `algebra/polynomial-cas.ts`)
  * so wiring it into `factor()` introduces no import cycle. It reuses the shared
- * polynomial parser from `../polynomial-ideal.js` and the `bigint` engine from
+ * polynomial parser from `../polynomial/ideal.js` and the `bigint` engine from
  * this directory.
  *
  * Part of the univariate factorization engine
  * (`functions/src/typed/factorization/`).
  */
 
-import { polyFromExpression, polyToDenseCoefficients, type Poly } from '../polynomial-ideal.js';
+import { polyFromExpression, polyToDenseCoefficients, type Poly } from '../polynomial/ideal.js';
 import { degree, type IntPoly } from './integer-poly.js';
 import { factorUnivariateZ } from './zassenhaus.js';
 import { fromAlgebraExpr, toAlgebraString } from './multi-poly.js';
@@ -24,9 +24,9 @@ import { renderDescendingUnivariate } from './render-univariate.js';
 const INT_TOLERANCE = 1e-7;
 
 /**
- * Convert a single-variable `Poly` (from `polynomial-ideal.ts`) to a dense
+ * Convert a single-variable `Poly` (from `typed/polynomial/ideal.ts`) to a dense
  * ascending coefficient array (index = power), trimming trailing near-zeros.
- * Mirrors `algebra.ts`'s private `polyToDense` (kept local to avoid an import
+ * Mirrors `algebra/polynomial-cas.ts`'s private `polyToDense` (kept local to avoid an import
  * cycle).
  */
 function polyToDense(p: Poly): number[] {
@@ -41,7 +41,7 @@ function polyToDense(p: Poly): number[] {
  * parentheses) human-readable string with the repo's spacing/`*`/`^` style and
  * unit coefficients elided: `[1,0,1] → "x^2 + 1"`, `[-1,0,2] → "2*x^2 - 1"`.
  * Coefficients are rounded for display; zero terms are omitted. Exported so
- * `algebra.ts` can render an unfactorable higher-degree remainder consistently.
+ * `algebra/polynomial-cas.ts` can render an unfactorable higher-degree remainder consistently.
  */
 export function cleanUnivariatePoly(coeffs: number[], v: string): string {
   return renderDescendingUnivariate(
@@ -62,7 +62,7 @@ export function cleanUnivariatePoly(coeffs: number[], v: string): string {
 
 /**
  * Render a linear integer factor `a*x + b` (primitive, `a > 0`) the same way
- * `algebra.ts`'s `formatLinearFactor` renders it: `(x - 1)`, `(2*x + 1)`,
+ * `algebra/polynomial-cas.ts`'s `formatLinearFactor` renders it: `(x - 1)`, `(2*x + 1)`,
  * `(x)`, ...
  */
 function renderLinearFactor(poly: IntPoly, v: string): string {

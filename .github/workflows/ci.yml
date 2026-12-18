@@ -172,6 +172,14 @@ jobs:
           node --test tools/test/classify-pr-changes.test.mjs
           node --test tools/test/docs-only-ci-guard.test.mjs
 
+      # challenger-pr1753 fails on any runtime import cycle in compat/src (and pins the
+      # docs-only manifest guard and three bundle-budget checks). It reads source files only.
+      - name: Tracked directory layout
+        run: |
+          node --test tools/test/check-layout.test.mjs
+          node tools/test/check-layout.mjs
+          node --test tools/test/challenger-pr1753.test.mjs
+
       # The dependency-graph reports in docs/Architecture are generated and not committed
       # (.gitignore names them), so a clean checkout has none of them. This step writes them and
       # holds two gates that read them: the file census (`docs:deps` fails when a tracked .ts is
@@ -323,7 +331,7 @@ jobs:
           node --test tools/test/functions-shard-partition.test.mjs
           node --test tools/test/coverage-suite-scope.test.mjs
           node --test tools/test/prepush-report.test.mjs
-          node --test compat/scripts/bun-test-batches.test.mjs compat/scripts/lcov-merge.test.mjs
+          node --test compat/scripts/test-runner/bun-test-batches.test.mjs compat/scripts/test-runner/lcov-merge.test.mjs
 
       - name: Source map backfill tests
         if: steps.changes.outputs.non_code != 'true'
@@ -353,6 +361,13 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/scalar-search-harness.test.mjs
 
+      # The LLM-context tools must restore what they wrote: compress-for-context -d and
+      # chunking-for-files split + merge, byte for byte (#2757). The tests run the tools from
+      # source under bun, as tools/README.md documents.
+      - name: Context tool round-trip tests
+        if: steps.changes.outputs.non_code != 'true'
+        run: node --test tools/test/compress-for-context.test.mjs tools/test/chunking-for-files.test.mjs
+
       # docs/BENCHMARK_RESULTS.md must be the render of docs/benchmarks/wasm-public-call.json.
       - name: Benchmark results generator tests
         if: steps.changes.outputs.non_code != 'true'
@@ -377,9 +392,9 @@ jobs:
       - name: compat generated metadata checks
         if: steps.changes.outputs.non_code != 'true'
         run: |
-          node compat/scripts/gen-parity-names.mjs --check
-          node compat/scripts/gen-internal-names.mjs --check
-          node compat/scripts/gen-mathjs-help-docs.mjs --check
+          node compat/scripts/generators/gen-parity-names.mjs --check
+          node compat/scripts/generators/gen-internal-names.mjs --check
+          node compat/scripts/generators/gen-help-docs.mjs --check
 
       - name: compat fast-instance test
         if: steps.changes.outputs.non_code != 'true'
@@ -517,7 +532,7 @@ jobs:
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.compat_test_only != 'true'
         run: |
           node --test tools/test/sprint-baseline.test.mjs
-          node tools/benchmarks/sprint-baseline.mjs --check
+          node tools/benchmark/sprint-baseline.mjs --check
 
       # The self-test runs each gate with an injected slowdown (it must fail) and with the
       # A/A control (it must measure a ratio of about 1). It runs before the gates, so a broken

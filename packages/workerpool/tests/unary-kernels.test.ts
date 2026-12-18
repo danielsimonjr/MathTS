@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { MathWorkerPool } from '../src/index.js';
-import { UNARY_KERNELS, applyUnary, type UnaryFn } from '../src/unary-kernels.js';
+import { UNARY_KERNELS, applyUnary, type UnaryFn } from '../src/numeric-kernels/unary-kernels.js';
 
 const FNS: UnaryFn[] = ['abs', 'sqrt', 'exp', 'log', 'sin', 'cos', 'tan', 'negate', 'square'];
 

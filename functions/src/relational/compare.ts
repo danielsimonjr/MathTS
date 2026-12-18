@@ -1,14 +1,13 @@
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
-import { nearlyEqual } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatAlgo05xSfSf } from '../type/matrix/utils/matAlgo05xSfSf.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
+import { unorderedComplex } from './complex-order.js';
+import {
+  nearlyEqualBigNumber as bigNearlyEqual,
+  nearlyEqual,
+  factory,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { comparisonRows } from '@danielsimonjr/mathts-matrix/internal';
 import { createCompareUnits } from './compareUnits.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
 
 // Type definitions for compare
 interface BigNumberType {
@@ -58,13 +57,6 @@ export const createCompare = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, config, matrix, BigNumber, Fraction, DenseMatrix }: CompareDependencies) => {
-    const matAlgo03xDSf = createMatAlgo03xDSf({ typed });
-    const matAlgo05xSfSf = createMatAlgo05xSfSf({ typed });
-    const matAlgo12xSfs = createMatAlgo12xSfs({ typed, DenseMatrix });
-    const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
-      typed,
-      matrix,
-    });
     const compareUnits = createCompareUnits({ typed });
 
     /**
@@ -118,7 +110,7 @@ export const createCompare = /* #__PURE__ */ factory(
           // `new BigNumber(n)`. `x.cmp(y)` + `new BigNumber(n)` both silently failed here, so this
           // factory compare (used by sort/median/quantileSeq) left BigNumber arrays unsorted.
           const cmp = bigNearlyEqual(x, y, config.relTol, config.absTol) ? 0 : x.compareTo(y);
-          return BigNumber.fromNumber(cmp);
+          return new BigNumber(cmp);
         },
 
         'bigint, bigint': function (x: bigint, y: bigint): bigint {
@@ -129,16 +121,10 @@ export const createCompare = /* #__PURE__ */ factory(
           return new Fraction(x.compare(y));
         },
 
-        'Complex, Complex': function (): never {
-          throw new TypeError('No ordering relation is defined for complex numbers');
-        },
+        'Complex, Complex': unorderedComplex,
       },
       compareUnits,
-      matrixAlgorithmSuite({
-        SS: matAlgo05xSfSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      })
+      comparisonRows(typed, matrix, DenseMatrix)
     );
   }
 );

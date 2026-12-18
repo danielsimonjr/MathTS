@@ -49,3 +49,8 @@ tools/codebase-inventory.json
 # Generated static site (tools/generate-landing-site.mjs and tools/generate-api-index.mjs are authoritative)
 /site/
 functions/tests/fixtures/fourjs-parity.json
+
+# Byte-for-byte copy of the root package.json (the #2757 compress-for-context repro). Prettier
+# formats only a file named package.json with the json-stringify parser, so it would re-wrap
+# this copy and the round-trip test would no longer use the repro bytes.
+tools/test/compress-for-context.package-sample.json

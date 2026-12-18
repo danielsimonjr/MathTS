@@ -3,25 +3,25 @@
   "vitest": [
     "tests/docs/readme-fences.test.ts",
     "tests/docs/async-samples.test.ts",
-    "tests/integration/examples-smoke.test.ts",
-    "tests/integration/export-index-completeness.test.ts",
-    "tests/integration/dogfood-g27-packaging.test.ts",
-    "functions/tests/docs-reference-completeness.test.ts",
-    "functions/tests/docs-sync.test.ts",
-    "functions/tests/docs-partial-derivative-example.test.ts",
-    "functions/tests/deterministic.test.ts",
+    "tests/integration/packaging-and-examples/examples-smoke.test.ts",
+    "tests/integration/packaging-and-examples/export-index-completeness.test.ts",
+    "tests/integration/packaging-and-examples/dogfood-g27-packaging.test.ts",
+    "functions/tests/docs-and-generation/docs-reference-completeness.test.ts",
+    "functions/tests/docs-and-generation/docs-sync.test.ts",
+    "functions/tests/algebra/symbolic/docs-partial-derivative-example.test.ts",
+    "functions/tests/gpu-kernels/deterministic.test.ts",
     "evaluator/tests/dogfood-796.test.ts",
-    "expression/tests/dogfood-g20-parser-evaluator.test.ts",
-    "functions/tests/dogfood-g22-expression-sandbox.test.ts",
+    "expression/tests/public-api/dogfood-g20-parser-evaluator.test.ts",
+    "functions/tests/factories/dogfood-g22-expression-sandbox.test.ts",
     "parser/tests/dogfood-715.test.ts",
     "units/tests/value-contract.test.ts",
-    "compat/tests/parity/named-docs-values.test.ts",
+    "compat/tests/help/named-docs-values.test.ts",
     {
-      "file": "compat/tests/parity/full-surface.test.ts",
+      "file": "compat/tests/parity/surface/full-surface.test.ts",
       "testNamePattern": "embedded-docs|intentional divergences"
     },
     {
-      "file": "compat/tests/parity/adversarial-g19.test.ts",
+      "file": "compat/tests/parity/adversarial/adversarial-g19.test.ts",
       "testNamePattern": "F4:"
     }
   ],
@@ -53,15 +53,15 @@
       "reason": "Docs-only classifier test: the string docs/api/functions.md is a classification input, not a docs read."
     },
     {
-      "file": "compat/tests/parity/adversarial-g01.test.ts",
+      "file": "compat/tests/parity/adversarial/adversarial-g01.test.ts",
       "reason": "G01 adversarial uses sweepDocs against mathjs embedded docs; full CI Test job only."
     },
     {
-      "file": "compat/tests/parity/adversarial-g18.test.ts",
+      "file": "compat/tests/parity/adversarial/adversarial-g18.test.ts",
       "reason": "Full CI mathjs oracle probes; docs/api/compat.md assertions run with the G18 suite, not docs-only CI."
     },
     {
-      "file": "compat/tests/parity/g18-parity.test.ts",
+      "file": "compat/tests/dispatch/signatures/g18-parity.test.ts",
       "reason": "Full CI mathjs oracle probes; docs/api/compat.md assertions run with the G18 suite, not docs-only CI."
     }
   ]

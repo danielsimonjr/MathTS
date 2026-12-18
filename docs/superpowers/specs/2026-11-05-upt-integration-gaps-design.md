@@ -6,7 +6,7 @@ merged as `4ceffef0`, file
 `docs/audit/2026-11-05-mathts-integration-gaps.md` on Universal-Physics-Tensor
 `master`. This spec is the MathTS response. It authorizes MathTS design and
 the implementation plan at
-`docs/superpowers/plans/2026-11-05-upt-integration-gaps.md`. It does not
+`docs/archive/plans/2026-11-05-upt-integration-gaps.md`. It does not
 authorize a UPT code change, a pin bump, a tag, or an npm publish.
 
 **Goal:** Close every open MathTS-side gap in that audit (P0 N4; P1 U3, U4,

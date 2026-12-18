@@ -35,21 +35,26 @@ import {
   isFraction,
   isUnit,
 } from '@danielsimonjr/mathts-core';
-import { isDenseMatrix, isSparseMatrix } from '../utils/is.js';
-import { isMatrix as isPublicMatrix } from '../utils/matrix-predicates.js';
-import { arraySize, broadcastArrays, broadcastSizes } from '../utils/array.js';
-import { denseOfSize } from '../factories/matrix-bridge.js';
+import { arraySize, broadcastArrays, broadcastSizes } from '@danielsimonjr/mathts-core/internal';
 import {
+  factoryIsDenseMatrix as isDenseMatrix,
+  factoryIsSparseMatrix as isSparseMatrix,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { isMatrix as isPublicMatrix } from '../matrix-functions/shape/matrix-predicates.js';
+import {
+  denseOfSize,
+  collectionBinaryRows,
   tolEqualBigNumber,
   tolEqualComplex,
   tolEqualNumber,
-} from '../relational/live-tolerance.js';
-import { collectionBinaryRows, unitSiValue, unitsEqual } from './collection-binary.js';
+  unitSiValue,
+  unitsEqual,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   isDenseMatrix as isNativeDense,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { matrixResult } from './vector-transform.js';
+import { matrixResult } from '../shared/vector-transform.js';
 
 // =============================================================================
 // Internal helpers

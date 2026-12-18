@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { MathWorkerPool } from '../src/index.js';
-import { tensordotRange } from '../src/tensordot-range.js';
+import { tensordotRange } from '../src/numeric-kernels/tensordot-range.js';
 import { legacyParallelKernel, legacyWorkerKernel } from './fixtures/tensordot-legacy-kernel.js';
 
 /**

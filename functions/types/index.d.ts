@@ -1,4 +1,4 @@
-import { Decimal } from 'decimal.js';
+import type { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
 import { Fraction } from 'fraction.js';
 
 export { Fraction };
@@ -4424,7 +4424,7 @@ export interface MatrixCtor {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface BigNumber extends Decimal {}
+export interface BigNumber extends CoreBigNumber {}
 
 export interface Complex {
   re: number;

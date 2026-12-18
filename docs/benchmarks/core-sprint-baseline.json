@@ -2,7 +2,7 @@
   "node": "v22.23.5",
   "platform": "linux",
   "arch": "x64",
-  "command": "node tools/benchmarks/sprint-baseline.mjs",
+  "command": "node tools/benchmark/sprint-baseline.mjs",
   "note": "Timings are one machine. Fingerprints are the contract. Not a speedup claim.",
   "runs": [
     {

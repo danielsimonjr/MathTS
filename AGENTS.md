@@ -52,24 +52,24 @@ What remains in `functions/src/` is **all reachable from
 
 - ✅ `typed/` (typed-dispatch impls) + `typed/cas.ts`
 - ✅ `factories/` — **activated** mathjs leaf factories, re-exported from
-  `index.ts` (these import the surviving category dirs `arithmetic/`, `algebra/`,
-  `type/`, `utils/`, `plain/`, … — those are now ACTIVE, edit them normally)
+  `index.ts` (these import the surviving category dirs `algebra/`,
+  `type/`, `utils/`, … — those are now ACTIVE, edit them normally)
 - ✅ `wasm/` bridges (`*Dispatch`, `WasmLoader`, `integrity`) + the wired
   expression evaluator `factories/evaluate.ts` (`evaluate` / `compileExpr` /
   `parse`, backed by the `expression` package)
 
 A few legacy synced files were intentionally KEPT because direct tests exercise
-them: `functions/src/signal/{fft,conv}.ts` and `functions/src/type/local/Decimal.ts`.
+them: `functions/src/signal/{fft,conv}.ts` and `core/src/decimal/engine/decimal.ts`.
 
 > ⚠️ **There are THREE different `fft`s in this repo. Know which one you are touching.**
 >
-> | symbol                     | where                                          | who reaches it                                                                  |
-> | -------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------- |
-> | `fft` (**the public one**) | `functions/src/matrix/fft.ts` (mathjs factory) | `import { fft } from '@danielsimonjr/mathts-functions'`                         |
-> | `parallelFFT`              | `functions/src/typed/signal.ts`                | exported as `parallelFFT`; Float64Array in/out; routes to the GPU when opted in |
-> | `fft` (**not exported**)   | `functions/src/signal/fft.ts`                  | internal — backs `conv.ts` only                                                 |
+> | symbol                     | where                                                             | who reaches it                                                                  |
+> | -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+> | `fft` (**the public one**) | `functions/src/matrix-functions/spectral/fft.ts` (mathjs factory) | `import { fft } from '@danielsimonjr/mathts-functions'`                         |
+> | `parallelFFT`              | `functions/src/typed/signal.ts`                                   | exported as `parallelFFT`; Float64Array in/out; routes to the GPU when opted in |
+> | `fft` (**not exported**)   | `functions/src/signal/transforms/fft.ts`                          | internal — backs `conv.ts` only                                                 |
 >
-> All three now share one core: **`functions/src/signal/fft-core-f64.ts`**. Optimising the wrong
+> All three now share one core: **`functions/src/signal/transforms/fft-core-f64.ts`**. Optimising the wrong
 > one and publishing a claim about it is a mistake that has already been made here — verify with
 > `import * as F from '@danielsimonjr/mathts-functions'; F.fft === F.parallelFFT` (it is `false`).
 > (The vestigial pre-migration AssemblyScript-source-as-`.ts` under `functions/src/wasm/`
@@ -92,25 +92,31 @@ input-position param types). Trust the **export surface in
 
 ## Where to find X (navigation hub)
 
-| You want…                                                                                  | Look in                                                                         |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                     |
-| Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                   |
-| **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                        |
-| **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `functions/src/gpu/`                                                            |
-| Rank-N Tensor (Float64Array)                                                               | `tensor/src/`                                                                   |
-| Autodiff (forward DualTensor, reverse Tape)                                                | `autograd/src/`                                                                 |
-| **Live** math functions (arithmetic, trig, stats, signal, CAS, …)                          | `functions/src/typed/`, `functions/src/factories/`                              |
-| ComputePool / WebWorker ops                                                                | `parallel/src/`                                                                 |
-| Expression parser/compiler/evaluator                                                       | `expression/src/` (wired via `functions/src/factories/evaluate.ts`)             |
-| `.mtsw` notebook runtime (parser, graph, executor)                                         | `workbook/src/`                                                                 |
-| mathjs-compat shim (`create(all)`)                                                         | `compat/src/`                                                                   |
-| AssemblyScript WASM source (the sole WASM backend — functions + matrix)                    | `assembly/src/`                                                                 |
-| Forked typed-function / workerpool                                                         | `packages/typed-function/`, `packages/workerpool/`                              |
-| Thin re-export packages (parser, ast, units, linalg, arithmetic, …)                        | top-level dirs; they re-export, no impl                                         |
-| Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/inventory/`                            |
-| Roadmaps, gap analyses, WASM plans                                                         | `docs/roadmap/` (active); dated one-off plans archived in `docs/archive/plans/` |
-| Standalone tools (dep-graph, benchmarks, mathjs-port)                                      | `tools/`                                                                        |
+| You want…                                                                                  | Look in                                                                                         |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Vector transforms and fraction parts                                                       | `functions/src/shared/`                                                                         |
+| Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate`                 |
+| Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                                     |
+| Native decimal helpers (`integerSqrt`, BigNumber pow/trig kernels)                         | `core/src/decimal/` via `@danielsimonjr/mathts-core/internal`                                   |
+| Typed arithmetic, factory scope and arithmetic promotion                                   | `arithmetic/src/` and `arithmetic/src/arith-factories/` via the package root and `/internal`    |
+| Typed trigonometry and leaf factories                                                      | `trigonometry/src/` and `trigonometry/src/trig-factories/` via the package root and `/internal` |
+| Matrix factories, solvers, bridge, input checks, sparse products and collection kernels    | `matrix/src/` via `@danielsimonjr/mathts-matrix/internal`                                       |
+| Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                                   |
+| **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                                        |
+| **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `functions/src/gpu-kernels/`                                                                    |
+| Rank-N Tensor (Float64Array)                                                               | `tensor/src/`                                                                                   |
+| Autodiff (forward DualTensor, reverse Tape)                                                | `autograd/src/`                                                                                 |
+| **Live** math functions (stats, signal, CAS, …)                                            | `functions/src/typed/`, `functions/src/factories/`                                              |
+| ComputePool / WebWorker ops                                                                | `parallel/src/`                                                                                 |
+| Expression parser/compiler/evaluator                                                       | `expression/src/` (wired via `functions/src/factories/evaluate.ts`)                             |
+| `.mtsw` notebook runtime (parser, graph, executor)                                         | `workbook/src/`                                                                                 |
+| mathjs-compat shim (`create(all)`)                                                         | `compat/src/`                                                                                   |
+| AssemblyScript WASM source (the sole WASM backend — functions + matrix)                    | `assembly/src/`                                                                                 |
+| Forked typed-function / workerpool                                                         | `packages/typed-function/`, `packages/workerpool/`                                              |
+| Thin re-export packages (parser, ast, units, linalg, …)                                    | top-level dirs; they re-export, no impl                                                         |
+| Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/inventory/`                                            |
+| Roadmaps, gap analyses, WASM plans                                                         | `docs/roadmap/` (active); dated one-off plans archived in `docs/archive/plans/`                 |
+| Standalone tools (dep-graph, benchmarks, mathjs-port)                                      | `tools/`                                                                                        |
 
 Dependency graph and per-package details live in **`CLAUDE.md` → Monorepo
 Structure**. Don't duplicate it here — reference it.
@@ -237,7 +243,7 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   - **f32 tolerances must come from the WGSL spec, not from your card.** WGSL only promises
     `sin`/`cos` to 2⁻¹¹ (~4.9e-4) _absolute_; SwiftShader spends that allowance where NVIDIA does
     not. Use `F32_REL_TOL` / `PEAK_REL_TOL`, which are adapter-gated.
-- Wall-clock CPU benchmarks live in `tests/benchmark/` and run **isolated** via
+- Wall-clock CPU benchmarks live in `tests/performance/` and run **isolated** via
   `npm run test:bench` (`vitest.config.bench.ts`, single-threaded). In the aggregate they measure
   machine contention, not code.
 
@@ -266,11 +272,11 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   `camelCase`, constants `UPPER_SNAKE_CASE`.
 - **Commits:** Conventional Commits (`feat(matrix):`, `fix(workbook):`). Atomic.
 - **Re-export packages** (`parser/`, `ast/`, `evaluator/`, `units/`, `numbers/`,
-  `linalg/`, `arithmetic/`, `trigonometry/`, `statistics/`, `signal/`) contain
+  `linalg/`, `statistics/`, `signal/`) contain
   **no implementation** — edit the source package they re-export, not these.
 - **Conflict-resistant shared files.** `compat/src/index.ts` is wiring only: the
-  function re-export list lives in `compat/src/function-reexports.ts` (one name
-  per line, sorted) and the wrappers in `compat/src/named-instance-exports.ts`;
+  function re-export list lives in `compat/src/factories/function-reexports.ts` (one name
+  per line, sorted) and the wrappers in `compat/src/factories/named-instance-exports.ts`;
   parity gap labels go into the per-issue JSON files under
   `compat/tests/parity/known-gaps/`, and changelog entries go into
   `changelog-fragments/`. Do not reintroduce hand-edited shared-list files —
@@ -316,17 +322,17 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
 From the 2026-05-01 security release. Any change touching these must preserve them
 (regression tests guard each):
 
-1. **WASM SHA-384 verification.** Canonical logic is `core/src/wasm-loader.ts`
+1. **WASM SHA-384 verification.** Canonical logic is `core/src/platform/wasm-loader.ts`
    (`sha384OfBuffer` / `verifyWasmIntegrity`). `WasmModuleLoader` in the same
    module runs the compare in `precompile`, `loadNodeWasm`, and `loadBrowserWasm`
-   before compile/instantiate; `functions` and `matrix` `WasmLoader` subclasses
-   inherit that path. Never weaken/skip — even on streaming compile. Tests:
+   before compilation for the functions loader. Matrix uses the same verifier
+   in `WASMBackend.loadAsModule`. Never skip verification on streaming paths. Tests:
    `functions/tests/security/wasm-integrity.test.ts`,
    `matrix/tests/security/wasm-integrity.test.ts`.
 2. **Expression sandbox.** All property/method access in `expression/src/` must
    go through `getSafeProperty`/`setSafeProperty`/`getSafeMethod`
-   (`expression/src/utils/customs.ts`). No direct `obj[name]`. Test:
-   `expression/tests/security/sandbox.test.ts`.
+   (`expression/src/sandbox/customs.ts`). No direct `obj[name]`. Test:
+   `expression/tests/sandbox/sandbox.test.ts`.
 3. **WorkerPool timeout.** `parallel/src/WorkerPool.ts#execute()` `timeoutMs` +
    hung-worker replacement plumbing must stay.
 

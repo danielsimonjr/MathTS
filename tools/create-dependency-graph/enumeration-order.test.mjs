@@ -59,7 +59,11 @@ function writeFixture(root) {
   put(
     'functions/src/index.ts',
     ['zeta', 'alpha', 'mid']
-      .flatMap((stem) => [`./typed/${stem}.js`, `./wasm/${stem}/bridge.js`, `./gpu/${stem}-gpu.js`])
+      .flatMap((stem) => [
+        `./typed/${stem}.js`,
+        `./wasm/${stem}/bridge.js`,
+        `./gpu-kernels/${stem}-gpu.js`,
+      ])
       .map((path) => `import '${path}';\n`)
       .join('')
   );
@@ -81,7 +85,7 @@ function writeFixture(root) {
       `function ${stem}Dispatch(x) { return withAsF64(x); }\nfunction ${stem}PlainDispatch(x) { return x; }\n`
     );
     put(
-      `functions/src/gpu/${stem}-gpu.ts`,
+      `functions/src/gpu-kernels/${stem}-gpu.ts`,
       `export function ${stem}GpuDispatch(x) { return getGpuDevice(x); }\n`
     );
   }

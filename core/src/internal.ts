@@ -9,24 +9,26 @@
  * helpers shared across the monorepo. See the `project-all-libraries-build-on-core`
  * principle: keep the implementation in the standard layer once and let it propagate.
  */
-export type { WasmMemoryHandle, CompiledWasmModule, AbortSignalLike } from './platform-types.js';
-export * from './is.js';
-export * from './number.js';
-export * from './radix-literal.js';
-export { decimalRoundingFromCode } from './types/bignumber.js';
-export * from './object.js';
-export { hasOwnProperty, endsWith, warnOnce, memoize } from './shared.js';
-export type { MemoizedFunction } from './shared.js';
+export type {
+  WasmMemoryHandle,
+  CompiledWasmModule,
+  AbortSignalLike,
+} from './platform/platform-types.js';
+export * from './type-guards/is.js';
+export * from './numeric/number.js';
+export * from './text-format/radix-literal.js';
+export { decimalRoundingFromCode } from './types/bignumber/bignumber.js';
+export * from './collections/object.js';
+export { hasOwnProperty, endsWith, warnOnce, memoize } from './type-guards/shared.js';
+export type { MemoizedFunction } from './type-guards/shared.js';
 
 // mathjs-compatible tolerance/matrix/number config (ConfigOptions/DEFAULT_CONFIG),
-// consolidated from the byte-identical copy formerly in
-// `functions/src/core/config.ts` (see the cross-package dedup pass,
-// docs/Architecture/duplicate-symbols.json). Distinct from — and NOT to be
+// shared by the factory substrate and its hosts. Distinct from — and NOT to be
 // confused with — the publicly-exported `MathTSConfig`/`DEFAULT_CONFIG` from
-// `./factory/factory.ts` (the factory-registry/backend-routing config); the two
+// `./function-registry/registry.ts` (the factory-registry/backend-routing config); the two
 // serve different subsystems and are intentionally NOT merged.
-export type { ConfigOptions } from './config.js';
-export { DEFAULT_CONFIG } from './config.js';
+export type { ConfigOptions } from './config/config.js';
+export { DEFAULT_CONFIG } from './config/config.js';
 
 // Error classes (Bucket B, commit 1), consolidated from the 2-3 way duplicated
 // copies formerly in expression/src/error/ (base, DimensionError, IndexError)
@@ -65,28 +67,32 @@ export type {
 // The one bigint greatest common divisor of the monorepo (non-negative for any signs).
 export { gcdBigInt } from './types/bigint-gcd.js';
 
-// mathjs-style factory helpers (name-sorted DAG loader), consolidated from the
-// duplicate copies formerly in expression/src/utils/factory.ts and
-// functions/src/utils/factory.ts. `isFactory`/`assertDependencies`/
-// `isOptionalDependency`/`stripOptionalNotation` were adopted in Bucket B slice 1;
-// `sortFactories`/`create` are now ALSO adopted (Bucket B, commit 2) — this file's
-// `sortFactories` throws on ANY circular dependency (direct or indirect; see
-// `core/tests/factory-sort.test.ts`), which was a proven behavioral fix over the two
-// packages' former local copies (which only special-cased direct 2-cycles and
-// otherwise silently broke longer cycles via a visited-set guard without throwing).
-// Verified neither package's real factory-registration graph contains an actual
-// cycle before adopting core's stricter version — see
-// `functions/tests/dedup-bucketB-equivalence.test.ts` and each package's
-// `tests/utils-factory.test.ts`.
-//
-// `factory()`/`FactoryFunction`/`CreateFunction` remain DELIBERATELY LOCAL to each
-// package — core's stricter `CreateFunction<TDeps extends Record<string, unknown>>`
-// constraint rejects real call sites (see slice 1's note); only `sortFactories`/
-// `create` (which don't depend on that generic) are shared here.
-export * from './factory.js';
+// The native decimal helpers (#2416, moved from compat in #2757): the exact bigint
+// integer square root and the BigNumber power and trigonometric kernels that
+// reproduce the digits of decimal.js 10. compat uses the kernels; functions
+// re-exports `integerSqrt` as part of its public number-theory API.
+export {
+  integerSqrt,
+  nativeDecimalPow,
+  NATIVE_CIRCULAR_TRIG_MAX_PRECISION,
+  NATIVE_HYPERBOLIC_TRIG_MAX_PRECISION,
+  NATIVE_INVERSE_TRIG_MAX_PRECISION,
+  nativeForwardCircularTrig,
+  nativeForwardHyperbolicTrig,
+  nativeInverseTrig,
+} from './decimal/index.js';
+export type {
+  NativeForwardCircularTrigName,
+  NativeForwardHyperbolicTrigName,
+  NativeInverseTrigName,
+} from './decimal/index.js';
+
+// Dependency factories and their DAG loader. The callable factory accepts
+// both indexed dependency records and named dependency interfaces.
+export * from './factory-substrate/runtime/factory.js';
 
 // Generic-value string formatting, consolidated from expression/src/utils/string.ts
-// and functions/src/utils/string.ts. Aliased to `formatGeneric` because `./number.js`
+// and functions/src/utils/string.ts. Aliased to `formatGeneric` because `./numeric/number.js`
 // already exports a `format` (for plain numbers) from this same barrel via `export *`
 // above — an unaliased `export *` here would collide (TS2308).
 export {
@@ -95,11 +101,11 @@ export {
   escape,
   compareText,
   type GeneralFormatOptions,
-} from './string.js';
+} from './text-format/string.js';
 
 // BigNumber (decimal.js-shaped) formatting, consolidated from
 // expression/src/utils/bignumber/formatter.ts and functions/src/utils/bignumber/formatter.ts.
-// Aliased for the same reason as the string formatter above: `./number.js` already exports
+// Aliased for the same reason as the string formatter above: `./numeric/number.js` already exports
 // `format`/`toEngineering`/`toExponential`/`toFixed` for plain numbers.
 export {
   format as formatBigNumber,
@@ -107,7 +113,7 @@ export {
   toExponential as toExponentialBigNumber,
   toFixed as toFixedBigNumber,
   type BigNumberValue,
-} from './bignumber-formatter.js';
+} from './text-format/bignumber-formatter.js';
 
 // Unit factory type contract (relocated here as the Unit merges into core; consumed
 // by the mathjs-derived Unit while it still lives in the functions package).
@@ -125,6 +131,7 @@ export type {
   UnitComponent,
   UnitSystemEntry,
   UnitSystem,
+  UnitSystemName,
   UnitJSON,
   ConverterFn,
   TypeConverters,
@@ -147,7 +154,42 @@ export type {
 // retires its own copy (Unit-merge Phase 3). `CoreUnit` is the value export; the
 // `Unit` *type* continues to come from `is.js`.
 export { createCompatUnitClass, exactUnitValueIn } from './types/unit/Unit.js';
-export { createUnitClass, unitDependencies, Unit as CoreUnit } from './types/unit/index.js';
+export { createUnitClass } from './types/unit/Unit.js';
+import {
+  addScalar,
+  subtractScalar,
+  multiplyScalar,
+  divideScalar,
+  pow,
+  abs,
+  fix,
+  round,
+  equal,
+  isNumeric,
+  number,
+  Complex,
+  I,
+  isComplex,
+} from '@danielsimonjr/mathts-core';
+import { defaultUnitDependencies } from './types/unit/dependencies.js';
+export { Unit as CoreUnit } from '@danielsimonjr/mathts-core';
+/** Reuse the public numeric constructors and operations for custom unit factories. */
+export const unitDependencies = defaultUnitDependencies({
+  addScalar,
+  subtractScalar,
+  multiplyScalar,
+  divideScalar,
+  pow,
+  abs,
+  fix,
+  round,
+  equal,
+  isNumeric,
+  number,
+  Complex,
+  I,
+  isComplex,
+});
 
 // Cold array/collection/map utilities (Bucket B slice 2), consolidated from the
 // duplicate copies formerly in expression/src/utils/{array,collection,map}.ts and
@@ -162,7 +204,7 @@ export { createUnitClass, unitDependencies, Unit as CoreUnit } from './types/uni
 // generic `clone`/`get` already exported above. Aliased below to keep every name
 // in this barrel unambiguous; collection.ts's `deepMap`/`deepForEach` keep the
 // plain names since they are the ones most call sites want (Matrix-aware).
-export type { NestedArray, IdentifiedValue } from './array.js';
+export type { NestedArray, IdentifiedValue } from './collections/array.js';
 export {
   arraySize,
   isEmpty2DSize,
@@ -197,7 +239,7 @@ export {
   deepMap as deepMapArray,
   deepForEach as deepForEachArray,
   clone as cloneArray,
-} from './array.js';
+} from './collections/array.js';
 
 export {
   containsCollections,
@@ -206,8 +248,8 @@ export {
   reduce,
   scatter,
   validateDimension,
-} from './collection.js';
-export { _switch } from './switch.js';
+} from './collections/collection.js';
+export { _switch } from './collections/transpose-2d.js';
 
 export {
   ObjectWrappingMap,
@@ -217,28 +259,19 @@ export {
   toObject,
   assign as assignMap,
   isObjectWrappingMap,
-} from './map.js';
+} from './collections/map.js';
 
-// Shared WASM-loader type shapes, consolidated from the byte-identical copies
-// formerly in functions/src/wasm/WasmLoader.ts + integrity.ts and
-// matrix/src/backends/WasmLoader.ts + wasm/integrity.ts (see
-// docs/Architecture/duplicate-symbols.json). `CompiledWasmModule` itself stays local to
-// each package — it genuinely differs (package-scoped ABI subsets).
-export type { LoadingMetrics, WasmManifest } from './types/wasm-loader.js';
+// WASM loading metrics and shared integrity manifest types.
+export type { LoadingMetrics, WasmManifest } from './platform/wasm-loader-types.js';
 
 // Shared WASM-loader RUNTIME logic (SHA-384 integrity verification + packaged
 // artifact path resolution), consolidated from the byte-identical `integrity.ts`
 // and `resolve.ts` copies formerly duplicated in functions/src/wasm/ and
 // matrix/src/backends/wasm/ (see docs/Architecture/duplicate-symbols.json). Each
 // package now re-exports these and injects its own `import.meta.url` for path
-// resolution. The SHA-384 hash-and-compare-before-instantiate runs inside
-// `WasmModuleLoader` (`precompile`, `loadNodeWasm`, `loadBrowserWasm`) before
-// compile/instantiate (CLAUDE.md / AGENTS.md Security Invariant #1); guarded by
-// both packages' tests/security/wasm-integrity.test.ts and wasm-loader-pin tests.
-// Each package's `WasmLoader` CLASS + singleton stay LOCAL — genuinely different
-// allocation models (functions: simple id=2 single-pointer; matrix: AS managed
-// header+data). Node fs/crypto access is via lazy dynamic import(), so this
-// stays off core's browser-facing `.` entry and adds no static node: taint.
+// resolution. Both WasmModuleLoader and matrix WASMBackend.loadAsModule
+// verify the binary before compilation when a manifest exists.
+// Lazy imports keep Node fs and crypto off the browser-facing entry.
 export {
   sha384OfBuffer,
   loadWasmManifest,
@@ -249,10 +282,10 @@ export {
   translateWasmAbort,
   guardWasmAborts,
   WasmModuleLoader,
-} from './wasm-loader.js';
+} from './platform/wasm-loader.js';
 
-export { allocAsHeader } from './wasm-as-header.js';
-export { importModule } from './node-module-import.js';
+export { allocAsHeader } from './platform/wasm-as-header.js';
+export { importModule } from './platform/node-module-import.js';
 
 // Power-of-2 scaling for kernels that square their entries, shared by matrix and functions (#1104, #1122).
 export {
@@ -267,13 +300,17 @@ export {
   entryRange,
   allFinite,
   withPow2Scale,
-} from './pow2-scale.js';
-export type { EntryRange } from './pow2-scale.js';
+} from './numeric/pow2-scale.js';
+export type { EntryRange } from './numeric/pow2-scale.js';
 // Allocation-free complex division and reciprocal: the kernels behind `Complex.divide` and
 // `Complex.inverse`, for code that keeps complex numbers as plain `{ re, im }` pairs.
-export { complexDivideParts, complexInverseParts } from './types/complex-kernels.js';
-export type { ComplexOut } from './types/complex-kernels.js';
-export { bigintToNumber, convertToNumber, isNumberTypedArray } from './typed/number-input.js';
+export { complexDivideParts, complexInverseParts } from './types/complex/complex-kernels.js';
+export type { ComplexOut } from './types/complex/complex-kernels.js';
+export {
+  bigintToNumber,
+  convertToNumber,
+  isNumberTypedArray,
+} from './typed-function/number-input.js';
 export { NATIVE_MATRIX_BRAND } from './types/type-marker.js';
 
 // The type tag of serialized values (`{ mathts: 'Complex', ... }`): the one place that
@@ -287,14 +324,19 @@ export {
   jsonTagged,
   readJsonTypeTag,
   setJsonTypeKey,
-} from './json-tag.js';
-export type { JsonTagged, JsonTypeKey, JsonTypeTag } from './json-tag.js';
-export { notSquareError } from './square-error.js';
+} from './types/json-tag.js';
+export type { JsonTagged, JsonTypeKey, JsonTypeTag } from './types/json-tag.js';
+export { notSquareError } from './error/square-error.js';
 
-export { isUnaryCollectionCallback, unaryCollectionCallback } from './typed/collection-callback.js';
+export {
+  isUnaryCollectionCallback,
+  unaryCollectionCallback,
+} from './typed-function/collection-callback.js';
 
-export { nearlyEqualBigNumber } from './arithmetic/nearly-equal-bignumber.js';
+export { nearlyEqualBigNumber } from './scalar-arithmetic/nearly-equal-bignumber.js';
 export {
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
-} from './arithmetic/round-bignumber.js';
+} from './scalar-arithmetic/round-bignumber.js';
+
+export * from './kernels/number/index.js';

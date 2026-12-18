@@ -33,7 +33,7 @@ import {
   type RawWasm,
 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
-import { solveAugmentedNormalEquations } from '../../typed/normal-equations-solve.js';
+import { solveAugmentedNormalEquations } from '../../typed/polynomial/normal-equations-solve.js';
 
 /**
  * Coefficient-count threshold above which we attempt the WASM kernel.
@@ -50,7 +50,7 @@ export const WASM_POLY_THRESHOLD = 256;
  * Canonical O(n·m) coefficient convolution on `Float64Array` operands.
  *
  * Not public API — consumed by {@link polyMulDispatch} and `polymul`'s small path
- * in `typed/algebra.ts`. Returns untrimmed coefficients (high-end zeros retained).
+ * in `typed/algebra/polynomial-cas.ts`. Returns untrimmed coefficients (high-end zeros retained).
  */
 export function polyMulJS(a: Float64Array, b: Float64Array): Float64Array {
   if (a.length === 0 || b.length === 0) return new Float64Array([0]);
@@ -422,7 +422,7 @@ function legendreFitJSFallback(xs: Float64Array, ys: Float64Array, degree: numbe
  * Generic dispatch helper for fit kernels — AS managed → JS (Phase 6).
  *
  * The AS managed fit kernels (poly_fit_f64 / cheb_fit_f64 / legendre_fit_f64)
- * are now CORRECT: the Householder-QR least-squares solver in assembly/src/poly.ts
+ * are now CORRECT: the Householder-QR least-squares solver in assembly/src/array-kernels/poly.ts
  * was fixed (the reflection was being applied to its own pivot column, which
  * overwrote the Householder vector before the trailing columns and RHS consumed
  * it — see `householderQRSolve`). It now recovers the coefficients to ≈1e-14 vs

@@ -1,18 +1,21 @@
 /**
  * Ordinary least-squares regression for a general design matrix (Wave — ML primitives).
  *
- * `linearRegression` (`../regression-extra.ts`) only handles a single predictor
+ * `linearRegression` (`../statistics/regression/linear-regression.ts`) only handles a single predictor
  * (`y ≈ slope·x + intercept`, matching `scipy.stats.linregress`). `ols` generalizes
  * to an arbitrary number of predictors via the normal equations, with the same
  * `studentTTwoSidedP`-based significance testing (the tail computed directly).
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { pairwiseDot, sumSquaredDeviations } from '@danielsimonjr/mathts-core';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
-import { studentTTwoSidedP } from '../distribution-functions.js';
+import { studentTTwoSidedP } from '../statistics/distributions/cdf-quantile.js';
 
 /** Options for `ols`. */
 export interface OlsOptions {

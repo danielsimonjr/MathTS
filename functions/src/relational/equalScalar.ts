@@ -1,11 +1,6 @@
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
-import { nearlyEqual } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
-import { complexEquals } from '../utils/complex.js';
-import { createCompareUnits } from './compareUnits.js';
-
-import { TypedFunction, BigNumber, Complex, Fraction } from '../types.js';
-import { ConfigOptions } from '../core/config.js';
+import { factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { scalarEquality } from '@danielsimonjr/mathts-matrix/internal';
 
 const name = 'equalScalar';
 const dependencies = ['typed', 'config'];
@@ -14,8 +9,6 @@ export const createEqualScalar = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, config }: { typed: TypedFunction; config: ConfigOptions }) => {
-    const compareUnits = createCompareUnits({ typed });
-
     /**
      * Test whether two scalar values are nearly equal.
      *
@@ -24,34 +17,6 @@ export const createEqualScalar = /* #__PURE__ */ factory(
      * @return {boolean}                                                  Returns true when the compared values are equal, else returns false
      * @private
      */
-    return typed(
-      name,
-      {
-        'boolean, boolean': function (x: boolean, y: boolean): boolean {
-          return x === y;
-        },
-
-        'number, number': function (x: number, y: number): boolean {
-          return nearlyEqual(x, y, config.relTol, config.absTol);
-        },
-
-        'BigNumber, BigNumber': function (x: BigNumber, y: BigNumber): boolean {
-          return x.equals(y) || bigNearlyEqual(x, y, config.relTol, config.absTol);
-        },
-
-        'bigint, bigint': function (x: bigint, y: bigint): boolean {
-          return x === y;
-        },
-
-        'Fraction, Fraction': function (x: Fraction, y: Fraction): boolean {
-          return x.equals(y);
-        },
-
-        'Complex, Complex': function (x: Complex, y: Complex): boolean {
-          return complexEquals(x, y, config.relTol, config.absTol);
-        },
-      },
-      compareUnits
-    );
+    return scalarEquality(typed, config);
   }
 );

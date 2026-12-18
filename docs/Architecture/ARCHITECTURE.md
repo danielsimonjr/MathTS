@@ -13,62 +13,44 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 - **198,637 lines of code**
 - **6,145 total exports** (2,592 re-exports) — 58 classes, 530 interfaces, 1,954 functions, 158 type guards, 1,617 constants, 0 enums; 602 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
-- **0 runtime circular dependencies** and **0 type-only circular dependencies**
+- **2 runtime circular dependencies** and **4 type-only circular dependencies** (the counts of the dependency-graph `statistics` below)
 - All 24 packages have a `build` script. 23 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
-- `tsconfig.base.json` sets `strict: true`. Thirteen TypeScript packages use `strict: true`. The ten thin re-export packages set `strict: false` in their own `tsconfig.json`.
+- `tsconfig.base.json` sets `strict: true`. Fourteen TypeScript packages use `strict: true`. The nine thin re-export packages set `strict: false` in their own `tsconfig.json`.
 - `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
 - `functions` ships TypeScript declarations (emitted via `tsc`).
 
 ## Package Dependency Graph
 
 ```
-typed-function --> core --> matrix --> functions
-                    |         ^           |
-workerpool --> parallel ------+           |
-                    ^                     |
-                    +---------------------+
-               matrix --> tensor --> autograd
-               functions --> workbook
-               core, matrix, functions, parallel --> compat
+typed-function --> core --> matrix --> trigonometry --> functions
+core, matrix, parallel --> arithmetic --> functions
+workerpool, core --> parallel
+parallel, gpu --> matrix
+core --> expression
+core, matrix, expression, parallel, gpu --> functions
+matrix --> tensor --> autograd
+functions --> workbook
+core, matrix, functions, parallel --> compat
 
 Focused re-export packages (leaf; each depends only on the package it re-exports):
                core       --> numbers, units
                expression --> parser, ast, evaluator
                matrix     --> linalg
-               functions  --> arithmetic, trigonometry, statistics, signal
+               functions  --> statistics, signal
 ```
 
-### Cross-Package Import Counts
-
-| Package      | Dependencies                                                                                                                                                                |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| core         | @danielsimonjr/mathts-core (1)                                                                                                                                              |
-| matrix       | @danielsimonjr/mathts-core (5), @danielsimonjr/mathts-parallel (3)                                                                                                          |
-| functions    | @danielsimonjr/mathts-core (5), @danielsimonjr/mathts-parallel (4)                                                                                                          |
-| parallel     | @danielsimonjr/mathts-workerpool (1), @danielsimonjr/mathts-parallel (1)                                                                                                    |
-| compat       | @danielsimonjr/mathts-core (3), @danielsimonjr/mathts-compat (2), @danielsimonjr/mathts-matrix (2), @danielsimonjr/mathts-parallel (1), @danielsimonjr/mathts-functions (1) |
-| parser       | @danielsimonjr/mathts-expression (1)                                                                                                                                        |
-| ast          | @danielsimonjr/mathts-expression (1)                                                                                                                                        |
-| evaluator    | @danielsimonjr/mathts-expression (1)                                                                                                                                        |
-| units        | @danielsimonjr/mathts-core (1)                                                                                                                                              |
-| numbers      | @danielsimonjr/mathts-core (1)                                                                                                                                              |
-| linalg       | @danielsimonjr/mathts-matrix (1)                                                                                                                                            |
-| arithmetic   | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-| trigonometry | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-| statistics   | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-| signal       | @danielsimonjr/mathts-functions (1)                                                                                                                                         |
-
-The 10 packages above are thin re-export entry points (one re-export each). The
-table omits other workspace packages (`tensor`, `autograd`, `workbook`, …) that
-import only their single upstream — see the generated `DEPENDENCY_GRAPH.md` for the
-complete per-file breakdown.
+Arithmetic and trigonometry own typed operations and share their factory
+creators with functions through their internal entries. The eight focused re-export packages remain
+leaves. Run `bun run docs:deps` for the full cross-package import table in
+`DEPENDENCY_GRAPH.md`.
 
 ### Circular Dependencies
 
-The dependency graph has **0 runtime import cycles** and **0 type-only cycles**.
+The workspace package graph is acyclic. See the generated [dependency graph](DEPENDENCY_GRAPH.md)
+for runtime and type-only cycles within individual packages.
 
-These seven cycles do not occur. Each row names the change that breaks the cycle:
+These cycles do not occur. Each row names the change that breaks the cycle:
 
 | Former cycle                                                                        | Fix                                                                                                                                                                 |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -77,8 +59,19 @@ These seven cycles do not occur. Each row names the change that breaks the cycle
 | `functions/src/factories/evaluate.ts → typed/index.ts → typed/cas.ts → evaluate.ts` | the `export * from './cas.js'` re-export moved from `typed/index.ts` to the package entry `functions/src/index.ts`, so the `typed/index.ts → cas.ts` edge is gone   |
 | `matrix/src/types/`: `DenseMatrix ↔ SparseMatrix`                                   | `DenseMatrix` dropped its `import type { SparseMatrix }`; `toSparse()` is typed as the `Matrix` base (the `SparseMatrix` subtype is still loaded lazily at runtime) |
 | `matrix/src/backends/`: `BackendManager ↔ config`                                   | the `OperationType` type moved from `BackendManager.ts` to `config.ts` (the lower-level module); `config.ts` no longer imports `BackendManager`                     |
+| `compat/src/`: `compat-matrix-model` ↔ sparse wrapper, G09 patch, #1785 surfaces    | the helpers they import back moved to `matrix/compat-matrix-ownership.ts` and `matrix/compat-matrix-promotion.ts`, which do not import the model (#2757)            |
 
 ## Core Systems
+
+The shared mathjs factory substrate lives in `core/src/factory-substrate/`.
+It imports core modules and `typed-function`. Downstream packages access it through
+`@danielsimonjr/mathts-core/factory-substrate`. The functions package injects the configuration
+runner and event emitter, and supplies concrete matrix constructors at activation time.
+
+The native decimal helpers live in `core/src/decimal/`: the exact bigint `integerSqrt` and the
+BigNumber power and trigonometric kernels that reproduce the digits of decimal.js 10. They are
+exported through `@danielsimonjr/mathts-core/internal` only. compat calls the kernels, and
+`functions` re-exports `integerSqrt` in its number-theory API.
 
 ### 1. Type System
 
@@ -117,8 +110,15 @@ active graph reachable from `functions/src/index.ts`:
 | Native typed functions     | `functions/src/typed/`      | Active, exported |
 | Activated mathjs factories | `functions/src/<category>/` | Active, exported |
 
-The mathjs-derived factories are wired into the graph via
-`functions/src/factories/index.ts`. They are edited like any other source.
+`functions/src/factories/index.ts` activates the 19 modules in `tiers/` in order.
+Each tier reads the shared scope after the previous tier updates it.
+`conversions.ts`, `aliases.ts`, and `expression-transforms.ts` run after tier 19.
+The functions build combines these modules in the same order to preserve the registry namespace and chunk bindings.
+Matrix and unit factories live in
+`functions/src/matrix-functions/` and `functions/src/unit-functions/`.
+Core adapts typed-function in `core/src/typed-function/`. The expression
+package exports `createParser` from `expression/src/parsing/parser-factory.ts`.
+
 Clone-merge batch 4 (Sprint 2R) shares internals across those factories without
 changing public names: `mapSlices` calls core `_switch`; `matrixFromColumns` /
 `matrixFromRows` share `matrixFromVectorList` and `vectorLength`; factory `max` /
@@ -211,16 +211,7 @@ verified to <1e-9 vs mpmath for the special-function kernels (see
 
 #### 6b. WASM Bridge Layer
 
-- **`matrix/src/backends/WasmLoader.ts`**: Loads and instantiates the
-  AssemblyScript WASM binary (`mathts-as.wasm`), manages a shared linear memory
-  pool, and handles allocation/deallocation. It uses the AssemblyScript managed
-  runtime: buffers are allocated via `__new(byteLength, id)` and typed-array
-  exports take a 12-byte header pointer; callers receive an opaque `Allocation`
-  handle so they need not do pointer arithmetic. The Int32 runtime type id
-  passed to `__new` is 4 here (mirrored from `assembly/build/mathts.js`) and 6
-  in `WASMBackend.ts`; Float64 is 5 in both. The two files do not share an alloc
-  helper, so those ids are not reconciled.
-- **`matrix/src/backends/WASMBackend.ts`**: The sole WASM matrix backend. It
+- **`matrix/src/backends/wasm/WASMBackend.ts`**: The sole WASM matrix backend. It
   decides JS vs. WASM per operation (manager multiply uses flop count ≥256 from
   `DEFAULT_CONFIG`; `WASMBackend.multiply` also requires stored-element count ≥100)
   and falls back to `JSBackend` transparently on WASM failure. It hosts the AS
@@ -233,19 +224,17 @@ verified to <1e-9 vs mpmath for the special-function kernels (see
   (`bridges/`, `elementwise/`, `special/`, `poly/`, `sort/`, `signal/`,
   `interpolation/`, `bitwise/`, …) plus `functions/src/wasm/WasmLoader.ts`,
   which loads the package-local `mathts-as.wasm` copy. Dispatch is AS → JS.
-- **`core/src/wasm-loader.ts`** (exported via `@danielsimonjr/mathts-core/internal`):
+- **`core/src/platform/wasm-loader.ts`** (exported via `@danielsimonjr/mathts-core/internal`):
   the **shared** SHA-384 integrity logic (`sha384OfBuffer` / `loadWasmManifest` /
   `verifyWasmIntegrity`), packaged-artifact resolution
   (`resolvePackagedWasm` / `defaultWasmLocation`), and `WasmModuleLoader`
   (`load` / cached `loadModule` / `getImports`) are single-sourced here; each
-  package's `wasm/integrity.ts` + `wasm/resolve.ts` re-export the integrity and
-  path helpers and inject their own `import.meta.url`. Node `fs`/`crypto` stay
+  package's `wasm/resolve.ts` re-exports the path helpers and injects its own
+  `import.meta.url`, and matrix's `backends/wasm/integrity.ts` re-exports the integrity
+  helpers. Node `fs`/`crypto` stay
   behind lazy dynamic `import()`, so this stays off core's browser-safe `.` entry.
-  The two `WasmLoader` **classes** above remain per-package — they subclass
-  `WasmModuleLoader` and keep their Node/browser load arms (where
-  `verifyWasmIntegrity` runs) because they wrap genuinely different AssemblyScript
-  allocation models (simple single-pointer vs the managed-runtime header+data
-  handle).
+  The functions loader extends `WasmModuleLoader`. The matrix backend loads
+  its own binary in `loadAsModule` and uses the same integrity helpers.
 
 (The earlier alternate native-WASM backend, its loader and bridge, and the
 WASM backend-selection env var were all removed — there is no longer a backend
@@ -276,16 +265,16 @@ Parser ported from mathjs (15 node classes plus the `Node` base, in
 `expression/src/node/`). The package builds successfully and is **fully
 functional end-to-end**: the compiler (an AST interpreter) and evaluator (`evaluate()`, `compileExpression()`)
 work. The evaluator uses a sandbox (safe-access helpers in
-`expression/src/utils/customs.ts`).
+`expression/src/sandbox/customs.ts`).
 
-**ScalarNode toolkit** (`expression/src/scalar-structure.ts`, barrel
+**ScalarNode toolkit** (`expression/src/scalar-tree/scalar-structure.ts`, barrel
 `expression/src/index.ts`): `forEachScalar`, `mapScalar`, `scalarSize`,
 `scalarDepth`, `scalarComplexity`, `scalarSymbols`, `scalarCanonical`,
 `scalarCanonicalKey`, `scalarEquals`, and `ScalarComplexityWeights`.
 Canonical keys flatten `+` and `*`, rewrite `a-b` to `a+(-1)*b` and `a/b` to
 `a*b^-1`, and do not constant-fold `^` (for example `2^3` stays a power node).
 
-**Batch scalar compile** (`functions/src/scalar-compile.ts`): `compileScalar`
+**Batch scalar compile** (`functions/src/scalar/scalar-compile.ts`): `compileScalar`
 lowers a `ScalarNode` to a register tape over column `Float64Array`s with a
 per-row validity mask; `compileScalarGradient` extends the same interpreter with
 one gradient lane per parameter (unaries from `DUAL_UNARY_RULES`, explicit `^`
@@ -293,14 +282,14 @@ partials). `fit-scalar.ts` freezes valid rows and fits parameters with
 `levenbergMarquardt`, `bfgs`, or `nelderMead` on compiled residuals and gradients.
 No `eval` / `new Function` and no WASM load.
 
-**Scalar node bridge** (`functions/src/scalar-node-bridge.ts`): `scalarToNode`,
+**Scalar node bridge** (`functions/src/scalar/scalar-node-bridge.ts`): `scalarToNode`,
 `nodeToScalar`, `simplifyScalar`, and `scalarToTex` call the wired node
 constructors and `simplify` / `Node.toTex`; they do not parse a formula string.
 
-**Pareto front** (`functions/src/pareto-front.ts`): `paretoFront`, `scoreFront`,
+**Pareto front** (`functions/src/scalar/pareto-front.ts`): `paretoFront`, `scoreFront`,
 `selectFrontModel` — not `paretoDist`.
 
-**Numerical equivalence** (`functions/src/numeric-equivalence.ts`):
+**Numerical equivalence** (`functions/src/scalar/numeric-equivalence.ts`):
 `numericallyEquivalent` draws sample points with `SeededRng.next`, batch-evaluates
 both `ScalarNode` trees through `compileScalar`, and compares rows with core
 `nearlyEqual`. A `consistent` verdict is evidence, not proof of symbolic equality.
@@ -341,14 +330,14 @@ mathjs `createTyped` instance, enabling factories from both layers to interopera
 
 Most packages run `tsdown src/index.ts --format esm`, then `tsc -p tsconfig.dts.json` to emit declarations. Exceptions:
 
-| Package           | Build Variation                                       |
-| ----------------- | ----------------------------------------------------- |
-| core, plot        | No entry argument for `tsdown`                        |
-| functions, matrix | Also runs `scripts/copy-wasm.mjs`                     |
-| parallel          | Two entries (`index.ts`, `matrix.worker.ts`)          |
-| workerpool        | Two entries, then `scripts/postbuild.mjs`             |
-| workbook          | Three entries (`index.ts`, `cli.ts`, `run-worker.ts`) |
-| assembly          | AssemblyScript (`asc`) only                           |
+| Package                  | Build Variation                                       |
+| ------------------------ | ----------------------------------------------------- |
+| arithmetic, trigonometry | Root and internal entries                             |
+| core, plot               | No entry argument for `tsdown`                        |
+| functions, matrix        | Also runs `scripts/copy-wasm.mjs`                     |
+| workerpool               | Two entries, then `scripts/postbuild.mjs`             |
+| workbook                 | Three entries (`index.ts`, `cli.ts`, `run-worker.ts`) |
+| assembly                 | AssemblyScript (`asc`) only                           |
 
 Turbo tasks: `test` and `typecheck` depend on `["^build", "build"]` (upstream packages
 and each package's own `build` — tests import built `dist/`). `expression#typecheck`
@@ -356,30 +345,9 @@ also waits on `matrix` and `functions` builds.
 
 ## Module Summary
 
-Source-file counts below are the files under `src/` in each workspace package,
-per `dependency-graph.json`. The generated `DEPENDENCY_GRAPH.md` gives the
-per-file breakdown. Regenerate with `npm run docs:deps:full`. The report counts
-**1,190 TypeScript files** in total, all reachable from package entry points,
-with **0 unused** files and **6,145 exports**.
-
-| Package                          | Reachable Files |
-| -------------------------------- | --------------- |
-| core                             | 48              |
-| matrix                           | 45              |
-| tensor                           | 21              |
-| autograd                         | 6               |
-| functions                        | 478             |
-| parallel                         | 14              |
-| expression                       | 477             |
-| workbook                         | 25              |
-| compat                           | 3               |
-| assembly (wasm)                  | 27              |
-| typed-function                   | 1               |
-| workerpool                       | 6               |
-| gpu                              | 8               |
-| plot                             | 21              |
-| thin re-export packages (10 × 1) | 10              |
-| **Total**                        | **1,190**       |
+The generated `DEPENDENCY_GRAPH.md` lists active and dormant files per package.
+Run `bun run docs:deps` to refresh it. Typed arithmetic and trigonometry count toward
+their respective packages. Shared collection kernels count toward matrix.
 
 ## Verification
 
@@ -394,5 +362,5 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | Claim                | Value | Source                                                                                                       |
 | -------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules         | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| runtimeCircularDeps  | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| typeOnlyCircularDeps | 2     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| runtimeCircularDeps  | 1     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| typeOnlyCircularDeps | 4     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |

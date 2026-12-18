@@ -1,4 +1,4 @@
-import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
+import { withMatrixConstructorSignatures } from './matrix/compat-matrix-factory.js';
 /**
  * @danielsimonjr/mathts-compat - mathjs Compatibility Layer
  *
@@ -23,22 +23,22 @@ import {
   namedMatrixOwners,
   namedSparseMatrix,
   namedSparseTolerance,
-} from './named-matrix-constructors.js';
-import { compatTo } from './compat-unit-conversion.js';
+} from './factories/named-matrix-constructors.js';
+import { compatTo } from './units/compat-unit-conversion.js';
 import {
   namedCompatMatrixFromColumns,
   namedCompatMatrixFromRows,
-} from './named-matrix-builders.js';
-import { lazyDefaultObject } from './lazy-default-object.js';
-import { matrix as baseMatrix, sparse as baseSparse } from './shims.js';
+} from './matrix/named-matrix-builders.js';
+import { lazyDefaultObject } from './instance/lazy-default-object.js';
+import { matrix as baseMatrix, sparse as baseSparse } from './factories/shims.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 import {
   isMathjsFraction,
   mathjsFractionClass,
   type MathjsFraction,
-} from './mathjs-fraction-class.js';
-import { withNamedTypedErrors } from './error-mapping.js';
-import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
+} from './fraction/fraction-class.js';
+import { withNamedTypedErrors } from './errors/error-mapping.js';
+import { compatMathjsSolveODE } from './parity/parity-g05.js';
 import {
   Chain,
   chain,
@@ -76,12 +76,59 @@ import {
   toBest as namedToBest,
   string as namedCompatString,
   zeta as namedZeta,
-} from './named-instance-exports.js';
-import { namedRange } from './named-dispatch-exports.js';
-import { withSparseFactoryTolerance } from './compat-sparse-construction.js';
-import { compatArgDefault, createDefaultCompatInstance } from './instance-core.js';
-export { all, type MathInstance, type MathJsInstance } from './instance-core.js';
-export type { MathJSConfig, MathJSConfig as ConfigOptions } from './config-types.js';
+} from './factories/named-instance-exports.js';
+import { namedRange } from './factories/named-dispatch-exports.js';
+import { withSparseFactoryTolerance } from './matrix/compat-sparse-construction.js';
+import { compatArgDefault, createDefaultCompatInstance } from './instance/instance-core.js';
+export { all, type MathInstance, type MathJsInstance } from './instance/instance-core.js';
+export type { MathJSConfig, MathJSConfig as ConfigOptions } from './types/config-types.js';
+export type {
+  CreateUnitOptions,
+  Distribution,
+  MathJSFactoryDependencies as FactoryDependencies,
+  FactoryFunction,
+  FactoryFunctionMap,
+  FormatOptions,
+  FractionDefinition,
+  MathJSON,
+  UnitComponent,
+} from './types/config-types.js';
+/** Factory surface matching mathjs's `create` and `factory` helpers. */
+export interface MathJsFactory {
+  create: (
+    factories: import('./types/config-types.js').FactoryFunctionMap,
+    config?: import('./types/config-types.js').MathJSConfig
+  ) => import('./instance/instance-core.js').MathJsInstance;
+  factory: <T, TDeps extends readonly import('./instance/instance-core.js').MathJsFunctionName[]>(
+    name: string,
+    dependencies: TDeps,
+    create: (
+      injected: Pick<
+        import('./instance/instance-core.js').MathJsInstance,
+        Extract<import('./instance/instance-core.js').MathJsFunctionName, TDeps[number]>
+      >
+    ) => T,
+    meta?: import('@danielsimonjr/mathts-core/internal').FactoryMeta
+  ) => import('./types/config-types.js').FactoryFunction<T>;
+}
+/** Same instance type as {@link MathJsInstance}. Kept as an alias so augmentation stays on the interface. */
+export type { MathJsInstance as MathJsStatic } from './instance/instance-core.js';
+/** Fluent chain returned by `chain()`. */
+export type { MathJsChain } from './types/chain-types.js';
+export type {
+  BaseUnitDef as BaseUnit,
+  CreateUnitDefObject as UnitDefinition,
+  UnitConstructor as UnitStatic,
+  UnitSystemName,
+} from '@danielsimonjr/mathts-core/internal';
+export type { ImportObject, ImportOptions, SimplifyOptions } from '@danielsimonjr/mathts-functions';
+export type { ParseOptions } from '@danielsimonjr/mathts-expression';
+/** Constructor type of the native expression `Node` class. */
+export type NodeCtor = typeof import('@danielsimonjr/mathts-expression').Node;
+/** Constructor type of the named compat `Matrix` value. */
+export type MatrixCtor = typeof import('./instance/instance-symbols.js').Matrix;
+/** Constructor type of the native `Unit` class. */
+export type UnitCtor = typeof import('@danielsimonjr/mathts-core').Unit;
 
 // =============================================================================
 // Re-exports for direct use
@@ -92,7 +139,10 @@ export type { MathJSConfig, MathJSConfig as ConfigOptions } from './config-types
 // extend the matching group file.
 
 export { Chain, chain, compile, config, evaluate, evaluateWithOptions, parse, parser };
-export { namedCompileExpr as compileExpr, parserWithOptions } from './named-instance-exports.js';
+export {
+  namedCompileExpr as compileExpr,
+  parserWithOptions,
+} from './factories/named-instance-exports.js';
 
 export { pickRandom, random, randomInt };
 
@@ -147,15 +197,15 @@ export {
   RelationalNode,
   SymbolNode,
   reviver,
-} from './named-instance-exports.js';
+} from './factories/named-instance-exports.js';
 
 export {
   namedIdentity as identity,
   namedOnes as ones,
   namedZeros as zeros,
-} from './named-dispatch-exports.js';
+} from './factories/named-dispatch-exports.js';
 
-export { compatReplacer as replacer } from './serialization.js';
+export { compatReplacer as replacer } from './serialization/serialization.js';
 const namedSolveODE = /* #__PURE__ */ setFunctionMetadata(
   /* #__PURE__ */ withNamedTypedErrors(compatMathjsSolveODE),
   'length',
@@ -163,7 +213,7 @@ const namedSolveODE = /* #__PURE__ */ setFunctionMetadata(
 );
 export { namedSolveODE as solveODE };
 
-// #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). The explicit
+// #1791 / #1843: the mathjs 15.3.0 linear algebra (see linear-algebra/scope.ts). The explicit
 // export shadows the star exports of the same names below.
 export {
   cross,
@@ -191,31 +241,31 @@ export {
   transpose,
   usolve,
   usolveAll,
-} from './mathjs-linalg/named.js';
+} from './linear-algebra/named.js';
 
 export {
   namedDistance as distance,
   namedIntersect as intersect,
-} from './named-geometry-exports.js';
+} from './geometry/named-geometry-exports.js';
 
-export { namedFormat as format } from './named-dispatch-exports.js';
-export { namedConcat as concat } from './named-dispatch-exports.js';
-export * from './named-symbols.js';
-export * from './native-factory-exports.js';
-export * from './constant-factory-exports.js';
-export { namedDiag as diag } from './named-dispatch-exports.js';
+export { namedFormat as format } from './factories/named-dispatch-exports.js';
+export { namedConcat as concat } from './factories/named-dispatch-exports.js';
+export * from './factories/named-symbols.js';
+export * from './factories/native-factory-exports.js';
+export * from './factories/constant-factory-exports.js';
+export { namedDiag as diag } from './factories/named-dispatch-exports.js';
 export {
   namedCompareNatural as compareNatural,
   namedCount as count,
   namedErf as erf,
   namedNumber as number,
   namedNumeric as numeric,
-} from './named-dispatch-exports.js';
-export * from './named-physical-constants.generated.js';
+} from './factories/named-dispatch-exports.js';
+export * from './units/named-physical-constants.generated.js';
 
 // Mathematical functions shared with the functions package: one name per line, in
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
-export { compatFlatten as flatten } from './compat-flatten.js';
+export { compatFlatten as flatten } from './matrix/compat-flatten.js';
 export {
   namedBellNumbers as bellNumbers,
   namedMultinomial as multinomial,
@@ -223,7 +273,7 @@ export {
   namedCatalan as catalan,
   namedComposition as composition,
   namedStirlingS2 as stirlingS2,
-} from './named-dispatch-exports.js';
+} from './factories/named-dispatch-exports.js';
 export {
   namedDiff as diff,
   namedFilter as filter,
@@ -233,12 +283,12 @@ export {
   namedMatrixFromFunction as matrixFromFunction,
   namedSort as sort,
   namedSqueeze as squeeze,
-} from './named-dispatch-exports.js';
-export * from './function-reexports.js';
+} from './factories/named-dispatch-exports.js';
+export * from './factories/function-reexports.js';
 export {
   namedPolynomialRoot as polynomialRoot,
   namedReshape as reshape,
-} from './named-dispatch-exports.js';
+} from './factories/named-dispatch-exports.js';
 export {
   namedCompatMatrixFromColumns as matrixFromColumns,
   namedCompatMatrixFromRows as matrixFromRows,
@@ -257,14 +307,14 @@ export {
   namedStd as std,
   namedSum as sum,
   namedVariance as variance,
-} from './named-dispatch-exports.js';
+} from './factories/named-dispatch-exports.js';
 
 // #1799: the named functions that can reach a native ParseError, NumericError
 // or DomainError, wrapped so that they throw the mathjs error.
-export * from './error-boundary-exports.js';
+export * from './errors/error-boundary-exports.js';
 
 // #1790, #1846: the named symbolic functions are the members of the default instance.
-export * from './symbolic-algebra-exports.js';
+export * from './expression/symbolic-algebra-exports.js';
 
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).
@@ -273,12 +323,12 @@ export {
   namedAtan2 as atan2,
   namedBigint as bigint,
   namedBoolean as boolean,
-} from './named-dispatch-exports.js';
+} from './factories/named-dispatch-exports.js';
 
 // These four names are also star-exported by ./shims.js (the G03 sign-predicate
 // wrappers). The explicit re-export keeps the functions implementation winning,
 // exactly as the previous explicit block in this file did.
-export { isInteger, isNegative, isPositive, isPrime, isZero } from './shims.js';
+export { isInteger, isNegative, isPositive, isPrime, isZero } from './factories/shims.js';
 
 // #1787, #1848: the named arithmetic, bitwise and relational functions are the functions
 // of the default instance, as in mathjs. The explicit re-export shadows the native and shim
@@ -368,9 +418,12 @@ export {
   namedAcoth as acoth,
   namedAsech as asech,
   namedAcsch as acsch,
-} from './named-dispatch-exports.js';
+} from './factories/named-dispatch-exports.js';
 
-export { namedUnit as unit, namedCreateUnit as createUnit } from './named-dispatch-exports.js';
+export {
+  namedUnit as unit,
+  namedCreateUnit as createUnit,
+} from './factories/named-dispatch-exports.js';
 
 // Re-export all shims for direct import
 export {
@@ -379,10 +432,10 @@ export {
   namedNullish as nullish,
   namedOr as or,
   namedXor as xor,
-} from './named-dispatch-exports.js';
-export * from './shims.js';
-export { isComplex_ as isComplex } from './shims.js';
-export { shims } from './shims-namespace.js';
+} from './factories/named-dispatch-exports.js';
+export * from './factories/shims.js';
+export { isComplex_ as isComplex } from './factories/shims.js';
+export { shims } from './factories/shims-namespace.js';
 
 // Re-export core types
 export {

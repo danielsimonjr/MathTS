@@ -84,7 +84,7 @@ backendManager.multiply(a, b)   // WASM GEMM path after initialize()
   3. GPUBackend thresholds in BackendManager are dormant. Explicit exports
      (`gpuMatmul`, `gpuAdd`, `gpuTranspose`, `gpuScale`) call gpuMatrixBackend
      directly (minElements 65,536) and do not require enableGpu(). enableGpu()
-     gates implicit fused GPU paths in functions/src/gpu/ (element-wise, FFT).
+     gates implicit fused GPU paths in functions/src/gpu-kernels/ (element-wise, FFT).
   4. executeWithFallback(op, backend):
        - Tries selected backend
        - On failure or unavailability, falls back to next lower backend
@@ -155,11 +155,11 @@ When the WASM backend is active (`mathts-as.wasm` loaded, operation size above
 threshold), the matrix backend flow is extended:
 
 ```text
-typed-function dispatch -> WASMBackend (matrix/src/backends/WASMBackend.ts)
+typed-function dispatch -> WASMBackend (matrix/src/backends/wasm/WASMBackend.ts)
   1. Threshold check:
        element_count < threshold  -> skip to JSBackend immediately
        element_count >= threshold -> proceed to WASM path
-  2. Memory allocation (WasmLoader, AssemblyScript managed allocator):
+  2. Memory allocation (WASMBackend, AssemblyScript managed allocator):
        __new(byteLength) reserves space in the WASM linear memory pool
        Input Float64Arrays written to WASM memory via copyToWasm()
   3. WASM function call:
@@ -257,7 +257,7 @@ and keep their own `z < 0` error text. Kelvin ber/bei share one recurrence
 (`term0` and `denom(k)`). Nothing in `functions` loads WASM until `loadWasm()`;
 `functions/src/wasm/policy.ts` keeps most bridges on JS (no Bessel band — Bessel
 stays JS; `lgamma_f64` only for `n >= 1048576`). `normalCDF` still uses `erfc`
-(`normalCDFScalar` in `functions/src/wasm/special/scalars.ts`). Canonical
+(`normalCDFScalar` in `functions/src/wasm/special/log-gamma-dd.ts`). Canonical
 log-gamma is `_lgamma` in that file (reflection uses `abs(sin)`). See
 `docs/Architecture/WASM_ACCELERATION.md` for measured dispatch tiers.
 
@@ -321,8 +321,8 @@ math.add(a, b)
      - Duck-typing is NOT used here (native path only)
   5. Returns typed result
 
-Note: The valuable synced mathjs factories (functions/src/{arithmetic,algebra,
-type,utils,...}/) are **activated** — wired into the live graph via
+The arithmetic factories are activated by arithmetic/src/factory-scope/activate.ts. Other
+mathjs factories (functions/src/{algebra,type,utils,...}/) are wired via
 functions/src/factories/index.ts (re-exported from index.ts) and registered
 through the factory path. The dormant, unreachable synced remnant is no longer in
 the tree (see CLAUDE.md's "Syncing from mathjs" section).

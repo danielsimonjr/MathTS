@@ -364,10 +364,11 @@ try {
       '}',
     ].join('\n');
     for (const [name, fixture] of [
-      ['collections', 'collection-type-consumer.mts'],
-      ['vector-callbacks', 'vector-callback-type-consumer.mts'],
-      ['expressions', 'expression-type-consumer.mts'],
-      ['units', 'unit-type-consumer.mts'],
+      ['collections', 'types/collection-type-consumer.mts'],
+      ['vector-callbacks', 'types/vector-callback-type-consumer.mts'],
+      ['expressions', 'expression/parse-and-evaluate/expression-type-consumer.mts'],
+      ['units', 'units/reflection-and-types/unit-type-consumer.mts'],
+      ['public-type-scan', 'types/public-type-scan-consumer.mts'],
     ]) {
       files[`${name}.mts`] = readFileSync(join(repoRoot, 'compat/tests', fixture), 'utf8');
       files['index.ts'] += `\nimport './${name}.mjs';\n`;

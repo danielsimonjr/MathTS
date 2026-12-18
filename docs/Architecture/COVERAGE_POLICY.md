@@ -55,8 +55,11 @@ table here mirrors that file with prose.
 **What it covers:** every file under
 `functions/src/{arithmetic, algebra, bitwise, logical, relational,
 trigonometry, statistics, set, special, matrix, signal, combinatorics,
-complex, probability, string, geometry, unit, utils, plain, type,
-expression, error, numeric, core/function}/`.
+complex, probability, string, geometry, unit, numeric}/`, plus five
+files listed by name that left the former `functions/src/utils/` and
+`functions/src/type/` folders (#2757 PR #35): `factories/emitter.ts`,
+`numbertheory/isPrime.ts`, `shared/is.ts`, `shared/limits.ts` and
+`support/native-chain.ts`.
 
 **Why it isn't direct-tested:** these are factory-pattern category
 implementations (`create*` factories) originally synced from upstream
@@ -77,9 +80,8 @@ will surface as a typed-function test failure.
 ### `synced_wasm_bindings`
 
 **What it covers:** every directory under `functions/src/wasm/` EXCEPT
-the four active files at the root (`WasmLoader.ts`, `integrity.ts`,
-`MatrixWasmBridge.ts`, `bitwise/wasm-bridge.ts`), all of which DO have
-direct tests.
+the active files `WasmLoader.ts` and `bitwise/wasm-bridge.ts`, both of
+which DO have direct tests.
 
 **Why it isn't direct-tested:** synced from the upstream WASM bindings.
 Exercised through the active bridge files above plus the cross-package
@@ -88,10 +90,13 @@ WASM integration suite invoked by `npm run test:wasm:integration`
 
 ### `synced_expression_utils`
 
-**What it covers:** `expression/src/transform/**`. The corresponding
-`expression/src/utils/` directory already has its own direct test
-files (`utils-array.test.ts`, `utils-bignumber-formatter.test.ts`,
-etc.); only the transforms remain in this bucket.
+**What it covers:** `expression/src/transform/**`. The helpers of the
+former `expression/src/utils/` directory have their own direct test
+files: #2757 PR #33 deleted the re-export shims of core, and their tests
+(`array.test.ts`, `number.test.ts`, etc.) test the core helpers
+in `core/tests/`; the LaTeX and MathML serializers moved to
+`expression/src/node/serialization/` with their tests. Only the transforms
+remain in this bucket.
 
 **Why it isn't direct-tested:** synced. Exercised transitively by
 the parser, evaluator, and node tests (every AST node has its own
@@ -100,16 +105,13 @@ parse / compile / evaluate).
 
 ### `synced_core_helpers`
 
-**What it covers:** `core/src/{bignumber, function, types/matrix,
-types/unit}/**` plus the synced helpers at the `core/src/` root
-(`array.ts`, `customs.ts`, `emitter.ts`, `factory.ts`, `function.ts`,
-`is.ts`, `latex.ts`, `map.ts`, `number.ts`, `object.ts`,
-`optimizeCallback.ts`, `scope.ts`, `string.ts`, `create.ts`, and the
-type-definition wrappers under `core/src/types/`).
+**What it covers** includes `core/src/types/matrix/`, `core/src/kernels/number/`
+and the individual numeric, factory and utility files in `coverage-policy.json`.
+The functions tests exercise number kernels through factories, typed dispatch and serialized workers.
 
 **Why it isn't direct-tested:** hand-ported analogues of mathjs's own
-utilities. Exercised through the active `core/src/numeric/` (`BigNumber`,
-`Complex`, `Fraction`), `core/src/typed/`, and `core/src/factory/`
+utilities. Exercised through the active `core/src/types/` (`BigNumber`,
+`Complex`, `Fraction`), `core/src/typed-function/`, and `core/src/function-registry/`
 modules, which all have direct test files (`BigNumber.test.ts`,
 `Complex.test.ts`, `Fraction.test.ts`, `typed.test.ts`, etc.).
 
@@ -126,8 +128,7 @@ suite at `tests/wasm/` invoked by `npm run test:wasm:integration`
 
 ### `type_only_barrels`
 
-**What it covers:** `functions/src/core/config.ts` (interface-only
-`ConfigOptions` definitions) and `functions/src/types.ts` (a
+**What it covers:** `functions/src/shared/types.ts` (a
 type-only re-export barrel).
 
 **Why it isn't direct-tested:** no runtime to test. A direct-import

@@ -2,34 +2,34 @@
   "exports": [
     {
       "name": "add",
-      "source": "src/typed/arithmetic.ts"
+      "source": "../arithmetic/src/arith-dispatch/add-subtract.ts"
     },
     {
       "name": "abs",
-      "source": "src/typed/arithmetic.ts"
+      "source": "../arithmetic/src/arith-dispatch/multiply-divide-unary.ts"
     },
     {
       "name": "sqrt",
-      "source": "src/typed/arithmetic.ts"
+      "source": "../arithmetic/src/arith-dispatch/power-root.ts"
     },
     {
       "name": "exp",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/exp-log.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "log",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/exp-log.ts",
       "fallback": ["(a: Fraction): number | Complex;"]
     },
     {
       "name": "log10",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/exp-log.ts",
       "fallback": ["(a: Fraction): number | Complex;"]
     },
     {
       "name": "mean",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/statistical.ts",
       "leadingOverloads": {
         "...number | bigint | Fraction | BigNumber | Complex | Unit": [
           "(...values: bigint[]): Fraction;"
@@ -43,7 +43,7 @@
     },
     {
       "name": "variance",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/statistical.ts",
       "fallback": [
         "<T extends Fraction | BigNumber>(a: ExactData<T>): T;",
         "(a: ExactData<Complex | bigint>): number;",
@@ -53,7 +53,7 @@
     },
     {
       "name": "std",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/statistical.ts",
       "mathTypedPattern": "const stdSignatures",
       "fallback": [
         "(a: ExactData<BigNumber>): BigNumber;",
@@ -64,22 +64,22 @@
     },
     {
       "name": "sin",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "cos",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "tan",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "det",
-      "source": "src/matrix/det.ts",
+      "source": "../matrix/src/bridge/matrix-factories/det.ts",
       "mathTypedPattern": "return typed(name,",
       "leadingOverloads": {
         "Array | Matrix": ["(A: number[][]): number;", "(A: readonly number[][]): number;"]
@@ -87,7 +87,7 @@
     },
     {
       "name": "median",
-      "source": "src/statistics/median.ts",
+      "source": "src/statistics/reductions/median.ts",
       "mathTypedPattern": "return typed(name,",
       "sigTypes": {
         "Array | Matrix": "readonly number[] | readonly (readonly number[])[] | Matrix"
@@ -103,7 +103,7 @@
     },
     {
       "name": "mode",
-      "source": "src/statistics/mode.ts",
+      "source": "src/statistics/reductions/mode.ts",
       "mathTypedPattern": "return typed(name,",
       "sigTypes": {
         "Array | Matrix": "readonly number[] | readonly (readonly number[])[] | Matrix"
@@ -118,7 +118,7 @@
     },
     {
       "name": "mad",
-      "source": "src/statistics/mad.ts",
+      "source": "src/statistics/reductions/mad.ts",
       "mathTypedPattern": "return typed(name,",
       "sigTypes": {
         "Array | Matrix": "readonly number[] | readonly (readonly number[])[] | Matrix"
@@ -141,77 +141,77 @@
     },
     {
       "name": "csc",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "sec",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "cot",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "asin",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "acos",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "atan",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "acsc",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "asec",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "acot",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "asinh",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "acosh",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "atanh",
-      "source": "src/typed/trigonometry.ts",
+      "source": "../trigonometry/src/trig-dispatch/trigonometry.ts",
       "fallback": ["(a: Fraction): number | Complex;", "(a: unknown): unknown;"]
     },
     {
       "name": "sinh",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/hyperbolic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "cosh",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/hyperbolic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "tanh",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arith-dispatch/hyperbolic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     }
   ]

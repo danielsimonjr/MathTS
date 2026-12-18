@@ -6,12 +6,14 @@
     "packages/workerpool/dist/index.js": 59392,
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
-    "core/dist/index.js": 327936,
-    "core/dist/internal.js": 327680,
+    "core/dist/index.js": 335872,
+    "core/dist/internal.js": 344064,
+    "core/dist/factory-substrate.js": 294912,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 249856,
+    "matrix/dist/index.js": 253952,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
+    "matrix/dist/internal.js": 417792,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 90112,
@@ -19,11 +21,12 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2621440,
-    "functions/dist/subpath-evaluate.js": 2097152,
+    "functions/dist/subpath-evaluate.js": 2105344,
+    "functions/dist/factories/internal.js": 1302528,
     "functions/dist/dot.js": 1536,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 2560,
-    "functions/package.json": 3840,
+    "functions/package.json": 4352,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
     "expression/package.json": 2304,
@@ -40,8 +43,10 @@
     "linalg/dist/index.js": 512,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
+    "arithmetic/dist/internal.js": 196608,
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 256,
+    "trigonometry/dist/internal.js": 21504,
     "trigonometry/package.json": 2304,
     "statistics/dist/index.js": 2560,
     "statistics/package.json": 2560,
@@ -53,10 +58,10 @@
     "workbook/package.json": 2304,
     "assembly/build/mathts.js": 98304,
     "assembly/build/mathts.wasm": 73728,
-    "assembly/build/mathts-debug.wasm": 139264,
+    "assembly/build/mathts-debug.wasm": 141312,
     "assembly/build/mathts-debug.js": 104448,
     "assembly/package.json": 3584,
-    "compat/dist/index.js": 925696,
+    "compat/dist/index.js": 933888,
     "compat/package.json": 2560,
     "gpu/dist/index.js": 18432,
     "gpu/package.json": 2304,
@@ -83,6 +88,10 @@
       "export": "ArgumentsError",
       "treeShake": true
     },
+    "core/dist/factory-substrate.js": {
+      "export": "Decimal",
+      "treeShake": true
+    },
     "core/dist/types/decimal-fields.js": {
       "export": "makeDecimalFieldsMutable",
       "treeShake": true
@@ -95,6 +104,10 @@
       "export": "adaptSparseElementwiseBinary",
       "treeShake": true
     },
+    "matrix/dist/internal.js": {
+      "export": "BridgeDenseMatrix",
+      "treeShake": true
+    },
     "tensor/dist/index.js": {
       "export": "Index",
       "treeShake": true
@@ -105,7 +118,7 @@
     },
     "functions/dist/index.js": {
       "export": "ArgumentsError",
-      "treeShake": false
+      "treeShake": true
     },
     "functions/dist/statistics/ordered-reductions.js": {
       "export": "sumNumberLeaves",
@@ -113,6 +126,10 @@
     },
     "functions/dist/subpath-evaluate.js": {
       "export": "Parser",
+      "treeShake": true
+    },
+    "functions/dist/factories/internal.js": {
+      "export": "factory_abs",
       "treeShake": false
     },
     "functions/dist/dot.js": {
@@ -155,7 +172,15 @@
       "export": "abs",
       "treeShake": true
     },
+    "arithmetic/dist/internal.js": {
+      "export": "abs",
+      "treeShake": true
+    },
     "trigonometry/dist/index.js": {
+      "export": "acos",
+      "treeShake": true
+    },
+    "trigonometry/dist/internal.js": {
       "export": "acos",
       "treeShake": true
     },
@@ -205,13 +230,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1703936
+      "maxBytes": 1716224
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1703936
+      "maxBytes": 1716224
     },
     {
       "label": "functions barrel evaluate",

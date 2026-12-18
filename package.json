@@ -47,8 +47,8 @@
     "prepush": "node tools/ci/prepush.mjs",
     "bench:ab:base": "node tools/benchmark/ab/make-base.mjs",
     "bench:ab": "node tools/benchmark/ab/run.mjs",
-    "bench:core": "node tools/benchmarks/core-hot-paths.mjs",
-    "bench:sprint": "node tools/benchmarks/sprint-baseline.mjs",
+    "bench:core": "node tools/benchmark/core-hot-paths.mjs",
+    "bench:sprint": "node tools/benchmark/sprint-baseline.mjs",
     "bench:parallel": "bun tools/benchmark/parallel/run.ts",
     "bench:tensor": "bun tools/benchmark/tensor/contract.bench.ts && bun tools/benchmark/tensor/contract-network.bench.ts && bun tools/benchmark/tensor/tensordot.bench.ts && bun tools/benchmark/tensor/decompositions.bench.ts",
     "bench:wasm": "bun tools/benchmark/wasm/run.ts",
@@ -64,6 +64,7 @@
     "docs:deps:full": "bun run docs:deps",
     "docs:deps:derive": "node tools/query-dependency-graph/query-dependency-graph.mjs --emit",
     "check:bun-version": "node tools/test/check-bun-version.mjs",
+    "check:layout": "node tools/test/check-layout.mjs",
     "check:file-census": "bun tools/create-dependency-graph/create-dependency-graph.ts --check-census --root=.",
     "docs:duplicates": "bun run docs:deps",
     "docs:graph": "node tools/query-dependency-graph/query-dependency-graph.mjs",
@@ -154,7 +155,9 @@
   "overrides": {
     "js-yaml": "^5.5.0",
     "shell-quote": "^1.11.0",
-    "source-map-js": "^1.2.2"
+    "source-map-js": "^1.2.2",
+    "semver": "7.8.6",
+    "vite": "8.3.8"
   },
   "patchedDependencies": {
     "@danielsimonjr/workerpool@10.2.2": "patches/@danielsimonjr%2Fworkerpool@10.2.2.patch"

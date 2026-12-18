@@ -1,15 +1,19 @@
 import { nodeDefaults } from './default-node.js';
-import { isNode } from '../utils/is.js';
+import { isNode } from '../guards/is.js';
 
-import { keywords } from '../keywords.js';
-import { escape } from '../utils/string.js';
-import { forEach, join } from '../utils/array.js';
-import { toSymbol } from '../utils/latex.js';
-import { getPrecedence } from '../operators.js';
-import { factory } from '../utils/factory.js';
-import { toMathMLSymbol } from '../utils/mathml.js';
+import { keywords } from '../parsing/keywords.js';
+import { toSymbol } from './serialization/latex.js';
+import { getPrecedence } from './operators.js';
+import { factory } from '../factory/factory.js';
+import { toMathMLSymbol } from './serialization/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import {
+  jsonTagged,
+  type JsonTagged,
+  escape,
+  forEach,
+  join,
+} from '@danielsimonjr/mathts-core/internal';
 
 const name = 'FunctionAssignmentNode';
 const dependencies = ['typed', 'Node'];

@@ -247,7 +247,7 @@ Dual.variable(2); // value 2, derivative 1 (the variable to differentiate w.r.t.
 | `sinh()` `cosh()` `tanh()`          | `Dual`   | Hyperbolic                          |
 | `toString()`                        | `string` | Render                              |
 
-Elementary methods such as `sin()` apply `DUAL_UNARY_RULES` internally (`core/src/types/dual-rules.ts`); `unary` is not part of the public API.
+Elementary methods such as `sin()` apply `DUAL_UNARY_RULES` internally (`core/src/types/dual/dual-rules.ts`); `unary` is not part of the public API.
 
 ### Type guard
 
@@ -658,7 +658,7 @@ Low-level pool of `Worker` instances running one script. Use `ComputePool` unles
 ```typescript
 import { WorkerPool } from '@danielsimonjr/mathts-parallel';
 
-const pool = new WorkerPool('/workers/matrix.worker.js', 4); // worker script and max workers
+const pool = new WorkerPool('/workers/custom.worker.js', 4); // worker script and max workers
 const out = await pool.execute(payload, undefined, 5000); // payload is the worker's input
 await pool.terminate();
 ```

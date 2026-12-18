@@ -1,6 +1,8 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type BigNumberInstance as BigNumber,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for hex formatting
 type BigNumberType = BigNumber;

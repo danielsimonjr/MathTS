@@ -9,7 +9,7 @@ const { version } = JSON.parse(
 ) as { version: string };
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/render-file.ts'],
+  entry: { index: 'src/index.ts', 'render-file': 'src/render/render-file.ts' },
   format: 'esm',
   // Declarations come from tsc (tsconfig.dts.json), not tsdown: rolldown-plugin-dts
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -38,6 +38,27 @@ if [[ $mode == ok ]]; then
 fi
 if [[ $mode == always-dns ]]; then
   echo "E: Failed to fetch https://archive.ubuntu.com/ubuntu noble/InRelease Temporary failure resolving 'archive.ubuntu.com'" >&2
+  exit 100
+fi
+if [[ $mode == thirdparty && $blob == *packages.microsoft.com* ]]; then
+  echo "Hit:1 https://archive.ubuntu.com/ubuntu noble InRelease"
+  echo "Hit:2 https://dl.google.com/linux/chrome/deb stable InRelease"
+  echo "Err:3 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease"
+  echo "  403  Forbidden [IP: 13.107.246.40 443]"
+  echo "E: Failed to fetch https://packages.microsoft.com/ubuntu/24.04/prod/dists/noble/InRelease  403  Forbidden [IP: 13.107.246.40 443]" >&2
+  echo "E: The repository 'https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease' is no longer signed." >&2
+  exit 100
+fi
+if [[ $mode == ubuntu403 ]]; then
+  echo "Hit:1 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease"
+  echo "Err:2 https://security.ubuntu.com/ubuntu noble-security InRelease"
+  echo "  403  Forbidden [IP: 91.189.91.81 443]"
+  echo "E: Failed to fetch https://security.ubuntu.com/ubuntu/dists/noble-security/InRelease  403  Forbidden [IP: 91.189.91.81 443]" >&2
+  exit 100
+fi
+if [[ $mode == hit-then-missing ]]; then
+  echo "Hit:1 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease"
+  echo "E: Unable to locate package missing-pkg" >&2
   exit 100
 fi
 if [[ $blob == *azure.archive.ubuntu.com* || $blob == *no-such.example.invalid* ]]; then
@@ -250,4 +271,90 @@ test('a missing or version-pinned package still uses apt', () => {
       'install -y --no-install-recommends libegl1=1.7.0',
     ]
   );
+});
+
+const MICROSOFT_DEB822 =
+  'Types: deb\nURIs: https://packages.microsoft.com/ubuntu/24.04/prod\nSuites: noble\nComponents: main\nSigned-By: /usr/share/keyrings/microsoft-prod.gpg\n';
+const UBUNTU_DEB822 =
+  'Types: deb\nURIs: https://archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates\nComponents: main universe\n\nTypes: deb\nURIs: https://security.ubuntu.com/ubuntu/\nSuites: noble-security\nComponents: main universe\n';
+const CHROME_LIST = 'deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main\n';
+
+test('a third-party deb822 source that returns 403 is moved aside and apt retries', () => {
+  const root = makeRoot('thirdparty-deb822');
+  writeFileSync(join(root.root, 'mode'), 'thirdparty');
+  const d = join(root.etc, 'sources.list.d');
+  writeFileSync(join(d, 'microsoft-prod.sources'), MICROSOFT_DEB822);
+  writeFileSync(join(d, 'ubuntu.sources'), UBUNTU_DEB822);
+  writeFileSync(join(d, 'google-chrome.list'), CHROME_LIST);
+  const result = run(root, ['install', 'mesa-vulkan-drivers']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(existsSync(join(d, 'microsoft-prod.sources')), false);
+  assert.equal(
+    readFileSync(join(d, 'microsoft-prod.sources.mathts-ci-bak'), 'utf8'),
+    MICROSOFT_DEB822
+  );
+  assert.equal(readFileSync(join(d, 'ubuntu.sources'), 'utf8'), UBUNTU_DEB822);
+  assert.equal(readFileSync(join(d, 'google-chrome.list'), 'utf8'), CHROME_LIST);
+  assert.match(
+    result.stderr,
+    /disabled third-party apt source .*microsoft-prod\.sources.*packages\.microsoft\.com failed/
+  );
+  assert.deepEqual(
+    calls(root).map((line) => line.split(' ').at(-1)),
+    ['-y', '-y', 'mesa-vulkan-drivers']
+  );
+});
+
+test('a third-party one-line .list source that fails is moved aside', () => {
+  const root = makeRoot('thirdparty-list');
+  writeFileSync(join(root.root, 'mode'), 'thirdparty');
+  const d = join(root.etc, 'sources.list.d');
+  const list = 'deb [arch=amd64] https://packages.microsoft.com/ubuntu/24.04/prod noble main\n';
+  writeFileSync(join(d, 'microsoft-prod.list'), list);
+  writeFileSync(join(d, 'ubuntu.sources'), UBUNTU_DEB822);
+  const result = run(root, ['update']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(existsSync(join(d, 'microsoft-prod.list')), false);
+  assert.equal(readFileSync(join(d, 'microsoft-prod.list.mathts-ci-bak'), 'utf8'), list);
+  assert.equal(calls(root).length, 2);
+});
+
+test('a failing Ubuntu host never disables an Ubuntu source', () => {
+  const root = makeRoot('ubuntu403');
+  writeFileSync(join(root.root, 'mode'), 'ubuntu403');
+  const d = join(root.etc, 'sources.list.d');
+  writeFileSync(join(d, 'ubuntu.sources'), UBUNTU_DEB822);
+  writeFileSync(join(d, 'microsoft-prod.sources'), MICROSOFT_DEB822);
+  const result = run(root, ['update']);
+  assert.equal(result.status, 100);
+  assert.equal(readFileSync(join(d, 'ubuntu.sources'), 'utf8'), UBUNTU_DEB822);
+  assert.equal(readFileSync(join(d, 'microsoft-prod.sources'), 'utf8'), MICROSOFT_DEB822);
+  assert.equal(existsSync(join(d, 'ubuntu.sources.mathts-ci-bak')), false);
+  assert.equal(existsSync(join(d, 'microsoft-prod.sources.mathts-ci-bak')), false);
+  assert.doesNotMatch(result.stderr, /disabled third-party/);
+});
+
+test('a file that also lists an Ubuntu source is not disabled', () => {
+  const root = makeRoot('thirdparty-mixed');
+  writeFileSync(join(root.root, 'mode'), 'thirdparty');
+  const d = join(root.etc, 'sources.list.d');
+  const mixed =
+    'deb https://archive.ubuntu.com/ubuntu noble main\ndeb https://packages.microsoft.com/ubuntu/24.04/prod noble main\n';
+  writeFileSync(join(d, 'mixed.list'), mixed);
+  const result = run(root, ['update']);
+  assert.equal(result.status, 100);
+  assert.equal(readFileSync(join(d, 'mixed.list'), 'utf8'), mixed);
+  assert.equal(existsSync(join(d, 'mixed.list.mathts-ci-bak')), false);
+  assert.match(result.stderr, /not disabling .*mixed\.list: it also lists an Ubuntu source/);
+});
+
+test('a third-party host named only in Hit lines is left alone', () => {
+  const root = makeRoot('thirdparty-hit');
+  writeFileSync(join(root.root, 'mode'), 'hit-then-missing');
+  const d = join(root.etc, 'sources.list.d');
+  writeFileSync(join(d, 'microsoft-prod.sources'), MICROSOFT_DEB822);
+  const result = run(root, ['update']);
+  assert.equal(result.status, 100);
+  assert.equal(readFileSync(join(d, 'microsoft-prod.sources'), 'utf8'), MICROSOFT_DEB822);
+  assert.equal(calls(root).length, 1);
 });

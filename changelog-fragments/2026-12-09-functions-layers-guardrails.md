@@ -1,0 +1,2 @@
+- Added `functions/ARCHITECTURE.md` recording the accepted layer model (`typed/`, `factories/`, `native/`, `support/`, `shared/`) and boundary rules for `@danielsimonjr/mathts-functions` (Refs #2682, Refs #1855).
+- Added `tools/test/functions-layers.mjs`, its `node:test` suite (`tools/test/functions-layers.test.mjs`), and the committed baseline (`docs/Architecture/functions-layers-baseline.json`) in baseline mode.

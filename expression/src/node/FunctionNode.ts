@@ -4,20 +4,24 @@ import {
   isIndexNode,
   isNode,
   isSymbolNode,
-} from '../utils/is.js';
-import { escape, format } from '../utils/string.js';
-import { hasOwnProperty } from '../utils/object.js';
-import { customsFor } from '../utils/customs.js';
-import { createSubScope } from '../utils/scope.js';
-import { factory } from '../utils/factory.js';
-import type { DefaultDependencies } from '../utils/factory.js';
+} from '../guards/is.js';
+import { customsFor } from '../sandbox/customs.js';
+import { createSubScope } from '../evaluator/scope.js';
+import { factory } from '../factory/factory.js';
+import type { DefaultDependencies } from '../factory/factory.js';
 import { nodeDefaults } from './default-node.js';
 import { createSymbolNode } from './SymbolNode.js';
-import { defaultTemplate, latexFunctions } from '../utils/latex.js';
-import { toMathMLSymbol } from '../utils/mathml.js';
+import { defaultTemplate, latexFunctions } from './serialization/latex.js';
+import { toMathMLSymbol } from './serialization/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { mapChildArray } from './Node.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import {
+  jsonTagged,
+  type JsonTagged,
+  escape,
+  formatGeneric as format,
+  hasOwnProperty,
+} from '@danielsimonjr/mathts-core/internal';
 
 const name = 'FunctionNode';
 const dependencies = ['math', 'Node', 'SymbolNode'];

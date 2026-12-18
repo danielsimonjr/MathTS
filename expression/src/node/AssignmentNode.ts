@@ -1,13 +1,13 @@
 import { nodeDefaults } from './default-node.js';
-import { isAccessorNode, isIndexNode, isNode, isSymbolNode } from '../utils/is.js';
-import { customsFor } from '../utils/customs.js';
-import { factory } from '../utils/factory.js';
-import { accessFactory } from './utils/access.js';
-import { assignFactory } from './utils/assign.js';
-import { getPrecedence } from '../operators.js';
-import { escapeMathML, toMathMLSymbol } from '../utils/mathml.js';
+import { isAccessorNode, isIndexNode, isNode, isSymbolNode } from '../guards/is.js';
+import { customsFor } from '../sandbox/customs.js';
+import { factory } from '../factory/factory.js';
+import { accessFactory } from './subset/access.js';
+import { assignFactory } from './subset/assign.js';
+import { getPrecedence } from './operators.js';
+import { escapeMathML, toMathMLSymbol } from './serialization/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
-import type { IndexLike } from './utils/stringSubset.js';
+import type { IndexLike } from './subset/stringSubset.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'AssignmentNode';

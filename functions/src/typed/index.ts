@@ -18,13 +18,97 @@
 // =============================================================================
 
 // Arithmetic functions (includes parallel Float64Array support)
-export * from './arithmetic.js';
-export { num, den } from './fraction-parts.js';
-export { typedArithmetic } from './arithmetic.js';
+export {
+  add,
+  subtract,
+  multiply,
+  divide,
+  unaryMinus,
+  unaryPlus,
+  abs,
+  sign,
+  pow,
+  sqrt,
+  square,
+  cube,
+  cbrt,
+  nthRoot,
+  exp,
+  log,
+  log10,
+  log2,
+  log1p,
+  expm1,
+  round,
+  floor,
+  ceil,
+  fix,
+  mod,
+  gcd,
+  lcm,
+  xgcd,
+  norm,
+  sinh,
+  cosh,
+  tanh,
+  equal,
+  smaller,
+  larger,
+  smallerEq,
+  largerEq,
+  compare,
+  min,
+  max,
+  sum,
+  mean,
+  variance,
+  std,
+  dot,
+  typedArithmetic,
+} from '@danielsimonjr/mathts-arithmetic';
+export { num, den } from './exact/fraction-parts.js';
+export {
+  floorDivide,
+  fsum,
+  nanmean,
+  nanvariance,
+  nanstd,
+  matmul,
+  transpose,
+  matvec,
+  outer,
+  initializePool,
+  terminatePool,
+  shouldParallelize,
+  getComputePool,
+  type GcdFunction,
+  type VarNormalization,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 
-// Trigonometric functions (includes parallel Float64Array support)
-export * from './trigonometry.js';
-export { typedTrigonometry } from './trigonometry.js';
+// Typed trigonometry is owned by its domain package.
+
+export {
+  sin,
+  cos,
+  tan,
+  csc,
+  sec,
+  cot,
+  asin,
+  acos,
+  atan,
+  atan2,
+  acsc,
+  asec,
+  acot,
+  asinh,
+  acosh,
+  atanh,
+  toRadians,
+  toDegrees,
+  hypot,
+  typedTrigonometry,
+} from '@danielsimonjr/mathts-trigonometry';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
@@ -65,13 +149,13 @@ export {
 
 // Special functions (erf, beta, bessel, etc.)
 export * from './special.js';
-export * from './fused.js';
+export * from './fast-paths/fused.js';
 export { typedSpecial } from './special.js';
 
 // Probability distribution functions
 export * from './distributions.js';
 export { typedDistributions } from './distributions.js';
-export { workerKernel } from './worker-kernels.js';
+export { workerKernel } from './fast-paths/worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
@@ -79,6 +163,15 @@ export * from './geometry.js';
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
+// Real-root isolation over coefficient vectors (Sturm, Descartes); it builds on
+// `polyval` from `algebra/polynomial-cas.ts` and sits below the CAS layer (#2682).
+export {
+  sturmSequence,
+  sturmRootCount,
+  descartesSignChanges,
+  isolateRealRoots,
+  realRoots,
+} from './polynomial/real-roots.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
@@ -114,9 +207,11 @@ export * from './hypothesis.js';
 // was unreachable (this barrel's `export *` collision + explicit override made
 // matrix-ops' `cond` win) and had no internal caller.
 export * from './matrix-ops.js';
+// The public `expm` is the native `matrixExpm` (B2).
+export { matrixExpm as expm } from './matrix-ops.js';
 
 // WebGPU-accelerated matrix operations (gpuMatmul, gpuAdd, gpuTranspose, gpuScale)
-export * from './gpu.js';
+export * from './fast-paths/gpu.js';
 
 // WebGPU opt-in surface. The GPU tier computes in f32 and is OFF by default;
 // `enableGpu()` is how a caller opts in (see `fuseUnaryChainAsync`).
@@ -131,7 +226,7 @@ export {
   GPU_ELEMENTWISE_OPS,
   type GpuElementwiseOp,
   type GpuChainOptions,
-} from '../gpu/elementwise-gpu.js';
+} from '../gpu-kernels/elementwise-gpu.js';
 
 // WebGPU FFT (Stockham autosort, f32). Opt-in like every GPU path; declines below
 // GPU_MIN_ELEMENTS, where it is MEASURABLY slower than the CPU core (0.25x at n=2^14).
@@ -140,7 +235,7 @@ export {
   resetGpuFft,
   type GpuFftOptions,
   type GpuFftResult,
-} from '../gpu/fft-gpu.js';
+} from '../gpu-kernels/fft-gpu.js';
 
 // Relational functions (deepEqual, unequal, compareNatural, compareText,
 //                       compareUnits, equalScalar, equalText)
@@ -166,7 +261,7 @@ export {
   composition,
   invmod,
   isPrime,
-} from './exact-counting.js';
+} from './exact/counting.js';
 
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
@@ -176,8 +271,8 @@ export { typedUnit } from './unit.js';
 // Combined Exports
 // =============================================================================
 
-import { typedArithmetic } from './arithmetic.js';
-import { typedTrigonometry } from './trigonometry.js';
+import { typedArithmetic } from '@danielsimonjr/mathts-arithmetic/internal';
+import { typedTrigonometry } from '@danielsimonjr/mathts-trigonometry';
 import { typedStatistics } from './statistics.js';
 import { typedSignal } from './signal.js';
 import {
@@ -246,3 +341,15 @@ export const typedFunctions = {
   ...typedAlgebra,
   ...typedUnit,
 };
+
+// Sampled-data reductions, numeric gradient and numeric Hessian / Jacobian (#2682).
+export {
+  logsumexp,
+  softmax,
+  cumprod,
+  cummax,
+  cummin,
+  cumtrapz,
+} from './expression-adapters/sample-reductions.js';
+export { gradient } from './expression-adapters/sample-gradient.js';
+export { hessian, numericJacobian } from './expression-adapters/numeric-derivatives.js';

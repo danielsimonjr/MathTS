@@ -14,7 +14,8 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { uncoveredMdConsumers } from '../ci/discover-md-consumers.mjs';
@@ -37,7 +38,20 @@ test('the compat source tree has no runtime import cycle', async () => {
   const dir = join(repoRoot, 'compat', 'src');
   /** @type {Map<string, string[]>} */
   const graph = new Map();
-  const files = readdirSync(dir).filter((name) => name.endsWith('.ts'));
+  // Walk compat/src recursively: the files grouped into subfolders must stay covered.
+  /** @param {string} folder @param {string} prefix @returns {string[]} */
+  const walk = (folder, prefix) => {
+    /** @type {string[]} */
+    const found = [];
+    for (const name of readdirSync(folder)) {
+      const absolute = join(folder, name);
+      const relative = prefix ? `${prefix}/${name}` : name;
+      if (statSync(absolute).isDirectory()) found.push(...walk(absolute, relative));
+      else if (name.endsWith('.ts')) found.push(relative);
+    }
+    return found;
+  };
+  const files = walk(dir, '');
   for (const name of files) {
     const text = readFileSync(join(dir, name), 'utf8')
       // `import type` / `export type` are erased at compile time and cannot cycle at runtime.
@@ -47,7 +61,12 @@ test('the compat source tree has no runtime import cycle', async () => {
     for (const m of text.matchAll(
       /^\s*(?:import|export)\s+([\s\S]*?)\s+from\s+['"](\.[^'"]+)['"]/gm
     )) {
-      deps.push(m[2].replace(/^\.\//, '').replace(/\.js$/, '.ts'));
+      let target = path.posix.normalize(path.posix.join(path.posix.dirname(name), m[2]));
+      if (target.endsWith('.js')) target = `${target.slice(0, -3)}.ts`;
+      else if (existsSync(join(dir, target)) && statSync(join(dir, target)).isDirectory())
+        target = path.posix.join(target, 'index.ts');
+      else if (!target.endsWith('.ts')) target = `${target}.ts`;
+      deps.push(target);
     }
     graph.set(name, deps);
   }
