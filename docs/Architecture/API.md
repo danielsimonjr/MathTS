@@ -687,7 +687,7 @@ Standalone CDF/quantile: `normalQuantile`, `studentTCDF`/`Quantile`,
 
 Three different `fft` symbols: the public factory export
 (`functions/src/matrix-functions/spectral/fft.ts` via `factories/index.ts`), `parallelFFT` in
-`functions/src/typed/signal.ts`, and an internal `functions/src/signal/transforms/fft.ts`
+`functions/src/typed/signal-processing/fft.ts`, and an internal `functions/src/signal/transforms/fft.ts`
 (not on the barrel; imported by `conv.ts`, `fft-helpers.ts`, and
 `spectral-peaks.ts`) — all share `functions/src/signal/transforms/fft-core-f64.ts`; the AS
 kernel is `assembly/src/ops/fft.ts` (`matrix/src/backends/wasm/fft-wasm.ts` was

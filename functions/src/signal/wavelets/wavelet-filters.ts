@@ -1,8 +1,8 @@
 /**
  * Orthogonal wavelet filter table + a general periodization-boundary filter
- * bank, shared by `dwt` (`../../typed/signal.ts`) and `idwt`/`wavedec`/`waverec`
+ * bank, shared by `dwt` (`../../typed/signal-processing/transforms.ts`) and `idwt`/`wavedec`/`waverec`
  * (`./wavelet-transforms.ts`). This module is a dependency-free leaf: it must not
- * import from `typed/signal.ts` (which imports `dwt` derivatives) to avoid a
+ * import from `typed/signal-processing/transforms.ts` (which imports `dwt` derivatives) to avoid a
  * cycle.
  *
  * Each wavelet is stored as its decomposition low-pass filter (`dec_lo`),

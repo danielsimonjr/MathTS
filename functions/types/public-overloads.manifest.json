@@ -134,7 +134,7 @@
     },
     {
       "name": "parallelFFT",
-      "source": "src/typed/signal.ts",
+      "source": "src/typed/signal-processing/fft.ts",
       "sigTypes": {
         "Array": "readonly number[]"
       }

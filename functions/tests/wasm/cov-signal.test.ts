@@ -1,5 +1,5 @@
 /**
- * Coverage supplement for functions/src/typed/signal.ts.
+ * Coverage supplement for functions/src/typed/signal-processing/.
  *
  * The existing signal suites (signal-extended, signal-extended2, parallel-signal,
  * signal/fft, signal/conv, typed-signal-wasm) cover the JS happy paths at the
