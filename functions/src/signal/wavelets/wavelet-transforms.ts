@@ -2,7 +2,7 @@
  * Phase 6 Task 4 — inverse DWT, multilevel wavedec/waverec (perfect
  * reconstruction), and the continuous wavelet transform (CWT).
  *
- * `idwt` inverts `dwt` (`../../typed/signal.ts`) via the shared periodization
+ * `idwt` inverts `dwt` (`../../typed/signal-processing/transforms.ts`) via the shared periodization
  * filter bank in `./wavelet-filters.ts`, which supports the full family list
  * (`SUPPORTED_WAVELETS`: haar, db1-4, sym2-4, coif1-2) and matches
  * `pywt.idwt(..., mode='periodization')` bit-for-bit. For Haar/db1 this is
