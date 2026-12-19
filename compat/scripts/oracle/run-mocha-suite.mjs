@@ -160,7 +160,7 @@ function notApplicableImport(file) {
 }
 
 const scratch = mkdtempSync(join(tmpdir(), 'mathjs-unit-suite-'));
-const register = join(here, 'mocha-oracle-register.mjs');
+const register = new URL('./mocha-oracle-register.mjs', import.meta.url).href;
 const reporter = join(here, 'mocha-suite-reporter.cjs');
 
 /**

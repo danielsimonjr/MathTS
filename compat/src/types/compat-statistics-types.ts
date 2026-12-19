@@ -79,6 +79,7 @@ type QuantileResult<P extends number, T> = number extends P
 
 /** Numeric probabilities select one quantile; integer counts above one select an array. */
 export type CompatQuantile = {
+  (data: number[], probabilities: number[], sorted?: boolean): number[];
   <P extends number>(
     data: MathArray<number>,
     probabilityOrCount: P,

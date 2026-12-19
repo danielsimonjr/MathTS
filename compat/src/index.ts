@@ -36,7 +36,21 @@ export { default } from './public-exports.js';
 export * from './public-exports.js';
 export { help } from './help/named-help.js';
 
+type DefaultMatrix = import('./instance/instance-symbols.js').Matrix<number>;
+type DefaultInstance = Omit<MathInstance, 'pi' | 'range'> & {
+  pi: number;
+  range: ((start: number, end: number, step?: number) => DefaultMatrix) & MathInstance['range'];
+};
+
 /** Create a compatibility instance from a selection of factories or from all factories. */
+export function create(
+  factories?: CompatFactoryInput,
+  config?: Partial<MathJSConfig> & { number?: 'number'; matrix?: 'Matrix' }
+): DefaultInstance;
+export function create(
+  factories?: CompatFactoryInput,
+  config?: Partial<MathJSConfig>
+): MathInstance;
 export function create(
   factories?: CompatFactoryInput,
   config?: Partial<MathJSConfig>
