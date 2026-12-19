@@ -61,7 +61,7 @@
   "bugs": {
     "url": "https://github.com/danielsimonjr/MathTS/issues"
   },
-  "sideEffects": false,
+  "sideEffects": true,
   "engines": {
     "node": ">=22.12"
   }
