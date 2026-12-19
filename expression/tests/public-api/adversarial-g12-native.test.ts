@@ -32,16 +32,12 @@ describe('F6 native expression: a ResultSet still satisfies the package isResult
   });
 
   it('isResultSet(new ResultSet([1,2])) is true (was true before G12)', () => {
-    const rs = new (
-      expression as unknown as { ResultSet: new (e: unknown[]) => unknown }
-    ).ResultSet([1, 2]);
+    const rs = new expression.ResultSet([1, 2]);
     expect(isResultSet(rs)).toBe(true);
   });
 
   it('the guard flag lives on the prototype, the place isResultSet reads', () => {
-    const ResultSet = (
-      expression as unknown as { ResultSet: { prototype: { isResultSet?: true } } }
-    ).ResultSet;
+    const ResultSet = expression.ResultSet;
     expect(ResultSet.prototype.isResultSet).toBe(true);
   });
 });
@@ -57,33 +53,25 @@ describe('F6 native expression: a ResultSet still satisfies the package isResult
 describe('F7 native expression: parsed nodes are instances of the exported node classes', () => {
   it('parse("2+x") instanceof OperatorNode (mathjs: true)', () => {
     const p = expression.parse('2+x');
-    expect(
-      p instanceof
-        (expression as unknown as { OperatorNode: new (...a: never[]) => object }).OperatorNode
-    ).toBe(true);
+    expect(p instanceof expression.OperatorNode).toBe(true);
   });
 
   it('parse("2.3") instanceof ConstantNode (mathjs: true)', () => {
-    expect(
-      expression.parse('2.3') instanceof
-        (expression as unknown as { ConstantNode: new (...a: never[]) => object }).ConstantNode
-    ).toBe(true);
+    expect(expression.parse('2.3') instanceof expression.ConstantNode).toBe(true);
   });
 
   it('the parse tree children are instances of their exported classes', () => {
-    const tree = expression.parse('2+x') as unknown as { args: unknown[] };
-    const ex = expression as unknown as {
-      ConstantNode: new (...a: never[]) => object;
-      SymbolNode: new (...a: never[]) => object;
-    };
+    const tree = expression.parse('2+x');
+    const ex = expression;
+    if (!('args' in tree) || !Array.isArray(tree.args))
+      throw new Error('Expected operator arguments');
     expect(tree.args[0]).toBeInstanceOf(ex.ConstantNode);
     expect(tree.args[1]).toBeInstanceOf(ex.SymbolNode);
   });
 
   it('the exported class identity matches the one parse() uses, as in mathjs', () => {
     const p = expression.parse('2+x');
-    const exported = (expression as unknown as { OperatorNode: new (...a: never[]) => object })
-      .OperatorNode;
+    const exported = expression.OperatorNode;
     // mathjs: parse('2+x').constructor === OperatorNode
     expect(p.constructor).toBe(exported);
   });
@@ -97,8 +85,8 @@ describe('F7 native expression: parsed nodes are instances of the exported node 
 // ---------------------------------------------------------------------------
 describe('F8 native expression: createParser() result is an instance of the exported Parser', () => {
   it('createParser()() instanceof Parser (mathjs: true)', () => {
-    const Parser = (expression as unknown as { Parser: new (...a: never[]) => object }).Parser;
-    const made = (expression as unknown as { createParser: () => () => unknown }).createParser()();
+    const Parser = expression.Parser;
+    const made = expression.createParser()();
     expect(made).toBeInstanceOf(Parser);
   });
 });
@@ -131,12 +119,11 @@ describe('F9 native expression: ResultSet own-key shape changed by G12', () => {
 // ---------------------------------------------------------------------------
 describe('mathjs 15.3.0 oracle confirms the native expectations', () => {
   it('mathjs parse nodes are instances of the exported classes', () => {
-    const mj = mathjs as unknown as {
-      Parser: new (...args: never[]) => object;
-    };
+    const parserClass: unknown = Reflect.get(mathjs, 'Parser');
+    if (typeof parserClass !== 'function') throw new Error('Expected mathjs Parser');
     expect(mathjs.parse('2+x') instanceof mathjs.OperatorNode).toBe(true);
     expect(mathjs.parse('2.3') instanceof mathjs.ConstantNode).toBe(true);
-    expect(mathjs.parser() instanceof mj.Parser).toBe(true);
+    expect(mathjs.parser() instanceof parserClass).toBe(true);
     expect(mathjs.isResultSet(mathjs.parse('1+1\n2+2').compile().evaluate())).toBe(true);
   });
 });

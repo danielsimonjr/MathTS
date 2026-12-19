@@ -19,7 +19,7 @@ export function createSubScope<K = unknown, V = unknown>(
 ): PartitionedMap<K, V> {
   return new PartitionedMap(
     parentScope,
-    new ObjectWrappingMap(args) as unknown as Map<K, V>,
+    new ObjectWrappingMap(args),
     new Set(Object.keys(args) as K[])
   );
 }

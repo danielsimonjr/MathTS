@@ -205,7 +205,7 @@ function validateAst(node: unknown, depth = 0): void {
 /**
  * Define one serialized expression function in a scope under the sandbox: the text must parse
  * to exactly one function definition (`f(x) = x^2`), and its body must pass the same validator
- * as any default expression (no assignment, no nested definition, no forbidden call). The body
+ * as a default expression (no assignment, no nested definition, no forbidden call). The body
  * is compiled against `mathScope`, which must be the sandboxed namespace of the caller. This is
  * how `Parser.fromJSON` restores the functions of a serialized parser: the definition itself is
  * allowed (it only puts a function into the parser's own scope, which `parser.set` can do too),

@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -59,7 +60,7 @@ describe('AssignmentNode - construction & identity', () => {
   });
 
   it('static name is AssignmentNode', () => {
-    expect((AssignmentNode as unknown as { name: string }).name).toBe('AssignmentNode');
+    expect(AssignmentNode.name).toBe('AssignmentNode');
   });
 
   it('throws when object is not a SymbolNode or AccessorNode', () => {
@@ -79,7 +80,7 @@ describe('AssignmentNode - construction & identity', () => {
     // Passing a SymbolNode as index triggers "IndexNode expected as index" first.
     // To test "value not a Node" we need a valid IndexNode and an invalid value.
     const validIdx = makeObjIndex('foo');
-    expect(() => new AssignmentNode(makeSym('x'), validIdx, 42 as unknown as MathNode)).toThrow(
+    expect(() => construct(AssignmentNode, makeSym('x'), validIdx, 42)).toThrow(
       'Node expected as "value"'
     );
   });
@@ -158,7 +159,7 @@ describe('AssignmentNode - map', () => {
 
   it('throws if callback returns non-Node', () => {
     const node = new AssignmentNode(makeSym('x'), makeConst(1));
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

@@ -319,7 +319,7 @@ function unwrapParen(_node: PrecedenceNode, parenthesis: string | undefined): Pr
   if (!parenthesis || parenthesis !== 'auto') return _node;
   let node = _node;
   while (isParenthesisNode(node)) {
-    node = (node as unknown as PrecedenceNode).content as PrecedenceNode;
+    node = node.content;
   }
   return node;
 }

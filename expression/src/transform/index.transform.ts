@@ -50,7 +50,7 @@ export const createIndexTransform = /* #__PURE__ */ factory(
         } else if (isNumber(arg) || isBigInt(arg)) {
           arg--;
         } else if (isBigNumber(arg)) {
-          arg = (arg as unknown as { toNumber(): number }).toNumber() - 1;
+          arg = arg.toNumber() - 1;
         } else if (typeof arg === 'string') {
           // leave as is
         } else {

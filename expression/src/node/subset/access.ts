@@ -1,7 +1,7 @@
 import { errorTransform } from '../../transform/callbacks/errorTransform.js';
 import { strictCustoms, type Customs } from '../../sandbox/customs.js';
 import { describeType } from './describeType.js';
-import { getStringSubset } from './stringSubset.js';
+import { getStringSubset, type IndexLike } from './stringSubset.js';
 
 /**
  * Make the `access` function that the expression nodes use to read a part of a value.
@@ -44,7 +44,7 @@ export function accessFactory({
         // Matrix
         return (object as { subset: (...a: unknown[]) => unknown }).subset(index);
       } else if (typeof object === 'string') {
-        // @ts-expect-error type assertion of index object
+        if (!isStringIndex(index)) throw new TypeError('Index expected');
         return getStringSubset(object, index);
       } else if (typeof object === 'object') {
         if (!index.isObjectProperty()) {
@@ -67,4 +67,19 @@ export function accessFactory({
       throw errorTransform(err);
     }
   };
+}
+
+function isStringIndex(index: object): index is IndexLike {
+  return (
+    'isScalar' in index &&
+    'size' in index &&
+    'min' in index &&
+    'max' in index &&
+    'dimension' in index &&
+    typeof index.isScalar === 'function' &&
+    typeof index.size === 'function' &&
+    typeof index.min === 'function' &&
+    typeof index.max === 'function' &&
+    typeof index.dimension === 'function'
+  );
 }

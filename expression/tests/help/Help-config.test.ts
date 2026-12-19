@@ -9,20 +9,6 @@ import { createHelpClass } from '../../src/help/Help.js';
  * 'doConfig' example actually invoke `scope.config(...)`, which flips
  * `configChanged` to true and triggers the config-restore evaluate() call.
  */
-/** Structural type for the Help class returned by createHelpClass. */
-interface HelpInstance {
-  type: string;
-  isHelp: boolean;
-  doc: Record<string, unknown>;
-  toString(): string;
-  valueOf(): string;
-  toJSON(): Record<string, unknown>;
-}
-interface HelpConstructor {
-  (doc?: unknown): HelpInstance;
-  new (doc?: unknown): HelpInstance;
-  fromJSON(json: Record<string, unknown>): HelpInstance;
-}
 
 describe('Help.toString - config-changing examples', () => {
   const calls: string[] = [];
@@ -41,7 +27,7 @@ describe('Help.toString - config-changing examples', () => {
     return undefined;
   }
 
-  const Help = createHelpClass({ evaluate }) as unknown as HelpConstructor;
+  const Help = createHelpClass({ evaluate });
 
   it('restores config after a config-changing example', () => {
     calls.length = 0;

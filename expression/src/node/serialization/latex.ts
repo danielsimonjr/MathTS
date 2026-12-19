@@ -1,6 +1,5 @@
 /* eslint no-template-curly-in-string: "off" */
 
-// @ts-expect-error - escape-latex may not have type declarations
 import escapeLatexLib from 'escape-latex';
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import type { MathNode } from '../Node.js';
@@ -285,7 +284,17 @@ export const latexFunctions = {
   // utils
   numeric: function (node: MathNode, _options?: unknown) {
     // Not sure if this is strictly right but should work correctly for the vast majority of use cases.
-    return (node as unknown as { args: { toTex: () => string }[] }).args[0].toTex();
+    if (!('args' in node) || !Array.isArray(node.args))
+      throw new TypeError('Expected node arguments');
+    const first: unknown = node.args[0];
+    if (
+      !first ||
+      typeof first !== 'object' ||
+      !('toTex' in first) ||
+      typeof first.toTex !== 'function'
+    )
+      throw new TypeError('Expected a TeX argument');
+    return first.toTex();
   },
 
   // type
