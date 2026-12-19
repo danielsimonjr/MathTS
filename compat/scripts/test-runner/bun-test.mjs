@@ -44,6 +44,9 @@ import {
   DEFAULT_BATCHES,
   DEFAULT_COVERAGE_BATCHES,
   DEFAULT_COVERAGE_CONCURRENCY,
+  parseShard,
+  shardBatchIndices,
+  SHARD_ENV,
 } from './bun-test-batches.mjs';
 import { mergeLcov } from './lcov-merge.mjs';
 
@@ -111,15 +114,35 @@ async function main() {
     rmSync(batchCoverageRoot, { recursive: true, force: true });
     mkdirSync(batchCoverageRoot, { recursive: true });
   }
-  const covDirs = batches.map((_, i) => (hasCoverage ? join(batchCoverageRoot, String(i)) : null));
+  const shard = parseShard(process.env[SHARD_ENV]);
+  if (shard !== null && !hasCoverage) {
+    throw new Error(`${SHARD_ENV} applies only to a --coverage run`);
+  }
+  const selected = shardBatchIndices(batches.length, shard);
+  if (selected.length === 0) {
+    throw new Error(
+      `${SHARD_ENV}=${process.env[SHARD_ENV]} selects none of the ${batches.length} batches`
+    );
+  }
+  // The unary-fast-path process runs without coverage; shard 1 runs it.
+  const runUnary = shard === null || shard.index === 1;
+  const covDirs = selected.map((i) => (hasCoverage ? join(batchCoverageRoot, String(i)) : null));
   const jobs = [
-    ...batches.map((paths, i) => ({
+    ...selected.map((i, k) => ({
       label: `batch ${i + 1} of ${batches.length}`,
-      paths,
-      cov: covDirs[i],
+      paths: batches[i],
+      cov: covDirs[k],
     })),
-    { label: 'unary-fast-path (own process)', paths: [relative(root, unary)], cov: null },
+    ...(runUnary
+      ? [{ label: 'unary-fast-path (own process)', paths: [relative(root, unary)], cov: null }]
+      : []),
   ];
+  if (shard !== null) {
+    console.log(
+      `bun-test: coverage shard ${shard.index}/${shard.total}: batches ${selected.map((i) => i + 1).join(', ')}` +
+        (runUnary ? ' and unary-fast-path' : '')
+    );
+  }
 
   const concurrency = parseConcurrency(
     process.env[CONCURRENCY_ENV],
@@ -145,7 +168,14 @@ async function main() {
       exitCode = 1;
     }
   });
-  console.log(combineSummaries(summaries));
+  if (shard === null) console.log(combineSummaries(summaries));
+  else
+    console.log(
+      combineSummaries(summaries).replace(
+        'compat bun test, all batches:',
+        `compat bun test, coverage shard ${shard.index}/${shard.total}:`
+      )
+    );
   console.log(
     `bun-test: ${jobs.length} processes (concurrency ${concurrency}), ${((Date.now() - started) / 1000).toFixed(1)}s`
   );
