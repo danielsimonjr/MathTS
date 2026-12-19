@@ -20,9 +20,6 @@ describe('Node base class extensibility (subclass via createNode)', () => {
   const ConstantNode = createConstantNode({
     Node,
     isBounded: (v: unknown) => typeof v === 'number' && Number.isFinite(v as number),
-  } as unknown as {
-    Node: typeof Node;
-    isBounded: (value: unknown) => boolean;
   });
 
   /**
@@ -52,8 +49,7 @@ describe('Node base class extensibility (subclass via createNode)', () => {
       math: Record<string, unknown>,
       argNames: Record<string, boolean>
     ): (scope: Map<string, unknown>, args: Record<string, unknown>, context: unknown) => unknown {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const evalChild = (this.child as any)._compile(math, argNames);
+      const evalChild = this.child._compile(math, argNames);
       return (scope, args, context) => evalChild(scope, args, context);
     }
 
@@ -83,16 +79,14 @@ describe('Node base class extensibility (subclass via createNode)', () => {
     }
 
     _toString(): string {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return `bridge<${this.domain}>(${(this.child as any).toString()})`;
+      return `bridge<${this.domain}>(${this.child.toString()})`;
     }
 
     toJSON(): Record<string, unknown> {
       return {
         mathts: 'BridgeEquationNode',
         domain: this.domain,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        child: (this.child as any).toJSON?.(),
+        child: this.child.toJSON?.(),
       };
     }
   }

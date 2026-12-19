@@ -1,3 +1,4 @@
+import { field, invoke } from '../helpers/runtime.js';
 /**
  * Grammar-surface coverage tests for `expression/src/parsing/parse.ts`.
  *
@@ -54,35 +55,6 @@ class ResultSet {
 }
 
 const mathScope: Record<string, unknown> = {};
-
-/** Options accepted by the parse function under test. */
-interface ParseOptions {
-  nodes?: Record<string, unknown>;
-}
-
-/**
- * Structural view of a parsed node. The parser returns concrete node subtypes;
- * these are the type-guard flags, subtype fields, and methods read off results
- * in this file (all optional, since which are present depends on the node kind).
- */
-interface ParsedNode {
-  isConstantNode?: boolean;
-  isOperatorNode?: boolean;
-  isRelationalNode?: boolean;
-  isConditionalNode?: boolean;
-  isFunctionNode?: boolean;
-  isFunctionAssignmentNode?: boolean;
-  isAssignmentNode?: boolean;
-  isBlockNode?: boolean;
-  isPercentage?: boolean;
-  value?: unknown;
-  fn?: string;
-  args?: ParsedNode[];
-  falseExpr?: ParsedNode;
-  comment?: string;
-  params?: unknown[];
-  toString(): string;
-}
 
 const _Node = createNode({ mathWithTransform: mathScope });
 const _ArrayNode = createArrayNode({ Node: _Node });
@@ -155,7 +127,7 @@ const parse = createParse({
   RangeNode: _RangeNode,
   RelationalNode: _RelationalNode,
   SymbolNode: _SymbolNode,
-}) as unknown as (expr: string | string[], options?: ParseOptions) => ParsedNode;
+});
 
 const str = (s: string) => parse(s).toString();
 
@@ -171,28 +143,28 @@ describe('parse — numbers', () => {
   });
 
   it('parses scientific notation', () => {
-    expect(parse('2e3').value).toBe(2000);
-    expect(parse('1.5e-2').value).toBeCloseTo(0.015);
-    expect(parse('2E2').value).toBe(200);
-    expect(parse('3e+2').value).toBe(300);
+    expect(field(parse('2e3'), 'value')).toBe(2000);
+    expect(field(parse('1.5e-2'), 'value')).toBeCloseTo(0.015);
+    expect(field(parse('2E2'), 'value')).toBe(200);
+    expect(field(parse('3e+2'), 'value')).toBe(300);
   });
 
   it('parses hex, binary, and octal literals as number tokens', () => {
     // numeric() here uses Number(), which understands 0x/0b/0o prefixes.
-    expect(parse('0x1A').value).toBe(26);
-    expect(parse('0b101').value).toBe(5);
-    expect(parse('0o17').value).toBe(15);
+    expect(field(parse('0x1A'), 'value')).toBe(26);
+    expect(field(parse('0b101'), 'value')).toBe(5);
+    expect(field(parse('0o17'), 'value')).toBe(15);
   });
 
   it('parses a radix literal with a word-size suffix without throwing', () => {
     const n = parse('0xFFi16');
-    expect(n.isConstantNode).toBe(true);
+    expect(field(n, 'isConstantNode')).toBe(true);
   });
 
   it('parses a radix literal with a radix point without throwing', () => {
     // exercises the "radix has a '.' point" branch of the tokenizer
     const n = parse('0b1.1');
-    expect(n.isConstantNode).toBe(true);
+    expect(field(n, 'isConstantNode')).toBe(true);
   });
 
   it('throws on an incomplete exponent', () => {
@@ -219,16 +191,16 @@ describe('parse — strings', () => {
   });
 
   it('parses escape sequences', () => {
-    expect(parse('"a\\nb"').value).toBe('a\nb');
-    expect(parse('"tab\\tend"').value).toBe('tab\tend');
-    expect(parse('"q\\"x"').value).toBe('q"x');
-    expect(parse('"back\\\\slash"').value).toBe('back\\slash');
-    expect(parse('"r\\rf\\fb\\b"').value).toBe('r\rf\fb\b');
-    expect(parse('"slash\\/end"').value).toBe('slash/end');
+    expect(field(parse('"a\\nb"'), 'value')).toBe('a\nb');
+    expect(field(parse('"tab\\tend"'), 'value')).toBe('tab\tend');
+    expect(field(parse('"q\\"x"'), 'value')).toBe('q"x');
+    expect(field(parse('"back\\\\slash"'), 'value')).toBe('back\\slash');
+    expect(field(parse('"r\\rf\\fb\\b"'), 'value')).toBe('r\rf\fb\b');
+    expect(field(parse('"slash\\/end"'), 'value')).toBe('slash/end');
   });
 
   it('parses a unicode escape', () => {
-    expect(parse('"\\u0041"').value).toBe('A');
+    expect(field(parse('"\\u0041"'), 'value')).toBe('A');
   });
 
   it('throws on an unterminated string', () => {
@@ -251,9 +223,9 @@ describe('parse — arithmetic & precedence', () => {
 
   it('treats power as right-associative', () => {
     const n = parse('2^3^2');
-    expect(n.fn).toBe('pow');
+    expect(field(n, 'fn')).toBe('pow');
     // right child is itself a pow
-    expect(n.args![1].fn).toBe('pow');
+    expect(field(n, 'args', 1, 'fn')).toBe('pow');
   });
 
   it('parses dotPow, dotMultiply and dotDivide', () => {
@@ -264,7 +236,7 @@ describe('parse — arithmetic & precedence', () => {
 
   it('parses modulus via % and mod', () => {
     expect(str('a%b')).toBe('a % b');
-    expect(parse('7 mod 3').fn).toBe('mod');
+    expect(field(parse('7 mod 3'), 'fn')).toBe('mod');
   });
 });
 
@@ -289,14 +261,14 @@ describe('parse — unary, postfix, percentage', () => {
   it('parses unary percentage as value / 100', () => {
     expect(str('10%')).toBe('10 / 100');
     const n = parse('10%');
-    expect(n.isPercentage).toBe(true);
+    expect(field(n, 'isPercentage')).toBe(true);
   });
 
   it('parses x + y% as x + x * y (percentage inside add)', () => {
     // 100 + 10% → add(100, multiply(100, 10/100))
     const n = parse('100 + 10%');
-    expect(n.fn).toBe('add');
-    expect(n.args?.[1].fn).toBe('multiply');
+    expect(field(n, 'fn')).toBe('add');
+    expect(field(n, 'args', 1, 'fn')).toBe('multiply');
   });
 
   it('parses binary modulo % when a term follows', () => {
@@ -308,7 +280,7 @@ describe('parse — unary, postfix, percentage', () => {
 describe('parse — comparison & relational chains', () => {
   it('parses a single comparison as an OperatorNode', () => {
     const n = parse('a == b');
-    expect(n.isOperatorNode).toBe(true);
+    expect(field(n, 'isOperatorNode')).toBe(true);
     expect(str('a==b')).toBe('a == b');
     expect(str('a!=b')).toBe('a != b');
     expect(str('a<=b')).toBe('a <= b');
@@ -317,7 +289,7 @@ describe('parse — comparison & relational chains', () => {
 
   it('parses a 3-way chain as a RelationalNode', () => {
     const n = parse('1 < 2 < 3');
-    expect(n.isRelationalNode).toBe(true);
+    expect(field(n, 'isRelationalNode')).toBe(true);
   });
 });
 
@@ -348,15 +320,15 @@ describe('parse — logical & bitwise operators', () => {
 describe('parse — conditional operator', () => {
   it('parses a ? b : c into a ConditionalNode', () => {
     const n = parse('a ? b : c');
-    expect(n.isConditionalNode).toBe(true);
+    expect(field(n, 'isConditionalNode')).toBe(true);
     expect(str('a?b:c')).toBe('a ? b : c');
   });
 
   it('parses nested (right-associative) conditionals', () => {
     const n = parse('a ? b : c ? d : e');
-    expect(n.isConditionalNode).toBe(true);
+    expect(field(n, 'isConditionalNode')).toBe(true);
     // false-expr is itself a conditional
-    expect(n.falseExpr?.isConditionalNode).toBe(true);
+    expect(field(n, 'falseExpr', 'isConditionalNode')).toBe(true);
   });
 
   it('throws when the false-part is missing', () => {
@@ -442,7 +414,7 @@ describe('parse — functions & function assignment', () => {
 
   it('parses a function-assignment definition', () => {
     const n = parse('f(x) = x^2');
-    expect(n.isFunctionAssignmentNode).toBe(true);
+    expect(field(n, 'isFunctionAssignmentNode')).toBe(true);
     expect(str('f(x) = x^2')).toBe('f(x) = x ^ 2');
   });
 
@@ -538,7 +510,7 @@ describe('parse — accessors, indexing & optional chaining', () => {
   it('parses optional chaining for property, index, and call', () => {
     expect(str('a?.b')).toBe('a?.b');
     expect(str('a?.[1]')).toBe('a?.[1]');
-    expect(parse('a?.(2)').isFunctionNode).toBe(true);
+    expect(field(parse('a?.(2)'), 'isFunctionNode')).toBe(true);
   });
 
   it('parses a method call on an accessor (obj.fn(2))', () => {
@@ -570,7 +542,7 @@ describe('parse — accessors, indexing & optional chaining', () => {
 describe('parse — assignments', () => {
   it('parses a simple variable assignment', () => {
     const n = parse('x = 5');
-    expect(n.isAssignmentNode).toBe(true);
+    expect(field(n, 'isAssignmentNode')).toBe(true);
     expect(str('x = 5')).toBe('x = 5');
   });
 
@@ -591,17 +563,17 @@ describe('parse — assignments', () => {
 describe('parse — blocks & comments', () => {
   it('parses a multi-statement block separated by newlines', () => {
     const n = parse('a = 1\nb = 2\na + b');
-    expect(n.isBlockNode).toBe(true);
+    expect(field(n, 'isBlockNode')).toBe(true);
   });
 
   it('parses a semicolon-separated block (suppressed output)', () => {
     const n = parse('a = 1; b = 2; a + b');
-    expect(n.isBlockNode).toBe(true);
+    expect(field(n, 'isBlockNode')).toBe(true);
   });
 
   it('parses a single statement with a trailing semicolon as a block', () => {
     const n = parse('a = 1;');
-    expect(n.isBlockNode).toBe(true);
+    expect(field(n, 'isBlockNode')).toBe(true);
   });
 
   it('strips a trailing hash comment', () => {
@@ -610,12 +582,12 @@ describe('parse — blocks & comments', () => {
 
   it('parses a lone comment as an undefined constant', () => {
     const n = parse('# only a comment');
-    expect(n.isConstantNode).toBe(true);
+    expect(field(n, 'isConstantNode')).toBe(true);
   });
 
   it('attaches a comment to a node', () => {
     const n = parse('2 # note');
-    expect(n.comment).toContain('note');
+    expect(field(n, 'comment')).toContain('note');
   });
 });
 
@@ -626,11 +598,11 @@ describe('parse — parentheses & constants', () => {
   });
 
   it('parses boolean/null constants and numeric constants', () => {
-    expect(parse('true').value).toBe(true);
-    expect(parse('false').value).toBe(false);
-    expect(parse('null').value).toBe(null);
-    expect(Number.isNaN(parse('NaN').value as number)).toBe(true);
-    expect(parse('Infinity').value).toBe(Infinity);
+    expect(field(parse('true'), 'value')).toBe(true);
+    expect(field(parse('false'), 'value')).toBe(false);
+    expect(field(parse('null'), 'value')).toBe(null);
+    expect(Number.isNaN(field(parse('NaN'), 'value'))).toBe(true);
+    expect(field(parse('Infinity'), 'value')).toBe(Infinity);
   });
 
   it('throws Parenthesis ) expected on an unclosed paren', () => {
@@ -666,9 +638,9 @@ describe('parse — custom node handlers', () => {
         return 'CUSTOM';
       }
     }
-    const node = parse('plot(1, 2)', { nodes: { plot: CustomNode } });
+    const node = invoke(parse, undefined, 'plot(1, 2)', { nodes: { plot: CustomNode } });
     expect(node).toBeInstanceOf(CustomNode);
-    expect(node.params).toHaveLength(2);
+    expect(field(node, 'params')).toHaveLength(2);
     expect(seen).toHaveLength(1);
   });
 
@@ -684,9 +656,9 @@ describe('parse — custom node handlers', () => {
         return 'C';
       }
     }
-    const node = parse('thing', { nodes: { thing: CustomNode } });
+    const node = invoke(parse, undefined, 'thing', { nodes: { thing: CustomNode } });
     expect(node).toBeInstanceOf(CustomNode);
-    expect(node.params).toEqual([]);
+    expect(field(node, 'params')).toEqual([]);
   });
 
   it('throws Parenthesis ) expected on an unclosed custom-node call', () => {
@@ -698,7 +670,7 @@ describe('parse — custom node handlers', () => {
         return 'C';
       }
     }
-    expect(() => parse('plot(1', { nodes: { plot: CustomNode } })).toThrow(
+    expect(() => invoke(parse, undefined, 'plot(1', { nodes: { plot: CustomNode } })).toThrow(
       /Parenthesis \) expected/
     );
   });
@@ -706,7 +678,7 @@ describe('parse — custom node handlers', () => {
 
 describe('parse — array & matrix input forms', () => {
   it('parses an array of expression strings into an array of nodes', () => {
-    const nodes = parse(['1 + 1', '2 + 2', 'sqrt(9)']) as unknown as ParsedNode[];
+    const nodes = parse(['1 + 1', '2 + 2', 'sqrt(9)']);
     expect(Array.isArray(nodes)).toBe(true);
     expect(nodes).toHaveLength(3);
     expect(nodes[0].toString()).toBe('1 + 1');
@@ -715,12 +687,12 @@ describe('parse — array & matrix input forms', () => {
   });
 
   it('parses an array of expressions with an options object', () => {
-    const nodes = parse(['1 + 1'], { nodes: {} }) as unknown as ParsedNode[];
+    const nodes = parse(['1 + 1'], { nodes: {} });
     expect(nodes[0].toString()).toBe('1 + 1');
   });
 
   it('throws when an array element is not a string', () => {
-    expect(() => parse([42 as unknown as string])).toThrow(/String expected/);
+    expect(() => invoke(parse, undefined, [42])).toThrow(/String expected/);
   });
 
   it('accepts the string + options overload', () => {

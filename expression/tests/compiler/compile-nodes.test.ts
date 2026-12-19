@@ -1,6 +1,6 @@
+import { fixtureNode } from '../helpers/fixture-node.js';
 import { describe, it, expect } from 'vitest';
 import { compile as compileNode } from '../../src/compiler/compile.js';
-import type { MathNode } from '../../src/node/Node.js';
 
 /**
  * Coverage-focused tests for the standalone tree-walking compiler.
@@ -24,9 +24,9 @@ import type { MathNode } from '../../src/node/Node.js';
 type MockNode = Record<string, unknown>;
 
 // The compiler reads only the discriminator + fields above, so these tests feed it
-// deliberately partial structural mocks; this is the single cast to its MathNode param.
+// deliberately partial structural mocks; the fixture supplies the base node methods.
 const compile = (node: MockNode, math: Record<string, unknown>) =>
-  compileNode(node as unknown as MathNode, math);
+  compileNode(fixtureNode(node), math);
 
 function constantNode(value: unknown) {
   return { type: 'ConstantNode', isConstantNode: true, value };

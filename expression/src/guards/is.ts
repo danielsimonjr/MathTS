@@ -26,6 +26,10 @@
  */
 export interface BigNumber {
   isBigNumber: boolean;
+  minus(n: number): unknown;
+  isInteger(): boolean;
+  isZero(): boolean;
+  toNumber(): number;
   constructor: {
     prototype: { isBigNumber: boolean };
     isDecimal?: (x: unknown) => boolean;
@@ -158,8 +162,12 @@ export interface Node {
 /**
  * The minimum shape of a AccessorNode: a Node with the `isAccessorNode` flag.
  */
-export interface AccessorNode extends Node {
+export interface AccessorNode<Child = Node> extends Node {
   isAccessorNode: boolean;
+  object: Child;
+  index: Child & IndexNode;
+  optionalChaining?: boolean;
+  name: string;
 }
 
 /**
@@ -208,8 +216,11 @@ export interface FunctionAssignmentNode extends Node {
 /**
  * The minimum shape of a FunctionNode: a Node with the `isFunctionNode` flag.
  */
-export interface FunctionNode extends Node {
+export interface FunctionNode<Child = Node> extends Node {
   isFunctionNode: boolean;
+  name: string;
+  fn: Child;
+  args: Child[];
 }
 
 /**
@@ -217,6 +228,9 @@ export interface FunctionNode extends Node {
  */
 export interface IndexNode extends Node {
   isIndexNode: boolean;
+  dotNotation: boolean;
+  isObjectProperty(): boolean;
+  getObjectProperty(): string | null;
 }
 
 /**
@@ -229,17 +243,19 @@ export interface ObjectNode extends Node {
 /**
  * The minimum shape of an OperatorNode: a Node with the `isOperatorNode` flag, the operator `op` and the arguments `args`.
  */
-export interface OperatorNode extends Node {
+export interface OperatorNode<Child = Node> extends Node {
   isOperatorNode: boolean;
   op: string;
-  args: Node[];
+  args: Child[];
+  fn: string;
 }
 
 /**
  * The minimum shape of a ParenthesisNode: a Node with the `isParenthesisNode` flag.
  */
-export interface ParenthesisNode extends Node {
+export interface ParenthesisNode<Child = Node> extends Node {
   isParenthesisNode: boolean;
+  content: Child;
 }
 
 /**

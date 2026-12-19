@@ -1,3 +1,4 @@
+import { isSymbolNode } from '../guards/is.js';
 /**
  * The default math scope that the public factories fall back to.
  *
@@ -15,7 +16,7 @@
  */
 
 import { Complex, I, isComplex } from '@danielsimonjr/mathts-core';
-import { compile } from '../compiler/compile.js';
+import { compile, scopeMap } from '../compiler/compile.js';
 import type { Scope } from '../compiler/compile.js';
 import { EXPRESSION_SCOPE_OMIT } from '../sandbox/scope-denylist.js';
 import { compileInlineExpression } from '../transform/callbacks/compileInlineExpression.js';
@@ -229,11 +230,15 @@ function createCallbackTransform(kind: 'map' | 'filter', keepOnTruthy: boolean) 
     if (!Array.isArray(collection)) {
       throw new TypeError(`${kind} on the default evaluator expects an array`);
     }
-    const callback = compileInlineExpression(
-      args[1] as unknown as Parameters<typeof compileInlineExpression>[0],
-      math,
-      scope as unknown as Map<string, unknown>
-    );
+    const expression = args[1];
+    const inline = {
+      filter(predicate: (node: unknown) => boolean) {
+        return expression.filter(predicate).flatMap((node) => (isSymbolNode(node) ? [node] : []));
+      },
+      compile: () => expression.compile(),
+      toString: () => expression.toString(),
+    };
+    const callback = compileInlineExpression(inline, math, scopeMap(scope));
     const out: unknown[] = [];
     for (const item of collection) {
       const value: unknown = callback(item);

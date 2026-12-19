@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -49,25 +50,25 @@ describe('ConditionalNode - construction & identity', () => {
   });
 
   it('static name is ConditionalNode', () => {
-    expect((ConditionalNode as unknown as { name: string }).name).toBe('ConditionalNode');
+    expect(ConditionalNode.name).toBe('ConditionalNode');
   });
 
   it('throws when condition is not a Node', () => {
-    expect(
-      () => new ConditionalNode(42 as unknown as MathNode, makeConst(1), makeConst(2))
-    ).toThrow('Parameter condition must be a Node');
+    expect(() => construct(ConditionalNode, 42, makeConst(1), makeConst(2))).toThrow(
+      'Parameter condition must be a Node'
+    );
   });
 
   it('throws when trueExpr is not a Node', () => {
-    expect(
-      () => new ConditionalNode(makeConst(1), 'yes' as unknown as MathNode, makeConst(2))
-    ).toThrow('Parameter trueExpr must be a Node');
+    expect(() => construct(ConditionalNode, makeConst(1), 'yes', makeConst(2))).toThrow(
+      'Parameter trueExpr must be a Node'
+    );
   });
 
   it('throws when falseExpr is not a Node', () => {
-    expect(
-      () => new ConditionalNode(makeConst(1), makeConst(2), null as unknown as MathNode)
-    ).toThrow('Parameter falseExpr must be a Node');
+    expect(() => construct(ConditionalNode, makeConst(1), makeConst(2), null)).toThrow(
+      'Parameter falseExpr must be a Node'
+    );
   });
 });
 
@@ -152,7 +153,7 @@ describe('ConditionalNode - map', () => {
 
   it('throws if callback returns non-Node', () => {
     const node = new ConditionalNode(makeConst(1), makeConst(2), makeConst(3));
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

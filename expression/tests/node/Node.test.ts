@@ -1,6 +1,7 @@
+import { invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
-import type { MathNode, StringOptions } from '../../src/node/Node.js';
+import type { MathNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
 import { createSymbolNode } from '../../src/node/SymbolNode.js';
 import { createOperatorNode } from '../../src/node/OperatorNode.js';
@@ -157,15 +158,17 @@ describe('Node - transform', () => {
     // Replace the first constant with a constant holding 99
     const replacement = makeConst(99);
     const result = op.transform((n: MathNode) => {
-      const nv = n as unknown as NodeView;
-      if (nv.isConstantNode && nv.value === 1) return replacement;
+      const nv = n;
+      if ('isConstantNode' in nv && nv.isConstantNode && 'value' in nv && nv.value === 1)
+        return replacement;
       return n;
     });
     // The replacement is returned as-is; the unchanged arg is rebuilt by map()
     // so it is structurally equal but not identical.
-    const resultView = result as unknown as NodeView;
-    expect(resultView.args![0]).toBe(replacement);
-    expect(resultView.args![1].equals(b)).toBe(true);
+    if (!(result instanceof OperatorNode)) throw new Error('Expected operator');
+    const resultView = result;
+    expect(resultView.args[0]).toBe(replacement);
+    expect(resultView.args[1].equals(b)).toBe(true);
   });
 });
 
@@ -235,7 +238,7 @@ describe('Node - toString with custom handler', () => {
 
   it('should throw for non-function, non-object handler', () => {
     const c = makeConst(7);
-    expect(() => c.toString({ handler: 123 } as unknown as StringOptions)).toThrow();
+    expect(() => invoke(c.toString, c, { handler: 123 })).toThrow();
   });
 });
 
@@ -251,7 +254,7 @@ describe('Node - _ifNode', () => {
     const a = makeConst(1);
     const b = makeConst(2);
     const op = makeAdd(a, b);
-    expect(() => op.map((_child: MathNode) => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(op.map, op, (_child: MathNode) => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

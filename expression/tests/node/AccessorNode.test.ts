@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -83,14 +84,12 @@ describe('AccessorNode - construction & identity', () => {
   });
 
   it('static name is AccessorNode', () => {
-    expect((AccessorNode as unknown as { name: string }).name).toBe('AccessorNode');
+    expect(AccessorNode.name).toBe('AccessorNode');
   });
 
   it('throws when object is not a Node', () => {
     const idx = makePropertyIndex('foo');
-    expect(() => new AccessorNode(42 as unknown as MathNode, idx)).toThrow(
-      'Node expected for parameter "object"'
-    );
+    expect(() => construct(AccessorNode, 42, idx)).toThrow('Node expected for parameter "object"');
   });
 
   it('throws when index is not an IndexNode', () => {
@@ -205,7 +204,7 @@ describe('AccessorNode - map', () => {
 
   it('throws if callback returns non-Node', () => {
     const node = new AccessorNode(makeSym('x'), makePropertyIndex('a'));
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

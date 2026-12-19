@@ -1,3 +1,4 @@
+import { invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { math } from '../helpers/bootstrap.js';
 import { createFunctionNode } from '../../src/node/FunctionNode.js';
@@ -214,7 +215,7 @@ describe('FunctionNode - _toTex / expandTemplate (custom math)', () => {
     const m = { ...math, badnum: Object.assign((x: number) => x, { toTex: '${myNum}' }) };
     const b = buildNodes(m);
     const node = new b.FunctionNode(new b.SymbolNode('badnum'), [new b.ConstantNode(1)]);
-    (node as unknown as { myNum: number }).myNum = 42;
+    Object.assign(node, { myNum: 42 });
     expect(() => node.toTex()).toThrow(TypeError);
   });
 
@@ -222,7 +223,7 @@ describe('FunctionNode - _toTex / expandTemplate (custom math)', () => {
     const m = { ...math, badarr: Object.assign((x: number) => x, { toTex: '${badList}' }) };
     const b = buildNodes(m);
     const node = new b.FunctionNode(new b.SymbolNode('badarr'), [new b.ConstantNode(1)]);
-    (node as unknown as { badList: number[] }).badList = [123];
+    Object.assign(node, { badList: [123] });
     expect(() => node.toTex()).toThrow(/is not a Node/);
   });
 
@@ -230,10 +231,7 @@ describe('FunctionNode - _toTex / expandTemplate (custom math)', () => {
     const m = { ...math, listfn: Object.assign((x: number) => x, { toTex: '[${myArgs}]' }) };
     const b = buildNodes(m);
     const node = new b.FunctionNode(new b.SymbolNode('listfn'), [new b.ConstantNode(1)]);
-    (node as unknown as { myArgs: MathNode[] }).myArgs = [
-      new b.ConstantNode(7),
-      new b.ConstantNode(8),
-    ];
+    Object.assign(node, { myArgs: [new b.ConstantNode(7), new b.ConstantNode(8)] });
     const tex = node.toTex();
     expect(tex).toContain('7');
     expect(tex).toContain('8');
@@ -244,7 +242,7 @@ describe('FunctionNode - _toTex / expandTemplate (custom math)', () => {
     const m = { ...math, nodeprop: Object.assign((x: number) => x, { toTex: 'NP{${myNode}}' }) };
     const b = buildNodes(m);
     const node = new b.FunctionNode(new b.SymbolNode('nodeprop'), [new b.ConstantNode(1)]);
-    (node as unknown as { myNode: MathNode }).myNode = new b.ConstantNode(99);
+    Object.assign(node, { myNode: new b.ConstantNode(99) });
     expect(node.toTex()).toContain('99');
   });
 
@@ -252,7 +250,7 @@ describe('FunctionNode - _toTex / expandTemplate (custom math)', () => {
     const m = { ...math, objprop: Object.assign((x: number) => x, { toTex: '${myObj}' }) };
     const b = buildNodes(m);
     const node = new b.FunctionNode(new b.SymbolNode('objprop'), [new b.ConstantNode(1)]);
-    (node as unknown as { myObj: { plain: boolean } }).myObj = { plain: true };
+    Object.assign(node, { myObj: { plain: true } });
     expect(() => node.toTex()).toThrow(/has to be a Node, String or array of Nodes/);
   });
 
@@ -267,7 +265,7 @@ describe('FunctionNode - _toTex / expandTemplate (custom math)', () => {
     const m = { ...math, idxbad: Object.assign((x: number) => x, { toTex: '${myList[0]}' }) };
     const b = buildNodes(m);
     const node = new b.FunctionNode(new b.SymbolNode('idxbad'), [new b.ConstantNode(1)]);
-    (node as unknown as { myList: string[] }).myList = ['not-a-node'];
+    Object.assign(node, { myList: ['not-a-node'] });
     expect(() => node.toTex()).toThrow(/is not a Node/);
   });
 });
@@ -473,9 +471,7 @@ describe('FunctionNode - structural', () => {
 
   it('map throws when callback returns a non-Node', () => {
     const node = fn('abs', [c(1)]);
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(
-      /must return a Node/
-    );
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(/must return a Node/);
   });
 
   it('forEach visits fn and each arg', () => {
@@ -491,7 +487,7 @@ describe('FunctionNode - structural', () => {
 
   it('_toString formats a FunctionAssignmentNode fn in parentheses', () => {
     const fa = new N.FunctionAssignmentNode('inc', ['x'], fn('add', [s('x'), c(1)]));
-    const node = new FunctionNode(fa as unknown as MathNode, [c(5)]);
+    const node = new FunctionNode(fa, [c(5)]);
     // fn part should be wrapped in parens in the string form
     expect(node.toString()).toContain('(');
   });
