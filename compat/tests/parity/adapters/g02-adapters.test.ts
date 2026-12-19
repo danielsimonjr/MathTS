@@ -1,3 +1,4 @@
+import { properties } from '../runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
@@ -35,7 +36,7 @@ const join = (...args: unknown[]): string => args.map(String).join('|');
 describe('G02 duck-typed predicates', () => {
   it('isFractionLike: compat instance, foreign fraction.js, and non-fractions', () => {
     expect(isFractionLike(new Fraction(1n, 3n))).toBe(true);
-    const foreign = create(all, {}).fraction(1, 3) as unknown as Record<string, unknown>;
+    const foreign = properties(create(all, {}).fraction(1, 3));
     expect(isFractionLike(foreign)).toBe(true);
     expect(isFractionLike(null)).toBe(false);
     expect(isFractionLike(0.5)).toBe(false);
@@ -44,7 +45,7 @@ describe('G02 duck-typed predicates', () => {
   });
 
   it('isBigNumberLike: foreign decimal vs the compat class', () => {
-    const foreign = create(all, {}).bignumber(2) as unknown as Record<string, unknown>;
+    const foreign = properties(create(all, {}).bignumber(2));
     expect(isBigNumberLike(foreign)).toBe(true);
     expect(isOwnBigNumber(foreign)).toBe(false);
     expect(isOwnBigNumber(new BigNumber(2))).toBe(true);
@@ -95,7 +96,7 @@ describe('G02 foreign-scalar converter', () => {
     const arr = convert([lib.bignumber(1), 2]) as unknown[];
     expect((arr[0] as BigNumber).isBigNumber).toBe(true);
     expect(arr[1]).toBe(2);
-    const foreignComplex = lib.complex(1, 2) as unknown as { isComplex?: boolean };
+    const foreignComplex = lib.complex(1, 2) as { isComplex?: boolean };
     const c = convert(foreignComplex) as Complex;
     expect(c).toBeInstanceOf(Complex);
     expect(c.re).toBe(1);
@@ -116,7 +117,7 @@ describe('G02 foreign-scalar converter', () => {
 
 describe('G02 wrapper primitives', () => {
   it('keepSurface copies name, length and signatures onto the wrapper', () => {
-    const typed = withFractionRejection(first) as unknown as Record<string, unknown>;
+    const typed = properties(withFractionRejection(first));
     expect(typed.name).toBe('first');
     expect((typed.length as number) === 0 || (typed.length as number) === 1).toBe(true);
   });

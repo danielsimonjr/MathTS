@@ -1,3 +1,4 @@
+import { runtimeFunction } from './runtime-surface.js';
 import { describe, it, expect, beforeEach } from 'vitest';
 import type { UnaryFastPathGlobal } from './unary-fast-path-mock.js';
 
@@ -21,14 +22,14 @@ export async function registerUnaryFastPathSuite(
     for (const key of KEYS) {
       it(`${key}(number) in the real domain skips the config wrapper and the typed function`, () => {
         const mt = create(all, { precision: 32 });
-        const f = (mt as unknown as Record<string, (x: unknown) => unknown>)[key];
+        const f = runtimeFunction(mt[key]);
         for (const x of [0.5, 0, 1]) f(x);
         expect(total()).toBe(0);
       });
 
       it(`${key} still reaches the typed function for a non-number argument`, () => {
         const mt = create(all);
-        const f = (mt as unknown as Record<string, (x: unknown) => unknown>)[key];
+        const f = runtimeFunction(mt[key]);
         // #1789, #1868: one Complex argument of these functions runs the complex.js
         // formula in compat and does not call typed; a boolean still does.
         const complexInCompat = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan'].includes(key);

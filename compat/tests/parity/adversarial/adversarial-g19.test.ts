@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
@@ -19,10 +20,10 @@ import { ALL_GAPS } from '../known-gaps/index.js';
 
 type L = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 
-const oracle = create(all, {}) as unknown as L;
+const oracle = create(all, {}) as L;
 
 function lib(): L {
-  return createCompat(compatAll, {}) as unknown as L;
+  return createCompat(compatAll, {}) as L;
 }
 
 /** `typeOf` + precision-14 format, or the thrown error name and message prefix. */
@@ -220,8 +221,12 @@ describe('F4: zpk2tf known-gaps entries are stale, and the sweep masks it via co
     for (const config of DOC_CONFIGS) {
       const { mathjs, compat } = pair(config);
       for (const example of examples) {
-        const o = outcome(mathjs as never, () => (mathjs as unknown as L).evaluate(example));
-        const c = outcome(compat as never, () => (compat as unknown as L).evaluate(example));
+        const o = outcome(mathjs as never, () =>
+          (members(mathjs, 'evaluate') as L).evaluate(example)
+        );
+        const c = outcome(compat as never, () =>
+          (members(compat, 'evaluate') as L).evaluate(example)
+        );
         if (JSON.stringify(o) !== JSON.stringify(c))
           stillDiverging.add(`${JSON.stringify(config)} ${example}`);
       }
@@ -241,13 +246,13 @@ describe('F4: zpk2tf known-gaps entries are stale, and the sweep masks it via co
     const expr = 'zpk2tf([1, 2], [-1, -2], 1)';
     const freshOutcome = () => {
       const { mathjs } = pair({});
-      return outcome(mathjs as never, () => (mathjs as unknown as L).evaluate(expr));
+      return outcome(mathjs as never, () => (members(mathjs, 'evaluate') as L).evaluate(expr));
     };
     const before = freshOutcome();
     // `sweepDocs` evaluates each doc example on a fresh pair (and skips stateful `config` docs).
     for (const example of perName.get('config') ?? []) {
       const { mathjs } = pair({});
-      outcome(mathjs as never, () => (mathjs as unknown as L).evaluate(example));
+      outcome(mathjs as never, () => (members(mathjs, 'evaluate') as L).evaluate(example));
     }
     const after = freshOutcome();
     expect(after, 'a doc example must not leak its reconfiguration into a later example').toEqual(
@@ -268,8 +273,12 @@ describe('F4: zpk2tf known-gaps entries are stale, and the sweep masks it via co
     for (const config of DOC_CONFIGS) {
       const { mathjs, compat } = pair(config);
       for (const example of perName.get('zpk2tf') ?? []) {
-        const o = outcome(mathjs as never, () => (mathjs as unknown as L).evaluate(example));
-        const c = outcome(compat as never, () => (compat as unknown as L).evaluate(example));
+        const o = outcome(mathjs as never, () =>
+          (members(mathjs, 'evaluate') as L).evaluate(example)
+        );
+        const c = outcome(compat as never, () =>
+          (members(compat, 'evaluate') as L).evaluate(example)
+        );
         if (JSON.stringify(o) !== JSON.stringify(c))
           clean.add(`${JSON.stringify(config)} ${example}`);
       }

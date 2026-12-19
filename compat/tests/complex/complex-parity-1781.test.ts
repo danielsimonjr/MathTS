@@ -1,6 +1,7 @@
 /**
  * #1781 — `Complex.valueOf`, `format`, and `fromPolar` match mathjs 15.3.0.
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { all as referenceAll, create as createReference } from 'mathjs';
@@ -27,9 +28,9 @@ describe('Complex parity (#1781)', () => {
     Complex: MathjsComplexLike;
     unit: (value: number, unit: string) => unknown;
   };
-  const reference = createReference(referenceAll) as unknown as {
+  const reference = requireMembers<{
     Complex: MathjsComplexLike;
-  };
+  }>(createReference(referenceAll), 'Complex');
   const Complex = math.Complex;
   const RefComplex = reference.Complex;
 
@@ -136,9 +137,14 @@ describe('Complex parity (#1781)', () => {
       expect(fromNew instanceof math.Complex).toBe(true);
       expect(fromNew instanceof NamedComplex).toBe(true);
       expect(fromNew instanceof CoreComplex).toBe(true);
-      expect((new NamedComplex(1 / 3, 1 / 3) as unknown as MathjsComplexInstance).format(3)).toBe(
-        '0.333 + 0.333i'
-      );
+      expect(
+        requireMembers<MathjsComplexInstance>(
+          new NamedComplex(1 / 3, 1 / 3),
+          're',
+          'im',
+          'format'
+        ).format(3)
+      ).toBe('0.333 + 0.333i');
       expect(NamedComplex.fromPolar({ r: 5, phi: 0 }).valueOf()).toBe('5');
       expect(
         NamedComplex.fromPolar(

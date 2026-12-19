@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -5,11 +6,11 @@ import { expect, it } from 'vitest';
 type Callable = (...args: unknown[]) => unknown;
 type Surface = Record<string, Callable>;
 
-const oracle = mathjs.create(mathjs.all) as unknown as Surface;
+const oracle = members(mathjs.create(mathjs.all), 'sum', 'prod') as Surface;
 const surfaces: [string, Surface][] = [
-  ['named', compat as unknown as Surface],
-  ['default', compat.default as unknown as Surface],
-  ['full', compat.create(compat.all) as unknown as Surface],
+  ['named', members(compat, 'sum', 'prod') as Surface],
+  ['default', members(compat.default, 'sum', 'prod') as Surface],
+  ['full', members(compat.create(compat.all), 'sum', 'prod') as Surface],
 ];
 const scalarFamilies = ['sum', 'prod', 'max', 'min', 'add', 'multiply'];
 type Outcome = { ok: true; value: unknown } | { ok: false; name: string; message: string };

@@ -1,3 +1,4 @@
+import { requireMembers, runtimeFunction } from '../helpers/runtime-surface.js';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import * as compat from '../../src/index.js';
@@ -11,7 +12,7 @@ interface Api {
   unit(n: number, unit: string): unknown;
 }
 
-const oracle = mathjs as unknown as Api;
+const oracle = requireMembers<Api>(mathjs, 'solveODE', 'matrix');
 const derivative = (_t: unknown, y: unknown) => y;
 const span = [0, 0.01];
 
@@ -57,7 +58,7 @@ type Factory = ((scope: Record<string, unknown>) => Api['solveODE']) & {
   dependencies: string[];
 };
 
-const compatFactory = compat.createSolveODE as unknown as Factory;
+const compatFactory = runtimeFunction<Factory>(compat.createSolveODE);
 const oracleFactory = Reflect.get(mathjs, 'createSolveODE') as Factory;
 const full = compat.create(compat.all);
 const selected = compat.create({ solveODEDependencies: compat.solveODEDependencies });
@@ -124,8 +125,11 @@ it('uses the direct factory caller’s typed, map and matrix dependencies', () =
   }
 
   expect(compatFactory.dependencies).toEqual(oracleFactory.dependencies);
-  expect(solveWithScope(full as unknown as Api, compatFactory)).toEqual(
-    solveWithScope(mathjs.create(mathjs.all) as unknown as Api, oracleFactory)
+  expect(solveWithScope(requireMembers<Api>(full, 'solveODE', 'matrix'), compatFactory)).toEqual(
+    solveWithScope(
+      requireMembers<Api>(mathjs.create(mathjs.all), 'solveODE', 'matrix'),
+      oracleFactory
+    )
   );
 });
 

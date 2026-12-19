@@ -41,7 +41,7 @@ it('matches number conversion and validation order against MathJS', () => {
       }
     });
   }
-  expect(outcomes(actual as unknown as Api)).toEqual(outcomes(mathjs as unknown as Api));
+  expect(outcomes(actual as Api)).toEqual(outcomes(mathjs as Api));
 });
 
 it('exposes the MathJS number signatures on named and instance functions', () => {

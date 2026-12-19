@@ -17,7 +17,7 @@ type Run = (L: Record<string, unknown>) => unknown;
 const run =
   (fn: (L: Instance) => unknown): Run =>
   (L) =>
-    fn(L as unknown as Instance);
+    fn(L as Instance);
 
 describe('g18: compat matches mathjs (#1585)', () => {
   it('zeta(-3) matches the oracle', () => {

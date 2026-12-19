@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all, type MathJsInstance as OracleInstance } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
@@ -98,7 +99,7 @@ describe('Unit equality with BigNumber values (#1552)', () => {
     for (const [expression, expected] of EXPRESSION_CASES) {
       it(`evaluate('${expression}') under number: 'BigNumber' is ${expected}`, () => {
         const compat = createCompat(compatAll, BIG) as Instance;
-        const oracle = create(all, BIG) as unknown as Instance;
+        const oracle = requireMembers<Instance>(create(all, BIG), 'fraction');
         expect(show(compat, compat.evaluate(expression))).toBe(expected);
         expect(show(oracle, oracle.evaluate(expression))).toBe(expected);
       });
@@ -116,7 +117,7 @@ describe('Unit equality with BigNumber values (#1552)', () => {
 
     it('number-mode twins match the oracle', () => {
       const compat = createCompat(compatAll, {}) as Instance;
-      const oracle = create(all, {}) as unknown as Instance;
+      const oracle = requireMembers<Instance>(create(all, {}), 'fraction');
       for (const [expression] of EXPRESSION_CASES) {
         expect(show(compat, compat.evaluate(expression))).toBe(
           show(oracle, oracle.evaluate(expression))
@@ -129,7 +130,7 @@ describe('Unit equality with BigNumber values (#1552)', () => {
     for (const pair of PAIRS) {
       for (const [name, run] of RELATIONALS) {
         it(`${name}(${pair.label})`, () => {
-          const oracle = create(all, BIG) as unknown as Instance;
+          const oracle = requireMembers<Instance>(create(all, BIG), 'fraction');
           const compat = createCompat(compatAll, BIG) as Instance;
           const [ox, oy] = pair.make(oracle);
           const [cx, cy] = pair.make(compat);
@@ -145,7 +146,7 @@ describe('Unit equality with BigNumber values (#1552)', () => {
     for (const pair of NUMBER_PAIRS) {
       for (const [name, run] of RELATIONALS) {
         it(`${name}(${pair.label})`, () => {
-          const oracle = create(all, {}) as unknown as Instance;
+          const oracle = requireMembers<Instance>(create(all, {}), 'fraction');
           const compat = createCompat(compatAll, {}) as Instance;
           const [ox, oy] = pair.make(oracle);
           const [cx, cy] = pair.make(compat);

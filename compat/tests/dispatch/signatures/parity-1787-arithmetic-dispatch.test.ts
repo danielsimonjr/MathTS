@@ -60,7 +60,7 @@ describe('mathjs 15.3.0 arithmetic dispatch parity (#1787)', () => {
 
   it('bigint×Fraction scalar pairs and boolean promotion beside bigint, as in mathjs', () => {
     // The mathjs declarations take no bigint; the oracle is read through a loose surface.
-    const oracle = createMathjs(mathjsAll) as unknown as {
+    const oracle = createMathjs(mathjsAll) as {
       add(a: unknown, b: unknown): unknown;
       multiply(a: unknown, b: unknown): unknown;
       fraction(n: number, d: number): unknown;

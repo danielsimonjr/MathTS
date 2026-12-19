@@ -5,14 +5,15 @@
  * a 2 x 3 matrix. Every row below is compared with `zeros` / `ones` of the mathjs devDependency.
  * Directly imported helpers also cover the original native representations.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { create, all, zeros, ones } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const math = create(all) as unknown as Record<string, Fn>;
-const mj = mathjs as unknown as Record<string, Fn>;
+const math = requireMembers<Record<string, Fn>>(create(all), 'zeros');
+const mj = requireMembers<Record<string, Fn>>(mathjs, 'zeros');
 
 /** The nested array of an Array or a matrix. */
 function nested(v: unknown): unknown {

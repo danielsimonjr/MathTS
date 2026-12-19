@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -56,7 +57,7 @@ function compare(actual: Math, expected: Math): void {
 }
 
 it('matches the named MathJS boundary cases tracked in rows 1–11 of #1852', () => {
-  compare(compat as unknown as Math, mathjs as unknown as Math);
+  compare(members(compat, 'bignumber') as Math, mathjs as Math);
 });
 
 const configs = (['number', 'BigNumber', 'Fraction'] as const).flatMap((number) =>
@@ -65,7 +66,7 @@ const configs = (['number', 'BigNumber', 'Fraction'] as const).flatMap((number) 
 
 it.each(configs)('matches #1852 boundary cases with $number and $matrix', (config) => {
   compare(
-    compat.create(compat.all, config) as unknown as Math,
-    mathjs.create(mathjs.all, config) as unknown as Math
+    members(compat.create(compat.all, config), 'bignumber') as Math,
+    members(mathjs.create(mathjs.all, config), 'bignumber') as Math
   );
 });

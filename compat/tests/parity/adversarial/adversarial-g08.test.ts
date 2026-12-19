@@ -142,8 +142,8 @@ describe('G08 F7: Complex.asinh(0) returns a negative zero real part', () => {
   for (const [label, re, im] of CASES) {
     it(`${label} keeps a +0 real part like mathjs`, () => {
       const { mathjs, compat } = pair({});
-      const oracleRe = asinhMethod(mathjs as unknown as L, re, im).re;
-      const compatRe = asinhMethod(compat as unknown as L, re, im).re;
+      const oracleRe = asinhMethod(mathjs as L, re, im).re;
+      const compatRe = asinhMethod(compat as L, re, im).re;
       expect(Object.is(compatRe, -0)).toBe(Object.is(oracleRe, -0));
     });
   }

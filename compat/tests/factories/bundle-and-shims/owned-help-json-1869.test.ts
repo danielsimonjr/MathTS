@@ -1,3 +1,4 @@
+import { callable } from '../../parity/runtime.js';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
 import { help as nativeHelp } from '@danielsimonjr/mathts-functions';
 import { create as createOracle, all as oracleAll } from 'mathjs';
@@ -12,7 +13,7 @@ describe('JSON tags for compatibility Help values', () => {
     const previousKey = getJsonTypeKey();
     setJsonTypeKey('mathts');
     try {
-      const oracleHelp = oracle.help as unknown as (name: string) => unknown;
+      const oracleHelp = callable(oracle.help) as (name: string) => unknown;
       const expected = JSON.stringify(oracleHelp('sin'));
       expect(JSON.stringify(math.help('sin'))).toBe(expected);
       expect(JSON.stringify(help('sin'))).toBe(expected);

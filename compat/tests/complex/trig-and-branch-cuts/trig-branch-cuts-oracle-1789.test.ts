@@ -11,6 +11,7 @@
  *    signed zeros, infinities, NaN, Complex and BigNumber arguments, with
  *    `predictable` and `number: 'BigNumber'` on and off.
  */
+import { requireMembers, runtimeFunction } from '../../helpers/runtime-surface.js';
 import * as reference from 'mathjs';
 import { describe, it, expect } from 'vitest';
 import * as namedCompat from '../../../src/index.js';
@@ -29,7 +30,7 @@ interface Decimalish {
 }
 
 const call = (math: MathLike, name: string, ...args: unknown[]): unknown =>
-  (math[name] as unknown as Fn)(...args);
+  runtimeFunction<Fn>(math[name])(...args);
 const constant = (math: MathLike, name: string): unknown => (math as Record<string, unknown>)[name];
 const method = (value: unknown, name: string, ...args: unknown[]): unknown =>
   ((value as Record<string, Fn>)[name] as Fn).apply(value, args);
@@ -37,8 +38,8 @@ const method = (value: unknown, name: string, ...args: unknown[]): unknown =>
 function instances(config: Record<string, unknown>): { oracle: MathLike; compat: MathLike } {
   return {
     // mathjs and compat type `create` differently; the tests only index by name.
-    oracle: reference.create(reference.all, config) as unknown as MathLike,
-    compat: create(all, config) as unknown as MathLike,
+    oracle: requireMembers<MathLike>(reference.create(reference.all, config), 'complex'),
+    compat: requireMembers<MathLike>(create(all, config), 'complex'),
   };
 }
 
@@ -637,7 +638,7 @@ describe('#1789 BigNumber class precision, compared with mathjs', () => {
     // decimal.js takes time in proportion to |x| here: mathjs.tanh(bignumber('1e50'))
     // does not return, so no oracle value exists. compat answers with the native
     // BigNumber above DECIMAL_HYPERBOLIC_LIMIT; these are the mathematical limits.
-    const math = create(all, { number: 'BigNumber' }) as unknown as MathLike;
+    const math = requireMembers<MathLike>(create(all, { number: 'BigNumber' }), 'complex');
     const at = (name: string, text: string): string => String(call(math, name, big(math, text)));
     for (const text of ['1e50', '1e400', '100001']) {
       expect(at('tanh', text)).toBe('1');
@@ -777,8 +778,8 @@ describe('#1789 adversarial trig sweep, compared with mathjs', () => {
   configurations.push({
     label: 'named exports',
     pair: {
-      oracle: reference as unknown as MathLike,
-      compat: namedCompat as unknown as MathLike,
+      oracle: requireMembers<MathLike>(reference, 'complex'),
+      compat: requireMembers<MathLike>(namedCompat, 'complex'),
     },
   });
   for (const { label, pair } of configurations) {

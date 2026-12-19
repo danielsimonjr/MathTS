@@ -21,8 +21,8 @@ import { create as createCompat, all as compatAll } from '../../../src/index.js'
 
 type L = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 
-const oracle = create(all) as unknown as L;
-const compat = () => createCompat(compatAll) as unknown as L;
+const oracle = create(all) as L;
+const compat = () => createCompat(compatAll) as L;
 
 function show(lib: L, v: unknown): string {
   try {
@@ -62,25 +62,21 @@ function outcome(lib: L, fn: (l: L) => unknown): { ok: boolean; text: string } {
 describe('F1: Unit BigNumber converter still reads .s/.n/.d on a Fraction (#1551 missed hit)', () => {
   it('Unit.typeConverters.BigNumber(fraction(1,3)) matches mathjs', () => {
     const run = (l: L) =>
-      l.Unit.typeConverters.BigNumber(
-        l.fraction(1, 3) as unknown as Parameters<typeof l.Unit.typeConverters.BigNumber>[0]
-      );
+      Reflect.apply(l.Unit.typeConverters.BigNumber, l.Unit.typeConverters, [l.fraction(1, 3)]);
     expect(outcome(compat(), run)).toEqual(outcome(oracle, run));
   });
 
   it('Unit.typeConverters.BigNumber(fraction(-5,2)) matches mathjs', () => {
     const run = (l: L) =>
-      l.Unit.typeConverters.BigNumber(
-        l.fraction(-5, 2) as unknown as Parameters<typeof l.Unit.typeConverters.BigNumber>[0]
-      );
+      Reflect.apply(l.Unit.typeConverters.BigNumber, l.Unit.typeConverters, [l.fraction(-5, 2)]);
     expect(outcome(compat(), run)).toEqual(outcome(oracle, run));
   });
 
   it('Unit._getNumberConverter("BigNumber")(fraction(1,3)) matches mathjs', () => {
     const run = (l: L) =>
-      l.Unit._getNumberConverter('BigNumber')(
-        l.fraction(1, 3) as unknown as Parameters<ReturnType<typeof l.Unit._getNumberConverter>>[0]
-      ) as unknown;
+      Reflect.apply(l.Unit._getNumberConverter('BigNumber'), undefined, [
+        l.fraction(1, 3),
+      ]) as unknown;
     expect(outcome(compat(), run)).toEqual(outcome(oracle, run));
   });
 });
@@ -150,8 +146,8 @@ describe('F2: pow(Fraction, Fraction) exact type and negative root', () => {
 // Fraction x Fraction pair is absent from the sweep pool.
 describe('F3: pow in predictable mode with a Fraction base or exponent', () => {
   const cfg = { predictable: true };
-  const c = () => createCompat(compatAll, cfg) as unknown as L;
-  const o = create(all, cfg) as unknown as L;
+  const c = () => createCompat(compatAll, cfg) as L;
+  const o = create(all, cfg) as L;
 
   it('predictable pow(fraction(-8), fraction(1,3)) throws the mathjs error', () => {
     const run = (l: L) => l.pow(l.fraction(-8), l.fraction(1, 3));
@@ -249,9 +245,7 @@ describe('compat Unit converter patch does not mutate native Unit', () => {
 
   it('compat instance converter still matches mathjs after isolation', () => {
     const run = (l: L) =>
-      l.Unit.typeConverters.BigNumber(
-        l.fraction(1, 3) as unknown as Parameters<typeof l.Unit.typeConverters.BigNumber>[0]
-      );
+      Reflect.apply(l.Unit.typeConverters.BigNumber, l.Unit.typeConverters, [l.fraction(1, 3)]);
     expect(outcome(compat(), run)).toEqual(outcome(oracle, run));
   });
 });

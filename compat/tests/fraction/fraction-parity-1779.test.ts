@@ -1,6 +1,7 @@
 /**
  * #1779 — fraction.js surface: `toString`, `valueOf`, `toJSON`, `fraction()`, and replacer.
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
 import {
@@ -388,8 +389,8 @@ describe('#1779 fraction helpers and edge cases', () => {
       }
     };
     // The one cast of this test: both instances are read through the same loose surface.
-    const oracleLib = mathjsOracle as unknown as Lib;
-    const compatLib = math as unknown as Lib;
+    const oracleLib = requireMembers<Lib>(mathjsOracle, 'fraction');
+    const compatLib = requireMembers<Lib>(math, 'fraction');
     for (const [label, input] of Object.entries(cases)) {
       expect(`${label}: ${outcome(compatLib, input)}`).toBe(
         `${label}: ${outcome(oracleLib, input)}`

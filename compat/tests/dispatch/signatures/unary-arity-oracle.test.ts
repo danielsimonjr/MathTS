@@ -29,7 +29,7 @@ it.each(['sin', 'acos', 'cosh', 'gamma'] as const)(
       );
     }
     const instance = compat.create(compat.all);
-    expect(errors(instance as unknown as Api)).toEqual(errors(mathjs as unknown as Api));
+    expect(errors(instance as Api)).toEqual(errors(mathjs as Api));
   }
 );
 

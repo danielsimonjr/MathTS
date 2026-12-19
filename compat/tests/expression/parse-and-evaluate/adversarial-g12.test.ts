@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create as mjCreate, all as mjAll } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
@@ -25,8 +26,8 @@ type OracleRuntime = Compat & {
   docs: Record<string, unknown>;
 };
 
-const oracle = mjCreate(mjAll) as unknown as OracleRuntime;
-const compat = () => createCompat(compatAll) as unknown as Compat;
+const oracle = requireMembers<OracleRuntime>(mjCreate(mjAll), 'evaluate');
+const compat = () => requireMembers<Compat>(createCompat(compatAll), 'evaluate');
 
 /** The thrown error's class name and message, as the oracle comparison uses them. */
 function throwsWith(fn: () => unknown): { name: string; message: string } {
@@ -50,14 +51,14 @@ function throwsWith(fn: () => unknown): { name: string; message: string } {
 // ---------------------------------------------------------------------------
 describe('F1 compat add: mismatched arrays match mathjs 15.3.0 (class + message)', () => {
   it('add([1,2],[1,2,3]) throws the same error name as mathjs', () => {
-    const ours = throwsWith(() => compat().add([1, 2], [1, 2, 3] as unknown as number[]));
-    const theirs = throwsWith(() => oracle.add([1, 2], [1, 2, 3] as unknown as number[]));
+    const ours = throwsWith(() => compat().add([1, 2], [1, 2, 3]));
+    const theirs = throwsWith(() => oracle.add([1, 2], [1, 2, 3]));
     expect(ours.name, `compat=${ours.name} mathjs=${theirs.name}`).toBe(theirs.name);
   });
 
   it('add([1,2],[1,2,3]) throws the same message as mathjs', () => {
-    const ours = throwsWith(() => compat().add([1, 2], [1, 2, 3] as unknown as number[]));
-    const theirs = throwsWith(() => oracle.add([1, 2], [1, 2, 3] as unknown as number[]));
+    const ours = throwsWith(() => compat().add([1, 2], [1, 2, 3]));
+    const theirs = throwsWith(() => oracle.add([1, 2], [1, 2, 3]));
     expect(ours.message).toBe(theirs.message);
   });
 
@@ -81,8 +82,8 @@ describe('F1 compat add: mismatched arrays match mathjs 15.3.0 (class + message)
 // ---------------------------------------------------------------------------
 describe('F2 compat divide: mismatched arrays match mathjs 15.3.0', () => {
   it('divide([1,2],[1,2,3]) throws the same name and message as mathjs', () => {
-    const ours = throwsWith(() => compat().divide([1, 2], [1, 2, 3] as unknown as number[]));
-    const theirs = throwsWith(() => oracle.divide([1, 2], [1, 2, 3] as unknown as number[]));
+    const ours = throwsWith(() => compat().divide([1, 2], [1, 2, 3]));
+    const theirs = throwsWith(() => oracle.divide([1, 2], [1, 2, 3]));
     expect({ name: ours.name, message: ours.message }).toEqual({
       name: theirs.name,
       message: theirs.message,
@@ -148,7 +149,7 @@ describe('F3 compat evaluate: multi-statement block returns a ResultSet like mat
 describe('F4 compat DimensionError: module export is the instance class, as in mathjs', () => {
   it('compat.DimensionError === create(all).DimensionError, as in mathjs', async () => {
     const mod = await import('../../../src/index.js');
-    const mathjsMod = (await import('mathjs')) as unknown as OracleRuntime;
+    const mathjsMod = requireMembers<OracleRuntime>(await import('mathjs'), 'evaluate');
     const mathjsSharesModuleClass = mathjsMod.DimensionError === oracle.DimensionError;
     expect(mathjsSharesModuleClass).toBe(true);
     expect(mod.DimensionError === createCompat(compatAll).DimensionError).toBe(
@@ -168,7 +169,7 @@ describe('F4 compat DimensionError: module export is the instance class, as in m
 describe('F5 compat docs map is exactly the mathjs 15.3.0 map', () => {
   it('every mathjs docs key has the identical entry in compat.docs', async () => {
     const mod = await import('../../../src/index.js');
-    const mathjsMod = (await import('mathjs')) as unknown as OracleRuntime;
+    const mathjsMod = requireMembers<OracleRuntime>(await import('mathjs'), 'evaluate');
     const theirs = mathjsMod.docs;
     const ours = mod.docs as Record<string, unknown>;
     const mismatches = Object.keys(theirs).filter(
@@ -186,9 +187,9 @@ describe('F5 compat docs map is exactly the mathjs 15.3.0 map', () => {
 describe('creating a compat instance leaves native typed results unchanged', () => {
   it('functions.add of mismatched vectors is still RangeError after create(all)', async () => {
     const { add } = await import('@danielsimonjr/mathts-functions');
-    const before = throwsWith(() => add([1, 2], [1, 2, 3] as unknown as number[]));
+    const before = throwsWith(() => add([1, 2], [1, 2, 3]));
     createCompat(compatAll);
-    const after = throwsWith(() => add([1, 2], [1, 2, 3] as unknown as number[]));
+    const after = throwsWith(() => add([1, 2], [1, 2, 3]));
     expect(after).toEqual(before);
     expect(after.name).toBe('RangeError');
   });

@@ -1,3 +1,4 @@
+import { runtimeRecord } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { create, all } from '../../../src/index.js';
@@ -8,7 +9,7 @@ import { create, all } from '../../../src/index.js';
  */
 describe('create(all).typed has the mathTyped surface', () => {
   const members = Object.getOwnPropertyNames(mathTyped).filter(
-    (key) => typeof (mathTyped as unknown as Record<string, unknown>)[key] === 'function'
+    (key) => typeof runtimeRecord(mathTyped)[key] === 'function'
   );
 
   it('the declared type has registry members', () => {
@@ -16,7 +17,7 @@ describe('create(all).typed has the mathTyped surface', () => {
   });
 
   it.each(members)('typed.%s is a function', (key) => {
-    const typed = create(all).typed as unknown as Record<string, unknown>;
+    const typed = runtimeRecord(create(all).typed);
     expect(typeof typed[key]).toBe('function');
   });
 

@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -32,5 +33,7 @@ it('matches mixed scalar conversion and dimension validation on named and instan
   }
   const expected = outcomes(mathjs);
   expect(outcomes(compat)).toEqual(expected);
-  expect(outcomes(instance as unknown as typeof compat)).toEqual(expected);
+  expect(
+    outcomes(members(instance, 'concat', 'fraction', 'format') as Parameters<typeof outcomes>[0])
+  ).toEqual(expected);
 });

@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { create, all } from '../../../src/index.js';
 
-const math = create(all) as unknown as {
+const math = create(all) as {
   nthRoots: (x: unknown, n?: number) => Complex[];
   complex: (re: number, im: number) => unknown;
 };
