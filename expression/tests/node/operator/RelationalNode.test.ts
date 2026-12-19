@@ -1,3 +1,4 @@
+import { construct, invoke } from '../../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../../src/node/Node.js';
 import { createConstantNode } from '../../../src/node/ConstantNode.js';
@@ -45,23 +46,17 @@ describe('RelationalNode - construction & identity', () => {
   });
 
   it('has isNode = true', () => {
-    expect(
-      (
-        new RelationalNode(['smaller'], [makeConst(1), makeConst(2)]) as unknown as {
-          isNode: boolean;
-        }
-      ).isNode
-    ).toBe(true);
+    expect(new RelationalNode(['smaller'], [makeConst(1), makeConst(2)]).isNode).toBe(true);
   });
 
   it('throws when conditionals is not an array', () => {
-    expect(
-      () => new RelationalNode('smaller' as unknown as string[], [makeConst(1), makeConst(2)])
-    ).toThrow('Parameter conditionals must be an array');
+    expect(() => construct(RelationalNode, 'smaller', [makeConst(1), makeConst(2)])).toThrow(
+      'Parameter conditionals must be an array'
+    );
   });
 
   it('throws when params is not an array', () => {
-    expect(() => new RelationalNode(['smaller'], makeConst(1) as unknown as MathNode[])).toThrow(
+    expect(() => construct(RelationalNode, ['smaller'], makeConst(1))).toThrow(
       'Parameter params must be an array'
     );
   });
@@ -169,7 +164,7 @@ describe('RelationalNode - map', () => {
 
   it('throws when callback returns non-node', () => {
     const node = new RelationalNode(['smaller'], [makeConst(1), makeConst(2)]);
-    expect(() => node.map((_child) => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, (_child: unknown) => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

@@ -1,5 +1,5 @@
 import { nodeDefaults } from './default-node.js';
-import { isNode, isConstantNode, isOperatorNode, isParenthesisNode } from '../guards/is.js';
+import { isNode, isConstantNode } from '../guards/is.js';
 import { createSubScope } from '../evaluator/scope.js';
 import { customsFor } from '../sandbox/customs.js';
 import { getAssociativity, getPrecedence, isAssociativeWith, properties } from './operators.js';
@@ -7,7 +7,7 @@ import { latexOperators } from './serialization/latex.js';
 import { escapeMathML, inlineOperator, parenthesizeLower } from './serialization/mathml.js';
 import { factory } from '../factory/factory.js';
 import type { MathNode } from './Node.js';
-import { mapChildArray } from './Node.js';
+import { isOperatorTree, isParenthesisTree, mapChildArray } from './Node.js';
 import { jsonTagged, type JsonTagged, map, escape } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
@@ -27,13 +27,6 @@ interface StringOptions {
 interface Dependencies {
   Node: new (...args: unknown[]) => MathNode;
 }
-
-// Per-operator LaTeX parenthesization flags stored in `properties` (operators.ts).
-type LatexProperties = {
-  latexLeftParens?: boolean;
-  latexRightParens?: boolean;
-  latexParens?: boolean;
-};
 
 const name = 'OperatorNode';
 const dependencies = ['Node'];
@@ -71,15 +64,11 @@ export const createOperatorNode = /* #__PURE__ */ factory(
     function startsWithConstant(expr: MathNode, parenthesis: string): boolean {
       let curNode = expr;
       if (parenthesis === 'auto') {
-        while (isParenthesisNode(curNode))
-          curNode = (curNode as unknown as { content: MathNode }).content;
+        while (isParenthesisTree(curNode)) curNode = curNode.content;
       }
       if (isConstantNode(curNode)) return true;
-      if (isOperatorNode(curNode)) {
-        return startsWithConstant(
-          (curNode as unknown as { args: MathNode[] }).args[0],
-          parenthesis
-        );
+      if (isOperatorTree(curNode)) {
+        return startsWithConstant(curNode.args[0], parenthesis);
       }
       return false;
     }
@@ -176,20 +165,12 @@ export const createOperatorNode = /* #__PURE__ */ factory(
                 operandIdentifier = args[0].getContent().getIdentifier();
                 rootIdentifier = root.getContent().getIdentifier();
               }
-              if (
-                (properties[precedence] as unknown as Record<string, LatexProperties>)[
-                  rootIdentifier
-                ].latexLeftParens === false
-              ) {
+              if (properties[precedence][rootIdentifier].latexLeftParens === false) {
                 result = [false];
                 break;
               }
 
-              if (
-                (properties[operandPrecedence] as unknown as Record<string, LatexProperties>)[
-                  operandIdentifier
-                ].latexParens === false
-              ) {
+              if (properties[operandPrecedence][operandIdentifier].latexParens === false) {
                 result = [false];
                 break;
               }
@@ -274,37 +255,21 @@ export const createOperatorNode = /* #__PURE__ */ factory(
               }
 
               if (lhsPrecedence !== null) {
-                if (
-                  (properties[precedence] as unknown as Record<string, LatexProperties>)[
-                    rootIdentifier
-                  ].latexLeftParens === false
-                ) {
+                if (properties[precedence][rootIdentifier].latexLeftParens === false) {
                   lhsParens = false;
                 }
 
-                if (
-                  (properties[lhsPrecedence] as unknown as Record<string, LatexProperties>)[
-                    lhsIdentifier
-                  ].latexParens === false
-                ) {
+                if (properties[lhsPrecedence][lhsIdentifier].latexParens === false) {
                   lhsParens = false;
                 }
               }
 
               if (rhsPrecedence !== null) {
-                if (
-                  (properties[precedence] as unknown as Record<string, LatexProperties>)[
-                    rootIdentifier
-                  ].latexRightParens === false
-                ) {
+                if (properties[precedence][rootIdentifier].latexRightParens === false) {
                   rhsParens = false;
                 }
 
-                if (
-                  (properties[rhsPrecedence] as unknown as Record<string, LatexProperties>)[
-                    rhsIdentifier
-                  ].latexParens === false
-                ) {
+                if (properties[rhsPrecedence][rhsIdentifier].latexParens === false) {
                   rhsParens = false;
                 }
               }
@@ -357,7 +322,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(
           if (
             startsWithConstant(args[i], parenthesis) &&
             !result[i - 1] &&
-            (parenthesis !== 'keep' || !isParenthesisNode(args[i - 1]))
+            (parenthesis !== 'keep' || !isParenthesisTree(args[i - 1]))
           ) {
             result[i] = true;
           }
@@ -817,11 +782,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(
         }
         // Wrap a child operator of lower precedence in visual parens.
         const child = (arg: MathNode): string =>
-          parenthesizeLower(
-            arg.toMathML(),
-            isOperatorNode(arg) ? (arg as unknown as { fn: string }).fn : undefined,
-            fn
-          );
+          parenthesizeLower(arg.toMathML(), isOperatorTree(arg) ? arg.fn : undefined, fn);
         if (args.length === 1) {
           const op = this.op === '-' || this.op === '+' ? this.op : escapeMathML(this.op);
           const operand = child(args[0]);

@@ -1,3 +1,4 @@
+import { invoke } from '../helpers/runtime.js';
 import { describe, expect, it } from 'vitest';
 import {
   createScalarBuilder,
@@ -457,9 +458,9 @@ describe('scalar-structure', () => {
       kind: 'call',
       fn: 'ln',
       arg: { kind: 'symbol', name: 'x' },
-    } as unknown as ScalarNode;
-    expect(() => scalarCanonical(bad)).toThrow(ScalarBuildError);
-    expect(() => scalarCanonical(bad)).toThrow(/unknown scalar function 'ln'/);
+    };
+    expect(() => invoke(scalarCanonical, undefined, bad)).toThrow(ScalarBuildError);
+    expect(() => invoke(scalarCanonical, undefined, bad)).toThrow(/unknown scalar function 'ln'/);
   });
 
   it('mulberry32 pinned outputs', () => {

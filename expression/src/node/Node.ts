@@ -1,5 +1,11 @@
 import {
   isNode,
+  isAccessorNode,
+  isParenthesisNode,
+  type AccessorNode,
+  type FunctionNode,
+  type OperatorNode,
+  type ParenthesisNode,
   isConstantNode,
   isSymbolNode,
   isOperatorNode,
@@ -90,11 +96,10 @@ export const createNode = /* #__PURE__ */ factory(
      */
     function dotNodeLabel(node: Node): string {
       const t = node.type;
-      if (isConstantNode(node))
-        return `${t}: ${String((node as unknown as { value: unknown }).value)}`;
-      if (isSymbolNode(node)) return `${t}: ${(node as unknown as { name: string }).name}`;
+      if (isConstantNode(node)) return `${t}: ${String(node.value)}`;
+      if (isSymbolNode(node)) return `${t}: ${node.name}`;
       if (isOperatorNode(node)) return `${t}: ${node.op}`;
-      if (isFunctionNode(node)) return `${t}: ${(node as unknown as { name: string }).name}`;
+      if (isFunctionNode(node)) return `${t}: ${node.name}`;
       return t;
     }
 
@@ -551,4 +556,24 @@ export function mapChildArray<P extends { _ifNode(node: unknown): MathNode }>(
     out[i] = parent._ifNode(callback(children[i], pathPrefix + '[' + i + ']', parent));
   }
   return out;
+}
+
+/** Narrow a parsed OperatorNode and retain the base type of its children. */
+export function isOperatorTree(node: MathNode): node is MathNode & OperatorNode<MathNode> {
+  return isOperatorNode(node);
+}
+
+/** Narrow a parsed ParenthesisNode and retain the base type of its children. */
+export function isParenthesisTree(node: MathNode): node is MathNode & ParenthesisNode<MathNode> {
+  return isParenthesisNode(node);
+}
+
+/** Narrow a parsed AccessorNode and retain the base type of its children. */
+export function isAccessorTree(node: MathNode): node is MathNode & AccessorNode<MathNode> {
+  return isAccessorNode(node);
+}
+
+/** Narrow a parsed FunctionNode and retain the base type of its children. */
+export function isFunctionTree(node: MathNode): node is MathNode & FunctionNode<MathNode> {
+  return isFunctionNode(node);
 }

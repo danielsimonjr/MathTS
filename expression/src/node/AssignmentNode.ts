@@ -1,12 +1,12 @@
 import { nodeDefaults } from './default-node.js';
-import { isAccessorNode, isIndexNode, isNode, isSymbolNode } from '../guards/is.js';
+import { isIndexNode, isNode, isSymbolNode } from '../guards/is.js';
 import { customsFor } from '../sandbox/customs.js';
 import { factory } from '../factory/factory.js';
 import { accessFactory } from './subset/access.js';
 import { assignFactory } from './subset/assign.js';
 import { getPrecedence } from './operators.js';
 import { escapeMathML, toMathMLSymbol } from './serialization/mathml.js';
-import type { MathNode, StringOptions } from './Node.js';
+import { isAccessorTree, type MathNode, type StringOptions } from './Node.js';
 import type { IndexLike } from './subset/stringSubset.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
@@ -17,12 +17,6 @@ const dependencies = ['subset', '?matrix', 'Node'];
 interface IndexNodeChild extends MathNode {
   isObjectProperty: () => boolean;
   getObjectProperty: () => string | null;
-}
-
-// An AccessorNode child node (the `a.b` in `a.b[2]=3`).
-interface AccessorNodeChild extends MathNode {
-  object: MathNode;
-  index: IndexNodeChild;
 }
 
 // Runtime Index value produced by a compiled IndexNode, as consumed by
@@ -132,24 +126,26 @@ export const createAssignmentNode = /* #__PURE__ */ factory(
        */
       constructor(object: MathNode, index: MathNode | null, value?: MathNode) {
         super();
-        this.object = object;
-        this.index = value ? (index as unknown as IndexNodeChild) : null;
-        this.value = value || (index as MathNode);
+        const targetIndex = value ? index : null;
+        const assigned = value || index;
 
         // validate input
-        if (!isSymbolNode(object) && !isAccessorNode(object)) {
+        if (!isSymbolNode(object) && !isAccessorTree(object)) {
           throw new TypeError('SymbolNode or AccessorNode expected as "object"');
         }
-        if (isSymbolNode(object) && (object as unknown as { name?: string }).name === 'end') {
+        if (isSymbolNode(object) && object.name === 'end') {
           throw new Error('Cannot assign to symbol "end"');
         }
-        if (this.index && !isIndexNode(this.index)) {
+        if (targetIndex && !isIndexNode(targetIndex)) {
           // index is optional
           throw new TypeError('IndexNode expected as "index"');
         }
-        if (!isNode(this.value)) {
+        this.object = object;
+        this.index = targetIndex;
+        if (!assigned || !isNode(assigned)) {
           throw new TypeError('Node expected as "value"');
         }
+        this.value = assigned;
       }
 
       // class name for typing purposes:
@@ -160,7 +156,9 @@ export const createAssignmentNode = /* #__PURE__ */ factory(
         if (this.index) {
           return this.index.isObjectProperty() ? (this.index.getObjectProperty() as string) : '';
         } else {
-          return (this.object as unknown as { name?: string }).name || '';
+          return 'name' in this.object && typeof this.object.name === 'string'
+            ? this.object.name
+            : '';
         }
       }
 
@@ -191,7 +189,7 @@ export const createAssignmentNode = /* #__PURE__ */ factory(
         const evalObject = this.object._compile(math, argNames);
         const evalIndex = this.index ? this.index._compile(math, argNames) : null;
         const evalValue = this.value._compile(math, argNames);
-        const name = (this.object as unknown as { name: string }).name;
+        const name = isSymbolNode(this.object) ? this.object.name : '';
 
         if (!this.index) {
           // apply a variable to the scope, for example `a=2`
@@ -237,14 +235,15 @@ export const createAssignmentNode = /* #__PURE__ */ factory(
             return value;
           };
         } else {
-          // isAccessorNode(node.object) === true
+          // isAccessorTree(node.object) === true
           // update a matrix subset, for example `a.b[2]=3`
 
           // we will not use the compile function of the AccessorNode, but
           // compile it ourselves here as we need the parent object of the
           // AccessorNode:
           // wee need to apply the updated object to parent object
-          const accessorObject = this.object as unknown as AccessorNodeChild;
+          const accessorObject = this.object;
+          if (!isAccessorTree(accessorObject)) throw new TypeError('AccessorNode expected');
           const evalParentObject = accessorObject.object._compile(math, argNames);
 
           if (accessorObject.index.isObjectProperty()) {
@@ -382,7 +381,7 @@ export const createAssignmentNode = /* #__PURE__ */ factory(
         // Simple `symbol = value` only; an indexed LHS (`a[2] = 3`) carries an
         // `index` we don't render, so fall back to text rather than drop it.
         if (obj && isSymbolNode(obj) && !this.index && this.value) {
-          const name = (obj as unknown as { name: string }).name;
+          const name = obj.name;
           return `<mrow>${toMathMLSymbol(name)}<mo>=</mo>${this.value.toMathML()}</mrow>`;
         }
         return `<mtext>${escapeMathML(this.toString())}</mtext>`;

@@ -1,4 +1,4 @@
-import { factory } from '../factory/factory.js';
+import { factory, requireNew } from '../factory/factory.js';
 import {
   getDefaultEvaluate,
   getDefaultParse,
@@ -86,8 +86,8 @@ export interface ParserConstructor {
 
 export const createParserClass = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
-  ({ evaluate, parse }: { evaluate: EvaluateFn; parse: ParseFn }, supplied) => {
+  [...dependencies],
+  ({ evaluate, parse }: { evaluate: EvaluateFn; parse: ParseFn }, supplied): ParserConstructor => {
     const reviveFunction = parserFunctionReviver(supplied);
     /**
      * @constructor Parser
@@ -137,26 +137,35 @@ export const createParserClass = /* #__PURE__ */ factory(
      *    parser.clear()
      *
      */
-    function Parser(this: ParserInstance, options?: Readonly<Record<string, unknown>>) {
-      if (!(this instanceof Parser)) {
-        throw new SyntaxError('Constructor must be called with the new operator');
-      }
-
-      Object.defineProperty(this, 'scope', {
-        value: createEmptyMap(),
-        writable: false,
-      });
-      // The sandbox opt-out is per parser (`new Parser({ unsafe: true })`), never per call.
-      if (options !== undefined && options !== null && typeof options === 'object') {
-        parserOptions.set(this, Object.freeze({ ...options }));
+    class Parser implements ParserInstance {
+      declare readonly type: ParserInstance['type'];
+      declare readonly isParser: ParserInstance['isParser'];
+      declare readonly scope: ParserInstance['scope'];
+      declare evaluate: ParserInstance['evaluate'];
+      declare get: ParserInstance['get'];
+      declare getAll: ParserInstance['getAll'];
+      declare getAllAsMap: ParserInstance['getAllAsMap'];
+      declare set: ParserInstance['set'];
+      declare remove: ParserInstance['remove'];
+      declare clear: ParserInstance['clear'];
+      declare toJSON: ParserInstance['toJSON'];
+      static fromJSON: ParserConstructor['fromJSON'];
+      constructor(options?: Readonly<Record<string, unknown>>) {
+        Object.defineProperty(this, 'scope', {
+          value: createEmptyMap(),
+          writable: false,
+        });
+        // The sandbox opt-out is per parser (`new Parser({ unsafe: true })`), never per call.
+        if (options !== undefined && options !== null && typeof options === 'object') {
+          parserOptions.set(this, Object.freeze({ ...options }));
+        }
       }
     }
 
     /**
      * Attach type information
      */
-    Parser.prototype.type = 'Parser';
-    Parser.prototype.isParser = true;
+    Object.assign(Parser.prototype, { type: 'Parser', isParser: true });
 
     /**
      * Parse and evaluate the given expression
@@ -286,7 +295,7 @@ export const createParserClass = /* #__PURE__ */ factory(
       variables?: Record<string, unknown>;
       functions?: Record<string, string>;
     }): ParserInstance {
-      const parser = new (Parser as unknown as new () => ParserInstance)();
+      const parser = new Parser();
 
       Object.entries(json.variables || {}).forEach(([name, value]) => parser.set(name, value));
       Object.entries(json.functions || {}).forEach(([_name, fn]) => {
@@ -300,7 +309,7 @@ export const createParserClass = /* #__PURE__ */ factory(
       return parser;
     };
 
-    return Parser as unknown as ParserConstructor;
+    return requireNew(Parser);
   },
   { isClass: true },
   (_supplied, missing) => {

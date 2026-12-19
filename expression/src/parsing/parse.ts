@@ -1,13 +1,5 @@
 import { factory } from '../factory/factory.js';
-import {
-  isAccessorNode,
-  isConstantNode,
-  isFunctionNode,
-  isOperatorNode,
-  isParenthesisNode,
-  isSymbolNode,
-  rule2Node,
-} from '../guards/is.js';
+import { isConstantNode, isSymbolNode, rule2Node } from '../guards/is.js';
 import {
   ParseError,
   isRadixLiteralText,
@@ -24,7 +16,14 @@ import {
   MAX_PARSE_NESTING,
   MAX_PARSE_RECURSION,
 } from '../sandbox/limits.js';
-import { bindParsedNodeScope, type MathNode } from '../node/Node.js';
+import {
+  isOperatorTree,
+  isParenthesisTree,
+  isAccessorTree,
+  isFunctionTree,
+  bindParsedNodeScope,
+  type MathNode,
+} from '../node/Node.js';
 import { expressionView } from '../evaluator/default-math-scope.js';
 import { parseDefaults } from './parse-defaults.js';
 import { currentConfig } from '../factory/current-config.js';
@@ -227,7 +226,7 @@ function nativeNodeClasses<T extends Record<string, unknown>>(
 
 export const createParse = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  [...dependencies],
   (
     {
       typed,
@@ -1008,33 +1007,29 @@ export const createParse = /* #__PURE__ */ factory(
       if (state.token === '=') {
         if (isSymbolNode(node)) {
           // parse a variable assignment like 'a = 2/3'
-          name = (node as unknown as { name: string }).name;
+          name = node.name;
           getTokenSkipNewline(state);
           value = parseAssignment(state);
           return new AssignmentNode(new SymbolNode(name), value);
-        } else if (isAccessorNode(node)) {
+        } else if (isAccessorTree(node)) {
           // parse a matrix subset assignment like 'A[1,2] = 4'
-          const accessor = node as unknown as {
-            optionalChaining?: boolean;
-            object: MathNode;
-            index: MathNode;
-          };
+          const accessor = node;
           if (accessor.optionalChaining) {
             throw createSyntaxError(state, 'Cannot assign to optional chain');
           }
           getTokenSkipNewline(state);
           value = parseAssignment(state);
           return new AssignmentNode(accessor.object, accessor.index, value);
-        } else if (isFunctionNode(node) && isSymbolNode((node as unknown as { fn: MathNode }).fn)) {
+        } else if (isFunctionTree(node) && isSymbolNode(node.fn)) {
           // parse function assignment like 'f(x) = x^2'
           valid = true;
           args = [];
 
-          const fnNode = node as unknown as { name: string; args: MathNode[] };
+          const fnNode = node;
           name = fnNode.name;
           fnNode.args.forEach(function (arg: MathNode, index: number) {
             if (isSymbolNode(arg)) {
-              args[index] = (arg as unknown as { name: string }).name;
+              args[index] = arg.name;
             } else {
               valid = false;
             }
@@ -1411,12 +1406,12 @@ export const createParse = /* #__PURE__ */ factory(
           state.tokenType === TOKENTYPE.SYMBOL ||
           (state.token === 'in' && isConstantNode(node)) ||
           (state.token === 'in' &&
-            isOperatorNode(node) &&
-            (node as unknown as { fn: string }).fn === 'unaryMinus' &&
-            isConstantNode((node as unknown as { args: MathNode[] }).args[0])) ||
+            isOperatorTree(node) &&
+            node.fn === 'unaryMinus' &&
+            isConstantNode(node.args[0])) ||
           (state.tokenType === TOKENTYPE.NUMBER &&
             !isConstantNode(last) &&
-            (!isOperatorNode(last) || (last as unknown as { op: string }).op === '!')) ||
+            (!isOperatorTree(last) || last.op === '!')) ||
           state.token === '(' ||
           hasOwnProperty(RADICAL_SYMBOLS, state.token)
         ) {
@@ -1543,13 +1538,13 @@ export const createParse = /* #__PURE__ */ factory(
      * base of ^ or !. A parenthesis around a compound base stays: it keeps toString() correct.
      */
     function stripGroupingParens(node: MathNode): MathNode {
-      if (isParenthesisNode(node)) {
-        return (node as unknown as { content: MathNode }).content;
+      if (isParenthesisTree(node)) {
+        return node.content;
       }
-      if (isOperatorNode(node)) {
-        const { op, fn, args } = node as unknown as { op: string; fn: string; args: MathNode[] };
-        if ((op === '^' || op === '!') && isParenthesisNode(args[0])) {
-          const inner = (args[0] as unknown as { content: MathNode }).content;
+      if (isOperatorTree(node)) {
+        const { op, fn, args } = node;
+        if ((op === '^' || op === '!') && isParenthesisTree(args[0])) {
+          const inner = args[0].content;
           if (isConstantNode(inner) || isSymbolNode(inner)) {
             return new OperatorNode(op, fn, [inner, ...args.slice(1)]);
           }
@@ -1801,7 +1796,7 @@ export const createParse = /* #__PURE__ */ factory(
         params = [];
 
         if (state.token === '(') {
-          if (optional || isSymbolNode(node) || isAccessorNode(node)) {
+          if (optional || isSymbolNode(node) || isAccessorTree(node)) {
             // function invocation: fn(2, 3) or obj.fn(2, 3) or (anything)?.(2, 3)
             openParams(state);
             getToken(state);

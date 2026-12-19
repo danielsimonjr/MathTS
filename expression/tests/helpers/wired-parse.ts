@@ -22,11 +22,7 @@ import { createSymbolNode } from '../../src/node/SymbolNode.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 
 try {
-  (
-    mathTyped as unknown as {
-      addType: (t: { name: string; test: (x: unknown) => boolean }, b: boolean) => void;
-    }
-  ).addType(
+  mathTyped.addType(
     {
       name: 'Node',
       test: (x: unknown): boolean =>

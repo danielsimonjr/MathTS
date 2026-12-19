@@ -157,3 +157,14 @@ export function factory<
 export { isFactory, assertDependencies, isOptionalDependency, stripOptionalNotation };
 export { coreSortFactories as sortFactories, coreCreate as create };
 export type { LegacyFactory, DependencyName, FactoryMeta };
+
+/** Preserve the mathjs SyntaxError for calls without new and keep the prototype constructor identical. */
+export function requireNew<T extends new (...args: never[]) => object>(target: T): T {
+  const constructor = new Proxy(target, {
+    apply() {
+      throw new SyntaxError('Constructor must be called with the new operator');
+    },
+  });
+  Object.defineProperty(target.prototype, 'constructor', { value: constructor });
+  return constructor;
+}

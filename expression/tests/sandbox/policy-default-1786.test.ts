@@ -90,7 +90,7 @@ function wire(policy: boolean): (expr: string) => Evaluable {
     SymbolNode,
     ...flag,
   } as Parameters<typeof createParse>[0]);
-  return (expr: string) => parse(expr) as unknown as Evaluable;
+  return (expr: string) => parse(expr);
 }
 
 const native = wire(false);
@@ -350,20 +350,18 @@ describe('the default parse never builds trees of mathjs-policy node classes', (
   it('a default parse given such a scope refuses what only the policy allows', () => {
     const scope = policyScope();
     const parse = createParse(scope as Parameters<typeof createParse>[0]);
-    const tree = parse('s.toUpperCase()') as unknown as Evaluable;
-    expect(isMathjsPolicyNode((tree as unknown as object).constructor)).toBe(false);
+    const tree = parse('s.toUpperCase()');
+    expect(isMathjsPolicyNode(tree.constructor)).toBe(false);
     expect(() => tree.compile().evaluate({ s: 'abc' })).toThrow(
       'No access to method "toUpperCase"'
     );
-    expect(() =>
-      (parse('{constructor: 1}') as unknown as Evaluable).compile().evaluate({})
-    ).not.toThrow();
+    expect(() => parse('{constructor: 1}').compile().evaluate({})).not.toThrow();
     // with the policy flag the same scope keeps its classes
     const policyParse = createParse({ ...scope, compatSyntax: true } as Parameters<
       typeof createParse
     >[0]);
-    const policyTree = policyParse('s.toUpperCase()') as unknown as Evaluable;
-    expect(isMathjsPolicyNode((policyTree as unknown as object).constructor)).toBe(true);
+    const policyTree = policyParse('s.toUpperCase()');
+    expect(isMathjsPolicyNode(policyTree.constructor)).toBe(true);
     expect(policyTree.compile().evaluate({ s: 'abc' })).toBe('ABC');
   });
 });

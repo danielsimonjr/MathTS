@@ -1,3 +1,4 @@
+import { construct } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -32,13 +33,11 @@ describe('SymbolNode - construction & identity', () => {
   });
 
   it('is also a Node (isNode = true)', () => {
-    expect((new SymbolNode('x') as unknown as { isNode: boolean }).isNode).toBe(true);
+    expect(new SymbolNode('x').isNode).toBe(true);
   });
 
   it('throws when name is not a string', () => {
-    expect(() => new (SymbolNode as unknown as new (...args: unknown[]) => unknown)(42)).toThrow(
-      'String expected for parameter "name"'
-    );
+    expect(() => construct(SymbolNode, 42)).toThrow('String expected for parameter "name"');
   });
 });
 
@@ -207,7 +206,7 @@ describe('SymbolNode - equals', () => {
   it('not equal to a ConstantNode', () => {
     const s = new SymbolNode('x');
     const c = new ConstantNode(42);
-    expect(s.equals(c as unknown as typeof s)).toBe(false);
+    expect(s.equals(c)).toBe(false);
   });
 });
 
@@ -223,8 +222,6 @@ describe('SymbolNode - traverse', () => {
 
 describe('SymbolNode - getIdentifier', () => {
   it('returns SymbolNode type identifier', () => {
-    expect(
-      (new SymbolNode('x') as unknown as { getIdentifier: () => string }).getIdentifier()
-    ).toBe('SymbolNode');
+    expect(new SymbolNode('x').getIdentifier()).toBe('SymbolNode');
   });
 });

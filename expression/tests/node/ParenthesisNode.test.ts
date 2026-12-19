@@ -1,3 +1,4 @@
+import { invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -40,13 +41,11 @@ describe('ParenthesisNode - construction & identity', () => {
   });
 
   it('has isNode = true', () => {
-    expect((makeParen(makeConst(1)) as unknown as { isNode: boolean }).isNode).toBe(true);
+    expect(makeParen(makeConst(1)).isNode).toBe(true);
   });
 
   it('throws when content is not a node', () => {
-    expect(() => makeParen(42 as unknown as MathNode)).toThrow(
-      'Node expected for parameter "content"'
-    );
+    expect(() => invoke(makeParen, undefined, 42)).toThrow('Node expected for parameter "content"');
   });
 });
 
