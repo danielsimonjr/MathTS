@@ -21,6 +21,7 @@
  * @packageDocumentation
  */
 
+import { isPlainObject } from '../shared/is.js';
 import { createSeededRng, pairwiseSum, type SeededRng } from '@danielsimonjr/mathts-core';
 import type { AbortSignalLike } from '@danielsimonjr/mathts-core/internal';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
@@ -464,15 +465,6 @@ function nonNegativeFinite(name: string, value: number): void {
   if (!(Number.isFinite(value) && value >= 0)) {
     throw new RangeError(`searchScalars: ${name} must be a finite number >= 0, got ${value}`);
   }
-}
-
-/**
- * The same checks {@link fitScalarParameters} runs on these fields, applied before
- * the first yield so a bad `fit` fails every run of the options, not only the
- * runs whose refit coin fires.
- */
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /** Plain data object only — rejects `Map`, typed arrays, `Date`, and class instances. */

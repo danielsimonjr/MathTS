@@ -28,6 +28,23 @@ export default defineConfig({
   // Internal consumers share the public numeric constructors through ESM package exports.
   deps: { neverBundle: ['@danielsimonjr/mathts-core', '@danielsimonjr/mathts-core/internal'] },
   clean: true,
+  // `type-guards/is.ts` re-exports the factory-substrate guards from
+  // `type-guards/factory-type-guards.ts`, and package.json declares `sideEffects: true`.
+  // Without this, Rolldown keeps that re-export edge even for `internal` and `index`,
+  // which never use those guards, and they land in the shared chunk those entries load.
+  // The module only declares functions and interfaces, so it has no side effects.
+  plugins: [
+    {
+      name: 'factory-type-guards-side-effect-free',
+      transform: {
+        filter: { id: /type-guards[\\/]factory-type-guards\.ts$/ },
+        /** Marks `factory-type-guards.ts` as side-effect-free so unused re-exports of it are dropped. */
+        handler(code) {
+          return { code, moduleSideEffects: false };
+        },
+      },
+    },
+  ],
   sourcemap: true,
   define: { __PKG_VERSION__: JSON.stringify(version) },
 });

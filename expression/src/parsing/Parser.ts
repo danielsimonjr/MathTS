@@ -5,7 +5,7 @@ import {
   reviveFunctionDefinition,
 } from '../evaluator/evaluate.js';
 import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
-import { isFunction } from '../guards/is.js';
+import { isExpressionFunction, isFunction } from '../guards/is.js';
 import {
   jsonTagged,
   type JsonTagged,
@@ -325,19 +325,6 @@ function parserFunctionReviver(
   if (supplied?.evaluate !== undefined) return undefined;
   return (source, scope) =>
     reviveFunctionDefinition(getDefaultParse(), getDefaultMathScope(), source, scope);
-}
-
-/** A compiled expression function carries its source `syntax` and `expr`. */
-type ExpressionFunction = ((...args: unknown[]) => unknown) & {
-  syntax: string;
-  expr: string;
-};
-
-function isExpressionFunction(value: unknown): value is ExpressionFunction {
-  const fn = value as Partial<ExpressionFunction>;
-  return (
-    typeof value === 'function' && typeof fn.syntax === 'string' && typeof fn.expr === 'string'
-  );
 }
 
 /** The ready-made `Parser` class (#1571): `createParserClass` at the package's

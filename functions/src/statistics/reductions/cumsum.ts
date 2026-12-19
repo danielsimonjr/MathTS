@@ -1,3 +1,4 @@
+import { isFlatNumberArray } from '../../shared/is.js';
 import {
   containsCollections,
   validateDimension,
@@ -8,18 +9,6 @@ import {
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { reductionError as improveErrorMessage } from '@danielsimonjr/mathts-matrix/internal';
 import { neumaierCumsum } from '@danielsimonjr/mathts-core';
-
-/**
- * Check if an array is a flat array of plain numbers
- */
-function isFlatNumberArray(arr: unknown[]): arr is number[] {
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] !== 'number') {
-      return false;
-    }
-  }
-  return true;
-}
 
 // Type definitions for cumsum
 interface MatrixType {

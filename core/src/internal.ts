@@ -14,7 +14,42 @@ export type {
   CompiledWasmModule,
   AbortSignalLike,
 } from './platform/platform-types.js';
-export * from './type-guards/is.js';
+// Factory-only guards stay on the factory-substrate entry point.
+export {
+  type BigNumber,
+  type Complex,
+  type Fraction,
+  type Unit,
+  type Matrix,
+  type DenseMatrix,
+  type SparseMatrix,
+  type Range,
+  type IndexDimension,
+  type Index,
+  isNumber,
+  isBigNumber,
+  isBigInt,
+  isComplex,
+  isFraction,
+  isUnit,
+  isString,
+  isArray,
+  isMatrix,
+  isCollection,
+  isDenseMatrix,
+  isSparseMatrix,
+  isRange,
+  isIndex,
+  isBoolean,
+  isFunction,
+  isDate,
+  isRegExp,
+  isObject,
+  isMap,
+  isNull,
+  isUndefined,
+  typeOf,
+} from './type-guards/is.js';
 export * from './numeric/number.js';
 export * from './text-format/radix-literal.js';
 export { decimalRoundingFromCode } from './types/bignumber/bignumber.js';

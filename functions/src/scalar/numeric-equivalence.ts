@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 
+import { isPlainObject } from '../shared/is.js';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 import { scalarSymbols } from '@danielsimonjr/mathts-expression';
 import type { SeededRng } from '@danielsimonjr/mathts-core';
@@ -99,10 +100,6 @@ export type NumericEquivalence =
 
 function fail(message: string): never {
   throw new NumericEquivalenceError(`${PREFIX} ${message}`);
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function symbolsOf(node: ScalarNode): readonly string[] {

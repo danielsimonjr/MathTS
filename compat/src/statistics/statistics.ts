@@ -11,6 +11,7 @@
  * mathjs 15.3.0 (`lib/esm/function/statistics/`) statement by statement, on the
  * dependencies of the instance kernel (see `kernel.ts`).
  */
+import { isNumber } from '@danielsimonjr/mathts-core/internal';
 import type { KernelResolver } from '../types/compat-types.js';
 import { createMathjsPartitionSelect } from '../matrix/partition-select-core.js';
 import { withMathjsDispatchOrder, type DispatchRegistry } from '../dispatch/dispatch-order.js';
@@ -976,7 +977,6 @@ export function createMathjsQuantileSeq(resolve: KernelResolver): Fn {
   const smallerEq = dep(resolve, 'smallerEq');
   const larger = dep(resolve, 'larger');
   const mapSlices = dep(resolve, 'mapSlices');
-  const isNumber = (x: unknown): x is number => typeof x === 'number';
 
   interface BigProb {
     times(n: number): BigProb;

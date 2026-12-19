@@ -1,3 +1,4 @@
+import { isString as isStr, isArray as isArr } from '@danielsimonjr/mathts-core/internal';
 import { toMathjsTypedError } from '../errors/typed-errors.js';
 import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction/fraction-conversion-diagnostic.js';
 /**
@@ -355,8 +356,6 @@ export function withIdentityValidation(fn: UnaryLike): (...args: unknown[]) => u
     isBigNumberLike(x) ||
     isOwnBigNumber(x) ||
     (typeof x === 'string' && x.trim() !== '' && !Number.isNaN(Number(x)));
-  const isStr = (x: unknown): boolean => typeof x === 'string';
-  const isArr = Array.isArray;
   const isMat = (x: unknown): boolean => isMatrixLikeValue(x) && !Array.isArray(x);
   /** The size value of a matched signature, as mathjs converts it. */
   const sizeValue = (v: unknown): number => {

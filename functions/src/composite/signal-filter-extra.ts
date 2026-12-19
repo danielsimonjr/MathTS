@@ -3,6 +3,7 @@
  * They solve with the factory `inv`, so they sit in the composite layer; the filter
  * kernels they share live in `signal/filters/filter-design.ts`.
  */
+import { isNumberRows } from '../shared/is.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { binaryVectorTransform, unaryVectorTransform } from '../shared/vector-transform.js';
 import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
@@ -15,13 +16,6 @@ import {
   padCoeffs,
   type Vec,
 } from '../signal/filters/filter-design.js';
-
-function isNumberRows(value: unknown): value is number[][] {
-  return (
-    Array.isArray(value) &&
-    value.every((row) => Array.isArray(row) && row.every((v) => typeof v === 'number'))
-  );
-}
 
 /**
  * Steady-state initial conditions for `lfilter` so a constant input is unchanged at

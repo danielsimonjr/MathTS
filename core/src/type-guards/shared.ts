@@ -110,3 +110,30 @@ export function memoize(
 
   return memoized;
 }
+
+/**
+ * Returns `true` if the passed object appears to be a Map (i.e. duck typing).
+ *
+ * Methods looked for are `get`, `set`, `keys` and `has`.
+ *
+ * It lives in this import-free base module so both `./is.ts` and
+ * `./factory-type-guards.ts` can use it without a cycle between those two.
+ *
+ * @param object
+ * @returns
+ */
+export function isMap(object: unknown): object is Map<unknown, unknown> {
+  // We can use the fast instanceof, or a slower duck typing check.
+  // The duck typing method needs to cover enough methods to not be confused with DenseMatrix.
+  if (!object) {
+    return false;
+  }
+  const o = object as Record<string, unknown>;
+  return (
+    object instanceof Map ||
+    (typeof o.set === 'function' &&
+      typeof o.get === 'function' &&
+      typeof o.keys === 'function' &&
+      typeof o.has === 'function')
+  );
+}

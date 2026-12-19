@@ -10,6 +10,7 @@ import { DimensionError, isBigNumber } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
   clone,
+  isArray,
   isIndex,
   validateIndex,
   type NestedArray,
@@ -97,10 +98,6 @@ type SparseConstructable = new (...args: unknown[]) => SparseInstance & {
 };
 
 const typed = factory_compatBridge.createCompatTyped();
-
-function isArray(x: unknown): x is unknown[] {
-  return Array.isArray(x);
-}
 
 function isMatrixInput(data: unknown): data is {
   isMatrix: true;

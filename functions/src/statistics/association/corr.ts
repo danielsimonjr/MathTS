@@ -1,3 +1,4 @@
+import { isFlatNumberArray } from '../../shared/is.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { realScale, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
@@ -12,18 +13,6 @@ import { typedArrayPairToNumbers } from '../reductions/numeric-data.js';
 // Type definitions for corr
 interface MatrixType {
   toArray(): unknown[];
-}
-
-/**
- * Check if an array contains only plain numbers
- */
-function isPlainNumberArray(arr: unknown[]): arr is number[] {
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] !== 'number') {
-      return false;
-    }
-  }
-  return true;
 }
 
 /**
@@ -190,7 +179,7 @@ function buildCorr(
     // corr of two ~1e9 series returned 52 (impossible: |corr| ≤ 1) for a true value of −1.
     // Centering by the mean first removes the cancellation entirely. (The old WASM kernel used
     // the same one-pass formula and is retired for correlation.)
-    if (isPlainNumberArray(A) && isPlainNumberArray(B)) {
+    if (isFlatNumberArray(A) && isFlatNumberArray(B)) {
       const x = scaledForMean(A);
       const y = scaledForMean(B);
       const meanX = pairwiseSum(x) / n;

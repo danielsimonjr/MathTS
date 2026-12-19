@@ -827,3 +827,25 @@ export function typeOf(x: unknown): string {
 
   return t; // can be 'string', 'number', 'boolean', 'function', 'bigint', ...
 }
+
+/** A compiled expression function carries its source `syntax` and `expr`. */
+type ExpressionFunction = ((...args: unknown[]) => unknown) & {
+  syntax: string;
+  expr: string;
+};
+
+/** Check for a compiled function with string syntax and expression metadata. */
+export function isExpressionFunction(value: unknown): value is ExpressionFunction {
+  const fn = value as Partial<ExpressionFunction>;
+  return (
+    typeof value === 'function' && typeof fn.syntax === 'string' && typeof fn.expr === 'string'
+  );
+}
+
+/**
+ * Return `true` if the value is a number or a BigNumber.
+ * @param n - The value to test.
+ */
+export function isNumberOrBigNumber(n: unknown): boolean {
+  return isNumber(n) || isBigNumber(n);
+}

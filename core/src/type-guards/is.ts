@@ -108,6 +108,8 @@ export interface Index {
   };
 }
 
+import { isMap } from './shared.js';
+
 // Type guard functions
 
 /**
@@ -341,29 +343,9 @@ export function isObject(x: unknown): x is Record<string, unknown> {
   );
 }
 
-/**
- * Returns `true` if the passed object appears to be a Map (i.e. duck typing).
- *
- * Methods looked for are `get`, `set`, `keys` and `has`.
- *
- * @param object
- * @returns
- */
-export function isMap(object: unknown): object is Map<unknown, unknown> {
-  // We can use the fast instanceof, or a slower duck typing check.
-  // The duck typing method needs to cover enough methods to not be confused with DenseMatrix.
-  if (!object) {
-    return false;
-  }
-  const o = object as Record<string, unknown>;
-  return (
-    object instanceof Map ||
-    (typeof o.set === 'function' &&
-      typeof o.get === 'function' &&
-      typeof o.keys === 'function' &&
-      typeof o.has === 'function')
-  );
-}
+// `isMap` lives in `./shared.ts`, the import-free base module, so that
+// `./factory-type-guards.ts` can use it without importing this module back.
+export { isMap };
 
 /**
  * Test whether a value is null.
@@ -415,3 +397,48 @@ export function typeOf(x: unknown): string {
 
   return t; // can be 'string', 'number', 'boolean', 'function', 'bigint', ...
 }
+
+// Factory-substrate guards live in their own module so bundlers can keep them out of
+// the chunks `internal` and `index` load; `type-guards/is.js` still exports all of them.
+export {
+  type ResultSet,
+  type Help,
+  type Chain,
+  type Node,
+  type AccessorNode,
+  type ArrayNode,
+  type AssignmentNode,
+  type BlockNode,
+  type ConditionalNode,
+  type ConstantNode,
+  type FunctionAssignmentNode,
+  type FunctionNode,
+  type IndexNode,
+  type ObjectNode,
+  type OperatorNode,
+  type ParenthesisNode,
+  type RangeNode,
+  type RelationalNode,
+  type SymbolNode,
+  type PartitionedMap,
+  isResultSet,
+  isHelp,
+  isPartitionedMap,
+  isAccessorNode,
+  isArrayNode,
+  isAssignmentNode,
+  isBlockNode,
+  isConditionalNode,
+  isConstantNode,
+  isFunctionAssignmentNode,
+  isFunctionNode,
+  isIndexNode,
+  isNode,
+  isObjectNode,
+  isOperatorNode,
+  isParenthesisNode,
+  isRangeNode,
+  isRelationalNode,
+  isSymbolNode,
+  isChain,
+} from './factory-type-guards.js';

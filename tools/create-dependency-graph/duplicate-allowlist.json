@@ -40,6 +40,7 @@
       "names": ["is*"],
       "filesGlob": [
         "core/src/type-guards/is.ts",
+        "core/src/type-guards/factory-type-guards.ts",
         "expression/src/guards/is.ts",
         "functions/src/shared/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts",
@@ -167,10 +168,7 @@
         "ResultSet",
         "SymbolNode"
       ],
-      "filesGlob": [
-        "expression/src/guards/is.ts",
-        "core/src/factory-substrate/predicates/factory-guards.ts"
-      ],
+      "filesGlob": ["expression/src/guards/is.ts", "core/src/type-guards/factory-type-guards.ts"],
       "reason": "AST-node / collection duck-type guard interfaces, byte-identical, paired 1:1 with the keep-local hot-path is* guard functions in the same 2 files (project-all-libraries-build-on-core). 2026-07 type-dedup pass."
     },
     {
