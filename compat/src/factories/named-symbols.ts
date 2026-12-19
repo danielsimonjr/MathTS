@@ -57,9 +57,32 @@ export { Matrix } from '../instance/instance-symbols.js';
 
 /** The name, scale, and scientific notation flag of an individual unit prefix. */
 export type { PrefixDef as UnitPrefix } from '@danielsimonjr/mathts-core/internal';
-const compatFactory: (typeof instanceSymbols)['factory'] = /* #__PURE__ */ wrapFactoryCreator(
-  instanceSymbols.factory
-);
+/** Type injected dependencies from the public instance and preserve native factory metadata. */
+type NamedFactory = <
+  T,
+  TDeps extends readonly import('../instance/instance-core.js').MathJsFunctionName[],
+>(
+  name: string,
+  dependencies: TDeps,
+  create: (
+    injected: Pick<
+      import('../instance/instance-core.js').MathJsInstance,
+      Extract<import('../instance/instance-core.js').MathJsFunctionName, TDeps[number]>
+    >
+  ) => T,
+  meta?: import('@danielsimonjr/mathts-core/internal').FactoryMeta
+) => import('../types/config-types.js').FactoryFunction<T> &
+  Pick<ReturnType<typeof instanceSymbols.factory>, 'meta' | 'fn' | 'dependencies' | 'isFactory'>;
+/** Factory surface matching mathjs's `create` and `factory` helpers. */
+export interface MathJsFactory {
+  create: (
+    factories: import('../types/config-types.js').FactoryFunctionMap,
+    config?: import('../types/config-types.js').MathJSConfig
+  ) => import('../instance/instance-core.js').MathJsInstance;
+  factory: NamedFactory;
+}
+const compatFactory: NamedFactory & (typeof instanceSymbols)['factory'] =
+  /* #__PURE__ */ wrapFactoryCreator(instanceSymbols.factory);
 const compatIsAccessorNode: (typeof instanceSymbols)['isAccessorNode'] =
   instanceSymbols.isAccessorNode;
 const compatIsArray: (typeof instanceSymbols)['isArray'] = instanceSymbols.isArray;

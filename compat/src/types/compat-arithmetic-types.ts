@@ -29,6 +29,43 @@ import type {
   subtract,
 } from '@danielsimonjr/mathts-functions';
 
+// The native dispatcher ends with an unknown catch-all. Keep the concrete
+// overloads in order and validate text literals on the instance boundary.
+type ConcreteCalls<List> = List extends [infer Head, ...infer Tail]
+  ? Head extends [infer Args extends unknown[], infer Result]
+    ? unknown extends Args[0] | Args[1]
+      ? ConcreteCalls<Tail>
+      : ((...args: Args) => Result) & ConcreteCalls<Tail>
+    : never
+  : unknown;
+type NumericOperand<T> = T extends string
+  ? string extends T
+    ? T
+    : T extends `${number}`
+      ? T
+      : never
+  : T;
+type InstanceArithmetic<Fn> = Pick<Fn, keyof Fn> &
+  ConcreteCalls<import('./compat-types.js').ChainOverloads<Fn>> & {
+    (a: object, b: unknown, ...rest: unknown[]): unknown;
+    (a: unknown, b: object, ...rest: unknown[]): unknown;
+    <const A, const B>(
+      a: A & NumericOperand<A>,
+      b: B & NumericOperand<B>,
+      ...rest: unknown[]
+    ): unknown;
+  };
+
+/** Add with numeric text conversion on an instance. */
+export type InstanceAdd = NumberMatrixBinary & NumericText & InstanceArithmetic<PublicAdd>;
+/** Multiply with numeric text conversion on an instance. */
+export type InstanceMultiply = MatrixMultiply & NumericText & InstanceArithmetic<typeof multiply>;
+type NumericText = <const A extends number | string, const B extends number | string>(
+  a: A & NumericOperand<A>,
+  b: B & NumericOperand<B>,
+  ...rest: (string | number)[]
+) => number;
+
 /** Text operands of the variadic arithmetic convert to numbers. */
 type NumericStringArithmetic = (
   left: string | number,
@@ -53,15 +90,15 @@ type BinaryMultiply = typeof multiply extends infer Direct & ((...args: unknown[
   : never;
 
 /** Multiplying a vector or matrix by a two-dimensional array preserves the output storage. */
-export type CompatMultiply = {
+export type CompatMultiply = MatrixMultiply & NumericStringArithmetic & BinaryMultiply;
+type MatrixMultiply = {
   (left: number[][], right: number[][]): number[][];
   (left: number[], right: number[][]): number[];
   (left: MathNumericType[], right: MathArray[]): MathNumericType[];
   (left: BridgeMatrix, right: MathArray[]): BridgeMatrix;
   (left: CollectionMatrix, right: CollectionMatrix): CollectionMatrix;
   (left: BridgeMatrix, right: BridgeMatrix): BridgeMatrix;
-} & NumericStringArithmetic &
-  BinaryMultiply;
+};
 /**
  * Element-wise binary operators: a number pair gives `Scalar`, a collection operand
  * maps element-wise and keeps its storage (a matrix operand gives a matrix).

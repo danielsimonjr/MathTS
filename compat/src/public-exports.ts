@@ -93,24 +93,6 @@ export type {
   MathJSON,
   UnitComponent,
 } from './types/config-types.js';
-/** Factory surface matching mathjs's `create` and `factory` helpers. */
-export interface MathJsFactory {
-  create: (
-    factories: import('./types/config-types.js').FactoryFunctionMap,
-    config?: import('./types/config-types.js').MathJSConfig
-  ) => import('./instance/instance-core.js').MathJsInstance;
-  factory: <T, TDeps extends readonly import('./instance/instance-core.js').MathJsFunctionName[]>(
-    name: string,
-    dependencies: TDeps,
-    create: (
-      injected: Pick<
-        import('./instance/instance-core.js').MathJsInstance,
-        Extract<import('./instance/instance-core.js').MathJsFunctionName, TDeps[number]>
-      >
-    ) => T,
-    meta?: import('@danielsimonjr/mathts-core/internal').FactoryMeta
-  ) => import('./types/config-types.js').FactoryFunction<T>;
-}
 /** Same instance type as {@link MathJsInstance}. Kept as an alias so augmentation stays on the interface. */
 export type { MathJsInstance as MathJsStatic } from './instance/instance-core.js';
 /** Fluent chain returned by `chain()`. */
