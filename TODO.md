@@ -9,6 +9,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-19 #2669 Part 2b. Extract native statistics and delegate MathJS reductions through the 32-line compat shim. All 213 targeted compat tests passed. Functions uses the statistics kernels workspace to avoid a dependency cycle with the statistics facade.
 - [x] 2026-12-19 · #1855 Slice 4. Compat matches mathjs 15.3.0 for sparse storage, statistics, diagnostics, ODE results, ranges, unit products and zeta. Large numeric Bernoulli indices use native overflow handling to prevent hangs. All 26 pins and 603 related tests passed.
 - [x] 2026-12-19 · #1855 Slice 3 (`53112d944`). Compat matches mathjs 15.3.0 for F5, F8, F11, F16, F17, F19, and F24 matrix results. All 31 parity checks and 6,061 compat tests passed with Node 22 for child processes. BigNumber and bigint cases remain under #2416.
 - [x] 2026-12-19 #2484. Compat now matches mathjs for dynamic scope and parser lookups and recursive numeric array dispersion. [Strict NodeNext verification](compat/docs/baseline/issue-2484-closeout-2026-12-19.md) confirms 34 diagnostics remain, with seven shared upstream and 27 intentionally strict. Both packed consumer checks passed.
