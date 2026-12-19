@@ -3,6 +3,7 @@ import type {
   CompatDerivative,
   CompatNodeClone,
   CompatParse,
+  CompatParser,
   CompatResolve,
 } from '../types/expression-types.js';
 import type { CompatUnitFunction } from '../types/compat-unit-function-type.js';
@@ -131,11 +132,11 @@ interface MathInstanceOverrides {
   /** Chain constructor bound to this instance. */
   Chain: ReturnType<typeof createChain>['Chain'];
   create: (input?: CompatInstanceCreateInput, options?: Partial<MathJSConfig>) => MathInstance;
-  Parser: WiredCompatInstance['Parser'];
+  Parser: new () => CompatParser;
   /** Create a stateful parser for this instance. */
-  parser: () => ReturnType<typeof mathFunctions.parser>;
+  parser: () => CompatParser;
   /** Create a stateful parser with explicit compatibility policy options. */
-  parserWithOptions: (options: CompatEvaluateOptions) => ReturnType<typeof mathFunctions.parser>;
+  parserWithOptions: (options: CompatEvaluateOptions) => CompatParser;
   on: WiredCompatInstance['on'];
   off: WiredCompatInstance['off'];
   once: WiredCompatInstance['once'];

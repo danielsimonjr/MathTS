@@ -5,6 +5,7 @@ import type {
   CollectionMatrix,
   MathArray,
   MathCollection,
+  MathNumericType,
   MathScalarType,
 } from './collection-types.js';
 import type { PositiveIntegerAxis } from './compat-statistics-types.js';
@@ -41,6 +42,12 @@ type DispersionCalls = {
     axis: DispersionAxis,
     normalization?: DispersionNormalization
   ): DispersionScalar<T>[];
+  // For recursive numeric arrays, mathjs leaves both rank and numeric type open.
+  (
+    values: MathArray<MathNumericType>,
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): MathNumericType | MathArray<MathNumericType>;
   <T extends MathScalarType>(
     values: MathArray<T>,
     axis: DispersionAxis,
