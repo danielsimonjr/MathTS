@@ -9,6 +9,8 @@ import {
   DEFAULT_COVERAGE_BATCHES,
   DEFAULT_COVERAGE_CONCURRENCY,
   parseConcurrency,
+  parseShard,
+  shardBatchIndices,
   runWithConcurrency,
 } from './bun-test-batches.mjs';
 
@@ -119,7 +121,10 @@ test('parseBatchCount: accepts a custom defaultCount for coverage runs', () => {
 });
 
 test('parseConcurrency: unset gives default, positive int overrides, bad throws', () => {
-  assert.equal(parseConcurrency(undefined, DEFAULT_COVERAGE_CONCURRENCY), DEFAULT_COVERAGE_CONCURRENCY);
+  assert.equal(
+    parseConcurrency(undefined, DEFAULT_COVERAGE_CONCURRENCY),
+    DEFAULT_COVERAGE_CONCURRENCY
+  );
   assert.equal(parseConcurrency(' 3 ', DEFAULT_COVERAGE_CONCURRENCY), 3);
   for (const bad of ['0', '-1', 'abc', '65']) {
     assert.throws(() => parseConcurrency(bad, 2), /COMPAT_TEST_CONCURRENCY/, bad);
@@ -138,4 +143,24 @@ test('runWithConcurrency: caps in-flight work and preserves input order', async 
   });
   assert.equal(peak, 2);
   assert.deepEqual(out, ['0:30', '1:10', '2:20', '3:5', '4:15']);
+});
+
+test('parseShard: unset gives null, <index>/<total> parses, bad values throw', () => {
+  assert.equal(parseShard(undefined), null);
+  assert.equal(parseShard(''), null);
+  assert.deepEqual(parseShard(' 3/4 '), { index: 3, total: 4 });
+  for (const bad of ['0/4', '5/4', '1', 'a/4', '1/0', '1/65', '1/4/2']) {
+    assert.throws(() => parseShard(bad), /COMPAT_TEST_SHARD/, bad);
+  }
+});
+
+test('shardBatchIndices: the shards partition every batch', () => {
+  assert.deepEqual(shardBatchIndices(5, null), [0, 1, 2, 3, 4]);
+  const seen = [];
+  for (let index = 1; index <= 4; index++) seen.push(...shardBatchIndices(24, { index, total: 4 }));
+  assert.deepEqual(
+    seen.sort((a, b) => a - b),
+    Array.from({ length: 24 }, (_, i) => i)
+  );
+  assert.deepEqual(shardBatchIndices(24, { index: 2, total: 4 }), [1, 5, 9, 13, 17, 21]);
 });
