@@ -154,17 +154,13 @@ describe('#1164 the working-precision loop is correctly rounded', () => {
     type BnFn = (x: BigNumber) => BigNumber;
     for (const n of [0, 1, 5, 30, 200, 3000]) {
       const want = rounded(catalanLoop(BigInt(n)).exact());
-      expect(
-        (catalan as unknown as BnFn)(BigNumber.fromNumber(n)).toString(),
-        `catalan(${n})`
-      ).toBe(want);
+      expect((catalan as BnFn)(BigNumber.fromNumber(n)).toString(), `catalan(${n})`).toBe(want);
     }
     for (const n of [0, 1, 5, 30, 200, 600]) {
       const want = rounded(bellLoop(n).exact());
-      expect(
-        (bellNumbers as unknown as BnFn)(BigNumber.fromNumber(n)).toString(),
-        `bellNumbers(${n})`
-      ).toBe(want);
+      expect((bellNumbers as BnFn)(BigNumber.fromNumber(n)).toString(), `bellNumbers(${n})`).toBe(
+        want
+      );
     }
   });
 });

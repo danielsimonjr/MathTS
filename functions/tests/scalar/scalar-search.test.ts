@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createScalarBuilder,
@@ -399,12 +400,9 @@ describe('searchScalars: planted laws', () => {
     });
 
     it('rejects bad fit options with RangeError before the first yield', async () => {
-      const expectReject = async (
-        fit: ScalarSearchOptions['fit'],
-        extra?: Partial<ScalarSearchOptions>
-      ) => {
+      const expectReject = async (fit: unknown, extra?: Partial<ScalarSearchOptions>) => {
         await expect(
-          runSearch(problem, { ...base, optimizeProbability: 1, fit, ...extra })
+          invokeRuntime(runSearch, problem, { ...base, optimizeProbability: 1, fit, ...extra })
         ).rejects.toThrow(RangeError);
       };
       // lower > upper
@@ -423,11 +421,11 @@ describe('searchScalars: planted laws', () => {
       await expectReject({ restarts: -1 });
       await expectReject({ restarts: 1.5 });
       await expectReject({ maxIterations: -2 });
-      await expectReject({ algorithm: 'gd' as 'lm' });
-      await expectReject({ bounds: [5] } as unknown as ScalarSearchOptions['fit']);
-      await expectReject({ bounds: [null] } as unknown as ScalarSearchOptions['fit']);
-      await expectReject(5 as unknown as ScalarSearchOptions['fit']);
-      await expectReject(null as unknown as ScalarSearchOptions['fit']);
+      await expectReject({ algorithm: 'gd' });
+      await expectReject({ bounds: [5] });
+      await expectReject({ bounds: [null] });
+      await expectReject(5);
+      await expectReject(null);
       await expectReject({ algorithm: 'lm' }, { loss: 'l1' });
       await expectReject({ algorithm: 'lm' }, { loss: 'huber' });
     });
@@ -1194,13 +1192,14 @@ describe('searchScalars: invalidRows policy', () => {
 
   it('an unknown policy throws before the first yield', async () => {
     await expect(
-      runSearch(
+      invokeRuntime(
+        runSearch,
         { variables: ['x'], columns: [mixedX], observed: new Float64Array(3) },
         {
           grammar: logGrammar,
           rng: createSeededRng(7),
           maxEvaluations: 2,
-          invalidRows: 'discard' as unknown as ScalarSearchOptions['invalidRows'],
+          invalidRows: 'discard',
         }
       )
     ).rejects.toThrow(RangeError);
@@ -1507,10 +1506,7 @@ describe('searchScalars: arguments', () => {
     await reject(quadProblem, { ...base, crossoverProbability: -0.1 });
     await reject(quadProblem, { ...base, crossoverProbability: 1.1 });
     await reject(quadProblem, { ...base, crossoverProbability: Number.NaN });
-    await reject(quadProblem, {
-      ...base,
-      loss: 'mae' as unknown as ScalarSearchOptions['loss'],
-    });
+    await invokeRuntime(reject, quadProblem, { ...base, loss: 'mae' });
     await reject(quadProblem, {
       ...base,
       rowWeights: new Float64Array(quadProblem.observed.length - 1),
@@ -2449,11 +2445,11 @@ describe('searchScalars: simplify', () => {
 
   it('rejects an unknown simplify mode before the first yield', async () => {
     await expect(
-      runSearch(quadProblem, {
+      invokeRuntime(runSearch, quadProblem, {
         grammar: quadGrammar,
         rng: createSeededRng(7),
         maxEvaluations: 10,
-        simplify: 'fold' as unknown as ScalarSearchOptions['simplify'],
+        simplify: 'fold',
       })
     ).rejects.toThrow(RangeError);
   });
@@ -3151,23 +3147,23 @@ describe('searchScalars: dimensions (SR-9)', () => {
 
   it('rejects a target that is not seven Fractions with TypeError before the first yield', async () => {
     await expect(
-      runSearch(quadProblem, {
+      invokeRuntime(runSearch, quadProblem, {
         grammar: quadGrammar,
         rng: createSeededRng(7),
         maxEvaluations: 10,
         dimensions: {
           symbols: { x: length },
-          target: [1, 0, 0, 0, 0, 0, 0] as unknown as RationalDimension,
+          target: [1, 0, 0, 0, 0, 0, 0],
         },
       })
     ).rejects.toThrow(TypeError);
     await expect(
-      runSearch(quadProblem, {
+      invokeRuntime(runSearch, quadProblem, {
         grammar: quadGrammar,
         rng: createSeededRng(7),
         maxEvaluations: 10,
         dimensions: {
-          symbols: { x: [frac(1, 1)] as unknown as RationalDimension },
+          symbols: { x: [frac(1, 1)] },
           target: length,
         },
       })
@@ -3191,20 +3187,20 @@ describe('searchScalars: dimensions (SR-9)', () => {
 
   it('rejects dimensions null and non-plain symbols before the first yield', async () => {
     await expect(
-      runSearch(quadProblem, {
+      invokeRuntime(runSearch, quadProblem, {
         grammar: quadGrammar,
         rng: createSeededRng(7),
         maxEvaluations: 10,
-        dimensions: null as unknown as ScalarSearchOptions['dimensions'],
+        dimensions: null,
       })
     ).rejects.toThrow(RangeError);
     await expect(
-      runSearch(quadProblem, {
+      invokeRuntime(runSearch, quadProblem, {
         grammar: quadGrammar,
         rng: createSeededRng(7),
         maxEvaluations: 10,
         dimensions: {
-          symbols: new Map([['x', length]]) as unknown as Record<string, RationalDimension>,
+          symbols: new Map([['x', length]]),
           target: length,
         },
       })
@@ -3551,11 +3547,11 @@ describe('searchScalars: cancel and early stop (SR-15)', () => {
       ).rejects.toThrow(RangeError);
     }
     await expect(
-      runSearch(quadProblem, {
+      invokeRuntime(runSearch, quadProblem, {
         grammar: quadGrammar,
         rng: createSeededRng(7),
         maxEvaluations: 10,
-        earlyStop: 'now' as unknown as ScalarSearchOptions['earlyStop'],
+        earlyStop: 'now',
       })
     ).rejects.toThrow(RangeError);
     await expect(

@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { maxFlow, minCut, hungarian, astar } from '../../src/index.js';
 
@@ -54,16 +55,15 @@ describe('graph optimization', () => {
     expect(r.path).toEqual([0, 1, 2]);
   });
   it('astar rejects a non-matrix adjacency (no infinite reconstruct loop)', () => {
-    expect(() => astar({ A: { B: 1 }, B: {} } as unknown as number[][], 0, 1, () => 0)).toThrow(
-      /adjacency/
-    );
+    expect(() => invokeRuntime(astar, { A: { B: 1 }, B: {} }, 0, 1, () => 0)).toThrow(/adjacency/);
     expect(() =>
-      astar(
+      invokeRuntime(
+        astar,
         [
           [0, 1],
           [0, 0],
         ],
-        'A' as unknown as number,
+        'A',
         1,
         () => 0
       )

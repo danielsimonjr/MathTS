@@ -11,7 +11,12 @@ const d: number = det([
 declare const matrix: DenseMatrix;
 const other: number | BigNumber | Complex = det(matrix);
 
-// @ts-expect-error a matrix determinant stays the scalar union
-const narrowed: number = det(matrix);
+type MustBeFalse<T extends false> = T;
+
+// a matrix determinant stays the scalar union
+const narrowed = det(matrix);
+export type DeterminantIsNotAlwaysNumber = MustBeFalse<
+  typeof narrowed extends number ? true : false
+>;
 
 export { d, other, narrowed };

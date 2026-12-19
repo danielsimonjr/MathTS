@@ -6,8 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { complex } from '../../src/index.js';
 
-type Fn = (...a: unknown[]) => { re: number; im: number };
-const cx = complex as unknown as Fn;
+const cx = complex;
 
 describe('complex(string) of functions (#1283)', () => {
   it('reads an exponent in the real part', () => {

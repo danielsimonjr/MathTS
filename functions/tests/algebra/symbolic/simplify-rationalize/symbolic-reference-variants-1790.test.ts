@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as functions from '../../../../src/index.js';
 import { derivative, parse, rationalize, simplify } from '../../../../src/index.js';
@@ -54,7 +55,7 @@ function ruleListFunctions(): { simplify: AnyFn; rationalize: AnyFn } {
   scope.equal = (a: unknown, b: unknown) =>
     a === undefined || b === undefined ? a === b : nativeEqual(a, b);
   const build = <F extends (deps: never) => unknown>(factory: F): AnyFn =>
-    (factory as unknown as (deps: Record<string, unknown>) => AnyFn)(scope);
+    invokeRuntime(factory, scope) as AnyFn;
   scope.simplify = build(factories.createRuleListSimplify);
   return {
     simplify: scope.simplify as AnyFn,
@@ -69,7 +70,7 @@ describe('#1790: derivative of acoth', () => {
   });
 
   it('agrees with a central difference', () => {
-    const slope = derivative('acoth(x)', 'x') as unknown as NodeLike;
+    const slope = derivative('acoth(x)', 'x') as NodeLike;
     const acoth = functions.acoth as (x: number) => number;
     for (const x of [1.5, 2, 3, -2.5]) {
       const h = 1e-6;
@@ -80,7 +81,7 @@ describe('#1790: derivative of acoth', () => {
   });
 
   it('applies the chain rule with the same sign', () => {
-    const slope = derivative('acoth(2 x)', 'x') as unknown as NodeLike;
+    const slope = derivative('acoth(2 x)', 'x') as NodeLike;
     expect(slope.evaluate({ x: 2 })).toBeCloseTo(2 / (1 - 16), 12);
   });
 });

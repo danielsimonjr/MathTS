@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { createScalarBuilder } from '@danielsimonjr/mathts-expression';
 import { Fraction, toSiDimensionVector, UnitParseError } from '@danielsimonjr/mathts-core';
@@ -164,8 +165,10 @@ describe('inferScalarDimension', () => {
   });
 
   it('throws TypeError when a dims entry is not length 7', () => {
-    const bad = [new Fraction(1n, 1n)] as unknown as RationalDimension;
-    expect(() => inferScalarDimension(scalar.symbol('x'), { x: bad })).toThrow(TypeError);
+    const bad = [new Fraction(1n, 1n)];
+    expect(() => invokeRuntime(inferScalarDimension, scalar.symbol('x'), { x: bad })).toThrow(
+      TypeError
+    );
   });
 });
 
@@ -523,7 +526,7 @@ describe('unitToRationalDimension', () => {
   });
 
   it('throws on a non-string unitName', () => {
-    expect(() => unitToRationalDimension(undefined as unknown as string)).toThrow(TypeError);
-    expect(() => unitToRationalDimension(42 as unknown as string)).toThrow(TypeError);
+    expect(() => invokeRuntime(unitToRationalDimension, undefined)).toThrow(TypeError);
+    expect(() => invokeRuntime(unitToRationalDimension, 42)).toThrow(TypeError);
   });
 });

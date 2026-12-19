@@ -139,8 +139,8 @@ describe('#1177: a division by a constant that is no power of 2', () => {
 describe('#1177: the factored canonical form belongs to the default rule set only', () => {
   // simplify applies the factored form only when the caller passes no rules or simplify.rules
   // itself. A copy of the default rules is a custom rule set and gives the mathjs 15.2.0 text.
-  const rules = (simplify as unknown as { rules: unknown[] }).rules;
-  const withRules = simplify as unknown as (input: string, rules: unknown[]) => unknown;
+  const rules = (simplify as { rules: unknown[] }).rules;
+  const withRules = simplify as (input: string, rules: unknown[]) => unknown;
   it('a copy of the default rules gives the mathjs text', () => {
     expect(String(withRules('(x+1)^2-1', rules.slice()))).toBe('(x + 1) ^ 2 - 1');
   });

@@ -66,7 +66,7 @@ export function countExportCalls<T>(
   // counted names with a counter wrapper.
   const clone: Record<string, unknown> = {};
   for (const key of Object.getOwnPropertyNames(real)) {
-    const value = (real as unknown as Record<string, unknown>)[key];
+    const value = Reflect.get(real, key);
     if (names.includes(key) && typeof value === 'function') {
       const fn = value as (...a: unknown[]) => unknown;
       clone[key] = (...args: unknown[]) => {
@@ -78,11 +78,11 @@ export function countExportCalls<T>(
     }
   }
   const getModule = wasmLoader.getModule.bind(wasmLoader);
-  (wasmLoader as unknown as { getModule: () => unknown }).getModule = () => clone;
+  (wasmLoader as { getModule: () => unknown }).getModule = () => clone;
   try {
     return { result: body(), counts };
   } finally {
-    (wasmLoader as unknown as { getModule: () => unknown }).getModule = getModule;
+    (wasmLoader as { getModule: () => unknown }).getModule = getModule;
   }
 }
 

@@ -13,7 +13,7 @@ import { BigNumber } from '@danielsimonjr/mathts-core';
 import * as f from '../../../src/index.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name] as AnyFn;
+const fn = (name: string): AnyFn => Reflect.get(f, name) as AnyFn;
 const call = (name: string, s: string): string => String(fn(name)(BigNumber.parse(s)));
 const same = (expected: string): string => String(BigNumber.parse(expected));
 

@@ -81,7 +81,7 @@ describe('equalScalar', () => {
   });
 
   it('null does not equal a number', () => {
-    expect(equalScalar(null as unknown as number, 0 as unknown as number)).toBe(false);
+    expect(equalScalar(null, 0)).toBe(false);
   });
 });
 
@@ -99,27 +99,23 @@ describe('unequal', () => {
   });
 
   it('null is unequal to 0', () => {
-    expect(unequal(0 as unknown as boolean, null as unknown as boolean)).toBe(true);
+    expect(unequal(0, null)).toBe(true);
   });
 
   it('null is equal to null', () => {
-    expect(unequal(null as unknown as boolean, null as unknown as boolean)).toBe(false);
+    expect(unequal(null, null)).toBe(false);
   });
 
   it('undefined is unequal to null', () => {
-    expect(unequal(undefined as unknown as boolean, null as unknown as boolean)).toBe(true);
+    expect(unequal(undefined, null)).toBe(true);
   });
 
   it('unequal Complex numbers', () => {
-    expect(
-      unequal(new Complex(1, 2) as unknown as boolean, new Complex(1, 3) as unknown as boolean)
-    ).toBe(true);
+    expect(unequal(new Complex(1, 2), new Complex(1, 3))).toBe(true);
   });
 
   it('equal Complex numbers returns false', () => {
-    expect(
-      unequal(new Complex(3, 4) as unknown as boolean, new Complex(3, 4) as unknown as boolean)
-    ).toBe(false);
+    expect(unequal(new Complex(3, 4), new Complex(3, 4))).toBe(false);
   });
 });
 
@@ -179,7 +175,7 @@ describe('deepEqual', () => {
   });
 
   it('array vs scalar returns false', () => {
-    expect(deepEqual([1], 1 as unknown as boolean[])).toBe(false);
+    expect(deepEqual([1], 1)).toBe(false);
   });
 
   it('empty arrays are deep equal', () => {
@@ -187,9 +183,7 @@ describe('deepEqual', () => {
   });
 
   it('equal Complex scalars', () => {
-    expect(
-      deepEqual(new Complex(1, 2) as unknown as number[], new Complex(1, 2) as unknown as number[])
-    ).toBe(true);
+    expect(deepEqual(new Complex(1, 2), new Complex(1, 2))).toBe(true);
   });
 });
 
@@ -361,9 +355,7 @@ describe('compareUnits', () => {
   });
 
   it('non-Unit throws', () => {
-    expect(() =>
-      compareUnits(42 as unknown as typeof makeUnit, 42 as unknown as typeof makeUnit)
-    ).toThrow();
+    expect(() => compareUnits(42, 42)).toThrow();
   });
 });
 

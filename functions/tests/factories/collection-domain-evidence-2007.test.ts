@@ -5,11 +5,11 @@
  * solver controls), not collection values to broadcast. Expression checks pin evaluator
  * boundaries for host objects instead of treating those boundaries as native gaps.
  */
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import * as native from '../../dist/index.js';
 
-type Api = Record<string, (...args: unknown[]) => unknown>;
-const api = native as unknown as Api;
+const api = native;
 
 const plain = (value: unknown): unknown => {
   if (Array.isArray(value)) return value.map(plain);
@@ -32,21 +32,21 @@ describe('native collection domain operands (#1873)', () => {
       ['5', '6'],
     ];
     for (const input of [source, api.matrix(source)]) {
-      const compiled = plain(api.compile(input)) as unknown[][];
+      const compiled = plain(invokeMethod(api, 'compile', input)) as unknown[][];
       expect(
         compiled.map((row) => row.map((node) => (node as { evaluate(): number }).evaluate()))
       ).toEqual([
         [3, 4],
         [5, 6],
       ]);
-      const parsed = plain(api.parse(input)) as unknown[][];
+      const parsed = plain(invokeMethod(api, 'parse', input)) as unknown[][];
       expect(
         parsed.map((row) => row.map((node) => (node as { evaluate(): number }).evaluate()))
       ).toEqual([
         [3, 4],
         [5, 6],
       ]);
-      expect(plain(api.evaluate(input))).toEqual([
+      expect(plain(invokeMethod(api, 'evaluate', input))).toEqual([
         [3, 4],
         [5, 6],
       ]);

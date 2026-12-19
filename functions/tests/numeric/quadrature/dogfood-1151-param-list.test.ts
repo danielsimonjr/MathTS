@@ -23,8 +23,8 @@ interface Mat {
   forEach(callback: unknown): void;
   toArray(): unknown[];
 }
-const mat = matrix as unknown as (data: unknown) => Mat;
-const spr = sparse as unknown as (data: unknown) => Mat;
+const mat = matrix as (data: unknown) => Mat;
+const spr = sparse as (data: unknown) => Mat;
 import { validateClosureSource } from '../../../src/typed/integration.js';
 
 /** The array of a result: a Matrix gives its array, an Array stays. */

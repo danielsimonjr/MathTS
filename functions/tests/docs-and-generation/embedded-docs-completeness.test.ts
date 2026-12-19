@@ -35,12 +35,12 @@ describe('embeddedDocs — wired and truthful', () => {
   });
 
   it('every documented FUNCTION exists in the functions surface (docs never lie)', () => {
-    const fns = F as unknown as Record<string, unknown>;
+    const fns = F;
     const missing: string[] = [];
     for (const [key, doc] of Object.entries(docs)) {
       const name = doc?.name ?? key;
       // constants/keywords/types documented in mathjs style are not functions
-      if (typeof fns[name] === 'function') continue;
+      if (typeof Reflect.get(fns, name) === 'function') continue;
       if (name in fns) continue; // constants (pi, e, …)
       // expression-language-only constructs (keywords, operators, classes)
       const expressionOnly = new Set([

@@ -1,3 +1,4 @@
+import { invokeRuntime, invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { Parser, parser, reviver, replacer, evaluate } from '../../src/index.js';
@@ -17,8 +18,8 @@ describe('native parser() is a Parser', () => {
   });
 
   it('has every mathjs Parser member', () => {
-    const p = parser() as unknown as Record<string, unknown>;
-    const oracle = mathjs.parser() as unknown as Record<string, unknown>;
+    const p = invokeRuntime(parser) as Record<string, unknown>;
+    const oracle = invokeMethod(mathjs, 'parser') as Record<string, unknown>;
     const members = new Set<string>();
     for (let o: object | null = Object.getPrototypeOf(oracle); o !== Object.prototype && o;) {
       for (const n of Object.getOwnPropertyNames(o)) if (n !== 'constructor') members.add(n);
@@ -104,7 +105,7 @@ describe('Parser JSON round trip (#1860)', () => {
     const p = parser({ unsafe: true });
     p.evaluate('y = 2');
     p.evaluate('f(x) = x^2 + y');
-    const json = p.toJSON() as unknown as Record<string, unknown>;
+    const json = p.toJSON() as Record<string, unknown>;
     expect(json.variables).toEqual({ y: 2 });
     expect(json.functions).toEqual({ f: 'f(x) = x ^ 2 + y' });
     const back = Parser.fromJSON(JSON.parse(JSON.stringify(p), reviver));
@@ -144,7 +145,7 @@ describe('Parser JSON round trip (#1860)', () => {
       /Undefined symbol parse/
     );
     expect(() =>
-      Parser.fromJSON({ variables: {}, functions: { f: 3 as unknown as string } })
+      Reflect.apply(Parser.fromJSON, Parser, [{ variables: {}, functions: { f: 3 } }])
     ).toThrow(TypeError);
   });
 

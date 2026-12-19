@@ -1,6 +1,7 @@
 /**
  * Dogfood relay G01 — complex promotion (#728, #729).
  */
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { Complex } from '@danielsimonjr/mathts-core';
 import {
@@ -38,7 +39,7 @@ describe('G01 #729 complex promotion (functions)', () => {
   });
 
   it("evaluate('log(-1)') promotes", () => {
-    const z = evaluate('log(-1)') as unknown as Complex;
+    const z = invokeRuntime(evaluate, 'log(-1)') as Complex;
     expect(z.im).toBeCloseTo(Math.PI, 12);
   });
 

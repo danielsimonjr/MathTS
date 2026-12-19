@@ -19,7 +19,8 @@ it('clamps and maps the logistic sigmoid over every matrix entry, including impl
         ],
       ],
     ] as const) {
-      for (const value of [actual, evaluate(expr, { m }) as unknown as DenseMatrix]) {
+      for (const value of [actual, evaluate(expr, { m })]) {
+        if (typeof value !== 'object' || value === null) throw new TypeError('Expected a matrix');
         expect(value.constructor).toBe(m.constructor);
         expect(value.toArray()).toEqual(expected);
       }

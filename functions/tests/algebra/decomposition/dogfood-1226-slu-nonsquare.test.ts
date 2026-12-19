@@ -7,6 +7,7 @@
  * throws its own solver RangeError (lstsq hint) before slu. Square input and the empty
  * factorization (#1209) are unchanged.
  */
+import { invokeMethod } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { slu as sluFn, lusolve as lusolveFn, sparse } from '../../../src/factories/index.js';
 
@@ -127,11 +128,11 @@ describe('#1226 slu of a non-square sparse matrix', () => {
     [0, 3],
   ])('an empty %ix%i matrix still returns the empty factorization (#1209)', (m, n) => {
     const a = sparse(m === 0 ? [] : Array.from({ length: m }, () => [] as number[]));
-    if (n > 0) (a as unknown as { resize(size: number[]): void }).resize([m, n]);
+    if (n > 0) (a as { resize(size: number[]): void }).resize([m, n]);
     const r = slu(a, 1, 1);
     const k = Math.min(m, n);
-    expect((r.L as unknown as { size(): number[] }).size()).toEqual([m, k]);
-    expect((r.U as unknown as { size(): number[] }).size()).toEqual([k, n]);
+    expect(invokeMethod(r.L, 'size')).toEqual([m, k]);
+    expect(invokeMethod(r.U, 'size')).toEqual([k, n]);
     expect(r.p).toEqual(Array.from({ length: m }, (_, i) => i));
     expect(r.q).toEqual(Array.from({ length: n }, (_, i) => i));
   });

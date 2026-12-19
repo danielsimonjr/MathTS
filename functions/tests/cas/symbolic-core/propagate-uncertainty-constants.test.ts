@@ -96,9 +96,9 @@ describe('propagateUncertainty accepts CODATA constants (#910)', () => {
 
   it('converts the uncertainty to the SI scale of a constant written in another unit', () => {
     // fermiCoupling is written in GeV^-2; its SI value is in J^-2.
-    const si = (fermiCoupling as unknown as { value: number }).value;
+    const si = (fermiCoupling as { value: number }).value;
     const shown = fermiCoupling.toNumeric() as number;
-    const unc = (fermiCoupling as unknown as { uncertainty: number }).uncertainty;
+    const unc = (fermiCoupling as { uncertainty: number }).uncertainty;
     const result = propagateUncertainty('g * 3', { g: fermiCoupling });
     expect(result.value / (3 * si)).toBeCloseTo(1, 12);
     expect(result.sigma / (3 * unc * (si / shown))).toBeCloseTo(1, 12);

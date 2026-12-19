@@ -11,6 +11,7 @@
  * Data: `B` and `D` are not exact on the subnormal grid. Integer data such as `[1, 3]` has exact
  * subnormal squares, so a test with it cannot fail.
  */
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { evaluate } from '../../src/index.js';
 import * as f from '../../src/index.js';
@@ -52,7 +53,7 @@ describe('#1280 std of numbers whose squared deviations are subnormal', () => {
     expect(rel(std([1e-160, 3e-160]), Math.SQRT2 * 1e-160)).toBeLessThan(EPS4);
   });
   it('typed array and matrix input', () => {
-    const m = (f as unknown as { matrix: AnyFn }).matrix([1e-160, 3e-160]);
+    const m = (f as { matrix: AnyFn }).matrix([1e-160, 3e-160]);
     expect(rel(std(new Float64Array([1e-160, 3e-160])), Math.SQRT2 * 1e-160)).toBeLessThan(EPS4);
     expect(rel(std(m), Math.SQRT2 * 1e-160)).toBeLessThan(EPS4);
   });
@@ -60,13 +61,14 @@ describe('#1280 std of numbers whose squared deviations are subnormal', () => {
     expect(rel(std([1e-160, 3e-160], 'uncorrected'), 1e-160)).toBeLessThan(EPS4);
   });
   it('dimension form', () => {
-    const r = std(
+    const r = invokeRuntime(
+      std,
       [
         [1e-160, 3e-160],
         [1e-160, 3e-160],
       ],
       1
-    ) as unknown as number[];
+    ) as number[];
     expect(rel(r[0], Math.SQRT2 * 1e-160)).toBeLessThan(EPS4);
     expect(rel(r[1], Math.SQRT2 * 1e-160)).toBeLessThan(EPS4);
   });
@@ -116,7 +118,7 @@ describe('#1280 corr and the factory 2-norm', () => {
     expect(rel(r, 69 / Math.sqrt(4788))).toBeLessThan(EPS4);
   });
   it('factory_norm(A, 2) (4.5e-4 before)', () => {
-    const A = (f as unknown as { matrix: AnyFn }).matrix(
+    const A = (f as { matrix: AnyFn }).matrix(
       [
         [1, 2],
         [0, 3],

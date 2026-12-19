@@ -1,3 +1,4 @@
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as native from '../../src/index.js';
@@ -5,7 +6,7 @@ import { chain, Chain } from '../../src/index.js';
 
 /** Call a chain method by name (the Chain instance type has a string index signature). */
 function step(value: unknown, method: string, ...args: unknown[]): unknown {
-  const c = chain(value) as unknown as Record<string, (...a: unknown[]) => { done(): unknown }>;
+  const c = chain(value) as Record<string, (...a: unknown[]) => { done(): unknown }>;
   return c[method](...args).done();
 }
 
@@ -30,15 +31,15 @@ describe('native chain proxies the factory functions', () => {
   });
 
   it('keeps the methods that existed before', () => {
-    const added = (chain(3) as unknown as Record<string, (...a: unknown[]) => unknown>).add(4);
+    const added = (chain(3) as Record<string, (...a: unknown[]) => unknown>).add(4);
     const doubled = (added as Record<string, (...a: unknown[]) => { done(): unknown }>).multiply(2);
     expect(doubled.done()).toBe(14);
   });
 
   it('has a method for every mathjs function, the type guards included', () => {
     chain(1);
-    const proto = Chain.prototype as unknown as Record<string, unknown>;
-    const oracle = mathjs.create(mathjs.all) as unknown as Record<string, unknown>;
+    const proto = Chain.prototype;
+    const oracle = invokeMethod(mathjs, 'create', mathjs.all) as Record<string, unknown>;
     // Instance machinery that stays on compat (#1823); native has no such function. mathjs
     // itself leaves out `isChain` (it collides with the chain's own flag).
     const decided = new Set([
@@ -85,7 +86,7 @@ describe('native chain proxies the factory functions', () => {
 
   it('does not chain classes, factory constructors or isChain', () => {
     chain(1);
-    const proto = Chain.prototype as unknown as Record<string, unknown>;
+    const proto = Chain.prototype;
     expect(Object.hasOwn(proto, 'Parser')).toBe(false);
     expect(Object.hasOwn(proto, 'createAdd')).toBe(false);
     expect(proto.isChain).toBe(true);
