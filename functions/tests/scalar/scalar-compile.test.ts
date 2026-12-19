@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 import { compileScalar } from '../../src/scalar/scalar-compile.js';
@@ -383,9 +384,9 @@ describe('compileScalar', () => {
         compileScalar(scalar.symbol('x'), { variables: ['x'], parameters: ['x'] })
       ).toThrow(/listed more than once/);
       expect(() =>
-        compileScalar(scalar.symbol('c'), {
+        invokeRuntime(compileScalar, scalar.symbol('c'), {
           variables: [],
-          constants: { c: '3' as unknown as number },
+          constants: { c: '3' },
         })
       ).toThrow(/not a number/);
       expect(() =>
@@ -401,30 +402,33 @@ describe('compileScalar', () => {
     });
 
     it('rejects non-ScalarNode inputs', () => {
-      expect(() => compileScalar('x+1' as unknown as ScalarNode, { variables: [] })).toThrow(
+      expect(() => invokeRuntime(compileScalar, 'x+1', { variables: [] })).toThrow(
         /not a ScalarNode/
       );
       expect(() =>
-        compileScalar(
+        invokeRuntime(
+          compileScalar,
           {
             kind: 'transcendental',
             fn: 'ln',
             arg: { kind: 'number', value: 1 },
-          } as unknown as ScalarNode,
+          },
           { variables: [] }
         )
       ).toThrow(/not a ScalarNode/);
       expect(() =>
-        compileScalar(
+        invokeRuntime(
+          compileScalar,
           {
             kind: 'abs',
             arg: { kind: 'number', value: -3 },
-          } as unknown as ScalarNode,
+          },
           { variables: [] }
         )
       ).toThrow(/not a ScalarNode/);
       expect(() =>
-        compileScalar(
+        invokeRuntime(
+          compileScalar,
           {
             kind: 'op',
             op: '+',
@@ -435,17 +439,18 @@ describe('compileScalar', () => {
                 arg: { kind: 'number', value: 1 },
               },
             ],
-          } as unknown as ScalarNode,
+          },
           { variables: [] }
         )
       ).toThrow(/not a ScalarNode/);
       expect(() =>
-        compileScalar(
+        invokeRuntime(
+          compileScalar,
           {
             kind: 'call',
             fn: 'nope',
             arg: { kind: 'number', value: 1 },
-          } as unknown as ScalarNode,
+          },
           { variables: [] }
         )
       ).toThrow(/unknown scalar function/);
@@ -471,9 +476,9 @@ describe('compileScalar', () => {
       expect(() => base.evaluate([Float64Array.of(1, 2), Float64Array.of(1)])).toThrow(
         /same length/
       );
-      expect(() =>
-        base.evaluate([Float64Array.of(1, 2), [1, 2] as unknown as Float64Array])
-      ).toThrow(/Float64Array/);
+      expect(() => Reflect.apply(base.evaluate, base, [[Float64Array.of(1, 2), [1, 2]]])).toThrow(
+        /Float64Array/
+      );
 
       const pNode = compileScalar(scalar.symbol('a'), { variables: [], parameters: ['a'] });
       expect(() => pNode.evaluate([])).toThrow(/expected 1 parameters, got 0/);

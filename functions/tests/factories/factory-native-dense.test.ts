@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as F from '../../src/factories/index.js';
 
-const fac = F as unknown as Record<string, (...a: unknown[]) => unknown>;
+const fac = F;
 const data = (): number[][] => [
   [1, -2],
   [3, -4],
@@ -41,7 +41,7 @@ const NAMES = [
 
 describe('a factory function takes a DenseMatrix of the matrix package', () => {
   it.each(NAMES)('%s gives the result of the nested array', (name) => {
-    const fn = fac[`factory_${name}`];
+    const fn = Reflect.get(fac, `factory_${name}`);
     expect(typeof fn).toBe('function');
     const want = plain(fn(data()));
     expect(plain(fn(native()))).toEqual(want);

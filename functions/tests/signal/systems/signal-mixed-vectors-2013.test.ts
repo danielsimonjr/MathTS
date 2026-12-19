@@ -24,7 +24,7 @@ it.each(['b', 'a', 'w'])('freqz accepts a boxed %s independently', (boxed) => {
   for (const result of [
     freqz(scope.b, scope.a, scope.w),
     evaluate('freqz(b,a,w)', scope),
-  ] as unknown as Response[]) {
+  ] as Response[]) {
     expect(result.w.size()).toEqual([4]);
     expect(result.h.size()).toEqual([4]);
     expect(result.w.toArray()).toEqual(bins);
@@ -40,7 +40,7 @@ it.each(['z', 'p'])('zpk2tf accepts a boxed %s independently', (boxed) => {
   const z = boxed === 'z' ? matrix([1]) : [1];
   const p = boxed === 'p' ? matrix([-1, 2]) : [-1, 2];
   // scipy.signal.zpk2tf([1], [-1,2], 2).
-  for (const result of [zpk2tf(z, p, 2), evaluate('zpk2tf(z,p,2)', { z, p })] as unknown as {
+  for (const result of [zpk2tf(z, p, 2), evaluate('zpk2tf(z,p,2)', { z, p })] as {
     re: number;
     im: number;
   }[][][]) {

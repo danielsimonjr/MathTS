@@ -13,7 +13,7 @@ interface Result {
   residual: number;
   converged: boolean;
 }
-const solve = (F as unknown as Record<string, (...args: unknown[]) => Result>).solveBoxLcp!;
+const solve = Reflect.get(F, 'solveBoxLcp')!;
 const INF = Number.POSITIVE_INFINITY;
 
 function mulberry32(seed: number): () => number {

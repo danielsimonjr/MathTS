@@ -11,8 +11,7 @@ import { BigNumber } from '@danielsimonjr/mathts-core';
 import * as f from '../../../src/index.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
-const zeta = (s: string): unknown =>
-  ((f as unknown as Record<string, AnyFn>).zeta as AnyFn)(BigNumber.parse(s));
+const zeta = (s: string): unknown => (Reflect.get(f, 'zeta') as AnyFn)(BigNumber.parse(s));
 
 afterEach(() => BigNumber.resetConfig());
 
@@ -35,7 +34,7 @@ describe('zeta of a non-integer BigNumber needs one ln for each prime term, not 
   // the table of prime powers calls it 26 times (25 primes up to 98, and 2^(1 - s)).
   it('calls ln at most 30 times at precision 64', () => {
     BigNumber.config({ precision: 64 });
-    const spy = vi.spyOn(BigNumber.prototype as unknown as { ln: () => unknown }, 'ln');
+    const spy = vi.spyOn(BigNumber.prototype, 'ln');
     try {
       zeta('0.5');
       expect(spy.mock.calls.length).toBeLessThanOrEqual(30);

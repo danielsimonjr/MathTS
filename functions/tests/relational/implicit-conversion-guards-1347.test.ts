@@ -1,3 +1,4 @@
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { all, create } from 'mathjs';
 import { describe, expect, it } from 'vitest';
@@ -34,7 +35,10 @@ describe('#1347 guarded conversions for mixed scalar arguments', () => {
 
   it('preserves the complex log path for negative mixed arguments', () => {
     const x = -0.123456789123456;
-    const expected = oracle.log(oracle.bignumber(2), x) as unknown as { re: number; im: number };
+    const expected = invokeMethod(oracle, 'log', oracle.bignumber(2), x) as {
+      re: number;
+      im: number;
+    };
     const actual = log(bignumber(2), x) as { re: number; im: number };
     expect(actual.re).toBeCloseTo(expected.re, 14);
     expect(actual.im).toBeCloseTo(expected.im, 14);

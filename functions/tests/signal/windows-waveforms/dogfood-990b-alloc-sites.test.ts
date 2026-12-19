@@ -211,9 +211,7 @@ describe('dogfood #990 allocation sites', () => {
     const at = (precision: number, n: number, k: number): string => {
       BigNumber.config({ precision });
       try {
-        return (
-          stirlingS2(bignumber(n), bignumber(k)) as unknown as { toFixed(): string }
-        ).toFixed();
+        return (stirlingS2(bignumber(n), bignumber(k)) as { toFixed(): string }).toFixed();
       } finally {
         BigNumber.config({ precision: 64 });
       }
@@ -248,12 +246,10 @@ describe('dogfood #990 allocation sites', () => {
   });
 
   it('BigNumber bellNumbers uses the Bell triangle', () => {
-    const b = (bellNumbers(bignumber(300)) as unknown as { toFixed(): string }).toFixed();
+    const b = (bellNumbers(bignumber(300)) as { toFixed(): string }).toFixed();
     expect(b).toHaveLength(454);
     expect(b.startsWith('95937171608392702773')).toBe(true);
-    expect((bellNumbers(bignumber(10)) as unknown as { toFixed(): string }).toFixed()).toBe(
-      '115975'
-    );
+    expect((bellNumbers(bignumber(10)) as { toFixed(): string }).toFixed()).toBe('115975');
     expect(bellNumbers(10)).toBe(115975);
   });
 

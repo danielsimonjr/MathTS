@@ -6,6 +6,10 @@ import {
   parseBunSummary,
   combineSummaries,
   DEFAULT_BATCHES,
+  DEFAULT_COVERAGE_BATCHES,
+  DEFAULT_COVERAGE_CONCURRENCY,
+  parseConcurrency,
+  runWithConcurrency,
 } from './bun-test-batches.mjs';
 
 const files = Array.from({ length: 20 }, (_, i) => `tests/f${String(i).padStart(2, '0')}.test.ts`);
@@ -107,4 +111,31 @@ test('combineSummaries: sums counts, and its line holds no skip line the skip pa
   );
   assert.doesNotMatch(line, /^\s*\d+ (skip|todo)\s*$/m);
   assert.doesNotMatch(line, /^\s*Ran \d+/m);
+});
+
+test('parseBatchCount: accepts a custom defaultCount for coverage runs', () => {
+  assert.equal(parseBatchCount(undefined, DEFAULT_COVERAGE_BATCHES), DEFAULT_COVERAGE_BATCHES);
+  assert.equal(parseBatchCount('4', DEFAULT_COVERAGE_BATCHES), 4);
+});
+
+test('parseConcurrency: unset gives default, positive int overrides, bad throws', () => {
+  assert.equal(parseConcurrency(undefined, DEFAULT_COVERAGE_CONCURRENCY), DEFAULT_COVERAGE_CONCURRENCY);
+  assert.equal(parseConcurrency(' 3 ', DEFAULT_COVERAGE_CONCURRENCY), 3);
+  for (const bad of ['0', '-1', 'abc', '65']) {
+    assert.throws(() => parseConcurrency(bad, 2), /COMPAT_TEST_CONCURRENCY/, bad);
+  }
+});
+
+test('runWithConcurrency: caps in-flight work and preserves input order', async () => {
+  let inFlight = 0;
+  let peak = 0;
+  const out = await runWithConcurrency([30, 10, 20, 5, 15], 2, async (ms, idx) => {
+    inFlight++;
+    if (inFlight > peak) peak = inFlight;
+    await new Promise((r) => setTimeout(r, ms));
+    inFlight--;
+    return `${idx}:${ms}`;
+  });
+  assert.equal(peak, 2);
+  assert.deepEqual(out, ['0:30', '1:10', '2:20', '3:5', '4:15']);
 });

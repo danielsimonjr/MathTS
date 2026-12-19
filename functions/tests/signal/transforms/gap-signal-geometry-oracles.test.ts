@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import {
   fft,
@@ -73,9 +74,7 @@ describe('voronoiDiagram — structure + guard', () => {
     expect(v.regions.length).toBe(3);
   });
   it('throws a clear error when bounds are missing/malformed', () => {
-    expect(() =>
-      voronoiDiagram([[1, 1]], undefined as unknown as [number, number, number, number])
-    ).toThrow(/bounds must be/);
+    expect(() => invokeRuntime(voronoiDiagram, [[1, 1]], undefined)).toThrow(/bounds must be/);
   });
 });
 

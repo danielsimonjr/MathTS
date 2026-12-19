@@ -165,13 +165,13 @@ type LazyFactory = FactoryFunction<(...args: unknown[]) => unknown>;
 
 /** A barrel export, narrowed to the mathjs factory shape (asserted by the first test). */
 function lazyFactory(name: string): LazyFactory {
-  return (functions as unknown as Record<string, LazyFactory>)[name];
+  return Reflect.get(functions, name);
 }
 
 describe('G12 functions export surface (#1567, #1568, #1570)', () => {
   it('exports the canonical error and matrix-helper classes (#1567)', () => {
     for (const name of CLASSES) {
-      const value = (functions as unknown as Record<string, unknown>)[name];
+      const value = (functions as Record<string, unknown>)[name];
       expect(value, `${name} must be exported from @danielsimonjr/mathts-functions`).toBeDefined();
       expect(typeof value, `${name} must be a class`).toBe('function');
     }
@@ -196,16 +196,16 @@ describe('G12 functions export surface (#1567, #1568, #1570)', () => {
   });
 
   it('each create* carries the mathjs factory metadata (#1821)', () => {
-    const oracle = mathjs as unknown as Record<string, { fn: string; dependencies: string[] }>;
+    const oracle = mathjs;
     for (const [name, constructed] of A2_FACTORIES) {
       const factory = lazyFactory(name);
-      expect(factory.fn, `${name}.fn`).toBe(oracle[name].fn);
+      expect(factory.fn, `${name}.fn`).toBe(Reflect.get(oracle, name).fn);
       expect(`factory_${factory.fn}`, `${name}.fn names ${constructed}`).toBe(constructed);
       const dependencies = factory.dependencies;
       expect(Array.isArray(dependencies), `${name}.dependencies`).toBe(true);
       expect(dependencies.length, `${name}.dependencies`).toBeGreaterThan(0);
       for (const dependency of dependencies) expect(typeof dependency).toBe('string');
-      const expected = [...oracle[name].dependencies].sort();
+      const expected = [...Reflect.get(oracle, name).dependencies].sort();
       if (DEPENDENCY_DIFFS.has(name)) {
         expect(dependencies, `${name} is listed in DEPENDENCY_DIFFS`).not.toEqual(expected);
       } else {
@@ -241,10 +241,7 @@ describe('G12 functions export surface (#1567, #1568, #1570)', () => {
   });
 
   it('the create* factories are the ones compat hands out, except the mathjs variants', () => {
-    const compat = factory_compatBridge.compatFactoryExports() as unknown as Record<
-      string,
-      unknown
-    >;
+    const compat = factory_compatBridge.compatFactoryExports() as Record<string, unknown>;
     for (const [name] of A2_FACTORIES) {
       expect(typeof compat[name], `compat ${name}`).toBe('function');
       if (COMPAT_VARIANTS.has(name)) {

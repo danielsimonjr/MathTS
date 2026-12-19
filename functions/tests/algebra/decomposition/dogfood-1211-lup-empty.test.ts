@@ -16,7 +16,7 @@ type R = { L: unknown; U: unknown; p: number[] };
 const lup = lupFn as (x: unknown) => R;
 
 function sizes(x: unknown): [number[], number[]] {
-  const r = lup(x) as unknown as { L: M; U: M };
+  const r = lup(x) as { L: M; U: M };
   return [r.L.size(), r.U.size()];
 }
 
@@ -41,7 +41,7 @@ describe('#1211 lup of an empty matrix', () => {
   });
 
   it('DenseMatrix matrix([[]]) gives L 1 x 0 and U 0 x 0 that keep their Array shape', () => {
-    const r = lup(matrix([[]])) as unknown as { L: M; U: M; p: number[] };
+    const r = lup(matrix([[]])) as { L: M; U: M; p: number[] };
     expect(r.L.size()).toEqual([1, 0]);
     expect(r.U.size()).toEqual([0, 0]);
     expect(r.L.valueOf()).toEqual([[]]);
@@ -50,7 +50,7 @@ describe('#1211 lup of an empty matrix', () => {
   });
 
   it('DenseMatrix 3 x 0 keeps the row count of L in valueOf', () => {
-    const r = lup(zeros(3, 0)) as unknown as { L: M; U: M; p: number[] };
+    const r = lup(zeros(3, 0)) as { L: M; U: M; p: number[] };
     expect(r.L.size()).toEqual([3, 0]);
     expect(r.U.size()).toEqual([0, 0]);
     expect(r.L.valueOf()).toEqual([[], [], []]);

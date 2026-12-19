@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
@@ -22,10 +23,8 @@ it.each(Object.entries({ softmax, cumprod, cummax, cummin, cumtrapz }))(
       [SparseMatrix.fromDense(DenseMatrix.fromArray([[2], [-1], [3]])), expected.map((v) => [v])],
       [matrix(samples), expected],
     ] as const) {
-      for (const result of [
-        scan(input),
-        evaluate(name + '(y)', { y: input }) as unknown as DenseMatrix,
-      ]) {
+      for (const result of [scan(input), evaluate(name + '(y)', { y: input })]) {
+        if (typeof result !== 'object' || result === null) throw new TypeError('Expected a matrix');
         expect(result.constructor).toBe(input.constructor);
         expect(result.toArray()).toEqual(data);
       }
@@ -41,6 +40,6 @@ it('uses matrix abscissae and returns a scalar log-sum-exp', () => {
 });
 
 it('logsumexp rejects a scalar NaN and propagates a NaN sample', () => {
-  expect(() => logsumexp(NaN as unknown as number[])).toThrow(TypeError);
+  expect(() => invokeRuntime(logsumexp, NaN)).toThrow(TypeError);
   expect(logsumexp([1, NaN, 2])).toBeNaN();
 });

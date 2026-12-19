@@ -8,8 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { freqz, matrix, zeros } from '../../../src/index.js';
 
-type Fz = (b: unknown, a: unknown, w?: unknown) => { h: unknown; w: unknown };
-const fz = freqz as unknown as Fz;
+const fz = freqz;
 
 describe('freqz refuses a coefficient argument that is not a vector', () => {
   it('a 0 x 3 and a 3 x 0 matrix throw a RangeError that shows the size', () => {

@@ -4,6 +4,7 @@
  * rule of mathjs (`implicitNumber`, #1003): a string that is not a number throws the `Error` of the
  * typed conversion, an object throws a `TypeError`, and `true` and a numeric string convert.
  */
+import { invokeMethod } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as matrixPkg from '@danielsimonjr/mathts-matrix';
 import { qr } from '../../../src/index.js';
@@ -12,13 +13,13 @@ const math = { ...matrixPkg, qr };
 
 type Call = (a: unknown) => unknown;
 const SURFACES: Record<string, Call> = {
-  qrPivoted: math.qrPivoted as unknown as Call,
-  svd: math.svd as unknown as Call,
-  lq: math.lq as unknown as Call,
-  rq: math.rq as unknown as Call,
-  ql: math.ql as unknown as Call,
-  eigvals: math.eigvals as unknown as Call,
-  lstsq: (a) => (math.lstsq as unknown as (a: unknown, b: number[]) => unknown)(a, [1, 2]),
+  qrPivoted: (input) => invokeMethod(math, 'qrPivoted', input),
+  svd: (input) => invokeMethod(math, 'svd', input),
+  lq: (input) => invokeMethod(math, 'lq', input),
+  rq: (input) => invokeMethod(math, 'rq', input),
+  ql: (input) => invokeMethod(math, 'ql', input),
+  eigvals: (input) => invokeMethod(math, 'eigvals', input),
+  lstsq: (a) => invokeMethod(math, 'lstsq', a, [1, 2]),
 };
 
 describe('F1: entries of the re-exported matrix decompositions', () => {

@@ -11,8 +11,7 @@ import { BigNumber } from '@danielsimonjr/mathts-core';
 import * as f from '../../../src/index.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
-const zeta = (s: string): unknown =>
-  ((f as unknown as Record<string, AnyFn>).zeta as AnyFn)(BigNumber.parse(s));
+const zeta = (s: string): unknown => (Reflect.get(f, 'zeta') as AnyFn)(BigNumber.parse(s));
 const eq = (actual: unknown, literal: string): void => {
   expect(actual).toBeInstanceOf(BigNumber);
   expect(String(actual)).toBe(String(BigNumber.parse(literal)));

@@ -20,6 +20,7 @@
  * The test is skipped when no AS artifact is present (e.g. AS not built).
  */
 
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -102,7 +103,7 @@ function ref(op: WasmElementwiseOp): ((x: number) => number) | null {
     case 'erfc':
       return null; // covered by diff-special; here we assert finite-ness only
     default:
-      return (Math as unknown as Record<string, (x: number) => number>)[op] ?? null;
+      return Reflect.get(Math, op) ?? null;
   }
 }
 
@@ -119,7 +120,7 @@ describeIfAS('elementwise AS pointer-kernel dispatch (Phase 3a)', () => {
   });
 
   it('loaded the AS binary (array_sin_ptr + __new present, simd_sin_array absent)', () => {
-    const mod = wasmLoader.getModule() as unknown as Record<string, unknown>;
+    const mod = invokeMethod(wasmLoader, 'getModule') as Record<string, unknown>;
     expect(mod).not.toBeNull();
     expect(typeof mod.array_sin_ptr).toBe('function');
     expect(typeof mod.simd_sin_array).not.toBe('function'); // legacy name — gone
@@ -128,7 +129,7 @@ describeIfAS('elementwise AS pointer-kernel dispatch (Phase 3a)', () => {
 
   it('routes every accelerated op to array_<op>_ptr and matches JS (not JS-fallback null)', () => {
     const n = Math.max(WASM_ELEMENTWISE_THRESHOLD, 2048);
-    const mod = wasmLoader.getModule() as unknown as Record<string, unknown>;
+    const mod = invokeMethod(wasmLoader, 'getModule') as Record<string, unknown>;
     for (const op of WASM_ELEMENTWISE_OPS) {
       expect(typeof mod[`array_${op}_ptr`], `${op}: AS kernel exported`).toBe('function');
       const xs = new Float64Array(n);
@@ -184,7 +185,7 @@ describeIfAS('elementwise AS pointer-kernel dispatch (Phase 3a)', () => {
       expect(got, `[${chain.join('->')}]: should execute AS kernels, not null`).not.toBeNull();
       const want = Float64Array.from(input);
       for (const op of chain) {
-        const f = (Math as unknown as Record<string, (x: number) => number>)[op];
+        const f = Reflect.get(Math, op);
         for (let i = 0; i < want.length; i++) want[i] = f(want[i]);
       }
       let maxRel = 0;
@@ -225,7 +226,7 @@ describeIfDist('functions WASM loader default backend (Phase 3a cutover)', () =>
     delete process.env.MATHTS_WASM_BACKEND;
     wasmLoader.reset();
     resetScratch();
-    const mod = (await wasmLoader.load()) as unknown as Record<string, unknown>;
+    const mod = (await invokeMethod(wasmLoader, 'load')) as Record<string, unknown>;
     expect(typeof mod.array_sin_ptr).toBe('function'); // AS sentinel
     expect(typeof mod.simd_sin_array).not.toBe('function'); // not the legacy pointer binary
   });
