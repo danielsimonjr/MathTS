@@ -584,7 +584,15 @@ export function solveParameterDimensions(
     // defineProperty, not assignment: a parameter named `__proto__` must become
     // an own key rather than replace the prototype of the result.
     Object.defineProperty(solved, parameters[j], {
-      value: valuesByComponent.map((values) => values[j]) as unknown as RationalDimension,
+      value: [
+        valuesByComponent[0][j],
+        valuesByComponent[1][j],
+        valuesByComponent[2][j],
+        valuesByComponent[3][j],
+        valuesByComponent[4][j],
+        valuesByComponent[5][j],
+        valuesByComponent[6][j],
+      ] satisfies RationalDimension,
       enumerable: true,
       writable: true,
       configurable: true,

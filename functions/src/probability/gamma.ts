@@ -362,7 +362,7 @@ export const createSelectedGamma = /* #__PURE__ */ factory(
   name,
   [...dependencies, 'config'],
   (deps: GammaDependencies & { config: { precision?: number } }) => {
-    const gamma = createGamma({ ...deps }) as unknown as {
+    const gamma = createGamma({ ...deps }) as {
       signatures: Record<string, (...args: unknown[]) => unknown>;
     };
     const bigGamma = gamma.signatures.BigNumber;

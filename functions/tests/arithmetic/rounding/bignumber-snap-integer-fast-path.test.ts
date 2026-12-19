@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../runtime-dispatch.js';
 /**
  * `floor`, `ceil` and `fix` of a BigNumber snap to the nearest integer within the live tolerance.
  * An integer BigNumber is its own floor and ceiling, so it takes no rounding and no config read.
@@ -7,8 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import * as math from '../../../src/index.js';
 
-type Fn = (...a: unknown[]) => unknown;
-const mt = math as unknown as Record<string, Fn>;
+const mt = runtimeFunctions(math);
 const big = (s: string): unknown => mt.bignumber(s);
 
 /** Counts the calls of `toDecimalPlaces` on the BigNumber class while `run` executes. */

@@ -1,3 +1,4 @@
+import { invoke } from '../../arithmetic/runtime-dispatch.js';
 import { expect, it } from 'vitest';
 import { bignumber, diag, evaluate, runWithConfig } from '../../../dist/index.js';
 
@@ -8,7 +9,7 @@ it('fills offset decimal diagonals with exact decimal zeros', () => {
       [0, 3, 3],
       [1, 3, 4],
     ]) {
-      const m = evaluate('diag(1:3, k)', { k: offset }) as unknown as { toArray(): unknown[][] };
+      const m = invoke(evaluate, 'diag(1:3, k)', { k: offset }) as { toArray(): unknown[][] };
       const values = m.toArray();
       expect(values).toHaveLength(rows);
       values.forEach((row, i) => {

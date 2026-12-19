@@ -312,7 +312,7 @@ function trapezoidalIntegral(
 export const trapz = mathTyped('trapz', {
   any: trapezoidalIntegral,
   'any, any': trapezoidalIntegral,
-}) as unknown as typeof trapezoidalIntegral;
+}) as typeof trapezoidalIntegral;
 
 /**
  * Numerical integration using the trapezoidal rule over a Float64Array.

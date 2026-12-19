@@ -1,3 +1,4 @@
+import { invoke } from '../../arithmetic/runtime-dispatch.js';
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { matrix, pinv, sparse, zeros } from '../../../src/index.js';
@@ -30,9 +31,7 @@ describe('pinv keeps the container (mathjs 15.2.0)', () => {
     close(r.toArray(), INV);
   });
   it('a public CSR SparseMatrix gives a SparseMatrix', () => {
-    const r = pinv(
-      SparseMatrix.fromDense(DenseMatrix.fromArray(A)) as never
-    ) as unknown as SparseMatrix;
+    const r = invoke(pinv, SparseMatrix.fromDense(DenseMatrix.fromArray(A))) as SparseMatrix;
     expect(r instanceof SparseMatrix).toBe(true);
     close(r.toArray() as number[][], INV);
   });
@@ -48,7 +47,7 @@ describe('pinv keeps the container (mathjs 15.2.0)', () => {
     }
   });
   it('the pseudo-inverse of a boxed 3 x 0 matrix is a 0 x 3 matrix', () => {
-    expect(size(pinv(zeros(3, 0) as never))).toEqual([0, 3]);
+    expect(size(pinv(zeros(3, 0)))).toEqual([0, 3]);
   });
 });
 
@@ -57,20 +56,20 @@ describe('pinv keeps the container (mathjs 15.2.0)', () => {
 // the #1278 TypeError. A 1-D boxed matrix was read as one row and its result stayed n x 1.
 describe('pinv takes the shape from the size of the argument (mathjs 15.2.0)', () => {
   it('pinv([]) is [] (mathjs [])', () => {
-    expect(pinv([] as never)).toEqual([]);
+    expect(pinv([])).toEqual([]);
   });
   it('pinv([[]]) is [] (a 1 x 0 matrix gives 0 x 1; mathjs throws on the transpose)', () => {
-    expect(pinv([[]] as never)).toEqual([]);
+    expect(pinv([[]])).toEqual([]);
   });
   it('a 1-D matrix gives a 1-D matrix of the same length', () => {
-    expect(size(pinv(matrix([3, 4]) as never))).toEqual([2]);
-    const r = (pinv(matrix([3, 4]) as never) as unknown as { toArray(): number[] }).toArray();
+    expect(size(pinv(matrix([3, 4])))).toEqual([2]);
+    const r = (invoke(pinv, matrix([3, 4])) as { toArray(): number[] }).toArray();
     expect(r[0]).toBeCloseTo(0.12, 12);
     expect(r[1]).toBeCloseTo(0.16, 12);
-    expect(size(pinv(matrix([]) as never))).toEqual([0]);
+    expect(size(pinv(matrix([])))).toEqual([0]);
   });
   it('a 1-D Array keeps its vector result', () => {
-    const r = pinv([3, 4] as never) as unknown as number[];
+    const r = invoke(pinv, [3, 4]) as number[];
     expect(r.length).toBe(2);
     expect(r[0]).toBeCloseTo(0.12, 12);
   });

@@ -1,3 +1,4 @@
+import { invoke } from '../../runtime-dispatch.js';
 /**
  * #1092, #1273 (dense row): `matrix()` of a ragged nested array.
  *
@@ -12,9 +13,9 @@ import * as math from '../../../../src/index.js';
 import { BridgeDenseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 type Fn = (...a: unknown[]) => unknown;
-const matrix = math.matrix as unknown as Fn;
-const mjMatrix = mathjs.matrix as unknown as Fn;
-const evaluate = math.evaluate as unknown as Fn;
+const matrix = math.matrix as Fn;
+const mjMatrix = mathjs.matrix as Fn;
+const evaluate = math.evaluate as Fn;
 
 function thrown(fn: () => unknown): Error | undefined {
   try {
@@ -56,7 +57,7 @@ describe('#1092 matrix() rejects a ragged nested array like mathjs', () => {
   });
 
   it('fft of a ragged matrix throws the RangeError, not a multiplyScalar TypeError', () => {
-    const fft = math.fft as unknown as Fn;
+    const fft = math.fft as Fn;
     const e = thrown(() => fft(matrix([[1], []])));
     expect(e).toBeInstanceOf(RangeError);
     expect(e!.message).toBe('Dimension mismatch (0 != 1)');
@@ -107,15 +108,15 @@ describe('#1092 valid shapes are unchanged', () => {
       [5, 6],
       [7, 8],
     ]) as BridgeDenseMatrix;
-    expect(((math.add as unknown as Fn)(a, b) as BridgeDenseMatrix).toArray()).toEqual([
+    expect(((math.add as Fn)(a, b) as BridgeDenseMatrix).toArray()).toEqual([
       [6, 8],
       [10, 12],
     ]);
-    expect(((math.multiply as unknown as Fn)(a, b) as BridgeDenseMatrix).toArray()).toEqual([
+    expect(((math.multiply as Fn)(a, b) as BridgeDenseMatrix).toArray()).toEqual([
       [19, 22],
       [43, 50],
     ]);
-    expect(((math.transpose as unknown as Fn)(a) as BridgeDenseMatrix).toArray()).toEqual([
+    expect(((math.transpose as Fn)(a) as BridgeDenseMatrix).toArray()).toEqual([
       [1, 3],
       [2, 4],
     ]);
@@ -174,7 +175,7 @@ describe('#1092 validation cost: only user data is validated', () => {
    * skips `Array.isArray` for a number) cannot blind it.
    */
   function validationCalls(fn: () => unknown): number {
-    const klass = BridgeDenseMatrix as unknown as {
+    const klass = BridgeDenseMatrix as {
       _validateRows: (...args: unknown[]) => unknown;
     };
     const original = klass._validateRows;
@@ -198,8 +199,8 @@ describe('#1092 validation cost: only user data is validated', () => {
   it('add and multiply of two bridge matrices do not validate their result', () => {
     const a = matrix(rows(0)) as BridgeDenseMatrix;
     const b = matrix(rows(1)) as BridgeDenseMatrix;
-    const add = math.add as unknown as Fn;
-    const multiply = math.multiply as unknown as Fn;
+    const add = math.add as Fn;
+    const multiply = math.multiply as Fn;
     // Warm both paths, so a one-time lazy setup is not counted.
     add(a, b);
     multiply(a, b);
@@ -210,9 +211,9 @@ describe('#1092 validation cost: only user data is validated', () => {
 
 describe('matrix({ data, size }) checks that the data has the size', () => {
   it('throws for data that does not have the size, as mathjs', () => {
-    const bad = () => math.matrix({ data: [[1, 2]], size: [2, 2] } as never);
+    const bad = () => math.matrix({ data: [[1, 2]], size: [2, 2] });
     expect(bad).toThrow(RangeError);
-    expect(() => mathjs.matrix({ data: [[1, 2]], size: [2, 2] } as never)).toThrow();
+    expect(() => invoke(mathjs.matrix, { data: [[1, 2]], size: [2, 2] })).toThrow();
   });
   it('accepts data that has the size', () => {
     const m = math.matrix({
@@ -221,7 +222,7 @@ describe('matrix({ data, size }) checks that the data has the size', () => {
         [3, 4],
       ],
       size: [2, 2],
-    } as never) as BridgeDenseMatrix;
+    }) as BridgeDenseMatrix;
     expect(m.toArray()).toEqual([
       [1, 2],
       [3, 4],

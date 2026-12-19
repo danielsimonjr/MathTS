@@ -1,5 +1,6 @@
+import { isConstantNode } from './simplify/guards.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
-import { isConstantNode, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   isExactPolynomialIdentity,
   isSyntacticPolynomialIdentity,
@@ -7,9 +8,6 @@ import {
 import type { MathNode } from './node-types.js';
 
 // Type definitions for symbolicEqual
-interface ConstantNodeType extends MathNode {
-  value: unknown;
-}
 
 interface OperatorNodeConstructor {
   new (op: string, fn: string, args: MathNode[]): MathNode;
@@ -86,7 +84,7 @@ export const createSymbolicEqual = /* #__PURE__ */ factory(
       // An empty scope with the DEFAULT rules (`simplify`'s `Node, Map, Object` form). An empty
       // rule ARRAY, which this once passed, applies no rule at all, so every pair compared false.
       const simplified = simplify(diff, new Map(), options);
-      return isConstantNode(simplified) && !(simplified as unknown as ConstantNodeType).value;
+      return isConstantNode(simplified) && !simplified.value;
     }
 
     return typed(name, {

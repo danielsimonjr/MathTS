@@ -1,3 +1,4 @@
+import { invoke } from '../../runtime-dispatch.js';
 /**
  * Dogfood relay: #1117 (Fraction to BigNumber kept 16 digits), #1119 (bignumber() argument
  * handling), #1120 (solveODE RK23 with BigNumber input accepted a whole-interval first step).
@@ -23,7 +24,7 @@ import {
   unit,
 } from '@danielsimonjr/mathts-functions';
 
-const bn = (s: string | number) => bignumber(s as never) as unknown as BigNumber;
+const bn = (s: string | number) => bignumber(s) as BigNumber;
 const near = (x: unknown, exact: string, tol = '1e-60') =>
   expect(
     (x as BigNumber).subtract(BigNumber.parse(exact)).abs().compareTo(BigNumber.parse(tol))
@@ -31,36 +32,37 @@ const near = (x: unknown, exact: string, tol = '1e-60') =>
 
 describe('#1117 Fraction converts to BigNumber at the configured precision', () => {
   it('add(fraction(1,3), bignumber(1)) keeps 64 digits', () => {
-    const r = add(fraction(1, 3) as never, bn(1) as never) as unknown as BigNumber;
+    const r = invoke(add, fraction(1, 3), bn(1)) as BigNumber;
     near(r, '1.' + '3'.repeat(70));
   });
   it('a negative fraction keeps its sign', () => {
-    const r = add(fraction(-1, 3) as never, bn(1) as never) as unknown as BigNumber;
+    const r = invoke(add, fraction(-1, 3), bn(1)) as BigNumber;
     near(r, '0.' + '6'.repeat(64));
-    const s = add(bn(1) as never, fraction(-1, 3) as never) as unknown as BigNumber;
+    const s = invoke(add, bn(1), fraction(-1, 3)) as BigNumber;
     near(s, '0.' + '6'.repeat(64));
   });
   it('the conversion follows the configured precision', () => {
     const saved = BigNumber.config().precision;
     try {
       BigNumber.config({ precision: 20 });
-      const r = add(fraction(1, 3) as never, bn(1) as never) as unknown as BigNumber;
+      const r = invoke(add, fraction(1, 3), bn(1)) as BigNumber;
       near(r, '1.' + '3'.repeat(40), '1e-19');
     } finally {
       BigNumber.config({ precision: saved });
     }
   });
   it('quantileSeq of fractions with a BigNumber count gives exact outer quantiles', () => {
-    const q = quantileSeq(
-      [fraction(1, 3), fraction(2, 3), fraction(1)] as never,
-      bn(3) as never
-    ) as unknown as BigNumber[];
+    const q = invoke(
+      quantileSeq,
+      [fraction(1, 3), fraction(2, 3), fraction(1)],
+      bn(3)
+    ) as BigNumber[];
     near(q[0], '0.5');
     near(q[1], '0.' + '6'.repeat(70));
     near(q[2], '0.' + '8333333333333333333333333333333333333333333333333333333333333333333333');
   });
   it('a Fraction in a number context stays a number', () => {
-    expect((add(fraction(1, 3) as never, 1 as never) as unknown) instanceof Fraction).toBe(true);
+    expect((add(fraction(1, 3), 1) as unknown) instanceof Fraction).toBe(true);
   });
 });
 
@@ -117,11 +119,11 @@ describe('#1120 solveODE RK23 and RK45 with BigNumber input', () => {
   // The invariant: a BigNumber input takes the steps of the number path. The first-step guess is
   // one function for both, so the step count is equal and the result agrees to double precision.
   type Sol = { t: unknown[]; y: unknown[] };
-  const f = (_t: unknown, y: unknown) => unaryMinus(y as never);
-  const fNum = ((_t: number, y: number) => -y) as never;
+  const f = (_t: unknown, y: unknown) => unaryMinus(y);
+  const fNum = (_t: number, y: number) => -y;
   const last = (r: Sol) => Number(String(r.y[r.y.length - 1]));
   const solve = (fn: unknown, tspan: unknown, y0: unknown, method: string) =>
-    solveODE(fn as never, tspan as never, y0 as never, { method } as never) as unknown as Sol;
+    solveODE(fn, tspan, y0, { method }) as Sol;
   for (const method of ['RK23', 'RK45'] as const) {
     it(`${method}: the number path tracks analytic decay`, () => {
       const r = solve(fNum, [0, 1], 1, method);
@@ -153,9 +155,9 @@ describe('#1120 solveODE RK23 and RK45 with BigNumber input', () => {
 
 describe('#1120 review: a BigNumber state rounds to precision and large states start finite', () => {
   type Sol = { t: unknown[]; y: unknown[] };
-  const f = (_t: unknown, y: unknown) => unaryMinus(y as never);
+  const f = (_t: unknown, y: unknown) => unaryMinus(y);
   const solve = (fn: unknown, y0: unknown, options: Record<string, unknown>) =>
-    solveODE(fn as never, [0, 1] as never, y0 as never, options as never) as unknown as Sol;
+    solveODE(fn, [0, 1], y0, options) as Sol;
   it('RK23 with bignumber(1): every accepted y keeps at most precision + 3 characters', () => {
     // BigNumber add keeps every digit (#1118); without the rounding y(1) had 10205 characters.
     const r = solve(f, bn(1), { method: 'RK23' });
@@ -171,7 +173,7 @@ describe('#1120 review: a BigNumber state rounds to precision and large states s
     const limit = 16 * BigNumber.config().precision;
     const guarded = (_t: unknown, y: unknown) => {
       if (String(y).length > limit) throw new Error(`the state has ${String(y).length} characters`);
-      return unaryMinus(y as never);
+      return unaryMinus(y);
     };
     const r = solve(guarded, bn('1e2'), { method: 'RK23' });
     const numberResult = solve((_t: number, y: number) => -y, 100, { method: 'RK23' });
@@ -197,12 +199,7 @@ describe('#1120 review: a BigNumber state rounds to precision and large states s
     const h0 = 0.01 * (rms([10, 5]) / rms(lotka(0, [10, 5])));
     expect(h0).toBe(0.002258769757263128);
     for (const method of ['RK45', 'Rosenbrock', 'RODAS']) {
-      const r = solveODE(
-        lotka as never,
-        [0, 7] as never,
-        [10, 5] as never,
-        { method } as never
-      ) as {
+      const r = solveODE(lotka, [0, 7], [10, 5], { method }) as {
         t: number[];
       };
       expect(r.t[1]).toBe(h0);
@@ -217,7 +214,7 @@ describe('#1120 review: a BigNumber state rounds to precision and large states s
         // The squares of the RMS norm overflowed, so h0 was NaN and f was called with t = NaN.
         const g = (t: unknown, y: unknown) => {
           if (Number.isNaN(Number(String(t)))) throw new Error('f called with t = NaN');
-          return unaryMinus(y as never);
+          return unaryMinus(y);
         };
         const r = solve(g, y0, { method, tol: 1e157 });
         expect(Number(String(r.t[1]))).toBeGreaterThan(0);
@@ -256,20 +253,21 @@ describe('#1119 review: bignumber() extra arguments and radix strings', () => {
     const strs = (v: unknown) =>
       ((v as { toArray?: () => unknown[] }).toArray?.() ?? (v as unknown[])).flat().map(String);
     const isBig = (v: unknown) => v instanceof BigNumber;
-    const fromMap = map([1, 2] as never, bignumber as never) as unknown as unknown[];
+    const fromMap = invoke(map, [1, 2], bignumber) as unknown[];
     expect(fromMap.every(isBig)).toBe(true);
     expect(strs(fromMap)).toEqual(['1', '2']);
-    expect(strs(map(matrix([1, 2]) as never, bignumber as never))).toEqual(['1', '2']);
-    expect(
-      strs((matrix([1, 2]) as unknown as { map(f: unknown): unknown }).map(bignumber))
-    ).toEqual(['1', '2']);
+    expect(strs(map(matrix([1, 2]), bignumber))).toEqual(['1', '2']);
+    expect(strs((matrix([1, 2]) as { map(f: unknown): unknown }).map(bignumber))).toEqual([
+      '1',
+      '2',
+    ]);
     const sp = sparse([
       [1, 0],
       [0, 2],
-    ] as never) as unknown as { map(f: unknown): unknown };
+    ]) as { map(f: unknown): unknown };
     expect(strs(sp.map(bignumber))).toEqual(['1', '0', '0', '2']);
-    expect(strs(filter([1, 0] as never, bignumber as never))).toEqual(['1', '0']);
-    expect(() => forEach([1, 4] as never, bignumber as never)).not.toThrow();
+    expect(strs(filter([1, 0], bignumber))).toEqual(['1', '0']);
+    expect(() => forEach([1, 4], bignumber)).not.toThrow();
     expect(strs(evaluate('map([1, 2], bignumber)'))).toEqual(['1', '2']);
     expect([1, 2, 3].map(b).every(isBig)).toBe(true);
     // Any other extra argument throws.

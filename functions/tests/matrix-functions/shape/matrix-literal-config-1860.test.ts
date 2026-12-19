@@ -1,3 +1,4 @@
+import { invoke } from '../../arithmetic/runtime-dispatch.js';
 /**
  * #1860: a matrix literal `[...]` in an expression follows `config.matrix`.
  *
@@ -232,7 +233,7 @@ describe('#1860 a typed function gets the matrix: the result of the programmatic
     [
       'inv([1,2;3,4])',
       () =>
-        (evaluate('inv') as unknown as (m: unknown) => unknown)(
+        (invoke(evaluate, 'inv') as (m: unknown) => unknown)(
           matrix([
             [1, 2],
             [3, 4],
@@ -278,7 +279,8 @@ describe('#1860 a plain-array function gets the Array form of a matrix argument'
         [0, 2],
       ]),
     });
-    expect((s as unknown as MatrixLike).storage()).toBe('sparse');
+    if (!isMatrix(s)) throw new TypeError('Expected matrix');
+    expect(s.storage()).toBe('sparse');
   });
 });
 

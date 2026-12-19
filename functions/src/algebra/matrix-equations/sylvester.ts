@@ -20,7 +20,7 @@ interface SylvesterDependencies {
   typed: TypedFunction;
   schur: (A: MatrixType) => SchurResult;
   matrixFromColumns: (...cols: MatrixType[]) => MatrixType;
-  matrix: (arr: unknown[] | unknown[][]) => MatrixType;
+  matrix: (arr: unknown[] | MatrixType) => MatrixType;
   multiply: TypedFunction;
   range: (start: number, end: number) => unknown;
   concat: TypedFunction;
@@ -261,7 +261,7 @@ export const createSylvester = /* #__PURE__ */ factory(
           y[k] = lusolve(LHS, RHS) as MatrixType;
         }
       }
-      const Y = matrix(matrixFromColumns(...y) as unknown as unknown[][]);
+      const Y = matrix(matrixFromColumns(...y));
       const X = multiply(U, multiply(Y, transpose(V)));
       return X as MatrixType;
     }

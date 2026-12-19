@@ -1,8 +1,6 @@
+import type { BigNumberInstance as BigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
 import { factory } from '@danielsimonjr/mathts-core/internal';
-import {
-  type TypedFunction,
-  type BigNumberInstance as BigNumber,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isNumber } from '../shared/is.js';
 import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
 
@@ -371,7 +369,7 @@ function buildStirlingS2(
   }
 
   function exactBig(nn: number, nk: number): NumericValue {
-    const C = bignumber!(1).constructor as unknown as {
+    const C = bignumber!(1).constructor as Function & {
       precision: number;
       config(options: { precision: number }): unknown;
     };
@@ -384,7 +382,7 @@ function buildStirlingS2(
     } finally {
       C.config({ precision });
     }
-    return (value as BigNumberType).toSignificantDigits(precision) as unknown as NumericValue;
+    return (value as BigNumberType).toSignificantDigits(precision) as BigNumberType;
   }
 
   function integerArgument(value: NumericValue): bigint {

@@ -1,3 +1,7 @@
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import {
   factory,
   cloneArray as clone,
@@ -16,7 +20,6 @@ import {
   createMatAlgo15xAs,
   type BigNumberInstance as BigNumber,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for rightArithShift
@@ -89,65 +92,45 @@ export const createRightArithShift = /* #__PURE__ */ factory(
 
         'SparseMatrix, number | BigNumber': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: Matrix, y: number | BigNumber): Matrix => {
+            (x: Matrix & Parameters<typeof matAlgo11xS0s>[0], y: number | BigNumber) => {
               // check scalar
               if (isZero(y)) {
                 return x.clone();
               }
-              return matAlgo11xS0s(
-                x as unknown as Parameters<typeof matAlgo11xS0s>[0],
-                y,
-                self,
-                false
-              ) as unknown as Matrix;
+              return matAlgo11xS0s(x, y, self, false);
             }
         ),
 
         'DenseMatrix, number | BigNumber': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: Matrix, y: number | BigNumber): Matrix => {
+            (x: Matrix & Parameters<typeof matAlgo14xDs>[0], y: number | BigNumber) => {
               // check scalar
               if (isZero(y)) {
                 return x.clone();
               }
-              return matAlgo14xDs(
-                x as unknown as Parameters<typeof matAlgo14xDs>[0],
-                y,
-                self,
-                false
-              ) as unknown as Matrix;
+              return matAlgo14xDs(x, y, self, false);
             }
         ),
 
         'number | BigNumber, SparseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: number | BigNumber, y: Matrix): Matrix => {
+            (x: number | BigNumber, y: Matrix & Parameters<typeof matAlgo10xSids>[0]) => {
               // check scalar
               if (isZero(x)) {
                 return zeros(y.size(), y.storage());
               }
-              return matAlgo10xSids(
-                y as unknown as Parameters<typeof matAlgo10xSids>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+              return matAlgo10xSids(y, x, self, true);
             }
         ),
 
         'number | BigNumber, DenseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: number | BigNumber, y: Matrix): Matrix => {
+            (x: number | BigNumber, y: Matrix & Parameters<typeof matAlgo14xDs>[0]) => {
               // check scalar
               if (isZero(x)) {
                 return zeros(y.size(), y.storage());
               }
-              return matAlgo14xDs(
-                y as unknown as Parameters<typeof matAlgo14xDs>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+              return matAlgo14xDs(y, x, self, true);
             }
         ),
 
@@ -156,7 +139,7 @@ export const createRightArithShift = /* #__PURE__ */ factory(
             (x: unknown[], y: number | BigNumber): unknown[] => {
               // check scalar
               if (isZero(y)) {
-                return clone(x) as unknown as unknown[];
+                return clone(x);
               }
               return matAlgo15xAs(x, y, self as never, false) as unknown[];
             }
@@ -174,10 +157,10 @@ export const createRightArithShift = /* #__PURE__ */ factory(
         ),
       },
       matrixAlgorithmSuite({
-        SS: matAlgo08xS0Sid as unknown as AlgorithmFunction,
-        DS: matAlgo01xDSid as unknown as AlgorithmFunction,
-        SD: matAlgo02xDS0 as unknown as AlgorithmFunction,
-      })
+        SS: matAlgo08xS0Sid,
+        DS: matAlgo01xDSid,
+        SD: matAlgo02xDS0,
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
   }
 );

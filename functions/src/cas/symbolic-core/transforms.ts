@@ -1076,7 +1076,7 @@ function _inverseLaplaceNode(node: MathNode, sVar: string, tVar: string): string
   }
 
   // Dynamic AST inspection: narrow by `type`/`op` then read operator args.
-  const nodeAny = simplified as unknown as {
+  const nodeAny = simplified as MathNode & {
     type: string;
     op?: string;
     args: MathNode[];

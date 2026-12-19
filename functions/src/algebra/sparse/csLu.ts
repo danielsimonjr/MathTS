@@ -43,7 +43,7 @@ interface CsLuDependencies {
  * nonzero counts `lnz` and `unz`.
  */
 export interface SymbolicAnalysis {
-  q?: number[];
+  q?: number[] | null;
   lnz?: number;
   unz?: number;
 }
@@ -69,7 +69,7 @@ const dependencies = [
 
 export const createCsLu = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ abs, divideScalar, multiply, subtract, larger, largerEq, SparseMatrix }: CsLuDependencies) => {
     const csSpsolve = createCsSpsolve({ divideScalar, multiply, subtract });
 

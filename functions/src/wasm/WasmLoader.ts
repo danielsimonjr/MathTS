@@ -27,7 +27,7 @@ export type { LoadingMetrics };
  * loader and the per-domain `wasm-bridge.ts` bridges use: kernels and memory
  * helpers.
  */
-export interface WasmModule {
+export type WasmModule = {
   // Signal processing. Raw-export ABI: an AS `Float64Array` parameter arrives as
   // its header pointer.
   fft: (dataPtr: number, n: number, inverse: number) => void;
@@ -277,7 +277,7 @@ export interface WasmModule {
   __unpin: (ptr: number) => void;
   __collect: () => void;
   memory: WasmMemoryHandle;
-}
+};
 
 // `LoadingMetrics` consolidated onto `@danielsimonjr/mathts-core/internal`'s
 // byte-identical definition, formerly duplicated with

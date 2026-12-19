@@ -24,21 +24,6 @@ interface BigNumberConstructor extends PrecisionClass {
   piAt(): BigNumberType;
 }
 
-/** The BigNumber methods that the exact checks of `zeta` use. */
-interface ExactBigNumber {
-  isNaN(): boolean;
-  isFinite(): boolean;
-  isZero(): boolean;
-  isNegative(): boolean;
-  isInteger(): boolean;
-  equals(n: number): boolean;
-  sub(n: number): ExactBigNumber;
-  abs(): ExactBigNumber;
-  mod(n: number): ExactBigNumber;
-  /** The decimal exponent of the leading digit. */
-  readonly e: number;
-}
-
 /** log10(3 + sqrt(8)): the Borwein series gains this many digits per term. */
 const BORWEIN_DIGITS_PER_TERM = Math.log10(3 + Math.sqrt(8));
 /** Guard digits of the Borwein series of a BigNumber: once in the term count, twice in the work precision. */
@@ -211,26 +196,25 @@ export const createZeta = /* #__PURE__ */ factory(
       number: zetaNumber,
       bigint: (s: bigint): number => zetaNumber(bigintToNumber(s)),
       BigNumber: (s: BigNumberType): BigNumberType => {
-        const x = s as unknown as ExactBigNumber;
         const createValue = (value: number): BigNumberType => new BigNumber!(value);
-        if (x.isNaN()) return createValue(NaN);
-        if (!x.isFinite()) return createValue(x.isNegative() ? NaN : 1);
-        const negative = x.isNegative() && !x.isZero();
+        if (s.isNaN()) return createValue(NaN);
+        if (!s.isFinite()) return createValue(s.isNegative() ? NaN : 1);
+        const negative = s.isNegative() && !s.isZero();
         // A negative even integer is a trivial zero. The reflection formula gives a sin(pi * s / 2)
         // of the size of the work precision there, times a factor of up to (1 - s)!: not 0.
-        if (negative && x.isInteger() && x.mod(2).isZero()) return createValue(0);
+        if (negative && s.isInteger() && s.mod(2).isZero()) return createValue(0);
         // The error of n Borwein terms is about (3 + sqrt(8))^-n, so n follows the precision of
         // the BigNumber and not config.relTol: 12 digits of relTol gave 8 correct digits (#1166).
         // The terms d(k, n) are sums of positive numbers and the alternating sum is of the size of
         // its first term, so the series does not cancel: a few guard digits are enough.
         const precision = BigNumber!.precision;
         const digits = Math.ceil((precision + BORWEIN_GUARD_DIGITS) / BORWEIN_DIGITS_PER_TERM);
-        if (negative) return reflectedZeta(s, x, precision, digits);
+        if (negative) return reflectedZeta(s, precision, digits);
         // Use exact comparison so nearby inputs retain their significant digits.
-        if (x.isZero()) return createValue(-0.5);
-        if (x.equals(1)) return createValue(NaN);
+        if (s.isZero()) return createValue(-0.5);
+        if (s.equals(1)) return createValue(NaN);
         // 1 - 2^(1 - s) loses one digit for each digit of |s - 1| below 1.
-        const closeToOne = Math.max(0, -x.sub(1).abs().e);
+        const closeToOne = Math.max(0, -s.minus(1).abs().e);
         // At this distance EULER_GAMMA is at or below the last digit of 1 / (s - 1), and the next
         // term of the Laurent series is closeToOne digits below it. The Borwein series would need
         // closeToOne extra digits: 3000 digits gave no result in 170 s.
@@ -247,7 +231,7 @@ export const createZeta = /* #__PURE__ */ factory(
               s,
               createValue,
               () => digits,
-              (value: BigNumberType) => value as unknown as number,
+              (value: BigNumberType) => value.toNumber(),
               () => BigNumber!.piAt(),
               borweinD
             ) as BigNumberType
@@ -266,33 +250,27 @@ export const createZeta = /* #__PURE__ */ factory(
      * because the other factors are positive. A BigNumber gamma sets its own work precision, so
      * the two half gammas of the reflection need no term of their own here.
      * @param {BigNumber} s   the argument
-     * @param {ExactBigNumber} x   s with the exact methods
      * @param {number} precision   the precision of the result
      * @param {number} digits   the number of Borwein terms
      * @returns {BigNumber} zeta(s) to the precision
      */
-    function reflectedZeta(
-      s: BigNumberType,
-      x: ExactBigNumber,
-      precision: number,
-      digits: number
-    ): BigNumberType {
-      const integerDigits = Math.max(0, x.e + 1);
+    function reflectedZeta(s: BigNumberType, precision: number, digits: number): BigNumberType {
+      const integerDigits = Math.max(0, s.e + 1);
       const guess = precision + 2 * BORWEIN_GUARD_DIGITS + integerDigits;
       // s / 2 minus its nearest integer: the distance to the nearest even integer, halved.
       const evenDistance = atWorkPrecision(BigNumber!, guess + 5, () => {
         const half = s.div(2);
         return half.minus(half.round()).abs();
       });
-      const poleDigits = Math.max(0, -x.e);
-      const zeroDigits = evenDistance.isZero() ? 0 : Math.max(0, x.e - evenDistance.e) + 1;
+      const poleDigits = Math.max(0, -s.e);
+      const zeroDigits = evenDistance.isZero() ? 0 : Math.max(0, s.e - evenDistance.e) + 1;
       const workPrecision = guess + poleDigits + zeroDigits;
       return atWorkPrecision(BigNumber!, workPrecision, () => {
         const value = zeta(
           s,
           (v: number): BigNumberType => new BigNumber!(v),
           () => digits,
-          (v: BigNumberType) => v as unknown as number,
+          (v: BigNumberType) => v.toNumber(),
           () => BigNumber!.piAt(),
           borweinD
         ) as BigNumberType;

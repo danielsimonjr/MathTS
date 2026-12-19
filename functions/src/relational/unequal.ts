@@ -1,12 +1,6 @@
 import { factory } from '@danielsimonjr/mathts-core/internal';
-import {
-  createMatAlgo03xDSf,
-  createMatAlgo07xSSf,
-  createMatAlgo12xSfs,
-  createMatrixAlgorithmSuite,
-  type TypedFunction,
-  type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { comparisonRows } from '@danielsimonjr/mathts-matrix/internal';
 
 // Type definitions for unequal
 interface MatrixFactory {
@@ -43,14 +37,6 @@ export const createUnequal = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, equalScalar, matrix, DenseMatrix, SparseMatrix }: UnequalDependencies) => {
-    const matAlgo03xDSf = createMatAlgo03xDSf({ typed });
-    const matAlgo07xSSf = createMatAlgo07xSSf({ typed, SparseMatrix });
-    const matAlgo12xSfs = createMatAlgo12xSfs({ typed, DenseMatrix });
-    const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
-      typed,
-      matrix,
-    });
-
     /**
      * Test whether two values are unequal.
      *
@@ -97,12 +83,7 @@ export const createUnequal = /* #__PURE__ */ factory(
     return typed(
       name,
       createUnequalNumber({ typed, equalScalar }),
-      matrixAlgorithmSuite({
-        elop: _unequal,
-        SS: matAlgo07xSSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      })
+      comparisonRows(typed, matrix, DenseMatrix, SparseMatrix, _unequal)
     );
 
     function _unequal(x: unknown, y: unknown): boolean {

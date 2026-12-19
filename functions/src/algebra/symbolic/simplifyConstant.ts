@@ -1,20 +1,33 @@
-import FractionJS from 'fraction.js';
-import { isFraction, factory, safeNumberType } from '@danielsimonjr/mathts-core/internal';
 import {
-  factoryIsBigNumber as isBigNumber,
   isNode,
   isArrayNode,
   isConstantNode,
   isIndexNode,
   isObjectNode,
   isOperatorNode,
+} from './simplify/guards.js';
+import FractionJS from 'fraction.js';
+import { isFraction, factory, safeNumberType } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
   noBignumber,
   noFraction,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isComplex, isMatrix } from '../../shared/is.js';
 import { createUtil } from './simplifyUtil.js';
-import type { MathNode, ConstantNode, ArrayNode, OperatorNode } from './node-types.js';
+import type {
+  MathNode,
+  ConstantNode,
+  ArrayNode,
+  OperatorNode,
+  FunctionNode,
+  SymbolNode,
+  ParenthesisNode,
+  AccessorNode,
+  IndexNode,
+  ObjectNode,
+} from './node-types.js';
 import { fractionNumDen } from '@danielsimonjr/mathts-arithmetic/internal';
 
 /** Core `Fraction` (or compatible) injected by the factory scope */
@@ -35,36 +48,17 @@ type MakeNode = (args: MathNode[]) => MathNode;
 /** A math function in the transform set (callable with an optional rawArgs flag) */
 type TransformFn = ((...args: unknown[]) => unknown) & { rawArgs?: boolean };
 
-/** Minimal runtime shapes for node fields not exposed by the is.ts guard types */
-interface ConstNode extends MathNode {
-  value: unknown;
-}
-interface ArrNode extends MathNode {
-  items: MathNode[];
-}
-interface IdxNode extends MathNode {
-  dimensions: MathNode[];
-}
-interface ObjNode extends MathNode {
-  properties: Record<string, MathNode>;
-}
-interface OpNodeLike extends MathNode {
-  op: string;
-  fn: string;
-  args: MathNode[];
-  isUnary(): boolean;
-}
-interface FuncNodeLike extends MathNode {
-  name: string;
-  args: MathNode[];
-}
-interface ParenNodeLike extends MathNode {
-  content: MathNode;
-}
-interface AccNodeLike extends MathNode {
-  object: MathNode;
-  index: MathNode;
-}
+// The parser uses the type field to distinguish the node shapes.
+type FoldNode =
+  | SymbolNode
+  | (MathNode & { type: 'ConstantNode'; value: unknown })
+  | (FunctionNode & { name: string })
+  | OperatorNode
+  | ParenthesisNode
+  | AccessorNode
+  | ArrayNode
+  | IndexNode
+  | ObjectNode;
 
 type OperatorNodeCtor = new (op: string, fn: string, args: MathNode[]) => OperatorNode;
 type FunctionNodeCtor = new (name: string, args: MathNode[]) => MathNode;
@@ -188,7 +182,7 @@ function buildSimplifyConstant(
     'Node, Object': function (expr: MathNode, options: Options) {
       return _ensureNode(foldFraction(expr, options));
     },
-  }) as unknown as (expr: unknown, options?: Options) => MathNode;
+  }) as (expr: unknown, options?: Options) => MathNode;
 
   function _removeFractions(thing: unknown): unknown {
     if (isFraction(thing)) {
@@ -333,11 +327,11 @@ function buildSimplifyConstant(
     Array: function (items: unknown[]): ArrayNode {
       return new ArrayNode(items.map((e: unknown) => _toNode(e)));
     },
-  }) as unknown as (value: unknown) => MathNode;
+  }) as (value: unknown) => MathNode;
 
   function _ensureNode(thing: unknown): MathNode {
     if (isNode(thing)) {
-      return thing as unknown as MathNode;
+      return thing;
     }
     return _toNode(thing);
   }
@@ -427,7 +421,7 @@ function buildSimplifyConstant(
     'Array, Object': function (s: unknown[], options: Options): unknown {
       return s.map((item) => _exactFraction(item, options));
     },
-  }) as unknown as (value: unknown, options: Options) => unknown;
+  }) as (value: unknown, options: Options) => unknown;
 
   function unaryMinusNode(n: MathNode): OperatorNode {
     return new OperatorNode('-', 'unaryMinus', [n]);
@@ -462,7 +456,7 @@ function buildSimplifyConstant(
       return new AccessorNode(_ensureNode(obj), _ensureNode(index));
     }
     if (isArrayNode(obj) || isMatrix(obj)) {
-      const remainingDims = Array.from((index as unknown as IdxNode).dimensions);
+      const remainingDims = Array.from(index.dimensions);
       /* We will resolve constant indices one at a time, looking
        * just in the first or second dimensions because (a) arrays
        * of more than two dimensions are likely rare, and (b) pulling
@@ -470,16 +464,11 @@ function buildSimplifyConstant(
        * The price is that we miss simplifying [..3d array][x,y,1]
        */
       while (remainingDims.length > 0) {
-        if (
-          isConstantNode(remainingDims[0]) &&
-          typeof (remainingDims[0] as unknown as ConstNode).value !== 'string'
-        ) {
-          const first = _toNumber(
-            (remainingDims.shift()! as unknown as ConstNode).value,
-            options
-          ) as number;
+        if (isConstantNode(remainingDims[0]) && typeof remainingDims[0].value !== 'string') {
+          const first = _toNumber(remainingDims[0].value, options) as number;
+          remainingDims.shift();
           if (isArrayNode(obj)) {
-            obj = (obj as unknown as ArrNode).items[first - 1];
+            obj = obj.items[first - 1];
           } else {
             // matrix
             obj = (obj as { valueOf(): unknown[] }).valueOf()[first - 1];
@@ -490,19 +479,16 @@ function buildSimplifyConstant(
         } else if (
           remainingDims.length > 1 &&
           isConstantNode(remainingDims[1]) &&
-          typeof (remainingDims[1] as unknown as ConstNode).value !== 'string'
+          typeof remainingDims[1].value !== 'string'
         ) {
-          const second = _toNumber(
-            (remainingDims[1] as unknown as ConstNode).value,
-            options
-          ) as number;
+          const second = _toNumber(remainingDims[1].value, options) as number;
           const tryItems: MathNode[] = [];
           const fromItems = isArrayNode(obj)
-            ? (obj as unknown as ArrNode).items
+            ? obj.items
             : (obj as { valueOf(): unknown[] }).valueOf();
           for (const item of fromItems) {
             if (isArrayNode(item)) {
-              tryItems.push((item as unknown as ArrNode).items[second - 1]);
+              tryItems.push(item.items[second - 1]);
             } else if (isMatrix(obj)) {
               tryItems.push((item as unknown[])[second - 1] as MathNode);
             } else {
@@ -526,32 +512,26 @@ function buildSimplifyConstant(
           break;
         }
       }
-      if (remainingDims.length === (index as unknown as IdxNode).dimensions.length) {
+      if (remainingDims.length === index.dimensions.length) {
         /* No successful constant indexing */
-        return new AccessorNode(_ensureNode(obj), index as unknown as MathNode);
+        return new AccessorNode(_ensureNode(obj), index);
       }
       if (remainingDims.length > 0) {
         /* Indexed some but not all dimensions */
-        index = new IndexNode(remainingDims);
-        return new AccessorNode(_ensureNode(obj), index as unknown as MathNode);
+        return new AccessorNode(_ensureNode(obj), new IndexNode(remainingDims));
       }
       /* All dimensions were constant, access completely resolved */
       return obj as MathNode;
     }
-    if (
-      isObjectNode(obj) &&
-      (index as unknown as IdxNode).dimensions.length === 1 &&
-      isConstantNode((index as unknown as IdxNode).dimensions[0])
-    ) {
-      const key = ((index as unknown as IdxNode).dimensions[0] as unknown as ConstNode)
-        .value as string;
-      if (key in (obj as unknown as ObjNode).properties) {
-        return (obj as unknown as ObjNode).properties[key];
+    if (isObjectNode(obj) && index.dimensions.length === 1 && isConstantNode(index.dimensions[0])) {
+      const key = index.dimensions[0].value as string;
+      if (key in obj.properties) {
+        return obj.properties[key];
       }
       return new ConstantNode(); // undefined
     }
     /* Don't know how to index this sort of obj, at least not with this index */
-    return new AccessorNode(_ensureNode(obj), index as unknown as MathNode);
+    return new AccessorNode(_ensureNode(obj), index);
   }
 
   /*
@@ -604,64 +584,55 @@ function buildSimplifyConstant(
   }
 
   // destroys the original node and returns a folded one
-  function foldFraction(node: MathNode, options: Options): unknown {
+  function foldFraction(input: MathNode, options: Options): unknown {
+    const node = input as FoldNode;
     switch (node.type) {
       case 'SymbolNode':
         return node;
       case 'ConstantNode':
-        switch (typeof (node as unknown as ConstNode).value) {
+        switch (typeof node.value) {
           case 'number':
-            return _toNumber((node as unknown as ConstNode).value, options);
+            return _toNumber(node.value, options);
           case 'bigint':
-            return _toNumber((node as unknown as ConstNode).value, options);
+            return _toNumber(node.value, options);
           case 'string':
-            return (node as unknown as ConstNode).value;
+            return node.value;
           default:
-            if (!isNaN((node as unknown as ConstNode).value))
-              return _toNumber((node as unknown as ConstNode).value, options);
+            if (!Number.isNaN(Number(node.value))) return _toNumber(node.value, options);
         }
         return node;
       case 'FunctionNode':
-        if (
-          mathWithTransform[(node as unknown as FuncNodeLike).name] &&
-          mathWithTransform[(node as unknown as FuncNodeLike).name].rawArgs
-        ) {
+        if (mathWithTransform[node.name] && mathWithTransform[node.name].rawArgs) {
           return node;
         }
         {
           // Process operators as OperatorNode
           const operatorFunctions = ['add', 'multiply'];
-          if (!operatorFunctions.includes((node as unknown as FuncNodeLike).name)) {
-            const args = (node as unknown as FuncNodeLike).args.map((arg: MathNode) =>
-              foldFraction(arg, options)
-            );
+          if (!operatorFunctions.includes(node.name)) {
+            const args = node.args.map((arg: MathNode) => foldFraction(arg, options));
 
             // If all args are numbers
             if (!args.some(isNode)) {
               try {
-                return _eval((node as unknown as FuncNodeLike).name, args, options);
+                return _eval(node.name, args, options);
               } catch {
                 // evaluation failed; fall back to building a symbolic node below
               }
             }
 
             // Size of a matrix does not depend on entries
-            if (
-              (node as unknown as FuncNodeLike).name === 'size' &&
-              args.length === 1 &&
-              isArrayNode(args[0])
-            ) {
+            if (node.name === 'size' && args.length === 1 && isArrayNode(args[0])) {
               const sz: number[] = [];
-              let section: MathNode = args[0] as unknown as MathNode;
+              let section: MathNode = args[0];
               while (isArrayNode(section)) {
-                sz.push((section as unknown as ArrNode).items.length);
-                section = (section as unknown as ArrNode).items[0];
+                sz.push(section.items.length);
+                section = section.items[0];
               }
               return matrix(sz);
             }
 
             // Convert all args to nodes and construct a symbolic function call
-            return new FunctionNode((node as unknown as FuncNodeLike).name, args.map(_ensureNode));
+            return new FunctionNode(node.name, args.map(_ensureNode));
           }
           // operator function (add/multiply): fold like an OperatorNode
           return _foldOperatorNode(node, options);
@@ -670,17 +641,15 @@ function buildSimplifyConstant(
         return _foldOperatorNode(node, options);
       case 'ParenthesisNode':
         // remove the uneccessary parenthesis
-        return foldFraction((node as unknown as ParenNodeLike).content, options);
+        return foldFraction(node.content, options);
       case 'AccessorNode':
         return _foldAccessor(
-          foldFraction((node as unknown as AccNodeLike).object, options),
-          foldFraction((node as unknown as AccNodeLike).index, options),
+          foldFraction(node.object, options),
+          foldFraction(node.index, options),
           options
         );
       case 'ArrayNode': {
-        const foldItems = (node as unknown as ArrNode).items.map((item: MathNode) =>
-          foldFraction(item, options)
-        );
+        const foldItems = node.items.map((item: MathNode) => foldFraction(item, options));
         if (foldItems.some(isNode)) {
           return new ArrayNode(foldItems.map(_ensureNode));
         }
@@ -689,55 +658,35 @@ function buildSimplifyConstant(
         return matrix(foldItems.map((item) => (isMatrix(item) ? item.valueOf() : item)));
       }
       case 'IndexNode': {
-        return new IndexNode(
-          (node as unknown as IdxNode).dimensions.map((n: MathNode) => simplifyConstant(n, options))
-        );
+        return new IndexNode(node.dimensions.map((n: MathNode) => simplifyConstant(n, options)));
       }
       case 'ObjectNode': {
         const foldProps: Record<string, MathNode> = {};
-        for (const prop in (node as unknown as ObjNode).properties) {
-          foldProps[prop] = simplifyConstant(
-            (node as unknown as ObjNode).properties[prop],
-            options
-          );
+        for (const prop in node.properties) {
+          foldProps[prop] = simplifyConstant(node.properties[prop], options);
         }
         return new ObjectNode(foldProps);
       }
-      case 'AssignmentNode':
-      /* falls through */
-      case 'BlockNode':
-      /* falls through */
-      case 'FunctionAssignmentNode':
-      /* falls through */
-      case 'RangeNode':
-      /* falls through */
-      case 'ConditionalNode':
-      /* falls through */
       default:
-        throw new Error(`Unimplemented node type in simplifyConstant: ${node.type}`);
+        throw new Error(`Unimplemented node type in simplifyConstant: ${input.type}`);
     }
   }
 
   // Fold an OperatorNode (or an add/multiply FunctionNode treated as an operator)
-  function _foldOperatorNode(node: MathNode, options: Options): unknown {
-    const fn = (node as unknown as OpNodeLike).fn.toString();
+  function _foldOperatorNode(node: OperatorNode | FunctionNode, options: Options): unknown {
+    const fn = String(node.fn);
     let args: unknown[];
     let res: unknown;
-    const makeNode = createMakeNodeFunction(
-      node as unknown as Parameters<typeof createMakeNodeFunction>[0]
-    );
-    if (isOperatorNode(node) && (node as unknown as OpNodeLike).isUnary()) {
-      args = [foldFraction((node as unknown as OpNodeLike).args[0], options)];
+    const makeNode = createMakeNodeFunction(node);
+    if (isOperatorNode(node) && node.isUnary()) {
+      args = [foldFraction(node.args[0], options)];
       if (!isNode(args[0])) {
         res = _eval(fn, args, options);
       } else {
         res = makeNode(args as MathNode[]);
       }
     } else if (isAssociative(node, options.context)) {
-      args = allChildren(
-        node as MathNode & { args?: MathNode[]; op?: string },
-        options.context as Record<string, Record<string, boolean>>
-      );
+      args = allChildren(node, options.context as Record<string, Record<string, boolean>>);
       args = args.map((arg) => foldFraction(arg as MathNode, options));
 
       if (isCommutative(fn, options.context)) {
@@ -767,9 +716,7 @@ function buildSimplifyConstant(
       }
     } else {
       // non-associative binary operator
-      args = (node as unknown as OpNodeLike).args.map((arg: MathNode) =>
-        foldFraction(arg, options)
-      );
+      args = node.args.map((arg: MathNode) => foldFraction(arg, options));
       res = foldOp(fn, args, makeNode, options);
     }
     return res;

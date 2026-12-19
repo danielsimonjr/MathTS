@@ -156,7 +156,9 @@ describe('eigs keeps the imaginary part of Complex entries (#1220)', () => {
 
   it('Matrix input and eigenvectors:false keep the imaginary part', () => {
     const r = run(eigs(matrix([[C(2, 1)]]), { eigenvectors: false }));
-    expectSpectrum((r.values as unknown as { toArray(): unknown[] }).toArray(), [{ re: 2, im: 1 }]);
+    expectSpectrum(Reflect.apply(Reflect.get(r.values, 'toArray'), r.values, []), [
+      { re: 2, im: 1 },
+    ]);
   });
 
   it('real-valued Complex matrix is unchanged', () => {
@@ -403,7 +405,7 @@ describe('eigs of Complex entries beside other types (#1220)', () => {
         ])
       )
     );
-    expectSpectrum((r.values as unknown as { toArray(): unknown[] }).toArray(), [
+    expectSpectrum(Reflect.apply(Reflect.get(r.values, 'toArray'), r.values, []), [
       { re: 0, im: 1 },
       { re: 1, im: 0 },
     ]);

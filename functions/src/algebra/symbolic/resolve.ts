@@ -1,35 +1,15 @@
-import { createMap, factory } from '@danielsimonjr/mathts-core/internal';
 import {
   isFunctionNode,
   isNode,
   isOperatorNode,
   isParenthesisNode,
   isSymbolNode,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+} from './simplify/guards.js';
+import { createMap, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathNode } from './node-types.js';
 
 // Type definitions for resolve
-interface SymbolNodeType extends MathNode {
-  name: string;
-}
-
-interface OperatorNodeType extends MathNode {
-  op: string;
-  fn: string;
-  args: MathNode[];
-  implicit: boolean;
-}
-
-interface ParenthesisNodeType extends MathNode {
-  content: MathNode;
-}
-
-interface FunctionNodeType extends MathNode {
-  name: string;
-  args: MathNode[];
-}
-
 interface ConstantNodeConstructor {
   new (value: unknown): MathNode;
 }
@@ -114,7 +94,7 @@ export const createResolve = /* #__PURE__ */ factory(
         return node;
       }
       if (isSymbolNode(node)) {
-        const symbolNode = node as unknown as SymbolNodeType;
+        const symbolNode = node;
         if (within.has(symbolNode.name)) {
           const variables = Array.from(within).join(', ');
           throw new ReferenceError(`recursive loop of variable definitions among {${variables}}`);
@@ -123,7 +103,7 @@ export const createResolve = /* #__PURE__ */ factory(
         if (isNode(value)) {
           const nextWithin = new Set(within);
           nextWithin.add(symbolNode.name);
-          return _resolve(value as MathNode, scope, nextWithin);
+          return _resolve(value, scope, nextWithin);
         } else if (typeof value === 'number') {
           return parse(String(value));
         } else if (value !== undefined) {
@@ -132,16 +112,16 @@ export const createResolve = /* #__PURE__ */ factory(
           return node;
         }
       } else if (isOperatorNode(node)) {
-        const opNode = node as unknown as OperatorNodeType;
+        const opNode = node;
         const args = opNode.args.map(function (arg: MathNode) {
           return _resolve(arg, scope, within);
         });
         return new OperatorNode(opNode.op, opNode.fn, args, opNode.implicit);
       } else if (isParenthesisNode(node)) {
-        const parenNode = node as unknown as ParenthesisNodeType;
+        const parenNode = node;
         return new ParenthesisNode(_resolve(parenNode.content, scope, within));
       } else if (isFunctionNode(node)) {
-        const funcNode = node as unknown as FunctionNodeType;
+        const funcNode = node;
         const args = funcNode.args.map(function (arg: MathNode) {
           return _resolve(arg, scope, within);
         });

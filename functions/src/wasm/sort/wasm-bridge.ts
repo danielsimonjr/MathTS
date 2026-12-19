@@ -26,7 +26,6 @@ import {
   withAsF64,
   asReadReturnedF64,
   asReadReturnedI32,
-  type RawWasm,
 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
 
@@ -87,7 +86,7 @@ export function sortF64Dispatch(data: Float64Array): Float64Array {
   const n = data.length;
 
   if (n >= WASM_SORT_THRESHOLD && wasmPolicyAllows('sort_f64', n)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: sort_f64(data) sorts in place and returns the array.
@@ -123,7 +122,7 @@ function indexDispatch(
 ): Int32Array {
   const n = data.length;
   if (n >= WASM_SORT_THRESHOLD && wasmPolicyAllows(cfg.exportName, n)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         const out = withAsF64(wasm, [data], (mod, [h]) =>

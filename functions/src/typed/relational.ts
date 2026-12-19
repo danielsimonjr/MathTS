@@ -470,7 +470,7 @@ function _numericCompare(x: unknown, y: unknown): number {
 /** The number value of a number, a bigint, a BigNumber or a Fraction. */
 function _toNumber(v: unknown): number {
   if (isBigNumber(v)) return v.toNumber();
-  if (isFraction(v)) return (v as unknown as { valueOf(): number }).valueOf();
+  if (isFraction(v)) return (v as { valueOf(): number }).valueOf();
   if (typeof v === 'bigint') return Number(v);
   return v as number;
 }

@@ -28,13 +28,7 @@
  */
 
 import { wasmLoader, type WasmModule } from '../WasmLoader.js';
-import {
-  getWasm,
-  isAsWasm,
-  withAsI32,
-  asReadReturnedI32,
-  type RawWasm,
-} from '../bridges/common.js';
+import { getWasm, isAsWasm, withAsI32, asReadReturnedI32 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
 
 /**
@@ -83,7 +77,7 @@ export function runBinaryBitwiseWasm(
   if (a.length !== b.length) return null;
   const names = BINARY_OPS[op];
   if (!wasmPolicyAllows(names.as, a.length)) return null;
-  const wasm = getWasm() as unknown as RawWasm | null;
+  const wasm = getWasm();
   if (!wasm || !isAsWasm(wasm)) return null;
   const n = a.length;
   try {
@@ -103,7 +97,7 @@ export function runBinaryBitwiseWasm(
 export function runUnaryBitwiseWasm(op: keyof typeof UNARY_OPS, a: Int32Array): Int32Array | null {
   const names = UNARY_OPS[op];
   if (!wasmPolicyAllows(names.as, a.length)) return null;
-  const wasm = getWasm() as unknown as RawWasm | null;
+  const wasm = getWasm();
   if (!wasm || !isAsWasm(wasm)) return null;
   const n = a.length;
   try {

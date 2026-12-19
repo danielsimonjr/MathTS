@@ -1,3 +1,4 @@
+import type { VectorSignatures } from '../../shared/vector-transform.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
 import * as kernels from '../../numeric/elementwise-and-fitting/cumulative-and-log-domain.js';
@@ -18,7 +19,7 @@ function scan(name: string, kernel: (samples: Samples) => number[]) {
   function run(x: SampleInput) {
     return matrixSamples(x) ? vectorResult(x, kernel(vectorCoordinates(name, x))) : kernel(x);
   }
-  return mathTyped(name, { any: run }) as unknown as typeof run;
+  return mathTyped<VectorSignatures>(name, { any: run }) as typeof run;
 }
 
 const cumulativeProduct = scan('cumprod', kernels.cumprod);
@@ -33,10 +34,10 @@ function integrate(y: SampleInput, grid?: SampleInput | number) {
   if (!matrixSamples(y)) return kernels.cumtrapz(y, x);
   return vectorResult(y, kernels.cumtrapz(vectorCoordinates('cumtrapz', y), x));
 }
-const cumulativeIntegral = mathTyped('cumtrapz', {
+const cumulativeIntegral = mathTyped<VectorSignatures>('cumtrapz', {
   any: integrate,
   'any, any': integrate,
-}) as unknown as typeof integrate;
+}) as typeof integrate;
 
 const logSumExp = mathTyped('logsumexp', {
   any: (x: SampleInput) =>

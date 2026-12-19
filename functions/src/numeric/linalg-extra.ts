@@ -24,7 +24,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixResult, matrixVector, type OutputMatrix } from '../shared/vector-transform.js';
 import { assertAllocSize } from '../shared/limits.js';
 
-const _inv = arithmeticFactories.inverse as unknown as (m: number[][]) => number[][];
+const _inv = arithmeticFactories.inverse as (m: number[][]) => number[][];
 const _eigs = (m: number[][]) =>
   correctEigs(
     m,
@@ -34,8 +34,8 @@ const _eigs = (m: number[][]) =>
     values: Array<number | { re: number; im: number }>;
     eigenvectors?: unknown;
   };
-const _multiply = _multiplyRaw as unknown as (a: number[][], b: number[][]) => number[][];
-const _qr = arithmeticFactories.qr as unknown as (m: number[][]) => {
+const _multiply = _multiplyRaw as (a: number[][], b: number[][]) => number[][];
+const _qr = arithmeticFactories.qr as (m: number[][]) => {
   Q: number[][];
   R: number[][];
 };

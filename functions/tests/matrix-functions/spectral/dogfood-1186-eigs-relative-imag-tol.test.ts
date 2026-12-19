@@ -27,7 +27,7 @@ function relResidual(A: number[][], value: unknown, vector: unknown[]): number {
 }
 
 const eigsOf = (A: number[][]) =>
-  eigs(A) as unknown as {
+  eigs(A) as {
     values: unknown[];
     eigenvectors: { value: unknown; vector: unknown[] }[];
   };

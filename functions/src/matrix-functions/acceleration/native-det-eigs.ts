@@ -51,14 +51,14 @@ const SINGULAR = /singular|zero pivot/i;
  * Falls back to `factoryDet` for non-(large numeric square) inputs or any
  * non-singular native error; a singular matrix correctly yields 0.
  */
-export function acceleratedDet<T>(a: unknown, factoryDet: (m: unknown) => T): T {
+export function acceleratedDet<T>(a: unknown, factoryDet: (m: unknown) => T): T | number {
   if (!isLargeNumericSquare(a)) return factoryDet(a);
   try {
     const { U, P } = lu(DenseMatrix.fromArray(a)) as { U: { toArray(): number[][] }; P: number[] };
     const result = determinantFromPivots(U.toArray(), permutationParity(P));
-    return Number.isNaN(result) ? factoryDet(a) : (result as unknown as T);
+    return Number.isNaN(result) ? factoryDet(a) : result;
   } catch (e) {
-    if (e instanceof Error && SINGULAR.test(e.message)) return 0 as unknown as T;
+    if (e instanceof Error && SINGULAR.test(e.message)) return 0;
     return factoryDet(a); // any other native failure → proven factory path
   }
 }

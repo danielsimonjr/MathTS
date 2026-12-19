@@ -43,6 +43,7 @@ interface DenseMatrix {
   isDenseMatrix: true;
   _data: unknown[][];
   _size: number[];
+  size(): number[];
   _datatype?: string;
   valueOf(): unknown[][];
 }
@@ -54,9 +55,21 @@ interface SparseMatrix {
   _index?: number[];
   _ptr?: number[];
   _size: number[];
+  size(): number[];
   _datatype?: string;
   _data?: unknown;
+  toArray(): unknown[][];
   valueOf(): unknown[][];
+}
+
+// BridgeSparseMatrix installs both type markers on its prototype.
+function hasSparseValues(matrix: BridgeSparseMatrix): matrix is BridgeSparseMatrix & SparseMatrix {
+  return (
+    isSparseMatrix(matrix) &&
+    'type' in matrix &&
+    matrix.type === 'SparseMatrix' &&
+    matrix._values !== null
+  );
 }
 
 interface DenseMatrixConstructor {
@@ -68,14 +81,6 @@ interface LUPDecomposition {
   U: DenseMatrix | SparseMatrix | unknown[][];
   p: number[] | null;
   q?: number[] | null;
-}
-
-interface SolveValidationFunction {
-  (
-    matrix: DenseMatrix | SparseMatrix,
-    b: unknown[][] | DenseMatrix | SparseMatrix,
-    copy: boolean
-  ): DenseMatrix;
 }
 
 interface LupFunction {
@@ -113,9 +118,7 @@ function buildLusolve(
 ) {
   const solveValidation = createSolveValidation({
     DenseMatrix,
-  } as unknown as Parameters<
-    typeof createSolveValidation
-  >[0]) as unknown as SolveValidationFunction;
+  });
 
   /**
    * Read a right-hand side as one column vector of length n. A right-hand side with
@@ -133,13 +136,13 @@ function buildLusolve(
       const dense = b as DenseMatrix;
       if (dense._size.length === 1) {
         if (dense._size[0] !== n) mismatch();
-        return (dense._data as unknown as number[]).map((v) => v as number);
+        return dense._data.map((v: unknown) => v as number);
       }
       if (dense._size.length !== 2 || dense._size[0] !== n || dense._size[1] !== 1) mismatch();
       return dense._data.map((row) => (row as number[])[0]);
     }
     if (isSparseMatrix(b)) {
-      return rhsToNumberVector((b as unknown as { toArray(): unknown[][] }).toArray(), n);
+      return rhsToNumberVector((b as SparseMatrix).toArray(), n);
     }
     if (isArray(b)) {
       const arr = b as unknown[];
@@ -271,7 +274,7 @@ function buildLusolve(
 
   /** True when a matrix has a zero dimension. */
   function isEmptyMatrix(m: DenseMatrix | SparseMatrix): boolean {
-    return (m as unknown as { size(): number[] }).size().some((d) => d === 0);
+    return m.size().some((d) => d === 0);
   }
 
   /**
@@ -283,11 +286,11 @@ function buildLusolve(
     a: DenseMatrix | SparseMatrix,
     b: unknown[][] | DenseMatrix | SparseMatrix
   ): DenseMatrix {
-    const size = (a as unknown as { size(): number[] }).size();
+    const size = a.size();
     // matrix([]) is a one-dimensional empty matrix: read it as the 0 x 0 matrix, as [] is.
     const square =
       size.length === 1 && size[0] === 0 ? new DenseMatrix({ data: [], size: [0, 0] }) : a;
-    return solveValidation(square, b, true);
+    return solveValidation(square, b, true) as DenseMatrix;
   }
 
   function isLUPDecomposition(value: unknown): value is LUPDecomposition {
@@ -443,7 +446,8 @@ function buildLusolve(
       size: a._size.slice(),
       datatype: a._datatype,
     });
-    return { a: copy as unknown as SparseMatrix, b: sb };
+    if (!hasSparseValues(copy)) throw new TypeError('Expected a sparse matrix with values');
+    return { a: copy, b: sb };
   }
 
   /** Lift a prefactored numeric U (and b) when every entry is smaller than 1. */
@@ -629,12 +633,9 @@ function buildLusolve(
     }
 
     // apply row permutations if needed (b is a DenseMatrix)
-    let bMatrix: DenseMatrix;
+    const bMatrix = solveValidation(L, b, true) as DenseMatrix;
     if (p) {
-      bMatrix = solveValidation(L, b, true);
       bMatrix._data = csIpvec(p, bMatrix._data) as unknown[][];
-    } else {
-      bMatrix = solveValidation(L, b, true);
     }
 
     const lifted = liftTinyFactor(U, bMatrix);
