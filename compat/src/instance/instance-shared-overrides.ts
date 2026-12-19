@@ -1,3 +1,5 @@
+import { withMathjsComplexBinary } from '../complex/complex.js';
+import { compatLinalg } from '../linear-algebra/index.js';
 import { createLgammaDispatcher } from '../statistics/gamma.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
@@ -98,9 +100,12 @@ function mathjsZetaDeps(config: () => G18ParityConfig) {
   return {
     typed: g18Typed,
     config,
-    multiply: mathFunctions.multiplyScalar,
+    multiply: compatLinalg.multiply,
     pow: mathFunctions.pow,
-    divide: mathFunctions.divideScalar,
+    divide: withMathjsComplexBinary(
+      mathFunctions.divideScalar as (a: unknown, b: unknown) => unknown,
+      'div'
+    ),
     factorial: createZetaFactorial(mathFunctions.factorial as (...args: unknown[]) => unknown),
     equal: mathFunctions.equal,
     smallerEq: createZetaSmallerEq(mathFunctions.smallerEq as (a: unknown, b: unknown) => boolean),

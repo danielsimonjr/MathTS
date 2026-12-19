@@ -22,6 +22,7 @@ import { compatDecimalResult } from '../bignumber/bignumber.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 import {
   COMPAT_MATRIX_WRAPPER,
+  isFactoryOwnedPrototype,
   matrixResultPrototype,
   MATRIX_RESULT_PROTOTYPE,
   ownMatrixResults,
@@ -465,6 +466,32 @@ function patchCompatSparseMatrixPrototype(
     return c;
   };
 
+  const nativeReshape = nativeProto.reshape as (sizes: number[], copy?: boolean) => SparseInstance;
+  wrapperProto.reshape = function reshape(
+    this: SparseInstance,
+    sizes: number[],
+    copy?: boolean
+  ): SparseInstance {
+    // The bridge replaces these arrays even for an in-place reshape. Keep the original
+    // column traversal and use its validated output pointers as insertion boundaries.
+    const { _values: values, _index: index, _ptr: ptr } = this;
+    const result = nativeReshape.call(this, sizes, copy);
+    const width = result._size[1];
+    const oldWidth = ptr.length - 1;
+    if (width === oldWidth || !values || !result._values) return result;
+    // Mathjs prepends each visited entry, so fill each destination column backwards.
+    const ends = result._ptr.slice(1);
+    for (let col = 0; col < oldWidth; col++) {
+      for (let k = ptr[col]; k < ptr[col + 1]; k++) {
+        const flat = index[k] * oldWidth + col;
+        const dest = --ends[flat % width];
+        result._index[dest] = Math.floor(flat / width);
+        result._values[dest] = values[k];
+      }
+    }
+    return result;
+  };
+
   const nativeResize = nativeProto.resize as (
     size: unknown,
     defaultValue?: unknown,
@@ -579,8 +606,13 @@ function patchCompatSparseMatrixPrototype(
     data: unknown,
     datatype?: string
   ): SparseInstance {
-    const result = new WrappedCtor(data, datatype) as SparseInstance;
-    return Object.setPrototypeOf(result, matrixResultPrototype(this, wrapperProto));
+    // Reductions construct new data with the owning instance's zero tolerances.
+    const prototype = matrixResultPrototype(this, wrapperProto);
+    const Ctor = isFactoryOwnedPrototype(prototype)
+      ? (prototype.constructor as SparseConstructable)
+      : WrappedCtor;
+    const result = new Ctor(data, datatype) as SparseInstance;
+    return Object.setPrototypeOf(result, prototype);
   };
 
   return wrapperProto;

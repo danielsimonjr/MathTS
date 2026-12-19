@@ -214,6 +214,11 @@ export const createLup: LinalgFactory = /* #__PURE__ */ factory(
       };
       const loop = function (): void {
         const spa = new Spa();
+        // The bridge accumulator skips exact zeros. Mathjs also skips near zeros on iteration.
+        const visit = (from: number, to: number, callback: (row: number, value: Scalar) => void) =>
+          spa.forEach(from, to, (row, value) => {
+            if (!isZero(value)) callback(row, value);
+          });
         if (j < rows) {
           lptr.push(lvalues.length);
           lvalues.push(1);
@@ -227,7 +232,7 @@ export const createLup: LinalgFactory = /* #__PURE__ */ factory(
           spa.set(pvCo[i], values[k]);
         }
         if (j > 0) {
-          spa.forEach(0, j - 1, function (k, vkj) {
+          visit(0, j - 1, function (k, vkj) {
             SparseMatrix._forEachRow(k, lvalues, lindex, lptr, function (i, vik) {
               if (i > k) {
                 spa.accumulate(i, unaryMinus(multiplyScalar(vik, vkj)));
@@ -238,7 +243,7 @@ export const createLup: LinalgFactory = /* #__PURE__ */ factory(
         let pi = j;
         let vjj = spa.get(j);
         let pabsv = abs(vjj);
-        spa.forEach(j + 1, rows - 1, function (x, v) {
+        visit(j + 1, rows - 1, function (x, v) {
           const absv = abs(v);
           if (larger(absv, pabsv)) {
             pi = x;
@@ -252,7 +257,7 @@ export const createLup: LinalgFactory = /* #__PURE__ */ factory(
           spa.swap(j, pi);
           swapIndeces(j, pi);
         }
-        spa.forEach(0, rows - 1, function (x, v) {
+        visit(0, rows - 1, function (x, v) {
           if (x <= j) {
             uvalues.push(v);
             uindex.push(x);

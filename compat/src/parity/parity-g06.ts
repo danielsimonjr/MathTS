@@ -136,7 +136,11 @@ export function createCompatBernoulli(native: AnyFn, deps: CompatBernoulliDepend
       (a, b) => a * b,
       (a, b) => a / b
     );
-  const number = (x: unknown): number => bernoulliNumber(bernoulliIndex(x));
+  const number = (x: unknown): number => {
+    const n = bernoulliIndex(x);
+    // B260 is the first even Bernoulli number outside double range.
+    return n >= 260 ? (native(n) as number) : bernoulliNumber(n);
+  };
   const fraction = (x: unknown): CompatFractionType => bernoulliFraction(bernoulliIndex(x));
   const BigNumber = (x: unknown): CompatBigNumberType => bernoulliBig(bernoulliIndex(x));
   Object.defineProperty(fraction, 'name', { value: 'bigint | Fraction', configurable: true });

@@ -17,18 +17,6 @@ export const compatOf = (config: Record<string, unknown>): SweepLib =>
   create(all, config) as unknown as SweepLib;
 
 /**
- * Data whose squared deviations leave the range of a double. The mathjs formula
- * overflows there: `variance([1e308, 1e308])` is Infinity. Since #1280 compat keeps
- * the native variance for data of finite numbers, which rescales such data, and
- * `compat/tests/statistics/std-variance.test.ts` pins that. These cases assert the correct value
- * (the two values are equal, so the variance is 0), not the mathjs one.
- */
-export const OVERFLOW_DATA =
-  /^(std|variance)\(\[1e308, 1e308\](, (0|bn 0|'unbiased'|'uncorrected'|'biased'|0, '(unbiased|uncorrected|biased)'))?\)$/;
-/** The same data with two more values: the deviations are of the order of 1e307. */
-export const OVERFLOW_VARIADIC = 'std([1e308, 1e308], [1, 2])';
-
-/**
  * Cases that reach a difference of another subsystem, which #1788 does not own. The
  * sweep does not compare them; `the cases left out` below pins how many there are, so
  * the list cannot grow unseen.
@@ -61,15 +49,7 @@ export function mismatches(
     if (statistics && outsideReason(label, configName) !== undefined) continue;
     const expected = outcome(oracle, run);
     const actual = outcome(compat, run);
-    if (OVERFLOW_DATA.test(label)) {
-      if (expected !== 'number Infinity' || actual !== 'number 0') {
-        found.push({ label, mathjs: expected, compat: actual });
-      }
-    } else if (label === OVERFLOW_VARIADIC) {
-      if (expected !== 'number Infinity' || !/^number 5\.77350269189\d*e\+307$/.test(actual)) {
-        found.push({ label, mathjs: expected, compat: actual });
-      }
-    } else if (actual !== expected) {
+    if (actual !== expected) {
       found.push({ label, mathjs: expected, compat: actual });
     }
   }
