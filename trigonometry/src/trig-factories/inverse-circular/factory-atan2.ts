@@ -12,4 +12,4 @@ export const factoryAtan2 = createAtan2({
   matrix: factoryMatrix,
   BigNumber,
   DenseMatrix: BridgeDenseMatrix,
-} as unknown as Parameters<typeof createAtan2>[0]);
+});

@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../arithmetic/runtime-dispatch.js';
 /**
  * #1155, #1279: the bridge DenseMatrix methods `set`, `get`, `subset`, `reshape` and `resize`
  * follow the mathjs DenseMatrix rules, and `matrix(data)` copies the data of the caller.
@@ -17,8 +18,8 @@ import * as mathjs from 'mathjs';
 import * as math from '../../../src/index.js';
 
 type Lib = Record<string, (...a: unknown[]) => unknown>;
-const ts = math as unknown as Lib;
-const mj = mathjs as unknown as Lib;
+const ts = runtimeFunctions(math);
+const mj = runtimeFunctions(mathjs);
 
 /** The plain form of a result: an Array for a matrix, the class and message for an error. */
 function outcome(run: (lib: Lib) => unknown, lib: Lib): unknown {

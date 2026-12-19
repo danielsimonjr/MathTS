@@ -30,13 +30,13 @@ type Fn3 = (a: unknown, b: unknown, c: unknown) => unknown;
 
 type BridgeMatrix = { storage(): string; size(): number[]; toArray(): unknown };
 
-const expm = expmFn as unknown as Fn1;
+const expm = expmFn as Fn1;
 
-const pow = powFn as unknown as Fn2;
+const pow = powFn as Fn2;
 
-const sqrtm = sqrtmFn as unknown as Fn1;
+const sqrtm = sqrtmFn as Fn1;
 
-const sylvester = sylvesterFn as unknown as Fn3;
+const sylvester = sylvesterFn as Fn3;
 
 /** The size of a bridge matrix (`size()`), a native dense or a public CSR matrix (`rows`, `cols`). */
 const sz = (r: unknown): number[] => {

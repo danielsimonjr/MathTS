@@ -20,7 +20,7 @@ export function sparseOperator(name: string, input: unknown, n: number, readDiag
   if (isNativeSparse(input)) {
     for (const { row, col, value } of input.entries()) addEntry(value, row, col);
   } else {
-    (input as unknown as BridgeSparseMatrix).forEach(
+    (input as typeof input & Pick<BridgeSparseMatrix, 'forEach'>).forEach(
       (value, [i, j]) => addEntry(value, i, j),
       true
     );

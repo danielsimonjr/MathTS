@@ -288,7 +288,7 @@ async function fftGpuDispatchImpl(
     bufB = pool.acquireStorageBuffer(bytes, 'fft-b', true, true);
     staging = pool.acquireStagingBuffer(bytes, 'fft-staging');
 
-    device.queue.writeBuffer(bufA, 0, input as unknown as BufferSource);
+    device.queue.writeBuffer(bufA, 0, input);
 
     const pipeline = shaders.getRegisteredPipeline(SHADER_KEY);
 

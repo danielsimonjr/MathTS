@@ -223,7 +223,7 @@ export const createNorm = /* #__PURE__ */ factory(
         } else if (typeof value === 'number') vals.push(value);
         else real = false;
       });
-      return big && real ? (bigHypot(vals) as unknown as BigNumberType) : undefined;
+      return big && real ? bigHypot(vals) : undefined;
     }
 
     /**

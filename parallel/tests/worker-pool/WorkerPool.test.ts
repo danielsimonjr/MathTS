@@ -55,7 +55,7 @@ vi.mock('worker_threads', () => {
 class TestPool extends WorkerPool {
   // We get the workers for testing via exposing the private `workers` array.
   public getWorkers(): FakeWorker[] {
-    return (this as unknown as { workers: FakeWorker[] }).workers;
+    return this['workers'].filter((worker) => worker instanceof FakeWorker);
   }
 }
 

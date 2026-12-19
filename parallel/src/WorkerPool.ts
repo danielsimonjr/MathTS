@@ -6,14 +6,11 @@
 import { importModule } from '@danielsimonjr/mathts-core/internal';
 import type { TransferableLike } from '@danielsimonjr/mathts-workerpool';
 
-/**
- * A worker of the pool: the global `Worker` class instance when the compiling project has the
- * DOM or Node worker types, and a minimal handle when it has not. The published declarations
- * must load without either (`skipLibCheck: false`, no `@types/node`, no DOM lib).
- */
-export type PoolWorker = typeof globalThis extends { Worker: { prototype: infer W } }
-  ? W
-  : { postMessage(message: unknown, transfer?: TransferableLike[]): void; terminate(): unknown };
+/** Common operations for Node and browser workers, independent of ambient worker types. */
+export type PoolWorker = {
+  postMessage(message: unknown, transfer?: readonly TransferableLike[]): void;
+  terminate(): unknown;
+};
 
 interface WorkerTask<T = unknown, R = unknown> {
   id: string;
@@ -129,8 +126,6 @@ export class WorkerPool {
   }
 
   protected async createWorker(): Promise<PoolWorker> {
-    let worker: PoolWorker;
-
     if (this.isNode) {
       // Node.js worker_threads
       const { Worker: NodeWorker } = await this.nodeWorkerThreads();
@@ -140,24 +135,24 @@ export class WorkerPool {
       const script = this.workerScript.startsWith('file://')
         ? new URL(this.workerScript)
         : this.workerScript;
-      const nodeWorker = new NodeWorker(script);
+      const worker = new NodeWorker(script);
 
       // Node's worker_threads.Worker is an EventEmitter — it does NOT support
       // the browser-style `worker.onmessage = fn` / `worker.onerror = fn`
       // assignment (that just sets an inert property). Listeners must be
       // registered via `.on(...)`, and the 'message' event delivers the
       // posted value directly (not wrapped in a MessageEvent).
-      nodeWorker.on('message', (data: WorkerMessage) => {
+      worker.on('message', (data: WorkerMessage) => {
         this.handleWorkerMessage(worker, data);
       });
-      nodeWorker.on('error', (error: Error) => {
-        this.handleWorkerError(worker, { message: error.message } as ErrorEvent);
+      worker.on('error', (error: Error) => {
+        this.handleWorkerError(worker, { message: error.message });
       });
 
-      worker = nodeWorker as unknown as PoolWorker;
+      return worker;
     } else {
       // Browser Web Worker
-      worker = new Worker(this.workerScript, { type: 'module' });
+      const worker = new Worker(this.workerScript, { type: 'module' });
 
       worker.onmessage = (event: MessageEvent<WorkerMessage>) => {
         this.handleWorkerMessage(worker, event.data);
@@ -166,9 +161,8 @@ export class WorkerPool {
       worker.onerror = (error: ErrorEvent) => {
         this.handleWorkerError(worker, error);
       };
+      return worker;
     }
-
-    return worker;
   }
 
   private handleWorkerMessage(worker: PoolWorker, message: WorkerMessage): void {
@@ -207,7 +201,7 @@ export class WorkerPool {
     this.processQueue();
   }
 
-  private handleWorkerError(worker: PoolWorker, error: ErrorEvent): void {
+  private handleWorkerError(worker: PoolWorker, error: { message: string }): void {
     console.error('Worker error:', error);
     if (!this.workers.includes(worker)) return; // already evicted (timeout/terminate)
     // Reject only the tasks this worker was running.

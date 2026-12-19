@@ -1,7 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { factory, nthRootNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
   createMatAlgo01xDSid,
   createMatAlgo02xDS0,
   createMatAlgo06xS0S0,
@@ -56,7 +56,7 @@ export const createNthRoot = /* #__PURE__ */ factory(
     const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
       typed,
       matrix,
-    });
+    }) as MatrixSuite;
 
     const referTo = typed.referTo;
 
@@ -128,15 +128,14 @@ export const createNthRoot = /* #__PURE__ */ factory(
 
         'SparseMatrix, SparseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: MatrixType, y: MatrixType): unknown => {
+            (
+              x: Parameters<typeof matAlgo06xS0S0>[0],
+              y: MatrixType & Parameters<typeof matAlgo06xS0S0>[1]
+            ): unknown => {
               // density must be one (no zeros in matrix)
               if (y.density() === 1) {
                 // sparse + sparse
-                return matAlgo06xS0S0(
-                  x as unknown as Parameters<typeof matAlgo06xS0S0>[0],
-                  y as unknown as Parameters<typeof matAlgo06xS0S0>[1],
-                  self
-                );
+                return matAlgo06xS0S0(x, y, self);
               } else {
                 // throw exception
                 throw new Error('Root must be non-zero');
@@ -146,16 +145,14 @@ export const createNthRoot = /* #__PURE__ */ factory(
 
         'DenseMatrix, SparseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: MatrixType, y: MatrixType): unknown => {
+            (
+              x: Parameters<typeof matAlgo01xDSid>[0],
+              y: MatrixType & Parameters<typeof matAlgo01xDSid>[1]
+            ): unknown => {
               // density must be one (no zeros in matrix)
               if (y.density() === 1) {
                 // dense + sparse
-                return matAlgo01xDSid(
-                  x as unknown as Parameters<typeof matAlgo01xDSid>[0],
-                  y as unknown as Parameters<typeof matAlgo01xDSid>[1],
-                  self,
-                  false
-                );
+                return matAlgo01xDSid(x, y, self, false);
               } else {
                 // throw exception
                 throw new Error('Root must be non-zero');
@@ -172,16 +169,14 @@ export const createNthRoot = /* #__PURE__ */ factory(
 
         'number | BigNumber, SparseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: number | BigNumberType, y: MatrixType): unknown => {
+            (
+              x: number | BigNumberType,
+              y: MatrixType & Parameters<typeof matAlgo11xS0s>[0]
+            ): unknown => {
               // density must be one (no zeros in matrix)
               if (y.density() === 1) {
                 // sparse - scalar
-                return matAlgo11xS0s(
-                  y as unknown as Parameters<typeof matAlgo11xS0s>[0],
-                  x,
-                  self,
-                  true
-                );
+                return matAlgo11xS0s(y, x, self, true);
               } else {
                 // throw exception
                 throw new Error('Root must be non-zero');
@@ -191,8 +186,8 @@ export const createNthRoot = /* #__PURE__ */ factory(
       },
       matrixAlgorithmSuite({
         scalar: 'number | BigNumber',
-        SD: matAlgo02xDS0 as unknown as AlgorithmFunction,
-        Ss: matAlgo11xS0s as unknown as AlgorithmFunction,
+        SD: matAlgo02xDS0,
+        Ss: matAlgo11xS0s,
         sS: false,
       })
     ) as TypedFunction;

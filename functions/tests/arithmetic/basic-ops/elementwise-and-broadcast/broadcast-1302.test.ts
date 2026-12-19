@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../runtime-dispatch.js';
 /**
  * #1302, #1007 item 3: element-wise `add`, `subtract` and `mod` broadcast like mathjs.
  *
@@ -15,16 +16,16 @@ import * as mathjs from 'mathjs';
 import * as math from '../../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const add = math.add as unknown as Fn;
-const subtract = math.subtract as unknown as Fn;
-const mod = math.mod as unknown as Fn;
-const dotMultiply = math.dotMultiply as unknown as Fn;
-const dotDivide = math.dotDivide as unknown as Fn;
-const dotPow = math.dotPow as unknown as Fn;
-const matrix = math.matrix as unknown as (d: unknown) => { toArray(): unknown; size(): number[] };
-const sparse = math.sparse as unknown as (d: unknown) => { toArray(): unknown };
-const zeros = math.zeros as unknown as Fn;
-const mj = mathjs as unknown as Record<string, Fn>;
+const add = math.add as Fn;
+const subtract = math.subtract as Fn;
+const mod = math.mod as Fn;
+const dotMultiply = math.dotMultiply as Fn;
+const dotDivide = math.dotDivide as Fn;
+const dotPow = math.dotPow as Fn;
+const matrix = math.matrix as (d: unknown) => { toArray(): unknown; size(): number[] };
+const sparse = math.sparse as (d: unknown) => { toArray(): unknown };
+const zeros = math.zeros as Fn;
+const mj = runtimeFunctions(mathjs);
 
 const A = [
   [1, 2],

@@ -40,7 +40,7 @@ describe('#1166 item 2: expm1 of a small BigNumber keeps the argument', () => {
   });
 
   it('compat and the expression parser return 1e-70 for 1e-70', () => {
-    const math = create(all, { number: 'BigNumber', precision: 64 }) as unknown as {
+    const math = create(all, { number: 'BigNumber', precision: 64 }) as {
       expm1: (x: unknown) => unknown;
       bignumber: (x: string) => unknown;
       evaluate: (expr: string) => unknown;

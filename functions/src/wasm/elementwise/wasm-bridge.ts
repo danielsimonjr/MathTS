@@ -52,7 +52,7 @@ export function elementwiseUnaryDispatch(
 ): Float64Array | null {
   const n = xs.length;
   if (n < WASM_ELEMENTWISE_THRESHOLD || !wasmPolicyAllows(kernelName(op), n)) return null;
-  const wasm = getWasm() as unknown as RawWasm | null;
+  const wasm: RawWasm | null = getWasm();
   if (!wasm) return null;
   const fn = wasm[kernelName(op)] as PtrUnaryKernel | undefined;
   const mem = wasm.memory;
@@ -77,7 +77,7 @@ export function elementwiseChainDispatch(
   // A chain keeps its data in WASM memory between kernels, so it is measured and allowed
   // as a whole (`fused_chain`), not op by op.
   if (!wasmPolicyAllows('fused_chain', n)) return null;
-  const wasm = getWasm() as unknown as RawWasm | null;
+  const wasm: RawWasm | null = getWasm();
   if (!wasm) return null;
   const mem = wasm.memory;
   if (!(mem instanceof WebAssembly.Memory)) return null;

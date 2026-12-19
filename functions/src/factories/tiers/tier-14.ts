@@ -29,7 +29,7 @@ const factoryEigs = arithmeticFactories.eigs;
 // orthes/hqr2 solver, which is correct for symmetric/non-symmetric/complex spectra;
 // non-numeric inputs delegate to the factory. Internal consumers keep factoryScope.
 export const eigs = ((m: unknown, opts?: { eigenvectors?: boolean; matricize?: boolean }) => {
-  const factoryFn = factoryEigs as unknown as (x: unknown, o?: unknown) => unknown;
+  const factoryFn = factoryEigs as (x: unknown, o?: unknown) => unknown;
   return coreIsMatrix(m)
     ? correctEigsOfMatrix(
         m as { toArray(): unknown },

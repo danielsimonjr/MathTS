@@ -6,26 +6,16 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
-import type {
-  Matrix,
-  SparseMatrix,
-  MatrixConstructor,
-  Complex,
-  BigNumber,
-  Fraction,
-  Unit,
-} from '../shared/types.js';
+import type { Matrix, SparseMatrix, Complex, BigNumber, Fraction, Unit } from '../shared/types.js';
 
 // Type definitions for nullish operation
-interface DenseMatrix {
-  type: 'DenseMatrix';
-  valueOf(): unknown[][];
-  [key: string]: unknown;
-}
+type DenseMatrix = Parameters<ReturnType<typeof createMatAlgo13xDD>>[0] &
+  Parameters<ReturnType<typeof createMatAlgo14xDs>>[0] &
+  Parameters<ReturnType<typeof createMatAlgo03xDSf>>[0];
 
 interface NullishDependencies {
   typed: TypedFunction;
-  matrix: MatrixConstructor;
+  matrix: (data: unknown[]) => DenseMatrix;
   size: TypedFunction;
   flatten: TypedFunction;
   deepEqual: TypedFunction;
@@ -77,11 +67,6 @@ export const createNullish = /* #__PURE__ */ factory(
      * @return {*} Returns y when x is null or undefined, otherwise returns x
      */
 
-    // Helper function to create matrix from array
-    const toMatrix = (arr: unknown[]): DenseMatrix => {
-      return (matrix as unknown as (data: unknown[]) => DenseMatrix)(arr);
-    };
-
     return typed(name, {
       // Scalar and SparseMatrix-first short-circuit handlers
       'number|bigint|Complex|BigNumber|Fraction|Unit|string|boolean|SparseMatrix, any': (
@@ -101,87 +86,37 @@ export const createNullish = /* #__PURE__ */ factory(
 
       // DenseMatrix-first handlers (no broadcasting between collections)
       'DenseMatrix, DenseMatrix': typed.referToSelf(
-        (self: TypedFunction) =>
-          (x: DenseMatrix, y: DenseMatrix): DenseMatrix =>
-            matAlgo13xDD(
-              x as unknown as Parameters<typeof matAlgo13xDD>[0],
-              y as unknown as Parameters<typeof matAlgo13xDD>[1],
-              self
-            ) as unknown as DenseMatrix
+        (self: TypedFunction) => (x: DenseMatrix, y: DenseMatrix) => matAlgo13xDD(x, y, self)
       ),
       'DenseMatrix, SparseMatrix': typed.referToSelf(
-        (self: TypedFunction) =>
-          (x: DenseMatrix, y: SparseMatrix): DenseMatrix =>
-            matAlgo03xDSf(
-              x as unknown as Parameters<typeof matAlgo03xDSf>[0],
-              y as unknown as Parameters<typeof matAlgo03xDSf>[1],
-              self,
-              false
-            ) as unknown as DenseMatrix
+        (self: TypedFunction) => (x: DenseMatrix, y: Parameters<typeof matAlgo03xDSf>[1]) =>
+          matAlgo03xDSf(x, y, self, false)
       ),
       'DenseMatrix, Array': typed.referToSelf(
-        (self: TypedFunction) =>
-          (x: DenseMatrix, y: unknown[]): DenseMatrix =>
-            matAlgo13xDD(
-              x as unknown as Parameters<typeof matAlgo13xDD>[0],
-              toMatrix(y) as unknown as Parameters<typeof matAlgo13xDD>[1],
-              self
-            ) as unknown as DenseMatrix
+        (self: TypedFunction) => (x: DenseMatrix, y: unknown[]) => matAlgo13xDD(x, matrix(y), self)
       ),
       'DenseMatrix, any': typed.referToSelf(
-        (self: TypedFunction) =>
-          (x: DenseMatrix, y: unknown): DenseMatrix =>
-            matAlgo14xDs(
-              x as unknown as Parameters<typeof matAlgo14xDs>[0],
-              y,
-              self,
-              false
-            ) as unknown as DenseMatrix
+        (self: TypedFunction) => (x: DenseMatrix, y: unknown) => matAlgo14xDs(x, y, self, false)
       ),
 
       // Array-first handlers (bridge via matrix() where needed)
       'Array, Array': typed.referToSelf(
         (self: TypedFunction) =>
           (x: unknown[], y: unknown[]): unknown[][] =>
-            (
-              matAlgo13xDD(
-                toMatrix(x) as unknown as Parameters<typeof matAlgo13xDD>[0],
-                toMatrix(y) as unknown as Parameters<typeof matAlgo13xDD>[1],
-                self
-              ) as unknown as DenseMatrix
-            ).valueOf() as unknown[][]
+            matAlgo13xDD(matrix(x), matrix(y), self).valueOf() as unknown[][]
       ),
       'Array, DenseMatrix': typed.referToSelf(
-        (self: TypedFunction) =>
-          (x: unknown[], y: DenseMatrix): DenseMatrix =>
-            matAlgo13xDD(
-              toMatrix(x) as unknown as Parameters<typeof matAlgo13xDD>[0],
-              y as unknown as Parameters<typeof matAlgo13xDD>[1],
-              self
-            ) as unknown as DenseMatrix
+        (self: TypedFunction) => (x: unknown[], y: DenseMatrix) => matAlgo13xDD(matrix(x), y, self)
       ),
       'Array, SparseMatrix': typed.referToSelf(
-        (self: TypedFunction) =>
-          (x: unknown[], y: SparseMatrix): DenseMatrix =>
-            matAlgo03xDSf(
-              toMatrix(x) as unknown as Parameters<typeof matAlgo03xDSf>[0],
-              y as unknown as Parameters<typeof matAlgo03xDSf>[1],
-              self,
-              false
-            ) as unknown as DenseMatrix
+        (self: TypedFunction) => (x: unknown[], y: Parameters<typeof matAlgo03xDSf>[1]) =>
+          matAlgo03xDSf(matrix(x), y, self, false)
       ),
       'Array, any': typed.referToSelf(
         (self: TypedFunction) =>
           (x: unknown[], y: unknown): unknown[][] =>
-            (
-              matAlgo14xDs(
-                toMatrix(x) as unknown as Parameters<typeof matAlgo14xDs>[0],
-                y,
-                self,
-                false
-              ) as unknown as DenseMatrix
-            ).valueOf() as unknown[][]
+            matAlgo14xDs(matrix(x), y, self, false).valueOf() as unknown[][]
       ),
-    }) as unknown as TypedFunction;
+    });
   }
 );

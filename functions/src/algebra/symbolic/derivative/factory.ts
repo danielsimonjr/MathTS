@@ -1,6 +1,6 @@
+import { isSymbolNode, isConstantNode } from '../simplify/guards.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  isConstantNode,
   factoryTypeOf as typeOf,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
@@ -13,7 +13,7 @@ import type {
   OperatorNode,
   FunctionAssignmentNode,
 } from '../node-types.js';
-import type { ConstNodeLike, ParenNodeLike, SymNodeLike, DerivativeDependencies } from './types.js';
+import type { ConstNodeLike, DerivativeDependencies } from './types.js';
 import { createRules } from './rules.js';
 
 const name = 'derivative';
@@ -130,13 +130,13 @@ export const createDerivative = /* #__PURE__ */ factory(
 
     function parseIdentifier(string: string): SymbolNode {
       const symbol = parse(string);
-      if (!(symbol as unknown as SymNodeLike).isSymbolNode) {
+      if (!isSymbolNode(symbol)) {
         throw new TypeError(
           'Invalid variable. ' +
             `Cannot parse ${JSON.stringify(string)} into a variable in function derivative`
         );
       }
-      return symbol as SymbolNode;
+      return symbol;
     }
 
     const derivative = typed(name, {
@@ -149,7 +149,7 @@ export const createDerivative = /* #__PURE__ */ factory(
         symbol: string,
         options: { simplify?: boolean; order?: number }
       ) => plainDerivative(node, parseIdentifier(symbol), options),
-    }) as unknown as TypedFunction & {
+    }) as TypedFunction & {
       _simplify?: boolean;
       toTex?: (deriv: { args: unknown[] }) => string;
     };
@@ -164,19 +164,15 @@ export const createDerivative = /* #__PURE__ */ factory(
     // NOTE: the optional "order" parameter here is currently unused
     const _derivTex = typed('_derivTex', {
       'Node, SymbolNode': function (expr: MathNode, x: SymbolNode): string {
-        if (isConstantNode(expr) && typeOf((expr as unknown as ConstNodeLike).value) === 'string') {
-          return _derivTex(
-            parse((expr as unknown as ConstNodeLike).value as string).toString(),
-            x.toString(),
-            1
-          );
+        if (isConstantNode(expr) && typeOf(expr.value) === 'string') {
+          return _derivTex(parse(expr.value as string).toString(), x.toString(), 1);
         } else {
           return _derivTex(expr.toTex(), x.toString(), 1);
         }
       },
-      'Node, ConstantNode': function (expr: MathNode, x: ConstantNode): string {
-        if (typeOf((x as unknown as ConstNodeLike).value) === 'string') {
-          return _derivTex(expr, parse((x as unknown as ConstNodeLike).value as string));
+      'Node, ConstantNode': function (expr: MathNode, x: ConstNodeLike): string {
+        if (typeOf(x.value) === 'string') {
+          return _derivTex(expr, parse(x.value as string));
         } else {
           throw new Error("The second parameter to 'derivative' is a non-string constant");
         }
@@ -197,7 +193,7 @@ export const createDerivative = /* #__PURE__ */ factory(
         }
         return d + `\\left[${expr}\\right]`;
       },
-    }) as unknown as (...args: unknown[]) => string;
+    }) as (...args: unknown[]) => string;
 
     /**
      * Checks if a node is constants (e.g. 2 + 2).
@@ -233,7 +229,7 @@ export const createDerivative = /* #__PURE__ */ factory(
         node: ParenthesisNode,
         varName: string
       ): boolean {
-        return isConst((node as unknown as ParenNodeLike).content, varName);
+        return isConst(node.content, varName);
       },
 
       'function, FunctionAssignmentNode, string': function (
@@ -254,7 +250,7 @@ export const createDerivative = /* #__PURE__ */ factory(
       ): boolean {
         return node.args.every((arg: MathNode) => isConst(arg, varName));
       },
-    }) as unknown as (...args: unknown[]) => boolean;
+    }) as (...args: unknown[]) => boolean;
 
     const _derivative = createRules({
       typed,

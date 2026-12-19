@@ -18,29 +18,12 @@ interface TypedFunction<T = unknown> {
   signatures: Record<string, (...args: unknown[]) => unknown>;
 }
 
-interface DenseMatrix {
-  _data: unknown[] | unknown[][];
-  _size: number[];
-  _datatype?: string;
-  storage(): 'dense';
-  size(): number[];
-  valueOf(): unknown[] | unknown[][];
-}
-
-interface SparseMatrix {
-  _values?: unknown[];
-  _index?: number[];
-  _ptr?: number[];
-  _size: number[];
-  _datatype?: string;
-  storage(): 'sparse';
-  size(): number[];
-  valueOf(): unknown[] | unknown[][];
-}
-
-type Matrix = DenseMatrix | SparseMatrix;
+type DenseMatrix = Parameters<ReturnType<typeof createMatAlgo14xDs>>[0];
+type SparseMatrix = Parameters<ReturnType<typeof createMatAlgo12xSfs>>[0];
+type Matrix = DenseMatrix | SparseMatrix | ReturnType<ReturnType<typeof createMatAlgo12xSfs>>;
 
 interface MatrixConstructor {
+  (data: unknown[]): DenseMatrix;
   (data: unknown[] | unknown[][], storage?: 'dense' | 'sparse'): Matrix;
 }
 
@@ -71,7 +54,7 @@ function createDivision(
   const matAlgo12xSfs = createMatAlgo12xSfs({
     typed,
     DenseMatrix,
-  } as unknown as Parameters<typeof createMatAlgo12xSfs>[0]);
+  });
   const matAlgo14xDs = createMatAlgo14xDs({ typed });
 
   /**
@@ -152,33 +135,18 @@ function createDivision(
         },
 
         'DenseMatrix, any': function (x: DenseMatrix, y: unknown): DenseMatrix {
-          return matAlgo14xDs(
-            x as unknown as Parameters<typeof matAlgo14xDs>[0],
-            y,
-            divideScalar,
-            false
-          ) as unknown as DenseMatrix;
+          return matAlgo14xDs(x, y, divideScalar, false);
         },
 
         'SparseMatrix, any': function (x: SparseMatrix, y: unknown): Matrix {
           // the result is only sparse when 0 / y is zero, which is not the case
           // for a divisor like 0 or NaN (#1565)
-          return matAlgo12xSfs(
-            x as unknown as Parameters<typeof matAlgo12xSfs>[0],
-            y,
-            divideScalar,
-            false
-          ) as unknown as Matrix;
+          return matAlgo12xSfs(x, y, divideScalar, false);
         },
 
         'Array, any': function (x: unknown[], y: unknown): unknown[] {
           // use matrix implementation
-          return matAlgo14xDs(
-            matrix(x) as unknown as Parameters<typeof matAlgo14xDs>[0],
-            y,
-            divideScalar,
-            false
-          ).valueOf() as unknown[];
+          return matAlgo14xDs(matrix(x), y, divideScalar, false).valueOf() as unknown[];
         },
 
         'any, Array | Matrix': function (x: unknown, y: unknown[] | Matrix): unknown[] | Matrix {

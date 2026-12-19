@@ -185,11 +185,7 @@ export async function parallelForEach<T>(
     fn,
     (f) => `(item) => { ${f}(item); return undefined; }`
   );
-  const result = await pool.map(data, wrapped, options);
-  return {
-    ...result,
-    result: result.result as unknown as void[],
-  };
+  return pool.map<T, void>(data, wrapped, options);
 }
 
 /**

@@ -2,6 +2,7 @@ import { factory, cscNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
   type BigNumberInstance as BigNumber,
+  type Decimal,
   type FactoryComplex as Complex,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createTrigUnit } from '../trigUnit.js';
@@ -52,8 +53,7 @@ export const createCsc = /* #__PURE__ */ factory(
       {
         number: cscNumber,
         Complex: (x: Complex) => x.csc(),
-        BigNumber: (x: BigNumber): BigNumber =>
-          new BigNumber(1).div(x.sin()) as unknown as BigNumber,
+        BigNumber: (x: BigNumber): Decimal => new BigNumber(1).div(x.sin()),
       },
       trigUnit
     ) as TypedFunction;

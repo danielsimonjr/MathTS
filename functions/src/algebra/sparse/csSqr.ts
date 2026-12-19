@@ -15,6 +15,7 @@ import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate
  * value, and the column pointers.
  */
 export interface SparseMatrixData {
+  createSparseMatrix?: Parameters<typeof csPermute>[0]['createSparseMatrix'];
   _size: number[];
   _values?: unknown[];
   _index: number[];
@@ -45,7 +46,7 @@ const dependencies = ['add', 'multiply', 'transpose'] as const;
 
 export const createCsSqr = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ add, multiply, transpose }: CsSqrDependencies) => {
     const csAmd = createCsAmd({ add, multiply, transpose });
     const csCounts = createCsCounts({ transpose });
@@ -83,14 +84,11 @@ export const createCsSqr = /* #__PURE__ */ factory(
       // QR symbolic analysis
       if (qr) {
         // apply permutations if needed
-        const c = order
-          ? (csPermute(
-              a as unknown as Parameters<typeof csPermute>[0],
-              null,
-              s.q,
-              false
-            ) as unknown as SparseMatrixData)
-          : a;
+        let c = a;
+        if (order) {
+          if (!a.createSparseMatrix) throw new TypeError('Sparse matrix constructor required');
+          c = csPermute(a as Parameters<typeof csPermute>[0], null, s.q, false);
+        }
         // etree of C'*C, where C=A(:,q)
         s.parent = csEtree(c, true);
         // post order elimination tree

@@ -80,7 +80,7 @@ export const createZpk2tf = /* #__PURE__ */ factory(
     const zpk2tf = typed(name, {
       [`${vector}, ${vector}`]: fromRoots,
       [`${vector}, ${vector}, number | bigint | Fraction | BigNumber`]: fromRoots,
-    }) as unknown as Zpk2tfFunction;
+    }) as Zpk2tfFunction;
     return zpk2tf;
 
     function fromRoots(

@@ -1,7 +1,25 @@
 import {
-  factoryIsDenseMatrix as isDenseMatrix,
-  factoryIsSparseMatrix as isSparseMatrix,
+  factoryIsDenseMatrix,
+  factoryIsSparseMatrix,
 } from '@danielsimonjr/mathts-core/factory-substrate';
+
+function isSparseMatrix(value: unknown): value is {
+  toJSON(): { values: unknown[] };
+  toArray(): unknown[];
+} {
+  return factoryIsSparseMatrix(value);
+}
+
+function isDenseMatrix(value: unknown): value is { toJSON(): { data: unknown[] } } {
+  return factoryIsDenseMatrix(value);
+}
+
+// Densify a sparse matrix only when the other operand uses different storage.
+function entries(value: unknown): unknown[] {
+  if (isSparseMatrix(value)) return value.toArray();
+  if (isDenseMatrix(value)) return value.toJSON().data;
+  return Array.isArray(value) ? value : [value];
+}
 
 /**
  * Compare mixed matrix/array types, by converting to same-shaped array.
@@ -16,54 +34,9 @@ export function compareMatricesAndArrays(
   y: unknown
 ): number {
   if (isSparseMatrix(x) && isSparseMatrix(y)) {
-    return compareArrays(
-      compareNatural,
-      (x as unknown as { toJSON(): { values: unknown[] } }).toJSON().values,
-      (y as unknown as { toJSON(): { values: unknown[] } }).toJSON().values
-    );
+    return compareArrays(compareNatural, x.toJSON().values, y.toJSON().values);
   }
-  if (isSparseMatrix(x)) {
-    // note: convert to array is expensive
-    return compareMatricesAndArrays(
-      compareNatural,
-      (x as unknown as { toArray(): unknown[] }).toArray(),
-      y
-    );
-  }
-  if (isSparseMatrix(y)) {
-    // note: convert to array is expensive
-    return compareMatricesAndArrays(
-      compareNatural,
-      x,
-      (y as unknown as { toArray(): unknown[] }).toArray()
-    );
-  }
-
-  // convert DenseArray into Array
-  if (isDenseMatrix(x)) {
-    return compareMatricesAndArrays(
-      compareNatural,
-      (x as unknown as { toJSON(): { data: unknown[] } }).toJSON().data,
-      y
-    );
-  }
-  if (isDenseMatrix(y)) {
-    return compareMatricesAndArrays(
-      compareNatural,
-      x,
-      (y as unknown as { toJSON(): { data: unknown[] } }).toJSON().data
-    );
-  }
-
-  // convert scalars to array
-  if (!Array.isArray(x)) {
-    return compareMatricesAndArrays(compareNatural, [x], y);
-  }
-  if (!Array.isArray(y)) {
-    return compareMatricesAndArrays(compareNatural, x, [y]);
-  }
-
-  return compareArrays(compareNatural, x, y);
+  return compareArrays(compareNatural, entries(x), entries(y));
 }
 
 /**

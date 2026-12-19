@@ -78,8 +78,12 @@ import { createNorm } from '../arith-factories/basic-ops/norm.js';
 
 // Keep the scalar bindings captured by det and inv before upgrading to
 // collection arithmetic. The host reuses these instances in its larger graph.
+function resolve<D, T>(create: (deps: D) => T, scope: Record<string, unknown>): T {
+  return create(scope as D);
+}
+
 function bind<D, T>(create: ((deps: D) => T) & { fn: string }): T {
-  const value = create(factoryScope as D);
+  const value = resolve(create, factoryScope);
   factoryScope[create.fn] = value;
   return value;
 }
@@ -175,17 +179,18 @@ const subtract = bind(createSubtract);
 const divide = bind(createSelectedDivide);
 // Only the BigNumber branch of the symmetric solver needs transcendental
 // operations. The core decimal methods preserve precision without a trig edge.
-const eigs = buildEigs({
+const eigs = resolve(buildEigs, {
   ...factoryScope,
   atan: (x: BigNumber) => x.atan(),
   cos: (x: BigNumber) => x.cos(),
   sin: (x: BigNumber) => x.sin(),
-} as unknown as Parameters<typeof buildEigs>[0]);
+});
+
 factoryScope.eigs = eigs;
 const norm = bind(createNorm);
 
 registerCollectionBinary(factoryScope);
-const inverse = (m: unknown) => acceleratedInv(m, inv as unknown as (x: unknown) => unknown);
+const inverse = (m: unknown) => acceleratedInv(m, inv);
 registerDivideInverse(inverse);
 registerExactReductions({
   sqrt,

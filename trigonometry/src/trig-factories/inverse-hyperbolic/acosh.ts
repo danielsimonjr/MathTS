@@ -3,6 +3,7 @@ import {
   type TypedFunction,
   type FactoryComplex as Complex,
   type BigNumberInstance as BigNumber,
+  type Decimal,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for acosh
@@ -56,8 +57,8 @@ export const createAcosh = /* #__PURE__ */ factory(
         return x.acosh();
       },
 
-      BigNumber: function (x: BigNumber): BigNumber {
-        return (x as unknown as { acosh(): BigNumber }).acosh();
+      BigNumber: function (x: BigNumber): Decimal {
+        return x.acosh();
       },
     }) as TypedFunction;
   }

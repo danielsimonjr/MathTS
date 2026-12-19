@@ -193,7 +193,7 @@ describe('serializeWorkbook', () => {
   });
 
   it('should throw on a structurally invalid workbook (no cells array)', () => {
-    expect(() => serializeWorkbook({ version: '1.0' } as unknown as Workbook)).toThrow();
+    expect(() => Reflect.apply(serializeWorkbook, undefined, [{ version: '1.0' }])).toThrow();
   });
 });
 

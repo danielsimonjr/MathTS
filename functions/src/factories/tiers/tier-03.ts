@@ -85,7 +85,7 @@ const factoryDet = arithmeticFactories.det;
 // to the factory for small / non-numeric / non-square inputs. Internal factory
 // consumers (e.g. inv) keep using `factoryScope.det` unchanged.
 export const det = ((m: unknown) =>
-  acceleratedDet(m, factoryDet as unknown as (x: unknown) => unknown)) as PublicDet;
+  acceleratedDet(m, factoryDet as (x: unknown) => unknown)) as PublicDet;
 
 // Arithmetic initializes reshape with its scalar integer check.
 export const reshape = arithmeticFactories.reshape;

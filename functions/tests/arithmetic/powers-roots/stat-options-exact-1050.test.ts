@@ -1,3 +1,4 @@
+import { invoke } from '../runtime-dispatch.js';
 /**
  * #1050: `mean`, `variance` and `std` with an options object accept exact data. `ddof` scales the
  * sum of squared deviations by `n - ddof` (NaN when `n - ddof` is not positive), and `skipNaN` drops the
@@ -125,12 +126,15 @@ describe('#1050 options objects on exact data', () => {
         variance(numCube, dim, { ddof: 0 })
       );
     }
-    expect(
-      (mean(cube, bignumber(2) as never, { skipNaN: true }) as unknown[][]).flat().map(str)
-    ).toEqual(['1.5', '3.5', '5.5', '8']);
+    expect((mean(cube, bignumber(2), { skipNaN: true }) as unknown[][]).flat().map(str)).toEqual([
+      '1.5',
+      '3.5',
+      '5.5',
+      '8',
+    ]);
   });
 
   it('an options object with no known key still throws', () => {
-    expect(() => variance([bn(1), bn(2)], { foo: 1 } as never)).toThrow(TypeError);
+    expect(() => invoke(variance, [bn(1), bn(2)], { foo: 1 })).toThrow(TypeError);
   });
 });

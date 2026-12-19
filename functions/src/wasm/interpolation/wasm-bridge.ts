@@ -26,13 +26,7 @@
  */
 
 import { wasmLoader } from '../WasmLoader.js';
-import {
-  getWasm,
-  isAsWasm,
-  withAsF64,
-  asReadReturnedF64,
-  type RawWasm,
-} from '../bridges/common.js';
+import { getWasm, isAsWasm, withAsF64, asReadReturnedF64 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
 
 /**
@@ -122,7 +116,7 @@ export function tridiagSolveDispatch(
 ): Float64Array {
   const n = diag.length;
   if (n >= WASM_TRIDIAG_THRESHOLD && wasmPolicyAllows('tridiag_solve_f64', n)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: tridiag_solve_f64(diag, lower, upper, rhs) -> Float64Array
@@ -206,7 +200,7 @@ export function dividedDifferenceJS(xs: Float64Array, ys: Float64Array): Float64
 export function dividedDifferenceDispatch(xs: Float64Array, ys: Float64Array): Float64Array {
   const n = xs.length;
   if (n >= WASM_INTERP_THRESHOLD && wasmPolicyAllows('divided_difference_f64', n)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: divided_difference_f64(xs, ys) -> Float64Array

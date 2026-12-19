@@ -3,7 +3,7 @@ import type { BigNumber } from '@danielsimonjr/mathts-core';
 import { eigs as eigsRaw, bignumber, complex, matrix } from '../../../src/index.js';
 
 type EigResult = { values: unknown; eigenvectors?: { value: unknown; vector: unknown }[] };
-const eigs = eigsRaw as unknown as (m: unknown, o?: object) => EigResult;
+const eigs = eigsRaw as (m: unknown, o?: object) => EigResult;
 
 const bn = (x: number | string): BigNumber => bignumber(x);
 const num = (x: unknown): number =>
@@ -24,14 +24,14 @@ function vecArr(v: unknown): unknown[] {
 
 describe('eigs of real symmetric matrices with small or large entries (#1243)', () => {
   const ref = (
-    eigs(matrix(BASE), { eigenvectors: false }).values as unknown as { toArray(): number[] }
+    eigs(matrix(BASE), { eigenvectors: false }).values as { toArray(): number[] }
   ).toArray();
 
   for (const c of SCALES_NUMBER) {
     it(`number matrix scaled by ${c} gives c * eigs(A)`, () => {
       const A = BASE.map((r) => r.map((x) => x * c));
       const { values, eigenvectors } = eigs(matrix(A));
-      const vals = (values as unknown as { toArray(): number[] }).toArray();
+      const vals = (values as { toArray(): number[] }).toArray();
       vals.forEach((v, k) =>
         expect(Math.abs(v - ref[k] * c)).toBeLessThanOrEqual(1e-10 * Math.abs(ref[k] * c))
       );
@@ -50,7 +50,7 @@ describe('eigs of real symmetric matrices with small or large entries (#1243)', 
       const c = bn(cs);
       const A = BASE.map((r) => r.map((x) => bn(x).times(c)));
       const { values, eigenvectors } = eigs(matrix(A));
-      const vals = (values as unknown as { toArray(): BigNumber[] }).toArray();
+      const vals = (values as { toArray(): BigNumber[] }).toArray();
       vals.forEach((v, k) => {
         const want = c.times(ref[k]);
         expect(v.minus(want).abs().lte(want.abs().times('1e-10'))).toBe(true);
@@ -74,7 +74,7 @@ describe('eigs of real symmetric matrices with small or large entries (#1243)', 
         [0, 0],
       ])
     );
-    expect((values as unknown as { toArray(): number[] }).toArray()).toEqual([0, 0]);
+    expect((values as { toArray(): number[] }).toArray()).toEqual([0, 0]);
   });
 
   it('a diagonal matrix keeps its diagonal at tiny scale', () => {
@@ -85,7 +85,7 @@ describe('eigs of real symmetric matrices with small or large entries (#1243)', 
         [0, c],
       ])
     );
-    expect((values as unknown as { toArray(): number[] }).toArray()).toEqual([c, 3 * c]);
+    expect((values as { toArray(): number[] }).toArray()).toEqual([c, 3 * c]);
   });
 
   it('a uniformly tiny matrix rotates (positive control)', () => {
@@ -96,7 +96,7 @@ describe('eigs of real symmetric matrices with small or large entries (#1243)', 
       ]),
       { eigenvectors: false }
     );
-    const v = (values as unknown as { toArray(): number[] }).toArray();
+    const v = (values as { toArray(): number[] }).toArray();
     expect(Math.abs(v[0] - 1e-14)).toBeLessThanOrEqual(1e-8 * 1e-14);
     expect(Math.abs(v[1] - 3e-14)).toBeLessThanOrEqual(1e-8 * 3e-14);
   });
@@ -111,7 +111,7 @@ describe('eigs of real symmetric matrices with small or large entries (#1243)', 
 
   it('a graded number matrix keeps the small eigenvalues to relative 1e-8', () => {
     const { values, eigenvectors } = eigs(matrix(GRADED));
-    const v = (values as unknown as { toArray(): number[] }).toArray();
+    const v = (values as { toArray(): number[] }).toArray();
     v.forEach((x, k) =>
       expect(Math.abs(x - GRADED_WANT[k])).toBeLessThanOrEqual(1e-8 * GRADED_WANT[k])
     );
@@ -130,7 +130,7 @@ describe('eigs of real symmetric matrices with small or large entries (#1243)', 
   it('a graded BigNumber matrix keeps the small eigenvalues to relative 1e-8', () => {
     const A = GRADED.map((r) => r.map((x) => bn(x)));
     const { values } = eigs(matrix(A), { eigenvectors: false });
-    const v = (values as unknown as { toArray(): BigNumber[] }).toArray();
+    const v = (values as { toArray(): BigNumber[] }).toArray();
     v.forEach((x, k) => {
       const want = bn(GRADED_WANT[k]);
       expect(x.minus(want).abs().lte(want.times('1e-8'))).toBe(true);
@@ -147,7 +147,7 @@ describe('eigs of real symmetric matrices with small or large entries (#1243)', 
       ]),
       { eigenvectors: false }
     );
-    const v = (values as unknown as { toArray(): number[] }).toArray();
+    const v = (values as { toArray(): number[] }).toArray();
     const m = 1.25e-12;
     const d = Math.sqrt(0.25e-12 ** 2 + 1e-13 ** 2);
     expect(Math.abs(v[0] - (m - d))).toBeLessThanOrEqual(1e-8 * (m - d));
@@ -217,7 +217,7 @@ describe('eigs of a real symmetric matrix: termination at the limits of the arit
     // every entry is a multiple of 1e-322, about 20 subnormal units
     const A = RANK2.map((r) => r.map((x) => x * 1e-322));
     const { values } = eigs(matrix(A), { eigenvectors: false });
-    const v = (values as unknown as { toArray(): number[] }).toArray();
+    const v = (values as { toArray(): number[] }).toArray();
     expect(v).toHaveLength(9);
     // the two nonzero eigenvalues of RANK2 are 8.3411 and 22.6589; a
     // subnormal entry holds about one digit
@@ -236,14 +236,14 @@ describe('eigs of a real symmetric matrix: termination at the limits of the arit
     );
     for (let i = 0; i < 6; i++) for (let j = 0; j < i; j++) A[i][j] = A[j][i];
     const { values } = eigs(matrix(A), { precision: 0, eigenvectors: false });
-    const v = (values as unknown as { toArray(): number[] }).toArray();
+    const v = (values as { toArray(): number[] }).toArray();
     v.forEach((x, k) => expect(Math.abs(x - d[k])).toBeLessThanOrEqual(1e-13));
   });
 
   it('a precision of 0 terminates for a BigNumber matrix', () => {
     const A = BASE.map((r) => r.map((x) => bn(x)));
     const { values } = eigs(matrix(A), { precision: 0, eigenvectors: false });
-    const v = (values as unknown as { toArray(): BigNumber[] }).toArray();
+    const v = (values as { toArray(): BigNumber[] }).toArray();
     // trace and the largest eigenvalue to 50 digits
     expect(v[0].plus(v[1]).plus(v[2]).minus(12).abs().lte('1e-50')).toBe(true);
     expect(
@@ -256,7 +256,7 @@ describe('eigs of a real symmetric matrix: termination at the limits of the arit
       Array.from({ length: 6 }, (_, j) => bn((i + 1) * (j + 1)))
     );
     const { values } = eigs(matrix(A), { eigenvectors: false });
-    const v = (values as unknown as { toArray(): BigNumber[] }).toArray();
+    const v = (values as { toArray(): BigNumber[] }).toArray();
     expect(v[5].minus(91).abs().lte('1e-55')).toBe(true);
     for (let k = 0; k < 5; k++) expect(v[k].abs().lte('1e-55')).toBe(true);
   });
@@ -272,7 +272,7 @@ describe('eigs of a real symmetric matrix: termination at the limits of the arit
         ]),
         { eigenvectors: false }
       );
-      const v = (values as unknown as { toArray(): number[] }).toArray();
+      const v = (values as { toArray(): number[] }).toArray();
       expect(Math.abs(v[0] - 1)).toBeLessThanOrEqual(1e-12);
       expect(Math.abs(v[1] - 3)).toBeLessThanOrEqual(1e-12);
       expect(v[2]).toBe(huge);
@@ -285,7 +285,7 @@ describe('eigs of a real symmetric matrix: termination at the limits of the arit
       ]),
       { eigenvectors: false }
     );
-    const w = (values as unknown as { toArray(): number[] }).toArray();
+    const w = (values as { toArray(): number[] }).toArray();
     expect(Math.abs(w[0] + 0.99999)).toBeLessThanOrEqual(1e-12);
     expect(Math.abs(w[1] - 1.00001)).toBeLessThanOrEqual(1e-12);
     const B = [
@@ -294,7 +294,7 @@ describe('eigs of a real symmetric matrix: termination at the limits of the arit
       [bn(0), bn(1), bn(2)],
     ];
     const big = (
-      eigs(matrix(B), { eigenvectors: false }).values as unknown as { toArray(): BigNumber[] }
+      eigs(matrix(B), { eigenvectors: false }).values as { toArray(): BigNumber[] }
     ).toArray();
     expect(big[0].minus(1).abs().lte('1e-50')).toBe(true);
     expect(big[1].minus(3).abs().lte('1e-50')).toBe(true);

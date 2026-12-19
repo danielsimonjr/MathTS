@@ -1,3 +1,4 @@
+import type { VectorSignatures } from '../../shared/vector-transform.js';
 /**
  * Nonlinear system solver: `fsolve` (damped Newton with a backtracking line
  * search) for `F: R^n -> R^n`. Complements the scalar open root-finders
@@ -212,10 +213,10 @@ function solveSystem(
 }
 
 /** Solve a nonlinear system while preserving a matrix starting point's storage. */
-export const fsolve = mathTyped('fsolve', {
+export const fsolve = mathTyped<VectorSignatures>('fsolve', {
   'function, any': solveSystem,
   'function, any, any': solveSystem,
-}) as unknown as typeof solveSystem;
+}) as typeof solveSystem;
 
 /** Alias for `fsolve` — `root(F, x0)` solves `F(x) = 0`. */
 export const root = fsolve;

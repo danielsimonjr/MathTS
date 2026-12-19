@@ -3,6 +3,7 @@ import {
   type TypedFunction,
   type FactoryComplex as Complex,
   type BigNumberInstance as BigNumber,
+  type Decimal,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 const name = 'asinh';
@@ -41,8 +42,8 @@ export const createAsinh = /* #__PURE__ */ factory(
         return x.asinh();
       },
 
-      BigNumber: function (x: BigNumber): BigNumber {
-        return x.asinh() as unknown as BigNumber;
+      BigNumber: function (x: BigNumber): Decimal {
+        return x.asinh();
       },
     }) as TypedFunction;
   }

@@ -1,3 +1,4 @@
+import { invoke } from '../runtime-dispatch.js';
 import { describe, it, expect } from 'vitest';
 import {
   DenseMatrix as NativeDense,
@@ -29,10 +30,10 @@ interface ColumnsMatrix {
 
 describe('DenseMatrix#columns (#1860)', () => {
   it('returns the columns of a 2-D matrix as n x 1 matrices', () => {
-    const m = matrix([
+    const m = invoke(matrix, [
       [1, 2, 3],
       [4, 5, 6],
-    ]) as unknown as ColumnsMatrix;
+    ]) as ColumnsMatrix;
     const cols = m.columns();
     expect(cols.length).toBe(3);
     expect(cols.map((c) => c.size())).toEqual([
@@ -48,17 +49,17 @@ describe('DenseMatrix#columns (#1860)', () => {
   });
 
   it('keeps the datatype and copies the values', () => {
-    const m = (matrix([[1, 2]]) as unknown as ColumnsMatrix).create([[1, 2]], 'number');
+    const m = (invoke(matrix, [[1, 2]]) as ColumnsMatrix).create([[1, 2]], 'number');
     const [first] = m.columns();
     expect(first.datatype()).toBe('number');
     const data = [[fraction(1, 3)]];
-    const f = matrix(data) as unknown as ColumnsMatrix;
+    const f = invoke(matrix, data) as ColumnsMatrix;
     const [col] = f.columns();
     expect(deepEqual(col.toArray(), [[fraction(1, 3)]])).toBe(true);
   });
 
   it('throws for a matrix that is not 2-D, as mathjs does', () => {
-    expect(() => (matrix([1, 2]) as unknown as ColumnsMatrix).columns()).toThrow(TypeError);
+    expect(() => (invoke(matrix, [1, 2]) as ColumnsMatrix).columns()).toThrow(TypeError);
   });
 });
 
@@ -88,15 +89,14 @@ describe('matrix JSON round trip through reviver (#1860)', () => {
   }
 
   it('the JSON of a matrix with a datatype carries it, as mathjs writes it', () => {
-    const base = matrix([[1]]) as unknown as ColumnsMatrix;
+    const base = invoke(matrix, [[1]]) as ColumnsMatrix;
     expect(base.create([[1, 2]], 'number').toJSON().datatype).toBe('number');
     expect('datatype' in base.toJSON()).toBe(false);
     // The storage-object constructor reads the datatype back, as the mathjs constructor does.
-    const Dense = (base as unknown as { constructor: new (d: unknown) => ColumnsMatrix })
-      .constructor;
-    const revived = new Dense({ data: [[1]], size: [1, 1], datatype: 'number' });
-    expect((revived as unknown as { datatype(): unknown }).datatype()).toBe('number');
-    const s = sparse([[1, 0]]) as unknown as ColumnsMatrix;
+    const Dense = base.constructor;
+    const revived = Reflect.construct(Dense, [{ data: [[1]], size: [1, 1], datatype: 'number' }]);
+    expect((revived as { datatype(): unknown }).datatype()).toBe('number');
+    const s = invoke(sparse, [[1, 0]]) as ColumnsMatrix;
     expect(s.create([[1, 0]], 'number').toJSON().datatype).toBe('number');
   });
 

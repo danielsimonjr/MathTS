@@ -136,10 +136,10 @@ describe('M1 — sparseMatrixFromVectors (matrixFromColumns / Rows)', () => {
     const spy = () => {
       throw new Error('sparse builder must not run');
     };
-    expect(() =>
-      matrixFromVectorList([], 'column', spy as never, spy as never, spy as never)
-    ).toThrow('At least one column is needed to construct a matrix.');
-    expect(() => matrixFromVectorList([], 'row', spy as never, spy as never, spy as never)).toThrow(
+    expect(() => matrixFromVectorList([], 'column', spy, spy, spy)).toThrow(
+      'At least one column is needed to construct a matrix.'
+    );
+    expect(() => matrixFromVectorList([], 'row', spy, spy, spy)).toThrow(
       'At least one row is needed to construct a matrix.'
     );
   });
@@ -267,7 +267,7 @@ describe('M17 — numeric-square predicate (minSide 8)', () => {
     const withComplex = [
       [new Complex(1, 0), 0],
       [0, 1],
-    ] as unknown as number[][];
+    ];
     expect(isLargeNumericSquare(withComplex)).toBe(false);
   });
 

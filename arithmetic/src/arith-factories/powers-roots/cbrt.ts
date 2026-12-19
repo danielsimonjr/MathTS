@@ -9,7 +9,7 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
-const { isComplex } = factoryChecks;
+const isComplex = (value: unknown): value is ComplexType => factoryChecks.isComplex(value);
 
 // Type definitions for cbrt
 interface ComplexType {
@@ -180,7 +180,7 @@ export const createCbrt = /* #__PURE__ */ factory(
         let result = x.clone();
         result.value = 1.0;
         result = result.pow(1.0 / 3); // Compute the units
-        result.value = _cbrtComplex(x.value as unknown as ComplexType); // Compute the value
+        result.value = _cbrtComplex(x.value); // Compute the value
         return result;
       } else {
         const negate = isNegative(x.value);
