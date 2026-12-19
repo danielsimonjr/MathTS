@@ -1,3 +1,4 @@
+import { invoke } from '../../../arithmetic/runtime-dispatch.js';
 /**
  * #1869: `sparse(data, datatype)` and `sparse(datatype)` set the datatype, as
  * `matrix(data, 'sparse', datatype)` does. The expected values were read from mathjs 15.3.0.
@@ -13,7 +14,7 @@ interface Typed {
 }
 
 // The cast lets a test pass a datatype of the wrong type.
-const make = sparse as unknown as (...args: unknown[]) => Typed;
+const make = (...args: unknown[]) => invoke(sparse, ...args) as Typed;
 
 describe('sparse(data, datatype) sets the datatype (mathjs 15.3.0)', () => {
   it('keeps number entries and records the datatype', () => {
@@ -74,9 +75,9 @@ describe('sparse(data, datatype) sets the datatype (mathjs 15.3.0)', () => {
   it.each(['BigNumber', 'Fraction', 'bigint'] as const)(
     'the expression form gives numbers under number: %s',
     (number) => {
-      const m = runWithConfig({ number }, () =>
+      const m = invoke(runWithConfig, { number }, () =>
         evaluate('sparse([3, 0; 5, 0], "number")')
-      ) as unknown as Typed;
+      ) as Typed;
       expect(m.storage()).toBe('sparse');
       expect(m.datatype()).toBe('number');
       expect(m.toArray()).toEqual([

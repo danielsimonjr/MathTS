@@ -45,7 +45,7 @@ function filled(v: number): Float64Array {
 
 /** Run `body` with the named AS kernel replaced by a stub that counts and throws. */
 function withStubbedKernel<T>(name: string, body: () => T): { result: T | Error; calls: number } {
-  const real = wasmLoader.getModule() as unknown as Record<string, unknown> | null;
+  const real = wasmLoader.getModule() as Record<string, unknown> | null;
   if (!real) throw new Error('the AS module is not loaded');
   let calls = 0;
   const clone: Record<string, unknown> = {};
@@ -55,13 +55,13 @@ function withStubbedKernel<T>(name: string, body: () => T): { result: T | Error;
     throw new Error('stub kernel');
   };
   const original = wasmLoader.getModule.bind(wasmLoader);
-  (wasmLoader as unknown as { getModule: () => unknown }).getModule = () => clone;
+  (wasmLoader as { getModule: () => unknown }).getModule = () => clone;
   try {
     return { result: body(), calls };
   } catch (e) {
     return { result: e as Error, calls };
   } finally {
-    (wasmLoader as unknown as { getModule: () => unknown }).getModule = original;
+    (wasmLoader as { getModule: () => unknown }).getModule = original;
   }
 }
 

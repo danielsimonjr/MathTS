@@ -68,7 +68,7 @@ export const createFreqz = /* #__PURE__ */ factory(
       [`${vector}, ${vector}, number`]: (b: FrequencyVector, a: FrequencyVector, count: number) =>
         response(b, a, Number(count)),
       [`${vector}, ${vector}, ${vector}`]: response,
-    }) as unknown as FreqzFunction;
+    }) as FreqzFunction;
     return freqz;
 
     function response(

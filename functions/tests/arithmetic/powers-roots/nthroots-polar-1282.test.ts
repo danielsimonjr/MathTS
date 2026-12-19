@@ -13,16 +13,13 @@ import { Complex } from '@danielsimonjr/mathts-core';
 import { nthRoots, complex } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const roots = nthRoots as unknown as Fn;
-const cx = complex as unknown as Fn;
+const roots = nthRoots as Fn;
+const cx = complex as Fn;
 
 /** The roots that mathjs gives for the same input, as [re, im] pairs. */
 function mathjsRoots(x: number | [number, number], n: number): Array<[number, number]> {
   const input = typeof x === 'number' ? x : mathjs.complex(x[0], x[1]);
-  return (mathjs.nthRoots(input as never, n) as unknown as mathjs.Complex[]).map((r) => [
-    r.re,
-    r.im,
-  ]);
+  return (mathjs.nthRoots(input, n) as mathjs.Complex[]).map((r) => [r.re, r.im]);
 }
 
 function expectRoots(got: unknown, want: Array<[number, number]>): void {

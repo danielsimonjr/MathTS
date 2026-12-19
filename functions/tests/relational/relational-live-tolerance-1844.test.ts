@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect, afterEach } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import * as native from '../../src/index.js';
@@ -26,7 +27,7 @@ type Lib = {
   [name: string]: unknown;
 };
 
-const NATIVE = native as unknown as Lib;
+const NATIVE = native;
 
 const TOLERANT = [
   'equal',
@@ -202,7 +203,7 @@ function callOn(L: Lib, name: string, pair: Pair[1]): unknown {
 }
 
 const oracleWith = (config: Record<string, unknown>): Lib =>
-  createOracle(oracleAll, config) as unknown as Lib;
+  invokeRuntime(createOracle, oracleAll, config) as Lib;
 
 const ORACLE_DEFAULT = oracleWith({});
 const ORACLE_WIDE = oracleWith(WIDE);

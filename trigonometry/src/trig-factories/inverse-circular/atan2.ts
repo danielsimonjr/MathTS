@@ -7,10 +7,19 @@ import {
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type AlgorithmFunction,
   type BigNumberInstance as BigNumber,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { Matrix } from '@danielsimonjr/mathts-core/internal';
+type Suite = ReturnType<typeof createMatrixAlgorithmSuite>;
+type Options = Parameters<Suite>[0];
+type AtanOptions = Omit<Options, 'SS' | 'DS' | 'SD' | 'Ss' | 'sS'> & {
+  SS: ReturnType<typeof createMatAlgo09xS0Sf>;
+  DS: ReturnType<typeof createMatAlgo03xDSf>;
+  SD: ReturnType<typeof createMatAlgo02xDS0>;
+  Ss: ReturnType<typeof createMatAlgo11xS0s>;
+  sS: ReturnType<typeof createMatAlgo12xSfs>;
+};
+type MatrixSuite = (options: Options | AtanOptions) => ReturnType<Suite>;
 
 // Type definitions for atan2
 interface BigNumberConstructor {
@@ -44,7 +53,7 @@ export const createAtan2 = /* #__PURE__ */ factory(
     const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
       typed,
       matrix,
-    });
+    }) as MatrixSuite;
 
     /**
      * Calculate the inverse tangent function with two arguments, y/x.
@@ -90,11 +99,11 @@ export const createAtan2 = /* #__PURE__ */ factory(
       },
       matrixAlgorithmSuite({
         scalar: 'number | BigNumber',
-        SS: matAlgo09xS0Sf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        SD: matAlgo02xDS0 as unknown as AlgorithmFunction,
-        Ss: matAlgo11xS0s as unknown as AlgorithmFunction,
-        sS: matAlgo12xSfs as unknown as AlgorithmFunction,
+        SS: matAlgo09xS0Sf,
+        DS: matAlgo03xDSf,
+        SD: matAlgo02xDS0,
+        Ss: matAlgo11xS0s,
+        sS: matAlgo12xSfs,
       })
     );
   }

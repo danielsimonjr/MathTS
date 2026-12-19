@@ -9,6 +9,7 @@
  * after each call has copied its results out.
  */
 
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { loadWasm, lgamma, bitAnd, welchPSD } from '../../src/index.js';
 import { wasmLoader } from '../../src/wasm/WasmLoader.js';
@@ -20,7 +21,7 @@ const CALLS = 200;
 const GROWTH_BUDGET = 4 * 1024 * 1024;
 
 function memoryBytes(): number {
-  const mod = wasmLoader.getModule() as unknown as { memory: WebAssembly.Memory } | null;
+  const mod = wasmLoader.getModule() as { memory: WebAssembly.Memory } | null;
   if (!mod) throw new Error('module not loaded');
   return mod.memory.buffer.byteLength;
 }
@@ -57,7 +58,7 @@ describe('managed-ABI calls keep WASM memory bounded', () => {
   });
 
   it('the binary exports heap_reset', () => {
-    const mod = wasmLoader.getModule() as unknown as Record<string, unknown>;
+    const mod = invokeMethod(wasmLoader, 'getModule') as Record<string, unknown>;
     expect(typeof mod.heap_reset).toBe('function');
   });
 

@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../runtime-dispatch.js';
 import { describe, it, expect } from 'vitest';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import * as f from '../../../src/index.js';
@@ -8,7 +9,7 @@ import * as f from '../../../src/index.js';
  * 2^53 never ended because `i++` does not change i. mathjs 15.2.0 throws on the first three.
  */
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name];
+const fn = (name: string): AnyFn => runtimeFunctions(f)[name];
 const b = (v: string | number): BigNumber => new BigNumber(v);
 const GCD = 'Parameters in function gcd must be integer numbers';
 const LCM = 'Parameters in function lcm must be integer numbers';

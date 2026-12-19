@@ -28,7 +28,7 @@ const dependencies = ['divideScalar', 'multiply', 'subtract'] as const;
 
 export const createCsSpsolve = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ divideScalar, multiply, subtract }: CsSpSolveDependencies) => {
     /**
      * The function csSpsolve() computes the solution to G * x = bk, where bk is the

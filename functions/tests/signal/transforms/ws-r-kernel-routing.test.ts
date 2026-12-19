@@ -114,7 +114,7 @@ describe('median: one pass, one copy, selection', () => {
   });
 
   it('keeps the general path for NaN, nested arrays and non-number values', () => {
-    expect(median([[1, 2], [3, 4], [5]] as unknown as number[])).toBe(3);
+    expect(median([[1, 2], [3, 4], [5]])).toBe(3);
     const withNaN = median([1, Number.NaN, 3]);
     expect(Number.isNaN(withNaN) || typeof withNaN === 'number').toBe(true);
     expect(median([])).toBeNaN();
@@ -208,7 +208,7 @@ describe('fft: the number[] route and the Float64Array route are one kernel', ()
     expect(got[0].re).toBe(10);
     expect(got[2].re).toBe(-2);
     const z = Array.from({ length: 128 }, (_, i) => ({ re: Math.cos(i), im: Math.sin(i) }));
-    const viaComplex = fft(z as unknown as number[]) as Array<{ re: number; im: number }>;
+    const viaComplex = fft(z) as Array<{ re: number; im: number }>;
     expect(viaComplex).toHaveLength(128);
   });
 });

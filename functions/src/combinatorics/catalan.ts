@@ -1,11 +1,8 @@
+import type { BigNumber } from '@danielsimonjr/mathts-core';
 import { factory } from '@danielsimonjr/mathts-core/internal';
-import {
-  type TypedFunction,
-  type BigNumberInstance as BigNumber,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertLoopOrder, MAX_LOOP_ORDER } from '../shared/limits.js';
 import { roundedCatalan } from './rounded-loop.js';
-import type { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
 
 // Type definitions for combinatorics
 type BigNumberType = BigNumber;
@@ -114,10 +111,8 @@ export const createCatalan = /* #__PURE__ */ factory(
           return c;
         }
         // A working-precision loop with a rounding proof, or the exact bigint loop (#1164).
-        assertLoopOrder('catalan', 'n', (n as unknown as CoreBigNumber).toNumber());
-        return roundedCatalan(
-          (n as unknown as CoreBigNumber).toBigInt()
-        ) as unknown as BigNumberType;
+        assertLoopOrder('catalan', 'n', n.toNumber());
+        return roundedCatalan(n.toBigInt());
       },
     });
   }

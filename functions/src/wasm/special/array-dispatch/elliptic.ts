@@ -5,7 +5,6 @@ import {
   withAsF64,
   asReadReturnedF64,
   makeUnaryArrayDispatch,
-  type RawWasm,
 } from '../../bridges/common.js';
 import { ellipticKScalar, ellipticECompleteScalar } from '../scalars.js';
 import { wasmPolicyAllows } from '../../policy.js';
@@ -394,7 +393,7 @@ function multiArrayDispatch(
 ): Float64Array {
   const n = inputs[0].length;
   if (n >= WASM_SPECIAL_THRESHOLD && wasmPolicyAllows(name, n)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         const out = withAsF64(wasm, inputs, (mod, headers) =>

@@ -1,3 +1,4 @@
+import { invokeMethod } from '../../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { qr, matrix } from '../../../src/index.js';
 
@@ -5,8 +6,8 @@ interface MatLike {
   valueOf(): number[][];
 }
 const math = {
-  qr: qr as unknown as (a: unknown) => { Q: number[][]; R: number[][] },
-  matrix: matrix as unknown as (a: unknown) => MatLike,
+  qr: qr as (a: unknown) => { Q: number[][]; R: number[][] },
+  matrix: matrix as (a: unknown) => MatLike,
 };
 
 function matmul(Q: number[][], R: number[][]): number[][] {
@@ -55,7 +56,7 @@ describe('qr small-matrix absolute cutoff (#1168)', () => {
   }
   it('Matrix input gives the same result as array input', () => {
     const A = scaled(3e-10, -19);
-    const r = math.qr(math.matrix(A)) as unknown as { Q: MatLike; R: MatLike };
+    const r = invokeMethod(math, 'qr', math.matrix(A)) as { Q: MatLike; R: MatLike };
     expect(relErr(A, r.Q.valueOf(), r.R.valueOf())).toBeLessThan(1e-14);
   });
 

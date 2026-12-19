@@ -97,7 +97,7 @@ export const createDiff = /* #__PURE__ */ factory(
         'Matrix,number',
         (selfMn) => (arr: unknown, dim: unknown) => selfMn(arr, number(dim))
       ),
-    }) as unknown as TypedFunction;
+    });
 
     /**
      * Recursively find the correct dimension in the array/matrix

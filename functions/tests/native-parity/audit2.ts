@@ -12,6 +12,7 @@
  * reproduces (a fix deletes it in the same change). Regenerate one file with
  * `node scripts/write-native-parity-baseline.mjs <name>` from `functions/` (plain `node`).
  */
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjsModule from 'mathjs';
 import {
@@ -190,7 +191,7 @@ export function mathjsWith(configId: string): Rec {
   if (configId === 'default') return oracle;
   let m = instances.get(configId);
   if (m === undefined) {
-    m = mathjsModule.create(mathjsModule.all, CONFIGS[configId]) as unknown as Rec;
+    m = invokeMethod(mathjsModule, 'create', mathjsModule.all, CONFIGS[configId]) as Rec;
     instances.set(configId, m);
   }
   return m;

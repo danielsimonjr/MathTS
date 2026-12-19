@@ -53,8 +53,8 @@ interface Node {
   fn?: { name: string };
   toString(): string;
 }
-const parse = _parseRaw as unknown as (s: string) => Node;
-const evaluate = _evaluateRaw as unknown as (s: string, scope?: Record<string, number>) => number;
+const parse = _parseRaw as (s: string) => Node;
+const evaluate = _evaluateRaw as (s: string, scope?: Record<string, number>) => number;
 
 class NotIntegrable extends Error {}
 

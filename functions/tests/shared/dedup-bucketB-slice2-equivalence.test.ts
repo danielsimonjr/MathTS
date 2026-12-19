@@ -902,7 +902,7 @@ describe('collection utils — deepMap / deepForEach (Matrix branch, representat
       return this.data;
     }
   }
-  (MockMatrix.prototype as unknown as { isMatrix: boolean }).isMatrix = true;
+  Reflect.set(MockMatrix.prototype, 'isMatrix', true);
 
   it('deepMap dispatches identically to the Matrix branch across expression / functions / core', () => {
     const values = [1, 2, 3, 4];
@@ -1094,7 +1094,7 @@ describe('map utils — ObjectWrappingMap / PartitionedMap behavioral parity', (
       const forEachSeen: unknown[] = [];
       m.forEach((v) => forEachSeen.push(v));
       const entries = drainIterator(m.entries() as Iterator<[unknown, unknown]>);
-      const spread = [...(m as unknown as Iterable<[unknown, unknown]>)];
+      const spread = [...{ [Symbol.iterator]: Reflect.get(m, Symbol.iterator).bind(m) }];
       m.delete('x' as never);
       const hasAfterDelete = m.has('x' as never);
       return { got, has, hasAfterDelete, size: m.size, entries, forEachSeen, spread };
@@ -1126,7 +1126,7 @@ describe('map utils — ObjectWrappingMap / PartitionedMap behavioral parity', (
       const forEachSeen: unknown[] = [];
       p.forEach((v) => forEachSeen.push(v));
       const entries = drainIterator(p.entries() as Iterator<[unknown, unknown]>).sort();
-      const spread = [...(p as unknown as Iterable<[unknown, unknown]>)].sort();
+      const spread = [...{ [Symbol.iterator]: Reflect.get(p, Symbol.iterator).bind(p) }].sort();
       p.delete('a' as never);
       return { got, has, size: p.size, entries, forEachSeen: forEachSeen.sort(), spread };
     }

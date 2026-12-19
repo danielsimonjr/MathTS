@@ -12,6 +12,7 @@
  * `false` reads as `false` in MathTS and as 0 in mathjs, so sparse results compare by
  * `Number`.
  */
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -20,8 +21,8 @@ import * as compat from '../../../compat/src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 type Lib = Record<string, Fn>;
-const MT = math as unknown as Lib;
-const MJ = mathjs as unknown as Lib;
+const MT = math;
+const MJ = mathjs;
 
 const NAMES = [
   'equal',
@@ -51,7 +52,7 @@ function norm(x: unknown): unknown {
   return typeof v === 'boolean' ? Number(v) : v;
 }
 
-type Case = [string, (lib: Lib) => unknown[]];
+type Case = [string, (lib: typeof math | typeof mathjs) => unknown[]];
 const CASES: Case[] = [
   [
     'Array, Array',
@@ -134,8 +135,8 @@ describe('#975 / #1307 values and storage follow mathjs 15.2.0', () => {
   for (const name of NAMES) {
     for (const [label, build] of CASES) {
       it(`${name}: ${label}`, () => {
-        const mt = MT[name](...build(MT));
-        const mj = MJ[name](...build(MJ));
+        const mt = invokeMethod(MT, name, ...build(MT));
+        const mj = invokeMethod(MJ, name, ...build(MJ));
         expect(norm(mt)).toEqual(norm(mj));
       });
     }
@@ -229,10 +230,14 @@ describe('#975 rich scalars against a collection', () => {
 describe('#975 result storage', () => {
   it('Array in, Array out; a factory matrix in, a factory dense matrix out', () => {
     expect(Array.isArray(MT.larger([1, 2], 1))).toBe(true);
-    expect((MT.larger(MT.matrix(A), 2) as object).constructor.name).toBe('BridgeDenseMatrix');
+    expect((invokeMethod(MT, 'larger', MT.matrix(A), 2) as object).constructor.name).toBe(
+      'BridgeDenseMatrix'
+    );
   });
   it('two CSC operands give a CSC matrix with the mathjs structure', () => {
-    const r = MT.smaller(
+    const r = invokeMethod(
+      MT,
+      'smaller',
       MT.sparse(A),
       MT.sparse([
         [2, 2],
@@ -243,13 +248,15 @@ describe('#975 result storage', () => {
       _index: number[];
       _ptr: number[];
     };
-    const live = MJ.smaller(
+    const live = invokeMethod(
+      MJ,
+      'smaller',
       MJ.sparse(A),
       MJ.sparse([
         [2, 2],
         [2, 2],
       ])
-    ) as unknown as {
+    ) as {
       _index: number[];
       _ptr: number[];
     };
@@ -334,17 +341,17 @@ describe('#1307 operators in an expression', () => {
       ],
     ],
   ];
-  const c = compat.create(compat.all) as unknown as { evaluate: Fn };
+  const c = compat.create(compat.all) as { evaluate: Fn };
   for (const [expr, expected] of cases) {
     it(`functions evaluate("${expr}")`, () => {
-      expect(norm((math.evaluate as unknown as Fn)(expr))).toEqual(norm(expected));
+      expect(norm((math.evaluate as Fn)(expr))).toEqual(norm(expected));
     });
     it(`compat evaluate("${expr}")`, () => {
       expect(norm(c.evaluate(expr))).toEqual(norm(expected));
     });
   }
   it('the compat instance function takes a collection', () => {
-    const l = (compat.create(compat.all) as unknown as Lib).larger;
+    const l = (invokeMethod(compat, 'create', compat.all) as Lib).larger;
     expect(l([1, 2, 3], 1)).toEqual([false, true, true]);
   });
 });

@@ -83,11 +83,11 @@ describe('#755 detach and noGrad', () => {
   it('noGrad does not grow the tape node list', () => {
     const tape = new Tape();
     const x = TapedTensor.fromTensorAsInput(new Tensor([2], new Float64Array([1, 2])), tape);
-    const n0 = (tape as unknown as { nodes: unknown[] }).nodes?.length ?? 0;
+    const n0 = tape['nodes'].length;
     tape.noGrad(() => {
       x.square();
     });
-    const nodes = (tape as unknown as { nodes: unknown[] }).nodes;
+    const nodes = tape['nodes'];
     expect(nodes.length).toBe(n0);
   });
 });

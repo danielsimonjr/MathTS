@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { evaluate, matrix, pickRandom, sparse } from '../../dist/index.js';
@@ -24,10 +25,10 @@ it('returns one scalar for a single draw and keeps storage for counted draws', (
     expect(draws.toArray()).toEqual(
       'storage' in input && input.storage() === 'dense' ? [6, 6] : [[6], [6]]
     );
-    const rowDraws = evaluate('pickRandom(x,opts)', {
+    const rowDraws = invokeRuntime(evaluate, 'pickRandom(x,opts)', {
       x: input,
       opts: { weights: [0, 1], number: 2, elementWise: false },
-    }) as unknown as typeof draws;
+    }) as typeof draws;
     expect(rowDraws.constructor).toBe(input.constructor);
     expect(rowDraws.toArray()).toEqual([
       [6, 7],

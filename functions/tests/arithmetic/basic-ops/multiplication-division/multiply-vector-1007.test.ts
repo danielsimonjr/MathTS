@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../runtime-dispatch.js';
 /**
  * #1007 item 1 (and item 2 as a pin): `multiply` takes 1-D operands like mathjs.
  *
@@ -19,11 +20,11 @@ import * as compat from '../../../../../compat/src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 type Mat = { toArray(): unknown; size(): number[]; constructor: { name: string } };
-const multiply = math.multiply as unknown as Fn;
-const matrix = math.matrix as unknown as (d: unknown) => Mat;
-const sparse = math.sparse as unknown as (d: unknown) => Mat;
-const bigint = (math as unknown as Record<string, Fn>).bigint;
-const mj = mathjs as unknown as Record<string, Fn>;
+const multiply = math.multiply as Fn;
+const matrix = math.matrix as (d: unknown) => Mat;
+const sparse = math.sparse as (d: unknown) => Mat;
+const bigint = runtimeFunctions(math).bigint;
+const mj = runtimeFunctions(mathjs);
 
 const A = [
   [1, 2],
@@ -69,8 +70,8 @@ describe('#1007 vector x vector', () => {
     expect([live[0].re, live[0].im]).toEqual([1, 0]);
   });
   it('evaluate("[1,2]*[3,4]") is 11, in functions and in compat', () => {
-    expect((math.evaluate as unknown as Fn)('[1,2]*[3,4]')).toBe(11);
-    const c = compat.create(compat.all) as unknown as { evaluate: Fn };
+    expect((math.evaluate as Fn)('[1,2]*[3,4]')).toBe(11);
+    const c = compat.create(compat.all) as { evaluate: Fn };
     expect(c.evaluate('[1,2]*[3,4]')).toBe(11);
   });
 });
@@ -116,8 +117,8 @@ describe('#1007 matrix x vector and vector x matrix', () => {
     expect(r.constructor.name).toBe('BridgeSparseMatrix');
   });
   it('evaluate("[[1,2],[3,4]] * [1,1]") has the value [3,7], in functions and in compat', () => {
-    expect(flat(plain((math.evaluate as unknown as Fn)('[[1,2],[3,4]] * [1,1]')))).toEqual([3, 7]);
-    const c = compat.create(compat.all) as unknown as { evaluate: Fn };
+    expect(flat(plain((math.evaluate as Fn)('[[1,2],[3,4]] * [1,1]')))).toEqual([3, 7]);
+    const c = compat.create(compat.all) as { evaluate: Fn };
     expect(flat(plain(c.evaluate('[[1,2],[3,4]] * [1,1]')))).toEqual([3, 7]);
   });
 });

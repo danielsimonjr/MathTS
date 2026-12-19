@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 // Issue #927: linsolve, lsolve and luSolve must accept a SparseMatrix. Imported by
 // package name (built dist). The sparse input is the issue's SPD tridiagonal matrix.
@@ -48,7 +49,7 @@ describe('issue #927: solvers accept SparseMatrix', () => {
   it('lsolve on a sparse input matches lsolve on the dense input (forward substitution)', () => {
     const S = SparseMatrix.fromCOO(3, 3, entries);
     const sparseX = (lsolve(S, [1, 0, 1]) as DenseMatrix).toArray().map((r) => r[0]);
-    const denseX = (lsolve(DENSE, [1, 0, 1]) as unknown as number[][]).map((r) => r[0]);
+    const denseX = (lsolve(DENSE, [1, 0, 1]) as number[][]).map((r) => r[0]);
     expect(maxAbsDiff(sparseX, denseX)).toBeLessThan(1e-14);
   });
 
@@ -87,11 +88,11 @@ describe('issue #927 review: every solver densifies through one guarded helper',
   });
 
   it('lsolveAll and usolveAll accept a matrix-package SparseMatrix', () => {
-    const a = lsolveAll(SparseMatrix.fromCOO(2, 2, L), [[2], [4]]) as unknown as Array<{
+    const a = invokeRuntime(lsolveAll, SparseMatrix.fromCOO(2, 2, L), [[2], [4]]) as Array<{
       toArray(): number[][];
     }>;
     expect(a[0].toArray()[0][0]).toBeCloseTo(1, 12);
-    const b = usolveAll(SparseMatrix.fromCOO(2, 2, U), [[4], [3]]) as unknown as Array<{
+    const b = invokeRuntime(usolveAll, SparseMatrix.fromCOO(2, 2, U), [[4], [3]]) as Array<{
       toArray(): number[][];
     }>;
     expect(b[0].toArray()[1][0]).toBeCloseTo(1, 12);

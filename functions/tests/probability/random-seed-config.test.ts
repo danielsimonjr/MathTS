@@ -10,6 +10,7 @@
  * unseeded generator, and a `runWithConfig` overlay that sets `randomSeed` draws from its own
  * generator, fresh on every entry, without moving the process-wide sequence.
  */
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { afterEach, describe, it, expect } from 'vitest';
 import {
   chain,
@@ -52,7 +53,7 @@ function draws(): unknown[] {
     evaluate('random()'),
     evaluate('randomInt(1, 1000)'),
     // `chain` declares no method list; this is the one call through it.
-    (chain([3]) as unknown as { random(): { done(): unknown } }).random().done(),
+    (invokeRuntime(chain, [3]) as { random(): { done(): unknown } }).random().done(),
   ];
 }
 
@@ -82,7 +83,7 @@ describe('config({ randomSeed }) makes the native generator reproducible', () =>
   it('a number seed is the seed of its string', () => {
     config({ randomSeed: '42' });
     const text = scalars(3);
-    config({ randomSeed: 42 as unknown as string });
+    invokeRuntime(config, { randomSeed: 42 });
     expect(scalars(3)).toEqual(text);
   });
 

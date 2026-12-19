@@ -129,7 +129,7 @@ export const createMatrixFromFunction = /* #__PURE__ */ factory(
       ) {
         return _create(size, fn, format, datatype);
       },
-    }) as unknown as TypedFunction;
+    });
 
     function _create(
       size: unknown[] | Matrix,

@@ -40,8 +40,8 @@ describe('native eigs: public result SHAPE for a native DenseMatrix (#1179, pre-
       new DenseMatrix([
         [5, 2.3],
         [2.3, 1],
-      ]) as never
-    ) as unknown as Pairs;
+      ])
+    ) as Pairs;
     // `main`: `r.values.constructor.name === 'BridgeDenseMatrix'`.
     // builder: plain Array (the typed factory resolves Matrix -> Array and never matricizes).
     expect(typeof (r.values as { toArray?: unknown }).toArray).toBe('function');
@@ -55,7 +55,7 @@ describe('native eigs: eigenvectors are unit-normalized (pre-#1561 native contra
     const r = eigs([
       [4, 1],
       [2, 3],
-    ]) as unknown as Pairs;
+    ]) as Pairs;
     const norms = r.eigenvectors!.map((p) => Math.hypot(...arr(p.vector).map((x) => re(x))));
     // main: [1.0000000000000002, 1.0000000000000002]; builder: [1, 2.5298221281]
     for (const n of norms) expect(n).toBeCloseTo(1, 9);
@@ -66,7 +66,7 @@ describe('native eigs: eigenvectors are unit-normalized (pre-#1561 native contra
       [5, 2.3, 1.2],
       [2.3, 1, 0.8],
       [1.2, 0.8, 7],
-    ]) as unknown as Pairs;
+    ]) as Pairs;
     for (const p of r.eigenvectors!) {
       expect(Math.hypot(...arr(p.vector).map((x) => re(x)))).toBeCloseTo(1, 9);
     }
@@ -78,7 +78,7 @@ describe('native eigs: `precision` is an accuracy knob, not a "drop the eigenval
     const r = eigs([
       [1, 2],
       [3, 4],
-    ]) as unknown as Pairs;
+    ]) as Pairs;
     const v = arr(r.values)
       .map(re)
       .sort((a, b) => a - b);
@@ -95,7 +95,7 @@ describe('native eigs: `precision` is an accuracy knob, not a "drop the eigenval
       [1, 2],
       [3, 4],
     ];
-    const r = eigs(A, 2 as never) as unknown as Pairs;
+    const r = eigs(A, 2) as Pairs;
     const v = arr(r.values)
       .map(re)
       .sort((a, b) => a - b);
@@ -123,8 +123,8 @@ describe('native eigs: `precision` is an accuracy knob, not a "drop the eigenval
         [4, 5, 6],
         [7, 8, 9],
       ],
-      { precision: 1e-6, eigenvectors: false } as never
-    ) as unknown as Pairs;
+      { precision: 1e-6, eigenvectors: false }
+    ) as Pairs;
     const v = arr(r.values).map(re);
     const byMagnitude = [...v].sort((a, b) => Math.abs(a) - Math.abs(b));
     expect(Math.abs(byMagnitude[0])).toBeLessThan(1e-13); // the zero eigenvalue
@@ -149,7 +149,7 @@ describe('native eigs: value order is the native real-part order (pre-#1561)', (
         [-1, 0],
       ],
     ]) {
-      const r = eigs(A as never) as unknown as Pairs;
+      const r = eigs(A) as Pairs;
       const vals = arr(r.values) as Array<{ re: number; im: number }>;
       expect(vals[0].im).toBeCloseTo(-1, 9);
       expect(vals[1].im).toBeCloseTo(1, 9);
@@ -165,9 +165,7 @@ describe('native eigs: deterministic across runs (no Math.random in the public p
     ];
     const sig = (): string =>
       JSON.stringify(
-        (eigs(A as never).eigenvectors as { vector: unknown }[]).map((p) =>
-          sigOf(p.vector as unknown[])
-        )
+        (eigs(A).eigenvectors as { vector: unknown }[]).map((p) => sigOf(p.vector as unknown[]))
       );
     const s0 = sig();
     for (let i = 0; i < 15; i++) expect(sig()).toBe(s0);
@@ -203,7 +201,7 @@ describe('native eigs: deterministic across runs (no Math.random in the public p
     ];
     const sig = (): string =>
       JSON.stringify(
-        (eigs(A as never).eigenvectors as { vector: unknown }[]).map((p) =>
+        (eigs(A).eigenvectors as { vector: unknown }[]).map((p) =>
           (p.vector as unknown[]).map(String)
         )
       );
@@ -222,7 +220,7 @@ describe('native eigs: large-scale symmetric accuracy (#1243 scale invariance)',
       [7, 1e12, 5],
       [0, 5, 1e12],
     ];
-    const r = eigs(A, { eigenvectors: false } as never) as unknown as Pairs;
+    const r = eigs(A, { eigenvectors: false }) as Pairs;
     const shifted = arr(r.values)
       .map((x) => re(x) - 1e12)
       .sort((a, b) => a - b);
@@ -244,7 +242,7 @@ describe('native eigs: large-scale symmetric accuracy (#1243 scale invariance)',
       [3, 1e15, 2],
       [1, 2, 5],
     ];
-    const r = eigs(A, { eigenvectors: false } as never) as unknown as Pairs;
+    const r = eigs(A, { eigenvectors: false }) as Pairs;
     const v = arr(r.values)
       .map(re)
       .sort((a, b) => a - b);

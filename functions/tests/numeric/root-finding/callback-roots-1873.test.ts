@@ -16,8 +16,9 @@ it.each(['fsolve', 'root'] as const)(
     ] as const) {
       for (const result of [
         solve(residual, guess),
-        evaluate(name + '(residual, guess)', { residual, guess }) as unknown as typeof row,
+        evaluate(name + '(residual, guess)', { residual, guess }),
       ]) {
+        if (typeof result !== 'object' || result === null) throw new TypeError('Expected a matrix');
         expect(result.constructor).toBe(guess.constructor);
         const values = result.toArray();
         expect(values.flat()).toHaveLength(2);

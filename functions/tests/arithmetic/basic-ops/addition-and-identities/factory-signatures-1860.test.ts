@@ -46,20 +46,23 @@ import {
  * bigint, closed forms), not against the factory.
  */
 
+function signatureKeys(fn: object) {
+  const signatures: unknown = Reflect.get(fn, 'signatures');
+  if (!signatures || typeof signatures !== 'object') throw new TypeError('Missing signatures');
+  return Object.keys(signatures);
+}
+
 /** The public function and its factory, for the signature checks. */
-const PAIRS: Record<string, [TypedFunction, TypedFunction]> = {
-  ceil: [ceil as unknown as TypedFunction, factory_ceil as unknown as TypedFunction],
-  floor: [floor as unknown as TypedFunction, factory_floor as unknown as TypedFunction],
-  fix: [fix as unknown as TypedFunction, factory_fix as unknown as TypedFunction],
-  nthRoot: [nthRoot as unknown as TypedFunction, factory_nthRoot as unknown as TypedFunction],
-  sign: [sign as unknown as TypedFunction, factory_sign as unknown as TypedFunction],
-  unaryMinus: [
-    unaryMinus as unknown as TypedFunction,
-    factory_unaryMinus as unknown as TypedFunction,
-  ],
-  unaryPlus: [unaryPlus as unknown as TypedFunction, factory_unaryPlus as unknown as TypedFunction],
-  pow: [pow as unknown as TypedFunction, factory_pow as unknown as TypedFunction],
-  log: [log as unknown as TypedFunction, factory_log as unknown as TypedFunction],
+const PAIRS: Record<string, [object, object]> = {
+  ceil: [ceil, factory_ceil],
+  floor: [floor, factory_floor],
+  fix: [fix, factory_fix],
+  nthRoot: [nthRoot, factory_nthRoot],
+  sign: [sign, factory_sign],
+  unaryMinus: [unaryMinus, factory_unaryMinus],
+  unaryPlus: [unaryPlus, factory_unaryPlus],
+  pow: [pow, factory_pow],
+  log: [log, factory_log],
 };
 
 /**
@@ -189,8 +192,8 @@ describe('#1860 the existing signatures keep their implementation', () => {
 describe('#1860 every factory signature is reachable on the public function', () => {
   it.each(Object.keys(PAIRS))('%s', (name) => {
     const [publicFn, factoryFn] = PAIRS[name];
-    const publicKeys = new Set(Object.keys(publicFn.signatures));
-    const missing = Object.keys(factoryFn.signatures).filter(
+    const publicKeys = new Set(signatureKeys(publicFn));
+    const missing = signatureKeys(factoryFn).filter(
       (key) => !publicKeys.has(key) && SERVED_BY_CONVERSION[name]?.[key] === undefined
     );
     expect(missing).toEqual([]);

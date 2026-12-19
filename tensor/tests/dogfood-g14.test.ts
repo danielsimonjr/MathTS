@@ -66,7 +66,7 @@ describe('dogfood G14 — #795 fromNested shape inference', () => {
 
   it('rejects a deep jagged nest and a non-number leaf', () => {
     expect(() => Tensor.fromNested([[[1, 2]], [[3]]])).toThrow(TypeError);
-    expect(() => Tensor.fromNested([[1, 'x' as unknown as number]])).toThrow(/fromNested/);
+    expect(() => Reflect.apply(Tensor.fromNested, Tensor, [[[1, 'x']]])).toThrow(/fromNested/);
   });
 
   it('an explicit shape that does not match the nest throws and does not return data', () => {
@@ -93,7 +93,7 @@ describe('dogfood G14 — #750 flip single axis', () => {
 
   it('non-iterable axes throw a flip-prefixed TypeError', () => {
     const t = new Tensor([3], new Float64Array([1, 2, 3]));
-    expect(() => flip(t, null as unknown as number)).toThrow(
+    expect(() => Reflect.apply(flip, undefined, [t, null])).toThrow(
       /flip: axes must be an array of integers/
     );
   });
@@ -106,7 +106,7 @@ describe('dogfood G14 — #750 flip single axis', () => {
 
     expect(() => flip(m, 1.5)).toThrow(/flip: axes must be an array of integers/);
     expect(() => flip(m, [0, 1.5])).toThrow(/flip: axes must be an array of integers/);
-    expect(() => flip(m, ['0'] as unknown as number[])).toThrow(
+    expect(() => Reflect.apply(flip, undefined, [m, ['0']])).toThrow(
       /flip: axes must be an array of integers/
     );
     expect(() => flip(m, 2)).toThrow(/flip: axis 2 is out of range/);
@@ -159,20 +159,23 @@ describe('dogfood G14 — #748 constructor Float64Array contract', () => {
   });
 
   it('rejects Int32Array at runtime', () => {
-    expect(() => new Tensor([2], new Int32Array([1, 2]) as unknown as Float64Array)).toThrow(
+    expect(() => Reflect.construct(Tensor, [[2], new Int32Array([1, 2])])).toThrow(
       /data must be a Float64Array/
     );
   });
 
   it('rejects plain number[] at runtime', () => {
-    expect(() => new Tensor([2, 2], [1, 2, 3, 4] as unknown as Float64Array)).toThrow(
-      /data must be a Float64Array/
-    );
+    expect(() =>
+      Reflect.construct(Tensor, [
+        [2, 2],
+        [1, 2, 3, 4],
+      ])
+    ).toThrow(/data must be a Float64Array/);
   });
 
   it('rejects array-like objects with length', () => {
     const arrayLike = { length: 2, 0: 1, 1: 2 };
-    expect(() => new Tensor([2], arrayLike as unknown as Float64Array)).toThrow(
+    expect(() => Reflect.construct(Tensor, [[2], arrayLike])).toThrow(
       /data must be a Float64Array/
     );
   });
@@ -193,10 +196,8 @@ describe('dogfood G14 — #748 constructor Float64Array contract', () => {
     view[0] = 11;
     expect(t.data[0]).toBe(11);
 
-    expect(() => new Tensor([2], new Uint8Array([1, 2]) as unknown as Float64Array)).toThrow(
-      TypeError
-    );
-    expect(() => new Tensor([2], new BigInt64Array([1n, 2n]) as unknown as Float64Array)).toThrow(
+    expect(() => Reflect.construct(Tensor, [[2], new Uint8Array([1, 2])])).toThrow(TypeError);
+    expect(() => Reflect.construct(Tensor, [[2], new BigInt64Array([1n, 2n])])).toThrow(
       /data must be a Float64Array/
     );
   });

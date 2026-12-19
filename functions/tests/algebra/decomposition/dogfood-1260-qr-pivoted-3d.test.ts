@@ -8,7 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import * as math from '@danielsimonjr/mathts-matrix';
 
-const qrPivoted = math.qrPivoted as unknown as (a: unknown) => { R: unknown };
+const qrPivoted = math.qrPivoted as (a: unknown) => { R: unknown };
 
 describe('#1260 qrPivoted of the functions package', () => {
   it('[[[1], [2]]] throws a RangeError that names the size', () => {

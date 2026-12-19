@@ -1,13 +1,10 @@
+import { isFunctionNode, isOperatorNode, isParenthesisNode } from './simplify/guards.js';
 import { factory, hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
-import {
-  isFunctionNode,
-  isOperatorNode,
-  isParenthesisNode,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import {} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathNode } from './node-types.js';
 
 const name = 'simplifyUtil';
-const dependencies = ['FunctionNode', 'OperatorNode', 'SymbolNode'] as const;
+const dependencies = ['FunctionNode', 'OperatorNode', 'SymbolNode'];
 
 type OperatorContext = Record<string, Record<string, boolean>>;
 
@@ -32,12 +29,10 @@ type OperatorNodeCtor = new (
 ) => MathNode;
 type FunctionNodeCtor = new (fn: MathNode, args: MathNode[]) => MathNode;
 type SymbolNodeCtor = new (name: string) => MathNode;
-/** Node accepted by createMakeNodeFunction (operator or function node) */
-type MakeNodeArg = OpNodeLike | FuncNodeLike;
 
 export const createUtil = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({
     FunctionNode,
     OperatorNode,
@@ -85,9 +80,9 @@ export const createUtil = /* #__PURE__ */ factory(
       if (typeof nodeOrName === 'string') {
         name = nodeOrName;
       } else if (isOperatorNode(nodeOrName)) {
-        name = (nodeOrName as unknown as OpNodeLike).fn.toString();
+        name = nodeOrName.fn.toString();
       } else if (isFunctionNode(nodeOrName)) {
-        name = (nodeOrName as unknown as FuncNodeLike).name;
+        name = nodeOrName.name;
       } else if (isParenthesisNode(nodeOrName)) {
         name = 'paren';
       }
@@ -182,7 +177,7 @@ export const createUtil = /* #__PURE__ */ factory(
         for (let i = 0; i < (node.args?.length ?? 0); i++) {
           const child = node.args![i] as MathNode & { op?: string };
           if (isOperatorNode(child) && op === child.op) {
-            findChildren(child as unknown as MathNode & { args?: MathNode[]; op?: string });
+            findChildren(child);
           } else {
             children.push(child);
           }
@@ -209,7 +204,7 @@ export const createUtil = /* #__PURE__ */ factory(
       if (!node.args || node.args.length === 0) {
         return;
       }
-      const makeNode = createMakeNodeFunction(node as unknown as MakeNodeArg);
+      const makeNode = createMakeNodeFunction(node);
       const l = node.args.length;
       for (let i = 0; i < l; i++) {
         unflatten(node.args[i] as MathNode & { args?: MathNode[] }, context, side);
@@ -251,26 +246,15 @@ export const createUtil = /* #__PURE__ */ factory(
       unflatten(node, context, 'left');
     }
 
-    function createMakeNodeFunction(
-      node: OpNodeLike | FuncNodeLike
-    ): (args: MathNode[]) => MathNode {
+    function createMakeNodeFunction(node: MathNode): (args: MathNode[]) => MathNode {
       if (isOperatorNode(node)) {
         return function (args: MathNode[]): MathNode {
-          try {
-            return new OperatorNode(
-              (node as OpNodeLike).op,
-              (node as OpNodeLike).fn,
-              args,
-              (node as OpNodeLike).implicit
-            );
-          } catch (err) {
-            console.error(err);
-            return [] as unknown as MathNode;
-          }
+          return new OperatorNode(node.op, node.fn, args, node.implicit);
         };
       } else {
         return function (args: MathNode[]): MathNode {
-          return new FunctionNode(new SymbolNode((node as FuncNodeLike).name), args);
+          if (!isFunctionNode(node)) throw new TypeError('Expected an operator or function node');
+          return new FunctionNode(new SymbolNode(node.name), args);
         };
       }
     }

@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { parse, symbolicEqual } from '../../../../src/index.js';
 import { isExactPolynomialIdentity } from '../../../../src/typed/exact/polynomial-identity.js';
@@ -71,7 +72,7 @@ describe('#1178 symbolicEqual keeps its other answers', () => {
 });
 
 describe('#1178 isExactPolynomialIdentity decides only what it proves', () => {
-  const node = (text: string): MathNode => parse(text) as unknown as MathNode;
+  const node = (text: string): MathNode => invokeRuntime(parse, text) as MathNode;
   const same = (a: string, b: string): boolean => isExactPolynomialIdentity(node(a), node(b));
 
   it('is true for a proven identity', () => {

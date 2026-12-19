@@ -1,6 +1,7 @@
 /**
  * Pins for createXgcd BigNumber / Fraction factory paths (separate from the direct xgcd entry point).
  */
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect, afterEach } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { factory_xgcd } from '../../src/factories/index.js';
@@ -62,16 +63,14 @@ describe('factory_xgcd BigNumber path', () => {
 
   it('honors config.matrix Array vs Matrix', () => {
     runWithConfig({ matrix: 'Array' }, () => {
-      const arr = factory_xgcd(bn(36), bn(24)) as unknown as BigNumber[];
+      const arr = factory_xgcd(bn(36), bn(24)) as BigNumber[];
       expect(Array.isArray(arr)).toBe(true);
       expect(arr.map((v) => v.valueOf())).toEqual([12, 1, -1]);
     });
     runWithConfig({ matrix: 'Matrix' }, () => {
       const mat = factory_xgcd(bn(36), bn(24)) as Matrix;
       expect(Array.isArray(mat)).toBe(false);
-      expect((mat.valueOf() as unknown as BigNumber[]).map((v) => v.valueOf())).toEqual([
-        12, 1, -1,
-      ]);
+      expect((mat.valueOf() as BigNumber[]).map((v) => v.valueOf())).toEqual([12, 1, -1]);
     });
   });
 });
@@ -124,12 +123,12 @@ describe('factory_xgcd Fraction path', () => {
     runWithConfig({ matrix: 'Array' }, () => {
       const arr = factory_xgcd(new Fraction(36), new Fraction(24));
       expect(Array.isArray(arr)).toBe(true);
-      expect((arr as unknown as Fraction[])[0].equals(new Fraction(12))).toBe(true);
+      expect((arr as Fraction[])[0].equals(new Fraction(12))).toBe(true);
     });
     runWithConfig({ matrix: 'Matrix' }, () => {
       const mat = factory_xgcd(new Fraction(36), new Fraction(24)) as Matrix;
       expect(Array.isArray(mat)).toBe(false);
-      expect((mat.valueOf()[0] as unknown as Fraction).equals(new Fraction(12))).toBe(true);
+      expect((invokeMethod(mat, 'valueOf') as Fraction[])[0].equals(new Fraction(12))).toBe(true);
     });
   });
 });

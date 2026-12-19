@@ -2,6 +2,7 @@ import { factory, cschNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
   type BigNumberInstance as BigNumber,
+  type Decimal,
   type FactoryComplex as Complex,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
@@ -49,8 +50,7 @@ export const createCsch = /* #__PURE__ */ factory(
     return typed(name, {
       number: cschNumber,
       Complex: (x: Complex) => x.csch(),
-      BigNumber: (x: BigNumber): BigNumber =>
-        new BigNumber(1).div(x.sinh()) as unknown as BigNumber,
+      BigNumber: (x: BigNumber): Decimal => new BigNumber(1).div(x.sinh()),
     }) as TypedFunction;
   }
 );

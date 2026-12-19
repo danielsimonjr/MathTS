@@ -1,3 +1,4 @@
+import { invoke } from '../../runtime-dispatch.js';
 /**
  * P7-12 pins: infer number datatype for Array,Array / Array,scalar only.
  */
@@ -153,7 +154,7 @@ describe('P7-12 malformed shapes stay on the generic path', () => {
     let threw = false;
     let out: unknown;
     try {
-      out = dotMultiply([1, 2] as unknown as number[], [3, [4]] as unknown as number[]);
+      out = invoke(dotMultiply, [1, 2], [3, [4]]);
     } catch {
       threw = true;
     }
@@ -183,9 +184,9 @@ describe('P7-12 malformed shapes stay on the generic path', () => {
 describe('P7-12 matAlgo13xDD does not tag when find fails', () => {
   it('a plain-function callback returning BigNumbers leaves the result untagged', () => {
     // createMatAlgo13xDD's local DenseMatrix has no toArray; factory matrices do.
-    const algo = createMatAlgo13xDD({
+    const algo = invoke(createMatAlgo13xDD, {
       typed: factoryScope.typed as TypedFunction,
-    }) as unknown as (
+    }) as (
       a: unknown,
       b: unknown,
       cb: (x: unknown, y: unknown) => unknown

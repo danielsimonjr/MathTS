@@ -23,13 +23,7 @@
  */
 
 import { segmentOffset } from '../../signal/spectral/spectral-segments.js';
-import {
-  getWasm,
-  isAsWasm,
-  withAsF64,
-  asReadReturnedF64,
-  type RawWasm,
-} from '../bridges/common.js';
+import { getWasm, isAsWasm, withAsF64, asReadReturnedF64 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
 import { fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
 
@@ -342,9 +336,7 @@ export function chirpZTransformJS(
  */
 export function applyWindowDispatch(samples: Float64Array, windowName: string): void {
   const wt = windowTypeCode(windowName);
-  const wasm = wasmPolicyAllows('apply_window_f64', samples.length)
-    ? (getWasm() as unknown as RawWasm | null)
-    : null;
+  const wasm = wasmPolicyAllows('apply_window_f64', samples.length) ? getWasm() : null;
   if (wasm && isAsWasm(wasm)) {
     try {
       // AS managed ABI: apply_window_f64(samples, wt) modifies the buffer in
@@ -382,7 +374,7 @@ export function welchPSDDispatch(
     _isPow2(frameLength) &&
     wasmPolicyAllows('welch_psd_f64', n)
   ) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: welch_psd_f64(samples, frameLength, overlap, wt) -> Float64Array.
@@ -418,7 +410,7 @@ export function bartlettPSDDispatch(samples: Float64Array, frameLength: number):
     _isPow2(frameLength) &&
     wasmPolicyAllows('bartlett_psd_f64', n)
   ) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: bartlett_psd_f64(samples, frameLength) -> Float64Array.
@@ -448,7 +440,7 @@ export function goertzelDispatch(
   const n = samples.length;
 
   if (n >= WASM_SIGNAL_THRESHOLD && wasmPolicyAllows('goertzel_f64', n)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: goertzel_f64(samples, targetFreq, sampleRate) -> f64.
@@ -485,7 +477,7 @@ export function chirpZTransformDispatch(
     Math.max(n, m) >= WASM_SIGNAL_THRESHOLD &&
     wasmPolicyAllows('chirp_z_transform_f64', Math.max(n, m))
   ) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: chirp_z_transform_f64(samples, m, ...) -> interleaved [re0, im0, …].

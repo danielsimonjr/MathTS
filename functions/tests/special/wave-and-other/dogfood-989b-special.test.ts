@@ -5,6 +5,7 @@
  * (or out of memory) before this change, so the red run skips it. Reference values come
  * from SciPy 1.16.3 and mpmath.
  */
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
@@ -209,8 +210,8 @@ describe('spherical Bessel functions (#989)', () => {
     expect(sphericalBesselK(4e8, 5)).toBe(Infinity);
   });
   it('sphericalBesselY and K give NaN for a non-number x', () => {
-    expect(sphericalBesselY(3, 'a' as unknown as number)).toBeNaN();
-    expect(sphericalBesselK(3, 'a' as unknown as number)).toBeNaN();
+    expect(invokeRuntime(sphericalBesselY, 3, 'a')).toBeNaN();
+    expect(invokeRuntime(sphericalBesselK, 3, 'a')).toBeNaN();
   });
   it('sphericalBesselJ and I refuse a sweep above their limit (hang before the fix)', () => {
     expect(() => sphericalBesselJ(1e12, 5)).toThrow(RangeError);
@@ -259,7 +260,7 @@ describe('sums and exponential integrals (#989)', () => {
     expect(() => expn(1e12, 0.5)).toThrow(RangeError);
   });
   it('expn gives NaN for a non-number x (hang before the fix)', () => {
-    expect(expn(1e9, 'a' as unknown as number)).toBeNaN();
+    expect(invokeRuntime(expn, 1e9, 'a')).toBeNaN();
   });
   it('expn(2, 1) is unchanged', () => {
     expect(expn(2, 1)).toBeCloseTo(0.14849550677592205, 14);

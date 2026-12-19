@@ -29,10 +29,8 @@ import {
  * Recursively map a function over a nested array (deepMap equivalent).
  * Returns a new array of the same shape.
  */
-function deepMapArray<T>(arr: unknown[], fn: (x: unknown) => T): T[] {
-  return arr.map((item) =>
-    Array.isArray(item) ? (deepMapArray(item, fn) as unknown as T) : fn(item)
-  );
+function deepMapArray(arr: unknown[], fn: (x: unknown) => unknown): unknown[] {
+  return arr.map((item) => (Array.isArray(item) ? deepMapArray(item, fn) : fn(item)));
 }
 
 // =============================================================================

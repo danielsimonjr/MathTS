@@ -118,7 +118,7 @@ function operatorName(node: Node): string | null {
  * Keep calls and operators that can be undefined out of the structural shortcut.
  */
 export function isSyntacticPolynomialIdentity(a: MathNode, b: MathNode): boolean {
-  return a.equals(b) && isPlainPolynomialSyntax(a as unknown as Node);
+  return a.equals(b) && isPlainPolynomialSyntax(a as Node);
 }
 
 function isPlainPolynomialSyntax(node: Node): boolean {
@@ -455,8 +455,8 @@ function evaluate(ir: Ir, vars: string[], work: Work): Value {
 export function isExactPolynomialIdentity(a: MathNode, b: MathNode): boolean {
   try {
     const names = new Set<string>();
-    const left = lower(a as unknown as Node, names);
-    const right = lower(b as unknown as Node, names);
+    const left = lower(a as Node, names);
+    const right = lower(b as Node, names);
     const vars = [...names].sort();
     const work: Work = { pairs: 0 };
     const x = evaluate(left, vars, work);

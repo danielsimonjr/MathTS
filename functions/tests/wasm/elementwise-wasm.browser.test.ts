@@ -31,6 +31,7 @@
  * convention of skipping rather than failing when the artifact is absent.
  */
 
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect, afterAll } from 'vitest';
 import { wasmLoader } from '../../src/wasm/WasmLoader.js';
 import { resetScratch } from '../../src/wasm/bridges/common.js';
@@ -95,7 +96,7 @@ afterAll(() => {
 describe.skipIf(!loaded)('elementwiseChainDispatch actually engages WASM in the browser', () => {
   it('loaded a real AS module (array_sin_ptr + __new present)', () => {
     expect(loaded, 'WASM module failed to load in the browser — see beforeAll').toBe(true);
-    const mod = wasmLoader.getModule() as unknown as Record<string, unknown>;
+    const mod = invokeMethod(wasmLoader, 'getModule') as Record<string, unknown>;
     expect(typeof mod.array_sin_ptr).toBe('function');
     expect('__new' in mod).toBe(true);
   });

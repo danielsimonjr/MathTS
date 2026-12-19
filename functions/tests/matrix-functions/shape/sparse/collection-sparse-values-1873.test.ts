@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../../arithmetic/runtime-dispatch.js';
 /**
  * Numerical evidence for the C07 sparse-adapter functions in #1873.
  *
@@ -8,8 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as native from '../../../../dist/index.js';
 
-type Api = Record<string, (...args: unknown[]) => unknown>;
-const api = native as unknown as Api;
+const api = runtimeFunctions(native);
 
 const plain = (value: unknown): unknown => {
   if (Array.isArray(value)) return value.map(plain);

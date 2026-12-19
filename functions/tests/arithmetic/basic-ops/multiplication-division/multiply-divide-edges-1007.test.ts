@@ -7,8 +7,8 @@ import * as math from '../../../../src/index.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 type Fn = (...a: unknown[]) => unknown;
-const multiply = math.multiply as unknown as Fn;
-const divide = math.divide as unknown as Fn;
+const multiply = math.multiply as Fn;
+const divide = math.divide as Fn;
 const plain = (x: unknown): unknown =>
   typeof (x as { toArray?: unknown })?.toArray === 'function'
     ? (x as { toArray(): unknown }).toArray()

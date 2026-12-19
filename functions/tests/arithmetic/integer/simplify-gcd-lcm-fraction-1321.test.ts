@@ -28,9 +28,9 @@ describe('#1321 simplify folds gcd and lcm of constants', () => {
 });
 
 describe('#1321 gcd and lcm factories on Fraction operands', () => {
-  const deps = factoryScope as unknown as Record<string, unknown>;
-  const gcd = createGcd(deps as never) as unknown as (a: unknown, b: unknown) => Fraction;
-  const lcm = createLcm(deps as never) as unknown as (a: unknown, b: unknown) => Fraction;
+  const deps = factoryScope as Record<string, unknown>;
+  const gcd = createGcd(deps) as (a: unknown, b: unknown) => Fraction;
+  const lcm = createLcm(deps) as (a: unknown, b: unknown) => Fraction;
   const f = (n: bigint, d = 1n): Fraction => new Fraction(n, d);
 
   it('returns a Fraction with the mathjs value', () => {
@@ -51,7 +51,7 @@ describe('#1321 a bigint constant in simplify and in replacer', () => {
   });
 
   it('the factory scope uses the same replacer', () => {
-    const scoped = (factoryScope as unknown as { replacer: typeof replacer }).replacer;
+    const scoped = (factoryScope as { replacer: typeof replacer }).replacer;
     expect(JSON.stringify([5n], scoped)).toBe('[{"mathts":"bigint","value":"5"}]');
   });
 

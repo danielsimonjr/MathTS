@@ -7,8 +7,8 @@ import { WorkerPool } from '../../src/WorkerPool.js';
  */
 describe('WorkerPool constructor (#806)', () => {
   it('throws synchronously when workerScript is omitted', () => {
-    expect(() => new WorkerPool(undefined as unknown as string)).toThrow(TypeError);
-    expect(() => new WorkerPool(undefined as unknown as string)).toThrow(/workerScript/);
+    expect(() => Reflect.construct(WorkerPool, [undefined])).toThrow(TypeError);
+    expect(() => Reflect.construct(WorkerPool, [undefined])).toThrow(/workerScript/);
   });
 
   it('does not emit unhandledRejection when workerScript is omitted', async () => {
@@ -18,7 +18,7 @@ describe('WorkerPool constructor (#806)', () => {
     };
     process.on('unhandledRejection', onRejection);
     try {
-      expect(() => new WorkerPool(undefined as unknown as string)).toThrow(/workerScript/);
+      expect(() => Reflect.construct(WorkerPool, [undefined])).toThrow(/workerScript/);
       await new Promise((r) => setTimeout(r, 200));
       expect(unhandled).toBeUndefined();
     } finally {
@@ -31,12 +31,11 @@ describe('WorkerPool constructor (#806)', () => {
   });
 
   it('throws synchronously for a zero-arg call and for non-strings', () => {
-    const Ctor = WorkerPool as unknown as new (...args: unknown[]) => WorkerPool;
-    expect(() => new Ctor()).toThrow(TypeError);
-    expect(() => new Ctor()).toThrow(/workerScript/);
+    expect(() => Reflect.construct(WorkerPool, [])).toThrow(TypeError);
+    expect(() => Reflect.construct(WorkerPool, [])).toThrow(/workerScript/);
     for (const bad of [null, 1, {}, new URL('file:///tmp/worker.js'), new String('/worker.js')]) {
-      expect(() => new Ctor(bad)).toThrow(TypeError);
-      expect(() => new Ctor(bad)).toThrow(/workerScript/);
+      expect(() => Reflect.construct(WorkerPool, [bad])).toThrow(TypeError);
+      expect(() => Reflect.construct(WorkerPool, [bad])).toThrow(/workerScript/);
     }
   });
 

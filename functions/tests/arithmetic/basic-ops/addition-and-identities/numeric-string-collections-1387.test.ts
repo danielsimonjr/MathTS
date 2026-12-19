@@ -12,7 +12,7 @@ import {
 
 type BinaryFn = (left: unknown, right: unknown) => unknown;
 const operations: Record<'add' | 'multiply', BinaryFn> = { add, multiply };
-const oracle = mathjs as unknown as Record<'add' | 'multiply', BinaryFn>;
+const oracle = mathjs as Record<'add' | 'multiply', BinaryFn>;
 type MatrixResult = { toArray(): unknown[] };
 const oracleMatrix = mathjs.matrix as (input: unknown[][]) => mathjs.Matrix;
 

@@ -2,11 +2,12 @@
  * Dogfood #1227 — lusolve of an empty system has the empty solution (no "singular" error).
  * A non-square empty input throws the dimension error of the non-empty non-square path.
  */
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { lusolve, matrix, sparse } from '../../../src/factories/index.js';
 
 type DenseCtor = new (o: { data: unknown[]; size: number[] }) => object;
-const DenseMatrix = (matrix([]) as object).constructor as unknown as DenseCtor;
+const DenseMatrix: DenseCtor = Reflect.get(matrix([]) as object, 'constructor');
 
 const emptyLup = (rows: number, cols: number) => ({
   L: new DenseMatrix({ data: [], size: [rows, cols] }),
@@ -22,14 +23,14 @@ describe('#1227 lusolve of an empty system', () => {
 
   it('DenseMatrix A returns a 0 x 1 DenseMatrix', () => {
     for (const b of [[], matrix([])]) {
-      const x = lusolve(matrix([]), b) as unknown as { size(): number[]; valueOf(): unknown };
+      const x = lusolve(matrix([]), b) as { size(): number[]; valueOf(): unknown };
       expect(x.size()).toEqual([0, 1]);
       expect(x.valueOf()).toEqual([]);
     }
   });
 
   it('SparseMatrix A returns a 0 x 1 DenseMatrix, with or without order and threshold', () => {
-    for (const x of [lusolve(sparse([]), []), lusolve(sparse([]), [], 1, 1)] as unknown as {
+    for (const x of [lusolve(sparse([]), []), lusolve(sparse([]), [], 1, 1)] as {
       size(): number[];
       valueOf(): unknown;
     }[]) {
@@ -39,7 +40,7 @@ describe('#1227 lusolve of an empty system', () => {
   });
 
   it('an lup or slu style factor object of a 0 x 0 system returns a 0 x 1 DenseMatrix', () => {
-    const x = lusolve(emptyLup(0, 0), []) as unknown as { size(): number[] };
+    const x = lusolve(emptyLup(0, 0), []) as { size(): number[] };
     expect(x.size()).toEqual([0, 1]);
   });
 
@@ -65,7 +66,7 @@ describe('#1227 lusolve empty system: review cases', () => {
   it('real slu factor objects of sparse([]) solve for every order', async () => {
     const { slu } = await import('../../../src/factories/index.js');
     for (const order of [0, 1, 2, 3]) {
-      const x = lusolve(slu(sparse([]), order, 1) as never, []) as unknown as {
+      const x = invokeRuntime(lusolve, slu(sparse([]), order, 1), []) as {
         size(): number[];
       };
       expect(x.size()).toEqual([0, 1]);
@@ -104,7 +105,7 @@ describe('#1227 lusolve empty system: real lup factors and right-hand sides', ()
   it('real lup factor objects of an empty system solve', async () => {
     const { lup } = await import('../../../src/factories/index.js');
     for (const a of [[], matrix([])]) {
-      const x = lusolve(lup(a as never) as never, []) as unknown as { size(): number[] };
+      const x = invokeRuntime(lusolve, invokeRuntime(lup, a), []) as { size(): number[] };
       expect(x.size()).toEqual([0, 1]);
       expect(() => lusolve(lup(a as never) as never, [1])).toThrow(/Dimension mismatch/);
     }

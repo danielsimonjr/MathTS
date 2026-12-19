@@ -30,14 +30,7 @@ import {
   log1pBigNumberWith,
   liveConfig,
 } from './dependencies.js';
-import {
-  mathTyped,
-  Complex,
-  Fraction,
-  BigNumber,
-  Dual,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core';
+import { mathTyped, Complex, Fraction, BigNumber, Dual } from '@danielsimonjr/mathts-core';
 import { type PublicExp, type PublicLog, type PublicLog10 } from '../overloads.generated.js';
 
 // =============================================================================
@@ -359,11 +352,11 @@ let logQuotient: ((x: unknown, base: unknown) => unknown) | undefined;
  * Complex operand, and the quotient, follow mathjs `log(x, base)`.
  */
 function logOfBase(x: unknown, base: unknown): unknown {
-  logQuotient ??= factoryImplementation('log', 'any,any', log as unknown as TypedFunction);
+  logQuotient ??= factoryImplementation('log', 'any,any', typedLog);
   return logQuotient(x, base);
 }
 
-export const log = mathTyped('log', {
+const typedLog = mathTyped('log', {
   // A Fraction takes the number row (#1872; before, the Complex row).
   ...fractionAsNumberRow(),
   ...mixedFractionLogGuards,
@@ -400,7 +393,9 @@ export const log = mathTyped('log', {
     wasmKernel: 'log',
     inRealDomain: staysRealLog,
   }),
-}) as PublicLog;
+});
+const publicLog = typedLog as PublicLog;
+export { publicLog as log };
 
 /**
  * Base-10 logarithm
@@ -462,7 +457,7 @@ export const log1p = mathTyped('log1p', {
   }),
   'any, any': mathTyped.referToSelf(
     (self) => (value: unknown, base: unknown) =>
-      (factoryScope.divideScalar as ScalarOp)(self(value), (log as (x: unknown) => unknown)(base))
+      (factoryScope.divideScalar as ScalarOp)(self(value), typedLog(base))
   ),
 });
 

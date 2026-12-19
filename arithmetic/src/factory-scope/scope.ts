@@ -345,7 +345,7 @@ function fractionInput(x: number | bigint | string | boolean): number | bigint |
   return radixLiteralDecimalText(read.literal);
 }
 
-const fractionFn = (mathTyped as unknown as TypedBuilder)('fraction', {
+const fractionFn = mathTyped('fraction', {
   [FRACTION_SCALAR]: (x: number | bigint | string | boolean) =>
     new Fraction(fractionInput(x) as never, 1),
   [`${FRACTION_SCALAR}, ${FRACTION_SCALAR}`]: (
@@ -357,14 +357,14 @@ const fractionFn = (mathTyped as unknown as TypedBuilder)('fraction', {
   BigNumber: (x: unknown) => new Fraction(x as never, 1),
   Fraction: (x: unknown) => x,
   null: () => new Fraction(0, 1),
-  Unit: (mathTyped as unknown as TypedBuilder).referToSelf((self) => (x: unknown) => {
+  Unit: mathTyped.referToSelf((self) => (x: unknown) => {
     const clone = (x as { clone(): { value: unknown } }).clone();
     clone.value = self((x as { value: unknown }).value);
     return clone;
   }),
   Object: (o: { n: number | bigint | string; d: number | bigint | string }) =>
     new Fraction(o.n as never, o.d as never),
-  'Array | Matrix': (mathTyped as unknown as TypedBuilder).referToSelf((self) => (x: unknown) => {
+  'Array | Matrix': mathTyped.referToSelf((self) => (x: unknown) => {
     x = boxForScalarConversion(x);
     if (Array.isArray(x)) return x.map((v) => self(v));
     return (x as { map(callback: (v: unknown) => unknown): unknown }).map((v) => self(v));

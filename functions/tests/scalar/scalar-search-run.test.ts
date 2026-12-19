@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import {
   createScalarBuilder,
@@ -207,8 +208,9 @@ describe('runScalarSearch', () => {
 
   it('throws when a record column is not a Float64Array', async () => {
     await expect(
-      runScalarSearch(
-        { ...quadRecordProblem, columns: { x: [1, 2, 3] as unknown as Float64Array } },
+      invokeRuntime(
+        runScalarSearch,
+        { ...quadRecordProblem, columns: { x: [1, 2, 3] } },
         pinnedOptions
       )
     ).rejects.toThrow(RangeError);

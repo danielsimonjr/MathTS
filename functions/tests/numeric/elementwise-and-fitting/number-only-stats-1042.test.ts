@@ -1,3 +1,4 @@
+import { invokeMethod } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import * as f from '../../../src/index.js';
@@ -8,7 +9,7 @@ import * as f from '../../../src/index.js';
  * not number data with a TypeError, and must keep its result for number data.
  */
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name];
+const fn = (name: string): AnyFn => Reflect.get(f, name);
 
 const exact: Record<string, unknown[]> = {
   Complex: [new Complex(3, 4), new Complex(6, 8), new Complex(1, 1)],
@@ -73,28 +74,28 @@ describe('#1042 number-only statistics reject exact scalar data', () => {
 
   it('the matrix form of cov rejects an exact entry', () => {
     expect(() =>
-      f.cov([
+      invokeMethod(f, 'cov', [
         [1, 2],
-        [3, new Fraction(1, 2) as unknown as number],
+        [3, new Fraction(1, 2)],
         [5, 7],
       ])
     ).toThrow(TypeError);
   });
 
   it('trapz rejects an exact abscissa', () => {
-    expect(() => f.trapz([1, 2, 3], exact.Fraction as unknown as number[])).toThrow(TypeError);
+    expect(() => invokeMethod(f, 'trapz', [1, 2, 3], exact.Fraction)).toThrow(TypeError);
   });
 
   it('clamp and sigmoid reject an exact scalar and an exact array', () => {
-    const c = new Complex(3, 4) as unknown as number;
-    expect(() => f.clamp(c, 0, 1)).toThrow(TypeError);
-    expect(() => f.clamp([c], 0, 1)).toThrow(TypeError);
-    expect(() => f.sigmoid(c)).toThrow(TypeError);
-    expect(() => f.sigmoid([c])).toThrow(TypeError);
+    const c = new Complex(3, 4);
+    expect(() => invokeMethod(f, 'clamp', c, 0, 1)).toThrow(TypeError);
+    expect(() => invokeMethod(f, 'clamp', [c], 0, 1)).toThrow(TypeError);
+    expect(() => invokeMethod(f, 'sigmoid', c)).toThrow(TypeError);
+    expect(() => invokeMethod(f, 'sigmoid', [c])).toThrow(TypeError);
   });
 
   it('the error names the function and the element', () => {
-    expect(() => f.cumprod(exact.Complex as unknown as number[])).toThrow(
+    expect(() => invokeMethod(f, 'cumprod', exact.Complex)).toThrow(
       /cumprod: expects number data, got a Complex at index 0/
     );
   });
@@ -143,38 +144,38 @@ describe('#1042 error messages name the public function', () => {
   it('corrcoef and the matrix form of cov name the row', () => {
     const m = [
       [1, 2],
-      [3, new Fraction(1, 2) as unknown as number],
+      [3, new Fraction(1, 2)],
       [5, 7],
     ];
-    expect(() => f.corrcoef(m)).toThrow(
+    expect(() => invokeMethod(f, 'corrcoef', m)).toThrow(
       /^corrcoef row 1: expects number data, got a Fraction at index 1/
     );
-    expect(() => f.cov(m)).toThrow(/^cov row 1: expects number data/);
+    expect(() => invokeMethod(f, 'cov', m)).toThrow(/^cov row 1: expects number data/);
   });
 });
 
 describe('#1042 edge inputs', () => {
   it('clamp rejects exact bounds', () => {
-    const c = new Complex(3, 4) as unknown as number;
-    expect(() => f.clamp(1, c, 10)).toThrow(TypeError);
-    expect(() => f.clamp([0, 1, 2], 0, c)).toThrow(TypeError);
+    const c = new Complex(3, 4);
+    expect(() => invokeMethod(f, 'clamp', 1, c, 10)).toThrow(TypeError);
+    expect(() => invokeMethod(f, 'clamp', [0, 1, 2], 0, c)).toThrow(TypeError);
   });
 
   it('a BigInt typed array is not number data', () => {
-    expect(() => f.ptp(new BigInt64Array([1n, 5n]) as unknown as number[])).toThrow(
+    expect(() => invokeMethod(f, 'ptp', new BigInt64Array([1n, 5n]))).toThrow(
       /^ptp: expects number data, got a BigInt64Array/
     );
-    expect(() => f.cumprod(new BigUint64Array([1n]) as unknown as number[])).toThrow(TypeError);
+    expect(() => invokeMethod(f, 'cumprod', new BigUint64Array([1n]))).toThrow(TypeError);
   });
 
   it('iqr keeps the exact path of quantileSeq and its nested input', () => {
     expect(
-      f.iqr([
+      invokeMethod(f, 'iqr', [
         [1, 2],
         [3, 4],
-      ] as unknown as number[])
+      ])
     ).toBe(f.iqr([1, 2, 3, 4]));
-    expect(f.iqr(exact.BigNumber as unknown as number[])).toBe(f.iqr([1, 3, 4]));
+    expect(invokeMethod(f, 'iqr', exact.BigNumber)).toBe(f.iqr([1, 3, 4]));
   });
 
   it('the check does not change the input array', () => {

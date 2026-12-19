@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../runtime-dispatch.js';
 /**
  * `mod` of two finite numbers whose quotient is 2^53 or more in magnitude. The quotient has no
  * fractional bits there, so the mathjs formula `a - b * floor(a / b)` gives 0 or -Infinity for a
@@ -8,8 +9,7 @@ import { describe, it, expect } from 'vitest';
 import * as math from '../../../src/index.js';
 import { factory_mod } from '../../../src/factories/internal.js';
 
-type Fn = (...a: unknown[]) => unknown;
-const mt = math as unknown as Record<string, Fn>;
+const mt = runtimeFunctions(math);
 
 /** The exact value of a positive finite double as mantissa * 2^exponent. */
 function decompose(x: number): { m: bigint; e: number } {

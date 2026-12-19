@@ -421,7 +421,7 @@ describe('issue #949: sparse signatures and unsupported arguments', () => {
 
   it('a function without the argument type rethrows with the hint', () => {
     const scalarOnly = adaptSparse(
-      mathTyped('scalarOnly', { number: (x: number) => x }) as unknown as Fn,
+      mathTyped('scalarOnly', { number: (x: number) => x }) as Fn,
       'scalarOnly'
     );
     expect(() => scalarOnly(toSparse(SQ))).toThrow(
@@ -433,7 +433,7 @@ describe('issue #949: sparse signatures and unsupported arguments', () => {
     const f = adaptSparse(
       mathTyped('pair', {
         'SparseMatrix, number': (_m: unknown, n: number) => n,
-      }) as unknown as Fn,
+      }) as Fn,
       'pair'
     );
     // Argument 1 is the wrong one, and it is a string: the original error stays.
@@ -445,8 +445,8 @@ describe('issue #949: sparse signatures and unsupported arguments', () => {
     const inner = mathTyped('inner', { number: (x: number) => x });
     const outer = adaptSparse(
       mathTyped('outer', {
-        SparseMatrix: (m: unknown) => (inner as unknown as Fn)(m),
-      }) as unknown as Fn,
+        SparseMatrix: (m: unknown) => (inner as Fn)(m),
+      }) as Fn,
       'outer'
     );
     // `inner` rejects the matrix at its index 0, as `outer` would: only the name differs.
@@ -458,7 +458,7 @@ describe('issue #949: sparse signatures and unsupported arguments', () => {
 describe('issue #949: the output rule of cscToPublic', () => {
   const csc = (values: unknown[] | null): BridgeSparseMatrix =>
     new BridgeSparseMatrix({
-      values: values as never,
+      values: values,
       index: [0, 1],
       ptr: [0, 1, 2],
       size: [2, 2],
@@ -502,35 +502,32 @@ describe('issue #949: the output rule of cscToPublic', () => {
 });
 
 describe('issue #949: factoryScope.typed keeps the behaviour of mathTyped', () => {
-  const scoped = factoryScope.typed as unknown as typeof mathTyped;
+  const scoped = factoryScope.typed as typeof mathTyped;
 
   it('exposes the same helper functions as mathTyped', () => {
     for (const key of ['find', 'convert', 'referTo', 'referToSelf', 'findSignature', 'addTypes']) {
-      expect(typeof (scoped as unknown as Record<string, unknown>)[key]).toBe(
-        typeof (mathTyped as unknown as Record<string, unknown>)[key]
-      );
+      expect(typeof Reflect.get(scoped, key)).toBe(typeof Reflect.get(mathTyped, key));
     }
   });
 
   it('builds a working function, and referToSelf works inside it', () => {
     const fact = scoped('fact', {
       number: scoped.referToSelf(
-        (self) => (n: number) =>
-          n <= 1 ? 1 : n * (self as unknown as (m: number) => number)(n - 1)
+        (self) => (n: number) => (n <= 1 ? 1 : n * (self as (m: number) => number)(n - 1))
       ),
-    }) as unknown as (n: number) => number;
+    }) as (n: number) => number;
     expect(fact(5)).toBe(120);
   });
 
   it('find and convert called on the scoped typed read the same registry', () => {
-    const f = scoped('twice', { number: (x: number) => 2 * x }) as unknown as Fn;
-    const found = (scoped as unknown as { find: (f: Fn, s: string) => Fn }).find(f, 'number');
+    const f = scoped('twice', { number: (x: number) => 2 * x }) as Fn;
+    const found = Reflect.apply(scoped.find, scoped, [f, 'number']) as Fn;
     expect(found(4)).toBe(8);
     expect(scoped.convert).toBe(mathTyped.convert);
   });
 
   it('a function that declares no matrix type is the plain typed function', () => {
-    const f = scoped('plain', { number: (x: number) => x + 1 }) as unknown as {
+    const f = scoped('plain', { number: (x: number) => x + 1 }) as {
       signatures: object;
     };
     expect(Object.keys(f.signatures)).toEqual(['number']);

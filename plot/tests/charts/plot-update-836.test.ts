@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { DOMParser } from '@xmldom/xmldom';
+import '../helpers/vitest-dom-setup.js';
 import { line, plot, update } from '../../src/index.js';
 import { findDescendant } from '../helpers/dom-helpers.js';
 
@@ -11,7 +11,7 @@ function chart(): Element {
   const doc = new DOMParser().parseFromString('<div id="chart"></div>', 'text/html');
   const el = doc.getElementById('chart');
   if (!el) throw new Error('chart');
-  return el as unknown as Element;
+  return el;
 }
 
 function plotSvg(root: Element): Element | null {
@@ -62,7 +62,7 @@ describe('#836 plot.update patches an existing line chart', () => {
     const fresh = line([0, 1, 2], [0, 1, 0.5], { title: 'SHO' });
     const freshDoc = new DOMParser().parseFromString(fresh, 'image/svg+xml');
     const freshPts = findDescendant(
-      freshDoc.documentElement as unknown as Element,
+      freshDoc.documentElement,
       (e) => e.getAttribute('data-mathts-live') === 'line-0-path'
     )?.getAttribute('points');
     expect(pointsAfter).toBe(freshPts);
@@ -101,7 +101,7 @@ describe('#836 plot.update patches an existing line chart', () => {
     expect(after).not.toBe(before);
     const fresh = line([0, 1, 2], [0, 1, 9], { title: 'SHO' });
     const freshDoc = new DOMParser().parseFromString(fresh, 'image/svg+xml');
-    const freshRoot = freshDoc.documentElement as unknown as Element;
+    const freshRoot = freshDoc.documentElement;
     const label = (root: Element): string | null =>
       findDescendant(root, (e) => e.localName === 'text' && (e.textContent ?? '').includes('9'))
         ?.textContent ?? null;
