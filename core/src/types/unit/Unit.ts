@@ -1484,17 +1484,7 @@ const buildUnitClass =
         const exact = applyExactScale(value, scale, false);
         if (exact !== undefined) return exact;
       }
-      let res: Numeric = value;
-      const convert = Unit._getNumberConverter(typeOf(value)); // convert to Fraction or BigNumber if needed
-
-      for (let i = 0; i < this.units.length; i++) {
-        const unitValue = convert(this.units[i].unit.value!);
-        const unitPrefixValue = convert(this.units[i].prefix.value);
-        const unitPower = convert(this.units[i].power);
-        res = multiplyScalar(res, pow(multiplyScalar(unitValue, unitPrefixValue), unitPower));
-      }
-
-      return res;
+      return applyUnitFactors(this, value, multiplyScalar);
     };
 
     /**
@@ -1532,18 +1522,27 @@ const buildUnitClass =
         const exact = applyExactScale(value, scale, true);
         if (exact !== undefined) return exact;
       }
+      return applyUnitFactors(this, value, divideScalar);
+    };
+
+    /** Apply each component scale in order when the exact scale is unavailable. */
+    function applyUnitFactors(
+      unit: UnitInstance,
+      value: Numeric,
+      combine: typeof multiplyScalar
+    ): Numeric {
       let res: Numeric = value;
       const convert = Unit._getNumberConverter(typeOf(value)); // convert to Fraction or BigNumber if needed
 
-      for (let i = 0; i < this.units.length; i++) {
-        const unitValue = convert(this.units[i].unit.value!);
-        const unitPrefixValue = convert(this.units[i].prefix.value);
-        const unitPower = convert(this.units[i].power);
-        res = divideScalar(res, pow(multiplyScalar(unitValue, unitPrefixValue), unitPower));
+      for (let i = 0; i < unit.units.length; i++) {
+        const unitValue = convert(unit.units[i].unit.value!);
+        const unitPrefixValue = convert(unit.units[i].prefix.value);
+        const unitPower = convert(unit.units[i].power);
+        res = combine(res, pow(multiplyScalar(unitValue, unitPrefixValue), unitPower));
       }
 
       return res;
-    };
+    }
 
     /**
      * Find a unit from a string

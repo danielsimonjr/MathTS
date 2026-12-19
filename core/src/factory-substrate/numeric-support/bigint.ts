@@ -28,7 +28,11 @@ export function promoteLogarithm<C>(
       return log16 * (s.length - s15.length) + numberLog(Number('0x' + s15));
     }
     // mathjs 15.3 calls toNumber here. Native bigints have no such method.
-    if (!hasNumberMethod(b)) throw new TypeError('b.toNumber is not a function');
+    if (!hasNumberMethod(b)) {
+      // Bun quotes the original call in the native TypeError. The oracle compares the full message.
+      const detail = 'Bun' in globalThis ? ". (In 'b.toNumber()', 'b.toNumber' is undefined)" : '';
+      throw new TypeError('b.toNumber is not a function' + detail);
+    }
     return cplx(b.toNumber());
   };
 }

@@ -134,6 +134,11 @@ describe('factory host boundary', () => {
     const log = promoteLogarithm(Math.log(16), Math.log, {}, Number);
     expect(() => log(-1n)).toThrow('b.toNumber is not a function');
     expect(() => log(0n)).toThrow(TypeError);
+    const message =
+      'Bun' in globalThis
+        ? "b.toNumber is not a function. (In 'b.toNumber()', 'b.toNumber' is undefined)"
+        : 'b.toNumber is not a function';
+    expect(() => log(-1n)).toThrow(new TypeError(message));
   });
   it('rejects a function without a constructor prototype', () => {
     expect(() => assertConstructor(() => {})).toThrow('Expected a function constructor');
