@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-statistics-kernels",
   "version": "0.1.0",
-  "description": "Native MathTS statistical reductions and descriptive statistics",
+  "description": "Native MathTS statistical kernels",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -22,11 +22,10 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown ../../statistics/src/native.ts --format esm \u0026\u0026 tsc -p tsconfig.json \u0026\u0026 node ../../tools/ensure-js-sourcemaps.mjs",
+    "build": "tsdown ../../statistics/src/native.ts --format esm && tsc -p tsconfig.json && node ../../tools/ensure-js-sourcemaps.mjs",
     "build:prod": "bun run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "bun test",
-    "test:watch": "vitest",
     "test:coverage": "bun test --coverage"
   },
   "tsdown": {
@@ -66,6 +65,6 @@
   },
   "sideEffects": true,
   "engines": {
-    "node": "\u003e=22.12"
+    "node": ">=22.12"
   }
 }
