@@ -1,3 +1,4 @@
+import { properties } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import { all, create } from '../../../src/index.js';
@@ -34,10 +35,8 @@ describe('compat factory bundles', () => {
           initial * 6
     );
     const bundle = { group: { createInitial: initial, createAnswer: answer } };
-    const actual = create(bundle) as unknown as Record<string, unknown>;
-    const expected = oracle.create(
-      bundle as Parameters<typeof oracle.create>[0]
-    ) as unknown as Record<string, unknown>;
+    const actual = create(bundle) as Record<string, unknown>;
+    const expected = properties(oracle.create(bundle as Parameters<typeof oracle.create>[0]));
 
     expect((actual.answer as () => number)()).toBe((expected.answer as () => number)());
     expect(actual.initial).toBe(expected.initial);
@@ -47,7 +46,7 @@ describe('compat factory bundles', () => {
 
   it('accepts a mathjs dependency bundle with the same subset surface', () => {
     const bundle = {
-      sinDependencies: (oracle as unknown as Record<string, unknown>).sinDependencies,
+      sinDependencies: (oracle as Record<string, unknown>).sinDependencies,
     };
     const actual = create(bundle);
     const expected = oracle.create(bundle as Parameters<typeof oracle.create>[0]);

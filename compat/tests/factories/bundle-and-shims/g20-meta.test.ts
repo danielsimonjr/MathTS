@@ -1,3 +1,4 @@
+import { members, properties } from '../../parity/runtime.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjsNamespace from 'mathjs';
 import { create, all } from 'mathjs';
@@ -46,19 +47,37 @@ type MetaInstance = EventBus & {
 };
 
 function oracle(): MetaInstance {
-  return create(all, {}) as unknown as MetaInstance;
+  return members(create(all, {}), 'config', 'evaluate', 'chain', 'factory') as MetaInstance;
 }
 
 function compat(): MetaInstance {
-  return createCompat(compatAll, {}) as unknown as MetaInstance;
+  return members(
+    createCompat(compatAll, {}),
+    'config',
+    'evaluate',
+    'chain',
+    'factory'
+  ) as MetaInstance;
 }
 
 function bigNumberOracle(): MetaInstance {
-  return create(all, { number: 'BigNumber' }) as unknown as MetaInstance;
+  return members(
+    create(all, { number: 'BigNumber' }),
+    'config',
+    'evaluate',
+    'chain',
+    'factory'
+  ) as MetaInstance;
 }
 
 function bigNumberCompat(): MetaInstance {
-  return createCompat(compatAll, { number: 'BigNumber' }) as unknown as MetaInstance;
+  return members(
+    createCompat(compatAll, { number: 'BigNumber' }),
+    'config',
+    'evaluate',
+    'chain',
+    'factory'
+  ) as MetaInstance;
 }
 
 /** Collects every event the instance emits while `run` executes. */
@@ -85,8 +104,8 @@ function recordedEvents(
 
 describe('G20 meta-API differential parity (#1575)', () => {
   it('all: the meta-API members exist with the same typeof on both instances', () => {
-    const m = oracle() as unknown as Record<string, unknown>;
-    const c = compat() as unknown as Record<string, unknown>;
+    const m = properties(oracle());
+    const c = properties(compat());
     const names = [
       'evaluate',
       'chain',
@@ -124,7 +143,7 @@ describe('G20 meta-API differential parity (#1575)', () => {
   });
 
   it('docs: the named export key set matches the mathjs 15.3.0 oracle', () => {
-    const oracleDocs = mathjsNamespace as unknown as { docs: Record<string, unknown> };
+    const oracleDocs = members(mathjsNamespace, 'docs') as { docs: Record<string, unknown> };
     expect(Object.keys(docs).sort()).toEqual(Object.keys(oracleDocs.docs).sort());
   });
 

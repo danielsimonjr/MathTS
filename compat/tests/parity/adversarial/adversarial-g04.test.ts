@@ -41,8 +41,8 @@ function outcome(L: Instance, run: () => unknown): string {
 
 /** Run `fn` against the oracle and the compat instance of one config and return both outcomes. */
 function both(config: Record<string, unknown>, fn: (L: Instance) => unknown) {
-  const oracle = createOracle(oracleAll, config) as unknown as Instance;
-  const compat = createCompat(compatAll, config) as unknown as Instance;
+  const oracle = createOracle(oracleAll, config) as Instance;
+  const compat = createCompat(compatAll, config) as Instance;
   return {
     oracle: outcome(oracle, () => fn(oracle)),
     compat: outcome(compat, () => fn(compat)),

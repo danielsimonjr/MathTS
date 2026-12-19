@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 import { expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import * as nativeFunctions from '@danielsimonjr/mathts-functions';
@@ -12,9 +13,25 @@ import { outcome, type SweepCase, type SweepLib } from './sweep-1788.js';
  */
 
 export const oracleOf = (config: Record<string, unknown>): SweepLib =>
-  createOracle(oracleAll, config) as unknown as SweepLib;
+  members(
+    createOracle(oracleAll, config),
+    'typeOf',
+    'bignumber',
+    'fraction',
+    'complex',
+    'unit',
+    'matrix'
+  ) as SweepLib;
 export const compatOf = (config: Record<string, unknown>): SweepLib =>
-  create(all, config) as unknown as SweepLib;
+  members(
+    create(all, config),
+    'typeOf',
+    'bignumber',
+    'fraction',
+    'complex',
+    'unit',
+    'matrix'
+  ) as SweepLib;
 
 /**
  * Cases that reach a difference of another subsystem, which #1788 does not own. The

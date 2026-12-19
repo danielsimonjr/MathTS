@@ -35,8 +35,8 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/f
 
 type Instance = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 
-const oracle = create(all) as unknown as Instance;
-const compat = (): Instance => createCompat(compatAll) as unknown as Instance;
+const oracle = create(all) as Instance;
+const compat = (): Instance => createCompat(compatAll) as Instance;
 
 /** `parse(expr).toTex(options)` on either instance; a throw is rendered, not swallowed. */
 function tex(lib: Instance, expr: string, options?: Record<string, unknown>): string {

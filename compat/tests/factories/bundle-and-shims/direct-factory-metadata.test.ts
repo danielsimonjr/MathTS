@@ -41,7 +41,7 @@ it('matches the return type, function name, arity and signature order of every M
     const expectedTyped =
       name === 'createParse' ? Reflect.get(mathjs, 'createTyped')(expectedInstance) : undefined;
     expect(productMetadata(actualFactory, actualInstance, actualTyped), name).toEqual(
-      productMetadata(expectedFactory as unknown as Factory, expectedInstance, expectedTyped)
+      productMetadata(expectedFactory as Factory, expectedInstance, expectedTyped)
     );
   }
 });

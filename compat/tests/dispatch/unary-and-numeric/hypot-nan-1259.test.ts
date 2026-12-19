@@ -5,7 +5,7 @@ import * as mathjs from 'mathjs';
 import { create, all, hypot, hypotDependencies } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const m = create(all) as unknown as Record<
+const m = create(all) as Record<
   'hypot' | 'abs' | 'complex' | 'norm' | 'distance' | 'evaluate' | 'bignumber',
   Fn
 >;
@@ -20,7 +20,7 @@ const rows: number[][] = [
 ];
 
 const num = (v: unknown): number => Number(v);
-const oracle = mathjs as unknown as Record<'norm' | 'hypot' | 'bignumber', Fn>;
+const oracle = mathjs as Record<'norm' | 'hypot' | 'bignumber', Fn>;
 const selected = create({ hypotDependencies }).hypot as Fn;
 /** A number, or a Complex as its two parts, so that NaN and Infinity compare exactly. */
 const render = (v: unknown): string => {

@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import * as compat from '../../../src/index.js';
@@ -61,20 +62,23 @@ function compareSignatures(shim: TestInstance, upstream: TestInstance): void {
 }
 
 it('matches the MathJS freqz and zpk2tf signatures and results on named exports', () => {
-  compareSignatures(compat as unknown as TestInstance, mathjs as unknown as TestInstance);
+  compareSignatures(
+    compat as TestInstance,
+    members(mathjs, 'freqz', 'zpk2tf', 'matrix') as TestInstance
+  );
 });
 
 it('matches the MathJS freqz and zpk2tf signatures and results on configured instances', () => {
   const config = { number: 'BigNumber', precision: 18 } as const;
   compareSignatures(
-    compat.create(compat.all, config) as unknown as TestInstance,
-    mathjs.create(mathjs.all, config) as unknown as TestInstance
+    compat.create(compat.all, config) as TestInstance,
+    members(mathjs.create(mathjs.all, config), 'freqz', 'zpk2tf', 'matrix') as TestInstance
   );
 });
 
 it('matches freqz result containers for mixed matrix and array arguments', () => {
-  const shim = compat as unknown as TestInstance;
-  const upstream = mathjs as unknown as TestInstance;
+  const shim = compat as TestInstance;
+  const upstream = members(mathjs, 'freqz', 'zpk2tf', 'matrix') as TestInstance;
   for (const kinds of [
     [false, true],
     [true, false],
@@ -98,8 +102,8 @@ it('matches freqz result containers for mixed matrix and array arguments', () =>
 });
 
 it('matches zpk2tf exact root handling and gain errors', () => {
-  const shim = compat as unknown as TestInstance;
-  const upstream = mathjs as unknown as TestInstance;
+  const shim = compat as TestInstance;
+  const upstream = members(mathjs, 'freqz', 'zpk2tf', 'matrix') as TestInstance;
   for (const roots of [
     (math: TestInstance) => [math.bignumber(2), math.fraction(1, 3)],
     (math: TestInstance) => [2n, math.fraction(1, 3)],

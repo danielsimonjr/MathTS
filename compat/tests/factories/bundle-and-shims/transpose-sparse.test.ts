@@ -14,7 +14,7 @@ describe('compat transpose of a sparse matrix', () => {
         [1, 0, 3],
         [0, 2, 0],
       ]) as never
-    ) as unknown as {
+    ) as {
       storage(): string;
       valueOf(): unknown;
     };
@@ -39,7 +39,7 @@ describe('compat transpose of a numeric scalar', () => {
     const math = create(all);
     const values = [math.bignumber('2.5'), math.fraction(1, 3), math.complex(2, 3)] as const;
     for (const value of values) {
-      const result = math.transpose(value as unknown as Parameters<typeof math.transpose>[0]);
+      const result = Reflect.apply(math.transpose, math, [value]);
       expect(result).toEqual(value);
       expect(result).not.toBe(value);
     }

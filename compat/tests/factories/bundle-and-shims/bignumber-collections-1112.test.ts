@@ -53,7 +53,7 @@ describe('compat bignumber (#1112)', () => {
     expect(str(bignumber(true))).toBe('1');
     expect(str(bignumber(5n))).toBe('5');
     const fromFraction = fraction(1, 3) as import('../../../src/index.js').MathjsFraction;
-    expect(str(bignumber(fromFraction as unknown as Parameters<typeof bignumber>[0]))).toBe(
+    expect(str(Reflect.apply(bignumber, undefined, [fromFraction]))).toBe(
       '0.3333333333333333333333333333333333333333333333333333333333333333'
     );
   });

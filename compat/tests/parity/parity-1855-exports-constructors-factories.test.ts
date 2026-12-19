@@ -1,3 +1,4 @@
+import { members } from './runtime.js';
 import * as mathjs from 'mathjs';
 import * as compat from '@danielsimonjr/mathts-compat';
 import { describe, it, expect } from 'vitest';
@@ -115,8 +116,8 @@ for (const [label, reference, actual] of [
   ['create(all)', mathjs.create(mathjs.all), compat.create(compat.all)],
 ] as const) {
   describe(label, () => {
-    const oracle = reference as unknown as Api;
-    const subject = actual as unknown as Api;
+    const oracle = reference as Api;
+    const subject = actual as Api;
     it('exposes each upstream key with its runtime type', () => {
       // Compat also exports MathTS helpers. The named export key walk checks those separately.
       for (const key of Object.keys(oracle)) {
@@ -143,14 +144,14 @@ function dependencies(api: typeof mathjs) {
 }
 describe('public factories', () => {
   const reference = dependencies(mathjs);
-  const actual = dependencies(compat as unknown as typeof mathjs);
+  const actual = dependencies(members(compat, 'create') as typeof mathjs);
   it('rejects implicit Fraction conversion in createArg for scalars and collections', () => {
     function conversions(api: typeof mathjs, deps: Api) {
       const arg = Reflect.get(api, 'createArg')(deps);
       const x = api.fraction(1, 3);
       return [x, [x], api.matrix([x])].map((input) => failure(() => arg(input)));
     }
-    expect(conversions(compat as unknown as typeof mathjs, actual)).toEqual(
+    expect(conversions(members(compat, 'create') as typeof mathjs, actual)).toEqual(
       conversions(mathjs, reference)
     );
   });
@@ -165,7 +166,7 @@ describe('public factories', () => {
       continue;
     it(name, () => {
       const factory = Reflect.get(compat, name) as Factory;
-      const upstream = value as unknown as Factory;
+      const upstream = value as Factory;
       expect(factory.fn).toBe(upstream.fn);
       expect(factory.dependencies).toStrictEqual(upstream.dependencies);
       expect(Array.isArray(factory.dependencies)).toBe(true);

@@ -1,9 +1,10 @@
+import { members, rowsOf } from './runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../src/index.js';
 
 type MathApi = typeof oracle;
-const subject = compat as unknown as MathApi;
+const subject = members(compat, 'matrix', 'diag') as MathApi;
 const data = () => [
   [1, 2],
   [3, 4],
@@ -34,9 +35,7 @@ describe('#1855 slice 3', () => {
     [
       [1, m.bignumber(2)],
       [m.bignumber(2), 1],
-    ].map((v) =>
-      (m.diag(v) as unknown as unknown[][]).map((row) => row.map((x) => [typeof x, String(x)]))
-    )
+    ].map((v) => rowsOf(m.diag(v)).map((row) => row.map((x) => [typeof x, String(x)])))
   );
   pin('F8 dense extraction before sparse conversion', (m) =>
     failure(() => m.diag(m.matrix([[2]]), 5, 'sparse'))
@@ -59,22 +58,26 @@ describe('#1855 slice 3', () => {
   );
   pin('F16 inverse unit magnitudes', (m) =>
     (
-      m.divide(
-        [
-          [NaN, 1],
-          [1, 1],
-        ],
-        m.unit('2 cm')
-      ) as unknown as oracle.Unit[][]
+      rowsOf(
+        m.divide(
+          [
+            [NaN, 1],
+            [1, 1],
+          ],
+          m.unit('2 cm')
+        )
+      ) as oracle.Unit[][]
     ).map((row) => row.map((x) => [x.value, String(x)]))
   );
   type Lists = Record<'rows' | 'columns', () => oracle.Matrix[]>;
   for (const method of ['rows', 'columns'] as const) {
     pin('F17 ' + method, (m) =>
-      (m.matrix(data()) as unknown as Lists)[method]().map((x) => [x.constructor.name, x.valueOf()])
+      (members(m.matrix(data()), 'rows', 'columns') as Lists)
+        [method]()
+        .map((x) => [x.constructor.name, x.valueOf()])
     );
     pin('F17 vector ' + method, (m) =>
-      failure(() => (m.matrix([1, 2, 3]) as unknown as Lists)[method]())
+      failure(() => (members(m.matrix([1, 2, 3]), 'rows', 'columns') as Lists)[method]())
     );
   }
   pin('F17 diagonal extent', (m) => failure(() => m.matrix(data()).diagonal(5)));

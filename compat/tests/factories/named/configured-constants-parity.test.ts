@@ -1,3 +1,4 @@
+import { members, properties } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import { all as oracleAll, create as createOracle } from 'mathjs';
 import { BigNumber } from '@danielsimonjr/mathts-core';
@@ -10,7 +11,7 @@ describe('mathjs 15.2 instance constants and configuration', () => {
       const math = create(all, { number, precision: 20 });
       const oracle = createOracle(oracleAll, { number, precision: 20 });
       expect(Object.keys(math).sort()).toEqual(Object.keys(oracle).sort());
-      const constants = oracle as unknown as Record<string, unknown>;
+      const constants = properties(oracle);
       for (const key of [
         'E',
         'PI',
@@ -57,7 +58,7 @@ describe('mathjs 15.2 instance constants and configuration', () => {
   it('matches physical values using instance Unit objects', () => {
     const math = create(all);
     const oracle = createOracle(oracleAll);
-    const constants = oracle as unknown as Record<string, typeof oracle.speedOfLight>;
+    const constants = members(oracle, 'speedOfLight') as Record<string, typeof oracle.speedOfLight>;
     for (const [name, , units] of MATHJS_UNIT_CONSTANTS) {
       const expected = constants[name].toNumber(units);
       const direct = math[name];
@@ -72,7 +73,7 @@ describe('mathjs 15.2 instance constants and configuration', () => {
   it('uses BigNumber magnitudes for all configured physical constants', () => {
     const math = create(all);
     const oracle = createOracle(oracleAll);
-    const constants = oracle as unknown as Record<string, typeof oracle.speedOfLight>;
+    const constants = members(oracle, 'speedOfLight') as Record<string, typeof oracle.speedOfLight>;
     const compiled = math.compile('planckConstant');
 
     for (const precision of [10, 40]) {
@@ -104,7 +105,7 @@ describe('mathjs 15.2 instance constants and configuration', () => {
         changes,
       ])
     );
-    const configOracle = oracle as unknown as {
+    const configOracle = members(oracle, 'on') as {
       on(
         event: 'config',
         callback: (

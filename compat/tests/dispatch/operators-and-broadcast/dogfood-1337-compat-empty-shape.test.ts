@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 /**
  * The compat arithmetic shims read the size of an operand from its nested data. A matrix with a
  * zero axis has the nested form `[]`, which gives no second axis, so:
@@ -13,8 +14,8 @@ import * as mathjs from 'mathjs';
 import { create, all } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const m = create(all) as unknown as Record<string, Fn>;
-const oracle = mathjs.create(mathjs.all) as unknown as Record<string, Fn>;
+const m = members(create(all), 'matrix') as Record<string, Fn>;
+const oracle = members(mathjs.create(mathjs.all), 'matrix') as Record<string, Fn>;
 
 /** The type, storage, size and data of a result, for the comparison with mathjs. */
 const shapeOf = (r: unknown): string => {

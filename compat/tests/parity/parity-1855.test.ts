@@ -1,3 +1,4 @@
+import { members } from './runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../src/index.js';
@@ -100,8 +101,8 @@ describe('mathjs 15.3.0 parity (#1855)', () => {
       }
     });
     it(mode + ' owns every matrix result', () => {
-      const surface = m as unknown as Surface;
-      const expected = matrices(ref as unknown as Surface);
+      const surface = m as Surface;
+      const expected = matrices(members(ref, 'matrix', 'DenseMatrix') as Surface);
       const actual = matrices(surface);
       expect(actual).toHaveLength(expected.length);
       actual.forEach((value, i) => {
