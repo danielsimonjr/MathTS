@@ -257,7 +257,13 @@ export function createCompatArg(
       apply(target, receiver, [name, signatures]: [unknown, Record<string, unknown>]) {
         return Reflect.apply(target, receiver, [
           name,
-          { ...signatures, BigNumber: decimalArgument },
+          {
+            ...signatures,
+            BigNumber: decimalArgument,
+            Fraction: () => {
+              throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
+            },
+          },
         ]);
       },
     });
