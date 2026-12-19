@@ -4,3 +4,4 @@
 - Check the required AssemblyScript exports before the functions loader caches a WASM module.
 - Share matrix dispatch and unit conversion logic to keep the existing bundle size limits.
 - Preserve the mathjs error message for logarithms of negative bigints on Bun.
+- Ratchet cast-budget.json to reflect merged cast cleanups across expression, matrix, arithmetic, trigonometry, functions, and small packages (#2691).
