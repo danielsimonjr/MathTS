@@ -16,17 +16,14 @@ import { exactRoundedValueIn } from './round-unit-exact.js';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 
 // Type definitions for dependency injection
-interface Matrix {
-  size(): number[];
-  storage(): string;
-  valueOf(): unknown[] | unknown[][];
-}
+import {
+  type DenseInput,
+  type RoundingMatrix as Matrix,
+  type MatrixResult,
+  type SparseInput,
+} from './matrix-types.js';
 
-interface BigNumberType {
-  isInteger(): boolean;
-  toNumber(): number;
-  toDecimalPlaces(n: number): BigNumberType;
-}
+type BigNumberType = BigNumber;
 
 interface BigNumberConstructor {
   new (value: number | BigNumberType): BigNumberType;
@@ -48,7 +45,7 @@ interface UnitType {
 interface RoundDependencies {
   typed: TypedFunction;
   config: ConfigOptions;
-  matrix: (data: unknown) => Matrix;
+  matrix: (data: unknown) => DenseInput;
 
   zeros: (size: number[], storage?: string) => Matrix;
   BigNumber: BigNumberConstructor;
@@ -155,12 +152,7 @@ export const createRound = /* #__PURE__ */ factory(
 
       BigNumber: function (x: BigNumberType): BigNumberType {
         // The snap to relTol and the rounding are the shared kernel of the typed round.
-        return roundBigNumberDecimals(
-          x as unknown as BigNumber,
-          0,
-          config.relTol,
-          config.absTol
-        ) as unknown as BigNumberType;
+        return roundBigNumberDecimals(x, 0, config.relTol, config.absTol);
       },
 
       'BigNumber, BigNumber': function (x: BigNumberType, n: BigNumberType): BigNumberType {
@@ -168,12 +160,7 @@ export const createRound = /* #__PURE__ */ factory(
           throw new TypeError(NO_INT);
         }
         // The typed `round` shares this kernel.
-        return roundBigNumberDecimals(
-          x as unknown as BigNumber,
-          n.toNumber(),
-          config.relTol,
-          config.absTol
-        ) as unknown as BigNumberType;
+        return roundBigNumberDecimals(x, n.toNumber(), config.relTol, config.absTol);
       },
 
       // bigints can't be rounded
@@ -245,25 +232,18 @@ export const createRound = /* #__PURE__ */ factory(
 
       'SparseMatrix, number | BigNumber': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: Matrix, n: number | BigNumberType): Matrix => {
-            return matAlgo11xS0s(
-              x as unknown as Parameters<typeof matAlgo11xS0s>[0],
-              n,
-              self,
-              false
-            ) as unknown as Matrix;
+          (
+            x: Parameters<typeof matAlgo11xS0s>[0],
+            n: number | BigNumberType
+          ): MatrixResult | Matrix => {
+            return matAlgo11xS0s(x, n, self, false);
           }
       ),
 
       'DenseMatrix, number | BigNumber': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: Matrix, n: number | BigNumberType): Matrix => {
-            return matAlgo14xDs(
-              x as unknown as Parameters<typeof matAlgo14xDs>[0],
-              n,
-              self,
-              false
-            ) as unknown as Matrix;
+          (x: DenseInput, n: number | BigNumberType): MatrixResult | Matrix => {
+            return matAlgo14xDs(x, n, self, false);
           }
       ),
 
@@ -271,46 +251,37 @@ export const createRound = /* #__PURE__ */ factory(
         (self: TypedFunction) =>
           (x: unknown[], n: number | BigNumberType): unknown[] => {
             // use matrix implementation
-            return matAlgo14xDs(
-              matrix(x) as unknown as Parameters<typeof matAlgo14xDs>[0],
-              n,
-              self,
-              false
-            ).valueOf() as unknown[];
+            return matAlgo14xDs(matrix(x), n, self, false).valueOf() as unknown[];
           }
       ),
 
       'number | Complex | BigNumber | Fraction, SparseMatrix': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: number | ComplexType | BigNumberType | FractionType, n: Matrix): Matrix => {
+          (
+            x: number | ComplexType | BigNumberType | FractionType,
+            n: Matrix & SparseInput
+          ): MatrixResult | Matrix => {
             // check scalar is zero
             if (isZero(x)) {
               // do not execute algorithm, result will be a zero matrix
               return zeros(n.size(), n.storage());
             }
-            return matAlgo12xSfs(
-              n as unknown as Parameters<typeof matAlgo12xSfs>[0],
-              x,
-              self,
-              true
-            ) as unknown as Matrix;
+            return matAlgo12xSfs(n, x, self, true);
           }
       ),
 
       'number | Complex | BigNumber | Fraction, DenseMatrix': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: number | ComplexType | BigNumberType | FractionType, n: Matrix): Matrix => {
+          (
+            x: number | ComplexType | BigNumberType | FractionType,
+            n: Matrix & DenseInput
+          ): MatrixResult | Matrix => {
             // check scalar is zero
             if (isZero(x)) {
               // do not execute algorithm, result will be a zero matrix
               return zeros(n.size(), n.storage());
             }
-            return matAlgo14xDs(
-              n as unknown as Parameters<typeof matAlgo14xDs>[0],
-              x,
-              self,
-              true
-            ) as unknown as Matrix;
+            return matAlgo14xDs(n, x, self, true);
           }
       ),
 
@@ -318,12 +289,7 @@ export const createRound = /* #__PURE__ */ factory(
         (self: TypedFunction) =>
           (x: number | ComplexType | BigNumberType | FractionType, n: unknown[]): unknown[] => {
             // use matrix implementation
-            return matAlgo14xDs(
-              matrix(n) as unknown as Parameters<typeof matAlgo14xDs>[0],
-              x,
-              self,
-              true
-            ).valueOf() as unknown[];
+            return matAlgo14xDs(matrix(n), x, self, true).valueOf() as unknown[];
           }
       ),
     });

@@ -145,7 +145,7 @@ export const add = withBinaryScalarGuards(
     // complex cube root.) NOTE: this typed-function fork delivers the variadic
     // rest as a single packed array argument, not via JS spread.
     'any, any, ...any': (a: unknown, b: unknown, rest: unknown[]): unknown => {
-      const op = add as unknown as (x: unknown, y: unknown) => unknown;
+      const op = add;
       let result = op(a, b);
       for (let i = 0; i < rest.length; i++) {
         result = op(result, rest[i]);

@@ -7,11 +7,12 @@ import {
 import { exactRoundedValueIn } from './round-unit-exact.js';
 
 // Type definitions for dependency injection
-interface Matrix {
-  size(): number[];
-  storage(): string;
-  valueOf(): unknown[] | unknown[][];
-}
+import {
+  type DenseInput,
+  type RoundingMatrix as Matrix,
+  type MatrixResult,
+  isDenseRoundingInput,
+} from './matrix-types.js';
 
 interface BigNumberType {
   isNegative(): boolean;
@@ -48,7 +49,7 @@ interface FixNumberDependencies {
 interface FixDependencies extends FixNumberDependencies {
   Complex: ComplexConstructor;
   isZero: TypedFunction;
-  matrix: (data: unknown[]) => Matrix;
+  matrix: (data: unknown[]) => DenseInput;
 
   zeros: (size: number[], storage?: string) => Matrix;
   DenseMatrix: new (data: unknown) => Matrix;
@@ -243,33 +244,21 @@ export const createFix = /* #__PURE__ */ factory(
         (self: TypedFunction) =>
           (x: number | ComplexType | FractionType | BigNumberType, y: unknown[]): unknown[] => {
             // use matrix implementation
-            return matAlgo14xDs(
-              matrix(y) as unknown as Parameters<typeof matAlgo14xDs>[0],
-              x,
-              self,
-              true
-            ).valueOf() as unknown[];
+            return matAlgo14xDs(matrix(y), x, self, true).valueOf() as unknown[];
           }
       ),
 
       'number | Complex | Fraction | BigNumber, Matrix': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: number | ComplexType | FractionType | BigNumberType, y: Matrix): Matrix => {
+          (
+            x: number | ComplexType | FractionType | BigNumberType,
+            y: Matrix
+          ): MatrixResult | Matrix => {
             if (isZero(x)) return zeros(y.size(), y.storage());
-            if (y.storage() === 'dense') {
-              return matAlgo14xDs(
-                y as unknown as Parameters<typeof matAlgo14xDs>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+            if (isDenseRoundingInput(y)) {
+              return matAlgo14xDs(y, x, self, true);
             }
-            return matAlgo12xSfs(
-              y as unknown as Parameters<typeof matAlgo12xSfs>[0],
-              x,
-              self,
-              true
-            ) as unknown as Matrix;
+            return matAlgo12xSfs(y, x, self, true);
           }
       ),
     });
