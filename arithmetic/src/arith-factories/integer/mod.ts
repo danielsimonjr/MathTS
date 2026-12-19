@@ -1,3 +1,4 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 import { factory, isInteger, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
@@ -9,7 +10,6 @@ import {
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createFloor } from '../rounding/floor.js';
 import { modWithFloor } from './mod-with-floor.js';
@@ -58,7 +58,7 @@ export const createMod = /* #__PURE__ */ factory(
     const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
       typed,
       matrix,
-    });
+    }) as MatrixSuite;
 
     /**
      * Calculates the modulus, the remainder of an integer division.
@@ -121,11 +121,11 @@ export const createMod = /* #__PURE__ */ factory(
         },
       },
       matrixAlgorithmSuite({
-        SS: matAlgo05xSfSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        SD: matAlgo02xDS0 as unknown as AlgorithmFunction,
-        Ss: matAlgo11xS0s as unknown as AlgorithmFunction,
-        sS: matAlgo12xSfs as unknown as AlgorithmFunction,
+        SS: matAlgo05xSfSf,
+        DS: matAlgo03xDSf,
+        SD: matAlgo02xDS0,
+        Ss: matAlgo11xS0s,
+        sS: matAlgo12xSfs,
       })
     );
 

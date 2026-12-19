@@ -365,6 +365,9 @@ const exactMean = (...args: unknown[]): unknown => {
     : asAlongResult(fractions, exactReductions('mean').mean(fractions, ...args.slice(1)));
 };
 
+// The generated overloads distinguish bigint variadics from number variadics.
+// Both use the same runtime signature, so dispatch cannot infer that split.
+type ReductionRows = Record<string, (...args: never[]) => unknown>;
 export const mean = mathTyped('mean', {
   // The number keys keep `number` as their public type. Exact data is not a number, so the
   // `unknown` fallback overloads in the manifest type it; the cast marks that split.
@@ -414,9 +417,7 @@ export const mean = mathTyped('mean', {
   // computes the result, so an exact scalar type stays exact.
   '...number | bigint | Fraction | BigNumber | Complex | Unit': (values: unknown[]): f64 =>
     mean(values) as f64,
-  // The manifest puts `(...values: bigint[]): Fraction` ahead of the rest key (#1860), which the
-  // inferred `number` of that key does not overlap, so the cast goes through `unknown`.
-}) as unknown as PublicMean;
+} as ReductionRows) as PublicMean;
 
 /**
  * Variance normalization, matching mathjs's `variance(array, normalization)`:
@@ -870,7 +871,7 @@ const stdSignatures = {
   '...': (values: unknown[]): unknown => std(flatValues(values)),
 };
 
-export const std = mathTyped('std', withScaledStd(stdSignatures)) as unknown as PublicStd;
+export const std = mathTyped('std', withScaledStd(stdSignatures)) as PublicStd;
 
 type NanReduce = (
   x: NumericVectorInput | number[][],

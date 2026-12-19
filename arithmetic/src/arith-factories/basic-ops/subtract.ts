@@ -1,7 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
   createMatAlgo01xDSid,
   createMatAlgo03xDSf,
   createMatAlgo05xSfSf,
@@ -55,7 +55,7 @@ function buildSubtract({
   const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
     typed,
     matrix,
-  });
+  }) as MatrixSuite;
 
   /**
    * Subtract two values, `x - y`.
@@ -150,11 +150,11 @@ function buildSubtract({
     },
     matrixAlgorithmSuite({
       elop: subtractScalar,
-      SS: matAlgo05xSfSf as unknown as AlgorithmFunction,
-      DS: matAlgo01xDSid as unknown as AlgorithmFunction,
-      SD: matAlgo03xDSf as unknown as AlgorithmFunction,
-      Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      sS: matAlgo10xSids as unknown as AlgorithmFunction,
+      SS: matAlgo05xSfSf,
+      DS: matAlgo01xDSid,
+      SD: matAlgo03xDSf,
+      Ss: matAlgo12xSfs,
+      sS: matAlgo10xSids,
     })
   );
 }

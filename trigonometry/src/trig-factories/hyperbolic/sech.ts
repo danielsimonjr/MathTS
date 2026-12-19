@@ -2,6 +2,7 @@ import { factory, sechNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
   type BigNumberInstance as BigNumber,
+  type Decimal,
   type FactoryComplex as Complex,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
@@ -49,8 +50,7 @@ export const createSech = /* #__PURE__ */ factory(
     return typed(name, {
       number: sechNumber,
       Complex: (x: Complex) => x.sech(),
-      BigNumber: (x: BigNumber): BigNumber =>
-        new BigNumber(1).div(x.cosh()) as unknown as BigNumber,
+      BigNumber: (x: BigNumber): Decimal => new BigNumber(1).div(x.cosh()),
     }) as TypedFunction;
   }
 );
