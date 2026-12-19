@@ -103,7 +103,7 @@ async function expectTypeError(promise: Promise<unknown>, message: string): Prom
 
 /** The text of a result: a typed array and an array print their entries. */
 function plain(value: unknown): unknown {
-  if (ArrayBuffer.isView(value)) return Array.from(value as unknown as ArrayLike<number>);
+  if (ArrayBuffer.isView(value)) return Object.values(value);
   if (value && typeof value === 'object' && !Array.isArray(value)) {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plain(v)]));
   }

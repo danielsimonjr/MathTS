@@ -16,35 +16,37 @@ const taped = (t: Tensor) => TapedTensor.fromTensorAsInput(t, new Tape());
 
 describe('#904 plain Tensor op with a TapedTensor operand', () => {
   it('matmul throws a TypeError that names TapedTensor.matmul', () => {
-    expect(() => X.matmul(taped(W) as unknown as Tensor)).toThrow(TypeError);
-    expect(() => X.matmul(taped(W) as unknown as Tensor)).toThrow(/TapedTensor\.matmul/);
-    expect(() => X.matMul(taped(W) as unknown as Tensor)).toThrow(/TapedTensor\.matmul/);
+    expect(() => Reflect.apply(X.matmul, X, [taped(W)])).toThrow(TypeError);
+    expect(() => Reflect.apply(X.matmul, X, [taped(W)])).toThrow(/TapedTensor\.matmul/);
+    expect(() => Reflect.apply(X.matMul, X, [taped(W)])).toThrow(/TapedTensor\.matmul/);
   });
 
   it('add, sub, mul, contract and tensordot name their autograd op', () => {
-    const t = taped(W) as unknown as Tensor;
+    const t = taped(W);
     const a = new Tensor([2, 4], new Float64Array(8));
-    expect(() => a.add(t)).toThrow(/TapedTensor\.add/);
-    expect(() => a.sub(t)).toThrow(/TapedTensor\.sub/);
-    expect(() => a.mul(t)).toThrow(/TapedTensor\.mul/);
-    expect(() => a.add_(t)).toThrow(/TapedTensor\.add/);
-    expect(() => a.tensordot(t, [[1, 0]])).toThrow(/TapedTensor\.tensordot/);
+    expect(() => Reflect.apply(a.add, a, [t])).toThrow(/TapedTensor\.add/);
+    expect(() => Reflect.apply(a.sub, a, [t])).toThrow(/TapedTensor\.sub/);
+    expect(() => Reflect.apply(a.mul, a, [t])).toThrow(/TapedTensor\.mul/);
+    expect(() => Reflect.apply(a.add_, a, [t])).toThrow(/TapedTensor\.add/);
+    expect(() => Reflect.apply(a.tensordot, a, [t, [[1, 0]]])).toThrow(/TapedTensor\.tensordot/);
   });
 
   it('an op without an autograd version says so', () => {
-    const t = taped(W) as unknown as Tensor;
+    const t = taped(W);
     const a = new Tensor([2, 4], new Float64Array(8));
-    expect(() => a.div(t)).toThrow(/TapedTensor has no div op/);
+    expect(() => Reflect.apply(a.div, a, [t])).toThrow(/TapedTensor has no div op/);
   });
 
   it('a DualTensor operand throws too', () => {
-    const d = DualTensor.fromTensor(W) as unknown as Tensor;
-    expect(() => X.matmul(d)).toThrow(TypeError);
-    expect(() => new Tensor([2, 4], new Float64Array(8)).add(d)).toThrow(/DualTensor\.add/);
+    const d = DualTensor.fromTensor(W);
+    expect(() => Reflect.apply(X.matmul, X, [d])).toThrow(TypeError);
+    expect(() => Reflect.apply(X.add, new Tensor([2, 4], new Float64Array(8)), [d])).toThrow(
+      /DualTensor\.add/
+    );
   });
 
   it('an unknown object operand throws a TypeError', () => {
-    expect(() => X.add({ shape: [2, 2] } as unknown as Tensor)).toThrow(/must be a Tensor/);
+    expect(() => Reflect.apply(X.add, X, [{ shape: [2, 2] }])).toThrow(/must be a Tensor/);
   });
 });
 
@@ -69,7 +71,7 @@ describe('#904 autograd inputs made from a strided view', () => {
 });
 
 it('identifies an untracked right operand before comparing tape ownership', () => {
-  expect(() => taped(X).matmul(W as unknown as TapedTensor)).toThrow(
+  expect(() => Reflect.apply(TapedTensor.prototype.matmul, taped(X), [W])).toThrow(
     /expected a tracked TapedTensor operand/
   );
   expect(() => taped(X).matmul(taped(W))).toThrow(/different Tapes/);

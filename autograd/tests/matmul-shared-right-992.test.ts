@@ -19,22 +19,22 @@ const fill = (shape: number[], seed: number): Tensor =>
 /** The largest `Float64Array` or `Int32Array` length that `body` allocates. */
 function largestAllocation(body: () => void): number {
   let largest = 0;
-  const g = globalThis as unknown as Record<string, unknown>;
-  const originals = { Float64Array: g.Float64Array, Int32Array: g.Int32Array };
-  for (const name of ['Float64Array', 'Int32Array'] as const) {
-    const Original = originals[name] as new (...a: unknown[]) => object;
-    g[name] = class extends Original {
-      constructor(...args: unknown[]) {
-        super(...args);
-        if (typeof args[0] === 'number' && args[0] > largest) largest = args[0];
-      }
-    };
+  const { Float64Array, Int32Array } = globalThis;
+  function monitor<T extends Float64ArrayConstructor | Int32ArrayConstructor>(original: T): T {
+    return new Proxy(original, {
+      construct(target, args, newTarget) {
+        if (typeof args[0] === 'number') largest = Math.max(largest, args[0]);
+        return Reflect.construct(target, args, newTarget);
+      },
+    });
   }
   try {
+    globalThis.Float64Array = monitor(Float64Array);
+    globalThis.Int32Array = monitor(Int32Array);
     body();
   } finally {
-    g.Float64Array = originals.Float64Array;
-    g.Int32Array = originals.Int32Array;
+    globalThis.Float64Array = Float64Array;
+    globalThis.Int32Array = Int32Array;
   }
   return largest;
 }

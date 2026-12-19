@@ -18,18 +18,6 @@ class FakeWorker {
   }
 }
 
-interface Internals {
-  workers: FakeWorker[];
-  availableWorkers: FakeWorker[];
-  activeTasks: Map<string, unknown>;
-  taskQueue: unknown[];
-  handleWorkerError(worker: FakeWorker, error: { message: string }): void;
-  handleWorkerMessage(
-    worker: FakeWorker,
-    message: { id: string; type: string; data?: unknown }
-  ): void;
-}
-
 // The base constructor starts spawning before subclass fields exist, so the roster lives here.
 let spawned: FakeWorker[] = [];
 
@@ -37,13 +25,10 @@ class FakePool extends WorkerPool {
   get created(): FakeWorker[] {
     return spawned;
   }
-  protected async createWorker(): Promise<Worker> {
+  protected async createWorker(): Promise<FakeWorker> {
     const w = new FakeWorker();
     spawned.push(w);
-    return w as unknown as Worker;
-  }
-  get internals(): Internals {
-    return this as unknown as Internals;
+    return w;
   }
 }
 
@@ -79,7 +64,7 @@ describe('WorkerPool: a worker error is isolated to its own task', () => {
     track('t3', pool.execute({ n: 3 }));
     expect(pool.activeTaskCount).toBe(3);
 
-    pool.internals.handleWorkerError(w2, { message: 'boom' });
+    pool['handleWorkerError'](w2, { message: 'boom' });
     await tick();
 
     expect(settled['t2']).toBe('err:Worker error: boom');
@@ -90,8 +75,8 @@ describe('WorkerPool: a worker error is isolated to its own task', () => {
     expect(w1.terminated).toBe(false);
     expect(w3.terminated).toBe(false);
 
-    pool.internals.handleWorkerMessage(w1, { id: w1.posted[0]!.id, type: 'result', data: 'a' });
-    pool.internals.handleWorkerMessage(w3, { id: w3.posted[0]!.id, type: 'result', data: 'c' });
+    pool['handleWorkerMessage'](w1, { id: w1.posted[0]!.id, type: 'result', data: 'a' });
+    pool['handleWorkerMessage'](w3, { id: w3.posted[0]!.id, type: 'result', data: 'c' });
     await tick();
     expect(settled['t1']).toBe('ok:a');
     expect(settled['t3']).toBe('ok:c');
@@ -108,20 +93,20 @@ describe('WorkerPool: a worker error is isolated to its own task', () => {
     const queued = pool.execute({ n: 3 }); // both workers busy: waits in the queue
     expect(pool.queuedTaskCount).toBe(1);
 
-    pool.internals.handleWorkerError(w2, { message: 'crash' });
+    pool['handleWorkerError'](w2, { message: 'crash' });
     await expect(p2).rejects.toThrow(/crash/);
     await tick();
 
     expect(pool.workerCount).toBe(2);
-    expect(pool.internals.workers).not.toContain(w2);
+    expect(pool['workers']).not.toContain(w2);
     expect(pool.created).toHaveLength(3);
     const replacement = pool.created[2]!;
     // The replacement picked up the queued task.
     expect(replacement.posted).toHaveLength(1);
     expect(pool.queuedTaskCount).toBe(0);
 
-    pool.internals.handleWorkerMessage(w1, { id: w1.posted[0]!.id, type: 'result', data: 1 });
-    pool.internals.handleWorkerMessage(replacement, {
+    pool['handleWorkerMessage'](w1, { id: w1.posted[0]!.id, type: 'result', data: 1 });
+    pool['handleWorkerMessage'](replacement, {
       id: replacement.posted[0]!.id,
       type: 'result',
       data: 3,
@@ -134,9 +119,9 @@ describe('WorkerPool: a worker error is isolated to its own task', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const pool = await readyPool(1);
     const [w1] = pool.created as [FakeWorker];
-    pool.internals.handleWorkerError(w1, { message: 'first' });
+    pool['handleWorkerError'](w1, { message: 'first' });
     await tick();
-    pool.internals.handleWorkerError(w1, { message: 'again' });
+    pool['handleWorkerError'](w1, { message: 'again' });
     await tick();
     expect(pool.created).toHaveLength(2); // one replacement, not two
     expect(pool.workerCount).toBe(1);
@@ -146,16 +131,16 @@ describe('WorkerPool: a worker error is isolated to its own task', () => {
     const pool = await readyPool(2);
     const [w1] = pool.created as [FakeWorker, FakeWorker];
     void pool.execute({ n: 1 }).catch(() => undefined);
-    expect(pool.internals.availableWorkers).not.toContain(w1);
+    expect(pool['availableWorkers']).not.toContain(w1);
     const id = w1.posted[0]!.id;
 
     // The task was dropped (rejected elsewhere); the worker's late reply must not strand it.
-    pool.internals.activeTasks.delete(id);
-    pool.internals.handleWorkerMessage(w1, { id, type: 'result', data: 'late' });
-    expect(pool.internals.availableWorkers).toContain(w1);
+    pool['activeTasks'].delete(id);
+    pool['handleWorkerMessage'](w1, { id, type: 'result', data: 'late' });
+    expect(pool['availableWorkers']).toContain(w1);
     // ... and a second late reply does not list it twice.
-    pool.internals.handleWorkerMessage(w1, { id, type: 'result', data: 'later' });
-    expect(pool.internals.availableWorkers.filter((w) => w === w1)).toHaveLength(1);
+    pool['handleWorkerMessage'](w1, { id, type: 'result', data: 'later' });
+    expect(pool['availableWorkers'].filter((w) => w === w1)).toHaveLength(1);
   });
 
   it('does not re-add an evicted worker that replies late', async () => {
@@ -163,10 +148,10 @@ describe('WorkerPool: a worker error is isolated to its own task', () => {
     const pool = await readyPool(1);
     const [w1] = pool.created as [FakeWorker];
     void pool.execute({ n: 1 }).catch(() => undefined);
-    pool.internals.handleWorkerError(w1, { message: 'dead' });
+    pool['handleWorkerError'](w1, { message: 'dead' });
     await tick();
-    pool.internals.handleWorkerMessage(w1, { id: 'whatever', type: 'result' });
-    expect(pool.internals.availableWorkers).not.toContain(w1);
+    pool['handleWorkerMessage'](w1, { id: 'whatever', type: 'result' });
+    expect(pool['availableWorkers']).not.toContain(w1);
   });
 });
 
@@ -184,15 +169,15 @@ describe('WorkerPool: a worker that never becomes ready is not respawned forever
       (e: Error) => e.message
     );
     await tick();
-    expect(pool.internals.taskQueue.length).toBe(1);
+    expect(pool['taskQueue'].length).toBe(1);
     const w0Reject = p1.catch((e: Error) => e.message);
-    pool.internals.handleWorkerError(w0, { message: 'load failed' });
+    pool['handleWorkerError'](w0, { message: 'load failed' });
     await tick();
     expect(await w0Reject).toMatch(/Worker error: load failed/);
     // The replacement never answers and crashes too, repeatedly.
     for (let i = 0; i < WorkerPool.MAX_STARTUP_FAILURES - 1; i++) {
       const latest = pool.created[pool.created.length - 1];
-      pool.internals.handleWorkerError(latest, { message: 'load failed' });
+      pool['handleWorkerError'](latest, { message: 'load failed' });
       await tick();
     }
     const spawnedAfterCap = pool.created.length;
@@ -200,9 +185,9 @@ describe('WorkerPool: a worker that never becomes ready is not respawned forever
     // path; what matters is that nothing is left queued or respawning.
     expect(await p2Settled).toMatch(/load failed|consecutive workers failed/);
     await tick();
-    expect(pool.internals.taskQueue.length).toBe(0);
+    expect(pool['taskQueue'].length).toBe(0);
     expect(pool.created.length).toBe(spawnedAfterCap);
-    expect(pool.internals.workers.length).toBe(0);
+    expect(pool['workers'].length).toBe(0);
     pool.terminate();
   });
 
@@ -211,12 +196,12 @@ describe('WorkerPool: a worker that never becomes ready is not respawned forever
     const [w0] = pool.created;
     const p1 = pool.execute({ op: 'x' });
     await tick();
-    expect(pool.internals.availableWorkers).not.toContain(w0);
-    pool.internals.handleWorkerMessage(w0, { id: 'stale-id', type: 'result' });
-    expect(pool.internals.availableWorkers).not.toContain(w0);
-    pool.internals.handleWorkerMessage(w0, { id: w0.posted[0].id, type: 'result', data: 1 });
+    expect(pool['availableWorkers']).not.toContain(w0);
+    pool['handleWorkerMessage'](w0, { id: 'stale-id', type: 'result' });
+    expect(pool['availableWorkers']).not.toContain(w0);
+    pool['handleWorkerMessage'](w0, { id: w0.posted[0].id, type: 'result', data: 1 });
     expect(await p1).toBe(1);
-    expect(pool.internals.availableWorkers).toContain(w0);
+    expect(pool['availableWorkers']).toContain(w0);
     pool.terminate();
   });
 });
