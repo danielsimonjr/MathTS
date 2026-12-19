@@ -67,7 +67,10 @@
     "gpu/package.json": 2304,
     "plot/dist/index.js": 38912,
     "plot/dist/render-file.js": 6656,
-    "plot/package.json": 2560
+    "plot/package.json": 2560,
+    "geometry/dist/index.js": 118784,
+    "geometry/dist/internal.js": 27136,
+    "geometry/package.json": 2304
   },
   "entries": {
     "packages/typed-function/dist/index.js": {
@@ -222,6 +225,14 @@
     },
     "plot/dist/render-file.js": {
       "export": "PlotRenderError",
+      "treeShake": true
+    },
+    "geometry/dist/index.js": {
+      "export": "alphaShape",
+      "treeShake": true
+    },
+    "geometry/dist/internal.js": {
+      "export": "binaryVectorTransform",
       "treeShake": true
     }
   },

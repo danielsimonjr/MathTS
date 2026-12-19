@@ -12223,6 +12223,510 @@
       }
     }
   },
+  "@danielsimonjr/mathts-geometry": {
+    ".": {
+      "AlphaShapeResult": {
+        "kind": "type"
+      },
+      "ConvexHullResult": {
+        "kind": "type"
+      },
+      "DelaunayResult": {
+        "kind": "type"
+      },
+      "EARTH_RADIUS_KM": {
+        "kind": "number"
+      },
+      "HalfspaceIntersectionResult": {
+        "kind": "type"
+      },
+      "HullFace3D": {
+        "kind": "type"
+      },
+      "KDTreeNode": {
+        "kind": "type"
+      },
+      "KernelInput": {
+        "kind": "type"
+      },
+      "KernelOutput": {
+        "kind": "type"
+      },
+      "MASS_PROPERTY_SHAPES": {
+        "kind": "object"
+      },
+      "MassProperties2D": {
+        "kind": "type"
+      },
+      "MassProperties3D": {
+        "kind": "type"
+      },
+      "MassPropertyShape": {
+        "kind": "type"
+      },
+      "MassPropertyShapeRecord": {
+        "kind": "type"
+      },
+      "Mat4DepthRange": {
+        "kind": "type"
+      },
+      "ProcrustesResult": {
+        "kind": "type"
+      },
+      "RayHit": {
+        "kind": "type"
+      },
+      "SegmentClosestResult": {
+        "kind": "type"
+      },
+      "Shape": {
+        "kind": "type"
+      },
+      "SphericalVoronoiResult": {
+        "kind": "type"
+      },
+      "VoronoiResult": {
+        "kind": "type"
+      },
+      "alphaShape": {
+        "kind": "function"
+      },
+      "angle2D": {
+        "kind": "function"
+      },
+      "angle3D": {
+        "kind": "function"
+      },
+      "arcLength": {
+        "kind": "function"
+      },
+      "area": {
+        "kind": "function"
+      },
+      "barycentricCoordinates": {
+        "kind": "function"
+      },
+      "boundingBox": {
+        "kind": "function"
+      },
+      "catmullRom": {
+        "kind": "function"
+      },
+      "centroid": {
+        "kind": "function"
+      },
+      "chebyshevDistance": {
+        "kind": "function"
+      },
+      "closestPair": {
+        "kind": "function"
+      },
+      "convexHull": {
+        "kind": "function"
+      },
+      "convexHull2D": {
+        "kind": "function"
+      },
+      "convexHull3D": {
+        "kind": "function"
+      },
+      "coordinateTransform": {
+        "kind": "function"
+      },
+      "cross3D": {
+        "kind": "function"
+      },
+      "curvature": {
+        "kind": "function"
+      },
+      "delaunay": {
+        "kind": "function"
+      },
+      "delaunayTriangulation": {
+        "kind": "function"
+      },
+      "distance2D": {
+        "kind": "function"
+      },
+      "distance3D": {
+        "kind": "function"
+      },
+      "distanceMatrix": {
+        "kind": "function"
+      },
+      "distanceND": {
+        "kind": "function"
+      },
+      "distancePointToLine2D": {
+        "kind": "function"
+      },
+      "dot3D": {
+        "kind": "function"
+      },
+      "douglasPeucker": {
+        "kind": "function"
+      },
+      "earClipping": {
+        "kind": "function"
+      },
+      "eigSym3": {
+        "kind": "function"
+      },
+      "frechetDistance": {
+        "kind": "function"
+      },
+      "frustumContainsPoint": {
+        "kind": "function"
+      },
+      "frustumFromMatrix": {
+        "kind": "function"
+      },
+      "frustumIntersectsAabb": {
+        "kind": "function"
+      },
+      "frustumIntersectsSphere": {
+        "kind": "function"
+      },
+      "halfspaceIntersection": {
+        "kind": "function"
+      },
+      "hausdorffDistance": {
+        "kind": "function"
+      },
+      "haversine": {
+        "kind": "function"
+      },
+      "inCircle": {
+        "kind": "function"
+      },
+      "intersectLines2D": {
+        "kind": "function"
+      },
+      "intersectSegments2D": {
+        "kind": "function"
+      },
+      "kdTree": {
+        "kind": "function"
+      },
+      "kdTreeKNN": {
+        "kind": "function"
+      },
+      "kdTreeNearest": {
+        "kind": "function"
+      },
+      "kdTreeRadius": {
+        "kind": "function"
+      },
+      "manhattanDistance": {
+        "kind": "function"
+      },
+      "massProperties": {
+        "kind": "function"
+      },
+      "mat3Inverse": {
+        "kind": "function"
+      },
+      "mat3MulVec": {
+        "kind": "function"
+      },
+      "mat3Multiply": {
+        "kind": "function"
+      },
+      "mat3ToQuat": {
+        "kind": "function"
+      },
+      "mat3Transpose": {
+        "kind": "function"
+      },
+      "mat4Compose": {
+        "kind": "function"
+      },
+      "mat4Decompose": {
+        "kind": "function"
+      },
+      "mat4Determinant": {
+        "kind": "function"
+      },
+      "mat4Invert": {
+        "kind": "function"
+      },
+      "mat4LookAt": {
+        "kind": "function"
+      },
+      "mat4Multiply": {
+        "kind": "function"
+      },
+      "mat4Orthographic": {
+        "kind": "function"
+      },
+      "mat4Perspective": {
+        "kind": "function"
+      },
+      "minimumEnclosingCircle": {
+        "kind": "function"
+      },
+      "minkowskiDistance": {
+        "kind": "function"
+      },
+      "minkowskiSum": {
+        "kind": "function"
+      },
+      "nearestNeighbor": {
+        "kind": "function"
+      },
+      "orient2D": {
+        "kind": "function"
+      },
+      "orient3D": {
+        "kind": "function"
+      },
+      "parallelAxis": {
+        "kind": "function"
+      },
+      "pointInPolygon": {
+        "kind": "function"
+      },
+      "pointInTriangle": {
+        "kind": "function"
+      },
+      "polygonArea": {
+        "kind": "function"
+      },
+      "polygonClip": {
+        "kind": "function"
+      },
+      "polygonIsConvex": {
+        "kind": "function"
+      },
+      "polygonPerimeter": {
+        "kind": "function"
+      },
+      "procrustes": {
+        "kind": "function"
+      },
+      "projectVector": {
+        "kind": "function"
+      },
+      "quatConjugate": {
+        "kind": "function"
+      },
+      "quatIntegrate": {
+        "kind": "function"
+      },
+      "quatMultiply": {
+        "kind": "function"
+      },
+      "quatNormalize": {
+        "kind": "function"
+      },
+      "quatRotate": {
+        "kind": "function"
+      },
+      "quaternionConjugate": {
+        "kind": "function"
+      },
+      "quaternionExp": {
+        "kind": "function"
+      },
+      "quaternionFromAxisAngle": {
+        "kind": "function"
+      },
+      "quaternionFromEuler": {
+        "kind": "function"
+      },
+      "quaternionFromRotationMatrix": {
+        "kind": "function"
+      },
+      "quaternionInverse": {
+        "kind": "function"
+      },
+      "quaternionLog": {
+        "kind": "function"
+      },
+      "quaternionMultiply": {
+        "kind": "function"
+      },
+      "quaternionNormalize": {
+        "kind": "function"
+      },
+      "quaternionPow": {
+        "kind": "function"
+      },
+      "quaternionRotate": {
+        "kind": "function"
+      },
+      "quaternionSlerp": {
+        "kind": "function"
+      },
+      "quaternionToAxisAngle": {
+        "kind": "function"
+      },
+      "quaternionToEuler": {
+        "kind": "function"
+      },
+      "quaternionToRotationMatrix": {
+        "kind": "function"
+      },
+      "rayPlaneIntersect": {
+        "kind": "function"
+      },
+      "rayTriangleIntersect": {
+        "kind": "function"
+      },
+      "reflectVector": {
+        "kind": "function"
+      },
+      "rotateTensor": {
+        "kind": "function"
+      },
+      "rotateVector2D": {
+        "kind": "function"
+      },
+      "rotateVector3D": {
+        "kind": "function"
+      },
+      "segmentSegmentClosest": {
+        "kind": "function"
+      },
+      "slerp": {
+        "kind": "function"
+      },
+      "sphericalVoronoi": {
+        "kind": "function"
+      },
+      "triangleArea": {
+        "kind": "function"
+      },
+      "vec2Add": {
+        "kind": "function"
+      },
+      "vec2Dot": {
+        "kind": "function"
+      },
+      "vec2Length": {
+        "kind": "function"
+      },
+      "vec2Normalize": {
+        "kind": "function"
+      },
+      "vec2Scale": {
+        "kind": "function"
+      },
+      "vec2ScaleAndAdd": {
+        "kind": "function"
+      },
+      "vec2Sub": {
+        "kind": "function"
+      },
+      "vec3Add": {
+        "kind": "function"
+      },
+      "vec3Cross": {
+        "kind": "function"
+      },
+      "vec3Dot": {
+        "kind": "function"
+      },
+      "vec3Length": {
+        "kind": "function"
+      },
+      "vec3Normalize": {
+        "kind": "function"
+      },
+      "vec3Scale": {
+        "kind": "function"
+      },
+      "vec3ScaleAndAdd": {
+        "kind": "function"
+      },
+      "vec3Sub": {
+        "kind": "function"
+      },
+      "voronoi": {
+        "kind": "function"
+      },
+      "voronoiDiagram": {
+        "kind": "function"
+      }
+    },
+    "./internal": {
+      "NativeMatrixInput": {
+        "kind": "type"
+      },
+      "OutputMatrix": {
+        "kind": "type"
+      },
+      "QuadOptions": {
+        "kind": "type"
+      },
+      "QuadResult": {
+        "kind": "type"
+      },
+      "binaryVectorTransform": {
+        "kind": "function"
+      },
+      "checkFiniteLimits": {
+        "kind": "function"
+      },
+      "circumcircle": {
+        "kind": "function"
+      },
+      "createDistance": {
+        "kind": "function"
+      },
+      "createIntersect": {
+        "kind": "function"
+      },
+      "createIntersection3d": {
+        "kind": "function"
+      },
+      "createSelectedIntersect": {
+        "kind": "function"
+      },
+      "mapPairwiseDistances": {
+        "kind": "function"
+      },
+      "matrixResult": {
+        "kind": "function"
+      },
+      "matrixVector": {
+        "kind": "function"
+      },
+      "nativeMatrixRows": {
+        "kind": "function"
+      },
+      "optionalVectorTransform": {
+        "kind": "function"
+      },
+      "orderedEuclideanDistance": {
+        "kind": "function"
+      },
+      "pointLineCrossNormSquared": {
+        "kind": "function"
+      },
+      "pointLineDistance2d": {
+        "kind": "function"
+      },
+      "quad": {
+        "kind": "function"
+      },
+      "quadValue": {
+        "kind": "function"
+      },
+      "rankNearest": {
+        "kind": "function"
+      },
+      "signalVectorFunction": {
+        "kind": "function"
+      },
+      "unaryVectorTransform": {
+        "kind": "function"
+      },
+      "vectorResult": {
+        "kind": "function"
+      }
+    }
+  },
   "@danielsimonjr/mathts-statistics": {
     ".": {
       "Anova2Effect": {

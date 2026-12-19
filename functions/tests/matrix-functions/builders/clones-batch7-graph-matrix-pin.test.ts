@@ -21,7 +21,7 @@ import {
 import { column, row, matrixFromColumns, matrixFromRows } from '../../../src/factories/index.js';
 import { BridgeSparseMatrix, createMatrixBridge } from '@danielsimonjr/mathts-matrix/internal';
 import { fft, ifft } from '../../../src/index.js';
-import { kdTreeKNN } from '../../../src/geometry/hulls-tessellation/point-sets.js';
+import { kdTreeKNN } from '@danielsimonjr/mathts-geometry';
 import { knnClassify, rankNearest } from '../../../src/ml/dbscan-knn.js';
 import { renderCoeffTimes } from '../../../src/cas/symbolic-core/render-coeff-times.js';
 import { complexToInterleaved } from '../../../src/matrix-functions/spectral/complex-to-interleaved.js';
