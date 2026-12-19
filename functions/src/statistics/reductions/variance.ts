@@ -1,3 +1,4 @@
+import { isFlatNumberArray } from '../../shared/is.js';
 import {
   accumulateScalars,
   reductionError as improveErrorMessage,
@@ -10,18 +11,6 @@ import {
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isComplex } = factoryChecks;
 import { sumSquaredDeviations } from '@danielsimonjr/mathts-core';
-
-/**
- * Check if an array is a flat array of plain numbers
- */
-function isFlatNumberArray(arr: unknown[]): arr is number[] {
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] !== 'number') {
-      return false;
-    }
-  }
-  return true;
-}
 
 // Type definitions for variance
 interface MatrixType {

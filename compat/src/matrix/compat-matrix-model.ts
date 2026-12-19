@@ -10,6 +10,8 @@ import { isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
   clone,
+  isString,
+  isArray,
   isIndex,
   resize as resizeArray,
   validate,
@@ -142,14 +144,6 @@ export function isNativeMatrix(value: unknown): boolean {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   if (Reflect.get(value, 'isMatrix') === true) return false;
   return isDenseMatrix(value) || isSparseMatrix(value);
-}
-
-function isString(x: unknown): x is string {
-  return typeof x === 'string';
-}
-
-function isArray(x: unknown): x is unknown[] {
-  return Array.isArray(x);
 }
 
 function isCompatMatrix(value: unknown, checks: MatrixChecks): value is CompatStorageMatrix {

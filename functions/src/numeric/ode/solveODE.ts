@@ -11,7 +11,7 @@ import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isNumber } from '../../shared/is.js';
+import { isNumOrBig } from '../../shared/is.js';
 import type { MathNumericType, MathArray, Matrix, Unit, BigNumber } from '../../shared/types.js';
 import { _fArr, _notFiniteError, _underflowError, rosenbrockSolve, rodasSolve } from './stiff.js';
 import { _applyEvents, _normalizeEvents } from './events.js';
@@ -682,11 +682,6 @@ export const createSolveODE = /* #__PURE__ */ factory(
         const next = add(t, h);
         return outOfBounds(next, tf) ? subtract(tf, t) : h;
       };
-    }
-
-    function isNumOrBig(x: unknown): boolean {
-      // checks if it's a number or bignumber
-      return isBigNumber(x) || isNumber(x);
     }
 
     /**

@@ -1,23 +1,9 @@
+import { isPlainNumberMatrix } from '../../shared/is.js';
 import { decimalSchur } from './decimal-schur.js';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 import { factory, notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { matrixSchur, DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
-
-/**
- * Check if a 2D array contains only plain numbers
- */
-function isPlainNumberMatrix(matrix: unknown[][]): boolean {
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i];
-    for (let j = 0; j < row.length; j++) {
-      if (typeof row[j] !== 'number') {
-        return false;
-      }
-    }
-  }
-  return true;
-}
 
 // Type definitions
 type NestedArray<T = unknown> = T | NestedArray<T>[];

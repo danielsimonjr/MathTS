@@ -1,3 +1,4 @@
+import { isFlatNumberArray } from '../../shared/is.js';
 import {
   accumulateScalars,
   reductionError as improveErrorMessage,
@@ -16,18 +17,6 @@ import { pairwiseSum } from '@danielsimonjr/mathts-core';
 import { rejectMisusedIndexedSum } from './sum-indexed-guard.js';
 
 // Minimum array length for WASM to be beneficial
-
-/**
- * Check if an array is a flat array of plain numbers
- */
-function isFlatNumberArray(arr: unknown[]): arr is number[] {
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] !== 'number') {
-      return false;
-    }
-  }
-  return true;
-}
 
 // Type definitions for sum
 interface MatrixType {
