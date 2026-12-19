@@ -1209,6 +1209,18 @@ export function createCompatInstance(
         )
       : value;
   };
+  // Eager conversion snapshots getters before lyap and pinv can read the rows in mathjs order.
+  function solverArgument(value: unknown): unknown {
+    if (!Array.isArray(value)) return convertForeignScalar(value);
+    // Frozen array elements cannot be replaced by a proxy get trap.
+    if (Object.isFrozen(value)) return value.map(solverArgument);
+    return new Proxy(value, {
+      get(target, key) {
+        const entry = Reflect.get(target, key);
+        return typeof key === 'string' && /^\d+$/.test(key) ? solverArgument(entry) : entry;
+      },
+    });
+  }
   for (const name of LINALG_NAMES) {
     const fn = compatLinalg[name];
     const scalarDecimalMethods = name === 'divide' || name === 'multiply';
@@ -1221,7 +1233,8 @@ export function createCompatInstance(
         // (#1853); a foreign value becomes a compat one.
         if (typeof arg !== 'object' || arg === null) continue;
         if (isCompatWrappedMatrix(arg) || isNativeMatrix(arg)) continue;
-        args[i] = convertForeignScalar(arg);
+        args[i] =
+          name === 'lyap' || name === 'pinv' ? solverArgument(arg) : convertForeignScalar(arg);
       }
       // The scope function applies the config of the instance: inside it, a BigNumber of the
       // instance class keeps the guard digits of the computation (#1787).

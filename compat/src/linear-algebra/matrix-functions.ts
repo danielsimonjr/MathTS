@@ -1,5 +1,5 @@
 /**
- * mathjs 15.3.0 `expm`, `sqrtm`, `pinv` and `norm` (`function/matrix/{expm,sqrtm,pinv}.js`,
+ * mathjs 15.3.0 `expm`, `sqrtm` and `norm` (`function/matrix/{expm,sqrtm}.js`,
  * `function/arithmetic/norm.js`), ported statement for statement.
  *
  * Where the mathjs source applies a JavaScript operator to a value of any type (`rowSum +=
@@ -9,11 +9,9 @@
  */
 import {
   arraySize,
-  clone,
   formatGeneric as format,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { jsAdd, jsGreater } from './js-operators.js';
 import {
   factory,
@@ -199,122 +197,6 @@ export const createSqrtm: LinalgFactory = /* #__PURE__ */ factory(
               'Matrix must be at most two dimensional ' + '(size: ' + format(sizeA) + ')'
             );
         }
-      },
-    });
-  }
-);
-
-// ---------------------------------------------------------------------------------------
-// pinv
-// ---------------------------------------------------------------------------------------
-
-interface PinvDependencies {
-  typed: Typed;
-  matrix: MatrixFn;
-  inv: Fn;
-  deepEqual: Relation;
-  equal: Relation;
-  dotDivide: Binary;
-  dot: Binary;
-  ctranspose: Unary;
-  divideScalar: Binary;
-  multiply: Binary;
-  add: Binary;
-  Complex: new (re: number, im: number) => Scalar;
-}
-
-export const createPinv: LinalgFactory = /* #__PURE__ */ factory(
-  'pinv',
-  [
-    'typed',
-    'matrix',
-    'inv',
-    'deepEqual',
-    'equal',
-    'dotDivide',
-    'dot',
-    'ctranspose',
-    'divideScalar',
-    'multiply',
-    'add',
-    'Complex',
-  ],
-  (operations: PinvDependencies) => {
-    const {
-      typed,
-      matrix,
-      inv,
-      deepEqual,
-      equal,
-      dotDivide,
-      dot,
-      ctranspose,
-      divideScalar,
-      multiply,
-      add,
-      Complex,
-    } = operations;
-    function shiftComplex(value: unknown): Scalar {
-      return add(value, new Complex(1, 1));
-    }
-
-    function isZero(x: Scalar): boolean {
-      return equal(shiftComplex(x), shiftComplex(0));
-    }
-
-    function isZeros(arr: unknown): boolean {
-      return deepEqual(shiftComplex(arr), shiftComplex(multiply(arr, 0)));
-    }
-
-    return typed('pinv', {
-      'Array | Matrix': function (x: unknown[] | Dense | Sparse) {
-        const size = isMatrixValue(x) ? x.size() : arraySize(x);
-        switch (size.length) {
-          case 1:
-            if (isZeros(x)) return ctranspose(x);
-            if (size[0] === 1) {
-              return inv(x);
-            } else {
-              return dotDivide(ctranspose(x), dot(x, x));
-            }
-          case 2: {
-            if (isZeros(x)) return ctranspose(x);
-            const rows = size[0];
-            const cols = size[1];
-            if (rows === cols) {
-              try {
-                return inv(x);
-              } catch (err) {
-                if (
-                  err instanceof Error &&
-                  err.message.match(/Cannot calculate inverse, determinant is zero/)
-                ) {
-                  // Expected: fall through to the rank factorization.
-                } else {
-                  throw err;
-                }
-              }
-            }
-            const source = isMatrixValue(x) ? x : undefined;
-            const data = (source ? source.valueOf() : x) as Scalar[][];
-            const result = factory_compatBridge.rankFactorizationPinv(
-              data,
-              rows,
-              cols,
-              operations,
-              isZero
-            );
-            return source ? matrix(result, source.storage()) : result;
-          }
-          default:
-            throw new RangeError(
-              'Matrix must be two dimensional ' + '(size: ' + format(size) + ')'
-            );
-        }
-      },
-      any: function (x: unknown) {
-        if (equal(x, 0)) return clone(x);
-        return divideScalar(1, x);
       },
     });
   }

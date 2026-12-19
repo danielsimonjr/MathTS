@@ -1,6 +1,6 @@
 /**
- * mathjs 15.3.0 `schur`, `sylvester` and `lyap` (`function/algebra/decomposition/schur.js`,
- * `function/algebra/{sylvester,lyap}.js`), ported statement for statement.
+ * mathjs 15.3.0 `schur` and `sylvester` (`function/algebra/decomposition/schur.js`,
+ * `function/algebra/sylvester.js`), ported statement for statement.
  *
  * `schur` of mathjs is the unshifted QR iteration, stopped when the 2-norm of the step
  * falls below 1e-4 or after 102 steps; `sylvester` solves column by column on the
@@ -211,35 +211,6 @@ export const createSylvester: LinalgFactory = /* #__PURE__ */ factory(
 
       'Array, Array, Array': function (A: unknown[], B: unknown[], C: unknown[]) {
         return sylvester(matrix(A), matrix(B), matrix(C)).toArray();
-      },
-    });
-  }
-);
-
-interface LyapDependencies {
-  typed: Typed;
-  matrix: MatrixFn;
-  sylvester: Fn;
-  multiply: Binary;
-  transpose: Unary;
-}
-
-export const createLyap: LinalgFactory = /* #__PURE__ */ factory(
-  'lyap',
-  ['typed', 'matrix', 'sylvester', 'multiply', 'transpose'],
-  ({ typed, matrix, sylvester, multiply, transpose }: LyapDependencies) => {
-    return typed('lyap', {
-      'Matrix, Matrix': function (A: M, Q: M) {
-        return sylvester(A, transpose(A), multiply(-1, Q));
-      },
-      'Array, Matrix': function (A: unknown[], Q: M) {
-        return sylvester(matrix(A), transpose(matrix(A)), multiply(-1, Q));
-      },
-      'Matrix, Array': function (A: M, Q: unknown[]) {
-        return sylvester(A, transpose(matrix(A)), matrix(multiply(-1, Q)));
-      },
-      'Array, Array': function (A: unknown[], Q: unknown[]) {
-        return (sylvester(matrix(A), transpose(matrix(A)), matrix(multiply(-1, Q))) as M).toArray();
       },
     });
   }

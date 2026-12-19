@@ -138,8 +138,6 @@ export const lsolveAll = compatLinalg.lsolveAll as unknown as typeof mathFunctio
 export const lup = compatLinalg.lup as unknown as Decompose<LUDecomposition> &
   typeof mathFunctions.lup;
 export const lusolve = compatLinalg.lusolve as unknown as typeof mathFunctions.lusolve;
-export const lyap: Fn = compatLinalg.lyap;
-export const pinv = compatLinalg.pinv as unknown as typeof mathFunctions.pinv;
 export const qr = compatLinalg.qr as unknown as Decompose<QRDecomposition> &
   typeof mathFunctions.qr;
 export const rotate = compatLinalg.rotate as unknown as typeof mathFunctions.rotate;

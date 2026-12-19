@@ -8,11 +8,11 @@ import { createDivide, createPow } from './divide-pow.js';
 import { createEigs } from './eigs.js';
 import type { LinalgFactory } from './types.js';
 import { createLup } from './lup.js';
-import { createExpm, createNorm, createPinv, createSqrtm } from './matrix-functions.js';
+import { createExpm, createNorm, createSqrtm } from './matrix-functions.js';
 import { createMultiply } from './multiply.js';
 import { createDot, createKron, createSlu } from './products.js';
 import { createQr } from './qr.js';
-import { createLyap, createSchur, createSylvester } from './schur-sylvester.js';
+import { createSchur, createSylvester } from './schur-sylvester.js';
 import {
   createAbs,
   createAddScalar,
@@ -68,7 +68,6 @@ export const linalgFactories: readonly LinalgFactory[] = [
   createSlu,
   createSchur,
   createSylvester,
-  createLyap,
   createLup,
   createQr,
   createDet,
@@ -80,7 +79,6 @@ export const linalgFactories: readonly LinalgFactory[] = [
   createLusolve,
   createExpm,
   createSqrtm,
-  createPinv,
   createNorm,
   createEigs,
 ];

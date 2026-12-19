@@ -239,23 +239,26 @@ export const createCorr = /* #__PURE__ */ factory(name, dependencies, (deps: Cor
 export const createSelectedCorr = /* #__PURE__ */ factory(
   name,
   [...dependencies, 'add', 'mean', 'pow'],
-  (deps: CorrDependencies & { add: TypedFunction; pow: TypedFunction }) => {
-    const { add, divide, multiply, pow, sqrt, subtract, sum } = deps;
-    return buildCorr(deps, (left, right) => {
+  (deps: CorrDependencies & { add: TypedFunction; pow: TypedFunction }) =>
+    buildCorr(deps, (left, right) => {
+      // mathjs computes each row's power with pow([], 2), which throws this for an empty row (#2669).
+      const isEmptyRow = (row: unknown) => Array.isArray(row) && row.length === 0;
+      if (left.some(isEmptyRow) || right.some(isEmptyRow)) {
+        throw new Error('For A^b, A must be 2 dimensional (A has 1 dimensions)');
+      }
+      const { multiply, pow, subtract, sum } = deps;
       const count = left.length;
       const leftTotal = sum(left);
       const rightTotal = sum(right);
       const productTotal = left.reduce<unknown>(
-        (total, value, index) => add(total, multiply(value, right[index])),
+        (total, value, index) => deps.add(total, multiply(value, right[index])),
         0
       );
       const centeredSquares = (values: unknown[], total: unknown) =>
         subtract(multiply(count, sum(values.map((value) => pow(value, 2)))), pow(total, 2));
-      const covariance = subtract(multiply(count, productTotal), multiply(leftTotal, rightTotal));
-      return divide(
-        covariance,
-        sqrt(multiply(centeredSquares(left, leftTotal), centeredSquares(right, rightTotal)))
+      return deps.divide(
+        subtract(multiply(count, productTotal), multiply(leftTotal, rightTotal)),
+        deps.sqrt(multiply(centeredSquares(left, leftTotal), centeredSquares(right, rightTotal)))
       );
-    });
-  }
+    })
 );

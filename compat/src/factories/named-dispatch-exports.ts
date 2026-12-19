@@ -80,6 +80,12 @@ function forward<T>(name: string, functionName = name): T {
   return proxy as T;
 }
 
+/** Use the default instance matrix constructors for Lyapunov solutions. */
+export const namedLyap: AnyFunction = /* #__PURE__ */ forward('lyap');
+/** Use the default instance matrix constructors for pseudoinverses. */
+export const namedPinv: typeof import('@danielsimonjr/mathts-functions').pinv =
+  /* #__PURE__ */ forward('pinv');
+
 /** The named atan2 uses the same dispatch and sparse results as the default instance. */
 export const namedAtan2: Arithmetic.CompatAtan2 = /* #__PURE__ */ forward('atan2');
 
