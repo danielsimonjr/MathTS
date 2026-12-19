@@ -165,11 +165,11 @@ describe('G12 ComputePool regressions', () => {
       const n = 8;
       const A = new Float64Array(n * n).fill(1);
       const B = new Float64Array(n * n).fill(2);
-      await expect(
-        pool.matmul(A, B as unknown as number, n, n as unknown as Float64Array, n)
-      ).rejects.toThrow(/expected \(a: Float64Array/);
+      await expect(Reflect.apply(pool.matmul, pool, [A, B, n, n, n])).rejects.toThrow(
+        /expected \(a: Float64Array/
+      );
       try {
-        await pool.matmul(A, B as unknown as number, n, n as unknown as Float64Array, n);
+        await Reflect.apply(pool.matmul, pool, [A, B, n, n, n]);
       } catch (e) {
         expect((e as Error).message.length).toBeLessThan(200);
       }

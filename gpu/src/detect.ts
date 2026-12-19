@@ -167,8 +167,7 @@ export function capabilitiesFromAdapter(adapter: GPUAdapter): GPUCapabilities {
     maxStorageBufferBindingSize: limits.maxStorageBufferBindingSize,
     maxComputeInvocationsPerWorkgroup: limits.maxComputeInvocationsPerWorkgroup,
     maxComputeWorkgroupsPerDimension: limits.maxComputeWorkgroupsPerDimension,
-    isFallbackAdapter:
-      (adapter as unknown as { isFallbackAdapter?: boolean }).isFallbackAdapter ?? false,
+    isFallbackAdapter: 'isFallbackAdapter' in adapter && adapter.isFallbackAdapter === true,
     features: Array.from(adapter.features),
   };
 }

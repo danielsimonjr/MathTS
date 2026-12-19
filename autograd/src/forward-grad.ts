@@ -7,18 +7,8 @@
  * below), extract the tangent of the result. The tangent is the k-th column
  * of the Jacobian (in row-major-of-output-flattened form).
  *
- * Interop with the Tensor type: fn is typed `(x: Tensor) => Tensor`, so the
- * tracing requires fn's body to be implementable on either Tensor OR
- * DualTensor. v0.1.0 ships a documented "trace mode" — if fn uses only the
- * core ops that DualTensor implements (add/sub/mul/scale), the
- * implementation auto-traces by detecting DualTensor inputs via a thin
- * wrapper. The actual mechanism in v0.1.0: caller writes fn as if Tensor's
- * methods accept either Tensor or DualTensor (TypeScript's structural typing
- * makes this work for the implemented ops). v0.2.0 may broaden via decorator
- * instrumentation.
- *
- * When fn uses only add/sub/mul/scale it stays on the traced path.
- *
+ * The public callback accepts Tensor. Trace calls supply a DualTensor
+ * dynamically and check each result before reading the tangent.
  *
  * @packageDocumentation
  */
@@ -32,8 +22,7 @@ import { assertSameShape } from './shape.js';
  * {@link forwardDiagonalGrad} to obtain its diagonal without a dense allocation.
  *
  * @param fn - Pure function operating on Tensors via add/sub/mul/scale.
- *   Must be traceable: at runtime it receives a DualTensor (structurally
- *   compatible with Tensor) and must return a DualTensor.
+ *   Must be traceable: at runtime it receives a DualTensor and must return a DualTensor.
  * @param x - Input tensor at which to differentiate.
  * @returns `{ value, jacobian }` where:
  *   - `value` has the output shape of fn applied to x
@@ -49,7 +38,7 @@ export function forwardGrad(
   // First call: compute the value with zero tangent to learn the output shape.
   // (We need to know the output shape to allocate the Jacobian.)
   const xDualZero = DualTensor.fromTensor(x);
-  const yProbeRaw = fn(xDualZero as unknown as Tensor);
+  const yProbeRaw: unknown = Reflect.apply(fn, undefined, [xDualZero]);
   if (!(yProbeRaw instanceof DualTensor)) {
     throw new Error(
       'forwardGrad: fn must be AD-traceable — its return must propagate through ' +
@@ -79,7 +68,7 @@ export function forwardGrad(
   // = ∂y[kY] / ∂x[kX]. Verified by Adam+Eve review 2026-05-15 (E13).
   for (let kX = 0; kX < xSize; kX++) {
     const xDualUnit = DualTensor.unitAt(x, kX);
-    const yDualRaw = fn(xDualUnit as unknown as Tensor);
+    const yDualRaw: unknown = Reflect.apply(fn, undefined, [xDualUnit]);
     if (!(yDualRaw instanceof DualTensor)) {
       throw new Error('forwardGrad: fn lost AD trace mid-sweep (returned non-DualTensor)');
     }
