@@ -4,7 +4,6 @@ import { factory } from '../../factory-substrate/runtime/factory.js';
 import { jsonTagged } from '../json-tag.js';
 import { clone } from '../../collections/object.js';
 import { endsWith, hasOwnProperty, warnOnce, isPollutingKey } from '../../type-guards/shared.js';
-import { isComplex as isComplexNumber } from '../complex/complex.js';
 import { BigNumber as CoreBigNumber } from '../bignumber/bignumber.js';
 import type {
   BaseUnitDef,
@@ -1476,12 +1475,7 @@ const buildUnitClass =
       if (value === null || value === undefined || this.units.length === 0) {
         return value ?? null;
       }
-      const logOnly =
-        this.units.length === 1 &&
-        this.units[0].power === 1 &&
-        this.units[0].unit.logarithmic !== undefined
-          ? this.units[0].unit.logarithmic
-          : undefined;
+      const logOnly = logarithmicKindOf(this);
       if (logOnly !== undefined) {
         return linearFromLogarithmic(logOnly, value);
       }
@@ -1519,12 +1513,7 @@ const buildUnitClass =
       if (value === null || value === undefined || this.units.length === 0) {
         return value ?? null;
       }
-      const logOnlyDenorm =
-        this.units.length === 1 &&
-        this.units[0].power === 1 &&
-        this.units[0].unit.logarithmic !== undefined
-          ? this.units[0].unit.logarithmic
-          : undefined;
+      const logOnlyDenorm = logarithmicKindOf(this);
       if (logOnlyDenorm !== undefined) {
         return logFromLinear(logOnlyDenorm, value);
       }
@@ -3399,7 +3388,7 @@ const buildUnitClass =
 
       Fraction: function (x: Numeric): Numeric {
         // Fraction uses BigInt for these two inputs. Preserve the same numeric coercion.
-        if (typeof x === 'boolean' || isComplexNumber(x)) return new Fraction(BigInt(x.valueOf()));
+        if (typeof x === 'boolean' || isComplex(x)) return new Fraction(BigInt(x.valueOf()));
         return new Fraction(x);
       },
 
