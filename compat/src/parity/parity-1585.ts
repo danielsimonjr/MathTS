@@ -126,6 +126,7 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
   }
 
   function zetaComplex(s: { re: number; im: number }): { re: number; im: number } {
+    if (Number.isNaN(s.re) || Number.isNaN(s.im)) return new Complex(NaN, NaN);
     if (s.re === 0 && s.im === 0) return new Complex(-0.5);
     if (s.re === 1) return new Complex(NaN, NaN);
     if (s.re === Infinity && s.im === 0) return new Complex(1);
