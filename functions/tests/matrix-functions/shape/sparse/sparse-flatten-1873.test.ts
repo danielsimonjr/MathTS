@@ -1,3 +1,4 @@
+import { invoke } from '../../../arithmetic/runtime-dispatch.js';
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { evaluate, flatten, fraction, sparse } from '../../../../src/index.js';
@@ -21,7 +22,7 @@ describe('flatten sparse matrices', () => {
       expect(result.storage()).toBe('dense');
       expect(result.size()).toEqual([6]);
       expect(result.toArray()).toEqual(expected);
-      expect((evaluate('flatten(x)', { x: input }) as unknown as typeof result).toArray()).toEqual(
+      expect((invoke(evaluate, 'flatten(x)', { x: input }) as typeof result).toArray()).toEqual(
         expected
       );
       expect(input.toArray()).toEqual([

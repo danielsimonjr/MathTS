@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../runtime-dispatch.js';
 /**
  * #1872 item 4: a Fraction argument of a real transcendental function takes the number row (the
  * value of exp, log, sin, … at a rational is irrational in general). Before, typed dispatch chose
@@ -7,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import * as F from '../../../src/index.js';
 
-const fns = F as unknown as Record<string, (x: unknown) => unknown>;
+const fns = runtimeFunctions(F);
 const NAMES = [
   'exp',
   'expm1',

@@ -1,3 +1,4 @@
+import { invoke } from '../../arithmetic/runtime-dispatch.js';
 /**
  * #1860 integration leftovers of the class-members package:
  * - `matrix(data, format, datatype)` and `matrix(format, datatype)` set the datatype, as the
@@ -18,7 +19,7 @@ interface Typed {
 }
 
 // The public signature takes the datatype; a wrong datatype type is tested through this cast.
-const make = matrix as unknown as (...args: unknown[]) => Typed;
+const make = (...args: unknown[]) => invoke(matrix, ...args) as Typed;
 
 describe('matrix(data, format, datatype) sets the datatype (mathjs 15.3.0)', () => {
   it.each([
@@ -50,7 +51,7 @@ describe('matrix(data, format, datatype) sets the datatype (mathjs 15.3.0)', () 
   });
 
   it('the public signature takes the datatype', () => {
-    const m = matrix([[1, 2]], 'dense', 'number') as unknown as Typed;
+    const m = invoke(matrix, [[1, 2]], 'dense', 'number') as Typed;
     expect(m.datatype()).toBe('number');
   });
 
@@ -79,7 +80,7 @@ describe('matrix(data, format, datatype) sets the datatype (mathjs 15.3.0)', () 
     // mathjs 15.3.0 also keeps the datatype on add(m, 1); native add does not carry it (a
     // separate gap, not part of the constructor change).
     const m = make([[1, 2]], 'dense', 'number');
-    expect((add(m as never, 1) as unknown as Typed).toArray()).toEqual([[2, 3]]);
+    expect((invoke(add, m, 1) as Typed).toArray()).toEqual([[2, 3]]);
     const s = make(
       [
         [1, 0],
@@ -88,8 +89,8 @@ describe('matrix(data, format, datatype) sets the datatype (mathjs 15.3.0)', () 
       'sparse',
       'number'
     );
-    expect(sum(s as never)).toBe(3);
-    expect((multiply(s as never, 2) as unknown as Typed).toArray()).toEqual([
+    expect(sum(s)).toBe(3);
+    expect((invoke(multiply, s, 2) as Typed).toArray()).toEqual([
       [2, 0],
       [0, 4],
     ]);
@@ -143,13 +144,13 @@ describe('rowList / columnList of dense and sparse matrices', () => {
     const [row] = m.rowList() as Array<Typed & { set(i: number[], v: unknown): unknown }>;
     row.set([0, 0], 9);
     expect(m.get([0, 0])).toBe(1);
-    expect((sparse([[1, 0]]) as unknown as Lists).rowList()[0].toArray()).toEqual([[1, 0]]);
+    expect((invoke(sparse, [[1, 0]]) as Lists).rowList()[0].toArray()).toEqual([[1, 0]]);
   });
 });
 
 describe('zpk2tf of numbers, complex numbers and a 2-D input', () => {
   it('expands the products exactly: (s - 1)(s - 2) and (s + 1)(s + 2)', () => {
-    const [num, den] = zpk2tf([1, 2], [-1, -2], 1) as unknown as [Complex[], Complex[]];
+    const [num, den] = invoke(zpk2tf, [1, 2], [-1, -2], 1) as [Complex[], Complex[]];
     expect(num.map((c) => [c.re, c.im])).toEqual([
       [1, 0],
       [-3, 0],
@@ -169,14 +170,14 @@ describe('zpk2tf of numbers, complex numbers and a 2-D input', () => {
       [1, 2],
       [3, 4],
     ];
-    const [num, den] = zpk2tf(z as never, z as never) as unknown as [Complex[], Complex[]];
+    const [num, den] = invoke(zpk2tf, z, z) as [Complex[], Complex[]];
     expect([num[0].re, num[0].im]).toEqual([1, 0]);
     expect(num.slice(1).every((c) => Number.isNaN(c.re) && Number.isNaN(c.im))).toBe(true);
     expect(den.slice(1).every((c) => Number.isNaN(c.re) && Number.isNaN(c.im))).toBe(true);
   });
 
   it('a complex conjugate pair gives real coefficients', () => {
-    const [, den] = zpk2tf([], [new Complex(-1, 1), new Complex(-1, -1)] as never) as unknown as [
+    const [, den] = invoke(zpk2tf, [], [new Complex(-1, 1), new Complex(-1, -1)]) as [
       Complex[],
       Complex[],
     ];

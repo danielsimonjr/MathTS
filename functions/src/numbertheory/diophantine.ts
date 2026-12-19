@@ -151,7 +151,7 @@ function coinNumber(input: readonly number[] | VectorMatrix): number {
  */
 export const frobeniusNumber = mathTyped('frobeniusNumber', {
   any: coinNumber,
-}) as unknown as typeof coinNumber;
+}) as typeof coinNumber;
 
 /** Zeckendorf representation of n >= 0 as distinct, non-consecutive Fibonacci parts (descending). */
 export function zeckendorf(n: number): number[] {

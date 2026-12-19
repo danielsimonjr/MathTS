@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../runtime-dispatch.js';
 /**
  * The BigNumber rows of `mod` (typed and factory) use the same rule as the number kernel: the floor
  * of the quotient snaps to the nearest integer within the live `relTol` and `absTol`, so
@@ -9,9 +10,8 @@ import * as mathjs from 'mathjs';
 import * as math from '../../../src/index.js';
 import { factory_mod } from '../../../src/factories/internal.js';
 
-type Fn = (...a: unknown[]) => unknown;
-const mt = math as unknown as Record<string, Fn>;
-const mj = mathjs as unknown as Record<string, Fn>;
+const mt = runtimeFunctions(math);
+const mj = runtimeFunctions(mathjs);
 
 const big = (s: string): unknown => mt.bignumber(s);
 const mbig = (s: string): unknown => mj.bignumber(s);

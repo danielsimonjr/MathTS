@@ -1,3 +1,4 @@
+import { invoke, runtimeFunctions } from '../runtime-dispatch.js';
 /**
  * #975 items 3, 3b (comment) and 5: element-wise functions of a sparse or a dense factory matrix.
  *
@@ -28,14 +29,14 @@ type Csc = {
   size(): number[];
   constructor: { name: string };
 };
-const sqrt = math.sqrt as unknown as Fn;
-const square = math.square as unknown as Fn;
-const exp = math.exp as unknown as Fn;
-const log = math.log as unknown as Fn;
-const dotDivide = math.dotDivide as unknown as Fn;
-const sparse = math.sparse as unknown as (d: unknown) => Csc;
-const matrix = math.matrix as unknown as (d: unknown) => Csc;
-const mj = mathjs as unknown as Record<string, Fn>;
+const sqrt = math.sqrt as Fn;
+const square = math.square as Fn;
+const exp = math.exp as Fn;
+const log = math.log as Fn;
+const dotDivide = math.dotDivide as Fn;
+const sparse = (...args: unknown[]) => invoke(math.sparse, ...args) as Csc;
+const matrix = (...args: unknown[]) => invoke(math.matrix, ...args) as Csc;
+const mj = runtimeFunctions(mathjs);
 
 describe('#975 item 3 (pins): sqrt, square and exp of a CSC matrix are CSC matrices', () => {
   const m = [
@@ -125,7 +126,7 @@ describe('#975 item 3b: a leaf outside the real domain keeps the class of a fact
 
 describe('#975 sqrt of a 1-D factory matrix (a matrix of size [n])', () => {
   it('sqrt(matrix([4,-1])) is a dense matrix of size [2] with 2 and Complex i', () => {
-    const r = sqrt(matrix([4, -1])) as unknown as Csc;
+    const r = sqrt(matrix([4, -1])) as Csc;
     expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(r.size()).toEqual([2]);
     const out = r.toArray() as unknown[];
@@ -140,7 +141,7 @@ describe('#975 sqrt of a 1-D factory matrix (a matrix of size [n])', () => {
     expect(isComplex(out[1])).toBe(true);
   });
   it('an all-real 1-D matrix keeps its values', () => {
-    const r = sqrt(matrix([4, 9])) as unknown as Csc;
+    const r = sqrt(matrix([4, 9])) as Csc;
     expect(r.toArray()).toEqual([2, 3]);
   });
 });
@@ -157,9 +158,7 @@ describe('#975 item 5 (deliberate parity): dotDivide of a sparse zero matrix by 
     ];
     const sp = dotDivide(sparse(zeros), divisor) as Csc;
     expect(sp.toArray()).toEqual(zeros);
-    expect((mj.dotDivide(mathjs.sparse(zeros), divisor) as unknown as Csc).toArray()).toEqual(
-      zeros
-    );
+    expect((mj.dotDivide(mathjs.sparse(zeros), divisor) as Csc).toArray()).toEqual(zeros);
     const dense = dotDivide(zeros, divisor) as number[][];
     expect(dense[0][0]).toBeNaN();
     expect(dense[0][1]).toBe(0);

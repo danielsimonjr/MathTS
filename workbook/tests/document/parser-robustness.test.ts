@@ -13,7 +13,7 @@ describe('parseWorkbook - error handling', () => {
   it('should catch and report errors when content is null', () => {
     // `null.trim()` throws a TypeError, which must be caught and surfaced as a
     // structured parse failure rather than propagating.
-    const result = parseWorkbook(null as unknown as string);
+    const result = Reflect.apply(parseWorkbook, undefined, [null]);
     expect(result.success).toBe(false);
     expect(result.errors).toBeDefined();
     expect(result.errors!.length).toBeGreaterThan(0);
@@ -21,14 +21,14 @@ describe('parseWorkbook - error handling', () => {
   });
 
   it('should catch and report errors when content is undefined', () => {
-    const result = parseWorkbook(undefined as unknown as string);
+    const result = Reflect.apply(parseWorkbook, undefined, [undefined]);
     expect(result.success).toBe(false);
     expect(result.errors).toBeDefined();
     expect(result.errors![0]).toContain('Parse error:');
   });
 
   it('should not return a workbook when parsing fails', () => {
-    const result = parseWorkbook(null as unknown as string);
+    const result = Reflect.apply(parseWorkbook, undefined, [null]);
     expect(result.workbook).toBeUndefined();
   });
 
@@ -39,7 +39,7 @@ describe('parseWorkbook - error handling', () => {
         throw new Error('boom');
       },
     };
-    const result = parseWorkbook(hostile as unknown as string);
+    const result = Reflect.apply(parseWorkbook, undefined, [hostile]);
     expect(result.success).toBe(false);
     expect(result.errors![0]).toContain('boom');
   });

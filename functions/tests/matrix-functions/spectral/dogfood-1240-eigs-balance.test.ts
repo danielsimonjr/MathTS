@@ -26,7 +26,7 @@ const toRi = (x: unknown): Ri => {
 const toArray = (x: unknown): unknown[] =>
   Array.isArray(x) ? x : ((x as { toArray(): unknown[] }).toArray() as unknown[]);
 const run = (A: unknown, opts?: object): Result =>
-  (opts === undefined ? eigs(A as never) : eigs(A as never, opts as never)) as unknown as Result;
+  (opts === undefined ? eigs(A) : eigs(A, opts)) as Result;
 
 /** The largest |A v - l v| / |v| over the eigenpairs of a result. */
 function worstResidual(A: number[][], r: Result): number {
@@ -199,7 +199,7 @@ describe('eigs of a matrix of Fractions takes the native solver (#1179)', () => 
   });
 
   it('a Matrix of Fractions has an eigenvector residual of rounding size', () => {
-    const r = run(matrix(fractions as never));
+    const r = run(matrix(fractions));
     expect(toArray(r.values)).toHaveLength(3);
     expect(worstResidual(TRIAGE3, r)).toBeLessThan(1e-13);
   });

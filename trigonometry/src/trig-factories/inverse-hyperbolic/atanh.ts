@@ -3,6 +3,7 @@ import {
   type TypedFunction,
   type FactoryComplex as Complex,
   type BigNumberInstance as BigNumber,
+  type Decimal,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for atanh
@@ -58,8 +59,8 @@ export const createAtanh = /* #__PURE__ */ factory(
         return x.atanh();
       },
 
-      BigNumber: function (x: BigNumber): BigNumber {
-        return (x as unknown as { atanh(): BigNumber }).atanh();
+      BigNumber: function (x: BigNumber): Decimal {
+        return x.atanh();
       },
     }) as TypedFunction;
   }

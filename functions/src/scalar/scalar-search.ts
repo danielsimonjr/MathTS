@@ -626,7 +626,15 @@ function normalizeComplexityWeights(
 
 function cloneDimensionVector(vector: RationalDimension, label: string): RationalDimension {
   validateDimensionVector(vector, label);
-  return vector.map((entry) => entry.clone()) as unknown as RationalDimension;
+  return [
+    vector[0].clone(),
+    vector[1].clone(),
+    vector[2].clone(),
+    vector[3].clone(),
+    vector[4].clone(),
+    vector[5].clone(),
+    vector[6].clone(),
+  ];
 }
 
 function dimensionSymbolsDescriptorError(path: string, reason: string): never {

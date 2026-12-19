@@ -106,12 +106,12 @@ function _detectEvents(
   dir: number
 ): {
   tEvents: number[][];
-  yEvents: number[][];
+  yEvents: number[][][];
   trunc: { tStar: number; yStar: number[]; stepIndex: number } | null;
 } {
   const nEv = evs.length;
   const tEvents: number[][] = evs.map(() => []);
-  const yEvents: number[][][] = evs.map(() => []) as unknown as number[][][];
+  const yEvents: number[][][] = evs.map(() => []);
   const remaining = evs.map((e) => e.terminal); // crossings left before a terminal event fires
   let trunc: { tStar: number; yStar: number[]; stepIndex: number } | null = null;
 
@@ -172,7 +172,7 @@ function _detectEvents(
     gPrev = gCurr;
   }
 
-  return { tEvents, yEvents: yEvents as unknown as number[][], trunc };
+  return { tEvents, yEvents, trunc };
 }
 
 /**

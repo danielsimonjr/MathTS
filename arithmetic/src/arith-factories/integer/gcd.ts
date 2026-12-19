@@ -1,7 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { isInteger, factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
   createMatAlgo03xDSf,
   createMatAlgo05xSfSf,
   createMatAlgo12xSfs,
@@ -91,7 +91,7 @@ export function buildGcd({
   const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
     typed,
     matrix,
-  });
+  }) as MatrixSuite;
 
   /**
    * Calculate the greatest common divisor for two or more values or arrays.
@@ -128,9 +128,9 @@ export function buildGcd({
     matrixAlgorithmSuite({
       // gcd(x, 0) is abs(x), not x, so the result can differ from both
       // operands wherever one of them is zero
-      SS: matAlgo05xSfSf as unknown as AlgorithmFunction,
-      DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-      Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
+      SS: matAlgo05xSfSf,
+      DS: matAlgo03xDSf,
+      Ss: matAlgo12xSfs,
     }),
     {
       [gcdManyTypesSignature]: typed.referToSelf(

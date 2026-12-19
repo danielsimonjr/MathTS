@@ -1,3 +1,4 @@
+import type { VectorSignatures } from '../../shared/vector-transform.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   DenseMatrix,
@@ -42,10 +43,10 @@ function matrixDerivative<Field, Options>(
     const coordinates = vectorCoordinates(name, point);
     return derivativeMatrix(point, kernel(f, coordinates, options), coordinates.length);
   }
-  return mathTyped(name, {
+  return mathTyped<VectorSignatures<number[][]>>(name, {
     'function, any': run,
     'function, any, any': run,
-  }) as unknown as typeof run;
+  }) as typeof run;
 }
 
 /** Finite-difference Jacobian of a vector field, preserving the starting point's storage. */

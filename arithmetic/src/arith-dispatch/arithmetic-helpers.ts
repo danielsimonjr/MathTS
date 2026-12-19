@@ -676,21 +676,21 @@ function toNested(m: unknown): unknown {
   return typeof t === 'function' ? t.call(m) : m;
 }
 
-export const addForNumberPath: { fn?: object } = {};
-export const subtractForNumberPath: { fn?: object } = {};
-export const multiplyForNumberPath: { fn?: object } = {};
-export const divideForNumberPath: { fn?: object } = {};
-export const modForNumberPath: { fn?: object } = {};
+export const addForNumberPath: { fn?: ScalarOp } = {};
+export const subtractForNumberPath: { fn?: ScalarOp } = {};
+export const multiplyForNumberPath: { fn?: ScalarOp } = {};
+export const divideForNumberPath: { fn?: ScalarOp } = {};
+export const modForNumberPath: { fn?: ScalarOp } = {};
 
 // Leaf operations for the element-wise walks above — deferred closures so they
 // read the binary add / subtract / multiply / divide / mod at call time
 // (after all are defined). Each operator family stores its function on the holder
 // above, so this module does not import the barrel and the split adds no cycle.
-export const addOp: ScalarOp = (x, y) => (addForNumberPath.fn as unknown as ScalarOp)(x, y);
-export const subOp: ScalarOp = (x, y) => (subtractForNumberPath.fn as unknown as ScalarOp)(x, y);
-export const mulOp: ScalarOp = (x, y) => (multiplyForNumberPath.fn as unknown as ScalarOp)(x, y);
-const divOp: ScalarOp = (x, y) => (divideForNumberPath.fn as unknown as ScalarOp)(x, y);
-const modOp: ScalarOp = (x, y) => (modForNumberPath.fn as unknown as ScalarOp)(x, y);
+export const addOp: ScalarOp = (x, y) => addForNumberPath.fn!(x, y);
+export const subOp: ScalarOp = (x, y) => subtractForNumberPath.fn!(x, y);
+export const mulOp: ScalarOp = (x, y) => multiplyForNumberPath.fn!(x, y);
+const divOp: ScalarOp = (x, y) => divideForNumberPath.fn!(x, y);
+const modOp: ScalarOp = (x, y) => modForNumberPath.fn!(x, y);
 
 // =============================================================================
 // Scalar x collection signatures
@@ -721,7 +721,7 @@ interface CollectionKernels {
  * operation for any pair of scalars. Both are read at call time, after all are defined.
  */
 function elementwiseKernels(
-  path: { fn?: object },
+  path: { fn?: ScalarOp },
   leaf: ScalarOp,
   scalarKeepsSparse: boolean | 'left' = false
 ): CollectionKernels {
@@ -815,7 +815,7 @@ interface UnitLike {
   multiply(other: unknown): unknown;
   divide(other: unknown): unknown;
   divideInto(numerator: unknown): unknown;
-  abs(): unknown;
+  abs(): Unit;
 }
 
 export const asUnit = (u: unknown): UnitLike => u as UnitLike;

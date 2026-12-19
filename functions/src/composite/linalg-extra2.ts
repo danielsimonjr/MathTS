@@ -10,9 +10,9 @@ import { matrixExpm, matrixLogm, singularValues } from '../typed/matrix-ops.js';
 
 type Vec = readonly number[] | Float64Array;
 
-const _expm = matrixExpm as unknown as (A: number[][]) => number[][];
-const _logm = matrixLogm as unknown as (A: number[][]) => number[][];
-const _sv = singularValues as unknown as (A: number[][]) => number[];
+const _expm = matrixExpm as (A: number[][]) => number[][];
+const _logm = matrixLogm as (A: number[][]) => number[][];
+const _sv = singularValues as (A: number[][]) => number[];
 
 const mul = (A: number[][], B: number[][]): number[][] =>
   A.map((row) =>

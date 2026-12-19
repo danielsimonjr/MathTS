@@ -1,3 +1,4 @@
+import { invoke } from '../../runtime-dispatch.js';
 /**
  * #1271 - the workspace of a sparse product follows the stored entries, not the row count.
  *
@@ -12,15 +13,15 @@ import * as math from '../../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 type Csc = { _values: unknown[] | null; _index: number[]; _ptr: number[]; _size: number[] };
-const multiply = math.multiply as unknown as Fn;
-const sparse = math.sparse as unknown as (data: unknown) => Csc;
-const mjMultiply = mathjs.multiply as unknown as Fn;
-const MjSparse = (mathjs as unknown as { SparseMatrix: new (d: unknown) => Csc }).SparseMatrix;
+const multiply = math.multiply as Fn;
+const sparse = (...args: unknown[]) => invoke(math.sparse, ...args) as Csc;
+const mjMultiply = mathjs.multiply as Fn;
+const MjSparse: unknown = Reflect.get(mathjs, 'SparseMatrix');
 
 /** The largest typed-array length that `body` allocates. */
 function largestTypedAllocation(body: () => void): number {
   let largest = 0;
-  const g = globalThis as unknown as Record<string, unknown>;
+  const g = globalThis as Record<string, unknown>;
   const originals = { Int32Array: g.Int32Array, Float64Array: g.Float64Array };
   for (const name of ['Int32Array', 'Float64Array'] as const) {
     const Original = originals[name] as new (...a: unknown[]) => object;
@@ -68,7 +69,11 @@ describe('#1271 a tall sparse operand', () => {
 
   it('gives the structure and the values of mathjs', () => {
     const got = multiply(sparse(tall()), sparse(small())) as Csc;
-    const want = mjMultiply(new MjSparse(tall()), new MjSparse(small())) as Csc;
+    if (typeof MjSparse !== 'function') throw new TypeError('Missing SparseMatrix');
+    const want = mjMultiply(
+      Reflect.construct(MjSparse, [tall()]),
+      Reflect.construct(MjSparse, [small()])
+    ) as Csc;
     // mathjs writes the rows of a column in discovery order; compare each column sorted.
     const column = (m: Csc, j: number): Array<[number, unknown]> => {
       const out: Array<[number, unknown]> = [];

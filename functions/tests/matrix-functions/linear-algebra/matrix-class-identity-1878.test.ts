@@ -72,7 +72,7 @@ describe('#1878 matrixLogm / matrixSqrtm return a matrix in the class of the arg
       matrix([
         [Math.E, 0],
         [0, Math.E ** 2],
-      ]) as never
+      ])
     );
     expect(L).toBeInstanceOf(BoxedDense);
     expect(isMatrix(L)).toBe(true);
@@ -82,7 +82,7 @@ describe('#1878 matrixLogm / matrixSqrtm return a matrix in the class of the arg
       matrix([
         [4, 0],
         [0, 9],
-      ]) as never
+      ])
     );
     expect(S).toBeInstanceOf(BoxedDense);
     expect(rows(S)).toEqual([
@@ -96,7 +96,7 @@ describe('#1878 matrixLogm / matrixSqrtm return a matrix in the class of the arg
       sparse([
         [4, 0],
         [0, 9],
-      ]) as never
+      ])
     );
     expect(S).toBeInstanceOf(BoxedSparse);
     expect(rows(S)).toEqual([
@@ -110,14 +110,14 @@ describe('#1878 matrixLogm / matrixSqrtm return a matrix in the class of the arg
       DenseMatrix.fromArray([
         [4, 0],
         [0, 9],
-      ]) as never
+      ])
     );
     expect(S).toBeInstanceOf(DenseMatrix);
     expect(isMatrix(S)).toBe(true);
   });
 
   it('the 0 x 0 matrix', () => {
-    const S = matrixSqrtm(matrix([]) as never) as { size(): number[] };
+    const S = matrixSqrtm(matrix([])) as { size(): number[] };
     expect(S).toBeInstanceOf(BoxedDense);
   });
 });
@@ -128,15 +128,15 @@ describe('#1878 functions accept a matrix-package matrix', () => {
       [4, 1],
       [1, 3],
     ]);
-    expect(rows(add(A as never, 1))).toEqual([
+    expect(rows(add(A, 1))).toEqual([
       [5, 2],
       [2, 4],
     ]);
-    expect(rows(multiply(A as never, A as never))).toEqual([
+    expect(rows(multiply(A, A))).toEqual([
       [17, 7],
       [7, 10],
     ]);
-    expect(det(A as never)).toBeCloseTo(11, 12);
+    expect(det(A)).toBeCloseTo(11, 12);
   });
 
   it('matrix() copies a matrix-package matrix into its own class', () => {
@@ -144,16 +144,16 @@ describe('#1878 functions accept a matrix-package matrix', () => {
       [4.25, 1],
       [1, 3],
     ]);
-    const m = matrix(A as never);
+    const m = matrix(A);
     expect(m).toBeInstanceOf(BoxedDense);
     expect(rows(m)).toEqual(A.toArray());
-    expect(matrix(A as never, 'sparse')).toBeInstanceOf(BoxedSparse);
+    expect(matrix(A, 'sparse')).toBeInstanceOf(BoxedSparse);
     const S = SparseMatrix.diagonal([2, 2], [1, 2]);
-    expect(rows(matrix(S as never))).toEqual([
+    expect(rows(matrix(S))).toEqual([
       [1, 0],
       [0, 2],
     ]);
-    expect(matrix(S as never)).toBeInstanceOf(BoxedSparse);
+    expect(matrix(S)).toBeInstanceOf(BoxedSparse);
   });
 
   it('the factory forms of the public functions (a decimal count) and the fft helpers', () => {
@@ -162,16 +162,16 @@ describe('#1878 functions accept a matrix-package matrix', () => {
       [1, 3],
     ]);
     // fix(A, 0) overflowed the stack: the factory implementation read the boxed layout.
-    expect(rows(fix(A as never, 0))).toEqual([
+    expect(rows(fix(A, 0))).toEqual([
       [4, -1],
       [1, 3],
     ]);
-    expect(rows(ceil(A as never, 0))).toEqual([
+    expect(rows(ceil(A, 0))).toEqual([
       [5, -1],
       [1, 3],
     ]);
     expect(fftshift(DenseMatrix.fromArray([[1, 2, 3, 4]])).toArray()).toEqual(
-      fftshift(matrix([[1, 2, 3, 4]]) as never).toArray()
+      fftshift(matrix([[1, 2, 3, 4]])).toArray()
     );
   });
 });

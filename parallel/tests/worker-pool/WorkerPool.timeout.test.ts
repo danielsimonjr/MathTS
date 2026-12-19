@@ -47,22 +47,12 @@ interface PoolInternals {
 class HangingPool extends WorkerPool {
   public createdWorkers: FakeWorker[] = [];
 
-  // Override the protected createWorker to mint hung fakes. FakeWorker only
-  // models the slice of the Worker surface the pool touches, so route the
-  // return through `unknown`.
-  protected async createWorker(): Promise<Worker> {
+  protected async createWorker(): Promise<FakeWorker> {
     const w = new FakeWorker();
     this.createdWorkers.push(w);
-    return w as unknown as Worker;
+    return w;
   }
 }
-
-// Patch the WorkerPool prototype so HangingPool's createWorker is reachable.
-(WorkerPool.prototype as unknown as { createWorker: () => Promise<Worker> }).createWorker =
-  async function () {
-    // default fallback — should not be reached in HangingPool tests
-    throw new Error('createWorker stub not overridden');
-  };
 
 describe('WorkerPool.execute() timeout contract', () => {
   beforeEach(() => {

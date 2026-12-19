@@ -1,3 +1,4 @@
+import { invoke } from '../../runtime-dispatch.js';
 /**
  * #1271 - `multiply` of two sparse matrices must not build a dense matrix.
  *
@@ -24,15 +25,11 @@ type Csc = {
   toArray(): unknown[][];
   constructor: { name: string };
 };
-const multiply = math.multiply as unknown as Fn;
-const sparse = math.sparse as unknown as (data: unknown) => Csc;
-const slu = math.slu as unknown as (
-  a: unknown,
-  order: number,
-  threshold: number
-) => { q: number[] };
-const mjMultiply = mathjs.multiply as unknown as Fn;
-const mjSparse = mathjs.sparse as unknown as (data: unknown) => Csc;
+const multiply = math.multiply as Fn;
+const sparse = (...args: unknown[]) => invoke(math.sparse, ...args) as Csc;
+const slu = math.slu as (a: unknown, order: number, threshold: number) => { q: number[] };
+const mjMultiply = mathjs.multiply as Fn;
+const mjSparse = (...args: unknown[]) => invoke(mathjs.sparse, ...args) as Csc;
 
 const CscClass = sparse([[1]]).constructor;
 
@@ -119,8 +116,8 @@ describe('#1271 sparse x sparse reads only the stored entries', () => {
         ])
       ) as Csc;
       const out = r.toArray();
-      expect(math.equal(out[0][0] as never, math.complex(-1, 0) as never)).toBe(true);
-      expect(math.equal(out[1][1] as never, 2 as never)).toBe(true);
+      expect(math.equal(out[0][0], math.complex(-1, 0))).toBe(true);
+      expect(math.equal(out[1][1], 2)).toBe(true);
     });
     it('a pattern matrix gives a pattern matrix (values null)', () => {
       const p = sparse({ values: undefined, index: [0, 1], ptr: [0, 1, 2], size: [2, 2] });
@@ -266,7 +263,7 @@ describe('#1271 sparse x sparse reads only the stored entries', () => {
       const out = r.toArray();
       expect(isFraction(out[0][0])).toBe(true);
       expect(isFraction(out[1][1])).toBe(true);
-      expect(math.equal(out[0][0] as never, 1 as never)).toBe(true);
+      expect(math.equal(out[0][0], 1)).toBe(true);
     });
     it('BigNumber entries keep their type', () => {
       const two = math.bignumber(2);
@@ -298,7 +295,7 @@ describe('#1271 sparse x sparse reads only the stored entries', () => {
       ) as Csc;
       const out = r.toArray();
       expect(isComplex(out[0][0])).toBe(true);
-      expect(math.equal(out[1][1] as never, math.complex(0, 2) as never)).toBe(true);
+      expect(math.equal(out[1][1], math.complex(0, 2))).toBe(true);
     });
     it('a structural zero times Infinity gives no NaN (mathjs value)', () => {
       const a = [
@@ -361,8 +358,8 @@ describe('#1271 sparse x sparse reads only the stored entries', () => {
         toArray(): unknown[][];
       };
       const out = r.toArray();
-      expect(math.equal(out[0][0] as never, i as never)).toBe(true);
-      expect(math.equal(out[1][1] as never, 2 as never)).toBe(true);
+      expect(math.equal(out[0][0], i)).toBe(true);
+      expect(math.equal(out[1][1], 2)).toBe(true);
     });
     it('a CSR product drops a sum that cancels to zero (the public class stores no zero)', () => {
       const r = multiply(

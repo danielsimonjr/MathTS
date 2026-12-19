@@ -1,3 +1,7 @@
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import { factory, bitAndNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   bitAndBigNumber,
@@ -6,7 +10,6 @@ import {
   createMatAlgo06xS0S0,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bitAnd
@@ -60,10 +63,10 @@ export const createBitAnd = /* #__PURE__ */ factory(
         'bigint, bigint': (x: bigint, y: bigint): bigint => x & y,
       },
       matrixAlgorithmSuite({
-        SS: matAlgo06xS0S0 as unknown as AlgorithmFunction,
-        DS: matAlgo02xDS0 as unknown as AlgorithmFunction,
-        Ss: matAlgo11xS0s as unknown as AlgorithmFunction,
-      })
+        SS: matAlgo06xS0S0,
+        DS: matAlgo02xDS0,
+        Ss: matAlgo11xS0s,
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
   }
 );

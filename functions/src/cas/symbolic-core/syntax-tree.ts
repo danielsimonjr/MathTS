@@ -29,7 +29,7 @@ export interface AstNode {
 /** Parse `expr`, or return null when it is not valid syntax. */
 export function parseTree(expr: string): AstNode | null {
   try {
-    return parse(expr) as unknown as AstNode;
+    return parse(expr) as AstNode;
   } catch {
     return null;
   }

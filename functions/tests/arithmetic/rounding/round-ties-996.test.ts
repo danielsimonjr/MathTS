@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../runtime-dispatch.js';
 /**
  * #996: typed `round` rounds a tie away from zero for a number and a BigNumber, as mathjs 15.2.0
  * does, and `round(fraction, n)` and `round(complex, n)` work.
@@ -16,15 +17,15 @@ import * as internalFactories from '../../../src/factories/internal.js';
 import { ROUND_DECIMALS_NOT_INTEGER } from '@danielsimonjr/mathts-core/internal';
 
 type Fn = (...a: unknown[]) => unknown;
-const round = math.round as unknown as Fn;
+const round = math.round as Fn;
 const factoryRound: Fn = (...a) => Reflect.apply(internalFactories.factory_round, undefined, a);
-const bignumber = math.bignumber as unknown as Fn;
-const fraction = math.fraction as unknown as Fn;
-const complex = math.complex as unknown as Fn;
-const matrix = math.matrix as unknown as (d: unknown) => { toArray(): unknown };
-const sparse = math.sparse as unknown as (d: unknown) => { toArray(): unknown };
-const config = math.config as unknown as (c?: Record<string, unknown>) => { relTol: number };
-const mj = mathjs as unknown as Record<string, Fn>;
+const bignumber = math.bignumber as Fn;
+const fraction = math.fraction as Fn;
+const complex = math.complex as Fn;
+const matrix = math.matrix as (d: unknown) => { toArray(): unknown };
+const sparse = math.sparse as (d: unknown) => { toArray(): unknown };
+const config = math.config as (c?: Record<string, unknown>) => { relTol: number };
+const mj = runtimeFunctions(mathjs);
 
 function same(got: unknown, want: unknown, label: string): void {
   expect(Object.is(got, want), `${label}: got ${String(got)}, want ${String(want)}`).toBe(true);

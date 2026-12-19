@@ -261,7 +261,7 @@ export function solveParabolicPDE(options: SolveParabolicPDEOptions): ParabolicP
   else bdfOptions.tol = 1e-6;
   if (options.maxStep !== undefined) bdfOptions.maxStep = options.maxStep;
 
-  const sol = bdfSolve(rhs as unknown as Parameters<typeof bdfSolve>[0], [0, T], y0, bdfOptions);
+  const sol = bdfSolve(rhs as Parameters<typeof bdfSolve>[0], [0, T], y0, bdfOptions);
   const stepT = sol.t;
   const stepY = sol.y;
 

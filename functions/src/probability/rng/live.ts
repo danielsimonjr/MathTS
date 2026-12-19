@@ -32,10 +32,10 @@ let unseeded: Rng | undefined;
 /** A new generator for `seed`; `null` gives the shared unseeded generator. */
 function makeRng(seed: Seed): Rng {
   if (seed === null || seed === undefined) {
-    unseeded ??= (seedrandom as unknown as () => Rng)();
+    unseeded ??= seedrandom();
     return unseeded;
   }
-  return (seedrandom as unknown as (s: string) => Rng)(String(seed));
+  return seedrandom(String(seed));
 }
 
 /** The seed the process-wide generator was last synchronised to, from the config. */

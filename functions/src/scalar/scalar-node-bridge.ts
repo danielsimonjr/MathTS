@@ -151,11 +151,11 @@ function leftFoldNonAssoc(node: ScalarNode): ScalarNode {
 
 function nodeToScalarImpl(node: MathNode): ScalarNode {
   if (isParenthesisNode(node)) {
-    const { content } = node as unknown as ParenthesisFields;
+    const { content } = node as typeof node & ParenthesisFields;
     return nodeToScalarImpl(content);
   }
   if (isConstantNode(node)) {
-    const { value } = node as unknown as ConstantFields;
+    const { value } = node as typeof node & ConstantFields;
     if (typeof value !== 'number') {
       if (typeof value === 'string') {
         throw new ScalarBuildError(`${PREFIX}constant is a string, not a number`);
@@ -167,17 +167,17 @@ function nodeToScalarImpl(node: MathNode): ScalarNode {
     return { kind: 'number', value };
   }
   if (isSymbolNode(node)) {
-    const { name } = node as unknown as SymbolFields;
+    const { name } = node as typeof node & SymbolFields;
     return { kind: 'symbol', name };
   }
   if (isFunctionNode(node)) {
-    const fnNode = node as unknown as FunctionFields;
+    const fnNode = node as typeof node & FunctionFields;
     if (!isSymbolNode(fnNode.fn)) {
       throw new ScalarBuildError(
         `${PREFIX}function callee is not a symbol (node type '${nodeType(fnNode.fn)}')`
       );
     }
-    const fnName = (fnNode.fn as unknown as SymbolFields).name;
+    const fnName = (fnNode.fn as typeof fnNode.fn & SymbolFields).name;
     if (fnName === 'unaryMinus') {
       if (fnNode.args.length !== 1) {
         throw new ScalarBuildError(
@@ -221,7 +221,7 @@ function nodeToScalarImpl(node: MathNode): ScalarNode {
     throw new ScalarBuildError(`${PREFIX}function '${fnName}' is outside the scalar subset`);
   }
   if (isOperatorNode(node)) {
-    const { fn, op, args } = node as unknown as OperatorFields;
+    const { fn, op, args } = node as OperatorFields & typeof node;
     const converted = args.map((child) => nodeToScalarImpl(child));
     switch (fn) {
       case 'unaryMinus':

@@ -104,18 +104,17 @@ function buildResize(config: ConfigOptions, matrix: MatrixConstructor) {
     if (isBigNumber(sz[0])) {
       // convert bignumbers to numbers
       sz = sz.map(function (value: unknown) {
-        return !isBigNumber(value)
-          ? value
-          : (value as unknown as { toNumber(): number }).toNumber();
+        if (!isBigNumber(value)) return value;
+        if ('toNumber' in value && typeof value.toNumber === 'function') return value.toNumber();
+        throw new TypeError('Expected a BigNumber dimension');
       });
     }
 
     // check x is a Matrix
     if (isMatrix(x)) {
       // use optimized matrix implementation, return copy
-      return (
-        x as unknown as { resize(size: unknown[], defaultValue: unknown, copy: boolean): unknown }
-      ).resize(sz, defaultValue, true);
+      if ('resize' in x && typeof x.resize === 'function') return x.resize(sz, defaultValue, true);
+      throw new TypeError('Expected a resizable matrix');
     }
 
     if (typeof x === 'string') {

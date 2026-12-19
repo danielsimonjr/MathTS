@@ -1,7 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
   createMatAlgo01xDSid,
   createMatAlgo04xSidSid,
   createMatAlgo10xSids,
@@ -20,7 +20,7 @@ export const createSelectedAdd = /* #__PURE__ */ factory(
   'add',
   ['typed', 'matrix', 'addScalar', 'DenseMatrix'],
   ({ typed, matrix, addScalar, DenseMatrix }: SelectedAddDependencies) => {
-    const matrixSuite = createMatrixAlgorithmSuite({ typed, matrix });
+    const matrixSuite = createMatrixAlgorithmSuite({ typed, matrix }) as MatrixSuite;
     return typed(
       'add',
       {
@@ -35,9 +35,9 @@ export const createSelectedAdd = /* #__PURE__ */ factory(
       },
       matrixSuite({
         elop: addScalar,
-        DS: createMatAlgo01xDSid({ typed }) as unknown as AlgorithmFunction,
-        SS: createMatAlgo04xSidSid({ typed }) as unknown as AlgorithmFunction,
-        Ss: createMatAlgo10xSids({ typed, DenseMatrix }) as unknown as AlgorithmFunction,
+        DS: createMatAlgo01xDSid({ typed }),
+        SS: createMatAlgo04xSidSid({ typed }),
+        Ss: createMatAlgo10xSids({ typed, DenseMatrix }),
       })
     );
   }

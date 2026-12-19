@@ -1,4 +1,3 @@
-import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   isAccessorNode,
   isArrayNode,
@@ -7,44 +6,11 @@ import {
   isIndexNode,
   isObjectNode,
   isOperatorNode,
-  getOperator,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+} from './simplify/guards.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { getOperator, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createUtil } from './simplifyUtil.js';
 import type { MathNode } from './node-types.js';
-
-// Rich runtime node shapes. The is.ts guards only assert the discriminant flag,
-// so accessing runtime fields (op, fn, value, items, ...) requires casting the
-// guarded node to one of these.
-interface OpNode extends MathNode {
-  op: string;
-  fn: string;
-  args: MathNode[];
-  implicit?: boolean;
-  isUnary(): boolean;
-  isBinary(): boolean;
-}
-interface FuncNode extends MathNode {
-  name: string;
-  fn: MathNode;
-  args: MathNode[];
-}
-interface ConstNode extends MathNode {
-  value: unknown;
-}
-interface ArrNode extends MathNode {
-  items: MathNode[];
-}
-interface AccNode extends MathNode {
-  object: MathNode;
-  index: MathNode;
-}
-interface IdxNode extends MathNode {
-  dimensions: MathNode[];
-}
-interface ObjNode extends MathNode {
-  properties: Record<string, MathNode>;
-}
 
 type ScalarFn = (...args: unknown[]) => unknown;
 type NodeCtor1 = new (a: MathNode) => MathNode;
@@ -133,7 +99,7 @@ export const createSimplifyCore = /* #__PURE__ */ factory(
     // test if a node will always have a boolean value (true/false)
     // not sure if this list is complete
     function isAlwaysBoolean(node: MathNode): boolean {
-      return isOperatorNode(node) && ['and', 'not', 'or'].includes((node as unknown as OpNode).op);
+      return isOperatorNode(node) && ['and', 'not', 'or'].includes(node.op);
     }
 
     const { hasProperty, isCommutative } = createUtil({
@@ -196,11 +162,8 @@ export const createSimplifyCore = /* #__PURE__ */ factory(
       if (hasProperty(nodeToSimplify, 'trivial', context)) {
         // This node does nothing if it has only one argument, so if so,
         // return that argument simplified
-        if (
-          isFunctionNode(nodeToSimplify) &&
-          (nodeToSimplify as unknown as FuncNode).args.length === 1
-        ) {
-          return _simplifyCore((nodeToSimplify as unknown as FuncNode).args[0], options);
+        if (isFunctionNode(nodeToSimplify) && nodeToSimplify.args.length === 1) {
+          return _simplifyCore(nodeToSimplify.args[0], options);
         }
         // For other node types, we try the generic methods
         // Only record the first child here. Simplifying it inside the loop
@@ -217,18 +180,13 @@ export const createSimplifyCore = /* #__PURE__ */ factory(
       }
       let node: MathNode = nodeToSimplify;
       if (isFunctionNode(node)) {
-        const fnode = node as unknown as FuncNode;
+        const fnode = node;
         if (options.onRetainedRadical && fnode.name === 'sqrt' && fnode.args.length === 1) {
           const base = _simplifyCore(fnode.args[0], options);
-          const value = (base as ConstNode).value;
+          const value = isConstantNode(base) ? base.value : undefined;
           // Normalize literal real roots to the same AST as a fractional power
           // before collecting powers. Do not apply real identities to complex roots.
-          if (
-            isConstantNode(base) &&
-            typeof value === 'number' &&
-            Number.isSafeInteger(value) &&
-            value >= 0
-          ) {
+          if (typeof value === 'number' && Number.isSafeInteger(value) && value >= 0) {
             return new OperatorNode('^', 'pow', [
               base,
               new OperatorNode('/', 'divide', [node1, new ConstantNode(2)]),
@@ -254,218 +212,164 @@ export const createSimplifyCore = /* #__PURE__ */ factory(
           );
         }
       }
-      if (isOperatorNode(node) && (node as unknown as OpNode).isUnary()) {
-        const a0 = _simplifyCore((node as unknown as OpNode).args[0], options);
+      if (isOperatorNode(node) && node.isUnary()) {
+        const a0 = _simplifyCore(node.args[0], options);
 
-        if ((node as unknown as OpNode).op === '~') {
+        if (node.op === '~') {
           // bitwise not
-          if (
-            isOperatorNode(a0) &&
-            (a0 as unknown as OpNode).isUnary() &&
-            (a0 as unknown as OpNode).op === '~'
-          ) {
-            return (a0 as unknown as OpNode).args[0];
+          if (isOperatorNode(a0) && a0.isUnary() && a0.op === '~') {
+            return a0.args[0];
           }
         }
-        if ((node as unknown as OpNode).op === 'not') {
+        if (node.op === 'not') {
           // logical not
-          if (
-            isOperatorNode(a0) &&
-            (a0 as unknown as OpNode).isUnary() &&
-            (a0 as unknown as OpNode).op === 'not'
-          ) {
+          if (isOperatorNode(a0) && a0.isUnary() && a0.op === 'not') {
             // Has the effect of turning the argument into a boolean
             // So can only eliminate the double negation if
             // the inside is already boolean
-            if (isAlwaysBoolean((a0 as unknown as OpNode).args[0])) {
-              return (a0 as unknown as OpNode).args[0];
+            if (isAlwaysBoolean(a0.args[0])) {
+              return a0.args[0];
             }
           }
         }
-        let finish = true;
-        if ((node as unknown as OpNode).op === '-') {
-          // unary minus
-          if (isOperatorNode(a0)) {
-            if (
-              (a0 as unknown as OpNode).isBinary() &&
-              (a0 as unknown as OpNode).fn === 'subtract'
-            ) {
-              node = new OperatorNode('-', 'subtract', [
-                (a0 as unknown as OpNode).args[1],
-                (a0 as unknown as OpNode).args[0],
-              ]);
-              finish = false; // continue to process the new binary node
-            }
-            if ((a0 as unknown as OpNode).isUnary() && (a0 as unknown as OpNode).op === '-') {
-              return (a0 as unknown as OpNode).args[0];
-            }
+        if (node.op === '-' && isOperatorNode(a0) && a0.isBinary() && a0.fn === 'subtract') {
+          // Continue with the binary subtraction in reverse order.
+          node = new OperatorNode('-', 'subtract', [a0.args[1], a0.args[0]]);
+        } else {
+          if (node.op === '-' && isOperatorNode(a0) && a0.isUnary() && a0.op === '-') {
+            return a0.args[0];
           }
+          return new OperatorNode(node.op, node.fn, [a0]);
         }
-        if (finish)
-          return new OperatorNode((node as unknown as OpNode).op, (node as unknown as OpNode).fn, [
-            a0,
-          ]);
       }
-      if (isOperatorNode(node) && (node as unknown as OpNode).isBinary()) {
-        const a0 = _simplifyCore((node as unknown as OpNode).args[0], options);
-        let a1 = _simplifyCore((node as unknown as OpNode).args[1], options);
+      if (isOperatorNode(node) && node.isBinary()) {
+        const a0 = _simplifyCore(node.args[0], options);
+        let a1 = _simplifyCore(node.args[1], options);
 
-        if ((node as unknown as OpNode).op === '+') {
-          if (isConstantNode(a0) && isZero((a0 as unknown as ConstNode).value)) {
+        let { op, fn } = node;
+        if (op === '+') {
+          if (isConstantNode(a0) && isZero(a0.value)) {
             return a1;
           }
-          if (isConstantNode(a1) && isZero((a1 as unknown as ConstNode).value)) {
+          if (isConstantNode(a1) && isZero(a1.value)) {
             return a0;
           }
-          if (
-            isOperatorNode(a1) &&
-            (a1 as unknown as OpNode).isUnary() &&
-            (a1 as unknown as OpNode).op === '-'
-          ) {
-            a1 = (a1 as unknown as OpNode).args[0];
-            node = new OperatorNode('-', 'subtract', [a0, a1]);
+          if (isOperatorNode(a1) && a1.isUnary() && a1.op === '-') {
+            a1 = a1.args[0];
+            op = '-';
+            fn = 'subtract';
           }
         }
-        if ((node as unknown as OpNode).op === '-') {
-          if (
-            isOperatorNode(a1) &&
-            (a1 as unknown as OpNode).isUnary() &&
-            (a1 as unknown as OpNode).op === '-'
-          ) {
-            return _simplifyCore(
-              new OperatorNode('+', 'add', [a0, (a1 as unknown as OpNode).args[0]]),
-              options
-            );
+        if (op === '-') {
+          if (isOperatorNode(a1) && a1.isUnary() && a1.op === '-') {
+            return _simplifyCore(new OperatorNode('+', 'add', [a0, a1.args[0]]), options);
           }
-          if (isConstantNode(a0) && isZero((a0 as unknown as ConstNode).value)) {
+          if (isConstantNode(a0) && isZero(a0.value)) {
             return _simplifyCore(new OperatorNode('-', 'unaryMinus', [a1]));
           }
-          if (isConstantNode(a1) && isZero((a1 as unknown as ConstNode).value)) {
+          if (isConstantNode(a1) && isZero(a1.value)) {
             return a0;
           }
-          return new OperatorNode((node as unknown as OpNode).op, (node as unknown as OpNode).fn, [
-            a0,
-            a1,
-          ]);
+          return new OperatorNode(op, fn, [a0, a1]);
         }
-        if ((node as unknown as OpNode).op === '*') {
+        if (op === '*') {
           if (isConstantNode(a0)) {
-            if (isZero((a0 as unknown as ConstNode).value)) {
+            if (isZero(a0.value)) {
               return node0;
-            } else if (equal((a0 as unknown as ConstNode).value, 1)) {
+            } else if (equal(a0.value, 1)) {
               return a1;
             }
           }
           if (isConstantNode(a1)) {
-            if (isZero((a1 as unknown as ConstNode).value)) {
+            if (isZero(a1.value)) {
               return node0;
-            } else if (equal((a1 as unknown as ConstNode).value, 1)) {
+            } else if (equal(a1.value, 1)) {
               return a0;
             }
             if (isCommutative(node, context)) {
-              return new OperatorNode(
-                (node as unknown as OpNode).op,
-                (node as unknown as OpNode).fn,
-                [a1, a0],
-                (node as unknown as OpNode).implicit
-              ); // constants on left
+              return new OperatorNode(op, fn, [a1, a0], node.implicit); // constants on left
             }
           }
-          return new OperatorNode(
-            (node as unknown as OpNode).op,
-            (node as unknown as OpNode).fn,
-            [a0, a1],
-            (node as unknown as OpNode).implicit
-          );
+          return new OperatorNode(op, fn, [a0, a1], node.implicit);
         }
-        if ((node as unknown as OpNode).op === '/') {
-          if (isConstantNode(a0) && isZero((a0 as unknown as ConstNode).value)) {
+        if (op === '/') {
+          if (isConstantNode(a0) && isZero(a0.value)) {
             return node0;
           }
-          if (isConstantNode(a1) && equal((a1 as unknown as ConstNode).value, 1)) {
+          if (isConstantNode(a1) && equal(a1.value, 1)) {
             return a0;
           }
-          return new OperatorNode((node as unknown as OpNode).op, (node as unknown as OpNode).fn, [
-            a0,
-            a1,
-          ]);
+          return new OperatorNode(op, fn, [a0, a1]);
         }
-        if ((node as unknown as OpNode).op === '^') {
+        if (op === '^') {
           if (isConstantNode(a1)) {
-            if (isZero((a1 as unknown as ConstNode).value)) {
+            if (isZero(a1.value)) {
               return node1;
-            } else if (equal((a1 as unknown as ConstNode).value, 1)) {
+            } else if (equal(a1.value, 1)) {
               return a0;
             }
           }
         }
-        if ((node as unknown as OpNode).op === 'and') {
+        if (op === 'and') {
           if (isConstantNode(a0)) {
-            if ((a0 as unknown as ConstNode).value) {
+            if (a0.value) {
               if (isAlwaysBoolean(a1)) return a1;
               if (isConstantNode(a1)) {
-                return (a1 as unknown as ConstNode).value ? nodeT : nodeF;
+                return a1.value ? nodeT : nodeF;
               }
             } else {
               return nodeF;
             }
           }
           if (isConstantNode(a1)) {
-            if ((a1 as unknown as ConstNode).value) {
+            if (a1.value) {
               if (isAlwaysBoolean(a0)) return a0;
             } else {
               return nodeF;
             }
           }
         }
-        if ((node as unknown as OpNode).op === 'or') {
+        if (op === 'or') {
           if (isConstantNode(a0)) {
-            if ((a0 as unknown as ConstNode).value) {
+            if (a0.value) {
               return nodeT;
             } else {
               if (isAlwaysBoolean(a1)) return a1;
             }
           }
           if (isConstantNode(a1)) {
-            if ((a1 as unknown as ConstNode).value) {
+            if (a1.value) {
               return nodeT;
             } else {
               if (isAlwaysBoolean(a0)) return a0;
             }
           }
         }
-        return new OperatorNode((node as unknown as OpNode).op, (node as unknown as OpNode).fn, [
-          a0,
-          a1,
-        ]);
+        return new OperatorNode(op, fn, [a0, a1]);
       }
       if (isOperatorNode(node)) {
         return new OperatorNode(
-          (node as unknown as OpNode).op,
-          (node as unknown as OpNode).fn,
-          (node as unknown as OpNode).args.map((a: MathNode) => _simplifyCore(a, options))
+          node.op,
+          node.fn,
+          node.args.map((a: MathNode) => _simplifyCore(a, options))
         );
       }
       if (isArrayNode(node)) {
-        return new ArrayNode(
-          (node as unknown as ArrNode).items.map((n: MathNode) => _simplifyCore(n, options))
-        );
+        return new ArrayNode(node.items.map((n: MathNode) => _simplifyCore(n, options)));
       }
       if (isAccessorNode(node)) {
         return new AccessorNode(
-          _simplifyCore((node as unknown as AccNode).object, options),
-          _simplifyCore((node as unknown as AccNode).index, options)
+          _simplifyCore(node.object, options),
+          _simplifyCore(node.index, options)
         );
       }
       if (isIndexNode(node)) {
-        return new IndexNode(
-          (node as unknown as IdxNode).dimensions.map((n: MathNode) => _simplifyCore(n, options))
-        );
+        return new IndexNode(node.dimensions.map((n: MathNode) => _simplifyCore(n, options)));
       }
       if (isObjectNode(node)) {
         const newProps: Record<string, MathNode> = {};
-        for (const prop in (node as unknown as ObjNode).properties) {
-          newProps[prop] = _simplifyCore((node as unknown as ObjNode).properties[prop], options);
+        for (const prop in node.properties) {
+          newProps[prop] = _simplifyCore(node.properties[prop], options);
         }
         return new ObjectNode(newProps);
       }

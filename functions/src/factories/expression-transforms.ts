@@ -75,7 +75,7 @@ Object.assign(_mathWithTransform, factoryScope);
     createSubsetTransform,
     createSumTransform,
     createVarianceTransform,
-  ] as unknown as ReadonlyArray<((deps: Record<string, unknown>) => unknown) & { fn: string }>;
+  ] as ReadonlyArray<((deps: Record<string, unknown>) => unknown) & { fn: string }>;
   for (const create of transformFactories) {
     expressionTransforms[create.fn] = _mathWithTransform[create.fn] = create(
       factoryScope as Record<string, unknown>

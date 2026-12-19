@@ -9,20 +9,20 @@ import { createParse } from '@danielsimonjr/mathts-parser';
  */
 describe('#924 createParse with a compat math instance', () => {
   it('#924 createParse(create(all)) parses 2+3 with no extra imports', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = create(all);
     expect(createParse(math)('2+3').toString()).toBe('2 + 3');
   });
 
   it('#924 nodes parsed with createParse(create(all)) evaluate through the compat scope', () => {
     // `factorial` exists only in the full compat instance, not in the default
     // arithmetic scope. The parsed node must resolve it through the caller's scope.
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = create(all);
     const node = createParse(math)('factorial(5)');
     expect(node.compile().evaluate({})).toBe(120);
   });
 
   it('#924 createParse(create(all)) uses the isBounded of the compat scope', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = create(all);
     expect(createParse(math)('2+3').toTex()).toBe('2+3');
   });
 

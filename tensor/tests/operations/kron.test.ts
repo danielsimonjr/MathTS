@@ -39,7 +39,10 @@ function maxAbsDiff(a: Float64Array, b: Float64Array): number {
 }
 
 function scaleTensor(t: Tensor, alpha: number): Tensor {
-  return new Tensor(t.shape, t.data.map((v) => v * alpha) as unknown as Float64Array);
+  return new Tensor(
+    t.shape,
+    t.data.map((v) => v * alpha)
+  );
 }
 
 function addTensor(a: Tensor, b: Tensor): Tensor {

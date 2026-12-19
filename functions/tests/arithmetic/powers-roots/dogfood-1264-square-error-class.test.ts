@@ -56,11 +56,11 @@ describe('the square rule has one class for every container (mathjs RangeError)'
   ];
   const cases: [string, () => unknown][] = [
     ['expm(Array 2 x 3)', () => expm(A23)],
-    ['expm(native DenseMatrix 2 x 3)', () => expm(DenseMatrix.fromArray(A23) as never)],
+    ['expm(native DenseMatrix 2 x 3)', () => expm(DenseMatrix.fromArray(A23))],
     ['expm(Array 2 x 0)', () => expm([[], []])],
     ['schur(Array 2 x 3)', () => schur(A23)],
     ['lusolve(Array 2 x 3, b)', () => lusolve(A23, [1, 2])],
-    ['matrixLogm(native 2 x 3)', () => matrixLogm(DenseMatrix.fromArray(A23) as never)],
+    ['matrixLogm(native 2 x 3)', () => matrixLogm(DenseMatrix.fromArray(A23))],
     ['lu(native 2 x 3)', () => lu(DenseMatrix.fromArray(A23))],
     ['eig(native 2 x 3)', () => eig(DenseMatrix.fromArray(A23))],
   ];

@@ -82,7 +82,7 @@ export const createRotate = /* #__PURE__ */ factory(
         _validateSize(w, 3);
         return multiply(rotationMatrix(theta, v), w) as Matrix;
       },
-    }) as unknown as TypedFunction;
+    });
 
     function _validateSize(v: unknown[] | Matrix, expectedSize: number) {
       const actualSize = Array.isArray(v) ? arraySize(v) : v.size();
