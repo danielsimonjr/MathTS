@@ -1,9 +1,12 @@
 /**
  * Batch plan for the compat `bun test` runner (`bun-test.mjs`).
  *
- * The runner starts one `bun test` process per batch, and the processes run at the same
- * time. `COMPAT_TEST_BATCHES` sets the number of batches. `DEFAULT_BATCHES` is the value when
- * the variable is not set. A value of 1 gives one process for all files.
+ * The runner puts the test files into batches (`bun-test-batches.mjs`) and starts one
+ * `bun test` process per batch. `COMPAT_TEST_BATCHES` sets the number of batches;
+ * `COMPAT_TEST_CONCURRENCY` caps how many batch processes run at once. Under `--coverage`,
+ * Bun retains per-file isolated VM and coverage state until the process exits, so using
+ * smaller batches (`DEFAULT_COVERAGE_BATCHES`) with bounded concurrency
+ * (`DEFAULT_COVERAGE_CONCURRENCY`) keeps peak RSS within CI runner limits.
  *
  * The weights file `bun-test-weights.json` gives the relative run time of the slow test files.
  * A file that the weights file does not name has weight 1. The plan puts the heaviest file
@@ -11,20 +14,27 @@
  * file path in sort order and to the lowest batch index, so the plan is deterministic.
  */
 
-/** Number of batches when `COMPAT_TEST_BATCHES` is not set. */
+/** Number of batches when `COMPAT_TEST_BATCHES` is not set for a normal run. */
 export const DEFAULT_BATCHES = 3;
+/** Number of batches when `COMPAT_TEST_BATCHES` is not set for a `--coverage` run. */
+export const DEFAULT_COVERAGE_BATCHES = 12;
+/** Max concurrent batch processes when `COMPAT_TEST_CONCURRENCY` is not set for a `--coverage` run. */
+export const DEFAULT_COVERAGE_CONCURRENCY = 2;
 /** Name of the environment variable that sets the number of batches. */
 export const BATCHES_ENV = 'COMPAT_TEST_BATCHES';
+/** Name of the environment variable that caps concurrent batch processes. */
+export const CONCURRENCY_ENV = 'COMPAT_TEST_CONCURRENCY';
 /** Largest accepted batch count. */
 export const MAX_BATCHES = 64;
 
 /**
  * Reads the batch count from the value of `COMPAT_TEST_BATCHES`.
  * @param {string | undefined} raw
+ * @param {number} [defaultCount]
  * @returns {number}
  */
-export function parseBatchCount(raw) {
-  if (raw === undefined || raw.trim() === '') return DEFAULT_BATCHES;
+export function parseBatchCount(raw, defaultCount = DEFAULT_BATCHES) {
+  if (raw === undefined || raw.trim() === '') return defaultCount;
   const text = raw.trim();
   if (!/^[1-9]\d*$/.test(text) || Number(text) > MAX_BATCHES) {
     throw new Error(
@@ -32,6 +42,45 @@ export function parseBatchCount(raw) {
     );
   }
   return Number(text);
+}
+
+/**
+ * Reads the concurrency limit from `COMPAT_TEST_CONCURRENCY`.
+ * @param {string | undefined} raw
+ * @param {number} defaultConcurrency
+ * @returns {number}
+ */
+export function parseConcurrency(raw, defaultConcurrency) {
+  if (raw === undefined || raw.trim() === '') return defaultConcurrency;
+  const text = raw.trim();
+  if (!/^[1-9]\d*$/.test(text) || Number(text) > MAX_BATCHES) {
+    throw new Error(
+      `${CONCURRENCY_ENV} must be an integer from 1 to ${MAX_BATCHES}, got ${JSON.stringify(raw)}`
+    );
+  }
+  return Number(text);
+}
+
+/**
+ * Runs async work over `items` with at most `concurrency` in flight, preserving input order.
+ * @template T, R
+ * @param {T[]} items
+ * @param {number} concurrency
+ * @param {(item: T, index: number) => Promise<R>} worker
+ * @returns {Promise<R[]>}
+ */
+export async function runWithConcurrency(items, concurrency, worker) {
+  const results = new Array(items.length);
+  const limit = Math.max(1, Math.min(concurrency, items.length));
+  let next = 0;
+  async function runWorker() {
+    while (next < items.length) {
+      const idx = next++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+  await Promise.all(Array.from({ length: limit }, () => runWorker()));
+  return results;
 }
 
 /** @param {string} p */
