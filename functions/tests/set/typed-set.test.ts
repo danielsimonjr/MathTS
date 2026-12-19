@@ -6,6 +6,7 @@
  * Covers each set op with known inputs and expected outputs, empty inputs,
  * edge cases, and the typedSet barrel.
  */
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { matrix, sparse } from '../../src/index.js';
@@ -383,7 +384,7 @@ describe('set operations with matrix inputs', () => {
     toArray(): unknown[];
     storage(): string;
   };
-  const oracle = mathjs as unknown as Record<Operation, (a: unknown, b: unknown) => MatrixResult>;
+  const oracle = mathjs;
 
   it.each(Object.keys(operations) as Operation[])(
     '%s returns the mathjs matrix shape and values',
@@ -411,7 +412,8 @@ describe('set operations with matrix inputs', () => {
         const oracleRight = Array.isArray(expectedRight)
           ? mathjs.matrix(expectedRight)
           : expectedRight;
-        const want = oracle[name](oracleLeft, oracleRight);
+        const want = invokeMethod(oracle, name, oracleLeft, oracleRight) as
+          unknown[] | { toArray(): unknown[] };
         expect(got.storage()).toBe('dense');
         const oracleValues = Array.isArray(want) ? want : want.toArray();
         const expected = name === 'setCartesian' ? oracleValues : oracleValues.flat(Infinity);

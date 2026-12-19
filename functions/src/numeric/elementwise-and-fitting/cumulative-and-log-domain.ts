@@ -1,3 +1,4 @@
+import type { VectorSignatures } from '../../shared/vector-transform.js';
 /**
  * Elementwise / cumulative / log-domain primitives (Wave A of the gap analysis).
  *
@@ -80,9 +81,9 @@ function clampValues(x: NumericTree | VectorMatrix, lo: number, hi: number): unk
 }
 
 /** Clamp each entry to the given interval and preserve the collection's shape and storage. */
-export const clamp = mathTyped('clamp', {
+export const clamp = mathTyped<VectorSignatures<NumericTree>>('clamp', {
   'any, any, any': clampValues,
-}) as unknown as typeof clampValues;
+}) as typeof clampValues;
 
 function sigmoidValues(x: number): number;
 function sigmoidValues<T extends readonly NumericTree[]>(x: T): MappedNumbers<T>;
@@ -94,9 +95,9 @@ function sigmoidValues(x: NumericTree | VectorMatrix): unknown {
 }
 
 /** Apply the stable logistic sigmoid to a scalar or collection. */
-export const sigmoid = mathTyped('sigmoid', {
+export const sigmoid = mathTyped<VectorSignatures<NumericTree>>('sigmoid', {
   any: sigmoidValues,
-}) as unknown as typeof sigmoidValues;
+}) as typeof sigmoidValues;
 
 /**
  * Log-sum-exp: `log(Σ exp(xᵢ))`, shifted by the max for numerical stability.

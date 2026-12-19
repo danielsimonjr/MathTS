@@ -81,7 +81,7 @@ export const finiteDifferenceCoefficients = mathTyped('finiteDifferenceCoefficie
           finiteDifferenceWeights(order, numberVector('finiteDifferenceCoefficients', offsets))
         )
       : finiteDifferenceWeights(order, offsets),
-}) as unknown as FiniteDifferenceCoefficients;
+}) as FiniteDifferenceCoefficients;
 
 /** Options for {@link ridders} and {@link fixedPoint}. */
 export interface ScalarSolveOptions {

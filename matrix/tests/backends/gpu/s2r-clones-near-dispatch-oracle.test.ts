@@ -10,7 +10,7 @@ import { GPUMatrixBackend } from '../../../src/backends/gpu/GPUMatrixBackend.js'
 import { destroyGlobalGPUBackend } from '../../../src/backends/gpu/GPUBackend.js';
 import { applyGivensCols, applyGivensRight } from '../../../src/operations/qr/givens.js';
 import { gpuOrJs } from '../../../src/backends/gpu/gpu-or-js.js';
-import type { BufferPool, GPUContext, ShaderManager } from '@danielsimonjr/mathts-gpu';
+import { BufferPool, GPUContext, ShaderManager } from '@danielsimonjr/mathts-gpu';
 import {
   planRunShaderFromAdd,
   planRunShaderFromMatmul,
@@ -270,9 +270,10 @@ describe('S2R near dispatch — runShader acquire/release (mock host)', () => {
     const released: string[] = [];
     const writable: boolean[] = [];
     let seq = 0;
+    const context = new GPUContext();
     const host: RunShaderHost = {
       getContext: () =>
-        ({
+        Object.assign(context, {
           writeBuffer: () => {
             if (opts.throwOnWrite) {
               throw new Error('write-fail');
@@ -281,9 +282,9 @@ describe('S2R near dispatch — runShader acquire/release (mock host)', () => {
           createBindGroup: () => ({}),
           dispatchCompute: () => undefined,
           readBuffer: async () => new Float32Array([9, 8, 7, 6]).buffer,
-        }) as unknown as GPUContext,
+        }),
       getBufferPool: () =>
-        ({
+        Object.assign(new BufferPool(context), {
           acquireStorageBuffer: (
             size: number,
             label: string,
@@ -293,23 +294,23 @@ describe('S2R near dispatch — runShader acquire/release (mock host)', () => {
             const id = `${label}:${size}:${seq++}`;
             acquired.push(id);
             writable.push(isWritable);
-            return { label: id } as unknown as GPUBuffer;
+            return { label: id } as GPUBuffer;
           },
           acquireUniformBuffer: (size: number, label: string) => {
             const id = `${label}:${size}:${seq++}`;
             acquired.push(id);
-            return { label: id } as unknown as GPUBuffer;
+            return { label: id } as GPUBuffer;
           },
           release: (buffer: GPUBuffer) => {
-            released.push((buffer as unknown as { label: string }).label);
+            released.push(buffer.label);
           },
-        }) as unknown as BufferPool,
+        }),
       getShaderManager: () =>
-        ({
+        Object.assign(new ShaderManager(context), {
           getRegisteredPipeline: () => ({
             getBindGroupLayout: () => ({}),
           }),
-        }) as unknown as ShaderManager,
+        }),
     };
     return { host, acquired, released, writable };
   }

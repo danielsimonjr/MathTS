@@ -33,7 +33,7 @@ type PairResult = {
   values: unknown;
   eigenvectors?: Array<{ value: unknown; vector: unknown }>;
 };
-const run = (m: unknown, o?: object): PairResult => eigs(m as never, o as never) as PairResult;
+const run = (m: unknown, o?: object): PairResult => eigs(m, o) as PairResult;
 
 /** |A v - l v| / (max|A| |v|) */
 function residual(A: number[][], l: unknown, v: unknown[]): number {
@@ -197,7 +197,7 @@ describe('eigs of a Matrix (#1179)', () => {
     expect(isMatrix(only.values)).toBe(true);
     expect(only.eigenvectors).toBeUndefined();
     const withVectors = run(matrix(A1238));
-    expect(() => (withVectors as unknown as { vectors: unknown }).vectors).toThrow(/eigenvectors/);
+    expect(() => Reflect.get(withVectors, 'vectors')).toThrow(/eigenvectors/);
     expect(Object.keys(withVectors)).not.toContain('vectors');
   });
 
@@ -209,7 +209,7 @@ describe('eigs of a Matrix (#1179)', () => {
   });
 
   it('a number precision as the second argument is accepted', () => {
-    const r = eigs(matrix(A1238) as never, 1e-8 as never) as unknown as PairResult;
+    const r = eigs(matrix(A1238), 1e-8) as PairResult;
     expect(isMatrix(r.values)).toBe(true);
     expect(worstResidual(A1238, r)).toBeLessThan(1e-13);
   });

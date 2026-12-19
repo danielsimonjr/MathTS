@@ -1,6 +1,9 @@
 import { isMatrix } from '../../shared/is.js';
 import { isInteger, factory } from '@danielsimonjr/mathts-core/internal';
-import { findTypedImpl } from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  findTypedImpl,
+  type TypedFunction as TypedFactory,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions
 interface Matrix {
@@ -8,24 +11,12 @@ interface Matrix {
   valueOf(): unknown[];
 }
 
-interface TypedFunction<T = unknown> {
-  // `typed(name, signatures, ...)` creates a typed function; without this overload
-  // the factory's result was typed as a value and the public export was uncallable.
-  (
-    name: string,
-    signatures: Record<string, (...args: never[]) => unknown>,
-    ...moreSignatures: Record<string, (...args: never[]) => unknown>[]
-  ): (...args: unknown[]) => T;
-  (...args: unknown[]): T;
-  find(fn: unknown, types: string[]): ((...args: never[]) => unknown) | null;
-}
-
 type CompareFunction = (a: unknown, b: unknown) => number;
 
 interface Dependencies {
-  typed: TypedFunction;
-  isNumeric: TypedFunction<boolean>;
-  isNaN: TypedFunction<boolean>;
+  typed: TypedFactory;
+  isNumeric: (value: unknown) => boolean;
+  isNaN: (value: unknown) => boolean;
   compare: CompareFunction;
 }
 
@@ -64,11 +55,10 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
 
     function getNumberCompare(): NumberCompare | null {
       if (cachedNumberCompare === undefined) {
-        cachedNumberCompare = findTypedImpl<[number, number], number>(
-          typed as unknown as Parameters<typeof findTypedImpl>[0],
-          compare,
-          ['number', 'number']
-        );
+        cachedNumberCompare = findTypedImpl<[number, number], number>(typed, compare, [
+          'number',
+          'number',
+        ]);
       }
       return cachedNumberCompare;
     }
@@ -167,7 +157,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
      *        and 0 when a == b.
      * @return {*} Returns the kth lowest value.
      */
-    const partitionSelect = typed(name, {
+    const partitionSelect: (...args: unknown[]) => unknown = typed(name, {
       'Array | Matrix, number': function (x: unknown[] | Matrix, k: number): unknown {
         return _partitionSelect(x, k, asc);
       },

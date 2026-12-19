@@ -104,7 +104,7 @@ export function sparse(data?: unknown, datatype?: string): BridgeMatrix | Sparse
 function mapCollection(x: unknown, convert: (v: unknown) => unknown): unknown {
   if (Array.isArray(x)) return x.map((v) => convert(v));
   if (coreIsMatrix(x)) {
-    return (x as unknown as { map(cb: (v: unknown) => unknown): unknown }).map((v) => convert(v));
+    return (x as { map(cb: (v: unknown) => unknown): unknown }).map((v) => convert(v));
   }
   return undefined;
 }
@@ -471,9 +471,10 @@ const createSelectedComplex = /* #__PURE__ */ factory(
   }
 );
 
+const numberBuilder = coreTyped as TypedBuilder;
+
 /** The signatures of `number` with one argument, each also with `undefined` as the second. */
 function numberSignatures(): Record<string, unknown> {
-  const typed = coreTyped as unknown as TypedBuilder;
   const oneArgument: Record<string, unknown> = {
     number: (x: number) => x,
     string: numberOfText,
@@ -481,12 +482,14 @@ function numberSignatures(): Record<string, unknown> {
     null: () => 0,
     'BigNumber | Fraction': (x: CoreBigNumber | CoreFraction) => Number(x.valueOf()),
     // mathjs gives the same unit and converts its value to a number.
-    Unit: typed.referToSelf((self) => (x: unknown) => {
+    Unit: numberBuilder.referToSelf((self) => (x: unknown) => {
       const clone = (x as { clone(): { value: unknown } }).clone();
       clone.value = self((x as { value: unknown }).value);
       return clone;
     }),
-    'Array | Matrix': typed.referToSelf((self) => (x: unknown) => mapCollection(x, (v) => self(v))),
+    'Array | Matrix': numberBuilder.referToSelf(
+      (self) => (x: unknown) => mapCollection(x, (v) => self(v))
+    ),
     any: numberOfOtherValue,
   };
   const signatures: Record<string, unknown> = { '': () => 0, ...oneArgument };
@@ -494,11 +497,11 @@ function numberSignatures(): Record<string, unknown> {
     signatures[`${types}, undefined`] = implementation;
   }
   // A unit and a collection of units read their number in a named unit.
-  signatures['Unit, string | Unit'] = typed.referToSelf(
+  signatures['Unit, string | Unit'] = numberBuilder.referToSelf(
     (self) => (x: unknown, valuelessUnit: unknown) =>
       self((x as { toNumeric(u: unknown): unknown }).toNumeric(valuelessUnit))
   );
-  signatures['Array | Matrix, string | Unit'] = typed.referToSelf(
+  signatures['Array | Matrix, string | Unit'] = numberBuilder.referToSelf(
     (self) => (x: unknown, valuelessUnit: unknown) =>
       mapCollection(x, (v) => self(v, valuelessUnit))
   );
@@ -516,7 +519,7 @@ function numberSignatures(): Record<string, unknown> {
  * index as the unit (#1160). `number(undefined)`, `number({})` and `number(complex)` throw a
  * TypeError, as in mathjs.
  */
-export const number = coreTyped('number', numberSignatures() as never) as unknown as NumberFunction;
+export const number = numberBuilder('number', numberSignatures()) as NumberFunction;
 
 /** `string` of an array keeps its shape: `string([1, [2]])` is `['1', ['2']]` in both runtimes. */
 export type StringResult<T> = T extends readonly unknown[]

@@ -89,7 +89,7 @@ export function _adaptCallbackArity(
   callback: (...args: unknown[]) => unknown
 ): (...args: unknown[]) => unknown {
   if (isUnaryCollectionCallback(callback)) return (value: unknown) => callback(value);
-  const t = mathTyped as unknown as {
+  const t = mathTyped as {
     isTypedFunction(fn: unknown): boolean;
     resolve(fn: unknown, args: unknown[]): unknown;
   };

@@ -8,6 +8,7 @@
  * The oracles are mathjs 15.2.0 (the devDependency, called live) and SciPy 1.16.3 (the values
  * below were computed with `scipy.signal.csd` and `coherence`, `detrend=False`, `window='boxcar'`).
  */
+import { invokeRuntime, invokeMethod } from '../../helpers/runtime-call.js';
 import { describe, it, expect, afterEach } from 'vitest';
 import * as mathjs from 'mathjs';
 import {
@@ -20,9 +21,9 @@ import * as stepLimit from '../../../src/numeric/ode/step-limit.js';
 import * as fftCore from '../../../src/signal/transforms/fft-core-f64.js';
 import { MAX_ALLOC_ELEMENTS } from '../../../src/shared/limits.js';
 
-type Fn = (...a: unknown[]) => unknown;
-const mt = math as unknown as Record<string, Fn>;
-const mj = mathjs as unknown as Record<string, Fn>;
+type MatrixLib = typeof math | typeof mathjs;
+const mt = math;
+const mj = mathjs;
 
 /** The nested Array of a matrix, or the value itself. */
 function plain(x: unknown): unknown {
@@ -188,16 +189,12 @@ describe('#968 item 1 (class): typed floor, ceil and fix snap to an integer as m
         String(mj[name](mj.bignumber(down)))
       );
     }
-    expect(['floor', 'ceil', 'fix'].map((n) => String(mt[n](mt.bignumber(up))))).toEqual([
-      '3',
-      '3',
-      '3',
-    ]);
-    expect(['floor', 'ceil', 'fix'].map((n) => String(mt[n](mt.bignumber(down))))).toEqual([
-      '-1',
-      '-1',
-      '-1',
-    ]);
+    expect(
+      ['floor', 'ceil', 'fix'].map((n) => String(Reflect.get(mt, n)(mt.bignumber(up))))
+    ).toEqual(['3', '3', '3']);
+    expect(
+      ['floor', 'ceil', 'fix'].map((n) => String(Reflect.get(mt, n)(mt.bignumber(down))))
+    ).toEqual(['-1', '-1', '-1']);
   });
 
   it('9: a Complex and a Fraction keep their value (mathjs does not snap them)', () => {
@@ -242,8 +239,8 @@ describe('#968 item 5: an Array with a matrix gives a matrix', () => {
   ];
   type Kind = 'A' | 'D' | 'S';
   const kinds: Kind[] = ['A', 'D', 'S'];
-  const build = (lib: Record<string, Fn>, kind: Kind, data: unknown): unknown =>
-    kind === 'A' ? data : lib[kind === 'D' ? 'matrix' : 'sparse'](data);
+  const build = (lib: MatrixLib, kind: Kind, data: unknown): unknown =>
+    kind === 'A' ? data : invokeRuntime(lib[kind === 'D' ? 'matrix' : 'sparse'], data);
   const attempt = (run: () => unknown): { value?: unknown; error?: Error } => {
     try {
       return { value: run() };
@@ -280,8 +277,8 @@ describe('#968 item 5: an Array with a matrix gives a matrix', () => {
       for (const [k1, k2] of pairs) {
         for (const [label, x, y] of operands) {
           const id = `${fn}(${k1},${k2}) ${label}`;
-          const want = attempt(() => mj[fn](build(mj, k1, x), build(mj, k2, y)));
-          const got = attempt(() => mt[fn](build(mt, k1, x), build(mt, k2, y)));
+          const want = attempt(() => invokeMethod(mj, fn, build(mj, k1, x), build(mj, k2, y)));
+          const got = attempt(() => invokeMethod(mt, fn, build(mt, k1, x), build(mt, k2, y)));
           if (want.error) {
             if (!got.error) failures.push(`${id}: mathjs throws, MathTS returns`);
             continue;
@@ -316,10 +313,10 @@ describe('#968 item 5: an Array with a matrix gives a matrix', () => {
       for (const kind of ['D', 'S'] as const) {
         for (const first of [true, false]) {
           const id = `${fn} ${first ? `([1,1], ${kind})` : `(${kind}, [1,1])`}`;
-          const operand = (lib: Record<string, Fn>): unknown[] =>
+          const operand = (lib: MatrixLib): unknown[] =>
             first ? [one, build(lib, kind, A)] : [build(lib, kind, A), one];
-          const want = attempt(() => mj[fn](...operand(mj)));
-          const got = attempt(() => mt[fn](...operand(mt)));
+          const want = attempt(() => invokeMethod(mj, fn, ...operand(mj)));
+          const got = attempt(() => invokeMethod(mt, fn, ...operand(mt)));
           const documentedSuperset = first && kind === 'S';
           if (want.error) {
             if (!got.error && !documentedSuperset)
@@ -397,13 +394,13 @@ describe('#968 item 5: an Array with a matrix gives a matrix', () => {
 // =============================================================================
 
 type OdeFn = (t: number, y: number[]) => number[];
-const solveSystem = math.solveODESystem as unknown as (
+const solveSystem = math.solveODESystem as (
   f: OdeFn,
   y0: number[],
   tspan: [number, number],
   options?: Record<string, unknown>
 ) => unknown;
-const solve = math.solveODE as unknown as (
+const solve = math.solveODE as (
   f: unknown,
   tspan: unknown[],
   y0: unknown,
@@ -573,12 +570,12 @@ describe('#968 item 7: a BigNumber derivative that is not finite', () => {
 describe('#968 item 8b: csd and coherence take a segment of exactly nperseg points', () => {
   const x = [0.5, -1, 2, 3, -0.25, 1, 4, -2, 0.75, 1.5, -3, 2.5];
   const y = [1, 2, -1, 0.5, 3, -2, 1, 0, 2, -1, 0.25, 1];
-  const csd = math.csd as unknown as (
+  const csd = math.csd as (
     a: number[],
     b: number[],
     o?: Record<string, unknown>
   ) => { frequencies: number[]; power: number[] };
-  const coherence = math.coherence as unknown as (
+  const coherence = math.coherence as (
     a: number[],
     b: number[],
     o?: Record<string, unknown>
@@ -780,20 +777,7 @@ describe('#968 item 8c: sampleN checks its count', () => {
 // =============================================================================
 
 describe('#968 item 8d: the Bluestein chirp and its filter spectrum are cached', () => {
-  type Cache = {
-    bluesteinCacheState: () => {
-      plans: { n: number; inverse: boolean; bytes: number }[];
-      bytes: number;
-    };
-    setTwiddleCacheMaxBytes: (bytes: number) => void;
-    TWIDDLE_CACHE_DEFAULT_MAX_BYTES: number;
-    fftExactFloat64: (
-      re: Float64Array,
-      im: Float64Array,
-      inverse?: boolean
-    ) => { real: Float64Array; imag: Float64Array };
-  };
-  const core = fftCore as unknown as Cache;
+  const core = fftCore;
 
   afterEach(() => {
     core.setTwiddleCacheMaxBytes(core.TWIDDLE_CACHE_DEFAULT_MAX_BYTES);

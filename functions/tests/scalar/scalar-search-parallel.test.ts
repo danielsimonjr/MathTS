@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createSeededRng } from '@danielsimonjr/mathts-core';
 import {
@@ -6,7 +7,6 @@ import {
   type ScalarGrammar,
   type ScalarNode,
 } from '@danielsimonjr/mathts-expression';
-import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
 import { compileScalar } from '../../src/scalar/scalar-compile.js';
 import {
   scalarParallelWorkerCount,
@@ -267,7 +267,7 @@ describe('searchScalars with parallel evaluation', { timeout: LOADED_TIMEOUT_MS 
     await gen.next();
     await gen.next();
     expect(world.pools[before]!.terminated).toBe(0);
-    await gen.return(undefined as unknown as ScalarSearchResult);
+    await Reflect.apply(gen.return, gen, [undefined]);
     expect(world.pools[before]!.terminated).toBe(1);
   });
 
@@ -347,7 +347,7 @@ describe('searchScalars with parallel evaluation', { timeout: LOADED_TIMEOUT_MS 
     await gen.next();
     await gen.next();
     expect(world.pools[before]!.terminated).toBe(0);
-    await gen.return(undefined as unknown as ScalarSearchResult);
+    await Reflect.apply(gen.return, gen, [undefined]);
     expect(world.pools[before]!.terminated).toBe(1);
   });
 
@@ -372,15 +372,15 @@ describe('searchScalars with parallel evaluation', { timeout: LOADED_TIMEOUT_MS 
         const { runScalarBatchTask } = await import('../../src/scalar/scalar-batch-task.js');
         return runScalarBatchTask(data as Parameters<typeof runScalarBatchTask>[0]);
       },
-    } as unknown as Pick<WorkerPool, 'execute'>;
+    };
     const before = world.pools.length;
     const problem = problemOf(PARALLEL_ROWS, planted);
     const serial = await drain(problem, { ...base, rng: createSeededRng(7) });
-    const parallel = await drain(problem, {
+    const parallel = (await invokeRuntime(drain, problem, {
       ...base,
       rng: createSeededRng(7),
       parallel: { pool, timeoutMs: 5_000 },
-    });
+    })) as typeof serial;
     expectSameRun(parallel.progress, serial.progress);
     expect(world.pools.length).toBe(before);
     expect(calls.length).toBeGreaterThan(0);

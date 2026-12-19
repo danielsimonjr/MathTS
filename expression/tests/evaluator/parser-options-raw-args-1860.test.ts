@@ -36,7 +36,7 @@ describe('Parser options are per parser', () => {
         return 0;
       },
       parse: getDefaultParse(),
-    } as unknown as Parameters<typeof createParserClass>[0]);
+    });
     new Host().evaluate('1');
     new Host({ physics: true }).evaluate('1');
     expect(seen).toEqual([undefined, { physics: true }]);
@@ -50,7 +50,7 @@ describe('Parser options are per parser', () => {
         return undefined;
       },
       parse: getDefaultParse(),
-    } as unknown as Parameters<typeof createParserClass>[0]);
+    });
     Host.fromJSON({ variables: {}, functions: { f: 'f(x) = x' } });
     expect(calls).toEqual(['f(x) = x']);
   });

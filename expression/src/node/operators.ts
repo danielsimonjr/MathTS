@@ -49,6 +49,10 @@ interface PrecedenceNode {
   content?: PrecedenceNode;
 }
 
+function leftOperator(op: string): OperatorProperty {
+  return { op, associativity: 'left', associativeWith: [] };
+}
+
 export const properties: OperatorGroup[] = [
   {
     // assignment
@@ -67,84 +71,36 @@ export const properties: OperatorGroup[] = [
   },
   {
     // logical or
-    'OperatorNode:or': {
-      op: 'or',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:or': leftOperator('or'),
   },
   {
     // logical xor
-    'OperatorNode:xor': {
-      op: 'xor',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:xor': leftOperator('xor'),
   },
   {
     // logical and
-    'OperatorNode:and': {
-      op: 'and',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:and': leftOperator('and'),
   },
   {
     // bitwise or
-    'OperatorNode:bitOr': {
-      op: '|',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:bitOr': leftOperator('|'),
   },
   {
     // bitwise xor
-    'OperatorNode:bitXor': {
-      op: '^|',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:bitXor': leftOperator('^|'),
   },
   {
     // bitwise and
-    'OperatorNode:bitAnd': {
-      op: '&',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:bitAnd': leftOperator('&'),
   },
   {
     // relational operators
-    'OperatorNode:equal': {
-      op: '==',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:unequal': {
-      op: '!=',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:smaller': {
-      op: '<',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:larger': {
-      op: '>',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:smallerEq': {
-      op: '<=',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:largerEq': {
-      op: '>=',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:equal': leftOperator('=='),
+    'OperatorNode:unequal': leftOperator('!='),
+    'OperatorNode:smaller': leftOperator('<'),
+    'OperatorNode:larger': leftOperator('>'),
+    'OperatorNode:smallerEq': leftOperator('<='),
+    'OperatorNode:largerEq': leftOperator('>='),
     RelationalNode: {
       associativity: 'left',
       associativeWith: [],
@@ -152,29 +108,13 @@ export const properties: OperatorGroup[] = [
   },
   {
     // bitshift operators
-    'OperatorNode:leftShift': {
-      op: '<<',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:rightArithShift': {
-      op: '>>',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:rightLogShift': {
-      op: '>>>',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:leftShift': leftOperator('<<'),
+    'OperatorNode:rightArithShift': leftOperator('>>'),
+    'OperatorNode:rightLogShift': leftOperator('>>>'),
   },
   {
     // unit conversion
-    'OperatorNode:to': {
-      op: 'to',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:to': leftOperator('to'),
   },
   {
     // range
@@ -187,11 +127,7 @@ export const properties: OperatorGroup[] = [
       associativity: 'left',
       associativeWith: ['OperatorNode:add', 'OperatorNode:subtract'],
     },
-    'OperatorNode:subtract': {
-      op: '-',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:subtract': leftOperator('-'),
   },
   {
     // multiply, divide, modulus
@@ -226,16 +162,8 @@ export const properties: OperatorGroup[] = [
         'OperatorNode:doDivide',
       ],
     },
-    'OperatorNode:dotDivide': {
-      op: './',
-      associativity: 'left',
-      associativeWith: [],
-    },
-    'OperatorNode:mod': {
-      op: 'mod',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:dotDivide': leftOperator('./'),
+    'OperatorNode:mod': leftOperator('mod'),
   },
   {
     // Repeat multiplication for implicit multiplication
@@ -287,11 +215,7 @@ export const properties: OperatorGroup[] = [
   },
   {
     // nullish coalescing
-    'OperatorNode:nullish': {
-      op: '??',
-      associativity: 'left',
-      associativeWith: [],
-    },
+    'OperatorNode:nullish': leftOperator('??'),
   },
   {
     // factorial
@@ -319,7 +243,7 @@ function unwrapParen(_node: PrecedenceNode, parenthesis: string | undefined): Pr
   if (!parenthesis || parenthesis !== 'auto') return _node;
   let node = _node;
   while (isParenthesisNode(node)) {
-    node = (node as unknown as PrecedenceNode).content as PrecedenceNode;
+    node = node.content;
   }
   return node;
 }

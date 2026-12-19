@@ -7,12 +7,6 @@ import { ResultSet, createHelpClass, createParserClass, parse } from '../../src/
 
 type Tagged = Record<string, unknown>;
 
-interface WalkableNode {
-  type: string;
-  toJSON(): Tagged;
-  traverse(callback: (node: WalkableNode) => void): void;
-}
-
 const NODE_SOURCES: Record<string, string> = {
   AccessorNode: 'a.b',
   ArrayNode: '[1, 2]',
@@ -35,7 +29,7 @@ describe('#1800 every expression node writes the mathts key', () => {
   for (const [type, source] of Object.entries(NODE_SOURCES)) {
     it(`${type} writes { mathts: '${type}', ... }`, () => {
       const seen: Tagged[] = [];
-      (parse(source) as unknown as WalkableNode).traverse((node) => {
+      parse(source).traverse((node) => {
         if (node.type === type) seen.push(node.toJSON());
       });
       expect(seen.length).toBeGreaterThan(0);
@@ -62,10 +56,7 @@ describe('#1800 Help, Parser and ResultSet', () => {
   });
 
   it('Help writes mathts after the doc fields and reads both keys', () => {
-    const HelpClass = createHelpClass({ evaluate: () => undefined }) as unknown as {
-      new (doc: object): { toJSON(): Tagged };
-      fromJSON(json: Tagged): { doc: Tagged };
-    };
+    const HelpClass = createHelpClass({ evaluate: () => undefined });
     expect(JSON.stringify(new HelpClass({ name: 'foo', description: 'bar' }))).toBe(
       '{"name":"foo","description":"bar","mathts":"Help"}'
     );
@@ -79,7 +70,7 @@ describe('#1800 Help, Parser and ResultSet', () => {
     const ParserClass = createParserClass({
       evaluate: () => undefined,
       parse,
-    }) as unknown as { new (): { toJSON(): Tagged } };
+    });
     const json = new ParserClass().toJSON();
     expect(Object.keys(json)[0]).toBe('mathts');
     expect(json).toEqual({ mathts: 'Parser', variables: {}, functions: {} });

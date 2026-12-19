@@ -39,7 +39,7 @@ describe('G05 #704 — svd accepts DenseMatrix', () => {
   });
 
   it('rejects unknown objects instead of returning rank 0', () => {
-    expect(() => svd({ rows: 2, cols: 2 } as unknown as number[][])).toThrow(TypeError);
+    expect(() => Reflect.apply(svd, undefined, [{ rows: 2, cols: 2 }])).toThrow(TypeError);
   });
 });
 
@@ -114,8 +114,8 @@ describe('G05 probes — shared normalizer', () => {
   it('rejects ragged rows and unknown values with TypeError', () => {
     expect(() => svd([[1, 2], [3]])).toThrow(TypeError);
     expect(() => lu([[1, 2], [3]])).toThrow(TypeError);
-    expect(() => svd(null as unknown as number[][])).toThrow(TypeError);
-    expect(() => qr({ data: [1, 2, 3, 4], rows: 2, cols: 2 } as unknown as number[][])).toThrow(
+    expect(() => Reflect.apply(svd, undefined, [null])).toThrow(TypeError);
+    expect(() => Reflect.apply(qr, undefined, [{ data: [1, 2, 3, 4], rows: 2, cols: 2 }])).toThrow(
       TypeError
     );
   });
@@ -151,6 +151,6 @@ describe('G05 probes — shared normalizer', () => {
 
   it('does not read an LU result object as packed storage', () => {
     const fac = lu(nested);
-    expect(() => svd(fac as unknown as number[][])).toThrow(TypeError);
+    expect(() => Reflect.apply(svd, undefined, [fac])).toThrow(TypeError);
   });
 });

@@ -5,6 +5,7 @@
  * same array, synchronously. erfc asks `elementwiseUnaryDispatch` at every size; the
  * others ask their `*Dispatch` bridge at or above WASM_SPECIAL_THRESHOLD.
  */
+import { invokeMethod } from '../../helpers/runtime-call.js';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../../../src/wasm/elementwise/wasm-bridge.js', async (importOriginal) => {
@@ -63,13 +64,13 @@ describe('erfc(Float64Array) asks elementwiseUnaryDispatch first', () => {
     const x = Float64Array.of(0.1, 0.2);
     const sentinel = Float64Array.of(7, 8);
     spy.mockReturnValueOnce(sentinel);
-    expect((F as unknown as Record<string, Fn>).erfc(x)).toBe(sentinel);
+    expect(invokeMethod(F, 'erfc', x)).toBe(sentinel);
     expect(spy).toHaveBeenCalledWith('erfc', x);
   });
 });
 
 describe.each(BRIDGED)('%s(Float64Array) asks %s first', (op, name, lead) => {
-  const spy = vi.mocked(bridge[name] as unknown as Fn);
+  const spy = vi.mocked(bridge[name] as Fn);
   beforeEach(() => {
     spy.mockClear();
   });
@@ -78,13 +79,13 @@ describe.each(BRIDGED)('%s(Float64Array) asks %s first', (op, name, lead) => {
     const x = new Float64Array(bridge.WASM_SPECIAL_THRESHOLD).fill(0.5);
     const sentinel = new Float64Array(bridge.WASM_SPECIAL_THRESHOLD).fill(42);
     spy.mockReturnValueOnce(sentinel);
-    const out = (F as unknown as Record<string, Fn>)[op](...lead, x);
+    const out = Reflect.get(F, op)(...lead, x);
     expect(out === sentinel).toBe(true);
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('does not ask the bridge below the threshold', () => {
-    (F as unknown as Record<string, Fn>)[op](...lead, Float64Array.of(0.5, 0.25));
+    Reflect.get(F, op)(...lead, Float64Array.of(0.5, 0.25));
     expect(spy).not.toHaveBeenCalled();
   });
 });

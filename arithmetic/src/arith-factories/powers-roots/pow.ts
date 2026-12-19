@@ -13,12 +13,7 @@ import { Fraction, rationalPow, type BigNumber } from '@danielsimonjr/mathts-cor
 import { powBigNumberWith } from '../../arith-dispatch/arithmetic-promotion.js';
 
 // Type definitions for pow
-interface BigNumberType {
-  isInteger(): boolean;
-  toNumber(): number;
-  gte(value: number): boolean;
-  pow(value: BigNumberType): BigNumberType;
-}
+type BigNumberType = BigNumber;
 
 interface FractionType {
   valueOf(): number;
@@ -136,11 +131,7 @@ export const createPow = /* #__PURE__ */ factory(
         x: BigNumberType,
         y: BigNumberType
       ): BigNumberType | ComplexType {
-        return powBigNumberWith(
-          x as unknown as BigNumber,
-          y as unknown as BigNumber,
-          config.predictable
-        ) as BigNumberType | ComplexType;
+        return powBigNumberWith(x, y, config.predictable) as BigNumberType | ComplexType;
       },
 
       'bigint, bigint': (x: bigint, y: bigint): bigint => x ** y,

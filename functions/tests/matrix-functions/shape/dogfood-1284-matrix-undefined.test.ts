@@ -11,8 +11,8 @@ import * as math from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 type Mat = { storage(): string; size(): number[]; toArray(): unknown };
-const matrix = math.matrix as unknown as Fn;
-const mjMatrix = mathjs.matrix as unknown as Fn;
+const matrix = math.matrix as Fn;
+const mjMatrix = mathjs.matrix as Fn;
 
 function thrown(fn: () => unknown): Error | undefined {
   try {

@@ -1,3 +1,4 @@
+import { runtimeFunctions, invoke } from '../runtime-dispatch.js';
 import { afterEach, describe, it, expect } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
@@ -20,7 +21,7 @@ import { BridgeDenseMatrix, BridgeSparseMatrix } from '@danielsimonjr/mathts-mat
  * (`xgcd(bignumber(12), bignumber(-8))`), the expected value is the one that satisfies it.
  */
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name];
+const fn = (name: string): AnyFn => runtimeFunctions(f)[name];
 const bn = (v: string | number): BigNumber => BigNumber.parse(String(v));
 const str = (x: unknown): string => String(x);
 const big = (x: unknown): string => (x as BigNumber).toFixed(0);
@@ -529,11 +530,10 @@ describe('#1097 the BigNumber bitwise helpers of the parse path', () => {
   // does not have: a finite operand threw `Cannot read properties of undefined`, and `bitNot`
   // wrote the sign field of a value that stores no such field, so it did not change the sign.
   // Oracle: mathjs 15.2.0.
-  type Binary = (a: unknown, b: unknown) => BigNumber;
-  const and = bitAndBigNumber as unknown as Binary;
-  const or = bitOrBigNumber as unknown as Binary;
-  const xor = bitXorBigNumber as unknown as Binary;
-  const not = bitNotBigNumber as unknown as (a: unknown) => BigNumber;
+  const and = (...args: unknown[]) => invoke(bitAndBigNumber, ...args) as BigNumber;
+  const or = (...args: unknown[]) => invoke(bitOrBigNumber, ...args) as BigNumber;
+  const xor = (...args: unknown[]) => invoke(bitXorBigNumber, ...args) as BigNumber;
+  const not = (...args: unknown[]) => invoke(bitNotBigNumber, ...args) as BigNumber;
   const BIG = '123456789012345678901234567890';
 
   it('#1097 bitAnd, bitOr and bitXor of finite integers give the mathjs values', () => {
@@ -772,9 +772,9 @@ describe('#1093 a matrix of matrices is one matrix', () => {
 
   it('#1093 the { data, size } form is not scanned', () => {
     const inner = M([1, 2]);
-    const m = new BridgeDenseMatrix({ data: [inner] as unknown as number[][], size: [1] });
+    const m = Reflect.construct(BridgeDenseMatrix, [{ data: [inner], size: [1] }]);
     expect(m.size()).toEqual([1]);
-    expect(m._data[0]).toBe(inner as unknown as number[]);
+    expect(m._data[0]).toBe(inner);
   });
 
   it('#1093 plain numeric data keeps its values and is copied', () => {

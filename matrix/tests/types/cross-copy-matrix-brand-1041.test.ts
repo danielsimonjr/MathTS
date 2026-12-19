@@ -65,11 +65,8 @@ describe('#1041 type tests read the brand', () => {
 
 /** Spy on a private method of the first-copy SparseMatrix prototype. */
 function spyOnPrivate(name: 'addSparse' | 'multiplySparse') {
-  const proto = m1.SparseMatrix.prototype as unknown as Record<
-    string,
-    (...args: unknown[]) => unknown
-  >;
-  return vi.spyOn(proto, name);
+  const proto = m1.SparseMatrix.prototype;
+  return Reflect.apply(vi.spyOn, vi, [proto, name]);
 }
 
 describe('#1041 SparseMatrix arithmetic with a sparse operand of the second copy', () => {

@@ -3,6 +3,7 @@
  * Independent oracles — not round-trips through the code under test.
  */
 
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { chebyshevFit, legendreFit } from '../../src/typed/interpolation.js';
 import {
@@ -187,7 +188,7 @@ describe('G49 — withAsTyped type ids, byte sizes, finally unpin+reset', () => 
         resets.count += 1;
       },
     };
-    return { wasm: wasm as unknown as RawWasm, news, unpins, resets };
+    return { wasm: wasm, news, unpins, resets };
   }
 
   it('withAsF64 allocates buffer id 1 at 8 bytes/element and typed-array id 5', () => {
@@ -261,12 +262,12 @@ describeIfAS('G49 — withAsF64 heap_reset after calls', () => {
   });
 
   function memoryBytes(): number {
-    const mod = wasmLoader.getModule() as unknown as { memory: WebAssembly.Memory };
+    const mod = wasmLoader.getModule() as { memory: WebAssembly.Memory };
     return mod.memory.buffer.byteLength;
   }
 
   it('two withAsF64 calls do not grow linear memory', async () => {
-    const wasm = wasmLoader.getModule() as unknown as RawWasm;
+    const wasm = invokeMethod(wasmLoader, 'getModule') as RawWasm;
     const xs = Float64Array.from([1, 2, 3]);
     for (let i = 0; i < 2; i++) {
       withAsF64(wasm, [xs], () => 1);
@@ -279,7 +280,7 @@ describeIfAS('G49 — withAsF64 heap_reset after calls', () => {
   });
 
   it('withAsF64 still resets heap when body throws', () => {
-    const wasm = wasmLoader.getModule() as unknown as RawWasm;
+    const wasm = invokeMethod(wasmLoader, 'getModule') as RawWasm;
     const xs = Float64Array.from([1]);
     const before = memoryBytes();
     for (let i = 0; i < 30; i++) {

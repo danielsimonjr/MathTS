@@ -257,11 +257,12 @@ function evaluatePreciseConstant(compute: () => BigNumber): BigNumber {
 }
 
 /** The live config and classes the physical constants are built with (see bindLivePhysicalConstants). */
-const physicalConstantDeps = {
-  config: liveConfig,
-  Unit: factoryScope.Unit,
-  BigNumber: factoryScope.BigNumber,
-} as unknown as Parameters<typeof bindLivePhysicalConstants>[3];
+type PhysicalDeps = Parameters<typeof bindLivePhysicalConstants>[3];
+const physicalConstantDeps: PhysicalDeps = {
+  config: factoryScope.config as PhysicalDeps['config'],
+  Unit: factoryScope.Unit as PhysicalDeps['Unit'],
+  BigNumber: factoryScope.BigNumber as PhysicalDeps['BigNumber'],
+};
 
 /** Bind built-in constants under the live numeric config while preserving imported overrides. */
 function bindNumericConstants(
@@ -705,7 +706,7 @@ export const Parser: ParserConstructor = /* #__PURE__ */ createParserClass({
   parse,
   reviveFunction: (source: string, scope: Map<string, unknown>): unknown =>
     reviveFunctionDefinition(parse, expressionScopes().safe, source, scope),
-} as unknown as Parameters<typeof createParserClass>[0]);
+} as Parameters<typeof createParserClass>[0]);
 
 /**
  * The instance type `parser()` returns: a {@link Parser} whose `scope` is the variables
@@ -821,14 +822,14 @@ export function reviver(_key: string, value: unknown): unknown {
     if (Object.hasOwn(REVIVABLE_CLASSES, tag)) return REVIVABLE_CLASSES[tag].fromJSON(tagged);
     switch (tag) {
       case 'Complex':
-        return Complex.fromJSON(tagged as unknown as { re: number; im: number });
+        return Complex.fromJSON(tagged as { re: number; im: number });
       case 'Fraction':
-        return Fraction.fromJSON(tagged as unknown as { n: string; d: string });
+        return Fraction.fromJSON(tagged as { n: string; d: string });
       case 'Range':
         // core's Range: start, end and step were revived first (a BigNumber stays one).
-        return Range.fromJSON(tagged as unknown as Parameters<typeof Range.fromJSON>[0]);
+        return Range.fromJSON(tagged as Parameters<typeof Range.fromJSON>[0]);
       case 'Unit':
-        return Unit.fromJSON(tagged as unknown as Parameters<typeof Unit.fromJSON>[0]);
+        return Unit.fromJSON(tagged as Parameters<typeof Unit.fromJSON>[0]);
       case 'BigNumber':
         return BigNumber.fromJSON({
           value: typeof tagged.value === 'string' ? tagged.value : String(tagged.value),

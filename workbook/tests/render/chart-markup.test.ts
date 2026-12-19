@@ -22,7 +22,7 @@ const hostileCell = {
   content: '',
   chartSvg: HOSTILE_SVG,
   chartTikz: HOSTILE_TIKZ,
-} as unknown as RenderCell;
+};
 
 const doc = (cells: RenderCell[]): RenderDoc => ({ cells });
 

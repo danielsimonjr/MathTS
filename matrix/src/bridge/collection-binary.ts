@@ -22,7 +22,6 @@ import {
   createMatAlgo07xSSf,
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
-  type AlgorithmFunction,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
@@ -160,10 +159,13 @@ export function comparisonRows(
   const SS = SparseMatrix
     ? createMatAlgo07xSSf({ typed, SparseMatrix })
     : createMatAlgo05xSfSf({ typed });
-  return suite({
+  const algorithms = {
     elop,
-    SS: SS as unknown as AlgorithmFunction,
-    DS: createMatAlgo03xDSf({ typed }) as unknown as AlgorithmFunction,
-    Ss: createMatAlgo12xSfs({ typed, DenseMatrix }) as unknown as AlgorithmFunction,
-  });
+    SS,
+    DS: createMatAlgo03xDSf({ typed }),
+    Ss: createMatAlgo12xSfs({ typed, DenseMatrix }),
+  };
+  // The leaf algorithms describe only the fields they use on each matrix.
+  const options: Pick<typeof algorithms, 'elop'> = algorithms;
+  return suite(options);
 }

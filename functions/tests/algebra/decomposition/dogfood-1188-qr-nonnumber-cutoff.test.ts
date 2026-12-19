@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { qr, matrix, complex, bignumber, fraction } from '../../../src/index.js';
 
@@ -14,7 +15,7 @@ const conjT = (z: Z): Z => [z[0], -z[1]];
 const toZ = (M: unknown[][]) => M.map((r) => r.map(num));
 
 const run = (A: unknown[][]) => {
-  const r = qr(A as never) as unknown as { Q: unknown[][]; R: unknown[][] };
+  const r = invokeRuntime(qr, A) as { Q: unknown[][]; R: unknown[][] };
   return { Q: toZ(r.Q), R: toZ(r.R) };
 };
 const prod = (X: Z[][], Y: Z[][]) =>
@@ -144,7 +145,7 @@ describe('qr keeps a nearly dependent column of non-number matrices (#1188)', ()
   });
   it('Matrix input matches array input', () => {
     const A = base.map((r) => r.map((x) => complex(x * E, 0)));
-    const m = qr(matrix(A as never) as never) as unknown as {
+    const m = invokeRuntime(qr, invokeRuntime(matrix, A)) as {
       Q: { toArray: () => unknown[][] };
       R: { toArray: () => unknown[][] };
     };

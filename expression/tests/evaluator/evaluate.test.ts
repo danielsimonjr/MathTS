@@ -1,3 +1,4 @@
+import { fixtureNode } from '../helpers/fixture-node.js';
 import { describe, it, expect } from 'vitest';
 import type { MathNode } from '../../src/node/Node.js';
 import { createEvaluate, compileExpressionWithDeps } from '../../src/evaluator/evaluate.js';
@@ -10,19 +11,19 @@ import { createEvaluate, compileExpressionWithDeps } from '../../src/evaluator/e
  */
 
 function constantNode(value: unknown): MathNode {
-  return { type: 'ConstantNode', isConstantNode: true, value } as unknown as MathNode;
+  return fixtureNode({ type: 'ConstantNode', isConstantNode: true, value });
 }
 
 function symbolNode(name: string): MathNode {
-  return { type: 'SymbolNode', isSymbolNode: true, name } as unknown as MathNode;
+  return fixtureNode({ type: 'SymbolNode', isSymbolNode: true, name });
 }
 
 function operatorNode(op: string, fn: string, args: unknown[]): MathNode {
-  return { type: 'OperatorNode', isOperatorNode: true, op, fn, args } as unknown as MathNode;
+  return fixtureNode({ type: 'OperatorNode', isOperatorNode: true, op, fn, args });
 }
 
 function functionNode(fnName: string, args: unknown[]): MathNode {
-  return {
+  return fixtureNode({
     type: 'FunctionNode',
     isFunctionNode: true,
     fn: symbolNode(fnName),
@@ -30,7 +31,7 @@ function functionNode(fnName: string, args: unknown[]): MathNode {
     get name() {
       return fnName;
     },
-  } as unknown as MathNode;
+  });
 }
 
 /**

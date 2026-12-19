@@ -8,8 +8,7 @@ import { describe, it, expect } from 'vitest';
 import * as math from '../../../src/index.js';
 import { odeRmsNorm } from '../../../src/numeric/ode/rms-norm.js';
 
-type Fn = (...a: unknown[]) => unknown;
-const mt = math as unknown as Record<string, Fn>;
+const mt = math;
 
 /** Wraps `f` so that the 5001st call throws, and exposes the count. */
 function capped<A extends unknown[], R>(f: (...a: A) => R): ((...a: A) => R) & { calls: number } {

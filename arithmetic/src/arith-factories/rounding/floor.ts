@@ -16,18 +16,14 @@ import { exactRoundedValueIn } from './round-unit-exact.js';
 import { snapBig, snapNumber } from './snap-to-round.js';
 
 // Type definitions for dependency injection
-interface Matrix {
-  size(): number[];
-  storage(): string;
-  valueOf(): unknown[] | unknown[][];
-}
+import {
+  type DenseInput,
+  type RoundingMatrix as Matrix,
+  type MatrixResult,
+  isDenseRoundingInput,
+} from './matrix-types.js';
 
-interface BigNumberType {
-  floor(): BigNumberType;
-  eq(other: BigNumberType): boolean;
-  mul(other: BigNumberType): BigNumberType;
-  div(other: BigNumberType): BigNumberType;
-}
+type BigNumberType = BigNumber;
 
 interface ComplexType {
   floor(n?: number): ComplexType;
@@ -50,7 +46,7 @@ interface FloorNumberDependencies {
 
 interface FloorDependencies extends FloorNumberDependencies {
   isZero: TypedFunction;
-  matrix: (data: unknown[]) => Matrix;
+  matrix: (data: unknown[]) => DenseInput;
 
   zeros: (size: number[], storage?: string) => Matrix;
   DenseMatrix: new (data: unknown) => Matrix;
@@ -167,13 +163,13 @@ export const createFloor = /* #__PURE__ */ factory(
       },
 
       'Complex, BigNumber': function (x: ComplexType, n: BigNumberType): ComplexType {
-        return x.floor((n as unknown as { toNumber(): number }).toNumber());
+        return x.floor(n.toNumber());
       },
 
       BigNumber: _bigFloor,
 
       'BigNumber, BigNumber': function (x: BigNumberType, n: BigNumberType): BigNumberType {
-        const shift = bigTen.pow(n as unknown as BigNumber) as unknown as BigNumberType;
+        const shift = bigTen.pow(n);
         return _bigFloor(x.mul(shift)).div(shift);
       },
 
@@ -190,7 +186,7 @@ export const createFloor = /* #__PURE__ */ factory(
       },
 
       'Fraction, BigNumber': function (x: FractionType, n: BigNumberType): FractionType {
-        return x.floor((n as unknown as { toNumber(): number }).toNumber());
+        return x.floor(n.toNumber());
       },
 
       'Unit, number, Unit': typed.referToSelf(
@@ -208,7 +204,7 @@ export const createFloor = /* #__PURE__ */ factory(
       'Unit, BigNumber, Unit': typed.referToSelf(
         (self: TypedFunction) =>
           (x: UnitType, n: BigNumberType, unit: UnitType): UnitType =>
-            self(x, (n as unknown as { toNumber(): number }).toNumber(), unit) as UnitType
+            self(x, n.toNumber(), unit) as UnitType
       ),
 
       'Array | Matrix, number | BigNumber, Unit': typed.referToSelf(
@@ -247,25 +243,18 @@ export const createFloor = /* #__PURE__ */ factory(
 
       'SparseMatrix, number | BigNumber': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: Matrix, y: number | BigNumberType): Matrix => {
-            return matAlgo11xS0s(
-              x as unknown as Parameters<typeof matAlgo11xS0s>[0],
-              y,
-              self,
-              false
-            ) as unknown as Matrix;
+          (
+            x: Parameters<typeof matAlgo11xS0s>[0],
+            y: number | BigNumberType
+          ): MatrixResult | Matrix => {
+            return matAlgo11xS0s(x, y, self, false);
           }
       ),
 
       'DenseMatrix, number | BigNumber': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: Matrix, y: number | BigNumberType): Matrix => {
-            return matAlgo14xDs(
-              x as unknown as Parameters<typeof matAlgo14xDs>[0],
-              y,
-              self,
-              false
-            ) as unknown as Matrix;
+          (x: DenseInput, y: number | BigNumberType): MatrixResult | Matrix => {
+            return matAlgo14xDs(x, y, self, false);
           }
       ),
 
@@ -273,33 +262,21 @@ export const createFloor = /* #__PURE__ */ factory(
         (self: TypedFunction) =>
           (x: number | ComplexType | FractionType | BigNumberType, y: unknown[]): unknown[] => {
             // use matrix implementation
-            return matAlgo14xDs(
-              matrix(y) as unknown as Parameters<typeof matAlgo14xDs>[0],
-              x,
-              self,
-              true
-            ).valueOf() as unknown[];
+            return matAlgo14xDs(matrix(y), x, self, true).valueOf() as unknown[];
           }
       ),
 
       'number | Complex | Fraction | BigNumber, Matrix': typed.referToSelf(
         (self: TypedFunction) =>
-          (x: number | ComplexType | FractionType | BigNumberType, y: Matrix): Matrix => {
+          (
+            x: number | ComplexType | FractionType | BigNumberType,
+            y: Matrix
+          ): MatrixResult | Matrix => {
             if (isZero(x)) return zeros(y.size(), y.storage());
-            if (y.storage() === 'dense') {
-              return matAlgo14xDs(
-                y as unknown as Parameters<typeof matAlgo14xDs>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+            if (isDenseRoundingInput(y)) {
+              return matAlgo14xDs(y, x, self, true);
             }
-            return matAlgo12xSfs(
-              y as unknown as Parameters<typeof matAlgo12xSfs>[0],
-              x,
-              self,
-              true
-            ) as unknown as Matrix;
+            return matAlgo12xSfs(y, x, self, true);
           }
       ),
     });

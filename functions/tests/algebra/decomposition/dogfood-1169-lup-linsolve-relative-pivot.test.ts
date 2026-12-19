@@ -60,7 +60,7 @@ describe('#1169 lup of a matrix near 1e-100', () => {
   });
 
   it('DenseMatrix input gives the same factors', () => {
-    const r = lup(matrix(A)) as unknown as {
+    const r = lup(matrix(A)) as {
       L: { toArray(): number[][] };
       U: { toArray(): number[][] };
       p: number[];
@@ -71,7 +71,7 @@ describe('#1169 lup of a matrix near 1e-100', () => {
   });
 
   it('SparseMatrix input keeps its tiny values (U was all zeros)', () => {
-    const r = lup(sparse(A)) as unknown as {
+    const r = lup(sparse(A)) as {
       L: { toArray(): number[][] };
       U: { toArray(): number[][] };
       p: number[];
@@ -88,7 +88,7 @@ describe('#1169 lup of a matrix near 1e-100', () => {
         [3, 1],
         [4, 2],
       ])
-    ) as unknown as { L: { toArray(): number[][] }; U: { toArray(): number[][] }; p: number[] };
+    ) as { L: { toArray(): number[][] }; U: { toArray(): number[][] }; p: number[] };
     expectScaled(r.L.toArray(), L_WANT, 1);
     expectScaled(r.U.toArray(), U_WANT_UNIT, 1);
     expect(r.p).toEqual(P_WANT);

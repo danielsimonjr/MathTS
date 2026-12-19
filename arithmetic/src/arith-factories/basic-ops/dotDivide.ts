@@ -1,7 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
   createMatAlgo02xDS0,
   createMatAlgo03xDSf,
   createMatAlgo07xSSf,
@@ -40,7 +40,7 @@ export const createDotDivide = /* #__PURE__ */ factory(
     const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
       typed,
       matrix,
-    });
+    }) as MatrixSuite;
 
     /**
      * Divide two matrices element wise. The function accepts both matrices and
@@ -78,11 +78,11 @@ export const createDotDivide = /* #__PURE__ */ factory(
       name,
       matrixAlgorithmSuite({
         elop: divideScalar,
-        SS: matAlgo07xSSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        SD: matAlgo02xDS0 as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-        sS: matAlgo12xSfs as unknown as AlgorithmFunction,
+        SS: matAlgo07xSSf,
+        DS: matAlgo03xDSf,
+        SD: matAlgo02xDS0,
+        Ss: matAlgo12xSfs,
+        sS: matAlgo12xSfs,
       })
     ) as TypedFunction;
   }

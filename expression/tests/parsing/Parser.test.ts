@@ -1,3 +1,4 @@
+import { invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createParserClass } from '../../src/parsing/Parser.js';
 // Use the fully bootstrapped evaluate and parse from functions
@@ -38,7 +39,7 @@ interface ParserInstance {
 
 interface ParserConstructor {
   new (): ParserInstance;
-  (): never;
+
   fromJSON(json: {
     variables?: Record<string, unknown>;
     functions?: Record<string, string>;
@@ -61,10 +62,14 @@ function buildParser(): ParserConstructor {
   }
 
   const Parser = createParserClass({ evaluate: parserEvaluate, parse });
-  return Parser as unknown as ParserConstructor;
+  return Parser;
 }
 
 const ParserClass = buildParser();
+it('keeps the parser constructor identity after serialization', () => {
+  expect(ParserClass.prototype.constructor).toBe(ParserClass);
+  expect(ParserClass.fromJSON({}).constructor).toBe(ParserClass);
+});
 
 // ─── Constructor ──────────────────────────────────────────────────────────────
 
@@ -77,7 +82,7 @@ describe('Parser - constructor', () => {
   });
 
   it('throws when called without new', () => {
-    expect(() => ParserClass()).toThrow(SyntaxError);
+    expect(() => invoke(ParserClass, undefined)).toThrow(SyntaxError);
   });
 
   it('has an empty scope initially', () => {
@@ -121,11 +126,11 @@ describe('Parser - evaluate', () => {
 
   it('throws a TypeError if expr is not a string or string array', () => {
     const p = new ParserClass();
-    expect(() => p.evaluate(123 as unknown as string)).toThrow(TypeError);
-    expect(() => p.evaluate(123 as unknown as string)).toThrow(
+    expect(() => invoke(p.evaluate, p, 123)).toThrow(TypeError);
+    expect(() => invoke(p.evaluate, p, 123)).toThrow(
       'String or string array expected for parameter "expr"'
     );
-    expect(() => p.evaluate({} as unknown as string)).toThrow(TypeError);
+    expect(() => invoke(p.evaluate, p, {})).toThrow(TypeError);
   });
 });
 
@@ -145,9 +150,9 @@ describe('Parser - get and set', () => {
 
   it('get throws a TypeError if name is not a string', () => {
     const p = new ParserClass();
-    expect(() => p.get(123 as unknown as string)).toThrow(TypeError);
-    expect(() => p.get(123 as unknown as string)).toThrow('String expected for parameter "name"');
-    expect(() => p.get({} as unknown as string)).toThrow(TypeError);
+    expect(() => invoke(p.get, p, 123)).toThrow(TypeError);
+    expect(() => invoke(p.get, p, 123)).toThrow('String expected for parameter "name"');
+    expect(() => invoke(p.get, p, {})).toThrow(TypeError);
   });
 
   it('set returns the value', () => {

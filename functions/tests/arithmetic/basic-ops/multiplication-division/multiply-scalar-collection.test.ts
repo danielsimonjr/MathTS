@@ -10,8 +10,8 @@ import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex, Fraction, Unit } from '@danielsimonjr/mathts-core';
 import { add, multiply, matrix, sparse } from '../../../../src/index.js';
 
-const mul = multiply as unknown as (a: unknown, b: unknown) => unknown;
-const plus = add as unknown as (a: unknown, b: unknown) => unknown;
+const mul = multiply as (a: unknown, b: unknown) => unknown;
+const plus = add as (a: unknown, b: unknown) => unknown;
 const m = (n: number): Unit => new Unit(n, 'm');
 
 function texts(value: unknown): string[] {

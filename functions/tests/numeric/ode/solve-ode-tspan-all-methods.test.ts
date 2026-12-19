@@ -9,6 +9,7 @@
  *
  * Tolerances are measured worst errors with margin; each comment gives the measured value.
  */
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { solveODE, stiffODESolver, matrix, type ODEMatrixSolution } from '../../../src/index.js';
@@ -139,9 +140,7 @@ for (const method of METHODS) {
       });
     }
     it('a scalar NaN y0 throws the RangeError', () => {
-      const e = thrown(() =>
-        solveODE((_t: number, y: number) => -y, [0, 1], NaN as unknown as number[], { method })
-      );
+      const e = thrown(() => solveODE((_t: number, y: number) => -y, [0, 1], NaN, { method }));
       expect(e).toBeInstanceOf(RangeError);
       expect(e.message).toBe(Y0_TEXT);
     });
@@ -167,7 +166,7 @@ for (const method of METHODS) {
       expect(thrown(S(dec, [0, 1], 'a')).message).toBe('Cannot convert "a" to a number');
     });
     it('a non-function f throws a TypeError', () => {
-      const e = thrown(() => solveODE(5 as unknown as Fn, [0, 1], [1], { method }));
+      const e = thrown(() => solveODE(5, [0, 1], [1], { method }));
       expect(e).toBeInstanceOf(TypeError);
       expect(e.message).not.toMatch(/is not a function/);
     });
@@ -301,9 +300,7 @@ describe('solveODESystem contract', () => {
     ['NaN with dt 0.1', [0, NaN], { dt: 0.1 }],
   ] as const) {
     it(`a ${label} tspan throws a TypeError`, () => {
-      const e = thrown(() =>
-        solveODESystem(dec, [1], ts as unknown as [number, number], opts as never)
-      );
+      const e = thrown(() => invokeRuntime(solveODESystem, dec, [1], ts, opts));
       expect(e).toBeInstanceOf(TypeError);
       expect(e.message).toMatch(/solveODESystem: tspan must be a finite numeric pair/);
     });
@@ -341,16 +338,7 @@ describe('solveODE with Array and Matrix vectors', () => {
     const times = [0, 1];
     const initial = [1, 2];
     const f: Fn = (_t, y) => y.map((value) => -value);
-    const { solveODE: oracle } = mathjs as unknown as {
-      solveODE(
-        fn: Fn,
-        t: number[] | mathjs.Matrix,
-        y: number[] | mathjs.Matrix
-      ): {
-        t: mathjs.Matrix;
-        y: mathjs.Matrix;
-      };
-    };
+    const oracle = Reflect.get(mathjs, 'solveODE');
     const expected = oracle(
       f,
       matrixTime ? mathjs.matrix(times) : times,

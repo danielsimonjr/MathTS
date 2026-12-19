@@ -1,6 +1,5 @@
 import { factory, flatten } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction, bigHypot } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { Decimal as BigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isComplex } = factoryChecks;
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
@@ -10,7 +9,7 @@ interface Matrix {
   toArray(): unknown[];
 }
 
-type NumericValue = number | BigNumber;
+type NumericValue = number | CoreBigNumber;
 
 /** A scalar arithmetic op used here within the NumericValue domain. */
 type NumericFn = (...args: NumericValue[]) => NumericValue;
@@ -103,7 +102,7 @@ const hypotFactory = (ieeeInfinity: boolean) =>
           args.some((a) => a instanceof CoreBigNumber) &&
           args.every((a) => typeof a === 'number' || a instanceof CoreBigNumber)
         ) {
-          return bigHypot(args as (number | CoreBigNumber)[]) as unknown as NumericValue;
+          return bigHypot(args);
         }
         // An infinite argument gives Infinity, also with a NaN (the IEEE 754 rule, #1259). The
         // scaled loop below cannot decide it: it divides Infinity by Infinity.

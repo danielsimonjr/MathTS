@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../../arithmetic/runtime-dispatch.js';
 /**
  * Sparse resize (found with #1279 and #1288).
  *
@@ -12,8 +13,8 @@ import * as math from '../../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 type Sp = { storage(): string; size(): number[]; toArray(): unknown; resize: Fn };
-const f = math as unknown as Record<string, Fn>;
-const mj = mathjs as unknown as Record<string, Fn>;
+const f = runtimeFunctions(math);
+const mj = runtimeFunctions(mathjs);
 
 const DATA = [
   [1, 2],
@@ -100,7 +101,7 @@ describe('sparse resize and the copy flag', () => {
     const r = s.resize([3, 3], 7) as Sp;
     expect(r).toBe(s);
     expect(s.size()).toEqual([3, 3]);
-    const expected = mj.sparse(DATA) as unknown as Sp;
+    const expected = mj.sparse(DATA) as Sp;
     expect(expected.resize([3, 3], 7)).toBe(expected);
     expect(s.toArray()).toEqual(expected.toArray());
   });
@@ -133,14 +134,14 @@ describe('sparse resize checks the size, as mathjs', () => {
     const s = math.sparse([
       [1, 0],
       [0, 1],
-    ]) as unknown as { resize(n: number[]): unknown };
+    ]) as { resize(n: number[]): unknown };
     expect(() => s.resize(size as number[])).toThrow(
       /Invalid size, must contain positive integers/
     );
     const t = mathjs.sparse([
       [1, 0],
       [0, 1],
-    ]) as unknown as { resize(n: number[]): unknown };
+    ]) as { resize(n: number[]): unknown };
     expect(() => t.resize(size as number[])).toThrow(
       /Invalid size, must contain positive integers/
     );

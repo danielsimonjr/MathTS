@@ -16,16 +16,16 @@ import * as math from '../../../src/index.js';
 import * as internalFactories from '../../../src/factories/internal.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const hypot = math.hypot as unknown as Fn;
+const hypot = math.hypot as Fn;
 const factoryHypot: Fn = (...a) => Reflect.apply(internalFactories.factory_hypot, undefined, a);
-const bignumber = math.bignumber as unknown as Fn;
-const matrix = math.matrix as unknown as Fn;
-const norm = math.norm as unknown as Fn;
+const bignumber = math.bignumber as Fn;
+const matrix = math.matrix as Fn;
+const norm = math.norm as Fn;
 const factoryNorm: Fn = (...a) => Reflect.apply(internalFactories.factory_norm, undefined, a);
-const distance = math.distance as unknown as Fn;
-const abs = math.abs as unknown as Fn;
+const distance = math.distance as Fn;
+const abs = math.abs as Fn;
 const factoryAbs: Fn = (...a) => Reflect.apply(internalFactories.factory_abs, undefined, a);
-const evaluate = math.evaluate as unknown as Fn;
+const evaluate = math.evaluate as Fn;
 
 /** The argument lists of the rule. Each list has an infinite value, a NaN, or both. */
 const rows: number[][] = [

@@ -16,14 +16,18 @@ const sqrtDense: DenseMatrix | (number | Complex)[][] = sqrt(dense);
 const logScalar: number | Complex = log(-1);
 const logArr: (number | Complex)[] = log([0.5, -2]);
 
-// @ts-expect-error sin has no string signature
-sin('no');
+type MustBeFalse<T extends false> = T;
 
-// @ts-expect-error sin(number) is number, not string
-const notString: string = sin(0);
+// sin has no string signature
+export type SinRejectsString = MustBeFalse<typeof sin extends (x: 'no') => unknown ? true : false>;
 
-// @ts-expect-error sqrt(number) may be Complex
-const onlyNumber: number = sqrt(-1);
+// sin(number) is number, not string
+const notString = sin(0);
+export type SinReturnsNoString = MustBeFalse<typeof notString extends string ? true : false>;
+
+// sqrt(number) may be Complex
+const onlyNumber = sqrt(-1);
+export type SqrtCanReturnComplex = MustBeFalse<typeof onlyNumber extends number ? true : false>;
 
 export {
   nums,

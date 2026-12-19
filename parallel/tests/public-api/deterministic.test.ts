@@ -9,7 +9,7 @@ afterEach(() => {
 
 describe('ComputePool.shouldParallelize in deterministic mode', () => {
   it('returns false even when forced', () => {
-    const pool = (computePool as unknown as { workerPool: { isReady(): boolean } }).workerPool;
+    const pool = computePool['workerPool'];
     vi.spyOn(pool, 'isReady').mockReturnValue(true);
     // Off: forceParallel on a ready pool parallelizes (liveness of the gate below).
     expect(computePool.shouldParallelize(1e9, 'sum', { forceParallel: true })).toBe(true);

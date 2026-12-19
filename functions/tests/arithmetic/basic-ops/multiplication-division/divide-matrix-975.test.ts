@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../runtime-dispatch.js';
 /**
  * #975 (comment on `divide`): `divide(M, M)` and `divide(A, A)` are matrix divisions.
  *
@@ -15,10 +16,10 @@ import * as math from '../../../../src/index.js';
 import * as compat from '../../../../../compat/src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const divide = math.divide as unknown as Fn;
-const matrix = math.matrix as unknown as (d: unknown) => { toArray(): unknown };
-const sparse = math.sparse as unknown as (d: unknown) => { toArray(): unknown };
-const mj = mathjs as unknown as Record<string, Fn>;
+const divide = math.divide as Fn;
+const matrix = math.matrix as (d: unknown) => { toArray(): unknown };
+const sparse = math.sparse as (d: unknown) => { toArray(): unknown };
+const mj = runtimeFunctions(mathjs);
 
 const A = [
   [1, 2],
@@ -79,7 +80,7 @@ describe('#975 divide(matrix, matrix) is a * inv(b)', () => {
       _index: number[];
       _ptr: number[];
     };
-    const live = mj.divide(mathjs.sparse(A), mathjs.sparse(A)) as unknown as {
+    const live = mj.divide(mathjs.sparse(A), mathjs.sparse(A)) as {
       _index: number[];
       _ptr: number[];
     };
@@ -95,8 +96,8 @@ describe('#975 divide(matrix, matrix) is a * inv(b)', () => {
   });
   it('evaluate("[[1,2],[3,4]] / [[1,2],[3,4]]") is the identity, in functions and in compat', () => {
     const expr = '[[1,2],[3,4]] / [[1,2],[3,4]]';
-    expect(round(plain((math.evaluate as unknown as Fn)(expr)))).toEqual(I2);
-    const c = compat.create(compat.all) as unknown as { evaluate: Fn };
+    expect(round(plain((math.evaluate as Fn)(expr)))).toEqual(I2);
+    const c = compat.create(compat.all) as { evaluate: Fn };
     expect(round(plain(c.evaluate(expr)))).toEqual(I2);
   });
 });

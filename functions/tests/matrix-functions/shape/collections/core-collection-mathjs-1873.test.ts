@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../../arithmetic/runtime-dispatch.js';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
@@ -7,15 +8,13 @@ import { coreCollectionCalls } from '../../../fixtures/core-collection-calls.js'
 describe('native numerical operations on tables', () => {
   for (const [name, operands] of Object.entries(coreCollectionCalls)) {
     it(name, () => {
-      const method = (mathjs as unknown as Record<string, (...args: unknown[]) => unknown>)[name];
+      const method = runtimeFunctions(mathjs)[name];
       // Several mathjs scalar functions require explicit mapping over a collection.
       const expected =
         operands.length === 1
           ? operands[0].map((row) => row.map((value) => method(value)))
           : method(...operands);
-      const actual = (native as unknown as Record<string, (...args: unknown[]) => unknown>)[name](
-        ...operands
-      );
+      const actual = runtimeFunctions(native)[name](...operands);
       expect(Array.isArray(expected)).toBe(true);
       expect(Array.isArray(actual)).toBe(true);
       const table = actual as number[][];
@@ -92,13 +91,13 @@ describe('matrix-package operands through public and expression calls', () => {
       it(`${name} preserves ${format} storage and values`, () => {
         const unary = name === 'bitNot' || name === 'factorial';
         const args = unary ? [a] : [a, b];
-        const call = native[name] as unknown as (...xs: unknown[]) => unknown;
+        const call = native[name] as (...xs: unknown[]) => unknown;
         for (const result of [
           call(...args),
           native.evaluate(unary ? `${name}(a)` : `${name}(a,b)`, { a, b }),
         ]) {
           expect(result).toBeInstanceOf(a.constructor);
-          expect((result as unknown as DenseMatrix).toArray()).toEqual(expected);
+          expect((result as DenseMatrix).toArray()).toEqual(expected);
         }
       });
     }
@@ -113,8 +112,8 @@ it('agrees with mathjs on boolean entries and implicit zeros in boxed sparse pre
   const input = native.sparse(entries);
   const reference = mathjs.sparse(entries);
   for (const name of ['isInteger', 'isZero', 'not'] as const) {
-    const observed = (native[name] as unknown as (v: unknown) => { toArray(): unknown })(input);
-    const expected = (mathjs[name] as unknown as (v: unknown) => { toArray(): unknown })(reference);
+    const observed = (native[name] as (v: unknown) => { toArray(): unknown })(input);
+    const expected = (mathjs[name] as (v: unknown) => { toArray(): unknown })(reference);
     expect(observed.toArray()).toEqual(expected.toArray());
   }
 });

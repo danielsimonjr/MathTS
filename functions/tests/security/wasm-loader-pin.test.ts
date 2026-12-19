@@ -3,6 +3,7 @@
  * integrity on load paths, failed-load cache clearing, abort translation, precompile cache.
  */
 
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -23,7 +24,7 @@ function freshLoader(): WasmLoader {
 }
 
 function getImports(loader: WasmLoader): WebAssembly.Imports {
-  return (loader as unknown as { getImports(): WebAssembly.Imports }).getImports();
+  return invokeMethod(loader, 'getImports') as WebAssembly.Imports;
 }
 
 describe('functions WasmLoader — merge pins (G45–G47)', () => {
@@ -113,7 +114,7 @@ describe('functions WasmLoader — merge pins (G45–G47)', () => {
     "an abort of the binary throws Error('WASM abort'), the text of origin/main (functions)",
     async () => {
       const loader = freshLoader();
-      const wasm = (await loader.load(AS_WASM_PATH!)) as unknown as Record<
+      const wasm = (await invokeMethod(loader, 'load', AS_WASM_PATH!)) as Record<
         string,
         (...args: number[]) => number
       >;

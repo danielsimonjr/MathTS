@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../arithmetic/runtime-dispatch.js';
 /**
  * Dogfood #1252 — a scalar passed to the matrix factory.
  *
@@ -16,7 +17,7 @@ import { BridgeDenseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 // qrPivoted is owned by matrix (functions stopped re-exporting it, #2682).
 const math = { ...functionsNs, qrPivoted };
 const { matrix, bignumber, complex } = math;
-const m = math as unknown as Record<string, (...a: unknown[]) => unknown>;
+const m = runtimeFunctions(math);
 
 describe('#1252 matrix rejects a scalar', () => {
   it.each([
@@ -34,7 +35,7 @@ describe('#1252 matrix rejects a scalar', () => {
   });
 
   it('the DenseMatrix constructor rejects a scalar', () => {
-    expect(() => new BridgeDenseMatrix(5 as never)).toThrow(TypeError);
+    expect(() => Reflect.construct(BridgeDenseMatrix, [5])).toThrow(TypeError);
   });
 
   it('the edge forms are unchanged', () => {
@@ -51,7 +52,7 @@ describe('#1252 no decomposition or solver sees a size-less matrix', () => {
     expect(typeof m[name]).toBe('function');
     let thrown: unknown;
     try {
-      m[name](matrix(5 as never));
+      m[name](matrix(5));
     } catch (e) {
       thrown = e;
     }
@@ -87,7 +88,7 @@ describe('#1272 matrix rejects a malformed storage object', () => {
   });
 
   it('the DenseMatrix constructor rejects data that is not an Array', () => {
-    expect(() => new BridgeDenseMatrix({ data: 5, size: [1] } as never)).toThrow(TypeError);
+    expect(() => Reflect.construct(BridgeDenseMatrix, [{ data: 5, size: [1] }])).toThrow(TypeError);
   });
 
   it('the valid storage objects are unchanged', () => {

@@ -59,7 +59,7 @@ interface Detailed {
   coefficients: number[];
   expression: { toString(): string };
 }
-const detailed = (input: string): Detailed => rationalize(input, {}, true) as unknown as Detailed;
+const detailed = (input: string): Detailed => rationalize(input, {}, true) as Detailed;
 
 // The exact reader of rationalize (expansions of more than 8 terms) dropped the leading powers
 // that cancel, while the rule engine path keeps one coefficient per power of the expansion

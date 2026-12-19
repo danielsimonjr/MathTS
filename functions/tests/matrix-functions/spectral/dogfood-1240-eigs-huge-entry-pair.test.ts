@@ -27,7 +27,7 @@ type EigResult = {
   values: unknown[];
   eigenvectors: Array<{ value: unknown; vector: unknown[] }>;
 };
-const run = (A: number[][]): EigResult => eigs(A as never) as unknown as EigResult;
+const run = (A: number[][]): EigResult => eigs(A) as EigResult;
 
 /** The values, sorted by real part and then imaginary part. */
 const sortedValues = (A: number[][]): Ri[] => run(A).values.map(toRi).sort(byValue);

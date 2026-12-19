@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { DOMParser, type Element } from '@xmldom/xmldom';
 import { overlay, histogram, line, toTikZ } from '../../src/index.js';
 import { emitSVG } from '../../src/render/svg.js';
-import type { Scene } from '../../src/render/scene.js';
 
 /**
  * Security regression: every attribute value in the SVG output must stay inside its own
@@ -113,8 +112,9 @@ describe('SVG attribute escaping: public API paths', () => {
   });
 
   it('width and height passed as strings reach the svg root and background rect', () => {
-    const W = H as unknown as number;
-    const els = assertStructure(line([0, 1], [0, 1], { width: W, height: W }));
+    const els = assertStructure(
+      Reflect.apply(line, undefined, [[0, 1], [0, 1], { width: H, height: H }])
+    );
     const root = byTag(els, 'svg')[0];
     expect(root.getAttribute('viewBox')).toBe(`0 0 ${H} ${H}`);
     const bg = byTag(els, 'rect').filter((r) => r.getAttribute('width') === H);
@@ -130,16 +130,19 @@ describe('SVG attribute escaping: public API paths', () => {
  * that exposes them cannot reintroduce the bug.
  */
 describe('SVG attribute escaping: serializer paths', () => {
-  const S = H as unknown as number;
-  const scene = (prims: Scene['prims'], bg = '#fff'): Scene => ({
-    width: 100,
-    height: 100,
-    bg,
-    prims,
-  });
+  // Exercise malformed input from JavaScript at the serializer boundary.
+  const render = (prims: unknown[], bg = '#fff'): string =>
+    Reflect.apply(emitSVG, undefined, [
+      {
+        width: 100,
+        height: 100,
+        bg,
+        prims,
+      },
+    ]);
 
   it('background', () => {
-    const els = assertStructure(emitSVG(scene([], H)));
+    const els = assertStructure(render([], H));
     const rects = byTag(els, 'rect');
     expect(rects).toHaveLength(1);
     expect(rects[0].getAttribute('fill')).toBe(H);
@@ -147,9 +150,7 @@ describe('SVG attribute escaping: serializer paths', () => {
 
   it('circle r and opacity given as strings', () => {
     const els = assertStructure(
-      emitSVG(
-        scene([{ k: 'circle', cx: 1, cy: 1, r: S, fill: '#000', opacity: H as unknown as number }])
-      )
+      render([{ k: 'circle', cx: 1, cy: 1, r: H, fill: '#000', opacity: H }])
     );
     const c = byTag(els, 'circle');
     expect(c).toHaveLength(1);
@@ -158,14 +159,12 @@ describe('SVG attribute escaping: serializer paths', () => {
 
   it('line and polyline stroke-width given as strings', () => {
     const els = assertStructure(
-      emitSVG(
-        scene([
-          { k: 'line', x1: 0, y1: 0, x2: 1, y2: 1, stroke: H, w: S },
-          { k: 'polyline', pts: [[0, 0]], stroke: H, w: S },
-          { k: 'polygon', pts: [[0, 0]], fill: H, stroke: H },
-          { k: 'rect', x: 0, y: 0, w: S, h: S, fill: H },
-        ])
-      )
+      render([
+        { k: 'line', x1: 0, y1: 0, x2: 1, y2: 1, stroke: H, w: H },
+        { k: 'polyline', pts: [[0, 0]], stroke: H, w: H },
+        { k: 'polygon', pts: [[0, 0]], fill: H, stroke: H },
+        { k: 'rect', x: 0, y: 0, w: H, h: H, fill: H },
+      ])
     );
     const l = byTag(els, 'line');
     expect(l).toHaveLength(1);
@@ -180,19 +179,17 @@ describe('SVG attribute escaping: serializer paths', () => {
 
   it('text font-size, text-anchor and fill given as strings', () => {
     const els = assertStructure(
-      emitSVG(
-        scene([
-          {
-            k: 'text',
-            x: 1,
-            y: 1,
-            s: H,
-            fill: H,
-            anchor: H as 'start',
-            size: S,
-          },
-        ])
-      )
+      render([
+        {
+          k: 'text',
+          x: 1,
+          y: 1,
+          s: H,
+          fill: H,
+          anchor: H,
+          size: H,
+        },
+      ])
     );
     const t = byTag(els, 'text');
     expect(t).toHaveLength(1);
@@ -204,20 +201,18 @@ describe('SVG attribute escaping: serializer paths', () => {
 
   it('rotated text transform given hostile coordinates', () => {
     const els = assertStructure(
-      emitSVG(
-        scene([
-          {
-            k: 'text',
-            x: S,
-            y: 1,
-            s: 'y',
-            fill: '#000',
-            anchor: 'middle',
-            size: 12,
-            rotate: -90,
-          },
-        ])
-      )
+      render([
+        {
+          k: 'text',
+          x: H,
+          y: 1,
+          s: 'y',
+          fill: '#000',
+          anchor: 'middle',
+          size: 12,
+          rotate: -90,
+        },
+      ])
     );
     const t = byTag(els, 'text');
     expect(t).toHaveLength(1);
@@ -256,6 +251,6 @@ describe('escAttr fast paths', () => {
   it('still escapes all five entity characters, including in a mistyped string', async () => {
     const { escAttr } = await import('../../src/render/svg.js');
     expect(escAttr(`&<>"'`)).toBe('&amp;&lt;&gt;&quot;&#39;');
-    expect(escAttr('a"b' as unknown as number)).toBe('a&quot;b');
+    expect(escAttr('a"b')).toBe('a&quot;b');
   });
 });

@@ -738,7 +738,7 @@ describe('mutation picker', () => {
 
 describe('public name of the identity mutation', () => {
   it('does not shadow the matrix identity export of the package', () => {
-    const eye = matrixIdentity(2) as unknown as { toArray(): number[][] };
+    const eye = matrixIdentity(2) as { toArray(): number[][] };
     expect(eye.toArray()).toEqual([
       [1, 0],
       [0, 1],

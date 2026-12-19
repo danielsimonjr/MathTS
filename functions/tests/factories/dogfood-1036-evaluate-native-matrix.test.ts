@@ -103,7 +103,7 @@ describe('issue #1036: the guard still refuses host objects', () => {
 
   it('refuses a native matrix that carries a host reference', () => {
     const B = new DenseMatrix([[1]]);
-    (B as unknown as Record<string, unknown>).extra = process;
+    Reflect.set(B, 'extra', process);
     expect(() => evaluate('B', { B })).toThrow(/host object/);
   });
 

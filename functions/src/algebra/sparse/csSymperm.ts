@@ -36,7 +36,7 @@ const dependencies = ['conj', 'SparseMatrix'] as const;
 
 export const createCsSymperm = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ conj, SparseMatrix }: CsSympermDependencies) => {
     /**
      * Computes the symmetric permutation of matrix A accessing only

@@ -1,8 +1,6 @@
+import type { BigNumber } from '@danielsimonjr/mathts-core';
 import { factory } from '@danielsimonjr/mathts-core/internal';
-import {
-  type TypedFunction,
-  type BigNumberInstance as BigNumber,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertLoopOrder } from '../shared/limits.js';
 import { roundedBell } from './rounded-loop.js';
 
@@ -60,7 +58,7 @@ export const createBellNumbers = /* #__PURE__ */ factory(
           const nn = n.toNumber();
           assertLoopOrder('bellNumbers', 'n', nn, 2000);
           // A working-precision triangle with a rounding proof (#1164).
-          return roundedBell(nn) as unknown as BigNumberType;
+          return roundedBell(nn);
         }
 
         // Sum (k=0, n) S(n,k).

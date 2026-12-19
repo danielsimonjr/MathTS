@@ -82,11 +82,11 @@ describe('WorkerPool.terminate()', () => {
     const created: FakeWorker[] = [];
     const gates: (() => void)[] = [];
     class GatedPool extends WorkerPool {
-      protected async createWorker(): Promise<Worker> {
+      protected async createWorker(): Promise<FakeWorker> {
         const worker = new FakeWorker();
         created.push(worker);
         await new Promise<void>((resolve) => gates.push(resolve));
-        return worker as unknown as Worker;
+        return worker;
       }
     }
     const pool = new GatedPool('/* fake */', 3);

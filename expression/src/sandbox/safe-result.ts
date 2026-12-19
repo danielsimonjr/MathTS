@@ -43,7 +43,7 @@ function isGlobalFunction(value: Function): boolean {
  */
 function isHostIdentity(value: object): boolean {
   if (value === globalThis) return true;
-  if (typeof process !== 'undefined' && value === (process as unknown as object)) return true;
+  if (typeof process !== 'undefined' && value === process) return true;
   if (value === Object.prototype || value === Array.prototype) return true;
   if (typeof value === 'function') return isGlobalFunction(value);
   const proto = Object.getPrototypeOf(value) as { constructor?: unknown } | null;

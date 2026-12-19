@@ -20,7 +20,7 @@ describe('#1878 compareText / equalText of a collection', () => {
   });
 
   it('a Matrix gives a Matrix', () => {
-    const r = compareText(matrix(['A', 'B']), 'B') as unknown as { toArray(): unknown[] };
+    const r = compareText(matrix(['A', 'B']), 'B') as { toArray(): unknown[] };
     expect(r.toArray()).toEqual([-1, 0]);
   });
 

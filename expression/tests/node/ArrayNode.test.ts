@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -42,17 +43,15 @@ describe('ArrayNode - construction & identity', () => {
   });
 
   it('static name is ArrayNode', () => {
-    expect((ArrayNode as unknown as { name: string }).name).toBe('ArrayNode');
+    expect(ArrayNode.name).toBe('ArrayNode');
   });
 
   it('throws when items is not an array of Nodes', () => {
-    expect(() => new ArrayNode([42 as unknown as ReturnType<typeof makeConst>])).toThrow(
-      'Array containing Nodes expected'
-    );
+    expect(() => construct(ArrayNode, [42])).toThrow('Array containing Nodes expected');
   });
 
   it('throws when a non-Node is included in items', () => {
-    expect(() => new ArrayNode(['string' as unknown as ReturnType<typeof makeConst>])).toThrow();
+    expect(() => construct(ArrayNode, ['string'])).toThrow();
   });
 });
 
@@ -174,12 +173,10 @@ describe('ArrayNode - map', () => {
 
   it('throws TypeError if callback returns non-Node', () => {
     const node = new ArrayNode([makeConst(1)]);
-    expect(() =>
-      node.map(() => ({ notANode: true }) as unknown as ReturnType<typeof makeConst>)
-    ).toThrow(TypeError);
-    expect(() =>
-      node.map(() => ({ notANode: true }) as unknown as ReturnType<typeof makeConst>)
-    ).toThrow('Callback function must return a Node');
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(TypeError);
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(
+      'Callback function must return a Node'
+    );
   });
 });
 

@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../runtime-dispatch.js';
 /**
  * #996: a collection keeps a zero element as it is, as in mathjs 15.2.0.
  *
@@ -11,9 +12,9 @@ import * as mathjs from 'mathjs';
 import * as math from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const round = math.round as unknown as Fn;
-const matrix = math.matrix as unknown as (d: unknown) => { toArray(): unknown };
-const mj = mathjs as unknown as Record<string, Fn>;
+const round = math.round as Fn;
+const matrix = math.matrix as (d: unknown) => { toArray(): unknown };
+const mj = runtimeFunctions(mathjs);
 
 function signs(list: unknown): string[] {
   return (list as number[]).map((x) => (Object.is(x, -0) ? '-0' : String(x)));
@@ -29,7 +30,7 @@ describe('round keeps a zero element of a collection (#996)', () => {
 
   it('a Matrix', () => {
     const got = (round(matrix(input)) as { toArray(): unknown }).toArray();
-    const want = (mj.round(mj.matrix(input)) as unknown as { toArray(): unknown }).toArray();
+    const want = (mj.round(mj.matrix(input)) as { toArray(): unknown }).toArray();
     expect(signs(got)).toEqual(signs(want));
   });
 

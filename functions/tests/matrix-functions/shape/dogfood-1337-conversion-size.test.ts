@@ -69,7 +69,7 @@ describe('the public size reads a matrix through matrixSize', () => {
     ['native dense 2 x 0', () => DenseMatrix.zeros(2, 0), [2, 0]],
     ['public CSR 0 x 3', () => SparseMatrix.zeros(0, 3), [0, 3]],
     ['boxed dense 0 x 3', () => zeros(0, 3), [0, 3]],
-    ['boxed sparse 0 x 3', () => sparse(zeros(0, 3) as never), [0, 3]],
+    ['boxed sparse 0 x 3', () => sparse(zeros(0, 3)), [0, 3]],
     [
       'boxed dense 2 x 3',
       () =>

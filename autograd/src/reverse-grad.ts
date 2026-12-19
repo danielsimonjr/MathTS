@@ -27,7 +27,7 @@ export function reverseGrad(
 ): { value: Tensor; gradient: Tensor } {
   const tape = new Tape();
   const xTaped = TapedTensor.fromTensorAsInput(x, tape);
-  const yRaw = fn(xTaped as unknown as Tensor);
+  const yRaw: unknown = Reflect.apply(fn, undefined, [xTaped]);
 
   // Guard: fn must return a TapedTensor (not a fresh plain Tensor).
   if (!(yRaw instanceof TapedTensor)) {

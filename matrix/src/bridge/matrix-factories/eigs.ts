@@ -105,7 +105,7 @@ interface Dependencies {
   sin: TypedFunction<Scalar>;
   multiplyScalar: TypedFunction<Scalar>;
   divideScalar: TypedFunction<Scalar>;
-  inv: TypedFunction<Scalar[][] | Matrix>;
+  inv: TypedFunction<Scalar | Scalar[][] | Matrix>;
   bignumber: TypedFunction<BigNumber>;
   multiply: TypedFunction<Scalar | Scalar[][] | Matrix>;
   add: TypedFunction<Scalar>;
@@ -245,7 +245,7 @@ export function buildEigs({
     complex,
     multiply,
     add,
-  } as unknown as Parameters<typeof createRealSymmetric>[0]);
+  } as Parameters<typeof createRealSymmetric>[0]);
   const doComplexEigs = createComplexEigs({
     addScalar,
     subtract,
@@ -265,7 +265,7 @@ export function buildEigs({
     complex,
     matrixFromColumns,
     dot,
-  } as unknown as Parameters<typeof createComplexEigs>[0]);
+  } as Parameters<typeof createComplexEigs>[0]);
 
   /**
    * Compute eigenvalues and optionally eigenvectors of a square matrix.
@@ -420,7 +420,7 @@ export function buildEigs({
       if (isSymmetric(arr, N, precBig)) {
         const type = coerceTypes(mat, arr, N); // modifies arr by side effect
         return doRealSymmetric(
-          arr as unknown as (number | BigNumber)[][],
+          arr as (number | BigNumber)[][],
           N,
           prec,
           type as 'number' | 'BigNumber',
@@ -542,9 +542,7 @@ export function buildEigs({
     ) {
       return doComplexEigs(arr, N, prec, type, computeVectors);
     }
-    const scaled = arr.map((row) =>
-      row.map((v) => scale.down(v as unknown as number) as unknown as Scalar)
-    );
+    const scaled = arr.map((row) => row.map((v) => scale.down(v as number | BigNumber)));
     const result = doComplexEigs(scaled, N, prec, type, computeVectors);
     // A BigNumber eigenvalue is scaled exactly. A Complex eigenvalue holds numbers, so it is
     // multiplied by 10^order as a number. When that factor is 0 or infinite, the eigenvalue is
@@ -552,7 +550,7 @@ export function buildEigs({
     const factor = Number(`1e${scale.order}`);
     const up = (v: unknown): unknown =>
       isBigNumber(v)
-        ? scale.up(v as unknown as number)
+        ? scale.up(v as BigNumber)
         : typeof v === 'object' && v !== null && typeof (v as { mul?: unknown }).mul === 'function'
           ? (v as { mul(n: number): unknown }).mul(factor)
           : v;

@@ -43,7 +43,7 @@ describe('eigs residuals in the input coordinates', () => {
           return complex((next() - 0.5) * scale, (next() - 0.5) * scale) as Complex;
         })
       );
-      const result = eigs(matrix) as unknown as Result;
+      const result = eigs(matrix) as Result;
       expect(result.eigenvectors).toHaveLength(3);
       verifyResiduals(matrix, result, 1e-12);
     }
@@ -70,8 +70,8 @@ describe('eigs residuals in the input coordinates', () => {
         const numeric = matrix.map((row) => row.map((x) => x * scale));
         const complexMatrix = numeric.map((row) => row.map(asComplex));
         const bigMatrix = numeric.map((row) => row.map((x) => bignumber(x)));
-        verifyResiduals(complexMatrix, eigs(complexMatrix) as unknown as Result, 1e-6);
-        verifyResiduals(complexMatrix, eigs(bigMatrix) as unknown as Result, 1e-6);
+        verifyResiduals(complexMatrix, eigs(complexMatrix) as Result, 1e-6);
+        verifyResiduals(complexMatrix, eigs(bigMatrix) as Result, 1e-6);
       }
     }
   );

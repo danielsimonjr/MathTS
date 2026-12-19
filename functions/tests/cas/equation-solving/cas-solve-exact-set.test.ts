@@ -3,13 +3,7 @@ import { Complex } from '@danielsimonjr/mathts-core';
 import { solve, solveExact, evaluate, PolynomialDegreeError } from '../../../src/index.js';
 import type { ExactSolution } from '../../../src/index.js';
 
-type Root = number | string | Complex;
-type SolveFn = (
-  equation: string,
-  variable: string,
-  options?: { numeric?: boolean; range?: [number, number] }
-) => Root[];
-const solveWith = solve as unknown as SolveFn;
+const solveWith = solve;
 const exact = (equation: string): ExactSolution => solveExact(equation, 'x');
 
 describe('#884 solve returns a finite solution set; solveExact returns the periodic one', () => {

@@ -10,7 +10,7 @@ import { GPUContext } from '@danielsimonjr/mathts-gpu';
 import { BufferPool } from '@danielsimonjr/mathts-gpu';
 import { ShaderManager } from '@danielsimonjr/mathts-gpu';
 import { BUILTIN_SHADERS } from '../../../src/backends/gpu/builtin-shaders.js';
-import { BatchExecutor, type BatchOperation } from '../../../src/backends/gpu/BatchExecutor.js';
+import { BatchExecutor } from '../../../src/backends/gpu/BatchExecutor.js';
 import {
   SyncManager,
   createSyncManager,
@@ -21,9 +21,9 @@ describe('BatchExecutor', () => {
   describe('Queue management', () => {
     it('should start with empty queue', () => {
       // Create mock objects for testing structure
-      const mockContext = {} as GPUContext;
-      const mockShaders = {} as ShaderManager;
-      const mockPool = {} as BufferPool;
+      const mockContext = new GPUContext();
+      const mockShaders = new ShaderManager(mockContext);
+      const mockPool = new BufferPool(mockContext);
 
       const executor = new BatchExecutor(mockContext, mockShaders, mockPool);
 
@@ -33,9 +33,9 @@ describe('BatchExecutor', () => {
     });
 
     it('should track batch size', () => {
-      const mockContext = {} as GPUContext;
-      const mockShaders = {} as ShaderManager;
-      const mockPool = {} as BufferPool;
+      const mockContext = new GPUContext();
+      const mockShaders = new ShaderManager(mockContext);
+      const mockPool = new BufferPool(mockContext);
 
       const executor = new BatchExecutor(mockContext, mockShaders, mockPool, {
         maxBatchSize: 10,
@@ -45,7 +45,7 @@ describe('BatchExecutor', () => {
       // Manually add operations (testing internal state)
       const mockBuffer = {} as GPUBuffer;
       for (let i = 0; i < 5; i++) {
-        (executor as unknown as { operations: BatchOperation[] }).operations.push({
+        executor['operations'].push({
           type: 'add',
           inputA: mockBuffer,
           inputB: mockBuffer,
@@ -60,9 +60,9 @@ describe('BatchExecutor', () => {
     });
 
     it('should detect full batch', () => {
-      const mockContext = {} as GPUContext;
-      const mockShaders = {} as ShaderManager;
-      const mockPool = {} as BufferPool;
+      const mockContext = new GPUContext();
+      const mockShaders = new ShaderManager(mockContext);
+      const mockPool = new BufferPool(mockContext);
 
       const executor = new BatchExecutor(mockContext, mockShaders, mockPool, {
         maxBatchSize: 5,
@@ -71,7 +71,7 @@ describe('BatchExecutor', () => {
 
       const mockBuffer = {} as GPUBuffer;
       for (let i = 0; i < 5; i++) {
-        (executor as unknown as { operations: BatchOperation[] }).operations.push({
+        executor['operations'].push({
           type: 'add',
           inputA: mockBuffer,
           inputB: mockBuffer,
@@ -84,14 +84,14 @@ describe('BatchExecutor', () => {
     });
 
     it('should clear operations', () => {
-      const mockContext = {} as GPUContext;
-      const mockShaders = {} as ShaderManager;
-      const mockPool = {} as BufferPool;
+      const mockContext = new GPUContext();
+      const mockShaders = new ShaderManager(mockContext);
+      const mockPool = new BufferPool(mockContext);
 
       const executor = new BatchExecutor(mockContext, mockShaders, mockPool);
 
       const mockBuffer = {} as GPUBuffer;
-      (executor as unknown as { operations: BatchOperation[] }).operations.push({
+      executor['operations'].push({
         type: 'add',
         inputA: mockBuffer,
         inputB: mockBuffer,
@@ -110,9 +110,9 @@ describe('BatchExecutor', () => {
 
   describe('Statistics', () => {
     it('should report stats', () => {
-      const mockContext = {} as GPUContext;
-      const mockShaders = {} as ShaderManager;
-      const mockPool = {} as BufferPool;
+      const mockContext = new GPUContext();
+      const mockShaders = new ShaderManager(mockContext);
+      const mockPool = new BufferPool(mockContext);
 
       const executor = new BatchExecutor(mockContext, mockShaders, mockPool, {
         maxBatchSize: 50,
@@ -129,9 +129,9 @@ describe('BatchExecutor', () => {
 
   describe('Flush with empty queue', () => {
     it('should handle empty flush gracefully', async () => {
-      const mockContext = {} as GPUContext;
-      const mockShaders = {} as ShaderManager;
-      const mockPool = {} as BufferPool;
+      const mockContext = new GPUContext();
+      const mockShaders = new ShaderManager(mockContext);
+      const mockPool = new BufferPool(mockContext);
 
       const executor = new BatchExecutor(mockContext, mockShaders, mockPool);
 
@@ -147,15 +147,15 @@ describe('BatchExecutor', () => {
 describe('SyncManager', () => {
   describe('Configuration', () => {
     it('should use default configuration', () => {
-      const mockContext = {
+      const mockContext = Object.assign(new GPUContext(), {
         getDevice: () => ({ queue: { onSubmittedWorkDone: () => Promise.resolve() } }),
         writeBuffer: () => {},
         readBuffer: () => Promise.resolve(new Float32Array(0)),
         createCommandEncoder: () => ({}),
         submitCommands: () => {},
         createStagingBuffer: () => ({}) as GPUBuffer,
-      } as unknown as GPUContext;
-      const mockPool = {} as BufferPool;
+      });
+      const mockPool = new BufferPool(mockContext);
 
       const sync = new SyncManager(mockContext, mockPool);
       const stats = sync.getStats();
@@ -166,15 +166,15 @@ describe('SyncManager', () => {
     });
 
     it('should accept custom configuration', () => {
-      const mockContext = {
+      const mockContext = Object.assign(new GPUContext(), {
         getDevice: () => ({ queue: { onSubmittedWorkDone: () => Promise.resolve() } }),
         writeBuffer: () => {},
         readBuffer: () => Promise.resolve(new Float32Array(0)),
         createCommandEncoder: () => ({}),
         submitCommands: () => {},
         createStagingBuffer: () => ({}) as GPUBuffer,
-      } as unknown as GPUContext;
-      const mockPool = {} as BufferPool;
+      });
+      const mockPool = new BufferPool(mockContext);
 
       const sync = new SyncManager(mockContext, mockPool, {
         strategy: 'immediate',
@@ -190,7 +190,7 @@ describe('SyncManager', () => {
     it('should track upload statistics', async () => {
       let writeBufferCalled = false;
 
-      const mockContext = {
+      const mockContext = Object.assign(new GPUContext(), {
         getDevice: () => ({ queue: { onSubmittedWorkDone: () => Promise.resolve() } }),
         writeBuffer: () => {
           writeBufferCalled = true;
@@ -199,8 +199,8 @@ describe('SyncManager', () => {
         createCommandEncoder: () => ({}),
         submitCommands: () => {},
         createStagingBuffer: () => ({}) as GPUBuffer,
-      } as unknown as GPUContext;
-      const mockPool = {} as BufferPool;
+      });
+      const mockPool = new BufferPool(mockContext);
 
       const sync = new SyncManager(mockContext, mockPool, { strategy: 'lazy' });
 
@@ -216,15 +216,15 @@ describe('SyncManager', () => {
     });
 
     it('should track download statistics', async () => {
-      const mockContext = {
+      const mockContext = Object.assign(new GPUContext(), {
         getDevice: () => ({ queue: { onSubmittedWorkDone: () => Promise.resolve() } }),
         writeBuffer: () => {},
         readBuffer: () => Promise.resolve(new Float32Array(25)),
         createCommandEncoder: () => ({}),
         submitCommands: () => {},
         createStagingBuffer: () => ({}) as GPUBuffer,
-      } as unknown as GPUContext;
-      const mockPool = {} as BufferPool;
+      });
+      const mockPool = new BufferPool(mockContext);
 
       const sync = new SyncManager(mockContext, mockPool);
 
@@ -240,15 +240,15 @@ describe('SyncManager', () => {
 
   describe('Create helper', () => {
     it('should create sync manager with specified strategy', () => {
-      const mockContext = {
+      const mockContext = Object.assign(new GPUContext(), {
         getDevice: () => ({ queue: { onSubmittedWorkDone: () => Promise.resolve() } }),
         writeBuffer: () => {},
         readBuffer: () => Promise.resolve(new Float32Array(0)),
         createCommandEncoder: () => ({}),
         submitCommands: () => {},
         createStagingBuffer: () => ({}) as GPUBuffer,
-      } as unknown as GPUContext;
-      const mockPool = {} as BufferPool;
+      });
+      const mockPool = new BufferPool(mockContext);
 
       const sync = createSyncManager(mockContext, mockPool, 'double-buffer');
       const stats = sync.getStats();
@@ -260,7 +260,7 @@ describe('SyncManager', () => {
   describe('Destroy', () => {
     it('should clean up resources on destroy', () => {
       const destroyedBuffers: GPUBuffer[] = [];
-      const mockContext = {
+      const mockContext = Object.assign(new GPUContext(), {
         getDevice: () => ({ queue: { onSubmittedWorkDone: () => Promise.resolve() } }),
         writeBuffer: () => {},
         readBuffer: () => Promise.resolve(new Float32Array(0)),
@@ -270,18 +270,16 @@ describe('SyncManager', () => {
           ({
             size: 1024,
             destroy: function () {
-              destroyedBuffers.push(this as unknown as GPUBuffer);
+              destroyedBuffers.push(this as GPUBuffer);
             },
-          }) as unknown as GPUBuffer,
-      } as unknown as GPUContext;
-      const mockPool = {} as BufferPool;
+          }) as GPUBuffer,
+      });
+      const mockPool = new BufferPool(mockContext);
 
       const sync = new SyncManager(mockContext, mockPool);
 
       // Force creation of staging buffer
-      (
-        sync as unknown as { getOrCreateStagingBuffer: (size: number) => GPUBuffer }
-      ).getOrCreateStagingBuffer(1024);
+      sync['getOrCreateStagingBuffer'](1024);
 
       sync.destroy();
 

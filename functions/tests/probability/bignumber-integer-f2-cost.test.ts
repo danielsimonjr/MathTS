@@ -24,7 +24,7 @@ const bn = (v: number | string) => BigNumber.parse(String(v));
 function maxConfiguredPrecision(fn: () => unknown): { result: unknown; raised: number } {
   const original = BigNumber.config;
   let raised = 0;
-  (BigNumber as unknown as { config: unknown }).config = function (
+  (BigNumber as { config: unknown }).config = function (
     this: unknown,
     options: { precision?: number }
   ) {
@@ -36,7 +36,7 @@ function maxConfiguredPrecision(fn: () => unknown): { result: unknown; raised: n
   try {
     return { result: fn(), raised };
   } finally {
-    (BigNumber as unknown as { config: unknown }).config = original;
+    (BigNumber as { config: unknown }).config = original;
   }
 }
 

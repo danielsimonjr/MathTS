@@ -111,7 +111,7 @@ export function createSolveValidation({ DenseMatrix }: SolveValidationDependenci
     let data: unknown[][] = [];
 
     if (isMatrix(b)) {
-      const bm = b as unknown as MatrixInternal;
+      const bm = b as MatrixInternal;
       const bSize = bm.size();
       const bdata = bm._data as unknown[];
 
@@ -153,7 +153,7 @@ export function createSolveValidation({ DenseMatrix }: SolveValidationDependenci
             });
           }
 
-          return b as unknown as DenseMatrixType;
+          return b as DenseMatrixType;
         }
 
         if (isSparseMatrix(b)) {

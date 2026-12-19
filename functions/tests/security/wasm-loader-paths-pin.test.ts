@@ -37,7 +37,7 @@ type Counts = {
 
 /** Counts calls on the four WebAssembly entry points and restores them. */
 function watchWebAssembly() {
-  const wa = WebAssembly as unknown as Record<string, unknown>;
+  const wa: Record<string, unknown> = WebAssembly;
   const names = ['compile', 'instantiate', 'compileStreaming', 'instantiateStreaming'] as const;
   const originals = Object.fromEntries(names.map((n) => [n, wa[n]])) as Record<
     (typeof names)[number],
@@ -89,7 +89,7 @@ async function makeFixture(opts: { manifest: boolean; tampered: boolean }): Prom
 function freshLoader(browser: boolean): WasmLoader {
   const loader = WasmLoader.getInstance();
   loader.reset();
-  (loader as unknown as { isNode: boolean }).isNode = !browser;
+  Reflect.set(loader, 'isNode', !browser);
   return loader;
 }
 
@@ -110,7 +110,7 @@ describe('WasmModuleLoader load paths keep the integrity check first (P6-10)', (
     globalThis.fetch = realFetch;
     const loader = WasmLoader.getInstance();
     loader.reset();
-    (loader as unknown as { isNode: boolean }).isNode = true;
+    Reflect.set(loader, 'isNode', true);
     if (fixture) rmSync(fixture.dir, { recursive: true, force: true });
   });
 

@@ -1,3 +1,4 @@
+import { fixtureNode } from '../helpers/fixture-node.js';
 import { describe, it, expect } from 'vitest';
 import { compile } from '../../src/compiler/compile.js';
 import { createEvaluate } from '../../src/evaluator/evaluate.js';
@@ -98,7 +99,7 @@ describe('security: sandbox via tree-walking compiler', () => {
     // arr.constructor — should throw because constructor is on Object.prototype
     const arrSym = symbolNode('arr');
     const node = propertyAccessor(arrSym, 'constructor');
-    const compiled = compile(node as unknown as MathNode, mathScope);
+    const compiled = compile(fixtureNode(node), mathScope);
     expect(() => compiled.evaluate({ arr: [1, 2, 3] })).toThrow(/No access to property/);
   });
 
@@ -108,14 +109,14 @@ describe('security: sandbox via tree-walking compiler', () => {
       propertyAccessor(symbolNode('arr'), 'constructor'),
       'constructor'
     );
-    const compiled = compile(node as unknown as MathNode, mathScope);
+    const compiled = compile(fixtureNode(node), mathScope);
     expect(() => compiled.evaluate({ arr: [1, 2, 3] })).toThrow();
   });
 
   it('blocks __proto__ assignment (prototype pollution)', () => {
     // obj.__proto__ = something — must throw, must NOT mutate Object.prototype
     const node = propertyAssignment(symbolNode('obj'), '__proto__', constantNode({ polluted: 1 }));
-    const compiled = compile(node as unknown as MathNode, mathScope);
+    const compiled = compile(fixtureNode(node), mathScope);
     expect(() => compiled.evaluate({ obj: {} })).toThrow(/No access to property/);
     // confirm prototype is untouched
     expect(({} as { polluted?: unknown }).polluted).toBeUndefined();
@@ -133,7 +134,7 @@ describe('security: sandbox via tree-walking compiler', () => {
       ...(props as Record<string, unknown>),
       ok: constantNode(1),
     });
-    const compiled = compile(node as unknown as MathNode, mathScope);
+    const compiled = compile(fixtureNode(node), mathScope);
     expect(compiled.evaluate()).toEqual({ ok: 1 });
     expect(({} as { polluted?: unknown }).polluted).toBeUndefined();
   });
@@ -141,7 +142,7 @@ describe('security: sandbox via tree-walking compiler', () => {
   it('blocks .call / .apply method access on function values', () => {
     // fn.call — should throw, "call" lives on Function.prototype
     const node = propertyAccessor(symbolNode('fn'), 'call');
-    const compiled = compile(node as unknown as MathNode, mathScope);
+    const compiled = compile(fixtureNode(node), mathScope);
     expect(() =>
       compiled.evaluate({
         fn: function () {
@@ -153,7 +154,7 @@ describe('security: sandbox via tree-walking compiler', () => {
 
   it('allows whitelisted .length on arrays', () => {
     const node = propertyAccessor(symbolNode('arr'), 'length');
-    const compiled = compile(node as unknown as MathNode, mathScope);
+    const compiled = compile(fixtureNode(node), mathScope);
     expect(compiled.evaluate({ arr: [1, 2, 3] })).toBe(3);
   });
 
@@ -162,7 +163,7 @@ describe('security: sandbox via tree-walking compiler', () => {
       sum: constantNode(3),
       label: constantNode('ok'),
     });
-    expect(compile(node as unknown as MathNode, mathScope).evaluate()).toEqual({
+    expect(compile(fixtureNode(node), mathScope).evaluate()).toEqual({
       sum: 3,
       label: 'ok',
     });
@@ -174,8 +175,8 @@ describe('security: pre-compile AST validator (default-safe)', () => {
   // The validator lives in evaluate.ts and runs by default. It must reject
   // assignment / function-assignment / forbidden-function nodes unless the
   // caller explicitly sets `unsafe: true`.
-  function mockParseFromNode(node: unknown): (expr: string) => MathNode {
-    return () => node as unknown as MathNode;
+  function mockParseFromNode(node: object): (expr: string) => MathNode {
+    return () => fixtureNode(node);
   }
 
   it('rejects FunctionAssignmentNode by default (f(x) = x.constructor)', () => {

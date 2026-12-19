@@ -1,3 +1,4 @@
+import { invoke } from '../runtime-dispatch.js';
 import { afterEach, describe, it, expect } from 'vitest';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import * as f from '../../../src/index.js';
@@ -72,7 +73,7 @@ describe('#1043 factory functions with BigNumber input', () => {
 describe('#1043 typed norm and hypot of BigNumber data', () => {
   it('norm of a BigNumber vector is a BigNumber at the configured precision', () => {
     BigNumber.config({ precision: 40 });
-    const r = f.norm([b('0.1'), b('0.2')] as unknown as number[]);
+    const r = invoke(f.norm, [b('0.1'), b('0.2')]);
     expect(str(r)).toBe(b('0.05').sqrt().toString());
     expect((r as BigNumber).toString().replace(/[-.]/g, '').length).toBeGreaterThan(30);
   });
@@ -81,26 +82,26 @@ describe('#1043 typed norm and hypot of BigNumber data', () => {
     BigNumber.config({ precision: 40 });
     expect(str(f.hypot(b(3), b(4)))).toBe('5');
     expect(str(f.hypot(b(1), b(2), b(2)))).toBe('3');
-    expect(str(f.hypot([b(3), b(4)] as unknown as number[]))).toBe('5');
+    expect(str(invoke(f.hypot, [b(3), b(4)]))).toBe('5');
     expect(str(f.hypot(b('0.1'), b('0.2')))).toBe(b('0.05').sqrt().toString());
   });
 
   it('a number mixed with a BigNumber gives a BigNumber', () => {
-    expect(str(f.hypot(b(3), 4 as unknown as BigNumber))).toBe('5');
-    expect(str(f.hypot([b(3), 4] as unknown as number[]))).toBe('5');
+    expect(str(invoke(f.hypot, b(3), 4))).toBe('5');
+    expect(str(invoke(f.hypot, [b(3), 4]))).toBe('5');
   });
 
   it('norm of a 2-D BigNumber array is the exact Frobenius norm', () => {
     const m = [
       [b(1), b(2)],
       [b(2), b(4)],
-    ] as unknown as number[][];
-    expect(str(f.norm(m))).toBe('5');
-    expect(str(f.norm(m, 'fro'))).toBe('5');
+    ];
+    expect(str(invoke(f.norm, m))).toBe('5');
+    expect(str(invoke(f.norm, m, 'fro'))).toBe('5');
   });
 
   it('norm of a Fraction vector takes the exact path, not the double one', () => {
-    const r = f.norm([new Fraction(3, 5), new Fraction(4, 5)] as unknown as number[]);
+    const r = invoke(f.norm, [new Fraction(3, 5), new Fraction(4, 5)]);
     expect(Number(r)).toBe(1);
   });
 

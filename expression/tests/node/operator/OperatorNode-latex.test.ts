@@ -38,14 +38,7 @@ const s = (n: string) => new SymbolNode(n);
 describe('OperatorNode._compile - rawArgs branch', () => {
   it('passes unevaluated node args to a rawArgs operator function', () => {
     const node = new OperatorNode('@', 'rawCollect', [c(1), c(2), c(3)]);
-    const fn = (
-      node as unknown as {
-        _compile: (
-          math: Record<string, unknown>,
-          argNames: Record<string, unknown>
-        ) => (...a: unknown[]) => unknown;
-      }
-    )._compile(math, {});
+    const fn = node._compile(math, {});
     // rawCollect returns the number of raw arg nodes
     expect(fn(new Map(), {}, undefined)).toBe(3);
   });

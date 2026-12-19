@@ -7,9 +7,9 @@ import { describe, it, expect } from 'vitest';
 import * as math from '../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const unequal = math.unequal as unknown as Fn;
-const equal = math.equal as unknown as Fn;
-const unit = math.unit as unknown as (s: string) => unknown;
+const unequal = math.unequal;
+const equal = math.equal;
+const unit = math.unit as (s: string) => unknown;
 
 describe('#975 unequal of Units', () => {
   it('is false for one quantity in two display units (mathjs: false)', () => {
@@ -33,7 +33,7 @@ describe('#975 unequal of Units', () => {
 });
 
 describe('#975 equal and unequal of Units use the tolerance of the number rows', () => {
-  const sum = (): unknown => (math.add as unknown as Fn)(unit('0.1 m'), unit('0.2 m'));
+  const sum = (): unknown => (math.add as Fn)(unit('0.1 m'), unit('0.2 m'));
   it('equal(0.3 m, 0.1 m + 0.2 m) is true (mathjs: true)', () => {
     expect(equal(unit('0.3 m'), sum())).toBe(true);
     expect(equal([unit('0.3 m')], [sum()])).toEqual([true]);

@@ -32,7 +32,7 @@ export function getWasm(): WasmModule | null {
  * `memory` plus arbitrary string-keyed kernel exports.
  */
 export interface RawWasm {
-  memory: WebAssembly.Memory;
+  memory: WasmModule['memory'];
   [k: string]: unknown;
 }
 
@@ -306,7 +306,7 @@ export function makeUnaryArrayDispatch(cfg: {
 }): (xs: Float64Array) => Float64Array {
   return (xs: Float64Array): Float64Array => {
     if (xs.length >= cfg.threshold && wasmPolicyAllows(cfg.name, xs.length)) {
-      const wasm = getWasm() as unknown as RawWasm | null;
+      const wasm = getWasm();
       if (wasm && isAsWasm(wasm)) {
         const out = withAsF64(wasm, [xs], (mod, [h]) =>
           asReadReturnedF64(mod, (mod[cfg.name] as (a: number) => number)(h))

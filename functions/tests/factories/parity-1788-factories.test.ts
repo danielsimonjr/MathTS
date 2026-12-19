@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { bignumber, mapSlices, matrix } from '../../src/index.js';
@@ -42,7 +43,7 @@ describe('mapSlices of a one-dimensional matrix (#1788)', () => {
 
 describe('the compareNatural factory orders bigints (#1788)', () => {
   const compareNatural = factoryScope.compareNatural as (x: unknown, y: unknown) => number;
-  const oracle = createOracle(oracleAll) as unknown as {
+  const oracle = createOracle(oracleAll) as {
     compareNatural(x: unknown, y: unknown): number;
   };
   const pairs: [unknown, unknown][] = [
@@ -85,12 +86,7 @@ describe('matAlgo14xDs maps with the mathjs flags (#1788)', () => {
       },
     };
     const add = (a: number, b: number): number => a + b;
-    const run = algorithm as unknown as (
-      a: typeof dense,
-      b: number,
-      callback: typeof add,
-      inverse: boolean
-    ) => unknown;
+    const run = (...args: unknown[]) => invokeRuntime(algorithm, ...args);
     expect(run(dense, 10, add, false)).toEqual([11, 12]);
     expect(run(dense, 10, add, true)).toEqual([11, 12]);
     expect(flags).toEqual([

@@ -40,15 +40,10 @@ interface Dependencies {
  */
 function coerceIndexValue(value: unknown): unknown {
   if (isBigNumber(value)) {
-    const big = value as unknown as {
-      isInteger(): boolean;
-      toNumber(): number;
-      toString(): string;
-    };
-    const n = big.toNumber();
-    if (!big.isInteger() || !Number.isSafeInteger(n)) {
+    const n = value.toNumber();
+    if (!value.isInteger() || !Number.isSafeInteger(n)) {
       throw new RangeError(
-        `Index must be an integer within the safe range, got BigNumber ${big.toString()}`
+        `Index must be an integer within the safe range, got BigNumber ${value.toString()}`
       );
     }
     return n;

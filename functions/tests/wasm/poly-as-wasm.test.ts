@@ -17,6 +17,7 @@
  * Skipped when no AS artifact is present.
  */
 
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { wasmLoader } from '../../src/wasm/WasmLoader.js';
 import {
@@ -136,7 +137,7 @@ describeIfAS('poly bridge — AssemblyScript managed dispatch (Phase 3b)', () =>
   });
 
   it('loaded the AS binary (managed runtime present, legacy pointer kernel absent)', () => {
-    const mod = wasmLoader.getModule() as unknown as Record<string, unknown>;
+    const mod = invokeMethod(wasmLoader, 'getModule') as Record<string, unknown>;
     expect(typeof mod.__new).toBe('function'); // AS managed runtime
     expect(typeof mod.array_sin_ptr).toBe('function'); // AS sentinel
     expect(typeof mod.simd_sin_array).not.toBe('function'); // not the legacy pointer binary

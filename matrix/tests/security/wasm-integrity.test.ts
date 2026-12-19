@@ -145,7 +145,7 @@ describe('matrix wasm integrity — browser code paths (process spoofed)', () =>
     stubGlobal('process', { ...process, versions: { ...process.versions, node: undefined } });
     stubGlobal(
       'fetch',
-      vi.fn(async () => ({ ok: true, json: async () => manifest }) as unknown as Response)
+      vi.fn(async () => ({ ok: true, json: async () => manifest }) as Response)
     );
     const m = await loadWasmManifest('/some/path/x.wasm');
     expect(m).toEqual(manifest);
@@ -155,7 +155,7 @@ describe('matrix wasm integrity — browser code paths (process spoofed)', () =>
     stubGlobal('process', { ...process, versions: { ...process.versions, node: undefined } });
     stubGlobal(
       'fetch',
-      vi.fn(async () => ({ ok: false }) as unknown as Response)
+      vi.fn(async () => ({ ok: false }) as Response)
     );
     const m = await loadWasmManifest('/missing/path/y.wasm');
     expect(m).toBeNull();

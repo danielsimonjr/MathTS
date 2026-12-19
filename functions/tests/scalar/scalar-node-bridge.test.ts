@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -186,14 +187,14 @@ describe('scalar-node-bridge log lowering', () => {
     if (lnNode.kind === 'call') expect(lnNode.fn).toBe('log');
     const lnExpr = scalarToNode(lnNode);
     expect(lnExpr.type).toBe('FunctionNode');
-    expect((lnExpr as unknown as { name: string }).name).toBe('log');
+    expect(Reflect.get(lnExpr, 'name')).toBe('log');
     expect(lnExpr.toTex()).toBe('\\ln\\left( x\\right)');
 
     const log10Node = scalar.call('log', x);
     expect(log10Node.kind).toBe('call');
     if (log10Node.kind === 'call') expect(log10Node.fn).toBe('log10');
     const log10Expr = scalarToNode(log10Node);
-    expect((log10Expr as unknown as { name: string }).name).toBe('log10');
+    expect(Reflect.get(log10Expr, 'name')).toBe('log10');
     expect(log10Expr.toTex()).toBe('\\log_{10}\\left( x\\right)');
   });
 
@@ -236,7 +237,7 @@ describe('scalar-node-bridge unary minus and parentheses', () => {
   it('scalar number -5 is ConstantNode not unaryMinus', () => {
     const n = scalarToNode(scalar.number(-5));
     expect(n.type).toBe('ConstantNode');
-    expect((n as unknown as { value: number }).value).toBe(-5);
+    expect(Reflect.get(n, 'value')).toBe(-5);
   });
 
   it('does not cancel --x', () => {
@@ -644,7 +645,7 @@ describe('scalar-node-bridge -0 and NaN round-trip', () => {
     for (const v of [-0, NaN] as const) {
       const back = nodeToScalar(scalarToNode(scalar.number(v)));
       expect(back.kind).toBe('number');
-      expect(Object.is((back as { value: number }).value, v)).toBe(true);
+      expect(Object.is(Reflect.get(back, 'value'), v)).toBe(true);
     }
   });
 });
@@ -652,7 +653,7 @@ describe('scalar-node-bridge -0 and NaN round-trip', () => {
 describe('scalar-node-bridge mutation sanity', () => {
   it('changing subtract fn to add would break one-arg minus negation', () => {
     const t = scalar.op('-', [scalar.symbol('x')]);
-    const node = scalarToNode(t) as unknown as { fn: string };
+    const node = invokeRuntime(scalarToNode, t) as { fn: string };
     expect(node.fn).toBe('subtract');
     expect(evaluateScalar(t, { x: 3 })).toBe(-3);
   });
@@ -660,6 +661,6 @@ describe('scalar-node-bridge mutation sanity', () => {
   it('double SCALAR_FUNCTION_LOWERING would mis-name log', () => {
     const natural = scalar.call('ln', scalar.symbol('x'));
     expect(scalarToNode(natural).toTex()).toContain('\\ln');
-    expect((scalarToNode(natural) as unknown as { name: string }).name).toBe('log');
+    expect((invokeRuntime(scalarToNode, natural) as { name: string }).name).toBe('log');
   });
 });

@@ -5,7 +5,7 @@ import { evaluate, multiply } from '../../../../dist/index.js';
 function verifyProduct(a: DenseMatrix, b: DenseMatrix, expected: DenseMatrix) {
   for (const result of [multiply(a, b), evaluate('a * b', { a, b })]) {
     expect(result).toBeInstanceOf(DenseMatrix);
-    const matrix = result as unknown as DenseMatrix;
+    const matrix = result as DenseMatrix;
     expect([matrix.rows, matrix.cols]).toEqual([expected.rows, expected.cols]);
     expect(matrix.toArray()).toEqual(expected.toArray());
   }

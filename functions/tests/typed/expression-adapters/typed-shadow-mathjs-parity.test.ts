@@ -2,12 +2,13 @@
  * #1034: typed functions that evaluate puts in scope give the mathjs 15 result on a nested
  * array, a matrix, a vector and a scalar. The expected values come from mathjs 15.2.0.
  */
+import { invokeMethod } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as T from '../../../src/typed/expression-eval-barrel.js';
 import { matrix } from '../../../src/index.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
-const f = T as unknown as Record<string, (...a: unknown[]) => unknown>;
+const f = T;
 const N = (): number[][] => [
   [1, 2],
   [3, 4],
@@ -130,7 +131,7 @@ describe('random and pickRandom', () => {
   });
   it('pickRandom picks one entry of a nested array or a matrix', () => {
     expect([1, 2, 3, 4]).toContain(f.pickRandom(N()));
-    expect([1, 2, 3, 4]).toContain(f.pickRandom(D()));
+    expect([1, 2, 3, 4]).toContain(invokeMethod(f, 'pickRandom', D()));
     expect((f.pickRandom(N(), 3) as number[]).every((x) => typeof x === 'number')).toBe(true);
   });
 });

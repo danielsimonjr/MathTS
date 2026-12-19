@@ -3,8 +3,10 @@
  * Bun test runner for compat.
  *
  * The runner puts the test files into batches (`bun-test-batches.mjs`) and starts one
- * `bun test` process per batch. All processes run at the same time. `COMPAT_TEST_BATCHES`
- * sets the number of batches; a value of 1 gives one process for all files.
+ * `bun test` process per batch. `COMPAT_TEST_BATCHES` sets the number of batches;
+ * `COMPAT_TEST_CONCURRENCY` caps how many processes run at once. Under `--coverage`, the
+ * runner defaults to smaller batches with bounded concurrency so per-process isolated VM
+ * and coverage memory stays bounded.
  *
  * `tests/dispatch/unary-and-numeric/unary-fast-path.test.ts` always gets its own process: `mock.module('@danielsimonjr/mathts-functions')`
  * must install before the shims load, and the other suites import the real package at top
@@ -33,9 +35,15 @@ import { fileURLToPath } from 'node:url';
 import {
   assignBatches,
   parseBatchCount,
+  parseConcurrency,
+  runWithConcurrency,
   parseBunSummary,
   combineSummaries,
   BATCHES_ENV,
+  CONCURRENCY_ENV,
+  DEFAULT_BATCHES,
+  DEFAULT_COVERAGE_BATCHES,
+  DEFAULT_COVERAGE_CONCURRENCY,
 } from './bun-test-batches.mjs';
 import { mergeLcov } from './lcov-merge.mjs';
 
@@ -92,7 +100,10 @@ function runBatch(paths, coverageDir) {
 }
 
 async function main() {
-  const count = parseBatchCount(process.env[BATCHES_ENV]);
+  const count = parseBatchCount(
+    process.env[BATCHES_ENV],
+    hasCoverage ? DEFAULT_COVERAGE_BATCHES : DEFAULT_BATCHES
+  );
   const weights = JSON.parse(readFileSync(weightsPath, 'utf8')).weights;
   const batches = assignBatches(walk(testsDir), count, weights);
 
@@ -110,8 +121,13 @@ async function main() {
     { label: 'unary-fast-path (own process)', paths: [relative(root, unary)], cov: null },
   ];
 
+  const concurrency = parseConcurrency(
+    process.env[CONCURRENCY_ENV],
+    hasCoverage ? DEFAULT_COVERAGE_CONCURRENCY : jobs.length
+  );
+
   const started = Date.now();
-  const results = await Promise.all(jobs.map((j) => runBatch(j.paths, j.cov)));
+  const results = await runWithConcurrency(jobs, concurrency, (j) => runBatch(j.paths, j.cov));
 
   const summaries = [];
   let exitCode = 0;
@@ -130,11 +146,11 @@ async function main() {
     }
   });
   console.log(combineSummaries(summaries));
-  console.log(`bun-test: ${jobs.length} processes, ${((Date.now() - started) / 1000).toFixed(1)}s`);
+  console.log(
+    `bun-test: ${jobs.length} processes (concurrency ${concurrency}), ${((Date.now() - started) / 1000).toFixed(1)}s`
+  );
 
   if (hasCoverage) {
-    // A failed test does not stop the merge: one `bun test` process also writes its report
-    // when a test fails. A missing batch report fails the run.
     const files = covDirs.map((d) => join(/** @type {string} */ (d), 'lcov.info'));
     const missing = files.filter((f) => !existsSync(f));
     if (missing.length > 0) {
@@ -147,7 +163,6 @@ async function main() {
       writeFileSync(join(coverageRoot, 'lcov.info'), mergeLcov(reports));
       console.log(`bun-test: merged ${reports.length} lcov reports into coverage/lcov.info`);
     }
-    // Codecov reads every lcov file under the checkout, so no batch report may stay.
     rmSync(batchCoverageRoot, { recursive: true, force: true });
   }
   process.exitCode = exitCode;

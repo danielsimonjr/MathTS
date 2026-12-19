@@ -6,6 +6,7 @@
  *
  * The pool must be ready: the tests fail, and do not skip, when it is not.
  */
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import * as fns from '../../../src/index.js';
@@ -34,7 +35,7 @@ function mismatches(a: ArrayLike<number>, b: ArrayLike<number>): number {
 }
 
 type Call = (x: Float64Array) => unknown;
-const fn = (name: string) => (fns as unknown as Record<string, (...a: unknown[]) => unknown>)[name];
+const fn = (name: string) => Reflect.get(fns, name);
 
 // name -> [kernel parameters, sync call, data]
 const PLAIN = (name: string, x: Float64Array): [number[], Call, Float64Array] => [
@@ -158,7 +159,7 @@ describe('workerKernel', () => {
   it('refuses an unknown name, too many parameters and a non-number parameter', () => {
     expect(() => workerKernel('nope')).toThrow(/unknown kernel "nope"/);
     expect(() => workerKernel('erfc', 1)).toThrow(/takes 0 parameters, got 1/);
-    expect(() => workerKernel('besselK', '1); evil(' as unknown as number)).toThrow(TypeError);
+    expect(() => invokeRuntime(workerKernel, 'besselK', '1); evil(')).toThrow(TypeError);
   });
 
   it('refuses too few parameters', () => {

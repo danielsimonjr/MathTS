@@ -1,3 +1,4 @@
+import { invoke } from '../../arithmetic/runtime-dispatch.js';
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as math from '../../../src/index.js';
@@ -123,7 +124,7 @@ describe.each(['dense', 'sparse'] as const)('%s concrete matrix conversions', (f
     const x = format === 'dense' ? d : SparseMatrix.fromDense(d);
     for (const result of [
       math.sparse(x),
-      math.evaluate('sparse(x)', { x }) as unknown as SparseMatrix,
+      invoke(math.evaluate, 'sparse(x)', { x }) as SparseMatrix,
     ]) {
       expect(result).toBeInstanceOf(SparseMatrix);
       expect(result).not.toBe(x);
@@ -146,7 +147,7 @@ it('sparse preserves the concrete row orientation of flat and nested vectors', (
     // scipy.sparse.csr_matrix treats a flat vector as a row, including the empty vector.
     for (const result of [
       math.sparse(x),
-      math.evaluate('sparse(x)', { x }) as unknown as SparseMatrix,
+      invoke(math.evaluate, 'sparse(x)', { x }) as SparseMatrix,
     ]) {
       expect([result.rows, result.cols]).toEqual([1, x.cols]);
       expect(result.toArray()).toEqual(x.toArray());

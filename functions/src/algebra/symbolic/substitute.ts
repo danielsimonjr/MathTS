@@ -10,11 +10,11 @@ interface SubstituteDependencies {
 }
 
 const name = 'substitute';
-const dependencies = ['typed', 'parse', 'resolve', 'simplifyConstant'] as const;
+const dependencies = ['typed', 'parse', 'resolve', 'simplifyConstant'];
 
 export const createSubstitute = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ typed, parse, resolve, simplifyConstant }: SubstituteDependencies) => {
     function normalizeScope(scope: Record<string, unknown>): Record<string, unknown> {
       const out: Record<string, unknown> = {};

@@ -30,7 +30,7 @@ import { buildSparseCscFromEntries } from '../../../src/matrix-functions/builder
 
 type MatrixLike = { size(): number[]; subset(index: unknown): unknown; valueOf?: () => unknown };
 type TestMatrixCtor = (data: unknown[][]) => MatrixLike;
-const passThroughCtor: TestMatrixCtor = ((data: unknown[][]) => data) as unknown as TestMatrixCtor;
+const passThroughCtor = (data: unknown[][]) => data;
 const dummyCtor: TestMatrixCtor = () => ({ size: () => [1, 1], subset: () => 0 });
 
 function splitSeed(baseSeed: number, k: number): number {
@@ -159,9 +159,9 @@ describe('clone batch7 pin — column/row slice (slice2d)', () => {
         return 0;
       },
     };
-    slice2d(value, 1, 2, passThroughCtor, FakeIndex, rangeFn);
+    Reflect.apply(slice2d, undefined, [value, 1, 2, passThroughCtor, FakeIndex, rangeFn]);
     expect((seen as FakeIndex).args).toEqual([{ start: 0, end: 3 }, [2]]);
-    slice2d(value, 0, 1, passThroughCtor, FakeIndex, rangeFn);
+    Reflect.apply(slice2d, undefined, [value, 0, 1, passThroughCtor, FakeIndex, rangeFn]);
     expect((seen as FakeIndex).args).toEqual([[1], { start: 0, end: 5 }]);
   });
 
@@ -202,23 +202,41 @@ describe('clone batch7 pin — column/row slice (slice2d)', () => {
     }
     Object.defineProperty(FakeMatrix.prototype, 'isMatrix', { value: true });
     const wrapped: unknown[][][] = [];
-    const wrap: TestMatrixCtor = ((data: unknown[][]) => {
+    const wrap = (data: unknown[][]) => {
       wrapped.push(data);
       return data;
-    }) as unknown as TestMatrixCtor;
+    };
     const matrixResult = new FakeMatrix();
     const asMatrix: MatrixLike = {
       size: () => [2, 2],
       subset: () => matrixResult,
     };
-    expect(slice2d(asMatrix, 1, 0, wrap, FakeIndex, (a, b) => ({ a, b }))).toBe(matrixResult);
+    expect(
+      Reflect.apply(slice2d, undefined, [
+        asMatrix,
+        1,
+        0,
+        wrap,
+        FakeIndex,
+        (a: number, b: number) => ({ a, b }),
+      ])
+    ).toBe(matrixResult);
     expect(wrapped).toEqual([]);
 
     const asScalar: MatrixLike = {
       size: () => [2, 2],
       subset: () => 4,
     };
-    expect(slice2d(asScalar, 1, 1, wrap, FakeIndex, (a, b) => ({ a, b }))).toEqual([[4]]);
+    expect(
+      Reflect.apply(slice2d, undefined, [
+        asScalar,
+        1,
+        1,
+        wrap,
+        FakeIndex,
+        (a: number, b: number) => ({ a, b }),
+      ])
+    ).toEqual([[4]]);
     expect(wrapped).toEqual([[[4]]]);
   });
 });

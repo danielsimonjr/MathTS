@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { expect, it } from 'vitest';
 import { evaluate, multiply, qr, runWithConfig, sparse } from '../../../dist/index.js';
 
@@ -18,9 +19,9 @@ it('reconstructs integral entries beyond binary64 precision', () => {
 });
 
 it('factors the rectangular documentation example under bigint literals', () => {
-  const result = runWithConfig({ number: 'bigint' }, () =>
+  const result = invokeRuntime(runWithConfig, { number: 'bigint' }, () =>
     evaluate('qr([[1,-1,4],[1,4,-2],[1,4,2],[1,-1,0]])')
-  ) as unknown as Factors;
+  ) as Factors;
   expect(
     result.R.toArray()
       .slice(0, 3)

@@ -115,17 +115,14 @@ describe('#1877 display unit of a product or quotient', () => {
   });
 
   it('a unit system set with setUnitSystem picks only from that system', () => {
-    const U = u('1 m').constructor as unknown as {
-      getUnitSystem(): string;
-      setUnitSystem(name: string): void;
-    };
+    const U = u('1 m').constructor;
     const before = U.getUnitSystem();
     U.setUnitSystem('cgs');
     try {
       // 2 N * 3 m = 6 J = 6e7 erg, printed with the best prefix of erg.
       expect(String(multiply(u('2 N'), u('3 m')))).toBe('60 Merg');
     } finally {
-      U.setUnitSystem(before);
+      Reflect.apply(U.setUnitSystem, U, [before]);
     }
   });
 
@@ -134,7 +131,7 @@ describe('#1877 display unit of a product or quotient', () => {
     for (let i = 0; i < 2000; i++) q = multiply(q, 1.001) as U;
     // 1.001^2000 has a 6000-digit denominator exactly: the stored exact quantity stays below
     // 2^1024 (or is dropped), so the work per product does not grow with the chain.
-    const exact = (q as unknown as { _exactSI?: { num: bigint; den: bigint } })._exactSI;
+    const exact = (q as { _exactSI?: { num: bigint; den: bigint } })._exactSI;
     if (exact !== undefined) expect(exact.den <= 1n << 1024n).toBe(true);
     expect((q.toNumeric('m') as number) / 1.001 ** 2000).toBeCloseTo(1, 10);
   });
@@ -194,7 +191,7 @@ describe('#1877 units with Fraction, BigNumber, bigint and Complex values', () =
   });
 
   it('a bigint-valued core Unit is held exactly (as a Fraction) and every member works', () => {
-    const q = new CoreUnit(3n as unknown as number, 'cm');
+    const q = Reflect.construct(CoreUnit, [3n, 'cm']);
     expect(q.value).toBeInstanceOf(Fraction);
     expect(q.toString()).toBe('3 cm');
     expect(String(q.toNumeric('mm'))).toBe('30');

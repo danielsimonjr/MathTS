@@ -226,7 +226,7 @@ export function matrixRows(name: string, A: unknown): unknown[][] {
     // no matrix argument. The size [0] (`matrix([])`) is the 0 x 0 matrix.
     const size = collectionSize(A);
     if (size.length === 2 || (size.length === 1 && size[0] === 0)) {
-      return (A as unknown as { toArray(): unknown[][] }).toArray();
+      return (A as { toArray(): unknown[][] }).toArray();
     }
   }
   throw new TypeError(

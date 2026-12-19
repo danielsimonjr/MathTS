@@ -1,3 +1,4 @@
+import type { VectorSignatures } from '../shared/vector-transform.js';
 /**
  * numpy.fft-style helpers built on top of the package's own exported `fft`/`ifft`
  * (the typed-function factories in `../matrix-functions/spectral/fft.ts` / `../matrix-functions/spectral/ifft.ts`, wired
@@ -85,7 +86,7 @@ function unwrapInput(fn: string, x: unknown): unknown[] {
   const boxed = boxedOfNative(x);
   const data = isMatrix(boxed) ? (boxed as { valueOf(): unknown }).valueOf() : boxed;
   if (ArrayBuffer.isView(data) && !(data instanceof DataView)) {
-    return Array.from(data as unknown as ArrayLike<number>);
+    return Array.from(data as ArrayBufferView & ArrayLike<unknown>);
   }
   if (!Array.isArray(data)) {
     throw new TypeError(`${fn}: expected an array or Matrix (got ${typeof data})`);
@@ -203,7 +204,7 @@ function spectrumShift(name: string, roll: (data: unknown[]) => unknown[]) {
       ? sparseOfSize(shifted as unknown[][], dims)
       : denseOfSize(shifted, dims);
   }
-  return mathTyped(name, { any: shift }) as unknown as typeof shift;
+  return mathTyped<VectorSignatures<unknown[]>>(name, { any: shift }) as typeof shift;
 }
 
 /** Move zero frequency to the center along every axis, retaining a matrix's shape and storage. */

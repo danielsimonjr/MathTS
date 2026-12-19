@@ -13,11 +13,11 @@ import * as F from '../../../src/index.js';
 import { create, all } from '../../../../compat/src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const round = F.round as unknown as Fn;
-const matrix = F.matrix as unknown as Fn;
-const sparse = F.sparse as unknown as Fn;
-const bignumber = F.bignumber as unknown as Fn;
-const compat = create(all) as unknown as Record<'round' | 'evaluate', Fn>;
+const round = F.round as Fn;
+const matrix = F.matrix as Fn;
+const sparse = F.sparse as Fn;
+const bignumber = F.bignumber as Fn;
+const compat = create(all) as Record<'round' | 'evaluate', Fn>;
 
 /** A leaf as text that keeps the sign of zero and the numeric type. */
 function leaf(v: unknown): string {
@@ -80,7 +80,7 @@ describe('round(collection, n) maps the scalar rows over the leaves (#996, M8)',
               [0, -2.675],
             ]),
             2
-          ) as unknown as {
+          ) as {
             toArray(): unknown;
           }
         ).toArray()
@@ -106,7 +106,7 @@ describe('round(collection, n) maps the scalar rows over the leaves (#996, M8)',
       v !== null && typeof v === 'object' && 'toArray' in v
         ? (v as { toArray(): unknown }).toArray()
         : v;
-    same(entries((F.evaluate as unknown as Fn)(expr)), entries(mathjs.evaluate(expr)));
+    same(entries((F.evaluate as Fn)(expr)), entries(mathjs.evaluate(expr)));
     same(entries(compat.evaluate(expr)), entries(mathjs.evaluate(expr)));
   });
 

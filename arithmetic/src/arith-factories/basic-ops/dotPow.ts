@@ -1,8 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
-  type ElementwiseOperation,
   createMatAlgo03xDSf,
   createMatAlgo07xSSf,
   createMatAlgo12xSfs,
@@ -37,7 +36,7 @@ export const createDotPow = /* #__PURE__ */ factory(
     const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
       typed,
       matrix,
-    });
+    }) as MatrixSuite;
 
     const powScalarSignatures: Record<string, TypedFunction> = {};
     for (const signature in pow.signatures) {
@@ -75,11 +74,11 @@ export const createDotPow = /* #__PURE__ */ factory(
     return typed(
       name,
       matrixAlgorithmSuite({
-        elop: powScalar as unknown as ElementwiseOperation,
-        SS: matAlgo07xSSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-        sS: matAlgo12xSfs as unknown as AlgorithmFunction,
+        elop: powScalar,
+        SS: matAlgo07xSSf,
+        DS: matAlgo03xDSf,
+        Ss: matAlgo12xSfs,
+        sS: matAlgo12xSfs,
       })
     ) as TypedFunction;
   }

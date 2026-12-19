@@ -1422,7 +1422,7 @@ function selectedMatrixFromVectors(
   return factory(base.fn, base.dependencies, (deps: Record<string, unknown>) => {
     const typed = deps.typed as TypedBuilder;
     const matrix = deps.matrix as (data: unknown) => unknown;
-    const construct = base(deps) as unknown as {
+    const construct = base(deps) as ReturnType<typeof base> & {
       signatures: { '...any': (vectors: unknown[]) => unknown };
     };
     const assemble = construct.signatures['...any'];
@@ -2253,7 +2253,8 @@ export const factory_compatBridge = {
     name: string,
     value: 0 | 1,
     normalize: NonNullable<Parameters<typeof createZerosAndOnes>[3]>,
-    scope = factoryScope as unknown as Parameters<typeof createZerosAndOnes>[2]
+    scope: Parameters<typeof createZerosAndOnes>[2] = factoryScope as typeof factoryScope &
+      Parameters<typeof createZerosAndOnes>[2]
   ) => createZerosAndOnes(name, value, scope, normalize),
   unscaledDet,
   rungeKuttaTableau,

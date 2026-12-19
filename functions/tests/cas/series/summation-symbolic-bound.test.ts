@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { summation, symbolicProduct } from '../../../src/index.js';
 
@@ -9,7 +10,7 @@ describe('summation — finite numeric bounds only', () => {
     expect(summation('k^2', 'k', 1, 5)).toBe(55);
   });
   it('throws (not 0) on a symbolic upper bound', () => {
-    expect(() => summation('k', 'k', 1, 'n' as unknown as number)).toThrow(
+    expect(() => invokeRuntime(summation, 'k', 'k', 1, 'n')).toThrow(
       /symbolic|finite|not supported/i
     );
   });
@@ -20,7 +21,7 @@ describe('symbolicProduct — finite numeric bounds only', () => {
     expect(symbolicProduct('k', 'k', 1, 5)).toBe(120);
   });
   it('throws (not 1) on a symbolic upper bound', () => {
-    expect(() => symbolicProduct('k', 'k', 1, 'n' as unknown as number)).toThrow(
+    expect(() => invokeRuntime(symbolicProduct, 'k', 'k', 1, 'n')).toThrow(
       /symbolic|finite|not supported/i
     );
   });
