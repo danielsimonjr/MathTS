@@ -18,63 +18,7 @@
 import { rectangularArraySize } from './operations/array-shape.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import type { TypedFunction } from '@danielsimonjr/mathts-core';
-import { computePool as importedPool, type ParallelResult } from '@danielsimonjr/mathts-parallel';
-
-// Type assertion to work around TypeScript module resolution issue
-// The ComputePool class has all these methods but TypeScript can't resolve them
-// through the monorepo symlink. This is a known issue with TypeScript + npm workspaces.
-interface ComputePoolAPI {
-  initialize(): Promise<void>;
-  terminate(force?: boolean): Promise<void>;
-  sum(data: Float64Array): Promise<ParallelResult<number>>;
-  mean(data: Float64Array): Promise<ParallelResult<number>>;
-  min(data: Float64Array): Promise<ParallelResult<number>>;
-  max(data: Float64Array): Promise<ParallelResult<number>>;
-  variance(
-    data: Float64Array
-  ): Promise<ParallelResult<{ mean: number; variance: number; std: number }>>;
-  std(data: Float64Array): Promise<ParallelResult<number>>;
-  norm(data: Float64Array): Promise<ParallelResult<number>>;
-  distance(a: Float64Array, b: Float64Array): Promise<ParallelResult<number>>;
-  histogram(
-    data: Float64Array,
-    bins: number,
-    min?: number,
-    max?: number
-  ): Promise<ParallelResult<number[]>>;
-  abs(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  sqrt(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  square(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  exp(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  log(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  sin(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  cos(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  tan(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  negate(data: Float64Array): Promise<ParallelResult<Float64Array>>;
-  matmul(
-    a: Float64Array,
-    aRows: number,
-    aCols: number,
-    b: Float64Array,
-    bCols: number
-  ): Promise<ParallelResult<Float64Array>>;
-  matvec(
-    matrix: Float64Array,
-    rows: number,
-    cols: number,
-    vector: Float64Array
-  ): Promise<ParallelResult<Float64Array>>;
-  outer(a: Float64Array, b: Float64Array): Promise<ParallelResult<Float64Array>>;
-  transpose(data: Float64Array, rows: number, cols: number): Promise<ParallelResult<Float64Array>>;
-  add(a: Float64Array, b: Float64Array): Promise<ParallelResult<Float64Array>>;
-  subtract(a: Float64Array, b: Float64Array): Promise<ParallelResult<Float64Array>>;
-  scale(data: Float64Array, scalar: number): Promise<ParallelResult<Float64Array>>;
-  dot(a: Float64Array, b: Float64Array): Promise<ParallelResult<number>>;
-  multiply(a: Float64Array, b: Float64Array): Promise<ParallelResult<Float64Array>>;
-  divide(a: Float64Array, b: Float64Array): Promise<ParallelResult<Float64Array>>;
-}
-
-const computePool = importedPool as unknown as ComputePoolAPI;
+import { computePool, type ParallelResult } from '@danielsimonjr/mathts-parallel';
 
 // Wrapper functions that use computePool directly
 // These provide the same interface as the parallel* convenience functions

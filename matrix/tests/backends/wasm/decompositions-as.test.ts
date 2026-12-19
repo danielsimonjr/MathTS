@@ -77,7 +77,6 @@ function applyPermutation(a: DenseMatrix, perm: Int32Array): DenseMatrix {
 }
 
 /** The backend's private module slot (the AS instance exports, or null). */
-type ModuleSlot = { wasmModule: Record<string, unknown> | null };
 
 /** The five AS decomposition exports this suite covers. */
 const DECOMPOSITION_EXPORTS = [
@@ -100,14 +99,13 @@ async function countAsCalls<T>(
   names: string[],
   body: () => Promise<T>
 ): Promise<{ result: T; counts: Record<string, number> }> {
-  const slot = backend as unknown as ModuleSlot;
-  const real = slot.wasmModule;
+  const real = backend['wasmModule'];
   const counts: Record<string, number> = {};
   for (const n of names) counts[n] = 0;
   if (!real) return { result: await body(), counts };
   const clone: Record<string, unknown> = {};
   for (const key of Object.getOwnPropertyNames(real)) {
-    const value = real[key];
+    const value: unknown = Reflect.get(real, key);
     if (names.includes(key) && typeof value === 'function') {
       const fn = value as (...a: unknown[]) => unknown;
       clone[key] = (...args: unknown[]) => {
@@ -118,11 +116,11 @@ async function countAsCalls<T>(
       clone[key] = value;
     }
   }
-  slot.wasmModule = clone;
+  Object.assign(backend, { wasmModule: clone });
   try {
     return { result: await body(), counts };
   } finally {
-    slot.wasmModule = real;
+    backend['wasmModule'] = real;
   }
 }
 
@@ -137,14 +135,14 @@ describe('AS WASM decomposition kernels', () => {
   });
 
   it('initialize() loaded the AS module with all five decomposition exports', () => {
-    const mod = (backend as unknown as ModuleSlot).wasmModule;
+    const mod = backend['wasmModule'];
     expect(
       mod,
       'WASMBackend.initialize() fell back to JS: the AS binary did not load. The build ' +
         'guarantees matrix/dist/wasm/mathts-as.wasm — run `bun run build` from the repo root.'
     ).not.toBeNull();
     for (const name of DECOMPOSITION_EXPORTS) {
-      expect(typeof mod?.[name], `${name} exported by the AS binary`).toBe('function');
+      expect(typeof Reflect.get(mod!, name), `${name} exported by the AS binary`).toBe('function');
     }
   });
 

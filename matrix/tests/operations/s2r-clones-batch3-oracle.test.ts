@@ -169,7 +169,7 @@ describe('S2R batch3 — ParallelBackend binary ops (G53 oracle)', () => {
       },
     };
     const pb = new ParallelBackend({
-      pool: stub as unknown as ComputePool,
+      pool: Object.assign(new ComputePool(), stub),
       parallelThreshold: 0,
     });
     await pb.initialize();

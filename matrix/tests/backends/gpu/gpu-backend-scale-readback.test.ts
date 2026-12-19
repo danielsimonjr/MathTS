@@ -11,7 +11,7 @@ import { GPUBackend } from '../../../src/backends/gpu/GPUBackend.js';
 describe('GPUBackend.scale readback size', () => {
   it('returns one element per input element for a non-power-of-two size', async () => {
     const backend = new GPUBackend();
-    Object.assign(backend as unknown as Record<string, unknown>, {
+    Object.assign(backend, {
       _status: 'ready',
       context: {
         writeBuffer: () => {},

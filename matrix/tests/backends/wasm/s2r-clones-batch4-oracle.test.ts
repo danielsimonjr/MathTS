@@ -44,26 +44,11 @@ describe('S2R batch4 — WASMBackend AS headers (G54 oracle)', () => {
   });
 
   it('pooled f64 and fresh i32 headers match n<<3 / n<<2 layout', () => {
-    type BackendPriv = {
-      wasmModule: {
-        memory: WebAssembly.Memory;
-      };
-      allocCache: {
-        acquire: (
-          m: unknown,
-          len: number
-        ) => { headerPtr: number; bufferPtr: number; length: number };
-        release: (alloc: { headerPtr: number; bufferPtr: number; length: number }) => void;
-      };
-      int32Cache: {
-        acquire: (
-          m: unknown,
-          len: number
-        ) => { headerPtr: number; bufferPtr: number; length: number };
-        release: (alloc: { headerPtr: number; bufferPtr: number; length: number }) => void;
-      };
+    const priv = {
+      wasmModule: backend['wasmModule']!,
+      allocCache: backend['allocCache'],
+      int32Cache: backend['int32Cache'],
     };
-    const priv = backend as unknown as BackendPriv;
     const mod = priv.wasmModule;
     expect(mod).toBeTruthy();
 

@@ -2,7 +2,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { setDeterministic } from '@danielsimonjr/mathts-core';
 import { BackendManager } from '../../src/backends/BackendManager.js';
 
-afterEach(() => setDeterministic(false));
+import { backendRegistry } from '../../src/backends/Backend.js';
+
+const originalHints = backendRegistry.getHints();
+afterEach(() => {
+  backendRegistry.setHints(originalHints);
+  setDeterministic(false);
+});
 
 describe('BackendManager in deterministic mode', () => {
   it('selects JS even when WASM is preferred', async () => {

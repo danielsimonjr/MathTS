@@ -156,7 +156,7 @@ function scaledPivotProduct(lu: Float64Array, n: number): number {
  * matrix backend actually calls. Anything else lives behind a cast at the
  * call site, but the typed surface here keeps the hot paths honest.
  */
-interface AsModule {
+type AsModule = {
   // Managed runtime
   __new: (size: number, id: number) => number;
   __pin: (ptr: number) => number;
@@ -199,7 +199,7 @@ interface AsModule {
   matrix_cholesky?: (aHdr: number, n: number, lOutHdr: number) => number;
   matrix_inverse?: (aHdr: number, n: number, resultHdr: number, workHdr: number) => number;
   matrix_determinant?: (aHdr: number, n: number, workHdr: number) => number;
-}
+};
 
 import {
   AS_F64_ALIGN_SHIFT,
@@ -274,12 +274,10 @@ class AsAllocCache {
   }
 }
 
-type AsTypedArrayCtor = Float64ArrayConstructor | Int32ArrayConstructor;
-
 function allocHeader<T extends Float64Array | Int32Array>(
   module: AsModule,
   length: number,
-  opts: { shift: number; typeId: number; Ctor: AsTypedArrayCtor }
+  opts: { shift: number; typeId: number; Ctor: new (b: ArrayBuffer, o: number, l: number) => T }
 ): { headerPtr: number; bufferPtr: number; view: T; length: number } {
   const byteLength = length << opts.shift;
   const { headerPtr, bufferPtr, view } = allocAsTypedView(
@@ -287,7 +285,7 @@ function allocHeader<T extends Float64Array | Int32Array>(
     byteLength,
     length,
     opts.typeId,
-    opts.Ctor as unknown as new (b: ArrayBuffer, o: number, l: number) => T
+    opts.Ctor
   );
   return { headerPtr, bufferPtr, view, length };
 }
@@ -527,7 +525,7 @@ export class WASMBackend implements MatrixBackend {
         instance = await WebAssembly.instantiate(module, imports);
       }
     }
-    return guardWasmAborts(instance.exports, AS_ABORT_TEXT) as unknown as AsModule;
+    return guardWasmAborts(instance.exports, AS_ABORT_TEXT) as AsModule;
   }
 
   /**

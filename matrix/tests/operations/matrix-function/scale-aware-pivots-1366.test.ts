@@ -8,7 +8,7 @@ const js = new WASMBackend();
 
 beforeAll(async () => {
   await as.initialize();
-  expect((as as unknown as { wasmModule: unknown }).wasmModule).toBeTruthy();
+  expect(as['wasmModule']).toBeTruthy();
 });
 
 describe('scale-aware matrix operations (#1366)', () => {

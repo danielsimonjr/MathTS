@@ -35,7 +35,10 @@ interface QRResult {
 /** Dependencies for createComplexEigs */
 interface Dependencies {
   addScalar: (a: Scalar, b: Scalar) => Scalar;
-  subtract: (a: Scalar | Scalar[], b: Scalar | Scalar[]) => Scalar | Scalar[];
+  subtract: (
+    a: Scalar | Scalar[] | Scalar[][],
+    b: Scalar | Scalar[] | Scalar[][]
+  ) => Scalar | Scalar[] | Scalar[][];
   flatten: <T>(arr: T[][] | T[]) => T[];
   multiply: (
     a: Scalar | Scalar[] | Scalar[][],
@@ -753,10 +756,7 @@ export function createComplexEigs({
     for (let i = 0; i < len; i++) {
       const lambda = uniqueValues[i];
       // the characteristic matrix
-      const T = subtract(
-        U as unknown as Scalar[],
-        multiply(lambda, E) as unknown as Scalar[]
-      ) as unknown as Scalar[][];
+      const T = subtract(U, multiply(lambda, E)) as Scalar[][];
 
       // The null space does not change when a row is divided by a number, so
       // give it a diagonal of exact zeros (where U_jj matches lambda, relative
@@ -1248,13 +1248,7 @@ export function createComplexEigs({
     for (let w of orthog) {
       w = reshape(w, vectorShape); // make sure this is just a vector computation
       // v := v - (w, v)/|w|^2 w
-      v = subtract(
-        v as unknown as Scalar[],
-        multiply(
-          divideScalar(dot(w, v), dot(w, w)),
-          w as unknown as Scalar[][]
-        ) as unknown as Scalar[]
-      ) as unknown as Scalar[];
+      v = subtract(v, multiply(divideScalar(dot(w, v), dot(w, w)), w)) as Scalar[];
     }
 
     return v;
@@ -1281,10 +1275,7 @@ export function createComplexEigs({
 
     const magnitude = norm(v);
     const denominator = big && typeof magnitude === 'number' ? bignumber(magnitude) : magnitude;
-    return multiply(
-      divideScalar(one, denominator),
-      v as unknown as Scalar[][]
-    ) as unknown as Scalar[];
+    return multiply(divideScalar(one, denominator), v) as Scalar[];
   }
 
   return complexEigs;

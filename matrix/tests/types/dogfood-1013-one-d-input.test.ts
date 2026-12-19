@@ -44,7 +44,7 @@ describe('#1013 and #1310 a rank-1 DenseMatrix uses 1 x n storage', () => {
   });
 
   it('a non-number element of a 1-D array throws', () => {
-    expect(() => DenseMatrix.fromArray([1, 'a'] as unknown as number[])).toThrow(/numbers/);
+    expect(() => Reflect.apply(DenseMatrix.fromArray, DenseMatrix, [[1, 'a']])).toThrow(/numbers/);
   });
 
   it('an empty array still throws', () => {
@@ -53,8 +53,8 @@ describe('#1013 and #1310 a rank-1 DenseMatrix uses 1 x n storage', () => {
   });
 
   it('a mix of rows and values throws a rectangular error', () => {
-    expect(() => new DenseMatrix([1, [2]] as unknown as number[][])).toThrow(/rectangular/);
-    expect(() => new DenseMatrix([[1], 2] as unknown as number[][])).toThrow(/rectangular/);
+    expect(() => Reflect.construct(DenseMatrix, [[1, [2]]])).toThrow(/rectangular/);
+    expect(() => Reflect.construct(DenseMatrix, [[[1], 2]])).toThrow(/rectangular/);
   });
 
   it('a 2-D array is unchanged', () => {
