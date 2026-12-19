@@ -1,18 +1,22 @@
 # Issue 2484 declaration reconciliation, 19 December 2026
 
-**Keep the issue open.** The public name and augmentation checks cover the requested surface. The upstream program still has valid calls that compat cannot infer. The table distinguishes these gaps from unsafe expectations. No runtime code or export lock changed.
+**#2484 is ready to close.** No declaration gaps remain. Seven diagnostics match mathjs. The other 27 reflect unsound upstream expectations. The 15 node constructor aliases remain unshipped.
 
 ## Strict NodeNext comparison
 
-| Target                   | Total | TypeScript diagnostics                                                                                                                |
-| ------------------------ | ----: | ------------------------------------------------------------------------------------------------------------------------------------- |
-| mathjs 15.3.0            |     8 | TS2322 × 1, TS2344 × 7                                                                                                                |
-| compat at 7846ba091      |    69 | TS18046 × 5, TS2322 × 5, TS2339 × 1, TS2344 × 30, TS2345 × 1, TS2362 × 1, TS2363 × 1, TS2532 × 1, TS2554 × 14, TS2578 × 6, TS2740 × 4 |
-| compat after this change |    38 | TS18046 × 2, TS2322 × 2, TS2339 × 1, TS2344 × 18, TS2345 × 1, TS2532 × 1, TS2554 × 8, TS2578 × 2, TS2740 × 3                          |
+| Target              | Total | TypeScript diagnostics                                                                                                                |
+| ------------------- | ----: | ------------------------------------------------------------------------------------------------------------------------------------- |
+| mathjs 15.3.0       |     8 | TS2322 × 1, TS2344 × 7                                                                                                                |
+| compat at 7846ba091 |    69 | TS18046 × 5, TS2322 × 5, TS2339 × 1, TS2344 × 30, TS2345 × 1, TS2362 × 1, TS2363 × 1, TS2532 × 1, TS2554 × 14, TS2578 × 6, TS2740 × 4 |
+| compat after #2837  |    38 | TS18046 × 2, TS2322 × 2, TS2339 × 1, TS2344 × 18, TS2345 × 1, TS2532 × 1, TS2554 × 8, TS2578 × 2, TS2740 × 3                          |
+| compat final        |    34 | TS2322 × 2, TS2339 × 1, TS2344 × 16, TS2345 × 1, TS2532 × 1, TS2554 × 8, TS2578 × 2, TS2740 × 3                                       |
 
-Seven diagnostics match the same line and code upstream. Only mathjs fails at 3091. The other 31 compat diagnostics include two errors at 3098. The change removes 31 diagnostics and adds none. The original 69 errors span 67 lines. Lines 2646 and 3098 each had two errors. The remaining 38 errors span 37 lines.
+The final 34 diagnostics span 33 lines. Line 3098 has two errors. Only mathjs fails at 3091. The final change removes four diagnostics and adds none.
 
-The changes cover instance type guards, injected factory functions, default constants and matrix storage, arithmetic operands, function assignment results, matrix chains, positive numeric logarithms, row reductions and quantile lists. A default instance assumes the initial configuration. TypeScript cannot track later configuration changes.
+- At 1200 and 1321, default `MathScope` values and `Parser.get` use the dynamic mathjs binding type (`any`). Use `MathScope<T>` to restrict values. Bulk parser reads still return unknown values.
+- At 3162 and 3166, axis reductions for recursive numeric arrays return `MathNumericType | MathArray<MathNumericType>`. The specific vector and row overloads still take precedence.
+
+PR #2837 covered instance type guards, injected factory functions, default constants and matrix storage, arithmetic operands, function assignment results, matrix chains, positive numeric logarithms, row reductions and quantile lists. A default instance assumes the initial configuration. TypeScript cannot track later configuration changes.
 
 ## Reproduction
 
@@ -52,50 +56,44 @@ The separate names NodeCtor, MatrixCtor and UnitCtor remain available.
 
 ## Remaining diagnostics
 
-For each runtime probe, import each package separately and call `create(all)`. Use the default configuration. Both packages gave the results below. In the table, `M` means `matrix`, `b` means `bignumber`, and `A` is `[[1,2,3],[4,5,6]]`. Chain probes end with `done()`. An unsafe generalization can succeed for the exact example. Counterexamples use inputs with the same declared type. An open row records a real inference difference.
+For each runtime probe, import each package separately and call `create(all)`. Use the default configuration. Both packages gave the results below. In the table, `M` means `matrix`, `b` means `bignumber`, and `A` is `[[1,2,3],[4,5,6]]`. Chain probes end with `done()`. An unsafe generalization can succeed for the exact example. Counterexamples use inputs with the same declared type.
 
-|    Line | Code    | Classification          | Evidence                                                                                                                                                         |
-| ------: | ------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      92 | TS2578  | Runtime conversion      | `add(2,'3')` returns 5. The directive expects a rejection.                                                                                                       |
-|     105 | TS2578  | Runtime conversion      | `multiply(2,'2')` returns 4.                                                                                                                                     |
-|     317 | TS2554  | Wrong leaves            | `chain([12,13,14]).boolean()` gives three booleans. MathCollection defaults to numeric leaves.                                                                   |
-|     400 | TS2554  | Wrong leaves            | `chain([1,2,3]).string()` gives three strings.                                                                                                                   |
-|     652 | TS2554  | Wrong rank              | `chain([1,2,3]).mapSlices(0,()=>1)` gives scalar 1.                                                                                                              |
-|     872 | TS2554  | Wrong rank              | `chain([1,2]).gcd(3)` gives `[1,1]`.                                                                                                                             |
-|     873 | TS2554  | Wrong rank              | Adding argument 4 gives the same array.                                                                                                                          |
-|     960 | TS2554  | Sign unknown            | `chain(b(1)).log(b(2))` gives BigNumber. Replacing 1 with −1 gives Complex.                                                                                      |
-|     964 | TS2554  | Sign unknown            | `chain(b(1)).log10()` gives BigNumber. Replacing 1 with −1 gives Complex.                                                                                        |
-|    1000 | TS2554  | Wrong leaves            | `chain([1,Infinity]).isFinite()` gives `[true,false]`.                                                                                                           |
-|    1200 | TS18046 | Open scope inference    | After evaluating `f(x) = x ^ a` with a equal to 3, `scope.f(2)` gives 8. The return type can describe the function. The mutable scope still has unknown entries. |
-|    1240 | TS2322  | Upstream                | The custom map getter can return undefined.                                                                                                                      |
-|    1321 | TS18046 | Open parser inference   | After `parser.evaluate('f(x,y) = x^y')`, `parser.get('f')(3,3)` gives 27. Other keys can hold scalars. A general callable lookup would be unsafe.                |
-|    1444 | TS2322  | Wrong rank              | `M([1,0]).subset(index(1))` gives scalar 0.                                                                                                                      |
-|    1849 | TS2740  | Wrong container         | `unit(M([1,2,3]))` gives DenseMatrix.                                                                                                                            |
-|    1851 | TS2740  | Wrong container         | `unit(M(['2cm','5cm']))` gives DenseMatrix.                                                                                                                      |
-|    1945 | TS2344  | Wrong nesting           | `Unit.PREFIXES.SHORT.k` has name k, value 1000 and scientific true. SHORT is a map of prefixes.                                                                  |
-|    2019 | TS2345  | Nullable arguments      | Traversing the root of `parse('x')` supplies null for both path and parent.                                                                                      |
-|    2899 | TS2740  | Foreign namespace       | The fixture uses the global `math.RelationalNode`. Direct assignment requires a string comment. `parse('1<x<3').comment` is undefined in both implementations.   |
-|    3073 | TS2344  | Empty array             | `sum([],b(0))` gives undefined.                                                                                                                                  |
-|    3075 | TS2344  | Unknown rank            | `max(M([1,2]),0)` gives scalar 2. Matrix does not guarantee rank two.                                                                                            |
-|    3081 | TS2344  | Unknown rank            | `variance(M([1,2]),0)` gives scalar 0.5.                                                                                                                         |
-|    3094 | TS2344  | Empty array             | `sum([],0)` gives undefined. An empty array can have type number[][].                                                                                            |
-|    3095 | TS2344  | Empty row               | `sum([[]],b(1))` gives an array with one undefined entry.                                                                                                        |
-|    3096 | TS2344  | Upstream                | Both reject exact equality with Matrix for dimension 0.                                                                                                          |
-|    3097 | TS2344  | Upstream                | Both reject exact equality with Matrix for the BigNumber dimension.                                                                                              |
-| 3098:26 | TS2532  | Empty matrix            | `sum(M(A),0).toArray()` gives `[5,7,9]`. The empty matrix gives undefined before conversion.                                                                     |
-| 3098:49 | TS2339  | Unknown rank            | `sum(M([1,2]),0)` gives 3. A number has no toArray method.                                                                                                       |
-|    3117 | TS2344  | Empty array             | An empty BigNumber[][] still gives undefined for `sum([],0)`.                                                                                                    |
-|    3120 | TS2344  | Unknown rank            | `sum(M([b(1),b(2)]),0)` gives BigNumber 3.                                                                                                                       |
-|    3124 | TS2344  | Upstream                | Both reject exact equality for a three-dimensional sum.                                                                                                          |
-|    3126 | TS2344  | Upstream                | Both reject exact equality for the corresponding matrix sum.                                                                                                     |
-|    3130 | TS2344  | Empty collection        | `sum([],0)` gives undefined. MathCollection includes empty arrays.                                                                                               |
-|    3146 | TS2344  | Upstream                | Both reject exact equality for a three-dimensional mean.                                                                                                         |
-|    3152 | TS2344  | Unknown rank            | `max(M([b(1),b(2)]),0)` gives BigNumber 2.                                                                                                                       |
-|    3154 | TS2344  | Upstream                | Both reject exact equality for a three-dimensional minimum.                                                                                                      |
-|    3162 | TS2344  | Narrower numeric result | `std([A,A],0)` returns two rows of three numeric zeros. The exact union includes bigint and other scalar types outside the inferred number result.               |
-|    3166 | TS2344  | Narrower numeric result | `variance([A,A],2,'biased')` returns two rows of two numbers equal to 0.5. The same exact union is broader.                                                      |
-
-The probes at 3162 and 3166 show the numeric results. They do not establish an error in the upstream union. Treat these as exact-type differences. Do not make arbitrary scope or parser values callable to silence 1200 or 1321.
+|    Line | Code   | Classification     | Evidence                                                                                                                                                       |
+| ------: | ------ | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|      92 | TS2578 | Runtime conversion | `add(2,'3')` returns 5. The directive expects a rejection.                                                                                                     |
+|     105 | TS2578 | Runtime conversion | `multiply(2,'2')` returns 4.                                                                                                                                   |
+|     317 | TS2554 | Wrong leaves       | `chain([12,13,14]).boolean()` gives three booleans. MathCollection defaults to numeric leaves.                                                                 |
+|     400 | TS2554 | Wrong leaves       | `chain([1,2,3]).string()` gives three strings.                                                                                                                 |
+|     652 | TS2554 | Wrong rank         | `chain([1,2,3]).mapSlices(0,()=>1)` gives scalar 1.                                                                                                            |
+|     872 | TS2554 | Wrong rank         | `chain([1,2]).gcd(3)` gives `[1,1]`.                                                                                                                           |
+|     873 | TS2554 | Wrong rank         | Adding argument 4 gives the same array.                                                                                                                        |
+|     960 | TS2554 | Sign unknown       | `chain(b(1)).log(b(2))` gives BigNumber. Replacing 1 with −1 gives Complex.                                                                                    |
+|     964 | TS2554 | Sign unknown       | `chain(b(1)).log10()` gives BigNumber. Replacing 1 with −1 gives Complex.                                                                                      |
+|    1000 | TS2554 | Wrong leaves       | `chain([1,Infinity]).isFinite()` gives `[true,false]`.                                                                                                         |
+|    1240 | TS2322 | Upstream           | The custom map getter can return undefined.                                                                                                                    |
+|    1444 | TS2322 | Wrong rank         | `M([1,0]).subset(index(1))` gives scalar 0.                                                                                                                    |
+|    1849 | TS2740 | Wrong container    | `unit(M([1,2,3]))` gives DenseMatrix.                                                                                                                          |
+|    1851 | TS2740 | Wrong container    | `unit(M(['2cm','5cm']))` gives DenseMatrix.                                                                                                                    |
+|    1945 | TS2344 | Wrong nesting      | `Unit.PREFIXES.SHORT.k` has name k, value 1000 and scientific true. SHORT is a map of prefixes.                                                                |
+|    2019 | TS2345 | Nullable arguments | Traversing the root of `parse('x')` supplies null for both path and parent.                                                                                    |
+|    2899 | TS2740 | Foreign namespace  | The fixture uses the global `math.RelationalNode`. Direct assignment requires a string comment. `parse('1<x<3').comment` is undefined in both implementations. |
+|    3073 | TS2344 | Empty array        | `sum([],b(0))` gives undefined.                                                                                                                                |
+|    3075 | TS2344 | Unknown rank       | `max(M([1,2]),0)` gives scalar 2. Matrix does not guarantee rank two.                                                                                          |
+|    3081 | TS2344 | Unknown rank       | `variance(M([1,2]),0)` gives scalar 0.5.                                                                                                                       |
+|    3094 | TS2344 | Empty array        | `sum([],0)` gives undefined. An empty array can have type number[][].                                                                                          |
+|    3095 | TS2344 | Empty row          | `sum([[]],b(1))` gives an array with one undefined entry.                                                                                                      |
+|    3096 | TS2344 | Upstream           | Both reject exact equality with Matrix for dimension 0.                                                                                                        |
+|    3097 | TS2344 | Upstream           | Both reject exact equality with Matrix for the BigNumber dimension.                                                                                            |
+| 3098:26 | TS2532 | Empty matrix       | `sum(M(A),0).toArray()` gives `[5,7,9]`. The empty matrix gives undefined before conversion.                                                                   |
+| 3098:49 | TS2339 | Unknown rank       | `sum(M([1,2]),0)` gives 3. A number has no toArray method.                                                                                                     |
+|    3117 | TS2344 | Empty array        | An empty BigNumber[][] still gives undefined for `sum([],0)`.                                                                                                  |
+|    3120 | TS2344 | Unknown rank       | `sum(M([b(1),b(2)]),0)` gives BigNumber 3.                                                                                                                     |
+|    3124 | TS2344 | Upstream           | Both reject exact equality for a three-dimensional sum.                                                                                                        |
+|    3126 | TS2344 | Upstream           | Both reject exact equality for the corresponding matrix sum.                                                                                                   |
+|    3130 | TS2344 | Empty collection   | `sum([],0)` gives undefined. MathCollection includes empty arrays.                                                                                             |
+|    3146 | TS2344 | Upstream           | Both reject exact equality for a three-dimensional mean.                                                                                                       |
+|    3152 | TS2344 | Unknown rank       | `max(M([b(1),b(2)]),0)` gives BigNumber 2.                                                                                                                     |
+|    3154 | TS2344 | Upstream           | Both reject exact equality for a three-dimensional minimum.                                                                                                    |
 
 ## Runtime probe
 

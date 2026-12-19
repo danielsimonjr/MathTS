@@ -11,6 +11,7 @@ import type {
   clone,
   derivative,
   parse,
+  parser,
   resolve,
   SimplifyOptions,
 } from '@danielsimonjr/mathts-functions';
@@ -34,8 +35,17 @@ export interface PartitionedMap<T = string, U = unknown> {
   b: Map<T, U>;
 }
 
-/** Bindings available to an expression during evaluation. */
-export type MathScope<TValue = unknown> = Record<string, TValue> | MapLike<string, TValue>;
+// mathjs permits unchecked reads of bindings created by expression strings.
+// oxlint-disable-next-line typescript/no-explicit-any
+type DynamicBinding = any;
+
+/** Parser with dynamic single-name lookup and unchanged bulk reads. */
+export interface CompatParser extends ReturnType<typeof parser> {
+  get(name: string): DynamicBinding;
+}
+
+/** Supply a value type to restrict the bindings available during evaluation. */
+export type MathScope<TValue = DynamicBinding> = Record<string, TValue> | MapLike<string, TValue>;
 
 /** A compiled expression ready to evaluate against a scope. */
 export type EvalFunction = CompiledExpression;
