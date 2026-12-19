@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../runtime-dispatch.js';
 /**
  * Symmetric 3x3 eigen-decomposition and inertia-tensor operations (issue 377):
  * eigSym3 against eigs and constructed spectra, rotateTensor and parallelAxis
@@ -10,7 +11,7 @@ import * as F from '../../../../src/index.js';
 
 type Arr = number[];
 type Rows = number[][];
-const K = F as unknown as Record<string, (...args: unknown[]) => unknown>;
+const K = runtimeFunctions(F);
 
 function mulberry32(seed: number): () => number {
   return () => {

@@ -24,11 +24,7 @@ describe('reviver restores Range', () => {
   });
 
   it('a BigNumber range keeps its values', () => {
-    const range = new Range(
-      bignumber(1) as unknown as number,
-      bignumber(4) as unknown as number,
-      bignumber(1) as unknown as number
-    );
+    const range = Reflect.construct(Range, [bignumber(1), bignumber(4), bignumber(1)]);
     const back = roundTrip(range) as CoreRange;
     expect(isRange(back)).toBe(true);
     expect(back.toArray().map(Number)).toEqual(range.toArray().map(Number));
@@ -57,7 +53,7 @@ describe('reviver keeps a matrix datatype', () => {
     ) as { datatype(): unknown; toArray(): unknown };
     expect(dense.datatype()).toBe('number');
     expect(dense.toArray()).toEqual([[1, 2]]);
-    const m = matrix([[1, 2]]) as unknown as { _datatype?: string };
+    const m = matrix([[1, 2]]) as { _datatype?: string };
     m._datatype = 'number';
     expect((JSON.parse(JSON.stringify(m), reviver) as { datatype(): unknown }).datatype()).toBe(
       'number'

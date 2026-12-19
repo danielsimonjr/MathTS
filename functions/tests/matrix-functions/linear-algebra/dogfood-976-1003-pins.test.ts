@@ -35,11 +35,11 @@ describe('issue #976: det pins', () => {
   });
 
   it('det of a number is the number', () => {
-    expect(det(5 as never)).toBe(5);
+    expect(det(5)).toBe(5);
   });
 
   it('det of a string returns the string, as mathjs 15.2.0 does (parity ruling)', () => {
-    expect(det('abc' as never)).toBe('abc');
+    expect(det('abc')).toBe('abc');
   });
 });
 
@@ -61,7 +61,7 @@ describe('issue #1003: functions that accept a native DenseMatrix', () => {
     // characteristic polynomial x^2 - 5x - 2, so the eigenvalues are (5 -+ sqrt(33)) / 2
     const lo = (5 - Math.sqrt(33)) / 2;
     const hi = (5 + Math.sqrt(33)) / 2;
-    const r = eigs(new DenseMatrix(A)) as unknown as EigsResult;
+    const r = eigs(new DenseMatrix(A)) as EigsResult;
     const values = r.values.toArray();
     expect(Math.abs(values[0] - lo)).toBeLessThan(1e-12);
     expect(Math.abs(values[1] - hi)).toBeLessThan(1e-12);

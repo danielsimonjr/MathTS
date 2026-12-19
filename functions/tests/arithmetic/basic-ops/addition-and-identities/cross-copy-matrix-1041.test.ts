@@ -41,13 +41,13 @@ describe('#1041 the second copy is a real second copy', () => {
 
 describe('#1041 public functions accept a matrix of the second copy', () => {
   it('multiply and add of two sparse matrices pass the operand guard and stay sparse', () => {
-    const p = multiply(sparse2() as never, sparse2() as never);
+    const p = multiply(sparse2(), sparse2());
     expect(m1.isSparseMatrix(p)).toBe(true);
     expect(rows(p)).toEqual([
       [4, 0],
       [0, 9],
     ]);
-    const s = add(sparse2() as never, sparse2() as never);
+    const s = add(sparse2(), sparse2());
     expect(m1.isSparseMatrix(s)).toBe(true);
     expect(rows(s)).toEqual([
       [4, 0],
@@ -56,7 +56,7 @@ describe('#1041 public functions accept a matrix of the second copy', () => {
   });
 
   it('a factory function adapts a sparse matrix of the second copy', () => {
-    expect(trace(sparse2() as never)).toBe(5);
+    expect(trace(sparse2())).toBe(5);
     const k = kron(sparse2(), dense2());
     expect(rows(k)).toEqual([
       [2, 2, 0, 0],
@@ -68,14 +68,14 @@ describe('#1041 public functions accept a matrix of the second copy', () => {
       [2, 0, 4, 0],
       [0, 3, 0, 6],
     ]);
-    const d = dotMultiply(sparse2() as never, dense2() as never);
+    const d = dotMultiply(sparse2(), dense2());
     expect(m1.isSparseMatrix(d)).toBe(true);
     expect(rows(d)).toEqual([
       [2, 0],
       [0, 3],
     ]);
     // A sparse and a dense matrix give a dense matrix (mathjs parity, #968), not an Array.
-    const diff = subtract(sparse2() as never, dense2() as never);
+    const diff = subtract(sparse2(), dense2());
     expect(Array.isArray(diff)).toBe(false);
     expect(m1.isSparseMatrix(diff)).toBe(false);
     expect(rows(diff)).toEqual([
@@ -89,7 +89,7 @@ describe('#1041 public functions accept a matrix of the second copy', () => {
       m2.DenseMatrix.fromArray([
         [2, 0],
         [0, 4],
-      ]) as never
+      ])
     );
     expect(m1.isDenseMatrix(r)).toBe(true);
     expect(rows(r)).toEqual([

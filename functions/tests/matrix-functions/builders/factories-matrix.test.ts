@@ -544,8 +544,8 @@ describe('matrixFromRows factory', () => {
 describe('BridgeDenseMatrix 1-D handling (regression: row2 is not iterable)', () => {
   // cbrt(x, true) and similar return 1-D vector matrices whose _data is flat.
   // toArray/map/forEach/clone must not assume 2-D (which threw on spread).
-  const make1D = () =>
-    new BridgeDenseMatrix({ data: [10, 20, 30] as unknown as number[][], size: [3] });
+  const make1D = (): BridgeDenseMatrix =>
+    Reflect.construct(BridgeDenseMatrix, [{ data: [10, 20, 30], size: [3] }]);
 
   it('toArray returns the flat array for a 1-D matrix', () => {
     expect(make1D().toArray()).toEqual([10, 20, 30]);

@@ -10,9 +10,9 @@ import { divide, multiply, inv, matrix } from '../../../../src/index.js';
 import { Complex, Fraction, BigNumber } from '@danielsimonjr/mathts-core';
 
 type Fn = (...args: unknown[]) => unknown;
-const divideFn = divide as unknown as Fn;
-const multiplyFn = multiply as unknown as Fn;
-const invFn = inv as unknown as Fn;
+const divideFn = divide as Fn;
+const multiplyFn = multiply as Fn;
+const invFn = inv as Fn;
 
 const M = [
   [1, 2],
@@ -44,7 +44,7 @@ describe('dogfood #960 divide(scalar, square matrix) equals multiply(scalar, inv
 
   it('a Unit scalar equals multiply(s, inv(M)) on a DenseMatrix', async () => {
     const { Unit } = await import('@danielsimonjr/mathts-core');
-    const s = new (Unit as unknown as new (v: number, u: string) => unknown)(2, 'm');
+    const s = new (Unit as new (v: number, u: string) => unknown)(2, 'm');
     const A = matrix(M);
     expect(divideFn(s, A)).toEqual(multiplyFn(s, invFn(A)));
   });

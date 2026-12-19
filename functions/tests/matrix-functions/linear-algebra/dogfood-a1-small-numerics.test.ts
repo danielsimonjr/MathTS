@@ -1,3 +1,4 @@
+import { invoke, runtimeFunctions } from '../../arithmetic/runtime-dispatch.js';
 /**
  * Dogfood a1: three small numeric defects.
  *
@@ -16,8 +17,7 @@ import { singularValues } from '../../../src/typed/matrix-ops.js';
 import { factory_norm } from '../../../src/factories/index.js';
 
 const V = [1, 2, 3, 4, 5, 6];
-const fn = (name: string): ((...a: unknown[]) => unknown) =>
-  (F as unknown as Record<string, (...a: unknown[]) => unknown>)[name];
+const fn = (name: string): ((...a: unknown[]) => unknown) => runtimeFunctions(F)[name];
 
 // Each entry calls the function with the scalar 5 in the data slot.
 const SCALAR_FIRST: Array<[string, unknown[]]> = [
@@ -56,20 +56,20 @@ describe('numberVector rejects a scalar (#1083)', () => {
   it.each([5, 0, null, undefined, true, {}, '', 'abc'])(
     'numberVector(%j) throws a TypeError with the name',
     (x) => {
-      expect(() => numberVector('myFn', x as never)).toThrow(TypeError);
-      expect(() => numberVector('myFn', x as never)).toThrow(/myFn/);
+      expect(() => invoke(numberVector, 'myFn', x)).toThrow(TypeError);
+      expect(() => invoke(numberVector, 'myFn', x)).toThrow(/myFn/);
     }
   );
   it.each([NaN, -1, Infinity])('rejects an array-like with length %s', (length) => {
-    expect(() => numberVector('myFn', { length } as never)).toThrow(TypeError);
-    expect(() => numberVector('myFn', { length } as never)).toThrow(/^myFn: expects an array/);
+    expect(() => numberVector('myFn', { length })).toThrow(TypeError);
+    expect(() => numberVector('myFn', { length })).toThrow(/^myFn: expects an array/);
   });
   it('still copies arrays, typed arrays and array-likes', () => {
     expect(numberVector('f', [1, 2])).toEqual([1, 2]);
     expect(numberVector('f', new Float64Array([1, 2]))).toEqual([1, 2]);
     expect(numberVector('f', { length: 2, 0: 7, 1: 8 })).toEqual([7, 8]);
     expect(numberVector('f', [])).toEqual([]);
-    expect(numberVector('f', new Set([7, 8]) as never)).toEqual([7, 8]);
+    expect(invoke(numberVector, 'f', new Set([7, 8]))).toEqual([7, 8]);
   });
   it.each(SCALAR_FIRST)('%s(scalar) throws a TypeError that names it', (name, args) => {
     expect(() => fn(name)(...args)).toThrow(TypeError);
@@ -118,7 +118,7 @@ describe('norm of a matrix with a negative entry (#1082, #995)', () => {
     ).toBeCloseTo(2, 12);
   });
   it('the factory norm agrees', () => {
-    const fnorm = factory_norm as unknown as (x: unknown, p?: unknown) => number;
+    const fnorm = factory_norm as (x: unknown, p?: unknown) => number;
     expect(fnorm(A, 2)).toBeCloseTo(3, 12);
     expect(fnorm(A)).toBeCloseTo(3, 12);
   });

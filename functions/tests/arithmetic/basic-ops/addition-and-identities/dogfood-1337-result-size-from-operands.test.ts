@@ -177,17 +177,17 @@ describe('S4 sparse results: publicSparseOrDense, sparseOfSize, sparse-product',
 describe('S5 pinv: pinvData, boxedShape', () => {
   it('pinv of a 0 x 3 matrix is a 3 x 0 matrix (mathjs: same)', () => {
     expect(size(M.pinv(M.zeros(0, 3)))).toEqual([3, 0]);
-    expect(size(pinv(zeros(0, 3) as never))).toEqual([3, 0]);
+    expect(size(pinv(zeros(0, 3)))).toEqual([3, 0]);
   });
   it('pinv of a 3 x 0 matrix is a 0 x 3 matrix (mathjs throws a RangeError)', () => {
-    expect(size(pinv(zeros(3, 0) as never))).toEqual([0, 3]);
+    expect(size(pinv(zeros(3, 0)))).toEqual([0, 3]);
   });
   it('the rcond option keeps the size', () => {
-    const r = (pinv as unknown as Bin)(zeros(0, 3), { rcond: 1e-6 });
+    const r = (pinv as Bin)(zeros(0, 3), { rcond: 1e-6 });
     expect(size(r)).toEqual([3, 0]);
   });
   it('a 1-D matrix gives a 1-D result of the same length (mathjs [2]; it was [2, 1])', () => {
-    expect(size(pinv(matrix([3, 4]) as never))).toEqual([2]);
+    expect(size(pinv(matrix([3, 4])))).toEqual([2]);
   });
 });
 

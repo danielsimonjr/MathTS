@@ -52,7 +52,7 @@ const REL = 1e-9;
 describe('eigs on a cyclic 3x3 permutation matrix (#1202)', () => {
   it.each(exps)('number matrix at 2^%i is unchanged', (e) => {
     const s = 2 ** e;
-    const { values } = eigs(CYCLE.map((r) => r.map((x) => x * s))) as unknown as {
+    const { values } = eigs(CYCLE.map((r) => r.map((x) => x * s))) as {
       values: unknown[];
     };
     expectSpectrum(values, ROOTS, s, REL);
@@ -61,21 +61,21 @@ describe('eigs on a cyclic 3x3 permutation matrix (#1202)', () => {
   it.each(exps)('BigNumber matrix at 2^%i has the cube roots of unity times the scale', (e) => {
     const f = bn(2).pow(e);
     const A = CYCLE.map((r) => r.map((x) => bn(x).times(f)));
-    const { values } = eigs(A) as unknown as { values: unknown[] };
+    const { values } = eigs(A) as { values: unknown[] };
     expectSpectrum(values, ROOTS, 2 ** e, REL);
   });
 
   it.each(exps)('Complex matrix at 2^%i has the cube roots of unity times the scale', (e) => {
     const s = 2 ** e;
     const A = CYCLE.map((r) => r.map((x) => complex(x * s, 0)));
-    const { values } = eigs(A) as unknown as { values: unknown[] };
+    const { values } = eigs(A) as { values: unknown[] };
     expectSpectrum(values, ROOTS, s, REL);
   });
 
   it.each(exps)('BigNumber eigenvectors at 2^%i satisfy A v = lambda v', (e) => {
     const f = bn(2).pow(e);
     const A = CYCLE.map((r) => r.map((x) => bn(x).times(f)));
-    const { eigenvectors } = eigs(A) as unknown as {
+    const { eigenvectors } = eigs(A) as {
       eigenvectors: { value: unknown; vector: unknown[] }[];
     };
     expect(eigenvectors).toHaveLength(3);
@@ -109,7 +109,7 @@ describe('eigs on a cyclic 3x3 permutation matrix (#1202)', () => {
       [1, 2],
       [3, 4],
     ];
-    const { values } = eigs(M.map((r) => r.map((x) => bn(x).times(f)))) as unknown as {
+    const { values } = eigs(M.map((r) => r.map((x) => bn(x).times(f)))) as {
       values: unknown[];
     };
     const got = values.map((v) => toRi(v).re).sort((a, b) => a - b);
@@ -132,7 +132,10 @@ function expectValues(got: unknown[], want: Ri[], relTol: number) {
 }
 
 /** A v = lambda v for each pair, relative to max(|lambda|, 1) * max|v|. */
-function expectEigenpairs(A: number[][], pairs: { value: unknown; vector: unknown[] }[]) {
+function expectEigenpairs(
+  A: readonly (readonly number[])[],
+  pairs: { value: unknown; vector: unknown[] }[]
+) {
   expect(pairs).toHaveLength(A.length);
   for (const { value, vector } of pairs) {
     const l = toRi(value);
@@ -185,7 +188,7 @@ describe('eigs of a small block beside a huge entry (#1202 review)', () => {
     ['Complex', 'rotation', ROT, ROT_VALUES],
   ] as const)('%s %s block keeps its complex pair', (kind, _name, M, want) => {
     const A = M.map((r) => r.map((x) => (kind === 'BigNumber' ? bn(x) : complex(x, 0))));
-    const { values } = eigs(A, { eigenvectors: false }) as unknown as { values: unknown[] };
+    const { values } = eigs(A, { eigenvectors: false }) as { values: unknown[] };
     expectValues(values, want as Ri[], 1e-9);
   });
 
@@ -196,10 +199,10 @@ describe('eigs of a small block beside a huge entry (#1202 review)', () => {
     ['Complex', ROT],
   ] as const)('%s block eigenvectors satisfy A v = lambda v', (kind, M) => {
     const A = M.map((r) => r.map((x) => (kind === 'BigNumber' ? bn(x) : complex(x, 0))));
-    const { eigenvectors } = eigs(A) as unknown as {
+    const { eigenvectors } = eigs(A) as {
       eigenvectors: { value: unknown; vector: unknown[] }[];
     };
-    expectEigenpairs(M as unknown as number[][], eigenvectors);
+    expectEigenpairs(M, eigenvectors);
   });
 });
 
@@ -215,7 +218,7 @@ describe('eigs symmetric routing is relative to each pair (#1202 review)', () =>
       [bn(1), bn(2)],
       [bn(2).plus(bn('1e-13')), bn(3)],
     ];
-    const { values } = eigs(A) as unknown as { values: BigNumber[] };
+    const { values } = eigs(A) as { values: BigNumber[] };
     const top = values[1];
     expect(top.minus(bn(2).plus(SQRT5)).abs().lt(bn('1e-30'))).toBe(true);
   });
@@ -227,7 +230,7 @@ describe('eigs symmetric routing is relative to each pair (#1202 review)', () =>
       [bn(1), bn('1e-13')],
       [bn(0), bn(1)],
     ];
-    const { eigenvectors } = eigs(A) as unknown as { eigenvectors: Pair[] };
+    const { eigenvectors } = eigs(A) as { eigenvectors: Pair[] };
     expect(eigenvectors).toHaveLength(1);
   });
 
@@ -236,7 +239,7 @@ describe('eigs symmetric routing is relative to each pair (#1202 review)', () =>
       [complex(1, 0), complex(2, 0)],
       [complex(2, 1e-13), complex(3, 0)],
     ];
-    const { values } = eigs(A) as unknown as { values: unknown[] };
+    const { values } = eigs(A) as { values: unknown[] };
     expect(values.every((v) => typeof v === 'number')).toBe(true);
     expectValues(
       values,
@@ -254,7 +257,7 @@ describe('eigs symmetric routing is relative to each pair (#1202 review)', () =>
       [1e-5, 2, 1e10],
       [3, 1e10, 1e-8],
     ];
-    const { values, eigenvectors } = eigs(M.map((r) => r.map((x) => bn(x)))) as unknown as {
+    const { values, eigenvectors } = eigs(M.map((r) => r.map((x) => bn(x)))) as {
       values: unknown[];
       eigenvectors: Pair[];
     };

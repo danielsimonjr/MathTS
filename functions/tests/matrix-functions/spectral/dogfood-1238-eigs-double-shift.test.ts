@@ -27,7 +27,7 @@ type EigResult = {
   values: unknown[];
   eigenvectors?: Array<{ value: unknown; vector: unknown[] }>;
 };
-const run = (A: unknown[][]): EigResult => eigs(A as never) as unknown as EigResult;
+const run = (A: unknown[][]): EigResult => eigs(A) as EigResult;
 
 const asBig = (A: number[][]) => A.map((r) => r.map((x) => bignumber(x)));
 const asComplex = (A: number[][]) => A.map((r) => r.map((x) => complex(x, 0)));

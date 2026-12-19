@@ -1,3 +1,4 @@
+import { invoke } from '../../runtime-dispatch.js';
 /**
  * Dogfood relay G03 — issues #807 (core scalar) and #813 (typed add dispatch).
  */
@@ -35,7 +36,7 @@ describe('#807 — core scalar null dispatch', () => {
   });
 
   it('number(null) throws a typed error', () => {
-    expect(() => number(null as never)).toThrow(/number: unexpected type null/);
+    expect(() => invoke(number, null)).toThrow(/number: unexpected type null/);
   });
 });
 

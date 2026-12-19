@@ -31,8 +31,8 @@ type FixtureModule = {
 };
 type Lib = Record<string, unknown>;
 
-const m = native as unknown as Lib;
-const mathjs = create(all) as unknown as Lib;
+const m = native as Lib;
+const mathjs = create(all);
 // Optional evidence for the declaration inventory; ordinary test runs write no artifact.
 const manifestPath = process.env.NATIVE_COLLECTION_MANIFEST;
 if (manifestPath) writeFileSync(manifestPath, '');
@@ -104,9 +104,9 @@ const isTable = (x: unknown): x is number[][] =>
   x.every((row) => isNumberRow(row) && row.length === (x[0] as unknown[]).length);
 const isCollection = (x: unknown): boolean => isNumberRow(x) || isTable(x);
 const isNative = (x: unknown): boolean => x instanceof DenseMatrix || x instanceof SparseMatrix;
-const isBoxed = (lib: Lib, x: unknown): boolean =>
-  !isNative(x) && (lib.isMatrix as (v: unknown) => boolean)(x);
-const fn = (lib: Lib, name: string) => lib[name] as (...args: unknown[]) => unknown;
+const isBoxed = (lib: object, x: unknown): boolean =>
+  !isNative(x) && (Reflect.get(lib, 'isMatrix') as (v: unknown) => boolean)(x);
+const fn = (lib: object, name: string) => Reflect.get(lib, name) as (...args: unknown[]) => unknown;
 
 /** A fixture is usable when it has a numeric collection and no operand a matrix can not replace. */
 const usable = (call: Call): boolean =>
@@ -119,11 +119,11 @@ const usable = (call: Call): boolean =>
   );
 
 const REPRESENTATIONS = {
-  'boxed dense': (lib: Lib, x: unknown) => (isCollection(x) ? fn(lib, 'matrix')(x) : x),
-  'boxed sparse': (lib: Lib, x: unknown) =>
+  'boxed dense': (lib: object, x: unknown) => (isCollection(x) ? fn(lib, 'matrix')(x) : x),
+  'boxed sparse': (lib: object, x: unknown) =>
     isTable(x) ? fn(lib, 'sparse')(x) : isCollection(x) ? fn(lib, 'matrix')(x) : x,
-  'native dense': (_: Lib, x: unknown) => (isTable(x) ? DenseMatrix.fromArray(x) : x),
-  'native sparse': (_: Lib, x: unknown) =>
+  'native dense': (_: object, x: unknown) => (isTable(x) ? DenseMatrix.fromArray(x) : x),
+  'native sparse': (_: object, x: unknown) =>
     isTable(x) ? SparseMatrix.fromDense(DenseMatrix.fromArray(x)) : x,
 } as const;
 type Representation = keyof typeof REPRESENTATIONS;
@@ -141,7 +141,7 @@ function plain(value: unknown): unknown {
   )
     return { re: value.re, im: value.im };
   if (value === null || typeof value !== 'object') return value;
-  if (ArrayBuffer.isView(value)) return Array.from(value as unknown as ArrayLike<number>);
+  if (ArrayBuffer.isView(value)) return Reflect.apply(Array.from, Array, [value]);
   if (Array.isArray(value)) return value.map(plain);
   const toArray = (value as { toArray?: () => unknown }).toArray;
   if (typeof toArray === 'function') return plain(toArray.call(value));
@@ -178,7 +178,7 @@ function oracleRejectsMatrix(
   representation: Representation,
   error: unknown
 ): boolean {
-  if (error instanceof RangeError || typeof mathjs[name] !== 'function') return false;
+  if (error instanceof RangeError || typeof Reflect.get(mathjs, name) !== 'function') return false;
   try {
     fn(mathjs, name)(...call.map((x) => (Array.isArray(x) ? structuredClone(x) : x)));
   } catch {
@@ -275,7 +275,7 @@ function resultKind(value: unknown): string {
   return Array.isArray(value) ? 'Array' : typeof value;
 }
 
-function scopedCall(lib: Lib, name: string, operands: Call): unknown {
+function scopedCall(lib: object, name: string, operands: Call): unknown {
   const scope = Object.fromEntries(operands.map((value, i) => ['a' + i, value]));
   const keys = Object.keys(scope);
   if (
@@ -474,7 +474,9 @@ describe('collection contract of the native API (#1873)', () => {
   it('has a fixture or a pending entry for every export that takes a collection', () => {
     const missing = exported.filter(
       (name) =>
-        (takesCollection(m[name]) || takesCollection(mathjs[name]) || ANY_TYPED.includes(name)) &&
+        (takesCollection(m[name]) ||
+          takesCollection(Reflect.get(mathjs, name)) ||
+          ANY_TYPED.includes(name)) &&
         !withFixture.includes(name) &&
         !Object.hasOwn(domainOperands, name) &&
         !pending.has(name)

@@ -1,3 +1,4 @@
+import { invoke } from '../../../arithmetic/runtime-dispatch.js';
 /**
  * The public `transpose` accepts a matrix or a nested array (#1034). `diag` returns the diagonal of
  * a sparse matrix. The expected values come from mathjs 15.2.0. The flat kernel
@@ -18,7 +19,7 @@ const S = (): unknown =>
 
 describe('transpose of a matrix or a nested array (#1034)', () => {
   it('transposes a sparse matrix and keeps the sparse storage', () => {
-    const t = asM(transpose(S() as never));
+    const t = asM(transpose(S()));
     expect(t.storage()).toBe('sparse');
     expect(t.size()).toEqual([3, 2]);
     expect(t.valueOf()).toEqual([
@@ -35,7 +36,7 @@ describe('transpose of a matrix or a nested array (#1034)', () => {
           matrix([
             [1, 2],
             [3, 4],
-          ]) as never
+          ])
         )
       ).valueOf()
     ).toEqual([
@@ -46,7 +47,7 @@ describe('transpose of a matrix or a nested array (#1034)', () => {
       transpose([
         [1, 2],
         [3, 4],
-      ] as never)
+      ])
     ).toEqual([
       [1, 3],
       [2, 4],
@@ -76,22 +77,22 @@ describe('transpose of a matrix or a nested array (#1034)', () => {
 
 describe('diag of a sparse matrix', () => {
   it('returns the main diagonal as a sparse column', () => {
-    const d = asM(diag(S() as never));
+    const d = asM(diag(S()));
     expect(d.storage()).toBe('sparse');
     expect(d.size()).toEqual([2, 1]);
     expect(d.valueOf()).toEqual([[1], [2]]);
   });
 
   it('returns the super and sub diagonals', () => {
-    expect(asM(diag(S() as never, 1)).valueOf()).toEqual([[0], [0]]);
-    expect(asM(diag(S() as never, 2)).valueOf()).toEqual([[3]]);
-    const sub = asM(diag(S() as never, -1));
+    expect(asM(diag(S(), 1)).valueOf()).toEqual([[0], [0]]);
+    expect(asM(diag(S(), 2)).valueOf()).toEqual([[3]]);
+    const sub = asM(diag(S(), -1));
     expect(sub.size()).toEqual([1, 1]);
     expect(sub.valueOf()).toEqual([[0]]);
   });
 
   it('converts to the requested storage', () => {
-    const d = asM(diag(S() as never, 'dense'));
+    const d = asM(diag(S(), 'dense'));
     expect(d.storage()).toBe('dense');
     expect(d.valueOf()).toEqual([[1], [2]]);
   });
@@ -99,14 +100,14 @@ describe('diag of a sparse matrix', () => {
 
 describe('transpose: argument checks and the matrix package', () => {
   it('a typed array without rows and cols throws', () => {
-    expect(() => transpose(new Float64Array([1, 2, 3, 4]) as never)).toThrow(
+    expect(() => transpose(new Float64Array([1, 2, 3, 4]))).toThrow(
       /typed array needs rows and cols/
     );
   });
 
   it('rows without cols throws a TypeError that names the function', () => {
     // transpose is a typed-function (#1160): a call with no signature gives the mathjs TypeError.
-    const t = transpose as unknown as (...a: unknown[]) => unknown;
+    const t = transpose as (...a: unknown[]) => unknown;
     expect(() => t([[1, 2]], 1)).toThrow(TypeError);
     expect(() => t([[1, 2]], 1)).toThrow(/in function transpose/);
     expect(() => [[[1, 2]]].map(t)).toThrow(TypeError);
@@ -118,7 +119,7 @@ describe('transpose: argument checks and the matrix package', () => {
       DenseMatrix.fromArray([
         [1, 2],
         [3, 4],
-      ]) as never
+      ])
     ) as unknown;
     expect(d).toBeInstanceOf(DenseMatrix);
     expect((d as DenseMatrix).toArray()).toEqual([
@@ -131,7 +132,7 @@ describe('transpose: argument checks and the matrix package', () => {
         [0, 2, 0],
       ])
     );
-    const st = transpose(s as never) as unknown as SparseMatrix;
+    const st = invoke(transpose, s) as SparseMatrix;
     expect(st.toDense().toArray()).toEqual([
       [1, 0],
       [0, 2],
@@ -160,18 +161,18 @@ describe('diagonal: index checks, pattern matrices and the matrix package', () =
       [3, 4],
       [5, 0],
     ]);
-    const got = (k: number): unknown => asM(diag(m as never, k)).valueOf();
+    const got = (k: number): unknown => asM(diag(m, k)).valueOf();
     expect(got(0)).toEqual([[1], [4]]);
     expect(got(1)).toEqual([[0]]);
     expect(got(-1)).toEqual([[3], [0]]);
     expect(got(-2)).toEqual([[5]]);
-    const big = (m as unknown as BridgeSparseMatrix).diagonal(3);
+    const big = (m as BridgeSparseMatrix).diagonal(3);
     expect(big.size()).toEqual([0, 1]);
   });
 
   it('a BigNumber k works, and a non-integer k throws', () => {
-    expect(asM(diag(S() as never, bignumber(2) as never)).valueOf()).toEqual([[3]]);
-    expect(() => diag(S() as never, 0.5)).toThrow(TypeError);
+    expect(asM(diag(S(), bignumber(2))).valueOf()).toEqual([[3]]);
+    expect(() => diag(S(), 0.5)).toThrow(TypeError);
     expect(() => (S() as BridgeSparseMatrix).diagonal(0.5)).toThrow(/must be an integer/);
   });
 
@@ -190,7 +191,7 @@ describe('diagonal: index checks, pattern matrices and the matrix package', () =
         [0, 2, 0],
       ])
     );
-    const d = diag(s as never) as unknown as SparseMatrix;
+    const d = diag(s) as SparseMatrix;
     expect(d.toDense().toArray()).toEqual([[1], [2]]);
   });
 });
