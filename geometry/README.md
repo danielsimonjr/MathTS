@@ -2,7 +2,7 @@
 
 Compute distances, hulls, triangulations, intersections and spatial transforms.
 
-```ts
+```ts node
 import { distance2D, convexHull2D } from '@danielsimonjr/mathts-geometry';
 
 distance2D([0, 0], [3, 4]); // 5
