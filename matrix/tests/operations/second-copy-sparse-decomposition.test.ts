@@ -40,7 +40,7 @@ async function foreignSparse(): Promise<first.SparseMatrix> {
   const second = await secondCopy();
   const S = second.SparseMatrix.fromCOO(3, 3, ENTRIES);
   expect(S instanceof first.SparseMatrix).toBe(false);
-  return S as unknown as first.SparseMatrix;
+  return S as first.SparseMatrix;
 }
 
 describe('decompositions accept a SparseMatrix of a second package copy', () => {

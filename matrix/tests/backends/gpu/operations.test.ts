@@ -149,22 +149,14 @@ describe('GPU Matrix Operations', () => {
 
   describe('Workgroup calculations', () => {
     it('should calculate correct workgroups for square matrices', () => {
-      const calculateWorkgroups = (
-        backend as unknown as {
-          calculateWorkgroups: (rows: number, cols: number) => [number, number, number];
-        }
-      ).calculateWorkgroups.bind(backend);
+      const calculateWorkgroups = backend['calculateWorkgroups'].bind(backend);
 
       // 32x32 matrix with 16x16 workgroups = 2x2 workgroups
       expect(calculateWorkgroups(32, 32)).toEqual([2, 2, 1]);
     });
 
     it('should ceil workgroups for non-divisible sizes', () => {
-      const calculateWorkgroups = (
-        backend as unknown as {
-          calculateWorkgroups: (rows: number, cols: number) => [number, number, number];
-        }
-      ).calculateWorkgroups.bind(backend);
+      const calculateWorkgroups = backend['calculateWorkgroups'].bind(backend);
 
       // 17x17 matrix needs ceil(17/16) = 2 workgroups per dimension
       expect(calculateWorkgroups(17, 17)).toEqual([2, 2, 1]);
@@ -174,11 +166,7 @@ describe('GPU Matrix Operations', () => {
     });
 
     it('should handle rectangular matrices', () => {
-      const calculateWorkgroups = (
-        backend as unknown as {
-          calculateWorkgroups: (rows: number, cols: number) => [number, number, number];
-        }
-      ).calculateWorkgroups.bind(backend);
+      const calculateWorkgroups = backend['calculateWorkgroups'].bind(backend);
 
       // 256x128 matrix
       expect(calculateWorkgroups(256, 128)).toEqual([8, 16, 1]);

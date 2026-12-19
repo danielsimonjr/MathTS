@@ -178,8 +178,8 @@ function rejectsConvertedArgument(e: unknown, name: string, converted: number[])
  * the 50 ns of a scalar `add`. A call without a CSR argument takes the first loop, which
  * tests each argument with `typeof`, and calls `fn` at once.
  */
-export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name: string): F {
-  const target = fn as unknown as (this: unknown, ...args: unknown[]) => unknown;
+export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name: string): F;
+export function adaptSparse(fn: (...args: never[]) => unknown, name: string) {
   const arrays = typedArrayMode(fn);
   const columnSolve = name === 'lsolve' || name === 'usolve' || name === 'lusolve';
   const wrapped = function (this: unknown, ...args: unknown[]): unknown {
@@ -211,14 +211,14 @@ export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name
       adapted ??= args.slice();
       for (let i = 0; i < adapted.length; i++) adapted[i] = toPlainArrays(adapted[i]);
     }
-    if (adapted === undefined) return target.apply(this, args);
+    if (adapted === undefined) return Reflect.apply(fn, this, args);
     if (converted === undefined) {
-      const out = target.apply(this, adapted);
+      const out = Reflect.apply(fn, this, adapted);
       return denseIn ? toPublicDeep(out, true) : out;
     }
     let result: unknown;
     try {
-      result = target.apply(this, adapted);
+      result = Reflect.apply(fn, this, adapted);
     } catch (e) {
       if (rejectsConvertedArgument(e, name, converted!)) {
         throw new TypeError(
@@ -244,7 +244,7 @@ export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name
   const own = Object.getOwnPropertyDescriptors(fn);
   delete (own as Record<string, unknown>).prototype;
   Object.defineProperties(wrapped, own);
-  return wrapped as unknown as F;
+  return wrapped;
 }
 
 /** True for a typed array view (Float64Array, Int32Array, ...); false for a DataView. */

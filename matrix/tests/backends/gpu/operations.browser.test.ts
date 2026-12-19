@@ -109,6 +109,40 @@ function relClose(actual: Float32Array, expected: Float32Array): boolean {
 }
 
 describe('GPU Matrix Operations (browser WebGPU)', () => {
+  // Direct Bun discovery lacks the browser config and WebGPU. Run this file in Chrome.
+  if (typeof process !== 'undefined' && process.versions?.bun) {
+    it('runs every matrix WebGPU test in the browser', async () => {
+      const { execFileSync } = await import('node:child_process');
+      const { readFileSync, rmSync } = await import('node:fs');
+      const { tmpdir } = await import('node:os');
+      const report = tmpdir() + '/matrix-webgpu-' + crypto.randomUUID() + '.json';
+      try {
+        execFileSync(
+          process.execPath,
+          [
+            'x',
+            'vitest',
+            'run',
+            '--config',
+            'vitest.config.browser.ts',
+            'matrix/tests/backends/gpu/operations.browser.test.ts',
+            '--reporter=json',
+            '--outputFile',
+            report,
+          ],
+          { cwd: new URL('../../../../', import.meta.url), encoding: 'utf8' }
+        );
+        const results = JSON.parse(readFileSync(report, 'utf8'));
+        expect(results.numPendingTests).toBe(0);
+        expect(results.numPassedTests).toBeGreaterThan(1);
+        expect(results.numPassedTests).toBe(results.numTotalTests);
+      } finally {
+        rmSync(report, { force: true });
+      }
+    }, 60000);
+    return;
+  }
+
   let backend: GPUBackend;
 
   beforeAll(() => {

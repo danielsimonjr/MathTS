@@ -10,7 +10,7 @@ export function fractionAsNumberRow(): { Fraction: ReferToSelf } {
     Fraction: mathTyped.referToSelf(
       (self) =>
         (x: Fraction): unknown =>
-          (self as unknown as (v: number) => unknown)(x.valueOf())
+          (self as (v: number) => unknown)(x.valueOf())
     ),
   };
 }

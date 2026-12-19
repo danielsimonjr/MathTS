@@ -6,42 +6,20 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { DenseMatrix } from '../src/types/DenseMatrix.js';
 
-// Mock the parallel worker pool to avoid spinning up real workers
-vi.mock('@danielsimonjr/mathts-parallel', () => {
-  return {
-    computePool: {
-      initialize: vi.fn().mockResolvedValue(undefined),
-      terminate: vi.fn().mockResolvedValue(undefined),
-      abs: vi.fn().mockImplementation(async (data: Float64Array) => {
-        // Return a mocked ParallelResult
-        const result = new Float64Array(data.length);
-        for (let i = 0; i < data.length; i++) {
-          result[i] = Math.abs(data[i]);
-        }
-        return { result, timeMs: 1 };
-      }),
-      add: vi.fn().mockImplementation(async (a: Float64Array, b: Float64Array) => {
-        const result = new Float64Array(a.length);
-        for (let i = 0; i < a.length; i++) {
-          result[i] = a[i] + b[i];
-        }
-        return { result, timeMs: 1 };
-      }),
-    },
-  };
-});
-
-// Import the module under test AFTER the mock is registered. vitest hoists
-// vi.mock above static imports; Bun's test runner does not, and
-// src/parallel-matrix.ts copies the imported computePool into a local const at
-// load time, so a static import here would bind the REAL pool.
-const { parallelMatrixAbs, parallelMatrixAdd, initializeParallelMatrix, terminateParallelMatrix } =
-  await import('../src/parallel-matrix.js');
+import { computePool } from '@danielsimonjr/mathts-parallel';
+import {
+  parallelMatrixAbs,
+  parallelMatrixAdd,
+  initializeParallelMatrix,
+  terminateParallelMatrix,
+} from '../src/parallel-matrix.js';
 
 describe('parallel-matrix operations', () => {
-  beforeEach(async () => {
-    // Reset all mocks before each test
-    vi.clearAllMocks();
+  beforeEach(() => {
+    vi.spyOn(computePool, 'initialize').mockResolvedValue(undefined);
+    vi.spyOn(computePool, 'terminate').mockResolvedValue(undefined);
+    vi.spyOn(computePool, 'abs');
+    vi.spyOn(computePool, 'add');
   });
 
   afterEach(() => {
@@ -50,13 +28,11 @@ describe('parallel-matrix operations', () => {
 
   describe('pool management', () => {
     it('should initialize and terminate computePool', async () => {
-      const parallelModule = await import('@danielsimonjr/mathts-parallel');
-
       await initializeParallelMatrix();
-      expect(parallelModule.computePool.initialize).toHaveBeenCalled();
+      expect(computePool.initialize).toHaveBeenCalled();
 
       await terminateParallelMatrix();
-      expect(parallelModule.computePool.terminate).toHaveBeenCalled();
+      expect(computePool.terminate).toHaveBeenCalled();
     });
   });
 
@@ -69,9 +45,8 @@ describe('parallel-matrix operations', () => {
       m = m.set(1, 1, 4);
 
       const result = (await parallelMatrixAbs(m)) as DenseMatrix;
-      const parallelModule = await import('@danielsimonjr/mathts-parallel');
 
-      expect(parallelModule.computePool.abs).toHaveBeenCalledTimes(1);
+      expect(computePool.abs).toHaveBeenCalledTimes(1);
 
       expect(result.rows).toBe(2);
       expect(result.cols).toBe(2);
@@ -85,9 +60,8 @@ describe('parallel-matrix operations', () => {
       const arr = new Float64Array([-1.5, 2.5, -3.0]);
 
       const result = (await parallelMatrixAbs(arr)) as Float64Array;
-      const parallelModule = await import('@danielsimonjr/mathts-parallel');
 
-      expect(parallelModule.computePool.abs).toHaveBeenCalledTimes(1);
+      expect(computePool.abs).toHaveBeenCalledTimes(1);
       expect(result[0]).toBe(1.5);
       expect(result[1]).toBe(2.5);
       expect(result[2]).toBe(3.0);
@@ -116,9 +90,8 @@ describe('parallel-matrix operations', () => {
       m2 = m2.set(1, 1, 40);
 
       const result = (await parallelMatrixAdd(m1, m2)) as DenseMatrix;
-      const parallelModule = await import('@danielsimonjr/mathts-parallel');
 
-      expect(parallelModule.computePool.add).toHaveBeenCalledTimes(1);
+      expect(computePool.add).toHaveBeenCalledTimes(1);
 
       expect(result.get(0, 0)).toBe(11);
       expect(result.get(0, 1)).toBe(22);

@@ -172,7 +172,7 @@ export function createRealSymmetric({
     let Vab = getAijBig(x);
     // no tolerance is below one unit of the working precision, relative to
     // the largest off-diagonal entry (see diag)
-    const Big = scale.constructor as unknown as { precision: number };
+    const Big = scale.constructor as Function & { precision: number };
     const unit = multiplyScalar(bignumber(`1e-${Big.precision}`), Vab[1]) as BigNumber;
     const e0rel = multiplyScalar(
       abs(multiplyScalar(precision, bignumber(1 / N))),
@@ -231,9 +231,7 @@ export function createRealSymmetric({
   function getThetaBig(aii: BigNumber, ajj: BigNumber, aij: BigNumber): BigNumber {
     const denom = subtract(ajj, aii) as BigNumber;
     if (bigLte(abs(denom), multiplyScalar(bignumber(config.relTol as number), abs(aij)))) {
-      return (bignumber(-1) as BigNumber & { acos(): BigNumber })
-        .acos()
-        .div(4) as unknown as BigNumber;
+      return (bignumber(-1) as BigNumber & { acos(): BigNumber }).acos().div(4) as BigNumber;
     } else {
       return multiplyScalar(
         bignumber(0.5),

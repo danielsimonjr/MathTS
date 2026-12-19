@@ -41,8 +41,8 @@ describe('DenseMatrix.diagonal on non-square matrices', () => {
 
 describe('DenseMatrix constructor validation', () => {
   it('rejects unsupported data types', () => {
-    expect(() => new DenseMatrix(1, 1, 'abc' as unknown as number[])).toThrow(TypeError);
-    expect(() => new DenseMatrix(1, 1, 5 as unknown as number[])).toThrow(TypeError);
+    expect(() => Reflect.construct(DenseMatrix, [1, 1, 'abc'])).toThrow(TypeError);
+    expect(() => Reflect.construct(DenseMatrix, [1, 1, 5])).toThrow(TypeError);
   });
   it('rejects non-integer and NaN dimensions', () => {
     expect(() => new DenseMatrix(1.5, 2)).toThrow(/integers/);

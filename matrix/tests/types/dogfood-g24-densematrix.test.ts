@@ -48,9 +48,9 @@ describe('G24 dogfood — DenseMatrix (#810 #814 #815)', () => {
       [1, 2],
       [3, 4],
     ]);
-    expect(() => A.multiply(null as unknown as number)).toThrow(TypeError);
-    expect(() => A.multiply(null as unknown as number)).toThrow(/scale|scalar|matrix/);
-    expect(() => A.multiply(null as unknown as number)).not.toThrow(/undefined×undefined/);
+    expect(() => Reflect.apply(A.multiply, A, [null])).toThrow(TypeError);
+    expect(() => Reflect.apply(A.multiply, A, [null])).toThrow(/scale|scalar|matrix/);
+    expect(() => Reflect.apply(A.multiply, A, [null])).not.toThrow(/undefined×undefined/);
   });
 
   it('#815 scalar multiply matches mathjs on NaN, Infinity, and negative zero', () => {
@@ -119,7 +119,7 @@ describe('G24 dogfood — DenseMatrix (#810 #814 #815)', () => {
   it('#814 rejects empty and non-numeric nested arrays and keeps (rows, cols)', () => {
     expect(() => new DenseMatrix([])).toThrow(/non-empty/);
     expect(() => new DenseMatrix([[]])).toThrow(/non-empty/);
-    expect(() => new DenseMatrix([[1, 'a']] as unknown as number[][])).toThrow(/numbers/);
+    expect(() => Reflect.construct(DenseMatrix, [[[1, 'a']]])).toThrow(/numbers/);
     expect(() => DenseMatrix.fromArray([[1, 2], [3]])).toThrow(/rectangular/);
     const z = new DenseMatrix(2, 3);
     expect(z.rows).toBe(2);

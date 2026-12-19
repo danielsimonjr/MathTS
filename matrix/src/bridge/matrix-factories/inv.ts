@@ -133,7 +133,9 @@ const buildInv =
      * @return {number | Complex | Array | Matrix} The inverse of `x`.
      */
     return typed(name, {
-      'Array | Matrix': function (x: Scalar[] | Matrix): Scalar[] | Matrix {
+      'Array | Matrix': function (
+        x: Scalar[] | Scalar[][] | Matrix
+      ): Scalar[] | Scalar[][] | Matrix {
         const size = isMatrix(x) ? (x as Matrix).size() : arraySize(x as Scalar[]);
         switch (size.length) {
           case 1:
@@ -167,7 +169,7 @@ const buildInv =
                 return matrix(_invScaled(matX.valueOf() as Scalar[][], rows, cols), storage);
               } else {
                 // return an Array
-                return _invScaled(x as Scalar[][], rows, cols) as unknown as Scalar[];
+                return _invScaled(x as Scalar[][], rows, cols);
               }
             } else {
               throw notSquareError('Matrix must be square ' + '(size: ' + format(size, {}) + ')');
@@ -198,7 +200,7 @@ const buildInv =
       if (!mat.every((row) => row.every((v) => typeof v === 'number'))) {
         return _inv(mat, rows, cols);
       }
-      const nums = mat as unknown as number[][];
+      const nums = mat as number[][];
       // When the entries span more than the double range, the scale flushes the small ones
       // to zero, and the scaled matrix can read as singular, while the unscaled run can
       // overflow to a finite zero matrix (#1162). The scaled run returns null on an error
@@ -212,12 +214,8 @@ const buildInv =
           if (e === 0) return _inv(mat, rows, cols);
           try {
             const scaled = nums.map((row) => row.map((v) => ldexp(v, e)));
-            const inverse = _inv(
-              scaled as unknown as Scalar[][],
-              rows,
-              cols
-            ) as unknown as number[][];
-            return inverse.map((row) => row.map((v) => ldexp(v, e))) as unknown as Scalar[][];
+            const inverse = _inv(scaled, rows, cols) as number[][];
+            return inverse.map((row) => row.map((v) => ldexp(v, e)));
           } catch (err) {
             scaledError = err;
             return null;

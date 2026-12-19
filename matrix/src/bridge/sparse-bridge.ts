@@ -85,7 +85,7 @@ export function isStructuralZero(value: unknown): boolean {
     }
     if (value instanceof Fraction) return value.isZero();
     if (isUnit(value)) {
-      const unit = value as unknown as { value: unknown };
+      const unit = value as { value: unknown };
       return unit.value !== null && unit.value !== undefined && isStructuralZero(unit.value);
     }
     const maybeZero = value as { isZero?: () => boolean; n?: unknown };
@@ -554,7 +554,7 @@ export class BridgeSparseMatrix {
       throw new SyntaxError('Wrong number of arguments');
     }
     if (!isIndex(index)) throw new TypeError('Invalid index');
-    const selector = index as unknown as MatrixIndexLike;
+    const selector = index as typeof index & MatrixIndexLike;
     const dimensions = matrixIndexSelectors(selector);
     if (arguments.length === 1) return this._selectSubset(selector, dimensions);
     return this._replaceSubset(selector, dimensions, replacement, defaultValue);
