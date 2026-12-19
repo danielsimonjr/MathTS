@@ -1,3 +1,4 @@
+import { members, callable } from '../runtime.js';
 /**
  * G16 — mathjs compat surface (#730 #731 #732 #733 #734 #738)
  */
@@ -12,8 +13,8 @@ describe('G16 dogfood — mathjs compat surface', () => {
     const mj = mjCreate(mjAll);
     mj.import({ addFive: (x: number) => x + 5 });
     mt.import({ addFive: (x: number) => x + 5 });
-    expect((mj as unknown as { addFive: (x: number) => number }).addFive(10)).toBe(15);
-    expect((mt as unknown as { addFive: (x: number) => number }).addFive(10)).toBe(15);
+    expect((members(mj, 'addFive') as { addFive: (x: number) => number }).addFive(10)).toBe(15);
+    expect((members(mt, 'addFive') as { addFive: (x: number) => number }).addFive(10)).toBe(15);
     expect(mt.evaluate('addFive(10)')).toBe(15);
   });
 
@@ -110,14 +111,14 @@ describe('G16 dogfood — mathjs compat surface', () => {
       },
       { override: true }
     );
-    expect((mt.parse as unknown as () => string)()).toBe('leaked');
+    expect((callable(mt.parse) as () => string)()).toBe('leaked');
     expect(() => safe('parse("1+1")')).toThrow();
     expect(() => safe('map([1], x ? parse : 0)')).toThrow(/Undefined symbol parse/);
     // The default (mathjs) policy resolves the module parse, not the planted import.
     const parsed = (mt.evaluate as (e: string) => { toString(): string })('parse("1+1")');
     expect(parsed.toString()).toBe('1 + 1');
     const unsafeParsed = (
-      mt.evaluateWithOptions as unknown as (
+      mt.evaluateWithOptions as (
         e: string,
         s?: unknown,
         o?: { unsafe: boolean }
@@ -177,8 +178,8 @@ describe('G16 dogfood — mathjs compat surface', () => {
       expect(viaMember, name).not.toBe('leaked-' + name);
     }
 
-    const layers = (mt as unknown as { expression: { mathWithTransform: Record<string, unknown> } })
-      .expression.mathWithTransform;
+    const layers = (mt as { expression: { mathWithTransform: Record<string, unknown> } }).expression
+      .mathWithTransform;
     for (const name of denied) {
       expect(Object.prototype.hasOwnProperty.call(layers, name), name).toBe(false);
     }
@@ -213,8 +214,8 @@ describe('G16 dogfood — mathjs compat surface', () => {
     mjWrap.import({ read }, { wrap: true });
     const mtUnit = mtWrap.unit(5, 'cm');
     const mjUnit = mjWrap.unit(5, 'cm');
-    expect((mtWrap as unknown as { read: (x: unknown) => unknown }).read(mtUnit)).toEqual(
-      (mjWrap as unknown as { read: (x: unknown) => unknown }).read(mjUnit)
+    expect((members(mtWrap, 'read') as { read: (x: unknown) => unknown }).read(mtUnit)).toEqual(
+      (members(mjWrap, 'read') as { read: (x: unknown) => unknown }).read(mjUnit)
     );
   });
 
@@ -227,8 +228,10 @@ describe('G16 dogfood — mathjs compat surface', () => {
     expect(fMj(2)).toBe(3);
     expect(() => fMt('a')).toThrow();
     expect(() => fMj('a')).toThrow();
-    const mtIs = mt.typed as unknown as { isTypedFunction(value: unknown): boolean };
-    const mjIs = mj.typed as unknown as { isTypedFunction(value: unknown): boolean };
+    const mtIs = mt.typed as { isTypedFunction(value: unknown): boolean };
+    const mjIs = members(mj.typed, 'isTypedFunction') as {
+      isTypedFunction(value: unknown): boolean;
+    };
     expect(mtIs.isTypedFunction(fMt)).toBe(true);
     expect(mjIs.isTypedFunction(fMj)).toBe(true);
   });

@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import * as compat from '../../../src/index.js';
@@ -89,13 +90,13 @@ function compareMap(shim: TestInstance, upstream: TestInstance): void {
 }
 
 it('matches the six MathJS map signatures on the named export', () => {
-  compareMap(compat as unknown as TestInstance, mathjs as unknown as TestInstance);
+  compareMap(compat as TestInstance, members(mathjs, 'map', 'matrix') as TestInstance);
 });
 
 it('matches MathJS map signatures on configured instances', () => {
   const config = { number: 'BigNumber', precision: 20 } as const;
   compareMap(
-    compat.create(compat.all, config) as unknown as TestInstance,
-    mathjs.create(mathjs.all, config) as unknown as TestInstance
+    compat.create(compat.all, config) as TestInstance,
+    members(mathjs.create(mathjs.all, config), 'map', 'matrix') as TestInstance
   );
 });

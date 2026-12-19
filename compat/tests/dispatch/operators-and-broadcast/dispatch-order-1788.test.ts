@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { create, all } from '../../../src/index.js';
@@ -54,11 +55,11 @@ const QUANTILE_SEQ_SIGNATURES = [
 
 describe('#1788 the typed-function 4.2.1 dispatch order of quantileSeq', () => {
   it('is the order of the mathjs function on this engine', () => {
-    const oracle = createOracle(oracleAll) as unknown as {
+    const oracle = members(createOracle(oracleAll), 'typed') as {
       typed: OracleTyped;
       quantileSeq: { _typedFunctionData: { signatures: { params: OracleParam[] }[] } };
     };
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = create(all) as Record<string, unknown>;
     const typed = createMathjsKernel({
       config: (math.config as () => never)(),
       BigNumber: math.BigNumber,
@@ -84,7 +85,7 @@ describe('#1788 the typed-function 4.2.1 dispatch order of quantileSeq', () => {
       show(s.params, oracleNames)
     );
     const actual = mathjsSignatureOrder(typed, QUANTILE_SEQ_SIGNATURES).map((s) =>
-      show(s.params as unknown as OracleParam[], ownNames)
+      show(s.params as OracleParam[], ownNames)
     );
     expect(actual.length).toBeGreaterThan(100);
     expect(actual).toEqual(expected);
@@ -133,8 +134,24 @@ describe('#1788 the typed-function 4.2.1 dispatch order of quantileSeq', () => {
     let compared = 0;
     const mismatches: string[] = [];
     for (const config of [{}, { number: 'BigNumber' as const }]) {
-      const oracle = createOracle(oracleAll, config) as unknown as SweepLib;
-      const compat = create(all, config) as unknown as SweepLib;
+      const oracle = members(
+        createOracle(oracleAll, config),
+        'typeOf',
+        'bignumber',
+        'fraction',
+        'complex',
+        'unit',
+        'matrix'
+      ) as SweepLib;
+      const compat = members(
+        create(all, config),
+        'typeOf',
+        'bignumber',
+        'fraction',
+        'complex',
+        'unit',
+        'matrix'
+      ) as SweepLib;
       for (let p = 0; p < 12; p++) {
         for (let d = 0; d < 4; d++) {
           for (const extra of extras) {

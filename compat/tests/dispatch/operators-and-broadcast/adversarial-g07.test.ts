@@ -25,7 +25,7 @@ type Lib = Record<string, (...args: unknown[]) => unknown> & {
   unit(a: string): unknown;
   matrix(a: unknown): unknown;
 };
-const asLib = (L: Record<string, unknown>): Lib => L as unknown as Lib;
+const asLib = (L: Record<string, unknown>): Lib => L as Lib;
 
 describe('G07 F1 — nullish must be element-wise on a collection (mathjs 15.3.0)', () => {
   it('control: the ?? operator fills nullish collection elements like the oracle', () => {

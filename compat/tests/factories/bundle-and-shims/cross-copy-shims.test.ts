@@ -23,13 +23,13 @@ beforeAll(async () => {
 
 describe('the shims with a value of a second copy of core', () => {
   it('complex keeps both parts', () => {
-    const z = complex(new core2.Complex(3, 4) as never) as unknown as { re: number; im: number };
+    const z = complex(new core2.Complex(3, 4) as never) as { re: number; im: number };
     expect([z.re, z.im]).toEqual([3, 4]);
   });
 
   it('fraction keeps a denominator above 2^53', () => {
     const d = 2n ** 60n + 1n;
-    const f = fraction(new core2.Fraction(1n, d) as never) as unknown as {
+    const f = fraction(new core2.Fraction(1n, d) as never) as {
       numerator?: bigint;
       denominator?: bigint;
       s?: bigint;

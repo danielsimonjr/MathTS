@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import * as compat from '../../../src/index.js';
@@ -78,13 +79,16 @@ function compare(upstream: TestInstance, shim: TestInstance): void {
 }
 
 it('exposes and runs every MathJS relational signature on the named exports', () => {
-  compare(mathjs as unknown as TestInstance, compat as unknown as TestInstance);
+  compare(
+    members(mathjs, 'bignumber') as TestInstance,
+    members(compat, 'bignumber') as TestInstance
+  );
 });
 
 it('exposes and runs every MathJS relational signature on configured instances', () => {
   const config = { number: 'BigNumber', precision: 18, relTol: 0.01, absTol: 0.001 } as const;
-  const upstream = mathjs.create(mathjs.all, config) as unknown as TestInstance;
-  const shim = compat.create(compat.all, config) as unknown as TestInstance;
+  const upstream = members(mathjs.create(mathjs.all, config), 'bignumber') as TestInstance;
+  const shim = compat.create(compat.all, config) as TestInstance;
   compare(upstream, shim);
   for (const name of ['larger', 'largerEq', 'smaller', 'smallerEq'] as const) {
     expect(shim[name].signatures['number,number'](1, 1.002)).toEqual(

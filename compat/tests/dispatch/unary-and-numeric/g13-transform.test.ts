@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
@@ -72,7 +73,7 @@ const MATRIX = [
 
 describe('G13 — expression.transform (#1572)', () => {
   const mt = createCompat(compatAll, {});
-  const mj = createMathjs(mathjsAll, {}) as unknown as {
+  const mj = members(createMathjs(mathjsAll, {}), 'expression') as {
     expression: { transform: Record<string, unknown>; mathWithTransform: Record<string, unknown> };
     evaluate(expression: string): unknown;
     format(value: unknown, options: { precision: number }): string;

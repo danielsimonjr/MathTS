@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -60,7 +61,7 @@ describe('named MathJS symbols', () => {
     const math = compat.create(compat.all);
     const metadata = { isClass: true };
     // The oracle declarations omit runtime metadata and restrict dependency names.
-    const oracleFactory = oracle.factory as unknown as typeof compat.factory;
+    const oracleFactory = oracle.factory as typeof compat.factory;
     const reference = oracleFactory(
       'example',
       ['required', '?optional'],
@@ -87,7 +88,7 @@ describe('named MathJS symbols', () => {
 
   it('can construct a dependency factory from a named import', () => {
     const fixture = compat.factory('answer', [], () => 42);
-    const math = compat.create({ fixture }) as unknown as { answer: number };
+    const math = members(compat.create({ fixture }), 'answer');
     expect(math.answer).toBe(42);
   });
 });

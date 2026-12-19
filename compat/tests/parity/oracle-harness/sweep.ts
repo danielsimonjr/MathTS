@@ -286,7 +286,7 @@ export function sweepPool(options?: {
   // Named exports are checked with values constructed by the corresponding surface.
   const namedReference = options?.named === 'mathjs' ? mathjsNamed : compatNamed.default;
   const { mathjs: reference, compat } = options?.named
-    ? { mathjs: namedReference as unknown as Lib, compat: compatNamed as unknown as Lib }
+    ? { mathjs: namedReference as Lib, compat: compatNamed as Lib }
     : pair({});
   // MathJS also exports factories that take dependency objects. The direct operand
   // sweep covers names that MathJS installs as functions on a complete instance.
@@ -294,8 +294,8 @@ export function sweepPool(options?: {
     options?.named === 'mathjs' ? mathjsNamed.create(mathjsNamed.all) : undefined;
   const oraclePool = buildPool(reference);
   const compatPool = buildPool(compat);
-  const compatRecord = compat as unknown as Record<string, unknown>;
-  const oracleRecord = reference as unknown as Record<string, unknown>;
+  const compatRecord = compat as Record<string, unknown>;
+  const oracleRecord = reference as Record<string, unknown>;
   const names = Object.keys(compatRecord).filter(
     (k) =>
       typeof compatRecord[k] === 'function' &&
@@ -432,6 +432,6 @@ export function sweepDocs(
 }
 
 export function compatFunctionNames(): string[] {
-  const compat = createCompat(compatAll, {}) as unknown as Record<string, unknown>;
+  const compat = createCompat(compatAll, {}) as Record<string, unknown>;
   return Object.keys(compat).filter((k) => typeof compat[k] === 'function');
 }

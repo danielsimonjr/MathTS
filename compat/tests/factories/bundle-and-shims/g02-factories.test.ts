@@ -124,19 +124,16 @@ const FRACTION_REJECTED = [
 ];
 
 describe('G02 factory binding (#1550)', () => {
-  it.each(TABLE_ROWS.map((row) => row.slice(0, 1) as unknown as [string]) as [string][])(
-    '%s matches the oracle',
-    (label) => {
-      const run = TABLE_ROWS.find((row) => row[0] === label)?.[1];
-      expect(run).toBeDefined();
-      expectSame(label, undefined, run as unknown as (L: Record<string, unknown>) => unknown);
-    }
-  );
+  it.each(TABLE_ROWS.map(([label]): [string] => [label]))('%s matches the oracle', (label) => {
+    const run = TABLE_ROWS.find((row) => row[0] === label)?.[1];
+    expect(run).toBeDefined();
+    expectSame(label, undefined, run as (L: Record<string, unknown>) => unknown);
+  });
 
   it('std of a Complex keeps the Complex on the named export too', () => {
     const { mathjs, compat } = pair({});
-    const mrec = mathjs as unknown as Record<string, (...args: unknown[]) => unknown>;
-    const crec = compat as unknown as Record<string, (...args: unknown[]) => unknown>;
+    const mrec = mathjs as Record<string, (...args: unknown[]) => unknown>;
+    const crec = compat as Record<string, (...args: unknown[]) => unknown>;
     expect(compat.typeOf(crec.std(crec.complex(1, 2), 2))).toBe(
       mathjs.typeOf(mrec.std(mrec.complex(1, 2), 2))
     );
@@ -144,14 +141,11 @@ describe('G02 factory binding (#1550)', () => {
 });
 
 describe('G02 arity and type rejections (#1587)', () => {
-  it.each(ARITY_ROWS.map((row) => row.slice(0, 1) as unknown as [string]) as [string][])(
-    '%s matches the oracle',
-    (label) => {
-      const run = ARITY_ROWS.find((row) => row[0] === label)?.[1];
-      expect(run).toBeDefined();
-      expectSame(label, undefined, run as unknown as (L: Record<string, unknown>) => unknown);
-    }
-  );
+  it.each(ARITY_ROWS.map(([label]): [string] => [label]))('%s matches the oracle', (label) => {
+    const run = ARITY_ROWS.find((row) => row[0] === label)?.[1];
+    expect(run).toBeDefined();
+    expectSame(label, undefined, run as (L: Record<string, unknown>) => unknown);
+  });
 
   it('BigNumber-config erf(0.2) through evaluate throws like mathjs', () => {
     expectSame('erf(0.2) under BigNumber', BIG, (L) =>
@@ -161,8 +155,8 @@ describe('G02 arity and type rejections (#1587)', () => {
 
   it('count of a boolean is the string length', () => {
     const { mathjs, compat } = pair({});
-    const crec = compat as unknown as Record<string, (x: unknown) => unknown>;
-    const mrec = mathjs as unknown as Record<string, (x: unknown) => unknown>;
+    const crec = compat as Record<string, (x: unknown) => unknown>;
+    const mrec = mathjs as Record<string, (x: unknown) => unknown>;
     expect(crec.count(true)).toBe(4);
     expect(crec.count(false)).toBe(5);
     expect(mrec.count(true)).toBe(4);
@@ -186,7 +180,7 @@ function outcomeOf(
   run: (rec: Record<string, unknown>) => unknown
 ): string {
   try {
-    const v = run(lib as unknown as Record<string, unknown>);
+    const v = run(lib as Record<string, unknown>);
     return lib.typeOf(v) + ' ' + lib.format(v, { precision: 14 });
   } catch (e) {
     return 'throws ' + (e as Error).message;
@@ -196,8 +190,8 @@ function outcomeOf(
 describe('G02 expm (#1588)', () => {
   it('expm of an Array is a DenseMatrix', () => {
     const { mathjs, compat } = pair({});
-    const crec = compat as unknown as Record<string, (...args: unknown[]) => unknown>;
-    const mrec = mathjs as unknown as Record<string, (...args: unknown[]) => unknown>;
+    const crec = compat as Record<string, (...args: unknown[]) => unknown>;
+    const mrec = mathjs as Record<string, (...args: unknown[]) => unknown>;
     const r = crec.expm([
       [0, 2],
       [0, 0],

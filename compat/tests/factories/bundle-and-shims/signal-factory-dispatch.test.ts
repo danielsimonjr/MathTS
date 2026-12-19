@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as mathjs from 'mathjs';
 import { describe, expect, it } from 'vitest';
 import { createFreqz, createZpk2tf } from '../../../src/index.js';
@@ -9,8 +10,8 @@ const factories = { createFreqz, createZpk2tf };
 
 for (const name of ['createFreqz', 'createZpk2tf'] as const) {
   describe(name, () => {
-    const oracle = (mathjs as unknown as Record<string, Factory>)[name];
-    const candidate = factories[name] as unknown as Factory;
+    const oracle = (members(mathjs, 'createFft') as Record<string, Factory>)[name];
+    const candidate = factories[name] as Factory;
 
     it('matches every direct MathJS row, including the default grid and gain', () => {
       const expected = oracle(mathjs);

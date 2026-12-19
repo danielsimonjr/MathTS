@@ -61,7 +61,7 @@ describe('final eight lines — index compare, G02 count/variance/reduce', () =>
       qr(matrix: unknown): unknown;
     }
     // The one cast of this test: compat and mathjs are read through the same loose surface.
-    for (const lib of [math, oracle] as unknown as QrSurface[]) {
+    for (const lib of [math, oracle] as QrSurface[]) {
       const empty = lib.matrix([]);
       empty.resize([0, 2], 0);
       expect(() => lib.qr(empty)).toThrow(

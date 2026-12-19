@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -12,10 +13,10 @@ it('matches the types, values and errors for mixed polynomial coefficients', () 
     math: Pick<typeof mathjs, 'polynomialRoot' | 'bignumber' | 'fraction' | 'typeOf' | 'format'>
   ) {
     return [math.bignumber(0.5), math.fraction(1, 3)].map((constant) => {
-      const [root] = math.polynomialRoot(constant as unknown as number, 3);
+      const [root] = Reflect.apply(math.polynomialRoot, math, [constant, 3]);
       let error: unknown;
       try {
-        math.polynomialRoot(constant as unknown as number, 0);
+        Reflect.apply(math.polynomialRoot, math, [constant, 0]);
       } catch (caught) {
         error = caught;
       }
@@ -28,8 +29,25 @@ it('matches the types, values and errors for mixed polynomial coefficients', () 
   }
 
   const expected = results(mathjs);
-  expect(results(compat as unknown as typeof mathjs)).toEqual(expected);
-  expect(results(compat.create(compat.all) as unknown as typeof mathjs)).toEqual(expected);
+  expect(
+    results(
+      members(compat, 'polynomialRoot', 'bignumber', 'fraction', 'typeOf', 'format') as Parameters<
+        typeof results
+      >[0]
+    )
+  ).toEqual(expected);
+  expect(
+    results(
+      members(
+        compat.create(compat.all),
+        'polynomialRoot',
+        'bignumber',
+        'fraction',
+        'typeOf',
+        'format'
+      ) as Parameters<typeof results>[0]
+    )
+  ).toEqual(expected);
 });
 
 it('matches the documented cubic expression under BigNumber configuration', () => {

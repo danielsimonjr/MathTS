@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 /**
  * Issue #1160 in compat: `fraction` and `number` as callbacks, and the compat `fraction` shim.
  *
@@ -25,9 +26,9 @@ type Lib = {
   bignumber(x: unknown): unknown;
 };
 
-const mt = create(all) as unknown as Lib;
-const mj = mjCreate(mjAll) as unknown as Record<string, (...args: unknown[]) => unknown>;
-const frac = fraction as unknown as (...args: unknown[]) => unknown;
+const mt = create(all) as Lib;
+const mj = members(mjCreate(mjAll), 'fraction') as Record<string, (...args: unknown[]) => unknown>;
+const frac = fraction as (...args: unknown[]) => unknown;
 
 /** The text of every entry (deep): a Fraction compares as mathjs prints it ('0.5', '0.(3)'). */
 function text(x: unknown): string {

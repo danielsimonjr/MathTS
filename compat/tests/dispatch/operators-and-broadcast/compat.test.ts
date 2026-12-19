@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 /**
  * @danielsimonjr/mathts-compat Tests
  *
@@ -44,7 +45,7 @@ import {
 
 /** mathjs `DenseMatrix#get` takes one array index. */
 function cell(matrix: object, index: number[]): unknown {
-  return (matrix as unknown as { get(index: number[]): unknown }).get(index);
+  return (matrix as { get(index: number[]): unknown }).get(index);
 }
 
 describe('@danielsimonjr/mathts-compat', () => {
@@ -110,7 +111,7 @@ describe('@danielsimonjr/mathts-compat', () => {
         [1, 0],
         [2, 0],
       ]);
-      const f = complex as unknown as (...a: unknown[]) => Complex;
+      const f = complex as (...a: unknown[]) => Complex;
       expect(() => f(1, 2, 3)).toThrow(/Too many arguments in function complex/);
       expect(() => f(undefined, 1)).toThrow(TypeError);
       expect(() => f(null, 1)).toThrow(TypeError);
@@ -219,7 +220,7 @@ describe('@danielsimonjr/mathts-compat', () => {
       const m = matrix();
 
       expect(isMatrix(m)).toBe(true);
-      expect((m as unknown as mathjs.Matrix).size()[0]).toBe(0);
+      expect((members(m, 'size') as mathjs.Matrix).size()[0]).toBe(0);
       expect(m.cols).toBe(0);
     });
   });
@@ -247,7 +248,7 @@ describe('@danielsimonjr/mathts-compat', () => {
       const t = transpose(m);
       if (Array.isArray(t)) throw new TypeError('transpose(Matrix) must return a Matrix');
 
-      expect((t as unknown as mathjs.Matrix).size()[0]).toBe(3);
+      expect((members(t, 'size') as mathjs.Matrix).size()[0]).toBe(3);
       expect(t.cols).toBe(2);
       expect(cell(t, [0, 0])).toBe(1);
       expect(cell(t, [0, 1])).toBe(4);
@@ -298,11 +299,11 @@ describe('@danielsimonjr/mathts-compat', () => {
     it('zeros() should create zero matrix', () => {
       const z = zeros(2, 3) as DenseMatrix;
       // #1550: the mathjs-shaped factory returns the mathjs DenseMatrix kind.
-      expect(
-        (z as unknown as { isDenseMatrix?: boolean }).isDenseMatrix ?? z instanceof DenseMatrix
-      ).toBe(true);
+      expect((z as { isDenseMatrix?: boolean }).isDenseMatrix ?? z instanceof DenseMatrix).toBe(
+        true
+      );
 
-      expect((z as unknown as mathjs.Matrix).size()[0]).toBe(2);
+      expect((members(z, 'size') as mathjs.Matrix).size()[0]).toBe(2);
       expect(z.cols).toBe(3);
       expect(cell(z, [0, 0])).toBe(0);
     });
@@ -310,9 +311,9 @@ describe('@danielsimonjr/mathts-compat', () => {
     it('ones() should create ones matrix', () => {
       const o = ones(2, 2) as DenseMatrix;
       // #1550: the mathjs-shaped factory returns the mathjs DenseMatrix kind.
-      expect(
-        (o as unknown as { isDenseMatrix?: boolean }).isDenseMatrix ?? o instanceof DenseMatrix
-      ).toBe(true);
+      expect((o as { isDenseMatrix?: boolean }).isDenseMatrix ?? o instanceof DenseMatrix).toBe(
+        true
+      );
 
       expect(cell(o, [0, 0])).toBe(1);
       expect(cell(o, [1, 1])).toBe(1);

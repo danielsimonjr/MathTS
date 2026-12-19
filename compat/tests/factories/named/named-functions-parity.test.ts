@@ -369,7 +369,7 @@ describe('named compatibility function imports', () => {
     const value = math.unit(10, 'm') as typeof math.speedOfLight;
     const expected = oracle.unit(10, 'm');
     const options = { offset: 1.5 };
-    const oracleToBest = oracle.toBest as unknown as (
+    const oracleToBest = oracle.toBest as (
       value: typeof expected,
       units: string | string[],
       options?: { offset: number }

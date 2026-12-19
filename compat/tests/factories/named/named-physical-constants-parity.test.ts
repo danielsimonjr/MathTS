@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -10,10 +11,10 @@ describe('named physical constants', () => {
     toJSON(): unknown;
     clone(): PhysicalConstant;
   };
-  const actual = compat as unknown as Record<string, PhysicalConstant>;
-  const expected = oracle as unknown as typeof actual;
+  const actual = members(compat, 'speedOfLight') as Record<string, PhysicalConstant>;
+  const expected = members(oracle, 'speedOfLight') as typeof actual;
 
-  const instance = compat.create(compat.all) as unknown as typeof actual;
+  const instance = members(compat.create(compat.all), 'speedOfLight') as typeof actual;
 
   it.each(MATHJS_UNIT_CONSTANTS)('exports the MathJS value of %s', (name, _, unit) => {
     expect(actual[name].toNumeric(unit) / expected[name].toNumeric(unit)).toBeCloseTo(1, 12);
