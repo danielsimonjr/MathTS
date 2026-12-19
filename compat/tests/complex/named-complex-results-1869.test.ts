@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import { Complex as NativeComplex } from '@danielsimonjr/mathts-core';
@@ -56,7 +57,7 @@ it('returns compatibility-owned roots for scalar and Complex inputs through name
   expect(compat.nthRoots.name).toBe(mathjs.nthRoots.name);
   expect(compat.nthRoots.length).toBe(mathjs.nthRoots.length);
   expect(Object.keys(compat.nthRoots.signatures)).toEqual(
-    Object.keys((mathjs.nthRoots as unknown as typeof compat.nthRoots).signatures)
+    Object.keys(requireMembers<typeof compat.nthRoots>(mathjs.nthRoots, 'signatures').signatures)
   );
 });
 

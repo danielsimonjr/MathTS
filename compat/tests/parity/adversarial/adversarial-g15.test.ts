@@ -35,9 +35,9 @@ import { create as createCompat, all as compatAll } from '../../../src/index.js'
 
 type Instance = ReturnType<typeof createCompat> & OracleInstance;
 
-const oracle = (config: Record<string, unknown> = {}) => create(all, config) as unknown as Instance;
+const oracle = (config: Record<string, unknown> = {}) => create(all, config) as Instance;
 const compat = (config: Record<string, unknown> = {}) =>
-  createCompat(compatAll, config) as unknown as Instance;
+  createCompat(compatAll, config) as Instance;
 
 /** Run `fn` on both instances and return the two string outcomes (ok text or a thrown error). */
 function both(fn: (l: Instance) => unknown, config: Record<string, unknown> = {}) {
@@ -188,10 +188,8 @@ describe('G15 policy: native core/expression Fraction formatting is unchanged fr
   it('core format() keeps the main output for integral Fractions ("2", "0", "1/3")', async () => {
     const core = await import('@danielsimonjr/mathts-core');
     const internal = await import('@danielsimonjr/mathts-core/internal');
-    const Fraction = (core as unknown as { Fraction: new (n: bigint, d: bigint) => unknown })
-      .Fraction;
-    const formatGeneric = (internal as unknown as { formatGeneric: (v: unknown) => string })
-      .formatGeneric;
+    const Fraction = (core as { Fraction: new (n: bigint, d: bigint) => unknown }).Fraction;
+    const formatGeneric = (internal as { formatGeneric: (v: unknown) => string }).formatGeneric;
     expect(formatGeneric(new Fraction(4n, 2n))).toBe('2');
     expect(formatGeneric(new Fraction(0n, 5n))).toBe('0');
     expect(formatGeneric(new Fraction(1n, 3n))).toBe('1/3');
@@ -200,8 +198,7 @@ describe('G15 policy: native core/expression Fraction formatting is unchanged fr
   it('creating a compat instance does not change native format of a Fraction', async () => {
     const functions = await import('@danielsimonjr/mathts-functions');
     const core = await import('@danielsimonjr/mathts-core');
-    const Fraction = (core as unknown as { Fraction: new (n: bigint, d: bigint) => unknown })
-      .Fraction;
+    const Fraction = (core as { Fraction: new (n: bigint, d: bigint) => unknown }).Fraction;
     const before = functions.format(new Fraction(2n, 1n));
     compat();
     const after = functions.format(new Fraction(2n, 1n));
@@ -210,13 +207,13 @@ describe('G15 policy: native core/expression Fraction formatting is unchanged fr
   });
 
   it('expression ConstantNode.toString() keeps the main output ("2", "1/3")', async () => {
-    const expr = (await import('@danielsimonjr/mathts-expression')) as unknown as {
+    const expr = (await import('@danielsimonjr/mathts-expression')) as {
       createConstantNode: (
         deps: Record<string, unknown>
       ) => new (v: unknown) => { toString(): string };
       createNode: (deps: Record<string, unknown>) => unknown;
     };
-    const core = (await import('@danielsimonjr/mathts-core')) as unknown as {
+    const core = (await import('@danielsimonjr/mathts-core')) as {
       Fraction: new (n: bigint, d: bigint) => unknown;
     };
     const ConstantNode = expr.createConstantNode({

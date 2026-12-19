@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { afterAll, beforeAll, describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { create, all } from '../../../src/index.js';
@@ -56,8 +57,8 @@ function outcome(run: () => unknown): string {
 
 describe('compat eigs of a Matrix (#1179)', () => {
   // The one cast of this file: compat and mathjs are read through the same loose surface.
-  const math = create(all) as unknown as Surface;
-  const oracle = mathjs.create(mathjs.all) as unknown as Surface;
+  const math = requireMembers<Surface>(create(all), 'eigs', 'matrix');
+  const oracle = requireMembers<Surface>(mathjs.create(mathjs.all), 'eigs', 'matrix');
   const calls: [string, (lib: Surface) => unknown][] = [
     ['the matrix with a complex pair', (lib) => lib.eigs(lib.matrix(A))],
     ['the 3x3 triage matrix', (lib) => lib.eigs(lib.matrix(T))],

@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as compat from '../../src/index.js';
@@ -40,8 +41,8 @@ describe.each([
   ['named', compat, mathjs],
   ['full', compat.create(compat.all), mathjs.create(mathjs.all)],
 ] as const)('%s complex constructor', (_name, instance, oracle) => {
-  const actual = instance as unknown as Surface;
-  const expected = oracle as unknown as Surface;
+  const actual = requireMembers<Surface>(instance, 'complex', 'Complex');
+  const expected = requireMembers<Surface>(oracle, 'complex', 'Complex');
 
   it('exposes each MathJS signature and constructs the same value through direct lookup', () => {
     const keys = Object.keys(expected.complex.signatures);

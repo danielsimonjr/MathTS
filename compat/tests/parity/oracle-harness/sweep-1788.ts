@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 /**
  * Case generator and outcome printer for the #1788 / #1844 differential sweep.
  *
@@ -46,7 +47,9 @@ export function showValue(L: SweepLib, v: unknown): string {
   if (Array.isArray(v)) return '[' + v.map((x) => showValue(L, x)).join(', ') + ']';
   if (isMatrixLike(v)) {
     const data =
-      v.storage() === 'sparse' ? (v as unknown as { toArray(): unknown }).toArray() : v.valueOf();
+      v.storage() === 'sparse'
+        ? (members(v, 'toArray') as { toArray(): unknown }).toArray()
+        : v.valueOf();
     return `${L.typeOf(v)}(${v.size().join('x')}) ${showValue(L, data)}`;
   }
   if (typeof v === 'number' && v === 0) return Object.is(v, -0) ? 'number -0' : 'number 0';

@@ -24,7 +24,7 @@ type Run = (L: Record<string, unknown>) => unknown;
 const run =
   (fn: (L: Instance) => unknown): Run =>
   (L) =>
-    fn(L as unknown as Instance);
+    fn(L as Instance);
 
 const arr = (v: unknown): string =>
   JSON.stringify((v as { toArray(): unknown[] }).toArray().map(String));
@@ -44,18 +44,14 @@ describe('g18 adversarial: zeta and symbolicEqual parity', () => {
     expect(doc).not.toMatch(/exact value `1\/120` to full\s+double precision/);
     const L = createCompat(compatAll, {});
     const O = create(all, {});
-    expect(show(L as unknown as ShowInstance, L.zeta(-3))).toBe(
-      show(O as unknown as ShowInstance, O.zeta(-3))
-    );
+    expect(show(L as ShowInstance, L.zeta(-3))).toBe(show(O as ShowInstance, O.zeta(-3)));
   });
 
   it('F2: pool sweep actually calls unary zeta', () => {
     const O = create(all, {});
     const L = createCompat(compatAll, {});
     expect(O.zeta.length).toBe(2);
-    expect(show(L as unknown as ShowInstance, L.zeta(-3))).toBe(
-      show(O as unknown as ShowInstance, O.zeta(-3))
-    );
+    expect(show(L as ShowInstance, L.zeta(-3))).toBe(show(O as ShowInstance, O.zeta(-3)));
     const { labels, arities } = sweepPool({ only: ['zeta'] });
     expect([...(arities.get('zeta') ?? [])]).toEqual(expect.arrayContaining([1, 2]));
     expect(labels.has('zeta: (number -3)')).toBe(false);

@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
@@ -18,9 +19,7 @@ interface OracleInstance {
   [name: string]: (...args: unknown[]) => unknown;
 }
 
-const oracle = createMathjs(mathjsAll, {}) as unknown as OracleInstance;
-
-type Fn = (...args: unknown[]) => unknown;
+const oracle = members(createMathjs(mathjsAll, {}), 'pow') as OracleInstance;
 
 function errorOf(run: () => unknown): string {
   try {
@@ -33,31 +32,23 @@ function errorOf(run: () => unknown): string {
 
 describe('G20 chain edge cases', () => {
   it('calling the Chain constructor without new throws like mathjs', () => {
-    const Chain = compat.Chain as unknown as { call(v: unknown): unknown };
+    const Chain = compat.Chain as { call(v: unknown): unknown };
     const compatError = errorOf(() => Chain.call(2));
-    const oracleError = errorOf(() =>
-      (oracle.Chain as unknown as { call(v: unknown): unknown }).call(2)
-    );
+    const oracleError = errorOf(() => (oracle.Chain as { call(v: unknown): unknown }).call(2));
     expect(compatError).toBe(oracleError);
     expect(compatError).toMatch(/new operator/);
   });
 
   it('an unknown property on a chain is undefined like mathjs', () => {
-    const compatValue = (compat.chain(2) as unknown as Record<string, unknown>).g20Nope;
-    const oracleValue = (oracle.chain(2) as unknown as Record<string, unknown>).g20Nope;
+    const compatValue = (compat.chain(2) as Record<string, unknown>).g20Nope;
+    const oracleValue = (oracle.chain(2) as Record<string, unknown>).g20Nope;
     expect(compatValue).toBe(oracleValue);
     expect(compatValue).toBeUndefined();
   });
 
   it('an imported function becomes a lazy chain method like mathjs', () => {
-    const compatImport = compat.import as unknown as (
-      o: Record<string, unknown>,
-      o2?: unknown
-    ) => void;
-    const oracleImport = oracle.import as unknown as (
-      o: Record<string, unknown>,
-      o2?: unknown
-    ) => void;
+    const compatImport = compat.import as (o: Record<string, unknown>, o2?: unknown) => void;
+    const oracleImport = oracle.import as (o: Record<string, unknown>, o2?: unknown) => void;
     const fn = (x: unknown) => (x as number) + 1;
     compatImport({ g20chainfn: fn }, { override: true });
     oracleImport({ g20chainfn: fn }, { override: true });
@@ -114,7 +105,7 @@ describe('G20 solveODE BigNumber options', () => {
       1,
       { tol: 1e-6 }
     );
-    const oracleSol = (oracle.solveODE as unknown as Fn)(f, om, 1, { tol: 1e-6 }) as {
+    const oracleSol = Reflect.apply(oracle.solveODE, oracle, [f, om, 1, { tol: 1e-6 }]) as {
       t: unknown;
       y: unknown;
     };
@@ -150,11 +141,7 @@ describe('G20 predictable fraction-power fallbacks', () => {
 
 describe('G20 unsafe-scope expression bindings', () => {
   it('evaluate() inside the unsafe scope reads and updates the config', () => {
-    const evaluate = compat.evaluateWithOptions as unknown as (
-      e: string,
-      s?: unknown,
-      o?: unknown
-    ) => unknown;
+    const evaluate = compat.evaluateWithOptions as (e: string, s?: unknown, o?: unknown) => unknown;
     const inner = evaluate('evaluate("config()")', {}, { unsafe: true }) as Record<string, unknown>;
     expect(inner.relTol).toBe(1e-12);
     const updated = evaluate(
@@ -166,11 +153,7 @@ describe('G20 unsafe-scope expression bindings', () => {
   });
 
   it('help() inside the unsafe scope resolves a function reference', () => {
-    const evaluate = compat.evaluateWithOptions as unknown as (
-      e: string,
-      s?: unknown,
-      o?: unknown
-    ) => unknown;
+    const evaluate = compat.evaluateWithOptions as (e: string, s?: unknown, o?: unknown) => unknown;
     const help = evaluate('help(sin)', {}, { unsafe: true }) as { doc?: { name?: string } };
     expect(help.doc?.name).toBe('sin');
   });
@@ -207,14 +190,14 @@ describe('G20 Fraction-aware format and print wrappers', () => {
   });
 
   it('print with a dotted template placeholder matches the mathjs output', () => {
-    const compatOut = (compat.print as unknown as Fn)('v={{a.b}}', { a: { b: 5 } });
-    const oracleOut = (oracle.print as unknown as Fn)('v={{a.b}}', { a: { b: 5 } });
+    const compatOut = Reflect.apply(compat.print, compat, ['v={{a.b}}', { a: { b: 5 } }]);
+    const oracleOut = Reflect.apply(oracle.print, oracle, ['v={{a.b}}', { a: { b: 5 } }]);
     expect(compatOut).toBe(oracleOut);
   });
 
   it('print with a non-string first argument reports the mathjs error', () => {
-    const compatError = errorOf(() => (compat.print as unknown as Fn)(5));
-    const oracleError = errorOf(() => (oracle.print as unknown as Fn)(5));
+    const compatError = errorOf(() => Reflect.apply(compat.print, compat, [5]));
+    const oracleError = errorOf(() => Reflect.apply(oracle.print, oracle, [5]));
     expect(compatError).toBe(oracleError);
     expect(compatError).toMatch(/expected: string or boolean/);
   });

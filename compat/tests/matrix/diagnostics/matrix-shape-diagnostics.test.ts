@@ -1,9 +1,10 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
 // The pinned package exports legacy factories at runtime, but its declarations omit them.
-const oracleRuntime = mathjs as unknown as typeof compat;
+const oracleRuntime = requireMembers<typeof compat>(mathjs, 'matrix');
 
 function diagnostic(fn: (...args: never[]) => unknown, args: unknown[]) {
   try {

@@ -1,3 +1,4 @@
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 import { chainTypedFromInstance, createChain } from '../../../src/instance/chain-create.js';
@@ -39,7 +40,7 @@ describe('G20 chain implementation branches (#1575)', () => {
     expect(c.done()).toBe(2);
     const revived = ChainCtor.fromJSON({ value: 7 });
     expect(revived.done()).toBe(7);
-    const bareCall = ChainCtor as unknown as (value?: unknown) => unknown;
+    const bareCall = runtimeFunction(ChainCtor);
     expect(() => bareCall(3)).toThrow(/Constructor must be called with the new operator/);
   });
 });

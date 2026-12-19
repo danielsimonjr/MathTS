@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -31,12 +32,9 @@ it('matches MathJS subset errors through calls, signatures and typed.find', () =
     ['Matrix,Index,any', [[1]], [0], 4],
     ['Array,Index', [[1]], [0, 2]],
   ] as const;
-  const surfaces = [
-    compat.subset,
-    full.subset,
-    selected.subset,
-    direct,
-  ] as unknown as SubsetDispatch[];
+  const surfaces = [compat.subset, full.subset, selected.subset, direct].map((value) =>
+    requireMembers<SubsetDispatch>(value, 'signatures')
+  );
 
   for (const [signature, value, indices, ...replacement] of cases) {
     const actualValue = signature.startsWith('Matrix,')

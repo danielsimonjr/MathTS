@@ -2,6 +2,7 @@
  * mathjs 15.3.0 matrix model parity (#1785): compat constructor guards, jagged
  * arithmetic, sparse iterator.
  */
+import { requireMembers, runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 
@@ -11,22 +12,22 @@ const NEW_MSG = 'Constructor must be called with the new operator';
 
 describe('matrix model #1785', () => {
   it('DenseMatrix without new throws SyntaxError', () => {
-    const Dense = math.DenseMatrix as unknown as (...args: unknown[]) => unknown;
+    const Dense = runtimeFunction(math.DenseMatrix);
     expect(() => Dense()).toThrow(NEW_MSG);
   });
 
   it('ImmutableDenseMatrix without new throws SyntaxError', () => {
-    const Imm = math.ImmutableDenseMatrix as unknown as (...args: unknown[]) => unknown;
+    const Imm = runtimeFunction(math.ImmutableDenseMatrix);
     expect(() => Imm()).toThrow(NEW_MSG);
   });
 
   it('SparseMatrix without new throws SyntaxError', () => {
-    const Sparse = math.SparseMatrix as unknown as (...args: unknown[]) => unknown;
+    const Sparse = runtimeFunction(math.SparseMatrix);
     expect(() => Sparse()).toThrow(NEW_MSG);
   });
 
   it('add routes jagged nested arrays through the factory path', () => {
-    expect(math.add(1, [[1, 2], [3] as unknown as number[]])).toEqual([[2, 3], [4]]);
+    expect(math.add(1, [[1, 2], [3]])).toEqual([[2, 3], [4]]);
   });
 
   it('Index stores compat ImmutableDenseMatrix in dimensions', () => {
@@ -56,10 +57,10 @@ describe('matrix model #1785', () => {
       'dense',
       'number'
     ) as { datatype(): string; _datatype?: string };
-    const c = math.matrix(b, 'dense') as unknown as {
+    const c = requireMembers<{
       datatype(): string;
       _datatype?: string;
-    };
+    }>(math.matrix(b, 'dense'), 'datatype');
     expect(c.datatype()).toBe('number');
     expect(c._datatype).toBe('number');
   });
@@ -113,7 +114,10 @@ describe('matrix model #1785', () => {
       [1, 0],
       [0, 2],
     ]);
-    const iterable = m as unknown as Iterable<{ value: unknown; index: number[] }>;
+    const iterable = requireMembers<Iterable<{ value: unknown; index: number[] }>>(
+      m,
+      Symbol.iterator
+    );
     const entries = [...iterable];
     expect(entries).toEqual([
       { value: 1, index: [0, 0] },
@@ -122,10 +126,13 @@ describe('matrix model #1785', () => {
   });
 
   it('dense Symbol.iterator walks 2-D storage in row-major order', () => {
-    const m = math.matrix([
-      [10, 20],
-      [30, 40],
-    ]) as unknown as Iterable<{ value: unknown; index: number[] }>;
+    const m = requireMembers<Iterable<{ value: unknown; index: number[] }>>(
+      math.matrix([
+        [10, 20],
+        [30, 40],
+      ]),
+      Symbol.iterator
+    );
     expect([...m]).toEqual([
       { value: 10, index: [0, 0] },
       { value: 20, index: [0, 1] },
@@ -142,7 +149,7 @@ describe('matrix model #1785', () => {
   });
 
   it('Matrix interface cannot be constructed without new', () => {
-    const Matrix = math.Matrix as unknown as (...args: unknown[]) => unknown;
+    const Matrix = runtimeFunction(math.Matrix);
     expect(() => Matrix()).toThrow(NEW_MSG);
     expect(new (math.Matrix as new () => { type: string })().type).toBe('Matrix');
   });
@@ -165,12 +172,15 @@ describe('matrix model #1785', () => {
   });
 
   it('resize stays on compat matrix instances', () => {
-    const m = math.matrix([
-      [1, 2],
-      [3, 4],
-    ]) as unknown as {
+    const m = requireMembers<{
       resize: (size: number[], value?: number) => { size(): { valueOf(): number[] } };
-    };
+    }>(
+      math.matrix([
+        [1, 2],
+        [3, 4],
+      ]),
+      'resize'
+    );
     expect(m.resize([3, 2], 0).size().valueOf()).toEqual([3, 2]);
   });
 });

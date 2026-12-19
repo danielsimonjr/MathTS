@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import { all as referenceAll, create as createReference } from 'mathjs';
 import { all, create } from '../../../src/index.js';
@@ -28,7 +29,10 @@ describe('mathjs instance symbols (#997, #1224)', () => {
     const range = new math.Range(0, 3);
     expect(math.isRange(range)).toBe(true);
     expect(math.isRange({ isRange: true })).toBe(false);
-    const { Range: ReferenceRange } = reference as unknown as { Range: typeof math.Range };
+    const { Range: ReferenceRange } = requireMembers<{ Range: typeof math.Range }>(
+      reference,
+      'Range'
+    );
     expect(math.isRange(new ReferenceRange(0, 3))).toBe(true);
     expect(math.unit('1 m')).toBeInstanceOf(math.Unit);
     expect(math.isUnit(new math.Unit(1, 'm'))).toBe(true);

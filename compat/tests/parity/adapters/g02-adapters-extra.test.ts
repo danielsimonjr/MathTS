@@ -20,11 +20,11 @@ describe('G02 adapter primitives (extra branch coverage)', () => {
 
   it('mad on fractions exercises index compare wiring indirectly', () => {
     const instance = create(all);
-    const mad = instance.mad(
-      instance.fraction(1, 2) as unknown as number,
-      instance.fraction(1, 4) as unknown as number,
-      instance.fraction(1, 8) as unknown as number
-    );
+    const mad = Reflect.apply(instance.mad, instance, [
+      instance.fraction(1, 2),
+      instance.fraction(1, 4),
+      instance.fraction(1, 8),
+    ]);
     expect(typeof mad === 'number' || instance.isFraction(mad)).toBe(true);
   });
 });

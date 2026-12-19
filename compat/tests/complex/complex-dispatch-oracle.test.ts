@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -26,6 +27,8 @@ it('matches mixed exact scalar and missing-part behavior', () => {
     });
   }
   const expected = outcomes(mathjs);
-  expect(outcomes(compat as unknown as typeof mathjs)).toEqual(expected);
-  expect(outcomes(compat.create(compat.all) as unknown as typeof mathjs)).toEqual(expected);
+  expect(outcomes(requireMembers<typeof mathjs>(compat, 'complex'))).toEqual(expected);
+  expect(outcomes(requireMembers<typeof mathjs>(compat.create(compat.all), 'complex'))).toEqual(
+    expected
+  );
 });

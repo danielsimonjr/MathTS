@@ -1,3 +1,4 @@
+import { properties } from '../runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
 import { create, all } from 'mathjs';
@@ -30,9 +31,8 @@ describe('full-surface differential harness (#1574)', () => {
     const oracle = create(all, {});
     for (const name of perName.keys()) {
       // Constants carry docs too; only functions are bound as callables.
-      if (typeof (oracle as unknown as Record<string, unknown>)[name] !== 'function') continue;
-      if (typeof (compat as unknown as Record<string, unknown>)[name] !== 'function')
-        missing.push(name);
+      if (typeof properties(oracle)[name] !== 'function') continue;
+      if (typeof (compat as Record<string, unknown>)[name] !== 'function') missing.push(name);
     }
     expect(missing, 'names with docs but no compat instance function').toEqual([]);
   });

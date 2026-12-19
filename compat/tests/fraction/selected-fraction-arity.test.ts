@@ -1,3 +1,4 @@
+import { requireMembers, runtimeFunction } from '../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as shim from '@danielsimonjr/mathts-compat';
@@ -26,8 +27,13 @@ it('matches MathJS fraction argument validation in a selected bundle', () => {
 
 it('matches the direct fraction factory signatures and invocation diagnostics', () => {
   type DirectFraction = ((...args: unknown[]) => unknown) & { signatures: Record<string, unknown> };
-  const mathjs = oracle as unknown as { createFraction(scope: object): DirectFraction };
-  const actual = shim.createFraction(shim.create(shim.all) as never) as unknown as DirectFraction;
+  const mathjs = requireMembers<{ createFraction(scope: object): DirectFraction }>(
+    oracle,
+    'createFraction'
+  );
+  const actual = runtimeFunction<DirectFraction>(
+    Reflect.apply(shim.createFraction, shim, [shim.create(shim.all)])
+  );
   const expected = mathjs.createFraction(oracle.create(oracle.all));
 
   expect(shim.createFraction).toBe(shim.all.createFraction);

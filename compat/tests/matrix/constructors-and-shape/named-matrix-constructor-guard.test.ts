@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import * as oracle from 'mathjs';
 import { expect, it } from 'vitest';
 import * as compat from '../../../src/index.js';
@@ -31,7 +32,10 @@ it('matches MathJS matrix constructor errors when called without new', () => {
   const surfaces = [
     [compat, oracle],
     [compat.create(compat.all), oracle.create(oracle.all)],
-  ] as unknown as [MatrixConstructors, MatrixConstructors][];
+  ].map(([left, right]): [MatrixConstructors, MatrixConstructors] => [
+    requireMembers<MatrixConstructors>(left, 'DenseMatrix', 'SparseMatrix'),
+    requireMembers<MatrixConstructors>(right, 'DenseMatrix', 'SparseMatrix'),
+  ]);
   for (const [actual, reference] of surfaces) {
     for (const name of names) {
       expect(actual[name].name).toBe(reference[name].name);

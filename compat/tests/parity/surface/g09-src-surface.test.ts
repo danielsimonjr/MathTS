@@ -198,7 +198,7 @@ describe('G09 src surface (#1557)', () => {
     function BridgeDenseMatrix() {
       /* bridge ctor name */
     }
-    const replacement = Object.assign(new (BridgeDenseMatrix as unknown as { new (): object })(), {
+    const replacement = Object.assign(Reflect.construct(BridgeDenseMatrix, []), {
       isMatrix: true,
       _size: [2, 2],
       _data: [

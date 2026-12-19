@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import * as mathjs from 'mathjs';
 import * as compat from '@danielsimonjr/mathts-compat';
 import { expect, it } from 'vitest';
@@ -18,13 +19,16 @@ function errorShape(invoke: () => unknown) {
 }
 
 it('matches MathJS dimension errors through direct reshape signatures and factories', () => {
-  const reference = mathjs as unknown as { createReshape(scope: object): Reshape };
+  const reference = requireMembers<{ createReshape(scope: object): Reshape }>(
+    mathjs,
+    'createReshape'
+  );
   const actuals = [
     compat.reshape,
     compat.create(compat.all).reshape,
     compat.create(compat.reshapeDependencies).reshape,
     compat.createReshape(compat.create(compat.all) as never),
-  ] as unknown as Reshape[];
+  ].map((value) => requireMembers<Reshape>(value, 'signatures'));
   const expected = reference.createReshape(mathjs.create(mathjs.all));
 
   const values = [[1, 2, 3]];

@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 /**
  * #1787: the arithmetic and bitwise functions dispatch as in mathjs 15.3.0.
  *
@@ -27,8 +28,16 @@ import {
 
 function pair(config: Partial<SweepConfig> = {}): { mathjs: SweepLib; compat: SweepLib } {
   return {
-    mathjs: createMathjs(mathjsAll, config) as unknown as SweepLib,
-    compat: create(all, config) as unknown as SweepLib,
+    mathjs: members(
+      createMathjs(mathjsAll, config),
+      'typeOf',
+      'bignumber',
+      'fraction',
+      'complex',
+      'unit',
+      'matrix'
+    ) as SweepLib,
+    compat: create(all, config) as SweepLib,
   };
 }
 
@@ -62,22 +71,25 @@ describe('#1787 named exports against the named exports of mathjs 15.3.0', () =>
    * from the default instance of each library, so the sweep tests the functions.
    */
   it('every named arithmetic and bitwise function matches on every case', () => {
-    const named = compatNamed as unknown as Record<string, unknown>;
-    const instance = compatNamed.default as unknown as Record<string, unknown>;
+    const named = compatNamed as Record<string, unknown>;
+    const instance = compatNamed.default as Record<string, unknown>;
     const functions = new Set(SWEEP_FUNCTIONS);
     const compat = new Proxy(instance, {
       get: (target, key) =>
         typeof key === 'string' && functions.has(key) ? named[key] : Reflect.get(target, key),
-    }) as unknown as SweepLib;
+    }) as SweepLib;
     const config: SweepConfig = { number: 'number', predictable: false };
-    const { total, mismatches } = runSweep(config, mathjsNamed as unknown as SweepLib, compat);
+    const { total, mismatches } = runSweep(config, mathjsNamed as SweepLib, compat);
     expect(total).toBe(CASES_PER_CONFIG);
     expect(mismatches).toEqual([]);
   }, 120_000);
 
   it('the named functions keep their name and typed surface', () => {
-    const named = compatNamed as unknown as Record<string, { name: string; signatures: object }>;
-    const mj = mathjsNamed as unknown as Record<string, { signatures: object }>;
+    const named = members(compatNamed, 'add') as Record<
+      string,
+      { name: string; signatures: object }
+    >;
+    const mj = members(mathjsNamed, 'add') as Record<string, { signatures: object }>;
     for (const name of SWEEP_FUNCTIONS) {
       expect(named[name].name).toBe(name);
       expect(Object.keys(named[name].signatures)).toEqual(Object.keys(mj[name].signatures));
@@ -96,12 +108,9 @@ describe('#1848 rows 1 and 2: mod with a Fraction and with a boolean', () => {
       fn: 'mod',
       operands: args(L).map((value) => ({ type: '', label: '', make: () => value })),
     });
-    const named = compatNamed as unknown as SweepLib;
+    const named = compatNamed as SweepLib;
     expect(describeOutcome(named, sweepCase(named))).toBe(
-      describeOutcome(
-        mathjsNamed as unknown as SweepLib,
-        sweepCase(mathjsNamed as unknown as SweepLib)
-      )
+      describeOutcome(mathjsNamed as SweepLib, sweepCase(mathjsNamed as SweepLib))
     );
   });
 });

@@ -18,7 +18,7 @@ it('matches partitionSelect errors for BigNumber indices across entry points', (
   const expected = errorOf(() => oracle.evaluate(expr));
   expect(errorOf(() => shim.evaluate(expr))).toEqual(expected);
   expect(
-    errorOf(() => compat.partitionSelect([5, 10, 1], compat.bignumber(2) as unknown as number))
+    errorOf(() => Reflect.apply(compat.partitionSelect, compat, [[5, 10, 1], compat.bignumber(2)]))
   ).toEqual(expected);
 });
 

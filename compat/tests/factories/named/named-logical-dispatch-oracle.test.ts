@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -20,7 +21,23 @@ it.each(['and', 'or', 'xor'] as const)('matches the MathJS operand dispatch for 
     });
   }
   const expected = outcomes(mathjs);
-  expect(outcomes(compat as unknown as typeof mathjs)).toEqual(expected);
-  expect(outcomes(compat.default as unknown as typeof mathjs)).toEqual(expected);
-  expect(outcomes(compat.create(compat.all) as unknown as typeof mathjs)).toEqual(expected);
+  expect(
+    outcomes(
+      members(compat, name, 'fraction', 'unit', 'bignumber') as Parameters<typeof outcomes>[0]
+    )
+  ).toEqual(expected);
+  expect(
+    outcomes(
+      members(compat.default, name, 'fraction', 'unit', 'bignumber') as Parameters<
+        typeof outcomes
+      >[0]
+    )
+  ).toEqual(expected);
+  expect(
+    outcomes(
+      members(compat.create(compat.all), name, 'fraction', 'unit', 'bignumber') as Parameters<
+        typeof outcomes
+      >[0]
+    )
+  ).toEqual(expected);
 });

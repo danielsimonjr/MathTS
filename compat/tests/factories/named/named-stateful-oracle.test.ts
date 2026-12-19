@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
@@ -68,7 +69,7 @@ function staticDescriptors(ctor: object) {
 it('preserves public Help and Parser ownership, static descriptors, and subclasses', () => {
   const exercise = (surface: (typeof surfaces)[number] | ReturnType<typeof compat.create>) => {
     // The MathJS declarations omit the runtime static revival and constructor arguments.
-    const { Help, Parser, help, parser, reviver } = surface as unknown as typeof compat;
+    const { Help, Parser, help, parser, reviver } = surface as typeof compat;
     const document = new Help({ name: 'sample', examples: ['2 + 3'] });
     const session = new Parser();
     session.evaluate('x = 4');
@@ -269,7 +270,7 @@ it('resolves previously compiled symbols through their owning constructor', () =
     expect(() => compiled.evaluate()).toThrow(name);
     return [original.configurable, original.enumerable, original.writable, seen];
   }
-  const oracle = mathjs as unknown as typeof compat;
+  const oracle = members(mathjs, 'parser', 'help') as typeof compat;
   const expected = inspect(oracle, false);
   for (const surface of [compat, compat.default, compat.create(compat.all)]) {
     expect(inspect(surface as typeof compat, false)).toEqual(expected);

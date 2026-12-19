@@ -29,10 +29,9 @@ type AnyMatrix = {
   toArray(): unknown[];
 };
 
-const oracle = (config: Record<string, unknown> = {}): Instance =>
-  create(all, config) as unknown as Instance;
+const oracle = (config: Record<string, unknown> = {}): Instance => create(all, config) as Instance;
 const compat = (config: Record<string, unknown> = {}): Instance =>
-  createCompat(compatAll, config) as unknown as Instance;
+  createCompat(compatAll, config) as Instance;
 
 /**
  * Call a method on any receiver (an instance function, or a matrix method) through a loose

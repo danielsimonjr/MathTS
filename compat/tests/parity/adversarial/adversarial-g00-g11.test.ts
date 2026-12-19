@@ -14,9 +14,9 @@ import { create as createCompat, all as compatAll } from '../../../src/index.js'
 
 type L = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 
-const oracle = create(all) as unknown as L;
+const oracle = create(all) as L;
 
-const compat = () => createCompat(compatAll) as unknown as L;
+const compat = () => createCompat(compatAll) as L;
 
 function show(lib: L, v: unknown): string {
   try {
@@ -216,7 +216,7 @@ describe('sparse element-wise ops drop sub-absTol results, as mathjs 15.3.0 does
   });
 
   it('dotMultiply(sparse BigNumber 1e-300, 1) stores no entry', () => {
-    const mk = (l: L) => l.sparse([[l.bignumber('1e-300'), 0]] as unknown as number[][]);
+    const mk = (l: L) => l.sparse([[l.bignumber('1e-300'), 0]] as number[][]);
     const got = compat().dotMultiply(mk(compat()), 1) as { _values?: unknown[] };
     const want = oracle.dotMultiply(mk(oracle), 1) as { _values?: unknown[] };
     expect(want._values?.length).toBe(0);
@@ -224,7 +224,7 @@ describe('sparse element-wise ops drop sub-absTol results, as mathjs 15.3.0 does
   });
 
   it('dotMultiply(sparse Complex 1e-16, 1) stores no entry (equalScalar absTol, not Complex.isZero)', () => {
-    const mk = (l: L) => l.sparse([[l.complex(1e-16, 0), 0]] as unknown as number[][]);
+    const mk = (l: L) => l.sparse([[l.complex(1e-16, 0), 0]] as number[][]);
     const got = compat().dotMultiply(mk(compat()), 1) as { _values?: unknown[] };
     const want = oracle.dotMultiply(mk(oracle), 1) as { _values?: unknown[] };
     expect(want._values?.length).toBe(0);
@@ -232,7 +232,7 @@ describe('sparse element-wise ops drop sub-absTol results, as mathjs 15.3.0 does
   });
 
   it('dotMultiply(sparse Fraction 1/1e16, 1) keeps the exact non-zero (Fraction equalScalar is exact)', () => {
-    const mk = (l: L) => l.sparse([[l.fraction(1, 10 ** 16), 0]] as unknown as number[][]);
+    const mk = (l: L) => l.sparse([[l.fraction(1, 10 ** 16), 0]] as number[][]);
     const got = compat().dotMultiply(mk(compat()), 1) as { _values?: unknown[] };
     const want = oracle.dotMultiply(mk(oracle), 1) as { _values?: unknown[] };
     expect(want._values?.length).toBe(1);
@@ -240,7 +240,7 @@ describe('sparse element-wise ops drop sub-absTol results, as mathjs 15.3.0 does
   });
 
   it('dotMultiply(sparse BigNumber 1e-16, 1) stores no entry (BigNumber nearlyEqual absTol)', () => {
-    const mk = (l: L) => l.sparse([[l.bignumber('1e-16'), 0]] as unknown as number[][]);
+    const mk = (l: L) => l.sparse([[l.bignumber('1e-16'), 0]] as number[][]);
     const got = compat().dotMultiply(mk(compat()), 1) as { _values?: unknown[] };
     const want = oracle.dotMultiply(mk(oracle), 1) as { _values?: unknown[] };
     expect(want._values?.length).toBe(0);

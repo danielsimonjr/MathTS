@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import { all as oracleAll, create as createOracle } from 'mathjs';
 import { all, create } from '../../../src/index.js';
@@ -40,7 +41,7 @@ describe('compat expression collections', () => {
     const scope = { x: 3 };
     const actual = math.matrix(expressions);
     // The oracle accepts string matrices and maps compile over them at runtime.
-    const expected = oracle.matrix(expressions as unknown as number[][]);
+    const expected = Reflect.apply(oracle.matrix, oracle, [expressions]);
 
     const evaluated = math.evaluate(actual, scope);
     expect(evaluated.size()).toEqual(expected.size());
@@ -48,7 +49,7 @@ describe('compat expression collections', () => {
 
     const compiled = math.compile(actual);
     expect(compiled.size()).toEqual(expected.size());
-    const reference = oracle.compile(expected) as unknown as typeof compiled;
+    const reference = requireMembers<typeof compiled>(oracle.compile(expected), 'map', 'toArray');
     const run = (item: unknown) =>
       (item as { evaluate(scope: Record<string, unknown>): unknown }).evaluate(scope);
     expect(compiled.map(run).toArray()).toEqual(reference.map(run).toArray());

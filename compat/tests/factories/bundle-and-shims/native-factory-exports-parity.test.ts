@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -392,10 +393,11 @@ describe('native compatibility dependency bundles', () => {
       expect(Object.keys(actualBundle)).toEqual(Object.keys(expectedBundle));
       type TransformFactory = { dependencies: string[]; meta: object };
       const actualFactory = Reflect.get(actualBundle, createName) as TransformFactory;
-      const expectedFactory = Reflect.get(
-        expectedBundle,
-        createName
-      ) as unknown as TransformFactory;
+      const expectedFactory = members(
+        Reflect.get(expectedBundle, createName),
+        'dependencies',
+        'meta'
+      );
       expect(actualFactory.dependencies).toEqual(expectedFactory.dependencies);
       expect(actualFactory.meta).toEqual(expectedFactory.meta);
       const extraKeys =
@@ -660,7 +662,7 @@ describe('native compatibility dependency bundles', () => {
     });
     expect(Object.keys(actual).sort()).toEqual(Object.keys(expected).sort());
     const matrix = Reflect.apply(Reflect.get(actual, 'sparse'), actual, [[0, 2], 'number']);
-    const reference = expected.sparse([0, 2] as unknown as number[][], 'number');
+    const reference = Reflect.apply(expected.sparse, expected, [[0, 2], 'number']);
     if (!compat.isMatrix(matrix)) throw new TypeError('Expected a sparse matrix');
     expect(matrix.valueOf()).toEqual(reference.valueOf());
     expect(Reflect.apply(Reflect.get(matrix, 'datatype'), matrix, [])).toBe(reference.datatype());
@@ -1265,10 +1267,10 @@ describe('native compatibility dependency bundles', () => {
     );
     const expected = oracle.create(oracle.all, { number: 'BigNumber' });
     expect(Reflect.get(actual, 'unaryMinus')(false)).toBe(
-      expected.unaryMinus(false as unknown as number)
+      Reflect.apply(expected.unaryMinus, expected, [false])
     );
     expect(Reflect.get(actual, 'unaryMinus')(true)).toBe(
-      expected.unaryMinus(true as unknown as number)
+      Reflect.apply(expected.unaryMinus, expected, [true])
     );
   });
 
