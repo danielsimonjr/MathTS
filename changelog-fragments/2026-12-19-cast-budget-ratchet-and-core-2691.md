@@ -5,3 +5,4 @@
 - Share matrix dispatch and unit conversion logic to keep the existing bundle size limits.
 - Preserve the mathjs error message for logarithms of negative bigints on Bun.
 - Ratchet cast-budget.json to reflect merged cast cleanups across expression, matrix, arithmetic, trigonometry, functions, and small packages (#2691).
+- Ratchet cast-budget.json after merged compat test cleanups (#2859, #2860).
