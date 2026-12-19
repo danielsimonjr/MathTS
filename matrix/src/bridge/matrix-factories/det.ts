@@ -123,7 +123,7 @@ export const createDet = /* #__PURE__ */ factory(
      */
     return typed(name, {
       any: function (x: Scalar): Scalar {
-        return clone(x) as Scalar;
+        return clone(x);
       },
 
       'Array | Matrix': function det(x: Scalar[] | Matrix): Scalar {
@@ -143,8 +143,8 @@ export const createDet = /* #__PURE__ */ factory(
 
         switch (size.length) {
           case 0:
-            // scalar
-            return clone(x) as unknown as Scalar;
+            // Rank zero has scalar data.
+            return clone<MatrixData | Matrix>(x) as Scalar;
 
           case 1:
             // vector

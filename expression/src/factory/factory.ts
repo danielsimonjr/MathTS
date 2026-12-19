@@ -160,11 +160,24 @@ export type { LegacyFactory, DependencyName, FactoryMeta };
 
 /** Preserve the mathjs SyntaxError for calls without new and keep the prototype constructor identical. */
 export function requireNew<T extends new (...args: never[]) => object>(target: T): T {
-  const constructor = new Proxy(target, {
-    apply() {
+  const constructor = function (this: unknown, ...args: unknown[]) {
+    if (!new.target) {
       throw new SyntaxError('Constructor must be called with the new operator');
-    },
+    }
+    return Reflect.construct(target, args, new.target);
+  };
+  Object.defineProperty(constructor, 'name', { value: target.name, configurable: true });
+  Object.defineProperty(constructor, 'length', { value: target.length, configurable: true });
+  constructor.prototype = target.prototype;
+  for (const key of Reflect.ownKeys(target)) {
+    if (key === 'length' || key === 'name' || key === 'prototype') continue;
+    const desc = Object.getOwnPropertyDescriptor(target, key);
+    if (desc) Object.defineProperty(constructor, key, desc);
+  }
+  Object.defineProperty(target.prototype, 'constructor', {
+    value: constructor,
+    writable: true,
+    configurable: true,
   });
-  Object.defineProperty(target.prototype, 'constructor', { value: constructor });
-  return constructor;
+  return Object.setPrototypeOf(constructor, Object.getPrototypeOf(target));
 }

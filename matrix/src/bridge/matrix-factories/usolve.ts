@@ -16,6 +16,7 @@ interface DenseMatrix {
   _data: unknown[][];
   _size: number[];
   _datatype?: string;
+  size(): number[];
   valueOf(): unknown[][];
 }
 
@@ -27,19 +28,12 @@ interface SparseMatrix {
   _ptr: number[];
   _size: number[];
   _datatype?: string;
+  size(): number[];
   valueOf(): unknown[][];
 }
 
 interface DenseMatrixConstructor {
   new (data: { data: unknown[][]; size: number[]; datatype?: string }): DenseMatrix;
-}
-
-interface SolveValidationFunction {
-  (
-    matrix: DenseMatrix | SparseMatrix,
-    b: unknown[][] | DenseMatrix | SparseMatrix,
-    copy: boolean
-  ): DenseMatrix;
 }
 
 interface ScalarFunction {
@@ -75,9 +69,7 @@ export const createUsolve = /* #__PURE__ */ factory(
   ({ typed, matrix, divideScalar, multiplyScalar, subtractScalar, DenseMatrix }: Dependencies) => {
     const solveValidation = createSolveValidation({
       DenseMatrix,
-    } as unknown as Parameters<
-      typeof createSolveValidation
-    >[0]) as unknown as SolveValidationFunction;
+    });
 
     const getSolveNumberOps = createSolveNumberOps(typed, {
       divideScalar,

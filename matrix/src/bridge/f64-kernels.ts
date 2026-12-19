@@ -71,6 +71,8 @@ type Apply = (value: unknown) => unknown;
 
 /** Matrix duck type registered with typed-function (`rows`/`cols`/`get`/`type`). */
 interface NumericMatrix {
+  create?: (data: unknown[]) => unknown;
+  toArray(): unknown[];
   rows: number;
   cols: number;
   type: string;
@@ -178,14 +180,10 @@ function leavesStayReal(value: unknown, domain: UnaryRealSpec['inRealDomain']): 
  *   published overloads of `sqrt` and the other unary functions declare that type).
  */
 function unaryOnMatrix(matrix: NumericMatrix, apply: Apply, spec: UnaryRealSpec): unknown {
-  const factory = matrix as unknown as {
-    create?: (data: unknown[]) => unknown;
-    toArray(): unknown[];
-  };
-  const create = typeof factory.create === 'function' ? factory.create : undefined;
+  const create = typeof matrix.create === 'function' ? matrix.create : undefined;
   const size = collectionSize(matrix);
   if (create !== undefined && size.length !== 2) {
-    const nested = factory.toArray();
+    const nested = matrix.toArray();
     if (leavesStayReal(nested, spec.inRealDomain)) return matrix.map(spec.real);
     return create.call(matrix, unaryOnArray(nested, apply, spec));
   }
