@@ -5,13 +5,14 @@
  * `Dimension mismatch` RangeError, and a ragged sparse input keeps every entry.
  * The oracle is `mathjs` of the mathjs devDependency.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { create, all } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const math = create(all) as unknown as Record<string, Fn>;
-const mj = mathjs as unknown as Record<string, Fn>;
+const math = requireMembers<Record<string, Fn>>(create(all), 'matrix');
+const mj = requireMembers<Record<string, Fn>>(mathjs, 'matrix');
 
 function thrown(fn: () => unknown): Error | undefined {
   try {

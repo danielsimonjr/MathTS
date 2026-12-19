@@ -1,3 +1,4 @@
+import { requireMembers, runtimeFunction, runtimeRecord } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { describe, expect, it } from 'vitest';
@@ -54,7 +55,7 @@ describe('constructors without new (#1774)', () => {
         '3e1.2i',
         '2ia',
       ];
-      const construct = math.Complex as unknown as (...args: unknown[]) => unknown;
+      const construct = runtimeFunction(math.Complex);
       for (const bad of invalids) {
         expect(() => construct(bad)).toThrow(SyntaxError);
         expect(() => construct(bad)).toThrow(/Invalid Param/);
@@ -77,7 +78,7 @@ describe('constructors without new (#1774)', () => {
         true
       );
       expect(math.Complex.fromPolar(1, math.unit(90, 'deg')).im).toBeCloseTo(1);
-      const fromPolar = math.Complex.fromPolar as unknown as (...args: unknown[]) => unknown;
+      const fromPolar = runtimeFunction(math.Complex.fromPolar);
       expect(() => fromPolar(1)).toThrow(/Input has to be an object with r and phi keys/);
       expect(() => fromPolar(1, 'x')).toThrow(/Phi is not a number nor an angle unit/);
       expect(() => fromPolar('x', 1)).toThrow(/Radius r is not a number/);
@@ -104,11 +105,11 @@ describe('constructors without new (#1774)', () => {
 
     for (const [name, symbol] of Object.entries(guards)) {
       const ctor = symbol as new (...args: never[]) => object;
-      const call = ctor as unknown as (...args: never[]) => unknown;
-      const referenceCtor = (reference as unknown as Record<string, unknown>)[
-        name
-      ] as abstract new (...args: never[]) => object;
-      const referenceCall = referenceCtor as unknown as (...args: never[]) => unknown;
+      const call = runtimeFunction(ctor);
+      const referenceCtor = runtimeRecord(reference)[name] as abstract new (
+        ...args: never[]
+      ) => object;
+      const referenceCall = runtimeFunction(referenceCtor);
 
       it(`${name}() throws the mathjs SyntaxError like mathjs`, () => {
         expect(() => call()).toThrow(SyntaxError);
@@ -142,7 +143,7 @@ describe('constructors without new (#1774)', () => {
   });
 
   it('Parser() throws the mathjs SyntaxError on the instance and the named export', () => {
-    const construct = math.Parser as unknown as (...args: unknown[]) => unknown;
+    const construct = runtimeFunction(math.Parser);
     expect(() => construct()).toThrow(SyntaxError);
     expect(() => construct()).toThrow(/Constructor must be called with the new operator/);
     const parser = new math.Parser();
@@ -162,7 +163,11 @@ describe('constructors without new (#1774)', () => {
 });
 
 describe('bundled value constructors', () => {
-  const oracle = mathjs as unknown as Pick<typeof compat, 'BigNumber' | 'ResultSet'>;
+  const oracle = requireMembers<Pick<typeof compat, 'BigNumber' | 'ResultSet'>>(
+    mathjs,
+    'BigNumber',
+    'ResultSet'
+  );
   it('supports calling and constructing the named BigNumber', () => {
     const value = '1.234567890123456789';
     const expected = oracle.BigNumber(value);

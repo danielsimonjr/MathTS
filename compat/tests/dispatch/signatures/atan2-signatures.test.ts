@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import { all, atan2, create } from '../../../src/index.js';
@@ -34,7 +35,7 @@ function normalize(value: unknown): unknown {
 }
 
 it('exposes MathJS atan2 signature keys on the named export and instance', () => {
-  const upstream = mathjs.atan2 as unknown as TestInstance['atan2'];
+  const upstream = members(mathjs.atan2, 'signatures') as TestInstance['atan2'];
   const expected = Object.keys(upstream.signatures);
   expect(Object.keys(atan2.signatures)).toEqual(expected);
   expect(Object.keys(create(all).atan2.signatures)).toEqual(expected);
@@ -48,8 +49,8 @@ it.each([
   { number: 'BigNumber', precision: 18 },
   { number: 'number', precision: 80 },
 ] as const)('matches every direct MathJS atan2 signature with %o', (config) => {
-  const upstream = mathjs.create(mathjs.all, config) as unknown as TestInstance;
-  const shim = create(all, config) as unknown as TestInstance;
+  const upstream = members(mathjs.create(mathjs.all, config), 'atan2') as TestInstance;
+  const shim = create(all, config) as TestInstance;
 
   for (const [key, expected] of Object.entries(upstream.atan2.signatures)) {
     const types = key.split(',');

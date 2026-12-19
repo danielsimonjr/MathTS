@@ -1,3 +1,4 @@
+import { runtimeRecord } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
@@ -52,7 +53,7 @@ describe('compat instance hides the internal names of the functions namespace (#
   });
 
   it('no internal name is reachable through in, for...in, own names, keys or spread', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     const forIn = forInNames(math);
     for (const key of COMPAT_INTERNAL_NAMES) {
       expect(key in math).toBe(false);
@@ -64,26 +65,26 @@ describe('compat instance hides the internal names of the functions namespace (#
   });
 
   it('keeps EARTH_RADIUS_KM, the default radius of haversine', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     expect(math.EARTH_RADIUS_KM).toBe(mathFunctions.EARTH_RADIUS_KM);
     expect(forInNames(math)).toContain('EARTH_RADIUS_KM');
   });
 
   it('an internal name stays assignable as a plain own property', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     math.GPU_MIN_ELEMENTS = 1;
     expect(math.GPU_MIN_ELEMENTS).toBe(1);
   });
 
   it('keeps the mathjs constants in capitals', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     for (const key of ['LN2', 'LN10', 'LOG2E', 'LOG10E', 'SQRT2', 'SQRT1_2']) {
       expect(typeof math[key]).toBe('number');
     }
   });
 
   it('keeps every other name of the functions namespace and the parity names', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     for (const key of Object.keys(mathFunctions)) {
       if (!INTERNAL.has(key) && key !== 'default') expect(key in math).toBe(true);
     }
@@ -92,7 +93,7 @@ describe('compat instance hides the internal names of the functions namespace (#
   });
 
   it('keeps only mathjs parity names on the instance itself', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     expect(Object.keys(math).sort()).toEqual([...mathjsNames].sort());
   });
 });

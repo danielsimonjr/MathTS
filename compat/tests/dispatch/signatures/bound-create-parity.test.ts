@@ -1,3 +1,4 @@
+import { callable } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import { all, create, factory } from '../../../src/index.js';
@@ -6,7 +7,7 @@ describe('compat create factory inputs and instance options', () => {
   it('creates sibling instances with fresh defaults and an independent configuration', () => {
     const actual = create(all, { number: 'BigNumber', precision: 21 });
     const original = oracle.create(oracle.all, { number: 'BigNumber', precision: 21 });
-    const createOriginal = original.create as unknown as (options?: { matrix: 'Array' }) => {
+    const createOriginal = callable(original.create) as (options?: { matrix: 'Array' }) => {
       config(): { precision?: number; number?: string };
       evaluate(expression: string): unknown;
     };
@@ -25,7 +26,7 @@ describe('compat create factory inputs and instance options', () => {
     const answer = () => 42;
     const sibling = actual.create({ answer }, { number: 'Fraction' });
     const original = (
-      expected.create as unknown as (...args: unknown[]) => Record<string, unknown> & {
+      callable(expected.create) as (...args: unknown[]) => Record<string, unknown> & {
         config(): { number?: string };
       }
     )({ answer }, { number: 'Fraction' });

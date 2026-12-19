@@ -1,3 +1,4 @@
+import { requireMembers, runtimeFunction } from '../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import { type MathJsInstance as OracleInstance } from 'mathjs';
@@ -33,7 +34,7 @@ function same(
   config: Record<string, unknown> | undefined,
   run: (L: Instance) => unknown
 ): void {
-  expectSame(label, config, run as unknown as (L: Record<string, unknown>) => unknown);
+  expectSame(label, config, runtimeFunction(run));
 }
 
 describe('G06 #1554 — pinv keeps the input numeric type', () => {
@@ -158,7 +159,7 @@ describe('G06 #1554 — compare honors config.number and mixed types', () => {
 });
 
 describe('G06 #1554 — BigNumber-config evaluate rows from the issue', () => {
-  const { compat } = pair(BIG) as unknown as { compat: Instance };
+  const { compat } = requireMembers<{ compat: Instance }>(pair(BIG), 'compat');
 
   it('evaluate("pinv(4)") is BigNumber 0.25', () => {
     const v = compat.evaluate('pinv(4)');
@@ -212,8 +213,8 @@ function srcMatches(
   config: Record<string, unknown>,
   run: (L: Lib) => unknown
 ): void {
-  const oracle = createOracle(oracleAll, config) as unknown as Lib;
-  const src = createCompat(srcAll, config) as unknown as Lib;
+  const oracle = requireMembers<Lib>(createOracle(oracleAll, config), 'typeOf', 'format');
+  const src = requireMembers<Lib>(createCompat(srcAll, config), 'typeOf', 'format');
   expect(outcomeOf(src, run), label).toEqual(outcomeOf(oracle, run));
 }
 
@@ -286,8 +287,8 @@ describe('G06 #1554 — src-instance pinv (scalar and matrix paths)', () => {
         ])
       )
     );
-    const oracle = createOracle(oracleAll, {}) as unknown as Lib;
-    const src = createCompat(srcAll, {}) as unknown as Lib;
+    const oracle = requireMembers<Lib>(createOracle(oracleAll, {}), 'typeOf', 'format');
+    const src = requireMembers<Lib>(createCompat(srcAll, {}), 'typeOf', 'format');
     const foreign = call(oracle, 'matrix', [1, 2]);
     expect(show(src, call(src, 'pinv', foreign))).toBe(show(oracle, call(oracle, 'pinv', foreign)));
   });
@@ -378,8 +379,8 @@ describe('G06 #1554 — src-instance compare and unaryPlus', () => {
       call(L, 'compare', call(L, 'fraction', 1, 3), 1)
     );
     srcMatches('src compare(number, number)', {}, (L) => call(L, 'compare', 2, 3));
-    const oracle = createOracle(oracleAll, {}) as unknown as Lib;
-    const src = createCompat(srcAll, {}) as unknown as Lib;
+    const oracle = requireMembers<Lib>(createOracle(oracleAll, {}), 'typeOf', 'format');
+    const src = requireMembers<Lib>(createCompat(srcAll, {}), 'typeOf', 'format');
     const foreign = call(oracle, 'bignumber', 0.5);
     expect(show(src, call(src, 'compare', foreign, -0.5))).toBe(
       show(oracle, call(oracle, 'compare', foreign, -0.5))

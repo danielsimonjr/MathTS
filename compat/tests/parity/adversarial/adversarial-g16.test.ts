@@ -13,9 +13,9 @@ import { create as createCompat, all as compatAll } from '../../../src/index.js'
 
 type L = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 
-const oracle = create(all) as unknown as L;
+const oracle = create(all) as L;
 
-const compat = (): L => createCompat(compatAll) as unknown as L;
+const compat = (): L => createCompat(compatAll) as L;
 
 describe('G16 — the version is visible on every path mathjs exposes it', () => {
   // F1. `help('version')` is a version-visible path: mathjs renders the value in the doc
@@ -32,8 +32,8 @@ describe('G16 — the version is visible on every path mathjs exposes it', () =>
   // F1b. The same defect under every config the parity harness covers.
   for (const config of [{}, { number: 'BigNumber' }, { matrix: 'Array' }] as const) {
     it(`help("version") matches the oracle under ${JSON.stringify(config)}`, () => {
-      const c = createCompat(compatAll, config) as unknown as L;
-      const o = create(all, config) as unknown as L;
+      const c = createCompat(compatAll, config) as L;
+      const o = create(all, config) as L;
       expect(String(c.help('version'))).toBe(String(o.help('version')));
     });
   }

@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as compat from '@danielsimonjr/mathts-compat';
@@ -30,8 +31,8 @@ it.each([
 ] as const)(
   'translates all direct %s parse signatures and typed lookups',
   (_kind, source, oracle) => {
-    const actual = source as unknown as Surface;
-    const expected = oracle as unknown as Surface;
+    const actual = requireMembers<Surface>(source, 'parse', 'typed', 'matrix');
+    const expected = requireMembers<Surface>(oracle, 'parse', 'typed', 'matrix');
     for (const key of Object.keys(expected.parse.signatures)) {
       const handler = actual.parse.signatures[key];
       expect(actual.typed.find(actual.parse, key)).toBe(handler);

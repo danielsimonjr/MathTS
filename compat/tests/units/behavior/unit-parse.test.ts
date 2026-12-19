@@ -1,6 +1,7 @@
 /**
  * Regression coverage for {@link createMathjsUnitParse} error paths and number modes (#1784).
  */
+import { requireMembers, runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 import { createMathjsUnitParse, type MathjsUnitParseHost } from '../../../src/units/unit-parse.js';
@@ -49,16 +50,15 @@ function mockParseHost(overrides?: {
       ((name: string) => (name === 'm' || name === 'meter' ? { unit: meter, prefix: null } : null));
     static isValidAlpha = overrides?.isValidAlpha ?? ((c: string) => /[a-zA-Z]/.test(c));
   }
-  return MockUnitHost as unknown as MathjsUnitParseHost;
+  return requireMembers<MathjsUnitParseHost>(MockUnitHost, '_findUnit', 'isValidAlpha');
 }
 
 describe('mathjs Unit.parse (compat)', () => {
   const math = create(all);
-  const Unit = math.Unit as unknown as UnitClass;
-  const parseUnknown = Unit.parse as unknown as (
-    s: unknown,
-    o?: { allowNoUnits?: boolean }
-  ) => void;
+  const Unit = requireMembers<UnitClass>(math.Unit, 'parse');
+  const parseUnknown = runtimeFunction<(s: unknown, o?: { allowNoUnits?: boolean }) => void>(
+    Unit.parse
+  );
 
   it('rejects non-string input', () => {
     expect(() => parseUnknown(12)).toThrow(TypeError);
@@ -85,11 +85,11 @@ describe('mathjs Unit.parse (compat)', () => {
 
   it('uses BigNumber and Fraction config when parsing the value', () => {
     const bn = create(all, { number: 'BigNumber' });
-    const BnUnit = bn.Unit as unknown as UnitClass;
+    const BnUnit = requireMembers<UnitClass>(bn.Unit, 'parse');
     expect(String(BnUnit.parse('1.25 m').value)).toBe('1.25');
 
     const fr = create(all, { number: 'Fraction' });
-    const FrUnit = fr.Unit as unknown as UnitClass;
+    const FrUnit = requireMembers<UnitClass>(fr.Unit, 'parse');
     const parsed = FrUnit.parse('0.5 m');
     expect(parsed.toString()).toMatch(/0.5 m|1\/2 m/);
   });

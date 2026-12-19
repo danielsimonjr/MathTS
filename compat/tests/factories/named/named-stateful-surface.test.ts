@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -37,10 +38,12 @@ function exerciseStatefulSurface(math: StatefulMath) {
 }
 
 it('matches named default, full instance, and MathJS stateful behavior', () => {
-  const expected = exerciseStatefulSurface(mathjs.create(mathjs.all) as unknown as StatefulMath);
-  const namedDefault = exerciseStatefulSurface(compat.default as unknown as StatefulMath);
+  const expected = exerciseStatefulSurface(
+    members(mathjs.create(mathjs.all), 'import') as StatefulMath
+  );
+  const namedDefault = exerciseStatefulSurface(members(compat.default, 'import') as StatefulMath);
   const fullInstance = exerciseStatefulSurface(
-    compat.create(compat.all) as unknown as StatefulMath
+    members(compat.create(compat.all), 'import') as StatefulMath
   );
 
   expect(namedDefault).toEqual(expected);
@@ -48,8 +51,8 @@ it('matches named default, full instance, and MathJS stateful behavior', () => {
 });
 
 it('imports a function into a fresh compatibility scope like MathJS', () => {
-  const compatInstance = compat.create(compat.all) as unknown as StatefulMath;
-  const mathjsInstance = mathjs.create(mathjs.all) as unknown as StatefulMath;
+  const compatInstance = members(compat.create(compat.all), 'import') as StatefulMath;
+  const mathjsInstance = members(mathjs.create(mathjs.all), 'import') as StatefulMath;
   for (const instance of [compatInstance, mathjsInstance]) {
     instance.import({ compatStatefulTriple: (value: number) => value * 3 });
   }

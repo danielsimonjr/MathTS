@@ -1,3 +1,4 @@
+import { callable } from '../runtime.js';
 /**
  * Line coverage for exported #1785 surface helpers (not exhaustive oracle parity).
  */
@@ -31,7 +32,7 @@ const matrixCtors = {
   DenseMatrix: math.DenseMatrix,
   SparseMatrix: math.SparseMatrix,
   ImmutableDenseMatrix: math.ImmutableDenseMatrix,
-} as unknown as CompatMatrixCtors;
+} as CompatMatrixCtors;
 bindCompatMatrixPromotion(matrixCtors);
 const matrixFn = (...args: unknown[]) => math.matrix(...(args as Parameters<typeof math.matrix>));
 type BnCtor = new (value: string | number) => unknown;
@@ -125,7 +126,7 @@ describe('parity-1785-surfaces unit coverage', () => {
   it('reshape adapter rejects abstract Matrix inputs', () => {
     const reshape = createCompatReshape(
       math.reshape.bind(math),
-      math.bignumber as unknown as BnCtor
+      callable(math.bignumber) as BnCtor
     );
     const abstract = new math.Matrix();
     expect(() => reshape(abstract, [2, 2])).toThrow(/Cannot invoke reshape/);

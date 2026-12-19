@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import { create, all } from '../../../src/index.js';
@@ -84,7 +85,7 @@ function simplifyString(
 // One instance of each library for the whole file: creating one costs more than a test.
 const sharedInstances = {
   compat: create(all) as MathInst,
-  mathjs: oracle.create(oracle.all) as unknown as MathInst,
+  mathjs: requireMembers<MathInst>(oracle.create(oracle.all), 'evaluate'),
 };
 
 function instances(): { compat: MathInst; mathjs: MathInst } {
@@ -640,7 +641,10 @@ describe('mathjs symbolic algebra parity (#1790)', () => {
 
     it('a Fraction instance folds fractions as mathjs does', () => {
       const compat = create(all, { number: 'Fraction' }) as MathInst;
-      const mathjs = oracle.create(oracle.all, { number: 'Fraction' }) as unknown as MathInst;
+      const mathjs = requireMembers<MathInst>(
+        oracle.create(oracle.all, { number: 'Fraction' }),
+        'evaluate'
+      );
       for (const expr of ['1/3 + 1/3', '2/4', 'x * 0.5 + 1/3']) {
         expect(
           outcome(() => compat.simplify(expr)),
@@ -651,7 +655,10 @@ describe('mathjs symbolic algebra parity (#1790)', () => {
 
     it('a bigint instance keeps bigint values', () => {
       const compat = create(all, { number: 'bigint' }) as MathInst;
-      const mathjs = oracle.create(oracle.all, { number: 'bigint' }) as unknown as MathInst;
+      const mathjs = requireMembers<MathInst>(
+        oracle.create(oracle.all, { number: 'bigint' }),
+        'evaluate'
+      );
       expect(outcome(() => compat.simplify('x+0', { x: 1n }))).toBe(
         outcome(() => mathjs.simplify('x+0', { x: 1n }))
       );
@@ -660,7 +667,10 @@ describe('mathjs symbolic algebra parity (#1790)', () => {
       );
       const evaluated = (m: MathInst, expr: string): string =>
         outcome(() => {
-          const value = (m.simplify(expr) as unknown as { evaluate(): unknown }).evaluate();
+          const value = requireMembers<{ evaluate(): unknown }>(
+            m.simplify(expr),
+            'evaluate'
+          ).evaluate();
           return `${typeof value} ${String(value)}`;
         });
       for (const expr of [
@@ -689,9 +699,9 @@ describe('mathjs symbolic algebra parity (#1790)', () => {
 
     it('BigNumber simplify evaluate uses the instance decimal class', () => {
       const bigmath = create(all, { number: 'BigNumber', precision: 64 }) as MathInst;
-      const node = bigmath.simplify('111111111111111111 + 111111111111111111') as unknown as {
+      const node = requireMembers<{
         evaluate: () => { constructor: unknown };
-      };
+      }>(bigmath.simplify('111111111111111111 + 111111111111111111'), 'evaluate');
       const value = node.evaluate();
       const ref = bigmath.evaluate('222222222222222222') as { constructor: unknown };
       expect(value.constructor).toBe(ref.constructor);

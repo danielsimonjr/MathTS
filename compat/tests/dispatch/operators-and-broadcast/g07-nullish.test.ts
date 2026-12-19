@@ -17,7 +17,7 @@ type Lib = Record<string, (...args: unknown[]) => unknown> & {
   format(v: unknown, o: { precision: number }): string;
   evaluate(expression: string): unknown;
 };
-const asLib = (L: Record<string, unknown>): Lib => L as unknown as Lib;
+const asLib = (L: Record<string, unknown>): Lib => L as Lib;
 
 describe('nullish (#1555)', () => {
   // The four repro rows from the issue.

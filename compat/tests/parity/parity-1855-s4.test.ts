@@ -1,3 +1,4 @@
+import { members } from './runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../src/index.js';
@@ -11,8 +12,8 @@ type Surface = Record<string, (...args: unknown[]) => unknown> & {
   prod(...args: unknown[]): { value: { valueOf(): string } };
   zeta(v: unknown): { re: number; im: number };
 };
-const ref = oracle.create(oracle.all) as unknown as Surface;
-const math = compat.create(compat.all) as unknown as Surface;
+const ref = members(oracle.create(oracle.all), 'SparseMatrix', 'BigNumber') as Surface;
+const math = members(compat.create(compat.all), 'SparseMatrix', 'BigNumber') as Surface;
 function failure(call: () => unknown) {
   try {
     call();
@@ -74,8 +75,10 @@ describe('#1855 slice 4', () => {
       return [storage(m.multiply(a, a)), storage(m.sum(tiny, 0)), storage(m.lup(tiny).U)];
     };
     const options = { absTol: 1e-25 };
-    expect(run(compat.create(compat.all, options) as unknown as Surface)).toStrictEqual(
-      run(oracle.create(oracle.all, options) as unknown as Surface)
+    expect(
+      run(members(compat.create(compat.all, options), 'SparseMatrix', 'BigNumber') as Surface)
+    ).toStrictEqual(
+      run(members(oracle.create(oracle.all, options), 'SparseMatrix', 'BigNumber') as Surface)
     );
   });
   it('F4 uses ordered double arithmetic', () => {
@@ -106,8 +109,12 @@ describe('#1855 slice 4', () => {
         failure(() => m.solveODE(() => derivative, [0, 1], [], { maxIter: 2 }));
       expect(run(math)).toEqual(run(ref));
     });
-  it('F10 unbounded range', () =>
-    expect(failure(() => math.range(0, Infinity))).toEqual(failure(() => ref.range(0, Infinity))));
+  it('F10 unbounded range', () => {
+    // mathjs 15.3.0 pushes until the array length overflows. Pin the exact error
+    // because materializing that array can exhaust memory before the throw.
+    expect(failure(() => math.range(0, Infinity))).toEqual(['RangeError', 'Invalid array length']);
+    expect(String(math.range(0, 3))).toBe(String(ref.range(0, 3)));
+  });
   it('F14 preserves sparse insertion order', () => {
     const run = (m: Surface) =>
       storage(

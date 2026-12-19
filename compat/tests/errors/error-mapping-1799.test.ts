@@ -6,6 +6,7 @@
  * and compares the whole observable error: constructor, prototype, `name`,
  * `message`, and the own properties with their values.
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import {
@@ -37,10 +38,10 @@ interface Fluent {
   [name: string]: (...args: unknown[]) => Fluent;
 }
 
-const oracle = mathjs as unknown as Surface;
-const named = compat as unknown as Surface;
-const instance = compat.create(compat.all) as unknown as Surface;
-const oracleInstance = mathjs.create(mathjs.all) as unknown as Surface;
+const oracle = requireMembers<Surface>(mathjs, 'add');
+const named = requireMembers<Surface>(compat, 'add');
+const instance = requireMembers<Surface>(compat.create(compat.all), 'add');
+const oracleInstance = requireMembers<Surface>(mathjs.create(mathjs.all), 'add');
 
 /** Everything of an error that a caller can observe, except the stack. */
 interface ErrorShape {
@@ -352,7 +353,10 @@ describe('#1799 withMathjsErrors', () => {
     for (const [actual, expected] of [
       [named, oracle],
       [instance, oracleInstance],
-      [selected as unknown as Surface, oracleSelected as unknown as Surface],
+      [
+        requireMembers<Surface>(selected, 'factorial'),
+        requireMembers<Surface>(oracleSelected, 'factorial'),
+      ],
     ]) {
       const signatures = Reflect.get(actual.factorial, 'signatures');
       const reference = Reflect.get(expected.factorial, 'signatures');
@@ -382,17 +386,23 @@ describe('#1799 withMathjsErrors', () => {
   });
 
   it('keeps the typed-function surface of the boundary functions', () => {
-    const typed = instance.typed as unknown as { isTypedFunction(value: unknown): boolean };
+    const typed = requireMembers<{ isTypedFunction(value: unknown): boolean }>(
+      instance.typed,
+      'isTypedFunction'
+    );
     for (const name of ['simplify', 'lsolve', 'sqrtm', 'derivative']) {
       expect(typed.isTypedFunction(instance[name])).toBe(true);
       // The wrapper carries the signatures of the function it wraps.
-      const native = (functions as unknown as Record<string, { signatures: object }>)[name]!;
-      expect(Object.keys((instance[name] as unknown as { signatures: object }).signatures)).toEqual(
-        Object.keys(native.signatures)
+      const native = requireMembers<{ signatures: object }>(
+        Reflect.get(functions, name),
+        'signatures'
       );
-      expect(Object.keys((named[name] as unknown as { signatures: object }).signatures)).toEqual(
-        Object.keys(native.signatures)
-      );
+      expect(
+        Object.keys(requireMembers<{ signatures: object }>(instance[name], 'signatures').signatures)
+      ).toEqual(Object.keys(native.signatures));
+      expect(
+        Object.keys(requireMembers<{ signatures: object }>(named[name], 'signatures').signatures)
+      ).toEqual(Object.keys(native.signatures));
       expect((instance[name] as (...args: unknown[]) => unknown).name).toBe(name);
     }
   });
@@ -419,22 +429,32 @@ describe('#1799 withMathjsErrors', () => {
 });
 
 describe('#1799 an instance built from selected factories', () => {
-  const selected = compat.create({
-    parseDependencies: compat.parseDependencies,
-    evaluateDependencies: compat.evaluateDependencies,
-    compileDependencies: compat.compileDependencies,
-    parserDependencies: compat.parserDependencies,
-    invDependencies: compat.invDependencies,
-    factorialDependencies: compat.factorialDependencies,
-  }) as unknown as Surface;
-  const selectedOracle = mathjs.create({
-    parseDependencies: mathjs.parseDependencies,
-    evaluateDependencies: mathjs.evaluateDependencies,
-    compileDependencies: mathjs.compileDependencies,
-    parserDependencies: mathjs.parserDependencies,
-    invDependencies: mathjs.invDependencies,
-    factorialDependencies: mathjs.factorialDependencies,
-  }) as unknown as Surface;
+  const selected = requireMembers<Surface>(
+    compat.create({
+      parseDependencies: compat.parseDependencies,
+      evaluateDependencies: compat.evaluateDependencies,
+      compileDependencies: compat.compileDependencies,
+      parserDependencies: compat.parserDependencies,
+      invDependencies: compat.invDependencies,
+      factorialDependencies: compat.factorialDependencies,
+    }),
+    'parse',
+    'evaluate',
+    'compile'
+  );
+  const selectedOracle = requireMembers<Surface>(
+    mathjs.create({
+      parseDependencies: mathjs.parseDependencies,
+      evaluateDependencies: mathjs.evaluateDependencies,
+      compileDependencies: mathjs.compileDependencies,
+      parserDependencies: mathjs.parserDependencies,
+      invDependencies: mathjs.invDependencies,
+      factorialDependencies: mathjs.factorialDependencies,
+    }),
+    'parse',
+    'evaluate',
+    'compile'
+  );
 
   const cases: Case[] = [
     ['parse', (m) => m.parse('2 +'), 'SyntaxError'],
@@ -458,15 +478,15 @@ describe('#1799 an instance built from selected factories', () => {
   });
 
   it('the wrappers do not add a key to a compiled expression, a parser or a node', () => {
-    const compiled = selected.compile('1 + 2') as unknown as Fluent;
-    const compiledOracle = selectedOracle.compile('1 + 2') as unknown as Fluent;
+    const compiled = requireMembers<Fluent>(selected.compile('1 + 2'), 'evaluate');
+    const compiledOracle = requireMembers<Fluent>(selectedOracle.compile('1 + 2'), 'evaluate');
     expect(Object.keys(compiled)).toEqual(Object.keys(compiledOracle));
     expect(compiled.evaluate()).toBe(3);
-    const node = selected.parse('1 + 2') as unknown as Fluent;
+    const node = requireMembers<Fluent>(selected.parse('1 + 2'), 'evaluate');
     expect(Object.keys(node)).toEqual(Object.keys(functions.parse('1 + 2')));
     expect(node.evaluate()).toBe(3);
     expect(node.compile().evaluate()).toBe(3);
-    const parser = selected.parser() as unknown as Fluent;
+    const parser = requireMembers<Fluent>(selected.parser(), 'evaluate');
     expect(Object.keys(parser)).toEqual(Object.keys(selectedOracle.parser() as object));
     expect(parser.evaluate('1 + 2')).toBe(3);
   });
@@ -478,7 +498,9 @@ describe('#1799 compat error class boundaries', () => {
   });
 
   it('projects native-only solver and regression failures on full instances', () => {
-    for (const surface of [compat.default, compat.create(compat.all)] as unknown as Surface[]) {
+    for (const surface of [compat.default, compat.create(compat.all)].map((value) =>
+      requireMembers<Surface>(value, 'add')
+    )) {
       for (const [name, run] of [
         ['linsolve', () => surface.linsolve(SINGULAR, [1, 2])],
         ['fsolve', () => surface.fsolve(() => [1], [0])],
@@ -505,9 +527,9 @@ describe('#1799 compat error class boundaries', () => {
         expect(error.ownNames).not.toContain('reason');
       }
     }
-    expect(typeof (compat as unknown as Surface).linsolve).toBe('undefined');
-    expect(typeof (compat as unknown as Surface).fsolve).toBe('undefined');
-    expect(typeof (compat as unknown as Surface).root).toBe('undefined');
+    expect(typeof Reflect.get(compat, 'linsolve')).toBe('undefined');
+    expect(typeof Reflect.get(compat, 'fsolve')).toBe('undefined');
+    expect(typeof Reflect.get(compat, 'root')).toBe('undefined');
   });
 
   it('projects native-only instance domain and singularity errors while retaining their messages', () => {
@@ -572,7 +594,9 @@ describe('#1799 compat error class boundaries', () => {
       ['jacobiCN', [1, 2]],
       ['jacobiDN', [1, 2]],
     ];
-    const surfaces = [compat.default, compat.create(compat.all)] as unknown as Surface[];
+    const surfaces = [compat.default, compat.create(compat.all)].map((value) =>
+      requireMembers<Surface>(value, 'add')
+    );
     for (const [name, args] of calls) {
       const native = shapeOf(() => Reflect.apply(Reflect.get(functions, name), undefined, args));
       expect(['NumericError', 'DomainError']).toContain(native.constructorName);
@@ -604,7 +628,9 @@ describe('#1799 compat error class boundaries', () => {
     const fail = () => {
       throw error;
     };
-    for (const surface of [compat.default, compat.create(compat.all)] as unknown as Surface[]) {
+    for (const surface of [compat.default, compat.create(compat.all)].map((value) =>
+      requireMembers<Surface>(value, 'add')
+    )) {
       for (const [name, options] of [
         ['newton', { fprime: fail }],
         ['halley', { fprime: () => 2, fprime2: fail }],
@@ -622,7 +648,9 @@ describe('#1799 compat error class boundaries', () => {
 
   it('rethrows user callback errors from native-only fsolve and root unchanged', () => {
     const callbackError = new NumericError({ reason: 'singular', fn: 'callback' });
-    for (const surface of [compat.default, compat.create(compat.all)] as unknown as Surface[]) {
+    for (const surface of [compat.default, compat.create(compat.all)].map((value) =>
+      requireMembers<Surface>(value, 'add')
+    )) {
       for (const name of ['fsolve', 'root'] as const) {
         let thrown: unknown;
         try {

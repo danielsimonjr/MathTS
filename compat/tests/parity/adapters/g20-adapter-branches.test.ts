@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 import { describe, it, expect } from 'vitest';
 import namedDefault, {
   create as createCompat,
@@ -28,7 +29,7 @@ interface OracleInstance {
   [name: string]: (...args: unknown[]) => unknown;
 }
 
-const oracle = createMathjs(mathjsAll, {}) as unknown as OracleInstance;
+const oracle = members(createMathjs(mathjsAll, {}), 'pow') as OracleInstance;
 
 type Fn = (...args: unknown[]) => unknown;
 
@@ -43,15 +44,15 @@ function errorOf(run: () => unknown): string {
 
 describe('G20 adapter branches: argument-count parity', () => {
   it('bignumber with two arguments reports the mathjs arity error', () => {
-    const compatError = errorOf(() => (compat.bignumber as unknown as Fn)(1, 2));
-    const oracleError = errorOf(() => (oracle.bignumber as unknown as Fn)(1, 2));
+    const compatError = errorOf(() => Reflect.apply(compat.bignumber, compat, [1, 2]));
+    const oracleError = errorOf(() => Reflect.apply(oracle.bignumber, oracle, [1, 2]));
     expect(compatError).toBe(oracleError);
     expect(compatError).toMatch(/Too many arguments/);
   });
 
   it('add with zero arguments reports the mathjs arity error', () => {
-    const compatError = errorOf(() => (compat.add as unknown as Fn)());
-    const oracleError = errorOf(() => (oracle.add as unknown as Fn)());
+    const compatError = errorOf(() => Reflect.apply(compat.add, compat, []));
+    const oracleError = errorOf(() => Reflect.apply(oracle.add, oracle, []));
     expect(compatError).toBe(oracleError);
     expect(compatError).toMatch(/index: 0/);
   });
@@ -61,26 +62,26 @@ describe('G20 adapter branches: argument-count parity', () => {
       [1, 2],
       [3, 4],
     ];
-    expect(errorOf(() => (compat.transpose as unknown as Fn)())).toBe(
-      errorOf(() => (oracle.transpose as unknown as Fn)())
+    expect(errorOf(() => Reflect.apply(compat.transpose, compat, []))).toBe(
+      errorOf(() => Reflect.apply(oracle.transpose, oracle, []))
     );
-    expect(errorOf(() => (compat.transpose as unknown as Fn)(m, 1))).toBe(
-      errorOf(() => (oracle.transpose as unknown as Fn)(m, 1))
+    expect(errorOf(() => Reflect.apply(compat.transpose, compat, [m, 1]))).toBe(
+      errorOf(() => Reflect.apply(oracle.transpose, oracle, [m, 1]))
     );
-    expect(errorOf(() => (compat.det as unknown as Fn)())).toBe(
-      errorOf(() => (oracle.det as unknown as Fn)())
+    expect(errorOf(() => Reflect.apply(compat.det, compat, []))).toBe(
+      errorOf(() => Reflect.apply(oracle.det, oracle, []))
     );
-    expect(errorOf(() => (compat.det as unknown as Fn)(m, 2))).toBe(
-      errorOf(() => (oracle.det as unknown as Fn)(m, 2))
+    expect(errorOf(() => Reflect.apply(compat.det, compat, [m, 2]))).toBe(
+      errorOf(() => Reflect.apply(oracle.det, oracle, [m, 2]))
     );
   });
 
   it('subtract reports the first missing argument index like mathjs', () => {
-    expect(errorOf(() => (compat.subtract as unknown as Fn)())).toBe(
-      errorOf(() => (oracle.subtract as unknown as Fn)())
+    expect(errorOf(() => Reflect.apply(compat.subtract, compat, []))).toBe(
+      errorOf(() => Reflect.apply(oracle.subtract, oracle, []))
     );
-    expect(errorOf(() => (compat.subtract as unknown as Fn)(1))).toBe(
-      errorOf(() => (oracle.subtract as unknown as Fn)(1))
+    expect(errorOf(() => Reflect.apply(compat.subtract, compat, [1]))).toBe(
+      errorOf(() => Reflect.apply(oracle.subtract, oracle, [1]))
     );
   });
 });
@@ -145,7 +146,7 @@ describe('G20 adapter branches: numeric coercion', () => {
 describe('G20 adapter branches: evaluate policy and docs lookup', () => {
   it('evaluate rejects safe and unsafe together like the mathjs policy', () => {
     const compatError = errorOf(() =>
-      (compat.evaluateWithOptions as unknown as (e: string, s: unknown, o: unknown) => unknown)(
+      (compat.evaluateWithOptions as (e: string, s: unknown, o: unknown) => unknown)(
         '1+1',
         {},
         {
@@ -159,7 +160,7 @@ describe('G20 adapter branches: evaluate policy and docs lookup', () => {
 
   it('the unsafe scope exposes help and config tracking', () => {
     const instance = createCompat(compatAll, {});
-    const evaluate = instance.evaluateWithOptions as unknown as (
+    const evaluate = instance.evaluateWithOptions as (
       e: string,
       s?: unknown,
       o?: unknown
@@ -180,7 +181,7 @@ describe('G20 adapter branches: evaluate policy and docs lookup', () => {
   });
 
   it('help over a function and a non-name follows the mathjs error paths', () => {
-    const help = compat.help as unknown as (search: unknown) => unknown;
+    const help = compat.help as (search: unknown) => unknown;
     expect(compat.typeOf(help(compat.add))).toBe('Help');
     expect(() => help(() => 1)).toThrow(/No documentation found/);
     expect(() => help(42)).toThrow(/No documentation found on "42"/);
@@ -197,7 +198,7 @@ describe('G20 adapter branches: create factory validation', () => {
 });
 
 describe('G20 adapter branches: public factory error mapping', () => {
-  const useOracleFactory = oracleFactory as unknown as typeof namedFactory;
+  const useOracleFactory = oracleFactory as typeof namedFactory;
 
   function thrown(run: () => unknown): unknown {
     try {
@@ -262,11 +263,10 @@ describe('G20 adapter branches: solveODE signatures', () => {
   const fBig = (_t: unknown, y: unknown[]): unknown[] => [y[0]];
 
   it('scalar y0 over an Array tspan matches the mathjs result', () => {
-    const oracleSol = (oracle.solveODE as unknown as (...a: unknown[]) => unknown)(
-      f,
-      [0, 1],
-      1
-    ) as { t: unknown; y: unknown };
+    const oracleSol = (oracle.solveODE as (...a: unknown[]) => unknown)(f, [0, 1], 1) as {
+      t: unknown;
+      y: unknown;
+    };
     const compatSol = (compat.solveODE as (...a: unknown[]) => { t: unknown; y: unknown })(
       f,
       [0, 1],
@@ -279,7 +279,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
   });
 
   it('scalar y0 with options matches the mathjs result', () => {
-    const oracleSol = (oracle.solveODE as unknown as (...a: unknown[]) => unknown)(f, [0, 1], 1, {
+    const oracleSol = (oracle.solveODE as (...a: unknown[]) => unknown)(f, [0, 1], 1, {
       tol: 1e-6,
     }) as { t: unknown; y: unknown };
     const compatSol = (compat.solveODE as (...a: unknown[]) => { t: unknown; y: unknown })(
@@ -301,7 +301,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
       [bn(0), bn(1)],
       [bn(1)]
     ) as { t: unknown; y: unknown };
-    const oracleSol = (oracle.solveODE as unknown as (...a: unknown[]) => unknown)(
+    const oracleSol = (oracle.solveODE as (...a: unknown[]) => unknown)(
       fBig,
       [obn(0), obn(1)],
       [obn(1)]
@@ -330,7 +330,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
       )
     ).toBe(
       errorOf(() =>
-        (oracle.solveODE as unknown as (...a: unknown[]) => unknown)(f, [0, 1], [1], {
+        (oracle.solveODE as (...a: unknown[]) => unknown)(f, [0, 1], [1], {
           minStep: -1,
         })
       )
@@ -343,11 +343,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
           firstStep: unit('0.1 s'),
         })
       )
-    ).toBe(
-      errorOf(() =>
-        (oracle.solveODE as unknown as Fn)(f, [0, 1], [1], { firstStep: ounit('0.1 s') })
-      )
-    );
+    ).toBe(errorOf(() => (oracle.solveODE as Fn)(f, [0, 1], [1], { firstStep: ounit('0.1 s') })));
   });
 
   it('Matrix y0 with an Array tspan matches the mathjs result', () => {
@@ -359,7 +355,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
       t: unknown;
       y: unknown;
     };
-    const oracleSol = (oracle.solveODE as unknown as (...a: unknown[]) => unknown)(
+    const oracleSol = (oracle.solveODE as (...a: unknown[]) => unknown)(
       f,
       [0, 1],
       oracle.matrix([1])
@@ -391,7 +387,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
       m,
       1
     ) as { t: unknown; y: unknown };
-    const oracleSol = (oracle.solveODE as unknown as (...a: unknown[]) => unknown)(f, om, 1) as {
+    const oracleSol = (oracle.solveODE as (...a: unknown[]) => unknown)(f, om, 1) as {
       t: unknown;
       y: unknown;
     };

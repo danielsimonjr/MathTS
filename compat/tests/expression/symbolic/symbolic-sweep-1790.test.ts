@@ -14,6 +14,7 @@
  * returns. The real context is therefore probed on the fixed list of `REAL_CONTEXT_INPUTS`,
  * and the generated expressions take every other probe.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -45,15 +46,15 @@ const asCases = (expressions: readonly string[]): SweepCase[] =>
 const SURFACES: Surface[] = [
   {
     name: 'named exports',
-    oracle: oracle as unknown as SymbolicApi,
-    compat: compat as unknown as SymbolicApi,
+    oracle: requireMembers<SymbolicApi>(oracle, 'simplify', 'derivative'),
+    compat: requireMembers<SymbolicApi>(compat, 'simplify', 'derivative'),
     cases: sweepCases(1790, SWEEP_SIZE),
     polynomials: asCases(polynomialCases(1846, POLYNOMIAL_SWEEP_SIZE)),
   },
   {
     name: 'create(all) instance',
-    oracle: oracle.create(oracle.all) as unknown as SymbolicApi,
-    compat: compat.create(compat.all) as unknown as SymbolicApi,
+    oracle: requireMembers<SymbolicApi>(oracle.create(oracle.all), 'simplify', 'derivative'),
+    compat: requireMembers<SymbolicApi>(compat.create(compat.all), 'simplify', 'derivative'),
     cases: sweepCases(17900, SWEEP_SIZE),
     polynomials: asCases(polynomialCases(18460, POLYNOMIAL_SWEEP_SIZE)),
   },

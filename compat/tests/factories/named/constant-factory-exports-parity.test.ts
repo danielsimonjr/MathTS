@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -32,12 +33,9 @@ describe('MathJS constant factory bundles', () => {
       dependencies: string[];
       meta: unknown;
     };
-    const expectedFactory = Reflect.get(
-      upstreamBundle,
-      factoryName
-    ) as unknown as typeof actualFactory;
+    const expectedFactory = members(Reflect.get(upstreamBundle, factoryName), 'dependencies');
     expect(actualFactory.dependencies).toEqual(expectedFactory.dependencies);
-    expect(actualFactory.meta).toEqual(expectedFactory.meta);
+    expect(actualFactory.meta).toEqual(Reflect.get(expectedFactory, 'meta'));
     const options = { number: 'BigNumber', precision: 28 } as const;
     const actual = compat.create({ [bundleName]: actualBundle }, options);
     const upstream = oracle.create(

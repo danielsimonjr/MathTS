@@ -1,8 +1,9 @@
+import { members } from '../../parity/runtime.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
-const readOracleConfig = (mathjs as unknown as Pick<typeof compat, 'config'>).config;
+const readOracleConfig = (members(mathjs, 'config') as Pick<typeof compat, 'config'>).config;
 const oracleHelp = mathjs.help as (search: unknown) => ReturnType<typeof mathjs.help>;
 
 it('matches named config reads and configured child instance behavior', () => {

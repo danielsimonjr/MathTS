@@ -8,8 +8,8 @@ import * as F from '@danielsimonjr/mathts-functions';
 import { create, all } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const m = create(all) as unknown as { round: Fn };
-const mj = mathjs as unknown as { round: Fn };
+const m = create(all) as { round: Fn };
+const mj = mathjs as { round: Fn };
 
 describe('compat round (#996)', () => {
   it('m.round(-2.5) is -3', () => {
@@ -28,6 +28,6 @@ describe('compat round (#996)', () => {
   });
 
   it('the functions round(-2.5) is -3', () => {
-    expect((F.round as unknown as Fn)(-2.5)).toBe(-3);
+    expect((F.round as Fn)(-2.5)).toBe(-3);
   });
 });

@@ -1,3 +1,4 @@
+import { iterable } from '../../parity/runtime.js';
 /**
  * Targeted branch coverage to hold compat line floor >= 95% (Bun 1.4.2 lcov).
  */
@@ -27,7 +28,7 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
     expect(() => (math.matrix([1]) as { map: (cb: unknown) => unknown }).map('not-a-fn')).toThrow(
       TypeError
     );
-    for (const _ of empty as unknown as Iterable<unknown>) {
+    for (const _ of iterable(empty)) {
       void _;
     }
   });
@@ -42,7 +43,7 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
         [0, 0, 3],
       ],
       'number'
-    ) as unknown as {
+    ) as {
       _datatype?: string;
       _size: number[];
       resize: (size: number[], def?: unknown) => void;
