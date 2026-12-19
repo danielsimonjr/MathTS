@@ -12,7 +12,9 @@
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
 import type { CollectionMatrix, MathArray, MathCollection } from '../types/collection-types.js';
 import type * as shims from '../factories/shims.js';
-import { compatLinalg } from './index.js';
+import { namedMatrixOwners } from '../factories/named-matrix-constructors.js';
+import { compatMatrixKind, ownCompatMatrixResult } from '../matrix/compat-matrix-ownership.js';
+import { compatLinalg, mapLinalgResult } from './index.js';
 import type { Fn } from './types.js';
 
 /** Lower and upper triangular factors with their row permutation. */
@@ -125,29 +127,72 @@ type EigsFn = {
   ): EigenResult<EigenStorage<Input, Options>, Options>;
 } & typeof mathFunctions.eigs;
 
-export const cross = compatLinalg.cross as unknown as typeof mathFunctions.cross;
-export const ctranspose = compatLinalg.ctranspose as unknown as typeof mathFunctions.ctranspose;
+// The shared scope creates intermediate wrappers. Assign public ownership only at exit.
+function namedResult(fn: Fn): Fn {
+  return new Proxy(fn, {
+    apply(target, receiver, args: unknown[]) {
+      return mapLinalgResult(Reflect.apply(target, receiver, args), (part) => {
+        const kind = compatMatrixKind(part);
+        if (kind === 'dense') return ownCompatMatrixResult(part, namedMatrixOwners.DenseMatrix);
+        if (kind === 'sparse') return ownCompatMatrixResult(part, namedMatrixOwners.SparseMatrix);
+        return part;
+      });
+    },
+  });
+}
+
+export const cross = /* #__PURE__ */ namedResult(
+  compatLinalg.cross
+) as unknown as typeof mathFunctions.cross;
+export const ctranspose = /* #__PURE__ */ namedResult(
+  compatLinalg.ctranspose
+) as unknown as typeof mathFunctions.ctranspose;
 export const det = compatLinalg.det as unknown as typeof shims.det;
 export const dot = compatLinalg.dot as unknown as typeof mathFunctions.dot;
-export const eigs = compatLinalg.eigs as unknown as EigsFn;
-export const expm: Fn = compatLinalg.expm;
-export const inv = compatLinalg.inv as unknown as typeof mathFunctions.inv;
-export const kron = compatLinalg.kron as unknown as typeof mathFunctions.kron;
-export const lsolve = compatLinalg.lsolve as unknown as typeof mathFunctions.lsolve;
-export const lsolveAll = compatLinalg.lsolveAll as unknown as typeof mathFunctions.lsolveAll;
-export const lup = compatLinalg.lup as unknown as Decompose<LUDecomposition> &
-  typeof mathFunctions.lup;
-export const lusolve = compatLinalg.lusolve as unknown as typeof mathFunctions.lusolve;
-export const qr = compatLinalg.qr as unknown as Decompose<QRDecomposition> &
-  typeof mathFunctions.qr;
-export const rotate = compatLinalg.rotate as unknown as typeof mathFunctions.rotate;
-export const rotationMatrix =
-  compatLinalg.rotationMatrix as unknown as import('../types/collection-types.js').CompatRotationMatrix;
-export const schur = compatLinalg.schur as Decompose<SchurDecomposition> & Fn;
-export const slu = compatLinalg.slu as unknown as CompatSlu;
-export const sqrtm = compatLinalg.sqrtm as unknown as typeof mathFunctions.sqrtm;
-export const sylvester: Fn = compatLinalg.sylvester;
+export const eigs = /* #__PURE__ */ namedResult(compatLinalg.eigs) as unknown as EigsFn;
+export const expm: Fn = /* #__PURE__ */ namedResult(compatLinalg.expm);
+export const inv = /* #__PURE__ */ namedResult(
+  compatLinalg.inv
+) as unknown as typeof mathFunctions.inv;
+export const kron = /* #__PURE__ */ namedResult(
+  compatLinalg.kron
+) as unknown as typeof mathFunctions.kron;
+export const lsolve = /* #__PURE__ */ namedResult(
+  compatLinalg.lsolve
+) as unknown as typeof mathFunctions.lsolve;
+export const lsolveAll = /* #__PURE__ */ namedResult(
+  compatLinalg.lsolveAll
+) as unknown as typeof mathFunctions.lsolveAll;
+export const lup = /* #__PURE__ */ namedResult(
+  compatLinalg.lup
+) as unknown as Decompose<LUDecomposition> & typeof mathFunctions.lup;
+export const lusolve = /* #__PURE__ */ namedResult(
+  compatLinalg.lusolve
+) as unknown as typeof mathFunctions.lusolve;
+export const qr = /* #__PURE__ */ namedResult(
+  compatLinalg.qr
+) as unknown as Decompose<QRDecomposition> & typeof mathFunctions.qr;
+export const rotate = /* #__PURE__ */ namedResult(
+  compatLinalg.rotate
+) as unknown as typeof mathFunctions.rotate;
+export const rotationMatrix = /* #__PURE__ */ namedResult(
+  compatLinalg.rotationMatrix
+) as unknown as import('../types/collection-types.js').CompatRotationMatrix;
+export const schur = /* #__PURE__ */ namedResult(
+  compatLinalg.schur
+) as Decompose<SchurDecomposition> & Fn;
+export const slu = /* #__PURE__ */ namedResult(compatLinalg.slu) as unknown as CompatSlu;
+export const sqrtm = /* #__PURE__ */ namedResult(
+  compatLinalg.sqrtm
+) as unknown as typeof mathFunctions.sqrtm;
+export const sylvester: Fn = /* #__PURE__ */ namedResult(compatLinalg.sylvester);
 export const trace = compatLinalg.trace as unknown as typeof mathFunctions.trace;
-export const transpose = compatLinalg.transpose as unknown as typeof shims.transpose;
-export const usolve = compatLinalg.usolve as unknown as typeof mathFunctions.usolve;
-export const usolveAll = compatLinalg.usolveAll as unknown as typeof mathFunctions.usolveAll;
+export const transpose = /* #__PURE__ */ namedResult(
+  compatLinalg.transpose
+) as unknown as typeof shims.transpose;
+export const usolve = /* #__PURE__ */ namedResult(
+  compatLinalg.usolve
+) as unknown as typeof mathFunctions.usolve;
+export const usolveAll = /* #__PURE__ */ namedResult(
+  compatLinalg.usolveAll
+) as unknown as typeof mathFunctions.usolveAll;

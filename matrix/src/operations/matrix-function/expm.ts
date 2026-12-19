@@ -67,32 +67,24 @@ function pade13(A: number[][]): number[][] {
   // U = A * (A6 * (b13*A6 + b11*A4 + b9*A2) + b7*A6 + b5*A4 + b3*A2 + b1*I)
   // V =      A6 * (b12*A6 + b10*A4 + b8*A2) + b6*A6 + b4*A4 + b2*A2 + b0*I
 
-  // Compute V numerics
-  const V1: number[][] = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (_, j) => {
-      return B[12] * A6[i][j] + B[10] * A4[i][j] + B[8] * A2[i][j];
-    })
-  );
-  const V2inner: number[][] = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (_, j) => {
-      return B[6] * A6[i][j] + B[4] * A4[i][j] + B[2] * A2[i][j] + B[0] * I[i][j];
-    })
-  );
-  const V = matAdd(matMul(A6, V1), V2inner);
-
-  // Compute U numerics
-  const U1: number[][] = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (_, j) => {
-      return B[13] * A6[i][j] + B[11] * A4[i][j] + B[9] * A2[i][j];
-    })
-  );
-  const U2inner: number[][] = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (_, j) => {
-      return B[7] * A6[i][j] + B[5] * A4[i][j] + B[3] * A2[i][j] + B[1] * I[i][j];
-    })
-  );
-  const Utmp = matAdd(matMul(A6, U1), U2inner);
-  const U = matMul(A, Utmp);
+  // Even and odd terms use the same powers and adjacent coefficients.
+  function polynomial(offset: 0 | 1): number[][] {
+    const high = A6.map((row, i) =>
+      row.map((a, j) => B[12 + offset] * a + B[10 + offset] * A4[i][j] + B[8 + offset] * A2[i][j])
+    );
+    const low = A6.map((row, i) =>
+      row.map(
+        (a, j) =>
+          B[6 + offset] * a +
+          B[4 + offset] * A4[i][j] +
+          B[2 + offset] * A2[i][j] +
+          B[offset] * I[i][j]
+      )
+    );
+    return matAdd(matMul(A6, high), low);
+  }
+  const V = polynomial(0);
+  const U = matMul(A, polynomial(1));
 
   // R = (V - U)^{-1} * (V + U)
   const VminusU = matSub(V, U);
@@ -151,6 +143,12 @@ export function matrixExpm(input: SquareFunctionInput): DenseMatrix {
 
   // Determine scaling: find smallest s ≥ 0 with ||A/2^s||_1 ≤ θ_13
   const nA = norm1(Aarr);
+  // An infinite scale would make the squaring loop unbounded.
+  if (!Number.isFinite(nA)) {
+    throw new Error(
+      'Could not find acceptable parameters to compute the matrix exponential (try increasing maxSearchSize in expm.js)'
+    );
+  }
   let s = 0;
   if (nA > THETA_13) {
     s = Math.ceil(Math.log2(nA / THETA_13));

@@ -86,7 +86,7 @@ export function mapLinalgResult(value: unknown, finish: (part: unknown) => unkno
     }
     return value;
   }
-  if (Array.isArray(value) && isPlainRecord(value[0])) {
+  if (Array.isArray(value) && (isPlainRecord(value[0]) || isMatrixValue(value[0]))) {
     for (let i = 0; i < value.length; i++) value[i] = mapLinalgResult(value[i], finish);
     return value;
   }

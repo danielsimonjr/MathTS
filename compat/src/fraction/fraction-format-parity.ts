@@ -85,9 +85,9 @@ export function mathjsFractionDecimalString(numerator: bigint, denominator: bigi
 
 /** Decimal `string()` output for any fraction-like value. */
 export function mathjsFractionDecimalStringFromValue(value: Fraction): string {
-  const js = value as Fraction & { n?: bigint; d?: bigint };
+  const js = value as Fraction & { n?: bigint; d?: bigint; s?: bigint };
   if (js.n !== undefined && js.d !== undefined) {
-    return mathjsFractionDecimalString(js.n, js.d);
+    return mathjsFractionDecimalString((js.s ?? 1n) * js.n, js.d);
   }
   return mathjsFractionDecimalString(value.numerator, value.denominator);
 }
