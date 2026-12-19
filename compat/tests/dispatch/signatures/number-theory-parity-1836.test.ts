@@ -1,3 +1,4 @@
+import { properties } from '../../parity/runtime.js';
 /**
  * `gcd`, `lcm`, `xgcd` and `invmod` against the REAL mathjs 15.3.0 package (#1785, #1836).
  *
@@ -58,10 +59,10 @@ function outcome(math: MathLike, run: (math: MathLike) => unknown): string {
   }
 }
 
-const oracleInstance = oracle.create(oracle.all) as unknown as MathLike;
-const compatInstance = compat.create(compat.all) as unknown as MathLike;
-const oracleNamed = oracle as unknown as MathLike;
-const compatNamed = compat as unknown as MathLike;
+const oracleInstance = properties(oracle.create(oracle.all));
+const compatInstance = compat.create(compat.all) as MathLike;
+const oracleNamed = oracle as MathLike;
+const compatNamed = compat as MathLike;
 
 const SURFACES: ReadonlyArray<[string, MathLike, MathLike]> = [
   ['create(all)', oracleInstance, compatInstance],

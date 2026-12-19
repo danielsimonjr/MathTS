@@ -1,8 +1,9 @@
+import { members } from '../../parity/runtime.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
-const mathjsFactories = mathjs as unknown as Record<string, (scope: object) => unknown>;
+const mathjsFactories = members(mathjs, 'createSize') as Record<string, (scope: object) => unknown>;
 
 interface ScalarDispatch {
   (value: number): number;
@@ -15,8 +16,8 @@ interface CbrtDispatch extends ScalarDispatch {
 }
 
 it('matches the signatures and numeric conversion of the directly constructed cbrt', () => {
-  const actual = compat.createCbrt(compat.create(compat.all) as never) as unknown as CbrtDispatch;
-  const expected = mathjsFactories.createCbrt(mathjs.create(mathjs.all)) as unknown as CbrtDispatch;
+  const actual = compat.createCbrt(compat.create(compat.all) as never) as CbrtDispatch;
+  const expected = mathjsFactories.createCbrt(mathjs.create(mathjs.all)) as CbrtDispatch;
 
   expect(compat.createCbrt).toBe(compat.all.createCbrt);
   expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
@@ -34,8 +35,8 @@ it('matches the signatures and numeric conversion of the directly constructed cb
 it.each(['createGamma', 'createLgamma', 'createZeta'] as const)(
   'matches returned signatures and numeric evaluation for %s',
   (name) => {
-    const actual = compat[name](compat.create(compat.all) as never) as unknown as ScalarDispatch;
-    const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as unknown as ScalarDispatch;
+    const actual = compat[name](compat.create(compat.all) as never) as ScalarDispatch;
+    const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as ScalarDispatch;
     expect(compat[name]).toBe(compat.all[name]);
     expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
     expect(actual(2.5)).toBeCloseTo(expected(2.5), 12);
@@ -70,7 +71,7 @@ it.each(['createFormat', 'createSqrt', 'createUnaryMinus'] as const)(
   'matches the returned scalar signature table and call for %s',
   (name) => {
     type Dispatch = ((value: number) => unknown) & Pick<ScalarDispatch, 'signatures'>;
-    const actual = compat[name](compat.create(compat.all) as never) as unknown as Dispatch;
+    const actual = compat[name](compat.create(compat.all) as never) as Dispatch;
     const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as Dispatch;
     expect(compat[name]).toBe(compat.all[name]);
     expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
@@ -83,7 +84,7 @@ it.each(['createLeftShift', 'createRightArithShift'] as const)(
   (name) => {
     type Shift = ((value: number[], amount: number) => number[]) &
       Pick<ScalarDispatch, 'signatures'>;
-    const actual = compat[name](compat.create(compat.all) as never) as unknown as Shift;
+    const actual = compat[name](compat.create(compat.all) as never) as Shift;
     const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as Shift;
     expect(compat[name]).toBe(compat.all[name]);
     expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
@@ -97,7 +98,7 @@ it.each([
   ['createStirlingS2', [5, 3]],
 ] as const)('matches returned signature order and evaluation for %s', (name, operands) => {
   type Dispatch = ((...args: unknown[]) => unknown) & Pick<ScalarDispatch, 'signatures'>;
-  const actual = compat[name](compat.create(compat.all) as never) as unknown as Dispatch;
+  const actual = compat[name](compat.create(compat.all) as never) as Dispatch;
   const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as Dispatch;
   expect(compat[name]).toBe(compat.all[name]);
   expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
@@ -110,7 +111,7 @@ it.each(['createIdentity', 'createOnes', 'createZeros'] as const)(
     type MatrixFactory = ((...args: unknown[]) => { valueOf(): unknown }) & {
       signatures: Record<string, (sizes: Array<number | bigint>) => { valueOf(): unknown }>;
     };
-    const actual = compat[name](compat.create(compat.all) as never) as unknown as MatrixFactory;
+    const actual = compat[name](compat.create(compat.all) as never) as MatrixFactory;
     const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as MatrixFactory;
 
     expect(compat[name]).toBe(compat.all[name]);
@@ -149,7 +150,7 @@ it('matches direct logical right-shift ordering and nested BigNumber rejection',
     )('number')?.conversionsTo?.map((conversion: { from: string }) => conversion.from);
   const before = conversionSources();
   expect(before).toContain('BigNumber');
-  const actual = createRightLogShift(selectDependencies(actualScope) as never) as unknown as Shift;
+  const actual = createRightLogShift(selectDependencies(actualScope) as never) as Shift;
   const expected = mathjsFactories.createRightLogShift(selectDependencies(expectedScope)) as Shift;
   expect(createRightLogShift).toBe(compat.all.createRightLogShift);
   expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
@@ -189,7 +190,7 @@ it('matches direct logical right-shift ordering and nested BigNumber rejection',
     registry.addType({ name: 'ShiftBox', test: (value: unknown) => value === box });
     registry.addConversion({ from: 'ShiftBox', to: 'number', convert: () => box.value });
   }
-  const custom = createRightLogShift(selectDependencies(actualScope) as never) as unknown as Shift;
+  const custom = createRightLogShift(selectDependencies(actualScope) as never) as Shift;
   const customOracle = mathjsFactories.createRightLogShift(
     selectDependencies(expectedScope)
   ) as Shift;

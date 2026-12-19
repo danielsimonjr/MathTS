@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as native from '@danielsimonjr/mathts-functions';
@@ -15,12 +16,12 @@ it.each(['identity', 'ones', 'zeros'] as const)(
       try {
         const value = invoke();
         if (typeof value === 'object' && value !== null && 'isMatrix' in value) {
-          const matrix = value as unknown as {
+          const matrix = requireMembers<{
             storage(): string;
             size(): number[];
             toArray(): unknown[];
             toJSON(): unknown;
-          };
+          }>(value, 'storage', 'size', 'toArray', 'toJSON');
           return {
             storage: matrix.storage(),
             size: matrix.size(),

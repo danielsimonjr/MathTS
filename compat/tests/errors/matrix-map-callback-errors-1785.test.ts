@@ -9,6 +9,7 @@
  * lost its class, and every element-wise function over a dense matrix (`gcd(matrix, 2.5)`,
  * `bitAnd(matrix, 1.5)`, ...) reported that text in place of its own error.
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../src/index.js';
@@ -33,8 +34,8 @@ interface MathLike {
   complex(re: number, im: number): unknown;
 }
 
-const oracleMath = oracle.create(oracle.all) as unknown as MathLike;
-const compatMath = compat.create(compat.all) as unknown as MathLike;
+const oracleMath = requireMembers<MathLike>(oracle.create(oracle.all), 'matrix', 'sqrt');
+const compatMath = requireMembers<MathLike>(compat.create(compat.all), 'matrix', 'sqrt');
 
 function outcome(math: MathLike, run: (math: MathLike) => unknown): string {
   try {
@@ -150,8 +151,8 @@ describe('DenseMatrix map/forEach callback errors match mathjs 15.3.0 (#1785)', 
   it.each(Object.keys(NON_FUNCTION_CASES))('not a function: %s', (label) => {
     const run = NON_FUNCTION_CASES[label];
     expect(outcome(compatMath, run), label).toBe(outcome(oracleMath, run));
-    expect(outcome(compat as unknown as MathLike, run), label).toBe(
-      outcome(oracle as unknown as MathLike, run)
+    expect(outcome(requireMembers<MathLike>(compat, 'matrix', 'sqrt'), run), label).toBe(
+      outcome(requireMembers<MathLike>(oracle, 'matrix', 'sqrt'), run)
     );
   });
 

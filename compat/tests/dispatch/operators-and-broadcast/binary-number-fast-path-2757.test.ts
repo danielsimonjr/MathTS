@@ -1,3 +1,4 @@
+import { properties } from '../../parity/runtime.js';
 /**
  * The two-number fast path of `add` and `subtract` (#2757).
  *
@@ -80,9 +81,9 @@ const CONFIGS: Record<string, unknown>[] = [
 ];
 
 const compatInstance = (config?: Record<string, unknown>): Instance =>
-  create(all, config) as unknown as Instance;
+  create(all, config) as Instance;
 const mathjsInstance = (config?: Record<string, unknown>): Instance =>
-  mathjs.create(mathjs.all, config) as unknown as Instance;
+  properties(mathjs.create(mathjs.all, config));
 
 describe('binary number fast path: wiring (#2757)', () => {
   it('the instance function is the scope wrapper of the dispatch entry, which has the fast path', () => {
@@ -133,9 +134,7 @@ describe('binary number fast path: wiring (#2757)', () => {
     ]);
     // `new` reaches the wrapped function before any fast path: a method is not a constructor.
     calls.length = 0;
-    expect(() => new (wrapped as unknown as new (a: number, b: number) => unknown)(1, 2)).toThrow(
-      TypeError
-    );
+    expect(() => Reflect.construct(wrapped, [1, 2])).toThrow(TypeError);
     expect(calls).toEqual([]);
   });
 
@@ -320,9 +319,7 @@ describe('binary number fast path: the function surface is unchanged', () => {
       const detached = ours;
       expect(detached(1, 2)).toBe(expected);
       // The dispatch entry is a method, so `new` throws before and after the fast path.
-      expect(() => new (ours as unknown as new (a: number, b: number) => unknown)(1, 2)).toThrow(
-        TypeError
-      );
+      expect(() => Reflect.construct(ours, [1, 2])).toThrow(TypeError);
     }
   });
 });

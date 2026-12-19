@@ -34,7 +34,7 @@ describe('linalg mathjs 15.3 parity (#1791)', () => {
         math.sparse([
           [1, 0],
           [0, 1],
-        ] as unknown as number[][])
+        ])
       )
     ).toThrow(/sparse/);
   });

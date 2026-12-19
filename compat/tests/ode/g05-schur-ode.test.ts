@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
@@ -30,7 +31,7 @@ describe('G05 schur ordering and subdiagonal (#1584)', () => {
       {},
       (L) =>
         (
-          (L as unknown as CompatInstance).schur([
+          requireMembers<CompatInstance>(L, 'solveODE', 'schur').schur([
             [1, 2],
             [3, 4],
           ]) as { T: unknown }
@@ -57,7 +58,7 @@ describe('G05 schur ordering and subdiagonal (#1584)', () => {
       {},
       (L) =>
         (
-          (L as unknown as CompatInstance).schur([
+          requireMembers<CompatInstance>(L, 'solveODE', 'schur').schur([
             [1, 0],
             [-4, 3],
           ]) as { T: unknown }
@@ -114,7 +115,11 @@ const A_AT = [
 describe('G05 solveODE step selection (#1584)', () => {
   it('solveODE((t,y)=>y, [0,1], 1) matches the oracle t and final y', () => {
     expectSame('G05 solveODE result', {}, (L) =>
-      (L as unknown as CompatInstance).solveODE((_t: unknown, y: unknown) => y, [0, 1], 1)
+      requireMembers<CompatInstance>(L, 'solveODE', 'schur').solveODE(
+        (_t: unknown, y: unknown) => y,
+        [0, 1],
+        1
+      )
     );
   });
 
@@ -132,10 +137,15 @@ describe('G05 solveODE step selection (#1584)', () => {
 
   it('the RK23 docs example matches the oracle', () => {
     expectSame('G05 solveODE RK23 with maxStep', {}, (L) =>
-      (L as unknown as CompatInstance).solveODE((_t: unknown, y: unknown) => y, [0, 4], 1, {
-        method: 'RK23',
-        maxStep: 0.1,
-      })
+      requireMembers<CompatInstance>(L, 'solveODE', 'schur').solveODE(
+        (_t: unknown, y: unknown) => y,
+        [0, 4],
+        1,
+        {
+          method: 'RK23',
+          maxStep: 0.1,
+        }
+      )
     );
   });
 

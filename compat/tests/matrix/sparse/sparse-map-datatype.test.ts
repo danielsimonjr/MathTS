@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -31,9 +32,11 @@ function snapshots(api: MapApi) {
 }
 
 it('drops the sparse datatype for method and function mapping without changing the source', () => {
-  const expected = snapshots(mathjs as unknown as MapApi);
-  expect(snapshots(compat as unknown as MapApi)).toEqual(expected);
-  expect(snapshots(compat.create(compat.all) as unknown as MapApi)).toEqual(expected);
+  const expected = snapshots(requireMembers<MapApi>(mathjs, 'typeOf', 'sparse', 'map'));
+  expect(snapshots(requireMembers<MapApi>(compat, 'typeOf', 'sparse', 'map'))).toEqual(expected);
+  expect(
+    snapshots(requireMembers<MapApi>(compat.create(compat.all), 'typeOf', 'sparse', 'map'))
+  ).toEqual(expected);
 });
 
 it('passes the source datatype for stored entries and implicit zeros in typed matrices', () => {
@@ -50,7 +53,9 @@ it('passes the source datatype for stored entries and implicit zeros in typed ma
       result.toArray().map((row) => row.map((value) => api.typeOf(value))),
     ];
   }
-  const expected = snapshot(mathjs as unknown as MapApi);
-  expect(snapshot(compat as unknown as MapApi)).toEqual(expected);
-  expect(snapshot(compat.create(compat.all) as unknown as MapApi)).toEqual(expected);
+  const expected = snapshot(requireMembers<MapApi>(mathjs, 'typeOf', 'sparse', 'map'));
+  expect(snapshot(requireMembers<MapApi>(compat, 'typeOf', 'sparse', 'map'))).toEqual(expected);
+  expect(
+    snapshot(requireMembers<MapApi>(compat.create(compat.all), 'typeOf', 'sparse', 'map'))
+  ).toEqual(expected);
 });

@@ -1,6 +1,7 @@
 /**
  * Branch coverage for compat matrix model helpers (#1785) not hit by oracle suites.
  */
+import { requireMembers, runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 import { createCompatMatrixClass } from '../../../src/matrix/compat-matrix-model.js';
@@ -15,11 +16,15 @@ import { createCompatSubsetG09 } from '../../../src/parity/parity-g09.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 
 const math = create(all);
-const matrixCtors = {
-  DenseMatrix: math.DenseMatrix,
-  SparseMatrix: math.SparseMatrix,
-  ImmutableDenseMatrix: math.ImmutableDenseMatrix,
-} as unknown as CompatMatrixCtors;
+const matrixCtors = requireMembers<CompatMatrixCtors>(
+  {
+    DenseMatrix: math.DenseMatrix,
+    SparseMatrix: math.SparseMatrix,
+    ImmutableDenseMatrix: math.ImmutableDenseMatrix,
+  },
+  'DenseMatrix',
+  'SparseMatrix'
+);
 bindCompatMatrixPromotion(matrixCtors);
 
 const checks = {
@@ -86,11 +91,13 @@ describe('compat-matrix-model promotion and interface (#1785)', () => {
 
   it('createCompatMatrixClass guards construction and rejects interface calls', () => {
     const MatrixIface = createCompatMatrixClass(checks);
-    const asFn = MatrixIface as unknown as () => void;
+    const asFn = runtimeFunction<() => void>(MatrixIface);
     expect(() => asFn()).toThrow(/new operator/);
     const iface = new MatrixIface();
     expect(iface.type).toBe('Matrix');
-    const ifaceRec = iface as unknown as Record<string | symbol, () => unknown>;
+    const ifaceRec = requireMembers<
+      Record<'subset' | 'storage' | typeof Symbol.iterator, () => unknown>
+    >(iface, 'subset', 'storage', Symbol.iterator);
     expect(() => ifaceRec.subset()).toThrow(/Cannot invoke/);
     expect(() => ifaceRec.storage()).toThrow(/Cannot invoke/);
     expect(() => ifaceRec[Symbol.iterator]()).toThrow(/Cannot iterate/);
@@ -122,15 +129,24 @@ describe('compat dense/sparse instance adapters (#1785)', () => {
       clone: () => { _datatype?: string };
       toJSON: () => Record<string, unknown>;
     };
-    const m = math.matrix([
-      [1, 2],
-      [3, 4],
-    ]) as unknown as DenseTools;
+    const m = requireMembers<DenseTools>(
+      math.matrix([
+        [1, 2],
+        [3, 4],
+      ]),
+      'subset',
+      'get',
+      'map',
+      'resize'
+    );
     m._datatype = 'number';
-    const t = math.matrix([
-      [1, 2],
-      [3, 4],
-    ]) as unknown as { transpose: () => { toArray(): unknown } };
+    const t = requireMembers<{ transpose: () => { toArray(): unknown } }>(
+      math.matrix([
+        [1, 2],
+        [3, 4],
+      ]),
+      'transpose'
+    );
     expect(t.transpose().toArray()).toEqual([
       [1, 3],
       [2, 4],
@@ -139,7 +155,7 @@ describe('compat dense/sparse instance adapters (#1785)', () => {
     expect(() => m.get(0, 1)).toThrow(/Array expected for index/);
     expect(m.get([0, 1])).toBe(2);
     expect(() => m.get([0])).toThrow(/Dimension/);
-    expect(() => m.get('bad' as unknown as number[])).toThrow(/Array expected for index/);
+    expect(() => m.get('bad')).toThrow(/Array expected for index/);
     expect(() => m.subset('x')).toThrow(/Invalid index/);
     expect(() => m.subset({ isIndex: false } as unknown, 9)).toThrow(/Invalid index/);
     m.subset(math.index(1, 0), 7);
@@ -154,26 +170,34 @@ describe('compat dense/sparse instance adapters (#1785)', () => {
     expect(() => m.map('not-fn')).toThrow(TypeError);
     const cloned = m.clone();
     expect(cloned._datatype).toBe('number');
-    const vec = math.matrix([1, 2, 3]) as unknown as Iterable<{
-      value: unknown;
-      index: number[];
-    }>;
+    const vec = requireMembers<
+      Iterable<{
+        value: unknown;
+        index: number[];
+      }>
+    >(math.matrix([1, 2, 3]), Symbol.iterator);
     expect([...vec].map((e) => e.value)).toEqual([1, 2, 3]);
   });
 
   it('covers sparse datatype coercion, resize-on-set, and valueOf', () => {
     const bn = create(all, { number: 'BigNumber' });
     setCompatSparseBignumberFactory((value) => bn.bignumber(value as number));
-    const big = bn.sparse([
-      [1, 0],
-      [0, -0],
-    ]) as unknown as {
+    const big = requireMembers<{
       _datatype?: string;
       set: (idx: unknown, value: unknown) => unknown;
       get: (index: number[]) => unknown;
       valueOf: () => unknown;
       subset: (idx: unknown, rep?: unknown) => unknown;
-    };
+    }>(
+      bn.sparse([
+        [1, 0],
+        [0, -0],
+      ]),
+      'set',
+      'get',
+      'valueOf',
+      'subset'
+    );
     big._datatype = 'BigNumber';
     big.subset(bn.index(0, 0) as unknown, bn.bignumber(2));
     big.set([2, 2], 5);
@@ -181,7 +205,7 @@ describe('compat dense/sparse instance adapters (#1785)', () => {
     const grid = big.valueOf() as unknown[][];
     expect(grid[1][1]).toBeDefined();
     const frac = create(all, { number: 'Fraction' });
-    const fs = frac.sparse([[frac.fraction(1, 2), 0]]) as unknown as { zero: unknown };
+    const fs = requireMembers<{ zero: unknown }>(frac.sparse([[frac.fraction(1, 2), 0]]), 'zero');
     expect(fs.zero).toBeDefined();
   });
 
@@ -210,22 +234,26 @@ describe('compat dense/sparse instance adapters (#1785)', () => {
   });
 
   it('DenseMatrix create/fromJSON and Index clone paths stay compat-wrapped', () => {
-    const m = math.matrix([1, 2, 3]) as unknown as {
+    const m = requireMembers<{
       create: (data: unknown, dt?: string) => unknown;
-    };
+    }>(math.matrix([1, 2, 3]), 'create');
     expect(m.create(7)).toBe(7);
     const block = m.create({ data: [4, 5], size: [2] }) as { type?: string };
     expect(block.type).toBe('DenseMatrix');
     const DenseCtor = math.DenseMatrix as new (...args: unknown[]) => { toArray(): unknown };
-    const fromJson = (DenseCtor as unknown as { fromJSON: (j: unknown) => unknown }).fromJSON({
+    const fromJson = requireMembers<{ fromJSON: (j: unknown) => unknown }>(
+      DenseCtor,
+      'fromJSON'
+    ).fromJSON({
       data: [1],
       size: [1],
       datatype: 'number',
     });
     expect(math.isDenseMatrix(fromJson)).toBe(true);
     const idx = math.index([0, 1]);
-    const cloned = (
-      math.Index as unknown as { prototype: { clone(): unknown } }
+    const cloned = requireMembers<{ prototype: { clone(): unknown } }>(
+      math.Index,
+      'prototype'
     ).prototype.clone.call(idx);
     expect(cloned).toBeDefined();
   });
@@ -279,7 +307,9 @@ describe('compat dense/sparse instance adapters (#1785)', () => {
       ],
       [2, 2]
     ) as { toArray(): unknown };
-    const shaped = nested as unknown as unknown[][];
+    const shaped: unknown = nested;
+    if (!Array.isArray(shaped) || !shaped.every(Array.isArray))
+      throw new TypeError('Expected matrix rows');
     expect(shaped.length).toBe(2);
     expect(bn.isBigNumber(shaped[0][0])).toBe(true);
     const sizeMat = bn.matrix([bn.bignumber(2), bn.bignumber(2)]);

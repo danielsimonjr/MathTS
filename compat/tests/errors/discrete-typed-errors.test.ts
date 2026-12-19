@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -150,7 +151,12 @@ it('matches count type diagnostics and boolean conversion', () => {
 });
 
 it.each(['bin', 'oct', 'hex'] as const)('matches %s radix diagnostics', (name) => {
-  const oracle = mathjs as unknown as Pick<typeof compat, 'bin' | 'oct' | 'hex'>;
+  const oracle = requireMembers<Pick<typeof compat, 'bin' | 'oct' | 'hex'>>(
+    mathjs,
+    'bin',
+    'oct',
+    'hex'
+  );
   const cases = [[], [null], [undefined], [{}], [Symbol('invalid')], ['bad'], [1, {}]];
   for (const args of cases) {
     const expected = errorShape(oracle[name], args);

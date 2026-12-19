@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-compat';
 import {
   DenseMatrix as NativeDenseMatrix,
@@ -11,7 +12,10 @@ type DenseResult = {
   datatype(): string | undefined;
   toJSON(): unknown;
 };
-const oracle = mathjs as unknown as { DenseMatrix: new (...args: unknown[]) => DenseResult };
+const oracle = requireMembers<{ DenseMatrix: new (...args: unknown[]) => DenseResult }>(
+  mathjs,
+  'DenseMatrix'
+);
 
 it('constructs named DenseMatrix values with MathJS shape and serialization', () => {
   const values = [

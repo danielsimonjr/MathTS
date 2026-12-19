@@ -48,7 +48,7 @@ describe('#1041 the matrix shims with a matrix of a second copy', () => {
       ]) as never,
       'sparse'
     );
-    expect((s as unknown as { storage(): string }).storage()).toBe('sparse');
+    expect((s as { storage(): string }).storage()).toBe('sparse');
     expect(rows(s)).toEqual([
       [1, 0],
       [0, 2],
@@ -83,11 +83,11 @@ describe('#1041 the matrix shims with a matrix of a second copy', () => {
       [3, 4],
     ];
     const d = () => m2.DenseMatrix.fromArray(data);
-    const sum = add(d() as never, d() as never) as unknown as {
+    const sum = add(d() as never, d() as never) as {
       storage(): string;
       toArray(): unknown;
     };
-    const expected = oracle.add(oracle.matrix(data), oracle.matrix(data)) as unknown as {
+    const expected = oracle.add(oracle.matrix(data), oracle.matrix(data)) as {
       storage(): string;
       toArray(): unknown;
     };

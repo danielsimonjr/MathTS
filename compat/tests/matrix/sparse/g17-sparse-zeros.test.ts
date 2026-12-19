@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all, type MathJsInstance as OracleInstance } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
@@ -15,9 +16,12 @@ import { create as createCompat, all as compatAll } from '../../../src/index.js'
 type Instance = ReturnType<typeof createCompat> & OracleInstance;
 
 const configured = (L: Instance, config: Record<string, string>): Instance =>
-  (typeof L.version === 'string' && L.version.startsWith('0.')
-    ? createCompat(compatAll, config)
-    : create(all, config)) as unknown as Instance;
+  requireMembers<Instance>(
+    typeof L.version === 'string' && L.version.startsWith('0.')
+      ? createCompat(compatAll, config)
+      : create(all, config),
+    'fraction'
+  );
 
 const densityOf = (value: unknown): number => (value as { density(): number }).density();
 
@@ -95,7 +99,10 @@ describe('sparse structural zeros of BigNumber, Fraction and Unit (#1582)', () =
     it(label, () => {
       const oracle = create(all, {});
       const compat = createCompat(compatAll, {});
-      const both: Instance[] = [oracle as unknown as Instance, compat as unknown as Instance];
+      const both: Instance[] = [
+        requireMembers<Instance>(oracle, 'fraction'),
+        requireMembers<Instance>(compat, 'fraction'),
+      ];
       const outcomes = both.map((L) => {
         try {
           return { value: show(L, run(L)) };

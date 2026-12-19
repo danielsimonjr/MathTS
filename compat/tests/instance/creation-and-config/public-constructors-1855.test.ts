@@ -1,3 +1,4 @@
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -108,7 +109,7 @@ it.each(Object.entries(argumentsFor).filter(([name]) => name.endsWith('Node')))(
 it('preserves constructor ownership through parsed nodes, clones, revival, and subclasses', () => {
   for (const [actual, expected] of surfaces) {
     const exercise = (s: Surface) => {
-      const constant = s.ConstantNode as unknown as typeof compat.ConstantNode;
+      const constant = runtimeFunction<typeof compat.ConstantNode>(s.ConstantNode);
       const value = new constant(2);
       const parsed = s.parse('x + 2');
       const parsedSymbol = Reflect.get(parsed, 'args')[0];

@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 /**
  * Dogfood issues #889, #891, #892 — compat output against the mathjs oracle.
  *
@@ -55,8 +56,8 @@ describe('dogfood mathjs parity (#889, #891, #892)', () => {
   });
 
   describe('#891 matrix toString: every entry type matches mathjs', () => {
-    const mt = create(all) as unknown as Lib;
-    const mj = mjCreate(mjAll) as unknown as Lib;
+    const mt = members(create(all), 'matrix') as Lib;
+    const mj = members(mjCreate(mjAll), 'matrix') as Lib;
     const cases: Record<string, (m: Lib) => { toString(): string }> = {
       threeD: (m) =>
         m.matrix([
@@ -92,8 +93,8 @@ describe('dogfood mathjs parity (#889, #891, #892)', () => {
   });
 
   it('#889 edge inputs of the unary fast path match mathjs', () => {
-    const mt = create(all) as unknown as Lib;
-    const mj = mjCreate(mjAll) as unknown as Lib;
+    const mt = members(create(all), 'matrix') as Lib;
+    const mj = members(mjCreate(mjAll), 'matrix') as Lib;
     const show = (f: () => unknown) => {
       try {
         return String(f());
@@ -112,8 +113,8 @@ describe('dogfood mathjs parity (#889, #891, #892)', () => {
   });
 
   it('matches the mathjs result type for NaN in asin, acos and log', () => {
-    const mt = create(all) as unknown as Lib;
-    const mj = mjCreate(mjAll) as unknown as Lib;
+    const mt = members(create(all), 'matrix') as Lib;
+    const mj = members(mjCreate(mjAll), 'matrix') as Lib;
     for (const fn of ['asin', 'acos', 'log'] as const) {
       expect(mt.typeOf(mt[fn](NaN)), fn).toBe(mj.typeOf(mj[fn](NaN)));
       expect(String(mt[fn](NaN))).toBe(String(mj[fn](NaN)));
@@ -159,8 +160,8 @@ describe('compat prod of a sparse matrix (#985)', () => {
 
 describe('compat sparse matrix iteration matches mathjs (#985)', () => {
   type Fns = Record<string, (...args: unknown[]) => unknown>;
-  const mt = create(all) as unknown as Fns;
-  const mj = mjCreate(mjAll) as unknown as Fns;
+  const mt = members(create(all), 'matrix') as Fns;
+  const mj = members(mjCreate(mjAll), 'matrix') as Fns;
   const arr = (x: unknown) => (x as { toArray(): unknown }).toArray();
   const data = [
     [1, 0],

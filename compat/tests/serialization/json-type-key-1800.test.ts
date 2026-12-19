@@ -3,6 +3,7 @@
  * must stay identical to mathjs, so compat keeps writing the key `mathjs`; its reviver
  * reads both keys.
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
@@ -57,8 +58,32 @@ describe('#1800 compat keeps the mathjs serialization key', () => {
 
   for (const [type, build] of builders) {
     it(`${type} serializes exactly as in mathjs`, () => {
-      const text = JSON.stringify(build(math as unknown as SerializableSurface));
-      expect(text).toBe(JSON.stringify(build(oracle as unknown as SerializableSurface)));
+      const text = JSON.stringify(
+        build(
+          requireMembers<SerializableSurface>(
+            math,
+            'complex',
+            'fraction',
+            'bignumber',
+            'unit',
+            'matrix'
+          )
+        )
+      );
+      expect(text).toBe(
+        JSON.stringify(
+          build(
+            requireMembers<SerializableSurface>(
+              oracle,
+              'complex',
+              'fraction',
+              'bignumber',
+              'unit',
+              'matrix'
+            )
+          )
+        )
+      );
       expect(text).toContain(`"mathjs":"${type}"`);
       expect(text).not.toContain('"mathts"');
     });

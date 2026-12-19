@@ -244,7 +244,7 @@ describe('#1853 native matrix operands of the 45 arithmetic and bitwise function
     const sum = compat.add(native, native);
     expect(sum instanceof NativeDenseMatrix).toBe(false);
     expect(compat.isMatrix(sum)).toBe(true);
-    expect(sum instanceof (compat.DenseMatrix as unknown as abstract new () => object)).toBe(true);
+    expect(sum instanceof compat.DenseMatrix).toBe(true);
   });
 });
 

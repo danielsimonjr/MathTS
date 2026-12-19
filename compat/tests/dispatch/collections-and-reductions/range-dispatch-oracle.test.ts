@@ -10,7 +10,7 @@ it('matches range over the differential argument pool', () => {
 it('preserves the endpoint type in named numeric ranges', () => {
   const actual = [compat.range(compat.fraction(1, 3), 3), compat.range(compat.bignumber(0.5), 3)];
   const expected = [
-    mathjs.range(mathjs.fraction(1, 3) as unknown as number, 3),
+    Reflect.apply(mathjs.range, mathjs, [mathjs.fraction(1, 3), 3]),
     mathjs.range(mathjs.bignumber(0.5), 3),
   ];
   expect(actual.map((value) => compat.format(value))).toEqual(
@@ -28,7 +28,7 @@ it('matches the missing-endpoint errors for named typed ranges', () => {
   ] as const) {
     expect(() => compat.range(actual)).toThrow(TypeError);
     expect(() => compat.range(actual)).toThrow(
-      getErrorMessage(() => mathjs.range(expected as unknown as string))
+      getErrorMessage(() => Reflect.apply(mathjs.range, mathjs, [expected]))
     );
   }
 });

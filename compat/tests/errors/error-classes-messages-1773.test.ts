@@ -2,13 +2,14 @@
  * #1773: compat error classes and message text match mathjs 15.3.0 for the
  * redirected unit-test scenarios (add/null, arity, matrix map hints, …).
  */
+import { requireMembers, runtimeFunction } from '../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { create, all, ArgumentsError, DimensionError, IndexError } from '../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const compat = create(all) as unknown as Record<string, Fn>;
-const oracle = createOracle(oracleAll) as unknown as Record<string, Fn>;
+const compat = requireMembers<Record<string, Fn>>(create(all), 'add');
+const oracle = requireMembers<Record<string, Fn>>(createOracle(oracleAll), 'add');
 
 const cfn = (name: string): Fn => compat[name] as Fn;
 const ofn = (name: string): Fn => oracle[name] as Fn;
@@ -114,11 +115,18 @@ describe('#1773 unary matrix / map hint and special cases', () => {
   });
 
   it('random rejects BigNumber bounds', () => {
-    const math2 = create(all, { randomSeed: 'test' }) as unknown as Record<string, Fn>;
-    const oracle2 = createOracle(oracleAll, { randomSeed: 'test' }) as unknown as Record<
-      string,
-      Fn
-    >;
+    const math2 = requireMembers<Record<string, Fn>>(
+      create(all, { randomSeed: 'test' }),
+      'parse',
+      'evaluate',
+      'compile'
+    );
+    const oracle2 = requireMembers<Record<string, Fn>>(
+      createOracle(oracleAll, { randomSeed: 'test' }),
+      'parse',
+      'evaluate',
+      'compile'
+    );
     expectSameThrow(math2.random as Fn, oracle2.random as Fn, math2.bignumber(-10), 10);
   });
 
@@ -148,7 +156,7 @@ describe('#1773 PR review regressions', () => {
   });
 
   it('IndexError without new throws SyntaxError and preserves instanceof', () => {
-    const bare = IndexError as unknown as (index: number) => unknown;
+    const bare = runtimeFunction(IndexError);
     expect(() => bare(5)).toThrow(SyntaxError);
     expect(() => bare(5)).toThrow('Constructor must be called with the new operator');
     const err = new IndexError(5);

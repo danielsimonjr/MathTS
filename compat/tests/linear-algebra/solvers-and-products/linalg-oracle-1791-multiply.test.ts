@@ -6,6 +6,7 @@
  * rendering and the comparison are in `helpers/linalg-oracle-1791.ts`; no expected value is
  * typed by hand.
  */
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import {
   entries,
@@ -192,7 +193,7 @@ function edgeCases(): Case[] {
   // A pattern matrix (a SparseMatrix with no values) by a scalar, a vector and a dense matrix:
   // mathjs rejects each of them.
   const pattern = (m: Lib): unknown =>
-    new (m.SparseMatrix as unknown as new (data: object) => unknown)({
+    new (runtimeFunction<new (data: object) => unknown>(m.SparseMatrix))({
       index: [0, 1, 0],
       ptr: [0, 2, 3],
       size: [2, 2],

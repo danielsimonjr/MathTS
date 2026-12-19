@@ -1,3 +1,4 @@
+import { callable } from '../runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 import {
@@ -51,7 +52,7 @@ describe('micro-branch coverage (small compat modules)', () => {
   it('named default instance exports', () => {
     expect(evaluate('1+1')).toBe(2);
     expect(parse('x')).toBeDefined();
-    expect(() => (Parser as unknown as () => unknown)()).toThrow(/new operator/);
+    expect(() => (callable(Parser) as () => unknown)()).toThrow(/new operator/);
     expect(new Parser()).toBeDefined();
   });
 

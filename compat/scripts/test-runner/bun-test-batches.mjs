@@ -17,9 +17,9 @@
 /** Number of batches when `COMPAT_TEST_BATCHES` is not set for a normal run. */
 export const DEFAULT_BATCHES = 3;
 /** Number of batches when `COMPAT_TEST_BATCHES` is not set for a `--coverage` run. */
-export const DEFAULT_COVERAGE_BATCHES = 12;
+export const DEFAULT_COVERAGE_BATCHES = 24;
 /** Max concurrent batch processes when `COMPAT_TEST_CONCURRENCY` is not set for a `--coverage` run. */
-export const DEFAULT_COVERAGE_CONCURRENCY = 2;
+export const DEFAULT_COVERAGE_CONCURRENCY = 1;
 /** Name of the environment variable that sets the number of batches. */
 export const BATCHES_ENV = 'COMPAT_TEST_BATCHES';
 /** Name of the environment variable that caps concurrent batch processes. */

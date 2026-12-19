@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, it, expect } from 'vitest';
 import * as oracle from 'mathjs';
 import { create, all } from '../../../src/index.js';
@@ -19,12 +20,12 @@ type G32bApi = {
 };
 
 describe('dogfood G32b formatting and units', () => {
-  const mt = create(all) as unknown as G32bApi;
+  const mt = create(all) as G32bApi;
 
   it('#743 Fraction toString and toJSON match mathjs style', () => {
     expect(String(fraction(0.1))).toBe('0.1');
     expect(String(new Fraction(1n, 10n))).toBe('0.1');
-    const third = mt.fraction(1, 3) as unknown as { n: number; d: number };
+    const third = mt.fraction(1, 3) as { n: number; d: number };
     expect(String(third)).toBe('0.(3)');
     const j = JSON.parse(JSON.stringify(third));
     expect(j).toEqual({ mathjs: 'Fraction', n: '1', d: '3' });
@@ -84,7 +85,8 @@ describe('dogfood G32b formatting and units', () => {
   });
 
   it('#742 a fixed precision makes the strings of both libraries agree', () => {
-    const format = (u: UnitOut): string => (u as unknown as Formattable).format({ precision: 14 });
+    const format = (u: UnitOut): string =>
+      (members(u, 'format') as Formattable).format({ precision: 14 });
     expect(format(mt.unit(5, 'cm').to('inch'))).toBe('1.9685039370079 inch');
     expect(format(mt.unit(1, 'L').to('mL'))).toBe('1000 mL');
     expect(format(mt.unit(100, 'degC').to('degF'))).toBe('212 degF');

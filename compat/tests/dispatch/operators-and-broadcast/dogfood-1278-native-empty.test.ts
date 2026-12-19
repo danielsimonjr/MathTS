@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 /**
  * Dogfood #1264 and #1278 on the compat instance (batch B2).
  *
@@ -14,7 +15,7 @@ import { create, all } from '../../../src/index.js';
 import * as mathjs from 'mathjs';
 
 type Fn = (...a: unknown[]) => unknown;
-const m = create(all) as unknown as Record<string, Fn>;
+const m = members(create(all), 'matrix') as Record<string, Fn>;
 type BridgeMatrix = { storage(): string; size(): number[]; toArray(): unknown };
 
 /** The size of a bridge matrix (`size()`), a native dense or a public CSR matrix (`rows`, `cols`). */
@@ -23,7 +24,7 @@ const sz = (r: unknown): number[] => {
   return typeof x.size === 'function' ? (x.size as () => number[])() : [x.rows, x.cols];
 };
 
-const oracle = mathjs.create(mathjs.all) as unknown as Record<string, Fn>;
+const oracle = members(mathjs.create(mathjs.all), 'matrix') as Record<string, Fn>;
 
 /**
  * #1853: a native matrix becomes the compat matrix of the same data, so a call with one gives
@@ -60,7 +61,7 @@ describe('#1278 compat pow of an empty matrix', () => {
   it('T13 the other rows of the issue table throw the mathjs error (#1791)', () => {
     // mathjs 15.3.0 sizes `[]`, `matrix([])`, `sparse([])` and `zeros(0, 0)` as [0] (one
     // dimension), so `pow` rejects them; the expected outcome is the oracle's.
-    const oracle = mathjs as unknown as Record<string, Fn>;
+    const oracle = members(mathjs, 'matrix') as Record<string, Fn>;
     const calls: ((lib: Record<string, Fn>) => unknown)[] = [
       (lib) => lib.pow([], 2),
       (lib) => lib.pow([], 0),

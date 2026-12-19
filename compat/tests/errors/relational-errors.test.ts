@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import * as compat from '../../src/index.js';
@@ -27,7 +28,10 @@ function diagnostic(fn: (...args: unknown[]) => unknown, args: unknown[]) {
 const surfaces = [
   [compat, mathjs],
   [compat.create(compat.all), mathjs.create(mathjs.all)],
-] as unknown as [RelationalApi, RelationalApi][];
+].map(([left, right]): [RelationalApi, RelationalApi] => [
+  requireMembers<RelationalApi>(left, 'compare', 'equal', 'equalScalar'),
+  requireMembers<RelationalApi>(right, 'compare', 'equal', 'equalScalar'),
+]);
 
 const firstArguments: ((api: RelationalApi) => unknown)[] = [
   () => 1,

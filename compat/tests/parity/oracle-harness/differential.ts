@@ -10,7 +10,7 @@ export type SideResult = { value: string; function?: string } | { error: string;
 
 function outcome(L: Lib, run: (L: Record<string, unknown>) => unknown): SideResult {
   try {
-    const v = run(L as unknown as Record<string, unknown>);
+    const v = run(L as Record<string, unknown>);
     if (typeof v === 'function') {
       return { value: 'function', function: (v as { name?: string }).name ?? '' };
     }
@@ -43,7 +43,7 @@ export function expectSame(
   run: (L: Record<string, unknown>) => unknown
 ): void {
   const { mathjs, compat } = pair(config ?? {});
-  const oracleOutcome = outcome(mathjs as unknown as Lib, run);
-  const compatOutcome = outcome(compat as unknown as Lib, run);
+  const oracleOutcome = outcome(mathjs as Lib, run);
+  const compatOutcome = outcome(compat as Lib, run);
   expect(compatOutcome, label).toEqual(oracleOutcome);
 }

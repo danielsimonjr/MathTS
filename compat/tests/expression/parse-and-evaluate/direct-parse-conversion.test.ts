@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as compat from '../../../src/index.js';
 import * as mathjs from 'mathjs';
@@ -34,8 +35,8 @@ function observe(lib: Library, load: string) {
 it.each(['direct', 'parse', 'evaluate', 'simplifyCore', 'help', 'simplifyConstant', 'Node'])(
   'matches parser registration order when %s loads first',
   (load) => {
-    expect(observe(compat as unknown as Library, load)).toEqual(
-      observe(mathjs as unknown as Library, load)
+    expect(observe(requireMembers<Library>(compat, 'create', 'all', 'createParse'), load)).toEqual(
+      observe(requireMembers<Library>(mathjs, 'create', 'all', 'createParse'), load)
     );
   }
 );
@@ -77,5 +78,7 @@ it('preserves direct createParse diagnostics for absent and partial dependencies
       throw new Error('Expected missing parser dependencies');
     });
   }
-  expect(failures(compat as unknown as Library)).toEqual(failures(mathjs as unknown as Library));
+  expect(failures(requireMembers<Library>(compat, 'create', 'all', 'createParse'))).toEqual(
+    failures(requireMembers<Library>(mathjs, 'create', 'all', 'createParse'))
+  );
 });
