@@ -12,6 +12,7 @@
  * dependencies of the instance kernel (see `kernel.ts`).
  */
 import { createSelectedCorr as createCorr } from '../statistics/association/corr.js';
+import { isUnit, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isNumber } from '@danielsimonjr/mathts-core/internal';
 type KernelResolver = (name: string) => unknown;
 import { createMathjsPartitionSelect } from './partition-select.js';
@@ -327,7 +328,7 @@ export function createOrderedStatistics(
   MathjsStatisticsName | MathjsStatisticsDependencyName,
   (resolve: KernelResolver) => unknown
 > {
-  const { IndexError, config, nativeVariance, nativeStd } = context;
+  const { IndexError, config } = context;
 
   /** mathjs `reduce` of `utils/collection.js`. */
   function reduce(mat: Collection, dim: number, callback: (a: unknown, b: unknown) => unknown) {
@@ -511,7 +512,21 @@ export function createOrderedStatistics(
         let prod: unknown;
         deepForEach(array, (value) => {
           try {
-            prod = prod === undefined ? value : multiplyScalar(prod, value);
+            // Keep the Decimal operand for the magnitude. Native unit arithmetic
+            // converts it to an unsigned zero before the result reaches compat.
+            const previous = prod;
+            prod = previous === undefined ? value : multiplyScalar(previous, value);
+            if (isUnit(prod)) {
+              const scalar = isUnit(previous) ? value : previous;
+              const unit = isUnit(previous) ? previous : value;
+              if (isBigNumber(scalar) && isUnit(unit)) {
+                const magnitude = (unit as { value: unknown }).value;
+                const decimal = scalar as { isZero(): boolean; times(x: number): unknown };
+                if (typeof magnitude === 'number' && decimal.isZero()) {
+                  (prod as { value: unknown }).value = decimal.times(magnitude);
+                }
+              }
+            }
           } catch (err) {
             throw improveErrorMessage(resolve, err, 'prod', value);
           }
@@ -597,9 +612,9 @@ export function createOrderedStatistics(
         if (NORMALIZATIONS.has(normalization)) {
           const leaves = finiteNumberLeavesOf(array);
           if (leaves !== undefined) {
-            return (
-              mathjsNumberVariance(leaves, normalization) ?? nativeVariance(leaves, normalization)
-            );
+            const v = mathjsNumberVariance(leaves, normalization);
+            // Extreme values need the unscaled mathjs fold below.
+            if (v !== undefined) return v;
           }
         }
         let sum: unknown;
@@ -687,7 +702,7 @@ export function createOrderedStatistics(
           if (leaves !== undefined) {
             const normalization = args.length === 2 ? (args[1] as string) : 'unbiased';
             const v = mathjsNumberVariance(leaves, normalization);
-            return v === undefined ? nativeStd(leaves, normalization) : Math.sqrt(v);
+            if (v !== undefined) return Math.sqrt(v);
           }
         }
         try {
@@ -843,7 +858,7 @@ function improveErrorMessage(
   return err;
 }
 
-/** Bind the MathJS median to the scope’s scalar operations and in-place selector. */
+/** Bind the MathJS median to the scopeâ€™s scalar operations and in-place selector. */
 export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceConfig): Fn {
   const typed = typedOf(resolve);
   const add = dep(resolve, 'add');
@@ -901,7 +916,7 @@ export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceCo
   });
 }
 
-/** Bind the MathJS quantile signatures and selection rules to the caller’s scope. */
+/** Bind the MathJS quantile signatures and selection rules to the callerâ€™s scope. */
 export function createOrderedQuantileSeq(
   resolve: KernelResolver,
   withMathjsDispatchOrder: DispatchOrder

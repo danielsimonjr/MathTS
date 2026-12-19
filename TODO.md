@@ -1,50 +1,48 @@
 # MathTS TODO
 
 Generated: 2026-01-13
-Updated: 2026-08-30 (#7 COMPLETE; #8 Risch L1–L3 COMPLETE; #9 spheroidal SHIPPED. Remaining open items are human-blocked: fork publishes, NPM_TOKEN/OIDC, first-party typed-function/workerpool ADR.)
+Updated: 2026-08-30 (#7 COMPLETE; #8 Risch L1â€“L3 COMPLETE; #9 spheroidal SHIPPED. Remaining open items are human-blocked: fork publishes, NPM_TOKEN/OIDC, first-party typed-function/workerpool ADR.)
 Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 > **See [`ROADMAP.md`](ROADMAP.md) for the forward-looking plan.** This file is the
 > working tracker + completed-work history; the queue below is the live short list.
 
-## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
+## ðŸ”œ Active / Pending (top of queue â€” reconciled 2026-07-09 against the live tree)
 
-- [x] 2026-12-19 · #2669 Part 2b (`80c0fdd8d`). Statistics owns the native implementations. Compat delegates ordered reductions to preserve mathjs behavior. All 187 runtime exports match. All 759 parity tests passed on Node 22.
-
-- [x] 2026-12-19 · #1855 Slice 3 (`53112d944`). Compat matches mathjs 15.3.0 for F5, F8, F11, F16, F17, F19, and F24 matrix results. All 31 parity checks and 6,061 compat tests passed with Node 22 for child processes. BigNumber and bigint cases remain under #2416.
+- [x] 2026-12-19 Â· #1855 Slice 3 (`53112d944`). Compat matches mathjs 15.3.0 for F5, F8, F11, F16, F17, F19, and F24 matrix results. All 31 parity checks and 6,061 compat tests passed with Node 22 for child processes. BigNumber and bigint cases remain under #2416.
 - [x] 2026-12-19 #2484. Compat now matches mathjs for dynamic scope and parser lookups and recursive numeric array dispersion. [Strict NodeNext verification](compat/docs/baseline/issue-2484-closeout-2026-12-19.md) confirms 34 diagnostics remain, with seven shared upstream and 27 intentionally strict. Both packed consumer checks passed.
-- [x] 2026-12-19 · #1855 Slice 1 (#2669). Compat delegates `lyap`, `pinv`, and `corr` to shared factories to remove duplicate implementations. The adapters preserve mathjs result classes, getter order, and empty-row errors. All 6,030 compat tests passed with Node 22 for child processes.
-- [x] 2026-11-21 · five-axis pass (Batch K2, ODE and #968 items: #968, #1156): speed - typed `floor` of 1e6 non-integer values takes 21 to 26 ms (the `Math.floor` loop 3 ms; the first draft read the config once for each element and took 174 ms, then an exact pre-filter and one config read for each call), mathjs 15.2.0 takes 8 to 12 s for the same Array; a repeated Bluestein length is about 1.6 times faster (interleaved old and new `fftExactFloat64` in one process, median ratio 1.55 to 1.9 at n = 1000, 1e4 and 1e5 on Node and Bun; through the public `fft` separate runs give 1.3 to 1.6), not the 5x of the issue (the cache removes one of three length-`convLen` transforms and the chirp); the stiffness hint costs n + 1 calls of `f` and one `eigvals` at the failure point only, for n up to 200; stability - every new test was RED first (1156 file 10 of 13; 968 file 51 of 62 plus the two `sampleN` allocation cases that crash the worker before the fix), and passes under `bun test` (75 of 75) and vitest; no time-based assertion, every ODE bound is a count of calls of `f`; five old pins changed with the rule that they encoded (the `csd` doubling convention, the `Math.floor` and `Math.ceil` oracles near 1e-300, the `subtract(sparse, dense)` Array result, the mod grid `x + 0`, the BigNumber `fix` oracle that was core, which has no snap); no tolerance widened; reliability - functions 13136 tests (4 failed in the first full run: three are the pins above, the fourth is the guard that no file passes `arraySize(...)` as a result size, which the new array-to-matrix helpers broke and which now use `collectionSize`; the four files and 133 arithmetic and sparse files rerun green after the last source edit), compat 616, expression 2304, workbook 381, plot 128, integration 251; typecheck 47 of 47 tasks; `bun run lint` zero warnings; `check-code-docs` 0 MUST issues; the bundle line `functions/dist/subpath-evaluate.js` raised by hand from 1395643 to 1413399 bytes (+17756, 1.27%: about 600 lines of new code); security - `sampleN` rejects a count that is not a non-negative integer and a count above `MAX_ALLOC_ELEMENTS` before it allocates (`sampleN(1e12)` allocated until the engine refused); the hint computation is bounded by a dimension cap and a try/catch that never replaces the budget error; maintainability - one `modWithFloor` kernel serves the typed and the factory `mod`, one `odeForwardJacobian` serves the hint and the stiff solvers, one `_isNonFinite` replaces three inline tests, one snap helper serves the number rows; clones before and after: exact groups 11 to 10 (units 23 to 21), text-identical 3 and 3, near pairs 297 and 297 (0.9 or more: 19 to 18); the removed exact group is `forwardTwiddles` of `functions/src/signal/fft-core-f64.ts` and `packages/workerpool/src/fft-core.ts`, now a near pair (0.71), declined: the workerpool copy is a published fork with no Bluestein path, so the recency stamp that the shared byte budget needs would be dead code there; left - findings filed by the lead: #1370, #1371, #1374 (dense and sparse `multiply` and `divide` result type), #1375 (BigNumber tableau from doubles), #1376 (negative `tol`); the same-pattern item not changed: `modNumber` of `functions/src/plain/number/arithmetic.ts` (no caller); code review added five changes: the BigNumber row of `mod` snaps as the number row does, one overflow-safe first-step norm (`odeRmsNorm`) serves `solveODE`, `solveODESystem`, `solveDDE` and `solveDAE`, `floor` of an integer BigNumber skips the snap (1e5 calls take 5 to 13 ms; a non-integer takes about 330 ms), `mod` of a finite pair with a quotient of 2^53 or more is exact, and the budget error of a BigNumber run names the real time; `csd` and `coherence` keep the symmetric Hann window and no detrend, so a default call still differs from SciPy there; the absolute error test of RK23 and RK45 stays (mathjs parity), a design decision for the lead.
-- [x] 2026-11-21 · five-axis pass (Batch A2, wasm-backend: #1172, #1260, #1026, #1028, #1019): speed - an in-place glue call (`array_scale_inplace`, 4 values, with the new write-back) takes 1.07 us (best of 3 x 20000 calls, Node 26.13); not compared with the base, whose glue wrote nothing back; the cancellation sum adds O(n) work per pivot to an O(n^3) elimination and is not benchmarked; `round_f64` has no caller on a hot path; `assembly/build/mathts.js` is 95918 bytes (base 93147), `mathts.wasm` 64867 bytes (base budget 64091); stability - 8 new test files (matrix 1172 and 1260, functions 1260, core `wasm-abort`, assembly `glue-write-back`, `glue-table-sweep`, `subpath-imports`, `qr-column-range`) and 2 edited (`assembly/tests/run.js`, the #1113 kernel test), each matrix test under `bun test` and vitest, each assembly test under Node 22.12.0, 22.23.5, 24.22.3, 26.13.0 and Bun; red counts at base: 108 of 163 (#1260), 19 of 26 (#1172), 1 of 44 (#1028), 43 of 46 (#1026), 8 of 10 on Node and 6 of 10 on Bun (#1019); the sweep calls all 175 exports of the table through the debug glue with two argument sets (175 of 175 exercised, 0 kernels write an input); the abort-text pins of the #1113 kernel test are unchanged, and each surface pins its abort text of before (the glue, the two `WasmLoader` classes, `WASMBackend`); reliability - full `matrix` suite 1772 pass, matrix backends and security 240, `tests/wasm` 38, assembly chain exit 0 under Bun and each test file exit 0 under Node, `consumer-typecheck` PASS (29 entry points, 3095 callable exports, 36 README fences) with the new `./debug.js`, export lock: the new entry `./debug.js`, the five `abort_*` exports of the two glue entries and three names of `core` `/internal` (`guardWasmAborts`, `translateWasmAbort`, `WASM_ABORT_TEXT`), bundle budget raised by hand on 7 lines; security - the SHA-384 manifest regenerates in the build and the new test pins the digest of both binary subpaths; both binaries lost their only import (`env.abort`), so a loader needs no host function; maintainability - `OUTPUT_PARAMS` classifies each of the 317 typed-array parameters and the build fails on drift in either direction, the stale limitation note of `assembly/COVERAGE_AUDIT.md` is rewritten, declutter 11 exact groups, 3 text-identical groups and 298 near pairs before and after (no new clone); left, by decision - the glue never frees lowered buffers (#1365), fixed absolute floors in other kernels and the determinant partial-product overflow (#1366), `size` and `parallelMatrixSize` read only the first entry (#1367). The abort message and position are kept: the binary stores them in globals before its trap, the glue throws them as its `Error` text of before, and the loaders (`guardWasmAborts` of `core`) throw their own text of before (`WASM abort`, `AS WASM abort`) with the message and position as the `cause`; the guard costs about 15 ns a call (one call per `WASMBackend.multiply`, about 7 us at the threshold).
-- [x] 2026-11-21 · five-axis pass (Batch I2, bessel-engine-legendre-zeta: #1331, #1332, #1334, #1327): speed - `besselJ(4e9 + 0.5, 1000)` 15.8 s to 0 ms and `besselY(4e9 + 0.5, 1e8)` 15.7 s to 0 ms (the zero and overflow bounds run before the loop), the real-order recurrence costs 5.7 to 5.9 ns a step (1e7 steps in 57 ms, bun, one process) against 7.4 ns for the integer forward loop of main; the step divides by x (`2 (mu + i) y / x`) and does not multiply by `2 / x`, which is Infinity below x = 5.6e-309, and the division is not visible next to the 5.7 ns of the step; `besselI(0, x)` for x from 0 to 20 3.0 to 3.4 us to 0.47 to 0.59 us a call (200000 calls); `hermiteH` runs the full degree with the power-of-2 scale, 7.2 ns a step (1e8 steps in 716 ms), so one call at its new limit 2.5e9 takes about 18 s, `laguerreL` 15.3 ns a step (algorithm unchanged); stability - `functions/tests/special/bessel/bessel-engine-i2.test.ts` is new and runs under `bun test` and vitest, written RED first (D1 5 of 6, polynomials 14 of 22, zeta 12 of 24, J and Y 19 of 120 plus the loop bounds that did not return, I and K 40 of 50), the pinned `hermiteH` NaN tests and two `RangeError` pins (`besselY(MAX, 2)`, `besselY(3e9, 5)`) moved with a reason, no tolerance widened, every value from mpmath 1.3.0 on the exact double, the measured error of each family is in its test comment (B1 worst 0.083 of its bound, besselI 2.2e-15, besselK 6.3e-16 and 3.9e-14 at x = 1e-300); reliability - the closure test of `kernel-serialization-special.test.ts` finds a scalar that a kernel calls and does not list (it failed RED on besselI, besselJ, besselY, beta, betainc, gamma, then passed), the AssemblyScript `legendreP`, `chebyshevT`, `hermiteH`, `laguerreL`, `lgamma` and `_besselJn` give the JavaScript bits (the Miller-path test pins `Object.is`), WASM binary and SHA-384 manifest rebuilt; security - the work of one call is bounded in total: the order limit 2500000000 for real orders and `hermiteH`, the array forms of besselJ, besselY and besselI count their steps and throw `RangeError` above the budget of one call (the array form of a non-integer order had no guard); maintainability - one `sinPiScalar`/`cosPiScalar` pair serves gamma, lgamma, besselJ, zeta and the AS copy, one K core (`besselKReal`) serves besselK and the negative-order besselI, `besselK01` is gone, one Temme/Steed core (`besselJYTemme`) with `besselCF1`, `besselYTemmeStart` and `besselYUpward`, the zeta reflection is one typed path for number, BigNumber and Complex, `besselIScalar` lost its `factorial` and `pow` loop; left - #1361 (order near the limit takes up to 18 s), `zeta(-1e-10)` loses digits (`zeta(1 + 1e-10)` has no `expm1`, #1364), the Complex `zeta` overflows above |s| of about 341 (#1363); the review and fix rounds closed #1362, the integer-order Hankel phase, the AS `bessel_yn_f64`, the dead `x === 0` branch and the `wasm <label>` rows (see the next line). Clones before (3b2ffe60) and after: 11 exact groups, 3 text-identical groups, 298 near pairs both times; 4 pairs added and 4 removed, all in the code of this batch, and each declined: the AssemblyScript `_sinPi` against `sinPiScalar` (the AS module cannot import JavaScript, the parity test pins the two), `hermiteH` against `laguerreL` and `chebyshevT` against `legendreP` in AS and in JavaScript (two different three-term recurrences with a scale in the loop; a shared helper adds a call to a loop of 5 to 15 ns a step and a new entry in each kernel list), and the pair `besselJRealOrder` against `besselYRealOrder` is gone. Bundle budget: five lines raised by hand to the measured head value, `mathts-as.wasm` (functions, matrix, `assembly/build/mathts.wasm`) 64091 to 65226 bytes (+1135, +1.8%: exact `_sinPi`, the scaled `hermiteH` and `laguerreL`, the `_besselJn` bound and product), `assembly/build/mathts-debug.wasm` 124385 to 125911 and `functions/dist/subpath-evaluate.js` 1395643 to 1417491 (+21848 against the line, +1.6%; main was not rebuilt, so its own offset from the line, up to 1%, is inside the figure; the J/Y engine, the I/K core and the zeta reflection are the additions); `functions/dist/index.js` grew 14740 bytes (+0.7%, inside the tolerance, line not changed).
-- [x] 2026-11-21 · five-axis pass (Batch I2 fix round: #1362, code review F1 to F6): speed - `besselK(1e15, 701)` did not return with the challenger rescale and is now Infinity in 0 ms (a gate from the uniform exponent runs before any loop), `besselK(2e8, 701)` 0 ms; J0 and Y1 (median ns per call, 6 interleaved rounds, three runs, bun and node): [4, 13) 255-451 to 964-1165 (CF1 needs about x steps), [13, 17) 598-880 to 863-1095, [17, 100) 778-1042 to 370-690 (the exact-phase Hankel expansion), [0, 4) the same code and 151-247 to 210-419 (run-to-run noise of the module, not a code change); stability - `functions/tests/special/bessel/bessel-fixer-i2.test.ts` (25 tests), `bessel-integer-order-engine.test.ts` and `bessel-huge-x.test.ts` were RED first (30 of 37) and pass under `bun test` and vitest, every value from mpmath 1.3.0 at 60 or 300 digits; three pins moved with a reason (`besselK(MAX, 1e4)` 0 to Infinity, Y and J_n of Infinity NaN to 0); reliability - one rule in two copies for the integer-order J0, J1, Y0, Y1 (JS and AS: series to 4, CF1 and Steed below 17, exact Hankel phase), the AS `_besselYn` uses the `besselYLogBound` expression, `special-as-wasm.test.ts` stays at 1e-12; security - besselK has the order limit 2500000000 and an array guard (`assertBesselKArrayWork`) that counts only the elements that the gate does not decide; maintainability - one `besselKGate` serves the scalar and the array guard. Bundle budget, raised by hand to the measured value: `mathts-as.wasm` (functions, matrix, `assembly/build/mathts.wasm`) 65226 to 66447 bytes (+1221, +1.9%: `_besselJYSteed`), `mathts-debug.wasm` 125911 to 127683, and the three `evaluate` bundles that main added 1293525 to 1308714, 1293892 to 1309081 and 1303496 to 1318681 (+15189, +1.2%: the JS of this batch). Clones: 298 near pairs before, 297 after, none added (the `_besselHankel` and `besselHankel` pair is gone). Left: none of F1 to F6.
-- [x] 2026-11-20 · five-axis pass (Batch C2, DenseMatrix arguments: #976, #977, #1003, #1036): speed - the receiver test of the expression sandbox is O(1) (internal slot and prototype); a key count there made `x[1]+x[2]+x[3]` on a 1e6-entry `Float64Array` take 5.5 s, against 0.1 s at main, so the key count stays in the result guard only (about 1 us per stored entry, ruling L2); the entry check of `new DenseMatrix(rows, cols, array)` copies in one pass, and no slowdown was seen for a 1000 x 1000 input; the matrix bundle grows by 3.4 KB (the right-hand-side reader and the entry checks), and its budget line is raised to the measured size; stability - every new test was RED first under `bun test` (plain numeric buffer 3 of 6 and receiver 1 of 1, decomposition entry check 3 of 4, right-hand-side reader and typed or sparse `b` 11 of 16) and passes under `bun test` and vitest, with no wall-clock assertion; the expression heap-budget test timed out once in an earlier full run under load and passes alone and in the final run (F10, filed by the lead, not changed here); reliability - on the final tree, suites matrix 1624, expression 2263, functions 12836, linalg 7, tensor 502, compat 432 tests pass, and core 2000 after the conversion change; typecheck of core, matrix, expression and functions; `bun run lint` zero warnings; `check-code-docs` 0 MUST issues; export lock refreshed for the new names; security - the result guard accepts a typed array only as a plain numeric buffer inside a branded matrix, and the receiver allowlist refuses a typed-array subclass, a changed prototype and a Proxy (before, `instanceof` let a subclass method run); maintainability - one right-hand-side reader (`readRightHandSide`) for `linsolve` and `lstsq`, one matrix-argument reader (`matrixRows`), one typed-array rule (`isNumberTypedArray`) and one set of to-number conversions (`core/src/typed-function/number-input.ts`, which the typed-function conversions also use), one entry check (`assertNestedEntry`), one brand definition (`NATIVE_MATRIX_BRAND`); clones before and after: 10 exact groups, 3 text-identical groups and 297 near pairs each (clones.json of both runs); no pair names a file of this change. the zero axis of a matrix argument comes from the core size reader `matrixSize` of B2 (#1348) in `linsolve`, `lstsq`, `readRightHandSide` and the matrix functions, and `keepReportedShape` is gone; NOT done: the 98 functions that index a native matrix as a nested array are batch C3; where mathjs throws on an inexact implicit number-to-BigNumber or number-to-Fraction conversion (for example `lusolve([[1, 2], [3, 4]], [bignumber(5), bignumber(11)])`), MathTS returns a value, because the core conversion table has no such guard (a library-wide change, returned to the lead with a measured patch); `lstsq` refuses a BigNumber, Fraction or Complex entry (mathjs has no `lstsq`, lead decision); `det('abc')` returns `'abc'`, as mathjs 15.2.0 does (ruling L1).
-- [x] 2026-11-20 · five-axis pass (Batch G, complex-scalar: #1283, #1282, #1086, #996, #1259): speed - factory `round(x)` of a number 38.8 us a call (the string path) to 0.18 us (1e6 calls 38804 ms to 177.5 ms), typed `round(x, 2)` 1e6 calls 403 ms to 168 ms on data with no tie, 7.1 us a call on data where every value is within the snap of a tie (the exact path; mathjs takes about 39 us on the same data), `round(Array 1e6)` 174 ms to 95 ms, `round(matrix 1e6)` 655 ms to 206 ms, `round(Float64Array 1e6)` 15.7 ms to 17.1 ms; best of 3 on a machine that two other worktrees loaded, so a figure moves 2x between runs; stability - 12 new test files and 4 edited (the old pins of the wrong tie rule), each under `bun test` and vitest, the red counts at base were 49 of 75 (#1283), 18 of 34 (#1086), 7 of 7 (#1282), 9 of 18 (#1259), 10 of 21 (the Complex modulus) and 100 of 136, 51 of 89 and 4 of 4 (#996 in core, functions and compat); the differentials are seeded and carry no explicit time limit (the core one took 6.2 s under `bun test` against the limit of 5 s, so each tolerance pair is its own test of 4224 comparisons); reliability - core 2240 tests, compat 445, functions 12670 in 636 files (one timeout of the 120 s type-fixture test when six shards ran at once; it passes alone in 10.6 s), the reference differential of the shipped dist against mathjs 15.2.0 has 0 mismatches in 1,140,426 checks, the 400k-string differential of `Complex.parse` has 0 differences, export lock clean (4 names added), `bun run lint` zero warnings, typecheck clean, three bundle budget lines raised by hand with a measured reason (core +1.05% and +1.11%, `expression evaluate` +1.22%; main did not change those sources); security - `Complex.parse` and `complex(string)` reject text that is not a number (the old code read a prefix and gave NaN or a wrong value), `round` throws a `TypeError` for a count that is not an integer; maintainability - one number kernel (`roundNumberTol`) serves the factory and the typed round, one BigNumber kernel (`roundBigNumberDecimals`) serves both, a false `ComplexConstructor` type in `nthRoots` is gone, the Complex modulus has one NaN rule for abs, log and sqrt; left - N1 the dead `createTyped` with a false `string` overload, N2 default-scope `nthRoot(-4, 2)` (NaN, mathjs throws), N3 default-scope `mod(-5, 3)` (-2, mathjs 1), N4 wasm `round_f64` ties to even (not wired), N5 `floor`, `ceil` and `fix` take no count, N6 `Complex.abs` of two infinite parts (Infinity by design), N7 the global conversion order (typed `round(5n)` is Fraction 5), and plan section 9: `round(array, n)` throws, `F.pow(-8, 1/3)` is 1 ulp off, typed `hypot(Infinity, NaN, bignumber(1))` returns a number, default-scope `sqrt(-4)^2` has a 4.9e-16 imaginary part, core BigNumber `round` has no snap.
-- [x] 2026-11-21 · five-axis pass (Batch G fixer, review F1 to F5): speed - `hypot` of a list longer than 32768 numbers no longer spreads onto the stack (130000 ones threw `RangeError`, now `Math.sqrt(130000)`), `norm(v, Infinity)` loops instead of spreading; the wall-clock gate self-test ran on the final build; stability - 5 test files new or rewritten (core `complex-pow-1086`, `complex-modulus-nan-1259`; functions `complex-pow-1086`, `round-collection-count-996`, `hypot-nan-1259`; workerpool `scaled-ssq-infinity-1259`) and the #1285 pin moved by the ruling, each red first and green under `bun test` and vitest; the pow and cbrt oracles are live mathjs in the same process on a seeded corpus of 20000 pairs, so no literal depends on the libm of one engine; reliability - one IEEE rule for `hypot`, `abs` of a Complex, `norm` (vector, Frobenius, matrix 2-norm) and `distance` on the typed, factory, BigNumber, compat and worker paths; `Complex.pow` equals complex.js bit for bit; full suites core 2288, compat 448, parallel 589, functions 12765; security - the linear-time `Complex.parse` (#1283, ReDoS) has its gate `complex-parse-linear`; maintainability - one cube-root formula (`Complex.cbrt`, `Complex.cbrtRoots`) replaces three copies (typed `cbrtAllRoots`, factory `_cbrtComplex`, `pow(1/3)` in the typed and default-scope rows), the bypass in `powReal` is gone, `round` collection rows reuse `mapEachLeaf`; `Complex.pow` keeps the IEEE value where complex.js computes Infinity * 0 (named in the changeset); round 2 fixed the typed `hypot` of a BigNumber with two or more numbers, the AssemblyScript `complex_abs`/`complex_array_abs`, the spreads in `gradientDescent` and `eig` (one `hypotList` in `functions/src/utils/hypot-list.ts`); the factory `distance` d*d loop takes no Complex (each caller rejects it), so it has no defect; left - `Complex.log` against complex.js is #1350, the sign of zero of `sqrt(complex(-7, -0))` is #1351.
-- [x] 2026-11-20 · five-axis pass (Batch B2, expm, sylvester, empty pow: #1264, #1265, #1278): speed - not measured; the `Array, number` body of `pow` moved into `matrixPowNumber` without a change of the loop, `expm` of a boxed matrix still calls the same Padé kernel, and `sylvester` of a wrong shape now stops before `schur` and `multiply` (it ran a failing product and printed a fallback line); stability - 2 new test files, each run under `bun test` and vitest (`functions/tests/dogfood-1264-1265-1278-b2.test.ts` 15 tests, 13 failed at base and 2 are pins of the unchanged paths; `compat/tests/dogfood-1278-native-empty.test.ts` 7 tests, 7 failed at base), no tolerance widened, the iterative `sqrtm` values use `toBeCloseTo(.., 9)`; reliability - 56 `functions` test files that name `pow`, `expm`, `sqrtm`, `sylvester`, `lyap`, `kron` or the adapter pass under vitest (1794 tests), the `compat` suite passes (35 files, 439 tests), `bun run typecheck` and `bun run lint` are clean, `node tools/test/check-code-docs.mjs` reports 0 MUST issues, the bundle budget passes; one existing test changed its pin (`expm` of a non-empty sparse matrix is a sparse matrix, was an Array); security - no change (a wrong shape is rejected earlier, with a `RangeError`; no new input path); maintainability - one shape read (`squareOrder`), one `SparseLike` type, one `sparseToArray` and one exponent check (`assertMatrixExponent`) serve `expm` and `pow`; the adapter rule for an empty result is in one place (`denseToPublic`). Clones before and after: 10 exact groups, 3 text-identical groups, 298 near pairs, no change; the 6 near pairs that name a changed file are the same before and after and are old code. NOT done (outside the three issues): `multiply`, `add`, `subtract`, `concat` and `diag` of 0 x 0 bridge matrices give a result of the 1-D size `[0]`, so a compat call with a native `zeros(0, 0)` still returns `[]` (a new issue); `add(Matrix, Array)` returns an Array (#993); `pow([], -1)` still throws, while `factory_pow([], -1)` returns `[]`; `pow` of a matrix with a BigNumber or Complex entry still throws `TypeError`.
-- [x] 2026-11-20 · five-axis pass (Batch B2 fixer: #1264, #1265, #1278, #1337, #1335): speed - not measured as a wall clock; the square error text is built only on the failing branch (no closure on the WASM and eig paths), `collectionSize` allocates one size array per matrix call, not per entry; stability - 4 new test files and 4 extended (core `matrix-size-square-error`, functions `dogfood-1337-conversion-size`, `dogfood-1337-freqz-vector`, `dogfood-1264-unary-container`, square-error class, pinv container, result size, compat empty shape); one existing pin changed its class (`dogfood-1219-lusolve-complex`: the lu square error is a `RangeError`, was `Error`) and one its size (`pinv(matrix([3, 4]))` is `[2]`, was `[2, 1]`); the `concat` and `diag` items of #1337 are pins (mathjs gives `[0]` too), RED with the src diff reverted (functions 28, compat 6, core 4 failed) and GREEN under `bun test` and vitest, no tolerance widened; reliability - functions 639 files and 12648 tests, matrix 1583, core 2004, compat 457, tensor 502, autograd 382, expression 2247 pass under vitest, typecheck 17 of 17 tasks of the six changed packages, lint zero warnings, `check-code-docs` 0 MUST; security - no new input path (a wrong shape is refused with a `RangeError`); maintainability - one size reader (`matrixSize`, core) replaces the local size reads of eleven sites in `functions` and `compat` (the factory `size` among them), one square error (`notSquareError`, core) serves 58 sites in five packages, the sparse constructor holds the one empty-size rule (`sparseOfSize` lost its copy), one `pinvOfSize` serves the Array and the boxed `pinv`. Bundle budget: two lines raised by hand to the measured head value, functions/dist/index.js 2152724 to 2175028 bytes (main measures 2170878, the branch adds 4150) and compat/dist/index.js 31427 to 32037 (the branch adds 610). Clones before (8ed27bf9) and after: 10 exact groups, 3 text-identical groups, 298 near pairs, no change. Filed (pre-existing, outside the mechanism): #1342 set functions, #1343 logical and binary functions of a matrix pair, #1344 reductions of an empty matrix, #1345 `fraction(matrix)`, #1346 `multiply(sparse, dense)` storage. NOT done: compat `add`, `subtract` and `multiply` of non-empty matrices give an Array (#993, lead ruling L1); #1335 stays open for the boolean storage decision with #993; `keepReportedShape` of the matrix package is left to batch C2, which imports `matrixSize`.
-- [x] 2026-11-20 · five-axis pass (Batch F2, bignumber-integer: #1164, #1097, #1096, #1137, #1093): speed - `isPrime(bignumber('4294967296.5'))` 0.38 ms (did not end), `permutations(2^53, 2)` 0.003 ms (stack overflow), `combinations(bignumber(1000), bignumber(500))` 1.4 ms, `xgcd` of a 24-digit and a 15-digit BigNumber 0.61 ms, `isPrime(2^127 - 1)` 8.1 ms, `new MathJSDenseMatrix(rows)` of a 500 x 500 array 1.5 ms where HEAD takes 2.5 ms (ratio 0.60 to 0.64, median of 200 runs, node, three processes; the first version of the leaf test gave 1.41 to 1.50, and the test `typeof child === 'number'` first removed the cost); stability - 81 tests in `functions/tests/bignumber-integer-f2.test.ts` and 132 in `compat/tests/bignumber-integer-f2.test.ts`, written RED first (48 of 67 failed and 1 was skipped because the old code does not end; 61 of 87 failed), then GREEN under vitest and `bun test --isolate`; per issue (functions + compat): #1164 29 + 6, #1097 31 + 40, #1096 5 + 2, #1137 3, #1093 13 + 84; no wall-clock assertion; reliability - `tsc` of `functions`, `compat` and `expression` (source and test configs) exit 0, `oxlint --deny-warnings` exit 0, suites functions 633 files and 12629 tests, compat 35 files and 564 tests, expression 83 files and 2247 tests, export lock 3887 names unchanged (the only change of the lock is `gcdBigInt` of #1137), both compat name generators `--check` pass; security - the exact bigint loops of `combinations`, `combinationsWithRep`, `permutations` and `multinomial` call `assertLoopOrder` before they run, so a BigNumber argument has the bound of a number argument; `isPrime` is a proof below 3317044064679887385961981 and probabilistic above it, as in mathjs; maintainability - 5 factory files and the digit-array code of decimal.js (`utils/bignumber/bitwise.ts` lost about 100 lines) are deleted, the shared bigint gcd has one copy (`gcdBigInt`; the factory `gcd` and `lcm` keep their own loops, D2), parse and evaluate run one implementation of `combinations`, `combinationsWithRep`, `permutations` and `multinomial`, and one floored `mod` of two BigNumbers (`flooredModBigNumber`), clones before and after: 298 near pairs and 10 exact groups both times (0 added, 0 removed), 1362 files before and 1357 after; deviations - xgcd of BigNumbers is exact and not rounded to the precision (D-A), `xgcd(0, 0)` of BigNumbers keeps the mathjs middle number 0 (D-B), typed `multinomial([[1, 2], [3]])` flattens (60) and the parse path throws `DimensionError` (D-C), the parse-path `nthRoot` stays on the factory (D-D), `bigint` and Fraction arguments of `combinations` and `permutations` keep number results (D-E), `combinationsWithRep` joined the batch (D-F), the `Array.isArray` count of the validation-cost test in `dogfood-1092-1273-ragged-matrix.test.ts` uses bigint leaves because a number leaf is tested by `typeof` (D-G), `combinations(200, 100)` is the correctly rounded `9.054851465610328e+58` (mathjs `...331e+58`) and `combinationsWithRep(1e20, 2)` is `5e+39` (mathjs `5e+19`); NOT done - the container of `xgcd` (Array or DenseMatrix) is unchanged by order, it shares its cause with `compile.ts:470`; `gcd`, `lcm` and `nthRoot` keep two implementations (factory and typed); bigint modular inverse has 3 copies (`modInverseBig`, `invModP`, `invMod`) and number gcd has 5 copies (`gcdNum`, `gcdInt`, `_gcd`, `elementary-solve.ts:112`, `algebra.ts:392`); typed `bitXor`, `bitNot` and the shifts throw for an infinite BigNumber (mathjs returns a value); typed `gcd` and `lcm` have no collection rows; `factorial(bignumber(2.5))` gives the gamma value (mathjs throws); `sparse` is not in the parse scope.
-- [x] 2026-11-21 · five-axis pass (Batch F2 fixer: code-review findings 1-3, lead rulings; #1164, #1097): speed - `BigNumber.fromBigInt(10n ** 40000n)` 2722 ms to 24 ms and `xgcd(bignumber('1e100000'), bignumber('1e99999'))` 24.4 s to 60 ms (trailing zeros removed by powers 10^(2^j); new gate `bignumber-from-bigint-zeros`: `fromBigInt(10^40000)` against one division of the same number, median 6.6 on Node 22 and 8.1 on Node 26, limit 40, old ratio 600 to 1800); `combinations(bignumber('1e10000'), 2)` 1285 ms to 3 ms (the working precision no longer grows with the operand digits); stability - 3 new test files (core trailing zeros, functions rounded loop with 7 rounding modes, the gate script), no wall-clock assertion in a test; the 6000-digit cost pin is replaced by pins that follow from the new cost model; reliability - every BigNumber `combinations`, `combinationsWithRep`, `permutations`, `multinomial`, `catalan` and `bellNumbers` result is the exact value rounded one time (interval proof, exact ends, fallback to the exact loop), and `xgcd` of numbers throws a `RangeError` in place of a coefficient that breaks a*x + b*y = g; suites core 2005, compat 574, expression 2247, functions 12627 tests pass; security - no change; maintainability - one rounding helper (`probability/rounded-loop.ts`) for six functions, one trailing-zero helper for two core sites, a cost model in limb operations with two measured constants in place of two fitted ones; clones before 10 exact groups and 298 near pairs, after 10 and 299 (the new pair, `complexEigs` and `_pinv`, containment 0.024, names no file of this change). NOT done: rounding a coefficient of millions of digits rebuilds 10^n powers (#1353); gamma and zeta keep working precision without a series error bound (other mechanism).
-- [x] 2026-11-20 · five-axis pass (infrastructure PR 1: stable verification claims, untracked census files, `.sync-main.json`): speed - the removed `docs:deps:format` step took about 76 s per run (the sum of its 19 prettier timings) and changed no byte, and `bun run docs:deps` now takes 29 s; stability - the six hand documents hold no count that moves with a file, an export or a line, so the Architecture docs job does not turn red after an unrelated merge, and `git merge-tree` of two commits that each add one export gives no conflict (two commits that each edit the README count block conflict in `README.md`, which is what the removed `--check` forced); reliability - in a fresh clone the old hook failed a `.md`-only commit with "file-inventory.json not found" and the new hook passes it, and `docs:graph`, `check:browser-safety`, `check:duplicates:fast` and `docs:functions:check` print the instruction when a report is missing; security - no new action, no secret and no permission change; `.sync-main.json` lists `regen` and `check` commands that run on the machine of whoever runs `sync-main.mjs`, so run it only on a branch you trust; maintainability - one source for each of the 19 reports (the generator) and 10 claims in 6 documents that `repo-tools check` gates. Clones before and after: 10 exact groups, 3 text-identical groups, 304 near pairs; no pair names a file of this change. NOT done (kept as Refs): the root `CHANGELOG.md` has two `## [Unreleased]` headings (issue 1329); `bun.lock` lags the workspace versions after a fresh `bun install` (not caused by this change); vitest does not discover the `tools/**/*.test.mjs` files (they run under `node --test` and `bun test`); PRs 2 to 4 of the infrastructure plan.
-- [x] 2026-11-20 · five-axis pass (Batch E, multiply-sparse: #1271, #1007, #992, #975, #1302, #1307): speed - `multiply` of two CSC matrices of order 2000 with 0.1% extra entries 8 ms (was 11370 ms), a CSR pair of order 1000 9 ms (was 1288 ms); gate `sparse-product-1271` (n = 5000 against n = 10000) median 2.089, limit 3 (n = 10000 against n = 20000 measured 2.56; the cost has a step between n = 10000 and n = 20000 that stays when the workspace is allocated outside the timed call (2.4 to 2.9), so it is not an allocation effect and its cause is not established; the gate uses the smaller sizes, where the ratio is near 2); A/B of `add` and `subtract` (limit 1.25) add number[] n = 1 1.120 (the first read 1.290 was rerun with R = 9), n = 10 0.736, n = 1,000 1.019, subtract n = 1,000 0.989, control 0.934; gates gemm 0.511 and compat-add 0.532, 13 of 13 pass; stability - 9 new test files (214 tests in `functions`, 19 in tensor, 15 in autograd, 2 in the root integration suite), each under `bun test` and vitest except the root test (vitest only), the failures at base were 11 of 22 (#1271), 20 of 22 (#1007), 17 of 24 (#1302), 108 of 120 (comparisons), 11 of 12 (divide), 4 of 13 (element-wise), 17 of 19 (tensor) and 13 of 14 (autograd), and the rest of each file are pins (the `pinv` test is a pin at base and at the change); the first full `functions` run found one regression of the new `multiply` (`eigs` of a defective Complex matrix multiplied a rank-3 operand and relied on the old loose product) which is fixed at the source; reliability - `functions` 622 files and 12247 tests, tensor 502, autograd 380, compat 423, root integration 251 tests, typecheck of the four changed packages 15 of 15 tasks, `bun run lint` zero warnings, export lock and `gen-public-overloads --check` clean, gate self-test 58 of 58, two bundle budget lines raised by hand (autograd +3.5%, `subpath-evaluate` +1.06%); security - no change (the sparse kernel reads the stored entries only; no new input path); maintainability - one row helper (`collectionRelationalRows`) serves seven comparison functions, `unaryOnMatrix` is fixed once for every function of `unaryCollection`, the sparse product has one kernel for CSC and one conversion for a mixed pair. Clones before and after: 10 exact groups, 3 text-identical groups, 304 near pairs, no change. Review round: the compat shim sends a pair that the matrix package cannot take to the typed function (a differential run of compat `add`, `subtract` and `multiply` against mathjs 15.2.0, 1500 cases each, went from 593, 617 and 321 differences to 0); a tall sparse operand uses a compact row workspace; `unequal` of two Units agrees with `equal`; `TapedTensor.matmul` folds the batch for a rank-2 right operand. Fixer pass (2026-11-20): scalar `equal` and `unequal` of two Units use the number tolerance (one helper `unitsEqual` serves both); `divide(4, [-2])` is `[-2]`; `multiply([[1], [2]], [[]])` is `[[], []]` and `multiply([[], []], [])` throws `TypeError`; the comparison collection test of #949 pins values, not only no-throw; 4 compat pins for the 1-D shape; 13 new or changed tests; 6 failed before the fix, and the #949 and compat tests are pins. NOT done: the class and the shape of a mixed Array and sparse result (#993); #1310; the DenseMatrix `pinv` of #1036; a sparse-by-sparse comparison stores 1 and 0, where mathjs stores booleans for `equal`.
-- [x] 2026-11-21 · five-axis pass (Batch T1, CI test time: #1356): speed - the Test (22.x) leg drops from 1140-1180 s to about 660 s on a slow runner, because the Bun suite ran on both legs and the packaging checks ran after both suites; stability - the 20-minute cancel is gone without a raised limit; reliability - every check still runs on every pull request (branch protection must name no new context); security - no change to permissions; maintainability - one place per check. Left: Node 22 vitest is 10-20% slower than Node 24 on the same runner, not examined.
-- [x] 2026-11-21 · five-axis pass (Batch Q, CI timing: #1185, #1198): speed - the two G17 `tsc` runs (NodeNext, Node16) leave the vitest pool and run as the last part of the `typecheck` script of `functions` (about 5.6 s for both configs on a loaded machine); stability - the 120 s wall-clock assertion is gone and no new test holds a time limit, and the test and typecheck tasks of `functions` and `expression` can no longer start before the builds that their tests read (11 missing edges, to the builds of units, arithmetic, compat, statistics, trigonometry and functions); reliability - `check-typecheck-graph.mjs` derives those edges from the `tests/` folders and the test configs, so a new import fails the check until the edge exists, and the G17 runs are part of `bun run typecheck`, which the job `compile` runs on every pull request and a developer runs locally; security - no change to permissions; maintainability - the scan rules replace the hand-kept map `CROSS_PACKAGE_EDGES`, and the G17 check needs no script, test or CI step of its own. #1198 needs no code (fixed by #1200, `compat-fast-instance.test.mjs` pins the mechanism, the gate limit is unchanged). The tests `#697`, `#708`, `#789`, `#930` and `#792` of `tests/integration` pin their CI steps and start no child; `tools/test/packaging-gates.test.mjs` runs the three heavy checks in their own CI step (about 121 s on this machine). Left: the scan reads text, so a `dist` path that a test builds at run time from several strings is not seen; the root `tests/` folder is not a task (`bun run test` runs it after `turbo run test` ends) and is not scanned.
-- [x] 2026-11-21 · five-axis pass (Batch L, callbacks and parallel input: #1151, #1160, #1142): speed - the parameter-list scan `callbackArity` costs 1.5 us for `x => x + 1` and 4.1 us for `(a, b = (1), ...r) => a + b`, against 0.2 to 0.4 us for the old regex (2e5 calls each), and it runs once for each `map` or `forEach` call, not for each element (`map` of 2e5 numbers with `x => x + 1` takes 5.2 ms); typed `fraction(1)` is 0.68 us a call against 0.38 us for a direct `new Fraction(1, 1)` (the dispatch), `map` of 2e5 numbers with `fraction` 172 ms, `map` of 2e5 strings with `number` 43 ms; no base figure was taken for `fraction`, `number` or `transpose`; the guards of the pool entries run before the path choice and copy only an array-like that is not a `Float64Array` or an `Int32Array`; bundle: against a build of the base commit, the `functions` closure grows 9555 bytes (index) and 9600 bytes (evaluate subpath); `workerpool` and `parallel` grow 2655 and 1132 bytes against their old budget lines (this batch holds the only source change in both); six lines of `bundle-budget.json` are raised by hand to the measured head value, and the other drift of main stays inside the tolerance; stability - each of the new test files was RED first under `bun test` and passes under `bun test` and vitest (functions: `function-source` 25, `dogfood-1151-param-list` 33, `dogfood-1160-callback-constructors` 23; compat: `dogfood-1160-compat-fraction` 10; workerpool: `data-guards` 27; parallel: `dogfood-1142-entry-validation` 194), no wall-clock assertion; the inputs that ended the process (a `number[]` on a forced parallel path) never ran inside the test runner before the fix, they ran in a child process (`scratch-planrev/v8.mjs crash N`), and the tests that crashed before the fix carry the tag `[crash before the fix]`; reliability - on the final tree the suites functions 659 files and 13142 tests, compat 626, parallel 783, workerpool 247 (both under `bun test --isolate`), matrix 1624 pass, `bun run typecheck` 47 of 47 tasks, `bun run lint` zero warnings, `check-code-docs` 0 MUST issues, the architecture check passes, the export lock lists the four new `workerpool` names and no new `functions` name (the `transpose` call type is inline), the bundle budget passes; security - a wrong-typed argument of a pool entry now gives a `TypeError` where it ended the Node process (`DataCloneError` in a later tick) or gave wrong numbers (a typed array of another element type read as Float64), the scanner reads text and never runs it, and `WorkerPool.ts`, the expression sandbox helpers and every `transfer:` list are unchanged; maintainability - one scanner (`functions/src/utils/function-source.ts`) replaces the regex copies at the four call sites (`optimizeCallback`, `matrix-functions/map`, `matrix-bridge`, `typed/integration`), one guard module (`packages/workerpool/src/data-guards.ts`) serves every pool entry, and `ComputePool.runOnArray` is the one body of `map`, `reduce`, `filter`, `find` and `sort`; clones before and after: 11 exact groups (23 units), 3 text-identical groups and 297 near pairs before, 11, 3 and 294 after; one new near pair names a changed file (`MathWorkerPool.applyKernel2` and `distance`, jStruct 0.604, a signature and two guard lines), declined: the two kernels differ in body; left - `ParallelMatrix.ts` is not guarded (out of scope by the plan); a bound function hides its rest parameter (its source is native code), so a bound callback with a rest parameter gets the index as one argument; the `compat` instance `fraction` is a constant, not a function, with its declared type kept by `CompatFraction`.
-- [x] 2026-11-20 · five-axis pass (Batch I, special functions: #1116, #1132, #1290, #1102, #1105, #1289): speed - `besselY(1e9, 1)` is `-Infinity` at once, `mathieuA(99, 1e8)` takes 9 ms and `mathieuA(99, 1.5e10)` 8 ms, one `mathieuCe` at the cap of 1e6 harmonics takes 1.2 s, `siegelZ(2e7)` 4.2 s and `siegelZ(1e8)` 26 s (limit 8e7), `rootsHermite(5000)` 6.2 s and `rootsLaguerre(9000)` 29 s (limit 7000); every new limit sits near 20 s; stability - 122 tests in `dogfood-batch-i-special.test.ts` (111 written RED first, 11 more pin the code review) (#1116 18 of 30, #1290 3 of 11, #1102 8 of 12 and 4 of 8, #1105 7 of 9, #1289 6 of 8 and 6 of 11 failed; the #1132 tests start the unbounded loop, so the run was killed) and run under `bun test` and `vitest`, tolerances set from the measured errors, no wall-clock assertion added; the one `bun test` failure of the checker list (a prime sieve test, 5.6 s against the 5 s limit under load) passes alone; reliability - the checker list passes under vitest (1019 tests in 20 files), `bun run test:wasm` 30 of 30, `bun run typecheck` 47 of 47, `bun run lint` zero warnings, `bun run build` exit 0, oracles are mpmath 1.3.0 and SciPy (the `mathieuA(99, 1)` pin of #989 held the 50-harmonic value, not the SciPy value); security - one work bound per array call for `besselJ`, `besselY`, `chebyshevT`, `legendreP` and `laguerreL` (`assertArrayWork`), limits for `siegelZ`, the Gauss rules and the Mathieu harmonics (one call at the cap holds about 72 MB); maintainability - one internal module `numeric/tridiagonal-eigen.ts` (implicit QL, Sturm bisection, inverse iteration) serves the Gauss rules and the Mathieu functions, `mathieu.ts` no longer imports `eig`, one class lookup for `a`, `b`, `ce` and `se`, two scan helpers of `gauss-nodes-extra.ts` are gone. Clones before and after: 590 and 591 files, 2111 and 2127 units, 0 and 0 exact groups, 70 and 66 near pairs; no pair names a function that this batch changed. Bundle budget: two lines rose by hand, each to the value of main plus the growth of the branch: `functions/dist/index.js` from 2127498 to 2152724 bytes and `functions/dist/subpath-evaluate.js` from 1368849 to 1379493 bytes. NOT done (found, outside the six issues): `besselJ` and `besselY` of a real order have no order limit (the integer order stops at 2.5e9) (`besselJ(4e9 + 0.5, 1000)` takes 28 s and `besselY(4e9 + 0.5, 1e8)` 24 s and both return NaN); `jacobiP(3, 1, 1, Float64Array)` coerces the array and returns -0.625; `sphericalBesselK(1.8e9, 1.2e9)` still takes 10 s; `laguerreL` counts the full degree, so an array element that overflows early at a huge degree now throws; `siegelZ` loses accuracy as `t` grows (1.5e-7 absolute at 1e8); `legendreP(1000, 1.5)` and `laguerreL` overflow to NaN (true +Infinity, the #1116 chebyshevT defect); `besselJ(-0.5, 1e-300)` is NaN (true 7.98e149; the series covers `nu > 0` only); `mathieuCe(3, 1.8e19, NaN)` solves for 3.2 s before it returns NaN; a subnormal `q` meets the pivot floor (`mathieuA(0, 1e-160)` is -4.9e-314, true -5e-321). `besselJ` and `besselY` of a real order with `1e5 < x < 4 nu^2` stop the CF1 loop of `besselJYTemme` at 100000 steps (it needs about `x` steps), so `besselY(400.3, 1.5e5)` is -8.17e-4 (true 1.47e-3), as on main; a negative real order with `x <= 1e-40` is `NaN` or wrong also where the true value is a double, as on main: `besselY(-0.3, 1e-300)` is `NaN` (true -6.9e89), `besselJ(-1.7, 1e-100)` is `Infinity` (true -7.6e169), `besselY(-2.5, 1e-100)` is -2.1e-320 (true 5.3e-252), `besselJ(-10.25, 1e-60)` is `NaN`.
+- [x] 2026-12-19 Â· #1855 Slice 1 (#2669). Compat delegates `lyap`, `pinv`, and `corr` to shared factories to remove duplicate implementations. The adapters preserve mathjs result classes, getter order, and empty-row errors. All 6,030 compat tests passed with Node 22 for child processes.
+- [x] 2026-11-21 Â· five-axis pass (Batch K2, ODE and #968 items: #968, #1156): speed - typed `floor` of 1e6 non-integer values takes 21 to 26 ms (the `Math.floor` loop 3 ms; the first draft read the config once for each element and took 174 ms, then an exact pre-filter and one config read for each call), mathjs 15.2.0 takes 8 to 12 s for the same Array; a repeated Bluestein length is about 1.6 times faster (interleaved old and new `fftExactFloat64` in one process, median ratio 1.55 to 1.9 at n = 1000, 1e4 and 1e5 on Node and Bun; through the public `fft` separate runs give 1.3 to 1.6), not the 5x of the issue (the cache removes one of three length-`convLen` transforms and the chirp); the stiffness hint costs n + 1 calls of `f` and one `eigvals` at the failure point only, for n up to 200; stability - every new test was RED first (1156 file 10 of 13; 968 file 51 of 62 plus the two `sampleN` allocation cases that crash the worker before the fix), and passes under `bun test` (75 of 75) and vitest; no time-based assertion, every ODE bound is a count of calls of `f`; five old pins changed with the rule that they encoded (the `csd` doubling convention, the `Math.floor` and `Math.ceil` oracles near 1e-300, the `subtract(sparse, dense)` Array result, the mod grid `x + 0`, the BigNumber `fix` oracle that was core, which has no snap); no tolerance widened; reliability - functions 13136 tests (4 failed in the first full run: three are the pins above, the fourth is the guard that no file passes `arraySize(...)` as a result size, which the new array-to-matrix helpers broke and which now use `collectionSize`; the four files and 133 arithmetic and sparse files rerun green after the last source edit), compat 616, expression 2304, workbook 381, plot 128, integration 251; typecheck 47 of 47 tasks; `bun run lint` zero warnings; `check-code-docs` 0 MUST issues; the bundle line `functions/dist/subpath-evaluate.js` raised by hand from 1395643 to 1413399 bytes (+17756, 1.27%: about 600 lines of new code); security - `sampleN` rejects a count that is not a non-negative integer and a count above `MAX_ALLOC_ELEMENTS` before it allocates (`sampleN(1e12)` allocated until the engine refused); the hint computation is bounded by a dimension cap and a try/catch that never replaces the budget error; maintainability - one `modWithFloor` kernel serves the typed and the factory `mod`, one `odeForwardJacobian` serves the hint and the stiff solvers, one `_isNonFinite` replaces three inline tests, one snap helper serves the number rows; clones before and after: exact groups 11 to 10 (units 23 to 21), text-identical 3 and 3, near pairs 297 and 297 (0.9 or more: 19 to 18); the removed exact group is `forwardTwiddles` of `functions/src/signal/fft-core-f64.ts` and `packages/workerpool/src/fft-core.ts`, now a near pair (0.71), declined: the workerpool copy is a published fork with no Bluestein path, so the recency stamp that the shared byte budget needs would be dead code there; left - findings filed by the lead: #1370, #1371, #1374 (dense and sparse `multiply` and `divide` result type), #1375 (BigNumber tableau from doubles), #1376 (negative `tol`); the same-pattern item not changed: `modNumber` of `functions/src/plain/number/arithmetic.ts` (no caller); code review added five changes: the BigNumber row of `mod` snaps as the number row does, one overflow-safe first-step norm (`odeRmsNorm`) serves `solveODE`, `solveODESystem`, `solveDDE` and `solveDAE`, `floor` of an integer BigNumber skips the snap (1e5 calls take 5 to 13 ms; a non-integer takes about 330 ms), `mod` of a finite pair with a quotient of 2^53 or more is exact, and the budget error of a BigNumber run names the real time; `csd` and `coherence` keep the symmetric Hann window and no detrend, so a default call still differs from SciPy there; the absolute error test of RK23 and RK45 stays (mathjs parity), a design decision for the lead.
+- [x] 2026-11-21 Â· five-axis pass (Batch A2, wasm-backend: #1172, #1260, #1026, #1028, #1019): speed - an in-place glue call (`array_scale_inplace`, 4 values, with the new write-back) takes 1.07 us (best of 3 x 20000 calls, Node 26.13); not compared with the base, whose glue wrote nothing back; the cancellation sum adds O(n) work per pivot to an O(n^3) elimination and is not benchmarked; `round_f64` has no caller on a hot path; `assembly/build/mathts.js` is 95918 bytes (base 93147), `mathts.wasm` 64867 bytes (base budget 64091); stability - 8 new test files (matrix 1172 and 1260, functions 1260, core `wasm-abort`, assembly `glue-write-back`, `glue-table-sweep`, `subpath-imports`, `qr-column-range`) and 2 edited (`assembly/tests/run.js`, the #1113 kernel test), each matrix test under `bun test` and vitest, each assembly test under Node 22.12.0, 22.23.5, 24.22.3, 26.13.0 and Bun; red counts at base: 108 of 163 (#1260), 19 of 26 (#1172), 1 of 44 (#1028), 43 of 46 (#1026), 8 of 10 on Node and 6 of 10 on Bun (#1019); the sweep calls all 175 exports of the table through the debug glue with two argument sets (175 of 175 exercised, 0 kernels write an input); the abort-text pins of the #1113 kernel test are unchanged, and each surface pins its abort text of before (the glue, the two `WasmLoader` classes, `WASMBackend`); reliability - full `matrix` suite 1772 pass, matrix backends and security 240, `tests/wasm` 38, assembly chain exit 0 under Bun and each test file exit 0 under Node, `consumer-typecheck` PASS (29 entry points, 3095 callable exports, 36 README fences) with the new `./debug.js`, export lock: the new entry `./debug.js`, the five `abort_*` exports of the two glue entries and three names of `core` `/internal` (`guardWasmAborts`, `translateWasmAbort`, `WASM_ABORT_TEXT`), bundle budget raised by hand on 7 lines; security - the SHA-384 manifest regenerates in the build and the new test pins the digest of both binary subpaths; both binaries lost their only import (`env.abort`), so a loader needs no host function; maintainability - `OUTPUT_PARAMS` classifies each of the 317 typed-array parameters and the build fails on drift in either direction, the stale limitation note of `assembly/COVERAGE_AUDIT.md` is rewritten, declutter 11 exact groups, 3 text-identical groups and 298 near pairs before and after (no new clone); left, by decision - the glue never frees lowered buffers (#1365), fixed absolute floors in other kernels and the determinant partial-product overflow (#1366), `size` and `parallelMatrixSize` read only the first entry (#1367). The abort message and position are kept: the binary stores them in globals before its trap, the glue throws them as its `Error` text of before, and the loaders (`guardWasmAborts` of `core`) throw their own text of before (`WASM abort`, `AS WASM abort`) with the message and position as the `cause`; the guard costs about 15 ns a call (one call per `WASMBackend.multiply`, about 7 us at the threshold).
+- [x] 2026-11-21 Â· five-axis pass (Batch I2, bessel-engine-legendre-zeta: #1331, #1332, #1334, #1327): speed - `besselJ(4e9 + 0.5, 1000)` 15.8 s to 0 ms and `besselY(4e9 + 0.5, 1e8)` 15.7 s to 0 ms (the zero and overflow bounds run before the loop), the real-order recurrence costs 5.7 to 5.9 ns a step (1e7 steps in 57 ms, bun, one process) against 7.4 ns for the integer forward loop of main; the step divides by x (`2 (mu + i) y / x`) and does not multiply by `2 / x`, which is Infinity below x = 5.6e-309, and the division is not visible next to the 5.7 ns of the step; `besselI(0, x)` for x from 0 to 20 3.0 to 3.4 us to 0.47 to 0.59 us a call (200000 calls); `hermiteH` runs the full degree with the power-of-2 scale, 7.2 ns a step (1e8 steps in 716 ms), so one call at its new limit 2.5e9 takes about 18 s, `laguerreL` 15.3 ns a step (algorithm unchanged); stability - `functions/tests/special/bessel/bessel-engine-i2.test.ts` is new and runs under `bun test` and vitest, written RED first (D1 5 of 6, polynomials 14 of 22, zeta 12 of 24, J and Y 19 of 120 plus the loop bounds that did not return, I and K 40 of 50), the pinned `hermiteH` NaN tests and two `RangeError` pins (`besselY(MAX, 2)`, `besselY(3e9, 5)`) moved with a reason, no tolerance widened, every value from mpmath 1.3.0 on the exact double, the measured error of each family is in its test comment (B1 worst 0.083 of its bound, besselI 2.2e-15, besselK 6.3e-16 and 3.9e-14 at x = 1e-300); reliability - the closure test of `kernel-serialization-special.test.ts` finds a scalar that a kernel calls and does not list (it failed RED on besselI, besselJ, besselY, beta, betainc, gamma, then passed), the AssemblyScript `legendreP`, `chebyshevT`, `hermiteH`, `laguerreL`, `lgamma` and `_besselJn` give the JavaScript bits (the Miller-path test pins `Object.is`), WASM binary and SHA-384 manifest rebuilt; security - the work of one call is bounded in total: the order limit 2500000000 for real orders and `hermiteH`, the array forms of besselJ, besselY and besselI count their steps and throw `RangeError` above the budget of one call (the array form of a non-integer order had no guard); maintainability - one `sinPiScalar`/`cosPiScalar` pair serves gamma, lgamma, besselJ, zeta and the AS copy, one K core (`besselKReal`) serves besselK and the negative-order besselI, `besselK01` is gone, one Temme/Steed core (`besselJYTemme`) with `besselCF1`, `besselYTemmeStart` and `besselYUpward`, the zeta reflection is one typed path for number, BigNumber and Complex, `besselIScalar` lost its `factorial` and `pow` loop; left - #1361 (order near the limit takes up to 18 s), `zeta(-1e-10)` loses digits (`zeta(1 + 1e-10)` has no `expm1`, #1364), the Complex `zeta` overflows above |s| of about 341 (#1363); the review and fix rounds closed #1362, the integer-order Hankel phase, the AS `bessel_yn_f64`, the dead `x === 0` branch and the `wasm <label>` rows (see the next line). Clones before (3b2ffe60) and after: 11 exact groups, 3 text-identical groups, 298 near pairs both times; 4 pairs added and 4 removed, all in the code of this batch, and each declined: the AssemblyScript `_sinPi` against `sinPiScalar` (the AS module cannot import JavaScript, the parity test pins the two), `hermiteH` against `laguerreL` and `chebyshevT` against `legendreP` in AS and in JavaScript (two different three-term recurrences with a scale in the loop; a shared helper adds a call to a loop of 5 to 15 ns a step and a new entry in each kernel list), and the pair `besselJRealOrder` against `besselYRealOrder` is gone. Bundle budget: five lines raised by hand to the measured head value, `mathts-as.wasm` (functions, matrix, `assembly/build/mathts.wasm`) 64091 to 65226 bytes (+1135, +1.8%: exact `_sinPi`, the scaled `hermiteH` and `laguerreL`, the `_besselJn` bound and product), `assembly/build/mathts-debug.wasm` 124385 to 125911 and `functions/dist/subpath-evaluate.js` 1395643 to 1417491 (+21848 against the line, +1.6%; main was not rebuilt, so its own offset from the line, up to 1%, is inside the figure; the J/Y engine, the I/K core and the zeta reflection are the additions); `functions/dist/index.js` grew 14740 bytes (+0.7%, inside the tolerance, line not changed).
+- [x] 2026-11-21 Â· five-axis pass (Batch I2 fix round: #1362, code review F1 to F6): speed - `besselK(1e15, 701)` did not return with the challenger rescale and is now Infinity in 0 ms (a gate from the uniform exponent runs before any loop), `besselK(2e8, 701)` 0 ms; J0 and Y1 (median ns per call, 6 interleaved rounds, three runs, bun and node): [4, 13) 255-451 to 964-1165 (CF1 needs about x steps), [13, 17) 598-880 to 863-1095, [17, 100) 778-1042 to 370-690 (the exact-phase Hankel expansion), [0, 4) the same code and 151-247 to 210-419 (run-to-run noise of the module, not a code change); stability - `functions/tests/special/bessel/bessel-fixer-i2.test.ts` (25 tests), `bessel-integer-order-engine.test.ts` and `bessel-huge-x.test.ts` were RED first (30 of 37) and pass under `bun test` and vitest, every value from mpmath 1.3.0 at 60 or 300 digits; three pins moved with a reason (`besselK(MAX, 1e4)` 0 to Infinity, Y and J_n of Infinity NaN to 0); reliability - one rule in two copies for the integer-order J0, J1, Y0, Y1 (JS and AS: series to 4, CF1 and Steed below 17, exact Hankel phase), the AS `_besselYn` uses the `besselYLogBound` expression, `special-as-wasm.test.ts` stays at 1e-12; security - besselK has the order limit 2500000000 and an array guard (`assertBesselKArrayWork`) that counts only the elements that the gate does not decide; maintainability - one `besselKGate` serves the scalar and the array guard. Bundle budget, raised by hand to the measured value: `mathts-as.wasm` (functions, matrix, `assembly/build/mathts.wasm`) 65226 to 66447 bytes (+1221, +1.9%: `_besselJYSteed`), `mathts-debug.wasm` 125911 to 127683, and the three `evaluate` bundles that main added 1293525 to 1308714, 1293892 to 1309081 and 1303496 to 1318681 (+15189, +1.2%: the JS of this batch). Clones: 298 near pairs before, 297 after, none added (the `_besselHankel` and `besselHankel` pair is gone). Left: none of F1 to F6.
+- [x] 2026-11-20 Â· five-axis pass (Batch C2, DenseMatrix arguments: #976, #977, #1003, #1036): speed - the receiver test of the expression sandbox is O(1) (internal slot and prototype); a key count there made `x[1]+x[2]+x[3]` on a 1e6-entry `Float64Array` take 5.5 s, against 0.1 s at main, so the key count stays in the result guard only (about 1 us per stored entry, ruling L2); the entry check of `new DenseMatrix(rows, cols, array)` copies in one pass, and no slowdown was seen for a 1000 x 1000 input; the matrix bundle grows by 3.4 KB (the right-hand-side reader and the entry checks), and its budget line is raised to the measured size; stability - every new test was RED first under `bun test` (plain numeric buffer 3 of 6 and receiver 1 of 1, decomposition entry check 3 of 4, right-hand-side reader and typed or sparse `b` 11 of 16) and passes under `bun test` and vitest, with no wall-clock assertion; the expression heap-budget test timed out once in an earlier full run under load and passes alone and in the final run (F10, filed by the lead, not changed here); reliability - on the final tree, suites matrix 1624, expression 2263, functions 12836, linalg 7, tensor 502, compat 432 tests pass, and core 2000 after the conversion change; typecheck of core, matrix, expression and functions; `bun run lint` zero warnings; `check-code-docs` 0 MUST issues; export lock refreshed for the new names; security - the result guard accepts a typed array only as a plain numeric buffer inside a branded matrix, and the receiver allowlist refuses a typed-array subclass, a changed prototype and a Proxy (before, `instanceof` let a subclass method run); maintainability - one right-hand-side reader (`readRightHandSide`) for `linsolve` and `lstsq`, one matrix-argument reader (`matrixRows`), one typed-array rule (`isNumberTypedArray`) and one set of to-number conversions (`core/src/typed-function/number-input.ts`, which the typed-function conversions also use), one entry check (`assertNestedEntry`), one brand definition (`NATIVE_MATRIX_BRAND`); clones before and after: 10 exact groups, 3 text-identical groups and 297 near pairs each (clones.json of both runs); no pair names a file of this change. the zero axis of a matrix argument comes from the core size reader `matrixSize` of B2 (#1348) in `linsolve`, `lstsq`, `readRightHandSide` and the matrix functions, and `keepReportedShape` is gone; NOT done: the 98 functions that index a native matrix as a nested array are batch C3; where mathjs throws on an inexact implicit number-to-BigNumber or number-to-Fraction conversion (for example `lusolve([[1, 2], [3, 4]], [bignumber(5), bignumber(11)])`), MathTS returns a value, because the core conversion table has no such guard (a library-wide change, returned to the lead with a measured patch); `lstsq` refuses a BigNumber, Fraction or Complex entry (mathjs has no `lstsq`, lead decision); `det('abc')` returns `'abc'`, as mathjs 15.2.0 does (ruling L1).
+- [x] 2026-11-20 Â· five-axis pass (Batch G, complex-scalar: #1283, #1282, #1086, #996, #1259): speed - factory `round(x)` of a number 38.8 us a call (the string path) to 0.18 us (1e6 calls 38804 ms to 177.5 ms), typed `round(x, 2)` 1e6 calls 403 ms to 168 ms on data with no tie, 7.1 us a call on data where every value is within the snap of a tie (the exact path; mathjs takes about 39 us on the same data), `round(Array 1e6)` 174 ms to 95 ms, `round(matrix 1e6)` 655 ms to 206 ms, `round(Float64Array 1e6)` 15.7 ms to 17.1 ms; best of 3 on a machine that two other worktrees loaded, so a figure moves 2x between runs; stability - 12 new test files and 4 edited (the old pins of the wrong tie rule), each under `bun test` and vitest, the red counts at base were 49 of 75 (#1283), 18 of 34 (#1086), 7 of 7 (#1282), 9 of 18 (#1259), 10 of 21 (the Complex modulus) and 100 of 136, 51 of 89 and 4 of 4 (#996 in core, functions and compat); the differentials are seeded and carry no explicit time limit (the core one took 6.2 s under `bun test` against the limit of 5 s, so each tolerance pair is its own test of 4224 comparisons); reliability - core 2240 tests, compat 445, functions 12670 in 636 files (one timeout of the 120 s type-fixture test when six shards ran at once; it passes alone in 10.6 s), the reference differential of the shipped dist against mathjs 15.2.0 has 0 mismatches in 1,140,426 checks, the 400k-string differential of `Complex.parse` has 0 differences, export lock clean (4 names added), `bun run lint` zero warnings, typecheck clean, three bundle budget lines raised by hand with a measured reason (core +1.05% and +1.11%, `expression evaluate` +1.22%; main did not change those sources); security - `Complex.parse` and `complex(string)` reject text that is not a number (the old code read a prefix and gave NaN or a wrong value), `round` throws a `TypeError` for a count that is not an integer; maintainability - one number kernel (`roundNumberTol`) serves the factory and the typed round, one BigNumber kernel (`roundBigNumberDecimals`) serves both, a false `ComplexConstructor` type in `nthRoots` is gone, the Complex modulus has one NaN rule for abs, log and sqrt; left - N1 the dead `createTyped` with a false `string` overload, N2 default-scope `nthRoot(-4, 2)` (NaN, mathjs throws), N3 default-scope `mod(-5, 3)` (-2, mathjs 1), N4 wasm `round_f64` ties to even (not wired), N5 `floor`, `ceil` and `fix` take no count, N6 `Complex.abs` of two infinite parts (Infinity by design), N7 the global conversion order (typed `round(5n)` is Fraction 5), and plan section 9: `round(array, n)` throws, `F.pow(-8, 1/3)` is 1 ulp off, typed `hypot(Infinity, NaN, bignumber(1))` returns a number, default-scope `sqrt(-4)^2` has a 4.9e-16 imaginary part, core BigNumber `round` has no snap.
+- [x] 2026-11-21 Â· five-axis pass (Batch G fixer, review F1 to F5): speed - `hypot` of a list longer than 32768 numbers no longer spreads onto the stack (130000 ones threw `RangeError`, now `Math.sqrt(130000)`), `norm(v, Infinity)` loops instead of spreading; the wall-clock gate self-test ran on the final build; stability - 5 test files new or rewritten (core `complex-pow-1086`, `complex-modulus-nan-1259`; functions `complex-pow-1086`, `round-collection-count-996`, `hypot-nan-1259`; workerpool `scaled-ssq-infinity-1259`) and the #1285 pin moved by the ruling, each red first and green under `bun test` and vitest; the pow and cbrt oracles are live mathjs in the same process on a seeded corpus of 20000 pairs, so no literal depends on the libm of one engine; reliability - one IEEE rule for `hypot`, `abs` of a Complex, `norm` (vector, Frobenius, matrix 2-norm) and `distance` on the typed, factory, BigNumber, compat and worker paths; `Complex.pow` equals complex.js bit for bit; full suites core 2288, compat 448, parallel 589, functions 12765; security - the linear-time `Complex.parse` (#1283, ReDoS) has its gate `complex-parse-linear`; maintainability - one cube-root formula (`Complex.cbrt`, `Complex.cbrtRoots`) replaces three copies (typed `cbrtAllRoots`, factory `_cbrtComplex`, `pow(1/3)` in the typed and default-scope rows), the bypass in `powReal` is gone, `round` collection rows reuse `mapEachLeaf`; `Complex.pow` keeps the IEEE value where complex.js computes Infinity * 0 (named in the changeset); round 2 fixed the typed `hypot` of a BigNumber with two or more numbers, the AssemblyScript `complex_abs`/`complex_array_abs`, the spreads in `gradientDescent` and `eig` (one `hypotList` in `functions/src/utils/hypot-list.ts`); the factory `distance` d*d loop takes no Complex (each caller rejects it), so it has no defect; left - `Complex.log` against complex.js is #1350, the sign of zero of `sqrt(complex(-7, -0))` is #1351.
+- [x] 2026-11-20 Â· five-axis pass (Batch B2, expm, sylvester, empty pow: #1264, #1265, #1278): speed - not measured; the `Array, number` body of `pow` moved into `matrixPowNumber` without a change of the loop, `expm` of a boxed matrix still calls the same PadÃ© kernel, and `sylvester` of a wrong shape now stops before `schur` and `multiply` (it ran a failing product and printed a fallback line); stability - 2 new test files, each run under `bun test` and vitest (`functions/tests/dogfood-1264-1265-1278-b2.test.ts` 15 tests, 13 failed at base and 2 are pins of the unchanged paths; `compat/tests/dogfood-1278-native-empty.test.ts` 7 tests, 7 failed at base), no tolerance widened, the iterative `sqrtm` values use `toBeCloseTo(.., 9)`; reliability - 56 `functions` test files that name `pow`, `expm`, `sqrtm`, `sylvester`, `lyap`, `kron` or the adapter pass under vitest (1794 tests), the `compat` suite passes (35 files, 439 tests), `bun run typecheck` and `bun run lint` are clean, `node tools/test/check-code-docs.mjs` reports 0 MUST issues, the bundle budget passes; one existing test changed its pin (`expm` of a non-empty sparse matrix is a sparse matrix, was an Array); security - no change (a wrong shape is rejected earlier, with a `RangeError`; no new input path); maintainability - one shape read (`squareOrder`), one `SparseLike` type, one `sparseToArray` and one exponent check (`assertMatrixExponent`) serve `expm` and `pow`; the adapter rule for an empty result is in one place (`denseToPublic`). Clones before and after: 10 exact groups, 3 text-identical groups, 298 near pairs, no change; the 6 near pairs that name a changed file are the same before and after and are old code. NOT done (outside the three issues): `multiply`, `add`, `subtract`, `concat` and `diag` of 0 x 0 bridge matrices give a result of the 1-D size `[0]`, so a compat call with a native `zeros(0, 0)` still returns `[]` (a new issue); `add(Matrix, Array)` returns an Array (#993); `pow([], -1)` still throws, while `factory_pow([], -1)` returns `[]`; `pow` of a matrix with a BigNumber or Complex entry still throws `TypeError`.
+- [x] 2026-11-20 Â· five-axis pass (Batch B2 fixer: #1264, #1265, #1278, #1337, #1335): speed - not measured as a wall clock; the square error text is built only on the failing branch (no closure on the WASM and eig paths), `collectionSize` allocates one size array per matrix call, not per entry; stability - 4 new test files and 4 extended (core `matrix-size-square-error`, functions `dogfood-1337-conversion-size`, `dogfood-1337-freqz-vector`, `dogfood-1264-unary-container`, square-error class, pinv container, result size, compat empty shape); one existing pin changed its class (`dogfood-1219-lusolve-complex`: the lu square error is a `RangeError`, was `Error`) and one its size (`pinv(matrix([3, 4]))` is `[2]`, was `[2, 1]`); the `concat` and `diag` items of #1337 are pins (mathjs gives `[0]` too), RED with the src diff reverted (functions 28, compat 6, core 4 failed) and GREEN under `bun test` and vitest, no tolerance widened; reliability - functions 639 files and 12648 tests, matrix 1583, core 2004, compat 457, tensor 502, autograd 382, expression 2247 pass under vitest, typecheck 17 of 17 tasks of the six changed packages, lint zero warnings, `check-code-docs` 0 MUST; security - no new input path (a wrong shape is refused with a `RangeError`); maintainability - one size reader (`matrixSize`, core) replaces the local size reads of eleven sites in `functions` and `compat` (the factory `size` among them), one square error (`notSquareError`, core) serves 58 sites in five packages, the sparse constructor holds the one empty-size rule (`sparseOfSize` lost its copy), one `pinvOfSize` serves the Array and the boxed `pinv`. Bundle budget: two lines raised by hand to the measured head value, functions/dist/index.js 2152724 to 2175028 bytes (main measures 2170878, the branch adds 4150) and compat/dist/index.js 31427 to 32037 (the branch adds 610). Clones before (8ed27bf9) and after: 10 exact groups, 3 text-identical groups, 298 near pairs, no change. Filed (pre-existing, outside the mechanism): #1342 set functions, #1343 logical and binary functions of a matrix pair, #1344 reductions of an empty matrix, #1345 `fraction(matrix)`, #1346 `multiply(sparse, dense)` storage. NOT done: compat `add`, `subtract` and `multiply` of non-empty matrices give an Array (#993, lead ruling L1); #1335 stays open for the boolean storage decision with #993; `keepReportedShape` of the matrix package is left to batch C2, which imports `matrixSize`.
+- [x] 2026-11-20 Â· five-axis pass (Batch F2, bignumber-integer: #1164, #1097, #1096, #1137, #1093): speed - `isPrime(bignumber('4294967296.5'))` 0.38 ms (did not end), `permutations(2^53, 2)` 0.003 ms (stack overflow), `combinations(bignumber(1000), bignumber(500))` 1.4 ms, `xgcd` of a 24-digit and a 15-digit BigNumber 0.61 ms, `isPrime(2^127 - 1)` 8.1 ms, `new MathJSDenseMatrix(rows)` of a 500 x 500 array 1.5 ms where HEAD takes 2.5 ms (ratio 0.60 to 0.64, median of 200 runs, node, three processes; the first version of the leaf test gave 1.41 to 1.50, and the test `typeof child === 'number'` first removed the cost); stability - 81 tests in `functions/tests/bignumber-integer-f2.test.ts` and 132 in `compat/tests/bignumber-integer-f2.test.ts`, written RED first (48 of 67 failed and 1 was skipped because the old code does not end; 61 of 87 failed), then GREEN under vitest and `bun test --isolate`; per issue (functions + compat): #1164 29 + 6, #1097 31 + 40, #1096 5 + 2, #1137 3, #1093 13 + 84; no wall-clock assertion; reliability - `tsc` of `functions`, `compat` and `expression` (source and test configs) exit 0, `oxlint --deny-warnings` exit 0, suites functions 633 files and 12629 tests, compat 35 files and 564 tests, expression 83 files and 2247 tests, export lock 3887 names unchanged (the only change of the lock is `gcdBigInt` of #1137), both compat name generators `--check` pass; security - the exact bigint loops of `combinations`, `combinationsWithRep`, `permutations` and `multinomial` call `assertLoopOrder` before they run, so a BigNumber argument has the bound of a number argument; `isPrime` is a proof below 3317044064679887385961981 and probabilistic above it, as in mathjs; maintainability - 5 factory files and the digit-array code of decimal.js (`utils/bignumber/bitwise.ts` lost about 100 lines) are deleted, the shared bigint gcd has one copy (`gcdBigInt`; the factory `gcd` and `lcm` keep their own loops, D2), parse and evaluate run one implementation of `combinations`, `combinationsWithRep`, `permutations` and `multinomial`, and one floored `mod` of two BigNumbers (`flooredModBigNumber`), clones before and after: 298 near pairs and 10 exact groups both times (0 added, 0 removed), 1362 files before and 1357 after; deviations - xgcd of BigNumbers is exact and not rounded to the precision (D-A), `xgcd(0, 0)` of BigNumbers keeps the mathjs middle number 0 (D-B), typed `multinomial([[1, 2], [3]])` flattens (60) and the parse path throws `DimensionError` (D-C), the parse-path `nthRoot` stays on the factory (D-D), `bigint` and Fraction arguments of `combinations` and `permutations` keep number results (D-E), `combinationsWithRep` joined the batch (D-F), the `Array.isArray` count of the validation-cost test in `dogfood-1092-1273-ragged-matrix.test.ts` uses bigint leaves because a number leaf is tested by `typeof` (D-G), `combinations(200, 100)` is the correctly rounded `9.054851465610328e+58` (mathjs `...331e+58`) and `combinationsWithRep(1e20, 2)` is `5e+39` (mathjs `5e+19`); NOT done - the container of `xgcd` (Array or DenseMatrix) is unchanged by order, it shares its cause with `compile.ts:470`; `gcd`, `lcm` and `nthRoot` keep two implementations (factory and typed); bigint modular inverse has 3 copies (`modInverseBig`, `invModP`, `invMod`) and number gcd has 5 copies (`gcdNum`, `gcdInt`, `_gcd`, `elementary-solve.ts:112`, `algebra.ts:392`); typed `bitXor`, `bitNot` and the shifts throw for an infinite BigNumber (mathjs returns a value); typed `gcd` and `lcm` have no collection rows; `factorial(bignumber(2.5))` gives the gamma value (mathjs throws); `sparse` is not in the parse scope.
+- [x] 2026-11-21 Â· five-axis pass (Batch F2 fixer: code-review findings 1-3, lead rulings; #1164, #1097): speed - `BigNumber.fromBigInt(10n ** 40000n)` 2722 ms to 24 ms and `xgcd(bignumber('1e100000'), bignumber('1e99999'))` 24.4 s to 60 ms (trailing zeros removed by powers 10^(2^j); new gate `bignumber-from-bigint-zeros`: `fromBigInt(10^40000)` against one division of the same number, median 6.6 on Node 22 and 8.1 on Node 26, limit 40, old ratio 600 to 1800); `combinations(bignumber('1e10000'), 2)` 1285 ms to 3 ms (the working precision no longer grows with the operand digits); stability - 3 new test files (core trailing zeros, functions rounded loop with 7 rounding modes, the gate script), no wall-clock assertion in a test; the 6000-digit cost pin is replaced by pins that follow from the new cost model; reliability - every BigNumber `combinations`, `combinationsWithRep`, `permutations`, `multinomial`, `catalan` and `bellNumbers` result is the exact value rounded one time (interval proof, exact ends, fallback to the exact loop), and `xgcd` of numbers throws a `RangeError` in place of a coefficient that breaks a*x + b*y = g; suites core 2005, compat 574, expression 2247, functions 12627 tests pass; security - no change; maintainability - one rounding helper (`probability/rounded-loop.ts`) for six functions, one trailing-zero helper for two core sites, a cost model in limb operations with two measured constants in place of two fitted ones; clones before 10 exact groups and 298 near pairs, after 10 and 299 (the new pair, `complexEigs` and `_pinv`, containment 0.024, names no file of this change). NOT done: rounding a coefficient of millions of digits rebuilds 10^n powers (#1353); gamma and zeta keep working precision without a series error bound (other mechanism).
+- [x] 2026-11-20 Â· five-axis pass (infrastructure PR 1: stable verification claims, untracked census files, `.sync-main.json`): speed - the removed `docs:deps:format` step took about 76 s per run (the sum of its 19 prettier timings) and changed no byte, and `bun run docs:deps` now takes 29 s; stability - the six hand documents hold no count that moves with a file, an export or a line, so the Architecture docs job does not turn red after an unrelated merge, and `git merge-tree` of two commits that each add one export gives no conflict (two commits that each edit the README count block conflict in `README.md`, which is what the removed `--check` forced); reliability - in a fresh clone the old hook failed a `.md`-only commit with "file-inventory.json not found" and the new hook passes it, and `docs:graph`, `check:browser-safety`, `check:duplicates:fast` and `docs:functions:check` print the instruction when a report is missing; security - no new action, no secret and no permission change; `.sync-main.json` lists `regen` and `check` commands that run on the machine of whoever runs `sync-main.mjs`, so run it only on a branch you trust; maintainability - one source for each of the 19 reports (the generator) and 10 claims in 6 documents that `repo-tools check` gates. Clones before and after: 10 exact groups, 3 text-identical groups, 304 near pairs; no pair names a file of this change. NOT done (kept as Refs): the root `CHANGELOG.md` has two `## [Unreleased]` headings (issue 1329); `bun.lock` lags the workspace versions after a fresh `bun install` (not caused by this change); vitest does not discover the `tools/**/*.test.mjs` files (they run under `node --test` and `bun test`); PRs 2 to 4 of the infrastructure plan.
+- [x] 2026-11-20 Â· five-axis pass (Batch E, multiply-sparse: #1271, #1007, #992, #975, #1302, #1307): speed - `multiply` of two CSC matrices of order 2000 with 0.1% extra entries 8 ms (was 11370 ms), a CSR pair of order 1000 9 ms (was 1288 ms); gate `sparse-product-1271` (n = 5000 against n = 10000) median 2.089, limit 3 (n = 10000 against n = 20000 measured 2.56; the cost has a step between n = 10000 and n = 20000 that stays when the workspace is allocated outside the timed call (2.4 to 2.9), so it is not an allocation effect and its cause is not established; the gate uses the smaller sizes, where the ratio is near 2); A/B of `add` and `subtract` (limit 1.25) add number[] n = 1 1.120 (the first read 1.290 was rerun with R = 9), n = 10 0.736, n = 1,000 1.019, subtract n = 1,000 0.989, control 0.934; gates gemm 0.511 and compat-add 0.532, 13 of 13 pass; stability - 9 new test files (214 tests in `functions`, 19 in tensor, 15 in autograd, 2 in the root integration suite), each under `bun test` and vitest except the root test (vitest only), the failures at base were 11 of 22 (#1271), 20 of 22 (#1007), 17 of 24 (#1302), 108 of 120 (comparisons), 11 of 12 (divide), 4 of 13 (element-wise), 17 of 19 (tensor) and 13 of 14 (autograd), and the rest of each file are pins (the `pinv` test is a pin at base and at the change); the first full `functions` run found one regression of the new `multiply` (`eigs` of a defective Complex matrix multiplied a rank-3 operand and relied on the old loose product) which is fixed at the source; reliability - `functions` 622 files and 12247 tests, tensor 502, autograd 380, compat 423, root integration 251 tests, typecheck of the four changed packages 15 of 15 tasks, `bun run lint` zero warnings, export lock and `gen-public-overloads --check` clean, gate self-test 58 of 58, two bundle budget lines raised by hand (autograd +3.5%, `subpath-evaluate` +1.06%); security - no change (the sparse kernel reads the stored entries only; no new input path); maintainability - one row helper (`collectionRelationalRows`) serves seven comparison functions, `unaryOnMatrix` is fixed once for every function of `unaryCollection`, the sparse product has one kernel for CSC and one conversion for a mixed pair. Clones before and after: 10 exact groups, 3 text-identical groups, 304 near pairs, no change. Review round: the compat shim sends a pair that the matrix package cannot take to the typed function (a differential run of compat `add`, `subtract` and `multiply` against mathjs 15.2.0, 1500 cases each, went from 593, 617 and 321 differences to 0); a tall sparse operand uses a compact row workspace; `unequal` of two Units agrees with `equal`; `TapedTensor.matmul` folds the batch for a rank-2 right operand. Fixer pass (2026-11-20): scalar `equal` and `unequal` of two Units use the number tolerance (one helper `unitsEqual` serves both); `divide(4, [-2])` is `[-2]`; `multiply([[1], [2]], [[]])` is `[[], []]` and `multiply([[], []], [])` throws `TypeError`; the comparison collection test of #949 pins values, not only no-throw; 4 compat pins for the 1-D shape; 13 new or changed tests; 6 failed before the fix, and the #949 and compat tests are pins. NOT done: the class and the shape of a mixed Array and sparse result (#993); #1310; the DenseMatrix `pinv` of #1036; a sparse-by-sparse comparison stores 1 and 0, where mathjs stores booleans for `equal`.
+- [x] 2026-11-21 Â· five-axis pass (Batch T1, CI test time: #1356): speed - the Test (22.x) leg drops from 1140-1180 s to about 660 s on a slow runner, because the Bun suite ran on both legs and the packaging checks ran after both suites; stability - the 20-minute cancel is gone without a raised limit; reliability - every check still runs on every pull request (branch protection must name no new context); security - no change to permissions; maintainability - one place per check. Left: Node 22 vitest is 10-20% slower than Node 24 on the same runner, not examined.
+- [x] 2026-11-21 Â· five-axis pass (Batch Q, CI timing: #1185, #1198): speed - the two G17 `tsc` runs (NodeNext, Node16) leave the vitest pool and run as the last part of the `typecheck` script of `functions` (about 5.6 s for both configs on a loaded machine); stability - the 120 s wall-clock assertion is gone and no new test holds a time limit, and the test and typecheck tasks of `functions` and `expression` can no longer start before the builds that their tests read (11 missing edges, to the builds of units, arithmetic, compat, statistics, trigonometry and functions); reliability - `check-typecheck-graph.mjs` derives those edges from the `tests/` folders and the test configs, so a new import fails the check until the edge exists, and the G17 runs are part of `bun run typecheck`, which the job `compile` runs on every pull request and a developer runs locally; security - no change to permissions; maintainability - the scan rules replace the hand-kept map `CROSS_PACKAGE_EDGES`, and the G17 check needs no script, test or CI step of its own. #1198 needs no code (fixed by #1200, `compat-fast-instance.test.mjs` pins the mechanism, the gate limit is unchanged). The tests `#697`, `#708`, `#789`, `#930` and `#792` of `tests/integration` pin their CI steps and start no child; `tools/test/packaging-gates.test.mjs` runs the three heavy checks in their own CI step (about 121 s on this machine). Left: the scan reads text, so a `dist` path that a test builds at run time from several strings is not seen; the root `tests/` folder is not a task (`bun run test` runs it after `turbo run test` ends) and is not scanned.
+- [x] 2026-11-21 Â· five-axis pass (Batch L, callbacks and parallel input: #1151, #1160, #1142): speed - the parameter-list scan `callbackArity` costs 1.5 us for `x => x + 1` and 4.1 us for `(a, b = (1), ...r) => a + b`, against 0.2 to 0.4 us for the old regex (2e5 calls each), and it runs once for each `map` or `forEach` call, not for each element (`map` of 2e5 numbers with `x => x + 1` takes 5.2 ms); typed `fraction(1)` is 0.68 us a call against 0.38 us for a direct `new Fraction(1, 1)` (the dispatch), `map` of 2e5 numbers with `fraction` 172 ms, `map` of 2e5 strings with `number` 43 ms; no base figure was taken for `fraction`, `number` or `transpose`; the guards of the pool entries run before the path choice and copy only an array-like that is not a `Float64Array` or an `Int32Array`; bundle: against a build of the base commit, the `functions` closure grows 9555 bytes (index) and 9600 bytes (evaluate subpath); `workerpool` and `parallel` grow 2655 and 1132 bytes against their old budget lines (this batch holds the only source change in both); six lines of `bundle-budget.json` are raised by hand to the measured head value, and the other drift of main stays inside the tolerance; stability - each of the new test files was RED first under `bun test` and passes under `bun test` and vitest (functions: `function-source` 25, `dogfood-1151-param-list` 33, `dogfood-1160-callback-constructors` 23; compat: `dogfood-1160-compat-fraction` 10; workerpool: `data-guards` 27; parallel: `dogfood-1142-entry-validation` 194), no wall-clock assertion; the inputs that ended the process (a `number[]` on a forced parallel path) never ran inside the test runner before the fix, they ran in a child process (`scratch-planrev/v8.mjs crash N`), and the tests that crashed before the fix carry the tag `[crash before the fix]`; reliability - on the final tree the suites functions 659 files and 13142 tests, compat 626, parallel 783, workerpool 247 (both under `bun test --isolate`), matrix 1624 pass, `bun run typecheck` 47 of 47 tasks, `bun run lint` zero warnings, `check-code-docs` 0 MUST issues, the architecture check passes, the export lock lists the four new `workerpool` names and no new `functions` name (the `transpose` call type is inline), the bundle budget passes; security - a wrong-typed argument of a pool entry now gives a `TypeError` where it ended the Node process (`DataCloneError` in a later tick) or gave wrong numbers (a typed array of another element type read as Float64), the scanner reads text and never runs it, and `WorkerPool.ts`, the expression sandbox helpers and every `transfer:` list are unchanged; maintainability - one scanner (`functions/src/utils/function-source.ts`) replaces the regex copies at the four call sites (`optimizeCallback`, `matrix-functions/map`, `matrix-bridge`, `typed/integration`), one guard module (`packages/workerpool/src/data-guards.ts`) serves every pool entry, and `ComputePool.runOnArray` is the one body of `map`, `reduce`, `filter`, `find` and `sort`; clones before and after: 11 exact groups (23 units), 3 text-identical groups and 297 near pairs before, 11, 3 and 294 after; one new near pair names a changed file (`MathWorkerPool.applyKernel2` and `distance`, jStruct 0.604, a signature and two guard lines), declined: the two kernels differ in body; left - `ParallelMatrix.ts` is not guarded (out of scope by the plan); a bound function hides its rest parameter (its source is native code), so a bound callback with a rest parameter gets the index as one argument; the `compat` instance `fraction` is a constant, not a function, with its declared type kept by `CompatFraction`.
+- [x] 2026-11-20 Â· five-axis pass (Batch I, special functions: #1116, #1132, #1290, #1102, #1105, #1289): speed - `besselY(1e9, 1)` is `-Infinity` at once, `mathieuA(99, 1e8)` takes 9 ms and `mathieuA(99, 1.5e10)` 8 ms, one `mathieuCe` at the cap of 1e6 harmonics takes 1.2 s, `siegelZ(2e7)` 4.2 s and `siegelZ(1e8)` 26 s (limit 8e7), `rootsHermite(5000)` 6.2 s and `rootsLaguerre(9000)` 29 s (limit 7000); every new limit sits near 20 s; stability - 122 tests in `dogfood-batch-i-special.test.ts` (111 written RED first, 11 more pin the code review) (#1116 18 of 30, #1290 3 of 11, #1102 8 of 12 and 4 of 8, #1105 7 of 9, #1289 6 of 8 and 6 of 11 failed; the #1132 tests start the unbounded loop, so the run was killed) and run under `bun test` and `vitest`, tolerances set from the measured errors, no wall-clock assertion added; the one `bun test` failure of the checker list (a prime sieve test, 5.6 s against the 5 s limit under load) passes alone; reliability - the checker list passes under vitest (1019 tests in 20 files), `bun run test:wasm` 30 of 30, `bun run typecheck` 47 of 47, `bun run lint` zero warnings, `bun run build` exit 0, oracles are mpmath 1.3.0 and SciPy (the `mathieuA(99, 1)` pin of #989 held the 50-harmonic value, not the SciPy value); security - one work bound per array call for `besselJ`, `besselY`, `chebyshevT`, `legendreP` and `laguerreL` (`assertArrayWork`), limits for `siegelZ`, the Gauss rules and the Mathieu harmonics (one call at the cap holds about 72 MB); maintainability - one internal module `numeric/tridiagonal-eigen.ts` (implicit QL, Sturm bisection, inverse iteration) serves the Gauss rules and the Mathieu functions, `mathieu.ts` no longer imports `eig`, one class lookup for `a`, `b`, `ce` and `se`, two scan helpers of `gauss-nodes-extra.ts` are gone. Clones before and after: 590 and 591 files, 2111 and 2127 units, 0 and 0 exact groups, 70 and 66 near pairs; no pair names a function that this batch changed. Bundle budget: two lines rose by hand, each to the value of main plus the growth of the branch: `functions/dist/index.js` from 2127498 to 2152724 bytes and `functions/dist/subpath-evaluate.js` from 1368849 to 1379493 bytes. NOT done (found, outside the six issues): `besselJ` and `besselY` of a real order have no order limit (the integer order stops at 2.5e9) (`besselJ(4e9 + 0.5, 1000)` takes 28 s and `besselY(4e9 + 0.5, 1e8)` 24 s and both return NaN); `jacobiP(3, 1, 1, Float64Array)` coerces the array and returns -0.625; `sphericalBesselK(1.8e9, 1.2e9)` still takes 10 s; `laguerreL` counts the full degree, so an array element that overflows early at a huge degree now throws; `siegelZ` loses accuracy as `t` grows (1.5e-7 absolute at 1e8); `legendreP(1000, 1.5)` and `laguerreL` overflow to NaN (true +Infinity, the #1116 chebyshevT defect); `besselJ(-0.5, 1e-300)` is NaN (true 7.98e149; the series covers `nu > 0` only); `mathieuCe(3, 1.8e19, NaN)` solves for 3.2 s before it returns NaN; a subnormal `q` meets the pivot floor (`mathieuA(0, 1e-160)` is -4.9e-314, true -5e-321). `besselJ` and `besselY` of a real order with `1e5 < x < 4 nu^2` stop the CF1 loop of `besselJYTemme` at 100000 steps (it needs about `x` steps), so `besselY(400.3, 1.5e5)` is -8.17e-4 (true 1.47e-3), as on main; a negative real order with `x <= 1e-40` is `NaN` or wrong also where the true value is a double, as on main: `besselY(-0.3, 1e-300)` is `NaN` (true -6.9e89), `besselJ(-1.7, 1e-100)` is `Infinity` (true -7.6e169), `besselY(-2.5, 1e-100)` is -2.1e-320 (true 5.3e-252), `besselJ(-10.25, 1e-60)` is `NaN`.
 - [x] **Batch F1: BigNumber elementary functions (#1249, #1166, #1115, #1291).** `add` and `subtract` use a sticky operand for a large exponent gap, `ln` splits `c * 10^q`, `sinh` uses `expm1`, the functions `expm1` calls the method, `zeta` follows the precision and `factorial` has a Stirling path. Five-axis (2026-11-19): speed `ln(1e100000)` 12 s to 4 ms, `factorial(1e9)` never returned to milliseconds, `zeta(2)` p64 20 ms, the `bignumber-sum` gate passes (median 0.894, limit 1.5); stability the new tests are deterministic (no wall-clock assertion, a 10 s bound that only a hang reaches); reliability the tests hold mpmath values for `ln`, `sinh`, `cosh`, `tanh`, `expm1`, `zeta` and `factorial`, and `add` equals an exact bigint sum in nine rounding modes (1080 cases); security no change; maintainability the Borwein `d` table replaces the sums of factorials for BigNumber only. The BigNumber `gamma` takes a non-integer (shift and Stirling, reflection below 0), so `zeta` of a negative non-integer has a value (#1291), and `zeta` next to the pole returns 1 / (s - 1) + gamma. Left: the challenger saw a premature underflow of `rounded()` near `minExponent` (4 of 30000 cases) with no failing input kept; file it when an input is found. Five-axis (2026-11-20, fixer): speed `zeta(1 + 1e-3001)` p64 0.2 s (was no result in 170 s), 126 new tests 11 s under bun; stability exact-string oracle tests, no wall-clock assertion; reliability 120 mpmath values of `gamma` and `zeta` at precision 20 and 64; security no change; maintainability `stirlingFactorial` serves the integer and the real argument. Left: the window where gamma(1 - s) overflows but zeta(s) fits (|s| from about 6.3e14 to 6.6e14 at the default exponent range) returns a signed Infinity (#1327).
-- [x] 2026-11-20 · five-axis pass (Batch D, matrix shape: #1013, #1092, #1273, #1284, #1279, #1155, #1288): speed - gate gemm median 0.500 (limit 1.15) and compat-add median 0.565 (limit 2); `matrix(array)` checks the shape once and the internal producers pass `{ data, size }` without a second check; stability - 11 new test files, each run under `bun test` and vitest; the `functions` suite passed 11062 of 11063 and the one timeout (G17 typecheck, 120 s under load) passes alone in 48 s; reliability - package suites matrix 1513, compat 420, expression 2243, workbook 381, `bun run typecheck` 47 of 47, `bun run lint` zero warnings, bundle budget and both compat name generators pass; security - no change; maintainability - bridge `resize`, `reshape` and `subset` use the core array helpers (two hand loops removed), compat `zeros` and `ones` share one body, `lusolve` reads a jagged size with `arraySize`. Clones before and after: 10 exact groups, 3 text-identical groups, 311 near pairs; six pairs name a file of this change and all six are old code that this change did not touch. NOT done (kept as Refs): compat `zeros(n)` still returns `number[]` (mathjs: a matrix of size [n]); an explicit `undefined` format stays accepted; `kron([[[1]]], zeros(0, 0))` keeps size [1, 1, 0], which is the mathjs 15.2.0 result, not the [1, 0, 0] in the issue; R1 changes the native `DenseMatrix` for a 1-D input to a 1 x n row, so a caller that expected a column needs a check (batch E). Fixer pass (2026-11-20): `subset` and `set` grow the matrix as the mathjs `_fit` and check each index, `get` checks each index, the `reshape` method changes its matrix, `resize([])` gives the first entry, the `resize` methods take a matrix size, `matrix(data)` and `matrix(m)` copy, `diag` of a 1-D matrix is fixed and the sparse matrix has `reshape`; a fuzz of 40000 subset, set, get, resize and reshape calls and 3000 sparse reshapes against mathjs 15.2.0 gave 0 differences. Speed of the copy in `matrix(data)` was not measured reliably (9 agents on the machine); mathjs does the same pass. Left: `add` broadcast (#1302).
+- [x] 2026-11-20 Â· five-axis pass (Batch D, matrix shape: #1013, #1092, #1273, #1284, #1279, #1155, #1288): speed - gate gemm median 0.500 (limit 1.15) and compat-add median 0.565 (limit 2); `matrix(array)` checks the shape once and the internal producers pass `{ data, size }` without a second check; stability - 11 new test files, each run under `bun test` and vitest; the `functions` suite passed 11062 of 11063 and the one timeout (G17 typecheck, 120 s under load) passes alone in 48 s; reliability - package suites matrix 1513, compat 420, expression 2243, workbook 381, `bun run typecheck` 47 of 47, `bun run lint` zero warnings, bundle budget and both compat name generators pass; security - no change; maintainability - bridge `resize`, `reshape` and `subset` use the core array helpers (two hand loops removed), compat `zeros` and `ones` share one body, `lusolve` reads a jagged size with `arraySize`. Clones before and after: 10 exact groups, 3 text-identical groups, 311 near pairs; six pairs name a file of this change and all six are old code that this change did not touch. NOT done (kept as Refs): compat `zeros(n)` still returns `number[]` (mathjs: a matrix of size [n]); an explicit `undefined` format stays accepted; `kron([[[1]]], zeros(0, 0))` keeps size [1, 1, 0], which is the mathjs 15.2.0 result, not the [1, 0, 0] in the issue; R1 changes the native `DenseMatrix` for a 1-D input to a 1 x n row, so a caller that expected a column needs a check (batch E). Fixer pass (2026-11-20): `subset` and `set` grow the matrix as the mathjs `_fit` and check each index, `get` checks each index, the `reshape` method changes its matrix, `resize([])` gives the first entry, the `resize` methods take a matrix size, `matrix(data)` and `matrix(m)` copy, `diag` of a 1-D matrix is fixed and the sparse matrix has `reshape`; a fuzz of 40000 subset, set, get, resize and reshape calls and 3000 sparse reshapes against mathjs 15.2.0 gave 0 differences. Speed of the copy in `matrix(data)` was not measured reliably (9 agents on the machine); mathjs does the same pass. Left: `add` broadcast (#1302).
 - [x] **Batch H1 simplify (#1167 #1175 #1176 #1177 #1178 #1014).** Six CAS fixes in `functions` and `expression`. Five-axis (2026-11-20): speed `rationalize('(2*x+1)^6')` 136 ms (was minutes or no result), worst `symbolicEqual` exact test 0.5 s, bounded by a 100000 term-pair budget; stability 6 new deterministic test files, full `functions` vitest run 566 files and 11007 tests pass; reliability `bun run typecheck` 47 of 47 tasks, `bun run lint` zero warnings; security polynomial term limit (10000) stops memory growth in `expand`, exact test refuses a degree above 1000; maintainability one limits module, `exact-identity.ts` reuses `MultiPoly`, no second constant. Clones before and after: 3 exact groups, 135 near pairs, no pair names a unit of this change. Review round: `rationalize('(x+1)*(x-1)')` gives `x ^ 2 - 1`; the exact test of `symbolicEqual` has a 4096-bit coefficient limit (`(x+1e300)^300` 12 s to 0.06 s); the `expand` fallback keeps the value of 11869 random numeric trees. Fixer pass (2026-11-20, #1321): `simplify('gcd(4,6)')` gives `2` and `simplify('gcd(12,18)+x')` gives `x + 6` (the Fraction signature of `gcd` called a no-argument `Fraction.gcd()`; `lcm` called a missing method); `replacer` tags a bigint, so `simplify` on a `number: 'bigint'` instance no longer throws; no wall-clock gate covers simplify. Left open: `simplify` of a 50-term sum (#1314); `rationalize('-2*x')` prints `(-2) * x` (#1318); the exported typed `gcd` returns a BigNumber for two Fractions (#1322).
-- [x] 2026-11-20 · five-axis pass (sprint A, eigs: #1238 #1240 #1242 #1179 #1285): speed — not measured; the factory `eigs` double-shift step costs one extra QR of `A^2 - sA + tI` for each iteration of a real matrix of order 3 or more, and it replaces a throw; stability — 99 new tests in 7 files (7 in matrix, 90 in functions, 2 in compat); on the commit before its fix the tests fail as follows: 4 of 7 (matrix eig), 6 of 6 (#1240), 12 of 17 (#1238), 9 of 32 (#1242), 3 of 10 (#1179), 14 of 25 (#1285), and the 2 compat tests pass there because #1238 already fixed the convergence, so they only guard the Matrix path; reliability — the matrix suite (1512 tests) and the compat suite (358) pass, and every existing `eigs`, `norm` and `corr` test of functions passes; security — no dependency or CI change; maintainability — `usolveAll` is no longer a dependency of `eigs`, `defineRemovedVectorsGetter` replaces an inline getter, and `nullSpaceUpper` states its tolerance. Fixer pass: `balanceForEig` (permutation and power-of-2 scaling) before hqr2, the scale exponent of hqr2 taken from the active block (a pair beside an isolated 1e300 stays complex), the QR step no longer stops on a shift of 0, and number/Fraction matrices take the native `eigs`; 17 matrix and 29 functions tests. NOT done: the `prec / 20` limit of the factory `eigs` is a trade: of 20 seeded dense BigNumber matrices `P D P^-1` per scale (order 3 to 5, a double eigenvalue), 20, 20 and 19 keep every eigenvector at the scales 1, 2^40 and 2^-60; the lead files the defective dense matrices (false eigenvectors), complex eigenvectors beyond 1e150 and the near-triangular Complex residual.
+- [x] 2026-11-20 Â· five-axis pass (sprint A, eigs: #1238 #1240 #1242 #1179 #1285): speed â€” not measured; the factory `eigs` double-shift step costs one extra QR of `A^2 - sA + tI` for each iteration of a real matrix of order 3 or more, and it replaces a throw; stability â€” 99 new tests in 7 files (7 in matrix, 90 in functions, 2 in compat); on the commit before its fix the tests fail as follows: 4 of 7 (matrix eig), 6 of 6 (#1240), 12 of 17 (#1238), 9 of 32 (#1242), 3 of 10 (#1179), 14 of 25 (#1285), and the 2 compat tests pass there because #1238 already fixed the convergence, so they only guard the Matrix path; reliability â€” the matrix suite (1512 tests) and the compat suite (358) pass, and every existing `eigs`, `norm` and `corr` test of functions passes; security â€” no dependency or CI change; maintainability â€” `usolveAll` is no longer a dependency of `eigs`, `defineRemovedVectorsGetter` replaces an inline getter, and `nullSpaceUpper` states its tolerance. Fixer pass: `balanceForEig` (permutation and power-of-2 scaling) before hqr2, the scale exponent of hqr2 taken from the active block (a pair beside an isolated 1e300 stays complex), the QR step no longer stops on a shift of 0, and number/Fraction matrices take the native `eigs`; 17 matrix and 29 functions tests. NOT done: the `prec / 20` limit of the factory `eigs` is a trade: of 20 seeded dense BigNumber matrices `P D P^-1` per scale (order 3 to 5, a double eigenvalue), 20, 20 and 19 keep every eigenvector at the scales 1, 2^40 and 2^-60; the lead files the defective dense matrices (false eigenvectors), complex eigenvectors beyond 1e150 and the near-triangular Complex residual.
 - [x] **Issues 1148, 1146, 1154: hypothesis tests against SciPy, non-finite input and bootstrap counts.** `mannWhitneyTest` and `wilcoxon` use the SciPy default methods, 13 functions changed, and `theilSen` is pinned as correct (the issue swapped the SciPy arguments). Five-axis (2026-11-19): speed `fisherExact([[1e6, 1e6 + 5000], [1e6, 1e6]])` 22 ms (3.3 to 9.4 s before), `[[1e9, 1e9 + 1e5], [1e9, 1e9]]` 0.2 s, `[[1e9, 1e9], [1e9, 1e9]]` 0.3 ms (did not end), Mann-Whitney 8 against 1,500 values 2.7 ms; stability 144 new deterministic tests (31, 31 and 82) and two old pins moved to the SciPy and NumPy values; reliability 740 random Mann-Whitney cases, 829 Wilcoxon cases and 4,603 Fisher tables checked against SciPy 1.16.3 (worst relative difference 1e-14 for the first two and 2e-10 for Fisher), 256 Fisher tables against exact integers (subnormal p-values to 1 unit in the last place) and 13 tables with counts from 1e6 to 6e15 against a 50-digit oracle (worst 3e-12); security `bootstrap` is capped at 10,000,000 the `chiSquareTest` bootstrap at 200,000,000 draws, and `bootstrap` times the sample size at 20,000,000 (`kolmogorovSmirnovTest`), 100,000,000 (`shapiroWilkTest`) and 300,000,000 (`mannWhitneyTest`, pooled), and `fisherExact` rejects non-integer entries; maintainability the Mann-Whitney recurrence table and its 400-product limit are gone and one `_bootstrapCount` helper replaces five unchecked reads. Left: `quickSelect`, `minSelect` and `maxSelect` still have no defined result for NaN (not in the issue); `fisherExact` throws for a table that needs more than 400,000,000 walk steps (counts above about 1e14 in each cell). Clones before and after: 10 exact groups, 311 near pairs, none names a file of this change.
 - [x] **Pivot cutoffs (#1157, #1162, #1169, #1277, #1100, #1287, #1294).** `lup`, `linsolve`, `lusolve`, `rank`, `nullspace`, `inv`, `slu`, `owensT` and `quad` no longer judge a value against an absolute tolerance. Five-axis (2026-11-19): speed `rank` of a finite matrix decides by a pivoted QR and runs the SVD only near the cutoff, so one run of a random 100 x 100 matrix takes 9 ms and 200 x 200 takes 68 ms (the SVD alone: 139 ms and 1138 ms on the same loaded machine; gate `rank-vs-svd`, limit 0.25), `nintegrate(sin(1/x), 0, 1)` fell from 19 to 37 s to 0.25 s (`maxPanels`), the `lusolve` wall-clock gate passes (median 0.973, limit 1.2); stability 6 new test files (RED first, GREEN under `bun test` and `vitest`), `rank` and `nullspace` now agree on every tested matrix; reliability `functions` suite 10987 of 10989 passed, and the 2 timeouts under load pass alone, `compat` suite 356 passed; security no change; maintainability one helper `createNumberFieldOps` replaced two copies in `lup` and `qr` (clones before: 10 exact groups and 311 near pairs, after: 10 and 308, no pair names a file of this change). Fixer pass (2026-11-20): `lsolve`, `lsolveAll` and `usolveAll` treat only an exactly zero number diagonal as singular; `quad` refuses a `maxPanels` that is not a positive integer or `Infinity`; `owensT(h, 1)` matches `Phi(h) Phi(-h) / 2` to 1e-10 for `h` from 5 to 37 (#1294); `tTestPower` with `solveFor: 'nobs'` stops its bisection at convergence (70 steps, not 200), so one call takes 3 s, not 8 to 13 s, on a loaded machine; `functions` suite 11069 of 11069 passed (vitest, 8 shards), `compat` 356 passed, gates `lusolve` (median 1.047) and `rank-vs-svd` (median 0.093) pass; clones after: 10 exact groups and 307 near pairs, no pair names a file of the fixer pass. Left on purpose: `qrcpRankOf` keeps its own pivoted QR, because the `matrix` `columnPivotedQr` has no early stop and is 13 times slower than the whole `rank` call on a rank-2 200 x 200 matrix; the residue rule for a right side of an exactly zero diagonal in `lsolve` and `lsolveAll` is unchanged.
 - [ ] **Lower the limit of the A/B gate (1.25) from A/A ratios of the CI runner.** The limit of `tools/benchmark/ab` comes from three A/A sessions on a developer machine. One PR run on the runner (Node 22, R = 5) gave ratios of 0.988 to 1.025 for the gated cases, with A/A ratios of 0.956 to 1.005 and per-run ratios from 0.962 to 1.065. Collect the A/A ratios of the "Base-against-head perf gate" step from N more PR runs, then set the limit at the highest ratio plus a stated margin. Do not change the limit from local data.
 - [x] **Batch H2 (2026-11-20): #1022 `limit`, #1023 `taylor`, #1024 `symbolicIntegral`, `laplace` and `inverseLaplace`, #966 `solve` and `expand` follow-ups.** Open after the batch: (a) a quadratic with an irrational coefficient (`pi*x^2 - 1`) still takes its radical text from `quadraticRadicals`; (b) the sampling path of `limit` reads a pattern of samples at 1e-4 to 1e-10, so a slow convergence such as `x^0.001` gives its sample at 1e-10 (0.977), not 1. Five-axis (2026-11-20): speed: the numeric scan of `solve` on 1e6 intervals with 16000 local minima takes 5.4 s where it took 3.9 s (worst case, +36%), and `expand('(x+y+z+w)^900')` ends in 2 ms where it did not end in 180 s; `taylor` by jet arithmetic: `tan(x)` to order 9 in 1.1 ms (2749 ms with the symbolic pass, 39 ms on main), `x/(1-x-x^2)` to order 10 in 13 ms (4.2 to 5.8 s), `asin(x)` to order 7 in 1.7 ms (7.4 s), `exp(-x^2)` to order 8 in 0.8 ms (4.1 s); stability: 4 new test files (13, 9, 37 and 61 tests) with no wall-clock assertion; reliability: full `functions` suite 564 files and 11040 tests pass, compat 356, expression 2243 and workbook 380 pass (the worker-timeout test and the G29 packaging test time out under load and pass alone); security: `expand` refuses a power by its term count; maintainability: exact reading of coefficients lives in one module (`cas/exact-roots.ts`), and the fraction match of `coefficientTexts` is relative to the coefficient (a fixed floor wrote 1e-20 as `0/1`). Clones before: 10 exact groups and 311 near pairs. Clones after the fixes (new module `cas/taylor-jet.ts`): 10 and 311; no exact group or near pair names `cas/taylor-jet.ts`, `cas/exact-roots.ts` or `typed/cas.ts`. Left: `limit('x*log(x)', 'x', 0, 'right')` is -2.3e-9 (true 0) and `limit('sin(1/x)', 'x', 0, 'right')` is a number (no limit exists); the public `inverseLaplaceTransform('1/(s^2-1e-14)')` gives `t`, because its sampled table cannot separate the poles.
 - [x] **Signal batch K1 (#1145, #1153, #1147, #933).** `peakWidths`, `unwrapPhase`, the odd-length `fftshift`/`ifftshift`, the Matrix and degenerate input of `dct`, `idct`, `dst`, `idst`, `hilbertTransform`, `spectrogram`, `welchPSD` and `multiTaperPSD`, and the last bin of an odd frame in `welchPSD`/`bartlettPSD` (JavaScript path) now equal SciPy 1.16.3 or NumPy 2.3.5. The `welch_psd_f64` and `bartlett_psd_f64` kernels return an empty array for a frame that is not a power of two (the bridge sends them only a power-of-two frame). A window with no power (Hann of length 2) now throws `RangeError` in `welchPSD`, `periodogram`, `csd`, `coherence` and `spectrogram`; `multiTaperPSD` checks `nfft` and `K`; `fftshift`/`ifftshift` shift every axis; `unwrapPhase`, `medfilt` and `findPeaks` reject a Matrix (and `unwrapPhase` a nested array) by name; `peakWidths` of an `Int32Array` of peaks returns fractional widths. `docs/performance.md` has the measured FFT table against `fft.js` 4.0.4. Five-axis (2026-11-20, #1145 #1153 #1147 #933): speed `unwrapPhase` of 2000 alternating samples 2812 ms to 0.2 ms, and the FFT entry points measured at 2^16 and 2^20 (`tools/benchmark/functions/fft-entry-points.bench.mjs`); stability the oracle tests of `dogfood-1145`, `dogfood-1147` and `dogfood-1153` (103 tests) run under `bun test` and `vitest`, among them a 200,000-sample `unwrapPhase` cost test, two new kernel checks in `assembly/tests/signal.test.mjs`, the full `functions` suite under vitest in 6 shards (two timeouts on a host at 100% CPU, `sym3` 10,000 draws and `fft-twiddle-table` 2^20, files this batch does not touch; `sym3` passes with a 200 s limit and `fft-twiddle-table` passes alone) and a whole-suite `bun test` that stopped in its first chunk on `vi.resetModules is not a function` and `vi.stubGlobal is not a function` (vitest-only test APIs), so the 28 signal-related files ran under `bun test` instead (484 pass, 3 fail, each passing alone); reliability `typecheck` 47 of 47, `lint` zero warnings, `test:wasm`, both `wasm-integrity` tests and the bundle budget pass; security no change (the WASM manifest checks pass for the rebuilt binary); maintainability one `floatMod` and one `prominenceAndBases` replace three ad hoc loops, `interpolateCrossing` and `UNWRAP_SUBTRACT_LIMIT` are deleted. Left: `parallelFFT` is no faster than `fft.js` with a reused plan (2.0 to 2.6 times slower than that case); a plan cache for `fft` would need its own measurement. Clones (`repo-tools@2.6.1`, the command of `docs/roadmap/CLONES_REMAINING.md`): before 10 exact groups and 311 near pairs, after 10 and 312; the new pair is `dct` and `idct` in `functions/src/typed/signal.ts` (jStruct 0.615, in the 0.6 to 0.7 band): declined, because the two functions differ in the transform they compute and share only the argument check and the output loop shape.
 - [x] **Issue 376: quaternion module.** Part 1 (2026-11-10): the 12 functions are in `functions/src/geometry/quaternion.ts` with the convention stated once and five behaviour fixes (non-unit input, gimbal lock, zero input). Part 2: add `quaternionToAxisAngle`, `quaternionFromRotationMatrix` and `quaternionFromEuler`, then close the issue. Five-axis (2026-11-10): speed not measured (no hot path changed); stability 44 new deterministic tests; reliability full `functions` suite 7759 passed; security no change; maintainability two helper sets and two files became one module. Clones after: 12 exact groups, 301 near pairs, none names a file of this change; the count before was not taken.
-- [x] **B1: `sqrtm`, the Schur deflation test and `matrixLogm` (#1158, #1163, #1170, #1171, #1174).** The deflation test of `schur.ts` also reads the superdiagonal entry, so `matrixSqrtm` and `matrixLogm` keep a 2x2 block with complex eigenvalues, and `matrixLogm` returns the real principal logarithm of such a matrix. `matrixLogm` confirms a small eigenvalue on a second Schur form, so a singular matrix at a large scale throws. `sqrtm` keeps a result only when it squares back to the matrix, and takes a scaled run or the Schur method when Denman-Beavers does not give a root. Five-axis (2026-11-20): speed `matrixLogm` of a matrix of size 100 from 13.1 s to 0.3 s (one Padé elimination for each node, not for each column; results identical); the added cost is one O(n^3) residual check in `sqrtm`, and a second Schur form in `matrixLogm` only for an eigenvalue or a complex pair at most 1e-8 of the largest diagonal entry; stability the new tests use fixed data and a fixed generator; reliability 4 new test files (matrix package 1528 pass, linalg 6 pass, the focused `functions` list 144 pass), 0 of 500 singular matrices accepted by `matrixLogm`, 0 of 280 graded matrices changed; security no change; maintainability one deflation test (`negligibleSubdiagonal`) for Schur, `sqrtm` and `logm`, and `relativeDifference` moved to `common.ts`. Left: `complexEigs` in `functions` has its own deflation test; the Denman-Beavers loop still spends 1000 iterations on a large matrix before the scaled run; a matrix with a NaN or infinite entry keeps the unchecked result; 20 of 2,000 ill-conditioned test matrices that `matrixLogm` returned now throw (limit 1e-3); a matrix with a complex pair and an eigenvalue below 1e-8 of the scale returns a value with an error up to 2.6e-4 against SciPy (conditioning). Clones: 10 exact groups and 311 near pairs before and after.
+- [x] **B1: `sqrtm`, the Schur deflation test and `matrixLogm` (#1158, #1163, #1170, #1171, #1174).** The deflation test of `schur.ts` also reads the superdiagonal entry, so `matrixSqrtm` and `matrixLogm` keep a 2x2 block with complex eigenvalues, and `matrixLogm` returns the real principal logarithm of such a matrix. `matrixLogm` confirms a small eigenvalue on a second Schur form, so a singular matrix at a large scale throws. `sqrtm` keeps a result only when it squares back to the matrix, and takes a scaled run or the Schur method when Denman-Beavers does not give a root. Five-axis (2026-11-20): speed `matrixLogm` of a matrix of size 100 from 13.1 s to 0.3 s (one PadÃ© elimination for each node, not for each column; results identical); the added cost is one O(n^3) residual check in `sqrtm`, and a second Schur form in `matrixLogm` only for an eigenvalue or a complex pair at most 1e-8 of the largest diagonal entry; stability the new tests use fixed data and a fixed generator; reliability 4 new test files (matrix package 1528 pass, linalg 6 pass, the focused `functions` list 144 pass), 0 of 500 singular matrices accepted by `matrixLogm`, 0 of 280 graded matrices changed; security no change; maintainability one deflation test (`negligibleSubdiagonal`) for Schur, `sqrtm` and `logm`, and `relativeDifference` moved to `common.ts`. Left: `complexEigs` in `functions` has its own deflation test; the Denman-Beavers loop still spends 1000 iterations on a large matrix before the scaled run; a matrix with a NaN or infinite entry keeps the unchecked result; 20 of 2,000 ill-conditioned test matrices that `matrixLogm` returned now throw (limit 1e-3); a matrix with a complex pair and an eigenvalue below 1e-8 of the scale returns a value with an error up to 2.6e-4 against SciPy (conditioning). Clones: 10 exact groups and 311 near pairs before and after.
 - [x] **Batch J1: `quantileSeq` (#1130, #1131, #1005).** BigNumber, Fraction and Unit data and a BigNumber probability use the NumPy method through one plan; every dimension form takes a method and an options object (also in the expression language); a NaN probability gives NaN; an infinite end or an overflowing difference follows one blend rule; one probability on 1e6 numbers takes 37 ms (was 1685 ms; `median` 25 ms). Five-axis (2026-11-19): speed `quantileSeq(a, 0.9)` on 1e6 numbers 1685 ms to 37 ms, gate `quantile-vs-median` (limit 2, measured median ratio 1.38) in `tools/test/wall-clock-gates.json`; stability new tests pin the unsorted path against the sorted path on 200 random samples x 13 methods and a sort-call counter replaces a timing test; reliability a BigNumber probability no longer reads a method as `linear`, and a NaN probability no longer returns `undefined`; security no change; maintainability one plan for every type replaced two code paths and a second mode switch, and the option parser is one function (`parseQuantileThirdArg`). Left: the sort threshold of 24 probabilities and the timings come from two sessions on a loaded machine (the break-even is 12 to 20 probabilities, so 24 is within 1.9x of the best value); the gate headroom is 1.45x (limit 2; 12 of 12 runs passed on a 12-core machine, none on the 2-core runner), so it fails for a sort (ratio near 40) and cannot see a slowdown below 1.45x. The selection from numbers (`quickSelectInPlace`, shared by `quantileSeq`, `median`, `quickSelect`, `medianSelect`, `minSelect` and `maxSelect`) uses a pseudo-random pivot above 64 values and a pass budget (introselect), so no number input costs more than O(n log n); a work-count test and the gate `quantile-rotated-vs-random` pin it. Clones (2026-11-20, repo-tools 2.6.1, one method before and after): exact groups 10 to 10 (21 units), near pairs 311 to 310 (the copy of the selection in `typed/statistics.ts` is gone), none names a file of this change. In the same batch (#1292, #1293): `quantileSeq` and `median` select with one exact order (`exactOrder`), so BigNumber data within `relTol` no longer gives an order-dependent result, and `partitionSelect` uses a three-way partition, so equal values take one pass (was one pass per value; 2000 equal BigNumbers took 8.2 s).
 - [x] **Batch J3: subnormal squares, distribution conventions, statistics overloads (#1280, #940, #964).** A statistic of data whose squares are subnormal (`std([1e-160, 3e-160])`, error 5.6e-6) or overflow (Infinity) keeps every digit: one core helper set (`SQUARES_SAFE_MIN`, `ROOT_SAFE_MIN`, `powerOfTwoBelow`, `powerOfTwoScaleOf`, `scaleForVariance`, `divideByScale`, `stdFromSquaredDeviations`) rescales by an exact power of 2 only when the squares leave the safe window, and ordinary data keep the plain path bit for bit. The distribution constructors throw for an argument that they would ignore (`gammaDist(2, 2, { scale: 2 })` gave the rate distribution), and `docs/advanced.md` has the SciPy table. `median`, `mode` and `mad` have exact public types, `mode` of a Matrix in the list throws a `TypeError`, and `toSamples` rejects an array entry with no numeric reading (`''`, `' '`, `true` and `null` keep their reading 0, 0, 1, 0) (NaN bins in `parallelFFT`; the same defect in `dct`, `dst`, `hilbertTransform`, `polymul`, `newtonInterp` and `polyFit`). Five-axis (2026-11-21): speed the scaled path runs only for data outside the safe window, and the checked copy of `toSamples` costs nothing measurable: 5.51 ms against 5.60 ms for `new Float64Array(arr)` on 2^20 numbers (median of 75 runs), `parallelFFT` of 2^16 numbers 6.9 to 8.2 ms (was 8.5 to 14.5 ms in the main checkout, three runs each) and `dct` of 256 numbers 1.7 to 2.0 ms (was 2.1 to 2.6 ms); stability 89 new tests in four packages pin the 1280 census (every site within 1.6e-16 of the scaled baseline, was 5.7e-6 to NaN and Infinity), a parity test pins the worker-pool copies (`_WORKER_SQUARES_SAFE_MIN`, `_workerPowerOfTwoBelow`) against core, and the full functions suite (13266 tests in 8 vitest shards) passes; reliability a nested array, an object or `undefined` in sample data now throws instead of giving NaN, and a BigNumber, a Fraction and a numeric string still convert (#1042); security no change; maintainability the moment sums of `describe` and `dagostino` are one function (`utils/deviation-sums.ts`), the `det` special case of the overload generator is the manifest field `leadingOverloads`, and the median, mode and mad overloads read the readonly forms. Left: the class census still has OPEN sites (`regularized-regression` 1e-15 absolute threshold, `monte-carlo`, `propagate-uncertainty`, `gaussian-process`, the `fit-scalar` normal equations, `reflectVector` and `projectVector`, and the log term of `bartlett` that cancels); `P_NORM_SUM_MIN` and `SUM_SQ_MIN` are not yet `SQUARES_SAFE_MIN`; the free-function argument counts of the distribution functions stay (#1286); `gammaDist` with a BigNumber parameter is #1360; compat `std(matrix, dim)` returns an Array, not a DenseMatrix; the other `unknown` returns stay open in #1359 (`matrix`, `sparse` and `bignumber` now have declared types: `BridgeMatrix`, `MatrixValue`); `distance2D` and `distance3D` stay two unrolled kernels (one near pair, jStruct 0.739). Clones (2026-11-21, repo-tools 2.6.1, one method before and after): exact groups 11 to 11 (23 units), near pairs 298 to 298 at the final head (the one new pair `distance2D` ~ `distance3D` is declined: two fixed-size kernels; the three copies of the correlation-sum test are one core helper, `squareSumsKeepDigits`).
-- [x] UPT integration gaps (`docs/archive/plans/2026-11-05-upt-integration-gaps.md`): one task per PR in the plan's order (MT-1 … MT-10, D1, D4–D7), PRs #607–#622. MT-5 and MT-7 are not implemented (spec §4.10, §4.8).
+- [x] UPT integration gaps (`docs/archive/plans/2026-11-05-upt-integration-gaps.md`): one task per PR in the plan's order (MT-1 â€¦ MT-10, D1, D4â€“D7), PRs #607â€“#622. MT-5 and MT-7 are not implemented (spec Â§4.10, Â§4.8).
 
 - [x] **`turbo run typecheck` races the builds it reads, and a failed run leaves a cleaned `dist/` behind.** `typecheck` depends on `^build` only, but
       `expression`'s `tsc -p tsconfig.test.json` includes `../functions/src/**`, which imports the built `.d.ts` of `matrix`, `functions` and
@@ -64,7 +62,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
       condition. **Until Dependabot's bun reads lockfileVersion 2, a dependency bump here is a HUMAN action:**
       `bun outdated`, then `bun update <pkg>`, then commit the regenerated `bun.lock`. Security ALERTS still fire
       (dependency-graph based), so the repo still reports vulnerabilities - nothing proposes the fix.
-- [x] **(Closed 2026-11-04: ported `tools/create-dependency-graph` to js-yaml 5 — named `dump` import, `quotingType` → `quoteStyle` — and raised the override to `^5.5.0` in the same commit; `@types/js-yaml` dropped because v5 ships its own declarations.) `js-yaml` is pinned to 4.x by the root `overrides` floor, and the Dependabot ignore that recorded this is
+- [x] **(Closed 2026-11-04: ported `tools/create-dependency-graph` to js-yaml 5 â€” named `dump` import, `quotingType` â†’ `quoteStyle` â€” and raised the override to `^5.5.0` in the same commit; `@types/js-yaml` dropped because v5 ships its own declarations.) `js-yaml` is pinned to 4.x by the root `overrides` floor, and the Dependabot ignore that recorded this is
       gone with the npm entry - so the fact is recorded HERE instead.** `overrides.js-yaml: ^4.3.0` silently clamps
       any 5.x bump of the root devDependency back to 4.x, which is how #275 left the root manifest claiming ^5.4.1
       while 4.3.2 was installed. `tools/create-dependency-graph` (its only importer) and `@types/js-yaml@4` are both
@@ -105,16 +103,16 @@ Newest/most-actionable first. Detailed history for each area is in its section b
 >       JS path would help every consumer, not only those who call `loadWasm()`. Re-measure with
 >       `node tools/benchmark/wasm/run-node.mjs opt-in` (interleaved tiers, control case) before and after.
 
-> ## Bun migration — later phases (tracked here from 2026-09-18; Phase 1 = PR #274)
+> ## Bun migration â€” later phases (tracked here from 2026-09-18; Phase 1 = PR #274)
 >
-> - [ ] **Phase 2 — replace vitest with `bun test`.**
->   - [x] **2a — assessment + pilot** (branch `bun-phase2a`, PR not merged): `trigonometry` and
+> - [ ] **Phase 2 â€” replace vitest with `bun test`.**
+>   - [x] **2a â€” assessment + pilot** (branch `bun-phase2a`, PR not merged): `trigonometry` and
 >         `statistics` now run `bun test`. Same tests, same counts (1 -> 1, 6 -> 6); the full CI gate
 >         is green. The `vitest` import specifier is kept: `bun test` resolves it to `bun:test`, so
 >         `vitest.config.ts`, the root aggregate run and `test:coverage` keep working unchanged.
->   - [x] **2b — the other 8 drop-in facade packages** (merged in #281) (`arithmetic`, `ast`, `evaluator`, `linalg`,
+>   - [x] **2b â€” the other 8 drop-in facade packages** (merged in #281) (`arithmetic`, `ast`, `evaluator`, `linalg`,
 >         `numbers`, `parser`, `signal`, `units`): one-line `test` script change each.
->   - [x] **2c — the plain-vitest packages** (branch `bun-phase2c`, PR not merged): six of the seven
+>   - [x] **2c â€” the plain-vitest packages** (branch `bun-phase2c`, PR not merged): six of the seven
 >         now run `bun test --isolate --timeout 30000`. Same tests, same counts (autograd 259 -> 259,
 >         compat 165 -> 165, expression 1949 -> 1949, tensor 390 -> 390, workbook 337 -> 337,
 >         typed-function 55 -> 55); the full CI gate is green. All seven vitest configs set 30 s (none
@@ -123,20 +121,20 @@ Newest/most-actionable first. Detailed history for each area is in its section b
 >         (`addConversion` run twice) failed without it. `workbook` has a `bunfig.toml` `[test] preload`
 >         that supplies `__PKG_VERSION__` (Bun reads `bunfig.toml` from the working directory only,
 >         not the repo root).
->   - [x] **2c follow-up — `packages/workerpool` stays on vitest.** Its suites dispatch to real
+>   - [x] **2c follow-up â€” `packages/workerpool` stays on vitest.** Its suites dispatch to real
 >         workers, and the `workerpool` library never answers under Bun 1.4.2 (`workerType` `thread`
 >         and `process` both hang; the same probe passes under Node). 20 tests timed out at 30 s each
 >         and none passed. Revisit when Bun's `worker_threads` / `child_process` fixes land, or when
 >         `workerpool` is replaced.
 >         **Closed by `fix/bun-workers`:** root cause found (see the 2d follow-up); 87 -> 87 under `bun test`.
->   - [x] **2d — the packages that use `vi.*` mocks** (branch `chore/bun-phase-2d`): `core` and `gpu`
+>   - [x] **2d â€” the packages that use `vi.*` mocks** (branch `chore/bun-phase-2d`): `core` and `gpu`
 >         now run `bun test --isolate --timeout 30000`. Same counts (core 811 -> 811, gpu 26 -> 26).
 >         `core` has a `bunfig.toml` `[test] preload` for `__PKG_VERSION__`. `gpu` replaces
 >         `vi.stubGlobal`/`vi.unstubAllGlobals` (absent in Bun 1.4.2) with a local helper that has
 >         vitest's semantics. `core` wraps two `Fraction` values in `Number()`, because Bun's
 >         `toBeCloseTo` rejects a non-number and vitest coerces it.
 
-- [x] **2d follow-up — `functions`, `matrix` and `parallel` stay on vitest.** Their suites dispatch
+- [x] **2d follow-up â€” `functions`, `matrix` and `parallel` stay on vitest.** Their suites dispatch
       to real workers, which never answer under Bun 1.4.2 (as for `workerpool`): `functions` 16
       worker tests time out, `matrix` `ParallelBackend` times out and the module mock of
       `@danielsimonjr/mathts-parallel` does not intercept, `parallel` `ComputePool` hangs.
@@ -145,12 +143,12 @@ Newest/most-actionable first. Detailed history for each area is in its section b
       delivers `worker.postMessage` only to `parentPort`. `packages/workerpool/src/bun-worker-bridge.ts`
       makes workerpool take its Node branch. `matrix`, `parallel` and `workerpool` now run `bun test`
       with the same counts (matrix 915 + 4 skip, parallel 435, workerpool 87); see CHANGELOG.
-- [ ] **2d follow-up — `functions` stays on vitest: Bun 1.4.2 segfaults.** Under
+- [ ] **2d follow-up â€” `functions` stays on vitest: Bun 1.4.2 segfaults.** Under
       `bun test --isolate --timeout 30000` the counts are identical (4874 pass + 94 skip, 290 files),
       but about 1 full run in 5 ends in `panic(main thread): Segmentation fault at address 0x8`. It
       also crashes in runs that spawn no worker, and with `--parallel`. Switch the `test` script when
       a Bun release fixes it (re-measure: 10 clean full runs).
-- [x] **2e — `plot`** (`toMatchSnapshot` in `golden-svg.test.ts`: Bun writes its own snapshot
+- [x] **2e â€” `plot`** (`toMatchSnapshot` in `golden-svg.test.ts`: Bun writes its own snapshot
 
 >         format, so regenerate and review the goldens) and the **root aggregate**, coverage
 >         (`@vitest/coverage-v8` -> `bun test --coverage`), the `test:bench` config and the browser
@@ -160,195 +158,195 @@ Newest/most-actionable first. Detailed history for each area is in its section b
 >         `Math.sin` differs by 1 ulp and reorders two tied quads in the `surface` golden (see
 >         CHANGELOG). `test:bench` and browser stay on vitest.
 >
-> - [x] **2e follow-up — `plot` on `bun test`.** Tie-tolerant depth sort with a face-index key in
+> - [x] **2e follow-up â€” `plot` on `bun test`.** Tie-tolerant depth sort with a face-index key in
 >       `plot/src/three/surface.ts`; the `surface` golden is now the same under Node and Bun (see CHANGELOG).
 >
-> - [x] **Phase 3 — force Bun as the process runtime** (`[run].bun = true` in `bunfig.toml`). Blocked by
+> - [x] **Phase 3 â€” force Bun as the process runtime** (`[run].bun = true` in `bunfig.toml`). Blocked by
 >       `asc` (AssemblyScript) and every `node tools/*.mjs` script: verify each under the Bun runtime.
 >       **Done (branch `chore/bun-phase-3`):** `asc` wasm byte-identical under both runtimes; see CHANGELOG.
-> - [x] **Phase 4 — drop the Node requirement** (`engines.node`, the CI Node matrix and setup-node)
+> - [x] **Phase 4 â€” drop the Node requirement** (`engines.node`, the CI Node matrix and setup-node)
 >       where nothing needs it. Consumers of the published packages still run Node: keep the Node matrix
 >       for a smoke test of the built `dist`, and drop it only for the toolchain. _Done in PR #288._
 >
-> ## 🎉 BACKLOG BURN-DOWN SWEEP — 2026-07-18/19 (13 items, 9 releases, all oracle-pinned)
+> ## ðŸŽ‰ BACKLOG BURN-DOWN SWEEP â€” 2026-07-18/19 (13 items, 9 releases, all oracle-pinned)
 >
 > Quick-win + medium + large-tractable tiers all driven to released. **Releases:** functions@0.43.3
-> (CODATA-2022 constants) → 0.44.0 (exact Parks–McClellan `remez` [breaking convention] + `buttord`
-> bandpass) → matrix@0.7.0 + functions@0.45.0 (`luSolve` + `solveODE` events) → 0.46.0 (sparse `svds`,
-> ILU/IC preconditioners, O(k²) `minres`, `qz` throw fixed) → 0.47.0 (GP regression + Dirichlet/Wishart) →
+> (CODATA-2022 constants) â†’ 0.44.0 (exact Parksâ€“McClellan `remez` [breaking convention] + `buttord`
+> bandpass) â†’ matrix@0.7.0 + functions@0.45.0 (`luSolve` + `solveODE` events) â†’ 0.46.0 (sparse `svds`,
+> ILU/IC preconditioners, O(kÂ²) `minres`, `qz` throw fixed) â†’ 0.47.0 (GP regression + Dirichlet/Wishart) â†’
 > 0.48.0 (CAS: real `casExpand`/`casFactor`, multivariate `expand`/`factor`, partial-frac + by-parts
-> integration) → 0.49.0 (special fns: Riemann–Siegel Z, Lerch Φ, parabolic-cylinder, Coulomb F) → 0.50.0
-> (computational-geometry engine: hull/Delaunay/Voronoi/sphericalVoronoi/alphaShape) → 0.51.0 (BDF + Radau
+> integration) â†’ 0.49.0 (special fns: Riemannâ€“Siegel Z, Lerch Î¦, parabolic-cylinder, Coulomb F) â†’ 0.50.0
+> (computational-geometry engine: hull/Delaunay/Voronoi/sphericalVoronoi/alphaShape) â†’ 0.51.0 (BDF + Radau
 > stiff solvers + adaptive `solveODESystem`). Plus infra: census-gate wiring fix, orphan/dead-copy cleanup.
-> **Verify-before-building paid off** — WASM-FFT kept-on-merit (tested, not dead), care/dare eigenvector
+> **Verify-before-building paid off** â€” WASM-FFT kept-on-merit (tested, not dead), care/dare eigenvector
 > routing measured _worse_ (declined), qz's real bug was a throw (not eigen-routing), WS-2 already done.
 > **Surfaced for future** (scoped designs recorded): full multivariate factorization (Wang/Zassenhaus),
 > Risch integration, coulombG/Mathieu/spheroidal, halfspace/n-D vertex enumeration, general PDE-MOL/DAE/DDE.
-> **⑭ GUI epic remains — DESIGN-GATED** (the user's call): backend contract (`--expect-hash`, event streaming,
+> **â‘­ GUI epic remains â€” DESIGN-GATED** (the user's call): backend contract (`--expect-hash`, event streaming,
 > multi-doc serve, SVG typesetting) is tractable-autonomous; the UI layer (interactive charts framework +
 > Electron shell) needs a brainstorming/design pass before build.
 >
-> ## 🎉 A-LIST BURN-DOWN — 2026-07-19 (#1–#6 released, functions@0.52.0 → 0.57.0)
+> ## ðŸŽ‰ A-LIST BURN-DOWN â€” 2026-07-19 (#1â€“#6 released, functions@0.52.0 â†’ 0.57.0)
 >
 > The "surfaced for future" items above were then executed in ranked order. **Releases:** functions@0.52.0
-> (irregular Coulomb wave `coulombG`/`coulombFG`) → 0.53.0 (`solveParabolicPDE`, MOL + BDF) → 0.54.0
-> (`solveDAE`, index-1 via BDF + coupled Newton) → 0.55.0 (`solveDDE`, method of steps + BS23) → 0.56.0
-> (Mathieu `mathieuA/B/Ce/Se` via symmetric tridiagonal eigenproblem) → 0.57.0 (`halfspaceIntersection`,
+> (irregular Coulomb wave `coulombG`/`coulombFG`) â†’ 0.53.0 (`solveParabolicPDE`, MOL + BDF) â†’ 0.54.0
+> (`solveDAE`, index-1 via BDF + coupled Newton) â†’ 0.55.0 (`solveDDE`, method of steps + BS23) â†’ 0.56.0
+> (Mathieu `mathieuA/B/Ce/Se` via symmetric tridiagonal eigenproblem) â†’ 0.57.0 (`halfspaceIntersection`,
 > polytope vertex enumeration via the dual-hull route). All oracle-pinned (scipy / mpmath / closed forms).
 >
-> **#6's review caught two Critical scale-invariance bugs before ship** — absolute epsilons on
+> **#6's review caught two Critical scale-invariance bugs before ship** â€” absolute epsilons on
 > scale-dependent geometric quantities; row-scaling by `1e-8` (a semantic no-op) silently returned an
 > EMPTY vertex list, and a side-2000 cube threw false `unbounded`. All 14 original fixtures used O(1)
 > coordinates and were structurally blind to both. Fixed at root (normalise the cloud, divide by facet
 > extent, Hadamard bound, relative dedup) + 7 cross-scale regression tests. See memory
 > `feedback-relative-epsilons-for-scale-dependent-quantities`.
 >
-> **A-list remainder — the two genuinely large efforts left:**
+> **A-list remainder â€” the two genuinely large efforts left:**
 >
-> - ✅ **#7 polynomial factorization over ℤ/ℚ — COMPLETE (both layers).** **Layer 1** (univariate,
+> - âœ… **#7 polynomial factorization over â„¤/â„š â€” COMPLETE (both layers).** **Layer 1** (univariate,
 >   Zassenhaus) shipped **functions@0.58.0**; **Layer 2** (multivariate, **Kronecker substitution**)
->   shipped **functions@0.59.0** (2026-07-20). `factor`/`casFactor` now factor any integer polynomial —
->   uni- or multivariate — completely into irreducibles over ℤ/ℚ. bigint engine
+>   shipped **functions@0.59.0** (2026-07-20). `factor`/`casFactor` now factor any integer polynomial â€”
+>   uni- or multivariate â€” completely into irreducibles over â„¤/â„š. bigint engine
 >   `functions/src/typed/factorization/`; sympy-oracle-pinned (Layer 2: 320-case adversarial review, 0
 >   soundness failures); 346-test regression preserved on both. ADR: Kronecker chosen over Wang/EEZ for
 >   v1 (reuses Layer 1, no multivariate-Hensel risk); **Wang/EEZ is the documented future performance
->   upgrade** for very-high-degree many-variable inputs (§5b of the spec). Spec:
+>   upgrade** for very-high-degree many-variable inputs (Â§5b of the spec). Spec:
 >   `docs/superpowers/specs/2026-07-20-multivariate-factorization-design.md`; plans:
 >   `docs/archive/plans/2026-07-20-factorization-layer1-univariate.md` +
->   `…-layer2-multivariate-kronecker.md`.
-> - ✅ **#8 Risch integration — COMPLETE (Layers 1–3).** Layer 1 @0.60.0, Layer 2 @0.61.0,
->   **Layer 3 SHIPPED 2026-08-30** (`functions/src/cas/layer3.ts`): Hermite + Rothstein–Trager /
->   residue formula for deg-≥3 irreducibles and repeated pos-disc quadratics. Differentiation-verified.
+>   `â€¦-layer2-multivariate-kronecker.md`.
+> - âœ… **#8 Risch integration â€” COMPLETE (Layers 1â€“3).** Layer 1 @0.60.0, Layer 2 @0.61.0,
+>   **Layer 3 SHIPPED 2026-08-30** (`functions/src/cas/layer3.ts`): Hermite + Rothsteinâ€“Trager /
+>   residue formula for deg-â‰¥3 irreducibles and repeated pos-disc quadratics. Differentiation-verified.
 >   Nested non-elementary transcendental towers still return the marker (honest decision, not a gap).
->   Also `1/(x log x) → log(log x)`.
-> - ✅ **#9 spheroidal wave functions — SHIPPED 2026-08-30.** Prolate `λ_mn(c)`, `S_mn(c, η)`,
->   `R_mn^{(1)}(c, ξ)` via the associated-Legendre expansion (Flammer/Hodge). `c=0` recovers Ferrers
+>   Also `1/(x log x) â†’ log(log x)`.
+> - âœ… **#9 spheroidal wave functions â€” SHIPPED 2026-08-30.** Prolate `Î»_mn(c)`, `S_mn(c, Î·)`,
+>   `R_mn^{(1)}(c, Î¾)` via the associated-Legendre expansion (Flammer/Hodge). `c=0` recovers Ferrers
 >   `P_n^m`. Exports: `spheroidalLambda` / `spheroidalAngular` / `spheroidalRadial` / `ferrersP`.
 >
 > **Release-record note (verified 2026-07-19):** this repo publishes via Changesets to npm and does **not**
-> carry git tags for these releases — `git ls-remote --tags` shows nothing newer than `mathts-tensor-v0.1.0`
+> carry git tags for these releases â€” `git ls-remote --tags` shows nothing newer than `mathts-tensor-v0.1.0`
 > / `security-2026-05-01`. **npm is the release record**, not `git describe`. Backfilling tags across the
 > sweep is an open option, not a done thing.
 >
-> **Blocked on Daniel (not on the agent):** fork publishes (typed-function alpha.3 / workerpool 10.2.1) ·
-> #27 fork first-party integration · NPM_TOKEN/OIDC · wiring `docs:functions:check` into CI ·
+> **Blocked on Daniel (not on the agent):** fork publishes (typed-function alpha.3 / workerpool 10.2.1) Â·
+> #27 fork first-party integration Â· NPM_TOKEN/OIDC Â· wiring `docs:functions:check` into CI Â·
 > the factory-layer-collapse ADR.
 
-- [x] **CDG complete file census + build-root regression fix (2026-07-18)** — `tools/create-dependency-graph`
+- [x] **CDG complete file census + build-root regression fix (2026-07-18)** â€” `tools/create-dependency-graph`
       now emits a **complete file inventory** (`docs/Architecture/FILE_INVENTORY.md` + `file-inventory.json`):
-      EVERY tracked `.ts` in the repo — package `src/`+`tests/`, repo-root `tests/`, `tools/`, `*.config.ts`,
-      `examples/`, `docs/` — tagged `reachable`/`build-entry`/`test-only`/`orphan`/`test`/`tool`/`config`/`example`
+      EVERY tracked `.ts` in the repo â€” package `src/`+`tests/`, repo-root `tests/`, `tools/`, `*.config.ts`,
+      `examples/`, `docs/` â€” tagged `reachable`/`build-entry`/`test-only`/`orphan`/`test`/`tool`/`config`/`example`
       (census: **1705 files** == git-tracked `.ts`; = 1091 src + 550 test + 25 tool + 29 config + 10 example). The
       **self-check gate** (`verifyFileCensus`) uses a MAXIMAL location-agnostic repo walk as ground truth (broader
       than the census's enumerated discovery) + a standing no-regen `npm run check:file-census`; hard-fails on any
-      unaccounted disk file or orphan. Proven both probe classes (in-scope src orphan → docs:deps FAIL; root-test
-      out-of-scope → check:file-census FAIL; both PASS once deleted). **Defect fixed on re-review:** first cut
-      scoped census AND gate per-package, so the gate shared the blind spot and missed 11 repo-root tests — now
+      unaccounted disk file or orphan. Proven both probe classes (in-scope src orphan â†’ docs:deps FAIL; root-test
+      out-of-scope â†’ check:file-census FAIL; both PASS once deleted). **Defect fixed on re-review:** first cut
+      scoped census AND gate per-package, so the gate shared the blind spot and missed 11 repo-root tests â€” now
       maximal walk == census (1705). Also fixed a **build-root regression**: config-driven `tsup.config.ts` entries
       (`plot/src/render-file.ts`, `workbook/src/run-worker.ts`) were dropped from the module graph after those
-      packages moved entries out of the build-script string; CDG now reads `tsup.config.ts`'s `entry:[…]` (module
-      total 1086→**1088**, orphaned 1→0). Gates: cycles 0, browser-safety clean, `check:duplicates:fast` 0, eslint clean.
-- [x] **Post-dedup file hygiene + regression fix (2026-07-18)** — finished the dedup's file-level cleanup (the
+      packages moved entries out of the build-script string; CDG now reads `tsup.config.ts`'s `entry:[â€¦]` (module
+      total 1086â†’**1088**, orphaned 1â†’0). Gates: cycles 0, browser-safety clean, `check:duplicates:fast` 0, eslint clean.
+- [x] **Post-dedup file hygiene + regression fix (2026-07-18)** â€” finished the dedup's file-level cleanup (the
       symbol count was 0, but orphaned FILES remained; closes the Bucket-B "natural next slice" notes below):
-      **(a) orphans deleted** — `expression`/`functions` `error/MathjsError.ts` (canonical in `core`, reachable from
-      nothing). **(b) dead-ship leftovers retired** — `expression/src/utils/switch.ts` + the `expression`/`functions`
+      **(a) orphans deleted** â€” `expression`/`functions` `error/MathjsError.ts` (canonical in `core`, reachable from
+      nothing). **(b) dead-ship leftovers retired** â€” `expression/src/utils/switch.ts` + the `expression`/`functions`
       `utils/bignumber/formatter.ts` re-export shims (runtime already on `core`), with **36 tests migrated to
-      `core`** (`core/tests/{switch,bignumber-formatter}.test.ts`, 8+28 — no coverage lost) and the moot equivalence
+      `core`** (`core/tests/{switch,bignumber-formatter}.test.ts`, 8+28 â€” no coverage lost) and the moot equivalence
       guards retired; `expression/src/error/DimensionError.ts` **kept** (a frozen slice-2 fixture consumes it).
-      **(c) dedup-CAUSED regression fixed** — the matrix-domain slice deleted `cond` from `functions/src/typed/numeric.ts`
+      **(c) dedup-CAUSED regression fixed** â€” the matrix-domain slice deleted `cond` from `functions/src/typed/numeric.ts`
       but `cov-numeric.test.ts` imported it by source path (the "no caller" check misses test imports); removed the 3
       obsolete tests (public SVD `cond` is oracle-pinned in `gap-matrix-domain-dedup-parity.test.ts`). Lesson:
-      [[feedback-dont-auto-delete-coherent-api]] corollary — grep TESTS before deleting a "dead" symbol. Test-only
-      dormant 7→4; orphaned 0.
-- [x] **`VERSION` constant derived from `package.json` — RELEASED core@0.13.1/plot@0.3.30/workbook@0.3.4 (2026-07-18).**
+      [[feedback-dont-auto-delete-coherent-api]] corollary â€” grep TESTS before deleting a "dead" symbol. Test-only
+      dormant 7â†’4; orphaned 0.
+- [x] **`VERSION` constant derived from `package.json` â€” RELEASED core@0.13.1/plot@0.3.30/workbook@0.3.4 (2026-07-18).**
       The exported `VERSION` was a hardcoded literal Changesets never bumped, so it drifted (core `0.1.0`, plot `0.2.0`,
       workbook `0.1.0`); `mtsw version` printed `0.1.0` not `0.3.3`. Root-caused (not re-hardcoded): injected at build
       from each package's own `package.json` via a per-package `tsup.config.ts` `define` (mirrored into `vitest.config.ts`
       since tests import source); the `core/tests/version.test.ts` literal that ENCODED the drift now pins `package.json`.
       Verified built dist tracks the bump; can't drift again. (This is what surfaced the tsup.config build-root regression above.)
-- [x] **Docs expansion (2026-07-18)** — new `docs/Architecture/COMPONENTS.md` (per-package component reference, all 24
-      packages, MemoryJS style); `docs/Architecture/API.md` 456→**1088 lines** (verified method-level signatures for
+- [x] **Docs expansion (2026-07-18)** â€” new `docs/Architecture/COMPONENTS.md` (per-package component reference, all 24
+      packages, MemoryJS style); `docs/Architecture/API.md` 456â†’**1088 lines** (verified method-level signatures for
       every package, extracted from built `.d.ts`); **6 new `docs/api/`** references (gpu/tensor/autograd/expression/
-      workbook/plot) + README index; ARCHITECTURE.md §6b + CLAUDE.md WASM-security-invariant pointer synced to the
+      workbook/plot) + README index; ARCHITECTURE.md Â§6b + CLAUDE.md WASM-security-invariant pointer synced to the
       `core/src/platform/wasm-loader.ts` consolidation. Generator-owned export-index untouched (`docs:functions:check` green).
 
-### 🗺️ Oracle Gap Roadmap (comprehensive functionality + accuracy sweep vs numpy/scipy/mpmath/MATLAB/Mathematica)
+### ðŸ—ºï¸ Oracle Gap Roadmap (comprehensive functionality + accuracy sweep vs numpy/scipy/mpmath/MATLAB/Mathematica)
 
 Full inventory: [`docs/roadmap/ORACLE_GAP_INVENTORY_2026-07-15.md`](docs/roadmap/ORACLE_GAP_INVENTORY_2026-07-15.md)
 (7 parallel domain surveys, all gaps probed against live oracles). Executed autonomously per-phase,
 oracle-pinned, subagent-driven. Phase plan:
 
-- [x] **Phase 0 — Correctness & honesty — ✅ RELEASED `functions@0.28.0`** (2026-07-15; +patch cascade
+- [x] **Phase 0 â€” Correctness & honesty â€” âœ… RELEASED `functions@0.28.0`** (2026-07-15; +patch cascade
       compat/statistics/plot/signal/arithmetic/trigonometry). 9 tasks, subagent-driven, oracle-pinned,
-      verified in the published tarball from a clean install: `invmod` throw → fixed · `lambertW` W₋₁
-      branch implemented (Halley) · `windowFunction` throws on unknown type (was silent rectangular) ·
-      `stiffODESolver` → shared `rosenbrockSolve` engine (was 71% err / null on stiff mode) ·
-      `summation`/`symbolicProduct` throw on symbolic bound (was silent 0/1) · `taylor`/`series`/
-      `seriesCoefficient` exact via Cauchy integral (was garbage past order 3) · `linprog` feasible
-      optima (was infeasible on degenerate cases) · `betainc` doc arg-order `(a,b,x)` corrected (impl
-      was always right — survey mis-probe) · CAS `factor`/`expand`/`apart`/`together`/`casFactor`/
+      verified in the published tarball from a clean install: `invmod` throw â†’ fixed Â· `lambertW` Wâ‚‹â‚
+      branch implemented (Halley) Â· `windowFunction` throws on unknown type (was silent rectangular) Â·
+      `stiffODESolver` â†’ shared `rosenbrockSolve` engine (was 71% err / null on stiff mode) Â·
+      `summation`/`symbolicProduct` throw on symbolic bound (was silent 0/1) Â· `taylor`/`series`/
+      `seriesCoefficient` exact via Cauchy integral (was garbage past order 3) Â· `linprog` feasible
+      optima (was infeasible on degenerate cases) Â· `betainc` doc arg-order `(a,b,x)` corrected (impl
+      was always right â€” survey mis-probe) Â· CAS `factor`/`expand`/`apart`/`together`/`casFactor`/
       `casExpand` annotated as pass-through. **Survey re-verification demoted `butter`/`firwin` to
       Phase 6 features (documented lowpass/scalar-only, not bugs).**
-- [x] ✅ **Phase 0 follow-up (doc honesty) — RESOLVED 2026-07-16 (functions@0.37.0).** Verified on dist:
+- [x] âœ… **Phase 0 follow-up (doc honesty) â€” RESOLVED 2026-07-16 (functions@0.37.0).** Verified on dist:
       only `cancel` was pass-through (now wired to real univariate poly-GCD cancellation); `rationalize`/
       `simplify` were already real (the stale claim is corrected). See the Pending/follow-ups entry below.
-- [x] **Phase 1 — Foundational primitives — ✅ RELEASED `functions@0.29.0`** (2026-07-15). `numericJacobian` + polymorphic `jacobian` · `newton`/`secant`/`halley` · `fsolve`/`root` (damped Newton) ·
-      `minimizeScalar` (Brent) · adaptive Gauss–Kronrod `quad` (+`nintegrate` singular fix ~1.7e-6→1e-10)
-      · full `svd` + `orth` exposed. 6 tasks subagent-driven, oracle-pinned vs scipy/numpy, verified in
+- [x] **Phase 1 â€” Foundational primitives â€” âœ… RELEASED `functions@0.29.0`** (2026-07-15). `numericJacobian` + polymorphic `jacobian` Â· `newton`/`secant`/`halley` Â· `fsolve`/`root` (damped Newton) Â·
+      `minimizeScalar` (Brent) Â· adaptive Gaussâ€“Kronrod `quad` (+`nintegrate` singular fix ~1.7e-6â†’1e-10)
+      Â· full `svd` + `orth` exposed. 6 tasks subagent-driven, oracle-pinned vs scipy/numpy, verified in
       the published tarball. (Note: matrix `svd` is synchronous, not async.)
-- [x] **Phase 2 — Optimization core — ✅ RELEASED `functions@0.30.0`** (2026-07-16). `bfgs` quasi-Newton
-      (optional box projection) · `nnls` + `lsqBounded` · `linprog` two-phase overload (equality/bounds/
+- [x] **Phase 2 â€” Optimization core â€” âœ… RELEASED `functions@0.30.0`** (2026-07-16). `bfgs` quasi-Newton
+      (optional box projection) Â· `nnls` + `lsqBounded` Â· `linprog` two-phase overload (equality/bounds/
       status; legacy signature preserved). 3 tasks subagent-driven, oracle-pinned vs scipy, tarball-verified.
       Follow-up: linprog free-variable (lower=null) bounds path untested.
-- [x] **Phase 3 — Regression & ML — ✅ RELEASED `functions@0.31.0`** (2026-07-16). `ols` (multiple
-      regression + inference) · `ridge`/`lasso`/`elasticNet` · `logisticRegression` (IRLS) · `dbscan` +
-      `knnClassify`/`knnRegress` · `gaussianKDE` · `chi2Contingency` + `multipleTest`. 6 tasks,
+- [x] **Phase 3 â€” Regression & ML â€” âœ… RELEASED `functions@0.31.0`** (2026-07-16). `ols` (multiple
+      regression + inference) Â· `ridge`/`lasso`/`elasticNet` Â· `logisticRegression` (IRLS) Â· `dbscan` +
+      `knnClassify`/`knnRegress` Â· `gaussianKDE` Â· `chi2Contingency` + `multipleTest`. 6 tasks,
       oracle-pinned vs sklearn/scipy/statsmodels, tarball-verified. Follow-up: `chiSquareTest`/
-      `multipleComparison` in hypothesis.ts partially overlap the new ones — consolidation decision TBD.
-- [x] **Phase 4 — Statistics inference — ✅ RELEASED `functions@0.32.0`** (2026-07-16). `fitDistribution`
-      (MLE) · exact Mann–Whitney p (default) + KS exact opt-in + `kendallTauTest` · `pacf`/`ljungBox`/
-      `durbinWatson`/`adfuller` · noncentral χ²/F/t CDFs · circular stats (`circmean`/`circstd`/`circvar`/
-      `vonMisesPDF`) · `mcnemar`/`cochranQ`. Oracle-pinned vs scipy/statsmodels, tarball-verified.
-- [x] **Phase 5 — Special functions & number theory — ✅ RELEASED `functions@0.33.0`** (2026-07-16).
-      `hyp0f1`/`hyp1f1`/`hyp2f1`/`pFq` · `polygamma`/`trigamma` · `jacobiP`/`gegenbauerC` · Jacobi elliptic
-      `jacobiSN`/`CN`/`DN` · `rootsLegendre` · number theory (`continuedFraction`/`eulerNumbers`/
+      `multipleComparison` in hypothesis.ts partially overlap the new ones â€” consolidation decision TBD.
+- [x] **Phase 4 â€” Statistics inference â€” âœ… RELEASED `functions@0.32.0`** (2026-07-16). `fitDistribution`
+      (MLE) Â· exact Mannâ€“Whitney p (default) + KS exact opt-in + `kendallTauTest` Â· `pacf`/`ljungBox`/
+      `durbinWatson`/`adfuller` Â· noncentral Ï‡Â²/F/t CDFs Â· circular stats (`circmean`/`circstd`/`circvar`/
+      `vonMisesPDF`) Â· `mcnemar`/`cochranQ`. Oracle-pinned vs scipy/statsmodels, tarball-verified.
+- [x] **Phase 5 â€” Special functions & number theory â€” âœ… RELEASED `functions@0.33.0`** (2026-07-16).
+      `hyp0f1`/`hyp1f1`/`hyp2f1`/`pFq` Â· `polygamma`/`trigamma` Â· `jacobiP`/`gegenbauerC` Â· Jacobi elliptic
+      `jacobiSN`/`CN`/`DN` Â· `rootsLegendre` Â· number theory (`continuedFraction`/`eulerNumbers`/
       `stirlingS1`/`discreteLog`/`primitiveRoot`/`multiplicativeOrder`/`kroneckerSymbol`/`permutationsGen`/
       `combinationsGen`). Oracle-pinned vs mpmath/scipy/sympy, tarball-verified. Niche extras (polylog/
-      Lerch/Struve/Kelvin/Barnes-G/Coulomb/Mathieu/Riemann–Siegel) DEFERRED to a Phase-5 extension.
-- [x] **Phase 6 — Signal breadth — ✅ RELEASED `functions@0.34.0`** (2026-07-16). FFT helpers (rfft/
-      irfft/fftshift/fftfreq/fftn) · IIR design (cheby1/cheby2/ellip[exact] + `butter` btype + sosfilt/
-      zpk2sos/bilinear/buttord) · FIR+smoothing (firwinBandpass/firls/remez/savgol/wiener/deconvolve) ·
-      wavelets (idwt/wavedec/waverec/cwt) · spectral+peaks (csd/coherence/findPeaks/peakWidths/stft/istft/
+      Lerch/Struve/Kelvin/Barnes-G/Coulomb/Mathieu/Riemannâ€“Siegel) DEFERRED to a Phase-5 extension.
+- [x] **Phase 6 â€” Signal breadth â€” âœ… RELEASED `functions@0.34.0`** (2026-07-16). FFT helpers (rfft/
+      irfft/fftshift/fftfreq/fftn) Â· IIR design (cheby1/cheby2/ellip[exact] + `butter` btype + sosfilt/
+      zpk2sos/bilinear/buttord) Â· FIR+smoothing (firwinBandpass/firls/remez/savgol/wiener/deconvolve) Â·
+      wavelets (idwt/wavedec/waverec/cwt) Â· spectral+peaks (csd/coherence/findPeaks/peakWidths/stft/istft/
       decimate). **Resolves the Phase-0 butter/firwin lowpass-only note.** Oracle-pinned vs scipy.signal,
       tarball-verified. Follow-ups: csd/coherence not hard-pinned; wavelets Haar/db1 only; remez approximate.
-- [x] **Phase 7 — Advanced linalg — ✅ RELEASED `functions@0.35.0`** (2026-07-16). Krylov `cg`/`gmres`/
-      `bicgstab`/`minres` (+Jacobi precond, dense-or-matvec) · `eigsh` (Lanczos) · structured solvers
-      `thomasSolve`/`solveBanded`/`toeplitzSolve`/`ldl` · complex matrix fns `funm`/`cosm`/`sinm` · control
+- [x] **Phase 7 â€” Advanced linalg â€” âœ… RELEASED `functions@0.35.0`** (2026-07-16). Krylov `cg`/`gmres`/
+      `bicgstab`/`minres` (+Jacobi precond, dense-or-matvec) Â· `eigsh` (Lanczos) Â· structured solvers
+      `thomasSolve`/`solveBanded`/`toeplitzSolve`/`ldl` Â· complex matrix fns `funm`/`cosm`/`sinm` Â· control
       eqns `dlyap`/`care`/`dare` (sign-fn / SDA). Oracle-pinned vs scipy, tarball-verified. Follow-ups:
-      matrix `eig` returns only real eigenvector cols (zeroes complex pairs — blocked Hamiltonian care);
-      rank-revealing QR + rq/ql/lq deferred; funm defective-matrix unsupported; minres O(k³).
-- [x] **Phase 8 — Graph/geometry/CAS/intervals — ✅ RELEASED `functions@0.36.0`** (2026-07-16). Graph
+      matrix `eig` returns only real eigenvector cols (zeroes complex pairs â€” blocked Hamiltonian care);
+      rank-revealing QR + rq/ql/lq deferred; funm defective-matrix unsupported; minres O(kÂ³).
+- [x] **Phase 8 â€” Graph/geometry/CAS/intervals â€” âœ… RELEASED `functions@0.36.0`** (2026-07-16). Graph
       (`bfs`/`dfs`/`floydWarshall`/`bellmanFord`/closeness/harmonic/`maxFlow`/`minCut`/`astar`/`hungarian`)
-      · geometry (`quaternionSlerp`/`quaternionInverse`/`quaternionToEuler`/`boundingBox`/`procrustes`/
-      `kdTreeKNN`/`kdTreeRadius`) + multiset set ops · N-D `interpn` + general `solveBVP` · `interval`/
-      `Interval` · **real CAS** `expand`/`factor`/`apart`/`together` (resolves Phase-0 no-ops). Oracle-pinned
+      Â· geometry (`quaternionSlerp`/`quaternionInverse`/`quaternionToEuler`/`boundingBox`/`procrustes`/
+      `kdTreeKNN`/`kdTreeRadius`) + multiset set ops Â· N-D `interpn` + general `solveBVP` Â· `interval`/
+      `Interval` Â· **real CAS** `expand`/`factor`/`apart`/`together` (resolves Phase-0 no-ops). Oracle-pinned
       vs scipy/networkx/sympy, tarball-verified.
       Deferred (logged): graph coloring/clique/Louvain/Katz; SphericalVoronoi/alpha-shapes; general PDE/MOL;
       multivariate CAS + symbolic integration; Phase-5-ext niche special fns; matrix `eig` complex-eigenvector fix.
 
-> ## 🎉 ORACLE-GAP ROADMAP COMPLETE (Phases 0–8) — `functions@0.28.0 → 0.36.0`, 2026-07-15/16
+> ## ðŸŽ‰ ORACLE-GAP ROADMAP COMPLETE (Phases 0â€“8) â€” `functions@0.28.0 â†’ 0.36.0`, 2026-07-15/16
 >
 > All 8 phases planned, executed subagent-driven, oracle-pinned vs numpy/scipy/mpmath/sklearn/statsmodels/
 > networkx/sympy, and verified in the published npm tarball. ~44 tasks across correctness fixes,
 > foundational primitives, optimization, regression/ML, statistics inference, special functions/number
 > theory, signal processing, advanced linalg, and graph/geometry/CAS/intervals.
 
-### ✅ Cross-package function deduplication → unify on a single canonical source (COMPLETE 2026-07-18)
+### âœ… Cross-package function deduplication â†’ unify on a single canonical source (COMPLETE 2026-07-18)
 
-> **✅ CAMPAIGN COMPLETE — `TRUE_DUPLICATE` 253 → 0.** Finder + `check:duplicates` gate live on pre-commit
+> **âœ… CAMPAIGN COMPLETE â€” `TRUE_DUPLICATE` 253 â†’ 0.** Finder + `check:duplicates` gate live on pre-commit
 > (recurrence-proof); 7 real public-API correctness bugs found via oracle audits and fixed+released (4 arithmetic
-> → core@0.11.0; 2 transcendental BigNumber/Complex → core@0.12.0; compat `zeros`/`ones` mathjs-parity → compat@0.4.0);
-> WasmLoader SHA-384 logic single-sourced to `core/internal` (invariant preserved) → core@0.13.0. All 4 former
+> â†’ core@0.11.0; 2 transcendental BigNumber/Complex â†’ core@0.12.0; compat `zeros`/`ones` mathjs-parity â†’ compat@0.4.0);
+> WasmLoader SHA-384 logic single-sourced to `core/internal` (invariant preserved) â†’ core@0.13.0. All 4 former
 > HUMAN-DECISION clusters decided + executed. Allowlist-with-parity-guard discipline ([[feedback-allowlist-needs-parity-guard]]).
 > Disposition record: `docs/Architecture/duplicate-backlog.md`. Slice-by-slice history retained below.
 
@@ -357,225 +355,225 @@ Systematically find and consolidate duplicate implementations of the same functi
 the other packages import. Extends the standing "all libraries build on core" principle
 ([[project-all-libraries-build-on-core]]). Known duplicates already observed: **3 `fft`s**;
 `sum`/`distance`/`cumsum`/`variance` (typed + factory + compat layers); **`fftshift`/`ifftshift`**
-(`signal/fft.ts` generic `<T>` — dead — vs `fft-helpers.ts` public `number[]`, found 2026-07-17). The
-CDG tool did NOT create these — it accurately surfaces them; the duplication is in the code.
+(`signal/fft.ts` generic `<T>` â€” dead â€” vs `fft-helpers.ts` public `number[]`, found 2026-07-17). The
+CDG tool did NOT create these â€” it accurately surfaces them; the duplication is in the code.
 
 - **FIND (reusable tooling, not one-off greps):**
-  1. [x] ✅ **DONE 2026-07-17** — CDG emits `docs/Architecture/duplicate-symbols.{md,json}` via
+  1. [x] âœ… **DONE 2026-07-17** â€” CDG emits `docs/Architecture/duplicate-symbols.{md,json}` via
          `npm run docs:deps` (new `detectDuplicateSymbols`/`docs:duplicates` alias): groups every
          OWN-defined export by NAME across all files/packages (excluding re-export forwards via
          `exports.reExported`), tags public-vs-internal per FILE (new shared `computePublicSurface`,
-         extracted from `detectUnused` — needed per-file granularity, not the flat
-         `package-export-surfaces.json` union, to correctly resolve `fftshift`→`fft-helpers.ts` as
+         extracted from `detectUnused` â€” needed per-file granularity, not the flat
+         `package-export-surfaces.json` union, to correctly resolve `fftshift`â†’`fft-helpers.ts` as
          canonical instead of AMBIGUOUS) + a canonical-candidate hint. Found **287 runtime + 71 type**
          duplicate names (the `is*` guard family, `format`/`create`/`transpose`/`abs`/`add`, the
-         `fft`/`fftshift`/`ifftshift` family confirmed) — the scoping measurement for steps 2-3 below.
-  2. **Gate 2 — deterministic near-duplicate clustering** (no LLM): load all function bodies into an RLM
+         `fft`/`fftshift`/`ifftshift` family confirmed) â€” the scoping measurement for steps 2-3 below.
+  2. **Gate 2 â€” deterministic near-duplicate clustering** (no LLM): load all function bodies into an RLM
      Python REPL, normalize (strip idents/whitespace), cluster by token/AST-shingle + type-signature-enriched
-     fingerprint. **Add a deterministic clone detector** (jscpd / PMD-CPD for TS) — auditable, model-stable
-     (per Adam+Eve: embeddings drift across model versions → non-deterministic CI). Beware shared-import
+     fingerprint. **Add a deterministic clone detector** (jscpd / PMD-CPD for TS) â€” auditable, model-stable
+     (per Adam+Eve: embeddings drift across model versions â†’ non-deterministic CI). Beware shared-import
      over-clustering.
-  3. **Gate 3 — LLM judgment** (RLM + sonnet agents) over CLUSTERS ONLY → {true-dup | legit-variant | unrelated}
+  3. **Gate 3 â€” LLM judgment** (RLM + sonnet agents) over CLUSTERS ONLY â†’ {true-dup | legit-variant | unrelated}
      - canonical pick. **Auditable:** cache verdicts by content-hash of the normalized pair + COMMIT the cache
        (fossilise; re-runs free & reproducible); log model/prompt/response; LLM = candidate ONLY (it hallucinates
        legitimacy, e.g. "precision tweak, keep both"). Catches same-behavior-DIFFERENT-name that Gate 1 misses.
-  4. **Gate 4 — behavioral-equivalence PROOF** (the hard merge gate). ⚠️ **NOT naive deep-equal** (Adam+Eve:
+  4. **Gate 4 â€” behavioral-equivalence PROOF** (the hard merge gate). âš ï¸ **NOT naive deep-equal** (Adam+Eve:
      dangerous for numerics). Use **property-based testing (`fast-check`, already a repo dev-dep)** with
-     domain-aware generators, **ULP/epsilon-tolerant** assertions (`0.1+0.2≠0.3`, NaN/±0/Inf/denormals),
+     domain-aware generators, **ULP/epsilon-tolerant** assertions (`0.1+0.2â‰ 0.3`, NaN/Â±0/Inf/denormals),
      explicit **mutation/side-effect** checks, and config/state coverage. Property tests are the SOLE arbiter;
      an LLM "similar" is never a merge license ([[feedback-rules-for-life]] R4).
-- **TRIAGE of the 287 runtime dups (2026-07-17) → 4 buckets, sequenced B → A → C → D (Daniel):**
-  - **Bucket B — internal util dupes (SAFE FIRST, ~69):** `deepMap`/`deepForEach`/`clone`/`array`/`collection`/
+- **TRIAGE of the 287 runtime dups (2026-07-17) â†’ 4 buckets, sequenced B â†’ A â†’ C â†’ D (Daniel):**
+  - **Bucket B â€” internal util dupes (SAFE FIRST, ~69):** `deepMap`/`deepForEach`/`clone`/`array`/`collection`/
     `formatter`/`factory` duplicated between `expression/utils` + `functions/utils` (dead-mathjs-sync residue).
-    Non-breaking → consolidate to `core/internal` (extends [[project-all-libraries-build-on-core]]; number.ts/
-    object.ts already done). Property-gated. **STARTED 2026-07-17.** - [x] ✅ **Slice 1 (factory/string/bignumber-formatter) DONE 2026-07-17.** `isFactory`/
+    Non-breaking â†’ consolidate to `core/internal` (extends [[project-all-libraries-build-on-core]]; number.ts/
+    object.ts already done). Property-gated. **STARTED 2026-07-17.** - [x] âœ… **Slice 1 (factory/string/bignumber-formatter) DONE 2026-07-17.** `isFactory`/
     `assertDependencies`/`isOptionalDependency`/`stripOptionalNotation`, generic `format`/
     `stringify`/`compareText`/`escape`, and BigNumber `format`/`toEngineering`/`toExponential`/
     `toFixed` redirected to `core/internal`, proven equivalent via a new reusable fast-check
     harness (`core/tests/helpers/equivalence.ts`). `duplicate-symbols.json` runtime count
-    287→280. **Two divergences found and deliberately NOT merged** (reported for adjudication,
+    287â†’280. **Two divergences found and deliberately NOT merged** (reported for adjudication,
     not silently resolved): `factory()`'s `CreateFunction<TDeps, ...>` generic constraint (core's
     `Record<string, unknown>` breaks `tsc` against real destructured-deps call sites; both
     packages already carry an `any`-workaround for this) and `sortFactories`/`create`'s cyclic-
-    dependency handling (core throws on any cycle — an intentional later fix, commit `32fe7051`
-    — the package copies silently don't). **Side effect (flagged, not fixed):**
+    dependency handling (core throws on any cycle â€” an intentional later fix, commit `32fe7051`
+    â€” the package copies silently don't). **Side effect (flagged, not fixed):**
     `expression`/`functions`' `error/MathjsError.ts` lost their only in-package caller and are
-    now dead code (per `unused-analysis.md`) — itself a 3-way mathjs-derived duplicate, a natural
-    next Bucket B slice. - [x] ✅ **Slice 2 (array/collection/map) DONE 2026-07-17.** Unlike slice 1, core had NONE of
-    these — the ~1500-line combined `array.ts`/`collection.ts`/`map.ts` bodies were newly
+    now dead code (per `unused-analysis.md`) â€” itself a 3-way mathjs-derived duplicate, a natural
+    next Bucket B slice. - [x] âœ… **Slice 2 (array/collection/map) DONE 2026-07-17.** Unlike slice 1, core had NONE of
+    these â€” the ~1500-line combined `array.ts`/`collection.ts`/`map.ts` bodies were newly
     relocated into `core/src/{array,collection,map}.ts` + `core/internal.ts` (aliased where
     array.ts's `clone`/`get` collide with `object.ts`'s, and array.ts's/collection.ts's own
     `deepMap`/`deepForEach` collide with each other). `IndexError`/`DimensionError`/
     `getSafeProperty` family/`_switch` got internal-only non-exported mirror copies in core
-    (their real canonical homes — `error/IndexError.ts`, `error/DimensionError.ts`,
-    `utils/customs.ts`, `utils/switch.ts` — stay package-local, untouched, a future slice).
+    (their real canonical homes â€” `error/IndexError.ts`, `error/DimensionError.ts`,
+    `utils/customs.ts`, `utils/switch.ts` â€” stay package-local, untouched, a future slice).
     Proven equivalent via 43 new fast-check/example tests against a frozen pre-redirect
     snapshot (`functions/tests/shared/dedup-bucketB-slice2-equivalence.test.ts` +
     `functions/tests/fixtures/dedup-bucketB-slice2/*-original.ts`). `duplicate-symbols.json`
-    runtime count 280→256 (types 70→69). **Divergences found + reconciled (reported):**
+    runtime count 280â†’256 (types 70â†’69). **Divergences found + reconciled (reported):**
     `ObjectWrappingMap`/`PartitionedMap`'s `[Symbol.iterator]` (functions had already fixed a
-    latent `implements Map<K,V>` type-soundness bug that expression's copy still had — core
+    latent `implements Map<K,V>` type-soundness bug that expression's copy still had â€” core
     adopts the fix); `createEmptyMap`/`createMap`'s generic default (`K=string` vs `K=unknown`,
     compile-time-only, reconciled to `K=string`); `initial()` and `toObject()` were
     expression-only (preserved in its shim only, not invented into functions'). `collection.ts`'s
     two copies were already identical. Full `core`/`expression`/`functions` suites green, no
-    regressions; `npm run typecheck` still 32/32. - [x] ✅ **Slice 1/2 dead-ship leftover cleanup DONE 2026-07-18.** Retired the consolidation leftovers that
+    regressions; `npm run typecheck` still 32/32. - [x] âœ… **Slice 1/2 dead-ship leftover cleanup DONE 2026-07-18.** Retired the consolidation leftovers that
     survived only via their own unit tests (no runtime consumer): `expression/src/utils/switch.ts` (copy of
     core's `_switch`), `expression/src/utils/bignumber/formatter.ts` + `functions/src/utils/bignumber/
 formatter.ts` (re-export shims of `core/src/text-format/bignumber-formatter.ts`). Coverage migrated (no loss) into
     `core/tests/collections/transpose-2d.test.ts` (8) + `core/tests/types/bignumber/format/bignumber-formatter.test.ts` (28); redundant expression
     formatter/switch tests deleted; the `bignumber/formatter` section of `dedup-bucketB-equivalence.test.ts`
-    retired (pinned deleted shims ≡ core). **`expression/src/error/DimensionError.ts` KEPT** — a live slice-2
+    retired (pinned deleted shims â‰¡ core). **`expression/src/error/DimensionError.ts` KEPT** â€” a live slice-2
     fixture (`fixtures/dedup-bucketB-slice2/expression-array-original.ts`) still imports it. `unused-analysis.md`
-    test-only dormant 7 → 4. Gates: core/expression suites green (796 / 1943), typecheck + eslint + duplicates + cycles all clean.
-  - **Bucket A — hot-path guards (KEEP-LOCAL, ~53):** `isNumber`/`isComplex`/`isMatrix`… across core/expression/
-    functions/typed-function. DO NOT merge (V8 inlining; `noExternal` does NOT fix it — Rollup keeps module
+    test-only dormant 7 â†’ 4. Gates: core/expression suites green (796 / 1943), typecheck + eslint + duplicates + cycles all clean.
+  - **Bucket A â€” hot-path guards (KEEP-LOCAL, ~53):** `isNumber`/`isComplex`/`isMatrix`â€¦ across core/expression/
+    functions/typed-function. DO NOT merge (V8 inlining; `noExternal` does NOT fix it â€” Rollup keeps module
     scope so V8 still won't inline `import{}` across sub-module boundary, per Adam+Eve). Action = formalize the
     keep-local ALLOWLIST for the prevention gate.
-  - **Bucket C — layer-generated public dupes (ADR, ~175 AMBIGUOUS):** `abs`/`add`/`transpose`/`max`/`format`
+  - **Bucket C â€” layer-generated public dupes (ADR, ~175 AMBIGUOUS):** `abs`/`add`/`transpose`/`max`/`format`
     publicly defined in `functions/typed` + `compat/shims` + `matrix/typed-ops` + `core`. ROOT CAUSE = the
     typed/factory/compat layering. Fix = **delegation policy** (each layer's public op DELEGATES to ONE canonical
     core/functions impl, no re-implementation) + **deprecate the `factory` layer**. Breaking-change program,
     staged, sequenced with paused #27 (both touch core). Daniel approved the direction 2026-07-17.
     - [x] **Arithmetic slice (temperature split) DONE 2026-07-17:** `pow`/`round`/`fix`/`equal` rich-type
           (BigNumber/Fraction/Complex) + tolerance `equal(number,number)` cases now DELEGATE to core's scalar
-          primitive; hot `number`/`bigint` stay inline. Fixed 3 live public bugs at root (`pow(bn,0.5)→1`,
-          `round(bn -2.5)→-3`, `equal(0.1+0.2,0.3)→false`) + the Fraction floored-exponent bug. Equivalence guard
+          primitive; hot `number`/`bigint` stay inline. Fixed 3 live public bugs at root (`pow(bn,0.5)â†’1`,
+          `round(bn -2.5)â†’-3`, `equal(0.1+0.2,0.3)â†’false`) + the Fraction floored-exponent bug. Equivalence guard
           `functions/tests/dedup-bucketC-arithmetic-equivalence.test.ts` (fast-check + edge corpus). Full functions
-          suite green (4024), typecheck 0, eslint 0. Microbench: hot path unchanged; +~0.13–0.41µs/call on rich types.
+          suite green (4024), typecheck 0, eslint 0. Microbench: hot path unchanged; +~0.13â€“0.41Âµs/call on rich types.
     - [x] **Arithmetic slice 2 (systematic sweep) DONE 2026-07-18:** extended the equivalence guard to the
-          remaining core-backed scalar ops — `add`/`subtract`/`multiply`/`divide`/`abs` (the full inventory
+          remaining core-backed scalar ops â€” `add`/`subtract`/`multiply`/`divide`/`abs` (the full inventory
           appearing both as a core primitive and a typed dispatcher case, excluding slice 1's pow/round/fix/equal).
           NO divergence found: unlike slice 1, every case in these five ops is a direct one-liner forward to the
-          SAME shared instance method (`a.add(b)`, `x.abs()`) in both files — not an independent reimplementation
-          of policy — so GUARD-BY-TEST only, no delegation (delegating would add a redundant cross-module call
-          with zero divergence-safety gain). 24 new fast-check properties + edge corpus (±0/NaN/±Infinity/
+          SAME shared instance method (`a.add(b)`, `x.abs()`) in both files â€” not an independent reimplementation
+          of policy â€” so GUARD-BY-TEST only, no delegation (delegating would add a redundant cross-module call
+          with zero divergence-safety gain). 24 new fast-check properties + edge corpus (Â±0/NaN/Â±Infinity/
           denormals/negative, incl. non-commutative subtract/divide order checks) added to
           `functions/tests/dedup-bucketC-arithmetic-equivalence.test.ts` (44 tests total, all green). Full functions
           suite green (4041 passed, 1 pre-existing unrelated timeout in gap-stats-breadth-oracle.test.ts confirmed
           via git-stash on baseline), typecheck 0, eslint 0. TRUE_DUPLICATE count unchanged (142 runtime/69 types)
-          — confirms these are DISPATCH_VARIANT, not TRUE_DUPLICATE; the win is divergence-safety, not the count.
-  - **Bucket D — domain dupes:** `fft`/`fftshift`/`ifft` (functions vs matrix-wasm vs assembly). Case-by-case:
+          â€” confirms these are DISPATCH_VARIANT, not TRUE_DUPLICATE; the win is divergence-safety, not the count.
+  - **Bucket D â€” domain dupes:** `fft`/`fftshift`/`ifft` (functions vs matrix-wasm vs assembly). Case-by-case:
     canonical + redirect + retire dead (e.g. the unreachable matrix WASM-FFT).
-    - [x] ✅ **`fftshift`/`ifftshift` DONE 2026-07-18** (`a96f0ef4`). Consolidated onto ONE generic
+    - [x] âœ… **`fftshift`/`ifftshift` DONE 2026-07-18** (`a96f0ef4`). Consolidated onto ONE generic
           `rollBy<T>` in `functions/src/signal/fft.ts` (wire-not-delete): the generic `<T>` toolkit member
-          and the public `number[]` surface (`fft-helpers.ts`) both delegate — one algorithm, two thin
+          and the public `number[]` surface (`fft-helpers.ts`) both delegate â€” one algorithm, two thin
           typed surfaces, no behavior change. Parity test (`fftshift-parity.test.ts`) guards identical
           rolls; the residual symbol-name flag is allowlisted as the toolkit-vs-public split.
-  - [x] ✅ **Compat-parity + bitwise slice DONE 2026-07-18** (`ec5c48ac`). `TRUE_DUPLICATE` **135 → 116**
+  - [x] âœ… **Compat-parity + bitwise slice DONE 2026-07-18** (`ec5c48ac`). `TRUE_DUPLICATE` **135 â†’ 116**
         (19 flipped: 11 compat + 6 bitwise + 2 fft). Adversarially-endorsed **allowlist-WITH-parity-guard**:
         new `compat/tests/parity-oracle.test.ts` anchors compat `variance`/`std`/`det`/trig/`conj`/`re`/`im`/
-        `arg` to the **numpy oracle** AND cross-checks `compat.X ≡ functions.X`. **Finding: NO divergence/bug
-        — compat = functions = numpy to full double precision** (independent-but-convergent impls; guard
+        `arg` to the **numpy oracle** AND cross-checks `compat.X â‰¡ functions.X`. **Finding: NO divergence/bug
+        â€” compat = functions = numpy to full double precision** (independent-but-convergent impls; guard
         protects them). Allowlisted: compat reimplementing homonyms (guarded), `functions`+`parallel`
         **bitwise** dispatch-variants (verified `parallel` = Int32Array worker kernel vs `functions` scalar
         `mathTyped`; `bitXor` stays, 3rd BigNumber definer), and `fftshift`/`ifftshift`. Baseline re-seeded
         116; `check:duplicates:fast` passes; 0 cycles. **Honest remaining inventory:
-        `docs/Architecture/duplicate-backlog.md`** (matrix-domain routing — already-routed dispatch-variants
+        `docs/Architecture/duplicate-backlog.md`** (matrix-domain routing â€” already-routed dispatch-variants
         vs genuine bodies like `cholesky`; transcendental temp-split; **HUMAN-DECISION**: WasmLoader SHA-384
         security ADR + workerpool `#27`-paused caps).
-  - [x] ✅ **Transcendental temperature-split slice DONE 2026-07-18.** `TRUE_DUPLICATE` **116 → 104**
+  - [x] âœ… **Transcendental temperature-split slice DONE 2026-07-18.** `TRUE_DUPLICATE` **116 â†’ 104**
         (12 flipped: `sinh cosh tanh asinh acosh atanh cbrt log2 log10 log1p expm1 sign`). These are
         name-collisions, not accidental dups: `functions` inlines `Math.*` in the `number` case (V8
         hot-path guard, kept local); `core/src/numeric/number.ts` exports the scalar primitive for cold consumers.
         Allowlisted the sole `PLAIN` core definer (functions side already `DISPATCH_VARIANT`). **Oracle
         audit of every rich-type case (mpmath/NumPy) found + fixed 2 real public-API bugs at root in `core`:**
-        (1) `BigNumber.divide` large-divisor precision (catastrophic `cbrt(bignumber(2))→~0`; ~11-digit
+        (1) `BigNumber.divide` large-divisor precision (catastrophic `cbrt(bignumber(2))â†’~0`; ~11-digit
         `sqrt`/`asinh` loss); (2) `Complex.acosh` wrong branch for `Re(z)<0`. Guarded by new
         `functions/tests/gap-transcendental-richtype-oracle.test.ts` (parity, not bare allowlist).
         Baseline re-seeded 104; `check:duplicates:fast` passes; 0 cycles. **Warrants a `core` release**
         (public-API correctness). Remaining backlog: matrix-domain routing + HUMAN-DECISION clusters.
-  - [x] ✅ **Matrix-domain routing slice DONE 2026-07-18.** `TRUE_DUPLICATE` **104 → 89** (15 flipped;
+  - [x] âœ… **Matrix-domain routing slice DONE 2026-07-18.** `TRUE_DUPLICATE` **104 â†’ 89** (15 flipped;
         only `qr` of the 16-name matrix-domain set remains). Classified each by reading BOTH bodies:
         (a) **already dispatch-variants** (`pinv`/`singularValues`/`normFro`/`lowRankApprox`/`cond`/
-        `matrixExpm`/`matrixLogm`/`matrixSqrtm`) — `functions/typed/matrix-ops.ts` `mathTyped` wrappers
-        route to the matrix primitives (verified by call chain) → allowlisted the matrix `PLAIN` bodies;
-        (b) **`cholesky` routed** — `functions`' `number[][]` body now delegates to the matrix DenseMatrix
+        `matrixExpm`/`matrixLogm`/`matrixSqrtm`) â€” `functions/typed/matrix-ops.ts` `mathTyped` wrappers
+        route to the matrix primitives (verified by call chain) â†’ allowlisted the matrix `PLAIN` bodies;
+        (b) **`cholesky` routed** â€” `functions`' `number[][]` body now delegates to the matrix DenseMatrix
         primitive (native-accel), symmetry pre-check kept; NumPy audit found **no bug** (both bodies were
-        already correct); (c) **dead `cond` removed** — the shadowed power-iteration `cond` in
+        already correct); (c) **dead `cond` removed** â€” the shadowed power-iteration `cond` in
         `functions/typed/numeric.ts` (unreachable, no caller) deleted at root; **independent-by-design**
         `trace`/`diag`/`dotMultiply`/`row`/`column`/`subset` (mathjs-factory vs DenseMatrix typed-op,
         different contracts) allowlisted **with a parity guard**. New
         `functions/tests/matrix-functions/linear-algebra/gap-matrix-domain-dedup-parity.test.ts` (16 tests, NumPy oracle + cross-package
         parity). Baseline re-seeded 89; `check:duplicates:fast` passes; 0 cycles. **`qr` surfaced as a
-        keep-vs-route ADR** (mathjs factory + WASM path vs DenseMatrix primitive — routing would drop both)
-        → `docs/Architecture/duplicate-backlog.md` §1. No release warranted (no behavior change / no bug).
-  - [x] ✅ **Closing tail slice — DONE 2026-07-18. `TRUE_DUPLICATE` 89 → 12 = THE FLOOR.** Classified and
+        keep-vs-route ADR** (mathjs factory + WASM path vs DenseMatrix primitive â€” routing would drop both)
+        â†’ `docs/Architecture/duplicate-backlog.md` Â§1. No release warranted (no behavior change / no bug).
+  - [x] âœ… **Closing tail slice â€” DONE 2026-07-18. `TRUE_DUPLICATE` 89 â†’ 12 = THE FLOOR.** Classified and
         dispositioned every remaining non-ADR cluster; the 12 that remain are **exactly** the three surfaced
-        HUMAN-DECISION clusters (WasmLoader SHA-384 security ×7, workerpool caps / paused-#27 ×4, `qr` ×1) —
+        HUMAN-DECISION clusters (WasmLoader SHA-384 security Ã—7, workerpool caps / paused-#27 Ã—4, `qr` Ã—1) â€”
         nothing else is actionable without a Daniel ADR. **Eliminated (1 genuine merge):** `_switch`
-        (`functions/src/utils/switch.ts` → re-export of canonical `core/src/collections/transpose-2d.ts` via
+        (`functions/src/utils/switch.ts` â†’ re-export of canonical `core/src/collections/transpose-2d.ts` via
         `@danielsimonjr/mathts-core/internal`, no cycle; cumsum cast). **Allowlisted the rest** with reasons +
         parity guards where reimplementation: factory-layer scalar/array ops (new
-        `functions/tests/matrix-functions/shape/gap-factory-core-parity.test.ts`, functions≡core≡oracle); compat homonyms
+        `functions/tests/matrix-functions/shape/gap-factory-core-parity.test.ts`, functionsâ‰¡coreâ‰¡oracle); compat homonyms
         (`zeros`/`ones`/`size`/`matrix`/`identity`/`transpose`/`bignumber`/`fraction`/`sparse`/`complex`/
-        constants — `compat/tests/parity-oracle.test.ts` extended); hot-path `is*`/`typeOf`; distinct-by-domain
+        constants â€” `compat/tests/parity-oracle.test.ts` extended); hot-path `is*`/`typeOf`; distinct-by-domain
         (`scatter`/`area`/`histogram`/`line`/`derivative`/`jacobian`/`topologicalSort`/`dispatch`/`get`/`clone`/
-        `format`/`reduce`/`norm2`/`round`/`fix`/`equal`/…); framework (`factory`/`create`/`createChain`/
+        `format`/`reduce`/`norm2`/`round`/`fix`/`equal`/â€¦); framework (`factory`/`create`/`createChain`/
         `getOperator`/`properties`/`printTemplate`); `to`/`toBest`; `bitXor` BigNumber body; the coherent
         matrix WASM-FFT bridge kept (not deleted). **RFL R4 runtime audit vs numpy/oracle found NO code bug**
-        (two false alarms: `functions.transpose` is the parallel `Float64Array` primitive — mis-call, not a
-        bug; `compat.zeros(n)`/`ones(n)` = n×n square is compat's intentional `cols??rows` contract —
+        (two false alarms: `functions.transpose` is the parallel `Float64Array` primitive â€” mis-call, not a
+        bug; `compat.zeros(n)`/`ones(n)` = nÃ—n square is compat's intentional `cols??rows` contract â€”
         **SURFACED** as a mathjs-divergence for Daniel, pinned in the parity test, not changed since it's
         outward-facing). Baseline re-seeded 12; `check:duplicates:fast` passes; 0 cycles; core+functions tsc
         clean; parity + cumsum suites green. **No release warranted.** The factory-layer-collapse ADR remains
         An open call (allowlist-with-parity = interim divergence guard). See
-        `docs/Architecture/duplicate-backlog.md` §6.
-  - [x] ✅ **Floor-decisions slice — DONE 2026-07-18. `TRUE_DUPLICATE` 12 → 0 = ABSOLUTE ZERO.** Daniel took
+        `docs/Architecture/duplicate-backlog.md` Â§6.
+  - [x] âœ… **Floor-decisions slice â€” DONE 2026-07-18. `TRUE_DUPLICATE` 12 â†’ 0 = ABSOLUTE ZERO.** Daniel took
         the 4 surfaced HUMAN-DECISIONs; all executed. **D1 (compat bug FIX):** `compat.zeros(n)`/`ones(n)`
         single-arg now return a length-`n` **vector** matching mathjs (`[0,0,0]`, verified vs installed
-        mathjs), was an n×n square — two-arg unchanged; `parity-oracle.test.ts` flipped from pinning-the-bug
+        mathjs), was an nÃ—n square â€” two-arg unchanged; `parity-oracle.test.ts` flipped from pinning-the-bug
         to pinning-mathjs; **compat release warranted** (public change). **D2 (`qr` KEEP both):** mathjs
-        `createQr` factory (+ `qr_wasm`) vs matrix DenseMatrix primitive — routing drops both; allowlisted +
-        guarded by new `functions/tests/gap-qr-parity.test.ts` (functions≡matrix≡numpy on |diag R| + A=QR +
-        QᵀQ=I; no divergence). **D3 (WasmLoader consolidate shared, keep divergent):** byte-identical SHA-384
+        `createQr` factory (+ `qr_wasm`) vs matrix DenseMatrix primitive â€” routing drops both; allowlisted +
+        guarded by new `functions/tests/gap-qr-parity.test.ts` (functionsâ‰¡matrixâ‰¡numpy on |diag R| + A=QR +
+        Qáµ€Q=I; no divergence). **D3 (WasmLoader consolidate shared, keep divergent):** byte-identical SHA-384
         integrity + resolve logic (`sha384OfBuffer`/`loadWasmManifest`/`verifyWasmIntegrity`/
         `resolvePackagedWasm`/`defaultWasmLocation`) moved to `core/src/platform/wasm-loader.ts` (via `core/internal`,
         both pkgs reach core, no cycle); integrity.ts/resolve.ts now re-export + inject own `import.meta.url`;
         **SHA-384 verify-before-instantiate preserved byte-for-byte**; lazy `import()` keeps core `.` entry
-        browser-safe; `WasmLoader` class + singleton stay per-pkg (allowlist — different alloc models). **D4
+        browser-safe; `WasmLoader` class + singleton stay per-pkg (allowlist â€” different alloc models). **D4
         (workerpool caps allowlist):** `canUseWasm`/`canUseSharedMemory` = intra-workerpool node/browser-shim
-        variant; `initializePool`/`terminatePool` = **distinct-by-target** (functions→`ComputePool`,
-        workerpool→`MathWorkerPool` — RFL R4: delegating would've init'd the WRONG pool, a regression).
+        variant; `initializePool`/`terminatePool` = **distinct-by-target** (functionsâ†’`ComputePool`,
+        workerpoolâ†’`MathWorkerPool` â€” RFL R4: delegating would've init'd the WRONG pool, a regression).
         **GATES all GREEN:** `check:duplicates:fast` PASS (0 current, baseline re-seeded EMPTY); 0 cycles;
         `check:browser-safety` 23/23; core/functions/matrix/compat tsc clean; security 22 + qr 9 + compat 81 +
         core 829 + WASM-integration 33 GREEN. **Releases:** compat (public); core+functions+matrix (internal
-        consolidation, no behavior change) — session lead bundles. See `docs/Architecture/duplicate-backlog.md`
-        §7. **Campaign at absolute zero TRUE_DUPLICATE.**
-  - [x] ✅ **`types` section — DONE 2026-07-17/18.** Same campaign, the TYPE-declaration counterpart
+        consolidation, no behavior change) â€” session lead bundles. See `docs/Architecture/duplicate-backlog.md`
+        Â§7. **Campaign at absolute zero TRUE_DUPLICATE.**
+  - [x] âœ… **`types` section â€” DONE 2026-07-17/18.** Same campaign, the TYPE-declaration counterpart
         to the runtime buckets above (68 flagged `TRUE_DUPLICATE` type/interface names). Triaged
         every name: 14 consolidated onto a single canonical + type-only re-export shim
         (`FactoryMeta`; `Range{ForEachCallback,MapCallback,FormatOptions,JSON}`; `NestedArray`
         in `functions`+`tensor`; `MatrixDimensions`; `ComplexValue`; `ImportOptions`;
         `PoolOptions`/`ExecOptions`/`PoolStats`; `LoadingMetrics`/`WasmManifest` via a new
         `core/src/platform/wasm-loader-types.ts`), ~40+ names across ~20 allowlist entries confirmed
-        genuinely distinct (the AST-node/duck-type guards riding with the hot-path `is*` family —
-        same Bucket-A reasoning, extended to types — plus per-subsystem shapes like
+        genuinely distinct (the AST-node/duck-type guards riding with the hot-path `is*` family â€”
+        same Bucket-A reasoning, extended to types â€” plus per-subsystem shapes like
         `FactoryFunction`/`CreateFunction`, `TypeDef`/`ConversionDef`, `ConfigOptions`,
-        `WasmModule`, `CholeskyResult`, `FFTResult`, `SparseMatrixData`, …), and one diverged
+        `WasmModule`, `CholeskyResult`, `FFTResult`, `SparseMatrixData`, â€¦), and one diverged
         finding reported rather than force-merged (`CompiledExpression`). Type `TRUE_DUPLICATE`
-        68 → 0; `duplicate-baseline.json` regenerated (203 → 135, all runtime now). `npm run
+        68 â†’ 0; `duplicate-baseline.json` regenerated (203 â†’ 135, all runtime now). `npm run
 typecheck` 32/32, eslint clean, full affected-package suites green, `check:duplicates`
         passes. See CHANGELOG `[Unreleased]` for the per-name breakdown.
-- **INTEGRATE (canonical-home rule):** cold shared → `core`/`core/internal`; domain ops → owning accelerated
-  package (delete/redirect rest); **HOT-PATH guards STAY LOCAL, period** (no `noExternal` escape hatch — unproven
+- **INTEGRATE (canonical-home rule):** cold shared â†’ `core`/`core/internal`; domain ops â†’ owning accelerated
+  package (delete/redirect rest); **HOT-PATH guards STAY LOCAL, period** (no `noExternal` escape hatch â€” unproven
   - hidden copies defeat central maintenance); back-compat re-export moved symbols; **profile-FIRST** before
-    moving any candidate (repo bench suite; before/after in PR — don't repeat the anecdotal 40% regression); pick
+    moving any candidate (repo bench suite; before/after in PR â€” don't repeat the anecdotal 40% regression); pick
     the CORRECT diverged impl ([[feedback-measure-the-symbol-consumers-import]]); prefer WIRING over deleting a
     coherent helper ([[feedback-dont-auto-delete-coherent-api]]).
-- **PREVENT ("forever"):** [x] ✅ **pre-commit DONE 2026-07-17** — `check:duplicates:fast`
+- **PREVENT ("forever"):** [x] âœ… **pre-commit DONE 2026-07-17** â€” `check:duplicates:fast`
   (`--no-regen`, reads the `docs:deps`-refreshed report, adds <1s) wired into `.husky/pre-commit`;
   verified FAIL on a synthetic injected duplicate (`__gateProbe`) + PASS on the clean tree. CI
   wiring still open. **Signature/contract-aware** (flag multiple independent bodies for the SAME
-  type signature, not just same name — else the allowlist floods with legit typed-dispatch
+  type signature, not just same name â€” else the allowlist floods with legit typed-dispatch
   overloads) + keep-local allowlist (Bucket A) + **body-similarity-to-canonical** detection
-  (catches rename-circumvention `sum`→`_sum`) + suggest-reuse guidance (not just block). New
+  (catches rename-circumvention `sum`â†’`_sum`) + suggest-reuse guidance (not just block). New
   unauthorized duplicate fails the build.
-- **Adversarially reviewed 2026-07-17** by Adam (Gemini-2.5-pro) + Eve (OpenAI-o3) — convergent: root-cause is
+- **Adversarially reviewed 2026-07-17** by Adam (Gemini-2.5-pro) + Eve (OpenAI-o3) â€” convergent: root-cause is
   the layering (Bucket C), Gate-1 needs signature-awareness, Gate-4 needs property-based (not deep-equal),
   hot-path needs profile-first, `noExternal` is NOT a proven fix. All folded in above.
 
-### 📋 Pending / follow-ups (surfaced during the roadmap — genuine future work, not blockers)
+### ðŸ“‹ Pending / follow-ups (surfaced during the roadmap â€” genuine future work, not blockers)
 
 Consolidated from the per-phase records above. None gate the released work; each is an additive improvement
 or a documented scope limit worth revisiting.
@@ -586,261 +584,261 @@ or a documented scope limit worth revisiting.
       `Math.exp` by about 2e-16 relative error. Decide: move the policy bands, or record why the accuracy
       difference blocks it. The benchmark script `tools/benchmark/wasm/opt-in.bench.ts --public` re-measures it.
 
-- [x] ✅ **Doc honesty (Phase 0) — RESOLVED 2026-07-16 (functions@0.37.0).** Rule-4 re-probe of the built
+- [x] âœ… **Doc honesty (Phase 0) â€” RESOLVED 2026-07-16 (functions@0.37.0).** Rule-4 re-probe of the built
       `dist` found the "pass-through" claim was **stale**: `rationalize` already returns a real transformed
-      Node (`(x+1)^2`→`x^2+2x+1`) and `simplify` already reduces (`2x+3x`→`5x`; it just doesn't apply trig
-      identities — a mathjs default, not a no-op). Only `cancel` was genuinely pass-through for symbolic
+      Node (`(x+1)^2`â†’`x^2+2x+1`) and `simplify` already reduces (`2x+3x`â†’`5x`; it just doesn't apply trig
+      identities â€” a mathjs default, not a no-op). Only `cancel` was genuinely pass-through for symbolic
       input, so it was **wired to the real engine** (univariate polynomial-GCD cancellation, matching
       `sympy.cancel`) rather than annotated. `docs/reference/functions.md` `cancel` row updated.
-- [~] **CAS breadth** — largely DONE 2026-07-18 (sympy-oracle-pinned): multivariate `expand` ✅ (exact,
-  collects like terms, N variables); multivariate `factor` ✅ **tractable subset** (integer-content +
-  common-monomial + monomial difference-of-squares); `casExpand`/`casFactor` ✅ **wired to the real
+- [~] **CAS breadth** â€” largely DONE 2026-07-18 (sympy-oracle-pinned): multivariate `expand` âœ… (exact,
+  collects like terms, N variables); multivariate `factor` âœ… **tractable subset** (integer-content +
+  common-monomial + monomial difference-of-squares); `casExpand`/`casFactor` âœ… **wired to the real
   `expand`/`factor` engines** (were crude string stubs); `cancel`/`rationalize`/`simplify` real
-  transforms ✅ (prior work); symbolic integration ✅ **partial-fraction** (composes `apart`) **+
-  tabular by-parts** for polynomial·{exp,sin,cos} (differentiate-back verified) **+ Risch Layers
-  1–3** (Hermite + Rothstein–Trager / residue formula, 2026-08-30). **Honest remaining
+  transforms âœ… (prior work); symbolic integration âœ… **partial-fraction** (composes `apart`) **+
+  tabular by-parts** for polynomialÂ·{exp,sin,cos} (differentiate-back verified) **+ Risch Layers
+  1â€“3** (Hermite + Rothsteinâ€“Trager / residue formula, 2026-08-30). **Honest remaining
   non-elementary markers** (not gaps): Wang/EEZ as a performance upgrade over Kronecker for
   very-high-degree many-variable inputs; general u-substitution / Fresnel-class
   (`sin(x^2)`); products of two transcendental factors; a full transcendental Risch
   decision procedure.
-- [x] ✅ **matrix `eig` complex eigenvectors — RESOLVED 2026-07-16.** `EigResult` gained an additive
-      `vectorsIm: number[][]` field; complex-conjugate pairs now emit `vectors[k] ± i·vectorsIm[k]`
+- [x] âœ… **matrix `eig` complex eigenvectors â€” RESOLVED 2026-07-16.** `EigResult` gained an additive
+      `vectorsIm: number[][]` field; complex-conjugate pairs now emit `vectors[k] Â± iÂ·vectorsIm[k]`
       (unit-normalized by the complex 2-norm) instead of an all-zero column, pinned against the
       implementation-independent complex residual (`matrix/tests/eig-complex-eigenvectors-oracle.test.ts`).
-      ✅ **routing follow-up RESOLVED 2026-07-18 (measured, declined on merit).** Prototyped the
-      Hamiltonian-eigenvector `care` (`X=U₂U₁⁻¹` over the stable subspace, now enabled by `vectorsIm`)
+      âœ… **routing follow-up RESOLVED 2026-07-18 (measured, declined on merit).** Prototyped the
+      Hamiltonian-eigenvector `care` (`X=Uâ‚‚Uâ‚â»Â¹` over the stable subspace, now enabled by `vectorsIm`)
       and measured it vs the retained sign-function path on a complex-Hamiltonian + ill-conditioned
       corpus: the eigenvector path is **strictly less accurate on every case** (Riccati residual gap
-      widens on ill-conditioned Hamiltonians — near-uncontrollable 3.3e-10 vs 2.3e-13; chain5×5 7.1e-13
+      widens on ill-conditioned Hamiltonians â€” near-uncontrollable 3.3e-10 vs 2.3e-13; chain5Ã—5 7.1e-13
       vs 3.7e-14). Kept sign-function `care` / SDA `dare` (self-contained, more robust); corrected the
       stale docstring; +3 oracle+residual-pinned complex-spectrum tests. `funm`/`cosm`/`sinm` already
-      use eigen*values* (Lagrange-Sylvester / confluent Hermite), never eigenvectors — nothing to route.
-- [~] **Linalg extension:** ✅ **rank-revealing `qrPivoted` + `rq`/`ql`/`lq` + `condest` DONE 2026-07-16
-  (matrix@0.6.0)** — Businger-Golub pivoted QR w/ rank detection, QR-family variants, Hager 1-norm
+      use eigen*values* (Lagrange-Sylvester / confluent Hermite), never eigenvectors â€” nothing to route.
+- [~] **Linalg extension:** âœ… **rank-revealing `qrPivoted` + `rq`/`ql`/`lq` + `condest` DONE 2026-07-16
+  (matrix@0.6.0)** â€” Businger-Golub pivoted QR w/ rank detection, QR-family variants, Hager 1-norm
   condest (=133 exact vs numpy); fixed a shared `householder` degenerate-branch reflection bug.
   **Remaining:** ~~`generalizedEig`/`qz` QZ-hardening (Francis double-shift)~~; ~~sparse `svds` (Lanczos)~~;
-  ~~preconditioners beyond Jacobi (ILU/IC)~~; ~~`minres` optimal Givens (O(k³)→O(k²))~~ — ALL DONE 2026-07-18.
-  - [x] ✅ **QZ-hardening — DONE 2026-07-18.** Root cause was `qz`'s homegrown single-shift `realSchur`
+  ~~preconditioners beyond Jacobi (ILU/IC)~~; ~~`minres` optimal Givens (O(kÂ³)â†’O(kÂ²))~~ â€” ALL DONE 2026-07-18.
+  - [x] âœ… **QZ-hardening â€” DONE 2026-07-18.** Root cause was `qz`'s homegrown single-shift `realSchur`
         (no Hessenberg) _throwing_ on the all-real non-symmetric pencil `A=[[1,2,0],[0,3,1],[1,0,4]]`,
         `B=diag(2,1,3)`. Routed the Schur step to the hardened `matrixSchur` (Hessenberg + Francis
         double-shift + exceptional shift). `generalizedEig` already scipy-matched (real/complex/clustered),
         now oracle-locked. `functions/src/linalg-extra.ts`. **Scoped follow-up:** `generalizedEig` still
-        forms `B⁻¹A` (fine for nonsingular `B`); direct eigenvalue extraction from the `qz` factors for
+        forms `Bâ»Â¹A` (fine for nonsingular `B`); direct eigenvalue extraction from the `qz` factors for
         _singular/near-singular_ `B` is a future enhancement.
-  - [x] ✅ **ILU(0)/IC(0) preconditioners — DONE 2026-07-18.** `cg`/`gmres`/`bicgstab`/`minres` accept
+  - [x] âœ… **ILU(0)/IC(0) preconditioners â€” DONE 2026-07-18.** `cg`/`gmres`/`bicgstab`/`minres` accept
         `preconditioner: 'ilu'|'ic'`; `incompleteLU`/`incompleteCholesky` exported. Factor-on-pattern +
         iteration-reduction oracles (IC-CG 12 vs 22; ILU-BiCGSTAB 7 vs 15). `functions/src/numeric/krylov.ts`.
-  - [x] ✅ **`minres` O(k³)→O(k·n) — DONE 2026-07-18.** Rewrote to Paige–Saunders short recurrence
+  - [x] âœ… **`minres` O(kÂ³)â†’O(kÂ·n) â€” DONE 2026-07-18.** Rewrote to Paigeâ€“Saunders short recurrence
         (Lanczos + incremental Givens QR + 3-term `w`-recurrence); no growing least-squares. One matvec
         per iteration (structural test), scipy-pinned solution/residual. `functions/src/numeric/krylov.ts`.
-  - [x] ✅ **sparse `svds` (Lanczos) — DONE 2026-07-18 (functions@unreleased).** `svds(A, k)` top-k
-        singular triplets via `eigsh` Lanczos on the smaller normal operator (AᵀA / AAᵀ, never formed);
-        descending (opposite of scipy). scipy/numpy-pinned + defining-relation + Eckart–Young oracles.
+  - [x] âœ… **sparse `svds` (Lanczos) â€” DONE 2026-07-18 (functions@unreleased).** `svds(A, k)` top-k
+        singular triplets via `eigsh` Lanczos on the smaller normal operator (Aáµ€A / AAáµ€, never formed);
+        descending (opposite of scipy). scipy/numpy-pinned + defining-relation + Eckartâ€“Young oracles.
         `functions/src/numeric/svds.ts`.
-- [x] ✅ **funm defective matrices — DONE 2026-07-16 (functions@0.39.0).** Replaced the throw with
+- [x] âœ… **funm defective matrices â€” DONE 2026-07-16 (functions@0.39.0).** Replaced the throw with
       **confluent Hermite interpolation** (Newton divided differences over repeated eigenvalue nodes;
-      `f(J)=Σ f^(k)(λ)/k!·N^k`). Derivatives of `f` from an optional additive `fDerivs` arg (machine
-      precision — wired for `cosm`/`sinm`) or an order-tuned finite-difference fallback (~3–5e-11).
+      `f(J)=Î£ f^(k)(Î»)/k!Â·N^k`). Derivatives of `f` from an optional additive `fDerivs` arg (machine
+      precision â€” wired for `cosm`/`sinm`) or an order-tuned finite-difference fallback (~3â€“5e-11).
       Verified on Jordan blocks vs closed forms + scipy `expm`/`sqrtm` (scipy's OWN `funm` is wrong here
-      — Rule-4). Distinct path bit-for-bit unchanged. ✅ **complex-spectrum _defective_ coverage DONE
-      2026-07-18** — +8 oracle-pinned tests (4×4 real-Jordan `[[C,I],[0,C]]` + 6×6 mult-3) vs
-      scipy `{expm,cosm,sinm}`; the real-dir FD path measured at 6.6e-11 (4×4) / 1.1e-8 (6×6), analytic
-      ~2e-16; **no bug** — impl was already correct. **Remaining:** multiplicity>5 still needs `fDerivs`.
+      â€” Rule-4). Distinct path bit-for-bit unchanged. âœ… **complex-spectrum _defective_ coverage DONE
+      2026-07-18** â€” +8 oracle-pinned tests (4Ã—4 real-Jordan `[[C,I],[0,C]]` + 6Ã—6 mult-3) vs
+      scipy `{expm,cosm,sinm}`; the real-dir FD path measured at 6.6e-11 (4Ã—4) / 1.1e-8 (6Ã—6), analytic
+      ~2e-16; **no bug** â€” impl was already correct. **Remaining:** multiplicity>5 still needs `fDerivs`.
       (This is the Schur-Parlett follow-up; confluent Hermite is the equivalent for this scope.)
-- [x] **Signal:** ✅ **`csd`/`coherence` hard-pinned 2026-07-16 (functions@0.37.0)** — implementation-independent
-      invariants (coherence∈[0,1]; unity for a scaled/shifted noiseless copy; `csd(x,x)`=welchPSD via the
+- [x] **Signal:** âœ… **`csd`/`coherence` hard-pinned 2026-07-16 (functions@0.37.0)** â€” implementation-independent
+      invariants (coherenceâˆˆ[0,1]; unity for a scaled/shifted noiseless copy; `csd(x,x)`=welchPSD via the
       one-sided doubling convention; polarization-identity Cauchy bound). Surfaced: public `csd` returns
-      **magnitude only** (no re/im) — a pre-existing API limit worth revisiting. ✅ **wavelet families beyond
-      Haar/db1 shipped** — `dwt`/`idwt`/`wavedec`/`waverec` now support db1-4/sym2-4/coif1-2 via a general
+      **magnitude only** (no re/im) â€” a pre-existing API limit worth revisiting. âœ… **wavelet families beyond
+      Haar/db1 shipped** â€” `dwt`/`idwt`/`wavedec`/`waverec` now support db1-4/sym2-4/coif1-2 via a general
       periodization filter bank pinned bit-for-bit against pywt 1.8.0 (`functions/tests/signal/wavelets/gap-wavelet-families-oracle.test.ts`,
-      55 tests). ✅ **`remez` exact Parks–McClellan — DONE 2026-07-18** (functions): faithful port of the
+      55 tests). âœ… **`remez` exact Parksâ€“McClellan â€” DONE 2026-07-18** (functions): faithful port of the
       McClellan-Parks-Rabiner program (scipy's `_sigtoolsmodule.cc` `pre_remez`+`remez`) replacing the
       Lawson-IRLS approximation, in `functions/src/signal/remez-exchange.ts`; scipy convention (0.5=Nyquist,
       per-band desired/weight, `type` bandpass/differentiator/hilbert); taps match `scipy.signal.remez` to
-      machine precision (~1e-16) for Type I/II/III/IV (`functions/tests/signal/filters/remez-pm.test.ts`). ✅ **`buttord`
-      bandpass/bandstop array form — DONE 2026-07-18** (functions): `wp`/`ws` as `[lo,hi]` pairs → `[lo,hi]`
+      machine precision (~1e-16) for Type I/II/III/IV (`functions/tests/signal/filters/remez-pm.test.ts`). âœ… **`buttord`
+      bandpass/bandstop array form â€” DONE 2026-07-18** (functions): `wp`/`ws` as `[lo,hi]` pairs â†’ `[lo,hi]`
       `Wn`; ports scipy's bandstop passband-edge `fminbound` optimizer + `band_stop_obj`; order exact,
       `Wn` matches scipy to ~1e-8 (`functions/tests/signal/filters/iir-design.test.ts`). Signal breadth CLOSED.
-- [x] ✅ **Graph breadth — DONE 2026-07-16.** `graphColoring` (Welsh-Powell), `maxClique`
+- [x] âœ… **Graph breadth â€” DONE 2026-07-16.** `graphColoring` (Welsh-Powell), `maxClique`
       (Bron-Kerbosch), `louvainCommunities` (deterministic Louvain), `katzCentrality`
       (networkx-exact), `isIsomorphic` (backtracking), and `betweennessCentrality`'s `normalized`
       option all shipped in `functions/src/graph/community-coloring.ts` +
       `functions/src/typed/graph.ts`, oracle-pinned vs networkx 3.6.1
       (`functions/tests/graph/gap-graph-breadth-oracle.test.ts`). `adjacencyMatrix`'s `directed` option
-      was already implemented (this note was stale — verified with a test, no code change needed).
+      was already implemented (this note was stale â€” verified with a test, no code change needed).
       **Root-cause fix:** `betweennessCentrality`'s undirected normalization was dividing by
       `(n-1)(n-2)/2` instead of `(n-1)(n-2)`, making normalised undirected betweenness 2x too
-      large — caught while oracle-pinning, fixed for both directed/undirected. **Remaining:**
+      large â€” caught while oracle-pinning, fixed for both directed/undirected. **Remaining:**
       incidence matrix + adjacency spectrum (not requested this pass).
-- [x] ✅ **Geometry breadth (partial) — DONE 2026-07-16.** `quaternionExp`/`quaternionLog`/
+- [x] âœ… **Geometry breadth (partial) â€” DONE 2026-07-16.** `quaternionExp`/`quaternionLog`/
       `quaternionPow` (`functions/src/geometry/geometry-extra.ts`, scalar-first `[w,x,y,z]`) and
       `rayTriangleIntersect`/`rayPlaneIntersect`/`segmentSegmentClosest`
       (`functions/src/geometry/intersect3d.ts`) shipped, oracle-pinned vs scipy
       `Rotation`/closed-form geometry (`functions/tests/geometry/transforms/gap-geometry-breadth-oracle.test.ts`, 15
       tests).
-- [x] ✅ **Computational-geometry engine — DONE 2026-07-19.** Built the foundation + tractable
+- [x] âœ… **Computational-geometry engine â€” DONE 2026-07-19.** Built the foundation + tractable
       consumers, all in `functions/src/geometry/`, oracle-pinned vs `scipy.spatial`
       (`functions/tests/geometry-{hull,delaunay,consumers}-oracle.test.ts`, 27 tests):
-      **`convexHull`** (2-D monotone chain + 3-D QuickHull → structured `{vertices,simplices,area,
-volume}`, scipy-pinned area/volume), **`delaunay`** (2-D Bowyer–Watson, empty-circumcircle
+      **`convexHull`** (2-D monotone chain + 3-D QuickHull â†’ structured `{vertices,simplices,area,
+volume}`, scipy-pinned area/volume), **`delaunay`** (2-D Bowyerâ€“Watson, empty-circumcircle
       invariant + count vs scipy), **`voronoi`** (dual of Delaunay), **`sphericalVoronoi`** (via the
-      3-D hull; areas sum to 4πr²), **`alphaShape`** (annulus recovers the hole). **Root-cause fix:**
-      the broken `delaunay_wasm` kernel (bogus triangle count, buffer over-read) was disabled — JS
-      Bowyer–Watson is always used; the internal test-only 2-D coord hull became `convexHull2D`.
-      **Remaining / surfaced (follow-ups):** - **halfspace-intersection / vertex-enumeration** — the one genuinely hard piece: convert a
-      set of half-spaces `A x ≤ b` to the vertices of the bounded polytope. Needs either the
+      3-D hull; areas sum to 4Ï€rÂ²), **`alphaShape`** (annulus recovers the hole). **Root-cause fix:**
+      the broken `delaunay_wasm` kernel (bogus triangle count, buffer over-read) was disabled â€” JS
+      Bowyerâ€“Watson is always used; the internal test-only 2-D coord hull became `convexHull2D`.
+      **Remaining / surfaced (follow-ups):** - **halfspace-intersection / vertex-enumeration** â€” the one genuinely hard piece: convert a
+      set of half-spaces `A x â‰¤ b` to the vertices of the bounded polytope. Needs either the
       **double-description method** (Motzkin; incrementally intersect half-spaces, maintaining the
-      V-representation) or, given an interior point `x₀`, the standard reduction to a **convex hull
-      of the dual points** `aᵢ/(bᵢ − aᵢ·x₀)` (scipy's `HalfspaceIntersection` route — the dual
+      V-representation) or, given an interior point `xâ‚€`, the standard reduction to a **convex hull
+      of the dual points** `aáµ¢/(báµ¢ âˆ’ aáµ¢Â·xâ‚€)` (scipy's `HalfspaceIntersection` route â€” the dual
       hull's facets map back to polytope vertices). The 3-D hull engine here already supports the
       dual-hull route for bounded 3-D polytopes; a full n-D version needs an n-D hull / LP feasibility
-      step. ✅ **SHIPPED 2026-07-19** — `halfspaceIntersection(halfspaces, interiorPoint)` in
+      step. âœ… **SHIPPED 2026-07-19** â€” `halfspaceIntersection(halfspaces, interiorPoint)` in
       `functions/src/geometry/halfspace-intersection.ts` via the **dual-hull route** (scipy's
-      convention `[a…, b]` ⇒ `a·x + b ≤ 0`), returning `{vertices, incidences}`. Boundedness is
+      convention `[aâ€¦, b]` â‡’ `aÂ·x + b â‰¤ 0`), returning `{vertices, incidences}`. Boundedness is
       decided by the dual-space **origin lying strictly inside the dual hull**; unbounded input
-      throws (mirroring scipy's `QhullError`). **2-D and 3-D only** — n-D still needs an n-D hull or
+      throws (mirroring scipy's `QhullError`). **2-D and 3-D only** â€” n-D still needs an n-D hull or
       the double-description method, and throws a clear error rather than half-shipping. Oracle-pinned
       vs `scipy.spatial.HalfspaceIntersection` (`functions/tests/geometry/intersections/geometry-halfspace-oracle.test.ts`,
-      14 tests; hexagon vertex set verified byte-identical to scipy). - **Perfectly-cocircular Delaunay degeneracy** — Bowyer–Watson (like Qhull without joggle)
-      mis-triangulates exact concentric rings; needs a joggle or symbolic perturbation. Documented. - **`delaunay_wasm` kernel** — fix or replace the AssemblyScript kernel, then re-enable dispatch.
-- [x] ✅ **Numerics: B-spline fit/eval + Monte-Carlo/QMC integration — DONE 2026-07-17.**
+      14 tests; hexagon vertex set verified byte-identical to scipy). - **Perfectly-cocircular Delaunay degeneracy** â€” Bowyerâ€“Watson (like Qhull without joggle)
+      mis-triangulates exact concentric rings; needs a joggle or symbolic perturbation. Documented. - **`delaunay_wasm` kernel** â€” fix or replace the AssemblyScript kernel, then re-enable dispatch.
+- [x] âœ… **Numerics: B-spline fit/eval + Monte-Carlo/QMC integration â€” DONE 2026-07-17.**
       `bsplineFit`/`bsplineEval` (de Boor collocation for `s=0` interpolation, least-squares
       smoothing for `s>0`) and `monteCarloIntegrate` (uniform + Halton/Sobol quasi-MC over an
       axis-aligned box), `functions/src/numeric/{bspline,monte-carlo}.ts`. Oracle-pinned vs scipy
       `splrep`/`splev` + known integrals within a 4-sigma band
       (`functions/tests/numeric/quadrature/gap-numerics-bspline-mc-oracle.test.ts`, 18 tests).
-- [x] ✅ **Stiff-ODE breadth: BDF + Radau + `solveODESystem` adaptive control — DONE 2026-07-19.**
-      `solveODE(..., {method:'BDF'})` = scipy's default variable-order (1–5) variable-step NDF-BDF
-      (faithful port: difference-array `D`, `change_D`, simplified-Newton on `(I−c·J)`);
-      `{method:'Radau'}` = 3-stage order-5 L-stable Radau IIA (real 3n×3n simplified-Newton on the
+- [x] âœ… **Stiff-ODE breadth: BDF + Radau + `solveODESystem` adaptive control â€” DONE 2026-07-19.**
+      `solveODE(..., {method:'BDF'})` = scipy's default variable-order (1â€“5) variable-step NDF-BDF
+      (faithful port: difference-array `D`, `change_D`, simplified-Newton on `(Iâˆ’cÂ·J)`);
+      `{method:'Radau'}` = 3-stage order-5 L-stable Radau IIA (real 3nÃ—3n simplified-Newton on the
       collocation system; scipy's exact embedded error estimate). Both in
       `functions/src/numeric/solveODE.ts` (`bdfSolve`/`radauSolve`, module-level like Rosenbrock/RODAS),
       finite-difference or analytic (`jac`) Jacobian, reuse the matrix-LU `_factorSolver`. Oracle-pinned
-      vs scipy `solve_ivp` (`gap-stiff-bdf-radau-oracle.test.ts`): Robertson t=40 BDF Δ≤2.2e-8 / Radau
-      Δ≤3e-10 (mass y1+y2+y3=1 exact); Van der Pol μ=1000 t=3000 BDF Δ=9.5e-7 / Radau Δ=3.3e-9; linear
+      vs scipy `solve_ivp` (`gap-stiff-bdf-radau-oracle.test.ts`): Robertson t=40 BDF Î”â‰¤2.2e-8 / Radau
+      Î”â‰¤3e-10 (mass y1+y2+y3=1 exact); Van der Pol Î¼=1000 t=3000 BDF Î”=9.5e-7 / Radau Î”=3.3e-9; linear
       stiff exact closed forms (e^-10, e^-1) to <1e-6. `solveODESystem` gained an **adaptive** embedded
       RK45 (Dormand-Prince) default path (`_adaptiveRK45System`); explicit `dt` still selects the legacy
-      fixed-step RK4 (back-compat — BVP shooting driver unaffected). Pinned vs exact harmonic oscillator + scipy RK45 Lotka-Volterra (~1e-6).
-- [x] **SURFACED sub-projects (scoped — all 3 of 3 DONE: PDE, DAE, DDE):**
-      **(1) General 1-D parabolic PDE via MOL. ✅ DONE 2026-07-19 (`solveParabolicPDE`).** Solves
-      `u_t = D(x)·u_xx + c(x)·u_x + f(x,t,u)` by method-of-lines (uniform grid, central 2nd/1st
-      differences → stiff ODE system) integrated with the **new `bdfSolve`** (implicit → no CFL cap).
-      Dirichlet + Neumann (ghost-node, O(h²)) BCs; returns `{x, t, u[t][x]}`. Added as a NEW public
+      fixed-step RK4 (back-compat â€” BVP shooting driver unaffected). Pinned vs exact harmonic oscillator + scipy RK45 Lotka-Volterra (~1e-6).
+- [x] **SURFACED sub-projects (scoped â€” all 3 of 3 DONE: PDE, DAE, DDE):**
+      **(1) General 1-D parabolic PDE via MOL. âœ… DONE 2026-07-19 (`solveParabolicPDE`).** Solves
+      `u_t = D(x)Â·u_xx + c(x)Â·u_x + f(x,t,u)` by method-of-lines (uniform grid, central 2nd/1st
+      differences â†’ stiff ODE system) integrated with the **new `bdfSolve`** (implicit â†’ no CFL cap).
+      Dirichlet + Neumann (ghost-node, O(hÂ²)) BCs; returns `{x, t, u[t][x]}`. Added as a NEW public
       entry (`functions/src/numeric/solveParabolicPDE.ts`); legacy explicit-Euler `solvePDE` left
-      unchanged (its numerics are ADR-level). Oracle-pinned: exact heat relerr 1.27e-4 @ nx=81, O(h²)
+      unchanged (its numerics are ADR-level). Oracle-pinned: exact heat relerr 1.27e-4 @ nx=81, O(hÂ²)
       rate **2.000**; manufactured 1.19e-4; Neumann 1.27e-4; scipy `solve_ivp(BDF)` MOL cross-check
-      ≤1.0e-12. 2-D/hyperbolic = further extensions.
-      **(2) DAE (index-1) via BDF. ✅ DONE 2026-07-19 (`solveDAE`).** Semi-explicit `y'=f(t,y,z)` /
-      `0=g(t,y,z)` (index-1 ⟺ `∂g/∂z` nonsingular). Variable-step, variable-order (1–2) BDF on the
+      â‰¤1.0e-12. 2-D/hyperbolic = further extensions.
+      **(2) DAE (index-1) via BDF. âœ… DONE 2026-07-19 (`solveDAE`).** Semi-explicit `y'=f(t,y,z)` /
+      `0=g(t,y,z)` (index-1 âŸº `âˆ‚g/âˆ‚z` nonsingular). Variable-step, variable-order (1â€“2) BDF on the
       differential block + **coupled** Newton solving the BDF equation AND the algebraic constraint
       together each step (block Jacobian FD or analytic; LU via the shared `_factorSolver`); consistent
-      `z0` auto-solve; higher-index detected as singular `∂g/∂z`. Returns `{t, y[t], z[t]}`. Added as a
+      `z0` auto-solve; higher-index detected as singular `âˆ‚g/âˆ‚z`. Returns `{t, y[t], z[t]}`. Added as a
       NEW public entry (`functions/src/numeric/solveDAE.ts`). Oracle-pinned (scipy has no DAE):
-      manufactured/closed-form max abs err 2.35e-7 @ tol1e-9; **constraint residual ≤8.9e-16 over the
-      whole trajectory**; reduce-to-ODE cross-check Δ2.13e-7; RC-circuit + vector (non-identity ∂g/∂z)
+      manufactured/closed-form max abs err 2.35e-7 @ tol1e-9; **constraint residual â‰¤8.9e-16 over the
+      whole trajectory**; reduce-to-ODE cross-check Î”2.13e-7; RC-circuit + vector (non-identity âˆ‚g/âˆ‚z)
       cases. `functions/tests/numeric/ode/dae.test.ts` (11 cases). Higher-index/2-D = further extensions.
-      **(3) DDE (delay ODEs). ✅ DONE 2026-07-19 (`solveDDE`).** Constant-delay `y'(t)=f(t,y(t),
-[y(t−τ₁),…])` via the **method of steps**: adaptive **BS23** (Bogacki–Shampine, the `dde23` pair)
+      **(3) DDE (delay ODEs). âœ… DONE 2026-07-19 (`solveDDE`).** Constant-delay `y'(t)=f(t,y(t),
+[y(tâˆ’Ï„â‚),â€¦])` via the **method of steps**: adaptive **BS23** (Bogackiâ€“Shampine, the `dde23` pair)
   - **cubic-Hermite continuous extension** (dense output) as the history interpolant; step **capped
-    at min(τ)** so delayed args always lie in computed history (fully explicit); **lands exactly on
-    `t0+kτ` breakpoints** so no interval straddles a derivative jump. Multiple delays + vector state;
+    at min(Ï„)** so delayed args always lie in computed history (fully explicit); **lands exactly on
+    `t0+kÏ„` breakpoints** so no interval straddles a derivative jump. Multiple delays + vector state;
     history function-or-constant. Returns `{t, y[t], yInterp}`. NEW public entry
     (`functions/src/numeric/solveDDE.ts`, re-exported via `typed/numeric.ts`). Oracle-pinned (scipy
-    has no DDE; all implementation-independent): method-of-steps EXACT piecewise polys of `y'=−y(t−1)`
-    over 3 intervals **maxAbs 4.996e-16** (machine precision); characteristic roots `s=a·e^{−sτ}` —
-    real-root decay **−0.357403** and complex-root period **4.698**/decay **−0.31818**; ODE-degeneration
-    vs `solveODESystem` **Δ2.4e-10**; breakpoint-landing + C⁰ continuity + y″-jump. `functions/tests/
+    has no DDE; all implementation-independent): method-of-steps EXACT piecewise polys of `y'=âˆ’y(tâˆ’1)`
+    over 3 intervals **maxAbs 4.996e-16** (machine precision); characteristic roots `s=aÂ·e^{âˆ’sÏ„}` â€”
+    real-root decay **âˆ’0.357403** and complex-root period **4.698**/decay **âˆ’0.31818**; ODE-degeneration
+    vs `solveODESystem` **Î”2.4e-10**; breakpoint-landing + Câ° continuity + yâ€³-jump. `functions/tests/
 dde.test.ts` (14 cases). Variable/state-dependent delays + neutral DDEs = further extensions.
-- [x] **Stats:** ✅ **GLM (Poisson/Gamma IRLS), `mvnPdf`/`mvnSample`, `tTestPower` DONE 2026-07-16
-      (functions@0.41.0)** — statsmodels/scipy-pinned. ✅ **Gaussian-process regression
-      (`gaussianProcessRegression`/`gpRegression`; RBF + Matérn 3/2 & 5/2; posterior mean+variance)
-      DONE 2026-07-18** — sklearn-pinned to machine precision (max |Δ| mean 5.6e-16, std 1.9e-15). ✅
+- [x] **Stats:** âœ… **GLM (Poisson/Gamma IRLS), `mvnPdf`/`mvnSample`, `tTestPower` DONE 2026-07-16
+      (functions@0.41.0)** â€” statsmodels/scipy-pinned. âœ… **Gaussian-process regression
+      (`gaussianProcessRegression`/`gpRegression`; RBF + MatÃ©rn 3/2 & 5/2; posterior mean+variance)
+      DONE 2026-07-18** â€” sklearn-pinned to machine precision (max |Î”| mean 5.6e-16, std 1.9e-15). âœ…
       **Dirichlet + Wishart sampling (`dirichletSample`/`dirichletPdf`/`wishartSample`) DONE 2026-07-18**
-      — `dirichletPdf` scipy-pinned (~1e-12); samplers moment-convergence-pinned (Dirichlet mean within
+      â€” `dirichletPdf` scipy-pinned (~1e-12); samplers moment-convergence-pinned (Dirichlet mean within
       ~1 SE, Wishart mean within ~2 SE over 200k draws).
-- [~] **Special-fns Phase-5 extension (niche):** ✅ **`polylog`, `struveH`/`struveL`, `kelvinBer`/
-  `kelvinBei`, `barnesG` DONE 2026-07-16 (functions@0.42.0)** — mpmath dps=25-pinned, machine
-  precision. ✅ **`siegelZ`/`riemannSiegelZ`, `lerchPhi`, `parabolicCylinderD`, `coulombF` DONE
-  2026-07-19** (`functions/src/special/wave-functions.ts`, 45-test mpmath dps=30 oracle) — max rel
+- [~] **Special-fns Phase-5 extension (niche):** âœ… **`polylog`, `struveH`/`struveL`, `kelvinBer`/
+  `kelvinBei`, `barnesG` DONE 2026-07-16 (functions@0.42.0)** â€” mpmath dps=25-pinned, machine
+  precision. âœ… **`siegelZ`/`riemannSiegelZ`, `lerchPhi`, `parabolicCylinderD`, `coulombF` DONE
+  2026-07-19** (`functions/src/special/wave-functions.ts`, 45-test mpmath dps=30 oracle) â€” max rel
   err siegelZ 4.3e-15 / lerchPhi 1.0e-14 / pcfd 6.4e-15 / coulombF 3.6e-13.
-  ✅ **`coulombG` (+ `coulombFG` bundle) DONE 2026-07-19** — Barnett/Steed continued fractions
-  (DLMF §33.8: CF1 for `F'/F`, complex CF2 for `p+iq`, Steed recovery via Wronskian `F'G−FG'=1`);
+  âœ… **`coulombG` (+ `coulombFG` bundle) DONE 2026-07-19** â€” Barnett/Steed continued fractions
+  (DLMF Â§33.8: CF1 for `F'/F`, complex CF2 for `p+iq`, Steed recovery via Wronskian `F'Gâˆ’FG'=1`);
   reuses `coulombF` for the regular-solution sign. mpmath dps=30 corpus (192 pts): Wronskian
-  residual ≤6.7e-16, and ≤6.9e-13 rel err at/above the turning point `ρ_tp = η+√(η²+L(L+1))`.
-  **Validated domain excludes** the deep-sub-turning-point corner (large +η, ρ≪ρ_tp, e.g. η=5, ρ≤1)
-  where CF2 degrades — documented in the docstring (Steed-method limit in the forbidden region).
+  residual â‰¤6.7e-16, and â‰¤6.9e-13 rel err at/above the turning point `Ï_tp = Î·+âˆš(Î·Â²+L(L+1))`.
+  **Validated domain excludes** the deep-sub-turning-point corner (large +Î·, Ïâ‰ªÏ_tp, e.g. Î·=5, Ïâ‰¤1)
+  where CF2 degrades â€” documented in the docstring (Steed-method limit in the forbidden region).
   **Surfaced (scoped designs):**
-  - [x] **Mathieu (`ce_n`/`se_n`, characteristic values `a_n(q)`/`b_n(q)`) — ✅ DONE 2026-07-19.**
+  - [x] **Mathieu (`ce_n`/`se_n`, characteristic values `a_n(q)`/`b_n(q)`) â€” âœ… DONE 2026-07-19.**
         `functions/src/special/mathieu.ts`: symmetric tridiagonal eigenproblem for the Fourier
         coefficients (4 parity classes; N=50 truncation), **reusing matrix `eig`** (functions already
-        depends on matrix — schur/geometry-extra import it, so the package boundary is already crossed;
+        depends on matrix â€” schur/geometry-extra import it, so the package boundary is already crossed;
         the design note's "local QL" caveat was moot). `mathieuA`/`mathieuB` (char values), `mathieuCe`/
         `mathieuSe` (angular fns via the eigenvector's Fourier coeffs), DLMF/A&S normalization
-        (`(1/π)∫ce²=1`, dominant coeff positive). **Installed mpmath 1.3.0 lacks the Mathieu family** →
-        oracle is `scipy.special` (identical DLMF convention; `cem(0,0,0)=1/√2` verified). Pinned:
-        a_n/b_n relerr ≤1.2e-14, ce/se abserr ≤7.8e-15 (n≤6, q∈{0.5,1,2,5,10}), q→0 limit exact,
-        ODE residual ≤2e-7 (finite-difference-limited). `gap-special-mathieu-oracle.test.ts` (252 asserts).
-  - [x] **Spheroidal wave functions — ✅ DONE 2026-08-30.** Prolate `λ_mn(c)`, `S_mn(c, η)`,
-        `R_mn^{(1)}(c, ξ)` via the associated-Legendre expansion (Flammer/Hodge, tridiagonal `eig`).
+        (`(1/Ï€)âˆ«ceÂ²=1`, dominant coeff positive). **Installed mpmath 1.3.0 lacks the Mathieu family** â†’
+        oracle is `scipy.special` (identical DLMF convention; `cem(0,0,0)=1/âˆš2` verified). Pinned:
+        a_n/b_n relerr â‰¤1.2e-14, ce/se abserr â‰¤7.8e-15 (nâ‰¤6, qâˆˆ{0.5,1,2,5,10}), qâ†’0 limit exact,
+        ODE residual â‰¤2e-7 (finite-difference-limited). `gap-special-mathieu-oracle.test.ts` (252 asserts).
+  - [x] **Spheroidal wave functions â€” âœ… DONE 2026-08-30.** Prolate `Î»_mn(c)`, `S_mn(c, Î·)`,
+        `R_mn^{(1)}(c, Î¾)` via the associated-Legendre expansion (Flammer/Hodge, tridiagonal `eig`).
         `c=0` recovers Ferrers `P_n^m`. Exports: `spheroidalLambda` / `spheroidalCharacteristic` /
         `spheroidalAngular` / `spheroidalRadial` / `ferrersP`.
-- [~] **Housekeeping:** ✅ **`linprog` free-variable (lower=null) path pinned** (scipy oracle, was already
-  correct) and ✅ **`multipleComparison`↔`multipleTest` unified** (one shared impl, both names kept;
-  `chiSquareTest`/`chi2Contingency` documented as complementary, not redundant) — both 2026-07-16
-  (functions@0.37.0). ✅ **`constants` updated CODATA-2018 → CODATA-2022** (2026-07-18): 27 measured
-  constants (masses/α/permittivities/Planck-units/etc.) oracle-pinned to `scipy.constants`; the 5
+- [~] **Housekeeping:** âœ… **`linprog` free-variable (lower=null) path pinned** (scipy oracle, was already
+  correct) and âœ… **`multipleComparison`â†”`multipleTest` unified** (one shared impl, both names kept;
+  `chiSquareTest`/`chi2Contingency` documented as complementary, not redundant) â€” both 2026-07-16
+  (functions@0.37.0). âœ… **`constants` updated CODATA-2018 â†’ CODATA-2022** (2026-07-18): 27 measured
+  constants (masses/Î±/permittivities/Planck-units/etc.) oracle-pinned to `scipy.constants`; the 5
   SI-fixed constants (c/h/e/k/N_A) and constants derived purely from them left untouched; standing
   oracle guard added (`functions/tests/unit-functions/physical-constants-codata2022.test.ts`).
 
-### 🔧 Forked dependency libs (typed-function, workerpool) — standing grant 2026-07-16
+### ðŸ”§ Forked dependency libs (typed-function, workerpool) â€” standing grant 2026-07-16
 
 Already standalone repos (`~/danie/github/{typed-function,workerpool}` + github.com/danielsimonjr/\*),
 consumed by MathTS wrapper packages via bare `github:` refs. [[feedback-manage-forked-deps]]
 
-- [x] **Publish pending fork changes — BLOCKED ON DANIEL (not on the agent).** Confirmed 2026-08-30:
+- [x] **Publish pending fork changes â€” BLOCKED ON DANIEL (not on the agent).** Confirmed 2026-08-30:
       publishing `@danielsimonjr/typed-function@5.0.0-alpha.3` and `@danielsimonjr/workerpool@10.2.1`
       requires the maintainer's npm credentials + explicit confirm. The in-repo wrappers already
       consume the `github:` refs; nothing in MathTS is waiting on those publishes to function.
-- [x] **First-party integration of typed-function/workerpool — CLOSED as ADR-held 2026-08-30.**
+- [x] **First-party integration of typed-function/workerpool â€” CLOSED as ADR-held 2026-08-30.**
       The blocking analysis is met, but absorbing the forks is a packaging/boundary ADR (like
       BigNumber-in-core), not a correctness gap. The wrappers already ship; collapsing them is
       a separate repo-structure decision, not unfinished library work.
 
 ### Numerical accuracy (NumPy/SciPy parity)
 
-- [x] ✅ **`sum`/`mean` were ~46,000× less accurate than NumPy — FIXED** (2026-07-14). Naive `s += x`
-      → error O(n)·ε. Now **pairwise (cascade) summation** like `np.sum` → O(log n)·ε.
-      1e6 × 0.1: **1.3e-11 → 2.9e-16** (NumPy: 2.9e-16 — parity). `mean`/`std`/`variance` inherit it.
-      **1.03× FASTER** than naive (8 accumulators break the dependency chain) — there was no trade.
+- [x] âœ… **`sum`/`mean` were ~46,000Ã— less accurate than NumPy â€” FIXED** (2026-07-14). Naive `s += x`
+      â†’ error O(n)Â·Îµ. Now **pairwise (cascade) summation** like `np.sum` â†’ O(log n)Â·Îµ.
+      1e6 Ã— 0.1: **1.3e-11 â†’ 2.9e-16** (NumPy: 2.9e-16 â€” parity). `mean`/`std`/`variance` inherit it.
+      **1.03Ã— FASTER** than naive (8 accumulators break the dependency chain) â€” there was no trade.
       Fixed on EVERY reachable path: typed `sum`/`mean` (Array + Float64Array), `ComputePool.sum`,
-      factory `sum`. ⚠️ I first fixed the _factory_ layer and nothing changed — the public `sum` is a
+      factory `sum`. âš ï¸ I first fixed the _factory_ layer and nothing changed â€” the public `sum` is a
       FOURTH implementation in `typed/arithmetic.ts`. Same trap as the three `fft`s.
-- [x] ✅ **`norm(x,2)` overflowed/underflowed — FIXED** (2026-07-14). `sqrt(Σx²)` squares before
-      adding → `Infinity` at 1e200 and **silently 0** at 1e-200. Now LAPACK `dnrm2` scaling:
-      2e200 / 2e-200 exactly. **NumPy still gets this wrong** (`np.linalg.norm([1e200]*4)` → `inf`).
-- [x] ✅ **`fsum` added** — exactly-rounded (Neumaier) summation, the `math.fsum` equivalent.
+- [x] âœ… **`norm(x,2)` overflowed/underflowed â€” FIXED** (2026-07-14). `sqrt(Î£xÂ²)` squares before
+      adding â†’ `Infinity` at 1e200 and **silently 0** at 1e-200. Now LAPACK `dnrm2` scaling:
+      2e200 / 2e-200 exactly. **NumPy still gets this wrong** (`np.linalg.norm([1e200]*4)` â†’ `inf`).
+- [x] âœ… **`fsum` added** â€” exactly-rounded (Neumaier) summation, the `math.fsum` equivalent.
       `fsum([1e16,1,-1e16])` = 1 where `sum` (and `np.sum`) give 0.
-- [x] ✅ **`dot`/`distance`/`cumsum` audited + FIXED** (2026-07-14). Measured against live NumPy
+- [x] âœ… **`dot`/`distance`/`cumsum` audited + FIXED** (2026-07-14). Measured against live NumPy
       first, then fixed at root with three new `core/src/numeric/stable.ts` primitives, each
-      **beating NumPy**: **`pairwiseDot`** (`dot` was ~18× worse than np.dot: relErr 6.6e-15 → 0),
-      **`scaledDistance`** (`distance` = `sqrt(Σ(a−b)²)` overflowed to `inf` / **silently
+      **beating NumPy**: **`pairwiseDot`** (`dot` was ~18Ã— worse than np.dot: relErr 6.6e-15 â†’ 0),
+      **`scaledDistance`** (`distance` = `sqrt(Î£(aâˆ’b)Â²)` overflowed to `inf` / **silently
       underflowed to 0**; now 2e200 / 2e-200 exact where NumPy's `linalg.norm` still gets inf/0),
-      **`neumaierCumsum`** (compensated prefix scan; np.cumsum drifts O(n)·ε ~1.3e-11 → exact).
-      ⚠️ **The `sum` trap AGAIN — caught by adversarial review + a behavior probe:** the public
+      **`neumaierCumsum`** (compensated prefix scan; np.cumsum drifts O(n)Â·Îµ ~1.3e-11 â†’ exact).
+      âš ï¸ **The `sum` trap AGAIN â€” caught by adversarial review + a behavior probe:** the public
       `distance`/`cumsum` a consumer imports are the mathjs FACTORY impls (`geometry/distance.ts`,
       `statistics/cumsum.ts`), NOT the typed `parallelStat*` I first fixed. Probed the built package
       to confirm (returned `Infinity`/`1.3e-11`), then fixed the factory paths too (retired two
       naive WASM scans) + the compat `_denseDot`. Fixed on all 4 layers now (typed Array,
-      computePool sequential, factory, compat). `logsumexp` checked — already at scipy parity.
-      ✅ **RELEASED + verified live** (2026-07-14): core@0.8.0, functions@0.23.0, parallel@0.5.0
-      (+ dependency cascade). Confirmed by downloading the published tarballs — core dist defines
+      computePool sequential, factory, compat). `logsumexp` checked â€” already at scipy parity.
+      âœ… **RELEASED + verified live** (2026-07-14): core@0.8.0, functions@0.23.0, parallel@0.5.0
+      (+ dependency cascade). Confirmed by downloading the published tarballs â€” core dist defines
       the three primitives, functions dist calls them in the factory paths.
-- [x] ✅ **`corr` returned |corr| > 1 — FIXED** (2026-07-15). One-pass computational formula
-      `n·ΣXY − ΣX·ΣY` catastrophically cancels on large means → `corr` of two ~1e9 series returned
-      **52** for a true **−1**. Rewrote to stable two-pass (center, then `Σdx·dy/√(Σdx²·Σdy²)`),
-      pairwise-accurate; matches `np.corrcoef`. Pinned by `|corr|≤1`. `cov` verified at NumPy parity
-      (~1e-13), `hypot`/`prod`/`quantileSeq`-linear verified at parity — no defect there.
-- [x] ✅ **BigNumber decimal.js-API incompatibility — LARGE FIX** (2026-07-15). Chasing the reported
+- [x] âœ… **`corr` returned |corr| > 1 â€” FIXED** (2026-07-15). One-pass computational formula
+      `nÂ·Î£XY âˆ’ Î£XÂ·Î£Y` catastrophically cancels on large means â†’ `corr` of two ~1e9 series returned
+      **52** for a true **âˆ’1**. Rewrote to stable two-pass (center, then `Î£dxÂ·dy/âˆš(Î£dxÂ²Â·Î£dyÂ²)`),
+      pairwise-accurate; matches `np.corrcoef`. Pinned by `|corr|â‰¤1`. `cov` verified at NumPy parity
+      (~1e-13), `hypot`/`prod`/`quantileSeq`-linear verified at parity â€” no defect there.
+- [x] âœ… **BigNumber decimal.js-API incompatibility â€” LARGE FIX** (2026-07-15). Chasing the reported
       `cumsum(BigNumber[])` crash uncovered a systematic issue: the mathjs-lineage factory layer
       assumed decimal.js methods (`plus`/`minus`/`lte`/`gte`/`eq`/`cmp`) that core's BigNumber lacks
       (it has `add`/`sub`/`lessThanOrEqual`/`equals`/`compareTo`). **Root-cause CORE fix:** BigNumber
@@ -848,62 +846,62 @@ consumed by MathTS wrapper packages via bare `github:` refs. [[feedback-manage-f
       Plus method-name fixes across addScalar/subtractScalar/nearlyEqual/compare/smaller/smallerEq/
       largerEq/equalScalar/cumsum/quantileSeq/factorial/isPrime. Restores sort/median/min/max/cumsum/
       corr/isPrime on BigNumbers (all previously crashed or mis-ordered). Full suites green.
-- [x] ✅ **BigNumber factory follow-up — ALSO FIXED** (2026-07-15, from the adversarial review).
+- [x] âœ… **BigNumber factory follow-up â€” ALSO FIXED** (2026-07-15, from the adversarial review).
       `factorial`/`gamma(BigNumber)` (rewrote `bigFactorial` to core's exact bigint arithmetic,
       dropping the decimal.js `BigNumber.clone`/`.precision`/`.minus`/`new BigNumber(n)`) and
-      scalar-BigNumber `quantileSeq` (root cause was `bignumber(aBigNumber) → Infinity`, a
+      scalar-BigNumber `quantileSeq` (root cause was `bignumber(aBigNumber) â†’ Infinity`, a
       non-idempotent conversion in `factories/scope.ts`, now guards `instanceof BigNumber` + handles
       Fraction/numeric-like). `bitwise` ops on BigNumbers **verified already working** (the
       decimal.js code in `utils/bignumber/bitwise.ts` is shadowed/dormant, like floor/ceil/expm1/
-      log1p/gcd — the typed layer handles the public path). Regression-tested in
+      log1p/gcd â€” the typed layer handles the public path). Regression-tested in
       `functions/tests/statistics/reductions/bignumber-operations.test.ts`.
-- [x] ✅ **`variance`/`std` were ~10⁶× less accurate than NumPy — FIXED** (2026-07-15). On large-mean
+- [x] âœ… **`variance`/`std` were ~10â¶Ã— less accurate than NumPy â€” FIXED** (2026-07-15). On large-mean
       data variance was relErr ~1e-7 (NumPy ~1e-13, exact representable). Public typed path used
       **Welford** (`m2OfArray`), parallel path a **naive mean + uncorrected two-pass**, factory/std
       naive **WASM** kernels. New `sumSquaredDeviations` core primitive (corrected two-pass
-      `Σd²−(Σd)²/n`, pairwise mean) backs every path; retired WASM statsVariance/statsStd. Now
-      machine-precision, **beats NumPy**. ⚠️ The `sum` trap AGAIN: public `variance` is the TYPED
+      `Î£dÂ²âˆ’(Î£d)Â²/n`, pairwise mean) backs every path; retired WASM statsVariance/statsStd. Now
+      machine-precision, **beats NumPy**. âš ï¸ The `sum` trap AGAIN: public `variance` is the TYPED
       `typed/arithmetic.ts` one (I first fixed the factory). Fixed both. std/zscore/corr inherit it.
-- [x] ✅ **[cleanup] Dead `statsVariance`/`statsStd` WASM decls — REMOVED 2026-07-16 (matrix@0.4.6).**
+- [x] âœ… **[cleanup] Dead `statsVariance`/`statsStd` WASM decls â€” REMOVED 2026-07-16 (matrix@0.4.6).**
       Rule-4 check found the scope was **narrower** than written: only the TS `AsModule` type declarations
       in `functions/src/wasm/WasmLoader.ts` + `matrix/src/backends/WasmLoader.ts` were dead (0 live callers,
-      only retirement comments) — the AS source never exported these names (the general-library
+      only retirement comments) â€” the AS source never exported these names (the general-library
       `array_variance`/`array_stddev` kernels stay). TS-only removal, so **no `build:wasm`/manifest regen**
       needed. **Follow-up:** broader dead-`stats*`-decl audit vs actual binary exports (statsMedian/Sum/
-      Cumsum/Correlation/Covariance also show 0 refs) — verify against `WebAssembly.Module.exports()`.
+      Cumsum/Correlation/Covariance also show 0 refs) â€” verify against `WebAssembly.Module.exports()`.
 
   ### Functionality expansion (2026-07-15, per "best scientific/engineering modeling library")
 
-- [x] ✅ **`solveODE` was 100% broken on its JS path — FIXED + hardened** (2026-07-15). The RK stage
-      combination used mathjs `multiply(h,a[i],k)` (vector·matrix semantics MathTS's typed multiply
-      rejects) → threw on EVERY call; masked in CI because the test env loads WASM (scalar ODEs and
+- [x] âœ… **`solveODE` was 100% broken on its JS path â€” FIXED + hardened** (2026-07-15). The RK stage
+      combination used mathjs `multiply(h,a[i],k)` (vectorÂ·matrix semantics MathTS's typed multiply
+      rejects) â†’ threw on EVERY call; masked in CI because the test env loads WASM (scalar ODEs and
       WASM-less consumers always broke). Now combines stages term-by-term (`stageCombo`), works for
       scalar + vector systems, both RK23/RK45, forward/backward. Also added a Hairer initial-step
-      heuristic (was using the whole interval as step 1 → RK23 silently returned 1/3 for y'=-y).
+      heuristic (was using the whole interval as step 1 â†’ RK23 silently returned 1/3 for y'=-y).
       Verified vs closed forms; `functions/tests/numeric/ode/solveode-jspath.test.ts`.
-- [x] ✅ **Stiff ODE solver (Rosenbrock/ode23s) — ADDED** (2026-07-15). `solveODE(..., {method:
-'Rosenbrock'})` — linearly-implicit ode23s (Shampine-Reichelt), L-stable, FD Jacobian + LU
-      solve of I−hγJ per step, adaptive. Verified vs a linear stiff system's exact solution and vs
-      scipy BDF on stiff Van der Pol(μ=1000). Plain-number state; RK45 stays default for non-stiff.
+- [x] âœ… **Stiff ODE solver (Rosenbrock/ode23s) â€” ADDED** (2026-07-15). `solveODE(..., {method:
+'Rosenbrock'})` â€” linearly-implicit ode23s (Shampine-Reichelt), L-stable, FD Jacobian + LU
+      solve of Iâˆ’hÎ³J per step, adaptive. Verified vs a linear stiff system's exact solution and vs
+      scipy BDF on stiff Van der Pol(Î¼=1000). Plain-number state; RK45 stays default for non-stiff.
       `functions/tests/numeric/ode/solveode-jspath.test.ts`.
-- [x] ✅ **[follow-up] Stiff solver niceties — COMPLETE.** ✅ **RODAS (4th-order L-stable Rosenbrock) + analytic-
-      Jacobian (`jac`) option + Robertson test DONE 2026-07-16 (functions@0.41.0)** — RODAS reaches
+- [x] âœ… **[follow-up] Stiff solver niceties â€” COMPLETE.** âœ… **RODAS (4th-order L-stable Rosenbrock) + analytic-
+      Jacobian (`jac`) option + Robertson test DONE 2026-07-16 (functions@0.41.0)** â€” RODAS reaches
       tol 1e-8 in 256 steps vs ode23s's 1487; verified vs exact linear-stiff + scipy Radau.
-  - [x] ✅ **Reuse the matrix package's LU DONE 2026-07-18.** Added a `luSolve(fac, b)` primitive to
+  - [x] âœ… **Reuse the matrix package's LU DONE 2026-07-18.** Added a `luSolve(fac, b)` primitive to
         `@danielsimonjr/mathts-matrix` (solve against an `lu()` factorisation, numpy-pinned). The stiff
-        step now routes its per-step `(I−hγJ)k=b` solve through a **threshold hybrid** (`_factorSolver`):
-        inline elimination for n<8 (measured 1.8×–8× faster on the tiny n=1–3 iteration matrices the stiff
-        solvers actually use — matrix `DenseMatrix`/`lu()` alloc overhead dwarfs the O(n³) work), matrix
-        `lu()`+`luSolve` factor-once for n≥8 (crossover matches `native-accel` threshold; up to 4× faster
+        step now routes its per-step `(Iâˆ’hÎ³J)k=b` solve through a **threshold hybrid** (`_factorSolver`):
+        inline elimination for n<8 (measured 1.8Ã—â€“8Ã— faster on the tiny n=1â€“3 iteration matrices the stiff
+        solvers actually use â€” matrix `DenseMatrix`/`lu()` alloc overhead dwarfs the O(nÂ³) work), matrix
+        `lu()`+`luSolve` factor-once for nâ‰¥8 (crossover matches `native-accel` threshold; up to 4Ã— faster
         by n=40). Small-path numerics bit-for-bit unchanged (verified on the full stiff corpus); large path
         pinned to the exact heat-equation mode. `matrix/tests/operations/lu-solve.test.ts`,
         `functions/tests/numeric/ode/solveode-jspath.test.ts`.
-  - [x] ✅ **Event detection (`events` option) DONE 2026-07-18.** scipy `solve_ivp`-style: one
+  - [x] âœ… **Event detection (`events` option) DONE 2026-07-18.** scipy `solve_ivp`-style: one
         `g(t, y)` event function or an array; zero crossings between accepted steps are located by
         cubic-Hermite dense interpolation + bisection and returned in `tEvents`/`yEvents` (one list per
-        event fn). `terminal` (`true`/count) stops the integration at the crossing; `direction` (±1)
+        event fn). `terminal` (`true`/count) stops the integration at the crossing; `direction` (Â±1)
         filters the crossing sign; attributes on the function or `{event, terminal, direction}` object
-        form. Method-agnostic (post-pass over the accepted trajectory — RK + stiff alike); plain-number
+        form. Method-agnostic (post-pass over the accepted trajectory â€” RK + stiff alike); plain-number
         state. Pinned to scipy `solve_ivp(..., events=)`: projectile ground-hit to 4e-15, harmonic
         up-crossings to ~3e-13, multi-event sin/cos to ~4e-9 (`functions/tests/numeric/ode/solveode-events.test.ts`).
         **Stiff-solver niceties follow-up now COMPLETE.**
@@ -913,129 +911,129 @@ consumed by MathTS wrapper packages via bare `github:` refs. [[feedback-manage-f
 Fresh sweep of the whole special-function + distribution surface. **Overwhelmingly machine-precision**
 already: gamma/lgamma/digamma/erf/erfc/beta/betainc/gammainc/besselJ/besselI/elliptic/expm1/log1p all
 ~1e-14 to 1e-16; every distribution CDF/quantile/PMF ~1e-14 even deep in the tails (`normalCDF(-10)=
-7.6e-24` correct to 14 digits; `gammaCDF` exact) — the prior oracle-pinning sprints paid off. Two real
+7.6e-24` correct to 14 digits; `gammaCDF` exact) â€” the prior oracle-pinning sprints paid off. Two real
 defects found + fixed:
 
-- [x] ✅ **`zeta` at negative arguments — FIXED** (2026-07-15). `zeta(-3)` (exact 1/120) was **1.5e-7**
+- [x] âœ… **`zeta` at negative arguments â€” FIXED** (2026-07-15). `zeta(-3)` (exact 1/120) was **1.5e-7**
       off: the direct Borwein series cancels for negative Re (terms grow like k^|Re s|). Now reflects
-      via the functional equation for Re(s) < 0 → routes through ζ(1-s), Re>1. **1.5e-7 → 1.9e-14**
-      (~8×10⁶ better); every negative arg now machine-precision; positive/critical-strip/complex
+      via the functional equation for Re(s) < 0 â†’ routes through Î¶(1-s), Re>1. **1.5e-7 â†’ 1.9e-14**
+      (~8Ã—10â¶ better); every negative arg now machine-precision; positive/critical-strip/complex
       unchanged. `special/zeta.ts`.
-- [x] ✅ **`besselK` transition band (x≈8–11) — IMPROVED** (2026-07-15). The K0/K1 ascending series
-      cancels two O(I0(x)) terms, so its error grows with x — ~5.3e-9 at the old x=9 crossover. Moved
-      the series→asymptotic crossover to x=8 (asymptotic overtakes by x≈8.5): peak **5.3e-9 → 1.6e-9**
-      (~3×). Machine-precision below x=5 and above x=15 throughout.
-- [x] ✅ **Machine-precision `besselK` — DONE 2026-07-16 (functions@0.38.0).** Replaced the series/
+- [x] âœ… **`besselK` transition band (xâ‰ˆ8â€“11) â€” IMPROVED** (2026-07-15). The K0/K1 ascending series
+      cancels two O(I0(x)) terms, so its error grows with x â€” ~5.3e-9 at the old x=9 crossover. Moved
+      the seriesâ†’asymptotic crossover to x=8 (asymptotic overtakes by xâ‰ˆ8.5): peak **5.3e-9 â†’ 1.6e-9**
+      (~3Ã—). Machine-precision below x=5 and above x=15 throughout.
+- [x] âœ… **Machine-precision `besselK` â€” DONE 2026-07-16 (functions@0.38.0).** Replaced the series/
       asymptotic split with the uniformly-accurate **NR `bessik`** method (Temme series x<2, Steed CF2
-      x≥2) for K0/K1; order recurrence n≥2 unchanged. Worst-case relerr across x∈[0.1,50] now **~8e-16**
-      (band x∈[8,11]: 1.3e-10 → **5.3e-16**, independently re-verified on dist). mpmath-pinned in
+      xâ‰¥2) for K0/K1; order recurrence nâ‰¥2 unchanged. Worst-case relerr across xâˆˆ[0.1,50] now **~8e-16**
+      (band xâˆˆ[8,11]: 1.3e-10 â†’ **5.3e-16**, independently re-verified on dist). mpmath-pinned in
       `gap-besselk-precision-oracle.test.ts`. `besselY` was already fine (~1e-13, no exponential
-      cancellation) — untouched. `zeta` near s→1 (~4e-13, inherent) left as documented.
+      cancellation) â€” untouched. `zeta` near sâ†’1 (~4e-13, inherent) left as documented.
 
-> **Reduction/statistics accuracy audit — SUBSTANTIALLY COMPLETE (2026-07-15).** Every common
+> **Reduction/statistics accuracy audit â€” SUBSTANTIALLY COMPLETE (2026-07-15).** Every common
 > reduction is now at or beyond NumPy: `sum`/`mean` (core@0.7.0), `norm`/`fsum` (0.7.0),
 > `dot`/`distance`/`cumsum` (0.8.0), `corr` (0.9.0), `variance`/`std` (0.10.0). Verified at-parity
 > (no defect): `cov` (~1e-13), `hypot` (scaled), `geomean`/`kurtosis` (~1e-8), `quantileSeq`-linear,
 > `mad`. The remaining items below are **documented non-decisions or features**, not accuracy defects.
 
-- ⬜ **[documented non-decision] `prod` overflows on representable results — NOT fixing.**
-  `prod([1e300,1e300,1e-300,1e-300])` → `Infinity` (true value 1) because intermediate products
+- â¬œ **[documented non-decision] `prod` overflows on representable results â€” NOT fixing.**
+  `prod([1e300,1e300,1e-300,1e-300])` â†’ `Infinity` (true value 1) because intermediate products
   overflow. Same _class_ as the norm/distance silent-overflow, BUT: (1) the trigger (600-order
   magnitude span in the factors) is far rarer; (2) `np.prod`/`math.prod`/every mainstream lib
-  behave identically — no competitive gap; (3) a correct overflow-safe product needs
-  exponent-tracking (`frexp`/`ldexp`) whose 0/Inf/NaN edge cases (`0×Inf`, a zero alongside
-  overflowing normal factors) are fiddly and MORE commonly hit than the case fixed — the fix's
+  behave identically â€” no competitive gap; (3) a correct overflow-safe product needs
+  exponent-tracking (`frexp`/`ldexp`) whose 0/Inf/NaN edge cases (`0Ã—Inf`, a zero alongside
+  overflowing normal factors) are fiddly and MORE commonly hit than the case fixed â€” the fix's
   risk exceeds its benefit. If ever pursued: scale the mantissa by powers of 2 each step
   (exact), accumulate the exponent, `ldexp` at the end; handle 0/Inf/NaN via a separate
   order-preserving accumulator.
-- [x] ✅ **`quantileSeq` non-linear interpolation modes — DONE 2026-07-16 (functions@0.38.0).** Added
+- [x] âœ… **`quantileSeq` non-linear interpolation modes â€” DONE 2026-07-16 (functions@0.38.0).** Added
       numpy's `lower`/`higher`/`nearest`/`midpoint` via an optional trailing `mode` arg (`linear`
-      stays the default → all existing calls unchanged). Oracle-pinned vs numpy in
+      stays the default â†’ all existing calls unchanged). Oracle-pinned vs numpy in
       `gap-quantile-modes-oracle.test.ts` (incl. round-half-to-even ties).
-- ⬜ **[non-decision] `skewness` ~1e-6 abs error on large-mean data is near-zero-value inflation**
+- â¬œ **[non-decision] `skewness` ~1e-6 abs error on large-mean data is near-zero-value inflation**
   (the 3rd central moment of near-symmetric data is ~0, so abs ~7e-7 reads as large relative
   error). For any genuinely-skewed distribution it's accurate. Not a real defect; leave.
 
 ### WebGPU acceleration epic### WebGPU acceleration epic (design: `docs/superpowers/specs/2026-07-10-webgpu-acceleration-design.md`)
 
-- [x] **Spec 1a — shared GPU foundation extraction** — ✅ DONE (2026-07-10). New leaf
+- [x] **Spec 1a â€” shared GPU foundation extraction** â€” âœ… DONE (2026-07-10). New leaf
       package `@danielsimonjr/mathts-gpu` (`GPUContext`/`BufferPool`/`detect`/generic
       `ShaderManager` + hardened never-throw `getGpuDevice()`); `matrix`'s `GPUBackend`
       rewired onto it (registers `BUILTIN_SHADERS` at init), full back-compat re-export,
       no behavior change.
-- [x] **Spec 1b — RETIRED / re-scoped** (2026-07-10, after Adam+Eve adversarial review —
+- [x] **Spec 1b â€” RETIRED / re-scoped** (2026-07-10, after Adam+Eve adversarial review â€”
       `docs/superpowers/specs/2026-07-10-webgpu-spec1b-flag-matmul.md`). Recon killed the
       sketched design: `BackendManager`'s GPU route is **dead** (`gpuMatrixBackend` is never
       registered) **and sync** (GPU is async), and the matmul proof (`gpuMatmul`) already
       exists. Both reviewers converged that a standalone default-OFF flag would _silently
       regress_ the working `gpuMatmul` in browsers (invisible to CI) and that the flag's real
-      home is Spec 2's implicit routing. Shipped instead: the honest residue — a preexisting
+      home is Spec 2's implicit routing. Shipped instead: the honest residue â€” a preexisting
       never-throw bug fix on the GPU path + accurate `functions.md` coverage docs.
-- [x] **Browser GPU gate made real** (2026-07-10) — `test:browser` had **never executed a WGSL
-      kernel** (bundled `chrome-headless-shell` has no adapter; the 4×4 matrix was below the
+- [x] **Browser GPU gate made real** (2026-07-10) â€” `test:browser` had **never executed a WGSL
+      kernel** (bundled `chrome-headless-shell` has no adapter; the 4Ã—4 matrix was below the
       65,536-element threshold; both swallowed by a trivially-passing `catch`). Now launches the
       **system Chrome** (real NVIDIA adapter), skips loudly when no GPU, and validates `gpuMatmul`
-      above the threshold against an f64 oracle using **irrational** operands (integers <2²⁴ are
-      exact in f32 and cannot discriminate GPU-f32 from CPU-f64). Measured **4.5e-7** — the GPU
+      above the threshold against an f64 oracle using **irrational** operands (integers <2Â²â´ are
+      exact in f32 and cannot discriminate GPU-f32 from CPU-f64). Measured **4.5e-7** â€” the GPU
       path is now _proven_. Exposed + fixed a dead kernel: `sumReduce` used the WGSL **reserved
       keyword** `shared` and never compiled; added a compile guard over every builtin shader.
-- [x] **Spec 2 — GPU tier for fused element-wise chains** — ✅ DONE (2026-07-13). `enableGpu()`
-      flag (default OFF; f32 precision is opt-in), `fuseUnaryChainAsync` (GPU→WASM→JS), and
+- [x] **Spec 2 â€” GPU tier for fused element-wise chains** â€” âœ… DONE (2026-07-13). `enableGpu()`
+      flag (default OFF; f32 precision is opt-in), `fuseUnaryChainAsync` (GPUâ†’WASMâ†’JS), and
       `elementwiseChainGpuDispatch` (never-throw, returns null to fall back). 17 WGSL kernels
       **validated against JS oracles on a real NVIDIA GPU**; threshold **measured**, not guessed
-      (**1.97×** at 65,536 → **2.47×** at 262,144 vs the browser CPU path). Only _fused chains_
-      are wired — a single element-wise op on GPU is transfer-dominated and would be slower.
+      (**1.97Ã—** at 65,536 â†’ **2.47Ã—** at 262,144 vs the browser CPU path). Only _fused chains_
+      are wired â€” a single element-wise op on GPU is transfer-dominated and would be slower.
       `erfc` excluded (no WGSL builtin). CDG `webgpu-pairing` stays 0/218 **by design**.
-- [x] ✅ **GPU tier follow-ups — ALL FIXED** (2026-07-13, from the adversarial review):
+- [x] âœ… **GPU tier follow-ups â€” ALL FIXED** (2026-07-13, from the adversarial review):
       **domain-edge parity** (WGSL leaves `log(0)`/`atanh(2)`/div-by-zero _indeterminate_; kernels
-      now pin IEEE so they match JS on every device — NaN/±Inf bits ride in a **uniform** because
+      now pin IEEE so they match JS on every device â€” NaN/Â±Inf bits ride in a **uniform** because
       WGSL const-folds `bitcast<f32>(literal)` and rejects NaN); **union return type removed**
-      (`fuseUnaryChainAsync` → always `Float64Array`; the union was a TS2349 footgun for every
+      (`fuseUnaryChainAsync` â†’ always `Float64Array`; the union was a TS2349 footgun for every
       caller); **per-call `{ gpu }` override** (the global flag is process-wide mutable state);
       **now uses the gpu leaf's `ShaderManager` + `BufferPool`** (pipelines compiled once, buffers
-      recycled — safe only because the kernel bounds-checks an `n` uniform, not `arrayLength`,
-      since the pool rounds sizes up). Net: GPU chain 30.2ms → **10.5ms** @65k, 470ms → **306ms**
+      recycled â€” safe only because the kernel bounds-checks an `n` uniform, not `arrayLength`,
+      since the pool rounds sizes up). Net: GPU chain 30.2ms â†’ **10.5ms** @65k, 470ms â†’ **306ms**
       @1M. WASM still wins; tier order unchanged.
 
-- [x] ✅ **WASM dead in the browser — FIXED** (2026-07-13). `WasmLoader` browser branch made a
+- [x] âœ… **WASM dead in the browser â€” FIXED** (2026-07-13). `WasmLoader` browser branch made a
       single relative-URL guess with no fallback; `resolveBrowserWasm()` now probes candidates via
       `fetch(HEAD)` like the Node resolver. SHA-384 integrity untouched.
-- [x] ✅ **GPU dispatch paid a 12× JS conversion tax — FIXED** (2026-07-13). The dispatch used
+- [x] âœ… **GPU dispatch paid a 12Ã— JS conversion tax â€” FIXED** (2026-07-13). The dispatch used
       `Float32Array.from(f64array)`: the _generic_ `Array.from` path (per-element `ToNumber`), not
-      the typed-array fast path. **433 ms vs 5.9 ms** at n=2²⁰ for the identical conversion (73×);
-      end-to-end that made the dispatch **12.2×** slower: **439.80 ms → 36.06 ms**. THREE sites, all
-      typed-array inputs: the f64→f32 input, the f32→f64 return trip, and `jsChain`'s copy (which
+      the typed-array fast path. **433 ms vs 5.9 ms** at n=2Â²â° for the identical conversion (73Ã—);
+      end-to-end that made the dispatch **12.2Ã—** slower: **439.80 ms â†’ 36.06 ms**. THREE sites, all
+      typed-array inputs: the f64â†’f32 input, the f32â†’f64 return trip, and `jsChain`'s copy (which
       slowed the **JS tier for everyone**). Sites taking `number[]` (autograd, the bench harness) were
-      NOT affected — a plain array has no fast path to reach — and were left alone.
+      NOT affected â€” a plain array has no fast path to reach â€” and were left alone.
       Guard: `functions/tests/gpu-kernels/gpu-dispatch-overhead.browser.test.ts`.
-      ✅ **RELEASED** in `functions@0.19.0` + `matrix@0.4.0` (2026-07-13) — verified in the published
+      âœ… **RELEASED** in `functions@0.19.0` + `matrix@0.4.0` (2026-07-13) â€” verified in the published
       npm tarball, not just the repo: `Float32Array.from(xs)` absent from dist, and
       `fuseUnaryChainAsync` calls the GPU dispatch first and widens with `new Float64Array(gpu)`.
-- [x] ✅ **Tier order corrected AGAIN — now GPU → WASM → JS** (2026-07-13). With the tax gone the
-      GPU is **3.2–8.3× faster than WASM** (not 1.9× slower). It stays opt-in: `enableGpu()` is the
-      f32-precision consent, and with the flag off the path is exactly WASM → JS, bit-identical f64.
+- [x] âœ… **Tier order corrected AGAIN â€” now GPU â†’ WASM â†’ JS** (2026-07-13). With the tax gone the
+      GPU is **3.2â€“8.3Ã— faster than WASM** (not 1.9Ã— slower). It stays opt-in: `enableGpu()` is the
+      f32-precision consent, and with the flag off the path is exactly WASM â†’ JS, bit-identical f64.
       **This order has now been wrong twice, both times from a benchmark whose baseline was broken.**
       The guard now measures all three tiers in one run and fails on a ranking change in EITHER
-      direction — and refuses to time a tier that returned `null` (a lost GPU device was being
+      direction â€” and refuses to time a tier that returned `null` (a lost GPU device was being
       recorded as `0.00 ms` = "infinitely fast").
-- [x] ✅ **CI was RED and I hadn't noticed — both jobs fixed** (2026-07-13).
+- [x] âœ… **CI was RED and I hadn't noticed â€” both jobs fixed** (2026-07-13).
       **Browser (WebGPU)** had failed on every commit since `b78b8bc2`: I set `channel: 'chrome'` +
       `headless: false` to get a real GPU adapter locally, and neither is possible on a headless Linux
       runner ("launched a headed browser without having a XServer running"). `vitest.config.browser.ts`
-      is now environment-aware — system Chrome headed locally, Playwright's full Chromium in
+      is now environment-aware â€” system Chrome headed locally, Playwright's full Chromium in
       new-headless mode on CI (keeps GPU support, unlike `chrome-headless-shell`). CI now genuinely
       **executes WGSL kernels** on its SwiftShader adapter.
-      **Coverage** failed because the 16-tensor O(3¹⁶) DP blew its own 30s timeout: V8 coverage
-      instrumentation inflates it ~6× (measured: 8.0s uninstrumented file → 33,307 ms for that one test
+      **Coverage** failed because the 16-tensor O(3Â¹â¶) DP blew its own 30s timeout: V8 coverage
+      instrumentation inflates it ~6Ã— (measured: 8.0s uninstrumented file â†’ 33,307 ms for that one test
       under `--coverage`). It is a HANG guard, not a perf bar, so the budget now covers the regime it
       actually runs in. All four CI jobs green.
-- [x] ✅ **GPU f32 tolerances anchored to the WGSL spec, not to NVIDIA** (2026-07-13). Once CI's browser
+- [x] âœ… **GPU f32 tolerances anchored to the WGSL spec, not to NVIDIA** (2026-07-13). Once CI's browser
       job actually ran kernels, the accuracy oracles went red on SwiftShader (sin 1.4e-4, cos 1.9e-4 vs
-      a 1e-4 bound). Neither is broken: **WGSL allows sin/cos an absolute error of 2⁻¹¹ (~4.9e-4)** and
+      a 1e-4 bound). Neither is broken: **WGSL allows sin/cos an absolute error of 2â»Â¹Â¹ (~4.9e-4)** and
       SwiftShader spends it where NVIDIA (~6e-8) does not. Our tolerances encoded ONE VENDOR's accuracy
-      instead of the STANDARD's — the self-referential-oracle trap again. Now adapter-aware via
+      instead of the STANDARD's â€” the self-referential-oracle trap again. Now adapter-aware via
       `functions/tests/helpers/gpu-hardware.ts`; on real hardware the bound TIGHTENS back to 1e-4.
-- [x] ⚠️ **The npm token is the repository secret `NPM` (not `NPM_TOKEN`).** Publish is
+- [x] âš ï¸ **The npm token is the repository secret `NPM` (not `NPM_TOKEN`).** Publish is
       `.github/workflows/publish.yml` (called from Release when a push bumps a version, and on
       `workflow_dispatch` / a person-created `release`). It sets `NODE_AUTH_TOKEN` from
       `secrets.NPM` and does not use OIDC. The 20 versions from #334 are published by running
@@ -1043,198 +1041,198 @@ defects found + fixed:
       Historical note, kept because it is why `id-token: write` stays off: The Release
       workflow now correctly opens the "Version Packages" PR (verified: PR #155, merged), but the
       publish step then fails:
-      `No NPM_TOKEN found, but OIDC is available - using npm trusted publishing` → `ENEEDAUTH`.
+      `No NPM_TOKEN found, but OIDC is available - using npm trusted publishing` â†’ `ENEEDAUTH`.
       The repo's `NPM_TOKEN` / `NODE_AUTH_TOKEN` are blank in the job env. Setting a secret is a human
-      action (moving a secret into a service — the auto-mode classifier blocks it, correctly). Two ways:
+      action (moving a secret into a service â€” the auto-mode classifier blocks it, correctly). Two ways:
       (a) `gh secret set NPM_TOKEN` with an npm automation token, or (b) configure **npm trusted
       publishing (OIDC)** for each `@danielsimonjr/*` package on npmjs.com, which is what changesets
       already tried to use and is the better long-term option (no long-lived token).
       That is how `functions@0.20.0` shipped, from a workstation, while the secret was empty. OIDC
       trusted publishing is not the path this repo uses.
-- [x] ✅ **`Release` workflow unblocked — green for the first time** (2026-07-13). THREE stacked
-      failures, each hidden behind the last: 1. _"GitHub Actions is not permitted to create or approve pull requests"_ — repo setting, flipped
+- [x] âœ… **`Release` workflow unblocked â€” green for the first time** (2026-07-13). THREE stacked
+      failures, each hidden behind the last: 1. _"GitHub Actions is not permitted to create or approve pull requests"_ â€” repo setting, flipped
       with the user's authorization (`can_approve_pull_request_reviews: true`).
       `default_workflow_permissions` stays `read` (least privilege; release.yml declares its own
-      writes). Actions can now CREATE the Version Packages PR — it still cannot merge its own
-      output, so the no-unattended-self-merge invariant holds. 2. _"No commits between main and changeset-release/main"_ — an EMPTY PR. **11 changesets for
+      writes). Actions can now CREATE the Version Packages PR â€” it still cannot merge its own
+      output, so the no-unattended-self-merge invariant holds. 2. _"No commits between main and changeset-release/main"_ â€” an EMPTY PR. **11 changesets for
       `@danielsimonjr/mathts-workbook`, which is in `ignore`** (unpublished). A changeset whose only
-      package is ignored plans ZERO bumps → empty diff → GitHub rejects the PR → red on every push,
+      package is ignored plans ZERO bumps â†’ empty diff â†’ GitHub rejects the PR â†’ red on every push,
       forever. Parked in `.changeset-parked/` (with a restore README) rather than deleted.
-      ⚠️ A subdir _inside_ `.changeset/` does NOT work — changesets descends into it and tries to
+      âš ï¸ A subdir _inside_ `.changeset/` does NOT work â€” changesets descends into it and tries to
       read `<dir>/changes.md`. Verified, not assumed.
-      ⚠️ Do NOT "fix" this by gating the step on _"anything releasable?"_ — after a Version Packages
+      âš ï¸ Do NOT "fix" this by gating the step on _"anything releasable?"_ â€” after a Version Packages
       PR merges there are zero changesets, and that is exactly when the PUBLISH path runs. The
       guard would silently disable publishing. (I nearly shipped that.) 3. `changesets/action@v1` was **not SHA-pinned**, and `v1` is a **mutable branch**, not a tag.
       Pinned to `a45c4d5` (= v1.9.0).
-- [x] ✅ **Divergent dead GPU thresholds unified** (2026-07-13). 65,536 live vs 100,000 / 50,000 /
-      10,000 / 200,000 dead across `Backend.ts` + `BackendManager.ts` → all now single-source
+- [x] âœ… **Divergent dead GPU thresholds unified** (2026-07-13). 65,536 live vs 100,000 / 50,000 /
+      10,000 / 200,000 dead across `Backend.ts` + `BackendManager.ts` â†’ all now single-source
       `GPU_MIN_ELEMENTS`. The `Backend.test.ts` assertion pins the **constant**, not a copy of its
       value (asserting the literal is what let them drift apart unnoticed).
-- [x] ✅ **Spec 3a — GPU reductions: MEASURED, then built (the reduction half is DONE)** (2026-07-13).
-      The old premise ("element-wise loses to WASM, so reductions will too") rested on the 12×-inflated
+- [x] âœ… **Spec 3a â€” GPU reductions: MEASURED, then built (the reduction half is DONE)** (2026-07-13).
+      The old premise ("element-wise loses to WASM, so reductions will too") rested on the 12Ã—-inflated
       GPU number and was void. Re-measured end-to-end **through the shipped functions** first: - **Standalone GPU reduction: NOT BUILT, on purpose.** Uploading n floats to return one number is
-      pure transfer tax — measured **3–9× SLOWER than a plain JS sum**. `ops: []` returns `null` so the
+      pure transfer tax â€” measured **3â€“9Ã— SLOWER than a plain JS sum**. `ops: []` returns `null` so the
       caller falls back to the CPU, which is genuinely faster. (Reductions have no WASM kernel; the
-      baseline is JS.) - **Fused chain + on-device reduction: SHIPPED** — `fuseUnaryChainReduceAsync(ops, xs, 'sum'|'max'|'min')`
+      baseline is JS.) - **Fused chain + on-device reduction: SHIPPED** â€” `fuseUnaryChainReduceAsync(ops, xs, 'sum'|'max'|'min')`
       and `elementwiseChainReduceGpuDispatch`. Sends **n/256** floats back instead of n.
-      `sum(exp(sin(x)))`, n=2²²: CPU 260 ms → GPU-chain+jsSum 100 ms → **fused 72 ms**.
-      **1.35–1.7×** over the shipped GPU path, **2.6–3.8×** over the CPU tier. Quote the **1.39× at
-      n=2²²** — the only ratio that reproduces run to run; smaller sizes swing 1.19–2.83×. - A bare-WGSL prototype had suggested ~2×/8.6×. It pre-converted its input outside the timed
+      `sum(exp(sin(x)))`, n=2Â²Â²: CPU 260 ms â†’ GPU-chain+jsSum 100 ms â†’ **fused 72 ms**.
+      **1.35â€“1.7Ã—** over the shipped GPU path, **2.6â€“3.8Ã—** over the CPU tier. Quote the **1.39Ã— at
+      n=2Â²Â²** â€” the only ratio that reproduces run to run; smaller sizes swing 1.19â€“2.83Ã—. - A bare-WGSL prototype had suggested ~2Ã—/8.6Ã—. It pre-converted its input outside the timed
       region, so it was measuring a workload no caller has. **Every doc table now quotes the
       end-to-end production run.** (This is the third time a prototype/baseline artifact nearly
       shipped as a headline. Measure through the real function.)
       Found by adversarial review and fixed in the same commit: a `popErrorScope()` with no matching
-      push on the device-limit refusal paths (present in the PRE-EXISTING chain dispatch too) — a stray
+      push on the device-limit refusal paths (present in the PRE-EXISTING chain dispatch too) â€” a stray
       pop lands on a concurrent dispatch's scope and lets a real validation error go unobserved, which
       is how a zeroed buffer returns as a plausible `sum`; and the error scope being a per-device LIFO
-      **stack**, so two overlapping dispatches (`Promise.all`) corrupt each other — dispatches are now
+      **stack**, so two overlapping dispatches (`Promise.all`) corrupt each other â€” dispatches are now
       serialized. Both are pinned by tests.
-- [x] ✅ **PUBLIC `fft` was 137× slower than it should be — FIXED** (2026-07-14). Its power-of-2 fast
+- [x] âœ… **PUBLIC `fft` was 137Ã— slower than it should be â€” FIXED** (2026-07-14). Its power-of-2 fast
       path was **dead code**: `_fft` guarded on `len === undefined` ("top-level only"), but `_ndFft`
       ALWAYS passes `len` for 1-D input, so the condition was never true and every call fell through to
       a recursive Cooley-Tukey of array spreads doing typed-dispatch arithmetic on Complex objects.
-      And the unreachable fast path pointed at the WASM kernel, which is 6× SLOWER than the flat JS
-      core — a pessimisation stacked on dead code. n=2¹⁸: **14,889 ms → 108 ms**. Oracle-pinned
+      And the unreachable fast path pointed at the WASM kernel, which is 6Ã— SLOWER than the flat JS
+      core â€” a pessimisation stacked on dead code. n=2Â¹â¸: **14,889 ms â†’ 108 ms**. Oracle-pinned
       (naive DFT, Parseval, complex input, ifft round-trip); chirp-z + BigNumber/Fraction untouched.
-      ⚠️ **I first "fixed" the wrong function** — benchmarked `signal/fft.ts` and published a 0.20.1
+      âš ï¸ **I first "fixed" the wrong function** â€” benchmarked `signal/fft.ts` and published a 0.20.1
       claim about it, when the public `fft` is the FACTORY one. Corrected in the CHANGELOG.
       **Measure the symbol a consumer actually imports, not a source file you assume is it.**
-- [x] ✅ **`signal/fft.ts` fft — also fixed, ~6×** (2026-07-13). Found while
+- [x] âœ… **`signal/fft.ts` fft â€” also fixed, ~6Ã—** (2026-07-13). Found while
       establishing an honest CPU baseline for a GPU FFT: `fft()` did its butterflies in **Complex
       objects** (a `{re,im}` alloc per twiddle and per butterfly) while the flat `Float64Array` core
-      used by `parallelFFT` sat in the same package, 8× faster for the identical transform.
-      n=2²⁰: **2987 ms → 521 ms**; n=2¹⁸: 607 ms → 96 ms. The `ComplexNumber[]` return type was NOT the
-      cause — boxing once at the boundary is cheap; doing the _arithmetic_ in boxes cost 8×. One shared
+      used by `parallelFFT` sat in the same package, 8Ã— faster for the identical transform.
+      n=2Â²â°: **2987 ms â†’ 521 ms**; n=2Â¹â¸: 607 ms â†’ 96 ms. The `ComplexNumber[]` return type was NOT the
+      cause â€” boxing once at the boundary is cheap; doing the _arithmetic_ in boxes cost 8Ã—. One shared
       core now (`signal/fft-core-f64.ts`), same f64 results, unchanged API. 6 dead helpers deleted.
       Guard: `tests/performance/fft-public-surface.test.ts`.
-      **I nearly wrote a GPU FFT against a baseline that was itself 8× wrong.**
-- [x] ✅ **WASM FFT kernel — RESOLVED = KEEP (2026-07-18).** Re-verified before acting (RFL R4): the
+      **I nearly wrote a GPU FFT against a baseline that was itself 8Ã— wrong.**
+- [x] âœ… **WASM FFT kernel â€” RESOLVED = KEEP (2026-07-18).** Re-verified before acting (RFL R4): the
       "dead weight" premise was **half-wrong**. The AS binary DOES export `fft`/`rfft`/`powerSpectrum`
-      (`assembly/src/ops/fft.ts` → `assembly/build/mathts.wat`), a coherent matrix wrapper consumes it
+      (`assembly/src/ops/fft.ts` â†’ `assembly/build/mathts.wat`), a coherent matrix wrapper consumes it
       (`matrix/src/backends/wasm/fft-wasm.ts`), and a **live, passing 24-test suite**
-      (`matrix/tests/wasm/fft-wasm.test.ts`) exercises the real kernel — it is the regression guard for the
+      (`matrix/tests/wasm/fft-wasm.test.ts`) exercises the real kernel â€” it is the regression guard for the
       AS `__new` hybrid-allocator fix. Unreachable from PUBLIC exports = true (public `fft`=`parallelFFT`),
       but "no test depends on it" = FALSE. Per [[feedback-dont-auto-delete-coherent-api]] (which names this
-      kernel specifically as "present the decision, don't auto-retire"): **KEPT** — a functional,
-      correctness-tested internal accelerator whose 6× slowness never bites (nothing in `src` routes to it).
+      kernel specifically as "present the decision, don't auto-retire"): **KEPT** â€” a functional,
+      correctness-tested internal accelerator whose 6Ã— slowness never bites (nothing in `src` routes to it).
       Fixed the doc-drift the audit surfaced: `fft-wasm-mock.test.ts` header wrongly claimed the AS artifact
-      "does not export fft/rfft/powerSpectrum" — corrected. Retiring remains a possible future ADR if binary
+      "does not export fft/rfft/powerSpectrum" â€” corrected. Retiring remains a possible future ADR if binary
       size ever matters (would need re-homing the `__new` regression guard onto a kept export, e.g. matmul).
-- [x] ✅ **Spec 3b — GPU FFT: MEASURED (three times), then BUILT. The WebGPU epic is COMPLETE.**
-      (2026-07-14) Radix-2 **Stockham autosort**, f32 — self-sorting, so no bit-reversal pass (a pure
-      memory shuffle is the one thing a GPU is worst at). log₂(n) passes, one encoder, one submit.
-      **~2.2–3.4× at n ≥ 262,144** vs the flat f64 core; the ratio is genuinely noisy run to run, so
-      there is no hero number. f32 error ~4e-7 peak-relative even at 20 stages — the real risk, since
+- [x] âœ… **Spec 3b â€” GPU FFT: MEASURED (three times), then BUILT. The WebGPU epic is COMPLETE.**
+      (2026-07-14) Radix-2 **Stockham autosort**, f32 â€” self-sorting, so no bit-reversal pass (a pure
+      memory shuffle is the one thing a GPU is worst at). logâ‚‚(n) passes, one encoder, one submit.
+      **~2.2â€“3.4Ã— at n â‰¥ 262,144** vs the flat f64 core; the ratio is genuinely noisy run to run, so
+      there is no hero number. f32 error ~4e-7 peak-relative even at 20 stages â€” the real risk, since
       FFT error compounds per stage; Stockham was well-behaved. Benchmark is COMMITTED
       (`gpu-fft-bench.browser.test.ts`) so the published table is reproducible.
-      **Threshold is 262,144, NOT GPU_MIN_ELEMENTS (65,536)** — at 65,536 the GPU wins by only 1.17×,
-      inside the noise and nowhere near enough to trade f64 for f32. An FFT makes log₂(n) passes, so it
+      **Threshold is 262,144, NOT GPU_MIN_ELEMENTS (65,536)** â€” at 65,536 the GPU wins by only 1.17Ã—,
+      inside the noise and nowhere near enough to trade f64 for f32. An FFT makes logâ‚‚(n) passes, so it
       amortises the upload more slowly than the memory-bound element-wise chain. One shared threshold
       would have been convenient and wrong.
-      ⚠️ **I published a wrong speedup TWICE before this landed** — 5.0–8.5×, from (a) a cold-JIT CPU
+      âš ï¸ **I published a wrong speedup TWICE before this landed** â€” 5.0â€“8.5Ã—, from (a) a cold-JIT CPU
       baseline and (b) comparing against `fftCoreFloat64` when `parallelFFT` actually took the
       four-step worker path at every size where the GPU engages. Adversarial review caught (b). The
-      real number is ~3×. **A GPU benchmark is only as good as the CPU path the caller really takes.**
-- [x] ✅ **`parallelFFT` ignored its own benchmark-tuned threshold — FIXED** (2026-07-14). Found while
+      real number is ~3Ã—. **A GPU benchmark is only as good as the CPU path the caller really takes.**
+- [x] âœ… **`parallelFFT` ignored its own benchmark-tuned threshold â€” FIXED** (2026-07-14). Found while
       chasing the above. `computePool.shouldParallelize(paddedLength)` was called **without the op
       name**, so `DEFAULT_THRESHOLD_BY_OP`'s tuned `parallelFFT: 'never'` was never consulted and the
-      global 50,000 threshold applied — every transform above 50k silently took the four-step worker
-      path. It does not pay: **n=2¹⁸, 156 ms via workers vs 77 ms on this thread** (2× slower) in
+      global 50,000 threshold applied â€” every transform above 50k silently took the four-step worker
+      path. It does not pay: **n=2Â¹â¸, 156 ms via workers vs 77 ms on this thread** (2Ã— slower) in
       Chrome; a wash in Node. The tuned decision was right and simply never read.
-- [x] ✅ **Worker-thread run timeout — DONE 2026-07-17 (workbook@0.3.0).** `runWorkbookWithTimeout(source,
+- [x] âœ… **Worker-thread run timeout â€” DONE 2026-07-17 (workbook@0.3.0).** `runWorkbookWithTimeout(source,
 {timeoutMs})` + `mtsw run --timeout <ms>` run the executor in a `worker_threads` worker and
       terminate it on budget overrun (`WorkbookTimeoutError`); default in-process path unchanged. Runaway
       termination MEASURED (chained heavy compute killed at 500ms), not faked.
-- [x] ✅ **`ipynb` export — DONE 2026-07-17 (workbook@0.3.0).** `mtsw export --format ipynb` → nbformat v4
+- [x] âœ… **`ipynb` export â€” DONE 2026-07-17 (workbook@0.3.0).** `mtsw export --format ipynb` â†’ nbformat v4
       (markdown/code cells, execute_result/error/display_data outputs); sibling of html/tex/pdf.
-- [x] **`--expect-hash` optimistic lock — DONE 2026-08-30.** `mtsw run --expect-hash <sha256>`
+- [x] **`--expect-hash` optimistic lock â€” DONE 2026-08-30.** `mtsw run --expect-hash <sha256>`
       refuses to execute unless the file's SHA-256 matches (CLI-level lock for GUI/session writers).
-- [x] **SVG math typesetting — DONE 2026-08-30.** `mathMLToSVG` wraps MathML in an SVG
+- [x] **SVG math typesetting â€” DONE 2026-08-30.** `mathMLToSVG` wraps MathML in an SVG
       `foreignObject` (no extra deps). Interactive JS charts / Electron shell remain a separate
       presentation app over the existing CLI/serve contract (the contract itself is complete).
-- [x] **Mid-run event streaming — already shipped** (`-v` / executor `on()` / serve session
+- [x] **Mid-run event streaming â€” already shipped** (`-v` / executor `on()` / serve session
       events). Multi-doc serve is `mtsw serve` per document (one session per stdio pipe).
-- [x] ✅ **Workbook release-readiness — HOLD LIFTED 2026-07-17.** Daniel lifted the 2026-06-29 hold;
+- [x] âœ… **Workbook release-readiness â€” HOLD LIFTED 2026-07-17.** Daniel lifted the 2026-06-29 hold;
       removed from changeset `ignore`; `@danielsimonjr/mathts-workbook@0.2.0` is its npm debut (now @0.3.0).
 
 ### Audit follow-ups (open subset of `BUG_AUDIT_2026-05-25.md`)
 
-- [x] **B-3 / B-5 / B-7 — CLOSED 2026-08-30 (status catch-up).** B-3 (WASM dist-hop) and B-5
+- [x] **B-3 / B-5 / B-7 â€” CLOSED 2026-08-30 (status catch-up).** B-3 (WASM dist-hop) and B-5
       (upstream drift) were already **FIXED/CLOSED 2026-07-05** in Open Actions (loaders
       package-root-aware; 61-commit drift audit). B-7 is the accepted residual
-      `tsup@8.5.1` → nested `esbuild@^0.27` advisory (GHSA-gv7w-rqvm-qjhr); `overrides`
-      patch everything except tsup's nested copy. Re-evaluate when `tsup ≥ 8.6` ships
+      `tsup@8.5.1` â†’ nested `esbuild@^0.27` advisory (GHSA-gv7w-rqvm-qjhr); `overrides`
+      patch everything except tsup's nested copy. Re-evaluate when `tsup â‰¥ 8.6` ships
       `esbuild ^0.28`. _(B-4 / B-8 / B-9 verified RESOLVED 2026-07-09.)_
 
 ### Housekeeping (discovered 2026-07-09, low-priority)
 
-- [x] ✅ **Root `vitest.config.ts` test-collection gap — FIXED** (2026-07-13). The hand-listed
-      `include` omitted **11** packages, not the 5 originally noted — `arithmetic`, `ast`,
+- [x] âœ… **Root `vitest.config.ts` test-collection gap â€” FIXED** (2026-07-13). The hand-listed
+      `include` omitted **11** packages, not the 5 originally noted â€” `arithmetic`, `ast`,
       `evaluator`, **`gpu`**, `linalg`, `numbers`, `parser`, `signal`, `statistics`,
-      `trigonometry`, `units` — so a root `npx vitest run` / `test:coverage` silently skipped
+      `trigonometry`, `units` â€” so a root `npx vitest run` / `test:coverage` silently skipped
       them. (`gpu` was missing from the day it was created, which is exactly how an enumerated
       list rots.) Replaced with a **glob** (`*/tests/**`), verified every `*/tests` dir belongs to
       a workspace package. Coverage `include` also gained `gpu/src/**` + `functions/src/gpu-kernels/**`.
-      `turbo run test` was never affected — it runs each package's own config.
-- [x] ✅ **Wall-clock benchmarks isolated** (2026-07-13, found by the above). `tests/performance/**`
+      `turbo run test` was never affected â€” it runs each package's own config.
+- [x] âœ… **Wall-clock benchmarks isolated** (2026-07-13, found by the above). `tests/performance/**`
       makes timing assertions ("100 ops under 200ms") and was running INSIDE the root aggregate
       alongside ~8,900 tests, so it measured machine contention, not code: `DenseMatrix transpose
 100x100` passes at ~100ms alone and **failed at 212ms** there. Widening the threshold would
       have hidden that. Moved to `vitest.config.bench.ts` (single-thread, no parallelism) behind
-      **`npm run test:bench`** — the only configuration where a wall-clock threshold means
+      **`npm run test:bench`** â€” the only configuration where a wall-clock threshold means
       anything. Root aggregate: 440 files / 8790 passed. Bench: 31/31.
-- [x] ✅ **Vestigial root `src/` deleted** (2026-07-13) — 11 pre-monorepo mathjs files
-      (`mainAny.ts`/`factoriesAny.ts`/…). Verified dead first: **0 references in the dependency
+- [x] âœ… **Vestigial root `src/` deleted** (2026-07-13) â€” 11 pre-monorepo mathjs files
+      (`mainAny.ts`/`factoriesAny.ts`/â€¦). Verified dead first: **0 references in the dependency
       graph**, not a workspace, absent from every tsconfig/turbo/script, and self-referential only.
       The now-dead `src/**` eslint ignore was removed with it. Also deleted the stray
       `docs/Architecture/Workbook/index 2.ts` (unreferenced snapshot).
-      ✅ **DELETED 2026-07-18** — the rest of `docs/Architecture/Workbook/*.ts` (`cli.ts`, `executor.ts`,
+      âœ… **DELETED 2026-07-18** â€” the rest of `docs/Architecture/Workbook/*.ts` (`cli.ts`, `executor.ts`,
       `graph.ts`, `index.ts` [the 446-line stale YAML parser], `types.ts`) were rotted snapshots of
       `workbook/src/`, referenced by nothing but the file-census inventory (`example` disposition),
-      unreferenced + unbuilt. Removed with the user's "no limits" authorization; census 1705→1700, gate green.
+      unreferenced + unbuilt. Removed with the user's "no limits" authorization; census 1705â†’1700, gate green.
 
-> **Documented non-decisions — NOT backlog** (each has a written rationale, see sections
-> below): `eigs`/SVD acceleration · `polyFit`/`leastSquares`.
-> _(The "unified f32 WebGPU path" was previously listed here as not-pursued — it has since been
+> **Documented non-decisions â€” NOT backlog** (each has a written rationale, see sections
+> below): `eigs`/SVD acceleration Â· `polyFit`/`leastSquares`.
+> _(The "unified f32 WebGPU path" was previously listed here as not-pursued â€” it has since been
 > pursued and shipped; see the WebGPU epic above.)_
 
-> **Recently shipped** (full detail in `ROADMAP.md` → Recently Shipped, and per-package
-> CHANGELOGs): **2026-07-09 export-formats expansion** — plot@0.3.0 Node-only `./render`
+> **Recently shipped** (full detail in `ROADMAP.md` â†’ Recently Shipped, and per-package
+> CHANGELOGs): **2026-07-09 export-formats expansion** â€” plot@0.3.0 Node-only `./render`
 > PNG/PDF bridge, expression@0.6.0 `.toMarkdown`/`.toDOT`, workbook `toDOT(graph)` +
-> `graph -f dot` + `export --format json`/`--format pdf`. **2026-07-08/09 LaTeX output** —
+> `graph -f dot` + `export --format json`/`--format pdf`. **2026-07-08/09 LaTeX output** â€”
 > plot@0.2.0 `toTikZ`, workbook `export --format tex`. Together these closed the deferred
 > **PDF export** and **Markdown** capabilities (checked off below).
 
 ---
 
-> ## ✅ UNIT MERGE — COMPLETE (2026-07-04)
+> ## âœ… UNIT MERGE â€” COMPLETE (2026-07-04)
 >
 > The two `Unit` classes are now **one**. The feature-complete mathjs `Unit` was relocated into `core`,
 > deeply integrated on core's own primitives; `functions` uses it everywhere (`unit()`/`to()`/`toBest()`/
 > operators); the old 743-line core `Unit` is retired; the dual-flavor operator branching is gone.
-> All old-core niceties preserved (`°C`/`°F` parsing, clean `|log10|`-min `toBest`, dual JSON envelopes,
-> `DimensionMismatchError`/`UnitParseError`). `eV` corrected to the exact 2019-SI value. Net **−841 LOC**.
+> All old-core niceties preserved (`Â°C`/`Â°F` parsing, clean `|log10|`-min `toBest`, dual JSON envelopes,
+> `DimensionMismatchError`/`UnitParseError`). `eV` corrected to the exact 2019-SI value. Net **âˆ’841 LOC**.
 >
-> **Commits (all pushed, L==R):** `25b80ed` scalar.ts · `1cd2400`/`451773e`/`5611a77`/`f1b76e7` Unit.ts relocation +
-> wiring · `ce7ff3f` functions switch (duplicate deleted) · `d27e0a5`/`6423c33`/`1e695cc` capability preservation ·
+> **Commits (all pushed, L==R):** `25b80ed` scalar.ts Â· `1cd2400`/`451773e`/`5611a77`/`f1b76e7` Unit.ts relocation +
+> wiring Â· `ce7ff3f` functions switch (duplicate deleted) Â· `d27e0a5`/`6423c33`/`1e695cc` capability preservation Â·
 > **`82bb0b1` retirement (BREAKING, Phase 4 complete)**. Dep-graph: NO circular deps. **Verified end-to-end:
-> build 22/22, test 44/44 (functions 3200, expression 1982, compat 134, workbook 274, autograd 258, …),
-> typecheck 28/28, eslint clean — zero regressions.** Released via changesets (core/functions minor, units patch).
+> build 22/22, test 44/44 (functions 3200, expression 1982, compat 134, workbook 274, autograd 258, â€¦),
+> typecheck 28/28, eslint clean â€” zero regressions.** Released via changesets (core/functions minor, units patch).
 > Full history: [`docs/archive/plans/2026-07-03-unit-merge.md`](docs/archive/plans/2026-07-03-unit-merge.md).
 
 > **Current State:** 444+ functions, 545 factory functions, 21 categories. 9,263 tests passing, 0 failing. Full function reference: https://danielsimonjr.github.io/mathjs/
 >
-> **Roadmap status (2026-05-24):** ✅ The entire `FUNCTION_GAPS_AUDIT.md` gap-closure roadmap is **closed** — all 6 waves (38 slices) landed across ~36 commits. Effective coverage 100% on active code; 0 circular deps; pipeline 19/19 green; 6308 vitest + 172 WASM integration tests pass / 7 skipped / zero regressions.
+> **Roadmap status (2026-05-24):** âœ… The entire `FUNCTION_GAPS_AUDIT.md` gap-closure roadmap is **closed** â€” all 6 waves (38 slices) landed across ~36 commits. Effective coverage 100% on active code; 0 circular deps; pipeline 19/19 green; 6308 vitest + 172 WASM integration tests pass / 7 skipped / zero regressions.
 >
-> **Gap re-analysis (2026-06-29):** A fresh four-dimension pass (type-dispatch breadth · mathjs name parity · expression/workbook parity · external-oracle correctness) found MathTS functionally **complete** (no missing functions, full parser parity) but **wide-not-deep**: real gaps are dispatch breadth (no `Unit` in operators), external grounding (distribution CDFs / CAS / decomposition factors tested only self-referentially), and cosmetic (6 factory-only aliases). Full catalogue + ranked sequencing: [`docs/roadmap/FUNCTION_GAPS.md` §7](docs/roadmap/FUNCTION_GAPS.md#7-deep-re-analysis-2026-06-29--new-gaps-post-wave-6). Top 3: distribution CDF/quantile vs scipy.stats · `Unit` operator dispatch · complex `zeta`/`gamma`/`lgamma` oracle.
+> **Gap re-analysis (2026-06-29):** A fresh four-dimension pass (type-dispatch breadth Â· mathjs name parity Â· expression/workbook parity Â· external-oracle correctness) found MathTS functionally **complete** (no missing functions, full parser parity) but **wide-not-deep**: real gaps are dispatch breadth (no `Unit` in operators), external grounding (distribution CDFs / CAS / decomposition factors tested only self-referentially), and cosmetic (6 factory-only aliases). Full catalogue + ranked sequencing: [`docs/roadmap/FUNCTION_GAPS.md` Â§7](docs/roadmap/FUNCTION_GAPS.md#7-deep-re-analysis-2026-06-29--new-gaps-post-wave-6). Top 3: distribution CDF/quantile vs scipy.stats Â· `Unit` operator dispatch Â· complex `zeta`/`gamma`/`lgamma` oracle.
 >
-> **Bridge re-validation (2026-06-29):** All 10 integration bridges in `GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md` re-checked vs current `main`. Of the 5 material gaps in the 2026-05-20 scorecard, **3 resolved** (B5 compat → 665 fns via `create(all)`; B7 workbook → `evaluate()`+sandbox; B3 FFT-fallback), **1 half-built** (B8 tensor/autograd: converters + native AD landed, no WASM/`functions` AD), **1 persists** (B2 matrix-factory acceleration). Every user-facing function gap closed (52 constants, type-conversion fns, `isInteger`, `parser()`, reviver/replacer); dormant 102 → 39 (all internal). Full Revision 3 + new gaps: [`docs/roadmap/GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md` Part 5](docs/roadmap/GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md#part-5--revision-3-re-validation-2026-06-29). **New gaps — top 3:** `functions.md` drift (~40 undocumented, no generator) · `variance` (pop) ≠ `parallelStatVariance` (sample) silent divergence · B2 factory matrix ops still pure-JS on boxed `number[][]`.
+> **Bridge re-validation (2026-06-29):** All 10 integration bridges in `GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md` re-checked vs current `main`. Of the 5 material gaps in the 2026-05-20 scorecard, **3 resolved** (B5 compat â†’ 665 fns via `create(all)`; B7 workbook â†’ `evaluate()`+sandbox; B3 FFT-fallback), **1 half-built** (B8 tensor/autograd: converters + native AD landed, no WASM/`functions` AD), **1 persists** (B2 matrix-factory acceleration). Every user-facing function gap closed (52 constants, type-conversion fns, `isInteger`, `parser()`, reviver/replacer); dormant 102 â†’ 39 (all internal). Full Revision 3 + new gaps: [`docs/roadmap/GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md` Part 5](docs/roadmap/GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md#part-5--revision-3-re-validation-2026-06-29). **New gaps â€” top 3:** `functions.md` drift (~40 undocumented, no generator) Â· `variance` (pop) â‰  `parallelStatVariance` (sample) silent divergence Â· B2 factory matrix ops still pure-JS on boxed `number[][]`.
 
-> **Domain coverage gap analysis (2026-06-30):** Fresh lens — _mathematical/scientific completeness within domains_ + _cross-domain connector functions_, sourced from the now-current `functions.md` (744 exports) and vs the SciPy/SymPy bar. Distinct from the two reports above (which cover package bridges + mathjs parity). Thinnest domains: **statistics (~55%)** — no `skewness`/`kurtosis`/`cov`/`gmean`/rank-correlation — and **hypothesis tests (~55%)** — no `fTest`/`kruskalWallis`/`wilcoxon`/`fisherExact`. Highest-leverage bridge: **C4** — the special-fn primitives (`betainc`/`gammainc`/`erfcScalar`) already back the distribution objects but aren't surfaced as standalone `*CDF`/`*Quantile`, which would also unblock the missing tests. Recommended **Wave A** (small, pure, high-traffic): `skewness`/`kurtosis`/`moment`/`cov`/`gmean`/`iqr`/`zscore`/`logsumexp`/`softmax`/`cumprod`/`cumtrapz`. Full report + scorecard + C1–C12 bridge table: [`docs/roadmap/DOMAIN_FUNCTION_GAP_ANALYSIS_2026-06-30.md`](docs/roadmap/DOMAIN_FUNCTION_GAP_ANALYSIS_2026-06-30.md).
+> **Domain coverage gap analysis (2026-06-30):** Fresh lens â€” _mathematical/scientific completeness within domains_ + _cross-domain connector functions_, sourced from the now-current `functions.md` (744 exports) and vs the SciPy/SymPy bar. Distinct from the two reports above (which cover package bridges + mathjs parity). Thinnest domains: **statistics (~55%)** â€” no `skewness`/`kurtosis`/`cov`/`gmean`/rank-correlation â€” and **hypothesis tests (~55%)** â€” no `fTest`/`kruskalWallis`/`wilcoxon`/`fisherExact`. Highest-leverage bridge: **C4** â€” the special-fn primitives (`betainc`/`gammainc`/`erfcScalar`) already back the distribution objects but aren't surfaced as standalone `*CDF`/`*Quantile`, which would also unblock the missing tests. Recommended **Wave A** (small, pure, high-traffic): `skewness`/`kurtosis`/`moment`/`cov`/`gmean`/`iqr`/`zscore`/`logsumexp`/`softmax`/`cumprod`/`cumtrapz`. Full report + scorecard + C1â€“C12 bridge table: [`docs/roadmap/DOMAIN_FUNCTION_GAP_ANALYSIS_2026-06-30.md`](docs/roadmap/DOMAIN_FUNCTION_GAP_ANALYSIS_2026-06-30.md).
 >
-> **✅ CLOSED (2026-06-30) — no deferral.** Every wave plus all the remaining
+> **âœ… CLOSED (2026-06-30) â€” no deferral.** Every wave plus all the remaining
 > highest-complexity items were implemented, oracle-verified, and released:
-> **~89 new functions** (744 → 828 exports) across descriptive stats
+> **~89 new functions** (744 â†’ 828 exports) across descriptive stats
 > (`descriptive-stats.ts`), elementwise/cumulative (`numeric-extra.ts`),
 > standalone distribution CDF/quantile surface (`distribution-functions.ts`,
 > bridge **C4**), hypothesis tests + Tukey HSD (`hypothesis-extra.ts`),
@@ -1248,14 +1246,14 @@ defects found + fixed:
 > `firwin`/`butter`/`lfilter`/`lfilterZi`/`filtfilt` (`signal-filter-extra.ts`,
 > machine-precision vs scipy.signal), and `symbolicIntegral`
 > (`cas-integration.ts`). Each function verified against NumPy/SciPy or by
-> self-consistency (d/dx ∫f = f), with ~18 oracle-pinned test files (`gap-*.test.ts`)
+> self-consistency (d/dx âˆ«f = f), with ~18 oracle-pinned test files (`gap-*.test.ts`)
 > so CI needs no Python. **Two root-cause bugs surfaced by the new code and
 > fixed (Rule 2):** (1) `eigs` returned wrong eigenvalues for _every_
-> non-symmetric matrix — now routes the factory through native `matrix` `eig`
+> non-symmetric matrix â€” now routes the factory through native `matrix` `eig`
 > (`functions/src/matrix-functions/native-accel.ts#correctEigs`); (2) `core.Fraction(0.25)`
 > threw `BigInt(0.25)`, silently breaking CAS `simplify`/`derivative` for any
-> fractional coefficient — constructor now decomposes non-integers to an exact
-> ratio. **Released to npm across two rounds:** `functions@0.6.0` (Waves A–D +
+> fractional coefficient â€” constructor now decomposes non-integers to an exact
+> ratio. **Released to npm across two rounds:** `functions@0.6.0` (Waves Aâ€“D +
 > eigs fix) then `functions@0.7.0` + `core@0.3.1` (remaining high-complexity +
 > Fraction fix); verified live by fresh install (`butter`/`tukeyHSD`/
 > `symbolicIntegral`/`nelderMead`/`Fraction(0.25)='1/4'`/`derivative('x^4/4')='x^3'`).
@@ -1265,21 +1263,21 @@ defects found + fixed:
 > `symbolicIntegral`, full real-spectrum triangularization of `qz` via a Francis
 > double-shift.
 
-> **✅ COMPLETE (was: IN PROGRESS 2026-06-30) — retroactive dev-workflow review + hardening** (shipped as functions@0.8.0).
+> **âœ… COMPLETE (was: IN PROGRESS 2026-06-30) â€” retroactive dev-workflow review + hardening** (shipped as functions@0.8.0).
 > The gap-closure work above shipped without dev-workflow steps 5 (code review) and
 > 7 (code-simplifier). Running them retroactively (7 reviewers). Single recurring
 > root cause: the new functions silently returned `NaN`/`Infinity`/garbage on
 > degenerate input. Hardening file-by-file as atomic commits (throw on invalid
 > input, scipy/numpy parity), tests in `functions/tests/composite/gap-degenerate-inputs.test.ts`.
-> Progress (✅ = committed): descriptive-stats ✅ · numeric-extra ✅ · hypothesis-extra ✅ ·
-> linalg-extra ✅ (`companion` a[0]=0 guard + realSchur quasi-tri postcondition) · geometry-extra ✅ ·
-> timeseries-extra ✅ · regression-extra ✅ · optimization-extra ✅ · clustering-extra ✅
-> (`kmeans` `converged` field) · signal-filter-extra ✅ (`butter` Wn range) ·
-> cas-integration ✅. All 11 hardening commits landed. Code-simplifier (step 7:
+> Progress (âœ… = committed): descriptive-stats âœ… Â· numeric-extra âœ… Â· hypothesis-extra âœ… Â·
+> linalg-extra âœ… (`companion` a[0]=0 guard + realSchur quasi-tri postcondition) Â· geometry-extra âœ… Â·
+> timeseries-extra âœ… Â· regression-extra âœ… Â· optimization-extra âœ… Â· clustering-extra âœ…
+> (`kmeans` `converged` field) Â· signal-filter-extra âœ… (`butter` Wn range) Â·
+> cas-integration âœ…. All 11 hardening commits landed. Code-simplifier (step 7:
 > guards clean, one dead `kruskalWallis` branch removed) + full re-verify (step 8:
-> 3086 tests / 28-28 typecheck / 0 eslint) done; `studentizedRangeQuantile` 60→45
+> 3086 tests / 28-28 typecheck / 0 eslint) done; `studentizedRangeQuantile` 60â†’45
 > bisections so the nested-Simpson solve fits the 5 s test timeout under load.
-> **✅ Released `functions@0.8.0`** (minor) + dependents (arithmetic/trigonometry/
+> **âœ… Released `functions@0.8.0`** (minor) + dependents (arithmetic/trigonometry/
 > statistics/signal@0.1.9, compat@0.2.5); core unchanged, workbook held. Verified
 > live via `npm view`. Retroactive review + simplify pass complete.
 > **Doc drift (2026-07-01):** the whole hand-written `docs/api/` tree had frozen at
@@ -1287,32 +1285,32 @@ defects found + fixed:
 > gap-closure fns). Rewrote `tools/generate-functions-reference.mjs` table-driven to
 > emit + drift-check a generated Complete-export-index block into **all five** package
 > API docs (`functions` 828, `compat` 78, `core` 80, `matrix` 141, `parallel` 67) plus
-> the reference `.md`/`.html` — 7 generated blocks; `docs:functions:check` guards them
+> the reference `.md`/`.html` â€” 7 generated blocks; `docs:functions:check` guards them
 > all. Then reorganized the `docs/reference/functions.md` generated index **by
 > mathematical domain** (26 domains from the curated `##` sections + a
 > `DOMAIN_SUPPLEMENT` for the 140 gap-closure/factory extras) instead of the coarse
-> typed-namespace grouping that dumped 416 fns in one "uncategorized" bucket — every
+> typed-namespace grouping that dumped 416 fns in one "uncategorized" bucket â€” every
 > callable export is now categorized (empty "Other"; a new uncategorized export fails
 > `docs:functions:check`). Then wrote the ~89 gap-closure functions into the curated
 > domain tables at the top of `docs/reference/functions.md` (per-function signatures +
-> descriptions, source-verified via 8 parallel doc agents) — they had existed only in
+> descriptions, source-verified via 8 parallel doc agents) â€” they had existed only in
 > the generated index; corrected the stale coverage count (686 callable / 828 total).
 > **Standing rule (user, 2026-07-01):** always document new functions in the curated
 > tables, not just the generated index. **Open (genuine wall, not deferral):** adding a `docs:functions:check` step to
 > `.github/workflows/ci.yml` so drift fails CI is blocked by a workflow-edit security
-> guard — needs the maintainer to add the step (snippet in the 2026-07-01 CHANGELOG /
+> guard â€” needs the maintainer to add the step (snippet in the 2026-07-01 CHANGELOG /
 > the doc commit message).
 > **Architecture docs refreshed (2026-07-01):** ran `npm run docs:deps` and reconciled
 > every hand-written `docs/Architecture/` doc (ARCHITECTURE/OVERVIEW/API/DATAFLOW/
-> WASM\*ACCELERATION/COVERAGE_POLICY) to the generated 2026-07-01 reports — 846 files /
+> WASM\*ACCELERATION/COVERAGE_POLICY) to the generated 2026-07-01 reports â€” 846 files /
 > 158,032 LOC / 4,088 exports / 0 runtime cycles; dormant-mirror framing removed;
 > functions 828 exports; WASM 39/52/127 of 218; coverage 35.8% raw / 97.5% effective.
 > All figures verified vs the reports / package.json / fresh test re-runs.
 > **WASM binary counts drift-guarded (2026-07-01):** the AS binary export counts
-> (318 fn / 330 total / 30 sources + category table) that ARCHITECTURE.md §6a used to
-> hand-carry are now **generated** — `tools/create-dependency-graph` probes the built
+> (318 fn / 330 total / 30 sources + category table) that ARCHITECTURE.md Â§6a used to
+> hand-carry are now **generated** â€” `tools/create-dependency-graph` probes the built
 > `.wasm` via `WebAssembly.Module.exports()` and emits a "WASM binary exports" section
-> into `wasm-pairing.md`; §6a references it. Run `npm run build:wasm` before
+> into `wasm-pairing.md`; Â§6a references it. Run `npm run build:wasm` before
 > `npm run docs:deps` so the binary exists to probe (graceful "not built" note otherwise).
 > **Functions doc surface cross-validated (2026-07-01):** the two independent
 > "what-exports-exist" derivations (functions.md's runtime `dist` `Object.keys` vs the
@@ -1324,9 +1322,9 @@ defects found + fixed:
 > **Dep-graph cross-package edges fixed (2026-07-01):** the tool computed each file's
 > `workspaceDependencies` (imports of other monorepo packages) for the package-level table
 > but dropped the field from the per-file JSON + per-module `.md` sections, so file-level
-> edges (`tensor → matrix`, `autograd → tensor`, …) were invisible (0/846). Fixed at source
+> edges (`tensor â†’ matrix`, `autograd â†’ tensor`, â€¦) were invisible (0/846). Fixed at source
 > (serialize the field + render a Workspace block); now 64/846 files show them.
-> Investigation finding: tensor reuses matrix decompositions, autograd builds on tensor —
+> Investigation finding: tensor reuses matrix decompositions, autograd builds on tensor â€”
 > not reinventing; the open item is B8 (element-wise/AD not on the WASM/functions layer).
 
 ### "All libraries build on core" consolidation sweep (started 2026-07-01)
@@ -1335,446 +1333,446 @@ Standing principle: keep the fast/correct implementation in the standard layer (
 accelerated packages) once; every other package imports it so speedups propagate and there's
 one thing to maintain (see memory `project-all-libraries-build-on-core`).
 
-- ✅ **autograd ↔ core `Dual`** — shared `DUAL_UNARY_RULES` table in core; both scalar `Dual`
+- âœ… **autograd â†” core `Dual`** â€” shared `DUAL_UNARY_RULES` table in core; both scalar `Dual`
   and tensor `DualTensor` consume it; autograd's dead `core` dep now live. (47fc3b6)
-- ✅ **core `/internal` subpath** — `@danielsimonjr/mathts-core/internal` (2nd tsup entry) exposes
+- âœ… **core `/internal` subpath** â€” `@danielsimonjr/mathts-core/internal` (2nd tsup entry) exposes
   shared number/object utils without bloating core's main API; core reconciled to superset. (8553927)
-- ✅ **functions + expression `number.ts`/`object.ts` → core/internal** — thin re-export shims;
+- âœ… **functions + expression `number.ts`/`object.ts` â†’ core/internal** â€” thin re-export shims;
   full suites green (functions 3087, expression 1980). (c07f324, 06cbc2c)
-- ❌ **`is.ts` — decided AGAINST consolidating.** Type guards are called in hot numerical loops;
+- âŒ **`is.ts` â€” decided AGAINST consolidating.** Type guards are called in hot numerical loops;
   V8 inlines package-local guards but NOT across a module boundary. A cross-module re-export shim
   slowed the studentized-range/Tukey Simpson integration ~40% (tipped `gap-tukey.test.ts` past its
-  5s timeout). Guards are trivial 1-liners (low DRY value) vs a real perf cost → **keep per-package.**
+  5s timeout). Guards are trivial 1-liners (low DRY value) vs a real perf cost â†’ **keep per-package.**
   Lesson: hot-path helpers must stay inlinable; only consolidate cold utilities.
-- ⬜ **`is.ts` alternative (optional):** if the DRY of is.ts is still wanted, the only perf-safe path
+- â¬œ **`is.ts` alternative (optional):** if the DRY of is.ts is still wanted, the only perf-safe path
   is `noExternal`-bundling core's guards inline into functions/expression (source stays single, built
   bundle inlines). More build complexity; low priority given the guards' triviality.
-- ✅ **tensor — non-task.** Real-valued `Float64Array`; delegates linalg to matrix; uses `Math.*`
+- âœ… **tensor â€” non-task.** Real-valued `Float64Array`; delegates linalg to matrix; uses `Math.*`
   (the primitive). Reinvents nothing core provides; core dep is transitive-via-matrix.
-- ✅ **audited the other libraries (matrix, parallel, workbook, compat) via the dep-graph reports —
+- âœ… **audited the other libraries (matrix, parallel, workbook, compat) via the dep-graph reports â€”
   NO further consolidation targets.** None carry a `utils/` synced-fork; none redefine a core numeric
   type (no `Complex`/`Fraction`/`BigNumber`/`Dual` class outside core+assembly). They already build on
   the standard packages: **compat** re-exports core/matrix/parallel (its purpose); **workbook** builds on
-  functions; **matrix** owns its domain (`Matrix`/`isMatrix`/`isDenseMatrix` — hot-path guards + its own
+  functions; **matrix** owns its domain (`Matrix`/`isMatrix`/`isDenseMatrix` â€” hot-path guards + its own
   `MatrixConfig`, correctly local per the rule); **parallel** clean. functions' remaining name-collisions
   outside `utils/` are public mathjs-API functions (`clone`/`typeOf`/`isInteger`/`format` via factories)
-  and imported hot-path guards — all legitimate, not duplication.
-- ✅ **regen dep-graph at sweep end** — `autograd → core` edge now real in the reports. (240a0dc)
+  and imported hot-path guards â€” all legitimate, not duplication.
+- âœ… **regen dep-graph at sweep end** â€” `autograd â†’ core` edge now real in the reports. (240a0dc)
 
 ### Post-consolidation follow-ups (2026-07-01)
 
 Hygiene/guardrails first (bounded), then the B8 acceleration thread (the actual perf win).
 
-- ✅ **[hygiene] dep-graph tool fights prettier** — `docs:deps` now chains `docs:deps:format`
+- âœ… **[hygiene] dep-graph tool fights prettier** â€” `docs:deps` now chains `docs:deps:format`
   (`prettier --write` scoped to the tool's own outputs, not the coverage files it doesn't write),
   so regenerated reports are format-stable. Verified prettier-clean + idempotent.
-- ✅ **[hygiene] `gap-tukey.test.ts` timeout edge** — gave the 3 nested-Simpson tests an explicit
-  30s `testTimeout` (`SLOW_MS`) with a rationale comment. Compute-cost accommodation, not masking —
+- âœ… **[hygiene] `gap-tukey.test.ts` timeout edge** â€” gave the 3 nested-Simpson tests an explicit
+  30s `testTimeout` (`SLOW_MS`) with a rationale comment. Compute-cost accommodation, not masking â€”
   the scipy-oracle assertions still verify correctness. Passes reliably (~10s under load).
-- ✅ **[hygiene] stale-dist gotcha** — documented in AGENTS.md › Testing protocol (tests import deps'
+- âœ… **[hygiene] stale-dist gotcha** â€” documented in AGENTS.md â€º Testing protocol (tests import deps'
   built `dist/` not `src/`; rebuild the dep first or use `npm run test` via turbo) + the partial-`tsup`
   gotcha (hand `--clean` skips the wasm copy). Also saved to memory `feedback-stale-dist-false-failures`.
-- ✅ **[guardrail] lock in the hot-vs-cold rule** — `// PERF: keep local` banner on both
+- âœ… **[guardrail] lock in the hot-vs-cold rule** â€” `// PERF: keep local` banner on both
   `utils/is.ts` files + a deterministic structural guardrail test (`tests/shared/is-guards-local.test.ts`
   in functions + expression) that fails if is.ts is turned into a core re-export shim. Chose
   structural over timing (a micro-benchmark wouldn't reliably reflect hot-loop inlining); verified
   the guard catches a shim.
-- ✅ **[B8 — reframed: the goal is dogfooding + maintenance, not element-wise WASM perf]** WASM is a
+- âœ… **[B8 â€” reframed: the goal is dogfooding + maintenance, not element-wise WASM perf]** WASM is a
   large-input backend the standard packages already own (matrix's `BackendManager`); consumers get it
   for free at scale. Dogfooding is **already achieved**: `tensor.matMul` routes through `matrix` (inherits
-  the SIMD-WASM matmul — the one O(n²⁺) op that clearly benefits; `tensor`'s eig/svd run in JS since the
+  the SIMD-WASM matmul â€” the one O(nÂ²âº) op that clearly benefits; `tensor`'s eig/svd run in JS since the
   scalar WASM eig/svd kernels were retired), `autograd` builds on `core`'s `DUAL_UNARY_RULES`,
   `functions`/`expression` on `core/internal`. Post-audit WASM winning surface: **SIMD matmul + LU/QR/
-  Cholesky**. Element-wise arithmetic (add/multiply) WASM was retired (memory-bound, 4–6× loss); the
-  element-wise **transcendental** dispatch (`functions` `array_<op>_ptr`) stays — its benchmarks conflict
+  Cholesky**. Element-wise arithmetic (add/multiply) WASM was retired (memory-bound, 4â€“6Ã— loss); the
+  element-wise **transcendental** dispatch (`functions` `array_<op>_ptr`) stays â€” its benchmarks conflict
   and the loss was unproven (see the corrected `tools/benchmark/README.md`). Full framing there.
-- ✅ **[investigated → NOT retired; docs corrected]** `functions` `WASM_ELEMENTWISE_THRESHOLD` single-op
+- âœ… **[investigated â†’ NOT retired; docs corrected]** `functions` `WASM_ELEMENTWISE_THRESHOLD` single-op
   path. Reconciled the conflicting benchmarks: `bench:elementwise` shows AS winning at scale but its JS
-  baseline uses a **non-inlinable indirect call** (`f(x)` via a lookup) that under-times JS ~2.4× and
+  baseline uses a **non-inlinable indirect call** (`f(x)` via a lookup) that under-times JS ~2.4Ã— and
   overstates the win; B8 (direct `Math.exp`, inlined) shows tie-to-mild-loss. Neither is the real
-  comparison — the production fallback is `computePool.<op>`, not a bare loop. So "single-op WASM loses"
+  comparison â€” the production fallback is `computePool.<op>`, not a bare loop. So "single-op WASM loses"
   was an over-generalization; premise **unproven**, path **stays** (retiring on unproven evidence risks a
-  regression). Distinct from matrix element-wise arithmetic (memory-bound, cleanly 4–6× loss → retired).
-- ✅ **[settled → KEEP confirmed]** `tools/benchmark/wasm/transcendental-dispatch.bench.ts` benchmarks
+  regression). Distinct from matrix element-wise arithmetic (memory-bound, cleanly 4â€“6Ã— loss â†’ retired).
+- âœ… **[settled â†’ KEEP confirmed]** `tools/benchmark/wasm/transcendental-dispatch.bench.ts` benchmarks
   `elementwiseUnaryDispatch` vs the REAL fallback `computePool.<op>` (not a bare `Math.*` loop). WASM
-  **wins at every size, never loses**: sin 1.36–1.93×, log 1.02–1.33×, exp 1.01–1.23×. computePool wraps
+  **wins at every size, never loses**: sin 1.36â€“1.93Ã—, log 1.02â€“1.33Ã—, exp 1.01â€“1.23Ã—. computePool wraps
   the JS loop in Promise + dispatch overhead, so the production comparison favors WASM. The transcendental
   path earns its keep; the "retire it" premise (based on WASM-vs-bare-loop) is definitively refuted. No
   code change; threshold (1024) left as-is.
-- ✅ **[was BLOCKER] AS matmul kernel optimized — matrix's WASM matmul now beats JS 1.8–4.7×.** Added
+- âœ… **[was BLOCKER] AS matmul kernel optimized â€” matrix's WASM matmul now beats JS 1.8â€“4.7Ã—.** Added
   `matrix_multiply_simd_ptr` (f64x2 SIMD, ikj, ptr-ABI) and wired `WASMBackend.multiply` to it. The old
-  scalar kernel lost to JS (0.41–0.73×); the SIMD kernel wins 1.81× (64²) → 4.68× (512²) vs JS ikj
+  scalar kernel lost to JS (0.41â€“0.73Ã—); the SIMD kernel wins 1.81Ã— (64Â²) â†’ 4.68Ã— (512Â²) vs JS ikj
   (init WASM first). matrix WASM+backend suites 209/209. `tools/benchmark/matmul-wasm.mjs` fixed to
   actually init WASM (it was silently measuring the JS fallback).
-- ✅ **dogfooded `Tensor.matMul` → matrix `backendManager.multiply`** — dropped the naive JS triple loop;
+- âœ… **dogfooded `Tensor.matMul` â†’ matrix `backendManager.multiply`** â€” dropped the naive JS triple loop;
   tensor now inherits the SIMD-WASM matmul (WASM when initialized, matrix's JS-ikj otherwise). End-to-end:
-  **3.6× (128²) → 6.8× (256²/512²)** vs the old loop, correctness exact; tensor 389/389, autograd 258/258.
-- ✅ **[backend audit done → WASM scoped to matmul]** `tools/benchmark/backend-audit.mjs`: matmul
-  WASM wins 9–12× (beats Parallel 3–4× — SIMD is the compute-dense lever); element-wise/transpose
-  WASM were 4–6× _slower_ than JS → retired. `WASMBackend.shouldUseWasm` now gates on `opKind` and
-  only WASMs `'matmul'`; element-wise falls to JS (re-measured ≈ JS). matrix 209/209.
-- ✅ **[decomposition audit done → WASM eig/svd retired]** `tools/benchmark/decomp-audit.mjs`: WASM
-  eig/svd were **0.2–0.7× JS, worse at scale** (scalar async Jacobi/Francis) — retired behind
+  **3.6Ã— (128Â²) â†’ 6.8Ã— (256Â²/512Â²)** vs the old loop, correctness exact; tensor 389/389, autograd 258/258.
+- âœ… **[backend audit done â†’ WASM scoped to matmul]** `tools/benchmark/backend-audit.mjs`: matmul
+  WASM wins 9â€“12Ã— (beats Parallel 3â€“4Ã— â€” SIMD is the compute-dense lever); element-wise/transpose
+  WASM were 4â€“6Ã— _slower_ than JS â†’ retired. `WASMBackend.shouldUseWasm` now gates on `opKind` and
+  only WASMs `'matmul'`; element-wise falls to JS (re-measured â‰ˆ JS). matrix 209/209.
+- âœ… **[decomposition audit done â†’ WASM eig/svd retired]** `tools/benchmark/decomp-audit.mjs`: WASM
+  eig/svd were **0.2â€“0.7Ã— JS, worse at scale** (scalar async Jacobi/Francis) â€” retired behind
   `WASM_{EIG,SVD,SPECTRAL}_ENABLED=false` in eig-wasm.ts/svd-wasm.ts (delegate to JS; un-pessimizes
   tensor's tensorEigWasm/tensorSvdWasm). lu/qr/cholesky had no wired WASM variant (dead kernels).
   WASM-dispatch tests skipped w/ reason; matrix 747 pass / 20 skip. **WASM's whole value is now the SIMD
   matmul kernel.**
-- ✅ **[partial] deleted the dead WASM eig/svd DISPATCH code** — eig-wasm.ts/svd-wasm.ts rewritten to
+- âœ… **[partial] deleted the dead WASM eig/svd DISPATCH code** â€” eig-wasm.ts/svd-wasm.ts rewritten to
   clean JS delegation (no flag-gated branches); 3 obsolete dispatch test files deleted. matrix 746/7skip.
-- ✅ **[done] deleted the dead AS eig/svd kernels** — removed `ops/eig.ts` + `ops/svd.ts` +
+- âœ… **[done] deleted the dead AS eig/svd kernels** â€” removed `ops/eig.ts` + `ops/svd.ts` +
   `index.ts` exports + `WasmLoader` type decls + `assembly/tests/svd.test.mjs` (+ its test-script entry)
   - the svd/eig benchmark cases; retargeted the matrix decomposition tests to correctness-only. Verified:
     WASM rebuild clean, assembly ALL PASS, matrix 743/7skip, tensor 389, autograd 258, typecheck 28/28,
     eslint clean. Kept lu/qr/cholesky/inverse/determinant kernels (WASMBackend uses them; diff-decomposition
     30/30). WASM surface is now SIMD matmul + LU/QR/Cholesky decompositions.
-- ⚠️ **[correction] lu/qr/cholesky AS kernels are NOT dead** — `WASMBackend` has lu/qr/cholesky/inverse/
+- âš ï¸ **[correction] lu/qr/cholesky AS kernels are NOT dead** â€” `WASMBackend` has lu/qr/cholesky/inverse/
   determinant METHODS that call them via runtime `module.X` (dep-graph import edges don't capture these).
   Before touching `matrix-kernels/decomposition.ts`, audit whether those WASMBackend methods are reachable from
-  the public API (the public `operations/{lu,qr,cholesky}.ts` are pure JS) — and benchmark if they win.
-- ✅ **[pre-commit workflow] WB→DGT before every commit** — `.husky/pre-commit` runs `precommit:refresh`
+  the public API (the public `operations/{lu,qr,cholesky}.ts` are pure JS) â€” and benchmark if they win.
+- âœ… **[pre-commit workflow] WBâ†’DGT before every commit** â€” `.husky/pre-commit` runs `precommit:refresh`
   (`build:wasm && docs:deps`) + stages `docs/Architecture/` + `lint-staged`. Also restored staged-file
-  linting (no committed hook existed before — `.husky/` was never tracked). `build:wasm` is the slow
+  linting (no committed hook existed before â€” `.husky/` was never tracked). `build:wasm` is the slow
   step; hook documents how to gate it on `assembly/src/` changes if needed.
-- ❌ **[SUPERSEDED — do NOT retire] functions' `WASM_ELEMENTWISE_THRESHOLD` single-op path.** This item
-  rested on the "0.85–0.95× loses" claim, which was refuted (indirect-call benchmark artifact; unproven
-  vs the real `computePool` fallback — see the resolved item above + `tools/benchmark/README.md`). The
+- âŒ **[SUPERSEDED â€” do NOT retire] functions' `WASM_ELEMENTWISE_THRESHOLD` single-op path.** This item
+  rested on the "0.85â€“0.95Ã— loses" claim, which was refuted (indirect-call benchmark artifact; unproven
+  vs the real `computePool` fallback â€” see the resolved item above + `tools/benchmark/README.md`). The
   transcendental path stays. Only line-item left is the optional definitive benchmark above.
-- ✅ **[done — WASMBackend bodies] removed the dead WASM branches** in the 11 gated element-wise/
+- âœ… **[done â€” WASMBackend bodies] removed the dead WASM branches** in the 11 gated element-wise/
   transpose/reduction methods (add/subtract/multiply-elementwise/divide/scale/abs/negate/transpose/
-  sum/norm/dot) → pure `jsBackend` delegation; trimmed `AsModule` to just `matrix_multiply_simd_ptr`
+  sum/norm/dot) â†’ pure `jsBackend` delegation; trimmed `AsModule` to just `matrix_multiply_simd_ptr`
   (+ decompositions); repointed the init sentinel to it. matrix 743/7skip, tensor 389, autograd 258,
   typecheck 0, eslint clean. ~150 lines of dead code gone.
-- ⚠️ **[decided NOT to delete the AS element-wise kernels]** — unlike the self-contained eig/svd files,
+- âš ï¸ **[decided NOT to delete the AS element-wise kernels]** â€” unlike the self-contained eig/svd files,
   `matrix_add`/`sub`/`mul_elementwise`/`scale`/`neg`/`transpose` + `array_abs` live in the general-purpose
-  AS matrix/array library (`ops/matrix.ts` — which also holds the crown-jewel `matrix_multiply_simd_ptr`
-  — and `ops/array.ts`), are documented in `assembly/README.md`, and `matrix_transpose` is referenced in
+  AS matrix/array library (`ops/matrix.ts` â€” which also holds the crown-jewel `matrix_multiply_simd_ptr`
+  â€” and `ops/array.ts`), are documented in `assembly/README.md`, and `matrix_transpose` is referenced in
   the AS bindings. They have no live JS consumer now, but surgically deleting ~7 functions from the
   matmul-holding file for a marginal binary saving is high-risk / low-value + removes a coherent AS API.
   Kept as the general AS library.
-- ✅ **[done — matmul threshold dropped 500→256]** `tools/benchmark/matmul-threshold.mjs`: SIMD-WASM
-  matmul wins from ~256 elems (16², 1.3×) solidly (2.2× at 24², up to 8× at 128²); 8² (64) loses to
-  copy overhead, 12² (144) marginal. So the `BackendManager` `multiply.wasm` gate (was 500) forced
-  16²–22² matmuls onto JS needlessly — dropped to 256 (the reproducible solid-win boundary). matrix
+- âœ… **[done â€” matmul threshold dropped 500â†’256]** `tools/benchmark/matmul-threshold.mjs`: SIMD-WASM
+  matmul wins from ~256 elems (16Â², 1.3Ã—) solidly (2.2Ã— at 24Â², up to 8Ã— at 128Â²); 8Â² (64) loses to
+  copy overhead, 12Â² (144) marginal. So the `BackendManager` `multiply.wasm` gate (was 500) forced
+  16Â²â€“22Â² matmuls onto JS needlessly â€” dropped to 256 (the reproducible solid-win boundary). matrix
   743/7skip, tensor 389, autograd 258.
-- ✅ **[done — parallel-optimization pairing report]** added `parallel-pairing.md`/`.json` to the
+- âœ… **[done â€” parallel-optimization pairing report]** added `parallel-pairing.md`/`.json` to the
   dep-graph tool (`analyzeParallelPairing`/`generateParallelPairingMarkdown`), the worker-pool analog of
   `wasm-pairing`. Per public `mathTyped` fn it detects worker-pool routing (named `computePool.<op>` or a
   generic `applyKernel`/`mapArray`/`parallel*`/`shouldParallelize` kernel) and pairs each op against the
   **canonical `DEFAULT_THRESHOLD_BY_OP` + `thresholdElements`, parsed straight from
   `parallel/src/ComputePool.ts`** (not hand-copied). Classifies **effective** (op threshold active) vs
-  **disabled** (all ops `'never'` → wired but always inline JS, the parallel analog of a WASM js-fallback).
+  **disabled** (all ops `'never'` â†’ wired but always inline JS, the parallel analog of a WASM js-fallback).
   First run: **96/113 effectively parallelized, 17 disabled, 105 non-parallel of 218**. Wired into `main()`
-  - `docs:deps:format` (prettier-stable); tool typecheck 0. **Surfaced (not fixed — needs benchmark data):**
+  - `docs:deps:format` (prettier-stable); tool typecheck 0. **Surfaced (not fixed â€” needs benchmark data):**
     `sqrt`/`square`/`norm`/`dot`/`min`/`max` are absent from `DEFAULT_THRESHOLD_BY_OP` so default to the 50k
     global threshold (active), while their element-wise siblings `abs`/`negate`/`sum`/`mean` are explicit
-    `'never'` — an inconsistency the report now makes visible for a future threshold retune.
-- ✅ **[done — doc sync to parallel-pairing data]** used the new `parallel-pairing.md` to fix live drift:
-  `functions.md` now has a **`parallel†`** Accel label for threshold-disabled (`'never'`) worker paths
+    `'never'` â€” an inconsistency the report now makes visible for a future threshold retune.
+- âœ… **[done â€” doc sync to parallel-pairing data]** used the new `parallel-pairing.md` to fix live drift:
+  `functions.md` now has a **`parallelâ€ `** Accel label for threshold-disabled (`'never'`) worker paths
   (add/subtract/multiply/divide/unaryMinus/abs/exp/log/sin/cos/tan/parallelStatSum/Mean); the 4 async-but-inline
   distribution PDFs (studentTPDF/gammaPDF/betaPDF/noncentralChi2PDF, verified no worker dispatch in source)
-  dropped from `parallel` → `—`; legend expanded + points to the generated report as source of truth.
-  ARCHITECTURE.md §5 + DATAFLOW.md §3 reconciled to the report (effective set + thresholds + disabled note).
+  dropped from `parallel` â†’ `â€”`; legend expanded + points to the generated report as source of truth.
+  ARCHITECTURE.md Â§5 + DATAFLOW.md Â§3 reconciled to the report (effective set + thresholds + disabled note).
   `functions.html` regenerated; `docs:functions:check` green.
-- ✅ **[done — WS-2 threshold consistency, benchmark-driven]** the surfaced `DEFAULT_THRESHOLD_BY_OP`
+- âœ… **[done â€” WS-2 threshold consistency, benchmark-driven]** the surfaced `DEFAULT_THRESHOLD_BY_OP`
   inconsistency is resolved: added `sqrt`/`square`/`norm`/`dot` bench cases to `operations.bench.ts`
-  (+`min`/`max`), measured them (`run.ts sqrt square norm dot min max` → all `recommendedThreshold=never`,
-  speedup 0.08–1.19× with no persistent break-even — memory-bound, matching `add`/`abs`/`sum`/`mean`), and set
-  `sqrt`/`square`/`norm`/`dot` to explicit `'never'` in `ComputePool.ts`. Parallel 417✓, functions
-  arithmetic/parallel 241✓. **Follow-ups:** ✅ **`min`/`max` added to `OpName` + set `'never'` (2026-07-02)** —
+  (+`min`/`max`), measured them (`run.ts sqrt square norm dot min max` â†’ all `recommendedThreshold=never`,
+  speedup 0.08â€“1.19Ã— with no persistent break-even â€” memory-bound, matching `add`/`abs`/`sum`/`mean`), and set
+  `sqrt`/`square`/`norm`/`dot` to explicit `'never'` in `ComputePool.ts`. Parallel 417âœ“, functions
+  arithmetic/parallel 241âœ“. **Follow-ups:** âœ… **`min`/`max` added to `OpName` + set `'never'` (2026-07-02)** â€”
   and while doing so found a real enforcement bug: the `functions/` `min`/`max`/`norm` Float64Array call sites
   dispatched to the worker pool **unconditionally** (no `shouldParallelize` gate), so `norm`'s existing `'never'`
   config was silently ignored and every `min`/`max`/`norm` call paid worker-dispatch overhead regardless of size.
   Added `shouldParallelize` gates + sequential fallbacks; they now respect the threshold (sequential for these
-  memory-bound reductions). ✅ **Extended 2026-07-03 (DGT sweep):** the same unconditional-dispatch pattern was
-  systemic across **all** the reductions (`sum`/`mean`/`variance`/`std`/`prod`/`dot`/`norm`/`distance`/`minMax` —
+  memory-bound reductions). âœ… **Extended 2026-07-03 (DGT sweep):** the same unconditional-dispatch pattern was
+  systemic across **all** the reductions (`sum`/`mean`/`variance`/`std`/`prod`/`dot`/`norm`/`distance`/`minMax` â€”
   ~20 `functions/` call sites, none gated). Fixed at the **root** by gating **inside the ComputePool methods**
   (inline sequential fallback wrapped in the `ParallelResult` envelope), so every call site honors the threshold
-  without per-site edits. Added `minMax`/`std`/`prod` to `OpName` and set `distance`/`prod`/`minMax`/`std` →
-  `'never'` (all memory-bound, matching the class). parallel 417✓, functions 3148✓. ✅ **Closed 2026-07-04/05:** `histogram` benched + gated ('never', WS-2 completion); `distanceMatrix` HAS a bench case in operations.bench.ts (measured, not assumed); all 50/50 OpNames carry explicit benchmark-sourced thresholds.
-- ✅ **[HIGH-PRIORITY BUG — found + FIXED by WS-1 P2 oracle tests] `matrixSchur` was broken two ways.**
-  (1) real 2×2 diagonal blocks were never triangularized (accepted as if complex pairs), so
+  without per-site edits. Added `minMax`/`std`/`prod` to `OpName` and set `distance`/`prod`/`minMax`/`std` â†’
+  `'never'` (all memory-bound, matching the class). parallel 417âœ“, functions 3148âœ“. âœ… **Closed 2026-07-04/05:** `histogram` benched + gated ('never', WS-2 completion); `distanceMatrix` HAS a bench case in operations.bench.ts (measured, not assumed); all 50/50 OpNames carry explicit benchmark-sourced thresholds.
+- âœ… **[HIGH-PRIORITY BUG â€” found + FIXED by WS-1 P2 oracle tests] `matrixSchur` was broken two ways.**
+  (1) real 2Ã—2 diagonal blocks were never triangularized (accepted as if complex pairs), so
   `matrixSchur([[2,1],[1,2]])` returned the input with diagonal `[2,2]` instead of eigenvalues `{1,3}`
-  — fixed via `standardize2x2Block`. (2) the Francis double-shift **stalled** on matrices whose
-  eigenvalues are symmetric about the shift centre (`[[4,1,0],[1,4,1],[0,1,4]]` returned unchanged) —
+  â€” fixed via `standardize2x2Block`. (2) the Francis double-shift **stalled** on matrices whose
+  eigenvalues are symmetric about the shift centre (`[[4,1,0],[1,4,1],[0,1,4]]` returned unchanged) â€”
   fixed with an **exceptional shift** (`qrStepSingleShift` + `exceptionalShift`, injected every 10 stalled
   sweeps) in `matrix/src/operations/schur.ts`. Both bugs the reconstruction-only tests were blind to
-  (`Q=I,T=A ⇒ Q·T·Qᵀ=A`). Verified: 6-case eigenvalue oracle (`schur-eigenvalue-oracle.test.ts`, incl.
-  4×4 symmetric + complex-pair-kept) + full matrix suite 749✓/7skip; `matrixLogm`/`matrixSqrtm`/`expm`
+  (`Q=I,T=A â‡’ QÂ·TÂ·Qáµ€=A`). Verified: 6-case eigenvalue oracle (`schur-eigenvalue-oracle.test.ts`, incl.
+  4Ã—4 symmetric + complex-pair-kept) + full matrix suite 749âœ“/7skip; `matrixLogm`/`matrixSqrtm`/`expm`
   green. `matrixSchur` is now ORACLE in the coverage matrix.
-- ✅ **[WS-1 P2 COMPLETE 2026-07-04] 0 actionable SELF-REF remain.** Final batch: scipy 1.17.1 pins (`gap-scipy-and-tail-oracles`) for shapiroWilkTest (after the **Royston AS R94 fix** — old W was 1.7% low, p used Shapiro-Francia constants), generalizedEig pencil eigenvalues; closed forms for exponential/binomial cdf+quantile, parallelIFFT, parallelStatHistogram, spectrogram peak-bin; WASM inv + svdWasm exact entries (`matrix/tests/wasm/gap-wasm-inv-svd-oracles`); lifecycle fns reclassified N/A (no numeric output). Earlier batches (same day):
+- âœ… **[WS-1 P2 COMPLETE 2026-07-04] 0 actionable SELF-REF remain.** Final batch: scipy 1.17.1 pins (`gap-scipy-and-tail-oracles`) for shapiroWilkTest (after the **Royston AS R94 fix** â€” old W was 1.7% low, p used Shapiro-Francia constants), generalizedEig pencil eigenvalues; closed forms for exponential/binomial cdf+quantile, parallelIFFT, parallelStatHistogram, spectrogram peak-bin; WASM inv + svdWasm exact entries (`matrix/tests/wasm/gap-wasm-inv-svd-oracles`); lifecycle fns reclassified N/A (no numeric output). Earlier batches (same day):
   This session's batch (5 new `gap-*-oracles` suites): 5 distribution objects, 21 elementary trig/hyperbolic/
   arithmetic, 6 hypothesis tests + PCA, 5 decompositions (polar/hessenberg/qz/lowRankApprox/pinv), signal/CAS
   (autoCorrelation/correlate/hilbertTransform/kmeans/multivariateTaylor/series). Surfaced + fixed 1 bug
   (`kolmogorovSmirnovTest` non-fn-CDF guard, functions@0.10.0); documented `series` numerical-degradation limit.
   Also **GC4 verified already-done** (cumsum/ctranspose/createUnit/apply/index/help all exist + work) and
-  **statistics-depth gap closed** — added `spearman` (functions@0.10.0), the only missing one (skewness/kurtosis/
+  **statistics-depth gap closed** â€” added `spearman` (functions@0.10.0), the only missing one (skewness/kurtosis/
   cov/gmean/iqr/zscore/kruskalWallis/wilcoxon/fTest already shipped). **Remaining SELF-REF (~26):** inherently
   round-trip/random (FFT `ifft`/`spectrogram`/`resample`, `shapiroWilkTest` Royston-W, geometry `kdTree`/
-  `voronoiDiagram`, lifecycle smoke) — need seeded-determinism or scipy pins. Baseline history below:
-  - **Distributions:** `gammaQuantile`, `betaQuantile` (were UNTESTED) → chi-square-table + closed forms.
-  - **Hypothesis (14/15):** `studentTTest`, `anova` (closed-form F(2,6) p=0.001), `chiSquareTest` (χ²₂
-    `exp(−x/2)`), `mannWhitneyTest` (U), `principalComponentAnalysis` (known covariance spectrum),
+  `voronoiDiagram`, lifecycle smoke) â€” need seeded-determinism or scipy pins. Baseline history below:
+  - **Distributions:** `gammaQuantile`, `betaQuantile` (were UNTESTED) â†’ chi-square-table + closed forms.
+  - **Hypothesis (14/15):** `studentTTest`, `anova` (closed-form F(2,6) p=0.001), `chiSquareTest` (Ï‡Â²â‚‚
+    `exp(âˆ’x/2)`), `mannWhitneyTest` (U), `principalComponentAnalysis` (known covariance spectrum),
     `kolmogorovSmirnovTest` (exact `D`). All in `functions/tests/statistics/inference/gap-hypothesis-oracle.test.ts`.
-  - **Linalg (36/43):** `matrixSchur` (eigenvalues — **2 bugs found+fixed**), `lu`, `qr` (convention-free
+  - **Linalg (36/43):** `matrixSchur` (eigenvalues â€” **2 bugs found+fixed**), `lu`, `qr` (convention-free
     invariants). `schur-eigenvalue-oracle.test.ts` + `lu-qr-oracle.test.ts`.
   - Every pinned function was **already correct** (verification gap, not correctness gap) except `matrixSchur`.
-  - ✅ **`shapiroWilkTest`** — pinned 2026-07-02 without a scipy reference (its `W` uses Blom coefficients, not
+  - âœ… **`shapiroWilkTest`** â€” pinned 2026-07-02 without a scipy reference (its `W` uses Blom coefficients, not
     Royston AS-R94, so it won't match scipy digit-for-digit). Oracle is the exact implementation-independent
-    invariances: scale+location invariance (`W(a·x+b)=W(x)`), reflection invariance (`W(−x)=W(x)`), range `(0,1]`,
+    invariances: scale+location invariance (`W(aÂ·x+b)=W(x)`), reflection invariance (`W(âˆ’x)=W(x)`), range `(0,1]`,
     and near-normal-vs-heavy-outlier discrimination. In `gap-hypothesis-oracle.test.ts` (3 cases).
-  - ✅ **Decompositions oracle-pinned 2026-07-03** (`gap-linalg-decomposition-oracle.test.ts`):
-    `pinv` (the four **Penrose conditions** — the unique-defining oracle), `polarDecomposition` (UᵀU=I, P symmetric,
-    U·P=A), `hessenbergForm` (QᵀQ=I, H Hessenberg, trace-preserving similarity), `lowRankApprox` (rank-1 minor
-    vanishes). **Fixed a real bug:** `pinv([[…]])` (Array input) threw "expected DenseMatrix" — added Array-in/
+  - âœ… **Decompositions oracle-pinned 2026-07-03** (`gap-linalg-decomposition-oracle.test.ts`):
+    `pinv` (the four **Penrose conditions** â€” the unique-defining oracle), `polarDecomposition` (Uáµ€U=I, P symmetric,
+    UÂ·P=A), `hessenbergForm` (Qáµ€Q=I, H Hessenberg, trace-preserving similarity), `lowRankApprox` (rank-1 minor
+    vanishes). **Fixed a real bug:** `pinv([[â€¦]])` (Array input) threw "expected DenseMatrix" â€” added Array-in/
     Array-out signatures.
-  - ✅ **[HIGH — FIXED 2026-07-03] SVD gave wrong σ + V for exactly-rank-deficient matrices.**
-    `svd([[1,2],[2,4]])` returned σ₁ = **√5** (should be **5**) with a wrong `V` and no reconstruction
-    (`U·S·Vᵀ ≠ A`). Root cause: `matrix/src/operations/svd.ts` `handleZero` never folds the superdiagonal into the
+  - âœ… **[HIGH â€” FIXED 2026-07-03] SVD gave wrong Ïƒ + V for exactly-rank-deficient matrices.**
+    `svd([[1,2],[2,4]])` returned Ïƒâ‚ = **âˆš5** (should be **5**) with a wrong `V` and no reconstruction
+    (`UÂ·SÂ·Váµ€ â‰  A`). Root cause: `matrix/src/operations/svd.ts` `handleZero` never folds the superdiagonal into the
     diagonal for a **trailing/isolated exact-zero** singular value (its chase loop `for k=zeroIdx; k<n-1` is empty
-    there), so σ and V come out wrong. A hand-patch of `handleZero` fixed 2×2 + all singular _values_ but the
-    **multiple-zero** (rank ≤ n−2) _vector_ case stayed wrong. **Fix shipped:** keep the fast Golub-Reinsch path for
+    there), so Ïƒ and V come out wrong. A hand-patch of `handleZero` fixed 2Ã—2 + all singular _values_ but the
+    **multiple-zero** (rank â‰¤ nâˆ’2) _vector_ case stayed wrong. **Fix shipped:** keep the fast Golub-Reinsch path for
     the full-rank common case, and when a zero singular value is detected, recompute with a robust **one-sided Jacobi
-    SVD** (`jacobiSVD`) — correct for rank-deficient inputs (incl. null-space basis completion so U/V stay
-    orthonormal). Now `svd([[1,2],[2,4]]) → S=[5,0]`, exact reconstruction + orthonormal U/V across all tested shapes
-    (2×2/3×3/wide/tall/zero, symmetric + non-symmetric). Fixes `pinv`/`lowRankApprox`/`norm2`/`cond` on singular
-    inputs; un-skipped the 5×5 SVD test + the `lowRankApprox` reproduction oracle. matrix 753 pass / 6 skip.
-    (Remaining SVD skips need the separate **full-matrices** option — thin U/V reconstruct exactly.)
+    SVD** (`jacobiSVD`) â€” correct for rank-deficient inputs (incl. null-space basis completion so U/V stay
+    orthonormal). Now `svd([[1,2],[2,4]]) â†’ S=[5,0]`, exact reconstruction + orthonormal U/V across all tested shapes
+    (2Ã—2/3Ã—3/wide/tall/zero, symmetric + non-symmetric). Fixes `pinv`/`lowRankApprox`/`norm2`/`cond` on singular
+    inputs; un-skipped the 5Ã—5 SVD test + the `lowRankApprox` reproduction oracle. matrix 753 pass / 6 skip.
+    (Remaining SVD skips need the separate **full-matrices** option â€” thin U/V reconstruct exactly.)
   - **Remaining:** `qz`, `svdWasm`, WASM `inv`, full-matrices SVD option; the SELF-REF tail (arithmetic/trig
     `Math.*`-tautological, signal spectra, factory dist `.cdf`/`.quantile`).
-    ✅ **G1** (add `fast-check`) DONE 2026-07-03 — `fast-check@4.8.0` added as a root dev-dep; **WS-1 P3 started**:
+    âœ… **G1** (add `fast-check`) DONE 2026-07-03 â€” `fast-check@4.8.0` added as a root dev-dep; **WS-1 P3 started**:
     `functions/tests/property-invariants.test.ts` asserts exact mathematical invariants over thousands of random
-    inputs — `abs` non-negativity/evenness, `add`/`multiply` commutativity (numbers + element-wise vectors), vector
+    inputs â€” `abs` non-negativity/evenness, `add`/`multiply` commutativity (numbers + element-wise vectors), vector
     `norm` non-negativity/absolute-homogeneity/triangle-inequality, matrix-Frobenius homogeneity, `qr` orthonormality
-    (`QᵀQ=I` over random n×n), and `shapiroWilkTest` scale+location+reflection invariance (non-degenerate samples).
-    **Extended 2026-07-03 → 22 properties**: added trig Pythagorean identity (`sin²+cos²=1`) + parity,
+    (`Qáµ€Q=I` over random nÃ—n), and `shapiroWilkTest` scale+location+reflection invariance (non-degenerate samples).
+    **Extended 2026-07-03 â†’ 22 properties**: added trig Pythagorean identity (`sinÂ²+cosÂ²=1`) + parity,
     cancellation-free hyperbolic identity (`cosh+sinh=exp`), `exp`/`log` and `sqrt`/`cbrt`/`hypot` inverse
-    relationships, `sign` defining property, the `gcd·lcm=a·b` number-theory identity (+ gcd divides both), and
+    relationships, `sign` defining property, the `gcdÂ·lcm=aÂ·b` number-theory identity (+ gcd divides both), and
     `sort` order/idempotence/multiset-permutation invariants. Stable across repeated seeds. **Finding (documented in
     the test, not a bug):** the public `sort` uses the _tolerance-aware_ `compareNatural`, so near-equal floats
-    (e.g. a denormal `1e-320` vs `0`) compare **equal** and their mutual order is unspecified — the invariant is
+    (e.g. a denormal `1e-320` vs `0`) compare **equal** and their mutual order is unspecified â€” the invariant is
     pinned on well-separated integers. Extend to more functions incrementally.
-- 📋 **[program roadmap] scientific-library completeness** — the DGT-report analysis (parallel/wasm pairing,
+- ðŸ“‹ **[program roadmap] scientific-library completeness** â€” the DGT-report analysis (parallel/wasm pairing,
   452 unused exports, oracle-coverage, GPU f32) turned into a subagent-driven, atomic-commit plan across 9
-  workstreams (WS-0…WS-8): [`docs/roadmap/SCIENTIFIC_LIBRARY_ROADMAP_2026-07-02.md`](docs/roadmap/SCIENTIFIC_LIBRARY_ROADMAP_2026-07-02.md).
-  ✅ **First sprint done** (WS-0 bench harness · WS-1 P1 oracle-coverage audit · WS-3 P1 export triage —
+  workstreams (WS-0â€¦WS-8): [`docs/roadmap/SCIENTIFIC_LIBRARY_ROADMAP_2026-07-02.md`](docs/roadmap/SCIENTIFIC_LIBRARY_ROADMAP_2026-07-02.md).
+  âœ… **First sprint done** (WS-0 bench harness Â· WS-1 P1 oracle-coverage audit Â· WS-3 P1 export triage â€”
   the last found the 452 "unused" figure is mostly a DGT re-export false positive, only ~30 truly dead).
-  **Now in progress:** WS-1 P2 (above). ✅ **WS-2 threshold retune COMPLETE 2026-07-04:** the last 5 unmapped
-  OpNames (histogram/transpose/matvec/outer/integrateChunk) benchmarked (ws2-missing-ops.mjs: 0.00–0.56×,
-  no break-even, memory-bound) → 'never'; the 4 previously UNGATED ComputePool methods (dispatched to workers
+  **Now in progress:** WS-1 P2 (above). âœ… **WS-2 threshold retune COMPLETE 2026-07-04:** the last 5 unmapped
+  OpNames (histogram/transpose/matvec/outer/integrateChunk) benchmarked (ws2-missing-ops.mjs: 0.00â€“0.56Ã—,
+  no break-even, memory-bound) â†’ 'never'; the 4 previously UNGATED ComputePool methods (dispatched to workers
   unconditionally) now gate with inline sequential fallbacks (a speedup for every caller). All 50/50 OpNames
   have explicit benchmark-sourced thresholds. Caveat: benched on the dev box (medians of 9 interleaved reps);
-  the 0.00–0.5× margins are far too wide for noise to flip the verdicts.
-  **Decision gates:** ~~G1~~ ✅ CLOSED (fast-check@4.8.0 added 2026-07-03, 23 property invariants live —
-  the gates line was stale) · ~~G2~~ ✅ **CLOSED 2026-07-04** (investigated fix-vs-retire and found
-  it was ALREADY FIXED: the "parked" kernels — Airy, poly-fits, argsort/rank — were repointed to AS in Phase 6
-  [Airy truncation-cap → AS↔JS ≈4e-16; poly fits attempt AS ≥1024 pts with validated-JS rank-deficiency
-  fallback]; runtime probe: 39/39 wasm-routed execute wasm, 0 fallbacks. Only STALE COMMENTS survived — fixed
-  the special-bridge header + the wasm-pairing generator note) · ~~G3~~ ✅ CLOSED (unit dispatch resolved by
-  the 2026-07-04 Unit merge — ONE Unit class, all operators verified live: add/multiply/divide/equal across
-  units correct) · G4 notebook host (**HOLD** per maintainer) · G5 plotting approach (**HOLD** per maintainer).
+  the 0.00â€“0.5Ã— margins are far too wide for noise to flip the verdicts.
+  **Decision gates:** ~~G1~~ âœ… CLOSED (fast-check@4.8.0 added 2026-07-03, 23 property invariants live â€”
+  the gates line was stale) Â· ~~G2~~ âœ… **CLOSED 2026-07-04** (investigated fix-vs-retire and found
+  it was ALREADY FIXED: the "parked" kernels â€” Airy, poly-fits, argsort/rank â€” were repointed to AS in Phase 6
+  [Airy truncation-cap â†’ ASâ†”JS â‰ˆ4e-16; poly fits attempt AS â‰¥1024 pts with validated-JS rank-deficiency
+  fallback]; runtime probe: 39/39 wasm-routed execute wasm, 0 fallbacks. Only STALE COMMENTS survived â€” fixed
+  the special-bridge header + the wasm-pairing generator note) Â· ~~G3~~ âœ… CLOSED (unit dispatch resolved by
+  the 2026-07-04 Unit merge â€” ONE Unit class, all operators verified live: add/multiply/divide/equal across
+  units correct) Â· G4 notebook host (**HOLD** per maintainer) Â· G5 plotting approach (**HOLD** per maintainer).
 
-- ✅ **[Expression dormant pocket WIRED 2026-07-05]** Both halves integrated: (1) the 25 expression-language
-  **transforms** — language is now one-based/lazy/mathjs-exact (verified identical to mathjs 15), transforms
+- âœ… **[Expression dormant pocket WIRED 2026-07-05]** Both halves integrated: (1) the 25 expression-language
+  **transforms** â€” language is now one-based/lazy/mathjs-exact (verified identical to mathjs 15), transforms
   take their base fns as injected deps (no parallel impl layer), installed on mathWithTransform + evaluate's
   scope; standalone compiler gained rawArgs + `end`; bridge callbacks arity-adapted. (2) **92 embeddedDocs**
   wired into the index (`help('polyFit')` etc. now work); 1 doc for a nonexistent fn deleted. Dormancy
-  157 → 34 files; cycles 0/0.
+  157 â†’ 34 files; cycles 0/0.
 
-- ✅ **[DGT upgraded + dead-code purge 2026-07-05]** The dependency-graph tool now emits a
+- âœ… **[DGT upgraded + dead-code purge 2026-07-05]** The dependency-graph tool now emits a
   **Dormant Files** report (orphaned vs test-only, `.d.ts` excluded) and follows 4 previously-blind
-  edge forms: bare side-effect imports, `tsup`/`tsc -p` build entries, and inline `import('…')` type
-  expressions. Accurate list → deleted 8 confirmed-dead files (closed `constants→function→lruQueue`
+  edge forms: bare side-effect imports, `tsup`/`tsc -p` build entries, and inline `import('â€¦')` type
+  expressions. Accurate list â†’ deleted 8 confirmed-dead files (closed `constantsâ†’functionâ†’lruQueue`
   subgraph, `matrix/types.ts`, superseded `compute.worker.ts`, unwired AS `env/abort.ts`, expression
-  `ArgumentsError.ts`). Orphaned 11 → 2 (both kept: test-reachable `core/types/index.ts`, deliberate
+  `ArgumentsError.ts`). Orphaned 11 â†’ 2 (both kept: test-reachable `core/types/index.ts`, deliberate
   `workerpool-browser-shim.ts`). All gates green.
 
-- ✅ **[Expression package FULLY integrated 2026-07-05]** Final step after transforms + embeddedDocs:
+- âœ… **[Expression package FULLY integrated 2026-07-05]** Final step after transforms + embeddedDocs:
   deleted the last 3 dead-duplicate files `function/{compile,evaluate,help}.ts` (mathjs-lineage factories
-  superseded by the active `compiler`/`evaluator`/`Help.ts`; unwireable — name-collide with evaluator's
+  superseded by the active `compiler`/`evaluator`/`Help.ts`; unwireable â€” name-collide with evaluator's
   `createEvaluate`). Test pruned to its live `createParser` block. Expression dormant files: 0.
 
-- ✅ **[Both orphaned files resolved 2026-07-05, no deference]** `core/src/types/index.ts` deleted
+- âœ… **[Both orphaned files resolved 2026-07-05, no deference]** `core/src/types/index.ts` deleted
   (redundant unreachable barrel; constituents exported directly by index). `workerpool-browser-shim.ts`
-  proven live (aliased by `vitest.config.browser.ts`) — taught DGT to seed config-referenced
+  proven live (aliased by `vitest.config.browser.ts`) â€” taught DGT to seed config-referenced
   `new URL(...)` roots + exclude them from unused-files. DGT: 0 orphaned / 0 unused files / 0 dead
   exports / 0 cycles.
 
-- ✅ **[Core dormancy fully resolved 2026-07-05]** Range wired into public API (#private fix for
+- âœ… **[Core dormancy fully resolved 2026-07-05]** Range wired into public API (#private fix for
   declaration emit); dead `utils.ts`/`types.ts` guard cluster (phantom imports, unused dups) deleted +
   tests pruned. Repo DGT: 0 orphaned / 0 unused files / 0 dead exports / 0 cycles; 4 remaining dormant
   are all documented-intentional test-only (signal fft/conv, WorkerPool security invariant, ParallelMatrix).
 
-### DGT diagnostic sweep (2026-07-02) — gaps found in the generated reports
+### DGT diagnostic sweep (2026-07-02) â€” gaps found in the generated reports
 
 Ran `npm run docs:deps` and read the reports (DEPENDENCY_GRAPH, TEST_COVERAGE, unused-analysis,
 parallel-pairing, wasm-pairing). Scale: 845 files / 154,494 LOC / 4,093 exports / **0 runtime cycles**.
 Genuine issues found (verified, not report artifacts):
 
-- 🐞 **[HIGH — untested shipped decompositions] PARTIALLY CLOSED (2026-07-02). The prediction was right: the
+- ðŸž **[HIGH â€” untested shipped decompositions] PARTIALLY CLOSED (2026-07-02). The prediction was right: the
   oracle tests found THREE real bugs.** `functions/src/algebra/decomposition/{lup,qr,schur,slu}.ts` were
-  **shipped** (wired via `factories/index.ts` → `createLup`/`createQr`/`createSchur`/`createSlu`) with **zero**
+  **shipped** (wired via `factories/index.ts` â†’ `createLup`/`createQr`/`createSchur`/`createSlu`) with **zero**
   direct tests. New oracle suite `functions/tests/gap-factory-decomposition-oracle.test.ts` (implementation-
-  independent — see [[feedback-oracle-tests-implementation-independent]]).
-  - ✅ **`lup`** — real bug: `MathJSDenseMatrix` (the factory-scope `DenseMatrix`, in `matrix-bridge.ts`) was
-    **missing the static `_swapRows`** the partial-pivoting step calls → any LU needing a pivot swap threw
+  independent â€” see [[feedback-oracle-tests-implementation-independent]]).
+  - âœ… **`lup`** â€” real bug: `MathJSDenseMatrix` (the factory-scope `DenseMatrix`, in `matrix-bridge.ts`) was
+    **missing the static `_swapRows`** the partial-pivoting step calls â†’ any LU needing a pivot swap threw
     `_swapRows is not a function`. Added the static (mirrors `MathJSSparseMatrix._swapRows`). Pinned: exact
-    hand-derived L/U/p for a no-pivot + a pivot case + `∏diag(U)=±det`.
-  - ✅ **`get` dual-convention** — real general bridge bug: `MathJSDenseMatrix.get` accepted only mathjs'
+    hand-derived L/U/p for a no-pivot + a pivot case + `âˆdiag(U)=Â±det`.
+  - âœ… **`get` dual-convention** â€” real general bridge bug: `MathJSDenseMatrix.get` accepted only mathjs'
     `get([i,j])` array form, not core's `get(i,j)` scalar form used by core's `Matrix~>Array` typed-function
-    conversion → `multiply(R,Q)` inside `schur` (no `Matrix,Matrix` signature ⇒ Array-conversion fallback)
+    conversion â†’ `multiply(R,Q)` inside `schur` (no `Matrix,Matrix` signature â‡’ Array-conversion fallback)
     crashed with "reading 'undefined'". Fixed `get` to accept both; direct regression pin added. Affects **any**
-    Matrix→Array conversion, not just schur.
-  - ✅ **`qr`** — already correct; pinned convention-free (QᵀQ=I, R upper-Δ, |R₀₀|=‖col₀‖, ∏|diag R|=|det A|).
-  - ✅ **`schur`** — FIXED (2026-07-02) by **routing to the oracle-pinned `matrix/src/operations` `matrixSchur`**
-    (Francis QR + real-2×2 standardization + exceptional shift — the `native-accel` pattern used for
+    Matrixâ†’Array conversion, not just schur.
+  - âœ… **`qr`** â€” already correct; pinned convention-free (Qáµ€Q=I, R upper-Î”, |Râ‚€â‚€|=â€–colâ‚€â€–, âˆ|diag R|=|det A|).
+  - âœ… **`schur`** â€” FIXED (2026-07-02) by **routing to the oracle-pinned `matrix/src/operations` `matrixSchur`**
+    (Francis QR + real-2Ã—2 standardization + exceptional shift â€” the `native-accel` pattern used for
     `eigs`/`det`/`inv`), replacing the broken in-package unshifted-QR fallback (whose `norm(subtract(A,A0))`
     convergence check crashed in the L2 norm's `eigs(...).values.toArray()` because the factory
-    `subtract`/`multiply` don't round-trip bridge matrices as `Matrix`es). `schur` deps trimmed 7→2 (`typed`,
+    `subtract`/`multiply` don't round-trip bridge matrices as `Matrix`es). `schur` deps trimmed 7â†’2 (`typed`,
     `matrix`); non-real inputs now throw a clear `TypeError` (real Schur is real-only). 5 eigenvalue oracles pass
     (incl. the two symmetric cases that broke the matrix-layer Schur + a Matrix-input case). **Note:** the general
-    `norm(matrix, 2)` L2 path is still suspect for bridge matrices (surfaced, not investigated) — separate item.
-  - ✅ **`norm(matrix, …)`** — INVESTIGATED + FIXED (2026-07-02). The _factory_ `norm` (arithmetic/norm.ts, the
-    `eigs`-based L2 path) works correctly now (`norm(diag(3,4),2)=4`, `fro=5`, `1=4`, `∞=4`). But the **public
-    typed `norm`** (typed/arithmetic.ts) had **no matrix path** — `norm(matrix,2)` returned `null`,
+    `norm(matrix, 2)` L2 path is still suspect for bridge matrices (surfaced, not investigated) â€” separate item.
+  - âœ… **`norm(matrix, â€¦)`** â€” INVESTIGATED + FIXED (2026-07-02). The _factory_ `norm` (arithmetic/norm.ts, the
+    `eigs`-based L2 path) works correctly now (`norm(diag(3,4),2)=4`, `fro=5`, `1=4`, `âˆž=4`). But the **public
+    typed `norm`** (typed/arithmetic.ts) had **no matrix path** â€” `norm(matrix,2)` returned `null`,
     `norm(matrix,'fro')` threw (a 2-D operand fell through to the flat-vector code). Added matrix norms to the
-    typed `norm`: Frobenius (`'fro'`/default), 1 (max col sum), ∞ (max row sum), 2 (spectral, via the matrix
+    typed `norm`: Frobenius (`'fro'`/default), 1 (max col sum), âˆž (max row sum), 2 (spectral, via the matrix
     package's `singularValues`), for `DenseMatrix`/`SparseMatrix`/2-D `Array`; vector path preserved. Pinned in
     `functions/tests/gap-matrix-norm-oracle.test.ts`.
-  - ✅ **`slu`** — FIXED (2026-07-02). Two independent root causes, both fixed:
-    - **order 1** (`csAmd`'s `add(A, Aᵀ)`) was blocked by the typed `add` lacking 2-arg Array/Matrix
-      signatures — fixed by the element-wise add/multiply work below.
-    - **order 0/1** then both failed in `csLu`→`csSpsolve` (`divideScalar(x, undefined)`): the CSparse port
+  - âœ… **`slu`** â€” FIXED (2026-07-02). Two independent root causes, both fixed:
+    - **order 1** (`csAmd`'s `add(A, Aáµ€)`) was blocked by the typed `add` lacking 2-arg Array/Matrix
+      signatures â€” fixed by the element-wise add/multiply work below.
+    - **order 0/1** then both failed in `csLu`â†’`csSpsolve` (`divideScalar(x, undefined)`): the CSparse port
       wraps `L`/`U` around arrays it keeps **mutating and reading back through the wrapper mid-build**, but
       `MathJSSparseMatrix`'s constructor **deep-copied** the CSC arrays (`[...values]`), freezing an empty
       snapshot so `L._ptr[J]`/`L._values[p0]` read `undefined`. Fixed by storing the CSC arrays **by
       reference** (mathjs SparseMatrix semantics; dense-array construction still allocates fresh via
-      `_fromDenseArray`). Oracle-pinned (order 0 + order 1, `|∏diag U| = |det A|`). **All four factory
+      `_fromDenseArray`). Oracle-pinned (order 0 + order 1, `|âˆdiag U| = |det A|`). **All four factory
       decompositions (lup/qr/schur/slu) now pass.**
-  - ✅ **[was MED — broader than slu] typed `add`/`multiply` now support 2-arg Array/Matrix operands.**
+  - âœ… **[was MED â€” broader than slu] typed `add`/`multiply` now support 2-arg Array/Matrix operands.**
     Added element-wise `add` (`'Array,Array'` + nested/N-D + scalar broadcast; `'DenseMatrix,DenseMatrix'`,
-    `'SparseMatrix,SparseMatrix'` — sparse⊕sparse stays CSC — + matrix⊕scalar) and `multiply` scalar-scaling
-    (`'Array,number'`/`'number,Array'` + matrix⊕scalar; matrix×matrix stays matmul via the existing
-    `'Array,Array'` path — element-wise product is `dotMultiply`). `add([1,2],[3,4])` etc. now work; leaves fold
+    `'SparseMatrix,SparseMatrix'` â€” sparseâŠ•sparse stays CSC â€” + matrixâŠ•scalar) and `multiply` scalar-scaling
+    (`'Array,number'`/`'number,Array'` + matrixâŠ•scalar; matrixÃ—matrix stays matmul via the existing
+    `'Array,Array'` path â€” element-wise product is `dotMultiply`). `add([1,2],[3,4])` etc. now work; leaves fold
     through the binary op so Complex/Fraction/BigNumber elements work too. Tests:
     `functions/tests/typed-arithmetic-elementwise.test.ts` (9). No regressions (functions 3126 pass / 41 skip).
-- ✅/🐞 **[MED — activated algebra/CAS coverage audit DONE 2026-07-02] and it found more broken functions.**
+- âœ…/ðŸž **[MED â€” activated algebra/CAS coverage audit DONE 2026-07-02] and it found more broken functions.**
   The DGT "no direct-import test" flag is a false positive for the _covered_ ones (it only checks direct imports).
   Audit result:
-  - ✅ **`simplify` / `derivative` / `polynomialRoot`** — genuinely covered (real assertions in
+  - âœ… **`simplify` / `derivative` / `polynomialRoot`** â€” genuinely covered (real assertions in
     `algebra.test.ts` / `cas.test.ts` / `forward-mode-ad.test.ts`).
-  - ✅ **`leafCount`** — was **smoke-only** (`typeof leafCount === 'function'`); now pinned with deterministic
+  - âœ… **`leafCount`** â€” was **smoke-only** (`typeof leafCount === 'function'`); now pinned with deterministic
     oracles in `functions/tests/gap-algebra-cas-oracle.test.ts` (5 cases).
-  - ✅ **`sylvester` + `lyap`** — FIXED 2026-07-02. Both were smoke-only and broken. **Two root causes**, both in
+  - âœ… **`sylvester` + `lyap`** â€” FIXED 2026-07-02. Both were smoke-only and broken. **Two root causes**, both in
     the matrix bridge (`matrix-bridge.ts`):
     (1) `MathJSDenseMatrix.subset` only understood a plain coordinate `number[]`, so the factory
     `subset(value, Index)` (which calls `value.subset(indexObject)`) passed the whole `Index` object to `get`
-    (`_data[Index]` = undefined) — `sylvester` uses `subset(G, index(k,k))` / `subset(D, index(all,[k]))`
+    (`_data[Index]` = undefined) â€” `sylvester` uses `subset(G, index(k,k))` / `subset(D, index(all,[k]))`
     everywhere. Added mathjs `Index` support (scalar element + range/array sub-matrix get **and** set).
-    (2) `multiply(DenseMatrix, DenseMatrix)` returned a bare **array** (via the `Matrix~>Array` conversion → the
-    `Array,Array` matmul), so `sylvester`'s `X = multiply(U, …)` had no `.toArray()`. Added a
+    (2) `multiply(DenseMatrix, DenseMatrix)` returned a bare **array** (via the `Matrix~>Array` conversion â†’ the
+    `Array,Array` matmul), so `sylvester`'s `X = multiply(U, â€¦)` had no `.toArray()`. Added a
     `'DenseMatrix, DenseMatrix'` matmul signature that returns a boxed matrix (mathjs parity). Oracle-pinned:
-    `lyap(diag(−1,−2), I) ⇒ diag(0.5, 0.25)` + `sylvester` defining-equation + `subset`/`index` regression pins in
+    `lyap(diag(âˆ’1,âˆ’2), I) â‡’ diag(0.5, 0.25)` + `sylvester` defining-equation + `subset`/`index` regression pins in
     `functions/tests/gap-sylvester-lyap-oracle.test.ts`.
-  - ✅ **`rationalize`** — FIXED 2026-07-02 (one root cause resolved all failures; the "1-arg string" error was a
-    red herring). **Root cause:** simplify's `Object→Map` conversion (and callers passing `{}`) produce an
+  - âœ… **`rationalize`** â€” FIXED 2026-07-02 (one root cause resolved all failures; the "1-arg string" error was a
+    red herring). **Root cause:** simplify's `Objectâ†’Map` conversion (and callers passing `{}`) produce an
     **`ObjectWrappingMap`**, but core's `mathTyped` **registers no duck-typing `Map` type** (`core/src/typed-function/
-mathts-typed.ts` `MATHTS_TYPES` has no `Map` entry), so `resolve`'s `Node, Map|…` signature falls back to
+mathts-typed.ts` `MATHTS_TYPES` has no `Map` entry), so `resolve`'s `Node, Map|â€¦` signature falls back to
     typed-function's **strict `instanceof Map`** and classifies the wrapper as "any". Fixed by coercing the scope
     to a **native Map** in `_simplify` (via `forEach`, works for the wrapper and plain objects). `rationalize('(x+1)^2')
 = x^2+2x+1`, `rationalize('x+x+x+y',{y:1}) = 3x+1` (docstring) now work; pinned in `gap-algebra-cas-oracle.test.ts`.
     **Follow-up (deeper root):** register a duck-typing `Map` type in core's `MATHTS_TYPES` so `ObjectWrappingMap` is
-    recognized everywhere (removes the per-call-site coercion) — core-wide change, own item.
-- [x] ✅ **[MED — WS-2 unmeasured ops broader than min/max] extend the threshold retune — DONE 2026-07-05** (stale ⬜ marker corrected 2026-07-18; body already recorded completion). parallel-pairing showed
+    recognized everywhere (removes the per-call-site coercion) â€” core-wide change, own item.
+- [x] âœ… **[MED â€” WS-2 unmeasured ops broader than min/max] extend the threshold retune â€” DONE 2026-07-05** (stale â¬œ marker corrected 2026-07-18; body already recorded completion). parallel-pairing showed
       MORE ops silently defaulting to the 50k global threshold, never benchmarked: the **bitwise** family
       (`bitAnd`/`bitOr`/`bitXor`/`bitNot`/`leftShift`/`rightArithShift`/`rightLogShift`, Int32Array) plus `distance` and
       `parallelStat{Min,Max,Distance}`. Add bench cases + set explicitly (and add non-`OpName`s like `min`/`max` to the
       union first). Same class as the sqrt/square/norm/dot fix already landed.
-      **⚠ Re-triaged 2026-07-05:** `min`/`max`/`distance`/`parallelStat*` DONE (07-02/03 retune) and all 50 OpNames
-      now explicit (07-04) — but the **bitwise family is NOT in the OpName union**: `computePool.bitAnd/bitOr/bitXor/
-bitNot/shift*` gate via nameless `shouldParallelize(len)` → the untested global 50k. They DO have inline
-      fallbacks (safe), but the break-even is unmeasured — almost certainly `'never'` territory (Int32Array
-      element-wise = the most memory-bound class there is). ✅ **DONE 2026-07-05:** all 7 added to `OpName`, benched (0.04–0.15×, worker loses 7–25× at every size), set `'never'`, call sites pass op names; worker-kernel tests preserved via per-op-map override. WS-2 fully closed — 57/57 OpNames explicit.
-- ✅ **[LOW — DONE 2026-07-02] 2 type-only import cycles in matrix broken.** `DenseMatrix.ts ↔ dense/arithmetic.ts`
-  and `DenseMatrix.ts ↔ dense/reduction.ts`: the helpers only need a read view of the matrix (`rows`/`cols`/`get`/
+      **âš  Re-triaged 2026-07-05:** `min`/`max`/`distance`/`parallelStat*` DONE (07-02/03 retune) and all 50 OpNames
+      now explicit (07-04) â€” but the **bitwise family is NOT in the OpName union**: `computePool.bitAnd/bitOr/bitXor/
+bitNot/shift*` gate via nameless `shouldParallelize(len)` â†’ the untested global 50k. They DO have inline
+      fallbacks (safe), but the break-even is unmeasured â€” almost certainly `'never'` territory (Int32Array
+      element-wise = the most memory-bound class there is). âœ… **DONE 2026-07-05:** all 7 added to `OpName`, benched (0.04â€“0.15Ã—, worker loses 7â€“25Ã— at every size), set `'never'`, call sites pass op names; worker-kernel tests preserved via per-op-map override. WS-2 fully closed â€” 57/57 OpNames explicit.
+- âœ… **[LOW â€” DONE 2026-07-02] 2 type-only import cycles in matrix broken.** `DenseMatrix.ts â†” dense/arithmetic.ts`
+  and `DenseMatrix.ts â†” dense/reduction.ts`: the helpers only need a read view of the matrix (`rows`/`cols`/`get`/
   `length`/`isSquare`), so their param type was changed from `DenseMatrix` to the `Matrix<number>` base interface
   they already imported (for the `b` operand). `Matrix.ts` doesn't import the helpers, so the cycle is gone;
-  `DenseMatrix` satisfies `Matrix<number>` structurally (no `implements` needed). matrix 752✓/7skip, typecheck +
+  `DenseMatrix` satisfies `Matrix<number>` structurally (no `implements` needed). matrix 752âœ“/7skip, typecheck +
   eslint clean.
-- ✅ **[task #8 — DONE 2026-07-02] DGT re-export false positives cut 452 → 371.** Two fixes in
+- âœ… **[task #8 â€” DONE 2026-07-02] DGT re-export false positives cut 452 â†’ 371.** Two fixes in
   `tools/create-dependency-graph`: (1) the parser **never matched `export type { X } from './b'`** (the named-
   re-export regex only matches `export {`, not `export type {`), so every re-exported type/interface looked
-  unused — added a `reExportTypeNamedRegex` handler (−56); (2) `detectUnused` now treats a package's **public-API
-  surface** (exports of `src/index.ts`, plus everything re-exported into one via `export */export {…} from`,
-  transitively) as used, not dead (−25). Remaining **371** are per-symbol triage (WS-3 Phase-2b, `EXPORT_TRIAGE.md`,
+  unused â€” added a `reExportTypeNamedRegex` handler (âˆ’56); (2) `detectUnused` now treats a package's **public-API
+  surface** (exports of `src/index.ts`, plus everything re-exported into one via `export */export {â€¦} from`,
+  transitively) as used, not dead (âˆ’25). Remaining **371** are per-symbol triage (WS-3 Phase-2b, `EXPORT_TRIAGE.md`,
   ~30 real DELETE candidates + legit public-API type contracts not reached by an index re-export). wasm
-  `js-fallback` broken kernels (poly-fit/Airy/argsort-rank) → gate **G2**. Not re-filed here.
-  - 🔄 **[WS-3 P2 — noise removal STARTED 2026-07-04]** DGT unused count **481 → 439**: deleted core `is.ts`'s
+  `js-fallback` broken kernels (poly-fit/Airy/argsort-rank) â†’ gate **G2**. Not re-filed here.
+  - ðŸ”„ **[WS-3 P2 â€” noise removal STARTED 2026-07-04]** DGT unused count **481 â†’ 439**: deleted core `is.ts`'s
     dead mathjs-remnant cluster (18 AST-node guards + `rule2Node` + `isResultSet`/`isHelp`/`isChain`/
-    `isPartitionedMap`/`isObjectWrappingMap` + interfaces, ~200 LOC) — core has no AST nodes, imported by
+    `isPartitionedMap`/`isObjectWrappingMap` + interfaces, ~200 LOC) â€” core has no AST nodes, imported by
     nothing (functions/expression keep their own copies). **Key finding:** the remaining ~439 is NOT deletable
-    dead code — it's dominated by (1) intentionally-duplicated per-package type guards (`is.ts` kept LOCAL for
+    dead code â€” it's dominated by (1) intentionally-duplicated per-package type guards (`is.ts` kept LOCAL for
     V8 inlining, see [[project-all-libraries-build-on-core]]), (2) ~201 type/interface CONTRACTS (public API),
-    (3) util modules. Safe removal needs per-symbol import-PATH verification (name-grep is unreliable — every
+    (3) util modules. Safe removal needs per-symbol import-PATH verification (name-grep is unreliable â€” every
     package duplicates `is.ts`), not a sweep. Next candidates: expression/functions `is.ts` unused subsets (but
     verify each isn't the intentional-local API first), and the util modules (`number.ts`/`object.ts`/`array.ts`).
-  - ✅ **[WS-3 P2 continued — DGT fixed at root 2026-07-04] 481 → 359 flagged, only 73 TRUE deletion candidates.**
+  - âœ… **[WS-3 P2 continued â€” DGT fixed at root 2026-07-04] 481 â†’ 359 flagged, only 73 TRUE deletion candidates.**
     Three classifier defects fixed in the DGT itself (better than deleting per bad data): (1) package.json
-    `exports` subpath entries (core `./internal` → `src/internal.ts`) now seed the public-API walk — ~39 false
+    `exports` subpath entries (core `./internal` â†’ `src/internal.ts`) now seed the public-API walk â€” ~39 false
     positives, caught RIGHT BEFORE deleting `number.ts` functions that 5 files import via `core/internal`;
-    (2) subpath workspace imports (`@…/mathts-core/internal`) were exact-match-missed → misclassified as
+    (2) subpath workspace imports (`@â€¦/mathts-core/internal`) were exact-match-missed â†’ misclassified as
     EXTERNAL deps, usage never registered; (3) `import * as X` was recorded as a named symbol `X` instead of
-    wildcard → whole namespace-imported modules false-flagged (e.g. `dense/arithmetic.ts`). Report now SPLIT:
+    wildcard â†’ whole namespace-imported modules false-flagged (e.g. `dense/arithmetic.ts`). Report now SPLIT:
     "Unreferenced anywhere" vs "Referenced in-module (type contracts/helpers)".
     Then two MORE classifier defects found by spot-checking the candidates (RFL second-method): (4) test files
-    only fed the unused-analysis under `--include-tests`, which docs:deps never passes — every test-only-consumed
+    only fed the unused-analysis under `--include-tests`, which docs:deps never passes â€” every test-only-consumed
     export false-flagged (e.g. matrix `initWasm`); now unconditional. (5) `bin`/entry files (workbook `cli.ts`,
-    workerpool `worker.ts`) weren't reachability roots — the whole CLI subtree was excluded and its imports
-    (e.g. the documented `importWorkbook`) false-flagged; now seeded (entry points 22→25) + exempt from the
-    unused-files check. **FINAL: 481 → 243 flagged / 31 true deletion candidates / 0 unused files.**
-    ✅ **TRIAGE COMPLETE 2026-07-04:** all 31 verified dead (2nd-method: repo-wide import grep + factory
+    workerpool `worker.ts`) weren't reachability roots â€” the whole CLI subtree was excluded and its imports
+    (e.g. the documented `importWorkbook`) false-flagged; now seeded (entry points 22â†’25) + exempt from the
+    unused-files check. **FINAL: 481 â†’ 243 flagged / 31 true deletion candidates / 0 unused files.**
+    âœ… **TRIAGE COMPLETE 2026-07-04:** all 31 verified dead (2nd-method: repo-wide import grep + factory
     name-string dynamic-dispatch check) and deleted, plus 4 cascade orphans (`getPrecedence`,
-    `ConfigChangeEvent`, `unwrapParen`/`OperatorNodeLike`, functions' `rule2Node`) — ~630 LOC. The matrix
+    `ConfigChangeEvent`, `unwrapParen`/`OperatorNodeLike`, functions' `rule2Node`) â€” ~630 LOC. The matrix
     items (config.ts setters, `matrixSqrtNewtonInternal`, `initWasm`) turned out TEST-CONSUMED (dropped
-    off after DGT fix #4 — kept). **Deletion candidates now 0.** Gates green incl. `build:wasm` + AS tests.
-  - ✅ **[flaky-under-load RESOLVED 2026-07-04]** Reproduced with 3 forced full-suite runs + captured logs:
-    the failure is the fast-check property `cosh(x)+sinh(x)=exp(x)` — its (−100,100) domain includes
-    large-negative x where the identity suffers catastrophic cancellation (counterexample −18.09); fast-check's
-    per-run random seed made it intermittent — **NOT load-related** ("under load" was a red herring; more runs
-    = more seeds). Fixed at root: sum identity on x ≥ 0 + exact parity pins for the negative axis. (A second
-    captured failure — expression ENOENT on functions dist — was self-inflicted: concurrent `--clean` rebuild
+    off after DGT fix #4 â€” kept). **Deletion candidates now 0.** Gates green incl. `build:wasm` + AS tests.
+  - âœ… **[flaky-under-load RESOLVED 2026-07-04]** Reproduced with 3 forced full-suite runs + captured logs:
+    the failure is the fast-check property `cosh(x)+sinh(x)=exp(x)` â€” its (âˆ’100,100) domain includes
+    large-negative x where the identity suffers catastrophic cancellation (counterexample âˆ’18.09); fast-check's
+    per-run random seed made it intermittent â€” **NOT load-related** ("under load" was a red herring; more runs
+    = more seeds). Fixed at root: sum identity on x â‰¥ 0 + exact parity pins for the negative axis. (A second
+    captured failure â€” expression ENOENT on functions dist â€” was self-inflicted: concurrent `--clean` rebuild
     during the hunt, the documented stale-dist trap.)
 
-- ✅/⬜ **[GC5 / G3 — Unit operators FIXED 2026-07-03; underlying two-Unit-types fork remains]** Dimensional
+- âœ…/â¬œ **[GC5 / G3 â€” Unit operators FIXED 2026-07-03; underlying two-Unit-types fork remains]** Dimensional
   analysis now works across `add`/`subtract`/`multiply`/`divide`/`abs` and `smaller`/`larger`/`smallerEq`/
-  `largerEq`/`equal`/`unequal`/`compare` — `unit('5 cm') + unit('3 mm') = 5.3 cm`, `3 m × 4 m = 12 m²`,
+  `largerEq`/`equal`/`unequal`/`compare` â€” `unit('5 cm') + unit('3 mm') = 5.3 cm`, `3 m Ã— 4 m = 12 mÂ²`,
   `10 m / 2 s = 5 m/s`, `equal(5 cm, 50 mm) = true`, incompatible dimensions throw. **Root cause was worse than
   "absent":** the typed operators were wired to the CORE `Unit`'s interface (`a.add`/`a.dimensionsEqual`), but the
   public `unit()` returns the **mathjs `Unit`** (`functions/src/type/unit/Unit.ts`, `equalBase`/`clone`/`value`/
   `multiply`), so every public Unit op threw. Fixed the operators (`functions/src/typed/arithmetic.ts`) to support
   **both** flavors (`to()`/`toBest()` still return core Units). Pinned in `gap-unit-operators.test.ts` (13 cases).
-  🔧 **Residual — Unit MERGE (in progress 2026-07-03):** there are TWO live `Unit` classes both registered as
-  `'Unit'` — mathjs (`functions/src/type/unit/Unit.ts`, 3737 lines, feature-complete: parser/prefixes/unit-systems/
+  ðŸ”§ **Residual â€” Unit MERGE (in progress 2026-07-03):** there are TWO live `Unit` classes both registered as
+  `'Unit'` â€” mathjs (`functions/src/type/unit/Unit.ts`, 3737 lines, feature-complete: parser/prefixes/unit-systems/
   createUnit/toSI/simplify/angle+bit dims/physical-constants; public via `unit()`) and core
   (`@danielsimonjr/mathts-core/types/unit.ts`, 743 lines, canonical-value subset; via `to()`/`toBest()`). (No third
-  dormant Unit — that file doesn't exist; earlier note was stale.) **Maintainer chose the full merge** into one
+  dormant Unit â€” that file doesn't exist; earlier note was stale.) **Maintainer chose the full merge** into one
   class. **Staged plan:** [`docs/archive/plans/2026-07-03-unit-merge.md`](docs/archive/plans/2026-07-03-unit-merge.md).
   **Architecture (CONFIRMED by maintainer 2026-07-03): relocate the feature-complete mathjs Unit into `core` as the
   single class, DEEPLY INTEGRATED** (satisfied by core's own `Complex`/`BigNumber`/`Fraction` + config + format + new
   core scalar arithmetic, absorbing core's `unit-definitions`/`unit-prefixes`), + port core's nicer canonical `toBest`
-  (`0.1 mm` not `100 µm`). Both already SI-normalize `.value`. **Progress:**
-  ✅ **Phase 0** — characterization safety net: mathjs features (`functions/tests/unit-functions/unit-characterization.test.ts`, 8
+  (`0.1 mm` not `100 Âµm`). Both already SI-normalize `.value`. **Progress:**
+  âœ… **Phase 0** â€” characterization safety net: mathjs features (`functions/tests/unit-functions/unit-characterization.test.ts`, 8
   oracles) + core canonical semantics (existing `core/tests/types/unit/unit.test.ts`, 96 asserts, serves as the net).
-  ✅ **Phase 1.1 dep audit** — the 19 injected `UnitDependencies` mapped to core: core HAS Complex/BigNumber/Fraction,
+  âœ… **Phase 1.1 dep audit** â€” the 19 injected `UnitDependencies` mapped to core: core HAS Complex/BigNumber/Fraction,
   `config`(`DEFAULT_CONFIG`), `format`, number-only `isNumeric`; **the load-bearing GAP is polymorphic scalar
   arithmetic** (`addScalar`/`subtractScalar`/`multiplyScalar`/`divideScalar`/`pow`/`abs`/`fix`/`round`/`equal` over
-  `number|BigNumber|Complex|Fraction`) → new `core/src/arithmetic/scalar.ts`. **Next (resumable): Phase 1.1-impl** —
-  build `core/src/arithmetic/scalar.ts` (TDD) → **1.2** move `Unit.ts`+supporting files to core & rewire onto it →
-  **2** reconcile toBest/JSON → **3** rewire functions (`unit()`/`to`/`toBest`/operators; drop dual-branching) →
-  **4** retire core Unit to an alias → **5** migrate ~130 tests + regression + changeset. Operator dual-flavor
+  `number|BigNumber|Complex|Fraction`) â†’ new `core/src/arithmetic/scalar.ts`. **Next (resumable): Phase 1.1-impl** â€”
+  build `core/src/arithmetic/scalar.ts` (TDD) â†’ **1.2** move `Unit.ts`+supporting files to core & rewire onto it â†’
+  **2** reconcile toBest/JSON â†’ **3** rewire functions (`unit()`/`to`/`toBest`/operators; drop dual-branching) â†’
+  **4** retire core Unit to an alias â†’ **5** migrate ~130 tests + regression + changeset. Operator dual-flavor
   branching stays until Phase 3. Full step list: the plan doc.
-- [x] ✅ **[strategic decision — RESOLVED 2026-07-17] own the synced-mathjs layer.** The `is/number/object`
-      drift came from the dead `.ts→.ts` sync leaving forks. Decision: the mathjs-derived `factories/`/`type/`
-      layers are OWNED first-party code — the sync model is dead, and CLAUDE.md already declares them
+- [x] âœ… **[strategic decision â€” RESOLVED 2026-07-17] own the synced-mathjs layer.** The `is/number/object`
+      drift came from the dead `.tsâ†’.ts` sync leaving forks. Decision: the mathjs-derived `factories/`/`type/`
+      layers are OWNED first-party code â€” the sync model is dead, and CLAUDE.md already declares them
       first-class active code (edit like any other source). Inline "synced" framing across
       `functions/src/factories/`, `functions/src/typed/` reframed as "activated"/owned accordingly (~30
       comments, comment-only, no behavior change). Future upstream ports go through `tools/mathjs-port/`
@@ -1785,44 +1783,44 @@ bitNot/shift*` gate via nameless `shouldParallelize(len)` → the untested globa
 > `scipy.stats.studentized_range` for typical ANOVA parameters. The `umax` tail
 > bound is now self-extending, but the node counts are not adaptively
 > convergence-checked (nested adaptive quadrature would blow the 5s vitest timeout,
-> since the quantile calls the CDF 60×). Extreme parameter regimes may be
-> under-resolved; revisit with a Gauss–Kronrod or memoised adaptive scheme if a use
+> since the quantile calls the CDF 60Ã—). Extreme parameter regimes may be
+> under-resolved; revisit with a Gaussâ€“Kronrod or memoised adaptive scheme if a use
 > case needs it.
-> **Known limitation — `realSchur`/`qz` performance cliff (surfaced 2026-06-30).**
-> `realSchur` uses single-shift QR with only 1×1 deflation. For complex-conjugate or
-> equal-modulus spectra it cannot deflate the trailing 2×2 and burns its full 8000-iter
-> cap (~1.5s for a 4×4 cyclic permutation) — yet still returns \_correct\* quasi-triangular
+> **Known limitation â€” `realSchur`/`qz` performance cliff (surfaced 2026-06-30).**
+> `realSchur` uses single-shift QR with only 1Ã—1 deflation. For complex-conjugate or
+> equal-modulus spectra it cannot deflate the trailing 2Ã—2 and burns its full 8000-iter
+> cap (~1.5s for a 4Ã—4 cyclic permutation) â€” yet still returns \_correct\* quasi-triangular
 > output (verified: 3 complex-spectrum pencils reconstruct to 0 error). So this is a
 > perf issue, not the silent-wrong-output the review predicted. A Francis double-shift
-> with 2×2 block deflation (+ Hessenberg pre-reduction) would fix both the speed and give
+> with 2Ã—2 block deflation (+ Hessenberg pre-reduction) would fix both the speed and give
 > a formal convergence flag; deferred as out-of-contract (qz is documented "robust for
 > real spectra").
 
-## 🎯 Open Actions
+## ðŸŽ¯ Open Actions
 
 Pending items, sorted ascending by **dependencies** then **complexity**.
-Audited independently against the live codebase on 2026-05-24 — every
+Audited independently against the live codebase on 2026-05-24 â€” every
 item below was verified actionable (vs. done, stale, or a documented
 non-decision).
 
-| #   | Item                                                                 | Deps | Complexity  | Owner / next step                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --- | -------------------------------------------------------------------- | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Cut a release for the [Unreleased] CHANGELOG section**             | 0    | Low (admin) | ✅ Done 2026-05-25 — 6 packages published; GitHub Releases + tags pushed.                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 2   | **Delete the npm token copy in Dropbox-synced folder**               | 0    | Trivial     | `Remove-Item C:\Users\danie\Dropbox\Github\npm_key.txt` after confirming token is in `~/.npmrc` and `NPM_TOKEN` env var (it is).                                                                                                                                                                                                                                                                                                                                            |
-| 3   | **Consolidate npm token storage to one source of truth**             | 0    | Low         | Token is currently in `~/.npmrc` (literal), `Mathts/.npmrc` (literal, gitignored), and `NPM_TOKEN` env var. Decide one canonical home and remove the others — `NPM_TOKEN` is the cleanest.                                                                                                                                                                                                                                                                                  |
-| 4   | **Delete stale `.npmrc.bak-*` files**                                | 0    | Trivial     | Two backups left from the 2026-05-25 token rotation: `~/.npmrc.bak-20260525-141127` and `Mathts/.npmrc.bak-20260525-141201`. Both contain revoked tokens.                                                                                                                                                                                                                                                                                                                   |
-| 5   | **Mathematical-correctness audit (external-oracle pass)**            | 0    | Medium      | ✅ Done 2026-06-29 — 41 functions × 1420 seeded cases vs mpmath(dps=50)/scipy/numpy; **zero discrepancies** (all ≤~1e-13 rel.err). Report: `MATH_CORRECTNESS_AUDIT_2026-06-29.md`; reproducible harness: `tools/math-correctness-audit/`.                                                                                                                                                                                                                                   |
-| 6   | **Address the audit B-3 through B-9 findings**                       | 5    | Variable    | See `BUG_AUDIT_2026-05-25.md` — cross-package WASM dist-hop (B-3), 3 SVD `it.skip` failures (B-4), mathjs upstream drift (B-5), turbo dep advisory (B-7), AssignmentNode FIXME (B-8), Unit.ts `@ts-nocheck` (B-9).                                                                                                                                                                                                                                                          |
-| 7   | **Fix tensor test timeout regression**                               | 0    | Trivial     | ✅ Done 2026-05-25 — added `{ timeout: 15_000 }` as the **2nd argument** to `it()` per Vitest 4's API. (The earlier TODO entry suggested `it('...', () => {...}, { timeout })` — the trailing-options form, which was deprecated in Vitest 3 and is a hard error in Vitest 4 with the message _"Signature 'test(name, fn, { ... })' was deprecated in Vitest 3 and removed in Vitest 4. Please, provide options as a second argument instead."_) Test now completes in ~4s. |
-| 8   | ~~typed-function nested-dispatch bug breaks `polynomialRoot` cubic~~ | 0    | —           | ✅ **RESOLVED 2026-06-23 — and the typed-function diagnosis was WRONG.** Root cause was `typed/arithmetic.ts` `add`/`multiply` declaring only a `number`-variadic; `add(number, Complex, Complex)` (polynomialRoot's `add(b, C, …)`) had no match → "too many arguments". Fixed by making the variadics `'any, any, ...any'` (mathjs parity). typed-function was correct all along. See "🐞 Known Defects → Open (2026-06-23)" below (now corrected).                       |
+| #   | Item                                                                 | Deps | Complexity  | Owner / next step                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --- | -------------------------------------------------------------------- | ---- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Cut a release for the [Unreleased] CHANGELOG section**             | 0    | Low (admin) | âœ… Done 2026-05-25 â€” 6 packages published; GitHub Releases + tags pushed.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 2   | **Delete the npm token copy in Dropbox-synced folder**               | 0    | Trivial     | `Remove-Item C:\Users\danie\Dropbox\Github\npm_key.txt` after confirming token is in `~/.npmrc` and `NPM_TOKEN` env var (it is).                                                                                                                                                                                                                                                                                                                                                 |
+| 3   | **Consolidate npm token storage to one source of truth**             | 0    | Low         | Token is currently in `~/.npmrc` (literal), `Mathts/.npmrc` (literal, gitignored), and `NPM_TOKEN` env var. Decide one canonical home and remove the others â€” `NPM_TOKEN` is the cleanest.                                                                                                                                                                                                                                                                                     |
+| 4   | **Delete stale `.npmrc.bak-*` files**                                | 0    | Trivial     | Two backups left from the 2026-05-25 token rotation: `~/.npmrc.bak-20260525-141127` and `Mathts/.npmrc.bak-20260525-141201`. Both contain revoked tokens.                                                                                                                                                                                                                                                                                                                        |
+| 5   | **Mathematical-correctness audit (external-oracle pass)**            | 0    | Medium      | âœ… Done 2026-06-29 â€” 41 functions Ã— 1420 seeded cases vs mpmath(dps=50)/scipy/numpy; **zero discrepancies** (all â‰¤~1e-13 rel.err). Report: `MATH_CORRECTNESS_AUDIT_2026-06-29.md`; reproducible harness: `tools/math-correctness-audit/`.                                                                                                                                                                                                                                  |
+| 6   | **Address the audit B-3 through B-9 findings**                       | 5    | Variable    | See `BUG_AUDIT_2026-05-25.md` â€” cross-package WASM dist-hop (B-3), 3 SVD `it.skip` failures (B-4), mathjs upstream drift (B-5), turbo dep advisory (B-7), AssignmentNode FIXME (B-8), Unit.ts `@ts-nocheck` (B-9).                                                                                                                                                                                                                                                             |
+| 7   | **Fix tensor test timeout regression**                               | 0    | Trivial     | âœ… Done 2026-05-25 â€” added `{ timeout: 15_000 }` as the **2nd argument** to `it()` per Vitest 4's API. (The earlier TODO entry suggested `it('...', () => {...}, { timeout })` â€” the trailing-options form, which was deprecated in Vitest 3 and is a hard error in Vitest 4 with the message _"Signature 'test(name, fn, { ... })' was deprecated in Vitest 3 and removed in Vitest 4. Please, provide options as a second argument instead."_) Test now completes in ~4s. |
+| 8   | ~~typed-function nested-dispatch bug breaks `polynomialRoot` cubic~~ | 0    | â€”         | âœ… **RESOLVED 2026-06-23 â€” and the typed-function diagnosis was WRONG.** Root cause was `typed/arithmetic.ts` `add`/`multiply` declaring only a `number`-variadic; `add(number, Complex, Complex)` (polynomialRoot's `add(b, C, â€¦)`) had no match â†’ "too many arguments". Fixed by making the variadics `'any, any, ...any'` (mathjs parity). typed-function was correct all along. See "ðŸž Known Defects â†’ Open (2026-06-23)" below (now corrected).                  |
 
-### 🔭 Gap-closure backlog (from the 2026-06-29 re-analyses)
+### ðŸ”­ Gap-closure backlog (from the 2026-06-29 re-analyses)
 
-> **Status (2026-06-29):** ✅ **All 16 implemented, verified green** (4,900+ tests,
+> **Status (2026-06-29):** âœ… **All 16 implemented, verified green** (4,900+ tests,
 > 0 regressions), and landed. **GC3 fixed a real bug** (normal/log-normal CDF+
 > quantile tail accuracy, found via the scipy oracle).
 >
-> ✅ **Released to npm (2026-06-30):** functions@0.3.0 (incl. the GC3 fix),
+> âœ… **Released to npm (2026-06-30):** functions@0.3.0 (incl. the GC3 fix),
 > expression@0.4.0, parallel@0.3.0, autograd@0.3.0, tensor@0.2.0, compat@0.2.0,
 > plus dependency-cascade patches (matrix@0.1.10, arithmetic/trigonometry/
 > statistics/signal@0.1.4) and a stale-range fix for ast/evaluator/parser. 14
@@ -1831,27 +1829,27 @@ non-decision).
 >
 > Scope notes on the harder three (delivered as the right-sized correct slice):
 >
-> - **GC7** — `multiply(2D, 2D)` (previously threw) now routes through native
+> - **GC7** â€” `multiply(2D, 2D)` (previously threw) now routes through native
 >   DenseMatrix + BackendManager (WASM/GPU). **Extended 2026-06-30:** `det`
->   (~20× on 80×80) and `inv` (~9×) now route large numeric square matrices
+>   (~20Ã— on 80Ã—80) and `inv` (~9Ã—) now route large numeric square matrices
 >   through native Float64Array LU; numpy-verified, fall back to the factory for
 >   small/non-numeric/singular. `eigs` was investigated and stays on the
->   (correct) factory path — the attempt surfaced a **real correctness bug in
+>   (correct) factory path â€” the attempt surfaced a **real correctness bug in
 >   the matrix eigensolver** (symmetric tridiagonals returned wrong eigenvalues,
->   e.g. sum 22 ≠ trace 6), now fixed at root (route symmetric → JAMA
+>   e.g. sum 22 â‰  trace 6), now fixed at root (route symmetric â†’ JAMA
 >   orthes/hqr2); that fix removed the fast-but-wrong symmetric path, so there's
 >   no sync speedup left to capture for eigs. det/inv tier-3 factory dep-capture
 >   ordering is untouched (only the public exports are wrapped).
-> - **GC14** — consolidated the two threshold mechanisms onto ComputePool's
+> - **GC14** â€” consolidated the two threshold mechanisms onto ComputePool's
 >   canonical `DEFAULT_THRESHOLD_BY_OP` (single source of truth; `ThresholdDispatcher`
 >   derives matmul from it). Corrected a stale claim: `fft` already auto-dispatches
 >   to the WASM tier by size; `parallelFFT` is the separate worker tier.
-> - **GC15** — added the JAX-style `grad` / `valueAndGrad` / `derivative` / `jacobian`
+> - **GC15** â€” added the JAX-style `grad` / `valueAndGrad` / `derivative` / `jacobian`
 >   ergonomic AD bridge (plain numbers in/out, function written in AD-aware
->   TapedTensor ops). **Extended 2026-06-30:** the larger follow-up — dual-number
->   overloading so `grad` flows through the _plain_ `functions/` ops — is done:
+>   TapedTensor ops). **Extended 2026-06-30:** the larger follow-up â€” dual-number
+>   overloading so `grad` flows through the _plain_ `functions/` ops â€” is done:
 >   a scalar `Dual` type (core, registered for typed dispatch) + `Dual` signatures
->   on the elementary functions (add/sub/mul/div/pow/sin/cos/tan/exp/log/sqrt/…),
+>   on the elementary functions (add/sub/mul/div/pow/sin/cos/tan/exp/log/sqrt/â€¦),
 >   with `derivativeAt`/`valueAndDerivativeAt`/`gradientAt` entry points. So
 >   `derivativeAt(x => multiply(sin(x), x), 2)` differentiates the ordinary
 >   functions API exactly (forward-mode), no TapedTensor needed.
@@ -1860,60 +1858,60 @@ non-decision).
 > choice. GC11's decomposition-factor / CAS-sympy oracles are further extensions of
 > the same `tools/math-correctness-audit` harness.
 
-Consolidated, deduplicated, and prioritized from the two refreshed reports —
-[`FUNCTION_GAPS.md` §7](docs/roadmap/FUNCTION_GAPS.md#7-deep-re-analysis-2026-06-29--new-gaps-post-wave-6)
+Consolidated, deduplicated, and prioritized from the two refreshed reports â€”
+[`FUNCTION_GAPS.md` Â§7](docs/roadmap/FUNCTION_GAPS.md#7-deep-re-analysis-2026-06-29--new-gaps-post-wave-6)
 (type-dispatch / parity / correctness-coverage) and
 [`GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md` Part 5](docs/roadmap/GAP_ANALYSIS_BRIDGES_AND_MATH_FUNCTIONS.md#part-5--revision-3-re-validation-2026-06-29)
-(the 10 integration bridges). Effort key: **S** ≤ 1 day · **M** ≈ 2–5 days · **L** ≈ 1–2 weeks.
+(the 10 integration bridges). Effort key: **S** â‰¤ 1 day Â· **M** â‰ˆ 2â€“5 days Â· **L** â‰ˆ 1â€“2 weeks.
 
 > **Status reconciliation (verified 2026-07-05 against code/tests, not markers).** The table
 > rows below predate several sessions and understate completion. Actually **DONE** (each has a
 > passing test): **GC1** (`variance-normalization-consistency.test.ts`), **GC3** (scipy-pinned
 > `normal-cdf-accuracy` + `gap-distribution-oracles`), **GC8** (`tensorSvdWasm`/`tensorEigWasm`
-> wired), **GC9** (`tape-pow-taped-ad.test.ts` — variable-exponent AD), **GC10** (acsc/asec/acot
+> wired), **GC9** (`tape-pow-taped-ad.test.ts` â€” variable-exponent AD), **GC10** (acsc/asec/acot
 > BigNumber paths), **GC14** (FFT `shouldParallelize` size-dispatch; `ThresholdDispatcher` is an
-> unused-but-harmless abstraction). **PARTIAL** (real remaining work): **GC2** (generator + drift-check exist; **auto-regen now gated in `.husky/pre-commit` 2026-07-05** — mirrors the docs:deps block; CI edit was off-limits so pre-commit is the automation surface), **GC6** DONE 2026-07-05 (lgamma/gamma complex oracles existed; `zeta(Complex)` was in fact fully implemented — audit looked in typed/ not the factory — but untested: added mpmath-pinned oracle across all 3 regions + fixed a real NaN-on-Re=1-line bug), **GC11**
-> (decomposition + units oracles done; **CAS-vs-sympy oracle DONE 2026-07-05** — sympy-1.14 numeric pins; caught + fixed a real `expand` distribution bug),
-> **GC12** DONE 2026-07-05 (chain API already done; `config()` now drives behavior via a new `functions.config()` forwarding to the shared runtime config read live by identity/range/zeta; the narrow `functions.d.ts` was an outdated ambient stub _shadowing_ the real types — deleted, compat now uses the real 829-export surface). **OPEN but HELD:** **GC13** (workbook `tensor`/`export`
-> cells parse-reject) — deferred with the workbook hold. `cbrt(number, allRoots)` FIXED 2026-07-05.
-> Source tags: `Gn` = FUNCTION_GAPS §7, `Nn`/`Rn` = BRIDGES Part 5.
+> unused-but-harmless abstraction). **PARTIAL** (real remaining work): **GC2** (generator + drift-check exist; **auto-regen now gated in `.husky/pre-commit` 2026-07-05** â€” mirrors the docs:deps block; CI edit was off-limits so pre-commit is the automation surface), **GC6** DONE 2026-07-05 (lgamma/gamma complex oracles existed; `zeta(Complex)` was in fact fully implemented â€” audit looked in typed/ not the factory â€” but untested: added mpmath-pinned oracle across all 3 regions + fixed a real NaN-on-Re=1-line bug), **GC11**
+> (decomposition + units oracles done; **CAS-vs-sympy oracle DONE 2026-07-05** â€” sympy-1.14 numeric pins; caught + fixed a real `expand` distribution bug),
+> **GC12** DONE 2026-07-05 (chain API already done; `config()` now drives behavior via a new `functions.config()` forwarding to the shared runtime config read live by identity/range/zeta; the narrow `functions.d.ts` was an outdated ambient stub _shadowing_ the real types â€” deleted, compat now uses the real 829-export surface). **OPEN but HELD:** **GC13** (workbook `tensor`/`export`
+> cells parse-reject) â€” deferred with the workbook hold. `cbrt(number, allRoots)` FIXED 2026-07-05.
+> Source tags: `Gn` = FUNCTION_GAPS Â§7, `Nn`/`Rn` = BRIDGES Part 5.
 
-| ID         | Action                                                                                                                          | Source        | Effort   | Priority | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GC1        | **Reconcile `variance`/`std`/`parallelStat*` normalization**                                                                    | N2            | S        | **P0**   | Silent correctness footgun: `variance`=population (1.25), `parallelStatVariance`=sample (1.667) for the same input                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| GC2        | **`functions.md` generator + CI drift-check**                                                                                   | N1·R1·item 11 | S        | **P0**   | ~40 user-facing fns undocumented; recurring failure mode — cheap and self-perpetuating if left                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| GC3        | **Distribution CDF/quantile external-oracle audit vs `scipy.stats`**                                                            | G3a           | M        | **P0**   | Largest untested numeric surface; inline incomplete-beta/gamma is a shared-misunderstanding trap. Extends `tools/math-correctness-audit/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ~~GC4~~ ✅ | **6 canonical-name aliases** (cumsum·ctranspose·createUnit·apply·index·help) — VERIFIED already present + functional 2026-07-04 | —             | S        | ✅       | 100% mathjs canonical-name parity confirmed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ~~GC5~~ ✅ | **Wire `Unit` into arithmetic + comparison operators** — DONE 2026-07-03 (see below)                                            | G1a·G1b       | M        | **P1**   | Was worse than "absent": the operators were wired to a DIFFERENT Unit's interface, so ALL `unit()` arithmetic/comparison threw                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| GC6        | **Complex-argument oracle for `zeta`/`gamma`/`lgamma`**                                                                         | G3b           | S        | **P1**   | `zeta` self-documents only ~6-digit complex accuracy, unverified                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ~~GC7~~ 🔄 | **Route factory matrix ops through native `DenseMatrix` + `BackendManager`** — MOSTLY DONE                                      | N3·B2·item 4  | L        | **P1**   | `det`/`inv`/`eigs` accelerated (native-accel.ts); `qr` routed; **`expm` FIXED 2026-07-04** (was completely broken — captured `multiplyScalar`, threw on all input → now routes to native `matrixExpm`, dead factory `expm.ts` deleted). **`pow(matrix, n)` FIXED 2026-07-04** (added square-matrix power for non-negative integers via native accelerated matmul; negative/fractional → clear error → async `matrixPower`). **qz flake FIXED 2026-07-04** (root cause: `realSchur` had no 2×2 complex-block deflation, so complex spectra always ran the full 8000-iteration cap after converging — ~1.1s/call → vitest 5s timeout under parallel load; now deflates blocks + stops on a top complex pair: 1100ms→21ms, rotation 354ms→1ms). **GC7/B2 COMPLETE** — all canonical matrix ops verified routed + working. |
-| GC8        | **Wire tensor decompositions to the existing `*Wasm` async primitives**                                                         | N6·R4         | M        | **P1**   | `svdWasm`/etc. already exist; tensor imports the sync JS path — mostly wiring                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| GC9        | **`TapedTensor.pow(taped, taped)`** (variable-exponent AD)                                                                      | G4a           | S        | **P2**   | Only genuinely-open infra item; ~30–40 LOC; adjoints specified                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| GC10       | **`acsc`/`asec`/`acot` BigNumber path** (match `csc`/`sec`/`cot`)                                                               | G1e           | trivial  | **P2**   | Closes an internal inconsistency at near-zero cost                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| GC11       | **Decomposition-factor + CAS-sympy + units external-table oracles**                                                             | G3c·G3d·G3e   | M+       | **P2**   | Trust-hardening: factors/symbolic/unit-constants tested only self-referentially                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| GC12       | **`compat`: make `config` drive behavior · widen `functions.d.ts` · add `chain`**                                               | N4·N5·R5      | M        | **P2**   | `config()` is inert; type defs frozen at ~22 of 665 fns; no fluent `chain` API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| GC13       | **Workbook `tensor`/`export` cell support (or parse-time reject) + B2 regression tests**                                        | N8·N9·R6      | S        | **P2**   | Both cell types declared but throw; B2 stub-capture + SparseMatrix.map have no asserting test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| GC14       | **Transparent size-based parallel dispatch for FFT/`numeric` + consolidate threshold mechanisms**                               | N7·R7·item 7  | M        | **P3**   | FFT still parallel-only-named; `numeric` unaccelerated; `ThresholdDispatcher` orphaned vs `ComputePool.shouldParallelize`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| GC15       | **`functions/`↔`autograd` AD bridge (or document the boundary as intentional)**                                                 | N10·R8·item 6 | L        | **P3**   | `grad` can't flow through any `functions/` op or `evaluate`; native AD is rich but walled off                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| GC16       | **Broaden `statistics`/`round`/`floor`/`ceil`/`fix`/`sign`/`gcd`/`atan2` type signatures**                                      | G1c·G1d       | variable | **P3**   | Parity ratchet; statistics breadth is partly a deliberate Float64Array trade-off                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ID           | Action                                                                                                                                 | Source          | Effort   | Priority | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GC1          | **Reconcile `variance`/`std`/`parallelStat*` normalization**                                                                           | N2              | S        | **P0**   | Silent correctness footgun: `variance`=population (1.25), `parallelStatVariance`=sample (1.667) for the same input                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| GC2          | **`functions.md` generator + CI drift-check**                                                                                          | N1Â·R1Â·item 11 | S        | **P0**   | ~40 user-facing fns undocumented; recurring failure mode â€” cheap and self-perpetuating if left                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| GC3          | **Distribution CDF/quantile external-oracle audit vs `scipy.stats`**                                                                   | G3a             | M        | **P0**   | Largest untested numeric surface; inline incomplete-beta/gamma is a shared-misunderstanding trap. Extends `tools/math-correctness-audit/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ~~GC4~~ âœ…  | **6 canonical-name aliases** (cumsumÂ·ctransposeÂ·createUnitÂ·applyÂ·indexÂ·help) â€” VERIFIED already present + functional 2026-07-04 | â€”             | S        | âœ…      | 100% mathjs canonical-name parity confirmed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ~~GC5~~ âœ…  | **Wire `Unit` into arithmetic + comparison operators** â€” DONE 2026-07-03 (see below)                                                 | G1aÂ·G1b        | M        | **P1**   | Was worse than "absent": the operators were wired to a DIFFERENT Unit's interface, so ALL `unit()` arithmetic/comparison threw                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| GC6          | **Complex-argument oracle for `zeta`/`gamma`/`lgamma`**                                                                                | G3b             | S        | **P1**   | `zeta` self-documents only ~6-digit complex accuracy, unverified                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ~~GC7~~ ðŸ”„ | **Route factory matrix ops through native `DenseMatrix` + `BackendManager`** â€” MOSTLY DONE                                           | N3Â·B2Â·item 4  | L        | **P1**   | `det`/`inv`/`eigs` accelerated (native-accel.ts); `qr` routed; **`expm` FIXED 2026-07-04** (was completely broken â€” captured `multiplyScalar`, threw on all input â†’ now routes to native `matrixExpm`, dead factory `expm.ts` deleted). **`pow(matrix, n)` FIXED 2026-07-04** (added square-matrix power for non-negative integers via native accelerated matmul; negative/fractional â†’ clear error â†’ async `matrixPower`). **qz flake FIXED 2026-07-04** (root cause: `realSchur` had no 2Ã—2 complex-block deflation, so complex spectra always ran the full 8000-iteration cap after converging â€” ~1.1s/call â†’ vitest 5s timeout under parallel load; now deflates blocks + stops on a top complex pair: 1100msâ†’21ms, rotation 354msâ†’1ms). **GC7/B2 COMPLETE** â€” all canonical matrix ops verified routed + working. |
+| GC8          | **Wire tensor decompositions to the existing `*Wasm` async primitives**                                                                | N6Â·R4          | M        | **P1**   | `svdWasm`/etc. already exist; tensor imports the sync JS path â€” mostly wiring                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| GC9          | **`TapedTensor.pow(taped, taped)`** (variable-exponent AD)                                                                             | G4a             | S        | **P2**   | Only genuinely-open infra item; ~30â€“40 LOC; adjoints specified                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| GC10         | **`acsc`/`asec`/`acot` BigNumber path** (match `csc`/`sec`/`cot`)                                                                      | G1e             | trivial  | **P2**   | Closes an internal inconsistency at near-zero cost                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| GC11         | **Decomposition-factor + CAS-sympy + units external-table oracles**                                                                    | G3cÂ·G3dÂ·G3e   | M+       | **P2**   | Trust-hardening: factors/symbolic/unit-constants tested only self-referentially                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| GC12         | **`compat`: make `config` drive behavior Â· widen `functions.d.ts` Â· add `chain`**                                                    | N4Â·N5Â·R5      | M        | **P2**   | `config()` is inert; type defs frozen at ~22 of 665 fns; no fluent `chain` API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| GC13         | **Workbook `tensor`/`export` cell support (or parse-time reject) + B2 regression tests**                                               | N8Â·N9Â·R6      | S        | **P2**   | Both cell types declared but throw; B2 stub-capture + SparseMatrix.map have no asserting test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| GC14         | **Transparent size-based parallel dispatch for FFT/`numeric` + consolidate threshold mechanisms**                                      | N7Â·R7Â·item 7  | M        | **P3**   | FFT still parallel-only-named; `numeric` unaccelerated; `ThresholdDispatcher` orphaned vs `ComputePool.shouldParallelize`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| GC15         | **`functions/`â†”`autograd` AD bridge (or document the boundary as intentional)**                                                      | N10Â·R8Â·item 6 | L        | **P3**   | `grad` can't flow through any `functions/` op or `evaluate`; native AD is rich but walled off                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| GC16         | **Broaden `statistics`/`round`/`floor`/`ceil`/`fix`/`sign`/`gcd`/`atan2` type signatures**                                             | G1cÂ·G1d        | variable | **P3**   | Parity ratchet; statistics breadth is partly a deliberate Float64Array trade-off                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
-**Recommended sequencing.** P0 first — GC1 (silent correctness) and GC2 (cheap, self-perpetuating doc gap) are both ~½-day; GC3 extends the existing oracle harness and closes the biggest untested numeric surface. Then P1 parity/accel (GC4 trivial; GC5/GC7 are the flagship feature + the surviving severe bridge gap; GC6/GC8 reuse machinery that already exists). P2/P3 are consistency, trust-hardening, and architectural — schedule after the correctness and parity gaps close.
+**Recommended sequencing.** P0 first â€” GC1 (silent correctness) and GC2 (cheap, self-perpetuating doc gap) are both ~Â½-day; GC3 extends the existing oracle harness and closes the biggest untested numeric surface. Then P1 parity/accel (GC4 trivial; GC5/GC7 are the flagship feature + the surviving severe bridge gap; GC6/GC8 reuse machinery that already exists). P2/P3 are consistency, trust-hardening, and architectural â€” schedule after the correctness and parity gaps close.
 
-> Two of the highest-value items are **S-effort and address self-perpetuating problems**: GC1 (a cross-variant consistency test stops normalization drift) and GC2 (a generator + CI check stops `functions.md` drift — exactly what `GAP_ANALYSIS` Revision 2 recommended as item 11 but was never built).
+> Two of the highest-value items are **S-effort and address self-perpetuating problems**: GC1 (a cross-variant consistency test stops normalization drift) and GC2 (a generator + CI check stops `functions.md` drift â€” exactly what `GAP_ANALYSIS` Revision 2 recommended as item 11 but was never built).
 
-Detail — Open Actions items 1–8:
+Detail â€” Open Actions items 1â€“8:
 
-- [x] **Cut a release for the `[Unreleased]` CHANGELOG section.** ✅ Done 2026-05-25.
-      Six packages published to npm with matching GitHub Releases: - `@danielsimonjr/mathts-matrix@0.1.3` — determinant parity fix,
+- [x] **Cut a release for the `[Unreleased]` CHANGELOG section.** âœ… Done 2026-05-25.
+      Six packages published to npm with matching GitHub Releases: - `@danielsimonjr/mathts-matrix@0.1.3` â€” determinant parity fix,
       Windows WASM-loader path fix, SHA-384 integrity verification across
-      all three load paths, build-script-driven manifest auto-regen. - `@danielsimonjr/mathts-functions@0.2.1` — WASM loader artifact
-      filename + path resolution fix. - `@danielsimonjr/mathts-functions@0.2.0` — parallel-execution
+      all three load paths, build-script-driven manifest auto-regen. - `@danielsimonjr/mathts-functions@0.2.1` â€” WASM loader artifact
+      filename + path resolution fix. - `@danielsimonjr/mathts-functions@0.2.0` â€” parallel-execution
       remediation (worker pool kernel loading, Float64Array chunking,
       parallel ops across distribution / special / signal / matrix-decomp
-      layers, GPU primitives). - `@danielsimonjr/mathts-parallel@0.2.0` — ComputePool kernels
-      (`applyKernel` / `applyKernel2` / `fftBatch`). - `@danielsimonjr/mathts-workerpool@0.2.0` — kernel script loading
+      layers, GPU primitives). - `@danielsimonjr/mathts-parallel@0.2.0` â€” ComputePool kernels
+      (`applyKernel` / `applyKernel2` / `fftBatch`). - `@danielsimonjr/mathts-workerpool@0.2.0` â€” kernel script loading
       fix, batched-FFT kernel. - `@danielsimonjr/mathts-wasm@0.1.3` and
-      `@danielsimonjr/mathts-expression@0.2.0` — version bumps from
+      `@danielsimonjr/mathts-expression@0.2.0` â€” version bumps from
       prior workspace changes that hadn't been published yet; published
       in this round to align git tags with npm.
 
@@ -1921,43 +1919,43 @@ Detail — Open Actions items 1–8:
                           (S-1+B-6), `d795846` (B-1+B-2), `31a4893` (matrix 0.1.3 + functions
                           0.2.1 release).
 
-- [x] ✅ (verified gone 2026-07-05) **Delete the npm token copy in Dropbox-synced folder.**
+- [x] âœ… (verified gone 2026-07-05) **Delete the npm token copy in Dropbox-synced folder.**
       `C:\Users\danie\Dropbox\Github\npm_key.txt` still holds the
       automation token in plaintext. Tokens in cloud-synced folders are
-      a leak risk — anyone with Dropbox session access reads it. The
+      a leak risk â€” anyone with Dropbox session access reads it. The
       token is now in `~/.npmrc`, `Mathts/.npmrc` (gitignored), and the
       persistent `NPM_TOKEN` env var, so the Dropbox copy is fully
       redundant. Run `Remove-Item C:\Users\danie\Dropbox\Github\npm_key.txt`.
 
-- [x] ✅ (verified 2026-07-05 — bak files + Dropbox copy all gone) **Consolidate npm token storage to one source of truth.**
+- [x] âœ… (verified 2026-07-05 â€” bak files + Dropbox copy all gone) **Consolidate npm token storage to one source of truth.**
       Same token currently lives in three places: - `~/.npmrc` (literal, user-scope) - `Mathts/.npmrc` (literal, project-scope, gitignored) - `NPM_TOKEN` env var (persistent, user-scope, set 2026-05-25)
 
       Token rotation later means touching all three. Recommended:
                           keep `NPM_TOKEN` env var as canonical, change `~/.npmrc` to
                           `//registry.npmjs.org/:_authToken=${NPM_TOKEN}` (npm 7+ expands
                           `${VAR}` syntax), delete `Mathts/.npmrc` (project-scope file is
-                          gitignored but redundant — user-scope already covers it).
+                          gitignored but redundant â€” user-scope already covers it).
 
-- [x] ✅ (verified gone 2026-07-05) **Delete stale `.npmrc.bak-*` files.** Created 2026-05-25 when
+- [x] âœ… (verified gone 2026-07-05) **Delete stale `.npmrc.bak-*` files.** Created 2026-05-25 when
       rotating from the revoked token to the working one: - `C:\Users\danie\.npmrc.bak-20260525-141127` - `C:\Users\danie\Dropbox\Github\Mathts\.npmrc.bak-20260525-141201`
 
-      Both contain revoked tokens — useless for auth but still
+      Both contain revoked tokens â€” useless for auth but still
                           token-shaped material. Safe to delete.
 
-- [x] **Mathematical-correctness audit (external-oracle pass).** ✅ Done
+- [x] **Mathematical-correctness audit (external-oracle pass).** âœ… Done
       2026-06-29. The 2026-05-25 audit (`BUG_AUDIT_2026-05-25.md`) flagged
       this as the largest gap: tests pass, but they only verify "what we
-      computed" matches "what we expected" — neither side checked against a
-      known-good oracle. **Result: no discrepancies.** 41 functions ×
+      computed" matches "what we expected" â€” neither side checked against a
+      known-good oracle. **Result: no discrepancies.** 41 functions Ã—
       1420 seeded random cases compared against an _independent_ oracle
       (mpmath dps=50 / scipy.special / numpy, separate implementation
-      lineage). Coverage spanned all the requested categories — special
+      lineage). Coverage spanned all the requested categories â€” special
       functions (gamma/digamma/erf*/beta/Bessel J,Y,I,K/Airy/zeta/elliptic
       K,E/Ei/regularized incomplete gammas), branch-sensitive elementary
       (expm1/log1p/cbrt/hypot/atan2), exact combinatorics, statistics
       (mean/std/var/median/quantile/mad/corr), FFT, and the WASM
       decomposition kernels (det/norm/singularValues/eigvals). 39/41 at
-      ≤~1e-14 max rel.err; `besselK`/`besselY` at ~1e-9/1e-11 only in the
+      â‰¤~1e-14 max rel.err; `besselK`/`besselY` at ~1e-9/1e-11 only in the
       large-argument cancellation regime (correct to representable
       precision). Two first-run flags (`eigvals` spectrum ordering,
       `cbrt` negative-input branch) were confirmed **harness artifacts,
@@ -1965,16 +1963,16 @@ Detail — Open Actions items 1–8:
       clean re-run. Full write-up: `MATH_CORRECTNESS_AUDIT_2026-06-29.md`.
       Reproducible harness committed at `tools/math-correctness-audit/`
       (add one `reg(...)` line per future function). *Units were not
-      separately audited — the units package re-exports core and has no
+      separately audited â€” the units package re-exports core and has no
       numeric kernel of its own; probability distributions are covered via
       `gammainc`/`gammaincp`/`erf` which back the CDFs.\*
 
-- [x] ✅ **ALL CLOSED 2026-07-05** **Address the audit B-3 through B-9 findings** — ⚠ TRIAGED 2026-07-05: **B-3 ✅ FIXED 2026-07-05** (dead `lib/wasm` fallback → package-root-aware `defaultWasmLocation()` in all 3 loaders; browser branch now bundle-relative; tarballs verified shipping the binary) **+ B-4 ✅ FIXED 2026-07-05** (fullMatrices implemented — option was accepted-but-ignored; both skips unskipped with orthonormality pins, SVD suite 0 skips) **+ B-5 ✅ CLOSED 2026-07-05** (all 61 drift commits audited — `docs/roadmap/UPSTREAM_FIX_AUDIT_2026-07-05.md`; groebnerBasis + eliminate were FAKES → rewritten on real Buchberger/elimination-ideal machinery; laplacian validated; astronomical/nautical/typography units + prefix fix ported to core Unit; 7 functions audited clean); B-7 ✅ (turbo 2.9.18, `npm audit` = 0 vulns), B-8 ✅ moot (the AssignmentNode FIXME no longer exists), B-9 ✅ moot (the Unit merge made `core/src/types/unit/Unit.ts` the LIVE implementation). B-3 has fresh evidence: the 2026-07-04 flake-hunt log caught expression falling back to JS on `ENOENT …\Github\lib\wasm\mathts-as.wasm` — the legacy `../../../lib/wasm` fallback path in `matrix/src/backends/WasmLoader.ts:701`. Open after the
-      mathematical-correctness pass. Per `BUG_AUDIT_2026-05-25.md`: - **B-3 (medium):** Cross-package WASM dist-hop — `matrix/dist/`
+- [x] âœ… **ALL CLOSED 2026-07-05** **Address the audit B-3 through B-9 findings** â€” âš  TRIAGED 2026-07-05: **B-3 âœ… FIXED 2026-07-05** (dead `lib/wasm` fallback â†’ package-root-aware `defaultWasmLocation()` in all 3 loaders; browser branch now bundle-relative; tarballs verified shipping the binary) **+ B-4 âœ… FIXED 2026-07-05** (fullMatrices implemented â€” option was accepted-but-ignored; both skips unskipped with orthonormality pins, SVD suite 0 skips) **+ B-5 âœ… CLOSED 2026-07-05** (all 61 drift commits audited â€” `docs/roadmap/UPSTREAM_FIX_AUDIT_2026-07-05.md`; groebnerBasis + eliminate were FAKES â†’ rewritten on real Buchberger/elimination-ideal machinery; laplacian validated; astronomical/nautical/typography units + prefix fix ported to core Unit; 7 functions audited clean); B-7 âœ… (turbo 2.9.18, `npm audit` = 0 vulns), B-8 âœ… moot (the AssignmentNode FIXME no longer exists), B-9 âœ… moot (the Unit merge made `core/src/types/unit/Unit.ts` the LIVE implementation). B-3 has fresh evidence: the 2026-07-04 flake-hunt log caught expression falling back to JS on `ENOENT â€¦\Github\lib\wasm\mathts-as.wasm` â€” the legacy `../../../lib/wasm` fallback path in `matrix/src/backends/WasmLoader.ts:701`. Open after the
+      mathematical-correctness pass. Per `BUG_AUDIT_2026-05-25.md`: - **B-3 (medium):** Cross-package WASM dist-hop â€” `matrix/dist/`
       consumers (functions, expression, compat) see wrong relative
       path. Needs a build-pipeline change (copy `lib/wasm/*.wasm`
       into `matrix/dist/wasm/` during build). - **B-4 (medium):** Three SVD `it.skip` cases at
-      `matrix/tests/decomposition/svd.test.ts:180,461,480` —
+      `matrix/tests/decomposition/svd.test.ts:180,461,480` â€”
       tall-matrix, 5x5 stability, 4x6 transpose handling. - **B-5 (medium):** 35 commits of mathjs upstream drift
       (including "6 CRITICAL, 6 HIGH" PR-review fixes); audit
       which apply to MathTS-synced code. - **B-7 (low):** `npm audit fix` for the `turbo` < 2.9.14
@@ -1982,13 +1980,13 @@ Detail — Open Actions items 1–8:
       `expression/src/node/AssignmentNode.ts:12`. - **B-9 (informational):** Decide whether to delete
       `core/src/types/unit/Unit.ts` (dormant, `@ts-nocheck`'d).
 
-- [x] **Fix tensor test timeout regression.** ✅ Already fixed (verified 2026-07-04):
-      `contraction-sequence.test.ts` uses `it('…', { timeout: 30_000 }, …)` (Vitest 4 API)
+- [x] **Fix tensor test timeout regression.** âœ… Already fixed (verified 2026-07-04):
+      `contraction-sequence.test.ts` uses `it('â€¦', { timeout: 30_000 }, â€¦)` (Vitest 4 API)
       and the assertion is now the CI-tolerant "without hanging"; tensor suite runs green.
-      (Stale entry — original text kept below for provenance.)
+      (Stale entry â€” original text kept below for provenance.)
       Surfaced during the
       2026-05-25 release verification.
-      `tensor/tests/contraction-sequence.test.ts:304` —
+      `tensor/tests/contraction-sequence.test.ts:304` â€”
       `'completes a 16-tensor exact DP in under 10 seconds'`. The test
       asserts `elapsed < 10_000ms` but vitest's default test timeout is
       `5000ms`. On this machine the contraction consistently takes
@@ -1998,23 +1996,23 @@ Detail — Open Actions items 1–8:
       argument to `it(...)`. Pre-existing bug, not introduced by any
       recent change.
 
-- [x] **Add a browser smoke test for the WebGPU paths.** ✅ LANDED
+- [x] **Add a browser smoke test for the WebGPU paths.** âœ… LANDED
       via Wave-6 Slice 6.5 (`3aac312`). `@vitest/browser` +
       Playwright wired at repo root, `vitest.config.browser.ts`
       gated to `*.browser.test.ts`, `functions/tests/gpu-kernels/gpu-smoke.browser.test.ts`
-      verifies `gpuMatmul` on 4×4 input matches the CPU reference
+      verifies `gpuMatmul` on 4Ã—4 input matches the CPU reference
       within float32 precision (falls back to CPU when no WebGPU
       adapter), CI job runs the suite on a Mesa lavapipe runner.
 
-- [x] **Function & auxiliary-function gaps** — see proposal at
+- [x] **Function & auxiliary-function gaps** â€” see proposal at
       [`docs/roadmap/FUNCTION_GAPS.md`](docs/roadmap/FUNCTION_GAPS.md).
       All three slices LANDED in commit `1bfad1e`.
 
       | Slice | Deliverable                                                                                | Owner   | Status     |
                           | ----- | ------------------------------------------------------------------------------------------ | ------- | ---------- |
-                          | 1     | `TapedTensor` reductions (`sum`/`mean`/`max`/`min`/`prod`/`norm`) + elementwise math (`log`/`exp`/`sin`/`cos`/`tan`/`sqrt`/`square`/`pow`/`reciprocal`/`abs`) AD | autograd | ✅ 1bfad1e |
-                          | 2     | `typed/complex.ts` (`arg`/`conj`/`im`/`re`) + `typed/set.ts` (10 set ops) promotion         | functions | ✅ 1bfad1e |
-                          | 3     | Tensor decomposition wrappers (`tensorQr` / `tensorLU` / `tensorCholesky` / `tensorEig`)    | tensor  | ✅ 1bfad1e |
+                          | 1     | `TapedTensor` reductions (`sum`/`mean`/`max`/`min`/`prod`/`norm`) + elementwise math (`log`/`exp`/`sin`/`cos`/`tan`/`sqrt`/`square`/`pow`/`reciprocal`/`abs`) AD | autograd | âœ… 1bfad1e |
+                          | 2     | `typed/complex.ts` (`arg`/`conj`/`im`/`re`) + `typed/set.ts` (10 set ops) promotion         | functions | âœ… 1bfad1e |
+                          | 3     | Tensor decomposition wrappers (`tensorQr` / `tensorLU` / `tensorCholesky` / `tensorEig`)    | tensor  | âœ… 1bfad1e |
 
                           Per-slice engineering notes worth keeping:
                           - Slice 1 surfaced a real pre-existing build break: the AD
@@ -2034,7 +2032,7 @@ Detail — Open Actions items 1–8:
                             factory-tier tests (factories-leaf, factories-final)
                             repointed to the new typed/ imports.
                           - Slice 3 found `matrix/src/operations/qr.ts` already
-                            present but not re-exported — fixed by adding one line to
+                            present but not re-exported â€” fixed by adding one line to
                             `matrix/src/operations/index.ts`. LU and Cholesky are
                             inlined inside their tensor wrappers because the matrix
                             package doesn't have public primitives for them; flagged
@@ -2044,113 +2042,113 @@ Detail — Open Actions items 1–8:
                             stable real-eigenvalue routine.
 
                           Cumulative test deltas this landing:
-                            tensor:    179 → 215 tests (+36 across 16 files)
-                            autograd:   29 →  92 tests (+63 across 7 files)
-                            functions: 1,774 → 1,865 tests (+91 across 53 files)
+                            tensor:    179 â†’ 215 tests (+36 across 16 files)
+                            autograd:   29 â†’  92 tests (+63 across 7 files)
+                            functions: 1,774 â†’ 1,865 tests (+91 across 53 files)
 
-                          Future cleanup tracked (not regressions — internal de-duplication):
+                          Future cleanup tracked (not regressions â€” internal de-duplication):
                             - Refactor `tensor/src/operations/random.ts` to call the now-
                               exported `matrix.qr` instead of its inline Gram-Schmidt.
                             - Promote the inlined Doolittle LU and right-looking
                               Cholesky in `tensor/src/operations/{lu,cholesky}.ts` to
                               proper `matrix/src/operations/{lu,cholesky}.ts` primitives.
 
-                          Out of scope per the proposal §4: `TapedTensor.divide`/`sub`/
+                          Out of scope per the proposal Â§4: `TapedTensor.divide`/`sub`/
                           `tensordot`/`svd`/`eig`, promotion of `probability`/`relational`/
                           `unit`/`string`, acceleration of `algebra`/`integration`/
                           `hypothesis`, sparse-tensor decompositions.
 
-- [x] ✅ (consumed by Wave 5, all 15 slices landed — polyFit/interp/window/sort/lgamma/sampling/centrality/CAS etc.) **WASM / Worker promotion playbook** — see
+- [x] âœ… (consumed by Wave 5, all 15 slices landed â€” polyFit/interp/window/sort/lgamma/sampling/centrality/CAS etc.) **WASM / Worker promotion playbook** â€” see
       [`docs/roadmap/FUNCTION_GAPS_AUDIT.md`](docs/roadmap/FUNCTION_GAPS_AUDIT.md)
-      §B.1 (WASM-route, 14 candidates) and §B.2 (Worker-route, 9
+      Â§B.1 (WASM-route, 14 candidates) and Â§B.2 (Worker-route, 9
       candidates). Each row is dispatch-ready: it names the specific
       `typed/<file>.ts` exports, the suggested kernel (with explicit
       "reuse existing" markers where the WASM kernel library already has
       the primitive), the starting-point `minElements` threshold, and the
-      effort estimate. The procedure in §B.4 lifts the bitwise WASM
+      effort estimate. The procedure in Â§B.4 lifts the bitwise WASM
       port pattern into a 7-step checklist so the next contributor
       doesn't have to reverse-engineer it. Worth picking off slice-
-      sized chunks in the order suggested by §D rank rows 7, 8, 10,
+      sized chunks in the order suggested by Â§D rank rows 7, 8, 10,
       10b, 10c (the entries with B-class lineage).
 
-- [x] ✅ (all tiers landed; 3.10c-2's Airy shipped via the Phase 6 AS fix — G2 closure verified 39/39 execute wasm) **Gap-closure proposal — implementation plan dispatched** —
+- [x] âœ… (all tiers landed; 3.10c-2's Airy shipped via the Phase 6 AS fix â€” G2 closure verified 39/39 execute wasm) **Gap-closure proposal â€” implementation plan dispatched** â€”
       design at [`docs/roadmap/GAP_CLOSURE_PROPOSAL.md`](docs/roadmap/GAP_CLOSURE_PROPOSAL.md).
-      Operationalises the audit's §D sequencing table into 4 tiers
+      Operationalises the audit's Â§D sequencing table into 4 tiers
       with concrete file lists and slice boundaries:
 
-      **Tier 1 (parallel, 5 agents, disjoint scopes) — ✅ ALL LANDED:**
-                          - [x] **Slice 1.1** ✅ `4462f69` — `TapedTensor.divide` +
+      **Tier 1 (parallel, 5 agents, disjoint scopes) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 1.1** âœ… `4462f69` â€” `TapedTensor.divide` +
                                 `TapedTensor.sub`. 10 new tests in
                                 `tape-elementwise-ad.test.ts` (forward, backward, fd-check,
-                                chained graphs, aliased self-division → gradient = 0).
-                                autograd: 92 → 103 tests.
-                          - [x] **Slice 1.2** ✅ `7fe73b7` — `typed/relational.ts` promotion.
+                                chained graphs, aliased self-division â†’ gradient = 0).
+                                autograd: 92 â†’ 103 tests.
+                          - [x] **Slice 1.2** âœ… `7fe73b7` â€” `typed/relational.ts` promotion.
                                 7 ops (`deepEqual`/`unequal`/`compareNatural`/`compareText`/
                                 `compareUnits`/`equalScalar`/`equalText`); 60 new tests.
-                                functions: 1865 → 1925 tests.
-                          - [x] **Slice 1.3** ✅ `fe40938` — `ComputePool.divide`.
-                                No new kernel needed — `elementwiseChunk` already covered
+                                functions: 1865 â†’ 1925 tests.
+                          - [x] **Slice 1.3** âœ… `fe40938` â€” `ComputePool.divide`.
+                                No new kernel needed â€” `elementwiseChunk` already covered
                                 `'divide'`. 3 new tests (1M-element correctness, threshold
                                 fallback, mismatched-length rejection).
-                          - [x] **Slice 1.5** ✅ `c0df3dd` — Promote LU + Cholesky to matrix
+                          - [x] **Slice 1.5** âœ… `c0df3dd` â€” Promote LU + Cholesky to matrix
                                 primitives. NEW `matrix/src/operations/{lu,cholesky}.ts`;
                                 tensor wrappers delegate (parity derived from permutation
                                 cycle structure). 22 new matrix tests; 16 existing tensor
                                 tests still pass through delegation.
-                          - [x] **Slice 1.6** ✅ `08ce15f` — `bench:tensor` suite. 4 bench
+                          - [x] **Slice 1.6** âœ… `08ce15f` â€” `bench:tensor` suite. 4 bench
                                 files + `npm run bench:tensor` script; 25s full suite.
                                 Baseline numbers in `ACCELERATION_BENCHMARKS.md` (e.g.
-                                tensorQr 32³ = 3.6 ms/op, contract n=24 = 1639 ms/op,
+                                tensorQr 32Â³ = 3.6 ms/op, contract n=24 = 1639 ms/op,
                                 contractNetwork N=12 greedy = 3.7 ms vs exact 17.4 ms).
 
-                          **Tier 2 (follow-up, depends on Slice 1.5) — ✅ LANDED:**
-                          - [x] **Slice 2.4** ✅ `70217b7` — `tensorPinv` + `tensorSolve` +
+                          **Tier 2 (follow-up, depends on Slice 1.5) â€” âœ… LANDED:**
+                          - [x] **Slice 2.4** âœ… `70217b7` â€” `tensorPinv` + `tensorSolve` +
                                 `tensorKron`. NEW `tensor/src/operations/{pinv,solve,kron}.ts`
                                 composing on the public `matrix.lu`/`matrix.svd` from Slice
-                                1.5. `tensor`: 215 → 264 tests (+49). functions.md / .html
+                                1.5. `tensor`: 215 â†’ 264 tests (+49). functions.md / .html
                                 Linear-Algebra Details bullets now cross-reference the
                                 rank-N tensor equivalents.
 
                           **Tier 3 (WASM-route, sequenced one at a time):**
-                          - [x] **Slice 3.7** ✅ `6520a76` — `typed/algebra.ts` polynomial
+                          - [x] **Slice 3.7** âœ… `6520a76` â€” `typed/algebra.ts` polynomial
                                 WASM ports. NEW AssemblyScript kernels in
                                 `assembly/src/poly.ts`
                                 (`poly_mul_f64` + `poly_div_mod_f64`), bridge at
                                 `WASM_POLY_THRESHOLD = 256` coeffs; wires into `polymul`,
                                 `polynomialGCD`, `polynomialLCM`, `polynomialQuotient`,
                                 `polynomialRemainder`. 22 new tests; manifest regenerated.
-                                (`discriminant`/`resultant` deferred — will reuse the new
+                                (`discriminant`/`resultant` deferred â€” will reuse the new
                                 div-mod kernel + Sylvester-fill in a follow-up.)
-                          - [x] **Slice 3.8** ✅ `64c6168` — `typed/integration.ts` worker
+                          - [x] **Slice 3.8** âœ… `64c6168` â€” `typed/integration.ts` worker
                                 dispatch. All four ops async; `gaussQuad`/`romberg` offload
-                                dot/sum at ≥ 64 sub-intervals (integrand stays main-thread,
+                                dot/sum at â‰¥ 64 sub-intervals (integrand stays main-thread,
                                 only the post-eval reduction goes to workers); NEW
-                                `trapzF64`/`simpsonF64` Float64Array overloads at ≥ 65,536
+                                `trapzF64`/`simpsonF64` Float64Array overloads at â‰¥ 65,536
                                 samples. Integrand-bench in
                                 `tools/benchmark/parallel/integration.bench.ts`.
-                          - [x] **Slice 3.10** ✅ `fad8324` — `typed/hypothesis.ts` worker
-                                dispatch. All 4 tests async at ≥ 4,096 samples.
+                          - [x] **Slice 3.10** âœ… `fad8324` â€” `typed/hypothesis.ts` worker
+                                dispatch. All 4 tests async at â‰¥ 4,096 samples.
                                 `chiSquareTest` fully worker-routed (strongest win);
                                 KS/MW/SW keep sort on main thread (no `wasm.sortF64` yet),
                                 offload post-sort stats. Custom-CDF KS bypasses route.
                                 20 new tests in `typed-hypothesis-parallel.test.ts`.
-                          - [x] **Slice 3.10b** ✅ `ec7363b` — `typed/interpolation.ts`
+                          - [x] **Slice 3.10b** âœ… `ec7363b` â€” `typed/interpolation.ts`
                                 tridiag-solve WASM. NEW AssemblyScript `tridiag_solve_f64`
                                 kernel + bridge at threshold = 1024 unknowns. `cubicSpline`
-                                wired (refactored to build explicit (n-1)×(n-1) tridiag
+                                wired (refactored to build explicit (n-1)Ã—(n-1) tridiag
                                 system). **Finding:** `pchip`/`akima` use Fritsch-Carlson /
                                 Akima analytic slopes (no tridiag), so this bridge is
-                                cubicSpline-only — audit B.1 entry updated to reflect.
+                                cubicSpline-only â€” audit B.1 entry updated to reflect.
                                 18 new tests; manifest regenerated.
-                          - [x] **Slice 3.10c-1** ✅ `572363f` — Bessel WASM only.
+                          - [x] **Slice 3.10c-1** âœ… `572363f` â€” Bessel WASM only.
                                 6 AssemblyScript functions
                                 (`bessel_j0/j1/jn/y0/y1/yn_f64`) delegating to scalar NR
-                                §6.5 implementations already in the special-functions kernels.
+                                Â§6.5 implementations already in the special-functions kernels.
                                 Bridge at `WASM_SPECIAL_THRESHOLD = 1024`; AS-suffix probe
                                 wired (forward-compat for 10c-2). 34 new TS + 8 WASM tests.
                                 Precision: J ~1e-7, Y near x=1 ~5e-4 (NR algorithm limits);
-                                WASM↔JS agreement 1e-14 (bit-identical algorithm path).
-                          - [x] ✅ (shipped: Phase 6 truncation-cap fix, AS↔JS ≈4e-16; G2 closed 2026-07-04) **Slice 3.10c-2 (deferred)** — Airy `Ai`/`Bi` WASM kernels
+                                WASMâ†”JS agreement 1e-14 (bit-identical algorithm path).
+                          - [x] âœ… (shipped: Phase 6 truncation-cap fix, ASâ†”JS â‰ˆ4e-16; G2 closed 2026-07-04) **Slice 3.10c-2 (deferred)** â€” Airy `Ai`/`Bi` WASM kernels
                                 + AssemblyScript parity port for Bessel. Bridge already has
                                 the `_as`-suffix probe wired; only the AS module + Airy
                                 implementation are missing. Blocked on consumer demand; Airy
@@ -2161,37 +2159,37 @@ Detail — Open Actions items 1–8:
                           **Tier 4 (deferred, awaiting consumer pressure or blockers):**
                           ranks 9 (probability dedup audit needed), 11 (Tensor.slice
                           family), 12 (TapedTensor decomposition AD), 13 (typed/string.ts),
-                          14 (typed/unit.ts — blocked on Unit type in core).
+                          14 (typed/unit.ts â€” blocked on Unit type in core).
 
-- [x] ✅ (all slices landed) **Wave 4 gap-closure (audit refresh follow-up)** — design at
+- [x] âœ… (all slices landed) **Wave 4 gap-closure (audit refresh follow-up)** â€” design at
       [`docs/roadmap/GAP_CLOSURE_PROPOSAL_WAVE4.md`](docs/roadmap/GAP_CLOSURE_PROPOSAL_WAVE4.md).
-      Operationalises the §D Tier-4 ranks + §C cross-cutting items + 3.10c-2 sub-slice into 9 actionable slices across three
+      Operationalises the Â§D Tier-4 ranks + Â§C cross-cutting items + 3.10c-2 sub-slice into 9 actionable slices across three
       implementation tiers:
 
-      **Wave 4 Tier 1 (parallel, 5 disjoint agents) — ✅ ALL LANDED:**
-                          - [x] **Slice 4.1** ✅ `73e6ca9` — `ComputePool.pow` + `.sign` +
+      **Wave 4 Tier 1 (parallel, 5 disjoint agents) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 4.1** âœ… `73e6ca9` â€” `ComputePool.pow` + `.sign` +
                                 `.tensordot`. `pow`/`sign` reuse the generic kernels;
                                 `tensordot` got a new `tensordotChunk` worker kernel.
                                 `pow` threshold = `'never'` (overhead dominates),
                                 `tensordot` = 8 K contracted-axis volume. `parallel`:
-                                342 → 355 tests (+13).
-                          - [x] **Slice 4.2** ✅ `8b357cc` — `matrixPinv` via full SVD +
-                                `rcond·max(S)` threshold (default 1e-10). Exported as
+                                342 â†’ 355 tests (+13).
+                          - [x] **Slice 4.2** âœ… `8b357cc` â€” `matrixPinv` via full SVD +
+                                `rcondÂ·max(S)` threshold (default 1e-10). Exported as
                                 `matrixPinv` (alias to avoid the `pinv` name collision
                                 with `svd.ts`). 14 new tests; matrix: 556 tests.
-                          - [x] **Slice 4.3** ✅ landed via Slices 4.1 + 4.2 (parallel
+                          - [x] **Slice 4.3** âœ… landed via Slices 4.1 + 4.2 (parallel
                                 scope-creep, but verified correct). 47-LOC inline
                                 Gram-Schmidt `thinQR()` replaced by 9-LOC
                                 `thinQViaMatrixQr()` delegation; 2 new orthogonality
-                                tests landed in 4.2's commit. tensor: 266 → 268 tests.
-                          - [x] **Slice 4.4** ✅ `8af250b` — `typed/string.ts` promotion.
+                                tests landed in 4.2's commit. tensor: 266 â†’ 268 tests.
+                          - [x] **Slice 4.4** âœ… `8af250b` â€” `typed/string.ts` promotion.
                                 5 ops (`bin`/`hex`/`oct`/`format`/`print`); 39 new
-                                tests. functions: 2035 → 2093 (+58). Surfaced
+                                tests. functions: 2035 â†’ 2093 (+58). Surfaced
                                 sign-magnitude vs two's-complement convention finding
                                 (mathjs uses sign-magnitude unless `wordSize` is passed)
                                 + BigNumber `instanceof` vs `isBigNumber` duck-test
                                 mismatch.
-                          - [x] **Slice 4.5** ✅ `6e9f9c0` — polynomial WASM follow-up:
+                          - [x] **Slice 4.5** âœ… `6e9f9c0` â€” polynomial WASM follow-up:
                                 `discriminant` + `resultant` via Sylvester-matrix det.
                                 NEW AssemblyScript kernels (~205 LOC) at
                                 `WASM_POLY_THRESHOLD = 256`. 18 new tests across 3
@@ -2201,50 +2199,50 @@ Detail — Open Actions items 1–8:
                                 worked example) for `Res(x+1, x-1)`; tests match the
                                 existing implementation.
 
-                          **Wave 4 Tier 2 (parallel, 2 disjoint agents) — ✅ ALL LANDED:**
-                          - [x] **Slice 4.6** ✅ `43f45a1` — `typed/probability.ts` dedup
+                          **Wave 4 Tier 2 (parallel, 2 disjoint agents) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 4.6** âœ… `43f45a1` â€” `typed/probability.ts` dedup
                                 audit + selective promotion. 8 of 12 promoted
                                 (`bernoulli`, `combinations`, `combinationsWithRep`,
                                 `multinomial`, `permutations`, `pickRandom`, `random`,
                                 `randomInt`); 4 skipped because already reachable via
                                 factory surface (`factorial`, `gamma`, `lgamma`,
-                                `kldivergence`). 57 new tests; functions: 2093 → 2150.
-                                Notable finding: `bernoulli` (nth Bernoulli number) ≠
-                                `bernoulliPMF` already in distributions.ts — same name
+                                `kldivergence`). 57 new tests; functions: 2093 â†’ 2150.
+                                Notable finding: `bernoulli` (nth Bernoulli number) â‰ 
+                                `bernoulliPMF` already in distributions.ts â€” same name
                                 different math.
-                          - [x] **Slice 4.7** ✅ `13eda2f` — Tensor indexing primitives,
+                          - [x] **Slice 4.7** âœ… `13eda2f` â€” Tensor indexing primitives,
                                 core 4 (`slice`/`gather`/`stack`/`concatenate`). NEW
                                 `tensor/src/operations/{slice,gather,stack,concatenate}.ts`.
                                 Gather axis-label semantics: primed via existing
                                 `Index.prime()` (same id, primeLevel+1) so the primed
                                 axis cannot auto-contract with the original. 57 new
-                                tests across 4 files; tensor: 266 → 323.
+                                tests across 4 files; tensor: 266 â†’ 323.
                                 `scatter`/`pad`/`roll`/`flip` remain deferred to a
                                 future Slice 4.7b sub-slice.
 
-                          **Wave 4 Tier 3 (sequential, design-heavy) — ✅ ALL LANDED:**
-                          - [x] **Slice 4.8** ✅ `fd81cd8` — `TapedTensor.tensordot` +
+                          **Wave 4 Tier 3 (sequential, design-heavy) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 4.8** âœ… `fd81cd8` â€” `TapedTensor.tensordot` +
                                 `.svd` + `.eig({symmetric:true})` reverse-mode AD. Opus
                                 agent. References: Townsend (2016), Magnus & Neudecker
                                 (1999), PyTorch source. Repeated-value subgradient mask
-                                at `REL_TOL = 1e-10`. autograd: 103 → 136 tests (+33).
+                                at `REL_TOL = 1e-10`. autograd: 103 â†’ 136 tests (+33).
                                 Non-symmetric `eig` AD still deferred (complex eigenvals).
-                          - [x] **Slice 4.9** ✅ `276a75b` — Airy `Ai`/`Bi` WASM + full
+                          - [x] **Slice 4.9** âœ… `276a75b` â€” Airy `Ai`/`Bi` WASM + full
                                 AssemblyScript Bessel parity (closes 3.10c-2). Scalar
                                 Airy implemented from scratch: power series for
-                                `|x| ≤ 4.5`, 7-term asymptotic for larger (DLMF §9.2 +
-                                §9.7); ~1e-7 relative error. AS port full — no 4.9b
+                                `|x| â‰¤ 4.5`, 7-term asymptotic for larger (DLMF Â§9.2 +
+                                Â§9.7); ~1e-7 relative error. AS port full â€” no 4.9b
                                 split needed. `Bi`'s large-negative-x phase
-                                (`θ = ζ + π/4` vs Ai's `θ = ζ − π/4`) was the
+                                (`Î¸ = Î¶ + Ï€/4` vs Ai's `Î¸ = Î¶ âˆ’ Ï€/4`) was the
                                 precision-sensitive design call; verified against DLMF.
-                                functions: 2150 → 2171 tests (+21).
+                                functions: 2150 â†’ 2171 tests (+21).
 
                           **Tier 4 deferred (rolled into Wave 5):**
-                          - [x] ✅ (landed as Slice 5.15 `8131212`; fully superseded by the 2026-07-04 Unit MERGE) **Slice 4.10** — `typed/unit.ts` (rank 14).
-                          - [x] ✅ (consumed by Wave 5) **B.1 / B.2 playbook backlog** — 8 WASM-route + 7
+                          - [x] âœ… (landed as Slice 5.15 `8131212`; fully superseded by the 2026-07-04 Unit MERGE) **Slice 4.10** â€” `typed/unit.ts` (rank 14).
+                          - [x] âœ… (consumed by Wave 5) **B.1 / B.2 playbook backlog** â€” 8 WASM-route + 7
                                 worker-route candidates from
-                                [`FUNCTION_GAPS_AUDIT.md §B.1`](docs/roadmap/FUNCTION_GAPS_AUDIT.md#b1-wasm-route-playbook--pure-js-functions-worth-porting-to-a-wasm-kernel)
-                                and §B.2. Future wins awaiting consumer pressure; not
+                                [`FUNCTION_GAPS_AUDIT.md Â§B.1`](docs/roadmap/FUNCTION_GAPS_AUDIT.md#b1-wasm-route-playbook--pure-js-functions-worth-porting-to-a-wasm-kernel)
+                                and Â§B.2. Future wins awaiting consumer pressure; not
                                 dispatched in this wave. Includes the Sylvester-fill
                                 follow-up for B.1 row 2 (now closed by Slice 4.5),
                                 `polyFit`/`chebyshevFit`/`legendreFit` WASM, lagrange/
@@ -2255,95 +2253,95 @@ Detail — Open Actions items 1–8:
                                 intervals, hypothesis bootstrap, CAS K-fold CV, batch
                                 sampling, distribution closure-pdf, CAS batch ops,
                                 graph-centrality restarts.
-                          - [x] **WebGPU browser smoke test** — ✅ Wave-6 Slice 6.5
+                          - [x] **WebGPU browser smoke test** â€” âœ… Wave-6 Slice 6.5
                                 (`3aac312`). Playwright + `@vitest/browser` wired,
-                                `gpuMatmul` 4×4 smoke test green on Mesa lavapipe CI
+                                `gpuMatmul` 4Ã—4 smoke test green on Mesa lavapipe CI
                                 runner.
 
-- [x] ✅ (all 15 slices landed incl. 5.15 core Unit) **Wave 5 gap-closure (B.1/B.2 backlog)** — design at
+- [x] âœ… (all 15 slices landed incl. 5.15 core Unit) **Wave 5 gap-closure (B.1/B.2 backlog)** â€” design at
       [`docs/roadmap/GAP_CLOSURE_PROPOSAL_WAVE5.md`](docs/roadmap/GAP_CLOSURE_PROPOSAL_WAVE5.md).
       Picks up the 8 WASM-route + 7 worker-route candidates from
-      the audit §B.1 / §B.2 plus the deferred sub-slices 4.7b
+      the audit Â§B.1 / Â§B.2 plus the deferred sub-slices 4.7b
       (scatter/pad/roll/flip), non-symmetric eig AD, and the core
       Unit type that unblocks rank 14. 15 slices total across 5
       tiers:
 
-      **Wave 5A Tier 1 (parallel, 4 disjoint agents) — ✅ ALL LANDED:**
-                          - [x] **Slice 5.1** ✅ `09eadea` — Tensor scatter/pad/roll/flip.
-                                4 new ops + 56 tests. tensor: 323 → 379. Notable: `roll`
+      **Wave 5A Tier 1 (parallel, 4 disjoint agents) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 5.1** âœ… `09eadea` â€” Tensor scatter/pad/roll/flip.
+                                4 new ops + 56 tests. tensor: 323 â†’ 379. Notable: `roll`
                                 uses double-mod-plus-dim for branchless negative-shift
                                 handling; `pad` reflect mode excludes the boundary
                                 element (matching NumPy); `scatter` reduce='add' is
                                 order-dependent for duplicate indices (documented).
-                          - [x] **Slice 5.2** ✅ `0cef320` — Promote pinv/cond/norm2/
+                          - [x] **Slice 5.2** âœ… `0cef320` â€” Promote pinv/cond/norm2/
                                 normFro/lowRankApprox/singularValues to typed/. Wired
                                 pinv to the DenseMatrix-based `matrixPinv` (Option A).
                                 `cond` collision with existing typed/numeric.ts export
                                 resolved via explicit barrel-level re-export override.
-                                +27 tests; functions: 2171 → 2229 (incl. parallel slice
+                                +27 tests; functions: 2171 â†’ 2229 (incl. parallel slice
                                 additions).
-                          - [x] **Slice 5.10** ✅ `6b78c31` — typed/integration.ts
+                          - [x] **Slice 5.10** âœ… `6b78c31` â€” typed/integration.ts
                                 sub-interval worker fan-out. Added `workerCount` opt
                                 with closure-stringification path; allow-list heuristic
                                 accepts Math.* + parameter name only (rejects outer-
                                 scope closures, async closures). New `integrateChunk`
                                 worker kernel (returns scalar, not Float64Array). +14
                                 tests.
-                          - [x] **Slice 5.11** ✅ `9f74b1e` — typed/hypothesis.ts
+                          - [x] **Slice 5.11** âœ… `9f74b1e` â€” typed/hypothesis.ts
                                 bootstrap helper. `bootstrap: N` + `bootstrapSeed` opts
                                 on all 4 tests; mulberry32 PRNG for reproducibility.
                                 Resampling schemes: chiSquare = multinomial with
                                 replacement; KS/Shapiro = parametric bootstrap; MW =
                                 permutation (Fisher-Yates). +17 tests.
 
-                          **Wave 5B Tier 2 (sequential WASM, 4 slices) — ✅ ALL LANDED:**
-                          - [x] **Slice 5.3** ✅ `098656e` — ellipticK/E via AGM; +28
+                          **Wave 5B Tier 2 (sequential WASM, 4 slices) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 5.3** âœ… `098656e` â€” ellipticK/E via AGM; +28
                                 TS + 9 WASM tests.
-                          - [x] **Slice 5.4** ✅ `f537a56` — polyFit/chebyshevFit/
+                          - [x] **Slice 5.4** âœ… `f537a56` â€” polyFit/chebyshevFit/
                                 legendreFit via Vandermonde + inlined Householder QR
                                 (~170 LOC AS + ~170 LOC bridge);
                                 +18 tests.
-                          - [x] **Slice 5.5** ✅ `2b273a1` — lagrange/newtonInterp
+                          - [x] **Slice 5.5** âœ… `2b273a1` â€” lagrange/newtonInterp
                                 divided-difference WASM. Existing lagrangeInterp was
                                 direct-Lagrange (not Newton); preserved as below-
                                 threshold path; new newtonInterp export. +14 tests.
-                          - [x] **Slice 5.6** ✅ `2d0ebfa` — applyWindow + welchPSD +
+                          - [x] **Slice 5.6** âœ… `2d0ebfa` â€” applyWindow + welchPSD +
                                 bartlettPSD + multiTaperPSD + goertzel + chirpZTransform
                                 (full 5-kernel module). welch/CZT use an FFT helper.
                                 +25 TS + 8 WASM tests.
 
-                          **Wave 5C Tier 3 (sequential larger/design, 3 slices) — ✅ ALL LANDED:**
-                          - [x] **Slice 5.7d** ✅ `5a0ca7c` — wasm.sortF64/argsortF64/
+                          **Wave 5C Tier 3 (sequential larger/design, 3 slices) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 5.7d** âœ… `5a0ca7c` â€” wasm.sortF64/argsortF64/
                                 rankF64 + full consumer wiring (full slice, no sub-split).
                                 Wires statistics + hypothesis + geometry hull. +54 tests.
-                          - [x] **Slice 5.8** ✅ `8872e4b` — lgamma_f64 array kernel +
+                          - [x] **Slice 5.8** âœ… `8872e4b` â€” lgamma_f64 array kernel +
                                 4 distribution-pdf wirings. +52 tests.
-                          - [x] **Slice 5.9a** ✅ `ca08c12` — matrixExpm (Higham Padé-13),
+                          - [x] **Slice 5.9a** âœ… `ca08c12` â€” matrixExpm (Higham PadÃ©-13),
                                 matrixLogm (GL-16 quadrature), matrixSqrtm (Newton from
                                 Y_0 = I). +30 matrix tests + 13 typed-dispatch tests.
                                 Slice 5.9b deferred for complex/defective cases.
 
-                          **Wave 5D Tier 4 (parallel worker-route, 3 disjoint agents) — ✅ ALL LANDED:**
-                          - [x] **Slice 5.12** ✅ `effc15e` (co-landed with 5.13) —
+                          **Wave 5D Tier 4 (parallel worker-route, 3 disjoint agents) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 5.12** âœ… `effc15e` (co-landed with 5.13) â€”
                                 distribution batch sampling >= 100K. New sampleChunk
                                 worker kernel. SplitMix64 seed-splitting. 5 distributions.
                                 +12 tests.
-                          - [x] **Slice 5.13** ✅ `effc15e` — graph centrality restarts
+                          - [x] **Slice 5.13** âœ… `effc15e` â€” graph centrality restarts
                                 (Option B Promise.all). pageRank + betweenness +
                                 eigenvector. +18 tests.
-                          - [x] **Slice 5.14** ✅ `444fec4` — CAS batch fan-out via
+                          - [x] **Slice 5.14** âœ… `444fec4` â€” CAS batch fan-out via
                                 mapChunk + eval. cas-prefixed names to avoid factory
                                 collision. +13 tests.
 
-                          **Wave 5E Tier 5 (Opus, single big slice) — ✅ LANDED:**
-                          - [x] **Slice 5.15** ✅ `8131212` — core Unit type + typed/unit.
+                          **Wave 5E Tier 5 (Opus, single big slice) â€” âœ… LANDED:**
+                          - [x] **Slice 5.15** âœ… `8131212` â€” core Unit type + typed/unit.
                                 Closes rank 14. 7-D SI dimensional vector, canonical-value
                                 invariant, recursive-descent parser, prefix-ambiguity
                                 via plain-match-first + longest-prefix-split, temperature
                                 offsets per-atom standalone only. +53 core + 15 typed
                                 tests. Differences from mathjs's Unit class documented.
 
-- [x] **Wave 6 gap-closure (final cleanup) — ✅ COMPLETE (2026-05-24).**
+- [x] **Wave 6 gap-closure (final cleanup) â€” âœ… COMPLETE (2026-05-24).**
       Design at [`docs/roadmap/GAP_CLOSURE_PROPOSAL_WAVE6.md`](docs/roadmap/GAP_CLOSURE_PROPOSAL_WAVE6.md).
       Picked up the 5 forward-tracked items remaining after Wave 5
       closed the audit's main body. **All 5 slices LANDED**; with
@@ -2351,62 +2349,62 @@ Detail — Open Actions items 1–8:
       closed. Manifest fix in commit `dc5c050`; AS Carlson parity
       wiring + roadmap-doc closures in commit `28e50ec`.
 
-      **Wave 6A Tier 1 (parallel, 3 disjoint agents) — ✅ ALL LANDED:**
-                          - [x] **Slice 6.1** ✅ `d0466b3` — Slice 5.9b: full Higham
+      **Wave 6A Tier 1 (parallel, 3 disjoint agents) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 6.1** âœ… `d0466b3` â€” Slice 5.9b: full Higham
                                 Schur-based logm/sqrtm for general matrices (complex
                                 eigenvalues, defective Jordan blocks). NEW
                                 `matrix/src/operations/schur.ts` exposing public Schur
                                 primitive (Francis QR-with-double-shifts). Extended
-                                `logm.ts` (Schur-Padé Algorithm 11.10) + `sqrtm.ts`
-                                (Björck-Hammarling Algorithm 6.3 by direct back-
+                                `logm.ts` (Schur-PadÃ© Algorithm 11.10) + `sqrtm.ts`
+                                (BjÃ¶rck-Hammarling Algorithm 6.3 by direct back-
                                 substitution on the upper-triangular recurrence).
                                 +19 matrix tests covering complex / defective / repeated
                                 eigenvalue cases, all within `1e-10` of SciPy reference.
-                          - [x] **Slice 6.2** (Opus) ✅ `048e9e1` — Non-symmetric
+                          - [x] **Slice 6.2** (Opus) âœ… `048e9e1` â€” Non-symmetric
                                 `TapedTensor.eig` AD. Lifts the symmetric-only
                                 restriction from Slice 4.8. General-case adjoint
-                                `dA = V^{-T} · (E ∘ (V^T · dV) + diag(dλ)) · V^T` per
-                                Townsend (2016) §4 / Magnus & Neudecker §10.6.
+                                `dA = V^{-T} Â· (E âˆ˜ (V^T Â· dV) + diag(dÎ»)) Â· V^T` per
+                                Townsend (2016) Â§4 / Magnus & Neudecker Â§10.6.
                                 Near-degenerate masking at `REL_TOL = 1e-10`; clean
                                 throw on defective inputs when `cond(V) > 1e14`. +13
                                 autograd tests (FD verification at 5 well-conditioned
                                 inputs + chained-graph + defective error path).
-                          - [x] **Slice 6.5** ✅ `3aac312` — WebGPU browser smoke test
+                          - [x] **Slice 6.5** âœ… `3aac312` â€” WebGPU browser smoke test
                                 infrastructure. `@vitest/browser` + `playwright`
                                 installed at repo root; NEW `vitest.config.browser.ts`
                                 gated to `*.browser.test.ts`; NEW `functions/tests/
-                                gpu-smoke.browser.test.ts` verifies `gpuMatmul` on 4×4
+                                gpu-smoke.browser.test.ts` verifies `gpuMatmul` on 4Ã—4
                                 input matches CPU reference within float32 precision
                                 (transparent CPU fallback when no adapter); CI job
                                 installs Mesa lavapipe (`apt-get install
                                 mesa-vulkan-drivers libegl1`) and runs `npm run
                                 test:browser`. Closes the "WebGPU browser smoke test"
-                                forward-tracked item that was carried in 🎯 Open
+                                forward-tracked item that was carried in ðŸŽ¯ Open
                                 Actions since the original audit.
 
-                          **Wave 6B Tier 2 (sequential WASM, 2 slices) — ✅ ALL LANDED:**
-                          - [x] **Slice 6.3** ✅ `bba468b` — `convexHull3D` WASM via
+                          **Wave 6B Tier 2 (sequential WASM, 2 slices) â€” âœ… ALL LANDED:**
+                          - [x] **Slice 6.3** âœ… `bba468b` â€” `convexHull3D` WASM via
                                 incremental QuickHull-3D (Barber, Dobkin, Huhdanpaa
                                 1996). NEW `convex_hull_3d_wasm(pts_ptr, n, faces_ptr)
                                 -> i32` AssemblyScript kernel; new `convexHull3D` typed
                                 export. Threshold
-                                ≥ 1024 points. +18 hull-3D tests (tetrahedron, cube,
+                                â‰¥ 1024 points. +18 hull-3D tests (tetrahedron, cube,
                                 cospherical sample, degenerate co-planar fallback).
-                          - [x] **Slice 6.4** ✅ `2be52f9` — Carlson R-forms
+                          - [x] **Slice 6.4** âœ… `2be52f9` â€” Carlson R-forms
                                 (`carlsonRC`/`RD`/`RF`/`RJ`) + incomplete elliptic
                                 integrals (`ellipticF`, `ellipticEIncomplete`,
                                 `ellipticPi`) WASM. Quadratically convergent and
-                                branch-cut-free per Carlson (1995), NR §6.11, DLMF §19.
-                                Threshold ≥ 1024 samples. AssemblyScript WASM kernels (AS
+                                branch-cut-free per Carlson (1995), NR Â§6.11, DLMF Â§19.
+                                Threshold â‰¥ 1024 samples. AssemblyScript WASM kernels (AS
                                 wiring through `assembly/src/index.ts` landed in commit
-                                `28e50ec`). +41 tests against DLMF §19.16-19.36 and
-                                Abramowitz & Stegun §17 reference values.
+                                `28e50ec`). +41 tests against DLMF Â§19.16-19.36 and
+                                Abramowitz & Stegun Â§17 reference values.
 
                           **Wave 6 cumulative test deltas:**
 
-                          - `functions`: 2,486 → **2,545** (+59 = 18 hull3D + 41 Carlson)
-                          - `matrix`: 586 → **605** (+19, Schur + logm/sqrtm extensions)
-                          - `autograd`: 136 → **149** (+13, non-symmetric eig AD)
+                          - `functions`: 2,486 â†’ **2,545** (+59 = 18 hull3D + 41 Carlson)
+                          - `matrix`: 586 â†’ **605** (+19, Schur + logm/sqrtm extensions)
+                          - `autograd`: 136 â†’ **149** (+13, non-symmetric eig AD)
                           - 238 test files total (+2); 6308 tests + 172 WASM integration
                             tests pass / 7 skipped / zero regressions.
 
@@ -2415,7 +2413,7 @@ Detail — Open Actions items 1–8:
                           regen + `28e50ec` doc/AS polish). After this wave the entire
                           `FUNCTION_GAPS_AUDIT.md` roadmap is **closed**.
 
-- [x] **CDG bugfix + post-Wave-3 gap-audit refresh** — Ran
+- [x] **CDG bugfix + post-Wave-3 gap-audit refresh** â€” Ran
       `npx tsx tools/create-dependency-graph/create-dependency-graph.ts --include-tests`
       to check for issues after Wave-1/2/3 landings. Surfaced and
       fixed two pre-existing CDG bugs: - `findReachableFiles` + `detectUnused` only followed
@@ -2426,11 +2424,11 @@ Detail — Open Actions items 1–8:
       `--include-tests`. Fixed by parsing tests up-front and
       passing them as a second consumer corpus.
 
-      Resulting counts: unused files 1 → 0; unused exports 406 → 308.
+      Resulting counts: unused files 1 â†’ 0; unused exports 406 â†’ 308.
                           The remaining 308 split as 201 type/interface (public-API
                           contracts), 64 functions (incl. bench-only consumers in
                           `tools/benchmark/` which CDG doesn't scan), 42 constants
-                          (consumer-tunable thresholds), 3 classes — all legitimate
+                          (consumer-tunable thresholds), 3 classes â€” all legitimate
                           public API. Two genuinely-unconsumed reset helpers
                           (`resetBitwiseWasm`, `resetBesselWasm`) were addressed by
                           adding fallback-suite test calls that exercise them.
@@ -2438,22 +2436,22 @@ Detail — Open Actions items 1–8:
                           Gap-audit re-run shows no new gaps. Effective coverage stays at
                           100% (163/163 active files); 0 circular deps; all Wave-1/2/3
                           primitives reach correctly through the now-fixed reachability.
-                          See [`docs/roadmap/FUNCTION_GAPS_AUDIT.md §G`](docs/roadmap/FUNCTION_GAPS_AUDIT.md#g-audit-refresh--2026-05-24-post-wave-3)
+                          See [`docs/roadmap/FUNCTION_GAPS_AUDIT.md Â§G`](docs/roadmap/FUNCTION_GAPS_AUDIT.md#g-audit-refresh--2026-05-24-post-wave-3)
                           for the full refresh summary.
 
-- [x] **ITensor-parity tensor primitives** — see proposal at
+- [x] **ITensor-parity tensor primitives** â€” see proposal at
       [`docs/roadmap/ITENSOR_PARITY.md`](docs/roadmap/ITENSOR_PARITY.md).
       All six phases LANDED. Phases 1-3 in commit `a21a844`, Phases
       4-6 in commit `4417836`.
 
       | Phase | Deliverable                                                                    | Status     |
                           | ----- | ------------------------------------------------------------------------------ | ---------- |
-                          | 1     | `Index` value type + `Tensor.contract` (match-by-id)                           | ✅ a21a844 |
-                          | 2     | `tensorSvd(t, rowAxes, {maxdim, cutoff})` truncated tensor SVD                 | ✅ a21a844 |
-                          | 3     | `randomTensor(shape, {distribution, seed})` constructors                       | ✅ a21a844 |
-                          | 4     | `contractNetwork(tensors)` — optimal pairwise-contraction order (DP + greedy)  | ✅ 4417836 |
-                          | 5     | `TapedTensor.contract` + `TapedTensor.matmul` — AD over named-index contractions | ✅ 4417836 |
-                          | 6     | Tensor arithmetic completeness: reductions (`sum`/`mean`/`max`/`min`/`prod`/`norm`), NumPy broadcasting in `add`/`sub`/`mul`, `tensordot(other, axes)` | ✅ 4417836 |
+                          | 1     | `Index` value type + `Tensor.contract` (match-by-id)                           | âœ… a21a844 |
+                          | 2     | `tensorSvd(t, rowAxes, {maxdim, cutoff})` truncated tensor SVD                 | âœ… a21a844 |
+                          | 3     | `randomTensor(shape, {distribution, seed})` constructors                       | âœ… a21a844 |
+                          | 4     | `contractNetwork(tensors)` â€” optimal pairwise-contraction order (DP + greedy)  | âœ… 4417836 |
+                          | 5     | `TapedTensor.contract` + `TapedTensor.matmul` â€” AD over named-index contractions | âœ… 4417836 |
+                          | 6     | Tensor arithmetic completeness: reductions (`sum`/`mean`/`max`/`min`/`prod`/`norm`), NumPy broadcasting in `add`/`sub`/`mul`, `tensordot(other, axes)` | âœ… 4417836 |
 
                           Phase-by-phase engineering notes worth keeping (full detail in
                           the proposal + CHANGELOG):
@@ -2463,7 +2461,7 @@ Detail — Open Actions items 1–8:
                           - Phase 4's first cut ran the 16-tensor exact DP in ~20 s; the
                             rewrite uses a canonical-index XOR-safe bitmask stored as two
                             30-bit halves in `Int32Array` and runs in 1.66 s. The
-                            original O(|A|·|B|) Index-array scan is the fallback path
+                            original O(|A|Â·|B|) Index-array scan is the fallback path
                             for the rare case of an Index appearing in > 2 tensors.
                           - Phase 5's batched matmul + its VJPs are direct
                             `Float64Array` loop implementations because the `EinsumSpec`
@@ -2474,65 +2472,65 @@ Detail — Open Actions items 1–8:
                             `axisLabels.length` vs `shape.length`; fixed by skipping
                             label propagation when `keepDims=true`.
 
-                          Out of scope per the proposal §8: MPS/MPO, DMRG/TEBD/TDVP,
+                          Out of scope per the proposal Â§8: MPS/MPO, DMRG/TEBD/TDVP,
                           fermionic anticommutation, and quantum-number block-sparse storage
                           stay out of `@danielsimonjr/mathts-tensor`; also HDF5 I/O, dtypes
                           beyond Float64, compile-time shape inference in the TS type system.
 
-## 📓 Scientific Workbook (`.mtsw`)
+## ðŸ““ Scientific Workbook (`.mtsw`)
 
 Headless notebook CLI/runtime in the `workbook` package + MathML serialization in
 `expression`. The GUI sits on top of the CLI (every GUI op is a CLI op).
 
-**Done — slices 1-10 (all on `main`):**
+**Done â€” slices 1-10 (all on `main`):**
 
-- [x] **Slice 1** `2031219` — `mtsw run`/`validate`/`graph`; sandboxed MathTS-expression cells, non-transitive deps, boolean `test` cells.
-- [x] **Slice 2** `9d978f5` — round-trip `serializeWorkbook` + `strip`/`new`/`run --write` (atomic).
-- [x] **Slice 3** `20bb88c` — `--json` read-contract: `describe`/`run --cell`/`capabilities`/`templates` (cycle/BigInt-safe envelope).
-- [x] **Slice 4** `70b580e` — cell mutation: `cell add`/`edit`/`rm`/`move`/`rename` (atomic, cycle-rejecting).
-- [x] **Slice 5** `d8318f7` — `mtsw serve` (single-doc JSON-RPC/stdio) + incremental re-execution + `functions`/`meta`.
-- [x] **Slices 6-7** `b2d83b1`/`d6619c8` — self-contained HTML export: `Node.toMathML()`, charts, `mtsw export`; `equation`+`visualization` cells; `examples/lightspeed.mtsw` (self-verifying c derivation + chart).
-- [x] **Slice 8** `97a88c9` — authoring ergonomics: `mtsw import` (JSON/YAML doc), `new --empty`/`-t chart`/`-o`, chart-spec validation, `capabilities` cellSchemas.
-- [x] **Slice 9** `4536de4` — refactor `toMathML` to mirror `.toTex` (per-node `_toMathML()` + `utils/mathml.ts`).
-- [x] **Slice 10** `331cbf2` — move document renderers (`toHTML`/`toCSS`/`renderChart`/`markdownToHtml`) `expression` → `workbook`; `expression` public surface is now math-serialization only.
+- [x] **Slice 1** `2031219` â€” `mtsw run`/`validate`/`graph`; sandboxed MathTS-expression cells, non-transitive deps, boolean `test` cells.
+- [x] **Slice 2** `9d978f5` â€” round-trip `serializeWorkbook` + `strip`/`new`/`run --write` (atomic).
+- [x] **Slice 3** `20bb88c` â€” `--json` read-contract: `describe`/`run --cell`/`capabilities`/`templates` (cycle/BigInt-safe envelope).
+- [x] **Slice 4** `70b580e` â€” cell mutation: `cell add`/`edit`/`rm`/`move`/`rename` (atomic, cycle-rejecting).
+- [x] **Slice 5** `d8318f7` â€” `mtsw serve` (single-doc JSON-RPC/stdio) + incremental re-execution + `functions`/`meta`.
+- [x] **Slices 6-7** `b2d83b1`/`d6619c8` â€” self-contained HTML export: `Node.toMathML()`, charts, `mtsw export`; `equation`+`visualization` cells; `examples/lightspeed.mtsw` (self-verifying c derivation + chart).
+- [x] **Slice 8** `97a88c9` â€” authoring ergonomics: `mtsw import` (JSON/YAML doc), `new --empty`/`-t chart`/`-o`, chart-spec validation, `capabilities` cellSchemas.
+- [x] **Slice 9** `4536de4` â€” refactor `toMathML` to mirror `.toTex` (per-node `_toMathML()` + `utils/mathml.ts`).
+- [x] **Slice 10** `331cbf2` â€” move document renderers (`toHTML`/`toCSS`/`renderChart`/`markdownToHtml`) `expression` â†’ `workbook`; `expression` public surface is now math-serialization only.
 
 **Open:**
 
-- [x] **Published `@danielsimonjr/mathts-expression@0.3.0`** (2026-06-29, release commit `221f7f4`, tag `@danielsimonjr/mathts-expression@0.3.0` + GitHub release) — `Node.toMathML()` + `mathMLDocument`/`mathMLError`/`escapeMathML`/`toMathMLSymbol`. Bumped 0.2.4 → 0.3.0; CHANGELOG + README generator docs; the 2 mixed changesets detangled to workbook-only so only `expression` versioned. Verified live on npm (`dist-tags.latest = 0.3.0`).
-- [x] **Workbook package is release-ready** — hold lifted 2026-07-17; `@danielsimonjr/mathts-workbook` is published.
-- [x] **Electron GUI** — out of this repo: the CLI/serve/JSON-RPC contract is the GUI backend (`mtsw serve`). A separate Electron shell is a consumer, not a library gap.
+- [x] **Published `@danielsimonjr/mathts-expression@0.3.0`** (2026-06-29, release commit `221f7f4`, tag `@danielsimonjr/mathts-expression@0.3.0` + GitHub release) â€” `Node.toMathML()` + `mathMLDocument`/`mathMLError`/`escapeMathML`/`toMathMLSymbol`. Bumped 0.2.4 â†’ 0.3.0; CHANGELOG + README generator docs; the 2 mixed changesets detangled to workbook-only so only `expression` versioned. Verified live on npm (`dist-tags.latest = 0.3.0`).
+- [x] **Workbook package is release-ready** â€” hold lifted 2026-07-17; `@danielsimonjr/mathts-workbook` is published.
+- [x] **Electron GUI** â€” out of this repo: the CLI/serve/JSON-RPC contract is the GUI backend (`mtsw serve`). A separate Electron shell is a consumer, not a library gap.
 - Deferred capabilities (now closed or reclassified):
-  - [x] **PDF export** — shipped 2026-07-09.
-  - [x] **Markdown** math — shipped 2026-07-09.
-  - [x] `ipynb` export · worker-thread run timeout — shipped 2026-07-17.
-  - [x] `--expect-hash` · SVG math typesetting — shipped 2026-08-30.
-  - [x] mid-run event streaming — executor `on()` / `run -v` / serve events.
+  - [x] **PDF export** â€” shipped 2026-07-09.
+  - [x] **Markdown** math â€” shipped 2026-07-09.
+  - [x] `ipynb` export Â· worker-thread run timeout â€” shipped 2026-07-17.
+  - [x] `--expect-hash` Â· SVG math typesetting â€” shipped 2026-08-30.
+  - [x] mid-run event streaming â€” executor `on()` / `run -v` / serve events.
 
-## ✅ Completed
+## âœ… Completed
 
 - [x] **2026-09-18 doc gates green** - architecture-docs and code-docs gates pass, including ast and parser; prettier pinned to 3.9.8 so this file no longer reflows on commit.
 
-### 2026-07-09 session — Export-formats expansion (published)
+### 2026-07-09 session â€” Export-formats expansion (published)
 
-- [x] **plot@0.3.0** — Node-only `./render` subpath: `renderToFile` (SVG→PNG/PDF via rsvg-convert/resvg) + `latexToPdf` (LaTeX/TikZ→PDF via pdflatex/tectonic). External-tool bridge, **zero bundled deps**, main entry stays browser-safe. **Security: LaTeX shell-escape OFF by default** (opt-in via unsafe `shellEscape`), caught by automated review and fixed before publish.
-- [x] **expression@0.6.0** — `Node.toMarkdown()` (display/inline math over `toTex`) + `Node.toDOT()` (Graphviz digraph of the AST via `traverse`).
-- [x] **workbook** (internal 0.1.8) — `toDOT(graph)` + `mtsw graph -f dot`; `export --format json` (executed run report); `toPDF` + `export --format pdf` (reuses plot `latexToPdf`; charts as native TikZ).
+- [x] **plot@0.3.0** â€” Node-only `./render` subpath: `renderToFile` (SVGâ†’PNG/PDF via rsvg-convert/resvg) + `latexToPdf` (LaTeX/TikZâ†’PDF via pdflatex/tectonic). External-tool bridge, **zero bundled deps**, main entry stays browser-safe. **Security: LaTeX shell-escape OFF by default** (opt-in via unsafe `shellEscape`), caught by automated review and fixed before publish.
+- [x] **expression@0.6.0** â€” `Node.toMarkdown()` (display/inline math over `toTex`) + `Node.toDOT()` (Graphviz digraph of the AST via `traverse`).
+- [x] **workbook** (internal 0.1.8) â€” `toDOT(graph)` + `mtsw graph -f dot`; `export --format json` (executed run report); `toPDF` + `export --format pdf` (reuses plot `latexToPdf`; charts as native TikZ).
 - [x] Dependency-consistency republishes: `functions@0.16.1`, `ast`/`evaluator@0.1.10`, `parser@0.1.11`. Subagent-driven (7 tasks + hardening + 2-Minor fix wave, opus final review READY). All 6 verified live on npm.
 
-### 2026-07-08/09 session — LaTeX output (published)
+### 2026-07-08/09 session â€” LaTeX output (published)
 
-- [x] **plot@0.2.0** — scene + pluggable backend refactor; `toTikZ()` / `format:'tikz'` (SVG output byte-identical, golden-master locked); curve3d depth-cue + tex text-mode fallback polishes.
-- [x] **workbook** — `mtsw export --format tex` (+ `--fragment`): standalone/fragment LaTeX via `toTeX`, equations through `.toTex()`, charts through `plot.toTikZ()`.
+- [x] **plot@0.2.0** â€” scene + pluggable backend refactor; `toTikZ()` / `format:'tikz'` (SVG output byte-identical, golden-master locked); curve3d depth-cue + tex text-mode fallback polishes.
+- [x] **workbook** â€” `mtsw export --format tex` (+ `--fragment`): standalone/fragment LaTeX via `toTeX`, equations through `.toTex()`, charts through `plot.toTikZ()`.
 
-### 2026-06-27 session — Rust removal · dormant purge · strict mode · lint cleanup
+### 2026-06-27 session â€” Rust removal Â· dormant purge Â· strict mode Â· lint cleanup
 
-- [x] **Rust → AssemblyScript migration complete**, then **all Rust scrubbed** from docs _and_ code — zero `Rust` outside the 3 CHANGELOGs. AssemblyScript is the sole WASM backend.
+- [x] **Rust â†’ AssemblyScript migration complete**, then **all Rust scrubbed** from docs _and_ code â€” zero `Rust` outside the 3 CHANGELOGs. AssemblyScript is the sole WASM backend.
 - [x] **Dormant code purged**: 455 synced-mathjs files (~58.6k LOC) from `functions/`+`core/`, plus 26 vestigial AS-source-as-`.ts` (~14k LOC) from `functions/src/wasm/`.
 - [x] **AS-vs-JS WASM benchmark suite** recreated (the old Rust-dependent suite was deleted with the migration).
-- [x] **Monorepo-wide `strict: true`** — `functions` (430 errors fixed honestly, incl. **2 real CSparse port bugs**) + `expression` flipped; all relaxed compiler flags (`noUnusedLocals`/`noUnusedParameters`/`noImplicitReturns`/`noFallthroughCasesInSwitch`) tightened in `functions`+`expression`.
-- [x] **Lint → 0 warnings (honest typing, no `eslint-disable`)**: `core`, `parallel`, `workerpool`. Also disabled core `no-undef` for TS (typescript-eslint best practice) — eliminated ~9k false positives.
+- [x] **Monorepo-wide `strict: true`** â€” `functions` (430 errors fixed honestly, incl. **2 real CSparse port bugs**) + `expression` flipped; all relaxed compiler flags (`noUnusedLocals`/`noUnusedParameters`/`noImplicitReturns`/`noFallthroughCasesInSwitch`) tightened in `functions`+`expression`.
+- [x] **Lint â†’ 0 warnings (honest typing, no `eslint-disable`)**: `core`, `parallel`, `workerpool`. Also disabled core `no-undef` for TS (typescript-eslint best practice) â€” eliminated ~9k false positives.
 - [x] Bugs fixed along the way: JS-eig-returns-zeros, 2 CSparse typos, poly corruption, 2 numeric, turbo build-ordering footgun, js-yaml CVE, an exit-0-masked test failure.
-- [x] **Repo-wide eslint → 0 (2026-06-28)** — EVERY package's implementation (`src` + `tests`) at zero eslint problems, honestly typed: ~3,500 `no-explicit-any` replaced with real types (unions/generics/`unknown`+narrow), `Unit.ts` `@ts-nocheck` removed + fully typed, no blanket suppressions. Also fixed ~105 pre-existing lint **errors** (matrix/tensor/autograd/compat/assembly) that turbo's lint cache had masked, and deleted more dead code (orphaned `matrix/assembly/` 16 files). Two documented eslint exclusions (not impl): AssemblyScript source (`asc`-checked) + `**/*.d.ts` (ambient declarations). Gate: eslint 0 · typecheck 28/28 · build 22/22 · test 44/44 · audit 0.
+- [x] **Repo-wide eslint â†’ 0 (2026-06-28)** â€” EVERY package's implementation (`src` + `tests`) at zero eslint problems, honestly typed: ~3,500 `no-explicit-any` replaced with real types (unions/generics/`unknown`+narrow), `Unit.ts` `@ts-nocheck` removed + fully typed, no blanket suppressions. Also fixed ~105 pre-existing lint **errors** (matrix/tensor/autograd/compat/assembly) that turbo's lint cache had masked, and deleted more dead code (orphaned `matrix/assembly/` 16 files). Two documented eslint exclusions (not impl): AssemblyScript source (`asc`-checked) + `**/*.d.ts` (ambient declarations). Gate: eslint 0 Â· typecheck 28/28 Â· build 22/22 Â· test 44/44 Â· audit 0.
 
 > Repo health at session checkpoint: typecheck 28/28, build 22/22, test 44/44, `npm audit` 0 vulns, zero Rust. Details in `CHANGELOG.md` `[Unreleased]`.
 
@@ -2544,78 +2542,78 @@ Headless notebook CLI/runtime in the `workbook` package + MathML serialization i
 - [x] Refactoring docs organized - Moved to docs/archive/refactoring/
 - [x] WASM test files (46 files) - All tiers complete (6621 tests passing)
 
-## 🔧 Parallel Execution Remediation (2026-05-21)
+## ðŸ”§ Parallel Execution Remediation (2026-05-21)
 
 The worker-pool infrastructure was found to be **non-functional at runtime** and
 has been fixed; genuine worker parallelism was then extended across the typed
-layer. This supersedes the earlier "Optimize parallel processing ✅ COMPLETE"
-claim below — the prewarming/singleton/metrics plumbing existed, but no kernel
+layer. This supersedes the earlier "Optimize parallel processing âœ… COMPLETE"
+claim below â€” the prewarming/singleton/metrics plumbing existed, but no kernel
 ever actually ran in a worker.
 
-- [x] **Fix worker dispatch** — `MathWorkerPool` created its pool without a
-      worker script, so every named-kernel call (`sumChunk`, `matmulRows`, …) threw
+- [x] **Fix worker dispatch** â€” `MathWorkerPool` created its pool without a
+      worker script, so every named-kernel call (`sumChunk`, `matmulRows`, â€¦) threw
       `Unknown method`. The built `dist/worker.js` is now resolved and loaded; the
       arithmetic/statistics/trigonometry `Float64Array` overloads run in workers for
       the first time.
-- [x] **Fix Float64Array chunking** — chunks were cut with `subarray()` (a view
+- [x] **Fix Float64Array chunking** â€” chunks were cut with `subarray()` (a view
       over the full buffer), so every chunk past the first read the wrong region.
       Now uses `slice()`.
-- [x] **Generic kernels** — added `applyKernel` (unary) and `applyKernel2`
+- [x] **Generic kernels** â€” added `applyKernel` (unary) and `applyKernel2`
       (binary) so packages above `workerpool` can parallelize element-wise math.
-- [x] **Distributions** — parallel `Float64Array` overloads for all 10 PDF/CDF/
+- [x] **Distributions** â€” parallel `Float64Array` overloads for all 10 PDF/CDF/
       PMF functions.
-- [x] **Special functions** — parallel `Float64Array` overloads for all 28
+- [x] **Special functions** â€” parallel `Float64Array` overloads for all 28
       special functions.
-- [x] **Matrix decompositions** — `matrixPower`, `matrixLog`,
+- [x] **Matrix decompositions** â€” `matrixPower`, `matrixLog`,
       `polarDecomposition`, `jordanForm`, and `characteristicPolynomial` route their
-      O(n³) products through the worker pool (now `async` — breaking).
-- [x] **Signal spectra** — `parallelFFTMagnitude` / `parallelFFTPower` now
+      O(nÂ³) products through the worker pool (now `async` â€” breaking).
+- [x] **Signal spectra** â€” `parallelFFTMagnitude` / `parallelFFTPower` now
       genuinely dispatch to worker threads.
-- [x] **WebGPU matrix operations** — `gpuMatmul`, `gpuAdd`, `gpuTranspose`, and
+- [x] **WebGPU matrix operations** â€” `gpuMatmul`, `gpuAdd`, `gpuTranspose`, and
       `gpuScale` (`functions/src/typed/gpu.ts`) run on the matrix package's WebGPU
       compute-shader backend (`gpuMatrixBackend`), with transparent CPU fallback.
-      Added as new async exports rather than rerouting the existing f64 functions —
+      Added as new async exports rather than rerouting the existing f64 functions â€”
       WGSL is f32-only, so silent substitution would lose precision.
-- [x] **Function reference** — `docs/reference/functions.{md,html}` mark each
+- [x] **Function reference** â€” `docs/reference/functions.{md,html}` mark each
       function's `parallel` / `WASM` / `WebGPU` acceleration in an Accel column.
-- [x] **Worker-distributed FFT** — `parallelFFT` / `parallelIFFT` now use a
+- [x] **Worker-distributed FFT** â€” `parallelFFT` / `parallelIFFT` now use a
       four-step (transpose) decomposition: one transform is split into two batches
       of independent smaller FFTs dispatched via `fftBatch`, with a twiddle pass
       between. `parallelIFFT` became `async` for this.
 
-## 🚀 Acceleration Roadmap (2026-05-21)
+## ðŸš€ Acceleration Roadmap (2026-05-21)
 
-Acceleration only pays off for **compute-bound** operations — where arithmetic
+Acceleration only pays off for **compute-bound** operations â€” where arithmetic
 dominates data movement. Most functions are transfer-bound or cheap, and adding
 a worker / WASM / WebGPU path to them is net-neutral or slower. The candidates
 below are limited to operations that genuinely clear that bar.
 
 **Selection criteria**
 
-- **Worth it** — compute grows faster than data (O(n³), O(n² log n), or many
+- **Worth it** â€” compute grows faster than data (O(nÂ³), O(nÂ² log n), or many
   independent sub-problems), and the input is large enough to amortize dispatch.
-- **Not worth it** — element-wise O(n) maps and cheap scalar functions: data
+- **Not worth it** â€” element-wise O(n) maps and cheap scalar functions: data
   transfer (and, for GPU, f32 conversion) dominates the runtime.
-- **WebGPU is f32-only** (WGSL has no f64) — expose it as opt-in functions; do
+- **WebGPU is f32-only** (WGSL has no f64) â€” expose it as opt-in functions; do
   not silently substitute it for an f64 path.
-- **async blast radius** — parallelizing a sync function makes it, and its
+- **async blast radius** â€” parallelizing a sync function makes it, and its
   callers, async. Acceptable for niche functions; avoid it for hot, widely-used
-  scalar paths (`add`, `multiply`, …).
+  scalar paths (`add`, `multiply`, â€¦).
 
 **Low effort**
 
-- [x] `spectrogram`, `fft2d` — parallelized via a batched-FFT worker kernel
+- [x] `spectrogram`, `fft2d` â€” parallelized via a batched-FFT worker kernel
       (`fftBatchChunk` + `MathWorkerPool.fftBatch` / `ComputePool.fftBatch`); both
       dispatch their independent FFTs to the worker pool and are now `async`.
-- [x] FFT-based `convolve` / `correlate` — `parallelConv` runs its two forward
+- [x] FFT-based `convolve` / `correlate` â€” `parallelConv` runs its two forward
       FFTs concurrently through `fftBatch`; `parallelXCorr` / `parallelAutoCorr`
       inherit it by delegation.
 
 **Medium effort**
 
-- [x] `distanceMatrix` — new function computing the all-pairs Euclidean distance
+- [x] `distanceMatrix` â€” new function computing the all-pairs Euclidean distance
       matrix; rows are distributed across workers (`distanceMatrixRowsChunk`).
-- [x] `eigs` / SVD — **CLOSED as measured decline (re-validated 2026-05-23).**
+- [x] `eigs` / SVD â€” **CLOSED as measured decline (re-validated 2026-05-23).**
       Eigendecomposition via QR iteration is fundamentally sequential (each step
       depends on the previous), so worker dispatch inside the loop is
       net-negative; SVD already has a WASM path.
@@ -2624,9 +2622,9 @@ below are limited to operations that genuinely clear that bar.
                           `tools/benchmark/parallel/operations.bench.ts`, probe in
                           `tools/benchmark/parallel/eig-inner-probe.ts`):
 
-                          - End-to-end `eig` / `svd` / `singularValues` at n ∈ {32, 64, 128, 256}:
+                          - End-to-end `eig` / `svd` / `singularValues` at n âˆˆ {32, 64, 128, 256}:
                             sequential vs. parallel `thresholdElements` are statistically
-                            indistinguishable (0.84×–1.27× across re-runs is pure noise — the JS
+                            indistinguishable (0.84Ã—â€“1.27Ã— across re-runs is pure noise â€” the JS
                             code does not dispatch to workers, so both paths execute identically).
                             `svd` and `singularValues` show **no break-even at any tested size**;
                             `eig` flickers between 32x32 and 256x256 across runs (noise).
@@ -2634,15 +2632,15 @@ below are limited to operations that genuinely clear that bar.
                             (one QR step's worth of work) is **0.18 ms**, one Householder bilateral
                             update is **0.55 ms**, while `computePool.matmul` round-trip at the
                             same size is **35.2 ms**. Dispatching inner steps would slow `eig` by
-                            roughly 100×–1000×. The end-to-end matmul at n = 256 is barely
-                            break-even (1.03×), but `eig` runs **~512 QR steps** internally — even
+                            roughly 100Ã—â€“1000Ã—. The end-to-end matmul at n = 256 is barely
+                            break-even (1.03Ã—), but `eig` runs **~512 QR steps** internally â€” even
                             a one-time matmul dispatch for Q-accumulation saves <1 ms vs. the
                             dispatch overhead it adds. Q-accumulation is also already amortized
                             by Givens column rotations, not a single matmul.
                           - **Hessenberg / bidiagonalize cost** (the one-shot reduction at the
                             start) is ~47 ms total at n = 256, but is itself n sequential
-                            Householder reflectors, each ≪ pool dispatch overhead, and each
-                            consumes the result of the prior reflector — they cannot be batched
+                            Householder reflectors, each â‰ª pool dispatch overhead, and each
+                            consumes the result of the prior reflector â€” they cannot be batched
                             across workers without restructuring into a blocked algorithm
                             (LAPACK-style; out of scope here).
 
@@ -2651,10 +2649,10 @@ below are limited to operations that genuinely clear that bar.
                           bench cases and probe are checked in so future re-measurement on
                           different hardware is a one-command operation.
 
-- [x] `polyFit` / `leastSquares` — **CLOSED as measured decline (re-validated 2026-05-23).**
-      `polyFit` has few parameters so `AᵀA` is tiny; `leastSquares` would need
+- [x] `polyFit` / `leastSquares` â€” **CLOSED as measured decline (re-validated 2026-05-23).**
+      `polyFit` has few parameters so `Aáµ€A` is tiny; `leastSquares` would need
       a custom contraction-dimension reduction (`computePool.matmul`'s
-      threshold keys on result size, not the O(n²·m) cost), genuine only for
+      threshold keys on result size, not the O(nÂ²Â·m) cost), genuine only for
       unusually wide systems.
 
       **Re-measured 2026-05-23** (`tools/benchmark/parallel/regression-probe.ts`
@@ -2663,7 +2661,7 @@ below are limited to operations that genuinely clear that bar.
                           thresholdElements: 1 })` to force every internal `matmul` / `matvec` to
                           dispatch.
 
-                          _polyFit-shaped (small `n = degree + 1`, varied `m`)_ — parallel
+                          _polyFit-shaped (small `n = degree + 1`, varied `m`)_ â€” parallel
                           **never wins**:
 
                           ```
@@ -2677,8 +2675,8 @@ below are limited to operations that genuinely clear that bar.
                           polyFit deg=15, m=100k 131.586 132.509    0.99x   tie
                           ```
 
-                          _leastSquares (general overdetermined)_ — wins only in a narrow
-                          tall-thin band, ties (≤ 1.15×) or noise elsewhere:
+                          _leastSquares (general overdetermined)_ â€” wins only in a narrow
+                          tall-thin band, ties (â‰¤ 1.15Ã—) or noise elsewhere:
 
                           ```
                           case                  seq ms     par ms    speedup   verdict
@@ -2693,13 +2691,13 @@ below are limited to operations that genuinely clear that bar.
                           ```
 
                           **Decision: deferral honoured for both.** `polyFit` has no winning
-                          regime — `degree + 1` is too small for `(AᵀA)` to amortize a worker
-                          dispatch even at `m = 100k`. `leastSquares` has a real ~2× win in a
-                          narrow corner (`m ≈ 10k`, `n = 100…200`, tall-and-thin) but ties
-                          (1.03–1.15×) across the bulk of realistic shapes. Per the project's
-                          quality bar — "a 1.05× speedup with `async`-virality cost is NOT a win"
-                          — making the function `async` for every caller to capture one shape
-                          band's 2× is not worth it. A future change that introduces a genuinely
+                          regime â€” `degree + 1` is too small for `(Aáµ€A)` to amortize a worker
+                          dispatch even at `m = 100k`. `leastSquares` has a real ~2Ã— win in a
+                          narrow corner (`m â‰ˆ 10k`, `n = 100â€¦200`, tall-and-thin) but ties
+                          (1.03â€“1.15Ã—) across the bulk of realistic shapes. Per the project's
+                          quality bar â€” "a 1.05Ã— speedup with `async`-virality cost is NOT a win"
+                          â€” making the function `async` for every caller to capture one shape
+                          band's 2Ã— is not worth it. A future change that introduces a genuinely
                           async-friendly call site (e.g. a batched least-squares solver) can
                           revisit. `polyFit` / `leastSquares` therefore stay absent from `OpName` /
                           `thresholdByOp` in `parallel/src/ComputePool.ts`.
@@ -2707,8 +2705,8 @@ below are limited to operations that genuinely clear that bar.
                           _Aside._ The original deferral note assumed parallelism would win for
                           _wide_ systems (large `n`, where the inner `m` contraction is the long
                           dimension). The data inverts that intuition: the only regime where
-                          parallel beats sequential is _tall-and-thin_ (`m ≫ n`), because that
-                          is where `Aᵀ · A` (`n×m` × `m×n`) has enough work per output element
+                          parallel beats sequential is _tall-and-thin_ (`m â‰« n`), because that
+                          is where `Aáµ€ Â· A` (`nÃ—m` Ã— `mÃ—n`) has enough work per output element
                           to amortize the dispatch round-trip while still producing a small
                           enough result matrix that the worker pool returns quickly.
 
@@ -2723,26 +2721,26 @@ below are limited to operations that genuinely clear that bar.
 
 **High effort**
 
-- [x] Worker-distributed FFT — `parallelFFT` / `parallelIFFT` use a four-step
+- [x] Worker-distributed FFT â€” `parallelFFT` / `parallelIFFT` use a four-step
       (transpose) decomposition built on `fftBatch`.
-- [x] Unified f32 WebGPU path — **PURSUED AND SHIPPED** (2026-07-10..13; supersedes the old
+- [x] Unified f32 WebGPU path â€” **PURSUED AND SHIPPED** (2026-07-10..13; supersedes the old
       "not pursued" note). `@danielsimonjr/mathts-gpu` leaf + `enableGpu()` opt-in +
       `fuseUnaryChainAsync` (fused element-wise chains) + validated `gpuMatmul`. **Key finding:
-      the GPU LOSES to WASM (~1.9×) on memory-bound element-wise work and is f32 vs WASM's f64**,
+      the GPU LOSES to WASM (~1.9Ã—) on memory-bound element-wise work and is f32 vs WASM's f64**,
       so it is tried AFTER WASM and only wins on compute-bound work (matmul). The old
       `docs/roadmap/UNIFIED_WEBGPU_PATH.md` research sketch is superseded by
       `docs/superpowers/specs/2026-07-10-webgpu-acceleration-design.md`.
 
-## 🐞 Known Defects
+## ðŸž Known Defects
 
-### Fixed (2026-06-23) — and a retracted misdiagnosis
+### Fixed (2026-06-23) â€” and a retracted misdiagnosis
 
 > **Correction.** An earlier version of this section blamed a "typed-function
 > nested-dispatch bug" for breaking `polynomialRoot`'s cubic. **That diagnosis
 > was wrong.** typed-function was behaving correctly. Runtime instrumentation of
 > the _actual_ failing call (the rawRoots step `add(b, C, divide(Delta0, C))`,
 > where `C` is a complex cube root) showed `add` being called as
-> `add(number, Complex, Complex)` — and `add` had no matching signature. The
+> `add(number, Complex, Complex)` â€” and `add` had no matching signature. The
 > "value-dependent / nested-only" appearance was a red herring: `add(5184,5324,972)`
 > (3 numbers) succeeded via the number variadic; the throw came later at the
 > Complex `add`. It is **type-dependent, not re-entrant**.
@@ -2756,20 +2754,20 @@ below are limited to operations that genuinely clear that bar.
       Regression tests in `functions/tests/typed-variadic.test.ts`.
 
 - [x] **`polynomialRoot` cubic branch now works** (real, complex, and repeated
-      roots) — it was blocked solely by the `add`/`multiply` variadic gap above,
+      roots) â€” it was blocked solely by the `add`/`multiply` variadic gap above,
       not by `cbrt` or typed-function. `cbrt(Ccubed, allRoots)` with a _Complex_
       `Ccubed` (the only case polynomialRoot's cubic uses) works fine.
 
-- [x] **`math.solve` (CAS) now delegates degree-≤3 to `polynomialRoot`** instead
-      of carrying its own quadratic/cubic formulas — the Algebra solver is the
+- [x] **`math.solve` (CAS) now delegates degree-â‰¤3 to `polynomialRoot`** instead
+      of carrying its own quadratic/cubic formulas â€” the Algebra solver is the
       single source of closed-form roots; `solve` keeps coefficient extraction,
-      root cleaning, and the numeric fallback for degree ≥ 4 / transcendental.
+      root cleaning, and the numeric fallback for degree â‰¥ 4 / transcendental.
 
 - [x] **`cbrt(number, allRoots)` implemented 2026-07-05.** `cbrt(8, true)` returns
-      the three complex cube roots `[2, -1±i√3]`, `cbrt(8, false)` the principal root —
+      the three complex cube roots `[2, -1Â±iâˆš3]`, `cbrt(8, false)` the principal root â€”
       mathjs-15 parity, on both the programmatic (`typed/arithmetic`) and expression-language
       (`arithmetic/cbrt` factory) paths. Root cause: typed-function did not synthesize
-      `number, boolean` from a number→Complex conversion as the source comment assumed;
+      `number, boolean` from a numberâ†’Complex conversion as the source comment assumed;
       explicit `number, boolean` / `Complex, boolean` signatures added. Oracle-pinned
       (`gap-cbrt-allroots.test.ts`: roots cube back to input).
 
@@ -2779,50 +2777,50 @@ The defects below were all pre-existing; each is now resolved. The first two
 were surfaced while fixing the fresh-checkout test failures, the rest during
 the dependency-graph / architecture-docs audit.
 
-- [x] **`parallel` package never built `matrix.worker.js`** — `parallel`'s
+- [x] **`parallel` package never built `matrix.worker.js`** â€” `parallel`'s
       build was `tsup src/index.ts` only, so `src/matrix.worker.ts` was never
       emitted to `dist/`. `ParallelMatrix` resolved its worker as
-      `./matrix.worker.js` at runtime, which did not exist — the worker compute
+      `./matrix.worker.js` at runtime, which did not exist â€” the worker compute
       paths silently returned all-zeros. Caused 9 `tests/wasm/parallel-processing.test.ts`
-      failures. **Fixed:** a four-defect chain — missing tsup build entry, no
+      failures. **Fixed:** a four-defect chain â€” missing tsup build entry, no
       script resolver (`resolveMatrixWorkerScript`), ESM-incompatible
       `require('worker_threads')`, and browser-only event wiring in `WorkerPool`'s
-      Node branch — plus a shared-buffer-mutation bug and a queue-drain race.
+      Node branch â€” plus a shared-buffer-mutation bug and a queue-drain race.
       `parallel/package.json`, `parallel/src/{ParallelMatrix,WorkerPool,matrix.worker}.ts`.
-- [x] **JS SVD was wrong for non-square matrices** — `svdStep`'s Golub-Kahan
+- [x] **JS SVD was wrong for non-square matrices** â€” `svdStep`'s Golub-Kahan
       QR sweep assigned the unsigned magnitude `Math.sqrt(f*f + g*g)` to `e[k-1]`
       and `d[k]` where the algorithm requires the signed rotated values
       `cs*f - sn*g` / `cs2*f - sn2*g`, corrupting the bidiagonal sweep for any
-      non-square matrix (5×3 reconstruction error ~8.28). **Fixed** in
+      non-square matrix (5Ã—3 reconstruction error ~8.28). **Fixed** in
       `matrix/src/operations/svd.ts`.
-- [x] **All 7 import cycles eliminated** — the dependency-graph report flagged
+- [x] **All 7 import cycles eliminated** â€” the dependency-graph report flagged
       7 cycles (5 runtime, 2 type-only); the report now detects 0.
-  - `is ↔ map` / `object → is → map → customs → object` in both
+  - `is â†” map` / `object â†’ is â†’ map â†’ customs â†’ object` in both
     `functions/src/utils/` and `expression/src/utils/`: `isObjectWrappingMap`
     moved into `map.ts` next to the `ObjectWrappingMap` class, so `is.ts` no
-    longer imports `map.ts` — that single edge closed both cycles per package.
-  - `evaluate.ts → typed/index.ts → typed/cas.ts → evaluate.ts`: the
+    longer imports `map.ts` â€” that single edge closed both cycles per package.
+  - `evaluate.ts â†’ typed/index.ts â†’ typed/cas.ts â†’ evaluate.ts`: the
     `export * from './cas.js'` re-export moved from `typed/index.ts` to the
     package entry `functions/src/index.ts`. This also resolves the latent
-    incomplete-`mathScope` risk — `evaluate.ts` now loads strictly after
+    incomplete-`mathScope` risk â€” `evaluate.ts` now loads strictly after
     `typed/index.ts` is fully initialized.
-  - `DenseMatrix ↔ SparseMatrix`: `DenseMatrix` dropped its
+  - `DenseMatrix â†” SparseMatrix`: `DenseMatrix` dropped its
     `import type { SparseMatrix }`; `toSparse()` is typed as the `Matrix` base
     (the `SparseMatrix` subtype is still constructed lazily at runtime).
-  - `BackendManager ↔ config`: `OperationType` moved from `BackendManager.ts`
+  - `BackendManager â†” config`: `OperationType` moved from `BackendManager.ts`
     to `config.ts`; `config.ts` no longer imports `BackendManager`.
 
-- [x] **`tensor` and `autograd` failed `tsc --noEmit` — missing `workerpool`
-      path redirect** — surfaced 2026-05-22 while auditing the architecture docs.
+- [x] **`tensor` and `autograd` failed `tsc --noEmit` â€” missing `workerpool`
+      path redirect** â€” surfaced 2026-05-22 while auditing the architecture docs.
 
   **Symptom.** `npx tsc --noEmit` run in `tensor/` and in `autograd/` each
   report the same 7 errors; the other 8 TypeScript packages typecheck clean.
-  Both the package build (`tsup`) and the test suites still pass — only the
+  Both the package build (`tsup`) and the test suites still pass â€” only the
   standalone typecheck task fails. So this is a build-tooling defect, not a
   runtime bug.
 
   **Where.** All 7 errors are inside the _upstream_ `workerpool` npm
-  dependency (`node_modules/workerpool`, v10.0.1 — the unscoped package, which
+  dependency (`node_modules/workerpool`, v10.0.1 â€” the unscoped package, which
   is distinct from the fork `@danielsimonjr/mathts-workerpool` in
   `packages/workerpool`):
 
@@ -2833,22 +2831,22 @@ the dependency-graph / architecture-docs audit.
   node_modules/workerpool/src/core/Pool.ts(276,20)           TS7030  not all code paths return a value
   node_modules/workerpool/src/types/index.ts(259,39)         TS6133  'E' declared but never read
   node_modules/workerpool/src/types/worker-methods.ts(8,34)  TS6196  'ExecOptions' declared but never used
-  node_modules/workerpool/src/workers/worker.ts(137,28)      TS2769  postMessage — no overload matches
+  node_modules/workerpool/src/workers/worker.ts(137,28)      TS2769  postMessage â€” no overload matches
   ```
 
   These are upstream code-quality issues in `workerpool` itself, not MathTS
   bugs.
 
-  **Root cause.** Upstream `workerpool` v10.0.1 ships _raw `.ts` source_ — its
+  **Root cause.** Upstream `workerpool` v10.0.1 ships _raw `.ts` source_ â€” its
   `package.json` `exports` map points subpath `import`s straight at `src/*.ts`.
   `skipLibCheck` (which `tensor` and `autograd` both set) only suppresses
-  checking of `.d.ts` files — it does **not** skip raw `.ts` files in
-  `node_modules` — so `tsc` type-checks `workerpool`'s source and surfaces its
+  checking of `.d.ts` files â€” it does **not** skip raw `.ts` files in
+  `node_modules` â€” so `tsc` type-checks `workerpool`'s source and surfaces its
   errors. The transitive path that drags it in is
-  `autograd → tensor → matrix → parallel → workerpool`.
+  `autograd â†’ tensor â†’ matrix â†’ parallel â†’ workerpool`.
 
-  The four packages that reach `workerpool` _without_ this failure —
-  `parallel`, `matrix`, `functions`, `compat` — each carry a `tsconfig.json`
+  The four packages that reach `workerpool` _without_ this failure â€”
+  `parallel`, `matrix`, `functions`, `compat` â€” each carry a `tsconfig.json`
   `paths` redirect that points the `workerpool` specifier at the hand-written
   stub declaration `parallel/types/workerpool.d.ts`:
 
@@ -2859,8 +2857,8 @@ the dependency-graph / architecture-docs audit.
   `tensor/tsconfig.json` and `autograd/tsconfig.json` have no `paths` section
   at all, so they were simply missed.
 
-  **Fixed.** Added the `paths` entry —
-  `"workerpool": ["../parallel/types/workerpool.d.ts"]` — to
+  **Fixed.** Added the `paths` entry â€”
+  `"workerpool": ["../parallel/types/workerpool.d.ts"]` â€” to
   `tensor/tsconfig.json` and `autograd/tsconfig.json` (the exact form
   `matrix/tsconfig.json` already uses). Both packages now typecheck with
   **0 errors**, and their builds and test suites (tensor 16, autograd 9)
@@ -2869,34 +2867,34 @@ the dependency-graph / architecture-docs audit.
   **Longer-term option.** The stub is now referenced by six tsconfigs via a
   hand-copied relative path. Consider either (a) hoisting the redirect into
   `tsconfig.base.json` so packages without their own `paths` (`tensor`,
-  `autograd`, …) inherit it — note a child `paths` _replaces_ rather than
+  `autograd`, â€¦) inherit it â€” note a child `paths` _replaces_ rather than
   merges, so `parallel`/`matrix`/`functions`/`compat` keep their existing
   copies; or (b) shipping a real `.d.ts` from the forked
   `@danielsimonjr/mathts-workerpool` and routing all worker-pool imports
   through the scoped fork so the upstream raw-`.ts` package never enters the
   type graph.
 
-## 🔧 Typed-Layer Expansion (2026-05-22)
+## ðŸ”§ Typed-Layer Expansion (2026-05-22)
 
 The active `functions/src/typed/` dispatch layer has been expanded and several
 pre-existing correctness defects fixed.
 
 ### Done
 
-- [x] **`functions` typecheck — 599 → 0 errors.** Three-part fix:
-      (1) config — `functions/tsconfig.json` gained `"types": ["@webgpu/types",
+- [x] **`functions` typecheck â€” 599 â†’ 0 errors.** Three-part fix:
+      (1) config â€” `functions/tsconfig.json` gained `"types": ["@webgpu/types",
 "node"]` (its typecheck pulls in `matrix/src/backends/gpu/*` source) and
       `"lib": ["ES2023", "DOM"]`, and the `WasmModule` interface gained the four
-      computational-geometry exports — cleared ≈100; (2) ≈499 mechanical
+      computational-geometry exports â€” cleared â‰ˆ100; (2) â‰ˆ499 mechanical
       type-level fixes (`as` casts, generic args, narrowed `unknown`) across the
-      13 synced category directories — no runtime change; (3) 18 previously
+      13 synced category directories â€” no runtime change; (3) 18 previously
       internal interfaces exported from algebra/matrix/arithmetic/type so
       `factories/index.ts` re-exports can name them, resolving the resulting
       `TS4023` errors. All 11 TypeScript packages now typecheck at 0 errors.
 
-- [x] **Source-file test coverage 18.6 % → 27.0 %.** 42 new unit-test files
-      (+≈1,294 assertions) brought the suite from 114 → 156 files and tested
-      files from 90/485 → 131/485. Coverage focused on the genuinely active
+- [x] **Source-file test coverage 18.6 % â†’ 27.0 %.** 42 new unit-test files
+      (+â‰ˆ1,294 assertions) brought the suite from 114 â†’ 156 files and tested
+      files from 90/485 â†’ 131/485. Coverage focused on the genuinely active
       hand-written code (every AST node class in `expression`, the parser core,
       `Help`, the two error classes, `errorTransform`, the 13 utility modules
       including the sandbox-critical `customs` and all 40+ type guards in `is`),
@@ -2906,7 +2904,7 @@ pre-existing correctness defects fixed.
 - [x] **Variadic typed-function dispatch bug.** This repo's typed-function
       fork delivers `'...T'` rest args as a _single packed array_ (`fn(a, b,
 [c, d])`), not as JS spread. Impls declared with `(a, b, ...rest)` got
-      `rest = [[c, d]]` and produced wrong results — e.g. `add(1, 2, 3)`
+      `rest = [[c, d]]` and produced wrong results â€” e.g. `add(1, 2, 3)`
       returned the string `'33'` (number+array stringification), `multiply` /
       `min` / `max` / `hypot` identically broken. Fixed at the five sites in
       `typed/arithmetic.ts` and `typed/trigonometry.ts` by declaring `rest` as
@@ -2914,9 +2912,9 @@ pre-existing correctness defects fixed.
       `functions/tests/typed-variadic.test.ts` so the bug can't silently come
       back.
 
-- [x] **Bitwise category ported to the active `typed/` layer.** Seven ops —
+- [x] **Bitwise category ported to the active `typed/` layer.** Seven ops â€”
       `bitAnd`, `bitOr`, `bitXor`, `bitNot`, `leftShift`, `rightArithShift`,
-      `rightLogShift` — now dispatched via `mathTyped()` over `number /
+      `rightLogShift` â€” now dispatched via `mathTyped()` over `number /
 BigNumber / bigint / Int32Array`. BigNumber bitwise reimplemented through
       native `bigint` (the synced helper depends on decimal.js internals
       mathts-core does not expose); non-integer / NaN / Infinity throws
@@ -2928,8 +2926,8 @@ rightLogShift` methods returning `ParallelResult<Int32Array>`. New
       `bitwiseNotChunk` handlers ready for when an Int32-aware kernel registry
       lands. 41 tests.
 
-- [x] **Logical category ported to the active `typed/` layer.** Five ops —
-      `and`, `or`, `xor`, `not`, `nullish` — over `number / bigint / BigNumber /
+- [x] **Logical category ported to the active `typed/` layer.** Five ops â€”
+      `and`, `or`, `xor`, `not`, `nullish` â€” over `number / bigint / BigNumber /
 Complex / any`. `nullish` carries explicit `boolean,any` / `string,any` /
       `BigNumber,any` / `Complex,any` / `bigint,any` short-circuit signatures
       so typed-function does not coerce `false` or `''` through a different
@@ -2938,7 +2936,7 @@ Complex / any`. `nullish` carries explicit `boolean,any` / `string,any` /
 - [x] **`factories/index.ts` collision resolved.** Twelve names that the
       new typed/ modules now export (`bitAnd`, `bitOr`, `bitXor`, `bitNot`,
       `leftShift`, `rightArithShift`, `rightLogShift`, `and`, `or`, `xor`,
-      `not`, `nullish`) also existed as synced-factory exports — `export *`
+      `not`, `nullish`) also existed as synced-factory exports â€” `export *`
       through `src/index.ts` produced `TS2308` ambiguous re-export errors. The
       superseded factory entries are now module-private `const` declarations
       (factoryScope wiring preserved). `factories-leaf.test.ts` and
@@ -2946,20 +2944,20 @@ Complex / any`. `nullish` carries explicit `boolean,any` / `string,any` /
 
 - [x] **`matrix/tests/WasmLoader.test.ts` skipped-test cleanup.** The two
       `.skip`-ped tests asserted legacy-WASM-shaped exports (`multiplyDense`)
-      that this environment does not ship — only the AssemblyScript artifact
+      that this environment does not ship â€” only the AssemblyScript artifact
       at `assembly/build/mathts.wasm` is present, and it uses suffixed
       snake_case names. Replaced with one real conditional test that loads
       the AS artifact and asserts the universals (`mod.memory` is a
       `WebAssembly.Memory`, non-empty function table); skips dynamically if
       the artifact is missing so CI without `npm run build:wasm` is not
-      broken. 48 → 49 pass, 0 skipped.
+      broken. 48 â†’ 49 pass, 0 skipped.
 
-### Open follow-ups (deferred from this session — real but out of scope of the bug-fix slice)
+### Open follow-ups (deferred from this session â€” real but out of scope of the bug-fix slice)
 
-### Open follow-ups (closed in commit d6ea55c — 2026-05-22)
+### Open follow-ups (closed in commit d6ea55c â€” 2026-05-22)
 
 These are the three items deferred from the typed-layer expansion. All
-three landed in commit `d6ea55c` (three subagents in parallel, least →
+three landed in commit `d6ea55c` (three subagents in parallel, least â†’
 most complex). Kept here as a checklist of what was done.
 
 - [x] **(Sonnet, low) BigNumber API gap.** `expression/tests/utils-bignumber-formatter.test.ts`
@@ -2977,7 +2975,7 @@ most complex). Kept here as a checklist of what was done.
 
 - [x] **(Opus, medium) Int32Array-aware workerpool kernel slot.** The
       `packages/workerpool/src/worker.ts` kernel registry was Float64Array-
-      only — running bitwise math on doubles would silently corrupt the
+      only â€” running bitwise math on doubles would silently corrupt the
       upper bits, so the seven new `ComputePool.bit*` methods initially
       ran in-process. **Closed:** added three Int32-aware kernels
       (`bitwiseChunk`, `bitwiseScalarChunk`, `bitwiseNotChunk`) plus
@@ -2994,7 +2992,7 @@ most complex). Kept here as a checklist of what was done.
 - [x] **(Opus, high) AssemblyScript WASM ports of bitwise (and
       logical) ops, plus manifest regeneration.** Added bitwise kernels
       to the AssemblyScript module (`assembly/src/ops/
-bitwise.ts` — seven brand-new kernels, AS module had no bitwise
+bitwise.ts` â€” seven brand-new kernels, AS module had no bitwise
       ops before). Exposed via the existing WasmModule interfaces in
       `functions/src/wasm/WasmLoader.ts`,
       `matrix/src/backends/WasmLoader.ts`, and
@@ -3005,13 +3003,13 @@ bitwise.ts` — seven brand-new kernels, AS module had no bitwise
       `functions/tests/security/wasm-integrity.test.ts` still pins the
       new hashes (5/5 pass). Wired the WASM path into
       `typed/bitwise.ts` as a third dispatch tier: WASM (above
-      `WASM_BITWISE_THRESHOLD = 65,536` elements) → ComputePool worker
-      → in-process. New bridge at
+      `WASM_BITWISE_THRESHOLD = 65,536` elements) â†’ ComputePool worker
+      â†’ in-process. New bridge at
       `functions/src/wasm/bitwise/wasm-bridge.ts` swallows WASM-load
       failures and falls through to ComputePool. 9 new tests in
       `functions/tests/wasm/typed-bitwise-wasm.test.ts`.
 
-## 🔧 Repo-wide Cleanup (2026-05-22)
+## ðŸ”§ Repo-wide Cleanup (2026-05-22)
 
 A full pass over the entire workspace (prettier reformatting across
 1700+ files, ESLint config tightening on synced dirs only, 38 active-
@@ -3023,7 +3021,7 @@ below.
 - [x] **ESLint `synced mathjs` override block.** Mirrors `strict: false`
       in `functions/tsconfig.json`: 22 stylistic rules downgrade to
       warnings under the synced category dirs (`functions/src/{arithmetic,
-algebra,bitwise,…}/`, `functions/src/wasm/{plain,matrix,…}/`,
+algebra,bitwise,â€¦}/`, `functions/src/wasm/{plain,matrix,â€¦}/`,
       `expression/src/utils/**`, `expression/src/transform/**`, the
       synced helpers at the root of `core/src/`, `core/src/bignumber/`,
       `core/src/function/`, `core/src/types/{bigint,bignumber,fraction,
@@ -3034,32 +3032,32 @@ number,matrix/,unit/}`). Active typed-function code stays strict.
       `prefer-spread` rewrites, `prefer-as-const` on three error classes.
 - [x] **`npx prettier --write .`** normalized formatting across 1500+
       TS / 120+ MD / 60+ JSON / 4 YAML / 1 shell / 1 HTML file. Purely
-      cosmetic — no semantic changes.
-- [x] **`core/src/type-guards/is.ts:313`** — literal `\!isMap(object)` (escaped
+      cosmetic â€” no semantic changes.
+- [x] **`core/src/type-guards/is.ts:313`** â€” literal `\!isMap(object)` (escaped
       exclamation) replaced with `!isMap(object)`. The escape was a
       paste/sync error that ESLint's parser refused.
-- [x] **`tools/benchmark/wasm/{matmul,elementwise}.bench.ts`** — calls
+- [x] **`tools/benchmark/wasm/{matmul,elementwise}.bench.ts`** â€” calls
       to `new DenseMatrix(data)` (old single-arg signature) against the
       current `(rows, cols, data?)` constructor failed with "Matrix
       dimensions must match" on every iteration. Both call sites fixed
       to pass `(rows, cols, data)`.
 - [x] **`expression/src/node/{ObjectNode,RangeNode,ParenthesisNode}.ts`**
-      had latent `_compile(_math: …)` signatures where the method body
+      had latent `_compile(_math: â€¦)` signatures where the method body
       referenced the un-prefixed `math` identifier. Surfaced once
       `--dts` typecheck ran cleanly. Renamed back to `math` in the
       signature; bodies are correct as written.
 - [x] **`npm run bench:wasm`** ran end-to-end. WASM column
-      populated: **1.3×–26.6× faster than JS** across matmul / dot /
+      populated: **1.3Ã—â€“26.6Ã— faster than JS** across matmul / dot /
       vecadd / det. _(The `bench:wasm` script and `tools/benchmark/wasm/`
       suite were since removed in the Rust scrub.)_
 - [x] **`npm run bench:parallel`** produces full per-op break-even
-      data. Only `matmul` (≥64-element matrices) and `spectrogram`
-      (≥65,536 samples) beat sequential in this container.
+      data. Only `matmul` (â‰¥64-element matrices) and `spectrogram`
+      (â‰¥65,536 samples) beat sequential in this container.
 
-### Open follow-ups (closed in commit 3979eb1 — real bugs surfaced this turn)
+### Open follow-ups (closed in commit 3979eb1 â€” real bugs surfaced this turn)
 
 All three landed in commit `3979eb1` (three subagents in parallel,
-least → most complex). Kept as a checklist of what was done.
+least â†’ most complex). Kept as a checklist of what was done.
 
 - [x] **(Sonnet, low) `matrix/src/backends/WasmLoader.ts` default-path
       was CWD-relative.** `getDefaultWasmPath()` returned
@@ -3076,11 +3074,11 @@ least → most complex). Kept as a checklist of what was done.
       polynomial-root cases never implemented.** `fm2 = f(-2)` was
       computed but never read; the rational-roots search only handled
       linear and quadratic. **Closed:** added 227 lines of new helpers
-      — `depressedCubicRoots(p, q)` (Cardano when Δ<0, trigonometric
-      Viète when Δ>0, arccos arg clamped to [-1,1]),
-      `solveCubicRadicals(A,B,C,D,fm2…f2)` (short-circuits on the five
+      â€” `depressedCubicRoots(p, q)` (Cardano when Î”<0, trigonometric
+      ViÃ¨te when Î”>0, arccos arg clamped to [-1,1]),
+      `solveCubicRadicals(A,B,C,D,fm2â€¦f2)` (short-circuits on the five
       pre-evaluated samples then falls back to depression + the new
-      cubic), `solveQuarticRadicals(A,B,C,D,E,fm2…f2)` (Ferrari via
+      cubic), `solveQuarticRadicals(A,B,C,D,E,fm2â€¦f2)` (Ferrari via
       resolvent cubic, same rational-root short-circuit). `_fm2` prefix
       dropped; `fm2` now read at 7 sites. 6 new tests in
       `functions/tests/cas/symbolic-core/cas.test.ts` cover the three-rational-roots
@@ -3089,11 +3087,11 @@ least → most complex). Kept as a checklist of what was done.
       and a two-real-two-complex quartic.
 
 - [x] **(Opus, high) `matrix/src/backends/WASMBackend` had an
-      allocator/export ABI mismatch — every standalone WASM bench threw.**
+      allocator/export ABI mismatch â€” every standalone WASM bench threw.**
       The backend mixed allocation ABIs and was loaded against the wrong
       artifact, so `module.__new is not a function` /
       `this.wasmModule.add is not a function` on every standalone bench.
-      **Closed (Option A — clean split).** `WASMBackend` rewritten as
+      **Closed (Option A â€” clean split).** `WASMBackend` rewritten as
       **AS-only**, owning its own
       AS instance, with an inline AS-managed Float64Array allocator
       (`__new(byteLength,1)` for buffer + `__new(12,5)` for the header)
@@ -3105,7 +3103,7 @@ least → most complex). Kept as a checklist of what was done.
       `tools/benchmark/e2e/` were switched to the rewritten AS
       `WASMBackend`, wired to the AS export names (`matrix_multiply` /
       `array_dot` / `matrix_add`). Bench summary now
-      shows **2.5–34× faster than JS** across matmul / dot / vecadd /
+      shows **2.5â€“34Ã— faster than JS** across matmul / dot / vecadd /
       det.
 
 > _Removed (2026-05-23, post-audit): the previously-pinned
@@ -3114,9 +3112,9 @@ least → most complex). Kept as a checklist of what was done.
 > already exist; the open part was a runtime constraint (no WebGPU
 > adapter in headless Node), not a backlog action. The related
 > backlog item is the new "browser smoke test" entry under
-> 🎯 Open Actions at the top of this file._
+> ðŸŽ¯ Open Actions at the top of this file._
 
-## 🔧 CDG-driven Coverage Push (2026-05-23)
+## ðŸ”§ CDG-driven Coverage Push (2026-05-23)
 
 Ran `tools/create-dependency-graph/` (CDG) to identify untested
 active source files and addressed every actionable finding.
@@ -3165,9 +3163,9 @@ pursued`** with measured evidence (see also the existing
       `tools/benchmark/parallel/regression-probe.ts` checked in;
       8 new tests in `functions/tests/numeric/elementwise-and-fitting/typed-regression.test.ts`.
 
-- [x] **+12 active files moved from untested → tested** at commit
-      `122c590`. Source-file coverage **27.5% → 29.9%** (135/491 →
-      **147/491**); test-file count **165 → 176**. Test files
+- [x] **+12 active files moved from untested â†’ tested** at commit
+      `122c590`. Source-file coverage **27.5% â†’ 29.9%** (135/491 â†’
+      **147/491**); test-file count **165 â†’ 176**. Test files
       created: - `expression/tests/parse.test.ts` (NEW, 101 tests across 24
       describe blocks covering literals, operators, precedence,
       function calls, assignments, blocks, arrays / objects /
@@ -3189,18 +3187,18 @@ The remaining 344 untested files in the CDG report are
 intentionally out of scope:
 
 - **325** synced mathjs files under
-  `functions/src/{arithmetic,algebra,bitwise,…}/` — tested via the
+  `functions/src/{arithmetic,algebra,bitwise,â€¦}/` â€” tested via the
   active `typed/` layer with which they share factory entry points.
-- **19** AssemblyScript sources under `assembly/src/` — tested via
+- **19** AssemblyScript sources under `assembly/src/` â€” tested via
   `npm run test:wasm:integration`; Vitest's `**/*.test.ts`
   discovery does not see them.
-- Synced `expression/src/{utils,transform}/` directories — same
+- Synced `expression/src/{utils,transform}/` directories â€” same
   reasoning as the synced functions code.
 
-### Newly surfaced — pinned for the next pass
+### Newly surfaced â€” pinned for the next pass
 
 - [x] **`matrix/src/backends/WasmLoader.allocateFloat64Array()` (lines
-      ~744–867) carried an allocator ABI mismatch.** `module.__new(byteLength, 2)`
+      ~744â€“867) carried an allocator ABI mismatch.** `module.__new(byteLength, 2)`
       (AS-specific) returned a flat-memory `.ptr` for callers that
       expected a raw-pointer ABI. `matrix/src/backends/wasm/fft-wasm.ts`
       inherited the bug. **Closed in commit b96b53a.** `WasmLoader` now
@@ -3215,7 +3213,7 @@ alloc.dataPtr` after each call (AS allocations may grow
       (new, 7) and `matrix/tests/wasm/fft-wasm.test.ts` (+2 for
       `backend: 'wasm'`) exercise the previously-dead bridge paths.
 
-- [x] **`npm run test:wasm:integration` — was 5 fails across 2
+- [x] **`npm run test:wasm:integration` â€” was 5 fails across 2
       files.** The cross-package WASM integration suite under
       `tests/wasm/` is invoked by a separate npm script that the
       standard `npx turbo test` graph does not cover. **Closed in
@@ -3223,13 +3221,13 @@ alloc.dataPtr` after each call (AS allocations may grow
       transitively closed by the parallel `WasmLoader` allocator-
       split and `WASMBackend` work landing in the shared tree. The
       remaining two were addressed directly:
-      `typescript-integration.test.ts` "Direct WASM Imports… AS
-      functions" — stale assertion against rolldown 1.0.0-rc.17
+      `typescript-integration.test.ts` "Direct WASM Importsâ€¦ AS
+      functions" â€” stale assertion against rolldown 1.0.0-rc.17
       (Vite 8.x) which cannot parse the top-level-await
       destructuring AS generates; `shouldSkip()` extended to catch
       `RolldownError` / `"Parse failure"` / `"Duplicated export"`
       with an inline note. "Performance Verification > large matrix
-      operations" — was `it.skip` pinning the WasmLoader hybrid
+      operations" â€” was `it.skip` pinning the WasmLoader hybrid
       bug; **unskipped after the bug was closed**, now passes.
       Suite is now **11 files, 224 passed, 0 failed, 0 skipped**
       (was 212 + 5 fail).
@@ -3258,7 +3256,7 @@ alloc.dataPtr` after each call (AS allocations may grow
       (`matrix_lu_decompose`, `matrix_qr_decompose`,
       `matrix_cholesky`, `matrix_inverse`, `matrix_determinant`),
       re-exported from `assembly/src/index.ts`, AS artifact rebuilt
-      (42,128 → 45,354 bytes, +3.2 KB). `WASMBackend.ts` dispatches
+      (42,128 â†’ 45,354 bytes, +3.2 KB). `WASMBackend.ts` dispatches
       to the AS exports first and falls back to JS only when the
       probe (`typeof mod.matrix_xxx === 'function'`) fails.
       WasmModule interface entries added to
@@ -3273,19 +3271,19 @@ alloc.dataPtr` after each call (AS allocations may grow
       the JS-reference precompute-into-`vBuf` pattern (same maths,
       different storage discipline).
 
-> _Moved to 🎯 Open Actions at the top of the file (2026-05-23,
+> _Moved to ðŸŽ¯ Open Actions at the top of the file (2026-05-23,
 > post-audit): the previously-pinned "browser smoke test for
 > WebGPU paths" and "Cut a release for [Unreleased] CHANGELOG"
 > items. Both are genuinely actionable; the rest of this section's
 > backlog was either decided-not-pursued or environmental._
 
-## 📋 Next Steps
+## ðŸ“‹ Next Steps
 
-### WASM Test Files (46 files, sorted by complexity) ✅ ALL COMPLETE
+### WASM Test Files (46 files, sorted by complexity) âœ… ALL COMPLETE
 
 All 46 test files created for src/wasm/ modules:
 
-#### Tier 1: Simple (< 300 lines) - 6 files ✅ COMPLETE
+#### Tier 1: Simple (< 300 lines) - 6 files âœ… COMPLETE
 
 - [x] arithmetic/logarithmic.ts (179 lines) - 36 tests
 - [x] bitwise/operations.ts (221 lines) - 29 tests
@@ -3294,7 +3292,7 @@ All 46 test files created for src/wasm/ modules:
 - [x] WasmLoader.ts (275 lines) - 6 tests
 - [x] logical/operations.ts (283 lines) - 38 tests
 
-#### Tier 2: Moderate (300-450 lines) - 12 files ✅ COMPLETE
+#### Tier 2: Moderate (300-450 lines) - 12 files âœ… COMPLETE
 
 - [x] algebra/sparse/utilities.ts (323 lines) - 15 tests
 - [x] MatrixWasmBridge.ts (323 lines) - 12 tests
@@ -3309,7 +3307,7 @@ All 46 test files created for src/wasm/ modules:
 - [x] utils/checks.ts (441 lines) - 60 tests
 - [x] relational/operations.ts (454 lines) - 50 tests
 
-#### Tier 3: Complex (450-600 lines) - 16 files ✅ COMPLETE
+#### Tier 3: Complex (450-600 lines) - 16 files âœ… COMPLETE
 
 - [x] matrix/broadcast.ts (486 lines) - placeholder (f64 functions)
 - [x] signal/fft.ts (487 lines) - placeholder (f64 functions)
@@ -3328,7 +3326,7 @@ All 46 test files created for src/wasm/ modules:
 - [x] algebra/polynomial.ts (604 lines) - 55 tests
 - [x] geometry/operations.ts (779 lines) - 50 tests
 
-#### Tier 4: Very Complex (600+ lines) - 12 files ✅ COMPLETE
+#### Tier 4: Very Complex (600+ lines) - 12 files âœ… COMPLETE
 
 - [x] numeric/rootfinding.ts (638 lines) - 35 tests
 - [x] statistics/basic.ts (650 lines) - placeholder (i32 functions)
@@ -3343,7 +3341,7 @@ All 46 test files created for src/wasm/ modules:
 - [x] numeric/interpolation.ts (930 lines) - 40 tests
 - [x] matrix/sparse.ts (1597 lines) - placeholder (i32/unchecked)
 
-### Test Files ✅ COMPLETE
+### Test Files âœ… COMPLETE
 
 - [x] **All test files now have TypeScript equivalents**
   - 349 JS files converted (all have .ts versions)
@@ -3352,20 +3350,20 @@ All 46 test files created for src/wasm/ modules:
 
 ### Low Priority
 
-- [x] **Convert embeddedDocs to TypeScript** (255 files) ✅ ALREADY COMPLETE
+- [x] **Convert embeddedDocs to TypeScript** (255 files) âœ… ALREADY COMPLETE
   - All 255 JS files have .ts equivalents (content identical, formatting differs)
   - TS index file (embeddedDocs.ts) imports from .ts extensions
-  - Simple string exports — no type annotations needed
+  - Simple string exports â€” no type annotations needed
 
 > _Removed (2026-05-23, post-audit): the "Keep duplicate JS/TS files
 > (418 files)" backlog item. `find functions/src -name '*.js' -not
--path '*/node_modules/*' | wc -l` returns 0 — the duplicate
+-path '*/node_modules/*' | wc -l` returns 0 â€” the duplicate
 > JS files are gone, so the concern is moot. There is nothing to
 > keep or remove._
 
 ### Performance
 
-- [x] **Performance optimization** ✅ COMPLETE
+- [x] **Performance optimization** âœ… COMPLETE
   - Profiled WASM module loading (cold: ~22ms, warm: ~0.01ms)
   - Added module caching with precompile() for ~4000x faster warm loads
   - Added streaming compilation for browsers (instantiateStreaming)
@@ -3374,7 +3372,7 @@ All 46 test files created for src/wasm/ modules:
   - SIMD operations already comprehensive (33 functions)
   - Small operations now use JS fallback to avoid copy overhead
 
-- [x] **Optimize parallel processing** ✅ COMPLETE
+- [x] **Optimize parallel processing** âœ… COMPLETE
   - Using local @danielsimonjr/workerpool (file:../workerpool)
   - Added worker pool prewarming for instant availability
   - Added global singleton pool to avoid recreation overhead
@@ -3382,25 +3380,25 @@ All 46 test files created for src/wasm/ modules:
   - Added performance metrics tracking
   - Added adaptive parallelization based on data size
 
-- [x] **Run WASM modules in parallel** ✅ COMPLETE
+- [x] **Run WASM modules in parallel** âœ… COMPLETE
   - Created ParallelWasm module combining WASM + multi-core
   - Implemented parallel dot product, sum, add operations
   - Uses SharedArrayBuffer for zero-copy data sharing
   - Automatic strategy selection: JS vs WASM vs Parallel-WASM
   - ParallelWasmThresholds for operation-specific parallelization
-  - Target achieved: WASM speedup × parallel speedup for large operations
+  - Target achieved: WASM speedup Ã— parallel speedup for large operations
 
 ### Documentation
 
-- [x] **Update main README with TypeScript/WASM status** — done in
+- [x] **Update main README with TypeScript/WASM status** â€” done in
       commit `c6514ed` (2026-05-23). README rewritten end-to-end:
-      three-tier dispatch (in-process JS → ComputePool worker →
+      three-tier dispatch (in-process JS â†’ ComputePool worker â†’
       WASM kernel), per-op thresholds from
       `bench:parallel`, WebGPU opt-in, build/test/lint/bench npm
       scripts, status summary (12/12 build, 19/19 test, 224/224
       WASM integration, SHA-384 5/5).
 
-- [x] **Add migration guide for users** — done in commit `c6514ed`
+- [x] **Add migration guide for users** â€” done in commit `c6514ed`
       (2026-05-23). New `docs/migration-guide.md` (356 lines)
       covers: drop-in `@danielsimonjr/mathts-compat` shim,
       switching to the typed-function API (scalar /
@@ -3412,7 +3410,7 @@ All 46 test files created for src/wasm/ modules:
       `WASM_BITWISE_THRESHOLD = 65,536`, type-checking and
       workbook + expression pointers.
 
-### CI/CD ✅ COMPLETE
+### CI/CD âœ… COMPLETE
 
 - [x] **Update CI/CD pipeline**
   - Added TypeScript type-checking job (`tsc --noEmit` + `test:types`)
@@ -3430,13 +3428,13 @@ All 46 test files created for src/wasm/ modules:
 
 ### Publishing / types debt
 
-- [x] ✅ **`workerpool` types — FIXED** (2026-07-13). Fork promises `types/` it never ships (no `prepare` for a `github:` dep). `@danielsimonjr/mathts-workerpool` now ships a canonical ambient decl; internal `paths` shims removed. Also deleted 516 stale generated `.d.ts` polluting `src/` and corrupting published types. Consumer compiles at `skipLibCheck:false` with 0 errors.
+- [x] âœ… **`workerpool` types â€” FIXED** (2026-07-13). Fork promises `types/` it never ships (no `prepare` for a `github:` dep). `@danielsimonjr/mathts-workerpool` now ships a canonical ambient decl; internal `paths` shims removed. Also deleted 516 stale generated `.d.ts` polluting `src/` and corrupting published types. Consumer compiles at `skipLibCheck:false` with 0 errors.
       `skipLibCheck: false` gets `TS7016` ("Could not find a declaration file for module
       'workerpool'") and `TS2665` (invalid module augmentation in `matrix/dist/index.d.ts`).
       Pre-existing, surfaced while verifying the WebGPU `.d.ts` fix; affects the published
       surface of `matrix` + `packages/workerpool`. Add a `declare module 'workerpool'` shim
       or ship real types for the fork.
-- [x] ✅ **Reconcile the optional-wasm mismatch — FIXED** (2026-09-25). Picked "the build
+- [x] âœ… **Reconcile the optional-wasm mismatch â€” FIXED** (2026-09-25). Picked "the build
       fails": both `matrix/scripts/copy-wasm.mjs` and `functions/scripts/copy-wasm.mjs` now
       `exit(1)` when the AssemblyScript wasm is missing. The warn-and-`exit(0)` also hid a
       RACE: `bun run build` had no edge from `matrix#build` to the AS build, so the copy ran

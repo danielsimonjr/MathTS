@@ -2,11 +2,9 @@
  * mathjs parity: std/variance default to 'unbiased' (sample, ÷(N-1)) and accept a
  * normalization argument. Regression for the compat stats-default gap.
  *
- * Since #1280, compat `std` and `variance` are the functions-package implementations (one
- * implementation, not a copy): they honour the dimension argument, the variadic form and
- * BigNumber data, and they rescale data whose squared deviations leave the range. Each result
- * that changed is pinned here against mathjs 15.2.0.
+ * Native MathTS rescales extreme data. Compat follows mathjs double arithmetic.
  */
+import { std as nativeStd } from '@danielsimonjr/mathts-functions';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { create, all } from '../../src/index.js';
@@ -43,7 +41,7 @@ describe('compat std/variance — mathjs defaults', () => {
   });
 });
 
-describe('#1280 compat std and variance are the functions implementations', () => {
+describe('#1280 compat and native statistics', () => {
   const EPS4 = 4 * Number.EPSILON;
   const rel = (a: number, b: number): number => (a === b ? 0 : Math.abs(a - b) / Math.abs(b));
   // The public overloads of std and variance do not name a compat matrix or a BigNumber matrix, but
@@ -61,8 +59,13 @@ describe('#1280 compat std and variance are the functions implementations', () =
   const mathjsVariance = mathjs.variance as unknown as (...a: unknown[]) => unknown;
   // mathjs 15.2.0 has the #1280 error for these two lists, so they pin the closed form.
   it('std of data with subnormal squared deviations (0 for 1e-170 before)', () => {
-    expect(rel(math.std([1e-160, 3e-160]) as number, Math.SQRT2 * 1e-160)).toBeLessThan(EPS4);
-    expect(rel(math.std([1e-170, 3e-170]) as number, Math.SQRT2 * 1e-170)).toBeLessThan(EPS4);
+    for (const data of [
+      [1e-160, 3e-160],
+      [1e-170, 3e-170],
+    ])
+      expect(math.std(data)).toBe(mathjs.std(data));
+    expect(rel(nativeStd([1e-160, 3e-160]) as number, Math.SQRT2 * 1e-160)).toBeLessThan(EPS4);
+    expect(rel(nativeStd([1e-170, 3e-170]) as number, Math.SQRT2 * 1e-170)).toBeLessThan(EPS4);
   });
   it('honours the dimension argument (1.707825127659933 before)', () => {
     const m = [
