@@ -85,3 +85,4 @@ export {
 export { assertInnerDimensions, sparseProduct, cscProduct } from './bridge/sparse-product.js';
 export * from './bridge/reduction-input.js';
 export { complexRows } from './bridge/complex-rows.js';
+export * from './vector-transform.js';

@@ -23,15 +23,7 @@ export function isMatrix(x: unknown): x is Matrix {
   return obj.constructor?.prototype?.isMatrix === true;
 }
 
-/** Check whether every array element is a primitive number. */
-export function isFlatNumberArray(arr: unknown[]): arr is number[] {
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] !== 'number') {
-      return false;
-    }
-  }
-  return true;
-}
+export { isFlatNumberArray } from '@danielsimonjr/mathts-matrix/internal';
 
 /** Check for an array of numeric rows. */
 export function isNumberRows(value: unknown): value is number[][] {

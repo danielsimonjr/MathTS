@@ -1,0 +1,4 @@
+### Changed
+
+- The statistics and functions packages share native reductions and descriptive measures through `@danielsimonjr/mathts-statistics-kernels`.
+- The compatibility package delegates MathJS 15.3.0 reductions and partition selection to the statistics package. Products preserve signed zero. Variance and standard deviation retain MathJS behavior at extreme magnitudes.

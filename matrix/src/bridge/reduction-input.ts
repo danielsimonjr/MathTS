@@ -315,3 +315,13 @@ export function accumulateScalars(
   });
   return { sum, num };
 }
+
+/** Check whether every array element is a primitive number. */
+export function isFlatNumberArray(arr: unknown[]): arr is number[] {
+  for (let i = 0; i < arr.length; i++) {
+    if (typeof arr[i] !== 'number') {
+      return false;
+    }
+  }
+  return true;
+}
