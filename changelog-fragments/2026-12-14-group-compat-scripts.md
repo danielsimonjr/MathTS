@@ -1,3 +1,0 @@
-### Changed
-
-- Group the 31 flat `compat/scripts` files into three folders: the batched `bun test` runner, its weights and the lcov merge into `compat/scripts/test-runner/`, the `gen-*` generators and their shared `generated-file.mjs` into `compat/scripts/generators/`, and the mathjs unit-suite oracle (runners, loader, register hook, reporter, inventory check and manifests) into `compat/scripts/oracle/`. Only relative paths, the compat `test` scripts, the CI commands and path text change, including the generator name in the headers of the generated files; no file is renamed and no script behaves differently (#2757 PR #21).

@@ -1,1 +1,0 @@
-- Matched MathJS BigNumber rounding validation, signed zero, and fresh-result identity for decimal places and significant digits.

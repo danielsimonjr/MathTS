@@ -1,1 +1,0 @@
-- Preserve the complete diagnostics of failed compatibility test batches in piped CI logs.
