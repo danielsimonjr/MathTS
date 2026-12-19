@@ -23,4 +23,6 @@ type KernelOptions = Omit<Options, 'SS' | 'DS' | 'SD' | 'Ss' | 'sS'> & {
   Ss?: Scalar;
   sS?: Scalar | false;
 };
+
+/** Matrix algorithm suite builder accepting full or kernel-narrowed algorithm options. */
 export type MatrixSuite = (options: Options | KernelOptions) => ReturnType<Suite>;
