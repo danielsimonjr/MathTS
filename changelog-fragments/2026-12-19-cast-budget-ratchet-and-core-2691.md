@@ -1,6 +1,6 @@
 ### Changed
 
-- Remove forced casts from core source and tests. Check source and test counts separately for each package in CI and before push (#2691).
+- Remove forced casts from core source and tests (#2691). CI and prepush enforce separate limits for each package so fewer test casts cannot hide new source casts.
 - Check the required AssemblyScript exports before the functions loader caches a WASM module.
 - Share matrix dispatch and unit conversion logic to keep the existing bundle size limits.
 - Preserve the mathjs error message for logarithms of negative bigints on Bun.
