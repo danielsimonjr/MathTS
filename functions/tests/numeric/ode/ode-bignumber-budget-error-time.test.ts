@@ -5,8 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import * as math from '../../../src/index.js';
 
-type Fn = (...a: unknown[]) => unknown;
-const mt = math as unknown as Record<string, Fn>;
+const mt = math;
 
 function messageOf(run: () => unknown): string {
   try {

@@ -119,17 +119,17 @@ describe('#1263 inputs with no axis, a datatype string and a dense datatype', ()
     const d = matrix([
       [1, 0],
       [0, 2],
-    ]) as unknown as { _datatype?: string };
+    ]) as { _datatype?: string };
     d._datatype = 'number';
-    expect((sparse(d) as unknown as { _datatype?: string })._datatype).toBe('number');
+    expect((sparse(d) as { _datatype?: string })._datatype).toBe('number');
   });
 
   it('the copy of a sparse matrix shares no array with its source', () => {
     const s = sparse([
       [1, 0],
       [0, 2],
-    ]) as unknown as BridgeSparseMatrix;
-    const c = sparse(s) as unknown as BridgeSparseMatrix;
+    ]) as BridgeSparseMatrix;
+    const c = sparse(s) as BridgeSparseMatrix;
     expect(c).not.toBe(s);
     expect(c._values).not.toBe(s._values);
     expect(c._index).not.toBe(s._index);

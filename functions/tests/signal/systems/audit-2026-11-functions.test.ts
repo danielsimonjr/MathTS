@@ -53,32 +53,28 @@ describe('seeded bootstrap results are unchanged by the O(n) rewrites', () => {
   const opts = { bootstrap: 200, bootstrapSeed: 123 };
 
   it('kolmogorovSmirnovTest', async () => {
-    const r = (await kolmogorovSmirnovTest(x, undefined, opts)) as unknown as {
-      pValueEmpirical: number;
-      bootstrapMean: number;
-    };
+    const r = await kolmogorovSmirnovTest(x, undefined, opts);
+    if (!('pValueEmpirical' in r && 'bootstrapMean' in r))
+      throw new Error('Missing bootstrap results');
     expect(r.pValueEmpirical).toBe(0.625);
     expect(r.bootstrapMean).toBe(0.7442822477617146);
   });
 
   it('shapiroWilkTest', async () => {
-    const r = (await shapiroWilkTest(x, opts)) as unknown as {
-      pValueEmpirical: number;
-      bootstrapMean: number;
-    };
+    const r = await shapiroWilkTest(x, opts);
+    if (!('pValueEmpirical' in r && 'bootstrapMean' in r))
+      throw new Error('Missing bootstrap results');
     expect(r.pValueEmpirical).toBe(0.81);
     expect(r.bootstrapMean).toBe(0.8764750223345699);
   });
 
   it('mannWhitneyTest (permutation by shuffled ranks)', async () => {
-    const r = (await mannWhitneyTest(x, y, opts)) as unknown as {
-      pValueEmpirical: number;
-      bootstrapMean: number;
-      bootstrapStd: number;
-    };
+    const r = await mannWhitneyTest(x, y, opts);
+    if (!('pValueEmpirical' in r && 'bootstrapMean' in r))
+      throw new Error('Missing bootstrap results');
     expect(r.pValueEmpirical).toBe(0.555);
     expect(r.bootstrapMean).toBe(304.2975);
-    expect(r.bootstrapStd).toBe(33.37329211936428);
+    expect(Reflect.get(r, 'bootstrapStd')).toBe(33.37329211936428);
   });
 });
 
@@ -278,7 +274,7 @@ describe('qr of a SparseMatrix', () => {
       [0, 6, 7],
     ];
     const A = matrix(rows, 'sparse');
-    const { Q, R } = qr(A) as unknown as {
+    const { Q, R } = qr(A) as {
       Q: { valueOf(): number[][]; storage(): string };
       R: { valueOf(): number[][]; storage(): string };
     };
@@ -306,7 +302,7 @@ describe('qr of a SparseMatrix', () => {
 // ---------------------------------------------------------------------------
 
 describe('combinations collection support', () => {
-  const combinations = typedCombinations as unknown as (n: unknown, k: unknown) => unknown;
+  const combinations = typedCombinations as (n: unknown, k: unknown) => unknown;
 
   it('maps over a collection of n or of k', () => {
     expect(combinations([4, 5, 6], 2)).toEqual([6, 10, 15]);
@@ -386,14 +382,15 @@ describe('spectrogram / periodogram preallocated outputs', () => {
 // Precise return types (type-checked by `tsc -p tsconfig.test.json`; no casts)
 // ---------------------------------------------------------------------------
 
+type CheckedNull<T extends false> = T extends false ? null : never;
 type IsAny<T> = 0 extends 1 & T ? true : false;
 type IsUnknown<T> = unknown extends T ? ([T] extends [undefined] ? false : true) : false;
 
 describe('solveODE / freqz / zpk2tf are precisely typed', () => {
   it('freqz returns FrequencyResponse', () => {
     const r: FrequencyResponse = freqz([1, 2], [1, 2, 3], 4);
-    const notAny: false = null as unknown as IsAny<typeof r>;
-    const notUnknown: false = null as unknown as IsUnknown<typeof r>;
+    const notAny: CheckedNull<IsAny<typeof r>> = null;
+    const notUnknown: CheckedNull<IsUnknown<typeof r>> = null;
     expect([notAny, notUnknown]).toEqual([null, null]);
     expect((r.w as number[]).length).toBe(4);
     expect((r.h as unknown[]).length).toBe(4);
@@ -414,7 +411,7 @@ describe('solveODE / freqz / zpk2tf are precisely typed', () => {
 
   it('solveODE returns SolveODESolution', () => {
     const sol: SolveODESolution = solveODE(() => [1], [0, 1], [0], { tol: 1e-8 });
-    const notAny: false = null as unknown as IsAny<typeof sol>;
+    const notAny: CheckedNull<IsAny<typeof sol>> = null;
     expect(notAny).toBeNull();
     expect(sol.t.length).toBeGreaterThan(1);
     expect(sol.y.length).toBe(sol.t.length);

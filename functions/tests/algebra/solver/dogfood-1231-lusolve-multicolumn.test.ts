@@ -14,7 +14,7 @@ import {
   fraction,
 } from '../../../src/factories/index.js';
 type DenseCtor = new (d: { data: unknown[][]; size: number[] }) => unknown;
-const DenseMatrix = (matrix([]) as object).constructor as unknown as DenseCtor;
+const DenseMatrix: DenseCtor = Reflect.get(matrix([]) as object, 'constructor');
 
 const lusolve = lusolveFn as (a: unknown, b: unknown) => unknown;
 const A = [

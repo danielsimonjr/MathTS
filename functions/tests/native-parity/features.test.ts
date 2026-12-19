@@ -1,3 +1,4 @@
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjsModule from 'mathjs';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
@@ -89,7 +90,7 @@ const nativeEval = (expr: string, scope?: Rec, options?: Rec): unknown =>
 const mathjsEval = (expr: string, scope?: Rec): unknown => f(M, 'evaluate')(expr, scope ?? {});
 /** A mathjs instance with a config, for the config checks. */
 const withConfig = (config: Rec): Rec =>
-  mathjsModule.create(mathjsModule.all, config) as unknown as Rec;
+  invokeMethod(mathjsModule, 'create', mathjsModule.all, config) as Rec;
 
 /** Run under a temporary process-wide native config, restoring it afterwards. */
 function underGlobalConfig<T>(overlay: Rec, fn: () => T): T {

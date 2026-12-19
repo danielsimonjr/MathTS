@@ -5,14 +5,12 @@
 import { describe, it, expect } from 'vitest';
 import * as math from '../../src/index.js';
 
-type Fn = (...a: unknown[]) => unknown;
-
-const equal = math.equal as unknown as Fn;
-const compare = math.compare as unknown as Fn;
-const larger = math.larger as unknown as Fn;
-const unit = math.unit as unknown as (...a: unknown[]) => unknown;
-const bignumber = math.bignumber as unknown as (x: unknown) => unknown;
-const complex = math.complex as unknown as (re: number, im?: number) => unknown;
+const equal = math.equal;
+const compare = math.compare;
+const larger = math.larger;
+const unit = math.unit as (...a: unknown[]) => unknown;
+const bignumber = math.bignumber as (x: unknown) => unknown;
+const complex = math.complex as (re: number, im?: number) => unknown;
 
 describe('Unit equality compares BigNumber values semantically', () => {
   it("equal(unit(bignumber(50),'cm'), unit(bignumber(0.5),'m')) is true", () => {
@@ -43,12 +41,12 @@ describe('Unit ordering rejects Complex-valued units', () => {
 });
 
 describe('Unit equality uses absolute SI (offset and prefixes)', () => {
-  const smaller = math.smaller as unknown as Fn;
-  const smallerEq = math.smallerEq as unknown as Fn;
-  const largerEq = math.largerEq as unknown as Fn;
-  const unequal = math.unequal as unknown as Fn;
-  const compareNatural = math.compareNatural as unknown as Fn;
-  const fraction = math.fraction as unknown as (...a: unknown[]) => unknown;
+  const smaller = math.smaller;
+  const smallerEq = math.smallerEq;
+  const largerEq = math.largerEq;
+  const unequal = math.unequal;
+  const compareNatural = math.compareNatural;
+  const fraction = math.fraction as (...a: unknown[]) => unknown;
 
   it('0 degC equals 32 degF and 273.15 K', () => {
     expect(equal(unit(0, 'degC'), unit(32, 'degF'))).toBe(true);
@@ -71,7 +69,7 @@ describe('Unit equality uses absolute SI (offset and prefixes)', () => {
   });
 
   it('0.1 m + 0.2 m equals 0.3 m (relTol of scalar equal)', () => {
-    const add = math.add as unknown as Fn;
+    const add = math.add;
     expect(equal(add(unit(0.1, 'm'), unit(0.2, 'm')), unit(0.3, 'm'))).toBe(true);
     expect(smallerEq(unit(0.3, 'm'), add(unit(0.1, 'm'), unit(0.2, 'm')))).toBe(true);
     expect(largerEq(unit(0.3, 'm'), add(unit(0.1, 'm'), unit(0.2, 'm')))).toBe(true);

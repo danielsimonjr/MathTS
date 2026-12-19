@@ -12,6 +12,7 @@
  * Skipped when no AS artifact is present.
  */
 
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { wasmLoader } from '../../src/wasm/WasmLoader.js';
 import {
@@ -104,7 +105,7 @@ describeIfAS('sort bridge — AssemblyScript managed dispatch (Phase 3b)', () =>
     const large = dupes(4 * N);
     const sample = (data: Float64Array): number => {
       const copy = Float64Array.from(data);
-      const wasm = getWasm() as unknown as RawWasm;
+      const wasm = invokeRuntime(getWasm) as RawWasm;
       const t0 = performance.now();
       const out = withAsF64(wasm, [copy], (mod, [h]) =>
         (mod['sort_f64'] as (d: number) => number)(h)

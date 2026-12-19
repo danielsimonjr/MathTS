@@ -25,14 +25,12 @@ it('returns the mathematical derivative shape and preserves each matrix storage'
           vector,
           point,
           options,
-        }) as unknown as DenseMatrix,
+        }),
         jac,
       ],
-      [
-        evaluate('hessian(scalar, point, 0.001)', { scalar, point }) as unknown as DenseMatrix,
-        hess,
-      ],
+      [evaluate('hessian(scalar, point, 0.001)', { scalar, point }), hess],
     ] as const) {
+      if (typeof result !== 'object' || result === null) throw new TypeError('Expected a matrix');
       expect(result.constructor).toBe(point.constructor);
       const values = result.toArray();
       expect(values).toHaveLength(target.length);

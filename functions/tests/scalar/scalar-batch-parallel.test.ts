@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createScalarBuilder,
@@ -178,7 +179,7 @@ describe('evaluateScalarPopulation', () => {
 
   it('refuses a timeout that would switch the guard off, before any work', async () => {
     const execute = vi.fn();
-    const pool = { execute } as unknown as Pick<WorkerPool, 'execute'>;
+    const pool = { execute };
     for (const timeoutMs of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
       await expect(
         evaluateScalarPopulation({
@@ -200,7 +201,7 @@ describe('evaluateScalarPopulation', () => {
       execute: vi.fn(async () => {
         throw new Error('Worker task timed out after 30000ms');
       }),
-    } as unknown as Pick<WorkerPool, 'execute'>;
+    };
     await expect(
       evaluateScalarPopulation({ ...options(column(SCALAR_PARALLEL_MIN_ROWS)), parallel: { pool } })
     ).rejects.toThrow(/timed out/);
@@ -214,9 +215,12 @@ describe('evaluateScalarPopulation', () => {
           rows: result.rows.map((row) => ({ ...row, values: row.values.slice(0, 3) })),
         };
       },
-    } as unknown as Pick<WorkerPool, 'execute'>;
+    };
     await expect(
-      evaluateScalarPopulation({ ...options(column(SCALAR_PARALLEL_MIN_ROWS)), parallel: { pool } })
+      invokeRuntime(evaluateScalarPopulation, {
+        ...options(column(SCALAR_PARALLEL_MIN_ROWS)),
+        parallel: { pool },
+      })
     ).rejects.toThrow(/3 values for 10000 rows/);
   });
 
@@ -226,9 +230,12 @@ describe('evaluateScalarPopulation', () => {
         const result = runScalarBatchTask(data as ScalarBatchTask);
         return { rows: result.rows.slice(1) };
       },
-    } as unknown as Pick<WorkerPool, 'execute'>;
+    };
     await expect(
-      evaluateScalarPopulation({ ...options(column(SCALAR_PARALLEL_MIN_ROWS)), parallel: { pool } })
+      invokeRuntime(evaluateScalarPopulation, {
+        ...options(column(SCALAR_PARALLEL_MIN_ROWS)),
+        parallel: { pool },
+      })
     ).rejects.toThrow(/no worker result/);
   });
 

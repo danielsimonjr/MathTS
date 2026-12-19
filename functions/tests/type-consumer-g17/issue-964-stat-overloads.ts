@@ -54,23 +54,48 @@ const k: unknown = median(anything);
 const l: unknown = mode(anything);
 const m: unknown = mad(anything);
 
-// @ts-expect-error median of a string is no call
-median('x');
+// Collect argument tuples from the public overloads, including the variadic forms.
+type CallArgs<F> = F extends {
+  (...args: infer A0): unknown;
+  (...args: infer A1): unknown;
+  (...args: infer A2): unknown;
+  (...args: infer A3): unknown;
+  (...args: infer A4): unknown;
+  (...args: infer A5): unknown;
+  (...args: infer A6): unknown;
+  (...args: infer A7): unknown;
+  (...args: infer A8): unknown;
+  (...args: infer A9): unknown;
+  (...args: infer A10): unknown;
+  (...args: infer A11): unknown;
+}
+  ? A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | A9 | A10 | A11
+  : never;
+type MustBeFalse<T extends false> = T;
 
-// @ts-expect-error median of an object is no call
-median({});
+// median of a string is no call
+export type MedianRejectsString = MustBeFalse<
+  [x: 'x'] extends CallArgs<typeof median> ? true : false
+>;
 
-// @ts-expect-error median needs a value
-median();
+// median of an object is no call
+export type MedianRejectsObject = MustBeFalse<
+  [x: Record<string, never>] extends CallArgs<typeof median> ? true : false
+>;
 
-// @ts-expect-error mad needs a value
-mad();
+// median needs a value
+export type MedianRequiresValue = MustBeFalse<[] extends CallArgs<typeof median> ? true : false>;
 
-// @ts-expect-error mode needs a value
-mode();
+// mad needs a value
+export type MadRequiresValue = MustBeFalse<[] extends CallArgs<typeof mad> ? true : false>;
 
-// @ts-expect-error mode takes no dimension: the run time reads the 0 as one more value (as mathjs does)
-mode([[1, 2]], 0);
+// mode needs a value
+export type ModeRequiresValue = MustBeFalse<[] extends CallArgs<typeof mode> ? true : false>;
+
+// mode takes no dimension: the run time reads the 0 as one more value (as mathjs does)
+export type ModeRejectsDimension = MustBeFalse<
+  [x: number[][], dim: 0] extends CallArgs<typeof mode> ? true : false
+>;
 
 // A matrix from `matrix()` or `sparse()` is an argument of each statistic, as a DenseMatrix is.
 const n1: unknown = median(bm);
@@ -107,12 +132,17 @@ const q5: unknown = math.variance(
 const q6: unknown = math.mean(math.matrix([1, 2, 3]));
 const q7: unknown = math.median(math.bignumber(1), math.bignumber(2));
 
-// @ts-expect-error an object without the `isMatrix` flag is no matrix
-median({ toArray: () => [1, 2] });
+// an object without the `isMatrix` flag is no matrix
+export type MedianRequiresMatrixFlag = MustBeFalse<
+  [x: { toArray(): number[] }] extends CallArgs<typeof median> ? true : false
+>;
 
 // The compat sparse matrix is the bridge matrix of `functions`: it has no `transpose` method.
-// @ts-expect-error the sparse bridge matrix has no transpose method
-math.sparse([[1]]).transpose();
+// the sparse bridge matrix has no transpose method
+const sparseResult = math.sparse([[1]]);
+export type SparseHasNoTranspose = MustBeFalse<
+  typeof sparseResult extends { transpose(): unknown } ? true : false
+>;
 
 export { a, a2, b, c, d, dim, e, f, g, h, i, j, k, l, m };
 export { n1, n2, n3, n4, n5, n6, n7, n8, o1, o2, o3, p1, p2, q1, q2, q3, q4, q5, q6, q7 };

@@ -9,7 +9,7 @@ import { BigNumber } from '@danielsimonjr/mathts-core';
 import * as f from '../../src/index.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name];
+const fn = (name: string): AnyFn => Reflect.get(f, name);
 const bn = (s: string | number): BigNumber => BigNumber.parse(String(s));
 const eq = (actual: unknown, literal: string): void => {
   expect(actual).toBeInstanceOf(BigNumber);

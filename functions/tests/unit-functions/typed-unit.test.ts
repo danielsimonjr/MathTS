@@ -5,6 +5,7 @@
  * @module @danielsimonjr/mathts-functions/tests/typed-unit
  */
 
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { Unit, DimensionMismatchError } from '@danielsimonjr/mathts-core';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
@@ -67,7 +68,7 @@ describe('typed to(value, target)', () => {
 
   it('dispatch error on bad argument types (string, number)', () => {
     // mathTyped should refuse a signature it doesn't have.
-    expect(() => (to as unknown as (...args: unknown[]) => UnitInstance)('5', 1)).toThrow();
+    expect(() => invokeRuntime(to, '5', 1)).toThrow();
   });
 
   it('result of converted Unit is itself convertible', () => {
@@ -102,6 +103,6 @@ describe('typed toBest(value)', () => {
   });
 
   it('refuses non-Unit arguments via typed-function dispatch', () => {
-    expect(() => (toBest as unknown as (x: unknown) => UnitInstance)(5)).toThrow();
+    expect(() => invokeRuntime(toBest, 5)).toThrow();
   });
 });

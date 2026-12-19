@@ -1,3 +1,4 @@
+import { invokeMethod } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { evaluate, compile, parse, parser, reviver, isNode } from '../../src/index.js';
@@ -37,16 +38,16 @@ describe('rawArgs on a scope function', () => {
 
   it('the nodes evaluate in the scope (a lazy argument)', () => {
     const lazyOr = rawFunction((args, _math, scope) => {
-      const [a, b] = args as unknown as Array<{ evaluate(s: unknown): unknown }>;
-      return a.evaluate(scope) || b.evaluate(scope);
+      const [a, b] = args;
+      return invokeMethod(a, 'evaluate', scope) || invokeMethod(b, 'evaluate', scope);
     });
     expect(evaluate('lazyOr(x, undefinedName)', { lazyOr, x: 7 })).toBe(7);
   });
 
   it('sees the parameters of an enclosing expression function', () => {
     const show = rawFunction((args, _math, scope) => {
-      const node = args[0] as unknown as { evaluate(s: unknown): unknown };
-      return node.evaluate(scope);
+      const node = args[0];
+      return invokeMethod(node, 'evaluate', scope);
     });
     const scope: Record<string, unknown> = { show };
     evaluate('g(x) = show(x + 1)', scope, { unsafe: true });

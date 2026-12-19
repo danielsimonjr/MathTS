@@ -134,7 +134,7 @@ export function legacyRosenbrockSolve(
   } else {
     const f0 = f(t, y) as number[];
     const d0 = _rmsNorm(y);
-    const d1 = _rmsNorm(Array.isArray(f0) ? f0 : [f0 as unknown as number]);
+    const d1 = _rmsNorm(Array.isArray(f0) ? f0 : [f0]);
     h = dir * Math.min(d0 < 1e-5 || d1 < 1e-5 ? 1e-6 : 0.01 * (d0 / d1), span);
   }
 
@@ -280,7 +280,7 @@ export function legacyRodasSolve(
   } else {
     const f0 = f(t, y) as number[];
     const d0 = _rmsNorm(y);
-    const d1 = _rmsNorm(Array.isArray(f0) ? f0 : [f0 as unknown as number]);
+    const d1 = _rmsNorm(Array.isArray(f0) ? f0 : [f0]);
     h = dir * Math.min(d0 < 1e-5 || d1 < 1e-5 ? 1e-6 : 0.01 * (d0 / d1), span);
   }
 
