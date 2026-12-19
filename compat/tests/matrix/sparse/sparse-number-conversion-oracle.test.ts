@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -18,7 +19,7 @@ it('stores numbers for explicit number sparse matrices built with BigNumber data
   const named = compat.sparse([[compat.bignumber(text), compat.bignumber(0)]], 'number');
   const instance = shim.sparse([[shim.bignumber(text), shim.bignumber(0)]], 'number');
   for (const result of [named, instance]) {
-    const matrix = result as unknown as { get(index: number[]): unknown };
+    const matrix = requireMembers<{ get(index: number[]): unknown }>(result, 'get');
     expect([matrix.get([0, 0]), matrix.get([0, 1])]).toEqual(expectedEntries);
   }
 });

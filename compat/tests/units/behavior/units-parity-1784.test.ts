@@ -3,6 +3,7 @@
  * the `Ah` unit, `Unit.parse` grammar, valueless multiply/divide, `createUnitSingle` aliases,
  * `Unit.isValidAlpha` overrides, SyntaxError from `unit()`, VA/VAR, and complex magnitudes.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import * as mathjs from 'mathjs';
 import { describe, it, expect } from 'vitest';
 import { create, all, Unit as namedUnit } from '../../../src/index.js';
@@ -31,15 +32,15 @@ type UnitClass = {
 
 describe('#1784 compat unit parity', () => {
   const math = create(all);
-  const Unit = math.Unit as unknown as UnitClass;
+  const Unit = requireMembers<UnitClass>(math.Unit, 'parse');
   const evaluate = (expr: string): UnitValue => math.evaluate(expr) as UnitValue;
 
   it('to broadcasts over Array and Matrix', () => {
-    const converted = math.to([math.unit('1 m'), math.unit('2 m')], 'cm') as unknown as UnitValue[];
+    const converted = math.to([math.unit('1 m'), math.unit('2 m')], 'cm') as UnitValue[];
     expect(converted.map((u) => u.toString())).toEqual(['100 cm', '200 cm']);
-    const matrix = math.to(math.matrix([math.unit('1 m')]), 'cm') as unknown as {
+    const matrix = requireMembers<{
       toArray(): UnitValue[];
-    };
+    }>(math.to(math.matrix([math.unit('1 m')]), 'cm'), 'toArray');
     expect(matrix.toArray()[0].toString()).toBe('100 cm');
     expect((math.to(math.unit('1 m'), 'cm') as UnitValue).toString()).toBe('100 cm');
   });
@@ -61,7 +62,7 @@ describe('#1784 compat unit parity', () => {
   });
 
   it('matches MathJS Unit errors without new', () => {
-    const oracleUnit = (mathjs as unknown as { Unit: UnitClass }).Unit;
+    const oracleUnit = requireMembers<{ Unit: UnitClass }>(mathjs, 'Unit').Unit;
     const diagnostic = (Ctor: UnitClass) => {
       try {
         Ctor(2, 'inch');
@@ -74,7 +75,7 @@ describe('#1784 compat unit parity', () => {
     const expected = diagnostic(oracleUnit);
     expect(expected).toEqual([Error, 'Constructor must be called with the new operator']);
     expect(diagnostic(Unit)).toEqual(expected);
-    expect(diagnostic(namedUnit as unknown as UnitClass)).toEqual(expected);
+    expect(diagnostic(requireMembers<UnitClass>(namedUnit, 'parse'))).toEqual(expected);
     expect(new Unit(2, 'inch').toString()).toBe('2 inch');
   });
 
@@ -126,7 +127,7 @@ describe('#1784 compat unit parity', () => {
 
   it('createUnitSingle can define aliases that only native core ships', () => {
     const own = create(all);
-    const OwnUnit = own.Unit as unknown as UnitClass;
+    const OwnUnit = requireMembers<UnitClass>(own.Unit, 'parse');
     OwnUnit.createUnitSingle('knot', {
       definition: '0.51444444 m/s',
       aliases: ['knots', 'kts', 'kt'],
@@ -140,7 +141,7 @@ describe('#1784 compat unit parity', () => {
 
   it('an assigned Unit.isValidAlpha reaches createUnit and parse', () => {
     const own = create(all);
-    const OwnUnit = own.Unit as unknown as UnitClass;
+    const OwnUnit = requireMembers<UnitClass>(own.Unit, 'parse');
     const original = OwnUnit.isValidAlpha;
     OwnUnit.isValidAlpha = (c: string) => original(c) || c.toUpperCase() !== c.toLowerCase();
     OwnUnit.createUnit({ vteřiny: '1 s' });

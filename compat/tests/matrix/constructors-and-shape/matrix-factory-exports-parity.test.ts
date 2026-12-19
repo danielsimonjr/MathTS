@@ -1,3 +1,4 @@
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import { atan2Dependencies, create, matrixDependencies } from '../../../src/index.js';
@@ -24,8 +25,8 @@ describe('native matrix factory bundles', () => {
         [1, 0],
         [0, 2],
       ];
-      const actualMatrix = actual.matrix as unknown as MatrixCall;
-      const expectedMatrix = expected.matrix as unknown as MatrixCall;
+      const actualMatrix = runtimeFunction<MatrixCall>(actual.matrix);
+      const expectedMatrix = runtimeFunction<MatrixCall>(expected.matrix);
       const result = actualMatrix(data, format, 'number');
       const reference = expectedMatrix(data, format, 'number');
       expect(result.size()).toEqual(reference.size());

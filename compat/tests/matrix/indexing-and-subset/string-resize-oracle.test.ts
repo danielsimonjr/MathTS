@@ -1,3 +1,4 @@
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -26,7 +27,10 @@ it('matches string resizing and validation in named and instance calls', () => {
       }
     });
   }
-  const expected = outcomes(mathjs.resize as unknown as typeof compat.resize, mathjs.matrix([5]));
+  const expected = outcomes(
+    runtimeFunction<typeof compat.resize>(mathjs.resize),
+    mathjs.matrix([5])
+  );
   expect(outcomes(compat.resize, compat.matrix([5]))).toEqual(expected);
   expect(outcomes(instance.resize as typeof compat.resize, instance.matrix([5]))).toEqual(expected);
 });

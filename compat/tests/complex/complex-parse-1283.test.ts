@@ -2,10 +2,14 @@
  * #1283 through `complex(string)` of the compat instance: the string reader is `Complex.parse`
  * of core (grammar of the mathjs string parser).
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../src/index.js';
 
-const m = create(all) as unknown as { complex: (x: unknown) => { re: number; im: number } };
+const m = requireMembers<{ complex: (x: unknown) => { re: number; im: number } }>(
+  create(all),
+  'complex'
+);
 
 describe('compat complex(string) (#1283)', () => {
   it('reads an exponent in the real part', () => {

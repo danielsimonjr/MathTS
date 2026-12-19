@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -17,8 +18,10 @@ it('matches diag validation for empty array and matrix vectors', () => {
     );
   }
   const expected = outcomes(mathjs);
-  expect(outcomes(compat as unknown as typeof mathjs)).toEqual(expected);
-  expect(outcomes(compat.create(compat.all) as unknown as typeof mathjs)).toEqual(expected);
+  expect(outcomes(requireMembers<typeof mathjs>(compat, 'diag', 'matrix'))).toEqual(expected);
+  expect(
+    outcomes(requireMembers<typeof mathjs>(compat.create(compat.all), 'diag', 'matrix'))
+  ).toEqual(expected);
 });
 
 it('exposes the native-backed MathJS diagonal signatures', () => {

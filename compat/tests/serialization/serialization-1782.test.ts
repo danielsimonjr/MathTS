@@ -1,6 +1,7 @@
 /**
  * #1782 — JSON replacer/reviver round-trip for Parser, Chain, and Help.
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
@@ -67,7 +68,10 @@ describe('#1782 JSON serialization', () => {
   });
 
   it('rejects unsafe variable names and non-object inputs in Parser.fromJSON', () => {
-    const ParserCtor = math.Parser as unknown as { fromJSON: (input: unknown) => unknown };
+    const ParserCtor = requireMembers<{ fromJSON: (input: unknown) => unknown }>(
+      math.Parser,
+      'fromJSON'
+    );
     for (const bad of [null, undefined, 42, 'str', true, []]) {
       expect(() => ParserCtor.fromJSON(bad)).toThrow(TypeError);
     }
@@ -80,9 +84,9 @@ describe('#1782 JSON serialization', () => {
       getAllAsMap(): Map<string, unknown>;
       evaluate(expr: string): unknown;
     };
-    const oracleInstance = mathjs.create(mathjs.all) as unknown as {
+    const oracleInstance = requireMembers<{
       Parser: { fromJSON: (input: unknown) => JsonParser };
-    };
+    }>(mathjs.create(mathjs.all), 'Parser');
     const OracleParser = oracleInstance.Parser;
     const outcome = (run: () => unknown): string => {
       try {

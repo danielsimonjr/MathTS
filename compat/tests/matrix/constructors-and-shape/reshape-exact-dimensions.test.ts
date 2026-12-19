@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -28,9 +29,23 @@ function outcomes(api: ReshapeApi) {
 }
 
 it('keeps primitive reshape wildcards distinct from exact BigNumber dimensions', () => {
-  const expected = outcomes(mathjs as unknown as ReshapeApi);
-  expect(outcomes(compat as unknown as ReshapeApi)).toEqual(expected);
-  expect(outcomes(compat.create(compat.all) as unknown as ReshapeApi)).toEqual(expected);
+  const expected = outcomes(
+    requireMembers<ReshapeApi>(mathjs, 'reshape', 'matrix', 'sparse', 'bignumber')
+  );
+  expect(
+    outcomes(requireMembers<ReshapeApi>(compat, 'reshape', 'matrix', 'sparse', 'bignumber'))
+  ).toEqual(expected);
+  expect(
+    outcomes(
+      requireMembers<ReshapeApi>(
+        compat.create(compat.all),
+        'reshape',
+        'matrix',
+        'sparse',
+        'bignumber'
+      )
+    )
+  ).toEqual(expected);
   const config = { number: 'BigNumber' } as const;
   const oracle = mathjs.create(mathjs.all, config);
   const shim = compat.create(compat.all, config);
@@ -48,8 +63,10 @@ it('preserves BigNumber dimensions in selected and direct reshape factories', ()
     );
   const actual = compat.create(select(compat));
   const expected = mathjs.create(select(mathjs));
-  expect(outcomes(actual as unknown as ReshapeApi)).toEqual(
-    outcomes(expected as unknown as ReshapeApi)
+  expect(
+    outcomes(requireMembers<ReshapeApi>(actual, 'reshape', 'matrix', 'sparse', 'bignumber'))
+  ).toEqual(
+    outcomes(requireMembers<ReshapeApi>(expected, 'reshape', 'matrix', 'sparse', 'bignumber'))
   );
 
   const direct = (library: object, instance: object) =>
@@ -83,8 +100,28 @@ it('passes exact reshape dimensions to caller-supplied validators and matrix met
     }));
     return { arrayResult, calls, matrixResult: reshape(matrix, dims) };
   };
-  expect(run(compat, compat.create(compat.all) as unknown as ReshapeApi)).toEqual(
-    run(mathjs, mathjs.create(mathjs.all) as unknown as ReshapeApi)
+  expect(
+    run(
+      compat,
+      requireMembers<ReshapeApi>(
+        compat.create(compat.all),
+        'reshape',
+        'matrix',
+        'sparse',
+        'bignumber'
+      )
+    )
+  ).toEqual(
+    run(
+      mathjs,
+      requireMembers<ReshapeApi>(
+        mathjs.create(mathjs.all),
+        'reshape',
+        'matrix',
+        'sparse',
+        'bignumber'
+      )
+    )
   );
 });
 

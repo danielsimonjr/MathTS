@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -145,7 +146,7 @@ function renderCall(
     expect(oracleSignature(surface[name], args), name).toBe(expectedKey);
   }
   const result: unknown = Reflect.apply(surface[name], surface, args);
-  return show(surface as unknown as HarnessInstance, result);
+  return show(requireMembers<HarnessInstance>(surface, 'typeOf', 'format'), result);
 }
 
 it('returns the MathJS values for pinned examples through named and default bindings', async () => {

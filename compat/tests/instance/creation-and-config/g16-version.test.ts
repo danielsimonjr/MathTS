@@ -1,3 +1,4 @@
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
@@ -105,8 +106,8 @@ describe('G16: version is the emulated mathjs version (#1581)', () => {
     const compat = createCompat(compatAll, {});
     const helpOf = (help: (search: string) => unknown, name: string): string => String(help(name));
     for (const name of names) {
-      expect(helpOf(compat.help as unknown as (search: string) => unknown, name)).toBe(
-        helpOf(mathjs.help as unknown as (search: string) => unknown, name)
+      expect(helpOf(runtimeFunction(compat.help), name)).toBe(
+        helpOf(runtimeFunction(mathjs.help), name)
       );
     }
   });

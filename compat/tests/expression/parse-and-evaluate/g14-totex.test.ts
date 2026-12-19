@@ -6,12 +6,13 @@
  *
  * Expected values are the live mathjs 15.3.0 oracle output, byte for byte.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 
-const m = create(all) as unknown as {
+const m = requireMembers<{
   parse: (expr: string) => { toTex: () => string };
-};
+}>(create(all), 'parse');
 
 describe('G14: unit names in toTex (#1577)', () => {
   it('renders a valueless unit as \\mathrm{…}', () => {

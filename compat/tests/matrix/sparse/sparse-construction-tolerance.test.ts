@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { sparse as nativeSparse } from '@danielsimonjr/mathts-functions';
@@ -28,16 +29,22 @@ it('uses the MathJS instance tolerance only for explicit sparse construction', (
   const loose = { absTol: 0.1 };
   const shim = compat.create(compat.all, loose);
   const oracle = mathjs.create(mathjs.all, loose);
-  expect(sparseSnapshots(compat as unknown as SparseApi, data)).toEqual(
-    sparseSnapshots(mathjs as unknown as SparseApi, data)
+  expect(
+    sparseSnapshots(requireMembers<SparseApi>(compat, 'SparseMatrix', 'sparse', 'matrix'), data)
+  ).toEqual(
+    sparseSnapshots(requireMembers<SparseApi>(mathjs, 'SparseMatrix', 'sparse', 'matrix'), data)
   );
-  expect(sparseSnapshots(shim as unknown as SparseApi, data)).toEqual(
-    sparseSnapshots(oracle as unknown as SparseApi, data)
+  expect(
+    sparseSnapshots(requireMembers<SparseApi>(shim, 'SparseMatrix', 'sparse', 'matrix'), data)
+  ).toEqual(
+    sparseSnapshots(requireMembers<SparseApi>(oracle, 'SparseMatrix', 'sparse', 'matrix'), data)
   );
   shim.config(strict);
   oracle.config(strict);
-  expect(sparseSnapshots(shim as unknown as SparseApi, data)).toEqual(
-    sparseSnapshots(oracle as unknown as SparseApi, data)
+  expect(
+    sparseSnapshots(requireMembers<SparseApi>(shim, 'SparseMatrix', 'sparse', 'matrix'), data)
+  ).toEqual(
+    sparseSnapshots(requireMembers<SparseApi>(oracle, 'SparseMatrix', 'sparse', 'matrix'), data)
   );
   expect(shim.matrix(data, 'dense').toArray()).toEqual(data);
   expect(nativeSparse(data).toArray()).toEqual(data);
@@ -62,7 +69,7 @@ it('accepts named SparseMatrix inputs for empty, dense, sparse and CSC construct
     [3, 0],
   ];
   const csc = { values: [3, 2], index: [1, 0], ptr: [0, 1, 2], size: [2, 2], datatype: 'number' };
-  const oracle = mathjs as unknown as {
+  const oracle = requireMembers<{
     SparseMatrix: new (
       value?: unknown,
       datatype?: string
@@ -72,7 +79,7 @@ it('accepts named SparseMatrix inputs for empty, dense, sparse and CSC construct
       toArray(): unknown[];
     };
     DenseMatrix: new (data: number[][]) => unknown;
-  };
+  }>(mathjs, 'SparseMatrix', 'DenseMatrix');
   const pairs = [
     [new compat.SparseMatrix(), new oracle.SparseMatrix()],
     [new compat.SparseMatrix(null, 'number'), new oracle.SparseMatrix(null, 'number')],
