@@ -33,7 +33,6 @@ const asWasmPath = path.resolve(here, '../../../dist/wasm/mathts-as.wasm');
 const asAvailable = fs.existsSync(asWasmPath);
 
 /** The backend's private module slot (the AS instance exports, or null). */
-type ModuleSlot = { wasmModule: Record<string, unknown> | null };
 
 /**
  * Run `body` while counting calls to the named exports of `backend`'s AS
@@ -47,14 +46,13 @@ async function countAsCalls<T>(
   names: string[],
   body: () => T | Promise<T>
 ): Promise<{ result: T; counts: Record<string, number> }> {
-  const slot = backend as unknown as ModuleSlot;
-  const real = slot.wasmModule;
+  const real = backend['wasmModule'];
   const counts: Record<string, number> = {};
   for (const n of names) counts[n] = 0;
   if (!real) return { result: await body(), counts };
   const clone: Record<string, unknown> = {};
   for (const key of Object.getOwnPropertyNames(real)) {
-    const value = real[key];
+    const value: unknown = Reflect.get(real, key);
     if (names.includes(key) && typeof value === 'function') {
       const fn = value as (...a: unknown[]) => unknown;
       clone[key] = (...args: unknown[]) => {
@@ -65,11 +63,11 @@ async function countAsCalls<T>(
       clone[key] = value;
     }
   }
-  slot.wasmModule = clone;
+  Object.assign(backend, { wasmModule: clone });
   try {
     return { result: await body(), counts };
   } finally {
-    slot.wasmModule = real;
+    backend['wasmModule'] = real;
   }
 }
 
@@ -79,10 +77,10 @@ async function countAsCalls<T>(
  * module to be loaded, otherwise "no AS call" would hold vacuously.
  */
 async function expectJsOnly<T>(backend: WASMBackend, body: () => T): Promise<T> {
-  const mod = (backend as unknown as ModuleSlot).wasmModule;
+  const mod = backend['wasmModule'];
   expect(mod, 'AS module loaded (otherwise this check is vacuous)').not.toBeNull();
   const names = mod
-    ? Object.getOwnPropertyNames(mod).filter((k) => typeof mod[k] === 'function')
+    ? Object.getOwnPropertyNames(mod).filter((k) => typeof Reflect.get(mod, k) === 'function')
     : [];
   const { result, counts } = await countAsCalls(backend, names, body);
   expect(
@@ -128,7 +126,7 @@ describe('WASMBackend — live AS matmul kernel', () => {
   it.skipIf(!asAvailable)('loads the AS module and reports features', () => {
     expect(wasm.getFeatures()).not.toBeNull();
     expect(wasm.getConfig().minElements).toBe(0);
-    const mod = (wasm as unknown as ModuleSlot).wasmModule;
+    const mod = wasm['wasmModule'];
     expect(mod, 'AS module loaded (not the JS fallback)').not.toBeNull();
     expect(typeof mod?.matrix_multiply_simd_ptr).toBe('function');
     expect(typeof mod?.__new).toBe('function'); // AS managed runtime
@@ -485,13 +483,11 @@ describe('WASMBackend: abort text (#1019)', () => {
     async () => {
       const backend = new WASMBackend();
       await backend.initialize();
-      const wasm = (
-        backend as unknown as { wasmModule: Record<string, (...args: number[]) => number> | null }
-      ).wasmModule;
+      const wasm = backend['wasmModule'];
       expect(wasm).not.toBeNull();
       let abort: unknown;
       try {
-        wasm!.legendreP!(5e9, 0.5);
+        Reflect.get(wasm!, 'legendreP')(5e9, 0.5);
       } catch (error) {
         abort = error;
       }
@@ -503,7 +499,7 @@ describe('WASMBackend: abort text (#1019)', () => {
       expect(((abort as Error).cause as Error).message).toMatch(
         /^legendreP: order exceeds the supported maximum in src\/ops\/special\.ts:\d+:\d+$/
       );
-      expect(wasm!.legendreP!(2, 0.5)).toBeCloseTo(-0.125, 12);
+      expect(Reflect.get(wasm!, 'legendreP')(2, 0.5)).toBeCloseTo(-0.125, 12);
     }
   );
 });

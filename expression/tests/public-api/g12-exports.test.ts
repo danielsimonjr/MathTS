@@ -35,9 +35,11 @@ const NODE_CLASSES = [
 
 describe('G12 expression export surface (#1569, #1571)', () => {
   it('exports docs with every mathjs embedded-docs key (#1569)', () => {
-    const docs = (expression as unknown as Record<string, unknown>).docs;
+    const docs = expression.docs;
     expect(docs, 'docs must be exported from @danielsimonjr/mathts-expression').toBeDefined();
-    const mathjsKeys = Object.keys((mathjs as unknown as { docs: Record<string, unknown> }).docs);
+    const reference: unknown = Reflect.get(mathjs, 'docs');
+    if (!reference || typeof reference !== 'object') throw new Error('Expected mathjs docs');
+    const mathjsKeys = Object.keys(reference);
     const ours = new Set(Object.keys(docs as Record<string, unknown>));
     const missing = mathjsKeys.filter((k) => !ours.has(k));
     expect(missing, 'mathjs docs keys missing from expression docs').toEqual([]);
@@ -48,7 +50,7 @@ describe('G12 expression export surface (#1569, #1571)', () => {
   });
 
   it('exports the 16 Node classes (#1571)', () => {
-    const exp = expression as unknown as Record<string, unknown>;
+    const exp = expression;
     for (const name of NODE_CLASSES) {
       expect(typeof exp[name], `${name} must be exported as a class`).toBe('function');
       expect(
@@ -59,12 +61,7 @@ describe('G12 expression export surface (#1569, #1571)', () => {
   });
 
   it('the node classes construct and share one instanceof chain (#1571)', () => {
-    const { Node, ConstantNode, SymbolNode, ParenthesisNode } = expression as unknown as {
-      Node: abstract new (...args: never[]) => object;
-      ConstantNode: new (value: unknown) => object;
-      SymbolNode: new (name: string) => object;
-      ParenthesisNode: new (content: object) => { content: object };
-    };
+    const { Node, ConstantNode, SymbolNode, ParenthesisNode } = expression;
     const c = new ConstantNode(2.3);
     const s = new SymbolNode('x');
     const p = new ParenthesisNode(c);
@@ -75,14 +72,14 @@ describe('G12 expression export surface (#1569, #1571)', () => {
   });
 
   it('exports the Parser class (#1571)', () => {
-    const exp = expression as unknown as Record<string, unknown>;
+    const exp = expression;
     expect(typeof exp.Parser).toBe('function');
     const parser = new (exp.Parser as new () => { evaluate(expr: string): unknown })();
     expect(parser.evaluate('2 + 3')).toBe(5);
   });
 
   it('exports a real ResultSet class (#1567/#1571)', () => {
-    const exp = expression as unknown as Record<string, unknown>;
+    const exp = expression;
     expect(typeof exp.ResultSet).toBe('function');
     const ResultSet = exp.ResultSet as new (entries?: unknown[]) => {
       entries: unknown[];

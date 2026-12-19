@@ -21,8 +21,7 @@ export function compileInlineExpression(
 ) {
   // find an undefined symbol
   const symbol = expression.filter(function (node: unknown) {
-    const named = node as { name: string };
-    return isSymbolNode(node) && !(named.name in math) && !scope.has(named.name);
+    return isSymbolNode(node) && !(node.name in math) && !scope.has(node.name);
   })[0];
 
   if (!symbol) {

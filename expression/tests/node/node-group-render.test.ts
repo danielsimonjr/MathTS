@@ -1,6 +1,7 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
-import type { MathNode, StringOptions } from '../../src/node/Node.js';
+import type { MathNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
 import { createSymbolNode } from '../../src/node/SymbolNode.js';
 import { createOperatorNode } from '../../src/node/OperatorNode.js';
@@ -279,9 +280,7 @@ describe('AssignmentNode — name getter & validation', () => {
     expect(() => new AssignmentNode(s('a'), c(1), c(2))).toThrow('IndexNode expected as "index"');
   });
   it('throws when value is not a Node', () => {
-    expect(() => new AssignmentNode(s('a'), 42 as unknown as MathNode)).toThrow(
-      'Node expected as "value"'
-    );
+    expect(() => construct(AssignmentNode, s('a'), 42)).toThrow('Node expected as "value"');
   });
 });
 
@@ -418,7 +417,7 @@ describe('AccessorNode — rendering', () => {
     expect(new AccessorNode(s('a'), matIndex(2)).name).toBe('');
   });
   it('constructor validation', () => {
-    expect(() => new AccessorNode(42 as unknown as MathNode, dotIndex('x'))).toThrow(
+    expect(() => construct(AccessorNode, 42, dotIndex('x'))).toThrow(
       'Node expected for parameter "object"'
     );
     expect(() => new AccessorNode(s('a'), c(1))).toThrow(
@@ -474,7 +473,7 @@ describe('IndexNode — object property vs matrix index', () => {
   });
 
   it('constructor rejects non-Node dimensions', () => {
-    expect(() => new IndexNode([42 as unknown as MathNode])).toThrow(
+    expect(() => construct(IndexNode, [42])).toThrow(
       'Array containing Nodes expected for parameter "dimensions"'
     );
   });
@@ -613,13 +612,13 @@ describe('ConditionalNode — rendering', () => {
   });
 
   it('constructor validation', () => {
-    expect(() => new ConditionalNode(42 as unknown as MathNode, c(1), c(2))).toThrow(
+    expect(() => construct(ConditionalNode, 42, c(1), c(2))).toThrow(
       'Parameter condition must be a Node'
     );
-    expect(() => new ConditionalNode(c(1), 42 as unknown as MathNode, c(2))).toThrow(
+    expect(() => construct(ConditionalNode, c(1), 42, c(2))).toThrow(
       'Parameter trueExpr must be a Node'
     );
-    expect(() => new ConditionalNode(c(1), c(2), 42 as unknown as MathNode)).toThrow(
+    expect(() => construct(ConditionalNode, c(1), c(2), 42)).toThrow(
       'Parameter falseExpr must be a Node'
     );
   });
@@ -725,8 +724,8 @@ describe('Node base class — wrappers and helpers', () => {
   it('transform replaces a matching node', () => {
     const node = op('+', 'add', [s('x'), c(1)]);
     const replaced = node.transform((n: MathNode) => {
-      const nv = n as unknown as NodeView;
-      return nv.isSymbolNode && nv.name === 'x' ? c(10) : n;
+      const nv = n;
+      return 'isSymbolNode' in nv && nv.isSymbolNode && 'name' in nv && nv.name === 'x' ? c(10) : n;
     });
     expect(replaced.evaluate()).toBe(11);
   });
@@ -735,7 +734,7 @@ describe('Node base class — wrappers and helpers', () => {
     const node = op('+', 'add', [op('+', 'add', [s('x'), s('x')]), s('y')]);
     const xs = node.filter((n: MathNode) => {
       const nv = n as NodeView;
-      return !!(nv.isSymbolNode && nv.name === 'x');
+      return !!('isSymbolNode' in nv && nv.isSymbolNode && 'name' in nv && nv.name === 'x');
     });
     expect(xs.length).toBe(2);
   });
@@ -749,7 +748,7 @@ describe('Node base class — wrappers and helpers', () => {
 
   it('_ifNode error: map callback returning a non-Node throws', () => {
     const node = op('+', 'add', [s('a'), s('b')]);
-    expect(() => node.map(() => 'not a node' as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, () => 'not a node')).toThrow(
       'Callback function must return a Node'
     );
   });
@@ -763,7 +762,8 @@ describe('Node base class — wrappers and helpers', () => {
   });
 
   it('_getCustomString throws for an invalid handler type', () => {
-    expect(() => c(1).toString({ handler: 'bad' } as unknown as StringOptions)).toThrow(
+    const constant = c(1);
+    expect(() => invoke(constant.toString, constant, { handler: 'bad' })).toThrow(
       'Object or function expected as callback'
     );
   });

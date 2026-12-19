@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -60,25 +61,23 @@ describe('BlockNode - construction & identity', () => {
   });
 
   it('static name is BlockNode', () => {
-    expect((BlockNode as unknown as { name: string }).name).toBe('BlockNode');
+    expect(BlockNode.name).toBe('BlockNode');
   });
 
   it('throws when argument is not an array', () => {
-    expect(
-      () => new BlockNode({} as unknown as Array<{ node: MathNode; visible?: boolean }>)
-    ).toThrow('Array expected');
+    expect(() => construct(BlockNode, {})).toThrow('Array expected');
   });
 
   it('throws when a block has non-Node node property', () => {
-    expect(() => new BlockNode([{ node: 42 as unknown as MathNode, visible: true }])).toThrow(
+    expect(() => construct(BlockNode, [{ node: 42, visible: true }])).toThrow(
       'Property "node" must be a Node'
     );
   });
 
   it('throws when visible is not boolean', () => {
-    expect(
-      () => new BlockNode([{ node: makeConst(1), visible: 'yes' as unknown as boolean }])
-    ).toThrow('Property "visible" must be a boolean');
+    expect(() => construct(BlockNode, [{ node: makeConst(1), visible: 'yes' }])).toThrow(
+      'Property "visible" must be a boolean'
+    );
   });
 });
 
@@ -153,7 +152,7 @@ describe('BlockNode - map', () => {
 
   it('throws if callback returns non-Node', () => {
     const node = makeBlock([{ node: makeConst(1) }]);
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

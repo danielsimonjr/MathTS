@@ -119,9 +119,11 @@ describe('eig maxIterations validation (#1107)', () => {
   ];
   for (const bad of [NaN, null, 0, -1, 1.5, -Infinity, '5']) {
     it(`rejects ${String(bad)}`, () => {
-      const o = { maxIterations: bad } as unknown as { maxIterations: number };
-      expect(() => eig(I2, o)).toThrow(RangeError);
-      expect(() => eigvals(I2, o)).toThrow(/maxIterations must be a positive integer/);
+      const o = { maxIterations: bad };
+      expect(() => Reflect.apply(eig, undefined, [I2, o])).toThrow(RangeError);
+      expect(() => Reflect.apply(eigvals, undefined, [I2, o])).toThrow(
+        /maxIterations must be a positive integer/
+      );
     });
   }
   it('accepts undefined and a positive integer', () => {

@@ -112,7 +112,7 @@ function buildMapSlices(
         return _mapSlices(mat, dimNum, callback);
       }
     },
-  }) as unknown as TypedFunction;
+  }) as TypedFunction;
 }
 
 /**

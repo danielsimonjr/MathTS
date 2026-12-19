@@ -1,3 +1,4 @@
+import { fixtureNode } from '../helpers/fixture-node.js';
 import { describe, it, expect } from 'vitest';
 import { compile } from '../../src/compiler/compile.js';
 import type { MathNode } from '../../src/node/Node.js';
@@ -11,22 +12,22 @@ import type { MathNode } from '../../src/node/Node.js';
 const MATRIX_LITERALS = Symbol.for('mathts.expression.matrixLiterals');
 
 function constantNode(value: unknown): MathNode {
-  return { type: 'ConstantNode', isConstantNode: true, value } as unknown as MathNode;
+  return fixtureNode({ type: 'ConstantNode', isConstantNode: true, value });
 }
 
 function arrayNode(items: MathNode[]): MathNode {
-  return { type: 'ArrayNode', isArrayNode: true, items } as unknown as MathNode;
+  return fixtureNode({ type: 'ArrayNode', isArrayNode: true, items });
 }
 
 function functionNode(fnName: string, args: MathNode[]): MathNode {
-  const fn = { type: 'SymbolNode', isSymbolNode: true, name: fnName } as unknown as MathNode;
-  return {
+  const fn = { type: 'SymbolNode', isSymbolNode: true, name: fnName };
+  return fixtureNode({
     type: 'FunctionNode',
     isFunctionNode: true,
     fn,
     args,
     name: fnName,
-  } as unknown as MathNode;
+  });
 }
 
 function mathWith(on: boolean): { math: Record<string, unknown>; calls: unknown[][] } {

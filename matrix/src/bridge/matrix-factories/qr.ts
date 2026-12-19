@@ -53,6 +53,7 @@ interface SparseMatrix {
 }
 
 interface ZerosFunction {
+  (size: number[], format: ''): unknown[];
   (size: number[], format?: string): DenseMatrix;
 }
 
@@ -325,7 +326,7 @@ export const createQr = /* #__PURE__ */ factory(
     });
 
     // Attach _denseQRimpl to the typed function
-    (qrTyped as unknown as { _denseQRimpl: typeof _denseQRimpl })._denseQRimpl = _denseQRimpl;
+    Object.assign(qrTyped, { _denseQRimpl });
 
     return qrTyped;
 
@@ -427,7 +428,7 @@ export const createQr = /* #__PURE__ */ factory(
       // vars
       let i: number, j: number, k: number;
 
-      const w = zeros([rows], '') as unknown as unknown[];
+      const w = zeros([rows], '');
 
       let kStart = 0;
       const numberOps = getQrNumberOps();

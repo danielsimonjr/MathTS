@@ -17,7 +17,7 @@ import { BridgeSparseMatrix, sparseOfSize, sparseZeroFor } from './sparse-bridge
  */
 export function boxedOfNative(value: unknown): unknown {
   if (!isNativeMatrix(value)) return value;
-  const native = value as unknown as { rows: number; cols: number; toArray(): number[][] };
+  const native = value;
   const size = [native.rows, native.cols];
   const data = native.rows === 0 || native.cols === 0 ? [] : native.toArray();
   return isNativeSparseMatrix(value) ? sparseOfSize(data, size) : denseOfSize(data, size);

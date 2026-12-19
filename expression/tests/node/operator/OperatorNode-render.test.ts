@@ -1,3 +1,4 @@
+import { construct } from '../../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import type { MathNode } from '../../../src/node/Node.js';
 import { parse, OperatorNode, ConstantNode, SymbolNode } from '../../helpers/bootstrap.js';
@@ -34,19 +35,15 @@ describe('OperatorNode - constructor & identity', () => {
   });
 
   it('throws when op is not a string', () => {
-    expect(() => new OperatorNode(1 as unknown as string, 'f', [])).toThrow(
-      'string expected for parameter "op"'
-    );
+    expect(() => construct(OperatorNode, 1, 'f', [])).toThrow('string expected for parameter "op"');
   });
 
   it('throws when fn is not a string', () => {
-    expect(() => new OperatorNode('+', 1 as unknown as string, [])).toThrow(
-      'string expected for parameter "fn"'
-    );
+    expect(() => construct(OperatorNode, '+', 1, [])).toThrow('string expected for parameter "fn"');
   });
 
   it('throws when args contains non-Nodes', () => {
-    expect(() => new OperatorNode('+', 'add', [1 as unknown as MathNode])).toThrow(
+    expect(() => construct(OperatorNode, '+', 'add', [1])).toThrow(
       'Array containing Nodes expected for parameter "args"'
     );
   });

@@ -42,8 +42,7 @@ describe('WASM decompositions do not grow memory per call', () => {
     it(`${name}: no growth over 3,000 calls`, async () => {
       const backend = new WASMBackend();
       await backend.initialize();
-      const mod = (backend as unknown as { wasmModule: { memory: WebAssembly.Memory } | null })
-        .wasmModule;
+      const mod = backend['wasmModule'];
       expect(mod, 'the AS module loaded').not.toBeNull();
       for (let i = 0; i < 5; i++) await op(backend); // let the pools fill
       const before = mod!.memory.buffer.byteLength;

@@ -62,7 +62,7 @@ export function acceleratedInv<T>(a: unknown, factoryInv: (m: unknown) => T): T 
       }
       for (let i = 0; i < n; i++) inv[i][j] = x[i];
     }
-    return inv as unknown as T;
+    return inv as T;
   } catch {
     return factoryInv(a); // singular / any native failure → proven factory path
   }

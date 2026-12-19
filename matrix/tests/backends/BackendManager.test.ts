@@ -84,8 +84,13 @@ describe('BackendManager — construction & hints', () => {
   });
 
   it('setHints() merges new hints', () => {
-    mgr.setHints({ wasmThreshold: 7 });
-    expect(mgr.getHints().wasmThreshold).toBe(7);
+    const hints = backendRegistry.getHints();
+    try {
+      mgr.setHints({ wasmThreshold: 7 });
+      expect(mgr.getHints().wasmThreshold).toBe(7);
+    } finally {
+      backendRegistry.setHints(hints);
+    }
   });
 
   it('getHints() returns a fresh copy', () => {

@@ -94,7 +94,7 @@ export const createAccessorNode = /* #__PURE__ */ factory(
         }
 
         this.object = object;
-        this.index = index as unknown as IndexNodeChild;
+        this.index = index;
         this.optionalChaining = optionalChaining;
       }
 
@@ -103,7 +103,9 @@ export const createAccessorNode = /* #__PURE__ */ factory(
         if (this.index) {
           return this.index.isObjectProperty() ? (this.index.getObjectProperty() as string) : '';
         } else {
-          return (this.object as unknown as { name?: string }).name || '';
+          return 'name' in this.object && typeof this.object.name === 'string'
+            ? this.object.name
+            : '';
         }
       }
       static name = name;
@@ -135,9 +137,7 @@ export const createAccessorNode = /* #__PURE__ */ factory(
         const evalIndex = this.index._compile(math, argNames);
 
         const optionalChaining = this.optionalChaining;
-        const prevOptionalChaining =
-          isAccessorNode(this.object) &&
-          (this.object as unknown as { optionalChaining?: boolean }).optionalChaining;
+        const prevOptionalChaining = isAccessorNode(this.object) && this.object.optionalChaining;
 
         if (this.index.isObjectProperty()) {
           const prop = this.index.getObjectProperty();

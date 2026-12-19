@@ -1,3 +1,4 @@
+import { fixtureNode } from '../helpers/fixture-node.js';
 import { describe, it, expect } from 'vitest';
 import { compile } from '../../src/compiler/compile.js';
 import type { MathNode } from '../../src/node/Node.js';
@@ -8,19 +9,19 @@ import type { MathNode } from '../../src/node/Node.js';
  */
 
 function constantNode(value: unknown): MathNode {
-  return { type: 'ConstantNode', isConstantNode: true, value } as unknown as MathNode;
+  return fixtureNode({ type: 'ConstantNode', isConstantNode: true, value });
 }
 
 function symbolNode(name: string): MathNode {
-  return { type: 'SymbolNode', isSymbolNode: true, name } as unknown as MathNode;
+  return fixtureNode({ type: 'SymbolNode', isSymbolNode: true, name });
 }
 
 function operatorNode(op: string, fn: string, args: MathNode[]): MathNode {
-  return { type: 'OperatorNode', isOperatorNode: true, op, fn, args } as unknown as MathNode;
+  return fixtureNode({ type: 'OperatorNode', isOperatorNode: true, op, fn, args });
 }
 
 function functionNode(fnName: string, args: MathNode[]): MathNode {
-  return {
+  return fixtureNode({
     type: 'FunctionNode',
     isFunctionNode: true,
     fn: symbolNode(fnName),
@@ -28,62 +29,62 @@ function functionNode(fnName: string, args: MathNode[]): MathNode {
     get name() {
       return fnName;
     },
-  } as unknown as MathNode;
+  });
 }
 
 function parenthesisNode(content: MathNode): MathNode {
-  return { type: 'ParenthesisNode', isParenthesisNode: true, content } as unknown as MathNode;
+  return fixtureNode({ type: 'ParenthesisNode', isParenthesisNode: true, content });
 }
 
 function arrayNode(items: MathNode[]): MathNode {
-  return { type: 'ArrayNode', isArrayNode: true, items } as unknown as MathNode;
+  return fixtureNode({ type: 'ArrayNode', isArrayNode: true, items });
 }
 
 function assignmentNode(name: string, value: MathNode): MathNode {
-  return {
+  return fixtureNode({
     type: 'AssignmentNode',
     isAssignmentNode: true,
     object: symbolNode(name),
     value,
     name,
-  } as unknown as MathNode;
+  });
 }
 
 function blockNode(blocks: Array<{ node: MathNode; visible: boolean }>): MathNode {
-  return { type: 'BlockNode', isBlockNode: true, blocks } as unknown as MathNode;
+  return fixtureNode({ type: 'BlockNode', isBlockNode: true, blocks });
 }
 
 function conditionalNode(condition: MathNode, trueExpr: MathNode, falseExpr: MathNode): MathNode {
-  return {
+  return fixtureNode({
     type: 'ConditionalNode',
     isConditionalNode: true,
     condition,
     trueExpr,
     falseExpr,
-  } as unknown as MathNode;
+  });
 }
 
 function objectNode(properties: Record<string, MathNode>): MathNode {
-  return { type: 'ObjectNode', isObjectNode: true, properties } as unknown as MathNode;
+  return fixtureNode({ type: 'ObjectNode', isObjectNode: true, properties });
 }
 
 function relationalNode(conditionals: string[], params: MathNode[]): MathNode {
-  return {
+  return fixtureNode({
     type: 'RelationalNode',
     isRelationalNode: true,
     conditionals,
     params,
-  } as unknown as MathNode;
+  });
 }
 
 function functionAssignmentNode(name: string, params: string[], expr: MathNode): MathNode {
-  return {
+  return fixtureNode({
     type: 'FunctionAssignmentNode',
     isFunctionAssignmentNode: true,
     name,
     params,
     expr,
-  } as unknown as MathNode;
+  });
 }
 
 // Standard math scope for tests
@@ -535,8 +536,6 @@ describe('compile - CompiledExpression reuse', () => {
 describe('compile - error handling', () => {
   it('should throw for unknown node types', () => {
     const unknownNode = { type: 'UnknownNode' };
-    expect(() => compile(unknownNode as unknown as MathNode, mathScope)).toThrow(
-      'Unknown node type'
-    );
+    expect(() => compile(fixtureNode(unknownNode), mathScope)).toThrow('Unknown node type');
   });
 });

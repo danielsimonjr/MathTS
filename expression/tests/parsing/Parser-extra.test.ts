@@ -34,7 +34,7 @@ function buildParser(): ParserConstructor {
     }
     return evaluate(expr as string, plainScope);
   }
-  return createParserClass({ evaluate: parserEvaluate, parse }) as unknown as ParserConstructor;
+  return createParserClass({ evaluate: parserEvaluate, parse });
 }
 
 const ParserClass = buildParser();

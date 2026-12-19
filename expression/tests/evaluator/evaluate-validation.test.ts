@@ -1,3 +1,4 @@
+import { fixtureNode } from '../helpers/fixture-node.js';
 import { describe, it, expect } from 'vitest';
 import { createEvaluate, compileExpressionWithDeps } from '../../src/evaluator/evaluate.js';
 import type { MathNode } from '../../src/node/Node.js';
@@ -13,11 +14,10 @@ function constantNode(value: unknown) {
   return { type: 'ConstantNode', isConstantNode: true, value };
 }
 
-// The mock parsers return deliberately partial structural AST nodes (only the
-// flags/fields validateAst and compile read); this is the single cast to the
-// `(expr) => MathNode` parser type that createEvaluate/compileExpression take.
-const asParser = (parse: (expr: string) => Record<string, unknown>) =>
-  parse as unknown as (expr: string) => MathNode;
+const asParser =
+  (parse: (expr: string) => Record<string, unknown>) =>
+  (expr: string): MathNode =>
+    fixtureNode(parse(expr));
 
 const mathScope: Record<string, unknown> = {
   add: (a: number, b: number) => a + b,

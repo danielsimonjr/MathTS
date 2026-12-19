@@ -140,7 +140,7 @@ describe('mapSlices transform dim oracle', () => {
   it('non-numeric dim is left unchanged and surfaces the direct error', () => {
     const scope = new Map<string, unknown>([['badDim', 'nope']]);
     expect(() => evaluate('mapSlices([[1, 2], [3, 4]], badDim, sum)', scope)).toThrow();
-    expect(() => mapSlices(A, 'nope' as unknown as number, sum)).toThrow();
+    expect(() => mapSlices(A, 'nope', sum)).toThrow();
   });
 });
 
