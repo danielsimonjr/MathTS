@@ -17,12 +17,12 @@ afterAll(() => {
 /** A rename that fails `times` times with `code`, then renames for real. */
 function flakyRename(times: number, code: string): typeof renameSync {
   let left = times;
-  return ((from: string, to: string) => {
+  return (from, to) => {
     if (left-- > 0) {
       throw Object.assign(new Error(`${code}: operation not permitted, rename`), { code });
     }
     renameSync(from, to);
-  }) as typeof renameSync;
+  };
 }
 
 describe('writeFileAtomic', () => {
@@ -54,18 +54,18 @@ describe('writeFileAtomic', () => {
   it('does not retry an error that is not a lock (ENOENT)', () => {
     const file = join(dir, 'missing-dir', 'x.mtsw');
     let calls = 0;
-    const counting = ((from: string, to: string) => {
+    const counting: typeof renameSync = (from, to) => {
       calls++;
       return renameSync(from, to);
-    }) as typeof renameSync;
+    };
     expect(() => writeFileAtomic(file, 'x', { rename: counting, sleepMs: () => {} })).toThrow();
     expect(calls).toBe(0); // the temp write itself fails first
     const file2 = join(dir, 'enoent.mtsw');
     let n = 0;
-    const enoent = ((): void => {
+    const enoent = (): void => {
       n++;
       throw Object.assign(new Error('ENOENT'), { code: 'ENOENT' });
-    }) as unknown as typeof renameSync;
+    };
     expect(() => writeFileAtomic(file2, 'x', { rename: enoent, sleepMs: () => {} })).toThrow(
       /ENOENT/
     );

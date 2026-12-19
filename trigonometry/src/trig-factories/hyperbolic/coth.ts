@@ -2,6 +2,7 @@ import { factory, cothNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
   type BigNumberInstance as BigNumber,
+  type Decimal,
   type FactoryComplex as Complex,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
@@ -49,8 +50,7 @@ export const createCoth = /* #__PURE__ */ factory(
     return typed(name, {
       number: cothNumber,
       Complex: (x: Complex) => x.coth(),
-      BigNumber: (x: BigNumber): BigNumber =>
-        new BigNumber(1).div(x.tanh()) as unknown as BigNumber,
+      BigNumber: (x: BigNumber): Decimal => new BigNumber(1).div(x.tanh()),
     }) as TypedFunction;
   }
 );

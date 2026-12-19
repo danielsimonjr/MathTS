@@ -1,7 +1,6 @@
 import {
   type f64,
   type i64,
-  type ScalarOp,
   f64Binary,
   elementwiseNumber,
   denseBinaryArithmetic,
@@ -225,7 +224,7 @@ export const multiply = withBinaryScalarGuards(
     // through the binary `multiply`. See the variadic-add note above re: types and
     // the packed-array rest shape.
     'any, any, ...any': (a: unknown, b: unknown, rest: unknown[]): unknown => {
-      const op = multiply as unknown as (x: unknown, y: unknown) => unknown;
+      const op = multiply;
       let result = op(a, b);
       for (let i = 0; i < rest.length; i++) {
         result = op(result, rest[i]);
@@ -309,7 +308,7 @@ export const divide = mathTyped('divide', {
   'Array | DenseMatrix | SparseMatrix, Array | DenseMatrix | SparseMatrix': (
     a: unknown,
     b: unknown
-  ): unknown => (multiply as unknown as ScalarOp)(a, divideInverse()(b)),
+  ): unknown => multiply(a, divideInverse()(b)),
 });
 divideForNumberPath.fn = divide;
 
@@ -360,7 +359,7 @@ export const abs = mathTyped('abs', {
   Fraction: (a: Fraction): Fraction => a.abs(),
   BigNumber: (a: BigNumber): BigNumber => a.abs(),
   Dual: (a: Dual): Dual => a.abs(),
-  Unit: (a: Unit): Unit => asUnit(a).abs() as unknown as Unit,
+  Unit: (a: Unit): Unit => asUnit(a).abs(),
 
   // Float64Array abs (synchronous)
   Float64Array: (a: Float64Array): Float64Array => f64UnaryDispatched(a, 'abs', (x) => Math.abs(x)),

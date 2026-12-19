@@ -1,7 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
   createMatAlgo02xDS0,
   createMatAlgo09xS0Sf,
   createMatAlgo11xS0s,
@@ -29,7 +29,7 @@ export const createDotMultiply = /* #__PURE__ */ factory(
     const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
       typed,
       matrix,
-    });
+    }) as MatrixSuite;
 
     /**
      * Multiply two matrices element wise. The function accepts both matrices and
@@ -61,9 +61,9 @@ export const createDotMultiply = /* #__PURE__ */ factory(
       name,
       matrixAlgorithmSuite({
         elop: multiplyScalar,
-        SS: matAlgo09xS0Sf as unknown as AlgorithmFunction,
-        DS: matAlgo02xDS0 as unknown as AlgorithmFunction,
-        Ss: matAlgo11xS0s as unknown as AlgorithmFunction,
+        SS: matAlgo09xS0Sf,
+        DS: matAlgo02xDS0,
+        Ss: matAlgo11xS0s,
       })
     ) as TypedFunction;
   }

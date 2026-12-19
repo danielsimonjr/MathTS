@@ -1,7 +1,7 @@
+import type { MatrixSuite } from '../matrix-suite.js';
 import { factory, lcmNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
-  type AlgorithmFunction,
   createMatAlgo02xDS0,
   createMatAlgo06xS0S0,
   createMatAlgo11xS0s,
@@ -43,7 +43,7 @@ export const createLcm = /* #__PURE__ */ factory(
     const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
       typed,
       matrix,
-    });
+    }) as MatrixSuite;
 
     const lcmTypes = 'number | BigNumber | Fraction | Matrix | Array';
     const lcmManySignature: Record<string, (...args: unknown[]) => unknown> = {};
@@ -94,9 +94,9 @@ export const createLcm = /* #__PURE__ */ factory(
         'Fraction, Fraction': fractionLcm,
       },
       matrixAlgorithmSuite({
-        SS: matAlgo06xS0S0 as unknown as AlgorithmFunction,
-        DS: matAlgo02xDS0 as unknown as AlgorithmFunction,
-        Ss: matAlgo11xS0s as unknown as AlgorithmFunction,
+        SS: matAlgo06xS0S0,
+        DS: matAlgo02xDS0,
+        Ss: matAlgo11xS0s,
       }),
       lcmManySignature
     ) as TypedFunction;

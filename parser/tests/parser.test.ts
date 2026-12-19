@@ -9,30 +9,24 @@ import * as parser from '../src/index.js';
  * from what `expression` provides. The parser's behaviour itself is covered by
  * the expression package's own `parse`/`Parser` tests.
  */
-interface NodeFactory {
-  isFactory: boolean;
-  fn: string;
-  dependencies: unknown[];
-}
-
 describe('@danielsimonjr/mathts-parser re-export surface', () => {
   it('exposes the parse function factory', () => {
     expect(typeof parser.createParse).toBe('function');
-    expect((parser.createParse as unknown as NodeFactory).isFactory).toBe(true);
-    expect((parser.createParse as unknown as NodeFactory).fn).toBe('parse');
-    expect(Array.isArray((parser.createParse as unknown as NodeFactory).dependencies)).toBe(true);
+    expect(parser.createParse).toHaveProperty('isFactory', true);
+    expect(parser.createParse).toHaveProperty('fn', 'parse');
+    expect(parser.createParse).toHaveProperty('dependencies', expect.any(Array));
   });
 
   it('exposes the Parser class factory', () => {
     expect(typeof parser.createParserClass).toBe('function');
-    expect((parser.createParserClass as unknown as NodeFactory).isFactory).toBe(true);
-    expect((parser.createParserClass as unknown as NodeFactory).fn).toBe('Parser');
+    expect(parser.createParserClass).toHaveProperty('isFactory', true);
+    expect(parser.createParserClass).toHaveProperty('fn', 'Parser');
   });
 
   it('exposes the parser() instance factory', () => {
     expect(typeof parser.createParser).toBe('function');
-    expect((parser.createParser as unknown as NodeFactory).isFactory).toBe(true);
-    expect((parser.createParser as unknown as NodeFactory).fn).toBe('parser');
+    expect(parser.createParser).toHaveProperty('isFactory', true);
+    expect(parser.createParser).toHaveProperty('fn', 'parser');
   });
 
   it('exposes the AST node constructors the parser produces', () => {
@@ -56,7 +50,7 @@ describe('@danielsimonjr/mathts-parser re-export surface', () => {
     ];
     for (const f of nodeFactories) {
       expect(typeof f).toBe('function');
-      expect((f as unknown as NodeFactory).isFactory).toBe(true);
+      expect(f).toHaveProperty('isFactory', true);
     }
   });
 
