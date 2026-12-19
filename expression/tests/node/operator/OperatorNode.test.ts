@@ -1,3 +1,4 @@
+import { construct, invoke } from '../../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../../src/node/Node.js';
 import { createConstantNode } from '../../../src/node/ConstantNode.js';
@@ -48,9 +49,7 @@ describe('OperatorNode - construction & identity', () => {
   });
 
   it('has isNode = true', () => {
-    expect(
-      (makeOp('+', 'add', [makeConst(1), makeConst(2)]) as unknown as { isNode: boolean }).isNode
-    ).toBe(true);
+    expect(makeOp('+', 'add', [makeConst(1), makeConst(2)]).isNode).toBe(true);
   });
 
   it('implicit defaults to false', () => {
@@ -67,24 +66,21 @@ describe('OperatorNode - construction & identity', () => {
   });
 
   it('throws when op is not a string', () => {
-    expect(
-      () =>
-        new (OperatorNode as unknown as new (...args: unknown[]) => unknown)(42, 'add', [
-          makeConst(1),
-        ])
-    ).toThrow('string expected for parameter "op"');
+    expect(() => construct(OperatorNode, 42, 'add', [makeConst(1)])).toThrow(
+      'string expected for parameter "op"'
+    );
   });
 
   it('throws when fn is not a string', () => {
-    expect(() => new OperatorNode('+', 42 as unknown as string, [makeConst(1)])).toThrow(
+    expect(() => construct(OperatorNode, '+', 42, [makeConst(1)])).toThrow(
       'string expected for parameter "fn"'
     );
   });
 
   it('throws when args is not an array of Nodes', () => {
-    expect(
-      () => new OperatorNode('+', 'add', [42 as unknown as ReturnType<typeof makeConst>])
-    ).toThrow('Array containing Nodes expected');
+    expect(() => construct(OperatorNode, '+', 'add', [42])).toThrow(
+      'Array containing Nodes expected'
+    );
   });
 });
 
@@ -223,12 +219,12 @@ describe('OperatorNode - map', () => {
 
   it('throws TypeError when callback returns non-node', () => {
     const node = makeOp('+', 'add', [makeConst(1), makeConst(2)]);
-    expect(() =>
-      node.map((_child) => ({ notANode: true }) as unknown as ReturnType<typeof makeConst>)
-    ).toThrow(TypeError);
-    expect(() =>
-      node.map((_child) => ({ notANode: true }) as unknown as ReturnType<typeof makeConst>)
-    ).toThrow('Callback function must return a Node');
+    expect(() => invoke(node.map, node, (_child: unknown) => ({ notANode: true }))).toThrow(
+      TypeError
+    );
+    expect(() => invoke(node.map, node, (_child: unknown) => ({ notANode: true }))).toThrow(
+      'Callback function must return a Node'
+    );
   });
 });
 

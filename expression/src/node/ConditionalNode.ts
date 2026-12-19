@@ -41,7 +41,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(
 
       if (condition) {
         if (isBigNumber(condition)) {
-          return !(condition as unknown as { isZero(): boolean }).isZero();
+          return !condition.isZero();
         }
 
         if (isComplex(condition)) {

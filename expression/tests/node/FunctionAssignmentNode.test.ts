@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -78,25 +79,23 @@ describe('FunctionAssignmentNode - construction & identity', () => {
   });
 
   it('static name is FunctionAssignmentNode', () => {
-    expect((FunctionAssignmentNode as unknown as { name: string }).name).toBe(
-      'FunctionAssignmentNode'
-    );
+    expect(FunctionAssignmentNode.name).toBe('FunctionAssignmentNode');
   });
 
   it('throws when name is not a string', () => {
-    expect(() => new FunctionAssignmentNode(42 as unknown as string, ['x'], makeConst(1))).toThrow(
+    expect(() => construct(FunctionAssignmentNode, 42, ['x'], makeConst(1))).toThrow(
       'String expected for parameter "name"'
     );
   });
 
   it('throws when params is not an array', () => {
-    expect(() => new FunctionAssignmentNode('f', 'x' as unknown as string[], makeConst(1))).toThrow(
+    expect(() => construct(FunctionAssignmentNode, 'f', 'x', makeConst(1))).toThrow(
       'Array containing strings or objects expected'
     );
   });
 
   it('throws when expr is not a Node', () => {
-    expect(() => new FunctionAssignmentNode('f', ['x'], 42 as unknown as MathNode)).toThrow(
+    expect(() => construct(FunctionAssignmentNode, 'f', ['x'], 42)).toThrow(
       'Node expected for parameter "expr"'
     );
   });
@@ -185,7 +184,7 @@ describe('FunctionAssignmentNode - map', () => {
 
   it('throws if callback returns non-Node', () => {
     const node = new FunctionAssignmentNode('f', ['x'], makeConst(1));
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

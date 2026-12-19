@@ -1,5 +1,5 @@
 import { isHelp } from '../guards/is.js';
-import { factory } from '../factory/factory.js';
+import { factory, requireNew } from '../factory/factory.js';
 import {
   getJsonTypeKey,
   isJsonTypeKey,
@@ -31,36 +31,36 @@ interface HelpInstance {
   valueOf(): string;
 }
 
+interface HelpConstructor {
+  new (doc: HelpDoc): HelpInstance;
+  readonly prototype: HelpInstance;
+  fromJSON(json: Record<string, unknown>): HelpInstance;
+}
+
 export const createHelpClass = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ evaluate }) => {
-    /**
-     * Documentation object
-     * @param {Object} doc  Object containing properties:
-     *                      {string} name
-     *                      {string} category
-     *                      {string} description
-     *                      {string[]} syntax
-     *                      {string[]} examples
-     *                      {string[]} seealso
-     * @constructor
-     */
-    function Help(this: { doc?: HelpDoc }, doc: HelpDoc) {
-      if (!(this instanceof Help)) {
-        throw new SyntaxError('Constructor must be called with the new operator');
+  ({ evaluate }): HelpConstructor => {
+    /** Display and serialize the documentation for a math symbol. */
+    class Help implements HelpInstance {
+      declare type: HelpInstance['type'];
+      declare isHelp: HelpInstance['isHelp'];
+      declare toJSON: HelpInstance['toJSON'];
+      declare valueOf: HelpInstance['valueOf'];
+      doc: HelpDoc;
+      static fromJSON: (json: Record<string, unknown>) => HelpInstance;
+      /** Store the documentation for the symbol. */
+      constructor(doc: HelpDoc) {
+        if (!doc) throw new Error('Argument "doc" missing');
+
+        this.doc = doc;
       }
-
-      if (!doc) throw new Error('Argument "doc" missing');
-
-      this.doc = doc;
     }
 
     /**
      * Attach type information
      */
-    Help.prototype.type = 'Help';
-    Help.prototype.isHelp = true;
+    Object.assign(Help.prototype, { type: 'Help', isHelp: true });
 
     /**
      * Generate a string representation of the Help object
@@ -153,7 +153,7 @@ export const createHelpClass = /* #__PURE__ */ factory(
           doc[prop] = json[prop];
         });
 
-      return new (Help as unknown as new (doc: HelpDoc) => HelpInstance)(doc);
+      return new Help(doc);
     };
 
     /**
@@ -161,7 +161,7 @@ export const createHelpClass = /* #__PURE__ */ factory(
      */
     Help.prototype.valueOf = Help.prototype.toString;
 
-    return Help;
+    return requireNew(Help);
   },
   { isClass: true },
   (_supplied, missing) => (missing.includes('evaluate') ? { evaluate: getDefaultEvaluate() } : {})

@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -41,13 +42,11 @@ describe('ObjectNode - construction & identity', () => {
   });
 
   it('has isNode = true', () => {
-    expect((new ObjectNode({}) as unknown as { isNode: boolean }).isNode).toBe(true);
+    expect(new ObjectNode({}).isNode).toBe(true);
   });
 
   it('throws when properties values are not nodes', () => {
-    expect(() => new ObjectNode({ a: 42 } as unknown as Record<string, MathNode>)).toThrow(
-      'Object containing Nodes expected'
-    );
+    expect(() => construct(ObjectNode, { a: 42 })).toThrow('Object containing Nodes expected');
   });
 });
 
@@ -117,7 +116,7 @@ describe('ObjectNode - map', () => {
 
   it('throws when callback returns non-node', () => {
     const node = new ObjectNode({ a: makeConst(1) });
-    expect(() => node.map((_child) => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, (_child: unknown) => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

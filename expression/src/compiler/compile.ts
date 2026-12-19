@@ -1,3 +1,4 @@
+import { isMap } from '../guards/is.js';
 import {
   NATIVE_MATRIX_BRAND,
   ObjectWrappingMap,
@@ -37,6 +38,35 @@ export interface Scope {
   has(key: string): boolean;
   get(key: string): unknown;
   set(key: string, value: unknown): void;
+}
+
+function isScopeMap(scope: Scope): scope is Map<string, unknown> {
+  return isMap(scope);
+}
+
+/** Keep a full map intact and forward the three operations of a minimal compiler scope. */
+export function scopeMap(scope: Scope): Map<string, unknown> {
+  if (isScopeMap(scope)) return scope;
+  return new (class extends Map<string, unknown> {
+    override get(key: string) {
+      return scope.get(key);
+    }
+    override has(key: string) {
+      return scope.has(key);
+    }
+    override set(key: string, value: unknown) {
+      scope.set(key, value);
+      return this;
+    }
+  })();
+}
+
+function isScope(value: Scope | Record<string, unknown>): value is Scope {
+  return (
+    typeof value.has === 'function' &&
+    typeof value.get === 'function' &&
+    typeof value.set === 'function'
+  );
 }
 
 /**
@@ -116,11 +146,11 @@ export function compile(node: MathNode, mathScope: Record<string, unknown>): Com
     evaluate(userScope?: Record<string, unknown> | Scope): unknown {
       let scope: Scope;
       if (!userScope) {
-        scope = new ObjectWrappingMap({}) as unknown as Scope;
-      } else if (typeof (userScope as Scope).has === 'function') {
-        scope = userScope as Scope;
+        scope = new ObjectWrappingMap({});
+      } else if (isScope(userScope)) {
+        scope = userScope;
       } else {
-        scope = new ObjectWrappingMap(userScope as Record<string, unknown>) as unknown as Scope;
+        scope = new ObjectWrappingMap(userScope);
       }
       return evalFn(scope, {}, undefined);
     },
@@ -908,10 +938,10 @@ function compileFunctionAssignmentNode(
       }
       return evalExpr(scope, childArgs, undefined);
     };
-    (fn as unknown as { syntax: string }).syntax = name + '(' + params.join(', ') + ')';
+    Object.assign(fn, { syntax: name + '(' + params.join(', ') + ')' });
     // The body text, as mathjs keeps it: `Parser#toJSON` serializes a function as
     // `syntax = expr`, and `Parser.fromJSON` defines it again from that text.
-    (fn as unknown as { expr: string }).expr = bodyText;
+    Object.assign(fn, { expr: bodyText });
     // The declared name is the function's `.name` (#1580); the closure variable
     // would otherwise infer the name `fn`.
     Object.defineProperty(fn, 'name', { value: name, configurable: true });
@@ -1051,11 +1081,7 @@ function rawArgsScope(scope: Scope, args: Record<string, unknown>): Scope {
   for (const key in args) params.set(key, args[key]);
   if (params.size === 0) return scope;
   // A `Map` view (as mathjs passes), so `node.evaluate(scope)` accepts it.
-  return new PartitionedMap(
-    scope as unknown as Map<string, unknown>,
-    params,
-    new Set(params.keys())
-  ) as unknown as Scope;
+  return new PartitionedMap(scopeMap(scope), params, new Set(params.keys()));
 }
 
 /**

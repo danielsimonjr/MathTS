@@ -1,3 +1,4 @@
+import { construct, invoke } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createNode } from '../../src/node/Node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
@@ -68,23 +69,21 @@ describe('FunctionNode - construction & identity', () => {
   });
 
   it('static name is FunctionNode', () => {
-    expect((FunctionNode as unknown as { name: string }).name).toBe('FunctionNode');
+    expect(FunctionNode.name).toBe('FunctionNode');
   });
 
   it('throws when fn is not a Node', () => {
-    expect(() => new FunctionNode(42 as unknown as MathNode, [])).toThrow(
-      'Node expected as parameter "fn"'
-    );
+    expect(() => construct(FunctionNode, 42, [])).toThrow('Node expected as parameter "fn"');
   });
 
   it('throws when args contains non-Nodes', () => {
-    expect(() => new FunctionNode(makeSym('f'), [42 as unknown as MathNode])).toThrow(
+    expect(() => construct(FunctionNode, makeSym('f'), [42])).toThrow(
       'Array containing Nodes expected for parameter "args"'
     );
   });
 
   it('throws when optional is not boolean or undefined', () => {
-    expect(() => new FunctionNode(makeSym('f'), [], 'yes' as unknown as boolean)).toThrow(
+    expect(() => construct(FunctionNode, makeSym('f'), [], 'yes')).toThrow(
       'optional flag, if specified, must be boolean'
     );
   });
@@ -222,8 +221,8 @@ describe('FunctionNode - map', () => {
 
   it('throws TypeError if callback returns non-Node', () => {
     const node = new FunctionNode(makeSym('f'), [makeConst(1)]);
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(TypeError);
-    expect(() => node.map(() => ({ notANode: true }) as unknown as MathNode)).toThrow(
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(TypeError);
+    expect(() => invoke(node.map, node, () => ({ notANode: true }))).toThrow(
       'Callback function must return a Node'
     );
   });

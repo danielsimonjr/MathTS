@@ -1,10 +1,4 @@
-import {
-  isAccessorNode,
-  isFunctionAssignmentNode,
-  isIndexNode,
-  isNode,
-  isSymbolNode,
-} from '../guards/is.js';
+import { isFunctionAssignmentNode, isIndexNode, isNode, isSymbolNode } from '../guards/is.js';
 import { customsFor } from '../sandbox/customs.js';
 import { createSubScope } from '../evaluator/scope.js';
 import { factory } from '../factory/factory.js';
@@ -14,7 +8,7 @@ import { createSymbolNode } from './SymbolNode.js';
 import { defaultTemplate, latexFunctions } from './serialization/latex.js';
 import { toMathMLSymbol } from './serialization/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
-import { mapChildArray } from './Node.js';
+import { isAccessorTree, mapChildArray } from './Node.js';
 import {
   jsonTagged,
   type JsonTagged,
@@ -72,18 +66,6 @@ export const createFunctionNode = /* #__PURE__ */ factory(
     // A resolved callable from the math namespace or scope; may carry a `rawArgs` flag.
     type MathFunction = ((...fnArgs: unknown[]) => unknown) & { rawArgs?: boolean };
 
-    // Structural view of an AccessorNode (avoids a hard dependency on its class type).
-    interface AccessorNodeLike {
-      object: {
-        _compile: (
-          math: Record<string, unknown>,
-          argNames: Record<string, boolean>
-        ) => CompileFunction;
-      };
-      index: { isObjectProperty: () => boolean; getObjectProperty: () => string };
-      optionalChaining?: boolean;
-    }
-
     // A LaTeX converter as found in latexFunctions / on a math function's `.toTex`.
     type LatexConverter =
       | ((node: MathNode, options?: StringOptions) => string)
@@ -126,7 +108,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(
         } else {
           // template parameter
           inputPos += match[0].length;
-          const property = (node as unknown as Record<string, unknown>)[match[1]];
+          const property: unknown = Reflect.get(node, match[1]);
           if (!property) {
             throw new ReferenceError('Template: Property ' + match[1] + ' does not exist.');
           }
@@ -242,11 +224,10 @@ export const createFunctionNode = /* #__PURE__ */ factory(
         // compile arguments
         const evalArgs = this.args.map((arg) => arg._compile(math, argNames));
         const fromOptionalChaining =
-          this.optional ||
-          (isAccessorNode(this.fn) && (this.fn as unknown as AccessorNodeLike).optionalChaining);
+          this.optional || (isAccessorTree(this.fn) && this.fn.optionalChaining);
 
         if (isSymbolNode(this.fn)) {
-          const name = (this.fn as unknown as { name: string }).name;
+          const name = this.fn.name;
           if (!argNames[name]) {
             // we can statically determine whether the function
             // has the rawArgs property
@@ -365,16 +346,17 @@ export const createFunctionNode = /* #__PURE__ */ factory(
             };
           }
         } else if (
-          isAccessorNode(this.fn) &&
-          isIndexNode((this.fn as unknown as AccessorNodeLike).index) &&
-          (this.fn as unknown as AccessorNodeLike).index.isObjectProperty()
+          isAccessorTree(this.fn) &&
+          isIndexNode(this.fn.index) &&
+          this.fn.index.isObjectProperty()
         ) {
           // execute the function with the right context:
           // the object of the AccessorNode
 
-          const accessor = this.fn as unknown as AccessorNodeLike;
+          const accessor = this.fn;
           const evalObject = accessor.object._compile(math, argNames);
           const prop = accessor.index.getObjectProperty();
+          if (prop === null) throw new TypeError('Object property expected');
           const rawArgs = this.args;
 
           return function evalFunctionNode(
@@ -401,7 +383,6 @@ export const createFunctionNode = /* #__PURE__ */ factory(
             }
           };
         } else {
-          // (node as any).fn.isAccessorNode && !(node as any).fn.index.isObjectProperty()
           // we have to dynamically determine whether the function has the
           // rawArgs property
           const fnExpr = this.fn.toString();
@@ -593,8 +574,10 @@ export const createFunctionNode = /* #__PURE__ */ factory(
        * @returns str
        */
       _toMathML(): string {
-        const fnNode = this.fn as unknown as { name?: string };
-        const name = fnNode.name ?? String(this.fn);
+        const fnNode = this.fn;
+        const name =
+          ('name' in fnNode && typeof fnNode.name === 'string' ? fnNode.name : undefined) ??
+          String(this.fn);
         const args = this.args;
         if (name === 'sqrt' && args.length === 1) return `<msqrt>${args[0].toMathML()}</msqrt>`;
         if (name === 'cbrt' && args.length === 1) {

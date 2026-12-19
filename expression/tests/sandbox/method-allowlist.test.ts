@@ -124,11 +124,7 @@ function prototypeMethods(value: object): string[] {
 
 function arrayMethods(): string[] {
   return Object.getOwnPropertyNames(Array.prototype)
-    .filter(
-      (k) =>
-        k !== 'constructor' &&
-        typeof (Array.prototype as unknown as Record<string, unknown>)[k] === 'function'
-    )
+    .filter((k) => k !== 'constructor' && typeof Reflect.get(Array.prototype, k) === 'function')
     .sort();
 }
 
@@ -222,17 +218,17 @@ describe('expression method allowlist (#1874)', () => {
         matrix([
           [4, 1],
           [2, 3],
-        ]) as unknown as Record<string, unknown>,
+        ]),
       () =>
         sparse([
           [4, 0],
           [2, 3],
-        ]) as unknown as Record<string, unknown>,
+        ]),
       () =>
         new DenseMatrix([
           [4, 1],
           [2, 3],
-        ]) as unknown as Record<string, unknown>,
+        ]),
     ];
     const args: Record<string, unknown[]> = {
       get: [[0, 0]],
@@ -242,8 +238,7 @@ describe('expression method allowlist (#1874)', () => {
       map: [(x: unknown) => x],
       forEach: [() => undefined],
     };
-    const snapshot = (m: Record<string, unknown>) =>
-      JSON.stringify((m.toArray as () => unknown).call(m));
+    const snapshot = (m: { toArray(): unknown }) => JSON.stringify(m.toArray());
     const poke = (r: unknown): void => {
       if (Array.isArray(r)) {
         if (Array.isArray(r[0])) (r[0] as unknown[])[0] = 999;
@@ -253,7 +248,7 @@ describe('expression method allowlist (#1874)', () => {
     for (const make of makers) {
       for (const name of EXPRESSION_METHODS.matrix) {
         const m = make();
-        const method = m[name];
+        const method: unknown = Reflect.get(m, name);
         if (typeof method !== 'function') continue;
         const before = snapshot(m);
         const a = ['add', 'subtract', 'multiply', 'multiplyElementwise', 'equals'].includes(name)
@@ -322,11 +317,15 @@ describe('expression method calls (#1874)', () => {
 
   it('keeps the documented method calls', () => {
     expect(evaluate('a.toNumber("mm")', { a: unit('1 m') })).toBe(1000);
-    expect(
-      (
-        evaluate('M.map(sqrt)', { M: matrix([4, 9, 25]) }) as unknown as { toArray(): unknown }
-      ).toArray()
-    ).toEqual([2, 3, 5]);
+    const mapped: unknown = evaluate('M.map(sqrt)', { M: matrix([4, 9, 25]) });
+    if (
+      !mapped ||
+      typeof mapped !== 'object' ||
+      !('toArray' in mapped) ||
+      typeof mapped.toArray !== 'function'
+    )
+      throw new Error('Expected matrix');
+    expect(mapped.toArray()).toEqual([2, 3, 5]);
     expect(evaluate('M.size()', M())).toEqual([2, 2]);
     expect(evaluate('(2 + 3i).abs()')).toBeCloseTo(Math.sqrt(13), 12);
   });

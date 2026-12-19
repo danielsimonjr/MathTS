@@ -35,7 +35,7 @@ export function prepareTransformArrayAndCallback(
 
   if (callback) {
     if (isSymbolNode(callback) || isFunctionAssignmentNode(callback)) {
-      callback = compileAndEvaluate(callback as unknown as TransformArgNode, scope);
+      callback = compileAndEvaluate(args[callbackArity], scope);
     } else {
       callback = compileInlineExpression(
         callback as Parameters<typeof compileInlineExpression>[0],

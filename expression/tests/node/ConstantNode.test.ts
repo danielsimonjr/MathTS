@@ -39,7 +39,7 @@ describe('ConstantNode - construction & identity', () => {
   });
 
   it('static name is ConstantNode', () => {
-    expect((ConstantNode as unknown as { name: string }).name).toBe('ConstantNode');
+    expect(ConstantNode.name).toBe('ConstantNode');
   });
 });
 

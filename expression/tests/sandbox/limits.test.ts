@@ -1,3 +1,4 @@
+import { fixtureNode } from '../helpers/fixture-node.js';
 import { describe, it, expect } from 'vitest';
 import { evaluate, parse } from '@danielsimonjr/mathts-functions';
 import { compile } from '../../src/compiler/compile.js';
@@ -41,17 +42,17 @@ function countVisits(root: MathNode): { n: number } {
  * throws SyntaxError before stack overflow (125 parses, 126 does not).
  */
 function parenthesisChain(depth: number): MathNode {
-  let node = {
+  let node = fixtureNode({
     type: 'ConstantNode',
     isConstantNode: true,
     value: 1,
-  } as unknown as MathNode;
+  });
   for (let i = 0; i < depth; i++) {
-    node = {
+    node = fixtureNode({
       type: 'ParenthesisNode',
       isParenthesisNode: true,
       content: node,
-    } as unknown as MathNode;
+    });
   }
   return node;
 }

@@ -1,24 +1,10 @@
+import { invoke, construct } from '../helpers/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { createHelpClass } from '../../src/help/Help.js';
 
 // ─── Bootstrap ────────────────────────────────────────────────────────────────
 // createHelpClass needs only an `evaluate` function.
 // We provide a minimal mock that evaluates simple expressions.
-
-/** Structural type for the Help class returned by createHelpClass. */
-interface HelpInstance {
-  type: string;
-  isHelp: boolean;
-  doc: Record<string, unknown>;
-  toString(): string;
-  valueOf(): string;
-  toJSON(): Record<string, unknown>;
-}
-interface HelpConstructor {
-  (doc?: unknown): HelpInstance;
-  new (doc?: unknown): HelpInstance;
-  fromJSON(json: Record<string, unknown>): HelpInstance;
-}
 
 // Simple mock evaluate: delegates to Function() for safety in tests
 function mockEvaluate(expr: string, _scope?: Record<string, unknown>): unknown {
@@ -33,11 +19,15 @@ function mockEvaluate(expr: string, _scope?: Record<string, unknown>): unknown {
   return undefined;
 }
 
-const Help = createHelpClass({ evaluate: mockEvaluate }) as unknown as HelpConstructor;
+const Help = createHelpClass({ evaluate: mockEvaluate });
 
 // ─── Construction ─────────────────────────────────────────────────────────────
 
 describe('Help - constructor', () => {
+  it('keeps the exported constructor on the prototype', () => {
+    expect(Help.prototype.constructor).toBe(Help);
+    expect(Help.fromJSON({ name: 'sqrt' }).constructor).toBe(Help);
+  });
   it('creates a Help instance', () => {
     const h = new Help({ name: 'sqrt', description: 'Square root' });
     expect(h).toBeTruthy();
@@ -60,15 +50,15 @@ describe('Help - constructor', () => {
   });
 
   it('throws when called without new', () => {
-    expect(() => Help({ name: 'test' })).toThrow(SyntaxError);
+    expect(() => invoke(Help, undefined, { name: 'test' })).toThrow(SyntaxError);
   });
 
   it('throws when doc argument is missing', () => {
-    expect(() => new Help(undefined)).toThrow(/Argument "doc" missing/);
+    expect(() => construct(Help, undefined)).toThrow(/Argument "doc" missing/);
   });
 
   it('throws when doc argument is null', () => {
-    expect(() => new Help(null)).toThrow(/Argument "doc" missing/);
+    expect(() => construct(Help, null)).toThrow(/Argument "doc" missing/);
   });
 });
 
@@ -156,7 +146,7 @@ describe('Help - toString', () => {
     };
     const HelpWithThrow = createHelpClass({
       evaluate: throwEvaluate,
-    }) as unknown as HelpConstructor;
+    });
     const h = new HelpWithThrow({ examples: ['bad_expr'] });
     // Should not throw, should include the error
     const str = h.toString();
