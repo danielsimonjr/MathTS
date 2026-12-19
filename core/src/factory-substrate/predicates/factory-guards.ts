@@ -21,6 +21,9 @@ import {
   type Range,
   type Index,
 } from '../../type-guards/is.js';
+// The factory-only guards come straight from their defining module, not through the
+// `type-guards/is.js` re-export, so the bundler does not tie them to the shared chunk
+// that `internal` and `index` load.
 export {
   type ResultSet,
   type Help,
@@ -62,6 +65,8 @@ export {
   isRelationalNode,
   isSymbolNode,
   isChain,
+} from '../../type-guards/factory-type-guards.js';
+export {
   isNumber,
   isBigInt,
   isComplex,
