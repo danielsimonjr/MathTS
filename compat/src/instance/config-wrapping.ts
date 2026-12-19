@@ -38,7 +38,7 @@ export function bindShim<T extends (...args: unknown[]) => unknown>(
       fn(...promoteBooleanScalarsForBigNumber(args, BigNumberCtor, options)),
       BigNumberCtor
     );
-  } as unknown as T;
+  } as T;
   copyFunctionSurface(fn, bound);
   return bound;
 }
@@ -71,7 +71,7 @@ export function withNumberFront(
     if (arguments.length === 1 && typeof x === 'number' && fp.inReal(x)) {
       return fp.fastNumber(x);
     }
-    return configured.apply(this, arguments as unknown as unknown[]);
+    return Reflect.apply(configured, this, arguments);
   };
   copyFunctionSurface(raw, front, raw.name, configured.length);
   return front;

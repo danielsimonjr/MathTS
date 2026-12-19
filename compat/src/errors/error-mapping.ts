@@ -120,7 +120,7 @@ const FRAMEWORK_FIELDS: ReadonlySet<string> = new Set([
 
 /** `Error.captureStackTrace` of V8, absent on other engines. */
 const captureStackTrace = (
-  Error as unknown as {
+  Error as {
     captureStackTrace?: (target: object, constructorOpt?: object) => void;
   }
 ).captureStackTrace;
@@ -195,12 +195,11 @@ const wrappedFunctions = new WeakSet<object>();
  */
 export function withMathjsErrors<F extends (...args: never[]) => unknown>(fn: F): F {
   if (wrappedFunctions.has(fn)) return fn;
-  const inner = fn as unknown as (this: unknown, ...args: unknown[]) => unknown;
   // A method has no `prototype` property, as an arrow function, and has `this`.
   const { wrapped } = {
     wrapped(this: unknown, ...args: unknown[]): unknown {
       try {
-        return inner.apply(this, args);
+        return Reflect.apply(fn, this, args);
       } catch (error) {
         throw toMathjsError(error);
       }
@@ -208,7 +207,7 @@ export function withMathjsErrors<F extends (...args: never[]) => unknown>(fn: F)
   };
   withTypedSurface(wrapped, fn);
   wrappedFunctions.add(wrapped);
-  return wrapped as unknown as F;
+  return wrapped as F;
 }
 
 /**

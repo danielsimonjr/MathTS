@@ -65,6 +65,7 @@ export function isMathjsValuelessUnitName(name: string): boolean {
 
 /** Per-instance unit constructor: `isValuelessUnit` plus the `UNITS` table. */
 export type CompatUnitConstructorLike = {
+  prototype: { toJSON?: unknown };
   isValuelessUnit(name: string): boolean;
   UNITS: Record<string, unknown>;
 };
@@ -134,7 +135,7 @@ function ownCompatUnitStatics(Unit: object): void {
 export function ownCompatUnitJson(Base: CompatUnitConstructorLike): void {
   // Unit is built by a per-instance native factory. Keep its native field
   // serialization, but make the class-owned envelope match MathJS (#1869).
-  const unitPrototype = (Base as unknown as { prototype: Record<string, unknown> }).prototype;
+  const unitPrototype = Base.prototype;
   const nativeToJSON = unitPrototype.toJSON;
   if (typeof nativeToJSON === 'function') {
     Object.defineProperty(unitPrototype, 'toJSON', {
@@ -258,7 +259,7 @@ function constructNonFiniteUnit<U extends { value: unknown; _normalize(value: un
   Ctor: new (value: null, valuelessUnit?: unknown) => U,
   value: number,
   valuelessUnit: unknown,
-  newTarget: abstract new (...args: never[]) => unknown = Ctor
+  newTarget: Function = Ctor
 ): U {
   const built = Reflect.construct(Ctor, [null, valuelessUnit], newTarget) as U;
   built.value = built._normalize(value);
@@ -365,11 +366,15 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
     delete sources.Unit.UNITS[name];
   }
   const builtinUnitKeys = new Set(Object.keys(sources.Unit.UNITS));
-  const Unit = wrapCompatUnitClass(sources.Unit, registeredNames);
+  const Unit = wrapCompatUnitClass(sources.Unit, registeredNames) as T['Unit'] &
+    CompatUnitParityClass &
+    NonFiniteUnitClass & {
+      typeConverters: Record<string, (x: unknown) => unknown>;
+    };
   // `createUnit` keeps protecting every native name (#739); only a direct
   // `Unit.createUnitSingle` may redefine a name that mathjs 15.3.0 does not have.
   let insideCreateUnit = false;
-  patchCompatUnitParity(Unit as unknown as CompatUnitParityClass, {
+  patchCompatUnitParity(Unit, {
     numberMode,
     isCoreOnlyUnit: (name) =>
       !insideCreateUnit &&
@@ -380,11 +385,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       for (const name of names) registeredNames.add(name);
     },
   });
-  patchCompatUnitTypeConverters(
-    Unit as unknown as {
-      typeConverters: Record<string, (x: unknown) => unknown>;
-    }
-  );
+  patchCompatUnitTypeConverters(Unit);
   const { unit, createUnit, update } = sources;
   const wrappedUnit = (...args: unknown[]): unknown => {
     try {
@@ -410,7 +411,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
         !Number.isFinite(value) &&
         (args.length === 1 || typeof unitArg === 'string' || isValuelessUnitLike(unitArg))
       ) {
-        return constructNonFiniteUnit(Unit as unknown as NonFiniteUnitClass, value, unitArg);
+        return constructNonFiniteUnit(Unit, value, unitArg);
       }
       const valueIsNaN =
         typeof value === 'object' &&
@@ -418,7 +419,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
         typeof (value as { isNaN?: () => boolean }).isNaN === 'function' &&
         (value as { isNaN(): boolean }).isNaN();
       if (args.length >= 2 && typeof unitArg === 'string' && valueIsNaN) {
-        return constructNonFiniteUnit(Unit as unknown as NonFiniteUnitClass, NaN, unitArg);
+        return constructNonFiniteUnit(Unit, NaN, unitArg);
       }
       return unit(...args);
     } catch (error) {
@@ -442,7 +443,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
   exposeUnitSignatures('unit', unit, wrappedUnit);
   exposeUnitSignatures('createUnit', createUnit, wrappedCreateUnit);
   return {
-    Unit,
+    Unit: Unit as T['Unit'],
     unit: wrappedUnit,
     createUnit: wrappedCreateUnit as T['createUnit'],
     update,
@@ -468,12 +469,7 @@ export function wrapCompatUnitConstructor<T extends CompatUnitConstructable>(Bas
     if (!newTarget) throw new Error(NEW_OPERATOR_MESSAGE);
     const value = args[0];
     if (args.length <= 2 && typeof value === 'number' && !Number.isFinite(value)) {
-      return constructNonFiniteUnit(
-        Base as unknown as NonFiniteUnitClass,
-        value,
-        args[1],
-        newTarget as unknown as abstract new (...a: never[]) => unknown
-      );
+      return constructNonFiniteUnit(Base as T & NonFiniteUnitClass, value, args[1], newTarget);
     }
     return Reflect.construct(Base, args, newTarget);
   }
@@ -496,5 +492,5 @@ export function wrapCompatUnitConstructor<T extends CompatUnitConstructable>(Bas
       }
       return true;
     },
-  }) as unknown as T;
+  }) as typeof CompatUnit & T;
 }

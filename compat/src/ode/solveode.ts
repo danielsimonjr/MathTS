@@ -24,7 +24,7 @@ interface CompatTyped {
 }
 
 /** Numeric/comparison dependency surface, loosely typed over `unknown`. */
-interface G05Deps {
+interface G05Deps extends Record<string, unknown> {
   typed: CompatTyped & Partial<DispatchRegistry>;
   add: (...args: unknown[]) => unknown;
   subtract: (a: unknown, b: unknown) => unknown;
@@ -96,7 +96,7 @@ export const createMathjsSolveODE = /* #__PURE__ */ factory(
       matrix,
       bignumber,
       unaryMinus,
-    } = deps as unknown as G05Deps;
+    } = deps as G05Deps;
     const isBigNumber = mathFunctions.isBigNumber as (x: unknown) => boolean;
     const isNumber = mathFunctions.isNumber as (x: unknown) => boolean;
     const isUnit = mathFunctions.isUnit as (x: unknown) => boolean;

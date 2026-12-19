@@ -100,7 +100,11 @@ type CompatTrigName = Parameters<typeof compatTrigSignatures>[0];
 function compatTrigFactory<T extends CompatFactoryExports['createAcosh']>(
   native: T,
   name: CompatTrigName
-): T {
+): T;
+function compatTrigFactory(
+  native: CompatFactoryExports['createAcosh'],
+  name: CompatTrigName
+): unknown {
   return factory(native.fn, native.dependencies, (scope: Record<string, unknown>) => {
     const typed = scope.typed as ReturnType<typeof factory_compatBridge.createCompatTyped>;
     return typed(
@@ -111,7 +115,7 @@ function compatTrigFactory<T extends CompatFactoryExports['createAcosh']>(
         (scope.Complex as typeof Complex | undefined) ?? CompatComplexBase
       )
     );
-  }) as unknown as T;
+  });
 }
 
 const mathjsCreateAcos: CompatFactoryExports['createAcos'] = factories.createAcos;
@@ -226,7 +230,7 @@ function withSelectedSignatureEdits<
         : construct({ ...scope, typed });
     },
     native.meta
-  ) as unknown as Factory;
+  ) as ReturnType<typeof factory> & Factory;
 }
 
 const mathjsCreateLog10: CompatFactoryExports['createLog10'] =
@@ -1309,7 +1313,7 @@ function createDirectLogicalShift(
     test(args: unknown[]): boolean;
     implementation: (...args: unknown[]) => unknown;
   };
-  const tests = mathjsRegistryTests(registry as unknown as TypedRegistryLike);
+  const tests = mathjsRegistryTests(registry as typeof registry & TypedRegistryLike);
   let diagnosticRows: ShiftRow[] | undefined;
   const guard = (fn: (...args: unknown[]) => unknown) =>
     new Proxy(fn, {
@@ -1617,7 +1621,7 @@ const mathjsCreateResultSet = /* #__PURE__ */ factory(
   factories.createResultSet.dependencies,
   createCompatResultSet,
   factories.createResultSet.meta
-) as unknown as CompatFactoryExports['createResultSet'];
+) as CompatFactoryExports['createResultSet'];
 const ResultSetDependencies: Pick<CompatFactoryExports, 'createResultSet'> = {
   createResultSet: mathjsCreateResultSet,
 };
@@ -3933,7 +3937,7 @@ const mathjsCreateHelpClass = /* #__PURE__ */ factory(
   factories.createHelpClass.dependencies,
   createCompatHelpClass,
   factories.createHelpClass.meta
-) as unknown as CompatFactoryExports['createHelpClass'];
+) as CompatFactoryExports['createHelpClass'];
 const HelpDependencies: Pick<CompatFactoryExports, 'createHelpClass'> & {
   evaluateDependencies: typeof evaluateDependencies;
 } = {
@@ -4119,7 +4123,9 @@ const mathjsCreateSymbolicEqual = /* #__PURE__ */ factory(
   factories.createSymbolicEqual.fn,
   factories.createSymbolicEqual.dependencies,
   (scope: Record<string, unknown>) =>
-    createMathjsSymbolicEqual(scope as unknown as Parameters<typeof createMathjsSymbolicEqual>[0])
+    createMathjsSymbolicEqual(
+      scope as typeof scope & Parameters<typeof createMathjsSymbolicEqual>[0]
+    )
 ) as CompatFactoryExports['createSymbolicEqual'];
 const symbolicEqualDependencies: UnaryBundle<'createSymbolicEqual'> & {
   OperatorNodeDependencies: typeof OperatorNodeDependencies;

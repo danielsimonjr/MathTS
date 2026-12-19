@@ -60,7 +60,7 @@ interface TypedDependencies {
   Fraction: new (value: unknown) => { valueOf(): number };
 }
 
-const checks: Record<string, Test> = factory_compatBridge.checks as unknown as Record<string, Test>;
+const checks = factory_compatBridge.checks;
 
 /** The letter test of the mathjs `identifier` type. */
 const IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
@@ -140,7 +140,7 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         if (name === 'identifier')
           return { name, test: (s: unknown) => IDENTIFIER.test(s as string) };
         const suffix = name === 'bigint' ? 'BigInt' : name[0].toUpperCase() + name.slice(1);
-        return { name, test: checks['is' + suffix] };
+        return { name, test: checks[('is' + suffix) as keyof typeof checks] as Test };
       })
     );
 

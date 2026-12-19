@@ -9,6 +9,7 @@ import {
   DimensionError,
   flatten,
   isIndex,
+  type Index,
 } from '@danielsimonjr/mathts-core/internal';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
 import { withMathjsErrors } from '../errors/error-mapping.js';
@@ -482,7 +483,23 @@ export function forwardSubsetArgs(
   }
 }
 
-type LegacySubsetIndex = { isScalar(): boolean; size(): number[] };
+/** Runtime methods and optional scalar dimensions on a subset index. */
+export type RuntimeIndex = Index & {
+  isScalar(): boolean;
+  size(): number[];
+  _dimensions?: number[];
+};
+
+/** Check both subset methods before using a branded index. */
+export function isRuntimeIndex(value: unknown): value is RuntimeIndex {
+  return (
+    isIndex(value) &&
+    'isScalar' in value &&
+    typeof value.isScalar === 'function' &&
+    'size' in value &&
+    typeof value.size === 'function'
+  );
+}
 
 /** Adjusts subset GET results for legacy vs modern matrix scalar promotion (#1785). */
 export function applyCompatLegacySubsetGet(
@@ -491,9 +508,8 @@ export function applyCompatLegacySubsetGet(
   legacySubset: boolean,
   matrixFromScalar: (value: unknown) => unknown
 ): unknown {
-  if (!legacySubset && isIndex(index)) {
-    const idx = index as unknown as LegacySubsetIndex;
-    if (!idx.isScalar()) {
+  if (!legacySubset && isRuntimeIndex(index)) {
+    if (!index.isScalar()) {
       const scalar = result === null || typeof result !== 'object';
       const matrixScalar =
         scalar &&
@@ -506,9 +522,8 @@ export function applyCompatLegacySubsetGet(
       }
     }
   }
-  if (legacySubset && isIndex(index)) {
-    const idx = index as unknown as LegacySubsetIndex;
-    if (idx.size().every((n) => n === 1)) {
+  if (legacySubset && isRuntimeIndex(index)) {
+    if (index.size().every((n) => n === 1)) {
       if (
         typeof result === 'object' &&
         result !== null &&
@@ -550,8 +565,8 @@ export function applySubsetGetMatrixShape(
   legacy: boolean,
   matrix: (data: unknown) => unknown
 ): unknown {
-  if (!isIndex(index)) return result;
-  const sizes = (index as unknown as LegacySubsetIndex).size();
+  if (!isRuntimeIndex(index)) return result;
+  const sizes = index.size();
   if (
     typeof result === 'object' &&
     result !== null &&

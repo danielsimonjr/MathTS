@@ -48,7 +48,9 @@ function randFlat(n: number): number[] {
 
 /** Flat Float64Array of a DenseMatrix result (private field — fine for a bench). */
 function flatOf(m: DenseMatrix): Float64Array {
-  return (m as unknown as { data: Float64Array }).data;
+  const data: unknown = Reflect.get(m, 'data');
+  if (!(data instanceof Float64Array)) throw new TypeError('Expected packed matrix data');
+  return data;
 }
 
 function maxAbsDiff(a: ArrayLike<number>, b: ArrayLike<number>): number {
@@ -92,7 +94,7 @@ export async function runBench(
 ): Promise<BenchResult> {
   const wasm = new WASMBackend({ wasmPath: WASM_URL });
   await wasm.initialize();
-  const wasmActive = (wasm as unknown as { wasmModule: unknown }).wasmModule != null;
+  const wasmActive = Reflect.get(wasm, 'wasmModule') != null;
 
   const gpu = getGlobalGPUBackend();
   await gpu.initialize();
@@ -137,4 +139,4 @@ export async function runBench(
 }
 
 // Expose to the page.
-(globalThis as unknown as { runBench: typeof runBench }).runBench = runBench;
+Object.assign(globalThis, { runBench });

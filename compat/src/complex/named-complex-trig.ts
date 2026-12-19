@@ -23,8 +23,12 @@ const typed = /* #__PURE__ */ factory_compatBridge.createCompatTyped();
 function namedTrig<T extends typeof factory_acosh>(
   name: Parameters<typeof compatTrigSignatures>[0],
   base: T
-): T {
-  return typed(name, compatTrigSignatures(name, base, CompatComplexBase)) as unknown as T;
+): T;
+function namedTrig(
+  name: Parameters<typeof compatTrigSignatures>[0],
+  base: typeof factory_acosh
+): unknown {
+  return typed(name, compatTrigSignatures(name, base, CompatComplexBase));
 }
 export const namedCompatSin: typeof factory_sin = /* #__PURE__ */ namedTrig('sin', factory_sin);
 export const namedCompatCos: typeof factory_cos = /* #__PURE__ */ namedTrig('cos', factory_cos);

@@ -587,7 +587,7 @@ export function wireMathjsInstanceApi(
       if (run === undefined) {
         throw new Error('compat evaluator is not wired yet');
       }
-      return run as unknown as CompatEvaluatorEvaluate;
+      return run as CompatEvaluatorEvaluate;
     },
     () => instance.createUnit as (...args: unknown[]) => unknown
   );
@@ -865,7 +865,7 @@ export function wireMathjsInstanceApi(
       }
     );
     type HelpCtor = new (doc: unknown) => unknown;
-    const Help = createCompatHelpClass({ evaluate: helpEvaluate }) as unknown as HelpCtor;
+    const Help = createCompatHelpClass({ evaluate: helpEvaluate }) as HelpCtor;
     instance.Help = Help;
     const help = createCompatTypedHelp(
       instanceTyped as Parameters<typeof createCompatTypedHelp>[0],
@@ -989,8 +989,7 @@ export function wireMathjsInstanceApi(
       if (currentConfig.number !== 'Fraction') return value;
       if (isMathjsFraction(value)) return value;
       if (isCoreFraction(value)) {
-        const core = value as unknown as { n: number | bigint; d: number | bigint };
-        return new mathjsFractionClass(core.n, core.d);
+        return new mathjsFractionClass(value.numerator, value.denominator);
       }
       if (Array.isArray(value)) {
         let changed = false;
@@ -1238,7 +1237,8 @@ export function wireMathjsInstanceApi(
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     }
     Object.defineProperty(this, 'scope', { value: new Map<string, unknown>(), writable: false });
-  } as unknown as {
+  } as {
+    (this: ParserThis): void;
     new (): ParserThis;
     prototype: Record<string, unknown>;
     fromJSON?: (json: { variables: object; functions: object }) => ParserThis;
@@ -1307,7 +1307,7 @@ export function wireMathjsInstanceApi(
     Object.entries(json.functions).forEach(([_name, fn]) => parser.evaluate(fn));
     return parser;
   };
-  const ParserClass = Parser as unknown as WiredCompatInstance['Parser'];
+  const ParserClass = Parser as WiredCompatInstance['Parser'] & typeof Parser;
   instance.Parser = ParserClass;
   instance.parserWithOptions = (options: CompatEvaluateOptions) => {
     const parser = new ParserClass();

@@ -105,9 +105,9 @@ export function compatConstantReaders(
       }
       if (precise === undefined || precision !== config.precision) {
         precise = runWithConfig(config, () => {
-          const magnitude = new BigNumber(
-            decimalValue ?? String(value)
-          ) as unknown as ConstructorParameters<typeof Unit>[0];
+          const magnitude = new BigNumber(decimalValue ?? String(value)) as ConstructorParameters<
+            typeof Unit
+          >[0];
           const unit = new UnitClass(magnitude, units);
           unit.fixPrefix = true;
           return unit;

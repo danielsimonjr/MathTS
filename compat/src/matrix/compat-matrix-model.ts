@@ -331,7 +331,7 @@ export function createCompatMatrixClass(checks: MatrixChecks): new () => {
       throw new Error(`Cannot invoke ${String(name)} on a Matrix interface`);
     };
   }
-  const Guarded = newOperatorGuard(Matrix as unknown as CompatClass);
+  const Guarded = newOperatorGuard(Matrix as CompatClass);
   const Wrapped = new Proxy(Guarded, {
     apply() {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
@@ -755,7 +755,7 @@ export function wrapCompatFibonacciHeapClass(NativeFibonacci: MatrixCtor): Matri
   }
   const Wrapped = newOperatorGuard(FibonacciHeap);
   prototype.constructor = Wrapped;
-  return Wrapped as unknown as MatrixCtor;
+  return Wrapped as typeof Wrapped & MatrixCtor;
 }
 
 const IMMUTABLE_METHODS_ON_DENSE = [
@@ -1074,7 +1074,7 @@ export function buildCompatMatrixWrappers<T extends Record<string, MatrixCtor>>(
   const SparseMatrix = wrapCompatSparseMatrixClass(
     constructors.SparseMatrix as Parameters<typeof wrapCompatSparseMatrixClass>[0],
     bignumber
-  ) as unknown as MatrixCtor;
+  ) as MatrixCtor;
   const ImmutableDenseMatrix = wrapCompatImmutableDenseMatrixClass(
     constructors.ImmutableDenseMatrix as MatrixCtor,
     denseWrapperProto

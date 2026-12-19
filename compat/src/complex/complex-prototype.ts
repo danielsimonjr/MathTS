@@ -346,15 +346,16 @@ Object.defineProperty(CompatComplexBase.prototype, 'valueOf', {
 });
 
 /** Upgrade a native `CoreComplex` (or array / Matrix of them) to `CompatComplexBase`. */
-export function toCompatComplex<T>(value: T): T {
+export function toCompatComplex<T>(value: T): T;
+export function toCompatComplex(value: unknown): unknown {
   if (value instanceof CoreComplex) {
     if (Object.getPrototypeOf(value) === CompatComplexBase.prototype) {
       return value;
     }
-    return new CompatComplexBase(value.re, value.im) as unknown as T;
+    return new CompatComplexBase(value.re, value.im);
   }
   if (Array.isArray(value)) {
-    return value.map((item) => toCompatComplex(item)) as unknown as T;
+    return value.map((item) => toCompatComplex(item));
   }
   if (
     value !== null &&
@@ -364,9 +365,9 @@ export function toCompatComplex<T>(value: T): T {
     'map' in value &&
     typeof (value as { map?: unknown }).map === 'function'
   ) {
-    return (value as unknown as { map: (fn: (item: unknown) => unknown) => unknown }).map((item) =>
+    return (value as { map: (fn: (item: unknown) => unknown) => unknown }).map((item) =>
       toCompatComplex(item)
-    ) as T;
+    );
   }
   return value;
 }

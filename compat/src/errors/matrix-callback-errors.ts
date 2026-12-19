@@ -2,7 +2,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { typeOf } from '@danielsimonjr/mathts-functions';
 
 /** The typed-function statics that the callback handling needs. */
-export const callbackTyped = mathTyped as unknown as {
+export const callbackTyped = mathTyped as {
   isTypedFunction(value: unknown): boolean;
   resolve(fn: unknown, args: unknown[]): unknown;
 };

@@ -252,7 +252,7 @@ export function mathjsComplexProxy(
         newTarget as ProxyNewTarget
       );
     },
-  }) as unknown as MathjsComplexConstructor;
+  }) as MathjsComplexConstructor;
   Object.defineProperty(target.prototype, 'constructor', {
     value: publicConstructor,
     enumerable: true,

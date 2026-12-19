@@ -52,7 +52,10 @@ import { computePool } from '../../../parallel/src/index.js';
 import { defaultIterations, isMainModule, median } from './harness.js';
 
 type Fn = (...args: unknown[]) => unknown;
-const api = F as unknown as Record<string, Fn>;
+const api: Record<string, Fn> = {};
+for (const [name, value] of Object.entries(F)) {
+  if (typeof value === 'function') api[name] = value as Fn;
+}
 
 /** One public call, measured unloaded vs loaded. */
 interface OptInCase {
@@ -395,8 +398,7 @@ async function kernelsCalled(call: () => unknown): Promise<string[]> {
           }
         : value;
   }
-  const loader = wasmLoader as unknown as { getModule?: () => unknown };
-  loader.getModule = () => view;
+  Object.assign(wasmLoader, { getModule: () => view });
   try {
     await call();
   } finally {
@@ -418,10 +420,9 @@ function maxRelDiff(a: ArrayLike<number>, b: ArrayLike<number>): number {
 
 /** Tier switch: "off" makes every bridge see no module, exactly as before `loadWasm()`. */
 function setTier(on: boolean): void {
-  const loader = wasmLoader as unknown as { getModule?: () => unknown };
   if (on)
-    delete loader.getModule; // back to the prototype method
-  else loader.getModule = () => null;
+    Reflect.deleteProperty(wasmLoader, 'getModule'); // back to the prototype method
+  else wasmLoader.getModule = () => null;
 }
 
 async function timeOnce(call: () => unknown): Promise<number> {

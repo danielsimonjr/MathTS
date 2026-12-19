@@ -58,7 +58,7 @@ export function createMathjsExpressionBindings(
     return getApi().evaluate(text, scope);
   };
 
-  const Help = (createCompatHelpClass as unknown as (deps: { evaluate: unknown }) => HelpCtor)({
+  const Help = (createCompatHelpClass as (deps: { evaluate: unknown }) => HelpCtor)({
     evaluate: helpEvaluate,
   });
 

@@ -14,10 +14,11 @@ import {
 } from '../errors/typed-errors.js';
 import { matrix } from '../factories/shims.js';
 
-function createVectorBuilder<T extends object>(name: string, native: T): CompatVectorBuilder & T {
+function createVectorBuilder<T extends object>(name: string, native: T): CompatVectorBuilder & T;
+function createVectorBuilder(name: string, native: object): unknown {
   const typed = factory_compatBridge.createCompatTyped();
   typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
-  installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+  installMathjsTypedErrors(typed as typeof typed & TypedRegistryLike);
   // With mixed operands, MathJS converts the matrices to arrays.
   typed.clearConversions();
   typed.addConversion({
@@ -35,7 +36,7 @@ function createVectorBuilder<T extends object>(name: string, native: T): CompatV
   );
   const buildVectors = (vectors: unknown[]) => assemble(...vectors);
   const build = typed(name, { '...Array': buildVectors, '...Matrix': buildVectors });
-  return setFunctionMetadata(build, 'length', 2) as unknown as CompatVectorBuilder & T;
+  return setFunctionMetadata(build, 'length', 2);
 }
 
 /** Assemble rows using the native implementation and the MathJS result storage policy. */

@@ -30,5 +30,5 @@ export const CompatDimensionError = /* #__PURE__ */ (() => {
   setFunctionMetadata(target, 'name', 'DimensionError');
   Object.defineProperty(target, 'length', { value: 3 });
   target.prototype = dimensionPrototype;
-  return target as unknown as typeof NativeDimensionError;
+  return target as typeof target & typeof NativeDimensionError;
 })();

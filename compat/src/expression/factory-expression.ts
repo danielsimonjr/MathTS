@@ -191,9 +191,9 @@ export function asMathjsExpressionScopeValue(value: unknown): unknown {
   function scopeFn(this: unknown, a?: unknown, b?: unknown): unknown {
     if (new.target !== undefined) {
       return Reflect.construct(
-        fn as unknown as new (...args: unknown[]) => object,
+        fn,
         Array.prototype.slice.call(arguments),
-        new.target === scopeFn ? (fn as unknown as new (...args: unknown[]) => object) : new.target
+        new.target === scopeFn ? fn : new.target
       );
     }
     const argc = arguments.length;

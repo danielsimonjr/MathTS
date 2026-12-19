@@ -1,14 +1,15 @@
 import { bindUndefinedCallback } from '../expression/compat-function-node-callback.js';
 
 type AnyClass = new (...args: unknown[]) => object;
+type StandIn = () => void;
 
 /** Materialize named AST statics on the stand-in before reflecting or locking the class. */
 function astClassProperties(
-  target: AnyClass,
+  target: StandIn,
   resolve: () => AnyClass,
   superclass: object | null,
-  owner: () => AnyClass
-): ProxyHandler<AnyClass> {
+  owner: () => StandIn
+): ProxyHandler<StandIn> {
   if (superclass) Reflect.setPrototypeOf(target, superclass);
   let ready = false;
   const materialize = () => {
@@ -51,8 +52,8 @@ export function defaultInstanceClass<T>(
   astSuperclass?: object | null
 ): T {
   const resolve = (): AnyClass => getInstance()[name] as AnyClass;
-  const standIn = function (): void {} as unknown as AnyClass;
-  const properties: ProxyHandler<AnyClass> =
+  const standIn = function (): void {};
+  const properties: ProxyHandler<StandIn> =
     astSuperclass !== undefined
       ? astClassProperties(standIn, resolve, astSuperclass, () => proxy)
       : {
@@ -68,14 +69,13 @@ export function defaultInstanceClass<T>(
               : descriptor && { ...descriptor, configurable: true };
           },
         };
-  const proxy: AnyClass = new Proxy(standIn, {
+  const proxy: StandIn = new Proxy(standIn, {
     construct: (_target, args: unknown[], newTarget) => {
       const Target = resolve();
       return Reflect.construct(Target, args, newTarget === proxy ? Target : newTarget);
     },
-    apply: (_target, thisArg, args: unknown[]) =>
-      Reflect.apply(resolve() as unknown as (...a: unknown[]) => unknown, thisArg, args),
+    apply: (_target, thisArg, args: unknown[]) => Reflect.apply(resolve(), thisArg, args),
     ...properties,
   });
-  return proxy as unknown as T;
+  return proxy as T;
 }

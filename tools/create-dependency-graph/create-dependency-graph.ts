@@ -2834,12 +2834,7 @@ interface WasmPairing {
 function readWasmExports(path: string): Set<string> | null {
   // Reference the WebAssembly global via a typed shim — the tool's tsconfig
   // doesn't include the DOM lib, so the global `WebAssembly` name isn't in scope.
-  interface WasmModuleCtor {
-    new (bytes: Uint8Array): object;
-    exports(m: object): Array<{ name: string }>;
-  }
-  const WAModule = (globalThis as unknown as { WebAssembly?: { Module: WasmModuleCtor } })
-    .WebAssembly?.Module;
+  const WAModule = globalThis.WebAssembly?.Module;
   if (!WAModule || !existsSync(path)) return null;
   try {
     const mod = new WAModule(readFileSync(path));
@@ -2978,12 +2973,7 @@ function countAssemblySourceFiles(rootDir: string): number {
  * copies. Returns `null` if no binary is built (run `npm run build:wasm` first).
  */
 function probeWasmBinary(rootDir: string): WasmBinaryProbe | null {
-  interface WasmModuleCtor {
-    new (bytes: Uint8Array): object;
-    exports(m: object): Array<{ name: string; kind: string }>;
-  }
-  const WAModule = (globalThis as unknown as { WebAssembly?: { Module: WasmModuleCtor } })
-    .WebAssembly?.Module;
+  const WAModule = globalThis.WebAssembly?.Module;
   if (!WAModule) return null;
   const candidates = [
     join(rootDir, 'assembly', 'build', 'mathts.wasm'),
