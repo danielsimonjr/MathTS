@@ -48,9 +48,64 @@ import type { CompatFactoryInput } from '../types/compat-types.js';
 /** Input to the create method of an existing instance. */
 export type CompatInstanceCreateInput = CompatFactoryInput | Partial<MathJSConfig>;
 
-/**
- * MathTS instance with mathjs-compatible API
- */
+type Matrix = import('./instance-symbols.js').Matrix;
+// Recognize a simple function definition only. Quoted text, nested
+// expressions and statement blocks must keep the general evaluation type.
+type LettersOnly<S extends string> = S extends `${infer C}${infer Rest}`
+  ? Uppercase<C> extends Lowercase<C>
+    ? false
+    : LettersOnly<Rest>
+  : S extends ''
+    ? true
+    : false;
+type FunctionDefinition<S extends string> = S extends `${string}${';' | '\n' | '\r'}${string}`
+  ? never
+  : S extends `${infer Name}(${infer Args}) = ${string}`
+    ? Name extends ''
+      ? never
+      : LettersOnly<Name> extends true
+        ? Args extends `${string}${'(' | ')'}${string}`
+          ? never
+          : S
+        : never
+    : never;
+type FunctionAssignment = <const S extends string>(
+  expression: S & FunctionDefinition<S>,
+  scope?: import('../types/expression-types.js').MathScope
+) => (...args: unknown[]) => unknown;
+
+// A nonempty row literal proves rank two at construction. A general
+// Matrix may be a vector, so its axis-zero reduction can still be scalar.
+type RowMatrix<T> = import('../types/collection-types.js').CollectionMatrix<T> & {
+  size(): [number, number];
+};
+type RowMatrixFactory = <T extends number>(rows: [T[], ...T[][]]) => RowMatrix<T>;
+type RowReduction = (
+  data: RowMatrix<number>,
+  axis: number
+) => import('./instance-symbols.js').Matrix<number>;
+
+type PublicTypes = {
+  BigNumber: import('../bignumber/bignumber.js').BigNumber;
+  Fraction: import('../fraction/fraction-class.js').mathjsFractionClass;
+  Unit: import('@danielsimonjr/mathts-core').UnitInstance;
+  Matrix: Matrix;
+  DenseMatrix: Matrix;
+  SparseMatrix: Matrix;
+  Chain: ReturnType<ReturnType<typeof createChain>['chain']>;
+  ConstantNode: import('../types/expression-types.js').CompatConstantNode<number>;
+  OperatorNode: import('../types/expression-types.js').CompatOperatorNode<
+    import('../types/expression-types.js').OperatorNodeOp,
+    import('../types/expression-types.js').OperatorNodeFn,
+    import('../types/expression-types.js').MathNode[]
+  >;
+  RelationalNode: import('../types/expression-types.js').CompatRelationalNode;
+};
+type PublicGuards = {
+  [K in keyof PublicTypes as `is${K}`]: (value: unknown) => value is PublicTypes[K];
+};
+
+/** MathTS instance with mathjs-compatible API. */
 interface MathInstanceOverrides {
   eigs: typeof import('../linear-algebra/named.js').eigs;
   lup: typeof import('../linear-algebra/named.js').lup;
@@ -110,7 +165,7 @@ interface MathInstanceOverrides {
   /** Compile expressions with explicit compatibility policy options. */
   compileExpr: CompatCompileWithOptions;
   /** Evaluate an expression or a collection of expressions in this instance. */
-  evaluate: WiredCompatInstance['evaluate'];
+  evaluate: FunctionAssignment & WiredCompatInstance['evaluate'];
   /** Evaluate with an explicit compatibility expression policy. */
   evaluateWithOptions: CompatEvaluateWithOptions;
   reviver: (key: string, value: unknown) => unknown;
@@ -128,13 +183,14 @@ interface MathInstanceOverrides {
   complex: typeof baseShims.complex;
   fraction: typeof baseShims.fraction;
   bignumber: typeof baseShims.bignumber;
-  matrix: typeof baseShims.matrix;
-  sparse: typeof baseShims.sparse;
+  matrix: RowMatrixFactory & typeof baseShims.matrix;
+  diag: ((value: Matrix) => Matrix) & typeof mathFunctions.diag;
+  sparse: ((data: number[]) => Matrix) & typeof baseShims.sparse;
 
   // Arithmetic
-  add: Arithmetic.CompatNamespaceAdd;
+  add: Arithmetic.InstanceAdd;
   subtract: Arithmetic.CompatSubtract;
-  multiply: Arithmetic.CompatMultiply;
+  multiply: Arithmetic.InstanceMultiply;
   divide: Arithmetic.CompatDivide;
   dotDivide: Arithmetic.CompatDotDivide;
   dotMultiply: Arithmetic.CompatDotMultiply;
@@ -145,7 +201,8 @@ interface MathInstanceOverrides {
   toBest: typeof namedToBest;
   lgamma: typeof namedLgamma;
   sqrt: Arithmetic.CompatSqrt;
-  abs: Arithmetic.CompatAbs;
+  abs: ((value: Matrix) => Matrix) & Arithmetic.CompatAbs;
+  log10: ((value: Matrix) => Matrix) & typeof mathFunctions.log10;
   exp: Arithmetic.CompatExp;
   cube: Arithmetic.CompatCube;
   cbrt: Arithmetic.CompatCbrt;
@@ -166,8 +223,8 @@ interface MathInstanceOverrides {
   quantileSeq: import('../types/compat-statistics-types.js').CompatQuantile;
   median: CompatMedian;
   mode: CompatMode;
-  sum: typeof baseShims.sum;
-  mean: CompatMean;
+  sum: RowReduction & typeof baseShims.sum;
+  mean: RowReduction & CompatMean;
   std: typeof baseShims.std;
   variance: typeof baseShims.variance;
   min: typeof baseShims.min;
@@ -204,15 +261,12 @@ interface MathInstanceOverrides {
   det: typeof baseShims.det;
   identity: typeof baseShims.identity;
   zeros: typeof mathFunctions.zeros;
-  ones: typeof baseShims.ones;
+  ones: ((size: [number, number]) => number[][]) & typeof baseShims.ones;
   size: typeof mathFunctions.size;
 
   // Type checking
   isComplex: typeof baseShims.isComplex_;
-  isFraction: typeof baseShims.isFraction_;
-  isBigNumber: typeof baseShims.isBigNumber_;
   isNumber: typeof baseShims.isNumber_;
-  isMatrix: typeof baseShims.isMatrix;
 
   // Constants
   i: typeof baseShims.i;
@@ -236,15 +290,17 @@ interface MathInstanceOverrides {
  * The compat instance: every export of the functions namespace (`create(all)` surfaces
  * them all) except the internal names (#1216) with the compat-specific members above taking precedence. No index signature.
  */
-type MathInstanceMembers = Omit<
-  typeof mathFunctions,
-  | keyof MathInstanceOverrides
-  | keyof typeof instanceSymbols
-  | CompatInternalName
-  | CompatConstantName
-> &
+type MathInstanceMembers = PublicGuards &
+  Omit<
+    typeof mathFunctions,
+    | keyof PublicGuards
+    | keyof MathInstanceOverrides
+    | keyof typeof instanceSymbols
+    | CompatInternalName
+    | CompatConstantName
+  > &
   Omit<MathInstanceOverrides, CompatConstantName> &
-  Omit<typeof instanceSymbols, CompatConstantName> &
+  Omit<typeof instanceSymbols, CompatConstantName | keyof PublicGuards> &
   Record<CompatConstantName, number | ConfiguredBigNumber>;
 
 /** Public instance interface that consumers can augment with functions installed by import(). */

@@ -98,6 +98,9 @@ import {
   RelationalNode as RelationalNodeClass,
   ResultSet as ResultSetClass,
   SymbolNode as SymbolNodeClass,
+  all,
+  create,
+  factory,
   evaluate,
   help,
   isFunctionNode,
@@ -222,3 +225,38 @@ export const mergedValueTypes: [
   isHelp(doc) && isFunctionNode(call),
   isRelationalNode(comparison),
 ];
+
+// Exercise the instance and the named factory through the installed package.
+const math = create(all);
+export const angle: number = math.atan2(3, -3) / math.pi;
+export const diagonal: Matrix = math.diag(math.range(1, 4));
+export const filled: Matrix = math.matrix(math.ones([2, 3]));
+export const chained: MathJsChain<Matrix> = math.chain(math.matrix([[1, 2]])).abs();
+export const quantiles: number[] = math.quantileSeq([1, 2, 3], [0.25, 0.75]);
+export const negativeSquare = factory(
+  'negativeSquare',
+  ['multiply', 'unaryMinus'],
+  ({ multiply, unaryMinus }) =>
+    (x: number): number =>
+      unaryMinus(multiply(x, x))
+);
+export function narrow(
+  value: unknown
+): BigNumber | Fraction | Matrix | Unit | MathJsChain | undefined {
+  if (
+    math.isBigNumber(value) ||
+    math.isFraction(value) ||
+    math.isUnit(value) ||
+    math.isDenseMatrix(value) ||
+    math.isSparseMatrix(value) ||
+    math.isChain(value)
+  )
+    return value;
+  return undefined;
+}
+const binding = math.evaluate('f(x) = x ^ a', { a: 3 });
+export const evaluated: unknown = binding(2);
+const quoted = math.evaluate("'f(x) = 1'");
+export const quotedNeedsNarrowing: unknown extends typeof quoted ? true : false = true;
+export const rowSum: Matrix<number> = math.sum(math.matrix<1 | 2>([[1, 2]]), 0);
+export const logarithm: number = math.chain(1).log(2).done();

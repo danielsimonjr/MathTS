@@ -90,6 +90,7 @@ export type CompatDerivative = ((
   typeof derivative;
 /** Resolving bindings preserves an individual expression or a list of expressions. */
 export type CompatResolve = {
+  (expressions: BridgeMatrix, scope?: MathScope): import('./collection-types.js').CollectionMatrix;
   (expression: Expression, scope?: MathScope): MathNode;
   (expressions: Expression[], scope?: MathScope): MathNode[];
 } & typeof resolve;
