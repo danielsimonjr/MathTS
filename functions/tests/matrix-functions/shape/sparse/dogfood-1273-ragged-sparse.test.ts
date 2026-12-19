@@ -13,9 +13,9 @@ import * as math from '../../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 type Mat = { size(): number[]; toArray(): unknown[]; storage(): string };
-const sparse = math.sparse as unknown as Fn;
-const matrix = math.matrix as unknown as Fn;
-const mjSparse = mathjs.sparse as unknown as Fn;
+const sparse = math.sparse as Fn;
+const matrix = math.matrix as Fn;
+const mjSparse = mathjs.sparse as Fn;
 
 const CASES: Array<[string, unknown, number[], number[][]]> = [
   [

@@ -1,3 +1,4 @@
+import { invoke } from '../runtime-dispatch.js';
 /**
  * #1086 (follow-up M8): `pow`, `cbrt` and `^` of a Complex equal mathjs 15.2.0 bit for bit on
  * the typed functions, the functions evaluator and the expression default scope. Core
@@ -50,7 +51,7 @@ const expressions = [
 
 describe('pow and cbrt of a Complex equal mathjs (#1086, M8)', () => {
   it.each(expressions)('functions evaluate(%s)', (expr) => {
-    same((F.evaluate as unknown as Fn)(expr), mathjs.evaluate(expr), expr);
+    same((F.evaluate as Fn)(expr), mathjs.evaluate(expr), expr);
   });
 
   it.each(expressions)('default scope evaluate(%s)', (expr) => {
@@ -58,8 +59,8 @@ describe('pow and cbrt of a Complex equal mathjs (#1086, M8)', () => {
   });
 
   it('typed pow and cbrt', () => {
-    const pow = F.pow as unknown as Fn;
-    const cbrt = F.cbrt as unknown as Fn;
+    const pow = F.pow as Fn;
+    const cbrt = F.cbrt as Fn;
     same(pow(-8, 1 / 3), mathjs.pow(-8, 1 / 3), 'pow(-8, 1/3)');
     same(pow(new Complex(1, 1), 2), mathjs.pow(mathjs.complex(1, 1), 2), 'pow(1+i, 2)');
     same(
@@ -75,7 +76,7 @@ describe('pow and cbrt of a Complex equal mathjs (#1086, M8)', () => {
     );
     const roots = cbrt(new Complex(-5, 8), true) as Parts[];
     const want = (
-      mathjs.cbrt(mathjs.complex(-5, 8), true) as unknown as { toArray(): Parts[] }
+      invoke(mathjs.cbrt, mathjs.complex(-5, 8), true) as { toArray(): Parts[] }
     ).toArray();
     want.forEach((w, k) => same(roots[k], w, `cbrt(-5+8i, true)[${k}]`));
   });

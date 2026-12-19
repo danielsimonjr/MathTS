@@ -20,8 +20,8 @@ describe('G10 boundary: native eigs must not carry mathjs’s precision quirk', 
         [1, 2],
         [3, 4],
       ],
-      2 as never
-    ) as unknown as { values: number[] };
+      2
+    ) as { values: number[] };
     const v = [...r.values].sort((a, b) => a - b);
     expect(v[0]).toBeCloseTo(-0.3722813232690143, 6);
     expect(v[1]).toBeCloseTo(5.372281323269014, 6);
@@ -32,7 +32,7 @@ describe('G10 boundary: native eigs must not carry mathjs’s precision quirk', 
       [1, 2],
       [3, 4],
     ];
-    const r = eigs(A, 2 as never) as unknown as {
+    const r = eigs(A, 2) as {
       eigenvectors: { value: number; vector: number[] }[];
     };
     for (const p of r.eigenvectors) {

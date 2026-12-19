@@ -1,3 +1,4 @@
+import { runtimeFunctions } from '../../../arithmetic/runtime-dispatch.js';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import * as native from '../../../../dist/index.js';
@@ -13,7 +14,7 @@ const exercised = new Set<string>();
 afterAll(() => {
   expect(Object.keys(roles).filter((name) => !exercised.has(name))).toEqual([]);
 });
-const api = native as unknown as Record<string, (...args: unknown[]) => unknown>;
+const api = runtimeFunctions(native);
 const plain = (x: unknown): unknown =>
   x && typeof x === 'object' && 'toArray' in x && typeof x.toArray === 'function' ? x.toArray() : x;
 function run(name: string, args: unknown[], expression: boolean) {

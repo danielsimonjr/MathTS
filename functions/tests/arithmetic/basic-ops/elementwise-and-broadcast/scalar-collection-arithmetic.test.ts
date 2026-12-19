@@ -28,10 +28,10 @@ import {
 
 type Op = (a: unknown, b: unknown) => unknown;
 const ops: Record<string, Op> = {
-  add: add as unknown as Op,
-  subtract: subtract as unknown as Op,
-  multiply: multiply as unknown as Op,
-  divide: divide as unknown as Op,
+  add: add as Op,
+  subtract: subtract as Op,
+  multiply: multiply as Op,
+  divide: divide as Op,
 };
 const m = (n: number): Unit => new Unit(n, 'm');
 const s = (n: number): Unit => new Unit(n, 's');
@@ -224,6 +224,6 @@ describe('divide(scalar, collection) is matrix division and names the way out (#
   });
 
   it('has the element-wise form in dotDivide', () => {
-    expect((dotDivide as unknown as Op)(2, [1, 2])).toEqual([2, 1]);
+    expect((dotDivide as Op)(2, [1, 2])).toEqual([2, 1]);
   });
 });

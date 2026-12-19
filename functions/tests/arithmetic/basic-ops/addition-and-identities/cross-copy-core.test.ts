@@ -1,3 +1,4 @@
+import { invoke } from '../../runtime-dispatch.js';
 /**
  * A value from a second copy of `@danielsimonjr/mathts-core` must work in typed dispatch (#1033).
  *
@@ -209,7 +210,7 @@ describe('signal design with roots of a second copy', () => {
     // The poles 0.5 +- 0.25i give the denominator z^2 - 1.0 z + 0.3125. A pole read as its
     // magnitude 0.559 gives -1.118 for the middle coefficient.
     for (const p of [p1, p2]) {
-      const [[b0, b1, b2, a0, a1, a2]] = zpk2sos([], p as never, 1);
+      const [[b0, b1, b2, a0, a1, a2]] = zpk2sos([], p, 1);
       expect([b0, b1, b2, a0]).toEqual([1, 0, 0, 1]);
       expect(a1).toBeCloseTo(-1, 12);
       expect(a2).toBeCloseTo(0.3125, 12);
@@ -247,7 +248,7 @@ describe('relational, string and scope functions with values of a second copy', 
   });
 
   it('the bignumber of the factory scope keeps every digit', () => {
-    const bn = (factoryScope as unknown as { bignumber(x: unknown): unknown }).bignumber(
+    const bn = (factoryScope as { bignumber(x: unknown): unknown }).bignumber(
       new core2.BigNumber(A)
     );
     expect(String(bn)).toBe(A);
@@ -264,6 +265,6 @@ describe('relational, string and scope functions with values of a second copy', 
     const { validateDimensionVector } = await import('../../../../src/scalar/scalar-dimension.js');
     const v = Array.from({ length: core1.SI_DIMENSION_LENGTH }, () => new core2.Fraction(0, 1));
     expect(v).toHaveLength(7);
-    expect(() => validateDimensionVector(v as never)).not.toThrow();
+    expect(() => invoke(validateDimensionVector, v)).not.toThrow();
   });
 });

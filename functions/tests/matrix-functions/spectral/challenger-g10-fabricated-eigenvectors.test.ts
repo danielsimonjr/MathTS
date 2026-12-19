@@ -29,7 +29,7 @@ describe('native eigs: every returned eigenvector is an eigenvector (defective b
       [0, 1, 1],
       [0, 0, 1],
     ];
-    const r = eigs(A.map((row) => row.map((x) => bignumber(x))) as never) as unknown as {
+    const r = eigs(A.map((row) => row.map((x) => bignumber(x)))) as {
       eigenvectors: { value: Val; vector: unknown }[];
     };
     // mathjs 15.3.0 and `main` both return 2 eigenpairs here (one per independent direction).
@@ -51,7 +51,7 @@ describe('native eigs: every returned eigenvector is an eigenvector (defective b
       [1, 1],
       [0, 1],
     ];
-    const r = eigs(A as never) as unknown as { eigenvectors: { value: Val; vector: unknown }[] };
+    const r = eigs(A) as { eigenvectors: { value: Val; vector: unknown }[] };
     // mathjs 15.3.0 returns exactly one vector, [1, 0]; `main` matched.
     expect(r.eigenvectors.length).toBe(1);
     const v = toArr(r.eigenvectors[0].vector).map((x) => re(x as Val));

@@ -24,7 +24,7 @@ type EigResult = {
   values: unknown[];
   eigenvectors: Array<{ value: unknown; vector: unknown[] }>;
 };
-const run = (A: unknown[][]): EigResult => eigs(A as never) as unknown as EigResult;
+const run = (A: unknown[][]): EigResult => eigs(A) as EigResult;
 
 /** |A v - l v| / (scale |v|). */
 function residual(A: number[][], l: unknown, v: unknown[], scale: number): number {

@@ -8,9 +8,9 @@ import { forEach, map } from '../../../src/index.js';
 import { factory_sqrt } from '../../../src/factories/internal.js';
 
 type Callable = (...args: unknown[]) => unknown;
-const mapOf = map as unknown as Callable;
-const forEachOf = forEach as unknown as Callable;
-const sqrt = factory_sqrt as unknown as Callable;
+const mapOf = map as Callable;
+const forEachOf = forEach as Callable;
+const sqrt = factory_sqrt as Callable;
 
 function messageOf(run: () => unknown): string {
   try {

@@ -1,3 +1,4 @@
+import { invoke } from '../../arithmetic/runtime-dispatch.js';
 /**
  * #1279, #1155: `resize`, `zeros`, `reshape` and `subset` of a dense matrix with 3 or more axes.
  *
@@ -21,20 +22,20 @@ type Mat = {
   subset(index: unknown, replacement?: unknown, defaultValue?: unknown): unknown;
 };
 
-const matrix = math.matrix as unknown as (data: unknown) => Mat;
-const mjMatrix = mathjs.matrix as unknown as (data: unknown) => Mat;
-const index = math.index as unknown as Fn;
-const mjIndex = mathjs.index as unknown as Fn;
-const subset = math.subset as unknown as Fn;
-const mjSubset = mathjs.subset as unknown as Fn;
-const resize = math.resize as unknown as Fn;
-const mjResize = mathjs.resize as unknown as Fn;
-const reshape = math.reshape as unknown as Fn;
-const mjReshape = mathjs.reshape as unknown as Fn;
-const zeros = math.zeros as unknown as Fn;
-const ones = math.ones as unknown as Fn;
-const mjZeros = mathjs.zeros as unknown as Fn;
-const mjOnes = mathjs.ones as unknown as Fn;
+const matrix = math.matrix as (data: unknown) => Mat;
+const mjMatrix = (...args: unknown[]) => invoke(mathjs.matrix, ...args) as Mat;
+const index = math.index as Fn;
+const mjIndex = mathjs.index as Fn;
+const subset = math.subset as Fn;
+const mjSubset = mathjs.subset as Fn;
+const resize = math.resize as Fn;
+const mjResize = mathjs.resize as Fn;
+const reshape = math.reshape as Fn;
+const mjReshape = mathjs.reshape as Fn;
+const zeros = math.zeros as Fn;
+const ones = math.ones as Fn;
+const mjZeros = mathjs.zeros as Fn;
+const mjOnes = mathjs.ones as Fn;
 
 const D2 = [
   [1, 2],
@@ -205,8 +206,8 @@ describe('#1279 resize keeps every axis', () => {
   });
 
   it('kron of a 3-D matrix and an empty matrix has size [1, 1, 0], as in mathjs', () => {
-    const kron = math.kron as unknown as Fn;
-    const mjKron = mathjs.kron as unknown as Fn;
+    const kron = math.kron as Fn;
+    const mjKron = mathjs.kron as Fn;
     expect(sizeOf(mjKron([[[1]]], mjZeros(0, 0)))).toEqual([1, 1, 0]);
     expect(sizeOf(kron([[[1]]], zeros(0, 0)))).toEqual([1, 1, 0]);
   });
@@ -315,21 +316,18 @@ describe('#1155 subset get reads every axis', () => {
   });
 
   it('the row and column functions keep their shapes', () => {
-    expectSame(
-      (math.row as unknown as Fn)(matrix(D2), 1),
-      (mathjs.row as unknown as Fn)(mjMatrix(D2), 1)
-    );
-    expect(sizeOf((math.row as unknown as Fn)(matrix(D2), 1))).toEqual([1, 2]);
-    expect(sizeOf((math.column as unknown as Fn)(matrix(D2), 1))).toEqual([2, 1]);
+    expectSame((math.row as Fn)(matrix(D2), 1), (mathjs.row as Fn)(mjMatrix(D2), 1));
+    expect(sizeOf((math.row as Fn)(matrix(D2), 1))).toEqual([1, 2]);
+    expect(sizeOf((math.column as Fn)(matrix(D2), 1))).toEqual([2, 1]);
   });
 
   it('the expression A[2, :] and A[:, 2] give a vector, as in mathjs', () => {
-    const evaluate = math.evaluate as unknown as Fn;
+    const evaluate = math.evaluate as Fn;
     // The scope holds A: assignment in an expression is disabled by default.
     const row = evaluate('A[2,:]', { A: matrix(D2) });
     const col = evaluate('A[:,2]', { A: matrix(D2) });
     // mathjs: the same expressions give size [2] (`evaluate('A=[1,2;3,4]; A[2,:]')` is a ResultSet).
-    const mjRow = (mathjs.evaluate as unknown as Fn)('A[2,:]', { A: mjMatrix(D2) });
+    const mjRow = (mathjs.evaluate as Fn)('A[2,:]', { A: mjMatrix(D2) });
     expect(sizeOf(mjRow)).toEqual([2]);
     expect(sizeOf(row)).toEqual([2]);
     expect(dataOf(row)).toEqual([3, 4]);
@@ -338,7 +336,7 @@ describe('#1155 subset get reads every axis', () => {
   });
 
   it('diag of a 3-D matrix still throws the two-dimensional error', () => {
-    const e = thrown(() => (math.diag as unknown as Fn)(matrix(D3)));
+    const e = thrown(() => (math.diag as Fn)(matrix(D3)));
     expect(e).toBeInstanceOf(RangeError);
     expect(e!.message).toBe('Matrix for function diag must be 2 dimensional');
   });
