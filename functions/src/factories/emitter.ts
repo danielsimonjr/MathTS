@@ -1,4 +1,4 @@
-import Emitter from 'tiny-emitter';
+import { TinyEmitter } from 'tiny-emitter';
 
 /** Event methods (`on`, `off`, `once`, `emit`) that `mixin` adds to an object. */
 export interface EmitterMixin {
@@ -8,13 +8,6 @@ export interface EmitterMixin {
   emit: (event: string, ...args: unknown[]) => void;
 }
 
-interface TinyEmitterInstance {
-  on(event: string, callback: (...args: unknown[]) => void, ctx?: unknown): TinyEmitterInstance;
-  off(event: string, callback?: (...args: unknown[]) => void): TinyEmitterInstance;
-  once(event: string, callback: (...args: unknown[]) => void, ctx?: unknown): TinyEmitterInstance;
-  emit(event: string, ...args: unknown[]): TinyEmitterInstance;
-}
-
 /**
  * Extend given object with emitter functions `on`, `off`, `once`, `emit`
  * @param obj - Object to extend with emitter functions
@@ -22,7 +15,7 @@ interface TinyEmitterInstance {
  */
 export function mixin<T extends object>(obj: T): T & EmitterMixin {
   // create event emitter
-  const emitter = new (Emitter as unknown as new () => TinyEmitterInstance)();
+  const emitter = new TinyEmitter();
 
   // bind methods to obj (we don't want to expose the emitter.e Array...)
   const extendedObj = obj as T & EmitterMixin;

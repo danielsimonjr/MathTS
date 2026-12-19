@@ -1,28 +1,21 @@
+import { isConstantNode } from '../simplify/guards.js';
 import { safeNumberType } from '@danielsimonjr/mathts-core/internal';
-import { isConstantNode } from '@danielsimonjr/mathts-core/factory-substrate';
+
 import type {
   MathNode,
   ConstantNode,
   SymbolNode,
   ParenthesisNode,
-  FunctionNode,
   OperatorNode,
   FunctionAssignmentNode,
 } from '../node-types.js';
-import type { ConstNodeLike, ParenNodeLike, DerivativeDependencies } from './types.js';
+import type { DerivativeDependencies } from './types.js';
 
 /** Function name and arguments used by the chain rule. */
 interface FuncNodeLike extends MathNode {
   name: string;
   args: MathNode[];
 }
-/** Operator fields used to select and apply differentiation rules. */
-interface OpNodeLike extends MathNode {
-  op: string;
-  fn: string;
-  args: MathNode[];
-}
-
 /** Bind the recursive differentiation rules to the node constructors. */
 export function createRules({
   typed,
@@ -74,7 +67,7 @@ export function createRules({
       node: ParenthesisNode,
       isConst: (node: MathNode) => boolean
     ): ParenthesisNode {
-      return new ParenthesisNode(_derivative((node as unknown as ParenNodeLike).content, isConst));
+      return new ParenthesisNode(_derivative(node.content, isConst));
     },
 
     'FunctionAssignmentNode, function': function (
@@ -88,7 +81,7 @@ export function createRules({
     },
 
     'FunctionNode, function': function (
-      node: FunctionNode,
+      node: FuncNodeLike,
       isConst: (node: MathNode) => boolean
     ): MathNode {
       if (isConst(node)) {
@@ -102,7 +95,7 @@ export function createRules({
       let negative = false; // is output negative?
 
       let funcDerivative: MathNode | undefined;
-      switch ((node as unknown as FuncNodeLike).name) {
+      switch (node.name) {
         case 'cbrt':
           // d/dx(cbrt(x)) = 1 / (3x^(2/3))
           div = true;
@@ -132,7 +125,7 @@ export function createRules({
           break;
         case 'log10':
         case 'log':
-          if ((node as unknown as FuncNodeLike).name === 'log10') {
+          if (node.name === 'log10') {
             arg1 = createConstantNode(10);
           }
           if (!arg1 && node.args.length === 1) {
@@ -389,7 +382,7 @@ export function createRules({
         default:
           throw new Error(
             'Cannot process function "' +
-              (node as unknown as FuncNodeLike).name +
+              node.name +
               '" in derivative: ' +
               'the function is not supported, undefined, or the number of arguments passed to it are not supported'
           );
@@ -427,7 +420,7 @@ export function createRules({
         // d/dx(sum(f(x)) = sum(f'(x))
         return new OperatorNode(
           node.op,
-          (node as unknown as OpNodeLike).fn,
+          node.fn,
           node.args.map(function (arg: MathNode) {
             return _derivative(arg, isConst);
           })
@@ -437,14 +430,12 @@ export function createRules({
       if (node.op === '-') {
         // d/dx(+/-f(x)) = +/-f'(x)
         if (node.isUnary()) {
-          return new OperatorNode(node.op, (node as unknown as OpNodeLike).fn, [
-            _derivative(node.args[0], isConst),
-          ]);
+          return new OperatorNode(node.op, node.fn, [_derivative(node.args[0], isConst)]);
         }
 
         // Linearity of differentiation, d/dx(f(x) +/- g(x)) = f'(x) +/- g'(x)
         if (node.isBinary()) {
-          return new OperatorNode(node.op, (node as unknown as OpNodeLike).fn, [
+          return new OperatorNode(node.op, node.fn, [
             _derivative(node.args[0], isConst),
             _derivative(node.args[1], isConst),
           ]);
@@ -524,11 +515,7 @@ export function createRules({
 
         if (isConst(arg0)) {
           // If is secretly constant; 0^f(x) = 1 (in JS), 1^f(x) = 1
-          if (
-            isConstantNode(arg0) &&
-            (isZero((arg0 as unknown as ConstNodeLike).value) ||
-              equal((arg0 as unknown as ConstNodeLike).value, 1))
-          ) {
+          if (isConstantNode(arg0) && (isZero(arg0.value) || equal(arg0.value, 1))) {
             return createConstantNode(0);
           }
 
@@ -545,11 +532,11 @@ export function createRules({
         if (isConst(arg1)) {
           if (isConstantNode(arg1)) {
             // If is secretly constant; f(x)^0 = 1 -> d/dx(1) = 0
-            if (isZero((arg1 as unknown as ConstNodeLike).value)) {
+            if (isZero(arg1.value)) {
               return createConstantNode(0);
             }
             // Ignore exponent; f(x)^1 = f(x)
-            if (equal((arg1 as unknown as ConstNodeLike).value, 1)) {
+            if (equal(arg1.value, 1)) {
               return _derivative(arg0, isConst);
             }
           }
@@ -589,7 +576,7 @@ export function createRules({
           'the operator is not supported, undefined, or the number of arguments passed to it are not supported'
       );
     },
-  }) as unknown as (...args: unknown[]) => MathNode;
+  }) as (...args: unknown[]) => MathNode;
 
   /**
    * Helper function to create a constant node with a specific type

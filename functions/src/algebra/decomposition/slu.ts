@@ -6,20 +6,9 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createCsSqr } from '../sparse/csSqr.js';
-import { createCsLu } from '../sparse/csLu.js';
+import { createCsLu, type SparseMatrixData as SparseMatrix } from '../sparse/csLu.js';
 
 // Type definitions
-interface SparseMatrix {
-  type: 'SparseMatrix';
-  isSparseMatrix: true;
-  _values?: unknown[];
-  _index: number[];
-  _ptr: number[];
-  _size: number[];
-  _datatype?: string;
-  toString(): string;
-}
-
 interface SparseMatrixConstructor {
   new (data: {
     values?: unknown[];
@@ -30,37 +19,12 @@ interface SparseMatrixConstructor {
   }): SparseMatrix;
 }
 
-interface SymbolicAnalysis {
-  q: number[] | null;
-  lnz: number;
-  unz: number;
-  parent: number[];
-  cp: number[];
-  leftmost: number[];
-  m2: number;
-  pinv: number[];
-}
-
-interface LUDecomposition {
-  L: SparseMatrix;
-  U: SparseMatrix;
-  pinv: number[];
-}
-
 interface SLUResult {
   L: SparseMatrix;
   U: SparseMatrix;
   p: number[];
   q: number[] | null;
   toString(): string;
-}
-
-interface CsSqrFunction {
-  (order: number, A: SparseMatrix, qr: boolean): SymbolicAnalysis;
-}
-
-interface CsLuFunction {
-  (A: SparseMatrix, S: SymbolicAnalysis, threshold: number): LUDecomposition | null;
 }
 
 interface Dependencies {
@@ -105,7 +69,7 @@ export const createSlu = /* #__PURE__ */ factory(
     largerEq,
     SparseMatrix,
   }: Dependencies) => {
-    const csSqr = createCsSqr({ add, multiply, transpose }) as CsSqrFunction;
+    const csSqr = createCsSqr({ add, multiply, transpose });
     const csLu = createCsLu({
       abs,
       divideScalar,
@@ -114,11 +78,7 @@ export const createSlu = /* #__PURE__ */ factory(
       larger,
       largerEq,
       SparseMatrix,
-      // The CSparse port returns LuResult (L/U as internal SparseMatrixData),
-      // which is the same runtime data the SparseMatrix-typed CsLuFunction
-      // expects; the two declared shapes don't structurally overlap, so cast
-      // through unknown.
-    }) as unknown as CsLuFunction;
+    });
 
     /**
      * Calculate the Sparse Matrix LU decomposition with full pivoting. Sparse Matrix `A` is decomposed in two matrices (`L`, `U`) and two permutation vectors (`pinv`, `q`) where
@@ -219,7 +179,7 @@ export const createSlu = /* #__PURE__ */ factory(
           });
         }
 
-        return result(f.L, f.U, f.pinv, s.q);
+        return result(f.L, f.U, f.pinv, s?.q ?? null);
       },
     });
 

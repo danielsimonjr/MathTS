@@ -26,7 +26,7 @@ const dependencies = ['transpose'] as const;
 
 export const createCsCounts = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ transpose }: CsCountsDependencies) => {
     /**
      * Computes the column counts using the upper triangular part of A.

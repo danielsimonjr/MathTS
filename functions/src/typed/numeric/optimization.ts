@@ -57,7 +57,7 @@ function optimizerWithMatrixResult<Input, Options>(
   return mathTyped(name, {
     'function, any': run,
     'function, any, any': run,
-  }) as unknown as <T extends Input>(
+  }) as <T extends Input>(
     objective: Objective,
     input: T,
     opts?: Options

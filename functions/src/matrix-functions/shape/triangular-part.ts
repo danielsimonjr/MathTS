@@ -9,12 +9,19 @@ import type { BridgeDenseMatrix, BridgeSparseMatrix } from '@danielsimonjr/matht
 import { nativeMatrixRows, type NativeMatrixInput } from '../acceleration/native-matrix-rows.js';
 
 import {
-  factoryIsSparseMatrix as isBoxedSparse,
-  factoryIsDenseMatrix as isBoxedDense,
+  factoryIsSparseMatrix,
+  factoryIsDenseMatrix,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
+function isBoxedSparse(value: unknown): value is BridgeSparseMatrix {
+  return factoryIsSparseMatrix(value) && 'map' in value;
+}
+function isBoxedDense(value: unknown): value is BridgeDenseMatrix {
+  return factoryIsDenseMatrix(value) && 'map' in value;
+}
+
 type Rows = readonly number[][];
-type Input = NativeMatrixInput<Rows>;
+type Input = NativeMatrixInput<Rows> | BridgeDenseMatrix | BridgeSparseMatrix;
 type Triangular = {
   (a: Rows, k?: number): number[][];
   (a: DenseMatrix, k?: number): DenseMatrix;
@@ -32,17 +39,12 @@ function triangular(name: string, keep: (diagonal: number, k: number) => boolean
     const entry = (v: number, i: number, j: number) => (keep(j - i, k) ? v : 0);
     if (isSparseMatrix(a)) return a.mapNonZeros(entry);
     if (isDenseMatrix(a)) return a.map(entry);
-    if (isBoxedSparse(a) && 'map' in a) {
-      return (a as unknown as BridgeSparseMatrix).map(
-        (v, [i, j]) => (keep(j - i, k) ? v : 0),
-        true
-      );
+    if (isBoxedSparse(a)) {
+      return a.map((v, [i, j]) => (keep(j - i, k) ? v : 0), true);
     }
-    if (isBoxedDense(a) && 'map' in a) {
-      const dense = a as unknown as BridgeDenseMatrix;
-      if (dense.size().length !== 2)
-        throw new RangeError(name + ' expects a two-dimensional matrix');
-      return dense.map((v, [i, j]) => entry(v, i, j));
+    if (isBoxedDense(a)) {
+      if (a.size().length !== 2) throw new RangeError(name + ' expects a two-dimensional matrix');
+      return a.map((v, [i, j]) => entry(v, i, j));
     }
     const rows = nativeMatrixRows(a);
     return rows.map((row, i) => row.map((v, j) => entry(v, i, j)));

@@ -1,3 +1,7 @@
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import { factory, orNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   createMatAlgo03xDSf,
@@ -5,7 +9,6 @@ import {
   createMatAlgo05xSfSf,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical or operation
@@ -100,10 +103,10 @@ export const createOr = /* #__PURE__ */ factory(
         ),
       },
       matrixAlgorithmSuite({
-        SS: matAlgo05xSfSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      })
+        SS: matAlgo05xSfSf,
+        DS: matAlgo03xDSf,
+        Ss: matAlgo12xSfs,
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
   }
 );

@@ -79,7 +79,7 @@ const dependencies = [
 
 export const createCsChol = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({
     divideScalar,
     sqrt,

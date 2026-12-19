@@ -50,4 +50,4 @@ function forwardDifferences(input: number[] | VectorMatrix, order?: number) {
 export const differences = mathTyped('differences', {
   any: forwardDifferences,
   'any, any': forwardDifferences,
-}) as unknown as typeof forwardDifferences;
+}) as typeof forwardDifferences;

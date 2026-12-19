@@ -5,7 +5,6 @@ import {
   withAsF64,
   asReadReturnedF64,
   makeUnaryArrayDispatch,
-  type RawWasm,
 } from '../../bridges/common.js';
 import {
   cosPiScalar,
@@ -241,7 +240,7 @@ function besselOrderDispatch(
 ): Float64Array {
   const n = xs.length;
   if (n >= WASM_SPECIAL_THRESHOLD && kernelTakes(order) && wasmPolicyAllows(asName, n)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: <asName>(order, xs) -> Float64Array.

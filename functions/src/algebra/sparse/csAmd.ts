@@ -30,7 +30,7 @@ const dependencies = ['add', 'multiply', 'transpose'] as const;
 
 export const createCsAmd = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ add, multiply, transpose }: CsAmdDependencies) => {
     /**
      * Approximate minimum degree ordering. The minimum degree algorithm is a widely used

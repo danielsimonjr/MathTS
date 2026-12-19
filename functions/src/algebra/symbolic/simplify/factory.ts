@@ -220,16 +220,16 @@ const buildSimplify =
       'Node, Array': _simplify,
       'Node, Array, Map': _simplify,
       'Node, Array, Map, Object': _simplify,
-    }) as unknown as TypedFunction & {
+    }) as TypedFunction & {
       defaultContext?: SimplifyContext;
       realContext?: SimplifyContext;
       positiveContext?: SimplifyContext;
       rules?: SimplifyRule[];
     };
-    (typed as unknown as { removeConversion: (c: unknown) => void }).removeConversion({
+    typed.removeConversion({
       from: 'Object',
       to: 'Map',
-      convert: createMap,
+      convert: createMap as (value: unknown) => unknown,
     });
 
     simplify.defaultContext = defaultContext;
@@ -307,21 +307,15 @@ const buildSimplify =
       >,
       context: SimplifyContext | undefined
     ): CanonicalRule {
-      const newRule: Partial<CanonicalRule> = {};
-      if (ruleObject.s) {
-        const lr = ruleObject.s.split('->');
-        if (lr.length === 2) {
-          newRule.l = lr[0] as unknown as MathNode;
-          newRule.r = lr[1] as unknown as MathNode;
-        } else {
-          throw SyntaxError('Could not parse rule: ' + ruleObject.s);
-        }
-      } else {
-        newRule.l = ruleObject.l as unknown as MathNode;
-        newRule.r = ruleObject.r as unknown as MathNode;
+      const sides = ruleObject.s ? ruleObject.s.split('->') : [ruleObject.l, ruleObject.r];
+      const [left, right] = sides;
+      if (sides.length !== 2 || left === undefined || right === undefined) {
+        throw SyntaxError('Could not parse rule: ' + ruleObject.s);
       }
-      newRule.l = removeParens(parse(newRule.l as unknown as string));
-      newRule.r = removeParens(parse(newRule.r as unknown as string));
+      const newRule: CanonicalRule = {
+        l: removeParens(parse(left)),
+        r: removeParens(parse(right)),
+      };
       if ('imposeContext' in ruleObject && ruleObject.imposeContext) {
         newRule.imposeContext = ruleObject.imposeContext;
       }
@@ -335,24 +329,22 @@ const buildSimplify =
         newRule.evaluate = parse(ruleObject.evaluate as string);
       }
 
-      if (isAssociative(newRule.l!, context)) {
-        const nonCommutative = !isCommutative(newRule.l!, context);
+      if (isAssociative(newRule.l, context)) {
+        const nonCommutative = !isCommutative(newRule.l, context);
         let leftExpandsym: SymbolNode;
         // Gen. the LHS placeholder used in this NC-context specific expansion rules
         if (nonCommutative) leftExpandsym = _getExpandPlaceholderSymbol();
 
-        const makeNode = createMakeNodeFunction(
-          newRule.l! as unknown as Parameters<typeof createMakeNodeFunction>[0]
-        );
+        const makeNode = createMakeNodeFunction(newRule.l);
         const expandsym = _getExpandPlaceholderSymbol();
-        const expandedL = makeNode([newRule.l!, expandsym]);
+        const expandedL = makeNode([newRule.l, expandsym]);
         // Push the expandsym into the deepest possible branch.
         // This helps to match the newRule against nodes returned from getSplits() later on.
         flatten(expandedL as OperatorNode, context);
         unflattenr(expandedL as OperatorNode, context);
         newRule.expanded = {
           l: expandedL,
-          r: makeNode([newRule.r!, expandsym]),
+          r: makeNode([newRule.r, expandsym]),
         };
 
         // In and for a non-commutative context, attempting with yet additional expansion rules makes
@@ -361,8 +353,8 @@ const buildSimplify =
         if (nonCommutative) {
           // 'Non-commutative' 1: LHS (placeholder) only
           newRule.expandedNC1 = {
-            l: makeNode([leftExpandsym!, newRule.l!]),
-            r: makeNode([leftExpandsym!, newRule.r!]),
+            l: makeNode([leftExpandsym!, newRule.l]),
+            r: makeNode([leftExpandsym!, newRule.r]),
           };
           // 'Non-commutative' 2: farmost LHS and RHS placeholders
           newRule.expandedNC2 = {
@@ -372,7 +364,7 @@ const buildSimplify =
         }
       }
 
-      return newRule as CanonicalRule;
+      return newRule;
     }
 
     /**

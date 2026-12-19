@@ -206,15 +206,9 @@ export const format = /* #__PURE__ */ unaryCollectionCallback(
     // BigNumber of a second copy of core (#1033).
     any: (x: unknown): string => {
       if (isBigNumber(x)) {
-        const bn = x as unknown as {
-          isNaN: () => boolean;
-          isFinite: () => boolean;
-          isNegative: () => boolean;
-          toString: () => string;
-        };
-        if (bn.isNaN()) return 'NaN';
-        if (!bn.isFinite()) return bn.isNegative() ? '-Infinity' : 'Infinity';
-        return bn.toString();
+        if (x.isNaN()) return 'NaN';
+        if (!x.isFinite()) return x.isNegative() ? '-Infinity' : 'Infinity';
+        return x.toString();
       }
       return formatValue(x, undefined);
     },

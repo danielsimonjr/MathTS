@@ -194,7 +194,7 @@ function subtractFrom(whole: number, f: Fraction): Fraction {
 /** The tokens of an exact constant text: numbers, `pi`, `sqrt`, `+ - * / ^` and brackets. */
 const EXACT_TEXT_TOKENS = /^(?:\d+(?:\.\d+)?|pi|sqrt|[()+\-*/^])+$/;
 
-/** True when `text` has any of `operators` outside brackets, apart from a leading sign. */
+/** True when `text` contains one of `operators` outside brackets, apart from a leading sign. */
 function hasTopLevelOperator(text: string, operators: string): boolean {
   let depth = 0;
   for (let i = 0; i < text.length; i++) {

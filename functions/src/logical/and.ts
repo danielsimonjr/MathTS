@@ -1,3 +1,7 @@
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import { factory, andNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   createMatAlgo02xDS0,
@@ -6,7 +10,6 @@ import {
   createMatAlgo06xS0S0,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical and operation
@@ -107,69 +110,49 @@ export const createAnd = /* #__PURE__ */ factory(
 
         'SparseMatrix, any': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: Matrix, y: ScalarValue): Matrix => {
+            (x: Matrix & Parameters<typeof matAlgo11xS0s>[0], y: ScalarValue) => {
               // check scalar
               if (not(y)) {
                 // return zero matrix
                 return zeros(x.size(), x.storage());
               }
-              return matAlgo11xS0s(
-                x as unknown as Parameters<typeof matAlgo11xS0s>[0],
-                y,
-                self,
-                false
-              ) as unknown as Matrix;
+              return matAlgo11xS0s(x, y, self, false);
             }
         ),
 
         'DenseMatrix, any': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: Matrix, y: ScalarValue): Matrix => {
+            (x: Matrix & Parameters<typeof matAlgo14xDs>[0], y: ScalarValue) => {
               // check scalar
               if (not(y)) {
                 // return zero matrix
                 return zeros(x.size(), x.storage());
               }
-              return matAlgo14xDs(
-                x as unknown as Parameters<typeof matAlgo14xDs>[0],
-                y,
-                self,
-                false
-              ) as unknown as Matrix;
+              return matAlgo14xDs(x, y, self, false);
             }
         ),
 
         'any, SparseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: ScalarValue, y: Matrix): Matrix => {
+            (x: ScalarValue, y: Matrix & Parameters<typeof matAlgo11xS0s>[0]) => {
               // check scalar
               if (not(x)) {
                 // return zero matrix
                 return zeros(y.size(), y.storage());
               }
-              return matAlgo11xS0s(
-                y as unknown as Parameters<typeof matAlgo11xS0s>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+              return matAlgo11xS0s(y, x, self, true);
             }
         ),
 
         'any, DenseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: ScalarValue, y: Matrix): Matrix => {
+            (x: ScalarValue, y: Matrix & Parameters<typeof matAlgo14xDs>[0]) => {
               // check scalar
               if (not(x)) {
                 // return zero matrix
                 return zeros(y.size(), y.storage());
               }
-              return matAlgo14xDs(
-                y as unknown as Parameters<typeof matAlgo14xDs>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+              return matAlgo14xDs(y, x, self, true);
             }
         ),
 
@@ -190,9 +173,9 @@ export const createAnd = /* #__PURE__ */ factory(
         ),
       },
       matrixAlgorithmSuite({
-        SS: matAlgo06xS0S0 as unknown as AlgorithmFunction,
-        DS: matAlgo02xDS0 as unknown as AlgorithmFunction,
-      })
+        SS: matAlgo06xS0S0,
+        DS: matAlgo02xDS0,
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
   }
 );
