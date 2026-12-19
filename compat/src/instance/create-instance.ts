@@ -85,15 +85,12 @@ import './internal-names.generated.js';
 import { createPrototypeLevels, definePrototypeAccessor } from './instance-layout.js';
 import { UNARY_NUMBER_FAST_PATH } from '../dispatch/number-fast-path.js';
 import { chainTypedFromInstance, createChain } from './chain-create.js';
-import {
-  normalizeInstanceFormatOptions,
-  wrapParseNodeForCompatToString,
-} from '../fraction/fraction-format-parity.js';
+import { normalizeInstanceFormatOptions } from '../fraction/fraction-format-parity.js';
 import { CompatComplexBase, toCompatComplex } from '../complex/complex-prototype.js';
 import { compatConstantReaders } from './instance-constants.js';
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
-import { wireMathjsInstanceApi } from './instance-api.js';
+import { wireMathjsInstanceApi, formatFractionNode } from './instance-api.js';
 import {
   applyMathjsErrorBoundaries,
   toMathjsError,
@@ -659,7 +656,10 @@ export function createCompatInstance(
             }
           }
         }
-        return (baseShims.atan2 as (...a: unknown[]) => unknown)(...args);
+        return adoptCompatMatrix(
+          (baseShims.atan2 as (...a: unknown[]) => unknown)(...args),
+          instanceMatrixCtors
+        );
       };
       return withFractionRejection(
         createCompatAtan2(atan2BigNumberAndTyped, {
@@ -854,7 +854,7 @@ export function createCompatInstance(
     member: (name) => (symbolicAlgebraHolder.instance ?? flat)[name],
     finishNode: (node) => {
       const owner = symbolicAlgebraHolder.instance;
-      return wrapParseNodeForCompatToString(
+      return formatFractionNode(
         (owner ? rebuildWithNodeClasses(node, owner) : node) as {
           toString(options?: unknown): string;
         },
@@ -1534,7 +1534,8 @@ export function createCompatInstance(
         typed: internalFactories.factory_compatBridge.createCompatTyped(),
         matrix: scopedMatrix,
         compare: mathFunctions.compare,
-        compareNatural: mathFunctions.compareNatural,
+        compareNatural: (x: unknown, y: unknown) =>
+          (instance.compareNatural as (x: unknown, y: unknown) => number)(x, y),
       });
     }
     return raw;
