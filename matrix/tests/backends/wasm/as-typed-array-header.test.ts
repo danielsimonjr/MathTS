@@ -63,32 +63,11 @@ describe('M7 — WASMBackend allocHeader header bytes', () => {
   });
 
   it('Float64 and Int32 caches write the same header layout', () => {
-    type Priv = {
-      wasmModule: { memory: WebAssembly.Memory };
-      allocCache: {
-        acquire: (
-          m: unknown,
-          len: number
-        ) => {
-          headerPtr: number;
-          bufferPtr: number;
-          length: number;
-        };
-        release: (a: { headerPtr: number; bufferPtr: number; length: number }) => void;
-      };
-      int32Cache: {
-        acquire: (
-          m: unknown,
-          len: number
-        ) => {
-          headerPtr: number;
-          bufferPtr: number;
-          length: number;
-        };
-        release: (a: { headerPtr: number; bufferPtr: number; length: number }) => void;
-      };
+    const priv = {
+      wasmModule: backend['wasmModule']!,
+      allocCache: backend['allocCache'],
+      int32Cache: backend['int32Cache'],
     };
-    const priv = backend as unknown as Priv;
     const mem = priv.wasmModule.memory.buffer;
 
     const nF = 8;

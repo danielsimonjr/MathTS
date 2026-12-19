@@ -397,7 +397,7 @@ describe.each([
   // cases would pass on it. The build makes matrix/dist/wasm/mathts-as.wasm.
   it(`the AssemblyScript module is ${useWasm ? 'loaded' : 'not loaded'}`, async () => {
     await init();
-    const mod = (backend as unknown as { wasmModule: Record<string, unknown> | null }).wasmModule;
+    const mod = backend['wasmModule'];
     if (!useWasm) {
       expect(mod).toBeNull();
       return;
@@ -407,7 +407,7 @@ describe.each([
       'WASMBackend.initialize() fell back to JS: run `bun run build` from the repo root'
     ).not.toBeNull();
     for (const name of ['matrix_lu_decompose', 'matrix_qr_decompose', 'matrix_inverse']) {
-      expect(typeof mod?.[name], `${name} exported by the AS binary`).toBe('function');
+      expect(typeof Reflect.get(mod!, name), `${name} exported by the AS binary`).toBe('function');
     }
   });
 

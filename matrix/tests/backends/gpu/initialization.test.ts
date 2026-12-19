@@ -330,11 +330,7 @@ describe('Workgroup calculations', () => {
     const backend = new GPUBackend();
 
     // Access private method through type assertion for testing
-    const calculateWorkgroups = (
-      backend as unknown as {
-        calculateWorkgroups: (m: number, n: number) => [number, number, number];
-      }
-    ).calculateWorkgroups.bind(backend);
+    const calculateWorkgroups = backend['calculateWorkgroups'].bind(backend);
 
     // Default workgroup size is [16, 16, 1]
     expect(calculateWorkgroups(32, 32)).toEqual([2, 2, 1]);

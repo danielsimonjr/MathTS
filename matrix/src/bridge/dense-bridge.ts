@@ -284,7 +284,8 @@ export class BridgeDenseMatrix {
     }
     const row = Array.isArray(indexOrRow) ? indexOrRow[0] : indexOrRow;
     if (this._size.length === 1) {
-      return this._data[row] as unknown as number;
+      const vector: (number | number[])[] = this._data;
+      return vector[row] as number;
     }
     const j = Array.isArray(indexOrRow) ? indexOrRow[1] : (col as number);
     return this._data[row][j];
@@ -318,7 +319,8 @@ export class BridgeDenseMatrix {
       if (index[k] < 0) validateIndex(index[k], this._size[k]);
     }
     if (this._size.length === 1) {
-      (this._data as unknown as number[])[index[0]] = value;
+      const vector: (number | number[])[] = this._data;
+      vector[index[0]] = value;
     } else if (this._size.length === 2) {
       this._data[index[0]][index[1]] = value;
     } else {
@@ -577,7 +579,8 @@ export class BridgeDenseMatrix {
     }
     // Return as a 1D matrix (column vector)
     const m = new BridgeDenseMatrix();
-    m._data = values as unknown as number[][];
+    const storage: { _data: number[] | number[][] } = m;
+    storage._data = values;
     m._size = [diagLen];
     return m;
   }
@@ -677,7 +680,7 @@ export class BridgeDenseMatrix {
   ): BridgeDenseMatrix {
     const [rows, cols] = size;
     // A matrix of diagonal values gives its entries, as in mathjs.
-    if (isBridgeMatrix(value)) value = value.valueOf() as unknown as number[];
+    if (isBridgeMatrix(value)) value = value.valueOf() as number[];
     const data: number[][] = Array.from({ length: rows }, () => new Array(cols).fill(defaultValue));
     // Determine diagonal length
     const kRow = k < 0 ? -k : 0;

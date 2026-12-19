@@ -28,7 +28,7 @@ type Counts = {
 
 /** Counts calls on the four WebAssembly entry points and restores them. */
 function watchWebAssembly() {
-  const wa = WebAssembly as unknown as Record<string, unknown>;
+  const wa = WebAssembly as Record<string, unknown>;
   const names = ['compile', 'instantiate', 'compileStreaming', 'instantiateStreaming'] as const;
   const originals = Object.fromEntries(names.map((n) => [n, wa[n]])) as Record<
     (typeof names)[number],
@@ -79,8 +79,8 @@ async function makeFixture(opts: { manifest: boolean; tampered: boolean }): Prom
 
 // Exercise the load path directly. initialize() catches errors for JS fallback.
 function backendLoad() {
-  const backend = new WASMBackend() as unknown as { loadAsModule(path: string): Promise<unknown> };
-  return backend.loadAsModule.bind(backend);
+  const backend = new WASMBackend();
+  return backend['loadAsModule'].bind(backend);
 }
 
 /**

@@ -72,8 +72,8 @@ const PATHS: Path[] = [
 beforeAll(async () => {
   await asBackend.initialize();
   // A silent fallback would test the JS path twice.
-  expect((asBackend as unknown as { wasmModule: unknown }).wasmModule).not.toBeNull();
-  expect((jsBackend as unknown as { wasmModule: unknown }).wasmModule).toBeNull();
+  expect(asBackend['wasmModule']).not.toBeNull();
+  expect(jsBackend['wasmModule']).toBeNull();
 });
 
 describe.each(PATHS)('#1172 $name', ({ backend }) => {
@@ -416,11 +416,7 @@ describe('#1172 the JS Householder kernel takes the norm of a huge column by sca
   // `qrDecomposition` scales a huge matrix into range before it calls a kernel (#1123), so the
   // kernel is called directly: a column above 2^500 has squares that overflow above about 1.34e154.
   const kernel = (a: number[][]): { q: DenseMatrix; r: DenseMatrix } =>
-    (
-      new WASMBackend() as unknown as {
-        qrDecompositionJS(m: DenseMatrix): { q: DenseMatrix; r: DenseMatrix };
-      }
-    ).qrDecompositionJS(dm(a));
+    new WASMBackend()['qrDecompositionJS'](dm(a));
 
   it.each([
     ['three 1e200', [[1e200], [1e200], [1e200]], -Math.sqrt(3) * 1e200],
