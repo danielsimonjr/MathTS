@@ -11,6 +11,7 @@
  *  - everything else (numbers, units, wrong arity) reaches the base function.
  */
 
+import { mathjsBigintToNumber } from '../linear-algebra/typed.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import {
   COMPAT_BIGNUMBER_TRIG,
@@ -56,6 +57,23 @@ export function createCompatTrigOverrides(
     if (name === 'acos') fn = wrapCompatArcNumberBranch(fn, complexJsAcos, predictable);
     const complexFormula = COMPAT_COMPLEX_TRIG[name];
     if (complexFormula) fn = wrapCompatTrigComplexBranch(fn, complexFormula);
+    // Convert before selecting the real or complex branch, as mathjs typed dispatch does.
+    if (name.startsWith('a')) {
+      fn = new Proxy(fn, {
+        apply(target, receiver, args: unknown[]) {
+          const x = args[0];
+          if (args.length === 1) {
+            if (typeof x === 'bigint') args[0] = mathjsBigintToNumber(x);
+            if (typeof x === 'string') {
+              const n = Number(x);
+              if (Number.isNaN(n)) throw new Error(`Cannot convert "${x}" to a number`);
+              args[0] = n;
+            }
+          }
+          return Reflect.apply(target, receiver, args);
+        },
+      });
+    }
     out[name] = withFractionRejection(wrapBigNumber(fn, COMPAT_BIGNUMBER_TRIG[name]), 1);
   }
   return out;

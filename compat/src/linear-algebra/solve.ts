@@ -149,200 +149,94 @@ function orZero(value: Scalar): Scalar {
   return value || 0;
 }
 
-export const createLsolve: LinalgFactory = /* #__PURE__ */ factory(
-  'lsolve',
-  triangularDependencies,
-  ({
-    typed,
-    matrix,
-    divideScalar,
-    multiplyScalar,
-    subtractScalar,
-    isZero,
-    DenseMatrix,
-  }: TriangularDependencies) => {
-    const solveValidation = createSolveValidation(DenseMatrix);
+/** Share the substitution order with the corresponding all-solutions solver. */
+function createSolve(fnName: 'lsolve' | 'usolve', forward: boolean): LinalgFactory {
+  return factory(
+    fnName,
+    triangularDependencies,
+    ({
+      typed,
+      matrix,
+      divideScalar,
+      multiplyScalar,
+      subtractScalar,
+      isZero,
+      DenseMatrix,
+    }: TriangularDependencies) => {
+      const step = forward ? 1 : -1;
+      const solveValidation = createSolveValidation(DenseMatrix);
 
-    function denseForwardSubstitution(m: Dense, b: unknown): Dense {
-      const bdata = solveValidation(m, b, true)._data as Scalar[][];
-      const rows = m._size[0];
-      const columns = m._size[1];
-      const x: Scalar[][] = [];
-      const mdata = m._data as Scalar[][];
-      for (let j = 0; j < columns; j++) {
-        const bj = orZero(bdata[j][0]);
-        let xj: Scalar;
-        if (!isZero(bj)) {
-          const vjj = mdata[j][j];
-          if (isZero(vjj)) {
-            throw new Error(SINGULAR);
-          }
-          xj = divideScalar(bj, vjj);
-          for (let i = j + 1; i < rows; i++) {
-            bdata[i] = [subtractScalar(orZero(bdata[i][0]), multiplyScalar(xj, mdata[i][j]))];
-          }
-        } else {
-          xj = 0;
-        }
-        x[j] = [xj];
-      }
-      return newDense(DenseMatrix, { data: x, size: [rows, 1] });
-    }
-
-    function sparseForwardSubstitution(m: Sparse, b: unknown): Dense {
-      const bdata = solveValidation(m, b, true)._data as Scalar[][];
-      const rows = m._size[0];
-      const columns = m._size[1];
-      const values = m._values as Scalar[];
-      const index = m._index;
-      const ptr = m._ptr;
-      const x: Scalar[][] = [];
-      for (let j = 0; j < columns; j++) {
-        const bj = orZero(bdata[j][0]);
-        if (!isZero(bj)) {
-          let vjj: Scalar = 0;
-          const jValues: Scalar[] = [];
-          const jIndices: number[] = [];
-          const firstIndex = ptr[j];
-          const lastIndex = ptr[j + 1];
-          for (let k = firstIndex; k < lastIndex; k++) {
-            const i = index[k];
-            if (i === j) {
-              vjj = values[k];
-            } else if (i > j) {
-              jValues.push(values[k]);
-              jIndices.push(i);
+      function denseSubstitution(m: Dense, b: unknown): Dense {
+        const bdata = solveValidation(m, b, true)._data as Scalar[][];
+        const rows = m._size[0];
+        const columns = m._size[1];
+        const x: Scalar[][] = [];
+        const mdata = m._data as Scalar[][];
+        for (let j = forward ? 0 : columns - 1; forward ? j < columns : j >= 0; j += step) {
+          const bj = orZero(bdata[j][0]);
+          let xj: Scalar;
+          if (!isZero(bj)) {
+            const vjj = mdata[j][j];
+            if (isZero(vjj)) {
+              throw new Error(SINGULAR);
             }
-          }
-          if (isZero(vjj)) {
-            throw new Error(SINGULAR);
-          }
-          const xj = divideScalar(bj, vjj);
-          for (let k = 0, l = jIndices.length; k < l; k++) {
-            const i = jIndices[k];
-            bdata[i] = [subtractScalar(orZero(bdata[i][0]), multiplyScalar(xj, jValues[k]))];
+            xj = divideScalar(bj, vjj);
+            for (let i = j + step; forward ? i < rows : i >= 0; i += step) {
+              bdata[i] = [subtractScalar(orZero(bdata[i][0]), multiplyScalar(xj, mdata[i][j]))];
+            }
+          } else {
+            xj = 0;
           }
           x[j] = [xj];
-        } else {
-          x[j] = [0];
         }
+        return newDense(DenseMatrix, { data: x, size: [rows, 1] });
       }
-      return newDense(DenseMatrix, { data: x, size: [rows, 1] });
-    }
 
-    return typed('lsolve', {
-      'SparseMatrix, Array | Matrix': function (m: Sparse, b: unknown) {
-        return sparseForwardSubstitution(m, b);
-      },
-      'DenseMatrix, Array | Matrix': function (m: Dense, b: unknown) {
-        return denseForwardSubstitution(m, b);
-      },
-      'Array, Array | Matrix': function (a: unknown[], b: unknown) {
-        const m = matrix(a) as Dense;
-        const r = denseForwardSubstitution(m, b);
-        return r.valueOf();
-      },
-    });
-  }
-);
-
-export const createUsolve: LinalgFactory = /* #__PURE__ */ factory(
-  'usolve',
-  triangularDependencies,
-  ({
-    typed,
-    matrix,
-    divideScalar,
-    multiplyScalar,
-    subtractScalar,
-    isZero,
-    DenseMatrix,
-  }: TriangularDependencies) => {
-    const solveValidation = createSolveValidation(DenseMatrix);
-
-    function denseBackwardSubstitution(m: Dense, b: unknown): Dense {
-      const bdata = solveValidation(m, b, true)._data as Scalar[][];
-      const rows = m._size[0];
-      const columns = m._size[1];
-      const x: Scalar[][] = [];
-      const mdata = m._data as Scalar[][];
-      for (let j = columns - 1; j >= 0; j--) {
-        const bj = orZero(bdata[j][0]);
-        let xj: Scalar;
-        if (!isZero(bj)) {
-          const vjj = mdata[j][j];
-          if (isZero(vjj)) {
-            throw new Error(SINGULAR);
-          }
-          xj = divideScalar(bj, vjj);
-          for (let i = j - 1; i >= 0; i--) {
-            bdata[i] = [subtractScalar(orZero(bdata[i][0]), multiplyScalar(xj, mdata[i][j]))];
-          }
-        } else {
-          xj = 0;
-        }
-        x[j] = [xj];
-      }
-      return newDense(DenseMatrix, { data: x, size: [rows, 1] });
-    }
-
-    function sparseBackwardSubstitution(m: Sparse, b: unknown): Dense {
-      const bdata = solveValidation(m, b, true)._data as Scalar[][];
-      const rows = m._size[0];
-      const columns = m._size[1];
-      const values = m._values as Scalar[];
-      const index = m._index;
-      const ptr = m._ptr;
-      const x: Scalar[][] = [];
-      for (let j = columns - 1; j >= 0; j--) {
-        const bj = orZero(bdata[j][0]);
-        if (!isZero(bj)) {
-          let vjj: Scalar = 0;
-          const jValues: Scalar[] = [];
-          const jIndices: number[] = [];
-          const firstIndex = ptr[j];
-          const lastIndex = ptr[j + 1];
-          for (let k = lastIndex - 1; k >= firstIndex; k--) {
-            const i = index[k];
-            if (i === j) {
-              vjj = values[k];
-            } else if (i < j) {
-              jValues.push(values[k]);
-              jIndices.push(i);
+      function sparseSubstitution(m: Sparse, b: unknown): Dense {
+        const bdata = solveValidation(m, b, true)._data as Scalar[][];
+        const rows = m._size[0];
+        const columns = m._size[1];
+        const x: Scalar[][] = [];
+        for (let j = forward ? 0 : columns - 1; forward ? j < columns : j >= 0; j += step) {
+          const bj = orZero(bdata[j][0]);
+          if (!isZero(bj)) {
+            const { Mii: vjj, iValues: jValues, iIndices: jIndices } = sparseColumn(m, j, forward);
+            if (isZero(vjj)) {
+              throw new Error(SINGULAR);
             }
+            const xj = divideScalar(bj, vjj);
+            for (let k = 0, l = jIndices.length; k < l; k++) {
+              const i = jIndices[k];
+              // Only sparse backward substitution preserves a falsy right-hand side.
+              const rhs = forward ? orZero(bdata[i][0]) : bdata[i][0];
+              bdata[i] = [subtractScalar(rhs, multiplyScalar(xj, jValues[k]))];
+            }
+            x[j] = [xj];
+          } else {
+            x[j] = [0];
           }
-          if (isZero(vjj)) {
-            throw new Error(SINGULAR);
-          }
-          const xj = divideScalar(bj, vjj);
-          for (let k = 0, l = jIndices.length; k < l; k++) {
-            const i = jIndices[k];
-            // The sparse backward substitution of mathjs has no `|| 0` here.
-            bdata[i] = [subtractScalar(bdata[i][0], multiplyScalar(xj, jValues[k]))];
-          }
-          x[j] = [xj];
-        } else {
-          x[j] = [0];
         }
+        return newDense(DenseMatrix, { data: x, size: [rows, 1] });
       }
-      return newDense(DenseMatrix, { data: x, size: [rows, 1] });
-    }
 
-    return typed('usolve', {
-      'SparseMatrix, Array | Matrix': function (m: Sparse, b: unknown) {
-        return sparseBackwardSubstitution(m, b);
-      },
-      'DenseMatrix, Array | Matrix': function (m: Dense, b: unknown) {
-        return denseBackwardSubstitution(m, b);
-      },
-      'Array, Array | Matrix': function (a: unknown[], b: unknown) {
-        const m = matrix(a) as Dense;
-        const r = denseBackwardSubstitution(m, b);
-        return r.valueOf();
-      },
-    });
-  }
-);
+      return typed(fnName, {
+        'SparseMatrix, Array | Matrix': function (m: Sparse, b: unknown) {
+          return sparseSubstitution(m, b);
+        },
+        'DenseMatrix, Array | Matrix': function (m: Dense, b: unknown) {
+          return denseSubstitution(m, b);
+        },
+        'Array, Array | Matrix': function (a: unknown[], b: unknown) {
+          const m = matrix(a) as Dense;
+          const r = denseSubstitution(m, b);
+          return r.valueOf();
+        },
+      });
+    }
+  );
+}
+export const createLsolve = /* #__PURE__ */ createSolve('lsolve', true);
+export const createUsolve = /* #__PURE__ */ createSolve('usolve', false);
 
 /** The column entries of a sparse column on one side of the diagonal, and the diagonal. */
 function sparseColumn(

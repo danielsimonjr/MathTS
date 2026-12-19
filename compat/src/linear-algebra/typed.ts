@@ -90,57 +90,59 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
     // arguments are type-checked (so for performance it's important to put the
     // most used types first).
     typed.clear();
-    typed.addTypes([
-      { name: 'number', test: checks.isNumber },
-      { name: 'Complex', test: checks.isComplex },
-      { name: 'BigNumber', test: checks.isBigNumber },
-      { name: 'bigint', test: checks.isBigInt },
-      { name: 'Fraction', test: checks.isFraction },
-      { name: 'Unit', test: checks.isUnit },
-      // The following type matches a valid variable name, i.e., an alphanumeric
-      // string starting with an alphabetic character. It is used (at least)
-      // in the definition of the derivative() function, as the argument telling
-      // what to differentiate over must (currently) be a variable.
-      // mathjs writes `isString && regexp.test(s)`: the guard is the function itself, which
-      // is always truthy, so the test is the regular expression on the value as a string.
-      { name: 'identifier', test: (s: unknown) => IDENTIFIER.test(s as string) },
-      { name: 'string', test: checks.isString },
-      { name: 'Chain', test: checks.isChain },
-      { name: 'Array', test: checks.isArray },
-      { name: 'Matrix', test: checks.isMatrix },
-      { name: 'DenseMatrix', test: checks.isDenseMatrix },
-      { name: 'SparseMatrix', test: checks.isSparseMatrix },
-      { name: 'Range', test: checks.isRange },
-      { name: 'Index', test: checks.isIndex },
-      { name: 'boolean', test: checks.isBoolean },
-      { name: 'ResultSet', test: checks.isResultSet },
-      { name: 'Help', test: checks.isHelp },
-      { name: 'function', test: checks.isFunction },
-      { name: 'Date', test: checks.isDate },
-      { name: 'RegExp', test: checks.isRegExp },
-      { name: 'null', test: checks.isNull },
-      { name: 'undefined', test: checks.isUndefined },
-
-      { name: 'AccessorNode', test: checks.isAccessorNode },
-      { name: 'ArrayNode', test: checks.isArrayNode },
-      { name: 'AssignmentNode', test: checks.isAssignmentNode },
-      { name: 'BlockNode', test: checks.isBlockNode },
-      { name: 'ConditionalNode', test: checks.isConditionalNode },
-      { name: 'ConstantNode', test: checks.isConstantNode },
-      { name: 'FunctionNode', test: checks.isFunctionNode },
-      { name: 'FunctionAssignmentNode', test: checks.isFunctionAssignmentNode },
-      { name: 'IndexNode', test: checks.isIndexNode },
-      { name: 'Node', test: checks.isNode },
-      { name: 'ObjectNode', test: checks.isObjectNode },
-      { name: 'OperatorNode', test: checks.isOperatorNode },
-      { name: 'ParenthesisNode', test: checks.isParenthesisNode },
-      { name: 'RangeNode', test: checks.isRangeNode },
-      { name: 'RelationalNode', test: checks.isRelationalNode },
-      { name: 'SymbolNode', test: checks.isSymbolNode },
-
-      { name: 'Map', test: checks.isMap },
-      { name: 'Object', test: checks.isObject }, // order 'Object' last, it matches on other classes too
-    ]);
+    // Preserve dispatch priority. Object matches other classes and must come last.
+    const names = [
+      'number',
+      'Complex',
+      'BigNumber',
+      'bigint',
+      'Fraction',
+      'Unit',
+      'identifier',
+      'string',
+      'Chain',
+      'Array',
+      'Matrix',
+      'DenseMatrix',
+      'SparseMatrix',
+      'Range',
+      'Index',
+      'boolean',
+      'ResultSet',
+      'Help',
+      'function',
+      'Date',
+      'RegExp',
+      'null',
+      'undefined',
+      'AccessorNode',
+      'ArrayNode',
+      'AssignmentNode',
+      'BlockNode',
+      'ConditionalNode',
+      'ConstantNode',
+      'FunctionNode',
+      'FunctionAssignmentNode',
+      'IndexNode',
+      'Node',
+      'ObjectNode',
+      'OperatorNode',
+      'ParenthesisNode',
+      'RangeNode',
+      'RelationalNode',
+      'SymbolNode',
+      'Map',
+      'Object',
+    ];
+    typed.addTypes(
+      names.map((name) => {
+        // mathjs tests the string representation even for non-string identifiers.
+        if (name === 'identifier')
+          return { name, test: (s: unknown) => IDENTIFIER.test(s as string) };
+        const suffix = name === 'bigint' ? 'BigInt' : name[0].toUpperCase() + name.slice(1);
+        return { name, test: checks['is' + suffix] };
+      })
+    );
 
     typed.addConversions([
       {
