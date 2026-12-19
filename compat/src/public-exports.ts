@@ -183,7 +183,9 @@ export {
 
 export {
   namedIdentity as identity,
+  namedLyap as lyap,
   namedOnes as ones,
+  namedPinv as pinv,
   namedZeros as zeros,
 } from './factories/named-dispatch-exports.js';
 
@@ -210,8 +212,6 @@ export {
   lsolveAll,
   lup,
   lusolve,
-  lyap,
-  pinv,
   qr,
   rotate,
   rotationMatrix,

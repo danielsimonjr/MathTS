@@ -755,12 +755,10 @@
         "createLsolveAll",
         "createLup",
         "createLusolve",
-        "createLyap",
         "createMatAlgo11xS0s",
         "createMatAlgo14xDs",
         "createMultiplyScalar",
         "createNorm",
-        "createPinv",
         "createPow",
         "createQr",
         "createRealSymmetric",
@@ -802,7 +800,7 @@
         "usolveAll"
       ],
       "filesGlob": ["compat/src/linear-algebra/**"],
-      "reason": "#1791 / #1843: compat/src/linear-algebra/ is the mathjs 15.3.0 linear-algebra factory graph ported in compat (the factories of qr, lup, slu, the solvers, det, inv, pinv, eigs, schur, sqrtm, expm, norm, lyap, sylvester, dot, kron, divide, multiply, pow and the complex.js scalar functions they call), dispatched by typed-function 4.2.1, and its named exports (named.ts, the functions of that graph under the default config). The digits of a decomposition follow from the algorithm and the scalar functions, so compat runs the mathjs algorithm while the native packages keep their own (critical libraries are not changed to match mathjs). Replaces the G10 compat/src/mathjs-eigs/ port (#1561). Guarded by compat/tests/linear-algebra/solvers-and-products/linalg-oracle-1791*.test.ts against the live mathjs 15.3.0 package."
+      "reason": "#1791 / #1843: compat/src/linear-algebra/ is the mathjs 15.3.0 linear-algebra factory graph ported in compat (the factories of qr, lup, slu, the solvers, det, inv, eigs, schur, sqrtm, expm, norm, sylvester, dot, kron, divide, multiply, pow and the complex.js scalar functions they call), dispatched by typed-function 4.2.1, and its named exports (named.ts, the functions of that graph under the default config). The named exports lyap and pinv use the functions factories (#1855). The digits of a decomposition follow from the algorithm and the scalar functions, so compat runs the mathjs algorithm while the native packages keep their own (critical libraries are not changed to match mathjs). Replaces the G10 compat/src/mathjs-eigs/ port (#1561). Guarded by compat/tests/linear-algebra/solvers-and-products/linalg-oracle-1791*.test.ts against the live mathjs 15.3.0 package."
     },
     {
       "names": ["Parser"],

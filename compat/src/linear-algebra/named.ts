@@ -169,8 +169,6 @@ export const lup = /* #__PURE__ */ namedResult(
 export const lusolve = /* #__PURE__ */ namedResult(
   compatLinalg.lusolve
 ) as unknown as typeof mathFunctions.lusolve;
-export const lyap: Fn = compatLinalg.lyap;
-export const pinv = compatLinalg.pinv as unknown as typeof mathFunctions.pinv;
 export const qr = /* #__PURE__ */ namedResult(
   compatLinalg.qr
 ) as unknown as Decompose<QRDecomposition> & typeof mathFunctions.qr;
