@@ -11,6 +11,7 @@
  * mathjs 15.3.0 (`lib/esm/function/statistics/`) statement by statement, on the
  * dependencies of the instance kernel (see `kernel.ts`).
  */
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { isNumber } from '@danielsimonjr/mathts-core/internal';
 import type { KernelResolver } from '../types/compat-types.js';
 import { createMathjsPartitionSelect } from '../matrix/partition-select-core.js';
@@ -785,78 +786,17 @@ export function mathjsStatisticsOverrides(
     quantileSeq: createMathjsQuantileSeq,
 
     corr: (resolve) => {
-      const typed = typedOf(resolve);
-      const matrix = dep(resolve, 'matrix');
-      const sqrt = dep(resolve, 'sqrt');
-      const sum = dep(resolve, 'sum');
-      const add = dep(resolve, 'add');
-      const subtract = dep(resolve, 'subtract');
-      const multiply = dep(resolve, 'multiply');
-      const pow = dep(resolve, 'pow');
-      const divide = dep(resolve, 'divide');
-
-      const isEmptyRow = (value: unknown) => Array.isArray(value) && value.length === 0;
-
-      // The textbook sum formula of mathjs, term by term: another (more stable) formula
-      // rounds differently in the last digits.
-      function correlation(A: unknown[], B: unknown[]): unknown {
-        if (A.some(isEmptyRow) || B.some(isEmptyRow)) {
-          throw new Error('For A^b, A must be 2 dimensional (A has 1 dimensions)');
-        }
-        const n = A.length;
-        const sumX = sum(A);
-        const sumY = sum(B);
-        const sumXY = A.reduce((acc, x, index) => add(acc, multiply(x, B[index])), 0);
-        const sumXSquare = sum(A.map((x) => pow(x, 2)));
-        const sumYSquare = sum(B.map((y) => pow(y, 2)));
-        const numerator = subtract(multiply(n, sumXY), multiply(sumX, sumY));
-        const denominator = sqrt(
-          multiply(
-            subtract(multiply(n, sumXSquare), pow(sumX, 2)),
-            subtract(multiply(n, sumYSquare), pow(sumY, 2))
-          )
-        );
-        return divide(numerator, denominator);
-      }
-
-      function corr(A: unknown[], B: unknown[]): unknown {
-        if (Array.isArray(A[0]) && Array.isArray(B[0])) {
-          const correlations: unknown[] = [];
-          if (A.length !== B.length) {
-            throw new SyntaxError('Dimension mismatch. Array A and B must have the same length.');
-          }
-          for (let i = 0; i < A.length; i++) {
-            const rowA = A[i] as unknown[];
-            const rowB = B[i] as unknown[];
-            if (rowA.length !== rowB.length) {
-              throw new SyntaxError(
-                'Dimension mismatch. Array A and B must have the same number of elements.'
-              );
-            }
-            correlations.push(correlation(rowA, rowB));
-          }
-          return correlations;
-        }
-        if (A.length !== B.length) {
-          throw new SyntaxError(
-            'Dimension mismatch. Array A and B must have the same number of elements.'
-          );
-        }
-        return correlation(A, B);
-      }
-
-      return typed('corr', {
-        'Array, Array': (A: unknown[], B: unknown[]) => corr(A, B),
-        // mathjs has only the signatures around this one. For an Array with a Matrix its
-        // typed-function keeps the first argument and converts the second: the Matrix
-        // becomes an Array (`valueOf`) and the result is an Array. The native registry
-        // converts the Array to a Matrix instead, so that pair is named here. A Matrix
-        // with an Array is `Matrix, Matrix` in both registries.
+      const { createCorr } = factory_compatBridge.compatFactoryExports();
+      const corr = createCorr(
+        Object.fromEntries(
+          createCorr.dependencies.map((name) => [name, resolve(name)])
+        ) as Parameters<typeof createCorr>[0]
+      );
+      return typedOf(resolve)('corr', {
+        'Array, Array': corr,
+        // Pin mathjs conversion order. The native registry would promote A to a Matrix.
         'Array, Matrix': (A: unknown[], B: MatrixValue) => corr(A, B.valueOf()),
-        'Matrix, Matrix': (A: MatrixValue, B: MatrixValue) => {
-          const res = corr(A.toArray(), B.toArray());
-          return Array.isArray(res) ? matrix(res) : res;
-        },
+        'Matrix, Matrix': corr,
       });
     },
   };
