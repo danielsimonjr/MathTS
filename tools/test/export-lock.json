@@ -10754,6 +10754,20 @@
       "isFraction": {
         "kind": "function"
       }
+    },
+    "./internal": {
+      "TrigMethod": {
+        "kind": "type"
+      },
+      "decimalPower": {
+        "kind": "function"
+      },
+      "decimalTrig": {
+        "kind": "function"
+      },
+      "nativeRationalPower": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-ast": {

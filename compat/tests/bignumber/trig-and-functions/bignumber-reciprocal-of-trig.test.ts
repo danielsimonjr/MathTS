@@ -46,7 +46,7 @@ it('evaluates trig at the operand precision before dividing at the receiving pre
   }
 });
 
-it('keeps Decimal division for custom bounds on either owner and for an oversized native scale', () => {
+it('uses native division for custom bounds on either owner and for an oversized native scale', () => {
   for (const [operandMin, instanceMax, precision] of [
     [-2, 9e15, 7],
     [-9e15, 2, 7],
@@ -63,7 +63,7 @@ it('keeps Decimal division for custom bounds on either owner and for an oversize
     const spy = vi.spyOn(NativeBigNumber.prototype, 'divide');
     try {
       expect((a.csc(new X(text)) as InstanceType<typeof X>).valueOf()).toBe(expected);
-      expect(spy).not.toHaveBeenCalled();
+      expect(spy).toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }

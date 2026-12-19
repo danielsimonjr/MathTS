@@ -107,7 +107,7 @@ it('rounds an exact fourth root at precision 1 natively, as mathjs does', () => 
   }
 });
 
-it('preserves the fallback for exact squares outside the proven domain and neighboring exponents', () => {
+it('uses native rounding for exact squares outside the proven domain and neighboring exponents', () => {
   const math = compat.create(compat.all);
   for (const [base, y, p] of [
     ['4', '0.50000000000000000001', 7],
@@ -123,8 +123,12 @@ it('preserves the fallback for exact squares outside the proven domain and neigh
     const C = math.BigNumber.clone({ precision: p });
     const spy = vi.spyOn(Decimal.prototype, 'pow');
     try {
-      math.pow(new C(base), math.bignumber(y));
-      expect(spy).toHaveBeenCalled();
+      const expected = new (Decimal.clone({ precision: p }))(base).pow(y).valueOf();
+      spy.mockClear();
+      expect((math.pow(new C(base), math.bignumber(y)) as InstanceType<typeof C>).valueOf()).toBe(
+        expected
+      );
+      expect(spy).not.toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }
