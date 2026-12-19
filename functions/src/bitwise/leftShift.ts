@@ -1,4 +1,7 @@
-import { matrixDispatchRows } from '../matrix-functions/iteration/matrix-rows.js';
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import {
   factory,
   cloneArray as clone,
@@ -152,11 +155,11 @@ export const createLeftShift = /* #__PURE__ */ factory(
             }
         ),
       },
-      matrixDispatchRows(matrixAlgorithmSuite, {
+      matrixAlgorithmSuite({
         SS: matAlgo08xS0Sid,
         DS: matAlgo01xDSid,
         SD: matAlgo02xDS0,
-      })
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
   }
 );

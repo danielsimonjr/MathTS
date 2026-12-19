@@ -1,4 +1,7 @@
-import { matrixDispatchRows } from '../matrix-functions/iteration/matrix-rows.js';
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import {
   factory,
   rightLogShiftNumber,
@@ -143,12 +146,12 @@ export const createRightLogShift = /* #__PURE__ */ factory(
             }
         ),
       },
-      matrixDispatchRows(matrixAlgorithmSuite, {
+      matrixAlgorithmSuite({
         // a zero shift still has to be evaluated: x >>> 0 is not x for x < 0
         SS: matAlgo09xS0Sf,
         DS: matAlgo03xDSf,
         SD: matAlgo02xDS0,
-      })
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
     return rejectBigNumberShift(shift);
   }

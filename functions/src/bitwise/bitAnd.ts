@@ -1,4 +1,7 @@
-import { matrixDispatchRows } from '../matrix-functions/iteration/matrix-rows.js';
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import { factory, bitAndNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   bitAndBigNumber,
@@ -59,11 +62,11 @@ export const createBitAnd = /* #__PURE__ */ factory(
         'BigNumber, BigNumber': bitAndBigNumber,
         'bigint, bigint': (x: bigint, y: bigint): bigint => x & y,
       },
-      matrixDispatchRows(matrixAlgorithmSuite, {
+      matrixAlgorithmSuite({
         SS: matAlgo06xS0S0,
         DS: matAlgo02xDS0,
         Ss: matAlgo11xS0s,
-      })
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
   }
 );

@@ -1,4 +1,7 @@
-import { matrixDispatchRows } from '../matrix-functions/iteration/matrix-rows.js';
+import type {
+  MatrixDispatchAlgorithms,
+  MatrixDispatchOptions,
+} from '../matrix-functions/iteration/matrix-rows.js';
 import { factory, xorNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   createMatAlgo03xDSf,
@@ -100,11 +103,11 @@ export const createXor = /* #__PURE__ */ factory(
               self(x.value || 0, y.value || 0) as boolean
         ),
       },
-      matrixDispatchRows(matrixAlgorithmSuite, {
+      matrixAlgorithmSuite({
         SS: matAlgo07xSSf,
         DS: matAlgo03xDSf,
         Ss: matAlgo12xSfs,
-      })
+      } satisfies MatrixDispatchAlgorithms as MatrixDispatchOptions)
     );
   }
 );
