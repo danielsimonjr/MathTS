@@ -8,7 +8,7 @@ import {
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsUnit as isUnit,
-  factoryIsBigNumber as isBigNumber,
+  factoryIsBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isNumOrBig } from '../../shared/is.js';
@@ -22,6 +22,14 @@ export { _factorSolver } from './stiff.js';
 import type { ForcingFunction, ODEOptions, SolveODESolution } from './types.js';
 export { rosenbrockSolve, rodasSolve, bdfSolve, radauSolve };
 export type { ForcingFunction, ODEOptions, SolveODESolution } from './types.js';
+
+type OdeBigNumber = import('@danielsimonjr/mathts-core').BigNumber & {
+  constructor: { precision: number };
+};
+
+function isBigNumber(value: unknown): value is OdeBigNumber {
+  return factoryIsBigNumber(value);
+}
 
 interface SolveODEDependencies {
   typed: TypedFunction;
@@ -111,17 +119,13 @@ export function rungeKuttaTableau<T>(
 function _roundBig<T>(v: T): T {
   if (Array.isArray(v)) return v.map(_roundBig) as T;
   if (!isBigNumber(v)) return v;
-  const b = v as unknown as {
-    roundToPrecision(p: number): unknown;
-    constructor: { precision: number };
-  };
-  return b.roundToPrecision(b.constructor.precision) as T;
+  return v.roundToPrecision(v.constructor.precision) as T;
 }
 
 /** A plain number from a number or a BigNumber; NaN for any other type. */
 function _plainNumber(v: unknown): number {
   if (typeof v === 'number') return v;
-  return isBigNumber(v) ? (v as unknown as BigNumber).toNumber() : NaN;
+  return isBigNumber(v) ? v.toNumber() : NaN;
 }
 
 /**
@@ -157,7 +161,7 @@ function _firstStepGuess(
  */
 function _isNonFinite(v: unknown): boolean {
   if (typeof v === 'number') return !Number.isFinite(v);
-  return isBigNumber(v) && !(v as unknown as BigNumber).isFinite();
+  return isBigNumber(v) && !v.isFinite();
 }
 
 /**
@@ -500,11 +504,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
             if (h === 0 || !Number.isFinite(h) || tNow + h === tNow) {
               throw _underflowError(rkMethod, tNow, h, lastRejectedRatio);
             }
-          } else if (
-            isBigNumber(h) &&
-            isNumOrBig(t[n]) &&
-            _bigStepUnderflows(h as unknown as BigNumber, t[n], t0, tf)
-          ) {
+          } else if (isBigNumber(h) && isNumOrBig(t[n]) && _bigStepUnderflows(h, t[n], t0, tf)) {
             throw _underflowError(rkMethod, t[n], h, lastRejectedRatio);
           }
 
@@ -693,10 +693,9 @@ export const createSolveODE = /* #__PURE__ */ factory(
      * need more than 1/u steps to cross the span. The comparison is exact (`gt`): the typed
      * `larger` applies relTol.
      */
-    function _bigStepUnderflows(h: BigNumber, tNow: unknown, t0: unknown, tf: unknown): boolean {
+    function _bigStepUnderflows(h: OdeBigNumber, tNow: unknown, t0: unknown, tf: unknown): boolean {
       if (!h.isFinite()) return true;
-      const precision = (h as unknown as { constructor: { precision: number } }).constructor
-        .precision;
+      const precision = h.constructor.precision;
       const u = bignumber(`1e${1 - precision}`);
       const span = abs(subtract(bignumber(tf as never), bignumber(t0 as never))) as BigNumber;
       const here = abs(bignumber(tNow as never)) as BigNumber;
@@ -786,7 +785,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
         }
         return out;
       },
-    }) as unknown as SolveODEFunction;
+    }) as SolveODEFunction;
     return solveODE;
   }
 );

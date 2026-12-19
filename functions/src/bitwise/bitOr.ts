@@ -1,3 +1,4 @@
+import { matrixDispatchRows } from '../matrix-functions/iteration/matrix-rows.js';
 import { factory, bitOrNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   bitOrBigNumber,
@@ -6,7 +7,6 @@ import {
   createMatAlgo01xDSid,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bitOr
@@ -62,10 +62,10 @@ export const createBitOr = /* #__PURE__ */ factory(
         'BigNumber, BigNumber': bitOrBigNumber,
         'bigint, bigint': (x: bigint, y: bigint): bigint => x | y,
       },
-      matrixAlgorithmSuite({
-        SS: matAlgo04xSidSid as unknown as AlgorithmFunction,
-        DS: matAlgo01xDSid as unknown as AlgorithmFunction,
-        Ss: matAlgo10xSids as unknown as AlgorithmFunction,
+      matrixDispatchRows(matrixAlgorithmSuite, {
+        SS: matAlgo04xSidSid,
+        DS: matAlgo01xDSid,
+        Ss: matAlgo10xSids,
       })
     );
   }

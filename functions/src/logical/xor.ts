@@ -1,3 +1,4 @@
+import { matrixDispatchRows } from '../matrix-functions/iteration/matrix-rows.js';
 import { factory, xorNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   createMatAlgo03xDSf,
@@ -5,7 +6,6 @@ import {
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical xor operation
@@ -100,10 +100,10 @@ export const createXor = /* #__PURE__ */ factory(
               self(x.value || 0, y.value || 0) as boolean
         ),
       },
-      matrixAlgorithmSuite({
-        SS: matAlgo07xSSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
+      matrixDispatchRows(matrixAlgorithmSuite, {
+        SS: matAlgo07xSSf,
+        DS: matAlgo03xDSf,
+        Ss: matAlgo12xSfs,
       })
     );
   }

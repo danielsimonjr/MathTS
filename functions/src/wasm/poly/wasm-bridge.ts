@@ -25,13 +25,7 @@
  */
 
 import { wasmLoader } from '../WasmLoader.js';
-import {
-  getWasm,
-  isAsWasm,
-  withAsF64,
-  asReadReturnedF64,
-  type RawWasm,
-} from '../bridges/common.js';
+import { getWasm, isAsWasm, withAsF64, asReadReturnedF64 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
 import { solveAugmentedNormalEquations } from '../../typed/polynomial/normal-equations-solve.js';
 
@@ -109,7 +103,7 @@ function polyDivModJS(
 export function polyMulDispatch(a: Float64Array, b: Float64Array): Float64Array {
   const bigEnough = a.length >= WASM_POLY_THRESHOLD || b.length >= WASM_POLY_THRESHOLD;
   if (bigEnough && wasmPolicyAllows('poly_mul_f64', Math.max(a.length, b.length))) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: poly_mul_f64(a, b) -> Float64Array.
@@ -139,7 +133,7 @@ export function polyDivModDispatch(
 
   const bigEnough = num.length >= WASM_POLY_THRESHOLD;
   if (bigEnough && wasmPolicyAllows('poly_div_mod_f64', num.length)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: poly_div_mod_f64(num, den) -> [quotient | remainder].
@@ -266,7 +260,7 @@ function discriminantJS(p: Float64Array): number {
 export function resultantDispatch(p: Float64Array, q: Float64Array): number {
   const bigEnough = p.length >= WASM_POLY_THRESHOLD || q.length >= WASM_POLY_THRESHOLD;
   if (bigEnough && wasmPolicyAllows('poly_resultant_f64', Math.max(p.length, q.length))) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: poly_resultant_f64(p, q) -> f64.
@@ -289,7 +283,7 @@ export function resultantDispatch(p: Float64Array, q: Float64Array): number {
 export function discriminantDispatch(p: Float64Array): number {
   const bigEnough = p.length >= WASM_POLY_THRESHOLD;
   if (bigEnough && wasmPolicyAllows('poly_discriminant_f64', p.length)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: poly_discriminant_f64(p) -> f64.
@@ -443,7 +437,7 @@ function fitDispatch(
   if (xs.length !== ys.length) throw new Error('xs and ys must have the same length');
 
   if (xs.length >= WASM_POLY_FIT_THRESHOLD && wasmPolicyAllows(asName, xs.length)) {
-    const wasm = getWasm() as unknown as RawWasm | null;
+    const wasm = getWasm();
     if (wasm && isAsWasm(wasm)) {
       try {
         // AS managed ABI: <asName>(xs, ys, degree) -> Float64Array (len degree+1).

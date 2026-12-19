@@ -73,7 +73,7 @@ function residualNorm(
  * others held at 0). Each outer iteration adds to `P` the inactive index
  * with the most positive gradient component `w_j = (A^T(b - Ax))_j`, solves
  * the unconstrained least-squares problem restricted to the columns in `P`
- * (via `leastSquares`), and — if that restricted solution has any
+ * (via `leastSquares`), and — if that restricted solution contains any
  * non-positive component — walks back along the line from the current `x`
  * toward it until the first such component would hit zero, dropping that
  * index from `P` and re-solving. Terminates when no inactive index has a

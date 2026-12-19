@@ -25,6 +25,7 @@ export interface DenseMatrix {
   isDenseMatrix: true;
   _data: ScalarValue[][];
   _size: number[];
+  size(): number[];
   _datatype?: string;
   valueOf(): ScalarValue[][];
 }
@@ -36,6 +37,7 @@ interface SparseMatrix {
   _index: number[];
   _ptr: number[];
   _size: number[];
+  size(): number[];
   _datatype?: string;
   valueOf(): ScalarValue[][];
 }
@@ -46,14 +48,6 @@ interface DenseMatrixConstructor {
 
 interface ScalarFunction {
   (a: ScalarValue, b: ScalarValue): ScalarValue;
-}
-
-interface SolveValidationFunction {
-  (
-    matrix: DenseMatrix | SparseMatrix,
-    b: ScalarValue[][] | DenseMatrix | SparseMatrix,
-    copy: boolean
-  ): DenseMatrix;
 }
 
 interface Dependencies {
@@ -85,9 +79,7 @@ export const createUsolveAll = /* #__PURE__ */ factory(
   ({ typed, matrix, divideScalar, multiplyScalar, subtractScalar, DenseMatrix }: Dependencies) => {
     const solveValidation = createSolveValidation({
       DenseMatrix,
-    } as unknown as Parameters<
-      typeof createSolveValidation
-    >[0]) as unknown as SolveValidationFunction;
+    });
 
     /**
      * Finds all solutions of a linear equation system by backward substitution. Matrix must be an upper triangular matrix.
@@ -113,7 +105,7 @@ export const createUsolveAll = /* #__PURE__ */ factory(
      *
      * @return {DenseMatrix[] | Array[]}  An array of affine-independent column vectors (x) that solve the linear system
      */
-    return typed(name, {
+    return typed<DenseMatrix[] | ScalarValue[][][]>(name, {
       'SparseMatrix, Array | Matrix': function (
         m: SparseMatrix,
         b: ScalarValue[][] | DenseMatrix | SparseMatrix
@@ -135,10 +127,10 @@ export const createUsolveAll = /* #__PURE__ */ factory(
       'Array, Array | Matrix': function (
         a: ScalarValue[][],
         b: ScalarValue[][] | DenseMatrix | SparseMatrix
-      ): DenseMatrix[] {
+      ): ScalarValue[][][] {
         const m = matrix(a) as DenseMatrix;
         const R = _denseBackwardSubstitution(m, b);
-        return R.map((r: DenseMatrix) => r.valueOf()) as unknown as DenseMatrix[];
+        return R.map((r: DenseMatrix) => r.valueOf());
       },
     });
 

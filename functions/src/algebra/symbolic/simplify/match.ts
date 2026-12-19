@@ -194,7 +194,7 @@ export function createMatcher(
           return [];
         }
       } else if (isFunctionNode(rule)) {
-        if ((rule as unknown as NodeLike).name !== (node as unknown as NodeLike).name) {
+        if (!isFunctionNode(node) || rule.name !== node.name) {
           return [];
         }
       }
@@ -417,7 +417,7 @@ export function createMatcher(
           return false;
         }
       } else if (isFunctionNode(p)) {
-        if ((p as unknown as NodeLike).name !== (q as unknown as NodeLike).name) {
+        if (!isFunctionNode(q) || p.name !== q.name) {
           return false;
         }
       }

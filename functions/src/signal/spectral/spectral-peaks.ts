@@ -66,7 +66,7 @@ interface PeakBases {
  * index of a direction is the closest sample that holds that direction's minimum. Matches
  * `scipy.signal.peak_prominences`'s single-peak case, including the base indices.
  */
-function prominenceAndBases(x: readonly number[], i: number): PeakBases {
+function prominenceAndBases(x: ArrayLike<number>, i: number): PeakBases {
   const peakHeight = x[i];
 
   let leftMin = peakHeight;
@@ -91,7 +91,7 @@ function prominenceAndBases(x: readonly number[], i: number): PeakBases {
 }
 
 /** Topographic prominence of the peak at index `i` (see {@link prominenceAndBases}). */
-function peakProminence(x: readonly number[], i: number): number {
+function peakProminence(x: ArrayLike<number>, i: number): number {
   return prominenceAndBases(x, i).prominence;
 }
 
@@ -101,7 +101,7 @@ function peakProminence(x: readonly number[], i: number): number {
  * `distance` filter. Processes peaks from tallest to shortest, removing any
  * not-yet-removed neighbor within `distance`.
  */
-function filterByDistance(x: readonly number[], peaks: number[], distance: number): number[] {
+function filterByDistance(x: ArrayLike<number>, peaks: number[], distance: number): number[] {
   const order = peaks.map((_, idx) => idx).sort((a, b) => x[peaks[b]] - x[peaks[a]]);
   const keep = new Array<boolean>(peaks.length).fill(true);
 
@@ -139,9 +139,9 @@ export const findPeaks = /* @__PURE__ */ optionalVectorTransform(
   findPeaksArray
 );
 
-function findPeaksArray(x: readonly number[], opts?: FindPeaksOptions): number[] {
+function findPeaksArray(x: ArrayLike<number>, opts?: FindPeaksOptions): number[] {
   // Typed sample arrays use the shared sample conversion.
-  if (!Array.isArray(x)) x = toSamples('findPeaks', x, 'x') as unknown as readonly number[];
+  if (!Array.isArray(x)) x = toSamples('findPeaks', x, 'x');
   let peaks: number[] = [];
   for (let i = 1; i < x.length - 1; i++) {
     if (x[i - 1] < x[i] && x[i] > x[i + 1]) peaks.push(i);

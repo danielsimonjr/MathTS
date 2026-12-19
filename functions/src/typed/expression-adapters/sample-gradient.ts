@@ -1,3 +1,4 @@
+import type { VectorSignatures } from '../../shared/vector-transform.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { gradient as sampleGradient } from '../../numeric/elementwise-and-fitting/gradient-and-hessian.js';
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
@@ -15,8 +16,8 @@ function run(y: Samples | VectorMatrix, x?: Grid) {
 }
 
 /** Estimate a sample gradient on a regular or explicit grid, retaining the samples' storage. */
-const gradientOfSamples = mathTyped('gradient', {
+const gradientOfSamples = mathTyped<VectorSignatures>('gradient', {
   any: run,
   'any, any': run,
-}) as unknown as typeof run;
+}) as typeof run;
 export { gradientOfSamples as gradient };

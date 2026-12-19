@@ -1,3 +1,4 @@
+import { matrixDispatchRows } from '../matrix-functions/iteration/matrix-rows.js';
 import {
   factory,
   rightLogShiftNumber,
@@ -14,7 +15,6 @@ import {
   createMatrixAlgorithmSuite,
   createMatAlgo15xAs,
   type TypedFunction,
-  type AlgorithmFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for rightLogShift
@@ -96,57 +96,34 @@ export const createRightLogShift = /* #__PURE__ */ factory(
         // note that x >>> 0 is not x for a negative x, so there is no shortcut
         // for shifting a matrix by zero
         'SparseMatrix, number': typed.referToSelf(
-          (self: TypedFunction) =>
-            (x: Matrix, y: number): Matrix =>
-              matAlgo11xS0s(
-                x as unknown as Parameters<typeof matAlgo11xS0s>[0],
-                y,
-                self,
-                false
-              ) as unknown as Matrix
+          (self: TypedFunction) => (x: Matrix & Parameters<typeof matAlgo11xS0s>[0], y: number) =>
+            matAlgo11xS0s(x, y, self, false)
         ),
 
         'DenseMatrix, number': typed.referToSelf(
-          (self: TypedFunction) =>
-            (x: Matrix, y: number): Matrix =>
-              matAlgo14xDs(
-                x as unknown as Parameters<typeof matAlgo14xDs>[0],
-                y,
-                self,
-                false
-              ) as unknown as Matrix
+          (self: TypedFunction) => (x: Matrix & Parameters<typeof matAlgo14xDs>[0], y: number) =>
+            matAlgo14xDs(x, y, self, false)
         ),
 
         'number, SparseMatrix': typed.referToSelf(
           (self: TypedFunction) =>
-            (x: number, y: Matrix): Matrix => {
+            (x: number, y: Matrix & Parameters<typeof matAlgo10xSids>[0]) => {
               // check scalar
               if (isZero(x)) {
                 return zeros(y.size(), y.storage());
               }
-              return matAlgo10xSids(
-                y as unknown as Parameters<typeof matAlgo10xSids>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+              return matAlgo10xSids(y, x, self, true);
             }
         ),
 
         'number, DenseMatrix': typed.referToSelf(
-          (self: TypedFunction) =>
-            (x: number, y: Matrix): Matrix => {
-              // check scalar
-              if (isZero(x)) {
-                return zeros(y.size(), y.storage());
-              }
-              return matAlgo14xDs(
-                y as unknown as Parameters<typeof matAlgo14xDs>[0],
-                x,
-                self,
-                true
-              ) as unknown as Matrix;
+          (self: TypedFunction) => (x: number, y: Matrix & Parameters<typeof matAlgo14xDs>[0]) => {
+            // check scalar
+            if (isZero(x)) {
+              return zeros(y.size(), y.storage());
             }
+            return matAlgo14xDs(y, x, self, true);
+          }
         ),
       },
       {
@@ -166,11 +143,11 @@ export const createRightLogShift = /* #__PURE__ */ factory(
             }
         ),
       },
-      matrixAlgorithmSuite({
+      matrixDispatchRows(matrixAlgorithmSuite, {
         // a zero shift still has to be evaluated: x >>> 0 is not x for x < 0
-        SS: matAlgo09xS0Sf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        SD: matAlgo02xDS0 as unknown as AlgorithmFunction,
+        SS: matAlgo09xS0Sf,
+        DS: matAlgo03xDSf,
+        SD: matAlgo02xDS0,
       })
     );
     return rejectBigNumberShift(shift);
@@ -182,9 +159,7 @@ export const createSelectedRightLogShift = /* #__PURE__ */ factory(
   dependencies,
   (deps: RightLogShiftDependencies) => {
     const { typed, isZero, matrix, zeros } = deps;
-    const shift = createRightLogShift({ ...deps }) as unknown as {
-      signatures: Record<string, (...args: never[]) => unknown>;
-    };
+    const shift = createRightLogShift({ ...deps });
     const checkZero = (value: unknown) => {
       if (!isZero(value)) {
         throw new TypeError('rightLogShift: BigNumber operands are not supported');

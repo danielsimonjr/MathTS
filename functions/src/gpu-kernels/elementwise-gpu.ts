@@ -379,7 +379,7 @@ async function runChainLifecycle<T>(
     params = pool.acquireUniformBuffer(16, 'chain-params');
 
     // Cast: TS's ArrayBufferLike vs @webgpu/types' ArrayBuffer-only BufferSource.
-    device.queue.writeBuffer(bufA, 0, input as unknown as BufferSource);
+    device.queue.writeBuffer(bufA, 0, input);
     // IEEE bit patterns ride along in the uniform — see WGSL_IEEE for why they
     // cannot be WGSL literals.
     device.queue.writeBuffer(params, 0, new Uint32Array([n, 0x7fc00000, 0x7f800000, 0xff800000]));
