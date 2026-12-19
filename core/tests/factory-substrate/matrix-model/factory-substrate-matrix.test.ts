@@ -5,6 +5,7 @@ import {
   createMatAlgo01xDSid,
   createMatAlgo02xDS0,
   createMatAlgo03xDSf,
+  createMatAlgo06xS0S0,
   createFibonacciHeapClass,
   createSpaClass,
   createImmutableDenseMatrixClass,
@@ -233,6 +234,18 @@ describe('elementwise algorithms on injected matrix data', () => {
       ptr: [0, 1, 2],
       index: [1, 0],
       values: [5, 6],
+    });
+    const intersection = createMatAlgo06xS0S0({ typed });
+    expect(intersection(input, input, times)).toMatchObject({
+      _values: [25, 36],
+      _index: [1, 0],
+      _ptr: [0, 1, 2],
+    });
+    const pattern = { ...input, _values: undefined };
+    expect(intersection(pattern, input, times)).toMatchObject({
+      _values: undefined,
+      _index: [1, 0],
+      _ptr: [0, 1, 2],
     });
     expect(identity(dense, input, add, false)._data).toEqual([
       [1, 8],

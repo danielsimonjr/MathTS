@@ -1,9 +1,12 @@
+import { assertConstructor } from '../../../src/factory-substrate/runtime/constructor.js';
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex, Fraction } from '../../../src/index.js';
 import { factory, DEFAULT_CONFIG, type ConfigOptions } from '../../../src/internal.js';
 import {
   bindFactoryCreator,
   createTyped,
+  createResultSet,
+  promoteLogarithm,
   createChainClass,
   createChain,
   createTypeOf,
@@ -127,6 +130,23 @@ describe('factory host boundary', () => {
     expect(clone).toEqual([-2, [0, 1.5]]);
     expect(clone).not.toBe(values);
   });
+  it('preserves the mathjs error for a nonpositive bigint without toNumber', () => {
+    const log = promoteLogarithm(Math.log(16), Math.log, {}, Number);
+    expect(() => log(-1n)).toThrow('b.toNumber is not a function');
+    expect(() => log(0n)).toThrow(TypeError);
+  });
+  it('rejects a function without a constructor prototype', () => {
+    expect(() => assertConstructor(() => {})).toThrow('Expected a function constructor');
+  });
+  it('keeps the constructor error and the ResultSet JSON round trip', () => {
+    const ResultSet = createResultSet({});
+    const Chain = createChainClass({ typed: createTyped({}), math: {} });
+    for (const ctor of [ResultSet, Chain]) {
+      expect(() => Reflect.apply(ctor, undefined, [])).toThrow(SyntaxError);
+    }
+    const values = new ResultSet([1, 2]);
+    expect(ResultSet.fromJSON(values.toJSON()).valueOf()).toEqual([1, 2]);
+  });
   it('provides lazy proxies, pipe and serialization on a chain', () => {
     const typed = createTyped({});
     const Chain = createChainClass({ typed, math: { double: (x: number) => 2 * x } });
@@ -173,10 +193,14 @@ describe('BigNumber factory helpers', () => {
     expect(sumDecimal(Bounded, ['1e11', 0])).toBe('Infinity');
     expect(sumDecimal(Bounded, [Infinity, -Infinity])).toBe('NaN');
   });
+  it('rejects a decimal with an invalid constructor before allocating a bitwise result', () => {
+    const value = new BigNumber(1);
+    Object.defineProperty(value, 'constructor', { value: Object });
+    expect(() => bitNotBigNumber(value)).toThrow('Expected a decimal constructor');
+  });
+
   it('matches unbounded two’s complement operations beyond the safe integer range', () => {
-    // BigNumber exposes the decimal constructor at runtime, while TypeScript types it as Function.
-    const big = (n: bigint | number) =>
-      new BigNumber(n) as unknown as Parameters<typeof bitNotBigNumber>[0];
+    const big = (n: bigint | number) => new BigNumber(n);
     for (const x of [0n, 1n, -1n, 2n ** 68n + 3n, -(2n ** 71n) + 1n]) {
       const a = big(x);
       expect(bitNotBigNumber(a).toBigInt()).toBe(~x);

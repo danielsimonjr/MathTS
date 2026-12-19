@@ -173,13 +173,13 @@ export function assertEquivalent<Args extends readonly unknown[], R>(
   const formatArgs = opts.formatArgs ?? ((args: unknown[]) => JSON.stringify(args));
 
   fc.assert(
-    fc.property(arbitrary, (args) => {
+    fc.property<[Args]>(arbitrary, (args) => {
       const results: { name: string; value: R }[] = [];
 
       for (const impl of impls) {
         // Fresh, independently frozen/snapshotted copy of args per impl so one
         // impl's (hypothetical) mutation can't contaminate the next impl's run.
-        const argsForThisImpl = args as unknown as Args;
+        const argsForThisImpl = args;
         const before = checkMutation ? argsForThisImpl.map((a) => snapshot(a)) : null;
         if (checkMutation) {
           argsForThisImpl.forEach((a) => deepFreeze(a));

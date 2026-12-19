@@ -15,15 +15,18 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sha384OfBuffer } from '@danielsimonjr/mathts-core/internal';
 import { WasmLoader } from '../../src/wasm/WasmLoader.js';
 
-const EMPTY_MODULE = new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+// Use the production ABI for both streaming and buffered loads.
+const GENUINE_MODULE = new Uint8Array(
+  readFileSync(new URL('../../dist/wasm/mathts-as.wasm', import.meta.url))
+);
 // The same module plus a custom section (id 0, size 1, empty name): valid, different bytes.
-const TAMPERED_MODULE = new Uint8Array([...EMPTY_MODULE, 0x00, 0x01, 0x00]);
+const TAMPERED_MODULE = new Uint8Array([...GENUINE_MODULE, 0x00, 0x01, 0x00]);
 
 type Counts = {
   compile: number;
@@ -49,9 +52,9 @@ function watchWebAssembly() {
   for (const name of names) {
     wa[name] = async (...args: unknown[]) => {
       counts[name]++;
-      if (name === 'compileStreaming') return originals.compile(EMPTY_MODULE);
+      if (name === 'compileStreaming') return originals.compile(GENUINE_MODULE);
       if (name === 'instantiateStreaming') {
-        const module = (await originals.compile(EMPTY_MODULE)) as WebAssembly.Module;
+        const module = (await originals.compile(GENUINE_MODULE)) as WebAssembly.Module;
         const instance = await originals.instantiate(module, args[1]);
         return { module, instance };
       }
@@ -76,10 +79,10 @@ async function makeFixture(opts: { manifest: boolean; tampered: boolean }): Prom
   const dir = mkdtempSync(join(tmpdir(), 'mathts-fn-loader-paths-'));
   const wasm = join(dir, 'fake.wasm');
   if (opts.manifest) {
-    const expected = await sha384OfBuffer(EMPTY_MODULE);
+    const expected = await sha384OfBuffer(GENUINE_MODULE);
     writeFileSync(join(dir, 'wasm-manifest.json'), JSON.stringify({ 'fake.wasm': expected }));
   }
-  writeFileSync(wasm, opts.tampered ? TAMPERED_MODULE : EMPTY_MODULE);
+  writeFileSync(wasm, opts.tampered ? TAMPERED_MODULE : GENUINE_MODULE);
   return { dir, wasm };
 }
 
@@ -195,7 +198,7 @@ describe('WasmModuleLoader load paths keep the integrity check first (P6-10)', (
 
     it('buffers, verifies and compiles the genuine binary when a manifest exists', async () => {
       fixture = await makeFixture({ manifest: true, tampered: false });
-      stubFetch(EMPTY_MODULE);
+      stubFetch(GENUINE_MODULE);
       const loader = freshLoader(true);
       await loader.precompile(fixture.wasm);
       expect(watch.counts).toEqual({
@@ -209,7 +212,7 @@ describe('WasmModuleLoader load paths keep the integrity check first (P6-10)', (
 
     it('streams only when there is no manifest', async () => {
       fixture = await makeFixture({ manifest: false, tampered: false });
-      stubFetch(EMPTY_MODULE);
+      stubFetch(GENUINE_MODULE);
       const loader = freshLoader(true);
       await loader.precompile(fixture.wasm);
       expect(watch.counts).toEqual({
@@ -242,7 +245,7 @@ describe('WasmModuleLoader load paths keep the integrity check first (P6-10)', (
 
     it('with a manifest and the genuine binary: fetch, verify, compile, instantiate, no streaming', async () => {
       fixture = await makeFixture({ manifest: true, tampered: false });
-      stubFetch(EMPTY_MODULE);
+      stubFetch(GENUINE_MODULE);
       const loader = freshLoader(true);
       await loader.load(fixture.wasm);
       expect(watch.counts).toEqual({
@@ -257,7 +260,7 @@ describe('WasmModuleLoader load paths keep the integrity check first (P6-10)', (
 
     it('streams (instantiateStreaming) only when there is no manifest', async () => {
       fixture = await makeFixture({ manifest: false, tampered: false });
-      stubFetch(EMPTY_MODULE);
+      stubFetch(GENUINE_MODULE);
       const loader = freshLoader(true);
       await loader.load(fixture.wasm);
       expect(watch.counts).toEqual({
@@ -275,8 +278,8 @@ describe('WasmModuleLoader load paths keep the integrity check first (P6-10)', (
       stubFetch(TAMPERED_MODULE);
       const loader = freshLoader(true);
       await expect(loader.load(fixture.wasm)).rejects.toThrow(/WASM integrity check failed/);
-      writeFileSync(fixture.wasm, EMPTY_MODULE);
-      stubFetch(EMPTY_MODULE);
+      writeFileSync(fixture.wasm, GENUINE_MODULE);
+      stubFetch(GENUINE_MODULE);
       await loader.load(fixture.wasm);
       expect(loader.isLoaded()).toBe(true);
     });

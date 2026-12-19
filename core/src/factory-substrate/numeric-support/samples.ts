@@ -42,13 +42,16 @@ function arrayToSamples(fn: string, signal: readonly unknown[]): Float64Array {
 export function toSamples(fn: string, signal: unknown, arg = 'signal'): Float64Array {
   if (signal instanceof Float64Array) return signal;
   if (Array.isArray(signal)) return arrayToSamples(fn, signal);
-  if (
+  if (isNumberView(signal)) return new Float64Array(signal);
+  throw new TypeError(`${fn}: ${arg} must be an array or a typed array`);
+}
+
+/** DataView and the two bigint views are the only views without number elements. */
+function isNumberView(signal: unknown): signal is ArrayBufferView & ArrayLike<number> {
+  return (
     ArrayBuffer.isView(signal) &&
     !(signal instanceof DataView) &&
     !(signal instanceof BigInt64Array) &&
     !(signal instanceof BigUint64Array)
-  ) {
-    return new Float64Array(signal as unknown as ArrayLike<number>);
-  }
-  throw new TypeError(`${fn}: ${arg} must be an array or a typed array`);
+  );
 }

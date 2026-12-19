@@ -33,7 +33,7 @@ const dependencies = ['typed', 'Unit'] as const;
 // This function is named createUnitFunction to prevent a naming conflict with createUnit
 export const createUnitFunction = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ typed, Unit }: UnitFunctionDependencies) => {
     /**
      * Create a unit. Depending on the passed arguments, the function
@@ -90,7 +90,7 @@ export const createUnitFunction = /* #__PURE__ */ factory(
       'Array | Matrix': typed.referToSelf(
         (self: TypedFunction) =>
           (x: MathCollection): MathCollection =>
-            deepMap(x, self as (item: unknown) => unknown) as unknown as MathCollection
+            deepMap(x, self as (item: unknown) => unknown)
       ),
     });
   }

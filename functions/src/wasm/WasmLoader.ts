@@ -292,6 +292,17 @@ export interface WasmModule {
 export class WasmLoader extends WasmModuleLoader<WasmModule> {
   private static instance: WasmLoader | null = null;
 
+  /** Require memory and the non-optional functions of the AssemblyScript ABI. */
+  protected isModule(exports: object): exports is WasmModule {
+    return (
+      'memory' in exports &&
+      exports.memory instanceof WebAssembly.Memory &&
+      ['fft', 'rfft', 'lgamma_f64', '__new', '__pin', '__unpin', '__collect'].every(
+        (name) => typeof Reflect.get(exports, name) === 'function'
+      )
+    );
+  }
+
   private constructor() {
     super();
   }

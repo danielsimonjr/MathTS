@@ -133,7 +133,7 @@ export const createMatAlgo03xDSf = /* #__PURE__ */ factory(
         }
         let cachedCf = callbacksForDt.get(dt);
         if (!cachedCf) {
-          cachedCf = typed.find(callback, [dt, dt]) as unknown as MatrixCallback;
+          cachedCf = typed.find(callback, [dt, dt]);
           callbacksForDt.set(dt, cachedCf);
         }
         // callback

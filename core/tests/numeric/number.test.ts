@@ -343,7 +343,7 @@ describe('normalizeFormatOptions', () => {
   });
 
   it('throws for an unsupported type', () => {
-    expect(() => normalizeFormatOptions('bad' as unknown as FormatOptions)).toThrow(
+    expect(() => Reflect.apply(normalizeFormatOptions, undefined, ['bad'])).toThrow(
       'Unsupported type'
     );
   });

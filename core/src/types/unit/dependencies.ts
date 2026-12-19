@@ -6,9 +6,7 @@
  * factory's 19 dependencies, core wires them from:
  *
  *   - `core/src/scalar-arithmetic/scalar.ts` — the polymorphic scalar ops
- *   - core `Complex` / `BigNumber` / `Fraction` (+ small constructor adapters so
- *     the factory's `new BigNumber(...)` / `Complex.I` call sites keep working
- *     against core's private-ctor BigNumber and module-level imaginary unit)
+ *   - core `Complex` / `BigNumber` / `Fraction` and an adapter for `Complex.I`
  *   - core `format` (number-only) wrapped to also render boxed numeric values
  *   - core `DEFAULT_CONFIG` for the `{ number, predictable }` surface
  *
@@ -16,6 +14,7 @@
  * `splitUnit` subtracts two Units, so the injected op is Unit-aware (same-base
  * subtraction of SI-normalized values) and otherwise delegates to the scalar op.
  */
+import { assertConstructor } from '../../factory-substrate/runtime/constructor.js';
 import { DEFAULT_CONFIG } from '../../config/config.js';
 import { isUnit } from '../../type-guards/is.js';
 import { format, type FormatOptions } from '../../numeric/number.js';
@@ -23,9 +22,6 @@ import { BigNumber, isBigNumber } from '../bignumber/bignumber.js';
 import type { Complex } from '../complex/complex.js';
 import { Fraction, isFraction } from '../fraction/fraction.js';
 import type {
-  BigNumberConstructor,
-  ComplexConstructor,
-  FractionConstructor,
   Numeric,
   ScalarBinaryOp,
   ScalarUnaryOp,
@@ -68,16 +64,18 @@ export function defaultUnitDependencies(ops: UnitScalars): UnitDependencies {
   const asUnary = (op: (x: never) => unknown): ScalarUnaryOp =>
     ((x: Numeric) => op(x as never) as Numeric) as ScalarUnaryOp;
 
+  function isUnitOperand(value: unknown): value is UnitInstance {
+    return isUnit(value) && 'equalBase' in value && 'clone' in value;
+  }
+
   /** `subtractScalar`, made Unit-aware for `splitUnit`. */
   const subtractScalar: SubtractScalar = ((a: unknown, b: unknown) => {
-    if (isUnit(a) && isUnit(b)) {
-      const ua = a as unknown as UnitInstance;
-      const ub = b as unknown as UnitInstance;
-      if (!ua.equalBase(ub)) {
+    if (isUnitOperand(a) && isUnitOperand(b)) {
+      if (!a.equalBase(b)) {
         throw new Error('Units do not match');
       }
-      const res = ua.clone();
-      res.value = scalarSubtract(ua.value as never, ub.value as never) as Numeric;
+      const res = a.clone();
+      res.value = scalarSubtract(a.value as never, b.value as never) as Numeric;
       res.fixPrefix = false;
       return res;
     }
@@ -107,16 +105,15 @@ export function defaultUnitDependencies(ops: UnitScalars): UnitDependencies {
     return String(value);
   }
 
-  /** Factory scope expects a constructable `BigNumber` with mathjs-style `new BigNumber(x)`. */
-  const BigNumberCtor = BigNumber as unknown as BigNumberConstructor;
-
   /** `Complex` adapter carrying the static `.I` the factory reads. */
   const ComplexCtor = Object.assign(
-    function (re: number, im?: number): Complex {
+    function (this: Complex, re: number, im?: number): Complex {
       return new Complex(re, im ?? 0);
     },
-    { I: ComplexI as unknown }
-  ) as unknown as ComplexConstructor;
+    { I: ComplexI }
+  );
+
+  assertConstructor(ComplexCtor);
 
   const config: UnitConfig = {
     number: DEFAULT_CONFIG.number,
@@ -140,8 +137,8 @@ export function defaultUnitDependencies(ops: UnitScalars): UnitDependencies {
     format: formatValue,
     number: (x: unknown) => scalarNumber(x as never),
     Complex: ComplexCtor,
-    BigNumber: BigNumberCtor,
-    Fraction: Fraction as unknown as FractionConstructor,
+    BigNumber,
+    Fraction,
   };
 
   return defaults;

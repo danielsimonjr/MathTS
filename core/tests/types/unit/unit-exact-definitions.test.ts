@@ -309,8 +309,7 @@ const DEFINITIONS: Record<string, Def> = {
 /** Rows whose value is not a real scale. */
 const IMAGINARY = new Set(['VAR']);
 
-const UNITS = (Unit as unknown as { UNITS: Record<string, { value: unknown; offset: number }> })
-  .UNITS;
+const { UNITS } = Unit;
 const builtIn = [...Object.keys(UNIT_ROWS), ...Object.keys(UNIT_ROW_ALIASES)];
 const canonical = (name: string): string =>
   Object.prototype.hasOwnProperty.call(UNIT_ROWS, name) ? name : UNIT_ROW_ALIASES[name]!;
@@ -521,11 +520,11 @@ describe('conversions multiply exact scales and round once', () => {
   });
 
   it('a Fraction value converts exactly; a BigNumber value at its precision', () => {
-    const f = new Unit(new Fraction(1n), 'torr').toSI().value as unknown as Fraction;
+    const f = new Unit(new Fraction(1n), 'torr').toSI().value;
+    if (!(f instanceof Fraction)) throw new TypeError('Expected a Fraction');
     expect([f.numerator, f.denominator]).toEqual([20265n, 152n]);
-    const b = new Unit(BigNumber.fromNumber(1), 'psi').toSI().value as unknown as {
-      toString(): string;
-    };
+    const b = new Unit(BigNumber.fromNumber(1), 'psi').toSI().value;
+    if (!(b instanceof BigNumber)) throw new TypeError('Expected a BigNumber');
     expect(b.toString().startsWith('6894.757293168361336722')).toBe(true);
   });
 });
@@ -632,11 +631,7 @@ const PREFIX_DEFINITIONS: Record<string, Record<string, Q>> = {
 };
 
 describe('prefix sets', () => {
-  const PREFIXES = (
-    Unit as unknown as {
-      PREFIXES: Record<string, Record<string, { value: number }>>;
-    }
-  ).PREFIXES;
+  const { PREFIXES } = Unit;
 
   it('every set has exactly the defined prefixes, each exactly radix^power and rounded once', () => {
     expect(Object.keys(UNIT_PREFIX_SETS).sort()).toEqual(Object.keys(PREFIX_DEFINITIONS).sort());

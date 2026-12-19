@@ -129,9 +129,7 @@ export const createMatAlgo02xDS0 = /* #__PURE__ */ factory(
         typeof bdt === 'string' &&
         bdt !== 'mixed'
       ) {
-        cf = (inverse
-          ? typed.find(callback, [bdt, adt])
-          : typed.find(callback, [adt, bdt])) as unknown as MatrixCallback;
+        cf = inverse ? typed.find(callback, [bdt, adt]) : typed.find(callback, [adt, bdt]);
       }
       // find an isZero signature if possible
       if (dt && dt === sparseMatrix._datatype) {

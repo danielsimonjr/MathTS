@@ -53,7 +53,6 @@ import { DEFAULT_CONFIG, type ConfigOptions } from '../../config/config.js';
 export type { ConfigOptions };
 import { configFactory } from './config-function.js';
 import { importFactory, type ImportOptions } from './import.js';
-import type { TypedFunction } from './typed.js';
 
 /**
  * Type for the mathjs instance
@@ -107,7 +106,7 @@ export interface MathTSInstance {
   // Core functions
   config: (config?: Partial<ConfigOptions>) => ConfigOptions;
   import: (factories: FactoriesInput, options?: ImportOptions) => void;
-  create: (factories?: FactoriesInput, config?: Partial<ConfigOptions>) => MathTSInstance;
+  create: (config?: Partial<ConfigOptions>) => MathTSInstance;
   factory: typeof factory;
   typed: typeof typedFunction & { isTypedFunction?: (value: unknown) => boolean };
 
@@ -148,14 +147,6 @@ export type FactoriesInput =
   | LegacyFactory;
 
 export type { ImportOptions };
-
-/**
- * Type for lazy typed function
- */
-interface LazyTyped {
-  (...args: unknown[]): unknown;
-  isTypedFunction?: (value: unknown) => boolean;
-}
 
 /** Bind the host's event emitter and synchronous configuration scope to the instance loader. */
 export function bindFactoryCreator(
@@ -341,9 +332,7 @@ export function bindFactoryCreator(
     function lazyTyped(...args: unknown[]): unknown {
       return (math.typed as (...args: unknown[]) => unknown).apply(math.typed, args);
     }
-    (lazyTyped as LazyTyped).isTypedFunction = (
-      typedFunction as { isTypedFunction?: (value: unknown) => boolean }
-    ).isTypedFunction;
+    lazyTyped.isTypedFunction = typedFunction.isTypedFunction;
 
     const scopedFunctions = new WeakSet<object>();
     const instantiateFactory = (resolve: () => unknown, factory?: FactoryFunction): unknown => {
@@ -366,7 +355,7 @@ export function bindFactoryCreator(
     };
 
     const internalImport = importFactory(
-      lazyTyped as unknown as TypedFunction,
+      lazyTyped,
       load,
       math,
       importedFactories as Record<string, FactoryFunction>,
@@ -401,9 +390,8 @@ export function bindFactoryCreator(
 
     // the create function exposed on the mathjs instance is bound to
     // the factory functions passed before. Binding fixes `factories`, so the
-    // bound function's runtime signature is `(config?) => MathTSInstance`; the
-    // public `create` field keeps the general signature, hence the cast.
-    math.create = create.bind(null, factories) as unknown as MathTSInstance['create'];
+    // bound function's signature is `(config?) => MathTSInstance`.
+    math.create = create.bind(null, factories);
 
     // export factory function
     math.factory = factory;

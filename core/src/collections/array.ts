@@ -144,7 +144,7 @@ function _validate<T>(array: T[], size: number[], dim: number): void {
       if (!Array.isArray(child)) {
         throw new DimensionError(size.length - 1, size.length, '<');
       }
-      _validate(array[i] as unknown as unknown[], size, dimNext);
+      _validate(child, size, dimNext);
     }
   } else {
     // last dimension. none of the children may be an array
@@ -272,12 +272,12 @@ export function resize<T = unknown>(
   // convert number to an array
   let arr: NestedArray<T> = array;
   if (isNumber(array) || isBigNumber(array)) {
-    arr = [array as unknown as T];
+    arr = [array];
   }
 
   // recursively resize the array
-  const _defaultValue = defaultValue !== undefined ? defaultValue : (0 as unknown as T);
-  _resize(arr as NestedArray<T>[], size, 0, _defaultValue);
+  const _defaultValue = defaultValue !== undefined ? defaultValue : 0;
+  _resize<T | 0>(arr as NestedArray<T>[], size, 0, _defaultValue);
 
   return arr;
 }
@@ -355,12 +355,12 @@ function _resize<T>(array: NestedArray<T>[], size: number[], dim: number, defaul
  *                                not equal that of the old ones
  */
 export function reshape<T = unknown>(array: NestedArray<T>, sizes: number[]): NestedArray<T> {
-  const flatArray = flatten(array, true); // since it has rectangular
-  const currentLength = flatArray.length;
-
   if (!Array.isArray(array) || !Array.isArray(sizes)) {
     throw new TypeError('Array expected');
   }
+
+  const flatArray = flatten<T>(array, true);
+  const currentLength = flatArray.length;
 
   if (sizes.length === 0) {
     throw new DimensionError(0, currentLength, '!=');
@@ -582,12 +582,14 @@ function _unsqueeze<T>(array: NestedArray<T>, dims: number, dim: number): Nested
  * array
  * @param array - A multi dimensional array
  * @param isRectangular - Optional. If the array is rectangular (not jagged)
- * @return The flattened array (1 dimensional)
+ * @return The flattened array or the original scalar.
  */
-export function flatten<T>(array: NestedArray<T>, isRectangular: boolean = false): T[] {
+export function flatten<T>(array: NestedArray<T>[], isRectangular?: boolean): T[];
+export function flatten<T>(array: T, isRectangular?: boolean): T;
+export function flatten<T>(array: NestedArray<T>, isRectangular: boolean = false): T | T[] {
   if (!Array.isArray(array)) {
     // if not an array, return as is
-    return array as unknown as T[];
+    return array;
   }
   if (typeof isRectangular !== 'boolean') {
     throw new TypeError('Boolean expected for second argument of flatten');
@@ -950,14 +952,16 @@ export function broadcastTo<T>(array: NestedArray<T>, toSize: number[]): NestedA
 /**
  * Broadcasts arrays and returns the broadcasted arrays in an array
  * @param  arrays
- * @returns The broadcasted arrays
+ * @returns The broadcasted arrays or the single input unchanged.
  */
-export function broadcastArrays<T>(...arrays: NestedArray<T>[]): NestedArray<T>[] {
+export function broadcastArrays<T>(array: T): T;
+export function broadcastArrays<T>(...arrays: NestedArray<T>[]): NestedArray<T>[];
+export function broadcastArrays<T>(...arrays: NestedArray<T>[]): NestedArray<T> {
   if (arrays.length === 0) {
     throw new Error('Insufficient number of arguments in function broadcastArrays');
   }
   if (arrays.length === 1) {
-    return arrays[0] as unknown as NestedArray<T>[];
+    return arrays[0];
   }
   const sizes = arrays.map(function (array) {
     return arraySize(array);

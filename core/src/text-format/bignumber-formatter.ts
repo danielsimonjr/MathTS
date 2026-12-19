@@ -248,24 +248,9 @@ export function format(value: unknown, options?: unknown): string {
       const rounded = v.toSignificantDigits(precision);
       const exp = rounded.e;
 
-      let condition: boolean;
-      if (isBigNumber(lowerExp) && isBigNumber(upperExp)) {
-        const lowerExpBn = lowerExp as unknown as AnyBigNumber;
-        const upperExpBn = upperExp as unknown as AnyBigNumber;
-        condition = !lowerExpBn.greaterThan(exp) && upperExpBn.greaterThan(exp);
-      } else if (isBigNumber(lowerExp)) {
-        const lowerExpBn = lowerExp as unknown as AnyBigNumber;
-        const upperExpNum = upperExp as number;
-        condition = !lowerExpBn.greaterThan(exp) && exp < upperExpNum;
-      } else if (isBigNumber(upperExp)) {
-        const upperExpBn = upperExp as unknown as AnyBigNumber;
-        const lowerExpNum = lowerExp as number;
-        condition = exp >= lowerExpNum && upperExpBn.greaterThan(exp);
-      } else {
-        const lowerExpNum = lowerExp as number;
-        const upperExpNum = upperExp as number;
-        condition = exp >= lowerExpNum && exp < upperExpNum;
-      }
+      const condition =
+        (isBigNumber(lowerExp) ? !lowerExp.greaterThan(exp) : exp >= lowerExp) &&
+        (isBigNumber(upperExp) ? upperExp.greaterThan(exp) : exp < upperExp);
 
       if (condition) {
         // normal number notation

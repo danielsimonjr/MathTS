@@ -1,0 +1,90 @@
+{
+  "arithmetic": {
+    "source": 114,
+    "tests": 1
+  },
+  "ast": {
+    "source": 0,
+    "tests": 1
+  },
+  "autograd": {
+    "source": 3,
+    "tests": 11
+  },
+  "compat": {
+    "source": 137,
+    "tests": 733
+  },
+  "core": {
+    "source": 0,
+    "tests": 0
+  },
+  "evaluator": {
+    "source": 0,
+    "tests": 1
+  },
+  "expression": {
+    "source": 65,
+    "tests": 284
+  },
+  "functions": {
+    "source": 429,
+    "tests": 808
+  },
+  "gpu": {
+    "source": 1,
+    "tests": 0
+  },
+  "linalg": {
+    "source": 0,
+    "tests": 0
+  },
+  "matrix": {
+    "source": 50,
+    "tests": 58
+  },
+  "numbers": {
+    "source": 0,
+    "tests": 1
+  },
+  "parallel": {
+    "source": 2,
+    "tests": 16
+  },
+  "parser": {
+    "source": 0,
+    "tests": 8
+  },
+  "plot": {
+    "source": 0,
+    "tests": 8
+  },
+  "signal": {
+    "source": 0,
+    "tests": 0
+  },
+  "statistics": {
+    "source": 0,
+    "tests": 1
+  },
+  "tensor": {
+    "source": 0,
+    "tests": 9
+  },
+  "trigonometry": {
+    "source": 15,
+    "tests": 0
+  },
+  "units": {
+    "source": 0,
+    "tests": 0
+  },
+  "workbook": {
+    "source": 0,
+    "tests": 7
+  },
+  "root": {
+    "source": 8,
+    "tests": 11
+  }
+}

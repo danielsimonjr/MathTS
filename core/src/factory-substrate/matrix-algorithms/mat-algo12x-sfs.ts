@@ -7,6 +7,7 @@ import type {
   MatrixCallback,
   TypedFunction,
   DenseMatrixConstructorData,
+  SparseMatrixConstructorData,
 } from '../matrix-model/matrix-types.js';
 
 /**
@@ -31,6 +32,7 @@ interface DenseMatrixConstructor {
  * Note: SparseMatrix is always 2D.
  */
 interface SparseMatrix {
+  createSparseMatrix(data: SparseMatrixConstructorData): SparseMatrix;
   _values?: MatrixValue[];
   _index: number[];
   _ptr: number[];
@@ -103,11 +105,9 @@ export const createMatAlgo12xSfs = /* #__PURE__ */ factory(
         // datatype
         dt = adt;
         // resolve the callback against the scalar zero of the matrix datatype
-        const resolved = (
-          inverse
-            ? typed.resolve(callback as never, [b, s.zero])
-            : typed.resolve(callback as never, [s.zero, b])
-        ) as { implementation: MatrixCallback } | null;
+        const resolved = inverse
+          ? typed.resolve(callback, [b, s.zero])
+          : typed.resolve(callback, [s.zero, b]);
         if (resolved && resolved.implementation) cf = resolved.implementation;
       }
 
@@ -119,12 +119,7 @@ export const createMatAlgo12xSfs = /* #__PURE__ */ factory(
       // the zero items stay zero, so the result is sparse. A boolean result
       // stays dense, since false would become 0 in a sparse matrix (#1565)
       if (typeof fzero !== 'boolean' && s.isZero(fzero)) {
-        return matAlgo11xS0s(
-          s as Parameters<typeof matAlgo11xS0s>[0],
-          b,
-          callback,
-          inverse
-        ) as unknown as DenseMatrix;
+        return matAlgo11xS0s(s, b, callback, inverse);
       }
 
       // result arrays

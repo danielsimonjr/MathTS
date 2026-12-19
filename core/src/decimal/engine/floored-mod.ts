@@ -1,27 +1,31 @@
 import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 
-/**
- * The members of a BigNumber that the floored remainder uses. The BigNumber of
- * `@danielsimonjr/mathts-core` and the BigNumber type of the factory layer both have them.
- */
-interface ModValue<T> {
-  isZero(): boolean;
-  isFinite(): boolean;
-  isNegative(): boolean;
-  mod(y: T): T;
-  add(y: T): T;
-  constructor: {
-    precision: number;
-    config(options: { precision: number }): unknown;
-    new (value: number): T;
-  };
+interface DecimalConstructor {
+  new (input: number | bigint | BigNumber): BigNumber;
+  precision: number;
+  config(options: { precision: number }): unknown;
+}
+
+/** Keep the receiver's decimal subclass, including a constructor from a second copy. */
+export function decimalConstructor(value: BigNumber): DecimalConstructor {
+  const ctor = value.constructor;
+  if (isDecimalConstructor(ctor)) return ctor;
+  throw new TypeError('Expected a decimal constructor');
+}
+
+function isDecimalConstructor(ctor: unknown): ctor is DecimalConstructor {
+  return (
+    typeof ctor === 'function' &&
+    'precision' in ctor &&
+    typeof ctor.precision === 'number' &&
+    'config' in ctor &&
+    typeof ctor.config === 'function'
+  );
 }
 
 /** Use native truncating remainder for MathTS values, independent of a receiver override. */
-export function truncatedModBigNumber<T extends { mod(y: T): T }>(x: T, y: T): T {
-  return isBigNumber(x) && isBigNumber(y)
-    ? (BigNumber.prototype.mod.call(x, y) as unknown as T)
-    : x.mod(y);
+export function truncatedModBigNumber(x: BigNumber, y: BigNumber): BigNumber {
+  return isBigNumber(x) && isBigNumber(y) ? BigNumber.prototype.mod.call(x, y) : x.mod(y);
 }
 
 /**
@@ -32,11 +36,11 @@ export function truncatedModBigNumber<T extends { mod(y: T): T }>(x: T, y: T): T
  * `BigNumber.mod` is exact and takes the sign of `x`. The floored result adds `y` when the signs
  * differ. `x - y * floor(x / y)` would round the product to the precision (#1118).
  */
-export function flooredModBigNumber<T extends ModValue<T>>(x: T, y: T): T {
+export function flooredModBigNumber(x: BigNumber, y: BigNumber): BigNumber {
   if (y.isZero()) return x;
   // `BigNumber.mod` returns `x` for an infinite `y`, and the sum below would then add the
   // infinite `y` to a negative `x`.
-  if (!x.isFinite() || !y.isFinite()) return new x.constructor(NaN);
+  if (!x.isFinite() || !y.isFinite()) return new (decimalConstructor(x))(NaN);
   const remainder = truncatedModBigNumber(x, y);
   if (remainder.isZero() || remainder.isNegative() === y.isNegative()) return remainder;
   // |remainder + y| < |y|, but the sum can have more digits than the precision, so the add runs
@@ -45,14 +49,14 @@ export function flooredModBigNumber<T extends ModValue<T>>(x: T, y: T): T {
     const result = withUnlimitedPrecision(BigNumber, () =>
       BigNumber.prototype.add.call(remainder, y)
     );
-    return restoreNativeConstructor(x, result) as unknown as T;
+    return restoreNativeConstructor(x, result);
   }
-  return withUnlimitedPrecision(x.constructor, () => remainder.add(y));
+  return withUnlimitedPrecision(decimalConstructor(x), () => remainder.add(y));
 }
 
 /** Reconstruct native subclass results after bypassing public Decimal methods. */
 function restoreNativeConstructor(value: BigNumber, result: BigNumber): BigNumber {
-  const Constructor = value.constructor as new (input: BigNumber) => BigNumber;
+  const Constructor = decimalConstructor(value);
   return Constructor === BigNumber ? result : new Constructor(result);
 }
 
@@ -70,16 +74,6 @@ function withUnlimitedPrecision<T>(
   }
 }
 
-/** The members of a BigNumber that the snapped floored remainder adds to `ModValue`. */
-interface SnappedModValue extends ModValue<SnappedModValue> {
-  div(y: SnappedModValue): SnappedModValue;
-  mul(y: SnappedModValue): SnappedModValue;
-  sub(y: SnappedModValue): SnappedModValue;
-  floor(): SnappedModValue;
-  isInteger(): boolean;
-  equals(y: SnappedModValue): boolean;
-}
-
 /**
  * The remainder of `x / y` with the sign of `y`, as the mathjs formula `x - y * floor(x / y)`
  * gives it: the floor of the quotient snaps to the nearest integer within the configured
@@ -95,27 +89,27 @@ interface SnappedModValue extends ModValue<SnappedModValue> {
  * - A quotient that snaps one above its floor gives `x - y * snapped`, computed with no
  *   precision limit, so the result is exact for the snapped integer.
  *
- * @param x - Dividend.
- * @param y - Divisor.
+ * @param a - Dividend.
+ * @param b - Divisor.
  * @param floorOf - The floor of the BigNumber path, with the snap to the configured tolerance.
  * @returns The remainder of `x` divided by `y`, with the sign of `y`.
  */
-export function flooredModSnappedBigNumber<T>(x: T, y: T, floorOf: (quotient: T) => T): T {
-  // The BigNumber classes type `constructor` as `Function`, so the members are read through one
-  // view of the type.
-  const a = x as unknown as SnappedModValue;
-  const b = y as unknown as SnappedModValue;
+export function flooredModSnappedBigNumber(
+  a: BigNumber,
+  b: BigNumber,
+  floorOf: (quotient: BigNumber) => BigNumber
+): BigNumber {
   const remainder = flooredModBigNumber(a, b);
-  if (b.isZero() || !a.isFinite() || !b.isFinite() || remainder.isZero()) return remainder as T;
-  if (a.isInteger() && b.isInteger()) return remainder as T;
+  if (b.isZero() || !a.isFinite() || !b.isFinite() || remainder.isZero()) return remainder;
+  if (a.isInteger() && b.isInteger()) return remainder;
   const quotient = a.div(b);
-  const snapped = floorOf(quotient as unknown as T) as unknown as SnappedModValue;
-  if (snapped.equals(quotient.floor())) return remainder as T;
+  const snapped = floorOf(quotient);
+  if (snapped.equals(quotient.floor())) return remainder;
   if (isBigNumber(a) && isBigNumber(b) && isBigNumber(snapped)) {
     const result = withUnlimitedPrecision(BigNumber, () =>
       BigNumber.prototype.subtract.call(a, BigNumber.prototype.multiply.call(b, snapped))
     );
-    return restoreNativeConstructor(a, result) as unknown as T;
+    return restoreNativeConstructor(a, result);
   }
-  return withUnlimitedPrecision(a.constructor, () => a.sub(b.mul(snapped))) as T;
+  return withUnlimitedPrecision(decimalConstructor(a), () => a.sub(b.mul(snapped)));
 }

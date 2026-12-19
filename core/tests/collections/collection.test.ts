@@ -16,9 +16,12 @@ describe('containsCollections', () => {
 
   it('returns true when the array contains a Matrix-like object', () => {
     // isMatrix() checks obj.constructor?.prototype?.isMatrix === true
-    function MatrixClass(this: unknown) {}
-    MatrixClass.prototype.isMatrix = true;
-    const matrix = new (MatrixClass as unknown as new () => unknown)();
+    class MatrixClass {
+      get isMatrix() {
+        return true;
+      }
+    }
+    const matrix = new MatrixClass();
     expect(containsCollections([1, matrix])).toBe(true);
   });
 
@@ -125,4 +128,12 @@ describe('reduce (collection)', () => {
       'Index out of range (-1 < 0)'
     );
   });
+});
+
+it('retains the scalar fallback for ragged rows', () => {
+  expect(reduce([[1], 2], 1, (a: number, b: number) => a + b)).toEqual([1, undefined]);
+});
+
+it('rejects scalar input to dimensional reduce', () => {
+  expect(() => reduce(1, 0, (a: number, b: number) => a + b)).toThrow(TypeError);
 });

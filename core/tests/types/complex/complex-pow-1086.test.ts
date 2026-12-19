@@ -27,8 +27,15 @@ interface MathjsComplex extends Parts {
 }
 
 /** A mathjs (complex.js) Complex; its published type has no `pow`. */
-const mc = (a: number, b: number): MathjsComplex =>
-  mathjs.complex(a, b) as unknown as MathjsComplex;
+function hasPow(value: Parts): value is MathjsComplex {
+  return 'pow' in value && typeof value.pow === 'function';
+}
+
+function mc(a: number, b: number): MathjsComplex {
+  const value = mathjs.complex(a, b);
+  if (!hasPow(value)) throw new TypeError('Expected Complex.pow');
+  return value;
+}
 
 function same(got: Parts, want: Parts, label: string): void {
   const ok = Object.is(got.re, want.re) && Object.is(got.im, want.im);
@@ -158,9 +165,13 @@ describe('Complex.cbrt and Complex.cbrtRoots equal mathjs cbrt (#1086, M8)', () 
 
   it('all three roots, principal first', () => {
     for (const [a, b] of cases.slice(0, 2000)) {
-      const want = mathjs.cbrt(mathjs.complex(a, b), true) as unknown as { toArray(): Parts[] };
+      const want: unknown = mathjs.cbrt(mathjs.complex(a, b), true);
+      if (!mathjs.isMatrix(want)) throw new TypeError('Expected a matrix');
       const got = new Complex(a, b).cbrtRoots();
-      want.toArray().forEach((w, k) => same(got[k], w, `cbrtRoots(${a}, ${b})[${k}]`));
+      want.toArray().forEach((w, k) => {
+        if (!mathjs.isComplex(w)) throw new TypeError('Expected a Complex root');
+        same(got[k], w, `cbrtRoots(${a}, ${b})[${k}]`);
+      });
     }
   });
 

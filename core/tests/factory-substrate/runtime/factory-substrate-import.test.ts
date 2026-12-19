@@ -7,7 +7,12 @@ type ImportFactoryArgs = Parameters<typeof importFactory>;
 describe('importFactory', () => {
   it('should support non-lazy factories', () => {
     // Mock typed function
-    const typed = vi.fn((...args) => args);
+    const typed = Object.assign(
+      vi.fn((...args: unknown[]) => args),
+      {
+        isTypedFunction: vi.fn(() => false),
+      }
+    );
     const _load = vi.fn((factory: FactoryFunction) => factory.fn);
 
     const math: ImportFactoryArgs[2] = {
@@ -20,12 +25,7 @@ describe('importFactory', () => {
 
     const importedFactories: ImportFactoryArgs[3] = {};
 
-    const mathImport = importFactory(
-      typed as unknown as ImportFactoryArgs[0],
-      _load,
-      math,
-      importedFactories
-    );
+    const mathImport = importFactory(typed, _load, math, importedFactories);
 
     let factoryCalled = false;
     const nonLazyFactory = factory(

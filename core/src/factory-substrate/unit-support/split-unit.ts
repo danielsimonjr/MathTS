@@ -20,7 +20,7 @@ const dependencies = ['typed'] as const;
 
 export const createSplitUnit = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ typed }: SplitUnitDependencies) => {
     /**
      * Split a unit in an array of units whose sum is equal to the original unit.

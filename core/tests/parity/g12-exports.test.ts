@@ -20,7 +20,7 @@ const ALIASES = [
 describe('G12 core export surface (#1567, #1571)', () => {
   it('exports the canonical error classes', () => {
     for (const name of CLASSES) {
-      const value = (core as unknown as Record<string, unknown>)[name];
+      const value = core[name];
       expect(value, `${name} must be exported from @danielsimonjr/mathts-core`).toBeDefined();
       expect(typeof value, `${name} must be a class`).toBe('function');
     }
@@ -35,14 +35,8 @@ describe('G12 core export surface (#1567, #1571)', () => {
 
   it('exports the lowercase mathjs constant aliases', () => {
     for (const [lower, upper] of ALIASES) {
-      expect(
-        (core as unknown as Record<string, unknown>)[lower],
-        `${lower} must be exported`
-      ).toBeDefined();
-      expect(
-        (core as unknown as Record<string, unknown>)[lower],
-        `${lower} must alias ${upper}`
-      ).toBe((core as unknown as Record<string, unknown>)[upper]);
+      expect(core[lower], `${lower} must be exported`).toBeDefined();
+      expect(core[lower], `${lower} must alias ${upper}`).toBe(core[upper]);
     }
   });
 

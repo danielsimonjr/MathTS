@@ -155,8 +155,7 @@ export const createIndexClass = /* #__PURE__ */ factory(
           const argType = typeof arg;
           let sourceSize: number | null = null;
           if (isRange(arg)) {
-            // Cast to IndexDimension since isRange confirms it has the required properties
-            this._dimensions.push(arg as unknown as IndexDimension);
+            this._dimensions.push(arg);
             this._isScalar = false;
           } else if (argIsArray || argIsMatrix) {
             // create matrix

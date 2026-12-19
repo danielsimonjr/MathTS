@@ -6,6 +6,7 @@
  * @module @danielsimonjr/mathts-core/tests/types/bignumber/arithmetic-and-rounding/bignumber-coverage
  */
 
+import { testScalar } from '../../test-scalar.js';
 import { describe, it, expect } from 'vitest';
 import { BigNumber } from '../../../../src/types/bignumber/bignumber';
 
@@ -207,7 +208,7 @@ describe('BigNumber (coverage supplement)', () => {
     it('accepts number, string, and Scalar valueOf operands', () => {
       expect(BigNumber.fromNumber(1).add(2).valueOf()).toBe(3);
       expect(BigNumber.fromNumber(1).add('4').valueOf()).toBe(5);
-      const scalar = { valueOf: () => 10 } as unknown as number;
+      const scalar = testScalar(10);
       expect(BigNumber.fromNumber(1).add(scalar).valueOf()).toBe(11);
     });
   });

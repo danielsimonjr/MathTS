@@ -28,7 +28,7 @@ const dependencies = ['typed'];
  * Dependencies for matAlgo14xDs factory
  */
 interface MatAlgo14xDsDependencies {
-  typed: TypedFunction;
+  typed: TypedFunction & import('../runtime/typed.js').TypedFunction;
 }
 
 export const createMatAlgo14xDs = /* #__PURE__ */ factory(
@@ -63,11 +63,7 @@ export const createMatAlgo14xDs = /* #__PURE__ */ factory(
 
       // process data types
       if (typeof adt === 'string') {
-        const impl = findTypedImpl(
-          typed as unknown as Parameters<typeof findTypedImpl>[0],
-          callback,
-          [adt, adt]
-        );
+        const impl = findTypedImpl(typed, callback, [adt, adt]);
         if (impl) {
           try {
             b = typed.convert(b, adt) as MatrixValue;

@@ -1,0 +1,4 @@
+### Changed
+
+- Remove forced casts from core source and tests. Check source and test counts separately for each package in CI and before push (#2691).
+- Check the required AssemblyScript exports before the functions loader caches a WASM module.

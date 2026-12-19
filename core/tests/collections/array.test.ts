@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, expectTypeOf } from 'vitest';
 import {
   arraySize,
   validate,
@@ -150,7 +150,7 @@ describe('resize', () => {
   });
 
   it('throws when size is not an array', () => {
-    expect(() => resize([1, 2], 3 as unknown as number[])).toThrow('Array expected');
+    expect(() => Reflect.apply(resize, undefined, [[1, 2], 3])).toThrow('Array expected');
   });
 
   it('throws when size is empty', () => {
@@ -181,6 +181,10 @@ describe('resize', () => {
 // reshape
 // ---------------------------------------------------------------------------
 describe('reshape', () => {
+  it('rejects scalar input', () => {
+    expect(() => reshape(1, [1])).toThrow('Array expected');
+  });
+
   it('reshapes [1..6] into [[1,2,3],[4,5,6]]', () => {
     expect(reshape([1, 2, 3, 4, 5, 6], [2, 3])).toEqual([
       [1, 2, 3],
@@ -303,13 +307,13 @@ describe('flatten', () => {
     expect(flatten([1, 2, 3])).toEqual([1, 2, 3]);
   });
 
-  it('returns the value wrapped in array when not an array', () => {
-    // non-array is returned as-is in T[] form
-    expect(flatten(42) as unknown).toBe(42);
+  it('returns a scalar unchanged', () => {
+    expectTypeOf(flatten(42)).toEqualTypeOf<number>();
+    expect(flatten(42)).toBe(42);
   });
 
   it('throws when second arg is not boolean', () => {
-    expect(() => flatten([[1]], 'yes' as unknown as boolean)).toThrow('Boolean expected');
+    expect(() => Reflect.apply(flatten, undefined, [[[1]], 'yes'])).toThrow('Boolean expected');
   });
 
   it('uses rectangular fast path when isRectangular=true', () => {
@@ -367,8 +371,10 @@ describe('filterRegExp', () => {
 
   it('throws for multi-dimensional arrays', () => {
     // Deliberately invalid 2-D input: exercises the runtime dimension guard.
-    const twoD = [['foo']] as unknown as string[];
-    expect(() => filterRegExp(twoD, /x/)).toThrow('Only one dimensional');
+    const twoD = [['foo']];
+    expect(() => Reflect.apply(filterRegExp, undefined, [twoD, /x/])).toThrow(
+      'Only one dimensional'
+    );
   });
 });
 
@@ -403,7 +409,7 @@ describe('identify', () => {
   });
 
   it('throws for non-array', () => {
-    expect(() => identify(42 as unknown as never[])).toThrow('Array input expected');
+    expect(() => Reflect.apply(identify, undefined, [42])).toThrow('Array input expected');
   });
 });
 
@@ -418,7 +424,7 @@ describe('generalize', () => {
   });
 
   it('throws for non-array', () => {
-    expect(() => generalize(42 as unknown as never[])).toThrow('Array input expected');
+    expect(() => Reflect.apply(generalize, undefined, [42])).toThrow('Array input expected');
   });
 });
 
@@ -544,6 +550,10 @@ describe('broadcastTo', () => {
 });
 
 describe('broadcastArrays', () => {
+  it('preserves a single scalar unchanged', () => {
+    expectTypeOf(broadcastArrays(42)).toEqualTypeOf<number>();
+    expect(broadcastArrays(42)).toBe(42);
+  });
   it('broadcasts two arrays to the same shape', () => {
     const [a, b] = broadcastArrays([1, 2, 3], [1]) as number[][];
     expect(a).toEqual([1, 2, 3]);
@@ -586,7 +596,7 @@ describe('get', () => {
   });
 
   it('throws when not passed an array', () => {
-    expect(() => get(42 as unknown as number[], [0])).toThrow('Array expected');
+    expect(() => Reflect.apply(get, undefined, [42, [0]])).toThrow('Array expected');
   });
 });
 

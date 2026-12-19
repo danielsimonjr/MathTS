@@ -175,17 +175,22 @@ export interface UnitConfig {
 
 /** Constructor (with static `.I`) for Complex values. */
 export interface ComplexConstructor {
-  readonly I: ComplexValue;
+  new (re: number, im: number): Complex;
+  readonly I: Complex;
 }
 
 /** Constructor for BigNumber values. */
 export interface BigNumberConstructor {
   new (value: number | string): BigNumber;
+  parse?(text: string): BigNumber;
 }
 
 /** Constructor for Fraction values. */
 export interface FractionConstructor {
-  new (value: Numeric | string | bigint, denominator?: number | bigint): Fraction;
+  new (
+    value: number | bigint | string | Fraction | BigNumber,
+    denominator?: number | bigint
+  ): Fraction;
 }
 
 /** `subtractScalar` is polymorphic: it also subtracts two Units (in splitUnit). */

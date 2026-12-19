@@ -124,7 +124,7 @@ describe('Fraction#pow with a Fraction exponent (#1878)', () => {
   });
 
   it('a string exponent is read as a Fraction; an integer number exponent works as before', () => {
-    expectExact(q(9, 4).pow('1/2' as unknown as Fraction), 3n, 2n);
+    expectExact(q(9, 4).pow('1/2'), 3n, 2n);
     expectExact(q(2, 3).pow(2), 4n, 9n);
     expect(() => q(2, 3).pow(0.5)).toThrow(TypeError);
   });

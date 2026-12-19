@@ -36,6 +36,20 @@ describe('functions WasmLoader — merge pins (G45–G47)', () => {
     vi.restoreAllMocks();
   });
 
+  it('rejects a valid empty module without the required functions ABI', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'mathts-empty-'));
+    try {
+      const wasm = join(dir, 'empty.wasm');
+      writeFileSync(wasm, UNLINKABLE_WASM.slice(0, 8));
+      const loader = freshLoader();
+      await expect(loader.load(wasm)).rejects.toThrow('Unexpected WASM module exports');
+      expect(loader.getModule()).toBeNull();
+      expect(loader.getCompiledModule()).toBeNull();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('load() rejects a tampered buffer when a manifest is present', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'mathts-fn-loader-tamper-'));
     try {

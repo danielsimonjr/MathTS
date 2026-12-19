@@ -235,7 +235,7 @@ describe('createMap', () => {
   });
 
   it('throws for unsupported inputs', () => {
-    expect(() => createMap(42 as unknown as Record<string, unknown>)).toThrow(
+    expect(() => Reflect.apply(createMap, undefined, [42])).toThrow(
       'createMap can create maps from objects or Maps'
     );
   });

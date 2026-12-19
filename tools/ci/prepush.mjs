@@ -9,7 +9,8 @@
  *   1. bun run lint                            oxlint --deny-warnings (repo-wide zero, warnings included)
  *   2. bun run format:check                    prettier
  *   3. node tools/test/check-code-docs.mjs     MUST doc-comment gate (build-free)
- *   4. node tools/test/check-bundle-budget.mjs bundle sizes + tree-shake record
+ *   4. node tools/test/check-cast-budget.mjs   source and test cast limits
+ *   5. node tools/test/check-bundle-budget.mjs bundle sizes + tree-shake record
  *
  * The heavy gates (typecheck, tests, coverage) still run only in CI. check-bundle-budget
  * reads the built dist of `bun run build`, so run that first after a checkout or a
@@ -71,6 +72,7 @@ if (!existsSync(distMarker)) {
   );
   process.exit(1);
 }
+steps.push({ name: 'cast budget', args: ['node', 'tools/test/check-cast-budget.mjs'] });
 steps.push({ name: 'bundle budget', args: ['node', 'tools/test/check-bundle-budget.mjs'] });
 
 let failed = false;

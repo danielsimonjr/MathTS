@@ -262,10 +262,5 @@ type AnyConstructor = abstract new (...args: never[]) => unknown;
  * @param constructorOpt - The constructor to hide from the trace.
  */
 export function captureStack(error: Error, constructorOpt: AnyConstructor): void {
-  const errorCtor = Error as unknown as {
-    captureStackTrace?(targetObject: object, constructorOpt?: AnyConstructor): void;
-  };
-  if (errorCtor.captureStackTrace) {
-    errorCtor.captureStackTrace(error, constructorOpt);
-  }
+  Error.captureStackTrace?.(error, constructorOpt);
 }

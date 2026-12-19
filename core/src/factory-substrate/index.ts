@@ -85,7 +85,11 @@ export { callbackArity, parameterName, readParameterList } from './runtime/funct
 export { createHasNumericValue } from './predicates/has-numeric-value.js';
 export { hypotList } from './numeric-support/hypot-list.js';
 export { createImmutableDenseMatrixClass } from './matrix-model/immutable-dense-matrix.js';
-export { importFactory, type ImportObject, type ImportOptions } from './runtime/import.js';
+export {
+  publicImportFactory as importFactory,
+  type ImportObject,
+  type ImportOptions,
+} from './runtime/import.js';
 export { createIndex } from './matrix-model/index-function.js';
 export { createIsBounded } from './predicates/is-bounded.js';
 export { isZeroEntry, isExactZero } from './predicates/is-exact-zero.js';

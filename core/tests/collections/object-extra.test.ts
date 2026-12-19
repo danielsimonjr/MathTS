@@ -69,9 +69,6 @@ describe('object utils - extra branches', () => {
     const obj: Record<string, unknown> = {};
     const leaf = traverse(obj, 'a.b.c');
     leaf.value = 42;
-    expect(
-      (obj as unknown as Record<string, Record<string, Record<string, Record<string, unknown>>>>).a
-        .b.c.value
-    ).toBe(42);
+    expect(obj).toHaveProperty('a.b.c.value', 42);
   });
 });

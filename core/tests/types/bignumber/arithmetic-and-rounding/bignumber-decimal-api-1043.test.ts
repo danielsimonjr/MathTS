@@ -138,7 +138,7 @@ describe('#1043 pow with a fractional or BigNumber exponent', () => {
 });
 
 // Reference values from mpmath at 120 digits, printed to the precision of the case.
-const ACCURACY: [number, string, string, string][] = [
+const ACCURACY = [
   [64, 'sqrt', '0.05', '0.2236067977499789696409173668731276235440618359611525724270897245'],
   [64, 'sqrt', '3', '1.732050807568877293527446341505872366942805253810380628055806979'],
   [64, 'sqrt', '12345.678', '111.1111065555554621666628377220259888081806464322764202229759287'],
@@ -342,13 +342,13 @@ const ACCURACY: [number, string, string, string][] = [
     '2',
     '1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850387534327641573',
   ],
-];
+] as const;
 
 describe('#1043 transcendental methods are correct to the configured precision', () => {
   for (const [precision, method, arg, expected] of ACCURACY) {
     it(`${method}(${arg}) at precision ${precision}`, () => {
       BigNumber.config({ precision });
-      const x = bn(arg) as unknown as Record<string, () => BigNumber>;
+      const x = bn(arg);
       const got = x[method]();
       expect(got.toPrecision(precision)).toBe(bn(expected).toPrecision(precision));
     });
