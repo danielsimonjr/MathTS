@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as mathjs from 'mathjs';
-import { all, create } from '../../../src/index.js';
+import { all, create } from '../../../../src/index.js';
 
 // Slice 17 (Refs #2484, Refs #1855): `index` and `numeric` declare the
 // results that both runtimes return, so the chain keeps a typed value.

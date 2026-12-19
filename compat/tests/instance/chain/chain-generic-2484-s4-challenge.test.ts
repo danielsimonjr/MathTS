@@ -10,7 +10,7 @@ const fixtures = [
   './chain-predicates-2484-s8-type-consumer.mts',
   './chain-predicates-2484-s8-challenge-type-consumer.mts',
   './chain-number-theory-2484-s9-type-consumer.mts',
-  './chain-conversions-2484-s10-type-consumer.mts',
+  './chain-conversions/chain-conversions-2484-s10-type-consumer.mts',
   './chain-cube-cbrt-2484-s11-type-consumer.mts',
   '../../linear-algebra/solvers-and-products/chain-linear-solve-2484-s12-type-consumer.mts',
   './chain-clone-boolean-2484-s13-type-consumer.mts',

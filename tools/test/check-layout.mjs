@@ -2,18 +2,18 @@
 // machines with build output.
 //
 // Duplicate names: a directory name (other than src and tests) at two or more tracked paths
-// must be listed in layout-allowlist.json (`accepted` with a reason, or `baseline` with a
-// resolution and target PR). Two paths of one package that differ only by `src` versus `tests`
+// must appear in the accepted section of layout-allowlist.json with a reason. The baseline
+// must stay empty. Two paths of one package that differ only by `src` versus `tests`
 // (matrix/src/backends and matrix/tests/backends) are a mirror pair: tests mirror src, so the
 // pair needs no entry. A name is a duplicate only when its paths fall into two or more location
 // classes (mirror keys). An entry whose paths collapse to one class is stale.
 //
-// Flat directories (warn mode): a directory under a src or tests folder with more than 25
-// tracked files directly inside it is reported, unless `flatDirectoryExceptions` in
-// layout-allowlist.json names it. The report never fails the run.
+// Flat directories: a directory under a src or tests folder with more than 25
+// tracked files directly inside it fails the check, unless `flatDirectoryExceptions` in
+// layout-allowlist.json names it.
 //
 //   node tools/test/check-layout.mjs            check; exit 1 on an error
-//   node tools/test/check-layout.mjs --report   list duplicates and mirror pairs; exit 0
+//   node tools/test/check-layout.mjs --report   show the full report; exit 0
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -43,7 +43,10 @@ export function mirrorKey(path) {
 const classCount = (paths) => new Set(paths.map(mirrorKey)).size;
 
 /** Group the distinct ancestors of tracked files, including top-level directories. */
-export function checkLayout(files, { accepted, baseline, forbiddenPaths }) {
+export function checkLayout(
+  files,
+  { accepted, baseline, forbiddenPaths, flatDirectoryExceptions }
+) {
   const directories = new Set();
   for (const file of files) {
     let path = file;
@@ -71,24 +74,21 @@ export function checkLayout(files, { accepted, baseline, forbiddenPaths }) {
   }
 
   const entries = new Map();
-  for (const [section, rules] of Object.entries({ accepted, baseline })) {
-    for (const [name, rule] of Object.entries(rules)) {
-      if (entries.has(name)) errors.push(`${name}: remove the duplicate allowlist entry`);
-      if (!Array.isArray(rule.paths)) errors.push(`${name}: provide a paths array`);
-      const paths = Array.isArray(rule.paths) ? rule.paths : [];
-      entries.set(name, { section, ...rule, paths });
-      if (section === 'accepted' && !rule.reason?.trim()) errors.push(`${name}: provide a reason`);
-      if (section === 'baseline' && (!rule.resolution?.trim() || !rule.targetPR))
-        errors.push(`${name}: provide a resolution and target PR`);
-      // Paths in one location class are a mirror pair or a single path: no entry is needed.
-      // A layer pending removal (native) can have just one path until it becomes forbidden.
-      const pendingSingleton = paths.length === 1 && forbiddenPaths[paths[0]] === 'pending';
-      if (classCount(paths) < 2 && !pendingSingleton)
-        errors.push(`${name}: remove the stale entry from layout-allowlist.json`);
-      for (const path of paths) {
-        if (!groups.get(name)?.includes(path))
-          errors.push(`${name}: remove stale path ${path} from layout-allowlist.json`);
-      }
+  for (const name of Object.keys(baseline))
+    errors.push(`${name}: baseline must be empty; remove the entry`);
+  for (const [name, rule] of Object.entries(accepted)) {
+    if (!Array.isArray(rule.paths)) errors.push(`${name}: provide a paths array`);
+    const paths = Array.isArray(rule.paths) ? rule.paths : [];
+    entries.set(name, { ...rule, section: 'accepted', paths });
+    if (!rule.reason?.trim()) errors.push(`${name}: provide a reason`);
+    // Paths in one location class are a mirror pair or a single path: no entry is needed.
+    // A layer pending removal (native) can have just one path until it becomes forbidden.
+    const pendingSingleton = paths.length === 1 && forbiddenPaths[paths[0]] === 'pending';
+    if (classCount(paths) < 2 && !pendingSingleton)
+      errors.push(`${name}: remove the stale entry from layout-allowlist.json`);
+    for (const path of paths) {
+      if (!groups.get(name)?.includes(path))
+        errors.push(`${name}: remove stale path ${path} from layout-allowlist.json`);
     }
   }
 
@@ -117,14 +117,17 @@ export function checkLayout(files, { accepted, baseline, forbiddenPaths }) {
       }
     }
   }
-  return { duplicates, mirrors, errors };
+  const flat = flatDirectoryReport(files, { exceptions: flatDirectoryExceptions });
+  errors.push(...flat.errors);
+  for (const row of flat.rows) if (!row.excepted) errors.push(flatError(row, flat.threshold));
+  return { duplicates, mirrors, errors, flat };
 }
 
 /**
  * Directories under a src or tests folder (that folder included) with more than `threshold`
  * tracked files directly inside, sorted by count descending. An exception
  * `{ path, reason, recursive? }` marks a row EXCEPTED; it covers the directories below its path
- * when `recursive` is true. Problems with the exceptions are warnings, never errors.
+ * when `recursive` is true.
  */
 export function flatDirectoryReport(
   files,
@@ -138,16 +141,16 @@ export function flatDirectoryReport(
     counts.set(directory, (counts.get(directory) ?? 0) + 1);
   }
 
-  const warnings = [];
-  if (!Array.isArray(exceptions)) warnings.push('flatDirectoryExceptions: must be an array');
+  const errors = [];
+  if (!Array.isArray(exceptions)) errors.push('flatDirectoryExceptions: must be an array');
   const valid = [];
   for (const exception of Array.isArray(exceptions) ? exceptions : []) {
     if (typeof exception?.path !== 'string' || !exception.path) {
-      warnings.push(`flatDirectoryExceptions: an entry has no path`);
+      errors.push(`flatDirectoryExceptions: an entry has no path`);
     } else if (typeof exception.reason !== 'string' || !exception.reason.trim()) {
-      warnings.push(`flatDirectoryExceptions: ${exception.path}: provide a reason`);
+      errors.push(`flatDirectoryExceptions: ${exception.path}: provide a reason`);
     } else if ('recursive' in exception && typeof exception.recursive !== 'boolean') {
-      warnings.push(`flatDirectoryExceptions: ${exception.path}: recursive must be true or false`);
+      errors.push(`flatDirectoryExceptions: ${exception.path}: recursive must be true or false`);
     } else valid.push(exception);
   }
   const covers = (exception, path) =>
@@ -165,20 +168,20 @@ export function flatDirectoryReport(
 
   for (const exception of valid) {
     if (![...counts.keys()].some((path) => covers(exception, path)))
-      warnings.push(`flatDirectoryExceptions: ${exception.path}: stale, no tracked files`);
+      errors.push(`flatDirectoryExceptions: ${exception.path}: stale, no tracked files`);
     else if (!rows.some((row) => covers(exception, row.path)))
-      warnings.push(
+      errors.push(
         `flatDirectoryExceptions: ${exception.path}: stale, not over ${threshold} direct files`
       );
   }
-  return { threshold, rows, warnings };
+  return { threshold, rows, errors };
 }
 
 /** Render the flat-directory report as stable, tab-separated lines. */
-export function formatFlatReport({ threshold, rows, warnings }) {
+export function formatFlatReport({ threshold, rows, errors }) {
   const label = (prefix) => prefix || '(root)';
   const lines = [
-    `Flat directories: more than ${threshold} tracked files directly inside a src or tests directory (warn only)`,
+    `Flat directories: more than ${threshold} tracked files directly inside a src or tests directory`,
     'Package\tsrc\ttests',
   ];
   const packages = new Map();
@@ -192,38 +195,36 @@ export function formatFlatReport({ threshold, rows, warnings }) {
   lines.push('Classification\tFiles\tArea\tPackage\tPath\tReason');
   for (const row of rows)
     lines.push(
-      [row.excepted ? 'EXCEPTED' : 'WARN', row.count, row.area, label(row.package), row.path]
+      [row.excepted ? 'EXCEPTED' : 'ERROR', row.count, row.area, label(row.package), row.path]
         .concat(row.reason ?? [])
         .join('\t')
     );
   const excepted = rows.filter((row) => row.excepted).length;
   lines.push(
-    `Flat directories: ${rows.length} over ${threshold} (${rows.length - excepted} warn, ${excepted} excepted)`
+    `Flat directories: ${rows.length} over ${threshold} (${rows.length - excepted} unexcepted, ${excepted} excepted)`
   );
-  for (const warning of warnings) lines.push(`WARN ${warning}`);
+  for (const error of errors) lines.push(`ERROR ${error}`);
   return lines;
 }
 
+const flatError = (row, threshold) => `${row.path} has ${row.count} direct files (> ${threshold})`;
+
 const ANNOTATION_CAP = 10;
 
-/** GitHub annotations: one per WARN row up to the cap, then one summary line. */
-export function flatReportAnnotations({ threshold, rows, warnings }) {
+/** GitHub annotations: one per ERROR row up to the cap, then one summary line. */
+export function flatReportAnnotations({ threshold, rows, errors }) {
   // Workflow-command data escaping: a path or reason must not end the command.
   const escape = (text) =>
     String(text).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
   const flagged = rows.filter((row) => !row.excepted);
   const annotations = flagged
     .slice(0, ANNOTATION_CAP)
-    .map(
-      (row) =>
-        `::warning title=Flat directory::${escape(row.path)} has ${row.count} direct files (> ${threshold})`
-    );
+    .map((row) => `::error title=Flat directory::${escape(flatError(row, threshold))}`);
   if (flagged.length > ANNOTATION_CAP)
     annotations.push(
-      `::warning title=Flat directories::${flagged.length} directories over ${threshold} direct files; ${flagged.length - ANNOTATION_CAP} more in the log of check-layout`
+      `::error title=Flat directories::${flagged.length} directories over ${threshold} direct files; ${flagged.length - ANNOTATION_CAP} more in the log of check-layout`
     );
-  for (const warning of warnings)
-    annotations.push(`::warning title=Layout allowlist::${escape(warning)}`);
+  for (const error of errors) annotations.push(`::error title=Layout allowlist::${escape(error)}`);
   return annotations;
 }
 
@@ -236,7 +237,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const rules = JSON.parse(
     readFileSync(new URL('./layout-allowlist.json', import.meta.url), 'utf8')
   );
-  const { duplicates, mirrors, errors } = checkLayout(files, rules);
+  const { duplicates, mirrors, errors, flat } = checkLayout(files, rules);
   const report = process.argv.includes('--report');
   console.log(`Layout: ${duplicates.length} duplicate directory names (excluding src and tests)`);
   console.log(`Layout: ${mirrors.length} src/tests mirror pairs accepted automatically`);
@@ -248,17 +249,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const { name, paths } of mirrors)
       console.log(['mirror', name, paths.join(', ')].join('\t'));
   }
-  // Warn mode: the flat-directory report never adds an error or sets the exit code, and a
-  // crash inside it only prints a warning. #2757 PR #72 turns this report and the baseline
-  // duplicates into errors.
-  try {
-    const flat = flatDirectoryReport(files, { exceptions: rules.flatDirectoryExceptions ?? [] });
-    for (const line of formatFlatReport(flat)) console.log(line);
-    if (process.env.GITHUB_ACTIONS)
-      for (const annotation of flatReportAnnotations(flat)) console.log(annotation);
-  } catch (error) {
-    console.log(`WARN flat-directory report failed: ${error?.stack ?? error}`);
-  }
+  for (const line of formatFlatReport(flat)) console.log(line);
+  if (process.env.GITHUB_ACTIONS)
+    for (const annotation of flatReportAnnotations(flat)) console.log(annotation);
+  console.log(`Layout: ${errors.length} errors`);
   for (const error of errors) console.error(error);
   if (!report && errors.length) process.exitCode = 1;
 }
