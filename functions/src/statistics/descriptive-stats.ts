@@ -15,7 +15,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
 import { unaryVectorTransform } from '../shared/vector-transform.js';
-import { rankdata } from '../statistics/reductions/moments.js';
+import { rankdata } from './reductions/moments.js';
 import {
   hasNaN,
   numberVector,
@@ -24,24 +24,39 @@ import {
 } from '@danielsimonjr/mathts-matrix/internal';
 import { mean as _mean, std as _std, sum as _sum } from '@danielsimonjr/mathts-arithmetic/internal';
 import { deviationSums, scaledDeviationSums } from '@danielsimonjr/mathts-core/factory-substrate';
-import { quantileSeq as _quantileSeqRaw } from '../factories/index.js';
-import { studentTCDF as _studentTCDF } from '../statistics/distributions/cdf-quantile.js';
+import { createQuantileSeq } from './reductions/quantileSeq.js';
+import { createPartitionSelect } from '../matrix-functions/iteration/partitionSelect.js';
+import { createIsNumeric } from '@danielsimonjr/mathts-core/factory-substrate';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
+import { studentTCDF as _studentTCDF } from './distributions/cdf-quantile.js';
 import { betaincScalar } from '../wasm/special/scalars.js';
 import {
   fitLineScaled,
   linregressFromFit,
   unscaleLinregress,
-} from '../statistics/regression/linear-regression.js';
+} from './regression/linear-regression.js';
 import { normalCDF as _normalCDF } from '../typed/distributions.js';
-import { kendallPExact, kendallShouldUseExact } from '../statistics/kendall-exact.js';
+import { kendallPExact, kendallShouldUseExact } from './kendall-exact.js';
 import { assertAllocSize } from '../shared/limits.js';
 import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 
-const _quantileSeq = _quantileSeqRaw as (
-  data: readonly number[],
-  p: number,
-  opts?: { skipNaN?: boolean }
-) => number;
+type Quantile = (data: readonly number[], p: number, opts?: { skipNaN?: boolean }) => number;
+// Direct domain imports can precede package activation. Build only the missing dependencies.
+let localQuantile: Quantile | undefined;
+const _quantileSeq: Quantile = (...args) => {
+  const active = factoryScope.quantileSeq as Quantile | undefined;
+  if (active) return active(...args);
+  if (!localQuantile) {
+    const isNumeric = createIsNumeric(factoryScope as Parameters<typeof createIsNumeric>[0]);
+    const partitionSelect = createPartitionSelect({ ...factoryScope, isNumeric } as Parameters<
+      typeof createPartitionSelect
+    >[0]);
+    localQuantile = createQuantileSeq({ ...factoryScope, partitionSelect } as Parameters<
+      typeof createQuantileSeq
+    >[0]) as Quantile;
+  }
+  return localQuantile(...args);
+};
 
 /** Options of the functions that follow the NaN policy of `mean` and `median`. */
 export interface NaNPolicyOptions {

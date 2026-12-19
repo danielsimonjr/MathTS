@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { compileExpr, createInstanceEvaluator, evaluate } from '../../src/factories/evaluate.js';
+import { compileExpr, createInstanceEvaluator, evaluate } from '../../src/support/evaluate.js';
 
 /**
  * The module-level `evaluate` / `compileExpr` and the instance pair from

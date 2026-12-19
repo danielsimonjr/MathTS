@@ -35,7 +35,7 @@ export {
   combinationsWithRep,
   multinomial,
   permutations,
-} from './sampling/counts.js';
+} from '../combinatorics/counts.js';
 export {
   seedProbabilityRng,
   random,

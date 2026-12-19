@@ -17,5 +17,5 @@ export {
   physicsScope,
   reviver,
   replacer,
-} from './factories/evaluate.js';
-export type { PhysicsEvaluateOptions } from './factories/evaluate.js';
+} from './support/evaluate.js';
+export type { PhysicsEvaluateOptions } from './support/evaluate.js';

@@ -84,3 +84,7 @@ export type {
 
 export { dtw } from './correlation/dtw.js';
 export type { DtwOptions, DtwResult } from './correlation/dtw.js';
+
+export { lfilterZi, filtfilt, decimate } from './signal-filter-extra.js';
+
+export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './fft-helpers.js';

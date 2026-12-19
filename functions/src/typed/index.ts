@@ -1,20 +1,11 @@
 /**
- * Typed Functions Index (Parallel-First)
- *
- * Re-exports all typed functions that use polymorphic dispatch
- * via @danielsimonjr/mathts-core's mathTyped system with parallel-first execution
- * through @danielsimonjr/mathts-parallel's ComputePool.
- *
- * Following the parallel-first philosophy per CLAUDE.md:
- * - Use workers for ALL array transformations (Float64Array)
- * - Use workers for ALL numerical computations that can be batched
- * - Only fall back to sequential for trivial scalar operations
+ * Typed dispatch selects a synchronous overload for Float64Array inputs.
+ * Only parallel* exports use workers for batched operations.
  *
  * @packageDocumentation
  */
-
 // =============================================================================
-// Core Typed Functions (Parallel-First Unified)
+// Core Typed Functions
 // =============================================================================
 
 // Arithmetic functions (includes parallel Float64Array support)
@@ -196,7 +187,7 @@ export * from './hypothesis.js';
 
 // CAS (Computer Algebra System) functions are re-exported from the package
 // entry point (`functions/src/index.ts`), not here: `cas.ts` imports the
-// expression evaluator from `factories/evaluate.ts`, which imports this barrel.
+// expression evaluator from `support/evaluate.ts`, which imports this barrel.
 // Routing the cas re-export through the entry point keeps the module graph
 // acyclic.
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { EXPRESSION_SCOPE_OMIT } from '@danielsimonjr/mathts-expression';
-import { chainableNamespace } from '../../src/factories/evaluate.js';
+import { chainableNamespace } from '../../src/support/evaluate.js';
 import {
   byKey,
   countBy,

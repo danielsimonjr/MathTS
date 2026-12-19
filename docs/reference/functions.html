@@ -531,22 +531,16 @@
       import { add, sin, parallelFFT, det, integrate } from '@danielsimonjr/mathts-functions';
       ```
 
-      This package exposes functions from **two layers**:
+      The generated index gives the source barrel for each function.
 
-      - **Typed layer** — native parallel-first implementations using typed-function
-        dispatch. Support `number`, `bigint`, `Complex`, `Fraction`, `BigNumber`,
-        `Unit`, `Dual` (forward-mode autodiff), and `Float64Array` where applicable.
-        The typed `Float64Array` and `Int32Array` overloads are synchronous. Only the
-        `parallel*` exports return a `Promise`; for worker threads, call `ComputePool` or
-        `parallelMap` from `@danielsimonjr/mathts-parallel`.
-      - **Factory layer** — functions synced from mathjs and activated through the
-        factory system (`det`, `inv`, `eigs`, set operations, units, sparse linear
-        algebra, expression nodes, etc.). The numeric `det`/`inv` route large matrices
-        through the native Float64Array LU for a large speedup.
-
-      Where a name exists in both layers (`add`, `multiply`, `sin`, …) the typed
-      implementation is the public export. A subset of factory shadows are also exported
-      under a `factory_` prefix (for example `factory_sin`); there is no `factory_add`.
+      - **typed** selects an implementation by argument type. Typed array overloads
+        run synchronously. Use the `parallel*` exports for worker execution.
+      - **factories** exposes activated mathjs functions such as `det`, `inv` and `eigs`.
+        Compat imports factory-only bindings from the internal factories entry point.
+      - **geometry**, **graph**, **ml**, **numbertheory**, **numeric**, **scalar**,
+        **signal**, **special** and **statistics** group algorithms by domain.
+      - **composite** combines existing operations. **cas** supplies symbolic
+        algorithms. **support** provides evaluation, configuration and utilities.
 
       **Coverage**: the [export index](#complete-export-index) below lists **1429** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
@@ -742,7 +736,7 @@
       | `matmul`         | Row-major matrix product of flat Float64Arrays: `matmul(a, aRows, aCols, b, bCols)`                                             | Float64Array                                      | —                      |
       | `matvec`         | Matrix–vector product of a flat row-major Float64Array: `matvec(matrix, rows, cols, vector)`                                    | Float64Array                                      | —                      |
 
-      The factory layer additionally provides scalar variants used internally and by
+      The package also provides scalar variants used internally and by
       the expression evaluator: `addScalar`, `subtractScalar`, `multiplyScalar`,
       `divideScalar`, `dotMultiply`, `dotDivide`, `dotPow`, `invmod`, `nthRoots`.
 
@@ -856,24 +850,24 @@
 
       Functions support `number`, `Complex`, `BigNumber`, and synchronous `Float64Array`.
 
-      | Function                         | Description                                      | Accel                   |
-      | -------------------------------- | ------------------------------------------------ | ----------------------- |
-      | `sin(x)`                         | Sine                                             | WASM ([16384, 65536))   |
-      | `cos(x)`                         | Cosine                                           | WASM (≥16384)           |
-      | `tan(x)`                         | Tangent                                          | —                       |
-      | `csc(x)` `cot(x)`                | Cosecant, cotangent                              | —                       |
-      | `sec(x)`                         | Secant                                           | WASM ([16384, 1048576)) |
-      | `asin(x)` `acos(x)` `atan(x)`    | Inverse sine, cosine, tangent                    | —                       |
-      | `atan2(y, x)`                    | Two-argument arctangent                          | —                       |
-      | `acsc(x)` `asec(x)` `acot(x)`    | Inverse cosecant, secant, cotangent              | —                       |
-      | `sinh(x)` `cosh(x)` `tanh(x)`    | Hyperbolic sine, cosine, tangent                 | —                       |
-      | `asinh(x)` `acosh(x)`            | Inverse hyperbolic sine, cosine                  | —                       |
-      | `atanh(x)`                       | Inverse hyperbolic tangent                       | WASM (≥16384)           |
-      | `csch(x)` `sech(x)` `coth(x)`    | Hyperbolic cosecant, secant, cotangent (factory) | —                       |
-      | `acsch(x)` `asech(x)` `acoth(x)` | Inverse hyperbolic csc/sec/cot (factory)         | —                       |
-      | `toRadians(deg)`                 | Convert degrees to radians                       | —                       |
-      | `toDegrees(rad)`                 | Convert radians to degrees                       | —                       |
-      | `hypot(a, b, …)`                 | Hypotenuse `sqrt(Σ xᵢ²)`                         | —                       |
+      | Function                         | Description                            | Accel                   |
+      | -------------------------------- | -------------------------------------- | ----------------------- |
+      | `sin(x)`                         | Sine                                   | WASM ([16384, 65536))   |
+      | `cos(x)`                         | Cosine                                 | WASM (≥16384)           |
+      | `tan(x)`                         | Tangent                                | —                       |
+      | `csc(x)` `cot(x)`                | Cosecant, cotangent                    | —                       |
+      | `sec(x)`                         | Secant                                 | WASM ([16384, 1048576)) |
+      | `asin(x)` `acos(x)` `atan(x)`    | Inverse sine, cosine, tangent          | —                       |
+      | `atan2(y, x)`                    | Two-argument arctangent                | —                       |
+      | `acsc(x)` `asec(x)` `acot(x)`    | Inverse cosecant, secant, cotangent    | —                       |
+      | `sinh(x)` `cosh(x)` `tanh(x)`    | Hyperbolic sine, cosine, tangent       | —                       |
+      | `asinh(x)` `acosh(x)`            | Inverse hyperbolic sine, cosine        | —                       |
+      | `atanh(x)`                       | Inverse hyperbolic tangent             | WASM (≥16384)           |
+      | `csch(x)` `sech(x)` `coth(x)`    | Hyperbolic cosecant, secant, cotangent | —                       |
+      | `acsch(x)` `asech(x)` `acoth(x)` | Inverse hyperbolic csc/sec/cot         | —                       |
+      | `toRadians(deg)`                 | Convert degrees to radians             | —                       |
+      | `toDegrees(rad)`                 | Convert radians to degrees             | —                       |
+      | `hypot(a, b, …)`                 | Hypotenuse `sqrt(Σ xᵢ²)`               | —                       |
 
       ### Details
 
@@ -995,14 +989,14 @@
       | Function                                                        | Description                                                                                                                                                                                                            | Accel       |
       | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
       | `erfc(x)`                                                       | Complementary error function `1 - erf(x)`                                                                                                                                                                              | —           |
-      | `erf(x)`                                                        | Error function (factory layer)                                                                                                                                                                                         | —           |
+      | `erf(x)`                                                        | Error function                                                                                                                                                                                                         | —           |
       | `erfi(x)`                                                       | Imaginary error function                                                                                                                                                                                               | —           |
       | `beta(a, b)`                                                    | Beta function `Γ(a)·Γ(b)/Γ(a+b)`                                                                                                                                                                                       | —           |
       | `betainc(a, b, x)`                                              | Incomplete beta function                                                                                                                                                                                               | —           |
       | `gammainc(a, x)`                                                | Regularized lower incomplete gamma `P(a, x)`                                                                                                                                                                           | —           |
       | `gammaincp(a, x)`                                               | Regularized upper incomplete gamma `Q(a, x)`                                                                                                                                                                           | —           |
       | `digamma(x)`                                                    | Digamma `d/dx ln Γ(x)`                                                                                                                                                                                                 | —           |
-      | `gamma(x)`                                                      | Gamma function (factory layer)                                                                                                                                                                                         | —           |
+      | `gamma(x)`                                                      | Gamma function                                                                                                                                                                                                         | —           |
       | `lgamma(x)`                                                     | Log-gamma (`typed` + factory); WASM only after `loadWasm()` at n ≥ 131 072                                                                                                                                             | WASM (131K) |
       | `besselJ0(x)` `besselJ1(x)` `besselJ(n, x)`                     | Bessel first kind; `n` may be a **real (non-integer) order** (Temme series for `x < 2`, Steed continued fraction beyond, ~1e-15; JS `Float64Array`, no WASM policy entry)                                              | —           |
       | `besselY0(x)` `besselY1(x)` `besselY(n, x)`                     | Bessel second kind (`x > 0`); real (non-integer) order `n` via the same Temme/Steed scheme                                                                                                                             | —           |
@@ -1018,7 +1012,7 @@
       | `hermiteH(n, x)`                                                | Hermite polynomial                                                                                                                                                                                                     | —           |
       | `laguerreL(n, x)`                                               | Laguerre polynomial                                                                                                                                                                                                    | —           |
       | `legendreP(n, x)`                                               | Legendre polynomial                                                                                                                                                                                                    | —           |
-      | `zeta(s)`                                                       | Riemann zeta function (factory layer)                                                                                                                                                                                  | —           |
+      | `zeta(s)`                                                       | Riemann zeta function                                                                                                                                                                                                  | —           |
       | `carlsonRC(x, y)`                                               | Carlson degenerate symmetric elliptic integral R_C(x, y)                                                                                                                                                               | —           |
       | `carlsonRF(x, y, z)`                                            | Carlson symmetric elliptic integral of the first kind R_F                                                                                                                                                              | —           |
       | `carlsonRD(x, y, z)`                                            | Carlson symmetric elliptic integral of the second kind R_D                                                                                                                                                             | —           |
@@ -1153,7 +1147,7 @@
 
       | Function                       | Description                                      |
       | ------------------------------ | ------------------------------------------------ |
-      | `factorial(n)`                 | Factorial `n!` (factory layer)                   |
+      | `factorial(n)`                 | Factorial `n!`                                   |
       | `combinations(n, k)`           | Binomial coefficient `C(n, k)`                   |
       | `combinationsWithRep(n, k)`    | Combinations with repetition                     |
       | `permutations(n[, k])`         | Permutations                                     |
@@ -1318,8 +1312,8 @@
 
       ## Statistics
 
-      The typed arithmetic layer provides scalar/array aggregations: `sum`, `mean`,
-      `min`, `max`, `variance`, `std`. The factory layer adds `prod`, `median`,
+      Scalar and array aggregations include `sum`, `mean`,
+      `min`, `max`, `variance`, `std`. Other exports include `prod`, `median`,
       `mode`, `corr`, `mad`, `quantileSeq`, `cumsum`.
 
       For `Float64Array` data, the `parallelStat*` family may return a `Promise`, but
@@ -1536,7 +1530,7 @@
       | `bernoulliPMF(k, p)`           | Bernoulli PMF                                                                                                                                                                           | —     |
       | `entropy(probs)`               | Shannon entropy (bits)                                                                                                                                                                  | —     |
       | `jsDivergence(p, q)`           | Jensen–Shannon divergence                                                                                                                                                               | —     |
-      | `kldivergence(p, q)`           | Kullback–Leibler divergence (factory layer)                                                                                                                                             | —     |
+      | `kldivergence(p, q)`           | Kullback–Leibler divergence                                                                                                                                                             | —     |
       | `gaussianKDE(samples[, opts])` | 1-D Gaussian kernel density estimation; `opts.bandwidth` defaults to Silverman's rule of thumb; returns `{ evaluate, bandwidth }` — the library's first nonparametric density estimator | —     |
 
       ### Distribution objects
@@ -1559,7 +1553,7 @@
       | `uniformDist([a, b])`        | Uniform distribution     |
       | `weibullDist(k[, lambda])`   | Weibull distribution     |
 
-      ### Random sampling (factory layer)
+      ### Random sampling
 
       | Function                 | Description                     |
       | ------------------------ | ------------------------------- |
@@ -2286,7 +2280,7 @@
       | `polyder(coeffs[, n])`                                 | nth polynomial derivative                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
       | `polynomialGCD(a, b)` `polynomialLCM(a, b)`            | Polynomial GCD / LCM                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
       | `polynomialQuotient(a, b)` `polynomialRemainder(a, b)` | Polynomial division                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-      | `polynomialRoot(c0, c1, ...)`                          | Polynomial roots (factory layer)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+      | `polynomialRoot(c0, c1, ...)`                          | Polynomial roots                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
       | `degree(coeffs)`                                       | Polynomial degree                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | `discriminant(coeffs)`                                 | Discriminant                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
       | `coefficientList(expr, var)`                           | Extract coefficients                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -2314,7 +2308,7 @@
       | `tangentLine(expr, var, point)`                        | Tangent line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
       | `symbolicPartialDerivative(expr, var)`                 | Symbolic partial derivative                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
-      The factory layer adds the expression-tree functions `simplify`,
+      Expression-tree functions include `simplify`,
       `simplifyConstant`, `simplifyCore`, `derivative`, `rationalize`,
       `symbolicEqual`, `resolve`, `leafCount`, and node constructors via `parse`.
 
@@ -2457,7 +2451,7 @@
 
       ### Background & History
 
-      The CAS layer brings Mathematica- and Maple-style symbolic calculus to MathTS.
+      The package brings Mathematica- and Maple-style symbolic calculus to MathTS.
       Symbolic integration rests on the Risch algorithm (Robert Risch, 1968), which
       decides whether an elementary antiderivative exists, supplemented by heuristic
       rule sets. MathTS implements the **rational-function** case of Risch: a rational
@@ -2493,7 +2487,7 @@
       | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
       | `trapz(y[, x])`                                           | Trapezoidal rule on sampled data                                                                                   |
       | `simpson(f, a, b[, n])`                                   | Simpson's 1/3 rule (`n` even)                                                                                      |
-      | `simpsons(f, a, b[, n])`                                  | Simpson's rule variant (numeric layer)                                                                             |
+      | `simpsons(f, a, b[, n])`                                  | Simpson's rule variant                                                                                             |
       | `gaussQuad(f, a, b[, n])`                                 | Gauss–Legendre quadrature                                                                                          |
       | `romberg(f, a, b[, tol])`                                 | Romberg integration                                                                                                |
       | `parallelGaussQuad(f, a, b[, n, order, { workerCount }])` | Async `gaussQuad` with a worker fan-out                                                                            |
@@ -2594,7 +2588,7 @@
       | `linearInterp(xs, ys, x)`                     | Piecewise linear interpolation                                                                 | —     |
       | `lagrangeInterp(xs, ys, x)`                   | Lagrange polynomial interpolation                                                              | —     |
       | `cubicSpline(xs, ys)`                         | Natural cubic spline → evaluator                                                               | —     |
-      | `cspline(xs, ys)`                             | Cubic spline (numeric layer)                                                                   | —     |
+      | `cspline(xs, ys)`                             | Cubic spline                                                                                   | —     |
       | `hermiteInterp(xs, ys, dys, x)`               | Hermite interpolation                                                                          | —     |
       | `pchipInterp(xs, ys, x)` / `pchip(xs, ys, x)` | Shape-preserving PCHIP at query `x`                                                            | —     |
       | `polyFit(xs, ys, degree)`                     | Least-squares polynomial fit (WASM `poly_fit_f64` from 1024 after `loadWasm()`)                | WASM  |
@@ -2697,7 +2691,7 @@
       | `linprog(c, A_ub, b_ub)`                                                                         | Linear programming (legacy positional form); returns `x`                                                                                                                                                                                                                                                                                                    | —     |
       | `linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })`                                                 | LP via two-phase simplex — equality constraints + bounds; returns `{ x, fun, success, status }`                                                                                                                                                                                                                                                             | —     |
       | `quadprog(Q, c, A, b[, opts])`                                                                   | Quadratic programming                                                                                                                                                                                                                                                                                                                                       | —     |
-      | `solveODE(f, tspan, y0[, opts])`                                                                 | ODE solver (factory layer)                                                                                                                                                                                                                                                                                                                                  | —     |
+      | `solveODE(f, tspan, y0[, opts])`                                                                 | ODE solver                                                                                                                                                                                                                                                                                                                                                  | —     |
       | `solveODESystem(f, y0, tspan[, opts])`                                                           | System of ODEs (RK, JS)                                                                                                                                                                                                                                                                                                                                     | —     |
       | `solveBVP(f, bc, mesh[, y0Guess])`                                                               | Boundary value problem solver for a general first-order system `y' = f(t,y)` via single shooting; `y0Guess` (default `[0, 0]`) sets the state dimension `n`; only the endpoints of `mesh` are used, and the solution is returned on a fixed 51-point grid (`dt = span / 50`) as `{ t, y }`                                                                  | —     |
       | `solvePDE(...)`                                                                                  | 1-D heat-equation PDE solver (explicit Euler, fixed step; legacy)                                                                                                                                                                                                                                                                                           | —     |
@@ -2905,7 +2899,7 @@
       | `parallelConv(a, b)`                                 | Convolution → `Promise<Float64Array>`                                                                                                                                                                                                            | parallel        |
       | `parallelXCorr(a, b)`                                | Cross-correlation → `Promise<Float64Array>`                                                                                                                                                                                                      | parallel        |
       | `parallelAutoCorr(a)`                                | Auto-correlation → `Promise<Float64Array>`                                                                                                                                                                                                       | parallel        |
-      | `fft(x)` / `ifft(X)`                                 | Discrete Fourier transform / inverse (factory layer)                                                                                                                                                                                             | —               |
+      | `fft(x)` / `ifft(X)`                                 | Discrete Fourier transform / inverse                                                                                                                                                                                                             | —               |
       | `fft2d(matrix)`                                      | 2D FFT → `{ real, imag }` (rows and columns are zero-padded to powers of two; synchronous; for worker threads use `computePool.fftBatch`)                                                                                                        | —               |
       | `fourier(f)` / `invFourier(F)`                       | Continuous Fourier transform                                                                                                                                                                                                                     | —               |
       | `dct(x)` / `idct(X)`                                 | Discrete cosine transform / inverse (JS loops)                                                                                                                                                                                                   | —               |
@@ -2931,8 +2925,8 @@
       | `periodogram(x)`                                     | Power spectral density estimate (JS)                                                                                                                                                                                                             | —               |
       | `groupDelay(b, a, w)`                                | Filter group delay                                                                                                                                                                                                                               | —               |
       | `unwrapPhase(phase)`                                 | Remove 2π phase discontinuities                                                                                                                                                                                                                  | —               |
-      | `freqz(b, a)`                                        | Digital filter frequency response (factory layer)                                                                                                                                                                                                | —               |
-      | `zpk2tf(z, p, k)`                                    | Zero-pole-gain → transfer function (factory layer)                                                                                                                                                                                               | —               |
+      | `freqz(b, a)`                                        | Digital filter frequency response                                                                                                                                                                                                                | —               |
+      | `zpk2tf(z, p, k)`                                    | Zero-pole-gain → transfer function                                                                                                                                                                                                               | —               |
 
       ### numpy.fft-style helpers (vs `numpy.fft`)
 
@@ -3112,10 +3106,10 @@
       | `manhattanDistance(a, b)`                                     | L1 distance                                                            | —                                                                                                          |
       | `chebyshevDistance(a, b)`                                     | L∞ distance                                                            | —                                                                                                          |
       | `minkowskiDistance(a, b, p)`                                  | Lp distance                                                            | —                                                                                                          |
-      | `distance(...)`                                               | mathjs-style distance (factory layer)                                  | —                                                                                                          |
+      | `distance(...)`                                               | mathjs-style distance                                                  | —                                                                                                          |
       | `intersectLines2D(p1, d1, p2, d2)`                            | Line intersection                                                      | —                                                                                                          |
       | `intersectSegments2D(a1, a2, b1, b2)`                         | Segment intersection                                                   | —                                                                                                          |
-      | `intersect(...)`                                              | mathjs-style intersection (factory layer)                              | —                                                                                                          |
+      | `intersect(...)`                                              | mathjs-style intersection                                              | —                                                                                                          |
       | `coordinateTransform(point, from, to)`                        | Coordinate-system conversion                                           | —                                                                                                          |
       | `delaunayTriangulation(points)`                               | Delaunay triangulation (JS)                                            | —                                                                                                          |
       | `voronoiDiagram(points, bounds)`                              | Voronoi diagram inside `bounds`                                        | —                                                                                                          |
@@ -3548,7 +3542,7 @@
       | Function                            | Description                                                                                                                                                                                                                              |
       | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
       | `unit(value, unit)`                 | Construct a `Unit`                                                                                                                                                                                                                       |
-      | `createUnit(defs)`                  | Define custom units (`factory_createUnit`)                                                                                                                                                                                               |
+      | `createUnit(defs)`                  | Define custom units                                                                                                                                                                                                                      |
       | `to(unit, target)`                  | Convert between units                                                                                                                                                                                                                    |
       | `toBest(unit)`                      | Convert to the best-fitting prefix                                                                                                                                                                                                       |
       | `splitUnit(unit, parts)`            | Split a unit into components                                                                                                                                                                                                             |
@@ -3649,8 +3643,7 @@
 
       ### Details
 
-      - All four functions (`arg`, `conj`, `re`, `im`) are **typed-layer**
-        implementations with `Array` elementwise dispatch.
+      - All four functions (`arg`, `conj`, `re`, `im`) support `Array` elementwise dispatch.
       - `arg` returns the phase (argument) in radians; for positive reals the result is
         `0`, for negative reals `π`. Range for `Complex` inputs: `(-π, π]`.
       - `conj` negates the imaginary part; for real types (`number`, `bigint`,
@@ -3698,7 +3691,7 @@
       | `string(x)`         | Convert to a `string`                         |
       | `boolean(x)`        | Convert to a `boolean`                        |
 
-      The factory-layer `numeric(x, type)` (see below) is a single-entry dispatcher
+      The `numeric(x, type)` (see below) is a single-entry dispatcher
       over the same conversions.
 
       ### Details
@@ -3884,22 +3877,16 @@
 
       ### Background & History
 
-      MathTS is "parallel-first": rather than treating multi-threading as an opt-in
-      optimisation, array transforms are designed from the start to fan out across
-      Web Worker threads. This reflects the hardware reality that single-core clock
-      speeds plateaued in the mid-2000s and that performance gains now come from
-      parallelism. The worker-pool pattern — a fixed set of reusable worker threads
-      fed by a task queue — is the standard way to exploit those cores without paying
-      thread-creation costs on every call.
+      Typed array operations run synchronously. Explicit parallel functions can send
+      large inputs to a worker pool. The pool reuses threads across calls.
 
       ### Examples
 
       ```typescript
-      import { add, initializePool, terminatePool } from '@danielsimonjr/mathts-functions';
+      import { parallelFFT, initializePool, terminatePool } from '@danielsimonjr/mathts-functions';
 
       await initializePool();
-      const sum = add(new Float64Array([1, 2, 3]), new Float64Array([4, 5, 6]));
-      // sum → Float64Array([5, 7, 9])
+      const spectrum = await parallelFFT(new Float64Array([1, 0, 0, 0]));
       await terminatePool();
       ```
 
@@ -3914,1391 +3901,1391 @@
       ### Functions by category
 
       **Numerical accuracy — what we guarantee** (7):
-      `fsum`
-      `mean`
-      `norm`
-      `sqrt`
-      `std`
-      `sum`
-      `variance`
+      `fsum` (typed)
+      `mean` (typed)
+      `norm` (typed)
+      `sqrt` (typed)
+      `std` (typed)
+      `sum` (typed)
+      `variance` (typed)
 
       **Arithmetic** (43):
-      `abs`
-      `add`
-      `addScalar`
-      `cbrt`
-      `ceil`
-      `clamp`
-      `cube`
-      `divide`
-      `divideScalar`
-      `dot`
-      `dotDivide`
-      `dotMultiply`
-      `dotPow`
-      `exp`
-      `expm1`
-      `fix`
-      `floor`
-      `gcd`
-      `invmod`
-      `lcm`
-      `log`
-      `log10`
-      `log1p`
-      `log2`
-      `matmul`
-      `matrixPower`
-      `matvec`
-      `mod`
-      `multiply`
-      `multiplyScalar`
-      `nthRoot`
-      `nthRoots`
-      `outer`
-      `pow`
-      `round`
-      `sigmoid`
-      `sign`
-      `square`
-      `subtract`
-      `subtractScalar`
-      `unaryMinus`
-      `unaryPlus`
-      `xgcd`
+      `abs` (typed)
+      `add` (typed)
+      `addScalar` (factories)
+      `cbrt` (typed)
+      `ceil` (typed)
+      `clamp` (numeric)
+      `cube` (typed)
+      `divide` (typed)
+      `divideScalar` (factories)
+      `dot` (typed)
+      `dotDivide` (factories)
+      `dotMultiply` (factories)
+      `dotPow` (factories)
+      `exp` (typed)
+      `expm1` (typed)
+      `fix` (typed)
+      `floor` (typed)
+      `gcd` (typed)
+      `invmod` (typed)
+      `lcm` (typed)
+      `log` (typed)
+      `log10` (typed)
+      `log1p` (typed)
+      `log2` (typed)
+      `matmul` (typed)
+      `matrixPower` (typed)
+      `matvec` (typed)
+      `mod` (typed)
+      `multiply` (typed)
+      `multiplyScalar` (factories)
+      `nthRoot` (typed)
+      `nthRoots` (factories)
+      `outer` (typed)
+      `pow` (typed)
+      `round` (typed)
+      `sigmoid` (numeric)
+      `sign` (typed)
+      `square` (typed)
+      `subtract` (typed)
+      `subtractScalar` (factories)
+      `unaryMinus` (typed)
+      `unaryPlus` (typed)
+      `xgcd` (typed)
 
       **Relational & Comparison** (13):
-      `compare`
-      `compareNatural`
-      `compareText`
-      `compareUnits`
-      `deepEqual`
-      `equal`
-      `equalScalar`
-      `equalText`
-      `larger`
-      `largerEq`
-      `smaller`
-      `smallerEq`
-      `unequal`
+      `compare` (typed)
+      `compareNatural` (typed)
+      `compareText` (typed)
+      `compareUnits` (typed)
+      `deepEqual` (typed)
+      `equal` (typed)
+      `equalScalar` (typed)
+      `equalText` (typed)
+      `larger` (typed)
+      `largerEq` (typed)
+      `smaller` (typed)
+      `smallerEq` (typed)
+      `unequal` (typed)
 
       **Trigonometry** (29):
-      `acos`
-      `acosh`
-      `acot`
-      `acoth`
-      `acsc`
-      `acsch`
-      `asec`
-      `asech`
-      `asin`
-      `asinh`
-      `atan`
-      `atan2`
-      `atanh`
-      `cos`
-      `cosh`
-      `cot`
-      `coth`
-      `csc`
-      `csch`
-      `hypot`
-      `number`
-      `sec`
-      `sech`
-      `sin`
-      `sinh`
-      `tan`
-      `tanh`
-      `toDegrees`
-      `toRadians`
+      `acos` (typed)
+      `acosh` (typed)
+      `acot` (typed)
+      `acoth` (factories)
+      `acsc` (typed)
+      `acsch` (factories)
+      `asec` (typed)
+      `asech` (factories)
+      `asin` (typed)
+      `asinh` (typed)
+      `atan` (typed)
+      `atan2` (typed)
+      `atanh` (typed)
+      `cos` (typed)
+      `cosh` (typed)
+      `cot` (typed)
+      `coth` (factories)
+      `csc` (typed)
+      `csch` (factories)
+      `hypot` (typed)
+      `number` (factories)
+      `sec` (typed)
+      `sech` (factories)
+      `sin` (typed)
+      `sinh` (typed)
+      `tan` (typed)
+      `tanh` (typed)
+      `toDegrees` (typed)
+      `toRadians` (typed)
 
       **Logical & Bitwise** (14):
-      `and`
-      `bigint`
-      `bitAnd`
-      `bitNot`
-      `bitOr`
-      `bitXor`
-      `leftShift`
-      `not`
-      `nullish`
-      `or`
-      `re`
-      `rightArithShift`
-      `rightLogShift`
-      `xor`
+      `and` (typed)
+      `bigint` (factories)
+      `bitAnd` (typed)
+      `bitNot` (typed)
+      `bitOr` (typed)
+      `bitXor` (typed)
+      `leftShift` (typed)
+      `not` (typed)
+      `nullish` (typed)
+      `or` (typed)
+      `re` (typed)
+      `rightArithShift` (typed)
+      `rightLogShift` (typed)
+      `xor` (typed)
 
       **Special Functions** (100):
-      `airyAi`
-      `airyBi`
-      `barnesG`
-      `bernoulliPolynomial`
-      `besselI`
-      `besselJ`
-      `besselJ0`
-      `besselJ1`
-      `besselJZeros`
-      `besselK`
-      `besselY`
-      `besselY0`
-      `besselY1`
-      `beta`
-      `betainc`
-      `carlsonRC`
-      `carlsonRD`
-      `carlsonRF`
-      `carlsonRJ`
-      `chebyshevT`
-      `clebschGordan`
-      `coshIntegral`
-      `cosIntegral`
-      `coulombF`
-      `coulombFG`
-      `coulombG`
-      `dawson`
-      `digamma`
-      `dirichletEta`
-      `ellipticE`
-      `ellipticEIncomplete`
-      `ellipticF`
-      `ellipticK`
-      `ellipticPi`
-      `erf`
-      `erfc`
-      `erfcinv`
-      `erfcScalar`
-      `erfcx`
-      `erfi`
-      `erfinv`
-      `eulerPolynomial`
-      `expIntegralE1`
-      `expIntegralEi`
-      `expn`
-      `ferrersP`
-      `fresnelC`
-      `fresnelS`
-      `gamma`
-      `gammainc`
-      `gammaincp`
-      `gegenbauerC`
-      `hankelH1`
-      `hankelH2`
-      `hermiteH`
-      `hurwitzZeta`
-      `hyp0f1`
-      `hyp1f1`
-      `hyp2f1`
-      `jacobiCN`
-      `jacobiDN`
-      `jacobiP`
-      `jacobiSN`
-      `kelvinBei`
-      `kelvinBer`
-      `laguerreL`
-      `lambertW`
-      `legendreP`
-      `lerchPhi`
-      `lgamma`
-      `loadWasm`
-      `logIntegral`
-      `mathieuA`
-      `mathieuB`
-      `mathieuCe`
-      `mathieuSe`
-      `parabolicCylinderD`
-      `pFq`
-      `polygamma`
-      `polylog`
-      `riemannSiegelZ`
-      `siegelZ`
-      `sinhIntegral`
-      `sinIntegral`
-      `sphericalBesselI`
-      `sphericalBesselJ`
-      `sphericalBesselK`
-      `sphericalBesselY`
-      `sphericalHarmonic`
-      `spheroidalAngular`
-      `spheroidalCharacteristic`
-      `spheroidalLambda`
-      `spheroidalRadial`
-      `struveH`
-      `struveL`
-      `trigamma`
-      `wigner3j`
-      `wigner6j`
-      `workerKernel`
-      `zeta`
+      `airyAi` (typed)
+      `airyBi` (typed)
+      `barnesG` (special)
+      `bernoulliPolynomial` (special)
+      `besselI` (typed)
+      `besselJ` (typed)
+      `besselJ0` (typed)
+      `besselJ1` (typed)
+      `besselJZeros` (special)
+      `besselK` (typed)
+      `besselY` (typed)
+      `besselY0` (typed)
+      `besselY1` (typed)
+      `beta` (typed)
+      `betainc` (typed)
+      `carlsonRC` (typed)
+      `carlsonRD` (typed)
+      `carlsonRF` (typed)
+      `carlsonRJ` (typed)
+      `chebyshevT` (typed)
+      `clebschGordan` (special)
+      `coshIntegral` (special)
+      `cosIntegral` (typed)
+      `coulombF` (special)
+      `coulombFG` (special)
+      `coulombG` (special)
+      `dawson` (special)
+      `digamma` (typed)
+      `dirichletEta` (special)
+      `ellipticE` (typed)
+      `ellipticEIncomplete` (typed)
+      `ellipticF` (typed)
+      `ellipticK` (typed)
+      `ellipticPi` (typed)
+      `erf` (factories)
+      `erfc` (typed)
+      `erfcinv` (special)
+      `erfcScalar` (typed)
+      `erfcx` (special)
+      `erfi` (typed)
+      `erfinv` (special)
+      `eulerPolynomial` (special)
+      `expIntegralE1` (special)
+      `expIntegralEi` (typed)
+      `expn` (special)
+      `ferrersP` (special)
+      `fresnelC` (typed)
+      `fresnelS` (typed)
+      `gamma` (factories)
+      `gammainc` (typed)
+      `gammaincp` (typed)
+      `gegenbauerC` (special)
+      `hankelH1` (special)
+      `hankelH2` (special)
+      `hermiteH` (typed)
+      `hurwitzZeta` (special)
+      `hyp0f1` (special)
+      `hyp1f1` (special)
+      `hyp2f1` (special)
+      `jacobiCN` (special)
+      `jacobiDN` (special)
+      `jacobiP` (special)
+      `jacobiSN` (special)
+      `kelvinBei` (special)
+      `kelvinBer` (special)
+      `laguerreL` (typed)
+      `lambertW` (typed)
+      `legendreP` (typed)
+      `lerchPhi` (special)
+      `lgamma` (typed)
+      `loadWasm` (support)
+      `logIntegral` (typed)
+      `mathieuA` (special)
+      `mathieuB` (special)
+      `mathieuCe` (special)
+      `mathieuSe` (special)
+      `parabolicCylinderD` (special)
+      `pFq` (special)
+      `polygamma` (special)
+      `polylog` (special)
+      `riemannSiegelZ` (special)
+      `siegelZ` (special)
+      `sinhIntegral` (special)
+      `sinIntegral` (typed)
+      `sphericalBesselI` (special)
+      `sphericalBesselJ` (special)
+      `sphericalBesselK` (special)
+      `sphericalBesselY` (special)
+      `sphericalHarmonic` (special)
+      `spheroidalAngular` (special)
+      `spheroidalCharacteristic` (special)
+      `spheroidalLambda` (special)
+      `spheroidalRadial` (special)
+      `struveH` (special)
+      `struveL` (special)
+      `trigamma` (special)
+      `wigner3j` (special)
+      `wigner6j` (special)
+      `workerKernel` (typed)
+      `zeta` (factories)
 
       **Combinatorics & Number Theory** (83):
-      `bellNumbers`
-      `bernoulli`
-      `bigOmega`
-      `binomialMod`
-      `carmichaelLambda`
-      `catalan`
-      `chineseRemainder`
-      `collatzSteps`
-      `combinations`
-      `combinationsGen`
-      `combinationsWithRep`
-      `composition`
-      `compositionsGen`
-      `continuedFraction`
-      `delannoy`
-      `digitalRoot`
-      `digitSum`
-      `discreteLog`
-      `divisors`
-      `divisorSigma`
-      `doubleFactorial`
-      `egyptianFraction`
-      `eulerianNumber`
-      `eulerNumbers`
-      `eulerPhi`
-      `factorial`
-      `fallingFactorial`
-      `fareySequence`
-      `fibonacci`
-      `frobeniusNumber`
-      `grayCode`
-      `harmonicNumber`
-      `hermiteNormalForm`
-      `integerDigits`
-      `integerNthRoot`
-      `integerPartitionsGen`
-      `integerSqrt`
-      `isCarmichael`
-      `isPerfect`
-      `isPerfectPower`
-      `isPrimePower`
-      `isSquarefree`
-      `jacobiSymbol`
-      `kroneckerSymbol`
-      `lahNumber`
-      `legendreSymbol`
-      `linearDiophantine`
-      `liouvilleLambda`
-      `lll`
-      `lucas`
-      `lucasL`
-      `mertens`
-      `modPow`
-      `moebiusMu`
-      `motzkin`
-      `multinomial`
-      `multiplicativeOrder`
-      `narayana`
-      `nextPrime`
-      `partitions`
-      `pell`
-      `pellSolve`
-      `permutations`
-      `permutationsGen`
-      `prevPrime`
-      `prime`
-      `primeFactors`
-      `primePi`
-      `primitiveRoot`
-      `primorial`
-      `radical`
-      `risingFactorial`
-      `schroder`
-      `smallOmega`
-      `smithNormalForm`
-      `sqrtMod`
-      `stirlingS1`
-      `stirlingS2`
-      `subfactorial`
-      `sumOfTwoSquares`
-      `tribonacci`
-      `vonMangoldt`
-      `zeckendorf`
+      `bellNumbers` (typed)
+      `bernoulli` (typed)
+      `bigOmega` (numbertheory)
+      `binomialMod` (numbertheory)
+      `carmichaelLambda` (typed)
+      `catalan` (typed)
+      `chineseRemainder` (typed)
+      `collatzSteps` (numbertheory)
+      `combinations` (typed)
+      `combinationsGen` (numbertheory)
+      `combinationsWithRep` (typed)
+      `composition` (typed)
+      `compositionsGen` (numbertheory)
+      `continuedFraction` (numbertheory)
+      `delannoy` (numbertheory)
+      `digitalRoot` (numbertheory)
+      `digitSum` (numbertheory)
+      `discreteLog` (numbertheory)
+      `divisors` (typed)
+      `divisorSigma` (typed)
+      `doubleFactorial` (typed)
+      `egyptianFraction` (numbertheory)
+      `eulerianNumber` (numbertheory)
+      `eulerNumbers` (numbertheory)
+      `eulerPhi` (typed)
+      `factorial` (typed)
+      `fallingFactorial` (typed)
+      `fareySequence` (numbertheory)
+      `fibonacci` (typed)
+      `frobeniusNumber` (numbertheory)
+      `grayCode` (numbertheory)
+      `harmonicNumber` (typed)
+      `hermiteNormalForm` (numbertheory)
+      `integerDigits` (typed)
+      `integerNthRoot` (numbertheory)
+      `integerPartitionsGen` (numbertheory)
+      `integerSqrt` (numbertheory)
+      `isCarmichael` (numbertheory)
+      `isPerfect` (numbertheory)
+      `isPerfectPower` (numbertheory)
+      `isPrimePower` (numbertheory)
+      `isSquarefree` (numbertheory)
+      `jacobiSymbol` (typed)
+      `kroneckerSymbol` (numbertheory)
+      `lahNumber` (numbertheory)
+      `legendreSymbol` (numbertheory)
+      `linearDiophantine` (numbertheory)
+      `liouvilleLambda` (numbertheory)
+      `lll` (numbertheory)
+      `lucas` (typed)
+      `lucasL` (typed)
+      `mertens` (numbertheory)
+      `modPow` (numbertheory)
+      `moebiusMu` (typed)
+      `motzkin` (numbertheory)
+      `multinomial` (typed)
+      `multiplicativeOrder` (numbertheory)
+      `narayana` (numbertheory)
+      `nextPrime` (typed)
+      `partitions` (typed)
+      `pell` (numbertheory)
+      `pellSolve` (numbertheory)
+      `permutations` (typed)
+      `permutationsGen` (numbertheory)
+      `prevPrime` (numbertheory)
+      `prime` (typed)
+      `primeFactors` (typed)
+      `primePi` (typed)
+      `primitiveRoot` (numbertheory)
+      `primorial` (numbertheory)
+      `radical` (numbertheory)
+      `risingFactorial` (typed)
+      `schroder` (numbertheory)
+      `smallOmega` (numbertheory)
+      `smithNormalForm` (numbertheory)
+      `sqrtMod` (numbertheory)
+      `stirlingS1` (numbertheory)
+      `stirlingS2` (typed)
+      `subfactorial` (typed)
+      `sumOfTwoSquares` (numbertheory)
+      `tribonacci` (numbertheory)
+      `vonMangoldt` (numbertheory)
+      `zeckendorf` (numbertheory)
 
       **Statistics** (110):
-      `acf`
-      `adfuller`
-      `bootstrapCI`
-      `cohensD`
-      `corr`
-      `corrcoef`
-      `cov`
-      `cummax`
-      `cummin`
-      `cumprod`
-      `cumsum`
-      `cumtrapz`
-      `dbscan`
-      `describe`
-      `detrend`
-      `durbinWatson`
-      `ecdf`
-      `elasticNet`
-      `energyDistance`
-      `etaSquared`
-      `ewma`
-      `fitDistribution`
-      `gaussianProcessRegression`
-      `glassDelta`
-      `glm`
-      `gmean`
-      `gpRegression`
-      `gstd`
-      `gzscore`
-      `hedgesG`
-      `histogram`
-      `hmean`
-      `iqr`
-      `jackknife`
-      `kendalltau`
-      `kendallTau`
-      `kmeans`
-      `knnClassify`
-      `knnRegress`
-      `kurtosis`
-      `lasso`
-      `linearRegression`
-      `linregress`
-      `ljungBox`
-      `logisticRegression`
-      `logsumexp`
-      `mad`
-      `mahalanobis`
-      `max`
-      `maxSelect`
-      `meanCI`
-      `median`
-      `medianSelect`
-      `min`
-      `minSelect`
-      `mode`
-      `moment`
-      `movingAverage`
-      `mutualInformation`
-      `mvnPdf`
-      `mvnSample`
-      `ols`
-      `pacf`
-      `parallelStatCorr`
-      `parallelStatCumsum`
-      `parallelStatDistance`
-      `parallelStatHistogram`
-      `parallelStatMAD`
-      `parallelStatMax`
-      `parallelStatMean`
-      `parallelStatMeanAD`
-      `parallelStatMedian`
-      `parallelStatMin`
-      `parallelStatMinMax`
-      `parallelStatMode`
-      `parallelStatNorm`
-      `parallelStatPercentile`
-      `parallelStatProd`
-      `parallelStatQuantile`
-      `parallelStatStd`
-      `parallelStatSum`
-      `parallelStatVariance`
-      `partialCorrelation`
-      `pearsonr`
-      `pmean`
-      `prod`
-      `proportionCI`
-      `ptp`
-      `quantileSeq`
-      `quickSelect`
-      `rankBiserial`
-      `rankdata`
-      `ridge`
-      `sem`
-      `siegelSlopes`
-      `skewness`
-      `softmax`
-      `spearman`
-      `spearmanr`
-      `spectralClustering`
-      `theilSen`
-      `trimmedMean`
-      `tTestPower`
-      `variation`
-      `wassersteinDistance`
-      `weightedMean`
-      `weightedMedian`
-      `weightedQuantile`
-      `weightedVariance`
-      `zscore`
+      `acf` (statistics)
+      `adfuller` (statistics)
+      `bootstrapCI` (typed)
+      `cohensD` (statistics)
+      `corr` (factories)
+      `corrcoef` (statistics)
+      `cov` (statistics)
+      `cummax` (typed)
+      `cummin` (typed)
+      `cumprod` (typed)
+      `cumsum` (factories)
+      `cumtrapz` (typed)
+      `dbscan` (ml)
+      `describe` (statistics)
+      `detrend` (statistics)
+      `durbinWatson` (statistics)
+      `ecdf` (statistics)
+      `elasticNet` (ml)
+      `energyDistance` (statistics)
+      `etaSquared` (statistics)
+      `ewma` (statistics)
+      `fitDistribution` (statistics)
+      `gaussianProcessRegression` (statistics)
+      `glassDelta` (statistics)
+      `glm` (ml)
+      `gmean` (statistics)
+      `gpRegression` (statistics)
+      `gstd` (statistics)
+      `gzscore` (statistics)
+      `hedgesG` (statistics)
+      `histogram` (statistics)
+      `hmean` (statistics)
+      `iqr` (statistics)
+      `jackknife` (statistics)
+      `kendalltau` (statistics)
+      `kendallTau` (statistics)
+      `kmeans` (ml)
+      `knnClassify` (ml)
+      `knnRegress` (ml)
+      `kurtosis` (statistics)
+      `lasso` (ml)
+      `linearRegression` (statistics)
+      `linregress` (statistics)
+      `ljungBox` (statistics)
+      `logisticRegression` (ml)
+      `logsumexp` (typed)
+      `mad` (factories)
+      `mahalanobis` (typed)
+      `max` (typed)
+      `maxSelect` (typed)
+      `meanCI` (typed)
+      `median` (factories)
+      `medianSelect` (typed)
+      `min` (typed)
+      `minSelect` (typed)
+      `mode` (factories)
+      `moment` (statistics)
+      `movingAverage` (statistics)
+      `mutualInformation` (statistics)
+      `mvnPdf` (statistics)
+      `mvnSample` (statistics)
+      `ols` (ml)
+      `pacf` (statistics)
+      `parallelStatCorr` (typed)
+      `parallelStatCumsum` (typed)
+      `parallelStatDistance` (typed)
+      `parallelStatHistogram` (typed)
+      `parallelStatMAD` (typed)
+      `parallelStatMax` (typed)
+      `parallelStatMean` (typed)
+      `parallelStatMeanAD` (typed)
+      `parallelStatMedian` (typed)
+      `parallelStatMin` (typed)
+      `parallelStatMinMax` (typed)
+      `parallelStatMode` (typed)
+      `parallelStatNorm` (typed)
+      `parallelStatPercentile` (typed)
+      `parallelStatProd` (typed)
+      `parallelStatQuantile` (typed)
+      `parallelStatStd` (typed)
+      `parallelStatSum` (typed)
+      `parallelStatVariance` (typed)
+      `partialCorrelation` (statistics)
+      `pearsonr` (statistics)
+      `pmean` (statistics)
+      `prod` (factories)
+      `proportionCI` (typed)
+      `ptp` (statistics)
+      `quantileSeq` (factories)
+      `quickSelect` (typed)
+      `rankBiserial` (statistics)
+      `rankdata` (statistics)
+      `ridge` (ml)
+      `sem` (statistics)
+      `siegelSlopes` (statistics)
+      `skewness` (statistics)
+      `softmax` (typed)
+      `spearman` (statistics)
+      `spearmanr` (statistics)
+      `spectralClustering` (ml)
+      `theilSen` (statistics)
+      `trimmedMean` (statistics)
+      `tTestPower` (statistics)
+      `variation` (statistics)
+      `wassersteinDistance` (statistics)
+      `weightedMean` (statistics)
+      `weightedMedian` (statistics)
+      `weightedQuantile` (statistics)
+      `weightedVariance` (statistics)
+      `zscore` (statistics)
 
       **Probability Distributions** (91):
-      `bernoulliPMF`
-      `betaCDF`
-      `betaDist`
-      `betaPDF`
-      `betaQuantile`
-      `binomialDist`
-      `binomialPMF`
-      `cauchyCDF`
-      `cauchyPDF`
-      `cauchyQuantile`
-      `chiSquaredCDF`
-      `chiSquaredDist`
-      `chiSquaredQuantile`
-      `chiSquaredSF`
-      `circmean`
-      `circstd`
-      `circvar`
-      `dirichletPdf`
-      `dirichletSample`
-      `discreteUniformDist`
-      `entropy`
-      `exponentialCDF`
-      `exponentialDist`
-      `exponentialPDF`
-      `fCDF`
-      `fDist`
-      `fQuantile`
-      `fSF`
-      `gammaCDF`
-      `gammaDist`
-      `gammaPDF`
-      `gammaQuantile`
-      `gaussianKDE`
-      `geometricPMF`
-      `gevCDF`
-      `gevPDF`
-      `gumbelDist`
-      `hypergeometricDist`
-      `inverseGammaCDF`
-      `inverseGammaPDF`
-      `invGaussDist`
-      `jsDivergence`
-      `kldivergence`
-      `laplaceCDF`
-      `laplacePDF`
-      `laplaceQuantile`
-      `logisticCDF`
-      `logisticPDF`
-      `logisticQuantile`
-      `logNormalDist`
-      `multivariateNormal`
-      `nakagamiPDF`
-      `negativeBinomialDist`
-      `noncentralChi2CDF`
-      `noncentralChi2PDF`
-      `noncentralFCDF`
-      `noncentralTCDF`
-      `normalCDF`
-      `normalDist`
-      `normalPDF`
-      `normalQuantile`
-      `owensT`
-      `paretoDist`
-      `pickRandom`
-      `poissonDist`
-      `poissonPMF`
-      `random`
-      `randomInt`
-      `rayleighDist`
-      `ricePDF`
-      `seedProbabilityRng`
-      `skellamPMF`
-      `skewNormalCDF`
-      `skewNormalPDF`
-      `string`
-      `studentizedRangeCDF`
-      `studentizedRangeQuantile`
-      `studentTCDF`
-      `studentTPDF`
-      `studentTQuantile`
-      `studentTTwoSidedP`
-      `tDist`
-      `triangularDist`
-      `truncatedNormalCDF`
-      `truncatedNormalMean`
-      `truncatedNormalPDF`
-      `uniformDist`
-      `vonMisesPDF`
-      `weibullDist`
-      `wishartSample`
-      `zipfPMF`
+      `bernoulliPMF` (typed)
+      `betaCDF` (statistics)
+      `betaDist` (typed)
+      `betaPDF` (typed)
+      `betaQuantile` (statistics)
+      `binomialDist` (typed)
+      `binomialPMF` (typed)
+      `cauchyCDF` (statistics)
+      `cauchyPDF` (statistics)
+      `cauchyQuantile` (statistics)
+      `chiSquaredCDF` (statistics)
+      `chiSquaredDist` (typed)
+      `chiSquaredQuantile` (statistics)
+      `chiSquaredSF` (statistics)
+      `circmean` (statistics)
+      `circstd` (statistics)
+      `circvar` (statistics)
+      `dirichletPdf` (statistics)
+      `dirichletSample` (statistics)
+      `discreteUniformDist` (typed)
+      `entropy` (typed)
+      `exponentialCDF` (typed)
+      `exponentialDist` (typed)
+      `exponentialPDF` (typed)
+      `fCDF` (statistics)
+      `fDist` (typed)
+      `fQuantile` (statistics)
+      `fSF` (statistics)
+      `gammaCDF` (statistics)
+      `gammaDist` (typed)
+      `gammaPDF` (typed)
+      `gammaQuantile` (statistics)
+      `gaussianKDE` (ml)
+      `geometricPMF` (typed)
+      `gevCDF` (statistics)
+      `gevPDF` (statistics)
+      `gumbelDist` (typed)
+      `hypergeometricDist` (typed)
+      `inverseGammaCDF` (statistics)
+      `inverseGammaPDF` (statistics)
+      `invGaussDist` (typed)
+      `jsDivergence` (typed)
+      `kldivergence` (factories)
+      `laplaceCDF` (statistics)
+      `laplacePDF` (statistics)
+      `laplaceQuantile` (statistics)
+      `logisticCDF` (statistics)
+      `logisticPDF` (statistics)
+      `logisticQuantile` (statistics)
+      `logNormalDist` (typed)
+      `multivariateNormal` (typed)
+      `nakagamiPDF` (statistics)
+      `negativeBinomialDist` (typed)
+      `noncentralChi2CDF` (statistics)
+      `noncentralChi2PDF` (typed)
+      `noncentralFCDF` (statistics)
+      `noncentralTCDF` (statistics)
+      `normalCDF` (typed)
+      `normalDist` (typed)
+      `normalPDF` (typed)
+      `normalQuantile` (statistics)
+      `owensT` (statistics)
+      `paretoDist` (typed)
+      `pickRandom` (typed)
+      `poissonDist` (typed)
+      `poissonPMF` (typed)
+      `random` (typed)
+      `randomInt` (typed)
+      `rayleighDist` (typed)
+      `ricePDF` (statistics)
+      `seedProbabilityRng` (typed)
+      `skellamPMF` (statistics)
+      `skewNormalCDF` (statistics)
+      `skewNormalPDF` (statistics)
+      `string` (factories)
+      `studentizedRangeCDF` (statistics)
+      `studentizedRangeQuantile` (statistics)
+      `studentTCDF` (statistics)
+      `studentTPDF` (typed)
+      `studentTQuantile` (statistics)
+      `studentTTwoSidedP` (statistics)
+      `tDist` (typed)
+      `triangularDist` (typed)
+      `truncatedNormalCDF` (statistics)
+      `truncatedNormalMean` (statistics)
+      `truncatedNormalPDF` (statistics)
+      `uniformDist` (typed)
+      `vonMisesPDF` (statistics)
+      `weibullDist` (typed)
+      `wishartSample` (statistics)
+      `zipfPMF` (statistics)
 
       **Linear Algebra** (111):
-      `bicgstab`
-      `blockDiag`
-      `care`
-      `cg`
-      `characteristicPolynomial`
-      `cholesky`
-      `choleskyDowndate`
-      `choleskyUpdate`
-      `circulant`
-      `companion`
-      `cosm`
-      `cross`
-      `csAmd`
-      `csChol`
-      `csCounts`
-      `csLu`
-      `csSpsolve`
-      `csSqr`
-      `csSymperm`
-      `ctranspose`
-      `dare`
-      `det`
-      `dftMatrix`
-      `diag`
-      `disableGpu`
-      `dlyap`
-      `eigs`
-      `eigsh`
-      `elementwiseChainGpuDispatch`
-      `elementwiseChainReduceGpuDispatch`
-      `enableGpu`
-      `expm`
-      `fftGpuDispatch`
-      `fiedlerMatrix`
-      `fractionalMatrixPower`
-      `funm`
-      `fuseUnaryChainAsync`
-      `fuseUnaryChainReduceAsync`
-      `generalizedEig`
-      `gmres`
-      `gpuAdd`
-      `gpuMatmul`
-      `gpuScale`
-      `gpuTranspose`
-      `hadamardMatrix`
-      `hankelMatrix`
-      `helmertMatrix`
-      `hessenbergForm`
-      `hilbertMatrix`
-      `incompleteCholesky`
-      `incompleteLU`
-      `inv`
-      `invHilbertMatrix`
-      `isGpuEnabled`
-      `jordanForm`
-      `khatriRao`
-      `kron`
-      `laplacianMatrix`
-      `ldl`
-      `leslieMatrix`
-      `linsolve`
-      `logdet`
-      `lowRankApprox`
-      `lsolve`
-      `lsolveAll`
-      `lup`
-      `lusolve`
-      `lyap`
-      `matrixExpm`
-      `matrixLog`
-      `matrixLogm`
-      `matrixRank`
-      `matrixSqrtm`
-      `minres`
-      `norm2`
-      `normFro`
-      `orth`
-      `parallelFFT`
-      `parallelIFFT`
-      `pascalMatrix`
-      `pinv`
-      `polarDecomposition`
-      `qr`
-      `qz`
-      `rationalNullspace`
-      `reduce`
-      `resetGpuElementwise`
-      `resetGpuFft`
-      `rotate`
-      `rotationMatrix`
-      `rowReduce`
-      `schur`
-      `signm`
-      `singularValues`
-      `sinm`
-      `slu`
-      `solveBanded`
-      `sqrtm`
-      `subspaceAngles`
-      `svds`
-      `sylvester`
-      `thomasSolve`
-      `toeplitz`
-      `toeplitzSolve`
-      `trace`
-      `transpose`
-      `tril`
-      `triu`
-      `usolve`
-      `usolveAll`
-      `vander`
+      `bicgstab` (numeric)
+      `blockDiag` (composite)
+      `care` (numeric)
+      `cg` (numeric)
+      `characteristicPolynomial` (typed)
+      `cholesky` (typed)
+      `choleskyDowndate` (composite)
+      `choleskyUpdate` (composite)
+      `circulant` (numeric)
+      `companion` (numeric)
+      `cosm` (numeric)
+      `cross` (factories)
+      `csAmd` (factories)
+      `csChol` (factories)
+      `csCounts` (factories)
+      `csLu` (factories)
+      `csSpsolve` (factories)
+      `csSqr` (factories)
+      `csSymperm` (factories)
+      `ctranspose` (factories)
+      `dare` (numeric)
+      `det` (factories)
+      `dftMatrix` (composite)
+      `diag` (factories)
+      `disableGpu` (typed)
+      `dlyap` (numeric)
+      `eigs` (factories)
+      `eigsh` (numeric)
+      `elementwiseChainGpuDispatch` (typed)
+      `elementwiseChainReduceGpuDispatch` (typed)
+      `enableGpu` (typed)
+      `expm` (typed)
+      `fftGpuDispatch` (typed)
+      `fiedlerMatrix` (composite)
+      `fractionalMatrixPower` (composite)
+      `funm` (numeric)
+      `fuseUnaryChainAsync` (typed)
+      `fuseUnaryChainReduceAsync` (typed)
+      `generalizedEig` (numeric)
+      `gmres` (numeric)
+      `gpuAdd` (typed)
+      `gpuMatmul` (typed)
+      `gpuScale` (typed)
+      `gpuTranspose` (typed)
+      `hadamardMatrix` (composite)
+      `hankelMatrix` (composite)
+      `helmertMatrix` (composite)
+      `hessenbergForm` (typed)
+      `hilbertMatrix` (composite)
+      `incompleteCholesky` (numeric)
+      `incompleteLU` (numeric)
+      `inv` (factories)
+      `invHilbertMatrix` (composite)
+      `isGpuEnabled` (typed)
+      `jordanForm` (typed)
+      `khatriRao` (composite)
+      `kron` (factories)
+      `laplacianMatrix` (numeric)
+      `ldl` (numeric)
+      `leslieMatrix` (composite)
+      `linsolve` (typed)
+      `logdet` (numeric)
+      `lowRankApprox` (typed)
+      `lsolve` (factories)
+      `lsolveAll` (factories)
+      `lup` (factories)
+      `lusolve` (factories)
+      `lyap` (factories)
+      `matrixExpm` (typed)
+      `matrixLog` (typed)
+      `matrixLogm` (typed)
+      `matrixRank` (typed)
+      `matrixSqrtm` (typed)
+      `minres` (numeric)
+      `norm2` (typed)
+      `normFro` (typed)
+      `orth` (numeric)
+      `parallelFFT` (typed)
+      `parallelIFFT` (typed)
+      `pascalMatrix` (composite)
+      `pinv` (typed)
+      `polarDecomposition` (typed)
+      `qr` (factories)
+      `qz` (numeric)
+      `rationalNullspace` (typed)
+      `reduce` (typed)
+      `resetGpuElementwise` (typed)
+      `resetGpuFft` (typed)
+      `rotate` (factories)
+      `rotationMatrix` (factories)
+      `rowReduce` (typed)
+      `schur` (factories)
+      `signm` (composite)
+      `singularValues` (typed)
+      `sinm` (numeric)
+      `slu` (factories)
+      `solveBanded` (numeric)
+      `sqrtm` (factories)
+      `subspaceAngles` (composite)
+      `svds` (numeric)
+      `sylvester` (factories)
+      `thomasSolve` (numeric)
+      `toeplitz` (numeric)
+      `toeplitzSolve` (numeric)
+      `trace` (factories)
+      `transpose` (typed)
+      `tril` (numeric)
+      `triu` (numeric)
+      `usolve` (factories)
+      `usolveAll` (factories)
+      `vander` (numeric)
 
       **Matrix Construction & Manipulation** (28):
-      `apply`
-      `column`
-      `concat`
-      `count`
-      `diff`
-      `filter`
-      `flatten`
-      `forEach`
-      `getMatrixDataType`
-      `identity`
-      `index`
-      `indexFn`
-      `map`
-      `mapSlices`
-      `matrixFromColumns`
-      `matrixFromFunction`
-      `matrixFromRows`
-      `ones`
-      `partitionSelect`
-      `range`
-      `reshape`
-      `resize`
-      `row`
-      `size`
-      `sort`
-      `squeeze`
-      `subset`
-      `zeros`
+      `apply` (factories)
+      `column` (factories)
+      `concat` (factories)
+      `count` (factories)
+      `diff` (factories)
+      `filter` (factories)
+      `flatten` (factories)
+      `forEach` (factories)
+      `getMatrixDataType` (factories)
+      `identity` (factories)
+      `index` (factories)
+      `indexFn` (factories)
+      `map` (factories)
+      `mapSlices` (factories)
+      `matrixFromColumns` (factories)
+      `matrixFromFunction` (factories)
+      `matrixFromRows` (factories)
+      `ones` (factories)
+      `partitionSelect` (factories)
+      `range` (factories)
+      `reshape` (factories)
+      `resize` (factories)
+      `row` (factories)
+      `size` (factories)
+      `sort` (factories)
+      `squeeze` (factories)
+      `subset` (factories)
+      `zeros` (factories)
 
       **Algebra** (50):
-      `apart`
-      `cancel`
-      `coefficientList`
-      `collect`
-      `combine`
-      `complexExpand`
-      `degree`
-      `derivative`
-      `descartesSignChanges`
-      `differences`
-      `discriminant`
-      `element`
-      `eliminate`
-      `expand`
-      `expToTrig`
-      `factor`
-      `fullSimplify`
-      `functionExpand`
-      `isolateRealRoots`
-      `leafCount`
-      `normalForm`
-      `parse`
-      `polyadd`
-      `polyder`
-      `polymul`
-      `polynomialGCD`
-      `polynomialLCM`
-      `polynomialQuotient`
-      `polynomialRemainder`
-      `polynomialRoot`
-      `polyval`
-      `powerExpand`
-      `rationalize`
-      `realRoots`
-      `resolve`
-      `resultant`
-      `simplify`
-      `simplifyConstant`
-      `simplifyCore`
-      `sturmRootCount`
-      `sturmSequence`
-      `substitute`
-      `symbolicEqual`
-      `symbolicPartialDerivative`
-      `tangentLine`
-      `together`
-      `trigExpand`
-      `trigReduce`
-      `trigToExp`
-      `variables`
+      `apart` (typed)
+      `cancel` (typed)
+      `coefficientList` (typed)
+      `collect` (typed)
+      `combine` (typed)
+      `complexExpand` (typed)
+      `degree` (typed)
+      `derivative` (factories)
+      `descartesSignChanges` (typed)
+      `differences` (typed)
+      `discriminant` (typed)
+      `element` (typed)
+      `eliminate` (typed)
+      `expand` (typed)
+      `expToTrig` (typed)
+      `factor` (typed)
+      `fullSimplify` (typed)
+      `functionExpand` (typed)
+      `isolateRealRoots` (typed)
+      `leafCount` (factories)
+      `normalForm` (typed)
+      `parse` (support)
+      `polyadd` (typed)
+      `polyder` (typed)
+      `polymul` (typed)
+      `polynomialGCD` (typed)
+      `polynomialLCM` (typed)
+      `polynomialQuotient` (typed)
+      `polynomialRemainder` (typed)
+      `polynomialRoot` (factories)
+      `polyval` (typed)
+      `powerExpand` (typed)
+      `rationalize` (factories)
+      `realRoots` (typed)
+      `resolve` (factories)
+      `resultant` (typed)
+      `simplify` (factories)
+      `simplifyConstant` (factories)
+      `simplifyCore` (factories)
+      `sturmRootCount` (typed)
+      `sturmSequence` (typed)
+      `substitute` (factories)
+      `symbolicEqual` (factories)
+      `symbolicPartialDerivative` (typed)
+      `tangentLine` (typed)
+      `together` (typed)
+      `trigExpand` (typed)
+      `trigReduce` (typed)
+      `trigToExp` (typed)
+      `variables` (typed)
 
       **Computer Algebra System (CAS)** (39):
-      `assume`
-      `asymptotic`
-      `casDerivative`
-      `casExpand`
-      `casFactor`
-      `casSimplify`
-      `clearAssumptions`
-      `curl`
-      `directionalDerivative`
-      `divergence`
-      `fourierSeries`
-      `getAssumptions`
-      `gradientSymbolic`
-      `groebnerBasis`
-      `implicitDiff`
-      `integrate`
-      `inverseLaplace`
-      `inverseLaplaceTransform`
-      `jacobian`
-      `laplace`
-      `laplacian`
-      `limit`
-      `minimalPolynomial`
-      `multivariateTaylor`
-      `odeGeneral`
-      `partialDerivative`
-      `piecewise`
-      `PolynomialDegreeError`
-      `PolynomialSizeError`
-      `series`
-      `seriesCoefficient`
-      `solve`
-      `solveExact`
-      `summation`
-      `symbolicIntegral`
-      `symbolicProduct`
-      `taylor`
-      `toRadicals`
-      `zTransform`
+      `assume` (cas)
+      `asymptotic` (cas)
+      `casDerivative` (cas)
+      `casExpand` (cas)
+      `casFactor` (cas)
+      `casSimplify` (cas)
+      `clearAssumptions` (cas)
+      `curl` (cas)
+      `directionalDerivative` (cas)
+      `divergence` (cas)
+      `fourierSeries` (cas)
+      `getAssumptions` (cas)
+      `gradientSymbolic` (cas)
+      `groebnerBasis` (cas)
+      `implicitDiff` (cas)
+      `integrate` (cas)
+      `inverseLaplace` (cas)
+      `inverseLaplaceTransform` (cas)
+      `jacobian` (cas)
+      `laplace` (cas)
+      `laplacian` (cas)
+      `limit` (cas)
+      `minimalPolynomial` (cas)
+      `multivariateTaylor` (cas)
+      `odeGeneral` (cas)
+      `partialDerivative` (cas)
+      `piecewise` (cas)
+      `PolynomialDegreeError` (cas)
+      `PolynomialSizeError` (cas)
+      `series` (cas)
+      `seriesCoefficient` (cas)
+      `solve` (cas)
+      `solveExact` (cas)
+      `summation` (cas)
+      `symbolicIntegral` (cas)
+      `symbolicProduct` (cas)
+      `taylor` (cas)
+      `toRadicals` (cas)
+      `zTransform` (cas)
 
       **Numerical Integration** (24):
-      `clenshawCurtis`
-      `dblquad`
-      `gaussHermiteIntegrate`
-      `gaussLaguerreIntegrate`
-      `gaussQuad`
-      `monteCarloIntegrate`
-      `nintegrate`
-      `parallelGaussQuad`
-      `parallelRomberg`
-      `quad`
-      `romberg`
-      `rootsChebyshevT`
-      `rootsChebyshevU`
-      `rootsHermite`
-      `rootsJacobi`
-      `rootsLaguerre`
-      `rootsLegendre`
-      `simpson`
-      `simpsonF64`
-      `simpsons`
-      `tanhSinh`
-      `tplquad`
-      `trapz`
-      `trapzF64`
+      `clenshawCurtis` (numeric)
+      `dblquad` (numeric)
+      `gaussHermiteIntegrate` (numeric)
+      `gaussLaguerreIntegrate` (numeric)
+      `gaussQuad` (typed)
+      `monteCarloIntegrate` (numeric)
+      `nintegrate` (typed)
+      `parallelGaussQuad` (typed)
+      `parallelRomberg` (typed)
+      `quad` (numeric)
+      `romberg` (typed)
+      `rootsChebyshevT` (numeric)
+      `rootsChebyshevU` (numeric)
+      `rootsHermite` (numeric)
+      `rootsJacobi` (numeric)
+      `rootsLaguerre` (numeric)
+      `rootsLegendre` (numeric)
+      `simpson` (typed)
+      `simpsonF64` (typed)
+      `simpsons` (typed)
+      `tanhSinh` (numeric)
+      `tplquad` (numeric)
+      `trapz` (typed)
+      `trapzF64` (typed)
 
       **Interpolation & Curve Fitting** (26):
-      `bezierCurve`
-      `bspline`
-      `bsplineEval`
-      `bsplineFit`
-      `chebyshevApprox`
-      `chebyshevFit`
-      `cspline`
-      `cubicSpline`
-      `curvefit`
-      `expfit`
-      `griddata`
-      `hermiteInterp`
-      `interpn`
-      `interpolate`
-      `lagrangeInterp`
-      `legendreFit`
-      `linearInterp`
-      `loess`
-      `logfit`
-      `newtonInterp`
-      `padeApproximant`
-      `pchip`
-      `pchipInterp`
-      `polyFit`
-      `powerfit`
-      `rbfInterpolate`
+      `bezierCurve` (typed)
+      `bspline` (typed)
+      `bsplineEval` (numeric)
+      `bsplineFit` (numeric)
+      `chebyshevApprox` (typed)
+      `chebyshevFit` (typed)
+      `cspline` (typed)
+      `cubicSpline` (typed)
+      `curvefit` (typed)
+      `expfit` (typed)
+      `griddata` (typed)
+      `hermiteInterp` (typed)
+      `interpn` (numeric)
+      `interpolate` (typed)
+      `lagrangeInterp` (typed)
+      `legendreFit` (typed)
+      `linearInterp` (typed)
+      `loess` (typed)
+      `logfit` (typed)
+      `newtonInterp` (typed)
+      `padeApproximant` (typed)
+      `pchip` (typed)
+      `pchipInterp` (typed)
+      `polyFit` (typed)
+      `powerfit` (typed)
+      `rbfInterpolate` (typed)
 
       **Numerical Methods** (49):
-      `bfgs`
-      `cond`
-      `derivativeAt`
-      `differentialEvolution`
-      `eventDetection`
-      `findRoot`
-      `finiteDifferenceCoefficients`
-      `fixedPoint`
-      `fsolve`
-      `gaussLegendre4`
-      `GL4ConvergenceError`
-      `globalMinimize`
-      `gradient`
-      `gradientAt`
-      `gradientDescent`
-      `halley`
-      `hessian`
-      `interval`
-      `leastSquares`
-      `levenbergMarquardt`
-      `linprog`
-      `lsqBounded`
-      `maximize`
-      `minimize`
-      `minimizeConstrained`
-      `minimizeScalar`
-      `nelderMead`
-      `newton`
-      `nnls`
-      `nullspace`
-      `numericJacobian`
-      `odeAdaptiveStep`
-      `propagateUncertainty`
-      `quadprog`
-      `rank`
-      `residue`
-      `ridders`
-      `root`
-      `secant`
-      `simulatedAnnealing`
-      `solveBVP`
-      `solveDAE`
-      `solveDDE`
-      `solveODE`
-      `solveODESystem`
-      `solveParabolicPDE`
-      `solvePDE`
-      `stiffODESolver`
-      `valueAndDerivativeAt`
+      `bfgs` (numeric)
+      `cond` (typed)
+      `derivativeAt` (scalar)
+      `differentialEvolution` (numeric)
+      `eventDetection` (typed)
+      `findRoot` (typed)
+      `finiteDifferenceCoefficients` (numeric)
+      `fixedPoint` (numeric)
+      `fsolve` (numeric)
+      `gaussLegendre4` (typed)
+      `GL4ConvergenceError` (typed)
+      `globalMinimize` (typed)
+      `gradient` (typed)
+      `gradientAt` (scalar)
+      `gradientDescent` (numeric)
+      `halley` (numeric)
+      `hessian` (typed)
+      `interval` (numeric)
+      `leastSquares` (typed)
+      `levenbergMarquardt` (numeric)
+      `linprog` (typed)
+      `lsqBounded` (numeric)
+      `maximize` (typed)
+      `minimize` (typed)
+      `minimizeConstrained` (numeric)
+      `minimizeScalar` (numeric)
+      `nelderMead` (numeric)
+      `newton` (numeric)
+      `nnls` (numeric)
+      `nullspace` (typed)
+      `numericJacobian` (typed)
+      `odeAdaptiveStep` (typed)
+      `propagateUncertainty` (cas)
+      `quadprog` (typed)
+      `rank` (typed)
+      `residue` (typed)
+      `ridders` (numeric)
+      `root` (numeric)
+      `secant` (numeric)
+      `simulatedAnnealing` (numeric)
+      `solveBVP` (typed)
+      `solveDAE` (typed)
+      `solveDDE` (typed)
+      `solveODE` (factories)
+      `solveODESystem` (typed)
+      `solveParabolicPDE` (typed)
+      `solvePDE` (typed)
+      `stiffODESolver` (typed)
+      `valueAndDerivativeAt` (scalar)
 
       **Signal Processing** (103):
-      `autoCorrelation`
-      `bandpassFilter`
-      `bartlettPSD`
-      `bilinear`
-      `blackmanHarrisWindow`
-      `bohmanWindow`
-      `butter`
-      `buttord`
-      `cheby1`
-      `cheby2`
-      `chirp`
-      `chirpZTransform`
-      `coherence`
-      `cont2discrete`
-      `conv2`
-      `convolve`
-      `correlate`
-      `cosineWindow`
-      `crossCorrelation`
-      `csd`
-      `cwt`
-      `dct`
-      `decimate`
-      `deconvolve`
-      `dst`
-      `dtw`
-      `dwt`
-      `ellip`
-      `exponentialWindow`
-      `fft`
-      `fft2d`
-      `fftfreq`
-      `fftn`
-      `fftshift`
-      `filtfilt`
-      `findPeaks`
-      `firls`
-      `firwin`
-      `firwinBandpass`
-      `flattopWindow`
-      `fourier`
-      `freqz`
-      `gaussianWindow`
-      `gaussPulse`
-      `getWindow`
-      `goertzel`
-      `groupDelay`
-      `highpassFilter`
-      `hilbertTransform`
-      `idct`
-      `idst`
-      `idwt`
-      `ifft`
-      `ifftshift`
-      `iirNotch`
-      `iirPeak`
-      `impulseResponse`
-      `invFourier`
-      `irfft`
-      `istft`
-      `kaiserWindow`
-      `lfilter`
-      `lfilterZi`
-      `lombScargle`
-      `lowpassFilter`
-      `medfilt`
-      `multiTaperPSD`
-      `nuttallWindow`
-      `parallelAutoCorr`
-      `parallelConv`
-      `parallelFFTMagnitude`
-      `parallelFFTPower`
-      `parallelXCorr`
-      `parzenWindow`
-      `peakWidths`
-      `periodogram`
-      `remez`
-      `resample`
-      `rfft`
-      `rfftfreq`
-      `savgol`
-      `sawtooth`
-      `sinc`
-      `sos2tf`
-      `sosfilt`
-      `spectrogram`
-      `squareWave`
-      `ss2tf`
-      `stepResponse`
-      `stft`
-      `sweepPoly`
-      `tf2ss`
-      `tf2zpk`
-      `tukeyWindow`
-      `unitImpulse`
-      `unwrapPhase`
-      `wavedec`
-      `waverec`
-      `welchPSD`
-      `wiener`
-      `windowFunction`
-      `zpk2sos`
-      `zpk2tf`
+      `autoCorrelation` (typed)
+      `bandpassFilter` (typed)
+      `bartlettPSD` (typed)
+      `bilinear` (signal)
+      `blackmanHarrisWindow` (signal)
+      `bohmanWindow` (signal)
+      `butter` (signal)
+      `buttord` (signal)
+      `cheby1` (signal)
+      `cheby2` (signal)
+      `chirp` (signal)
+      `chirpZTransform` (typed)
+      `coherence` (signal)
+      `cont2discrete` (signal)
+      `conv2` (signal)
+      `convolve` (typed)
+      `correlate` (typed)
+      `cosineWindow` (signal)
+      `crossCorrelation` (typed)
+      `csd` (signal)
+      `cwt` (signal)
+      `dct` (typed)
+      `decimate` (signal)
+      `deconvolve` (signal)
+      `dst` (typed)
+      `dtw` (signal)
+      `dwt` (typed)
+      `ellip` (signal)
+      `exponentialWindow` (signal)
+      `fft` (factories)
+      `fft2d` (typed)
+      `fftfreq` (signal)
+      `fftn` (signal)
+      `fftshift` (signal)
+      `filtfilt` (signal)
+      `findPeaks` (signal)
+      `firls` (signal)
+      `firwin` (signal)
+      `firwinBandpass` (signal)
+      `flattopWindow` (signal)
+      `fourier` (typed)
+      `freqz` (factories)
+      `gaussianWindow` (signal)
+      `gaussPulse` (signal)
+      `getWindow` (signal)
+      `goertzel` (typed)
+      `groupDelay` (typed)
+      `highpassFilter` (typed)
+      `hilbertTransform` (typed)
+      `idct` (typed)
+      `idst` (typed)
+      `idwt` (signal)
+      `ifft` (factories)
+      `ifftshift` (signal)
+      `iirNotch` (signal)
+      `iirPeak` (signal)
+      `impulseResponse` (signal)
+      `invFourier` (typed)
+      `irfft` (signal)
+      `istft` (signal)
+      `kaiserWindow` (signal)
+      `lfilter` (signal)
+      `lfilterZi` (signal)
+      `lombScargle` (signal)
+      `lowpassFilter` (typed)
+      `medfilt` (typed)
+      `multiTaperPSD` (typed)
+      `nuttallWindow` (signal)
+      `parallelAutoCorr` (typed)
+      `parallelConv` (typed)
+      `parallelFFTMagnitude` (typed)
+      `parallelFFTPower` (typed)
+      `parallelXCorr` (typed)
+      `parzenWindow` (signal)
+      `peakWidths` (signal)
+      `periodogram` (typed)
+      `remez` (signal)
+      `resample` (typed)
+      `rfft` (signal)
+      `rfftfreq` (signal)
+      `savgol` (signal)
+      `sawtooth` (signal)
+      `sinc` (signal)
+      `sos2tf` (signal)
+      `sosfilt` (signal)
+      `spectrogram` (typed)
+      `squareWave` (signal)
+      `ss2tf` (signal)
+      `stepResponse` (signal)
+      `stft` (signal)
+      `sweepPoly` (signal)
+      `tf2ss` (signal)
+      `tf2zpk` (signal)
+      `tukeyWindow` (signal)
+      `unitImpulse` (signal)
+      `unwrapPhase` (typed)
+      `wavedec` (signal)
+      `waverec` (signal)
+      `welchPSD` (typed)
+      `wiener` (signal)
+      `windowFunction` (typed)
+      `zpk2sos` (signal)
+      `zpk2tf` (factories)
 
       **Geometry** (83):
-      `alphaShape`
-      `angle2D`
-      `angle3D`
-      `arcLength`
-      `area`
-      `barycentricCoordinates`
-      `boundingBox`
-      `catmullRom`
-      `centroid`
-      `chebyshevDistance`
-      `closestPair`
-      `conj`
-      `convexHull`
-      `convexHull2D`
-      `convexHull3D`
-      `coordinateTransform`
-      `cross3D`
-      `curvature`
-      `delaunay`
-      `delaunayTriangulation`
-      `distance`
-      `distance2D`
-      `distance3D`
-      `distanceMatrix`
-      `distanceND`
-      `distancePointToLine2D`
-      `dot3D`
-      `douglasPeucker`
-      `earClipping`
-      `frechetDistance`
-      `halfspaceIntersection`
-      `hausdorffDistance`
-      `haversine`
-      `inCircle`
-      `intersect`
-      `intersectLines2D`
-      `intersectSegments2D`
-      `kdTree`
-      `kdTreeKNN`
-      `kdTreeNearest`
-      `kdTreeRadius`
-      `manhattanDistance`
-      `massProperties`
-      `minimumEnclosingCircle`
-      `minkowskiDistance`
-      `minkowskiSum`
-      `nearestNeighbor`
-      `orient2D`
-      `orient3D`
-      `pointInPolygon`
-      `pointInTriangle`
-      `polygonArea`
-      `polygonClip`
-      `polygonIsConvex`
-      `polygonPerimeter`
-      `procrustes`
-      `projectVector`
-      `quaternionConjugate`
-      `quaternionExp`
-      `quaternionFromAxisAngle`
-      `quaternionFromEuler`
-      `quaternionFromRotationMatrix`
-      `quaternionInverse`
-      `quaternionLog`
-      `quaternionMultiply`
-      `quaternionNormalize`
-      `quaternionPow`
-      `quaternionRotate`
-      `quaternionSlerp`
-      `quaternionToAxisAngle`
-      `quaternionToEuler`
-      `quaternionToRotationMatrix`
-      `rayPlaneIntersect`
-      `rayTriangleIntersect`
-      `reflectVector`
-      `rotateVector2D`
-      `rotateVector3D`
-      `segmentSegmentClosest`
-      `slerp`
-      `sphericalVoronoi`
-      `triangleArea`
-      `voronoi`
-      `voronoiDiagram`
+      `alphaShape` (geometry)
+      `angle2D` (typed)
+      `angle3D` (typed)
+      `arcLength` (geometry)
+      `area` (typed)
+      `barycentricCoordinates` (geometry)
+      `boundingBox` (geometry)
+      `catmullRom` (geometry)
+      `centroid` (typed)
+      `chebyshevDistance` (typed)
+      `closestPair` (geometry)
+      `conj` (typed)
+      `convexHull` (geometry)
+      `convexHull2D` (typed)
+      `convexHull3D` (typed)
+      `coordinateTransform` (typed)
+      `cross3D` (typed)
+      `curvature` (geometry)
+      `delaunay` (geometry)
+      `delaunayTriangulation` (typed)
+      `distance` (factories)
+      `distance2D` (typed)
+      `distance3D` (typed)
+      `distanceMatrix` (typed)
+      `distanceND` (typed)
+      `distancePointToLine2D` (typed)
+      `dot3D` (typed)
+      `douglasPeucker` (geometry)
+      `earClipping` (geometry)
+      `frechetDistance` (geometry)
+      `halfspaceIntersection` (geometry)
+      `hausdorffDistance` (geometry)
+      `haversine` (geometry)
+      `inCircle` (geometry)
+      `intersect` (factories)
+      `intersectLines2D` (typed)
+      `intersectSegments2D` (typed)
+      `kdTree` (typed)
+      `kdTreeKNN` (geometry)
+      `kdTreeNearest` (typed)
+      `kdTreeRadius` (geometry)
+      `manhattanDistance` (typed)
+      `massProperties` (geometry)
+      `minimumEnclosingCircle` (geometry)
+      `minkowskiDistance` (typed)
+      `minkowskiSum` (geometry)
+      `nearestNeighbor` (typed)
+      `orient2D` (geometry)
+      `orient3D` (geometry)
+      `pointInPolygon` (typed)
+      `pointInTriangle` (geometry)
+      `polygonArea` (typed)
+      `polygonClip` (geometry)
+      `polygonIsConvex` (geometry)
+      `polygonPerimeter` (typed)
+      `procrustes` (geometry)
+      `projectVector` (typed)
+      `quaternionConjugate` (geometry)
+      `quaternionExp` (geometry)
+      `quaternionFromAxisAngle` (geometry)
+      `quaternionFromEuler` (geometry)
+      `quaternionFromRotationMatrix` (geometry)
+      `quaternionInverse` (geometry)
+      `quaternionLog` (geometry)
+      `quaternionMultiply` (geometry)
+      `quaternionNormalize` (geometry)
+      `quaternionPow` (geometry)
+      `quaternionRotate` (geometry)
+      `quaternionSlerp` (geometry)
+      `quaternionToAxisAngle` (geometry)
+      `quaternionToEuler` (geometry)
+      `quaternionToRotationMatrix` (geometry)
+      `rayPlaneIntersect` (geometry)
+      `rayTriangleIntersect` (geometry)
+      `reflectVector` (typed)
+      `rotateVector2D` (typed)
+      `rotateVector3D` (typed)
+      `segmentSegmentClosest` (geometry)
+      `slerp` (geometry)
+      `sphericalVoronoi` (geometry)
+      `triangleArea` (typed)
+      `voronoi` (geometry)
+      `voronoiDiagram` (typed)
 
       **Graph Theory** (26):
-      `adjacencyMatrix`
-      `astar`
-      `bellmanFord`
-      `betweennessCentrality`
-      `bfs`
-      `closenessCentrality`
-      `connectedComponents`
-      `dfs`
-      `eigenvectorCentrality`
-      `floydWarshall`
-      `graphColoring`
-      `graphDistance`
-      `harmonicCentrality`
-      `hungarian`
-      `isConnected`
-      `isIsomorphic`
-      `katzCentrality`
-      `louvainCommunities`
-      `maxClique`
-      `maxFlow`
-      `minCut`
-      `minimumSpanningTree`
-      `pageRank`
-      `shortestPath`
-      `stronglyConnectedComponents`
-      `topologicalSort`
+      `adjacencyMatrix` (typed)
+      `astar` (graph)
+      `bellmanFord` (graph)
+      `betweennessCentrality` (typed)
+      `bfs` (graph)
+      `closenessCentrality` (graph)
+      `connectedComponents` (typed)
+      `dfs` (graph)
+      `eigenvectorCentrality` (typed)
+      `floydWarshall` (graph)
+      `graphColoring` (graph)
+      `graphDistance` (typed)
+      `harmonicCentrality` (graph)
+      `hungarian` (graph)
+      `isConnected` (typed)
+      `isIsomorphic` (graph)
+      `katzCentrality` (graph)
+      `louvainCommunities` (graph)
+      `maxClique` (graph)
+      `maxFlow` (graph)
+      `minCut` (graph)
+      `minimumSpanningTree` (typed)
+      `pageRank` (typed)
+      `shortestPath` (typed)
+      `stronglyConnectedComponents` (typed)
+      `topologicalSort` (typed)
 
       **Hypothesis Tests** (39):
-      `andersonDarlingTest`
-      `anova`
-      `anova2`
-      `bartlettTest`
-      `binomialTest`
-      `chi2Contingency`
-      `chiSquareTest`
-      `cochranQ`
-      `cohensKappa`
-      `dagostinoTest`
-      `fisherExact`
-      `friedmanTest`
-      `fTest`
-      `gTest`
-      `hotellingT2`
-      `jarqueBera`
-      `kendallTauTest`
-      `kolmogorovSmirnov2Test`
-      `kolmogorovSmirnovTest`
-      `kruskalWallis`
-      `leveneTest`
-      `mannWhitneyTest`
-      `mcnemar`
-      `moodMedianTest`
-      `multipleComparison`
-      `multipleTest`
-      `newcombePairedInterval`
-      `permutationTest`
-      `powerDivergence`
-      `principalComponentAnalysis`
-      `proportionZTest`
-      `runsTest`
-      `shapiroWilkTest`
-      `signTest`
-      `studentTTest`
-      `studentTTestPaired`
-      `tukeyHSD`
-      `wilcoxon`
-      `wilsonInterval`
+      `andersonDarlingTest` (typed)
+      `anova` (typed)
+      `anova2` (typed)
+      `bartlettTest` (typed)
+      `binomialTest` (typed)
+      `chi2Contingency` (statistics)
+      `chiSquareTest` (typed)
+      `cochranQ` (statistics)
+      `cohensKappa` (statistics)
+      `dagostinoTest` (typed)
+      `fisherExact` (statistics)
+      `friedmanTest` (typed)
+      `fTest` (statistics)
+      `gTest` (statistics)
+      `hotellingT2` (typed)
+      `jarqueBera` (statistics)
+      `kendallTauTest` (statistics)
+      `kolmogorovSmirnov2Test` (typed)
+      `kolmogorovSmirnovTest` (typed)
+      `kruskalWallis` (statistics)
+      `leveneTest` (typed)
+      `mannWhitneyTest` (typed)
+      `mcnemar` (statistics)
+      `moodMedianTest` (statistics)
+      `multipleComparison` (typed)
+      `multipleTest` (statistics)
+      `newcombePairedInterval` (statistics)
+      `permutationTest` (typed)
+      `powerDivergence` (statistics)
+      `principalComponentAnalysis` (typed)
+      `proportionZTest` (typed)
+      `runsTest` (statistics)
+      `shapiroWilkTest` (typed)
+      `signTest` (statistics)
+      `studentTTest` (typed)
+      `studentTTestPaired` (typed)
+      `tukeyHSD` (statistics)
+      `wilcoxon` (statistics)
+      `wilsonInterval` (statistics)
 
       **Set Operations** (13):
-      `setCartesian`
-      `setDifference`
-      `setDisjoint`
-      `setDistinct`
-      `setEqual`
-      `setIntersect`
-      `setIsSubset`
-      `setIsSuperset`
-      `setMultiplicity`
-      `setPowerset`
-      `setSize`
-      `setSymDifference`
-      `setUnion`
+      `setCartesian` (typed)
+      `setDifference` (typed)
+      `setDisjoint` (geometry)
+      `setDistinct` (typed)
+      `setEqual` (geometry)
+      `setIntersect` (typed)
+      `setIsSubset` (typed)
+      `setIsSuperset` (geometry)
+      `setMultiplicity` (typed)
+      `setPowerset` (typed)
+      `setSize` (typed)
+      `setSymDifference` (typed)
+      `setUnion` (typed)
 
       **Units** (6):
-      `createUnit`
-      `splitUnit`
-      `to`
-      `toBest`
-      `unit`
-      `unitToRationalDimension`
+      `createUnit` (factories)
+      `splitUnit` (factories)
+      `to` (typed)
+      `toBest` (typed)
+      `unit` (factories)
+      `unitToRationalDimension` (scalar)
 
       **Complex Number Utilities** (4):
-      `arg`
-      `complexCos`
-      `complexSin`
-      `im`
+      `arg` (typed)
+      `complexCos` (numeric)
+      `complexSin` (numeric)
+      `im` (typed)
 
       **Type Conversion** (8):
-      `bignumber`
-      `boolean`
-      `complex`
-      `fraction`
-      `matrix`
-      `numeric`
-      `parseNumberWithConfig`
-      `sparse`
+      `bignumber` (factories)
+      `boolean` (factories)
+      `complex` (factories)
+      `fraction` (factories)
+      `matrix` (factories)
+      `numeric` (factories)
+      `parseNumberWithConfig` (factories)
+      `sparse` (factories)
 
       **Type Checking & Utilities** (23):
-      `bin`
-      `chain`
-      `clone`
-      `config`
-      `format`
-      `fuseUnaryChain`
-      `hasNumericValue`
-      `help`
-      `hex`
-      `isBounded`
-      `isFinite`
-      `isInteger`
-      `isNaN`
-      `isNegative`
-      `isNumeric`
-      `isPositive`
-      `isPrime`
-      `isZero`
-      `oct`
-      `print`
-      `runWithConfig`
-      `typeOf`
-      `validateClosureSource`
+      `bin` (typed)
+      `chain` (support)
+      `clone` (factories)
+      `config` (support)
+      `format` (typed)
+      `fuseUnaryChain` (typed)
+      `hasNumericValue` (factories)
+      `help` (support)
+      `hex` (typed)
+      `isBounded` (factories)
+      `isFinite` (factories)
+      `isInteger` (factories)
+      `isNaN` (factories)
+      `isNegative` (factories)
+      `isNumeric` (factories)
+      `isPositive` (factories)
+      `isPrime` (typed)
+      `isZero` (factories)
+      `oct` (typed)
+      `print` (typed)
+      `runWithConfig` (support)
+      `typeOf` (factories)
+      `validateClosureSource` (typed)
 
       **Expression Evaluation** (40):
-      `addNode`
-      `compileExpr`
-      `compileScalar`
-      `compileScalarGradient`
-      `crossoverSubtrees`
-      `deleteNode`
-      `evaluate`
-      `evaluateScalar`
-      `fitScalarParameters`
-      `frontToJson`
-      `frontToLatexTable`
-      `identityMutation`
-      `inferScalarDimension`
-      `insertNode`
-      `mutateConstant`
-      `mutateFeature`
-      `mutateOperator`
-      `nodeToScalar`
-      `numericallyEquivalent`
-      `NumericEquivalenceError`
-      `paretoFront`
-      `ParetoFrontError`
-      `parser`
-      `physicsScope`
-      `randomizeTree`
-      `replacer`
-      `reviver`
-      `rotateTree`
-      `runScalarSearch`
-      `ScalarEvalError`
-      `scalarToNode`
-      `scalarToTex`
-      `scoreFront`
-      `searchScalars`
-      `selectFrontModel`
-      `simplifyConstants`
-      `simplifyScalar`
-      `solveParameterDimensions`
-      `swapOperands`
-      `weightedMutation`
+      `addNode` (scalar)
+      `compileExpr` (support)
+      `compileScalar` (scalar)
+      `compileScalarGradient` (scalar)
+      `crossoverSubtrees` (scalar)
+      `deleteNode` (scalar)
+      `evaluate` (support)
+      `evaluateScalar` (scalar)
+      `fitScalarParameters` (scalar)
+      `frontToJson` (support)
+      `frontToLatexTable` (support)
+      `identityMutation` (scalar)
+      `inferScalarDimension` (scalar)
+      `insertNode` (scalar)
+      `mutateConstant` (scalar)
+      `mutateFeature` (scalar)
+      `mutateOperator` (scalar)
+      `nodeToScalar` (factories)
+      `numericallyEquivalent` (scalar)
+      `NumericEquivalenceError` (scalar)
+      `paretoFront` (scalar)
+      `ParetoFrontError` (scalar)
+      `parser` (support)
+      `physicsScope` (support)
+      `randomizeTree` (scalar)
+      `replacer` (support)
+      `reviver` (support)
+      `rotateTree` (scalar)
+      `runScalarSearch` (scalar)
+      `ScalarEvalError` (scalar)
+      `scalarToNode` (factories)
+      `scalarToTex` (factories)
+      `scoreFront` (scalar)
+      `searchScalars` (scalar)
+      `selectFrontModel` (scalar)
+      `simplifyConstants` (scalar)
+      `simplifyScalar` (factories)
+      `solveParameterDimensions` (scalar)
+      `swapOperands` (scalar)
+      `weightedMutation` (scalar)
 
       **Parallel Execution Model** (10):
-      `getComputePool`
-      `initializePool`
-      `initializeSignal`
-      `initializeStatistics`
-      `isGpuChainSupported`
-      `isWasmLoaded`
-      `shouldParallelize`
-      `terminatePool`
-      `terminateSignal`
-      `terminateStatistics`
+      `getComputePool` (typed)
+      `initializePool` (typed)
+      `initializeSignal` (typed)
+      `initializeStatistics` (typed)
+      `isGpuChainSupported` (typed)
+      `isWasmLoaded` (support)
+      `shouldParallelize` (typed)
+      `terminatePool` (typed)
+      `terminateSignal` (typed)
+      `terminateStatistics` (typed)
 
       **Other exports (uncategorized)** (159):
-      `codataUncertainty`
-      `compile`
-      `createAbs`
-      `createAcos`
-      `createAcosh`
-      `createAcot`
-      `createAcsc`
-      `createAsec`
-      `createAsin`
-      `createAsinh`
-      `createAtan`
-      `createAtan2`
-      `createAtanh`
-      `createCbrt`
-      `createCeil`
-      `createCompare`
-      `createCos`
-      `createCosh`
-      `createCot`
-      `createCreateUnit`
-      `createCsc`
-      `createCtranspose`
-      `createCube`
-      `createDivide`
-      `createDot`
-      `createEqual`
-      `createExp`
-      `createExpm1`
-      `createFix`
-      `createFloor`
-      `createGcd`
-      `createHypot`
-      `createInstanceEvaluator`
-      `createLarger`
-      `createLargerEq`
-      `createLcm`
-      `createLog`
-      `createLog10`
-      `createLog1p`
-      `createLog2`
-      `createMax`
-      `createMean`
-      `createMin`
-      `createMod`
-      `createNorm`
-      `createNthRoot`
-      `createPow`
-      `createRound`
-      `createSec`
-      `createSign`
-      `createSin`
-      `createSinh`
-      `createSmaller`
-      `createSmallerEq`
-      `createSqrt`
-      `createSquare`
-      `createStd`
-      `createSubtract`
-      `createSum`
-      `createTan`
-      `createTanh`
-      `createTranspose`
-      `createUnaryMinus`
-      `createUnaryPlus`
-      `createVariance`
-      `createXgcd`
-      `den`
-      `eigSym3`
-      `floorDivide`
-      `frustumContainsPoint`
-      `frustumFromMatrix`
-      `frustumIntersectsAabb`
-      `frustumIntersectsSphere`
-      `importFactory`
-      `isAccessorNode`
-      `isArray`
-      `isArrayNode`
-      `isAssignmentNode`
-      `isBigInt`
-      `isBigNumber`
-      `isBlockNode`
-      `isBoolean`
-      `isChain`
-      `isCollection`
-      `isComplex`
-      `isConditionalNode`
-      `isConstantNode`
-      `isDate`
-      `isDenseMatrix`
-      `isFraction`
-      `isFunction`
-      `isFunctionAssignmentNode`
-      `isFunctionNode`
-      `isHelp`
-      `isIndex`
-      `isIndexNode`
-      `isMap`
-      `isMatrix`
-      `isNode`
-      `isNull`
-      `isNumber`
-      `isObject`
-      `isObjectNode`
-      `isObjectWrappingMap`
-      `isOperatorNode`
-      `isParenthesisNode`
-      `isPartitionedMap`
-      `isRange`
-      `isRangeNode`
-      `isRegExp`
-      `isRelationalNode`
-      `isResultSet`
-      `isSparseMatrix`
-      `isString`
-      `isSymbolNode`
-      `isUndefined`
-      `isUnit`
-      `mat3Inverse`
-      `mat3Multiply`
-      `mat3MulVec`
-      `mat3ToQuat`
-      `mat3Transpose`
-      `mat4Compose`
-      `mat4Decompose`
-      `mat4Determinant`
-      `mat4Invert`
-      `mat4LookAt`
-      `mat4Multiply`
-      `mat4Orthographic`
-      `mat4Perspective`
-      `nanmean`
-      `nanmedian`
-      `nanstd`
-      `nanvariance`
-      `NoClosedFormError`
-      `num`
-      `parallelAxis`
-      `quatConjugate`
-      `quatIntegrate`
-      `quatMultiply`
-      `quatNormalize`
-      `quatRotate`
-      `rotateTensor`
-      `solveBoxLcp`
-      `vec2Add`
-      `vec2Dot`
-      `vec2Length`
-      `vec2Normalize`
-      `vec2Scale`
-      `vec2ScaleAndAdd`
-      `vec2Sub`
-      `vec3Add`
-      `vec3Cross`
-      `vec3Dot`
-      `vec3Length`
-      `vec3Normalize`
-      `vec3Scale`
-      `vec3ScaleAndAdd`
-      `vec3Sub`
+      `codataUncertainty` (support)
+      `compile` (support)
+      `createAbs` (factories)
+      `createAcos` (factories)
+      `createAcosh` (factories)
+      `createAcot` (factories)
+      `createAcsc` (factories)
+      `createAsec` (factories)
+      `createAsin` (factories)
+      `createAsinh` (factories)
+      `createAtan` (factories)
+      `createAtan2` (factories)
+      `createAtanh` (factories)
+      `createCbrt` (factories)
+      `createCeil` (factories)
+      `createCompare` (factories)
+      `createCos` (factories)
+      `createCosh` (factories)
+      `createCot` (factories)
+      `createCreateUnit` (factories)
+      `createCsc` (factories)
+      `createCtranspose` (factories)
+      `createCube` (factories)
+      `createDivide` (factories)
+      `createDot` (factories)
+      `createEqual` (factories)
+      `createExp` (factories)
+      `createExpm1` (factories)
+      `createFix` (factories)
+      `createFloor` (factories)
+      `createGcd` (factories)
+      `createHypot` (factories)
+      `createInstanceEvaluator` (support)
+      `createLarger` (factories)
+      `createLargerEq` (factories)
+      `createLcm` (factories)
+      `createLog` (factories)
+      `createLog10` (factories)
+      `createLog1p` (factories)
+      `createLog2` (factories)
+      `createMax` (factories)
+      `createMean` (factories)
+      `createMin` (factories)
+      `createMod` (factories)
+      `createNorm` (factories)
+      `createNthRoot` (factories)
+      `createPow` (factories)
+      `createRound` (factories)
+      `createSec` (factories)
+      `createSign` (factories)
+      `createSin` (factories)
+      `createSinh` (factories)
+      `createSmaller` (factories)
+      `createSmallerEq` (factories)
+      `createSqrt` (factories)
+      `createSquare` (factories)
+      `createStd` (factories)
+      `createSubtract` (factories)
+      `createSum` (factories)
+      `createTan` (factories)
+      `createTanh` (factories)
+      `createTranspose` (factories)
+      `createUnaryMinus` (factories)
+      `createUnaryPlus` (factories)
+      `createVariance` (factories)
+      `createXgcd` (factories)
+      `den` (typed)
+      `eigSym3` (geometry)
+      `floorDivide` (typed)
+      `frustumContainsPoint` (geometry)
+      `frustumFromMatrix` (geometry)
+      `frustumIntersectsAabb` (geometry)
+      `frustumIntersectsSphere` (geometry)
+      `importFactory` (support)
+      `isAccessorNode` (support)
+      `isArray` (support)
+      `isArrayNode` (support)
+      `isAssignmentNode` (support)
+      `isBigInt` (support)
+      `isBigNumber` (support)
+      `isBlockNode` (support)
+      `isBoolean` (support)
+      `isChain` (support)
+      `isCollection` (support)
+      `isComplex` (support)
+      `isConditionalNode` (support)
+      `isConstantNode` (support)
+      `isDate` (support)
+      `isDenseMatrix` (support)
+      `isFraction` (support)
+      `isFunction` (support)
+      `isFunctionAssignmentNode` (support)
+      `isFunctionNode` (support)
+      `isHelp` (support)
+      `isIndex` (support)
+      `isIndexNode` (support)
+      `isMap` (support)
+      `isMatrix` (support)
+      `isNode` (support)
+      `isNull` (support)
+      `isNumber` (support)
+      `isObject` (support)
+      `isObjectNode` (support)
+      `isObjectWrappingMap` (support)
+      `isOperatorNode` (support)
+      `isParenthesisNode` (support)
+      `isPartitionedMap` (support)
+      `isRange` (support)
+      `isRangeNode` (support)
+      `isRegExp` (support)
+      `isRelationalNode` (support)
+      `isResultSet` (support)
+      `isSparseMatrix` (support)
+      `isString` (support)
+      `isSymbolNode` (support)
+      `isUndefined` (support)
+      `isUnit` (support)
+      `mat3Inverse` (geometry)
+      `mat3Multiply` (geometry)
+      `mat3MulVec` (geometry)
+      `mat3ToQuat` (geometry)
+      `mat3Transpose` (geometry)
+      `mat4Compose` (geometry)
+      `mat4Decompose` (geometry)
+      `mat4Determinant` (geometry)
+      `mat4Invert` (geometry)
+      `mat4LookAt` (geometry)
+      `mat4Multiply` (geometry)
+      `mat4Orthographic` (geometry)
+      `mat4Perspective` (geometry)
+      `nanmean` (typed)
+      `nanmedian` (composite)
+      `nanstd` (typed)
+      `nanvariance` (typed)
+      `NoClosedFormError` (cas)
+      `num` (typed)
+      `parallelAxis` (geometry)
+      `quatConjugate` (geometry)
+      `quatIntegrate` (geometry)
+      `quatMultiply` (geometry)
+      `quatNormalize` (geometry)
+      `quatRotate` (geometry)
+      `rotateTensor` (geometry)
+      `solveBoxLcp` (numeric)
+      `vec2Add` (geometry)
+      `vec2Dot` (geometry)
+      `vec2Length` (geometry)
+      `vec2Normalize` (geometry)
+      `vec2Scale` (geometry)
+      `vec2ScaleAndAdd` (geometry)
+      `vec2Sub` (geometry)
+      `vec3Add` (geometry)
+      `vec3Cross` (geometry)
+      `vec3Dot` (geometry)
+      `vec3Length` (geometry)
+      `vec3Normalize` (geometry)
+      `vec3Scale` (geometry)
+      `vec3ScaleAndAdd` (geometry)
+      `vec3Sub` (geometry)
 
       ### Constants & values (73)
 

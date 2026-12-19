@@ -1,4 +1,4 @@
-import { evaluate } from '../../factories/evaluate.js';
+import { evaluate } from '../../support/evaluate.js';
 import {
   polyFromExpression,
   buchberger,

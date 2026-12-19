@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { evaluate } from '../../src/factories/evaluate.js';
+import { evaluate } from '../../src/support/evaluate.js';
 import { unit } from '../../src/index.js';
 
 interface UnitValue {

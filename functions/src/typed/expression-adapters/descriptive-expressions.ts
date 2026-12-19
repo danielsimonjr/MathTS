@@ -3,7 +3,7 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import * as inference from '../../statistics/inference/hypothesis-tests.js';
-import * as stats from '../../composite/descriptive-stats.js';
+import * as stats from '../../statistics/descriptive-stats.js';
 import * as moments from '../../statistics/reductions/moments.js';
 
 /** Expression binding for {@link stats.gmean}. */

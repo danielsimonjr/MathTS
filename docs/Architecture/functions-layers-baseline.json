@@ -1,23 +1,12 @@
 {
-  "generated": "2026-12-12",
-  "note": "Baseline for @danielsimonjr/mathts-functions layer refactor (#2682). Each PR shrinks this baseline; `node tools/test/functions-layers.mjs` fails on NEW violations.",
+  "generated": "2026-12-19",
+  "note": "The #2682 refactor is complete. CI enforces zero violations.",
   "directIndexExports": [],
   "typedImportsFactories": [],
-  "factoriesImportsTyped": [
-    "functions/src/factories/evaluate.ts -> functions/src/typed/expression-eval-barrel.ts",
-    "functions/src/factories/dependencies.ts -> functions/src/typed/probability.ts"
-  ],
+  "factoriesImportsTyped": [],
   "sharedImportsLayer": [],
   "nativeImportsFactories": [],
   "layerImportsCas": [],
-  "layerImportsComposite": [
-    "functions/src/typed/expression-adapters/descriptive-expressions.ts -> functions/src/composite/descriptive-stats.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/clustering-extra.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/descriptive-stats.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/fft-helpers.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/linalg-extra.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/linalg-svd-extra.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/signal-filter-extra.ts"
-  ],
+  "layerImportsComposite": [],
   "barrelReexportsOutsideLayer": []
 }

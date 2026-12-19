@@ -4,7 +4,7 @@ import {
   combinationsWithRep,
   multinomial,
   permutations,
-} from './counts.js';
+} from '../../combinatorics/counts.js';
 import { random, randomInt, pickRandom } from './random.js';
 
 // =============================================================================

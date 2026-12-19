@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createParserClass } from '../../src/parsing/Parser.js';
-import { evaluate, parse } from '../../../functions/src/factories/evaluate.js';
+import { evaluate, parse } from '../../../functions/src/support/evaluate.js';
 
 /**
  * Covers Parser.ts branches not hit by the main Parser.test.ts:

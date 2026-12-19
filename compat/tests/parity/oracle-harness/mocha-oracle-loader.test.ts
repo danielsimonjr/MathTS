@@ -24,7 +24,7 @@ import { realNode } from '../../helpers/real-node.js';
 const compatRoot = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const scripts = join(compatRoot, 'scripts', 'oracle');
 const distIndex = join(compatRoot, 'dist/index.js');
-const register = new URL('../../../scripts/oracle/mocha-oracle-register.mjs', import.meta.url).href;
+const register = pathToFileURL(join(scripts, 'mocha-oracle-register.mjs')).href;
 const suiteRunner = join(scripts, 'run-mocha-suite.mjs');
 const MARK = '[mathjs internal, not applicable to compat]';
 

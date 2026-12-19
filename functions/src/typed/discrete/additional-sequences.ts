@@ -5,7 +5,7 @@ import {
   lucasBigInt,
   partitionsBigInt,
   unaryExactRows,
-} from '../exact/integers.js';
+} from '../../combinatorics/integers.js';
 import {
   PARTITIONS_FIRST_INFINITE,
   HARMONIC_SERIES_FROM,

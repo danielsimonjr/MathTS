@@ -11,7 +11,7 @@ import {
   risingFactorialFraction,
   subfactorialBigInt,
   unaryExactRows,
-} from '../exact/integers.js';
+} from '../../combinatorics/integers.js';
 import { exactCount } from './helpers.js';
 
 /** Largest n with a finite n!! as a double (301!! overflows). */

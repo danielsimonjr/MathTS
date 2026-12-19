@@ -21,17 +21,17 @@ import {
   fallingProductBigInt,
   fractionOf,
   integerOfFraction,
-} from '../exact/integers.js';
-import { assertLoopOrder } from '../../shared/limits.js';
-import { binomialBigInt, rangeProductBigInt } from '../../combinatorics/bigint-binomial.js';
-import { binomialLoop, roundedLoop } from '../../combinatorics/rounded-loop.js';
+} from './integers.js';
+import { assertLoopOrder } from '../shared/limits.js';
+import { binomialBigInt, rangeProductBigInt } from './bigint-binomial.js';
+import { binomialLoop, roundedLoop } from './rounded-loop.js';
 import {
   DenseMatrix,
   SparseMatrix,
   isDenseMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { multinomialExact } from '../../combinatorics/multinomial-exact.js';
+import { multinomialExact } from './multinomial-exact.js';
 
 type CountCollection = unknown[] | Matrix | DenseMatrix | SparseMatrix;
 

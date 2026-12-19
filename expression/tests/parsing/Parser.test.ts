@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createParserClass } from '../../src/parsing/Parser.js';
 // Use the fully bootstrapped evaluate and parse from functions
-import { evaluate, parse } from '../../../functions/src/factories/evaluate.js';
+import { evaluate, parse } from '../../../functions/src/support/evaluate.js';
 
 // ─── Bootstrap the Parser class ───────────────────────────────────────────────
 // createParserClass needs 'evaluate' (that takes a scope) and 'parse'.

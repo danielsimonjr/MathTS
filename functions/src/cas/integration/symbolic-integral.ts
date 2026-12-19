@@ -36,8 +36,8 @@
  * non-elementarity), and `tan`/`sec`/…. Rational functions of any degree,
  * including irreducible cubics+, are in scope (Layers 1–3).
  */
-import { parse as _parseRaw } from '../../factories/evaluate.js';
-import { evaluate as _evaluateRaw } from '../../factories/evaluate.js';
+import { parse as _parseRaw } from '../../support/evaluate.js';
+import { evaluate as _evaluateRaw } from '../../support/evaluate.js';
 import { apart, variables } from '../../typed/algebra.js';
 import { renderPolynomial } from '../../typed/polynomial/render.js';
 import { polyFromExpression, polyToDenseCoefficients } from '../../typed/polynomial/ideal.js';

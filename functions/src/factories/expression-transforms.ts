@@ -1,6 +1,7 @@
 import { _mathWithTransform } from './tiers/tier-10.js';
 import {
   factoryScope,
+  expressionTransforms,
   createAndTransform,
   createBitAndTransform,
   createBitOrTransform,
@@ -76,6 +77,8 @@ Object.assign(_mathWithTransform, factoryScope);
     createVarianceTransform,
   ] as unknown as ReadonlyArray<((deps: Record<string, unknown>) => unknown) & { fn: string }>;
   for (const create of transformFactories) {
-    _mathWithTransform[create.fn] = create(factoryScope as Record<string, unknown>);
+    expressionTransforms[create.fn] = _mathWithTransform[create.fn] = create(
+      factoryScope as Record<string, unknown>
+    );
   }
 }

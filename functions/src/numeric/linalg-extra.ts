@@ -12,7 +12,8 @@ import {
   type NativeMatrixInput,
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { DenseMatrix, lu, matrixSchur } from '@danielsimonjr/mathts-matrix';
-import { inv as _invRaw, eigs as _eigsRaw, qr as _qrRaw } from '../factories/index.js';
+import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
+import { correctEigs } from '../matrix-functions/acceleration/native-det-eigs.js';
 import { multiply as _multiplyRaw } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   numberVector,
@@ -23,13 +24,21 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixResult, matrixVector, type OutputMatrix } from '../shared/vector-transform.js';
 import { assertAllocSize } from '../shared/limits.js';
 
-const _inv = _invRaw as unknown as (m: number[][]) => number[][];
-const _eigs = _eigsRaw as unknown as (m: number[][]) => {
-  values: Array<number | { re: number; im: number }>;
-  eigenvectors?: unknown;
-};
+const _inv = arithmeticFactories.inverse as unknown as (m: number[][]) => number[][];
+const _eigs = (m: number[][]) =>
+  correctEigs(
+    m,
+    undefined,
+    arithmeticFactories.eigs as (m: unknown, opts?: unknown) => unknown
+  ) as {
+    values: Array<number | { re: number; im: number }>;
+    eigenvectors?: unknown;
+  };
 const _multiply = _multiplyRaw as unknown as (a: number[][], b: number[][]) => number[][];
-const _qr = _qrRaw as unknown as (m: number[][]) => { Q: number[][]; R: number[][] };
+const _qr = arithmeticFactories.qr as unknown as (m: number[][]) => {
+  Q: number[][];
+  R: number[][];
+};
 
 const transposeArr = (A: number[][]): number[][] => A[0].map((_, j) => A.map((r) => r[j]));
 

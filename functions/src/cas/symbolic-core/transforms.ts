@@ -2,7 +2,7 @@ import { Complex } from '@danielsimonjr/mathts-core';
 import { euclidSnap } from '@danielsimonjr/mathts-arithmetic/internal';
 import { casFactorial as factorial, formatCoeff, evalAt, compileAt } from './helpers.js';
 import { unwrapParens } from './calculus.js';
-import { parse } from '../../factories/evaluate.js';
+import { parse } from '../../support/evaluate.js';
 import {
   type AstNode,
   containsSymbol,

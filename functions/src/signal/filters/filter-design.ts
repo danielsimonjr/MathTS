@@ -10,7 +10,7 @@ import {
  * Digital filter design + application (Wave D / remaining). FIR window design
  * (`firwin`), IIR Butterworth design (`butter`), the direct-form filter (`lfilter`),
  * and the IIR design plumbing. Zero-phase filtering (`filtfilt`) and `lfilterZi` need
- * the factory `inv`, so they live in `composite/signal-filter-extra.ts`. Matches
+ * an inverse and live in `../signal-filter-extra.ts`. Matches
  * `scipy.signal`. `butter` reuses the core `Complex` type for the analog-pole bilinear-transform pipeline.
  */
 import { Complex } from '@danielsimonjr/mathts-core';

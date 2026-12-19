@@ -4,7 +4,7 @@ import {
   quantileOfSorted,
   type NumpyQuantileMethod,
 } from '../../../../src/statistics/reductions/quantile-numpy-methods.js';
-import { evaluate } from '../../../../src/factories/evaluate.js';
+import { evaluate } from '../../../../src/support/evaluate.js';
 
 const q = quantileSeq as (...a: unknown[]) => unknown;
 const B = bignumber as (x: unknown) => unknown;
