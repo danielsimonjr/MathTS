@@ -107,4 +107,3 @@ export {
   vec3Sub,
   voronoi,
 } from '@danielsimonjr/mathts-geometry';
-export { setIsSuperset, setEqual, setDisjoint } from '../typed/set.js';
