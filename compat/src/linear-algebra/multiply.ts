@@ -114,8 +114,8 @@ export function createMatAlgo11xS0s(typed: Typed, isZeroScalar: Test) {
 
     // datatype
     let dt: string | undefined;
-    // zero test of the matrix; a matrix of the compat class may not carry its own
-    const isZ: Test = typeof s.isZero === 'function' ? s.isZero : isZeroScalar;
+    // The native bridge tests exact zero. Untyped results use the live mathjs tolerances.
+    const isZ: Test = adt && typeof s.isZero === 'function' ? s.isZero : isZeroScalar;
     // callback signature to use
     let cf = callback;
 

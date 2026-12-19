@@ -96,10 +96,15 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
     if (getRe(s) > -(n - 1) / 2) {
       return f(s, createValue(n), createValue);
     }
+    // In BigNumber mode the reflection coefficient inherits the type of pi.
+    const reflectionPi =
+      typeof s === 'number' && config().number === 'BigNumber'
+        ? (new BigNumber(piNumber) as NumericValue)
+        : createValue(piNumber);
     const c = multiply(
       multiply(
-        multiply(pow(2, s), pow(createValue(piNumber), subtract(s, 1) as NumericValue)),
-        sin(multiply(divide(createValue(Math.PI), 2), s))
+        multiply(pow(2, s), pow(reflectionPi, subtract(s, 1) as NumericValue)),
+        sin(multiply(divide(reflectionPi, 2), s))
       ),
       gamma(subtract(1, s) as NumericValue)
     );
@@ -221,7 +226,13 @@ export function createMathjsRange(deps: RangeDeps): (...args: unknown[]) => unkn
       ) {
         argArray = [argArray[0]];
       }
-      return adoptCompatMatrix(target.apply(thisArg, argArray), compatMatrixConstructors);
+      try {
+        return adoptCompatMatrix(target.apply(thisArg, argArray), compatMatrixConstructors);
+      } catch (error) {
+        if (error instanceof RangeError && error.message.includes('unbounded range'))
+          throw new RangeError('Invalid array length');
+        throw error;
+      }
     },
     getOwnPropertyDescriptor(target, prop) {
       return Reflect.getOwnPropertyDescriptor(target, prop);

@@ -9,6 +9,7 @@
  * lists more methods in the unknown-method error. The port stays;
  * `compat/tests/ode/solveode-oracle-2669.test.ts` pins it to mathjs and pins those differences.
  */
+import { compatDecimalResult, type CompatDecimalBigNumberCtor } from '../bignumber/bignumber.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { withMathjsDispatchOrder, type DispatchRegistry } from '../dispatch/dispatch-order.js';
@@ -170,7 +171,15 @@ export const createMathjsSolveODE = /* #__PURE__ */ factory(
         while (ongoing(t[n], tf)) {
           const k: unknown[] = [];
           h = trimStep(t[n], tf, h);
-          k.push(f(t[n], y[n]));
+          const first = f(t[n], y[n]);
+          if (Array.isArray(first) && (!first.length || !y0.length)) {
+            if (first.length !== y0.length)
+              throw new RangeError(
+                `Dimension mismatch. Matrix A (${y0.length}) must match Matrix B (${first.length})`
+              );
+            throw new Error('Cannot calculate max of an empty array');
+          }
+          k.push(first);
           for (let i = 1; i < tableau.c.length; ++i) {
             k.push(
               f(add(t[n], multiply(tableau.c[i], h)), add(y[n], multiply(h, tableau.a[i], k)))
@@ -205,6 +214,15 @@ export const createMathjsSolveODE = /* #__PURE__ */ factory(
           if ((iter as number) > (maxIter as number)) {
             throw new Error('Maximum number of iterations reached, try changing options');
           }
+        }
+        // Arithmetic can return native BigNumbers inside the solution record.
+        const owner = tspan.find(isBigNumber) ?? y0.find(isBigNumber);
+        if (owner) {
+          const Decimal = (owner as { constructor: CompatDecimalBigNumberCtor }).constructor;
+          return {
+            t: compatDecimalResult(t, Decimal) as unknown[],
+            y: compatDecimalResult(y, Decimal) as unknown[],
+          };
         }
         return { t, y };
       };

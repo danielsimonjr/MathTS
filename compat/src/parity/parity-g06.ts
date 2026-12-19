@@ -1,5 +1,5 @@
 /**
- * G06 — mathjs-parity adapters over the typed surface (#1554).
+ * G06 â€” mathjs-parity adapters over the typed surface (#1554).
  *
  * The critical libraries keep their native behavior. These compat-only
  * adapters reproduce what mathjs 15.3.0 does differently at the compat
@@ -25,7 +25,7 @@ type FractionCtor = new (n: bigint, d: bigint) => CompatFractionType;
 export const BERNOULLI_INDEX_ERROR = 'Bernoulli index must be nonnegative integer';
 
 // =============================================================================
-// #1554 — bernoulli keeps the index type
+// #1554 â€” bernoulli keeps the index type
 // =============================================================================
 
 /** Dependencies of the compat `bernoulli`, taken from the compat instance surface. */
@@ -136,7 +136,14 @@ export function createCompatBernoulli(native: AnyFn, deps: CompatBernoulliDepend
       (a, b) => a * b,
       (a, b) => a / b
     );
-  const number = (x: unknown): number => bernoulliNumber(bernoulliIndex(x));
+  const number = (x: unknown): number => {
+    const n = bernoulliIndex(x);
+    // mathjs 15.3.0's double recurrence overflows to NaN starting at B652 (odd n >= 3 remain 0).
+    if (n >= 652) {
+      return n % 2 === 1 ? 0 : Number.NaN;
+    }
+    return bernoulliNumber(n);
+  };
   const fraction = (x: unknown): CompatFractionType => bernoulliFraction(bernoulliIndex(x));
   const BigNumber = (x: unknown): CompatBigNumberType => bernoulliBig(bernoulliIndex(x));
   Object.defineProperty(fraction, 'name', { value: 'bigint | Fraction', configurable: true });

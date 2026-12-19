@@ -12,6 +12,7 @@
  * dependencies of the instance kernel (see `kernel.ts`).
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
+import { isUnit, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isNumber } from '@danielsimonjr/mathts-core/internal';
 import type { KernelResolver } from '../types/compat-types.js';
 import { createMathjsPartitionSelect } from '../matrix/partition-select-core.js';
@@ -246,13 +247,7 @@ export interface MathjsStatisticsContext {
   IndexError: IndexErrorClass;
   /** The live config of the instance. */
   config: { number?: string; numberFallback?: string; relTol?: number; absTol?: number };
-  /**
-   * The native `variance` and `std` of flat number data: `(data, normalization)`.
-   * compat keeps them for data of finite numbers (#1280): they rescale data whose
-   * squared deviations leave the range of a double, where the mathjs formula gives 0
-   * or Infinity. On other number data the mathjs formula runs (`mathjsNumberVariance`):
-   * the two can differ in the last digit (`variance` of a 4x3x2 Array along dim 1).
-   */
+  /** Native hooks supplied by the instance. Compat uses unscaled arithmetic. */
   nativeVariance: (data: number[], normalization: string) => unknown;
   nativeStd: (data: number[], normalization: string) => unknown;
 }
@@ -326,7 +321,7 @@ export function mathjsStatisticsOverrides(
   MathjsStatisticsName | MathjsStatisticsDependencyName,
   (resolve: KernelResolver) => unknown
 > {
-  const { IndexError, config, nativeVariance, nativeStd } = context;
+  const { IndexError, config } = context;
 
   /** mathjs `reduce` of `utils/collection.js`. */
   function reduce(mat: Collection, dim: number, callback: (a: unknown, b: unknown) => unknown) {
@@ -510,7 +505,21 @@ export function mathjsStatisticsOverrides(
         let prod: unknown;
         deepForEach(array, (value) => {
           try {
-            prod = prod === undefined ? value : multiplyScalar(prod, value);
+            // Keep the Decimal operand for the magnitude. Native unit arithmetic
+            // converts it to an unsigned zero before the result reaches compat.
+            const previous = prod;
+            prod = previous === undefined ? value : multiplyScalar(previous, value);
+            if (isUnit(prod)) {
+              const scalar = isUnit(previous) ? value : previous;
+              const unit = isUnit(previous) ? previous : value;
+              if (isBigNumber(scalar) && isUnit(unit)) {
+                const magnitude = (unit as { value: unknown }).value;
+                const decimal = scalar as { isZero(): boolean; times(x: number): unknown };
+                if (typeof magnitude === 'number' && decimal.isZero()) {
+                  (prod as { value: unknown }).value = decimal.times(magnitude);
+                }
+              }
+            }
           } catch (err) {
             throw improveErrorMessage(resolve, err, 'prod', value);
           }
@@ -596,9 +605,9 @@ export function mathjsStatisticsOverrides(
         if (NORMALIZATIONS.has(normalization)) {
           const leaves = finiteNumberLeavesOf(array);
           if (leaves !== undefined) {
-            return (
-              mathjsNumberVariance(leaves, normalization) ?? nativeVariance(leaves, normalization)
-            );
+            const v = mathjsNumberVariance(leaves, normalization);
+            // Extreme values need the unscaled mathjs fold below.
+            if (v !== undefined) return v;
           }
         }
         let sum: unknown;
@@ -679,14 +688,13 @@ export function mathjsStatisticsOverrides(
         if ((args[0] as { length?: number }).length === 0) {
           throw new SyntaxError('Function std requires one or more parameters (0 provided)');
         }
-        // The same data as the native route of `variance`, without the square root of
-        // its rounded result.
+        // Reuse the ordered variance for ordinary finite input.
         if (args.length === 1 || (args.length === 2 && NORMALIZATIONS.has(args[1] as string))) {
           const leaves = isCollection(args[0]) ? finiteNumberLeavesOf(args[0]) : undefined;
           if (leaves !== undefined) {
             const normalization = args.length === 2 ? (args[1] as string) : 'unbiased';
             const v = mathjsNumberVariance(leaves, normalization);
-            return v === undefined ? nativeStd(leaves, normalization) : Math.sqrt(v);
+            if (v !== undefined) return Math.sqrt(v);
           }
         }
         try {
