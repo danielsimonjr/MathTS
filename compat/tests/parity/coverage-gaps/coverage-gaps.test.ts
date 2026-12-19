@@ -99,7 +99,7 @@ describe('det() remaining branches', () => {
       [3, 4],
     ];
     const s = SparseMatrix.fromDense(DenseMatrix.fromArray(data));
-    expect(outcome(() => det(s as unknown as DenseMatrix))).toBe(
+    expect(outcome(() => Reflect.apply(det, undefined, [s]))).toBe(
       outcome(() => mathjs.det(mathjs.sparse(data)))
     );
   });

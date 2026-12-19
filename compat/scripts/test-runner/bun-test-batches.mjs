@@ -17,13 +17,19 @@
 /** Number of batches when `COMPAT_TEST_BATCHES` is not set for a normal run. */
 export const DEFAULT_BATCHES = 3;
 /** Number of batches when `COMPAT_TEST_BATCHES` is not set for a `--coverage` run. */
-export const DEFAULT_COVERAGE_BATCHES = 12;
+export const DEFAULT_COVERAGE_BATCHES = 3;
 /** Max concurrent batch processes when `COMPAT_TEST_CONCURRENCY` is not set for a `--coverage` run. */
-export const DEFAULT_COVERAGE_CONCURRENCY = 2;
+export const DEFAULT_COVERAGE_CONCURRENCY = 1;
 /** Name of the environment variable that sets the number of batches. */
 export const BATCHES_ENV = 'COMPAT_TEST_BATCHES';
 /** Name of the environment variable that caps concurrent batch processes. */
 export const CONCURRENCY_ENV = 'COMPAT_TEST_CONCURRENCY';
+/**
+ * Name of the environment variable that selects one coverage shard, as `<index>/<total>`
+ * (1-based). CI runs each shard on its own runner and merges the reports, so the compat
+ * coverage wall time is that of the slowest shard instead of the sum of all batches.
+ */
+export const SHARD_ENV = 'COMPAT_TEST_SHARD';
 /** Largest accepted batch count. */
 export const MAX_BATCHES = 64;
 
@@ -157,4 +163,35 @@ export function combineSummaries(summaries) {
     `compat bun test, all batches: ${sum('tests')} tests across ${sum('files')} files: ` +
     `${sum('pass')} pass, ${sum('skip')} skip, ${sum('todo')} todo, ${sum('fail')} fail`
   );
+}
+
+/**
+ * Reads `COMPAT_TEST_SHARD`.
+ * @param {string | undefined} raw
+ * @returns {{ index: number, total: number } | null} null when unset or empty
+ */
+export function parseShard(raw) {
+  if (raw === undefined || raw.trim() === '') return null;
+  const m = /^([1-9]\d*)\/([1-9]\d*)$/.exec(raw.trim());
+  const index = m ? Number(m[1]) : NaN;
+  const total = m ? Number(m[2]) : NaN;
+  if (!m || index > total || total > MAX_BATCHES) {
+    throw new Error(
+      `${SHARD_ENV} must be <index>/<total> with 1 <= index <= total <= ${MAX_BATCHES}, got ${JSON.stringify(raw)}`
+    );
+  }
+  return { index, total };
+}
+
+/**
+ * Picks the batch indices of one shard: batch i belongs to shard (i mod total) + 1, so the
+ * shards partition the batches and neighbouring batches (similar cost) go to different shards.
+ * @param {number} batchCount
+ * @param {{ index: number, total: number } | null} shard
+ * @returns {number[]}
+ */
+export function shardBatchIndices(batchCount, shard) {
+  const all = Array.from({ length: batchCount }, (_, i) => i);
+  if (shard === null) return all;
+  return all.filter((i) => (i % shard.total) + 1 === shard.index);
 }

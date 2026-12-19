@@ -65,7 +65,7 @@ it('keeps dispatcher arity and registry isolation through successive typed.creat
   ]) {
     Reflect.get(child, 'addType')(type);
     const signature = { TestCustomNumber: (value: number) => value };
-    expect((child as unknown as Typed)('custom', signature)(3)).toBe(3);
-    expect(() => (parent as unknown as Typed)('custom', signature)).toThrow('TestCustomNumber');
+    expect((child as Typed)('custom', signature)(3)).toBe(3);
+    expect(() => (parent as Typed)('custom', signature)).toThrow('TestCustomNumber');
   }
 });

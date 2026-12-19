@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
@@ -27,8 +28,8 @@ type AnyInstance = Record<string, unknown> & {
   config(o?: unknown): Record<string, unknown>;
 };
 
-const oracle = create(all) as unknown as AnyInstance;
-const compat = (): AnyInstance => createCompat(compatAll) as unknown as AnyInstance;
+const oracle = members(create(all), 'evaluate') as AnyInstance;
+const compat = (): AnyInstance => members(createCompat(compatAll), 'evaluate') as AnyInstance;
 
 function show(lib: AnyInstance, v: unknown): string {
   if (typeof v === 'function') return 'function ' + ((v as { name?: string }).name ?? '');

@@ -3,6 +3,7 @@
  * dense. compat returns a native matrix for a native input, so that branch needs its own check.
  * The oracle is the mathjs `matrix` of the mathjs devDependency.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -10,8 +11,8 @@ import { create, all } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 type Mat = { storage?(): string; size?(): number[]; toArray(): unknown };
-const math = create(all) as unknown as Record<string, Fn>;
-const mj = mathjs as unknown as Record<string, Fn>;
+const math = requireMembers<Record<string, Fn>>(create(all), 'matrix');
+const mj = requireMembers<Record<string, Fn>>(mathjs, 'matrix');
 
 const DENSE_2 = [
   [1, 0],

@@ -1,3 +1,4 @@
+import { iterable } from '../runtime.js';
 /**
  * Calls of the compat surface that no other oracle test reached, each run on the real
  * mathjs 15.3.0 (the oracle) and on compat. The two outcomes must render to the same
@@ -527,8 +528,8 @@ describe('matrix classes, map callbacks and solvers of the compat instance', () 
     },
   ];
   const classes: Case[] = [
-    { label: 'iterate an empty Matrix', run: (L) => [...(L.matrix([]) as unknown as unknown[])] },
-    { label: 'iterate a Matrix', run: (L) => [...(L.matrix([[1, 2]]) as unknown as unknown[])] },
+    { label: 'iterate an empty Matrix', run: (L) => [...iterable(L.matrix([]))] },
+    { label: 'iterate a Matrix', run: (L) => [...iterable(L.matrix([[1, 2]]))] },
     { label: 'DenseMatrix without new', run: (L) => L.DenseMatrix([1]) },
     ...[
       ['a number', 5],

@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 /**
  * #1775: `string()` with no arguments returns `''`, not `'undefined'`, and more
  * than one argument throws the mathjs 15.3.0 typed-function "Too many arguments"
@@ -12,8 +13,8 @@ import { create as createOracle, all as oracleAll } from 'mathjs';
 import { create, all } from '../../../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
-const compat = create(all) as unknown as Record<string, Fn>;
-const oracle = createOracle(oracleAll) as unknown as Record<string, Fn>;
+const compat = members(create(all), 'add') as Record<string, Fn>;
+const oracle = members(createOracle(oracleAll), 'add') as Record<string, Fn>;
 const stringFn = compat.string;
 const oracleString = oracle.string;
 

@@ -1,3 +1,4 @@
+import { members } from '../../parity/runtime.js';
 import { describe, it, expect } from 'vitest';
 import * as mathjsNamespace from 'mathjs';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
@@ -11,8 +12,8 @@ import {
 /* The mathjs package exposes `docs` and `Chain` at runtime but its bundled
  * typings omit them; read them through a narrow cast (the same pattern
  * `g20-meta.test.ts` uses for `docs`). */
-const mathjsDocs = (mathjsNamespace as unknown as { docs: Record<string, unknown> }).docs;
-const MathjsChain = (mathjsNamespace as unknown as { Chain: unknown }).Chain;
+const mathjsDocs = (members(mathjsNamespace, 'docs') as { docs: Record<string, unknown> }).docs;
+const MathjsChain = (members(mathjsNamespace, 'Chain') as { Chain: unknown }).Chain;
 
 /* G20 CHALLENGER (#1575): adversarial differential tests for the compat meta-API.
  *
@@ -65,11 +66,11 @@ interface MathLike {
 }
 
 function mathjs(config: Record<string, unknown> = {}): MathLike {
-  return createMathjs(mathjsAll, config) as unknown as MathLike;
+  return members(createMathjs(mathjsAll, config), 'chain') as MathLike;
 }
 
 function compat(config: Record<string, unknown> = {}): MathLike {
-  return createCompat(compatAll, config) as unknown as MathLike;
+  return members(createCompat(compatAll, config), 'chain') as MathLike;
 }
 
 /** A discriminant that survives throwing on either side, so a diff prints both. */
@@ -131,12 +132,12 @@ describe('G20 challenger: verified clean (must stay at parity)', () => {
   it('chain: arithmetic still unwraps to the same number', () => {
     expect(compat().chain(2).done()).toBe(mathjs().chain(2).done());
     expect(
-      (compat() as unknown as { chain(v: number): { add(n: number): ChainLike } })
+      (members(compat(), 'chain') as { chain(v: number): { add(n: number): ChainLike } })
         .chain(2)
         .add(3)
         .done()
     ).toBe(
-      (mathjs() as unknown as { chain(v: number): { add(n: number): ChainLike } })
+      (members(mathjs(), 'chain') as { chain(v: number): { add(n: number): ChainLike } })
         .chain(2)
         .add(3)
         .done()
@@ -280,8 +281,8 @@ describe('G20 challenger: defects found (each fails on the current branch)', () 
   it('D3 (P2): instance create({a:5}) is config, not a factory map', () => {
     const c = compat();
     const m = mathjs();
-    const cA = (c.create({ a: 5 }) as unknown as Record<string, unknown>).a;
-    const mA = (m.create({ a: 5 }) as unknown as Record<string, unknown>).a;
+    const cA = (c.create({ a: 5 }) as Record<string, unknown>).a;
+    const mA = (m.create({ a: 5 }) as Record<string, unknown>).a;
     expect(cA).toBe(mA);
     expect(mA).toBeUndefined();
     expect(c.create({ a: 5 }).config().a).toBe(m.create({ a: 5 }).config().a);
@@ -292,18 +293,18 @@ describe('G20 challenger: defects found (each fails on the current branch)', () 
    * object of values/arrows, an array of plain functions) that mathjs rejects. */
   it('D4a (P2): create({ fn: () => 1 }) is rejected like mathjs', () => {
     expect(createOutcome(() => createCompat({ probe: () => 1 }, {}))).toBe(
-      createOutcome(() => createMathjs({ probe: () => 1 } as unknown as typeof mathjsAll, {}))
+      createOutcome(() => createMathjs({ probe: () => 1 } as typeof mathjsAll, {}))
     );
-    expect(
-      createOutcome(() => createMathjs({ probe: () => 1 } as unknown as typeof mathjsAll, {}))
-    ).toBe('throw:TypeError');
+    expect(createOutcome(() => createMathjs({ probe: () => 1 } as typeof mathjsAll, {}))).toBe(
+      'throw:TypeError'
+    );
   });
 
   it('D4b (P2): create([() => 1]) is rejected like mathjs', () => {
     expect(createOutcome(() => createCompat([() => 1], {}))).toBe(
-      createOutcome(() => createMathjs([() => 1] as unknown as typeof mathjsAll, {}))
+      createOutcome(() => Reflect.apply(createMathjs, undefined, [[() => 1], {}]))
     );
-    expect(createOutcome(() => createMathjs([() => 1] as unknown as typeof mathjsAll, {}))).toBe(
+    expect(createOutcome(() => Reflect.apply(createMathjs, undefined, [[() => 1], {}]))).toBe(
       'throw:TypeError'
     );
   });

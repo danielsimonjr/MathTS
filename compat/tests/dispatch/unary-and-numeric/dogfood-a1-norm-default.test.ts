@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 
-const m = create(all) as unknown as {
+const m = create(all) as {
   norm: (x: unknown, p?: unknown) => number;
   matrix: (x: unknown) => unknown;
 };

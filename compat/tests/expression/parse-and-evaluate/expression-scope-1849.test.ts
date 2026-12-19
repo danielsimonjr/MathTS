@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -65,8 +66,12 @@ it('hides the 29 compat implementation names like MathJS across expression entry
     (name: string) => math.chain(name).evaluate().done(),
   ];
 
-  const actualEntries = entryPoints(actual as unknown as ExpressionMath);
-  const expectedEntries = entryPoints(expected as unknown as ExpressionMath);
+  const actualEntries = entryPoints(
+    requireMembers<ExpressionMath>(actual, 'evaluate', 'compile', 'parse', 'parser', 'chain')
+  );
+  const expectedEntries = entryPoints(
+    requireMembers<ExpressionMath>(expected, 'evaluate', 'compile', 'parse', 'parser', 'chain')
+  );
   for (const name of HIDDEN_NAMES) {
     for (const input of [name, `${name}()`]) {
       for (const [index, entry] of actualEntries.entries()) {

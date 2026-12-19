@@ -50,10 +50,10 @@ describe('#1778 format precision and notation', () => {
         return `${(error as Error).constructor.name}: ${(error as Error).message.split(' (')[0]}`;
       }
     };
-    expect(rejection(() => math.format(math.bignumber(1), null as unknown as number))).toBe(
-      rejection(() => oracle.format(oracle.bignumber(1), null as unknown as number))
+    expect(rejection(() => Reflect.apply(math.format, math, [math.bignumber(1), null]))).toBe(
+      rejection(() => Reflect.apply(oracle.format, oracle, [oracle.bignumber(1), null]))
     );
-    expect(() => math.format(math.bignumber(1), null as unknown as number)).toThrow(
+    expect(() => Reflect.apply(math.format, math, [math.bignumber(1), null])).toThrow(
       /^Unexpected type of argument in function format \(/
     );
   });
@@ -83,7 +83,7 @@ describe('#1778 print templates', () => {
   it('handles nested matrix values, unresolved placeholders, and invalid value containers', () => {
     expect(math.print('a=$a.0', { a: math.matrix([7, 8]) })).toBe('a=7');
     expect(math.print('missing=$nope', { a: 1 })).toBe('missing=$nope');
-    expect(() => math.print('x=$x', 123 as unknown as Record<string, unknown>)).toThrow(TypeError);
+    expect(() => Reflect.apply(math.print, math, ['x=$x', 123])).toThrow(TypeError);
   });
 
   it('rejects wrong arity like mathjs', () => {

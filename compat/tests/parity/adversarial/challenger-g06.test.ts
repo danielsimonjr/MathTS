@@ -28,7 +28,7 @@ type Outcome = { value: string } | { error: string; message: string };
  * convention for tests): the harness instance is an untyped record.
  */
 function invoke(L: HarnessInstance, name: string, ...args: unknown[]): unknown {
-  const table = L as unknown as Record<string, (...a: unknown[]) => unknown>;
+  const table = L as Record<string, (...a: unknown[]) => unknown>;
   return table[name]!.apply(L, args);
 }
 
@@ -248,7 +248,7 @@ describe('G06 regression guards (pass on builder head; keep green after fixes)',
   // intent) and still match the oracle's own result.
   it('compat.pinv(foreign mathjs BigNumber) keeps the BigNumber', () => {
     const oracle = pair({}).mathjs;
-    const compat = createCompat(compatAll, {}) as unknown as HarnessInstance;
+    const compat = createCompat(compatAll, {}) as HarnessInstance;
     const foreign = invoke(oracle, 'bignumber', '2.5');
     const result = invoke(compat, 'pinv', foreign);
     expect(show(compat, result)).toBe('BigNumber 0.4');

@@ -1,3 +1,4 @@
+import { runtimeFunction, runtimeRecord } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 
@@ -9,7 +10,6 @@ import { create, all } from '../../../src/index.js';
  * Since #1853 `create(all)` is the bare instance of mathjs, which the factory loader
  * builds as mathjs does; the instance that these tests import is a `create(all)` one.
  */
-type Rec = Record<string, unknown> & Record<'triple1222' | 'quadruple1222', (x: number) => number>;
 const MSG = /import of a math instance is not supported/;
 
 describe('compat import(instance) (#1222)', () => {
@@ -46,11 +46,11 @@ describe('compat import(instance) (#1222)', () => {
   it('still imports a plain object, an array and a function', () => {
     const m = create(all);
     m.import({ triple1222: (x: number) => 3 * x });
-    expect((m as unknown as Rec).triple1222(2)).toBe(6);
+    expect(Reflect.apply(runtimeFunction(Reflect.get(m, 'triple1222')), m, [2])).toBe(6);
     m.import([{ quadruple1222: (x: number) => 4 * x }]);
-    expect((m as unknown as Rec).quadruple1222(2)).toBe(8);
+    expect(Reflect.apply(runtimeFunction(Reflect.get(m, 'quadruple1222')), m, [2])).toBe(8);
     m.import({ k: 5 });
-    expect((m as unknown as Rec).k).toBe(5);
+    expect(runtimeRecord(m).k).toBe(5);
   });
 
   it('an array of primitives throws the mathjs message (mathjs 15.2.0 parity)', () => {
@@ -58,7 +58,7 @@ describe('compat import(instance) (#1222)', () => {
     expect(() => m.import({ T: [1, 2, 3] })).toThrow('Factory, Object, or Array expected');
     expect(() => m.import({ T: ['a'] })).toThrow('Factory, Object, or Array expected');
     expect(() => m.import({ T: [1, 2] }, { silent: true })).not.toThrow();
-    expect((m as unknown as Rec).T).toBeUndefined();
+    expect(runtimeRecord(m).T).toBeUndefined();
   });
 
   it('throws for an instance of another module copy (#1033 two-bundle case)', async () => {
@@ -148,7 +148,7 @@ describe('compat import(instance) (#1222)', () => {
     notInstance(() => m.import(m.chain(1)));
     notInstance(() => m.import({ c: m.chain(1) }, { silent: true }));
     m.import(Object.freeze({ frozen1222: (x: number) => x + 1 }));
-    expect((m as unknown as Record<string, (x: number) => number>).frozen1222(1)).toBe(2);
+    expect(Reflect.apply(runtimeFunction(Reflect.get(m, 'frozen1222')), m, [1])).toBe(2);
     expect(() => m.import(Object.freeze(create(all)))).toThrow(MSG);
     // The check stops at an object that it has seen; the importer of mathjs does not.
     const cyclic: Record<string, unknown> = {};

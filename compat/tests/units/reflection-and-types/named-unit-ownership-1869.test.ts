@@ -1,4 +1,5 @@
 /** #1869 — named Unit, unit and createUnit use the default compat instance. */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
 import { createUnit as mathjsCreateUnit, unit as mathjsUnit } from 'mathjs';
@@ -23,7 +24,7 @@ describe('#1869 named Unit ownership', () => {
   it('forwards named unit and createUnit while retaining typed metadata', () => {
     expect(unit.name).toBe('unit');
     expect(unit.length).toBe(mathjsUnit.length);
-    expect((unit as unknown as { signatures: unknown }).signatures).toBeDefined();
+    expect(requireMembers<{ signatures: unknown }>(unit, 'signatures').signatures).toBeDefined();
 
     const name = `namedUnit${Date.now()}`;
     const definition = '201.168 m';

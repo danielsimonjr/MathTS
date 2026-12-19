@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all, type MathJsInstance as OracleInstance } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
@@ -75,7 +76,7 @@ describe('G03 fraction sign predicates (#1551)', () => {
 
   it('returns the issue-expected booleans: true, true, false, [true, false], true', () => {
     const compat = createCompat(compatAll) as Instance;
-    const oracle = create(all) as unknown as Instance;
+    const oracle = requireMembers<Instance>(create(all), 'fraction');
 
     const compatResults = [
       compat.isPositive(compat.fraction(1, 3)),

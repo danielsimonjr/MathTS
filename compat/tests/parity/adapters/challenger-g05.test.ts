@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 /**
  * CHALLENGER (G05) — adversarial compat probes against PR #1762
  * (branch `cursor/g05-bignumber-matrix-parity-c329`, builder head
@@ -74,7 +75,7 @@ interface G05Instance {
   format(v: unknown, o: { precision: number }): string;
 }
 
-const g05 = (l: HarnessInstance): G05Instance => l as unknown as G05Instance;
+const g05 = (l: HarnessInstance): G05Instance => members(l, 'schur') as G05Instance;
 
 const bnMatrix = (l: HarnessInstance, M: number[][]): unknown[][] =>
   M.map((row) => row.map((x) => g05(l).bignumber(x)));

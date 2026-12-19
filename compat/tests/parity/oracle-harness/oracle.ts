@@ -1,3 +1,4 @@
+import { members } from '../runtime.js';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
 
@@ -21,8 +22,8 @@ export function pair(config: OracleConfig = {}): {
   compat: HarnessInstance;
 } {
   return {
-    mathjs: create(all, config) as unknown as HarnessInstance,
-    compat: createCompat(compatAll, config) as unknown as HarnessInstance,
+    mathjs: members(create(all, config), 'evaluate', 'format', 'typeOf') as HarnessInstance,
+    compat: createCompat(compatAll, config) as HarnessInstance,
   };
 }
 

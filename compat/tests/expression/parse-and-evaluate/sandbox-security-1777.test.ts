@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 import * as mathjs from 'mathjs';
@@ -75,8 +76,11 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
       return `${(error as Error).constructor.name}: ${(error as Error).message}`;
     }
   }
-  const oracle = mathjs.create(mathjs.all) as unknown as { evaluate: (expr: string) => unknown };
-  const subject = math as unknown as { evaluate: (expr: string) => unknown };
+  const oracle = requireMembers<{ evaluate: (expr: string) => unknown }>(
+    mathjs.create(mathjs.all),
+    'evaluate'
+  );
+  const subject = requireMembers<{ evaluate: (expr: string) => unknown }>(math, 'evaluate');
 
   // #1786: the index wrapper (`wrapCompatSandboxIndex`) is gone; an Index is a
   // receiver under the mathjs member-access rules, so its methods need no proxy.
@@ -164,8 +168,14 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
         return `${(error as Error).constructor.name}: ${(error as Error).message}`;
       }
     };
-    expect(undefinedScope(math as unknown as { evaluate: (...args: unknown[]) => unknown })).toBe(
-      undefinedScope(oracle as unknown as { evaluate: (...args: unknown[]) => unknown })
+    expect(
+      undefinedScope(
+        requireMembers<{ evaluate: (...args: unknown[]) => unknown }>(math, 'evaluate')
+      )
+    ).toBe(
+      undefinedScope(
+        requireMembers<{ evaluate: (...args: unknown[]) => unknown }>(oracle, 'evaluate')
+      )
     );
     expect(() => evalWithOpts('2 + 3', undefined, { safe: true })).toThrow(TypeError);
   });
