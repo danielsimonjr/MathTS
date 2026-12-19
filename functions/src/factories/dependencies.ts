@@ -247,20 +247,20 @@ export {
   type TypedBuilder,
 } from '@danielsimonjr/mathts-arithmetic/internal';
 export { createCompare } from '../relational/compare.js';
-export { createCompatBridgeSum, createSum } from '../statistics/reductions/sum.js';
+export { createCompatBridgeSum, createSum } from '@danielsimonjr/mathts-statistics/internal';
 export { createConj } from '../complex/conj.js';
 export { createEqual } from '../relational/equal.js';
 export { createEqualScalar } from '../relational/equalScalar.js';
 export { createIm } from '../complex/im.js';
 export { createLarger } from '../relational/larger.js';
 export { createLargerEq } from '../relational/largerEq.js';
-export { createMax } from '../statistics/reductions/max.js';
-export { createMean } from '../statistics/reductions/mean.js';
-export { createMin } from '../statistics/reductions/min.js';
+export { createMax } from '@danielsimonjr/mathts-statistics/internal';
+export { createMean } from '@danielsimonjr/mathts-statistics/internal';
+export { createMin } from '@danielsimonjr/mathts-statistics/internal';
 export { createRe } from '../complex/re.js';
 export { createSmaller } from '../relational/smaller.js';
 export { createSmallerEq } from '../relational/smallerEq.js';
-export { createVarianceDdof, createVariance } from '../statistics/reductions/variance.js';
+export { createVarianceDdof, createVariance } from '@danielsimonjr/mathts-statistics/internal';
 export { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js';
 export type { MathNode } from '@danielsimonjr/mathts-expression';
 export {
@@ -329,8 +329,8 @@ export {
 export { createCompatToBest, createToBest } from '../unit-functions/toBest.js';
 export { createIsPrime } from '../numbertheory/isPrime.js';
 export { createRandomInt } from '../probability/randomInt.js';
-export { createCompatMode, createMode } from '../statistics/reductions/mode.js';
-export { createCompatProd, createProd } from '../statistics/reductions/prod.js';
+export { createCompatMode, createMode } from '@danielsimonjr/mathts-statistics/internal';
+export { createCompatProd, createProd } from '@danielsimonjr/mathts-statistics/internal';
 export { createBin } from '../string/bin.js';
 export { createHex } from '../string/hex.js';
 export { createOct } from '../string/oct.js';
@@ -359,7 +359,7 @@ export { createCompatResize, createResize } from '../matrix-functions/shape/resi
 export { createSubset } from '../matrix-functions/shape/subset.js';
 export { createBernoulli } from '../probability/bernoulli.js';
 export { createZpk2tf } from '../signal/systems/zpk2tf.js';
-export { createCumSum } from '../statistics/reductions/cumsum.js';
+export { createCumSum } from '@danielsimonjr/mathts-statistics/internal';
 export { createBitAnd } from '../bitwise/bitAnd.js';
 export { createBitOr } from '../bitwise/bitOr.js';
 export { createBitXor } from '../bitwise/bitXor.js';
@@ -456,8 +456,8 @@ export {
   createIntersection3d,
   createSelectedIntersect,
 } from '../geometry/intersections/intersect.js';
-export { createMedian } from '../statistics/reductions/median.js';
-export { createQuantileSeq } from '../statistics/reductions/quantileSeq.js';
+export { createMedian } from '@danielsimonjr/mathts-statistics/internal';
+export { createQuantileSeq } from '@danielsimonjr/mathts-statistics/internal';
 export { createKldivergence } from '../probability/kldivergence.js';
 export { createFreqz } from '../signal/spectral/freqz.js';
 export { createSetCartesian } from '../set/setCartesian.js';
@@ -472,9 +472,9 @@ export { createPolynomialRoot } from '../algebra/symbolic/polynomialRoot.js';
 export { createSolveODE, rungeKuttaTableau } from '../numeric/ode/solveODE.js';
 export { createZeta } from '../special/gamma-zeta/zeta.js';
 export { createLusolve, createSelectedLusolve } from '../algebra/solver/lusolve.js';
-export { createCorr, createSelectedCorr } from '../statistics/association/corr.js';
-export { createMad } from '../statistics/reductions/mad.js';
-export { createStd } from '../statistics/reductions/std.js';
+export { createCorr, createSelectedCorr } from '@danielsimonjr/mathts-statistics/internal';
+export { createMad } from '@danielsimonjr/mathts-statistics/internal';
+export { createStd } from '@danielsimonjr/mathts-statistics/internal';
 export { createSetSymDifference } from '../set/setSymDifference.js';
 export { createRuleListSimplify, createSimplify } from '../algebra/symbolic/simplify.js';
 export { createScalarNodeBridge } from '../scalar/scalar-node-bridge.js';
@@ -517,3 +517,15 @@ export {
 } from '@danielsimonjr/mathts-expression';
 
 export { expressionTransforms } from './transform-registry.js';
+
+export {
+  nativeMedian,
+  nativeMode,
+  nativeQuantileSeq,
+  nativeMad,
+  nativeProd,
+  nativeCumsum,
+  nativeCorr,
+  nativeGamma,
+  nativeKldivergence,
+} from '@danielsimonjr/mathts-statistics/internal';

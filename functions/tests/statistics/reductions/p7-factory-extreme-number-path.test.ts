@@ -15,8 +15,8 @@ import {
   isNaN as mathIsNaN,
   matrix,
 } from '../../../src/factories/index.js';
-import { createMax } from '../../../src/statistics/reductions/max.js';
-import { createMin } from '../../../src/statistics/reductions/min.js';
+import { createMax } from '@danielsimonjr/mathts-statistics/internal';
+import { createMin } from '@danielsimonjr/mathts-statistics/internal';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 type Reduce = (a: unknown) => unknown;

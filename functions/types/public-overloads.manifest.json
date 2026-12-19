@@ -87,7 +87,7 @@
     },
     {
       "name": "median",
-      "source": "src/statistics/reductions/median.ts",
+      "source": "../statistics/src/statistics/reductions/median.ts",
       "mathTypedPattern": "return typed(name,",
       "sigTypes": {
         "Array | Matrix": "readonly number[] | readonly (readonly number[])[] | Matrix"
@@ -103,7 +103,7 @@
     },
     {
       "name": "mode",
-      "source": "src/statistics/reductions/mode.ts",
+      "source": "../statistics/src/statistics/reductions/mode.ts",
       "mathTypedPattern": "return typed(name,",
       "sigTypes": {
         "Array | Matrix": "readonly number[] | readonly (readonly number[])[] | Matrix"
@@ -118,7 +118,7 @@
     },
     {
       "name": "mad",
-      "source": "src/statistics/reductions/mad.ts",
+      "source": "../statistics/src/statistics/reductions/mad.ts",
       "mathTypedPattern": "return typed(name,",
       "sigTypes": {
         "Array | Matrix": "readonly number[] | readonly (readonly number[])[] | Matrix"

@@ -6,7 +6,7 @@ import {
   powerDivergence,
   gTest,
   jackknife,
-} from '../../../../src/statistics/inference/nonparametric-tests.js';
+} from '@danielsimonjr/mathts-statistics/internal';
 
 const mean = (a: number[]): number => a.reduce((s, v) => s + v, 0) / a.length;
 

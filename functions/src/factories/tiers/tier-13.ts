@@ -14,14 +14,14 @@ import {
   createCsSpsolve,
   createIntersect,
   createMean,
-  createMedian,
+  nativeMedian,
   type PublicMedian,
   createVariance,
   registerExactReductions,
   exactReductions,
   createVarianceDdof,
-  createQuantileSeq,
-  createKldivergence,
+  nativeQuantileSeq,
+  nativeKldivergence,
   typedMultinomial,
   createFreqz,
   createSetCartesian,
@@ -115,9 +115,7 @@ factoryScope.intersect = intersect;
 
 export const factory_mean = activate(createMean);
 
-export const median = createMedian(
-  factoryScope as Parameters<typeof createMedian>[0]
-) as PublicMedian;
+export const median = nativeMedian as PublicMedian;
 factoryScope.median = median;
 
 export const factory_variance = activate(createVariance);
@@ -131,14 +129,10 @@ registerExactReductions({
   varianceDdof: createVarianceDdof(factoryScope as Parameters<typeof createVarianceDdof>[0]),
 });
 
-export const quantileSeq = createQuantileSeq(
-  factoryScope as Parameters<typeof createQuantileSeq>[0]
-);
+export const quantileSeq = nativeQuantileSeq;
 factoryScope.quantileSeq = quantileSeq;
 
-export const kldivergence = createKldivergence(
-  factoryScope as Parameters<typeof createKldivergence>[0]
-);
+export const kldivergence = nativeKldivergence;
 factoryScope.kldivergence = kldivergence;
 
 factoryScope.multinomial = typedMultinomial;

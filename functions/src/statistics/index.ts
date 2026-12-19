@@ -22,12 +22,12 @@ export {
   logisticPDF,
   logisticCDF,
   logisticQuantile,
-} from './distributions/cdf-quantile.js';
-
-export { moment, skewness, kurtosis, rankdata } from './reductions/moments.js';
-
-export { cov, corrcoef } from './association/covariance.js';
-export {
+  moment,
+  skewness,
+  kurtosis,
+  rankdata,
+  cov,
+  corrcoef,
   fTest,
   jarqueBera,
   kruskalWallis,
@@ -36,35 +36,32 @@ export {
   studentizedRangeCDF,
   studentizedRangeQuantile,
   tukeyHSD,
-} from './inference/hypothesis-tests.js';
-export type {
-  FTestResult,
-  JarqueBeraResult,
-  KruskalResult,
-  WilcoxonResult,
-  FisherExactResult,
-  TukeyComparison,
-} from './inference/hypothesis-tests.js';
-
-export { movingAverage, ewma, detrend, acf } from './regression/timeseries-basics.js';
-
-export { pacf, ljungBox, durbinWatson, adfuller } from './regression/timeseries-diagnostics.js';
-export type { LjungBoxResult, AdfullerResult } from './regression/timeseries-diagnostics.js';
-
-export { linearRegression } from './regression/linear-regression.js';
-export type { LinregressResult } from './regression/linear-regression.js';
-
-export { chi2Contingency, multipleTest } from './inference/contingency-and-multiple-testing.js';
-export type {
-  Chi2ContingencyOptions,
-  Chi2ContingencyResult,
-  MultipleTestMethod,
-} from './inference/contingency-and-multiple-testing.js';
-
-export { fitDistribution } from './distributions/fit-distribution.js';
-export type { DistributionName, FitDistributionResult } from './distributions/fit-distribution.js';
-
-export {
+  type FTestResult,
+  type JarqueBeraResult,
+  type KruskalResult,
+  type WilcoxonResult,
+  type FisherExactResult,
+  type TukeyComparison,
+  movingAverage,
+  ewma,
+  detrend,
+  acf,
+  pacf,
+  ljungBox,
+  durbinWatson,
+  adfuller,
+  type LjungBoxResult,
+  type AdfullerResult,
+  linearRegression,
+  type LinregressResult,
+  chi2Contingency,
+  multipleTest,
+  type Chi2ContingencyOptions,
+  type Chi2ContingencyResult,
+  type MultipleTestMethod,
+  fitDistribution,
+  type DistributionName,
+  type FitDistributionResult,
   noncentralChi2CDF,
   noncentralFCDF,
   noncentralTCDF,
@@ -74,61 +71,46 @@ export {
   vonMisesPDF,
   mcnemar,
   cochranQ,
-} from './inference/noncentral-circular-categorical.js';
-export type {
-  CircularOptions,
-  McNemarOptions,
-  McNemarResult,
-  CochranQResult,
-} from './inference/noncentral-circular-categorical.js';
-
-export {
+  type CircularOptions,
+  type McNemarOptions,
+  type McNemarResult,
+  type CochranQResult,
   wilsonInterval,
   newcombePairedInterval,
   cohensKappa,
-} from './inference/proportion-intervals.js';
-
-export { mvnPdf, mvnSample } from './distributions/mvn.js';
-export type { MvnVector, MvnCov, MvnSampleOptions } from './distributions/mvn.js';
-
-export { tTestPower } from './inference/power-analysis.js';
-export type { TTestPowerAlternative, TTestPowerOptions } from './inference/power-analysis.js';
-
-export { gaussianProcessRegression, gpRegression } from './regression/gaussian-process.js';
-export type { GPKernel, GPOptions, GPPrediction, GPModel } from './regression/gaussian-process.js';
-
-export {
+  mvnPdf,
+  mvnSample,
+  type MvnVector,
+  type MvnCov,
+  type MvnSampleOptions,
+  tTestPower,
+  type TTestPowerAlternative,
+  type TTestPowerOptions,
+  gaussianProcessRegression,
+  gpRegression,
+  type GPKernel,
+  type GPOptions,
+  type GPPrediction,
+  type GPModel,
   dirichletSample,
   dirichletPdf,
   wishartSample,
-} from './distributions/multivariate-sampling.js';
-export type { SampleSeedOptions } from './distributions/multivariate-sampling.js';
-
-export {
+  type SampleSeedOptions,
   weightedMean,
   weightedVariance,
   weightedMedian,
   weightedQuantile,
-} from './reductions/weighted-stats.js';
-
-export {
   pmean,
   gstd,
   gzscore,
   theilSen,
   siegelSlopes,
   partialCorrelation,
-} from './regression/robust-stats.js';
-
-export {
   cohensD,
   hedgesG,
   glassDelta,
   etaSquared,
   rankBiserial,
-} from './inference/effect-sizes.js';
-
-export {
   owensT,
   skewNormalPDF,
   skewNormalCDF,
@@ -143,25 +125,16 @@ export {
   zipfPMF,
   nakagamiPDF,
   ricePDF,
-} from './distributions/specialized-families.js';
-
-export {
   signTest,
   runsTest,
   moodMedianTest,
   powerDivergence,
   gTest,
   jackknife,
-} from './inference/nonparametric-tests.js';
-
-export {
   wassersteinDistance,
   energyDistance,
   mutualInformation,
   ecdf,
-} from './association/distances.js';
-
-export {
   gmean,
   hmean,
   iqr,
@@ -179,12 +152,9 @@ export {
   trimmedMean,
   describe,
   histogram,
-} from './descriptive-stats.js';
-
-export type {
-  LinRegressResult,
-  CorrelationTestResult,
-  KendallTauTestResult,
-  DescribeResult,
-  HistogramResult,
-} from './descriptive-stats.js';
+  type LinRegressResult,
+  type CorrelationTestResult,
+  type KendallTauTestResult,
+  type DescribeResult,
+  type HistogramResult,
+} from '@danielsimonjr/mathts-statistics/internal';

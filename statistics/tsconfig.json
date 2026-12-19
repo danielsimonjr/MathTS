@@ -1,15 +1,17 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
+    "paths": { "@danielsimonjr/mathts-statistics/internal": ["./src/internal.ts"] },
     "types": ["node"],
+    "lib": ["ES2023", "DOM"],
     "outDir": "./dist",
     "rootDir": "./src",
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noImplicitReturns": false,
-    "strict": false,
+    "strict": true,
     "skipLibCheck": true
   },
-  "include": ["src/**/*.ts"],
+  "include": ["types/**/*.d.ts", "src/**/*.ts"],
   "exclude": ["node_modules", "dist", "tests"]
 }

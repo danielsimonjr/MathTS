@@ -7,6 +7,20 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+// Load the source behind the statistics re-export so the spies intercept its local imports.
+vi.mock(
+  '../../../src/typed/special/error-beta-gamma.js',
+  () => import('../../../../statistics/src/typed/special/error-beta-gamma.js')
+);
+vi.mock(
+  '../../../../statistics/src/wasm/special/wasm-bridge.js',
+  () => import('../../../src/wasm/special/wasm-bridge.js')
+);
+vi.mock(
+  '../../../../statistics/src/wasm/elementwise/wasm-bridge.js',
+  () => import('../../../src/wasm/elementwise/wasm-bridge.js')
+);
+
 vi.mock('../../../src/wasm/elementwise/wasm-bridge.js', async (importOriginal) => {
   const orig =
     await importOriginal<typeof import('../../../src/wasm/elementwise/wasm-bridge.js')>();

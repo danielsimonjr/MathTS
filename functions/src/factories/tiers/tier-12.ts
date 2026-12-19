@@ -6,7 +6,7 @@ import {
   add,
   multiply,
   createPinv,
-  createCumSum,
+  nativeCumsum,
   arithmeticFactories,
   createDivide,
   type CoreUnit,
@@ -56,7 +56,7 @@ factoryScope.pinv = pinv_factory;
 
 // cumsum and pow also call add or multiply on an Array or a matrix, so they are created after
 // the upgrade too. cumsum of a 2-D array and pow of a square matrix threw on the scalar stubs.
-export const factory_cumsum = createCumSum(factoryScope as Parameters<typeof createCumSum>[0]);
+export const factory_cumsum = nativeCumsum;
 factoryScope.cumsum = factory_cumsum;
 export const factory_pow = arithmeticFactories.pow;
 factoryScope.pow = factory_pow;

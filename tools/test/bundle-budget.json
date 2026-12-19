@@ -67,7 +67,8 @@
     "gpu/package.json": 2304,
     "plot/dist/index.js": 38912,
     "plot/dist/render-file.js": 6656,
-    "plot/package.json": 2560
+    "plot/package.json": 2560,
+    "statistics/dist/internal.js": 507904
   },
   "entries": {
     "packages/typed-function/dist/index.js": {
@@ -222,6 +223,10 @@
     },
     "plot/dist/render-file.js": {
       "export": "PlotRenderError",
+      "treeShake": true
+    },
+    "statistics/dist/internal.js": {
+      "export": "_bootstrapCount",
       "treeShake": true
     }
   },

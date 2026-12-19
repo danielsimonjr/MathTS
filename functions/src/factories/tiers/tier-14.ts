@@ -7,8 +7,8 @@ import {
   createEigs,
   type BridgeMatrix,
   createLusolve,
-  createCorr,
-  createMad,
+  nativeCorr,
+  nativeMad,
   type PublicMad,
   createStd,
   createSetSymDifference,
@@ -56,10 +56,10 @@ export const eigs = ((m: unknown, opts?: { eigenvectors?: boolean; matricize?: b
 export const lusolve = createLusolve(factoryScope as Parameters<typeof createLusolve>[0]);
 factoryScope.lusolve = lusolve;
 
-export const corr = createCorr(factoryScope as Parameters<typeof createCorr>[0]);
+export const corr = nativeCorr;
 factoryScope.corr = corr;
 
-export const mad = createMad(factoryScope as Parameters<typeof createMad>[0]) as PublicMad;
+export const mad = nativeMad as PublicMad;
 factoryScope.mad = mad;
 
 export const factory_std = createStd(factoryScope as Parameters<typeof createStd>[0]);

@@ -5,7 +5,7 @@ import {
   glassDelta,
   etaSquared,
   rankBiserial,
-} from '../../../../src/statistics/inference/effect-sizes.js';
+} from '@danielsimonjr/mathts-statistics/internal';
 
 const A = [1, 2, 3];
 const B = [4, 5, 6];
@@ -35,7 +35,7 @@ describe('effect sizes', () => {
 
 describe('effect-sizes small samples', () => {
   it('throws RangeError for samples too small', async () => {
-    const m = await import('../../../../src/statistics/inference/effect-sizes.js');
+    const m = await import('@danielsimonjr/mathts-statistics/internal');
     expect(() => m.cohensD([1], [2])).toThrow(RangeError);
     expect(() => m.hedgesG([1], [2, 3])).toThrow(RangeError);
     expect(() => m.glassDelta([1, 2], [3])).toThrow(RangeError);

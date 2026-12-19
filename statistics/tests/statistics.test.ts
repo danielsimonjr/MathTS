@@ -1,13 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import * as stats from '../src/index.js';
 
-/**
- * @danielsimonjr/mathts-statistics is a curated re-export of the
- * statistics/probability surface from `@danielsimonjr/mathts-functions`.
- * Numerical correctness is covered by the functions package's oracle-pinned
- * suites; these tests assert the full surface is present and wired, and
- * spot-check a value through this package's entry point.
- */
+import { sumNumberLeaves } from '../src/statistics/ordered-reductions.js';
+
+describe('summation order', () => {
+  it('preserves native compensation and the mathjs traversal order', () => {
+    const values = [1e16, 1, -1e16];
+    expect(stats.cumsum(values)).toEqual([1e16, 1e16, 1]);
+    expect(sumNumberLeaves([1e16, [1, -1e16]])).toBe(0);
+    expect(sumNumberLeaves([-0])).toBe(-0);
+  });
+});
+
 const s = stats as unknown as Record<string, unknown>;
 
 describe('@danielsimonjr/mathts-statistics surface', () => {

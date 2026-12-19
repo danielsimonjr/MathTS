@@ -4,7 +4,7 @@ import {
   ecdf,
   energyDistance,
   wassersteinDistance,
-} from '../../statistics/association/distances.js';
+} from '@danielsimonjr/mathts-statistics/internal';
 import {
   gstd,
   gzscore,
@@ -12,7 +12,7 @@ import {
   pmean,
   siegelSlopes,
   theilSen,
-} from '../../statistics/regression/robust-stats.js';
+} from '@danielsimonjr/mathts-statistics/internal';
 
 const gstdExpression = mathTyped('gstd', { any: gstd, 'any, Object': gstd });
 const gzscoreExpression = mathTyped('gzscore', { any: gzscore, 'any, Object': gzscore });

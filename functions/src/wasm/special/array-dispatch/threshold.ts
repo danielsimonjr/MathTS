@@ -1,4 +1,1 @@
-/**
- * Element-count threshold above which we attempt the WASM Bessel kernels.
- */
-export const WASM_SPECIAL_THRESHOLD = 1024;
+export { WASM_SPECIAL_THRESHOLD } from '@danielsimonjr/mathts-statistics/internal';

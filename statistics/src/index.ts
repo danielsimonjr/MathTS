@@ -1,60 +1,34 @@
-/**
- * @danielsimonjr/mathts-statistics
- *
- * Standalone **statistics & probability** library for MathTS — descriptive
- * statistics, probability distributions, hypothesis tests, and combinatorics,
- * as a focused package. The implementations live in
- * {@link @danielsimonjr/mathts-functions}; this is a curated entry point over
- * the statistics/probability surface, not a copy.
- *
- * Every function here is externally-oracle-pinned (SciPy / NumPy / mpmath /
- * closed form) in the functions package's test suite.
- *
- * @packageDocumentation
- */
-
-// ---------------------------------------------------------------------------
-// Descriptive statistics — central tendency, dispersion, shape, association
-// ---------------------------------------------------------------------------
+/** Standalone statistics and probability functions. @packageDocumentation */
+export { mean, variance, std, sum, min, max } from '@danielsimonjr/mathts-arithmetic';
+export { nanmean, nanvariance, nanstd } from '@danielsimonjr/mathts-arithmetic/internal';
 export {
-  // reductions
-  mean,
-  median,
-  mode,
-  variance,
-  std,
-  quantileSeq,
-  mad,
-  corr,
-  cumsum,
-  sum,
-  prod,
-  min,
-  max,
-  // richer descriptive measures
   rankdata,
+  moment,
+  skewness,
+  kurtosis,
   spearman,
   kendallTau,
   gmean,
   hmean,
-  moment,
-  skewness,
-  kurtosis,
   iqr,
   sem,
   zscore,
+  linregress,
+  pearsonr,
+  spearmanr,
+  kendalltau,
+  ptp,
+  variation,
+  trimmedMean,
+  describe,
+  histogram,
+  type LinRegressResult,
+  type CorrelationTestResult,
+  type DescribeResult,
+  type HistogramResult,
   cov,
   corrcoef,
-  nanmean,
   nanmedian,
-  nanvariance,
-  nanstd,
-} from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Parallel-first statistics (worker-pool accelerated reductions & selection)
-// ---------------------------------------------------------------------------
-export {
   parallelStatSum,
   parallelStatMean,
   parallelStatVariance,
@@ -79,14 +53,6 @@ export {
   minSelect,
   maxSelect,
   typedStatistics,
-} from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Probability distributions — objects (.pdf/.cdf/.quantile/.mean/.variance/.sample),
-// PDF/PMF/CDF/quantile free functions, and the distribution divergences
-// ---------------------------------------------------------------------------
-export {
-  // distribution objects
   normalDist,
   betaDist,
   binomialDist,
@@ -102,7 +68,9 @@ export {
   hypergeometricDist,
   negativeBinomialDist,
   DIST_WORKER_THRESHOLD,
-  // typed PDF/PMF/CDF + divergences
+  type Distribution,
+  type SampleNOptions,
+  type MultivariateDistribution,
   normalPDF,
   normalCDF,
   exponentialPDF,
@@ -118,7 +86,6 @@ export {
   entropy,
   jsDivergence,
   typedDistributions,
-  // free CDF / quantile functions
   normalQuantile,
   studentTCDF,
   studentTQuantile,
@@ -139,16 +106,10 @@ export {
   logisticPDF,
   logisticCDF,
   logisticQuantile,
-} from '@danielsimonjr/mathts-functions';
-
-export type { Distribution, SampleNOptions } from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Hypothesis tests — parametric, non-parametric, variance-homogeneity, GoF
-// ---------------------------------------------------------------------------
-export {
   studentTTest,
   studentTTestPaired,
+  proportionZTest,
+  binomialTest,
   chiSquareTest,
   anova,
   kolmogorovSmirnovTest,
@@ -157,8 +118,6 @@ export {
   shapiroWilkTest,
   leveneTest,
   bartlettTest,
-  proportionZTest,
-  binomialTest,
   principalComponentAnalysis,
   fTest,
   jarqueBera,
@@ -168,104 +127,44 @@ export {
   studentizedRangeCDF,
   studentizedRangeQuantile,
   tukeyHSD,
-} from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Probability & combinatorics — counting, RNG, special functions
-// ---------------------------------------------------------------------------
-export {
   combinations,
   combinationsWithRep,
   permutations,
   multinomial,
+  bernoulli,
   factorial,
   doubleFactorial,
   risingFactorial,
   fallingFactorial,
   subfactorial,
-  bernoulli,
-  gamma,
-  lgamma,
-  kldivergence,
   random,
   randomInt,
   pickRandom,
   seedProbabilityRng,
   typedProbability,
-} from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Regression, time-series descriptives, log-domain & special functions
-// (already implemented in functions/, surfaced here for the stats/probability
-// audience — see docs/roadmap/STATISTICS_GAP_AUDIT_2026-07-06.md §0)
-// ---------------------------------------------------------------------------
-export {
-  // regression / fitting
   linearRegression,
   polyFit,
-  // cumulative reductions & integration
   cummax,
   cummin,
   cumprod,
   cumtrapz,
+  logsumexp,
+  softmax,
   trapzF64,
-  // time-series descriptives
   movingAverage,
   ewma,
   detrend,
   acf,
-  // numerically-stable log-domain
-  logsumexp,
-  softmax,
-  // clustering
   kmeans,
   spectralClustering,
-  // special functions used across distributions
-  beta,
-  digamma,
-} from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Regression & inference, correlation tests, descriptive conveniences (waves B/C/D)
-// ---------------------------------------------------------------------------
-export {
-  linregress,
-  pearsonr,
-  spearmanr,
-  kendalltau,
-  ptp,
-  variation,
-  trimmedMean,
-  describe,
-  histogram,
-} from '@danielsimonjr/mathts-functions';
-export type {
-  LinRegressResult,
-  CorrelationTestResult,
-  DescribeResult,
-  HistogramResult,
-} from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Normality & repeated-measures tests + multiple-comparison correction (wave E)
-// ---------------------------------------------------------------------------
-export {
   andersonDarlingTest,
   dagostinoTest,
+  type NormalityTestResult,
   friedmanTest,
   anova2,
+  type Anova2Effect,
+  type Anova2Result,
   multipleComparison,
-} from '@danielsimonjr/mathts-functions';
-export type {
-  NormalityTestResult,
-  Anova2Effect,
-  Anova2Result,
-} from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Additional common distributions (wave F)
-// ---------------------------------------------------------------------------
-export {
   paretoDist,
   rayleighDist,
   triangularDist,
@@ -273,23 +172,26 @@ export {
   gumbelDist,
   invGaussDist,
   multivariateNormal,
-} from '@danielsimonjr/mathts-functions';
-export type { MultivariateDistribution } from '@danielsimonjr/mathts-functions';
-
-// ---------------------------------------------------------------------------
-// Confidence intervals, resampling, and multivariate statistics (waves G/H)
-// ---------------------------------------------------------------------------
-export {
   meanCI,
   proportionCI,
   bootstrapCI,
   permutationTest,
+  type ConfidenceInterval,
+  type BootstrapCIOptions,
+  type PermutationOptions,
   mahalanobis,
   hotellingT2,
-} from '@danielsimonjr/mathts-functions';
-export type {
-  ConfidenceInterval,
-  BootstrapCIOptions,
-  PermutationOptions,
-  HotellingResult,
-} from '@danielsimonjr/mathts-functions';
+  type HotellingResult,
+  lgamma,
+  beta,
+  digamma,
+  median,
+  mode,
+  quantileSeq,
+  mad,
+  corr,
+  cumsum,
+  prod,
+  gamma,
+  kldivergence,
+} from '@danielsimonjr/mathts-statistics/internal';

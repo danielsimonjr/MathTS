@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
  * the moment someone turns `is.ts` into `export * from '@danielsimonjr/mathts-core/...'`.
  */
 const isSrc = readFileSync(
-  fileURLToPath(new URL('../../src/shared/is.ts', import.meta.url)),
+  fileURLToPath(new URL('../../../statistics/src/shared/is.ts', import.meta.url)),
   'utf8'
 );
 
@@ -22,7 +22,7 @@ describe('is.ts guards stay local (hot-path inlining guardrail)', () => {
   it('defines the core guards locally', () => {
     expect(isSrc).toMatch(/export function isNumber\b/);
     expect(isSrc).toMatch(/export function isComplex\b/);
-    expect(isSrc).toMatch(/export function isMatrix\b/);
+    expect(isSrc).toMatch(/export function isStatisticsMatrix\b/);
   });
 
   it('does NOT re-export the guards from core (would defeat inlining)', () => {

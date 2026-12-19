@@ -1,0 +1,321 @@
+/**
+ * Shared helpers for the WASM dispatch bridges (dup-audit Opportunity #2,
+ * Clusters C + D — `getWasm()` ×7 and the per-kernel dispatch boilerplate).
+ *
+ * Phase 3a scope: this module starts with exactly what the elementwise bridge
+ * needs — the shared `getWasm()` accessor, backend detection sentinels, the
+ * pointer-ABI unary kernel type, and the self-managed scratch-region runners
+ * (`runUnaryPtr` / `runChainPtr`) that the elementwise + fusion path uses. The
+ * remaining bridges (special / sort / signal / poly / interpolation / bitwise)
+ * adopt this module — and gain an `alloc/try/release/probe/JS-fallback`
+ * `makeDispatch` factory — in migration Phases 3b/3c.
+ */
+
+import { allocAsHeader } from '@danielsimonjr/mathts-core/internal';
+import { moduleProvider, type WasmModule } from '../module.js';
+import { wasmPolicyAllows } from '../policy.js';
+
+/**
+ * Fetch the loaded WASM module, or `null` if nothing is loaded / the loader
+ * threw. Never throws. Shared by every bridge (was duplicated ×7).
+ */
+export function getWasm(): WasmModule | null {
+  try {
+    return moduleProvider?.getModule() ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Minimal structural view of a loaded module used by the pointer-ABI path: a
+ * `memory` plus arbitrary string-keyed kernel exports.
+ */
+export interface RawWasm {
+  memory: WebAssembly.Memory;
+  [k: string]: unknown;
+}
+
+/**
+ * AssemblyScript-binary detection sentinel. The AS binary (the binary the
+ * `functions` package bundles and dispatches to) exports the pointer-ABI
+ * elementwise kernels (`array_<op>_ptr`) and a managed runtime (`__new`).
+ *
+ * This gate lets a bridge confirm the loaded module is the AS binary before
+ * issuing a managed-ABI call. If the binary can't be loaded or lacks the AS
+ * exports, the gate is false and the bridge falls back to JS. AssemblyScript is
+ * the sole WASM backend; dispatch is AS→JS.
+ */
+export function isAsWasm(wasm: Record<string, unknown> | null | undefined): boolean {
+  return !!wasm && typeof wasm['array_sin_ptr'] === 'function';
+}
+
+/** Pointer-ABI unary kernel: `fn(inPtr, outPtr, n)` writes `n` results to `outPtr`. */
+export type PtrUnaryKernel = (inPtr: number, outPtr: number, n: number) => void;
+
+// ---------------------------------------------------------------------------
+// Self-managed scratch region (pointer-ABI elementwise + fusion path).
+//
+// The pointer kernels never grow the module heap, so a reused scratch base —
+// captured once past all static data + heap on first use — is safe for these
+// synchronous, non-reentrant calls. This is the zero-per-call-alloc path that
+// the dup-audit explicitly flags as *distinct* from the other bridges'
+// allocate/release marshalling, so it lives here as its own primitive.
+// ---------------------------------------------------------------------------
+
+let scratchBase = -1;
+
+function ensureScratch(mem: WebAssembly.Memory, need: number): number {
+  if (scratchBase < 0) scratchBase = mem.buffer.byteLength; // past static data + heap
+  if (scratchBase + need > mem.buffer.byteLength) {
+    mem.grow(Math.ceil((scratchBase + need - mem.buffer.byteLength) / 65536));
+  }
+  return scratchBase;
+}
+
+/**
+ * Reset the cached scratch base. Call after `moduleProvider.reset()` (e.g. in
+ * tests) so the next dispatch re-captures the base against the new module's
+ * memory rather than a detached buffer's stale length.
+ */
+export function resetScratch(): void {
+  scratchBase = -1;
+}
+
+/**
+ * Apply a single pointer-ABI unary kernel over `xs` via the scratch region.
+ * Thin wrapper: one-kernel chains use {@link runChainPtr} (one copy-in/out, same
+ * ping-pong buffers). Returns `null` on any failure (caller falls back to JS).
+ * Never throws.
+ */
+export function runUnaryPtr(
+  mem: WebAssembly.Memory,
+  fn: PtrUnaryKernel,
+  xs: Float64Array
+): Float64Array | null {
+  return runChainPtr(mem, [fn], xs);
+}
+
+/**
+ * Apply a *chain* of pointer-ABI unary kernels with the data resident in WASM
+ * memory the whole time — one copy-in, one copy-out regardless of chain length.
+ * Ping-pongs two scratch buffers (the kernels are out-of-place). Returns `null`
+ * on any failure (caller applies the chain in JS). Never throws.
+ */
+export function runChainPtr(
+  mem: WebAssembly.Memory,
+  fns: PtrUnaryKernel[],
+  xs: Float64Array
+): Float64Array | null {
+  const n = xs.length;
+  try {
+    const need = 2 * n * 8; // two ping-pong buffers
+    const base = ensureScratch(mem, need);
+    const bufA = base;
+    const bufB = base + n * 8;
+    new Float64Array(mem.buffer, bufA, n).set(xs);
+    let cur = bufA;
+    let other = bufB;
+    for (const fn of fns) {
+      fn(cur, other, n);
+      const t = cur;
+      cur = other;
+      other = t;
+    }
+    const result = new Float64Array(n);
+    result.set(new Float64Array(mem.buffer, cur, n));
+    return result;
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// AssemblyScript managed ABI marshalling (dup-audit Cluster D).
+//
+// The AS binary's special / poly / signal / sort / interpolation / bitwise
+// kernels are MANAGED: they take and return AssemblyScript `Float64Array` /
+// `Int32Array` objects. At the wasm boundary those are *header pointers*, not
+// JS typed arrays — calling them with pointer-ABI args (raw data ptr +
+// length) silently mis-reads the header and produces garbage (the Phase-3a
+// corruption: poly returned all-zeros for n≥256). These helpers build a real
+// AS array (pinned buffer + header) the way `matrix/src/backends/wasm/WASMBackend.ts`
+// (`AsAllocCache`) and the wasm ABI benchmark spike do, so a
+// managed kernel can be called correctly from the functions bridges.
+// ---------------------------------------------------------------------------
+
+const AS_ID_FLOAT64_ARRAY = 5;
+const AS_ID_INT32_ARRAY = 6;
+
+/** Minimal view of the AS managed runtime exported by the AS binary. */
+interface AsRuntime extends RawWasm {
+  __new: (size: number, id: number) => number;
+  __pin: (ptr: number) => number;
+  __unpin: (ptr: number) => void;
+  /** Rolls the stub allocator back to the heap start (`assembly/src/heap.ts`). */
+  heap_reset?: () => void;
+}
+
+/**
+ * Free every managed allocation once a call has copied its results out.
+ *
+ * The binary uses the stub runtime, which never frees: without this, each managed call
+ * grew linear memory for good (16 MiB per `lgamma` of a 1M-element array), until
+ * `memory.grow` failed at 4 GiB and every call fell back to JS. `__unpin` does nothing
+ * under the stub runtime. Calls are synchronous and never nest, and no AS state lives
+ * on the heap, so nothing is live at this point. A binary without the export skips it.
+ */
+function resetAsHeap(mod: AsRuntime): void {
+  if (typeof mod.heap_reset === 'function') mod.heap_reset();
+}
+
+interface AsAlloc {
+  headerPtr: number;
+  bufferPtr: number;
+}
+
+function asUnpin(mod: AsRuntime, a: AsAlloc): void {
+  mod.__unpin(a.headerPtr);
+  mod.__unpin(a.bufferPtr);
+}
+
+/**
+ * Copy a typed array RETURNED by an AS managed kernel (a header pointer) into a
+ * fresh JS typed array. `shift` is the log2 element size (3 for f64, 2 for i32).
+ */
+export function asReadReturned<T extends Float64Array | Int32Array>(
+  mod: RawWasm,
+  headerPtr: number,
+  Ctor: typeof Float64Array | typeof Int32Array,
+  shift: number
+): T {
+  const dv = new DataView(mod.memory.buffer);
+  const dataStart = dv.getUint32((headerPtr >>> 0) + 4, true);
+  const byteLength = dv.getUint32((headerPtr >>> 0) + 8, true);
+  const len = byteLength >>> shift;
+  const view = new Ctor(mod.memory.buffer, dataStart, len);
+  return new Ctor(view) as T;
+}
+
+/**
+ * Copy a `Float64Array` RETURNED by an AS managed kernel (a header pointer)
+ * into a fresh JS `Float64Array`. Must be called before the source allocation
+ * is released.
+ */
+export function asReadReturnedF64(mod: RawWasm, headerPtr: number): Float64Array {
+  return asReadReturned(mod, headerPtr, Float64Array, 3);
+}
+
+/** Int32Array variant of {@link asReadReturnedF64}. */
+export function asReadReturnedI32(mod: RawWasm, headerPtr: number): Int32Array {
+  return asReadReturned(mod, headerPtr, Int32Array, 2);
+}
+
+type AsTypedCtor = new (
+  buffer: ArrayBuffer,
+  byteOffset: number,
+  length: number
+) => Float64Array | Int32Array;
+
+/**
+ * Marshal `inputs` into AS managed typed arrays, run `body`, then unpin and
+ * `heap_reset`. `body` must copy any AS-returned arrays before returning.
+ */
+export function withAsTyped<T, A extends Float64Array | Int32Array>(
+  wasm: RawWasm,
+  inputs: A[],
+  body: (mod: AsRuntime, headers: number[]) => T,
+  opts: { bytes: number; typeId: number; Ctor: AsTypedCtor }
+): T | null {
+  const mod = wasm as AsRuntime;
+  if (typeof mod.__new !== 'function' || typeof mod.__unpin !== 'function') return null;
+  const allocs: AsAlloc[] = [];
+  try {
+    const headers: number[] = [];
+    for (const arr of inputs) {
+      const a = allocAsHeader(mod, arr.length * opts.bytes, opts.typeId);
+      new opts.Ctor(mod.memory.buffer, a.bufferPtr, arr.length).set(arr);
+      allocs.push(a);
+      headers.push(a.headerPtr);
+    }
+    return body(mod, headers);
+  } catch {
+    return null;
+  } finally {
+    for (const a of allocs) {
+      try {
+        asUnpin(mod, a);
+      } catch {
+        /* ignore */
+      }
+    }
+    try {
+      resetAsHeap(mod);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+/**
+ * Marshal `inputs` (f64) into AS managed arrays, run `body` with the module and
+ * the header pointers (same order as `inputs`), then release. `body` must read
+ * any AS-returned array (via `asReadReturnedF64` / `asReadReturnedI32`) into a
+ * detached JS copy BEFORE returning — the allocations are unpinned afterward.
+ *
+ * Returns `body`'s result, or `null` on any failure / missing runtime (caller
+ * falls back to JS). Never throws.
+ */
+export function withAsF64<T>(
+  wasm: RawWasm,
+  inputs: Float64Array[],
+  body: (mod: AsRuntime, headers: number[]) => T
+): T | null {
+  return withAsTyped(wasm, inputs, body, {
+    bytes: 8,
+    typeId: AS_ID_FLOAT64_ARRAY,
+    Ctor: Float64Array,
+  });
+}
+
+/** Int32 variant of {@link withAsF64}. */
+export function withAsI32<T>(
+  wasm: RawWasm,
+  inputs: Int32Array[],
+  body: (mod: AsRuntime, headers: number[]) => T
+): T | null {
+  return withAsTyped(wasm, inputs, body, {
+    bytes: 4,
+    typeId: AS_ID_INT32_ARRAY,
+    Ctor: Int32Array,
+  });
+}
+
+/**
+ * Factory for the dominant special-function bridge shape: a single f64 array in,
+ * a same-length f64 array out, dispatched to the AS managed kernel `cfg.name`.
+ * Builds the full threshold → AS-managed → JS-fallback dispatch, removing the
+ * duplicated alloc/try/probe boilerplate (dup-audit Cluster D).
+ */
+export function makeUnaryArrayDispatch(cfg: {
+  threshold: number;
+  /** AS managed kernel export name. */
+  name: string;
+  /** Pure-JS fallback. */
+  js: (xs: Float64Array) => Float64Array;
+}): (xs: Float64Array) => Float64Array {
+  return (xs: Float64Array): Float64Array => {
+    if (xs.length >= cfg.threshold && wasmPolicyAllows(cfg.name, xs.length)) {
+      const wasm = getWasm() as unknown as RawWasm | null;
+      if (wasm && isAsWasm(wasm)) {
+        const out = withAsF64(wasm, [xs], (mod, [h]) =>
+          asReadReturnedF64(mod, (mod[cfg.name] as (a: number) => number)(h))
+        );
+        if (out) return out;
+      }
+    }
+    return cfg.js(xs);
+  };
+}
+
+export type { WasmModule };

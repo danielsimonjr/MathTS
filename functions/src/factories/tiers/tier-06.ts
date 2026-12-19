@@ -11,7 +11,7 @@ import {
   createPartitionSelect,
   createRange,
   createDistance,
-  createGamma,
+  nativeGamma,
   createMax,
   createMin,
   createHypot,
@@ -76,7 +76,7 @@ export const distance = createDistance(factoryScope as Parameters<typeof createD
 factoryScope.distance = distance;
 
 // probability
-export const gamma = createGamma(factoryScope as Parameters<typeof createGamma>[0]);
+export const gamma = nativeGamma;
 factoryScope.gamma = gamma;
 
 // statistics
