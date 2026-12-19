@@ -16,11 +16,9 @@ import {
 const rules = {
   accepted: {
     helpers: { paths: ['a/tests/helpers', 'b/tests/helpers'], reason: 'Local test helpers' },
+    ops: { paths: ['a/src/ops', 'b/src/ops'], reason: 'Local operations' },
   },
-  baseline: {
-    ops: { paths: ['a/src/ops', 'b/src/ops'], resolution: 'Merge operations', targetPR: '13' },
-    native: { paths: ['functions/src/native'], resolution: 'Flatten domains', targetPR: '10-12' },
-  },
+  baseline: {},
   forbiddenPaths: { 'functions/src/plain': 'active', 'functions/src/native': 'pending' },
 };
 const files = [
@@ -36,8 +34,9 @@ test('counts distinct ancestor paths, excluding src, tests and the pending singl
   assert.deepEqual(checkLayout(files, rules), {
     duplicates: [
       { name: 'helpers', section: 'accepted', paths: rules.accepted.helpers.paths },
-      { name: 'ops', section: 'baseline', paths: rules.baseline.ops.paths },
+      { name: 'ops', section: 'accepted', paths: rules.accepted.ops.paths },
     ],
+    flat: { threshold: 25, rows: [], errors: [] },
     mirrors: [],
     errors: [],
   });
@@ -78,11 +77,23 @@ test('active prohibitions override listed paths', () => {
   );
 });
 
-test('requires a written reason or a planned resolution and PR', () => {
+test('requires a written reason', () => {
   const invalid = structuredClone(rules);
   invalid.accepted.helpers.reason = ' ';
-  delete invalid.baseline.ops.targetPR;
-  assert.equal(checkLayout(files, invalid).errors.length, 2);
+  assert.deepEqual(checkLayout(files, invalid).errors, ['helpers: provide a reason']);
+});
+
+test('every baseline entry fails, including a resolved duplicate and a stale entry', () => {
+  const baseline = {
+    ops: { paths: rules.accepted.ops.paths, resolution: 'Merge operations', targetPR: '13' },
+    gone: {},
+  };
+  const invalid = { ...rules, accepted: { helpers: rules.accepted.helpers }, baseline };
+  const { errors } = checkLayout(files, invalid);
+  assert.match(errors[0], /ops: baseline must be empty/);
+  assert.match(errors[1], /gone: baseline must be empty/);
+  assert.match(errors[2], /New duplicate "ops"/);
+  assert.equal(runCli(files, invalid).status, 1);
 });
 
 test('mirror key: the package prefix and the path after the first src or tests segment', () => {
@@ -102,6 +113,7 @@ test('mirror rule: a src/tests pair of one package needs no entry', () => {
   );
   assert.deepEqual(result, {
     duplicates: [],
+    flat: { threshold: 25, rows: [], errors: [] },
     mirrors: [{ name: 'backends', paths: ['matrix/src/backends', 'matrix/tests/backends'] }],
     errors: [],
   });
@@ -178,14 +190,14 @@ test('an entry without a paths array or with an unknown forbidden status is an e
 const filesIn = (dir, count) => Array.from({ length: count }, (_, i) => `${dir}/f${i}.ts`);
 
 test('flat report: more than 25 direct files is reported, 25 is not', () => {
-  const { rows, warnings } = flatDirectoryReport([
+  const { rows, errors } = flatDirectoryReport([
     ...filesIn('a/src/at', 25),
     ...filesIn('a/src/over', 26),
   ]);
   assert.deepEqual(rows, [
     { path: 'a/src/over', area: 'src', package: 'a', count: 26, excepted: false, reason: null },
   ]);
-  assert.deepEqual(warnings, []);
+  assert.deepEqual(errors, []);
 });
 
 test('flat report: src and tests folders themselves and their subfolders are counted', () => {
@@ -213,7 +225,7 @@ test('flat report: exceptions by exact path and recursive', () => {
     ...filesIn('e/src/docs/a', 30),
     ...filesIn('e/src/docs/b/c', 28),
   ];
-  const { rows, warnings } = flatDirectoryReport(tree, {
+  const { rows, errors } = flatDirectoryReport(tree, {
     exceptions: [
       { path: 'e/src/transform', reason: 'registry' },
       { path: 'e/src/docs', reason: 'data', recursive: true },
@@ -228,33 +240,33 @@ test('flat report: exceptions by exact path and recursive', () => {
       ['e/src/transform/sub', false, null],
     ]
   );
-  assert.deepEqual(warnings, []);
+  assert.deepEqual(errors, []);
 });
 
-test('flat report: an exception without a reason does not apply and warns', () => {
-  const { rows, warnings } = flatDirectoryReport(filesIn('a/src/x', 26), {
+test('flat report: an exception without a reason does not apply and fails', () => {
+  const { rows, errors } = flatDirectoryReport(filesIn('a/src/x', 26), {
     exceptions: [{ path: 'a/src/x', reason: ' ' }],
   });
   assert.equal(rows[0].excepted, false);
-  assert.deepEqual(warnings, ['flatDirectoryExceptions: a/src/x: provide a reason']);
+  assert.deepEqual(errors, ['flatDirectoryExceptions: a/src/x: provide a reason']);
 });
 
-test('flat report: a non-boolean recursive flag does not apply and warns', () => {
-  const { rows, warnings } = flatDirectoryReport(filesIn('a/src/x/y', 26), {
+test('flat report: a non-boolean recursive flag does not apply and fails', () => {
+  const { rows, errors } = flatDirectoryReport(filesIn('a/src/x/y', 26), {
     exceptions: [{ path: 'a/src/x', reason: 'r', recursive: 'yes' }],
   });
   assert.equal(rows[0].excepted, false);
-  assert.deepEqual(warnings, ['flatDirectoryExceptions: a/src/x: recursive must be true or false']);
+  assert.deepEqual(errors, ['flatDirectoryExceptions: a/src/x: recursive must be true or false']);
 });
 
-test('flat report: stale exceptions warn', () => {
-  const { warnings } = flatDirectoryReport(filesIn('a/src/x', 25), {
+test('flat report: stale exceptions fail', () => {
+  const { errors } = flatDirectoryReport(filesIn('a/src/x', 25), {
     exceptions: [
       { path: 'a/src/x', reason: 'r' },
       { path: 'a/src/gone', reason: 'r', recursive: true },
     ],
   });
-  assert.deepEqual(warnings, [
+  assert.deepEqual(errors, [
     'flatDirectoryExceptions: a/src/x: stale, not over 25 direct files',
     'flatDirectoryExceptions: a/src/gone: stale, no tracked files',
   ]);
@@ -266,24 +278,23 @@ test('flat report: format and annotations', () => {
     { exceptions: [{ path: 'a/src/x', reason: 'registry' }] }
   );
   assert.deepEqual(formatFlatReport(report), [
-    'Flat directories: more than 25 tracked files directly inside a src or tests directory (warn only)',
+    'Flat directories: more than 25 tracked files directly inside a src or tests directory',
     'Package\tsrc\ttests',
     '(root)\t1\t0',
     'a\t1\t1',
     'Classification\tFiles\tArea\tPackage\tPath\tReason',
-    'WARN\t30\tsrc\t(root)\tsrc',
+    'ERROR\t30\tsrc\t(root)\tsrc',
     'EXCEPTED\t27\tsrc\ta\ta/src/x\tregistry',
-    'WARN\t26\ttests\ta\ta/tests',
-    'Flat directories: 3 over 25 (2 warn, 1 excepted)',
+    'ERROR\t26\ttests\ta\ta/tests',
+    'Flat directories: 3 over 25 (2 unexcepted, 1 excepted)',
   ]);
   assert.deepEqual(flatReportAnnotations(report), [
-    '::warning title=Flat directory::src has 30 direct files (> 25)',
-    '::warning title=Flat directory::a/tests has 26 direct files (> 25)',
+    '::error title=Flat directory::src has 30 direct files (> 25)',
+    '::error title=Flat directory::a/tests has 26 direct files (> 25)',
   ]);
-  assert.deepEqual(
-    flatReportAnnotations({ threshold: 25, rows: [], warnings: ['50% done\nnext'] }),
-    ['::warning title=Layout allowlist::50%25 done%0Anext']
-  );
+  assert.deepEqual(flatReportAnnotations({ threshold: 25, rows: [], errors: ['50% done\nnext'] }), [
+    '::error title=Layout allowlist::50%25 done%0Anext',
+  ]);
   const many = flatDirectoryReport(
     Array.from({ length: 12 }, (_, i) => filesIn(`p${i}/src`, 26)).flat()
   );
@@ -292,16 +303,21 @@ test('flat report: format and annotations', () => {
   assert.match(annotations[10], /12 directories over 25 direct files; 2 more/);
 });
 
-test('flat report rows never change the errors of checkLayout', () => {
-  const tree = [...files, ...filesIn('a/src/flat', 40)];
-  assert.ok(flatDirectoryReport(tree).rows.length > 0);
-  assert.deepEqual(checkLayout(tree, rules).errors, []);
-});
+for (const area of ['src', 'tests']) {
+  test(`checkLayout enforces the direct file limit under ${area}`, () => {
+    const path = `a/${area}/flat`;
+    assert.deepEqual(checkLayout(filesIn(path, 25), mirrorRules).errors, []);
+    const tree = filesIn(path, 26);
+    assert.deepEqual(checkLayout(tree, mirrorRules).errors, [`${path} has 26 direct files (> 25)`]);
+    const flatDirectoryExceptions = [{ path, reason: 'registry' }];
+    assert.deepEqual(checkLayout(tree, { ...mirrorRules, flatDirectoryExceptions }).errors, []);
+  });
+}
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 
 /** Run the CLI in a throwaway git repository holding `tree` and `allowlist`. */
-function runCli(tree, allowlist, githubActions = '') {
+function runCli(tree, allowlist, githubActions = '', ...args) {
   const root = mkdtempSync(join(tmpdir(), 'check-layout-'));
   try {
     mkdirSync(join(root, 'tools/test'), { recursive: true });
@@ -315,7 +331,7 @@ function runCli(tree, allowlist, githubActions = '') {
     execFileSync('git', ['init', '-q'], { cwd: root });
     execFileSync('git', ['add', '-A'], { cwd: root });
     const env = { ...process.env, GITHUB_ACTIONS: githubActions };
-    return spawnSync(process.execPath, ['tools/test/check-layout.mjs'], {
+    return spawnSync(process.execPath, ['tools/test/check-layout.mjs', ...args], {
       cwd: root,
       encoding: 'utf8',
       env,
@@ -325,32 +341,40 @@ function runCli(tree, allowlist, githubActions = '') {
   }
 }
 
-test('CLI: flat directories warn with exit code 0; a new duplicate still fails', () => {
-  const allowlist = {
-    forbiddenPaths: {},
-    accepted: {},
-    baseline: {},
-    flatDirectoryExceptions: [{ path: 'a/src/gone', reason: 'r' }],
-  };
-  const flat = runCli([...filesIn('a/src/flat', 26), 'a/tests/flat/x.ts'], allowlist);
-  assert.equal(flat.status, 0, flat.stderr);
-  assert.equal(flat.stderr, '');
-  assert.match(flat.stdout, /src\/tests mirror pairs accepted automatically/);
-  assert.match(flat.stdout, /^WARN\t26\tsrc\ta\ta\/src\/flat$/m);
-  assert.match(flat.stdout, /^WARN flatDirectoryExceptions: a\/src\/gone: stale/m);
-  assert.doesNotMatch(flat.stdout, /::warning/);
-  const annotated = runCli(filesIn('a/src/flat', 26), allowlist, 'true');
-  assert.equal(annotated.status, 0, annotated.stderr);
-  assert.match(annotated.stdout, /^::warning title=Flat directory::a\/src\/flat has 26/m);
+test('CLI: an oversized directory fails unless excepted or in report mode', () => {
+  const tree = [...filesIn('a/src/flat', 26), 'a/tests/flat/x.ts'];
+  const flat = runCli(tree, mirrorRules);
+  assert.equal(flat.status, 1);
+  assert.match(flat.stderr, /a\/src\/flat has 26 direct files/);
+  assert.match(flat.stdout, /^ERROR\t26\tsrc\ta\ta\/src\/flat$/m);
+  assert.doesNotMatch(flat.stdout, /::error/);
+  const report = runCli(tree, mirrorRules, 'true', '--report');
+  assert.equal(report.status, 0, report.stderr);
+  assert.match(report.stdout, /^mirror\tflat/m);
+  assert.match(report.stdout, /^::error title=Flat directory::a\/src\/flat has 26/m);
+  assert.match(report.stdout, /1 unexcepted/);
+  const allowed = runCli(tree, {
+    ...mirrorRules,
+    flatDirectoryExceptions: [{ path: 'a/src/flat', reason: 'registry' }],
+  });
+  assert.equal(allowed.status, 0, allowed.stderr);
+  assert.match(allowed.stdout, /0 unexcepted, 1 excepted/);
+});
 
-  const duplicate = runCli(['a/src/x/a.ts', 'b/tests/x/a.ts'], allowlist);
+test('CLI: invalid or stale exceptions fail even without oversized directories', () => {
+  for (const flatDirectoryExceptions of [null, 7, [{}], [{ path: 'a/src/gone', reason: 'r' }]]) {
+    const invalid = { ...mirrorRules, flatDirectoryExceptions };
+    assert.equal(checkLayout([], invalid).errors.length, 1);
+    const result = runCli([], invalid, 'true');
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /^::error title=Layout allowlist::flatDirectoryExceptions:/m);
+  }
+});
+
+test('CLI: a new duplicate fails', () => {
+  const duplicate = runCli(['a/src/x/a.ts', 'b/tests/x/a.ts'], mirrorRules);
   assert.equal(duplicate.status, 1);
   assert.match(duplicate.stderr, /New duplicate "x": a\/src\/x, b\/tests\/x/);
-
-  // A malformed exceptions table only warns.
-  const broken = runCli(filesIn('a/src/flat', 26), { ...allowlist, flatDirectoryExceptions: 7 });
-  assert.equal(broken.status, 0, broken.stderr);
-  assert.match(broken.stdout, /^WARN flatDirectoryExceptions: must be an array$/m);
 });
 
 test('the real allowlist is valid, and its flat-directory exceptions are well formed', () => {
@@ -361,6 +385,7 @@ test('the real allowlist is valid, and its flat-directory exceptions are well fo
     'flatDirectoryExceptions',
     'forbiddenPaths',
   ]);
+  assert.deepEqual(allowlist.baseline, {});
   assert.ok(Array.isArray(allowlist.flatDirectoryExceptions));
   for (const exception of allowlist.flatDirectoryExceptions) {
     assert.deepEqual(

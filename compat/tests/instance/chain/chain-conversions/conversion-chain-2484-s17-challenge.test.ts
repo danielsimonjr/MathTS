@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as mathjs from 'mathjs';
-import { all, create } from '../../../src/index.js';
+import { all, create } from '../../../../src/index.js';
 
 // Slice 17 challenge F1 (Refs #2484, Refs #1855): chain `index` takes no
 // arguments in the mathjs 15.3.0 declaration, and both runtimes throw when
