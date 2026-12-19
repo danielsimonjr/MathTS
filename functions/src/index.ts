@@ -24,8 +24,7 @@ export * from './signal/index.js';
 export * from './special/index.js';
 export * from './statistics/index.js';
 
-// Composite modules built on factory-made functions (stats, linalg extras,
-// optimizers, clustering, filter design, numpy.fft-style helpers).
+// Composite statistics and matrix operations.
 export * from './composite/index.js';
 
 // CAS barrel — its own layer rather than part of `typed/index.js` so the module

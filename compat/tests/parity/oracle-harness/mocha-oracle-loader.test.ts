@@ -18,13 +18,13 @@ import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { realNode } from '../../helpers/real-node.js';
 
 const compatRoot = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const scripts = join(compatRoot, 'scripts', 'oracle');
 const distIndex = join(compatRoot, 'dist/index.js');
-const register = join(scripts, 'mocha-oracle-register.mjs');
+const register = pathToFileURL(join(scripts, 'mocha-oracle-register.mjs')).href;
 const suiteRunner = join(scripts, 'run-mocha-suite.mjs');
 const MARK = '[mathjs internal, not applicable to compat]';
 
@@ -203,7 +203,7 @@ import { createE, createTau } from '../src/constants.js';
 import { createBigNumberClass } from '../src/type/bignumber/BigNumber.js';
 import { createComplexClass } from '../src/type/complex/Complex.js';
 import { embeddedDocs } from '../src/expression/embeddedDocs/embeddedDocs.js';
-import * as compat from ${JSON.stringify(distIndex)};
+import * as compat from ${JSON.stringify(pathToFileURL(distIndex).href)};
 
 const dependencies = {
   config: { number: 'number', precision: 64, relTol: 1e-12 },
@@ -254,7 +254,7 @@ import * as mapModule from '../src/utils/map.js';
 import * as objectModule from '../src/utils/object.js';
 import * as numberModule from '../src/utils/number.js';
 import { factory, sortFactories, isFactory } from '../src/utils/factory.js';
-import * as compat from ${JSON.stringify(distIndex)};
+import * as compat from ${JSON.stringify(pathToFileURL(distIndex).href)};
 
 const message = (fn) => {
   try {

@@ -143,3 +143,20 @@ export type {
   LMOptions,
   NelderMeadOptions,
 } from './optimizers/local-optimizers.js';
+
+export {
+  tril,
+  triu,
+  vander,
+  toeplitz,
+  circulant,
+  companion,
+  logdet,
+  laplacianMatrix,
+  generalizedEig,
+  qz,
+} from './linalg-extra.js';
+
+export { orth } from './linalg-svd-extra.js';
+
+export type { OrthOptions } from './linalg-svd-extra.js';

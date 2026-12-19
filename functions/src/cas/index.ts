@@ -1,7 +1,7 @@
 /**
  * Computer-algebra barrel of `@danielsimonjr/mathts-functions` (#2682).
  *
- * The CAS sits above the expression evaluator (`factories/evaluate.ts`), which
+ * The CAS sits above the expression evaluator (`support/evaluate.ts`), which
  * itself reads the `typed/` barrel, so it is its own layer: `cas/` may import
  * domain modules, `typed/`, `factories/` and `shared/`. No other layer may import
  * `cas/` (checker rule `layerImportsCas`). The polynomial leaves that `typed/`
@@ -17,7 +17,7 @@ export * from './symbolic-core/symbolic.js';
 export { symbolicIntegral } from './integration/symbolic-integral.js';
 
 // First-order uncertainty propagation: it evaluates expressions with the
-// evaluator (`factories/evaluate.ts`) and differentiates them symbolically, so it
+// evaluator (`support/evaluate.ts`) and differentiates them symbolically, so it
 // belongs to the CAS layer.
 export {
   propagateUncertainty,

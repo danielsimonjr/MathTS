@@ -1,5 +1,5 @@
 import { mathTyped, type Fraction } from '@danielsimonjr/mathts-core';
-import { fractionsOf, integerDigitsBigInt } from '../exact/integers.js';
+import { fractionsOf, integerDigitsBigInt } from '../../combinatorics/integers.js';
 import { exactIntegerPair } from './helpers.js';
 
 // =============================================================================

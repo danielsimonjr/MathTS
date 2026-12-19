@@ -6,7 +6,7 @@
  * sampled test reads it as the zero polynomial. The helpers here read the tree itself.
  */
 
-import { parse, evaluate } from '../../factories/evaluate.js';
+import { parse, evaluate } from '../../support/evaluate.js';
 import {
   MAX_POLYNOMIAL_DEGREE,
   PolynomialDegreeError,

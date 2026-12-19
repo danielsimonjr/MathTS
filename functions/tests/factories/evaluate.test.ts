@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluate, compileExpr, parse } from '../../src/factories/evaluate.js';
+import { evaluate, compileExpr, parse } from '../../src/support/evaluate.js';
 
 describe('evaluate()', () => {
   describe('arithmetic operators', () => {

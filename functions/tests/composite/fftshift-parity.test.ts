@@ -14,12 +14,14 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
+  rfft,
+  irfft,
   fftshift as fftshiftPublic,
   ifftshift as ifftshiftPublic,
-} from '../../src/composite/fft-helpers.js';
+} from '../../src/signal/fft-helpers.js';
 import {
-  fftshift as fftshiftGeneric,
-  ifftshift as ifftshiftGeneric,
+  fftshiftVector as fftshiftGeneric,
+  ifftshiftVector as ifftshiftGeneric,
 } from '../../src/signal/transforms/fft.js';
 
 // Shared corpus: even and odd lengths (the floor/ceil split only matters for odd
@@ -64,4 +66,9 @@ describe('fftshift/ifftshift — public number[] surface ≡ generic <T> surface
     expect(ifftshiftPublic([0, 1, 2, 3, 4])).toEqual([2, 3, 4, 0, 1]);
     expect(ifftshiftPublic([3, 4, 0, 1, 2])).toEqual([0, 1, 2, 3, 4]);
   });
+});
+
+it('round trips a real signal without loading the package root', () => {
+  const { re, im } = rfft([1, 0, 0, 0]);
+  expect(irfft({ re, im }, 4)).toEqual([1, 0, 0, 0]);
 });

@@ -1,7 +1,7 @@
 /**
  * Peak detection/width analysis, cross-spectral density + coherence, short-time
  * Fourier transform (+ inverse) — vs `scipy.signal`. Anti-aliased `decimate`
- * lives in `../../composite/signal-filter-extra.ts`, because its `filtfilt`
+ * lives in `../signal-filter-extra.ts`, because its `filtfilt`
  * reaches the factory `inv`.
  *
  * Reuses the package's own object-array FFT (`fft`/`ifft`/`ifftReal` from

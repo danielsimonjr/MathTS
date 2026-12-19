@@ -291,7 +291,7 @@ export {
   combinationsWithRep as typedCombinationsWithRep,
   multinomial as typedMultinomial,
   permutations as typedPermutations,
-} from '../typed/probability.js';
+} from '../combinatorics/counts.js';
 export { createLgamma, createCompatLgamma } from '../probability/lgamma.js';
 export { createPickRandom } from '../probability/pickRandom.js';
 export { createRandom } from '../probability/random.js';
@@ -515,3 +515,5 @@ export {
   createSumTransform,
   createVarianceTransform,
 } from '@danielsimonjr/mathts-expression';
+
+export { expressionTransforms } from './transform-registry.js';

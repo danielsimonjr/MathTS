@@ -160,3 +160,31 @@ export {
   mutualInformation,
   ecdf,
 } from './association/distances.js';
+
+export {
+  gmean,
+  hmean,
+  iqr,
+  sem,
+  zscore,
+  spearman,
+  kendallTau,
+  linregress,
+  pearsonr,
+  spearmanr,
+  kendalltau,
+  kendallTauTest,
+  ptp,
+  variation,
+  trimmedMean,
+  describe,
+  histogram,
+} from './descriptive-stats.js';
+
+export type {
+  LinRegressResult,
+  CorrelationTestResult,
+  KendallTauTestResult,
+  DescribeResult,
+  HistogramResult,
+} from './descriptive-stats.js';

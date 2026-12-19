@@ -25,7 +25,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { NoClosedFormError } from '../../../src/cas/symbolic-core/no-closed-form.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';
-import { parse, evaluate } from '../../../src/factories/evaluate.js';
+import { parse, evaluate } from '../../../src/support/evaluate.js';
 import { derivative } from '../../../src/factories/index.js';
 import {
   integrate,

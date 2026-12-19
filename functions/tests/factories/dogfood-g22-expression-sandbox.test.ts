@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { evaluate, parse, compileExpr } from '../../src/factories/evaluate.js';
+import { evaluate, parse, compileExpr } from '../../src/support/evaluate.js';
 import { evaluate as evaluateSubpath } from '../../src/subpath-evaluate.js';
 
 describe('G22 dogfood — expression lexer, sandbox, overflow', () => {

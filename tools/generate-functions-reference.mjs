@@ -68,6 +68,28 @@ const code = (arr) =>
   fmt(arr)
     .map((n) => `\`${n}\``)
     .join('\n');
+/** Follow local star exports. Explicit root selections take precedence over stars. */
+function functionLayers() {
+  const layers = new Map();
+  function collect(file, layer) {
+    const source = stripComments(readFileSync(file, 'utf8'));
+    for (const match of source.matchAll(/export\s+\*\s+from\s+['"](\.[^'"]+)\.js['"]/g)) {
+      collect(resolve(dirname(file), match[1] + '.ts'), layer ?? match[1].split('/')[1]);
+    }
+    if (layer) {
+      for (const name of runtimeExportNames(source)) layers.set(name, layer);
+    } else {
+      for (const [statement, owner] of source.matchAll(
+        /export\s*\{[^}]+\}\s*from\s*['"]\.\/([^/]+)\//g
+      )) {
+        for (const name of runtimeExportNames(statement)) layers.set(name, owner);
+      }
+    }
+  }
+  collect(join(packageDirForTarget('functions'), 'src/index.ts'));
+  return layers;
+}
+
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
 
 /**
@@ -371,6 +393,17 @@ function deriveDomains(docText, exportSet) {
 /** Build the generated BEGIN..END export-index block for one package's module object.
  *  `domains` (optional) = {order, map} to group callable functions by domain. */
 function buildIndexBlock(mod, pkg, domains) {
+  const layers = pkg === 'functions' ? functionLayers() : null;
+  const functions = (names) => {
+    if (!layers) return code(names);
+    return fmt(names)
+      .map((name) => {
+        const layer = layers.get(name);
+        if (!layer) throw new Error('No functions barrel for ' + name);
+        return `\`${name}\` (${layer})`;
+      })
+      .join('\n');
+  };
   // Category membership from any exported `typed<Category>` namespace objects
   // (functions groups its dispatchers this way; other packages have none).
   const memberCategory = new Map();
@@ -433,7 +466,7 @@ function buildIndexBlock(mod, pkg, domains) {
       ? [...domains.order, OTHER].filter((c) => byCategory.has(c))
       : [...byCategory.keys()].sort();
     for (const cat of cats) {
-      out += `**${cat}** (${byCategory.get(cat).length}):\n${code(byCategory.get(cat))}\n\n`;
+      out += `**${cat}** (${byCategory.get(cat).length}):\n${functions(byCategory.get(cat))}\n\n`;
     }
     if (uncategorizedFns.length) {
       out += `**Factory / uncategorized** (${uncategorizedFns.length}):\n${code(uncategorizedFns)}\n\n`;

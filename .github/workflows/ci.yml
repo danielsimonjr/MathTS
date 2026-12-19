@@ -209,6 +209,10 @@ jobs:
           bun run docs:deps
           bun run check:duplicates:fast
 
+      - name: Enforce functions layers
+        if: steps.changes.outputs.non_code != 'true'
+        run: bun run check:functions-layers
+
       - name: Docs export-index drift check
         id: docs_export_index
         if: steps.changes.outputs.non_code != 'true'

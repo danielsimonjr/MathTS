@@ -1,21 +1,20 @@
 /**
  * Steady-state initial conditions (`lfilterZi`) and zero-phase filtering (`filtfilt`).
- * They solve with the factory `inv`, so they sit in the composite layer; the filter
- * kernels they share live in `signal/filters/filter-design.ts`.
+ * They use the arithmetic inverse and the filter kernels in `signal/filters/filter-design.ts`.
  */
 import { isNumberRows } from '../shared/is.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { binaryVectorTransform, unaryVectorTransform } from '../shared/vector-transform.js';
 import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
-import { inv } from '../factories/index.js';
-import { companion } from './linalg-extra.js';
+import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
+import { companion } from '../numeric/linalg-extra.js';
 import {
   butter,
   filterTransform,
   lfilterState,
   padCoeffs,
   type Vec,
-} from '../signal/filters/filter-design.js';
+} from './filters/filter-design.js';
 
 /**
  * Steady-state initial conditions for `lfilter` so a constant input is unchanged at
@@ -34,7 +33,7 @@ function lfilterZiValue(b: Vec, a: Vec): number[] {
   const B = Array.from({ length: n - 1 }, (_, i) => bb[i + 1] - aa[i + 1] * bb[0]);
   let inverse: unknown;
   try {
-    inverse = inv(M);
+    inverse = arithmeticFactories.inverse(M);
   } catch {
     // (I − Aᵀ) is singular ⇔ the denominator has a root at z = 1 (a pure integrator /
     // marginally-stable filter); the steady state is undefined. Fail with a clear message

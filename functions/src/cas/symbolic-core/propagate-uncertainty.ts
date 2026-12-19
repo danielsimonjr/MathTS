@@ -44,7 +44,7 @@
 
 import { isUnit, type UnitInstance } from '@danielsimonjr/mathts-core';
 import { derivative } from '../../factories/index.js';
-import { evaluate } from '../../factories/evaluate.js';
+import { evaluate } from '../../support/evaluate.js';
 import type { createFineStructure } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** A scalar expression, or a black-box map of the same names. */

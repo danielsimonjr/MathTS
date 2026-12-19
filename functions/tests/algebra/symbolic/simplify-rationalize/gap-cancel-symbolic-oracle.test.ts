@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { cancel } from '../../../../src/index.js';
-import { evaluate } from '../../../../src/factories/evaluate.js';
+import { evaluate } from '../../../../src/support/evaluate.js';
 
 /**
  * Oracle: sympy.cancel(...) for each input (ground truth, computed
