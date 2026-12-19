@@ -205,8 +205,14 @@ function standInModule(path) {
  * @param {import('node:module').ResolveHookContext} context
  * @param {import('node:module').ResolveHook} nextResolve
  */
-export async function resolve(specifier, context, nextResolve) {
-  const res = await nextResolve(specifier, context);
+export function resolve(specifier, context, nextResolve) {
+  const result = nextResolve(specifier, context);
+  return result instanceof Promise
+    ? result.then((res) => redirect(res, context))
+    : redirect(result, context);
+}
+
+function redirect(res, context) {
   if (!res.url.startsWith(mathjsSrcUrl)) return res;
   const path = `/src/${res.url.slice(mathjsSrcUrl.length)}`;
   if (COMPAT_REDIRECTS.includes(path)) {
@@ -237,8 +243,14 @@ export async function resolve(specifier, context, nextResolve) {
  * In the arithmetic manifest, replace only the pinned declaration of the function under test.
  * Helpers and calls on configured instances keep their original bindings.
  */
-export async function load(url, context, nextLoad) {
-  const result = await nextLoad(url, context);
+export function load(url, context, nextLoad) {
+  const result = nextLoad(url, context);
+  return result instanceof Promise
+    ? result.then((source) => patchBindings(url, source))
+    : patchBindings(url, result);
+}
+
+function patchBindings(url, result) {
   const witnessName = witnessFiles.get(url);
   const name = namedBindings.get(url) ?? witnessName;
   if (!name) return result;
