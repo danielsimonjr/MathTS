@@ -15,6 +15,7 @@ import type {
   CompatRangeNode,
   CompatSymbolNode,
   ConstantValue,
+  CompatParser,
   MathNode,
   OperatorNodeMap,
   OperatorNodeFn,
@@ -38,7 +39,6 @@ import type { mathTyped } from '@danielsimonjr/mathts-core';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import mathjsDocs1530 from '../help/compat-embedded-docs.js';
-import { parser as functionsParser } from '@danielsimonjr/mathts-functions';
 import { createChain } from '../instance/chain-create.js';
 import { createCompatInstance, all, type MathInstance } from '../instance/instance-core.js';
 import type { BoundInstanceConfig } from '../types/compat-types.js';
@@ -146,8 +146,6 @@ const defaultParse: MathInstance['parse'] = /* #__PURE__ */ new Proxy(mathFuncti
   apply: (_target, receiver, args) =>
     Reflect.apply(getDefaultInstance().parse as (...args: unknown[]) => unknown, receiver, args),
 }) as MathInstance['parse'];
-
-type CompatParser = ReturnType<typeof functionsParser>;
 
 /** Stateful MathJS expression parser returned by parser() and new Parser(). */
 export type Parser = CompatParser;

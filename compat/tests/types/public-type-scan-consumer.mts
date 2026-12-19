@@ -260,3 +260,20 @@ const quoted = math.evaluate("'f(x) = 1'");
 export const quotedNeedsNarrowing: unknown extends typeof quoted ? true : false = true;
 export const rowSum: Matrix<number> = math.sum(math.matrix<1 | 2>([[1, 2]]), 0);
 export const logarithm: number = math.chain(1).log(2).done();
+const scope: MathScope = { a: 3 };
+math.evaluate('f(x) = x ^ a', scope);
+export const fromScope: unknown = scope.f(2);
+const numericScope: MathScope<number> = { a: 3 };
+// @ts-expect-error Explicit numeric bindings are not callable.
+numericScope.a(2);
+const parser = math.parser();
+parser.evaluate('f(x,y) = x^y');
+export const fromParser: unknown = parser.get('f')(3, 3);
+
+const cube = [[[1, 2]], [[3, 4]]];
+const deviation = math.std(cube, 0);
+const variance = math.variance(cube, 2, 'biased');
+type Dispersion = MathNumericType | MathArray<MathNumericType>;
+type MatchesDispersion<T> = [T, Dispersion] extends [Dispersion, T] ? true : false;
+export const deviationMatches: MatchesDispersion<typeof deviation> = true;
+export const varianceMatches: MatchesDispersion<typeof variance> = true;

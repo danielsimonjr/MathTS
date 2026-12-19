@@ -6,7 +6,7 @@
 import { setFunctionMetadata } from '../function-metadata.js';
 import { toMathjsError } from '../errors/error-mapping.js';
 import { callbackTyped, typedElementCallback } from '../errors/matrix-callback-errors.js';
-import { isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
+import { DimensionError, isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
   clone,
@@ -370,6 +370,22 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     'columnList',
     'multiply',
   ]);
+  const diagonal = wrapperProto.diagonal as (offset?: unknown) => CompatStorageMatrix;
+  wrapperProto.diagonal = function (this: CompatStorageMatrix, offset: unknown = 0) {
+    const result = diagonal.call(this, offset);
+    if (result._size[0] === 0) {
+      const [rows, columns] = this._size;
+      const k = Number(offset);
+      const extent = Math.min(rows - Math.max(0, -k), columns - Math.max(0, k));
+      if (extent < 0) throw toMathjsError(new DimensionError(0, extent));
+    }
+    return result;
+  };
+  const columns = wrapperProto.columnList as () => unknown;
+  wrapperProto.columnList = function (this: CompatStorageMatrix) {
+    if (this._size.length !== 2) throw new TypeError('Rows can only be returned for a 2D matrix.');
+    return columns.call(this);
+  };
   const originalSubset = nativeProto.subset as (
     index: unknown,
     replacement?: unknown,
@@ -403,7 +419,13 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     const legacy = () => (mathtsConfig() as { legacySubset?: boolean }).legacySubset === true;
     const matrixFromScalar = (value: unknown): unknown =>
       Reflect.construct(Native, [[value]]) as CompatStorageMatrix;
-    const invoke = (i: unknown, r?: unknown, d?: unknown) => originalSubset.call(this, i, r, d);
+    const invoke = (i: unknown, r?: unknown, d?: unknown) => {
+      try {
+        return originalSubset.call(this, i, r, d);
+      } catch (error) {
+        throw toMathjsError(error);
+      }
+    };
     if (arguments.length === 1) {
       const result = forwardSubsetArgs(invoke, index);
       const legacyOn = legacy();

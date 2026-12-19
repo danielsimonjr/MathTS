@@ -23,7 +23,10 @@ import { instanceSymbols } from '../instance/instance-symbols.js';
 import { setFunctionMetadata } from '../function-metadata.js';
 import { runWithMathjsErrors, withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { keepSurface } from '../parity/parity-g02.js';
-import { getSubsetWithMathjsSignatures } from '../matrix/compat-subset-signatures.js';
+import {
+  validateScalarSubset,
+  getSubsetWithMathjsSignatures,
+} from '../matrix/compat-subset-signatures.js';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
 
 function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
@@ -85,6 +88,7 @@ const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ (() => {
   const subset = withNamedTypedErrors(mathFunctions.subset) as (...args: unknown[]) => unknown;
   const invoke = (...args: unknown[]): unknown => {
     if (typeof args[0] === 'boolean') args[0] = String(args[0]);
+    validateScalarSubset(args);
     return subset(...args);
   };
   return typedBoundary(
