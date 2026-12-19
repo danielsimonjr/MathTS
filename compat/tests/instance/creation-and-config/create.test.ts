@@ -1,3 +1,4 @@
+import { requireMembers, runtimeRecord } from '../../helpers/runtime-surface.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as oracle from 'mathjs';
 import { describe, it, expect } from 'vitest';
@@ -23,9 +24,9 @@ describe('compat create(all)', () => {
   });
 
   it('create() with no arguments is the bare instance of mathjs (#1853)', () => {
-    const math = create() as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create());
     // The mathjs declarations require the factories; at run time `create()` is the bare instance.
-    const expected = oracle.create(undefined as never) as unknown as Record<string, unknown>;
+    const expected = runtimeRecord(Reflect.apply(oracle.create, oracle, [undefined]));
     expect(Object.keys(math).sort()).toEqual(Object.keys(expected).sort());
     expect(typeof math.det).toBe(typeof expected.det);
   });
@@ -58,15 +59,15 @@ describe('compat create(all)', () => {
 
 describe('compat create(all) lazy wrapping', () => {
   it('a frozen instance still calls its functions (wrapper served from the closure)', () => {
-    const math = Object.freeze(create(all)) as unknown as {
+    const math = requireMembers<{
       add: (a: number, b: number) => number;
-    };
+    }>(Object.freeze(create(all)), 'add');
     expect(math.add(1, 2)).toBe(3);
     expect(math.add).toBe(math.add);
   });
 
   it('memoizes wrappers: math.add === math.add and stays stable across reads', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     const first = math.add;
     expect(typeof first).toBe('function');
     expect(math.add).toBe(first);
@@ -75,13 +76,13 @@ describe('compat create(all) lazy wrapping', () => {
   });
 
   it('keeps wrappers per-instance (not shared between instances)', () => {
-    const a = create(all) as unknown as Record<string, unknown>;
-    const b = create(all) as unknown as Record<string, unknown>;
+    const a = runtimeRecord(create(all));
+    const b = runtimeRecord(create(all));
     expect(a.add).not.toBe(b.add);
   });
 
   it('for…in lists the whole surface except the internal names (#1216), unchanged by accessing members', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     const names = (): string[] => {
       const out: string[] = [];
       for (const key in math) out.push(key);
@@ -106,7 +107,7 @@ describe('compat create(all) lazy wrapping', () => {
   });
 
   it('Object.keys lists exactly the mathjs-parity names, unchanged by access (#1200)', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     const parity = mathjsNames;
     const own = Object.keys(math);
     for (const key of own) expect(parity.has(key)).toBe(true);
@@ -118,7 +119,7 @@ describe('compat create(all) lazy wrapping', () => {
   });
 
   it('members are enumerable and remain assignable, own and inherited', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     expect(Object.prototype.propertyIsEnumerable.call(math, 'add')).toBe(true);
     const custom = () => 'custom';
     math.add = custom;
@@ -132,7 +133,7 @@ describe('compat create(all) lazy wrapping', () => {
   });
 
   it('spread of an instance copies the own keys only: the mathjs-parity names', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     const spread = Object.keys({ ...math });
     const parity = mathjsNames;
     expect(spread.length).toBeGreaterThan(300);
@@ -141,10 +142,12 @@ describe('compat create(all) lazy wrapping', () => {
   });
 
   it('chain and evaluate reach an inherited name', () => {
-    const math = create(all) as unknown as Record<string, unknown> & {
-      chain: (v: unknown) => Record<string, () => { done: () => unknown }>;
-      evaluate: (expr: string) => unknown;
-    };
+    const math = requireMembers<
+      Record<string, unknown> & {
+        chain: (v: unknown) => Record<string, () => { done: () => unknown }>;
+        evaluate: (expr: string) => unknown;
+      }
+    >(create(all), 'chain', 'evaluate');
     expect(Object.hasOwn(math, 'besselJ0')).toBe(false);
     expect(math.evaluate('besselJ0(0)')).toBe(1);
     expect(math.chain(0).besselJ0().done()).toBe(1);
@@ -177,7 +180,7 @@ describe('compat create(m) and import with inherited names (#1200)', () => {
 
   for (const name of ['sin', 'integrate']) {
     it(`a factory import of ${name} without override throws "already exists"`, () => {
-      const math = create(all) as unknown as Importing;
+      const math = requireMembers<Importing>(create(all), 'import');
       expect(Object.hasOwn(math, name)).toBe(name === 'sin');
       expect(() => {
         math.import([factoryFor(name)]);
@@ -186,7 +189,7 @@ describe('compat create(m) and import with inherited names (#1200)', () => {
     });
 
     it(`a factory import of ${name} with override replaces it`, () => {
-      const math = create(all) as unknown as Importing;
+      const math = requireMembers<Importing>(create(all), 'import');
       math.import([factoryFor(name)], { override: true });
       expect((math[name] as () => unknown)()).toBe('imported');
     });
@@ -198,7 +201,7 @@ describe('compat instance integrity levels (#1223)', () => {
   const custom = (): string => 'custom';
   for (const lock of ['seal', 'preventExtensions'] as const) {
     it(`Object.${lock}: assignment of an own and an inherited name reads back`, () => {
-      const math = Object[lock](create(all)) as unknown as Record<string, unknown>;
+      const math = runtimeRecord(Object[lock](create(all)));
       expect(Object.hasOwn(math, 'add')).toBe(true);
       expect(Object.hasOwn(math, 'besselJ0')).toBe(false);
       math.add = custom;
@@ -210,7 +213,7 @@ describe('compat instance integrity levels (#1223)', () => {
   }
 
   it('Object.freeze: assignment of an own and an inherited name throws', () => {
-    const math = Object.freeze(create(all)) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(Object.freeze(create(all)));
     const add = math.add;
     const besselJ0 = math.besselJ0;
     expect(() => {
@@ -226,7 +229,7 @@ describe('compat instance integrity levels (#1223)', () => {
 
 describe('compat inherited names through a derived object (#1223)', () => {
   it('an assignment through an object that inherits from the instance defines an own key there', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
+    const math = runtimeRecord(create(all));
     const derived = Object.create(math) as Record<string, unknown>;
     const before = math.besselJ0;
     const custom = (): string => 'custom';

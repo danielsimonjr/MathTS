@@ -1,3 +1,4 @@
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
@@ -20,8 +21,8 @@ const NON_FINITE_PARTS = [NaN, Infinity, -Infinity, 0, 1, -1, 1e300];
 
 function pair(): { mj: L; compat: L } {
   return {
-    mj: create(all, {}) as unknown as L,
-    compat: createCompat(compatAll, {}) as unknown as L,
+    mj: requireMembers<L>(create(all, {}), 'complex'),
+    compat: requireMembers<L>(createCompat(compatAll, {}), 'complex'),
   };
 }
 

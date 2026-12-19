@@ -21,6 +21,7 @@
  * typed-function dispatch error, and operators applied to a Unit, a Complex or a Matrix
  * of another shape, where the called function (not the expression machinery) differs.
  */
+import { requireMembers, runtimeFunction, runtimeRecord } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -99,10 +100,13 @@ interface Lib {
 
 const SURFACES: Record<'instance' | 'named', { oracle: Lib; subject: Lib }> = {
   instance: {
-    oracle: mathjs.create(mathjs.all) as unknown as Lib,
-    subject: compat.create(compat.all) as unknown as Lib,
+    oracle: requireMembers<Lib>(mathjs.create(mathjs.all), 'parse', 'evaluate', 'compile'),
+    subject: requireMembers<Lib>(compat.create(compat.all), 'parse', 'evaluate', 'compile'),
   },
-  named: { oracle: mathjs as unknown as Lib, subject: compat as unknown as Lib },
+  named: {
+    oracle: requireMembers<Lib>(mathjs, 'parse', 'evaluate', 'compile'),
+    subject: requireMembers<Lib>(compat, 'parse', 'evaluate', 'compile'),
+  },
 };
 const surfaceNames = Object.keys(SURFACES) as (keyof typeof SURFACES)[];
 
@@ -134,7 +138,7 @@ function exactError(error: unknown): string {
   const own: Record<string, unknown> = {};
   for (const key of Object.getOwnPropertyNames(error).sort()) {
     if (ENGINE_ERROR_FIELDS.has(key)) continue;
-    own[key] = (error as unknown as Record<string, unknown>)[key];
+    own[key] = runtimeRecord(error)[key];
   }
   const plain = PLAIN_ERROR_PROTOTYPES.includes(Object.getPrototypeOf(error) as object);
   return `THROW ${error.constructor.name}|plain=${plain}|${error.name}|${error.message}|${JSON.stringify(own)}`;
@@ -161,7 +165,7 @@ function evaluationError(error: unknown): string {
     if (typed) return `THROW TypeError typed-dispatch: ${typed[1]} in ${typed[2]}`;
   }
   if (error instanceof Error && (error.name === 'IndexError' || error.name === 'DimensionError')) {
-    const data = error as unknown as Record<string, unknown>;
+    const data = runtimeRecord(error);
     const fields = ['index', 'min', 'max', 'actual', 'expected', 'relation']
       .filter((field) => field in data)
       .map((field) => `${field}=${JSON.stringify(data[field])}`);
@@ -673,8 +677,7 @@ function constructorCases(lib: Lib): Cases {
           value,
         ].join(' | ');
       };
-      cases[`${name}() without new #${i}`] = () =>
-        (NodeClass as unknown as (...a: unknown[]) => unknown)(...args);
+      cases[`${name}() without new #${i}`] = () => runtimeFunction(NodeClass)(...args);
     });
     cases[`${name} statics`] = () =>
       [
@@ -691,7 +694,7 @@ function constructorCases(lib: Lib): Cases {
 /** The whole `parser()` API as one script; every step is one case. */
 function parserCases(lib: Lib): Cases {
   const parser = lib.parser();
-  const loose = parser as unknown as Record<string, unknown>;
+  const loose = runtimeRecord(parser);
   return {
     'own property names': () => Object.getOwnPropertyNames(parser).join(','),
     'enumerable keys': () => Object.keys(parser).join(','),
@@ -754,7 +757,7 @@ function parserCases(lib: Lib): Cases {
     clear: () => parser.clear(),
     'getAll after clear': () => parser.getAll(),
     'scope size after clear': () => (parser.scope as Map<string, unknown>).size,
-    'Parser() without new': () => (lib.Parser as unknown as () => unknown)(),
+    'Parser() without new': () => runtimeFunction(lib.Parser)(),
     'new Parser()': () => Object.getOwnPropertyNames(new lib.Parser()).join(','),
     'parser(1)': () => lib.parser(1),
     'parser({})': () => lib.parser({}),
@@ -815,9 +818,9 @@ function entryPointCases(lib: Lib): Cases {
     'compile("1", 2)': () => call('compile', '1', 2),
     'compile keys': () => Object.keys(lib.compile('1+1')).join(','),
     'compile(array)': () =>
-      (lib.compile(['1+1', 'x*2']) as unknown as CompiledLike[]).map((code) =>
-        code.evaluate({ x: 4 })
-      ),
+      arrayResult(lib.compile(['1+1', 'x*2']))
+        .map((item) => requireMembers<CompiledLike>(item, 'evaluate'))
+        .map((code) => code.evaluate({ x: 4 })),
     'compile(matrix)': () => lib.isMatrix(lib.compile(lib.matrix(['1+1']))),
     'compile(...).evaluate()': () => lib.compile('x = 5').evaluate(),
     'compile(...).evaluate(Map)': () => {
@@ -830,7 +833,7 @@ function entryPointCases(lib: Lib): Cases {
     'parse("1", {}, 3)': () => call('parse', '1', {}, 3),
     'parse(1)': () => call('parse', 1),
     'parse([1])': () => call('parse', [1]),
-    'parse(array)': () => (lib.parse(['1+1', 'x^2']) as unknown as NodeLike[]).map(String),
+    'parse(array)': () => arrayResult(lib.parse(['1+1', 'x^2'])).map(String),
     'parse(matrix)': () => lib.isMatrix(lib.parse(lib.matrix(['1+1']))),
     'parse statics': () =>
       Object.getOwnPropertyNames(lib.parse)
@@ -838,13 +841,18 @@ function entryPointCases(lib: Lib): Cases {
         .sort()
         .join(','),
     'parse.isAlpha': () => {
-      const parse = lib.parse as unknown as Record<string, (...chars: string[]) => boolean>;
+      const parse = requireMembers<{ isAlpha(...chars: string[]): boolean }>(lib.parse, 'isAlpha');
       return ['a', '_', '$', '1', '×', '÷', 'α', '²', ' ', '.']
         .map((char) => `${char}:${parse.isAlpha(char, '', '')}`)
         .join(' ');
     },
     'parse.isWhitespace / isDigit / isHexDigit / isDecimalMark': () => {
-      const parse = lib.parse as unknown as Record<string, (...args: unknown[]) => boolean>;
+      const parse = requireMembers<
+        Record<
+          'isWhitespace' | 'isDigit' | 'isHexDigit' | 'isDigitDot' | 'isDecimalMark',
+          (...args: unknown[]) => boolean
+        >
+      >(lib.parse, 'isWhitespace', 'isDigit', 'isHexDigit', 'isDigitDot', 'isDecimalMark');
       return [
         parse.isWhitespace(' ', 0),
         parse.isWhitespace('\n', 0),
@@ -1030,3 +1038,8 @@ describe('#1843 rows 1 and 6', () => {
     });
   }
 });
+
+function arrayResult(value: unknown): unknown[] {
+  if (!Array.isArray(value)) throw new TypeError('Expected an array');
+  return value;
+}

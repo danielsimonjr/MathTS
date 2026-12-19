@@ -3,6 +3,7 @@
  * The live oracle is mathjs 15.2.0 (13.2.3 and 14.x are high-severity
  * advisories). The expressions below were checked equal to mathjs 13.2.3.
  */
+import { requireMembers } from '../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all, type MathInstance } from '../../src/index.js';
 import { asin as Fasin } from '@danielsimonjr/mathts-functions';
@@ -19,7 +20,7 @@ type Scalars = {
   evaluate: (expr: string) => unknown;
 };
 
-const mj = mjCreate(mjAll) as unknown as MathInstance & Scalars;
+const mj = requireMembers<MathInstance & Scalars>(mjCreate(mjAll), 'complex', 'fraction');
 
 describe('G01 #728 compat asin delegates to functions', () => {
   it('matches mathjs default and functions asin(2)', () => {

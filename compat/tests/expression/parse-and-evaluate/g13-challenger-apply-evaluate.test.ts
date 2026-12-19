@@ -1,3 +1,4 @@
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
@@ -21,8 +22,8 @@ type Probe = {
   parse(expr: string): { evaluate(scope?: Record<string, unknown>): unknown };
 };
 
-const mj = createMathjs(mathjsAll, {}) as unknown as Probe;
-const mt = createCompat(compatAll, {}) as unknown as Probe;
+const mj = requireMembers<Probe>(createMathjs(mathjsAll, {}), 'evaluate', 'compile', 'parse');
+const mt = requireMembers<Probe>(createCompat(compatAll, {}), 'evaluate', 'compile', 'parse');
 
 /** Flatten any Matrix/array result to a plain array for a stable comparison. */
 const plain = (value: unknown): unknown =>

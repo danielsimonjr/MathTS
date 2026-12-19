@@ -13,6 +13,7 @@
  * - an assignment at a negative zero-based index (`y[0] = 1`) throws the IndexError of
  *   mathjs, with the bound of the axis for a scalar index and none otherwise.
  */
+import { requireMembers, runtimeRecord } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -35,7 +36,7 @@ function outcome(lib: Lib, run: () => unknown): string {
     return `${lib.typeOf(value)}:${lib.format(value)}`;
   } catch (error) {
     if (!(error instanceof Error)) return 'THROW ' + String(error);
-    const data = error as unknown as Record<string, unknown>;
+    const data = runtimeRecord(error);
     const fields = ['index', 'min', 'max']
       .filter((field) => field in data)
       .map((field) => `${field}=${String(data[field])}`);
@@ -43,8 +44,10 @@ function outcome(lib: Lib, run: () => unknown): string {
   }
 }
 
-const createOracle = (config?: object): Lib => mathjs.create(mathjs.all, config) as unknown as Lib;
-const createSubject = (config?: object): Lib => compat.create(compat.all, config) as unknown as Lib;
+const createOracle = (config?: object): Lib =>
+  requireMembers<Lib>(mathjs.create(mathjs.all, config), 'evaluate', 'typeOf', 'format');
+const createSubject = (config?: object): Lib =>
+  requireMembers<Lib>(compat.create(compat.all, config), 'evaluate', 'typeOf', 'format');
 
 describe('#1786 evaluate under number: Fraction', () => {
   const oracle = createOracle({ number: 'Fraction' });
@@ -97,7 +100,11 @@ describe('#1786 evaluate under number: Fraction', () => {
 describe('#1786 sqrt keeps its typed surface', () => {
   const surfaces: [string, Lib, Lib][] = [
     ['instance', createOracle(), createSubject()],
-    ['named', mathjs as unknown as Lib, compat as unknown as Lib],
+    [
+      'named',
+      requireMembers<Lib>(mathjs, 'evaluate', 'typeOf', 'format'),
+      requireMembers<Lib>(compat, 'evaluate', 'typeOf', 'format'),
+    ],
   ];
   for (const [surface, oracle, subject] of surfaces) {
     it(`${surface}: map over strings with sqrt throws the mathjs callback error`, () => {

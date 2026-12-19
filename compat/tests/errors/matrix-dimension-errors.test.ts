@@ -1,3 +1,4 @@
+import { requireMembers, runtimeFunction } from '../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
@@ -21,13 +22,10 @@ it('projects ragged dense matrix errors from calls and individual signatures', (
   const full = compat.create(compat.all);
   const selected = compat.create(compat.matrixDependencies);
   const direct = compat.createMatrix(full as never);
-  const surfaces = [
-    compat.matrix,
-    full.matrix,
-    selected.matrix,
-    direct,
-  ] as unknown as MatrixDispatch[];
-  const oracle = mathjs.matrix as unknown as MatrixDispatch;
+  const surfaces = [compat.matrix, full.matrix, selected.matrix, direct].map((value) =>
+    requireMembers<MatrixDispatch>(value, 'signatures')
+  );
+  const oracle = runtimeFunction<MatrixDispatch>(mathjs.matrix);
   const ragged = [[1], [1, 2]];
 
   for (const [signature, args] of [

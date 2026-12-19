@@ -5,6 +5,7 @@
  * `simplifyCore` cost 2^depth on a left-nested sum or product. Every expected value here is read
  * from the oracle at run time.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compatNamed from '../../../src/index.js';
@@ -21,9 +22,27 @@ interface RationalizeApi {
   format(value: unknown): string;
 }
 
-const compatApi = math as unknown as RationalizeApi;
-const compatNamedApi = compatNamed as unknown as RationalizeApi;
-const oracleApi = oracle as unknown as RationalizeApi;
+const compatApi = requireMembers<RationalizeApi>(
+  math,
+  'rationalize',
+  'parse',
+  'simplifyCore',
+  'format'
+);
+const compatNamedApi = requireMembers<RationalizeApi>(
+  compatNamed,
+  'rationalize',
+  'parse',
+  'simplifyCore',
+  'format'
+);
+const oracleApi = requireMembers<RationalizeApi>(
+  oracle,
+  'rationalize',
+  'parse',
+  'simplifyCore',
+  'format'
+);
 
 interface DetailedResult {
   expression: unknown;
@@ -439,7 +458,13 @@ const SURFACES_1846: ReadonlyArray<{
   { name: 'named exports', oracle: oracleApi, compat: compatNamedApi },
   {
     name: 'create(all) instance',
-    oracle: oracle.create(oracle.all) as unknown as RationalizeApi,
+    oracle: requireMembers<RationalizeApi>(
+      oracle.create(oracle.all),
+      'rationalize',
+      'parse',
+      'simplifyCore',
+      'format'
+    ),
     compat: compatApi,
   },
 ];

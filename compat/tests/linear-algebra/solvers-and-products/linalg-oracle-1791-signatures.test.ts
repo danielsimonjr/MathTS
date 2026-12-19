@@ -7,6 +7,7 @@
  * matrices. The rendering and the comparison are in `helpers/linalg-oracle-1791.ts`; no
  * expected value is typed by hand.
  */
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import { expectParity, sweep, type Case, type Lib } from '../../helpers/linalg-oracle-1791.js';
 
@@ -369,7 +370,7 @@ function productCases(): Case[] {
 function divideCases(): Case[] {
   const cases: Case[] = [];
   const pattern = (m: Lib): unknown =>
-    new (m.SparseMatrix as unknown as new (data: object) => unknown)({
+    new (runtimeFunction<new (data: object) => unknown>(m.SparseMatrix))({
       index: [0, 1],
       ptr: [0, 1, 2],
       size: [2, 2],

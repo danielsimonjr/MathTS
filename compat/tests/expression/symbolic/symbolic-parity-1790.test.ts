@@ -9,6 +9,7 @@
  * functions of that instance. Every expected value below is read from the oracle at run time,
  * on the named exports and on a `create(all)` instance.
  */
+import { requireMembers } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../../src/index.js';
@@ -42,8 +43,8 @@ interface InstanceApi extends SymbolicApi {
   log(x: unknown, base?: unknown): unknown;
 }
 
-const oracleNamed = oracle as unknown as InstanceApi;
-const compatNamed = compat as unknown as InstanceApi;
+const oracleNamed = requireMembers<InstanceApi>(oracle, 'evaluate', 'matrix');
+const compatNamed = requireMembers<InstanceApi>(compat, 'evaluate', 'matrix');
 const oracleInstance = oracleNamed.create(oracleNamed.all);
 const compatInstance = compatNamed.create(compatNamed.all);
 
@@ -376,7 +377,8 @@ describe('#1790 inputs of the mathjs unit tests', () => {
       ConstantNode: new (value: unknown) => unknown;
       SymbolNode: new (name: string) => unknown;
     }
-    const classes = (api: InstanceApi): NodeClasses => api as unknown as NodeClasses;
+    const classes = (api: InstanceApi): NodeClasses =>
+      requireMembers<NodeClasses>(api, 'ConstantNode');
     expectParity('a function assignment in a sum', (api) =>
       api.derivative(
         new (classes(api).OperatorNode)('+', 'add', [api.parse('5x'), api.parse('f(x) = x + 2')]),
@@ -494,8 +496,8 @@ describe('#1790 errors and argument forms', () => {
         'symbolicEqual',
         'leafCount',
       ] as const) {
-        const expected = surface.oracle[name] as unknown as Typed;
-        const actual = surface.compat[name] as unknown as Typed;
+        const expected = requireMembers<Typed>(surface.oracle[name], 'signatures', 'name');
+        const actual = requireMembers<Typed>(surface.compat[name], 'signatures', 'name');
         expect(Object.keys(actual.signatures), `${name} [${surface.name}]`).toEqual(
           Object.keys(expected.signatures)
         );
@@ -545,7 +547,10 @@ describe('#1790 errors and argument forms', () => {
     };
     for (const surface of [
       ...SURFACES,
-      { compat: compat.default as unknown as InstanceApi, oracle: oracleNamed },
+      {
+        compat: requireMembers<InstanceApi>(compat.default, 'evaluate', 'matrix'),
+        oracle: oracleNamed,
+      },
       { compat: selected(compatNamed), oracle: selected(oracleNamed) },
     ]) {
       expect(run(surface.compat, compatNamed.create(compatNamed.all))).toEqual(

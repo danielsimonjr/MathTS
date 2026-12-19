@@ -1,3 +1,4 @@
+import { requireMembers, runtimeRecord } from '../../helpers/runtime-surface.js';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
@@ -54,7 +55,9 @@ it('matches the MathJS named functions over the argument pool', () => {
 }, 600_000);
 
 it('returns MathJS values for pinned named overload witnesses through both compat bindings', () => {
-  const surfaces = [mathjs, compat, compat.default] as unknown as HarnessInstance[];
+  const surfaces = [mathjs, compat, compat.default].map((value) =>
+    requireMembers<HarnessInstance>(value, 'typeOf', 'format')
+  );
   const pools = surfaces.map(buildPool);
   expect(Object.values(witnesses.pool).flatMap(Object.keys)).toHaveLength(332);
   // One successful operand tuple from the existing sweep per unambiguous oracle
@@ -474,7 +477,7 @@ it.each([
     // Each tuple selects one successful call from the #1787 arithmetic sweep.
     // Rebuild its operands on each surface so matrices and numeric objects have the right owner.
     const result = (surface: typeof mathjs | typeof compat | typeof compat.default) => {
-      const lib = surface as unknown as SweepLib;
+      const lib = requireMembers<SweepLib>(surface, 'typeOf', 'format');
       const args = indices.map((index) => WITNESS_OPERANDS[index](lib));
       const fn: unknown = name in surface ? Reflect.get(surface, name) : undefined;
       if (typeof fn !== 'function') throw new Error(`Missing function ${name}`);
@@ -504,7 +507,7 @@ it('exposes every named MathJS factory with its dependency metadata', () => {
     isFactory(entry[1])
   );
   expect(factories).toHaveLength(371);
-  const compatExports = compat as unknown as Record<string, unknown>;
+  const compatExports = runtimeRecord(compat);
   for (const [name, reference] of factories) {
     const candidate = compatExports[name];
     if (!isFactory(candidate)) throw new Error(`Missing compatibility factory ${name}`);
@@ -517,7 +520,7 @@ it('exposes every named MathJS factory with its dependency metadata', () => {
 });
 
 it('matches the keys and factory metadata throughout exported dependency bundles', () => {
-  const compatExports = compat as unknown as Record<string, unknown>;
+  const compatExports = runtimeRecord(compat);
   const comparedBundles = new WeakMap<object, WeakSet<object>>();
 
   function compare(candidate: unknown, reference: unknown, path: string): void {
@@ -556,7 +559,7 @@ it('matches the keys and factory metadata throughout exported dependency bundles
 });
 
 it('matches every primitive named MathJS export', () => {
-  const compatExports = compat as unknown as Record<string, unknown>;
+  const compatExports = runtimeRecord(compat);
   const primitives = Object.entries(mathjs).filter(
     ([, value]) => value === null || (typeof value !== 'object' && typeof value !== 'function')
   );

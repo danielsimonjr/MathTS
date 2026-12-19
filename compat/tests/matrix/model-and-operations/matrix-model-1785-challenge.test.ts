@@ -2,28 +2,35 @@
  * Challenge tests for PR #1816 / #1785: mathjs 15.3.0 unit-suite cases that
  * still fail against `create(all)` (mocha loader harness, 8 failures).
  */
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 
 const math = create(all);
-const DenseMatrix = math.DenseMatrix as unknown as new (data?: unknown) => {
-  get: (index: unknown, col?: unknown) => unknown;
-  subset: (...args: unknown[]) => unknown;
-  toArray: () => unknown;
-};
-const ImmutableDenseMatrix = math.ImmutableDenseMatrix as unknown as new (data?: unknown) => {
-  get: (index: unknown, col?: unknown) => unknown;
-};
+const DenseMatrix = runtimeFunction<
+  new (data?: unknown) => {
+    get: (index: unknown, col?: unknown) => unknown;
+    subset: (...args: unknown[]) => unknown;
+    toArray: () => unknown;
+  }
+>(math.DenseMatrix);
+const ImmutableDenseMatrix = runtimeFunction<
+  new (data?: unknown) => {
+    get: (index: unknown, col?: unknown) => unknown;
+  }
+>(math.ImmutableDenseMatrix);
 const Range = math.Range;
 const index = math.index;
 const subset = math.subset;
-const sparse = math.sparse as unknown as (
-  data?: unknown,
-  datatype?: string
-) => {
-  _values: unknown;
-  datatype?: () => string | undefined;
-};
+const sparse = runtimeFunction<
+  (
+    data?: unknown,
+    datatype?: string
+  ) => {
+    _values: unknown;
+    datatype?: () => string | undefined;
+  }
+>(math.sparse);
 const subtract = math.subtract;
 const bignumber = math.bignumber;
 const matrix = math.matrix;
