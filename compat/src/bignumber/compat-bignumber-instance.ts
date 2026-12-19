@@ -416,7 +416,9 @@ export function createCompatDiag(
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
     const result = native(...args);
-    if (!argsUseBigNumber(args.slice(0, 1))) {
+    const input = args[0];
+    const entries = Array.isArray(input) ? input : (input as { valueOf(): unknown }).valueOf();
+    if (!Array.isArray(entries) || !isBigNumber(entries[0])) {
       return compatDecimalResult(result);
     }
     const zero = new BigNumberClass(0);

@@ -219,7 +219,7 @@ describe('@danielsimonjr/mathts-compat', () => {
       const m = matrix();
 
       expect(isMatrix(m)).toBe(true);
-      expect(m.rows).toBe(0);
+      expect((m as unknown as mathjs.Matrix).size()[0]).toBe(0);
       expect(m.cols).toBe(0);
     });
   });
@@ -247,7 +247,7 @@ describe('@danielsimonjr/mathts-compat', () => {
       const t = transpose(m);
       if (Array.isArray(t)) throw new TypeError('transpose(Matrix) must return a Matrix');
 
-      expect(t.rows).toBe(3);
+      expect((t as unknown as mathjs.Matrix).size()[0]).toBe(3);
       expect(t.cols).toBe(2);
       expect(cell(t, [0, 0])).toBe(1);
       expect(cell(t, [0, 1])).toBe(4);
@@ -302,7 +302,7 @@ describe('@danielsimonjr/mathts-compat', () => {
         (z as unknown as { isDenseMatrix?: boolean }).isDenseMatrix ?? z instanceof DenseMatrix
       ).toBe(true);
 
-      expect(z.rows).toBe(2);
+      expect((z as unknown as mathjs.Matrix).size()[0]).toBe(2);
       expect(z.cols).toBe(3);
       expect(cell(z, [0, 0])).toBe(0);
     });

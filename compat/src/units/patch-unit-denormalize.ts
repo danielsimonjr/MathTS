@@ -195,6 +195,7 @@ type UnitMultiplyProto = {
 function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: ScalarOps): void {
   const proto = Unit.prototype as UnitMultiplyProto & {
     divide: (other: unknown) => unknown;
+    divideInto: (numerator: unknown) => unknown;
   };
   const nativeMul = proto.multiply;
   proto.multiply = function multiplyMathjs(other: unknown) {
@@ -254,6 +255,15 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
     return res;
   };
 
+  const divideInto = proto.divideInto;
+  proto.divideInto = function (numerator) {
+    if (typeof numerator !== 'number' || Number.isFinite(numerator))
+      return divideInto.call(this, numerator);
+    // A computed magnitude can be non-finite even though the native constructor rejects it.
+    const dividend = new (Unit as new () => typeof proto)();
+    dividend.value = numerator;
+    return dividend.divide(this);
+  };
   const nativeDiv = proto.divide;
   proto.divide = function divideMathjs(other: unknown) {
     const self = this as unknown as {

@@ -157,12 +157,6 @@ function factoryMatrixPrototype(base: object, Matrix: new () => object): object 
       return Reflect.has(object, key) || key === 'isMatrix' || Reflect.has(base, key);
     },
     get(object, key, receiver) {
-      // The mathjs method `rows` is an own function. The bridge also exposes a numeric
-      // `rows` getter, which is what `matrix.rows` reads.
-      if (key === 'rows' || key === 'columns' || key === 'cols') {
-        const numeric = Reflect.get(base, key, receiver);
-        if (typeof numeric === 'number') return numeric;
-      }
       return Reflect.has(object, key) || key === 'isMatrix'
         ? Reflect.get(object, key, receiver)
         : Reflect.get(base, key, receiver);

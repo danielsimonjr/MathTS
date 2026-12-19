@@ -4,7 +4,10 @@
  * native behavior; these adapters match mathjs 15.3.0 at the public compat surface.
  */
 
-import { getSubsetWithMathjsSignatures } from '../matrix/compat-subset-signatures.js';
+import {
+  validateScalarSubset,
+  getSubsetWithMathjsSignatures,
+} from '../matrix/compat-subset-signatures.js';
 import { keepSurface } from './parity-g02.js';
 import { isMatrixValue } from '../linear-algebra/types.js';
 import { DimensionError } from '@danielsimonjr/mathts-core';
@@ -285,6 +288,7 @@ export function createCompatSubsetG09(
 ): (...args: unknown[]) => unknown {
   const matrixFromScalar = (value: unknown): unknown => deps.matrix([value]);
   return keepSurface(getSubsetWithMathjsSignatures(), (...args: unknown[]): unknown => {
+    validateScalarSubset(args);
     const arrayNull = tryArraySubsetWithNullDefault(args);
     if (arrayNull !== undefined) {
       return arrayNull;
@@ -318,7 +322,7 @@ export function createCompatSubsetG09(
           return value;
         }
         validateG09ZeroSizedSet(index, replacement);
-        reshapeG09AssignmentRhsInPlace(index, replacement);
+        // The subset factory broadcasts the original replacement before DenseMatrix reshapes it.
       }
     } else if (args.length === 2) {
       const index = args[1];
