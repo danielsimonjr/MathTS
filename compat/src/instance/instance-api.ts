@@ -9,7 +9,7 @@ import {
   compatDecimalResult,
   type CompatDecimalBigNumberCtor,
 } from '../bignumber/bignumber.js';
-import { wrapParseNodeForCompatToString } from '../fraction/fraction-format-parity.js';
+import { fractionCompatConstantStringOptions } from '../fraction/fraction-format-parity.js';
 import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 /**
@@ -1377,7 +1377,7 @@ export function wireMathjsInstanceApi(
         const node = runWithMathjsErrors(() =>
           runWithConfig(currentConfig, () => Reflect.apply(evaluator.parse, receiver, parseArgs))
         );
-        return wrapParseNodeForCompatToString(
+        return formatFractionNode(
           node as { toString(options?: unknown): string },
           currentConfig.number as string | undefined
         );
@@ -1398,4 +1398,20 @@ export function wireMathjsInstanceApi(
     replacer: compatReplacer,
     expression: expressionLayers,
   };
+}
+
+/** Customize Fraction rendering without binding the node constructor or other methods. */
+export function formatFractionNode<T extends { toString(options?: unknown): string }>(
+  node: T,
+  mode?: string
+): T {
+  if (mode !== 'Fraction') return node;
+  return new Proxy(node, {
+    get(target, key, receiver) {
+      if (key === 'toString')
+        return (options?: Parameters<typeof fractionCompatConstantStringOptions>[0]) =>
+          target.toString(fractionCompatConstantStringOptions(options));
+      return Reflect.get(target, key, receiver);
+    },
+  });
 }

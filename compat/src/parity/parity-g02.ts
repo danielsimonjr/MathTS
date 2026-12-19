@@ -260,9 +260,6 @@ export function createCompatArg(
           {
             ...signatures,
             BigNumber: decimalArgument,
-            Fraction: () => {
-              throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
-            },
           },
         ]);
       },
@@ -272,6 +269,15 @@ export function createCompatArg(
     ) as (...args: unknown[]) => unknown);
   };
   function arg(_value: unknown, _options: unknown): unknown {
+    if (
+      arguments.length === 1 &&
+      (isFraction(_value) ||
+        (typeof _value === 'object' &&
+          _value !== null &&
+          (_value as { isFraction?: unknown }).isFraction === true))
+    ) {
+      throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
+    }
     return Reflect.apply(resolveDispatch(), undefined, arguments);
   }
   return withLazyTypedSurface(arg, resolveDispatch);

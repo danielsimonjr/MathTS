@@ -1,3 +1,5 @@
+import { isIndex } from '@danielsimonjr/mathts-core/internal';
+import { isDense, isMatrixValue } from '../linear-algebra/types.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
@@ -26,4 +28,20 @@ export function getSubsetWithMathjsSignatures(): typeof mathFunctions.subset {
     );
     return (dispatch = typed('subset', signatures));
   }));
+}
+
+/** Check the replacement before the bridge checks the number of selection axes. */
+export function validateScalarSubset(args: readonly unknown[]): void {
+  const [source, index, value] = args;
+  if (
+    (args.length === 3 || args.length === 4) &&
+    (Array.isArray(source) || isDense(source)) &&
+    (Array.isArray(value) || isMatrixValue(value)) &&
+    isIndex(index) &&
+    'isScalar' in index &&
+    typeof index.isScalar === 'function' &&
+    index.isScalar()
+  ) {
+    throw new TypeError('Scalar expected');
+  }
 }
