@@ -230,10 +230,11 @@ export function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown
     }
     const args: unknown[] = new Array(arguments.length);
     for (let i = 0; i < arguments.length; i++) args[i] = arguments[i];
-    const callArgs = promoteBooleanScalarsForBigNumber(
-      args,
-      BigNumberCtor as typeof CompatBigNumberCtor
-    );
+    // Collection-only signatures must diagnose the original scalar type.
+    const callArgs =
+      name === 'dot' || name === 'cross' || name === 'kron'
+        ? args
+        : promoteBooleanScalarsForBigNumber(args, BigNumberCtor as typeof CompatBigNumberCtor);
     const invoke = (): unknown => {
       if (construct) {
         return Reflect.construct(fn, callArgs, construct === wrapped ? fn : construct);

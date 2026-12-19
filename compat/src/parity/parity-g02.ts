@@ -1,4 +1,4 @@
-import { isString as isStr, isArray as isArr } from '@danielsimonjr/mathts-core/internal';
+import { deepMap, isString as isStr, isArray as isArr } from '@danielsimonjr/mathts-core/internal';
 import { toMathjsTypedError } from '../errors/typed-errors.js';
 import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction/fraction-conversion-diagnostic.js';
 /**
@@ -260,6 +260,8 @@ export function createCompatArg(
           {
             ...signatures,
             BigNumber: decimalArgument,
+            // Route collection elements through the same conversion guard as scalar calls.
+            'Array | Matrix': (input: unknown) => deepMap(input, (entry: unknown) => arg(entry)),
           },
         ]);
       },
@@ -268,14 +270,9 @@ export function createCompatArg(
       factory_compatBridge.compatFactoryExports().createArg({ typed })
     ) as (...args: unknown[]) => unknown);
   };
-  function arg(_value: unknown, _options: unknown): unknown {
-    if (
-      arguments.length === 1 &&
-      (isFraction(_value) ||
-        (typeof _value === 'object' &&
-          _value !== null &&
-          (_value as { isFraction?: unknown }).isFraction === true))
-    ) {
+  function arg(value: unknown, _options?: unknown): unknown {
+    // Fraction fails conversion before dispatch. It is not an arg overload.
+    if (arguments.length === 1 && isFractionLike(value)) {
       throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
     }
     return Reflect.apply(resolveDispatch(), undefined, arguments);

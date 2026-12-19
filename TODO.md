@@ -9,6 +9,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-19 · #1855 Slice 4. Compat matches mathjs 15.3.0 for sparse storage, statistics, diagnostics, ODE results, ranges, unit products and zeta. Large numeric Bernoulli indices use native overflow handling to prevent hangs. All 26 pins and 603 related tests passed.
 - [x] 2026-12-19 · #1855 Slice 3 (`53112d944`). Compat matches mathjs 15.3.0 for F5, F8, F11, F16, F17, F19, and F24 matrix results. All 31 parity checks and 6,061 compat tests passed with Node 22 for child processes. BigNumber and bigint cases remain under #2416.
 - [x] 2026-12-19 #2484. Compat now matches mathjs for dynamic scope and parser lookups and recursive numeric array dispersion. [Strict NodeNext verification](compat/docs/baseline/issue-2484-closeout-2026-12-19.md) confirms 34 diagnostics remain, with seven shared upstream and 27 intentionally strict. Both packed consumer checks passed.
 - [x] 2026-12-19 · #1855 Slice 1 (#2669). Compat delegates `lyap`, `pinv`, and `corr` to shared factories to remove duplicate implementations. The adapters preserve mathjs result classes, getter order, and empty-row errors. All 6,030 compat tests passed with Node 22 for child processes.
