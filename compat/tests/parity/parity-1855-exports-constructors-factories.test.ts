@@ -144,6 +144,16 @@ function dependencies(api: typeof mathjs) {
 describe('public factories', () => {
   const reference = dependencies(mathjs);
   const actual = dependencies(compat as unknown as typeof mathjs);
+  it('rejects implicit Fraction conversion in createArg for scalars and collections', () => {
+    function conversions(api: typeof mathjs, deps: Api) {
+      const arg = Reflect.get(api, 'createArg')(deps);
+      const x = api.fraction(1, 3);
+      return [x, [x], api.matrix([x])].map((input) => failure(() => arg(input)));
+    }
+    expect(conversions(compat as unknown as typeof mathjs, actual)).toEqual(
+      conversions(mathjs, reference)
+    );
+  });
   for (const [name, value] of Object.entries(mathjs)) {
     // create and createUnit are public operations. createUnitDependencies is a bundle.
     if (
@@ -169,6 +179,11 @@ describe('public factories', () => {
       const expected = invoke(upstream, reference, mathjs);
       const result = invoke(factory, actual, compat);
       expect(typeof result).toBe(typeof expected);
+      if (typeof result === 'function' && typeof expected === 'function') {
+        expect(Object.keys(Reflect.get(result, 'signatures') ?? {})).toEqual(
+          Object.keys(Reflect.get(expected, 'signatures') ?? {})
+        );
+      }
       if (typeof expected !== 'function' && typeof expected !== 'object')
         expect(result).toBe(expected);
     });

@@ -4,4 +4,6 @@
 
 ### Fixed
 
+- The compat `arg` factory rejects implicit Fraction conversion without exposing a Fraction overload (#1855).
+
 - The named compat reviver now restores chains with the exported `Chain` constructor (#1855).
