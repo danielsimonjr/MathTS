@@ -12,7 +12,7 @@ import * as f from '../../src/index.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
 const call = (name: string, n: string): unknown =>
-  ((f as unknown as Record<string, AnyFn>)[name] as AnyFn)(BigNumber.parse(n));
+  (Reflect.get(f, name) as AnyFn)(BigNumber.parse(n));
 
 afterEach(() => BigNumber.resetConfig());
 

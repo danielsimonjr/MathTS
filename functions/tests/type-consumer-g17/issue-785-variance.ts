@@ -3,7 +3,11 @@ import { variance } from '@danielsimonjr/mathts-statistics';
 
 const v: number = variance([1, 2, 3, 4]);
 
-// @ts-expect-error variance has no string signature
-variance('no');
+type MustBeFalse<T extends false> = T;
+
+// variance has no string signature
+export type VarianceRejectsString = MustBeFalse<
+  typeof variance extends (x: 'no') => unknown ? true : false
+>;
 
 export { v };

@@ -51,7 +51,7 @@ describe('G02 #834 — typed sin(Unit)', () => {
 });
 
 describe('G02 #727 — evaluate trig on angle units', () => {
-  const mt = create(all) as unknown as { evaluate: (expr: string) => unknown };
+  const mt = create(all) as { evaluate: (expr: string) => unknown };
 
   it('evaluate("sin(90 deg)") === 1 (mathjs oracle)', () => {
     expect(mt.evaluate('sin(90 deg)')).toBe(MATHJS_ORACLE.sin90deg);
@@ -149,8 +149,8 @@ describe('G02 — angle units rad/deg/grad/cycle on forward trig', () => {
     // mathjs sin(unit(i*π/2, rad)) === 2.3012989023072947i
     const z = sin(new Unit(new Complex(0, Math.PI / 2), 'rad'));
     expect(isComplex(z)).toBe(true);
-    expect((z as unknown as Complex).re).toBeCloseTo(0, 12);
-    expect((z as unknown as Complex).im).toBeCloseTo(2.3012989023072947, 12);
+    expect((z as Complex).re).toBeCloseTo(0, 12);
+    expect((z as Complex).im).toBeCloseTo(2.3012989023072947, 12);
   });
 });
 

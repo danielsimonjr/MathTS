@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { evaluate, gradient, funm, matrix } from '../../../src/index.js';
@@ -8,7 +9,10 @@ it('differentiates sampled values on an uneven matrix grid', () => {
   const actual = gradient(samples, xs);
   expect(actual).toBeInstanceOf(SparseMatrix);
   expect(actual.toArray()).toEqual([[1], [2], [4]]);
-  const expression = evaluate('gradient(y, x)', { y: samples, x: xs }) as unknown as SparseMatrix;
+  const expression = invokeRuntime(evaluate, 'gradient(y, x)', {
+    y: samples,
+    x: xs,
+  }) as SparseMatrix;
   expect(expression).toBeInstanceOf(SparseMatrix);
   expect(expression.toArray()).toEqual(actual.toArray());
   expect(gradient(new Float64Array([0, 1, 9]), xs)).toEqual([1, 2, 4]);

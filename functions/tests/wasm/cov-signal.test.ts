@@ -277,7 +277,7 @@ describeIfAS('signal — results do not depend on whether the AS binary is loade
   };
 
   it('the AS binary is loaded', () => {
-    const mod = wasmLoader.getModule() as unknown as Record<string, unknown> | null;
+    const mod = wasmLoader.getModule() as Record<string, unknown> | null;
     expect(typeof mod?.array_sin_ptr).toBe('function'); // AS sentinel: this IS the AS binary
   });
 

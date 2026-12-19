@@ -10,6 +10,7 @@
  * Regenerate the baselines with `bun run --cwd functions parity:native:write` (it runs these
  * suites with `NATIVE_PARITY_WRITE=1`, which writes the JSON instead of comparing it).
  */
+import { invokeRuntime, invokeMethod } from '../helpers/runtime-call.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,17 +25,17 @@ export type AnyFn = (...args: unknown[]) => unknown;
 type Ctor = new (...args: unknown[]) => unknown;
 
 /** The mathjs oracle instance: `create(all)` with the default config. */
-export const oracle = mathjs.create(mathjs.all) as unknown as Record<string, unknown>;
+export const oracle = invokeMethod(mathjs, 'create', mathjs.all) as Record<string, unknown>;
 
 /** The named exports of the mathjs package (1,138 in 15.3.0). */
-export const oracleExports = mathjs as unknown as Record<string, unknown>;
+export const oracleExports: Record<string, unknown> = mathjs;
 
 /** The native packages, in lookup order: a name resolves in the first that exports it. */
 export const NATIVE_PACKAGES: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
-  ['functions', functionsPkg as unknown as Record<string, unknown>],
-  ['core', core as unknown as Record<string, unknown>],
-  ['matrix', matrixPkg as unknown as Record<string, unknown>],
-  ['expression', expressionPkg as unknown as Record<string, unknown>],
+  ['functions', functionsPkg],
+  ['core', core],
+  ['matrix', matrixPkg],
+  ['expression', expressionPkg],
 ];
 
 /** The merged native namespace (first package wins). */
@@ -57,7 +58,7 @@ function fn(ns: Record<string, unknown>, name: string): AnyFn {
 }
 
 function ctor(ns: Record<string, unknown>, name: string): Ctor {
-  return fn(ns, name) as unknown as Ctor;
+  return invokeRuntime(fn, ns, name) as Ctor;
 }
 
 /** The constructors one side of the sweep builds its arguments with. */

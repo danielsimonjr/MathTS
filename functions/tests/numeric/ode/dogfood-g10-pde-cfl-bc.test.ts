@@ -1,6 +1,7 @@
 /**
  * Dogfood G10 — #822 solvePDE CFL, #833 solveParabolicPDE BC shape.
  */
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { solvePDE, solveParabolicPDE } from '../../../src/typed/numeric.js';
 
@@ -126,25 +127,25 @@ describe('dogfood G10 — solvePDE CFL (#822)', () => {
 describe('dogfood G10 — solveParabolicPDE BC (#833)', () => {
   it('bcLeft: 0 throws TypeError naming { type, value } before BDF', () => {
     expect(() =>
-      solveParabolicPDE({
+      invokeRuntime(solveParabolicPDE, {
         x0: 0,
         x1: 1,
         T: 0.05,
         nx: 21,
-        u0: (x) => Math.sin(Math.PI * x),
-        bcLeft: 0 as unknown as { type: 'dirichlet'; value: 0 },
+        u0: (x: number) => Math.sin(Math.PI * x),
+        bcLeft: 0,
         bcRight: { type: 'dirichlet', value: 0 },
         diffusion: 1,
       })
     ).toThrow(TypeError);
     try {
-      solveParabolicPDE({
+      invokeRuntime(solveParabolicPDE, {
         x0: 0,
         x1: 1,
         T: 0.05,
         nx: 21,
-        u0: (x) => Math.sin(Math.PI * x),
-        bcLeft: 0 as unknown as { type: 'dirichlet'; value: 0 },
+        u0: (x: number) => Math.sin(Math.PI * x),
+        bcLeft: 0,
         bcRight: { type: 'dirichlet', value: 0 },
         diffusion: 1,
       });
@@ -158,15 +159,15 @@ describe('dogfood G10 — solveParabolicPDE BC (#833)', () => {
 
   it('bcRight number throws TypeError naming bcRight', () => {
     expect(() =>
-      solveParabolicPDE({
+      invokeRuntime(solveParabolicPDE, {
         diffusion: 1,
         x0: 0,
         x1: 1,
         T: 0.05,
         nx: 21,
-        u0: (x) => Math.sin(Math.PI * x),
+        u0: (x: number) => Math.sin(Math.PI * x),
         bcLeft: { type: 'dirichlet', value: 0 },
-        bcRight: 0 as unknown as { type: 'dirichlet'; value: 0 },
+        bcRight: 0,
       })
     ).toThrow(/bcRight/);
   });
@@ -182,15 +183,15 @@ describe('dogfood G10 — solveParabolicPDE BC (#833)', () => {
       bcRight: { type: 'dirichlet' as const, value: 0 },
     };
     expect(() =>
-      solveParabolicPDE({
+      invokeRuntime(solveParabolicPDE, {
         ...base,
-        bcLeft: { type: 'robin', value: 0 } as unknown as { type: 'dirichlet'; value: 0 },
+        bcLeft: { type: 'robin', value: 0 },
       })
     ).toThrow(/robin/);
     expect(() =>
-      solveParabolicPDE({
+      invokeRuntime(solveParabolicPDE, {
         ...base,
-        bcLeft: { type: 'dirichlet' } as unknown as { type: 'dirichlet'; value: 0 },
+        bcLeft: { type: 'dirichlet' },
       })
     ).toThrow(/value/);
     expect(() =>
@@ -206,9 +207,9 @@ describe('dogfood G10 — solveParabolicPDE BC (#833)', () => {
       })
     ).toThrow(/bcLeft value/);
     expect(() =>
-      solveParabolicPDE({
+      invokeRuntime(solveParabolicPDE, {
         ...base,
-        diffusion: '1' as unknown as number,
+        diffusion: '1',
         bcLeft: { type: 'dirichlet', value: 0 },
       })
     ).toThrow(/diffusion/);
@@ -237,7 +238,7 @@ describe('dogfood G10 — solveParabolicPDE BC (#833)', () => {
       x1: 1,
       T: 0.05,
       nx: 21,
-      u0: (x) => Math.sin(Math.PI * x),
+      u0: (x: number) => Math.sin(Math.PI * x),
       bcLeft: { type: 'dirichlet', value: 0 },
       bcRight: { type: 'dirichlet', value: 0 },
       diffusion: 1,

@@ -20,7 +20,7 @@ function counted(f: Fn, cap: number): { f: Fn; calls: () => number } {
 }
 
 const decay: Fn = (_t, y) => (unaryMinus as (v: unknown) => unknown)(y);
-const solve = solveODE as unknown as (
+const solve = solveODE as (
   f: Fn,
   tspan: unknown[],
   y0: unknown,

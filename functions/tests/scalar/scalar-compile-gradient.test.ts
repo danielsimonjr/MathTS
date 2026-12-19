@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import type { MathNode, ScalarNode } from '@danielsimonjr/mathts-expression';
 import { Dual, DUAL_UNARY_RULES } from '@danielsimonjr/mathts-core';
@@ -43,12 +44,13 @@ describe('compileScalarGradient', () => {
       /compileScalarGradient:.*mystery/
     );
     expect(() =>
-      compileScalarGradient(
+      invokeRuntime(
+        compileScalarGradient,
         {
           kind: 'call',
           fn: 'nope',
           arg: { kind: 'number', value: 1 },
-        } as unknown as ScalarNode,
+        },
         { variables: [] }
       )
     ).toThrow(/compileScalarGradient: unknown scalar function/);

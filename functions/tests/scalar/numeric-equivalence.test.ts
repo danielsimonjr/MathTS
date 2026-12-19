@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { createSeededRng } from '@danielsimonjr/mathts-core';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
@@ -7,7 +8,6 @@ import {
 } from '../../src/scalar/numeric-equivalence.js';
 import * as barrel from '../../src/index.js';
 import { scalar, ScalarEvalError } from '../../src/scalar/scalar-eval.js';
-import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 
 describe('numericallyEquivalent', () => {
   it('barrel export matches module', () => {
@@ -401,7 +401,7 @@ describe('numericallyEquivalent', () => {
 
   it('broken tree surfaces ScalarEvalError', () => {
     expect(() =>
-      numericallyEquivalent(null as unknown as ScalarNode, scalar.number(1), {
+      invokeRuntime(numericallyEquivalent, null, scalar.number(1), {
         domain: {},
         rng: createSeededRng(0),
       })

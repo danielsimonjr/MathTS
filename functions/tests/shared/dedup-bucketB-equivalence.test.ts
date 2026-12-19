@@ -83,9 +83,7 @@ const isFactoryInputArb = fc.oneof(
   fc
     .record({ fn: fc.string(), dependencies: fc.array(fc.string(), { maxLength: 4 }) })
     .map(({ fn, dependencies }) => {
-      const f = (() => undefined) as unknown as { fn: string; dependencies: string[] };
-      f.fn = fn;
-      f.dependencies = dependencies;
+      const f = Object.assign(() => undefined, { fn, dependencies });
       return f as unknown;
     }),
   fc.func(fc.integer())

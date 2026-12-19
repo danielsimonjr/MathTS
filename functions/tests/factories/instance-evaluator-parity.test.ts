@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { compileExpr, createInstanceEvaluator, evaluate } from '../../src/support/evaluate.js';
 
@@ -34,14 +35,14 @@ describe('instance evaluator matches the module-level evaluator', () => {
   });
 
   it('keeps the throw order: evaluate checks options first, compile parses first', () => {
-    const bad = { charge: 'bad' } as unknown as { charge: 'unit' };
+    const bad = { charge: 'bad' };
     for (const run of [evaluate, instance.evaluate]) {
-      expect(() => run('1 +', {}, bad)).toThrow(TypeError);
-      expect(() => run('1 +', {}, bad)).toThrow('charge must be "unit" or "scalar"');
+      expect(() => invokeRuntime(run, '1 +', {}, bad)).toThrow(TypeError);
+      expect(() => invokeRuntime(run, '1 +', {}, bad)).toThrow('charge must be "unit" or "scalar"');
     }
     for (const compile of [compileExpr, instance.compile]) {
-      expect(() => compile('1 +', bad)).toThrow(SyntaxError);
-      expect(() => compile('1', bad)).toThrow('charge must be "unit" or "scalar"');
+      expect(() => invokeRuntime(compile, '1 +', bad)).toThrow(SyntaxError);
+      expect(() => invokeRuntime(compile, '1', bad)).toThrow('charge must be "unit" or "scalar"');
     }
   });
 });

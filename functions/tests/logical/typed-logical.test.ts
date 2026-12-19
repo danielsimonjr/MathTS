@@ -10,7 +10,7 @@ import { create, all } from '@danielsimonjr/mathts-compat';
 import { and, or, xor, not, nullish, typedLogical } from '../../src/typed/logical.js';
 import * as math from '../../src/index.js';
 
-const unit = math.unit as unknown as (s: string) => unknown;
+const unit = math.unit as (s: string) => unknown;
 
 // ---------------------------------------------------------------------------
 // Helpers

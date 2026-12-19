@@ -26,7 +26,7 @@ import {
 
 type U = { toNumeric(unit?: string): unknown; formatUnits(): string };
 const u = (value: unknown, name?: string): U =>
-  (name === undefined ? unit(value as string) : unit(value as number, name)) as unknown as U;
+  (name === undefined ? unit(value as string) : unit(value as number, name)) as U;
 const call = (f: unknown, ...args: unknown[]): unknown =>
   (f as (...a: unknown[]) => unknown)(...args);
 const toArr = (x: unknown): unknown => (x as { toArray(): unknown }).toArray();
@@ -70,7 +70,7 @@ describe('to on collections of units', () => {
   });
 
   it('keeps a Matrix a Matrix, with a string or a Unit target', () => {
-    const r = call(to, matrix([u('2 m'), u('3 cm')] as unknown as number[]), 'mm');
+    const r = call(to, matrix([u('2 m'), u('3 cm')]), 'mm');
     expect(isMatrix(r)).toBe(true);
     expect((toArr(r) as U[]).map((x) => x.toNumeric('mm'))).toEqual([2000, 30]);
   });
@@ -92,7 +92,7 @@ describe('to on collections of units', () => {
   });
 
   it('gives a Matrix when either side is a Matrix', () => {
-    const r = call(to, [u('2 m')], matrix(['cm'] as unknown as number[]));
+    const r = call(to, [u('2 m')], matrix(['cm']));
     expect(isMatrix(r)).toBe(true);
     expect((toArr(r) as U[])[0].toNumeric('cm')).toBe(200);
   });
@@ -271,7 +271,7 @@ describe('resolve, compile and evaluate of collections', () => {
   it('resolves an Array or a Matrix of nodes with an object scope', () => {
     const r = call(resolve, [parse('x'), parse('2')], { x: 3 }) as unknown[];
     expect(r.map(String)).toEqual(['3', '2']);
-    const m = call(resolve, matrix([parse('x + y'), parse('y')] as unknown as number[]), {
+    const m = call(resolve, matrix([parse('x + y'), parse('y')]), {
       x: 1,
       y: parse('x'),
     });
@@ -298,7 +298,7 @@ describe('resolve, compile and evaluate of collections', () => {
   });
 
   it('compiles and evaluates a Matrix of expression strings into a Matrix', () => {
-    const m = matrix(['2', '3+1'] as unknown as number[]);
+    const m = matrix(['2', '3+1']);
     const compiled = call(compile, m);
     expect(isMatrix(compiled)).toBe(true);
     const values = (toArr(compiled) as Array<{ evaluate(): unknown }>).map((c) => c.evaluate());
@@ -322,9 +322,7 @@ describe('resolve, compile and evaluate of collections', () => {
       expect(() =>
         (call(compile, ['1', expr]) as Array<{ evaluate(): unknown }>).forEach((c) => c.evaluate())
       ).toThrow((scalarError as Error).message);
-      expect(() => call(evaluate, matrix(['1', expr] as unknown as number[]))).toThrow(
-        (scalarError as Error).message
-      );
+      expect(() => call(evaluate, matrix(['1', expr]))).toThrow((scalarError as Error).message);
     }
   });
 

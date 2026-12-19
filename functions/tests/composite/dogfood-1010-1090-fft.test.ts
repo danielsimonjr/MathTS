@@ -1,12 +1,37 @@
-import { describe, it, expect } from 'vitest';
+import { invokeMethod } from '../helpers/runtime-call.js';
+import { describe, it, expect, expectTypeOf } from 'vitest';
 import * as F from '../../src/index.js';
 import { isComplex, isMatrix } from '@danielsimonjr/mathts-core';
 import type { MathTSInstance } from '../../types/index.js';
 
 // Oracle: NumPy 2.3.5 / SciPy (values below were generated with it).
 type Bin = { re: number; im: number };
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- dynamic probe of many signatures
-const A = F as unknown as Record<string, (...a: unknown[]) => any>;
+const A = {
+  bignumber: F.bignumber,
+  complex: F.complex,
+  dct: F.dct,
+  fftn: F.fftn,
+  fftshift: F.fftshift,
+  fraction: F.fraction,
+  hilbertTransform: F.hilbertTransform,
+  idct: F.idct,
+  ifftshift: F.ifftshift,
+  irfft: F.irfft,
+  matrix: F.matrix,
+  multiTaperPSD: F.multiTaperPSD,
+  periodogram: F.periodogram,
+  rfft: F.rfft,
+  spectrogram: F.spectrogram,
+  unit: F.unit,
+  zeros: F.zeros,
+  abs: (x: unknown) => invokeMethod(F, 'abs', x) as { size(): number[] },
+  conj: (x: unknown) => invokeMethod(F, 'conj', x) as { size(): number[]; valueOf(): Bin[] },
+  dotDivide: (x: unknown, y: number) =>
+    invokeMethod(F, 'dotDivide', x, y) as { valueOf(): number[][][] },
+  fft: (input: unknown) => invokeMethod(F, 'fft', input) as Bin[],
+  ifft: (...args: unknown[]) => invokeMethod(F, 'ifft', ...args) as Bin[],
+  fft2d: (...args: unknown[]) => invokeMethod(F, 'fft2d', ...args),
+};
 const C = (v: unknown) => v as { re: number; im: number };
 /** Add +0 to every number so -0 compares equal to 0. */
 const nz = (v: unknown): unknown =>
@@ -26,8 +51,10 @@ describe('fft length-1 input (#1010)', () => {
     expect(C(r[0]).im).toBe(0);
   });
   it('fft([[5]]) and fft(matrix([5])) box the bin', () => {
-    expect(C(A.fft([[5]])[0][0]).re).toBe(5);
-    expect(C(A.fft(A.matrix([5])).valueOf()[0]).im + 0).toBe(0);
+    expect(C((invokeMethod(F, 'fft', [[5]]) as Bin[][])[0][0]).re).toBe(5);
+    expect(
+      C((invokeMethod(F, 'fft', A.matrix([5])) as { valueOf(): Bin[] }).valueOf()[0]).im + 0
+    ).toBe(0);
   });
   it('fft(Float64Array([5])) and ifft([5]) box the bin', () => {
     expect(C(A.fft(new Float64Array([5]))[0]).im + 0).toBe(0);
@@ -60,7 +87,7 @@ describe('ifft n parameter (#1010)', () => {
     expect(r.map((c: Bin) => c.re)).toEqual([1.5, -0.5]);
   });
   it('Matrix input keeps the Matrix container', () => {
-    const r = A.ifft(A.matrix([1, 2, 3, 4]), 2);
+    const r = invokeMethod(F, 'ifft', A.matrix([1, 2, 3, 4]), 2) as { valueOf(): Bin[] };
     expect(r.valueOf().map((c: Bin) => c.re)).toEqual([1.5, -0.5]);
   });
   it('rejects a bad n with an error naming ifft', () => {
@@ -97,7 +124,7 @@ describe('fft NaN propagates to both parts (#1010)', () => {
   });
   it('Float64Array, Matrix, 2-D, ifft, rfft', () => {
     allNaN(A.fft(new Float64Array([NaN, 1, 2, 3])));
-    allNaN(A.fft(A.matrix([NaN, 1, 2, 3])).valueOf());
+    allNaN((invokeMethod(F, 'fft', A.matrix([NaN, 1, 2, 3])) as { valueOf(): Bin[] }).valueOf());
     allNaN(
       A.fft([
         [NaN, 1],
@@ -219,7 +246,7 @@ describe('audit: other fft-family functions at length 1 and with NaN', () => {
 describe('typed-array input to rfft and fftn', () => {
   it('Float64Array is read like an array', () => {
     expect(A.rfft(new Float64Array([1, 2, 3, 4])).re).toEqual([10, -2, -2]);
-    expect(A.fftn(new Float64Array([1, 2, 3, 4])).re[0]).toBe(10);
+    expect((A.fftn(new Float64Array([1, 2, 3, 4])).re as number[])[0]).toBe(10);
   });
 });
 
@@ -237,7 +264,7 @@ describe('review fixes (#1010, #1090)', () => {
   it('F2: a one-element BigNumber or Fraction input gives a Complex bin', () => {
     for (const r of [
       A.fft([A.bignumber(5)])[0],
-      A.fft([[A.bignumber(5)]])[0][0],
+      (invokeMethod(F, 'fft', [[A.bignumber(5)]]) as Bin[][])[0][0],
       A.fft([A.fraction(5)])[0],
     ]) {
       expect(isComplex(r)).toBe(true);
@@ -355,14 +382,14 @@ describe('review fixes (#1010, #1090)', () => {
     m.forEach((v: unknown, index: number[]) => seen.push([v, index]));
     expect(seen).toHaveLength(8);
     expect(seen[5]).toEqual([6, [1, 0, 1]]);
-    const doubled = m.map((v: number) => v * 2);
+    const doubled = m.map((v) => (v as number) * 2);
     expect(doubled.size()).toEqual([2, 2, 2]);
-    expect(doubled.valueOf()[1][0][1]).toBe(12);
+    expect((doubled.valueOf() as number[][][])[1][0][1]).toBe(12);
     const copy = m.clone();
     copy.set([1, 0, 1], 60);
     expect(copy.get([1, 0, 1])).toBe(60);
     expect(m.get([1, 0, 1])).toBe(6);
-    const arr = m.toArray();
+    const arr = m.toArray() as number[][][];
     arr[0][0][0] = 99;
     expect(m.get([0, 0, 0])).toBe(1);
     expect(A.dotDivide(A.matrix(data()), 2).valueOf()[1][1]).toEqual([3.5, 4]);
@@ -370,12 +397,12 @@ describe('review fixes (#1010, #1090)', () => {
   it('F11: map keeps the size when the callback returns an array (mathjs)', () => {
     expect(
       A.matrix([[1, 2]])
-        .map((v: number) => [v, v])
+        .map((v: unknown) => [v, v])
         .size()
     ).toEqual([1, 2]);
     expect(
       A.matrix([1, 2])
-        .map((v: number) => [v, v])
+        .map((v: unknown) => [v, v])
         .size()
     ).toEqual([2]);
   });
@@ -383,7 +410,7 @@ describe('review fixes (#1010, #1090)', () => {
     expect(A.matrix().size()).toEqual([0]);
     expect(
       A.matrix()
-        .map((v: number) => v)
+        .map((v: unknown) => v)
         .size()
     ).toEqual([0]);
     expect(A.abs(A.matrix()).size()).toEqual([0]);
@@ -395,7 +422,7 @@ describe('review fixes (#1010, #1090)', () => {
     A.matrix([
       [1, 2],
       [3, 4],
-    ]).forEach((v: number, i: number[]) => seen.push([v, [...i]]));
+    ]).forEach((v: unknown, i: number[]) => seen.push([v as number, [...i]]));
     expect(seen).toEqual([
       [1, [0, 0]],
       [2, [0, 1]],
@@ -403,11 +430,11 @@ describe('review fixes (#1010, #1090)', () => {
       [4, [1, 1]],
     ]);
     const one: number[][] = [];
-    A.matrix([5, 6]).forEach((_v: number, i: number[]) => one.push([...i]));
+    A.matrix([5, 6]).forEach((_v: unknown, i: number[]) => one.push([...i]));
     expect(one).toEqual([[0], [1]]);
     expect(
       A.matrix([[[1, 2]], [[3, 4]]])
-        .map((v: number, i: number[]) => v * 100 + i[0] * 10 + i[2])
+        .map((v: unknown, i: number[]) => (v as number) * 100 + i[0] * 10 + i[2])
         .valueOf()
     ).toEqual([[[100, 201]], [[310, 411]]]);
   });
@@ -428,9 +455,11 @@ describe('review fixes (#1010, #1090)', () => {
     expect(() => A.fft2d([[1], [2, 3]])).toThrow(/fft2d: every row must have 1 values/);
   });
   it('periodogram rejects a nested array', () => {
-    expect(() => A.periodogram([[1, 2, 3]])).toThrow(/periodogram: signal must be a 1-D array/);
+    expect(() => invokeMethod(F, 'periodogram', [[1, 2, 3]])).toThrow(
+      /periodogram: signal must be a 1-D array/
+    );
     expect(() =>
-      A.periodogram([
+      invokeMethod(F, 'periodogram', [
         [1, 2],
         [3, 4],
       ])
@@ -446,8 +475,8 @@ describe('review fixes (#1010, #1090)', () => {
     const fromMatrix: unknown = F.rfft(F.matrix([1, 2, 3, 4])).re;
     const fromTyped: unknown = F.rfft(new Float64Array([1, 2, 3, 4])).re;
     expect(fromMatrix).toEqual(fromTyped);
-    // @ts-expect-error a Matrix or typed array input does not claim a 2-D result
-    const notNested: number[][] = F.rfft(F.matrix([1, 2, 3, 4])).re;
+    const notNested = F.rfft(F.matrix([1, 2, 3, 4])).re;
+    expectTypeOf(notNested).not.toExtend<number[][]>();
     expect(notNested).toHaveLength(3);
     const plain: number[] = F.rfft([1, 2, 3, 4]).re;
     expect(plain).toHaveLength(3);

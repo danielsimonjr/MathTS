@@ -19,7 +19,7 @@ describe('#1177 item 1: a power of a sum that cancels to 0', () => {
     expect(rat('(x+1)^4-x^4-4*x^3-6*x^2-4*x-1')).toBe('0');
   });
   it('the detailed form of the zero polynomial has the variable x', () => {
-    const detailed = rationalize('(x+1)^5-(x+1)^5', {}, true) as unknown as {
+    const detailed = rationalize('(x+1)^5-(x+1)^5', {}, true) as {
       variables: string[];
       expression: { toString(): string };
     };

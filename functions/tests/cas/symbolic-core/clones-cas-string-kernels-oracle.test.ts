@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { NoClosedFormError } from '../../../src/cas/symbolic-core/no-closed-form.js';
 import {
@@ -50,10 +51,10 @@ describe('clone oracle — foldIntegerRange (summation / symbolicProduct)', () =
   });
 
   it('non-numeric bound throws', () => {
-    expect(() => summation('k', 'k', 1, 'n' as unknown as number)).toThrow(
+    expect(() => invokeRuntime(summation, 'k', 'k', 1, 'n')).toThrow(
       'summation: bounds must be finite numbers (symbolic bounds are not supported; got lower bound 1, upper bound "n")'
     );
-    expect(() => symbolicProduct('k', 'k', 'n' as unknown as number, 3)).toThrow(
+    expect(() => invokeRuntime(symbolicProduct, 'k', 'k', 'n', 3)).toThrow(
       'symbolicProduct: bounds must be finite numbers (symbolic bounds are not supported; got lower bound "n", upper bound 3)'
     );
   });

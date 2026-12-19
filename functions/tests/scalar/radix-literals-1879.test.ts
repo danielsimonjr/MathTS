@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import {
@@ -78,10 +79,10 @@ describe('radix literals in expressions (#1879)', () => {
     // a radix point gives the fallback type, as `1.5` does under bigint
     expect(under('bigint', () => evaluate('0b1.1'))).toBe(1.5);
 
-    const half = under('Fraction', () => evaluate('0b1.1')) as unknown as Fraction;
+    const half = invokeRuntime(under, 'Fraction', () => evaluate('0b1.1')) as Fraction;
     expect(half).toBeInstanceOf(Fraction);
     expect([half.numerator, half.denominator]).toEqual([3n, 2n]);
-    const m1 = under('Fraction', () => evaluate('0xffi8')) as unknown as Fraction;
+    const m1 = invokeRuntime(under, 'Fraction', () => evaluate('0xffi8')) as Fraction;
     expect([m1.numerator, m1.denominator]).toEqual([-1n, 1n]);
     for (const type of ['BigNumber', 'bigint', 'Fraction'] as const) {
       expect(() => under(type, () => evaluate('0x1p3'))).toThrow(/Invalid number literal/);
@@ -159,7 +160,7 @@ interface Link {
   [method: string]: (...args: unknown[]) => Link | unknown;
 }
 const link = (value: unknown): Record<string, (...args: unknown[]) => Link> =>
-  chain(value) as unknown as Record<string, (...args: unknown[]) => Link>;
+  chain(value) as Record<string, (...args: unknown[]) => Link>;
 
 describe('expression methods of chain (#1879)', () => {
   it('evaluates, parses, compiles and transforms the expression it holds', () => {

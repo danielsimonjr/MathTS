@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { evaluate, istft, matrix, stft } from '../../../src/index.js';
@@ -13,7 +14,7 @@ it('reconstructs a signal from matrices of real and imaginary frame coefficients
     { re: matrix(frames.re), im: matrix(frames.im) },
   ]) {
     const direct = istft(spec, opts);
-    const result = evaluate('istft(spec, opts)', { spec, opts }) as unknown as number[];
+    const result = invokeRuntime(evaluate, 'istft(spec, opts)', { spec, opts }) as number[];
     expect(result).toEqual(direct);
     expect(direct).toHaveLength(samples.length);
     direct.forEach((v, i) => expect(v).toBeCloseTo(samples[i], 10));

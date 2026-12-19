@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { createSeededRng } from '@danielsimonjr/mathts-core';
 import {
@@ -384,15 +385,15 @@ describe('fitScalarParameters', () => {
       })
     ).toThrow(RangeError);
     expect(() =>
-      fitScalarParameters(node, [x], [1] as unknown as Float64Array, ['x'], {
+      invokeRuntime(fitScalarParameters, node, [x], [1], ['x'], {
         parameters: ['a'],
         restarts: 0,
       })
     ).toThrow(RangeError);
     expect(() =>
-      fitScalarParameters(node, [x], y, ['x'], {
+      invokeRuntime(fitScalarParameters, node, [x], y, ['x'], {
         parameters: ['a'],
-        weights: [1] as unknown as Float64Array,
+        weights: [1],
         restarts: 0,
       })
     ).toThrow(RangeError);

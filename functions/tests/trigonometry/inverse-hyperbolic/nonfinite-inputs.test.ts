@@ -10,7 +10,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { Worker } from 'node:worker_threads';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-// @ts-expect-error -- untyped repo tool module; tests are outside the tsc project.
 import { preflightPackage } from '../../../../tools/generate-functions-reference.mjs';
 import * as fns from '../../../src/index.js';
 import { erfc, normalCDF, primePi, compare, zeta, isPrime } from '../../../src/index.js';
@@ -28,7 +27,7 @@ const CALL_BUDGET_MS = 10_000;
 type Job = {
   name: string;
   sig?: string;
-  args: (number | string)[];
+  args: unknown[];
   integrand?: 'nan' | 'identity';
 };
 type Result = { job: Job; out: string };
@@ -395,7 +394,7 @@ HANG_ROWS.push(
         [
           [0, 1],
           [1, 0],
-        ] as unknown as number,
+        ],
         0,
         0.5,
       ],
@@ -411,7 +410,7 @@ HANG_ROWS.push(
         [
           [0, 1],
           [1, 0],
-        ] as unknown as number,
+        ],
         0.5,
         1,
       ],
@@ -420,7 +419,7 @@ HANG_ROWS.push(
     want: 'throws:RangeError',
   },
   {
-    job: { name: 'shortestPath', args: [{ length: 2 } as unknown as number, 0, 1] },
+    job: { name: 'shortestPath', args: [{ length: 2 }, 0, 1] },
     expect: (o) => o === 'throws:TypeError',
     want: 'throws:TypeError',
   }
@@ -652,7 +651,7 @@ describe('non-finite inputs: direct rows', () => {
 
 describe('non-finite inputs: plain scalar functions give NaN for a NaN argument', () => {
   type F = (...a: number[]) => number;
-  const f = (name: string) => (fns as unknown as Record<string, F>)[name];
+  const f = (name: string): F => Reflect.get(fns, name);
   const rows: [string, number[]][] = [
     ['fQuantile', [NaN, 2, 2]],
     ['fQuantile', [0.5, NaN, 2]],

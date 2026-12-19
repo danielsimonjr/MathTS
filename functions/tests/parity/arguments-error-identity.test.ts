@@ -17,8 +17,7 @@ describe('#1799 ArgumentsError single identity', () => {
   it('an error built by functions is a core framework error with the mathjs text', () => {
     const error = new functions.ArgumentsError('resize', 4, 2, 3);
     // The mathjs type declarations do not list the class; the runtime export exists.
-    const Oracle = (mathjs as unknown as { ArgumentsError: new (...args: unknown[]) => Error })
-      .ArgumentsError;
+    const Oracle = Reflect.get(mathjs, 'ArgumentsError');
     const theirs = new Oracle('resize', 4, 2, 3);
     expect(error).toBeInstanceOf(core.ArgumentsError);
     expect(error.message).toBe(theirs.message);

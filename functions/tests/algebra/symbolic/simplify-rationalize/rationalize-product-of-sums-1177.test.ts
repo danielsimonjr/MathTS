@@ -34,12 +34,12 @@ describe('simplify with the default rules still factors a quadratic', () => {
     expect(String(simplify('x^2+3*x+2'))).toBe('(x + 1) * (x + 2)');
   });
   it('the default rules passed by the caller give the same form', () => {
-    const rules = (simplify as unknown as { rules: unknown[] }).rules;
-    const withRules = simplify as unknown as (expr: string, rules: unknown[]) => unknown;
+    const rules = (simplify as { rules: unknown[] }).rules;
+    const withRules = simplify as (expr: string, rules: unknown[]) => unknown;
     expect(String(withRules('x^2+3*x+2', rules))).toBe('(x + 1) * (x + 2)');
   });
   it('a rule set of the caller is applied as it is', () => {
-    const withRules = simplify as unknown as (expr: string, rules: unknown[]) => unknown;
+    const withRules = simplify as (expr: string, rules: unknown[]) => unknown;
     expect(String(withRules('x^2+3*x+2', ['n1*n2 -> n2*n1']))).not.toContain('(x + 1)');
   });
 });

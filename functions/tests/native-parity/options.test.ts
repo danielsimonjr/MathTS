@@ -688,7 +688,7 @@ for (const fn of ['round', 'ceil', 'floor', 'fix']) {
       [0, 1]
     ) as Rec;
     const y = r.y as unknown[];
-    const lastY = (Array.isArray(y) ? y : (y as unknown as { toArray(): unknown[] }).toArray())[
+    const lastY = (Array.isArray(y) ? y : (y as { toArray(): unknown[] }).toArray())[
       y.length - 1
     ] as number[];
     return close(lastY[0], 1);
