@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-numbers",
   "version": "0.2.2",
-  "description": "MathTS numeric types and BigNumber kernels",
+  "description": "Numeric types and BigNumber kernels",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -73,8 +73,7 @@
     "complex",
     "fraction",
     "bignumber",
-    "decimal",
-    "numbers"
+    "decimal"
   ],
   "homepage": "https://github.com/danielsimonjr/MathTS#readme",
   "bugs": {
