@@ -66,6 +66,9 @@ function getDefaultInstance(): Record<string, unknown> {
     instanceSymbols.ResultSet,
     instanceSymbols.BigNumber
   ) as unknown as Record<string, unknown>;
+  // The reviver reads Chain from its instance. Use the same owner as the named exports.
+  defaultInstance.Chain = defaultChainConstructor;
+  defaultInstance.chain = defaultChain;
   for (const [name, owner] of namedClassOwners) {
     const target = defaultInstance[name] as { prototype: { constructor: unknown } };
     defaultClassTargets[name] = target;
