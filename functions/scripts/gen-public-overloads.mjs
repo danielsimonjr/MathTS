@@ -350,7 +350,7 @@ function optionKeys(source, typeName) {
 function assertOptionSync() {
   const stats = readFileSync(join(ROOT, '../matrix/src/bridge/reduction-input.ts'), 'utf8');
   const statsPublic = readFileSync(join(ROOT, 'types/stat-reduce-options.d.ts'), 'utf8');
-  const evaluate = readFileSync(join(ROOT, 'src/factories/evaluate.ts'), 'utf8');
+  const evaluate = readFileSync(join(ROOT, 'src/support/evaluate.ts'), 'utf8');
   const evaluatePublic = readFileSync(join(ROOT, 'types/physics-evaluate-options.d.ts'), 'utf8');
   const left = optionKeys(stats, 'StatReduceOptions').join(',');
   const right = optionKeys(statsPublic, 'StatReduceOptions').join(',');

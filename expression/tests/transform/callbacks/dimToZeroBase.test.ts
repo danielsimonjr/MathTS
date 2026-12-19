@@ -3,7 +3,7 @@
  * vs direct zero-based function calls.
  */
 import { describe, it, expect } from 'vitest';
-import { evaluate } from '../../../../functions/src/factories/evaluate.js';
+import { evaluate } from '../../../../functions/src/support/evaluate.js';
 import {
   cumsum,
   mapSlices,

@@ -23,7 +23,7 @@ import {
   fineStructure,
   rydberg,
 } from '../../src/factories/index.js';
-import { evaluate, physicsScope } from '../../src/factories/evaluate.js';
+import { evaluate, physicsScope } from '../../src/support/evaluate.js';
 import { codataUncertainty } from '../../src/index.js';
 
 describe('G23 dogfood (#811 Unit.parse DoS)', () => {

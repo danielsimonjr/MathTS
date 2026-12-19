@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
-import { evaluate } from '../../src/factories/evaluate.js';
+import { evaluate } from '../../src/support/evaluate.js';
 
 describe('expression scope is built on first use', () => {
   it('sees a scope-layer binding added after import', () => {

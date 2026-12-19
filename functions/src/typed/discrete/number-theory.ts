@@ -13,7 +13,7 @@ import {
   primeFactorsBigInt,
   refuseLike,
   unaryExactRows,
-} from '../exact/integers.js';
+} from '../../combinatorics/integers.js';
 import { exactIntegerPair } from './helpers.js';
 
 /** Largest sieve limit for prime and primePi (a limit of 1e9 takes about 8 s). */

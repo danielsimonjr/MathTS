@@ -24,3 +24,7 @@ export type { GaussianKDEOptions, GaussianKDEResult } from './kde.js';
 
 export { glm } from './glm.js';
 export type { GlmFamily, GlmLink, GlmOptions, GlmResult } from './glm.js';
+
+export { kmeans, spectralClustering } from './clustering-extra.js';
+
+export type { KMeansResult } from './clustering-extra.js';

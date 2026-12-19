@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluate } from '../../src/factories/evaluate.js';
+import { evaluate } from '../../src/support/evaluate.js';
 
 /**
  * Expression-language transforms (the formerly-dormant expression/src/transform

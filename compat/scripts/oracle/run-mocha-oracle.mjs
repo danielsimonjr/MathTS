@@ -108,7 +108,7 @@ if (mathjsVersion !== manifest.mathjsVersion) {
   process.exit(2);
 }
 
-const mochaArgs = ['--import', join(here, 'mocha-oracle-register.mjs'), mocha];
+const mochaArgs = ['--import', new URL('./mocha-oracle-register.mjs', import.meta.url).href, mocha];
 const escapeTitle = (title) => title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 if (manifest.includedTests) {
   if (

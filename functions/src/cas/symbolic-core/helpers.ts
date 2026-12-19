@@ -1,4 +1,4 @@
-import { parse, evaluate, compileExpr } from '../../factories/evaluate.js';
+import { parse, evaluate, compileExpr } from '../../support/evaluate.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { parseTree } from './syntax-tree.js';
 import { jetCoefficients } from '../series/taylor-jet.js';

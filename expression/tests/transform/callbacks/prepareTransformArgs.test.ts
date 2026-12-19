@@ -4,7 +4,7 @@
  * and compiling the collection argument once.
  */
 import { describe, it, expect } from 'vitest';
-import { evaluate } from '../../../../functions/src/factories/evaluate.js';
+import { evaluate } from '../../../../functions/src/support/evaluate.js';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { createFilterTransform } from '../../../src/transform/filter.transform.js';
 import { createForEachTransform } from '../../../src/transform/forEach.transform.js';

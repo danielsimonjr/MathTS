@@ -7,7 +7,14 @@
  *
  * @packageDocumentation
  */
-import { fft, ifft, complex } from '../factories/index.js';
+import { createFft } from '../matrix-functions/spectral/fft.js';
+import { createIfft } from '../matrix-functions/spectral/ifft.js';
+import {
+  createDotDivide,
+  createExp,
+  createLog2,
+  factoryScope,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { assertAllocSize } from '../shared/limits.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
@@ -27,9 +34,9 @@ import { isMatrix } from '../shared/is.js';
 import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
-  fftshift as fftshiftGeneric,
-  ifftshift as ifftshiftGeneric,
-} from '../signal/transforms/fft.js';
+  fftshiftVector as fftshiftGeneric,
+  ifftshiftVector as ifftshiftGeneric,
+} from './transforms/fft.js';
 
 /** Minimal complex shape used to normalize typed-function outputs (number or Complex). */
 interface ComplexLike {
@@ -39,8 +46,29 @@ interface ComplexLike {
 
 // `fft`/`ifft` are exported as the typed-function factory's inferred `unknown` result
 // (see `createFft`/`createIfft`'s callback return type) — narrow to callable once here.
-const callFft = fft as (arg: unknown) => unknown;
-const callIfft = ifft as (arg: unknown) => unknown;
+// Standalone domain imports need only the transform dependencies.
+type Transform = (input: unknown) => unknown;
+let localTransforms: { fft: Transform; ifft: Transform } | undefined;
+function transforms() {
+  if (factoryScope.fft && factoryScope.ifft)
+    return factoryScope as { fft: Transform; ifft: Transform };
+  if (!localTransforms) {
+    const deps = {
+      ...factoryScope,
+      exp: createExp(factoryScope as Parameters<typeof createExp>[0]),
+      log2: createLog2(factoryScope as Parameters<typeof createLog2>[0]),
+      dotDivide: createDotDivide(factoryScope as Parameters<typeof createDotDivide>[0]),
+      tau: 2 * Math.PI,
+      i: complex(0, 1),
+    };
+    const fft = createFft(deps as Parameters<typeof createFft>[0]);
+    const ifft = createIfft({ ...deps, fft } as Parameters<typeof createIfft>[0]);
+    localTransforms = { fft: fft as Transform, ifft: ifft as Transform };
+  }
+  return localTransforms;
+}
+const complex = (re: number, im: number) =>
+  (factoryScope.complex as (r: number, i: number) => unknown)(re, im);
 
 /** Normalize a value returned by the typed `fft`/`ifft` (plain number or Complex instance). */
 function toReIm(value: unknown): ComplexLike {
@@ -69,7 +97,7 @@ function rfft1d(x: unknown[]): { re: number[]; im: number[] } {
   const n = x.length;
   // An empty signal has no bins. floor(0/2)+1 would give one bin and read past the end (#988).
   if (n === 0) return { re: [], im: [] };
-  const full = callFft(x) as unknown[];
+  const full = transforms().fft(x) as unknown[];
   const keep = Math.floor(n / 2) + 1;
   const re = new Array<number>(keep);
   const im = new Array<number>(keep);
@@ -132,7 +160,7 @@ export function irfft(spec: { re: unknown; im: unknown }, n: number): number[] {
     const mirror = toReIm(full[n - i]);
     full[i] = complex(mirror.re, -mirror.im);
   }
-  const result = callIfft(full) as unknown[];
+  const result = transforms().ifft(full) as unknown[];
   return result.map((v) => toReIm(v).re);
 }
 
@@ -235,6 +263,6 @@ export function fftn(x: number[]): { re: number[]; im: number[] };
 export function fftn(x: number[][]): { re: number[][]; im: number[][] };
 export function fftn(x: unknown): { re: unknown; im: unknown };
 export function fftn(x: unknown): { re: unknown; im: unknown } {
-  const full = callFft(unwrapInput('fftn', x));
+  const full = transforms().fft(unwrapInput('fftn', x));
   return { re: splitComplex(full, 're'), im: splitComplex(full, 'im') };
 }

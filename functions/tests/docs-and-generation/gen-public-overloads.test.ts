@@ -21,7 +21,7 @@ const GENERATED = join(FUNCTIONS_DIR, 'types/public-overloads.generated.d.ts');
 const OPTION_FILES = [
   '../matrix/src/bridge/reduction-input.ts',
   'types/stat-reduce-options.d.ts',
-  'src/factories/evaluate.ts',
+  'src/support/evaluate.ts',
   'types/physics-evaluate-options.d.ts',
 ];
 
@@ -43,7 +43,7 @@ function generate(source: string, entry: Record<string, unknown>): Run {
   const root = join(scratch, `root-${counter++}`);
   mkdirSync(join(root, 'src/typed'), { recursive: true });
   mkdirSync(join(root, '../matrix/src/bridge'), { recursive: true });
-  mkdirSync(join(root, 'src/factories'), { recursive: true });
+  mkdirSync(join(root, 'src/support'), { recursive: true });
   mkdirSync(join(root, 'types'), { recursive: true });
   for (const file of OPTION_FILES) copyFileSync(join(FUNCTIONS_DIR, file), join(root, file));
   writeFileSync(join(root, 'src/typed/fixture.ts'), source);

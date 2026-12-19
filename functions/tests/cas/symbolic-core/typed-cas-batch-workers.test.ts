@@ -21,7 +21,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parse, evaluate } from '../../../src/factories/evaluate.js';
+import { parse, evaluate } from '../../../src/support/evaluate.js';
 import {
   casSimplify,
   casDerivative,

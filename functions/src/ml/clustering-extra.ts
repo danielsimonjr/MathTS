@@ -8,14 +8,20 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
-import { eigs as _eigsRaw } from '../factories/index.js';
-import { laplacianMatrix } from './linalg-extra.js';
+import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
+import { correctEigs } from '../matrix-functions/acceleration/native-det-eigs.js';
+import { laplacianMatrix } from '../numeric/linalg-extra.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
-const _eigs = _eigsRaw as unknown as (m: number[][]) => {
-  values: Array<number | { re: number; im: number }>;
-  eigenvectors: Array<{ value: number | { re: number; im: number }; vector: number[] }>;
-};
+const _eigs = (m: number[][]) =>
+  correctEigs(
+    m,
+    undefined,
+    arithmeticFactories.eigs as (m: unknown, opts?: unknown) => unknown
+  ) as {
+    values: Array<number | { re: number; im: number }>;
+    eigenvectors: Array<{ value: number | { re: number; im: number }; vector: number[] }>;
+  };
 
 const dist2 = (a: readonly number[], b: readonly number[]): number =>
   a.reduce((s, v, i) => s + (v - b[i]) * (v - b[i]), 0);

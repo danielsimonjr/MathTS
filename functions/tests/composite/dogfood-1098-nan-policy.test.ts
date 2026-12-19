@@ -6,7 +6,7 @@ import {
   histogram,
   iqr,
   describe as describeStats,
-} from '../../src/composite/descriptive-stats.js';
+} from '../../src/statistics/descriptive-stats.js';
 
 const B = bignumber as (x: number) => unknown;
 const num = (v: unknown): unknown => (Array.isArray(v) ? v.map(num) : Number(v));

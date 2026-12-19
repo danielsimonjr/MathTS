@@ -1,5 +1,5 @@
 import { type Fraction } from '@danielsimonjr/mathts-core';
-import { integerOfFraction, refuseLike } from '../exact/integers.js';
+import { integerOfFraction, refuseLike } from '../../combinatorics/integers.js';
 
 /** The value of a number, a bigint or a Fraction, for a number row that rejects it. */
 function valueOfExact(value: number | bigint | Fraction): number {

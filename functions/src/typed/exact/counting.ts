@@ -33,7 +33,7 @@ import {
   isPrimeExact,
   lazyExactNumbers,
   stirlingS2BigInt,
-} from './integers.js';
+} from '../../combinatorics/integers.js';
 import { binomialBigInt } from '../../combinatorics/bigint-binomial.js';
 import { bellLoop } from '../../combinatorics/rounded-loop.js';
 import { assertAllocSize, assertLoopOrder } from '../../shared/limits.js';

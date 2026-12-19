@@ -6,7 +6,7 @@ import {
   reducedPlanckConstant,
   speedOfLight,
 } from '../../src/factories/index.js';
-import { compileExpr, evaluate, parser, physicsScope } from '../../src/factories/evaluate.js';
+import { compileExpr, evaluate, parser, physicsScope } from '../../src/support/evaluate.js';
 
 /** CODATA / 2019 SI elementary charge, in coulombs. */
 const ELEMENTARY_CHARGE_C = 1.602176634e-19;

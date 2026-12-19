@@ -55,7 +55,8 @@ import {
   nativeRoundingResult,
 } from '@danielsimonjr/mathts-arithmetic/internal';
 import { type BridgeMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import * as activatedFactories from './index.js';
+import * as activatedFactories from '../factories/index.js';
+import { expressionTransforms as transforms } from '../factories/transform-registry.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
 
 /**
@@ -116,8 +117,6 @@ const evaluateConstantsAndOverrides: Record<string, unknown> = {
   false: false,
 };
 
-const transforms: Record<string, unknown> = {};
-
 // ---------------------------------------------------------------------------
 // Step 1b: Expression-language transforms (wired 2026-07-05)
 // ---------------------------------------------------------------------------
@@ -129,62 +128,21 @@ const transforms: Record<string, unknown> = {};
 // the programmatic API stays zero-based, exactly like mathjs.
 {
   const mwt = factoryScope.mathWithTransform as Record<string, unknown>;
-  for (const key of [
-    'and',
-    'bitAnd',
-    'bitOr',
-    'column',
-    'concat',
-    'cumsum',
-    'diff',
-    'filter',
-    'forEach',
-    'index',
-    'map',
-    'mapSlices',
-    'max',
-    'mean',
-    'min',
-    'nullish',
-    'or',
-    'print',
-    'quantileSeq',
-    'range',
-    'row',
-    'std',
-    'subset',
-    'sum',
-    'variance',
-  ]) {
-    if (typeof mwt[key] === 'function' && !EVALUATE_SCOPE_OMIT.has(key)) {
-      transforms[key] = mwt[key];
-    }
-  }
+  for (const key of EVALUATE_SCOPE_OMIT) delete transforms[key];
   // Native statistics support options such as { ddof } and { skipNaN }. Preserve the
   // factory transform for its existing signatures and use the native transform only when
   // the final argument is an options object.
-  for (const [name, native] of [
-    [
-      'mean',
-      createMeanTransform({
-        typed: factoryScope.typed,
-        mean: typedFns.mean,
-      } as Parameters<typeof createMeanTransform>[0]),
-    ],
-    [
-      'std',
-      createStdTransform({ typed: factoryScope.typed, std: typedFns.std } as Parameters<
-        typeof createStdTransform
-      >[0]),
-    ],
-    [
-      'variance',
-      createVarianceTransform({
-        typed: factoryScope.typed,
-        variance: typedFns.variance,
-      } as Parameters<typeof createVarianceTransform>[0]),
-    ],
+  for (const [name, create] of [
+    ['mean', createMeanTransform],
+    ['std', createStdTransform],
+    ['variance', createVarianceTransform],
   ] as const) {
+    const native = create({
+      typed: factoryScope.typed,
+      mean: typedFns.mean,
+      std: typedFns.std,
+      variance: typedFns.variance,
+    });
     const original = transforms[name] as (...args: unknown[]) => unknown;
     transforms[name] = new Proxy(original, {
       apply(target, receiver, args: unknown[]): unknown {
@@ -215,13 +173,6 @@ const transforms: Record<string, unknown> = {};
   for (const key of EVALUATE_SCOPE_OMIT) delete mwt[key];
 }
 
-const scopeLayers: ReadonlyArray<Record<string, unknown>> = [
-  factoryScope,
-  activatedFactories,
-  typedFns,
-  evaluateConstantsAndOverrides,
-  transforms,
-];
 /**
  * The functions of the native math namespace for `chain` (#1860): every function an
  * expression can call (the factory scope, the activated factories and the typed functions,
@@ -366,19 +317,21 @@ let expressionScopesCache: ExpressionScopes | undefined;
  */
 function expressionScopes(): ExpressionScopes {
   if (expressionScopesCache) return expressionScopesCache;
-  const scopeNames = new Set(scopeLayers.flatMap((layer) => Object.keys(layer)));
-  const mathScope: Record<string, unknown> = {};
-  const unsafeMathScope: Record<string, unknown> = {};
-  for (const key of scopeNames) {
-    for (let i = scopeLayers.length - 1; i >= 0; i--) {
-      const layer = scopeLayers[i];
-      if (!Object.hasOwn(layer, key)) continue;
-      const binding = layer[key];
-      unsafeMathScope[key] = binding;
-      if (!EVALUATE_SCOPE_OMIT.has(key)) mathScope[key] = binding;
-      break;
-    }
+  // Record owners first so shadowed getters never run. Map preserves first insertion order.
+  const scopeLayers: Record<string, unknown>[] = [
+    factoryScope,
+    activatedFactories,
+    typedFns,
+    evaluateConstantsAndOverrides,
+    transforms,
+  ];
+  const owners = new Map<string, Record<string, unknown>>();
+  for (const layer of scopeLayers) {
+    for (const key of Object.keys(layer)) owners.set(key, layer);
   }
+  const unsafeMathScope: Record<string, unknown> = {};
+  for (const [key, owner] of owners) unsafeMathScope[key] = owner[key];
+  const mathScope = omitEvaluateInternals(unsafeMathScope);
   bindNumericConstants(mathScope);
   bindNumericConstants(unsafeMathScope);
   for (const scope of [mathScope, unsafeMathScope]) {
