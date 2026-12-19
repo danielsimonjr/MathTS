@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../src/index.js';
-import { bernoulli as nativeBernoulli } from '@danielsimonjr/mathts-functions';
 
 type Sparse = { _values: unknown[]; _index: number[]; _ptr: number[] };
 type Surface = Record<string, (...args: unknown[]) => unknown> & {
@@ -158,7 +157,8 @@ describe('#1855 slice 4', () => {
       expect(run(math)).toStrictEqual(run(ref));
     });
   it('M2 avoids unbounded recurrence', () => {
-    for (const n of [0, 1, 2, 20, 100]) expect(math.bernoulli(n)).toBe(ref.bernoulli(n));
-    for (const n of [1e16, 1e308]) expect(math.bernoulli(n)).toBe(nativeBernoulli(n));
+    for (const n of [0, 1, 2, 20, 100, 650, 652, 1000])
+      expect(math.bernoulli(n)).toBe(ref.bernoulli(n));
+    for (const n of [1e16, 1e308]) expect(math.bernoulli(n)).toBeNaN();
   }, 1000);
 });
