@@ -25,7 +25,7 @@ factoryScope.sort = sortFactory;
  * compatibility layer builds its own instance from.
  */
 const sortNative = ((...args: unknown[]): unknown => {
-  const result = (sortFactory as unknown as (...a: unknown[]) => unknown)(...args);
+  const result = (sortFactory as (...a: unknown[]) => unknown)(...args);
   const order = args[1];
   if (args.length > 2 || !(order === undefined || order === 'asc' || order === 'desc')) {
     return result;
@@ -52,5 +52,5 @@ const sortNative = ((...args: unknown[]): unknown => {
 }) as typeof sortFactory;
 
 export const sort = Object.assign(sortNative, {
-  signatures: (sortFactory as unknown as { signatures: unknown }).signatures,
+  signatures: (sortFactory as typeof sortFactory & { signatures: unknown }).signatures,
 }) as typeof sortFactory;

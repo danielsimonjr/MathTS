@@ -17,7 +17,7 @@
  */
 
 import { mathTyped, type UnitInstance } from '@danielsimonjr/mathts-core';
-import { pchipEndSlope } from './pchip-end-slope.js';
+import { pchipEndSlope } from './numeric/pchip-end-slope.js';
 import {
   convertQueryPoint,
   extractNumericOrUnitVector,

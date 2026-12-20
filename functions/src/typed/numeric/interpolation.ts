@@ -8,7 +8,7 @@ import { matrixResult, matrixVector, type OutputMatrix } from '../../shared/vect
 type f64 = number;
 type i32 = number;
 import { linsolve } from './root-finding.js';
-import { pchipEndSlope as endSlope } from '../pchip-end-slope.js';
+import { pchipEndSlope as endSlope } from './pchip-end-slope.js';
 
 // =============================================================================
 // Interpolation
