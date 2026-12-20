@@ -905,6 +905,19 @@ export function keepsUnaryBigNumberOwner(args: readonly unknown[], result: unkno
   );
 }
 
+/** A numerator or denominator the mathjs fraction constructor accepts directly. */
+function isFractionComponent(
+  value: unknown
+): value is ConstructorParameters<typeof compatFractionClass>[0] {
+  return (
+    value === undefined ||
+    typeof value === 'bigint' ||
+    typeof value === 'number' ||
+    typeof value === 'string' ||
+    (typeof value === 'object' && value !== null)
+  );
+}
+
 /** Give a native decimal result the compatibility display convention (deep). */
 export function compatDecimalResult(
   value: unknown,
@@ -990,15 +1003,17 @@ export function compatDecimalResult(
   }
   if (isBigNumber(value)) return value;
   if (isFraction(value) && !isMathjsFraction(value)) {
-    const f = value as unknown as {
-      numerator?: bigint;
-      denominator?: bigint;
-      valueOf(): unknown;
-    };
-    if (f.numerator !== undefined && f.denominator !== undefined) {
-      return new compatFractionClass(f.numerator, f.denominator);
+    const numerator: unknown = Reflect.get(value, 'numerator');
+    const denominator: unknown = Reflect.get(value, 'denominator');
+    if (
+      isFractionComponent(numerator) &&
+      numerator !== undefined &&
+      isFractionComponent(denominator) &&
+      denominator !== undefined
+    ) {
+      return new compatFractionClass(numerator, denominator);
     }
-    const raw = f.valueOf();
+    const raw: unknown = value.valueOf();
     if (typeof raw === 'object' && raw !== null && 'n' in raw && 'd' in raw) {
       const p = raw as { n: bigint; d: bigint };
       return new compatFractionClass(p.n, p.d);

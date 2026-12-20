@@ -9,6 +9,7 @@
  * kernel.
  */
 import { describe, expect, it } from 'vitest';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { BigNumber, Complex, Fraction, pairwiseDot, pairwiseSum } from '@danielsimonjr/mathts-core';
 import { dot, matrix, max, mean, min, sparse, std, sum, variance } from '../../../src/index.js';
 
@@ -403,7 +404,7 @@ describe('mean, variance and std keep exact types', () => {
     ] as const) {
       // The public matrix types hold numbers only. A matrix of Fractions has no public type.
       // An exact array has element-typed overloads (#1049).
-      const r = fn(m, 0) as unknown as Fraction[];
+      const r = invokeRuntime(fn, m, 0) as Fraction[];
       expect(Array.isArray(r)).toBe(true);
       expect(r.map((x) => x.valueOf())).toEqual(want);
     }
@@ -424,7 +425,7 @@ describe('mean, variance and std keep exact types', () => {
         [f(3), f(4)],
       ]),
       0
-    ) as unknown as Fraction[];
+    ) as Fraction[];
     expect(Array.isArray(numbers)).toBe(true);
     expect(Array.isArray(exact)).toBe(true);
     expect(exact.map((x) => x.valueOf())).toEqual(numbers);
@@ -510,27 +511,28 @@ describe('dot keeps exact types and follows mathjs', () => {
   const C = [new Complex(3, 4), new Complex(6, 8)];
 
   it('conjugates the first Complex argument, as mathjs does', () => {
-    const a = dot(C as never, [1, 1]) as unknown as Complex;
+    const a = dot(C as never, [1, 1]) as Complex;
     expect(a).toBeInstanceOf(Complex);
     expect([a.re, a.im]).toEqual([9, -12]);
-    const b = dot([1, 1], C as never) as unknown as Complex;
+    const b = dot([1, 1], C as never) as Complex;
     expect([b.re, b.im]).toEqual([9, 12]);
   });
 
   it('keeps a Fraction exact', () => {
-    const r = dot(
-      [new Fraction(1, 3), new Fraction(1, 6)] as never,
-      [new Fraction(1, 2), 3] as never
-    ) as unknown as Fraction;
+    const r = invokeRuntime(dot, [new Fraction(1, 3), new Fraction(1, 6)], [
+      new Fraction(1, 2),
+      3,
+    ] as never) as Fraction;
     expect(r).toBeInstanceOf(Fraction);
     expect(r.equals(new Fraction(2, 3))).toBe(true);
   });
 
   it('keeps a BigNumber exact', () => {
-    const r = dot(
-      [new BigNumber('0.1'), new BigNumber('0.2')] as never,
-      [new BigNumber(1), new BigNumber(1)] as never
-    ) as unknown as BigNumber;
+    const r = invokeRuntime(
+      dot,
+      [new BigNumber('0.1'), new BigNumber('0.2')],
+      [new BigNumber(1), new BigNumber(1)]
+    ) as BigNumber;
     expect(r).toBeInstanceOf(BigNumber);
     expect(r.toString()).toBe('0.3');
   });
@@ -564,11 +566,12 @@ describe('dot follows mathjs on matrices, sparse input, errors and signed zero',
   const C = (re: number, im: number): Complex => new Complex(re, im);
 
   it('a Matrix of Complex or Fraction values keeps its type', () => {
-    const z = dot(dense([C(3, 4), C(6, 8)]) as never, dense([1, 1]) as never) as unknown as Complex;
+    const z = invokeRuntime(dot, dense([C(3, 4), C(6, 8)]), dense([1, 1])) as Complex;
     expect([z.re, z.im]).toEqual([9, -12]);
     const q = dot(dense([new Fraction(1, 2), new Fraction(1, 3)]) as never, dense([2, 3]) as never);
-    expect(q).toBeInstanceOf(Fraction);
-    expect((q as unknown as Fraction).equals(new Fraction(2))).toBe(true);
+    const exactQ: unknown = q;
+    if (!(exactQ instanceof Fraction)) throw new TypeError('expected a Fraction dot product');
+    expect(exactQ.equals(new Fraction(2))).toBe(true);
   });
 
   it('a sparse vector with a dense one gives the mathjs result in both orders', () => {
@@ -579,10 +582,10 @@ describe('dot follows mathjs on matrices, sparse input, errors and signed zero',
   it('a sparse first argument is conjugated, as in the dense path', () => {
     const v = sparse([C(3, 4), C(6, 8)]);
     for (const r of [dot(v as never, [1, 1]), dot(v as never, sparse([1, 1]) as never)]) {
-      const z = r as unknown as Complex;
+      const z = r as Complex;
       expect([z.re, z.im]).toEqual([9, -12]);
     }
-    const w = dot([1, 1], v as never) as unknown as Complex;
+    const w = dot([1, 1], v as never) as Complex;
     expect([w.re, w.im]).toEqual([9, 12]);
   });
 
@@ -611,7 +614,7 @@ describe('dot follows mathjs on matrices, sparse input, errors and signed zero',
   });
 
   it('bigints give an exact Fraction, also past 2^53 where mathjs throws', () => {
-    const r = dot([9007199254740993n, 1n] as never, [1n, 1n] as never) as unknown as Fraction;
+    const r = invokeRuntime(dot, [9007199254740993n, 1n], [1n, 1n]) as Fraction;
     expect(r).toBeInstanceOf(Fraction);
     expect(r.toString()).toBe('9007199254740994');
   });

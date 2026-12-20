@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import {
   studentTTest,
   chiSquareTest,
@@ -68,9 +69,9 @@ describe('kolmogorovSmirnovTest — D statistic (exact)', () => {
     expect(r.statistic).toBeCloseTo(0.5, 12);
   });
   it('rejects a non-function CDF with a clear error (not "cdf is not a function")', async () => {
-    await expect(
-      kolmogorovSmirnovTest([1, 2, 3], [1, 2, 3] as unknown as (x: number) => number)
-    ).rejects.toThrow(/must be a CDF function/);
+    await expect(invokeRuntime(kolmogorovSmirnovTest, [1, 2, 3], [1, 2, 3])).rejects.toThrow(
+      /must be a CDF function/
+    );
   });
 });
 

@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import * as m from '../../../dist/index.js';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 
 const cov = [
   [1, 0],
@@ -21,14 +22,15 @@ for (const box of [m.matrix, m.sparse]) {
       ['mvnSample(v,table,3,opts)', normal],
       ['dirichletSample(v,3,opts)', dirichlet],
     ] as const) {
-      const result = m.evaluate(expr, scope) as unknown as typeof table;
+      const result = invokeRuntime(m.evaluate, expr, scope) as typeof table;
       expect(result.toArray()).toEqual(expected);
       expect(result.storage()).toBe(table.storage());
     }
-    const samples = m.evaluate(
+    const samples = invokeRuntime(
+      m.evaluate,
       'wishartSample(4,table,3,opts)',
       scope
-    ) as unknown as (typeof table)[];
+    ) as (typeof table)[];
     expect(samples.map((x) => x.toArray())).toEqual(wishart);
   });
 }
@@ -37,11 +39,11 @@ it('fits the same Poisson model from a matrix response', () => {
     y = [1, 2, 3, 5, 8];
   const opts = { family: 'poisson' } as const;
   const expected = m.glm(X, y, opts);
-  const fit = m.evaluate('glm(X,y,opts)', {
+  const fit = invokeRuntime(m.evaluate, 'glm(X,y,opts)', {
     X: m.matrix(X),
     y: m.matrix(y),
     opts,
-  }) as unknown as typeof expected;
+  }) as typeof expected;
   expect(fit.coefficients).toEqual(expected.coefficients);
   expect(fit.predict([[2.5]])).toEqual(expected.predict([[2.5]]));
 });

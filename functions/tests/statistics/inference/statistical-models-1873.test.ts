@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import * as m from '../../../dist/index.js';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 it('fits a normal distribution and a Gaussian density to matrix samples', () => {
   const samples = [0, 1, 2, 3],
     x = m.sparse(samples.map((v) => [v]));
@@ -10,7 +11,7 @@ it('fits a normal distribution and a Gaussian density to matrix samples', () => 
   const reference = m.gaussianKDE(samples);
   expect(model.bandwidth).toBeCloseTo(reference.bandwidth, 14);
   expect(model.evaluate(x).toArray()).toEqual(reference.evaluate(samples).map((v) => [v]));
-  const expr = m.evaluate('gaussianKDE(x)', { x }) as unknown as typeof model;
+  const expr = invokeRuntime(m.evaluate, 'gaussianKDE(x)', { x }) as typeof model;
   expect(expr.evaluate([0, 2])).toEqual(reference.evaluate([0, 2]));
 });
 it('adjusts p-values in input order and performs Tukey comparisons between rows', () => {

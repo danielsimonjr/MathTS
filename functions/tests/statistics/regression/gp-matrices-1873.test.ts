@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { expect, it } from 'vitest';
 import {
   evaluate,
@@ -17,11 +18,11 @@ it('fits a Gaussian process to row and column targets and predicts on sparse que
     const model = gpRegression(DenseMatrix.fromArray(X), response, { noise: 0.001 });
     expect(model.predict(sparse(query))).toEqual(expected.predict(query));
     for (const name of ['gpRegression', 'gaussianProcessRegression']) {
-      const fitted = evaluate(name + '(x,y,opts)', {
+      const fitted = invokeRuntime(evaluate, name + '(x,y,opts)', {
         x: matrix(X),
         y: response,
         opts: { noise: 0.001 },
-      }) as unknown as typeof model;
+      }) as typeof model;
       expect(fitted.logMarginalLikelihood).toBe(expected.logMarginalLikelihood);
       expect(fitted.predict(matrix(query))).toEqual(expected.predict(query));
     }

@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { distance2D, distance3D, distanceND } from '../../src/index.js';
+import { invokeRuntime } from '../helpers/runtime-call.js';
 
 /** Runs `fn` with a counter on `Math.hypot`; returns the number of calls. */
 function hypotCalls(fn: () => void): number {
@@ -51,7 +52,7 @@ describe('coincident points keep the plain path', () => {
 
   it('distanceND of two inputs that are no arrays returns 0, as before #1280', () => {
     // The nonfinite-inputs test lists distanceND as a function that takes point arrays.
-    expect(distanceND(5 as unknown as number[], 6 as unknown as number[])).toBe(0);
+    expect(invokeRuntime(distanceND, 5, 6)).toBe(0);
   });
 });
 

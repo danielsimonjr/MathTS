@@ -55,7 +55,7 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
   );
   return factorial as typeof mathFunctions.factorial;
 })();
-const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ typedBoundary(
+const gammaBoundary = /* #__PURE__ */ typedBoundary(
   /* #__PURE__ */ createCompatGamma(instanceSymbols.BigNumber)
 );
 const invBoundary: typeof mathFunctions.inv = /* #__PURE__ */ typedBoundary(mathFunctions.inv);

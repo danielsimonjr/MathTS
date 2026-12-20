@@ -6,9 +6,10 @@
  */
 import { describe, it, expect } from 'vitest';
 import * as F from '../../../src/index.js';
+import { runtimeExport } from '../../helpers/runtime-call.js';
 
 type Fn = (...args: unknown[]) => unknown;
-const fn = (name: string): Fn => (F as unknown as Record<string, Fn>)[name];
+const fn = (name: string): Fn => runtimeExport(F, name);
 
 function same(actual: ArrayLike<number>, expected: ArrayLike<number>): void {
   expect(actual.length).toBe(expected.length);

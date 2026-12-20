@@ -1,17 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import * as functions from '../../../../src/index.js';
+import { runtimeExport } from '../../../helpers/runtime-call.js';
 
 interface Interval {
   lower: number;
   upper: number;
 }
-const api = functions as unknown as {
-  wilsonInterval: (successes: number, n: number, confidence?: number) => Interval;
-  newcombePairedInterval: (
+const api = {
+  wilsonInterval: runtimeExport(functions, 'wilsonInterval') as (
+    successes: number,
+    n: number,
+    confidence?: number
+  ) => Interval,
+  newcombePairedInterval: runtimeExport(functions, 'newcombePairedInterval') as (
     table: { a: number; b: number; c: number; d: number },
     confidence?: number
-  ) => Interval & { diff: number };
-  cohensKappa: (matrix: number[][]) => number;
+  ) => Interval & { diff: number },
+  cohensKappa: runtimeExport(functions, 'cohensKappa') as (matrix: number[][]) => number,
 };
 
 const close = (a: number, b: number, tol = 1e-14): void => {

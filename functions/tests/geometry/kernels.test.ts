@@ -6,9 +6,12 @@
  */
 import { describe, expect, it } from 'vitest';
 import * as F from '../../src/index.js';
+import { runtimeExport } from '../helpers/runtime-call.js';
 
 type Arr = number[];
-const K = F as unknown as Record<string, (...args: unknown[]) => unknown>;
+const K = new Proxy({} as Record<string, (...args: unknown[]) => unknown>, {
+  get: (_target, name: string) => runtimeExport(F, name),
+});
 
 function mulberry32(seed: number): () => number {
   return () => {

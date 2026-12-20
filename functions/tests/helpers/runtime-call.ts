@@ -10,3 +10,10 @@ export function invokeMethod(receiver: unknown, key: PropertyKey, ...args: unkno
   if (typeof method !== 'function') throw new TypeError(String(key) + ' is not a method');
   return Reflect.apply(method, receiver, args);
 }
+
+/** Look up a callable export by name, including names absent from the module's declarations. */
+export function runtimeExport(module: object, name: string): (...args: unknown[]) => unknown {
+  const value: unknown = Reflect.get(module, name);
+  if (typeof value !== 'function') throw new TypeError(`${name} is not an exported function`);
+  return (...args: unknown[]) => Reflect.apply(value, undefined, args);
+}

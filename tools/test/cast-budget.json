@@ -12,7 +12,7 @@
     "tests": 0
   },
   "compat": {
-    "source": 137,
+    "source": 0,
     "tests": 97
   },
   "core": {
@@ -28,8 +28,12 @@
     "tests": 0
   },
   "functions": {
-    "source": 10,
-    "tests": 96
+    "source": 0,
+    "tests": 0
+  },
+  "geometry": {
+    "source": 0,
+    "tests": 0
   },
   "gpu": {
     "source": 0,
@@ -45,7 +49,11 @@
   },
   "numbers": {
     "source": 0,
-    "tests": 1
+    "tests": 0
+  },
+  "packages/statistics-kernels": {
+    "source": 0,
+    "tests": 0
   },
   "parallel": {
     "source": 0,
@@ -65,7 +73,7 @@
   },
   "statistics": {
     "source": 0,
-    "tests": 1
+    "tests": 0
   },
   "tensor": {
     "source": 0,
@@ -84,7 +92,7 @@
     "tests": 0
   },
   "root": {
-    "source": 8,
+    "source": 0,
     "tests": 0
   }
 }

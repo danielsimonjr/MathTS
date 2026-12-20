@@ -6,10 +6,8 @@ import { INSTANCE_PRECISION_GETTER } from './compat-bignumber-instance.js';
 export type ConfigSlice = Parameters<typeof runWithConfig>[0];
 /** The precision a compat instance BigNumber class carries, or `fallback` for another class. */
 export function precisionOfClass(ctor: unknown, fallback: number): number {
-  const getter =
-    typeof ctor === 'function'
-      ? (ctor as unknown as Record<symbol, unknown>)[INSTANCE_PRECISION_GETTER]
-      : undefined;
+  const getter: unknown =
+    typeof ctor === 'function' ? Reflect.get(ctor, INSTANCE_PRECISION_GETTER) : undefined;
   return typeof getter === 'function' ? (getter as () => number)() : fallback;
 }
 

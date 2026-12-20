@@ -6,6 +6,7 @@
  * `tsconfig.test.json`. The packed `.d.ts` is checked by `tools/test/consumer-typecheck.mjs`.
  */
 import { describe, it, expect, expectTypeOf } from 'vitest';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { median, mode, mad, matrix, bignumber, parallelFFT } from '../../../src/index.js';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { BridgeMatrix } from '../../../src/index.js';
@@ -95,9 +96,9 @@ describe('the Matrix arm returns numbers because the public Matrix stores number
   });
 
   it('a DenseMatrix refuses a BigNumber, and a SparseMatrix stores it as a double', () => {
-    const big = bignumber(5) as unknown as number;
-    expect(() => new DenseMatrix([[big]])).toThrow(/must contain numbers/);
-    const sparse = new SparseMatrix(1, 1, [big], [0], [0, 1]);
+    const big = bignumber(5);
+    expect(() => Reflect.construct(DenseMatrix, [[[big]]])).toThrow(/must contain numbers/);
+    const sparse: BridgeSparseMatrix = Reflect.construct(SparseMatrix, [1, 1, [big], [0], [0, 1]]);
     expect(typeof median(sparse)).toBe('number');
     expect(typeof mad(sparse)).toBe('number');
     expect(typeof (mode(sparse) as number[])[0]).toBe('number');
@@ -162,7 +163,7 @@ describe('parallelFFT takes a vector', () => {
   });
 
   it('refuses a 2-D array at compile time, and at run time with a TypeError (NaN bins before #964)', () => {
-    // @ts-expect-error a 2-D array is not a vector
-    expect(() => parallelFFT(GRID)).toThrow(/parallelFFT: expects number data/);
+    // A 2-D array is not a vector.
+    expect(() => invokeRuntime(parallelFFT, GRID)).toThrow(/parallelFFT: expects number data/);
   });
 });
