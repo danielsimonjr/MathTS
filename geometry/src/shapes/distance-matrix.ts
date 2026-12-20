@@ -12,7 +12,9 @@ import { type CoordinateIndex as i32 } from './types.js';
  * Returns the symmetric `n x n` matrix whose entry `(i, j)` is the Euclidean
  * distance between point `i` and point `j`. Every output row is independent, so
  * large point sets are computed across the worker pool; small sets — or an
- * uninitialized pool — fall back to a sequential computation.
+ * uninitialized pool — fall back to a sequential computation. The cut is the
+ * `distanceMatrix` entry of `DEFAULT_THRESHOLD_BY_OP` (50,000 by default),
+ * compared with `n * n`, the number of distances.
  *
  * @param pointsInput - Array of `n` points, each a coordinate array of equal length
  * @returns `n x n` distance matrix

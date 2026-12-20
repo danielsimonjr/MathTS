@@ -96,10 +96,8 @@ export class DualTensor {
   /**
    * Elementwise multiplication following dual-number rule: (a·b, a·b' + a'·b).
    *
-   * I3 fix: explicit alias check. When `this === other` (self-multiplication),
-   * use the specialised rule (a·a)' = 2·a·a' directly. The general rule also
-   * degenerates correctly, but the explicit branch is more readable and aligns
-   * the forward-mode implementation with the reverse-mode alias fix.
+   * The aliased case `a.mul(a)` needs no special branch: the general rule gives
+   * 2·a·a'. Operands of different shapes broadcast, as in `Tensor.mul`.
    */
   mul(other: DualTensor): DualTensor {
     const p = this.toPrimalTensor().mul(other.toPrimalTensor());

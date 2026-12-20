@@ -547,6 +547,9 @@ export interface TaskOptions extends ExecOptions {
 // Worker Pool Class
 // =============================================================================
 
+/** Milliseconds a cancelled or timed-out worker has to answer cleanup before it is killed. */
+const WORKER_TERMINATE_TIMEOUT_MS = 1000;
+
 /**
  * MathTS Worker Pool for parallel computations
  *
@@ -627,7 +630,12 @@ export class MathWorkerPool {
         : this.config.minWorkers,
       maxWorkers: this.config.maxWorkers,
       workerType: this.config.workerType,
-      workerTerminateTimeout: this.config.idleTimeout,
+      // How long a cancelled or timed-out task waits for its worker to answer the cleanup
+      // message before the worker is killed and replaced. A worker stuck in a synchronous
+      // loop never answers, so this bounds how long it keeps a slot. It is not the idle
+      // timeout: tying it to idleTimeout (60,000 by default) left a hung worker busy for a
+      // minute after its task timed out, and a graceful terminate() waited for it.
+      workerTerminateTimeout: WORKER_TERMINATE_TIMEOUT_MS,
     };
 
     // Use the explicit worker script if provided, otherwise resolve the
@@ -817,6 +825,13 @@ export class MathWorkerPool {
     this._completionTimestamps = this._completionTimestamps.filter((t) => t >= windowStart);
   }
 
+  /**
+   * Options for one chunk task of a typed method: the transfer list, plus the per-call
+   * `taskTimeout` when the caller set one. The typed methods read `forceParallel`,
+   * `forceSequential` and `chunkSize` from their options, but the chunk tasks went to `exec`
+   * with only the transfer list, so a per-call `taskTimeout` was dropped and every chunk ran
+   * under the pool default.
+   */
   private async _timedExec<T>(
     target: string,
     params: unknown[],
@@ -857,6 +872,13 @@ export class MathWorkerPool {
     );
   }
 
+  private xo(
+    o: TaskOptions | undefined,
+    transfer?: NonNullable<ExecOptions['transfer']>
+  ): TaskOptions | undefined {
+    return transfer === undefined ? o : { ...o, transfer };
+  }
+
   /**
    * Execute a function directly (for simple parallelization)
    */
@@ -882,7 +904,7 @@ export class MathWorkerPool {
       chunks: () => this.chunkFloat64Array(data, options),
       // The chunk is a slice this method owns, so its buffer moves to the worker uncopied.
       send: (chunk) =>
-        this.exec<P>(spec.task, [chunk.buffer, 0, chunk.length], { transfer: [chunk.buffer] }),
+        this.exec<P>(spec.task, [chunk.buffer, 0, chunk.length], this.xo(options, [chunk.buffer])),
       combine: spec.reducePartials,
     });
   }
@@ -949,9 +971,11 @@ export class MathWorkerPool {
 
     const partialDots = await Promise.all(
       chunkPairs.map(([chunkA, chunkB]) =>
-        this.exec<number>('dotChunk', [chunkA.buffer, chunkB.buffer, 0, chunkA.length], {
-          transfer: [chunkA.buffer, chunkB.buffer],
-        })
+        this.exec<number>(
+          'dotChunk',
+          [chunkA.buffer, chunkB.buffer, 0, chunkA.length],
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
+        )
       )
     );
 
@@ -1016,7 +1040,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'elementwiseChunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length, op],
-          { transfer: [chunkA.buffer, chunkB.buffer] }
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1062,9 +1086,11 @@ export class MathWorkerPool {
 
     const results = await Promise.all(
       chunks.map((chunk) =>
-        this.exec<ArrayBuffer>('scaleChunk', [chunk.buffer, 0, chunk.length, scalar], {
-          transfer: [chunk.buffer],
-        })
+        this.exec<ArrayBuffer>(
+          'scaleChunk',
+          [chunk.buffer, 0, chunk.length, scalar],
+          this.xo(options, [chunk.buffer])
+        )
       )
     );
 
@@ -1146,7 +1172,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'bitwiseChunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length, op],
-          { transfer: [chunkA.buffer, chunkB.buffer] }
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1213,9 +1239,11 @@ export class MathWorkerPool {
 
     const results = await Promise.all(
       chunks.map((chunk) =>
-        this.exec<ArrayBuffer>('bitwiseScalarChunk', [chunk.buffer, 0, chunk.length, scalar, op], {
-          transfer: [chunk.buffer],
-        })
+        this.exec<ArrayBuffer>(
+          'bitwiseScalarChunk',
+          [chunk.buffer, 0, chunk.length, scalar, op],
+          this.xo(options, [chunk.buffer])
+        )
       )
     );
 
@@ -1256,9 +1284,11 @@ export class MathWorkerPool {
 
     const results = await Promise.all(
       chunks.map((chunk) =>
-        this.exec<ArrayBuffer>('bitwiseNotChunk', [chunk.buffer, 0, chunk.length], {
-          transfer: [chunk.buffer],
-        })
+        this.exec<ArrayBuffer>(
+          'bitwiseNotChunk',
+          [chunk.buffer, 0, chunk.length],
+          this.xo(options, [chunk.buffer])
+        )
       )
     );
 
@@ -1330,7 +1360,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'matmulRows',
           [aBlock.buffer, bBuffer, rowEnd - rowStart, aCols, bCols, 0, rowEnd - rowStart],
-          { transfer: [aBlock.buffer] }
+          this.xo(options, [aBlock.buffer])
         )
       );
     }
@@ -1400,9 +1430,11 @@ export class MathWorkerPool {
       // Only this task's rows travel, as a slice it owns (moved, not cloned).
       const block = data.slice(rowStart * cols, rowEnd * cols);
       tasks.push(
-        this.exec<ArrayBuffer>('transposeRows', [block.buffer, rows, cols, 0, rowEnd - rowStart], {
-          transfer: [block.buffer],
-        })
+        this.exec<ArrayBuffer>(
+          'transposeRows',
+          [block.buffer, rows, cols, 0, rowEnd - rowStart],
+          this.xo(options, [block.buffer])
+        )
       );
     }
 
@@ -1472,7 +1504,7 @@ export class MathWorkerPool {
         return this.exec<{ min: number; max: number; minIdx: number; maxIdx: number }>(
           'minMaxChunk',
           [chunk.buffer, 0, chunk.length],
-          { transfer: [chunk.buffer] }
+          this.xo(options, [chunk.buffer])
         ).then((result) => ({
           ...result,
           minIdx: result.minIdx + base,
@@ -1520,7 +1552,7 @@ export class MathWorkerPool {
         this.exec<{ count: number; mean: number; m2: number }>(
           'varianceChunk',
           [chunk.buffer, 0, chunk.length],
-          { transfer: [chunk.buffer] }
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -1599,7 +1631,7 @@ export class MathWorkerPool {
         this.exec<[number, number]>(
           'distanceChunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length],
-          { transfer: [chunkA.buffer, chunkB.buffer] }
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1643,9 +1675,11 @@ export class MathWorkerPool {
 
     const results = await Promise.all(
       chunks.map((chunk) =>
-        this.exec<ArrayBuffer>('unaryChunk', [chunk.buffer, 0, chunk.length, fn], {
-          transfer: [chunk.buffer],
-        })
+        this.exec<ArrayBuffer>(
+          'unaryChunk',
+          [chunk.buffer, 0, chunk.length, fn],
+          this.xo(options, [chunk.buffer])
+        )
       )
     );
 
@@ -1696,9 +1730,11 @@ export class MathWorkerPool {
 
     const results = await Promise.all(
       chunks.map((chunk) =>
-        this.exec<ArrayBuffer>('applyKernelChunk', [chunk.buffer, 0, chunk.length, fnSource], {
-          transfer: [chunk.buffer],
-        })
+        this.exec<ArrayBuffer>(
+          'applyKernelChunk',
+          [chunk.buffer, 0, chunk.length, fnSource],
+          this.xo(options, [chunk.buffer])
+        )
       )
     );
 
@@ -1756,7 +1792,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'applyKernel2Chunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length, fnSource],
-          { transfer: [chunkA.buffer, chunkB.buffer] }
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1847,7 +1883,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'fftBatchChunk',
           [realChunk.buffer, imagChunk.buffer, groupFrames, frameLength, inverse],
-          { transfer: [realChunk.buffer, imagChunk.buffer] }
+          this.xo(options, [realChunk.buffer, imagChunk.buffer])
         ).then((buffer) => ({ buffer, frameStart, groupFrames }))
       );
     }
@@ -1926,7 +1962,11 @@ export class MathWorkerPool {
       const rowEnd = Math.min(rowStart + rowsPerWorker, n);
       if (rowStart >= n) break;
       tasks.push(
-        this.exec<ArrayBuffer>('distanceMatrixRowsChunk', [pointsBuffer, n, dim, rowStart, rowEnd])
+        this.exec<ArrayBuffer>(
+          'distanceMatrixRowsChunk',
+          [pointsBuffer, n, dim, rowStart, rowEnd],
+          this.xo(options)
+        )
       );
     }
 
@@ -2009,7 +2049,7 @@ export class MathWorkerPool {
         this.exec<number[]>(
           'histogramChunk',
           [chunk.buffer, 0, chunk.length, actualMin, actualMax, bins],
-          { transfer: [chunk.buffer] }
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -2086,7 +2126,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'matvecRows',
           [block.buffer, vectorBuffer, rowEnd - rowStart, cols, 0, rowEnd - rowStart],
-          { transfer: [block.buffer] }
+          this.xo(options, [block.buffer])
         )
       );
     }
@@ -2154,7 +2194,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'outerProductRows',
           [block.buffer, bBuffer, rowEnd - rowStart, b.length, 0, rowEnd - rowStart],
-          { transfer: [block.buffer] }
+          this.xo(options, [block.buffer])
         )
       );
     }
@@ -2206,11 +2246,11 @@ export class MathWorkerPool {
     // Search chunks in parallel
     const results = await Promise.all(
       chunks.map((chunk, idx) =>
-        this.exec<{ found: boolean; value?: T; index?: number }>('findChunk', [
-          chunk,
-          predicate.toString(),
-          idx * chunkSize,
-        ])
+        this.exec<{ found: boolean; value?: T; index?: number }>(
+          'findChunk',
+          [chunk, predicate.toString(), idx * chunkSize],
+          this.xo(options)
+        )
       )
     );
 
@@ -2248,7 +2288,7 @@ export class MathWorkerPool {
     return this.runParallel(data.length, options, {
       sequential: () => [...data].sort(compare),
       chunks: () => this.chunkArray(data, this.workerChunkSize(data.length, options)),
-      send: (chunk) => this.exec<T[]>('sortChunk', [chunk, compare?.toString()]),
+      send: (chunk) => this.exec<T[]>('sortChunk', [chunk, compare?.toString()], this.xo(options)),
       combine: (parts) => this.kWayMerge(parts, compare),
     });
   }
@@ -2336,7 +2376,7 @@ export class MathWorkerPool {
     return this.runParallel(data.length, options, {
       sequential,
       chunks: () => this.chunkArray(data, this.workerChunkSize(data.length, options)),
-      send: (chunk) => this.exec<R[]>(method, [chunk, fnString]),
+      send: (chunk) => this.exec<R[]>(method, [chunk, fnString], this.xo(options)),
       combine: (parts) => parts.flat(),
     });
   }
@@ -2367,7 +2407,7 @@ export class MathWorkerPool {
     return this.runParallel(data.length, options, {
       sequential: () => data.reduce(fn, initial),
       chunks: () => this.chunkArray(data, this.workerChunkSize(data.length, options)),
-      send: (chunk) => this.exec<R>('reduceChunk', [chunk, fnString, initial]),
+      send: (chunk) => this.exec<R>('reduceChunk', [chunk, fnString, initial], this.xo(options)),
       combine: (parts) => parts.reduce((acc, partial) => fn(acc, partial as unknown as T), initial),
     });
   }

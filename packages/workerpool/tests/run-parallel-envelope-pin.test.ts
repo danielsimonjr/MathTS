@@ -199,9 +199,9 @@ describe('runParallel envelope pins (P6-7)', () => {
           'exec',
         ]);
         expect(execEvents(probe.events)).toEqual([
-          { kind: 'exec', method: 'mapChunk', params: [[5, 3, 9, 1], fn.toString()], extra: 0 },
-          { kind: 'exec', method: 'mapChunk', params: [[7, 2, 8, 6], fn.toString()], extra: 0 },
-          { kind: 'exec', method: 'mapChunk', params: [[4, 0], fn.toString()], extra: 0 },
+          { kind: 'exec', method: 'mapChunk', params: [[5, 3, 9, 1], fn.toString()], extra: 1 },
+          { kind: 'exec', method: 'mapChunk', params: [[7, 2, 8, 6], fn.toString()], extra: 1 },
+          { kind: 'exec', method: 'mapChunk', params: [[4, 0], fn.toString()], extra: 1 },
         ]);
       } finally {
         probe.restore();
@@ -227,15 +227,15 @@ describe('runParallel envelope pins (P6-7)', () => {
             kind: 'exec',
             method: 'filterChunk',
             params: [[5, 3, 9, 1], predicate.toString()],
-            extra: 0,
+            extra: 1,
           },
           {
             kind: 'exec',
             method: 'filterChunk',
             params: [[7, 2, 8, 6], predicate.toString()],
-            extra: 0,
+            extra: 1,
           },
-          { kind: 'exec', method: 'filterChunk', params: [[4, 0], predicate.toString()], extra: 0 },
+          { kind: 'exec', method: 'filterChunk', params: [[4, 0], predicate.toString()], extra: 1 },
         ]);
       } finally {
         probe.restore();
@@ -268,9 +268,9 @@ describe('runParallel envelope pins (P6-7)', () => {
           'exec',
         ]);
         expect(execEvents(probe.events).map((e) => [e.method, e.params, e.extra])).toEqual([
-          ['sortChunk', [[5, 3, 9, 1], compare.toString()], 0],
-          ['sortChunk', [[7, 2, 8, 6], compare.toString()], 0],
-          ['sortChunk', [[4, 0], compare.toString()], 0],
+          ['sortChunk', [[5, 3, 9, 1], compare.toString()], 1],
+          ['sortChunk', [[7, 2, 8, 6], compare.toString()], 1],
+          ['sortChunk', [[4, 0], compare.toString()], 1],
         ]);
       } finally {
         probe.restore();
@@ -338,9 +338,9 @@ describe('runParallel envelope pins (P6-7)', () => {
           'exec',
         ]);
         expect(execEvents(probe.events).map((e) => [e.method, e.params, e.extra])).toEqual([
-          ['reduceChunk', [[5, 3, 9, 1], add.toString(), 100], 0],
-          ['reduceChunk', [[7, 2, 8, 6], add.toString(), 100], 0],
-          ['reduceChunk', [[4, 0], add.toString(), 100], 0],
+          ['reduceChunk', [[5, 3, 9, 1], add.toString(), 100], 1],
+          ['reduceChunk', [[7, 2, 8, 6], add.toString(), 100], 1],
+          ['reduceChunk', [[4, 0], add.toString(), 100], 1],
         ]);
       } finally {
         probe.restore();
