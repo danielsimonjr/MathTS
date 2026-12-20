@@ -45,7 +45,6 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | Package                                    | Directory                      | Description                                                                      | Active Files |
 | ------------------------------------------ | ------------------------------ | -------------------------------------------------------------------------------- | ------------ |
 | `@danielsimonjr/mathts-typed-function`     | `packages/typed-function/`     | typed-function helpers (fork re-exports plus MathTS helpers)                     | 1            |
-| `@danielsimonjr/mathts-workerpool`         | `packages/workerpool/`         | `MathWorkerPool` wrapper (fork)                                                  | 22           |
 | `@danielsimonjr/mathts-gpu`                | `gpu/`                         | Shared WebGPU device, buffer pool and shader manager                             | 9            |
 | `@danielsimonjr/mathts-wasm`               | `assembly/`                    | WASM backend (AssemblyScript), the sole WASM toolchain                           | 33           |
 | `@danielsimonjr/mathts-core`               | `core/`                        | Types, typed-function, factory substrate, seeded RNG                             | 174          |
@@ -57,7 +56,7 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-geometry`           | `geometry/`                    | Distances, hulls, triangulations, intersections, spatial transforms              | 39           |
 | `@danielsimonjr/mathts-statistics-kernels` | `packages/statistics-kernels/` | Native statistics kernels used by functions and statistics                       | 25           |
 | `@danielsimonjr/mathts-functions`          | `functions/`                   | Math functions via typed dispatch                                                | 590          |
-| `@danielsimonjr/mathts-parallel`           | `parallel/`                    | ComputePool, WebWorker operations                                                | 13           |
+| `@danielsimonjr/mathts-parallel`           | `parallel/`                    | ComputePool, WebWorker operations, `MathWorkerPool` (in `src/workerpool/`)       | 13           |
 | `@danielsimonjr/mathts-expression`         | `expression/`                  | Parser, AST, compiler and evaluator                                              | 487          |
 | `@danielsimonjr/mathts-plot`               | `plot/`                        | Headless SVG 2D/3D plotting for MathTS                                           | 22           |
 | `@danielsimonjr/mathts-workbook`           | `workbook/`                    | .mtsw notebook runtime + CLI                                                     | 43           |

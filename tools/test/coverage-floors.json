@@ -5,10 +5,6 @@
       "runner": "bun",
       "floor": 94
     },
-    "workerpool": {
-      "runner": "bun",
-      "floor": 65
-    },
     "core": {
       "runner": "bun",
       "floor": 61

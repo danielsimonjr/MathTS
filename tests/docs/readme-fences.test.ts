@@ -23,7 +23,6 @@ const README_PATHS = [
   'tensor/README.md',
   'autograd/README.md',
   'parallel/README.md',
-  'packages/workerpool/README.md',
   'gpu/README.md',
   'plot/README.md',
 ] as const;

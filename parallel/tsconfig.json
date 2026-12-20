@@ -6,7 +6,8 @@
     "rootDir": "./src",
     "noUnusedLocals": false,
     "noUnusedParameters": false,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM", "WebWorker"]
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "tests", "../node_modules/**"]

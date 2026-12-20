@@ -2,7 +2,7 @@
  * The twiddle table of the radix-2 cores.
  *
  * Two copies of the core exist: `functions/src/signal/transforms/fft-core-f64.ts` and
- * `packages/workerpool/src/numeric-kernels/fft-core.ts`. The workerpool package is published without the
+ * `parallel/src/workerpool/numeric-kernels/fft-core.ts`. The parallel package is published without the
  * functions package, so the two cannot share code. These tests pin the copies to the same
  * bits, bound the round-trip error of each copy, and pin the cache rules of each copy.
  */
@@ -18,7 +18,7 @@ import {
   fftFrameInPlace,
   setTwiddleCacheMaxBytes as setPoolTwiddleCacheMaxBytes,
   twiddleCacheState as poolTwiddleCacheState,
-} from '../../../../packages/workerpool/src/numeric-kernels/fft-core.js';
+} from '../../../../parallel/src/workerpool/numeric-kernels/fft-core.js';
 
 function series(n: number, seed: number): Float64Array {
   let s = seed;

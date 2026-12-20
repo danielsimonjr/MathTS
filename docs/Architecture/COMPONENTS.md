@@ -76,24 +76,6 @@ typed(name, { 'number': ..., 'Complex': ..., 'BigNumber, number': ... })
 The only consumer is `core` (which wraps it as `mathTyped` / `createMathTSTyped`). Forked so its type
 surface can be tightened for strict-mode dispatch (see `core`'s `MathTSTyped` / `SignatureImpl`).
 
-### @danielsimonjr/mathts-workerpool (`packages/workerpool/`)
-
-**Purpose**: Forked Web-Worker / worker-thread pool management — spawns, schedules, and tears down workers.
-
-```typescript
-export function canUseWasm(): boolean;
-export function canUseSharedMemory(): boolean;
-export async function initializePool(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>;
-export async function terminatePool(force?: boolean): Promise<void>;
-```
-
-Consumed only by `parallel`. `MathWorkerPool` chunks typed arrays with `chunkTyped` / `chunkPairTyped`
-(`slice`, not `subarray`, so each worker chunk owns its buffer region) and shares one `runChunks` helper
-for generic `map` / `filter` dispatch. `forEachMultiIndex` in `multi-index.ts` has **no imports** so
-`dist/worker.js` can use it for tensordot without pulling `core` or `parallel`; it is re-exported from
-`.` as `@internal` for `ComputePool` (PR batch 5). Ships a `workerpool-browser-shim.ts` for the browser
-build (its `canUse*` probes are the node/browser split).
-
 ### @danielsimonjr/mathts-gpu (`gpu/`)
 
 **Purpose**: Shared WebGPU foundation — device/adapter lifecycle, buffer pooling, capability detection, and a
@@ -264,10 +246,28 @@ export function chunkArray, calculateOptimalChunks, mergeFloat64Chunks, dispatch
 
 Depends on `workerpool` and `core` (core only for stable numeric primitives — still **not** `matrix`). The
 `WorkerPool` timeout/replacement plumbing is a security invariant — do not remove it. Tensordot walks
-`forEachMultiIndex` from workerpool (no local `_forEachIndex`). `dot` / `distance` share `gatedBinary`
+`forEachMultiIndex` from `src/workerpool/` (no local `_forEachIndex`). `dot` / `distance` share `gatedBinary`
 (`pairwiseDot` / `scaledDistance` sequential; worker methods parallel); `bitAnd` / `bitOr` / `bitXor`
 share `bitwiseBinary`; shifts share `bitwiseShift` (scalar vs array split once). Each helper passes the
 op name into `shouldParallelize` so per-op `'never'` entries govern.
+
+#### Worker pool (`parallel/src/workerpool/`, formerly `@danielsimonjr/mathts-workerpool`)
+
+**Purpose**: Forked Web-Worker / worker-thread pool management — spawns, schedules, and tears down workers.
+
+```typescript
+export function canUseWasm(): boolean;
+export function canUseSharedMemory(): boolean;
+export async function initializePool(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>;
+export async function terminatePool(force?: boolean): Promise<void>;
+```
+
+Used by `ComputePool` and `WorkerPool` in the same package, and its public names are re-exported from `@danielsimonjr/mathts-parallel`. `MathWorkerPool` chunks typed arrays with `chunkTyped` / `chunkPairTyped`
+(`slice`, not `subarray`, so each worker chunk owns its buffer region) and shares one `runChunks` helper
+for generic `map` / `filter` dispatch. `forEachMultiIndex` in `multi-index.ts` has **no imports** so
+`dist/worker.js` can use it for tensordot without pulling `core` or `parallel`; it is re-exported from
+`.` as `@internal` for `ComputePool` (PR batch 5). Ships a `workerpool-browser-shim.ts` for the browser
+build (its `canUse*` probes are the node/browser split).
 
 ---
 
