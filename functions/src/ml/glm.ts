@@ -4,7 +4,8 @@
  * `logisticRegression` (`./logistic-regression.ts`) fits the Bernoulli/logit
  * special case by a Newton step equivalent to Fisher scoring (the logit link
  * is canonical for the Bernoulli family, so the two coincide). `glm`
- * generalizes to the Poisson (log link) and Gamma (log or inverse link)
+ * generalizes to the Poisson (log link), Gamma (log or inverse link),
+ * Binomial (logit link) and Normal (identity link)
  * families via the standard IRLS recursion, which is Fisher scoring for any
  * link, canonical or not:
  *
@@ -13,7 +14,8 @@
  *
  * repeated until the linear predictor stabilizes. Mirrors R's `glm.fit` /
  * statsmodels' `GLM.fit` initialization (`mustart = y + 0.1` for Poisson,
- * `mustart = y` for Gamma) and unit-deviance formulas.
+ * `mustart = y` for Gamma, `(y + 0.5) / 2` for Binomial, `y` for Normal)
+ * and unit-deviance formulas.
  */
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -23,17 +25,19 @@ import {
 import { linsolve } from '../typed/numeric.js';
 
 /** Supported exponential-family distributions. */
-export type GlmFamily = 'poisson' | 'gamma';
+export type GlmFamily = 'poisson' | 'gamma' | 'binomial' | 'normal';
 
 /** Supported link functions. */
-export type GlmLink = 'log' | 'inverse';
+export type GlmLink = 'log' | 'inverse' | 'logit' | 'identity';
 
 /** Options for `glm`. */
 export interface GlmOptions {
-  /** Exponential family: `'poisson'` (counts) or `'gamma'` (positive continuous). */
+  /** Exponential family: `'poisson'` (counts), `'gamma'` (positive continuous),
+   * `'binomial'` (0/1 responses, logit link) or `'normal'` (identity link). */
   family: GlmFamily;
-  /** Link function. Default `'log'` for both families (`'inverse'` — the Gamma
-   * canonical link — is also supported for `family: 'gamma'`). */
+  /** Link function. Default `'log'` for Poisson and Gamma (`'inverse'` — the Gamma
+   * canonical link — is also supported for `family: 'gamma'`), `'logit'` for
+   * Binomial and `'identity'` for Normal. */
   link?: GlmLink;
   /** Prepend a column of ones (default true), matching `ols`'s convention. */
   intercept?: boolean;
@@ -71,11 +75,31 @@ function getLink(link: GlmLink): LinkFns {
       linkFn: (mu) => Math.log(mu),
     };
   }
-  return {
-    linkInv: (eta) => 1 / eta,
-    dMuDEta: (mu) => -mu * mu,
-    linkFn: (mu) => 1 / mu,
-  };
+  if (link === 'logit') {
+    return {
+      // Stable logistic: avoids overflow of exp(-eta) for large |eta|.
+      linkInv: (eta) => (eta >= 0 ? 1 / (1 + Math.exp(-eta)) : Math.exp(eta) / (1 + Math.exp(eta))),
+      dMuDEta: (mu) => mu * (1 - mu),
+      linkFn: (mu) => Math.log(mu / (1 - mu)),
+    };
+  }
+  if (link === 'identity') {
+    return {
+      linkInv: (eta) => eta,
+      dMuDEta: () => 1,
+      linkFn: (mu) => mu,
+    };
+  }
+  if (link === 'inverse') {
+    return {
+      linkInv: (eta) => 1 / eta,
+      dMuDEta: (mu) => -mu * mu,
+      linkFn: (mu) => 1 / mu,
+    };
+  }
+  throw new TypeError(
+    `glm: unknown link ${JSON.stringify(link)}; expected 'log', 'inverse', 'logit' or 'identity'`
+  );
 }
 
 interface FamilyFns {
@@ -106,6 +130,43 @@ function getFamily(family: GlmFamily): FamilyFns {
       },
     };
   }
+  if (family === 'binomial') {
+    return {
+      variance: (mu) => mu * (1 - mu),
+      deviance: (y, mu) => {
+        const a = y > 0 ? y * Math.log(y / mu) : 0;
+        const b = y < 1 ? (1 - y) * Math.log((1 - y) / (1 - mu)) : 0;
+        return 2 * (a + b);
+      },
+      defaultLink: 'logit',
+      validLinks: ['logit'],
+      mustart: (y) => y.map((yi) => (yi + 0.5) / 2),
+      validateY: (y) => {
+        if (y.some((yi) => !(yi === 0 || yi === 1))) {
+          throw new Error('glm: binomial family requires y values of 0 or 1');
+        }
+      },
+    };
+  }
+  if (family === 'normal') {
+    return {
+      variance: () => 1,
+      deviance: (y, mu) => (y - mu) * (y - mu),
+      defaultLink: 'identity',
+      validLinks: ['identity'],
+      mustart: (y) => y.slice(),
+      validateY: (y) => {
+        if (y.some((yi) => !Number.isFinite(yi))) {
+          throw new Error('glm: normal family requires finite y');
+        }
+      },
+    };
+  }
+  if (family !== 'gamma') {
+    throw new TypeError(
+      `glm: unknown family ${JSON.stringify(family)}; expected 'poisson', 'gamma', 'binomial' or 'normal'`
+    );
+  }
   return {
     variance: (mu) => mu * mu,
     deviance: (y, mu) => 2 * (-Math.log(y / mu) + (y - mu) / mu),
@@ -122,8 +183,9 @@ function getFamily(family: GlmFamily): FamilyFns {
 
 /**
  * Fit a generalized linear model `μ = linkInverse(Xβ)` by IRLS (Fisher
- * scoring). Supports `family: 'poisson'` (log link only) and `family:
- * 'gamma'` (log or inverse link).
+ * scoring). Supports `family: 'poisson'` (log link only), `family:
+ * 'gamma'` (log or inverse link), `family: 'binomial'` (logit link) and
+ * `family: 'normal'` (identity link). Unknown family or link names throw a TypeError.
  *
  * @param XInput - Design matrix (rows = observations, cols = predictors)
  * @param response - Response vector (non-negative for Poisson, strictly positive for Gamma)

@@ -3,6 +3,7 @@ import { computePool } from '@danielsimonjr/mathts-parallel';
 import { sortF64Dispatch } from '../../wasm/sort/wasm-bridge.js';
 import { erfcSelfContained } from '../../wasm/special/scalars.js';
 import { kernelSource } from '../fast-paths/parallel-map.js';
+import { kolmogorovSf } from './kolmogorov-distribution.js';
 import { assertLoopOrder } from '../../shared/limits.js';
 import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -129,17 +130,9 @@ export async function kolmogorovSmirnovTest(
     dMax = Math.max(dMax, dPlus, dMinus);
   }
 
-  // Approximate p-value using Kolmogorov distribution
-  // P(D_n > d) ~ 2 * sum_{k=1}^{inf} (-1)^{k+1} * exp(-2k^2 * n * d^2)
-  const sqrtN = Math.sqrt(n);
-  const z = (sqrtN + 0.12 + 0.11 / sqrtN) * dMax;
-  let pValue = 0;
-  for (let k = 1; k <= 100; k++) {
-    const term = 2 * (k % 2 === 1 ? 1 : -1) * Math.exp(-2 * k * k * z * z);
-    pValue += term;
-    if (Math.abs(term) < 1e-15) break;
-  }
-  pValue = Math.max(0, Math.min(1, pValue));
+  // Exact two-sided p-value P(D_n > d), the same value scipy.stats.ks_1samp
+  // returns with method='auto' (always exact) (#1593).
+  const pValue = kolmogorovSf(n, dMax);
 
   const baseResult: KSTestResult = { statistic: dMax, pValue };
 

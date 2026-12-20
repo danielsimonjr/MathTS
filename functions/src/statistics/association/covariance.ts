@@ -136,6 +136,12 @@ function covarianceArray(
   ddof = 1,
   opts: CovLayoutOptions = {}
 ): number | number[][] {
+  // Same contract as `variance`/`std`: ddof is a non-negative integer (#1593).
+  if (typeof ddof !== 'number' || !Number.isInteger(ddof) || ddof < 0) {
+    throw new TypeError(
+      `cov: ddof must be a non-negative integer (got ${typeof ddof === 'number' ? ddof : JSON.stringify(ddof)})`
+    );
+  }
   if (y !== undefined) {
     if (opts.rowvar === true) {
       throw new Error('cov: rowvar applies to the matrix form only (pass one matrix)');
