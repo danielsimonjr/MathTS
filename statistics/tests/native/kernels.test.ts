@@ -13,9 +13,9 @@ import {
   sumNumberLeaves,
   weightedMean,
   zscore,
-} from '../src/native.js';
+} from '../../src/native.js';
 
-describe('@danielsimonjr/mathts-statistics-kernels', () => {
+describe('@danielsimonjr/mathts-statistics kernels', () => {
   it('computes leaf reductions and descriptive statistics', () => {
     expect(sumNumberLeaves([1, 2, 3, 4])).toBe(10);
     expect(productNumberLeaves([1, 2, 3, 4])).toBe(24);

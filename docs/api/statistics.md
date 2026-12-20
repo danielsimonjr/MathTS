@@ -2,12 +2,13 @@
 
 Statistics and probability for MathTS: descriptive statistics, distributions, hypothesis tests and combinatorics.
 
-statistics depends on arithmetic, core, functions, matrix and statistics-kernels. It owns the reduction factories, descriptive measures and selection algorithms, and it also exports distributions and inference from functions. It is not a thin re-export. Its ./internal entry carries the MathJS statistics mode; compat/src/statistics/statistics.ts is a thin binder to @danielsimonjr/mathts-statistics/internal.
+statistics depends on arithmetic, core, geometry and matrix, and on functions as a peer. It owns the reduction factories, descriptive measures and selection algorithms, and it also exports distributions and inference from functions. It is not a thin re-export. Its ./internal entry carries the MathJS statistics mode; compat/src/statistics/statistics.ts is a thin binder to @danielsimonjr/mathts-statistics/internal.
 
 - **Package:** `@danielsimonjr/mathts-statistics` 0.5.4
 - **Directory:** `statistics/`
-- **Dependencies:** `mathts-arithmetic`, `mathts-core`, `mathts-functions`, `mathts-matrix`, `mathts-statistics-kernels`
-- **Entry points:** `.`, `./package.json`, `./internal`
+- **Dependencies:** `mathts-arithmetic`, `mathts-core`, `mathts-geometry`, `mathts-matrix`
+- **Peer dependencies:** `mathts-functions`
+- **Entry points:** `.`, `./package.json`, `./internal`, `./kernels`
 
 ## Installation
 
@@ -42,4 +43,5 @@ npm install @danielsimonjr/mathts-statistics
 ## See also
 
 - [statistics/README.md](../../statistics/README.md) — package README
+- [statistics-kernels.md](./statistics-kernels.md) — the `./kernels` subpath (native statistics kernels)
 - [API index](./README.md)

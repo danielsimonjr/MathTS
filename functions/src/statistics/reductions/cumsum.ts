@@ -1,1 +1,1 @@
-export { createCumSum } from '@danielsimonjr/mathts-statistics-kernels';
+export { createCumSum } from '@danielsimonjr/mathts-statistics/kernels';

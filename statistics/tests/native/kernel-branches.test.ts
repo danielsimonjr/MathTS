@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as F from '@danielsimonjr/mathts-functions';
-import { rejectMisusedIndexedSum } from '../src/sum-indexed-guard.js';
+import { rejectMisusedIndexedSum } from '../../src/sum-indexed-guard.js';
 
 // Branch coverage for the native statistics kernels, through the public functions API.
 // The vitest alias resolves the kernels package to src/, so these calls measure src/.
