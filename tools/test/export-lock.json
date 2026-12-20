@@ -1,4 +1,233 @@
 {
+  "@danielsimonjr/mathts-statistics-kernels": {
+    ".": {
+      "DescribeResult": {
+        "kind": "type"
+      },
+      "HistogramResult": {
+        "kind": "type"
+      },
+      "NUMBER_ARITH": {
+        "kind": "object"
+      },
+      "NaNPolicyOptions": {
+        "kind": "type"
+      },
+      "NumpyQuantileMethod": {
+        "kind": "type"
+      },
+      "ParsedQuantileOptions": {
+        "kind": "type"
+      },
+      "QuantileArith": {
+        "kind": "type"
+      },
+      "QuantilePlan": {
+        "kind": "type"
+      },
+      "QuantileSeqOptions": {
+        "kind": "type"
+      },
+      "_kendallTauCore": {
+        "kind": "function"
+      },
+      "acf": {
+        "kind": "function"
+      },
+      "assertNumpyQuantileMethod": {
+        "kind": "function"
+      },
+      "blendNumber": {
+        "kind": "function"
+      },
+      "centralMoment": {
+        "kind": "function"
+      },
+      "countNumberLeaves": {
+        "kind": "function"
+      },
+      "createCompatBridgeSum": {
+        "kind": "function"
+      },
+      "createCompatMode": {
+        "kind": "function"
+      },
+      "createCompatProd": {
+        "kind": "function"
+      },
+      "createCorr": {
+        "kind": "function"
+      },
+      "createCumSum": {
+        "kind": "function"
+      },
+      "createMad": {
+        "kind": "function"
+      },
+      "createMax": {
+        "kind": "function"
+      },
+      "createMean": {
+        "kind": "function"
+      },
+      "createMedian": {
+        "kind": "function"
+      },
+      "createMin": {
+        "kind": "function"
+      },
+      "createMode": {
+        "kind": "function"
+      },
+      "createPartitionSelect": {
+        "kind": "function"
+      },
+      "createProd": {
+        "kind": "function"
+      },
+      "createQuantileSeq": {
+        "kind": "function"
+      },
+      "createSelectedCorr": {
+        "kind": "function"
+      },
+      "createStd": {
+        "kind": "function"
+      },
+      "createSum": {
+        "kind": "function"
+      },
+      "createVariance": {
+        "kind": "function"
+      },
+      "createVarianceDdof": {
+        "kind": "function"
+      },
+      "describe": {
+        "kind": "function"
+      },
+      "detrend": {
+        "kind": "function"
+      },
+      "ewma": {
+        "kind": "function"
+      },
+      "exactOrder": {
+        "kind": "function"
+      },
+      "flattenForStatistics": {
+        "kind": "function"
+      },
+      "foldNumberLeaves": {
+        "kind": "function"
+      },
+      "gmean": {
+        "kind": "function"
+      },
+      "histogram": {
+        "kind": "function"
+      },
+      "hmean": {
+        "kind": "function"
+      },
+      "iqr": {
+        "kind": "function"
+      },
+      "isConstantArrayLike": {
+        "kind": "function"
+      },
+      "kendallPExact": {
+        "kind": "function"
+      },
+      "kendallShouldUseExact": {
+        "kind": "function"
+      },
+      "kendallTau": {
+        "kind": "function"
+      },
+      "kurtosis": {
+        "kind": "function"
+      },
+      "moment": {
+        "kind": "function"
+      },
+      "movingAverage": {
+        "kind": "function"
+      },
+      "orderStatistics": {
+        "kind": "function"
+      },
+      "orderedSquaredDeviations": {
+        "kind": "function"
+      },
+      "parseQuantileThirdArg": {
+        "kind": "function"
+      },
+      "partitionSelectInPlace": {
+        "kind": "function"
+      },
+      "productNumberLeaves": {
+        "kind": "function"
+      },
+      "ptp": {
+        "kind": "function"
+      },
+      "quantileOfSorted": {
+        "kind": "function"
+      },
+      "quantileOfUnsorted": {
+        "kind": "function"
+      },
+      "quantilePlan": {
+        "kind": "function"
+      },
+      "rankdata": {
+        "kind": "function"
+      },
+      "reduceExtreme": {
+        "kind": "function"
+      },
+      "rejectMisusedIndexedSum": {
+        "kind": "function"
+      },
+      "sem": {
+        "kind": "function"
+      },
+      "skewness": {
+        "kind": "function"
+      },
+      "spearman": {
+        "kind": "function"
+      },
+      "sumNumberLeaves": {
+        "kind": "function"
+      },
+      "trimmedMean": {
+        "kind": "function"
+      },
+      "typedArrayPairToNumbers": {
+        "kind": "function"
+      },
+      "variation": {
+        "kind": "function"
+      },
+      "weightedMean": {
+        "kind": "function"
+      },
+      "weightedMedian": {
+        "kind": "function"
+      },
+      "weightedQuantile": {
+        "kind": "function"
+      },
+      "weightedVariance": {
+        "kind": "function"
+      },
+      "zscore": {
+        "kind": "function"
+      }
+    }
+  },
   "@danielsimonjr/mathts-typed-function": {
     ".": {
       "ConversionDef": {
@@ -3763,6 +3992,9 @@
         "kind": "function"
       },
       "isBadLuFactorPivot": {
+        "kind": "function"
+      },
+      "isFlatNumberArray": {
         "kind": "function"
       },
       "isFloatTyped": {
@@ -13344,6 +13576,29 @@
         "kind": "function"
       },
       "zscore": {
+        "kind": "function"
+      }
+    },
+    "./internal": {
+      "MathjsStatisticsContext": {
+        "kind": "type"
+      },
+      "MathjsStatisticsDependencyName": {
+        "kind": "type"
+      },
+      "MathjsStatisticsName": {
+        "kind": "type"
+      },
+      "bindMathjsQuantile": {
+        "kind": "function"
+      },
+      "bindMathjsStatistics": {
+        "kind": "function"
+      },
+      "createMathjsMedian": {
+        "kind": "function"
+      },
+      "createMathjsPartitionSelect": {
         "kind": "function"
       }
     }

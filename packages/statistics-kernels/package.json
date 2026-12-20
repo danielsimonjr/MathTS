@@ -1,0 +1,70 @@
+{
+  "name": "@danielsimonjr/mathts-statistics-kernels",
+  "version": "0.1.0",
+  "description": "Native statistics kernels",
+  "author": "Daniel Simon Jr.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/native.js",
+  "types": "./dist/native.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/native.js",
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown src/native.ts --format esm && tsc -p tsconfig.json && node ../../tools/ensure-js-sourcemaps.mjs",
+    "build:prod": "bun run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "tsdown": {
+    "fixedExtension": false,
+    "dts": false,
+    "outputOptions": {
+      "comments": {
+        "legal": true,
+        "annotation": true,
+        "jsdoc": false
+      }
+    },
+    "sourcemap": true
+  },
+  "dependencies": {
+    "@danielsimonjr/mathts-arithmetic": "^0.2.4",
+    "@danielsimonjr/mathts-core": "^0.30.3",
+    "@danielsimonjr/mathts-geometry": "^0.1.0",
+    "@danielsimonjr/mathts-matrix": "^0.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "tsdown": "^0.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielsimonjr/MathTS.git",
+    "directory": "packages/statistics-kernels"
+  },
+  "homepage": "https://github.com/danielsimonjr/MathTS#readme",
+  "bugs": {
+    "url": "https://github.com/danielsimonjr/MathTS/issues"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22.12"
+  }
+}

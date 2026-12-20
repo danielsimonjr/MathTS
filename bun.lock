@@ -91,6 +91,7 @@
         "@danielsimonjr/mathts-matrix": "^0.13.1",
         "@danielsimonjr/mathts-numbers": "^0.2.2",
         "@danielsimonjr/mathts-parallel": "^0.12.2",
+        "@danielsimonjr/mathts-statistics": "^0.5.4",
         "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
       },
       "devDependencies": {
@@ -156,6 +157,7 @@
         "@danielsimonjr/mathts-gpu": "^0.4.1",
         "@danielsimonjr/mathts-matrix": "^0.13.1",
         "@danielsimonjr/mathts-parallel": "^0.12.2",
+        "@danielsimonjr/mathts-statistics-kernels": "^0.1.0",
         "@danielsimonjr/mathts-trigonometry": "^0.2.4",
         "bignumber.js": "^11.1.5",
         "complex.js": "^2.2.5",
@@ -237,6 +239,22 @@
       "version": "0.2.2",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.30.0",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
+    "packages/statistics-kernels": {
+      "name": "@danielsimonjr/mathts-statistics-kernels",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-arithmetic": "^0.2.4",
+        "@danielsimonjr/mathts-core": "^0.30.3",
+        "@danielsimonjr/mathts-geometry": "^0.1.0",
+        "@danielsimonjr/mathts-matrix": "^0.13.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -338,7 +356,11 @@
       "name": "@danielsimonjr/mathts-statistics",
       "version": "0.5.4",
       "dependencies": {
+        "@danielsimonjr/mathts-arithmetic": "^0.2.4",
+        "@danielsimonjr/mathts-core": "^0.30.3",
         "@danielsimonjr/mathts-functions": "^0.89.1",
+        "@danielsimonjr/mathts-matrix": "^0.13.1",
+        "@danielsimonjr/mathts-statistics-kernels": "^0.1.0",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -506,6 +528,8 @@
     "@danielsimonjr/mathts-signal": ["@danielsimonjr/mathts-signal@workspace:signal"],
 
     "@danielsimonjr/mathts-statistics": ["@danielsimonjr/mathts-statistics@workspace:statistics"],
+
+    "@danielsimonjr/mathts-statistics-kernels": ["@danielsimonjr/mathts-statistics-kernels@workspace:packages/statistics-kernels"],
 
     "@danielsimonjr/mathts-tensor": ["@danielsimonjr/mathts-tensor@workspace:tensor"],
 

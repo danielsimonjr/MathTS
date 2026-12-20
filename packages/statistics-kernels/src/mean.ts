@@ -1,0 +1,122 @@
+import {
+  accumulateScalars,
+  reductionError as improveErrorMessage,
+} from '@danielsimonjr/mathts-matrix/internal';
+import {
+  containsCollections,
+  reduce,
+  arraySize,
+  factory,
+} from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+
+// Type definitions for mean
+interface MatrixType {
+  forEach(callback: (value: unknown) => void, skipZeros: boolean, recurse: boolean): void;
+  map(callback: (value: unknown) => unknown, skipZeros: boolean, recurse: boolean): MatrixType;
+  size(): number[];
+  valueOf(): unknown[] | unknown[][];
+  create(data: unknown[], datatype?: string): MatrixType;
+  datatype(): string | undefined;
+}
+
+interface MeanDependencies {
+  typed: TypedFunction;
+  add: TypedFunction;
+  divide: TypedFunction;
+  parseNumberWithConfig: (value: string) => unknown;
+}
+
+const name = 'mean';
+const dependencies = ['typed', 'add', 'divide', 'parseNumberWithConfig'];
+
+export const createMean = /* #__PURE__ */ factory(
+  name,
+  dependencies,
+  ({ typed, add, divide, parseNumberWithConfig }: MeanDependencies) => {
+    /** A string value becomes a number of the configured type, as in `sum`. */
+    const toValue = (v: unknown): unknown => (typeof v === 'string' ? parseNumberWithConfig(v) : v);
+
+    /**
+     * Compute the mean value of matrix or a list with values.
+     * In case of a multidimensional array, the mean of the flattened array
+     * will be calculated. When `dim` is provided, the maximum over the selected
+     * dimension will be calculated. Parameter `dim` is zero-based.
+     *
+     * Syntax:
+     *
+     *     math.mean(a, b, c, ...)
+     *     math.mean(A)
+     *     math.mean(A, dimension)
+     *
+     * Examples:
+     *
+     *     math.mean(2, 1, 4, 3)                     // returns 2.5
+     *     math.mean([1, 2.7, 3.2, 4])               // returns 2.725
+     *
+     *     math.mean([[2, 5], [6, 3], [1, 7]], 0)    // returns [3, 5]
+     *     math.mean([[2, 5], [6, 3], [1, 7]], 1)    // returns [3.5, 4.5, 4]
+     *
+     * See also:
+     *
+     *    median, min, max, sum, prod, std, variance
+     *
+     * @param {... *} args  A single matrix or or multiple scalar values
+     * @return {*} The mean of all values
+     */
+    return typed(name, {
+      // mean([a, b, c, d, ...])
+      'Array | Matrix': _mean,
+
+      // mean([a, b, c, d, ...], dim)
+      'Array | Matrix, number | BigNumber': _nmeanDim,
+
+      // mean(a, b, c, d, ...)
+      '...': function (args: unknown[]): unknown {
+        if (containsCollections(args)) {
+          throw new TypeError('Scalar values expected in function mean');
+        }
+
+        return _mean(args);
+      },
+    });
+
+    /**
+     * Calculate the mean value in an n-dimensional array, returning a
+     * n-1 dimensional array
+     * @param {Array | Matrix} array - Input array or matrix
+     * @param {number | BigNumber} dim - Dimension along which to compute mean
+     * @return {number | BigNumber | Array | Matrix} mean
+     * @private
+     */
+    function _nmeanDim(
+      array: unknown[] | MatrixType,
+      dim: number | { valueOf(): number }
+    ): unknown {
+      try {
+        const dimValue = typeof dim === 'number' ? dim : dim.valueOf();
+        const sum = reduce(array, dimValue, (a: unknown, b: unknown) =>
+          add(toValue(a), toValue(b))
+        );
+        const s = Array.isArray(array) ? arraySize(array) : (array as MatrixType).size();
+        return divide(sum, s[dimValue]);
+      } catch (err) {
+        throw improveErrorMessage(err, 'mean', undefined);
+      }
+    }
+
+    /**
+     * Recursively calculate the mean value in an n-dimensional array
+     * @param {Array | Matrix} array - Input array or matrix
+     * @return {number | BigNumber | Complex} mean
+     * @private
+     */
+    function _mean(array: unknown[] | MatrixType): unknown {
+      const { sum, num } = accumulateScalars(array, 'mean', add, parseNumberWithConfig);
+      if (num === 0) {
+        throw new Error('Cannot calculate the mean of an empty array');
+      }
+      return divide(sum, num);
+    }
+  }
+);
