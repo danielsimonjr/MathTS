@@ -1,8 +1,10 @@
 # Plan: Symbolic regression expansion
 
+> **🗄️ Historical / completed.** This document records finished work and was moved to `docs/archive/` on 2026-12-20. It is kept for reference and is not current guidance.
+
 **Status:** SR-1 through SR-7 implemented. Remaining PRs are planning only. This file is the contract for the implementation PRs below.
 **Tree reviewed:** `5db1f780` (`main`, `chore: release packages` #581). Re-read a cited file if `main` has moved. Paths were checked on that commit; line numbers were not used, because they move.
-**Source of truth for the shipped surface:** [`docs/reference/scalar-search.md`](../reference/scalar-search.md). This plan does not rewrite that page's defaults, scores, or non-goals. SR-17 adds a walkthrough beside them.
+**Source of truth for the shipped surface:** [`docs/reference/scalar-search.md`](../../reference/scalar-search.md). This plan does not rewrite that page's defaults, scores, or non-goals. SR-17 adds a walkthrough beside them.
 **Goal:** a stronger scalar symbolic-regression engine, landed as small PRs. Every PR merges to `main` on its own. The recommended order is the list below. A later PR does not import a symbol that only an earlier PR adds. New behavior is opt-in. With the new options omitted, the recorded seed-7 front stays byte-identical.
 
 ## What this engine is
@@ -79,7 +81,7 @@ The recorded contract is `PINNED_ROWS` in `functions/tests/scalar-search.test.ts
 
 ### Docs and examples
 
-- [`docs/reference/scalar-search.md`](../reference/scalar-search.md) is the contract: exports, scores, mutation weights, bridge rules, non-goals.
+- [`docs/reference/scalar-search.md`](../../reference/scalar-search.md) is the contract: exports, scores, mutation weights, bridge rules, non-goals.
 - `functions/README.md` documents the driver in one paragraph. Its code sample never calls `searchScalars`.
 - `expression/README.md` documents `enumerateScalars`.
 - Generated indexes list the exports in `docs/reference/functions.md` and `docs/api/functions.md`.
@@ -384,7 +386,7 @@ Also accept `columns` as a `Readonly<Record<string, Float64Array>>` on a small i
 
 - A new package, a new default population, or a new default mutation weight.
 - Retuning annealing, parsimony, tournament pressure, or migration. Those numbers are the recorded search.
-- AIC, BIC, or any new score column. `scoreFront` on the linear scale stays `null`. [`docs/plans/COMPLETION_PLAN.md`](./COMPLETION_PLAN.md) left that question open and said not to add a score. This plan does not add one.
+- AIC, BIC, or any new score column. `scoreFront` on the linear scale stays `null`. [`docs/archive/plans/COMPLETION_PLAN.md`](./COMPLETION_PLAN.md) left that question open and said not to add a score. This plan does not add one.
 - Template expressions, denoising, and feature selection. The completion plan recorded them as deferred. They stay deferred.
 - Embedding another language's search runtime. The reference non-goal stands. Evolution stays `searchScalars`, `enumerateScalars`, and the mutation operators.
 - A `UnitTensor`, or SI checking on `Tensor`. Dimension checks apply to `ScalarNode` only.

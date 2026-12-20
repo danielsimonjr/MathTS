@@ -37,14 +37,14 @@ which uses 40+ duck-typed type checks.
 
 ```text
 ScalarNode tree (expression scalar-structure toolkit)
-  → scalarToNode (functions/scalar-node-bridge.ts) → expression Node → simplify / toTex → nodeToScalar
-  → compileScalar / compileScalarGradient (functions/scalar-compile.ts): one register tape,
+  → scalarToNode (functions/src/scalar/scalar-node-bridge.ts) → expression Node → simplify / toTex → nodeToScalar
+  → compileScalar / compileScalarGradient (functions/src/scalar/scalar-compile.ts): one register tape,
     column Float64Array bindings; gradient adds one lane per fitted parameter
-  → fitScalarParameters (functions/fit-scalar.ts): freeze included rows at the start,
+  → fitScalarParameters (functions/src/scalar/fit-scalar.ts): freeze included rows at the start,
     compileScalarGradient residuals → levenbergMarquardt / bfgs / nelderMead → l2 SE from JᵀJ
   → CompiledScalar.evaluate(rows): per-row valid mask (no typed dispatch per row)
   → optional paretoFront / scoreFront / selectFrontModel on { loss, complexity, item } rows
-  → numericallyEquivalent (functions/numeric-equivalence.ts): SeededRng.next samples → compileScalar on both trees → nearlyEqual per valid row (consistent is evidence, not proof)
+  → numericallyEquivalent (functions/src/scalar/numeric-equivalence.ts): SeededRng.next samples → compileScalar on both trees → nearlyEqual per valid row (consistent is evidence, not proof)
 ```
 
 The autodiff tape records input ids, output size, and a backward closure; it does not inspect whether the forward op ran in JS, on a worker, or in WASM (see `docs/reference/scalar-search.md`).
@@ -322,7 +322,7 @@ math.add(a, b)
   5. Returns typed result
 
 The arithmetic factories are activated by arithmetic/src/factory-scope/activate.ts. Other
-mathjs factories (functions/src/{algebra,type,utils,...}/) are wired via
+mathjs factories (functions/src/{algebra,relational,matrix-functions,...}/) are wired via
 functions/src/factories/index.ts (re-exported from index.ts) and registered
 through the factory path. The dormant, unreachable synced remnant is no longer in
 the tree (see CLAUDE.md's "Syncing from mathjs" section).

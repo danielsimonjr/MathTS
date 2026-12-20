@@ -17,46 +17,59 @@ It maintains API compatibility with math.js through a dedicated compatibility la
 
 ## Key Metrics
 
-The figures below come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `npm run docs:deps:full`.
+The figures below come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `bun run docs:deps`.
 
 There is one active code graph. Every file is reachable from a package `src/index.ts`.
 
 | Metric                       | Value                                                        |
 | ---------------------------- | ------------------------------------------------------------ |
-| TypeScript Files             | 1,269 (0 unused)                                             |
-| Lines of Code                | 213,797                                                      |
-| Total Exports                | 6,889 (2,982 re-exports)                                     |
-| Modules                      | 82                                                           |
-| Circular Dependencies        | 0 runtime (0 type-only)                                      |
-| Classes / Interfaces / Funcs | 60 / 594 / 2,285 (168 type guards, 1,635 constants, 0 enums) |
+| TypeScript Files             | 1,909 (0 unused)                                             |
+| Lines of Code                | 321,228                                                      |
+| Total Exports                | 13,907 (6,849 re-exports)                                    |
+| Modules                      | 129                                                          |
+| Circular Dependencies        | 1 runtime (3 type-only)                                      |
+| Classes / Interfaces / Funcs | 67 / 803 / 3,250 (230 type guards, 2,479 constants, 0 enums) |
+
+`repo-tools map` counts type-only cycles differently and reports 1 runtime and
+4 type-only circular dependencies. The Verification table at the end of this
+file uses the `repo-tools` figures.
 
 ## Packages
 
-The monorepo has **24 npm packages**. The 16 primary packages are listed below;
-the other 8 are thin re-export leaf packages (`parser`, `ast`, `evaluator`,
-`units`, `numbers`, `linalg`, `statistics`,
-`signal`) — see `ARCHITECTURE.md`. AssemblyScript (`assembly/`) is the sole WASM
+The monorepo has **26 public npm packages**, all under the
+`@danielsimonjr/mathts-*` scope. AssemblyScript (`assembly/`) is the sole WASM
 toolchain. The Active Files column counts the `src/` files of each package, per
-`dependency-graph.json`; regenerate with `npm run docs:deps:full`.
+`dependency-graph.json` (1,909 `src/` files in total); regenerate with
+`bun run docs:deps`.
 
-| Package                                   | Description                                                  | Active Files |
-| ----------------------------------------- | ------------------------------------------------------------ | ------------ |
-| `@danielsimonjr/mathts-typed-function`    | Type dispatch system (forked)                                | 1            |
-| `@danielsimonjr/mathts-workerpool`        | Worker pool management (forked)                              | 13           |
-| `@danielsimonjr/mathts-gpu`               | Shared WebGPU device, buffer pool and shader manager         | 9            |
-| `@danielsimonjr/mathts-core`              | Types, typed-function, factory, seeded RNG                   | 160          |
-| `@danielsimonjr/mathts-matrix`            | DenseMatrix, SparseMatrix, backends                          | 72           |
-| `@danielsimonjr/mathts-tensor`            | Rank-N Float64Array-backed dense Tensor (einsum/contraction) | 23           |
-| `@danielsimonjr/mathts-autograd`          | Forward + reverse-mode automatic differentiation over Tensor | 7            |
-| `@danielsimonjr/mathts-arithmetic`        | Typed arithmetic and factories                               | 109          |
-| `@danielsimonjr/mathts-trigonometry`      | Typed trigonometry and factories                             | 33           |
-| `@danielsimonjr/mathts-functions`         | Math functions via typed dispatch                            | 424          |
-| `@danielsimonjr/mathts-parallel`          | ComputePool, WebWorker operations                            | 16           |
-| `@danielsimonjr/mathts-expression`        | Parser/compiler/evaluator (fully functional)                 | 492          |
-| `@danielsimonjr/mathts-plot`              | Headless SVG 2D/3D plotting for MathTS                       | 22           |
-| `@danielsimonjr/mathts-workbook`          | .mtsw notebook runtime + CLI                                 | 25           |
-| `@danielsimonjr/mathts-compat`            | mathjs compatibility shim                                    | 178          |
-| `@danielsimonjr/mathts-wasm` (`assembly`) | WASM backend (AssemblyScript) — sole WASM toolchain          | 29           |
+| Package                                    | Directory                      | Description                                                                      | Active Files |
+| ------------------------------------------ | ------------------------------ | -------------------------------------------------------------------------------- | ------------ |
+| `@danielsimonjr/mathts-typed-function`     | `packages/typed-function/`     | typed-function helpers (fork re-exports plus MathTS helpers)                     | 1            |
+| `@danielsimonjr/mathts-workerpool`         | `packages/workerpool/`         | `MathWorkerPool` wrapper (fork)                                                  | 22           |
+| `@danielsimonjr/mathts-gpu`                | `gpu/`                         | Shared WebGPU device, buffer pool and shader manager                             | 9            |
+| `@danielsimonjr/mathts-wasm`               | `assembly/`                    | WASM backend (AssemblyScript), the sole WASM toolchain                           | 33           |
+| `@danielsimonjr/mathts-core`               | `core/`                        | Types, typed-function, factory substrate, seeded RNG                             | 174          |
+| `@danielsimonjr/mathts-matrix`             | `matrix/`                      | DenseMatrix, SparseMatrix, backends                                              | 107          |
+| `@danielsimonjr/mathts-tensor`             | `tensor/`                      | Rank-N Float64Array-backed dense Tensor (einsum/contraction)                     | 27           |
+| `@danielsimonjr/mathts-autograd`           | `autograd/`                    | Forward + reverse-mode automatic differentiation over Tensor                     | 14           |
+| `@danielsimonjr/mathts-arithmetic`         | `arithmetic/`                  | Typed arithmetic and factories                                                   | 74           |
+| `@danielsimonjr/mathts-trigonometry`       | `trigonometry/`                | Typed trigonometry and factories                                                 | 33           |
+| `@danielsimonjr/mathts-geometry`           | `geometry/`                    | Distances, hulls, triangulations, intersections, spatial transforms              | 39           |
+| `@danielsimonjr/mathts-statistics-kernels` | `packages/statistics-kernels/` | Native statistics kernels used by functions and statistics                       | 25           |
+| `@danielsimonjr/mathts-functions`          | `functions/`                   | Math functions via typed dispatch                                                | 590          |
+| `@danielsimonjr/mathts-parallel`           | `parallel/`                    | ComputePool, WebWorker operations                                                | 13           |
+| `@danielsimonjr/mathts-expression`         | `expression/`                  | Parser, AST, compiler and evaluator                                              | 487          |
+| `@danielsimonjr/mathts-plot`               | `plot/`                        | Headless SVG 2D/3D plotting for MathTS                                           | 22           |
+| `@danielsimonjr/mathts-workbook`           | `workbook/`                    | .mtsw notebook runtime + CLI                                                     | 43           |
+| `@danielsimonjr/mathts-compat`             | `compat/`                      | Thin mathjs compatibility shim that delegates to the native packages             | 182          |
+| `@danielsimonjr/mathts-statistics`         | `statistics/`                  | Statistics: owns reduction factories, descriptive measures and selection         | 3            |
+| `@danielsimonjr/mathts-numbers`            | `numbers/`                     | Complex, Fraction, BigNumber; owns the decimal power and trig kernels for compat | 5            |
+| `@danielsimonjr/mathts-linalg`             | `linalg/`                      | Focused re-export of matrix decompositions                                       | 1            |
+| `@danielsimonjr/mathts-signal`             | `signal/`                      | Focused re-export of the signal domain                                           | 1            |
+| `@danielsimonjr/mathts-units`              | `units/`                       | Focused re-export of the core unit system                                        | 1            |
+| `@danielsimonjr/mathts-parser`             | `parser/`                      | Focused re-export of the expression parser                                       | 1            |
+| `@danielsimonjr/mathts-ast`                | `ast/`                         | Focused re-export of the AST node constructors                                   | 1            |
+| `@danielsimonjr/mathts-evaluator`          | `evaluator/`                   | Focused re-export of compile and evaluate                                        | 1            |
 
 Versions are not listed here. Each package's `package.json` gives its version.
 

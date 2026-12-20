@@ -33,7 +33,7 @@ A file name in code style with no link is a generated report. `bun run build` an
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Architecture/OVERVIEW.md](Architecture/OVERVIEW.md)                   | High-level system overview.                                                                                                                                                                                                                                        |
 | [Architecture/ARCHITECTURE.md](Architecture/ARCHITECTURE.md)           | Detailed architecture.                                                                                                                                                                                                                                             |
-| [Architecture/COMPONENTS.md](Architecture/COMPONENTS.md)               | Per-package component reference — purpose, key exported types, and dependencies for all 24 packages.                                                                                                                                                               |
+| [Architecture/COMPONENTS.md](Architecture/COMPONENTS.md)               | Per-package component reference — purpose, key exported types, and dependencies for all 26 public packages.                                                                                                                                                        |
 | [Architecture/API.md](Architecture/API.md)                             | Architectural API surface.                                                                                                                                                                                                                                         |
 | [Architecture/DATAFLOW.md](Architecture/DATAFLOW.md)                   | Data-flow through packages.                                                                                                                                                                                                                                        |
 | `Architecture/DEPENDENCY_GRAPH.md`                                     | Package dependency graph (see also the generated `dependency-graph.json/.yaml`).                                                                                                                                                                                   |
@@ -63,20 +63,35 @@ A file name in code style with no link is a generated report. `bun run build` an
 
 ## 3. API (per package) ✅
 
-| Doc                                    | Package                             |
-| -------------------------------------- | ----------------------------------- |
-| [api/README.md](api/README.md)         | API docs landing.                   |
-| [api/core.md](api/core.md)             | `@danielsimonjr/mathts-core`.       |
-| [api/matrix.md](api/matrix.md)         | `@danielsimonjr/mathts-matrix`.     |
-| [api/functions.md](api/functions.md)   | `@danielsimonjr/mathts-functions`.  |
-| [api/parallel.md](api/parallel.md)     | `@danielsimonjr/mathts-parallel`.   |
-| [api/compat.md](api/compat.md)         | `@danielsimonjr/mathts-compat`.     |
-| [api/autograd.md](api/autograd.md)     | `@danielsimonjr/mathts-autograd`.   |
-| [api/expression.md](api/expression.md) | `@danielsimonjr/mathts-expression`. |
-| [api/gpu.md](api/gpu.md)               | `@danielsimonjr/mathts-gpu`.        |
-| [api/plot.md](api/plot.md)             | `@danielsimonjr/mathts-plot`.       |
-| [api/tensor.md](api/tensor.md)         | `@danielsimonjr/mathts-tensor`.     |
-| [api/workbook.md](api/workbook.md)     | `@danielsimonjr/mathts-workbook`.   |
+| Doc                                                    | Package                                     |
+| ------------------------------------------------------ | ------------------------------------------- |
+| [api/README.md](api/README.md)                         | API docs landing.                           |
+| [api/core.md](api/core.md)                             | `@danielsimonjr/mathts-core`.               |
+| [api/matrix.md](api/matrix.md)                         | `@danielsimonjr/mathts-matrix`.             |
+| [api/functions.md](api/functions.md)                   | `@danielsimonjr/mathts-functions`.          |
+| [api/parallel.md](api/parallel.md)                     | `@danielsimonjr/mathts-parallel`.           |
+| [api/compat.md](api/compat.md)                         | `@danielsimonjr/mathts-compat`.             |
+| [api/autograd.md](api/autograd.md)                     | `@danielsimonjr/mathts-autograd`.           |
+| [api/expression.md](api/expression.md)                 | `@danielsimonjr/mathts-expression`.         |
+| [api/gpu.md](api/gpu.md)                               | `@danielsimonjr/mathts-gpu`.                |
+| [api/plot.md](api/plot.md)                             | `@danielsimonjr/mathts-plot`.               |
+| [api/tensor.md](api/tensor.md)                         | `@danielsimonjr/mathts-tensor`.             |
+| [api/workbook.md](api/workbook.md)                     | `@danielsimonjr/mathts-workbook`.           |
+| [api/typed-function.md](api/typed-function.md)         | `@danielsimonjr/mathts-typed-function`.     |
+| [api/workerpool.md](api/workerpool.md)                 | `@danielsimonjr/mathts-workerpool`.         |
+| [api/wasm.md](api/wasm.md)                             | `@danielsimonjr/mathts-wasm`.               |
+| [api/arithmetic.md](api/arithmetic.md)                 | `@danielsimonjr/mathts-arithmetic`.         |
+| [api/trigonometry.md](api/trigonometry.md)             | `@danielsimonjr/mathts-trigonometry`.       |
+| [api/geometry.md](api/geometry.md)                     | `@danielsimonjr/mathts-geometry`.           |
+| [api/statistics-kernels.md](api/statistics-kernels.md) | `@danielsimonjr/mathts-statistics-kernels`. |
+| [api/statistics.md](api/statistics.md)                 | `@danielsimonjr/mathts-statistics`.         |
+| [api/numbers.md](api/numbers.md)                       | `@danielsimonjr/mathts-numbers`.            |
+| [api/parser.md](api/parser.md)                         | `@danielsimonjr/mathts-parser`.             |
+| [api/ast.md](api/ast.md)                               | `@danielsimonjr/mathts-ast`.                |
+| [api/evaluator.md](api/evaluator.md)                   | `@danielsimonjr/mathts-evaluator`.          |
+| [api/linalg.md](api/linalg.md)                         | `@danielsimonjr/mathts-linalg`.             |
+| [api/signal.md](api/signal.md)                         | `@danielsimonjr/mathts-signal`.             |
+| [api/units.md](api/units.md)                           | `@danielsimonjr/mathts-units`.              |
 
 > Per-package usage docs live next to the code as `<pkg>/README.md` and
 > `<pkg>/CHANGELOG.md` (core, matrix, functions, tensor, autograd, parallel,
@@ -138,18 +153,18 @@ A file name in code style with no link is a generated report. `bun run build` an
 > The `Architecture/Workbook/` folder also holds reference source/example files
 > (`*.ts`, `*.mtsw`, `mathts-architecture.mermaid`).
 
-## 9. Inventory ⚠️
+## 9. Inventory (archived) 🗄️
 
 Snapshot of the codebase surface. See the staleness banner on the summary.
 
-| Doc                                                                                              | What it covers                       |
-| ------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| [inventory/00-summary.md](inventory/00-summary.md)                                               | Inventory summary (⚠️ stale banner). |
-| [inventory/01-core-types-and-typed-functions.md](inventory/01-core-types-and-typed-functions.md) | Core types & typed functions.        |
-| [inventory/02-synced-factories.md](inventory/02-synced-factories.md)                             | Synced mathjs factories.             |
-| [inventory/03-matrix-wasm-parallel.md](inventory/03-matrix-wasm-parallel.md)                     | Matrix / WASM / parallel.            |
-| [inventory/04-expression-compat-workbook.md](inventory/04-expression-compat-workbook.md)         | Expression / compat / workbook.      |
-| [inventory/05-integration-gaps.md](inventory/05-integration-gaps.md)                             | Integration gaps.                    |
+| Doc                                                                                                              | What it covers                       |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| [archive/inventory/00-summary.md](archive/inventory/00-summary.md)                                               | Inventory summary (⚠️ stale banner). |
+| [archive/inventory/01-core-types-and-typed-functions.md](archive/inventory/01-core-types-and-typed-functions.md) | Core types & typed functions.        |
+| [archive/inventory/02-synced-factories.md](archive/inventory/02-synced-factories.md)                             | Synced mathjs factories.             |
+| [archive/inventory/03-matrix-wasm-parallel.md](archive/inventory/03-matrix-wasm-parallel.md)                     | Matrix / WASM / parallel.            |
+| [archive/inventory/04-expression-compat-workbook.md](archive/inventory/04-expression-compat-workbook.md)         | Expression / compat / workbook.      |
+| [archive/inventory/05-integration-gaps.md](archive/inventory/05-integration-gaps.md)                             | Integration gaps.                    |
 
 ## 10. Roadmaps & Gap Analyses ✅/🗄️
 
@@ -208,28 +223,28 @@ MATLAB are feature references only. See
 
 ## 11. Planning ✅/🗄️
 
-| Doc                                                                                        | Status                                                                   |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| [plans/DEPENDENCY_REDUCTION_PLAN.md](plans/DEPENDENCY_REDUCTION_PLAN.md)                   | ✅ Active. DR-1…DR-13, third-party dependency reduction. Deletes itself. |
-| [plans/CLONES_PHASE_6_PLAN.md](plans/CLONES_PHASE_6_PLAN.md)                               | Planning contract: Phase 6 clone pairs (merge or keep).                  |
-| [plans/CLONES_REFACTOR_PLAN.md](plans/CLONES_REFACTOR_PLAN.md)                             | Planning contract: remaining clone pairs (merge or keep).                |
-| [plans/COMPLETION_PLAN.md](plans/COMPLETION_PLAN.md)                                       | Planning contract: completion of B9 and the residual units.              |
-| [plans/CORE_SPRINT_PLAN.md](plans/CORE_SPRINT_PLAN.md)                                     | Planning contract: core sprint (speed, stability, security).             |
-| [plans/PHASE_7_PERFORMANCE_PLAN.md](plans/PHASE_7_PERFORMANCE_PLAN.md)                     | Planning contract: Phase 7 runtime performance.                          |
-| [plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md](plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md) | ✅ SR-1…SR-17 merged. The file stays until a later cleanup.              |
+| Doc                                                                                                        | Status                                                                   |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [plans/DEPENDENCY_REDUCTION_PLAN.md](plans/DEPENDENCY_REDUCTION_PLAN.md)                                   | ✅ Active. DR-1…DR-13, third-party dependency reduction. Deletes itself. |
+| [archive/plans/CLONES_PHASE_6_PLAN.md](archive/plans/CLONES_PHASE_6_PLAN.md)                               | 🗄️ Completed. Phase 6 clone pairs (merge or keep).                       |
+| [archive/plans/CLONES_REFACTOR_PLAN.md](archive/plans/CLONES_REFACTOR_PLAN.md)                             | 🗄️ Completed. Remaining clone pairs (merge or keep).                     |
+| [archive/plans/COMPLETION_PLAN.md](archive/plans/COMPLETION_PLAN.md)                                       | 🗄️ Completed. Completion of B9 and the residual units.                   |
+| [archive/plans/CORE_SPRINT_PLAN.md](archive/plans/CORE_SPRINT_PLAN.md)                                     | 🗄️ Completed. Core sprint (speed, stability, security).                  |
+| [archive/plans/PHASE_7_PERFORMANCE_PLAN.md](archive/plans/PHASE_7_PERFORMANCE_PLAN.md)                     | 🗄️ Completed. Phase 7 runtime performance.                               |
+| [archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md](archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md) | 🗄️ SR-1…SR-17 merged.                                                    |
 
 Historical snapshots:
 
-| Doc                                                                                                              | Status                                               |
-| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| [Planning/MASTER_ROADMAP.md](Planning/MASTER_ROADMAP.md)                                                         | 🗄️ April 2026 master index snapshot.                 |
-| [Planning/PRIORITY_STATUS.md](Planning/PRIORITY_STATUS.md)                                                       | 🗄️ April 2026 sprint status snapshot (166/166).      |
-| [Planning/MATHTS_SPRINT_TRACKER.md](Planning/MATHTS_SPRINT_TRACKER.md)                                           | 🗄️ Sprint tracker snapshot (phases 1–6 complete).    |
-| [Planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE.md](Planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE.md)             | ✅ Implementation-pattern guide.                     |
-| [Planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE_PART2.md](Planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE_PART2.md) | ✅ Guide, part 2.                                    |
-| [Planning/CONSOLIDATED_CORRECTIVE_ACTION_PLAN.md](Planning/CONSOLIDATED_CORRECTIVE_ACTION_PLAN.md)               | 🗄️ Dec-2025 pre-monorepo corrective plan (v2).       |
-| [Planning/CORRECTIVE_ACTION_PLAN.md](Planning/CORRECTIVE_ACTION_PLAN.md)                                         | 🗄️ Superseded by the consolidated v2 above.          |
-| [Planning/MATHTS_BUILDING_PLAN.md](Planning/MATHTS_BUILDING_PLAN.md)                                             | 🗄️ Original Dec-2025 building plan (planning phase). |
+| Doc                                                                                                                              | Status                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [archive/planning/MASTER_ROADMAP.md](archive/planning/MASTER_ROADMAP.md)                                                         | 🗄️ April 2026 master index snapshot.                            |
+| [archive/planning/PRIORITY_STATUS.md](archive/planning/PRIORITY_STATUS.md)                                                       | 🗄️ April 2026 sprint status snapshot (166/166).                 |
+| [archive/planning/MATHTS_SPRINT_TRACKER.md](archive/planning/MATHTS_SPRINT_TRACKER.md)                                           | 🗄️ Sprint tracker snapshot (phases 1–6 complete).               |
+| [archive/planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE.md](archive/planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE.md)             | 🗄️ Historical implementation-pattern guide (old sprint layout). |
+| [archive/planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE_PART2.md](archive/planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE_PART2.md) | 🗄️ Historical guide, part 2.                                    |
+| [archive/planning/CONSOLIDATED_CORRECTIVE_ACTION_PLAN.md](archive/planning/CONSOLIDATED_CORRECTIVE_ACTION_PLAN.md)               | 🗄️ Dec-2025 pre-monorepo corrective plan (v2).                  |
+| [archive/planning/CORRECTIVE_ACTION_PLAN.md](archive/planning/CORRECTIVE_ACTION_PLAN.md)                                         | 🗄️ Superseded by the consolidated v2 above.                     |
+| [archive/planning/MATHTS_BUILDING_PLAN.md](archive/planning/MATHTS_BUILDING_PLAN.md)                                             | 🗄️ Original Dec-2025 building plan (planning phase).            |
 
 ## 12. Refactoring (archived) 🗄️
 
@@ -287,7 +302,7 @@ most work is landed or superseded by `docs/roadmap/` and package changelogs.
 | [archive/plans/2026-07-20-risch-layer1-rational-integration.md](archive/plans/2026-07-20-risch-layer1-rational-integration.md)                     | Risch layer 1                  |
 | [archive/plans/2026-11-05-upt-integration-gaps.md](archive/plans/2026-11-05-upt-integration-gaps.md)                                               | UPT integration gaps           |
 
-### Specs (`superpowers/specs/`, 15 files)
+### Specs (`superpowers/specs/`, 16 files)
 
 | Doc                                                                                                                                      | Topic                         |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
@@ -306,14 +321,27 @@ most work is landed or superseded by `docs/roadmap/` and package changelogs.
 | [superpowers/specs/2026-07-20-risch-integration-design.md](superpowers/specs/2026-07-20-risch-integration-design.md)                     | Risch integration             |
 | [superpowers/specs/2026-07-21-risch-layer2-quadratic-surd-design.md](superpowers/specs/2026-07-21-risch-layer2-quadratic-surd-design.md) | Risch layer 2 quadratic surd  |
 | [superpowers/specs/2026-11-05-upt-integration-gaps-design.md](superpowers/specs/2026-11-05-upt-integration-gaps-design.md)               | UPT integration gaps (design) |
+| [superpowers/specs/2026-11-11-dogfood-relay-design.md](superpowers/specs/2026-11-11-dogfood-relay-design.md)                             | Dogfood relay (design)        |
+
+## Other records
+
+| Folder                                                     | Contents                                    |
+| ---------------------------------------------------------- | ------------------------------------------- |
+| [persona-sessions/](persona-sessions/)                     | Persona review sessions.                    |
+| [benchmarks/](benchmarks/)                                 | Benchmark run data (JSON and text).         |
+| [reports/](reports/)                                       | Independent review reports.                 |
+| [superpowers/classification/](superpowers/classification/) | Issue classification records.               |
+| [superpowers/optimization/](superpowers/optimization/)     | Optimization inventory and challenge notes. |
 
 ## 15. Archive (historical) 🗄️
 
 Completed/superseded work, moved out of the active tree. See
 [archive/README.md](archive/README.md).
 
-| Folder                                       | Contents                                               |
-| -------------------------------------------- | ------------------------------------------------------ |
-| [archive/plans/](archive/plans/)             | 43 historical designs and plans.                       |
-| [archive/refactoring/](archive/refactoring/) | 10 refactoring documents and 2 candidate data files.   |
-| [archive/sprints/](archive/sprints/)         | 50 sprint TODO JSON files (Phases 1–10, all complete). |
+| Folder                                       | Contents                                                   |
+| -------------------------------------------- | ---------------------------------------------------------- |
+| [archive/plans/](archive/plans/)             | 49 historical designs and plans.                           |
+| [archive/refactoring/](archive/refactoring/) | 10 refactoring documents and 2 candidate data files.       |
+| [archive/sprints/](archive/sprints/)         | 50 sprint TODO JSON files (Phases 1–10, all complete).     |
+| [archive/planning/](archive/planning/)       | 8 historical planning snapshots and implementation guides. |
+| [archive/inventory/](archive/inventory/)     | 6 stale April 2026 codebase inventory snapshots.           |

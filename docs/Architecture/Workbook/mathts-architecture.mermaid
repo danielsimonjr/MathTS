@@ -2,21 +2,21 @@
 
 flowchart TB
     subgraph UserApp["User Application"]
-        App["import { math } from '@mathts/mathts'<br/>math.multiply(A, B)"]
+        App["import { math } from '@danielsimonjr/mathts-mathts'<br/>math.multiply(A, B)"]
     end
 
-    subgraph MathTS["@mathts/mathts"]
+    subgraph MathTS["@danielsimonjr/mathts-mathts"]
         Create["create()"]
         Instance["Default Instance"]
     end
 
-    subgraph Core["@mathts/core"]
+    subgraph Core["@danielsimonjr/mathts-core"]
         Types["Types<br/>• number<br/>• Complex<br/>• Fraction<br/>• BigNumber"]
         Typed["typed-function-ts<br/>Type Dispatch"]
         Factory["Factory Pattern<br/>Dependency Injection"]
     end
 
-    subgraph Matrix["@mathts/matrix"]
+    subgraph Matrix["@danielsimonjr/mathts-matrix"]
         MatrixTypes["Matrix Types<br/>• DenseMatrix<br/>• SparseMatrix<br/>• ImmutableMatrix"]
         Operations["Operations<br/>• add, multiply<br/>• transpose<br/>• decomposition"]
     end
@@ -33,13 +33,13 @@ flowchart TB
         WGSL["WebGPU WGSL<br/>Compute Shaders<br/>(tiled matmul)"]
     end
 
-    subgraph Parallel["@mathts/parallel"]
+    subgraph Parallel["@danielsimonjr/mathts-parallel"]
         Pool["ComputePool"]
         Workers["Worker Pool<br/>workerpool-ts"]
         Strategies["Strategies<br/>• Chunk<br/>• Pipeline<br/>• Map-Reduce"]
     end
 
-    subgraph Functions["@mathts/functions"]
+    subgraph Functions["@danielsimonjr/mathts-functions"]
         Arith["arithmetic<br/>add, multiply, pow"]
         Algebra["algebra<br/>simplify, solve"]
         Stats["statistics<br/>mean, std, variance"]

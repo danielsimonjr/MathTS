@@ -3,7 +3,7 @@
 > **Status: Superseded / Historical as of 2026-10-22.** This file is a April 2026 sprint
 > snapshot. For live status use `bun run build` / `bun run typecheck` (47-task graph),
 > `docs/reference/functions.md` (**1,090** exports — generated export index), and package versions on
-> `main`. See [`../README.md`](../README.md) for the documentation index.
+> `main`. See [`../README.md`](../../README.md) for the documentation index.
 
 **Updated**: 2026-04-10 (snapshot)
 **Build**: 10/10 | **Typecheck**: 14/14 | **Tests**: 90 files, 2,869 pass

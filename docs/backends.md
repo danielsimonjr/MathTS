@@ -24,7 +24,7 @@ separate path (`gpuMatrixBackend` in this package, `enableGpu()` in functions).
 ### 2. AssemblyScript WASM Backend (AS)
 
 - **Status:** Active — sole WASM backend for functions + matrix
-- **Binary:** `mathts-as.wasm` (built by `npm run build:wasm`)
+- **Binary:** `mathts-as.wasm` (built by `bun run build:wasm`)
 - **Source:** `assembly/src/`
 - **What actually runs on WASM today (matrix package):**
   - **Matrix multiply (GEMM)** via `backendManager.multiply`, `wasmBackend.multiply`,

@@ -1,10 +1,12 @@
 # Plan: Phase 7 — runtime performance
 
+> **🗄️ Historical / completed.** This document records finished work and was moved to `docs/archive/` on 2026-12-20. It is kept for reference and is not current guidance.
+
 **Status:** planning only. This file is the contract for the Phase 7 build PRs. It changes no runtime source.
 **Goal:** faster code. Each build PR shows a real speedup on Node (V8) and on Bun (JavaScriptCore), no case more than 2% slower on either engine, bit-identical results (or a tolerance the section documents), and an unchanged public API and export lock.
 **Tree measured:** `9dc97c56` (`refactor(functions): P6-11 GPU chain lifecycle consolidation (#542)`), which is `main` at the time of this plan.
 **Engines:** Node v22.23.4 and Bun 1.4.2, on one 4-vCPU Linux VM.
-**Clone ledger:** [`docs/roadmap/CLONES_REMAINING.md`](../roadmap/CLONES_REMAINING.md), regenerated with this plan by `repo-tools clones` 2.3.0: 533 near pairs and 9 exact groups. Phase 7 does not classify pairs. A clone merge is in this plan only when the merged code measured faster, and one PR (P7-10) qualifies.
+**Clone ledger:** [`docs/roadmap/CLONES_REMAINING.md`](../../roadmap/CLONES_REMAINING.md), regenerated with this plan by `repo-tools clones` 2.3.0: 533 near pairs and 9 exact groups. Phase 7 does not classify pairs. A clone merge is in this plan only when the merged code measured faster, and one PR (P7-10) qualifies.
 **Out of scope:** the PR #536 Bun fix, which another agent is building.
 
 ## Summary

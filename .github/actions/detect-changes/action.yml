@@ -37,8 +37,8 @@ outputs:
     value: ${{ steps.classify.outputs.non_code }}
   docs_gates:
     description: >-
-      The string 'true' when a non-code pull request changes Markdown that tests read (any
-      .md outside changelog-fragments/ and .changeset/), so the documentation gates run.
+      The string 'true' when a non-code pull request changes documentation that tests read (any
+      documentation file outside changelog-fragments/ and .changeset/), so the documentation gates run.
     value: ${{ steps.classify.outputs.docs_gates }}
   compat_bundle_budget_only:
     description: The string 'true' when compat code changes only the compat bundle ceiling.

@@ -1,0 +1,33 @@
+# @danielsimonjr/mathts-wasm API Reference
+
+The AssemblyScript WebAssembly module, the sole WASM backend of MathTS. It is published as @danielsimonjr/mathts-wasm.
+
+The package builds assembly/src with asc into the mathts-as.wasm binary. matrix loads it through WASMBackend, and functions loads it through WasmLoader after await loadWasm(). Both verify the binary with the SHA-384 check in core/src/platform/wasm-loader.ts. Build it with bun run build:wasm. The names below are the exports of the built binary, not a JavaScript module API.
+
+- **Package:** `@danielsimonjr/mathts-wasm` 0.5.1
+- **Directory:** `assembly/`
+- **Dependencies:** none
+- **Entry points:** `.`, `./wasm`, `./debug`, `./debug.js`, `./package.json`
+
+## Installation
+
+```bash
+npm install @danielsimonjr/mathts-wasm
+```
+
+## Exports
+
+332 exported names, read from the built entry of this package.
+
+### function (320)
+
+`__collect`, `__new`, `__pin`, `__unpin`, `abort_column`, `abort_file`, `abort_line`, `abort_message`, `abort_take`, `abs_f64`, `acos_f64`, `acosh_f64`, `add_f64`, `airy_ai_f64`, `airy_bi_f64`, `apply_window_f64`, `argsort_f64`, `array_abs`, `array_abs_ptr`, `array_add`, `array_add_inplace`, `array_add_scalar`, `array_add_scalar_inplace`, `array_argmax`, `array_argmin`, `array_atan_ptr`, `array_atanh_ptr`, `array_axpby`, `array_clamp_inplace`, `array_copy`, `array_cos`, `array_cos_ptr`, `array_cosine_similarity`, `array_cot_ptr`, `array_csc_ptr`, `array_distance`, `array_div`, `array_dot`, `array_erfc_ptr`, `array_exp`, `array_exp_ptr`, `array_expm1_ptr`, `array_fill`, `array_log`, `array_log10_ptr`, `array_log1p_ptr`, `array_log2_ptr`, `array_log_ptr`, `array_max`, `array_mean`, `array_min`, `array_mul`, `array_neg`, `array_norm`, `array_norm_l1`, `array_norm_linf`, `array_product`, `array_scale`, `array_scale_inplace`, `array_sec_ptr`, `array_sin`, `array_sin_ptr`, `array_sinh_ptr`, `array_sqrt`, `array_square`, `array_stddev`, `array_sub`, `array_sum`, `array_tan_ptr`, `array_tanh_ptr`, `array_variance`, `asin_f64`, `asinh_f64`, `atan2_f64`, `atan_f64`, `atanh_f64`, `bartlett_psd_f64`, `bessel_j0_f64`, `bessel_j1_f64`, `bessel_j_f64`, `bessel_jn_f64`, `bessel_y0_f64`, `bessel_y1_f64`, `bessel_y_f64`, `bessel_yn_f64`, `bitAnd_i32_array`, `bitNot_i32_array`, `bitOr_i32_array`, `bitXor_i32_array`, `carlson_rc_f64`, `carlson_rd_f64`, `carlson_rf_f64`, `carlson_rj_f64`, `carmichaelLambda`, `cbrt_f64`, `ceil_f64`, `characteristicPolynomial`, `cheb_fit_f64`, `chebyshevT`, `chineseRemainder`, `chirp_z_transform_f64`, `clamp_f64`, `complex`, `complexFromPolar`, `complex_abs`, `complex_abs_squared`, `complex_acos`, `complex_acosh`, `complex_add`, `complex_approx_equals`, `complex_arg`, `complex_array_abs`, `complex_array_abs_squared`, `complex_array_add`, `complex_array_add_inplace`, `complex_array_arg`, `complex_array_conj`, `complex_array_conj_inplace`, `complex_array_copy`, `complex_array_div`, `complex_array_dot`, `complex_array_exp`, `complex_array_fill`, `complex_array_get`, `complex_array_get_im`, `complex_array_get_re`, `complex_array_imag`, `complex_array_length`, `complex_array_log`, `complex_array_mean`, `complex_array_mul`, `complex_array_neg`, `complex_array_norm`, `complex_array_ones`, `complex_array_real`, `complex_array_scale_complex`, `complex_array_scale_inplace`, `complex_array_scale_real`, `complex_array_set`, `complex_array_set_parts`, `complex_array_sqrt`, `complex_array_sub`, `complex_array_sum`, `complex_array_zeros`, `complex_asin`, `complex_asinh`, `complex_atan`, `complex_atanh`, `complex_axpby`, `complex_conj`, `complex_cos`, `complex_cosh`, `complex_cpow`, `complex_cube`, `complex_distance`, `complex_div`, `complex_equals`, `complex_exp`, `complex_from_imag`, `complex_from_polar`, `complex_from_real`, `complex_is_finite`, `complex_is_imaginary`, `complex_is_nan`, `complex_is_real`, `complex_is_zero`, `complex_log`, `complex_log10`, `complex_log2`, `complex_mul`, `complex_neg`, `complex_pow`, `complex_reciprocal`, `complex_sin`, `complex_sinh`, `complex_sqrt`, `complex_square`, `complex_sub`, `complex_tan`, `complex_tanh`, `complex_to_polar`, `cosIntegral`, `cos_f64`, `cosh_f64`, `cube_f64`, `discriminant`, `div_f64`, `divided_difference_f64`, `divisorSigma`, `divisors`, `elliptic_e_f64`, `elliptic_e_incomplete_f64`, `elliptic_f_incomplete_f64`, `elliptic_k_f64`, `elliptic_pi_incomplete_f64`, `erfi`, `eulerPhi`, `expIntegralEi`, `exp_f64`, `expfit`, `expm1_f64`, `fft`, `floor_f64`, `goertzel_f64`, `harmonicNumber`, `heap_reset`, `hermiteH`, `integerDigits`, `isFinite_f64`, `isNaN_f64`, `jacobiSymbol`, `laguerreL`, `leftShift_i32_array`, `legendreP`, `legendre_fit_f64`, `lgamma_f64`, `linprog`, `log10_f64`, `log1p_f64`, `log2_f64`, `logIntegral`, `log_f64`, `logfit`, `matrix_add`, `matrix_add_inplace`, `matrix_add_scalar`, `matrix_add_scalar_inplace`, `matrix_axpy`, `matrix_cholesky`, `matrix_copy`, `matrix_determinant`, `matrix_diag`, `matrix_div_elementwise`, `matrix_fill`, `matrix_gemm`, `matrix_gemv`, `matrix_get`, `matrix_get_col`, `matrix_get_diag`, `matrix_get_row`, `matrix_identity`, `matrix_inverse`, `matrix_is_diagonal`, `matrix_is_identity`, `matrix_is_square`, `matrix_is_symmetric`, `matrix_lu_decompose`, `matrix_max`, `matrix_mean`, `matrix_min`, `matrix_mul_elementwise`, `matrix_multiply`, `matrix_multiply_simd_ptr`, `matrix_neg`, `matrix_norm_frobenius`, `matrix_ones`, `matrix_outer`, `matrix_qr_decompose`, `matrix_scale`, `matrix_scale_inplace`, `matrix_set`, `matrix_sub`, `matrix_sum`, `matrix_sum_cols`, `matrix_sum_rows`, `matrix_trace`, `matrix_transpose`, `matrix_vector_multiply`, `matrix_zeros`, `max_f64`, `medfilt`, `min_f64`, `mod_f64`, `moebiusMu`, `mul_f64`, `neg_f64`, `nthRoot_f64`, `nullspace`, `padeApproximant`, `partitions`, `poly_discriminant_f64`, `poly_div_mod_f64`, `poly_fit_f64`, `poly_mul_f64`, `poly_resultant_f64`, `polyadd`, `polynomialGCD`, `polynomialLCM`, `polynomialQuotient`, `polynomialRemainder`, `pow_f64`, `powerSpectrum`, `powerfit`, `primeFactors`, `quadprog`, `rank_f64`, `resample`, `residue`, `resultant`, `rfft`, `rightArithShift_i32_array`, `rightLogShift_i32_array`, `round_f64`, `rowReduce`, `sign_f64`, `sinIntegral`, `sin_f64`, `sinh_f64`, `sort_f64`, `sqrt_f64`, `square_f64`, `sub_f64`, `tan_f64`, `tanh_f64`, `tensorTranspose`, `tridiag_solve_f64`, `trunc_f64`, `vector_matrix_multiply`, `welch_psd_f64`, `windowFunction`
+
+### object (12)
+
+`E`, `EPSILON`, `LN10`, `LN2`, `LOG10E`, `LOG2E`, `PHI`, `PI`, `SQRT1_2`, `SQRT2`, `__rtti_base`, `memory`
+
+## See also
+
+- [assembly/README.md](../../assembly/README.md) — package README
+- [API index](./README.md)

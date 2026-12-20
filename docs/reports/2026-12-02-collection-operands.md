@@ -33,6 +33,6 @@ unconstrained. The source signatures distinguish the following contracts.
 | `help[1]`, `numeric[1]`, `simplifyConstant[1]` | Help search, scalar numeric conversion or symbolic expression, respectively.                                                                                                                  |
 
 The direct and expression fixtures for comparison, multiplication and assignment are in
-[`collection-unconstrained-1873.test.ts`](../../functions/tests/collection-unconstrained-1873.test.ts).
+[`collection-unconstrained-1873.test.ts`](../../functions/tests/relational/collection-unconstrained-1873.test.ts).
 This table classifies declaration roles. It does not count roles without
 executable evidence as passing collection tests.

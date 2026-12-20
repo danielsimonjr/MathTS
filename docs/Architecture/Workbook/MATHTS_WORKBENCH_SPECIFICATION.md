@@ -82,17 +82,20 @@ The **MathTS Scientific Workbench (MTSW)** is a comprehensive scientific computi
 │   Engine Manager      │   │    Computation        │   │                       │
 │                       │   │                       │   │                       │
 │ ┌───────────────────┐ │   │ ┌───────────────────┐ │   │ ┌───────────────────┐ │
-│ │ MathJax Renderer  │ │   │ │ @mathts/symbolic  │ │   │ │ LaTeX Generator   │ │
+│ │ MathJax Renderer  │ │   │ │ @danielsimonjr/   │ │   │ │ LaTeX Generator   │ │
+│ │                   │ │   │ │ mathts-symbolic   │ │   │ │                   │ │
 │ │ (Symbolic Math)   │ │   │ │ Expression Engine │ │   │ │                   │ │
 │ └───────────────────┘ │   │ └───────────────────┘ │   │ └───────────────────┘ │
 │                       │   │                       │   │                       │
 │ ┌───────────────────┐ │   │ ┌───────────────────┐ │   │ ┌───────────────────┐ │
-│ │ Graphviz Renderer │ │   │ │ @mathts/tensor    │ │   │ │ PDF Renderer      │ │
+│ │ Graphviz Renderer │ │   │ │ @danielsimonjr/   │ │   │ │ PDF Renderer      │ │
+│ │                   │ │   │ │ mathts-tensor     │ │   │ │                   │ │
 │ │ (2D Diagrams)     │ │   │ │ Tensor Algebra    │ │   │ │ (via Puppeteer)   │ │
 │ └───────────────────┘ │   │ └───────────────────┘ │   │ └───────────────────┘ │
 │                       │   │                       │   │                       │
 │ ┌───────────────────┐ │   │ ┌───────────────────┐ │   │ ┌───────────────────┐ │
-│ │ Three.js Renderer │ │   │ │ @danielsimonjr/mathts-core      │ │   │ │ Jupyter Exporter  │ │
+│ │ Three.js Renderer │ │   │ │ @danielsimonjr/   │ │   │ │ Jupyter Exporter  │ │
+│ │                   │ │   │ │ mathts-core       │ │   │ │                   │ │
 │ │ (3D Visualization)│ │   │ │ Matrix/Numeric    │ │   │ │ (.ipynb)          │ │
 │ └───────────────────┘ │   │ └───────────────────┘ │   │ └───────────────────┘ │
 │                       │   │                       │   │                       │
@@ -159,11 +162,11 @@ runtime:
   packages:
     - name: '@danielsimonjr/mathts-core'
       version: '^1.0.0'
-    - name: '@mathts/tensor'
+    - name: '@danielsimonjr/mathts-tensor'
       version: '^1.0.0'
-    - name: '@mathts/symbolic'
+    - name: '@danielsimonjr/mathts-symbolic'
       version: '^1.0.0'
-    - name: '@mathts/viz'
+    - name: '@danielsimonjr/mathts-viz'
       version: '^1.0.0'
 
   # Execution mode
@@ -400,8 +403,8 @@ cells:
 
     # Cell source code
     source: |
-      import { MetricTensor, symbol, schwarzschild } from '@mathts/tensor';
-      import { simplify } from '@mathts/symbolic';
+      import { MetricTensor, symbol, schwarzschild } from '@danielsimonjr/mathts-tensor';
+      import { simplify } from '@danielsimonjr/mathts-symbolic';
 
       // Define mass parameter
       const M = symbol('M', { positive: true });
@@ -510,7 +513,7 @@ cells:
     renderer: threejs
 
     source: |
-      import { Scene, GeodesicPlotter } from '@mathts/viz';
+      import { Scene, GeodesicPlotter } from '@danielsimonjr/mathts-viz';
       import { g, Gamma } from '#metric-computation';
 
       // Create scene
@@ -609,7 +612,7 @@ cells:
     renderer: d3
 
     source: |
-      import { LineChart } from '@mathts/viz/d3';
+      import { LineChart } from '@danielsimonjr/mathts-viz/d3';
       import { Kretschmann } from '#curvature-scalars';
 
       // Evaluate Kretschmann scalar vs r
@@ -685,7 +688,7 @@ cells:
     id: metric-tests
 
     source: |
-      import { expect, describe, it } from '@mathts/test';
+      import { expect, describe, it } from '@danielsimonjr/mathts-test';
       import { g, Gamma } from '#metric-computation';
 
       describe('Schwarzschild Metric', () => {
@@ -733,7 +736,7 @@ cells:
 
     # Import from npm packages
     packages:
-      - from: '@mathts/cosmology'
+      - from: '@danielsimonjr/mathts-cosmology'
         import: [FRWMetric, deSitterMetric]
 ```
 
@@ -980,10 +983,14 @@ The Abstract Computation Layer (ACL) bridges the YAML document format and the Ma
 │  MathTS Core        │   │  Visualization      │   │  Export Engine      │
 │  Interface          │   │  Interface          │   │  Interface          │
 │                     │   │                     │   │                     │
-│  @mathts/symbolic   │   │  MathJax Controller │   │  LaTeX Generator    │
-│  @mathts/tensor     │   │  Graphviz Controller│   │  PDF Renderer       │
-│  @danielsimonjr/mathts-core       │   │  Three.js Controller│   │  Jupyter Exporter   │
-│  @mathts/calculus   │   │  D3.js Controller   │   │  HTML Exporter      │
+│  @danielsimonjr/    │   │  MathJax Controller │   │  LaTeX Generator    │
+│  mathts-symbolic    │   │                     │   │                     │
+│  @danielsimonjr/    │   │  Graphviz Controller│   │  PDF Renderer       │
+│  mathts-tensor      │   │                     │   │                     │
+│  @danielsimonjr/    │   │  Three.js Controller│   │  Jupyter Exporter   │
+│  mathts-core        │   │                     │   │                     │
+│  @danielsimonjr/    │   │  D3.js Controller   │   │  HTML Exporter      │
+│  mathts-calculus    │   │                     │   │                     │
 └─────────────────────┘   └─────────────────────┘   └─────────────────────┘
 ```
 
@@ -1465,7 +1472,7 @@ ${cell.source}
 // src/acl/cells/handlers/tensor.ts
 
 import { ICellHandler, TensorCell, CompilationContext } from '../types';
-import { EinsteinParser, TensorExpression } from '@mathts/tensor';
+import { EinsteinParser, TensorExpression } from '@danielsimonjr/mathts-tensor';
 
 export class TensorCellHandler implements ICellHandler<TensorCell> {
   readonly type = 'tensor';
