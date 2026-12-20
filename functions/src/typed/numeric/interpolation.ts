@@ -261,30 +261,48 @@ export function bspline(
 }
 
 /**
- * LOESS/LOWESS locally weighted regression.
+ * LOESS/LOWESS locally weighted regression: a straight line fitted to the `k` nearest
+ * samples of `x`, weighted by the tricube kernel `(1 − u³)³` of the distance scaled by
+ * the neighbourhood radius.
+ *
+ * `k = min(n, max(2, ceil(bandwidth · n)))`, clamped to the `n` samples. The radius is
+ * the distance of the `k`-th neighbour widened by a factor `1 + 1e-7`, as Cleveland's
+ * lowess does, so neighbours exactly at that distance keep a tiny positive weight
+ * instead of weight 0. When only two neighbours are selected, the farther one has a
+ * weight near 0, so both get weight 1 and the fit is the straight line through them;
+ * with two samples `loess` is linear interpolation. When the selected samples share one
+ * `x`, the result is their mean.
  *
  * @param xs - x-coordinates
  * @param ys - y-values
  * @param x - Point to evaluate
- * @param bandwidth - Fraction of data to use (default 0.3)
+ * @param bandwidth - Fraction of data to use (default 0.3); values above 1 use every sample
  * @returns Smoothed value at x
  */
 export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3): f64 {
   const n = xs.length;
-
-  const k = Math.max(2, Math.ceil(bandwidth * n));
+  const k = Math.min(n, Math.max(2, Math.ceil(bandwidth * n) || 2));
 
   // Find k nearest neighbors
   const dists = xs.map((xi, i) => ({ dist: Math.abs(xi - x), i }));
   dists.sort((a, b) => a.dist - b.dist);
   const neighbors = dists.slice(0, k);
   const maxDist = neighbors[k - 1].dist || 1;
+  // Widen the radius slightly past the k-th distance so a neighbour at that distance
+  // keeps a tiny positive weight (every selected neighbour would otherwise have u = 1
+  // and weight 0 when all of them are equally far, and the fit would divide 0 by 0).
+  const radius = maxDist * (1 + 1e-7);
 
-  // Tricube kernel weights
-  const weights = neighbors.map((nb) => {
-    const u = nb.dist / maxDist;
-    return u < 1 ? Math.pow(1 - u * u * u, 3) : 0;
-  });
+  // Tricube kernel weights. With two selected neighbours the farther one sits at the edge
+  // of the radius with a weight near 0, which would collapse the fit to the nearest value,
+  // so both neighbours get weight 1 and the fit is the straight line through them.
+  const weights =
+    k === 2
+      ? [1, 1]
+      : neighbors.map((nb) => {
+          const u = nb.dist / radius;
+          return u < 1 ? Math.pow(1 - u * u * u, 3) : 0;
+        });
 
   // Weighted linear regression
   let sw = 0,
@@ -302,8 +320,10 @@ export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3):
     swxy += w * xs[i] * ys[i];
   }
 
+  // Scale-free singularity test (det is a product of two weight sums): the selected
+  // samples share one x, up to rounding, so the result is their weighted mean.
   const det = sw * swxx - swx * swx;
-  if (Math.abs(det) < 1e-15) return swy / sw;
+  if (!(det > 1e-12 * sw * swxx)) return swy / sw;
 
   const a = (swxx * swy - swx * swxy) / det;
   const b = (sw * swxy - swx * swy) / det;

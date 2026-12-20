@@ -11,9 +11,7 @@ import {
   chirpZTransformDispatch,
   goertzelDispatch,
   welchPSDDispatch,
-  welchPSDJS,
   windowTypeCode,
-  WASM_SIGNAL_THRESHOLD,
 } from '../../wasm/signal/wasm-bridge.js';
 
 /** 64-bit float (default for decimals) */
@@ -65,8 +63,10 @@ function packPsd(
 /**
  * Welch's overlapped-segment-averaging Power Spectral Density.
  *
- * Welch PSD measures slower on WASM than JS (`functions/src/wasm/policy.ts` header);
- * bridges may be consulted but `wasmPolicyAllows` keeps welch/bartlett on JS.
+ * Every option combination goes through `welchPSDDispatch`. Welch PSD measures slower
+ * on WASM than JS (`functions/src/wasm/policy.ts` header), so `wasmPolicyAllows` keeps
+ * welch/bartlett on JS; the AS kernel also implements only the legacy convention
+ * (symmetric window, no detrending), so the default SciPy convention runs on JS.
  *
  * Uses a periodic window and subtracts the mean from each segment by default, as SciPy does.
  * Pass `{ periodic: false, detrend: false }` for the previous convention.
@@ -109,7 +109,7 @@ function welchPSDArray(
   }
   const coefficients = windowFunctionCore(frameLength, window, periodic);
   return packPsd(samples, frameLength, (s, fl) =>
-    welchPSDJS(s, fl, overlap, windowTypeCode(window), { coefficients, detrend })
+    welchPSDDispatch(s, fl, overlap, window, { coefficients, detrend })
   );
 }
 
@@ -204,10 +204,8 @@ function multiTaperPSDArray(
     }
 
     // Per-taper PSD via Welch: frames of nfft samples, no overlap (one frame when nfft >= n)
-    const taperPsd =
-      n >= WASM_SIGNAL_THRESHOLD
-        ? welchPSDDispatch(tapered, nfft, 0, 'rect')
-        : welchPSDJS(tapered, nfft, 0, 3);
+    // Legacy convention (rectangular window, no detrending), through the same dispatch.
+    const taperPsd = welchPSDDispatch(tapered, nfft, 0, 'rect');
 
     for (let i: i32 = 0; i < psdLen && i < taperPsd.length; i++) {
       accumPsd[i] += taperPsd[i];

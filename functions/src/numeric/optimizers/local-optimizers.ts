@@ -33,7 +33,13 @@ export interface NelderMeadOptions {
   step?: number;
   /** `'relative'` (default): perturb each coordinate by `step * x_j` (or `step` at zero). */
   stepRule?: 'relative' | 'absolute';
-  /** `'relative'` (default): `|f_worst−f_best| ≤ tol·(|f_best|+tol)`. `'absolute'`: max vertex spread `< tol`. */
+  /**
+   * Convergence needs both the function values and the vertex positions to settle.
+   * `'relative'` (default): `|f_worst−f_best| ≤ tol·(|f_best|+tol)` and the largest
+   * vertex distance from the best vertex `≤ tol·(max_j |x_best_j| + tol)`.
+   * `'absolute'`: max spread of the function values `< tol` and max spread of the
+   * vertex coordinates `< tol`.
+   */
   tolRule?: 'relative' | 'absolute';
 }
 
@@ -88,11 +94,24 @@ export function nelderMead(
     const order = fv.map((_, i) => i).sort((i, j) => fv[i] - fv[j]);
     simplex = order.map((i) => simplex[i]);
     fv = order.map((i) => fv[i]);
+    // Spread of the vertices in x around the best vertex, as in
+    // scipy.optimize._minimize_neldermead (xatol). Function values alone are not
+    // enough: in 1-D the two vertices can straddle the minimum at equal distance,
+    // so f is equal while the vertices are still far apart.
+    const best = simplex[0];
+    const xSpread = Math.max(
+      0,
+      ...simplex.slice(1).flatMap((vertex) => vertex.map((v, j) => Math.abs(v - best[j])))
+    );
+    const xScale = Math.max(0, ...best.map(Math.abs));
     if (tolRule === 'absolute') {
       let maxDiff = 0;
       for (let i = 1; i <= n; i++) maxDiff = Math.max(maxDiff, Math.abs(fv[i] - fv[0]));
-      if (maxDiff < tol) break;
-    } else if (Math.abs(fv[n] - fv[0]) <= tol * (Math.abs(fv[0]) + tol)) {
+      if (maxDiff < tol && xSpread < tol) break;
+    } else if (
+      Math.abs(fv[n] - fv[0]) <= tol * (Math.abs(fv[0]) + tol) &&
+      xSpread <= tol * (xScale + tol)
+    ) {
       break;
     }
     const c = centroid(simplex.slice(0, n));

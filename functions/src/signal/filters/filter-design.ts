@@ -25,17 +25,23 @@ type FilterInput = Vec | VectorMatrix;
  * Wraps a `(b, a, x)` filter kernel as a typed function that also takes a vector
  * matrix for any argument and returns a matrix of the shape of `x` when `x` is one.
  */
-export function filterTransform(name: string, kernel: (b: Vec, a: Vec, x: Vec) => number[]) {
+export function filterTransform<Options = undefined>(
+  name: string,
+  kernel: (b: Vec, a: Vec, x: Vec, opts?: Options) => number[],
+  optionalOptions = false
+) {
   const values = (input: FilterInput) =>
     matrixVector(input) ? (vectorMatrixEntries(name, input) as number[]) : input;
-  return mathTyped(name, {
-    'any, any, any': (b: FilterInput, a: FilterInput, x: FilterInput) => {
-      const filtered = kernel(values(b), values(a), values(x));
-      return matrixVector(x) ? vectorResult(x, filtered) : filtered;
-    },
-  }) as {
-    (b: FilterInput, a: FilterInput, x: Vec): number[];
-    (b: FilterInput, a: FilterInput, x: VectorMatrix): OutputMatrix;
+  const run = (b: FilterInput, a: FilterInput, x: FilterInput, opts?: Options) => {
+    const filtered = kernel(values(b), values(a), values(x), opts);
+    return matrixVector(x) ? vectorResult(x, filtered) : filtered;
+  };
+  const signatures: Record<string, typeof run> = { 'any, any, any': run };
+  // A filter with an options object also accepts it as an optional fourth argument.
+  if (optionalOptions) signatures['any, any, any, Object | undefined'] = run;
+  return mathTyped(name, signatures) as {
+    (b: FilterInput, a: FilterInput, x: Vec, opts?: Options): number[];
+    (b: FilterInput, a: FilterInput, x: VectorMatrix, opts?: Options): OutputMatrix;
   };
 }
 
