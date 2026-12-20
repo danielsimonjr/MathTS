@@ -10,7 +10,7 @@ import {
   type NumberTypeConfig,
   hasOwnProperty,
 } from '@danielsimonjr/mathts-core/internal';
-import { isMathjsPolicyNode, isSafeProperty, setSafeProperty } from '../sandbox/customs.js';
+import { isCompatPolicyNode, isSafeProperty, setSafeProperty } from '../sandbox/customs.js';
 import {
   MAX_EXPRESSION_LENGTH,
   MAX_PARSE_NESTING,
@@ -213,7 +213,7 @@ function nativeNodeClasses<T extends Record<string, unknown>>(
   supplied: Record<string, unknown> | undefined,
   nodes: T
 ): T {
-  if (supplied === undefined || !Object.values(nodes).some(isMathjsPolicyNode)) return nodes;
+  if (supplied === undefined || !Object.values(nodes).some(isCompatPolicyNode)) return nodes;
   const hidden: ReadonlySet<PropertyKey> = new Set(NODE_CLASS_NAMES);
   const scope = new Proxy(supplied, {
     get: (target, key, receiver) =>

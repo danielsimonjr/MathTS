@@ -31,7 +31,7 @@ import {
   type InstanceBigNumberCtor,
 } from '../bignumber/compat-bignumber-instance.js';
 import { Range, isNumber, isUnit } from '@danielsimonjr/mathts-core';
-import { mathjsFractionClass, type MathjsFractionConstructor } from '../fraction/fraction-class.js';
+import { compatFractionClass, type CompatFractionConstructor } from '../fraction/fraction-class.js';
 import {
   DimensionError,
   IndexError,
@@ -45,7 +45,7 @@ import { newOperatorGuard } from './constructors-without-new.js';
 import { buildCompatMatrixWrappers, wrapCompatIndexClass } from '../matrix/compat-matrix-model.js';
 import type { MatrixCtorForCompat } from '../matrix/compat-matrix-ownership.js';
 import { bindCompatMatrixPromotion } from '../matrix/compat-matrix-promotion.js';
-import { mathjsComplexProxy, type MathjsComplexConstructor } from '../complex/complex-class.js';
+import { compatComplexProxy, type CompatComplexConstructor } from '../complex/complex-class.js';
 import { CompatComplexBase } from '../complex/complex-prototype.js';
 import { createTyped } from '../linear-algebra/typed.js';
 import packageMetadata from '../../package.json' with { type: 'json' };
@@ -54,7 +54,7 @@ import packageMetadata from '../../package.json' with { type: 'json' };
  * The mathjs version the compat instance emulates (#1581). Bump it only in the same
  * commit that moves the `mathjs` devDependency (the oracle pin, S1 of the parity plan).
  */
-export const MATHJS_PARITY_VERSION = '15.3.0';
+export const COMPAT_PARITY_VERSION = '15.3.0';
 
 /** The compat package's own version, under a name mathjs does not use (#1581). */
 export const compatVersion: string = packageMetadata.version;
@@ -92,7 +92,7 @@ const CompatBigNumber = /* #__PURE__ */ createInstanceBigNumberClass(
 );
 bindNamedBigNumber(CompatBigNumber);
 
-const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit });
+const CompatComplex = compatComplexProxy(CompatComplexBase, { isNumber, isUnit });
 
 /**
  * mathjs guard classes: a new-less call throws the mathjs SyntaxError, while
@@ -101,7 +101,7 @@ const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit }
  */
 /** Build a Range owner without changing the native cache and arithmetic. */
 function createCompatRangeClass(): typeof Range {
-  class MathjsRange extends Range {
+  class CompatRangeClass extends Range {
     constructor(...args: ConstructorParameters<typeof Range>) {
       super(...args);
       Reflect.deleteProperty(this, 'type');
@@ -115,22 +115,22 @@ function createCompatRangeClass(): typeof Range {
     }
 
     override clone() {
-      return MathjsRange.fromJSON(this.toJSON());
+      return CompatRangeClass.fromJSON(this.toJSON());
     }
 
     static override parse(text: string) {
       const range = super.parse(text);
-      return range === null ? null : new MathjsRange(range.start, range.end, range.step);
+      return range === null ? null : new CompatRangeClass(range.start, range.end, range.step);
     }
 
     static override fromJSON(json: Parameters<typeof Range.fromJSON>[0]) {
-      return new MathjsRange(json.start, json.end, json.step);
+      return new CompatRangeClass(json.start, json.end, json.step);
     }
   }
-  Object.defineProperty(MathjsRange, 'name', { value: Range.name });
-  Object.defineProperty(MathjsRange, 'length', { value: 3 });
-  const CompatRange = newOperatorGuard(MathjsRange);
-  const rangePrototype = MathjsRange.prototype;
+  Object.defineProperty(CompatRangeClass, 'name', { value: Range.name });
+  Object.defineProperty(CompatRangeClass, 'length', { value: 3 });
+  const CompatRange = newOperatorGuard(CompatRangeClass);
+  const rangePrototype = CompatRangeClass.prototype;
   const { clone: cloneRange, toJSON: rangeToJSON } = rangePrototype;
   Reflect.deleteProperty(rangePrototype, 'clone');
   Reflect.deleteProperty(rangePrototype, 'toJSON');
@@ -169,7 +169,7 @@ const indexTyped = createTyped({
   BigNumber: CompatBigNumber,
   Complex: CompatComplex,
   DenseMatrix: compatMatrixConstructors.DenseMatrix,
-  Fraction: mathjsFractionClass,
+  Fraction: compatFractionClass,
 }) as Parameters<typeof createIndex>[0]['typed'];
 
 /** Give each full instance its own Range, Index and index dispatcher. */
@@ -193,7 +193,7 @@ const collections = createCompatCollectionSymbols();
 export const compatIndex: IndexFunction = collections.index;
 
 type FractionPartResult = {
-  (value: number | BigNumber | bigint | mathjsFractionClass): bigint;
+  (value: number | BigNumber | bigint | compatFractionClass): bigint;
   (values: MathArray<MathScalarType>): MathArray<bigint>;
   (values: CollectionMatrix<MathScalarType>): CollectionMatrix<bigint>;
 } & typeof num;
@@ -203,8 +203,8 @@ type NativeCompatSymbols = {
   Help: typeof Help;
   ResultSet: CompatResultSetClass;
   BigNumber: InstanceBigNumberCtor;
-  Complex: MathjsComplexConstructor;
-  Fraction: MathjsFractionConstructor;
+  Complex: CompatComplexConstructor;
+  Fraction: CompatFractionConstructor;
   Unit: typeof factory_compatBridge.constructors.Unit & {
     fromJSON(
       json: Pick<UnitJSON, 'value' | 'unit'> & Partial<Pick<UnitJSON, 'fixPrefix' | 'skipSimp'>>
@@ -334,7 +334,7 @@ export const instanceSymbols: TypedNodeConstructors &
   // Use the same constructors whose values are returned by the compatibility functions.
   BigNumber: CompatBigNumber,
   Complex: CompatComplex,
-  Fraction: mathjsFractionClass,
+  Fraction: compatFractionClass,
   Range: collections.Range,
   ResultSet: CompatResultSet,
   DimensionError: CompatDimensionError,
@@ -345,7 +345,7 @@ export const instanceSymbols: TypedNodeConstructors &
   false: false,
   true: true,
   null: null,
-  version: MATHJS_PARITY_VERSION,
+  version: COMPAT_PARITY_VERSION,
   num: num as FractionPartResult,
   den: den as FractionPartResult,
   ...compatChecks,

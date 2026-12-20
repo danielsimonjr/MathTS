@@ -204,7 +204,7 @@
       "treeShake": true
     },
     "statistics/dist/internal.js": {
-      "export": "bindMathjsQuantile",
+      "export": "bindCompatQuantile",
       "treeShake": true
     },
     "signal/dist/index.js": {

@@ -924,25 +924,25 @@ export function customsFor(supplied?: Record<string, unknown>): Customs {
 }
 
 /** The static flag of a `Node` class built under the mathjs policy (`compatSyntax: true`). */
-const MATHJS_POLICY_NODE: unique symbol = Symbol('mathts.expression.mathjsPolicyNode');
+const COMPAT_POLICY_NODE: unique symbol = Symbol('mathts.expression.mathjsPolicyNode');
 
 /**
  * Mark a `Node` base class as built under the mathjs policy. Its subclasses inherit the
- * static flag, so {@link isMathjsPolicyNode} answers for every node class built on it.
+ * static flag, so {@link isCompatPolicyNode} answers for every node class built on it.
  */
-export function markMathjsPolicyNode(nodeClass: object): void {
-  Object.defineProperty(nodeClass, MATHJS_POLICY_NODE, { value: true });
+export function markCompatPolicyNode(nodeClass: object): void {
+  Object.defineProperty(nodeClass, COMPAT_POLICY_NODE, { value: true });
 }
 
 /**
  * Whether a node class was built under the mathjs policy (on a `Node` marked by
- * {@link markMathjsPolicyNode}). The default `createParse` does not build trees of such
+ * {@link markCompatPolicyNode}). The default `createParse` does not build trees of such
  * classes: they resolve names under the mathjs member-access rules.
  */
-export function isMathjsPolicyNode(nodeClass: unknown): boolean {
+export function isCompatPolicyNode(nodeClass: unknown): boolean {
   return (
     (typeof nodeClass === 'function' || (typeof nodeClass === 'object' && nodeClass !== null)) &&
-    Reflect.get(nodeClass, MATHJS_POLICY_NODE) === true
+    Reflect.get(nodeClass, COMPAT_POLICY_NODE) === true
   );
 }
 

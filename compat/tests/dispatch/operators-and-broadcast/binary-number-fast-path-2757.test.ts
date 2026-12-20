@@ -17,8 +17,8 @@ import {
   registerBinaryNumberFastPath,
 } from '../../../src/dispatch/number-fast-path.js';
 import {
-  asMathjsExpressionScopeValue,
-  unwrapMathjsExpressionScopeValue,
+  asCompatExpressionScopeValue,
+  unwrapCompatExpressionScopeValue,
 } from '../../../src/expression/factory-expression.js';
 
 type Fn = (...args: unknown[]) => unknown;
@@ -90,11 +90,11 @@ describe('binary number fast path: wiring (#2757)', () => {
     const mt = compatInstance();
     for (const name of NAMES) {
       const outer = fnOf(mt, name);
-      const entry = unwrapMathjsExpressionScopeValue(outer) as Fn;
+      const entry = unwrapCompatExpressionScopeValue(outer) as Fn;
       expect(entry).not.toBe(outer);
       expect(binaryNumberFastPathOf(entry)).toBe(BINARY_NUMBER_FAST_PATH[name]);
       // The wrapper is cached: the same entry gives the same wrapper.
-      expect(asMathjsExpressionScopeValue(entry)).toBe(outer);
+      expect(asCompatExpressionScopeValue(entry)).toBe(outer);
     }
     expect(binaryNumberFastPathOf(fnOf(mt, 'multiply'))).toBeUndefined();
     expect(binaryNumberFastPathOf(fnOf(mt, 'sin'))).toBeUndefined();
@@ -112,7 +112,7 @@ describe('binary number fast path: wiring (#2757)', () => {
       calls.push('op');
       return a * 10 + b;
     });
-    const wrapped = asMathjsExpressionScopeValue(inner) as Fn;
+    const wrapped = asCompatExpressionScopeValue(inner) as Fn;
     expect(wrapped(1, 2)).toBe(12);
     expect(calls).toEqual(['op']);
     calls.length = 0;
@@ -146,7 +146,7 @@ describe('binary number fast path: wiring (#2757)', () => {
         return a - b;
       },
     };
-    const wrapped = asMathjsExpressionScopeValue(plain) as Fn;
+    const wrapped = asCompatExpressionScopeValue(plain) as Fn;
     expect(wrapped(5, 2)).toBe(3);
     expect(calls).toEqual([5, 2]);
   });
@@ -160,7 +160,7 @@ describe('binary number fast path: numbers equal mathjs 15.3.0 under every confi
       for (const name of NAMES) {
         const ours = fnOf(mt, name);
         const theirs = fnOf(mj, name);
-        const entry = unwrapMathjsExpressionScopeValue(ours) as Fn;
+        const entry = unwrapCompatExpressionScopeValue(ours) as Fn;
         for (const a of NUMBERS) {
           for (const b of NUMBERS) {
             const got = ours(a, b);
@@ -255,7 +255,7 @@ describe('binary number fast path: every other call reaches the dispatch entry',
       const mt = compatInstance();
       const mj = mathjsInstance();
       const ours = fnOf(mt, name);
-      const entry = unwrapMathjsExpressionScopeValue(ours) as Fn;
+      const entry = unwrapCompatExpressionScopeValue(ours) as Fn;
       const theirs = fnOf(mj, name);
       const ourCases = cases(mt);
       const theirCases = cases(mj);
@@ -273,7 +273,7 @@ describe('binary number fast path: every other call reaches the dispatch entry',
     const operand = { valueOf: () => 3 };
     for (const name of NAMES) {
       const ours = fnOf(mt, name);
-      const entry = unwrapMathjsExpressionScopeValue(ours) as Fn;
+      const entry = unwrapCompatExpressionScopeValue(ours) as Fn;
       expect(outcome(mt, () => ours(operand, 2))).toEqual(outcome(mt, () => entry(operand, 2)));
       expect(outcome(mt, () => ours(operand, 2)).ok).toBe(false);
     }
@@ -286,7 +286,7 @@ describe('binary number fast path: the function surface is unchanged', () => {
     const mj = mathjsInstance();
     for (const name of NAMES) {
       const ours = fnOf(mt, name) as Fn & Record<string, unknown>;
-      const entry = unwrapMathjsExpressionScopeValue(ours) as Fn & Record<string, unknown>;
+      const entry = unwrapCompatExpressionScopeValue(ours) as Fn & Record<string, unknown>;
       const theirs = fnOf(mj, name) as Fn & Record<string, unknown>;
       expect(ours.name).toBe(name);
       expect(ours.length).toBe(entry.length);

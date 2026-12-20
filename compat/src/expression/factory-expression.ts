@@ -14,7 +14,7 @@ import type { CompiledExpression, MathNode } from '@danielsimonjr/mathts-express
 import { keywords } from '@danielsimonjr/mathts-expression';
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
 import { createMap } from '@danielsimonjr/mathts-core/internal';
-import { remapMathjsSandboxEvaluateError } from '../errors/sandbox-errors.js';
+import { remapCompatSandboxEvaluateError } from '../errors/sandbox-errors.js';
 import { binaryNumberFastPathOf } from '../dispatch/number-fast-path.js';
 
 type ScopedParse = (expr: string) => MathNode;
@@ -143,12 +143,12 @@ export function compileScopeForFactoryCompile(
         instanceOverrides.has(prop) &&
         typeof (instance as Record<string, unknown>)[prop] === 'function'
       ) {
-        return asMathjsExpressionScopeValue((instance as Record<string, unknown>)[prop]);
+        return asCompatExpressionScopeValue((instance as Record<string, unknown>)[prop]);
       }
       if (Reflect.has(target, prop)) return Reflect.get(target, prop, receiver);
       if (typeof prop === 'string') {
         const inherited = resolveInheritedInstanceBinding(instance, prop);
-        if (inherited !== undefined) return asMathjsExpressionScopeValue(inherited);
+        if (inherited !== undefined) return asCompatExpressionScopeValue(inherited);
       }
       return Reflect.get(target, prop, receiver);
     },
@@ -159,8 +159,8 @@ export function compileScopeForFactoryCompile(
 const scopeFnWrapperCache = new WeakMap<(...args: never[]) => unknown, unknown>();
 const scopeFnUnwrapMap = new WeakMap<object, unknown>();
 
-/** Unwrap a proxy created by {@link asMathjsExpressionScopeValue} back to its original function. */
-export function unwrapMathjsExpressionScopeValue(value: unknown): unknown {
+/** Unwrap a proxy created by {@link asCompatExpressionScopeValue} back to its original function. */
+export function unwrapCompatExpressionScopeValue(value: unknown): unknown {
   if (value !== null && (typeof value === 'function' || typeof value === 'object')) {
     return scopeFnUnwrapMap.get(value) ?? value;
   }
@@ -171,7 +171,7 @@ export function unwrapMathjsExpressionScopeValue(value: unknown): unknown {
  * mathjs security tests require every `mathWithTransform` function to satisfy
  * `fn.prototype.constructor === fn` without mutating the shared function object.
  */
-export function asMathjsExpressionScopeValue(value: unknown): unknown {
+export function asCompatExpressionScopeValue(value: unknown): unknown {
   if (typeof value !== 'function') return value;
   const fn = value as ((...args: never[]) => unknown) & {
     prototype?: { constructor?: unknown };
@@ -286,43 +286,43 @@ export function compileParsedFactoryNode(
         const value = evalFn(s, args, context);
         return ctx.normalizeValue === undefined ? value : ctx.normalizeValue(value);
       } catch (error) {
-        remapMathjsSandboxEvaluateError(error);
+        remapCompatSandboxEvaluateError(error);
       }
     },
   };
 }
 
 /** Evaluate one expression string via factory `node._compile` / compat preprocess (#1777, #1786). */
-export function evaluateWithMathjsFactoryCompile(
+export function evaluateWithCompatFactoryCompile(
   api: CompatExpressionCompileApi,
   expr: string,
   scope: Record<string, unknown> | undefined,
   options: PhysicsEvaluateOptions | undefined,
-  mathjsPolicy: boolean,
+  compatPolicy: boolean,
   ctx: CompatFactoryCompileContext
 ): unknown {
   const input = expr;
-  if (!mathjsPolicy) {
+  if (!compatPolicy) {
     return api.compileTree(input, options).evaluate(scope);
   }
   const node = api.parse(input);
   try {
     return compileParsedFactoryNode(node, ctx).evaluate(scope);
   } catch (error) {
-    remapMathjsSandboxEvaluateError(error);
+    remapCompatSandboxEvaluateError(error);
   }
 }
 
 /** Compile one expression under the mathjs compile path (#1777). */
-export function compileWithMathjsFactory(
+export function compileWithCompatFactory(
   api: CompatExpressionCompileApi,
   expr: string,
   options: PhysicsEvaluateOptions | undefined,
-  mathjsPolicy: boolean,
+  compatPolicy: boolean,
   ctx: CompatFactoryCompileContext
 ): CompiledExpression {
   const input = expr;
-  if (!mathjsPolicy) {
+  if (!compatPolicy) {
     return api.compileTree(input, options);
   }
   return compileParsedFactoryNode(api.parse(input), ctx);

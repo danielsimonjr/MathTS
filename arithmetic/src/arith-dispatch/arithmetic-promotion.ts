@@ -119,18 +119,18 @@ export function sqrtBigNumberWith(
   x: BigNumber,
   predictable: boolean,
   ComplexClass: typeof Complex,
-  mathjs: boolean
+  compatMode: boolean
 ): BigNumber | Complex | number;
 export function sqrtBigNumberWith(
   x: BigNumber,
   predictable: boolean,
   ComplexClass = Complex,
-  mathjs = false
+  compatMode = false
 ): BigNumber | Complex | number {
   if (!x.isNegative() || predictable) return x.sqrt();
   const value = x.toNumber();
   // A negative decimal can become binary64 -0. MathJS then takes its real number branch.
-  return mathjs && value === 0 ? value : new ComplexClass(0, Math.sqrt(-value));
+  return compatMode && value === 0 ? value : new ComplexClass(0, Math.sqrt(-value));
 }
 
 /**

@@ -2235,16 +2235,16 @@ export {
  * Fraction with BigNumber. A factory built on this registry dispatches as mathjs does, with
  * the same result types and the same `TypeError` messages (#1785, #1836).
  */
-function createMathjsDispatchTyped(): ReturnType<typeof createTyped> {
+function createCompatDispatchTyped(): ReturnType<typeof createTyped> {
   const typed = createTyped(factoryScope);
   typed.removeConversion(fractionToNumberConversion);
   return typed;
 }
 
-const mathjsDispatchTyped = /* #__PURE__ */ createMathjsDispatchTyped();
-const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
+const compatDispatchTyped = /* #__PURE__ */ createCompatDispatchTyped();
+const compatDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
   ...factoryScope,
-  typed: mathjsDispatchTyped,
+  typed: compatDispatchTyped,
 } as Parameters<typeof createSelectedXgcd>[0]);
 
 /** Internal host bindings for the mathjs compatibility package. */
@@ -2361,17 +2361,17 @@ export const factory_compatBridge = {
   re,
   combinationsWithRep: createSelectedCombinationsWithRep({ typed: createTyped(factoryScope) }),
   combinations: createSelectedCombinations({ typed: createTyped(factoryScope) }),
-  xgcd: mathjsDispatchXgcd,
-  gcd: createGcd({ ...factoryScope, typed: mathjsDispatchTyped } as Parameters<
+  xgcd: compatDispatchXgcd,
+  gcd: createGcd({ ...factoryScope, typed: compatDispatchTyped } as Parameters<
     typeof createGcd
   >[0]),
-  lcm: createLcm({ ...factoryScope, typed: mathjsDispatchTyped } as Parameters<
+  lcm: createLcm({ ...factoryScope, typed: compatDispatchTyped } as Parameters<
     typeof createLcm
   >[0]),
   invmod: createSelectedInvmod({
     ...factoryScope,
-    typed: mathjsDispatchTyped,
-    xgcd: mathjsDispatchXgcd,
+    typed: compatDispatchTyped,
+    xgcd: compatDispatchXgcd,
   } as Parameters<typeof createSelectedInvmod>[0]),
   permutations: createSelectedPermutations({
     typed: createTyped(factoryScope),

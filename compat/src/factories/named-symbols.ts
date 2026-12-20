@@ -1,6 +1,6 @@
 import { namedUnitClass } from './named-instance-exports.js';
 import type { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
-import type { MathjsComplexValue } from '../complex/complex-class.js';
+import type { CompatComplexValue } from '../complex/complex-class.js';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import {
   compatVersion,
@@ -20,7 +20,7 @@ const compatBigNumber = instanceSymbols.BigNumber;
 type compatBigNumber = CompatBigNumber;
 const compatBlockNode: (typeof instanceSymbols)['BlockNode'] = instanceSymbols.BlockNode;
 const compatComplex: (typeof instanceSymbols)['Complex'] = instanceSymbols.Complex;
-type compatComplex = MathjsComplexValue;
+type compatComplex = CompatComplexValue;
 const compatConditionalNode: (typeof instanceSymbols)['ConditionalNode'] =
   instanceSymbols.ConditionalNode;
 const compatConstantNode: (typeof instanceSymbols)['ConstantNode'] = instanceSymbols.ConstantNode;
@@ -136,7 +136,7 @@ const compatIsUndefined: (typeof instanceSymbols)['isUndefined'] = instanceSymbo
 const compatIsUnit: (typeof instanceSymbols)['isUnit'] = function isUnit(value: unknown) {
   return instanceSymbols.isUnit(value);
 };
-const mathjsVersionExport: (typeof instanceSymbols)['version'] = instanceSymbols.version;
+const compatVersionExport: (typeof instanceSymbols)['version'] = instanceSymbols.version;
 
 export {
   compatAccessorNode as AccessorNode,
@@ -206,7 +206,7 @@ export {
   compatIsSymbolNode as isSymbolNode,
   compatIsUndefined as isUndefined,
   compatIsUnit as isUnit,
-  mathjsVersionExport as version,
+  compatVersionExport as version,
   compatVersion,
 };
 

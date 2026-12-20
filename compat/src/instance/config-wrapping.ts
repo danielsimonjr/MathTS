@@ -1,5 +1,5 @@
 import { copyFunctionSurface } from '../function-metadata.js';
-import { toMathjsTypedError, type TypedErrorBoundaryOptions } from '../errors/typed-errors.js';
+import { toCompatTypedError, type TypedErrorBoundaryOptions } from '../errors/typed-errors.js';
 import {
   BigNumber as CompatBigNumberCtor,
   compatDecimalResult,
@@ -10,9 +10,9 @@ import {
 import { compatNames } from '../parity/parity-names.generated.js';
 import type { UnaryNumberFastPath } from '../dispatch/number-fast-path.js';
 import { isBigNumber, mathTyped } from '@danielsimonjr/mathts-core';
-import { toMathjsError, withMathjsErrors } from '../errors/error-mapping.js';
+import { toCompatError, withCompatErrors } from '../errors/error-mapping.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { MATHJS_KERNEL_FUNCTION_NAMES } from '../dispatch/kernel.js';
+import { COMPAT_KERNEL_FUNCTION_NAMES } from '../dispatch/kernel.js';
 import type { MathJSConfig } from '../types/config-types.js';
 
 /** Per-instance forwarder (unique identity, no config wrapper overhead). */
@@ -54,7 +54,7 @@ export const SELF_SCOPED_FUNCTION_KEYS = new Set<string>([
   'Range',
   'Spa',
   // #1788: the kernel functions run in the instance scope themselves.
-  ...MATHJS_KERNEL_FUNCTION_NAMES.filter((name) => !RELATIONAL_TYPED_FACTORIES.has(name)),
+  ...COMPAT_KERNEL_FUNCTION_NAMES.filter((name) => !RELATIONAL_TYPED_FACTORIES.has(name)),
 ]);
 
 /**
@@ -138,7 +138,7 @@ export function withResidualErrors(fn: (...args: unknown[]) => unknown, derivati
       try {
         return Reflect.apply(fn, this, args);
       } catch (error) {
-        throw Object.is(error, callbackError) ? error : toMathjsError(error);
+        throw Object.is(error, callbackError) ? error : toCompatError(error);
       }
     },
   };
@@ -220,8 +220,8 @@ export function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown
         }
       }
     } catch (error) {
-      throw toMathjsTypedError(
-        projectErrors ? toMathjsError(error) : error,
+      throw toCompatTypedError(
+        projectErrors ? toCompatError(error) : error,
         fn,
         arguments,
         nativeFunctionByName,
@@ -253,8 +253,8 @@ export function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown
       }
       return finish(mathFunctions.runWithConfig(currentConfig, invoke));
     } catch (error) {
-      throw toMathjsTypedError(
-        projectErrors ? toMathjsError(error) : error,
+      throw toCompatTypedError(
+        projectErrors ? toCompatError(error) : error,
         fn,
         args,
         nativeFunctionByName,
@@ -283,7 +283,7 @@ export function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown
       Object.fromEntries(
         Object.entries(implementations).map(([signature, implementation]) => [
           signature,
-          withMathjsErrors(implementation),
+          withCompatErrors(implementation),
         ])
       )
     );

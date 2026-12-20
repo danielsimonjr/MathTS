@@ -28,10 +28,10 @@ import {
   smallerEqDependencies,
   subtractDependencies,
 } from './native-factory-exports.js';
-import { configuredMathjsConstant } from '../instance/instance-constants.js';
+import { configuredCompatConstant } from '../instance/instance-constants.js';
 
 type NumericFactoryDependencies = {
-  config: Parameters<typeof configuredMathjsConstant>[2];
+  config: Parameters<typeof configuredCompatConstant>[2];
   BigNumber?: new (value: string) => object;
 };
 type NumberFactory = ReturnType<typeof factory<NumericFactoryDependencies, number | object>>;
@@ -40,14 +40,14 @@ type NumericBundle<Key extends string> = {
 } & Record<Key, NumberFactory>;
 
 function numberFactory(
-  name: Parameters<typeof configuredMathjsConstant>[0],
+  name: Parameters<typeof configuredCompatConstant>[0],
   value: number
 ): NumberFactory {
   return factory(
     name,
     ['config', '?BigNumber'],
     ({ BigNumber, config }: NumericFactoryDependencies) => {
-      const result = configuredMathjsConstant(name, value, config);
+      const result = configuredCompatConstant(name, value, config);
       return typeof result === 'number' || !BigNumber ? result : new BigNumber(result.toString());
     },
     { recreateOnConfigChange: true }
@@ -122,9 +122,9 @@ const createI: ConstantFactory<object> = /* #__PURE__ */ factory(
 const iDependencies: { ComplexDependencies: typeof ComplexDependencies; createI: typeof createI } =
   { ComplexDependencies, createI };
 
-const mathjsFalse = false;
-const mathjsTrue = true;
-const mathjsNull = null;
+const compatFalse = false;
+const compatTrue = true;
+const compatNull = null;
 export { Infinity_ as _Infinity, NaN_ as _NaN } from './shims.js';
 
 const fftDependencies: {
@@ -215,9 +215,9 @@ export {
   zetaDependencies,
   ifftDependencies,
   fftDependencies,
-  mathjsFalse as _false,
-  mathjsTrue as _true,
-  mathjsNull as _null,
+  compatFalse as _false,
+  compatTrue as _true,
+  compatNull as _null,
   createUppercaseE,
   createUppercasePi,
   EDependencies,

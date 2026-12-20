@@ -32,19 +32,19 @@ export function copyTrigFunctionSurface(from: UnaryFn, to: UnaryFn): void {
  * Route `Complex` inputs through the complex.js formula; leave other types to the factory.
  *
  * @param base - The typed trig factory underlying the compat export.
- * @param mathjs - The complex.js formula for one `Complex` argument.
+ * @param referenceFormula - The complex.js formula for one `Complex` argument.
  * @returns A unary function with the same surface as `base`.
  */
 export function wrapCompatTrigComplexBranch(
   base: UnaryFn,
-  mathjs: (z: Complex) => Complex
+  referenceFormula: (z: Complex) => Complex
 ): UnaryFn {
   const wrapped: UnaryFn = (...args: unknown[]) => {
     const x = args[0];
     // A single Complex argument is already a successful dispatch. Other arities
     // and types go through `base` so typed-function still reports those errors.
     if (args.length === 1 && isComplex(x)) {
-      return compatDecimalResult(mathjs(x));
+      return compatDecimalResult(referenceFormula(x));
     }
     return base(...args);
   };
@@ -62,19 +62,19 @@ export function wrapCompatTrigComplexBranch(
  * value.
  *
  * @param base - The function that handles every other argument.
- * @param mathjs - The complex.js formula.
+ * @param referenceFormula - The complex.js formula.
  * @param predictable - Whether the owning instance has `predictable: true`.
  * @returns A unary function with the same surface as `base`.
  */
 export function wrapCompatArcNumberBranch(
   base: UnaryFn,
-  mathjs: (z: Complex) => Complex,
+  referenceFormula: (z: Complex) => Complex,
   predictable: () => boolean
 ): UnaryFn {
   const wrapped: UnaryFn = (...args: unknown[]) => {
     const x = args[0];
     if (args.length === 1 && typeof x === 'number' && !(x >= -1 && x <= 1) && !predictable()) {
-      return compatDecimalResult(mathjs(new Complex(x, 0)));
+      return compatDecimalResult(referenceFormula(new Complex(x, 0)));
     }
     return base(...args);
   };

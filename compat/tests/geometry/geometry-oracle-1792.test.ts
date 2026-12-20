@@ -12,10 +12,10 @@ import { describe, expect, it } from 'vitest';
 import * as mathjsNamed from 'mathjs';
 import * as compatNamed from '../../src/index.js';
 import {
-  isMathjsIdentifierValue,
+  isCompatIdentifierValue,
   createCompatGeometry,
 } from '../../src/geometry/geometry-parity.js';
-import { toMathjsTypedError } from '../../src/errors/typed-errors.js';
+import { toCompatTypedError } from '../../src/errors/typed-errors.js';
 
 /**
  * The typed-error boundary that the geometry functions share with every compat function
@@ -23,7 +23,7 @@ import { toMathjsTypedError } from '../../src/errors/typed-errors.js';
  */
 function distanceError(args: unknown[], err: unknown): unknown {
   const distance = function distance(): void {};
-  return toMathjsTypedError(err, distance, args, () => undefined);
+  return toCompatTypedError(err, distance, args, () => undefined);
 }
 
 type Fn = (...args: unknown[]) => unknown;
@@ -1874,15 +1874,15 @@ describe('#1792 the ten mathjs 15.3.0 unit tests of the issue', () => {
 describe('#1792 helpers', () => {
   it('isMathjsIdentifierValue applies the mathjs identifier pattern to the string form', () => {
     expect(
-      ['abc', 'a1', 'é', null, undefined, true, NaN, Infinity].map(isMathjsIdentifierValue)
+      ['abc', 'a1', 'é', null, undefined, true, NaN, Infinity].map(isCompatIdentifierValue)
     ).toEqual([true, true, true, true, true, true, true, true]);
     expect(
       ['1a', '', ' x', 1, 0.5, 7n, -Infinity, {}, [1], Symbol('s'), () => 1].map(
-        isMathjsIdentifierValue
+        isCompatIdentifierValue
       )
     ).toEqual([false, false, false, false, false, false, false, false, false, false, false]);
     // A value whose string conversion throws is no identifier.
-    expect(isMathjsIdentifierValue(Object.create(null))).toBe(false);
+    expect(isCompatIdentifierValue(Object.create(null))).toBe(false);
   });
 
   it('the typed-error boundary leaves other errors as they are', () => {

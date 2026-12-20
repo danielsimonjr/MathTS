@@ -15,7 +15,7 @@
  * resolved by name and built once, on first use.
  */
 import { defineLazyTypedSurface, setFunctionShape } from '../function-metadata.js';
-import { isMathjsFactory } from '../instance/create-factory-validation.js';
+import { isFactoryWithDependencies } from '../instance/create-factory-validation.js';
 import type { MathJSConfig } from '../types/config-types.js';
 import type { KernelResolver } from '../types/compat-types.js';
 import * as factoryExports from '../factories/all-factories.js';
@@ -39,7 +39,7 @@ const FACTORY_BY_FUNCTION: ReadonlyMap<string, KernelFactory> = (() => {
   const byFunction = new Map<string, KernelFactory>();
   const canonical = new Set<string>();
   for (const [exportName, value] of Object.entries(factoryExports)) {
-    if (!isMathjsFactory(value)) continue;
+    if (!isFactoryWithDependencies(value)) continue;
     const name = value.fn;
     const isCanonical = exportName.toLowerCase() === 'create' + name.toLowerCase();
     if (!byFunction.has(name) || (isCanonical && !canonical.has(name))) {
@@ -58,7 +58,7 @@ const FACTORY_BY_FUNCTION: ReadonlyMap<string, KernelFactory> = (() => {
  * too, and a mismatch error names them as `identifier | null`. The native registry
  * tests for a string first; the kernel needs the mathjs test.
  */
-function mathjsIdentifierTest(value: unknown): boolean {
+function compatIdentifierTest(value: unknown): boolean {
   // The conversion to a string is the one of `RegExp.prototype.test`; it throws for a
   // symbol and for an object without a primitive value, as in mathjs.
   return /^\p{L}[\p{L}\d]*$/u.test(value as string);
@@ -128,7 +128,7 @@ const COMPAT_TYPED_FUNCTIONS = new Set([
  * @returns The resolver. A name with no factory and no override resolves to `undefined`,
  *   which is what a mathjs factory receives for a missing optional dependency.
  */
-export function createMathjsKernel(
+export function createCompatKernel(
   seed: KernelSeed,
   overrides: Readonly<Record<string, (resolve: KernelResolver) => unknown>> = {}
 ): KernelResolver {
@@ -183,7 +183,7 @@ export function createMathjsKernel(
           // typed-function has no call that replaces the test of a type. `_findType`
           // returns the registry's own record, and each typed function reads the test
           // when it is created, so the change is made before any function exists.
-          (value as TypeRegistry)._findType('identifier').test = mathjsIdentifierTest;
+          (value as TypeRegistry)._findType('identifier').test = compatIdentifierTest;
           removeFractionToNumber(value as TypeRegistry);
         }
       }
@@ -311,7 +311,7 @@ const BIGNUMBER_PARSE_FAILURE = /^BigNumber cannot parse '([\s\S]*)'$/;
  * `Error: [DecimalError] Invalid argument: a` there; the native BigNumber throws a
  * SyntaxError with its own text. Every other error is returned unchanged.
  */
-export function toMathjsKernelError(error: unknown): unknown {
+export function toCompatKernelError(error: unknown): unknown {
   if (error instanceof SyntaxError) {
     const match = BIGNUMBER_PARSE_FAILURE.exec(error.message);
     if (match) return new Error(`[DecimalError] Invalid argument: ${match[1]}`);
@@ -320,7 +320,7 @@ export function toMathjsKernelError(error: unknown): unknown {
 }
 
 /** The functions that every compat instance takes from its kernel. */
-export const MATHJS_KERNEL_FUNCTION_NAMES = [
+export const COMPAT_KERNEL_FUNCTION_NAMES = [
   'equal',
   'unequal',
   'equalScalar',

@@ -1,5 +1,5 @@
 import type { createParse } from '@danielsimonjr/mathts-expression';
-import { withMathjsErrors } from '../errors/error-mapping.js';
+import { withCompatErrors } from '../errors/error-mapping.js';
 
 type ParseTyped = (
   name: string,
@@ -10,7 +10,7 @@ type ParseTyped = (
 export function withParseSignatureErrors(typed: ParseTyped): ParseTyped {
   return (name, signatures) => {
     for (const [key, handler] of Object.entries(signatures)) {
-      signatures[key] = withMathjsErrors(handler);
+      signatures[key] = withCompatErrors(handler);
     }
     return typed(name, signatures);
   };

@@ -10,7 +10,7 @@ import {
 } from '../../../src/index.js';
 // The constant lives beside the binding it feeds; the deep import keeps it off the
 // public surface (it is not a mathjs name).
-import { MATHJS_PARITY_VERSION } from '../../../src/instance/instance-symbols.js';
+import { COMPAT_PARITY_VERSION } from '../../../src/instance/instance-symbols.js';
 
 function readCompatPackageVersion(): string {
   const pkg = JSON.parse(
@@ -50,7 +50,7 @@ describe('G16: version is the emulated mathjs version (#1581)', () => {
     const pkg = JSON.parse(
       readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')
     ) as { devDependencies: Record<string, string> };
-    expect(pkg.devDependencies.mathjs).toBe(MATHJS_PARITY_VERSION);
+    expect(pkg.devDependencies.mathjs).toBe(COMPAT_PARITY_VERSION);
   });
 
   it('compatVersion is the compat package version and differs from version', () => {

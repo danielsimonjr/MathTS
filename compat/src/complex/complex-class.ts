@@ -25,19 +25,19 @@ export interface AngleUnitLike {
 }
 
 /** A compatibility complex value exposes writable Cartesian coordinates. */
-export interface MathjsComplexValue extends Complex {
+export interface CompatComplexValue extends Complex {
   re: number;
   im: number;
-  clone(): MathjsComplexValue;
+  clone(): CompatComplexValue;
 }
 
 /** The constructor surface the compat instance exposes as `Complex`. */
-export type MathjsComplexConstructor = {
-  readonly prototype: MathjsComplexValue;
-  new (value?: unknown, imaginary?: number): MathjsComplexValue;
-  (value?: unknown, imaginary?: number): MathjsComplexValue;
-  fromPolar(args: { r: number; phi: number | AngleUnitLike }): MathjsComplexValue;
-  fromPolar(r?: number, phi?: number | AngleUnitLike): MathjsComplexValue;
+export type CompatComplexConstructor = {
+  readonly prototype: CompatComplexValue;
+  new (value?: unknown, imaginary?: number): CompatComplexValue;
+  (value?: unknown, imaginary?: number): CompatComplexValue;
+  fromPolar(args: { r: number; phi: number | AngleUnitLike }): CompatComplexValue;
+  fromPolar(r?: number, phi?: number | AngleUnitLike): CompatComplexValue;
 } & Omit<typeof Complex, 'fromPolar' | 'prototype'>;
 
 /** The complex.js parse result before it reaches the native constructor. */
@@ -115,7 +115,7 @@ function parseComplexString(text: string): ComplexParts {
  * `{ abs, arg }` / `{ r, phi }` object with a non-finite radius and a finite
  * angle becomes the infinity point, as complex.js returns `Complex.INFINITY`.
  */
-export function mathjsComplexParse(a?: unknown, b?: unknown): ComplexParts {
+export function compatComplexParse(a?: unknown, b?: unknown): ComplexParts {
   if (a === undefined || a === null) {
     return { re: 0, im: 0 };
   }
@@ -165,7 +165,7 @@ export function mathjsComplexParse(a?: unknown, b?: unknown): ComplexParts {
 }
 
 /** The `isNumber` / `isUnit` predicates `fromPolar` dispatches with. */
-export interface MathjsComplexDeps {
+export interface CompatComplexDeps {
   isNumber(value: unknown): boolean;
   isUnit(value: unknown): boolean;
 }
@@ -177,10 +177,10 @@ export interface MathjsComplexDeps {
  * the mathjs argument rules. The construct path of `new Complex(...)` is
  * unchanged, so `instanceof` and the prototype chain keep working.
  */
-export function mathjsComplexProxy(
+export function compatComplexProxy(
   target: typeof Complex,
-  deps: MathjsComplexDeps
-): MathjsComplexConstructor {
+  deps: CompatComplexDeps
+): CompatComplexConstructor {
   /** A constructor value as the proxy traps receive it. */
   type ProxyNewTarget = abstract new (...args: never[]) => Complex | undefined;
 
@@ -195,7 +195,7 @@ export function mathjsComplexProxy(
 
   /** Build a Complex from one complex.js parse input (the `Complex(arg)` call). */
   const constructFromArg = (arg: unknown, newTarget?: ProxyNewTarget): Complex =>
-    constructComplex(mathjsComplexParse(arg), newTarget);
+    constructComplex(compatComplexParse(arg), newTarget);
 
   /** mathjs `Complex.fromPolar`: `{ r, phi }` for one argument, `(r, phi)` for two. */
   const compatFromPolar = function (this: unknown, ...args: unknown[]): Complex {
@@ -244,15 +244,15 @@ export function mathjsComplexProxy(
 
   const publicConstructor = new Proxy(target, {
     apply(_target, _thisArg, args) {
-      return constructComplex(mathjsComplexParse(...(args as [unknown?, unknown?])));
+      return constructComplex(compatComplexParse(...(args as [unknown?, unknown?])));
     },
     construct(_target, args, newTarget) {
       return constructComplex(
-        mathjsComplexParse(...(args as [unknown?, unknown?])),
+        compatComplexParse(...(args as [unknown?, unknown?])),
         newTarget as ProxyNewTarget
       );
     },
-  }) as MathjsComplexConstructor;
+  }) as CompatComplexConstructor;
   Object.defineProperty(target.prototype, 'constructor', {
     value: publicConstructor,
     enumerable: true,

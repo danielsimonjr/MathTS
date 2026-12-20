@@ -39,7 +39,7 @@ export type CompatEvaluatorEvaluate = (
 ) => unknown;
 
 /** Build `help` / `evaluate` / `compile` / `parser` bindings for the mathjs unsafe expression scope. */
-export function createMathjsExpressionBindings(
+export function createCompatExpressionBindings(
   getApi: () => CompatExpressionApi,
   mathWithTransform: () => Record<string, unknown>,
   _getEvaluatorEvaluate: () => CompatEvaluatorEvaluate,

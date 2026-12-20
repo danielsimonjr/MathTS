@@ -13,30 +13,30 @@ function bigintField(value: unknown): bigint {
   return typeof value === 'bigint' ? value : BigInt(value as number | string);
 }
 
-function mathjsFractionIsPositive(x: MathjsFraction): boolean {
+function fractionJsIsPositive(x: MathjsFraction): boolean {
   const s = bigintField(x.s);
   const n = bigintField(x.n);
   return s > 0n && n > 0n;
 }
 
-function mathjsFractionIsNegative(x: MathjsFraction): boolean {
+function fractionJsIsNegative(x: MathjsFraction): boolean {
   return bigintField(x.s) < 0n;
 }
 
-function mathjsFractionIsInteger(x: MathjsFraction): boolean {
+function fractionJsIsInteger(x: MathjsFraction): boolean {
   return bigintField(x.d) === 1n;
 }
 
-function mathjsFractionIsZero(x: MathjsFraction): boolean {
+function fractionJsIsZero(x: MathjsFraction): boolean {
   return bigintField(x.n) === 0n;
 }
 
-function mathjsFractionIsPrime(_x: MathjsFraction): never {
+function fractionJsIsPrime(_x: MathjsFraction): never {
   throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
 }
 
 /** Unary typed shim: mathjs `Fraction` args use mathjs fraction.js predicates. */
-export function wrapUnaryForMathjsFraction<
+export function wrapUnaryForCompatFraction<
   S extends ((...args: never[]) => unknown) & {
     signatures: Record<string, (...args: never[]) => unknown>;
   },
@@ -54,8 +54,8 @@ export function wrapUnaryForMathjsFraction<
   return setFunctionMetadata(withTypedSurface(shim, fn), 'length', 2);
 }
 
-export const compatFractionIsPositive = mathjsFractionIsPositive;
-export const compatFractionIsNegative = mathjsFractionIsNegative;
-export const compatFractionIsInteger = mathjsFractionIsInteger;
-export const compatFractionIsZero = mathjsFractionIsZero;
-export const compatFractionIsPrime = mathjsFractionIsPrime;
+export const compatFractionIsPositive = fractionJsIsPositive;
+export const compatFractionIsNegative = fractionJsIsNegative;
+export const compatFractionIsInteger = fractionJsIsInteger;
+export const compatFractionIsZero = fractionJsIsZero;
+export const compatFractionIsPrime = fractionJsIsPrime;

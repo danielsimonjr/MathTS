@@ -4,7 +4,7 @@
  */
 
 import { setFunctionMetadata } from '../function-metadata.js';
-import { toMathjsError } from '../errors/error-mapping.js';
+import { toCompatError } from '../errors/error-mapping.js';
 import { callbackTyped, typedElementCallback } from '../errors/matrix-callback-errors.js';
 import { DimensionError, isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
 import {
@@ -231,7 +231,7 @@ function wrapDenseCallbackMethod<R>(
   ) => R,
   method: 'map' | 'forEach'
 ): (this: CompatStorageMatrix, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R {
-  return function withMathjsCallback(
+  return function withCompatCallback(
     this: CompatStorageMatrix,
     callback: unknown,
     skipZeros?: unknown,
@@ -377,7 +377,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
       const [rows, columns] = this._size;
       const k = Number(offset);
       const extent = Math.min(rows - Math.max(0, -k), columns - Math.max(0, k));
-      if (extent < 0) throw toMathjsError(new DimensionError(0, extent));
+      if (extent < 0) throw toCompatError(new DimensionError(0, extent));
     }
     return result;
   };
@@ -423,7 +423,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
       try {
         return originalSubset.call(this, i, r, d);
       } catch (error) {
-        throw toMathjsError(error);
+        throw toCompatError(error);
       }
     };
     if (arguments.length === 1) {
@@ -459,7 +459,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
       }
       return originalGet.call(this, index);
     } catch (error) {
-      throw toMathjsError(error);
+      throw toCompatError(error);
     }
   };
 

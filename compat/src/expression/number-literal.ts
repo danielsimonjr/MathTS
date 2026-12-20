@@ -26,7 +26,7 @@ function numberOfPlainText(text: string): number {
 /**
  * Parse a decimal or radix mathjs number literal, including optional `i{bitwidth}` suffix.
  */
-export function parseMathjsNumberLiteral(text: string): number {
+export function parseCompatNumberLiteral(text: string): number {
   const sized = /(0[box][0-9a-fA-F]*)i([0-9]*)/.exec(text);
   if (!sized) return numberOfPlainText(text);
   const [, literal, sizeText] = sized;
@@ -42,13 +42,13 @@ export function createParseScopeNumber(
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
     if (args.length === 1 && typeof args[0] === 'string') {
-      return parseMathjsNumberLiteral(args[0] as string);
+      return parseCompatNumberLiteral(args[0] as string);
     }
     return instanceNumber(...args);
   };
 }
 
-/** `numeric()` for parse scope: strings route through {@link parseMathjsNumberLiteral}. */
+/** `numeric()` for parse scope: strings route through {@link parseCompatNumberLiteral}. */
 export function createParseScopeNumeric(
   parseNumber: (...args: unknown[]) => unknown,
   baseNumeric: (value: unknown, outputType?: string) => unknown,

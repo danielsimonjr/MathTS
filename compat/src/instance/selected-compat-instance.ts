@@ -5,7 +5,7 @@ import { selectedSelfScopedConstructors } from '../bignumber/compat-bignumber-in
 import { assertNoNullImport } from './create-factory-validation.js';
 import {
   applySelectedBundleErrorBoundaries,
-  runWithMathjsErrors,
+  runWithCompatErrors,
 } from '../errors/error-mapping.js';
 
 import {
@@ -37,7 +37,7 @@ export function createSelectedCompatInstance(
 ) {
   assertNoNullImport(factories);
   const imported: Record<string, unknown> = {};
-  const selected = runWithMathjsErrors(() =>
+  const selected = runWithCompatErrors(() =>
     factory_compatBridge.createFactoryInstance(
       factories,
       config,

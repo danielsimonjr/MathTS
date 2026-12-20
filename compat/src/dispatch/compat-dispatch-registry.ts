@@ -1,7 +1,7 @@
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from '../bignumber/bignumber.js';
 import { CompatComplexBase } from '../complex/complex-prototype.js';
-import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionClass } from '../fraction/fraction-class.js';
 import { createTyped } from '../linear-algebra/typed.js';
 
 /** Create an independent compatibility dispatcher with the default value classes. */
@@ -13,6 +13,6 @@ export function createDefaultCompatRegistry(
     BigNumber: decimalClass,
     Complex: CompatComplexBase,
     DenseMatrix: matrixClass,
-    Fraction: mathjsFractionClass,
+    Fraction: compatFractionClass,
   });
 }

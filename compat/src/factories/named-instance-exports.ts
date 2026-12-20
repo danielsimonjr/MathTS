@@ -38,7 +38,7 @@ import { createCompatRandomSources } from '../dispatch/compat-random-sources.js'
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
-import mathjsDocs1530 from '../help/compat-embedded-docs.js';
+import compatDocs1530 from '../help/compat-embedded-docs.js';
 import { createChain } from '../instance/chain-create.js';
 import { createCompatInstance, all, type MathInstance } from '../instance/instance-core.js';
 import type { BoundInstanceConfig } from '../types/compat-types.js';
@@ -46,7 +46,7 @@ export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from '../instance/instance-symbols.js';
 import { setFunctionMetadata, withLazyTypedSurface } from '../function-metadata.js';
-import { withMathjsTypedArity, installBigintConversions } from '../dispatch/compat-typed-arity.js';
+import { withCompatTypedArity, installBigintConversions } from '../dispatch/compat-typed-arity.js';
 import { arityDescriptor } from '../instance/constructors-without-new.js';
 import { namedMatrixOwners } from './named-matrix-constructors.js';
 import type { CompatMatrixCtors } from '../matrix/compat-matrix-promotion.js';
@@ -234,7 +234,7 @@ export {
 export * from '../instance/instance-shared-overrides.js';
 
 /** Embedded documentation — byte-identical to mathjs 15.3.0 `create(all).docs` (#G12 F5). */
-export const docs = mathjsDocs1530 as Record<string, unknown>;
+export const docs = compatDocs1530 as Record<string, unknown>;
 
 export { compatReplacer as replacer } from '../serialization/serialization.js';
 
@@ -361,7 +361,7 @@ export * from './constant-factory-exports.js';
 export * from '../units/named-physical-constants.generated.js';
 
 const defaultTyped: typeof mathTyped & { isTypedFunction: (value: unknown) => boolean } =
-  /* #__PURE__ */ withMathjsTypedArity(
+  /* #__PURE__ */ withCompatTypedArity(
     installBigintConversions(
       internalFactories.factory_compatBridge.createCompatTyped(),
       instanceSymbols.BigNumber

@@ -2,10 +2,10 @@
  * mathjs 15.3.0 {@link help} wiring for compat (#1776): live `mathWithTransform`
  * name resolution, safe embedded-doc lookup, and compat-only doc entries.
  */
-import mathjsDocs1530 from './compat-embedded-docs.js';
+import compatDocs1530 from './compat-embedded-docs.js';
 import { clone, hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import { createHelpClass } from '@danielsimonjr/mathts-expression';
-import { unwrapMathjsExpressionScopeValue } from '../expression/factory-expression.js';
+import { unwrapCompatExpressionScopeValue } from '../expression/factory-expression.js';
 
 /** Create a shim-owned Help class using the native document clone and MathJS's serialization tag. */
 export function createCompatHelpClass(
@@ -61,7 +61,7 @@ export function compatEmbeddedDoc(name: string): CompatHelpDoc | undefined {
   }
   // The embedded documentation of mathjs 15.3.0 (`math.docs`), not the native docs of the
   // expression package: those have entries and examples that mathjs does not have.
-  const docs = mathjsDocs1530 as Readonly<Record<string, CompatHelpDoc | undefined>>;
+  const docs = compatDocs1530 as Readonly<Record<string, CompatHelpDoc | undefined>>;
   if (hasOwnProperty(docs, name)) {
     return docs[name];
   }
@@ -78,12 +78,12 @@ export function resolveCompatHelpSearchName(
 ): string {
   let searchName: unknown = search;
   if (typeof search !== 'string') {
-    const unwrappedSearch = unwrapMathjsExpressionScopeValue(search);
+    const unwrappedSearch = unwrapCompatExpressionScopeValue(search);
     for (const prop in mathWithTransform) {
       if (
         hasOwnProperty(mathWithTransform, prop) &&
         (search === mathWithTransform[prop] ||
-          unwrappedSearch === unwrapMathjsExpressionScopeValue(mathWithTransform[prop]))
+          unwrappedSearch === unwrapCompatExpressionScopeValue(mathWithTransform[prop]))
       ) {
         searchName = prop;
         break;

@@ -23,7 +23,7 @@ import { compatComplexPow } from '../complex/compat-pow.js';
 import { isBigNumberLike } from '../parity/parity-g02.js';
 import { complexJsLog } from '../complex/complex-js-inverse-hyperbolic.js';
 import { complexJsDivide } from '../complex/complex.js';
-import { withMathjsErrors } from '../errors/error-mapping.js';
+import { withCompatErrors } from '../errors/error-mapping.js';
 
 /** What an implementation of {@link SignatureEdit.replace} can reach. */
 export interface SignatureContext {
@@ -74,13 +74,13 @@ interface SignatureEdit {
 }
 
 /** A Fraction of fraction.js, as mathjs 15.3.0 uses it. */
-interface MathjsFractionLike {
+interface CompatFractionLike {
   s: bigint;
   n: bigint;
   d: bigint;
-  ceil(places?: number): MathjsFractionLike;
-  floor(places?: number): MathjsFractionLike;
-  pow(exponent: MathjsFractionLike): MathjsFractionLike | null;
+  ceil(places?: number): CompatFractionLike;
+  floor(places?: number): CompatFractionLike;
+  pow(exponent: CompatFractionLike): CompatFractionLike | null;
   valueOf(): number;
 }
 
@@ -152,7 +152,7 @@ const bigNthRoot: Replacement = (context) => (a: NativeBigNumber, rootArg: Nativ
 };
 
 /** mathjs 15.3.0 `hypot` of a list of values (`_hypot`). */
-function mathjsHypot(context: SignatureContext, args: unknown[]): unknown {
+function compatHypot(context: SignatureContext, args: unknown[]): unknown {
   let result: unknown = 0;
   let largest: unknown = 0;
   for (const arg of args) {
@@ -181,7 +181,7 @@ function isNonFiniteNumber(value: unknown): boolean {
   return value instanceof NativeBigNumber && !value.isFinite();
 }
 
-const hypotOf: Replacement = (context) => (args: unknown[]) => mathjsHypot(context, args);
+const hypotOf: Replacement = (context) => (args: unknown[]) => compatHypot(context, args);
 
 /**
  * `x + y` and `x - y` of two BigNumbers. A decimal of the decimal.js package that the
@@ -265,13 +265,13 @@ const SHIFT_ORDER: readonly string[] = [
 ];
 
 const projectSignatureErrors: Replacement = (_context, implementation) =>
-  withMathjsErrors(implementation as Implementation);
+  withCompatErrors(implementation as Implementation);
 
 type ExactReshape = (context: SignatureContext, value: unknown, sizes: unknown[]) => unknown;
 
 function withExactReshapeDimensions(exact: ExactReshape): Replacement {
   return (context, original) =>
-    withMathjsErrors((value: unknown, sizes: unknown[]) =>
+    withCompatErrors((value: unknown, sizes: unknown[]) =>
       sizes.some((dim) => (isBigNumber(dim) || isBigNumberLike(dim)) && String(dim) === '-1')
         ? exact(context, value, sizes)
         : (original as (value: unknown, sizes: unknown[]) => unknown)(value, sizes)
@@ -484,16 +484,16 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   rightLogShift: { order: SHIFT_ORDER },
   fix: {
     replace: {
-      Fraction: () => (x: MathjsFractionLike) => (x.s < 0n ? x.ceil() : x.floor()),
-      'Fraction,number': (context) => (x: MathjsFractionLike, n: unknown) =>
+      Fraction: () => (x: CompatFractionLike) => (x.s < 0n ? x.ceil() : x.floor()),
+      'Fraction,number': (context) => (x: CompatFractionLike, n: unknown) =>
         context.call(x.s < 0n ? 'ceil' : 'floor', x, n),
-      'Fraction,BigNumber': (context) => (x: MathjsFractionLike, n: unknown) =>
+      'Fraction,BigNumber': (context) => (x: CompatFractionLike, n: unknown) =>
         context.call(x.s < 0n ? 'ceil' : 'floor', x, n),
     },
   },
   sign: {
     replace: {
-      Fraction: (context) => (x: MathjsFractionLike) =>
+      Fraction: (context) => (x: CompatFractionLike) =>
         context.construct('Fraction', x.n === 0n ? 0 : x.s),
     },
   },
@@ -537,7 +537,7 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
       '...number|BigNumber': hypotOf,
       Array: hypotOf,
       Matrix: (context) => (matrix: MatrixLike) =>
-        mathjsHypot(context, flattenDeep(matrix.toArray())),
+        compatHypot(context, flattenDeep(matrix.toArray())),
     },
   },
   pow: {
@@ -555,7 +555,7 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
         return (original as (base: number, exponent: number) => unknown)(base, exponent);
       },
       // fraction.js `pow` gives null for an irrational result.
-      'Fraction,Fraction': (context) => (x: MathjsFractionLike, y: MathjsFractionLike) => {
+      'Fraction,Fraction': (context) => (x: CompatFractionLike, y: CompatFractionLike) => {
         const result = x.pow(y);
         if (result != null) return result;
         if (context.config('predictable') === true) {

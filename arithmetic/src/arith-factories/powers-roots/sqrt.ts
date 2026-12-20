@@ -16,7 +16,7 @@ interface SqrtDependencies {
 const name = 'sqrt';
 const dependencies = ['Complex', 'config', 'typed'];
 
-function sqrtFactory(mathjs: boolean) {
+function sqrtFactory(compatMode: boolean) {
   return factory(
     name,
     dependencies,
@@ -53,9 +53,10 @@ function sqrtFactory(mathjs: boolean) {
         number,
 
         Complex: (x: Complex): Complex =>
-          mathjs && Object.is(x.im, -0) ? new ComplexClass(x.re, 0).sqrt() : x.sqrt(),
+          compatMode && Object.is(x.im, -0) ? new ComplexClass(x.re, 0).sqrt() : x.sqrt(),
 
-        BigNumber: (x: BigNumber) => sqrtBigNumberWith(x, config.predictable, ComplexClass, mathjs),
+        BigNumber: (x: BigNumber) =>
+          sqrtBigNumberWith(x, config.predictable, ComplexClass, compatMode),
 
         // A Fraction has no exact square root in general. Use the number path. The result is a
         // number for x >= 0 and a Complex for x < 0 (#1044).

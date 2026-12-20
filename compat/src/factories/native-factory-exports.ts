@@ -5,7 +5,7 @@ import { withParseSignatureErrors } from '../expression/compat-parse-signatures.
 import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';
 import { createParse as createExpressionParse } from '@danielsimonjr/mathts-expression';
 import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
-import { withMathjsTypedArity } from '../dispatch/compat-typed-arity.js';
+import { withCompatTypedArity } from '../dispatch/compat-typed-arity.js';
 import { createCompatArg } from '../parity/parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from '../bignumber/bignumber.js';
@@ -14,14 +14,14 @@ import {
   selectedSelfScopedConstructors,
 } from '../bignumber/compat-bignumber-instance.js';
 import type { MathJSConfig } from '../types/config-types.js';
-import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionClass } from '../fraction/fraction-class.js';
 import { compatFractionFnExport } from '../fraction/compat-fraction.js';
-import { createTyped as createMathjsRegistry } from '../linear-algebra/typed.js';
+import { createTyped as createCompatRegistry } from '../linear-algebra/typed.js';
 import {
-  installMathjsFactoryTypedErrors,
-  toMathjsTypedError,
-  createMathjsTypedError,
-  mathjsRegistryTests,
+  installCompatFactoryTypedErrors,
+  toCompatTypedError,
+  createCompatTypedError,
+  compatRegistryTests,
   type TypedRegistryLike,
   type DispatchSignature,
 } from '../errors/typed-errors.js';
@@ -33,11 +33,11 @@ import {
   isEmptyStatisticsInput,
   type SignatureContext,
 } from '../dispatch/dispatch-signatures.js';
-import { createMathjsSymbolicEqual } from '../parity/parity-1585.js';
+import { createCompatSymbolicEqual } from '../parity/parity-1585.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatHelpDocForSearch, createCompatHelpClass } from '../help/compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
-import { runWithMathjsErrors } from '../errors/error-mapping.js';
+import { runWithCompatErrors } from '../errors/error-mapping.js';
 import {
   ownSelectedImmutableDenseResults,
   wrapCompatFibonacciHeapClass,
@@ -50,15 +50,15 @@ import { wrapCompatSpa } from '../matrix/compat-spa.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 import { instanceSymbols } from '../instance/instance-symbols.js';
 import { withQuantileTransformSignatures } from '../expression/g13-transforms.js';
-import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from '../matrix/compat-partition-select.js';
-import { createCompatFlatten as mathjsCreateFlatten } from '../matrix/compat-flatten.js';
+import { createCompatPartitionSelect } from '../matrix/compat-partition-select.js';
+import { createCompatFlatten } from '../matrix/compat-flatten.js';
 import { createDet as scopedDet } from '../linear-algebra/det-inv.js';
 import {
   createLusolve as scopedLusolve,
   createUsolve as scopedUsolve,
 } from '../linear-algebra/solve.js';
-import { createMathjsMedian, createMathjsQuantileSeq } from '../statistics/statistics.js';
-import { createMathjsSolveODE } from '../ode/solveode.js';
+import { createCompatMedian, createCompatQuantileSeq } from '../statistics/statistics.js';
+import { createCompatSolveODE } from '../ode/solveode.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from '../serialization/serialization.js';
 import { compatSignalFactory } from '../dispatch/compat-signal-dispatch.js';
@@ -86,7 +86,7 @@ function strictExpressionFactory<
   },
 >(native: T, dependencies: string[], project?: (product: ReturnType<T>) => ReturnType<T>): T {
   function assertAndCreate(scope?: Record<string, unknown>): unknown {
-    return runWithMathjsErrors(() => {
+    return runWithCompatErrors(() => {
       assertDependencies(native.fn, dependencies, scope ?? {});
       const product = native(scope) as ReturnType<T>;
       return project ? project(product) : product;
@@ -118,58 +118,58 @@ function compatTrigFactory(
   });
 }
 
-const mathjsCreateAcos: CompatFactoryExports['createAcos'] = factories.createAcos;
-const mathjsCreateAcosh: CompatFactoryExports['createAcosh'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateAcos: CompatFactoryExports['createAcos'] = factories.createAcos;
+const compatCreateAcosh: CompatFactoryExports['createAcosh'] = /* #__PURE__ */ compatTrigFactory(
   factories.createAcosh,
   'acosh'
 );
-const mathjsCreateAcot: CompatFactoryExports['createAcot'] = factories.createAcot;
-const mathjsCreateAcoth: CompatFactoryExports['createAcoth'] = factories.createAcoth;
-const mathjsCreateAcsc: CompatFactoryExports['createAcsc'] = factories.createAcsc;
-const mathjsCreateAcsch: CompatFactoryExports['createAcsch'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateAcot: CompatFactoryExports['createAcot'] = factories.createAcot;
+const compatCreateAcoth: CompatFactoryExports['createAcoth'] = factories.createAcoth;
+const compatCreateAcsc: CompatFactoryExports['createAcsc'] = factories.createAcsc;
+const compatCreateAcsch: CompatFactoryExports['createAcsch'] = /* #__PURE__ */ compatTrigFactory(
   factories.createAcsch,
   'acsch'
 );
-const mathjsCreateAsec: CompatFactoryExports['createAsec'] = factories.createAsec;
-const mathjsCreateAsech: CompatFactoryExports['createAsech'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateAsec: CompatFactoryExports['createAsec'] = factories.createAsec;
+const compatCreateAsech: CompatFactoryExports['createAsech'] = /* #__PURE__ */ compatTrigFactory(
   factories.createAsech,
   'asech'
 );
-const mathjsCreateAsin: CompatFactoryExports['createAsin'] = factories.createAsin;
-const mathjsCreateAsinh: CompatFactoryExports['createAsinh'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateAsin: CompatFactoryExports['createAsin'] = factories.createAsin;
+const compatCreateAsinh: CompatFactoryExports['createAsinh'] = /* #__PURE__ */ compatTrigFactory(
   factories.createAsinh,
   'asinh'
 );
-const mathjsCreateAtan: CompatFactoryExports['createAtan'] = factories.createAtan;
-const mathjsCreateAtanh: CompatFactoryExports['createAtanh'] = factories.createAtanh;
-const mathjsCreateCos: CompatFactoryExports['createCos'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateAtan: CompatFactoryExports['createAtan'] = factories.createAtan;
+const compatCreateAtanh: CompatFactoryExports['createAtanh'] = factories.createAtanh;
+const compatCreateCos: CompatFactoryExports['createCos'] = /* #__PURE__ */ compatTrigFactory(
   factories.createCos,
   'cos'
 );
-const mathjsCreateCosh: CompatFactoryExports['createCosh'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateCosh: CompatFactoryExports['createCosh'] = /* #__PURE__ */ compatTrigFactory(
   factories.createCosh,
   'cosh'
 );
-const mathjsCreateCot: CompatFactoryExports['createCot'] = factories.createCot;
-const mathjsCreateCoth: CompatFactoryExports['createCoth'] = factories.createCoth;
-const mathjsCreateCsc: CompatFactoryExports['createCsc'] = factories.createCsc;
-const mathjsCreateCsch: CompatFactoryExports['createCsch'] = factories.createCsch;
-const mathjsCreateSec: CompatFactoryExports['createSec'] = factories.createSec;
-const mathjsCreateSech: CompatFactoryExports['createSech'] = factories.createSech;
-const mathjsCreateSin: CompatFactoryExports['createSin'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateCot: CompatFactoryExports['createCot'] = factories.createCot;
+const compatCreateCoth: CompatFactoryExports['createCoth'] = factories.createCoth;
+const compatCreateCsc: CompatFactoryExports['createCsc'] = factories.createCsc;
+const compatCreateCsch: CompatFactoryExports['createCsch'] = factories.createCsch;
+const compatCreateSec: CompatFactoryExports['createSec'] = factories.createSec;
+const compatCreateSech: CompatFactoryExports['createSech'] = factories.createSech;
+const compatCreateSin: CompatFactoryExports['createSin'] = /* #__PURE__ */ compatTrigFactory(
   factories.createSin,
   'sin'
 );
-const mathjsCreateSinh: CompatFactoryExports['createSinh'] = /* #__PURE__ */ compatTrigFactory(
+const compatCreateSinh: CompatFactoryExports['createSinh'] = /* #__PURE__ */ compatTrigFactory(
   factories.createSinh,
   'sinh'
 );
-const mathjsCreateTan: CompatFactoryExports['createTan'] = factories.createTan;
-const mathjsCreateTanh: CompatFactoryExports['createTanh'] = factories.createTanh;
+const compatCreateTan: CompatFactoryExports['createTan'] = factories.createTan;
+const compatCreateTanh: CompatFactoryExports['createTanh'] = factories.createTanh;
 
-const mathjsCreateAbs: CompatFactoryExports['createAbs'] = factories.createAbs;
-const mathjsCreateAddScalar: CompatFactoryExports['createAddScalar'] = factories.createAddScalar;
-const mathjsCreateArg = /* #__PURE__ */ factory(
+const compatCreateAbs: CompatFactoryExports['createAbs'] = factories.createAbs;
+const compatCreateAddScalar: CompatFactoryExports['createAddScalar'] = factories.createAddScalar;
+const compatCreateArg = /* #__PURE__ */ factory(
   factories.createArg.fn,
   factories.createArg.dependencies,
   ({ typed }: Parameters<CompatFactoryExports['createArg']>[0]) =>
@@ -178,23 +178,23 @@ const mathjsCreateArg = /* #__PURE__ */ factory(
       () => typed as ReturnType<typeof factory_compatBridge.createCompatTyped>
     )
 ) as CompatFactoryExports['createArg'];
-const mathjsCreateBitNot: CompatFactoryExports['createBitNot'] = factories.createBitNot;
-const mathjsCreateClone: CompatFactoryExports['createClone'] = factories.createClone;
-const mathjsCreateConj: CompatFactoryExports['createConj'] = factories.createConj;
-const mathjsCreateCube: CompatFactoryExports['createCube'] = factories.createCube;
-const mathjsCreateEqualScalar: CompatFactoryExports['createEqualScalar'] =
+const compatCreateBitNot: CompatFactoryExports['createBitNot'] = factories.createBitNot;
+const compatCreateClone: CompatFactoryExports['createClone'] = factories.createClone;
+const compatCreateConj: CompatFactoryExports['createConj'] = factories.createConj;
+const compatCreateCube: CompatFactoryExports['createCube'] = factories.createCube;
+const compatCreateEqualScalar: CompatFactoryExports['createEqualScalar'] =
   factories.createEqualScalar;
-const mathjsCreateErf: CompatFactoryExports['createErf'] = factories.createErf;
-const mathjsCreateExp: CompatFactoryExports['createExp'] = factories.createExp;
-const mathjsCreateExpm1: CompatFactoryExports['createExpm1'] = factories.createExpm1;
-const mathjsCreateIm: CompatFactoryExports['createIm'] = factories.createIm;
-const mathjsCreateIsBounded: CompatFactoryExports['createIsBounded'] = factories.createIsBounded;
-const mathjsCreateIsNaN: CompatFactoryExports['createIsNaN'] = factories.createIsNaN;
-const mathjsCreateIsNegative: CompatFactoryExports['createIsNegative'] = factories.createIsNegative;
-const mathjsCreateIsNumeric: CompatFactoryExports['createIsNumeric'] = factories.createIsNumeric;
-const mathjsCreateIsPositive: CompatFactoryExports['createIsPositive'] = factories.createIsPositive;
-const mathjsCreateIsPrime: CompatFactoryExports['createIsPrime'] = factories.createIsPrime;
-const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] =
+const compatCreateErf: CompatFactoryExports['createErf'] = factories.createErf;
+const compatCreateExp: CompatFactoryExports['createExp'] = factories.createExp;
+const compatCreateExpm1: CompatFactoryExports['createExpm1'] = factories.createExpm1;
+const compatCreateIm: CompatFactoryExports['createIm'] = factories.createIm;
+const compatCreateIsBounded: CompatFactoryExports['createIsBounded'] = factories.createIsBounded;
+const compatCreateIsNaN: CompatFactoryExports['createIsNaN'] = factories.createIsNaN;
+const compatCreateIsNegative: CompatFactoryExports['createIsNegative'] = factories.createIsNegative;
+const compatCreateIsNumeric: CompatFactoryExports['createIsNumeric'] = factories.createIsNumeric;
+const compatCreateIsPositive: CompatFactoryExports['createIsPositive'] = factories.createIsPositive;
+const compatCreateIsPrime: CompatFactoryExports['createIsPrime'] = factories.createIsPrime;
+const compatCreateLgamma: CompatFactoryExports['createLgamma'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createLgamma);
 function withSelectedSignatureEdits<
   Factory extends {
@@ -233,31 +233,31 @@ function withSelectedSignatureEdits<
   ) as ReturnType<typeof factory> & Factory;
 }
 
-const mathjsCreateLog10: CompatFactoryExports['createLog10'] =
+const compatCreateLog10: CompatFactoryExports['createLog10'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createLog10);
-const mathjsCreateLog2: CompatFactoryExports['createLog2'] = factories.createLog2;
-const mathjsCreateMultiplyScalar: CompatFactoryExports['createMultiplyScalar'] =
+const compatCreateLog2: CompatFactoryExports['createLog2'] = factories.createLog2;
+const compatCreateMultiplyScalar: CompatFactoryExports['createMultiplyScalar'] =
   factories.createMultiplyScalar;
-const mathjsCreateNot: CompatFactoryExports['createNot'] = factories.createNot;
-const mathjsCreateRe: CompatFactoryExports['createRe'] = factories.createRe;
-const mathjsCreateSquare: CompatFactoryExports['createSquare'] = factories.createSquare;
-const mathjsCreateSubtractScalar: CompatFactoryExports['createSubtractScalar'] =
+const compatCreateNot: CompatFactoryExports['createNot'] = factories.createNot;
+const compatCreateRe: CompatFactoryExports['createRe'] = factories.createRe;
+const compatCreateSquare: CompatFactoryExports['createSquare'] = factories.createSquare;
+const compatCreateSubtractScalar: CompatFactoryExports['createSubtractScalar'] =
   factories.createSubtractScalar;
 
-const mathjsCreateSqrt: CompatFactoryExports['createSqrt'] =
+const compatCreateSqrt: CompatFactoryExports['createSqrt'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createSqrt);
-const mathjsCreateUnaryMinus: CompatFactoryExports['createUnaryMinus'] =
+const compatCreateUnaryMinus: CompatFactoryExports['createUnaryMinus'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createUnaryMinus);
 
-const mathjsCreateFormat: CompatFactoryExports['createFormat'] =
+const compatCreateFormat: CompatFactoryExports['createFormat'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createFormat);
-const mathjsCreatePrint: CompatFactoryExports['createPrint'] = factories.createPrint;
-const mathjsCreatePickRandom: CompatFactoryExports['createPickRandom'] = factories.createPickRandom;
-const mathjsCreateRandom: CompatFactoryExports['createRandom'] = factories.createRandom;
-const mathjsCreateMap: CompatFactoryExports['createMap'] = factories.createMap;
-const mathjsCreateFilter: CompatFactoryExports['createFilter'] = factories.createFilter;
-const mathjsCreateForEach: CompatFactoryExports['createForEach'] = factories.createForEach;
-const mathjsCreateSize: CompatFactoryExports['createSize'] = /* #__PURE__ */ new Proxy(
+const compatCreatePrint: CompatFactoryExports['createPrint'] = factories.createPrint;
+const compatCreatePickRandom: CompatFactoryExports['createPickRandom'] = factories.createPickRandom;
+const compatCreateRandom: CompatFactoryExports['createRandom'] = factories.createRandom;
+const compatCreateMap: CompatFactoryExports['createMap'] = factories.createMap;
+const compatCreateFilter: CompatFactoryExports['createFilter'] = factories.createFilter;
+const compatCreateForEach: CompatFactoryExports['createForEach'] = factories.createForEach;
+const compatCreateSize: CompatFactoryExports['createSize'] = /* #__PURE__ */ new Proxy(
   factories.createSize,
   {
     apply(target, receiver, [scope]) {
@@ -275,30 +275,30 @@ const mathjsCreateSize: CompatFactoryExports['createSize'] = /* #__PURE__ */ new
     },
   }
 );
-const mathjsCreateSqueeze: CompatFactoryExports['createSqueeze'] = factories.createSqueeze;
-const mathjsCreateGetMatrixDataType: CompatFactoryExports['createGetMatrixDataType'] =
+const compatCreateSqueeze: CompatFactoryExports['createSqueeze'] = factories.createSqueeze;
+const compatCreateGetMatrixDataType: CompatFactoryExports['createGetMatrixDataType'] =
   factories.createGetMatrixDataType;
-const mathjsCreateTypeOf: CompatFactoryExports['createTypeOf'] = factories.createTypeOf;
+const compatCreateTypeOf: CompatFactoryExports['createTypeOf'] = factories.createTypeOf;
 
-const mathjsCreateMatrix: CompatFactoryExports['createMatrix'] =
+const compatCreateMatrix: CompatFactoryExports['createMatrix'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createMatrix);
-const mathjsCreateEqual: CompatFactoryExports['createEqual'] = factories.createEqual;
-const mathjsCreateIsInteger: CompatFactoryExports['createIsInteger'] = factories.createIsInteger;
-const mathjsCreateConcat: CompatFactoryExports['createConcat'] = /* #__PURE__ */ factory(
+const compatCreateEqual: CompatFactoryExports['createEqual'] = factories.createEqual;
+const compatCreateIsInteger: CompatFactoryExports['createIsInteger'] = factories.createIsInteger;
+const compatCreateConcat: CompatFactoryExports['createConcat'] = /* #__PURE__ */ factory(
   factories.createConcat.fn,
   factories.createConcat.dependencies,
   createConcatForShim
 );
-const mathjsCreateAtan2: CompatFactoryExports['createAtan2'] = factories.createAtan2;
+const compatCreateAtan2: CompatFactoryExports['createAtan2'] = factories.createAtan2;
 
 /** Factory for the MathJS-compatible typed dispatcher. */
-const mathjsCreateTyped = /* #__PURE__ */ factory(
+const compatCreateTyped = /* #__PURE__ */ factory(
   factories.createTyped.fn,
   factories.createTyped.dependencies,
   (scope: Record<string, unknown>) => {
     const typed = factories.createTyped(scope);
-    installMathjsFactoryTypedErrors(typed);
-    return withMathjsTypedArity(typed);
+    installCompatFactoryTypedErrors(typed);
+    return withCompatTypedArity(typed);
   }
 ) as CompatFactoryExports['createTyped'];
 
@@ -391,13 +391,13 @@ const typedDependencies: {
   ComplexDependencies: typeof ComplexDependencies;
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   FractionDependencies: typeof FractionDependencies;
-  createTyped: typeof mathjsCreateTyped;
+  createTyped: typeof compatCreateTyped;
 } = {
   BigNumberDependencies,
   ComplexDependencies,
   DenseMatrixDependencies,
   FractionDependencies,
-  createTyped: mathjsCreateTyped,
+  createTyped: compatCreateTyped,
 };
 
 type UnaryBundle<Key extends keyof CompatFactoryExports> = Pick<CompatFactoryExports, Key> & {
@@ -409,253 +409,253 @@ type WithComplex = { ComplexDependencies: typeof ComplexDependencies };
 const acosDependencies: UnaryBundle<'createAcos'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createAcos: mathjsCreateAcos,
+  createAcos: compatCreateAcos,
 };
 const acoshDependencies: UnaryBundle<'createAcosh'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createAcosh: mathjsCreateAcosh,
+  createAcosh: compatCreateAcosh,
 };
 const acotDependencies: UnaryBundle<'createAcot'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createAcot: mathjsCreateAcot,
+  createAcot: compatCreateAcot,
 };
 const acothDependencies: UnaryBundle<'createAcoth'> & WithBigNumber & WithComplex = {
   BigNumberDependencies,
   ComplexDependencies,
   typedDependencies,
-  createAcoth: mathjsCreateAcoth,
+  createAcoth: compatCreateAcoth,
 };
 const acscDependencies: UnaryBundle<'createAcsc'> & WithBigNumber & WithComplex = {
   BigNumberDependencies,
   ComplexDependencies,
   typedDependencies,
-  createAcsc: mathjsCreateAcsc,
+  createAcsc: compatCreateAcsc,
 };
 const acschDependencies: UnaryBundle<'createAcsch'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createAcsch: mathjsCreateAcsch,
+  createAcsch: compatCreateAcsch,
 };
 const asecDependencies: UnaryBundle<'createAsec'> & WithBigNumber & WithComplex = {
   BigNumberDependencies,
   ComplexDependencies,
   typedDependencies,
-  createAsec: mathjsCreateAsec,
+  createAsec: compatCreateAsec,
 };
 const asechDependencies: UnaryBundle<'createAsech'> & WithBigNumber & WithComplex = {
   BigNumberDependencies,
   ComplexDependencies,
   typedDependencies,
-  createAsech: mathjsCreateAsech,
+  createAsech: compatCreateAsech,
 };
 const asinDependencies: UnaryBundle<'createAsin'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createAsin: mathjsCreateAsin,
+  createAsin: compatCreateAsin,
 };
 const asinhDependencies: UnaryBundle<'createAsinh'> = {
   typedDependencies,
-  createAsinh: mathjsCreateAsinh,
+  createAsinh: compatCreateAsinh,
 };
 const atanDependencies: UnaryBundle<'createAtan'> = {
   typedDependencies,
-  createAtan: mathjsCreateAtan,
+  createAtan: compatCreateAtan,
 };
 const atanhDependencies: UnaryBundle<'createAtanh'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createAtanh: mathjsCreateAtanh,
+  createAtanh: compatCreateAtanh,
 };
-const cosDependencies: UnaryBundle<'createCos'> = { typedDependencies, createCos: mathjsCreateCos };
+const cosDependencies: UnaryBundle<'createCos'> = { typedDependencies, createCos: compatCreateCos };
 const coshDependencies: UnaryBundle<'createCosh'> = {
   typedDependencies,
-  createCosh: mathjsCreateCosh,
+  createCosh: compatCreateCosh,
 };
 const cotDependencies: UnaryBundle<'createCot'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createCot: mathjsCreateCot,
+  createCot: compatCreateCot,
 };
 const cothDependencies: UnaryBundle<'createCoth'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createCoth: mathjsCreateCoth,
+  createCoth: compatCreateCoth,
 };
 const cscDependencies: UnaryBundle<'createCsc'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createCsc: mathjsCreateCsc,
+  createCsc: compatCreateCsc,
 };
 const cschDependencies: UnaryBundle<'createCsch'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createCsch: mathjsCreateCsch,
+  createCsch: compatCreateCsch,
 };
 const secDependencies: UnaryBundle<'createSec'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createSec: mathjsCreateSec,
+  createSec: compatCreateSec,
 };
 const sechDependencies: UnaryBundle<'createSech'> & WithBigNumber = {
   BigNumberDependencies,
   typedDependencies,
-  createSech: mathjsCreateSech,
+  createSech: compatCreateSech,
 };
-const sinDependencies: UnaryBundle<'createSin'> = { typedDependencies, createSin: mathjsCreateSin };
+const sinDependencies: UnaryBundle<'createSin'> = { typedDependencies, createSin: compatCreateSin };
 const sinhDependencies: UnaryBundle<'createSinh'> = {
   typedDependencies,
-  createSinh: mathjsCreateSinh,
+  createSinh: compatCreateSinh,
 };
-const tanDependencies: UnaryBundle<'createTan'> = { typedDependencies, createTan: mathjsCreateTan };
+const tanDependencies: UnaryBundle<'createTan'> = { typedDependencies, createTan: compatCreateTan };
 const tanhDependencies: UnaryBundle<'createTanh'> = {
   typedDependencies,
-  createTanh: mathjsCreateTanh,
+  createTanh: compatCreateTanh,
 };
 
-const absDependencies: UnaryBundle<'createAbs'> = { typedDependencies, createAbs: mathjsCreateAbs };
+const absDependencies: UnaryBundle<'createAbs'> = { typedDependencies, createAbs: compatCreateAbs };
 const addScalarDependencies: UnaryBundle<'createAddScalar'> = {
   typedDependencies,
-  createAddScalar: mathjsCreateAddScalar,
+  createAddScalar: compatCreateAddScalar,
 };
-const argDependencies: UnaryBundle<'createArg'> = { typedDependencies, createArg: mathjsCreateArg };
+const argDependencies: UnaryBundle<'createArg'> = { typedDependencies, createArg: compatCreateArg };
 const bitNotDependencies: UnaryBundle<'createBitNot'> = {
   typedDependencies,
-  createBitNot: mathjsCreateBitNot,
+  createBitNot: compatCreateBitNot,
 };
 const cloneDependencies: UnaryBundle<'createClone'> = {
   typedDependencies,
-  createClone: mathjsCreateClone,
+  createClone: compatCreateClone,
 };
 const conjDependencies: UnaryBundle<'createConj'> = {
   typedDependencies,
-  createConj: mathjsCreateConj,
+  createConj: compatCreateConj,
 };
 const cubeDependencies: UnaryBundle<'createCube'> = {
   typedDependencies,
-  createCube: mathjsCreateCube,
+  createCube: compatCreateCube,
 };
 const equalScalarDependencies: UnaryBundle<'createEqualScalar'> = {
   typedDependencies,
-  createEqualScalar: mathjsCreateEqualScalar,
+  createEqualScalar: compatCreateEqualScalar,
 };
-const erfDependencies: UnaryBundle<'createErf'> = { typedDependencies, createErf: mathjsCreateErf };
-const expDependencies: UnaryBundle<'createExp'> = { typedDependencies, createExp: mathjsCreateExp };
+const erfDependencies: UnaryBundle<'createErf'> = { typedDependencies, createErf: compatCreateErf };
+const expDependencies: UnaryBundle<'createExp'> = { typedDependencies, createExp: compatCreateExp };
 const expm1Dependencies: UnaryBundle<'createExpm1'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createExpm1: mathjsCreateExpm1,
+  createExpm1: compatCreateExpm1,
 };
-const imDependencies: UnaryBundle<'createIm'> = { typedDependencies, createIm: mathjsCreateIm };
+const imDependencies: UnaryBundle<'createIm'> = { typedDependencies, createIm: compatCreateIm };
 const isBoundedDependencies: UnaryBundle<'createIsBounded'> = {
   typedDependencies,
-  createIsBounded: mathjsCreateIsBounded,
+  createIsBounded: compatCreateIsBounded,
 };
 const isNaNDependencies: UnaryBundle<'createIsNaN'> = {
   typedDependencies,
-  createIsNaN: mathjsCreateIsNaN,
+  createIsNaN: compatCreateIsNaN,
 };
 const isNegativeDependencies: UnaryBundle<'createIsNegative'> = {
   typedDependencies,
-  createIsNegative: mathjsCreateIsNegative,
+  createIsNegative: compatCreateIsNegative,
 };
 const isNumericDependencies: UnaryBundle<'createIsNumeric'> = {
   typedDependencies,
-  createIsNumeric: mathjsCreateIsNumeric,
+  createIsNumeric: compatCreateIsNumeric,
 };
 const isPositiveDependencies: UnaryBundle<'createIsPositive'> = {
   typedDependencies,
-  createIsPositive: mathjsCreateIsPositive,
+  createIsPositive: compatCreateIsPositive,
 };
 const isPrimeDependencies: UnaryBundle<'createIsPrime'> = {
   typedDependencies,
-  createIsPrime: mathjsCreateIsPrime,
+  createIsPrime: compatCreateIsPrime,
 };
 const lgammaDependencies: UnaryBundle<'createLgamma'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createLgamma: mathjsCreateLgamma,
+  createLgamma: compatCreateLgamma,
 };
 const log10Dependencies: UnaryBundle<'createLog10'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createLog10: mathjsCreateLog10,
+  createLog10: compatCreateLog10,
 };
 const log2Dependencies: UnaryBundle<'createLog2'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createLog2: mathjsCreateLog2,
+  createLog2: compatCreateLog2,
 };
 const multiplyScalarDependencies: UnaryBundle<'createMultiplyScalar'> = {
   typedDependencies,
-  createMultiplyScalar: mathjsCreateMultiplyScalar,
+  createMultiplyScalar: compatCreateMultiplyScalar,
 };
-const notDependencies: UnaryBundle<'createNot'> = { typedDependencies, createNot: mathjsCreateNot };
-const reDependencies: UnaryBundle<'createRe'> = { typedDependencies, createRe: mathjsCreateRe };
+const notDependencies: UnaryBundle<'createNot'> = { typedDependencies, createNot: compatCreateNot };
+const reDependencies: UnaryBundle<'createRe'> = { typedDependencies, createRe: compatCreateRe };
 const squareDependencies: UnaryBundle<'createSquare'> = {
   typedDependencies,
-  createSquare: mathjsCreateSquare,
+  createSquare: compatCreateSquare,
 };
 const subtractScalarDependencies: UnaryBundle<'createSubtractScalar'> = {
   typedDependencies,
-  createSubtractScalar: mathjsCreateSubtractScalar,
+  createSubtractScalar: compatCreateSubtractScalar,
 };
 
 const sqrtDependencies: UnaryBundle<'createSqrt'> & WithComplex = {
   ComplexDependencies,
   typedDependencies,
-  createSqrt: mathjsCreateSqrt,
+  createSqrt: compatCreateSqrt,
 };
 const unaryMinusDependencies: UnaryBundle<'createUnaryMinus'> = {
   typedDependencies,
-  createUnaryMinus: mathjsCreateUnaryMinus,
+  createUnaryMinus: compatCreateUnaryMinus,
 };
 
 const formatDependencies: UnaryBundle<'createFormat'> = {
   typedDependencies,
-  createFormat: mathjsCreateFormat,
+  createFormat: compatCreateFormat,
 };
 const printDependencies: UnaryBundle<'createPrint'> = {
   typedDependencies,
-  createPrint: mathjsCreatePrint,
+  createPrint: compatCreatePrint,
 };
 const pickRandomDependencies: UnaryBundle<'createPickRandom'> = {
   typedDependencies,
-  createPickRandom: mathjsCreatePickRandom,
+  createPickRandom: compatCreatePickRandom,
 };
 const randomDependencies: UnaryBundle<'createRandom'> = {
   typedDependencies,
-  createRandom: mathjsCreateRandom,
+  createRandom: compatCreateRandom,
 };
-const mapDependencies: UnaryBundle<'createMap'> = { typedDependencies, createMap: mathjsCreateMap };
+const mapDependencies: UnaryBundle<'createMap'> = { typedDependencies, createMap: compatCreateMap };
 const filterDependencies: UnaryBundle<'createFilter'> = {
   typedDependencies,
-  createFilter: mathjsCreateFilter,
+  createFilter: compatCreateFilter,
 };
 const forEachDependencies: UnaryBundle<'createForEach'> = {
   typedDependencies,
-  createForEach: mathjsCreateForEach,
+  createForEach: compatCreateForEach,
 };
 const flattenDependencies: UnaryBundle<'createFlatten'> = {
   typedDependencies,
-  createFlatten: mathjsCreateFlatten,
+  createFlatten: createCompatFlatten,
 };
 const sizeDependencies: UnaryBundle<'createSize'> = {
   typedDependencies,
-  createSize: mathjsCreateSize,
+  createSize: compatCreateSize,
 };
 const squeezeDependencies: UnaryBundle<'createSqueeze'> = {
   typedDependencies,
-  createSqueeze: mathjsCreateSqueeze,
+  createSqueeze: compatCreateSqueeze,
 };
 const getMatrixDataTypeDependencies: UnaryBundle<'createGetMatrixDataType'> = {
   typedDependencies,
-  createGetMatrixDataType: mathjsCreateGetMatrixDataType,
+  createGetMatrixDataType: compatCreateGetMatrixDataType,
 };
 const typeOfDependencies: UnaryBundle<'createTypeOf'> = {
   typedDependencies,
-  createTypeOf: mathjsCreateTypeOf,
+  createTypeOf: compatCreateTypeOf,
 };
 
 const createSparseMatrixClass: ConstructorFactory<
@@ -668,20 +668,20 @@ const createSparseMatrixClass: ConstructorFactory<
   { isClass: true }
 );
 
-const mathjsCreateIsZero: CompatFactoryExports['createIsZero'] = factories.createIsZero;
+const compatCreateIsZero: CompatFactoryExports['createIsZero'] = factories.createIsZero;
 const isZeroDependencies: UnaryBundle<'createIsZero'> & {
   equalScalarDependencies: typeof equalScalarDependencies;
-} = { equalScalarDependencies, typedDependencies, createIsZero: mathjsCreateIsZero };
-const mathjsCreateNumeric: CompatFactoryExports['createNumeric'] = factories.createNumeric;
-const mathjsCreateBignumber: CompatFactoryExports['createBignumber'] = factories.createBignumber;
+} = { equalScalarDependencies, typedDependencies, createIsZero: compatCreateIsZero };
+const compatCreateNumeric: CompatFactoryExports['createNumeric'] = factories.createNumeric;
+const compatCreateBignumber: CompatFactoryExports['createBignumber'] = factories.createBignumber;
 const bignumberDependencies: UnaryBundle<'createBignumber'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
 } = {
   BigNumberDependencies,
   typedDependencies,
-  createBignumber: mathjsCreateBignumber,
+  createBignumber: compatCreateBignumber,
 };
-const mathjsCreateFraction: CompatFactoryExports['createFraction'] = /* #__PURE__ */ new Proxy(
+const compatCreateFraction: CompatFactoryExports['createFraction'] = /* #__PURE__ */ new Proxy(
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createFraction),
   {
     apply(target, receiver, dependencies) {
@@ -695,7 +695,7 @@ const mathjsCreateFraction: CompatFactoryExports['createFraction'] = /* #__PURE_
           try {
             return Reflect.apply(convert, context, args);
           } catch (error) {
-            throw toMathjsTypedError(error, compatFractionFnExport, args, () => undefined);
+            throw toCompatTypedError(error, compatFractionFnExport, args, () => undefined);
           }
         },
       });
@@ -707,12 +707,12 @@ const fractionDependencies: UnaryBundle<'createFraction'> & {
 } = {
   FractionDependencies,
   typedDependencies,
-  createFraction: mathjsCreateFraction,
+  createFraction: compatCreateFraction,
 };
-const mathjsCreateNumber: CompatFactoryExports['createNumber'] = factories.createNumber;
+const compatCreateNumber: CompatFactoryExports['createNumber'] = factories.createNumber;
 const numberDependencies: UnaryBundle<'createNumber'> = {
   typedDependencies,
-  createNumber: mathjsCreateNumber,
+  createNumber: compatCreateNumber,
 };
 const numericDependencies: Pick<CompatFactoryExports, 'createNumeric'> & {
   bignumberDependencies: typeof bignumberDependencies;
@@ -722,7 +722,7 @@ const numericDependencies: Pick<CompatFactoryExports, 'createNumeric'> & {
   bignumberDependencies,
   fractionDependencies,
   numberDependencies,
-  createNumeric: mathjsCreateNumeric,
+  createNumeric: compatCreateNumeric,
 };
 const SparseMatrixDependencies: {
   MatrixDependencies: typeof MatrixDependencies;
@@ -747,7 +747,7 @@ const matrixDependencies: UnaryBundle<'createMatrix'> & {
   MatrixDependencies,
   SparseMatrixDependencies,
   typedDependencies,
-  createMatrix: mathjsCreateMatrix,
+  createMatrix: compatCreateMatrix,
 };
 
 const equalDependencies: UnaryBundle<'createEqual'> & {
@@ -761,12 +761,12 @@ const equalDependencies: UnaryBundle<'createEqual'> & {
   equalScalarDependencies,
   matrixDependencies,
   typedDependencies,
-  createEqual: mathjsCreateEqual,
+  createEqual: compatCreateEqual,
 };
 
 const isIntegerDependencies: UnaryBundle<'createIsInteger'> & {
   equalDependencies: typeof equalDependencies;
-} = { equalDependencies, typedDependencies, createIsInteger: mathjsCreateIsInteger };
+} = { equalDependencies, typedDependencies, createIsInteger: compatCreateIsInteger };
 
 const concatDependencies: UnaryBundle<'createConcat'> & {
   isIntegerDependencies: typeof isIntegerDependencies;
@@ -775,7 +775,7 @@ const concatDependencies: UnaryBundle<'createConcat'> & {
   isIntegerDependencies,
   matrixDependencies,
   typedDependencies,
-  createConcat: mathjsCreateConcat,
+  createConcat: compatCreateConcat,
 };
 
 const atan2Dependencies: UnaryBundle<'createAtan2'> &
@@ -787,18 +787,18 @@ const atan2Dependencies: UnaryBundle<'createAtan2'> &
   DenseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createAtan2: mathjsCreateAtan2,
+  createAtan2: compatCreateAtan2,
 };
 
-const mathjsCreateBitAnd: CompatFactoryExports['createBitAnd'] = factories.createBitAnd;
+const compatCreateBitAnd: CompatFactoryExports['createBitAnd'] = factories.createBitAnd;
 const bitAndDependencies: UnaryBundle<'createBitAnd'> & {
   matrixDependencies: typeof matrixDependencies;
 } = {
   matrixDependencies,
   typedDependencies,
-  createBitAnd: mathjsCreateBitAnd,
+  createBitAnd: compatCreateBitAnd,
 };
-const mathjsCreateBitOr: CompatFactoryExports['createBitOr'] = factories.createBitOr;
+const compatCreateBitOr: CompatFactoryExports['createBitOr'] = factories.createBitOr;
 const bitOrDependencies: UnaryBundle<'createBitOr'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -806,9 +806,9 @@ const bitOrDependencies: UnaryBundle<'createBitOr'> & {
   DenseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createBitOr: mathjsCreateBitOr,
+  createBitOr: compatCreateBitOr,
 };
-const mathjsCreateBitXor: CompatFactoryExports['createBitXor'] = factories.createBitXor;
+const compatCreateBitXor: CompatFactoryExports['createBitXor'] = factories.createBitXor;
 const bitXorDependencies: UnaryBundle<'createBitXor'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -818,9 +818,9 @@ const bitXorDependencies: UnaryBundle<'createBitXor'> & {
   SparseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createBitXor: mathjsCreateBitXor,
+  createBitXor: compatCreateBitXor,
 };
-const mathjsCreateCompare: CompatFactoryExports['createCompare'] = factories.createCompare;
+const compatCreateCompare: CompatFactoryExports['createCompare'] = factories.createCompare;
 const compareDependencies: UnaryBundle<'createCompare'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -832,22 +832,22 @@ const compareDependencies: UnaryBundle<'createCompare'> & {
   FractionDependencies,
   matrixDependencies,
   typedDependencies,
-  createCompare: mathjsCreateCompare,
+  createCompare: compatCreateCompare,
 };
-const mathjsCreateCompareText: CompatFactoryExports['createCompareText'] =
+const compatCreateCompareText: CompatFactoryExports['createCompareText'] =
   factories.createCompareText;
 const compareTextDependencies: UnaryBundle<'createCompareText'> & {
   matrixDependencies: typeof matrixDependencies;
 } = {
   matrixDependencies,
   typedDependencies,
-  createCompareText: mathjsCreateCompareText,
+  createCompareText: compatCreateCompareText,
 };
-const mathjsCreateDeepEqual: CompatFactoryExports['createDeepEqual'] = factories.createDeepEqual;
+const compatCreateDeepEqual: CompatFactoryExports['createDeepEqual'] = factories.createDeepEqual;
 const deepEqualDependencies: UnaryBundle<'createDeepEqual'> & {
   equalDependencies: typeof equalDependencies;
-} = { equalDependencies, typedDependencies, createDeepEqual: mathjsCreateDeepEqual };
-const mathjsCreateDot: CompatFactoryExports['createDot'] =
+} = { equalDependencies, typedDependencies, createDeepEqual: compatCreateDeepEqual };
+const compatCreateDot: CompatFactoryExports['createDot'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createDot);
 const dotDependencies: UnaryBundle<'createDot'> & {
   addScalarDependencies: typeof addScalarDependencies;
@@ -860,9 +860,9 @@ const dotDependencies: UnaryBundle<'createDot'> & {
   multiplyScalarDependencies,
   sizeDependencies,
   typedDependencies,
-  createDot: mathjsCreateDot,
+  createDot: compatCreateDot,
 };
-const mathjsCreateDotMultiply: CompatFactoryExports['createDotMultiply'] =
+const compatCreateDotMultiply: CompatFactoryExports['createDotMultiply'] =
   factories.createDotMultiply;
 const dotMultiplyDependencies: UnaryBundle<'createDotMultiply'> & {
   matrixDependencies: typeof matrixDependencies;
@@ -871,18 +871,18 @@ const dotMultiplyDependencies: UnaryBundle<'createDotMultiply'> & {
   matrixDependencies,
   multiplyScalarDependencies,
   typedDependencies,
-  createDotMultiply: mathjsCreateDotMultiply,
+  createDotMultiply: compatCreateDotMultiply,
 };
-const mathjsCreateHasNumericValue: CompatFactoryExports['createHasNumericValue'] =
+const compatCreateHasNumericValue: CompatFactoryExports['createHasNumericValue'] =
   factories.createHasNumericValue;
 const hasNumericValueDependencies: UnaryBundle<'createHasNumericValue'> & {
   isNumericDependencies: typeof isNumericDependencies;
 } = {
   isNumericDependencies,
   typedDependencies,
-  createHasNumericValue: mathjsCreateHasNumericValue,
+  createHasNumericValue: compatCreateHasNumericValue,
 };
-const mathjsCreateIsFinite: CompatFactoryExports['createIsFinite'] = factories.createIsFinite;
+const compatCreateIsFinite: CompatFactoryExports['createIsFinite'] = factories.createIsFinite;
 const isFiniteDependencies: UnaryBundle<'createIsFinite'> & {
   isBoundedDependencies: typeof isBoundedDependencies;
   mapDependencies: typeof mapDependencies;
@@ -890,18 +890,18 @@ const isFiniteDependencies: UnaryBundle<'createIsFinite'> & {
   isBoundedDependencies,
   mapDependencies,
   typedDependencies,
-  createIsFinite: mathjsCreateIsFinite,
+  createIsFinite: compatCreateIsFinite,
 };
 
-const mathjsCreateLcm: CompatFactoryExports['createLcm'] = factories.createLcm;
+const compatCreateLcm: CompatFactoryExports['createLcm'] = factories.createLcm;
 const lcmDependencies: UnaryBundle<'createLcm'> & {
   matrixDependencies: typeof matrixDependencies;
 } = {
   matrixDependencies,
   typedDependencies,
-  createLcm: mathjsCreateLcm,
+  createLcm: compatCreateLcm,
 };
-const mathjsCreateLargerEq: CompatFactoryExports['createLargerEq'] = factories.createLargerEq;
+const compatCreateLargerEq: CompatFactoryExports['createLargerEq'] = factories.createLargerEq;
 const largerEqDependencies: UnaryBundle<'createLargerEq'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -911,9 +911,9 @@ const largerEqDependencies: UnaryBundle<'createLargerEq'> & {
   SparseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createLargerEq: mathjsCreateLargerEq,
+  createLargerEq: compatCreateLargerEq,
 };
-const mathjsCreateSmallerEq: CompatFactoryExports['createSmallerEq'] = factories.createSmallerEq;
+const compatCreateSmallerEq: CompatFactoryExports['createSmallerEq'] = factories.createSmallerEq;
 const smallerEqDependencies: UnaryBundle<'createSmallerEq'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -923,9 +923,9 @@ const smallerEqDependencies: UnaryBundle<'createSmallerEq'> & {
   SparseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createSmallerEq: mathjsCreateSmallerEq,
+  createSmallerEq: compatCreateSmallerEq,
 };
-const mathjsCreateUnequal: CompatFactoryExports['createUnequal'] = factories.createUnequal;
+const compatCreateUnequal: CompatFactoryExports['createUnequal'] = factories.createUnequal;
 const unequalDependencies: UnaryBundle<'createUnequal'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -937,9 +937,9 @@ const unequalDependencies: UnaryBundle<'createUnequal'> & {
   equalScalarDependencies,
   matrixDependencies,
   typedDependencies,
-  createUnequal: mathjsCreateUnequal,
+  createUnequal: compatCreateUnequal,
 };
-const mathjsCreateOr: CompatFactoryExports['createOr'] = factories.createOr;
+const compatCreateOr: CompatFactoryExports['createOr'] = factories.createOr;
 const orDependencies: UnaryBundle<'createOr'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -947,9 +947,9 @@ const orDependencies: UnaryBundle<'createOr'> & {
   DenseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createOr: mathjsCreateOr,
+  createOr: compatCreateOr,
 };
-const mathjsCreateXor: CompatFactoryExports['createXor'] = factories.createXor;
+const compatCreateXor: CompatFactoryExports['createXor'] = factories.createXor;
 const xorDependencies: UnaryBundle<'createXor'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -959,10 +959,10 @@ const xorDependencies: UnaryBundle<'createXor'> & {
   SparseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createXor: mathjsCreateXor,
+  createXor: compatCreateXor,
 };
 
-const mathjsCreateAdd: CompatFactoryExports['createAdd'] = factories.createAdd;
+const compatCreateAdd: CompatFactoryExports['createAdd'] = factories.createAdd;
 const addDependencies: UnaryBundle<'createAdd'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   addScalarDependencies: typeof addScalarDependencies;
@@ -972,9 +972,9 @@ const addDependencies: UnaryBundle<'createAdd'> & {
   addScalarDependencies,
   matrixDependencies,
   typedDependencies,
-  createAdd: mathjsCreateAdd,
+  createAdd: compatCreateAdd,
 };
-const mathjsCreateSubtract: CompatFactoryExports['createSubtract'] = factories.createSubtract;
+const compatCreateSubtract: CompatFactoryExports['createSubtract'] = factories.createSubtract;
 const subtractDependencies: UnaryBundle<'createSubtract'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -984,10 +984,10 @@ const subtractDependencies: UnaryBundle<'createSubtract'> & {
   matrixDependencies,
   subtractScalarDependencies,
   typedDependencies,
-  createSubtract: mathjsCreateSubtract,
+  createSubtract: compatCreateSubtract,
 };
 
-const mathjsCreateDiag: CompatFactoryExports['createDiag'] = factories.createDiag;
+const compatCreateDiag: CompatFactoryExports['createDiag'] = factories.createDiag;
 const diagDependencies: UnaryBundle<'createDiag'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -997,9 +997,9 @@ const diagDependencies: UnaryBundle<'createDiag'> & {
   SparseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createDiag: mathjsCreateDiag,
+  createDiag: compatCreateDiag,
 };
-const mathjsCreateIdentity: CompatFactoryExports['createIdentity'] =
+const compatCreateIdentity: CompatFactoryExports['createIdentity'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createIdentity);
 const identityDependencies: UnaryBundle<'createIdentity'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
@@ -1012,9 +1012,9 @@ const identityDependencies: UnaryBundle<'createIdentity'> & {
   SparseMatrixDependencies,
   matrixDependencies,
   typedDependencies,
-  createIdentity: mathjsCreateIdentity,
+  createIdentity: compatCreateIdentity,
 };
-const mathjsCreateMatrixFromColumns: CompatFactoryExports['createMatrixFromColumns'] =
+const compatCreateMatrixFromColumns: CompatFactoryExports['createMatrixFromColumns'] =
   factories.createMatrixFromColumns;
 const matrixFromColumnsDependencies: UnaryBundle<'createMatrixFromColumns'> & {
   flattenDependencies: typeof flattenDependencies;
@@ -1025,9 +1025,9 @@ const matrixFromColumnsDependencies: UnaryBundle<'createMatrixFromColumns'> & {
   matrixDependencies,
   sizeDependencies,
   typedDependencies,
-  createMatrixFromColumns: mathjsCreateMatrixFromColumns,
+  createMatrixFromColumns: compatCreateMatrixFromColumns,
 };
-const mathjsCreateMatrixFromRows: CompatFactoryExports['createMatrixFromRows'] =
+const compatCreateMatrixFromRows: CompatFactoryExports['createMatrixFromRows'] =
   factories.createMatrixFromRows;
 const matrixFromRowsDependencies: UnaryBundle<'createMatrixFromRows'> & {
   flattenDependencies: typeof flattenDependencies;
@@ -1038,17 +1038,17 @@ const matrixFromRowsDependencies: UnaryBundle<'createMatrixFromRows'> & {
   matrixDependencies,
   sizeDependencies,
   typedDependencies,
-  createMatrixFromRows: mathjsCreateMatrixFromRows,
+  createMatrixFromRows: compatCreateMatrixFromRows,
 };
-const mathjsCreateOnes: CompatFactoryExports['createOnes'] =
+const compatCreateOnes: CompatFactoryExports['createOnes'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createOnes, undefined, (scope) =>
     createCompatFilledShape('ones', 1, scope)
   );
 const onesDependencies: UnaryBundle<'createOnes'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
-} = { BigNumberDependencies, matrixDependencies, typedDependencies, createOnes: mathjsCreateOnes };
-const mathjsCreateReshape: CompatFactoryExports['createReshape'] =
+} = { BigNumberDependencies, matrixDependencies, typedDependencies, createOnes: compatCreateOnes };
+const compatCreateReshape: CompatFactoryExports['createReshape'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createReshape);
 const reshapeDependencies: UnaryBundle<'createReshape'> & {
   isIntegerDependencies: typeof isIntegerDependencies;
@@ -1057,7 +1057,7 @@ const reshapeDependencies: UnaryBundle<'createReshape'> & {
   isIntegerDependencies,
   matrixDependencies,
   typedDependencies,
-  createReshape: mathjsCreateReshape,
+  createReshape: compatCreateReshape,
 };
 /** Project a lazy selected factory's call errors while retaining its metadata and dependencies. */
 function withSelectedCallErrors<
@@ -1084,7 +1084,7 @@ function withSelectedCallErrors<
   });
 }
 
-const mathjsCreateResize: CompatFactoryExports['createResize'] =
+const compatCreateResize: CompatFactoryExports['createResize'] =
   /* #__PURE__ */ withSelectedCallErrors(factories.createResize, (error) => {
     if (!(error instanceof TypeError)) return error;
     if (error.message.endsWith(' is not iterable')) return new TypeError('Array expected');
@@ -1096,13 +1096,13 @@ const mathjsCreateResize: CompatFactoryExports['createResize'] =
   });
 const resizeDependencies: {
   matrixDependencies: typeof matrixDependencies;
-  createResize: typeof mathjsCreateResize;
-} = { matrixDependencies, createResize: mathjsCreateResize };
-const mathjsCreateTranspose: CompatFactoryExports['createTranspose'] = factories.createTranspose;
+  createResize: typeof compatCreateResize;
+} = { matrixDependencies, createResize: compatCreateResize };
+const compatCreateTranspose: CompatFactoryExports['createTranspose'] = factories.createTranspose;
 const transposeDependencies: UnaryBundle<'createTranspose'> & {
   matrixDependencies: typeof matrixDependencies;
-} = { matrixDependencies, typedDependencies, createTranspose: mathjsCreateTranspose };
-const mathjsCreateZeros: CompatFactoryExports['createZeros'] =
+} = { matrixDependencies, typedDependencies, createTranspose: compatCreateTranspose };
+const compatCreateZeros: CompatFactoryExports['createZeros'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createZeros, undefined, (scope) =>
     createCompatFilledShape('zeros', 0, scope)
   );
@@ -1113,37 +1113,37 @@ const zerosDependencies: UnaryBundle<'createZeros'> & {
   BigNumberDependencies,
   matrixDependencies,
   typedDependencies,
-  createZeros: mathjsCreateZeros,
+  createZeros: compatCreateZeros,
 };
 
-const mathjsCreateBin: CompatFactoryExports['createBin'] = factories.createBin;
+const compatCreateBin: CompatFactoryExports['createBin'] = factories.createBin;
 const binDependencies: UnaryBundle<'createBin'> & {
   formatDependencies: typeof formatDependencies;
 } = {
   formatDependencies,
   typedDependencies,
-  createBin: mathjsCreateBin,
+  createBin: compatCreateBin,
 };
 
-const mathjsCreateHex: CompatFactoryExports['createHex'] = factories.createHex;
+const compatCreateHex: CompatFactoryExports['createHex'] = factories.createHex;
 const hexDependencies: UnaryBundle<'createHex'> & {
   formatDependencies: typeof formatDependencies;
 } = {
   formatDependencies,
   typedDependencies,
-  createHex: mathjsCreateHex,
+  createHex: compatCreateHex,
 };
 
-const mathjsCreateOct: CompatFactoryExports['createOct'] = factories.createOct;
+const compatCreateOct: CompatFactoryExports['createOct'] = factories.createOct;
 const octDependencies: UnaryBundle<'createOct'> & {
   formatDependencies: typeof formatDependencies;
 } = {
   formatDependencies,
   typedDependencies,
-  createOct: mathjsCreateOct,
+  createOct: compatCreateOct,
 };
 
-const mathjsCreateCbrt: CompatFactoryExports['createCbrt'] =
+const compatCreateCbrt: CompatFactoryExports['createCbrt'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createCbrt);
 const cbrtDependencies: UnaryBundle<'createCbrt'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
@@ -1160,10 +1160,10 @@ const cbrtDependencies: UnaryBundle<'createCbrt'> & {
   matrixDependencies,
   typedDependencies,
   unaryMinusDependencies,
-  createCbrt: mathjsCreateCbrt,
+  createCbrt: compatCreateCbrt,
 };
 
-const mathjsCreateAnd: CompatFactoryExports['createAnd'] = factories.createAnd;
+const compatCreateAnd: CompatFactoryExports['createAnd'] = factories.createAnd;
 const andDependencies: UnaryBundle<'createAnd'> & {
   matrixDependencies: typeof matrixDependencies;
   notDependencies: typeof notDependencies;
@@ -1173,20 +1173,20 @@ const andDependencies: UnaryBundle<'createAnd'> & {
   notDependencies,
   typedDependencies,
   zerosDependencies,
-  createAnd: mathjsCreateAnd,
+  createAnd: compatCreateAnd,
 };
 
-const mathjsCreateCompareNatural: CompatFactoryExports['createCompareNatural'] =
+const compatCreateCompareNatural: CompatFactoryExports['createCompareNatural'] =
   factories.createCompareNatural;
 const compareNaturalDependencies: UnaryBundle<'createCompareNatural'> & {
   compareDependencies: typeof compareDependencies;
 } = {
   compareDependencies,
   typedDependencies,
-  createCompareNatural: mathjsCreateCompareNatural,
+  createCompareNatural: compatCreateCompareNatural,
 };
 
-const mathjsCreateCtranspose: CompatFactoryExports['createCtranspose'] = factories.createCtranspose;
+const compatCreateCtranspose: CompatFactoryExports['createCtranspose'] = factories.createCtranspose;
 const ctransposeDependencies: UnaryBundle<'createCtranspose'> & {
   conjDependencies: typeof conjDependencies;
   transposeDependencies: typeof transposeDependencies;
@@ -1194,10 +1194,10 @@ const ctransposeDependencies: UnaryBundle<'createCtranspose'> & {
   conjDependencies,
   transposeDependencies,
   typedDependencies,
-  createCtranspose: mathjsCreateCtranspose,
+  createCtranspose: compatCreateCtranspose,
 };
 
-const mathjsCreateEqualText: CompatFactoryExports['createEqualText'] = factories.createEqualText;
+const compatCreateEqualText: CompatFactoryExports['createEqualText'] = factories.createEqualText;
 const equalTextDependencies: UnaryBundle<'createEqualText'> & {
   compareTextDependencies: typeof compareTextDependencies;
   isZeroDependencies: typeof isZeroDependencies;
@@ -1205,10 +1205,10 @@ const equalTextDependencies: UnaryBundle<'createEqualText'> & {
   compareTextDependencies,
   isZeroDependencies,
   typedDependencies,
-  createEqualText: mathjsCreateEqualText,
+  createEqualText: compatCreateEqualText,
 };
 
-const mathjsCreateKron: CompatFactoryExports['createKron'] = factories.createKron;
+const compatCreateKron: CompatFactoryExports['createKron'] = factories.createKron;
 const kronDependencies: UnaryBundle<'createKron'> & {
   matrixDependencies: typeof matrixDependencies;
   multiplyScalarDependencies: typeof multiplyScalarDependencies;
@@ -1216,10 +1216,10 @@ const kronDependencies: UnaryBundle<'createKron'> & {
   matrixDependencies,
   multiplyScalarDependencies,
   typedDependencies,
-  createKron: mathjsCreateKron,
+  createKron: compatCreateKron,
 };
 
-const mathjsCreateLeftShift: CompatFactoryExports['createLeftShift'] =
+const compatCreateLeftShift: CompatFactoryExports['createLeftShift'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createLeftShift);
 const leftShiftDependencies: UnaryBundle<'createLeftShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -1232,10 +1232,10 @@ const leftShiftDependencies: UnaryBundle<'createLeftShift'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createLeftShift: mathjsCreateLeftShift,
+  createLeftShift: compatCreateLeftShift,
 };
 
-const mathjsCreateNthRoot: CompatFactoryExports['createNthRoot'] = factories.createNthRoot;
+const compatCreateNthRoot: CompatFactoryExports['createNthRoot'] = factories.createNthRoot;
 const nthRootDependencies: UnaryBundle<'createNthRoot'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -1243,10 +1243,10 @@ const nthRootDependencies: UnaryBundle<'createNthRoot'> & {
   BigNumberDependencies,
   matrixDependencies,
   typedDependencies,
-  createNthRoot: mathjsCreateNthRoot,
+  createNthRoot: compatCreateNthRoot,
 };
 
-const mathjsCreateNullish: CompatFactoryExports['createNullish'] = factories.createNullish;
+const compatCreateNullish: CompatFactoryExports['createNullish'] = factories.createNullish;
 const nullishDependencies: UnaryBundle<'createNullish'> & {
   deepEqualDependencies: typeof deepEqualDependencies;
   flattenDependencies: typeof flattenDependencies;
@@ -1258,7 +1258,7 @@ const nullishDependencies: UnaryBundle<'createNullish'> & {
   matrixDependencies,
   sizeDependencies,
   typedDependencies,
-  createNullish: mathjsCreateNullish,
+  createNullish: compatCreateNullish,
 };
 
 const partitionSelectDependencies: UnaryBundle<'createPartitionSelect'> & {
@@ -1270,19 +1270,19 @@ const partitionSelectDependencies: UnaryBundle<'createPartitionSelect'> & {
   isNaNDependencies,
   isNumericDependencies,
   typedDependencies,
-  createPartitionSelect: mathjsCreatePartitionSelect,
+  createPartitionSelect: createCompatPartitionSelect,
 };
 
-const mathjsCreateRandomInt: CompatFactoryExports['createRandomInt'] = factories.createRandomInt;
+const compatCreateRandomInt: CompatFactoryExports['createRandomInt'] = factories.createRandomInt;
 const randomIntDependencies: UnaryBundle<'createRandomInt'> & {
   log2Dependencies: typeof log2Dependencies;
 } = {
   log2Dependencies,
   typedDependencies,
-  createRandomInt: mathjsCreateRandomInt,
+  createRandomInt: compatCreateRandomInt,
 };
 
-const mathjsCreateRightArithShift: CompatFactoryExports['createRightArithShift'] =
+const compatCreateRightArithShift: CompatFactoryExports['createRightArithShift'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createRightArithShift);
 const rightArithShiftDependencies: UnaryBundle<'createRightArithShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -1295,7 +1295,7 @@ const rightArithShiftDependencies: UnaryBundle<'createRightArithShift'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createRightArithShift: mathjsCreateRightArithShift,
+  createRightArithShift: compatCreateRightArithShift,
 };
 
 function createDirectLogicalShift(
@@ -1313,7 +1313,7 @@ function createDirectLogicalShift(
     test(args: unknown[]): boolean;
     implementation: (...args: unknown[]) => unknown;
   };
-  const tests = mathjsRegistryTests(registry as typeof registry & TypedRegistryLike);
+  const tests = compatRegistryTests(registry as typeof registry & TypedRegistryLike);
   let diagnosticRows: ShiftRow[] | undefined;
   const guard = (fn: (...args: unknown[]) => unknown) =>
     new Proxy(fn, {
@@ -1343,7 +1343,7 @@ function createDirectLogicalShift(
             args,
             diagnosticRows
           );
-          throw createMathjsTypedError(
+          throw createCompatTypedError(
             'rightLogShift',
             args,
             diagnosticRows,
@@ -1365,7 +1365,7 @@ function createDirectLogicalShift(
   return guard(native({ ...scope, typed }) as typeof registry);
 }
 
-const mathjsCreateRightLogShift: CompatFactoryExports['createRightLogShift'] =
+const compatCreateRightLogShift: CompatFactoryExports['createRightLogShift'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createRightLogShift);
 const rightLogShiftDependencies: UnaryBundle<'createRightLogShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -1378,10 +1378,10 @@ const rightLogShiftDependencies: UnaryBundle<'createRightLogShift'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createRightLogShift: mathjsCreateRightLogShift,
+  createRightLogShift: compatCreateRightLogShift,
 };
 
-const mathjsCreateRound: CompatFactoryExports['createRound'] = factories.createRound;
+const compatCreateRound: CompatFactoryExports['createRound'] = factories.createRound;
 const roundDependencies: UnaryBundle<'createRound'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -1395,10 +1395,10 @@ const roundDependencies: UnaryBundle<'createRound'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createRound: mathjsCreateRound,
+  createRound: compatCreateRound,
 };
 
-const mathjsCreateSubset: CompatFactoryExports['createSubset'] =
+const compatCreateSubset: CompatFactoryExports['createSubset'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createSubset);
 const subsetDependencies: UnaryBundle<'createSubset'> & {
   addDependencies: typeof addDependencies;
@@ -1409,10 +1409,10 @@ const subsetDependencies: UnaryBundle<'createSubset'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createSubset: mathjsCreateSubset,
+  createSubset: compatCreateSubset,
 };
 
-const mathjsCreateTrace: CompatFactoryExports['createTrace'] = factories.createTrace;
+const compatCreateTrace: CompatFactoryExports['createTrace'] = factories.createTrace;
 const traceDependencies: UnaryBundle<'createTrace'> & {
   addDependencies: typeof addDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -1420,21 +1420,21 @@ const traceDependencies: UnaryBundle<'createTrace'> & {
   addDependencies,
   matrixDependencies,
   typedDependencies,
-  createTrace: mathjsCreateTrace,
+  createTrace: compatCreateTrace,
 };
 
-const mathjsCreateMapSlices: CompatFactoryExports['createMapSlices'] = factories.createMapSlices;
+const compatCreateMapSlices: CompatFactoryExports['createMapSlices'] = factories.createMapSlices;
 const mapSlicesDependencies: UnaryBundle<'createMapSlices'> & {
   isIntegerDependencies: typeof isIntegerDependencies;
-} = { isIntegerDependencies, typedDependencies, createMapSlices: mathjsCreateMapSlices };
+} = { isIntegerDependencies, typedDependencies, createMapSlices: compatCreateMapSlices };
 
-const mathjsCreateMode: CompatFactoryExports['createMode'] = factories.createMode;
+const compatCreateMode: CompatFactoryExports['createMode'] = factories.createMode;
 const modeDependencies: UnaryBundle<'createMode'> & {
   isNaNDependencies: typeof isNaNDependencies;
   isNumericDependencies: typeof isNumericDependencies;
-} = { isNaNDependencies, isNumericDependencies, typedDependencies, createMode: mathjsCreateMode };
+} = { isNaNDependencies, isNumericDependencies, typedDependencies, createMode: compatCreateMode };
 
-const mathjsCreateCeil: CompatFactoryExports['createCeil'] = factories.createCeil;
+const compatCreateCeil: CompatFactoryExports['createCeil'] = factories.createCeil;
 const ceilDependencies: UnaryBundle<'createCeil'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;
@@ -1448,10 +1448,10 @@ const ceilDependencies: UnaryBundle<'createCeil'> & {
   roundDependencies,
   typedDependencies,
   zerosDependencies,
-  createCeil: mathjsCreateCeil,
+  createCeil: compatCreateCeil,
 };
 
-const mathjsCreateFloor: CompatFactoryExports['createFloor'] = factories.createFloor;
+const compatCreateFloor: CompatFactoryExports['createFloor'] = factories.createFloor;
 const floorDependencies: UnaryBundle<'createFloor'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;
@@ -1465,13 +1465,13 @@ const floorDependencies: UnaryBundle<'createFloor'> & {
   roundDependencies,
   typedDependencies,
   zerosDependencies,
-  createFloor: mathjsCreateFloor,
+  createFloor: compatCreateFloor,
 };
 
-const mathjsCreateGcd = /* #__PURE__ */ factory(
+const compatCreateGcd = /* #__PURE__ */ factory(
   factories.createGcd.fn,
   factories.createGcd.dependencies,
-  (scope: Record<string, unknown>) => factories.createGcd(withMathjsMod(scope, true))
+  (scope: Record<string, unknown>) => factories.createGcd(withCompatMod(scope, true))
 ) as CompatFactoryExports['createGcd'];
 const gcdDependencies: UnaryBundle<'createGcd'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
@@ -1490,11 +1490,11 @@ const gcdDependencies: UnaryBundle<'createGcd'> & {
   roundDependencies,
   typedDependencies,
   zerosDependencies,
-  createGcd: mathjsCreateGcd,
+  createGcd: compatCreateGcd,
 };
 
 /** Replace the nested native mod signature while retaining the factory's dispatch and algorithms. */
-function withMathjsMod(
+function withCompatMod(
   scope: Record<string, unknown>,
   requireProgress: boolean
 ): Record<string, unknown> {
@@ -1548,10 +1548,10 @@ function withMathjsMod(
   return { ...scope, typed };
 }
 
-const mathjsCreateMod = /* #__PURE__ */ factory(
+const compatCreateMod = /* #__PURE__ */ factory(
   factories.createMod.fn,
   factories.createMod.dependencies,
-  (scope: Record<string, unknown>) => factories.createMod(withMathjsMod(scope, false))
+  (scope: Record<string, unknown>) => factories.createMod(withCompatMod(scope, false))
 ) as CompatFactoryExports['createMod'];
 const modDependencies: UnaryBundle<'createMod'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -1566,10 +1566,10 @@ const modDependencies: UnaryBundle<'createMod'> & {
   roundDependencies,
   typedDependencies,
   zerosDependencies,
-  createMod: mathjsCreateMod,
+  createMod: compatCreateMod,
 };
 
-const mathjsCreateMatrixFromFunction: CompatFactoryExports['createMatrixFromFunction'] =
+const compatCreateMatrixFromFunction: CompatFactoryExports['createMatrixFromFunction'] =
   factories.createMatrixFromFunction;
 const matrixFromFunctionDependencies: UnaryBundle<'createMatrixFromFunction'> & {
   isZeroDependencies: typeof isZeroDependencies;
@@ -1578,19 +1578,19 @@ const matrixFromFunctionDependencies: UnaryBundle<'createMatrixFromFunction'> & 
   isZeroDependencies,
   matrixDependencies,
   typedDependencies,
-  createMatrixFromFunction: mathjsCreateMatrixFromFunction,
+  createMatrixFromFunction: compatCreateMatrixFromFunction,
 };
 
-const mathjsCreateSetSize: CompatFactoryExports['createSetSize'] = factories.createSetSize;
+const compatCreateSetSize: CompatFactoryExports['createSetSize'] = factories.createSetSize;
 const setSizeDependencies: UnaryBundle<'createSetSize'> & {
   compareNaturalDependencies: typeof compareNaturalDependencies;
 } = {
   compareNaturalDependencies,
   typedDependencies,
-  createSetSize: mathjsCreateSetSize,
+  createSetSize: compatCreateSetSize,
 };
 
-const mathjsCreateSort: CompatFactoryExports['createSort'] = factories.createSort;
+const compatCreateSort: CompatFactoryExports['createSort'] = factories.createSort;
 const sortDependencies: UnaryBundle<'createSort'> & {
   compareDependencies: typeof compareDependencies;
   compareNaturalDependencies: typeof compareNaturalDependencies;
@@ -1600,42 +1600,42 @@ const sortDependencies: UnaryBundle<'createSort'> & {
   compareNaturalDependencies,
   matrixDependencies,
   typedDependencies,
-  createSort: mathjsCreateSort,
+  createSort: compatCreateSort,
 };
 
-const mathjsCreateChainClass: CompatFactoryExports['createChainClass'] = factories.createChainClass;
+const compatCreateChainClass: CompatFactoryExports['createChainClass'] = factories.createChainClass;
 const ChainDependencies: UnaryBundle<'createChainClass'> = {
   typedDependencies,
-  createChainClass: mathjsCreateChainClass,
+  createChainClass: compatCreateChainClass,
 };
-const mathjsCreateChain: CompatFactoryExports['createChain'] = factories.createChain;
+const compatCreateChain: CompatFactoryExports['createChain'] = factories.createChain;
 const chainDependencies: UnaryBundle<'createChain'> & {
   ChainDependencies: typeof ChainDependencies;
 } = {
   ChainDependencies,
   typedDependencies,
-  createChain: mathjsCreateChain,
+  createChain: compatCreateChain,
 };
-const mathjsCreateResultSet = /* #__PURE__ */ factory(
+const compatCreateResultSet = /* #__PURE__ */ factory(
   factories.createResultSet.fn,
   factories.createResultSet.dependencies,
   createCompatResultSet,
   factories.createResultSet.meta
 ) as CompatFactoryExports['createResultSet'];
 const ResultSetDependencies: Pick<CompatFactoryExports, 'createResultSet'> = {
-  createResultSet: mathjsCreateResultSet,
+  createResultSet: compatCreateResultSet,
 };
 
-const mathjsCreateComplex: CompatFactoryExports['createComplex'] = factories.createComplex;
+const compatCreateComplex: CompatFactoryExports['createComplex'] = factories.createComplex;
 const complexDependencies: UnaryBundle<'createComplex'> & {
   ComplexDependencies: typeof ComplexDependencies;
 } = {
   ComplexDependencies,
   typedDependencies,
-  createComplex: mathjsCreateComplex,
+  createComplex: compatCreateComplex,
 };
 
-const mathjsCreateDiff: CompatFactoryExports['createDiff'] = factories.createDiff;
+const compatCreateDiff: CompatFactoryExports['createDiff'] = factories.createDiff;
 const diffDependencies: UnaryBundle<'createDiff'> & {
   matrixDependencies: typeof matrixDependencies;
   numberDependencies: typeof numberDependencies;
@@ -1645,20 +1645,20 @@ const diffDependencies: UnaryBundle<'createDiff'> & {
   numberDependencies,
   subtractDependencies,
   typedDependencies,
-  createDiff: mathjsCreateDiff,
+  createDiff: compatCreateDiff,
 };
 
-const mathjsCreateDivideScalar: CompatFactoryExports['createDivideScalar'] =
+const compatCreateDivideScalar: CompatFactoryExports['createDivideScalar'] =
   factories.createDivideScalar;
 const divideScalarDependencies: UnaryBundle<'createDivideScalar'> & {
   numericDependencies: typeof numericDependencies;
 } = {
   numericDependencies,
   typedDependencies,
-  createDivideScalar: mathjsCreateDivideScalar,
+  createDivideScalar: compatCreateDivideScalar,
 };
 
-const mathjsCreateFix: CompatFactoryExports['createFix'] = factories.createFix;
+const compatCreateFix: CompatFactoryExports['createFix'] = factories.createFix;
 const fixDependencies: UnaryBundle<'createFix'> & {
   ComplexDependencies: typeof ComplexDependencies;
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -1676,10 +1676,10 @@ const fixDependencies: UnaryBundle<'createFix'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createFix: mathjsCreateFix,
+  createFix: compatCreateFix,
 };
 
-const mathjsCreateLarger: CompatFactoryExports['createLarger'] = factories.createLarger;
+const compatCreateLarger: CompatFactoryExports['createLarger'] = factories.createLarger;
 const largerDependencies: UnaryBundle<'createLarger'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -1691,10 +1691,10 @@ const largerDependencies: UnaryBundle<'createLarger'> & {
   bignumberDependencies,
   matrixDependencies,
   typedDependencies,
-  createLarger: mathjsCreateLarger,
+  createLarger: compatCreateLarger,
 };
 
-const mathjsCreateSign: CompatFactoryExports['createSign'] = factories.createSign;
+const compatCreateSign: CompatFactoryExports['createSign'] = factories.createSign;
 const signDependencies: UnaryBundle<'createSign'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   FractionDependencies: typeof FractionDependencies;
@@ -1704,10 +1704,10 @@ const signDependencies: UnaryBundle<'createSign'> & {
   FractionDependencies,
   complexDependencies,
   typedDependencies,
-  createSign: mathjsCreateSign,
+  createSign: compatCreateSign,
 };
 
-const mathjsCreateSmaller: CompatFactoryExports['createSmaller'] = factories.createSmaller;
+const compatCreateSmaller: CompatFactoryExports['createSmaller'] = factories.createSmaller;
 const smallerDependencies: UnaryBundle<'createSmaller'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -1719,19 +1719,19 @@ const smallerDependencies: UnaryBundle<'createSmaller'> & {
   bignumberDependencies,
   matrixDependencies,
   typedDependencies,
-  createSmaller: mathjsCreateSmaller,
+  createSmaller: compatCreateSmaller,
 };
 
-const mathjsCreateUnaryPlus: CompatFactoryExports['createUnaryPlus'] = factories.createUnaryPlus;
+const compatCreateUnaryPlus: CompatFactoryExports['createUnaryPlus'] = factories.createUnaryPlus;
 const unaryPlusDependencies: UnaryBundle<'createUnaryPlus'> & {
   numericDependencies: typeof numericDependencies;
 } = {
   numericDependencies,
   typedDependencies,
-  createUnaryPlus: mathjsCreateUnaryPlus,
+  createUnaryPlus: compatCreateUnaryPlus,
 };
 
-const mathjsCreateDotDivide: CompatFactoryExports['createDotDivide'] = factories.createDotDivide;
+const compatCreateDotDivide: CompatFactoryExports['createDotDivide'] = factories.createDotDivide;
 const dotDivideDependencies: UnaryBundle<'createDotDivide'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -1743,10 +1743,10 @@ const dotDivideDependencies: UnaryBundle<'createDotDivide'> & {
   divideScalarDependencies,
   matrixDependencies,
   typedDependencies,
-  createDotDivide: mathjsCreateDotDivide,
+  createDotDivide: compatCreateDotDivide,
 };
 
-const mathjsCreateHypot: CompatFactoryExports['createHypot'] = factories.createHypot;
+const compatCreateHypot: CompatFactoryExports['createHypot'] = factories.createHypot;
 const hypotDependencies: UnaryBundle<'createHypot'> & {
   absDependencies: typeof absDependencies;
   addScalarDependencies: typeof addScalarDependencies;
@@ -1764,10 +1764,10 @@ const hypotDependencies: UnaryBundle<'createHypot'> & {
   smallerDependencies,
   sqrtDependencies,
   typedDependencies,
-  createHypot: mathjsCreateHypot,
+  createHypot: compatCreateHypot,
 };
 
-const mathjsCreateLog: CompatFactoryExports['createLog'] = factories.createLog;
+const compatCreateLog: CompatFactoryExports['createLog'] = factories.createLog;
 const logDependencies: UnaryBundle<'createLog'> & {
   ComplexDependencies: typeof ComplexDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -1777,10 +1777,10 @@ const logDependencies: UnaryBundle<'createLog'> & {
   divideScalarDependencies,
   typeOfDependencies,
   typedDependencies,
-  createLog: mathjsCreateLog,
+  createLog: compatCreateLog,
 };
 
-const mathjsCreateNthRoots: CompatFactoryExports['createNthRoots'] = factories.createNthRoots;
+const compatCreateNthRoots: CompatFactoryExports['createNthRoots'] = factories.createNthRoots;
 const nthRootsDependencies: UnaryBundle<'createNthRoots'> & {
   ComplexDependencies: typeof ComplexDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -1788,10 +1788,10 @@ const nthRootsDependencies: UnaryBundle<'createNthRoots'> & {
   ComplexDependencies,
   divideScalarDependencies,
   typedDependencies,
-  createNthRoots: mathjsCreateNthRoots,
+  createNthRoots: compatCreateNthRoots,
 };
 
-const mathjsCreateDistance: CompatFactoryExports['createDistance'] = factories.createDistance;
+const compatCreateDistance: CompatFactoryExports['createDistance'] = factories.createDistance;
 const distanceDependencies: UnaryBundle<'createDistance'> & {
   absDependencies: typeof absDependencies;
   addScalarDependencies: typeof addScalarDependencies;
@@ -1809,10 +1809,10 @@ const distanceDependencies: UnaryBundle<'createDistance'> & {
   sqrtDependencies,
   subtractScalarDependencies,
   typedDependencies,
-  createDistance: mathjsCreateDistance,
+  createDistance: compatCreateDistance,
 };
 
-const mathjsCreateLsolve: CompatFactoryExports['createLsolve'] = factories.createLsolve;
+const compatCreateLsolve: CompatFactoryExports['createLsolve'] = factories.createLsolve;
 const lsolveDependencies: UnaryBundle<'createLsolve'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -1828,10 +1828,10 @@ const lsolveDependencies: UnaryBundle<'createLsolve'> & {
   multiplyScalarDependencies,
   subtractScalarDependencies,
   typedDependencies,
-  createLsolve: mathjsCreateLsolve,
+  createLsolve: compatCreateLsolve,
 };
 
-const mathjsCreateUsolve: CompatFactoryExports['createUsolve'] = /* #__PURE__ */ projectFactory(
+const compatCreateUsolve: CompatFactoryExports['createUsolve'] = /* #__PURE__ */ projectFactory(
   scopedUsolve
 ) as CompatFactoryExports['createUsolve'];
 const usolveDependencies: UnaryBundle<'createUsolve'> & {
@@ -1849,10 +1849,10 @@ const usolveDependencies: UnaryBundle<'createUsolve'> & {
   multiplyScalarDependencies,
   subtractScalarDependencies,
   typedDependencies,
-  createUsolve: mathjsCreateUsolve,
+  createUsolve: compatCreateUsolve,
 };
 
-const mathjsCreateLsolveAll: CompatFactoryExports['createLsolveAll'] = factories.createLsolveAll;
+const compatCreateLsolveAll: CompatFactoryExports['createLsolveAll'] = factories.createLsolveAll;
 const lsolveAllDependencies: UnaryBundle<'createLsolveAll'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -1868,10 +1868,10 @@ const lsolveAllDependencies: UnaryBundle<'createLsolveAll'> & {
   multiplyScalarDependencies,
   subtractScalarDependencies,
   typedDependencies,
-  createLsolveAll: mathjsCreateLsolveAll,
+  createLsolveAll: compatCreateLsolveAll,
 };
 
-const mathjsCreateUsolveAll: CompatFactoryExports['createUsolveAll'] = factories.createUsolveAll;
+const compatCreateUsolveAll: CompatFactoryExports['createUsolveAll'] = factories.createUsolveAll;
 const usolveAllDependencies: UnaryBundle<'createUsolveAll'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -1887,10 +1887,10 @@ const usolveAllDependencies: UnaryBundle<'createUsolveAll'> & {
   multiplyScalarDependencies,
   subtractScalarDependencies,
   typedDependencies,
-  createUsolveAll: mathjsCreateUsolveAll,
+  createUsolveAll: compatCreateUsolveAll,
 };
 
-const mathjsCreateLog1p: CompatFactoryExports['createLog1p'] = factories.createLog1p;
+const compatCreateLog1p: CompatFactoryExports['createLog1p'] = factories.createLog1p;
 const log1pDependencies: UnaryBundle<'createLog1p'> & {
   ComplexDependencies: typeof ComplexDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -1900,10 +1900,10 @@ const log1pDependencies: UnaryBundle<'createLog1p'> & {
   divideScalarDependencies,
   logDependencies,
   typedDependencies,
-  createLog1p: mathjsCreateLog1p,
+  createLog1p: compatCreateLog1p,
 };
 
-const mathjsCreateRange: CompatFactoryExports['createRange'] = factories.createRange;
+const compatCreateRange: CompatFactoryExports['createRange'] = factories.createRange;
 const rangeDependencies: UnaryBundle<'createRange'> & {
   bignumberDependencies: typeof bignumberDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -1927,10 +1927,10 @@ const rangeDependencies: UnaryBundle<'createRange'> & {
   smallerDependencies,
   smallerEqDependencies,
   typedDependencies,
-  createRange: mathjsCreateRange,
+  createRange: compatCreateRange,
 };
 
-const mathjsCreateBernoulli: CompatFactoryExports['createBernoulli'] = factories.createBernoulli;
+const compatCreateBernoulli: CompatFactoryExports['createBernoulli'] = factories.createBernoulli;
 const bernoulliDependencies: UnaryBundle<'createBernoulli'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   FractionDependencies: typeof FractionDependencies;
@@ -1942,16 +1942,16 @@ const bernoulliDependencies: UnaryBundle<'createBernoulli'> & {
   isIntegerDependencies,
   numberDependencies,
   typedDependencies,
-  createBernoulli: mathjsCreateBernoulli,
+  createBernoulli: compatCreateBernoulli,
 };
 
-const mathjsCreateNode: CompatFactoryExports['createNode'] =
+const compatCreateNode: CompatFactoryExports['createNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createNode, ['mathWithTransform']);
 const NodeDependencies: Pick<CompatFactoryExports, 'createNode'> = {
-  createNode: mathjsCreateNode,
+  createNode: compatCreateNode,
 };
 
-const mathjsCreateConstantNode: CompatFactoryExports['createConstantNode'] =
+const compatCreateConstantNode: CompatFactoryExports['createConstantNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createConstantNode, ['Node', 'isBounded']);
 const ConstantNodeDependencies: Pick<CompatFactoryExports, 'createConstantNode'> & {
   NodeDependencies: typeof NodeDependencies;
@@ -1959,28 +1959,28 @@ const ConstantNodeDependencies: Pick<CompatFactoryExports, 'createConstantNode'>
 } = {
   NodeDependencies,
   isBoundedDependencies,
-  createConstantNode: mathjsCreateConstantNode,
+  createConstantNode: compatCreateConstantNode,
 };
 
-const mathjsCreateParenthesisNode: CompatFactoryExports['createParenthesisNode'] =
+const compatCreateParenthesisNode: CompatFactoryExports['createParenthesisNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createParenthesisNode, ['Node']);
 const ParenthesisNodeDependencies: Pick<CompatFactoryExports, 'createParenthesisNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
   NodeDependencies,
-  createParenthesisNode: mathjsCreateParenthesisNode,
+  createParenthesisNode: compatCreateParenthesisNode,
 };
 
-const mathjsCreateArrayNode: CompatFactoryExports['createArrayNode'] =
+const compatCreateArrayNode: CompatFactoryExports['createArrayNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createArrayNode, ['Node']);
 const ArrayNodeDependencies: Pick<CompatFactoryExports, 'createArrayNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
   NodeDependencies,
-  createArrayNode: mathjsCreateArrayNode,
+  createArrayNode: compatCreateArrayNode,
 };
 
-const mathjsCreateBlockNode: CompatFactoryExports['createBlockNode'] =
+const compatCreateBlockNode: CompatFactoryExports['createBlockNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createBlockNode, ['ResultSet', 'Node']);
 const BlockNodeDependencies: Pick<CompatFactoryExports, 'createBlockNode'> & {
   NodeDependencies: typeof NodeDependencies;
@@ -1988,28 +1988,28 @@ const BlockNodeDependencies: Pick<CompatFactoryExports, 'createBlockNode'> & {
 } = {
   NodeDependencies,
   ResultSetDependencies,
-  createBlockNode: mathjsCreateBlockNode,
+  createBlockNode: compatCreateBlockNode,
 };
 
-const mathjsCreateOperatorNode: CompatFactoryExports['createOperatorNode'] =
+const compatCreateOperatorNode: CompatFactoryExports['createOperatorNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createOperatorNode, ['Node']);
 const OperatorNodeDependencies: Pick<CompatFactoryExports, 'createOperatorNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
   NodeDependencies,
-  createOperatorNode: mathjsCreateOperatorNode,
+  createOperatorNode: compatCreateOperatorNode,
 };
 
-const mathjsCreateRangeNode: CompatFactoryExports['createRangeNode'] =
+const compatCreateRangeNode: CompatFactoryExports['createRangeNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createRangeNode, ['Node']);
 const RangeNodeDependencies: Pick<CompatFactoryExports, 'createRangeNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
   NodeDependencies,
-  createRangeNode: mathjsCreateRangeNode,
+  createRangeNode: compatCreateRangeNode,
 };
 
-const mathjsCreateAccessorNode: CompatFactoryExports['createAccessorNode'] =
+const compatCreateAccessorNode: CompatFactoryExports['createAccessorNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createAccessorNode, ['subset', 'Node']);
 const AccessorNodeDependencies: Pick<CompatFactoryExports, 'createAccessorNode'> & {
   NodeDependencies: typeof NodeDependencies;
@@ -2017,19 +2017,19 @@ const AccessorNodeDependencies: Pick<CompatFactoryExports, 'createAccessorNode'>
 } = {
   NodeDependencies,
   subsetDependencies,
-  createAccessorNode: mathjsCreateAccessorNode,
+  createAccessorNode: compatCreateAccessorNode,
 };
 
-const mathjsCreateConditionalNode: CompatFactoryExports['createConditionalNode'] =
+const compatCreateConditionalNode: CompatFactoryExports['createConditionalNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createConditionalNode, ['Node']);
 const ConditionalNodeDependencies: Pick<CompatFactoryExports, 'createConditionalNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
   NodeDependencies,
-  createConditionalNode: mathjsCreateConditionalNode,
+  createConditionalNode: compatCreateConditionalNode,
 };
 
-const mathjsCreateFunctionAssignmentNode: CompatFactoryExports['createFunctionAssignmentNode'] =
+const compatCreateFunctionAssignmentNode: CompatFactoryExports['createFunctionAssignmentNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createFunctionAssignmentNode, [
     'typed',
     'Node',
@@ -2043,19 +2043,19 @@ const FunctionAssignmentNodeDependencies: Pick<
 } = {
   NodeDependencies,
   typedDependencies,
-  createFunctionAssignmentNode: mathjsCreateFunctionAssignmentNode,
+  createFunctionAssignmentNode: compatCreateFunctionAssignmentNode,
 };
 
-const mathjsCreateObjectNode: CompatFactoryExports['createObjectNode'] =
+const compatCreateObjectNode: CompatFactoryExports['createObjectNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createObjectNode, ['Node']);
 const ObjectNodeDependencies: Pick<CompatFactoryExports, 'createObjectNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
   NodeDependencies,
-  createObjectNode: mathjsCreateObjectNode,
+  createObjectNode: compatCreateObjectNode,
 };
 
-const mathjsCreateIndexNode: CompatFactoryExports['createIndexNode'] =
+const compatCreateIndexNode: CompatFactoryExports['createIndexNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createIndexNode, ['Node', 'size']);
 const IndexNodeDependencies: Pick<CompatFactoryExports, 'createIndexNode'> & {
   NodeDependencies: typeof NodeDependencies;
@@ -2063,16 +2063,16 @@ const IndexNodeDependencies: Pick<CompatFactoryExports, 'createIndexNode'> & {
 } = {
   NodeDependencies,
   sizeDependencies,
-  createIndexNode: mathjsCreateIndexNode,
+  createIndexNode: compatCreateIndexNode,
 };
 
-const mathjsCreateRelationalNode: CompatFactoryExports['createRelationalNode'] =
+const compatCreateRelationalNode: CompatFactoryExports['createRelationalNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createRelationalNode, ['Node']);
 const RelationalNodeDependencies: Pick<CompatFactoryExports, 'createRelationalNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
   NodeDependencies,
-  createRelationalNode: mathjsCreateRelationalNode,
+  createRelationalNode: compatCreateRelationalNode,
 };
 
 /** Keep each freshly generated class and its injected dependencies, including its clone and static factories. */
@@ -2098,7 +2098,7 @@ function withCompatClassJson<C extends { prototype: { toJSON(): JsonTypeTag } }>
   );
 }
 
-const mathjsCreateImmutableDenseMatrixClass: CompatFactoryExports['createImmutableDenseMatrixClass'] =
+const compatCreateImmutableDenseMatrixClass: CompatFactoryExports['createImmutableDenseMatrixClass'] =
   withCompatClassJson(
     factories.createImmutableDenseMatrixClass,
     (prototype, scope) => ownSelectedImmutableDenseResults(prototype, scope.DenseMatrix),
@@ -2116,10 +2116,10 @@ const ImmutableDenseMatrixDependencies: Pick<
 } = {
   DenseMatrixDependencies,
   smallerDependencies,
-  createImmutableDenseMatrixClass: mathjsCreateImmutableDenseMatrixClass,
+  createImmutableDenseMatrixClass: compatCreateImmutableDenseMatrixClass,
 };
 
-const mathjsCreateIndexClass: CompatFactoryExports['createIndexClass'] = withCompatClassJson(
+const compatCreateIndexClass: CompatFactoryExports['createIndexClass'] = withCompatClassJson(
   factories.createIndexClass
 );
 const IndexDependencies: Pick<CompatFactoryExports, 'createIndexClass'> & {
@@ -2128,20 +2128,20 @@ const IndexDependencies: Pick<CompatFactoryExports, 'createIndexClass'> & {
 } = {
   ImmutableDenseMatrixDependencies,
   getMatrixDataTypeDependencies,
-  createIndexClass: mathjsCreateIndexClass,
+  createIndexClass: compatCreateIndexClass,
 };
 
-const mathjsCreateIndex: CompatFactoryExports['createIndex'] = factories.createIndex;
+const compatCreateIndex: CompatFactoryExports['createIndex'] = factories.createIndex;
 const indexDependencies: Pick<CompatFactoryExports, 'createIndex'> & {
   IndexDependencies: typeof IndexDependencies;
   typedDependencies: typeof typedDependencies;
 } = {
   IndexDependencies,
   typedDependencies,
-  createIndex: mathjsCreateIndex,
+  createIndex: compatCreateIndex,
 };
 
-const mathjsCreateSetDifference: CompatFactoryExports['createSetDifference'] =
+const compatCreateSetDifference: CompatFactoryExports['createSetDifference'] =
   factories.createSetDifference;
 const setDifferenceDependencies: Pick<CompatFactoryExports, 'createSetDifference'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -2157,10 +2157,10 @@ const setDifferenceDependencies: Pick<CompatFactoryExports, 'createSetDifference
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetDifference: mathjsCreateSetDifference,
+  createSetDifference: compatCreateSetDifference,
 };
 
-const mathjsCreateSetIntersect: CompatFactoryExports['createSetIntersect'] =
+const compatCreateSetIntersect: CompatFactoryExports['createSetIntersect'] =
   factories.createSetIntersect;
 const setIntersectDependencies: Pick<CompatFactoryExports, 'createSetIntersect'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -2176,10 +2176,10 @@ const setIntersectDependencies: Pick<CompatFactoryExports, 'createSetIntersect'>
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetIntersect: mathjsCreateSetIntersect,
+  createSetIntersect: compatCreateSetIntersect,
 };
 
-const mathjsCreateSetDistinct: CompatFactoryExports['createSetDistinct'] =
+const compatCreateSetDistinct: CompatFactoryExports['createSetDistinct'] =
   factories.createSetDistinct;
 const setDistinctDependencies: Pick<CompatFactoryExports, 'createSetDistinct'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -2195,10 +2195,10 @@ const setDistinctDependencies: Pick<CompatFactoryExports, 'createSetDistinct'> &
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetDistinct: mathjsCreateSetDistinct,
+  createSetDistinct: compatCreateSetDistinct,
 };
 
-const mathjsCreateSetCartesian: CompatFactoryExports['createSetCartesian'] =
+const compatCreateSetCartesian: CompatFactoryExports['createSetCartesian'] =
   factories.createSetCartesian;
 const setCartesianDependencies: Pick<CompatFactoryExports, 'createSetCartesian'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -2214,10 +2214,10 @@ const setCartesianDependencies: Pick<CompatFactoryExports, 'createSetCartesian'>
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetCartesian: mathjsCreateSetCartesian,
+  createSetCartesian: compatCreateSetCartesian,
 };
 
-const mathjsCreateSetIsSubset: CompatFactoryExports['createSetIsSubset'] =
+const compatCreateSetIsSubset: CompatFactoryExports['createSetIsSubset'] =
   factories.createSetIsSubset;
 const setIsSubsetDependencies: Pick<CompatFactoryExports, 'createSetIsSubset'> & {
   IndexDependencies: typeof IndexDependencies;
@@ -2231,10 +2231,10 @@ const setIsSubsetDependencies: Pick<CompatFactoryExports, 'createSetIsSubset'> &
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetIsSubset: mathjsCreateSetIsSubset,
+  createSetIsSubset: compatCreateSetIsSubset,
 };
 
-const mathjsCreateSetMultiplicity: CompatFactoryExports['createSetMultiplicity'] =
+const compatCreateSetMultiplicity: CompatFactoryExports['createSetMultiplicity'] =
   factories.createSetMultiplicity;
 const setMultiplicityDependencies: Pick<CompatFactoryExports, 'createSetMultiplicity'> & {
   IndexDependencies: typeof IndexDependencies;
@@ -2248,10 +2248,10 @@ const setMultiplicityDependencies: Pick<CompatFactoryExports, 'createSetMultipli
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetMultiplicity: mathjsCreateSetMultiplicity,
+  createSetMultiplicity: compatCreateSetMultiplicity,
 };
 
-const mathjsCreateSetPowerset: CompatFactoryExports['createSetPowerset'] =
+const compatCreateSetPowerset: CompatFactoryExports['createSetPowerset'] =
   factories.createSetPowerset;
 const setPowersetDependencies: Pick<CompatFactoryExports, 'createSetPowerset'> & {
   IndexDependencies: typeof IndexDependencies;
@@ -2265,10 +2265,10 @@ const setPowersetDependencies: Pick<CompatFactoryExports, 'createSetPowerset'> &
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetPowerset: mathjsCreateSetPowerset,
+  createSetPowerset: compatCreateSetPowerset,
 };
 
-const mathjsCreateColumn: CompatFactoryExports['createColumn'] = factories.createColumn;
+const compatCreateColumn: CompatFactoryExports['createColumn'] = factories.createColumn;
 const columnDependencies: Pick<CompatFactoryExports, 'createColumn'> & {
   IndexDependencies: typeof IndexDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -2279,10 +2279,10 @@ const columnDependencies: Pick<CompatFactoryExports, 'createColumn'> & {
   matrixDependencies,
   rangeDependencies,
   typedDependencies,
-  createColumn: mathjsCreateColumn,
+  createColumn: compatCreateColumn,
 };
 
-const mathjsCreateRow: CompatFactoryExports['createRow'] = factories.createRow;
+const compatCreateRow: CompatFactoryExports['createRow'] = factories.createRow;
 const rowDependencies: Pick<CompatFactoryExports, 'createRow'> & {
   IndexDependencies: typeof IndexDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -2293,10 +2293,10 @@ const rowDependencies: Pick<CompatFactoryExports, 'createRow'> & {
   matrixDependencies,
   rangeDependencies,
   typedDependencies,
-  createRow: mathjsCreateRow,
+  createRow: compatCreateRow,
 };
 
-const mathjsCreateFibonacciHeapClass: CompatFactoryExports['createFibonacciHeapClass'] = new Proxy(
+const compatCreateFibonacciHeapClass: CompatFactoryExports['createFibonacciHeapClass'] = new Proxy(
   factories.createFibonacciHeapClass,
   {
     apply(target, receiver, args) {
@@ -2312,10 +2312,10 @@ const FibonacciHeapDependencies: Pick<CompatFactoryExports, 'createFibonacciHeap
 } = {
   largerDependencies,
   smallerDependencies,
-  createFibonacciHeapClass: mathjsCreateFibonacciHeapClass,
+  createFibonacciHeapClass: compatCreateFibonacciHeapClass,
 };
 
-const mathjsCreateSpaClass: CompatFactoryExports['createSpaClass'] = new Proxy(
+const compatCreateSpaClass: CompatFactoryExports['createSpaClass'] = new Proxy(
   factories.createSpaClass,
   {
     apply(target, receiver, args) {
@@ -2333,10 +2333,10 @@ const SpaDependencies: Pick<CompatFactoryExports, 'createSpaClass'> & {
   FibonacciHeapDependencies,
   addScalarDependencies,
   isZeroDependencies,
-  createSpaClass: mathjsCreateSpaClass,
+  createSpaClass: compatCreateSpaClass,
 };
 
-const mathjsCreateQr: CompatFactoryExports['createQr'] = factories.createQr;
+const compatCreateQr: CompatFactoryExports['createQr'] = factories.createQr;
 const qrDependencies: UnaryBundle<'createQr'> & {
   addScalarDependencies: typeof addScalarDependencies;
   complexDependencies: typeof complexDependencies;
@@ -2366,10 +2366,10 @@ const qrDependencies: UnaryBundle<'createQr'> & {
   typedDependencies,
   unaryMinusDependencies,
   zerosDependencies,
-  createQr: mathjsCreateQr,
+  createQr: compatCreateQr,
 };
 
-const mathjsCreateLup: CompatFactoryExports['createLup'] = factories.createLup;
+const compatCreateLup: CompatFactoryExports['createLup'] = factories.createLup;
 const lupDependencies: UnaryBundle<'createLup'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SpaDependencies: typeof SpaDependencies;
@@ -2397,7 +2397,7 @@ const lupDependencies: UnaryBundle<'createLup'> & {
   subtractScalarDependencies,
   typedDependencies,
   unaryMinusDependencies,
-  createLup: mathjsCreateLup,
+  createLup: compatCreateLup,
 };
 
 function withUndefinedExtremumError<
@@ -2416,7 +2416,7 @@ function withUndefinedExtremumError<
   });
 }
 
-const mathjsCreateMax: CompatFactoryExports['createMax'] =
+const compatCreateMax: CompatFactoryExports['createMax'] =
   /* #__PURE__ */ withUndefinedExtremumError(factories.createMax, 'max');
 const maxDependencies: Pick<CompatFactoryExports, 'createMax'> & {
   isNaNDependencies: typeof isNaNDependencies;
@@ -2428,10 +2428,10 @@ const maxDependencies: Pick<CompatFactoryExports, 'createMax'> & {
   largerDependencies,
   numericDependencies,
   typedDependencies,
-  createMax: mathjsCreateMax,
+  createMax: compatCreateMax,
 };
 
-const mathjsCreateMin: CompatFactoryExports['createMin'] =
+const compatCreateMin: CompatFactoryExports['createMin'] =
   /* #__PURE__ */ withUndefinedExtremumError(factories.createMin, 'min');
 const minDependencies: Pick<CompatFactoryExports, 'createMin'> & {
   isNaNDependencies: typeof isNaNDependencies;
@@ -2443,10 +2443,10 @@ const minDependencies: Pick<CompatFactoryExports, 'createMin'> & {
   numericDependencies,
   smallerDependencies,
   typedDependencies,
-  createMin: mathjsCreateMin,
+  createMin: compatCreateMin,
 };
 
-const mathjsCreateCumSum: CompatFactoryExports['createCumSum'] = factories.createCumSum;
+const compatCreateCumSum: CompatFactoryExports['createCumSum'] = factories.createCumSum;
 const cumsumDependencies: Pick<CompatFactoryExports, 'createCumSum'> & {
   addDependencies: typeof addDependencies;
   typedDependencies: typeof typedDependencies;
@@ -2455,10 +2455,10 @@ const cumsumDependencies: Pick<CompatFactoryExports, 'createCumSum'> & {
   addDependencies,
   typedDependencies,
   unaryPlusDependencies,
-  createCumSum: mathjsCreateCumSum,
+  createCumSum: compatCreateCumSum,
 };
 
-const mathjsCreateSetSymDifference: CompatFactoryExports['createSetSymDifference'] =
+const compatCreateSetSymDifference: CompatFactoryExports['createSetSymDifference'] =
   factories.createSetSymDifference;
 const setSymDifferenceDependencies: Pick<CompatFactoryExports, 'createSetSymDifference'> & {
   IndexDependencies: typeof IndexDependencies;
@@ -2474,17 +2474,17 @@ const setSymDifferenceDependencies: Pick<CompatFactoryExports, 'createSetSymDiff
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetSymDifference: mathjsCreateSetSymDifference,
+  createSetSymDifference: compatCreateSetSymDifference,
 };
 
-const mathjsCreateSum: CompatFactoryExports['createSum'] =
+const compatCreateSum: CompatFactoryExports['createSum'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createSum);
 const sumDependencies: UnaryBundle<'createSum'> & {
   addDependencies: typeof addDependencies;
   numericDependencies: typeof numericDependencies;
-} = { addDependencies, numericDependencies, typedDependencies, createSum: mathjsCreateSum };
+} = { addDependencies, numericDependencies, typedDependencies, createSum: compatCreateSum };
 
-const mathjsCreateProd: CompatFactoryExports['createProd'] =
+const compatCreateProd: CompatFactoryExports['createProd'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createProd);
 const prodDependencies: UnaryBundle<'createProd'> & {
   multiplyScalarDependencies: typeof multiplyScalarDependencies;
@@ -2493,16 +2493,16 @@ const prodDependencies: UnaryBundle<'createProd'> & {
   multiplyScalarDependencies,
   numericDependencies,
   typedDependencies,
-  createProd: mathjsCreateProd,
+  createProd: compatCreateProd,
 };
 
-const mathjsCreateCount: CompatFactoryExports['createCount'] = factories.createCount;
+const compatCreateCount: CompatFactoryExports['createCount'] = factories.createCount;
 const countDependencies: UnaryBundle<'createCount'> & {
   prodDependencies: typeof prodDependencies;
   sizeDependencies: typeof sizeDependencies;
-} = { prodDependencies, sizeDependencies, typedDependencies, createCount: mathjsCreateCount };
+} = { prodDependencies, sizeDependencies, typedDependencies, createCount: compatCreateCount };
 
-const mathjsCreateMultiply: CompatFactoryExports['createMultiply'] =
+const compatCreateMultiply: CompatFactoryExports['createMultiply'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createMultiply);
 const multiplyDependencies: UnaryBundle<'createMultiply'> & {
   addScalarDependencies: typeof addScalarDependencies;
@@ -2517,10 +2517,10 @@ const multiplyDependencies: UnaryBundle<'createMultiply'> & {
   matrixDependencies,
   multiplyScalarDependencies,
   typedDependencies,
-  createMultiply: mathjsCreateMultiply,
+  createMultiply: compatCreateMultiply,
 };
 
-const mathjsCreateDet: CompatFactoryExports['createDet'] = /* #__PURE__ */ projectFactory(
+const compatCreateDet: CompatFactoryExports['createDet'] = /* #__PURE__ */ projectFactory(
   scopedDet
 ) as CompatFactoryExports['createDet'];
 const detDependencies: UnaryBundle<'createDet'> & {
@@ -2538,10 +2538,10 @@ const detDependencies: UnaryBundle<'createDet'> & {
   subtractScalarDependencies,
   typedDependencies,
   unaryMinusDependencies,
-  createDet: mathjsCreateDet,
+  createDet: compatCreateDet,
 };
 
-const mathjsCreateInv: CompatFactoryExports['createInv'] = factories.createInv;
+const compatCreateInv: CompatFactoryExports['createInv'] = factories.createInv;
 const invDependencies: UnaryBundle<'createInv'> & {
   absDependencies: typeof absDependencies;
   addScalarDependencies: typeof addScalarDependencies;
@@ -2561,10 +2561,10 @@ const invDependencies: UnaryBundle<'createInv'> & {
   multiplyDependencies,
   typedDependencies,
   unaryMinusDependencies,
-  createInv: mathjsCreateInv,
+  createInv: compatCreateInv,
 };
 
-const mathjsCreatePow: CompatFactoryExports['createPow'] = factories.createPow;
+const compatCreatePow: CompatFactoryExports['createPow'] = factories.createPow;
 const powDependencies: UnaryBundle<'createPow'> & {
   ComplexDependencies: typeof ComplexDependencies;
   fractionDependencies: typeof fractionDependencies;
@@ -2582,10 +2582,10 @@ const powDependencies: UnaryBundle<'createPow'> & {
   multiplyDependencies,
   numberDependencies,
   typedDependencies,
-  createPow: mathjsCreatePow,
+  createPow: compatCreatePow,
 };
 
-const mathjsCreateCross: CompatFactoryExports['createCross'] = factories.createCross;
+const compatCreateCross: CompatFactoryExports['createCross'] = factories.createCross;
 const crossDependencies: UnaryBundle<'createCross'> & {
   matrixDependencies: typeof matrixDependencies;
   multiplyDependencies: typeof multiplyDependencies;
@@ -2595,10 +2595,10 @@ const crossDependencies: UnaryBundle<'createCross'> & {
   multiplyDependencies,
   subtractDependencies,
   typedDependencies,
-  createCross: mathjsCreateCross,
+  createCross: compatCreateCross,
 };
 
-const mathjsCreateDotPow: CompatFactoryExports['createDotPow'] = factories.createDotPow;
+const compatCreateDotPow: CompatFactoryExports['createDotPow'] = factories.createDotPow;
 const dotPowDependencies: UnaryBundle<'createDotPow'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
@@ -2610,10 +2610,10 @@ const dotPowDependencies: UnaryBundle<'createDotPow'> & {
   matrixDependencies,
   powDependencies,
   typedDependencies,
-  createDotPow: mathjsCreateDotPow,
+  createDotPow: compatCreateDotPow,
 };
 
-const mathjsCreateSlu: CompatFactoryExports['createSlu'] = factories.createSlu;
+const compatCreateSlu: CompatFactoryExports['createSlu'] = factories.createSlu;
 const sluDependencies: UnaryBundle<'createSlu'> & {
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
   absDependencies: typeof absDependencies;
@@ -2635,10 +2635,10 @@ const sluDependencies: UnaryBundle<'createSlu'> & {
   subtractDependencies,
   transposeDependencies,
   typedDependencies,
-  createSlu: mathjsCreateSlu,
+  createSlu: compatCreateSlu,
 };
 
-const mathjsCreateUnitClass: CompatFactoryExports['createUnitClass'] = factories.createUnitClass;
+const compatCreateUnitClass: CompatFactoryExports['createUnitClass'] = factories.createUnitClass;
 const UnitDependencies: Pick<CompatFactoryExports, 'createUnitClass'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   ComplexDependencies: typeof ComplexDependencies;
@@ -2671,10 +2671,10 @@ const UnitDependencies: Pick<CompatFactoryExports, 'createUnitClass'> & {
   powDependencies,
   roundDependencies,
   subtractScalarDependencies,
-  createUnitClass: mathjsCreateUnitClass,
+  createUnitClass: compatCreateUnitClass,
 };
 
-const mathjsCreateUnitFunction: CompatFactoryExports['createUnitFunction'] =
+const compatCreateUnitFunction: CompatFactoryExports['createUnitFunction'] =
   factories.createUnitFunction;
 const unitDependencies: Pick<CompatFactoryExports, 'createUnitFunction'> & {
   UnitDependencies: typeof UnitDependencies;
@@ -2682,20 +2682,20 @@ const unitDependencies: Pick<CompatFactoryExports, 'createUnitFunction'> & {
 } = {
   UnitDependencies,
   typedDependencies,
-  createUnitFunction: mathjsCreateUnitFunction,
+  createUnitFunction: compatCreateUnitFunction,
 };
 
-const mathjsCreateCreateUnit: CompatFactoryExports['createCreateUnit'] = factories.createCreateUnit;
+const compatCreateCreateUnit: CompatFactoryExports['createCreateUnit'] = factories.createCreateUnit;
 const createUnitDependencies: Pick<CompatFactoryExports, 'createCreateUnit'> & {
   UnitDependencies: typeof UnitDependencies;
   typedDependencies: typeof typedDependencies;
 } = {
   UnitDependencies,
   typedDependencies,
-  createCreateUnit: mathjsCreateCreateUnit,
+  createCreateUnit: compatCreateCreateUnit,
 };
 
-const mathjsCreateSymbolNode: CompatFactoryExports['createSymbolNode'] =
+const compatCreateSymbolNode: CompatFactoryExports['createSymbolNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createSymbolNode, ['math', '?Unit', 'Node']);
 const SymbolNodeDependencies: Pick<CompatFactoryExports, 'createSymbolNode'> & {
   UnitDependencies: typeof UnitDependencies;
@@ -2703,10 +2703,10 @@ const SymbolNodeDependencies: Pick<CompatFactoryExports, 'createSymbolNode'> & {
 } = {
   UnitDependencies,
   NodeDependencies,
-  createSymbolNode: mathjsCreateSymbolNode,
+  createSymbolNode: compatCreateSymbolNode,
 };
 
-const mathjsCreateFunctionNode: CompatFactoryExports['createFunctionNode'] =
+const compatCreateFunctionNode: CompatFactoryExports['createFunctionNode'] =
   /* #__PURE__ */ strictExpressionFactory(
     factories.createFunctionNode,
     ['math', 'Node', 'SymbolNode'],
@@ -2718,10 +2718,10 @@ const FunctionNodeDependencies: Pick<CompatFactoryExports, 'createFunctionNode'>
 } = {
   NodeDependencies,
   SymbolNodeDependencies,
-  createFunctionNode: mathjsCreateFunctionNode,
+  createFunctionNode: compatCreateFunctionNode,
 };
 
-const mathjsCreateAssignmentNode: CompatFactoryExports['createAssignmentNode'] =
+const compatCreateAssignmentNode: CompatFactoryExports['createAssignmentNode'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createAssignmentNode, [
     'subset',
     '?matrix',
@@ -2735,10 +2735,10 @@ const AssignmentNodeDependencies: Pick<CompatFactoryExports, 'createAssignmentNo
   matrixDependencies,
   NodeDependencies,
   subsetDependencies,
-  createAssignmentNode: mathjsCreateAssignmentNode,
+  createAssignmentNode: compatCreateAssignmentNode,
 };
 
-const mathjsCreateParse: CompatFactoryExports['createParse'] = /* #__PURE__ */ factory(
+const compatCreateParse: CompatFactoryExports['createParse'] = /* #__PURE__ */ factory(
   'parse',
   diagnosticDependencies(factories.createParse, factories.createParse.dependencies) ??
     factories.createParse.dependencies,
@@ -2796,18 +2796,18 @@ const parseDependencies: Pick<CompatFactoryExports, 'createParse'> & {
   SymbolNodeDependencies,
   numericDependencies,
   typedDependencies,
-  createParse: mathjsCreateParse,
+  createParse: compatCreateParse,
 };
 
-const mathjsCreateCompile: CompatFactoryExports['createCompile'] = factories.createCompile;
+const compatCreateCompile: CompatFactoryExports['createCompile'] = factories.createCompile;
 const compileDependencies: UnaryBundle<'createCompile'> & {
   parseDependencies: typeof parseDependencies;
-} = { parseDependencies, typedDependencies, createCompile: mathjsCreateCompile };
+} = { parseDependencies, typedDependencies, createCompile: compatCreateCompile };
 
-const mathjsCreateEvaluate: CompatFactoryExports['createEvaluate'] = factories.createEvaluate;
+const compatCreateEvaluate: CompatFactoryExports['createEvaluate'] = factories.createEvaluate;
 const evaluateDependencies: UnaryBundle<'createEvaluate'> & {
   parseDependencies: typeof parseDependencies;
-} = { parseDependencies, typedDependencies, createEvaluate: mathjsCreateEvaluate };
+} = { parseDependencies, typedDependencies, createEvaluate: compatCreateEvaluate };
 
 const selectedCreateAtomicMass: CompatFactoryExports['createAtomicMass'] =
   factories.createAtomicMass;
@@ -3216,7 +3216,7 @@ const wienDisplacementDependencies: PhysicalConstantBundle<'createWienDisplaceme
   createWienDisplacement: selectedCreateWienDisplacement,
 };
 
-const mathjsCreateLeafCount: CompatFactoryExports['createLeafCount'] = /* #__PURE__ */ new Proxy(
+const compatCreateLeafCount: CompatFactoryExports['createLeafCount'] = /* #__PURE__ */ new Proxy(
   factories.createLeafCount,
   {
     apply(target, receiver, [scope]) {
@@ -3238,10 +3238,10 @@ const leafCountDependencies: UnaryBundle<'createLeafCount'> & {
 } = {
   parseDependencies,
   typedDependencies,
-  createLeafCount: mathjsCreateLeafCount,
+  createLeafCount: compatCreateLeafCount,
 };
 
-const mathjsCreatePinv: CompatFactoryExports['createPinv'] = factories.createPinv;
+const compatCreatePinv: CompatFactoryExports['createPinv'] = factories.createPinv;
 const pinvDependencies: UnaryBundle<'createPinv'> & {
   ComplexDependencies: typeof ComplexDependencies;
   addDependencies: typeof addDependencies;
@@ -3267,10 +3267,10 @@ const pinvDependencies: UnaryBundle<'createPinv'> & {
   matrixDependencies,
   multiplyDependencies,
   typedDependencies,
-  createPinv: mathjsCreatePinv,
+  createPinv: compatCreatePinv,
 };
 
-const mathjsCreateZpk2tf: CompatFactoryExports['createZpk2tf'] =
+const compatCreateZpk2tf: CompatFactoryExports['createZpk2tf'] =
   /* #__PURE__ */ compatSignalFactory('zpk2tf', factories.createZpk2tf);
 const zpk2tfDependencies: UnaryBundle<'createZpk2tf'> & {
   ComplexDependencies: typeof ComplexDependencies;
@@ -3283,36 +3283,36 @@ const zpk2tfDependencies: UnaryBundle<'createZpk2tf'> & {
   multiplyDependencies,
   numberDependencies,
   typedDependencies,
-  createZpk2tf: mathjsCreateZpk2tf,
+  createZpk2tf: compatCreateZpk2tf,
 };
 
-const mathjsCreateTo: CompatFactoryExports['createTo'] = factories.createTo;
+const compatCreateTo: CompatFactoryExports['createTo'] = factories.createTo;
 const toDependencies: UnaryBundle<'createTo'> & {
   matrixDependencies: typeof matrixDependencies;
 } = {
   matrixDependencies,
   typedDependencies,
-  createTo: mathjsCreateTo,
+  createTo: compatCreateTo,
 };
 
-const mathjsCreateToBest: CompatFactoryExports['createToBest'] = factories.createToBest;
+const compatCreateToBest: CompatFactoryExports['createToBest'] = factories.createToBest;
 const toBestDependencies: UnaryBundle<'createToBest'> = {
   typedDependencies,
-  createToBest: mathjsCreateToBest,
+  createToBest: compatCreateToBest,
 };
 
-const mathjsCreateSplitUnit: CompatFactoryExports['createSplitUnit'] = factories.createSplitUnit;
+const compatCreateSplitUnit: CompatFactoryExports['createSplitUnit'] = factories.createSplitUnit;
 const splitUnitDependencies: UnaryBundle<'createSplitUnit'> = {
   typedDependencies,
-  createSplitUnit: mathjsCreateSplitUnit,
+  createSplitUnit: compatCreateSplitUnit,
 };
 
-const mathjsCreateSparse: CompatFactoryExports['createSparse'] = factories.createSparse;
+const compatCreateSparse: CompatFactoryExports['createSparse'] = factories.createSparse;
 const sparseDependencies: UnaryBundle<'createSparse'> & {
   SparseMatrixDependencies: typeof SparseMatrixDependencies;
-} = { SparseMatrixDependencies, typedDependencies, createSparse: mathjsCreateSparse };
+} = { SparseMatrixDependencies, typedDependencies, createSparse: compatCreateSparse };
 
-const mathjsCreateIntersect: CompatFactoryExports['createIntersect'] = factories.createIntersect;
+const compatCreateIntersect: CompatFactoryExports['createIntersect'] = factories.createIntersect;
 const intersectDependencies: UnaryBundle<'createIntersect'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
@@ -3342,10 +3342,10 @@ const intersectDependencies: UnaryBundle<'createIntersect'> & {
   smallerDependencies,
   subtractDependencies,
   typedDependencies,
-  createIntersect: mathjsCreateIntersect,
+  createIntersect: compatCreateIntersect,
 };
 
-const mathjsCreateResolve: CompatFactoryExports['createResolve'] = factories.createResolve;
+const compatCreateResolve: CompatFactoryExports['createResolve'] = factories.createResolve;
 const resolveDependencies: UnaryBundle<'createResolve'> & {
   ConstantNodeDependencies: typeof ConstantNodeDependencies;
   FunctionNodeDependencies: typeof FunctionNodeDependencies;
@@ -3359,10 +3359,10 @@ const resolveDependencies: UnaryBundle<'createResolve'> & {
   ParenthesisNodeDependencies,
   parseDependencies,
   typedDependencies,
-  createResolve: mathjsCreateResolve,
+  createResolve: compatCreateResolve,
 };
 
-const mathjsCreateSetUnion: CompatFactoryExports['createSetUnion'] = factories.createSetUnion;
+const compatCreateSetUnion: CompatFactoryExports['createSetUnion'] = factories.createSetUnion;
 const setUnionDependencies: UnaryBundle<'createSetUnion'> & {
   IndexDependencies: typeof IndexDependencies;
   concatDependencies: typeof concatDependencies;
@@ -3378,10 +3378,10 @@ const setUnionDependencies: UnaryBundle<'createSetUnion'> & {
   sizeDependencies,
   subsetDependencies,
   typedDependencies,
-  createSetUnion: mathjsCreateSetUnion,
+  createSetUnion: compatCreateSetUnion,
 };
 
-const mathjsCreateDivide: CompatFactoryExports['createDivide'] = factories.createDivide;
+const compatCreateDivide: CompatFactoryExports['createDivide'] = factories.createDivide;
 const divideDependencies: UnaryBundle<'createDivide'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -3395,10 +3395,10 @@ const divideDependencies: UnaryBundle<'createDivide'> & {
   matrixDependencies,
   multiplyDependencies,
   typedDependencies,
-  createDivide: mathjsCreateDivide,
+  createDivide: compatCreateDivide,
 };
 
-const mathjsCreateMean: CompatFactoryExports['createMean'] = factories.createMean;
+const compatCreateMean: CompatFactoryExports['createMean'] = factories.createMean;
 const meanDependencies: UnaryBundle<'createMean'> & {
   addDependencies: typeof addDependencies;
   divideDependencies: typeof divideDependencies;
@@ -3406,11 +3406,11 @@ const meanDependencies: UnaryBundle<'createMean'> & {
   addDependencies,
   divideDependencies,
   typedDependencies,
-  createMean: mathjsCreateMean,
+  createMean: compatCreateMean,
 };
 
 const nativePolynomialRootFactory = factories.createPolynomialRoot;
-const mathjsCreatePolynomialRoot: CompatFactoryExports['createPolynomialRoot'] =
+const compatCreatePolynomialRoot: CompatFactoryExports['createPolynomialRoot'] =
   /* #__PURE__ */ factory(
     nativePolynomialRootFactory.fn,
     nativePolynomialRootFactory.dependencies,
@@ -3418,11 +3418,11 @@ const mathjsCreatePolynomialRoot: CompatFactoryExports['createPolynomialRoot'] =
       function Complex(re: number | string, im?: number): CompatComplexBase {
         return typeof re === 'string' ? CompatComplexBase.parse(re) : new CompatComplexBase(re, im);
       }
-      const typed = createMathjsRegistry({
+      const typed = createCompatRegistry({
         BigNumber,
         Complex,
         DenseMatrix,
-        Fraction: mathjsFractionClass,
+        Fraction: compatFractionClass,
       });
       return nativePolynomialRootFactory({ ...scope, typed });
     }
@@ -3454,21 +3454,21 @@ const polynomialRootDependencies: UnaryBundle<'createPolynomialRoot'> & {
   typeOfDependencies,
   typedDependencies,
   unaryMinusDependencies,
-  createPolynomialRoot: mathjsCreatePolynomialRoot,
+  createPolynomialRoot: compatCreatePolynomialRoot,
 };
 
-const mathjsCreateCombinations: CompatFactoryExports['createCombinations'] =
+const compatCreateCombinations: CompatFactoryExports['createCombinations'] =
   factories.createCombinations;
 const combinationsDependencies: UnaryBundle<'createCombinations'> = {
   typedDependencies,
-  createCombinations: mathjsCreateCombinations,
+  createCombinations: compatCreateCombinations,
 };
 
-const mathjsCreateCombinationsWithRep: CompatFactoryExports['createCombinationsWithRep'] =
+const compatCreateCombinationsWithRep: CompatFactoryExports['createCombinationsWithRep'] =
   factories.createCombinationsWithRep;
 const combinationsWithRepDependencies: UnaryBundle<'createCombinationsWithRep'> = {
   typedDependencies,
-  createCombinationsWithRep: mathjsCreateCombinationsWithRep,
+  createCombinationsWithRep: compatCreateCombinationsWithRep,
 };
 
 type FractionPartFactoryDependencies = {
@@ -3487,7 +3487,7 @@ function compatFractionPart(
       try {
         return Reflect.apply(target, receiver, args);
       } catch (error) {
-        throw toMathjsTypedError(error, target, args, () => undefined);
+        throw toCompatTypedError(error, target, args, () => undefined);
       }
     },
   });
@@ -3532,28 +3532,28 @@ const createReplacer: ConstructorFactory<typeof replacer> = /* #__PURE__ */ fact
 );
 const replacerDependencies: { createReplacer: typeof createReplacer } = { createReplacer };
 
-const mathjsCreateMapTransform: CompatFactoryExports['createMapTransform'] =
+const compatCreateMapTransform: CompatFactoryExports['createMapTransform'] =
   factories.createMapTransform;
 const mapTransformDependencies: UnaryBundle<'createMapTransform'> = {
   typedDependencies,
-  createMapTransform: mathjsCreateMapTransform,
+  createMapTransform: compatCreateMapTransform,
 };
 
-const mathjsCreateFilterTransform: CompatFactoryExports['createFilterTransform'] =
+const compatCreateFilterTransform: CompatFactoryExports['createFilterTransform'] =
   factories.createFilterTransform;
 const filterTransformDependencies: UnaryBundle<'createFilterTransform'> = {
   typedDependencies,
-  createFilterTransform: mathjsCreateFilterTransform,
+  createFilterTransform: compatCreateFilterTransform,
 };
 
-const mathjsCreateForEachTransform: CompatFactoryExports['createForEachTransform'] =
+const compatCreateForEachTransform: CompatFactoryExports['createForEachTransform'] =
   factories.createForEachTransform;
 const forEachTransformDependencies: UnaryBundle<'createForEachTransform'> = {
   typedDependencies,
-  createForEachTransform: mathjsCreateForEachTransform,
+  createForEachTransform: compatCreateForEachTransform,
 };
 
-const mathjsCreateMinTransform: CompatFactoryExports['createMinTransform'] =
+const compatCreateMinTransform: CompatFactoryExports['createMinTransform'] =
   factories.createMinTransform;
 const minTransformDependencies: UnaryBundle<'createMinTransform'> & {
   isNaNDependencies: typeof isNaNDependencies;
@@ -3564,10 +3564,10 @@ const minTransformDependencies: UnaryBundle<'createMinTransform'> & {
   numericDependencies,
   smallerDependencies,
   typedDependencies,
-  createMinTransform: mathjsCreateMinTransform,
+  createMinTransform: compatCreateMinTransform,
 };
 
-const mathjsCreateMaxTransform: CompatFactoryExports['createMaxTransform'] =
+const compatCreateMaxTransform: CompatFactoryExports['createMaxTransform'] =
   factories.createMaxTransform;
 const maxTransformDependencies: UnaryBundle<'createMaxTransform'> & {
   isNaNDependencies: typeof isNaNDependencies;
@@ -3578,10 +3578,10 @@ const maxTransformDependencies: UnaryBundle<'createMaxTransform'> & {
   largerDependencies,
   numericDependencies,
   typedDependencies,
-  createMaxTransform: mathjsCreateMaxTransform,
+  createMaxTransform: compatCreateMaxTransform,
 };
 
-const mathjsCreateSumTransform: CompatFactoryExports['createSumTransform'] =
+const compatCreateSumTransform: CompatFactoryExports['createSumTransform'] =
   factories.createSumTransform;
 const sumTransformDependencies: UnaryBundle<'createSumTransform'> & {
   addDependencies: typeof addDependencies;
@@ -3590,10 +3590,10 @@ const sumTransformDependencies: UnaryBundle<'createSumTransform'> & {
   addDependencies,
   numericDependencies,
   typedDependencies,
-  createSumTransform: mathjsCreateSumTransform,
+  createSumTransform: compatCreateSumTransform,
 };
 
-const mathjsCreateCumSumTransform: CompatFactoryExports['createCumSumTransform'] =
+const compatCreateCumSumTransform: CompatFactoryExports['createCumSumTransform'] =
   factories.createCumSumTransform;
 const cumsumTransformDependencies: UnaryBundle<'createCumSumTransform'> & {
   addDependencies: typeof addDependencies;
@@ -3602,20 +3602,20 @@ const cumsumTransformDependencies: UnaryBundle<'createCumSumTransform'> & {
   addDependencies,
   typedDependencies,
   unaryPlusDependencies,
-  createCumSumTransform: mathjsCreateCumSumTransform,
+  createCumSumTransform: compatCreateCumSumTransform,
 };
 
-const mathjsCreateMapSlicesTransform: CompatFactoryExports['createMapSlicesTransform'] =
+const compatCreateMapSlicesTransform: CompatFactoryExports['createMapSlicesTransform'] =
   factories.createMapSlicesTransform;
 const mapSlicesTransformDependencies: UnaryBundle<'createMapSlicesTransform'> & {
   isIntegerDependencies: typeof isIntegerDependencies;
 } = {
   isIntegerDependencies,
   typedDependencies,
-  createMapSlicesTransform: mathjsCreateMapSlicesTransform,
+  createMapSlicesTransform: compatCreateMapSlicesTransform,
 };
 
-const mathjsCreateMeanTransform: CompatFactoryExports['createMeanTransform'] =
+const compatCreateMeanTransform: CompatFactoryExports['createMeanTransform'] =
   factories.createMeanTransform;
 const meanTransformDependencies: UnaryBundle<'createMeanTransform'> & {
   addDependencies: typeof addDependencies;
@@ -3624,10 +3624,10 @@ const meanTransformDependencies: UnaryBundle<'createMeanTransform'> & {
   addDependencies,
   divideDependencies,
   typedDependencies,
-  createMeanTransform: mathjsCreateMeanTransform,
+  createMeanTransform: compatCreateMeanTransform,
 };
 
-const mathjsCreateOrTransform: CompatFactoryExports['createOrTransform'] =
+const compatCreateOrTransform: CompatFactoryExports['createOrTransform'] =
   factories.createOrTransform;
 const orTransformDependencies: UnaryBundle<'createOrTransform'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -3640,10 +3640,10 @@ const orTransformDependencies: UnaryBundle<'createOrTransform'> & {
   equalScalarDependencies,
   matrixDependencies,
   typedDependencies,
-  createOrTransform: mathjsCreateOrTransform,
+  createOrTransform: compatCreateOrTransform,
 };
 
-const mathjsCreateBitOrTransform: CompatFactoryExports['createBitOrTransform'] =
+const compatCreateBitOrTransform: CompatFactoryExports['createBitOrTransform'] =
   factories.createBitOrTransform;
 const bitOrTransformDependencies: UnaryBundle<'createBitOrTransform'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -3656,10 +3656,10 @@ const bitOrTransformDependencies: UnaryBundle<'createBitOrTransform'> & {
   equalScalarDependencies,
   matrixDependencies,
   typedDependencies,
-  createBitOrTransform: mathjsCreateBitOrTransform,
+  createBitOrTransform: compatCreateBitOrTransform,
 };
 
-const mathjsCreateNullishTransform: CompatFactoryExports['createNullishTransform'] =
+const compatCreateNullishTransform: CompatFactoryExports['createNullishTransform'] =
   factories.createNullishTransform;
 const nullishTransformDependencies: UnaryBundle<'createNullishTransform'> & {
   deepEqualDependencies: typeof deepEqualDependencies;
@@ -3672,10 +3672,10 @@ const nullishTransformDependencies: UnaryBundle<'createNullishTransform'> & {
   matrixDependencies,
   sizeDependencies,
   typedDependencies,
-  createNullishTransform: mathjsCreateNullishTransform,
+  createNullishTransform: compatCreateNullishTransform,
 };
 
-const mathjsCreateColumnTransform: CompatFactoryExports['createColumnTransform'] =
+const compatCreateColumnTransform: CompatFactoryExports['createColumnTransform'] =
   factories.createColumnTransform;
 const columnTransformDependencies: UnaryBundle<'createColumnTransform'> & {
   IndexDependencies: typeof IndexDependencies;
@@ -3686,10 +3686,10 @@ const columnTransformDependencies: UnaryBundle<'createColumnTransform'> & {
   matrixDependencies,
   rangeDependencies,
   typedDependencies,
-  createColumnTransform: mathjsCreateColumnTransform,
+  createColumnTransform: compatCreateColumnTransform,
 };
 
-const mathjsCreateRowTransform: CompatFactoryExports['createRowTransform'] =
+const compatCreateRowTransform: CompatFactoryExports['createRowTransform'] =
   factories.createRowTransform;
 const rowTransformDependencies: UnaryBundle<'createRowTransform'> & {
   IndexDependencies: typeof IndexDependencies;
@@ -3700,10 +3700,10 @@ const rowTransformDependencies: UnaryBundle<'createRowTransform'> & {
   matrixDependencies,
   rangeDependencies,
   typedDependencies,
-  createRowTransform: mathjsCreateRowTransform,
+  createRowTransform: compatCreateRowTransform,
 };
 
-const mathjsCreateConcatTransform: CompatFactoryExports['createConcatTransform'] =
+const compatCreateConcatTransform: CompatFactoryExports['createConcatTransform'] =
   factories.createConcatTransform;
 const concatTransformDependencies: UnaryBundle<'createConcatTransform'> & {
   isIntegerDependencies: typeof isIntegerDependencies;
@@ -3712,10 +3712,10 @@ const concatTransformDependencies: UnaryBundle<'createConcatTransform'> & {
   isIntegerDependencies,
   matrixDependencies,
   typedDependencies,
-  createConcatTransform: mathjsCreateConcatTransform,
+  createConcatTransform: compatCreateConcatTransform,
 };
 
-const mathjsCreateAndTransform: CompatFactoryExports['createAndTransform'] =
+const compatCreateAndTransform: CompatFactoryExports['createAndTransform'] =
   factories.createAndTransform;
 const andTransformDependencies: UnaryBundle<'createAndTransform'> & {
   addDependencies: typeof addDependencies;
@@ -3734,10 +3734,10 @@ const andTransformDependencies: UnaryBundle<'createAndTransform'> & {
   notDependencies,
   typedDependencies,
   zerosDependencies,
-  createAndTransform: mathjsCreateAndTransform,
+  createAndTransform: compatCreateAndTransform,
 };
 
-const mathjsCreateBitAndTransform: CompatFactoryExports['createBitAndTransform'] =
+const compatCreateBitAndTransform: CompatFactoryExports['createBitAndTransform'] =
   factories.createBitAndTransform;
 const bitAndTransformDependencies: UnaryBundle<'createBitAndTransform'> & {
   addDependencies: typeof addDependencies;
@@ -3756,10 +3756,10 @@ const bitAndTransformDependencies: UnaryBundle<'createBitAndTransform'> & {
   notDependencies,
   typedDependencies,
   zerosDependencies,
-  createBitAndTransform: mathjsCreateBitAndTransform,
+  createBitAndTransform: compatCreateBitAndTransform,
 };
 
-const mathjsCreateDiffTransform: CompatFactoryExports['createDiffTransform'] =
+const compatCreateDiffTransform: CompatFactoryExports['createDiffTransform'] =
   factories.createDiffTransform;
 const diffTransformDependencies: UnaryBundle<'createDiffTransform'> & {
   bignumberDependencies: typeof bignumberDependencies;
@@ -3772,10 +3772,10 @@ const diffTransformDependencies: UnaryBundle<'createDiffTransform'> & {
   numberDependencies,
   subtractDependencies,
   typedDependencies,
-  createDiffTransform: mathjsCreateDiffTransform,
+  createDiffTransform: compatCreateDiffTransform,
 };
 
-const mathjsCreateSubsetTransform: CompatFactoryExports['createSubsetTransform'] =
+const compatCreateSubsetTransform: CompatFactoryExports['createSubsetTransform'] =
   factories.createSubsetTransform;
 const subsetTransformDependencies: UnaryBundle<'createSubsetTransform'> & {
   addDependencies: typeof addDependencies;
@@ -3786,10 +3786,10 @@ const subsetTransformDependencies: UnaryBundle<'createSubsetTransform'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createSubsetTransform: mathjsCreateSubsetTransform,
+  createSubsetTransform: compatCreateSubsetTransform,
 };
 
-const mathjsCreatePrintTransform: CompatFactoryExports['createPrintTransform'] =
+const compatCreatePrintTransform: CompatFactoryExports['createPrintTransform'] =
   factories.createPrintTransform;
 const printTransformDependencies: UnaryBundle<'createPrintTransform'> & {
   addDependencies: typeof addDependencies;
@@ -3800,10 +3800,10 @@ const printTransformDependencies: UnaryBundle<'createPrintTransform'> & {
   matrixDependencies,
   typedDependencies,
   zerosDependencies,
-  createPrintTransform: mathjsCreatePrintTransform,
+  createPrintTransform: compatCreatePrintTransform,
 };
 
-const mathjsCreateRangeTransform: CompatFactoryExports['createRangeTransform'] =
+const compatCreateRangeTransform: CompatFactoryExports['createRangeTransform'] =
   factories.createRangeTransform;
 const rangeTransformDependencies: UnaryBundle<'createRangeTransform'> & {
   bignumberDependencies: typeof bignumberDependencies;
@@ -3828,21 +3828,21 @@ const rangeTransformDependencies: UnaryBundle<'createRangeTransform'> & {
   smallerDependencies,
   smallerEqDependencies,
   typedDependencies,
-  createRangeTransform: mathjsCreateRangeTransform,
+  createRangeTransform: compatCreateRangeTransform,
 };
 
-const mathjsCreateIndexTransform: CompatFactoryExports['createIndexTransform'] =
+const compatCreateIndexTransform: CompatFactoryExports['createIndexTransform'] =
   factories.createIndexTransform;
-const indexTransformDependencies: { createIndexTransform: typeof mathjsCreateIndexTransform } & {
+const indexTransformDependencies: { createIndexTransform: typeof compatCreateIndexTransform } & {
   IndexDependencies: typeof IndexDependencies;
   getMatrixDataTypeDependencies: typeof getMatrixDataTypeDependencies;
 } = {
   IndexDependencies,
   getMatrixDataTypeDependencies,
-  createIndexTransform: mathjsCreateIndexTransform,
+  createIndexTransform: compatCreateIndexTransform,
 };
 
-const mathjsCreateFreqz: CompatFactoryExports['createFreqz'] = /* #__PURE__ */ compatSignalFactory(
+const compatCreateFreqz: CompatFactoryExports['createFreqz'] = /* #__PURE__ */ compatSignalFactory(
   'freqz',
   factories.createFreqz
 );
@@ -3859,10 +3859,10 @@ const freqzDependencies: UnaryBundle<'createFreqz'> & {
   matrixDependencies,
   multiplyDependencies,
   typedDependencies,
-  createFreqz: mathjsCreateFreqz,
+  createFreqz: compatCreateFreqz,
 };
 
-const mathjsCreateKldivergence: CompatFactoryExports['createKldivergence'] =
+const compatCreateKldivergence: CompatFactoryExports['createKldivergence'] =
   factories.createKldivergence;
 const kldivergenceDependencies: UnaryBundle<'createKldivergence'> & {
   divideDependencies: typeof divideDependencies;
@@ -3883,10 +3883,10 @@ const kldivergenceDependencies: UnaryBundle<'createKldivergence'> & {
   multiplyDependencies,
   sumDependencies,
   typedDependencies,
-  createKldivergence: mathjsCreateKldivergence,
+  createKldivergence: compatCreateKldivergence,
 };
 
-const mathjsCreateComposition: CompatFactoryExports['createComposition'] =
+const compatCreateComposition: CompatFactoryExports['createComposition'] =
   factories.createComposition;
 const compositionDependencies: UnaryBundle<'createComposition'> & {
   addScalarDependencies: typeof addScalarDependencies;
@@ -3903,10 +3903,10 @@ const compositionDependencies: UnaryBundle<'createComposition'> & {
   isPositiveDependencies,
   largerDependencies,
   typedDependencies,
-  createComposition: mathjsCreateComposition,
+  createComposition: compatCreateComposition,
 };
 
-const mathjsCreateParserClass: CompatFactoryExports['createParserClass'] = /* #__PURE__ */ factory(
+const compatCreateParserClass: CompatFactoryExports['createParserClass'] = /* #__PURE__ */ factory(
   factories.createParserClass.fn,
   factories.createParserClass.dependencies,
   (scope: Record<string, unknown>) =>
@@ -3919,20 +3919,20 @@ const ParserDependencies: Pick<CompatFactoryExports, 'createParserClass'> & {
 } = {
   evaluateDependencies,
   parseDependencies,
-  createParserClass: mathjsCreateParserClass,
+  createParserClass: compatCreateParserClass,
 };
 
-const mathjsCreateParser: CompatFactoryExports['createParser'] =
+const compatCreateParser: CompatFactoryExports['createParser'] =
   /* #__PURE__ */ strictExpressionFactory(factories.createParser, ['typed', 'Parser']);
 const parserDependencies: UnaryBundle<'createParser'> & {
   ParserDependencies: typeof ParserDependencies;
 } = {
   ParserDependencies,
   typedDependencies,
-  createParser: mathjsCreateParser,
+  createParser: compatCreateParser,
 };
 
-const mathjsCreateHelpClass = /* #__PURE__ */ factory(
+const compatCreateHelpClass = /* #__PURE__ */ factory(
   factories.createHelpClass.fn,
   factories.createHelpClass.dependencies,
   createCompatHelpClass,
@@ -3942,7 +3942,7 @@ const HelpDependencies: Pick<CompatFactoryExports, 'createHelpClass'> & {
   evaluateDependencies: typeof evaluateDependencies;
 } = {
   evaluateDependencies,
-  createHelpClass: mathjsCreateHelpClass,
+  createHelpClass: compatCreateHelpClass,
 };
 
 type HelpFactoryDependencies = {
@@ -3969,22 +3969,22 @@ const helpDependencies: {
   createHelp: typeof createHelp;
 } = { HelpDependencies, typedDependencies, createHelp };
 
-const mathjsCreateBigint: CompatFactoryExports['createBigint'] = factories.createBigint;
+const compatCreateBigint: CompatFactoryExports['createBigint'] = factories.createBigint;
 const bigintDependencies: UnaryBundle<'createBigint'> = {
   typedDependencies,
-  createBigint: mathjsCreateBigint,
+  createBigint: compatCreateBigint,
 };
 
-const mathjsCreateBoolean: CompatFactoryExports['createBoolean'] = factories.createBoolean;
+const compatCreateBoolean: CompatFactoryExports['createBoolean'] = factories.createBoolean;
 const booleanDependencies: UnaryBundle<'createBoolean'> = {
   typedDependencies,
-  createBoolean: mathjsCreateBoolean,
+  createBoolean: compatCreateBoolean,
 };
 
-const mathjsCreateString: CompatFactoryExports['createString'] = factories.createString;
+const compatCreateString: CompatFactoryExports['createString'] = factories.createString;
 const stringDependencies: UnaryBundle<'createString'> = {
   typedDependencies,
-  createString: mathjsCreateString,
+  createString: compatCreateString,
 };
 
 const createVersion: ConstructorFactory<string> = /* #__PURE__ */ factory(
@@ -4005,7 +4005,7 @@ const createReviver: ConstructorFactory<(_key: string, value: unknown) => unknow
   );
 const reviverDependencies: { createReviver: typeof createReviver } = { createReviver };
 
-const mathjsCreateSimplifyCore: CompatFactoryExports['createSimplifyCore'] =
+const compatCreateSimplifyCore: CompatFactoryExports['createSimplifyCore'] =
   factories.createSimplifyCore;
 const simplifyCoreDependencies: UnaryBundle<'createSimplifyCore'> & {
   AccessorNodeDependencies: typeof AccessorNodeDependencies;
@@ -4044,11 +4044,11 @@ const simplifyCoreDependencies: UnaryBundle<'createSimplifyCore'> & {
   powDependencies,
   subtractDependencies,
   typedDependencies,
-  createSimplifyCore: mathjsCreateSimplifyCore,
+  createSimplifyCore: compatCreateSimplifyCore,
 };
 
 // #1790: the mathjs factory writes a negative Fraction as mathjs does under a BigNumber config.
-const mathjsCreateSimplifyConstant: CompatFactoryExports['createSimplifyConstant'] =
+const compatCreateSimplifyConstant: CompatFactoryExports['createSimplifyConstant'] =
   factories.createReferenceSimplifyConstant;
 const simplifyConstantDependencies: UnaryBundle<'createSimplifyConstant'> & {
   bignumberDependencies: typeof bignumberDependencies;
@@ -4077,11 +4077,11 @@ const simplifyConstantDependencies: UnaryBundle<'createSimplifyConstant'> & {
   isBoundedDependencies,
   matrixDependencies,
   typedDependencies,
-  createSimplifyConstant: mathjsCreateSimplifyConstant,
+  createSimplifyConstant: compatCreateSimplifyConstant,
 };
 
 // #1790: the mathjs factory is the rule list alone, without the native canonical forms.
-const mathjsCreateSimplify: CompatFactoryExports['createSimplify'] =
+const compatCreateSimplify: CompatFactoryExports['createSimplify'] =
   factories.createRuleListSimplify;
 const simplifyDependencies: UnaryBundle<'createSimplify'> & {
   AccessorNodeDependencies: typeof AccessorNodeDependencies;
@@ -4116,15 +4116,15 @@ const simplifyDependencies: UnaryBundle<'createSimplify'> & {
   simplifyConstantDependencies,
   simplifyCoreDependencies,
   typedDependencies,
-  createSimplify: mathjsCreateSimplify,
+  createSimplify: compatCreateSimplify,
 };
 
-const mathjsCreateSymbolicEqual = /* #__PURE__ */ factory(
+const compatCreateSymbolicEqual = /* #__PURE__ */ factory(
   factories.createSymbolicEqual.fn,
   factories.createSymbolicEqual.dependencies,
   (scope: Record<string, unknown>) =>
-    createMathjsSymbolicEqual(
-      scope as typeof scope & Parameters<typeof createMathjsSymbolicEqual>[0]
+    createCompatSymbolicEqual(
+      scope as typeof scope & Parameters<typeof createCompatSymbolicEqual>[0]
     )
 ) as CompatFactoryExports['createSymbolicEqual'];
 const symbolicEqualDependencies: UnaryBundle<'createSymbolicEqual'> & {
@@ -4136,10 +4136,10 @@ const symbolicEqualDependencies: UnaryBundle<'createSymbolicEqual'> & {
   parseDependencies,
   simplifyDependencies,
   typedDependencies,
-  createSymbolicEqual: mathjsCreateSymbolicEqual,
+  createSymbolicEqual: compatCreateSymbolicEqual,
 };
 
-const mathjsCreateDerivative: CompatFactoryExports['createDerivative'] = factories.createDerivative;
+const compatCreateDerivative: CompatFactoryExports['createDerivative'] = factories.createDerivative;
 const derivativeDependencies: UnaryBundle<'createDerivative'> & {
   ConstantNodeDependencies: typeof ConstantNodeDependencies;
   FunctionNodeDependencies: typeof FunctionNodeDependencies;
@@ -4163,11 +4163,11 @@ const derivativeDependencies: UnaryBundle<'createDerivative'> & {
   parseDependencies,
   simplifyDependencies,
   typedDependencies,
-  createDerivative: mathjsCreateDerivative,
+  createDerivative: compatCreateDerivative,
 };
 
 // #1846: the mathjs factory is the rule engine alone, without the native exact reader.
-const mathjsCreateRationalize: CompatFactoryExports['createRationalize'] =
+const compatCreateRationalize: CompatFactoryExports['createRationalize'] =
   factories.createRuleEngineRationalize;
 const rationalizeDependencies: UnaryBundle<'createRationalize'> & {
   bignumberDependencies: typeof bignumberDependencies;
@@ -4218,10 +4218,10 @@ const rationalizeDependencies: UnaryBundle<'createRationalize'> & {
   simplifyCoreDependencies,
   subtractDependencies,
   typedDependencies,
-  createRationalize: mathjsCreateRationalize,
+  createRationalize: compatCreateRationalize,
 };
 
-const mathjsCreateGamma: CompatFactoryExports['createGamma'] =
+const compatCreateGamma: CompatFactoryExports['createGamma'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createGamma);
 const gammaDependencies: UnaryBundle<'createGamma'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
@@ -4234,20 +4234,20 @@ const gammaDependencies: UnaryBundle<'createGamma'> & {
   multiplyScalarDependencies,
   powDependencies,
   typedDependencies,
-  createGamma: mathjsCreateGamma,
+  createGamma: compatCreateGamma,
 };
 
-const mathjsCreateFactorial: CompatFactoryExports['createFactorial'] =
+const compatCreateFactorial: CompatFactoryExports['createFactorial'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createFactorial, ['typed', 'gamma']);
 const factorialDependencies: UnaryBundle<'createFactorial'> & {
   gammaDependencies: typeof gammaDependencies;
 } = {
   gammaDependencies,
   typedDependencies,
-  createFactorial: mathjsCreateFactorial,
+  createFactorial: compatCreateFactorial,
 };
 
-const mathjsCreateLusolve: CompatFactoryExports['createLusolve'] = /* #__PURE__ */ projectFactory(
+const compatCreateLusolve: CompatFactoryExports['createLusolve'] = /* #__PURE__ */ projectFactory(
   scopedLusolve
 ) as CompatFactoryExports['createLusolve'];
 const lusolveDependencies: UnaryBundle<'createLusolve'> & {
@@ -4265,11 +4265,11 @@ const lusolveDependencies: UnaryBundle<'createLusolve'> & {
   sluDependencies,
   typedDependencies,
   usolveDependencies,
-  createLusolve: mathjsCreateLusolve,
+  createLusolve: compatCreateLusolve,
 };
 
-const mathjsCreateSolveODE: CompatFactoryExports['createSolveODE'] =
-  /* #__PURE__ */ projectFactory(createMathjsSolveODE);
+const compatCreateSolveODE: CompatFactoryExports['createSolveODE'] =
+  /* #__PURE__ */ projectFactory(createCompatSolveODE);
 const solveODEDependencies: UnaryBundle<'createSolveODE'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
@@ -4301,20 +4301,20 @@ const solveODEDependencies: UnaryBundle<'createSolveODE'> & {
   subtractDependencies,
   typedDependencies,
   unaryMinusDependencies,
-  createSolveODE: mathjsCreateSolveODE,
+  createSolveODE: compatCreateSolveODE,
 };
 
-const mathjsCreatePermutations: CompatFactoryExports['createPermutations'] =
+const compatCreatePermutations: CompatFactoryExports['createPermutations'] =
   factories.createPermutations;
 const permutationsDependencies: UnaryBundle<'createPermutations'> & {
   factorialDependencies: typeof factorialDependencies;
 } = {
   factorialDependencies,
   typedDependencies,
-  createPermutations: mathjsCreatePermutations,
+  createPermutations: compatCreatePermutations,
 };
 
-const mathjsCreateCatalan: CompatFactoryExports['createCatalan'] = factories.createCatalan;
+const compatCreateCatalan: CompatFactoryExports['createCatalan'] = factories.createCatalan;
 const catalanDependencies: UnaryBundle<'createCatalan'> & {
   bigintDependencies: typeof bigintDependencies;
   bignumberDependencies: typeof bignumberDependencies;
@@ -4334,10 +4334,10 @@ const catalanDependencies: UnaryBundle<'createCatalan'> & {
   numberDependencies,
   typeOfDependencies,
   typedDependencies,
-  createCatalan: mathjsCreateCatalan,
+  createCatalan: compatCreateCatalan,
 };
 
-const mathjsCreateMultinomial: CompatFactoryExports['createMultinomial'] =
+const compatCreateMultinomial: CompatFactoryExports['createMultinomial'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createMultinomial);
 const multinomialDependencies: UnaryBundle<'createMultinomial'> & {
   addDependencies: typeof addDependencies;
@@ -4354,10 +4354,10 @@ const multinomialDependencies: UnaryBundle<'createMultinomial'> & {
   multiplyDependencies,
   sizeDependencies,
   typedDependencies,
-  createMultinomial: mathjsCreateMultinomial,
+  createMultinomial: compatCreateMultinomial,
 };
 
-const mathjsCreateStirlingS2: CompatFactoryExports['createStirlingS2'] =
+const compatCreateStirlingS2: CompatFactoryExports['createStirlingS2'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createStirlingS2);
 const stirlingS2Dependencies: UnaryBundle<'createStirlingS2'> & {
   bigintDependencies: typeof bigintDependencies;
@@ -4390,10 +4390,10 @@ const stirlingS2Dependencies: UnaryBundle<'createStirlingS2'> & {
   subtractScalarDependencies,
   typeOfDependencies,
   typedDependencies,
-  createStirlingS2: mathjsCreateStirlingS2,
+  createStirlingS2: compatCreateStirlingS2,
 };
 
-const mathjsCreateBellNumbers: CompatFactoryExports['createBellNumbers'] =
+const compatCreateBellNumbers: CompatFactoryExports['createBellNumbers'] =
   factories.createBellNumbers;
 const bellNumbersDependencies: UnaryBundle<'createBellNumbers'> & {
   addScalarDependencies: typeof addScalarDependencies;
@@ -4406,14 +4406,14 @@ const bellNumbersDependencies: UnaryBundle<'createBellNumbers'> & {
   isNegativeDependencies,
   stirlingS2Dependencies,
   typedDependencies,
-  createBellNumbers: mathjsCreateBellNumbers,
+  createBellNumbers: compatCreateBellNumbers,
 };
 
-const mathjsCreateFft: CompatFactoryExports['createFft'] = factories.createFft;
+const compatCreateFft: CompatFactoryExports['createFft'] = factories.createFft;
 
-const mathjsCreateIfft: CompatFactoryExports['createIfft'] = factories.createIfft;
+const compatCreateIfft: CompatFactoryExports['createIfft'] = factories.createIfft;
 
-const mathjsCreateSqrtm: CompatFactoryExports['createSqrtm'] = factories.createSqrtm;
+const compatCreateSqrtm: CompatFactoryExports['createSqrtm'] = factories.createSqrtm;
 const sqrtmDependencies: UnaryBundle<'createSqrtm'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
@@ -4437,7 +4437,7 @@ const sqrtmDependencies: UnaryBundle<'createSqrtm'> & {
   sqrtDependencies,
   subtractDependencies,
   typedDependencies,
-  createSqrtm: mathjsCreateSqrtm,
+  createSqrtm: compatCreateSqrtm,
 };
 
 function withSelectedMedianErrors<
@@ -4462,13 +4462,13 @@ function withSelectedMedianErrors<
   );
 }
 
-const mathjsCreateMedian: CompatFactoryExports['createMedian'] =
+const compatCreateMedian: CompatFactoryExports['createMedian'] =
   /* #__PURE__ */ withSelectedMedianErrors(
     /* #__PURE__ */ factory(
       factories.createMedian.fn,
       ['typed', 'add', 'unaryPlus', 'divide', 'compare', 'partitionSelect'],
       (scope: Record<string, unknown>) =>
-        createMathjsMedian((name) => scope[name]) as ReturnType<
+        createCompatMedian((name) => scope[name]) as ReturnType<
           CompatFactoryExports['createMedian']
         >
     ),
@@ -4487,10 +4487,10 @@ const medianDependencies: UnaryBundle<'createMedian'> & {
   partitionSelectDependencies,
   typedDependencies,
   unaryPlusDependencies,
-  createMedian: mathjsCreateMedian,
+  createMedian: compatCreateMedian,
 };
 
-const mathjsCreateMad: CompatFactoryExports['createMad'] =
+const compatCreateMad: CompatFactoryExports['createMad'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createMad, [
     'typed',
     'abs',
@@ -4509,10 +4509,10 @@ const madDependencies: UnaryBundle<'createMad'> & {
   medianDependencies,
   subtractDependencies,
   typedDependencies,
-  createMad: mathjsCreateMad,
+  createMad: compatCreateMad,
 };
 
-const mathjsCreateVariance: CompatFactoryExports['createVariance'] = factories.createVariance;
+const compatCreateVariance: CompatFactoryExports['createVariance'] = factories.createVariance;
 const varianceDependencies: UnaryBundle<'createVariance'> & {
   addDependencies: typeof addDependencies;
   divideDependencies: typeof divideDependencies;
@@ -4528,10 +4528,10 @@ const varianceDependencies: UnaryBundle<'createVariance'> & {
   multiplyDependencies,
   subtractDependencies,
   typedDependencies,
-  createVariance: mathjsCreateVariance,
+  createVariance: compatCreateVariance,
 };
 
-const mathjsCreateStd: CompatFactoryExports['createStd'] = factories.createStd;
+const compatCreateStd: CompatFactoryExports['createStd'] = factories.createStd;
 const stdDependencies: UnaryBundle<'createStd'> & {
   mapDependencies: typeof mapDependencies;
   sqrtDependencies: typeof sqrtDependencies;
@@ -4541,14 +4541,14 @@ const stdDependencies: UnaryBundle<'createStd'> & {
   sqrtDependencies,
   typedDependencies,
   varianceDependencies,
-  createStd: mathjsCreateStd,
+  createStd: compatCreateStd,
 };
 
-const mathjsCreateQuantileSeq: CompatFactoryExports['createQuantileSeq'] = /* #__PURE__ */ factory(
+const compatCreateQuantileSeq: CompatFactoryExports['createQuantileSeq'] = /* #__PURE__ */ factory(
   factories.createQuantileSeq.fn,
   factories.createQuantileSeq.dependencies,
   (scope: Record<string, unknown>) =>
-    createMathjsQuantileSeq((name) => scope[name]) as ReturnType<
+    createCompatQuantileSeq((name) => scope[name]) as ReturnType<
       CompatFactoryExports['createQuantileSeq']
     >
 );
@@ -4579,11 +4579,11 @@ const quantileSeqDependencies: UnaryBundle<'createQuantileSeq'> & {
   smallerEqDependencies,
   subtractDependencies,
   typedDependencies,
-  createQuantileSeq: mathjsCreateQuantileSeq,
+  createQuantileSeq: compatCreateQuantileSeq,
 };
 
 const nativeQuantileTransform = factories.createQuantileSeqTransform;
-const mathjsCreateQuantileSeqTransform = /* #__PURE__ */ factory(
+const compatCreateQuantileSeqTransform = /* #__PURE__ */ factory(
   nativeQuantileTransform.fn,
   nativeQuantileTransform.dependencies,
   (scope: Parameters<typeof nativeQuantileTransform>[0]) =>
@@ -4622,10 +4622,10 @@ const quantileSeqTransformDependencies: UnaryBundle<'createQuantileSeqTransform'
   smallerEqDependencies,
   subtractDependencies,
   typedDependencies,
-  createQuantileSeqTransform: mathjsCreateQuantileSeqTransform,
+  createQuantileSeqTransform: compatCreateQuantileSeqTransform,
 };
 
-const mathjsCreateVarianceTransform: CompatFactoryExports['createVarianceTransform'] =
+const compatCreateVarianceTransform: CompatFactoryExports['createVarianceTransform'] =
   factories.createVarianceTransform;
 const varianceTransformDependencies: UnaryBundle<'createVarianceTransform'> & {
   addDependencies: typeof addDependencies;
@@ -4642,10 +4642,10 @@ const varianceTransformDependencies: UnaryBundle<'createVarianceTransform'> & {
   multiplyDependencies,
   subtractDependencies,
   typedDependencies,
-  createVarianceTransform: mathjsCreateVarianceTransform,
+  createVarianceTransform: compatCreateVarianceTransform,
 };
 
-const mathjsCreateStdTransform: CompatFactoryExports['createStdTransform'] =
+const compatCreateStdTransform: CompatFactoryExports['createStdTransform'] =
   factories.createStdTransform;
 const stdTransformDependencies: UnaryBundle<'createStdTransform'> & {
   mapDependencies: typeof mapDependencies;
@@ -4656,10 +4656,10 @@ const stdTransformDependencies: UnaryBundle<'createStdTransform'> & {
   sqrtDependencies,
   typedDependencies,
   varianceDependencies,
-  createStdTransform: mathjsCreateStdTransform,
+  createStdTransform: compatCreateStdTransform,
 };
 
-const mathjsCreateCorr: CompatFactoryExports['createCorr'] = factories.createCorr;
+const compatCreateCorr: CompatFactoryExports['createCorr'] = factories.createCorr;
 const corrDependencies: UnaryBundle<'createCorr'> & {
   addDependencies: typeof addDependencies;
   divideDependencies: typeof divideDependencies;
@@ -4681,10 +4681,10 @@ const corrDependencies: UnaryBundle<'createCorr'> & {
   subtractDependencies,
   sumDependencies,
   typedDependencies,
-  createCorr: mathjsCreateCorr,
+  createCorr: compatCreateCorr,
 };
 
-const mathjsCreateXgcd: CompatFactoryExports['createXgcd'] = factories.createXgcd;
+const compatCreateXgcd: CompatFactoryExports['createXgcd'] = factories.createXgcd;
 const xgcdDependencies: UnaryBundle<'createXgcd'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -4692,10 +4692,10 @@ const xgcdDependencies: UnaryBundle<'createXgcd'> & {
   BigNumberDependencies,
   matrixDependencies,
   typedDependencies,
-  createXgcd: mathjsCreateXgcd,
+  createXgcd: compatCreateXgcd,
 };
 
-const mathjsCreateInvmod: CompatFactoryExports['createInvmod'] = factories.createInvmod;
+const compatCreateInvmod: CompatFactoryExports['createInvmod'] = factories.createInvmod;
 const invmodDependencies: UnaryBundle<'createInvmod'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   equalScalarDependencies: typeof equalScalarDependencies;
@@ -4711,10 +4711,10 @@ const invmodDependencies: UnaryBundle<'createInvmod'> & {
   modDependencies,
   typedDependencies,
   xgcdDependencies,
-  createInvmod: mathjsCreateInvmod,
+  createInvmod: compatCreateInvmod,
 };
 
-const mathjsCreateEigs: CompatFactoryExports['createEigs'] = factories.createEigs;
+const compatCreateEigs: CompatFactoryExports['createEigs'] = factories.createEigs;
 const eigsDependencies: UnaryBundle<'createEigs'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
@@ -4782,10 +4782,10 @@ const eigsDependencies: UnaryBundle<'createEigs'> & {
   typedDependencies,
   usolveDependencies,
   usolveAllDependencies,
-  createEigs: mathjsCreateEigs,
+  createEigs: compatCreateEigs,
 };
 
-const mathjsCreateNorm: CompatFactoryExports['createNorm'] = factories.createNorm;
+const compatCreateNorm: CompatFactoryExports['createNorm'] = factories.createNorm;
 const normDependencies: UnaryBundle<'createNorm'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
@@ -4813,10 +4813,10 @@ const normDependencies: UnaryBundle<'createNorm'> & {
   smallerDependencies,
   sqrtDependencies,
   typedDependencies,
-  createNorm: mathjsCreateNorm,
+  createNorm: compatCreateNorm,
 };
 
-const mathjsCreateRotationMatrix: CompatFactoryExports['createRotationMatrix'] =
+const compatCreateRotationMatrix: CompatFactoryExports['createRotationMatrix'] =
   factories.createRotationMatrix;
 const rotationMatrixDependencies: UnaryBundle<'createRotationMatrix'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
@@ -4841,10 +4841,10 @@ const rotationMatrixDependencies: UnaryBundle<'createRotationMatrix'> & {
   sinDependencies,
   typedDependencies,
   unaryMinusDependencies,
-  createRotationMatrix: mathjsCreateRotationMatrix,
+  createRotationMatrix: compatCreateRotationMatrix,
 };
 
-const mathjsCreateRotate: CompatFactoryExports['createRotate'] = factories.createRotate;
+const compatCreateRotate: CompatFactoryExports['createRotate'] = factories.createRotate;
 const rotateDependencies: UnaryBundle<'createRotate'> & {
   multiplyDependencies: typeof multiplyDependencies;
   rotationMatrixDependencies: typeof rotationMatrixDependencies;
@@ -4852,10 +4852,10 @@ const rotateDependencies: UnaryBundle<'createRotate'> & {
   multiplyDependencies,
   rotationMatrixDependencies,
   typedDependencies,
-  createRotate: mathjsCreateRotate,
+  createRotate: compatCreateRotate,
 };
 
-const mathjsCreateSchur: CompatFactoryExports['createSchur'] = factories.createSchur;
+const compatCreateSchur: CompatFactoryExports['createSchur'] = factories.createSchur;
 const schurDependencies: UnaryBundle<'createSchur'> & {
   identityDependencies: typeof identityDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -4871,10 +4871,10 @@ const schurDependencies: UnaryBundle<'createSchur'> & {
   qrDependencies,
   subtractDependencies,
   typedDependencies,
-  createSchur: mathjsCreateSchur,
+  createSchur: compatCreateSchur,
 };
 
-const mathjsCreateSylvester: CompatFactoryExports['createSylvester'] = factories.createSylvester;
+const compatCreateSylvester: CompatFactoryExports['createSylvester'] = factories.createSylvester;
 const sylvesterDependencies: UnaryBundle<'createSylvester'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
@@ -4906,10 +4906,10 @@ const sylvesterDependencies: UnaryBundle<'createSylvester'> & {
   subtractDependencies,
   transposeDependencies,
   typedDependencies,
-  createSylvester: mathjsCreateSylvester,
+  createSylvester: compatCreateSylvester,
 };
 
-const mathjsCreateLyap: CompatFactoryExports['createLyap'] = factories.createLyap;
+const compatCreateLyap: CompatFactoryExports['createLyap'] = factories.createLyap;
 const lyapDependencies: UnaryBundle<'createLyap'> & {
   matrixDependencies: typeof matrixDependencies;
   multiplyDependencies: typeof multiplyDependencies;
@@ -4921,12 +4921,12 @@ const lyapDependencies: UnaryBundle<'createLyap'> & {
   sylvesterDependencies,
   transposeDependencies,
   typedDependencies,
-  createLyap: mathjsCreateLyap,
+  createLyap: compatCreateLyap,
 };
 
-const mathjsCreateZeta: CompatFactoryExports['createZeta'] =
+const compatCreateZeta: CompatFactoryExports['createZeta'] =
   /* #__PURE__ */ withSelectedSignatureEdits(factories.createZeta);
-const mathjsCreateExpm: CompatFactoryExports['createExpm'] = factories.createExpm;
+const compatCreateExpm: CompatFactoryExports['createExpm'] = factories.createExpm;
 const expmDependencies: UnaryBundle<'createExpm'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
@@ -4940,7 +4940,7 @@ const expmDependencies: UnaryBundle<'createExpm'> & {
   invDependencies,
   multiplyDependencies,
   typedDependencies,
-  createExpm: mathjsCreateExpm,
+  createExpm: compatCreateExpm,
 };
 
 export {
@@ -4954,89 +4954,89 @@ export {
   createDenseMatrixClass,
   createFractionClass,
   createMatrixClass,
-  mathjsCreateAcos as createAcos,
-  mathjsCreateAcosh as createAcosh,
-  mathjsCreateAcot as createAcot,
-  mathjsCreateAcoth as createAcoth,
-  mathjsCreateAcsc as createAcsc,
-  mathjsCreateAcsch as createAcsch,
-  mathjsCreateAsec as createAsec,
-  mathjsCreateAsech as createAsech,
-  mathjsCreateAsin as createAsin,
-  mathjsCreateAsinh as createAsinh,
-  mathjsCreateAtan as createAtan,
-  mathjsCreateAtanh as createAtanh,
-  mathjsCreateCos as createCos,
-  mathjsCreateCosh as createCosh,
-  mathjsCreateCot as createCot,
-  mathjsCreateCoth as createCoth,
-  mathjsCreateCsc as createCsc,
-  mathjsCreateCsch as createCsch,
-  mathjsCreateSec as createSec,
-  mathjsCreateSech as createSech,
-  mathjsCreateSin as createSin,
-  mathjsCreateSinh as createSinh,
-  mathjsCreateTan as createTan,
-  mathjsCreateTanh as createTanh,
-  mathjsCreateAbs as createAbs,
-  mathjsCreateAddScalar as createAddScalar,
-  mathjsCreateArg as createArg,
-  mathjsCreateBitNot as createBitNot,
-  mathjsCreateClone as createClone,
-  mathjsCreateConj as createConj,
-  mathjsCreateCube as createCube,
-  mathjsCreateEqualScalar as createEqualScalar,
-  mathjsCreateErf as createErf,
-  mathjsCreateExp as createExp,
-  mathjsCreateExpm1 as createExpm1,
-  mathjsCreateIm as createIm,
-  mathjsCreateIsBounded as createIsBounded,
-  mathjsCreateIsNaN as createIsNaN,
-  mathjsCreateIsNegative as createIsNegative,
-  mathjsCreateIsNumeric as createIsNumeric,
-  mathjsCreateIsPositive as createIsPositive,
-  mathjsCreateIsPrime as createIsPrime,
-  mathjsCreateLgamma as createLgamma,
-  mathjsCreateLog10 as createLog10,
-  mathjsCreateLog2 as createLog2,
-  mathjsCreateMultiplyScalar as createMultiplyScalar,
-  mathjsCreateNot as createNot,
-  mathjsCreateRe as createRe,
-  mathjsCreateSquare as createSquare,
-  mathjsCreateSubtractScalar as createSubtractScalar,
-  mathjsCreateFormat as createFormat,
-  mathjsCreatePrint as createPrint,
-  mathjsCreatePrintTransform as createPrintTransform,
+  compatCreateAcos as createAcos,
+  compatCreateAcosh as createAcosh,
+  compatCreateAcot as createAcot,
+  compatCreateAcoth as createAcoth,
+  compatCreateAcsc as createAcsc,
+  compatCreateAcsch as createAcsch,
+  compatCreateAsec as createAsec,
+  compatCreateAsech as createAsech,
+  compatCreateAsin as createAsin,
+  compatCreateAsinh as createAsinh,
+  compatCreateAtan as createAtan,
+  compatCreateAtanh as createAtanh,
+  compatCreateCos as createCos,
+  compatCreateCosh as createCosh,
+  compatCreateCot as createCot,
+  compatCreateCoth as createCoth,
+  compatCreateCsc as createCsc,
+  compatCreateCsch as createCsch,
+  compatCreateSec as createSec,
+  compatCreateSech as createSech,
+  compatCreateSin as createSin,
+  compatCreateSinh as createSinh,
+  compatCreateTan as createTan,
+  compatCreateTanh as createTanh,
+  compatCreateAbs as createAbs,
+  compatCreateAddScalar as createAddScalar,
+  compatCreateArg as createArg,
+  compatCreateBitNot as createBitNot,
+  compatCreateClone as createClone,
+  compatCreateConj as createConj,
+  compatCreateCube as createCube,
+  compatCreateEqualScalar as createEqualScalar,
+  compatCreateErf as createErf,
+  compatCreateExp as createExp,
+  compatCreateExpm1 as createExpm1,
+  compatCreateIm as createIm,
+  compatCreateIsBounded as createIsBounded,
+  compatCreateIsNaN as createIsNaN,
+  compatCreateIsNegative as createIsNegative,
+  compatCreateIsNumeric as createIsNumeric,
+  compatCreateIsPositive as createIsPositive,
+  compatCreateIsPrime as createIsPrime,
+  compatCreateLgamma as createLgamma,
+  compatCreateLog10 as createLog10,
+  compatCreateLog2 as createLog2,
+  compatCreateMultiplyScalar as createMultiplyScalar,
+  compatCreateNot as createNot,
+  compatCreateRe as createRe,
+  compatCreateSquare as createSquare,
+  compatCreateSubtractScalar as createSubtractScalar,
+  compatCreateFormat as createFormat,
+  compatCreatePrint as createPrint,
+  compatCreatePrintTransform as createPrintTransform,
   printTransformDependencies,
-  mathjsCreatePickRandom as createPickRandom,
-  mathjsCreateRandom as createRandom,
-  mathjsCreateMap as createMap,
-  mathjsCreateMapTransform as createMapTransform,
+  compatCreatePickRandom as createPickRandom,
+  compatCreateRandom as createRandom,
+  compatCreateMap as createMap,
+  compatCreateMapTransform as createMapTransform,
   mapTransformDependencies,
-  mathjsCreateFilter as createFilter,
-  mathjsCreateFilterTransform as createFilterTransform,
+  compatCreateFilter as createFilter,
+  compatCreateFilterTransform as createFilterTransform,
   filterTransformDependencies,
-  mathjsCreateForEach as createForEach,
-  mathjsCreateForEachTransform as createForEachTransform,
+  compatCreateForEach as createForEach,
+  compatCreateForEachTransform as createForEachTransform,
   forEachTransformDependencies,
-  mathjsCreateMeanTransform as createMeanTransform,
+  compatCreateMeanTransform as createMeanTransform,
   meanTransformDependencies,
-  mathjsCreateMapSlicesTransform as createMapSlicesTransform,
+  compatCreateMapSlicesTransform as createMapSlicesTransform,
   mapSlicesTransformDependencies,
-  mathjsCreateCumSumTransform as createCumSumTransform,
+  compatCreateCumSumTransform as createCumSumTransform,
   cumsumTransformDependencies,
-  mathjsCreateSumTransform as createSumTransform,
+  compatCreateSumTransform as createSumTransform,
   sumTransformDependencies,
-  mathjsCreateMaxTransform as createMaxTransform,
+  compatCreateMaxTransform as createMaxTransform,
   maxTransformDependencies,
-  mathjsCreateMinTransform as createMinTransform,
+  compatCreateMinTransform as createMinTransform,
   minTransformDependencies,
-  mathjsCreateFlatten as createFlatten,
-  mathjsCreateSize as createSize,
-  mathjsCreateSqueeze as createSqueeze,
-  mathjsCreateGetMatrixDataType as createGetMatrixDataType,
-  mathjsCreateTypeOf as createTypeOf,
-  mathjsCreateTyped as createTyped,
+  createCompatFlatten as createFlatten,
+  compatCreateSize as createSize,
+  compatCreateSqueeze as createSqueeze,
+  compatCreateGetMatrixDataType as createGetMatrixDataType,
+  compatCreateTypeOf as createTypeOf,
+  compatCreateTyped as createTyped,
   acosDependencies,
   acoshDependencies,
   acotDependencies,
@@ -5087,8 +5087,8 @@ export {
   reDependencies,
   squareDependencies,
   subtractScalarDependencies,
-  mathjsCreateSqrt as createSqrt,
-  mathjsCreateUnaryMinus as createUnaryMinus,
+  compatCreateSqrt as createSqrt,
+  compatCreateUnaryMinus as createUnaryMinus,
   sqrtDependencies,
   unaryMinusDependencies,
   formatDependencies,
@@ -5103,13 +5103,13 @@ export {
   squeezeDependencies,
   getMatrixDataTypeDependencies,
   typeOfDependencies,
-  mathjsCreateMatrix as createMatrix,
-  mathjsCreateEqual as createEqual,
-  mathjsCreateIsInteger as createIsInteger,
-  mathjsCreateConcat as createConcat,
-  mathjsCreateConcatTransform as createConcatTransform,
+  compatCreateMatrix as createMatrix,
+  compatCreateEqual as createEqual,
+  compatCreateIsInteger as createIsInteger,
+  compatCreateConcat as createConcat,
+  compatCreateConcatTransform as createConcatTransform,
   concatTransformDependencies,
-  mathjsCreateAtan2 as createAtan2,
+  compatCreateAtan2 as createAtan2,
   createSparseMatrixClass,
   SparseMatrixDependencies,
   matrixDependencies,
@@ -5117,297 +5117,297 @@ export {
   isIntegerDependencies,
   concatDependencies,
   atan2Dependencies,
-  mathjsCreateBitAnd as createBitAnd,
-  mathjsCreateBitAndTransform as createBitAndTransform,
+  compatCreateBitAnd as createBitAnd,
+  compatCreateBitAndTransform as createBitAndTransform,
   bitAndTransformDependencies,
   bitAndDependencies,
-  mathjsCreateBitOr as createBitOr,
-  mathjsCreateBitOrTransform as createBitOrTransform,
+  compatCreateBitOr as createBitOr,
+  compatCreateBitOrTransform as createBitOrTransform,
   bitOrTransformDependencies,
   bitOrDependencies,
-  mathjsCreateBitXor as createBitXor,
+  compatCreateBitXor as createBitXor,
   bitXorDependencies,
-  mathjsCreateCompare as createCompare,
+  compatCreateCompare as createCompare,
   compareDependencies,
-  mathjsCreateCompareText as createCompareText,
+  compatCreateCompareText as createCompareText,
   compareTextDependencies,
-  mathjsCreateDeepEqual as createDeepEqual,
+  compatCreateDeepEqual as createDeepEqual,
   deepEqualDependencies,
-  mathjsCreateDot as createDot,
+  compatCreateDot as createDot,
   dotDependencies,
-  mathjsCreateDotMultiply as createDotMultiply,
+  compatCreateDotMultiply as createDotMultiply,
   dotMultiplyDependencies,
-  mathjsCreateHasNumericValue as createHasNumericValue,
+  compatCreateHasNumericValue as createHasNumericValue,
   hasNumericValueDependencies,
-  mathjsCreateIsFinite as createIsFinite,
+  compatCreateIsFinite as createIsFinite,
   isFiniteDependencies,
-  mathjsCreateIsZero as createIsZero,
+  compatCreateIsZero as createIsZero,
   isZeroDependencies,
-  mathjsCreateLcm as createLcm,
+  compatCreateLcm as createLcm,
   lcmDependencies,
-  mathjsCreateLargerEq as createLargerEq,
+  compatCreateLargerEq as createLargerEq,
   largerEqDependencies,
-  mathjsCreateSmallerEq as createSmallerEq,
+  compatCreateSmallerEq as createSmallerEq,
   smallerEqDependencies,
-  mathjsCreateUnequal as createUnequal,
+  compatCreateUnequal as createUnequal,
   unequalDependencies,
-  mathjsCreateOr as createOr,
-  mathjsCreateOrTransform as createOrTransform,
+  compatCreateOr as createOr,
+  compatCreateOrTransform as createOrTransform,
   orTransformDependencies,
   orDependencies,
-  mathjsCreateXor as createXor,
+  compatCreateXor as createXor,
   xorDependencies,
-  mathjsCreateAdd as createAdd,
-  mathjsCreateSubtract as createSubtract,
+  compatCreateAdd as createAdd,
+  compatCreateSubtract as createSubtract,
   addDependencies,
   subtractDependencies,
-  mathjsCreateDiag as createDiag,
+  compatCreateDiag as createDiag,
   diagDependencies,
-  mathjsCreateIdentity as createIdentity,
+  compatCreateIdentity as createIdentity,
   identityDependencies,
-  mathjsCreateMatrixFromColumns as createMatrixFromColumns,
+  compatCreateMatrixFromColumns as createMatrixFromColumns,
   matrixFromColumnsDependencies,
-  mathjsCreateMatrixFromRows as createMatrixFromRows,
+  compatCreateMatrixFromRows as createMatrixFromRows,
   matrixFromRowsDependencies,
-  mathjsCreateOnes as createOnes,
+  compatCreateOnes as createOnes,
   onesDependencies,
-  mathjsCreateReshape as createReshape,
+  compatCreateReshape as createReshape,
   reshapeDependencies,
-  mathjsCreateResize as createResize,
+  compatCreateResize as createResize,
   resizeDependencies,
-  mathjsCreateTranspose as createTranspose,
+  compatCreateTranspose as createTranspose,
   transposeDependencies,
-  mathjsCreateZeros as createZeros,
+  compatCreateZeros as createZeros,
   zerosDependencies,
-  mathjsCreateBin as createBin,
+  compatCreateBin as createBin,
   binDependencies,
-  mathjsCreateHex as createHex,
+  compatCreateHex as createHex,
   hexDependencies,
-  mathjsCreateOct as createOct,
+  compatCreateOct as createOct,
   octDependencies,
-  mathjsCreateCbrt as createCbrt,
+  compatCreateCbrt as createCbrt,
   cbrtDependencies,
-  mathjsCreateAnd as createAnd,
-  mathjsCreateAndTransform as createAndTransform,
+  compatCreateAnd as createAnd,
+  compatCreateAndTransform as createAndTransform,
   andTransformDependencies,
   andDependencies,
-  mathjsCreateCompareNatural as createCompareNatural,
+  compatCreateCompareNatural as createCompareNatural,
   compareNaturalDependencies,
-  mathjsCreateCtranspose as createCtranspose,
+  compatCreateCtranspose as createCtranspose,
   ctransposeDependencies,
-  mathjsCreateEqualText as createEqualText,
+  compatCreateEqualText as createEqualText,
   equalTextDependencies,
-  mathjsCreateKron as createKron,
+  compatCreateKron as createKron,
   kronDependencies,
-  mathjsCreateLeftShift as createLeftShift,
+  compatCreateLeftShift as createLeftShift,
   leftShiftDependencies,
-  mathjsCreateNthRoot as createNthRoot,
+  compatCreateNthRoot as createNthRoot,
   nthRootDependencies,
-  mathjsCreateNullish as createNullish,
-  mathjsCreateNullishTransform as createNullishTransform,
+  compatCreateNullish as createNullish,
+  compatCreateNullishTransform as createNullishTransform,
   nullishTransformDependencies,
   nullishDependencies,
-  mathjsCreatePartitionSelect as createPartitionSelect,
+  createCompatPartitionSelect as createPartitionSelect,
   partitionSelectDependencies,
-  mathjsCreateRandomInt as createRandomInt,
+  compatCreateRandomInt as createRandomInt,
   randomIntDependencies,
-  mathjsCreateRightArithShift as createRightArithShift,
+  compatCreateRightArithShift as createRightArithShift,
   rightArithShiftDependencies,
-  mathjsCreateRightLogShift as createRightLogShift,
+  compatCreateRightLogShift as createRightLogShift,
   rightLogShiftDependencies,
-  mathjsCreateRound as createRound,
+  compatCreateRound as createRound,
   roundDependencies,
-  mathjsCreateSubset as createSubset,
-  mathjsCreateSubsetTransform as createSubsetTransform,
+  compatCreateSubset as createSubset,
+  compatCreateSubsetTransform as createSubsetTransform,
   subsetTransformDependencies,
   subsetDependencies,
-  mathjsCreateTrace as createTrace,
+  compatCreateTrace as createTrace,
   traceDependencies,
-  mathjsCreateMapSlices as createMapSlices,
+  compatCreateMapSlices as createMapSlices,
   mapSlicesDependencies,
-  mathjsCreateMode as createMode,
+  compatCreateMode as createMode,
   modeDependencies,
-  mathjsCreateNumber as createNumber,
+  compatCreateNumber as createNumber,
   numberDependencies,
-  mathjsCreateCeil as createCeil,
+  compatCreateCeil as createCeil,
   ceilDependencies,
-  mathjsCreateFloor as createFloor,
+  compatCreateFloor as createFloor,
   floorDependencies,
-  mathjsCreateGcd as createGcd,
+  compatCreateGcd as createGcd,
   gcdDependencies,
-  mathjsCreateMod as createMod,
+  compatCreateMod as createMod,
   modDependencies,
-  mathjsCreateMatrixFromFunction as createMatrixFromFunction,
+  compatCreateMatrixFromFunction as createMatrixFromFunction,
   matrixFromFunctionDependencies,
-  mathjsCreateSetSize as createSetSize,
+  compatCreateSetSize as createSetSize,
   setSizeDependencies,
-  mathjsCreateSort as createSort,
+  compatCreateSort as createSort,
   sortDependencies,
-  mathjsCreateChainClass as createChainClass,
+  compatCreateChainClass as createChainClass,
   ChainDependencies,
-  mathjsCreateChain as createChain,
+  compatCreateChain as createChain,
   chainDependencies,
-  mathjsCreateResultSet as createResultSet,
+  compatCreateResultSet as createResultSet,
   ResultSetDependencies,
-  mathjsCreateBignumber as createBignumber,
+  compatCreateBignumber as createBignumber,
   bignumberDependencies,
-  mathjsCreateFraction as createFraction,
+  compatCreateFraction as createFraction,
   fractionDependencies,
-  mathjsCreateComplex as createComplex,
+  compatCreateComplex as createComplex,
   complexDependencies,
-  mathjsCreateNumeric as createNumeric,
+  compatCreateNumeric as createNumeric,
   numericDependencies,
-  mathjsCreateDiff as createDiff,
-  mathjsCreateDiffTransform as createDiffTransform,
+  compatCreateDiff as createDiff,
+  compatCreateDiffTransform as createDiffTransform,
   diffTransformDependencies,
   diffDependencies,
-  mathjsCreateDivideScalar as createDivideScalar,
+  compatCreateDivideScalar as createDivideScalar,
   divideScalarDependencies,
-  mathjsCreateFix as createFix,
+  compatCreateFix as createFix,
   fixDependencies,
-  mathjsCreateLarger as createLarger,
+  compatCreateLarger as createLarger,
   largerDependencies,
-  mathjsCreateSign as createSign,
+  compatCreateSign as createSign,
   signDependencies,
-  mathjsCreateSmaller as createSmaller,
+  compatCreateSmaller as createSmaller,
   smallerDependencies,
-  mathjsCreateUnaryPlus as createUnaryPlus,
+  compatCreateUnaryPlus as createUnaryPlus,
   unaryPlusDependencies,
-  mathjsCreateDotDivide as createDotDivide,
+  compatCreateDotDivide as createDotDivide,
   dotDivideDependencies,
-  mathjsCreateHypot as createHypot,
+  compatCreateHypot as createHypot,
   hypotDependencies,
-  mathjsCreateLog as createLog,
+  compatCreateLog as createLog,
   logDependencies,
-  mathjsCreateNthRoots as createNthRoots,
+  compatCreateNthRoots as createNthRoots,
   nthRootsDependencies,
-  mathjsCreateDistance as createDistance,
+  compatCreateDistance as createDistance,
   distanceDependencies,
-  mathjsCreateLsolve as createLsolve,
+  compatCreateLsolve as createLsolve,
   lsolveDependencies,
-  mathjsCreateUsolve as createUsolve,
+  compatCreateUsolve as createUsolve,
   usolveDependencies,
-  mathjsCreateLsolveAll as createLsolveAll,
+  compatCreateLsolveAll as createLsolveAll,
   lsolveAllDependencies,
-  mathjsCreateUsolveAll as createUsolveAll,
+  compatCreateUsolveAll as createUsolveAll,
   usolveAllDependencies,
-  mathjsCreateLog1p as createLog1p,
+  compatCreateLog1p as createLog1p,
   log1pDependencies,
-  mathjsCreateRange as createRange,
-  mathjsCreateRangeTransform as createRangeTransform,
+  compatCreateRange as createRange,
+  compatCreateRangeTransform as createRangeTransform,
   rangeTransformDependencies,
   rangeDependencies,
-  mathjsCreateBernoulli as createBernoulli,
+  compatCreateBernoulli as createBernoulli,
   bernoulliDependencies,
-  mathjsCreateNode as createNode,
+  compatCreateNode as createNode,
   NodeDependencies,
-  mathjsCreateConstantNode as createConstantNode,
+  compatCreateConstantNode as createConstantNode,
   ConstantNodeDependencies,
-  mathjsCreateParenthesisNode as createParenthesisNode,
+  compatCreateParenthesisNode as createParenthesisNode,
   ParenthesisNodeDependencies,
-  mathjsCreateArrayNode as createArrayNode,
+  compatCreateArrayNode as createArrayNode,
   ArrayNodeDependencies,
-  mathjsCreateBlockNode as createBlockNode,
+  compatCreateBlockNode as createBlockNode,
   BlockNodeDependencies,
-  mathjsCreateOperatorNode as createOperatorNode,
+  compatCreateOperatorNode as createOperatorNode,
   OperatorNodeDependencies,
-  mathjsCreateRangeNode as createRangeNode,
+  compatCreateRangeNode as createRangeNode,
   RangeNodeDependencies,
-  mathjsCreateAccessorNode as createAccessorNode,
+  compatCreateAccessorNode as createAccessorNode,
   AccessorNodeDependencies,
-  mathjsCreateConditionalNode as createConditionalNode,
+  compatCreateConditionalNode as createConditionalNode,
   ConditionalNodeDependencies,
-  mathjsCreateFunctionAssignmentNode as createFunctionAssignmentNode,
+  compatCreateFunctionAssignmentNode as createFunctionAssignmentNode,
   FunctionAssignmentNodeDependencies,
-  mathjsCreateObjectNode as createObjectNode,
+  compatCreateObjectNode as createObjectNode,
   ObjectNodeDependencies,
-  mathjsCreateIndexNode as createIndexNode,
+  compatCreateIndexNode as createIndexNode,
   IndexNodeDependencies,
-  mathjsCreateRelationalNode as createRelationalNode,
+  compatCreateRelationalNode as createRelationalNode,
   RelationalNodeDependencies,
-  mathjsCreateImmutableDenseMatrixClass as createImmutableDenseMatrixClass,
+  compatCreateImmutableDenseMatrixClass as createImmutableDenseMatrixClass,
   ImmutableDenseMatrixDependencies,
-  mathjsCreateIndexClass as createIndexClass,
+  compatCreateIndexClass as createIndexClass,
   IndexDependencies,
-  mathjsCreateIndex as createIndex,
-  mathjsCreateIndexTransform as createIndexTransform,
+  compatCreateIndex as createIndex,
+  compatCreateIndexTransform as createIndexTransform,
   indexTransformDependencies,
   indexDependencies,
-  mathjsCreateSetDifference as createSetDifference,
+  compatCreateSetDifference as createSetDifference,
   setDifferenceDependencies,
-  mathjsCreateSetIntersect as createSetIntersect,
+  compatCreateSetIntersect as createSetIntersect,
   setIntersectDependencies,
-  mathjsCreateSetDistinct as createSetDistinct,
+  compatCreateSetDistinct as createSetDistinct,
   setDistinctDependencies,
-  mathjsCreateSetCartesian as createSetCartesian,
+  compatCreateSetCartesian as createSetCartesian,
   setCartesianDependencies,
-  mathjsCreateSetIsSubset as createSetIsSubset,
+  compatCreateSetIsSubset as createSetIsSubset,
   setIsSubsetDependencies,
-  mathjsCreateSetMultiplicity as createSetMultiplicity,
+  compatCreateSetMultiplicity as createSetMultiplicity,
   setMultiplicityDependencies,
-  mathjsCreateSetPowerset as createSetPowerset,
+  compatCreateSetPowerset as createSetPowerset,
   setPowersetDependencies,
-  mathjsCreateColumn as createColumn,
-  mathjsCreateColumnTransform as createColumnTransform,
+  compatCreateColumn as createColumn,
+  compatCreateColumnTransform as createColumnTransform,
   columnTransformDependencies,
   columnDependencies,
-  mathjsCreateRow as createRow,
-  mathjsCreateRowTransform as createRowTransform,
+  compatCreateRow as createRow,
+  compatCreateRowTransform as createRowTransform,
   rowTransformDependencies,
   rowDependencies,
-  mathjsCreateFibonacciHeapClass as createFibonacciHeapClass,
+  compatCreateFibonacciHeapClass as createFibonacciHeapClass,
   FibonacciHeapDependencies,
-  mathjsCreateSpaClass as createSpaClass,
+  compatCreateSpaClass as createSpaClass,
   SpaDependencies,
-  mathjsCreateQr as createQr,
+  compatCreateQr as createQr,
   qrDependencies,
-  mathjsCreateLup as createLup,
+  compatCreateLup as createLup,
   lupDependencies,
-  mathjsCreateMax as createMax,
+  compatCreateMax as createMax,
   maxDependencies,
-  mathjsCreateMin as createMin,
+  compatCreateMin as createMin,
   minDependencies,
-  mathjsCreateCumSum as createCumSum,
+  compatCreateCumSum as createCumSum,
   cumsumDependencies,
-  mathjsCreateSetSymDifference as createSetSymDifference,
+  compatCreateSetSymDifference as createSetSymDifference,
   setSymDifferenceDependencies,
-  mathjsCreateSum as createSum,
+  compatCreateSum as createSum,
   sumDependencies,
-  mathjsCreateProd as createProd,
+  compatCreateProd as createProd,
   prodDependencies,
-  mathjsCreateCount as createCount,
+  compatCreateCount as createCount,
   countDependencies,
-  mathjsCreateMultiply as createMultiply,
+  compatCreateMultiply as createMultiply,
   multiplyDependencies,
-  mathjsCreateDet as createDet,
+  compatCreateDet as createDet,
   detDependencies,
-  mathjsCreateInv as createInv,
+  compatCreateInv as createInv,
   invDependencies,
-  mathjsCreatePow as createPow,
+  compatCreatePow as createPow,
   powDependencies,
-  mathjsCreateCross as createCross,
+  compatCreateCross as createCross,
   crossDependencies,
-  mathjsCreateDotPow as createDotPow,
+  compatCreateDotPow as createDotPow,
   dotPowDependencies,
-  mathjsCreateSlu as createSlu,
+  compatCreateSlu as createSlu,
   sluDependencies,
-  mathjsCreateUnitClass as createUnitClass,
+  compatCreateUnitClass as createUnitClass,
   UnitDependencies,
-  mathjsCreateUnitFunction as createUnitFunction,
+  compatCreateUnitFunction as createUnitFunction,
   unitDependencies,
-  mathjsCreateCreateUnit as createCreateUnit,
+  compatCreateCreateUnit as createCreateUnit,
   createUnitDependencies,
-  mathjsCreateSymbolNode as createSymbolNode,
+  compatCreateSymbolNode as createSymbolNode,
   SymbolNodeDependencies,
-  mathjsCreateFunctionNode as createFunctionNode,
+  compatCreateFunctionNode as createFunctionNode,
   FunctionNodeDependencies,
-  mathjsCreateAssignmentNode as createAssignmentNode,
+  compatCreateAssignmentNode as createAssignmentNode,
   AssignmentNodeDependencies,
-  mathjsCreateParse as createParse,
+  compatCreateParse as createParse,
   parseDependencies,
-  mathjsCreateCompile as createCompile,
+  compatCreateCompile as createCompile,
   compileDependencies,
-  mathjsCreateEvaluate as createEvaluate,
+  compatCreateEvaluate as createEvaluate,
   evaluateDependencies,
   atomicMassDependencies,
   avogadroDependencies,
@@ -5511,120 +5511,120 @@ export {
   selectedCreateVacuumImpedance as createVacuumImpedance,
   selectedCreateWeakMixingAngle as createWeakMixingAngle,
   selectedCreateWienDisplacement as createWienDisplacement,
-  mathjsCreateLeafCount as createLeafCount,
+  compatCreateLeafCount as createLeafCount,
   leafCountDependencies,
-  mathjsCreatePinv as createPinv,
+  compatCreatePinv as createPinv,
   pinvDependencies,
-  mathjsCreateZpk2tf as createZpk2tf,
+  compatCreateZpk2tf as createZpk2tf,
   zpk2tfDependencies,
-  mathjsCreateTo as createTo,
+  compatCreateTo as createTo,
   toDependencies,
-  mathjsCreateToBest as createToBest,
+  compatCreateToBest as createToBest,
   toBestDependencies,
-  mathjsCreateSplitUnit as createSplitUnit,
+  compatCreateSplitUnit as createSplitUnit,
   splitUnitDependencies,
-  mathjsCreateSparse as createSparse,
+  compatCreateSparse as createSparse,
   sparseDependencies,
-  mathjsCreateIntersect as createIntersect,
+  compatCreateIntersect as createIntersect,
   intersectDependencies,
-  mathjsCreateResolve as createResolve,
+  compatCreateResolve as createResolve,
   resolveDependencies,
-  mathjsCreateSetUnion as createSetUnion,
+  compatCreateSetUnion as createSetUnion,
   setUnionDependencies,
-  mathjsCreateDivide as createDivide,
+  compatCreateDivide as createDivide,
   divideDependencies,
-  mathjsCreateMean as createMean,
+  compatCreateMean as createMean,
   meanDependencies,
-  mathjsCreatePolynomialRoot as createPolynomialRoot,
+  compatCreatePolynomialRoot as createPolynomialRoot,
   polynomialRootDependencies,
-  mathjsCreateZeta as createZeta,
-  mathjsCreateExpm as createExpm,
+  compatCreateZeta as createZeta,
+  compatCreateExpm as createExpm,
   expmDependencies,
-  mathjsCreateLyap as createLyap,
+  compatCreateLyap as createLyap,
   lyapDependencies,
-  mathjsCreateSylvester as createSylvester,
+  compatCreateSylvester as createSylvester,
   sylvesterDependencies,
-  mathjsCreateSchur as createSchur,
+  compatCreateSchur as createSchur,
   schurDependencies,
-  mathjsCreateRotate as createRotate,
+  compatCreateRotate as createRotate,
   rotateDependencies,
-  mathjsCreateRotationMatrix as createRotationMatrix,
+  compatCreateRotationMatrix as createRotationMatrix,
   rotationMatrixDependencies,
-  mathjsCreateNorm as createNorm,
+  compatCreateNorm as createNorm,
   normDependencies,
-  mathjsCreateEigs as createEigs,
+  compatCreateEigs as createEigs,
   eigsDependencies,
-  mathjsCreateInvmod as createInvmod,
+  compatCreateInvmod as createInvmod,
   invmodDependencies,
-  mathjsCreateXgcd as createXgcd,
+  compatCreateXgcd as createXgcd,
   xgcdDependencies,
-  mathjsCreateCorr as createCorr,
+  compatCreateCorr as createCorr,
   corrDependencies,
-  mathjsCreateStdTransform as createStdTransform,
+  compatCreateStdTransform as createStdTransform,
   stdTransformDependencies,
-  mathjsCreateVarianceTransform as createVarianceTransform,
+  compatCreateVarianceTransform as createVarianceTransform,
   varianceTransformDependencies,
-  mathjsCreateQuantileSeqTransform as createQuantileSeqTransform,
+  compatCreateQuantileSeqTransform as createQuantileSeqTransform,
   quantileSeqTransformDependencies,
-  mathjsCreateQuantileSeq as createQuantileSeq,
+  compatCreateQuantileSeq as createQuantileSeq,
   quantileSeqDependencies,
-  mathjsCreateStd as createStd,
+  compatCreateStd as createStd,
   stdDependencies,
-  mathjsCreateVariance as createVariance,
+  compatCreateVariance as createVariance,
   varianceDependencies,
-  mathjsCreateMad as createMad,
+  compatCreateMad as createMad,
   madDependencies,
-  mathjsCreateMedian as createMedian,
+  compatCreateMedian as createMedian,
   medianDependencies,
-  mathjsCreateSqrtm as createSqrtm,
+  compatCreateSqrtm as createSqrtm,
   sqrtmDependencies,
-  mathjsCreateIfft as createIfft,
-  mathjsCreateFft as createFft,
-  mathjsCreateBellNumbers as createBellNumbers,
+  compatCreateIfft as createIfft,
+  compatCreateFft as createFft,
+  compatCreateBellNumbers as createBellNumbers,
   bellNumbersDependencies,
-  mathjsCreateStirlingS2 as createStirlingS2,
+  compatCreateStirlingS2 as createStirlingS2,
   stirlingS2Dependencies,
-  mathjsCreateMultinomial as createMultinomial,
+  compatCreateMultinomial as createMultinomial,
   multinomialDependencies,
-  mathjsCreateCatalan as createCatalan,
+  compatCreateCatalan as createCatalan,
   catalanDependencies,
-  mathjsCreatePermutations as createPermutations,
+  compatCreatePermutations as createPermutations,
   permutationsDependencies,
-  mathjsCreateSolveODE as createSolveODE,
+  compatCreateSolveODE as createSolveODE,
   solveODEDependencies,
-  mathjsCreateLusolve as createLusolve,
+  compatCreateLusolve as createLusolve,
   lusolveDependencies,
-  mathjsCreateFactorial as createFactorial,
+  compatCreateFactorial as createFactorial,
   factorialDependencies,
-  mathjsCreateGamma as createGamma,
+  compatCreateGamma as createGamma,
   gammaDependencies,
-  mathjsCreateSymbolicEqual as createSymbolicEqual,
+  compatCreateSymbolicEqual as createSymbolicEqual,
   symbolicEqualDependencies,
-  mathjsCreateRationalize as createRationalize,
+  compatCreateRationalize as createRationalize,
   rationalizeDependencies,
-  mathjsCreateDerivative as createDerivative,
+  compatCreateDerivative as createDerivative,
   derivativeDependencies,
-  mathjsCreateSimplify as createSimplify,
+  compatCreateSimplify as createSimplify,
   simplifyDependencies,
-  mathjsCreateSimplifyConstant as createSimplifyConstant,
+  compatCreateSimplifyConstant as createSimplifyConstant,
   simplifyConstantDependencies,
-  mathjsCreateSimplifyCore as createSimplifyCore,
+  compatCreateSimplifyCore as createSimplifyCore,
   simplifyCoreDependencies,
-  mathjsCreateString as createString,
+  compatCreateString as createString,
   stringDependencies,
-  mathjsCreateBoolean as createBoolean,
+  compatCreateBoolean as createBoolean,
   booleanDependencies,
-  mathjsCreateBigint as createBigint,
+  compatCreateBigint as createBigint,
   bigintDependencies,
-  mathjsCreateComposition as createComposition,
+  compatCreateComposition as createComposition,
   compositionDependencies,
-  mathjsCreateKldivergence as createKldivergence,
+  compatCreateKldivergence as createKldivergence,
   kldivergenceDependencies,
-  mathjsCreateFreqz as createFreqz,
+  compatCreateFreqz as createFreqz,
   freqzDependencies,
-  mathjsCreateCombinations as createCombinations,
+  compatCreateCombinations as createCombinations,
   combinationsDependencies,
-  mathjsCreateCombinationsWithRep as createCombinationsWithRep,
+  compatCreateCombinationsWithRep as createCombinationsWithRep,
   combinationsWithRepDependencies,
   createNum,
   numDependencies,
@@ -5638,13 +5638,13 @@ export {
   reviverDependencies,
   createVersion,
   versionDependencies,
-  mathjsCreateHelpClass as createHelpClass,
+  compatCreateHelpClass as createHelpClass,
   HelpDependencies,
   createHelp,
   helpDependencies,
-  mathjsCreateParser as createParser,
+  compatCreateParser as createParser,
   parserDependencies,
-  mathjsCreateParserClass as createParserClass,
+  compatCreateParserClass as createParserClass,
   ParserDependencies,
   typedDependencies,
 };

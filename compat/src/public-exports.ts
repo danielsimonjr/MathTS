@@ -34,11 +34,11 @@ import { matrix as baseMatrix, sparse as baseSparse } from './factories/shims.js
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 import {
   isMathjsFraction,
-  mathjsFractionClass,
+  compatFractionClass,
   type MathjsFraction,
 } from './fraction/fraction-class.js';
 import { withNamedTypedErrors } from './errors/error-mapping.js';
-import { compatMathjsSolveODE } from './parity/parity-g05.js';
+import { CompatSolveODE } from './parity/parity-g05.js';
 import {
   Chain,
   chain,
@@ -85,7 +85,7 @@ export type { MathJSConfig, MathJSConfig as ConfigOptions } from './types/config
 export type {
   CreateUnitOptions,
   Distribution,
-  MathJSFactoryDependencies as FactoryDependencies,
+  CompatFactoryDependencies as FactoryDependencies,
   FactoryFunction,
   FactoryFunctionMap,
   FormatOptions,
@@ -191,7 +191,7 @@ export {
 
 export { compatReplacer as replacer } from './serialization/serialization.js';
 const namedSolveODE = /* #__PURE__ */ setFunctionMetadata(
-  /* #__PURE__ */ withNamedTypedErrors(compatMathjsSolveODE),
+  /* #__PURE__ */ withNamedTypedErrors(CompatSolveODE),
   'length',
   2
 );
@@ -435,7 +435,7 @@ export {
 } from '@danielsimonjr/mathts-core';
 
 /** mathjs 15.3.0 fraction.js constructor with metadata (#1779). */
-export { mathjsFractionClass as Fraction, isMathjsFraction, type MathjsFraction };
+export { compatFractionClass as Fraction, isMathjsFraction, type MathjsFraction };
 /** True for mathjs-tagged fraction.js values or MathTS core `Fraction` instances. */
 export function isFraction(value: unknown): value is MathjsFraction {
   return isMathjsFraction(value) || isCoreFraction(value);

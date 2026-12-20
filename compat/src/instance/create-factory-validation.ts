@@ -10,7 +10,7 @@ export function isCompatFactory(value: unknown): value is FactoryFn {
 }
 
 /** The `isFactory` test of mathjs 15.3.0. */
-export function isMathjsFactory(value: unknown): value is {
+export function isFactoryWithDependencies(value: unknown): value is {
   (deps: Record<string, unknown>): unknown;
   fn: string;
   dependencies: readonly string[];
@@ -54,6 +54,6 @@ export function assertNoNullImport(factories: unknown): void {
   deepFlattenInto(factories, flat);
   for (const value of Object.values(flat)) {
     if (value === null) readModuleTag(value);
-    if (!isMathjsFactory(value)) return;
+    if (!isFactoryWithDependencies(value)) return;
   }
 }

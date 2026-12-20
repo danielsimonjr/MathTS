@@ -4,7 +4,7 @@
  *
  * **Owner:** G14 PR #1730 (`wrapCompatUnitClass` / `wrapCompatUnitSources`).
  * G01 PR #1731 also needed `isValuelessUnit('d') === false` (#1557). That name is
- * not a mathjs `Unit.UNITS` key, so {@link isMathjsValuelessUnitName} is false.
+ * not a mathjs `Unit.UNITS` key, so {@link isCompatValuelessUnitName} is false.
  * Extra core names stay on the closed-over table (so `createUnit` override and
  * `_findUnit` still see them) but are hidden from `Object.keys` and from
  * `isValuelessUnit`. Do not wrap `isValuelessUnit` again in `instance-api.ts`.
@@ -12,7 +12,7 @@
  */
 
 import { NEW_OPERATOR_MESSAGE } from '../instance/constructors-without-new.js';
-import { toMathjsError } from '../errors/error-mapping.js';
+import { toCompatError } from '../errors/error-mapping.js';
 import { defineLazyTypedSurface } from '../function-metadata.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { Complex, isUnit } from '@danielsimonjr/mathts-core';
@@ -26,9 +26,9 @@ import {
 import { patchCompatUnitTypeConverters } from './patch-unit-converters.js';
 import { patchCompatUnitParity, type CompatUnitParityClass } from './patch-unit-parity.js';
 
-const MATHJS_UNIT_NAME_SET = new Set(COMPAT_UNIT_NAMES);
+const COMPAT_UNIT_NAME_SET = new Set(COMPAT_UNIT_NAMES);
 
-const MATHJS_UNIT_STATIC_KEYS = [
+const COMPAT_UNIT_STATIC_KEYS = [
   'parse',
   'isValuelessUnit',
   'fromJSON',
@@ -46,18 +46,18 @@ const MATHJS_UNIT_STATIC_KEYS = [
   'UNIT_SYSTEMS',
   'UNITS',
 ] as const;
-const MATHJS_PREFIX_GROUP_SETS = new Map(
+const COMPAT_PREFIX_GROUP_SETS = new Map(
   Object.entries(COMPAT_PREFIX_GROUPS).map(([group, prefixes]) => [group, new Set(prefixes)])
 );
-const MATHJS_UNITS_LONGEST_FIRST = [...COMPAT_UNIT_NAMES].sort((a, b) => b.length - a.length);
+const COMPAT_UNITS_LONGEST_FIRST = [...COMPAT_UNIT_NAMES].sort((a, b) => b.length - a.length);
 
 /** True when `name` is a mathjs 15.3.0 valueless unit (base or allowed `prefix+base`). */
-export function isMathjsValuelessUnitName(name: string): boolean {
-  if (MATHJS_UNIT_NAME_SET.has(name)) return true;
-  for (const unit of MATHJS_UNITS_LONGEST_FIRST) {
+export function isCompatValuelessUnitName(name: string): boolean {
+  if (COMPAT_UNIT_NAME_SET.has(name)) return true;
+  for (const unit of COMPAT_UNITS_LONGEST_FIRST) {
     if (name.length <= unit.length || !name.endsWith(unit)) continue;
     const group = COMPAT_UNIT_PREFIX_GROUP[unit];
-    const prefixes = group === undefined ? undefined : MATHJS_PREFIX_GROUP_SETS.get(group);
+    const prefixes = group === undefined ? undefined : COMPAT_PREFIX_GROUP_SETS.get(group);
     if (prefixes?.has(name.slice(0, name.length - unit.length))) return true;
   }
   return false;
@@ -75,16 +75,16 @@ export type CompatUnitConstructorLike = {
  * mathjs: the stub copies the named core unit and may override its scale.
  * `Ah` is an electric charge of 3600 C (`new Unit(1.4, 'Ah').value === 5040`).
  */
-const MATHJS_UNIT_CLONES: Readonly<Record<string, { from: string; value?: number }>> = {
+const COMPAT_UNIT_CLONES: Readonly<Record<string, { from: string; value?: number }>> = {
   Ah: { from: 'C', value: 3600 },
   ton: { from: 'shortton' },
   tons: { from: 'shortton' },
 };
 
-function mathjsMissingStubs(units: Record<string, unknown>): void {
+function compatMissingStubs(units: Record<string, unknown>): void {
   for (const name of COMPAT_UNIT_NAMES) {
     if (Object.hasOwn(units, name)) continue;
-    const clone = Object.hasOwn(MATHJS_UNIT_CLONES, name) ? MATHJS_UNIT_CLONES[name] : undefined;
+    const clone = Object.hasOwn(COMPAT_UNIT_CLONES, name) ? COMPAT_UNIT_CLONES[name] : undefined;
     const source = clone === undefined ? undefined : units[clone.from];
     if (clone !== undefined && typeof source === 'object' && source !== null) {
       const copy: Record<string, unknown> = { ...(source as Record<string, unknown>), name };
@@ -119,7 +119,7 @@ function restoreReactivePowerScale(units: Record<string, unknown>): void {
 
 /** Materialize MathJS's public Unit statics on the compatibility-owned class. */
 function ownCompatUnitStatics(Unit: object): void {
-  for (const name of MATHJS_UNIT_STATIC_KEYS) {
+  for (const name of COMPAT_UNIT_STATIC_KEYS) {
     const value = Reflect.get(Unit, name);
     Reflect.deleteProperty(Unit, name);
     Object.defineProperty(Unit, name, {
@@ -167,14 +167,14 @@ export function wrapCompatUnitClass<T extends CompatUnitConstructorLike>(
   }
   const units = Base.UNITS;
   const originalKeys = new Set(Object.keys(units));
-  mathjsMissingStubs(units);
+  compatMissingStubs(units);
   restoreReactivePowerScale(units);
 
   const isVisibleKey = (prop: string): boolean =>
-    MATHJS_UNIT_NAME_SET.has(prop) || !originalKeys.has(prop) || registeredNames.has(prop);
+    COMPAT_UNIT_NAME_SET.has(prop) || !originalKeys.has(prop) || registeredNames.has(prop);
 
   Base.isValuelessUnit = (name: string): boolean => {
-    if (isMathjsValuelessUnitName(name) || registeredNames.has(name)) return true;
+    if (isCompatValuelessUnitName(name) || registeredNames.has(name)) return true;
     if (!Object.hasOwn(units, name)) return false;
     if (typeof units[name] === 'string') return true;
     if (!originalKeys.has(name)) return true;
@@ -206,22 +206,22 @@ export function wrapCompatUnitClass<T extends CompatUnitConstructorLike>(
 }
 
 /** mathjs 15.3.0 parses these; native `core` throws or reads a different table. */
-const MATHJS_UNIT_PARSE_ALIASES: Readonly<Record<string, string>> = {
+const COMPAT_UNIT_PARSE_ALIASES: Readonly<Record<string, string>> = {
   ton: 'shortton',
   tons: 'shortton',
 };
 
-function rewriteMathjsUnitString(uStr: string): string {
+function rewriteCompatUnitString(uStr: string): string {
   const trimmed = uStr.trim();
-  return MATHJS_UNIT_PARSE_ALIASES[trimmed] ?? trimmed;
+  return COMPAT_UNIT_PARSE_ALIASES[trimmed] ?? trimmed;
 }
 
 /** Single-token unit strings native `core` exposes but mathjs 15.3.0 rejects in `unit()`. */
-const MATHJS_REJECTED_UNIT_TOKENS = new Set(['c']);
+const COMPAT_REJECTED_UNIT_TOKENS = new Set(['c']);
 
-function rejectMathjsIncompatibleUnitToken(uStr: string): void {
+function rejectCompatIncompatibleUnitToken(uStr: string): void {
   const trimmed = uStr.trim();
-  if (!trimmed.includes(' ') && MATHJS_REJECTED_UNIT_TOKENS.has(trimmed)) {
+  if (!trimmed.includes(' ') && COMPAT_REJECTED_UNIT_TOKENS.has(trimmed)) {
     throw new SyntaxError(`Unit "${trimmed}" not found.`);
   }
 }
@@ -353,7 +353,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
   // Remove their defaults from the instance table so callers can define those names.
   for (const [name, definition] of Object.entries(sources.Unit.UNITS)) {
     if (
-      !MATHJS_UNIT_NAME_SET.has(name) &&
+      !COMPAT_UNIT_NAME_SET.has(name) &&
       typeof definition === 'object' &&
       definition !== null &&
       'logarithmic' in definition
@@ -379,7 +379,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
     isCoreOnlyUnit: (name) =>
       !insideCreateUnit &&
       builtinUnitKeys.has(name) &&
-      !MATHJS_UNIT_NAME_SET.has(name) &&
+      !COMPAT_UNIT_NAME_SET.has(name) &&
       !registeredNames.has(name),
     onUnitsCreated: (names) => {
       for (const name of names) registeredNames.add(name);
@@ -390,8 +390,8 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
   const wrappedUnit = (...args: unknown[]): unknown => {
     try {
       if (args.length >= 2 && typeof args[1] === 'string') {
-        rejectMathjsIncompatibleUnitToken(args[1]);
-        args = [args[0], rewriteMathjsUnitString(args[1]), ...args.slice(2)];
+        rejectCompatIncompatibleUnitToken(args[1]);
+        args = [args[0], rewriteCompatUnitString(args[1]), ...args.slice(2)];
       }
       if (args.length === 1 && isCollection(args[0])) {
         return deepMap(args[0], (entry: unknown) => wrappedUnit(entry));
@@ -423,7 +423,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       }
       return unit(...args);
     } catch (error) {
-      throw toMathjsError(error);
+      throw toCompatError(error);
     }
   };
   const wrappedCreateUnit = (...args: unknown[]) => {

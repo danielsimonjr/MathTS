@@ -1,6 +1,6 @@
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { formatErrorMessage, MathError } from '@danielsimonjr/mathts-core';
-import { toMathjsError } from '../errors/error-mapping.js';
+import { toCompatError } from '../errors/error-mapping.js';
 import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';
 
 /** Project errors at the shim boundary while preserving each factory's own metadata. */
@@ -28,7 +28,7 @@ export function projectFactory<T extends (...args: never[]) => unknown>(native: 
               );
           }
         }
-        throw toMathjsError(error);
+        throw toCompatError(error);
       }
     },
   });

@@ -1,10 +1,10 @@
 /**
- * Regression coverage for {@link createMathjsUnitParse} error paths and number modes (#1784).
+ * Regression coverage for {@link createCompatUnitParse} error paths and number modes (#1784).
  */
 import { requireMembers, runtimeFunction } from '../../helpers/runtime-surface.js';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
-import { createMathjsUnitParse, type MathjsUnitParseHost } from '../../../src/units/unit-parse.js';
+import { createCompatUnitParse, type CompatUnitParseHost } from '../../../src/units/unit-parse.js';
 
 type UnitClass = {
   parse(text: string, options?: { allowNoUnits?: boolean }): { value: unknown; toString(): string };
@@ -17,7 +17,7 @@ function mockParseHost(overrides?: {
   ) => { unit: { dimensions: number[]; base?: { key: string } }; prefix: null } | null;
   isValidAlpha?: (c: string) => boolean;
   fractionAlwaysThrows?: boolean;
-}): MathjsUnitParseHost {
+}): CompatUnitParseHost {
   const meter = { dimensions: [1, 0, 0, 0, 0, 0, 0, 0, 0], base: { key: 'LENGTH' } };
   class MockUnitHost {
     units: { unit: typeof meter; prefix: null; power: number }[] = [];
@@ -50,7 +50,7 @@ function mockParseHost(overrides?: {
       ((name: string) => (name === 'm' || name === 'meter' ? { unit: meter, prefix: null } : null));
     static isValidAlpha = overrides?.isValidAlpha ?? ((c: string) => /[a-zA-Z]/.test(c));
   }
-  return requireMembers<MathjsUnitParseHost>(MockUnitHost, '_findUnit', 'isValidAlpha');
+  return requireMembers<CompatUnitParseHost>(MockUnitHost, '_findUnit', 'isValidAlpha');
 }
 
 describe('mathjs Unit.parse (compat)', () => {
@@ -97,20 +97,20 @@ describe('mathjs Unit.parse (compat)', () => {
 
 describe('createMathjsUnitParse (direct)', () => {
   it('covers number modes and trailing parse errors on a minimal host', () => {
-    const parse = createMathjsUnitParse(mockParseHost(), () => 'number');
+    const parse = createCompatUnitParse(mockParseHost(), () => 'number');
     const ok = parse('2 * meter');
     expect(ok.value).toBe(2);
     expect(ok.units).toHaveLength(1);
 
-    const parseBn = createMathjsUnitParse(mockParseHost(), () => 'BigNumber');
+    const parseBn = createCompatUnitParse(mockParseHost(), () => 'BigNumber');
     expect(parseBn('3.5 m').value).toEqual({ t: 'bn', x: '3.5' });
 
-    expect(createMathjsUnitParse(mockParseHost(), () => 'Fraction')('1.25 m').value).toEqual({
+    expect(createCompatUnitParse(mockParseHost(), () => 'Fraction')('1.25 m').value).toEqual({
       t: 'fr',
       x: '1.25',
     });
     expect(
-      createMathjsUnitParse(
+      createCompatUnitParse(
         mockParseHost({ fractionAlwaysThrows: true }),
         () => 'Fraction'
       )('1.25 m').value
@@ -124,7 +124,7 @@ describe('createMathjsUnitParse (direct)', () => {
   });
 
   it('covers exponent disambiguation and bare numeric edge cases', () => {
-    const parse = createMathjsUnitParse(
+    const parse = createCompatUnitParse(
       mockParseHost({
         findUnit: (name) => {
           const meter = { dimensions: [1, 0, 0, 0, 0, 0, 0, 0, 0], base: { key: 'LENGTH' } };
@@ -140,7 +140,7 @@ describe('createMathjsUnitParse (direct)', () => {
     expect(parse('4exa m').units).toHaveLength(2);
     expect(parse('2e+1 m').value).toBe(20);
 
-    const parseNoValue = createMathjsUnitParse(mockParseHost(), () => undefined);
+    const parseNoValue = createCompatUnitParse(mockParseHost(), () => undefined);
     expect(() => parseNoValue('42')).toThrow(/contains no units/);
     expect(parseNoValue('42', { allowNoUnits: true }).units).toHaveLength(0);
   });

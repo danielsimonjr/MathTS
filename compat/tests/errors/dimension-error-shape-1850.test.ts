@@ -1,7 +1,7 @@
 import { DimensionError as NativeError } from '@danielsimonjr/mathts-core/internal';
 import { all as oracleAll, create as createOracle, lup as oracleLup } from 'mathjs';
 import * as mathjs from 'mathjs';
-import { toMathjsError } from '../../src/errors/error-mapping.js';
+import { toCompatError } from '../../src/errors/error-mapping.js';
 import { sweepPool } from '../parity/oracle-harness/sweep.js';
 import { describe, expect, it } from 'vitest';
 import {
@@ -185,7 +185,7 @@ it.each(['instance', 'mathjs'] as const)(
       named: surface === 'mathjs' ? 'mathjs' : undefined,
       onCompatError(name, error) {
         errorCount++;
-        if (error instanceof Error && toMathjsError(error) !== error) {
+        if (error instanceof Error && toCompatError(error) !== error) {
           leaks.add(`${name}: ${error.constructor.name}: ${error.message}`);
         }
       },

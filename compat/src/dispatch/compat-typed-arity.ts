@@ -1,5 +1,5 @@
 import type { mathTyped } from '@danielsimonjr/mathts-core';
-import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionClass } from '../fraction/fraction-class.js';
 import { setFunctionMetadata } from '../function-metadata.js';
 
 type Registry = {
@@ -8,11 +8,11 @@ type Registry = {
 };
 
 /** Normalize the arity of dispatchers built by a compat-owned typed registry. */
-export function withMathjsTypedArity<T extends (...args: never[]) => unknown>(typed: T): T {
+export function withCompatTypedArity<T extends (...args: never[]) => unknown>(typed: T): T {
   const registry = typed as T & Registry;
   const createChild = registry.create;
   registry.create = function create(this: Registry) {
-    return withMathjsTypedArity(createChild.call(this));
+    return withCompatTypedArity(createChild.call(this));
   };
   return new Proxy(typed, {
     apply(target, receiver, args) {
@@ -31,7 +31,7 @@ export function installBigintConversions<T extends Pick<typeof mathTyped, 'addCo
 ): T {
   for (const [to, Constructor] of [
     ['BigNumber', BigNumber],
-    ['Fraction', mathjsFractionClass],
+    ['Fraction', compatFractionClass],
   ] as const) {
     typed.addConversion(
       { from: 'bigint', to, convert: (value: unknown) => new Constructor(String(value)) },

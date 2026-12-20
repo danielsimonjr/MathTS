@@ -82,7 +82,7 @@ export function assertSparseCellStorable(value: unknown): void {
     if (isMathjsFraction(value) || isComplexParts(value)) return;
   }
   // A string, null, undefined or another object: the answer, or the error, of mathjs.
-  mathjsIsZero?.(value);
+  compatIsZero?.(value);
 }
 
 /** {@link assertSparseCellStorable} for every cell of Array data (rows of cells). */
@@ -101,7 +101,7 @@ export function hasSparseArrayCells(data: unknown): data is unknown[] {
   return Array.isArray(data) && data.some((row) => Array.isArray(row) && row.some(Array.isArray));
 }
 
-let mathjsIsZero: ((value: unknown) => unknown) | undefined;
+let compatIsZero: ((value: unknown) => unknown) | undefined;
 
 /**
  * Give this module the mathjs `isZero` of the package kernel. The entry module binds it
@@ -109,7 +109,7 @@ let mathjsIsZero: ((value: unknown) => unknown) | undefined;
  * module through the sparse matrix class, so a direct import would be a cycle.
  */
 export function bindSparseCellZeroTest(isZero: (value: unknown) => unknown): void {
-  mathjsIsZero = isZero;
+  compatIsZero = isZero;
 }
 
 /** Drop structural zeros from a dense 2-D nest before the native sparse constructor runs. */

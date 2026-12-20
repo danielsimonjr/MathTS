@@ -45,7 +45,7 @@ interface ZetaDeps {
 }
 
 /** Riemann zeta as implemented in mathjs 15.3.0 (`function/special/zeta.js`). */
-export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
+export function createCompatZeta(deps: ZetaDeps): CompatTyped {
   const { typed, config, equal, smallerEq, isBounded, isNegative, Complex, BigNumber, pi } = deps;
   const multiply = deps.multiply as NumericOp;
   const pow = deps.pow as NumericOp;
@@ -184,7 +184,7 @@ interface SymbolicEqualDeps {
 }
 
 /** mathjs 15.3.0 symbolicEqual (simplify-only; no exact polynomial shortcuts). */
-export function createMathjsSymbolicEqual(deps: SymbolicEqualDeps): CompatTyped {
+export function createCompatSymbolicEqual(deps: SymbolicEqualDeps): CompatTyped {
   const { typed, simplify } = deps;
   const OperatorNode =
     deps.OperatorNode ?? (nativeParse('a-b').constructor as SymbolicOperatorNode);
@@ -214,7 +214,7 @@ interface RangeDeps {
  * mathjs 15.3.0 BigNumber `range` string parsing ignores `includeEnd`
  * (`_strRange` passes it to `_out`, not `_range`). Mirror that quirk only.
  */
-export function createMathjsRange(deps: RangeDeps): (...args: unknown[]) => unknown {
+export function createCompatRange(deps: RangeDeps): (...args: unknown[]) => unknown {
   const { nativeRange, config } = deps;
   return new Proxy(nativeRange, {
     apply(target, thisArg, argArray: unknown[]): unknown {
@@ -252,7 +252,7 @@ export function createMathjsRange(deps: RangeDeps): (...args: unknown[]) => unkn
  * `createRangeTransform`, calling the G18 range proxy so BigNumber string
  * evaluate matches mathjs without replacing instance.range (direct calls).
  */
-export function createMathjsRangeEvaluate(
+export function createCompatRangeEvaluate(
   range: (...args: unknown[]) => unknown,
   typed: CompatTyped
 ): (...args: unknown[]) => unknown {

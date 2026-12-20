@@ -14,7 +14,7 @@ import {
   SparseMatrix as NativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
 import * as compatNamed from '../../../src/index.js';
-import { MATHJS_DISPATCH_NAMES } from '../../../src/dispatch/dispatch-bundle.js';
+import { COMPAT_DISPATCH_NAMES } from '../../../src/dispatch/dispatch-bundle.js';
 
 /** A value or function of either library, read through the same loose surface. */
 interface Lib {
@@ -194,7 +194,7 @@ interface Comparison {
 function compare(compatLib: Lib, mathjsLib: Lib, compatFns: Lib): Comparison {
   const shape: string[] = [];
   const other: string[] = [];
-  for (const name of MATHJS_DISPATCH_NAMES) {
+  for (const name of COMPAT_DISPATCH_NAMES) {
     for (const c of cases(name)) {
       const mathjs = outcome(mathjsLib, () =>
         c.run(mathjsLib, 'mathjs', mathjsLib[name] as (...a: unknown[]) => unknown)
@@ -213,7 +213,7 @@ function compare(compatLib: Lib, mathjsLib: Lib, compatFns: Lib): Comparison {
 
 describe('#1853 native matrix operands of the 45 arithmetic and bitwise functions', () => {
   it('the case list covers 45 functions', () => {
-    expect(MATHJS_DISPATCH_NAMES).toHaveLength(45);
+    expect(COMPAT_DISPATCH_NAMES).toHaveLength(45);
     const n = NATIVE.length;
     const all = n + OTHERS.length;
     // One-operand calls, the pairs with a native operand, and one three-operand call.

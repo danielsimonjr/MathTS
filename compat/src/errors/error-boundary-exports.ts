@@ -21,16 +21,16 @@ import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { createCompatGamma } from '../statistics/gamma.js';
 import { instanceSymbols } from '../instance/instance-symbols.js';
 import { setFunctionMetadata } from '../function-metadata.js';
-import { runWithMathjsErrors, withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
+import { runWithCompatErrors, withCompatErrors, withNamedTypedErrors } from './error-mapping.js';
 import { keepSurface } from '../parity/parity-g02.js';
 import {
   validateScalarSubset,
-  getSubsetWithMathjsSignatures,
+  getSubsetWithCompatSignatures,
 } from '../matrix/compat-subset-signatures.js';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
 
 function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
-  return setFunctionMetadata(withMathjsErrors(fn), 'length', 2);
+  return setFunctionMetadata(withCompatErrors(fn), 'length', 2);
 }
 
 const columnBoundary: CompatMatrixSlice<typeof mathFunctions.column> =
@@ -43,7 +43,7 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
   >;
   const { signatures } = mathFunctions.factorial;
   const scalar = (key: string) => (input: unknown) =>
-    runWithMathjsErrors(() => signatures[key](input));
+    runWithCompatErrors(() => signatures[key](input));
   const collection = (input: unknown): unknown =>
     deepMap(input, (entry: unknown) => factorial(entry));
   const factorial = typedBoundary(
@@ -92,7 +92,7 @@ const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ (() => {
     return subset(...args);
   };
   return typedBoundary(
-    keepSurface(getSubsetWithMathjsSignatures(), invoke) as typeof mathFunctions.subset
+    keepSurface(getSubsetWithCompatSignatures(), invoke) as typeof mathFunctions.subset
   );
 })();
 

@@ -4,7 +4,7 @@ import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { adaptSparseElementwiseBinary } from '@danielsimonjr/mathts-matrix/sparse-elementwise-binary';
 import { defineLazyTypedSurface } from '../function-metadata.js';
-import type { MathjsTypedErrorData } from '../errors/typed-errors.js';
+import type { CompatTypedErrorData } from '../errors/typed-errors.js';
 
 type MatrixCtor = new (data: unknown) => unknown;
 
@@ -62,7 +62,7 @@ function checkFirstArgument(value: unknown): void {
   try {
     validateFirstArgument(value);
   } catch (error) {
-    const data = (error as { data?: MathjsTypedErrorData }).data;
+    const data = (error as { data?: CompatTypedErrorData }).data;
     if (data?.category === 'wrongType' && data.actual) {
       throw unexpectedFirstArgument(data.actual);
     }

@@ -12,7 +12,7 @@
 import { compatDecimalResult, type CompatDecimalBigNumberCtor } from '../bignumber/bignumber.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { withMathjsDispatchOrder, type DispatchRegistry } from '../dispatch/dispatch-order.js';
+import { withCompatDispatchOrder, type DispatchRegistry } from '../dispatch/dispatch-order.js';
 
 const factory = factory_compatBridge.factory;
 
@@ -60,7 +60,7 @@ interface ButcherTableau {
  * `solveODE` port of the mathjs 15.3.0 adaptive Runge-Kutta factory (#1584).
  * The initial step is `(tEnd - tStart) / 1` unless `firstStep` is given.
  */
-export const createMathjsSolveODE = /* #__PURE__ */ factory(
+export const createCompatSolveODE = /* #__PURE__ */ factory(
   'solveODE',
   [
     'typed',
@@ -321,7 +321,7 @@ export const createMathjsSolveODE = /* #__PURE__ */ factory(
       },
     };
     return typeof typed._findType === 'function'
-      ? withMathjsDispatchOrder(typed as CompatTyped & DispatchRegistry, 'solveODE', signatures)
+      ? withCompatDispatchOrder(typed as CompatTyped & DispatchRegistry, 'solveODE', signatures)
       : typed('solveODE', signatures);
   }
 ) as ReturnType<typeof factory_compatBridge.compatFactoryExports>['createSolveODE'];

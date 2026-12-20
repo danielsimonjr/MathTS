@@ -2,9 +2,9 @@ import { members } from '../../parity/runtime.js';
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { create, all } from '../../../src/index.js';
-import { createMathjsKernel } from '../../../src/dispatch/kernel.js';
+import { createCompatKernel } from '../../../src/dispatch/kernel.js';
 import {
-  mathjsSignatureOrder,
+  compatSignatureOrder,
   type DispatchRegistry,
 } from '../../../src/dispatch/dispatch-order.js';
 import { outcome, type SweepLib } from '../../parity/oracle-harness/sweep-1788.js';
@@ -60,7 +60,7 @@ describe('#1788 the typed-function 4.2.1 dispatch order of quantileSeq', () => {
       quantileSeq: { _typedFunctionData: { signatures: { params: OracleParam[] }[] } };
     };
     const math = create(all) as Record<string, unknown>;
-    const typed = createMathjsKernel({
+    const typed = createCompatKernel({
       config: (math.config as () => never)(),
       BigNumber: math.BigNumber,
       Complex: math.Complex,
@@ -84,7 +84,7 @@ describe('#1788 the typed-function 4.2.1 dispatch order of quantileSeq', () => {
     const expected = oracle.quantileSeq._typedFunctionData.signatures.map((s) =>
       show(s.params, oracleNames)
     );
-    const actual = mathjsSignatureOrder(typed, QUANTILE_SEQ_SIGNATURES).map((s) =>
+    const actual = compatSignatureOrder(typed, QUANTILE_SEQ_SIGNATURES).map((s) =>
       show(s.params as OracleParam[], ownNames)
     );
     expect(actual.length).toBeGreaterThan(100);

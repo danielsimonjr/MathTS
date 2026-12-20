@@ -45,7 +45,7 @@ function quickSelect(arr: unknown[], k: number, compare: Order): unknown {
 }
 
 /** Bind the compatibility selector to the scalar operations of its dispatcher. */
-export function createMathjsPartitionSelect(
+export function createPartitionSelectKernel(
   typed: TypedBuilder,
   compare: Order,
   isNumeric: Fn,

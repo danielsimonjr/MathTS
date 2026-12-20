@@ -5,7 +5,7 @@
  * `createCompatUnitSources` builds (and to its prototype), never to
  * `instanceSymbols.Unit` or to the native `core` class:
  *
- * - `Unit.parse` follows the mathjs grammar ({@link createMathjsUnitParse}).
+ * - `Unit.parse` follows the mathjs grammar ({@link createCompatUnitParse}).
  * - `Unit.isValidAlpha` becomes an accessor, so an override that a caller assigns on
  *   any wrapper of the class reaches the function that `createUnit` and `parse` call.
  * - `Unit.createUnitSingle` lets a caller define a name that only native `core`
@@ -17,18 +17,18 @@
  */
 import { isUnitValue, type UnitInstance } from '@danielsimonjr/mathts-core';
 import {
-  createMathjsUnitParse,
-  type MathjsUnitParse,
-  type MathjsUnitParseHost,
+  createCompatUnitParse,
+  type CompatUnitParse,
+  type CompatUnitParseHost,
 } from './unit-parse.js';
 
 /** The offset that mathjs 15.3.0 `Unit.prototype.toBest` uses when the caller gives none. */
-export const MATHJS_TO_BEST_OFFSET = 1.2;
+export const COMPAT_TO_BEST_OFFSET = 1.2;
 
 /** Statics and prototype of an instance unit class that the parity patches read or replace. */
-export type CompatUnitParityClass = MathjsUnitParseHost & {
+export type CompatUnitParityClass = CompatUnitParseHost & {
   prototype: object;
-  parse: MathjsUnitParse;
+  parse: CompatUnitParse;
   UNITS: Record<string, unknown>;
   _findUnit: (name: string, unrestricted?: boolean) => { unit: unknown; prefix: unknown } | null;
   createUnitSingle: (name: unknown, definition?: unknown, options?: unknown) => unknown;
@@ -126,7 +126,7 @@ function installToBest(Unit: CompatUnitParityClass): void {
     unitList?: unknown,
     toBestOptions?: Record<string, unknown>
   ): unknown {
-    return native.call(this, unitList, { offset: MATHJS_TO_BEST_OFFSET, ...toBestOptions });
+    return native.call(this, unitList, { offset: COMPAT_TO_BEST_OFFSET, ...toBestOptions });
   };
 }
 
@@ -163,7 +163,7 @@ export function patchCompatUnitParity(
   Unit: CompatUnitParityClass,
   options: CompatUnitParityOptions
 ): void {
-  Unit.parse = createMathjsUnitParse(Unit, options.numberMode);
+  Unit.parse = createCompatUnitParse(Unit, options.numberMode);
   installIsValidAlpha(Unit);
   installFindUnitStringAliases(Unit);
   installCreateUnitSingle(Unit, options);

@@ -22,11 +22,11 @@ import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as functions from '@danielsimonjr/mathts-functions';
 import * as compat from '../../src/index.js';
 import {
-  MATHJS_ERROR_BOUNDARY_NAMES,
-  applyMathjsErrorBoundaries,
-  runWithMathjsErrors,
-  toMathjsError,
-  withMathjsErrors,
+  COMPAT_ERROR_BOUNDARY_NAMES,
+  applyCompatErrorBoundaries,
+  runWithCompatErrors,
+  toCompatError,
+  withCompatErrors,
 } from '../../src/errors/error-mapping.js';
 
 /** The loose surface the cases call: mathjs and compat take the same calls. */
@@ -241,7 +241,7 @@ describe('#1799 convergence failure', () => {
       }),
       { values: [1], vectors: [] }
     );
-    const mapped = toMathjsError(native) as Error & { values: number[]; vectors: unknown[] };
+    const mapped = toCompatError(native) as Error & { values: number[]; vectors: unknown[] };
     expect(Object.getPrototypeOf(mapped)).toBe(Error.prototype);
     expect(mapped.message).toBe(native.message);
     expect(Object.keys(mapped)).toEqual(['values', 'vectors']);
@@ -251,7 +251,7 @@ describe('#1799 convergence failure', () => {
 
 describe('#1799 toMathjsError', () => {
   it('maps a ParseError to a SyntaxError with char', () => {
-    const mapped = toMathjsError(
+    const mapped = toCompatError(
       new ParseError('Value expected', { offset: 3, expression: '2 +*' })
     );
     expect(Object.getPrototypeOf(mapped)).toBe(SyntaxError.prototype);
@@ -263,7 +263,7 @@ describe('#1799 toMathjsError', () => {
   });
 
   it('maps a ParseError without a position to a SyntaxError without char', () => {
-    const mapped = toMathjsError(new ParseError('too long'));
+    const mapped = toCompatError(new ParseError('too long'));
     expect(Object.getPrototypeOf(mapped)).toBe(SyntaxError.prototype);
     expect(Object.keys(mapped as object)).toEqual([]);
   });
@@ -273,7 +273,7 @@ describe('#1799 toMathjsError', () => {
     ['DomainError', new DomainError({ fn: 'f', value: 1, domain: 'x > 1' })],
     ['NumericError', new NumericError({ reason: 'overflow', fn: 'f' })],
   ])('maps a %s to a plain Error with the same message', (_name, native) => {
-    const mapped = toMathjsError(native) as Error;
+    const mapped = toCompatError(native) as Error;
     expect(Object.getPrototypeOf(mapped)).toBe(Error.prototype);
     expect(mapped.name).toBe('Error');
     expect(mapped.message).toBe(native.message);
@@ -286,7 +286,7 @@ describe('#1799 toMathjsError', () => {
       new UnitParseError('Unit "foo" not found.'),
       new AmbiguousUnitError('min', ['minute', 'milli-inch'], 'Write the full name.'),
     ]) {
-      const mapped = toMathjsError(native) as Error;
+      const mapped = toCompatError(native) as Error;
       expect(Object.getPrototypeOf(mapped)).toBe(SyntaxError.prototype);
       expect(mapped.message).toBe(native.message);
       expect(Object.keys(mapped)).toEqual([]);
@@ -305,19 +305,19 @@ describe('#1799 toMathjsError', () => {
       undefined,
       null,
     ];
-    for (const value of same) expect(toMathjsError(value)).toBe(value);
+    for (const value of same) expect(toCompatError(value)).toBe(value);
   });
 
   it('returns a native subclass of a canonical class unchanged', () => {
     const error = new functions.GL4ConvergenceError();
-    expect(toMathjsError(error)).toBe(error);
+    expect(toCompatError(error)).toBe(error);
   });
 
   it('runWithMathjsErrors returns the result or throws the mapped error', () => {
-    expect(runWithMathjsErrors(() => 7)).toBe(7);
+    expect(runWithCompatErrors(() => 7)).toBe(7);
     expect(
       shapeOf(() =>
-        runWithMathjsErrors(() => {
+        runWithCompatErrors(() => {
           throw new NumericError({ reason: 'singular' });
         })
       )
@@ -331,7 +331,7 @@ describe('#1799 withMathjsErrors', () => {
       return this.base + a + b;
     }
     const tagged = Object.assign(original, { rules: ['r'] });
-    const wrapped = withMathjsErrors(tagged);
+    const wrapped = withCompatErrors(tagged);
     expect(wrapped).not.toBe(tagged);
     expect(wrapped.name).toBe('original');
     expect(wrapped.length).toBe(2);
@@ -341,8 +341,8 @@ describe('#1799 withMathjsErrors', () => {
   });
 
   it('does not wrap a wrapper again', () => {
-    const wrapped = withMathjsErrors(() => 1);
-    expect(withMathjsErrors(wrapped)).toBe(wrapped);
+    const wrapped = withCompatErrors(() => 1);
+    expect(withCompatErrors(wrapped)).toBe(wrapped);
   });
 
   it('exposes the MathJS factorial signatures and translates direct signature errors', () => {
@@ -413,14 +413,14 @@ describe('#1799 withMathjsErrors', () => {
     };
     const other = (): number => 1;
     const surface: Record<string, unknown> = { inv, other, factorial: 3 };
-    expect(applyMathjsErrorBoundaries(surface)).toEqual(['inv']);
+    expect(applyCompatErrorBoundaries(surface)).toEqual(['inv']);
     expect(surface.other).toBe(other);
     expect(surface.factorial).toBe(3);
     expect(shapeOf(surface.inv as () => unknown).plainPrototype).toBe(true);
   });
 
   it('every boundary name is a function of the mathjs surface and of compat', () => {
-    for (const name of MATHJS_ERROR_BOUNDARY_NAMES) {
+    for (const name of COMPAT_ERROR_BOUNDARY_NAMES) {
       expect(typeof oracle[name], name).toBe('function');
       expect(typeof named[name], name).toBe('function');
       expect(typeof instance[name], name).toBe('function');

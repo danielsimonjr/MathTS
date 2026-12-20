@@ -45,7 +45,7 @@ function formatFactorGroup(parts: string[]): string {
 }
 
 /** mathjs 15.3.0 display for a product of two valueless units (e.g. `m/s` × `h/m`). */
-function mathjsValuelessUnitProductLabel(left: string, right: string): string {
+function compatValuelessUnitProductLabel(left: string, right: string): string {
   const a = parseUnitFactors(left);
   const b = parseUnitFactors(right);
   const numerators = [...a.numerators, ...b.numerators];
@@ -147,7 +147,7 @@ function patchedDenormalize(this: UnitLike, value: unknown, _prefixValue?: unkno
 
 let lastDenormalizedFraction: { s: bigint; n: bigint; d: bigint; toString(): string } | null = null;
 
-function formatMathjsFractionRatio(frac: { s: bigint; n: bigint; d: bigint }): string {
+function formatCompatFractionRatio(frac: { s: bigint; n: bigint; d: bigint }): string {
   const sign = frac.s < 0n ? '-' : '';
   return `${sign}${frac.n}/${frac.d}`;
 }
@@ -169,7 +169,7 @@ function patchedFormat(this: UnitLike & { value?: unknown }, rawOptions?: unknow
   const frac = lastDenormalizedFraction ?? this.value;
   lastDenormalizedFraction = null;
   const decimal = frac.toString();
-  const ratio = formatMathjsFractionRatio(frac);
+  const ratio = formatCompatFractionRatio(frac);
   if (rendered === decimal) {
     return ratio;
   }
@@ -199,14 +199,14 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
     divideInto: (numerator: unknown) => unknown;
   };
   const nativeMul = proto.multiply;
-  proto.multiply = function multiplyMathjs(other: unknown) {
+  proto.multiply = function multiplyCompat(other: unknown) {
     const self = this as UnitMultiplyProto;
     const unitOther =
       typeof other === 'object' &&
       other !== null &&
       (other as { isUnit?: boolean }).isUnit === true;
     if (unitOther && self.value === null && (other as { value: unknown }).value === null) {
-      const label = mathjsValuelessUnitProductLabel(
+      const label = compatValuelessUnitProductLabel(
         self.toString(),
         (other as UnitMultiplyProto).toString()
       );
@@ -216,7 +216,7 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       };
       const nativeLabel = res.toString();
       if (nativeLabel !== label) {
-        res.format = function formatMathjsValueless(_opts?: unknown): string {
+        res.format = function formatCompatValueless(_opts?: unknown): string {
           return label;
         };
         res.toString = () => label;
@@ -266,7 +266,7 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
     return dividend.divide(this);
   };
   const nativeDiv = proto.divide;
-  proto.divide = function divideMathjs(other: unknown) {
+  proto.divide = function divideCompat(other: unknown) {
     const unitOther =
       typeof other === 'object' &&
       other !== null &&

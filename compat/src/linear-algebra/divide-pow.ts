@@ -208,7 +208,7 @@ interface PowDependencies {
  * packages throw the `RangeError` of `notSquareError` for that rule; compat keeps the class
  * of mathjs.
  */
-function mathjsPlainError(message: string): Error {
+function compatPlainError(message: string): Error {
   return new Error(message);
 }
 
@@ -300,7 +300,7 @@ export const createPow: LinalgFactory = /* #__PURE__ */ factory(
         throw new Error('For A^b, A must be 2 dimensional (A has ' + s.length + ' dimensions)');
       }
       if (s[0] !== s[1]) {
-        throw mathjsPlainError('For A^b, A must be square (size is ' + s[0] + 'x' + s[1] + ')');
+        throw compatPlainError('For A^b, A must be square (size is ' + s[0] + 'x' + s[1] + ')');
       }
       if (y < 0) {
         try {

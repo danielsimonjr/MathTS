@@ -1,6 +1,6 @@
 /** Strip unsafe `clone` overrides from mathjs `config()` updates (#1786). */
 
-export function sanitizeMathjsConfigOptions(options: unknown): unknown[] {
+export function sanitizeCompatConfigOptions(options: unknown): unknown[] {
   if (options === null || typeof options !== 'object') return [options];
   const { clone: _ignoredClone, ...rest } = options as Record<string, unknown>;
   return [rest];

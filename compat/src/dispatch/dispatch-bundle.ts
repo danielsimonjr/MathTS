@@ -13,7 +13,7 @@ import {
   defineLazyTypedSurface,
   setFunctionMetadata,
 } from '../function-metadata.js';
-import { toMathjsError } from '../errors/error-mapping.js';
+import { toCompatError } from '../errors/error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { keepsUnaryBigNumberOwner } from '../bignumber/bignumber.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
@@ -27,7 +27,7 @@ import {
   type UnaryNumberFastPath,
 } from './number-fast-path.js';
 import { editSignatureTable, type SignatureContext } from './dispatch-signatures.js';
-import { installMathjsFactoryTypedErrors } from '../errors/typed-errors.js';
+import { installCompatFactoryTypedErrors } from '../errors/typed-errors.js';
 
 /**
  * The 45 arithmetic and bitwise functions of mathjs that the instance builds from the mathjs
@@ -35,7 +35,7 @@ import { installMathjsFactoryTypedErrors } from '../errors/typed-errors.js';
  * linear-algebra scope (`linear-algebra/`, #1791): the instance takes those from there, and
  * the bundle builds them only as dependencies of its own functions.
  */
-export const MATHJS_DISPATCH_NAMES: readonly string[] = [
+export const COMPAT_DISPATCH_NAMES: readonly string[] = [
   'add',
   'subtract',
   'multiply',
@@ -116,14 +116,14 @@ function isFactoryLike(value: unknown): value is FactoryLike & { fn: string } {
 }
 
 /**
- * Build the functions of {@link MATHJS_DISPATCH_NAMES} for one instance.
+ * Build the functions of {@link COMPAT_DISPATCH_NAMES} for one instance.
  *
  * @param instance - The compat instance; its classes become the classes of the bundle.
  * @param factories - Every `create*` factory of the package.
  * @param config - The config of the instance at this moment.
  * @returns The bundle, a factory-loaded instance.
  */
-export function createMathjsDispatchBundle(
+export function createCompatDispatchBundle(
   instance: Record<string, unknown>,
   factories: Record<string, unknown>,
   config: Record<string, unknown>
@@ -148,7 +148,7 @@ export function createMathjsDispatchBundle(
       selected[key] = factory_compatBridge.factory(
         'typed',
         value.dependencies ?? [],
-        (scope: Record<string, unknown>) => mathjsTyped(value(scope), context)
+        (scope: Record<string, unknown>) => compatTyped(value(scope), context)
       );
     } else {
       selected[key] = value;
@@ -158,8 +158,8 @@ export function createMathjsDispatchBundle(
   return bundle;
 }
 
-function mathjsTyped(typed: unknown, context: SignatureContext): unknown {
-  installMathjsFactoryTypedErrors(typed);
+function compatTyped(typed: unknown, context: SignatureContext): unknown {
+  installCompatFactoryTypedErrors(typed);
   return new Proxy(typed as (...args: unknown[]) => unknown, {
     apply: (target, thisArg, args: unknown[]) =>
       Reflect.apply(target, thisArg, editSignatureTable(args, context)),
@@ -192,7 +192,7 @@ const DECIMAL_JS_OPERAND_NAMES =
   /^(?:(?:add|subtract)(?:Scalar)?|(?:multiply|divide)Scalar|dot(?:Multiply|Divide)|exp|expm1|sqrt|cbrt|cube|square|log(?:1p|2|10))$/;
 
 /**
- * The function that the instance exposes for one name of {@link MATHJS_DISPATCH_NAMES}.
+ * The function that the instance exposes for one name of {@link COMPAT_DISPATCH_NAMES}.
  *
  * Two numbers take the number kernel of mathjs directly, and so does a lone number in the
  * real domain of `sqrt`, `abs`, `exp` and `log`. A matrix of the public MathTS
@@ -210,7 +210,7 @@ const DECIMAL_JS_OPERAND_NAMES =
  *   the config again; the bundle function has applied it.
  * @returns The function for the instance.
  */
-export function createMathjsDispatchFunction(
+export function createCompatDispatchFunction(
   name: string,
   resolveTyped: () => unknown,
   adopt: InstanceAdoption,
@@ -264,7 +264,7 @@ export function createMathjsDispatchFunction(
     try {
       result = target.apply(receiver, args);
     } catch (error) {
-      throw isSubtract ? toMathjsError(error) : error;
+      throw isSubtract ? toCompatError(error) : error;
     } finally {
       callScope?.exit();
     }
