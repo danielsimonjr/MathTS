@@ -84,8 +84,9 @@ function minimizeArray(
 /**
  * Minimize a function using the Nelder-Mead simplex method.
  *
- * Delegates to {@link nelderMead} with an absolute simplex step and absolute vertex
- * spread tolerance (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
+ * Delegates to {@link nelderMead} with an absolute simplex step and an absolute
+ * tolerance on both the spread of the function values and the spread of the vertex
+ * coordinates (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
  * and a full result object, use `nelderMead` directly.
  *
  * @param f - Objective function (n-dimensional input)

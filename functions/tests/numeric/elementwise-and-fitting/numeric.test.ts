@@ -560,3 +560,57 @@ describe('solvePDE', () => {
     expectClose(result.u[20], 0);
   });
 });
+
+describe('loess robustness (#2673)', () => {
+  it('returns the tie average when both neighbours are at the maximum distance', () => {
+    expect(loess([0, 1, 2, 3], [0, 1, 4, 9], 1.5)).toBeCloseTo(2.5, 9);
+    expect(loess([0, 1, 2, 3], [0, 1, 4, 9], 0.5)).toBeCloseTo(0.5, 9);
+    expect(loess([0, 1, 2], [0, 1, 4], 1.5)).toBeCloseTo(2.5, 9);
+  });
+
+  it('reproduces a straight line at a symmetric tie', () => {
+    expect(loess([0, 1, 2, 3], [0, 1, 2, 3], 1.5)).toBeCloseTo(1.5, 9);
+  });
+
+  it('fits the line through two neighbours instead of returning the nearest value', () => {
+    // Two points determine a line: at x = 10 the two nearest samples are (2, 4) and (3, 9),
+    // whose line 5x − 6 gives 44 (the old code returned the nearest value, 9).
+    expect(loess([0, 1, 2, 3], [0, 1, 4, 9], 10)).toBeCloseTo(44, 9);
+    expect(loess([0, 1], [0, 2], 0.25)).toBeCloseTo(0.5, 9);
+  });
+
+  it('does not throw when bandwidth > 1 asks for more neighbours than samples', () => {
+    expect(loess([0, 1], [0, 1], 0.5, 2)).toBeCloseTo(0.5, 9);
+    expect(Number.isFinite(loess([0, 1, 2, 3], [0, 1, 4, 9], 2, 5))).toBe(true);
+  });
+
+  it('keeps the weighted mean for all-equal xs and the valid 3-neighbour result', () => {
+    expect(loess([1, 1, 1], [1, 2, 3], 1)).toBeCloseTo(1.5, 12);
+    const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    expect(
+      loess(
+        xs,
+        xs.map((v) => v * v),
+        4.5
+      )
+    ).toBeCloseTo(20.5, 9);
+  });
+
+  it('is finite for random data and query points', () => {
+    let seed = 12345;
+    const rand = () => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
+    };
+    for (let t = 0; t < 20; t++) {
+      const n = 2 + Math.floor(rand() * 15);
+      const xs = Array.from({ length: n }, () => rand() * 10);
+      const ys = Array.from({ length: n }, () => rand() * 10 - 5);
+      for (let q = 0; q < 50; q++) {
+        const x = rand() * 10;
+        const bw = [0.1, 0.3, 0.5, 1, 2][q % 5];
+        expect(Number.isFinite(loess(xs, ys, x, bw))).toBe(true);
+      }
+    }
+  });
+});

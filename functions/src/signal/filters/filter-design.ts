@@ -25,17 +25,23 @@ type FilterInput = Vec | VectorMatrix;
  * Wraps a `(b, a, x)` filter kernel as a typed function that also takes a vector
  * matrix for any argument and returns a matrix of the shape of `x` when `x` is one.
  */
-export function filterTransform(name: string, kernel: (b: Vec, a: Vec, x: Vec) => number[]) {
+export function filterTransform<Options = undefined>(
+  name: string,
+  kernel: (b: Vec, a: Vec, x: Vec, opts?: Options) => number[],
+  optionalOptions = false
+) {
   const values = (input: FilterInput) =>
     matrixVector(input) ? (vectorMatrixEntries(name, input) as number[]) : input;
-  return mathTyped(name, {
-    'any, any, any': (b: FilterInput, a: FilterInput, x: FilterInput) => {
-      const filtered = kernel(values(b), values(a), values(x));
-      return matrixVector(x) ? vectorResult(x, filtered) : filtered;
-    },
-  }) as {
-    (b: FilterInput, a: FilterInput, x: Vec): number[];
-    (b: FilterInput, a: FilterInput, x: VectorMatrix): OutputMatrix;
+  const run = (b: FilterInput, a: FilterInput, x: FilterInput, opts?: Options) => {
+    const filtered = kernel(values(b), values(a), values(x), opts);
+    return matrixVector(x) ? vectorResult(x, filtered) : filtered;
+  };
+  const signatures: Record<string, typeof run> = { 'any, any, any': run };
+  // A filter with an options object also accepts it as an optional fourth argument.
+  if (optionalOptions) signatures['any, any, any, Object | undefined'] = run;
+  return mathTyped(name, signatures) as {
+    (b: FilterInput, a: FilterInput, x: Vec, opts?: Options): number[];
+    (b: FilterInput, a: FilterInput, x: VectorMatrix, opts?: Options): OutputMatrix;
   };
 }
 
@@ -178,16 +184,21 @@ function lp2lpZpk(z: Complex[], p: Complex[], k: number, wo: number): AnalogProt
   };
 }
 
+/** Product of `term(r)` over the roots `r` of `roots`, starting from 1. */
+function productOf(roots: Complex[], term: (r: Complex) => Complex): Complex {
+  let prod = new Complex(1, 0);
+  for (const r of roots) prod = cMul(prod, term(r));
+  return prod;
+}
+
 /** s → wo/s (scipy `lp2hp_zpk`). */
 function lp2hpZpk(z: Complex[], p: Complex[], k: number, wo: number): AnalogProto {
   const degree = relativeDegree(z, p);
   const woC = new Complex(wo, 0);
   const zHp = z.map((zv) => cDiv(woC, zv));
   for (let i = 0; i < degree; i++) zHp.push(new Complex(0, 0));
-  let prodZ = new Complex(1, 0);
-  for (const zv of z) prodZ = cMul(prodZ, zv.negate());
-  let prodP = new Complex(1, 0);
-  for (const pv of p) prodP = cMul(prodP, pv.negate());
+  const prodZ = productOf(z, (zv) => zv.negate());
+  const prodP = productOf(p, (pv) => pv.negate());
   return { z: zHp, p: p.map((pv) => cDiv(woC, pv)), k: k * cDiv(prodZ, prodP).re };
 }
 
@@ -232,10 +243,8 @@ function lp2bsZpk(z: Complex[], p: Complex[], k: number, wo: number, bw: number)
   const zBs = shift(z);
   for (let i = 0; i < degree; i++) zBs.push(new Complex(0, wo));
   for (let i = 0; i < degree; i++) zBs.push(new Complex(0, -wo));
-  let prodZ = new Complex(1, 0);
-  for (const zv of z) prodZ = cMul(prodZ, zv.negate());
-  let prodP = new Complex(1, 0);
-  for (const pv of p) prodP = cMul(prodP, pv.negate());
+  const prodZ = productOf(z, (zv) => zv.negate());
+  const prodP = productOf(p, (pv) => pv.negate());
   return { z: zBs, p: shift(p), k: k * cDiv(prodZ, prodP).re };
 }
 
@@ -245,10 +254,8 @@ function bilinearZpk(z: Complex[], p: Complex[], k: number, fs: number): AnalogP
   const fs2 = new Complex(2 * fs, 0);
   const zZ = z.map((zv) => cDiv(cAdd(fs2, zv), cSub(fs2, zv)));
   for (let i = 0; i < degree; i++) zZ.push(new Complex(-1, 0));
-  let prodZ = new Complex(1, 0);
-  for (const zv of z) prodZ = cMul(prodZ, cSub(fs2, zv));
-  let prodP = new Complex(1, 0);
-  for (const pv of p) prodP = cMul(prodP, cSub(fs2, pv));
+  const prodZ = productOf(z, (zv) => cSub(fs2, zv));
+  const prodP = productOf(p, (pv) => cSub(fs2, pv));
   return {
     z: zZ,
     p: p.map((pv) => cDiv(cAdd(fs2, pv), cSub(fs2, pv))),

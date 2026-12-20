@@ -24,6 +24,7 @@ function makeFakeBackend(type: BackendType, available = true): MatrixBackend {
     type,
     isAvailable: () => available,
     initialize: async () => {},
+    isReady: () => true,
     add: (a) => a,
     subtract: (a) => a,
     multiplyElementwise: (a) => a,

@@ -28,6 +28,11 @@ export class JSBackend implements MatrixBackend {
     return true;
   }
 
+  /** The JS backend needs no module or device, so it is always ready. */
+  isReady(): boolean {
+    return true;
+  }
+
   /**
    * No initialization needed for JS backend
    */
