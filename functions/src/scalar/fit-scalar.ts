@@ -37,7 +37,7 @@ export const INVALID_ROW_PENALTY = 1e8;
 /** Named residual losses shared by {@link fitScalarParameters} and {@link searchScalars}. */
 export type NamedScalarLoss = 'l2' | 'l1' | 'huber';
 
-/** Huber threshold used by both the fitter and the search ranker. */
+/** Default Huber threshold `d` used by both the fitter and the search ranker. */
 export const HUBER_DELTA = 1;
 
 /**
@@ -50,7 +50,8 @@ export function namedScalarLossTerm(
   loss: NamedScalarLoss,
   pred: number,
   obs: number,
-  weight: number
+  weight: number,
+  huberDelta: number = HUBER_DELTA
 ): number {
   const a = pred - obs;
   if (loss === 'l2') {
@@ -60,7 +61,8 @@ export function namedScalarLossTerm(
     return weight * Math.abs(a);
   }
   const abs = Math.abs(a);
-  const rho = abs <= HUBER_DELTA ? a * a : 2 * abs - 1;
+  // Standard Huber (LossFunctions.jl HuberLoss): a^2/2 inside, d*(|a| - d/2) outside.
+  const rho = abs <= huberDelta ? 0.5 * a * a : huberDelta * (abs - 0.5 * huberDelta);
   return weight * rho;
 }
 
@@ -77,7 +79,8 @@ export function rankScalarBatchLoss(
   values: Float64Array,
   valid: Uint8Array,
   observed: Float64Array,
-  weights?: Float64Array
+  weights?: Float64Array,
+  huberDelta: number = HUBER_DELTA
 ): number {
   if (loss === 'l2' && weights === undefined) {
     const terms = new Float64Array(observed.length);
@@ -100,7 +103,7 @@ export function rankScalarBatchLoss(
     if (valid[i] === 0) {
       return Number.POSITIVE_INFINITY;
     }
-    terms.push(namedScalarLossTerm(loss, values[i]!, observed[i]!, w));
+    terms.push(namedScalarLossTerm(loss, values[i]!, observed[i]!, w, huberDelta));
   }
   if (terms.length === 0) {
     return Number.POSITIVE_INFINITY;
@@ -119,6 +122,8 @@ export interface FitScalarOptions {
   readonly initial?: ArrayLike<number>;
   readonly loss?: 'l2' | 'l1' | 'huber' | ((pred: number, obs: number, w: number) => number);
   readonly weights?: Float64Array;
+  /** Huber threshold d for loss 'huber' (finite > 0, default 1). */
+  readonly huberDelta?: number;
   readonly algorithm?: 'lm' | 'bfgs' | 'nelder-mead';
   readonly restarts?: number;
   readonly maxIterations?: number;
@@ -276,6 +281,11 @@ export function fitScalarParameters(
 
   if (lossTag !== 'l2' && lossTag !== 'l1' && lossTag !== 'huber' && lossTag !== 'custom') {
     throw new RangeError(prefix(`unknown loss '${String(lossOpt)}'`));
+  }
+
+  const huberDelta = options.huberDelta ?? HUBER_DELTA;
+  if (typeof huberDelta !== 'number' || !Number.isFinite(huberDelta) || huberDelta <= 0) {
+    throw new RangeError(prefix('huberDelta must be a finite number > 0'));
   }
 
   const algorithm = options.algorithm ?? (lossTag === 'l2' ? 'lm' : 'bfgs');
@@ -528,7 +538,7 @@ export function fitScalarParameters(
       const obs = observed[row];
       const w = wts === undefined ? 1 : wts[row];
       if (tag === 'l1' || tag === 'huber') {
-        terms.push(namedScalarLossTerm(tag, pred, obs, w));
+        terms.push(namedScalarLossTerm(tag, pred, obs, w, huberDelta));
       } else if (custom) {
         const t = custom(pred, obs, w);
         if (!Number.isFinite(t)) {
@@ -680,7 +690,7 @@ export function fitScalarParameters(
     } else {
       for (let j = 0; j < mRows; j++) {
         const row = frozenRows[j];
-        ws[j] = wAt(row) * (2 * Math.max(-1, Math.min(1, r[j])));
+        ws[j] = wAt(row) * Math.max(-huberDelta, Math.min(huberDelta, r[j]));
       }
     }
     const g = new Array<number>(freeIdx.length);
@@ -761,7 +771,11 @@ export function fitScalarParameters(
       const x0 = Array.from(startX);
       const objective = (xv: number[]) => {
         const batch = evaluateAt(xv);
-        return computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+        const l = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+        // BFGS sees the previous 2x Huber scale (objective and gradient), so its
+        // absolute ||g||inf < 1e-8 test and Armijo search follow the same path as
+        // before #1600 for the default delta; the reported loss stays standard.
+        return lossTag === 'huber' ? 2 * l : l;
       };
       const gradFn =
         lossTag === 'l2'
@@ -769,7 +783,8 @@ export function fitScalarParameters(
           : lossTag === 'l1'
             ? (xv: number[]) => scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'l1'))
             : lossTag === 'huber'
-              ? (xv: number[]) => scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'huber'))
+              ? (xv: number[]) =>
+                  scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'huber')).map((g) => 2 * g)
               : undefined;
 
       const opts: {

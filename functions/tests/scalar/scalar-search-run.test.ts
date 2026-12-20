@@ -13,9 +13,11 @@ import {
   searchScalars,
   selectFrontModel,
   type ScalarSearchOptions,
+  type ScalarSearchRunOptions,
   type ScalarSearchProblem,
   type ScalarSearchResult,
 } from '../../src/index.js';
+import { namedScalarLossTerm } from '../../src/scalar/fit-scalar.js';
 
 const b = createScalarBuilder();
 const X = b.symbol('x');
@@ -300,5 +302,140 @@ describe('bestLossFactor', () => {
         bestLossFactor: Number.NaN,
       }).next()
     ).rejects.toThrow(RangeError);
+  });
+});
+
+describe('runScalarSearch time limits and abort (#1600, BUG-42)', () => {
+  const bigBudget = { ...pinnedOptions, maxEvaluations: 50_000_000 };
+
+  it('AbortSignal.timeout(100) stops a long search with cancelled in under 2 s', async () => {
+    const signal = AbortSignal.timeout(100);
+    const started = performance.now();
+    const result = await runScalarSearch(quadProblem, { ...bigBudget, signal });
+    const elapsed = performance.now() - started;
+    expect(result.stopReason).toBe('cancelled');
+    expect(signal.aborted).toBe(true);
+    expect(result.evaluations).toBeLessThan(50_000_000);
+    expect(elapsed).toBeLessThan(2000);
+  });
+
+  it('maxWallClockMs stops near its budget with time-limit', async () => {
+    const started = performance.now();
+    const result = await runScalarSearch(quadProblem, { ...bigBudget, maxWallClockMs: 150 });
+    const elapsed = performance.now() - started;
+    expect(result.stopReason).toBe('time-limit');
+    expect(elapsed).toBeGreaterThanOrEqual(150);
+    expect(elapsed).toBeLessThan(2000);
+  });
+
+  it('rejects a non-positive or non-finite maxWallClockMs', async () => {
+    for (const maxWallClockMs of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      await expect(
+        runScalarSearch(quadProblem, { ...pinnedOptions, maxWallClockMs })
+      ).rejects.toThrow(RangeError);
+    }
+  });
+
+  it('a generous maxWallClockMs does not change the result', async () => {
+    const plain = await runScalarSearch(quadProblem, pinnedOptions);
+    const timed = await runScalarSearch(quadProblem, { ...pinnedOptions, maxWallClockMs: 600_000 });
+    expect(timed.stopReason).toBe('max-evaluations');
+    expect(timed.front.map((row) => row.loss)).toEqual(plain.front.map((row) => row.loss));
+  });
+});
+
+describe('runScalarSearch option validation (#1600, BUG-44)', () => {
+  it('throws RangeError naming every unknown key', async () => {
+    const run = (extra: Record<string, unknown>) => {
+      const options: ScalarSearchRunOptions = { ...pinnedOptions };
+      return runScalarSearch(quadProblem, Object.assign(options, extra));
+    };
+    await expect(run({ timeoutInSeconds: 1 })).rejects.toThrow(
+      /runScalarSearch: unknown option "timeoutInSeconds"/
+    );
+    const both = run({ timeoutInSeconds: 1, denoise: true });
+    await expect(both).rejects.toThrow(RangeError);
+    await expect(run({ timeoutInSeconds: 1, denoise: true })).rejects.toThrow(
+      /"timeoutInSeconds", "denoise"/
+    );
+  });
+
+  it('still accepts seed, rng and every documented key', async () => {
+    await expect(runScalarSearch(quadProblem, pinnedOptions)).resolves.toBeDefined();
+    const { seed: _seed, ...noSeed } = pinnedOptions;
+    await expect(
+      runScalarSearch(quadProblem, { ...noSeed, rng: createSeededRng(7), huberDelta: 2 })
+    ).resolves.toBeDefined();
+  });
+});
+
+describe('runScalarSearch is unchanged without the new options (#1600)', () => {
+  it('seed 7 pin front is bit-identical to the pre-fix result', async () => {
+    // Recorded from the pre-fix build (functions/dist before this change).
+    const result = await runScalarSearch(quadProblem, pinnedOptions);
+    expect(result.stopReason).toBe('max-evaluations');
+    expect(result.evaluations).toBe(120);
+    expect(result.front.map((row) => [row.complexity, row.loss])).toEqual([
+      [1, 4.870097681877825],
+      [5, 6.317050217590134e-32],
+      [7, 0],
+    ]);
+    expect(result.front.map((row) => scalarCanonicalKey(row.item))).toEqual([
+      '{"k":"s","v":"x"}',
+      '{"k":"*","a":[{"k":"+","a":[{"k":"n","v":"1"},{"k":"s","v":"x"}]},{"k":"s","v":"x"}]}',
+      '{"k":"+","a":[{"k":"^","b":{"k":"s","v":"x"},"e":{"k":"n","v":"2"}},{"k":"s","v":"x"}]}',
+    ]);
+  });
+});
+
+describe("loss 'huber' is the standard Huber loss (#1600, BUG-43)", () => {
+  const residuals = [-3, -1, -0.5, 0.4, 2];
+  // LossFunctions.jl HuberLoss(1): value(L, 0, a) = a^2/2 for |a| <= 1, |a| - 1/2 above:
+  const huber1 = [2.5, 0.5, 0.125, 0.08000000000000002, 1.5];
+
+  it('matches 0.5*a^2 and d*(|a| - d/2) with the default delta 1', () => {
+    residuals.forEach((a, i) => {
+      expect(namedScalarLossTerm('huber', a, 0, 1)).toBeCloseTo(huber1[i]!, 15);
+      const expected = Math.abs(a) <= 1 ? 0.5 * a * a : Math.abs(a) - 0.5;
+      expect(namedScalarLossTerm('huber', a, 0, 1)).toBe(expected);
+    });
+  });
+
+  it('honours a custom huberDelta', () => {
+    const d = 2;
+    residuals.forEach((a) => {
+      const expected = Math.abs(a) <= d ? 0.5 * a * a : d * (Math.abs(a) - d / 2);
+      expect(namedScalarLossTerm('huber', a, 0, 1, d)).toBe(expected);
+    });
+  });
+
+  it('the search reports the standard value, with the default and a custom delta', async () => {
+    const lossFor = async (a: number, huberDelta?: number): Promise<number> => {
+      const result = await runScalarSearch(
+        { variables: ['x'], columns: [Float64Array.of(0)], observed: Float64Array.of(-a) },
+        {
+          grammar: { variables: ['x'], binary: [], unary: [], literals: [], maxSize: 1 },
+          seed: 1,
+          loss: 'huber',
+          maxEvaluations: 1,
+          seeds: [X],
+          ...(huberDelta === undefined ? {} : { huberDelta }),
+        }
+      );
+      return result.front[0]!.loss;
+    };
+    for (let i = 0; i < residuals.length; i += 1) {
+      expect(await lossFor(residuals[i]!)).toBeCloseTo(huber1[i]!, 15);
+    }
+    expect(await lossFor(3, 2)).toBe(2 * (3 - 1));
+    expect(await lossFor(0.5, 2)).toBe(0.125);
+  });
+
+  it('rejects a non-positive or non-finite huberDelta', async () => {
+    for (const huberDelta of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      await expect(
+        runScalarSearch(quadProblem, { ...pinnedOptions, loss: 'huber', huberDelta })
+      ).rejects.toThrow(RangeError);
+    }
   });
 });
