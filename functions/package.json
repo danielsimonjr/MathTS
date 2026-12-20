@@ -70,6 +70,7 @@
     "@danielsimonjr/mathts-gpu": "^0.4.1",
     "@danielsimonjr/mathts-matrix": "^0.13.1",
     "@danielsimonjr/mathts-parallel": "^0.12.2",
+    "@danielsimonjr/mathts-statistics-kernels": "^0.1.0",
     "@danielsimonjr/mathts-trigonometry": "^0.2.4",
     "bignumber.js": "^11.1.5",
     "complex.js": "^2.2.5",

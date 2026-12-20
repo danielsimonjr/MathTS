@@ -4,14 +4,13 @@
 standalone library covering descriptive statistics, probability distributions, hypothesis tests,
 and combinatorics.
 
-Every name this package exports is implemented in `@danielsimonjr/mathts-functions`. This package does not define a second copy of a distribution.
+The statistics package owns the reduction factories, descriptive measures, and selection algorithms.
+The `@danielsimonjr/mathts-statistics-kernels` workspace builds these sources for both public packages.
+The statistics entry point also exports distributions and inference from `@danielsimonjr/mathts-functions`.
+This split prevents a circular dependency and preserves distribution identity.
 
-The implementations live in
-[`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
-and are **re-exported here, not duplicated** — this package is a curated entry point over the
-statistics/probability surface. Every function is **externally oracle-pinned** (SciPy / NumPy /
-mpmath / closed form) in the functions package's test suite, so the numbers are trustworthy, not
-just green.
+The internal MathJS mode uses ordered reductions and the caller's dispatch rules.
+Native calls retain their existing precision and normalization rules.
 
 ## Install
 

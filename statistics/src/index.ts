@@ -3,12 +3,8 @@
  *
  * Standalone **statistics & probability** library for MathTS — descriptive
  * statistics, probability distributions, hypothesis tests, and combinatorics,
- * as a focused package. The implementations live in
- * {@link @danielsimonjr/mathts-functions}; this is a curated entry point over
- * the statistics/probability surface, not a copy.
- *
- * Every function here is externally-oracle-pinned (SciPy / NumPy / mpmath /
- * closed form) in the functions package's test suite.
+ * as a focused package. Native reductions and descriptive measures share kernels
+ * with the functions package. Inference and distributions use its public exports.
  *
  * @packageDocumentation
  */
@@ -16,6 +12,30 @@
 // ---------------------------------------------------------------------------
 // Descriptive statistics — central tendency, dispersion, shape, association
 // ---------------------------------------------------------------------------
+export {
+  rankdata,
+  spearman,
+  kendallTau,
+  gmean,
+  hmean,
+  moment,
+  skewness,
+  kurtosis,
+  iqr,
+  sem,
+  zscore,
+  movingAverage,
+  ewma,
+  detrend,
+  acf,
+  ptp,
+  variation,
+  trimmedMean,
+  describe,
+  histogram,
+  type DescribeResult,
+  type HistogramResult,
+} from '@danielsimonjr/mathts-statistics-kernels';
 export {
   // reductions
   mean,
@@ -31,18 +51,6 @@ export {
   prod,
   min,
   max,
-  // richer descriptive measures
-  rankdata,
-  spearman,
-  kendallTau,
-  gmean,
-  hmean,
-  moment,
-  skewness,
-  kurtosis,
-  iqr,
-  sem,
-  zscore,
   cov,
   corrcoef,
   nanmean,
@@ -209,11 +217,6 @@ export {
   cumprod,
   cumtrapz,
   trapzF64,
-  // time-series descriptives
-  movingAverage,
-  ewma,
-  detrend,
-  acf,
   // numerically-stable log-domain
   logsumexp,
   softmax,
@@ -228,23 +231,8 @@ export {
 // ---------------------------------------------------------------------------
 // Regression & inference, correlation tests, descriptive conveniences (waves B/C/D)
 // ---------------------------------------------------------------------------
-export {
-  linregress,
-  pearsonr,
-  spearmanr,
-  kendalltau,
-  ptp,
-  variation,
-  trimmedMean,
-  describe,
-  histogram,
-} from '@danielsimonjr/mathts-functions';
-export type {
-  LinRegressResult,
-  CorrelationTestResult,
-  DescribeResult,
-  HistogramResult,
-} from '@danielsimonjr/mathts-functions';
+export { linregress, pearsonr, spearmanr, kendalltau } from '@danielsimonjr/mathts-functions';
+export type { LinRegressResult, CorrelationTestResult } from '@danielsimonjr/mathts-functions';
 
 // ---------------------------------------------------------------------------
 // Normality & repeated-measures tests + multiple-comparison correction (wave E)
