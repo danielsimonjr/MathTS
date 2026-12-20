@@ -4,7 +4,6 @@
  * Docs-only means every changed path is an allowlisted documentation path; anything else
  * (src, tests, tools, .github, lockfiles, tsconfig, bundle locks, assembly, etc.) is code.
  */
-import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -171,22 +170,33 @@ function compareBudgetAtCommits(paths, left, right) {
   }
 }
 
-function readChangedPaths() {
+/**
+ * Read the changed-path list from CHANGED_FILES or stdin. Stdin is read asynchronously:
+ * a synchronous readFileSync(0) fails with EAGAIN once a piped list exceeds the 64 KiB
+ * pipe buffer, as the release pull request's change list does.
+ */
+async function readChangedPaths() {
   const fromEnv = process.env.CHANGED_FILES?.trim();
   if (fromEnv) {
     return fromEnv.split('\n').filter(Boolean);
   }
   if (process.stdin.isTTY) return [];
-  return readFileSync(0, 'utf8')
+  const chunks = [];
+  for await (const chunk of process.stdin) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+  }
+  return Buffer.concat(chunks)
+    .toString('utf8')
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);
 }
 
-function main() {
+async function main() {
   const [option, left, right] = process.argv.slice(2);
   if (option === '--compat-bundle-budget') {
-    process.stdout.write(String(compareBudgetAtCommits(readChangedPaths(), left, right)) + '\n');
+    const paths = await readChangedPaths();
+    process.stdout.write(String(compareBudgetAtCommits(paths, left, right)) + '\n');
     return;
   }
 
@@ -198,7 +208,7 @@ function main() {
     return;
   }
 
-  const paths = readChangedPaths();
+  const paths = await readChangedPaths();
   const docsOnly = isDocsOnlyChange(paths);
   process.stdout.write(
     `docs_only=${docsOnly}\nnon_code=${isNonCodeChange(paths)}\ndocs_gates=${needsDocsGates(paths)}\ncompat_test_only=${isCompatTestOnlyChange(paths)}\ncompat_source_only=${isCompatSourceOnlyChange(paths)}\n`
@@ -206,5 +216,8 @@ function main() {
 }
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('tools/ci/classify-pr-changes.mjs')) {
-  main();
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 }
