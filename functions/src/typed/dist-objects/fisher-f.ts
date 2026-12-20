@@ -1,5 +1,6 @@
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, betaincClosedScalar } from '../../wasm/special/scalars.js';
+import { invertContinuousQuantile } from './scalars.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
@@ -45,22 +46,22 @@ export function fDist(d1: f64, d2: f64): Distribution {
       return betaincClosedScalar((d1 * x) / (d1 * x + d2), d1 / 2, d2 / 2);
     },
     quantile: (p: f64) => {
+      // A NaN parameter gives NaN, as the cdf does (#1592).
+      if (Number.isNaN(d1) || Number.isNaN(d2)) return NaN;
       if (p !== p) return NaN;
-      // Newton's method
       if (p <= 0) return 0;
       if (p >= 1) return Infinity;
-      let x: number; // rough initial guess assigned below
-      // Prefer simply using bisection for robustness
-      let lo = 0;
-      let hi = 1000;
-      for (let i = 0; i < 100; i++) {
-        x = (lo + hi) / 2;
-        const cx = betaincClosedScalar((d1 * x) / (d1 * x + d2), d1 / 2, d2 / 2);
-        if (cx < p) lo = x;
-        else hi = x;
-        if (hi - lo < 1e-12) break;
-      }
-      return (lo + hi) / 2;
+      // Bracketed inversion; the old bisection had hi fixed at 1000 (#1592).
+      // Survival: P(F > x) = I_{d2/(d1 x + d2)}(d2/2, d1/2).
+      return invertContinuousQuantile(
+        p,
+        {
+          cdf: (x) => (x <= 0 ? 0 : betaincClosedScalar((d1 * x) / (d1 * x + d2), d1 / 2, d2 / 2)),
+          sf: (x) => (x <= 0 ? 1 : betaincClosedScalar(d2 / (d1 * x + d2), d2 / 2, d1 / 2)),
+        },
+        'positive',
+        { lo: 0, hi: 1 }
+      );
     },
     mean: d2 > 2 ? d2 / (d2 - 2) : NaN,
     variance: d2 > 4 ? (2 * d2 * d2 * (d1 + d2 - 2)) / (d1 * (d2 - 2) ** 2 * (d2 - 4)) : NaN,
