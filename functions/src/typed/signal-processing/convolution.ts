@@ -37,7 +37,7 @@ export const parallelConv = mathTyped('parallelConv', {
     let HReal: Float64Array;
     let HImag: Float64Array;
 
-    if (computePool.shouldParallelize(2 * paddedLength)) {
+    if (computePool.shouldParallelize(2 * paddedLength, 'parallelConv')) {
       // Pack both zero-padded frames into a single 2-frame batch so the worker
       // pool runs FFT(xPadded) and FFT(hPadded) concurrently on two workers.
       const batchReal = new Float64Array(2 * paddedLength);

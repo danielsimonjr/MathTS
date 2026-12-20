@@ -54,6 +54,7 @@ const OPS = [
   'leftShift',
   'rightArithShift',
   'rightLogShift',
+  'distanceMatrix',
 ] as const;
 
 /** A ThresholdByOp that sets every listed op to one value. */

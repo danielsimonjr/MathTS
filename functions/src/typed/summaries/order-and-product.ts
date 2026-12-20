@@ -211,7 +211,7 @@ export const parallelStatProd = mathTyped('parallelStatProd', {
   // Float64Array - parallel execution
   Float64Array: async (data: Float64Array): Promise<f64> => {
     if (data.length === 0) return 1;
-    if (computePool.shouldParallelize(data.length)) {
+    if (computePool.shouldParallelize(data.length, 'parallelStatProd')) {
       return (await computePool.prod(data)).result;
     }
     let prod: f64 = 1;

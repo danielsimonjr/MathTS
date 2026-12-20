@@ -66,6 +66,54 @@ await pool.initialize();
 
 ---
 
+### Members
+
+Most operations below take an optional last `DispatchOptions` argument. Every `ComputePool`
+operation that dispatches worker tasks also accepts `taskTimeout` in that argument (see
+Timeouts below).
+
+| Member                     | Signature                                                                                              | Description                                                                                                                                                                                                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unary`                    | `(data, fn, options?) => Promise<ParallelResult<Float64Array>>`                                        | Element-wise `abs`, `sqrt`, `exp`, `log`, `sin`, `cos`, `tan`, `negate` or `square`, chosen by `fn`. The `fn` name selects the `thresholdByOp` entry.                                                                                                                                                   |
+| `pow`                      | `(a, b, options?) => Promise<ParallelResult<Float64Array>>`                                            | Element-wise `a[i] ** b[i]` through `applyKernel2`. Default `thresholdByOp.pow` is `'never'`.                                                                                                                                                                                                           |
+| `sign`                     | `(data, options?) => Promise<ParallelResult<Float64Array>>`                                            | Element-wise `Math.sign` through `applyKernel`. Default `thresholdByOp.sign` is `'never'`.                                                                                                                                                                                                              |
+| `tensordot`                | `(a, aShape, b, bShape, axesA, axesB, options?) => Promise<ParallelResult<{ data, shape }>>`           | Tensor contraction over axis pairs. Parallel when the contracted-axis volume reaches `thresholdByOp.tensordot` (8,192).                                                                                                                                                                                 |
+| `applyKernel`              | `(data, fnSource, options?) => Promise<ParallelResult<Float64Array>>`                                  | Element-wise caller function, given as the source of a self-contained `(x: number) => number`. Runs on the workers when the pool is running and the length reaches the global `thresholdElements`; otherwise inline.                                                                                    |
+| `applyKernel2`             | `(a, b, fnSource, options?) => Promise<ParallelResult<Float64Array>>`                                  | Binary caller function, given as the source of a self-contained `(a: number, b: number) => number`. Same gate as `applyKernel`.                                                                                                                                                                         |
+| `fftBatch`                 | `(real, imag, frameCount, frameLength, inverse?, options?) => Promise<ParallelResult<{ real, imag }>>` | Independent radix-2 FFTs of `frameCount` concatenated frames. This is the worker path of `spectrogram`, `fft2d` and `parallelConv`.                                                                                                                                                                     |
+| `distanceMatrix`           | `(points, n, dim, options?) => Promise<ParallelResult<Float64Array>>`                                  | All-pairs Euclidean distances of `n` points with `dim` coordinates, as a flat row-major `n * n` matrix. Parallel when the pool is already running and `n * n` reaches `thresholdByOp.distanceMatrix` (50,000); otherwise sequential. It does not start the workers itself, except with `forceParallel`. |
+| `integrateFanOut`          | `(fnSource, a, b, workerCount, nodes, weights, options?) => Promise<number>`                           | Gauss-Legendre quadrature split into `workerCount` sub-intervals, one `integrateChunk` task each. The caller decides the fan-out.                                                                                                                                                                       |
+| `distributionSampleFanOut` | `(distName, params, n, baseSeed, workerCount, options?) => Promise<Float64Array>`                      | `n` samples split into `workerCount` chunks with independent seeds. The caller decides the fan-out.                                                                                                                                                                                                     |
+| `exec`                     | `<T>(method, params, options?: TaskOptions) => Promise<T>`                                             | Runs a named worker kernel. Starts the pool if needed. `options.taskTimeout` overrides the pool `taskTimeout` for this call.                                                                                                                                                                            |
+| `updateConfig`             | `(config: Partial<ComputePoolConfig>) => void`                                                         | Merges config changes. `thresholdByOp` is merged per op.                                                                                                                                                                                                                                                |
+| `getConfig`                | `() => ComputePoolConfig`                                                                              | Copy of the current configuration.                                                                                                                                                                                                                                                                      |
+| `isReady`                  | `() => boolean`                                                                                        | `true` when the workers are running.                                                                                                                                                                                                                                                                    |
+| `workerCount`              | `number`                                                                                               | Configured `maxWorkers` while the pool is active, also before the first worker starts; `0` after `terminate()`.                                                                                                                                                                                         |
+| `liveWorkerCount`          | `number`                                                                                               | Workers that run now. `0` before the first worker starts and after `terminate()`.                                                                                                                                                                                                                       |
+| `getWorkerPool`            | `() => MathWorkerPool`                                                                                 | The underlying `MathWorkerPool`.                                                                                                                                                                                                                                                                        |
+| `shouldParallelize`        | `(elementCount, op?, force?) => boolean`                                                               | Whether a call of this size runs on the workers by the thresholds. It reads only the configuration, so it can be `true` before `initialize()`. It is `false` after `terminate()`, in deterministic mode, for `elementCount <= 0`, and with `forceSequential`.                                           |
+
+### Configuration: timeouts
+
+| Key                 | Default              | Description                                                                                                                                                                                                                |
+| ------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `taskTimeout`       | `300000` (5 minutes) | Time limit in milliseconds for each worker task. A task that runs longer is stopped, its worker is replaced, and the call rejects with a timeout error. A per-call `taskTimeout` in the options overrides it for one call. |
+| `workerIdleTimeout` | `60000` (1 minute)   | Time in milliseconds an idle worker stays alive before it exits.                                                                                                                                                           |
+
+A worker that is stuck in a synchronous loop cannot answer the pool, so it is killed and
+replaced about 1,000 ms after its task times out or is cancelled. Calls sent in that window can
+reject with `Worker terminated`; a later call runs on the replacement worker.
+
+### Threshold table
+
+`DEFAULT_THRESHOLD_BY_OP` is the source of truth for the per-op cutoffs. `parallelConv` reads
+its entry (65,536, compared with twice the padded length), and `ComputePool.distanceMatrix`
+reads its entry (50,000, compared with `n * n`). `mean`, `std`, `min` and `max` follow
+their own entries, and `parallelStatProd` reads its entry. The keys listed in
+`DeprecatedThresholdOp` (`erfc`, `besselJ`, `normalCDF`, `spectrogram`, `fft2d`,
+`matrixPower`, `characteristicPolynomial`) are accepted in `thresholdByOp` but no function
+reads them.
+
 ## Statistical Operations
 
 ### Basic Statistics
