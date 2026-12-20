@@ -999,7 +999,7 @@ jobs:
           fail_ci_if_error: false
 
   browser:
-    name: Browser (WebGPU + WebGL2 smoke)
+    name: Browser (WebGPU smoke)
     # Noble package list in playwright-chromium-apt-packages.mjs; ubuntu-latest may be >24.04.
     runs-on: ubuntu-24.04
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
