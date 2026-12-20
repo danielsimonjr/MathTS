@@ -616,7 +616,18 @@ type ZpkRoot = number | Complex;
 
 function toComplex(x: ZpkRoot): Complex {
   // `isComplex` reads the brand, so a root of a second copy of core keeps its parts (#1033).
-  return isComplex(x) ? x : new Complex(x, 0);
+  if (isComplex(x)) return x;
+  // Plain `{ re, im }` objects (not Complex instances) are accepted too (#1595).
+  if (typeof x === 'object' && x !== null && typeof (x as { re?: unknown }).re === 'number') {
+    const parts = x as { re: number; im?: number };
+    return new Complex(parts.re, typeof parts.im === 'number' ? parts.im : 0);
+  }
+  if (typeof x !== 'number') {
+    throw new TypeError(
+      `zpk2sos: roots must be numbers, Complex instances or { re, im } objects (got ${typeof x})`
+    );
+  }
+  return new Complex(x, 0);
 }
 
 /**

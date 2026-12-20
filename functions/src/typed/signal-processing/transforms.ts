@@ -86,7 +86,9 @@ export const dst = /* @__PURE__ */ unaryVectorTransform('dst', (x: number[]): nu
     for (let n: i32 = 0; n < N; n++) {
       sum += samples[n] * Math.sin((Math.PI / N) * (n + 0.5) * (k + 1));
     }
-    result[k] = sum * Math.sqrt(2 / N);
+    // Orthonormal DST-II: the last basis vector (k = N-1) has norm sqrt(N), so it
+    // takes 1/sqrt(N) instead of sqrt(2/N) (#1595).
+    result[k] = sum * (k === N - 1 ? Math.sqrt(1 / N) : Math.sqrt(2 / N));
   }
   return result;
 });
