@@ -1,5 +1,5 @@
 import { isUnaryCollectionCallback } from '../../typed-function/collection-callback.js';
-import typed from 'typed-function';
+import typed, { type TypedFunction } from 'typed-function';
 import { get, arraySize } from '../../collections/array.js';
 import { typeOf as _typeOf } from '../predicates/factory-guards.js';
 import { callbackArity } from './function-source.js';
@@ -13,12 +13,6 @@ interface Matrix<T = unknown> {
   size(): number[];
   get(index: number[]): T;
   dataType?: string;
-}
-
-interface TypedFunction<T = unknown, R = unknown> {
-  (...args: T[]): R;
-  signatures: Record<string, AnyFunction>;
-  name: string;
 }
 
 interface OptimizedCallback<T = unknown, R = unknown> {
@@ -43,11 +37,7 @@ export function optimizeCallback<T, R>(
 ): OptimizedCallback<unknown, R> {
   if (isUnaryCollectionCallback(callback))
     return { isUnary: true, fn: callback as (...args: unknown[]) => R };
-  const typedAny = typed as unknown as {
-    isTypedFunction: (fn: AnyFunction) => boolean;
-    resolve: (fn: AnyFunction, args: unknown[]) => AnyFunction | null;
-  };
-  if (typedAny.isTypedFunction(callback)) {
+  if (typed.isTypedFunction(callback)) {
     let numberOfArguments: number | undefined;
     if (isUnary) {
       numberOfArguments = 1;
@@ -68,44 +58,30 @@ export function optimizeCallback<T, R>(
       const firstValue = (array as Matrix<T>).isMatrix
         ? (array as Matrix<T>).get(firstIndex)
         : get(array as T[], firstIndex);
-      numberOfArguments = _findNumberOfArgumentsTyped(
-        callback as TypedFunction,
-        firstValue,
-        firstIndex,
-        array,
-        typedAny
-      );
+      numberOfArguments = _findNumberOfArgumentsTyped(callback, firstValue, firstIndex, array);
     }
     let fastCallback: AnyFunction;
     if (
+      numberOfArguments !== undefined &&
       (array as Matrix<T>).isMatrix &&
       (array as Matrix<T>).dataType !== 'mixed' &&
       (array as Matrix<T>).dataType !== undefined
     ) {
-      const singleSignature = _findSingleSignatureWithArity(
-        callback as TypedFunction,
-        numberOfArguments!
-      );
+      const singleSignature = _findSingleSignatureWithArity(callback, numberOfArguments);
       fastCallback = singleSignature !== undefined ? singleSignature : callback;
     } else {
       fastCallback = callback;
     }
-    if (numberOfArguments! >= 1 && numberOfArguments! <= 3) {
+    if (numberOfArguments !== undefined && numberOfArguments >= 1 && numberOfArguments <= 3) {
       return {
         isUnary: numberOfArguments === 1,
         fn: (...args: unknown[]) =>
-          _tryFunctionWithArgs(
-            fastCallback,
-            args.slice(0, numberOfArguments),
-            name,
-            (callback as TypedFunction).name
-          ),
+          _tryFunctionWithArgs(fastCallback, args.slice(0, numberOfArguments), name, callback.name),
       };
     }
     return {
       isUnary: false,
-      fn: (...args: unknown[]) =>
-        _tryFunctionWithArgs(fastCallback, args, name, (callback as TypedFunction).name),
+      fn: (...args: unknown[]) => _tryFunctionWithArgs(fastCallback, args, name, callback.name),
     };
   }
   if (isUnary === undefined) {
@@ -162,13 +138,12 @@ function _findNumberOfArgumentsTyped<T>(
   callback: TypedFunction,
   value: T,
   index: number[],
-  array: T[] | Matrix<T>,
-  typedAny: { resolve: (fn: AnyFunction, args: unknown[]) => AnyFunction | null }
+  array: T[] | Matrix<T>
 ): number | undefined {
   const testArgs: unknown[] = [value, index, array];
   for (let i = 3; i > 0; i--) {
     const args = testArgs.slice(0, i);
-    if (typedAny.resolve(callback, args) !== null) {
+    if (typed.resolve(callback, args) !== null) {
       return i;
     }
   }

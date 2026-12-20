@@ -66,10 +66,10 @@ export function signalVectorFunction<
     const value = kernel(vectorMatrixEntries(name, input) as number[], ...args);
     return Array.isArray(value) ? vectorResult(input, value) : value;
   };
-  return mathTyped(
-    name,
-    Object.fromEntries(signatures.map((signature) => [signature, run]))
-  ) as unknown as ((samples: Input, ...args: Args) => Result) &
+  return mathTyped(name, Object.fromEntries(signatures.map((signature) => [signature, run]))) as ((
+    samples: Input,
+    ...args: Args
+  ) => Result) &
     ((samples: VectorMatrix, ...args: Args) => Result extends number[] ? OutputMatrix : Result);
 }
 
@@ -85,12 +85,15 @@ export function unaryVectorTransform<
   kernel: Unary<Extra> & Kernel,
   ...parameters: { [K in keyof Extra]: Extra[K] extends number ? 'number' : 'string' }
 ) {
-  return mathTyped(name, {
-    [['any', ...parameters].join(', ')]: (a: number[] | VectorMatrix, ...extra: Extra) =>
-      matrixVector(a)
-        ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[], ...extra))
-        : kernel(a, ...extra),
-  }) as unknown as Kernel & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
+  return Object.assign(
+    mathTyped(name, {
+      [['any', ...parameters].join(', ')]: (a: number[] | VectorMatrix, ...extra: Extra) =>
+        matrixVector(a)
+          ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[], ...extra))
+          : kernel(a, ...extra),
+    }),
+    kernel
+  ) as Kernel & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }
 
 /** A vector transform with one optional argument uses the kernel's default when omitted. */
@@ -131,7 +134,7 @@ export function binaryVectorTransform<Extra extends number[], Kernel extends Bin
       if (left) return vectorResult(a, samples);
       return right ? vectorResult(b, samples) : samples;
     },
-  }) as unknown as Kernel &
+  }) as Binary<Extra> &
     ((a: VectorMatrix, b: Parameters<Kernel>[1] | VectorMatrix, ...extra: Extra) => OutputMatrix) &
     ((a: Parameters<Kernel>[0], b: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }

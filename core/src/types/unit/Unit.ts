@@ -1,4 +1,5 @@
 import { isComplex, isFraction, isUnit, typeOf } from '../../type-guards/is.js';
+import { assertConstructor } from '../../factory-substrate/runtime/constructor.js';
 import { factory } from '../../factory-substrate/runtime/factory.js';
 import { jsonTagged } from '../json-tag.js';
 import { clone } from '../../collections/object.js';
@@ -6,7 +7,6 @@ import { endsWith, hasOwnProperty, warnOnce, isPollutingKey } from '../../type-g
 import { BigNumber as CoreBigNumber } from '../bignumber/bignumber.js';
 import type {
   BaseUnitDef,
-  BigNumberValue,
   ConverterFn,
   CreateUnitDefObject,
   ConvertOptions,
@@ -371,15 +371,9 @@ const buildUnitClass =
     const fixPrefixDefault = false;
     const skipAutomaticSimplificationDefault = true;
 
-    /**
-     * A BigNumber from decimal text. A dependency set may hand the raw core class
-     * (private constructor, static `parse`) or a constructor that takes a string.
-     */
-    function bigNumberFromText(text: string): BigNumberValue {
-      const parse = (BigNumber as unknown as { parse?: (t: string) => BigNumberValue }).parse;
-      return typeof parse === 'function'
-        ? parse.call(BigNumber, text)
-        : (new BigNumber(text) as unknown as BigNumberValue);
+    /** Prefer the injected decimal parser when the constructor provides one. */
+    function bigNumberFromText(text: string): CoreBigNumber {
+      return typeof BigNumber.parse === 'function' ? BigNumber.parse(text) : new BigNumber(text);
     }
 
     /** Evaluate the rational coefficient and named irrational powers in decimal arithmetic. */
@@ -397,7 +391,7 @@ const buildUnitClass =
           value = exponent > 0 ? value.times(constant) : value.div(constant);
         }
       }
-      return value as unknown as Numeric;
+      return value;
     }
 
     /**
@@ -460,9 +454,7 @@ const buildUnitClass =
      */
     function exactAs(scale: ExactScale, type: string): Numeric | undefined {
       if (type === 'Fraction') {
-        return isRationalScale(scale)
-          ? (new Fraction(scale.num, scale.den) as unknown as Numeric)
-          : undefined;
+        return isRationalScale(scale) ? new Fraction(scale.num, scale.den) : undefined;
       }
       if (type === 'BigNumber') return exactToBigNumber(scale);
       return undefined;
@@ -531,7 +523,7 @@ const buildUnitClass =
       if (useExactScales) unit.cycles = cycles;
     }
 
-    const Unit = function (
+    function Unit(
       this: UnitInstance,
       value?: Numeric | null,
       valuelessUnit?: string | UnitInstance
@@ -582,7 +574,10 @@ const buildUnitClass =
       // ratio once instead of rounding through an SI double. The normalized value is that
       // quantity rounded once (what _normalize gives), so the scale and product are built once.
       setReading(this, value);
-    } as unknown as UnitConstructor;
+    }
+    const construct = Unit;
+    assertConstructor(construct);
+    const Ctor: UnitConstructor = construct;
 
     /**
      * Store a reading `value` in `unit` (whose unit list is set): the normalized value, and
@@ -595,9 +590,7 @@ const buildUnitClass =
      */
     function setReading(unit: UnitInstance, reading: Numeric | null | undefined): void {
       const value =
-        useExactScales && typeof reading === 'bigint'
-          ? (new Fraction(reading, 1n) as unknown as Numeric)
-          : reading;
+        useExactScales && typeof reading === 'bigint' ? new Fraction(reading, 1n) : reading;
       storeExactSI(unit, undefined);
       const hasLogarithmicUnit = unit.units.some((u) => u.unit.logarithmic !== undefined);
       const scale =
@@ -999,7 +992,7 @@ const buildUnitClass =
       index = -1;
       c = '';
 
-      const unit = new Unit();
+      const unit = new Ctor();
       unit.units = [];
 
       let powerMultiplierCurrent: number = 1;
@@ -1168,9 +1161,7 @@ const buildUnitClass =
               'In "' + str + '", "^" must be followed by a floating-point number'
             );
           }
-          // `p` is the numeric string from parseNumber; `*=` coerces it to a
-          // number exactly as before (cast is type-only, no runtime change).
-          power *= p as unknown as number;
+          power *= Number(p);
         }
 
         // Add the unit to the list
@@ -1290,7 +1281,7 @@ const buildUnitClass =
      * @return Returns a cloned version of the unit
      */
     Unit.prototype.clone = function (this: UnitInstance): UnitInstance {
-      const unit = new Unit();
+      const unit = new Ctor();
 
       unit.fixPrefix = this.fixPrefix;
       unit.skipAutomaticSimplification = this.skipAutomaticSimplification;
@@ -1299,17 +1290,7 @@ const buildUnitClass =
       storeExactSI(unit, this._exactSI);
       storeCycles(unit, this.cycles);
       unit.dimensions = this.dimensions.slice(0);
-      unit.units = [];
-      for (let i = 0; i < this.units.length; i++) {
-        unit.units[i] = {} as UnitComponent;
-        const target = unit.units[i] as unknown as Record<string, unknown>;
-        const source = this.units[i] as unknown as Record<string, unknown>;
-        for (const p in source) {
-          if (hasOwnProperty(source, p)) {
-            target[p] = source[p];
-          }
-        }
-      }
+      unit.units = this.units.map((component) => ({ ...component }));
 
       return unit;
     };
@@ -1494,12 +1475,7 @@ const buildUnitClass =
       if (value === null || value === undefined || this.units.length === 0) {
         return value ?? null;
       }
-      const logOnly =
-        this.units.length === 1 &&
-        this.units[0].power === 1 &&
-        this.units[0].unit.logarithmic !== undefined
-          ? this.units[0].unit.logarithmic
-          : undefined;
+      const logOnly = logarithmicKindOf(this);
       if (logOnly !== undefined) {
         return linearFromLogarithmic(logOnly, value);
       }
@@ -1508,17 +1484,7 @@ const buildUnitClass =
         const exact = applyExactScale(value, scale, false);
         if (exact !== undefined) return exact;
       }
-      let res: Numeric = value;
-      const convert = Unit._getNumberConverter(typeOf(value)); // convert to Fraction or BigNumber if needed
-
-      for (let i = 0; i < this.units.length; i++) {
-        const unitValue = convert(this.units[i].unit.value!);
-        const unitPrefixValue = convert(this.units[i].prefix.value);
-        const unitPower = convert(this.units[i].power);
-        res = multiplyScalar(res, pow(multiplyScalar(unitValue, unitPrefixValue), unitPower));
-      }
-
-      return res;
+      return applyUnitFactors(this, value, multiplyScalar);
     };
 
     /**
@@ -1537,12 +1503,7 @@ const buildUnitClass =
       if (value === null || value === undefined || this.units.length === 0) {
         return value ?? null;
       }
-      const logOnlyDenorm =
-        this.units.length === 1 &&
-        this.units[0].power === 1 &&
-        this.units[0].unit.logarithmic !== undefined
-          ? this.units[0].unit.logarithmic
-          : undefined;
+      const logOnlyDenorm = logarithmicKindOf(this);
       if (logOnlyDenorm !== undefined) {
         return logFromLinear(logOnlyDenorm, value);
       }
@@ -1561,18 +1522,27 @@ const buildUnitClass =
         const exact = applyExactScale(value, scale, true);
         if (exact !== undefined) return exact;
       }
+      return applyUnitFactors(this, value, divideScalar);
+    };
+
+    /** Apply each component scale in order when the exact scale is unavailable. */
+    function applyUnitFactors(
+      unit: UnitInstance,
+      value: Numeric,
+      combine: typeof multiplyScalar
+    ): Numeric {
       let res: Numeric = value;
       const convert = Unit._getNumberConverter(typeOf(value)); // convert to Fraction or BigNumber if needed
 
-      for (let i = 0; i < this.units.length; i++) {
-        const unitValue = convert(this.units[i].unit.value!);
-        const unitPrefixValue = convert(this.units[i].prefix.value);
-        const unitPower = convert(this.units[i].power);
-        res = divideScalar(res, pow(multiplyScalar(unitValue, unitPrefixValue), unitPower));
+      for (let i = 0; i < unit.units.length; i++) {
+        const unitValue = convert(unit.units[i].unit.value!);
+        const unitPrefixValue = convert(unit.units[i].prefix.value);
+        const unitPower = convert(unit.units[i].power);
+        res = combine(res, pow(multiplyScalar(unitValue, unitPrefixValue), unitPower));
       }
 
       return res;
-    };
+    }
 
     /**
      * Find a unit from a string
@@ -1902,7 +1872,7 @@ const buildUnitClass =
       _other: UnitInstance | Numeric
     ): UnitInstance | Numeric {
       const res = this.clone();
-      const other = isUnit(_other) ? _other : new Unit(_other);
+      const other = isUnit(_other) ? _other : new Ctor(_other);
 
       for (let i = 0; i < BASE_DIMENSIONS.length; i++) {
         // Dimensions arrays may be of different lengths. Default to 0.
@@ -1978,7 +1948,7 @@ const buildUnitClass =
       this: UnitInstance,
       numerator: Numeric
     ): UnitInstance | Numeric {
-      return new Unit(numerator).divide(this);
+      return new Ctor(numerator).divide(this);
     };
 
     /**
@@ -1992,7 +1962,7 @@ const buildUnitClass =
       _other: UnitInstance | Numeric
     ): UnitInstance | Numeric {
       const res = this.clone();
-      const other = isUnit(_other) ? _other : new Unit(_other);
+      const other = isUnit(_other) ? _other : new Ctor(_other);
 
       for (let i = 0; i < BASE_DIMENSIONS.length; i++) {
         // Dimensions arrays may be of different lengths. Default to 0.
@@ -2279,7 +2249,7 @@ const buildUnitClass =
       }
 
       for (const i in ret.units) {
-        const comp = ret.units[i as unknown as number];
+        const comp = ret.units[i];
         if (comp.unit.name === 'VA' || comp.unit.name === 'VAR') {
           comp.unit = UNITS.W;
         }
@@ -2529,7 +2499,7 @@ const buildUnitClass =
       // is not read here, so units serialized by any predecessor rehydrate without loss.
       const legacy = json as { notation?: string };
       const unitStr = json.unit ?? legacy.notation ?? undefined;
-      const unit = new Unit(json.value, unitStr);
+      const unit = new Ctor(json.value, unitStr);
       unit.fixPrefix = json.fixPrefix ?? fixPrefixDefault;
       unit.skipAutomaticSimplification = json.skipSimp ?? skipAutomaticSimplificationDefault;
       return unit;
@@ -2861,7 +2831,7 @@ const buildUnitClass =
       }
       for (const i in simp.units) {
         if (hasOwnProperty(simp.units, i)) {
-          const comp = simp.units[i as unknown as number];
+          const comp = simp.units[i];
           if (comp.unit) {
             if (comp.unit.name === 'VA' && isImaginary) {
               comp.unit = UNITS.VAR;
@@ -2990,7 +2960,7 @@ const buildUnitClass =
           xFixed = fix(x.toNumeric()!);
         }
 
-        const y = new Unit(xFixed, parts[i].toString());
+        const y = new Ctor(xFixed, parts[i].toString());
         ret.push(y);
         x = subtractScalar(x, y);
       }
@@ -3220,8 +3190,7 @@ const buildUnitClass =
      * `unit('1.5 VAR')` threw in `multiplyScalar` (#1877).
      */
     function imaginaryValue(scale: number): Numeric {
-      const i = (Complex.I ??
-        new (Complex as unknown as new (re: number, im: number) => unknown)(0, 1)) as Numeric;
+      const i = Complex.I ?? new Complex(0, 1);
       return scale === 1 ? i : multiplyScalar(i, scale);
     }
 
@@ -3277,9 +3246,9 @@ const buildUnitClass =
             value === undefined
               ? roundExactScale(exact)
               : guardDigits
-                ? (bigNumberFromText(
+                ? bigNumberFromText(
                     CoreBigNumber.parse(value.toString()).toSignificantDigits(precision).toString()
-                  ) as unknown as Numeric)
+                  )
                 : value;
         }
       } finally {
@@ -3396,15 +3365,20 @@ const buildUnitClass =
       return undefined;
     };
 
-    /**
-     * Converters to convert from number to an other numeric type like BigNumber
-     * or Fraction
-     */
+    /** The converter accepts the fraction marker on the value or its prototype. */
+    function hasFractionMarker(value: Numeric): value is FractionValue & Numeric {
+      return (
+        typeof value === 'object' &&
+        value !== null &&
+        'isFraction' in value &&
+        Boolean(value.isFraction)
+      );
+    }
+
     const typeConverters: TypeConverters = {
       BigNumber: function (x: Numeric): Numeric {
-        const fx = x as unknown as FractionValue;
-        if (fx?.isFraction) {
-          return new BigNumber(String(fx.numerator)).div(String(fx.denominator));
+        if (hasFractionMarker(x)) {
+          return new BigNumber(String(x.numerator)).div(String(x.denominator));
         }
         // `+ ''` stringifies via ToPrimitive exactly as before; the cast is
         // type-only (operand may be number/BigNumber at runtime).
@@ -3412,6 +3386,8 @@ const buildUnitClass =
       },
 
       Fraction: function (x: Numeric): Numeric {
+        // Fraction uses BigInt for these two inputs. Preserve the same numeric coercion.
+        if (typeof x === 'boolean' || isComplex(x)) return new Fraction(BigInt(x.valueOf()));
         return new Fraction(x);
       },
 
@@ -3420,7 +3396,7 @@ const buildUnitClass =
       },
 
       number: function (x: Numeric): Numeric {
-        if ((x as unknown as FractionValue)?.isFraction) return number(x);
+        if (hasFractionMarker(x)) return number(x);
         return x;
       },
     };
@@ -3469,15 +3445,7 @@ const buildUnitClass =
     for (const name in UNIT_ROW_ALIASES) {
       if (hasOwnProperty(UNIT_ROW_ALIASES, name)) {
         const unit = UNITS[UNIT_ROW_ALIASES[name]!];
-        const alias = {} as UnitDef;
-        const aliasRec = alias as unknown as Record<string, unknown>;
-        const unitRec = unit as unknown as Record<string, unknown>;
-        for (const key in unitRec) {
-          if (hasOwnProperty(unitRec, key)) {
-            aliasRec[key] = unitRec[key];
-          }
-        }
-        alias.name = name;
+        const alias = { ...unit, name };
         if (unit.exact !== undefined) attachExactScale(alias, unit.exact, unit.exactOffset!);
         UNITS[name] = alias;
       }
@@ -3849,15 +3817,7 @@ const buildUnitClass =
 
       for (let i = 0; i < aliases.length; i++) {
         const aliasName = aliases[i];
-        const alias = {} as UnitDef;
-        const aliasRec = alias as unknown as Record<string, unknown>;
-        const newUnitRec = newUnit as unknown as Record<string, unknown>;
-        for (const key in newUnitRec) {
-          if (hasOwnProperty(newUnitRec, key)) {
-            aliasRec[key] = newUnitRec[key];
-          }
-        }
-        alias.name = aliasName;
+        const alias = { ...newUnit, name: aliasName };
         if (newUnit.exact !== undefined) {
           attachExactScale(alias, newUnit.exact, newUnit.exactOffset ?? UNIT_ZERO_SCALE);
         }
@@ -3866,7 +3826,7 @@ const buildUnitClass =
 
       invalidateUnitIndex();
 
-      return new Unit(null, name);
+      return new Ctor(null, name);
     };
 
     Unit.deleteUnit = function (name: string): void {
@@ -3882,7 +3842,7 @@ const buildUnitClass =
     Unit.UNIT_SYSTEMS = UNIT_SYSTEMS;
     Unit.UNITS = UNITS;
 
-    return Unit;
+    return Ctor;
   };
 
 /** Build the native unit class with exact conversion scales. */

@@ -1,18 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { deepForEach, deepMap, reduce, scatter } from '../../src/collections/collection.js';
+import type { NestedArray } from '../../src/collections/array.js';
 
-/**
- * Structural mirror of the (non-exported) Matrix interface used by
- * collection.ts. Casting `FakeMatrix` instances to this lets the generic
- * collection helpers infer `T = number` for the matrix branch.
- */
-interface CollectionMatrix<T> {
-  forEach(callback: (value: T) => void, skipZeros: boolean, recurse: boolean): void;
-  map<U>(callback: (value: T) => U, skipZeros: boolean, recurse: boolean): CollectionMatrix<U>;
-  size(): number[];
-  valueOf(): T[];
-  create(data: T[], datatype?: string): CollectionMatrix<T>;
-  datatype(): string | undefined;
+// The test matrices reduce to a vector or scalar.
+function isVector<T>(data: NestedArray<T>[]): data is T[] {
+  return data.every((value) => !Array.isArray(value));
 }
 
 /**
@@ -20,15 +12,18 @@ interface CollectionMatrix<T> {
  * `constructor.prototype.isMatrix === true`) and the Matrix interface used by
  * collection.ts: forEach, map, size, valueOf, create, datatype.
  */
-class FakeMatrix {
-  _data: unknown[];
+class FakeMatrix<T> {
+  get isMatrix() {
+    return true;
+  }
+  _data: T[];
   _datatype?: string;
-  constructor(data: unknown[], datatype?: string) {
+  constructor(data: T[], datatype?: string) {
     this._data = data;
     this._datatype = datatype;
   }
-  forEach(cb: (x: unknown) => void, _skipZeros: boolean, _recurse: boolean) {
-    const walk = (arr: unknown[]) => {
+  forEach(cb: (x: T) => void, _skipZeros: boolean, _recurse: boolean) {
+    const walk = (arr: T[]) => {
       for (const v of arr) {
         if (Array.isArray(v)) walk(v);
         else cb(v);
@@ -36,10 +31,8 @@ class FakeMatrix {
     };
     walk(this._data);
   }
-  map(cb: (x: unknown) => unknown, _skipZeros: boolean, _recurse: boolean) {
-    const walk = (arr: unknown[]): unknown[] =>
-      arr.map((v) => (Array.isArray(v) ? walk(v) : cb(v)));
-    return new FakeMatrix(walk(this._data), this._datatype);
+  map<U>(cb: (x: T) => U, _skipZeros: boolean, _recurse: boolean) {
+    return new FakeMatrix(this._data.map(cb), this._datatype);
   }
   size() {
     const s: number[] = [];
@@ -53,17 +46,17 @@ class FakeMatrix {
   valueOf() {
     return this._data;
   }
-  create(newData: unknown[], dt?: string) {
-    return new FakeMatrix(newData, dt);
+  create<U>(newData: NestedArray<U>, dt?: string): FakeMatrix<U> {
+    const data = Array.isArray(newData) ? newData : [newData];
+    if (!isVector<U>(data)) throw new TypeError('Expected a vector result');
+    return new FakeMatrix<U>(data, dt);
   }
   datatype() {
     return this._datatype;
   }
 }
-(FakeMatrix.prototype as { isMatrix?: boolean }).isMatrix = true;
-
-function makeMatrix(data: unknown[], datatype?: string): CollectionMatrix<number> {
-  return new FakeMatrix(data, datatype) as unknown as CollectionMatrix<number>;
+function makeMatrix<T>(data: T[], datatype?: string): FakeMatrix<T> {
+  return new FakeMatrix(data, datatype);
 }
 
 describe('collection - Matrix branches', () => {
@@ -84,18 +77,18 @@ describe('collection - Matrix branches', () => {
   });
 
   it('reduce reduces a Matrix and recreates it via create()', () => {
-    const mat = makeMatrix(
+    const mat = makeMatrix<number | number[]>(
       [
         [1, 2],
         [3, 4],
       ],
       'number'
     );
-    const reduced = reduce(
-      mat,
-      0,
-      (acc: number, val: number) => acc + val
-    ) as unknown as CollectionMatrix<number>;
+    const reduced = reduce(mat, 0, (acc, val) => {
+      if (typeof acc !== 'number' || typeof val !== 'number')
+        throw new TypeError('Expected scalar operands');
+      return acc + val;
+    });
     // column-wise sum [1+3, 2+4] = [4, 6]
     expect(reduced.valueOf()).toEqual([4, 6]);
     expect(reduced.datatype()).toBe('number');

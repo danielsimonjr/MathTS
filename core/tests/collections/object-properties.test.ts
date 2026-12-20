@@ -127,7 +127,7 @@ describe('object pollution properties (fast-check)', () => {
           deepExtend(target, JSON.parse(payload));
           assertGlobalPrototypeIntact(before);
           expect(({} as Record<string, unknown>)[leaf]).toBeUndefined();
-          expect((Object.prototype as unknown as Record<string, unknown>)[leaf]).toBeUndefined();
+          expect(Reflect.get(Object.prototype, leaf)).toBeUndefined();
           expect(Object.getPrototypeOf(target)).toBe(Object.prototype);
         }
       ),

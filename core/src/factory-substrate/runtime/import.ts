@@ -85,8 +85,17 @@ function hasInheritedOrOwn(target: object, name: string): boolean {
  * The created function adds functions, values and factories to `math`.
  * Factory context is opt-in so existing instantiation callbacks keep their call shape.
  */
-export function importFactory(
-  typed: TypedFunction,
+export const publicImportFactory = importFactory<TypedFunction>;
+
+/** The lazy loader forwards calls before a complete typed registry exists. */
+interface ImportDispatcher {
+  (...args: unknown[]): unknown;
+  isTypedFunction(value: unknown): boolean;
+}
+
+/** Build an importer for the lazy loader or the complete public registry. */
+export function importFactory<T extends ImportDispatcher>(
+  typed: T,
   _load: (factory: FactoryFunction) => unknown,
   math: MathNamespace,
   importedFactories: Record<string, FactoryFunction>,

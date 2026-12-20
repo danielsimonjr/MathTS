@@ -113,7 +113,7 @@ describe('createSeededRng', () => {
   });
 
   it('rejects a seed that is neither a number nor a string', () => {
-    expect(() => createSeededRng(null as unknown as number)).toThrow(
+    expect(() => Reflect.apply(createSeededRng, undefined, [null])).toThrow(
       /seed must be a number or a string/
     );
   });
@@ -263,7 +263,7 @@ describe('createSeededRng', () => {
 
   it('fork label must be a string or a number', () => {
     const rng = createSeededRng(42);
-    expect(() => rng.fork(null as unknown as string)).toThrow(
+    expect(() => Reflect.apply(rng.fork, rng, [null])).toThrow(
       /fork label must be a string or a number/
     );
   });

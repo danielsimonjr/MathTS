@@ -3,14 +3,22 @@ import {
   accumulateScalars,
   reductionError as improveErrorMessage,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { deepForEach, factory } from '@danielsimonjr/mathts-core/internal';
-import {
-  factoryIsBigNumber as isBigNumber,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import { deepForEach, factory, isBigNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isComplex } = factoryChecks;
 import { sumSquaredDeviations } from '@danielsimonjr/mathts-core';
+
+/** A BigNumber seen through the duck-typed guard, with the methods the order statistics call. */
+interface BigNumberMethods {
+  cmp(other: number | BigNumberMethods): number;
+  eq(other: number | BigNumberMethods): boolean;
+  mul(other: number): unknown;
+  isNaN(): boolean;
+}
+function isBigNumberWithMethods(x: unknown): x is BigNumberMethods {
+  return isBigNumber(x);
+}
 
 // Type definitions for variance
 interface MatrixType {
@@ -234,9 +242,7 @@ export const createVariance = /* #__PURE__ */ factory(
           return divide(sum, num + 1);
 
         case 'unbiased': {
-          const zero = isBigNumber(sum)
-            ? (sum as unknown as { mul(n: number): unknown }).mul(0)
-            : 0;
+          const zero = isBigNumberWithMethods(sum) ? sum.mul(0) : 0;
           return num === 1 ? zero : divide(sum, num - 1);
         }
 

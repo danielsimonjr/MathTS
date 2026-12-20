@@ -9,8 +9,7 @@
  * for the equivalence + regression proof):
  *
  * 1. `[Symbol.iterator]` — expression's copy assigned it dynamically in the
- *    constructor via a type-erasing cast (`(this as unknown as {...})[Symbol.iterator]
- *    = this.entries`), which is runtime-equivalent but INVISIBLE to the type
+ *    constructor via a type-erasing cast. This assignment was INVISIBLE to the type
  *    system: `implements Map<K, V>` was a type-checker lie that surfaced downstream
  *    as TS2420 ("incorrectly implements interface 'Map'... '[Symbol.iterator]' is
  *    missing") under `skipLibCheck: false`. functions's copy had already fixed this
@@ -135,7 +134,7 @@ export class ObjectWrappingMap<K = string, V = unknown> implements Map<K, V> {
 
   forEach(callback: (value: V, key: K, map: Map<K, V>) => void): void {
     for (const key of this.keys()) {
-      callback(this.get(key)!, key, this as unknown as Map<K, V>);
+      callback(this.get(key)!, key, this);
     }
   }
 
@@ -247,7 +246,7 @@ export class PartitionedMap<K = unknown, V = unknown> implements Map<K, V> {
 
   forEach(callback: (value: V, key: K, map: Map<K, V>) => void): void {
     for (const key of this.keys()) {
-      callback(this.get(key)!, key, this as unknown as Map<K, V>);
+      callback(this.get(key)!, key, this);
     }
   }
 
@@ -303,7 +302,7 @@ export function createMap<K = string, V = unknown>(
     return mapOrObject as Map<K, V>;
   }
   if (isObject(mapOrObject)) {
-    return new ObjectWrappingMap(mapOrObject as Record<string, V>) as unknown as Map<K, V>;
+    return new ObjectWrappingMap<K, V>(mapOrObject);
   }
 
   throw new Error('createMap can create maps from objects or Maps');

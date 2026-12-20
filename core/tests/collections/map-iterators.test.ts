@@ -20,11 +20,7 @@ const cases: Array<[string, () => MapLike, Array<[string, number]>]> = [
   [
     'PartitionedMap',
     () =>
-      new PartitionedMap<string, number>(
-        new Map([['x', 1]]),
-        new Map([['y', 2]]),
-        new Set(['y'])
-      ) as unknown as MapLike,
+      new PartitionedMap<string, number>(new Map([['x', 1]]), new Map([['y', 2]]), new Set(['y'])),
     [
       ['x', 1],
       ['y', 2],

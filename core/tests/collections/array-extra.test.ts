@@ -12,6 +12,10 @@ import {
 } from '../../src/collections/array.js';
 import type { Index } from '../../src/type-guards/is.js';
 
+function indexFixture(fields: Partial<Pick<Index, '_dimensions' | '_sourceSize'>>): Index {
+  return { constructor: { prototype: { isIndex: true } }, _dimensions: [], ...fields };
+}
+
 const typeOf = (v: unknown): string => (Array.isArray(v) ? 'Array' : typeof v);
 
 describe('arraySize - irregular / scalar edges', () => {
@@ -32,46 +36,46 @@ describe('arraySize - irregular / scalar edges', () => {
 describe('validateIndexSourceSize', () => {
   it('passes when source size matches', () => {
     const value = [1, 2, 3];
-    const index = { _sourceSize: [3] } as unknown as Index;
+    const index = indexFixture({ _sourceSize: [3] });
     expect(() => validateIndexSourceSize(value, index)).not.toThrow();
   });
 
   it('ignores null source dimensions', () => {
     const value = [1, 2, 3];
-    const index = { _sourceSize: [null] } as unknown as Index;
+    const index = indexFixture({ _sourceSize: [null] });
     expect(() => validateIndexSourceSize(value, index)).not.toThrow();
   });
 
   it('throws when source size does not match the value', () => {
     const value = [1, 2, 3];
-    const index = { _sourceSize: [5] } as unknown as Index;
+    const index = indexFixture({ _sourceSize: [5] });
     expect(() => validateIndexSourceSize(value, index)).toThrow();
   });
 });
 
 describe('isEmptyIndex', () => {
   it('true for an empty string dimension', () => {
-    const index = { _dimensions: [''] } as unknown as Index;
+    const index = indexFixture({ _dimensions: [''] });
     expect(isEmptyIndex(index)).toBe(true);
   });
 
   it('false for a non-empty string dimension', () => {
-    const index = { _dimensions: ['abc'] } as unknown as Index;
+    const index = indexFixture({ _dimensions: ['abc'] });
     expect(isEmptyIndex(index)).toBe(false);
   });
 
   it('true for an empty array dimension', () => {
-    const index = { _dimensions: [{ _data: [], _size: [0] }] } as unknown as Index;
+    const index = indexFixture({ _dimensions: [{ _data: [], _size: [0] }] });
     expect(isEmptyIndex(index)).toBe(true);
   });
 
   it('true for an empty range dimension (start === end)', () => {
-    const index = { _dimensions: [{ isRange: true, start: 2, end: 2 }] } as unknown as Index;
+    const index = indexFixture({ _dimensions: [{ _size: [0], isRange: true, start: 2, end: 2 }] });
     expect(isEmptyIndex(index)).toBe(true);
   });
 
   it('false for a non-empty range dimension', () => {
-    const index = { _dimensions: [{ isRange: true, start: 0, end: 3 }] } as unknown as Index;
+    const index = indexFixture({ _dimensions: [{ _size: [3], isRange: true, start: 0, end: 3 }] });
     expect(isEmptyIndex(index)).toBe(false);
   });
 });

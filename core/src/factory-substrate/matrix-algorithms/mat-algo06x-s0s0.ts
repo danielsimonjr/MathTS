@@ -112,7 +112,7 @@ export const createMatAlgo06xS0S0 = /* #__PURE__ */ factory(
         typeof bdt === 'string' &&
         bdt !== 'mixed'
       ) {
-        cf = typed.find(callback, [adt, bdt]) as unknown as MatrixCallback;
+        cf = typed.find(callback, [adt, bdt]);
       }
 
       // result arrays
@@ -129,6 +129,9 @@ export const createMatAlgo06xS0S0 = /* #__PURE__ */ factory(
       // marks indicating value in a given row has been updated
       const u: number[] = [];
 
+      // A pattern matrix has no values. With a null workspace scatter reads only the pattern.
+      const left = { _index: a._index, _ptr: a._ptr, _values: avalues ?? [] };
+      const right = { _index: b._index, _ptr: b._ptr, _values: bvalues ?? [] };
       // loop columns
       for (let j = 0; j < columns; j++) {
         // update cptr
@@ -136,9 +139,9 @@ export const createMatAlgo06xS0S0 = /* #__PURE__ */ factory(
         // columns mark
         const mark: number = j + 1;
         // scatter the values of A(:,j) into workspace
-        scatter(a as unknown as Parameters<typeof scatter>[0], j, w, x, u, mark, cindex, cf);
+        scatter(left, j, w, x, u, mark, cindex, cf);
         // scatter the values of B(:,j) into workspace
-        scatter(b as unknown as Parameters<typeof scatter>[0], j, w, x, u, mark, cindex, cf);
+        scatter(right, j, w, x, u, mark, cindex, cf);
         // check we need to process values (non pattern matrix)
         if (x) {
           // initialize first index in j

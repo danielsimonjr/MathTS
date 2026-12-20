@@ -66,6 +66,7 @@
     "docs:deps:full": "bun run docs:deps",
     "docs:deps:derive": "node tools/query-dependency-graph/query-dependency-graph.mjs --emit",
     "check:bun-version": "node tools/test/check-bun-version.mjs",
+    "check:cast-budget": "node tools/test/check-cast-budget.mjs",
     "check:layout": "node tools/test/check-layout.mjs",
     "check:file-census": "bun tools/create-dependency-graph/create-dependency-graph.ts --check-census --root=.",
     "docs:duplicates": "bun run docs:deps",
@@ -116,6 +117,7 @@
     "prettier": "^3.9.8",
     "turbo": "^2.10.12",
     "typescript": "^7.0.2",
+    "typescript-parser": "npm:typescript@6.0.3",
     "vitest": "^5.0.5"
   },
   "lint-staged": {

@@ -33,6 +33,18 @@ interface Matrix<T = unknown> {
   datatype(): string | undefined;
 }
 
+// Reduction can change both the rank and leaf type. Only this operation
+// requires a matrix factory that accepts the new shape.
+interface ReductionMatrix<T> extends Matrix<T> {
+  create<U>(data: NestedArray<U>, datatype?: string): Matrix<U>;
+}
+
+// The collection overloads carry the leaf type. The shared brand test alone
+// narrows to the unrelated, non-generic matrix shape in type-guards.
+function isCollectionMatrix<T, M extends Matrix<T>>(value: NestedArray<T> | M): value is M {
+  return isMatrixInstance(value);
+}
+
 interface SparseMatrix<T = unknown> {
   _values: T[];
   _index: number[];
@@ -68,10 +80,10 @@ export function deepForEach<T>(
   array: NestedArray<T> | Matrix<T>,
   callback: (value: T) => void
 ): void {
-  if (isMatrixInstance(array)) {
-    (array as unknown as Matrix<T>).forEach((x) => callback(x), false, true);
+  if (isCollectionMatrix(array)) {
+    array.forEach((x) => callback(x), false, true);
   } else {
-    arrayDeepForEach(array as NestedArray<T>, callback, true);
+    arrayDeepForEach(array, callback, true);
   }
 }
 
@@ -113,19 +125,17 @@ export function deepMap<T, U>(
   skipZeros?: boolean
 ): NestedArray<U> | Matrix<U> | NestedArray<T | U> | Matrix<T | U> {
   if (!skipZeros) {
-    if (isMatrixInstance(array)) {
-      return (array as unknown as Matrix<T>).map((x) => callback(x), false, true);
+    if (isCollectionMatrix(array)) {
+      return array.map((x) => callback(x), false, true);
     } else {
-      return arrayDeepMap(array as NestedArray<T>, callback, true);
+      return arrayDeepMap(array, callback, true);
     }
   }
   const skipZerosCallback = (x: T): T | U => (x === 0 ? x : callback(x));
-  if (isMatrixInstance(array)) {
-    return (array as unknown as Matrix<T>).map((x) => skipZerosCallback(x), false, true) as Matrix<
-      T | U
-    >;
+  if (isCollectionMatrix(array)) {
+    return array.map((x) => skipZerosCallback(x), false, true);
   } else {
-    return arrayDeepMap(array as NestedArray<T>, skipZerosCallback, true);
+    return arrayDeepMap(array, skipZerosCallback, true);
   }
 }
 
@@ -159,7 +169,7 @@ export function validateDimension(dim: number, ndims: number): void {
  * @returns Scalar, nested array, or matrix depending on rank and `dim`
  */
 export function reduce<T, U>(
-  mat: Matrix<T>,
+  mat: ReductionMatrix<T>,
   dim: number,
   callback: (acc: U | T, val: T) => U
 ): Matrix<U>;
@@ -169,60 +179,54 @@ export function reduce<T, U>(
   callback: (acc: U | T, val: T) => U
 ): U | NestedArray<U>;
 export function reduce<T, U>(
-  mat: NestedArray<T> | Matrix<T>,
+  mat: NestedArray<T> | ReductionMatrix<T>,
   dim: number,
   callback: (acc: U | T, val: T) => U
-): U | NestedArray<U> | Matrix<U> {
-  const size = Array.isArray(mat) ? arraySize(mat) : (mat as unknown as Matrix<T>).size();
-  validateDimension(dim, size.length);
-
-  if (isMatrixInstance(mat)) {
-    const reduced = _reduce((mat as unknown as Matrix<T>).valueOf() as T[], dim, callback);
-    return (mat as unknown as Matrix<T>).create(
-      reduced as unknown as T[],
-      (mat as unknown as Matrix<T>).datatype()
-    ) as unknown as Matrix<U>;
-  } else {
-    return _reduce(mat as T[], dim, callback) as U | NestedArray<U>;
+): NestedArray<T | U> | Matrix<T | U> {
+  if (isCollectionMatrix(mat)) {
+    validateDimension(dim, mat.size().length);
+    const reduced = _reduce(mat.valueOf(), dim, callback);
+    return mat.create<T | U>(reduced, mat.datatype());
   }
+  if (!isReductionArray(mat)) throw new TypeError('mat.size is not a function');
+  validateDimension(dim, arraySize(mat).length);
+  return _reduce(mat, dim, callback);
 }
 
-/**
- * Recursively reduce a matrix
- * @param mat - Array to reduce
- * @param dim - Dimension to reduce
- * @param callback - Callback function
- * @returns Reduced result
- * @private
- */
-function _reduce<T, U>(mat: T[], dim: number, callback: (acc: U | T, val: T) => U): U | U[] {
-  let i: number;
-  let ret: U[];
-  let val: U | T;
-  let tran: T[][];
+// Dimensional reduction assumes a rectangular collection. As in arraySize,
+// the first element determines the rank. Do not rescan every row.
+type ReductionArray<T> = T[] | ReductionArray<T>[];
 
-  if (dim <= 0) {
-    if (!Array.isArray(mat[0])) {
-      val = mat[0];
-      for (i = 1; i < mat.length; i++) {
-        val = callback(val, mat[i]);
-      }
-      return val as U;
-    } else {
-      tran = _switch(mat as unknown as T[][]);
-      ret = [];
-      for (i = 0; i < tran.length; i++) {
-        ret[i] = _reduce(tran[i], dim - 1, callback) as U;
-      }
-      return ret;
-    }
-  } else {
-    ret = [];
-    for (i = 0; i < mat.length; i++) {
-      ret[i] = _reduce(mat[i] as unknown as T[], dim - 1, callback) as U;
+// Transposing a rectangular collection preserves the rank of each row.
+function transposeRows<T>(rows: ReductionArray<T>[]): ReductionArray<T>[];
+function transposeRows<T>(rows: T[][]): T[][] {
+  return _switch(rows);
+}
+
+function isReductionArray<T>(mat: NestedArray<T>): mat is ReductionArray<T> {
+  return Array.isArray(mat);
+}
+
+function hasRows<T>(data: ReductionArray<T>, dim: number): data is ReductionArray<T>[] {
+  return dim > 0 || Array.isArray(data[0]);
+}
+
+function _reduce<T, U>(
+  mat: ReductionArray<T>,
+  dim: number,
+  callback: (acc: U | T, val: T) => U
+): NestedArray<T | U> {
+  if (hasRows(mat, dim)) {
+    const rows = dim <= 0 ? transposeRows<T>(mat) : mat;
+    const ret: NestedArray<T | U>[] = [];
+    for (let i = 0; i < rows.length; i++) {
+      ret[i] = _reduce(rows[i], dim - 1, callback);
     }
     return ret;
   }
+  let val: T | U = mat[0];
+  for (let i = 1; i < mat.length; i++) val = callback(val, mat[i]);
+  return val;
 }
 
 /**

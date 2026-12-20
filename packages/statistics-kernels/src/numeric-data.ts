@@ -6,11 +6,9 @@
  * otherwise returns the list of modes.
  */
 import { flatten } from '@danielsimonjr/mathts-core/internal';
-import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
+import { isBigNumber } from '@danielsimonjr/mathts-core/internal';
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isNumber } = factoryChecks;
-
-type Exact = { cmp(other: unknown): number };
 
 /**
  * An exact order for order statistics. Numbers and BigNumbers compare exactly; every other
@@ -21,8 +19,8 @@ export function exactOrder(
   compare: (a: unknown, b: unknown) => unknown
 ): (a: unknown, b: unknown) => number {
   return (a, b) => {
-    if (isBigNumber(a) && (isBigNumber(b) || isNumber(b))) return (a as unknown as Exact).cmp(b);
-    if (isNumber(a) && isBigNumber(b)) return -(b as unknown as Exact).cmp(a);
+    if (isBigNumberWithMethods(a) && (isBigNumberWithMethods(b) || isNumber(b))) return a.cmp(b);
+    if (isNumber(a) && isBigNumberWithMethods(b)) return -b.cmp(a);
     if (isNumber(a) && isNumber(b)) return a < b ? -1 : a > b ? 1 : 0;
     return Number(compare(a, b));
   };
@@ -33,6 +31,18 @@ import {
   isFloatTyped,
   type FloatTyped,
 } from '@danielsimonjr/mathts-matrix/internal';
+
+/** A BigNumber seen through the duck-typed guard, with the methods the order statistics call. */
+interface BigNumberMethods {
+  cmp(other: number | BigNumberMethods): number;
+  eq(other: number | BigNumberMethods): boolean;
+  mul(other: number): unknown;
+  isNaN(): boolean;
+}
+function isBigNumberWithMethods(x: unknown): x is BigNumberMethods {
+  return isBigNumber(x);
+}
+
 interface MatrixLike {
   valueOf(): unknown[] | unknown[][];
 }
@@ -45,9 +55,10 @@ export function flattenForStatistics(array: unknown[] | MatrixLike | FloatTyped)
   if (
     array &&
     typeof array === 'object' &&
-    typeof (array as { toArray?: unknown }).toArray === 'function'
+    'toArray' in array &&
+    typeof array.toArray === 'function'
   ) {
-    return flatten((array as unknown as { toArray(): unknown }).toArray()) as unknown[];
+    return flatten(array.toArray()) as unknown[];
   }
   return flatten((array as MatrixLike).valueOf()) as unknown[];
 }

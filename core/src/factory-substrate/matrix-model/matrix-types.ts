@@ -142,12 +142,9 @@ export type ForEachCallback<T = MatrixValue> = (
 export interface TypedFunction {
   /**
    * Find a specific signature of a typed function.
-   * Returns the function matching the given type signature.
+   * Returns the matching function. Throws if no signature matches.
    */
-  find(
-    fn: (...args: unknown[]) => unknown,
-    signature: string[]
-  ): ((...args: unknown[]) => unknown) | null;
+  find(fn: (...args: unknown[]) => unknown, signature: string[]): (...args: unknown[]) => unknown;
 
   /**
    * Resolve a specific signature of a typed function against concrete argument

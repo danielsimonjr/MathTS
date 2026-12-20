@@ -86,11 +86,9 @@ export const createMatAlgo11xS0s = /* #__PURE__ */ factory(
         // datatype
         dt = adt;
         // resolve the callback against the scalar zero of the matrix datatype
-        cf = (inverse
-          ? typed.resolve(callback as never, [b, s.zero])
-          : typed.resolve(callback as never, [s.zero, b])
-        )?.implementation as unknown as MatrixCallback;
-        if (cf === undefined || cf === null) cf = callback;
+        cf =
+          (inverse ? typed.resolve(callback, [b, s.zero]) : typed.resolve(callback, [s.zero, b]))
+            ?.implementation ?? callback;
       }
 
       // result arrays

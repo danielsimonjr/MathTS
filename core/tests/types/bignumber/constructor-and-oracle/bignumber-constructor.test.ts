@@ -32,11 +32,11 @@ describe('BigNumber public construction (#714)', () => {
   });
 
   it('does not treat a second argument as an internal coefficient', () => {
-    const Ctor = BigNumber as unknown as new (...args: unknown[]) => BigNumber;
-    expect(() => new Ctor(1, 2)).toThrow(TypeError);
-    expect(() => new Ctor(1, 2)).toThrow(/one argument/);
-    expect(() => new Ctor(1, 2n)).toThrow(TypeError);
-    expect(() => new Ctor('ff', 16)).toThrow(/one argument/);
+    // Exercise JavaScript calls that the TypeScript constructor rejects.
+    expect(() => Reflect.construct(BigNumber, [1, 2])).toThrow(TypeError);
+    expect(() => Reflect.construct(BigNumber, [1, 2])).toThrow(/one argument/);
+    expect(() => Reflect.construct(BigNumber, [1, 2n])).toThrow(TypeError);
+    expect(() => Reflect.construct(BigNumber, ['ff', 16])).toThrow(/one argument/);
   });
 
   it('number, string, bigint, NaN, Infinity, -0, and whitespace', () => {
@@ -87,10 +87,10 @@ describe('BigNumber public construction (#714)', () => {
   });
 
   it('rejects invalid constructor inputs with a clear TypeError', () => {
-    expect(() => new BigNumber(null as unknown as number)).toThrow(TypeError);
-    expect(() => new BigNumber(null as unknown as number)).toThrow(/number, string, bigint/);
-    expect(() => new BigNumber({} as unknown as number)).toThrow(TypeError);
-    expect(() => new BigNumber([1] as unknown as number)).toThrow(TypeError);
+    expect(() => Reflect.construct(BigNumber, [null])).toThrow(TypeError);
+    expect(() => Reflect.construct(BigNumber, [null])).toThrow(/number, string, bigint/);
+    expect(() => Reflect.construct(BigNumber, [{}])).toThrow(TypeError);
+    expect(() => Reflect.construct(BigNumber, [[1]])).toThrow(TypeError);
   });
 
   it('BigNumber.config precision applies to constructed values', () => {

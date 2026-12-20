@@ -2,9 +2,9 @@ import { broadcastSizes, broadcastTo } from '../../collections/array.js';
 import { deepStrictEqual } from '../../collections/object.js';
 
 // Type definitions for Matrix interface
-interface Matrix {
+interface Matrix<T> {
   size(): number[];
-  create(data: unknown, datatype?: string): Matrix;
+  create(data: unknown, datatype?: string): T;
   valueOf(): unknown;
   datatype(): string | undefined;
 }
@@ -18,7 +18,7 @@ interface Matrix {
  *
  * @return {Matrix[]}      [ broadcastedA, broadcastedB ]
  */
-export function broadcast(A: Matrix, B: Matrix): [Matrix, Matrix] {
+export function broadcast<L extends Matrix<L>, R extends Matrix<R>>(A: L, B: R): [L, R] {
   if (deepStrictEqual(A.size(), B.size())) {
     // If matrices have the same size return them
     return [A, B];
@@ -28,7 +28,7 @@ export function broadcast(A: Matrix, B: Matrix): [Matrix, Matrix] {
   const newSize = broadcastSizes(A.size(), B.size());
 
   // return the array with the two broadcasted matrices
-  return [A, B].map((M) => _broadcastTo(M, newSize)) as [Matrix, Matrix];
+  return [_broadcastTo(A, newSize), _broadcastTo(B, newSize)];
 }
 
 /**
@@ -39,7 +39,7 @@ export function broadcast(A: Matrix, B: Matrix): [Matrix, Matrix] {
  * @returns {Matrix} The broadcasted matrix.
  * @throws {Error} If the size parameter is not an array of numbers.
  */
-function _broadcastTo(M: Matrix, size: number[]): Matrix {
+function _broadcastTo<T extends Matrix<T>>(M: T, size: number[]): T {
   if (deepStrictEqual(M.size(), size)) {
     return M;
   }

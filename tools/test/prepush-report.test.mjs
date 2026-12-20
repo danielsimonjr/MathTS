@@ -42,7 +42,11 @@ function makeFixture() {
   writeFileSync(join(root, 'package.json'), '{"name":"fixture","private":true}\n');
 
   // The two gate scripts the fixture reaches are no-ops that pass.
-  for (const script of ['check-code-docs.mjs', 'check-bundle-budget.mjs']) {
+  for (const script of [
+    'check-code-docs.mjs',
+    'check-bundle-budget.mjs',
+    'check-cast-budget.mjs',
+  ]) {
     writeFileSync(join(root, 'tools', 'test', script), 'process.exit(0);\n');
   }
 

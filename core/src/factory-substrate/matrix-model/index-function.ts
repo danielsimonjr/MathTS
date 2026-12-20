@@ -59,15 +59,13 @@ export const createIndex = /* #__PURE__ */ factory(
       ): unknown {
         const ranges = args.map(function (arg: unknown) {
           if (isBigNumber(arg)) {
-            return (arg as unknown as { toNumber(): number }).toNumber(); // convert BigNumber to Number
+            return arg.toNumber(); // convert BigNumber to Number
           } else if (isArray(arg) || isMatrix(arg)) {
             return (arg as { map(cb: (elem: unknown) => unknown): unknown }).map(function (
               elem: unknown
             ) {
               // convert BigNumber to Number
-              return isBigNumber(elem)
-                ? (elem as unknown as { toNumber(): number }).toNumber()
-                : elem;
+              return isBigNumber(elem) ? elem.toNumber() : elem;
             });
           } else {
             return arg;

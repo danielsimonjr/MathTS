@@ -64,9 +64,8 @@ describe('BigNumber constants at the default precision', () => {
   });
 
   it('a BigNumber deg value converts with π at the configured precision', () => {
-    const rad = new Unit(BigNumber.fromNumber(180), 'deg').toSI().value as unknown as {
-      toString(): string;
-    };
+    const rad = new Unit(BigNumber.fromNumber(180), 'deg').toSI().value;
+    if (!(rad instanceof BigNumber)) throw new TypeError('Expected a BigNumber');
     expectDigits(rad, PI, 64);
   });
 });

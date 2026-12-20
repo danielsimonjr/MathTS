@@ -1,35 +1,6 @@
-import { truncatedModBigNumber } from './floored-mod.js';
+import { decimalConstructor, truncatedModBigNumber } from './floored-mod.js';
 
-/**
- * Structural contract for the BigNumber values manipulated here. Captures the
- * exact instance members and constructor statics used; the BigNumber of
- * `@danielsimonjr/mathts-core` provides them. The value is a bigint-backed decimal
- * with no digit array and no sign field, so the helpers read it through `toBigInt`.
- */
-interface BigNumberValue {
-  constructor: BigNumberCtor;
-  isFinite(): boolean;
-  isInteger(): boolean;
-  isNaN(): boolean;
-  isZero(): boolean;
-  isNegative(): boolean;
-  eq(other: BigNumberValue | number): boolean;
-  lt(other: number): boolean;
-  plus(other: BigNumberValue): BigNumberValue;
-  times(other: BigNumberValue | string): BigNumberValue;
-  div(other: BigNumberValue | string): BigNumberValue;
-  mod(other: BigNumberValue): BigNumberValue;
-  pow(other: BigNumberValue): BigNumberValue;
-  floor(): BigNumberValue;
-  neg(): BigNumberValue;
-  toNumber(): number;
-  toBigInt(): bigint;
-}
-
-interface BigNumberCtor {
-  new (value: number | string | bigint): BigNumberValue;
-  precision: number;
-}
+import type { BigNumber as BigNumberValue } from '@danielsimonjr/mathts-core';
 
 /** A bitwise operator on two's-complement integers of any size. */
 type BitOp = (a: bigint, b: bigint) => bigint;
@@ -60,7 +31,7 @@ export function bitAndBigNumber(x: BigNumberValue, y: BigNumberValue): BigNumber
     throw new Error('Integers expected in function bitAnd');
   }
 
-  const BigNumber = x.constructor;
+  const BigNumber = decimalConstructor(x);
   if (x.isNaN() || y.isNaN()) {
     return new BigNumber(NaN);
   }
@@ -114,7 +85,7 @@ export function bitNotBigNumber(x: BigNumberValue): BigNumberValue {
 
   // ~x = -x - 1. An infinite operand gives the infinity of the other sign, and NaN stays NaN.
   if (!x.isFinite()) return x.neg();
-  return new x.constructor(-x.toBigInt() - 1n);
+  return new (decimalConstructor(x))(-x.toBigInt() - 1n);
 }
 
 /**
@@ -142,7 +113,7 @@ export function bitOrBigNumber(x: BigNumberValue, y: BigNumberValue): BigNumberV
     throw new Error('Integers expected in function bitOr');
   }
 
-  const BigNumber = x.constructor;
+  const BigNumber = decimalConstructor(x);
   if (x.isNaN() || y.isNaN()) {
     return new BigNumber(NaN);
   }
@@ -180,7 +151,7 @@ export function bitOrBigNumber(x: BigNumberValue, y: BigNumberValue): BigNumberV
  * @return {BigNumber}
  */
 export function bitwise(x: BigNumberValue, y: BigNumberValue, op: BitOp): BigNumberValue {
-  return new x.constructor(op(x.toBigInt(), y.toBigInt()));
+  return new (decimalConstructor(x))(op(x.toBigInt(), y.toBigInt()));
 }
 
 /**
@@ -207,7 +178,7 @@ export function bitXor(x: BigNumberValue, y: BigNumberValue): BigNumberValue {
     throw new Error('Integers expected in function bitXor');
   }
 
-  const BigNumber = x.constructor;
+  const BigNumber = decimalConstructor(x);
   if (x.isNaN() || y.isNaN()) {
     return new BigNumber(NaN);
   }
@@ -262,7 +233,7 @@ export function leftShiftBigNumber(x: BigNumberValue, y: BigNumberValue): BigNum
     throw new Error('Integers expected in function leftShift');
   }
 
-  const BigNumber = x.constructor;
+  const BigNumber = decimalConstructor(x);
   if (x.isNaN() || y.isNaN() || (y.isNegative() && !y.isZero())) {
     return new BigNumber(NaN);
   }
@@ -306,7 +277,7 @@ export function rightArithShiftBigNumber(x: BigNumberValue, y: BigNumberValue): 
     throw new Error('Integers expected in function rightArithShift');
   }
 
-  const BigNumber = x.constructor;
+  const BigNumber = decimalConstructor(x);
   if (x.isNaN() || y.isNaN() || (y.isNegative() && !y.isZero())) {
     return new BigNumber(NaN);
   }
@@ -356,7 +327,7 @@ export function rightLogShiftBigNumber(x: BigNumberValue, y: BigNumberValue): Bi
     throw new Error('Integers expected in function rightLogShift');
   }
 
-  const BigNumber = x.constructor;
+  const BigNumber = decimalConstructor(x);
   if (x.isNaN() || y.isNaN() || (y.isNegative() && !y.isZero())) {
     return new BigNumber(NaN);
   }

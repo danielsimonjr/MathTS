@@ -1,3 +1,4 @@
+import { assertConstructor } from '../runtime/constructor.js';
 import { isChain } from '../predicates/factory-guards.js';
 import { format } from '../../text-format/string.js';
 import { hasOwnProperty, lazy } from '../../collections/object.js';
@@ -107,10 +108,9 @@ export const createChainClass = /* #__PURE__ */ factory(
         throw new SyntaxError('Constructor must be called with the new operator');
       }
 
-      const ctor = Chain as unknown as ChainConstructor;
-      const pending = ctor.pendingProxies;
+      const pending = Ctor.pendingProxies;
       if (pending !== undefined) {
-        ctor.pendingProxies = undefined;
+        Ctor.pendingProxies = undefined;
         const source = pending();
         const prototype = Chain.prototype as Record<string, unknown>;
         const missing: Record<string, unknown> = {};
@@ -118,7 +118,7 @@ export const createChainClass = /* #__PURE__ */ factory(
           if (key in prototype) continue;
           Object.defineProperty(missing, key, { enumerable: true, get: () => source[key] });
         }
-        ctor.createProxy(missing);
+        Ctor.createProxy(missing);
       }
 
       if (isChain(value)) {
@@ -127,6 +127,10 @@ export const createChainClass = /* #__PURE__ */ factory(
         this.value = value;
       }
     }
+
+    const construct = Chain;
+    assertConstructor(construct);
+    const Ctor: ChainConstructor = construct;
 
     /**
      * Attach type information
@@ -140,7 +144,7 @@ export const createChainClass = /* #__PURE__ */ factory(
       fn: (value: unknown, ...args: unknown[]) => unknown,
       ...args: unknown[]
     ): ChainInstance {
-      return new (Chain as unknown as ChainConstructor)(fn(this.value, ...args));
+      return new Ctor(fn(this.value, ...args));
     };
 
     /**
@@ -184,8 +188,8 @@ export const createChainClass = /* #__PURE__ */ factory(
      *                       where mathjs is optional
      * @returns {Chain}
      */
-    (Chain as unknown as ChainConstructor).fromJSON = function (json: ChainJSON): ChainInstance {
-      return new (Chain as unknown as ChainConstructor)(json.value);
+    Chain.fromJSON = function (json: ChainJSON): ChainInstance {
+      return new Ctor(json.value);
     };
 
     /**
@@ -233,7 +237,7 @@ export const createChainClass = /* #__PURE__ */ factory(
       return function (this: ChainInstance, ...rest: unknown[]): ChainInstance {
         // Here, `this` will be the context of a Chain instance
         if (rest.length === 0) {
-          return new (Chain as unknown as ChainConstructor)(fn(this.value));
+          return new Ctor(fn(this.value));
         }
         const args: unknown[] = [this.value];
         for (let i = 0; i < rest.length; i++) {
@@ -254,12 +258,10 @@ export const createChainClass = /* #__PURE__ */ factory(
             );
           }
           if (sigObject) {
-            return new (Chain as unknown as ChainConstructor)(
-              sigObject.implementation.apply(fn, args)
-            );
+            return new Ctor(sigObject.implementation.apply(fn, args));
           }
         }
-        return new (Chain as unknown as ChainConstructor)(fn.apply(fn, args));
+        return new Ctor(fn.apply(fn, args));
       };
     }
 
@@ -277,10 +279,7 @@ export const createChainClass = /* #__PURE__ */ factory(
      *                                 functions
      * @param {*} [arg1]               A function, when arg0 is a name
      */
-    (Chain as unknown as ChainConstructor).createProxy = function (
-      arg0: string | Record<string, unknown>,
-      arg1?: unknown
-    ): void {
+    Chain.createProxy = function (arg0: string | Record<string, unknown>, arg1?: unknown): void {
       if (typeof arg0 === 'string') {
         // createProxy(name, value)
         createProxy(arg0, arg1);
@@ -305,7 +304,7 @@ export const createChainClass = /* #__PURE__ */ factory(
     };
 
     // create proxy for everything that is in math.js
-    (Chain as unknown as ChainConstructor).createProxy(math);
+    Chain.createProxy(math);
 
     // register on the import event, automatically add a proxy for every imported function.
     if (on) {
@@ -317,7 +316,7 @@ export const createChainClass = /* #__PURE__ */ factory(
       });
     }
 
-    return Chain as unknown as ChainConstructor;
+    return Ctor;
   },
   { isClass: true }
 );

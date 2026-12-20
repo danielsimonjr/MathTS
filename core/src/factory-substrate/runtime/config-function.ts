@@ -142,7 +142,7 @@ export function configFactory(config: CoreConfigOptions, emit: EmitFunction): Co
       validateOption(options, 'number', NUMBER_OPTIONS);
 
       // merge options
-      deepExtend(config as unknown as Record<string, unknown>, options);
+      deepExtend(config, options);
 
       const curr = clone(config);
 

@@ -6,6 +6,7 @@
  * @module @danielsimonjr/mathts-core/tests/types/fraction/fraction-coverage
  */
 
+import { testScalar } from '../test-scalar.js';
 import { describe, it, expect } from 'vitest';
 import { Fraction } from '../../../src/types/fraction/fraction';
 
@@ -69,7 +70,7 @@ describe('Fraction (coverage supplement)', () => {
   });
 
   describe('scalar-argument arithmetic (non-Fraction Scalar)', () => {
-    const scalar = { valueOf: () => 2 } as unknown as Fraction;
+    const scalar = testScalar(2);
 
     it('add coerces a scalar to a Fraction', () => {
       expect(new Fraction(1n, 2n).add(scalar).equals(new Fraction(5n, 2n))).toBe(true);

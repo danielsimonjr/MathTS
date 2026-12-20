@@ -412,6 +412,14 @@ export abstract class WasmModuleLoader<TModule> {
   protected isNode: boolean;
   protected lastMetrics: LoadingMetrics | null = null;
 
+  /** The concrete loader checks its ABI after integrity verification and instantiation. */
+  protected abstract isModule(exports: object): exports is TModule & object;
+
+  private readModule(exports: object): TModule {
+    if (!this.isModule(exports)) throw new TypeError('Unexpected WASM module exports');
+    return guardWasmAborts(exports, WASM_ABORT_TEXT);
+  }
+
   protected constructor() {
     this.isNode = typeof process !== 'undefined' && process.versions?.node !== undefined;
   }
@@ -463,7 +471,7 @@ export abstract class WasmModuleLoader<TModule> {
         totalMs: performance.now() - totalStart,
         fromCache: true,
       };
-      return guardWasmAborts(instance.exports, WASM_ABORT_TEXT) as unknown as TModule;
+      return this.readModule(instance.exports);
     }
 
     if (this.isNode) {
@@ -549,7 +557,7 @@ export abstract class WasmModuleLoader<TModule> {
       fromCache: false,
     };
 
-    return guardWasmAborts(instance.exports, WASM_ABORT_TEXT) as unknown as TModule;
+    return this.readModule(instance.exports);
   }
 
   protected async loadBrowserWasm(path: string, totalStart: number): Promise<TModule> {
@@ -574,7 +582,7 @@ export abstract class WasmModuleLoader<TModule> {
         totalMs: performance.now() - totalStart,
         fromCache: false,
       };
-      return guardWasmAborts(result.instance.exports, WASM_ABORT_TEXT) as unknown as TModule;
+      return this.readModule(result.instance.exports);
     }
 
     // Manifest-present (or older browser): fetch buffer, verify, compile.
@@ -604,7 +612,7 @@ export abstract class WasmModuleLoader<TModule> {
       fromCache: false,
     };
 
-    return guardWasmAborts(instance.exports, WASM_ABORT_TEXT) as unknown as TModule;
+    return this.readModule(instance.exports);
   }
 
   /**

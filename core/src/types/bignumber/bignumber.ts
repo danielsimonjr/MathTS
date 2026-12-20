@@ -400,6 +400,14 @@ const WIDEST_BOUNDS = { minExponent: -EXPONENT_LIMIT, maxExponent: EXPONENT_LIMI
  * class does not.
  */
 const INTERNAL: unique symbol = Symbol('BigNumber.internal');
+type Allocation = [
+  token: typeof INTERNAL,
+  sign: 1 | -1 | 0,
+  coefficient: bigint,
+  exponent: number,
+  isNaN: boolean,
+  isInfinite: boolean,
+];
 
 /**
  * BigNumber class for arbitrary precision decimal arithmetic
@@ -433,14 +441,22 @@ export class BigNumber implements MathTSValue {
    * `new BigNumber(existing)` copies; `BigNumber.from(existing)` returns the same instance.
    * Extra arguments throw — there is no public `(sign, coefficient)` form.
    */
-  constructor(value?: number | string | bigint | BigNumber) {
-    if ((arguments[0] as unknown) === INTERNAL) {
-      this._sign = arguments[1] as 1 | -1 | 0;
-      this._coefficient = arguments[2] as bigint;
+  constructor(value?: number | string | bigint | BigNumber);
+  constructor(
+    value?: number | string | bigint | BigNumber | typeof INTERNAL,
+    sign: 1 | -1 | 0 = 0,
+    coefficient = 0n,
+    exponent = 0,
+    isNaN = false,
+    isInfinite = false
+  ) {
+    if (value === INTERNAL) {
+      this._sign = sign;
+      this._coefficient = coefficient;
       // Decimal exponents are integers, so both JavaScript zero signs have one representation.
-      this._exponent = ((arguments[3] as number | undefined) ?? 0) + 0;
-      this._isNaN = (arguments[4] as boolean | undefined) ?? false;
-      this._isInfinite = (arguments[5] as boolean | undefined) ?? false;
+      this._exponent = exponent + 0;
+      this._isNaN = isNaN;
+      this._isInfinite = isInfinite;
       return;
     }
 
@@ -458,7 +474,7 @@ export class BigNumber implements MathTSValue {
           `(received ${input === null ? 'null' : typeof input})`
       );
     }
-    const created = BigNumber.from(input as number | string | bigint | BigNumber);
+    const created = BigNumber.from(input);
     this._sign = created._sign;
     this._coefficient = created._coefficient;
     this._exponent = created._exponent + 0;
@@ -479,17 +495,12 @@ export class BigNumber implements MathTSValue {
     if (exponent < exponentFloor || exponent > exponentCeiling) {
       return BigNumber.#allocateNearBound(sign, coefficient, exponent, isNaN, isInfinite);
     }
-    // The constructor call stays in this method, with no call to `#construct`: one more call
-    // level made `fromNumber` of a safe integer 2.5 times slower on Node 22.
-    const Ctor = BigNumber as unknown as new (
-      token: typeof INTERNAL,
-      sign: 1 | -1 | 0,
-      coefficient: bigint,
-      exponent?: number,
-      isNaN?: boolean,
-      isInfinite?: boolean
-    ) => BigNumber;
-    return new Ctor(INTERNAL, sign, coefficient, exponent, isNaN, isInfinite);
+    // Keep the common path free of an extra call to #construct. Validate the private
+    // argument list here so that only the one-argument overload is public.
+    const args: Allocation = [INTERNAL, sign, coefficient, exponent, isNaN, isInfinite];
+    const value: unknown = Reflect.construct(BigNumber, args);
+    if (!(value instanceof BigNumber)) throw new TypeError('Expected a BigNumber');
+    return value;
   }
 
   /**
@@ -518,15 +529,10 @@ export class BigNumber implements MathTSValue {
     isNaN: boolean,
     isInfinite: boolean
   ): BigNumber {
-    const Ctor = BigNumber as unknown as new (
-      token: typeof INTERNAL,
-      sign: 1 | -1 | 0,
-      coefficient: bigint,
-      exponent?: number,
-      isNaN?: boolean,
-      isInfinite?: boolean
-    ) => BigNumber;
-    return new Ctor(INTERNAL, sign, coefficient, exponent, isNaN, isInfinite);
+    const args: Allocation = [INTERNAL, sign, coefficient, exponent, isNaN, isInfinite];
+    const value: unknown = Reflect.construct(BigNumber, args);
+    if (!(value instanceof BigNumber)) throw new TypeError('Expected a BigNumber');
+    return value;
   }
 
   // ============================================================
@@ -776,7 +782,7 @@ export class BigNumber implements MathTSValue {
    */
   static compare(a: BigNumber, b: BigNumber): number {
     // Handle special values
-    if (a._isNaN || b._isNaN) return NaN as unknown as number;
+    if (a._isNaN || b._isNaN) return NaN;
     if (a._isInfinite && b._isInfinite) {
       if (a._sign === b._sign) return 0;
       return a._sign > b._sign ? 1 : -1;

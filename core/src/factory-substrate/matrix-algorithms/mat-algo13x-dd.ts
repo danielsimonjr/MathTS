@@ -28,7 +28,7 @@ const dependencies = ['typed'];
  * Dependencies for matAlgo13xDD factory
  */
 interface MatAlgo13xDDDependencies {
-  typed: TypedFunction;
+  typed: TypedFunction & import('../runtime/typed.js').TypedFunction;
 }
 
 export const createMatAlgo13xDD = /* #__PURE__ */ factory(
@@ -91,11 +91,7 @@ export const createMatAlgo13xDD = /* #__PURE__ */ factory(
       // matching matAlgo14xDs. A plain-function callback that returns BigNumbers
       // from number-tagged matrices must not leave the result tagged `number`.
       if (typeof adt === 'string' && adt === bdt) {
-        const impl = findTypedImpl(
-          typed as unknown as Parameters<typeof findTypedImpl>[0],
-          callback,
-          [adt, adt]
-        );
+        const impl = findTypedImpl(typed, callback, [adt, adt]);
         if (impl) {
           dt = adt;
           cf = impl;

@@ -18,6 +18,8 @@
  */
 export interface BigNumber {
   isBigNumber: boolean;
+  toNumber(): number;
+  greaterThan(value: number): boolean;
   constructor: {
     prototype: { isBigNumber: boolean };
     isDecimal?: (x: unknown) => boolean;

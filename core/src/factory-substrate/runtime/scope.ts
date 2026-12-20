@@ -13,19 +13,23 @@ function activeConfigSource(): ConfigOptions {
   return overlayActive ? configOverlayStack[configOverlayStack.length - 1]! : DEFAULT_CONFIG;
 }
 
-function writeConfigProp(source: object, prop: string | symbol, value: unknown): void {
-  (source as unknown as Record<string | symbol, unknown>)[prop] = value;
+function writeConfigProp<K extends keyof ConfigOptions>(
+  source: ConfigOptions,
+  prop: K,
+  value: ConfigOptions[K]
+): void {
+  source[prop] = value;
 }
 
-function readLiveConfig(key: string | symbol): unknown {
+function readLiveConfig<K extends keyof ConfigOptions>(key: K): ConfigOptions[K] {
   if (!overlayActive) {
-    return (DEFAULT_CONFIG as unknown as Record<string | symbol, unknown>)[key];
+    return DEFAULT_CONFIG[key];
   }
   const overlay = configOverlayStack[configOverlayStack.length - 1]!;
   if (Object.hasOwn(overlay, key)) {
-    return (overlay as unknown as Record<string | symbol, unknown>)[key];
+    return overlay[key];
   }
-  return (DEFAULT_CONFIG as unknown as Record<string | symbol, unknown>)[key];
+  return DEFAULT_CONFIG[key];
 }
 
 /**
@@ -34,7 +38,7 @@ function readLiveConfig(key: string | symbol): unknown {
  * @internal
  */
 export function liveRelTol(): number {
-  return readLiveConfig('relTol') as number;
+  return readLiveConfig('relTol');
 }
 
 /**
@@ -42,7 +46,7 @@ export function liveRelTol(): number {
  * @internal
  */
 export function liveAbsTol(): number {
-  return readLiveConfig('absTol') as number;
+  return readLiveConfig('absTol');
 }
 
 /**
@@ -84,7 +88,7 @@ function createConfigView(): ConfigOptions {
     Object.defineProperty(configView, key, {
       enumerable: true,
       configurable: true,
-      get: () => readLiveConfig(key) as ConfigOptions[typeof key],
+      get: () => readLiveConfig(key),
       set: (value: ConfigOptions[typeof key]) => {
         writeConfigProp(activeConfigSource(), key, value);
       },

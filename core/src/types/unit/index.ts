@@ -118,6 +118,4 @@ export {
 export type { UnitRow, UnitBaseKey, UnitPrefixSetKey, UnitPrefix } from './unit-table.js';
 
 /** The core `Unit` class, pre-wired to core's numeric primitives. */
-export const Unit: UnitConstructor = createUnitClass(
-  unitDependencies as unknown as Parameters<typeof createUnitClass>[0]
-) as UnitConstructor;
+export const Unit: UnitConstructor = createUnitClass(unitDependencies);

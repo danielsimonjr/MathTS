@@ -252,7 +252,7 @@ export const createTyped = /* #__PURE__ */ factory(
     // TODO: typed-function must be able to silently ignore signatures with unknown data types
 
     // get a new instance of typed-function
-    const _typed = typedFunction.create() as unknown as TypedFunction;
+    const _typed = typedFunction.create();
 
     // define all types. The order of the types determines in which order function
     // arguments are type-checked (so for performance it's important to put the
@@ -568,10 +568,8 @@ export const createTyped = /* #__PURE__ */ factory(
     // This was added primarily as guidance for the v10 -> v11 transition,
     // and could potentially be removed in the future if it no longer seems
     // to be helpful.
-    _typed.onMismatch = (name: string, args: unknown[], signatures: TypedSignatures) => {
-      const usualError = _typed.createError(name, args, signatures) as Error & {
-        data: { category: string };
-      };
+    _typed.onMismatch = (name, args, signatures) => {
+      const usualError = _typed.createError(name, args, signatures);
       if (
         ['wrongType', 'mismatch'].includes(usualError.data.category) &&
         args.length === 1 &&

@@ -485,7 +485,7 @@ export const createDistance = /* #__PURE__ */ factory(
     /** sqrt(sum(v^2)) of finite numbers and BigNumbers, scaled so a square cannot overflow. */
     function _hypot(vals: MathNumericType[]): MathNumericType {
       if (vals.some((v) => v instanceof CoreBigNumber)) {
-        return bigHypot(vals as (number | CoreBigNumber)[]) as unknown as MathNumericType;
+        return bigHypot(vals as (number | CoreBigNumber)[]) satisfies MathNumericType;
       }
       return hypotList(vals as number[]);
     }
@@ -562,7 +562,7 @@ export const createDistance = /* #__PURE__ */ factory(
         diffs.some((d) => d instanceof CoreBigNumber) &&
         diffs.every((d) => typeof d === 'number' || d instanceof CoreBigNumber)
       ) {
-        return bigHypot(diffs as (number | CoreBigNumber)[]) as unknown as MathNumericType;
+        return bigHypot(diffs as (number | CoreBigNumber)[]) satisfies MathNumericType;
       }
       return orderedEuclideanDistance(
         x,

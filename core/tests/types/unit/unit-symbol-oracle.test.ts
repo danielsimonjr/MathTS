@@ -16,11 +16,7 @@ import {
 } from '../../../src/index';
 import symbolOracleFixture from '../../fixtures/unit-symbol-oracle.json';
 
-type SymbolOracleRow = { symbol: string; scale: string; dimension: Record<string, number> };
-const { blob, symbols } = symbolOracleFixture as unknown as {
-  blob: string;
-  symbols: readonly SymbolOracleRow[];
-};
+const { blob, symbols } = symbolOracleFixture;
 
 /** Oracle dimension keys in the `[L, M, T, I, Θ, N, J]` order of `toSiDimensionVector`. */
 const ORACLE_SI_DIMENSION_ORDER = ['L', 'M', 'T', 'I', 'Theta', 'N', 'J'] as const;

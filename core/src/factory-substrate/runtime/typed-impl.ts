@@ -12,9 +12,14 @@ export function findTypedImpl<A extends unknown[], R>(
   typed: TypedFunction,
   fn: unknown,
   signature: string[]
-): ((...args: A) => R) | null {
+): ((...args: A) => R) | null;
+export function findTypedImpl(
+  typed: TypedFunction,
+  fn: unknown,
+  signature: string[]
+): ((...args: unknown[]) => unknown) | null {
   try {
-    return typed.find(fn as TypedFunction, signature) as unknown as (...args: A) => R;
+    return typed.isTypedFunction(fn) ? typed.find(fn, signature) : null;
   } catch {
     return null;
   }

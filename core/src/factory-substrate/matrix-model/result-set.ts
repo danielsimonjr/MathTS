@@ -1,3 +1,4 @@
+import { assertConstructor } from '../runtime/constructor.js';
 import { factory } from '../runtime/factory.js';
 import { jsonTagged, type JsonTagged } from '../../types/json-tag.js';
 
@@ -48,6 +49,10 @@ export const createResultSet = /* #__PURE__ */ factory(
       this.entries = entries || [];
     }
 
+    const construct = ResultSet;
+    assertConstructor(construct);
+    const Ctor: ResultSetConstructor = construct;
+
     /**
      * Attach type information
      */
@@ -89,13 +94,11 @@ export const createResultSet = /* #__PURE__ */ factory(
      *                       `{"mathjs": "ResultSet", "entries": [...]}`
      * @return {ResultSet}
      */
-    (ResultSet as unknown as ResultSetConstructor).fromJSON = function (
-      json: ResultSetJSON
-    ): ResultSetInstance {
-      return new (ResultSet as unknown as ResultSetConstructor)(json.entries);
+    ResultSet.fromJSON = function (json: ResultSetJSON): ResultSetInstance {
+      return new Ctor(json.entries);
     };
 
-    return ResultSet as unknown as ResultSetConstructor;
+    return Ctor;
   },
   { isClass: true }
 );

@@ -52,7 +52,7 @@ const dependencies = ['typed', 'Unit'] as const;
 
 export const createCreateUnit = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
+  dependencies,
   ({ typed, Unit }: CreateUnitDependencies) => {
     /**
      * Create a user-defined unit and register it with the Unit type.

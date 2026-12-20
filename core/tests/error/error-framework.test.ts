@@ -31,17 +31,21 @@ import { Unit } from '../../src/types/unit/unit-reexports.js';
  * oracle.
  */
 
-/** A constructor of an oracle error class of mathjs. */
-type OracleCtor = new (...args: unknown[]) => Error;
-const oracle = mathjs as unknown as Record<
-  'ArgumentsError' | 'DimensionError' | 'IndexError',
-  OracleCtor
->;
+// These runtime exports are absent from some mathjs declaration versions.
+function oracleClass(name: string) {
+  const ctor: unknown = Reflect.get(mathjs, name);
+  if (typeof ctor !== 'function') throw new Error('Missing mathjs class ' + name);
+  return ctor;
+}
+function oracleError(name: string, args: readonly unknown[]): Error {
+  const error: unknown = Reflect.construct(oracleClass(name), args);
+  if (!(error instanceof Error)) throw new Error('Invalid mathjs error ' + name);
+  return error;
+}
 
 /** The named data fields of an error (mathjs sets `message` and `stack` as own properties too). */
 function fields(error: Error, names: readonly string[]): Record<string, unknown> {
-  const record = error as unknown as Record<string, unknown>;
-  return Object.fromEntries(names.map((name) => [name, record[name]]));
+  return Object.fromEntries(names.map((name) => [name, Reflect.get(error, name)]));
 }
 
 /** Run a function that must throw, and return what it threw. */
@@ -183,7 +187,7 @@ describe('#1799 frozen classes against the mathjs 15.3.0 oracle', () => {
   it('ArgumentsError: same message, name and data fields', () => {
     for (const args of ARGUMENTS) {
       const ours = new ArgumentsError(...args);
-      const theirs = new oracle.ArgumentsError(...args);
+      const theirs = oracleError('ArgumentsError', args);
       expect(ours.message).toBe(theirs.message);
       expect(ours.name).toBe(theirs.name);
       const names = ['fn', 'count', 'min', 'max', 'isArgumentsError'];
@@ -209,7 +213,7 @@ describe('#1799 frozen classes against the mathjs 15.3.0 oracle', () => {
   it('DimensionError: same message, name and data fields', () => {
     for (const args of DIMENSIONS) {
       const ours = new DimensionError(...args);
-      const theirs = new oracle.DimensionError(...args);
+      const theirs = oracleError('DimensionError', args);
       expect(ours.name).toBe(theirs.name);
       // The single-string form is a MathTS extension that predates #1799: the
       // string is the whole message and the three fields stay undefined. mathjs
@@ -237,7 +241,7 @@ describe('#1799 frozen classes against the mathjs 15.3.0 oracle', () => {
   it('IndexError: same message, name and data fields', () => {
     for (const args of INDEXES) {
       const ours = new IndexError(...args);
-      const theirs = new oracle.IndexError(...args);
+      const theirs = oracleError('IndexError', args);
       expect(ours.message, JSON.stringify(args)).toBe(theirs.message);
       expect(ours.name).toBe(theirs.name);
       const names = ['index', 'min', 'max', 'isIndexError'];
@@ -524,19 +528,17 @@ describe('#1799 isMathError, identity and stacks', () => {
       'isErrorCode',
       'isMathError',
     ] as const;
-    const rootExports = core as unknown as Record<string, unknown>;
-    const internalExports = internal as unknown as Record<string, unknown>;
     for (const name of names) {
-      expect(rootExports[name], `root ${name}`).toBe(errors[name]);
+      expect(core[name], `root ${name}`).toBe(errors[name]);
     }
     for (const name of names.filter((n) => !/Unit|DimensionMismatch/.test(n))) {
-      expect(internalExports[name], `internal ${name}`).toBe(errors[name]);
+      expect(Reflect.get(internal, name), `internal ${name}`).toBe(errors[name]);
     }
   });
 
   it('ArgumentsError, DimensionError and IndexError are mathjs export names', () => {
     for (const name of ['ArgumentsError', 'DimensionError', 'IndexError'] as const) {
-      expect(typeof oracle[name]).toBe('function');
+      expect(typeof oracleClass(name)).toBe('function');
     }
   });
 });

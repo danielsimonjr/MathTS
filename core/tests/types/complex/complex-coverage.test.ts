@@ -5,6 +5,7 @@
  * @module @danielsimonjr/mathts-core/tests/types/complex/complex-coverage
  */
 
+import { testScalar } from '../test-scalar.js';
 import { describe, it, expect } from 'vitest';
 import { Complex, COMPLEX_ZERO } from '../../../src/types/complex/complex';
 
@@ -19,7 +20,7 @@ describe('Complex (coverage supplement)', () => {
   describe('scalar-argument arithmetic (non-Complex Scalar)', () => {
     // Use a Scalar-like object whose valueOf returns a real number, exercising
     // the non-instanceof branch of add/subtract/multiply/divide.
-    const scalar = { valueOf: () => 2 } as unknown as Complex;
+    const scalar = testScalar(2);
 
     it('adds a real scalar to only the real part', () => {
       const r = new Complex(3, 4).add(scalar);
@@ -46,7 +47,7 @@ describe('Complex (coverage supplement)', () => {
     });
 
     it('returns Infinity/NaN when dividing by real zero scalar', () => {
-      const zero = { valueOf: () => 0 } as unknown as Complex;
+      const zero = testScalar(0);
       const r = new Complex(3, -4).divide(zero);
       expect(r.re).toBe(Infinity);
       expect(r.im).toBe(-Infinity);

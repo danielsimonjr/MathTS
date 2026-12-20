@@ -41,7 +41,8 @@ describe('#1852 row 1', () => {
     // (complex.js, Smith's method) gives 403.24727614756256 + 117.34793469207409i, 0.54 and 0.97
     // ulp off; native keeps the correctly rounded value.
     expect([got.re, got.im]).toEqual([403.2472761475625, 117.34793469207408]);
-    const m = mathjs.divide(a, mathjs.complex(c, d)) as unknown as { re: number; im: number };
+    const m = mathjs.divide(a, mathjs.complex(c, d));
+    if (!mathjs.isComplex(m)) throw new TypeError('Expected a Complex');
     expect(ulpError(m.re, ref.re) + ulpError(m.im, ref.im)).toBeGreaterThan(1);
   });
 });

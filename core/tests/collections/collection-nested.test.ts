@@ -60,6 +60,9 @@ describe('collection nested types (runtime)', () => {
 
 /** The smallest object `collection.ts` treats as a matrix: `isMatrix` flag on the prototype. */
 class TinyMatrix<T = number> {
+  get isMatrix() {
+    return true;
+  }
   constructor(
     private readonly data: T[],
     private readonly type?: string
@@ -73,8 +76,9 @@ class TinyMatrix<T = number> {
   datatype(): string | undefined {
     return this.type;
   }
-  create(data: T[], datatype?: string): TinyMatrix<T> {
-    return new TinyMatrix(data, datatype);
+  create<U>(data: NestedArray<U>, datatype?: string): TinyMatrix<U> {
+    if (Array.isArray(data)) throw new TypeError('Expected a scalar reduction');
+    return new TinyMatrix<U>([data], datatype);
   }
   forEach(callback: (value: T) => void, _skipZeros: boolean, _recurse: boolean): void {
     for (const v of this.data) callback(v);
@@ -83,7 +87,6 @@ class TinyMatrix<T = number> {
     return new TinyMatrix(this.data.map(callback), this.type);
   }
 }
-(TinyMatrix.prototype as unknown as { isMatrix: boolean }).isMatrix = true;
 
 describe('collection matrix arguments pick the matrix overloads', () => {
   it('deepMap and deepForEach follow the matrix, not the array path', () => {
@@ -101,6 +104,7 @@ describe('collection matrix arguments pick the matrix overloads', () => {
     const reduced = reduce(m, 0, (a: number, b: number) => a + b);
     expect(reduced).toBeInstanceOf(TinyMatrix);
     expect(reduced.datatype()).toBe('number');
+    expect(reduced.valueOf()).toEqual([6]);
   });
 });
 

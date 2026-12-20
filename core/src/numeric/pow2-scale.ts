@@ -98,8 +98,10 @@ export function allFinite(x: unknown): boolean {
   const t = x as { toFloat64Array?: () => Float64Array };
   if (typeof t.toFloat64Array === 'function') return allFinite(t.toFloat64Array());
   if (Array.isArray(x) || ArrayBuffer.isView(x)) {
-    const a = x as unknown as ArrayLike<unknown>;
-    for (let i = 0; i < a.length; i++) if (!allFinite(a[i])) return false;
+    // DataView has no indexed elements.
+    if ('length' in x && typeof x.length === 'number') {
+      for (let i = 0; i < x.length; i++) if (!allFinite(Reflect.get(x, i))) return false;
+    }
     return true;
   }
   return Object.values(x).every(allFinite);

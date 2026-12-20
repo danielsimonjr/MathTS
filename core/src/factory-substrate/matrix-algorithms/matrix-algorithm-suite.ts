@@ -8,8 +8,10 @@ import type {
   TypedFunction,
   MatrixAlgorithmSuiteOptions,
   MatrixSignatures,
+  ElementwiseOperation,
   MatrixInterface,
   DenseMatrixData,
+  DenseMatrixConstructorData,
 } from '../matrix-model/matrix-types.js';
 
 /**
@@ -24,7 +26,14 @@ interface Matrix extends MatrixInterface {
 /**
  * Matrix constructor function type.
  */
-type MatrixConstructor = (data: DenseMatrixData) => Matrix;
+type MatrixConstructor = (data: DenseMatrixData) => DenseOperand;
+
+interface DenseOperand extends Matrix {
+  _data: DenseMatrixData;
+  _size: number[];
+  create(data: DenseMatrixData | object, datatype?: string): DenseOperand;
+  createDenseMatrix(data: DenseMatrixConstructorData): DenseOperand;
+}
 
 const name = 'matrixAlgorithmSuite';
 const dependencies = ['typed', 'matrix'];
@@ -45,13 +54,7 @@ export const createMatrixAlgorithmSuite = /* #__PURE__ */ factory(
     const matAlgo14xDs = createMatAlgo14xDs({ typed });
     const matAlgo15xAs = createMatAlgo15xAs({});
 
-    // The matrix algorithms below operate on duck-typed matrices that flow
-    // through typed-function dispatch as `unknown`. `broadcast` and the element
-    // algorithms have concrete (but mutually distinct) matrix parameter types,
-    // so we bridge them with narrow local aliases rather than `any`.
-    type DenseDenseArgs = [Parameters<typeof matAlgo13xDD>[0], Parameters<typeof matAlgo13xDD>[1]];
     type DenseScalarArg = Parameters<typeof matAlgo14xDs>[0];
-    const bcast = broadcast as unknown as (a: unknown, b: unknown) => [unknown, unknown];
 
     /**
      * Infer `number` from the raw array, not the wrapped `_data`/`_size`.
@@ -83,10 +86,10 @@ export const createMatrixAlgorithmSuite = /* #__PURE__ */ factory(
     }
 
     /** Infer `number` only for plain-array operands so `.valueOf()` results stay datatype-free. */
-    function wrapArrayPair(x: unknown[], y: unknown[]): [Matrix, Matrix] {
+    function wrapArrayPair(x: unknown[], y: unknown[]): [DenseOperand, DenseOperand] {
       const infer = rectangularAllNumbers(x) && rectangularAllNumbers(y);
-      const xm = matrix(x as DenseMatrixData);
-      const ym = matrix(y as DenseMatrixData);
+      const xm = matrix(x);
+      const ym = matrix(y);
       if (infer) {
         xm._datatype = 'number';
         ym._datatype = 'number';
@@ -114,166 +117,76 @@ export const createMatrixAlgorithmSuite = /* #__PURE__ */ factory(
     return function matrixAlgorithmSuite(options: MatrixAlgorithmSuiteOptions): MatrixSignatures {
       const elop = options.elop;
       const SD = options.SD || options.DS;
-      let matrixSignatures: MatrixSignatures;
-
-      if (elop) {
-        // First the dense ones
-        matrixSignatures = {
-          'DenseMatrix, DenseMatrix': (x: unknown, y: unknown) =>
-            matAlgo13xDD(...(bcast(x, y) as DenseDenseArgs), elop),
-          'Array, Array': (x: unknown[], y: unknown[]) =>
-            matAlgo13xDD(...(bcast(...wrapArrayPair(x, y)) as DenseDenseArgs), elop).valueOf(),
-          'Array, DenseMatrix': (x: unknown[], y: unknown) =>
-            matAlgo13xDD(...(bcast(matrix(x as DenseMatrixData), y) as DenseDenseArgs), elop),
-          'DenseMatrix, Array': (x: unknown, y: unknown[]) =>
-            matAlgo13xDD(...(bcast(x, matrix(y as DenseMatrixData)) as DenseDenseArgs), elop),
-        };
-        // Now incorporate sparse matrices
-        if (options.SS) {
-          matrixSignatures['SparseMatrix, SparseMatrix'] = (x: unknown, y: unknown) =>
-            options.SS!(...bcast(x, y), elop, false);
-        }
-        if (options.DS) {
-          matrixSignatures['DenseMatrix, SparseMatrix'] = (x: unknown, y: unknown) =>
-            options.DS!(...bcast(x, y), elop, false);
-          matrixSignatures['Array, SparseMatrix'] = (x: unknown[], y: unknown) =>
-            options.DS!(...bcast(matrix(x as DenseMatrixData), y), elop, false);
-        }
-        if (SD) {
-          matrixSignatures['SparseMatrix, DenseMatrix'] = (x: unknown, y: unknown) =>
-            SD(...bcast(y, x), elop, true);
-          matrixSignatures['SparseMatrix, Array'] = (x: unknown, y: unknown[]) =>
-            SD(...bcast(matrix(y as DenseMatrixData), x), elop, true);
-        }
-      } else {
-        // No elop, use this
-        // First the dense ones
-        matrixSignatures = {
-          'DenseMatrix, DenseMatrix': typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown) => {
-              return matAlgo13xDD(...(bcast(x, y) as DenseDenseArgs), self);
-            }
-          ),
-          'Array, Array': typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown[], y: unknown[]) => {
-              return matAlgo13xDD(
-                ...(bcast(...wrapArrayPair(x, y)) as DenseDenseArgs),
-                self
-              ).valueOf();
-            }
-          ),
-          'Array, DenseMatrix': typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown[], y: unknown) => {
-              return matAlgo13xDD(
-                ...(bcast(matrix(x as DenseMatrixData), y) as DenseDenseArgs),
-                self
-              );
-            }
-          ),
-          'DenseMatrix, Array': typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown[]) => {
-              return matAlgo13xDD(
-                ...(bcast(x, matrix(y as DenseMatrixData)) as DenseDenseArgs),
-                self
-              );
-            }
-          ),
-        };
-        // Now incorporate sparse matrices
-        if (options.SS) {
-          matrixSignatures['SparseMatrix, SparseMatrix'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown) => {
-              return options.SS!(...bcast(x, y), self, false);
-            }
-          );
-        }
-        if (options.DS) {
-          matrixSignatures['DenseMatrix, SparseMatrix'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown) => {
-              return options.DS!(...bcast(x, y), self, false);
-            }
-          );
-          matrixSignatures['Array, SparseMatrix'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown[], y: unknown) => {
-              return options.DS!(...bcast(matrix(x as DenseMatrixData), y), self, false);
-            }
-          );
-        }
-        if (SD) {
-          matrixSignatures['SparseMatrix, DenseMatrix'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown) => {
-              return SD(...bcast(y, x), self, true);
-            }
-          );
-          matrixSignatures['SparseMatrix, Array'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown[]) => {
-              return SD(...bcast(matrix(y as DenseMatrixData), x), self, true);
-            }
-          );
-        }
+      // Build each signature once. A missing operation resolves to the typed function itself.
+      function bindOperation(make: (op: ElementwiseOperation) => MatrixSignatures[string]) {
+        return elop ? make(elop) : typed.referToSelf(make);
       }
 
+      // First the dense ones
+      const matrixSignatures: MatrixSignatures = {
+        'DenseMatrix, DenseMatrix': bindOperation(
+          (op) => (x: DenseOperand, y: DenseOperand) => matAlgo13xDD(...broadcast(x, y), op)
+        ),
+        'Array, Array': bindOperation(
+          (op) => (x: unknown[], y: unknown[]) =>
+            matAlgo13xDD(...broadcast(...wrapArrayPair(x, y)), op).valueOf()
+        ),
+        'Array, DenseMatrix': bindOperation(
+          (op) => (x: unknown[], y: DenseOperand) => matAlgo13xDD(...broadcast(matrix(x), y), op)
+        ),
+        'DenseMatrix, Array': bindOperation(
+          (op) => (x: DenseOperand, y: unknown[]) => matAlgo13xDD(...broadcast(x, matrix(y)), op)
+        ),
+      };
+      // Now incorporate sparse matrices
+      if (options.SS) {
+        matrixSignatures['SparseMatrix, SparseMatrix'] = bindOperation(
+          (op) => (x: Matrix, y: Matrix) => options.SS!(...broadcast(x, y), op, false)
+        );
+      }
+      if (options.DS) {
+        matrixSignatures['DenseMatrix, SparseMatrix'] = bindOperation(
+          (op) => (x: Matrix, y: Matrix) => options.DS!(...broadcast(x, y), op, false)
+        );
+        matrixSignatures['Array, SparseMatrix'] = bindOperation(
+          (op) => (x: unknown[], y: Matrix) => options.DS!(...broadcast(matrix(x), y), op, false)
+        );
+      }
+      if (SD) {
+        matrixSignatures['SparseMatrix, DenseMatrix'] = bindOperation(
+          (op) => (x: Matrix, y: Matrix) => SD(...broadcast(y, x), op, true)
+        );
+        matrixSignatures['SparseMatrix, Array'] = bindOperation(
+          (op) => (x: Matrix, y: unknown[]) => SD(...broadcast(matrix(y), x), op, true)
+        );
+      }
       // Now add the scalars
       const scalar = options.scalar || 'any';
       const Ds = options.Ds || options.Ss;
       if (Ds) {
-        if (elop) {
-          matrixSignatures['DenseMatrix,' + scalar] = (x: unknown, y: unknown) =>
-            matAlgo14xDs(x as DenseScalarArg, y, elop, false);
-          matrixSignatures[scalar + ', DenseMatrix'] = (x: unknown, y: unknown) =>
-            matAlgo14xDs(y as DenseScalarArg, x, elop, true);
-          matrixSignatures['Array,' + scalar] = (x: unknown[], y: unknown) =>
-            matAlgo15xAs(x, y, elop, false);
-          matrixSignatures[scalar + ', Array'] = (x: unknown, y: unknown[]) =>
-            matAlgo15xAs(y, x, elop, true);
-        } else {
-          matrixSignatures['DenseMatrix,' + scalar] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown) => {
-              return matAlgo14xDs(x as DenseScalarArg, y, self, false);
-            }
-          );
-          matrixSignatures[scalar + ', DenseMatrix'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown) => {
-              return matAlgo14xDs(y as DenseScalarArg, x, self, true);
-            }
-          );
-          matrixSignatures['Array,' + scalar] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown[], y: unknown) => {
-              return matAlgo15xAs(x, y, self, false);
-            }
-          );
-          matrixSignatures[scalar + ', Array'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: unknown[]) => {
-              return matAlgo15xAs(y, x, self, true);
-            }
-          );
-        }
+        matrixSignatures['DenseMatrix,' + scalar] = bindOperation(
+          (op) => (x: DenseScalarArg, y: unknown) => matAlgo14xDs(x, y, op, false)
+        );
+        matrixSignatures[scalar + ', DenseMatrix'] = bindOperation(
+          (op) => (x: unknown, y: DenseScalarArg) => matAlgo14xDs(y, x, op, true)
+        );
+        matrixSignatures['Array,' + scalar] = bindOperation(
+          (op) => (x: unknown[], y: unknown) => matAlgo15xAs(x, y, op, false)
+        );
+        matrixSignatures[scalar + ', Array'] = bindOperation(
+          (op) => (x: unknown, y: unknown[]) => matAlgo15xAs(y, x, op, true)
+        );
       }
       const sS = options.sS !== undefined ? options.sS : options.Ss;
-      if (elop) {
-        if (options.Ss) {
-          matrixSignatures['SparseMatrix,' + scalar] = (x: Matrix, y: unknown) =>
-            options.Ss!(x, y, elop, false);
-        }
-        if (sS) {
-          matrixSignatures[scalar + ', SparseMatrix'] = (x: unknown, y: Matrix) =>
-            sS(y, x, elop, true);
-        }
-      } else {
-        if (options.Ss) {
-          matrixSignatures['SparseMatrix,' + scalar] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: Matrix, y: unknown) => {
-              return options.Ss!(x, y, self, false);
-            }
-          );
-        }
-        if (sS) {
-          matrixSignatures[scalar + ', SparseMatrix'] = typed.referToSelf(
-            (self: (...args: unknown[]) => unknown) => (x: unknown, y: Matrix) => {
-              return sS(y, x, self, true);
-            }
-          );
-        }
+      if (options.Ss) {
+        matrixSignatures['SparseMatrix,' + scalar] = bindOperation(
+          (op) => (x: Matrix, y: unknown) => options.Ss!(x, y, op, false)
+        );
+      }
+      if (sS) {
+        matrixSignatures[scalar + ', SparseMatrix'] = bindOperation(
+          (op) => (x: unknown, y: Matrix) => sS(y, x, op, true)
+        );
       }
       // Also pull in the scalar signatures if the operator is a typed function
       if (elop && elop.signatures) {

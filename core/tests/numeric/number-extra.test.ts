@@ -9,7 +9,6 @@ import {
   splitNumber,
   normalizeFormatOptions,
 } from '../../src/numeric/number.js';
-import type { FormatOptions } from '../../src/numeric/number.js';
 
 /**
  * A duck-typed BigNumber accepted by `isBigNumber` (needs an `isBigNumber`
@@ -31,28 +30,31 @@ const fbn = (v: number) => new FakeBigNumber(v);
 
 describe('number normalizeFormatOptions - BigNumber-typed branches', () => {
   it('accepts a BigNumber as the whole options (precision)', () => {
-    expect(normalizeFormatOptions(fbn(4) as unknown as FormatOptions).precision).toBe(4);
+    expect(Reflect.apply(normalizeFormatOptions, undefined, [fbn(4)]).precision).toBe(4);
   });
 
   it('accepts a BigNumber precision inside an options object', () => {
-    expect(normalizeFormatOptions({ precision: fbn(3) as unknown as number }).precision).toBe(3);
+    expect(
+      Reflect.apply(normalizeFormatOptions, undefined, [{ precision: fbn(3) }]).precision
+    ).toBe(3);
   });
 
   it('accepts a BigNumber wordSize inside an options object', () => {
     expect(
-      normalizeFormatOptions({ notation: 'hex', wordSize: fbn(8) as unknown as number }).wordSize
+      Reflect.apply(normalizeFormatOptions, undefined, [{ notation: 'hex', wordSize: fbn(8) }])
+        .wordSize
     ).toBe(8);
   });
 });
 
 describe('number format - BigNumber lowerExp/upperExp (_toNumberOrDefault)', () => {
   it('uses a BigNumber upperExp via _toNumberOrDefault', () => {
-    const result = format(1e7, { upperExp: fbn(2) as unknown as number });
+    const result = Reflect.apply(format, undefined, [1e7, { upperExp: fbn(2) }]);
     expect(result).toMatch(/e/);
   });
 
   it('uses a BigNumber lowerExp via _toNumberOrDefault', () => {
-    const result = format(0.01, { lowerExp: fbn(-1) as unknown as number });
+    const result = Reflect.apply(format, undefined, [0.01, { lowerExp: fbn(-1) }]);
     expect(result).toMatch(/e/);
   });
 });
@@ -127,13 +129,13 @@ describe('number normalizeFormatOptions - numeric inputs', () => {
    */
 
   it('throws on a non-numeric precision', () => {
-    expect(() => normalizeFormatOptions({ precision: 'x' as unknown as number })).toThrow(
+    expect(() => Reflect.apply(normalizeFormatOptions, undefined, [{ precision: 'x' }])).toThrow(
       'Option "precision" must be a number or BigNumber'
     );
   });
 
   it('throws on a non-numeric wordSize', () => {
-    expect(() => normalizeFormatOptions({ wordSize: 'x' as unknown as number })).toThrow(
+    expect(() => Reflect.apply(normalizeFormatOptions, undefined, [{ wordSize: 'x' }])).toThrow(
       'Option "wordSize" must be a number or BigNumber'
     );
   });

@@ -19,7 +19,6 @@ import {
   UnitParseError,
   dim,
 } from '../../../src/types/unit/unit-reexports';
-import type { UnitInstance } from '../../../src/types/unit/unit-reexports';
 
 /** Displayed magnitude of a Unit's `toString()` (the number before the unit). */
 const displayed = (u: { toString(): string }): number => parseFloat(u.toString().split(' ')[0]);
@@ -220,11 +219,15 @@ describe('Unit', () => {
     });
 
     it('accepts the legacy {mathts, value, notation} envelope', () => {
-      const restored = Unit.fromJSON({
-        mathts: 'Unit',
-        value: 5,
-        notation: 'm',
-      } as unknown as ReturnType<UnitInstance['toJSON']>);
+      // The legacy payload predates the public JSON type.
+      const restored: unknown = Reflect.apply(Unit.fromJSON, Unit, [
+        {
+          mathts: 'Unit',
+          value: 5,
+          notation: 'm',
+        },
+      ]);
+      if (!(restored instanceof Unit)) throw new TypeError('Expected a Unit');
       expect(restored.toString()).toBe('5 m');
     });
   });

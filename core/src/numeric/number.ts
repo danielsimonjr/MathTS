@@ -374,7 +374,7 @@ export function normalizeFormatOptions(options?: FormatOptions | number): Normal
     if (isNumber(options)) {
       precision = options;
     } else if (isBigNumber(options)) {
-      precision = (options as unknown as { toNumber(): number }).toNumber();
+      precision = options.toNumber();
     } else if (isObject(options)) {
       if (options.precision !== undefined) {
         precision = _toNumberOrThrow(options.precision, () => {
@@ -943,7 +943,7 @@ function _toNumberOrThrow(value: unknown, onError: () => void): number {
   if (isNumber(value)) {
     return value;
   } else if (isBigNumber(value)) {
-    return (value as unknown as { toNumber(): number }).toNumber();
+    return value.toNumber();
   } else {
     onError();
     return 0; // unreachable but TypeScript needs a return
@@ -960,7 +960,7 @@ function _toNumberOrDefault(value: unknown, defaultValue: number): number {
   if (isNumber(value)) {
     return value;
   } else if (isBigNumber(value)) {
-    return (value as unknown as { toNumber(): number }).toNumber();
+    return value.toNumber();
   } else {
     return defaultValue;
   }

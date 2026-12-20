@@ -434,6 +434,8 @@ jobs:
         id: export_lock
         if: steps.changes.outputs.non_code != 'true'
         run: |
+          node --test tools/test/check-cast-budget.test.mjs
+          node tools/test/check-cast-budget.mjs
           node --test tools/test/check-export-lock.test.mjs
           node tools/test/check-export-lock.mjs
 

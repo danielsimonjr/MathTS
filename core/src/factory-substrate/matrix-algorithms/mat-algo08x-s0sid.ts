@@ -120,7 +120,7 @@ export const createMatAlgo08xS0Sid = /* #__PURE__ */ factory(
         typeof bdt === 'string' &&
         bdt !== 'mixed'
       ) {
-        cf = typed.find(callback, [adt, bdt]) as unknown as MatrixCallback;
+        cf = typed.find(callback, [adt, bdt]);
       }
 
       // result arrays

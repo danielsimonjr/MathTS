@@ -88,7 +88,7 @@ export {
  * The test is by duck typing: `x` and its constructor prototype both have `isBigNumber`
  * set to true, or the constructor function `isDecimal` accepts `x`.
  */
-export function isBigNumber(x: unknown): x is BigNumber {
+export function isBigNumber(x: unknown): x is BigNumber & { toNumber(): number } {
   if (
     !x ||
     typeof x !== 'object' ||
@@ -168,7 +168,9 @@ export function isSparseMatrix(x: unknown): x is SparseMatrix {
 }
 
 /** Return true if `x` is an object whose constructor prototype has `isRange` set to true. */
-export function isRange(x: unknown): x is Range {
+export function isRange(
+  x: unknown
+): x is Range & import('../matrix-model/matrix-types.js').RangeInterface {
   if (!x || typeof x !== 'object') return false;
   const obj = x as { constructor?: { prototype?: { isRange?: boolean } } };
   return obj.constructor?.prototype?.isRange === true;
