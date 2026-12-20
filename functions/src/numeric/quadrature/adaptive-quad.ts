@@ -1,7 +1,7 @@
 /**
  * Unit-aware `quad` / `quadValue` (#1603). The numeric Gauss-Kronrod kernel stays in
- * `@danielsimonjr/mathts-geometry` (exported there as `gkq` /
- * `gkqv`); these wrappers strip Units on the way in and re-attach
+ * `@danielsimonjr/mathts-geometry` (exported there as `quadNumeric` /
+ * `quadValueNumeric`); these wrappers strip Units on the way in and re-attach
  * integrand-unit times variable-unit on the way out. Plain-number calls delegate unchanged.
  *
  * @packageDocumentation
@@ -12,8 +12,8 @@ import {
   type QuadOptions,
   type QuadResult,
   checkFiniteLimits,
-  gkq,
-  gkqv,
+  quadNumeric,
+  quadValueNumeric,
 } from '@danielsimonjr/mathts-geometry/internal';
 import {
   attachIntegralUnit,
@@ -75,7 +75,7 @@ export function quad(
 ): QuadResult | UnitQuadResult {
   const { aNum, bNum, xUnit } = normalizeLimits('quad', a, b);
   const adapter = createUnitCallbackAdapter('quad', f, xUnit, 'integrand');
-  const r = gkq(adapter.call, aNum, bNum, opts);
+  const r = quadNumeric(adapter.call, aNum, bNum, opts);
   const yUnit = adapter.getYUnit() ?? null;
   if (xUnit === null && yUnit === null) return r;
   return {
@@ -114,6 +114,6 @@ export function quadValue(
 ): NumericOrUnit {
   const { aNum, bNum, xUnit } = normalizeLimits(name, a, b);
   const adapter = createUnitCallbackAdapter(name, f, xUnit, 'integrand');
-  const val = gkqv(name, adapter.call, aNum, bNum, opts);
+  const val = quadValueNumeric(name, adapter.call, aNum, bNum, opts);
   return attachIntegralUnit(val, adapter.getYUnit() ?? null, xUnit);
 }

@@ -74,34 +74,19 @@ const WGK: readonly f64[] = [
 // (Gauss) nodes XGK[1], XGK[3], XGK[5], and the center XGK[7] = 0.
 const WG: readonly f64[] = [0.12948496616887, 0.27970539148928, 0.38183005050512, 0.41795918367347];
 
-// Expand to the full symmetric 15-node/15-weight arrays once, at module
-// load, rather than per call.
-const KRONROD_NODES: f64[] = [];
-const KRONROD_WEIGHTS: f64[] = [];
-const GAUSS_WEIGHTS: f64[] = [];
-
-for (let i = 0; i < 7; i++) {
-  KRONROD_NODES.push(-XGK[i]);
-  KRONROD_WEIGHTS.push(WGK[i]);
-  GAUSS_WEIGHTS.push(0);
+// Full symmetric 15-node/15-weight arrays, expanded once from the half arrays above
+// (mirrored nodes and weights, with the Gauss weights at Kronrod indices 1, 3, 5, 7, 9, 11, 13).
+const KRONROD_NODES: readonly f64[] = [
+  ...XGK.slice(0, 7).map((x) => -x),
+  0,
+  ...XGK.slice(0, 7).reverse(),
+];
+const KRONROD_WEIGHTS: readonly f64[] = [...WGK.slice(0, 7), WGK[7], ...WGK.slice(0, 7).reverse()];
+const GAUSS_WEIGHTS: f64[] = Array.from({ length: 15 }, () => 0);
+for (let j = 0; j < WG.length; j++) {
+  GAUSS_WEIGHTS[1 + 2 * j] = WG[j];
+  GAUSS_WEIGHTS[13 - 2 * j] = WG[j];
 }
-KRONROD_NODES.push(0);
-KRONROD_WEIGHTS.push(WGK[7]);
-GAUSS_WEIGHTS.push(0);
-for (let i = 6; i >= 0; i--) {
-  KRONROD_NODES.push(XGK[i]);
-  KRONROD_WEIGHTS.push(WGK[i]);
-  GAUSS_WEIGHTS.push(0);
-}
-// Gauss-rule nodes sit at Kronrod indices 1, 3, 5, 7(center), 9, 11, 13
-// (0-indexed into the 15-element array), with weights WG[0..3] mirrored.
-GAUSS_WEIGHTS[1] = WG[0];
-GAUSS_WEIGHTS[3] = WG[1];
-GAUSS_WEIGHTS[5] = WG[2];
-GAUSS_WEIGHTS[7] = WG[3];
-GAUSS_WEIGHTS[9] = WG[2];
-GAUSS_WEIGHTS[11] = WG[1];
-GAUSS_WEIGHTS[13] = WG[0];
 
 /** A single panel's Kronrod value, embedded Gauss value, and |K - G|. */
 function gaussKronrod15(f: (x: f64) => f64, a: f64, b: f64): { k: f64; g: f64 } {
@@ -157,7 +142,7 @@ export function checkFiniteLimits(a: number, b: number, name: string): void {
  * quad((x) => 1 / Math.sqrt(x), 0, 1).value; // ~2, despite the endpoint singularity
  * ```
  */
-export function gkq(f: (x: f64) => f64, a: f64, b: f64, opts?: QuadOptions): QuadResult {
+export function quadNumeric(f: (x: f64) => f64, a: f64, b: f64, opts?: QuadOptions): QuadResult {
   const { value, error, converged } = quadDetail('quad', f, a, b, opts);
   return { value, error, converged };
 }
@@ -221,7 +206,13 @@ function quadDetail(
  * the result is not finite or the integral did not converge.
  * @internal
  */
-export function gkqv(name: string, f: (x: f64) => f64, a: f64, b: f64, opts?: QuadOptions): f64 {
+export function quadValueNumeric(
+  name: string,
+  f: (x: f64) => f64,
+  a: f64,
+  b: f64,
+  opts?: QuadOptions
+): f64 {
   const r = quadDetail(name, f, a, b, opts);
   if (!Number.isFinite(r.value) || !Number.isFinite(r.error)) {
     throw new RangeError(

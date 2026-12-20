@@ -12848,12 +12848,6 @@
       "createSelectedIntersect": {
         "kind": "function"
       },
-      "gkq": {
-        "kind": "function"
-      },
-      "gkqv": {
-        "kind": "function"
-      },
       "mapPairwiseDistances": {
         "kind": "function"
       },
@@ -12876,6 +12870,12 @@
         "kind": "function"
       },
       "pointLineDistance2d": {
+        "kind": "function"
+      },
+      "quadNumeric": {
+        "kind": "function"
+      },
+      "quadValueNumeric": {
         "kind": "function"
       },
       "rankNearest": {
