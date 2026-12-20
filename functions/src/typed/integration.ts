@@ -57,7 +57,7 @@ import {
   isUnitValue,
   normalizeLimits,
   type NumericOrUnit,
-} from '@danielsimonjr/mathts-geometry/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { assertLoopOrder } from '../shared/limits.js';
 import { parameterName, readParameterList } from '@danielsimonjr/mathts-core/factory-substrate';

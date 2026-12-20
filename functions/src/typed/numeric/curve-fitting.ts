@@ -13,7 +13,7 @@ import {
   wrapUnit,
   type NumericOrUnit,
   type NumericOrUnitVector,
-} from '@danielsimonjr/mathts-geometry/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   binaryVectorTransform,
   matrixVector,

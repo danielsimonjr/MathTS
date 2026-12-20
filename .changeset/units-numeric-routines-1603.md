@@ -1,6 +1,7 @@
 ---
 '@danielsimonjr/mathts-functions': patch
 '@danielsimonjr/mathts-geometry': patch
+'@danielsimonjr/mathts-matrix': patch
 '@danielsimonjr/mathts-arithmetic': patch
 ---
 

@@ -13,14 +13,14 @@ import {
   type UnitInstance,
 } from '@danielsimonjr/mathts-core';
 import { DimensionError } from '@danielsimonjr/mathts-core/internal';
-import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
+import { isNativeMatrix } from '../index.js';
 import {
   numberVector,
   vectorCoordinates,
   vectorMatrixEntries,
   type ScientificVector,
   type VectorMatrix,
-} from '@danielsimonjr/mathts-matrix/internal';
+} from './number-matrix.js';
 
 /** Scalar or Unit input accepted by unit-aware numerical routines. */
 export type NumericOrUnit = number | UnitInstance;

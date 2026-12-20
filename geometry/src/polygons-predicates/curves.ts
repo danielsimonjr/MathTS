@@ -6,7 +6,7 @@
  * splines, arc length and curvature of parametric planar curves.
  */
 import { distance2D, distancePointToLine2D } from '../shapes.js';
-import { quad } from '../adaptive-quad.js';
+import { gkq as quad } from '../adaptive-quad.js';
 
 /** A planar point [x, y]. */
 import type { Pt } from './predicates.js';

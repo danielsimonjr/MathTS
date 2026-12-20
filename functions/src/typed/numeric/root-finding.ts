@@ -7,7 +7,7 @@ import {
   unitToFiniteNumber,
   wrapUnit,
   type NumericOrUnit,
-} from '@danielsimonjr/mathts-geometry/internal';
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   decompositionInputToNestedArray,
   isTypedScalar,
@@ -81,18 +81,18 @@ export function findRoot(
 ): NumericOrUnit;
 export function findRoot(
   f: (x: never) => unknown,
-  aIn: NumericOrUnit,
-  bIn: NumericOrUnit,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
   opts?: FindRootOptions
 ): NumericOrUnit {
   const maxIter = opts?.maxIter ?? 100;
-  const { aNum, bNum, xUnit } = normalizeLimits('findRoot', aIn, bIn);
+  const { aNum, bNum, xUnit } = normalizeLimits('findRoot', a, b);
   const adapter = createUnitCallbackAdapter('findRoot', f, xUnit, 'function');
 
-  let a = aNum;
-  let b = bNum;
-  let fa = adapter.call(a);
-  let fb = adapter.call(b);
+  let lo = aNum;
+  let hi = bNum;
+  let fa = adapter.call(lo);
+  let fb = adapter.call(hi);
   const yUnit = adapter.getYUnit() ?? null;
 
   let tol: f64;
@@ -127,41 +127,41 @@ export function findRoot(
   }
 
   if (Math.abs(fa) < Math.abs(fb)) {
-    [a, b] = [b, a];
+    [lo, hi] = [hi, lo];
     [fa, fb] = [fb, fa];
   }
 
-  let c = a;
+  let c = lo;
   let fc = fa;
   let mflag = true;
   let d = 0;
   let s: f64;
 
   for (let iter = 0; iter < maxIter; iter++) {
-    if (Math.abs(fb) < tol || Math.abs(b - a) < xtol) {
-      return wrapUnit(b, xUnit);
+    if (Math.abs(fb) < tol || Math.abs(hi - lo) < xtol) {
+      return wrapUnit(hi, xUnit);
     }
 
     if (fa !== fc && fb !== fc) {
       // Inverse quadratic interpolation
       s =
-        (a * fb * fc) / ((fa - fb) * (fa - fc)) +
-        (b * fa * fc) / ((fb - fa) * (fb - fc)) +
+        (lo * fb * fc) / ((fa - fb) * (fa - fc)) +
+        (hi * fa * fc) / ((fb - fa) * (fb - fc)) +
         (c * fa * fb) / ((fc - fa) * (fc - fb));
     } else {
       // Secant method
-      s = b - (fb * (b - a)) / (fb - fa);
+      s = hi - (fb * (hi - lo)) / (fb - fa);
     }
 
     // Conditions for accepting s
-    const cond1 = s < (3 * a + b) / 4 || s > b;
-    const cond2 = mflag && Math.abs(s - b) >= Math.abs(b - c) / 2;
-    const cond3 = !mflag && Math.abs(s - b) >= Math.abs(c - d) / 2;
-    const cond4 = mflag && Math.abs(b - c) < tol;
+    const cond1 = s < (3 * lo + hi) / 4 || s > hi;
+    const cond2 = mflag && Math.abs(s - hi) >= Math.abs(hi - c) / 2;
+    const cond3 = !mflag && Math.abs(s - hi) >= Math.abs(c - d) / 2;
+    const cond4 = mflag && Math.abs(hi - c) < tol;
     const cond5 = !mflag && Math.abs(c - d) < tol;
 
     if (cond1 || cond2 || cond3 || cond4 || cond5) {
-      s = (a + b) / 2;
+      s = (lo + hi) / 2;
       mflag = true;
     } else {
       mflag = false;
@@ -169,24 +169,24 @@ export function findRoot(
 
     const fs = adapter.call(s);
     d = c;
-    c = b;
+    c = hi;
     fc = fb;
 
     if (fa * fs < 0) {
-      b = s;
+      hi = s;
       fb = fs;
     } else {
-      a = s;
+      lo = s;
       fa = fs;
     }
 
     if (Math.abs(fa) < Math.abs(fb)) {
-      [a, b] = [b, a];
+      [lo, hi] = [hi, lo];
       [fa, fb] = [fb, fa];
     }
   }
 
-  return wrapUnit(b, xUnit);
+  return wrapUnit(hi, xUnit);
 }
 
 /** True when an entry of `rows` is a BigNumber, Fraction or Complex (mathjs keeps its type). */

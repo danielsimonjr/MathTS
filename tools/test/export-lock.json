@@ -3790,6 +3790,12 @@
       "NumberTypedArray": {
         "kind": "type"
       },
+      "NumericOrUnit": {
+        "kind": "type"
+      },
+      "NumericOrUnitVector": {
+        "kind": "type"
+      },
       "NumericVectorInput": {
         "kind": "type"
       },
@@ -3847,6 +3853,9 @@
       "assertRectangular": {
         "kind": "function"
       },
+      "attachIntegralUnit": {
+        "kind": "function"
+      },
       "binaryRows": {
         "kind": "function"
       },
@@ -3869,6 +3878,9 @@
         "kind": "function"
       },
       "complexRows": {
+        "kind": "function"
+      },
+      "convertQueryPoint": {
         "kind": "function"
       },
       "copyToNumberArray": {
@@ -3931,6 +3943,9 @@
       "createTranspose": {
         "kind": "function"
       },
+      "createUnitCallbackAdapter": {
+        "kind": "function"
+      },
       "createUsolve": {
         "kind": "function"
       },
@@ -3965,6 +3980,12 @@
         "kind": "function"
       },
       "dimensionNumber": {
+        "kind": "function"
+      },
+      "extractHeterogeneousUnitVector": {
+        "kind": "function"
+      },
+      "extractNumericOrUnitVector": {
         "kind": "function"
       },
       "f64Unary": {
@@ -4009,6 +4030,9 @@
       "isStructuralZero": {
         "kind": "function"
       },
+      "isUnitValue": {
+        "kind": "function"
+      },
       "isVarianceNorm": {
         "kind": "function"
       },
@@ -4031,6 +4055,9 @@
         "kind": "function"
       },
       "normalizationFromStringAndOptions": {
+        "kind": "function"
+      },
+      "normalizeLimits": {
         "kind": "function"
       },
       "numberGrid": {
@@ -4099,6 +4126,12 @@
       "unitSiValue": {
         "kind": "function"
       },
+      "unitToFiniteNumber": {
+        "kind": "function"
+      },
+      "unitToNumber": {
+        "kind": "function"
+      },
       "unitValuesCompare": {
         "kind": "function"
       },
@@ -4108,10 +4141,16 @@
       "unscaledDet": {
         "kind": "function"
       },
+      "valuelessUnit": {
+        "kind": "function"
+      },
       "vectorCoordinates": {
         "kind": "function"
       },
       "vectorMatrixEntries": {
+        "kind": "function"
+      },
+      "wrapUnit": {
         "kind": "function"
       }
     }
@@ -12913,12 +12952,6 @@
       "NativeMatrixInput": {
         "kind": "type"
       },
-      "NumericOrUnit": {
-        "kind": "type"
-      },
-      "NumericOrUnitVector": {
-        "kind": "type"
-      },
       "OutputMatrix": {
         "kind": "type"
       },
@@ -12928,12 +12961,6 @@
       "QuadResult": {
         "kind": "type"
       },
-      "UnitQuadResult": {
-        "kind": "type"
-      },
-      "attachIntegralUnit": {
-        "kind": "function"
-      },
       "binaryVectorTransform": {
         "kind": "function"
       },
@@ -12941,9 +12968,6 @@
         "kind": "function"
       },
       "circumcircle": {
-        "kind": "function"
-      },
-      "convertQueryPoint": {
         "kind": "function"
       },
       "createDistance": {
@@ -12961,16 +12985,10 @@
       "createSelectedIntersect": {
         "kind": "function"
       },
-      "createUnitCallbackAdapter": {
+      "gkq": {
         "kind": "function"
       },
-      "extractHeterogeneousUnitVector": {
-        "kind": "function"
-      },
-      "extractNumericOrUnitVector": {
-        "kind": "function"
-      },
-      "isUnitValue": {
+      "gkqv": {
         "kind": "function"
       },
       "mapPairwiseDistances": {
@@ -12985,9 +13003,6 @@
       "nativeMatrixRows": {
         "kind": "function"
       },
-      "normalizeLimits": {
-        "kind": "function"
-      },
       "optionalVectorTransform": {
         "kind": "function"
       },
@@ -13000,12 +13015,6 @@
       "pointLineDistance2d": {
         "kind": "function"
       },
-      "quad": {
-        "kind": "function"
-      },
-      "quadValue": {
-        "kind": "function"
-      },
       "rankNearest": {
         "kind": "function"
       },
@@ -13015,19 +13024,7 @@
       "unaryVectorTransform": {
         "kind": "function"
       },
-      "unitToFiniteNumber": {
-        "kind": "function"
-      },
-      "unitToNumber": {
-        "kind": "function"
-      },
-      "valuelessUnit": {
-        "kind": "function"
-      },
       "vectorResult": {
-        "kind": "function"
-      },
-      "wrapUnit": {
         "kind": "function"
       }
     }
