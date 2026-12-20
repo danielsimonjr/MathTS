@@ -1,6 +1,8 @@
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { quadValue } from '../../numeric/quadrature/adaptive-quad.js';
 type f64 = number;
 type i32 = number;
+type QuadScalar = f64 | UnitInstance;
 
 // =============================================================================
 // Integration (Wrappers)
@@ -29,8 +31,38 @@ export function nintegrate(
   a: f64,
   b: f64,
   opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
-): f64 {
-  return quadValue('nintegrate', f, a, b, opts);
+): f64;
+export function nintegrate(
+  f: (x: UnitInstance) => UnitInstance,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+): f64 | UnitInstance;
+export function nintegrate(
+  f: (x: UnitInstance) => f64,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+): f64 | UnitInstance;
+export function nintegrate(
+  f: (x: f64) => UnitInstance,
+  a: f64,
+  b: f64,
+  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+): f64 | UnitInstance;
+export function nintegrate(
+  f: (x: QuadScalar) => QuadScalar,
+  a: QuadScalar,
+  b: QuadScalar,
+  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+): f64 | UnitInstance;
+export function nintegrate(
+  f: (x: never) => unknown,
+  a: QuadScalar,
+  b: QuadScalar,
+  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+): f64 | UnitInstance {
+  return quadValue('nintegrate', f as (x: QuadScalar) => QuadScalar, a, b, opts);
 }
 
 /**
