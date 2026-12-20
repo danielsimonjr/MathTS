@@ -20061,6 +20061,95 @@
       "serializeGpu": {
         "kind": "function"
       }
+    },
+    "./webgl": {
+      "FloatTarget": {
+        "kind": "type"
+      },
+      "FloatTextureFormat": {
+        "kind": "type"
+      },
+      "GpuBackendKind": {
+        "kind": "type"
+      },
+      "GpuBackendPreference": {
+        "kind": "type"
+      },
+      "ResolveGpuBackendOptions": {
+        "kind": "type"
+      },
+      "WEBGL2_ELEMENTWISE_OPS": {
+        "kind": "object"
+      },
+      "WebGL2Backend": {
+        "kind": "function"
+      },
+      "WebGL2BinaryOp": {
+        "kind": "type"
+      },
+      "WebGL2Canvas": {
+        "kind": "type"
+      },
+      "WebGL2Capabilities": {
+        "kind": "type"
+      },
+      "WebGL2Context": {
+        "kind": "function"
+      },
+      "WebGL2ContextLostError": {
+        "kind": "function"
+      },
+      "WebGL2ContextOptions": {
+        "kind": "type"
+      },
+      "WebGL2ContextStatus": {
+        "kind": "type"
+      },
+      "WebGL2ElementwiseOp": {
+        "kind": "type"
+      },
+      "WebGL2FftResult": {
+        "kind": "type"
+      },
+      "WebGL2ReduceOp": {
+        "kind": "type"
+      },
+      "WebGL2UnsupportedError": {
+        "kind": "function"
+      },
+      "availableGpuBackends": {
+        "kind": "function"
+      },
+      "detectWebGL2Capabilities": {
+        "kind": "function"
+      },
+      "disposeWebGL2Backend": {
+        "kind": "function"
+      },
+      "getGpuBackendPreference": {
+        "kind": "function"
+      },
+      "getWebGL2Backend": {
+        "kind": "function"
+      },
+      "hasWebGL2": {
+        "kind": "function"
+      },
+      "hasWebGPUAdapter": {
+        "kind": "function"
+      },
+      "isWebGL2ElementwiseOp": {
+        "kind": "function"
+      },
+      "resetWebGL2AvailabilityCache": {
+        "kind": "function"
+      },
+      "resolveGpuBackend": {
+        "kind": "function"
+      },
+      "setGpuBackendPreference": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-plot": {

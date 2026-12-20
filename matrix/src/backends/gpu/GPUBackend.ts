@@ -27,6 +27,18 @@ import {
  */
 export type GPUBackendStatus = 'uninitialized' | 'initializing' | 'ready' | 'error' | 'unsupported';
 
+/** The GPU tier a ready backend runs on. */
+export type GPUBackendKind = 'webgpu' | 'webgl2';
+
+/**
+ * The WebGL2 tier registers itself on globalThis when @danielsimonjr/mathts-gpu/webgl is
+ * evaluated. `initializeMatrix` picks the tier for a GPUBackend: it binds a ready WebGL2
+ * backend (routing its ops and reporting context loss through isReady) or runs WebGPU.
+ */
+interface WebGL2Registry {
+  initializeMatrix(host: GPUBackend, options: GPUBackendOptions): Promise<boolean>;
+}
+
 /**
  * Options for GPU backend
  */
@@ -40,6 +52,12 @@ export interface GPUBackendOptions extends GPUContextOptions {
   };
   /** Threshold for using GPU (matrix size) */
   threshold?: number;
+  /**
+   * GPU tier preference. Default: the process-wide preference from
+   * setGpuBackendPreference() ('auto' = WebGPU, then WebGL2, then unsupported).
+   * A GPU tier, or the CPU fallback; 'auto' walks WebGPU -> WebGL2 -> CPU.
+   */
+  backend?: 'auto' | 'webgpu' | 'webgl2' | 'cpu';
 }
 
 const DEFAULT_THRESHOLD = 256; // 256x256 = 65536 elements
@@ -58,6 +76,8 @@ export class GPUBackend {
   private workgroupSize: [number, number, number] = [16, 16, 1];
   private useGlobalContext: boolean;
   private _initPromise: Promise<boolean> | null = null;
+  /** Set by the WebGL2 tier's attachMatrix while this backend runs on WebGL2. */
+  _kind?: GPUBackendKind | null;
 
   constructor(options: GPUBackendOptions = {}) {
     this.threshold = options.threshold ?? DEFAULT_THRESHOLD;
@@ -76,6 +96,11 @@ export class GPUBackend {
    */
   get isReady(): boolean {
     return this._status === 'ready';
+  }
+
+  /** The GPU tier in use once ready ('webgpu' or 'webgl2'); null otherwise. */
+  get kind(): GPUBackendKind | null {
+    return this.isReady ? (this._kind ?? 'webgpu') : null;
   }
 
   /**
@@ -102,7 +127,9 @@ export class GPUBackend {
     if (this._initPromise) {
       return this._initPromise;
     }
-    this._initPromise = this._initializeOnce(options);
+    // The registered WebGL2 tier decides the GPU tier; otherwise WebGPU only.
+    const tier = (globalThis as typeof globalThis & { wgl2?: WebGL2Registry }).wgl2;
+    this._initPromise = tier ? tier.initializeMatrix(this, options) : this._initializeOnce(options);
     try {
       return await this._initPromise;
     } finally {

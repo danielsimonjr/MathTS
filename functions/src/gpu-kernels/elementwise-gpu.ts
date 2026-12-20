@@ -25,6 +25,7 @@
  * unavailable, not opted in, the input is too small, or the chain contains an op
  * with no GPU kernel. The caller then falls through to the CPU tiers.
  */
+import { tierDispatch } from './webgl2-tier.js';
 
 import {
   getGpuDevice,
@@ -451,6 +452,8 @@ async function runChainLifecycle<T>(
 
 /** Options for a GPU element-wise dispatch. */
 export interface GpuChainOptions extends GPUContextOptions {
+  /** GPU tier preference: 'auto' (default) = WebGPU -> WebGL2 -> CPU; a named tier never switches GPU tier. */
+  backend?: 'auto' | 'webgpu' | 'webgl2' | 'cpu';
   /**
    * Per-call override of the global `enableGpu()` flag.
    *
@@ -473,7 +476,8 @@ export function elementwiseChainGpuDispatch(
   xs: Float64Array | Float32Array,
   options?: GpuChainOptions
 ): Promise<Float32Array | null> {
-  return serializeGpu(() => chainGpuDispatchImpl(ops, xs, options));
+  if (!chainGatesOpen(ops, xs.length, options)) return Promise.resolve(null);
+  return serializeGpu(() => tierDispatch(chainGpuDispatchImpl, 'c', ops, xs, options));
 }
 
 /**
@@ -510,7 +514,6 @@ async function chainGpuDispatchImpl(
   xs: Float64Array | Float32Array,
   options?: GpuChainOptions
 ): Promise<Float32Array | null> {
-  if (!chainGatesOpen(ops, xs.length, options)) return null;
   return runChainLifecycle(ops, xs, options, chainTail);
 }
 
@@ -563,7 +566,11 @@ export function elementwiseChainReduceGpuDispatch(
   reduce: GpuReduceOp,
   options?: GpuChainOptions
 ): Promise<number | null> {
-  return serializeGpu(() => chainReduceGpuDispatchImpl(ops, xs, reduce, options));
+  if (!chainGatesOpen(ops, xs.length, options) || !GPU_REDUCE_OPS.includes(reduce))
+    return Promise.resolve(null);
+  return serializeGpu(() =>
+    tierDispatch(chainReduceGpuDispatchImpl, 'r', ops, xs, reduce, options)
+  );
 }
 
 /** Chain plus reduction: reduce what the last pass wrote on-device, read back only the partials. */
@@ -612,8 +619,6 @@ async function chainReduceGpuDispatchImpl(
   reduce: GpuReduceOp,
   options?: GpuChainOptions
 ): Promise<number | null> {
-  if (!chainGatesOpen(ops, xs.length, options)) return null;
-  if (!GPU_REDUCE_OPS.includes(reduce)) return null;
   return runChainLifecycle(ops, xs, options, reduceTail(reduce));
 }
 

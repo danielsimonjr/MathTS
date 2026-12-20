@@ -999,7 +999,7 @@ jobs:
           fail_ci_if_error: false
 
   browser:
-    name: Browser (WebGPU smoke)
+    name: Browser (WebGPU + WebGL2 smoke)
     # Noble package list in playwright-chromium-apt-packages.mjs; ubuntu-latest may be >24.04.
     runs-on: ubuntu-24.04
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
@@ -1052,7 +1052,7 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: bun run build
 
-      - name: Browser smoke tests (WebGPU)
+      - name: Browser smoke tests (WebGPU + WebGL2)
         if: steps.changes.outputs.non_code != 'true'
         run: bun run test:browser
         env:
