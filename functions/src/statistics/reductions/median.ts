@@ -1,1 +1,1 @@
-export { createMedian } from '@danielsimonjr/mathts-statistics-kernels';
+export { createMedian } from '@danielsimonjr/mathts-statistics/kernels';

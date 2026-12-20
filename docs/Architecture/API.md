@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Hand-maintained aggregate API reference for all 26 public workspace packages. Signatures
+Hand-maintained aggregate API reference for all 24 public workspace packages. Signatures
 below are verified against the built `dist/*.d.ts` declarations (or, for the
 AssemblyScript `assembly/` package, against `src/index.ts`). WASM loads go through
 the functions `WasmLoader` and matrix `WASMBackend`. Both use SHA-384 verification from `core/src/platform/wasm-loader.ts`.
@@ -1100,10 +1100,12 @@ entry exports the native geometry surface: distances (`distance2D`, `distance3D`
 quaternion helpers in `geometry/src/transforms/quaternion.ts`). Per-package detail:
 `docs/api/geometry.md`.
 
-## Statistics and Statistics Kernels
+## Statistics
 
-`@danielsimonjr/mathts-statistics` (0.5.4) depends on arithmetic, core, functions, matrix and
-statistics-kernels. It owns the reduction factories, descriptive measures and selection algorithms
+`@danielsimonjr/mathts-statistics` (0.6.0) depends on arithmetic, core, geometry and matrix, and on
+functions as a peer. It owns the native statistics kernels (exported from
+`@danielsimonjr/mathts-statistics/kernels`, formerly the separate `@danielsimonjr/mathts-statistics-kernels`
+package), the reduction factories, descriptive measures and selection algorithms
 (`mean`, `median`, `mode`, `variance`, `std`, `quantileSeq`, `describe`, `corr`,
 `corrcoef`, `cov`, `cumsum` and the other cumulative reductions, `kendallTau`, `histogram`)
 and also exports distributions and inference from functions (`normalDist` family, `anova`,
@@ -1117,14 +1119,14 @@ mode that `compat/src/statistics/statistics.ts` binds. Per-package detail: `docs
 re-export of the core types alone: `./internal` owns `decimalPower`, `nativeRationalPower` and `decimalTrig`, the
 decimal kernels that compat calls. Per-package detail: `docs/api/numbers.md`.
 
-## Statistics Kernels
+### Kernels subpath (`@danielsimonjr/mathts-statistics/kernels`)
 
-`@danielsimonjr/mathts-statistics-kernels` (0.1.0, `packages/statistics-kernels/`) depends on
-arithmetic, core, geometry and matrix. It builds the native kernels behind those reductions:
+The `./kernels` subpath (`statistics/src/native.ts`) depends on
+arithmetic, core, geometry and matrix. It holds the native kernels behind those reductions:
 `createSum`, `createMean`, `createMedian`, `createMode`, `createVariance`,
 `createVarianceDdof`, `createStd`, `createMin`, `createMax`, `createProd`, `createMad`,
 `createCorr`, `createCumSum`, `createQuantileSeq`, `createPartitionSelect`, plus
-`partitionSelectInPlace`, `describe`, `histogram` and the Kendall helpers. Per-package detail:
+`partitionSelectInPlace`, `describe`, `histogram` and the Kendall helpers. Detail:
 `docs/api/statistics-kernels.md`.
 
 ## Focused re-export packages (6)

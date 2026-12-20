@@ -12,4 +12,4 @@ export {
   type QuantileSeqOptions,
   type ParsedQuantileOptions,
   parseQuantileThirdArg,
-} from '@danielsimonjr/mathts-statistics-kernels';
+} from '@danielsimonjr/mathts-statistics/kernels';

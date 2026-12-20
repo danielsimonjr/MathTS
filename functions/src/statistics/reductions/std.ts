@@ -1,1 +1,1 @@
-export { createStd } from '@danielsimonjr/mathts-statistics-kernels';
+export { createStd } from '@danielsimonjr/mathts-statistics/kernels';

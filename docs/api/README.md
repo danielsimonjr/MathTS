@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Per-package **markdown** API indexes for all 26 public MathTS packages (maintained in this repo on
+Per-package **markdown** API indexes for all 24 public MathTS packages (maintained in this repo on
 `main`). There is no generated TypeDoc site: `danielsimonjr.com/MathTS` is a searchable
 **functions** landing page (`bun run docs:site`). The published index at `/api/` lists these
 pages and links each one to GitHub. Browse the `docs/api/*.md` files on GitHub or in a clone for
@@ -27,8 +27,8 @@ package-level export lists and usage notes.
 | `@danielsimonjr/mathts-arithmetic`             | Typed arithmetic functions                          | [API Reference](./arithmetic.md)          |
 | `@danielsimonjr/mathts-trigonometry`           | Typed trigonometric functions                       | [API Reference](./trigonometry.md)        |
 | `@danielsimonjr/mathts-geometry`               | Geometry, spatial queries and transforms            | [API Reference](./geometry.md)            |
-| `@danielsimonjr/mathts-statistics-kernels`     | Native statistics kernels                           | [API Reference](./statistics-kernels.md)  |
 | `@danielsimonjr/mathts-statistics`             | Statistics: reductions, distributions, inference    | [API Reference](./statistics.md)          |
+| `@danielsimonjr/mathts-statistics/kernels`     | Native statistics kernels (subpath of statistics)   | [API Reference](./statistics-kernels.md)  |
 | `@danielsimonjr/mathts-numbers`                | Numeric types and BigNumber kernels                 | [API Reference](./numbers.md)             |
 | `@danielsimonjr/mathts-parser`                 | Focused re-export of the expression parser          | [API Reference](./parser.md)              |
 | `@danielsimonjr/mathts-ast`                    | Focused re-export of the AST node constructors      | [API Reference](./ast.md)                 |

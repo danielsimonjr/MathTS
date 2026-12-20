@@ -1,1 +1,1 @@
-export { reduceExtreme } from '@danielsimonjr/mathts-statistics-kernels';
+export { reduceExtreme } from '@danielsimonjr/mathts-statistics/kernels';
