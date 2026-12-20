@@ -6,9 +6,9 @@ import * as K from '../src/native.js';
 
 // The public typed reductions send separate scalar arguments to the array form, so the
 // factory kernels' own variadic signatures are called through the internal factories.
-const f = fac as unknown as Record<string, (...a: unknown[]) => unknown>;
+const f = fac;
 const scope = factoryScope as Record<string, unknown>;
-const k = K as unknown as Record<string, (...args: never[]) => unknown>;
+const k = K;
 const caught = (fn: () => unknown): unknown => {
   try {
     fn();

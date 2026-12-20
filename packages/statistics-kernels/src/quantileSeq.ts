@@ -1,10 +1,7 @@
 import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from './partition-select.js';
-import { flatten, factory, isNumber } from '@danielsimonjr/mathts-core/internal';
-import {
-  factoryIsBigNumber as isBigNumber,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import { flatten, factory, isNumber, isBigNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { exactOrder } from './numeric-data.js';
 import { isFloatTyped, type FloatTyped } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -21,6 +18,17 @@ import {
   type QuantilePlan,
   type QuantileSeqOptions,
 } from './quantile-numpy-methods.js';
+
+/** A BigNumber seen through the duck-typed guard, with the methods the order statistics call. */
+interface BigNumberMethods {
+  cmp(other: number | BigNumberMethods): number;
+  eq(other: number | BigNumberMethods): boolean;
+  mul(other: number): unknown;
+  isNaN(): boolean;
+}
+function isBigNumberWithMethods(x: unknown): x is BigNumberMethods {
+  return isBigNumber(x);
+}
 
 // Type definitions for quantileSeq
 interface MatrixType {
@@ -73,9 +81,7 @@ type Options = ParsedQuantileOptions;
 
 /** True for a number NaN or a BigNumber NaN. Fraction and Unit values are never NaN here. */
 function isNaNValue(v: unknown): boolean {
-  return (
-    (isNumber(v) && v !== v) || (isBigNumber(v) && (v as unknown as { isNaN(): boolean }).isNaN())
-  );
+  return (isNumber(v) && v !== v) || (isBigNumberWithMethods(v) && v.isNaN());
 }
 
 /**
@@ -428,7 +434,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
     }
 
     function isNaNProb(p: Prob): boolean {
-      return isBigNumber(p) ? (p as BigNumberType).isNaN() : Number.isNaN(p);
+      return isBigNumberWithMethods(p) ? (p as BigNumberType).isNaN() : Number.isNaN(p);
     }
 
     /**
@@ -454,7 +460,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       n: number,
       p: Prob
     ): QuantilePlan<number | BigNumberType> {
-      return isBigNumber(p)
+      return isBigNumberWithMethods(p)
         ? quantilePlan(method, n, p as BigNumberType, bigNumberArith())
         : quantilePlan(method, n, p as number, NUMBER_ARITH);
     }
@@ -466,11 +472,11 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
      */
     function sameEnds(left: unknown, right: unknown): boolean {
       if (isNumber(left) && isNumber(right)) return left === right;
-      if (isBigNumber(left) && (isBigNumber(right) || isNumber(right))) {
-        return (left as unknown as BigNumberType).eq(right as number | BigNumberType);
+      if (isBigNumberWithMethods(left) && (isBigNumberWithMethods(right) || isNumber(right))) {
+        return left.eq(right);
       }
-      if (isNumber(left) && isBigNumber(right)) {
-        return (right as unknown as BigNumberType).eq(left);
+      if (isNumber(left) && isBigNumberWithMethods(right)) {
+        return right.eq(left);
       }
       return sign(left, right) === 0;
     }
@@ -490,7 +496,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         return blendNumber(left, right, gamma);
       }
       if (sameEnds(left, right)) return left;
-      const g = isBigNumber(left) && isNumber(gamma) ? bignumber!(gamma) : gamma;
+      const g = isBigNumberWithMethods(left) && isNumber(gamma) ? bignumber!(gamma) : gamma;
       return add(multiply(left, subtract(1, g)), multiply(right, g));
     }
 

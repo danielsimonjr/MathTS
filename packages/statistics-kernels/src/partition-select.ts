@@ -1,6 +1,5 @@
 import { isMatrix } from '@danielsimonjr/mathts-core/internal';
 import { isInteger, factory } from '@danielsimonjr/mathts-core/internal';
-import { findTypedImpl } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions
 interface Matrix {
@@ -18,6 +17,21 @@ interface TypedFunction<T = unknown> {
   ): (...args: unknown[]) => T;
   (...args: unknown[]): T;
   find(fn: unknown, types: string[]): ((...args: never[]) => unknown) | null;
+}
+
+/**
+ * The number, number implementation of compare, or null when typed cannot resolve it.
+ * Same lookup and same fallback as core's findTypedImpl, without its typed-function parameter type.
+ */
+function numberCompareImpl(typed: TypedFunction, compare: unknown): NumberCompare | null {
+  try {
+    const isTypedFunction: unknown = Reflect.get(typed, 'isTypedFunction');
+    if (typeof isTypedFunction !== 'function' || !isTypedFunction.call(typed, compare)) return null;
+    const impl = typed.find(compare, ['number', 'number']);
+    return impl === null ? null : (a, b) => Number(Reflect.apply(impl, undefined, [a, b]));
+  } catch {
+    return null;
+  }
 }
 
 type CompareFunction = (a: unknown, b: unknown) => number;
@@ -64,11 +78,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
 
     function getNumberCompare(): NumberCompare | null {
       if (cachedNumberCompare === undefined) {
-        cachedNumberCompare = findTypedImpl<[number, number], number>(
-          typed as unknown as Parameters<typeof findTypedImpl>[0],
-          compare,
-          ['number', 'number']
-        );
+        cachedNumberCompare = numberCompareImpl(typed, compare);
       }
       return cachedNumberCompare;
     }
