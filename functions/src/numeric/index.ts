@@ -69,7 +69,7 @@ export { minimizeScalar } from './optimizers/minimize-scalar.js';
 export type { MinimizeScalarOptions, MinimizeScalarResult } from './optimizers/minimize-scalar.js';
 
 export { quad } from './quadrature/adaptive-quad.js';
-export type { QuadOptions, QuadResult } from './quadrature/adaptive-quad.js';
+export type { QuadOptions, QuadResult, UnitQuadResult } from './quadrature/adaptive-quad.js';
 
 export { interpn } from './elementwise-and-fitting/interpn.js';
 export type { NDArrayInput } from './elementwise-and-fitting/interpn.js';

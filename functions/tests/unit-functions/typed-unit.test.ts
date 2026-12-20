@@ -8,8 +8,10 @@
 import { invokeRuntime } from '../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { Unit, DimensionMismatchError } from '@danielsimonjr/mathts-core';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { to, toBest } from '../../src/typed/unit';
+import { evaluate, log, norm } from '../../src/index.js';
 
 describe('typed to(value, target)', () => {
   it('converts Unit → Unit (m → ft) preserving canonical value', () => {
@@ -109,5 +111,19 @@ describe('typed toBest(value)', () => {
   it('1500 m → 1.5 km (reference doc example)', () => {
     const u = toBest(new Unit(1500, 'm')) as UnitInstance;
     expect(u.toString()).toBe('1.5 km');
+  });
+});
+
+describe('Unit dimension checks in native norm and log (issue #1603)', () => {
+  it('norm([3 m, 4 m]) returns 5 m', () => {
+    const res = norm([new Unit(3, 'm'), new Unit(4, 'm')]) as UnitInstance;
+    expect(res).toBeInstanceOf(Unit);
+    expect(res.toNumeric('m')).toBeCloseTo(5, 12);
+  });
+
+  it('log(5 m) throws DimensionError naming log', () => {
+    expect(() => log(new Unit(5, 'm'))).toThrow(DimensionError);
+    expect(() => log(new Unit(5, 'm'))).toThrow(/Unit in function log must be dimensionless/);
+    expect(() => evaluate('log(5 m)')).toThrow(DimensionError);
   });
 });

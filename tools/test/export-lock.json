@@ -3424,6 +3424,12 @@
       "NumberTypedArray": {
         "kind": "type"
       },
+      "NumericOrUnit": {
+        "kind": "type"
+      },
+      "NumericOrUnitVector": {
+        "kind": "type"
+      },
       "NumericVectorInput": {
         "kind": "type"
       },
@@ -3481,6 +3487,9 @@
       "assertRectangular": {
         "kind": "function"
       },
+      "attachIntegralUnit": {
+        "kind": "function"
+      },
       "binaryRows": {
         "kind": "function"
       },
@@ -3503,6 +3512,9 @@
         "kind": "function"
       },
       "complexRows": {
+        "kind": "function"
+      },
+      "convertQueryPoint": {
         "kind": "function"
       },
       "copyToNumberArray": {
@@ -3565,6 +3577,9 @@
       "createTranspose": {
         "kind": "function"
       },
+      "createUnitCallbackAdapter": {
+        "kind": "function"
+      },
       "createUsolve": {
         "kind": "function"
       },
@@ -3599,6 +3614,12 @@
         "kind": "function"
       },
       "dimensionNumber": {
+        "kind": "function"
+      },
+      "extractHeterogeneousUnitVector": {
+        "kind": "function"
+      },
+      "extractNumericOrUnitVector": {
         "kind": "function"
       },
       "f64Unary": {
@@ -3643,6 +3664,9 @@
       "isStructuralZero": {
         "kind": "function"
       },
+      "isUnitValue": {
+        "kind": "function"
+      },
       "isVarianceNorm": {
         "kind": "function"
       },
@@ -3665,6 +3689,9 @@
         "kind": "function"
       },
       "normalizationFromStringAndOptions": {
+        "kind": "function"
+      },
+      "normalizeLimits": {
         "kind": "function"
       },
       "numberGrid": {
@@ -3733,6 +3760,12 @@
       "unitSiValue": {
         "kind": "function"
       },
+      "unitToFiniteNumber": {
+        "kind": "function"
+      },
+      "unitToNumber": {
+        "kind": "function"
+      },
       "unitValuesCompare": {
         "kind": "function"
       },
@@ -3742,10 +3775,16 @@
       "unscaledDet": {
         "kind": "function"
       },
+      "valuelessUnit": {
+        "kind": "function"
+      },
       "vectorCoordinates": {
         "kind": "function"
       },
       "vectorMatrixEntries": {
+        "kind": "function"
+      },
+      "wrapUnit": {
         "kind": "function"
       }
     }
@@ -5066,6 +5105,9 @@
         "kind": "type"
       },
       "UnitDimensionOptions": {
+        "kind": "type"
+      },
+      "UnitQuadResult": {
         "kind": "type"
       },
       "VarNormalization": {
@@ -12601,10 +12643,10 @@
       "pointLineDistance2d": {
         "kind": "function"
       },
-      "quad": {
+      "quadNumeric": {
         "kind": "function"
       },
-      "quadValue": {
+      "quadValueNumeric": {
         "kind": "function"
       },
       "rankNearest": {
