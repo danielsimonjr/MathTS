@@ -1,0 +1,62 @@
+{
+  "pint": "0.26.2",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "cases": [
+    {
+      "name": "linearInterp",
+      "value": 1.0,
+      "unit": "meter"
+    },
+    {
+      "name": "cubicSpline",
+      "value": 1.1875,
+      "unit": "meter"
+    },
+    {
+      "name": "integrate_accel",
+      "value": 6.0,
+      "unit": "meter"
+    },
+    {
+      "name": "integrate_identity",
+      "value": 2.0,
+      "unit": "second ** 2"
+    },
+    {
+      "name": "integrate_mixed_limits",
+      "value": 180.0,
+      "unit": "meter"
+    },
+    {
+      "name": "integrate_spring",
+      "value": 2.0,
+      "unit": "joule"
+    },
+    {
+      "name": "findRoot_freefall",
+      "value": 1.4278431229270634,
+      "unit": "second"
+    },
+    {
+      "name": "curvefit_slope",
+      "value": 2.0,
+      "unit": "meter / second"
+    },
+    {
+      "name": "norm",
+      "value": 5.0,
+      "unit": "meter"
+    },
+    {
+      "name": "lusolve_x0",
+      "value": 1.0,
+      "unit": "newton"
+    },
+    {
+      "name": "lusolve_x1",
+      "value": 3.0,
+      "unit": "newton"
+    }
+  ]
+}

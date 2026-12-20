@@ -1,5 +1,6 @@
 import { type f64, type i64, type ScalarOp } from './arithmetic-helpers.js';
 import {
+  DimensionError,
   roundNumberWide,
   nearlyEqualBigNumber as bigNearlyEqual,
   ROUND_DECIMALS_NOT_INTEGER,
@@ -30,7 +31,14 @@ import {
   log1pBigNumberWith,
   liveConfig,
 } from './dependencies.js';
-import { mathTyped, Complex, Fraction, BigNumber, Dual } from '@danielsimonjr/mathts-core';
+import {
+  mathTyped,
+  Complex,
+  Fraction,
+  BigNumber,
+  Dual,
+  type UnitInstance,
+} from '@danielsimonjr/mathts-core';
 import { type PublicExp, type PublicLog, type PublicLog10 } from '../overloads.generated.js';
 
 // =============================================================================
@@ -356,6 +364,24 @@ function logOfBase(x: unknown, base: unknown): unknown {
   return logQuotient(x, base);
 }
 
+/**
+ * Apply a logarithm to a Unit. Dimensioned units throw `DimensionError`;
+ * dimensionless units (`hasBase('NONE')`) evaluate on their SI scalar value.
+ */
+function logFromDimensionlessUnit(
+  fnName: string,
+  u: UnitInstance,
+  apply: (x: unknown) => unknown
+): f64 | Complex | BigNumber {
+  if (!u.hasBase('NONE')) {
+    throw new DimensionError(`Unit in function ${fnName} must be dimensionless`);
+  }
+  if (u.value === null || u.value === undefined) {
+    throw new TypeError(`Cannot apply ${fnName} to a valueless unit`);
+  }
+  return apply(u.value) as f64 | Complex | BigNumber;
+}
+
 const typedLog = mathTyped('log', {
   // A Fraction takes the number row (#1872; before, the Complex row).
   ...fractionAsNumberRow(),
@@ -364,6 +390,8 @@ const typedLog = mathTyped('log', {
   Complex: (a: Complex): Complex => a.log(),
   BigNumber: (a: BigNumber): BigNumber | Complex => logBigNumberWith(a, isPredictableMode()),
   Dual: (a: Dual): Dual => a.log(),
+  Unit: (a: UnitInstance): f64 | Complex | BigNumber =>
+    logFromDimensionlessUnit('log', a, typedLog),
   'number, number': (a: f64, base: f64): f64 | Complex => logRealBase(a, base),
   'BigNumber, BigNumber': (a: BigNumber, base: BigNumber): BigNumber | Complex =>
     logBigNumberBase(a, base),
@@ -406,6 +434,8 @@ export const log10 = mathTyped('log10', {
   number: (a: f64): f64 | Complex => log10Real(a),
   Complex: (a: Complex): Complex => a.log().divide(Complex.fromNumber(Math.LN10)),
   BigNumber: (a: BigNumber): BigNumber | Complex => logBigNumberScaled(a, 'log10', Math.LN10),
+  Unit: (a: UnitInstance): f64 | Complex | BigNumber =>
+    logFromDimensionlessUnit('log10', a, (v) => log10(v as f64)),
 
   // Float64Array log10 (synchronous)
   Float64Array: (a: Float64Array): Float64Array =>
@@ -426,6 +456,8 @@ export const log2 = mathTyped('log2', {
   number: (a: f64): f64 | Complex => log2Real(a),
   Complex: (a: Complex): Complex => a.log().divide(Complex.fromNumber(Math.LN2)),
   BigNumber: (a: BigNumber): BigNumber | Complex => logBigNumberScaled(a, 'log2', Math.LN2),
+  Unit: (a: UnitInstance): f64 | Complex | BigNumber =>
+    logFromDimensionlessUnit('log2', a, (v) => log2(v as f64)),
 
   // Float64Array log2 (synchronous)
   Float64Array: (a: Float64Array): Float64Array =>
@@ -446,6 +478,8 @@ export const log1p = mathTyped('log1p', {
   number: (a: f64): f64 | Complex => log1pReal(a),
   Complex: (a: Complex): Complex => new Complex(a.re + 1, a.im).log(),
   BigNumber: (a: BigNumber): BigNumber | Complex => log1pBigNumberWith(a, isPredictableMode()),
+  Unit: (a: UnitInstance): f64 | Complex | BigNumber =>
+    logFromDimensionlessUnit('log1p', a, (v) => log1p(v as f64)),
 
   // Float64Array log1p (synchronous)
   Float64Array: (a: Float64Array): Float64Array =>

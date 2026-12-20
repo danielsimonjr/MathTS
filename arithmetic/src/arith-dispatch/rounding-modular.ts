@@ -7,6 +7,7 @@ import {
   modKernels,
 } from './arithmetic-helpers.js';
 import {
+  DimensionError,
   bigintToNumber,
   gcdBigInt,
   roundNumberTol,
@@ -39,6 +40,8 @@ import {
   Complex,
   Fraction,
   BigNumber,
+  Unit as CoreUnit,
+  isUnit,
   pairwiseSum,
   norm2,
   SQUARES_SAFE_MIN,
@@ -559,8 +562,78 @@ function exactNorm(arr: unknown[], p?: number | string): unknown {
   return p === undefined ? factoryNorm(arr) : factoryNorm(arr, p);
 }
 
+function isUnitValue(x: unknown): x is Unit {
+  return isUnit(x);
+}
+
+/** True when any leaf of a 1-D or 2-D array is a Unit. */
+function hasUnitLeaf(arr: readonly unknown[]): boolean {
+  for (let i = 0; i < arr.length; i++) {
+    const entry = arr[i];
+    if (Array.isArray(entry)) {
+      if (hasUnitLeaf(entry)) return true;
+    } else if (isUnit(entry)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Norm of a 1-D vector or 2-D matrix whose entries are compatible Units.
+ * Converts all entries to the unit of the first element, delegates to `arrayNorm`,
+ * and re-attaches that unit (except for the dimensionless 0-norm or dimensionless units).
+ */
+function unitArrayNorm(arr: unknown[], p?: f64 | string): unknown {
+  const is2D = is2DArray(arr);
+  if (is2D && (arr[0] as unknown[]).length === 0) {
+    throw new RangeError('Invalid matrix dimensions');
+  }
+
+  let baseUnit: Unit | null = null;
+  const convertLeaf = (entry: unknown): unknown => {
+    if (!isUnitValue(entry)) {
+      throw new TypeError('norm: cannot mix Unit and non-Unit values');
+    }
+    if (entry.value === null || entry.value === undefined) {
+      throw new TypeError(`norm: cannot compute norm of a valueless unit (${entry.toString()})`);
+    }
+    if (baseUnit === null) {
+      const copy = entry.clone();
+      copy.value = null;
+      copy.clearExactSI();
+      baseUnit = copy;
+    } else if (!entry.equalBase(baseUnit)) {
+      throw new DimensionError(
+        `norm: incompatible units (${entry.formatUnits()} vs ${baseUnit.formatUnits()})`
+      );
+    }
+    return entry.toNumeric(baseUnit);
+  };
+
+  const converted: unknown[] = is2D
+    ? arr.map((row) => {
+        if (!Array.isArray(row)) {
+          throw new TypeError('norm: ragged matrix rows are not supported');
+        }
+        return row.map(convertLeaf);
+      })
+    : arr.map(convertLeaf);
+
+  const magnitude = arrayNorm(converted, p);
+  if (!is2D && p === 0) return magnitude;
+  if (baseUnit === null) return magnitude;
+  if (typeof magnitude === 'number' && !Number.isFinite(magnitude)) return magnitude;
+  const wrapped = new CoreUnit(magnitude as number | BigNumber | Fraction | Complex, baseUnit);
+  if (wrapped.hasBase('NONE')) {
+    return typeof wrapped.value === 'number' ? wrapped.value : Number(wrapped.value);
+  }
+  return wrapped;
+}
+
 /** The norm of a 1-D or 2-D array; see {@link norm}. */
 function arrayNorm(arr: unknown[], p?: f64 | string): unknown {
+  if (hasUnitLeaf(arr)) return unitArrayNorm(arr, p);
   if (!isNumberArrayDeep(arr)) return exactNorm(arr, p);
   if (is2DArray(arr)) {
     const rows = arr as f64[][];
@@ -583,6 +656,12 @@ export const norm = mathTyped('norm', {
   number: (a: f64): f64 => Math.abs(a),
   Complex: (a: Complex): f64 => a.abs(),
   BigNumber: (a: BigNumber): BigNumber => a.abs(),
+  Unit: (a: Unit): Unit => {
+    if (a.value === null || a.value === undefined) {
+      throw new TypeError(`norm: cannot compute norm of a valueless unit (${a.toString()})`);
+    }
+    return a.abs();
+  },
 
   // Array: a flat vector uses the vector norm; a 2-D array is a matrix, whose default is the
   // 2-norm (largest singular value), as in mathjs. An array with a BigNumber, Fraction or Complex
