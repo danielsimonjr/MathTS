@@ -51,10 +51,6 @@
     "source": 0,
     "tests": 0
   },
-  "packages/statistics-kernels": {
-    "source": 0,
-    "tests": 0
-  },
   "parallel": {
     "source": 0,
     "tests": 0

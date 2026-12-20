@@ -1,1 +1,1 @@
-export { createMode, createCompatMode } from '@danielsimonjr/mathts-statistics-kernels';
+export { createMode, createCompatMode } from '@danielsimonjr/mathts-statistics/kernels';
