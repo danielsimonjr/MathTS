@@ -53,4 +53,19 @@ describe('evaluate unit symbols', () => {
     expect(got.toNumber('m')).toBe(5000);
     expect(got.toString()).toMatch(/5000\s*m/);
   });
+
+  it('computes norm of a Unit vector (issue #1603)', () => {
+    const got = invokeRuntime(evaluate, 'norm([3 m, 4 m])') as UnitValue;
+    expect(got.toNumber('m')).toBeCloseTo(5, 12);
+    expect(got.toString()).toBe('5 m');
+  });
+
+  it('throws clear DimensionError on sin(2 m) and log(5 m) (issue #1603)', () => {
+    expect(() => evaluate('sin(2 m)')).toThrow(/Unit in function sin is no angle/);
+    expect(() => evaluate('log(5 m)')).toThrow(/Unit in function log must be dimensionless/);
+  });
+
+  it('evaluates log on dimensionless Unit expressions', () => {
+    expect(evaluate('log(5 m / m)')).toBeCloseTo(Math.log(5), 12);
+  });
 });

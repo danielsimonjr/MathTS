@@ -85,3 +85,18 @@ export {
 export { assertInnerDimensions, sparseProduct, cscProduct } from './bridge/sparse-product.js';
 export * from './bridge/reduction-input.js';
 export { complexRows } from './bridge/complex-rows.js';
+export {
+  attachIntegralUnit,
+  convertQueryPoint,
+  createUnitCallbackAdapter,
+  extractHeterogeneousUnitVector,
+  extractNumericOrUnitVector,
+  isUnitValue,
+  normalizeLimits,
+  unitToFiniteNumber,
+  unitToNumber,
+  valuelessUnit,
+  wrapUnit,
+  type NumericOrUnit,
+  type NumericOrUnitVector,
+} from './bridge/numeric-unit-adapters.js';

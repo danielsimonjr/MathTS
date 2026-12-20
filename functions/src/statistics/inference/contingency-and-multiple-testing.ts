@@ -102,7 +102,7 @@ export function chi2Contingency(
 }
 
 /** Supported multiple-testing correction methods. */
-export type MultipleTestMethod = 'bonferroni' | 'holm' | 'bh';
+export type MultipleTestMethod = 'bonferroni' | 'holm' | 'bh' | 'by';
 
 /**
  * Multiple-testing p-value adjustment, returned in the original input order.
@@ -114,6 +114,10 @@ export type MultipleTestMethod = 'bonferroni' | 'holm' | 'bh';
  * - `bh` (Benjamini-Hochberg FDR, step-up): sort ascending; adjusted_(k) =
  *   `min(1, min_{j>=k} (n / j) * p_(j))`, enforced monotonic non-decreasing
  *   from the largest p-value down.
+ * - `by` (Benjamini-Yekutieli): the `bh` values multiplied by the harmonic
+ *   number `sum_{i=1..n} 1/i`, clipped to 1. Valid under arbitrary dependence.
+ *
+ * Any other method name throws a TypeError instead of silently using `bh`.
  *
  * Same algorithm as `multipleComparison` (`typed/hypothesis.js`) — an
  * equivalent alias kept for the `statsmodels`-matching name; both names are
@@ -128,6 +132,11 @@ export const multipleTest = /* @__PURE__ */ optionalVectorTransform(
 );
 
 function adjustPValues(pValues: readonly number[], method: MultipleTestMethod = 'bh'): number[] {
+  if (method !== 'bonferroni' && method !== 'holm' && method !== 'bh' && method !== 'by') {
+    throw new TypeError(
+      `multipleTest: unknown method ${JSON.stringify(method)}; expected 'bonferroni', 'holm', 'bh' or 'by'`
+    );
+  }
   const n = pValues.length;
   if (n === 0) return [];
 
@@ -151,13 +160,18 @@ function adjustPValues(pValues: readonly number[], method: MultipleTestMethod = 
     return adjusted;
   }
 
-  // 'bh' — step-up: running min of (n / (rank + 1)) * p_(rank), scanning from
+  // 'bh' / 'by' — step-up: running min of (n / (rank + 1)) * p_(rank), scanning from
   // the largest p-value down, monotonic non-decreasing as rank increases.
   let running = 1;
   for (let rank = n - 1; rank >= 0; rank--) {
     const idx = order[rank];
     running = Math.min(running, (n / (rank + 1)) * pValues[idx]);
     adjusted[idx] = Math.min(1, running);
+  }
+  if (method === 'by') {
+    let harmonic = 0;
+    for (let i = 1; i <= n; i++) harmonic += 1 / i;
+    for (let i = 0; i < n; i++) adjusted[i] = Math.min(1, adjusted[i] * harmonic);
   }
   return adjusted;
 }
