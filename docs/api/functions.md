@@ -4,7 +4,7 @@ Mathematical functions with automatic type dispatch. The domain tables below are
 **curated highlight** of commonly-used functions with signatures and examples; for the
 **complete, always-current list of every export**, see the generated
 [Complete export index](#complete-export-index) at the end of this document (kept in
-sync by `npm run docs:functions`).
+sync by `bun run docs:functions`).
 
 ## Installation
 
@@ -649,7 +649,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 <!-- BEGIN GENERATED EXPORT INDEX (tools/generate-functions-reference.mjs) -->
 
-> **Generated** — do not edit by hand. Run `npm run docs:functions` after
+> **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
 > `@danielsimonjr/mathts-functions` (1429 exports).
 

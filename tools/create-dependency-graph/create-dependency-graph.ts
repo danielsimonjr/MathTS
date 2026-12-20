@@ -46,7 +46,7 @@ import { basename, dirname, join, relative } from 'path';
  * carrying no `## Verification` section rather than skipping it silently.
  * These reports are generated here, on a different methodology, so that gate
  * cannot meaningfully verify their numbers -- their freshness is governed by
- * re-running `npm run docs:deps:full`, an alias of `docs:deps`. Both pass
+ * re-running `bun run docs:deps:full`, an alias of `docs:deps`. Both pass
  * --include-tests, which writes TEST_COVERAGE.md.
  *
  * The marker MUST be emitted here rather than added by hand: a hand-added
@@ -55,7 +55,7 @@ import { basename, dirname, join, relative } from 'path';
  */
 const GENERATED_REPORT_BANNER = `<!-- repo-map:no-verification -->
 <!-- GENERATED FILE -- do not edit by hand.
-     Regenerate with \`npm run docs:deps:full\`. -->
+     Regenerate with \`bun run docs:deps:full\`. -->
 
 `;
 
@@ -2970,7 +2970,7 @@ function countAssemblySourceFiles(rootDir: string): number {
  * `WebAssembly.Module.exports()` (a parse-only static read — no instantiation) so the
  * binary export counts in ARCHITECTURE.md §6a stop being hand-maintained. Prefers the
  * canonical build output (`assembly/build/mathts.wasm`), falling back to the bundled
- * copies. Returns `null` if no binary is built (run `npm run build:wasm` first).
+ * copies. Returns `null` if no binary is built (run `bun run build:wasm` first).
  */
 function probeWasmBinary(rootDir: string): WasmBinaryProbe | null {
   const WAModule = globalThis.WebAssembly?.Module;
@@ -3204,12 +3204,12 @@ function generateWasmPairingMarkdown(p: WasmPairing): string {
   // longer hand-maintains these counts.
   md += `\n## WASM binary exports\n\n`;
   if (!p.binary) {
-    md += `> WASM binary not built — run \`npm run build:wasm\` then \`npm run docs:deps\` to `;
+    md += `> WASM binary not built — run \`bun run build:wasm\` then \`bun run docs:deps\` to `;
     md += `populate this section (probed via \`WebAssembly.Module.exports()\`).\n`;
   } else {
     const b = p.binary;
     md += `Probed from \`${b.path}\` via \`WebAssembly.Module.exports()\` (a parse-only static `;
-    md += `read — no instantiation; rebuild with \`npm run build:wasm\`).\n\n`;
+    md += `read — no instantiation; rebuild with \`bun run build:wasm\`).\n\n`;
     md += `**${b.total} total exports** = **${b.functions} functions** + **${b.globals} globals** `;
     md += `(numeric constants such as \`PI\`/\`E\`) + **${b.memory} memory** (the shared linear `;
     md += `memory), compiled from **${b.sourceFiles} AssemblyScript source files** under `;
@@ -4602,7 +4602,7 @@ function generateFileInventoryMarkdown(inv: FileInventory): string {
       'reference sources — tagged with a disposition. A completeness census: no `.ts` may be ' +
       'silently missing. The self-check gate (`verifyFileCensus`) does a MAXIMAL, ' +
       'location-agnostic repo walk (broader than this census’s enumerated discovery) and ' +
-      'HARD-FAILS `npm run docs:deps` if any `.ts` on disk is unaccounted, or if any `orphan` exists.'
+      'HARD-FAILS `bun run docs:deps` if any `.ts` on disk is unaccounted, or if any `orphan` exists.'
   );
   lines.push('');
   lines.push(
@@ -4684,7 +4684,7 @@ function verifyFileCensus(rootDir: string, inventory: FileInventory): void {
       msg += missingFromCensus.map((f) => `    + ${f}`).join('\n') + '\n';
     }
     if (missingFromDisk.length > 0) {
-      msg += `  ${missingFromDisk.length} file(s) in the census but MISSING on disk (stale entry — regenerate with \`npm run docs:deps\`):\n`;
+      msg += `  ${missingFromDisk.length} file(s) in the census but MISSING on disk (stale entry — regenerate with \`bun run docs:deps\`):\n`;
       msg += missingFromDisk.map((f) => `    - ${f}`).join('\n') + '\n';
     }
     if (orphans.length > 0) {
@@ -4712,7 +4712,7 @@ function runCensusCheckNoRegen(rootDir: string): void {
   const invPath = join(rootDir, 'docs', 'Architecture', 'file-inventory.json');
   if (!existsSync(invPath)) {
     throw new Error(
-      `file-census check: ${invPath} not found — run \`npm run docs:deps\` first to generate it.`
+      `file-census check: ${invPath} not found — run \`bun run docs:deps\` first to generate it.`
     );
   }
   const inventory = JSON.parse(readFileSync(invPath, 'utf-8')) as FileInventory;

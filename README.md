@@ -11,7 +11,7 @@ ESM-only npm workspaces monorepo. It accelerates computation through an Assembly
 WASM backend, a WebWorker parallel-execution layer (`ComputePool`), and optional
 WebGPU paths (caller opt-in, f32). Each kernel picks JS, workers, WASM, or GPU
 from measured thresholds — not one fixed cascade.
-The monorepo has **24 workspace packages** under the `@danielsimonjr/mathts-*` scope; **22 are
+The monorepo has **26 workspace packages** under the `@danielsimonjr/mathts-*` scope; **24 are
 published for end users** (`npm install` below). `@danielsimonjr/mathts-wasm` (AssemblyScript build
 artefacts) and `@danielsimonjr/mathts-typed-function` (fork consumed via npm alias inside
 `core`/`functions`) ship on npm but are not part of the newcomer install list.
@@ -77,7 +77,7 @@ npm install @danielsimonjr/mathts-tensor    # rank-N tensors
 npm install @danielsimonjr/mathts-autograd  # forward + reverse-mode AD
 ```
 
-Or install a single focused domain — thin re-export packages (no duplicated code):
+Or install a single focused domain package:
 
 ```bash
 npm install @danielsimonjr/mathts-numbers       # Complex, Fraction, BigNumber
@@ -90,6 +90,8 @@ npm install @danielsimonjr/mathts-signal        # FFT, convolution, filters, …
 npm install @danielsimonjr/mathts-parser        # expression parser
 npm install @danielsimonjr/mathts-ast           # expression AST nodes
 npm install @danielsimonjr/mathts-evaluator     # compile / evaluate expressions
+npm install @danielsimonjr/mathts-geometry      # distances, hulls, transforms
+npm install @danielsimonjr/mathts-statistics-kernels  # native statistics kernels
 ```
 
 ---
@@ -238,7 +240,7 @@ for a spectrum of exactly n bins when n is not a power of two, or when you need 
 reuses was faster than every entry point. The table, the host and the method are in
 [`docs/performance.md`](./docs/performance.md#fft-pick-the-entry-point).
 
-Per-operation thresholds of the `computePool.*` calls (from `npm run bench:parallel`,
+Per-operation thresholds of the `computePool.*` calls (from `bun run bench:parallel`,
 default values in `parallel/src/ComputePool.ts`). The typed `Float64Array` functions
 are synchronous and do not read them:
 
@@ -390,8 +392,8 @@ cd functions && bunx vitest run
 
 ## Status
 
-MathTS is an actively developed monorepo of 24 published workspace packages.
-The dependency graph has **2 runtime circular dependencies** (verified by
+MathTS is an actively developed monorepo of 26 published workspace packages.
+The dependency graph has **1 runtime circular dependency** (verified by
 `tools/create-dependency-graph` and `repo-tools check`; see
 `docs/Architecture/DEPENDENCY_GRAPH.md`, which `bun run docs:deps` generates and the
 repository does not commit).

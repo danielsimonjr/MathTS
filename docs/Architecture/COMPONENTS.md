@@ -1,7 +1,7 @@
 # MathTS — Component Reference
 
 A TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker acceleration, organized as a Turborepo
-monorepo of 24 ESM-only packages. This document is the component-level map: what each package is for, its
+monorepo of 26 public ESM-only packages. This document is the component-level map: what each package is for, its
 key exported types, and how the packages depend on one another. For the always-current dependency data see
 the generated `DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the repository does not commit it); for the higher-level narrative see
 [`ARCHITECTURE.md`](./ARCHITECTURE.md).
@@ -16,8 +16,9 @@ the generated `DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the reposito
 6. [Function Component](#function-component)
 7. [Expression & Notebook Components](#expression--notebook-components)
 8. [Compatibility & Visualization Components](#compatibility--visualization-components)
-9. [Focused Re-export Packages](#focused-re-export-packages)
-10. [Component Dependencies](#component-dependencies)
+9. [Arithmetic, Trigonometry, Geometry, Statistics and Numbers](#arithmetic)
+10. [Focused Re-export Packages](#focused-re-export-packages)
+11. [Component Dependencies](#component-dependencies)
 
 ---
 
@@ -30,22 +31,27 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  App / adapters   │  workbook (25) · compat (3) · plot (21)                  │
+│  App / adapters   │  workbook (43) · compat (182) · plot (22)              │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Function graph   │  functions (478)          expression (477)              │
+│  Function graph   │  functions (590)          expression (487)             │
+│                   │  statistics (3)                                        │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Numeric / accel  │  matrix (48) · tensor (21) · autograd (6) · parallel(14) │
+│  Domain kernels   │  arithmetic (74) · trigonometry (33) · geometry (39)   │
+│                   │  statistics-kernels (25) · numbers (5)                 │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Core             │  core (48)  — types · typed-function · factory           │
+│  Numeric / accel  │  matrix (107) · tensor (27) · autograd (14) ·          │
+│                   │  parallel (13)                                         │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Shared leaves    │  gpu (8, WebGPU foundation) · assembly (27, AS/WASM)     │
+│  Core             │  core (174)  — types · typed-function · factory        │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Forked runtime   │  typed-function (1) · workerpool (6)                     │
+│  Shared leaves    │  gpu (9, WebGPU foundation) · assembly (33, AS/WASM)   │
+├────────────────────────────────────────────────────────────────────────────┤
+│  Forked runtime   │  typed-function (1) · workerpool (22)                  │
 └────────────────────────────────────────────────────────────────────────────┘
    (parenthesised numbers are src/*.ts file counts)
 
-   Thin re-export surfaces (1 file each): parser · ast · evaluator · units ·
-   numbers · linalg · statistics · signal
+   Focused re-export surfaces (1 file each): parser · ast · evaluator · units ·
+   linalg · signal
 ```
 
 ---
@@ -115,7 +121,7 @@ for back-compat.
 kernels on `WASMBackend` for direct callers, and the `functions` special/FFT kernels.
 
 ```
-asc src/index.ts  →  mathts-as.wasm   (built by `npm run build:wasm`)
+asc src/index.ts  →  mathts-as.wasm   (built by `bun run build:wasm`)
 ```
 
 Compiled + type-checked by `asc`, not `tsc` (its `@inline`/`i32`/`f64`/`usize` source is eslint-excluded).
@@ -271,7 +277,7 @@ op name into `shouldParallelize` so per-op `'never'` entries govern.
 
 **Purpose**: The math-function library — hundreds of functions via typed dispatch, spanning arithmetic,
 trigonometry, statistics, signal processing, linear algebra, calculus, optimization, ML, graph algorithms, and
-special functions. The host imports arithmetic and trigonometry from their domain packages.
+special functions. The host imports arithmetic, trigonometry and geometry from their domain packages.
 
 ```typescript
 // Single active graph reachable from src/index.ts, in three layers:
@@ -294,7 +300,7 @@ special functions. The host imports arithmetic and trigonometry from their domai
 ```
 
 Compiles under `strict: true`; ships its `.d.ts` tree via `tsc -p tsconfig.dts.json` (rollup-dts can't bundle
-the graph). Depends on `core`, `matrix`, `parallel`, `expression`.
+the graph). Depends on `core`, `matrix`, `parallel`, `expression`, `gpu`, `arithmetic`, `trigonometry`, `geometry` and `statistics-kernels`.
 
 Sprint 2R clone-merge batch 4 keeps the public names `mapSlices`, `matrixFromColumns` /
 `matrixFromRows`, factory `max` / `min`, factory and typed `print`, local `Decimal.max` /
@@ -383,7 +389,10 @@ export interface MathInstance, CompatConfig
 
 Intentionally reimplements some homonyms to guarantee mathjs behavior (guarded by
 `compat/tests/parity/oracle-harness/parity-oracle.test.ts` pinning compat ≡ mathjs/numpy). Single-arg `zeros(n)`/`ones(n)` return a
-length-`n` vector (mathjs parity). Depends on `core`, `matrix`, `parallel`, `functions`.
+length-`n` vector (mathjs parity). Depends on `core`, `expression`, `functions`, `geometry`,
+`matrix`, `numbers`, `parallel` and `statistics`. Its statistics module (`compat/src/statistics/statistics.ts`)
+is a thin binder to `@danielsimonjr/mathts-statistics/internal`, and its BigNumber power and
+trigonometric paths call `@danielsimonjr/mathts-numbers/internal`.
 
 `create(all, config)` seeds a per-instance config record and wraps surfaced methods with
 `runWithConfig` from `@danielsimonjr/mathts-functions` so factories read the instance
@@ -400,7 +409,7 @@ export class PlotRenderError
 // backends: SVG · TikZ (./tex) · PNG/PDF (./render bridge)
 ```
 
-Its `.` entry is browser-safe (node code gated behind subpaths, verified by `npm run check:browser-safety`).
+Its `.` entry is browser-safe (node code gated behind subpaths, verified by `bun run check:browser-safety`).
 Depends on `core`, `functions`, `expression`.
 
 ---
@@ -420,28 +429,56 @@ the identity of the typed exports across both entry points.
 
 `@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
 
+## Geometry
+
+`@danielsimonjr/mathts-geometry` (`geometry/`, 39 src files) depends on `core`, `matrix`, `parallel` and
+`trigonometry`. It owns the native geometry kernels: distances and nearest-neighbour queries, convex
+hulls and tessellations (Delaunay, Voronoi), polygon predicates and mass properties, intersections,
+shapes, and spatial transforms including quaternions (`geometry/src/transforms/quaternion.ts`).
+`functions` and `compat` consume its kernels, and `statistics-kernels` depends on it.
+
+## Statistics and Statistics Kernels
+
+`@danielsimonjr/mathts-statistics-kernels` (`packages/statistics-kernels/`, 25 src files) depends on
+`arithmetic`, `core`, `geometry` and `matrix`. It builds the native statistics kernels (sum, mean,
+variance, std, median, mode, quantile methods, partition selection, correlation, cumulative sums,
+extreme values) that `functions` and `statistics` use.
+
+`@danielsimonjr/mathts-statistics` (`statistics/`, 3 src files) depends on `arithmetic`, `core`,
+`functions`, `matrix` and `statistics-kernels`. It is not a thin re-export: it owns the reduction
+factories, descriptive measures and selection algorithms, and it also exports distributions and
+inference from `functions`. Its `./internal` entry exposes the MathJS statistics mode that
+`compat/src/statistics/statistics.ts` binds to the instance dispatch registry.
+
+## Numbers
+
+`@danielsimonjr/mathts-numbers` (`numbers/`, 5 src files) depends on `core`. Its root re-exports the
+core numeric types `Complex`, `Fraction` and `BigNumber`. It is not a thin re-export: its
+`./internal` entry (`numbers/src/power.ts`, `numbers/src/trigonometry.ts`) owns the decimal power and
+trigonometric kernels built on `core/src/decimal/`, which `compat` calls.
+
 ## Focused Re-export Packages
 
-Thin single-file entry points (1 src file each) that re-export a curated slice of a parent package's surface —
+Single-file entry points (1 src file each) that re-export a curated slice of a parent package's surface —
 no duplicated implementation. They let consumers install a focused domain.
 
-| Package                            | Re-exports from | Surface                              |
-| ---------------------------------- | --------------- | ------------------------------------ |
-| `@danielsimonjr/mathts-parser`     | `expression`    | expression parser                    |
-| `@danielsimonjr/mathts-ast`        | `expression`    | AST node constructors                |
-| `@danielsimonjr/mathts-evaluator`  | `expression`    | compile / evaluate                   |
-| `@danielsimonjr/mathts-units`      | `core`          | `Unit` / dimensional analysis        |
-| `@danielsimonjr/mathts-numbers`    | `core`          | `Complex` / `Fraction` / `BigNumber` |
-| `@danielsimonjr/mathts-linalg`     | `matrix`        | matrix decompositions                |
-| `@danielsimonjr/mathts-statistics` | `functions`     | statistics domain                    |
-| `@danielsimonjr/mathts-signal`     | `functions`     | signal-processing domain             |
+| Package                           | Re-exports from | Surface                       |
+| --------------------------------- | --------------- | ----------------------------- |
+| `@danielsimonjr/mathts-parser`    | `expression`    | expression parser             |
+| `@danielsimonjr/mathts-ast`       | `expression`    | AST node constructors         |
+| `@danielsimonjr/mathts-evaluator` | `expression`    | compile / evaluate            |
+| `@danielsimonjr/mathts-units`     | `core`          | `Unit` / dimensional analysis |
+| `@danielsimonjr/mathts-linalg`    | `matrix`        | matrix decompositions         |
+| `@danielsimonjr/mathts-signal`    | `functions`     | signal-processing domain      |
 
 ---
 
 ## Component Dependencies
 
 Per-package edges (source of truth: each `package.json`; generated form:
-`DEPENDENCY_GRAPH.md`, not committed). No circular dependencies (0 cycles).
+`DEPENDENCY_GRAPH.md`, not committed). `dependency-graph.json` reports
+1 runtime circular dependency and 3 type-only circular dependencies; `repo-tools map` reports
+1 runtime and 4 type-only (see the Verification table).
 
 ```
 typed-function
@@ -455,14 +492,17 @@ core
     ├── matrix ── parallel · gpu ─ (linalg re-exports matrix)
     │     ├── tensor
     │     │     └── autograd ── (also → core)
-    │     └── compat ── parallel · functions ── (also → core)
-    ├── arithmetic ── matrix · parallel
-    ├── trigonometry ── matrix
-    ├── functions ── arithmetic · trigonometry · matrix · parallel · expression · gpu
-    │     ├── workbook ── expression · plot ── (also → core)
-    │     └── plot ── expression ── (also → core)
-    ├── numbers · units          (re-export core)
-    └── statistics · signal   (re-export functions)
+    │     ├── arithmetic ── parallel
+    │     └── trigonometry ── geometry ── parallel
+    │             └── statistics-kernels ── arithmetic · geometry
+    │                     └── statistics ── functions
+    ├── functions ── arithmetic · trigonometry · geometry · statistics-kernels
+    │     │            · matrix · parallel · expression · gpu
+    │     ├── signal              (re-exports functions)
+    │     ├── plot ── expression ── (also → core)
+    │     └── workbook ── expression · plot ── (also → core)
+    ├── numbers · units          (numbers re-exports core types; ./internal owns decimal kernels)
+    └── compat ── expression · functions · geometry · matrix · numbers · parallel · statistics
 
 gpu          ← matrix                 (shared WebGPU foundation)
 assembly     → mathts-as.wasm         (built artifact loaded by functions + matrix)

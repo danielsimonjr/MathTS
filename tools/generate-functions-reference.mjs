@@ -454,7 +454,7 @@ function buildIndexBlock(mod, pkg, domains) {
 
   const total = Object.keys(mod).length;
   let out = `${BEGIN}\n\n`;
-  out += `> **Generated** — do not edit by hand. Run \`npm run docs:functions\` after\n`;
+  out += `> **Generated** — do not edit by hand. Run \`bun run docs:functions\` after\n`;
   out += `> adding or removing a public export. Complete index of every public name in\n`;
   out += `> \`@danielsimonjr/mathts-${pkg}\` (${total} exports).\n\n`;
 
@@ -838,10 +838,10 @@ async function runMain() {
     };
   }
   const reconcileMsg = reconcile.skipped
-    ? 'functions surface reconciliation: SKIPPED (run `npm run docs:deps` to emit package-export-surfaces.json).'
+    ? 'functions surface reconciliation: SKIPPED (run `bun run docs:deps` to emit package-export-surfaces.json).'
     : reconcile.orphans.length
       ? `functions surface reconciliation: ${reconcile.orphans.length} shipped export(s) have no ` +
-        `source origin in the dep-graph inventory — real drift, or run \`npm run docs:deps\` to ` +
+        `source origin in the dep-graph inventory — real drift, or run \`bun run docs:deps\` to ` +
         `refresh: ${reconcile.orphans.join(', ')}`
       : `functions surface reconciles: all ${functionsSurface?.length ?? 0} shipped exports have a source origin.`;
 
@@ -854,7 +854,7 @@ async function runMain() {
       process.exit(0);
     }
     for (const j of stale) {
-      console.error(`${j.label} is STALE. Run \`npm run docs:functions\`.`);
+      console.error(`${j.label} is STALE. Run \`bun run docs:functions\`.`);
       if (j.isMd) {
         const documented = new Set(
           [...j.prev.matchAll(/`([A-Za-z_][A-Za-z0-9_]*)`/g)].map((m) => m[1])

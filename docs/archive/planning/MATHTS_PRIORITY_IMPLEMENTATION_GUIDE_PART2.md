@@ -1,5 +1,7 @@
 # MathTS Priority Implementation Guide - Part 2
 
+> **🗄️ Historical / completed.** This document records finished work and was moved to `docs/archive/` on 2026-12-20. It is kept for reference and is not current guidance.
+
 ## Continuation: Pattern Builder DSL & Advanced Components
 
 ### Pattern Builder DSL (continued)

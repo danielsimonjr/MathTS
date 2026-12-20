@@ -50,17 +50,17 @@ ROADMAP item  ──►  brainstorm → SPEC  ──►  writing-plans → PLAN 
 
 ## The two roles of CDG
 
-`npm run docs:deps` serves two distinct purposes — keep them straight:
+`bun run docs:deps` serves two distinct purposes — keep them straight:
 
 - **Placement / gap probe** (brainstorm time): which package should this live in?
   Does the intended edge create a cycle? Is there dormant or existing code that
   already does this? This is what surfaced, e.g., that `workbook → plot` already
   exists (so `latexToPdf` belongs in plot, reused by workbook, zero new edges).
 - **Merge gate** (per task in dev-workflow): the change keeps **0 cycles**, **0 new
-  dormant** files, and **0 browser-safety leaks** (`npm run check:browser-safety` —
+  dormant** files, and **0 browser-safety leaks** (`bun run check:browser-safety` —
   a browser-safe package's `.` entry must not reach `node:` code).
 
-**Query surface — consult it before grepping for structure.** `npm run docs:graph`
+**Query surface — consult it before grepping for structure.** `bun run docs:graph`
 answers the placement-probe questions directly over CDG's data (no re-parse):
 `dependents <file>` (who imports this), `symbol-users <symbol>` (cross-package
 usage), `is-public <pkg> <symbol>` (public vs internal), `node-safety [pkg]`,
@@ -113,7 +113,7 @@ for decomposition; honor it — don't let an epic masquerade as a single task.
 
 ## Consistency gate — `docs:roadmap-check`
 
-`npm run docs:roadmap-check` is an advisory companion to `docs:deps` that catches
+`bun run docs:roadmap-check` is an advisory companion to `docs:deps` that catches
 the staleness this workflow is designed to prevent:
 
 - **Shipped-claim check** — every `<pkg>@<version>` under ROADMAP "Recently
@@ -125,4 +125,4 @@ the staleness this workflow is designed to prevent:
 Advisory by default (exit 0); `--strict` exits 1 on any issue (for CI). It decides
 nothing — it just turns the manual reconciliation into a repeatable check. Run it
 when reconciling ROADMAP/TODO or before a release. Extractor unit tests:
-`npm run docs:roadmap-check:test`.
+`bun run docs:roadmap-check:test`.

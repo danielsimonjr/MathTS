@@ -100,7 +100,8 @@ jobs:
         id: install
         run: bun install --frozen-lockfile
 
-      # The non-code track (`non_code` of Detect changes): every changed path is Markdown or
+      # The non-code track (`non_code` of Detect changes): every changed path is documentation
+      # (Markdown anywhere, or a docs/ asset such as .html, .mermaid, .csv or .txt) or
       # inert repository metadata (`.claude/`, `.gitignore`, editor settings, ...; the list is
       # `INERT_PATHS` in tools/ci/classify-pr-changes.mjs). No src/, test, tool, workflow or
       # config file changed, so the build, test, coverage, browser and benchmark gates skip.
@@ -110,7 +111,7 @@ jobs:
           DOCS_GATES: ${{ steps.changes.outputs.docs_gates }}
         run: |
           echo "Non-code changes (docs or repository metadata): skipping build, typecheck, packaging, and consumer checks."
-          echo "Documentation gates run on Test (22.x) when a test-read Markdown file changed (docs_gates=$DOCS_GATES)."
+          echo "Documentation gates run on Test (22.x) when a test-read documentation file changed (docs_gates=$DOCS_GATES)."
 
       # `typecheck`, `test` and `test:coverage` read `dist/` of the package they check and of the
       # packages that its tests import or compile. A missing Turbo edge lets the `build` of such a
@@ -690,8 +691,8 @@ jobs:
         if: steps.changes.outputs.non_code != 'true' || (steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x')
         run: bun run build
 
-      # Markdown and README samples are not inert: run the pinned docs gate subset.
-      - name: Documentation gates (non-code pull requests that change Markdown)
+      # Documentation and README samples are not inert: run the pinned docs gate subset.
+      - name: Documentation gates (non-code pull requests that change documentation)
         if: steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x'
         run: node tools/ci/run-docs-only-tests.mjs
 

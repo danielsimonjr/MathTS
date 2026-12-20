@@ -84,7 +84,7 @@ was typed-function dispatch rejecting concrete-typed impls under
 input-position param types). Trust the **export surface in
 `functions/src/index.ts` + a green `npm run typecheck`** as the source of truth.
 
-> ⚠️ The `docs/inventory/` reports (dated 2026-04-10) are stale: they predate
+> ⚠️ The `docs/archive/inventory/` reports (dated 2026-04-10) are stale: they predate
 > factory activation, evaluator wiring, AND this dormant purge. Do not trust
 > their file counts or the active/dormant framing in `02-synced-factories.md`.
 
@@ -114,7 +114,7 @@ input-position param types). Trust the **export surface in
 | AssemblyScript WASM source (the sole WASM backend — functions + matrix)                    | `assembly/src/`                                                                                 |
 | Forked typed-function / workerpool                                                         | `packages/typed-function/`, `packages/workerpool/`                                              |
 | Thin re-export packages (parser, ast, units, linalg, …)                                    | top-level dirs; they re-export, no impl                                                         |
-| Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/inventory/`                                            |
+| Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/archive/inventory/`                                    |
 | Roadmaps, gap analyses, WASM plans                                                         | `docs/roadmap/` (active); dated one-off plans archived in `docs/archive/plans/`                 |
 | Standalone tools (dep-graph, benchmarks, mathjs-port)                                      | `tools/`                                                                                        |
 
@@ -377,10 +377,10 @@ Add them via the `documentation` skill if multi-session memory becomes useful.
 
 ### Context File Maintenance
 
-| File              | Update trigger                                         | Who           |
-| ----------------- | ------------------------------------------------------ | ------------- |
-| `README.md`       | Major project changes                                  | Human         |
-| `AGENTS.md`       | New conventions/tools/agent feedback                   | Human + agent |
-| `CLAUDE.md`       | Claude-specific invariants, structure changes          | Human + agent |
-| `CHANGELOG.md`    | Every release                                          | Human + agent |
-| `docs/inventory/` | After large feature/activation waves (currently stale) | Agent         |
+| File                      | Update trigger                                         | Who           |
+| ------------------------- | ------------------------------------------------------ | ------------- |
+| `README.md`               | Major project changes                                  | Human         |
+| `AGENTS.md`               | New conventions/tools/agent feedback                   | Human + agent |
+| `CLAUDE.md`               | Claude-specific invariants, structure changes          | Human + agent |
+| `CHANGELOG.md`            | Every release                                          | Human + agent |
+| `docs/archive/inventory/` | After large feature/activation waves (currently stale) | Agent         |
