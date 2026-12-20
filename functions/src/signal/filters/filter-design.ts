@@ -73,7 +73,7 @@ export function sinc(x: unknown): unknown {
     return vectorResult(x, (vectorMatrixEntries('sinc', x) as number[]).map(sincScalar));
   }
   if (ArrayBuffer.isView(x) && !(x instanceof DataView)) {
-    return Array.from(x as unknown as ArrayLike<number>, sincScalar);
+    return Array.prototype.map.call(x, sincScalar) as number[];
   }
   throw new TypeError(`sinc: expected a number, array or Matrix (got ${typeof x})`);
 }

@@ -18,7 +18,6 @@ import {
   sinc,
 } from '../../src/index.js';
 
-type RI = { re: number[] | number[][]; im: number[] | number[][] };
 const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/signal-bugs-1594-numpy-ref.json', import.meta.url), 'utf8')
 ) as {
@@ -201,5 +200,3 @@ describe('#1594 signal FFT family bugs', () => {
     );
   });
 });
-
-void (0 as unknown as RI);
