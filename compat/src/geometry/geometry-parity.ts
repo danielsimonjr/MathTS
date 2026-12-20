@@ -28,6 +28,7 @@ import {
   orderedEuclideanDistance,
   mapPairwiseDistances,
   createIntersection3d,
+  createIntersection2d,
 } from '@danielsimonjr/mathts-geometry/internal';
 import { toCompatError } from '../errors/error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
@@ -504,28 +505,16 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
     );
   }
 
-  function intersect2d(
-    p1a: Scalar[],
-    p1b: Scalar[],
-    p2a: Scalar[],
-    p2b: Scalar[]
-  ): Scalar[] | null {
-    const o1 = p1a;
-    const o2 = p2a;
-    const d1 = subtract(o1, p1b) as Scalar[];
-    const d2 = subtract(o2, p2b) as Scalar[];
-    const det = subtract(multiplyScalar(d1[0], d2[1]), multiplyScalar(d2[0], d1[1]));
-    if (isZero(det)) return null;
-    if (smaller(abs(det), config.relTol ?? DEFAULT_REL_TOL)) {
-      return null;
-    }
-    const d20o11 = multiplyScalar(d2[0], o1[1]);
-    const d21o10 = multiplyScalar(d2[1], o1[0]);
-    const d20o21 = multiplyScalar(d2[0], o2[1]);
-    const d21o20 = multiplyScalar(d2[1], o2[0]);
-    const t = divideScalar(addScalar(subtract(subtract(d20o11, d21o10), d20o21), d21o20), det);
-    return [addScalar(multiplyScalar(d1[0], t), o1[0]), addScalar(multiplyScalar(d1[1], t), o1[1])];
-  }
+  // The mathjs 2D line intersection kernel lives in the geometry package (#2844).
+  const intersect2d = createIntersection2d(
+    subtract,
+    multiplyScalar,
+    divideScalar,
+    addScalar,
+    abs,
+    smaller,
+    isZero
+  );
 
   const { intersectLines, intersectLinePlane } = createIntersection3d<Scalar>(
     addScalar,
@@ -572,7 +561,7 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
       if (!is2d(zArr)) {
         throw pointDimensionError(2, 'fourth');
       }
-      return intersect2d(wArr, xArr, yArr, zArr);
+      return intersect2d(wArr, xArr, yArr, zArr, config.relTol ?? DEFAULT_REL_TOL);
     }
     if (wArr.length === 3) {
       if (!is3d(wArr)) {

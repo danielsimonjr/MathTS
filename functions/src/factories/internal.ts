@@ -74,3 +74,6 @@ export {
   factory_variance,
   factory_xgcd,
 } from './index.js';
+
+// The mathjs number-literal reader shared with `@danielsimonjr/mathts-compat` (#2844).
+export { selectedNumberOfText } from './conversions.js';
