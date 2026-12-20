@@ -5434,6 +5434,9 @@
       "UnitDimensionOptions": {
         "kind": "type"
       },
+      "UnitQuadResult": {
+        "kind": "type"
+      },
       "VarNormalization": {
         "kind": "type"
       },
@@ -12910,6 +12913,12 @@
       "NativeMatrixInput": {
         "kind": "type"
       },
+      "NumericOrUnit": {
+        "kind": "type"
+      },
+      "NumericOrUnitVector": {
+        "kind": "type"
+      },
       "OutputMatrix": {
         "kind": "type"
       },
@@ -12919,6 +12928,12 @@
       "QuadResult": {
         "kind": "type"
       },
+      "UnitQuadResult": {
+        "kind": "type"
+      },
+      "attachIntegralUnit": {
+        "kind": "function"
+      },
       "binaryVectorTransform": {
         "kind": "function"
       },
@@ -12926,6 +12941,9 @@
         "kind": "function"
       },
       "circumcircle": {
+        "kind": "function"
+      },
+      "convertQueryPoint": {
         "kind": "function"
       },
       "createDistance": {
@@ -12943,6 +12961,18 @@
       "createSelectedIntersect": {
         "kind": "function"
       },
+      "createUnitCallbackAdapter": {
+        "kind": "function"
+      },
+      "extractHeterogeneousUnitVector": {
+        "kind": "function"
+      },
+      "extractNumericOrUnitVector": {
+        "kind": "function"
+      },
+      "isUnitValue": {
+        "kind": "function"
+      },
       "mapPairwiseDistances": {
         "kind": "function"
       },
@@ -12953,6 +12983,9 @@
         "kind": "function"
       },
       "nativeMatrixRows": {
+        "kind": "function"
+      },
+      "normalizeLimits": {
         "kind": "function"
       },
       "optionalVectorTransform": {
@@ -12982,7 +13015,19 @@
       "unaryVectorTransform": {
         "kind": "function"
       },
+      "unitToFiniteNumber": {
+        "kind": "function"
+      },
+      "unitToNumber": {
+        "kind": "function"
+      },
+      "valuelessUnit": {
+        "kind": "function"
+      },
       "vectorResult": {
+        "kind": "function"
+      },
+      "wrapUnit": {
         "kind": "function"
       }
     }

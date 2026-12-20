@@ -1,4 +1,13 @@
-import { type Matrix as FactoryMatrix } from '@danielsimonjr/mathts-core/internal';
+import { type UnitInstance } from '@danielsimonjr/mathts-core';
+import { DimensionError, type Matrix as FactoryMatrix } from '@danielsimonjr/mathts-core/internal';
+import {
+  createUnitCallbackAdapter,
+  isUnitValue,
+  normalizeLimits,
+  unitToFiniteNumber,
+  wrapUnit,
+  type NumericOrUnit,
+} from '@danielsimonjr/mathts-geometry/internal';
 import {
   decompositionInputToNestedArray,
   isTypedScalar,
@@ -30,13 +39,13 @@ type NumberTypedArray = ArrayLike<number> & ArrayBufferView;
  */
 export interface FindRootOptions {
   /** Absolute tolerance on the residual |f(x)| (default 1e-12). */
-  tol?: f64;
+  tol?: f64 | UnitInstance;
   /**
    * Absolute tolerance on the bracket width |b − a| (default: `tol`). Pass 0
    * to stop on the residual alone, which honours a tolerance stated in the
    * units of f when x is in other units.
    */
-  xtol?: f64;
+  xtol?: f64 | UnitInstance;
   /** Maximum iterations (default 100) */
   maxIter?: i32;
 }
@@ -56,13 +65,59 @@ export interface FindRootOptions {
  * @example
  * findRoot(x => x**2 - 2, 1, 2) // => ~1.4142135
  */
-export function findRoot(f: (x: f64) => f64, a: f64, b: f64, opts?: FindRootOptions): f64 {
-  const tol = opts?.tol ?? 1e-12;
-  const xtol = opts?.xtol ?? tol;
+export function findRoot(f: (x: f64) => f64, a: f64, b: f64, opts?: FindRootOptions): f64;
+export function findRoot(
+  f: (x: UnitInstance) => NumericOrUnit,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: FindRootOptions
+): UnitInstance;
+export function findRoot(f: (x: f64) => UnitInstance, a: f64, b: f64, opts?: FindRootOptions): f64;
+export function findRoot(
+  f: (x: NumericOrUnit) => NumericOrUnit,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  opts?: FindRootOptions
+): NumericOrUnit;
+export function findRoot(
+  f: (x: never) => unknown,
+  aIn: NumericOrUnit,
+  bIn: NumericOrUnit,
+  opts?: FindRootOptions
+): NumericOrUnit {
   const maxIter = opts?.maxIter ?? 100;
+  const { aNum, bNum, xUnit } = normalizeLimits('findRoot', aIn, bIn);
+  const adapter = createUnitCallbackAdapter('findRoot', f, xUnit, 'function');
 
-  let fa = f(a);
-  let fb = f(b);
+  let a = aNum;
+  let b = bNum;
+  let fa = adapter.call(a);
+  let fb = adapter.call(b);
+  const yUnit = adapter.getYUnit() ?? null;
+
+  let tol: f64;
+  if (isUnitValue(opts?.tol)) {
+    if (yUnit === null) {
+      throw new DimensionError(
+        `findRoot: tol has a Unit (${opts.tol.formatUnits()}) but function returns plain numbers`
+      );
+    }
+    tol = unitToFiniteNumber('findRoot', opts.tol, yUnit, 'tol');
+  } else {
+    tol = opts?.tol ?? 1e-12;
+  }
+
+  let xtol: f64;
+  if (isUnitValue(opts?.xtol)) {
+    if (xUnit === null) {
+      throw new DimensionError(
+        `findRoot: xtol has a Unit (${opts.xtol.formatUnits()}) but bracket limits are plain numbers`
+      );
+    }
+    xtol = unitToFiniteNumber('findRoot', opts.xtol, xUnit, 'xtol');
+  } else {
+    xtol = opts?.xtol ?? tol;
+  }
 
   if (Number.isNaN(fa) || Number.isNaN(fb)) {
     throw new Error('findRoot: f(a) or f(b) is not a number (NaN)');
@@ -84,7 +139,7 @@ export function findRoot(f: (x: f64) => f64, a: f64, b: f64, opts?: FindRootOpti
 
   for (let iter = 0; iter < maxIter; iter++) {
     if (Math.abs(fb) < tol || Math.abs(b - a) < xtol) {
-      return b;
+      return wrapUnit(b, xUnit);
     }
 
     if (fa !== fc && fb !== fc) {
@@ -112,7 +167,7 @@ export function findRoot(f: (x: f64) => f64, a: f64, b: f64, opts?: FindRootOpti
       mflag = false;
     }
 
-    const fs = f(s);
+    const fs = adapter.call(s);
     d = c;
     c = b;
     fc = fb;
@@ -131,7 +186,7 @@ export function findRoot(f: (x: f64) => f64, a: f64, b: f64, opts?: FindRootOpti
     }
   }
 
-  return b;
+  return wrapUnit(b, xUnit);
 }
 
 /** True when an entry of `rows` is a BigNumber, Fraction or Complex (mathjs keeps its type). */

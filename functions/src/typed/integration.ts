@@ -44,8 +44,20 @@
  */
 
 import { computePool } from '@danielsimonjr/mathts-parallel';
-import { isDeterministic, pairwiseSum } from '@danielsimonjr/mathts-core';
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  isDeterministic,
+  mathTyped,
+  pairwiseSum,
+  type UnitInstance,
+} from '@danielsimonjr/mathts-core';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
+import {
+  attachIntegralUnit,
+  createUnitCallbackAdapter,
+  isUnitValue,
+  normalizeLimits,
+  type NumericOrUnit,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { assertLoopOrder } from '../shared/limits.js';
 import { parameterName, readParameterList } from '@danielsimonjr/mathts-core/factory-substrate';
@@ -628,26 +640,90 @@ export function romberg(
   f: (x: number) => number,
   a: number,
   b: number,
-  tol: number = 1e-12,
+  tol?: number,
+  options?: RombergOptions
+): number;
+export function romberg(
+  f: (x: UnitInstance) => UnitInstance,
+  a: UnitInstance,
+  b: UnitInstance,
+  tol?: NumericOrUnit,
+  options?: RombergOptions
+): NumericOrUnit;
+export function romberg(
+  f: (x: UnitInstance) => number,
+  a: UnitInstance,
+  b: UnitInstance,
+  tol?: NumericOrUnit,
+  options?: RombergOptions
+): NumericOrUnit;
+export function romberg(
+  f: (x: number) => UnitInstance,
+  a: number,
+  b: number,
+  tol?: NumericOrUnit,
+  options?: RombergOptions
+): NumericOrUnit;
+export function romberg(
+  f: (x: NumericOrUnit) => NumericOrUnit,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  tol?: NumericOrUnit,
+  options?: RombergOptions
+): NumericOrUnit;
+export function romberg(
+  f: (x: never) => unknown,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  tol: NumericOrUnit = 1e-12,
   options: RombergOptions = {}
-): number {
+): NumericOrUnit {
   refuseWorkerCount('romberg', 'parallelRomberg', options);
+
+  const { aNum, bNum, xUnit } = normalizeLimits('romberg', a, b);
+  const adapter = createUnitCallbackAdapter('romberg', f, xUnit, 'integrand');
 
   const maxIter = 20;
   const R: number[][] = [];
 
-  // R[0][0] = trapezoidal rule with 1 interval
-  R[0] = [((b - a) * (f(a) + f(b))) / 2];
+  // R[0][0] = trapezoidal rule with 1 interval (also discovers integrand unit)
+  const fa = adapter.call(aNum);
+  const fb = adapter.call(bNum);
+  const yUnit = adapter.getYUnit() ?? null;
+
+  let tolNum: number;
+  if (isUnitValue(tol)) {
+    if (tol.value === null || tol.value === undefined) {
+      throw new TypeError(`romberg: tolerance cannot be a valueless unit (${tol.toString()})`);
+    }
+    const unitScale = attachIntegralUnit(1, yUnit, xUnit);
+    if (!isUnitValue(unitScale)) {
+      throw new DimensionError(
+        `romberg: tolerance has a Unit (${tol.formatUnits()}) for a dimensionless integral`
+      );
+    }
+    if (!tol.equalBase(unitScale)) {
+      throw new DimensionError(
+        `romberg: incompatible units for tolerance (${tol.formatUnits()} vs ${unitScale.formatUnits()})`
+      );
+    }
+    const ratio = tol.divide(unitScale);
+    tolNum = typeof ratio === 'number' ? ratio : Number(ratio);
+  } else {
+    tolNum = tol;
+  }
+
+  R[0] = [((bNum - aNum) * (fa + fb)) / 2];
 
   for (let n = 1; n < maxIter; n++) {
     // Trapezoidal estimate with 2^n intervals.
     // New evaluation points: a + (2k-1)*h  for k = 1 .. 2^(n-1)
-    const h = (b - a) / Math.pow(2, n);
+    const h = (bNum - aNum) / Math.pow(2, n);
     const newPointCount = Math.pow(2, n - 1);
 
     let partialSum = 0;
     for (let k = 1; k <= newPointCount; k++) {
-      partialSum += f(a + (2 * k - 1) * h);
+      partialSum += adapter.call(aNum + (2 * k - 1) * h);
     }
 
     R[n] = [R[n - 1][0] / 2 + h * partialSum];
@@ -659,12 +735,12 @@ export function romberg(
     }
 
     // Check convergence
-    if (Math.abs(R[n][n] - R[n - 1][n - 1]) < tol) {
-      return R[n][n];
+    if (Math.abs(R[n][n] - R[n - 1][n - 1]) < tolNum) {
+      return attachIntegralUnit(R[n][n], yUnit, xUnit);
     }
   }
 
-  return R[maxIter - 1][maxIter - 1];
+  return attachIntegralUnit(R[maxIter - 1][maxIter - 1], yUnit, xUnit);
 }
 
 /**

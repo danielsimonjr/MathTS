@@ -1,6 +1,7 @@
 export {
   type QuadOptions,
   type QuadResult,
+  type UnitQuadResult,
   checkFiniteLimits,
   quad,
   quadValue,
