@@ -1,7 +1,7 @@
 import { isFraction } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, gammaincScalar, gammaincpScalar } from '../../wasm/special/scalars.js';
-import { invertContinuousQuantile } from './quantile-inversion.js';
+import { invertContinuousQuantile } from './scalars.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';

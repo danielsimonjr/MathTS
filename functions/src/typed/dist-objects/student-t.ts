@@ -1,6 +1,6 @@
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, betaincClosedScalar } from '../../wasm/special/scalars.js';
-import { invertContinuousQuantile } from './quantile-inversion.js';
+import { invertContinuousQuantile } from './scalars.js';
 import { normalSampleRng } from '../../probability/gamma-sample.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';

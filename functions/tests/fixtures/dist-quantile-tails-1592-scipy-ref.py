@@ -1,4 +1,4 @@
-"""Generate SciPy reference quantiles for functions/tests/statistics/distributions/dist-quantile-tails-1592.test.ts.
+"""Generate SciPy reference quantiles for functions/tests/statistics/distributions/dist-objects.test.ts.
 
 Run: python functions/tests/fixtures/dist-quantile-tails-1592-scipy-ref.py
 Writes dist-quantile-tails-1592-scipy-ref.json next to this script.
