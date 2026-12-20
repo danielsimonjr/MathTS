@@ -33,7 +33,7 @@ A file name in code style with no link is a generated report. `bun run build` an
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Architecture/OVERVIEW.md](Architecture/OVERVIEW.md)                   | High-level system overview.                                                                                                                                                                                                                                        |
 | [Architecture/ARCHITECTURE.md](Architecture/ARCHITECTURE.md)           | Detailed architecture.                                                                                                                                                                                                                                             |
-| [Architecture/COMPONENTS.md](Architecture/COMPONENTS.md)               | Per-package component reference — purpose, key exported types, and dependencies for all 25 public packages.                                                                                                                                                        |
+| [Architecture/COMPONENTS.md](Architecture/COMPONENTS.md)               | Per-package component reference — purpose, key exported types, and dependencies for all 24 public packages.                                                                                                                                                        |
 | [Architecture/API.md](Architecture/API.md)                             | Architectural API surface.                                                                                                                                                                                                                                         |
 | [Architecture/DATAFLOW.md](Architecture/DATAFLOW.md)                   | Data-flow through packages.                                                                                                                                                                                                                                        |
 | `Architecture/DEPENDENCY_GRAPH.md`                                     | Package dependency graph (see also the generated `dependency-graph.json/.yaml`).                                                                                                                                                                                   |
@@ -63,40 +63,40 @@ A file name in code style with no link is a generated report. `bun run build` an
 
 ## 3. API (per package) ✅
 
-| Doc                                                    | Package                                     |
-| ------------------------------------------------------ | ------------------------------------------- |
-| [api/README.md](api/README.md)                         | API docs landing.                           |
-| [api/core.md](api/core.md)                             | `@danielsimonjr/mathts-core`.               |
-| [api/matrix.md](api/matrix.md)                         | `@danielsimonjr/mathts-matrix`.             |
-| [api/functions.md](api/functions.md)                   | `@danielsimonjr/mathts-functions`.          |
-| [api/parallel.md](api/parallel.md)                     | `@danielsimonjr/mathts-parallel`.           |
-| [api/compat.md](api/compat.md)                         | `@danielsimonjr/mathts-compat`.             |
-| [api/autograd.md](api/autograd.md)                     | `@danielsimonjr/mathts-autograd`.           |
-| [api/expression.md](api/expression.md)                 | `@danielsimonjr/mathts-expression`.         |
-| [api/gpu.md](api/gpu.md)                               | `@danielsimonjr/mathts-gpu`.                |
-| [api/plot.md](api/plot.md)                             | `@danielsimonjr/mathts-plot`.               |
-| [api/tensor.md](api/tensor.md)                         | `@danielsimonjr/mathts-tensor`.             |
-| [api/workbook.md](api/workbook.md)                     | `@danielsimonjr/mathts-workbook`.           |
-| [api/typed-function.md](api/typed-function.md)         | `@danielsimonjr/mathts-typed-function`.     |
-| [api/workerpool.md](api/workerpool.md)                 | `@danielsimonjr/mathts-workerpool`.         |
-| [api/wasm.md](api/wasm.md)                             | `@danielsimonjr/mathts-wasm`.               |
-| [api/arithmetic.md](api/arithmetic.md)                 | `@danielsimonjr/mathts-arithmetic`.         |
-| [api/trigonometry.md](api/trigonometry.md)             | `@danielsimonjr/mathts-trigonometry`.       |
-| [api/geometry.md](api/geometry.md)                     | `@danielsimonjr/mathts-geometry`.           |
-| [api/statistics-kernels.md](api/statistics-kernels.md) | `@danielsimonjr/mathts-statistics/kernels`. |
-| [api/statistics.md](api/statistics.md)                 | `@danielsimonjr/mathts-statistics`.         |
-| [api/numbers.md](api/numbers.md)                       | `@danielsimonjr/mathts-numbers`.            |
-| [api/parser.md](api/parser.md)                         | `@danielsimonjr/mathts-parser`.             |
-| [api/ast.md](api/ast.md)                               | `@danielsimonjr/mathts-ast`.                |
-| [api/evaluator.md](api/evaluator.md)                   | `@danielsimonjr/mathts-evaluator`.          |
-| [api/linalg.md](api/linalg.md)                         | `@danielsimonjr/mathts-linalg`.             |
-| [api/signal.md](api/signal.md)                         | `@danielsimonjr/mathts-signal`.             |
-| [api/units.md](api/units.md)                           | `@danielsimonjr/mathts-units`.              |
+| Doc                                                      | Package                                              |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| [api/README.md](api/README.md)                           | API docs landing.                                    |
+| [api/core.md](api/core.md)                               | `@danielsimonjr/mathts-core`.                        |
+| [api/matrix.md](api/matrix.md)                           | `@danielsimonjr/mathts-matrix`.                      |
+| [api/functions.md](api/functions.md)                     | `@danielsimonjr/mathts-functions`.                   |
+| [api/parallel.md](api/parallel.md)                       | `@danielsimonjr/mathts-parallel`.                    |
+| [api/compat.md](api/compat.md)                           | `@danielsimonjr/mathts-compat`.                      |
+| [api/autograd.md](api/autograd.md)                       | `@danielsimonjr/mathts-autograd`.                    |
+| [api/expression.md](api/expression.md)                   | `@danielsimonjr/mathts-expression`.                  |
+| [api/gpu.md](api/gpu.md)                                 | `@danielsimonjr/mathts-gpu`.                         |
+| [api/plot.md](api/plot.md)                               | `@danielsimonjr/mathts-plot`.                        |
+| [api/tensor.md](api/tensor.md)                           | `@danielsimonjr/mathts-tensor`.                      |
+| [api/workbook.md](api/workbook.md)                       | `@danielsimonjr/mathts-workbook`.                    |
+| [api/typed-function.md](api/typed-function.md)           | `@danielsimonjr/mathts-typed-function`.              |
+| [api/parallel-workerpool.md](api/parallel-workerpool.md) | The worker pool of `@danielsimonjr/mathts-parallel`. |
+| [api/wasm.md](api/wasm.md)                               | `@danielsimonjr/mathts-wasm`.                        |
+| [api/arithmetic.md](api/arithmetic.md)                   | `@danielsimonjr/mathts-arithmetic`.                  |
+| [api/trigonometry.md](api/trigonometry.md)               | `@danielsimonjr/mathts-trigonometry`.                |
+| [api/geometry.md](api/geometry.md)                       | `@danielsimonjr/mathts-geometry`.                    |
+| [api/statistics-kernels.md](api/statistics-kernels.md)   | `@danielsimonjr/mathts-statistics/kernels`.          |
+| [api/statistics.md](api/statistics.md)                   | `@danielsimonjr/mathts-statistics`.                  |
+| [api/numbers.md](api/numbers.md)                         | `@danielsimonjr/mathts-numbers`.                     |
+| [api/parser.md](api/parser.md)                           | `@danielsimonjr/mathts-parser`.                      |
+| [api/ast.md](api/ast.md)                                 | `@danielsimonjr/mathts-ast`.                         |
+| [api/evaluator.md](api/evaluator.md)                     | `@danielsimonjr/mathts-evaluator`.                   |
+| [api/linalg.md](api/linalg.md)                           | `@danielsimonjr/mathts-linalg`.                      |
+| [api/signal.md](api/signal.md)                           | `@danielsimonjr/mathts-signal`.                      |
+| [api/units.md](api/units.md)                             | `@danielsimonjr/mathts-units`.                       |
 
 > Per-package usage docs live next to the code as `<pkg>/README.md` and
 > `<pkg>/CHANGELOG.md` (core, matrix, functions, tensor, autograd, parallel,
 > expression, workbook, compat, the thin re-export packages, plus
-> `packages/typed-function`, `packages/workerpool`).
+> `packages/typed-function`).
 
 ## 4. Core concepts ✅
 

@@ -7,7 +7,7 @@
  * loads the package. A dynamic `import()` stays lazy, so the scan ignores it, and so it ignores
  * a file that the entry does not reach (a separate `./render` subpath export, for example).
  *
- * `tsup` left no such import in `packages/workerpool`. `tsdown` added `import { createRequire }
+ * `tsup` left no such import in the worker pool (then `packages/workerpool`). `tsdown` added `import { createRequire }
  * from "node:module"` because the source called `require('os')` inside an ES module.
  *
  * The scan reads text. The dist is one bundler's plain ESM output, and the unit tests pin the

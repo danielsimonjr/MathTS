@@ -209,7 +209,7 @@ async function dispatchCentrality(
  *
  * **Option B note:** all restarts execute on the main thread because adding a
  * new `centralityRestartChunk` worker handler would require modifying
- * `packages/workerpool/src/worker.ts`, which is outside this slice's scope.
+ * `parallel/src/workerpool/worker.ts`, which is outside this slice's scope.
  * The Promise.all fan-out still keeps the event loop responsive for consumers
  * that `await` the result.
  *

@@ -865,7 +865,7 @@ export interface Extrema {
  * are NaN, and both indexes are the index of the first NaN. An equal later value does not
  * replace the first one. An empty range gives `Infinity`, `-Infinity` and index -1.
  *
- * The workers of `@danielsimonjr/mathts-workerpool` cannot import core, so they keep a copy
+ * The workers of `@danielsimonjr/mathts-parallel` (`parallel/src/workerpool/`) cannot import core, so they keep a copy
  * (`_workerExtrema`). The parity test of that package compares core `extrema` and `_workerExtrema`.
  */
 export function extrema(xs: ArrayLike<number>, start = 0, end?: number): Extrema {

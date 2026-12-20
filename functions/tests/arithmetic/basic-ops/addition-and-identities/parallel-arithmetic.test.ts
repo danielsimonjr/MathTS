@@ -397,7 +397,7 @@ describe('Parallel Arithmetic Functions', () => {
 
   // Note: Large array tests require the full worker pool implementation
   // These tests use sequential fallback for smaller arrays
-  // Large array parallelization is tested in @danielsimonjr/mathts-workerpool package
+  // Large array parallelization is tested in the worker pool suites of @danielsimonjr/mathts-parallel
   describe('Medium array operations (sequential fallback)', () => {
     it('should handle medium Float64Array addition', async () => {
       const size = 1000;

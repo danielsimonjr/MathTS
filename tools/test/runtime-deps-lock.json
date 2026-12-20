@@ -14,13 +14,6 @@
     "peerDependencies": {},
     "optionalDependencies": {}
   },
-  "packages/workerpool/package.json": {
-    "dependencies": {
-      "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
-    },
-    "peerDependencies": {},
-    "optionalDependencies": {}
-  },
   "core/package.json": {
     "dependencies": {
       "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"
@@ -176,8 +169,8 @@
   },
   "parallel/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-workerpool": "^0.6.0",
-      "@danielsimonjr/mathts-core": "^0.30.0"
+      "@danielsimonjr/mathts-core": "^0.30.0",
+      "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
     },
     "peerDependencies": {},
     "optionalDependencies": {}

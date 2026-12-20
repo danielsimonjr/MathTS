@@ -1552,7 +1552,7 @@ function findReachableFiles(entryPoints: string[], allFiles: ParsedFile[]): Set<
     // Workspace (cross-package, scoped-name) imports also reach into
     // the imported package's entry-point file. Without this edge,
     // packages consumed only via their npm-scoped name (e.g.
-    // `@danielsimonjr/mathts-workerpool` from `parallel/`) get
+    // `@danielsimonjr/mathts-statistics-kernels` from `statistics/`) get
     // false-flagged as unused/dormant.
     for (const ws of file.workspaceDependencies) {
       // Subpath imports (`pkg/internal`) reach the subpath entry file, not index.

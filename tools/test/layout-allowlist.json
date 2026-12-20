@@ -123,7 +123,7 @@
       "paths": [
         "core/tests/fixtures",
         "functions/tests/fixtures",
-        "packages/workerpool/tests/fixtures"
+        "parallel/tests/workerpool/fixtures"
       ]
     },
     "format": {
@@ -322,7 +322,7 @@
         "compat/scripts",
         "functions/scripts",
         "matrix/scripts",
-        "packages/workerpool/scripts"
+        "parallel/scripts"
       ]
     },
     "security": {
@@ -451,8 +451,12 @@
       ]
     },
     "workerpool": {
-      "reason": "Benchmarks are grouped by the workerpool package they measure.",
-      "paths": ["packages/workerpool", "tools/benchmark/workerpool"]
+      "reason": "Sources, tests and benchmarks of the worker pool (formerly the workerpool package).",
+      "paths": [
+        "parallel/src/workerpool",
+        "parallel/tests/workerpool",
+        "tools/benchmark/workerpool"
+      ]
     }
   },
   "baseline": {},

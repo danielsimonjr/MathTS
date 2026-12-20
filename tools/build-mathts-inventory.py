@@ -38,7 +38,7 @@ PACKAGES = [
     "compat",
     "assembly",
     "packages/typed-function",
-    "packages/workerpool",
+    "parallel/src/workerpool",
 ]
 
 

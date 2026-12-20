@@ -11,7 +11,6 @@ describe('workspaceMathtsClosure', () => {
     'functions',
     'gpu',
     'matrix',
-    'packages/workerpool',
     'parallel',
   ];
     for (const dir of mustHave) {

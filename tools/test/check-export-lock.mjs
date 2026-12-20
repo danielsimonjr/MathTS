@@ -24,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { repoRoot, workspaceDirs } from './workspaces.mjs';
 
 /** Entry points that cannot be imported in the main process (worker scripts). */
-const SKIP_RUNTIME_IMPORT = new Set(['@danielsimonjr/mathts-workerpool/worker']);
+const SKIP_RUNTIME_IMPORT = new Set(['@danielsimonjr/mathts-parallel/worker']);
 
 /** @typedef {{ kind: string }} ExportEntry */
 /** @typedef {Record<string, Record<string, Record<string, ExportEntry>>>} LockTree */

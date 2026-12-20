@@ -11,7 +11,7 @@ ESM-only npm workspaces monorepo. It accelerates computation through an Assembly
 WASM backend, a WebWorker parallel-execution layer (`ComputePool`), and optional
 WebGPU paths (caller opt-in, f32). Each kernel picks JS, workers, WASM, or GPU
 from measured thresholds — not one fixed cascade.
-The monorepo has **25 workspace packages** under the `@danielsimonjr/mathts-*` scope; **23 are
+The monorepo has **24 workspace packages** under the `@danielsimonjr/mathts-*` scope; **22 are
 published for end users** (`npm install` below). `@danielsimonjr/mathts-wasm` (AssemblyScript build
 artefacts) and `@danielsimonjr/mathts-typed-function` (fork consumed via npm alias inside
 `core`/`functions`) ship on npm but are not part of the newcomer install list.
@@ -265,7 +265,6 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | Package                                | Role                                                                                                                                                              |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@danielsimonjr/mathts-typed-function` | Symbol-based typed dispatch (forked, survives minification)                                                                                                       |
-| `@danielsimonjr/mathts-workerpool`     | Worker pool management (forked, SharedArrayBuffer support)                                                                                                        |
 | `@danielsimonjr/mathts-core`           | Complex, Fraction, BigNumber types; mathTyped; FunctionRegistry                                                                                                   |
 | `@danielsimonjr/mathts-matrix`         | DenseMatrix, SparseMatrix; JS/WASM/GPU backends; SVD/eig/QR/LU/Cholesky                                                                                           |
 | `@danielsimonjr/mathts-gpu`            | Shared WebGPU foundation — `GPUContext`, `BufferPool`, `detect`, generic `ShaderManager` (no domain kernels)                                                      |
@@ -284,7 +283,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 ```
 typed-function <- core <- matrix <- functions
                     ^         ^          ^
-workerpool <- parallel ------+          |
+              parallel ------+          |
                     ^         gpu <-----+
                     +-------------------+
 matrix <- tensor <- autograd
@@ -391,7 +390,7 @@ cd functions && bunx vitest run
 
 ## Status
 
-MathTS is an actively developed monorepo of 26 published workspace packages.
+MathTS is an actively developed monorepo of 24 published workspace packages.
 The dependency graph has **1 runtime circular dependency** (verified by
 `tools/create-dependency-graph` and `repo-tools check`; see
 `docs/Architecture/DEPENDENCY_GRAPH.md`, which `bun run docs:deps` generates and the

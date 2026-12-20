@@ -10,9 +10,16 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "browser": "./dist/browser.js",
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./worker": {
+      "browser": "./dist/worker.browser.js",
+      "import": "./dist/worker.js",
+      "types": "./dist/worker.d.ts",
+      "default": "./dist/worker.js"
     },
     "./package.json": "./package.json"
   },
@@ -22,8 +29,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown src/index.ts --format esm && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
-    "dev": "tsdown src/index.ts --format esm --watch --on-success \"tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs\"",
+    "build": "tsdown && tsdown --config tsdown.browser.config.ts && tsc -p tsconfig.dts.json && node scripts/postbuild.mjs && node ../tools/ensure-js-sourcemaps.mjs",
+    "dev": "tsdown --watch --on-success \"tsdown --config tsdown.browser.config.ts && tsc -p tsconfig.dts.json && node scripts/postbuild.mjs && node ../tools/ensure-js-sourcemaps.mjs\"",
     "test": "bun test --isolate --timeout 30000",
     "test:watch": "vitest",
     "test:coverage": "bun test --isolate --timeout 30000 --coverage",
@@ -31,7 +38,7 @@
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
-    "build:prod": "tsdown src/index.ts --format esm --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
+    "build:prod": "tsdown --minify && tsdown --config tsdown.browser.config.ts --minify && tsc -p tsconfig.dts.json && node scripts/postbuild.mjs && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "tsdown": {
     "fixedExtension": false,
@@ -46,8 +53,8 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-workerpool": "^0.6.1",
-    "@danielsimonjr/mathts-core": "^0.31.0"
+    "@danielsimonjr/mathts-core": "^0.31.0",
+    "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
@@ -68,7 +75,8 @@
     "typescript",
     "parallel",
     "webworker",
-    "worker-pool"
+    "worker-pool",
+    "workerpool"
   ],
   "homepage": "https://github.com/danielsimonjr/MathTS#readme",
   "bugs": {

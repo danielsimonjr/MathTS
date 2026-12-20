@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Hand-maintained aggregate API reference for all 25 public workspace packages. Signatures
+Hand-maintained aggregate API reference for all 24 public workspace packages. Signatures
 below are verified against the built `dist/*.d.ts` declarations (or, for the
 AssemblyScript `assembly/` package, against `src/index.ts`). WASM loads go through
 the functions `WasmLoader` and matrix `WASMBackend`. Both use SHA-384 verification from `core/src/platform/wasm-loader.ts`.
@@ -46,11 +46,12 @@ layer everything else builds on; end users normally use `core`'s pre-configured
 
 ---
 
-## @danielsimonjr/mathts-workerpool
+## Worker pool of @danielsimonjr/mathts-parallel (`parallel/src/workerpool/`)
 
-Fork of `workerpool` wrapped with a MathTS-specific `MathWorkerPool` offering
+The low-level pool, formerly the separate `@danielsimonjr/mathts-workerpool` package
+(`packages/workerpool/`). It wraps the `workerpool` fork with a MathTS-specific `MathWorkerPool` offering
 automatic parallelization, zero-copy transfer helpers, and WASM-accelerated
-task-queue support. Consumed by `parallel`'s `ComputePool`.
+task-queue support. Used by `ComputePool` in the same package; its public names are exported from `@danielsimonjr/mathts-parallel`.
 
 **Re-exports from `workerpool`**: `ExecOptions`, `Pool`, `PoolOptions`, `PoolStats`, `Transfer`.
 
@@ -87,8 +88,8 @@ threshold): `sum`, `prod`, `dot(a,b)`, `elementwise(a,b,op)`
 
 **WASM task-queue**: `initWorkerWasm()`, `isWorkerWasmAvailable()`, `getWasmFeatures()`.
 
-**Key types**: `WorkerPoolConfig`, `ParallelResult<T>` (`result`, `duration`,
-`chunks`, `parallelized`, `workersUsed`), `PoolMetrics`, `EnhancedPoolStats`,
+**Key types**: `WorkerPoolConfig`, `WorkerParallelResult<T>` (`result`, `duration`,
+`chunks`, `parallelized`, `workersUsed`; the former workerpool `ParallelResult<T>`), `PoolMetrics`, `EnhancedPoolStats`,
 `TaskOptions`, `WorkerpoolCapabilities`, `WasmFeatureStatus`. Constant:
 `DEFAULT_WORKER_CONFIG`.
 
@@ -230,7 +231,7 @@ Added to fix a measured ~46,000× accuracy gap vs NumPy: `pairwiseSum` (NumPy
 `Tensor.rowMajorStrides` forwards to core; `randomTensor` uses core `mulberry32`
 (`tensor/src/operations/random.ts`). The worker bundle keeps copies as
 `_workerMulberry32` and `_tdRowMajorStrides` in
-`packages/workerpool/src/numeric-kernels/worker-numerics.ts` (no worker `boxMuller`).
+`parallel/src/workerpool/numeric-kernels/worker-numerics.ts` (no worker `boxMuller`).
 
 ### Scalar dispatch helpers & constants
 
@@ -466,8 +467,8 @@ methods (not plain `functions/` ops) — only those are AD-instrumented.
 
 ## @danielsimonjr/mathts-parallel
 
-Worker-pool-backed parallel compute layer (`ComputePool` over workerpool's
-`MathWorkerPool`) with per-operation, benchmark-tuned parallel-vs-sequential
+Worker-pool-backed parallel compute layer (`ComputePool` over the package's own
+`MathWorkerPool` in `src/workerpool/`) with per-operation, benchmark-tuned parallel-vs-sequential
 threshold dispatch. Depends on `core` (only for stable numeric primitives —
 `pairwiseSum`/`norm2`, explicitly NOT matrix) and `workerpool`.
 
@@ -532,7 +533,7 @@ thresholds; e.g. `pow`/`sign` default to `'never'`), `DEFAULT_POOL_CONFIG`, `DEF
 > lower-level class) implements `execute(..., timeoutMs?)` — on timeout it
 > terminates the offending worker, spawns a replacement, and rejects the task.
 > This `WorkerPool` class is **not exported** from `parallel`'s `.d.ts`; the public
-> surface only exposes `MathWorkerPool` (from workerpool) via
+> surface only exposes `MathWorkerPool` (from `src/workerpool/`) via
 > `ComputePool.getWorkerPool()`. Do not document `WorkerPool.execute(timeoutMs)`
 > as part of `parallel`'s package surface.
 

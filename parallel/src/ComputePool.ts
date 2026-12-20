@@ -1,7 +1,7 @@
 /**
  * MathTS Compute Pool
  *
- * High-level wrapper around @danielsimonjr/mathts-workerpool for parallel computation in MathTS.
+ * High-level wrapper around the worker pool (`./workerpool/`) for parallel computation in MathTS.
  * Provides automatic parallelization of matrix operations based on data size.
  *
  * @packageDocumentation
@@ -28,7 +28,7 @@ import {
   type ParallelResult as WorkerParallelResult,
   type TaskOptions,
   type PoolStats,
-} from '@danielsimonjr/mathts-workerpool';
+} from './workerpool/index.js';
 
 import { assertSameLength, assertMatmulShape, assertMatmulArgs } from './validate.js';
 import {
@@ -237,7 +237,7 @@ export interface ComputePoolConfig {
   taskTimeout: number;
   /**
    * Worker script URL or filesystem path. In Vite, pass
-   * `import workerUrl from '@danielsimonjr/mathts-workerpool/worker?url'`.
+   * `import workerUrl from '@danielsimonjr/mathts-parallel/worker?url'`.
    */
   workerScript?: string;
 }
@@ -521,7 +521,7 @@ function toWorkerConfig(config: ComputePoolConfig): Partial<WorkerPoolConfig> {
 /**
  * ComputePool for parallel MathTS operations
  *
- * Wraps the @danielsimonjr/mathts-workerpool MathWorkerPool with a MathTS-specific API.
+ * Wraps the `src/workerpool/` MathWorkerPool with a MathTS-specific API.
  *
  * @example
  * ```typescript
@@ -1875,7 +1875,7 @@ export class ComputePool {
   // =========================================================================
   //
   // Above the elementwise threshold these dispatch to the `Int32Array`-keyed
-  // worker kernels in `@danielsimonjr/mathts-workerpool` (`bitwiseChunk`,
+  // worker kernels in `src/workerpool/` (`bitwiseChunk`,
   // `bitwiseScalarChunk`, `bitwiseNotChunk`). Below threshold they fall back
   // to the pure in-process drivers in `./operations/bitwise.ts`. The fallback path
   // uses those drivers verbatim so the algorithm lives in one place.
@@ -2032,6 +2032,6 @@ export const computePool = new ComputePool();
 export { Transfer };
 
 /**
- * Re-export types from @danielsimonjr/mathts-workerpool
+ * Re-export types from the worker pool (`./workerpool/`)
  */
 export type { TaskOptions, PoolStats };
