@@ -1,5 +1,6 @@
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, betaincClosedScalar } from '../../wasm/special/scalars.js';
+import { invertContinuousQuantile } from './quantile-inversion.js';
 import { normalSampleRng } from '../../probability/gamma-sample.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
@@ -39,19 +40,18 @@ export function tDist(nu: f64): Distribution {
       if (p <= 0) return -Infinity;
       if (p >= 1) return Infinity;
       if (p === 0.5) return 0;
-      // Bisection
-      let lo = -1000;
-      let hi = 1000;
-      for (let i = 0; i < 100; i++) {
-        const mid = (lo + hi) / 2;
-        const t = nu / (nu + mid * mid);
-        const ib = betaincClosedScalar(t, nu / 2, 0.5);
-        const cx = mid >= 0 ? 1 - 0.5 * ib : 0.5 * ib;
-        if (cx < p) lo = mid;
-        else hi = mid;
-        if (hi - lo < 1e-12) break;
-      }
-      return (lo + hi) / 2;
+      // Bracketed inversion; the old bisection bracket was fixed at [-1000, 1000] (#1592).
+      // Tail probability on the side of x away from the median: 1/2 I_{nu/(nu+x^2)}(nu/2, 1/2).
+      const tail = (x: f64): f64 => 0.5 * betaincClosedScalar(nu / (nu + x * x), nu / 2, 0.5);
+      return invertContinuousQuantile(
+        p,
+        {
+          cdf: (x) => (x >= 0 ? 1 - tail(x) : tail(x)),
+          sf: (x) => (x >= 0 ? tail(x) : 1 - tail(x)),
+        },
+        'real',
+        { lo: -1, hi: 1 }
+      );
     },
     mean: nu > 1 ? 0 : NaN,
     variance: nu > 2 ? nu / (nu - 2) : nu > 1 ? Infinity : NaN,

@@ -1,5 +1,6 @@
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { betaincClosedScalar } from '../../wasm/special/scalars.js';
+import { invertContinuousQuantile } from './quantile-inversion.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
@@ -42,19 +43,20 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
     },
     quantile: (p: f64) => {
       if (p !== p) return NaN;
-      // Newton's method on the CDF
       if (p <= 0) return 0;
       if (p >= 1) return 1;
-      let x = alpha / (alpha + beta_); // initial guess = mean
-      for (let i = 0; i < 100; i++) {
-        const fx = betaincClosedScalar(x, alpha, beta_) - p;
-        const dx = (Math.pow(x, alpha - 1) * Math.pow(1 - x, beta_ - 1)) / B;
-        if (dx === 0) break;
-        const step = fx / dx;
-        x = Math.max(1e-15, Math.min(1 - 1e-15, x - step));
-        if (Math.abs(fx) < 1e-12) break;
-      }
-      return x;
+      // Bracketed inversion on [0, 1] with a relative stopping rule (#1592). The tails use the
+      // continued fraction on the side where the argument is small, so a quantile near 0 or 1
+      // keeps its significant digits (the old Newton clamp stopped at 1e-15).
+      return invertContinuousQuantile(
+        p,
+        {
+          cdf: (x) => betaincClosedScalar(x, alpha, beta_),
+          sf: (x) => betaincClosedScalar(1 - x, beta_, alpha),
+        },
+        'unit',
+        { lo: 0, hi: 1 }
+      );
     },
     mean: alpha / (alpha + beta_),
     variance: (alpha * beta_) / ((alpha + beta_) ** 2 * (alpha + beta_ + 1)),

@@ -1,6 +1,7 @@
 import { isFraction } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
-import { _lgamma, gammaincScalar } from '../../wasm/special/scalars.js';
+import { _lgamma, gammaincScalar, gammaincpScalar } from '../../wasm/special/scalars.js';
+import { invertContinuousQuantile } from './quantile-inversion.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
@@ -125,17 +126,17 @@ export function gammaDist(
       if (p !== p) return NaN;
       if (p <= 0) return 0;
       if (p >= 1) return Infinity;
-      // Bisection
-      let lo = 0;
-      let hi = shape * scale * 20;
-      while (gammaincScalar(shape, hi * rate) < p) hi *= 2;
-      for (let i = 0; i < 100; i++) {
-        const mid = (lo + hi) / 2;
-        if (gammaincScalar(shape, mid * rate) < p) lo = mid;
-        else hi = mid;
-        if (hi - lo < 1e-12) break;
-      }
-      return (lo + hi) / 2;
+      // Bracketed inversion with a relative stopping rule and tail-accurate comparisons (#1592).
+      const guess = Math.max(shape * scale, Number.MIN_VALUE);
+      return invertContinuousQuantile(
+        p,
+        {
+          cdf: (x) => (x <= 0 ? 0 : gammaincScalar(shape, x * rate)),
+          sf: (x) => (x <= 0 ? 1 : gammaincpScalar(shape, x * rate)),
+        },
+        'positive',
+        { lo: 0, hi: guess }
+      );
     },
     mean: shape * scale,
     variance: shape * scale * scale,
