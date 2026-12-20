@@ -1,0 +1,26 @@
+/**
+ * Tier hook shared by the GPU dispatchers: when the WebGL2 tier
+ * (@danielsimonjr/mathts-gpu/webgl) has registered itself on globalThis, it wraps the WebGPU
+ * implementation with the WebGPU -> WebGL2 -> null (CPU) fallback and the tier preference.
+ * Without it the WebGPU implementation runs unchanged.
+ */
+interface TierRegistry {
+  withWebGL2Fallback<A extends unknown[], R>(
+    webgpu: (...args: A) => Promise<R | null>,
+    webgl2: (backend: never, ...args: A) => R | null
+  ): (...args: A) => Promise<R | null>;
+}
+
+/** Run the WebGPU implementation, through the registered WebGL2 tier's fallback when present. */
+export function tierDispatch<A extends unknown[], R>(
+  webgpu: (...args: A) => Promise<R | null>,
+  kernel: 'c' | 'r' | 'f',
+  ...args: A
+): Promise<R | null> {
+  const tier = (globalThis as Record<string, unknown>).wgl2 as
+    (TierRegistry & Record<string, unknown>) | undefined;
+  return (
+    tier?.withWebGL2Fallback(webgpu, tier[kernel] as (backend: never, ...args: A) => R | null) ??
+    webgpu
+  )(...args);
+}
