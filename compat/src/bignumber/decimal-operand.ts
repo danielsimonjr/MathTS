@@ -1,37 +1,9 @@
-import { Decimal } from 'decimal.js';
 import type { runWithConfig } from '@danielsimonjr/mathts-functions';
 import { BigNumber as CompatBigNumber, type CompatDecimalBigNumberCtor } from './bignumber.js';
 import { INSTANCE_PRECISION_GETTER } from './compat-bignumber-instance.js';
 
 /** Configuration accepted by runWithConfig. */
 export type ConfigSlice = Parameters<typeof runWithConfig>[0];
-/** Constructor for a decimal.js fallback class. */
-export type DecimalCtor = typeof Decimal;
-
-/** Decimal fallback classes scoped to the precision and rounding mode of the owner. */
-const decimalClasses = new Map<string, DecimalCtor>();
-
-/** Get the cached Decimal class for the requested precision, rounding mode and exponent bounds. */
-export function decimalClassAt(
-  precision: number,
-  owner: CompatDecimalBigNumberCtor,
-  bounds?: Pick<DecimalCtor, 'minE' | 'maxE'>
-): DecimalCtor {
-  const { rounding = Decimal.ROUND_HALF_UP } = owner as typeof CompatBigNumber;
-  const key = `${precision}/${rounding}` + (bounds ? `/${bounds.minE}/${bounds.maxE}` : '');
-  let cls = decimalClasses.get(key);
-  if (cls === undefined) {
-    cls = Decimal.clone({
-      precision,
-      rounding: rounding as Decimal.Rounding,
-      modulo: Decimal.EUCLID,
-      ...bounds,
-    });
-    decimalClasses.set(key, cls);
-  }
-  return cls;
-}
-
 /** The precision a compat instance BigNumber class carries, or `fallback` for another class. */
 export function precisionOfClass(ctor: unknown, fallback: number): number {
   const getter =

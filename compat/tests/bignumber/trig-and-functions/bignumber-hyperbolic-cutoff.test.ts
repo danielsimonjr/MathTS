@@ -13,9 +13,8 @@ describe('hyperbolic BigNumber cutoff', () => {
     () => ({ precision: 16 }),
     () => BigNumber
   )(() => 'native', {
-    owner: 'operand',
+    method: 'atan',
     nativeAbove: DECIMAL_HYPERBOLIC_LIMIT,
-    run: (_x, Decimal) => new Decimal(0),
   });
 
   it.each([
@@ -37,8 +36,8 @@ describe('hyperbolic BigNumber cutoff', () => {
   ])('compares %s at its full precision', (text) => {
     const reference = oracle.bignumber(text).abs();
     const above = reference.isFinite() && reference.gt(DECIMAL_HYPERBOLIC_LIMIT);
-    expect(String(route(new BigNumber(text)))).toBe(above ? 'native' : '0');
-    expect(String(route(oracle.bignumber(text)))).toBe(above ? 'native' : '0');
+    expect(route(new BigNumber(text)) === 'native').toBe(above);
+    expect(route(oracle.bignumber(text)) === 'native').toBe(above);
   });
 
   it('compares an already native magnitude without formatting the input', () => {
