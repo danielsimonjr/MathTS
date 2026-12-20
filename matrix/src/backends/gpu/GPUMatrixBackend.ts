@@ -81,6 +81,11 @@ export class GPUMatrixBackend implements MatrixBackend {
     return this._available;
   }
 
+  /** Ready once a GPU device is initialized. */
+  isReady(): boolean {
+    return !!this.backend?.isReady;
+  }
+
   /**
    * Initialize the GPU backend
    */

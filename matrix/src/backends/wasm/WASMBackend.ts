@@ -64,6 +64,7 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { scaleDense } from '../../operations/common.js';
 import { detectWasmFeatures, type WasmFeatures } from './detect.js';
+import { getConfig } from '../config.js';
 
 /** The message of the `Error` that an abort of the binary gives through this backend. */
 const AS_ABORT_TEXT = 'AS WASM abort';
@@ -387,7 +388,11 @@ class AsInt32Cache {
  * WASM Backend configuration
  */
 export interface WASMBackendConfig {
-  /** Minimum elements to use WASM (default: 100) */
+  /**
+   * Retained for API stability. Direct `multiply` uses the shared flop gate
+   * (`backends.wasm.operationThresholds.multiply`, rows(A)·cols(A)·cols(B)),
+   * the same gate as `BackendManager.multiply` (#2677).
+   */
   minElements?: number;
   /** Path to WASM file (defaults to the packaged AS artifact, `dist/wasm/mathts-as.wasm`) */
   wasmPath?: string;
@@ -428,6 +433,11 @@ export class WASMBackend implements MatrixBackend {
 
   isAvailable(): boolean {
     return typeof WebAssembly !== 'undefined';
+  }
+
+  /** Ready once the AssemblyScript module is loaded; a failed load leaves it `null`. */
+  isReady(): boolean {
+    return !!this.wasmModule;
   }
 
   async initialize(): Promise<void> {
@@ -528,21 +538,6 @@ export class WASMBackend implements MatrixBackend {
     return guardWasmAborts(instance.exports, AS_ABORT_TEXT) as AsModule;
   }
 
-  /**
-   * WASM is only worth its copy/alloc overhead for compute-dense ops. The 2026-07-01
-   * backend audit (`tools/benchmark/backend-audit`) measured element-wise / transpose
-   * ops 4–6× SLOWER on WASM than JS (memory-bound; the SIMD matmul kernel is the only
-   * clear win, 9–12×). So WASM is reserved for `opKind: 'matmul'`; everything else stays
-   * on JS via each method's existing `jsBackend` fallback.
-   */
-  private shouldUseWasm(
-    elementCount: number,
-    opKind: 'matmul' | 'elementwise' = 'elementwise'
-  ): boolean {
-    if (opKind !== 'matmul') return false;
-    return this.wasmModule !== null && elementCount >= this.config.minElements;
-  }
-
   getFeatures(): WasmFeatures | null {
     return this.features;
   }
@@ -553,8 +548,7 @@ export class WASMBackend implements MatrixBackend {
 
   // Element-wise ops run on JS. The AS element-wise kernels (matrix_add/sub/mul/div/scale/neg,
   // array_abs) were measured 4–6× SLOWER than JS (memory-bound + copy/alloc overhead —
-  // tools/benchmark/backend-audit) and retired via `shouldUseWasm` (returns false for
-  // non-matmul). These delegate to `jsBackend`; the dead WASM branches were removed 2026-07-02.
+  // tools/benchmark/backend-audit) and retired from WASM (only matmul uses the AS kernels). These delegate to `jsBackend`; the dead WASM branches were removed 2026-07-02.
   add(a: DenseMatrix, b: DenseMatrix): DenseMatrix {
     return jsBackend.add(a, b);
   }
@@ -588,9 +582,17 @@ export class WASMBackend implements MatrixBackend {
   // =========================================================================
 
   multiply(a: DenseMatrix, b: DenseMatrix): DenseMatrix {
-    const elementCount = a.rows * a.cols + b.rows * b.cols;
+    // Same metric and threshold as BackendManager.multiply: flops = rows(A)·cols(A)·cols(B)
+    // against the live backends.wasm.operationThresholds.multiply (13,824 by default), or the
+    // WASM element threshold when that table omits it, as the manager does (#2677).
     // matmul is the one op where the SIMD kernel wins (9–12×); opt into WASM explicitly.
-    if (!this.shouldUseWasm(elementCount, 'matmul')) return jsBackend.multiply(a, b);
+    const { wasm } = getConfig().backends;
+    if (
+      !this.isReady() ||
+      a.rows * a.cols * b.cols < (wasm.operationThresholds?.multiply ?? wasm.threshold)
+    ) {
+      return jsBackend.multiply(a, b);
+    }
 
     const mod = this.wasmModule!;
     const aAlloc = writeAsFloat64Array(this.allocCache, mod, a.toFloat64Array());

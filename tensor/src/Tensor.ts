@@ -885,6 +885,12 @@ export class Tensor {
     return new Tensor(resolved, this.data, this.axisLabels);
   }
 
+  /**
+   * Permute the axes (default: reverse the axis order). Returns a zero-copy strided
+   * view that shares `buffer` with this tensor, as `slice` does; `axisLabels`,
+   * when present, are permuted with the axes. Use `contiguous()` or `clone()` for
+   * independent row-major storage.
+   */
   transpose(perm?: ReadonlyArray<number>): Tensor {
     const rank = this.shape.length;
     const p = perm ?? Array.from({ length: rank }, (_, i) => rank - 1 - i);
@@ -903,26 +909,16 @@ export class Tensor {
       seen[axis] = true;
     }
     const outShape = p.map((axis) => this.shape[axis]);
-    const inStrides = Tensor.rowMajorStrides(this.shape);
-    // Input stride seen when stepping along each output axis.
-    const permStrides = p.map((axis) => inStrides[axis]);
-    const src = this.data;
-    const total = src.length;
-    const out = new Float64Array(total);
-    const coords = new Array<number>(rank).fill(0);
-    let inOff = 0;
-    for (let n = 0; n < total; n++) {
-      out[n] = src[inOff];
-      for (let k = rank - 1; k >= 0; k--) {
-        if (++coords[k] < outShape[k]) {
-          inOff += permStrides[k];
-          break;
-        }
-        inOff -= permStrides[k] * (outShape[k] - 1);
-        coords[k] = 0;
-      }
-    }
-    return new Tensor(outShape, out);
+    // A zero-copy strided view, as in NumPy: output axis k reads input axis p[k],
+    // so it takes that axis's stride. The view shares `buffer` with this tensor,
+    // including for a non-contiguous or negatively strided source (#2677).
+    const outStrides = p.map((axis) => this.strides[axis]!);
+    const outLabels =
+      this.axisLabels === undefined ? undefined : p.map((axis) => this.axisLabels![axis]!);
+    return new Tensor(outShape, this.buffer, outLabels, {
+      offset: this.offset,
+      strides: outStrides,
+    });
   }
 
   /**

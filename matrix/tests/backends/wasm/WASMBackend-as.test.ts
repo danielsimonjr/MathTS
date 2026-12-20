@@ -118,14 +118,15 @@ describe('WASMBackend — live AS matmul kernel', () => {
   let wasm: WASMBackend;
 
   beforeAll(async () => {
-    // minElements: 0 forces the WASM matmul path for every size once the module loads.
-    wasm = createWASMBackend({ minElements: 0, wasmPath: asAvailable ? asWasmPath : '' });
+    // The multiply gate is the shared flop threshold (13,824), so the kernel tests
+    // below use 24x24 inputs (13,824 flops) to reach the WASM path.
+    wasm = createWASMBackend({ wasmPath: asAvailable ? asWasmPath : '' });
     if (asAvailable) await wasm.initialize();
   });
 
   it.skipIf(!asAvailable)('loads the AS module and reports features', () => {
     expect(wasm.getFeatures()).not.toBeNull();
-    expect(wasm.getConfig().minElements).toBe(0);
+    expect(wasm.getConfig().minElements).toBe(100);
     const mod = wasm['wasmModule'];
     expect(mod, 'AS module loaded (not the JS fallback)').not.toBeNull();
     expect(typeof mod?.matrix_multiply_simd_ptr).toBe('function');
@@ -135,8 +136,8 @@ describe('WASMBackend — live AS matmul kernel', () => {
   it.skipIf(!asAvailable)(
     'multiply executes matrix_multiply_simd_ptr and matches the JS backend',
     async () => {
-      const a = rand(6, 5);
-      const b = rand(5, 7);
+      const a = rand(24, 24);
+      const b = rand(24, 24);
       const { result, counts } = await countAsCalls(wasm, ['matrix_multiply_simd_ptr'], () =>
         wasm.multiply(a, b)
       );
@@ -151,8 +152,8 @@ describe('WASMBackend — live AS matmul kernel', () => {
       // Repeated same-size matmuls drive the AsAllocCache acquire/release reuse
       // path. (This used to loop `add`, which runs on JS and never touches the
       // cache; matmul is the element-count-gated op that allocates through it.)
-      const a = rand(8, 8);
-      const b = rand(8, 8);
+      const a = rand(24, 24);
+      const b = rand(24, 24);
       const { result, counts } = await countAsCalls(wasm, ['matrix_multiply_simd_ptr'], () => {
         for (let i = 0; i < 50; i++) wasm.multiply(a, b);
         return wasm.multiply(a, b);

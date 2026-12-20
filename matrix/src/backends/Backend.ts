@@ -75,6 +75,13 @@ export interface MatrixBackend {
    */
   initialize(): Promise<void>;
 
+  /**
+   * Whether the backend can execute its accelerated path now. `isAvailable()`
+   * only reports environment support; a WASM backend is ready once its module
+   * is loaded, and a GPU backend once its device is initialized (#2677).
+   */
+  isReady(): boolean;
+
   // =========================================================================
   // Element-wise Operations
   // =========================================================================
