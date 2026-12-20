@@ -1,1 +1,1 @@
-export { createQuantileSeq } from '@danielsimonjr/mathts-statistics-kernels';
+export { createQuantileSeq } from '@danielsimonjr/mathts-statistics/kernels';

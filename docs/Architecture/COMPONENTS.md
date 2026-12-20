@@ -1,7 +1,7 @@
 # MathTS — Component Reference
 
 A TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker acceleration, organized as a Turborepo
-monorepo of 26 public ESM-only packages. This document is the component-level map: what each package is for, its
+monorepo of 24 public ESM-only packages. This document is the component-level map: what each package is for, its
 key exported types, and how the packages depend on one another. For the always-current dependency data see
 the generated `DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the repository does not commit it); for the higher-level narrative see
 [`ARCHITECTURE.md`](./ARCHITECTURE.md).
@@ -34,10 +34,10 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
 │  App / adapters   │  workbook (43) · compat (182) · plot (22)              │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Function graph   │  functions (590)          expression (487)             │
-│                   │  statistics (3)                                        │
+│                   │  statistics (28)                                       │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Domain kernels   │  arithmetic (74) · trigonometry (33) · geometry (39)   │
-│                   │  statistics-kernels (25) · numbers (5)                 │
+│                   │  numbers (5)                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Numeric / accel  │  matrix (107) · tensor (27) · autograd (14) ·          │
 │                   │  parallel (13)                                         │
@@ -300,7 +300,7 @@ special functions. The host imports arithmetic, trigonometry and geometry from t
 ```
 
 Compiles under `strict: true`; ships its `.d.ts` tree via `tsc -p tsconfig.dts.json` (rollup-dts can't bundle
-the graph). Depends on `core`, `matrix`, `parallel`, `expression`, `gpu`, `arithmetic`, `trigonometry`, `geometry` and `statistics-kernels`.
+the graph). Depends on `core`, `matrix`, `parallel`, `expression`, `gpu`, `arithmetic`, `trigonometry`, `geometry` and `statistics`.
 
 Sprint 2R clone-merge batch 4 keeps the public names `mapSlices`, `matrixFromColumns` /
 `matrixFromRows`, factory `max` / `min`, factory and typed `print`, local `Decimal.max` /
@@ -435,17 +435,15 @@ the identity of the typed exports across both entry points.
 `trigonometry`. It owns the native geometry kernels: distances and nearest-neighbour queries, convex
 hulls and tessellations (Delaunay, Voronoi), polygon predicates and mass properties, intersections,
 shapes, and spatial transforms including quaternions (`geometry/src/transforms/quaternion.ts`).
-`functions` and `compat` consume its kernels, and `statistics-kernels` depends on it.
+`functions`, `compat` and the native statistics kernels in `statistics` depend on it.
 
-## Statistics and Statistics Kernels
+## Statistics
 
-`@danielsimonjr/mathts-statistics-kernels` (`packages/statistics-kernels/`, 25 src files) depends on
-`arithmetic`, `core`, `geometry` and `matrix`. It builds the native statistics kernels (sum, mean,
-variance, std, median, mode, quantile methods, partition selection, correlation, cumulative sums,
-extreme values) that `functions` and `statistics` use.
-
-`@danielsimonjr/mathts-statistics` (`statistics/`, 3 src files) depends on `arithmetic`, `core`,
-`functions`, `matrix` and `statistics-kernels`. It is not a thin re-export: it owns the reduction
+`@danielsimonjr/mathts-statistics` (`statistics/`, 28 src files) depends on `arithmetic`, `core`,
+`geometry` and `matrix`, and on `functions` as a peer dependency. It owns the native statistics
+kernels (sum, mean, variance, std, median, mode, quantile methods, partition selection, correlation,
+cumulative sums, extreme values), formerly the separate `@danielsimonjr/mathts-statistics-kernels`
+package, and exports them from `@danielsimonjr/mathts-statistics/kernels`, which `functions` imports. It is not a thin re-export: it owns the reduction
 factories, descriptive measures and selection algorithms, and it also exports distributions and
 inference from `functions`. Its `./internal` entry exposes the MathJS statistics mode that
 `compat/src/statistics/statistics.ts` binds to the instance dispatch registry.
@@ -494,9 +492,8 @@ core
     │     │     └── autograd ── (also → core)
     │     ├── arithmetic ── parallel
     │     └── trigonometry ── geometry ── parallel
-    │             └── statistics-kernels ── arithmetic · geometry
-    │                     └── statistics ── functions
-    ├── functions ── arithmetic · trigonometry · geometry · statistics-kernels
+    │             └── statistics ── arithmetic · geometry  (functions is a peer)
+    ├── functions ── arithmetic · trigonometry · geometry · statistics
     │     │            · matrix · parallel · expression · gpu
     │     ├── signal              (re-exports functions)
     │     ├── plot ── expression ── (also → core)

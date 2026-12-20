@@ -1,1 +1,1 @@
-export { createMin } from '@danielsimonjr/mathts-statistics-kernels';
+export { createMin } from '@danielsimonjr/mathts-statistics/kernels';

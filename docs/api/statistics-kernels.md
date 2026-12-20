@@ -1,18 +1,18 @@
-# @danielsimonjr/mathts-statistics-kernels API Reference
+# @danielsimonjr/mathts-statistics/kernels API Reference
 
-Native statistics kernels used by the functions and statistics packages.
+Native statistics kernels of `@danielsimonjr/mathts-statistics`, used by the functions and statistics packages. These kernels were the separate `@danielsimonjr/mathts-statistics-kernels` package (`packages/statistics-kernels/`) before it was merged into `@danielsimonjr/mathts-statistics`.
 
-statistics-kernels depends on arithmetic, core, geometry and matrix. It builds the native kernels for sums, means, variances, medians, modes, quantiles, partition selection, correlation and cumulative sums. Consumers normally use @danielsimonjr/mathts-statistics or @danielsimonjr/mathts-functions rather than these kernels directly.
+The kernels depend on arithmetic, core, geometry and matrix. They implement the native kernels for sums, means, variances, medians, modes, quantiles, partition selection, correlation and cumulative sums. Consumers normally use @danielsimonjr/mathts-statistics or @danielsimonjr/mathts-functions rather than these kernels directly.
 
-- **Package:** `@danielsimonjr/mathts-statistics-kernels` 0.1.0
-- **Directory:** `packages/statistics-kernels/`
+- **Package:** `@danielsimonjr/mathts-statistics` 0.6.0, subpath `./kernels`
+- **Directory:** `statistics/` (`statistics/src/native.ts`)
 - **Dependencies:** `mathts-arithmetic`, `mathts-core`, `mathts-geometry`, `mathts-matrix`
-- **Entry points:** `.`, `./package.json`
+- **Entry points:** `./kernels`
 
 ## Installation
 
 ```bash
-npm install @danielsimonjr/mathts-statistics-kernels
+npm install @danielsimonjr/mathts-statistics
 ```
 
 ## Exports
@@ -29,5 +29,6 @@ npm install @danielsimonjr/mathts-statistics-kernels
 
 ## See also
 
-- [packages/statistics-kernels/README.md](../../packages/statistics-kernels/README.md) — package README
+- [statistics/README.md](../../statistics/README.md) — package README
+- [statistics.md](./statistics.md) — `@danielsimonjr/mathts-statistics` API reference
 - [API index](./README.md)

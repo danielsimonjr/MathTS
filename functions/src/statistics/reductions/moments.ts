@@ -4,4 +4,4 @@ export {
   moment,
   skewness,
   kurtosis,
-} from '@danielsimonjr/mathts-statistics-kernels';
+} from '@danielsimonjr/mathts-statistics/kernels';

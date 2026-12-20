@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as F from '@danielsimonjr/mathts-functions';
 import * as fac from '@danielsimonjr/mathts-functions/internal/factories';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
-import * as K from '../src/native.js';
+import * as K from '../../src/native.js';
 
 // The public typed reductions send separate scalar arguments to the array form, so the
 // factory kernels' own variadic signatures are called through the internal factories.
