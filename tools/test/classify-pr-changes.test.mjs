@@ -1,4 +1,6 @@
 import { test } from 'node:test';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import {
   isCompatBundleBudgetFollowup,
@@ -260,4 +262,56 @@ test('the docs gates run only for non-code diffs that change test-read Markdown'
   assert.equal(needsDocsGates(['changelog-fragments/x.md']), false);
   assert.equal(needsDocsGates(['.gitignore']), false);
   assert.equal(needsDocsGates(['README.md', 'core/src/index.ts']), false);
+});
+
+
+test('a changed-path list larger than the pipe buffer is read from stdin without EAGAIN', async () => {
+  const script = fileURLToPath(new URL('../ci/classify-pr-changes.mjs', import.meta.url));
+  const docs = [];
+  for (let i = 0; Buffer.byteLength(docs.join('\n')) < 120 * 1024; i++) {
+    docs.push('changelog-fragments/2026-12-20-release-note-' + String(i).padStart(5, '0') + '.md');
+  }
+  const cases = [
+    {
+      paths: docs,
+      expected:
+        'docs_only=true\nnon_code=true\ndocs_gates=false\ncompat_test_only=false\ncompat_source_only=false\n',
+    },
+    {
+      paths: [...docs, 'core/src/index.ts'],
+      expected:
+        'docs_only=false\nnon_code=false\ndocs_gates=false\ncompat_test_only=false\ncompat_source_only=false\n',
+    },
+  ];
+  // The relay writes the whole list to its stdout, a real OS pipe read by the classifier,
+  // the same way the detect-changes action pipes the git diff output into the classifier.
+  // A pipe from the test runner's own child.stdin does not reproduce the EAGAIN that a
+  // filled pipe causes.
+  const relay =
+    "const fs = require('node:fs'); const chunks = []; const buf = Buffer.alloc(65536); " +
+    'let n; while ((n = fs.readSync(0, buf, 0, buf.length, null)) > 0) chunks.push(Buffer.from(buf.subarray(0, n))); ' +
+    'fs.writeSync(1, Buffer.concat(chunks));';
+  for (const { paths, expected } of cases) {
+    const input = paths.join('\n') + '\n';
+    assert.ok(Buffer.byteLength(input) > 100 * 1024, 'payload exceeds 100 KiB');
+    for (let run = 0; run < 20; run++) {
+      const result = await new Promise((resolve, reject) => {
+        const child = spawn('bash', ['-c', 'node -e "$0" | node "$1"', relay, script], {
+          env: { ...process.env, GITHUB_EVENT_NAME: 'pull_request', CHANGED_FILES: '' },
+          stdio: ['pipe', 'pipe', 'pipe'],
+        });
+        let stdout = '';
+        let stderr = '';
+        child.stdout.setEncoding('utf8').on('data', (chunk) => (stdout += chunk));
+        child.stderr.setEncoding('utf8').on('data', (chunk) => (stderr += chunk));
+        child.on('error', reject);
+        child.on('close', (code) => resolve({ code, stdout, stderr }));
+        child.stdin.on('error', () => {});
+        child.stdin.end(input);
+      });
+      assert.equal(result.stderr.includes('EAGAIN'), false, result.stderr);
+      assert.equal(result.code, 0, 'run ' + run + ': ' + result.stderr);
+      assert.equal(result.stdout, expected, 'run ' + run);
+    }
+  }
 });
