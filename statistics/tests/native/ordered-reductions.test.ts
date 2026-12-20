@@ -5,7 +5,7 @@ import {
   orderedSquaredDeviations,
   productNumberLeaves,
   sumNumberLeaves,
-} from '../src/ordered-reductions.js';
+} from '../../src/ordered-reductions.js';
 
 describe('ordered statistics', () => {
   it('uses the first leaf and visits nested arrays in input order', () => {

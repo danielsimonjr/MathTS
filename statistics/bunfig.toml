@@ -4,7 +4,10 @@
 # v8 provider did. Without the ignore pattern, Bun also reports the sibling packages'
 # dist files that the tests load. lcov is the file that Codecov reads.
 coverageReporter = ["text", "lcov"]
-coveragePathIgnorePatterns = ["../**", "dist/**"]
+# The kernel sources below are left out: the kernels are measured by vitest (vitest.kernels.config.ts),
+# the runner that measured them before they moved into this package, and bun test reaches them
+# through src/index.ts without exercising them. tools/test/statistics-coverage.mjs merges both reports.
+coveragePathIgnorePatterns = ["../**", "dist/**", "src/native.ts", "src/corr.ts", "src/cumsum.ts", "src/descriptive-measures/**", "src/extreme.ts", "src/mad.ts", "src/max.ts", "src/mean.ts", "src/median.ts", "src/min.ts", "src/mode.ts", "src/numeric-data.ts", "src/ordered-reductions.ts", "src/partition-select.ts", "src/prod.ts", "src/quantile-numpy-methods.ts", "src/quantileSeq.ts", "src/std.ts", "src/sum-indexed-guard.ts", "src/sum.ts", "src/variance.ts"]
 
 [run]
 # Run this package's scripts on the Bun runtime (see the root bunfig.toml).

@@ -1,1 +1,1 @@
-export { createMean } from '@danielsimonjr/mathts-statistics-kernels';
+export { createMean } from '@danielsimonjr/mathts-statistics/kernels';

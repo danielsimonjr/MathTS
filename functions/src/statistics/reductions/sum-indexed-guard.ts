@@ -1,1 +1,1 @@
-export { rejectMisusedIndexedSum } from '@danielsimonjr/mathts-statistics-kernels';
+export { rejectMisusedIndexedSum } from '@danielsimonjr/mathts-statistics/kernels';

@@ -4,4 +4,4 @@ export {
   sumNumberLeaves,
   productNumberLeaves,
   orderedSquaredDeviations,
-} from '@danielsimonjr/mathts-statistics-kernels';
+} from '@danielsimonjr/mathts-statistics/kernels';

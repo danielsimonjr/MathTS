@@ -1,1 +1,1 @@
-export { createMad } from '@danielsimonjr/mathts-statistics-kernels';
+export { createMad } from '@danielsimonjr/mathts-statistics/kernels';

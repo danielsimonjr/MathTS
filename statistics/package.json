@@ -19,6 +19,11 @@
       "import": "./dist/internal.js",
       "types": "./dist/internal.d.ts",
       "default": "./dist/internal.js"
+    },
+    "./kernels": {
+      "import": "./dist/native.js",
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
     }
   },
   "files": [
@@ -27,16 +32,15 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown src/index.ts src/internal.ts --format esm && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
-    "dev": "tsdown src/index.ts src/internal.ts --format esm --watch --on-success \"tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs\"",
-    "test": "bun test",
+    "build": "node build.mjs",
+    "test": "bun test && vitest run --config vitest.kernels.config.ts",
     "test:watch": "vitest",
-    "test:coverage": "bun test --coverage",
+    "test:coverage": "node ../tools/test/statistics-coverage.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
-    "build:prod": "tsdown src/index.ts src/internal.ts --format esm --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
+    "build:prod": "node build.mjs --prod"
   },
   "tsdown": {
     "fixedExtension": false,
@@ -53,9 +57,8 @@
   "dependencies": {
     "@danielsimonjr/mathts-arithmetic": "^0.2.5",
     "@danielsimonjr/mathts-core": "^0.31.0",
-    "@danielsimonjr/mathts-functions": "^0.90.0",
-    "@danielsimonjr/mathts-matrix": "^0.14.0",
-    "@danielsimonjr/mathts-statistics-kernels": "^0.1.1"
+    "@danielsimonjr/mathts-geometry": "^0.2.0",
+    "@danielsimonjr/mathts-matrix": "^0.14.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
@@ -99,5 +102,8 @@
   "sideEffects": false,
   "engines": {
     "node": ">=22.12"
+  },
+  "peerDependencies": {
+    "@danielsimonjr/mathts-functions": "^0.90.0"
   }
 }
