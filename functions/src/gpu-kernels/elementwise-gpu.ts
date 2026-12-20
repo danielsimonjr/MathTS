@@ -471,12 +471,12 @@ export interface GpuChainOptions extends GPUContextOptions {
  * @param xs  - input samples
  * @returns the f32 results, or `null` to signal "fall back to another tier"
  */
-export function elementwiseChainGpuDispatch(
+export async function elementwiseChainGpuDispatch(
   ops: readonly string[],
   xs: Float64Array | Float32Array,
   options?: GpuChainOptions
 ): Promise<Float32Array | null> {
-  if (!chainGatesOpen(ops, xs.length, options)) return Promise.resolve(null);
+  if (!chainGatesOpen(ops, xs.length, options)) return null;
   return serializeGpu(() => tierDispatch(chainGpuDispatchImpl, 'c', ops, xs, options));
 }
 
@@ -560,14 +560,13 @@ async function chainGpuDispatchImpl(
  * accumulate — it is better-conditioned than the JS loop it replaces, even though
  * it works in f32.
  */
-export function elementwiseChainReduceGpuDispatch(
+export async function elementwiseChainReduceGpuDispatch(
   ops: readonly string[],
   xs: Float64Array | Float32Array,
   reduce: GpuReduceOp,
   options?: GpuChainOptions
 ): Promise<number | null> {
-  if (!chainGatesOpen(ops, xs.length, options) || !GPU_REDUCE_OPS.includes(reduce))
-    return Promise.resolve(null);
+  if (!chainGatesOpen(ops, xs.length, options) || !GPU_REDUCE_OPS.includes(reduce)) return null;
   return serializeGpu(() =>
     tierDispatch(chainReduceGpuDispatchImpl, 'r', ops, xs, reduce, options)
   );

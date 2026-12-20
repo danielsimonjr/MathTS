@@ -66,11 +66,11 @@ function functionsBackend(choice?: GpuBackendChoice): WebGL2Backend | null {
  */
 export function withWebGL2Fallback<A extends unknown[], R>(
   webgpu: (...args: A) => Promise<R | null>,
-  webgl2: (backend: WebGL2Backend, ...args: A) => R | null,
-  choiceOf: (...args: A) => GpuBackendChoice | undefined
+  webgl2: (backend: WebGL2Backend, ...args: A) => R | null
 ): (...args: A) => Promise<R | null> {
   return async (...args: A) => {
-    const choice = choiceOf(...args);
+    // Every functions dispatcher takes its options object last.
+    const choice = args[args.length - 1] as GpuBackendChoice | undefined;
     const prefer = choice?.backend ?? getGpuBackendPreference();
     if (prefer !== 'webgl2' && prefer !== 'cpu') {
       const out = await webgpu(...args);
@@ -85,6 +85,7 @@ export function withWebGL2Fallback<A extends unknown[], R>(
   };
 }
 
+/** Fused element-wise chain on the WebGL2 backend, or null when declined. */
 export function chainOnWebGL2(
   backend: WebGL2Backend,
   ops: readonly string[],
@@ -93,6 +94,7 @@ export function chainOnWebGL2(
   return backend.elementwiseChain(ops, xs);
 }
 
+/** Fused element-wise chain plus reduction on the WebGL2 backend, or null when declined. */
 export function chainReduceOnWebGL2(
   backend: WebGL2Backend,
   ops: readonly string[],
@@ -102,6 +104,7 @@ export function chainReduceOnWebGL2(
   return backend.elementwiseChainReduce(ops, xs, reduce);
 }
 
+/** Stockham FFT on the WebGL2 backend, widened to f64 like the WebGPU result, or null when declined. */
 export function fftOnWebGL2(
   backend: WebGL2Backend,
   real: Float64Array,

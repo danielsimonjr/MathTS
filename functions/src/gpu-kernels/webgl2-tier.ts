@@ -7,22 +7,21 @@
 interface TierRegistry {
   withWebGL2Fallback<A extends unknown[], R>(
     webgpu: (...args: A) => Promise<R | null>,
-    webgl2: (backend: never, ...args: A) => R | null,
-    choiceOf: (...args: A) => { backend?: string } | undefined
+    webgl2: (backend: never, ...args: A) => R | null
   ): (...args: A) => Promise<R | null>;
 }
 
+/** Run the WebGPU implementation, through the registered WebGL2 tier's fallback when present. */
 export function tierDispatch<A extends unknown[], R>(
   webgpu: (...args: A) => Promise<R | null>,
   kernel: 'c' | 'r' | 'f',
   ...args: A
 ): Promise<R | null> {
-  const tier = (globalThis as Record<string, unknown>)['wgl2'] as
+  const tier = (globalThis as Record<string, unknown>).wgl2 as
     (TierRegistry & Record<string, unknown>) | undefined;
   if (!tier) return webgpu(...args);
   return tier.withWebGL2Fallback(
     webgpu,
-    tier[kernel] as (backend: never, ...args: A) => R | null,
-    (...a: A) => a[a.length - 1] as never
+    tier[kernel] as (backend: never, ...args: A) => R | null
   )(...args);
 }
