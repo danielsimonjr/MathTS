@@ -22,11 +22,11 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown ../../statistics/src/native.ts --format esm && tsc -p tsconfig.json && node ../../tools/ensure-js-sourcemaps.mjs",
+    "build": "tsdown src/native.ts --format esm && tsc -p tsconfig.json && node ../../tools/ensure-js-sourcemaps.mjs",
     "build:prod": "bun run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "bun test",
-    "test:coverage": "bun test --coverage"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "tsdown": {
     "fixedExtension": false,

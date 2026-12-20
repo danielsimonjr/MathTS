@@ -100,17 +100,17 @@
     },
     "@danielsimonjr/mathts-statistics-kernels#build": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/statistics/src/**"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": ["dist/**"]
     },
     "@danielsimonjr/mathts-statistics-kernels#build:prod": {
       "dependsOn": ["^build:prod"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/statistics/src/**"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": ["dist/**"]
     },
     "@danielsimonjr/mathts-statistics-kernels#typecheck": {
       "dependsOn": ["^build", "build"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/statistics/src/**"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": []
     }
   }
