@@ -35,6 +35,7 @@ function makeThrowingBackend(type: BackendType): MatrixBackend {
     type,
     isAvailable: () => true,
     initialize: async () => {},
+    isReady: () => true,
     add: boom,
     subtract: boom,
     multiplyElementwise: boom,
@@ -342,12 +343,13 @@ describe('BackendManager — executeWithFallback', () => {
     }
   });
 
-  it('honors a preferred backend that is registered and available', () => {
+  it('honors a preferred backend that is registered and available', async () => {
     // The AS wasm backend is registered in the global registry; when forced and
     // available it is selected even for tiny inputs.
     const mgr = createBackendManager();
+    await mgr.initialize();
     mgr.forceBackend('wasm');
-    if (backendRegistry.has('wasm')) {
+    if (backendRegistry.has('wasm') && backendRegistry.get('wasm')!.isReady()) {
       expect(mgr.selectBackend(1).type).toBe('wasm');
     }
     mgr.destroy();
