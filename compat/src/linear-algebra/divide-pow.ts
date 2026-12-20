@@ -7,7 +7,7 @@
  * and a singular matrix then gives the TypeError of mathjs, which has no `cause`.
  */
 import { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
-import { arraySize } from '@danielsimonjr/mathts-core/internal';
+import { arraySize, isInteger } from '@danielsimonjr/mathts-core/internal';
 import type { runWithConfig } from '@danielsimonjr/mathts-functions';
 import { compatDecimalPow } from '../bignumber/compat-bignumber-trig.js';
 import { compatComplexPow } from '../complex/compat-pow.js';
@@ -210,14 +210,6 @@ interface PowDependencies {
  */
 function compatPlainError(message: string): Error {
   return new Error(message);
-}
-
-/** mathjs `isInteger` of a number (`utils/number.js`). */
-function isInteger(value: unknown): boolean {
-  if (typeof value === 'boolean') {
-    return true;
-  }
-  return isFinite(value as number) ? value === Math.round(value as number) : false;
 }
 
 export const createPow: LinalgFactory = /* #__PURE__ */ factory(

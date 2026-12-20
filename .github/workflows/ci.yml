@@ -436,6 +436,8 @@ jobs:
         run: |
           node --test tools/test/check-cast-budget.test.mjs
           node tools/test/check-cast-budget.mjs
+          node --test tools/test/check-compat-clones.test.mjs
+          node tools/test/check-compat-clones.mjs
           node --test tools/test/check-export-lock.test.mjs
           node tools/test/check-export-lock.mjs
 

@@ -46,6 +46,7 @@ function makeFixture() {
     'check-code-docs.mjs',
     'check-bundle-budget.mjs',
     'check-cast-budget.mjs',
+    'check-compat-clones.mjs',
   ]) {
     writeFileSync(join(root, 'tools', 'test', script), 'process.exit(0);\n');
   }

@@ -11,7 +11,7 @@
  * The matrix classes of the scope are the classes of a compat instance (`instance-symbols.ts`),
  * so a result is a matrix of the same class as `math.matrix(...)` returns.
  */
-import { resize } from '@danielsimonjr/mathts-core/internal';
+import { isInteger, resize } from '@danielsimonjr/mathts-core/internal';
 import * as allFactories from '../factories/all-factories.js';
 import { compatMatrixConstructors } from '../instance/instance-symbols.js';
 import {
@@ -147,11 +147,6 @@ interface NumberLike {
   toNumber(): number;
 }
 
-/** mathjs `isInteger` of a number (`utils/number.js`). */
-function isInteger(value: unknown): boolean {
-  return isFinite(value as number) ? value === Math.round(value as number) : false;
-}
-
 /**
  * mathjs 15.3.0 `identity` (`function/matrix/identity.js`), as the functions of this scope call
  * it: with the size of a square matrix (a number, a BigNumber under `config.number:
@@ -169,7 +164,7 @@ export const createIdentity: LinalgFactory = /* #__PURE__ */ factory(
       // BigNumber constructor with the right precision
       const big = hasFlag(sizeArg, 'isBigNumber');
       const n = big ? (sizeArg as NumberLike).toNumber() : sizeArg;
-      if (!isInteger(n) || (n as number) < 1) {
+      if (!isInteger(n as number) || (n as number) < 1) {
         throw new Error('Parameters in function identity must be positive integers');
       }
       const one = big ? new BigNumber(1) : 1;

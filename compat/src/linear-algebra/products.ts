@@ -16,6 +16,7 @@
  * throws the TypeError above, and rejects Fraction entries. Pinned by
  * `tests/linear-algebra/solvers-and-products/slu-oracle-2669.test.ts`.
  */
+import { isInteger } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { orderedDenseDot, orderedSparseDot } from '@danielsimonjr/mathts-functions/internal/dot';
 import { createKronArrayKernel } from '@danielsimonjr/mathts-functions/internal/kron-arrays';
@@ -179,14 +180,6 @@ interface SluResult {
   p: number[];
   q: number[] | null;
   toString(): string;
-}
-
-/** mathjs `isInteger` of a number (`utils/number.js`). */
-function isInteger(value: unknown): boolean {
-  if (typeof value === 'boolean') {
-    return true;
-  }
-  return isFinite(value as number) ? value === Math.round(value as number) : false;
 }
 
 export const createSlu: LinalgFactory = /* #__PURE__ */ factory(
