@@ -45,6 +45,7 @@
  *
  * @packageDocumentation
  */
+import { tierDispatch } from './webgl2-tier.js';
 
 import {
   getGpuDevice,
@@ -193,6 +194,8 @@ const isPowerOf2 = (n: number): boolean => n > 0 && (n & (n - 1)) === 0;
 
 /** Options for the GPU FFT. `gpu` overrides the process-global `enableGpu()` flag. */
 export interface GpuFftOptions extends GPUContextOptions {
+  /** GPU tier preference: 'auto' (default) = WebGPU -> WebGL2 -> CPU; a named tier never switches GPU tier. */
+  backend?: 'auto' | 'webgpu' | 'webgl2' | 'cpu';
   /** Force the GPU on/off for this call, ignoring the global flag. */
   gpu?: boolean;
 }
@@ -235,7 +238,7 @@ export function fftGpuDispatch(
   if (n < FFT_GPU_MIN_ELEMENTS) return Promise.resolve(null); // below this the GPU is ~1.17x: not worth f32
   if (!isPowerOf2(n)) return Promise.resolve(null); // radix-2 only; the CPU handles chirp-z
 
-  return serializeGpu(() => fftGpuDispatchImpl(real, imag, inverse, options));
+  return serializeGpu(() => tierDispatch(fftGpuDispatchImpl, 'f', real, imag, inverse, options));
 }
 
 async function fftGpuDispatchImpl(

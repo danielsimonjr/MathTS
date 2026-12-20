@@ -267,7 +267,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | `@danielsimonjr/mathts-typed-function` | Symbol-based typed dispatch (forked, survives minification)                                                                                                       |
 | `@danielsimonjr/mathts-core`           | Complex, Fraction, BigNumber types; mathTyped; FunctionRegistry                                                                                                   |
 | `@danielsimonjr/mathts-matrix`         | DenseMatrix, SparseMatrix; JS/WASM/GPU backends; SVD/eig/QR/LU/Cholesky                                                                                           |
-| `@danielsimonjr/mathts-gpu`            | Shared WebGPU foundation — `GPUContext`, `BufferPool`, `detect`, generic `ShaderManager` (no domain kernels)                                                      |
+| `@danielsimonjr/mathts-gpu`            | Shared WebGPU foundation — `GPUContext`, `BufferPool`, `detect`, generic `ShaderManager` (no domain kernels); WebGL2 fallback backend at `./webgl`                |
 | `@danielsimonjr/mathts-tensor`         | Rank-N Float64Array-backed dense Tensor; einsum/contraction                                                                                                       |
 | `@danielsimonjr/mathts-autograd`       | Forward-mode (DualTensor) + reverse-mode (Tape) AD over Tensor                                                                                                    |
 | `@danielsimonjr/mathts-functions`      | 1,429 exports in 27 categories; typed dispatch + `evaluate()` — see `docs/reference/functions.md` / [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/) |
@@ -338,6 +338,14 @@ SHA-384 integrity verification of the AS binary is enforced before instantiation
 `async` and falls back to CPU when no WebGPU adapter is present. WGSL has no
 f64, so these are additive exports — the existing f64 `multiply`/`transpose`
 are unaffected.
+
+### WebGL2 fallback
+
+When WebGPU is unavailable, the GPU tier falls back to **WebGL2**
+(`@danielsimonjr/mathts-gpu/webgl`, GLSL ES 3.00 kernels, f32) before the CPU:
+`WebGPU -> WebGL2 -> CPU`. `resolveGpuBackend()` reports the tier, and
+`setGpuBackendPreference()` forces one. The fallback is active once
+`@danielsimonjr/mathts-gpu/webgl` has been imported. See [docs/backends.md](docs/backends.md).
 
 ---
 

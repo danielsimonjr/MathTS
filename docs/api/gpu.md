@@ -267,3 +267,25 @@ if (ok) {
   const pipeline = shaders.getRegisteredPipeline('myKernel');
 }
 ```
+
+## WebGL2 subpath (`@danielsimonjr/mathts-gpu/webgl`)
+
+| Export                                                     | Description                                                                                                                                                                                                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hasWebGL2()`                                              | `true` when WebGL2 and `EXT_color_buffer_float` (float render targets) are available                                                                                                                                            |
+| `detectWebGL2Capabilities()`                               | `WebGL2Capabilities`: `supported`, `webgl2`, `colorBufferFloat`, `maxTextureSize`, `renderer`, `vendor`                                                                                                                         |
+| `resetWebGL2AvailabilityCache()`                           | Clears the cached probe                                                                                                                                                                                                         |
+| `WebGL2Context`                                            | Context lifecycle (`uninitialized`, `ready`, `unavailable`, `error`, `lost`, `disposed`), float texture/FBO pool, program cache, context-loss/restore events, `dispose()`                                                       |
+| `WebGL2Backend`                                            | Kernels: `add`, `subtract`, `multiplyElementwise`, `divideElementwise`, `scale`, `transpose`, `matmul`, `elementwiseChain`, `elementwiseChainReduce`, `reduce`, `fft`; `WebGL2Backend.create()` returns `null` when unavailable |
+| `getWebGL2Backend()` / `disposeWebGL2Backend()`            | Shared backend singleton                                                                                                                                                                                                        |
+| `resolveGpuBackend({ prefer? })`                           | Resolves `'webgpu'`, `'webgl2'` or `'cpu'`; `auto` walks WebGPU -> WebGL2 -> CPU, a named tier never switches to another GPU tier                                                                                               |
+| `availableGpuBackends()`                                   | Available tiers in fallback order, always ending in `'cpu'`                                                                                                                                                                     |
+| `hasWebGPUAdapter()`                                       | Whether a real WebGPU adapter can be requested                                                                                                                                                                                  |
+| `setGpuBackendPreference(p)` / `getGpuBackendPreference()` | Process-wide preference used by matrix `GPUBackend` and the functions GPU dispatchers                                                                                                                                           |
+| `WEBGL2_ELEMENTWISE_OPS`, `isWebGL2ElementwiseOp()`        | Element-wise ops with a GLSL kernel                                                                                                                                                                                             |
+
+Types: `GpuBackendKind`, `GpuBackendPreference`, `ResolveGpuBackendOptions`,
+`WebGL2Capabilities`, `WebGL2ContextOptions`, `WebGL2ContextStatus`,
+`WebGL2ElementwiseOp`, `WebGL2ReduceOp`, `WebGL2BinaryOp`, `WebGL2FftResult`,
+`FloatTarget`, `FloatTextureFormat`. Errors: `WebGL2ContextLostError`,
+`WebGL2UnsupportedError`.
