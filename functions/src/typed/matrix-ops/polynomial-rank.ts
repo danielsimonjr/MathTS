@@ -3,6 +3,7 @@ import {
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import { cloneRows as cloneMatrix, multiplyRows as matMul, assertSquare } from './helpers.js';
+import { svd } from '@danielsimonjr/mathts-matrix';
 
 type f64 = number;
 type i32 = number;
@@ -74,7 +75,9 @@ export function characteristicPolynomial(AInput: NativeMatrixInput<number[][]>):
  * in all other entries of pivot columns.
  *
  * @param AInput - Matrix (m x n), not modified in place
- * @param tol - Tolerance for zero detection (default 1e-10)
+ * @param tol - Optional absolute tolerance for zero detection in the RREF. When
+ *   omitted, the rank counts singular values above `S.max() * max(m, n) * eps`,
+ *   matching `numpy.linalg.matrix_rank`.
  * @returns RREF matrix (m x n)
  *
  * @example
@@ -148,15 +151,27 @@ export function rowReduce(AInput: NativeMatrixInput<number[][]>, tol: f64 = 1e-1
  * which equals the number of pivot columns.
  *
  * @param AInput - Matrix (m x n)
- * @param tol - Tolerance for zero detection (default 1e-10)
+ * @param tol - Optional absolute tolerance for zero detection in the RREF. When
+ *   omitted, the rank counts singular values above `S.max() * max(m, n) * eps`,
+ *   matching `numpy.linalg.matrix_rank`.
  * @returns Rank (number of linearly independent rows/columns)
  *
  * @example
  * matrixRank([[1,2],[2,4]]) // => 1
  * matrixRank([[1,0],[0,1]]) // => 2
  */
-export function matrixRank(AInput: NativeMatrixInput<number[][]>, tol: f64 = 1e-10): i32 {
+export function matrixRank(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32 {
   const A: number[][] = nativeMatrixRows(AInput);
+  if (tol === undefined) {
+    // NumPy convention: count singular values above S.max() * max(m, n) * eps (#1601).
+    const m = A.length;
+    const cols = m > 0 ? A[0].length : 0;
+    if (m === 0 || cols === 0) return 0;
+    const S = svd(A).S;
+    const sMax = S.reduce((acc, s) => Math.max(acc, Math.abs(s)), 0);
+    const cutoff = sMax * Math.max(m, cols) * Number.EPSILON;
+    return S.filter((s) => s > cutoff).length;
+  }
   const rref = rowReduce(A, tol);
   let r = 0;
   for (let i = 0; i < rref.length; i++) {

@@ -109,7 +109,8 @@ describe('indexCombinations', () => {
 describe('matrixRank edges used by the Jordan walk', () => {
   it('counts a zero matrix as rank 0 and honors the tolerance', () => {
     expect(matrixRank([[0]])).toBe(0);
-    expect(matrixRank([[1e-12]])).toBe(0);
+    // Default tolerance is relative (NumPy matrix_rank), so a nonzero 1e-12 entry counts (#1601).
+    expect(matrixRank([[1e-12]])).toBe(1);
     expect(matrixRank([[1e-12]], 1e-14)).toBe(1);
     expect(
       matrixRank(

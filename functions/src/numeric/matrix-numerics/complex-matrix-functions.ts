@@ -320,6 +320,57 @@ function cIsFinite(M: ComplexMatrix): boolean {
 }
 
 /**
+ * Accept scalar callbacks that take or return plain numbers as well as the
+ * `{ re, im }` contract, e.g. `Math.exp` or MathTS `exp` (#1601).
+ *
+ * A callback written for `{ re, im }` arguments keeps receiving them. When a
+ * real argument makes such a callback fail or return a non-finite/non-numeric
+ * result, the callback is retried with the plain number `z.re`; numeric results
+ * are lifted to `{ re: value, im: 0 }`.
+ */
+function adaptScalarFunction(name: string, fn: ScalarComplexFunction): ScalarComplexFunction {
+  const lift = (r: unknown): ComplexValue | undefined => {
+    if (typeof r === 'number') return { re: r, im: 0 };
+    if (
+      typeof r === 'object' &&
+      r !== null &&
+      typeof (r as ComplexValue).re === 'number' &&
+      typeof (r as ComplexValue).im === 'number'
+    ) {
+      return r as ComplexValue;
+    }
+    return undefined;
+  };
+  return (z: ComplexValue): ComplexValue => {
+    let primary: ComplexValue | undefined;
+    let primaryError: unknown;
+    try {
+      primary = lift((fn as (z: unknown) => unknown)(z));
+    } catch (e) {
+      primaryError = e;
+    }
+    const primaryOk =
+      primary !== undefined && Number.isFinite(primary.re) && Number.isFinite(primary.im);
+    if (primaryOk || z.im !== 0) {
+      if (primary !== undefined) return primary;
+      if (primaryError !== undefined) throw primaryError;
+      throw new TypeError(`${name}: callback must return a number or a { re, im } value`);
+    }
+    // Real argument: retry with a plain number for callbacks such as Math.exp.
+    let fallback: ComplexValue | undefined;
+    try {
+      fallback = lift((fn as (z: unknown) => unknown)(z.re));
+    } catch {
+      fallback = undefined;
+    }
+    if (fallback !== undefined) return fallback;
+    if (primary !== undefined) return primary;
+    if (primaryError !== undefined) throw primaryError;
+    throw new TypeError(`${name}: callback must return a number or a { re, im } value`);
+  };
+}
+
+/**
  * Evaluate the matrix function `f(A)` for a square real matrix `A`, returning
  * a complex matrix `{re, im}`.
  *
@@ -360,6 +411,8 @@ export function funm(
     if (row.length !== n)
       throw notSquareError(`funm: matrix must be square (got ${n}x${row.length})`);
   }
+  f = adaptScalarFunction('funm', f);
+  if (fDerivs) fDerivs = fDerivs.map((d) => adaptScalarFunction('funm', d));
 
   if (isDiagonal(A, n)) {
     const out = cZeros(n);

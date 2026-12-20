@@ -130,8 +130,8 @@ function thomasSolveArray(sub: number[], diag: number[], sup: number[], d: numbe
  * nonzero lower diagonals and `u` nonzero upper diagonals (all other entries
  * are assumed zero, though `A` is passed as a full dense matrix). Only the
  * O(n(l+u)) entries inside the band are touched during elimination and
- * back-substitution. No pivoting is performed — as with {@link thomasSolve},
- * the matrix should be diagonally dominant or otherwise stable without it.
+ * back-substitution, using partial pivoting so a zero or small pivot does not
+ * stop the solve.
  *
  * @example
  * solveBanded(1, 1, [[2, -1, 0], [-1, 2, -1], [0, -1, 2]], [1, 0, 1]) // => [1, 1, 1]
@@ -170,16 +170,26 @@ function solveBandedArray(
   const W = A.map((row) => row.slice());
   const rhs = b.slice();
 
+  // Gaussian elimination with partial pivoting (#1601). Pivoting can fill in up
+  // to `l` extra superdiagonals, so row operations extend to column k + l + u.
   for (let k = 0; k < n - 1; k++) {
-    const pivot = W[k][k];
-    if (pivot === 0)
-      throw new Error(`solveBanded: zero pivot at row ${k} (no pivoting is performed)`);
     const iMax = Math.min(n - 1, k + l);
-    const jMax = Math.min(n - 1, k + u);
+    let pivotRow = k;
+    for (let i = k + 1; i <= iMax; i++) {
+      if (Math.abs(W[i][k]) > Math.abs(W[pivotRow][k])) pivotRow = i;
+    }
+    if (W[pivotRow][k] === 0) throw new Error(`solveBanded: matrix is singular at column ${k}`);
+    if (pivotRow !== k) {
+      [W[k], W[pivotRow]] = [W[pivotRow], W[k]];
+      [rhs[k], rhs[pivotRow]] = [rhs[pivotRow], rhs[k]];
+    }
+    const pivot = W[k][k];
+    const jMax = Math.min(n - 1, k + l + u);
     for (let i = k + 1; i <= iMax; i++) {
       const factor = W[i][k] / pivot;
       if (factor === 0) continue;
-      for (let j = k; j <= jMax; j++) {
+      W[i][k] = 0;
+      for (let j = k + 1; j <= jMax; j++) {
         W[i][j] -= factor * W[k][j];
       }
       rhs[i] -= factor * rhs[k];
@@ -189,12 +199,11 @@ function solveBandedArray(
   const x = new Array<number>(n).fill(0);
   for (let i = n - 1; i >= 0; i--) {
     let sum = rhs[i];
-    const jMax = Math.min(n - 1, i + u);
+    const jMax = Math.min(n - 1, i + l + u);
     for (let j = i + 1; j <= jMax; j++) {
       sum -= W[i][j] * x[j];
     }
-    if (W[i][i] === 0)
-      throw new Error(`solveBanded: zero pivot at row ${i} during back-substitution`);
+    if (W[i][i] === 0) throw new Error(`solveBanded: matrix is singular at row ${i}`);
     x[i] = sum / W[i][i];
   }
   return x;
