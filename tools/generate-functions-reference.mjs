@@ -94,14 +94,36 @@ const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
 
 /**
  * Domain map for functions NOT captured by a `##` section of the reference doc — the
- * gap-closure functions and newer factory extras. Keys must match the doc's `##`
+ * gap-closure functions and newer factory extras — and the explicit home of every export
+ * that the curated text names in more than one `##` section. The prose scan in
+ * `deriveDomains` gives such a name to the first section that mentions it, which depends
+ * on section order and on prose that quotes the name in passing, so each of them is
+ * listed here under the section whose table documents it. Keys must match the doc's `##`
  * headings exactly so they merge into the same domain groups. A new export missing
  * from both the doc and this map surfaces under "Other exports" and fails
  * `docs:functions:check`, so it can't silently land uncategorized.
  */
 const DOMAIN_SUPPLEMENT = {
-  Arithmetic: ['clamp', 'sigmoid'],
+  Arithmetic: [
+    'abs',
+    'ceil',
+    'clamp',
+    'exp',
+    'expm1',
+    'floor',
+    'log',
+    'log10',
+    'log1p',
+    'log2',
+    'multiply',
+    'norm',
+    'pow',
+    'sigmoid',
+    'sqrt',
+  ],
   'Special Functions': [
+    'beta',
+    'betainc',
     'carlsonRC',
     'carlsonRD',
     'carlsonRF',
@@ -109,7 +131,12 @@ const DOMAIN_SUPPLEMENT = {
     'ellipticEIncomplete',
     'ellipticF',
     'ellipticPi',
+    'erfc',
     'erfcScalar',
+    'erfcx',
+    'gamma',
+    'gammainc',
+    'gammaincp',
   ],
   Statistics: [
     'acf',
@@ -129,14 +156,21 @@ const DOMAIN_SUPPLEMENT = {
     'iqr',
     'kendallTau',
     'kendalltau',
-    'kurtosis',
     'kmeans',
+    'kurtosis',
+    'linearRegression',
     'linregress',
     'logsumexp',
     'mahalanobis',
+    'max',
+    'mean',
     'meanCI',
+    'median',
+    'min',
+    'mode',
     'moment',
     'movingAverage',
+    'parallelStatPercentile',
     'pearsonr',
     'proportionCI',
     'ptp',
@@ -146,11 +180,12 @@ const DOMAIN_SUPPLEMENT = {
     'softmax',
     'spearmanr',
     'spectralClustering',
+    'std',
+    'sum',
     'trimmedMean',
+    'variance',
     'variation',
     'zscore',
-    'linearRegression',
-    'parallelStatPercentile',
   ],
   'Probability Distributions': [
     'betaCDF',
@@ -221,23 +256,29 @@ const DOMAIN_SUPPLEMENT = {
     'lfilter',
     'lfilterZi',
     'multiTaperPSD',
+    'parallelFFT',
+    'parallelIFFT',
     'welchPSD',
   ],
   'Linear Algebra': [
     'circulant',
     'companion',
+    'cosm',
+    'det',
     'generalizedEig',
     'laplacianMatrix',
     'logdet',
     'lowRankApprox',
     'matrixExpm',
     'matrixLogm',
+    'matrixPower',
     'matrixSqrtm',
     'norm2',
     'normFro',
-    'rationalNullspace',
     'qz',
+    'rationalNullspace',
     'singularValues',
+    'sinm',
     'toeplitz',
     'tril',
     'triu',
@@ -263,17 +304,19 @@ const DOMAIN_SUPPLEMENT = {
     'casExpand',
     'casFactor',
     'casSimplify',
+    'jacobian',
     'symbolicIntegral',
   ],
   'Numerical Methods': [
+    'GL4ConvergenceError',
     'derivativeAt',
     'gaussLegendre4',
-    'GL4ConvergenceError',
     'gradient',
     'gradientAt',
     'gradientDescent',
     'hessian',
     'levenbergMarquardt',
+    'linsolve',
     'nelderMead',
     'propagateUncertainty',
     'valueAndDerivativeAt',
@@ -281,71 +324,97 @@ const DOMAIN_SUPPLEMENT = {
   'Interpolation & Curve Fitting': ['chebyshevFit', 'legendreFit', 'newtonInterp'],
   'Numerical Integration': ['simpsonF64', 'trapzF64'],
   'Relational & Comparison': ['compareUnits'],
-  'Matrix Construction & Manipulation': ['apply', 'index'],
-  'Type Conversion': ['parseNumberWithConfig'],
-  'Type Checking & Utilities': ['config', 'fuseUnaryChain', 'help', 'validateClosureSource'],
+  'Matrix Construction & Manipulation': ['apply', 'diag', 'index'],
+  'Type Conversion': ['bigint', 'number', 'parseNumberWithConfig', 'string'],
+  'Type Checking & Utilities': [
+    'config',
+    'fuseUnaryChain',
+    'help',
+    'numeric',
+    'validateClosureSource',
+  ],
   'Expression Evaluation': [
-    'physicsScope',
-    'compileScalar',
-    'compileScalarGradient',
-    'fitScalarParameters',
-    'scalarToNode',
-    'nodeToScalar',
-    'simplifyScalar',
-    'scalarToTex',
-    'paretoFront',
-    'scoreFront',
-    'selectFrontModel',
-    'ParetoFrontError',
-    'frontToLatexTable',
-    'frontToJson',
+    'DEFAULT_MUTATION_WEIGHTS',
+    'DimensionInference',
     'FrontJson',
     'FrontJsonNumber',
     'FrontJsonRow',
     'FrontLatexTableOptions',
-    'numericallyEquivalent',
-    'NumericEquivalenceError',
-    'inferScalarDimension',
-    'solveParameterDimensions',
-    'RationalDimension',
-    'DimensionInference',
-    'ParameterDimensionResult',
-    'addNode',
-    'crossoverSubtrees',
-    'DEFAULT_MUTATION_WEIGHTS',
-    'deleteNode',
-    'identityMutation',
-    'insertNode',
-    'mutateConstant',
-    'mutateFeature',
-    'mutateOperator',
     'MUTATE_CONSTANT_NEGATE_PROBABILITY',
-    'randomizeTree',
-    'rotateTree',
-    'simplifyConstants',
-    'swapOperands',
-    'weightedMutation',
     'MutationWeightKey',
+    'NumericEquivalenceError',
+    'ParameterDimensionResult',
+    'ParetoFrontError',
+    'RationalDimension',
     'ScalarMutationContext',
     'ScalarMutationOperator',
-    'searchScalars',
     'ScalarPopulationParallelOptions',
     'ScalarSearchOptions',
     'ScalarSearchProblem',
     'ScalarSearchResult',
     'ScalarSearchStopReason',
     'SearchProgress',
+    'addNode',
+    'compileScalar',
+    'compileScalarGradient',
+    'crossoverSubtrees',
+    'deleteNode',
+    'fitScalarParameters',
+    'frontToJson',
+    'frontToLatexTable',
+    'identityMutation',
+    'inferScalarDimension',
+    'insertNode',
+    'mutateConstant',
+    'mutateFeature',
+    'mutateOperator',
+    'nodeToScalar',
+    'numericallyEquivalent',
+    'paretoFront',
+    'parse',
+    'physicsScope',
+    'randomizeTree',
+    'rotateTree',
+    'scalarToNode',
+    'scalarToTex',
+    'scoreFront',
+    'searchScalars',
+    'selectFrontModel',
+    'simplifyConstants',
+    'simplifyScalar',
+    'solveParameterDimensions',
+    'swapOperands',
+    'weightedMutation',
   ],
   'Parallel Execution Model': [
+    'enableGpu',
     'getComputePool',
     'initializePool',
     'initializeSignal',
     'initializeStatistics',
+    'loadWasm',
     'shouldParallelize',
     'terminatePool',
     'terminateSignal',
     'terminateStatistics',
   ],
+  Trigonometry: [
+    'atan',
+    'atan2',
+    'atanh',
+    'cos',
+    'cosh',
+    'cot',
+    'csc',
+    'sec',
+    'sin',
+    'sinh',
+    'tan',
+    'tanh',
+  ],
+  'Combinatorics & Number Theory': ['gcd'],
+  Algebra: ['expand', 'factor', 'reduce', 'simplify', 'variables'],
+  'Complex Number Utilities': ['conj', 're'],
 };
 
 /**
@@ -353,11 +422,17 @@ const DOMAIN_SUPPLEMENT = {
  * export to the first section whose table/intro (before its `### Details`/`### Background`/
  * `### Examples` prose) lists it. Returns the section order (pedagogical) + name→domain
  * map. Merges DOMAIN_SUPPLEMENT on top so the map covers every export.
+ *
+ * Also returns `ambiguous`: exported names that the curated text names in two or more
+ * sections and that DOMAIN_SUPPLEMENT does not place. Their category would come from
+ * section order alone, so the generator reports them and fails (see `runMain`).
  */
-function deriveDomains(docText, exportSet) {
+export function deriveDomains(docText, exportSet, supplement = DOMAIN_SUPPLEMENT) {
   const curated = docText.split('## Complete export index')[0];
   const order = [];
   const map = new Map();
+  /** @type {Map<string, string[]>} name -> sections that name it, in document order */
+  const claims = new Map();
   let section = null;
   let collecting = false;
   let inCode = false;
@@ -380,14 +455,26 @@ function deriveDomains(docText, exportSet) {
     if (!section || !collecting || l.startsWith('### ')) continue;
     for (const m of l.matchAll(/`([A-Za-z_][A-Za-z0-9_]*)/g)) {
       const nm = m[1];
-      if (exportSet.has(nm) && !map.has(nm)) map.set(nm, section);
+      if (!exportSet.has(nm)) continue;
+      const secs = claims.get(nm);
+      if (!secs) claims.set(nm, [section]);
+      else if (!secs.includes(section)) secs.push(section);
+      if (!map.has(nm)) map.set(nm, section);
     }
   }
-  for (const [cat, names] of Object.entries(DOMAIN_SUPPLEMENT)) {
+  const placed = new Set();
+  for (const [cat, names] of Object.entries(supplement)) {
     if (!order.includes(cat)) order.push(cat);
-    for (const nm of names) if (exportSet.has(nm)) map.set(nm, cat); // supplement overrides prose
+    for (const nm of names) {
+      placed.add(nm);
+      if (exportSet.has(nm)) map.set(nm, cat); // supplement overrides prose
+    }
   }
-  return { order, map };
+  const ambiguous = [...claims]
+    .filter(([nm, secs]) => secs.length > 1 && !placed.has(nm))
+    .map(([nm, secs]) => ({ name: nm, sections: secs, assigned: map.get(nm) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return { order, map, ambiguous };
 }
 
 /** Build the generated BEGIN..END export-index block for one package's module object.
@@ -776,6 +863,20 @@ async function runMain() {
     const domains = t.refDoc
       ? deriveDomains(readFileSync(resolve(REPO, t.refDoc), 'utf8'), new Set(Object.keys(mod)))
       : null;
+    if (domains && domains.ambiguous.length) {
+      console.error(
+        `${t.refDoc}: ${domains.ambiguous.length} export(s) are named in more than one ` +
+          '## section and have no explicit home in DOMAIN_SUPPLEMENT:'
+      );
+      for (const a of domains.ambiguous) {
+        console.error(
+          `  ${a.name}: named in ${a.sections.map((x) => `"${x}"`).join(', ')}; ` +
+            `the index puts it under "${a.assigned}"`
+        );
+      }
+      console.error('Add each name to DOMAIN_SUPPLEMENT in tools/generate-functions-reference.mjs');
+      process.exit(1);
+    }
     const { block, total } = buildIndexBlock(mod, t.pkg, domains);
     const docPaths = [t.refDoc, t.apiDoc].filter(Boolean);
     let mdForHtml = null;

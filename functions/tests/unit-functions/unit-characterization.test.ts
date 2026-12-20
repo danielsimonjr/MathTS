@@ -70,3 +70,18 @@ describe('Unit merge characterization — physical constants', () => {
     expect((speedOfLight as { toString(): string }).toString()).toBe('2.99792458e+8 m / s');
   });
 });
+
+describe('splitUnit — mixed parts', () => {
+  it('splits a length into feet and inches', () => {
+    const parts = (
+      splitUnit as (
+        u: unknown,
+        p: string[]
+      ) => Array<{ formatUnits(): string; toNumeric(u: string): number }>
+    )(unit(78, 'inch'), ['ft', 'inch']);
+    expect(parts.map((p) => p.formatUnits())).toEqual(['ft', 'inch']);
+    // The inch part carries conversion rounding (~4e-15), so compare numerically.
+    expect(parts[0].toNumeric('ft')).toBeCloseTo(6, 12);
+    expect(parts[1].toNumeric('inch')).toBeCloseTo(6, 12);
+  });
+});

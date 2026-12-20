@@ -105,4 +105,9 @@ describe('typed toBest(value)', () => {
   it('refuses non-Unit arguments via typed-function dispatch', () => {
     expect(() => invokeRuntime(toBest, 5)).toThrow();
   });
+
+  it('1500 m → 1.5 km (reference doc example)', () => {
+    const u = toBest(new Unit(1500, 'm')) as UnitInstance;
+    expect(u.toString()).toBe('1.5 km');
+  });
 });

@@ -17,6 +17,9 @@ coverage/
 # Generated
 *.generated.*
 
+# Generated page that embeds raw markdown; formatting would change the embedded text
+docs/reference/functions.html
+
 # Lock files
 package-lock.json
 pnpm-lock.yaml

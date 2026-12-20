@@ -655,14 +655,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 ### Functions by category
 
-**Numerical accuracy — what we guarantee** (7):
+**Numerical accuracy — what we guarantee** (1):
 `fsum` (typed)
-`mean` (typed)
-`norm` (typed)
-`sqrt` (typed)
-`std` (typed)
-`sum` (typed)
-`variance` (typed)
 
 **Arithmetic** (43):
 `abs` (typed)
@@ -682,7 +676,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `expm1` (typed)
 `fix` (typed)
 `floor` (typed)
-`gcd` (typed)
 `invmod` (typed)
 `lcm` (typed)
 `log` (typed)
@@ -690,11 +683,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `log1p` (typed)
 `log2` (typed)
 `matmul` (typed)
-`matrixPower` (typed)
 `matvec` (typed)
 `mod` (typed)
 `multiply` (typed)
 `multiplyScalar` (factories)
+`norm` (typed)
 `nthRoot` (typed)
 `nthRoots` (factories)
 `outer` (typed)
@@ -702,6 +695,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `round` (typed)
 `sigmoid` (numeric)
 `sign` (typed)
+`sqrt` (typed)
 `square` (typed)
 `subtract` (typed)
 `subtractScalar` (factories)
@@ -724,7 +718,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `smallerEq` (typed)
 `unequal` (typed)
 
-**Trigonometry** (29):
+**Trigonometry** (28):
 `acos` (typed)
 `acosh` (typed)
 `acot` (typed)
@@ -745,7 +739,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `csc` (typed)
 `csch` (factories)
 `hypot` (typed)
-`number` (factories)
 `sec` (typed)
 `sech` (factories)
 `sin` (typed)
@@ -755,9 +748,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `toDegrees` (typed)
 `toRadians` (typed)
 
-**Logical & Bitwise** (14):
+**Logical & Bitwise** (12):
 `and` (typed)
-`bigint` (factories)
 `bitAnd` (typed)
 `bitNot` (typed)
 `bitOr` (typed)
@@ -766,12 +758,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `not` (typed)
 `nullish` (typed)
 `or` (typed)
-`re` (typed)
 `rightArithShift` (typed)
 `rightLogShift` (typed)
 `xor` (typed)
 
-**Special Functions** (100):
+**Special Functions** (99):
 `airyAi` (typed)
 `airyBi` (typed)
 `barnesG` (special)
@@ -842,7 +833,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `legendreP` (typed)
 `lerchPhi` (special)
 `lgamma` (typed)
-`loadWasm` (support)
 `logIntegral` (typed)
 `mathieuA` (special)
 `mathieuB` (special)
@@ -873,7 +863,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `workerKernel` (typed)
 `zeta` (factories)
 
-**Combinatorics & Number Theory** (83):
+**Combinatorics & Number Theory** (84):
 `bellNumbers` (typed)
 `bernoulli` (typed)
 `bigOmega` (numbertheory)
@@ -904,6 +894,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `fareySequence` (numbertheory)
 `fibonacci` (typed)
 `frobeniusNumber` (numbertheory)
+`gcd` (typed)
 `grayCode` (numbertheory)
 `harmonicNumber` (typed)
 `hermiteNormalForm` (numbertheory)
@@ -958,7 +949,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (110):
+**Statistics** (114):
 `acf` (statistics)
 `adfuller` (statistics)
 `bootstrapCI` (typed)
@@ -1009,6 +1000,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mahalanobis` (typed)
 `max` (typed)
 `maxSelect` (typed)
+`mean` (typed)
 `meanCI` (typed)
 `median` (factories)
 `medianSelect` (typed)
@@ -1059,9 +1051,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `spearman` (statistics)
 `spearmanr` (statistics)
 `spectralClustering` (ml)
+`std` (typed)
+`sum` (typed)
 `theilSen` (statistics)
 `trimmedMean` (statistics)
 `tTestPower` (statistics)
+`variance` (typed)
 `variation` (statistics)
 `wassersteinDistance` (statistics)
 `weightedMean` (statistics)
@@ -1070,7 +1065,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (91):
+**Probability Distributions** (90):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -1145,7 +1140,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
 `skewNormalPDF` (statistics)
-`string` (factories)
 `studentizedRangeCDF` (statistics)
 `studentizedRangeQuantile` (statistics)
 `studentTCDF` (statistics)
@@ -1163,7 +1157,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `wishartSample` (statistics)
 `zipfPMF` (statistics)
 
-**Linear Algebra** (111):
+**Linear Algebra** (106):
 `bicgstab` (numeric)
 `blockDiag` (composite)
 `care` (numeric)
@@ -1187,14 +1181,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `dare` (numeric)
 `det` (factories)
 `dftMatrix` (composite)
-`diag` (factories)
 `disableGpu` (typed)
 `dlyap` (numeric)
 `eigs` (factories)
 `eigsh` (numeric)
 `elementwiseChainGpuDispatch` (typed)
 `elementwiseChainReduceGpuDispatch` (typed)
-`enableGpu` (typed)
 `expm` (typed)
 `fftGpuDispatch` (typed)
 `fiedlerMatrix` (composite)
@@ -1224,7 +1216,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `laplacianMatrix` (numeric)
 `ldl` (numeric)
 `leslieMatrix` (composite)
-`linsolve` (typed)
 `logdet` (numeric)
 `lowRankApprox` (typed)
 `lsolve` (factories)
@@ -1235,21 +1226,19 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `matrixExpm` (typed)
 `matrixLog` (typed)
 `matrixLogm` (typed)
+`matrixPower` (typed)
 `matrixRank` (typed)
 `matrixSqrtm` (typed)
 `minres` (numeric)
 `norm2` (typed)
 `normFro` (typed)
 `orth` (numeric)
-`parallelFFT` (typed)
-`parallelIFFT` (typed)
 `pascalMatrix` (composite)
 `pinv` (typed)
 `polarDecomposition` (typed)
 `qr` (factories)
 `qz` (numeric)
 `rationalNullspace` (typed)
-`reduce` (typed)
 `resetGpuElementwise` (typed)
 `resetGpuFft` (typed)
 `rotate` (factories)
@@ -1276,11 +1265,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (28):
+**Matrix Construction & Manipulation** (29):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
+`diag` (factories)
 `diff` (factories)
 `filter` (factories)
 `flatten` (factories)
@@ -1328,7 +1318,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isolateRealRoots` (typed)
 `leafCount` (factories)
 `normalForm` (typed)
-`parse` (support)
 `polyadd` (typed)
 `polyder` (typed)
 `polymul` (typed)
@@ -1341,6 +1330,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `powerExpand` (typed)
 `rationalize` (factories)
 `realRoots` (typed)
+`reduce` (typed)
 `resolve` (factories)
 `resultant` (typed)
 `simplify` (factories)
@@ -1453,7 +1443,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `powerfit` (typed)
 `rbfInterpolate` (typed)
 
-**Numerical Methods** (49):
+**Numerical Methods** (50):
 `bfgs` (numeric)
 `cond` (typed)
 `derivativeAt` (scalar)
@@ -1475,6 +1465,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `leastSquares` (typed)
 `levenbergMarquardt` (numeric)
 `linprog` (typed)
+`linsolve` (typed)
 `lsqBounded` (numeric)
 `maximize` (typed)
 `minimize` (typed)
@@ -1504,7 +1495,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `stiffODESolver` (typed)
 `valueAndDerivativeAt` (scalar)
 
-**Signal Processing** (103):
+**Signal Processing** (105):
 `autoCorrelation` (typed)
 `bandpassFilter` (typed)
 `bartlettPSD` (typed)
@@ -1575,8 +1566,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nuttallWindow` (signal)
 `parallelAutoCorr` (typed)
 `parallelConv` (typed)
+`parallelFFT` (typed)
 `parallelFFTMagnitude` (typed)
 `parallelFFTPower` (typed)
+`parallelIFFT` (typed)
 `parallelXCorr` (typed)
 `parzenWindow` (signal)
 `peakWidths` (signal)
@@ -1609,7 +1602,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (83):
+**Geometry** (82):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -1621,7 +1614,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `centroid` (typed)
 `chebyshevDistance` (typed)
 `closestPair` (geometry)
-`conj` (typed)
 `convexHull` (geometry)
 `convexHull2D` (typed)
 `convexHull3D` (typed)
@@ -1786,23 +1778,27 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `unit` (factories)
 `unitToRationalDimension` (scalar)
 
-**Complex Number Utilities** (4):
+**Complex Number Utilities** (6):
 `arg` (typed)
 `complexCos` (numeric)
 `complexSin` (numeric)
+`conj` (typed)
 `im` (typed)
+`re` (typed)
 
-**Type Conversion** (8):
+**Type Conversion** (10):
+`bigint` (factories)
 `bignumber` (factories)
 `boolean` (factories)
 `complex` (factories)
 `fraction` (factories)
 `matrix` (factories)
-`numeric` (factories)
+`number` (factories)
 `parseNumberWithConfig` (factories)
 `sparse` (factories)
+`string` (factories)
 
-**Type Checking & Utilities** (23):
+**Type Checking & Utilities** (24):
 `bin` (typed)
 `chain` (support)
 `clone` (factories)
@@ -1821,13 +1817,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isPositive` (factories)
 `isPrime` (typed)
 `isZero` (factories)
+`numeric` (factories)
 `oct` (typed)
 `print` (typed)
 `runWithConfig` (support)
 `typeOf` (factories)
 `validateClosureSource` (typed)
 
-**Expression Evaluation** (40):
+**Expression Evaluation** (41):
 `addNode` (scalar)
 `compileExpr` (support)
 `compileScalar` (scalar)
@@ -1850,6 +1847,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `NumericEquivalenceError` (scalar)
 `paretoFront` (scalar)
 `ParetoFrontError` (scalar)
+`parse` (support)
 `parser` (support)
 `physicsScope` (support)
 `randomizeTree` (scalar)
@@ -1869,13 +1867,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `swapOperands` (scalar)
 `weightedMutation` (scalar)
 
-**Parallel Execution Model** (10):
+**Parallel Execution Model** (12):
+`enableGpu` (typed)
 `getComputePool` (typed)
 `initializePool` (typed)
 `initializeSignal` (typed)
 `initializeStatistics` (typed)
 `isGpuChainSupported` (typed)
 `isWasmLoaded` (support)
+`loadWasm` (support)
 `shouldParallelize` (typed)
 `terminatePool` (typed)
 `terminateSignal` (typed)

@@ -26,7 +26,7 @@ describe('shapiroWilkTest — scipy-pinned Royston W and p', () => {
   it('W and p for [2,4,4,4,5,5,7,9] match scipy.stats.shapiro', async () => {
     const r = (await shapiroWilkTest([2, 4, 4, 4, 5, 5, 7, 9])) as ShapiroWilkResult;
     expect(r.statistic).toBeCloseTo(0.9166338305870235, 8);
-    expect(r.pValue).toBeCloseTo(0.403149610448198, 6);
+    expect(r.pValue).toBeCloseTo(0.403149610448198, 8);
   });
 
   it('W and p for a 10-point sample match scipy.stats.shapiro', async () => {
@@ -34,7 +34,7 @@ describe('shapiroWilkTest — scipy-pinned Royston W and p', () => {
       1.1, 2.3, 0.5, -0.7, 1.9, 3.2, 0.1, 1.4, 2.8, -1.2,
     ])) as ShapiroWilkResult;
     expect(r.statistic).toBeCloseTo(0.9697916837102326, 8);
-    expect(r.pValue).toBeCloseTo(0.8889070954202427, 6);
+    expect(r.pValue).toBeCloseTo(0.8889070954202427, 8);
   });
 });
 

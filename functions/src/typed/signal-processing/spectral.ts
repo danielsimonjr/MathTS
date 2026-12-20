@@ -204,34 +204,28 @@ export const hilbertTransform = /* @__PURE__ */ unaryVectorTransform(
   (x: number[]): number[] => {
     const samples = toSamples('hilbertTransform', x);
     const n: i32 = samples.length;
-    const N: i32 = nextPowerOf2(n);
 
-    const real = new Float64Array(N);
-    const imag = new Float64Array(N);
-    for (let i: i32 = 0; i < n; i++) real[i] = samples[i];
+    // Length-n DFT (Bluestein for non-power-of-two n), the transform scipy.signal.hilbert
+    // uses. Zero-padding to the next power of two changes the frequency bins, so the
+    // imaginary part of the padded analytic signal is not the Hilbert transform of x.
+    const spectrum = fftExactFloat64(samples, new Float64Array(n), false);
 
-    const spectrum = fftCoreFloat64(real, imag, false);
-
-    // Create analytic signal: multiply positive frequencies by 2, zero negative
-    const hReal = new Float64Array(N);
-    const hImag = new Float64Array(N);
-    hReal[0] = spectrum.real[0];
-    hImag[0] = spectrum.imag[0];
-    if (N > 1) {
-      const half: i32 = N / 2;
-      for (let i: i32 = 1; i < half; i++) {
-        hReal[i] = 2 * spectrum.real[i];
-        hImag[i] = 2 * spectrum.imag[i];
-      }
-      hReal[half] = spectrum.real[half];
-      hImag[half] = spectrum.imag[half];
-      // Negative frequencies are zero
+    // Analytic signal, in place: multiply positive frequencies by 2, keep DC (and the
+    // Nyquist bin when n is even), zero negative frequencies.
+    const { real, imag } = spectrum;
+    for (let i: i32 = 1; i < (n + 1) >> 1; i++) {
+      real[i] *= 2;
+      imag[i] *= 2;
+    }
+    for (let i: i32 = (n >> 1) + 1; i < n; i++) {
+      real[i] = 0;
+      imag[i] = 0;
     }
 
-    const analytic = fftCoreFloat64(hReal, hImag, true);
+    const analytic = fftExactFloat64(real, imag, true);
 
     // Return imaginary part (the Hilbert transform)
-    return Array.from(analytic.imag.slice(0, n));
+    return Array.from(analytic.imag);
   }
 );
 
