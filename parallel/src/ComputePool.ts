@@ -459,7 +459,11 @@ export interface ParallelResult<T> {
 /**
  * Copy the per-call `taskTimeout` of `force` into the worker task options, when it is set.
  */
-function withTaskTimeout(
+function timeoutOnly(force: DispatchOptions | undefined): TaskOptions | undefined {
+  return wt(undefined, force);
+}
+
+function wt(
   task: TaskOptions | undefined,
   force: DispatchOptions | undefined
 ): TaskOptions | undefined {
@@ -653,8 +657,9 @@ export class ComputePool {
    * previously every reduction dispatched to the pool unconditionally, ignoring
    * its threshold.
    */
-  private seqResult<T>(result: T): ParallelResult<T> {
-    return { result, duration: 0, chunks: 1, parallelized: false };
+  private seqResult<T>(result: T, start?: number): ParallelResult<T> {
+    const duration = start === undefined ? 0 : performance.now() - start;
+    return { result, duration, chunks: 1, parallelized: false };
   }
 
   /**
@@ -700,17 +705,11 @@ export class ComputePool {
     b = toInt32Data(options.op, b);
     assertSameLength(options.op, a.length, b.length);
     if (this.shouldParallelize(a.length, options.op, options.force)) {
-      const task = await this.forceTask(a.length, options.op, options.force);
+      const task = await this.ft(a.length, options.op, options.force);
       return toParallelResult(await this.workerPool.bitwiseBinary(a, b, options.op, task));
     }
     const start = performance.now();
-    const result = options.fallback(a, b);
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: 1,
-      parallelized: false,
-    };
+    return this.seqResult(options.fallback(a, b), start);
   }
 
   /**
@@ -731,7 +730,7 @@ export class ComputePool {
     if (typeof b !== 'number') b = toInt32Data(options.op, b);
     if (typeof b !== 'number') assertSameLength(options.op, a.length, b.length);
     if (this.shouldParallelize(a.length, options.op, options.force)) {
-      const task = await this.forceTask(a.length, options.op, options.force);
+      const task = await this.ft(a.length, options.op, options.force);
       const result =
         typeof b === 'number'
           ? await this.workerPool.bitwiseScalar(a, b, options.op, task)
@@ -739,13 +738,7 @@ export class ComputePool {
       return toParallelResult(result);
     }
     const start = performance.now();
-    const result = options.fallback(a, b);
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: 1,
-      parallelized: false,
-    };
+    return this.seqResult(options.fallback(a, b), start);
   }
 
   /**
@@ -776,9 +769,8 @@ export class ComputePool {
       // than NumPy's `np.sum`, and `mean`/`std`/`variance` all inherit it.
       return this.seqResult(pairwiseSum(data));
     }
-    await this.ensureInitializedForParallel(data.length, 'sum', force);
     return toParallelResult(
-      await this.workerPool.sum(data, await this.forceTask(data.length, 'sum', force))
+      await this.workerPool.sum(data, await this.ft(data.length, 'sum', force))
     );
   }
 
@@ -793,9 +785,8 @@ export class ComputePool {
       for (let i = 0; i < data.length; i++) p *= data[i];
       return this.seqResult(p);
     }
-    await this.ensureInitializedForParallel(data.length, 'prod', force);
     return toParallelResult(
-      await this.workerPool.prod(data, await this.forceTask(data.length, 'prod', force))
+      await this.workerPool.prod(data, await this.ft(data.length, 'prod', force))
     );
   }
 
@@ -812,8 +803,7 @@ export class ComputePool {
       op: 'dot',
       force,
       sequential: pairwiseDot,
-      worker: async (x, y) =>
-        this.workerPool.dot(x, y, await this.forceTask(x.length, 'dot', force)),
+      worker: async (x, y) => this.workerPool.dot(x, y, await this.ft(x.length, 'dot', force)),
     });
   }
 
@@ -835,33 +825,28 @@ export class ComputePool {
     const task: TaskOptions = this.shouldParallelize(elementCount, op, force)
       ? { forceParallel: true }
       : { forceSequential: true };
-    return withTaskTimeout(task, force) ?? task;
+    return wt(task, force) ?? task;
   }
 
   /**
    * Task options that carry only the caller's force flags, for methods that already gated
    * in `ComputePool` (the pool then makes the same decision) or that have no per-op threshold.
    */
-  private async forceTask(
+  private async ft(
     elementCount: number,
     op: OpName | undefined,
     force?: DispatchOptions
   ): Promise<TaskOptions | undefined> {
-    return withTaskTimeout(await this.forceFlags(elementCount, op, force), force);
-  }
-
-  private async forceFlags(
-    elementCount: number,
-    op: OpName | undefined,
-    force?: DispatchOptions
-  ): Promise<TaskOptions | undefined> {
-    if (force === undefined) return undefined;
-    if (force.forceSequential) return { forceSequential: true };
-    if (force.forceParallel) {
+    let task: TaskOptions | undefined;
+    if (force?.forceSequential) {
+      task = { forceSequential: true };
+    } else {
       await this.ensureInitializedForParallel(elementCount, op, force);
-      return this.config.enabled ? { forceParallel: true } : { forceSequential: true };
+      if (force?.forceParallel) {
+        task = this.config.enabled ? { forceParallel: true } : { forceSequential: true };
+      }
     }
-    return undefined;
+    return wt(task, force);
   }
 
   /**
@@ -876,8 +861,7 @@ export class ComputePool {
   ): Promise<ParallelResult<R>> {
     this.assertActive();
     const items = toArrayData<T>(op, data);
-    await this.ensureInitializedForParallel(items.length, undefined, force);
-    return toParallelResult(await run(items, await this.forceTask(items.length, undefined, force)));
+    return toParallelResult(await run(items, await this.ft(items.length, undefined, force)));
   }
 
   /**
@@ -971,12 +955,11 @@ export class ComputePool {
       }
       return this.seqResult(out);
     }
-    await this.ensureInitializedForParallel(data.length, 'transpose', force);
     const result = await this.workerPool.transpose(
       data,
       rows,
       cols,
-      await this.forceTask(data.length, 'transpose', force)
+      await this.ft(data.length, 'transpose', force)
     );
     return toParallelResult(result);
   }
@@ -1051,9 +1034,8 @@ export class ComputePool {
     ) {
       return this.seqResult(extrema(data));
     }
-    await this.ensureInitializedForParallel(data.length, 'minMax', force);
     return toParallelResult(
-      await this.workerPool.minMax(data, await this.forceTask(data.length, 'minMax', force))
+      await this.workerPool.minMax(data, await this.ft(data.length, 'minMax', force))
     );
   }
 
@@ -1079,9 +1061,8 @@ export class ComputePool {
       const std = n > 0 ? stdFromSquaredDeviations(data, m2, n) : 0;
       return this.seqResult({ mean, variance, std });
     }
-    await this.ensureInitializedForParallel(data.length, 'variance', force);
     return toParallelResult(
-      await this.workerPool.variance(data, await this.forceTask(data.length, 'variance', force))
+      await this.workerPool.variance(data, await this.ft(data.length, 'variance', force))
     );
   }
 
@@ -1097,9 +1078,8 @@ export class ComputePool {
       // overflow). NumPy has this bug — `np.linalg.norm([1e200]*4)` is `inf`. We don't.
       return this.seqResult(norm2(data));
     }
-    await this.ensureInitializedForParallel(data.length, 'norm', force);
     return toParallelResult(
-      await this.workerPool.norm(data, await this.forceTask(data.length, 'norm', force))
+      await this.workerPool.norm(data, await this.ft(data.length, 'norm', force))
     );
   }
 
@@ -1117,7 +1097,7 @@ export class ComputePool {
       force,
       sequential: scaledDistance,
       worker: async (x, y) =>
-        this.workerPool.distance(x, y, await this.forceTask(x.length, 'distance', force)),
+        this.workerPool.distance(x, y, await this.ft(x.length, 'distance', force)),
     });
   }
 
@@ -1162,13 +1142,12 @@ export class ComputePool {
       }
       return this.seqResult(counts);
     }
-    await this.ensureInitializedForParallel(data.length, 'histogram', force);
     const result = await this.workerPool.histogram(
       data,
       bins,
       min,
       max,
-      await this.forceTask(data.length, 'histogram', force)
+      await this.ft(data.length, 'histogram', force)
     );
     return toParallelResult(result);
   }
@@ -1211,11 +1190,7 @@ export class ComputePool {
   ): Promise<ParallelResult<Float64Array>> {
     this.assertActive();
     data = toFloat64Data('applyKernel', data);
-    const result = await this.workerPool.applyKernel(
-      data,
-      fnSource,
-      withTaskTimeout(undefined, force)
-    );
+    const result = await this.workerPool.applyKernel(data, fnSource, timeoutOnly(force));
     return toParallelResult(result);
   }
 
@@ -1236,12 +1211,7 @@ export class ComputePool {
     this.assertActive();
     a = toFloat64Data('applyKernel2', a);
     b = toFloat64Data('applyKernel2', b);
-    const result = await this.workerPool.applyKernel2(
-      a,
-      b,
-      fnSource,
-      withTaskTimeout(undefined, force)
-    );
+    const result = await this.workerPool.applyKernel2(a, b, fnSource, timeoutOnly(force));
     return toParallelResult(result);
   }
 
@@ -1287,7 +1257,7 @@ export class ComputePool {
         this.workerPool.exec<number>(
           'integrateChunk',
           [fnSource, subA, subB, nodes, weights],
-          withTaskTimeout(undefined, force)
+          timeoutOnly(force)
         )
       );
     }
@@ -1341,7 +1311,7 @@ export class ComputePool {
         this.workerPool.exec<ArrayBuffer>(
           'sampleChunk',
           [distName, params, chunkSeed, chunkCount],
-          withTaskTimeout(undefined, force)
+          timeoutOnly(force)
         )
       );
     }
@@ -1392,7 +1362,7 @@ export class ComputePool {
       frameCount,
       frameLength,
       inverse,
-      withTaskTimeout(undefined, force)
+      timeoutOnly(force)
     );
     return toParallelResult(result);
   }
@@ -1417,22 +1387,17 @@ export class ComputePool {
     // `distanceMatrix` does not start the workers itself: it runs on the workers only when the
     // pool is already running. `forceParallel` starts an idle pool, as on the other methods.
     let task: TaskOptions;
-    if (force?.forceSequential) {
-      task = { forceSequential: true };
-    } else if (force?.forceParallel) {
-      await this.ensureInitializedForParallel(resultSize, 'distanceMatrix', force);
-      task = this.config.enabled ? { forceParallel: true } : { forceSequential: true };
-    } else if (this.isReady() && this.shouldParallelize(resultSize, 'distanceMatrix')) {
-      task = { forceParallel: true };
+    if (force?.forceSequential || force?.forceParallel) {
+      task = (await this.ft(resultSize, 'distanceMatrix', force))!;
     } else {
-      task = { forceSequential: true };
+      task = wt(
+        this.isReady() && this.shouldParallelize(resultSize, 'distanceMatrix')
+          ? { forceParallel: true }
+          : { forceSequential: true },
+        force
+      )!;
     }
-    const result = await this.workerPool.distanceMatrix(
-      points,
-      n,
-      dim,
-      withTaskTimeout(task, force)
-    );
+    const result = await this.workerPool.distanceMatrix(points, n, dim, task);
     return toParallelResult(result);
   }
 
@@ -1534,13 +1499,12 @@ export class ComputePool {
       }
       return this.seqResult(out);
     }
-    await this.ensureInitializedForParallel(matrix.length, 'matvec', force);
     const result = await this.workerPool.matvec(
       matrix,
       rows,
       cols,
       vector,
-      await this.forceTask(matrix.length, 'matvec', force)
+      await this.ft(matrix.length, 'matvec', force)
     );
     return toParallelResult(result);
   }
@@ -1563,11 +1527,10 @@ export class ComputePool {
       }
       return this.seqResult(out);
     }
-    await this.ensureInitializedForParallel(a.length * b.length, 'outer', force);
     const result = await this.workerPool.outer(
       a,
       b,
-      await this.forceTask(a.length * b.length, 'outer', force)
+      await this.ft(a.length * b.length, 'outer', force)
     );
     return toParallelResult(result);
   }
@@ -1682,12 +1645,7 @@ export class ComputePool {
     for (let i = 0; i < a.length; i++) {
       result[i] = a[i] ** b[i];
     }
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: 1,
-      parallelized: false,
-    };
+    return this.seqResult(result, start);
   }
 
   /**
@@ -1710,12 +1668,7 @@ export class ComputePool {
     for (let i = 0; i < data.length; i++) {
       result[i] = Math.sign(data[i]);
     }
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: 1,
-      parallelized: false,
-    };
+    return this.seqResult(result, start);
   }
 
   /**
@@ -1828,7 +1781,7 @@ export class ComputePool {
               outStart,
               outEnd,
             ],
-            withTaskTimeout(undefined, force)
+            timeoutOnly(force)
           )
         )
       );
@@ -1855,12 +1808,7 @@ export class ComputePool {
         ? new Float64Array(0)
         : tensordotRange(a, aShape, b, bShape, axesA, axesB, resultShape, 0, resultSize);
 
-    return {
-      result: { data, shape: resultShape },
-      duration: performance.now() - start,
-      chunks: 1,
-      parallelized: false,
-    };
+    return this.seqResult({ data, shape: resultShape }, start);
   }
 
   /**
@@ -1869,11 +1817,7 @@ export class ComputePool {
    * forceParallel and sequential becomes forceSequential for the backing method. An explicit
    * force flag, and the per-call taskTimeout, pass through unchanged.
    */
-  private derivedForce(
-    data: Float64Array,
-    op: OpName,
-    force?: DispatchOptions
-  ): DispatchOptions | undefined {
+  private df(data: Float64Array, op: OpName, force?: DispatchOptions): DispatchOptions | undefined {
     if (force?.forceSequential || force?.forceParallel) return force;
     const length = (data as { length?: unknown } | null)?.length;
     const count = typeof length === 'number' ? length : 0;
@@ -1886,7 +1830,7 @@ export class ComputePool {
    * Compute mean in parallel (uses variance internally)
    */
   async mean(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>> {
-    const result = await this.variance(data, this.derivedForce(data, 'mean', force));
+    const result = await this.variance(data, this.df(data, 'mean', force));
     return {
       ...result,
       result: result.result.mean,
@@ -1897,7 +1841,7 @@ export class ComputePool {
    * Compute standard deviation in parallel
    */
   async std(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>> {
-    const result = await this.variance(data, this.derivedForce(data, 'std', force));
+    const result = await this.variance(data, this.df(data, 'std', force));
     return {
       ...result,
       result: result.result.std,
@@ -1908,7 +1852,7 @@ export class ComputePool {
    * Find minimum value in parallel
    */
   async min(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>> {
-    const result = await this.minMax(data, this.derivedForce(data, 'min', force));
+    const result = await this.minMax(data, this.df(data, 'min', force));
     return {
       ...result,
       result: result.result.min,
@@ -1919,7 +1863,7 @@ export class ComputePool {
    * Find maximum value in parallel
    */
   async max(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>> {
-    const result = await this.minMax(data, this.derivedForce(data, 'max', force));
+    const result = await this.minMax(data, this.df(data, 'max', force));
     return {
       ...result,
       result: result.result.max,
@@ -1977,17 +1921,11 @@ export class ComputePool {
     a = toInt32Data('bitNot', a);
     if (this.shouldParallelize(a.length, 'bitNot', force)) {
       return toParallelResult(
-        await this.workerPool.bitwiseNot(a, await this.forceTask(a.length, 'bitNot', force))
+        await this.workerPool.bitwiseNot(a, await this.ft(a.length, 'bitNot', force))
       );
     }
     const start = performance.now();
-    const result = bitNotOp(a);
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: 1,
-      parallelized: false,
-    };
+    return this.seqResult(bitNotOp(a), start);
   }
 
   /**

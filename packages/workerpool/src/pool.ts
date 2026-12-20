@@ -832,18 +832,6 @@ export class MathWorkerPool {
    * with only the transfer list, so a per-call `taskTimeout` was dropped and every chunk ran
    * under the pool default.
    */
-  private taskExecOptions(
-    options: TaskOptions | undefined,
-    transfer?: NonNullable<ExecOptions['transfer']>
-  ): TaskOptions | undefined {
-    const taskTimeout = options?.taskTimeout;
-    if (transfer === undefined && taskTimeout === undefined) return undefined;
-    const out: TaskOptions = {};
-    if (transfer !== undefined) out.transfer = transfer;
-    if (taskTimeout !== undefined) out.taskTimeout = taskTimeout;
-    return out;
-  }
-
   private async _timedExec<T>(
     target: string,
     params: unknown[],
@@ -884,6 +872,13 @@ export class MathWorkerPool {
     );
   }
 
+  private xo(
+    o: TaskOptions | undefined,
+    transfer?: NonNullable<ExecOptions['transfer']>
+  ): TaskOptions | undefined {
+    return transfer === undefined ? o : { ...o, transfer };
+  }
+
   /**
    * Execute a function directly (for simple parallelization)
    */
@@ -909,11 +904,7 @@ export class MathWorkerPool {
       chunks: () => this.chunkFloat64Array(data, options),
       // The chunk is a slice this method owns, so its buffer moves to the worker uncopied.
       send: (chunk) =>
-        this.exec<P>(
-          spec.task,
-          [chunk.buffer, 0, chunk.length],
-          this.taskExecOptions(options, [chunk.buffer])
-        ),
+        this.exec<P>(spec.task, [chunk.buffer, 0, chunk.length], this.xo(options, [chunk.buffer])),
       combine: spec.reducePartials,
     });
   }
@@ -983,7 +974,7 @@ export class MathWorkerPool {
         this.exec<number>(
           'dotChunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length],
-          this.taskExecOptions(options, [chunkA.buffer, chunkB.buffer])
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1049,7 +1040,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'elementwiseChunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length, op],
-          this.taskExecOptions(options, [chunkA.buffer, chunkB.buffer])
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1098,7 +1089,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'scaleChunk',
           [chunk.buffer, 0, chunk.length, scalar],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -1181,7 +1172,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'bitwiseChunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length, op],
-          this.taskExecOptions(options, [chunkA.buffer, chunkB.buffer])
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1251,7 +1242,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'bitwiseScalarChunk',
           [chunk.buffer, 0, chunk.length, scalar, op],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -1296,7 +1287,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'bitwiseNotChunk',
           [chunk.buffer, 0, chunk.length],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -1369,7 +1360,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'matmulRows',
           [aBlock.buffer, bBuffer, rowEnd - rowStart, aCols, bCols, 0, rowEnd - rowStart],
-          this.taskExecOptions(options, [aBlock.buffer])
+          this.xo(options, [aBlock.buffer])
         )
       );
     }
@@ -1442,7 +1433,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'transposeRows',
           [block.buffer, rows, cols, 0, rowEnd - rowStart],
-          this.taskExecOptions(options, [block.buffer])
+          this.xo(options, [block.buffer])
         )
       );
     }
@@ -1513,7 +1504,7 @@ export class MathWorkerPool {
         return this.exec<{ min: number; max: number; minIdx: number; maxIdx: number }>(
           'minMaxChunk',
           [chunk.buffer, 0, chunk.length],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         ).then((result) => ({
           ...result,
           minIdx: result.minIdx + base,
@@ -1561,7 +1552,7 @@ export class MathWorkerPool {
         this.exec<{ count: number; mean: number; m2: number }>(
           'varianceChunk',
           [chunk.buffer, 0, chunk.length],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -1640,7 +1631,7 @@ export class MathWorkerPool {
         this.exec<[number, number]>(
           'distanceChunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length],
-          this.taskExecOptions(options, [chunkA.buffer, chunkB.buffer])
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1687,7 +1678,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'unaryChunk',
           [chunk.buffer, 0, chunk.length, fn],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -1742,7 +1733,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'applyKernelChunk',
           [chunk.buffer, 0, chunk.length, fnSource],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -1801,7 +1792,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'applyKernel2Chunk',
           [chunkA.buffer, chunkB.buffer, 0, chunkA.length, fnSource],
-          this.taskExecOptions(options, [chunkA.buffer, chunkB.buffer])
+          this.xo(options, [chunkA.buffer, chunkB.buffer])
         )
       )
     );
@@ -1892,7 +1883,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'fftBatchChunk',
           [realChunk.buffer, imagChunk.buffer, groupFrames, frameLength, inverse],
-          this.taskExecOptions(options, [realChunk.buffer, imagChunk.buffer])
+          this.xo(options, [realChunk.buffer, imagChunk.buffer])
         ).then((buffer) => ({ buffer, frameStart, groupFrames }))
       );
     }
@@ -1974,7 +1965,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'distanceMatrixRowsChunk',
           [pointsBuffer, n, dim, rowStart, rowEnd],
-          this.taskExecOptions(options)
+          this.xo(options)
         )
       );
     }
@@ -2058,7 +2049,7 @@ export class MathWorkerPool {
         this.exec<number[]>(
           'histogramChunk',
           [chunk.buffer, 0, chunk.length, actualMin, actualMax, bins],
-          this.taskExecOptions(options, [chunk.buffer])
+          this.xo(options, [chunk.buffer])
         )
       )
     );
@@ -2135,7 +2126,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'matvecRows',
           [block.buffer, vectorBuffer, rowEnd - rowStart, cols, 0, rowEnd - rowStart],
-          this.taskExecOptions(options, [block.buffer])
+          this.xo(options, [block.buffer])
         )
       );
     }
@@ -2203,7 +2194,7 @@ export class MathWorkerPool {
         this.exec<ArrayBuffer>(
           'outerProductRows',
           [block.buffer, bBuffer, rowEnd - rowStart, b.length, 0, rowEnd - rowStart],
-          this.taskExecOptions(options, [block.buffer])
+          this.xo(options, [block.buffer])
         )
       );
     }
@@ -2258,7 +2249,7 @@ export class MathWorkerPool {
         this.exec<{ found: boolean; value?: T; index?: number }>(
           'findChunk',
           [chunk, predicate.toString(), idx * chunkSize],
-          this.taskExecOptions(options)
+          this.xo(options)
         )
       )
     );
@@ -2297,8 +2288,7 @@ export class MathWorkerPool {
     return this.runParallel(data.length, options, {
       sequential: () => [...data].sort(compare),
       chunks: () => this.chunkArray(data, this.workerChunkSize(data.length, options)),
-      send: (chunk) =>
-        this.exec<T[]>('sortChunk', [chunk, compare?.toString()], this.taskExecOptions(options)),
+      send: (chunk) => this.exec<T[]>('sortChunk', [chunk, compare?.toString()], this.xo(options)),
       combine: (parts) => this.kWayMerge(parts, compare),
     });
   }
@@ -2386,7 +2376,7 @@ export class MathWorkerPool {
     return this.runParallel(data.length, options, {
       sequential,
       chunks: () => this.chunkArray(data, this.workerChunkSize(data.length, options)),
-      send: (chunk) => this.exec<R[]>(method, [chunk, fnString], this.taskExecOptions(options)),
+      send: (chunk) => this.exec<R[]>(method, [chunk, fnString], this.xo(options)),
       combine: (parts) => parts.flat(),
     });
   }
@@ -2417,8 +2407,7 @@ export class MathWorkerPool {
     return this.runParallel(data.length, options, {
       sequential: () => data.reduce(fn, initial),
       chunks: () => this.chunkArray(data, this.workerChunkSize(data.length, options)),
-      send: (chunk) =>
-        this.exec<R>('reduceChunk', [chunk, fnString, initial], this.taskExecOptions(options)),
+      send: (chunk) => this.exec<R>('reduceChunk', [chunk, fnString, initial], this.xo(options)),
       combine: (parts) => parts.reduce((acc, partial) => fn(acc, partial as unknown as T), initial),
     });
   }
