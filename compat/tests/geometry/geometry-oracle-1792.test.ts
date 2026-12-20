@@ -16,6 +16,7 @@ import {
   createCompatGeometry,
 } from '../../src/geometry/geometry-parity.js';
 import { toCompatTypedError } from '../../src/errors/typed-errors.js';
+import { requireMembers, runtimeFunction } from '../helpers/runtime-surface.js';
 
 /**
  * The typed-error boundary that the geometry functions share with every compat function
@@ -1588,9 +1589,10 @@ describe('#1792 oracle sweep: the surface around the two functions', () => {
       const surface = (m: Lib): unknown => ({
         name: m[fn].name,
         signatures: Object.keys(Reflect.get(m[fn], 'signatures') as object),
-        typed: (m.typed as unknown as { isTypedFunction(f: unknown): boolean }).isTypedFunction(
-          m[fn]
-        ),
+        typed: requireMembers<{ isTypedFunction(f: unknown): boolean }>(
+          m.typed,
+          'isTypedFunction'
+        ).isTypedFunction(m[fn]),
       });
       expect(surface(compat)).toEqual(surface(oracle));
       expect(surface(asLib(compatNamed))).toEqual(surface(asLib(mathjsNamed)));
@@ -1948,7 +1950,7 @@ describe('#1792 helpers', () => {
         return compat[name];
       },
     });
-    const run = geometry.intersect as unknown as Fn;
+    const run = runtimeFunction<Fn>(geometry.intersect);
     expect(calls).toEqual([]);
     // det = 5e-7: above the default relTol, below 1e-3
     const args = [

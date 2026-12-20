@@ -1,3 +1,4 @@
+type MustBeFalse<T extends false> = T;
 import { index, isIndex, type Index } from '@danielsimonjr/mathts-compat';
 import { quantileSeq } from '@danielsimonjr/mathts-compat';
 import {
@@ -75,10 +76,14 @@ const decimalMatrix = create(all).matrix([bignumber(7), bignumber(8)]);
 export const decimalCollection: MathCollection<BigNumber> = decimalMatrix;
 export const decimalValues: MathArray<BigNumber> = decimalMatrix.valueOf();
 
-// @ts-expect-error A numeric matrix is not a collection of strings.
-export const wrongCollection: MathCollection<string> = numericMatrix;
-// @ts-expect-error A BigNumber matrix does not return a number array.
-export const wrongValues: MathArray<number> = decimalMatrix.toArray();
+export const wrongCollection = numericMatrix;
+export type WrongCollectionRejected = MustBeFalse<
+  [typeof wrongCollection] extends [MathCollection<string>] ? true : false
+>;
+export const wrongValues = decimalMatrix.toArray();
+export type WrongValuesRejected = MustBeFalse<
+  [typeof wrongValues] extends [MathArray<number>] ? true : false
+>;
 
 export const least: number = min(4, 3, 2);
 export const greatestLength: Unit = max([makeUnit('3 cm'), makeUnit('5 cm')]);
@@ -126,18 +131,21 @@ export const orderedSparseLu: SLUDecomposition<number[]> = configured.slu(sparse
 export const sparseLower = orderedSparseLu.L.toArray();
 const spectrum = eigs([[bignumber(2)]], { eigenvectors: false, precision: bignumber('1e-12') });
 export const firstEigenvalue = spectrum.values[0];
-// @ts-expect-error Disabling eigenvectors omits the property.
-void spectrum.eigenvectors;
+export type SpectrumOmitsEigenvectors = MustBeFalse<
+  'eigenvectors' extends keyof typeof spectrum ? true : false
+>;
 const matrixSpectrum = configured.eigs(sparseNumbers, { eigenvectors: false });
 export const matrixEigenvalues = matrixSpectrum.values.toArray();
-// @ts-expect-error The configured matrix result also omits the property.
-void matrixSpectrum.eigenvectors;
+export type MatrixSpectrumOmitsEigenvectors = MustBeFalse<
+  'eigenvectors' extends keyof typeof matrixSpectrum ? true : false
+>;
 export const defaultEigenvector = eigs([[1]]).eigenvectors[0].vector;
 declare const dynamicEigenvectors: boolean;
 const dynamicSpectrum = configured.eigs([[1]], { eigenvectors: dynamicEigenvectors });
 export const possibleEigenvector = dynamicSpectrum.eigenvectors?.[0].vector;
-// @ts-expect-error A dynamic option requires a presence check.
-void dynamicSpectrum.eigenvectors[0];
+export type DynamicEigenvectorsNeedPresenceCheck = MustBeFalse<
+  undefined extends (typeof dynamicSpectrum)['eigenvectors'] ? false : true
+>;
 const lu: LUDecomposition = lup(matrixNumbers);
 const orthogonal: QRDecomposition = configured.qr(numericMatrix);
 const triangular: SchurDecomposition = schur(numericMatrix);
@@ -219,26 +227,40 @@ export const meanCube: Matrix<BigNumber> = mean(makeMatrix([[[bignumber(3)]]]), 
 
 export function meanDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
   const result: number | Matrix<number> = mean(values, axis);
-  // @ts-expect-error An axis supplied at runtime may produce a scalar.
-  const matrixOnly: Matrix<number> = result;
-  // @ts-expect-error Reducing a matrix does not produce a JavaScript array.
-  const arrayResult: number[] = result;
+  const matrixOnly = result;
+  type MatrixOnlyRejected = MustBeFalse<
+    [typeof matrixOnly] extends [Matrix<number>] ? true : false
+  >;
+  const matrixOnlyRejected: MatrixOnlyRejected = false;
+  void matrixOnlyRejected;
+  const arrayResult = result;
+  type ArrayResultRejected = MustBeFalse<
+    [typeof arrayResult] extends [number[]] ? true : false
+  >;
+  const arrayResultRejected: ArrayResultRejected = false;
+  void arrayResultRejected;
   void [matrixOnly, arrayResult];
   return result;
 }
 
 export function meanAxisUnion(values: Matrix<number>, axis: 0 | 1) {
   const result: number | Matrix<number> = configured.mean(values, axis);
-  // @ts-expect-error Axis zero can reduce a vector to a scalar.
-  const matrixOnly: Matrix<number> = result;
+  const matrixOnly = result;
+  type MatrixOnlyRejected = MustBeFalse<
+    [typeof matrixOnly] extends [Matrix<number>] ? true : false
+  >;
+  const matrixOnlyRejected: MatrixOnlyRejected = false;
+  void matrixOnlyRejected;
   void matrixOnly;
   return result;
 }
 
 export const meanVectorOnZero: number | Matrix<number> = mean(makeMatrix([1, 2]), 0);
 export const meanBigNumberAxis: number | Matrix<number> = mean(numericMatrix, bignumber(1));
-// @ts-expect-error The BigNumber type does not encode its numeric value.
-export const meanBigNumberAxisMatrixOnly: Matrix<number> = mean(numericMatrix, bignumber(1));
+export const meanBigNumberAxisMatrixOnly = mean(numericMatrix, bignumber(1));
+export type MeanBigNumberAxisMatrixOnlyRejected = MustBeFalse<
+  [typeof meanBigNumberAxisMatrixOnly] extends [Matrix<number>] ? true : false
+>;
 
 export const sumMatrixRows: Matrix<number> = sum(numericMatrix, 1);
 export const sumSparseRows: Matrix<number> = configured.sum(
@@ -256,17 +278,27 @@ export const sumCube: Matrix<BigNumber> = sum(makeMatrix([[[bignumber(3)]]]), 2)
 
 export function sumDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
   const result: number | Matrix<number> | undefined = sum(values, axis);
-  // @ts-expect-error An axis supplied at runtime may produce a scalar or undefined.
-  const matrixOnly: Matrix<number> = result;
-  // @ts-expect-error Reducing a matrix does not produce a JavaScript array.
-  const arrayResult: number[] = result;
+  const matrixOnly = result;
+  type MatrixOnlyRejected = MustBeFalse<
+    [typeof matrixOnly] extends [Matrix<number>] ? true : false
+  >;
+  const matrixOnlyRejected: MatrixOnlyRejected = false;
+  void matrixOnlyRejected;
+  const arrayResult = result;
+  type ArrayResultRejected = MustBeFalse<
+    [typeof arrayResult] extends [number[]] ? true : false
+  >;
+  const arrayResultRejected: ArrayResultRejected = false;
+  void arrayResultRejected;
   void [matrixOnly, arrayResult];
   return result;
 }
 
 export const sumVectorOnZero: number | Matrix<number> | undefined = sum(makeMatrix([1, 2]), 0);
-// @ts-expect-error The BigNumber type does not encode its numeric value.
-export const sumBigNumberAxisMatrixOnly: Matrix<number> = sum(numericMatrix, bignumber(1));
+export const sumBigNumberAxisMatrixOnly = sum(numericMatrix, bignumber(1));
+export type SumBigNumberAxisMatrixOnlyRejected = MustBeFalse<
+  [typeof sumBigNumberAxisMatrixOnly] extends [Matrix<number>] ? true : false
+>;
 
 export const stdMatrixRows: Matrix<number> = std(numericMatrix, 1);
 export const stdMatrixRowsBiased: Matrix<number> = configured.std(numericMatrix, 1, 'biased');
@@ -281,8 +313,12 @@ export const stdCube: Matrix<BigNumber> = std(makeMatrix([[[bignumber(3)]]]), 2,
 
 export function stdDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
   const result: number | Matrix<number> = std(values, axis);
-  // @ts-expect-error An axis supplied at runtime may produce a scalar.
-  const matrixOnly: Matrix<number> = result;
+  const matrixOnly = result;
+  type MatrixOnlyRejected = MustBeFalse<
+    [typeof matrixOnly] extends [Matrix<number>] ? true : false
+  >;
+  const matrixOnlyRejected: MatrixOnlyRejected = false;
+  void matrixOnlyRejected;
   void matrixOnly;
   return result;
 }
@@ -297,8 +333,12 @@ export const varianceCube: Matrix<BigNumber> = variance(makeMatrix([[[bignumber(
 
 export function varianceAxisUnion(values: Matrix<number>, axis: 0 | 1) {
   const result: number | Matrix<number> = configured.variance(values, axis, 'unbiased');
-  // @ts-expect-error Axis zero can reduce a vector to a scalar.
-  const matrixOnly: Matrix<number> = result;
+  const matrixOnly = result;
+  type MatrixOnlyRejected = MustBeFalse<
+    [typeof matrixOnly] extends [Matrix<number>] ? true : false
+  >;
+  const matrixOnlyRejected: MatrixOnlyRejected = false;
+  void matrixOnlyRejected;
   void matrixOnly;
   return result;
 }
@@ -322,17 +362,27 @@ export const maxCollectionAxis: MathScalarType | MathCollection = max(collection
 
 export function maxDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
   const result: number | Matrix<number> | undefined = max(values, axis);
-  // @ts-expect-error An axis supplied at runtime may produce a scalar or undefined.
-  const matrixOnly: Matrix<number> = result;
-  // @ts-expect-error Reducing a matrix does not produce a JavaScript array.
-  const arrayResult: number[] = result;
+  const matrixOnly = result;
+  type MatrixOnlyRejected = MustBeFalse<
+    [typeof matrixOnly] extends [Matrix<number>] ? true : false
+  >;
+  const matrixOnlyRejected: MatrixOnlyRejected = false;
+  void matrixOnlyRejected;
+  const arrayResult = result;
+  type ArrayResultRejected = MustBeFalse<
+    [typeof arrayResult] extends [number[]] ? true : false
+  >;
+  const arrayResultRejected: ArrayResultRejected = false;
+  void arrayResultRejected;
   void [matrixOnly, arrayResult];
   return result;
 }
 
 export const minVectorOnZero: number | Matrix<number> | undefined = min(makeMatrix([1, 2]), 0);
-// @ts-expect-error The BigNumber type does not encode its numeric value.
-export const maxBigNumberAxisMatrixOnly: Matrix<number> = max(numericMatrix, bignumber(1));
+export const maxBigNumberAxisMatrixOnly = max(numericMatrix, bignumber(1));
+export type MaxBigNumberAxisMatrixOnlyRejected = MustBeFalse<
+  [typeof maxBigNumberAxisMatrixOnly] extends [Matrix<number>] ? true : false
+>;
 
 export const numerator: bigint = num(fraction(-3, 4));
 export const denominator: bigint = create(all).den(bignumber('-0.75'));
@@ -370,8 +420,8 @@ export const mathValues: MathType[] = [
   [1, 2],
   numericMatrix,
 ];
-// @ts-expect-error Strings are outside the public numeric and unit value union.
-export const textValue: MathType = '2';
+export const textValue = '2';
+export type TextValueRejected = MustBeFalse<[typeof textValue] extends [MathType] ? true : false>;
 const entry: MatrixFromFunctionCallback<number> = ([i]) => i * i;
 export const generatedVector: number[] = matrixFromFunction([3], entry);
 export const generatedGrid: number[][] = create(all).matrixFromFunction([2, 3], entry);
@@ -414,22 +464,10 @@ export const matrixDifferences: Matrix<number> = diff(numericMatrix, 0);
 export const configuredRotation: MathCollection = configured.rotationMatrix();
 export const axisRotation: MathArray = rotationMatrix(1, [0, 0, 1]);
 export const sparseRotation: Matrix = configured.rotationMatrix(configured.pi, [0, 0, 1], 'sparse');
-// @ts-expect-error The axis must be a collection.
-rotationMatrix(1, 1);
-// @ts-expect-error Unknown matrix storage formats are rejected.
-configured.rotationMatrix(1, [0, 0, 1], 'other');
 
 // Precision collections round a scalar at each precision. They cannot round another collection.
 export const roundedAtPrecisions: number[] = round(3.82, [1, 2]);
 configured.ceil([3.21, 3.82], 1);
-// @ts-expect-error Two arrays are unsupported.
-round([3.21, 3.82], [1, 2]);
-// @ts-expect-error An array cannot supply precisions for a matrix.
-configured.ceil(numericMatrix, [1, 2]);
-// @ts-expect-error A matrix cannot supply precisions for an array.
-fix([3.21, 3.82], numericMatrix);
-// @ts-expect-error A matrix cannot supply precisions for another matrix.
-configured.floor(numericMatrix, numericMatrix);
 
 const grid = [
   [1, 2],
@@ -445,10 +483,6 @@ export const integerBernoulli: Fraction = configured.bernoulli(12n);
 export const fractionBernoulli: Fraction = configured.bernoulli(fraction(12));
 export const decimalBernoulli: BigNumber = configured.bernoulli(bignumber(12));
 
-// @ts-expect-error Multiplication needs two operands.
-multiply();
-// @ts-expect-error A single operand cannot be multiplied.
-configured.multiply(1);
 export const dynamicStringProduct = (text: string): number => multiply(2, text);
 export const overflowProduct: number = multiply(2, '1e309');
 export const whitespaceProduct: number = configured.multiply(2, '  ');

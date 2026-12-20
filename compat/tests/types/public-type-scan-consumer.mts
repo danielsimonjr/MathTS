@@ -1,3 +1,4 @@
+type MustBeFalse<T extends false> = T;
 /**
  * Packed-consumer `import type` guard for all 80 usable-as-type capitalized
  * mathjs 15.3.0 public type names (Refs #2484, Refs #1855).
@@ -264,8 +265,9 @@ const scope: MathScope = { a: 3 };
 math.evaluate('f(x) = x ^ a', scope);
 export const fromScope: unknown = scope.f(2);
 const numericScope: MathScope<number> = { a: 3 };
-// @ts-expect-error Explicit numeric bindings are not callable.
-numericScope.a(2);
+export type NumericScopeBindingIsNotCallable = MustBeFalse<
+  (typeof numericScope)['a'] extends (...args: never[]) => unknown ? true : false
+>;
 const parser = math.parser();
 parser.evaluate('f(x,y) = x^y');
 export const fromParser: unknown = parser.get('f')(3, 3);

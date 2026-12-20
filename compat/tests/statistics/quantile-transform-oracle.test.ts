@@ -1,6 +1,7 @@
 import * as oracle from 'mathjs';
 import { describe, expect, it } from 'vitest';
 import * as compat from '../../src/index.js';
+import { runtimeFunction } from '../helpers/runtime-surface.js';
 
 function outcome(
   api: { evaluate: (expression: string) => unknown; format: (value: never) => string },
@@ -42,7 +43,7 @@ describe('MathJS expression quantile dimensions (#1852)', () => {
 it('matches direct quantile transform signatures and supplied dimension mapping', () => {
   type Transform = ((...args: unknown[]) => unknown) & { signatures: Record<string, unknown> };
   type Factory = ((scope: object) => Transform) & { dependencies: string[] };
-  const mathjs = oracle as unknown as { createQuantileSeqTransform: Factory };
+  const mathjs = oracle;
   const actualScope = compat.create(compat.all);
   const expectedScope = oracle.create(oracle.all);
   const actualDimensions: unknown[] = [];
@@ -56,11 +57,15 @@ it('matches direct quantile transform signatures and supplied dimension mapping'
       },
     });
   const actual = make(
-    compat.createQuantileSeqTransform as unknown as Factory,
+    runtimeFunction<Factory>(compat.createQuantileSeqTransform),
     actualScope,
     actualDimensions
   );
-  const expected = make(mathjs.createQuantileSeqTransform, expectedScope, expectedDimensions);
+  const expected = make(
+    runtimeFunction<Factory>(Reflect.get(mathjs, 'createQuantileSeqTransform')),
+    expectedScope,
+    expectedDimensions
+  );
   const values = [
     [1, 2],
     [3, 4],

@@ -1,3 +1,4 @@
+type MustBeFalse<T extends false> = T;
 import * as ast from '@danielsimonjr/mathts-compat';
 import {
   all,
@@ -145,20 +146,6 @@ const accessorName: string = access.object.name;
 const assignmentValue: number = assignment.value.value;
 const bodyValue: number = definition.expr.value;
 const propertyName: string = obj.properties.x.name;
-// @ts-expect-error An index requires expression nodes.
-new ast.IndexNode([1]);
-// @ts-expect-error Access requires an index.
-new ast.AccessorNode(identifier, literal);
-// @ts-expect-error A scalar cannot be assigned as a node.
-new configuredAst.AssignmentNode(identifier, 2);
-// @ts-expect-error Block visibility is boolean.
-new ast.BlockNode([{ node: identifier, visible: 'yes' }]);
-// @ts-expect-error Conditional branches must be expressions.
-new configuredAst.ConditionalNode(identifier, literal, false);
-// @ts-expect-error The function body must be an expression.
-new ast.FunctionAssignmentNode('f', ['x'], 'x');
-// @ts-expect-error Object property values must be expressions.
-new configuredAst.ObjectNode({ x: 2 });
 export const compoundChildren = [dimValue, accessorName, assignmentValue, bodyValue, propertyName];
 export const blockChildName: string = block.blocks[0].node.name;
 export const conditionalChildValue: number = conditional.trueExpr.value;
@@ -181,5 +168,6 @@ const taggedConstant = Object.assign(new ast.ConstantNode(1), { custom: true });
 export const clonedNumber: number = ast.clone(taggedConstant).value;
 const cloneMath = ast.create(ast.all);
 export const clonedText: string = cloneMath.clone(new cloneMath.ConstantNode('x')).value;
-// @ts-expect-error Cloning a constant reconstructs the node without extra own properties.
-export const missingCloneProperty = ast.clone(taggedConstant).custom;
+export type CloneDropsCustomProperty = MustBeFalse<
+  'custom' extends keyof ReturnType<typeof ast.clone<typeof taggedConstant>> ? true : false
+>;

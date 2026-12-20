@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '../../../src/index.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { expectSame } from '../../parity/oracle-harness/differential.js';
+import { requireMembers } from '../../helpers/runtime-surface.js';
 
 /**
  * G05 — BigNumber matrix `pow`, `sylvester` and `lyap` (#1553).
@@ -17,6 +18,13 @@ import { expectSame } from '../../parity/oracle-harness/differential.js';
 type CompatInstance = ReturnType<typeof createCompat>;
 
 const bigNumberInstance = (): CompatInstance => createCompat(compatAll, { number: 'BigNumber' });
+
+const evaluateWith = (L: Record<string, unknown>, expression: string): unknown =>
+  Reflect.apply(
+    requireMembers<{ evaluate: (expr: string) => unknown }>(L, 'evaluate').evaluate,
+    L,
+    [expression]
+  );
 
 const entryTypes = (L: CompatInstance, m: unknown): string[][] =>
   (m as { toArray(): unknown[][] })
@@ -63,15 +71,13 @@ describe('G05 BigNumber matrix pow/sylvester/lyap (#1553)', () => {
 
   it('the three issue rows equal the oracle through the differential harness', () => {
     expectSame('G05 pow of a BigNumber matrix', { number: 'BigNumber' }, (L) =>
-      (L as unknown as CompatInstance).evaluate('pow([[1, 2], [4, 3]], 2)')
+      evaluateWith(L, 'pow([[1, 2], [4, 3]], 2)')
     );
     expectSame('G05 sylvester of BigNumber matrices', { number: 'BigNumber' }, (L) =>
-      (L as unknown as CompatInstance).evaluate(
-        'sylvester([[-1, -2], [1, 1]], [[-2, 1], [-1, 2]], [[-3, 2], [3, 0]])'
-      )
+      evaluateWith(L, 'sylvester([[-1, -2], [1, 1]], [[-2, 1], [-1, 2]], [[-3, 2], [3, 0]])')
     );
     expectSame('G05 lyap of BigNumber matrices', { number: 'BigNumber' }, (L) =>
-      (L as unknown as CompatInstance).evaluate('lyap([[-2, 0], [1, -4]], [[3, 1], [1, 3]])')
+      evaluateWith(L, 'lyap([[-2, 0], [1, -4]], [[3, 1], [1, 3]])')
     );
   });
 

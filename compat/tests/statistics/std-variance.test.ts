@@ -8,6 +8,7 @@ import { std as nativeStd } from '@danielsimonjr/mathts-functions';
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { create, all } from '../../src/index.js';
+import { requireMembers, runtimeFunction } from '../helpers/runtime-surface.js';
 
 const math = create(all);
 
@@ -47,16 +48,16 @@ describe('#1280 compat and native statistics', () => {
   // The public overloads of std and variance do not name a compat matrix or a BigNumber matrix, but
   // the functions implementation accepts both, as mathjs does. The calls below go through these two
   // loosely typed handles; the public types are not weakened.
-  const stdOf = math.std as unknown as (...a: unknown[]) => unknown;
-  const varianceOf = math.variance as unknown as (...a: unknown[]) => unknown;
+  const stdOf = runtimeFunction(math.std);
+  const varianceOf = runtimeFunction(math.variance);
   // The same for `matrix` (typed for number data; the runtime builds a matrix of BigNumber or
   // Fraction entries), `mean` and `median`, and for the mathjs calls with a numeric string.
-  const matrixOf = math.matrix as unknown as (data: unknown[]) => unknown;
-  const meanOf = math.mean as unknown as (...a: unknown[]) => unknown;
-  const medianOf = math.median as unknown as (...a: unknown[]) => unknown;
-  const mathjsStd = mathjs.std as unknown as (...a: unknown[]) => unknown;
-  const mathjsMatrix = mathjs.matrix as unknown as (data: unknown[]) => unknown;
-  const mathjsVariance = mathjs.variance as unknown as (...a: unknown[]) => unknown;
+  const matrixOf = runtimeFunction(math.matrix);
+  const meanOf = runtimeFunction(math.mean);
+  const medianOf = runtimeFunction(math.median);
+  const mathjsStd = runtimeFunction(mathjs.std);
+  const mathjsMatrix = runtimeFunction(mathjs.matrix);
+  const mathjsVariance = runtimeFunction(mathjs.variance);
   // mathjs 15.2.0 has the #1280 error for these two lists, so they pin the closed form.
   it('std of data with subnormal squared deviations (0 for 1e-170 before)', () => {
     for (const data of [
@@ -72,16 +73,22 @@ describe('#1280 compat and native statistics', () => {
       [1, 2],
       [3, 5],
     ];
-    const ref = mathjs.std(mathjs.matrix(m), 1) as unknown as { toArray(): number[] };
+    const ref = requireMembers<{ toArray(): number[] }>(mathjs.std(mathjs.matrix(m), 1), 'toArray');
     const dense = stdOf(math.matrix(m), 1) as { toArray(): number[] };
     expect(dense.toArray()).toEqual(ref.toArray());
     const sparse = stdOf(math.sparse(m), 1) as { toArray(): number[]; storage(): string };
-    const sparseRef = mathjs.std(mathjs.sparse(m), 1) as unknown as { toArray(): number[][] };
+    const sparseRef = requireMembers<{ toArray(): number[][] }>(
+      mathjs.std(mathjs.sparse(m), 1),
+      'toArray'
+    );
     expect(sparse.toArray()).toEqual(sparseRef.toArray());
     expect(sparse.storage()).toBe('sparse');
     // #1550/#1587: variance(A, dim) is a Matrix, as in mathjs (the compat fold
     // used to return the bare Array).
-    const varianceRef = mathjsVariance(mathjsMatrix(m), 0) as unknown as { toArray(): number[] };
+    const varianceRef = requireMembers<{ toArray(): number[] }>(
+      mathjsVariance(mathjsMatrix(m), 0),
+      'toArray'
+    );
     expect((varianceOf(math.matrix(m), 0) as { toArray(): number[] }).toArray()).toEqual(
       varianceRef.toArray()
     );

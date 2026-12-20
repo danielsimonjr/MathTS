@@ -1,3 +1,4 @@
+type MustBeFalse<T extends false> = T;
 import { runtimeRecord } from '../../helpers/runtime-surface.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
@@ -169,14 +170,22 @@ describe('the expression scope of a compat instance hides the internal names (#1
 describe('the MathInstance type omits the internal names (#1216)', () => {
   it('rejects internal names and keeps EARTH_RADIUS_KM', () => {
     const math = create(all);
-    // @ts-expect-error GL4_A is internal
-    void math.GL4_A;
-    // @ts-expect-error factory_abs is internal
-    void math.factory_abs;
+    const gl4Internal: GL4_AIsInternal = false;
+    type GL4_AIsInternal = MustBeFalse<'GL4_A' extends keyof typeof math ? true : false>;
+    const factoryAbsInternal: factory_absIsInternal = false;
+    type factory_absIsInternal = MustBeFalse<
+      'factory_abs' extends keyof typeof math ? true : false
+    >;
     const radius: number = math.EARTH_RADIUS_KM;
     const ln2 = math.LN2;
     type Hidden = Extract<keyof MathInstance, (typeof COMPAT_INTERNAL_NAMES)[number]>;
     const none: [Hidden] extends [never] ? true : false = true;
-    expect([radius, ln2, none]).toEqual([mathFunctions.EARTH_RADIUS_KM, Math.LN2, true]);
+    expect([radius, ln2, none, gl4Internal, factoryAbsInternal]).toEqual([
+      mathFunctions.EARTH_RADIUS_KM,
+      Math.LN2,
+      true,
+      false,
+      false,
+    ]);
   });
 });

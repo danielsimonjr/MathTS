@@ -1,6 +1,7 @@
 import Decimal from 'decimal.js';
 import { describe, expect, it } from 'vitest';
 import { all, create } from '../../../src/index.js';
+import { requireMembers } from '../../helpers/runtime-surface.js';
 
 // Source-level oracle for the compat Decimal class (#2416 coverage). Most parity tests import
 // the built package, which the coverage report excludes, so these cases drive `src/` directly
@@ -27,10 +28,10 @@ type AnyCtor = {
   fromJSON?(json: { value: string }): AnyDecimal;
 };
 
-const base = (create(all) as unknown as { BigNumber: AnyCtor }).BigNumber;
+const base = requireMembers<{ BigNumber: AnyCtor }>(create(all), 'BigNumber').BigNumber;
 const pair = (settings: Settings): [AnyCtor, AnyCtor] => [
   base.clone(settings),
-  Decimal.clone(settings as Decimal.Config) as unknown as AnyCtor,
+  requireMembers<AnyCtor>(Decimal.clone(settings as Decimal.Config), 'clone', 'sum'),
 ];
 const outcome = (run: () => unknown): string => {
   try {
@@ -135,7 +136,7 @@ describe('compat Decimal source behaviour against decimal.js', () => {
     x.e = 3;
     expect(x.e).toBe(3);
     const custom = (): string => 'custom';
-    (x as unknown as { toJSON: () => string }).toJSON = custom;
+    Reflect.set(x, 'toJSON', custom);
     expect(x.toJSON()).toBe('custom');
     expect(Object.keys(x)).toContain('toJSON');
     // As in mathjs, the instance class has fromJSON and a clone does not.

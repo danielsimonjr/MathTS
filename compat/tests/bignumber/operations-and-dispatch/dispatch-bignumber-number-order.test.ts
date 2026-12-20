@@ -18,8 +18,8 @@ interface Instance {
   typeOf: Fn;
   parse: (e: string) => { evaluate: (scope: Record<string, unknown>) => unknown };
 }
-const ours = create(all) as unknown as Instance;
-const oracle = mathjs.create(mathjs.all) as unknown as Instance;
+const ours = create(all);
+const oracle = mathjs.create(mathjs.all);
 
 const ROWS: Array<[string, string, number]> = [
   ['nthRoot', '8', 3],
@@ -53,7 +53,7 @@ describe('(BigNumber, number) reaches the BigNumber signature on the parse path'
 });
 
 describe('#1097 nthRoot of a negative BigNumber with an even root, parse path', () => {
-  const thrownMessage = (i: Instance, a: unknown): string | undefined => {
+  const thrownMessage = (i: Pick<Instance, 'parse'>, a: unknown): string | undefined => {
     try {
       i.parse('nthRoot(a, b)').evaluate({ a, b: 2 });
     } catch (e) {
