@@ -23,7 +23,9 @@ type i32 = number;
  * 2D FFT of a matrix (array of arrays).
  *
  * The transform is two batches of independent 1D FFTs: every row, then every
- * column. It is synchronous at every size. For worker threads, call
+ * column. The spectrum has the shape of the input, as numpy.fft.fft2 and MATLAB fft2 do:
+ * each axis is transformed at its own length (Bluestein when that length is not a power of
+ * two), with no zero-padding (#1594). It is synchronous at every size. For worker threads, call
  * `computePool.fftBatch` from `@danielsimonjr/mathts-parallel` on the packed rows.
  *
  * @param xInput - 2D input (rows x cols), each value is real
@@ -56,29 +58,27 @@ export function fft2d(xInput: NativeMatrixInput<number[][]>): {
   if (cols === 0) {
     return { real: x.map(() => []), imag: x.map(() => []) };
   }
-  const paddedCols: i32 = nextPowerOf2(cols);
-  const paddedRows: i32 = nextPowerOf2(rows);
 
   // ---- Pass 1: FFT every row ----------------------------------------------
-  // Pack `paddedRows` zero-padded rows of `paddedCols` into one contiguous
+  // Pack `rows` zero-padded rows of `cols` into one contiguous
   // batch. After the transform, `rowReal`/`rowImag` hold the row-FFT result
-  // laid out as `paddedRows` frames of `paddedCols`.
-  const rowReal = new Float64Array(paddedRows * paddedCols);
-  const rowImag = new Float64Array(paddedRows * paddedCols);
+  // laid out as `rows` frames of `cols`.
+  const rowReal = new Float64Array(rows * cols);
+  const rowImag = new Float64Array(rows * cols);
   for (let r: i32 = 0; r < rows; r++) {
-    const base: i32 = r * paddedCols;
-    const lim: i32 = Math.min(cols, paddedCols);
+    const base: i32 = r * cols;
+    const lim: i32 = cols;
     for (let c: i32 = 0; c < lim; c++) {
       rowReal[base + c] = x[r][c];
     }
   }
 
   // fftCoreFloat64 returns new arrays; copy each row result back into the batch.
-  for (let r: i32 = 0; r < paddedRows; r++) {
-    const base: i32 = r * paddedCols;
-    const slice = fftCoreFloat64(
-      rowReal.subarray(base, base + paddedCols),
-      rowImag.subarray(base, base + paddedCols),
+  for (let r: i32 = 0; r < rows; r++) {
+    const base: i32 = r * cols;
+    const slice = fftExactFloat64(
+      rowReal.subarray(base, base + cols),
+      rowImag.subarray(base, base + cols),
       false
     );
     rowReal.set(slice.real, base);
@@ -88,23 +88,23 @@ export function fft2d(xInput: NativeMatrixInput<number[][]>): {
   const rowFFTImag = rowImag;
 
   // ---- Pass 2: FFT every column -------------------------------------------
-  // Transpose the row-FFT result into column-major frames: `paddedCols`
-  // frames of `paddedRows`.
-  const colReal = new Float64Array(paddedCols * paddedRows);
-  const colImag = new Float64Array(paddedCols * paddedRows);
-  for (let c: i32 = 0; c < paddedCols; c++) {
-    const base: i32 = c * paddedRows;
-    for (let r: i32 = 0; r < paddedRows; r++) {
-      colReal[base + r] = rowFFTReal[r * paddedCols + c];
-      colImag[base + r] = rowFFTImag[r * paddedCols + c];
+  // Transpose the row-FFT result into column-major frames: `cols`
+  // frames of `rows`.
+  const colReal = new Float64Array(cols * rows);
+  const colImag = new Float64Array(cols * rows);
+  for (let c: i32 = 0; c < cols; c++) {
+    const base: i32 = c * rows;
+    for (let r: i32 = 0; r < rows; r++) {
+      colReal[base + r] = rowFFTReal[r * cols + c];
+      colImag[base + r] = rowFFTImag[r * cols + c];
     }
   }
 
-  for (let c: i32 = 0; c < paddedCols; c++) {
-    const base: i32 = c * paddedRows;
-    const slice = fftCoreFloat64(
-      colReal.subarray(base, base + paddedRows),
-      colImag.subarray(base, base + paddedRows),
+  for (let c: i32 = 0; c < cols; c++) {
+    const base: i32 = c * rows;
+    const slice = fftExactFloat64(
+      colReal.subarray(base, base + rows),
+      colImag.subarray(base, base + rows),
       false
     );
     colReal.set(slice.real, base);
@@ -114,11 +114,11 @@ export function fft2d(xInput: NativeMatrixInput<number[][]>): {
   const colFFTImag = colImag;
 
   // ---- Reassemble into row-major 2D output --------------------------------
-  const outReal: number[][] = Array.from({ length: paddedRows }, () => new Array(paddedCols));
-  const outImag: number[][] = Array.from({ length: paddedRows }, () => new Array(paddedCols));
-  for (let c: i32 = 0; c < paddedCols; c++) {
-    const base: i32 = c * paddedRows;
-    for (let r: i32 = 0; r < paddedRows; r++) {
+  const outReal: number[][] = Array.from({ length: rows }, () => new Array(cols));
+  const outImag: number[][] = Array.from({ length: rows }, () => new Array(cols));
+  for (let c: i32 = 0; c < cols; c++) {
+    const base: i32 = c * rows;
+    for (let r: i32 = 0; r < rows; r++) {
       outReal[r][c] = colFFTReal[base + r];
       outImag[r][c] = colFFTImag[base + r];
     }

@@ -45,7 +45,38 @@ export function filterTransform<Options = undefined>(
   };
 }
 
-export const sinc = (x: number): number => (x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x));
+/** Normalized sinc of one number: sin(pi x) / (pi x), with sinc(0) = 1 (numpy.sinc). */
+export const sincScalar = (x: number): number =>
+  x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x);
+
+/**
+ * Normalized sinc function `sin(pi x) / (pi x)`, with `sinc(0) = 1`, as `numpy.sinc`.
+ *
+ * A number returns a number. An array, nested array, typed array or Matrix is mapped
+ * element-wise and keeps its shape.
+ *
+ * @param x - Number, array or Matrix
+ * @returns sinc(x), element-wise for array and Matrix input
+ *
+ * @example
+ * sinc(0.5); // 0.6366197723675814
+ * sinc([-1.5, 0, 0.5]); // [-0.2122065907891938, 1, 0.6366197723675814]
+ */
+export function sinc(x: number): number;
+export function sinc(x: number[]): number[];
+export function sinc(x: VectorMatrix): OutputMatrix;
+export function sinc(x: unknown): unknown;
+export function sinc(x: unknown): unknown {
+  if (typeof x === 'number') return sincScalar(x);
+  if (Array.isArray(x)) return x.map(sinc);
+  if (matrixVector(x)) {
+    return vectorResult(x, (vectorMatrixEntries('sinc', x) as number[]).map(sincScalar));
+  }
+  if (ArrayBuffer.isView(x) && !(x instanceof DataView)) {
+    return Array.prototype.map.call(x, sincScalar) as number[];
+  }
+  throw new TypeError(`sinc: expected a number, array or Matrix (got ${typeof x})`);
+}
 
 /**
  * FIR lowpass filter coefficients by the windowed-sinc method (Hamming window,
@@ -60,7 +91,7 @@ export function firwin(numtaps: number, cutoff: number): number[] {
   const h = new Array<number>(numtaps);
   for (let n = 0; n <= M; n++) {
     const w = 0.54 - 0.46 * Math.cos((2 * Math.PI * n) / M); // Hamming
-    h[n] = cutoff * sinc(cutoff * (n - M / 2)) * w;
+    h[n] = cutoff * sincScalar(cutoff * (n - M / 2)) * w;
   }
   const s = h.reduce((a, b) => a + b, 0);
   if (Math.abs(s) < 1e-12)
