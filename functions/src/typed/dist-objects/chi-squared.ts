@@ -39,7 +39,7 @@ export function chiSquaredDist(k: number): Distribution {
     // chi-square(k) is Gamma(shape k/2, scale 2). The old Newton iteration from x = k
     // diverged in the lower tail, and summing ceil(k) squared normals is only chi-square
     // for integer k (#1592).
-    quantile: (p: f64) => gammaDist(halfK, { scale: 2 }).quantile(p),
+    quantile: (p: f64) => (Number.isNaN(k) ? NaN : gammaDist(halfK, { scale: 2 }).quantile(p)),
     mean: k,
     variance: 2 * k,
     sample: () => _gammaRandom(halfK) * 2,

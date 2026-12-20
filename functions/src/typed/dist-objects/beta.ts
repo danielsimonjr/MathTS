@@ -42,6 +42,8 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
       return betaincClosedScalar(x, alpha, beta_);
     },
     quantile: (p: f64) => {
+      // A NaN parameter gives NaN, as the cdf does (#1592).
+      if (Number.isNaN(alpha) || Number.isNaN(beta_)) return NaN;
       if (p !== p) return NaN;
       if (p <= 0) return 0;
       if (p >= 1) return 1;

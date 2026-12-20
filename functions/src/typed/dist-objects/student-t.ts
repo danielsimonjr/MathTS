@@ -36,6 +36,8 @@ export function tDist(nu: f64): Distribution {
       return x >= 0 ? 1 - 0.5 * ib : 0.5 * ib;
     },
     quantile: (p: f64) => {
+      // A NaN parameter gives NaN, as the cdf does (#1592).
+      if (Number.isNaN(nu)) return NaN;
       if (p !== p) return NaN;
       if (p <= 0) return -Infinity;
       if (p >= 1) return Infinity;

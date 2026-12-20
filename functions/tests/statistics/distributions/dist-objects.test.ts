@@ -634,3 +634,14 @@ describe('#1592 BUG-04 chi-square sampler', () => {
     expect(Array.from(a)).toEqual(Array.from(b));
   });
 });
+
+describe('#1592 NaN distribution parameters', () => {
+  it('quantiles return NaN for a NaN parameter, as the cdf does', () => {
+    expect(chiSquaredDist(NaN).quantile(0.5)).toBeNaN();
+    expect(betaDist(NaN, 2).quantile(0.5)).toBeNaN();
+    expect(betaDist(2, NaN).quantile(0.5)).toBeNaN();
+    expect(tDist(NaN).quantile(0.9)).toBeNaN();
+    expect(fDist(NaN, 2).quantile(0.9)).toBeNaN();
+    expect(fDist(2, NaN).quantile(0.9)).toBeNaN();
+  });
+});
