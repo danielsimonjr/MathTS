@@ -1,82 +1,109 @@
-export { haversine, EARTH_RADIUS_KM, slerp } from './transforms/geodesy.js';
-
+/** Geometry re-exports for the functions barrel. */
 export {
-  quaternionMultiply,
-  quaternionConjugate,
-  quaternionNormalize,
-  quaternionInverse,
-  quaternionFromAxisAngle,
-  quaternionRotate,
-  quaternionToRotationMatrix,
-  quaternionSlerp,
-  quaternionToEuler,
-  quaternionLog,
-  quaternionExp,
-  quaternionPow,
-  quaternionToAxisAngle,
-  quaternionFromRotationMatrix,
-  quaternionFromEuler,
-} from './transforms/quaternion.js';
-
-export * from './kernels.generated.js';
-export * from './transforms/sym3.js';
-export * from './transforms/mat4.js';
-export * from './intersections/frustum.js';
-
-export {
+  type AlphaShapeResult,
+  type ConvexHullResult,
+  type DelaunayResult,
+  EARTH_RADIUS_KM,
+  type HalfspaceIntersectionResult,
+  type KernelInput,
+  type KernelOutput,
+  MASS_PROPERTY_SHAPES,
+  type MassProperties2D,
+  type MassProperties3D,
+  type MassPropertyShape,
+  type MassPropertyShapeRecord,
+  type Mat4DepthRange,
+  type ProcrustesResult,
+  type RayHit,
+  type SegmentClosestResult,
+  type SphericalVoronoiResult,
+  type VoronoiResult,
+  alphaShape,
+  arcLength,
+  barycentricCoordinates,
   boundingBox,
-  procrustes,
+  catmullRom,
+  closestPair,
+  convexHull,
+  curvature,
+  delaunay,
+  douglasPeucker,
+  earClipping,
+  eigSym3,
+  frechetDistance,
+  frustumContainsPoint,
+  frustumFromMatrix,
+  frustumIntersectsAabb,
+  frustumIntersectsSphere,
+  halfspaceIntersection,
+  hausdorffDistance,
+  haversine,
+  inCircle,
   kdTreeKNN,
   kdTreeRadius,
-  setIsSuperset,
-  setEqual,
-  setDisjoint,
-} from './hulls-tessellation/point-sets.js';
-export type { ProcrustesResult } from './hulls-tessellation/point-sets.js';
-
-export {
-  rayTriangleIntersect,
-  rayPlaneIntersect,
-  segmentSegmentClosest,
-} from './intersections/intersect3d.js';
-export type { RayHit, SegmentClosestResult } from './intersections/intersect3d.js';
-
-export { convexHull } from './hulls-tessellation/hull.js';
-export type { ConvexHullResult } from './hulls-tessellation/hull.js';
-export { delaunay } from './hulls-tessellation/delaunay.js';
-export type { DelaunayResult } from './hulls-tessellation/delaunay.js';
-export { voronoi } from './hulls-tessellation/voronoi.js';
-export type { VoronoiResult } from './hulls-tessellation/voronoi.js';
-export { alphaShape } from './hulls-tessellation/alpha-shape.js';
-export type { AlphaShapeResult } from './hulls-tessellation/alpha-shape.js';
-export { sphericalVoronoi } from './hulls-tessellation/spherical-voronoi.js';
-export type { SphericalVoronoiResult } from './hulls-tessellation/spherical-voronoi.js';
-export { halfspaceIntersection } from './intersections/halfspace-intersection.js';
-export type { HalfspaceIntersectionResult } from './intersections/halfspace-intersection.js';
-export { massProperties, MASS_PROPERTY_SHAPES } from './polygons-predicates/mass-properties.js';
-export type {
-  MassProperties2D,
-  MassProperties3D,
-  MassPropertyShape,
-  MassPropertyShapeRecord,
-} from './polygons-predicates/mass-properties.js';
-
-export {
+  massProperties,
+  mat3Inverse,
+  mat3MulVec,
+  mat3Multiply,
+  mat3ToQuat,
+  mat3Transpose,
+  mat4Compose,
+  mat4Decompose,
+  mat4Determinant,
+  mat4Invert,
+  mat4LookAt,
+  mat4Multiply,
+  mat4Orthographic,
+  mat4Perspective,
+  minimumEnclosingCircle,
+  minkowskiSum,
   orient2D,
   orient3D,
-  inCircle,
+  parallelAxis,
   pointInTriangle,
-  barycentricCoordinates,
+  polygonClip,
   polygonIsConvex,
-} from './polygons-predicates/predicates.js';
-export { polygonClip, minkowskiSum, earClipping } from './polygons-predicates/polygon-ops.js';
-export {
-  douglasPeucker,
-  hausdorffDistance,
-  frechetDistance,
-  closestPair,
-  minimumEnclosingCircle,
-  catmullRom,
-  arcLength,
-  curvature,
-} from './polygons-predicates/curves.js';
+  procrustes,
+  quatConjugate,
+  quatIntegrate,
+  quatMultiply,
+  quatNormalize,
+  quatRotate,
+  quaternionConjugate,
+  quaternionExp,
+  quaternionFromAxisAngle,
+  quaternionFromEuler,
+  quaternionFromRotationMatrix,
+  quaternionInverse,
+  quaternionLog,
+  quaternionMultiply,
+  quaternionNormalize,
+  quaternionPow,
+  quaternionRotate,
+  quaternionSlerp,
+  quaternionToAxisAngle,
+  quaternionToEuler,
+  quaternionToRotationMatrix,
+  rayPlaneIntersect,
+  rayTriangleIntersect,
+  rotateTensor,
+  segmentSegmentClosest,
+  slerp,
+  sphericalVoronoi,
+  vec2Add,
+  vec2Dot,
+  vec2Length,
+  vec2Normalize,
+  vec2Scale,
+  vec2ScaleAndAdd,
+  vec2Sub,
+  vec3Add,
+  vec3Cross,
+  vec3Dot,
+  vec3Length,
+  vec3Normalize,
+  vec3Scale,
+  vec3ScaleAndAdd,
+  vec3Sub,
+  voronoi,
+} from '@danielsimonjr/mathts-geometry';

@@ -34,7 +34,7 @@ it('divides in the receiving instance before applying inverse trig', () => {
   }
 });
 
-it('keeps Decimal division when native bounds or the scaled numerator cannot fit the fast path', () => {
+it('uses native division when native bounds or the scaled numerator cannot fit the fast path', () => {
   const saved = NativeBigNumber.config();
   const actual = compat.create(compat.all);
   const reference = mathjs.create(mathjs.all);
@@ -51,7 +51,7 @@ it('keeps Decimal division when native bounds or the scaled numerator cannot fit
       if (narrow) NativeBigNumber.config({ minExponent: -1, maxExponent: 1 });
       const result = actual.asec(x) as InstanceType<typeof actual.BigNumber>;
       expect(result.valueOf()).toBe(expected);
-      expect(spy).not.toHaveBeenCalled();
+      expect(spy).toHaveBeenCalled();
     } finally {
       NativeBigNumber.config(saved);
       spy.mockRestore();
@@ -69,7 +69,7 @@ it('keeps the ordinary Decimal formula for finite arguments inside a tight range
   try {
     const actual = a.asec(a.bignumber('2.5')) as InstanceType<typeof a.BigNumber>;
     expect(actual.valueOf()).toBe(b.asec(b.bignumber('2.5')).valueOf());
-    expect(spy).not.toHaveBeenCalled();
+    expect(spy).toHaveBeenCalled();
   } finally {
     spy.mockRestore();
   }

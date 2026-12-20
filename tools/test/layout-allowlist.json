@@ -149,7 +149,7 @@
         "compat/src/geometry",
         "compat/tests/geometry",
         "expression/src/embeddedDocs/function/geometry",
-        "functions/src/geometry",
+        "geometry",
         "functions/tests/geometry"
       ]
     },
@@ -399,9 +399,9 @@
       "paths": ["tensor", "tools/benchmark/tensor"]
     },
     "transforms": {
-      "reason": "The CAS tests cover symbolic transforms (#2757 PR #45). The other folders cover geometry and signals: functions/src/geometry/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39).",
+      "reason": "The CAS tests cover symbolic transforms (#2757 PR #45). The other folders cover geometry and signals: geometry/src/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39).",
       "paths": [
-        "functions/src/geometry/transforms",
+        "geometry/src/transforms",
         "functions/src/signal/transforms",
         "functions/tests/cas/transforms"
       ]

@@ -216,13 +216,13 @@ export { workerKernel } from './fast-paths/worker-kernels.js';
 // Geometry functions (pure math)
 export * from './geometry.js';
 export { knnClassify, knnRegress } from '../ml/index.js';
-export { slerp } from '../geometry/transforms/geodesy.js';
+export { slerp } from '@danielsimonjr/mathts-geometry';
 export {
   rayTriangleIntersect,
   rayPlaneIntersect,
   segmentSegmentClosest,
-} from '../geometry/intersections/intersect3d.js';
-export { kdTreeKNN, kdTreeRadius } from '../geometry/hulls-tessellation/point-sets.js';
+} from '@danielsimonjr/mathts-geometry';
+export { kdTreeKNN, kdTreeRadius } from '@danielsimonjr/mathts-geometry';
 export {
   orient2D,
   orient3D,
@@ -230,7 +230,7 @@ export {
   barycentricCoordinates,
   pointInTriangle,
   polygonIsConvex,
-} from '../geometry/polygons-predicates/predicates.js';
+} from '@danielsimonjr/mathts-geometry';
 export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
@@ -247,7 +247,7 @@ export {
   quaternionExp,
   quaternionPow,
   quaternionFromEuler,
-} from '../geometry/transforms/quaternion.js';
+} from '@danielsimonjr/mathts-geometry';
 
 export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
 
@@ -435,7 +435,7 @@ export { floydWarshall, harmonicCentrality, closenessCentrality } from '../graph
 export { katzCentrality, graphColoring, louvainCommunities, maxClique } from '../graph/index.js';
 export { spectralClustering, kmeans } from '../ml/index.js';
 export { dbscan } from '../ml/index.js';
-export { voronoi } from '../geometry/hulls-tessellation/voronoi.js';
+export { voronoi } from '@danielsimonjr/mathts-geometry';
 export {
   spearman,
   kendallTau,
@@ -446,12 +446,12 @@ export {
   kendallTauTest,
 } from '../statistics/descriptive-stats.js';
 export { linearRegression } from '../statistics/regression/linear-regression.js';
-export { halfspaceIntersection } from '../geometry/intersections/halfspace-intersection.js';
-export { convexHull } from '../geometry/hulls-tessellation/hull.js';
-export { delaunay } from '../geometry/hulls-tessellation/delaunay.js';
-export { alphaShape } from '../geometry/hulls-tessellation/alpha-shape.js';
-export { sphericalVoronoi } from '../geometry/hulls-tessellation/spherical-voronoi.js';
-export { boundingBox, procrustes } from '../geometry/hulls-tessellation/point-sets.js';
+export { halfspaceIntersection } from '@danielsimonjr/mathts-geometry';
+export { convexHull } from '@danielsimonjr/mathts-geometry';
+export { delaunay } from '@danielsimonjr/mathts-geometry';
+export { alphaShape } from '@danielsimonjr/mathts-geometry';
+export { sphericalVoronoi } from '@danielsimonjr/mathts-geometry';
+export { boundingBox, procrustes } from '@danielsimonjr/mathts-geometry';
 export { fisherExact } from '../statistics/inference/hypothesis-tests.js';
 export { chi2Contingency } from '../statistics/inference/contingency-and-multiple-testing.js';
 export { cochranQ, mcnemar } from '../statistics/inference/noncentral-circular-categorical.js';

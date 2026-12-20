@@ -22,6 +22,13 @@
  * @packageDocumentation
  */
 
+import {
+  pointLineDistance2d,
+  pointLineCrossNormSquared,
+  orderedEuclideanDistance,
+  mapPairwiseDistances,
+  createIntersection3d,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { toMathjsError } from '../errors/error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMathjsIdentifierValue, toMathjsTypedError } from '../errors/typed-errors.js';
@@ -173,8 +180,6 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
 
   const name = 'distance';
 
-  const { pointLineDistance2d, pointLineCrossNormSquared, orderedEuclideanDistance } =
-    internalFactories.factory_compatBridge;
   function distancePointLine2D(x: Scalar, y: Scalar, a: Scalar, b: Scalar, c: Scalar): Scalar {
     return pointLineDistance2d(
       x,
@@ -410,7 +415,7 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
       if (!pairwise(arr)) {
         throw new TypeError('Incorrect array format entered for pairwise distance calculation');
       }
-      return internalFactories.factory_compatBridge.mapPairwiseDistances(arr, euclideanDistance);
+      return mapPairwiseDistances(arr, euclideanDistance);
     },
   });
 }
@@ -522,15 +527,14 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
     return [addScalar(multiplyScalar(d1[0], t), o1[0]), addScalar(multiplyScalar(d1[1], t), o1[1])];
   }
 
-  const { intersectLines, intersectLinePlane } =
-    internalFactories.factory_compatBridge.createIntersection3d<Scalar>(
-      addScalar,
-      subtract,
-      multiplyScalar,
-      divideScalar,
-      equalScalar as (left: Scalar, right: Scalar) => boolean,
-      isZero as (value: Scalar) => boolean
-    );
+  const { intersectLines, intersectLinePlane } = createIntersection3d<Scalar>(
+    addScalar,
+    subtract,
+    multiplyScalar,
+    divideScalar,
+    equalScalar as (left: Scalar, right: Scalar) => boolean,
+    isZero as (value: Scalar) => boolean
+  );
 
   function linePlane(x: unknown, y: unknown, plane: unknown): Scalar[] {
     const xArr = coerceArr(x);
