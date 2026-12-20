@@ -47,7 +47,7 @@ h1 span { color: var(--accent); }
   <h1><span>MathTS</span> Function Reference</h1>
   <p class="subtitle">Complete API reference for all mathematical functions in the TypeScript rewrite of mathjs — signatures, accepted types, and the acceleration tier (WASM, WebWorker, WebGPU) each one uses.</p>
   <div class="stats">
-    <div class="stat"><div class="stat-value">1,387</div><div class="stat-label">Exports</div></div>
+    <div class="stat"><div class="stat-value">1,429</div><div class="stat-label">Exports</div></div>
     <div class="stat"><div class="stat-value">27</div><div class="stat-label">Categories</div></div>
     <div class="stat"><div class="stat-value">v0.89.22</div><div class="stat-label">functions Version</div></div>
   </div>
@@ -85,7 +85,7 @@ h1 span { color: var(--accent); }
   <div class="cat-card" data-names="acos acosh acot acoth acsc acsch asec asech asin asinh atan atan2 atanh cos cosh cot coth csc csch hypot number sec sech sin sinh tan tanh toDegrees toRadians">
     <a href="functions/trigonometry.html">
       <div class="cat-title">Trigonometry <span class="cat-count">29</span></div>
-      <div class="cat-desc">Functions support <code>number</code>, <code>Complex</code>, <code>BigNumber</code>, and parallel <code>Float64Array</code>.</div>
+      <div class="cat-desc">Functions support <code>number</code>, <code>Complex</code>, <code>BigNumber</code>, and synchronous <code>Float64Array</code>.</div>
       <div class="cat-funcs">acos, acosh, acot, acoth, acsc, acsch, asec, asech, asin, asinh, atan, atan2, ... (+17 more)</div>
     </a>
   </div>
@@ -96,11 +96,11 @@ h1 span { color: var(--accent); }
       <div class="cat-funcs">and, bigint, bitAnd, bitNot, bitOr, bitXor, leftShift, not, nullish, or, re, rightArithShift, ... (+2 more)</div>
     </a>
   </div>
-  <div class="cat-card" data-names="airyAi airyBi barnesG bernoulliPolynomial besselI besselJ besselJ0 besselJ1 besselJZeros besselK besselY besselY0 besselY1 beta betainc carlsonRC carlsonRD carlsonRF carlsonRJ chebyshevT clebschGordan coshIntegral cosIntegral coulombF coulombFG coulombG dawson digamma dirichletEta ellipticE ellipticEIncomplete ellipticF ellipticK ellipticPi erf erfc erfcinv erfcScalar erfcx erfi erfinv eulerPolynomial expIntegralE1 expIntegralEi expn ferrersP fresnelC fresnelS gamma gammainc gammaincp gegenbauerC hankelH1 hankelH2 hermiteH hurwitzZeta hyp0f1 hyp1f1 hyp2f1 jacobiCN jacobiDN jacobiP jacobiSN kelvinBei kelvinBer laguerreL lambertW legendreP lerchPhi lgamma loadWasm logIntegral mathieuA mathieuB mathieuCe mathieuSe parabolicCylinderD pFq polygamma polylog riemannSiegelZ siegelZ sinhIntegral sinIntegral sphericalBesselI sphericalBesselJ sphericalBesselK sphericalBesselY sphericalHarmonic spheroidalAngular spheroidalCharacteristic spheroidalLambda spheroidalRadial struveH struveL trigamma wigner3j wigner6j zeta">
+  <div class="cat-card" data-names="airyAi airyBi barnesG bernoulliPolynomial besselI besselJ besselJ0 besselJ1 besselJZeros besselK besselY besselY0 besselY1 beta betainc carlsonRC carlsonRD carlsonRF carlsonRJ chebyshevT clebschGordan coshIntegral cosIntegral coulombF coulombFG coulombG dawson digamma dirichletEta ellipticE ellipticEIncomplete ellipticF ellipticK ellipticPi erf erfc erfcinv erfcScalar erfcx erfi erfinv eulerPolynomial expIntegralE1 expIntegralEi expn ferrersP fresnelC fresnelS gamma gammainc gammaincp gegenbauerC hankelH1 hankelH2 hermiteH hurwitzZeta hyp0f1 hyp1f1 hyp2f1 jacobiCN jacobiDN jacobiP jacobiSN kelvinBei kelvinBer laguerreL lambertW legendreP lerchPhi lgamma loadWasm logIntegral mathieuA mathieuB mathieuCe mathieuSe parabolicCylinderD pFq polygamma polylog riemannSiegelZ siegelZ sinhIntegral sinIntegral sphericalBesselI sphericalBesselJ sphericalBesselK sphericalBesselY sphericalHarmonic spheroidalAngular spheroidalCharacteristic spheroidalLambda spheroidalRadial struveH struveL trigamma wigner3j wigner6j workerKernel zeta">
     <a href="functions/special-functions.html">
-      <div class="cat-title">Special Functions <span class="cat-count">99</span></div>
+      <div class="cat-title">Special Functions <span class="cat-count">100</span></div>
       <div class="cat-desc">The <code>Float64Array</code> signatures are synchronous. To use worker threads, call <code>computePool.applyKernel(x, workerKernel(name, ...params))</code>. The worker result is…</div>
-      <div class="cat-funcs">airyAi, airyBi, barnesG, bernoulliPolynomial, besselI, besselJ, besselJ0, besselJ1, besselJZeros, besselK, besselY, besselY0, ... (+87 more)</div>
+      <div class="cat-funcs">airyAi, airyBi, barnesG, bernoulliPolynomial, besselI, besselJ, besselJ0, besselJ1, besselJZeros, besselK, besselY, besselY0, ... (+88 more)</div>
     </a>
   </div>
   <div class="cat-card" data-names="bellNumbers bernoulli bigOmega binomialMod carmichaelLambda catalan chineseRemainder collatzSteps combinations combinationsGen combinationsWithRep composition compositionsGen continuedFraction delannoy digitalRoot digitSum discreteLog divisors divisorSigma doubleFactorial egyptianFraction eulerianNumber eulerNumbers eulerPhi factorial fallingFactorial fareySequence fibonacci frobeniusNumber grayCode harmonicNumber hermiteNormalForm integerDigits integerNthRoot integerPartitionsGen integerSqrt isCarmichael isPerfect isPerfectPower isPrimePower isSquarefree jacobiSymbol kroneckerSymbol lahNumber legendreSymbol linearDiophantine liouvilleLambda lll lucas lucasL mertens modPow moebiusMu motzkin multinomial multiplicativeOrder narayana nextPrime partitions pell pellSolve permutations permutationsGen prevPrime prime primeFactors primePi primitiveRoot primorial radical risingFactorial schroder smallOmega smithNormalForm sqrtMod stirlingS1 stirlingS2 subfactorial sumOfTwoSquares tribonacci vonMangoldt zeckendorf">
@@ -113,7 +113,7 @@ h1 span { color: var(--accent); }
   <div class="cat-card" data-names="acf adfuller bootstrapCI cohensD corr corrcoef cov cummax cummin cumprod cumsum cumtrapz dbscan describe detrend durbinWatson ecdf elasticNet energyDistance etaSquared ewma fitDistribution gaussianProcessRegression glassDelta glm gmean gpRegression gstd gzscore hedgesG histogram hmean iqr jackknife kendalltau kendallTau kmeans knnClassify knnRegress kurtosis lasso linearRegression linregress ljungBox logisticRegression logsumexp mad mahalanobis max maxSelect meanCI median medianSelect min minSelect mode moment movingAverage mutualInformation mvnPdf mvnSample ols pacf parallelStatCorr parallelStatCumsum parallelStatDistance parallelStatHistogram parallelStatMAD parallelStatMax parallelStatMean parallelStatMeanAD parallelStatMedian parallelStatMin parallelStatMinMax parallelStatMode parallelStatNorm parallelStatPercentile parallelStatProd parallelStatQuantile parallelStatStd parallelStatSum parallelStatVariance partialCorrelation pearsonr pmean prod proportionCI ptp quantileSeq quickSelect rankBiserial rankdata ridge sem siegelSlopes skewness softmax spearman spearmanr spectralClustering theilSen trimmedMean tTestPower variation wassersteinDistance weightedMean weightedMedian weightedQuantile weightedVariance zscore">
     <a href="functions/statistics.html">
       <div class="cat-title">Statistics <span class="cat-count">110</span></div>
-      <div class="cat-desc">The typed arithmetic layer provides scalar/array aggregations: <code>sum</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>variance</code>, <code>std</code>. The factory layer adds <code>prod</code>, <code>median</code>,…</div>
+      <div class="cat-desc">Scalar and array aggregations include <code>sum</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>variance</code>, <code>std</code>. Other exports include <code>prod</code>, <code>median</code>, <code>mode</code>, <code>corr</code>, <code>mad</code>,…</div>
       <div class="cat-funcs">acf, adfuller, bootstrapCI, cohensD, corr, corrcoef, cov, cummax, cummin, cumprod, cumsum, cumtrapz, ... (+98 more)</div>
     </a>
   </div>
@@ -124,11 +124,11 @@ h1 span { color: var(--accent); }
       <div class="cat-funcs">bernoulliPMF, betaCDF, betaDist, betaPDF, betaQuantile, binomialDist, binomialPMF, cauchyCDF, cauchyPDF, cauchyQuantile, chiSquaredCDF, chiSquaredDist, ... (+79 more)</div>
     </a>
   </div>
-  <div class="cat-card" data-names="bicgstab blockDiag care cg characteristicPolynomial cholesky choleskyDowndate choleskyUpdate circulant companion cond condest cosm cross csAmd csChol csCounts csLu csSpsolve csSqr csSymperm ctranspose dare det dftMatrix diag disableGpu dlyap eigs eigsh eigvals elementwiseChainGpuDispatch elementwiseChainReduceGpuDispatch enableGpu expm fftGpuDispatch fiedlerMatrix fractionalMatrixPower funm fuseUnaryChainAsync fuseUnaryChainReduceAsync generalizedEig gmres gpuAdd gpuMatmul gpuScale gpuTranspose hadamardMatrix hankelMatrix helmertMatrix hessenbergForm hilbertMatrix incompleteCholesky incompleteLU inv invHilbertMatrix isGpuEnabled jordanForm khatriRao kron laplacianMatrix ldl leslieMatrix linsolve logdet lowRankApprox lq lsolve lsolveAll lup lusolve lyap matrixExpm matrixLog matrixLogm matrixPinv matrixRank matrixSqrtm minres norm2 normFro orth parallelFFT parallelIFFT pascalMatrix pinv polarDecomposition powerIteration ql qr qrPivoted qz rank rationalNullspace reduce resetGpuElementwise resetGpuFft rotate rotationMatrix rowReduce rq schur signm singularValues sinm slu solveBanded sqrtm subspaceAngles svd svds sylvester thomasSolve toeplitz toeplitzSolve trace transpose tril triu usolve usolveAll vander">
+  <div class="cat-card" data-names="bicgstab blockDiag care cg characteristicPolynomial cholesky choleskyDowndate choleskyUpdate circulant companion cosm cross csAmd csChol csCounts csLu csSpsolve csSqr csSymperm ctranspose dare det dftMatrix diag disableGpu dlyap eigs eigsh elementwiseChainGpuDispatch elementwiseChainReduceGpuDispatch enableGpu expm fftGpuDispatch fiedlerMatrix fractionalMatrixPower funm fuseUnaryChainAsync fuseUnaryChainReduceAsync generalizedEig gmres gpuAdd gpuMatmul gpuScale gpuTranspose hadamardMatrix hankelMatrix helmertMatrix hessenbergForm hilbertMatrix incompleteCholesky incompleteLU inv invHilbertMatrix isGpuEnabled jordanForm khatriRao kron laplacianMatrix ldl leslieMatrix linsolve logdet lowRankApprox lsolve lsolveAll lup lusolve lyap matrixExpm matrixLog matrixLogm matrixRank matrixSqrtm minres norm2 normFro orth parallelFFT parallelIFFT pascalMatrix pinv polarDecomposition qr qz rationalNullspace reduce resetGpuElementwise resetGpuFft rotate rotationMatrix rowReduce schur signm singularValues sinm slu solveBanded sqrtm subspaceAngles svds sylvester thomasSolve toeplitz toeplitzSolve trace transpose tril triu usolve usolveAll vander">
     <a href="functions/linear-algebra.html">
-      <div class="cat-title">Linear Algebra <span class="cat-count">122</span></div>
-      <div class="cat-desc">Operates on <code>DenseMatrix</code> (and <code>SparseMatrix</code> where applicable). Heavy operations are eligible for WASM/GPU acceleration via the matrix package.</div>
-      <div class="cat-funcs">bicgstab, blockDiag, care, cg, characteristicPolynomial, cholesky, choleskyDowndate, choleskyUpdate, circulant, companion, cond, condest, ... (+110 more)</div>
+      <div class="cat-title">Linear Algebra <span class="cat-count">111</span></div>
+      <div class="cat-desc">Operates on <code>DenseMatrix</code> (and <code>SparseMatrix</code> where applicable). The functions in this section run on JavaScript; none of them reaches the WASM or GPU tier…</div>
+      <div class="cat-funcs">bicgstab, blockDiag, care, cg, characteristicPolynomial, cholesky, choleskyDowndate, choleskyUpdate, circulant, companion, cosm, cross, ... (+99 more)</div>
     </a>
   </div>
   <div class="cat-card" data-names="apply column concat count diff filter flatten forEach getMatrixDataType identity index indexFn map mapSlices matrixFromColumns matrixFromFunction matrixFromRows ones partitionSelect range reshape resize row size sort squeeze subset zeros">
@@ -166,17 +166,17 @@ h1 span { color: var(--accent); }
       <div class="cat-funcs">bezierCurve, bspline, bsplineEval, bsplineFit, chebyshevApprox, chebyshevFit, cspline, cubicSpline, curvefit, expfit, griddata, hermiteInterp, ... (+14 more)</div>
     </a>
   </div>
-  <div class="cat-card" data-names="bfgs derivativeAt differentialEvolution eventDetection findRoot finiteDifferenceCoefficients fixedPoint fsolve gaussLegendre4 GL4ConvergenceError globalMinimize gradient gradientAt gradientDescent halley hessian interval leastSquares levenbergMarquardt linprog lsqBounded maximize minimize minimizeConstrained minimizeScalar nelderMead newton nnls nullspace numericJacobian odeAdaptiveStep propagateUncertainty quadprog residue ridders root secant simulatedAnnealing solveBVP solveDAE solveDDE solveODE solveODESystem solveParabolicPDE solvePDE stiffODESolver valueAndDerivativeAt">
+  <div class="cat-card" data-names="bfgs cond derivativeAt differentialEvolution eventDetection findRoot finiteDifferenceCoefficients fixedPoint fsolve gaussLegendre4 GL4ConvergenceError globalMinimize gradient gradientAt gradientDescent halley hessian interval leastSquares levenbergMarquardt linprog lsqBounded maximize minimize minimizeConstrained minimizeScalar nelderMead newton nnls nullspace numericJacobian odeAdaptiveStep propagateUncertainty quadprog rank residue ridders root secant simulatedAnnealing solveBVP solveDAE solveDDE solveODE solveODESystem solveParabolicPDE solvePDE stiffODESolver valueAndDerivativeAt">
     <a href="functions/numerical-methods.html">
-      <div class="cat-title">Numerical Methods <span class="cat-count">47</span></div>
+      <div class="cat-title">Numerical Methods <span class="cat-count">49</span></div>
       <div class="cat-desc">Root-finding, optimization, linear systems, and differential equations.</div>
-      <div class="cat-funcs">bfgs, derivativeAt, differentialEvolution, eventDetection, findRoot, finiteDifferenceCoefficients, fixedPoint, fsolve, gaussLegendre4, GL4ConvergenceError, globalMinimize, gradient, ... (+35 more)</div>
+      <div class="cat-funcs">bfgs, cond, derivativeAt, differentialEvolution, eventDetection, findRoot, finiteDifferenceCoefficients, fixedPoint, fsolve, gaussLegendre4, GL4ConvergenceError, globalMinimize, ... (+37 more)</div>
     </a>
   </div>
   <div class="cat-card" data-names="autoCorrelation bandpassFilter bartlettPSD bilinear blackmanHarrisWindow bohmanWindow butter buttord cheby1 cheby2 chirp chirpZTransform coherence cont2discrete conv2 convolve correlate cosineWindow crossCorrelation csd cwt dct decimate deconvolve dst dtw dwt ellip exponentialWindow fft fft2d fftfreq fftn fftshift filtfilt findPeaks firls firwin firwinBandpass flattopWindow fourier freqz gaussianWindow gaussPulse getWindow goertzel groupDelay highpassFilter hilbertTransform idct idst idwt ifft ifftshift iirNotch iirPeak impulseResponse invFourier irfft istft kaiserWindow lfilter lfilterZi lombScargle lowpassFilter medfilt multiTaperPSD nuttallWindow parallelAutoCorr parallelConv parallelFFTMagnitude parallelFFTPower parallelXCorr parzenWindow peakWidths periodogram remez resample rfft rfftfreq savgol sawtooth sinc sos2tf sosfilt spectrogram squareWave ss2tf stepResponse stft sweepPoly tf2ss tf2zpk tukeyWindow unitImpulse unwrapPhase wavedec waverec welchPSD wiener windowFunction zpk2sos zpk2tf">
     <a href="functions/signal-processing.html">
       <div class="cat-title">Signal Processing <span class="cat-count">103</span></div>
-      <div class="cat-desc"><code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelConv</code>, and related <code>parallel*</code> helpers may return a <code>Promise</code>, but FFT/conv op thresholds in <code>ComputePool</code> are…</div>
+      <div class="cat-desc"><code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelConv</code>, and related <code>parallel*</code> helpers may return a <code>Promise</code>: <code>parallelFFT(number[])</code> is synchronous and returns…</div>
       <div class="cat-funcs">autoCorrelation, bandpassFilter, bartlettPSD, bilinear, blackmanHarrisWindow, bohmanWindow, butter, buttord, cheby1, cheby2, chirp, chirpZTransform, ... (+91 more)</div>
     </a>
   </div>
@@ -197,7 +197,7 @@ h1 span { color: var(--accent); }
   <div class="cat-card" data-names="andersonDarlingTest anova anova2 bartlettTest binomialTest chi2Contingency chiSquareTest cochranQ cohensKappa dagostinoTest fisherExact friedmanTest fTest gTest hotellingT2 jarqueBera kendallTauTest kolmogorovSmirnov2Test kolmogorovSmirnovTest kruskalWallis leveneTest mannWhitneyTest mcnemar moodMedianTest multipleComparison multipleTest newcombePairedInterval permutationTest powerDivergence principalComponentAnalysis proportionZTest runsTest shapiroWilkTest signTest studentTTest studentTTestPaired tukeyHSD wilcoxon wilsonInterval">
     <a href="functions/hypothesis-tests.html">
       <div class="cat-title">Hypothesis Tests <span class="cat-count">39</span></div>
-      <div class="cat-desc">All return structured result objects.</div>
+      <div class="cat-desc">All return structured result objects. Four tests — <code>chiSquareTest</code>, <code>kolmogorovSmirnovTest</code>, <code>mannWhitneyTest</code>, and <code>shapiroWilkTest</code> — dispatch to the…</div>
       <div class="cat-funcs">andersonDarlingTest, anova, anova2, bartlettTest, binomialTest, chi2Contingency, chiSquareTest, cochranQ, cohensKappa, dagostinoTest, fisherExact, friedmanTest, ... (+27 more)</div>
     </a>
   </div>
@@ -250,17 +250,17 @@ h1 span { color: var(--accent); }
       <div class="cat-funcs">getComputePool, initializePool, initializeSignal, initializeStatistics, isGpuChainSupported, isWasmLoaded, shouldParallelize, terminatePool, terminateSignal, terminateStatistics</div>
     </a>
   </div>
-  <div class="cat-card" data-names="createInstanceEvaluator eigSym3 frustumContainsPoint frustumFromMatrix frustumIntersectsAabb frustumIntersectsSphere importFactory lstsq mat3Inverse mat3Multiply mat3MulVec mat3ToQuat mat3Transpose mat4Compose mat4Decompose mat4Determinant mat4Invert mat4LookAt mat4Multiply mat4Orthographic mat4Perspective nanmean nanmedian nanstd nanvariance NoClosedFormError parallelAxis quatConjugate quatIntegrate quatMultiply quatNormalize quatRotate rotateTensor solveBoxLcp vec2Add vec2Dot vec2Length vec2Normalize vec2Scale vec2ScaleAndAdd vec2Sub vec3Add vec3Cross vec3Dot vec3Length vec3Normalize vec3Scale vec3ScaleAndAdd vec3Sub workerKernel">
+  <div class="cat-card" data-names="codataUncertainty compile createAbs createAcos createAcosh createAcot createAcsc createAsec createAsin createAsinh createAtan createAtan2 createAtanh createCbrt createCeil createCompare createCos createCosh createCot createCreateUnit createCsc createCtranspose createCube createDivide createDot createEqual createExp createExpm1 createFix createFloor createGcd createHypot createInstanceEvaluator createLarger createLargerEq createLcm createLog createLog10 createLog1p createLog2 createMax createMean createMin createMod createNorm createNthRoot createPow createRound createSec createSign createSin createSinh createSmaller createSmallerEq createSqrt createSquare createStd createSubtract createSum createTan createTanh createTranspose createUnaryMinus createUnaryPlus createVariance createXgcd den eigSym3 floorDivide frustumContainsPoint frustumFromMatrix frustumIntersectsAabb frustumIntersectsSphere importFactory isAccessorNode isArray isArrayNode isAssignmentNode isBigInt isBigNumber isBlockNode isBoolean isChain isCollection isComplex isConditionalNode isConstantNode isDate isDenseMatrix isFraction isFunction isFunctionAssignmentNode isFunctionNode isHelp isIndex isIndexNode isMap isMatrix isNode isNull isNumber isObject isObjectNode isObjectWrappingMap isOperatorNode isParenthesisNode isPartitionedMap isRange isRangeNode isRegExp isRelationalNode isResultSet isSparseMatrix isString isSymbolNode isUndefined isUnit mat3Inverse mat3Multiply mat3MulVec mat3ToQuat mat3Transpose mat4Compose mat4Decompose mat4Determinant mat4Invert mat4LookAt mat4Multiply mat4Orthographic mat4Perspective nanmean nanmedian nanstd nanvariance NoClosedFormError num parallelAxis quatConjugate quatIntegrate quatMultiply quatNormalize quatRotate rotateTensor solveBoxLcp vec2Add vec2Dot vec2Length vec2Normalize vec2Scale vec2ScaleAndAdd vec2Sub vec3Add vec3Cross vec3Dot vec3Length vec3Normalize vec3Scale vec3ScaleAndAdd vec3Sub">
     <a href="functions/other-exports-uncategorized.html">
-      <div class="cat-title">Other exports (uncategorized) <span class="cat-count">50</span></div>
+      <div class="cat-title">Other exports (uncategorized) <span class="cat-count">159</span></div>
       <div class="cat-desc"></div>
-      <div class="cat-funcs">createInstanceEvaluator, eigSym3, frustumContainsPoint, frustumFromMatrix, frustumIntersectsAabb, frustumIntersectsSphere, importFactory, lstsq, mat3Inverse, mat3Multiply, mat3MulVec, mat3ToQuat, ... (+38 more)</div>
+      <div class="cat-funcs">codataUncertainty, compile, createAbs, createAcos, createAcosh, createAcot, createAcsc, createAsec, createAsin, createAsinh, createAtan, createAtan2, ... (+147 more)</div>
     </a>
   </div>
 </div>
 
 <footer>
-  <p>Generated 2026-11-25 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-20 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 

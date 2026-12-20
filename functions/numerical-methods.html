@@ -44,7 +44,7 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Numerical Methods</div>
-  <h1><span>Numerical Methods</span> (47)</h1>
+  <h1><span>Numerical Methods</span> (49)</h1>
   <p class="cat-desc">Root-finding, optimization, linear systems, and differential equations.</p>
 </header>
 
@@ -57,9 +57,17 @@ h1 span { color: var(--accent); }
     <div class="example">bfgs(f, x0[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="cond" data-name="cond">
+  <div class="func-name">cond</div>
+  <div class="func-desc">Condition number (SVD ratio, JS)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cond(A)</div>
+  </div>
+</div>
 <div class="func-card" id="derivativeAt" data-name="derivativeat">
   <div class="func-name">derivativeAt</div>
-  <div class="func-desc">Exact scalar derivative of <code>f: ℝ → ℝ</code> at <code>x</code> via forward-mode autodiff (the <code>Dual</code> type; no finite differences)</div>
+  <div class="func-desc">Exact scalar derivative of <code>f: ℝ → ℝ</code> at <code>x</code> via forward-mode autodiff (the <code>Dual</code> type; no finite differences); <code>f</code> must be written with the typed arithmetic functions (<code>multiply</code>, <code>sin</code>, …), because a native operator such as <code>x * x</code> throws a <code>TypeError</code> (&quot;derivativeAt: the function must return a Dual; use the typed arithmetic functions&quot;)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">derivativeAt(f, x)</div>
@@ -131,7 +139,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="globalMinimize" data-name="globalminimize">
   <div class="func-name">globalMinimize</div>
-  <div class="func-desc">Global minimization</div>
+  <div class="func-desc">Global minimization by basin-hopping (random restarts of the Nelder–Mead local search; <code>bounds</code> is <code>[[lo, hi], …]</code>, <code>opts.nHops</code> default 20; uses <code>Math.random</code>, so results are not reproducible)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">globalMinimize(f, bounds[, opts])</div>
@@ -314,6 +322,14 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">quadprog(Q, c, A, b[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="rank" data-name="rank">
+  <div class="func-name">rank</div>
+  <div class="func-desc">Numerical rank: the number of singular values above <code>max(S)·max(m, n)·eps</code> (NumPy <code>matrix_rank</code>); an explicit <code>tol</code>, or a matrix with a non-finite entry, counts Gaussian-elimination pivots instead (JS)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rank(A[, tol])</div>
+  </div>
+</div>
 <div class="func-card" id="residue" data-name="residue">
   <div class="func-name">residue</div>
   <div class="func-desc">Partial-fraction residues</div>
@@ -356,7 +372,7 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
 </div>
 <div class="func-card" id="solveBVP" data-name="solvebvp">
   <div class="func-name">solveBVP</div>
-  <div class="func-desc">Boundary value problem solver for a general first-order system <code>y' = f(t,y)</code> via single shooting; <code>y0Guess</code> (default <code>[0, 0]</code>) sets the state dimension <code>n</code></div>
+  <div class="func-desc">Boundary value problem solver for a general first-order system <code>y' = f(t,y)</code> via single shooting; <code>y0Guess</code> (default <code>[0, 0]</code>) sets the state dimension <code>n</code>; only the endpoints of <code>mesh</code> are used, and the solution is returned on a fixed 51-point grid (<code>dt = span / 50</code>) as <code>{ t, y }</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">solveBVP(f, bc, mesh[, y0Guess])</div>
@@ -380,7 +396,7 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
 </div>
 <div class="func-card" id="solveODE" data-name="solveode">
   <div class="func-name">solveODE</div>
-  <div class="func-desc">ODE solver (factory layer)</div>
+  <div class="func-desc">ODE solver</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">solveODE(f, tspan, y0[, opts])</div>
@@ -428,7 +444,7 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
 </div>
 
 <footer>
-  <p>Generated 2026-11-25 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-20 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>

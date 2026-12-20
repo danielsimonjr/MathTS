@@ -44,8 +44,8 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Linear Algebra</div>
-  <h1><span>Linear Algebra</span> (122)</h1>
-  <p class="cat-desc">Operates on <code>DenseMatrix</code> (and <code>SparseMatrix</code> where applicable). Heavy operations are eligible for WASM/GPU acceleration via the matrix package.</p>
+  <h1><span>Linear Algebra</span> (111)</h1>
+  <p class="cat-desc">Operates on <code>DenseMatrix</code> (and <code>SparseMatrix</code> where applicable). The functions in this section run on JavaScript; none of them reaches the WASM or GPU tier (<code>det</code>, <code>inv</code>, <code>lup</code>, <code>qr</code>, <code>svd</code>, <code>eigs</code>, <code>cholesky</code>, <code>matrixPower</code> and <code>expm</code> made no WASM-backend call on a 60x60 input). Only the dense product behind <code>multiply</code> and <code>pow</code> can run on WASM: from 13,824 flops (<code>rows(A)·cols(A)·cols(B)</code>), and only after <code>await backendManager.initialize()</code> (from <code>@danielsimonjr/mathts-matrix</code>). The explicit <code>gpu*</code> helpers below are the only GPU entry points.</p>
 </header>
 
 <input type="text" class="search-box" id="search" placeholder="Filter Linear Algebra..." oninput="filterFuncs()">
@@ -83,7 +83,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="characteristicPolynomial" data-name="characteristicpolynomial">
   <div class="func-name">characteristicPolynomial</div>
-  <div class="func-desc">Characteristic polynomial</div>
+  <div class="func-desc">Characteristic polynomial coefficients, lowest degree first</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">characteristicPolynomial(A)</div>
@@ -130,23 +130,6 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">companion(coeffs)</div>
   </div>
-</div>
-<div class="func-card" id="cond" data-name="cond">
-  <div class="func-name">cond</div>
-  <div class="func-desc">Condition number (SVD ratio, JS)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">cond(A)</div>
-  </div>
-</div>
-<div class="func-card" id="condest" data-name="condest">
-  <div class="func-name">condest</div>
-  <div class="func-desc">Hager/Higham <strong>estimate</strong> of the 1-norm condition number <code>‖A‖₁·‖A⁻¹‖₁</code> without forming <code>A⁻¹</code> (a close lower bound; exact <code>cond</code> uses a full SVD); square input, only <code>p = 1</code> is implemented</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">condest(A[, p])</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">DenseMatrix</span></span></div>
 </div>
 <div class="func-card" id="cosm" data-name="cosm">
   <div class="func-name">cosm</div>
@@ -254,10 +237,10 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="diag" data-name="diag">
   <div class="func-name">diag</div>
-  <div class="func-desc">Diagonal matrix or diagonal extraction</div>
+  <div class="func-desc">Diagonal matrix (offset <code>k</code>) or diagonal extraction</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diag(v)</div>
+    <div class="example">diag(v[, k])</div>
   </div>
 </div>
 <div class="func-card" id="disableGpu" data-name="disablegpu">
@@ -292,18 +275,9 @@ h1 span { color: var(--accent); }
     <div class="example">eigsh(A, k[, opts])</div>
   </div>
 </div>
-<div class="func-card" id="eigvals" data-name="eigvals">
-  <div class="func-name">eigvals</div>
-  <div class="func-desc">Eigenvalues only, as <code>{ re, im }</code> pairs (skips the eigenvector computation)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">eigvals(A[, opts])</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">number[][]</span></span></div>
-</div>
 <div class="func-card" id="elementwiseChainGpuDispatch" data-name="elementwisechaingpudispatch">
   <div class="func-name">elementwiseChainGpuDispatch</div>
-  <div class="func-desc"><span class="prose">&gt; <strong>WebGPU coverage at the typed-dispatch layer is deliberately SMALL — 2 of 219.</strong> The &gt; generated report <code>webgpu-pairing.md</code> (not committed; <code>bun run docs:deps</code> writes it) lists <strong>9 standalone &gt; functions</strong> that route to the GPU (<code>fuseUnaryChainAsync</code>, <code>fuseUnaryChainReduceAsync</code>, &gt; <code>elementwiseChainGpuDispatch</code>,…</span></div>
+  <div class="func-desc"><span class="prose">&gt; <strong>WebGPU coverage at the typed-dispatch layer is deliberately SMALL — 2 of 216.</strong> The &gt; generated report <code>webgpu-pairing.md</code> (not committed; <code>bun run docs:deps</code> writes it) lists the &gt; standalone functions that route to the GPU (<code>fuseUnaryChainAsync</code>, <code>fuseUnaryChainReduceAsync</code>, &gt; <code>fftGpuDispatch</code>, and the four…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">elementwiseChainGpuDispatch(…)</div>
@@ -311,7 +285,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="elementwiseChainReduceGpuDispatch" data-name="elementwisechainreducegpudispatch">
   <div class="func-name">elementwiseChainReduceGpuDispatch</div>
-  <div class="func-desc"><span class="prose">&gt; <strong>WebGPU coverage at the typed-dispatch layer is deliberately SMALL — 2 of 219.</strong> The &gt; generated report <code>webgpu-pairing.md</code> (not committed; <code>bun run docs:deps</code> writes it) lists <strong>9 standalone &gt; functions</strong> that route to the GPU (<code>fuseUnaryChainAsync</code>, <code>fuseUnaryChainReduceAsync</code>, &gt; <code>elementwiseChainGpuDispatch</code>,…</span></div>
+  <div class="func-desc"><span class="prose">&gt; <strong>WebGPU coverage at the typed-dispatch layer is deliberately SMALL — 2 of 216.</strong> The &gt; generated report <code>webgpu-pairing.md</code> (not committed; <code>bun run docs:deps</code> writes it) lists the &gt; standalone functions that route to the GPU (<code>fuseUnaryChainAsync</code>, <code>fuseUnaryChainReduceAsync</code>, &gt; <code>fftGpuDispatch</code>, and the four…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">elementwiseChainReduceGpuDispatch(…)</div>
@@ -319,7 +293,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="enableGpu" data-name="enablegpu">
   <div class="func-name">enableGpu</div>
-  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 4,096 via <code>poolOptions(..., 'matmul')</code>). When the path calls <code>shouldParallelize(n)</code> <strong>without</strong> an op name, only the…</span></div>
+  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 7,077,888 multiply-adds via <code>poolOptions(..., 'matmul')</code> — 192³, the smallest measured size where workers took at most 0.90 of…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">enableGpu(…)</div>
@@ -335,7 +309,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="fftGpuDispatch" data-name="fftgpudispatch">
   <div class="func-name">fftGpuDispatch</div>
-  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 4,096 via <code>poolOptions(..., 'matmul')</code>). When the path calls <code>shouldParallelize(n)</code> <strong>without</strong> an op name, only the…</span></div>
+  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 7,077,888 multiply-adds via <code>poolOptions(..., 'matmul')</code> — 192³, the smallest measured size where workers took at most 0.90 of…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">fftGpuDispatch(…)</div>
@@ -368,7 +342,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="fuseUnaryChainAsync" data-name="fuseunarychainasync">
   <div class="func-name">fuseUnaryChainAsync</div>
-  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 4,096 via <code>poolOptions(..., 'matmul')</code>). When the path calls <code>shouldParallelize(n)</code> <strong>without</strong> an op name, only the…</span></div>
+  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 7,077,888 multiply-adds via <code>poolOptions(..., 'matmul')</code> — 192³, the smallest measured size where workers took at most 0.90 of…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">fuseUnaryChainAsync(…)</div>
@@ -376,7 +350,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="fuseUnaryChainReduceAsync" data-name="fuseunarychainreduceasync">
   <div class="func-name">fuseUnaryChainReduceAsync</div>
-  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 4,096 via <code>poolOptions(..., 'matmul')</code>). When the path calls <code>shouldParallelize(n)</code> <strong>without</strong> an op name, only the…</span></div>
+  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 7,077,888 multiply-adds via <code>poolOptions(..., 'matmul')</code> — 192³, the smallest measured size where workers took at most 0.90 of…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">fuseUnaryChainReduceAsync(…)</div>
@@ -586,15 +560,6 @@ h1 span { color: var(--accent); }
     <div class="example">lowRankApprox(A, k)</div>
   </div>
 </div>
-<div class="func-card" id="lq" data-name="lq">
-  <div class="func-name">lq</div>
-  <div class="func-desc">QR-family variants built from reduced QR: <code>A = L·Q</code> (<code>L</code> lower, <code>Q</code> has orthonormal rows), <code>A = R·Q</code> (<code>R</code> upper, orthonormal rows), <code>A = Q·L</code> (orthonormal columns, <code>L</code> lower)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">lq(A)</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">DenseMatrix</span></span></div>
-</div>
 <div class="func-card" id="lsolve" data-name="lsolve">
   <div class="func-name">lsolve</div>
   <div class="func-desc">Forward substitution (lower-triangular)</div>
@@ -629,7 +594,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="lyap" data-name="lyap">
   <div class="func-name">lyap</div>
-  <div class="func-desc">Solve the Lyapunov equation</div>
+  <div class="func-desc">Solve the continuous Lyapunov equation <code>A P + P Aᵀ + Q = 0</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">lyap(A, Q)</div>
@@ -659,18 +624,9 @@ h1 span { color: var(--accent); }
     <div class="example">matrixLogm(A)</div>
   </div>
 </div>
-<div class="func-card" id="matrixPinv" data-name="matrixpinv">
-  <div class="func-name">matrixPinv</div>
-  <div class="func-desc">Moore–Penrose pseudoinverse via SVD with <code>rcond·max(S)</code> thresholding; the matrix package's routine under a non-colliding name (the typed pinv also accepts nested arrays)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">matrixPinv(A[, { rcond }])</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">DenseMatrix</span></span></div>
-</div>
 <div class="func-card" id="matrixRank" data-name="matrixrank">
   <div class="func-name">matrixRank</div>
-  <div class="func-desc">Rank</div>
+  <div class="func-desc">Rank by row reduction (<code>tol</code> default 1e-10)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">matrixRank(A)</div>
@@ -718,7 +674,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="parallelFFT" data-name="parallelfft">
   <div class="func-name">parallelFFT</div>
-  <div class="func-desc">FFT → <code>{ real, imag, originalLength }</code></div>
+  <div class="func-desc">FFT → <code>{ real, imag, originalLength }</code>; <code>real</code> / <code>imag</code> are zero-padded to the next power of two (<code>originalLength</code> is the input length); a <code>number[]</code> input is computed synchronously (no <code>Promise</code>), a <code>Float64Array</code> input returns a <code>Promise</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">parallelFFT(x)</div>
@@ -758,24 +714,6 @@ h1 span { color: var(--accent); }
     <div class="example">polarDecomposition(A)</div>
   </div>
 </div>
-<div class="func-card" id="powerIteration" data-name="poweriteration">
-  <div class="func-name">powerIteration</div>
-  <div class="func-desc">Dominant eigenpair <code>{ value, vector }</code> (defaults 1000 iterations, 1e-12)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">powerIteration(A[, { maxIterations, tolerance }])</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">number[][]</span></span></div>
-</div>
-<div class="func-card" id="ql" data-name="ql">
-  <div class="func-name">ql</div>
-  <div class="func-desc">QR-family variants built from reduced QR: <code>A = L·Q</code> (<code>L</code> lower, <code>Q</code> has orthonormal rows), <code>A = R·Q</code> (<code>R</code> upper, orthonormal rows), <code>A = Q·L</code> (orthonormal columns, <code>L</code> lower)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">ql(A)</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">DenseMatrix</span></span></div>
-</div>
 <div class="func-card" id="qr" data-name="qr">
   <div class="func-name">qr</div>
   <div class="func-desc">QR decomposition</div>
@@ -784,29 +722,12 @@ h1 span { color: var(--accent); }
     <div class="example">qr(A)</div>
   </div>
 </div>
-<div class="func-card" id="qrPivoted" data-name="qrpivoted">
-  <div class="func-name">qrPivoted</div>
-  <div class="func-desc">Column-pivoted rank-revealing QR: <code>{ Q, R, P, rank }</code> with <code>A[:, P] = Q·R</code>; <code>rank</code> counts <code>|R_ii| &gt; tolerance·|R_00|</code> (default 1e-10)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">qrPivoted(A[, { tolerance }])</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">DenseMatrix</span></span></div>
-</div>
 <div class="func-card" id="qz" data-name="qz">
   <div class="func-name">qz</div>
   <div class="func-desc">Generalized (QZ) Schur decomposition of <code>(A, B)</code>; returns orthogonal <code>Q</code>, <code>Z</code> and upper-(quasi-)triangular <code>AA</code>, <code>BB</code> with <code>A = Q·AA·Zᵀ</code>, <code>B = Q·BB·Zᵀ</code> (matches <code>scipy.linalg.qz</code>; factors not unique)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">qz(A, B)</div>
-  </div>
-</div>
-<div class="func-card" id="rank" data-name="rank">
-  <div class="func-name">rank</div>
-  <div class="func-desc">Numerical rank (Gaussian elimination, JS)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">rank(A)</div>
   </div>
 </div>
 <div class="func-card" id="rationalNullspace" data-name="rationalnullspace">
@@ -827,7 +748,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="resetGpuElementwise" data-name="resetgpuelementwise">
   <div class="func-name">resetGpuElementwise</div>
-  <div class="func-desc"><span class="prose"><strong>Per-call override.</strong> <code>enableGpu()</code> is process-global state — any dependency could flip it. Pass <code>{ gpu: true | false }</code> as the <strong>last</strong> argument — third for <code>fuseUnaryChainAsync</code> / <code>elementwiseChainGpuDispatch</code>, fourth for <code>fuseUnaryChainReduceAsync</code> / <code>elementwiseChainReduceGpuDispatch</code> (or to…</span></div>
+  <div class="func-desc"><span class="prose"><strong>Per-call override.</strong> <code>enableGpu()</code> is process-global state — any dependency could flip it. Pass <code>{ gpu: true | false }</code> as the <strong>last</strong> argument — third for <code>fuseUnaryChainAsync</code> / <code>elementwiseChainGpuDispatch</code>, fourth for <code>fuseUnaryChainReduceAsync</code> / <code>elementwiseChainReduceGpuDispatch</code> / <code>fftGpuDispatch</code> — to…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">resetGpuElementwise(…)</div>
@@ -864,15 +785,6 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">rowReduce(A)</div>
   </div>
-</div>
-<div class="func-card" id="rq" data-name="rq">
-  <div class="func-name">rq</div>
-  <div class="func-desc">QR-family variants built from reduced QR: <code>A = L·Q</code> (<code>L</code> lower, <code>Q</code> has orthonormal rows), <code>A = R·Q</code> (<code>R</code> upper, orthonormal rows), <code>A = Q·L</code> (orthonormal columns, <code>L</code> lower)</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">rq(A)</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">DenseMatrix</span></span></div>
 </div>
 <div class="func-card" id="schur" data-name="schur">
   <div class="func-name">schur</div>
@@ -939,14 +851,6 @@ h1 span { color: var(--accent); }
     <div class="example">subspaceAngles(A, B)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number[][]</span></span></div>
-</div>
-<div class="func-card" id="svd" data-name="svd">
-  <div class="func-name">svd</div>
-  <div class="func-desc">Full singular value decomposition — <code>{ U, S, V, rank }</code>, <code>S</code> descending</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">svd(A)</div>
-  </div>
 </div>
 <div class="func-card" id="svds" data-name="svds">
   <div class="func-name">svds</div>
@@ -1046,7 +950,7 @@ h1 span { color: var(--accent); }
 </div>
 
 <footer>
-  <p>Generated 2026-11-25 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-20 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>

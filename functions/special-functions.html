@@ -44,7 +44,7 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Special Functions</div>
-  <h1><span>Special Functions</span> (99)</h1>
+  <h1><span>Special Functions</span> (100)</h1>
   <p class="cat-desc">The <code>Float64Array</code> signatures are synchronous. To use worker threads, call <code>computePool.applyKernel(x, workerKernel(name, ...params))</code>. The worker result is equal to the synchronous result bit for bit. See the migration guide.</p>
 </header>
 
@@ -283,7 +283,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="ellipticE" data-name="elliptice">
   <div class="func-name">ellipticE</div>
-  <div class="func-desc">Complete elliptic integrals (JS; WASM dispatch refused; workers unreachable)</div>
+  <div class="func-desc">Complete elliptic integrals (JS; WASM dispatch refused; <code>workerKernel('ellipticK')</code> works)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">ellipticE(m)</div>
@@ -307,7 +307,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="ellipticK" data-name="elliptick">
   <div class="func-name">ellipticK</div>
-  <div class="func-desc">Complete elliptic integrals (JS; WASM dispatch refused; workers unreachable)</div>
+  <div class="func-desc">Complete elliptic integrals (JS; WASM dispatch refused; <code>workerKernel('ellipticK')</code> works)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">ellipticK(m)</div>
@@ -323,7 +323,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="erf" data-name="erf">
   <div class="func-name">erf</div>
-  <div class="func-desc">Error function (factory layer)</div>
+  <div class="func-desc">Error function</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">erf(x)</div>
@@ -435,7 +435,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="gamma" data-name="gamma">
   <div class="func-name">gamma</div>
-  <div class="func-desc">Gamma function (factory layer)</div>
+  <div class="func-desc">Gamma function</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">gamma(x)</div>
@@ -603,16 +603,16 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="lgamma" data-name="lgamma">
   <div class="func-name">lgamma</div>
-  <div class="func-desc">Log-gamma (<code>typed</code> + factory); WASM only after <code>loadWasm()</code> at n ≥ 1 048 576</div>
+  <div class="func-desc">Log-gamma (<code>typed</code> + factory); WASM only after <code>loadWasm()</code> at n ≥ 131 072</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">lgamma(x)</div>
   </div>
-  <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥1 M)</span></span></div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (131K)</span></span></div>
 </div>
 <div class="func-card" id="loadWasm" data-name="loadwasm">
   <div class="func-name">loadWasm</div>
-  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 4,096 via <code>poolOptions(..., 'matmul')</code>). When the path calls <code>shouldParallelize(n)</code> <strong>without</strong> an op name, only the…</span></div>
+  <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 7,077,888 multiply-adds via <code>poolOptions(..., 'matmul')</code> — 192³, the smallest measured size where workers took at most 0.90 of…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">loadWasm(…)</div>
@@ -834,9 +834,17 @@ h1 span { color: var(--accent); }
     <div class="example">wigner6j(j1, j2, j3, j4, j5, j6)</div>
   </div>
 </div>
+<div class="func-card" id="workerKernel" data-name="workerkernel">
+  <div class="func-name">workerKernel</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">workerKernel(…)</div>
+  </div>
+</div>
 <div class="func-card" id="zeta" data-name="zeta">
   <div class="func-name">zeta</div>
-  <div class="func-desc">Riemann zeta function (factory layer)</div>
+  <div class="func-desc">Riemann zeta function</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">zeta(s)</div>
@@ -844,7 +852,7 @@ h1 span { color: var(--accent); }
 </div>
 
 <footer>
-  <p>Generated 2026-11-25 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-20 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>

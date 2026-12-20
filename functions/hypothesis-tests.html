@@ -45,7 +45,7 @@ h1 span { color: var(--accent); }
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Hypothesis Tests</div>
   <h1><span>Hypothesis Tests</span> (39)</h1>
-  <p class="cat-desc">All return structured result objects.</p>
+  <p class="cat-desc">All return structured result objects. Four tests — <code>chiSquareTest</code>, <code>kolmogorovSmirnovTest</code>, <code>mannWhitneyTest</code>, and <code>shapiroWilkTest</code> — dispatch to the worker pool for <code>n ≥ 4096</code> (named ops in <code>DEFAULT_THRESHOLD_BY_OP</code>; <code>functions/src/typed/hypothesis-tests/shared.ts</code>); below that they run inline.</p>
 </header>
 
 <input type="text" class="search-box" id="search" placeholder="Filter Hypothesis Tests..." oninput="filterFuncs()">
@@ -104,6 +104,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">chiSquareTest(observed, expected)</div>
   </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel (n ≥ 4096)</span></span></div>
 </div>
 <div class="func-card" id="cochranQ" data-name="cochranq">
   <div class="func-name">cochranQ</div>
@@ -200,6 +201,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">kolmogorovSmirnovTest(sample[, sample2])</div>
   </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel (n ≥ 4096)</span></span></div>
 </div>
 <div class="func-card" id="kruskalWallis" data-name="kruskalwallis">
   <div class="func-name">kruskalWallis</div>
@@ -224,6 +226,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">mannWhitneyTest(sample1, sample2)</div>
   </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel (n ≥ 4096)</span></span></div>
 </div>
 <div class="func-card" id="mcnemar" data-name="mcnemar">
   <div class="func-name">mcnemar</div>
@@ -312,6 +315,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">shapiroWilkTest(sample)</div>
   </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel (n ≥ 4096)</span></span></div>
 </div>
 <div class="func-card" id="signTest" data-name="signtest">
   <div class="func-name">signTest</div>
@@ -363,7 +367,7 @@ h1 span { color: var(--accent); }
 </div>
 
 <footer>
-  <p>Generated 2026-11-25 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-20 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>

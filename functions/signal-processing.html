@@ -45,7 +45,7 @@ h1 span { color: var(--accent); }
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Signal Processing</div>
   <h1><span>Signal Processing</span> (103)</h1>
-  <p class="cat-desc"><code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelConv</code>, and related <code>parallel*</code> helpers may return a <code>Promise</code>, but FFT/conv op thresholds in <code>ComputePool</code> are <code>'never'</code> today — they run the sequential radix-2 / FFT convolution core inline unless a future threshold retune enables workers. Optional WebGPU FFT (<code>enableGpu()</code>, power-of-two n ≥ 262 144) is separate from the worker pool.</p>
+  <p class="cat-desc"><code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelConv</code>, and related <code>parallel*</code> helpers may return a <code>Promise</code>: <code>parallelFFT(number[])</code> is synchronous and returns the result object directly, while its <code>Float64Array</code> signature, <code>parallelIFFT</code>, <code>parallelConv</code> and the other <code>parallel*</code> helpers are async. The <code>'parallelFFT'</code> op is <code>'never'</code> in <code>ComputePool</code> (read by <code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelFFTMagnitude</code> and <code>parallelFFTPower</code>), so the radix-2 core runs inline. <code>parallelConv</code>'s own <code>'never'</code> entry (like <code>fft2d</code>'s, which is synchronous) is not consulted; instead <code>parallelConv</code> / <code>parallelXCorr</code> / <code>parallelAutoCorr</code> gate a worker <code>fftBatch</code> through a <strong>nameless</strong> <code>shouldParallelize(2·nextPow2(n + m − 1))</code> call, so those three DO engage workers once that argument reaches the 50,000-element global fallback (a padded length of 32,768 or more). Optional WebGPU FFT (<code>enableGpu()</code>, power-of-two n ≥ 262 144, <code>Float64Array</code> input only, f32 precision) is separate from the worker pool.</p>
 </header>
 
 <input type="text" class="search-box" id="search" placeholder="Filter Signal Processing..." oninput="filterFuncs()">
@@ -59,10 +59,10 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="bandpassFilter" data-name="bandpassfilter">
   <div class="func-name">bandpassFilter</div>
-  <div class="func-desc">Band-pass filter (JS)</div>
+  <div class="func-desc">Windowed-sinc FIR band-pass filter; <code>f1</code> / <code>f2</code> normalized to the sample rate (0 to 0.5), <code>order</code> default 31 (JS)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bandpassFilter(x, f1, f2)</div>
+    <div class="example">bandpassFilter(x, f1, f2[, order])</div>
   </div>
 </div>
 <div class="func-card" id="bartlettPSD" data-name="bartlettpsd">
@@ -209,7 +209,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="csd" data-name="csd">
   <div class="func-name">csd</div>
-  <div class="func-desc">Cross-spectral density of <code>x</code>/<code>y</code> via Welch averaging (segment, window, FFT, average <code>X·conj(Y)</code>); <code>opts = { nperseg, noverlap, window, fs }</code> → <code>{ frequencies, power }</code> — <code>scipy.signal.csd</code></div>
+  <div class="func-desc">Cross-spectral density of <code>x</code>/<code>y</code> via Welch averaging (segment, window, FFT, average <code>X·conj(Y)</code>); <code>opts = { nperseg, noverlap, window, fs, periodic, detrend }</code> (<code>periodic</code> default <code>true</code>, <code>detrend</code> default <code>'constant'</code>, as for <code>welchPSD</code>) → <code>{ frequencies, power }</code> — <code>scipy.signal.csd</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">csd(x, y[, opts])</div>
@@ -266,7 +266,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="dwt" data-name="dwt">
   <div class="func-name">dwt</div>
-  <div class="func-desc">Discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)</div>
+  <div class="func-desc">Discrete wavelet transform → <code>{ approx, detail }</code> (haar/db1-4/sym2-4/coif1-2)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">dwt(x[, wavelet])</div>
@@ -291,7 +291,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="fft" data-name="fft">
   <div class="func-name">fft</div>
-  <div class="func-desc">Discrete Fourier transform / inverse (factory layer)</div>
+  <div class="func-desc">Discrete Fourier transform / inverse</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">fft(x)</div>
@@ -299,7 +299,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="fft2d" data-name="fft2d">
   <div class="func-name">fft2d</div>
-  <div class="func-desc">2D FFT (synchronous; for worker threads use <code>computePool.fftBatch</code>)</div>
+  <div class="func-desc">2D FFT → <code>{ real, imag }</code> (rows and columns are zero-padded to powers of two; synchronous; for worker threads use <code>computePool.fftBatch</code>)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">fft2d(matrix)</div>
@@ -388,7 +388,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="freqz" data-name="freqz">
   <div class="func-name">freqz</div>
-  <div class="func-desc">Digital filter frequency response (factory layer)</div>
+  <div class="func-desc">Digital filter frequency response</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">freqz(b, a)</div>
@@ -414,7 +414,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="getWindow" data-name="getwindow">
   <div class="func-name">getWindow</div>
-  <div class="func-desc">Window by name: the ten above plus <code>hamming</code>, <code>hann</code>, <code>blackman</code>, <code>bartlett</code>, <code>rectangular</code>; <code>param</code> is beta / std / alpha / tau; the classic five delegate to <code>windowFunction</code> and are always symmetric</div>
+  <div class="func-desc">Window by lower-case name (e.g. <code>'blackmanharris'</code>, not <code>'blackmanHarris'</code>): the ten above plus <code>hamming</code>, <code>hann</code>, <code>blackman</code>, <code>bartlett</code>, <code>rectangular</code>; <code>param</code> is beta / std / alpha / tau; the classic five delegate to <code>windowFunction</code> and are always symmetric</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">getWindow(name, n[, param])</div>
@@ -439,10 +439,10 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="highpassFilter" data-name="highpassfilter">
   <div class="func-name">highpassFilter</div>
-  <div class="func-desc">High-pass filter (JS)</div>
+  <div class="func-desc">Windowed-sinc FIR high-pass filter; same <code>fc</code> / <code>order</code> convention as <code>lowpassFilter</code> (JS)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">highpassFilter(x, fc)</div>
+    <div class="example">highpassFilter(x, fc[, order])</div>
   </div>
 </div>
 <div class="func-card" id="hilbertTransform" data-name="hilberttransform">
@@ -474,12 +474,12 @@ h1 span { color: var(--accent); }
   <div class="func-desc">Inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">idwt(cA, cD[, wavelet])</div>
+    <div class="example">idwt(approx, detail[, wavelet])</div>
   </div>
 </div>
 <div class="func-card" id="ifft" data-name="ifft">
   <div class="func-name">ifft</div>
-  <div class="func-desc">Discrete Fourier transform / inverse (factory layer)</div>
+  <div class="func-desc">Discrete Fourier transform / inverse</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">ifft(X)</div>
@@ -580,10 +580,10 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="lowpassFilter" data-name="lowpassfilter">
   <div class="func-name">lowpassFilter</div>
-  <div class="func-desc">Low-pass filter (JS)</div>
+  <div class="func-desc">Windowed-sinc FIR low-pass filter; <code>fc</code> normalized to the sample rate (0 to 0.5), <code>order</code> default 31 (JS)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lowpassFilter(x, fc)</div>
+    <div class="example">lowpassFilter(x, fc[, order])</div>
   </div>
 </div>
 <div class="func-card" id="medfilt" data-name="medfilt">
@@ -596,7 +596,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="multiTaperPSD" data-name="multitaperpsd">
   <div class="func-name">multiTaperPSD</div>
-  <div class="func-desc">Thomson multi-taper PSD; averages <code>K</code> Slepian-tapered periodograms to cut leakage; <code>opts = { nfft, K }</code> (default K=5) → <code>{ psd, frequencies }</code> (JS)</div>
+  <div class="func-desc">Thomson multi-taper PSD; averages <code>K</code> sine-family tapered periodograms (an approximation of Slepian tapers) to cut leakage; <code>opts = { nfft, K }</code> (default <code>nfft</code> the next power of two ≥ the signal length, <code>K</code> = 5) → <code>{ psd, frequencies }</code> (JS)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">multiTaperPSD(x[, opts])</div>
@@ -618,7 +618,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">parallelAutoCorr(a)</div>
   </div>
-  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel†</span></span></div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel</span></span></div>
 </div>
 <div class="func-card" id="parallelConv" data-name="parallelconv">
   <div class="func-name">parallelConv</div>
@@ -627,7 +627,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">parallelConv(a, b)</div>
   </div>
-  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel†</span></span></div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel</span></span></div>
 </div>
 <div class="func-card" id="parallelFFTMagnitude" data-name="parallelfftmagnitude">
   <div class="func-name">parallelFFTMagnitude</div>
@@ -654,7 +654,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">parallelXCorr(a, b)</div>
   </div>
-  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel†</span></span></div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel</span></span></div>
 </div>
 <div class="func-card" id="parzenWindow" data-name="parzenwindow">
   <div class="func-name">parzenWindow</div>
@@ -691,10 +691,11 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="resample" data-name="resample">
   <div class="func-name">resample</div>
-  <div class="func-desc">Signal resampling</div>
+  <div class="func-desc">Signal resampling: the 2-argument form Fourier-resamples to that many samples (a positive integer, as in <code>scipy.signal.resample</code>); the 3-argument form linearly interpolates from <code>oldRate</code> to <code>newRate</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">resample(x, ratio)</div>
+    <div class="example">resample(x, num)
+resample(x, newRate, oldRate)</div>
   </div>
 </div>
 <div class="func-card" id="rfft" data-name="rfft">
@@ -870,7 +871,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="welchPSD" data-name="welchpsd">
   <div class="func-name">welchPSD</div>
-  <div class="func-desc">Welch overlapped-segment-averaging PSD; <code>opts = { frameLength, overlap, window }</code> (defaults 256 clamped to the signal length, frameLength/2, <code>'hann'</code>; a frame that is not a power of two uses an exact-length DFT) → <code>{ psd, frequencies, frameLength }</code> (JS; WASM refused by policy)</div>
+  <div class="func-desc">Welch overlapped-segment-averaging PSD; <code>opts = { frameLength, overlap, window, periodic, detrend }</code> (defaults 256 clamped to the signal length, frameLength/2, <code>'hann'</code>, <code>true</code> (DFT-periodic window), <code>'constant'</code> (subtract each segment's mean, as SciPy); a frame that is not a power of two uses an exact-length DFT) → <code>{ psd, frequencies, frameLength }</code> (JS; WASM refused by policy)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">welchPSD(x[, opts])</div>
@@ -902,7 +903,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="zpk2tf" data-name="zpk2tf">
   <div class="func-name">zpk2tf</div>
-  <div class="func-desc">Zero-pole-gain → transfer function (factory layer)</div>
+  <div class="func-desc">Zero-pole-gain → transfer function</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">zpk2tf(z, p, k)</div>
@@ -910,7 +911,7 @@ h1 span { color: var(--accent); }
 </div>
 
 <footer>
-  <p>Generated 2026-11-25 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-20 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
