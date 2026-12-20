@@ -1,10 +1,11 @@
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, gammaincScalar } from '../../wasm/special/scalars.js';
-import { normalSampleRng } from '../../probability/gamma-sample.js';
+import { gammaSampleRng } from '../../probability/gamma-sample.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
-import { _normalRandom } from './random.js';
+import { _gammaRandom } from './random.js';
+import { gammaDist } from './gamma.js';
 
 // ======================================================================// chiSquaredDist
 // ======================================================================
@@ -35,41 +36,18 @@ export function chiSquaredDist(k: number): Distribution {
       if (x <= 0) return 0;
       return gammaincScalar(halfK, x / 2);
     },
-    quantile: (p: f64) => {
-      if (p !== p) return NaN;
-      // Newton's method
-      if (p <= 0) return 0;
-      if (p >= 1) return Infinity;
-      let x = k; // initial guess
-      for (let i = 0; i < 100; i++) {
-        const fx = gammaincScalar(halfK, x / 2) - p;
-        const dx = Math.exp((halfK - 1) * Math.log(x) - x / 2 - halfK * Math.LN2 - _lgamma(halfK));
-        if (dx === 0) break;
-        x = Math.max(1e-15, x - fx / dx);
-        if (Math.abs(fx) < 1e-12) break;
-      }
-      return x;
-    },
+    // chi-square(k) is Gamma(shape k/2, scale 2). The old Newton iteration from x = k
+    // diverged in the lower tail, and summing ceil(k) squared normals is only chi-square
+    // for integer k (#1592).
+    quantile: (p: f64) => (Number.isNaN(k) ? NaN : gammaDist(halfK, { scale: 2 }).quantile(p)),
     mean: k,
     variance: 2 * k,
-    sample: () => {
-      let sum = 0;
-      for (let i = 0; i < k; i++) {
-        const z = _normalRandom();
-        sum += z * z;
-      }
-      return sum;
-    },
+    sample: () => _gammaRandom(halfK) * 2,
     sampleN: (n: number, opts?: SampleNOptions) =>
       _sampleNDispatch(null, [], n, opts, (count, rng) => {
         const out = new Float64Array(count);
         for (let j = 0; j < count; j++) {
-          let sum = 0;
-          for (let i = 0; i < k; i++) {
-            const z = normalSampleRng(rng);
-            sum += z * z;
-          }
-          out[j] = sum;
+          out[j] = gammaSampleRng(halfK, rng) * 2;
         }
         return out;
       }),

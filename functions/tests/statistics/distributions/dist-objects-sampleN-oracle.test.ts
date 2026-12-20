@@ -72,16 +72,11 @@ describe('dist-objects sampleN seeded oracle (M14)', () => {
     ]);
   });
 
-  it('chi-square k=3 sampleN matches oracle buffer', async () => {
+  it('chi-square k=3 sampleN matches the Gamma(k/2, scale 2) oracle buffer', async () => {
+    // Since #1592 the chi-square sampler draws Gamma(k/2, scale 2), which is chi-square for
+    // non-integer k as well; it used to sum k squared normals.
     const k = 3;
-    const expected = oracleSampleN(8, SEED, (rng) => {
-      let sum = 0;
-      for (let i = 0; i < k; i++) {
-        const z = oracleNormalRng(rng);
-        sum += z * z;
-      }
-      return sum;
-    });
+    const expected = oracleSampleN(8, SEED, (rng) => gammaSampleRng(k / 2, rng) * 2);
     const out = await chiSquaredDist(k).sampleN(8, { seed: SEED });
     expectBufferEqual(out, expected);
   });
@@ -117,11 +112,8 @@ describe('dist-objects sampleN seeded oracle (M14)', () => {
     expectBufferEqual(out, expected);
   });
 
-  it('chi-square k=1 uses one normal draw per sample', async () => {
-    const expected = oracleSampleN(4, 99, (rng) => {
-      const z = oracleNormalRng(rng);
-      return z * z;
-    });
+  it('chi-square k=1 sampleN matches the Gamma(1/2, scale 2) oracle buffer', async () => {
+    const expected = oracleSampleN(4, 99, (rng) => gammaSampleRng(0.5, rng) * 2);
     const out = await chiSquaredDist(1).sampleN(4, { seed: 99 });
     expectBufferEqual(out, expected);
   });

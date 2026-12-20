@@ -25,8 +25,10 @@ import { modPow } from './modular.js';
  * Simple continued fraction expansion `[a0, a1, a2, ...]` of `x`, where
  * `a_i = floor(r)` and `r <- 1 / (r - a_i)`.
  *
- * Stops after `maxTerms` (default 20) or once the fractional part is smaller
- * than `1e-12` (the remaining value is effectively an integer).
+ * Stops after `maxTerms` (default 20), once the fractional part is exactly 0, or once
+ * a remainder is within `1e-10` relative of an integer (rounding noise of a decimal input),
+ * so a decimal such as 3.245 gives its exact expansion `[3, 4, 12, 4]` rather than the
+ * expansion of its rounding noise.
  *
  * @param x - The number to expand
  * @param maxTerms - Maximum number of terms to compute (default 20)
@@ -42,11 +44,20 @@ export function continuedFraction(x: number, maxTerms = 20): number[] {
   const terms: number[] = [];
   let r = x;
   for (let i = 0; i < maxTerms; i++) {
+    // A decimal input carries rounding noise, which shows up as a remainder just below the
+    // next integer (3.999999999996 instead of 4). Treat a remainder within rounding distance
+    // of an integer as that integer, so 3.245 expands to [3, 4, 12, 4] (#1599).
+    const nearest = Math.round(r);
+    if (nearest !== 0 && Math.abs(r - nearest) <= 1e-10 * Math.abs(r)) {
+      terms.push(nearest);
+      break;
+    }
     const a = Math.floor(r);
     terms.push(a);
     const frac = r - a;
-    if (frac < 1e-12) break;
+    if (frac === 0) break;
     r = 1 / frac;
+    if (!Number.isFinite(r)) break;
   }
   return terms;
 }
