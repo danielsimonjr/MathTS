@@ -377,7 +377,7 @@ independently of `functions`.
 ```typescript
 export function create(all): MathInstance
 export const all
-export interface MathInstance, MathJSConfig
+export interface MathInstance, CompatConfig
 // math.add(1,2) · math.complex(3,4) · math.matrix([...]) — delegates to core types + operations
 ```
 

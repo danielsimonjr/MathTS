@@ -5,7 +5,7 @@ import {
 } from './compat-matrix-ownership.js';
 import { withSparseBignumber } from './compat-sparse-matrix.js';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 import {
   DenseMatrix as NativeDenseMatrix,
   SparseMatrix as NativeSparseMatrix,
@@ -21,7 +21,7 @@ import { sparseSwapRows } from '../linear-algebra/sparse-swap-rows.js';
 import { setFunctionMetadata } from '../function-metadata.js';
 import { instanceSymbols } from '../instance/instance-symbols.js';
 
-type ReadTolerances = () => Pick<MathJSConfig, 'relTol' | 'absTol'>;
+type ReadTolerances = () => Pick<CompatConfig, 'relTol' | 'absTol'>;
 
 function filterSparseNumberZeros(data: unknown[], readTolerances: ReadTolerances): unknown[] {
   const { relTol, absTol } = readTolerances();

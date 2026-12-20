@@ -13,7 +13,7 @@ import { isBigNumber, mathTyped } from '@danielsimonjr/mathts-core';
 import { toCompatError, withCompatErrors } from '../errors/error-mapping.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { COMPAT_KERNEL_FUNCTION_NAMES } from '../dispatch/kernel.js';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 
 /** Per-instance forwarder (unique identity, no config wrapper overhead). */
 export function bindShim<T extends (...args: unknown[]) => unknown>(
@@ -78,7 +78,7 @@ export function withNumberFront(
 }
 
 function coerceBigNumberResultForNumberMode(
-  config: MathJSConfig,
+  config: CompatConfig,
   args: readonly unknown[],
   result: unknown
 ): unknown {
@@ -92,7 +92,7 @@ function coerceBigNumberResultForNumberMode(
 /** Promote Boolean arguments before applying the instance configuration. */
 export function withCompatInstanceSurface<T extends (...args: unknown[]) => unknown>(
   fn: T,
-  currentConfig: MathJSConfig,
+  currentConfig: CompatConfig,
   usesOverlay: () => boolean
 ): T {
   const inner = ((...args: unknown[]) =>
@@ -187,7 +187,7 @@ const extensionErrorNames = new Set([
 /** Run a function with the instance configuration and translate errors at the API boundary. */
 export function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   fn: T,
-  currentConfig: MathJSConfig,
+  currentConfig: CompatConfig,
   usesOverlay: () => boolean,
   BigNumberCtor: CompatDecimalBigNumberCtor = CompatBigNumberCtor,
   boundary: TypedErrorBoundaryOptions = {}

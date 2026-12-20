@@ -181,24 +181,26 @@ describe('the pinv call of the issue', () => {
 describe('an object with only a mathjs-style marker is not a core value', () => {
   // The prototype of a mathjs Fraction has `isFraction === true`, and its fields are `s`, `n` and
   // `d`. Core reads `numerator` and `denominator`, so it must not accept such an object.
-  class MathjsFraction {
+  class CompatFractionValue {
     constructor(
       readonly s: number,
       readonly n: number,
       readonly d: number
     ) {}
   }
-  Object.defineProperty(MathjsFraction.prototype, 'isFraction', { value: true });
+  Object.defineProperty(CompatFractionValue.prototype, 'isFraction', { value: true });
   class MathjsBigNumber {}
   Object.defineProperty(MathjsBigNumber.prototype, 'isBigNumber', { value: true });
 
   it('fails the type tests of core', () => {
-    expect(core1.isFraction(new MathjsFraction(1, 1, 3))).toBe(false);
+    expect(core1.isFraction(new CompatFractionValue(1, 1, 3))).toBe(false);
     expect(core1.isBigNumber(new MathjsBigNumber())).toBe(false);
   });
 
   it('is rejected by typed add', () => {
-    expect(() => add(new core1.Fraction(1n, 3n), new MathjsFraction(1, 1, 3))).toThrow(TypeError);
+    expect(() => add(new core1.Fraction(1n, 3n), new CompatFractionValue(1, 1, 3))).toThrow(
+      TypeError
+    );
     expect(() => add(new core1.BigNumber('1'), new MathjsBigNumber())).toThrow(TypeError);
   });
 });

@@ -10,7 +10,7 @@
  */
 
 import { isBigNumberLike, isFractionLike, isOwnBigNumber, keepSurface } from './parity-g02.js';
-import type { MathjsFraction as CompatFractionType } from '../fraction/fraction-class.js';
+import type { CompatFractionValue as CompatFractionType } from '../fraction/fraction-class.js';
 import type { CompatBigNumberInstance as CompatBigNumberType } from '../bignumber/bignumber.js';
 
 type AnyFn = (...args: unknown[]) => unknown;

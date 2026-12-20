@@ -15,7 +15,7 @@ import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registr
 import { withCompatErrors } from '../errors/error-mapping.js';
 import { defineLazyTypedSurface } from '../function-metadata.js';
 import { callbackTyped, typedElementCallback } from '../errors/matrix-callback-errors.js';
-import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
+import { isCompatFractionValue, compatFractionClass } from '../fraction/fraction-class.js';
 import {
   inheritMatrixDatatype,
   promoteToCompatMatrix,
@@ -358,7 +358,7 @@ function coerceRangeEndpoint(
     return new NativeBigNumber((value as { toString(): string }).toString());
   }
   if (typeof value === 'number') return toFraction(value);
-  if (isMathjsFraction(value) || isFraction(value)) return value;
+  if (isCompatFractionValue(value) || isFraction(value)) return value;
   return value;
 }
 
@@ -372,7 +372,7 @@ export function createCompatRangeDispatch(
   return (...args: unknown[]): unknown => {
     const [first] = args;
     if (args.length === 1) {
-      if (isMathjsFraction(first) || isFraction(first)) {
+      if (isCompatFractionValue(first) || isFraction(first)) {
         throw new TypeError(
           'Too few arguments in function range (expected: Fraction or bigint or number or string or boolean or BigNumber, index: 1)'
         );
@@ -420,7 +420,8 @@ export function createCompatRangeDispatch(
         return native(...nativeHead, includeEnd);
       }
     }
-    const hasFraction = (entry: unknown): boolean => isMathjsFraction(entry) || isFraction(entry);
+    const hasFraction = (entry: unknown): boolean =>
+      isCompatFractionValue(entry) || isFraction(entry);
     if (coerced.some(hasFraction)) {
       let params: unknown[] = coerced.filter((entry) => typeof entry !== 'boolean');
       let includeEnd = false;
@@ -630,14 +631,14 @@ function buildCompatRangeArray(
   }
   const [start, end, step] = head;
   const stepZero =
-    isMathjsFraction(step) || isFraction(step)
+    isCompatFractionValue(step) || isFraction(step)
       ? Number((step as { valueOf(): number }).valueOf()) === 0
       : deps.isZero(step);
   if (stepZero) {
     throw new Error('Step must be non-zero');
   }
   const stepPositive =
-    isMathjsFraction(step) || isFraction(step)
+    isCompatFractionValue(step) || isFraction(step)
       ? Number((step as { valueOf(): number }).valueOf()) > 0
       : deps.isPositive(step);
   const ongoing = stepPositive

@@ -13,7 +13,7 @@ import {
   createInstanceBigNumberClass,
   selectedSelfScopedConstructors,
 } from '../bignumber/compat-bignumber-instance.js';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 import { compatFractionClass } from '../fraction/fraction-class.js';
 import { compatFractionFnExport } from '../fraction/compat-fraction.js';
 import { createTyped as createCompatRegistry } from '../linear-algebra/typed.js';
@@ -311,10 +311,10 @@ const createBigNumberClass: ConstructorFactory<(typeof instanceSymbols)['BigNumb
       config,
       on,
     }: {
-      config: MathJSConfig | (() => MathJSConfig);
+      config: CompatConfig | (() => CompatConfig);
       on?: (
         event: string,
-        listener: (current: MathJSConfig, previous: MathJSConfig) => void
+        listener: (current: CompatConfig, previous: CompatConfig) => void
       ) => void;
     }) => {
       const Decimal =

@@ -6,7 +6,7 @@
  */
 
 import { BigNumber, Fraction, Complex } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction } from '../fraction/fraction-class.js';
+import { isCompatFractionValue } from '../fraction/fraction-class.js';
 
 const VALUELESS_UNIT_ERROR = 'Signature not found (signature: isZero(null))';
 
@@ -42,7 +42,7 @@ export function isSparseStructuralZero(value: unknown): boolean {
   if (typeof value === 'bigint') return value === 0n;
   if (value instanceof Complex) return value.isZero();
   if (value instanceof Fraction) return value.isZero();
-  if (isMathjsFraction(value)) {
+  if (isCompatFractionValue(value)) {
     const n = typeof value.n === 'bigint' ? value.n : BigInt(value.n as number);
     return n === 0n;
   }
@@ -79,7 +79,7 @@ export function assertSparseCellStorable(value: unknown): void {
   if (typeof value === 'object' && value !== null) {
     // A numeric class has its own `isZero`, which the storage test below calls.
     if (typeof (value as { isZero?: unknown }).isZero === 'function') return;
-    if (isMathjsFraction(value) || isComplexParts(value)) return;
+    if (isCompatFractionValue(value) || isComplexParts(value)) return;
   }
   // A string, null, undefined or another object: the answer, or the error, of mathjs.
   compatIsZero?.(value);

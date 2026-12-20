@@ -4,7 +4,7 @@ import {
   findJsonTypeKey,
   readJsonTypeTag,
 } from '@danielsimonjr/mathts-core/internal';
-import { isMathjsFraction } from '../fraction/fraction-class.js';
+import { isCompatFractionValue } from '../fraction/fraction-class.js';
 import { reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { instanceSymbols } from '../instance/instance-symbols.js';
@@ -16,7 +16,7 @@ function replacer(this: unknown, key: string, value: unknown): unknown {
     this !== null && typeof this === 'object'
       ? Object.getOwnPropertyDescriptor(this, key)?.value
       : undefined;
-  if (isMathjsFraction(original)) {
+  if (isCompatFractionValue(original)) {
     return original.toJSON();
   }
   if (isFraction(original)) {

@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { all as mathjsAll, create as createMathjs } from 'mathjs';
-import { all, create, type MathJSConfig } from '../../../src/index.js';
+import { all, create, type CompatConfig } from '../../../src/index.js';
 
 // The MathJS declarations omit the BigNumber constructor and zero-argument config overload.
 type PrecisionOracle = Omit<ReturnType<typeof createMathjs>, 'config'> & {
   BigNumber: { precision: number };
   config(): { precision: number };
-  config(options: Partial<MathJSConfig>): unknown;
+  config(options: Partial<CompatConfig>): unknown;
 };
-const createOracle = (options: Partial<MathJSConfig>): PrecisionOracle =>
+const createOracle = (options: Partial<CompatConfig>): PrecisionOracle =>
   createMathjs(mathjsAll, options) as unknown as PrecisionOracle;
 
 function outcome(run: () => unknown): unknown {
@@ -55,7 +55,7 @@ describe('compatibility BigNumber precision validation (#1852)', () => {
   it.each(['x', '32', 0, -1, 2.5, 1e9 + 1, NaN, Infinity, null])(
     'matches deferred BigNumber use and failed precision updates for %s',
     (value) => {
-      const options = { precision: value } as unknown as Partial<MathJSConfig>;
+      const options = { precision: value } as unknown as Partial<CompatConfig>;
       const actual = create(all, options);
       const reference = createOracle(options);
       expect(actual.config().precision).toBe(reference.config().precision);

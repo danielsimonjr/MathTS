@@ -20,13 +20,13 @@ import {
   size,
   Fraction,
   isMatrix,
-  type MathjsFraction,
+  type CompatFractionValue,
 } from '../../../src/index.js';
 
 describe('factory pass-through (mathjs returns the same instance)', () => {
   it('fraction() returns the same Fraction instance unchanged', () => {
-    const original = new Fraction(3, 7) as MathjsFraction;
-    const f = fraction(original) as MathjsFraction;
+    const original = new Fraction(3, 7) as CompatFractionValue;
+    const f = fraction(original) as CompatFractionValue;
     expect(f).toBe(original);
     expect(f.s * f.n).toBe(3n);
     expect(f.d).toBe(7n);
