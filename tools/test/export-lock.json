@@ -9885,6 +9885,9 @@
       },
       "factory_xgcd": {
         "kind": "function"
+      },
+      "selectedNumberOfText": {
+        "kind": "function"
       }
     },
     "./internal/kron-arrays": {
@@ -12929,6 +12932,9 @@
         "kind": "function"
       },
       "createIntersect": {
+        "kind": "function"
+      },
+      "createIntersection2d": {
         "kind": "function"
       },
       "createIntersection3d": {

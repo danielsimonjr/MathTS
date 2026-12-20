@@ -289,7 +289,15 @@ function numberOfOtherValue(x: unknown): number {
 
 const numberRadices: Record<string, number> = { '0b': 2, '0o': 8, '0x': 16 };
 
-function selectedNumberOfText(text: string): number {
+/**
+ * Read a decimal or radix mathjs number literal, including a fraction part (`0x1.8`) and an
+ * optional `i{bitwidth}` suffix (two's complement), with the mathjs 15.3.0 results and error
+ * messages (#2844). `@danielsimonjr/mathts-compat` reads its expression literals with it.
+ *
+ * @param text - The literal text.
+ * @returns The number.
+ */
+export function selectedNumberOfText(text: string): number {
   const radixFraction = /(0[box])([0-9a-fA-F]*)\.([0-9a-fA-F]*)/.exec(text);
   if (radixFraction) {
     const [, prefix, whole, digits] = radixFraction;

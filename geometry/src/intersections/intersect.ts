@@ -36,6 +36,77 @@ interface IntersectDependencies {
   isNumeric: (x: unknown) => boolean;
 }
 
+/** An operation of the calling instance, typed by that instance's own scalar types. */
+type InstanceOperation = (...args: never[]) => unknown;
+
+/**
+ * Create the mathjs 15.3.0 intersection kernel of two 2D lines (#2844).
+ *
+ * The lines are `p1a`-`p1b` and `p2a`-`p2b`. The kernel returns the crossing point, or `null`
+ * when the lines are parallel: the determinant is zero, or its absolute value is below the
+ * `relTol` passed at the call. The crossing point is computed one coordinate at a time with the
+ * scalar operations, as mathjs does for every scalar type, including Fraction and bigint.
+ * `@danielsimonjr/mathts-compat` builds its mathjs `intersect` on this kernel.
+ *
+ * The native `intersect` keeps its own `_intersect2d`, which ends with the vector
+ * `add(multiply(d1, t), o1)`. That form throws for Fraction and bigint operands, where mathjs
+ * returns the point, so the two kernels stay separate.
+ *
+ * @typeParam Scalar - The scalar type of the points of the calling instance.
+ * @param subtract - Subtracts two points, giving their direction, or two scalars.
+ * @param multiplyScalar - Multiplies two scalars.
+ * @param divideScalar - Divides two scalars.
+ * @param addScalar - Adds two scalars.
+ * @param abs - The absolute value of a scalar.
+ * @param smaller - Whether a scalar is smaller than a limit, with the instance tolerances.
+ * @param isZero - Whether a scalar is zero.
+ * @returns The kernel `(p1a, p1b, p2a, p2b, relTol)`.
+ */
+export function createIntersection2d<Scalar>(
+  subtract: InstanceOperation,
+  multiplyScalar: InstanceOperation,
+  divideScalar: InstanceOperation,
+  addScalar: InstanceOperation,
+  abs: InstanceOperation,
+  smaller: InstanceOperation,
+  isZero: InstanceOperation
+) {
+  const subtractPoints = subtract as (
+    left: readonly Scalar[],
+    right: readonly Scalar[]
+  ) => readonly Scalar[];
+  const subtractScalars = subtract as ScalarOperation<Scalar>;
+  const multiply = multiplyScalar as ScalarOperation<Scalar>;
+  const divide = divideScalar as ScalarOperation<Scalar>;
+  const add = addScalar as ScalarOperation<Scalar>;
+  const absolute = abs as (value: Scalar) => Scalar;
+  const isSmaller = smaller as (value: Scalar, limit: number) => boolean;
+  const zero = isZero as (value: Scalar) => boolean;
+  return function intersect2d(
+    p1a: readonly Scalar[],
+    p1b: readonly Scalar[],
+    p2a: readonly Scalar[],
+    p2b: readonly Scalar[],
+    relTol: number
+  ): Scalar[] | null {
+    const o1 = p1a;
+    const o2 = p2a;
+    const d1 = subtractPoints(o1, p1b);
+    const d2 = subtractPoints(o2, p2b);
+    const det = subtractScalars(multiply(d1[0], d2[1]), multiply(d2[0], d1[1]));
+    if (zero(det)) return null;
+    if (isSmaller(absolute(det), relTol)) {
+      return null;
+    }
+    const d20o11 = multiply(d2[0], o1[1]);
+    const d21o10 = multiply(d2[1], o1[0]);
+    const d20o21 = multiply(d2[0], o2[1]);
+    const d21o20 = multiply(d2[1], o2[0]);
+    const t = divide(add(subtractScalars(subtractScalars(d20o11, d21o10), d20o21), d21o20), det);
+    return [add(multiply(d1[0], t), o1[0]), add(multiply(d1[1], t), o1[1])];
+  };
+}
+
 const name = 'intersect';
 const dependencies = [
   'typed',
