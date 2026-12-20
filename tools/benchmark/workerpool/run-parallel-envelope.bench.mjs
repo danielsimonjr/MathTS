@@ -4,7 +4,7 @@
  * `reduce` (shared `runParallel` envelope) against the build before P6-7 (`--old`).
  *
  *   # the build under test
- *   bunx turbo build --filter=@danielsimonjr/mathts-workerpool
+ *   bunx turbo build --filter=@danielsimonjr/mathts-parallel
  *   # the baseline: the P6-6 `src/index.ts` built into its own directory
  *   git show 7b843c5b:packages/workerpool/src/index.ts > packages/workerpool/src/index.ts
  *   (cd packages/workerpool && bunx tsdown src/index.ts --format esm --out-dir node_modules/.cache/p6-7-old)
@@ -41,7 +41,7 @@ const NOISE = Number(process.env.BENCH_NOISE ?? 0.05);
 
 const { MathWorkerPool: OldPool } = await import(pathToFileURL(resolve(oldPath)).href);
 const { MathWorkerPool: NewPool } = await import(
-  pathToFileURL(resolve(import.meta.dirname, '../../../packages/workerpool/dist/index.js')).href
+  pathToFileURL(resolve(import.meta.dirname, '../../../parallel/dist/index.js')).href
 );
 
 const oldPool = new OldPool();

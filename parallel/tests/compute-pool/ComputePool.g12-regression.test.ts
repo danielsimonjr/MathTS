@@ -5,7 +5,7 @@ import {
   resolveDefaultWorkerScript,
   viteDepsWorkerFallback,
   MIN_WORKER_CHUNK,
-} from '@danielsimonjr/mathts-workerpool';
+} from '../../src/workerpool/index.js';
 
 describe('G12 ComputePool regressions', () => {
   describe('#757 lifecycle', () => {
@@ -191,7 +191,7 @@ describe('G12 ComputePool regressions', () => {
     it('rewrites a Vite prebundle worker URL and keeps other URLs sibling-relative', () => {
       const dev = new URL('http://localhost:5178/node_modules/.vite/deps/worker.js');
       expect(viteDepsWorkerFallback(dev)).toBe(
-        'http://localhost:5178/node_modules/@danielsimonjr/mathts-workerpool/dist/worker.js'
+        'http://localhost:5178/node_modules/@danielsimonjr/mathts-parallel/dist/worker.js'
       );
       const built = new URL('http://localhost:4173/assets/worker-abc123.js');
       expect(viteDepsWorkerFallback(built)).toBe(built.href);

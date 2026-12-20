@@ -14,7 +14,7 @@
       "names": ["TWIDDLE_CACHE_DEFAULT_MAX_BYTES", "setTwiddleCacheMaxBytes", "twiddleCacheState"],
       "filesGlob": [
         "functions/src/signal/transforms/fft-core-f64.ts",
-        "packages/workerpool/src/numeric-kernels/fft-core.ts"
+        "parallel/src/workerpool/numeric-kernels/fft-core.ts"
       ],
       "reason": "the published workerpool package cannot import functions; functions/tests/signal/transforms/fft-twiddle-table.test.ts pins both copies to the same bits, the same cache order and the same byte cap"
     },
@@ -274,7 +274,7 @@
     },
     {
       "names": ["ParallelResult"],
-      "filesGlob": ["packages/workerpool/src/pool.ts", "parallel/src/ComputePool.ts"],
+      "filesGlob": ["parallel/src/workerpool/pool.ts", "parallel/src/ComputePool.ts"],
       "reason": "deliberate, already-documented divergence: parallel's public ParallelResult<T> drops workerpool's internal workersUsed field (see ComputePool.ts's toParallelResult() comment 'drops workersUsed'). 2026-07 type-dedup pass."
     },
     {
@@ -692,18 +692,18 @@
     {
       "names": ["canUseWasm", "canUseSharedMemory"],
       "filesGlob": [
-        "packages/workerpool/src/pool.ts",
-        "packages/workerpool/src/workerpool-browser-shim.ts"
+        "parallel/src/workerpool/pool.ts",
+        "parallel/src/workerpool/workerpool-browser-shim.ts"
       ],
-      "reason": "intra-workerpool node/browser-shim dispatch-variant: packages/workerpool/src/pool.ts holds the node pool implementation (dynamically imports `workerpool/wasm` for native sync detection, falls back to `typeof WebAssembly`/`SharedArrayBuffer` globals + crossOriginIsolated); workerpool-browser-shim.ts is the browser build-target entry with the same capability names but shim bodies. An intentional environment split (two build targets of ONE package), not a cross-package duplication. 2026-07 dedup campaign, floor-decisions slice."
+      "reason": "intra-workerpool node/browser-shim dispatch-variant: parallel/src/workerpool/pool.ts holds the node pool implementation (dynamically imports `workerpool/wasm` for native sync detection, falls back to `typeof WebAssembly`/`SharedArrayBuffer` globals + crossOriginIsolated); workerpool-browser-shim.ts is the browser build-target entry with the same capability names but shim bodies. An intentional environment split (two build targets of ONE package), not a cross-package duplication. 2026-07 dedup campaign, floor-decisions slice."
     },
     {
       "names": ["initializePool", "terminatePool"],
       "filesGlob": [
         "arithmetic/src/arith-dispatch/pool-lifecycle.ts",
-        "packages/workerpool/src/pool.ts"
+        "parallel/src/workerpool/pool.ts"
       ],
-      "reason": "same name, DIFFERENT pool target (distinct-by-target, NOT a reimplementation to consolidate): arithmetic/src/arith-dispatch/pool-lifecycle.ts's initializePool/terminatePool are thin lifecycle wrappers over the `computePool` singleton (a ComputePool from @danielsimonjr/mathts-parallel \u2014 the pool that functions' own parallel matmul/transpose/matvec/outer actually use); packages/workerpool/src/pool.ts's operate on the `mathWorkerPool` singleton (a MathWorkerPool). Verified (RFL R4): ComputePool wraps its OWN MathWorkerPool instance, distinct from workerpool's module-global \u2014 so delegating functions\u2192workerpool (the original dedup hypothesis) would initialize the WRONG pool and leave functions' ComputePool uninitialised, a real regression. Two thin wrappers over two different pool singletons that coincidentally share a name; distinct-by-domain like the other lifecycle homonyms. Independent of #27 (structure unchanged). 2026-07 dedup campaign, floor-decisions slice."
+      "reason": "same name, DIFFERENT pool target (distinct-by-target, NOT a reimplementation to consolidate): arithmetic/src/arith-dispatch/pool-lifecycle.ts's initializePool/terminatePool are thin lifecycle wrappers over the `computePool` singleton (a ComputePool from @danielsimonjr/mathts-parallel \u2014 the pool that functions' own parallel matmul/transpose/matvec/outer actually use); parallel/src/workerpool/pool.ts's operate on the `mathWorkerPool` singleton (a MathWorkerPool). Verified (RFL R4): ComputePool wraps its OWN MathWorkerPool instance, distinct from workerpool's module-global \u2014 so delegating functions\u2192workerpool (the original dedup hypothesis) would initialize the WRONG pool and leave functions' ComputePool uninitialised, a real regression. Two thin wrappers over two different pool singletons that coincidentally share a name; distinct-by-domain like the other lifecycle homonyms. Independent of #27 (structure unchanged). 2026-07 dedup campaign, floor-decisions slice."
     },
     {
       "names": ["degree", "derivative", "evaluate", "isZero"],
@@ -730,7 +730,7 @@
     },
     {
       "names": ["Transfer", "ExecOptions", "PoolOptions", "PoolStats"],
-      "filesGlob": ["packages/workerpool/src/workerpool-browser-shim.ts"],
+      "filesGlob": ["parallel/src/workerpool/workerpool-browser-shim.ts"],
       "reason": "The shim mirrors the third-party workerpool API at runtime for the browser test bundle (vitest.config.browser.ts alias). It must not import from the package source it stands in for. pool-types.ts holds the published declarations."
     },
     {

@@ -276,25 +276,12 @@
         "vitest": "^5.0.0",
       },
     },
-    "packages/workerpool": {
-      "name": "@danielsimonjr/mathts-workerpool",
-      "version": "0.6.1",
-      "dependencies": {
-        "workerpool": "npm:@danielsimonjr/workerpool@10.2.2",
-      },
-      "devDependencies": {
-        "@danielsimonjr/mathts-core": "^0.30.0",
-        "tsdown": "^0.23.0",
-        "typescript": "^7.0.2",
-        "vitest": "^5.0.0",
-      },
-    },
     "parallel": {
       "name": "@danielsimonjr/mathts-parallel",
       "version": "0.12.3",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.30.0",
-        "@danielsimonjr/mathts-workerpool": "^0.6.0",
+        "workerpool": "npm:@danielsimonjr/workerpool@10.2.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -543,8 +530,6 @@
     "@danielsimonjr/mathts-wasm": ["@danielsimonjr/mathts-wasm@workspace:assembly"],
 
     "@danielsimonjr/mathts-workbook": ["@danielsimonjr/mathts-workbook@workspace:workbook"],
-
-    "@danielsimonjr/mathts-workerpool": ["@danielsimonjr/mathts-workerpool@workspace:packages/workerpool"],
 
     "@emnapi/core": ["@emnapi/core@2.0.0-beta.2", "", { "dependencies": { "@emnapi/wasi-threads": "2.2.0", "tslib": "^2.4.0" } }, "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A=="],
 

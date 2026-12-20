@@ -2,7 +2,8 @@
 
 Parallel compute for [MathTS](https://github.com/danielsimonjr/mathts).
 
-WebWorker / worker-thread parallelization for MathTS, built on `@danielsimonjr/mathts-workerpool`.
+WebWorker / worker-thread parallelization for MathTS. The low-level worker pool (`MathWorkerPool`,
+formerly the separate `@danielsimonjr/mathts-workerpool` package) is part of this package.
 
 ## Install
 
@@ -46,10 +47,9 @@ The default worker URL is `new URL('./worker.js', import.meta.url)` (in the brow
 the package, `worker.browser.js`). Vite's production build rewrites that into an emitted worker
 asset. In dev, the optimizer prebundles the package and that relative URL 404s as
 `/node_modules/.vite/deps/worker.js`; the resolver then loads
-`/node_modules/@danielsimonjr/mathts-workerpool/dist/worker.browser.js`, which the dev server
+`/node_modules/@danielsimonjr/mathts-parallel/dist/worker.browser.js`, which the dev server
 already serves. A bundler that targets the browser picks the `browser` export condition of
-`@danielsimonjr/mathts-workerpool` and `@danielsimonjr/mathts-parallel`; those entries import no
-Node builtin. A bundler build that targets browsers older than ES2022 needs
+`@danielsimonjr/mathts-parallel`; that entry imports no Node builtin. A bundler build that targets browsers older than ES2022 needs
 `build.target: 'es2022'` (or newer) for the top-level `await` of the page code itself.
 
 On Node, let the package find its worker script:
@@ -69,7 +69,7 @@ In a Vite project you can pass an explicit URL. Vite resolves the `?url` suffix;
 
 ```ts browser
 import { ComputePool } from '@danielsimonjr/mathts-parallel';
-import workerUrl from '@danielsimonjr/mathts-workerpool/worker?url';
+import workerUrl from '@danielsimonjr/mathts-parallel/worker?url';
 
 const large = new Float64Array(65_536);
 const pool = new ComputePool({ workerScript: workerUrl, maxWorkers: 4 });
@@ -78,6 +78,49 @@ await pool.sin(large, { forceParallel: true });
 
 `resolveDefaultWorkerScript()` (re-exported from this package) applies that fallback when
 no `workerScript` is set. After `terminate()`, call `initialize()` to spawn workers again.
+
+## Worker pool
+
+### Relationship to the workerpool fork
+
+Task queueing and worker threads come from the npm alias `workerpool` → `npm:@danielsimonjr/workerpool@10.2.2` (`@danielsimonjr/workerpool` on npm). This package adds `MathWorkerPool`, transfer helpers, capability detection, and the `./worker` entry (`dist/worker.js`).
+
+`MathWorkerPool.exec` forwards to `pool.exec(...).timeout(ms)`, which rejects on timeout but does **not** terminate workers. Hung-worker termination and replacement live in this package (`WorkerPool.execute(data, transferables?, timeoutMs?)` — third positional argument).
+
+```ts node
+import {
+  MathWorkerPool,
+  initializePool,
+  terminatePool,
+  getPoolStats,
+} from '@danielsimonjr/mathts-parallel';
+
+const pool = await initializePool({ maxWorkers: 2 });
+const stats = getPoolStats();
+console.log(pool instanceof MathWorkerPool, stats.totalWorkers >= 0);
+await terminatePool();
+```
+
+For application parallel math, prefer `ComputePool`, which wires the worker script for you.
+
+### Worker pool exports
+
+| Name                                                                                       | Role                                                                    |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `MathWorkerPool`                                                                           | Pool class                                                              |
+| `mathWorkerPool`                                                                           | Default singleton                                                       |
+| `initializePool` / `terminatePool`                                                         | Lifecycle                                                               |
+| `DEFAULT_WORKER_CONFIG`                                                                    | `{ parallelThreshold: 10000, chunkSize: 5000, taskTimeout: 300000, … }` |
+| `getCapabilities`, `canUseWasm`, `canUseSharedMemory`                                      | Environment probes                                                      |
+| `transferFloat64`, `transferTypedArray`, `transferArrayBuffer`, `createSharedFloat64Array` | Zero-copy transfers                                                     |
+| `getPoolStats`                                                                             | Pool statistics                                                         |
+| `chunkTyped`, `chunkPairTyped`, `forEachMultiIndex`                                        | Typed-array chunking helpers (also used by `ComputePool`)               |
+| `tensordotRange`, `matmulSequential`                                                       | Worker-side numeric kernels                                             |
+
+Subpath `@danielsimonjr/mathts-parallel/worker` exposes the worker script bundle.
+
+These low-level helpers are on the root export surface for integrators.
+Treat them as stable public API; semver applies.
 
 ## License
 

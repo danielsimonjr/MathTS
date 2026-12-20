@@ -36,10 +36,6 @@ const CHECKS = {
     const double = typed('double', { number: (x) => x * 2 });
     assert(double(21) === 42, 'typed double(21) === 42');
   },
-  'packages/workerpool': (m) => {
-    const caps = m.getCapabilities();
-    assert(typeof caps === 'object' && caps !== null, 'getCapabilities() returns an object');
-  },
   core: (m) => assert(String(new m.Complex(1, 2)) === '1 + 2i', 'String(new Complex(1, 2))'),
   matrix: (m) => {
     const sum = m.add(m.DenseMatrix.fromArray([[1, 2]]), m.DenseMatrix.fromArray([[3, 4]]));
@@ -77,6 +73,9 @@ const CHECKS = {
   parallel: (m) => {
     const result = m.chunkArray([1, 2, 3, 4], { minChunkSize: 1, maxChunks: 2 });
     assert(result.numChunks === 2, 'chunkArray splits 4 items into 2 chunks');
+    // The worker pool moved here from the former `@danielsimonjr/mathts-workerpool` package.
+    const caps = m.getCapabilities();
+    assert(typeof caps === 'object' && caps !== null, 'getCapabilities() returns an object');
   },
   workbook: (m) => {
     const result = m.parseWorkbook(['cells:', '  - id: c1', '    code: "1 + 1"', ''].join('\n'));

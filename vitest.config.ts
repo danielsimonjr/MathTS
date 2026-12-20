@@ -93,7 +93,6 @@ export default defineConfig({
         'autograd/src/**',
         'plot/src/**',
         'packages/typed-function/src/**',
-        'packages/workerpool/src/**',
       ],
       exclude: ['node_modules/', 'dist/', '**/*.d.ts', '**/*.config.*', '**/index.ts'],
     },

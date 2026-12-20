@@ -1,12 +1,12 @@
 /**
- * The browser build of `@danielsimonjr/mathts-workerpool` runs a task in a real Web Worker (#893, #912).
+ * The browser build of `@danielsimonjr/mathts-parallel` runs a task in a real Web Worker (#893, #912).
  *
  * The browser entry (`dist/browser.js`) and the worker file (`dist/worker.browser.js`) inline the
  * `workerpool` fork and import no Node builtin. The other tests of the bundle only scan its text
  * for builtins; this test boots the worker in Chromium and checks one result.
  *
  * Run with `bun run test:browser` after `bun run build`. The packages are imported by name, so
- * Vite resolves the `browser` export condition of `mathts-workerpool` to the browser build.
+ * Vite resolves the `browser` export condition of `mathts-parallel` to the browser build.
  */
 import { describe, expect, it } from 'vitest';
 import { ComputePool, resolveDefaultWorkerScript } from '@danielsimonjr/mathts-parallel';

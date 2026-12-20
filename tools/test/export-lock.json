@@ -358,143 +358,6 @@
       }
     }
   },
-  "@danielsimonjr/mathts-workerpool": {
-    ".": {
-      "DEFAULT_WORKER_CONFIG": {
-        "kind": "object"
-      },
-      "EnhancedPoolStats": {
-        "kind": "type"
-      },
-      "ExecOptions": {
-        "kind": "type"
-      },
-      "MIN_WORKER_CHUNK": {
-        "kind": "number"
-      },
-      "MathWorkerPool": {
-        "kind": "function"
-      },
-      "ParallelResult": {
-        "kind": "type"
-      },
-      "Pool": {
-        "kind": "type"
-      },
-      "PoolMetrics": {
-        "kind": "type"
-      },
-      "PoolOptions": {
-        "kind": "type"
-      },
-      "PoolStats": {
-        "kind": "type"
-      },
-      "TaskOptions": {
-        "kind": "type"
-      },
-      "Transfer": {
-        "kind": "function"
-      },
-      "TransferDescriptor": {
-        "kind": "type"
-      },
-      "TransferableLike": {
-        "kind": "type"
-      },
-      "WasmFeatureStatus": {
-        "kind": "type"
-      },
-      "WorkerPoolConfig": {
-        "kind": "type"
-      },
-      "WorkerpoolCapabilities": {
-        "kind": "type"
-      },
-      "assertArrayData": {
-        "kind": "function"
-      },
-      "canUseSharedMemory": {
-        "kind": "function"
-      },
-      "canUseWasm": {
-        "kind": "function"
-      },
-      "chunkPairTyped": {
-        "kind": "function"
-      },
-      "chunkTyped": {
-        "kind": "function"
-      },
-      "createSharedBuffer": {
-        "kind": "function"
-      },
-      "createSharedFloat64Array": {
-        "kind": "function"
-      },
-      "forEachMultiIndex": {
-        "kind": "function"
-      },
-      "getCapabilities": {
-        "kind": "function"
-      },
-      "getPoolStats": {
-        "kind": "function"
-      },
-      "getWasmFeatures": {
-        "kind": "function"
-      },
-      "initWorkerWasm": {
-        "kind": "function"
-      },
-      "initializePool": {
-        "kind": "function"
-      },
-      "isSharedBuffer": {
-        "kind": "function"
-      },
-      "isWorkerWasmAvailable": {
-        "kind": "function"
-      },
-      "mathWorkerPool": {
-        "kind": "object"
-      },
-      "matmulSequential": {
-        "kind": "function"
-      },
-      "resolveDefaultWorkerScript": {
-        "kind": "function"
-      },
-      "tensordotRange": {
-        "kind": "function"
-      },
-      "terminatePool": {
-        "kind": "function"
-      },
-      "toArrayData": {
-        "kind": "function"
-      },
-      "toFloat64Data": {
-        "kind": "function"
-      },
-      "toInt32Data": {
-        "kind": "function"
-      },
-      "transferArrayBuffer": {
-        "kind": "function"
-      },
-      "transferFloat64": {
-        "kind": "function"
-      },
-      "transferTypedArray": {
-        "kind": "function"
-      },
-      "viteDepsWorkerFallback": {
-        "kind": "function"
-      }
-    },
-    "./worker": {}
-  },
   "@danielsimonjr/mathts-core": {
     ".": {
       "ALL_UNITS": {
@@ -13800,6 +13663,9 @@
       "DEFAULT_THRESHOLD_BY_OP": {
         "kind": "object"
       },
+      "DEFAULT_WORKER_CONFIG": {
+        "kind": "object"
+      },
       "DeprecatedThresholdOp": {
         "kind": "type"
       },
@@ -13812,14 +13678,23 @@
       "ElementwiseOptions": {
         "kind": "type"
       },
+      "EnhancedPoolStats": {
+        "kind": "type"
+      },
       "ExecOptions": {
         "kind": "type"
       },
       "ExecutionMode": {
         "kind": "type"
       },
+      "MIN_WORKER_CHUNK": {
+        "kind": "number"
+      },
       "MapOptions": {
         "kind": "type"
+      },
+      "MathWorkerPool": {
+        "kind": "function"
       },
       "MatmulOptions": {
         "kind": "type"
@@ -13836,6 +13711,12 @@
       "ParallelResult": {
         "kind": "type"
       },
+      "Pool": {
+        "kind": "type"
+      },
+      "PoolMetrics": {
+        "kind": "type"
+      },
       "PoolOptions": {
         "kind": "type"
       },
@@ -13843,6 +13724,9 @@
         "kind": "type"
       },
       "ReduceOptions": {
+        "kind": "type"
+      },
+      "TaskOptions": {
         "kind": "type"
       },
       "ThresholdByOp": {
@@ -13857,7 +13741,28 @@
       "Transfer": {
         "kind": "function"
       },
+      "TransferDescriptor": {
+        "kind": "type"
+      },
+      "TransferableLike": {
+        "kind": "type"
+      },
+      "WasmFeatureStatus": {
+        "kind": "type"
+      },
+      "WorkerParallelResult": {
+        "kind": "type"
+      },
       "WorkerPool": {
+        "kind": "function"
+      },
+      "WorkerPoolConfig": {
+        "kind": "type"
+      },
+      "WorkerpoolCapabilities": {
+        "kind": "type"
+      },
+      "assertArrayData": {
         "kind": "function"
       },
       "bitAnd": {
@@ -13878,20 +13783,65 @@
       "calculateOptimalChunks": {
         "kind": "function"
       },
+      "canUseSharedMemory": {
+        "kind": "function"
+      },
+      "canUseWasm": {
+        "kind": "function"
+      },
       "chunkArray": {
         "kind": "function"
       },
       "chunkFloat64Array": {
         "kind": "function"
       },
+      "chunkPairTyped": {
+        "kind": "function"
+      },
+      "chunkTyped": {
+        "kind": "function"
+      },
       "computePool": {
         "kind": "object"
+      },
+      "createSharedBuffer": {
+        "kind": "function"
+      },
+      "createSharedFloat64Array": {
+        "kind": "function"
       },
       "dispatch": {
         "kind": "function"
       },
+      "forEachMultiIndex": {
+        "kind": "function"
+      },
+      "getCapabilities": {
+        "kind": "function"
+      },
+      "getPoolStats": {
+        "kind": "function"
+      },
+      "getWasmFeatures": {
+        "kind": "function"
+      },
+      "initWorkerWasm": {
+        "kind": "function"
+      },
+      "initializePool": {
+        "kind": "function"
+      },
+      "isSharedBuffer": {
+        "kind": "function"
+      },
+      "isWorkerWasmAvailable": {
+        "kind": "function"
+      },
       "leftShift": {
         "kind": "function"
+      },
+      "mathWorkerPool": {
+        "kind": "object"
       },
       "matmulSequential": {
         "kind": "function"
@@ -14046,10 +13996,38 @@
       "shouldParallelize": {
         "kind": "function"
       },
+      "tensordotRange": {
+        "kind": "function"
+      },
+      "terminatePool": {
+        "kind": "function"
+      },
       "thresholdDispatcher": {
         "kind": "object"
+      },
+      "toArrayData": {
+        "kind": "function"
+      },
+      "toFloat64Data": {
+        "kind": "function"
+      },
+      "toInt32Data": {
+        "kind": "function"
+      },
+      "transferArrayBuffer": {
+        "kind": "function"
+      },
+      "transferFloat64": {
+        "kind": "function"
+      },
+      "transferTypedArray": {
+        "kind": "function"
+      },
+      "viteDepsWorkerFallback": {
+        "kind": "function"
       }
-    }
+    },
+    "./worker": {}
   },
   "@danielsimonjr/mathts-workbook": {
     ".": {
