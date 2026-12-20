@@ -77,7 +77,7 @@ type NamedFactory = <
 export interface MathJsFactory {
   create: (
     factories: import('../types/config-types.js').FactoryFunctionMap,
-    config?: import('../types/config-types.js').MathJSConfig
+    config?: import('../types/config-types.js').CompatConfig
   ) => import('../instance/instance-core.js').MathJsInstance;
   factory: NamedFactory;
 }

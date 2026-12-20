@@ -9,7 +9,7 @@
 import FractionJS from 'fraction.js';
 
 /** fraction.js instance with mathjs 15.3.0 prototype fields (`type`, `toJSON`, bigint accessors). */
-export type MathjsFraction = InstanceType<typeof FractionJS> & {
+export type CompatFractionValue = InstanceType<typeof FractionJS> & {
   readonly type: 'Fraction';
   readonly isFraction: true;
   readonly numerator: bigint;
@@ -19,12 +19,12 @@ export type MathjsFraction = InstanceType<typeof FractionJS> & {
 
 /** Constructor for mathjs-shaped fraction.js values (`fromJSON`, installed prototype). */
 export type CompatFractionConstructor = {
-  new (...args: ConstructorParameters<typeof FractionJS>): MathjsFraction;
-  new (json: { n: string | number | bigint; d: string | number | bigint }): MathjsFraction;
-  fromJSON(json: { n: string | number | bigint; d: string | number | bigint }): MathjsFraction;
+  new (...args: ConstructorParameters<typeof FractionJS>): CompatFractionValue;
+  new (json: { n: string | number | bigint; d: string | number | bigint }): CompatFractionValue;
+  fromJSON(json: { n: string | number | bigint; d: string | number | bigint }): CompatFractionValue;
 } & typeof FractionJS;
 
-const proto = FractionJS.prototype as MathjsFraction;
+const proto = FractionJS.prototype as CompatFractionValue;
 
 let installed = false;
 
@@ -55,7 +55,11 @@ export function installCompatFractionClass(): CompatFractionConstructor {
     value: true,
     configurable: true,
   });
-  proto.toJSON = function (this: MathjsFraction): { mathjs: 'Fraction'; n: string; d: string } {
+  proto.toJSON = function (this: CompatFractionValue): {
+    mathjs: 'Fraction';
+    n: string;
+    d: string;
+  } {
     return {
       mathjs: 'Fraction',
       n: String(this.s * this.n),
@@ -65,7 +69,7 @@ export function installCompatFractionClass(): CompatFractionConstructor {
   // MathTS typed matrix kernels call `.multiply` on Fraction; fraction.js exposes `.mul`.
   Object.defineProperty(proto, 'equals', {
     configurable: true,
-    value: function (this: MathjsFraction, y: unknown): boolean {
+    value: function (this: CompatFractionValue, y: unknown): boolean {
       try {
         return this.compare(y as ConstructorParameters<typeof FractionJS>[0]) === 0;
       } catch {
@@ -93,7 +97,7 @@ export type compatFractionClass = InstanceType<typeof FractionJS>;
 export const compatFractionClass = installCompatFractionClass();
 
 /** True for mathjs-tagged fraction.js instances from this bundle. */
-export function isMathjsFraction(value: unknown): value is MathjsFraction {
+export function isCompatFractionValue(value: unknown): value is CompatFractionValue {
   if (value instanceof compatFractionClass) {
     return true;
   }

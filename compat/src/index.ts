@@ -1,5 +1,5 @@
 import type { CompatFactoryInput } from './types/compat-types.js';
-import type { MathJSConfig } from './types/config-types.js';
+import type { CompatConfig } from './types/config-types.js';
 import { createCompatInstance, type MathInstance } from './instance/instance-core.js';
 
 export type { MathJsFunctionName } from './instance/instance-core.js';
@@ -45,15 +45,15 @@ type DefaultInstance = Omit<MathInstance, 'pi' | 'range'> & {
 /** Create a compatibility instance from a selection of factories or from all factories. */
 export function create(
   factories?: CompatFactoryInput,
-  config?: Partial<MathJSConfig> & { number?: 'number'; matrix?: 'Matrix' }
+  config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }
 ): DefaultInstance;
 export function create(
   factories?: CompatFactoryInput,
-  config?: Partial<MathJSConfig>
+  config?: Partial<CompatConfig>
 ): MathInstance;
 export function create(
   factories?: CompatFactoryInput,
-  config?: Partial<MathJSConfig>
+  config?: Partial<CompatConfig>
 ): MathInstance {
   return createCompatInstance(factories, config);
 }

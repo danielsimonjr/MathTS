@@ -7,7 +7,7 @@
  */
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
-import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
+import { isCompatFractionValue, compatFractionClass } from '../fraction/fraction-class.js';
 
 type UnitConvertersHost = {
   typeConverters: Record<string, (x: unknown) => unknown>;
@@ -42,7 +42,7 @@ export function patchCompatUnitTypeConverters(Unit: UnitConvertersHost): void {
   const nativeNumber = Unit.typeConverters.number;
 
   Unit.typeConverters.Fraction = (x: unknown) => {
-    if (isMathjsFraction(x)) return x;
+    if (isCompatFractionValue(x)) return x;
     const core = x as { numerator?: unknown; denominator?: unknown };
     if (typeof core.numerator === 'bigint' && typeof core.denominator === 'bigint') {
       return new compatFractionClass(core.numerator, core.denominator);

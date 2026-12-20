@@ -42,12 +42,12 @@ import type {
   toBest as namedToBest,
 } from './instance-shared-overrides.js';
 import type { NamedXgcd } from './instance-shared-overrides.js';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 import type * as baseShims from '../factories/shims.js';
 import type { CompatFactoryInput } from '../types/compat-types.js';
 
 /** Input to the create method of an existing instance. */
-export type CompatInstanceCreateInput = CompatFactoryInput | Partial<MathJSConfig>;
+export type CompatInstanceCreateInput = CompatFactoryInput | Partial<CompatConfig>;
 
 type Matrix = import('./instance-symbols.js').Matrix;
 // Recognize a simple function definition only. Quoted text, nested
@@ -131,7 +131,7 @@ interface MathInstanceOverrides {
   chain: ReturnType<typeof createChain>['chain'];
   /** Chain constructor bound to this instance. */
   Chain: ReturnType<typeof createChain>['Chain'];
-  create: (input?: CompatInstanceCreateInput, options?: Partial<MathJSConfig>) => MathInstance;
+  create: (input?: CompatInstanceCreateInput, options?: Partial<CompatConfig>) => MathInstance;
   Parser: new () => CompatParser;
   /** Create a stateful parser for this instance. */
   parser: () => CompatParser;
@@ -144,7 +144,7 @@ interface MathInstanceOverrides {
   expression: CompatExpressionLayers;
 
   // Configuration
-  config: ((newConfig?: Partial<MathJSConfig>) => MathJSConfig) &
+  config: ((newConfig?: Partial<CompatConfig>) => CompatConfig) &
     Omit<ReturnType<typeof internalFactories.factory_compatBridge.configFactory>, never>;
 
   /** mathjs extension API — register functions visible to `evaluate`. */

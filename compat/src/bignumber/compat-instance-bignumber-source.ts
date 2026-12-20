@@ -8,11 +8,11 @@ import {
 import { readCompatibilityDefaults } from '../types/compat-default-config.js';
 import { withNamedTypedErrors } from '../errors/error-mapping.js';
 import { defineLazyTypedSurface } from '../function-metadata.js';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 
 /** Build a constructor and converter that share the same BigNumber configuration. */
 export function createInstanceBigNumberSource(
-  readConfig: () => MathJSConfig,
+  readConfig: () => CompatConfig,
   usesOverlay: () => boolean,
   owner?: InstanceBigNumberCtor
 ) {
@@ -51,7 +51,7 @@ function getDefaultBigNumberSource() {
 }
 
 /** Bind BigNumbers created earlier by sparse matrix operations to the default instance. */
-export function bindDefaultBigNumberConfig(config: MathJSConfig, usesOverlay: () => boolean) {
+export function bindDefaultBigNumberConfig(config: CompatConfig, usesOverlay: () => boolean) {
   activeDefaultConfig = config;
   defaultUsesOverlay = usesOverlay;
   return getDefaultBigNumberSource();

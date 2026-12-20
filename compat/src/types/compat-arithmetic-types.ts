@@ -11,7 +11,7 @@
 import type { BigNumber, Complex, TypedFunction, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
 import type { CollectionMatrix, MathArray, MathNumericType } from './collection-types.js';
-import type { MathjsFraction } from '../fraction/fraction-class.js';
+import type { CompatFractionValue } from '../fraction/fraction-class.js';
 import type { CompatComplexValue } from '../complex/complex-class.js';
 import type {
   BridgeMatrix,
@@ -119,7 +119,7 @@ type ElementwiseCollections<Scalar> = {
 type ElementwiseProductQuotient = {
   (left: number, right: number): number;
   (left: CompatBigNumber, right: CompatBigNumber): CompatBigNumber;
-  (left: MathjsFraction, right: MathjsFraction): MathjsFraction;
+  (left: CompatFractionValue, right: CompatFractionValue): CompatFractionValue;
   (left: number, right: UnitInstance): UnitInstance;
   (left: CollectionMatrix<number>, right: UnitInstance): CollectionMatrix;
 } & ElementwiseCollections<number>;
@@ -138,13 +138,13 @@ export type CompatSqrt = ((value: CompatBigNumber) => CompatBigNumber | CompatCo
   PublicSqrt;
 /** `abs`: a Fraction or BigNumber keeps its type. */
 export type CompatAbs = {
-  (value: MathjsFraction): MathjsFraction;
+  (value: CompatFractionValue): CompatFractionValue;
   (value: CompatBigNumber): CompatBigNumber;
 } & PublicAbs;
 /** `cube`: a BigNumber, Fraction or Unit keeps its type (`8 m^3` from `2 m` in both runtimes). */
 export type CompatCube = {
   (value: CompatBigNumber): CompatBigNumber;
-  (value: MathjsFraction): MathjsFraction;
+  (value: CompatFractionValue): CompatFractionValue;
   (value: UnitInstance): UnitInstance;
   (value: number): number;
   (value: Complex): Complex;
@@ -168,7 +168,7 @@ export type CompatAtan2 = ((y: number, x: number) => number) & TypedFunction;
 export type CompatBernoulli = {
   (index: number): number;
   (index: CompatBigNumber): CompatBigNumber;
-  (index: MathjsFraction | bigint): MathjsFraction;
+  (index: CompatFractionValue | bigint): CompatFractionValue;
 } & typeof bernoulli;
 /** `log`. */
 export type CompatLog = PublicLog;
@@ -183,7 +183,7 @@ export type CompatDivide = {
   (left: number, right: UnitInstance): UnitInstance;
   (left: number, right: number): number;
   (left: CompatBigNumber, right: CompatBigNumber): CompatBigNumber;
-  (left: MathjsFraction, right: MathjsFraction): MathjsFraction;
+  (left: CompatFractionValue, right: CompatFractionValue): CompatFractionValue;
   (left: MathArray<number>, right: number): MathArray<number>;
   (left: CollectionMatrix<number>, right: number): CollectionMatrix<number>;
 } & CompatTypedArithmetic;
@@ -196,8 +196,12 @@ export type CompatGcd = {
   (values: readonly number[]): number;
   (values: readonly CompatBigNumber[]): CompatBigNumber;
   (left: number, right: number, ...rest: number[]): number;
-  (values: readonly MathjsFraction[]): MathjsFraction;
-  (left: MathjsFraction, right: MathjsFraction, ...rest: MathjsFraction[]): MathjsFraction;
+  (values: readonly CompatFractionValue[]): CompatFractionValue;
+  (
+    left: CompatFractionValue,
+    right: CompatFractionValue,
+    ...rest: CompatFractionValue[]
+  ): CompatFractionValue;
   // A list with scalars maps element-wise: `gcd([4, 6], 3)` and `gcd(3, [4, 6])` are `[1, 3]` in both runtimes.
   (values: MathArray<number>, right: number, ...rest: number[]): MathArray<number>;
   (left: number, values: MathArray<number>): MathArray<number>;
@@ -212,7 +216,11 @@ export type CompatGcd = {
 export type CompatLcm = {
   (left: number, right: number, ...rest: number[]): number;
   (left: CompatBigNumber, right: CompatBigNumber, ...rest: CompatBigNumber[]): CompatBigNumber;
-  (left: MathjsFraction, right: MathjsFraction, ...rest: MathjsFraction[]): MathjsFraction;
+  (
+    left: CompatFractionValue,
+    right: CompatFractionValue,
+    ...rest: CompatFractionValue[]
+  ): CompatFractionValue;
   (left: MathArray<number> | number, right: MathArray<number>): MathArray<number>;
   (left: MathArray<number>, right: number): MathArray<number>;
   (

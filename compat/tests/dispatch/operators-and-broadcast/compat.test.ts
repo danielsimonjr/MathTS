@@ -18,7 +18,7 @@ import {
   sparse,
   Complex,
   Fraction,
-  type MathjsFraction,
+  type CompatFractionValue,
   BigNumber,
   DenseMatrix,
   transpose,
@@ -140,7 +140,7 @@ describe('@danielsimonjr/mathts-compat', () => {
 
   describe('fraction()', () => {
     it('should create fraction from numerator and denominator', () => {
-      const f = fraction(1, 2) as MathjsFraction;
+      const f = fraction(1, 2) as CompatFractionValue;
 
       expect(f).toBeInstanceOf(Fraction);
       expect(f.s * f.n).toBe(1n);
@@ -148,21 +148,21 @@ describe('@danielsimonjr/mathts-compat', () => {
     });
 
     it('should create fraction from string', () => {
-      const f = fraction('3/4') as MathjsFraction;
+      const f = fraction('3/4') as CompatFractionValue;
 
       expect(f.s * f.n).toBe(3n);
       expect(f.d).toBe(4n);
     });
 
     it('should create fraction from number', () => {
-      const f = fraction(0.5) as MathjsFraction;
+      const f = fraction(0.5) as CompatFractionValue;
 
       expect(f.s * f.n).toBe(1n);
       expect(f.d).toBe(2n);
     });
 
     it('should return zero fraction for zero', () => {
-      const f = fraction(0) as MathjsFraction;
+      const f = fraction(0) as CompatFractionValue;
 
       expect(f.s * f.n).toBe(0n);
       expect(f.d).toBe(1n);

@@ -25,8 +25,8 @@ import {
 import { isBigNumber, isComplex, isFraction } from '@danielsimonjr/mathts-core';
 import { isBigNumberLike } from '../bignumber/foreign-decimal.js';
 import type { Fraction } from '@danielsimonjr/mathts-core';
-import type { MathjsFraction } from '../fraction/fraction-class.js';
-type CompatFractionType = Fraction | MathjsFraction;
+import type { CompatFractionValue } from '../fraction/fraction-class.js';
+type CompatFractionType = Fraction | CompatFractionValue;
 import type { CompatBigNumberInstance as CompatBigNumberType } from '../bignumber/bignumber.js';
 
 type UnaryLike = (...args: never[]) => unknown;

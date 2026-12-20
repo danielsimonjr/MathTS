@@ -504,14 +504,14 @@ honours `includeEnd` on those paths.
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-compat` (1163 exports).
+> `@danielsimonjr/mathts-compat` (1166 exports).
 
 ### Functions by category
 
 **Dependencies** (1):
 `createTyped`
 
-**Factory / uncategorized** (671):
+**Factory / uncategorized** (674):
 `abs`
 `acos`
 `acosh`
@@ -552,6 +552,7 @@ honours `includeEnd` on those paths.
 `compare`
 `compareNatural`
 `compareText`
+`compatFractionToCoreFraction`
 `compile`
 `compileExpr`
 `complex`
@@ -559,6 +560,7 @@ honours `includeEnd` on those paths.
 `concat`
 `config`
 `conj`
+`coreFractionToCompatFraction`
 `coreFractionToMathjs`
 `corr`
 `cos`
@@ -1004,6 +1006,7 @@ honours `includeEnd` on those paths.
 `isBounded`
 `isChain`
 `isCollection`
+`isCompatFractionValue`
 `isComplex`
 `isComplex_`
 `isConditionalNode`

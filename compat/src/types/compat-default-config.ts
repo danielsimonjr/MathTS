@@ -1,10 +1,10 @@
 import { config } from '@danielsimonjr/mathts-functions';
-import type { MathJSConfig } from './config-types.js';
+import type { CompatConfig } from './config-types.js';
 
 /**
  * Default configuration
  */
-const defaultConfig: MathJSConfig = {
+const defaultConfig: CompatConfig = {
   precision: 64,
   matrix: 'Matrix',
   number: 'number',
@@ -16,8 +16,8 @@ const defaultConfig: MathJSConfig = {
 };
 
 /** Read the native settings that provide defaults for a compatibility instance. */
-export function readCompatibilityDefaults(): MathJSConfig {
-  const defaults: MathJSConfig = { ...config(), ...defaultConfig };
+export function readCompatibilityDefaults(): CompatConfig {
+  const defaults: CompatConfig = { ...config(), ...defaultConfig };
   // Include native-only settings only when the caller explicitly supplies them.
   delete defaults.deterministic;
   return defaults;

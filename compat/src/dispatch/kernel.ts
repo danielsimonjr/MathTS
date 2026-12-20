@@ -16,14 +16,14 @@
  */
 import { defineLazyTypedSurface, setFunctionShape } from '../function-metadata.js';
 import { isFactoryWithDependencies } from '../instance/create-factory-validation.js';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 import type { KernelResolver } from '../types/compat-types.js';
 import * as factoryExports from '../factories/all-factories.js';
 import { isCompatWrappedMatrix } from '../matrix/compat-matrix-ownership.js';
 import { promoteToCompatMatrix } from '../matrix/compat-matrix-promotion.js';
 import { toCompatComplex } from '../complex/complex-prototype.js';
 import { createTyped as createCompatibilityTyped } from '../linear-algebra/typed.js';
-import { isMathjsFraction } from '../fraction/fraction-class.js';
+import { isCompatFractionValue } from '../fraction/fraction-class.js';
 
 /** A mathjs factory: its function name, its dependency names and its constructor. */
 export type KernelFactory = ((deps: Record<string, unknown>) => unknown) & {
@@ -94,7 +94,7 @@ function removeFractionToNumber(typed: TypeRegistry): void {
 
 /** The classes and the config that every kernel function of one instance shares. */
 export interface KernelSeed {
-  config: MathJSConfig;
+  config: CompatConfig;
   BigNumber: unknown;
   Complex: unknown;
   Fraction: unknown;
@@ -163,9 +163,9 @@ export function createCompatKernel(
           const isInteger = deps.isInteger as (value: unknown) => boolean;
           const isNegative = deps.isNegative as (value: unknown) => boolean;
           deps.isInteger = (value: unknown) =>
-            isMathjsFraction(value) ? value.d === 1n : isInteger(value);
+            isCompatFractionValue(value) ? value.d === 1n : isInteger(value);
           deps.isNegative = (value: unknown) =>
-            isMathjsFraction(value) ? value.s * value.n < 0n : isNegative(value);
+            isCompatFractionValue(value) ? value.s * value.n < 0n : isNegative(value);
         }
         value = factory(deps);
         if (name === 'stirlingS2') {

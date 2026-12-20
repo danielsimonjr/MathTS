@@ -11,7 +11,11 @@ import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { setFunctionMetadata } from '../function-metadata.js';
 import { toCompatTypedError } from '../errors/typed-errors.js';
 import { isBigNumberLike, isOwnBigNumber } from '../parity/parity-g02.js';
-import { isMathjsFraction, compatFractionClass, type MathjsFraction } from './fraction-class.js';
+import {
+  isCompatFractionValue,
+  compatFractionClass,
+  type CompatFractionValue,
+} from './fraction-class.js';
 
 const Fraction = compatFractionClass;
 
@@ -62,31 +66,31 @@ export const compatFractionFn = typed('fraction', {
     if (!Number.isFinite(value) || Number.isNaN(value)) {
       throw new Error(`${value} cannot be represented as a fraction`);
     }
-    return new Fraction(value) as MathjsFraction;
+    return new Fraction(value) as CompatFractionValue;
   },
 
-  string: (value: string) => new Fraction(value) as MathjsFraction,
+  string: (value: string) => new Fraction(value) as CompatFractionValue,
 
   'number, number': (numerator: number, denominator: number) =>
-    new Fraction(numerator, denominator) as MathjsFraction,
+    new Fraction(numerator, denominator) as CompatFractionValue,
 
   'bigint, bigint': (numerator: bigint, denominator: bigint) =>
-    new Fraction(numerator, denominator) as MathjsFraction,
+    new Fraction(numerator, denominator) as CompatFractionValue,
 
-  null: () => new Fraction(0) as MathjsFraction,
+  null: () => new Fraction(0) as CompatFractionValue,
 
-  BigNumber: (value: BigNumber) => new Fraction(value.toString()) as MathjsFraction,
+  BigNumber: (value: BigNumber) => new Fraction(value.toString()) as CompatFractionValue,
 
-  bigint: (value: bigint) => new Fraction(value.toString()) as MathjsFraction,
+  bigint: (value: bigint) => new Fraction(value.toString()) as CompatFractionValue,
 
-  Fraction: (value: MathjsFraction) => value,
+  Fraction: (value: CompatFractionValue) => value,
 
   Unit: typed.referToSelf(
     (self: (x: unknown) => unknown) => (value: UnitLike) => convertUnitValue(self, value)
   ),
 
   Object: (value: { n?: unknown; d?: unknown; s?: unknown }) =>
-    new Fraction(value as ConstructorParameters<typeof Fraction>[0]) as MathjsFraction,
+    new Fraction(value as ConstructorParameters<typeof Fraction>[0]) as CompatFractionValue,
 
   'Array | Matrix': typed.referToSelf(
     (self: (x: unknown) => unknown) => (value: unknown) => mapCollection(value, self)
@@ -103,10 +107,10 @@ export type CompatFractionFn = {
   (value: NativeFraction): NativeFraction;
   (value: compatFractionClass): compatFractionClass;
   (value: UnitInstance): UnitInstance;
-  (value: FractionScalar | { n: number | bigint; d: number | bigint }): MathjsFraction;
-  (numerator: number | string, denominator: number): MathjsFraction;
-  (numerator: bigint, denominator: bigint): MathjsFraction;
-  (values: FractionScalar[]): MathjsFraction[];
+  (value: FractionScalar | { n: number | bigint; d: number | bigint }): CompatFractionValue;
+  (numerator: number | string, denominator: number): CompatFractionValue;
+  (numerator: bigint, denominator: bigint): CompatFractionValue;
+  (values: FractionScalar[]): CompatFractionValue[];
 } & typeof fractionTyped;
 
 function fraction(value: NativeFraction): NativeFraction;
@@ -114,12 +118,12 @@ function fraction(value: compatFractionClass): compatFractionClass;
 function fraction(value: UnitInstance): UnitInstance;
 function fraction(
   value: FractionScalar | { n: number | bigint; d: number | bigint }
-): MathjsFraction;
-function fraction(numerator: number | string, denominator: number): MathjsFraction;
-function fraction(numerator: bigint, denominator: bigint): MathjsFraction;
-function fraction(values: FractionScalar[]): MathjsFraction[];
+): CompatFractionValue;
+function fraction(numerator: number | string, denominator: number): CompatFractionValue;
+function fraction(numerator: bigint, denominator: bigint): CompatFractionValue;
+function fraction(values: FractionScalar[]): CompatFractionValue[];
 function fraction(this: unknown, value: unknown, _denominator?: unknown): unknown {
-  if (arguments.length === 1 && isMathjsFraction(value)) {
+  if (arguments.length === 1 && isCompatFractionValue(value)) {
     return value;
   }
   if (arguments.length === 1 && isBigNumberLike(value) && !isOwnBigNumber(value)) {

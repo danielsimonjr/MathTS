@@ -12,7 +12,7 @@ export type CompatFactoryInput = Record<string, unknown> | readonly unknown[];
 
 /**
  * Config bag the default-instance wrappers pass into `create`. Structural so
- * this file stays a leaf; it is assignable to `MathJSConfig`.
+ * this file stays a leaf; it is assignable to `CompatConfig`.
  */
 export interface BoundInstanceConfig {
   relTol: number;
