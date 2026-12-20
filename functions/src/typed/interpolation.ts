@@ -16,7 +16,14 @@
  * @packageDocumentation
  */
 
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathTyped, type UnitInstance } from '@danielsimonjr/mathts-core';
+import {
+  convertQueryPoint,
+  extractNumericOrUnitVector,
+  wrapUnit,
+  type NumericOrUnit,
+  type NumericOrUnitVector,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { tridiagSolveDispatch } from '../wasm/interpolation/wasm-bridge.js';
 import {
   dividedDifferenceDispatch,
@@ -56,34 +63,58 @@ import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
  * linearInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.5
  */
 export const linearInterp = /* @__PURE__ */ mathTyped('linearInterp', {
-  'any, any, number': linearInterpValue,
+  'any, any, number | Unit': linearInterpValue,
 }) as typeof linearInterpValue;
 
 function linearInterpValue(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
-): number {
-  const xs = vectorCoordinates('linearInterp', coordinates);
-  const ys = vectorCoordinates('linearInterp', values);
+): number;
+function linearInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: readonly UnitInstance[],
+  x: NumericOrUnit
+): UnitInstance;
+function linearInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit;
+function linearInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit {
+  const { values: xs, unit: xUnit } = extractNumericOrUnitVector(
+    'linearInterp',
+    coordinates,
+    'x-coordinates'
+  );
+  const { values: ys, unit: yUnit } = extractNumericOrUnitVector(
+    'linearInterp',
+    values,
+    'y-values'
+  );
   if (xs.length !== ys.length || xs.length < 2) {
     throw new Error('linearInterp requires at least 2 data points with matching lengths');
   }
+  const xNum = convertQueryPoint('linearInterp', x, xUnit, 'query point x');
 
   // Find interval
   let i: number;
-  if (x <= xs[0]) {
+  if (xNum <= xs[0]) {
     i = 0;
-  } else if (x >= xs[xs.length - 1]) {
+  } else if (xNum >= xs[xs.length - 1]) {
     i = xs.length - 2;
   } else {
     for (i = 0; i < xs.length - 1; i++) {
-      if (x >= xs[i] && x <= xs[i + 1]) break;
+      if (xNum >= xs[i] && xNum <= xs[i + 1]) break;
     }
   }
 
-  const t = (x - xs[i]) / (xs[i + 1] - xs[i]);
-  return ys[i] + t * (ys[i + 1] - ys[i]);
+  const t = (xNum - xs[i]) / (xs[i + 1] - xs[i]);
+  return wrapUnit(ys[i] + t * (ys[i + 1] - ys[i]), yUnit);
 }
 
 // =============================================================================
@@ -261,9 +292,25 @@ export const cubicSpline = /* @__PURE__ */ mathTyped('cubicSpline', {
 function cubicSplineValue(
   coordinates: ScientificVector,
   values: ScientificVector
-): (x: number) => number {
-  const xs = vectorCoordinates('cubicSpline', coordinates);
-  const ys = vectorCoordinates('cubicSpline', values);
+): (x: number) => number;
+function cubicSplineValue(
+  coordinates: readonly UnitInstance[],
+  values: readonly UnitInstance[]
+): (x: UnitInstance) => UnitInstance;
+function cubicSplineValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector
+): (x: NumericOrUnit) => NumericOrUnit;
+function cubicSplineValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector
+): (x: never) => NumericOrUnit {
+  const { values: xs, unit: xUnit } = extractNumericOrUnitVector(
+    'cubicSpline',
+    coordinates,
+    'x-coordinates'
+  );
+  const { values: ys, unit: yUnit } = extractNumericOrUnitVector('cubicSpline', values, 'y-values');
   if (xs.length !== ys.length || xs.length < 3) {
     throw new Error('cubicSpline requires at least 3 data points with matching lengths');
   }
@@ -321,12 +368,13 @@ function cubicSplineValue(
   // Store coefficients: S_j(x) = a_j + b_j(x-x_j) + c_j(x-x_j)^2 + d_j(x-x_j)^3
   const a = ys.slice(0, n);
 
-  return (x: number): number => {
+  return (x: NumericOrUnit): NumericOrUnit => {
+    const xNum = convertQueryPoint('cubicSpline', x, xUnit, 'evaluation point x');
     // Clamp to data range
     let j: number;
-    if (x <= xs[0]) {
+    if (xNum <= xs[0]) {
       j = 0;
-    } else if (x >= xs[n]) {
+    } else if (xNum >= xs[n]) {
       j = n - 1;
     } else {
       // Binary search for interval
@@ -334,9 +382,9 @@ function cubicSplineValue(
       let hi = n - 1;
       while (lo <= hi) {
         const mid = Math.floor((lo + hi) / 2);
-        if (x < xs[mid]) {
+        if (xNum < xs[mid]) {
           hi = mid - 1;
-        } else if (x > xs[mid + 1]) {
+        } else if (xNum > xs[mid + 1]) {
           lo = mid + 1;
         } else {
           lo = mid;
@@ -346,8 +394,8 @@ function cubicSplineValue(
       j = lo;
     }
 
-    const dx = x - xs[j];
-    return a[j] + b[j] * dx + c[j] * dx * dx + d[j] * dx * dx * dx;
+    const dx = xNum - xs[j];
+    return wrapUnit(a[j] + b[j] * dx + c[j] * dx * dx + d[j] * dx * dx * dx, yUnit);
   };
 }
 

@@ -117,6 +117,7 @@ export interface LogCallable {
   (a: Complex): Complex;
   (a: BigNumber): BigNumber | Complex;
   (a: Dual): Dual;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: number, b: number): number | Complex;
   (a: BigNumber, b: BigNumber): BigNumber | Complex;
   (a: BigNumber, b: number): BigNumber | Complex;
@@ -144,6 +145,7 @@ export interface Log10Callable {
   (a: number): number | Complex;
   (a: Complex): Complex;
   (a: BigNumber): BigNumber | Complex;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): (number | Complex)[];
   (a: number[][]): (number | Complex)[][];
