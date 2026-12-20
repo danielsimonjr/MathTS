@@ -104,12 +104,18 @@ function welchPSDArray(
       "welchPSD: a 'hann' window of length 2 is all zeros; use another window, a periodic window or a longer frame"
     );
   }
-  if (!periodic && detrend === false) {
-    return packPsd(samples, frameLength, (s, fl) => welchPSDDispatch(s, fl, overlap, window));
-  }
-  const coefficients = windowFunctionCore(frameLength, window, periodic);
+  // The legacy convention (symmetric window, no detrending) passes no options.
+  const legacy = !periodic && detrend === false;
   return packPsd(samples, frameLength, (s, fl) =>
-    welchPSDDispatch(s, fl, overlap, window, { coefficients, detrend })
+    welchPSDDispatch(
+      s,
+      fl,
+      overlap,
+      window,
+      legacy
+        ? undefined
+        : { coefficients: windowFunctionCore(frameLength, window, periodic), detrend }
+    )
   );
 }
 

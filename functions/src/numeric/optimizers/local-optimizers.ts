@@ -64,10 +64,6 @@ export function nelderMead(
     tolRule = 'relative',
   } = opts;
   const n = x0.length;
-  const alpha = 1;
-  const gamma = 2;
-  const rho = 0.5;
-  const sigma = 0.5;
   // initial simplex
   let simplex: number[][] = [Array.from(x0)];
   for (let i = 0; i < n; i++) {
@@ -100,10 +96,9 @@ export function nelderMead(
     // so f is equal while the vertices are still far apart.
     const best = simplex[0];
     const xSpread = Math.max(
-      0,
-      ...simplex.slice(1).flatMap((vertex) => vertex.map((v, j) => Math.abs(v - best[j])))
+      ...simplex.flatMap((vertex) => vertex.map((v, j) => Math.abs(v - best[j])))
     );
-    const xScale = Math.max(0, ...best.map(Math.abs));
+    const xScale = Math.max(...best.map(Math.abs));
     if (tolRule === 'absolute') {
       let maxDiff = 0;
       for (let i = 1; i <= n; i++) maxDiff = Math.max(maxDiff, Math.abs(fv[i] - fv[0]));
@@ -115,10 +110,10 @@ export function nelderMead(
       break;
     }
     const c = centroid(simplex.slice(0, n));
-    const xr = add(c, sub(c, simplex[n]), alpha);
+    const xr = add(c, sub(c, simplex[n]), 1);
     const fr = f(xr);
     if (fr < fv[0]) {
-      const xe = add(c, sub(c, simplex[n]), gamma);
+      const xe = add(c, sub(c, simplex[n]), 2);
       const fe = f(xe);
       if (fe < fr) {
         simplex[n] = xe;
@@ -131,14 +126,14 @@ export function nelderMead(
       simplex[n] = xr;
       fv[n] = fr;
     } else {
-      const xc = add(c, sub(simplex[n], c), rho);
+      const xc = add(c, sub(simplex[n], c), 0.5);
       const fc = f(xc);
       if (fc < fv[n]) {
         simplex[n] = xc;
         fv[n] = fc;
       } else {
         for (let i = 1; i <= n; i++) {
-          simplex[i] = add(simplex[0], sub(simplex[i], simplex[0]), sigma);
+          simplex[i] = add(simplex[0], sub(simplex[i], simplex[0]), 0.5);
           fv[i] = f(simplex[i]);
         }
       }

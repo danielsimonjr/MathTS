@@ -21,6 +21,20 @@ import { linsolve } from './root-finding.js';
  * @param method - 'linear' | 'lagrange' | 'spline' (default 'linear')
  * @returns Interpolation function
  */
+/**
+ * Index of the interval `[xs[i], xs[i + 1]]` containing `x`, for nodes `xs[0..last]`.
+ * `x` at or left of `xs[0]` gives 0 and `x` at or right of `xs[last]` gives `last - 1`;
+ * an `x` that no interval contains (NaN) gives `last`, as the inline searches did.
+ */
+function bracket(xs: readonly number[], x: number, last: number): number {
+  if (x <= xs[0]) return 0;
+  if (x >= xs[last]) return last - 1;
+  for (let i = 0; i < last; i++) {
+    if (x >= xs[i] && x <= xs[i + 1]) return i;
+  }
+  return last;
+}
+
 export const interpolate = /* @__PURE__ */ mathTyped('interpolate', {
   'any, any': interpolateValue,
   'any, any, string': interpolateValue,
@@ -80,14 +94,7 @@ function interpolateValue(
       const aArr = ys.slice(0, n);
 
       return (x: f64) => {
-        let j: i32;
-        if (x <= xs[0]) j = 0;
-        else if (x >= xs[n]) j = n - 1;
-        else {
-          for (j = 0; j < n; j++) {
-            if (x >= xs[j] && x <= xs[j + 1]) break;
-          }
-        }
+        const j = bracket(xs, x, n);
         const dx = x - xs[j];
         return aArr[j] + bArr[j] * dx + c[j] * dx * dx + d[j] * dx * dx * dx;
       };
@@ -96,14 +103,7 @@ function interpolateValue(
     case 'linear':
     default:
       return (x: f64) => {
-        let i: number;
-        if (x <= xs[0]) i = 0;
-        else if (x >= xs[xs.length - 1]) i = xs.length - 2;
-        else {
-          for (i = 0; i < xs.length - 1; i++) {
-            if (x >= xs[i] && x <= xs[i + 1]) break;
-          }
-        }
+        const i = bracket(xs, x, xs.length - 1);
         const t = (x - xs[i]) / (xs[i + 1] - xs[i]);
         return ys[i] + t * (ys[i + 1] - ys[i]);
       };
@@ -154,14 +154,7 @@ function pchipValue(xData: ScientificVector, yData: ScientificVector, x: f64): f
     m[n - 1] = delta[n - 2];
   }
 
-  let idx: number;
-  if (x <= xs[0]) idx = 0;
-  else if (x >= xs[n - 1]) idx = n - 2;
-  else {
-    for (idx = 0; idx < n - 1; idx++) {
-      if (x >= xs[idx] && x <= xs[idx + 1]) break;
-    }
-  }
+  const idx = bracket(xs, x, n - 1);
 
   const h = xs[idx + 1] - xs[idx];
   const t = (x - xs[idx]) / h;
@@ -189,15 +182,7 @@ export function bezierCurve(controlPointsInput: NativeMatrixInput<number[][]>, t
   // De Casteljau's algorithm
   let points = controlPoints.map((p) => p.slice());
   while (points.length > 1) {
-    const next: number[][] = [];
-    for (let i = 0; i < points.length - 1; i++) {
-      const p: number[] = [];
-      for (let d = 0; d < points[i].length; d++) {
-        p.push((1 - t) * points[i][d] + t * points[i + 1][d]);
-      }
-      next.push(p);
-    }
-    points = next;
+    points = points.slice(0, -1).map((p, i) => p.map((v, d) => (1 - t) * v + t * points[i + 1][d]));
   }
   return points[0];
 }
@@ -223,10 +208,9 @@ export function bspline(
 
   // Uniform clamped knot vector
   const m = n + p + 1;
-  const knots: number[] = new Array(m);
-  for (let i = 0; i <= p; i++) knots[i] = 0;
-  for (let i = p + 1; i < m - p - 1; i++) knots[i] = (i - p) / (n - p);
-  for (let i = m - p - 1; i < m; i++) knots[i] = 1;
+  const knots = Array.from({ length: m }, (_, i) =>
+    i <= p ? 0 : i >= m - p - 1 ? 1 : (i - p) / (n - p)
+  );
 
   // Clamp t
   const tClamped = Math.max(0, Math.min(1 - 1e-15, t));
@@ -296,13 +280,6 @@ export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3):
   // Tricube kernel weights. With two selected neighbours the farther one sits at the edge
   // of the radius with a weight near 0, which would collapse the fit to the nearest value,
   // so both neighbours get weight 1 and the fit is the straight line through them.
-  const weights =
-    k === 2
-      ? [1, 1]
-      : neighbors.map((nb) => {
-          const u = nb.dist / radius;
-          return u < 1 ? Math.pow(1 - u * u * u, 3) : 0;
-        });
 
   // Weighted linear regression
   let sw = 0,
@@ -311,8 +288,9 @@ export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3):
     swxx = 0,
     swxy = 0;
   for (let j = 0; j < k; j++) {
-    const i = neighbors[j].i;
-    const w = weights[j];
+    const { i, dist } = neighbors[j];
+    const u = dist / radius;
+    const w = k === 2 ? 1 : u < 1 ? Math.pow(1 - u * u * u, 3) : 0;
     sw += w;
     swx += w * xs[i];
     swy += w * ys[i];
@@ -424,12 +402,7 @@ export function rbfInterpolate(
   let count = 0;
   for (let i = 0; i < Math.min(n, 50); i++) {
     for (let j = i + 1; j < Math.min(n, 50); j++) {
-      let d = 0;
-      for (let k = 0; k < dim; k++) {
-        const dk = points[i][k] - points[j][k];
-        d += dk * dk;
-      }
-      sumDist += Math.sqrt(d);
+      sumDist += dist(points[i], points[j]);
       count++;
     }
   }

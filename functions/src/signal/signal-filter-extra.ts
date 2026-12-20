@@ -99,11 +99,13 @@ function filtfiltValue(b: Vec, a: Vec, x: Vec, opts?: PadlenOptions): number[] {
     }
   }
   // odd reflection padding at both ends: 2·x[edge] − x[edge∓k]
-  const left: number[] = [];
-  for (let k = pad; k >= 1; k--) left.push(2 * xx[0] - xx[k]);
-  const right: number[] = [];
-  for (let k = 1; k <= pad; k++) right.push(2 * xx[n - 1] - xx[n - 1 - k]);
-  const ext = [...left, ...xx, ...right];
+  const ext = Array.from({ length: n + 2 * pad }, (_, i) =>
+    i < pad
+      ? 2 * xx[0] - xx[pad - i]
+      : i < pad + n
+        ? xx[i - pad]
+        : 2 * xx[n - 1] - xx[2 * n + pad - 2 - i]
+  );
   const zi = lfilterZi(bb, aa);
   // forward pass seeded with steady state for ext[0]
   const fwd = lfilterState(
@@ -159,7 +161,5 @@ function decimateValue(x: readonly number[], q: number, opts?: PadlenOptions): n
   const { b, a } = butter(order, wn);
   const filtered = filtfiltValue(b, a, x, opts);
 
-  const out: number[] = [];
-  for (let i = 0; i < filtered.length; i += q) out.push(filtered[i]);
-  return out;
+  return filtered.filter((_, i) => i % q === 0);
 }
