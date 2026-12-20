@@ -8,6 +8,15 @@
  * pooled by shape so repeated dispatches do not reallocate GPU memory.
  */
 
+import type {
+  WebGL2RenderingContext,
+  WebGLProgram,
+  WebGLTexture,
+  WebGLFramebuffer,
+  CanvasEventTarget,
+  CanvasEvent,
+} from './webgl-types.js';
+
 import {
   capabilitiesFromWebGL2,
   createWebGL2Canvas,
@@ -87,7 +96,7 @@ export class WebGL2Context {
   private restoredListeners: Array<() => void> = [];
   private readonly ownsCanvas: boolean;
 
-  private readonly onLost = (event: Event): void => {
+  private readonly onLost = (event: CanvasEvent): void => {
     // Allow restoration; without preventDefault the context is never restored.
     event.preventDefault();
     this._status = 'lost';
@@ -191,13 +200,13 @@ export class WebGL2Context {
   }
 
   private addCanvasListeners(): void {
-    const target = this.canvas as EventTarget | null;
+    const target = this.canvas as CanvasEventTarget | null;
     target?.addEventListener?.('webglcontextlost', this.onLost);
     target?.addEventListener?.('webglcontextrestored', this.onRestored);
   }
 
   private removeCanvasListeners(): void {
-    const target = this.canvas as EventTarget | null;
+    const target = this.canvas as CanvasEventTarget | null;
     target?.removeEventListener?.('webglcontextlost', this.onLost);
     target?.removeEventListener?.('webglcontextrestored', this.onRestored);
   }

@@ -53,7 +53,7 @@ Browsers without WebGPU can still use a GPU tier through **WebGL2**. The
 fragment shader drawn into a framebuffer. It requires `EXT_color_buffer_float`;
 without it `hasWebGL2()` is `false` and callers stay on the CPU.
 
-```ts
+```ts browser
 import {
   resolveGpuBackend,
   getWebGL2Backend,

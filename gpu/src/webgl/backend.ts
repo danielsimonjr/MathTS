@@ -5,6 +5,8 @@
  * GPUBackend in @danielsimonjr/mathts-matrix. Results are computed in f32.
  */
 
+import type { WebGLProgram } from './webgl-types.js';
+
 import { WebGL2Context, WebGL2ContextLostError, type FloatTarget } from './context.js';
 import type { WebGL2ContextOptions } from './context.js';
 import {

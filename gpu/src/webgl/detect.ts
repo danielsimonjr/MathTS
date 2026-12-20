@@ -8,6 +8,13 @@
  * instead of rendering into an incomplete framebuffer.
  */
 
+import type {
+  WebGL2RenderingContext,
+  WebGLContextAttributes,
+  OffscreenCanvas,
+  HTMLCanvasElement,
+} from './webgl-types.js';
+
 /** WebGL2 capability record. */
 export interface WebGL2Capabilities {
   /** WebGL2 is present AND float render targets are supported. */
