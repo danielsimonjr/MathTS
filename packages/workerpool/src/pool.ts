@@ -547,6 +547,9 @@ export interface TaskOptions extends ExecOptions {
 // Worker Pool Class
 // =============================================================================
 
+/** Milliseconds a cancelled or timed-out worker has to answer cleanup before it is killed. */
+const WORKER_TERMINATE_TIMEOUT_MS = 1000;
+
 /**
  * MathTS Worker Pool for parallel computations
  *
@@ -569,9 +572,6 @@ export interface TaskOptions extends ExecOptions {
  * await pool.terminate();
  * ```
  */
-/** Milliseconds a cancelled or timed-out worker has to answer cleanup before it is killed. */
-const WORKER_TERMINATE_TIMEOUT_MS = 1000;
-
 export class MathWorkerPool {
   private pool: Pool | null = null;
   private config: WorkerPoolConfig;
