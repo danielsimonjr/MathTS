@@ -68,7 +68,7 @@ runtime:
   version: '>=1.0.0'
   packages:
     - '@danielsimonjr/mathts-core'
-    - '@mathts/tensor'
+    - '@danielsimonjr/mathts-tensor'
   execution: reactive # reactive | sequential | manual
 
 cells:
@@ -138,7 +138,7 @@ outputs:
 
 ```yaml
 - visualization: |
-    import { Scene, Mesh } from '@mathts/viz';
+    import { Scene, Mesh } from '@danielsimonjr/mathts-viz';
 
     const scene = new Scene({ renderer: 'webgpu' });
     scene.add(Mesh.sphere({ radius: 1 }));
@@ -167,7 +167,7 @@ outputs:
 
 ```yaml
 - test: |
-    import { assert, almostEqual } from '@mathts/test';
+    import { assert, almostEqual } from '@danielsimonjr/mathts-test';
     import { det } from '#matrix-calc';
 
     assert(det !== 0, 'Matrix should be invertible');

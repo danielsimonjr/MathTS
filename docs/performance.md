@@ -49,11 +49,11 @@ of those tables is typed by hand.
 Root scripts (Bun/JSC — useful for smoke, not dispatch policy):
 
 ```bash
-npm run bench:wasm
-npm run bench:elementwise
-npm run bench:special
-npm run bench:sort
-npm run bench:matrix
+bun run bench:wasm
+bun run bench:elementwise
+bun run bench:special
+bun run bench:sort
+bun run bench:matrix
 ```
 
 There is **no** `findCrossoverPoints` export on `@danielsimonjr/mathts-matrix` and

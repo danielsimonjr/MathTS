@@ -55,15 +55,15 @@ The goal is to power the **MathTS Scientific Workbook (.mtsw)** format—a YAML-
                                       │
                                       ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           @danielsimonjr/mathts-workbook                                   │
+│                           @danielsimonjr/mathts-workbook                    │
 │    YAML Parser │ Cell Executor │ Dependency Graph │ Export Engine            │
 └─────────────────────────────────────────────────────────────────────────────┘
                                       │
         ┌─────────────────────────────┼─────────────────────────────┐
         ▼                             ▼                             ▼
 ┌───────────────────┐    ┌─────────────────────┐    ┌───────────────────────┐
-│   @mathts/viz     │    │  @mathts/symbolic   │    │   @mathts/export      │
-│                   │    │                     │    │                       │
+│   @danielsimonjr/ │    │   @danielsimonjr/   │    │   @danielsimonjr/     │
+│  mathts-viz       │    │  mathts-symbolic    │    │  mathts-export        │
 │ • Three.js 3D     │    │ • Expression Trees  │    │ • LaTeX Generation    │
 │ • D3.js 2D        │    │ • Pattern Matching  │    │ • PDF Export          │
 │ • WebGPU Render   │    │ • Simplification    │    │ • Jupyter Compat      │
@@ -72,13 +72,13 @@ The goal is to power the **MathTS Scientific Workbook (.mtsw)** format—a YAML-
                                       │
                                       ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                            @mathts/tensor                                    │
+│                            @danielsimonjr/mathts-tensor                     │
 │    Einstein Notation │ Index Algebra │ Metric Tensors │ Curvature Tensors   │
 └─────────────────────────────────────────────────────────────────────────────┘
                                       │
                                       ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                            @danielsimonjr/mathts-core                                      │
+│                            @danielsimonjr/mathts-core                       │
 │   Matrix │ Complex │ BigNumber │ Fraction │ Unit │ Expression │ Functions   │
 └─────────────────────────────────────────────────────────────────────────────┘
                                       │
@@ -102,7 +102,7 @@ The symbolic engine is the foundation—without it, nothing else can work proper
 #### 1.1 Expression Tree System
 
 ```typescript
-// @mathts/symbolic/expression.ts
+// @danielsimonjr/mathts-symbolic/expression.ts
 
 /**
  * Base expression node - all mathematical expressions derive from this
@@ -156,7 +156,7 @@ enum ExpressionType {
 #### 1.2 Pattern Matching Engine
 
 ```typescript
-// @mathts/symbolic/patterns.ts
+// @danielsimonjr/mathts-symbolic/patterns.ts
 
 /**
  * Pattern matching for symbolic manipulation
@@ -198,7 +198,7 @@ const integrationPatterns: TransformRule[] = [
 #### 1.3 Simplification Engine
 
 ```typescript
-// @mathts/symbolic/simplify.ts
+// @danielsimonjr/mathts-symbolic/simplify.ts
 
 /**
  * Multi-pass simplification with configurable rule sets
@@ -275,7 +275,7 @@ const algebraicRules: SimplificationRule[] = [
 #### 1.4 Equation Solver
 
 ```typescript
-// @mathts/symbolic/solve.ts
+// @danielsimonjr/mathts-symbolic/solve.ts
 
 /**
  * Symbolic equation solver supporting various equation types
@@ -314,12 +314,12 @@ interface SolveOptions {
 
 ---
 
-### Tier 2: Advanced Calculus (@mathts/calculus)
+### Tier 2: Advanced Calculus (@danielsimonjr/mathts-calculus)
 
 #### 2.1 Symbolic Integration
 
 ```typescript
-// @mathts/calculus/integrate.ts
+// @danielsimonjr/mathts-calculus/integrate.ts
 
 /**
  * Symbolic integration with multiple algorithms
@@ -371,7 +371,7 @@ enum IntegrationMethod {
 #### 2.2 Series and Limits
 
 ```typescript
-// @mathts/calculus/series.ts
+// @danielsimonjr/mathts-calculus/series.ts
 
 /**
  * Series expansion and manipulation
@@ -437,7 +437,7 @@ class LimitEngine {
 #### 2.3 Vector Calculus
 
 ```typescript
-// @mathts/calculus/vector.ts
+// @danielsimonjr/mathts-calculus/vector.ts
 
 /**
  * Vector calculus operations
@@ -487,7 +487,7 @@ The shipped MathTS tensor package provides rank-N dense tensors, contraction, an
 #### 3.1 Tensor Core
 
 ```typescript
-// @mathts/tensor/tensor.ts
+// @danielsimonjr/mathts-tensor/tensor.ts
 
 /**
  * Abstract index notation tensor
@@ -547,7 +547,7 @@ class Tensor {
 #### 3.2 Einstein Notation Parser
 
 ```typescript
-// @mathts/tensor/einstein.ts
+// @danielsimonjr/mathts-tensor/einstein.ts
 
 /**
  * Parse Einstein notation expressions
@@ -579,7 +579,7 @@ class EinsteinParser {
 > **Not scheduled.** `MetricTensor`, automatic Christoffel computation, and geodesic integrators as a library API are physics-framework sketches, not part of MathTS. Workbook samples may discuss Schwarzschild metrics in prose or expression cells only.
 
 ```typescript
-// @mathts/tensor/metric.ts — illustrative sketch only; not shipped
+// @danielsimonjr/mathts-tensor/metric.ts — illustrative sketch only; not shipped
 
 /**
  * Metric tensor with automatic Christoffel computation
@@ -660,7 +660,7 @@ function SchwarzschildMetric(M: Expression): MetricTensor {
 > **Not scheduled.** Riemann / Ricci / Einstein tensor types as first-class library APIs are out of scope for MathTS.
 
 ```typescript
-// @mathts/tensor/curvature.ts — illustrative sketch only; not shipped
+// @danielsimonjr/mathts-tensor/curvature.ts — illustrative sketch only; not shipped
 
 /**
  * Riemann curvature tensor and derived quantities
@@ -714,7 +714,7 @@ class CurvatureTensors {
 #### 3.5 Covariant Derivatives
 
 ```typescript
-// @mathts/tensor/derivative.ts
+// @danielsimonjr/mathts-tensor/derivative.ts
 
 /**
  * Covariant derivative operations
@@ -754,12 +754,12 @@ class CovariantDerivative {
 
 ---
 
-### Tier 4: Special Functions (@mathts/special)
+### Tier 4: Special Functions (@danielsimonjr/mathts-special)
 
 #### 4.1 Bessel Functions
 
 ```typescript
-// @mathts/special/bessel.ts
+// @danielsimonjr/mathts-special/bessel.ts
 
 /**
  * Bessel functions of all kinds
@@ -794,7 +794,7 @@ namespace Bessel {
 #### 4.2 Orthogonal Polynomials
 
 ```typescript
-// @mathts/special/orthogonal.ts
+// @danielsimonjr/mathts-special/orthogonal.ts
 
 /**
  * Classical orthogonal polynomials
@@ -833,7 +833,7 @@ namespace OrthogonalPolynomials {
 #### 4.3 Hypergeometric Functions
 
 ```typescript
-// @mathts/special/hypergeometric.ts
+// @danielsimonjr/mathts-special/hypergeometric.ts
 
 /**
  * Hypergeometric functions
@@ -863,7 +863,7 @@ namespace Hypergeometric {
 #### 4.4 Elliptic Functions
 
 ```typescript
-// @mathts/special/elliptic.ts
+// @danielsimonjr/mathts-special/elliptic.ts
 
 /**
  * Elliptic integrals and functions
@@ -901,12 +901,12 @@ namespace Elliptic {
 
 ---
 
-### Tier 5: Differential Equations (@mathts/ode)
+### Tier 5: Differential Equations (@danielsimonjr/mathts-ode)
 
 #### 5.1 ODE Solvers
 
 ```typescript
-// @mathts/ode/solve.ts
+// @danielsimonjr/mathts-ode/solve.ts
 
 /**
  * Ordinary Differential Equation solvers
@@ -972,7 +972,7 @@ enum ODEClassification {
 #### 5.2 PDE Solvers
 
 ```typescript
-// @mathts/pde/solve.ts
+// @danielsimonjr/mathts-pde/solve.ts
 
 /**
  * Partial Differential Equation support
@@ -1012,10 +1012,10 @@ class PDESolver {
 
 ---
 
-### Tier 6: Optimization (@mathts/optimize)
+### Tier 6: Optimization (@danielsimonjr/mathts-optimize)
 
 ```typescript
-// @mathts/optimize/optimize.ts
+// @danielsimonjr/mathts-optimize/optimize.ts
 
 /**
  * Optimization algorithms
@@ -1087,12 +1087,12 @@ class Optimizer {
 
 ---
 
-### Tier 7: Visualization Engine (@mathts/viz)
+### Tier 7: Visualization Engine (@danielsimonjr/mathts-viz)
 
 #### 7.1 Three.js Integration
 
 ```typescript
-// @mathts/viz/three.ts
+// @danielsimonjr/mathts-viz/three.ts
 
 /**
  * Three.js-based scientific visualization

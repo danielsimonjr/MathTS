@@ -119,7 +119,7 @@ subtractScalar (done) → subtract (needs matrix overload)
 - [ ] `npx turbo typecheck` — all 14 tasks
 - [ ] `npx vitest run --exclude "tests/wasm/**"` — all tests pass
 - [ ] Update CLAUDE.md with new factory count and integration status
-- [ ] Update docs/Planning/PRIORITY_STATUS.md
+- [ ] Update docs/archive/planning/PRIORITY_STATUS.md
 
 ---
 

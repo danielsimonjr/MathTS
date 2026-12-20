@@ -115,7 +115,7 @@ bitwise}/`) exist, but `poly_mul`, Welch/Bartlett PSD, tridiagonal solves,
 
 ## Correctness status
 
-The differential suites run with `npm run test:diff`:
+The differential suites run with `bun run test:diff`:
 
 - `mathts-wasm` (AS): the special-function kernels against mpmath goldens, and the
   dense decompositions against numpy goldens plus a reconstruction check.

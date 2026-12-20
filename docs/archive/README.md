@@ -4,7 +4,7 @@ These documents record **completed or superseded work**. They are kept for
 historical reference and are **not** current guidance. For the live docs map see
 [`../README.md`](../README.md).
 
-Active planning/roadmap docs remain under [`../plans/`](../plans/), [`../Planning/`](../Planning/) and
+Active planning/roadmap docs remain under [`../plans/`](../plans/) and
 [`../roadmap/`](../roadmap/).
 
 ## plans/ — dated one-off design/plan docs
@@ -55,6 +55,12 @@ closed sprint cycles).
 - [2026-04-03-integration-plan.md](plans/2026-04-03-integration-plan.md)
 - [2026-04-03-remaining-integration.md](plans/2026-04-03-remaining-integration.md)
 - [2026-04-10-wasm-optimization.md](plans/2026-04-10-wasm-optimization.md)
+- [CLONES_PHASE_6_PLAN.md](plans/CLONES_PHASE_6_PLAN.md)
+- [CLONES_REFACTOR_PLAN.md](plans/CLONES_REFACTOR_PLAN.md)
+- [COMPLETION_PLAN.md](plans/COMPLETION_PLAN.md)
+- [CORE_SPRINT_PLAN.md](plans/CORE_SPRINT_PLAN.md)
+- [PHASE_7_PERFORMANCE_PLAN.md](plans/PHASE_7_PERFORMANCE_PLAN.md)
+- [SYMBOLIC_REGRESSION_EXPANSION_PLAN.md](plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md)
 
 ## refactoring/ — completed refactoring reports
 
@@ -76,7 +82,32 @@ Marked `Complete`/`HISTORICAL`; the JS→TS conversion and refactor sprints are 
 ## sprints/ — sprint TODO JSON (Phases 1–10)
 
 50 sprint TODO JSON files. All sprints complete (166/166 per
-[`../Planning/PRIORITY_STATUS.md`](../Planning/PRIORITY_STATUS.md)). Browse the
+[`planning/PRIORITY_STATUS.md`](planning/PRIORITY_STATUS.md)). Browse the
 folder: [sprints/](sprints/) — files `PHASE_1_SPRINT_1_TODO.json` through
 `PHASE_6_SPRINT_28_TODO.json` plus the lowercase `phaseN-sprintM-*.json`
 TypeScript-conversion set.
+
+## planning/ — historical planning snapshots and implementation guides
+
+Superseded planning documents, including the December 2025 building plan, the corrective
+action plans, the April 2026 roadmap and status snapshots, and the priority implementation guides.
+
+- [CONSOLIDATED_CORRECTIVE_ACTION_PLAN.md](planning/CONSOLIDATED_CORRECTIVE_ACTION_PLAN.md)
+- [CORRECTIVE_ACTION_PLAN.md](planning/CORRECTIVE_ACTION_PLAN.md)
+- [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md)
+- [MATHTS_BUILDING_PLAN.md](planning/MATHTS_BUILDING_PLAN.md)
+- [MATHTS_PRIORITY_IMPLEMENTATION_GUIDE.md](planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE.md)
+- [MATHTS_PRIORITY_IMPLEMENTATION_GUIDE_PART2.md](planning/MATHTS_PRIORITY_IMPLEMENTATION_GUIDE_PART2.md)
+- [MATHTS_SPRINT_TRACKER.md](planning/MATHTS_SPRINT_TRACKER.md)
+- [PRIORITY_STATUS.md](planning/PRIORITY_STATUS.md)
+
+## inventory/ — April 2026 codebase inventory snapshot
+
+Stale inventory reports, kept for reference.
+
+- [00-summary.md](inventory/00-summary.md)
+- [01-core-types-and-typed-functions.md](inventory/01-core-types-and-typed-functions.md)
+- [02-synced-factories.md](inventory/02-synced-factories.md)
+- [03-matrix-wasm-parallel.md](inventory/03-matrix-wasm-parallel.md)
+- [04-expression-compat-workbook.md](inventory/04-expression-compat-workbook.md)
+- [05-integration-gaps.md](inventory/05-integration-gaps.md)

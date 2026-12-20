@@ -1,5 +1,7 @@
 # MathTS Priority Implementation Guide
 
+> **🗄️ Historical / completed.** This document records finished work and was moved to `docs/archive/` on 2026-12-20. It is kept for reference and is not current guidance.
+
 ## Sprint-by-Sprint Implementation Details
 
 This guide provides detailed TypeScript implementation patterns for the highest-priority MathTS components.

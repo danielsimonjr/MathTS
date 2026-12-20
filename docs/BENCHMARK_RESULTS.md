@@ -125,7 +125,7 @@ Measured 2026-11-13 on Node 26.13.0 (V8), win32 x64.
 
 ## Recreated AS-vs-JS suite (`tools/benchmark/wasm/`) — 2026-06-27
 
-> **Historical snapshot.** Bun/JSC `npm run bench:wasm` on one machine (2026-06-27).
+> **Historical snapshot.** Bun/JSC `bun run bench:wasm` on one machine (2026-06-27).
 > Tier order and size bands below do **not** match live `wasmPolicyAllows` dispatch;
 > see [Live dispatch](#live-dispatch-functions-package-after-loadwasm) and
 > `functions/src/wasm/policy.ts`.
@@ -135,7 +135,7 @@ suite. Each row is a full JS↔wasm round-trip (JS `Float64Array` in → AS kern
 out), median of several reps, with a correctness `maxdiff` vs the JS fallback.
 `AS/JS < 1.00x` means AssemblyScript wins.
 
-Reproduce: `npm run bench:wasm` (or `bench:elementwise` / `bench:special` /
+Reproduce: `bun run bench:wasm` (or `bench:elementwise` / `bench:special` /
 `bench:sort` / `bench:matrix`).
 
 **Environment (this snapshot):** Node v24.18.0, win32 x64. These are
@@ -342,19 +342,19 @@ The `tools/benchmark/wasm/` suite is the AssemblyScript-vs-JS benchmark harness
 
 ```bash
 # Full AS-vs-JS WASM benchmark suite
-npm run bench:wasm
+bun run bench:wasm
 
 # Per-area
-npm run bench:elementwise
-npm run bench:special
-npm run bench:sort
-npm run bench:matrix
+bun run bench:elementwise
+bun run bench:special
+bun run bench:sort
+bun run bench:matrix
 
 # Run AssemblyScript WASM tests
-npm run test:wasm
+bun run test:wasm
 
 # Run cross-package WASM integration tests
-npm run test:wasm:integration
+bun run test:wasm:integration
 ```
 
 ---
@@ -404,7 +404,7 @@ ratio **0.9853**; run 2 ratio **1.0400** (harness order bias ≈ 1.00).
 ## Scalar-search harness (`tools/benchmark/scalar-search/`) — SR-11
 
 A dedicated harness for the scalar symbolic-regression engine exists since SR-11 of
-[`docs/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md`](./plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md).
+[`docs/archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md`](./archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md).
 It times `searchScalars` and `compileScalar`, checks the seed-7 pinned search of
 120 evaluations (front matched to `tools/benchmark/scalar-search/pinned-rows.json` with
 `Object.is` before any timing; mismatch fails the process), compile-and-score of that
@@ -458,7 +458,7 @@ dominates cold-pool times (~130–260 ms); `terminate()` is ~0.3 ms and is not t
 
 ## Worker threshold from a measurement (`SCALAR_PARALLEL_MIN_ROWS`) — SR-14
 
-SR-14 of [`docs/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md`](./plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md)
+SR-14 of [`docs/archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md`](./archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md)
 ran SR-11 case (3) (`evaluateScalarPopulation`, serial vs an explicit injected
 `WorkerPool`, 8 items, mid tree) **twice on Node and twice on Bun**, in fresh
 processes, on the same Linux x64 VM (Node v22.23.4, Bun 1.4.4, 2026-11-05).

@@ -25,16 +25,16 @@ This document records the comprehensive plan that was executed to convert JavaSc
 
 ## Table of Contents
 
-1. [Scope Analysis](#scope-analysis)
-2. [Conversion Strategy](#conversion-strategy)
-3. [Phase Breakdown](#phase-breakdown)
-4. [WASM Compilation Feasibility](#wasm-compilation-feasibility)
-5. [Build Process Integration](#build-process-integration)
-6. [Dependencies and Ordering](#dependencies-and-ordering)
-7. [Risk Assessment](#risk-assessment)
-8. [Testing Strategy](#testing-strategy)
-9. [Timeline and Resources](#timeline-and-resources)
-10. [Success Criteria](#success-criteria)
+1. [Scope Analysis](#1-scope-analysis)
+2. [Conversion Strategy](#2-conversion-strategy)
+3. [Phase Breakdown](#3-phase-breakdown)
+4. [WASM Compilation Feasibility](#4-wasm-compilation-feasibility)
+5. [Build Process Integration](#5-build-process-integration)
+6. [Dependencies and Ordering](#6-dependencies-and-ordering)
+7. [Risk Assessment](#7-risk-assessment)
+8. [Testing Strategy](#8-testing-strategy)
+9. [Timeline and Resources](#9-timeline-and-resources)
+10. [Success Criteria](#10-success-criteria)
 
 ---
 

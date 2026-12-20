@@ -2,47 +2,56 @@
 
 ## System Overview
 
-MathTS is an npm workspaces monorepo with **24 packages**, all ESM-only (ES2022).
+MathTS is an npm workspaces monorepo with **26 public packages**, all ESM-only (ES2022).
 Turborepo orchestrates builds across the workspace. tsdown bundles each package
 (`functions` emits its `.d.ts` tree via `tsc`). AssemblyScript (`assembly/`,
 the `@danielsimonjr/mathts-wasm` package) is the **sole WASM backend**.
 
-The figures in this section come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `npm run docs:deps:full`.
+The figures in this section come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `bun run docs:deps`.
 
-- **1,190 TypeScript files**, all reachable from package entry points (0 unused files)
-- **198,637 lines of code**
-- **6,145 total exports** (2,592 re-exports) — 58 classes, 530 interfaces, 1,954 functions, 158 type guards, 1,617 constants, 0 enums; 602 type-only imports
+- **1,909 TypeScript files**, all reachable from package entry points (0 unused files)
+- **321,228 lines of code**
+- **13,907 total exports** (6,849 re-exports) — 67 classes, 803 interfaces, 3,250 functions, 230 type guards, 2,479 constants, 0 enums; 604 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
-- **2 runtime circular dependencies** and **4 type-only circular dependencies** (the counts of the dependency-graph `statistics` below)
-- All 24 packages have a `build` script. 23 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
+- **1 runtime circular dependency** and **3 type-only circular dependencies** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 4 type-only (see the Verification table)
+- All 26 packages have a `build` script. 25 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
-- `tsconfig.base.json` sets `strict: true`. Fourteen TypeScript packages use `strict: true`. The nine thin re-export packages set `strict: false` in their own `tsconfig.json`.
+- `tsconfig.base.json` sets `strict: true`. The eight packages `ast`, `evaluator`, `linalg`, `numbers`, `parser`, `signal`, `statistics` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
 - `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
 - `functions` ships TypeScript declarations (emitted via `tsc`).
 
 ## Package Dependency Graph
 
 ```
-typed-function --> core --> matrix --> trigonometry --> functions
-core, matrix, parallel --> arithmetic --> functions
-workerpool, core --> parallel
-parallel, gpu --> matrix
+typed-function (npm alias) --> core
+workerpool (npm alias) --> parallel --> core
+gpu, parallel --> matrix
 core --> expression
-core, matrix, expression, parallel, gpu --> functions
+core, matrix --> trigonometry --> geometry
+core, matrix, parallel --> arithmetic
+arithmetic, core, geometry, matrix --> statistics-kernels
+arithmetic, core, matrix, statistics-kernels, functions --> statistics
+core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics-kernels --> functions
 matrix --> tensor --> autograd
-functions --> workbook
-core, matrix, functions, parallel --> compat
+core, expression, functions --> plot
+core, expression, functions, plot --> workbook
+core, expression, functions, geometry, matrix, numbers, parallel, statistics --> compat
 
-Focused re-export packages (leaf; each depends only on the package it re-exports):
-               core       --> numbers, units
+Focused re-export packages (leaf; each re-exports from one parent package):
+               core       --> numbers (root re-exports core types; ./internal owns decimal kernels), units
                expression --> parser, ast, evaluator
                matrix     --> linalg
-               functions  --> statistics, signal
+               functions  --> signal
 ```
 
 Arithmetic and trigonometry own typed operations and share their factory
-creators with functions through their internal entries. The eight focused re-export packages remain
-leaves. Run `bun run docs:deps` for the full cross-package import table in
+creators with functions through their internal entries. `geometry` owns the native geometry
+kernels, and `statistics-kernels` builds the native statistics kernels that functions and
+statistics use. `statistics` owns the reduction factories, descriptive measures and selection
+algorithms, and also exports distributions and inference from functions. `numbers` re-exports the
+core numeric types at its root and owns the decimal power and trigonometric kernels that compat
+calls through `@danielsimonjr/mathts-numbers/internal`. The six focused re-export packages
+(`parser`, `ast`, `evaluator`, `units`, `linalg`, `signal`) remain leaves. Run `bun run docs:deps` for the full cross-package import table in
 `DEPENDENCY_GRAPH.md`.
 
 ### Circular Dependencies
@@ -52,14 +61,14 @@ for runtime and type-only cycles within individual packages.
 
 These cycles do not occur. Each row names the change that breaks the cycle:
 
-| Former cycle                                                                        | Fix                                                                                                                                                                 |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `functions/src/utils/`: `is ↔ map` and `object → is → map → customs → object`       | `isObjectWrappingMap` moved into `map.ts` (next to the `ObjectWrappingMap` class); `is.ts` no longer imports `map.ts` — that single edge closed both cycles         |
-| `expression/src/utils/`: `is ↔ map` and `object → is → map → customs → object`      | same fix as `functions/src/utils/`                                                                                                                                  |
-| `functions/src/factories/evaluate.ts → typed/index.ts → typed/cas.ts → evaluate.ts` | the `export * from './cas.js'` re-export moved from `typed/index.ts` to the package entry `functions/src/index.ts`, so the `typed/index.ts → cas.ts` edge is gone   |
-| `matrix/src/types/`: `DenseMatrix ↔ SparseMatrix`                                   | `DenseMatrix` dropped its `import type { SparseMatrix }`; `toSparse()` is typed as the `Matrix` base (the `SparseMatrix` subtype is still loaded lazily at runtime) |
-| `matrix/src/backends/`: `BackendManager ↔ config`                                   | the `OperationType` type moved from `BackendManager.ts` to `config.ts` (the lower-level module); `config.ts` no longer imports `BackendManager`                     |
-| `compat/src/`: `compat-matrix-model` ↔ sparse wrapper, G09 patch, #1785 surfaces    | the helpers they import back moved to `matrix/compat-matrix-ownership.ts` and `matrix/compat-matrix-promotion.ts`, which do not import the model (#2757)            |
+| Former cycle                                                                        | Fix                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `functions/src/utils/`: `is ↔ map` and `object → is → map → customs → object`       | `isObjectWrappingMap` moved into `map.ts` (next to the `ObjectWrappingMap` class); `is.ts` no longer imports `map.ts` — that single edge closed both cycles                    |
+| `expression/src/utils/`: `is ↔ map` and `object → is → map → customs → object`      | same fix as `functions/src/utils/`                                                                                                                                             |
+| `functions/src/support/evaluate.ts` `→ typed/index.ts → typed/cas.ts → evaluate.ts` | the `export * from './cas.js'` re-export moved from `typed/index.ts` to the package entry `functions/src/index.ts`, so the `typed/index.ts → cas.ts` edge is gone              |
+| `matrix/src/types/`: `DenseMatrix ↔ SparseMatrix`                                   | `DenseMatrix` dropped its `import type { SparseMatrix }`; `toSparse()` is typed as the `Matrix` base (the `SparseMatrix` subtype is still loaded lazily at runtime)            |
+| `matrix/src/backends/`: `BackendManager ↔ config`                                   | the `OperationType` type moved from `BackendManager.ts` to `config.ts` (the lower-level module); `config.ts` no longer imports `BackendManager`                                |
+| `compat/src/`: `compat-matrix-model` ↔ sparse wrapper, G09 patch, #1785 surfaces    | the helpers they import back moved to `compat/src/matrix/compat-matrix-ownership.ts` and `compat/src/matrix/compat-matrix-promotion.ts`, which do not import the model (#2757) |
 
 ## Core Systems
 
@@ -70,7 +79,10 @@ runner and event emitter, and supplies concrete matrix constructors at activatio
 
 The native decimal helpers live in `core/src/decimal/`: the exact bigint `integerSqrt` and the
 BigNumber power and trigonometric kernels that reproduce the digits of decimal.js 10. They are
-exported through `@danielsimonjr/mathts-core/internal` only. compat calls the kernels, and
+exported through `@danielsimonjr/mathts-core/internal` only. `@danielsimonjr/mathts-numbers`
+builds on them in `numbers/src/power.ts` and `numbers/src/trigonometry.ts` and exports
+`decimalPower`, `nativeRationalPower` and `decimalTrig` from `@danielsimonjr/mathts-numbers/internal`.
+compat calls those numbers kernels. `decimal.js` is a compat devDependency for the oracle, not a runtime dependency.
 `functions` re-exports `integerSqrt` in its number-theory API.
 
 ### 1. Type System
@@ -169,7 +181,7 @@ or the string aliases `'never'` / `'always'`.
 
 **Which public functions are effectively parallelized** — and each op's
 threshold — is a **generated artifact**, not a hand-maintained list: per public
-`mathTyped` function, `npm run docs:deps` scans its worker-pool routing and pairs
+`mathTyped` function, `bun run docs:deps` scans its worker-pool routing and pairs
 it against `DEFAULT_THRESHOLD_BY_OP` (parsed straight from
 `parallel/src/ComputePool.ts`), emitting
 `parallel-pairing.md` / `parallel-pairing.json` (generated by `bun run docs:deps`, not
@@ -199,9 +211,9 @@ the AssemblyScript sources under `assembly/src/`. The exact export counts
 (functions, numeric globals, linear memory), the AssemblyScript source-file count,
 and the per-category function breakdown are **generated, not hand-maintained** —
 probed from the built `.wasm` via `WebAssembly.Module.exports()` by
-`npm run docs:deps` and emitted to
+`bun run docs:deps` and emitted to
 `wasm-pairing.md` › _WASM binary exports_ (not committed)
-(rebuild the binary first with `npm run build:wasm`). The function and total export
+(rebuild the binary first with `bun run build:wasm`). The function and total export
 counts of the binary live in the generated report, so they cannot drift out of this
 document.
 

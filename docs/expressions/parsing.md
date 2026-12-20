@@ -30,7 +30,7 @@ evaluate(
 ```
 
 The implementation also accepts `string[]` and extended `PhysicsEvaluateOptions`; see
-`functions/src/factories/evaluate.ts`.
+`functions/src/support/evaluate.ts`.
 
 All registered math functions are available in expression strings, including the full function library: arithmetic, trigonometry, statistics, signal processing, special functions (`erfc`, `beta`, `gammainc`, `digamma`, Bessel functions), probability distributions (`normalPDF`, `normalCDF`, `poissonPMF`, etc.), combinatorics (`fibonacci`, `lucas`, `subfactorial`, etc.), and geometry functions.
 

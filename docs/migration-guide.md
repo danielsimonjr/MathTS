@@ -14,7 +14,7 @@ cites another version.
 - The compat shim (`@danielsimonjr/mathts-compat`) implements much of the mathjs
   `create(all)` surface (`math.add`, `math.import`, `math.typed`, `math.compile`,
   `math.evaluate`, `math.subset`, JSON `reviver`, …) but is **not** a silent
-  drop-in. Use the [compatibility matrix](#compat-matrix-mathjs-13--v15) below before
+  drop-in. Use the [compatibility matrix](#compat-matrix-mathjs-13v15) below before
   you plan porting effort.
 - The typed-function API (`@danielsimonjr/mathts-functions`) is the recommended
   long-term surface: explicit TypeScript overloads and direct imports (not the
@@ -759,7 +759,7 @@ A 2026-05-23 CI run found the `matmul` break-even at 64x64. A 2026-11-09 run on 
 developer machine under load found no break-even up to 512x512. In that run,
 `computePool.matmul` was 0.49-1.06x the speed of the synchronous `matmul`. The two were
 about equal near 96x96 to 128x128 (3 runs).
-Run `npm run bench:parallel` on your target hardware to get representative
+Run `bun run bench:parallel` on your target hardware to get representative
 numbers, then override via `thresholdByOp`:
 
 ```ts
