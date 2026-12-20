@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const SCRIPT = join(ROOT, 'functions/scripts/gen-kernels.mjs');
-const GENERATED = join(ROOT, 'functions/src/geometry/kernels.generated.ts');
+const GENERATED = join(ROOT, 'geometry/src/kernels.generated.ts');
 
 function run(script, args) {
   return spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
@@ -18,14 +18,14 @@ function run(script, args) {
 /** A copy of the script and its output in a temporary functions/ tree. */
 function sandbox() {
   const dir = mkdtempSync(join(tmpdir(), 'gen-kernels-'));
-  mkdirSync(join(dir, 'scripts'));
-  mkdirSync(join(dir, 'src/geometry'), { recursive: true });
-  cpSync(SCRIPT, join(dir, 'scripts/gen-kernels.mjs'));
-  cpSync(GENERATED, join(dir, 'src/geometry/kernels.generated.ts'));
+  mkdirSync(join(dir, 'functions/scripts'), { recursive: true });
+  mkdirSync(join(dir, 'geometry/src'), { recursive: true });
+  cpSync(SCRIPT, join(dir, 'functions/scripts/gen-kernels.mjs'));
+  cpSync(GENERATED, join(dir, 'geometry/src/kernels.generated.ts'));
   return {
     dir,
-    script: join(dir, 'scripts/gen-kernels.mjs'),
-    generated: join(dir, 'src/geometry/kernels.generated.ts'),
+    script: join(dir, 'functions/scripts/gen-kernels.mjs'),
+    generated: join(dir, 'geometry/src/kernels.generated.ts'),
   };
 }
 

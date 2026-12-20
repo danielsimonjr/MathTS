@@ -390,7 +390,7 @@ export {
   orderedEuclideanDistance,
   pointLineDistance2d,
   mapPairwiseDistances,
-} from '../geometry/polygons-predicates/distance.js';
+} from '@danielsimonjr/mathts-geometry/internal';
 export { createFactorial, createSelectedFactorial } from '../probability/factorial.js';
 export { createSetSize } from '../set/setSize.js';
 export { createSort } from '../matrix-functions/iteration/sort.js';
@@ -455,7 +455,7 @@ export {
   createIntersect,
   createIntersection3d,
   createSelectedIntersect,
-} from '../geometry/intersections/intersect.js';
+} from '@danielsimonjr/mathts-geometry/internal';
 export { createMedian } from '../statistics/reductions/median.js';
 export { createQuantileSeq } from '../statistics/reductions/quantileSeq.js';
 export { createKldivergence } from '../probability/kldivergence.js';

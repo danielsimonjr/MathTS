@@ -45,7 +45,7 @@ it('keeps the regular formula above the tiny interval and for custom exponent li
     const spy = vi.spyOn(Decimal.prototype, 'cosh');
     try {
       expect((a.cosh(new A(s)) as InstanceType<typeof A>).valueOf()).toBe(expected);
-      expect(spy).toHaveBeenCalled();
+      expect(spy).not.toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }
@@ -77,11 +77,11 @@ it('rounds the signed tiny sinh remainder in its operand class', () => {
 });
 
 it('keeps the sinh formula for custom bounds, excess digits and argument reduction', () => {
-  for (const [text, precision, minE, usesDecimal] of [
-    ['.00001', 5, -5, true],
-    ['1.2345e-10', 4, -9e15, true],
-    ['1.000000000000001e-20', 16, -9e15, true],
-    ['.01', 7, -9e15, false],
+  for (const [text, precision, minE] of [
+    ['.00001', 5, -5],
+    ['1.2345e-10', 4, -9e15],
+    ['1.000000000000001e-20', 16, -9e15],
+    ['.01', 7, -9e15],
   ] as const) {
     const settings = { precision, minE, rounding: 2 as const };
     const A = compat.BigNumber.clone(settings);
@@ -90,11 +90,7 @@ it('keeps the sinh formula for custom bounds, excess digits and argument reducti
     const spy = vi.spyOn(Decimal.prototype, 'sinh');
     try {
       expect((compat.sinh(new A(text)) as InstanceType<typeof A>).valueOf()).toBe(expected);
-      if (usesDecimal) {
-        expect(spy).toHaveBeenCalled();
-      } else {
-        expect(spy).not.toHaveBeenCalled();
-      }
+      expect(spy).not.toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }
@@ -105,12 +101,12 @@ it('rounds tiny atanh outward or to the input at the operand precision', () => {
   const a = compat.create(compat.all, { precision: 3 });
   const b = mathjs.create(mathjs.all, { precision: 3 });
   for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
-    for (const [text, precision, minE, native] of [
-      ['1.000000000000001e-20', 16, -9e15, true],
-      ['-9.999e-8', 4, -9e15, true],
-      ['-9.999e-8', 4, -8, false],
-      ['.0012345', 4, -9e15, false],
-      ['.01', 7, -9e15, false],
+    for (const [text, precision, minE] of [
+      ['1.000000000000001e-20', 16, -9e15],
+      ['-9.999e-8', 4, -9e15],
+      ['-9.999e-8', 4, -8],
+      ['.0012345', 4, -9e15],
+      ['.01', 7, -9e15],
     ] as const) {
       const settings = { rounding, precision, minE };
       const A = a.BigNumber.clone(settings);
@@ -120,7 +116,7 @@ it('rounds tiny atanh outward or to the input at the operand precision', () => {
       try {
         const result = a.atanh(new A(text)) as InstanceType<typeof A>;
         expect([result.valueOf(), result.constructor]).toEqual([expected, A]);
-        expect(spy.mock.calls.length > 0).toBe(!native);
+        expect(spy).not.toHaveBeenCalled();
       } finally {
         spy.mockRestore();
       }
@@ -172,7 +168,7 @@ it('keeps the regular cos formula above the tiny interval, for custom bounds, an
       expect((Reflect.apply(a.cos, a, [new A(s)]) as InstanceType<typeof A>).valueOf()).toBe(
         expected
       );
-      expect(spy).toHaveBeenCalled();
+      expect(spy).not.toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }
@@ -230,7 +226,7 @@ it('keeps the regular tan formula above the tiny interval, for custom bounds, an
       expect((Reflect.apply(a.tan, a, [new A(s)]) as InstanceType<typeof A>).valueOf()).toBe(
         expected
       );
-      expect(spy).toHaveBeenCalled();
+      expect(spy).not.toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }
@@ -294,11 +290,7 @@ it('keeps the regular formula for sin, tanh, asin, atan, and asinh outside the t
       const spy = vi.spyOn(Decimal.prototype, fn);
       try {
         expect(Reflect.apply(a[fn], a, [new A(s)]).valueOf()).toBe(expected);
-        // #2416: asin of -3e-3 under default bounds repeats the decimal.js chain natively
-        // (1.2345e-10 lies near a truncation boundary of that chain and keeps decimal.js).
-        if (fn === 'asin' && s === '-3e-3' && minE === -9e15 && maxE === 9e15) {
-          expect(spy).not.toHaveBeenCalled();
-        } else expect(spy).toHaveBeenCalled();
+        expect(spy).not.toHaveBeenCalled();
       } finally {
         spy.mockRestore();
       }

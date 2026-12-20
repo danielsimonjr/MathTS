@@ -2,7 +2,7 @@
 /**
  * Writes `functions/tests/fixtures/fourjs-parity.json`: inputs and outputs of the
  * fourJS `Matrix4` and `Frustum` methods that the mat4 and frustum kernels transcribe.
- * `functions/tests/geometry/transforms/mat4-fourjs-parity.test.ts` compares the kernels with it bit for bit.
+ * `functions/tests/geometry/mat4-fourjs-parity.test.ts` compares the kernels with it bit for bit.
  *
  * Run by hand, with Node, against a fourJS checkout whose math package is built
  * (`bun run build` in `packages/math`). CI never runs it; the fixture is committed, and

@@ -35,6 +35,7 @@
     "units/dist/index.js": 1024,
     "units/package.json": 2304,
     "numbers/dist/index.js": 512,
+    "numbers/dist/internal.js": 11520,
     "numbers/package.json": 2304,
     "ast/dist/index.js": 512,
     "ast/package.json": 2560,
@@ -61,13 +62,16 @@
     "assembly/build/mathts-debug.wasm": 141312,
     "assembly/build/mathts-debug.js": 104448,
     "assembly/package.json": 3584,
-    "compat/dist/index.js": 933888,
+    "compat/dist/index.js": 917504,
     "compat/package.json": 2560,
     "gpu/dist/index.js": 18432,
     "gpu/package.json": 2304,
     "plot/dist/index.js": 38912,
     "plot/dist/render-file.js": 6656,
-    "plot/package.json": 2560
+    "plot/package.json": 2560,
+    "geometry/dist/index.js": 118784,
+    "geometry/dist/internal.js": 27136,
+    "geometry/package.json": 2304
   },
   "entries": {
     "packages/typed-function/dist/index.js": {
@@ -156,6 +160,10 @@
       "export": "BigNumber",
       "treeShake": true
     },
+    "numbers/dist/internal.js": {
+      "export": "decimalPower",
+      "treeShake": true
+    },
     "ast/dist/index.js": {
       "export": "createAccessorNode",
       "treeShake": true
@@ -222,6 +230,14 @@
     },
     "plot/dist/render-file.js": {
       "export": "PlotRenderError",
+      "treeShake": true
+    },
+    "geometry/dist/index.js": {
+      "export": "alphaShape",
+      "treeShake": true
+    },
+    "geometry/dist/internal.js": {
+      "export": "binaryVectorTransform",
       "treeShake": true
     }
   },
