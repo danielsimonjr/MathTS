@@ -77,8 +77,15 @@ export class GPUMatrixBackend implements MatrixBackend {
     if (this._available !== null) {
       return this._available;
     }
-    this._available = hasWebGPU();
+    // Synchronous probe of the WebGPU surface only; initialize() may still succeed on
+    // WebGL2 when WebGPU is missing. Once initialized, readiness reflects either tier.
+    this._available = hasWebGPU() || !!this.backend?.isReady;
     return this._available;
+  }
+
+  /** The GPU tier in use ('webgpu' or 'webgl2'), or null when not ready. */
+  get kind(): 'webgpu' | 'webgl2' | null {
+    return this.backend?.kind ?? null;
   }
 
   /** Ready once a GPU device is initialized. */
@@ -98,18 +105,16 @@ export class GPUMatrixBackend implements MatrixBackend {
   }
 
   private async doInitialize(): Promise<void> {
-    if (!this.isAvailable()) {
-      throw new Error('WebGPU is not available in this environment');
-    }
+    // No pre-check on hasWebGPU(): GPUBackend.initialize() walks the fallback chain
+    // WebGPU -> WebGL2 and reports 'unsupported' quietly when neither GPU tier exists.
 
     // Detect capabilities
     this.capabilities = await detectGPUCapabilities(
       this.config.gpuOptions?.preferHighPerformance ?? true
     );
 
-    if (!this.capabilities.supported) {
-      throw new Error('WebGPU adapter not available');
-    }
+    // No WebGPU adapter is not final: GPUBackend.initialize() may still succeed on the
+    // WebGL2 tier. If that also fails, initialize() throws its GPU initialization error.
 
     // Initialize backend
     if (this.config.useGlobalBackend) {

@@ -51,6 +51,26 @@ separate path (`gpuMatrixBackend` in this package, `enableGpu()` in functions).
   Sync `gpuMatrixBackend.multiply` falls back to JS even above that gate.
 - **Requirements:** WebGPU (browser); Node has no adapter unless you provide one
 
+### 4. WebGL2 Backend (GPU fallback)
+
+- **Status:** Implemented in `@danielsimonjr/mathts-gpu/webgl` (GLSL ES 3.00
+  render-to-texture kernels on `R32F`/`RG32F` textures; requires
+  `EXT_color_buffer_float`).
+- **Fallback chain:** `WebGPU -> WebGL2 -> CPU`. `matrix` `GPUBackend.initialize()`
+  and `GPUMatrixBackend.initialize()` use WebGL2 when WebGPU is missing, and the
+  functions dispatchers (`elementwiseChainGpuDispatch`,
+  `elementwiseChainReduceGpuDispatch`, `fftGpuDispatch`) do the same while keeping
+  their never-throw `null` contract and opt-in gates.
+- **Explicit selection:** `setGpuBackendPreference('auto' | 'webgpu' | 'webgl2' | 'cpu')`,
+  `GPUBackend.initialize({ backend })`, or the per-call `backend` option on the
+  functions dispatchers. `GPUBackend.kind` / `GPUMatrixBackend.kind` report the
+  tier in use.
+- **Requirements:** WebGL2 + `EXT_color_buffer_float` (browser); unavailable in Node.
+- **Loading:** the WebGL2 tier takes part in `matrix`/`functions` dispatch only after
+  `@danielsimonjr/mathts-gpu/webgl` has been evaluated (it registers itself on
+  `globalThis`). Import it once, e.g. `await import('@danielsimonjr/mathts-gpu/webgl')`;
+  bundlers emit it as a separate lazy chunk. Without it, dispatch stays WebGPU -> CPU.
+
 ## Automatic Backend Selection (`BackendManager`)
 
 `BackendManager` chooses **js** or **wasm** from hints and availability. GPU hint
