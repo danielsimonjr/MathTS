@@ -123,7 +123,8 @@ function filterByDistance(x: ArrayLike<number>, peaks: number[], distance: numbe
 }
 
 /**
- * Find strict local-maxima peak indices in `x` (`x[i-1] < x[i] > x[i+1]`), then
+ * Find local-maxima peak indices in `x` (strict peaks and flat plateaus, the latter
+ * reported at their middle sample), then
  * optionally filter by minimum `height`, minimum index `distance` (greedily keeping
  * the taller peak of any too-close pair), and/or minimum topographic `prominence` —
  * `scipy.signal.find_peaks`.
@@ -143,8 +144,23 @@ function findPeaksArray(x: ArrayLike<number>, opts?: FindPeaksOptions): number[]
   // Typed sample arrays use the shared sample conversion.
   if (!Array.isArray(x)) x = toSamples('findPeaks', x, 'x');
   let peaks: number[] = [];
-  for (let i = 1; i < x.length - 1; i++) {
-    if (x[i - 1] < x[i] && x[i] > x[i + 1]) peaks.push(i);
+  // Local maxima, including flat plateaus: a plateau [start, end] is a peak when
+  // the samples just before and after it are lower, and is reported at its
+  // middle sample, rounded down for even-length plateaus, as in
+  // scipy.signal.find_peaks (#1595).
+  const n = x.length;
+  let i = 1;
+  while (i < n - 1) {
+    if (x[i - 1] < x[i]) {
+      let end = i;
+      while (end < n - 1 && x[end + 1] === x[i]) end++;
+      if (end < n - 1 && x[end + 1] < x[i]) {
+        peaks.push(Math.floor((i + end) / 2));
+      }
+      i = end + 1;
+    } else {
+      i++;
+    }
   }
 
   if (opts?.height !== undefined) {

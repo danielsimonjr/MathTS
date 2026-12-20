@@ -77,6 +77,7 @@ function solveLinearSystem(Ain: readonly (readonly number[])[], bin: readonly nu
  * FIR bandpass filter coefficients by the windowed-sinc method (Hamming
  * window): `h[n] = (f2·sinc(f2·(n−M/2)) − f1·sinc(f1·(n−M/2)))·hamming[n]`,
  * `M = numtaps−1`. `[f1, f2]` are cutoffs normalized to Nyquist (1 = Nyquist).
+ * The taps are scaled so the gain at the passband centre is 1.
  * This is the array-cutoff (bandpass) case the scalar-only `firwin` in
  * `./filter-design.ts` didn't support (resolves the Phase-0 note).
  */
@@ -92,6 +93,18 @@ export function firwinBandpass(numtaps: number, cutoffs: readonly [number, numbe
     const w = 0.54 - 0.46 * Math.cos((2 * Math.PI * n) / M); // Hamming
     h[n] = (f2 * sinc(f2 * (n - M / 2)) - f1 * sinc(f1 * (n - M / 2))) * w;
   }
+  // Scale so the gain is 1 at the centre of the passband, as MATLAB fir1 and
+  // scipy.signal.firwin(..., scale=True) do (#1595).
+  const fc = (f1 + f2) / 2;
+  let gainRe = 0;
+  let gainIm = 0;
+  for (let n = 0; n <= M; n++) {
+    const angle = Math.PI * fc * (n - M / 2);
+    gainRe += h[n] * Math.cos(angle);
+    gainIm -= h[n] * Math.sin(angle);
+  }
+  const gain = Math.hypot(gainRe, gainIm);
+  if (gain > 0) for (let n = 0; n <= M; n++) h[n] /= gain;
   return h;
 }
 
@@ -296,12 +309,6 @@ function coeffsToTaps(numtaps: number, basis: FirBasis, coeffs: readonly number[
   return h;
 }
 
-interface BandSample {
-  w: number;
-  D: number;
-  dw: number; // trapezoid quadrature weight
-}
-
 function validateBandsDesired(
   numtaps: number,
   bands: readonly number[],
@@ -319,48 +326,53 @@ function validateBandsDesired(
   }
 }
 
-/** Dense trapezoid-quadrature sample points over the specified bands, with `desired` linearly interpolated within each band (transition regions between bands are unconstrained — "don't care"). */
-function sampleBands(
+/** Weighted least-squares solve of the cosine-basis normal equations over `pts`. */
+/**
+ * Least-squares FIR coefficients from closed-form band integrals (#1595).
+ *
+ * Minimizes the integral of `(H(w) - D(w))^2` over the specified bands, where
+ * `H(w) = sum_k a_k phi_k(w)` and `D` is linear within each band. The normal
+ * equations `Q a = b` use exact antiderivatives of `phi_a phi_c` and
+ * `phi_a D`, instead of a sampled trapezoid quadrature.
+ */
+function solveFirlsClosedForm(
+  basis: FirBasis,
   bands: readonly number[],
-  desired: readonly number[],
-  samplesPerBand = 400
-): BandSample[] {
-  const pts: BandSample[] = [];
+  desired: readonly number[]
+): number[] {
+  const n = basis.nBasis;
+  const freq = (k: number): number => (basis.type1 ? k : k + 0.5);
+  // Integral of cos(p*pi*w): sin(p*pi*w)/(p*pi), or w when p = 0.
+  const intCos = (p: number, w: number): number =>
+    p === 0 ? w : Math.sin(p * Math.PI * w) / (p * Math.PI);
+  // Integral of w*cos(p*pi*w): w*sin(p*pi*w)/(p*pi) + cos(p*pi*w)/(p*pi)^2, or w^2/2 when p = 0.
+  const intWCos = (p: number, w: number): number =>
+    p === 0
+      ? (w * w) / 2
+      : (w * Math.sin(p * Math.PI * w)) / (p * Math.PI) +
+        Math.cos(p * Math.PI * w) / (p * Math.PI) ** 2;
+
+  const Q = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  const b = new Array<number>(n).fill(0);
   for (let band = 0; band < bands.length; band += 2) {
     const w0 = bands[band];
     const w1 = bands[band + 1];
+    if (w1 === w0) continue;
     const d0 = desired[band];
-    const d1 = desired[band + 1];
-    const dw = (w1 - w0) / samplesPerBand;
-    for (let s = 0; s <= samplesPerBand; s++) {
-      const w = w0 + s * dw;
-      const D = d0 + ((d1 - d0) * (w - w0)) / (w1 - w0);
-      const weight = s === 0 || s === samplesPerBand ? 0.5 * dw : dw;
-      pts.push({ w, D, dw: weight });
-    }
-  }
-  return pts;
-}
-
-/** Weighted least-squares solve of the cosine-basis normal equations over `pts`. */
-function solveWeightedBasis(
-  basis: FirBasis,
-  pts: readonly BandSample[],
-  weights: readonly number[]
-): number[] {
-  const n = basis.nBasis;
-  const A = Array.from({ length: n }, () => new Array<number>(n).fill(0));
-  const b = new Array<number>(n).fill(0);
-  for (let i = 0; i < pts.length; i++) {
-    const { w, D, dw } = pts[i];
-    const wt = weights[i] * dw;
-    const phis = Array.from({ length: n }, (_, k) => basis.phi(k, w));
+    const slope = (desired[band + 1] - d0) / (w1 - w0);
+    const c0 = d0 - slope * w0; // D(w) = c0 + slope*w
     for (let a = 0; a < n; a++) {
-      b[a] += wt * phis[a] * D;
-      for (let c = 0; c < n; c++) A[a][c] += wt * phis[a] * phis[c];
+      const fa = freq(a);
+      b[a] += c0 * (intCos(fa, w1) - intCos(fa, w0)) + slope * (intWCos(fa, w1) - intWCos(fa, w0));
+      for (let c = 0; c < n; c++) {
+        const fc = freq(c);
+        Q[a][c] +=
+          0.5 * (intCos(fa + fc, w1) - intCos(fa + fc, w0)) +
+          0.5 * (intCos(fa - fc, w1) - intCos(fa - fc, w0));
+      }
     }
   }
-  return solveLinearSystem(A, b);
+  return solveLinearSystem(Q, b);
 }
 
 /**
@@ -402,12 +414,7 @@ function firlsArray(
   validateBandsDesired(numtaps, bands, desired);
   assertLoopOrder('firls', 'numtaps', numtaps, 3001);
   const basis = makeBasis(numtaps);
-  const pts = sampleBands(bands, desired);
-  const coeffs = solveWeightedBasis(
-    basis,
-    pts,
-    pts.map(() => 1)
-  );
+  const coeffs = solveFirlsClosedForm(basis, bands, desired);
   return coeffsToTaps(numtaps, basis, coeffs);
 }
 

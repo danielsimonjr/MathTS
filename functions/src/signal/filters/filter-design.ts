@@ -283,6 +283,35 @@ function validateWn(Wn: number | readonly number[], btype: FilterBtype): number[
 }
 
 /**
+ * Canonicalize a filter type name. Accepts the SciPy/MATLAB aliases `lowpass`,
+ * `highpass`, `band`, `band stop` and `stop`, and rejects anything else with a
+ * TypeError instead of producing NaN coefficients (#1595).
+ */
+export function normalizeBtype(btype: FilterBtype | string): FilterBtype {
+  const key = String(btype)
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '');
+  const aliases: Record<string, FilterBtype> = {
+    low: 'low',
+    lowpass: 'low',
+    high: 'high',
+    highpass: 'high',
+    bandpass: 'bandpass',
+    band: 'bandpass',
+    bandstop: 'bandstop',
+    stop: 'bandstop',
+    bands: 'bandstop',
+  };
+  const canonical = aliases[key];
+  if (canonical === undefined) {
+    throw new TypeError(
+      `filter design: unknown btype ${JSON.stringify(btype)}; expected 'low', 'high', 'bandpass' or 'bandstop'`
+    );
+  }
+  return canonical;
+}
+
+/**
  * Digital IIR filter design pipeline shared by butter/cheby1/cheby2/ellip:
  * pre-warp `Wn` → frequency-transform the analog lowpass prototype (`proto`,
  * cutoff normalized to 1 rad/s) to the requested `btype` → bilinear transform →
@@ -293,6 +322,7 @@ export function analogToDigital(
   Wn: number | readonly number[],
   btype: FilterBtype
 ): { b: number[]; a: number[] } {
+  btype = normalizeBtype(btype);
   const WnArr = validateWn(Wn, btype);
   const fs = 2;
   const warped = WnArr.map((w) => 2 * fs * Math.tan((Math.PI * w) / fs));
