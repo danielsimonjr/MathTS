@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { forEachMultiIndex } from '@danielsimonjr/mathts-workerpool';
+import { forEachMultiIndex } from '../../src/workerpool/index.js';
 import { ComputePool } from '../../src/index.js';
 
 /** Independent row-major cartesian product (not the odometer loop). */

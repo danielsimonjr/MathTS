@@ -266,7 +266,6 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | Package                                | Role                                                                                                                                                              |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@danielsimonjr/mathts-typed-function` | Symbol-based typed dispatch (forked, survives minification)                                                                                                       |
-| `@danielsimonjr/mathts-workerpool`     | Worker pool management (forked, SharedArrayBuffer support)                                                                                                        |
 | `@danielsimonjr/mathts-core`           | Complex, Fraction, BigNumber types; mathTyped; FunctionRegistry                                                                                                   |
 | `@danielsimonjr/mathts-matrix`         | DenseMatrix, SparseMatrix; JS/WASM/GPU backends; SVD/eig/QR/LU/Cholesky                                                                                           |
 | `@danielsimonjr/mathts-gpu`            | Shared WebGPU foundation — `GPUContext`, `BufferPool`, `detect`, generic `ShaderManager` (no domain kernels); WebGL2 fallback backend at `./webgl`                |
@@ -285,7 +284,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 ```
 typed-function <- core <- matrix <- functions
                     ^         ^          ^
-workerpool <- parallel ------+          |
+              parallel ------+          |
                     ^         gpu <-----+
                     +-------------------+
 matrix <- tensor <- autograd

@@ -112,7 +112,7 @@ input-position param types). Trust the **export surface in
 | `.mtsw` notebook runtime (parser, graph, executor)                                         | `workbook/src/`                                                                                 |
 | mathjs-compat shim (`create(all)`)                                                         | `compat/src/`                                                                                   |
 | AssemblyScript WASM source (the sole WASM backend — functions + matrix)                    | `assembly/src/`                                                                                 |
-| Forked typed-function / workerpool                                                         | `packages/typed-function/`, `packages/workerpool/`                                              |
+| Forked typed-function                                                                      | `packages/typed-function/`                                                                      |
 | Thin re-export packages (parser, ast, units, linalg, …)                                    | top-level dirs; they re-export, no impl                                                         |
 | Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/archive/inventory/`                                    |
 | Roadmaps, gap analyses, WASM plans                                                         | `docs/roadmap/` (active); dated one-off plans archived in `docs/archive/plans/`                 |

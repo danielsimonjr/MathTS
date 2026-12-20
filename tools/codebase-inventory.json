@@ -136,7 +136,7 @@
         "name": "@danielsimonjr/mathts-parallel",
         "version": "0.2.2",
         "dependencies": [
-          "@danielsimonjr/mathts-workerpool"
+          "workerpool"
         ],
         "scripts": [
           "build",
@@ -288,32 +288,6 @@
       "test_files": 2,
       "test_lines": 617,
       "total_exports": 62
-    },
-    "packages/workerpool": {
-      "package": {
-        "name": "@danielsimonjr/mathts-workerpool",
-        "version": "0.2.0",
-        "dependencies": [
-          "workerpool"
-        ],
-        "scripts": [
-          "build",
-          "dev",
-          "test",
-          "test:watch",
-          "test:coverage",
-          "typecheck",
-          "lint",
-          "lint:fix",
-          "clean",
-          "build:prod"
-        ]
-      },
-      "source_files": 5,
-      "source_lines": 4014,
-      "test_files": 4,
-      "test_lines": 1162,
-      "total_exports": 48
     }
   },
   "core_types": {

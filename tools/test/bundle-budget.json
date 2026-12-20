@@ -5,9 +5,6 @@
     "packages/statistics-kernels/package.json": 1792,
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
-    "packages/workerpool/dist/index.js": 59392,
-    "packages/workerpool/dist/worker.js": 26624,
-    "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 335872,
     "core/dist/internal.js": 344064,
     "core/dist/factory-substrate.js": 294912,
@@ -57,8 +54,9 @@
     "statistics/dist/internal.js": 25088,
     "signal/dist/index.js": 768,
     "signal/package.json": 2304,
-    "parallel/dist/index.js": 52224,
-    "parallel/package.json": 2304,
+    "parallel/dist/index.js": 112640,
+    "parallel/dist/worker.js": 27136,
+    "parallel/package.json": 2816,
     "workbook/dist/index.js": 51200,
     "workbook/package.json": 2304,
     "assembly/build/mathts.js": 98304,
@@ -86,10 +84,6 @@
     "packages/typed-function/dist/index.js": {
       "export": "NoMatchingSignatureError",
       "treeShake": true
-    },
-    "packages/workerpool/dist/index.js": {
-      "export": "MathWorkerPool",
-      "treeShake": false
     },
     "core/dist/index.js": {
       "export": "AmbiguousUnitError",

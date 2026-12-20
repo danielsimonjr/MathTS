@@ -4,7 +4,7 @@
  */
 
 import { importModule } from '@danielsimonjr/mathts-core/internal';
-import type { TransferableLike } from '@danielsimonjr/mathts-workerpool';
+import type { TransferableLike } from './workerpool/index.js';
 
 /** Common operations for Node and browser workers, independent of ambient worker types. */
 export type PoolWorker = {

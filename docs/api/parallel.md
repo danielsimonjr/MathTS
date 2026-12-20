@@ -14,7 +14,7 @@ npm install @danielsimonjr/mathts-parallel
 
 ## Overview
 
-`ComputePool` wraps `@danielsimonjr/mathts-workerpool` for chunked work on
+`ComputePool` uses the worker pool in `parallel/src/workerpool/` for chunked work on
 `Float64Array` data. Most element-wise and reduction ops default to **sequential**
 (`DEFAULT_THRESHOLD_BY_OP` → `'never'`); `matmul` parallelizes at **7,077,888**
 multiply-adds (`aRows * aCols * bCols`, 192×192×192). Unlisted ops use the global **50,000** element fallback. Standalone `parallel*`
@@ -405,19 +405,34 @@ lengths, and `histogram` requires a positive integer `bins`.
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-parallel` (70 exports).
+> `@danielsimonjr/mathts-parallel` (98 exports).
 
-### Functions (62)
+### Functions (86)
 
+`assertArrayData`
 `bitAnd`
 `bitNot`
 `bitOr`
 `bitXor`
 `calculateChunks`
 `calculateOptimalChunks`
+`canUseSharedMemory`
+`canUseWasm`
 `chunkArray`
 `chunkFloat64Array`
+`chunkPairTyped`
+`chunkTyped`
+`createSharedBuffer`
+`createSharedFloat64Array`
 `dispatch`
+`forEachMultiIndex`
+`getCapabilities`
+`getPoolStats`
+`getWasmFeatures`
+`initializePool`
+`initWorkerWasm`
+`isSharedBuffer`
+`isWorkerWasmAvailable`
 `leftShift`
 `matmulSequential`
 `mergeArrayChunks`
@@ -470,19 +485,32 @@ lengths, and `histogram` requires a positive integer `bins`.
 `rightLogShift`
 `shouldChunkParallelize`
 `shouldParallelize`
+`tensordotRange`
+`terminatePool`
+`toArrayData`
+`toFloat64Data`
+`toInt32Data`
 `Transfer`
+`transferArrayBuffer`
+`transferFloat64`
+`transferTypedArray`
+`viteDepsWorkerFallback`
 
-### Constants & values (5)
+### Constants & values (8)
 
 `computePool`
 `DEFAULT_POOL_CONFIG`
 `DEFAULT_THRESHOLD_BY_OP`
 `DEFAULT_THRESHOLDS`
+`DEFAULT_WORKER_CONFIG`
+`mathWorkerPool`
+`MIN_WORKER_CHUNK`
 `thresholdDispatcher`
 
-### Classes & types (3)
+### Classes & types (4)
 
 `ComputePool`
+`MathWorkerPool`
 `ThresholdDispatcher`
 `WorkerPool`
 
