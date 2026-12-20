@@ -48,6 +48,15 @@ export function matrixResult(
   return isSparseMatrix(input) ? sparseOfSize(data, dims) : denseOfSize(data, dims);
 }
 
+function copyTypedMetadata<T extends object>(target: T, typed: object): T {
+  for (const key of Object.getOwnPropertyNames(typed)) {
+    if (key === 'length' || key === 'name' || key === 'prototype') continue;
+    const descriptor = Object.getOwnPropertyDescriptor(typed, key);
+    if (descriptor !== undefined) Object.defineProperty(target, key, descriptor);
+  }
+  return target;
+}
+
 /** Dispatch sample vectors to the Array kernel and preserve storage for a sequence of output samples.
  * Structured spectra and scalar measurements retain their kernel result type.
  */
@@ -66,13 +75,20 @@ export function signalVectorFunction<
     const value = kernel(vectorMatrixEntries(name, input) as number[], ...args);
     return Array.isArray(value) ? vectorResult(input, value) : value;
   };
-  return mathTyped(
+  const typed = mathTyped(
     name,
     Object.fromEntries(signatures.map((signature) => [signature, run]))
-  ) as unknown as ((samples: Input, ...args: Args) => Result) &
-    ((samples: VectorMatrix, ...args: Args) => Result extends number[] ? OutputMatrix : Result);
+  );
+  function signal(samples: Input, ...args: Args): Result;
+  function signal(
+    samples: VectorMatrix,
+    ...args: Args
+  ): Result extends number[] ? OutputMatrix : Result;
+  function signal(samples: Input | VectorMatrix, ...args: Args): unknown {
+    return typed(samples, ...args);
+  }
+  return copyTypedMetadata(signal, typed);
 }
-
 type Unary<Extra extends (number | string)[]> = (a: number[], ...extra: Extra) => number[];
 type Binary<Extra extends number[]> = (a: number[], b: number[], ...extra: Extra) => number[];
 
@@ -85,12 +101,18 @@ export function unaryVectorTransform<
   kernel: Unary<Extra> & Kernel,
   ...parameters: { [K in keyof Extra]: Extra[K] extends number ? 'number' : 'string' }
 ) {
-  return mathTyped(name, {
+  const typed = mathTyped(name, {
     [['any', ...parameters].join(', ')]: (a: number[] | VectorMatrix, ...extra: Extra) =>
       matrixVector(a)
         ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[], ...extra))
         : kernel(a, ...extra),
-  }) as unknown as Kernel & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
+  });
+  function unary(a: number[], ...extra: Extra): number[];
+  function unary(a: VectorMatrix, ...extra: Extra): OutputMatrix;
+  function unary(a: number[] | VectorMatrix, ...extra: Extra): unknown {
+    return typed(a, ...extra);
+  }
+  return copyTypedMetadata(Object.assign(unary, kernel), typed);
 }
 
 /** A vector transform with one optional argument uses the kernel's default when omitted. */
@@ -115,7 +137,7 @@ export function binaryVectorTransform<Extra extends number[], Kernel extends Bin
   kernel: Binary<Extra> & Kernel,
   ...parameters: { [K in keyof Extra]: 'number' }
 ) {
-  return mathTyped(name, {
+  const typed = mathTyped(name, {
     [['any', 'any', ...parameters].join(', ')]: (
       a: number[] | VectorMatrix,
       b: number[] | VectorMatrix,
@@ -131,7 +153,20 @@ export function binaryVectorTransform<Extra extends number[], Kernel extends Bin
       if (left) return vectorResult(a, samples);
       return right ? vectorResult(b, samples) : samples;
     },
-  }) as unknown as Kernel &
-    ((a: VectorMatrix, b: Parameters<Kernel>[1] | VectorMatrix, ...extra: Extra) => OutputMatrix) &
-    ((a: Parameters<Kernel>[0], b: VectorMatrix, ...extra: Extra) => OutputMatrix);
+  });
+  function binary(a: Parameters<Kernel>[0], b: Parameters<Kernel>[1], ...extra: Extra): number[];
+  function binary(
+    a: VectorMatrix,
+    b: Parameters<Kernel>[1] | VectorMatrix,
+    ...extra: Extra
+  ): OutputMatrix;
+  function binary(a: Parameters<Kernel>[0], b: VectorMatrix, ...extra: Extra): OutputMatrix;
+  function binary(
+    a: Parameters<Kernel>[0] | VectorMatrix,
+    b: Parameters<Kernel>[1] | VectorMatrix,
+    ...extra: Extra
+  ): unknown {
+    return typed(a, b, ...extra);
+  }
+  return copyTypedMetadata(Object.assign(binary, kernel), typed);
 }

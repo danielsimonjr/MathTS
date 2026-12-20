@@ -266,7 +266,7 @@ export function massProperties(
     );
   }
   positive('density', density);
-  const s = shape as unknown as Record<string, unknown>;
+  const s: Record<string, unknown> = { ...shape };
   for (const name of row.scalars) positive(`${row.type}.${name}`, s[name]);
   for (const [name, n] of Object.entries(row.vectors)) {
     const v = s[name];

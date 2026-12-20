@@ -74,7 +74,7 @@ describe('intersectSegments2D — no intersection within segments', () => {
 describe('area — unsupported shape throws', () => {
   it('throws for an unknown shape type', () => {
     // Force an out-of-union value to reach the default branch.
-    const bad = { type: 'hexagon' } as unknown as Shape;
+    const bad: Shape = JSON.parse('{ "type": "hexagon" }');
     expect(() => area(bad)).toThrow(/unsupported shape type/);
   });
 
@@ -105,12 +105,12 @@ describe('centroid — degenerate n<=2 average path', () => {
 
 describe('coordinateTransform — unknown system throws', () => {
   it('throws for an unknown source system', () => {
-    const bad = 'galactic' as unknown as 'cartesian';
+    const bad: 'cartesian' = JSON.parse('"galactic"');
     expect(() => coordinateTransform([1, 2], bad, 'polar')).toThrow(/unknown source/);
   });
 
   it('throws for an unknown target system', () => {
-    const bad = 'galactic' as unknown as 'polar';
+    const bad: 'polar' = JSON.parse('"galactic"');
     expect(() => coordinateTransform([1, 2], 'cartesian', bad)).toThrow(/unknown target/);
   });
 
