@@ -31,6 +31,7 @@ const SIDE_EFFECT_FREE = new Set([
   'linalg',
   'arithmetic',
   'trigonometry',
+  'geometry',
   'statistics',
   'signal',
   'gpu',
