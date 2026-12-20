@@ -10296,6 +10296,14 @@
       "toMathMLSymbol": {
         "kind": "function"
       }
+    },
+    "./internal": {
+      "expressionView": {
+        "kind": "function"
+      },
+      "isExpressionFunction": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-parser": {
