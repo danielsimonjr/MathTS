@@ -112,6 +112,14 @@
       "dependsOn": ["^build", "build"],
       "inputs": ["$TURBO_DEFAULT$"],
       "outputs": []
+    },
+    "@danielsimonjr/mathts-statistics-kernels#test": {
+      "dependsOn": ["^build", "build", "@danielsimonjr/mathts-functions#build"],
+      "outputs": []
+    },
+    "@danielsimonjr/mathts-statistics-kernels#test:coverage": {
+      "dependsOn": ["^build", "build", "@danielsimonjr/mathts-functions#build"],
+      "outputs": ["coverage/**"]
     }
   }
 }
