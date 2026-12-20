@@ -180,7 +180,7 @@ reshaped back.
 | `stack`        | `(tensors, axis, opts?) => Tensor`             | Stack along a new axis                                                                         |
 | `concatenate`  | `(tensors, axis) => Tensor`                    | Concatenate along an existing axis                                                             |
 | `scatter`      | `(t, axis, indices, updates, opts?) => Tensor` | Scatter — `reduce: 'overwrite' \| 'add'`                                                       |
-| `pad`          | `(t, padWidths, opts?) => Tensor`              | `'constant' \| 'edge' \| 'reflect'`                                                            |
+| `pad`          | `(t, padWidths, opts?) => Tensor`              | `'constant' \| 'edge' \| 'reflect' \| 'wrap' \| 'symmetric'`                                   |
 | `roll`         | `(t, shifts, axes?) => Tensor`                 | Cyclic shift                                                                                   |
 | `flip`         | `(t, axes) => Tensor`                          | Reverse along axes                                                                             |
 

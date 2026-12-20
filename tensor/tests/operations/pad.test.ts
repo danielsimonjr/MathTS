@@ -18,6 +18,7 @@
  *  14. Pad with [0,0] on all axes yields same data.
  */
 
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { Tensor } from '../../src/Tensor';
 import { Index } from '../../src/named-index';
@@ -213,5 +214,127 @@ describe('pad', () => {
     ]);
     expect([...p.shape]).toEqual([3, 2, 4]);
     expect([...p.data]).toEqual([...t.data]);
+  });
+
+  // -------------------------------------------------------------------------
+  // Issue #1602: wrap / symmetric modes, mode validation, zero-size axes
+  // -------------------------------------------------------------------------
+
+  const ref = JSON.parse(
+    readFileSync(new URL('./pad-numpy-ref.json', import.meta.url), 'utf8')
+  ) as {
+    numpy: string;
+    cases: {
+      name: string;
+      mode: string;
+      in: unknown;
+      pad: [number, number][];
+      shape: number[];
+      out: number[];
+    }[];
+  };
+
+  it('15. 1-D repros for every mode (NumPy 2.5.5 np.pad on [1,2,3], [[2,2]])', () => {
+    const t = Tensor.fromNested([1, 2, 3]);
+    const w = [[2, 2]] as [number, number][];
+    expect([...pad(t, w, { mode: 'wrap' }).data]).toEqual([2, 3, 1, 2, 3, 1, 2]);
+    expect([...pad(t, w, { mode: 'symmetric' }).data]).toEqual([2, 1, 1, 2, 3, 3, 2]);
+    expect([...pad(t, w, { mode: 'reflect' }).data]).toEqual([3, 2, 1, 2, 3, 2, 1]);
+    expect([...pad(t, w, { mode: 'edge' }).data]).toEqual([1, 1, 1, 2, 3, 3, 3]);
+    expect([...pad(t, w, { mode: 'constant' }).data]).toEqual([0, 0, 1, 2, 3, 0, 0]);
+  });
+
+  it('16. Unknown mode throws, naming the mode', () => {
+    const t = Tensor.fromNested([1, 2, 3]);
+    expect(() => pad(t, [[2, 2]], { mode: 'zzz' as never })).toThrow(/zzz/);
+    expect(() => pad(t, [[0, 0]], { mode: 'Wrap' as never })).toThrow(/Wrap/);
+  });
+
+  it('17. Differential sweep against NumPy reference (all modes, 1-D/2-D, asymmetric, big pads)', () => {
+    expect(ref.numpy).toMatch(/^\d+\.\d+/);
+    expect(ref.cases.length).toBeGreaterThan(0);
+    for (const c of ref.cases) {
+      const flat = (c.in as unknown[]).flat(Infinity) as number[];
+      const shape: number[] = [];
+      let cur: unknown = c.in;
+      while (Array.isArray(cur)) {
+        shape.push(cur.length);
+        cur = cur[0];
+      }
+      const t = new Tensor(shape, new Float64Array(flat));
+      const p = pad(t, c.pad, { mode: c.mode as 'wrap' });
+      expect([...p.shape], c.name).toEqual(c.shape);
+      expect([...p.data], c.name).toEqual(c.out);
+    }
+  });
+
+  it('18. Independent index-formula check for wrap / symmetric / reflect (1-D)', () => {
+    const data = [5, 7, 11, 13, 17];
+    const n = data.length;
+    const t = new Tensor([n], new Float64Array(data));
+    const mod = (a: number, m: number) => ((a % m) + m) % m;
+    for (const [b, a] of [
+      [0, 0],
+      [1, 3],
+      [4, 4],
+      [12, 9],
+    ] as [number, number][]) {
+      const w = pad(t, [[b, a]], { mode: 'wrap' }).data;
+      const s = pad(t, [[b, a]], { mode: 'symmetric' }).data;
+      for (let o = 0; o < n + b + a; o++) {
+        const x = o - b;
+        expect(w[o]).toBe(data[mod(x, n)]);
+        // symmetric: reflect x into [0, n) by folding with period 2n
+        const r = mod(x, 2 * n);
+        expect(s[o]).toBe(data[r < n ? r : 2 * n - 1 - r]);
+      }
+    }
+    // reflect (widths < n): fold with period 2(n-1)
+    const rf = pad(t, [[3, 4]], { mode: 'reflect' }).data;
+    for (let o = 0; o < n + 7; o++) {
+      const r = mod(o - 3, 2 * (n - 1));
+      expect(rf[o]).toBe(data[r < n ? r : 2 * (n - 1) - r]);
+    }
+  });
+
+  it('19. Symmetry properties: symmetric mirrors the edge, wrap is periodic', () => {
+    const t = Tensor.fromNested([4, 8, 15, 16, 23]);
+    const s = pad(t, [[3, 3]], { mode: 'symmetric' }).data;
+    for (let k = 0; k < 3; k++) {
+      expect(s[2 - k]).toBe(s[3 + k]); // left pad mirrors first elements
+      expect(s[s.length - 3 + k]).toBe(s[s.length - 4 - k]);
+    }
+    const w = pad(t, [[10, 10]], { mode: 'wrap' }).data;
+    for (let i = 0; i + 5 < w.length; i++) expect(w[i + 5]).toBe(w[i]);
+  });
+
+  it('20. 2-D wrap/symmetric with different pads per axis preserve axis labels', () => {
+    const iA = new Index(2, { name: 'row' });
+    const iB = new Index(3, { name: 'col' });
+    const t = new Tensor([2, 3], new Float64Array([1, 2, 3, 4, 5, 6]), [iA, iB]);
+    for (const mode of ['wrap', 'symmetric'] as const) {
+      const p = pad(
+        t,
+        [
+          [1, 2],
+          [2, 1],
+        ],
+        { mode }
+      );
+      expect([...p.shape]).toEqual([5, 6]);
+      expect(p.axisLabels![0].id).toBe(iA.id);
+      expect(p.axisLabels![1].id).toBe(iB.id);
+    }
+  });
+
+  it('21. Zero-size axis: constant works, other modes with a nonzero pad throw', () => {
+    const z = new Tensor([0], new Float64Array(0));
+    const c = pad(z, [[2, 1]], { constantValue: 4 });
+    expect([...c.data]).toEqual([4, 4, 4]);
+    for (const mode of ['edge', 'reflect', 'wrap', 'symmetric'] as const) {
+      expect(() => pad(z, [[1, 1]], { mode }), mode).toThrow(/empty axis 0/);
+      // NumPy only raises when the pad on that axis is nonzero.
+      expect(pad(z, [[0, 0]], { mode }).data.length).toBe(0);
+    }
   });
 });
