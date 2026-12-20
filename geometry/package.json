@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-geometry",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Geometry, spatial queries and transforms for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -39,10 +39,10 @@
     "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.30.3",
-    "@danielsimonjr/mathts-matrix": "^0.13.2",
-    "@danielsimonjr/mathts-parallel": "^0.12.2",
-    "@danielsimonjr/mathts-trigonometry": "^0.2.4"
+    "@danielsimonjr/mathts-core": "^0.31.0",
+    "@danielsimonjr/mathts-matrix": "^0.14.0",
+    "@danielsimonjr/mathts-parallel": "^0.12.3",
+    "@danielsimonjr/mathts-trigonometry": "^0.2.5"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

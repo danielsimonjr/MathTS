@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-statistics-kernels",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native statistics kernels",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -40,10 +40,10 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-arithmetic": "^0.2.4",
-    "@danielsimonjr/mathts-core": "^0.30.3",
-    "@danielsimonjr/mathts-geometry": "^0.1.0",
-    "@danielsimonjr/mathts-matrix": "^0.13.1"
+    "@danielsimonjr/mathts-arithmetic": "^0.2.5",
+    "@danielsimonjr/mathts-core": "^0.31.0",
+    "@danielsimonjr/mathts-geometry": "^0.2.0",
+    "@danielsimonjr/mathts-matrix": "^0.14.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

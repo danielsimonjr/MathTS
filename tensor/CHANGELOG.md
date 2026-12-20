@@ -1,5 +1,53 @@
 # @danielsimonjr/mathts-tensor
 
+## 0.5.4
+
+### Patch Changes
+
+- 8720bd9: Fix the four #2677 items: a direct `wasmBackend.multiply` uses the same flop gate as `BackendManager.multiply` (rows(A)·cols(A)·cols(B) against `backends.wasm.operationThresholds.multiply`); `BackendManager.selectBackend` returns JS until the WASM module (or GPU device) is ready, using a new `isReady()` on `MatrixBackend`; `matrixPinv` accepts the `DecompositionMatrixInput` types (`number[][]`, `SparseMatrix`, packed descriptors) like `lu`/`qr`; and `Tensor.transpose` returns a strided view that shares `buffer` and keeps permuted `axisLabels`.
+- Updated dependencies [1db8f5a]
+- Updated dependencies [1620594]
+- Updated dependencies [b5c3a08]
+- Updated dependencies [98ee4a0]
+- Updated dependencies [81a0d18]
+- Updated dependencies [f712d08]
+- Updated dependencies [0c31994]
+- Updated dependencies [37dd8a8]
+- Updated dependencies [2355d55]
+- Updated dependencies [06c0267]
+- Updated dependencies [8e10287]
+- Updated dependencies [74b1ee6]
+- Updated dependencies [41819c8]
+- Updated dependencies [80b5234]
+- Updated dependencies [c6d0432]
+- Updated dependencies [7f076f4]
+- Updated dependencies [06d6041]
+- Updated dependencies [8720bd9]
+- Updated dependencies [432a0b0]
+- Updated dependencies [b03622e]
+- Updated dependencies [c77aae6]
+- Updated dependencies [faf8abb]
+- Updated dependencies [01620eb]
+- Updated dependencies [70fab7b]
+- Updated dependencies [bfa8c78]
+- Updated dependencies [c102550]
+- Updated dependencies [2d841de]
+- Updated dependencies [e6f5401]
+- Updated dependencies [3f14de9]
+- Updated dependencies [6aaf0dc]
+- Updated dependencies [b425364]
+- Updated dependencies [ff586ee]
+- Updated dependencies [b03622e]
+- Updated dependencies [59a9656]
+- Updated dependencies [e01bb6f]
+- Updated dependencies [81a0d18]
+- Updated dependencies [957933f]
+- Updated dependencies [2d841de]
+- Updated dependencies [84a82cb]
+- Updated dependencies [6321c2e]
+  - @danielsimonjr/mathts-core@0.31.0
+  - @danielsimonjr/mathts-matrix@0.14.0
+
 ## 0.5.3
 
 ### Patch Changes
