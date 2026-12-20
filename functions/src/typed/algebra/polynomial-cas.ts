@@ -132,8 +132,8 @@ function determinant(matrix: number[][]): f64 {
  * coefficient of x^i. E.g., [1, 2, 3] represents 1 + 2x + 3x^2.
  *
  * @param input - Coefficient vector (index = power)
- * @param x - Point at which to evaluate
- * @returns The polynomial value at x
+ * @param x - Point at which to evaluate, or an array, nested array, typed array or Matrix of points
+ * @returns The polynomial value at x, or an array of the same shape as x
  *
  * @example
  * ```typescript
@@ -141,14 +141,34 @@ function determinant(matrix: number[][]): f64 {
  * polyval([1, 0, -1], 3); // 1 + 0 - 9 = -8
  * ```
  */
-export function polyval(input: ScientificVector, x: f64): f64 {
+export function polyval(input: ScientificVector, x: f64): f64;
+export function polyval(input: ScientificVector, x: readonly number[]): number[];
+export function polyval(input: ScientificVector, x: unknown): f64 | number[] | unknown;
+export function polyval(input: ScientificVector, x: unknown): f64 | number[] | unknown {
   const coeffs = vectorCoordinates('polyval', input);
-  if (coeffs.length === 0) return 0;
-  let result: f64 = 0;
-  for (let i = coeffs.length - 1; i >= 0; i--) {
-    result = result * x + coeffs[i];
+  const scalar = (v: number): f64 => {
+    if (coeffs.length === 0) return 0;
+    let result: f64 = 0;
+    for (let i = coeffs.length - 1; i >= 0; i--) {
+      result = result * v + coeffs[i];
+    }
+    return result;
+  };
+  if (typeof x === 'number') return scalar(x);
+  // Array, nested array, typed array and Matrix evaluation points are mapped element-wise and
+  // keep their shape, as numpy.polynomial.polynomial.polyval does (#1599). A length-1 array
+  // returns a length-1 array, not the scalar that numeric coercion used to give.
+  if (Array.isArray(x) || (ArrayBuffer.isView(x) && !(x instanceof DataView))) {
+    return Array.from(x as ArrayLike<unknown>, (v) => polyval(input, v)) as number[];
   }
-  return result;
+  const map = (x as { map?: unknown } | null)?.map;
+  if (typeof map === 'function') {
+    return (map as (this: unknown, fn: (v: unknown) => unknown) => unknown).call(x, (v) =>
+      polyval(input, v)
+    );
+  }
+  // Other scalars (a numeric string is not accepted): keep the previous arithmetic behaviour.
+  return scalar(x as number);
 }
 
 /**

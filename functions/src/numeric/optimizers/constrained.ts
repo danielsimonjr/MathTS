@@ -52,6 +52,13 @@ export interface ConstrainedResult {
   outerIterations: number;
   /** Whether the constraint violation fell below `tol`. */
   converged: boolean;
+  /**
+   * `'optimal'` when the constraints are satisfied at the returned point, `'infeasible'` when
+   * the constraint violation stayed above `tol` and stopped decreasing while the penalty grew
+   * (no feasible point was found), and `'max-iterations'` when the outer loop ran out before
+   * either happened.
+   */
+  status: 'optimal' | 'infeasible' | 'max-iterations';
 }
 
 const INNER_TOL = 1e-10;
@@ -98,6 +105,7 @@ export function minimizeConstrained(
       constraintViolation: 0,
       outerIterations: 0,
       converged: r.converged,
+      status: r.converged ? 'optimal' : 'max-iterations',
     };
   }
 
@@ -108,6 +116,22 @@ export function minimizeConstrained(
   let prevViolation = Number.POSITIVE_INFINITY;
   let outer = 0;
   let violation = violationAt(x);
+  // Best finite point seen, ranked by constraint violation and then by objective, so an
+  // infeasible or diverging solve never returns NaN (#1599).
+  let bestX: number[] | null = null;
+  let bestV = Number.POSITIVE_INFINITY;
+  let bestF = Number.POSITIVE_INFINITY;
+  const consider = (y: number[], v: number): void => {
+    if (!y.every(Number.isFinite) || !Number.isFinite(v)) return;
+    const fy = f(y);
+    if (v < bestV - 1e-15 || (Math.abs(v - bestV) <= 1e-15 && fy < bestF)) {
+      bestX = y.slice();
+      bestV = v;
+      bestF = fy;
+    }
+  };
+  consider(x0, violation);
+  let stalled = 0;
 
   while (outer < maxOuter) {
     const muNow = mu;
@@ -137,16 +161,38 @@ export function minimizeConstrained(
     });
 
     violation = violationAt(x);
-    if (violation <= tol) break;
+    consider(x, violation);
+    if (violation <= tol && x.every(Number.isFinite)) break;
     if (violation > 0.25 * prevViolation) mu *= 10;
-    prevViolation = violation;
+    // Count outer iterations whose violation did not improve by at least 1%.
+    // A non-finite point (the penalty diverged) counts as no improvement.
+    if (!Number.isFinite(violation) || violation > 0.99 * prevViolation) stalled++;
+    else stalled = 0;
+    prevViolation = Math.min(prevViolation, violation);
   }
+
+  let converged = violation <= tol && x.every(Number.isFinite);
+  if (
+    bestX !== null &&
+    !converged &&
+    (bestV <= tol || !x.every(Number.isFinite) || bestV < violation)
+  ) {
+    x = bestX;
+    violation = bestV;
+    converged = bestV <= tol;
+  }
+  const status: ConstrainedResult['status'] = converged
+    ? 'optimal'
+    : outer >= maxOuter && stalled >= 3
+      ? 'infeasible'
+      : 'max-iterations';
 
   return {
     x,
     fx: f(x),
     constraintViolation: violation,
     outerIterations: outer,
-    converged: violation <= tol,
+    converged,
+    status,
   };
 }
