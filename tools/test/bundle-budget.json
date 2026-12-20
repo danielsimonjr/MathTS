@@ -31,7 +31,8 @@
     "functions/package.json": 4352,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
-    "expression/package.json": 2304,
+    "expression/dist/internal.js": 2560,
+    "expression/package.json": 2560,
     "parser/dist/index.js": 768,
     "parser/package.json": 2560,
     "units/dist/index.js": 1024,
@@ -153,6 +154,10 @@
     },
     "expression/dist/index.js": {
       "export": "AccessorNode",
+      "treeShake": true
+    },
+    "expression/dist/internal.js": {
+      "export": "expressionView",
       "treeShake": true
     },
     "parser/dist/index.js": {

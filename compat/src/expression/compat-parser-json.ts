@@ -1,16 +1,7 @@
-/** Expression functions compiled in-parser carry `syntax` and `expr` for JSON (#1782). */
-type ExpressionFunction = ((...args: unknown[]) => unknown) & {
-  syntax?: string;
-  expr?: string;
-};
+import { isExpressionFunction } from '@danielsimonjr/mathts-expression/internal';
 
-/** True when `value` is a parser-defined function with mathjs `syntax` / `expr` metadata. */
-export function isExpressionFunction(value: unknown): value is ExpressionFunction {
-  const fn = value as Partial<ExpressionFunction>;
-  return (
-    typeof value === 'function' && typeof fn.syntax === 'string' && typeof fn.expr === 'string'
-  );
-}
+// The expression package owns the check for a parser-defined function with syntax / expr
+// metadata (#2844); compat kept an identical copy before.
 
 /** Tagged JSON payload for a mathjs {@link Parser} scope (#1782). */
 export type ParserJsonShape = {
