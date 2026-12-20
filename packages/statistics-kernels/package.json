@@ -1,12 +1,11 @@
 {
   "name": "@danielsimonjr/mathts-statistics-kernels",
   "version": "0.1.0",
-  "description": "Native MathTS statistical kernels",
+  "description": "Native statistics kernels",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/native.js",
-  "module": "./dist/native.js",
   "types": "./dist/native.d.ts",
   "exports": {
     ".": {

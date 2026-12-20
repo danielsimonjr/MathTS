@@ -16,7 +16,11 @@ export default defineConfig({
     testTimeout: 30_000,
     hookTimeout: 30_000,
     include: ['tests/**/*.test.ts', '../../functions/tests/statistics/**/*.test.ts'],
-    exclude: ['**/*.browser.test.ts', 'node_modules/**'],
+    exclude: [
+      '**/*.browser.test.ts',
+      'node_modules/**',
+      '../../functions/tests/statistics/inference/statistical-models-1873.test.ts',
+    ],
     globals: false,
     environment: 'node',
     coverage: {

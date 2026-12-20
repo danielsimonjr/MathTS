@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-compat",
   "version": "0.7.25",
-  "description": "mathjs compatibility layer for MathTS",
+  "description": "MathJS compatibility layer",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
