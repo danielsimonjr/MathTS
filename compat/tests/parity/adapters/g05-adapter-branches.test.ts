@@ -3,10 +3,10 @@ import { create as createCompat, all as compatAll } from '../../../src/index.js'
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as mathjs from 'mathjs';
 import {
-  compatMathjsLyap,
-  compatMathjsSchur,
-  compatMathjsSolveODE,
-  compatMathjsSylvester,
+  CompatLyap,
+  CompatSchur,
+  CompatSolveODE,
+  CompatSylvester,
 } from '../../../src/parity/parity-g05.js';
 
 /**
@@ -18,9 +18,9 @@ const instance = createCompat(compatAll, {});
 
 describe('G05 compatMathjsSchur branches', () => {
   it('rejects missing and excess arguments', () => {
-    expect(() => compatMathjsSchur()).toThrow(/Too few arguments/);
-    expect(() => compatMathjsSchur([[1, 2]], [[3, 4]])).toThrow(/Too many arguments/);
-    expect(() => compatMathjsSchur(5)).toThrow(/Unexpected type/);
+    expect(() => CompatSchur()).toThrow(/Too few arguments/);
+    expect(() => CompatSchur([[1, 2]], [[3, 4]])).toThrow(/Too many arguments/);
+    expect(() => CompatSchur(5)).toThrow(/Unexpected type/);
   });
 
   it('rejects sparse inputs', () => {
@@ -28,12 +28,12 @@ describe('G05 compatMathjsSchur branches', () => {
       [1, 0],
       [0, 2],
     ]);
-    expect(() => compatMathjsSchur(s)).toThrow(/sparse matrices/);
+    expect(() => CompatSchur(s)).toThrow(/sparse matrices/);
   });
 
   it('runs the QR iteration on complex data and a mathjs DenseMatrix', () => {
     const c = instance.complex;
-    const { T } = compatMathjsSchur([
+    const { T } = CompatSchur([
       [c(1, 1), c(2, 0)],
       [c(0, 0), c(3, -1)],
     ]) as { T: unknown[] };
@@ -43,7 +43,7 @@ describe('G05 compatMathjsSchur branches', () => {
       [1, 2],
       [3, 4],
     ]);
-    const wrapped = compatMathjsSchur(M) as { U: unknown; T: unknown };
+    const wrapped = CompatSchur(M) as { U: unknown; T: unknown };
     expect(wrapped.U).toBeDefined();
     expect(wrapped.T).toBeDefined();
   });
@@ -54,7 +54,7 @@ describe('G05 compatMathjsSchur branches', () => {
       [3, 4],
     ];
     const native = new DenseMatrix(data);
-    const out = compatMathjsSchur(native) as { U: unknown; T: unknown };
+    const out = CompatSchur(native) as { U: unknown; T: unknown };
     const expected = mathjs.schur(mathjs.matrix(data));
     const entries = (m: unknown): unknown => (m as { toArray(): unknown }).toArray();
     expect(instance.isMatrix(out.T)).toBe(true);
@@ -69,9 +69,9 @@ describe('G05 compatMathjsSylvester / lyap native delegation', () => {
       [1, 2],
       [3, 4],
     ]);
-    const out = compatMathjsSylvester(native, native, native) as unknown;
+    const out = CompatSylvester(native, native, native) as unknown;
     expect(out).toBeDefined();
-    const ly = compatMathjsLyap(native, native) as unknown;
+    const ly = CompatLyap(native, native) as unknown;
     expect(ly).toBeDefined();
   });
 });
@@ -81,32 +81,30 @@ describe('G05 compatMathjsSolveODE branches', () => {
   const y0 = [1];
 
   it('validates tspan and options', () => {
-    expect(() => compatMathjsSolveODE(f, [0], y0, {})).toThrow(/tspan/);
-    expect(() => compatMathjsSolveODE(f, [0, 1], y0, { firstStep: -1 })).toThrow(/firstStep/);
-    expect(() => compatMathjsSolveODE(f, [0, 1], y0, { maxStep: 0 })).toThrow(/maxStep/);
-    expect(() => compatMathjsSolveODE(f, [0, 1], y0, { minStep: -1 })).toThrow(/minStep/);
-    expect(() => compatMathjsSolveODE(f, [0, 1], y0, { method: 'BOGUS' })).toThrow(
-      /Unavailable method/
-    );
+    expect(() => CompatSolveODE(f, [0], y0, {})).toThrow(/tspan/);
+    expect(() => CompatSolveODE(f, [0, 1], y0, { firstStep: -1 })).toThrow(/firstStep/);
+    expect(() => CompatSolveODE(f, [0, 1], y0, { maxStep: 0 })).toThrow(/maxStep/);
+    expect(() => CompatSolveODE(f, [0, 1], y0, { minStep: -1 })).toThrow(/minStep/);
+    expect(() => CompatSolveODE(f, [0, 1], y0, { method: 'BOGUS' })).toThrow(/Unavailable method/);
   });
 
   it('runs RK23, scalar y0, matrix tspan, and reverse integration', () => {
-    const rk23 = compatMathjsSolveODE(f, [0, 1], y0, { method: 'RK23' }) as {
+    const rk23 = CompatSolveODE(f, [0, 1], y0, { method: 'RK23' }) as {
       t: number[];
       y: number[][];
     };
     expect(rk23.t.length).toBeGreaterThan(1);
 
-    const scalarY = compatMathjsSolveODE(f, [0, 1], 1) as { t: unknown[]; y: unknown[] };
+    const scalarY = CompatSolveODE(f, [0, 1], 1) as { t: unknown[]; y: unknown[] };
     expect(scalarY.y.length).toBeGreaterThan(0);
 
     const T = instance.matrix([0, 1]);
     const Y = instance.matrix([1]);
-    const mat = compatMathjsSolveODE(f, T, Y, {}) as { t: unknown; y: unknown };
+    const mat = CompatSolveODE(f, T, Y, {}) as { t: unknown; y: unknown };
     expect(mat.t).toBeDefined();
     expect(mat.y).toBeDefined();
 
-    const back = compatMathjsSolveODE(f, [1, 0], y0, {}) as { t: number[] };
+    const back = CompatSolveODE(f, [1, 0], y0, {}) as { t: number[] };
     expect(back.t[0]).toBe(1);
     expect(back.t[back.t.length - 1]).toBe(0);
   });

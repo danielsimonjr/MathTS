@@ -6,7 +6,7 @@
 
 import {
   validateScalarSubset,
-  getSubsetWithMathjsSignatures,
+  getSubsetWithCompatSignatures,
 } from '../matrix/compat-subset-signatures.js';
 import { keepSurface } from './parity-g02.js';
 import { isMatrixValue } from '../linear-algebra/types.js';
@@ -57,7 +57,7 @@ const SHAPE_MISMATCH_ZERO_INDEX =
 /** Marker on a dense matrix prototype once `installG09BridgeMatrixSubsetPatch` ran (#1557 / #1785). */
 export const G09_MATRIX_SUBSET_PATCHED = Symbol('g09MatrixSubsetPatched');
 
-const MATHJS_DENSE_MATRIX_NAME = 'BridgeDenseMatrix';
+const COMPAT_DENSE_MATRIX_NAME = 'BridgeDenseMatrix';
 
 function isBridgeDenseMatrix(value: unknown): value is BridgeMatrixMutable {
   if (typeof value !== 'object' || value === null) return false;
@@ -72,7 +72,7 @@ function isBridgeDenseMatrix(value: unknown): value is BridgeMatrixMutable {
   return (
     obj.isMatrix === true &&
     typeof obj.subset === 'function' &&
-    obj.constructor?.name === MATHJS_DENSE_MATRIX_NAME &&
+    obj.constructor?.name === COMPAT_DENSE_MATRIX_NAME &&
     Array.isArray(obj._size)
   );
 }
@@ -212,7 +212,7 @@ export function reshapeG09AssignmentRhsInPlace(
   }
 }
 
-function throwMathjsScalarZeroIndex(index: RuntimeIndex): never {
+function throwCompatScalarZeroIndex(index: RuntimeIndex): never {
   const iSize = index.size();
   if (iSize.length === 1 && iSize[0] === 0) {
     throw new Error(SHAPE_MISMATCH_ZERO_INDEX);
@@ -226,7 +226,7 @@ function validateG09ZeroSizedSet(index: RuntimeIndex, replacement: unknown): voi
   if (!iSize.some((d: number) => d === 0)) return;
 
   if (isScalarReplacement(replacement)) {
-    throwMathjsScalarZeroIndex(index);
+    throwCompatScalarZeroIndex(index);
   }
   throw new DimensionError(iSize, replacementSize(replacement), '>');
 }
@@ -273,7 +273,7 @@ export function createCompatSubsetG09(
   getLegacySubset: () => boolean = () => false
 ): (...args: unknown[]) => unknown {
   const matrixFromScalar = (value: unknown): unknown => deps.matrix([value]);
-  return keepSurface(getSubsetWithMathjsSignatures(), (...args: unknown[]): unknown => {
+  return keepSurface(getSubsetWithCompatSignatures(), (...args: unknown[]): unknown => {
     validateScalarSubset(args);
     const arrayNull = tryArraySubsetWithNullDefault(args);
     if (arrayNull !== undefined) {

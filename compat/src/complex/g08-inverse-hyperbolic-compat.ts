@@ -107,13 +107,13 @@ function isG08NumericZero(x: unknown): boolean {
  * Wrap a factory so Complex and selected real promotions use the complex.js adapter (#1789).
  *
  * @param base - Underlying typed inverse-hyperbolic factory.
- * @param mathjs - complex.js oracle for a single `Complex` argument.
+ * @param referenceFormula - complex.js oracle for a single `Complex` argument.
  * @param options - Zero-case, real recompute, and predictable-config overrides.
  * @returns The compat wrapper around `base`.
  */
 function wrapG08InverseHyperbolic(
   base: (...args: unknown[]) => unknown,
-  mathjs: CjsFn,
+  referenceFormula: CjsFn,
   options: {
     zeroCase?: G08ZeroCase;
     recompute?: G08RecomputePolicy;
@@ -126,7 +126,7 @@ function wrapG08InverseHyperbolic(
   const wrapped = function (this: unknown, ...args: unknown[]) {
     if (args.length !== 1) return base.apply(this, args);
     const x = scalarArgForG08(args[0]);
-    if (isComplex(x)) return compatDecimalResult(mathjs(x));
+    if (isComplex(x)) return compatDecimalResult(referenceFormula(x));
     if (isG08NumericZero(x) && !predictable()) {
       if (zeroCase === 'acoth') return new Complex(0, Math.PI / 2);
       if (zeroCase === 'acsc') return new Complex(Math.PI / 2, Infinity);
@@ -138,7 +138,7 @@ function wrapG08InverseHyperbolic(
     const result = base.apply(this, args[0] === x ? args : [x]);
     if (!isComplex(result)) return compatDecimalResult(result);
     if (typeof x === 'number' && recompute(x)) {
-      return compatDecimalResult(mathjs(new Complex(x, 0)));
+      return compatDecimalResult(referenceFormula(new Complex(x, 0)));
     }
     return compatDecimalResult(result);
   };

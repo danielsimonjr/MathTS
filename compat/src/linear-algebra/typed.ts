@@ -66,7 +66,7 @@ const checks = factory_compatBridge.checks;
 const IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
 
 /** Convert a bigint without silently rounding it at an implicit conversion boundary. */
-export function mathjsBigintToNumber(value: bigint): number {
+export function compatBigintToNumber(value: bigint): number {
   if (value > Number.MAX_SAFE_INTEGER) {
     throw new TypeError(
       `Cannot implicitly convert bigint to number: value exceeds the max safe integer value (value: ${value})`
@@ -179,7 +179,7 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
       {
         from: 'bigint',
         to: 'number',
-        convert: mathjsBigintToNumber,
+        convert: compatBigintToNumber,
       },
       {
         from: 'bigint',

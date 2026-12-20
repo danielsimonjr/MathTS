@@ -14,7 +14,7 @@
 import { createSelectedCorr as createCorr } from '@danielsimonjr/mathts-statistics-kernels';
 import { isUnit, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isNumber } from '@danielsimonjr/mathts-core/internal';
-import { createMathjsPartitionSelect } from './partition-select-core.js';
+import { createPartitionSelectKernel } from './partition-select-core.js';
 
 import {
   countNumberLeaves,
@@ -242,7 +242,7 @@ function safeNumberType(
 }
 
 /** The dependencies of the statistics that are not kernel functions. */
-export interface MathjsStatisticsContext {
+export interface CompatStatisticsContext {
   /** The `IndexError` class of the instance. */
   IndexError: IndexErrorClass;
   /** The live config of the instance. */
@@ -266,7 +266,7 @@ function finiteNumberLeavesOf(collection: Collection): number[] | undefined {
 }
 
 /** Apply the compatibility normalization to the ordered native sum of squared deviations. */
-function mathjsNumberVariance(leaves: number[], normalization: string): number | undefined {
+function compatNumberVariance(leaves: number[], normalization: string): number | undefined {
   const sq = orderedSquaredDeviations(leaves);
   if (sq === undefined) return undefined;
   const n = leaves.length;
@@ -295,7 +295,7 @@ const STATISTICS_NAMES = [
 ] as const;
 
 /** The name of a statistics function that compat defines here. */
-export type MathjsStatisticsName = (typeof STATISTICS_NAMES)[number];
+export type CompatStatisticsName = (typeof STATISTICS_NAMES)[number];
 
 /**
  * Two dependencies of the statistics that the kernel also takes from here, because the
@@ -308,18 +308,18 @@ export type MathjsStatisticsName = (typeof STATISTICS_NAMES)[number];
  * - `sqrt`: mathjs has no Fraction signature, so `std` of Fractions is the conversion
  *   error of typed-function. The native `sqrt` returns a number.
  */
-export type MathjsStatisticsDependencyName = 'partitionSelect' | 'sqrt';
+export type CompatStatisticsDependencyName = 'partitionSelect' | 'sqrt';
 
 /**
  * The kernel overrides of the statistics: each builds one function from the resolver.
  * A function that needs another statistic (`std` needs `variance`) resolves it, so the
  * kernel builds each of them once.
  */
-export function bindMathjsStatistics(
-  context: MathjsStatisticsContext,
+export function bindCompatStatistics(
+  context: CompatStatisticsContext,
   dispatch: Dispatch
 ): Record<
-  MathjsStatisticsName | MathjsStatisticsDependencyName,
+  CompatStatisticsName | CompatStatisticsDependencyName,
   (resolve: KernelResolver) => unknown
 > {
   const { IndexError, config } = context;
@@ -414,7 +414,7 @@ export function bindMathjsStatistics(
     partitionSelect: (resolve) => {
       const numericOrder = (a: unknown, b: unknown): number =>
         compareNumbers(a as number, b as number, config);
-      return createMathjsPartitionSelect(
+      return createPartitionSelectKernel(
         typedOf(resolve),
         dep(resolve, 'compare') as (a: unknown, b: unknown) => number,
         dep(resolve, 'isNumeric'),
@@ -590,7 +590,7 @@ export function bindMathjsStatistics(
       });
     },
 
-    median: (resolve) => createMathjsMedian(resolve, config),
+    median: (resolve) => createCompatMedian(resolve, config),
 
     variance: (resolve) => {
       const typed = typedOf(resolve);
@@ -606,7 +606,7 @@ export function bindMathjsStatistics(
         if (NORMALIZATIONS.has(normalization)) {
           const leaves = finiteNumberLeavesOf(array);
           if (leaves !== undefined) {
-            const v = mathjsNumberVariance(leaves, normalization);
+            const v = compatNumberVariance(leaves, normalization);
             // Extreme values need the unscaled mathjs fold below.
             if (v !== undefined) return v;
           }
@@ -694,7 +694,7 @@ export function bindMathjsStatistics(
           const leaves = isCollection(args[0]) ? finiteNumberLeavesOf(args[0]) : undefined;
           if (leaves !== undefined) {
             const normalization = args.length === 2 ? (args[1] as string) : 'unbiased';
-            const v = mathjsNumberVariance(leaves, normalization);
+            const v = compatNumberVariance(leaves, normalization);
             if (v !== undefined) return Math.sqrt(v);
           }
         }
@@ -792,7 +792,7 @@ export function bindMathjsStatistics(
       });
     },
 
-    quantileSeq: (resolve) => bindMathjsQuantile(resolve, dispatch),
+    quantileSeq: (resolve) => bindCompatQuantile(resolve, dispatch),
 
     corr: (resolve) => {
       const corr = createCorr(
@@ -852,7 +852,7 @@ function improveErrorMessage(
 }
 
 /** Bind the MathJS median to the scope’s scalar operations and in-place selector. */
-export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceConfig): Fn {
+export function createCompatMedian(resolve: KernelResolver, config?: ToleranceConfig): Fn {
   const typed = typedOf(resolve);
   const add = dep(resolve, 'add');
   const unaryPlus = dep(resolve, 'unaryPlus');
@@ -910,7 +910,7 @@ export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceCo
 }
 
 /** Bind the MathJS quantile signatures and selection rules to the caller’s scope. */
-export function bindMathjsQuantile(resolve: KernelResolver, dispatch: Dispatch): Fn {
+export function bindCompatQuantile(resolve: KernelResolver, dispatch: Dispatch): Fn {
   const bignumber = dep(resolve, 'bignumber');
   const add = dep(resolve, 'add');
   const subtract = dep(resolve, 'subtract');
@@ -1036,4 +1036,4 @@ export function bindMathjsQuantile(resolve: KernelResolver, dispatch: Dispatch):
   });
 }
 
-export { createMathjsPartitionSelect };
+export { createPartitionSelectKernel };

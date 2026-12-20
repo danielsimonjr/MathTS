@@ -138,7 +138,7 @@ function installScopedDecimalMethods(): void {
   installDecimalMethodAliases(prototype);
 }
 
-const MATHJS_BIG_NUMBER_STATIC_KEYS = [
+const COMPAT_BIG_NUMBER_STATIC_KEYS = [
   'ROUND_UP',
   'ROUND_DOWN',
   'ROUND_CEIL',
@@ -202,16 +202,16 @@ const MATHJS_BIG_NUMBER_STATIC_KEYS = [
   'fromJSON',
 ] as const;
 
-type MathJSBigNumberStaticKey = (typeof MATHJS_BIG_NUMBER_STATIC_KEYS)[number];
+type CompatBigNumberStaticKey = (typeof COMPAT_BIG_NUMBER_STATIC_KEYS)[number];
 
 /**
  * Materialize the public Decimal statics in MathJS's reflection order. The
  * descriptors are copied from the existing class hierarchy, so methods keep
  * their receiver semantics and accessors (notably precision) remain live.
  */
-function materializeMathJSBigNumberStatics(Decimal: typeof CompatBigNumber): void {
-  const descriptors = new Map<MathJSBigNumberStaticKey, PropertyDescriptor>();
-  for (const name of MATHJS_BIG_NUMBER_STATIC_KEYS) {
+function materializeCompatBigNumberStatics(Decimal: typeof CompatBigNumber): void {
+  const descriptors = new Map<CompatBigNumberStaticKey, PropertyDescriptor>();
+  for (const name of COMPAT_BIG_NUMBER_STATIC_KEYS) {
     let owner: object | null = Decimal;
     while (owner !== null && !Object.prototype.hasOwnProperty.call(owner, name)) {
       owner = Object.getPrototypeOf(owner) as object | null;
@@ -222,7 +222,7 @@ function materializeMathJSBigNumberStatics(Decimal: typeof CompatBigNumber): voi
       Reflect.deleteProperty(Decimal, name);
     }
   }
-  for (const name of MATHJS_BIG_NUMBER_STATIC_KEYS) {
+  for (const name of COMPAT_BIG_NUMBER_STATIC_KEYS) {
     // fromJSON is installed below, preserving its final position.
     if (name === 'fromJSON') continue;
     const descriptor = descriptors.get(name);
@@ -331,7 +331,7 @@ export function createInstanceBigNumberClass(
     initialized = true;
   });
 
-  materializeMathJSBigNumberStatics(Decimal);
+  materializeCompatBigNumberStatics(Decimal);
   installScopedDecimalMethods();
 
   published = exposeDecimalConstructor(Decimal);

@@ -1,7 +1,7 @@
 import { createCompatFilledShape } from '../matrix/compat-filled-shape.js';
-import type { MathjsComplexValue } from '../complex/complex-class.js';
+import type { CompatComplexValue } from '../complex/complex-class.js';
 import { withNamedTypedErrors } from '../errors/error-mapping.js';
-import { withMathjsArity } from '../instance/constructors-without-new.js';
+import { withCompatArity } from '../instance/constructors-without-new.js';
 import {
   copyDispatchProperties,
   setFunctionMetadata,
@@ -66,7 +66,7 @@ import type {
 import { compatFractionFnExport, type CompatFractionFn } from '../fraction/compat-fraction.js';
 import {
   isMathjsFraction,
-  mathjsFractionClass,
+  compatFractionClass,
   type MathjsFraction,
 } from '../fraction/fraction-class.js';
 import {
@@ -124,7 +124,7 @@ import {
 } from '../matrix/compat-matrix-factory.js';
 import { compatMatrixConstructors, instanceSymbols } from '../instance/instance-symbols.js';
 import {
-  wrapUnaryForMathjsFraction,
+  wrapUnaryForCompatFraction,
   compatFractionIsInteger,
   compatFractionIsNegative,
   compatFractionIsPositive,
@@ -166,14 +166,14 @@ const compatComplex = /* #__PURE__ */ factory_compatBridge.compatFactoryExports(
  * Matrix converts, and an invalid part or a third argument throws a TypeError, as in mathjs.
  * The call shape `(value, index, collection)` converts the value, so `[1, 2].map(complex)` works.
  */
-function compatComplexImpl(coordinates: CompatPolarCoordinates): MathjsComplexValue;
-function compatComplexImpl(values: readonly unknown[]): MathArray<MathjsComplexValue>;
-function compatComplexImpl(values: CompatMatrixValue): CollectionMatrix<MathjsComplexValue>;
+function compatComplexImpl(coordinates: CompatPolarCoordinates): CompatComplexValue;
+function compatComplexImpl(values: readonly unknown[]): MathArray<CompatComplexValue>;
+function compatComplexImpl(values: CompatMatrixValue): CollectionMatrix<CompatComplexValue>;
 function compatComplexImpl(
   re?: number | string | Complex,
   im?: number,
   ...rest: unknown[]
-): MathjsComplexValue;
+): CompatComplexValue;
 function compatComplexImpl(re?: unknown, im?: unknown, ...rest: unknown[]): unknown {
   // A Complex from a second copy of core keeps its original class (#1033).
   if (arguments.length === 1 && isComplex(re) && !(re instanceof Complex)) return re;
@@ -346,14 +346,14 @@ export function mathjsToCoreFraction(v: MathjsFraction): Fraction {
 
 /** Bridges a MathTS core `Fraction` into the bundled mathjs fraction.js class. */
 export function coreFractionToMathjs(v: Fraction): MathjsFraction {
-  return new mathjsFractionClass(v.numerator, v.denominator);
+  return new compatFractionClass(v.numerator, v.denominator);
 }
 
 function namedFractionPredicate(
   fn: TypedSource,
-  predicate: Parameters<typeof wrapUnaryForMathjsFraction>[1]
+  predicate: Parameters<typeof wrapUnaryForCompatFraction>[1]
 ): CompatTypedFunction {
-  return withNamedTypedErrors(wrapUnaryForMathjsFraction(fn, predicate));
+  return withNamedTypedErrors(wrapUnaryForCompatFraction(fn, predicate));
 }
 
 /** MathJS fraction.js predicate parity (#1779). */
@@ -467,21 +467,21 @@ function createComplexProjection(source: (...args: never[]) => unknown): Complex
 }
 
 /** Complex conjugate applied elementwise to collections. */
-export const conj: ComplexConjugate = /* #__PURE__ */ withMathjsArity(
+export const conj: ComplexConjugate = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ createComplexConjugate(
     /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.conj)
   )
 );
 
 /** Real part applied elementwise to collections. */
-export const re: ComplexProjection = /* #__PURE__ */ withMathjsArity(
+export const re: ComplexProjection = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ createComplexProjection(
     /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.re)
   )
 );
 
 /** Imaginary part applied elementwise to collections. */
-export const im: ComplexProjection = /* #__PURE__ */ withMathjsArity(
+export const im: ComplexProjection = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ createComplexProjection(
     /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.im)
   )

@@ -17,7 +17,7 @@ import {
 } from '../factories/all-factories.js';
 import { BigNumber } from '../bignumber/bignumber.js';
 import { CompatComplexBase } from '../complex/complex-prototype.js';
-import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionClass } from '../fraction/fraction-class.js';
 import type { CompatMatrixCtors } from '../matrix/compat-matrix-promotion.js';
 import { createTyped } from '../linear-algebra/typed.js';
 
@@ -41,7 +41,7 @@ export function createG07LogicalParity(
     BigNumber,
     Complex: CompatComplexBase,
     DenseMatrix,
-    Fraction: mathjsFractionClass,
+    Fraction: compatFractionClass,
   });
   const not = createNot({ typed }) as G07LogicalFns['not'];
   const and = createAnd({

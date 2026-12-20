@@ -34,7 +34,7 @@ type ParsedUnit = {
 };
 
 /** The statics of the instance unit class that the parser needs. */
-export type MathjsUnitParseHost = {
+export type CompatUnitParseHost = {
   new (): ParsedUnit;
   BASE_DIMENSIONS: readonly string[];
   UNIT_SYSTEMS: Record<string, Record<string, unknown>>;
@@ -44,10 +44,10 @@ export type MathjsUnitParseHost = {
 };
 
 /** Options accepted by the mathjs `Unit.parse`. */
-export type MathjsUnitParseOptions = { allowNoUnits?: boolean };
+export type CompatUnitParseOptions = { allowNoUnits?: boolean };
 
 /** Signature of the mathjs `Unit.parse`. */
-export type MathjsUnitParse = (str: string, options?: MathjsUnitParseOptions) => ParsedUnit;
+export type CompatUnitParse = (str: string, options?: CompatUnitParseOptions) => ParsedUnit;
 
 function isDigit(c: string): boolean {
   return c >= '0' && c <= '9';
@@ -64,11 +64,11 @@ function isDigitDot(c: string): boolean {
  * @param numberMode - Live read of the instance `config.number`.
  * @returns A function with the mathjs `Unit.parse(str, options)` signature.
  */
-export function createMathjsUnitParse(
-  Unit: MathjsUnitParseHost,
+export function createCompatUnitParse(
+  Unit: CompatUnitParseHost,
   numberMode: () => string | undefined
-): MathjsUnitParse {
-  return function parse(str: string, options: MathjsUnitParseOptions = {}): ParsedUnit {
+): CompatUnitParse {
+  return function parse(str: string, options: CompatUnitParseOptions = {}): ParsedUnit {
     const text = str;
     let index = -1;
     let c = '';

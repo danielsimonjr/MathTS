@@ -6,7 +6,7 @@ import namedDefault, {
   factory as namedFactory,
 } from '@danielsimonjr/mathts-compat';
 import { create as createMathjs, all as mathjsAll, factory as oracleFactory } from 'mathjs';
-import { compatMathjsSchur, compatMathjsSolveODE } from '../../../src/parity/parity-g05.js';
+import { CompatSchur, CompatSolveODE } from '../../../src/parity/parity-g05.js';
 import { isCompatFactory } from '../../../src/instance/create-factory-validation.js';
 import { MathError } from '@danielsimonjr/mathts-core/internal';
 
@@ -396,7 +396,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
 
   it('Matrix y0 through the adapter returns the mathjs shape', () => {
     const M = compat.matrix([1]) as unknown;
-    const sol = compatMathjsSolveODE(
+    const sol = CompatSolveODE(
       (_t: unknown, y: unknown) => [(y as number[])[0]],
       [0, 1],
       M,
@@ -409,7 +409,7 @@ describe('G20 adapter branches: solveODE signatures', () => {
 
   it('schur covers the raw-data conversion paths and rejects junk', () => {
     const bn = compat.bignumber as (v: number) => unknown;
-    const big = compatMathjsSchur([
+    const big = CompatSchur([
       [bn(1), bn(0)],
       [bn(0), bn(2)],
     ]) as {
@@ -417,13 +417,13 @@ describe('G20 adapter branches: solveODE signatures', () => {
       T: unknown;
     };
     expect(big.U).toBeDefined();
-    expect(errorOf(() => compatMathjsSchur([]))).toMatch(/positive integers/);
-    expect(errorOf(() => compatMathjsSchur({ valueOf: () => 42 }))).toMatch(/Unexpected type/);
+    expect(errorOf(() => CompatSchur([]))).toMatch(/positive integers/);
+    expect(errorOf(() => CompatSchur({ valueOf: () => 42 }))).toMatch(/Unexpected type/);
   });
 
   it('schur flushes near-integer complex diagonal entries', () => {
     const cx = compat.complex as (re: number, im: number) => unknown;
-    const { T } = compatMathjsSchur([
+    const { T } = CompatSchur([
       [cx(1, 1e-15), 0],
       [0, cx(2, -1e-15)],
     ]) as {

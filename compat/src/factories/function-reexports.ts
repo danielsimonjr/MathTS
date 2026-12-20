@@ -20,7 +20,7 @@ import {
 } from '../dispatch/compat-numeric-predicates.js';
 import { compatFreqz, compatZpk2tf } from '../dispatch/compat-signal-factories.js';
 import type { CompatNodeClone } from '../types/expression-types.js';
-import { withMathjsArity } from '../instance/constructors-without-new.js';
+import { withCompatArity } from '../instance/constructors-without-new.js';
 import { withNamedTypedErrors } from '../errors/error-mapping.js';
 
 export {
@@ -126,42 +126,42 @@ export {
 } from '@danielsimonjr/mathts-functions';
 
 /** MathJS arity over the native `apply` function. */
-const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(
+const namedApply: typeof native.apply = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(native.apply)
 );
 
 /** MathJS arity over the native `clone` function. */
-const namedClone: CompatNodeClone = /* #__PURE__ */ withMathjsArity(native.clone);
+const namedClone: CompatNodeClone = /* #__PURE__ */ withCompatArity(native.clone);
 
 const namedCount: typeof native.count = /* #__PURE__ */ withNamedTypedErrors(native.count);
 
 /** MathJS arity over the native `freqz` function. */
-const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(
+const namedFreqz: typeof native.freqz = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(compatFreqz)
 );
 
 /** MathJS arity over the native `getMatrixDataType` function. */
-const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ withMathjsArity(
+const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(native.getMatrixDataType)
 );
 
 /** MathJS arity over the native `isNaN` function. */
-const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(
+const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(native.isNaN)
 );
 
 /** MathJS arity over the native `kldivergence` function. */
-const namedKldivergence: typeof native.kldivergence = /* #__PURE__ */ withMathjsArity(
+const namedKldivergence: typeof native.kldivergence = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(native.kldivergence)
 );
 
 /** MathJS arity over the native `splitUnit` function. */
-const namedSplitUnit: typeof native.splitUnit = /* #__PURE__ */ withMathjsArity(
+const namedSplitUnit: typeof native.splitUnit = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(native.splitUnit)
 );
 
 /** MathJS arity over the native `typeOf` function. */
-const namedTypeOf: typeof native.typeOf = /* #__PURE__ */ withMathjsArity(native.typeOf);
+const namedTypeOf: typeof native.typeOf = /* #__PURE__ */ withCompatArity(native.typeOf);
 
 export {
   namedApply as apply,

@@ -3,7 +3,7 @@
  */
 
 import { isUnit } from '@danielsimonjr/mathts-core';
-import { withMathjsErrors } from '../errors/error-mapping.js';
+import { withCompatErrors } from '../errors/error-mapping.js';
 import { hasSparseArrayCells } from './sparse-structural-zero.js';
 import {
   setFunctionMetadata,
@@ -32,8 +32,8 @@ import {
   type SparseMatrix as NativeSparseInstance,
 } from '@danielsimonjr/mathts-matrix';
 import {
-  installMathjsTypedErrors,
-  isMathjsIdentifierValue,
+  installCompatTypedErrors,
+  isCompatIdentifierValue,
   type TypedRegistryLike,
 } from '../errors/typed-errors.js';
 import { isCompatWrappedMatrix } from './compat-matrix-ownership.js';
@@ -127,9 +127,9 @@ let matrixArgumentDiagnostic: MatrixFn | undefined;
 
 function createMatrixTyped(construct: MatrixFn = () => undefined): MatrixFn {
   const typed = factory_compatBridge.createCompatTyped();
-  typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
+  typed.addTypes([{ name: 'identifier', test: isCompatIdentifierValue }], 'string');
   typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
-  installMathjsTypedErrors(typed as typeof typed & TypedRegistryLike);
+  installCompatTypedErrors(typed as typeof typed & TypedRegistryLike);
   const fromData = (data: unknown, format: unknown, datatype: unknown) =>
     construct(data, format, datatype);
   const fromOne = (data: unknown) => construct(data);
@@ -149,7 +149,7 @@ export function withMatrixConstructorSignatures<T extends (...args: never[]) => 
   construct: T
 ): T {
   const matrix = setFunctionMetadata(
-    withMathjsErrors(construct.bind(undefined) as T),
+    withCompatErrors(construct.bind(undefined) as T),
     'name',
     'matrix'
   );
@@ -245,8 +245,8 @@ export function createCompatSparseFactory(
 ): typeof FactorySparse {
   const { SparseMatrix } = ctors;
   const typed = /* #__PURE__ */ factory_compatBridge.createCompatTyped();
-  typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
-  installMathjsTypedErrors(typed as typeof typed & TypedRegistryLike);
+  typed.addTypes([{ name: 'identifier', test: isCompatIdentifierValue }], 'string');
+  installCompatTypedErrors(typed as typeof typed & TypedRegistryLike);
   typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
 
   function fromData(data: unknown, datatype?: string): unknown {

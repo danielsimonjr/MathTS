@@ -12,7 +12,7 @@
  */
 
 /** The types of mathjs 15.3.0, in registration order (`any` has index 0). */
-export const MATHJS_TYPE_ORDER: readonly string[] = [
+export const COMPAT_TYPE_ORDER: readonly string[] = [
   'number',
   'Complex',
   'BigNumber',
@@ -57,7 +57,7 @@ export const MATHJS_TYPE_ORDER: readonly string[] = [
 ];
 
 /** The conversions of mathjs 15.3.0 as `from>to`, in registration order. */
-const MATHJS_CONVERSION_ORDER: readonly string[] = [
+const COMPAT_CONVERSION_ORDER: readonly string[] = [
   'number>BigNumber',
   'number>Complex',
   'BigNumber>Complex',
@@ -82,10 +82,10 @@ const MATHJS_CONVERSION_ORDER: readonly string[] = [
 ];
 
 const TYPE_INDEX: ReadonlyMap<string, number> = new Map(
-  MATHJS_TYPE_ORDER.map((name, index) => [name, index])
+  COMPAT_TYPE_ORDER.map((name, index) => [name, index])
 );
 const CONVERSION_INDEX: ReadonlyMap<string, number> = new Map(
-  MATHJS_CONVERSION_ORDER.map((name, index) => [name, index])
+  COMPAT_CONVERSION_ORDER.map((name, index) => [name, index])
 );
 
 /**
@@ -93,7 +93,7 @@ const CONVERSION_INDEX: ReadonlyMap<string, number> = new Map(
  * string form of any value (its `isString &&` guard names the function and does
  * not call it). So `'abc'`, `null`, `undefined`, `true` and `NaN` are identifiers.
  */
-const MATHJS_IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
+const COMPAT_IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
 
 /**
  * Whether mathjs 15.3.0 lists `identifier` among the types of a value.
@@ -101,10 +101,10 @@ const MATHJS_IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
  * @param value - Any value.
  * @returns True when the string form of `value` is a mathjs identifier.
  */
-export function isMathjsIdentifierValue(value: unknown): boolean {
+export function isCompatIdentifierValue(value: unknown): boolean {
   if (typeof value === 'symbol') return false;
   try {
-    return MATHJS_IDENTIFIER.test(String(value));
+    return COMPAT_IDENTIFIER.test(String(value));
   } catch {
     return false;
   }
@@ -137,7 +137,7 @@ export interface DispatchSignature {
 }
 
 /** The data that typed-function 4.2.1 attaches to a dispatch error. */
-export interface MathjsTypedErrorData {
+export interface CompatTypedErrorData {
   category: 'wrongType' | 'tooFewArgs' | 'tooManyArgs' | 'mismatch';
   fn?: string;
   index?: number;
@@ -151,14 +151,14 @@ function isExact(type: DispatchType): boolean {
 }
 
 function typeIndexOf(type: DispatchType): number {
-  return TYPE_INDEX.get(type.name) ?? MATHJS_TYPE_ORDER.length;
+  return TYPE_INDEX.get(type.name) ?? COMPAT_TYPE_ORDER.length;
 }
 
 function conversionIndexOf(type: DispatchType): number {
   if (isExact(type) || !type.conversion) return -1;
   return (
     CONVERSION_INDEX.get(`${type.conversion.from}>${type.conversion.to}`) ??
-    MATHJS_CONVERSION_ORDER.length
+    COMPAT_CONVERSION_ORDER.length
   );
 }
 
@@ -257,7 +257,7 @@ const compareSignatures = signatureComparator<DispatchType, DispatchParam>(
   isExact,
   typeIndexOf,
   conversionIndexOf,
-  MATHJS_TYPE_ORDER.length + MATHJS_CONVERSION_ORDER.length + 1
+  COMPAT_TYPE_ORDER.length + COMPAT_CONVERSION_ORDER.length + 1
 );
 
 function paramAt(params: DispatchParam[], index: number): DispatchParam | null {
@@ -274,7 +274,7 @@ function paramAccepts(param: DispatchParam | null, value: unknown): boolean {
 }
 
 function testType(name: string, test: (value: unknown) => boolean, value: unknown): boolean {
-  return name === 'identifier' ? isMathjsIdentifierValue(value) : test(value);
+  return name === 'identifier' ? isCompatIdentifierValue(value) : test(value);
 }
 
 function mergeExpected(signatures: DispatchSignature[], index: number): string[] {
@@ -290,7 +290,7 @@ function mergeExpected(signatures: DispatchSignature[], index: number): string[]
 /** The signature lists already sorted, keyed by the list that the dispatcher holds. */
 const sortedSignatures = new WeakMap<object, DispatchSignature[]>();
 
-function mathjsOrder(signatures: DispatchSignature[]): DispatchSignature[] {
+function compatOrder(signatures: DispatchSignature[]): DispatchSignature[] {
   let sorted = sortedSignatures.get(signatures);
   if (!sorted) {
     sorted = signatures.slice().sort(compareSignatures);
@@ -305,7 +305,7 @@ export type TypeTests = ReadonlyMap<string, (value: unknown) => boolean>;
 // MathJS uses RegExp.test to classify symbols in its mismatch diagnostics.
 function checkIdentifierDiagnostic(value: unknown): void {
   if (typeof value === 'symbol') {
-    Reflect.apply(MATHJS_IDENTIFIER.test, MATHJS_IDENTIFIER, [value]);
+    Reflect.apply(COMPAT_IDENTIFIER.test, COMPAT_IDENTIFIER, [value]);
   }
 }
 
@@ -317,9 +317,9 @@ function checkIdentifierDiagnostic(value: unknown): void {
  * @param tests - The type tests of the registry.
  * @returns The matching names, or `['any']` when no type matches.
  */
-export function mathjsTypeNames(value: unknown, tests: TypeTests): string[] {
+export function compatTypeNames(value: unknown, tests: TypeTests): string[] {
   const names: string[] = [];
-  for (const name of MATHJS_TYPE_ORDER) {
+  for (const name of COMPAT_TYPE_ORDER) {
     const test = tests.get(name);
     if (!test) continue;
     if (name === 'identifier') checkIdentifierDiagnostic(value);
@@ -338,18 +338,18 @@ export function mathjsTypeNames(value: unknown, tests: TypeTests): string[] {
  * @param tests - The type tests of the registry.
  * @returns The `TypeError`, with the `data` property of typed-function.
  */
-export function createMathjsTypedError(
+export function createCompatTypedError(
   name: string,
   args: ArrayLike<unknown>,
   signatures: DispatchSignature[],
   tests: TypeTests,
-  callerActual?: Pick<MathjsTypedErrorData, 'index' | 'actual'>
-): TypeError & { data: MathjsTypedErrorData } {
+  callerActual?: Pick<CompatTypedErrorData, 'index' | 'actual'>
+): TypeError & { data: CompatTypedErrorData } {
   const fn = name || 'unnamed';
-  const withData = (message: string, data: MathjsTypedErrorData) =>
+  const withData = (message: string, data: CompatTypedErrorData) =>
     Object.assign(new TypeError(message), { data });
 
-  let matching = mathjsOrder(signatures);
+  let matching = compatOrder(signatures);
   let index: number;
   for (index = 0; index < args.length; index++) {
     const next: DispatchSignature[] = [];
@@ -368,7 +368,7 @@ export function createMathjsTypedError(
           callerActual?.index === index &&
           callerActual.actual?.some((type) => !TYPE_INDEX.has(type))
             ? callerActual.actual
-            : mathjsTypeNames(args[index], tests);
+            : compatTypeNames(args[index], tests);
         return withData(
           `Unexpected type of argument in function ${fn} (expected: ${expected.join(' or ')}, actual: ${actual.join(' | ')}, index: ${index})`,
           { category: 'wrongType', fn, index, actual, expected }
@@ -399,7 +399,7 @@ export function createMathjsTypedError(
   }
 
   const actual: string[] = [];
-  for (let i = 0; i < args.length; ++i) actual.push(mathjsTypeNames(args[i], tests).join('|'));
+  for (let i = 0; i < args.length; ++i) actual.push(compatTypeNames(args[i], tests).join('|'));
   return withData(
     `Arguments of type "${actual.join(', ')}" do not match any of the defined signatures of function ${fn}.`,
     { category: 'mismatch', actual }
@@ -413,9 +413,9 @@ export interface TypedRegistryLike {
 }
 
 /** Read the registered MathJS type predicates without changing the supplied dispatcher. */
-export function mathjsRegistryTests(typed: Pick<TypedRegistryLike, '_findType'>): TypeTests {
+export function compatRegistryTests(typed: Pick<TypedRegistryLike, '_findType'>): TypeTests {
   const tests = new Map<string, (value: unknown) => boolean>();
-  for (const name of MATHJS_TYPE_ORDER) {
+  for (const name of COMPAT_TYPE_ORDER) {
     try {
       tests.set(name, typed._findType(name).test);
     } catch {
@@ -431,12 +431,12 @@ export function mathjsRegistryTests(typed: Pick<TypedRegistryLike, '_findType'>)
  *
  * @param typed - The registry to change.
  */
-export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
-  const tests = mathjsRegistryTests(typed);
+export function installCompatTypedErrors(typed: TypedRegistryLike): void {
+  const tests = compatRegistryTests(typed);
   const isArray = tests.get('Array');
   const isMatrix = tests.get('Matrix');
   typed.onMismatch = (name, args, signatures) => {
-    const error = createMathjsTypedError(name, args, signatures, tests);
+    const error = createCompatTypedError(name, args, signatures, tests);
     // mathjs replaces the message when the one argument of a call is a collection.
     const category = error.data.category;
     if (
@@ -465,14 +465,14 @@ interface FactoryTypedRegistry extends TypedRegistryLike {
 }
 
 /** Configure the native factory dispatcher for MathJS conversions and diagnostics. */
-export function installMathjsFactoryTypedErrors(typed: unknown): void {
+export function installCompatFactoryTypedErrors(typed: unknown): void {
   const registry = typed as FactoryTypedRegistry;
   // The native Fraction-to-number conversion is absent from MathJS's factory registry.
   const conversion = registry
     ._findType('number')
     .conversionsTo?.find(({ from }) => from === 'Fraction');
   if (conversion) registry.removeConversion(conversion);
-  installMathjsTypedErrors(registry);
+  installCompatTypedErrors(registry);
 }
 
 /** The dispatch data that a typed function of the native dispatcher carries. */
@@ -491,7 +491,7 @@ export interface TypedErrorBoundaryOptions {
   /** The public name of the function. */
   name?: string;
   /** The function of a name built from the mathjs factory (its signature table). */
-  mathjsTable?: (name: string) => unknown;
+  compatTable?: (name: string) => unknown;
 }
 
 /** The signatures of the mathjs-factory function `name`; none when it cannot be built. */
@@ -512,7 +512,7 @@ function signaturesOfTable(
  * that the signatures still matching the earlier arguments accept there, in the
  * order of the mathjs signature sort.
  */
-function mathjsExpected(
+function compatExpected(
   signatures: DispatchSignature[],
   args: ArrayLike<unknown>,
   index: number
@@ -640,7 +640,7 @@ function sameMembers(a: readonly string[], b: readonly string[]): boolean {
  * the types that mathjs does not register, with `identifier` when the value is one,
  * in the registration order of mathjs.
  */
-function mathjsActual(actual: readonly string[], identifier: boolean): string[] {
+function compatActual(actual: readonly string[], identifier: boolean): string[] {
   const names = actual.filter((name) => name !== 'identifier' && TYPE_INDEX.has(name));
   if (names.length === 0) return actual.slice();
   if (identifier) names.push('identifier');
@@ -665,7 +665,7 @@ const TOO_MANY_MESSAGE =
  * The data of a typed-function error, read from its message. Some compat adapters
  * throw a `TypeError` with the message of typed-function and no `data` property.
  */
-function dataFromMessage(message: string): MathjsTypedErrorData | undefined {
+function dataFromMessage(message: string): CompatTypedErrorData | undefined {
   const wrongType = WRONG_TYPE_MESSAGE.exec(message);
   if (wrongType) {
     return {
@@ -750,21 +750,21 @@ function expectedTypeOrder(name: string, index: number, expected: string[]): str
  * @param args - The arguments of the call.
  * @param resolve - Finds a function of the surface by name, for a nested error.
  * @param options - `name`: the public name of `fn`, when an adapter gave the function
- *   another one. `mathjsTable`: finds the function of a name built from the mathjs factory,
+ *   another one. `compatTable`: finds the function of a name built from the mathjs factory,
  *   whose signature table is the one of mathjs; its signatures, when it has them, order
  *   the `expected:` list, since the native table can list the same types in another order.
  * @returns `error`, or a `TypeError` with the mathjs message and data.
  */
-export function toMathjsTypedError(
+export function toCompatTypedError(
   error: unknown,
   fn: unknown,
   args: ArrayLike<unknown>,
   resolve: (name: string) => unknown,
   options: TypedErrorBoundaryOptions = {}
 ): unknown {
-  const { mathjsTable } = options;
+  const { compatTable } = options;
   if (!(error instanceof TypeError)) return error;
-  const carried = (error as { data?: MathjsTypedErrorData }).data;
+  const carried = (error as { data?: CompatTypedErrorData }).data;
   const written = dataFromMessage(error.message);
   let data = carried !== null && typeof carried === 'object' ? carried : written;
   if (!data) return error;
@@ -806,15 +806,15 @@ export function toMathjsTypedError(
   }
   const own =
     typeof fn === 'function' && (fn.name === name || options.name === name) && index <= args.length;
-  const referenceSignatures = signaturesOfTable(mathjsTable, name);
+  const referenceSignatures = signaturesOfTable(compatTable, name);
   const signatures = referenceSignatures ?? signaturesOf(own ? fn : resolve(name));
 
   let expected = data.expected;
   if (signatures && (own || index === 0)) {
     // The G18 quantile kernel supplies its already-sorted compatibility signatures.
     const useKernelOrder = name === 'quantileSeq' && Boolean(referenceSignatures);
-    const rebuilt = mathjsExpected(
-      useKernelOrder ? signatures : mathjsOrder(signatures),
+    const rebuilt = compatExpected(
+      useKernelOrder ? signatures : compatOrder(signatures),
       own ? args : [],
       index
     );
@@ -841,7 +841,7 @@ export function toMathjsTypedError(
   }
 
   if ((index === 0 && name === 'zeta') || (index === 1 && ['bin', 'oct', 'hex'].includes(name))) {
-    expected = mathjsActual(expected, false);
+    expected = compatActual(expected, false);
   }
 
   if (
@@ -862,7 +862,7 @@ export function toMathjsTypedError(
   }
 
   let message: string;
-  let next: MathjsTypedErrorData;
+  let next: CompatTypedErrorData;
   if (data.category === 'wrongType') {
     if (!Array.isArray(data.actual)) return error;
     if (own) checkIdentifierDiagnostic(args[index]);
@@ -870,9 +870,9 @@ export function toMathjsTypedError(
     // A list that already names the identifier type came through this boundary before.
     const identifier =
       data.actual.includes('identifier') ||
-      (own ? isMathjsIdentifierValue(args[index]) : onlyNullish);
+      (own ? isCompatIdentifierValue(args[index]) : onlyNullish);
     // The native typed universe has no `Chain` type; mathjs reports one as `Chain`.
-    const actual = mathjsActual(
+    const actual = compatActual(
       own && isChainValue(args[index]) ? ['Chain'] : data.actual,
       identifier
     );

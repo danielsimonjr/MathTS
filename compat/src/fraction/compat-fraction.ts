@@ -9,11 +9,11 @@ import type {
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { setFunctionMetadata } from '../function-metadata.js';
-import { toMathjsTypedError } from '../errors/typed-errors.js';
+import { toCompatTypedError } from '../errors/typed-errors.js';
 import { isBigNumberLike, isOwnBigNumber } from '../parity/parity-g02.js';
-import { isMathjsFraction, mathjsFractionClass, type MathjsFraction } from './fraction-class.js';
+import { isMathjsFraction, compatFractionClass, type MathjsFraction } from './fraction-class.js';
 
-const Fraction = mathjsFractionClass;
+const Fraction = compatFractionClass;
 
 type UnitLike = { value: unknown; clone(): { value: unknown } };
 
@@ -101,7 +101,7 @@ type FractionScalar = number | string | bigint | boolean | null | BigNumber;
 /** The public Fraction converter, including passthrough for existing fractions and units. */
 export type CompatFractionFn = {
   (value: NativeFraction): NativeFraction;
-  (value: mathjsFractionClass): mathjsFractionClass;
+  (value: compatFractionClass): compatFractionClass;
   (value: UnitInstance): UnitInstance;
   (value: FractionScalar | { n: number | bigint; d: number | bigint }): MathjsFraction;
   (numerator: number | string, denominator: number): MathjsFraction;
@@ -110,7 +110,7 @@ export type CompatFractionFn = {
 } & typeof fractionTyped;
 
 function fraction(value: NativeFraction): NativeFraction;
-function fraction(value: mathjsFractionClass): mathjsFractionClass;
+function fraction(value: compatFractionClass): compatFractionClass;
 function fraction(value: UnitInstance): UnitInstance;
 function fraction(
   value: FractionScalar | { n: number | bigint; d: number | bigint }
@@ -128,7 +128,7 @@ function fraction(this: unknown, value: unknown, _denominator?: unknown): unknow
   try {
     return Reflect.apply(fractionTyped, this, arguments);
   } catch (error) {
-    throw toMathjsTypedError(error, fractionTyped, arguments, () => undefined);
+    throw toCompatTypedError(error, fractionTyped, arguments, () => undefined);
   }
 }
 

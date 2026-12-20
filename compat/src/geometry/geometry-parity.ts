@@ -29,9 +29,9 @@ import {
   mapPairwiseDistances,
   createIntersection3d,
 } from '@danielsimonjr/mathts-geometry/internal';
-import { toMathjsError } from '../errors/error-mapping.js';
+import { toCompatError } from '../errors/error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import { isMathjsIdentifierValue, toMathjsTypedError } from '../errors/typed-errors.js';
+import { isCompatIdentifierValue, toCompatTypedError } from '../errors/typed-errors.js';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 
 type Scalar = unknown;
@@ -45,7 +45,7 @@ type AnyFunction = (...args: unknown[]) => unknown;
 // value, so it reports `identifier | string` for `'abc'`, `identifier | null` for `null`
 // and `identifier | number` for `NaN`. The test and the relabelling live with the typed-error
 // boundary (#1787), which every compat function shares.
-export { isMathjsIdentifierValue };
+export { isCompatIdentifierValue };
 
 /** mathjs 15.3.0 default `relTol`, for a config object that leaves it out. */
 const DEFAULT_REL_TOL = 1e-12;
@@ -60,7 +60,7 @@ const DEFAULT_REL_TOL = 1e-12;
  * @param fn - The typed function.
  * @param resolve - Finds a function by name, for an error of a nested function.
  */
-function withMathjsDispatchErrors(
+function withCompatDispatchErrors(
   fn: GeometryTypedFunction,
   resolve: (name: string) => unknown
 ): GeometryTypedFunction {
@@ -69,7 +69,7 @@ function withMathjsDispatchErrors(
     try {
       return call.apply(this, args);
     } catch (err) {
-      throw toMathjsTypedError(toMathjsError(err), fn, args, resolve);
+      throw toCompatTypedError(toCompatError(err), fn, args, resolve);
     }
   };
   for (const key of Reflect.ownKeys(fn)) {
@@ -726,7 +726,7 @@ export function createCompatGeometry(options: CompatGeometryOptions): CompatGeom
     isNumeric: unary('isNumeric'),
   });
   return {
-    distance: withMathjsDispatchErrors(distance, scope),
-    intersect: withMathjsDispatchErrors(intersect, scope),
+    distance: withCompatDispatchErrors(distance, scope),
+    intersect: withCompatDispatchErrors(intersect, scope),
   };
 }

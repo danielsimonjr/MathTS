@@ -12,10 +12,10 @@ import {
   type Index,
 } from '@danielsimonjr/mathts-core/internal';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
-import { withMathjsErrors } from '../errors/error-mapping.js';
+import { withCompatErrors } from '../errors/error-mapping.js';
 import { defineLazyTypedSurface } from '../function-metadata.js';
 import { callbackTyped, typedElementCallback } from '../errors/matrix-callback-errors.js';
-import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
+import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
 import {
   inheritMatrixDatatype,
   promoteToCompatMatrix,
@@ -306,7 +306,7 @@ export function createCompatReshape(
       throw err;
     }
   };
-  const signature = withMathjsErrors((value: unknown, dimensions: unknown) =>
+  const signature = withCompatErrors((value: unknown, dimensions: unknown) =>
     reshape(value, dimensions)
   );
   return Object.assign(reshape, {
@@ -432,10 +432,10 @@ export function createCompatRangeDispatch(
         coerceRangeEndpoint(entry, BigNumberClass, toFraction)
       );
       if (promoted.length === 2) {
-        promoted.push(new mathjsFractionClass(1));
+        promoted.push(new compatFractionClass(1));
       }
       if (loopDeps) {
-        return buildCompatMathjsRangeArray(promoted, includeEnd, loopDeps);
+        return buildCompatRangeArray(promoted, includeEnd, loopDeps);
       }
       return includeEnd ? native(...promoted, includeEnd) : native(...promoted);
     }
@@ -619,7 +619,7 @@ type RangeLoopDeps = {
   matrixOut: (values: unknown[]) => unknown;
 };
 
-function buildCompatMathjsRangeArray(
+function buildCompatRangeArray(
   params: unknown[],
   includeEnd: boolean,
   deps: RangeLoopDeps

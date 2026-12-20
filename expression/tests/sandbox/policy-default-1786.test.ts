@@ -32,7 +32,7 @@ import { createSymbolNode } from '../../src/node/SymbolNode.js';
 import {
   compatCustoms,
   customsFor,
-  isMathjsPolicyNode,
+  isCompatPolicyNode,
   getSafeMethod,
   getSafeProperty,
   isSafeMethod,
@@ -341,17 +341,17 @@ describe('the default parse never builds trees of mathjs-policy node classes', (
 
   it('marks a Node class of the policy and every class built on it', () => {
     const scope = policyScope();
-    expect(isMathjsPolicyNode(scope.Node)).toBe(true);
-    expect(isMathjsPolicyNode(scope.FunctionNode)).toBe(true);
-    expect(isMathjsPolicyNode(createNode({ mathWithTransform: {} }))).toBe(false);
-    expect(isMathjsPolicyNode(undefined)).toBe(false);
+    expect(isCompatPolicyNode(scope.Node)).toBe(true);
+    expect(isCompatPolicyNode(scope.FunctionNode)).toBe(true);
+    expect(isCompatPolicyNode(createNode({ mathWithTransform: {} }))).toBe(false);
+    expect(isCompatPolicyNode(undefined)).toBe(false);
   });
 
   it('a default parse given such a scope refuses what only the policy allows', () => {
     const scope = policyScope();
     const parse = createParse(scope as Parameters<typeof createParse>[0]);
     const tree = parse('s.toUpperCase()');
-    expect(isMathjsPolicyNode(tree.constructor)).toBe(false);
+    expect(isCompatPolicyNode(tree.constructor)).toBe(false);
     expect(() => tree.compile().evaluate({ s: 'abc' })).toThrow(
       'No access to method "toUpperCase"'
     );
@@ -361,7 +361,7 @@ describe('the default parse never builds trees of mathjs-policy node classes', (
       typeof createParse
     >[0]);
     const policyTree = policyParse('s.toUpperCase()');
-    expect(isMathjsPolicyNode(policyTree.constructor)).toBe(true);
+    expect(isCompatPolicyNode(policyTree.constructor)).toBe(true);
     expect(policyTree.compile().evaluate({ s: 'abc' })).toBe('ABC');
   });
 });

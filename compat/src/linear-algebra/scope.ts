@@ -54,7 +54,7 @@ function defineLazy(target: Record<string, unknown>, create: ScopeFactory): void
 }
 
 /** The scope object; built on first use. */
-export function mathjsLinalgScope(): Record<string, unknown> {
+export function compatLinalgScope(): Record<string, unknown> {
   if (scope !== undefined) return scope;
   const built: Record<string, unknown> = {
     config: factory_compatBridge.liveConfig,
@@ -76,7 +76,7 @@ export function mathjsLinalgScope(): Record<string, unknown> {
 
 /** The typed function of the scope with the given name. */
 function resolveScopeFunction(name: string): Fn {
-  const value = mathjsLinalgScope()[name];
+  const value = compatLinalgScope()[name];
   if (typeof value !== 'function') {
     throw new Error(`mathjs linear-algebra scope has no function "${name}"`);
   }

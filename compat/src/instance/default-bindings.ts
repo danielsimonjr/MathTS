@@ -3,7 +3,7 @@ import * as allFactories from '../factories/all-factories.js';
 import { BigNumber as CompatBigNumberCtor } from '../bignumber/bignumber.js';
 import { COMPAT_INTERNAL_NAMES } from './internal-names.generated.js';
 import { Complex as CompatComplex } from '@danielsimonjr/mathts-core';
-import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionClass } from '../fraction/fraction-class.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { createCompatArg, createForeignScalarConverter } from '../parity/parity-g02.js';
 import { createKernelArgumentConverter } from '../dispatch/kernel.js';
@@ -54,7 +54,7 @@ const isOwnBridgeMatrix = (x: unknown): boolean => {
   return proto === bridgeDenseProto || proto === bridgeSparseProto;
 };
 export const convertForeignScalar = createForeignScalarConverter({
-  FractionClass: mathjsFractionClass,
+  FractionClass: compatFractionClass,
   BigNumberClass: CompatBigNumberCtor,
   ComplexClass: CompatComplex,
   denseFrom: mathFunctions.matrix as (nested: unknown) => unknown,

@@ -13580,25 +13580,25 @@
       }
     },
     "./internal": {
-      "MathjsStatisticsContext": {
+      "CompatStatisticsContext": {
         "kind": "type"
       },
-      "MathjsStatisticsDependencyName": {
+      "CompatStatisticsDependencyName": {
         "kind": "type"
       },
-      "MathjsStatisticsName": {
+      "CompatStatisticsName": {
         "kind": "type"
       },
-      "bindMathjsQuantile": {
+      "bindCompatQuantile": {
         "kind": "function"
       },
-      "bindMathjsStatistics": {
+      "bindCompatStatistics": {
         "kind": "function"
       },
-      "createMathjsMedian": {
+      "createCompatMedian": {
         "kind": "function"
       },
-      "createMathjsPartitionSelect": {
+      "createPartitionSelectKernel": {
         "kind": "function"
       }
     }

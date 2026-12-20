@@ -1,5 +1,5 @@
 import { IndexError } from '@danielsimonjr/mathts-core/internal';
-import { toMathjsError } from './error-mapping.js';
+import { toCompatError } from './error-mapping.js';
 
 const MATHTS_SCALAR_GUARD = /^(\w+): unexpected type (.+) at index (\d+)$/;
 
@@ -11,7 +11,7 @@ const SCALAR_FACTORY_EXPECTED: Record<string, string> = {
     'number or Unit or bigint or string or boolean or BigNumber or Complex or Fraction',
 };
 
-function formatMathjsActual(typeLabel: string): string {
+function formatCompatActual(typeLabel: string): string {
   if (typeLabel === 'null') return 'identifier | null';
   if (typeLabel === 'undefined') return 'identifier | undefined';
   return typeLabel;
@@ -25,7 +25,7 @@ function remapScalarDispatchError(err: TypeError): TypeError | null {
     fnName === 'add' || fnName === 'multiply' ? `${fnName}Scalar` : (fnName ?? 'addScalar');
   const expected = SCALAR_FACTORY_EXPECTED[factoryName] ?? SCALAR_FACTORY_EXPECTED[fnName ?? ''];
   if (expected === undefined) return null;
-  const actual = formatMathjsActual(guard[2] ?? '');
+  const actual = formatCompatActual(guard[2] ?? '');
   return new TypeError(
     `Unexpected type of argument in function ${factoryName} (expected: ${expected}, actual: ${actual}, index: ${guard[3]})`
   );
@@ -58,7 +58,7 @@ function remapIndexErrorLike(error: unknown): unknown {
 }
 
 /** Remap evaluate errors to mathjs 15.3.0 security-test messages (#1777). */
-export function remapMathjsSandboxEvaluateError(error: unknown): never {
+export function remapCompatSandboxEvaluateError(error: unknown): never {
   const indexRemapped = remapIndexErrorLike(error);
   if (indexRemapped !== error) throw indexRemapped;
   if (error instanceof Error) {
@@ -86,5 +86,5 @@ export function remapMathjsSandboxEvaluateError(error: unknown): never {
   ) {
     throw new TypeError('Cannot apply index: unsupported type of object');
   }
-  throw toMathjsError(error);
+  throw toCompatError(error);
 }

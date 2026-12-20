@@ -46,9 +46,9 @@ import * as allFactories from '../factories/all-factories.js';
 import { isBigNumberLike } from '../bignumber/foreign-decimal.js';
 import { createTyped as createRelationalTyped } from '../linear-algebra/typed.js';
 import {
-  MATHJS_DISPATCH_NAMES,
-  createMathjsDispatchBundle,
-  createMathjsDispatchFunction,
+  COMPAT_DISPATCH_NAMES,
+  createCompatDispatchBundle,
+  createCompatDispatchFunction,
 } from '../dispatch/dispatch-bundle.js';
 import {
   BigNumber as CompatBigNumberCtor,
@@ -89,19 +89,19 @@ import { normalizeInstanceFormatOptions } from '../fraction/fraction-format-pari
 import { CompatComplexBase, toCompatComplex } from '../complex/complex-prototype.js';
 import { compatConstantReaders } from './instance-constants.js';
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
-import { wireMathjsInstanceApi, formatFractionNode } from './instance-api.js';
+import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
+import { wireCompatInstanceApi, formatFractionNode } from './instance-api.js';
 import {
-  applyMathjsErrorBoundaries,
-  toMathjsError,
-  withMathjsErrors,
+  applyCompatErrorBoundaries,
+  toCompatError,
+  withCompatErrors,
 } from '../errors/error-mapping.js';
 import {
   factorial as compatFactorial,
   subset as namedSubset,
 } from '../errors/error-boundary-exports.js';
 import { bindInstanceSerialization } from '../serialization/serialization.js';
-import { parseMathjsNumberLiteral } from '../expression/number-literal.js';
+import { parseCompatNumberLiteral } from '../expression/number-literal.js';
 import { wrapCompatUnitSources } from '../units/unit.js';
 import { patchCompatUnitDenormalize } from '../units/patch-unit-denormalize.js';
 import { createG07LogicalParity } from '../parity/g07-logical-parity.js';
@@ -147,7 +147,7 @@ import {
   registerNodesOnlySimplifyConstant,
 } from '../expression/symbolic-algebra.js';
 import { rebuildWithNodeClasses } from '../expression/compat-node-rebuild.js';
-import { compatMathjsSolveODE } from '../parity/parity-g05.js';
+import { CompatSolveODE } from '../parity/parity-g05.js';
 import { createCompatGeometry } from '../geometry/geometry-parity.js';
 import {
   combinations as namedCombinations,
@@ -174,14 +174,14 @@ import {
   g18InstanceOverrides,
 } from './instance-shared-overrides.js';
 import {
-  MATHJS_KERNEL_FUNCTION_NAMES,
+  COMPAT_KERNEL_FUNCTION_NAMES,
   bindKernelFunction,
-  createMathjsKernel,
-  toMathjsKernelError,
+  createCompatKernel,
+  toCompatKernelError,
   type KernelBinding,
   type KernelResolver,
 } from '../dispatch/kernel.js';
-import { mathjsStatisticsOverrides } from '../statistics/statistics.js';
+import { compatStatisticsOverrides } from '../statistics/statistics.js';
 import {
   withSparseConstructorTolerance,
   withSparseFactoryTolerance,
@@ -443,17 +443,17 @@ export function createCompatInstance(
   let kernelResolver: KernelResolver | undefined;
   const kernelBinding: KernelBinding = {
     kernel: () =>
-      (kernelResolver ??= createMathjsKernel(
+      (kernelResolver ??= createCompatKernel(
         {
           config: currentConfig,
           BigNumber: instanceBigNumberClass,
           Complex: instanceSymbols.Complex,
-          Fraction: mathjsFractionClass,
+          Fraction: compatFractionClass,
           DenseMatrix: instanceMatrixCtors.DenseMatrix,
           SparseMatrix: instanceMatrixCtors.SparseMatrix,
           Unit: localUnits.Unit,
         },
-        mathjsStatisticsOverrides({
+        compatStatisticsOverrides({
           IndexError: instanceSymbols.IndexError,
           config: currentConfig,
           nativeVariance: mathFunctions.variance as (data: number[], n: string) => unknown,
@@ -468,12 +468,12 @@ export function createCompatInstance(
           ? mathFunctions.runWithConfig(currentConfig as RuntimeConfig, run)
           : run();
       } catch (error) {
-        throw toMathjsKernelError(toMathjsError(error));
+        throw toCompatKernelError(toCompatError(error));
       }
     },
   };
   const kernelFunctions = Object.fromEntries(
-    MATHJS_KERNEL_FUNCTION_NAMES.map((name) => [
+    COMPAT_KERNEL_FUNCTION_NAMES.map((name) => [
       name,
       bindKernelFunction(name, kernelBinding, originalSurface[name]),
     ])
@@ -730,7 +730,7 @@ export function createCompatInstance(
 
     // #1553 / #1584 — mathjs 15.3.0 solveODE; the scipy-style solveODE stays in functions.
     // eigs, schur, sylvester and lyap come from the mathjs linear-algebra scope (#1791).
-    solveODE: bindShim(compatMathjsSolveODE),
+    solveODE: bindShim(CompatSolveODE),
     // #1792 — mathjs 15.3.0 geometry (the native functions differ by design).
     distance: compatGeometry.distance,
     intersect: compatGeometry.intersect,
@@ -871,7 +871,7 @@ export function createCompatInstance(
     bernoulli: createCompatBernoulli(mathFunctions.bernoulli as (...args: unknown[]) => unknown, {
       convert: convertForeignScalar,
       BigNumberClass: instanceBigNumberClass,
-      FractionClass: mathjsFractionClass,
+      FractionClass: compatFractionClass,
       precision: () => currentConfig.precision ?? 64,
     }),
     erf: compatErf,
@@ -933,7 +933,7 @@ export function createCompatInstance(
     typeOf: withFixedArity('typeOf', 1, mathFunctions.typeOf),
     number: (() => {
       const convert = (value: unknown) =>
-        typeof value === 'string' ? parseMathjsNumberLiteral(value) : mathFunctions.number(value);
+        typeof value === 'string' ? parseCompatNumberLiteral(value) : mathFunctions.number(value);
       const number = Object.assign(
         internalFactories.factory_compatBridge.createCompatTyped()('number', {
           '': () => 0,
@@ -1306,7 +1306,7 @@ export function createCompatInstance(
 
   // #1799: the functions that can reach a native ParseError, NumericError or
   // DomainError throw the mathjs error instead.
-  const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
+  const errorBoundaryNames = applyCompatErrorBoundaries(flat);
   // Reserve an inherited slot so wiring the policy extension keeps the instance shape fast.
   flat.evaluateWithOptions = undefined;
   flat.parserWithOptions = undefined;
@@ -1336,7 +1336,7 @@ export function createCompatInstance(
   // #1790: the named `simplifyConstant` of mathjs is created before its parser and rejects a string.
   registerNodesOnlySimplifyConstant(
     instance,
-    withMathjsErrors(withCompatInstanceSurface(simplifyConstantOfNodes, currentConfig, usesOverlay))
+    withCompatErrors(withCompatInstanceSurface(simplifyConstantOfNodes, currentConfig, usesOverlay))
   );
   const constantReaders = compatConstantReaders(
     flat,
@@ -1429,10 +1429,10 @@ export function createCompatInstance(
         scope as Parameters<typeof factories.createEqualScalar>[0]
       );
       relational = {
-        compare: withMathjsErrors(
+        compare: withCompatErrors(
           factories.createCompare(scope as Parameters<typeof factories.createCompare>[0])
         ),
-        equal: withMathjsErrors(
+        equal: withCompatErrors(
           factories.createEqual({
             ...scope,
             equalScalar,
@@ -1444,22 +1444,22 @@ export function createCompatInstance(
     return relational[name];
   };
   const dispatchNames: ReadonlySet<string> = new Set([
-    ...MATHJS_DISPATCH_NAMES.filter((name) => !(LINALG_NAMES as readonly string[]).includes(name)),
+    ...COMPAT_DISPATCH_NAMES.filter((name) => !(LINALG_NAMES as readonly string[]).includes(name)),
     ...RELATIONAL_TYPED_FACTORIES,
   ]);
   let dispatchBundle: Record<string, unknown> | undefined;
   // #1787: the mathjs signature table of a function orders the `expected:` list of its
   // dispatch errors; the bundle is built on the first error that needs it.
-  const mathjsTable = (name: string): unknown => {
-    dispatchBundle ??= createMathjsDispatchBundle(instance, allFactories, { ...currentConfig });
+  const compatTable = (name: string): unknown => {
+    dispatchBundle ??= createCompatDispatchBundle(instance, allFactories, { ...currentConfig });
     return dispatchBundle[name];
   };
   const dispatchResult = (value: unknown) =>
     adoptCompatMatrix(compatDecimalResult(value, instanceBigNumberClass), instanceMatrixCtors);
   const dispatchFunction = (key: string): unknown =>
-    createMathjsDispatchFunction(
+    createCompatDispatchFunction(
       key,
-      () => (RELATIONAL_TYPED_FACTORIES.has(key) ? relationalTable(key) : mathjsTable(key)),
+      () => (RELATIONAL_TYPED_FACTORIES.has(key) ? relationalTable(key) : compatTable(key)),
       {
         decimal: (value) => new instanceBigNumberClass(String(value)),
         result:
@@ -1493,7 +1493,7 @@ export function createCompatInstance(
       currentConfig,
       usesOverlay,
       instanceBigNumberClass,
-      { name: key, mathjsTable }
+      { name: key, compatTable }
     );
     if (key === 'simplify' && originalSurface.simplify === mathFunctions.simplify)
       bindRules(wrapped);
@@ -1688,7 +1688,7 @@ export function createCompatInstance(
   if (!Object.hasOwn(instance, 'typed')) {
     defineInstanceConstant(instance, 'typed', undefined);
   }
-  wireMathjsInstanceApi(
+  wireCompatInstanceApi(
     instance as Record<string, unknown>,
     currentConfig,
     flat.parser === functionsNamespace.parser,

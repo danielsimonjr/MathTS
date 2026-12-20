@@ -9,7 +9,7 @@
 import { isNativeMatrix } from '../matrix/compat-matrix-model.js';
 import { isCompatWrappedMatrix } from '../matrix/compat-matrix-ownership.js';
 import { promoteToCompatMatrix } from '../matrix/compat-matrix-promotion.js';
-import { toMathjsError } from '../errors/error-mapping.js';
+import { toCompatError } from '../errors/error-mapping.js';
 import { compatMatrixConstructors } from '../instance/instance-symbols.js';
 import { lazyScopeFunction } from './scope.js';
 import {
@@ -152,7 +152,7 @@ function build(): Record<LinalgName, Fn> {
       try {
         result = typedFunction.apply(thisArg, args);
       } catch (error) {
-        throw toMathjsError(error);
+        throw toCompatError(error);
       }
       return typeof result === 'object' && result !== null
         ? mapLinalgResult(result, promoteMatrixResult)

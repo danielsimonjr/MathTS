@@ -121,7 +121,7 @@ export function complexJsDivide(a: ComplexParts, b: ComplexParts): Complex {
 /**
  * Route Complex-bearing binary calls through complex.js; otherwise delegate to the native typed fn.
  */
-export function withMathjsComplexBinary(
+export function withCompatComplexBinary(
   native: (a: unknown, b: unknown) => unknown,
   op: 'add' | 'sub' | 'mul' | 'div'
 ): (a: unknown, b: unknown) => unknown {

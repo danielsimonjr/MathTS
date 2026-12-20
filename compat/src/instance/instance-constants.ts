@@ -35,7 +35,7 @@ export type CompatConstantName = MathConstant | keyof typeof scalarConstants | '
 
 const Unit = factory_compatBridge.constructors.Unit;
 /** Resolve the MathJS numeric value of a constant using the supplied configuration. */
-export function configuredMathjsConstant(
+export function configuredCompatConstant(
   name: MathConstant | 'Infinity' | 'NaN',
   value: number,
   config: Parameters<typeof runWithConfig>[0],
@@ -74,11 +74,11 @@ export function compatConstantReaders(
   for (const name of mathConstants) {
     const number = surface[name] as number;
     let precision: number | undefined;
-    let precise: ReturnType<typeof configuredMathjsConstant> | undefined;
+    let precise: ReturnType<typeof configuredCompatConstant> | undefined;
     bind(name, () => {
       if (config.number !== 'BigNumber') return number;
       if (precise === undefined || precision !== config.precision) {
-        precise = configuredMathjsConstant(name, number, config, BigNumberCtor);
+        precise = configuredCompatConstant(name, number, config, BigNumberCtor);
         precision = config.precision;
       }
       return precise;

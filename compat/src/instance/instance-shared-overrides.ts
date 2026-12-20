@@ -1,7 +1,7 @@
-import { withMathjsComplexBinary } from '../complex/complex.js';
+import { withCompatComplexBinary } from '../complex/complex.js';
 import { compatLinalg } from '../linear-algebra/index.js';
 import { createLgammaDispatcher } from '../statistics/gamma.js';
-import { withMathjsArity } from './constructors-without-new.js';
+import { withCompatArity } from './constructors-without-new.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import { instanceSymbols } from './instance-symbols.js';
@@ -12,11 +12,11 @@ import {
   createCompatPrint,
   createCompatString,
 } from '../fraction/fraction-format-parity.js';
-import { withMathjsErrors, withNamedTypedErrors } from '../errors/error-mapping.js';
+import { withCompatErrors, withNamedTypedErrors } from '../errors/error-mapping.js';
 import {
-  createMathjsRange,
-  createMathjsRangeEvaluate,
-  createMathjsZeta,
+  createCompatRange,
+  createCompatRangeEvaluate,
+  createCompatZeta,
 } from '../parity/parity-1585.js';
 import {
   namedSetCartesian,
@@ -47,26 +47,26 @@ const namedPrint = /* #__PURE__ */ createCompatPrint(
   mathFunctions.print as (template: string, values: unknown, options?: unknown) => string,
   mathFunctions.format
 );
-const namedCompareText = /* #__PURE__ */ withMathjsArity(
+const namedCompareText = /* #__PURE__ */ withCompatArity(
   internalFactories.factory_compatBridge.compareText as {
     (left: string, right: string): number;
     (left: unknown, right: unknown): unknown;
   }
 );
-const namedEqualText = /* #__PURE__ */ withMathjsArity(
+const namedEqualText = /* #__PURE__ */ withCompatArity(
   internalFactories.factory_compatBridge.equalText as {
     (left: string, right: string): boolean;
     (left: unknown, right: unknown): unknown;
   }
 );
-const namedCombinationsWithRep = /* #__PURE__ */ withMathjsArity(
+const namedCombinationsWithRep = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(
     internalFactories.factory_compatBridge
       .combinationsWithRep as typeof mathFunctions.combinationsWithRep
   )
 );
-const namedCombinations = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withMathjsErrors(
+const namedCombinations = /* #__PURE__ */ withCompatArity(
+  /* #__PURE__ */ withCompatErrors(
     /* #__PURE__ */ withNamedTypedErrors(
       internalFactories.factory_compatBridge.combinations as typeof mathFunctions.combinations
     )
@@ -74,15 +74,15 @@ const namedCombinations = /* #__PURE__ */ withMathjsArity(
 );
 /** The declared type of `xgcd`, a function of the default instance (#1787). */
 export type NamedXgcd = (a: unknown, b: unknown) => unknown[] | mathFunctions.BridgeMatrix;
-const namedPermutations = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withMathjsErrors(
+const namedPermutations = /* #__PURE__ */ withCompatArity(
+  /* #__PURE__ */ withCompatErrors(
     /* #__PURE__ */ withNamedTypedErrors(
       internalFactories.factory_compatBridge.permutations as typeof mathFunctions.permutations
     )
   )
 );
-const namedLgamma = /* #__PURE__ */ withMathjsArity(/* #__PURE__ */ createLgammaDispatcher());
-const namedToBest = /* #__PURE__ */ withMathjsArity(
+const namedLgamma = /* #__PURE__ */ withCompatArity(/* #__PURE__ */ createLgammaDispatcher());
+const namedToBest = /* #__PURE__ */ withCompatArity(
   /* #__PURE__ */ withNamedTypedErrors(
     internalFactories.factory_compatBridge.toBest as (
       ...args: unknown[]
@@ -96,13 +96,13 @@ const parityIsNegative = Reflect.get(mathFunctions, 'isNegative') as (x: unknown
 
 type G18ParityConfig = { relTol?: number; number?: string };
 
-function mathjsZetaDeps(config: () => G18ParityConfig) {
+function compatZetaDeps(config: () => G18ParityConfig) {
   return {
     typed: g18Typed,
     config,
     multiply: compatLinalg.multiply,
     pow: mathFunctions.pow,
-    divide: withMathjsComplexBinary(
+    divide: withCompatComplexBinary(
       mathFunctions.divideScalar as (a: unknown, b: unknown) => unknown,
       'div'
     ),
@@ -125,24 +125,24 @@ type RangeFn = ((...args: unknown[]) => unknown) & { signatures?: Record<string,
 
 /** Instance overrides for #1585 (mathjs zeta / range adapters). */
 export function g18InstanceOverrides(config: () => G18ParityConfig): {
-  zeta: ReturnType<typeof createMathjsZeta>;
-  range: ReturnType<typeof createMathjsRange>;
-  rangeEvaluate: ReturnType<typeof createMathjsRangeEvaluate>;
+  zeta: ReturnType<typeof createCompatZeta>;
+  range: ReturnType<typeof createCompatRange>;
+  rangeEvaluate: ReturnType<typeof createCompatRangeEvaluate>;
 } {
-  const range = createMathjsRange({
+  const range = createCompatRange({
     nativeRange: mathFunctions.range as RangeFn,
     config,
     typed: g18Typed,
   });
   return {
-    zeta: createMathjsZeta(mathjsZetaDeps(config)),
+    zeta: createCompatZeta(compatZetaDeps(config)),
     range,
-    rangeEvaluate: createMathjsRangeEvaluate(range, g18Typed),
+    rangeEvaluate: createCompatRangeEvaluate(range, g18Typed),
   };
 }
 
-const namedZeta: ReturnType<typeof createMathjsZeta> = withNamedTypedErrors(
-  createMathjsZeta(mathjsZetaDeps(() => mathFunctions.config() as G18ParityConfig))
+const namedZeta: ReturnType<typeof createCompatZeta> = withNamedTypedErrors(
+  createCompatZeta(compatZetaDeps(() => mathFunctions.config() as G18ParityConfig))
 );
 
 export {

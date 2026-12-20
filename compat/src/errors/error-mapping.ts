@@ -8,9 +8,9 @@
  * a `DomainError` for an argument outside the domain, a `UnitParseError` for a
  * bad unit string. mathjs 15.3.0 throws a plain `SyntaxError` or `Error` with
  * the same message and, for a syntax error of the expression parser, the
- * `char` property. {@link toMathjsError} makes that translation, keyed by the
- * error `code`; {@link withMathjsErrors} applies it to a function, and
- * {@link applyMathjsErrorBoundaries} to the functions of a surface that can
+ * `char` property. {@link toCompatError} makes that translation, keyed by the
+ * error `code`; {@link withCompatErrors} applies it to a function, and
+ * {@link applyCompatErrorBoundaries} to the functions of a surface that can
  * reach a native throw site of one of those classes.
  *
  * The message is never rewritten here: the native text already equals the
@@ -18,7 +18,7 @@
  * `parity-g02.ts` are a different thing: they depend on the arguments of
  * one function and rewrite a message.
  */
-import { toMathjsTypedError } from './typed-errors.js';
+import { toCompatTypedError } from './typed-errors.js';
 import { withTypedSurface } from '../function-metadata.js';
 import { compatNames } from '../parity/parity-names.generated.js';
 import {
@@ -43,7 +43,7 @@ import { projectDimensionError } from './compat-dimension-error.js';
 import { projectIndexError } from './compat-index-error.js';
 
 /** What mathjs 15.3.0 throws for an error of a given code. */
-type MathjsShape =
+type CompatShape =
   /** A plain `SyntaxError`, with `char` when the native error has it. */
   | 'SyntaxError'
   /** A plain `Error`. */
@@ -55,7 +55,7 @@ type MathjsShape =
  * The mathjs shape of every catalog code. A new code does not compile until it
  * has an entry here.
  */
-const MATHJS_SHAPE_BY_CODE: Readonly<Record<ErrorCode, MathjsShape>> = {
+const COMPAT_SHAPE_BY_CODE: Readonly<Record<ErrorCode, CompatShape>> = {
   MATH_ERROR: 'Error',
   FACTORY_MISSING_DEPENDENCIES: 'Error',
   ARGUMENTS_COUNT: 'same',
@@ -134,7 +134,7 @@ const captureStackTrace = (
  * @param error - The value that was thrown.
  * @returns The value to throw from compat.
  */
-export function toMathjsError(error: unknown): unknown {
+export function toCompatError(error: unknown): unknown {
   if (
     error instanceof ArgumentsError &&
     Object.getPrototypeOf(error) === ArgumentsError.prototype
@@ -152,7 +152,7 @@ export function toMathjsError(error: unknown): unknown {
   }
   if (!isMathError(error)) return error;
   if (!TRANSLATED_PROTOTYPES.has(Object.getPrototypeOf(error) as object)) return error;
-  const shape = MATHJS_SHAPE_BY_CODE[error.code];
+  const shape = COMPAT_SHAPE_BY_CODE[error.code];
   if (shape === 'same') return error;
 
   const translated =
@@ -163,25 +163,25 @@ export function toMathjsError(error: unknown): unknown {
     if (!FRAMEWORK_FIELDS.has(key)) data[key] = value;
   }
   Object.assign(translated, data);
-  if (captureStackTrace) captureStackTrace(translated, toMathjsError);
+  if (captureStackTrace) captureStackTrace(translated, toCompatError);
   return translated;
 }
 
 /**
- * Run a function and translate what it throws with {@link toMathjsError}.
+ * Run a function and translate what it throws with {@link toCompatError}.
  *
  * @param run - The function to run.
  * @returns The result of `run`.
  */
-export function runWithMathjsErrors<T>(run: () => T): T {
+export function runWithCompatErrors<T>(run: () => T): T {
   try {
     return run();
   } catch (error) {
-    throw toMathjsError(error);
+    throw toCompatError(error);
   }
 }
 
-/** The functions that {@link withMathjsErrors} has made, so that none is wrapped twice. */
+/** The functions that {@link withCompatErrors} has made, so that none is wrapped twice. */
 const wrappedFunctions = new WeakSet<object>();
 
 /**
@@ -193,7 +193,7 @@ const wrappedFunctions = new WeakSet<object>();
  * @param fn - The function to wrap.
  * @returns The wrapper, or `fn` itself when it already is one.
  */
-export function withMathjsErrors<F extends (...args: never[]) => unknown>(fn: F): F {
+export function withCompatErrors<F extends (...args: never[]) => unknown>(fn: F): F {
   if (wrappedFunctions.has(fn)) return fn;
   // A method has no `prototype` property, as an arrow function, and has `this`.
   const { wrapped } = {
@@ -201,7 +201,7 @@ export function withMathjsErrors<F extends (...args: never[]) => unknown>(fn: F)
       try {
         return Reflect.apply(fn, this, args);
       } catch (error) {
-        throw toMathjsError(error);
+        throw toCompatError(error);
       }
     },
   };
@@ -218,7 +218,7 @@ export function withMathjsErrors<F extends (...args: never[]) => unknown>(fn: F)
  * `parser` are not in the list: `instance-api.ts` binds them per instance and
  * translates there.
  */
-export const MATHJS_ERROR_BOUNDARY_NAMES: readonly string[] = [
+export const COMPAT_ERROR_BOUNDARY_NAMES: readonly string[] = [
   // Expression strings.
   'derivative',
   'leafCount',
@@ -263,18 +263,18 @@ export const MATHJS_ERROR_BOUNDARY_NAMES: readonly string[] = [
 ];
 
 /**
- * Replace each boundary function of a surface by its {@link withMathjsErrors}
+ * Replace each boundary function of a surface by its {@link withCompatErrors}
  * wrapper.
  *
  * @param surface - The surface to change in place.
  * @returns The names that were wrapped.
  */
-export function applyMathjsErrorBoundaries(surface: Record<string, unknown>): string[] {
+export function applyCompatErrorBoundaries(surface: Record<string, unknown>): string[] {
   const applied: string[] = [];
-  for (const name of MATHJS_ERROR_BOUNDARY_NAMES) {
+  for (const name of COMPAT_ERROR_BOUNDARY_NAMES) {
     const value = surface[name];
     if (typeof value !== 'function') continue;
-    surface[name] = withMathjsErrors(value as (...args: never[]) => unknown);
+    surface[name] = withCompatErrors(value as (...args: never[]) => unknown);
     applied.push(name);
   }
   return applied;
@@ -304,7 +304,7 @@ function wrapExpressionResult<T>(value: T): T {
     const current = target[method];
     if (typeof current !== 'function' || wrappedFunctions.has(current)) continue;
     const inner = current as (this: unknown, ...args: unknown[]) => unknown;
-    const wrapped = withMathjsErrors(
+    const wrapped = withCompatErrors(
       method === 'compile'
         ? function (this: unknown, ...args: unknown[]): unknown {
             return wrapExpressionResult(inner.apply(this, args));
@@ -328,11 +328,11 @@ function projectSelectedEntry(key: string, value: unknown, expression: boolean):
   const inner = value as (this: unknown, ...args: unknown[]) => unknown;
   if (key === 'simplify') {
     return new Proxy(inner, {
-      apply: (fn, receiver, args) => runWithMathjsErrors(() => fn.apply(receiver, args)),
+      apply: (fn, receiver, args) => runWithCompatErrors(() => fn.apply(receiver, args)),
     });
   }
-  if (!expression) return withMathjsErrors(inner);
-  const wrapped = withMathjsErrors(function (this: unknown, ...args: unknown[]): unknown {
+  if (!expression) return withCompatErrors(inner);
+  const wrapped = withCompatErrors(function (this: unknown, ...args: unknown[]): unknown {
     return wrapExpressionResult(inner.apply(this, args));
   });
   for (const key of Reflect.ownKeys(inner)) {
@@ -361,7 +361,7 @@ export function applySelectedBundleErrorBoundaries(
     // a product would also translate exceptions thrown by a caller's dependency.
     const solver = key === 'inv' || key === 'lsolve' || key === 'sqrtm';
     const boundary =
-      !solver && (expression || factoryFunction || MATHJS_ERROR_BOUNDARY_NAMES.includes(key));
+      !solver && (expression || factoryFunction || COMPAT_ERROR_BOUNDARY_NAMES.includes(key));
     if (read) {
       const callerFactory = factoryFunction && !expression ? callerFactoryFor?.(key) : undefined;
       let previous: unknown;
@@ -378,7 +378,7 @@ export function applySelectedBundleErrorBoundaries(
             }
             return projected;
           } catch (error) {
-            throw projectReadError(toMathjsError(error));
+            throw projectReadError(toCompatError(error));
           }
         },
       });
@@ -448,14 +448,14 @@ export function wrapFactoryCreator<T extends (...args: never[]) => CompatFactory
 /** Project the dispatch diagnostics of a native function at the named export. */
 export function withNamedTypedErrors<T extends (...args: never[]) => unknown>(
   fn: T,
-  mathjsTable?: (name: string) => unknown
+  compatTable?: (name: string) => unknown
 ): T {
   return new Proxy(fn, {
     apply(target, receiver, args) {
       try {
         return Reflect.apply(target, receiver, args);
       } catch (error) {
-        throw toMathjsTypedError(error, target, args, () => undefined, { mathjsTable });
+        throw toCompatTypedError(error, target, args, () => undefined, { compatTable });
       }
     },
   });

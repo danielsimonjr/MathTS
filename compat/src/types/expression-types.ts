@@ -5,7 +5,7 @@ import type {
 } from '@danielsimonjr/mathts-expression';
 import type { MathCollection } from './collection-types.js';
 import type { BigNumber } from '../bignumber/bignumber.js';
-import type { mathjsFractionClass } from '../fraction/fraction-class.js';
+import type { compatFractionClass } from '../fraction/fraction-class.js';
 import type {
   BridgeMatrix,
   clone,
@@ -114,7 +114,7 @@ export type ConstantValue =
   | undefined
   | bigint
   | BigNumber
-  | InstanceType<typeof mathjsFractionClass>;
+  | InstanceType<typeof compatFractionClass>;
 
 /** A constant leaf retains its value type when cloned. */
 export interface CompatConstantNode<T extends ConstantValue = number> extends MathNode {

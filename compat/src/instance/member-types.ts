@@ -88,7 +88,7 @@ type RowReduction = (
 
 type PublicTypes = {
   BigNumber: import('../bignumber/bignumber.js').BigNumber;
-  Fraction: import('../fraction/fraction-class.js').mathjsFractionClass;
+  Fraction: import('../fraction/fraction-class.js').compatFractionClass;
   Unit: import('@danielsimonjr/mathts-core').UnitInstance;
   Matrix: Matrix;
   DenseMatrix: Matrix;

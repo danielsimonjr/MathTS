@@ -11,7 +11,7 @@
  *  - everything else (numbers, units, wrong arity) reaches the base function.
  */
 
-import { mathjsBigintToNumber } from '../linear-algebra/typed.js';
+import { compatBigintToNumber } from '../linear-algebra/typed.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import {
   COMPAT_BIGNUMBER_TRIG,
@@ -63,7 +63,7 @@ export function createCompatTrigOverrides(
         apply(target, receiver, args: unknown[]) {
           const x = args[0];
           if (args.length === 1) {
-            if (typeof x === 'bigint') args[0] = mathjsBigintToNumber(x);
+            if (typeof x === 'bigint') args[0] = compatBigintToNumber(x);
             if (typeof x === 'string') {
               const n = Number(x);
               if (Number.isNaN(n)) throw new Error(`Cannot convert "${x}" to a number`);

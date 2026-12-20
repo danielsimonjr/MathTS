@@ -53,7 +53,7 @@ function precisionFromFormatOptions(options: ComplexFormatOptions): number | nul
   return null;
 }
 
-function mathjsComplexFormat(this: CoreComplex, options?: ComplexFormatOptions): string {
+function compatComplexFormat(this: CoreComplex, options?: ComplexFormatOptions): string {
   let im = this.im;
   let re = this.re;
   const strRe = formatNumber(this.re, options);
@@ -289,7 +289,7 @@ Object.defineProperty(CompatComplexBase.prototype, 'type', {
 });
 
 Object.defineProperty(CompatComplexBase.prototype, 'format', {
-  value: mathjsComplexFormat,
+  value: compatComplexFormat,
   writable: true,
   configurable: true,
 });

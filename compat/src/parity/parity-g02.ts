@@ -1,5 +1,5 @@
 import { deepMap, isString as isStr, isArray as isArr } from '@danielsimonjr/mathts-core/internal';
-import { toMathjsTypedError } from '../errors/typed-errors.js';
+import { toCompatTypedError } from '../errors/typed-errors.js';
 import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction/fraction-conversion-diagnostic.js';
 /**
  * G02 — mathjs-parity adapters over the mathjs-shaped factories (#1550, #1583,
@@ -444,7 +444,7 @@ export function createCompatErfExpression(native: UnaryLike): (...args: unknown[
       }
       return apply(native, args);
     } catch (error) {
-      throw toMathjsTypedError(error, native, args, () => undefined, { name: 'erf' });
+      throw toCompatTypedError(error, native, args, () => undefined, { name: 'erf' });
     }
   });
 }

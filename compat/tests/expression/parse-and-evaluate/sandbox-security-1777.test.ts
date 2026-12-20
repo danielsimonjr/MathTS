@@ -3,10 +3,10 @@ import { describe, it, expect } from 'vitest';
 import { create, all } from '../../../src/index.js';
 import * as mathjs from 'mathjs';
 import {
-  asMathjsExpressionScopeValue,
-  unwrapMathjsExpressionScopeValue,
+  asCompatExpressionScopeValue,
+  unwrapCompatExpressionScopeValue,
 } from '../../../src/expression/factory-expression.js';
-import { remapMathjsSandboxEvaluateError } from '../../../src/errors/sandbox-errors.js';
+import { remapCompatSandboxEvaluateError } from '../../../src/errors/sandbox-errors.js';
 
 const math = create(all);
 
@@ -56,16 +56,16 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
   it('asMathjsExpressionScopeValue wraps arrow functions without mutating them', () => {
     const arrow = (x: number) => x + 1;
     expect((arrow as { prototype?: unknown }).prototype).toBeUndefined();
-    const wrapped = asMathjsExpressionScopeValue(arrow) as ((x: number) => number) & {
+    const wrapped = asCompatExpressionScopeValue(arrow) as ((x: number) => number) & {
       prototype?: { constructor?: unknown };
     };
     expect(wrapped).not.toBe(arrow);
     expect(wrapped.prototype?.constructor).toBe(wrapped);
     expect(wrapped(41)).toBe(42);
     expect((arrow as { prototype?: unknown }).prototype).toBeUndefined();
-    expect(asMathjsExpressionScopeValue(arrow)).toBe(wrapped);
-    expect(unwrapMathjsExpressionScopeValue(wrapped)).toBe(arrow);
-    expect(unwrapMathjsExpressionScopeValue(123)).toBe(123);
+    expect(asCompatExpressionScopeValue(arrow)).toBe(wrapped);
+    expect(unwrapCompatExpressionScopeValue(wrapped)).toBe(arrow);
+    expect(unwrapCompatExpressionScopeValue(123)).toBe(123);
   });
 
   /** The error of one evaluate call, as `Constructor: message`, or the value. */
@@ -131,19 +131,19 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
 
   it('remapMathjsSandboxEvaluateError maps index and subset errors and rethrows others', () => {
     expect(() =>
-      remapMathjsSandboxEvaluateError(
+      remapCompatSandboxEvaluateError(
         new Error('Index must be an integer (value: [object Object])')
       )
     ).toThrow('Array expected for index');
     expect(() =>
-      remapMathjsSandboxEvaluateError(
+      remapCompatSandboxEvaluateError(
         new TypeError(
           'Unexpected type of argument in function subset (expected: Index, actual: any)'
         )
       )
     ).toThrow(/actual: Object/);
-    expect(() => remapMathjsSandboxEvaluateError(new Error('other'))).toThrow('other');
-    expect(() => remapMathjsSandboxEvaluateError('non-error')).toThrow('non-error');
+    expect(() => remapCompatSandboxEvaluateError(new Error('other'))).toThrow('other');
+    expect(() => remapCompatSandboxEvaluateError('non-error')).toThrow('non-error');
   });
 
   it('compile supports both mathjs policy and safe policy', () => {

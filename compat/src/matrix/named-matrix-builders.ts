@@ -8,8 +8,8 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/f
 import { compatMatrixConstructors } from '../instance/instance-symbols.js';
 import { createCompatMatrixFromRows } from '../parity/parity-1785-surfaces.js';
 import {
-  installMathjsTypedErrors,
-  isMathjsIdentifierValue,
+  installCompatTypedErrors,
+  isCompatIdentifierValue,
   type TypedRegistryLike,
 } from '../errors/typed-errors.js';
 import { matrix } from '../factories/shims.js';
@@ -17,8 +17,8 @@ import { matrix } from '../factories/shims.js';
 function createVectorBuilder<T extends object>(name: string, native: T): CompatVectorBuilder & T;
 function createVectorBuilder(name: string, native: object): unknown {
   const typed = factory_compatBridge.createCompatTyped();
-  typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
-  installMathjsTypedErrors(typed as typeof typed & TypedRegistryLike);
+  typed.addTypes([{ name: 'identifier', test: isCompatIdentifierValue }], 'string');
+  installCompatTypedErrors(typed as typeof typed & TypedRegistryLike);
   // With mixed operands, MathJS converts the matrices to arrays.
   typed.clearConversions();
   typed.addConversion({

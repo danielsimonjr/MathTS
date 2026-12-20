@@ -2,7 +2,7 @@ import { nthRoots } from '@danielsimonjr/mathts-functions';
 import { BigNumber } from '../bignumber/bignumber.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { createTyped } from '../linear-algebra/typed.js';
-import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionClass } from '../fraction/fraction-class.js';
 import { CompatComplexBase, toCompatComplex } from './complex-prototype.js';
 import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { keepSurface } from '../parity/parity-g02.js';
@@ -21,7 +21,7 @@ export function withCompatComplexResults(fn: (...args: never[]) => unknown) {
  * array; a collection argument throws in both).
  */
 export type CompatNthRoots = ((
-  value: number | string | BigNumber | mathjsFractionClass | CoreComplex,
+  value: number | string | BigNumber | compatFractionClass | CoreComplex,
   root?: number
 ) => CoreComplex[]) &
   // typed-function metadata only: `Omit` drops the native call signatures, which
@@ -37,7 +37,7 @@ function createCompatNthRoots(): CompatNthRoots {
     BigNumber,
     Complex,
     DenseMatrix,
-    Fraction: mathjsFractionClass,
+    Fraction: compatFractionClass,
   }) as (name: string, signatures: Record<string, (...args: never[]) => unknown>) => CompatNthRoots;
   const native = withCompatComplexResults(nthRoots);
   function roots(value: CompatComplexBase, degree?: number) {

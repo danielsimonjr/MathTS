@@ -17,7 +17,7 @@ import {
   preserveZeroAddOrder,
 } from '@danielsimonjr/mathts-core/internal/decimal-fields';
 import { toCompatComplex } from '../complex/complex-prototype.js';
-import { isMathjsFraction, mathjsFractionClass } from '../fraction/fraction-class.js';
+import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 
@@ -996,17 +996,17 @@ export function compatDecimalResult(
       valueOf(): unknown;
     };
     if (f.numerator !== undefined && f.denominator !== undefined) {
-      return new mathjsFractionClass(f.numerator, f.denominator);
+      return new compatFractionClass(f.numerator, f.denominator);
     }
     const raw = f.valueOf();
     if (typeof raw === 'object' && raw !== null && 'n' in raw && 'd' in raw) {
       const p = raw as { n: bigint; d: bigint };
-      return new mathjsFractionClass(p.n, p.d);
+      return new compatFractionClass(p.n, p.d);
     }
     if (typeof raw === 'number' && Number.isInteger(raw)) {
-      return new mathjsFractionClass(BigInt(raw), 1n);
+      return new compatFractionClass(BigInt(raw), 1n);
     }
-    return new mathjsFractionClass((value as { toString(): string }).toString());
+    return new compatFractionClass((value as { toString(): string }).toString());
   }
   return value;
 }

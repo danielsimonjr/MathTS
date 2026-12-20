@@ -28,7 +28,7 @@ import {
 } from '../factories/native-factory-exports.js';
 
 /** Named set operations that use mathjs factory ordering. */
-export type MathjsFactorySetOps = Pick<
+export type CompatFactorySetOps = Pick<
   typeof mathFunctions,
   | 'setCartesian'
   | 'setDifference'
@@ -42,9 +42,9 @@ export type MathjsFactorySetOps = Pick<
   | 'setUnion'
 >;
 
-let cached: MathjsFactorySetOps | undefined;
+let cached: CompatFactorySetOps | undefined;
 
-function getFactorySetOps(): MathjsFactorySetOps {
+function getFactorySetOps(): CompatFactorySetOps {
   return (cached ??= createSelectedCompatInstance({
     setCartesianDependencies,
     setDifferenceDependencies,
@@ -56,7 +56,7 @@ function getFactorySetOps(): MathjsFactorySetOps {
     setSizeDependencies,
     setSymDifferenceDependencies,
     setUnionDependencies,
-  }) as MathjsFactorySetOps);
+  }) as CompatFactorySetOps);
 }
 
 const lazySetOperations = new WeakSet<Function>();
@@ -95,48 +95,48 @@ export function deferSetFunction<T extends (...args: never[]) => unknown>(build:
   return proxy;
 }
 
-function lazySetOperation<K extends keyof MathjsFactorySetOps>(name: K): MathjsFactorySetOps[K] {
+function lazySetOperation<K extends keyof CompatFactorySetOps>(name: K): CompatFactorySetOps[K] {
   const proxy = deferSetFunction(() => withNamedTypedErrors(getFactorySetOps()[name]));
   lazySetOperations.add(proxy);
   return proxy;
 }
 
 /** Cartesian product of two (multi)sets with mathjs `compareNatural` ordering. */
-export const namedSetCartesian: MathjsFactorySetOps['setCartesian'] =
+export const namedSetCartesian: CompatFactorySetOps['setCartesian'] =
   /* #__PURE__ */ lazySetOperation('setCartesian');
 
 /** Difference of two (multi)sets with mathjs `compareNatural` ordering. */
-export const namedSetDifference: MathjsFactorySetOps['setDifference'] =
+export const namedSetDifference: CompatFactorySetOps['setDifference'] =
   /* #__PURE__ */ lazySetOperation('setDifference');
 
 /** Distinct multiset elements with mathjs `compareNatural` ordering. */
-export const namedSetDistinct: MathjsFactorySetOps['setDistinct'] =
+export const namedSetDistinct: CompatFactorySetOps['setDistinct'] =
   /* #__PURE__ */ lazySetOperation('setDistinct');
 
 /** Intersection of two (multi)sets with mathjs `compareNatural` ordering. */
-export const namedSetIntersect: MathjsFactorySetOps['setIntersect'] =
+export const namedSetIntersect: CompatFactorySetOps['setIntersect'] =
   /* #__PURE__ */ lazySetOperation('setIntersect');
 
 /** Subset test using mathjs `compareNatural` equality. */
-export const namedSetIsSubset: MathjsFactorySetOps['setIsSubset'] =
+export const namedSetIsSubset: CompatFactorySetOps['setIsSubset'] =
   /* #__PURE__ */ lazySetOperation('setIsSubset');
 
 /** Element multiplicity using mathjs `compareNatural` equality. */
-export const namedSetMultiplicity: MathjsFactorySetOps['setMultiplicity'] =
+export const namedSetMultiplicity: CompatFactorySetOps['setMultiplicity'] =
   /* #__PURE__ */ lazySetOperation('setMultiplicity');
 
 /** Powerset of a (multi)set with mathjs `compareNatural` ordering. */
-export const namedSetPowerset: MathjsFactorySetOps['setPowerset'] =
+export const namedSetPowerset: CompatFactorySetOps['setPowerset'] =
   /* #__PURE__ */ lazySetOperation('setPowerset');
 
 /** Multiset size, with unique mode ordered by mathjs `compareNatural`. */
-export const namedSetSize: MathjsFactorySetOps['setSize'] =
+export const namedSetSize: CompatFactorySetOps['setSize'] =
   /* #__PURE__ */ lazySetOperation('setSize');
 
 /** Symmetric difference of two (multi)sets with mathjs `compareNatural` ordering. */
-export const namedSetSymDifference: MathjsFactorySetOps['setSymDifference'] =
+export const namedSetSymDifference: CompatFactorySetOps['setSymDifference'] =
   /* #__PURE__ */ lazySetOperation('setSymDifference');
 
 /** Union of two (multi)sets with mathjs `compareNatural` ordering. */
-export const namedSetUnion: MathjsFactorySetOps['setUnion'] =
+export const namedSetUnion: CompatFactorySetOps['setUnion'] =
   /* #__PURE__ */ lazySetOperation('setUnion');

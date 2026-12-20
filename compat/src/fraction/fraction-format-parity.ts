@@ -79,17 +79,17 @@ function fractionOptionsUseDecimal(options: unknown): boolean {
 }
 
 /** Decimal string via fraction.js — the same helper mathjs 15.3.0 uses internally. */
-export function mathjsFractionDecimalString(numerator: bigint, denominator: bigint): string {
+export function compatFractionDecimalString(numerator: bigint, denominator: bigint): string {
   return new Frac(numerator, denominator).toString();
 }
 
 /** Decimal `string()` output for any fraction-like value. */
-export function mathjsFractionDecimalStringFromValue(value: Fraction): string {
+export function compatFractionDecimalStringFromValue(value: Fraction): string {
   const js = value as Fraction & { n?: bigint; d?: bigint; s?: bigint };
   if (js.n !== undefined && js.d !== undefined) {
-    return mathjsFractionDecimalString((js.s ?? 1n) * js.n, js.d);
+    return compatFractionDecimalString((js.s ?? 1n) * js.n, js.d);
   }
-  return mathjsFractionDecimalString(value.numerator, value.denominator);
+  return compatFractionDecimalString(value.numerator, value.denominator);
 }
 
 type NativeFormat = (value: unknown, options?: unknown) => string;
@@ -398,7 +398,7 @@ type NativeString = (value: unknown) => unknown;
 
 function stringCompatValue(value: unknown, nativeString: NativeString): unknown {
   if (isCompatFraction(value)) {
-    return mathjsFractionDecimalStringFromValue(value);
+    return compatFractionDecimalStringFromValue(value);
   }
   if (Array.isArray(value)) {
     if (!arrayContainsFraction(value)) {

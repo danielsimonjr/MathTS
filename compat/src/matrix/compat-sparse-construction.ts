@@ -143,7 +143,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
   const constructOwned = (args: unknown[]) =>
     ownCompatMatrixResult(Reflect.construct(CompatSparse, args), named) as object;
   const sparseTarget = namedMatrixTarget(NativeSparseMatrix, true);
-  const mathjsSparseArgs = (args: unknown[]): unknown[] | undefined => {
+  const compatSparseArgs = (args: unknown[]): unknown[] | undefined => {
     const [data, datatype] = args;
     if (data === undefined || data === null || data === false) return [undefined, datatype];
     if (data instanceof NativeDenseMatrix) {
@@ -168,7 +168,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
   };
   const named: typeof NativeSparseMatrix = new Proxy<typeof NativeSparseMatrix>(sparseTarget, {
     construct(target, args: unknown[], newTarget) {
-      const prepared = mathjsSparseArgs(args);
+      const prepared = compatSparseArgs(args);
       if (prepared) {
         // A subclass keeps its own prototype. The named export's instances use
         // the owned result prototype pinned onto this constructor below.

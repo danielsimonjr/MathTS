@@ -27,7 +27,7 @@ import { withTypedSurface } from '../function-metadata.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { isNode } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { createMathjsSymbolicEqual } from '../parity/parity-1585.js';
+import { createCompatSymbolicEqual } from '../parity/parity-1585.js';
 
 type SymbolicFn = (...args: unknown[]) => unknown;
 
@@ -79,7 +79,7 @@ const INSTANCE_DEPENDENCIES = [
 ] as const;
 
 /** The identifier of mathjs: a letter, then letters and digits. */
-const MATHJS_IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
+const COMPAT_IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
 
 function isMatrixLike(value: unknown): value is {
   map(callback: (entry: unknown) => unknown): unknown;
@@ -173,7 +173,7 @@ export function createSymbolicAlgebra(source: SymbolicAlgebraSource): SymbolicAl
   // type error lists every type of the offending argument, and mathjs lists `identifier` there.
   (scope.typed as { _findType(name: string): { test: (value: unknown) => boolean } })._findType(
     'identifier'
-  ).test = (value) => MATHJS_IDENTIFIER.test(value as string);
+  ).test = (value) => COMPAT_IDENTIFIER.test(value as string);
   for (const name of INSTANCE_DEPENDENCIES) scope[name] = late(name);
   // The factories parse their own text with the native parser: the rule strings (about a hundred
   // per `simplify` call) and number literals. The parser of the instance also prepares each
@@ -216,8 +216,8 @@ export function createSymbolicAlgebra(source: SymbolicAlgebraSource): SymbolicAl
     scope as Scoped<typeof factories.createRuleEngineRationalize>
   ) as SymbolicFn;
   // mathjs compares by `simplify` alone: the native function also proves polynomial identities.
-  const symbolicEqual = createMathjsSymbolicEqual({
-    typed: scope.typed as Parameters<typeof createMathjsSymbolicEqual>[0]['typed'],
+  const symbolicEqual = createCompatSymbolicEqual({
+    typed: scope.typed as Parameters<typeof createCompatSymbolicEqual>[0]['typed'],
     simplify,
   }) as SymbolicFn;
 

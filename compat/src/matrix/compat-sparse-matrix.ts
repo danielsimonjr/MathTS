@@ -4,7 +4,7 @@
  */
 
 import { setFunctionMetadata } from '../function-metadata.js';
-import { toMathjsError } from '../errors/error-mapping.js';
+import { toCompatError } from '../errors/error-mapping.js';
 import { callbackTyped, typedElementCallback } from '../errors/matrix-callback-errors.js';
 import { DimensionError, isBigNumber } from '@danielsimonjr/mathts-core';
 import {
@@ -30,7 +30,7 @@ import {
 } from './compat-matrix-ownership.js';
 import { CompatComplexBase } from '../complex/complex-prototype.js';
 import { NEW_OPERATOR_MESSAGE } from '../instance/constructors-without-new.js';
-import { mathjsFractionClass } from '../fraction/fraction-class.js';
+import { compatFractionClass } from '../fraction/fraction-class.js';
 import {
   assertSparseCellStorable,
   assertSparseDataStorable,
@@ -153,7 +153,7 @@ function normalizeSparseArrayCells(data: unknown[], datatype?: string): unknown[
 function convertSparseValue(value: unknown, datatype: string | undefined): unknown {
   if (!datatype) return value;
   if (datatype === 'number' && isBigNumber(value)) return value.toNumber();
-  if (datatype === 'Fraction') return new mathjsFractionClass(value as number);
+  if (datatype === 'Fraction') return new compatFractionClass(value as number);
   if (datatype === 'BigNumber') return compatDecimalResult(value);
   if (datatype === 'bigint') return typeof value === 'bigint' ? value : BigInt(value as number);
   try {
@@ -334,7 +334,7 @@ function patchCompatSparseMatrixPrototype(
       validateIndex(j, this._size[1]);
       return getSparseCell(this, index);
     } catch (error) {
-      throw toMathjsError(error);
+      throw toCompatError(error);
     }
   };
 
@@ -631,7 +631,7 @@ export function wrapCompatSparseMatrixClass(
 ): SparseConstructable {
   const helpers: SparseHelpers = {
     bignumber,
-    fraction: (value) => new mathjsFractionClass(value as number),
+    fraction: (value) => new compatFractionClass(value as number),
   };
   const Guarded = ownMatrixStatics(NativeSparse);
   let wrapperProto!: object;

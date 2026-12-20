@@ -18,7 +18,7 @@ export type MathjsFraction = InstanceType<typeof FractionJS> & {
 };
 
 /** Constructor for mathjs-shaped fraction.js values (`fromJSON`, installed prototype). */
-export type MathjsFractionConstructor = {
+export type CompatFractionConstructor = {
   new (...args: ConstructorParameters<typeof FractionJS>): MathjsFraction;
   new (json: { n: string | number | bigint; d: string | number | bigint }): MathjsFraction;
   fromJSON(json: { n: string | number | bigint; d: string | number | bigint }): MathjsFraction;
@@ -29,9 +29,9 @@ const proto = FractionJS.prototype as MathjsFraction;
 let installed = false;
 
 /** Install mathjs 15.3.0 prototype tags on the bundled fraction.js class (idempotent). */
-export function installMathjsFractionClass(): MathjsFractionConstructor {
+export function installCompatFractionClass(): CompatFractionConstructor {
   if (installed) {
-    return FractionJS as MathjsFractionConstructor;
+    return FractionJS as CompatFractionConstructor;
   }
   installed = true;
 
@@ -71,13 +71,13 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
       } catch {
         const core = y as { numerator?: bigint; denominator?: bigint };
         if (core.numerator !== undefined && core.denominator !== undefined) {
-          return this.compare(new mathjsFractionClass(core.numerator, core.denominator)) === 0;
+          return this.compare(new compatFractionClass(core.numerator, core.denominator)) === 0;
         }
         return false;
       }
     },
   });
-  const FractionClass = FractionJS as MathjsFractionConstructor;
+  const FractionClass = FractionJS as CompatFractionConstructor;
   FractionClass.fromJSON = function (json: {
     n: string | number | bigint;
     d: string | number | bigint;
@@ -89,12 +89,12 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
 }
 
 /** The fraction.js constructor after mathjs metadata is installed. */
-export type mathjsFractionClass = InstanceType<typeof FractionJS>;
-export const mathjsFractionClass = installMathjsFractionClass();
+export type compatFractionClass = InstanceType<typeof FractionJS>;
+export const compatFractionClass = installCompatFractionClass();
 
 /** True for mathjs-tagged fraction.js instances from this bundle. */
 export function isMathjsFraction(value: unknown): value is MathjsFraction {
-  if (value instanceof mathjsFractionClass) {
+  if (value instanceof compatFractionClass) {
     return true;
   }
   if (typeof value !== 'object' || value === null) {

@@ -12,7 +12,7 @@ import type { BigNumber, Complex, TypedFunction, UnitInstance } from '@danielsim
 import type { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
 import type { CollectionMatrix, MathArray, MathNumericType } from './collection-types.js';
 import type { MathjsFraction } from '../fraction/fraction-class.js';
-import type { MathjsComplexValue } from '../complex/complex-class.js';
+import type { CompatComplexValue } from '../complex/complex-class.js';
 import type {
   BridgeMatrix,
   PublicAbs,
@@ -129,11 +129,11 @@ export type CompatDotMultiply = ElementwiseProductQuotient & typeof dotMultiply;
 export type CompatDotDivide = ElementwiseProductQuotient & typeof dotDivide;
 /** `dotPow`: a negative base with a fractional exponent is Complex in both runtimes (`dotPow(-8, 1/3)`). */
 export type CompatDotPow = ((left: number, right: number) => number | Complex) &
-  ((left: MathjsComplexValue, right: number | MathjsComplexValue) => MathjsComplexValue) &
+  ((left: CompatComplexValue, right: number | CompatComplexValue) => CompatComplexValue) &
   ElementwiseCollections<number | Complex> &
   typeof dotPow;
 /** `sqrt`. */
-export type CompatSqrt = ((value: CompatBigNumber) => CompatBigNumber | MathjsComplexValue) &
+export type CompatSqrt = ((value: CompatBigNumber) => CompatBigNumber | CompatComplexValue) &
   ((value: BigNumber) => BigNumber | Complex) &
   PublicSqrt;
 /** `abs`: a Fraction or BigNumber keeps its type. */
@@ -243,7 +243,7 @@ export type CompatPolynomialRoot = ((
   linearCoeff: number | Complex,
   quadraticCoeff?: number | Complex,
   cubicCoeff?: number | Complex
-) => (number | MathjsComplexValue)[]) &
+) => (number | CompatComplexValue)[]) &
   typeof polynomialRoot;
 
 type RoundingCollection = readonly unknown[] | BridgeMatrix;

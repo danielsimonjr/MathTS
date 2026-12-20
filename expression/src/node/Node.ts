@@ -16,7 +16,7 @@ import { escapeMathML } from './serialization/mathml.js';
 import { keywords } from '../parsing/keywords.js';
 import { deepStrictEqual, createMap } from '@danielsimonjr/mathts-core/internal';
 import { factory } from '../factory/factory.js';
-import { markMathjsPolicyNode } from '../sandbox/customs.js';
+import { markCompatPolicyNode } from '../sandbox/customs.js';
 import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
 
 // Type definitions
@@ -519,7 +519,7 @@ export const createNode = /* #__PURE__ */ factory(
       }
     }
 
-    if (supplied?.compatSyntax === true) markMathjsPolicyNode(Node);
+    if (supplied?.compatSyntax === true) markCompatPolicyNode(Node);
     return Node;
   },
   { isClass: true, isNode: true },

@@ -15,7 +15,7 @@ import { signatureComparator } from '../errors/typed-errors.js';
  * `quantileSeq(array, 'a', 0)` converts it to a number.
  *
  * The typed-function of MathTS orders the signatures with another comparator, so the two
- * pick other conversions there. {@link withMathjsDispatchOrder} builds the sorted list
+ * pick other conversions there. {@link withCompatDispatchOrder} builds the sorted list
  * of 4.2.1 from the types and conversions of the registry, with the same input order and
  * the same comparator, and sorts it with the engine's own sort, as mathjs does. A call
  * that needs a conversion is converted as 4.2.1 converts it; every call then goes to the
@@ -190,7 +190,7 @@ const compareSignatures = signatureComparator<ParamType, Param>(
  * with the first of each name kept (as 4.2.1 removes duplicates after the sort).
  * Exported for the test that compares it with the order of the real mathjs function.
  */
-export function mathjsSignatureOrder(
+export function compatSignatureOrder(
   registry: DispatchRegistry,
   signatures: readonly string[]
 ): SplitSignature[] {
@@ -220,7 +220,7 @@ export function mathjsSignatureOrder(
  * @returns The typed function of the registry, wrapped: a call that 4.2.1 converts has
  *   its arguments converted first, so the typed function then matches them exactly.
  */
-export function withMathjsDispatchOrder(
+export function withCompatDispatchOrder(
   typed: ((name: string, signatures: Record<string, (...args: never[]) => unknown>) => Fn) &
     DispatchRegistry,
   name: string,
@@ -229,7 +229,7 @@ export function withMathjsDispatchOrder(
   const base = typed(name, signatures);
   let order: SplitSignature[] | undefined;
   const call: Fn = (...args) => {
-    order ??= mathjsSignatureOrder(typed, Object.keys(signatures));
+    order ??= compatSignatureOrder(typed, Object.keys(signatures));
     const match = order.find(
       (s) => s.params.length === args.length && s.params.every((p, i) => p.types[0]?.test(args[i]))
     );

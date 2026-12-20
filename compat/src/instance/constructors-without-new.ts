@@ -90,7 +90,7 @@ export function namedMatrixTarget<T extends abstract new (...args: never[]) => o
 }
 
 /** Expose MathJS arity without changing the native function or its dispatch. */
-export function withMathjsArity<T extends CompatClass>(target: T): T {
+export function withCompatArity<T extends CompatClass>(target: T): T {
   return new Proxy<T>(target, {
     get: getArityProperty,
     getOwnPropertyDescriptor: arityDescriptor,
