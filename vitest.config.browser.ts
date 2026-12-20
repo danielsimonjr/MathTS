@@ -62,7 +62,14 @@ export default defineConfig({
                 // Route WebGPU at the lavapipe software Vulkan ICD that ci.yml
                 // installs; without these the runner has no adapter at all.
                 '--enable-features=Vulkan',
-                '--use-angle=vulkan',
+                // WebGL2 needs a different ANGLE backend from WebGPU. With
+                // --use-angle=vulkan, ANGLE picks the lavapipe ICD that ci.yml installs,
+                // and lavapipe's headless Vulkan lacks the surface extensions ANGLE
+                // requires, so every WebGL2 context fails (getContext returns null).
+                // SwiftShader gives WebGL2 with EXT_color_buffer_float; WebGPU still
+                // gets its adapter through --enable-features=Vulkan.
+                '--use-angle=swiftshader',
+                '--enable-unsafe-swiftshader',
                 '--use-gl=angle',
                 // GitHub runners: no sandbox, and /dev/shm is too small for Chrome.
                 '--no-sandbox',
