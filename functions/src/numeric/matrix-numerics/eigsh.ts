@@ -120,14 +120,11 @@ function startVector(n: number): number[] {
 }
 
 /** Lanczos tridiagonalization with full reorthogonalization. */
-function lanczos(
-  matvec: (x: number[]) => number[],
-  n: number,
-  m: number
-): { V: number[][]; alphas: number[]; betas: number[] } {
+function lanczos(matvec: (x: number[]) => number[], n: number, m: number): LanczosResult {
   const V: number[][] = [startVector(n)];
   const alphas: number[] = [];
   const betas: number[] = [];
+  let betaNext = 0; // beta after the last computed step (0 on invariant-subspace breakdown)
 
   for (let j = 0; j < m; j++) {
     const vj = V[j];
@@ -148,12 +145,13 @@ function lanczos(
     }
 
     const beta = norm2(w);
+    betaNext = beta < 1e-13 ? 0 : beta;
     if (j === m - 1 || beta < 1e-13) break; // done, or lucky breakdown (invariant subspace found)
     betas.push(beta);
     V.push(scale(1 / beta, w));
   }
 
-  return { V, alphas, betas };
+  return { V, alphas, betas, betaNext };
 }
 
 /**
@@ -221,6 +219,62 @@ function jacobiEigenSymmetric(
   return { values, vectors: v };
 }
 
+type LanczosResult = { V: number[][]; alphas: number[]; betas: number[]; betaNext: number };
+
+type ProjectionSolution = {
+  size: number;
+  order: Array<{ value: number; index: number }>;
+  vectors: number[][];
+};
+
+/** Diagonalize the tridiagonal Lanczos projection; null when fewer than k Ritz values exist. */
+function solveProjection(
+  result: LanczosResult,
+  tol: number,
+  which: 'LM' | 'SM',
+  k: number
+): ProjectionSolution | null {
+  const { alphas, betas } = result;
+  const size = alphas.length;
+  if (k > size) return null;
+  const T: number[][] = Array.from({ length: size }, () => new Array<number>(size).fill(0));
+  for (let i = 0; i < size; i++) {
+    T[i][i] = alphas[i];
+    if (i + 1 < size) {
+      T[i][i + 1] = betas[i];
+      T[i + 1][i] = betas[i];
+    }
+  }
+  const { values, vectors } = jacobiEigenSymmetric(T, tol);
+  const order = values
+    .map((value, index) => ({ value, index }))
+    .sort((a1, b1) => (which === 'LM' ? b1.value - a1.value : a1.value - b1.value));
+  return { size, order, vectors };
+}
+
+/**
+ * True when every selected Ritz pair `(theta, x)` satisfies
+ * `||A x - theta x|| <= tol * max(1, |theta|)`, unless the Lanczos iteration
+ * stopped at an invariant subspace (then the Ritz pairs are exact).
+ */
+function residualsConverged(
+  result: LanczosResult,
+  solved: ProjectionSolution,
+  tol: number,
+  k: number
+): boolean {
+  // betas of intermediate steps are not needed for the residual identity.
+  const { size, order, vectors } = solved;
+  const betaLast = result.betaNext;
+  if (betaLast === 0) return true; // lucky breakdown: invariant subspace
+  for (const { value, index } of order.slice(0, k)) {
+    // Lanczos residual identity: ||A x - theta x|| = |beta_m| * |s_m|.
+    const residual = Math.abs(betaLast * vectors[size - 1][index]);
+    if (residual > tol * Math.max(1, Math.abs(value))) return false;
+  }
+  return true;
+}
+
 /**
  * `eigsh` — the `k` largest or smallest eigenpairs of a **symmetric** matrix
  * via the Lanczos iteration, for problems too large for the dense `eigs`.
@@ -250,31 +304,32 @@ function eigshValue(a: EigshOperatorInput, k = 1, opts?: EigshOptions): EigshRes
   }
 
   const tol = opts?.tol ?? 1e-10;
-  const m = Math.min(opts?.maxIter ?? Math.max(2 * k + 20, 20), n);
-
-  const { V, alphas, betas } = lanczos(matvec, n, m);
-  const size = alphas.length;
-  if (k > size) {
+  // Grow the Lanczos basis until the k selected Ritz pairs meet the residual
+  // tolerance, or the basis spans the whole space (#1601). `maxIter` caps the
+  // basis size; by default the cap is n.
+  const mStart = Math.min(Math.max(2 * k + 20, 20), n);
+  const mCap = Math.min(opts?.maxIter ?? n, n);
+  let m = Math.min(mStart, mCap);
+  let lanczosResult = lanczos(matvec, n, m);
+  let solved = solveProjection(lanczosResult, tol, which, k);
+  while (
+    solved !== null &&
+    lanczosResult.alphas.length < n &&
+    m < mCap &&
+    !residualsConverged(lanczosResult, solved, tol, k)
+  ) {
+    m = Math.min(mCap, Math.max(m + 1, Math.ceil(m * 1.5)));
+    lanczosResult = lanczos(matvec, n, m);
+    solved = solveProjection(lanczosResult, tol, which, k);
+  }
+  const { V } = lanczosResult;
+  if (solved === null) {
     throw new Error(
-      `eigsh: Lanczos basis collapsed to ${size} vectors (invariant subspace) before ${k} eigenpairs could be extracted`
+      `eigsh: Lanczos basis collapsed to ${lanczosResult.alphas.length} vectors (invariant subspace) before ${k} eigenpairs could be extracted`
     );
   }
 
-  // Build the small dense tridiagonal projection T (diag = alphas, off-diag = betas).
-  const T: number[][] = Array.from({ length: size }, () => new Array<number>(size).fill(0));
-  for (let i = 0; i < size; i++) {
-    T[i][i] = alphas[i];
-    if (i + 1 < size) {
-      T[i][i + 1] = betas[i];
-      T[i + 1][i] = betas[i];
-    }
-  }
-
-  const { values, vectors } = jacobiEigenSymmetric(T, tol);
-
-  const order = values
-    .map((value, index) => ({ value, index }))
-    .sort((a1, b1) => (which === 'LM' ? b1.value - a1.value : a1.value - b1.value));
+  const { size, order, vectors } = solved!;
 
   const eigenvalues = order.slice(0, k).map((o) => o.value);
   const eigenvectors: number[][] = Array.from({ length: n }, () => new Array<number>(k).fill(0));

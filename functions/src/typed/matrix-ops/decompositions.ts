@@ -17,7 +17,7 @@ import {
   multiplyRows as matMul,
   assertSquare,
 } from './helpers.js';
-import { matrixRank, rowReduce } from './polynomial-rank.js';
+import { matrixRank } from './polynomial-rank.js';
 
 type f64 = number;
 type i32 = number;
@@ -341,188 +341,131 @@ function matrixRankInternal(A: number[][], tol: f64): i32 {
   return matrixRank(A, tol);
 }
 
-/** Build Jordan blocks for a repeated eigenvalue. */
+/**
+ * Build the Jordan chains of a repeated real eigenvalue (#1601).
+ *
+ * Let `N = A - lambda*I` and `d_k = dim ker N^k`. The number of blocks of size at
+ * least k is `d_k - d_(k-1)`. Chains are built from the longest blocks down: at
+ * level k, the chain tops are vectors in `ker N^k` that are independent of
+ * `ker N^(k-1)` together with the images `N v` of the tops already chosen at
+ * higher levels. Each top `v` gives the chain `N^(k-1) v, ..., N v, v`, ordered so
+ * that the eigenvector comes first and `A p_(j+1) = lambda p_(j+1) + p_j`.
+ */
 function buildJordanBlocks(
   A: number[][],
   lambda: f64,
   algebraicMult: i32,
-  geoMult: i32,
+  _geoMult: i32,
   n: i32,
   tol: f64
 ): Array<{ size: i32; vectors: number[][] }> {
-  // Compute null spaces of (A - lambda*I)^k for increasing k
-  const AminusLI = cloneMatrix(A);
-  for (let i = 0; i < n; i++) AminusLI[i][i] -= lambda;
+  const N = cloneMatrix(A);
+  for (let i = 0; i < n; i++) N[i][i] -= lambda;
 
-  const nullDims: i32[] = [];
-  let power = eye(n);
-  for (let k = 1; k <= algebraicMult; k++) {
-    power = matMul(power, AminusLI);
-    const nullDim = n - matrixRankInternal(power, tol);
-    nullDims.push(nullDim);
-    if (nullDim >= algebraicMult) break;
+  const powers: number[][][] = [eye(n)];
+  const dims: number[] = [0];
+  const kernels: number[][][] = [[]];
+  for (let k = 1; k <= algebraicMult + 1; k++) {
+    powers.push(matMul(powers[k - 1], N));
+    const basis = nullSpaceBasis(powers[k], n);
+    kernels.push(basis);
+    dims.push(basis.length);
+    if (basis.length >= algebraicMult && k > 1 && dims[k] === dims[k - 1]) break;
   }
+  let m = 1;
+  while (m < dims.length - 1 && dims[m] < algebraicMult) m++;
 
-  // Determine block sizes from null space dimensions
-  // nullDims[k-1] = sum of min(blockSize, k) across all blocks
-  const blockSizes: i32[] = [];
-  const numBlocks = geoMult;
-
-  if (numBlocks === 1) {
-    // Single Jordan block of size algebraicMult
-    blockSizes.push(algebraicMult);
-  } else {
-    // Distribute: use differences of null space dimensions
-    // Number of blocks of size >= k is nullDims[k] - nullDims[k-1]
-    const sizes: i32[] = [];
-    for (let k = 0; k < nullDims.length; k++) {
-      const prevDim = k === 0 ? 0 : nullDims[k - 1];
-      const newVectors = nullDims[k] - prevDim;
-      for (let j = 0; j < newVectors; j++) {
-        sizes.push(k + 1);
-      }
-    }
-    // Take the correct number of blocks
-    sizes.sort((a, b) => b - a);
-    let remaining = algebraicMult;
-    for (const s of sizes) {
-      if (remaining <= 0) break;
-      const size = Math.min(s, remaining);
-      blockSizes.push(size);
-      remaining -= size;
-    }
-    // Fill remaining if needed
-    while (remaining > 0) {
-      blockSizes.push(1);
-      remaining--;
-    }
-  }
-
-  // For each block, compute generalized eigenvectors
   const blocks: Array<{ size: i32; vectors: number[][] }> = [];
-  for (const size of blockSizes) {
-    const vecs: number[][] = [];
-    // Start with a kernel vector
-    const kernel = findKernelVector(AminusLI, n, tol);
-    vecs.push(kernel);
-
-    // Chain: solve (A - lambda*I) * v_{k+1} = v_k
-    for (let k = 1; k < size; k++) {
-      const v = solveApprox(AminusLI, vecs[k - 1], n);
-      vecs.push(v);
+  // Tops chosen at levels above the current one, mapped down by powers of N.
+  let higherTops: Array<{ level: number; top: number[] }> = [];
+  for (let k = m; k >= 1; k--) {
+    const span: number[][] = [...kernels[k - 1]];
+    for (const h of higherTops) span.push(applyPower(N, h.top, h.level - k));
+    const independent = extendIndependent(span, kernels[k], n, tol);
+    const newTops: Array<{ level: number; top: number[] }> = [];
+    for (const top of independent) {
+      const chain: number[][] = [];
+      for (let j = k - 1; j >= 0; j--) chain.push(applyPower(N, top, j));
+      blocks.push({ size: k, vectors: chain });
+      newTops.push({ level: k, top });
     }
-
-    // Reverse so the eigenvector comes first
-    vecs.reverse();
-    blocks.push({ size, vectors: vecs });
+    higherTops = [...higherTops, ...newTops];
   }
-
   return blocks;
 }
 
-/** Find a vector in the kernel of A. */
-function findKernelVector(A: number[][], n: i32, tol: f64): number[] {
-  const rref = rowReduce(A, tol);
-
-  // Find free columns (those without a pivot)
-  const pivotCols = new Set<i32>();
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      if (Math.abs(rref[i][j]) > tol) {
-        pivotCols.add(j);
-        break;
-      }
-    }
+/** Apply `M` to `v`, `times` times. */
+function applyPower(M: number[][], v: number[], times: number): number[] {
+  let out = v.slice();
+  for (let t = 0; t < times; t++) {
+    out = M.map((row) => row.reduce((s, x, j) => s + x * out[j], 0));
   }
-
-  // First free column
-  let freeCol = -1;
-  for (let j = 0; j < n; j++) {
-    if (!pivotCols.has(j)) {
-      freeCol = j;
-      break;
-    }
-  }
-
-  if (freeCol === -1) {
-    // Fallback: return last column or unit vector
-    const v = new Array(n).fill(0);
-    v[n - 1] = 1;
-    return v;
-  }
-
-  // Construct kernel vector from RREF
-  const v = new Array(n).fill(0);
-  v[freeCol] = 1;
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      if (Math.abs(rref[i][j]) > tol) {
-        // This is the pivot column for row i
-        v[j] = -rref[i][freeCol];
-        break;
-      }
-    }
-  }
-
-  // Normalize
-  let norm = 0;
-  for (let i = 0; i < n; i++) norm += v[i] * v[i];
-  norm = Math.sqrt(norm);
-  if (norm > 1e-15) {
-    for (let i = 0; i < n; i++) v[i] /= norm;
-  }
-
-  return v;
+  return out;
 }
 
-/** Least-squares approximate solve for A*x = b. */
-function solveApprox(A: number[][], b: number[], n: i32): number[] {
-  // Solve via A^T * A * x = A^T * b (normal equations)
-  const At = transpose(A);
-  const AtA = matMul(At, A);
-  const Atb: number[] = new Array(n).fill(0);
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      Atb[i] += At[i][j] * b[j];
+/** Basis of the null space of the n x n matrix `M`, via reduced row echelon form. */
+function nullSpaceBasis(M: number[][], n: number): number[][] {
+  const R = M.map((row) => row.slice());
+  const scale = Math.max(1, ...M.flat().map((x) => Math.abs(x)));
+  const eps = 1e-10 * scale;
+  const pivotCols: number[] = [];
+  let row = 0;
+  for (let col = 0; col < n && row < n; col++) {
+    let best = row;
+    for (let r = row + 1; r < n; r++) if (Math.abs(R[r][col]) > Math.abs(R[best][col])) best = r;
+    if (Math.abs(R[best][col]) <= eps) continue;
+    [R[row], R[best]] = [R[best], R[row]];
+    const p = R[row][col];
+    for (let c = 0; c < n; c++) R[row][c] /= p;
+    for (let r = 0; r < n; r++) {
+      if (r === row) continue;
+      const f = R[r][col];
+      if (f !== 0) for (let c = 0; c < n; c++) R[r][c] -= f * R[row][c];
     }
+    pivotCols.push(col);
+    row++;
   }
-
-  // Regularize to avoid singularity
-  for (let i = 0; i < n; i++) {
-    AtA[i][i] += 1e-12;
+  const basis: number[][] = [];
+  for (let free = 0; free < n; free++) {
+    if (pivotCols.includes(free)) continue;
+    const v = new Array<number>(n).fill(0);
+    v[free] = 1;
+    pivotCols.forEach((pc, r) => {
+      v[pc] = -R[r][free];
+    });
+    basis.push(v);
   }
+  return basis;
+}
 
-  // Solve via Gauss-Jordan
-  const M = AtA.map((row, i) => [...row, Atb[i]]);
-  for (let col = 0; col < n; col++) {
-    let maxRow = col;
-    let maxVal = Math.abs(M[col][col]);
-    for (let row = col + 1; row < n; row++) {
-      if (Math.abs(M[row][col]) > maxVal) {
-        maxVal = Math.abs(M[row][col]);
-        maxRow = row;
+/**
+ * Vectors from `candidates` that extend `span` to an independent set; returns only
+ * the newly added vectors. Independence is tested with modified Gram-Schmidt.
+ */
+function extendIndependent(
+  span: number[][],
+  candidates: number[][],
+  n: number,
+  _tol: number
+): number[][] {
+  const ortho: number[][] = [];
+  const addIfIndependent = (v: number[], keep: boolean): boolean => {
+    let w = v.slice();
+    const norm0 = Math.hypot(...w);
+    for (let pass = 0; pass < 2; pass++) {
+      for (const q of ortho) {
+        const d = q.reduce((s, x, i) => s + x * w[i], 0);
+        w = w.map((x, i) => x - d * q[i]);
       }
     }
-    if (maxRow !== col) [M[col], M[maxRow]] = [M[maxRow], M[col]];
-    const scale = M[col][col];
-    if (Math.abs(scale) < 1e-30) continue;
-    for (let j = 0; j <= n; j++) M[col][j] /= scale;
-    for (let row = 0; row < n; row++) {
-      if (row === col) continue;
-      const factor = M[row][col];
-      for (let j = 0; j <= n; j++) M[row][j] -= factor * M[col][j];
-    }
-  }
-
-  const x = M.map((row) => row[n]);
-
-  // Normalize
-  let norm = 0;
-  for (let i = 0; i < n; i++) norm += x[i] * x[i];
-  norm = Math.sqrt(norm);
-  if (norm > 1e-15) {
-    for (let i = 0; i < n; i++) x[i] /= norm;
-  }
-
-  return x;
+    const norm = Math.hypot(...w);
+    if (norm <= 1e-9 * Math.max(norm0, 1e-300) || norm0 === 0) return false;
+    ortho.push(w.map((x) => x / norm));
+    return keep;
+  };
+  for (const v of span) addIfIndependent(v, false);
+  const added: number[][] = [];
+  for (const v of candidates) if (addIfIndependent(v, true)) added.push(v);
+  void n;
+  return added;
 }
