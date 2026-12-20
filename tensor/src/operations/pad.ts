@@ -1,13 +1,21 @@
 /**
  * pad — pad each axis by [before, after] amounts.
  *
- * Three modes are supported, mirroring NumPy's `np.pad`:
+ * Five modes are supported, mirroring NumPy's `np.pad`:
  *
  * - `'constant'` (default): Fill padded cells with `constantValue` (default 0).
  * - `'edge'`:    Repeat the boundary element along each padded slice.
  * - `'reflect'`: Mirror the data across the boundary, excluding the boundary
  *                element itself. Requires that each padding amount is strictly
- *                less than the corresponding axis size.
+ *                less than the corresponding axis size (a deliberate restriction:
+ *                NumPy also allows repeated reflection for larger widths).
+ * - `'wrap'`:    Periodic extension: [1,2,3] padded [2,2] -> [2,3,1,2,3,1,2].
+ *                Pad widths may exceed the axis size (the pattern repeats).
+ * - `'symmetric'`: Mirror including the boundary element: [1,2,3] padded
+ *                [2,2] -> [2,1,1,2,3,3,2]. Pad widths may exceed the axis size.
+ *
+ * An unknown mode throws. A zero-size axis can only be padded in `'constant'`
+ * mode (as in NumPy); other modes throw when that axis has a nonzero pad.
  *
  * Axis-label semantics: output rank equals input rank and axis identities do
  * not change (padding is just extension, not transformation). All axis labels
@@ -17,6 +25,11 @@
 import { Tensor } from '../Tensor.js';
 import { Index } from '../named-index.js';
 
+/** Supported padding modes. */
+export type PadMode = 'constant' | 'edge' | 'reflect' | 'wrap' | 'symmetric';
+
+const PAD_MODES: readonly PadMode[] = ['constant', 'edge', 'reflect', 'wrap', 'symmetric'];
+
 /** Configures the padding mode and the constant fill value for `pad`. */
 export interface PadOptions {
   /**
@@ -24,8 +37,10 @@ export interface PadOptions {
    * - `'constant'` (default): fill with `constantValue`.
    * - `'edge'`:    repeat boundary element.
    * - `'reflect'`: mirror across boundary, excluding boundary itself.
+   * - `'wrap'`:    periodic extension.
+   * - `'symmetric'`: mirror across boundary, including boundary itself.
    */
-  mode?: 'constant' | 'edge' | 'reflect';
+  mode?: PadMode;
   /** Value used when `mode === 'constant'`. Default `0`. */
   constantValue?: number;
 }
@@ -40,7 +55,8 @@ export interface PadOptions {
  * @returns A new `Tensor` with `shape[k] = t.shape[k] + before_k + after_k`
  *          and axis labels preserved from `t`.
  *
- * @throws {Error}      If `padWidths.length !== t.shape.length`, any pad
+ * @throws {Error}      If `mode` is unknown, a non-constant mode pads a
+ *                      zero-size axis, `padWidths.length !== t.shape.length`, any pad
  *                      value is negative, or `mode === 'reflect'` is used
  *                      with a pad amount >= the corresponding axis size.
  *
@@ -60,6 +76,10 @@ export function pad(
   const mode = opts?.mode ?? 'constant';
   const fillValue = opts?.constantValue ?? 0;
 
+  if (!PAD_MODES.includes(mode)) {
+    throw new Error(`pad: unknown mode '${String(mode)}'; expected one of ${PAD_MODES.join(', ')}`);
+  }
+
   // Validate padWidths.
   if (padWidths.length !== rank) {
     throw new Error(`pad: padWidths length ${padWidths.length} does not match tensor rank ${rank}`);
@@ -72,9 +92,14 @@ export function pad(
     if (!Number.isInteger(after) || after < 0) {
       throw new Error(`pad: padWidths[${k}][1] must be a non-negative integer, got ${after}`);
     }
+    const dim = t.shape[k];
+    if (dim === 0 && mode !== 'constant' && (before > 0 || after > 0)) {
+      throw new Error(
+        `pad: cannot extend empty axis ${k} using mode '${mode}'; only 'constant' supports zero-size axes`
+      );
+    }
     if (mode === 'reflect') {
-      const dim = t.shape[k];
-      if (before >= dim || after >= dim) {
+      if ((before > 0 && before >= dim) || (after > 0 && after >= dim)) {
         throw new Error(
           `pad: reflect mode requires pad amounts < axis size; ` +
             `axis ${k} has size ${dim} but pad is [${before}, ${after}]`
@@ -119,36 +144,28 @@ export function pad(
 
       let iIdx: number;
 
-      if (oIdx < before) {
-        // In the "before" pad region.
-        if (mode === 'constant') {
-          inBounds = false;
-          break;
-        } else if (mode === 'edge') {
-          iIdx = 0;
-        } else {
-          // reflect: mirror distance from boundary (offset from 0 in input coords)
-          // oIdx is in [0, before), map to (before - oIdx) in input coords.
-          iIdx = before - oIdx; // = 1, 2, ..., before
-        }
-      } else if (oIdx >= before + dim) {
-        // In the "after" pad region.
-        if (mode === 'constant') {
-          inBounds = false;
-          break;
-        } else if (mode === 'edge') {
-          iIdx = dim - 1;
-        } else {
-          // reflect: distance past the last element (0-based from end of input)
-          // oIdx - (before + dim) = 0, 1, 2, ...  → reflect to dim-2, dim-3, ...
-          const dist = oIdx - (before + dim - 1); // 1, 2, ...
-          iIdx = dim - 1 - dist;
-        }
-      } else {
+      if (oIdx >= before && oIdx < before + dim) {
         // Interior: direct mapping.
         iIdx = oIdx - before;
+      } else if (mode === 'constant') {
+        inBounds = false;
+        break;
+      } else if (mode === 'edge') {
+        iIdx = oIdx < before ? 0 : dim - 1;
+      } else if (mode === 'wrap') {
+        // Periodic extension with period dim.
+        iIdx = (((oIdx - before) % dim) + dim) % dim;
+      } else if (mode === 'symmetric') {
+        // Mirror including the boundary element; period 2*dim.
+        const period = 2 * dim;
+        const r = (((oIdx - before) % period) + period) % period;
+        iIdx = r < dim ? r : period - 1 - r;
+      } else {
+        // reflect: mirror excluding the boundary element. Pad widths are
+        // validated to be < dim, so a single reflection suffices (dim >= 2
+        // whenever a pad region is non-empty).
+        iIdx = oIdx < before ? before - oIdx : 2 * (dim - 1) + before - oIdx;
       }
-
       flatIn += iIdx * inStrides[k];
     }
 
