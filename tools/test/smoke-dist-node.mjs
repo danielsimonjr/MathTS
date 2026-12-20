@@ -64,12 +64,14 @@ const CHECKS = {
   linalg: (m) => assert(Math.abs(m.normFro([[3, 4]]) - 5) < 1e-12, 'normFro([[3,4]]) === 5'),
   arithmetic: (m) => assert(m.gcd(12, 18) === 6, 'gcd(12, 18) === 6'),
   trigonometry: (m) => assert(Math.abs(m.sin(Math.PI / 2) - 1) < 1e-12, 'sin(pi/2) === 1'),
-  'packages/statistics-kernels': (m) => {
-    assert(typeof m.createMean === 'function', 'createMean is a function');
-    assert(m.describe([1, 2, 3, 4]).mean === 2.5, 'describe([1,2,3,4]).mean === 2.5');
-  },
   geometry: (m) => assert(m.distance2D([0, 0], [3, 4]) === 5, 'distance2D'),
-  statistics: (m) => assert(m.mean([1, 2, 3, 4]) === 2.5, 'mean([1,2,3,4]) === 2.5'),
+  statistics: async (m) => {
+    assert(m.mean([1, 2, 3, 4]) === 2.5, 'mean([1,2,3,4]) === 2.5');
+    // The `./kernels` subpath holds the native statistics kernels (formerly statistics-kernels).
+    const k = await import('@danielsimonjr/mathts-statistics/kernels');
+    assert(typeof k.createMean === 'function', 'kernels createMean is a function');
+    assert(k.describe([1, 2, 3, 4]).mean === 2.5, 'kernels describe([1,2,3,4]).mean === 2.5');
+  },
   signal: (m) => {
     const out = m.convolve([1, 1], [1, 1]);
     assert(JSON.stringify(Array.from(out)) === '[1,2,1]', 'convolve([1,1],[1,1])');

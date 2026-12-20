@@ -2,7 +2,7 @@
 
 ## System Overview
 
-MathTS is an npm workspaces monorepo with **26 public packages**, all ESM-only (ES2022).
+MathTS is an npm workspaces monorepo with **25 public packages**, all ESM-only (ES2022).
 Turborepo orchestrates builds across the workspace. tsdown bundles each package
 (`functions` emits its `.d.ts` tree via `tsc`). AssemblyScript (`assembly/`,
 the `@danielsimonjr/mathts-wasm` package) is the **sole WASM backend**.
@@ -14,7 +14,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 - **13,907 total exports** (6,849 re-exports) — 67 classes, 803 interfaces, 3,250 functions, 230 type guards, 2,479 constants, 0 enums; 604 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
 - **1 runtime circular dependency** and **3 type-only circular dependencies** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 4 type-only (see the Verification table)
-- All 26 packages have a `build` script. 25 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
+- All 25 packages have a `build` script. 24 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
 - `tsconfig.base.json` sets `strict: true`. The eight packages `ast`, `evaluator`, `linalg`, `numbers`, `parser`, `signal`, `statistics` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
 - `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
@@ -29,9 +29,8 @@ gpu, parallel --> matrix
 core --> expression
 core, matrix --> trigonometry --> geometry
 core, matrix, parallel --> arithmetic
-arithmetic, core, geometry, matrix --> statistics-kernels
-arithmetic, core, matrix, statistics-kernels, functions --> statistics
-core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics-kernels --> functions
+arithmetic, core, geometry, matrix, functions (peer) --> statistics
+core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics --> functions
 matrix --> tensor --> autograd
 core, expression, functions --> plot
 core, expression, functions, plot --> workbook
@@ -46,8 +45,8 @@ Focused re-export packages (leaf; each re-exports from one parent package):
 
 Arithmetic and trigonometry own typed operations and share their factory
 creators with functions through their internal entries. `geometry` owns the native geometry
-kernels, and `statistics-kernels` builds the native statistics kernels that functions and
-statistics use. `statistics` owns the reduction factories, descriptive measures and selection
+kernels, and `statistics` owns the native statistics kernels that functions and
+statistics use (exported as `@danielsimonjr/mathts-statistics/kernels`). `statistics` owns the reduction factories, descriptive measures and selection
 algorithms, and also exports distributions and inference from functions. `numbers` re-exports the
 core numeric types at its root and owns the decimal power and trigonometric kernels that compat
 calls through `@danielsimonjr/mathts-numbers/internal`. The six focused re-export packages

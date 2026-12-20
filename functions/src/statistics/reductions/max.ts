@@ -1,1 +1,1 @@
-export { createMax } from '@danielsimonjr/mathts-statistics-kernels';
+export { createMax } from '@danielsimonjr/mathts-statistics/kernels';

@@ -1,1 +1,1 @@
-export { createVariance, createVarianceDdof } from '@danielsimonjr/mathts-statistics-kernels';
+export { createVariance, createVarianceDdof } from '@danielsimonjr/mathts-statistics/kernels';

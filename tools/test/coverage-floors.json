@@ -99,10 +99,6 @@
     },
     "assembly": {
       "runner": "script"
-    },
-    "statistics-kernels": {
-      "runner": "vitest",
-      "floor": 99
     }
   }
 }

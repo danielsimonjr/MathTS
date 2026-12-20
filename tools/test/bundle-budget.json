@@ -1,8 +1,7 @@
 {
   "note": "Per-entry byte ceilings of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. A growth past a ceiling updates this file in the same PR; ordinary size wiggle changes no line (see ceilingFor).",
   "files": {
-    "packages/statistics-kernels/dist/native.js": 70656,
-    "packages/statistics-kernels/package.json": 1792,
+    "statistics/dist/native.js": 70656,
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
     "packages/workerpool/dist/index.js": 59392,
@@ -78,7 +77,7 @@
     "geometry/package.json": 2304
   },
   "entries": {
-    "packages/statistics-kernels/dist/native.js": {
+    "statistics/dist/native.js": {
       "export": "_kendallTauCore",
       "treeShake": true
     },

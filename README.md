@@ -11,7 +11,7 @@ ESM-only npm workspaces monorepo. It accelerates computation through an Assembly
 WASM backend, a WebWorker parallel-execution layer (`ComputePool`), and optional
 WebGPU paths (caller opt-in, f32). Each kernel picks JS, workers, WASM, or GPU
 from measured thresholds — not one fixed cascade.
-The monorepo has **26 workspace packages** under the `@danielsimonjr/mathts-*` scope; **24 are
+The monorepo has **25 workspace packages** under the `@danielsimonjr/mathts-*` scope; **23 are
 published for end users** (`npm install` below). `@danielsimonjr/mathts-wasm` (AssemblyScript build
 artefacts) and `@danielsimonjr/mathts-typed-function` (fork consumed via npm alias inside
 `core`/`functions`) ship on npm but are not part of the newcomer install list.
@@ -91,7 +91,6 @@ npm install @danielsimonjr/mathts-parser        # expression parser
 npm install @danielsimonjr/mathts-ast           # expression AST nodes
 npm install @danielsimonjr/mathts-evaluator     # compile / evaluate expressions
 npm install @danielsimonjr/mathts-geometry      # distances, hulls, transforms
-npm install @danielsimonjr/mathts-statistics-kernels  # native statistics kernels
 ```
 
 ---

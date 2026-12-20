@@ -4,7 +4,7 @@ MathTS is a parallel-first TypeScript math library. It exposes numeric types, ty
 
 ## Packages
 
-The monorepo publishes **24** npm workspace packages. Commonly used entry points:
+The monorepo publishes **23** npm workspace packages. Commonly used entry points:
 
 | Package                            | Description                                         |
 | ---------------------------------- | --------------------------------------------------- |

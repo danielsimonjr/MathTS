@@ -35,7 +35,7 @@ export {
   histogram,
   type DescribeResult,
   type HistogramResult,
-} from '@danielsimonjr/mathts-statistics-kernels';
+} from '@danielsimonjr/mathts-statistics/kernels';
 export {
   // reductions
   mean,
