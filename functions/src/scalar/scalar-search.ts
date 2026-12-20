@@ -22,6 +22,7 @@
  */
 
 import { isPlainObject } from '../shared/is.js';
+import { _onlyKeys } from '../shared/only-keys.js';
 import { createSeededRng, pairwiseSum, type SeededRng } from '@danielsimonjr/mathts-core';
 import type { AbortSignalLike } from '@danielsimonjr/mathts-core/internal';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
@@ -40,6 +41,7 @@ import {
   namedScalarLossTerm,
   rankScalarBatchLoss,
   INVALID_ROW_PENALTY,
+  HUBER_DELTA,
   type NamedScalarLoss,
 } from './fit-scalar.js';
 import { simplifyScalarAlgebraic } from './scalar-simplifier.js';
@@ -320,6 +322,22 @@ export interface ScalarSearchOptions {
    * minimum-loss rows qualify).
    */
   readonly bestLossFactor?: number;
+  /**
+   * Wall-clock budget in milliseconds (finite number > 0; `RangeError` otherwise).
+   * Omitted: no time limit, and the run is bit-identical to one without the option. Set:
+   * once the elapsed time since the generator started reaches the budget, the search
+   * returns the last progress with `stopReason: 'time-limit'`. It is checked between
+   * generations (and before the first one), so a generation that is already running
+   * finishes first. A pool the search owns is still terminated. The clock makes the
+   * stopping point machine-dependent, so the option is opt-in.
+   */
+  readonly maxWallClockMs?: number;
+  /**
+   * Huber threshold `d` for `loss: 'huber'` (finite number > 0, default 1): the loss of a
+   * residual `a` is `a²/2` for `|a| <= d` and `d·(|a| − d/2)` above (LossFunctions.jl
+   * `HuberLoss(d)`). Used by both the ranker and the parameter refits.
+   */
+  readonly huberDelta?: number;
 }
 
 /** Budget, bounds, and start-vector knobs for the search's parameter refits. */
@@ -359,7 +377,7 @@ export interface SearchProgress {
 
 /** Names the reasons a scalar search stops: limits, cancellation or early stop. */
 export type ScalarSearchStopReason =
-  'max-evaluations' | 'max-candidates' | 'cancelled' | 'early-stop';
+  'max-evaluations' | 'max-candidates' | 'cancelled' | 'early-stop' | 'time-limit';
 
 /** Final value of the async generator returned by {@link searchScalars}. */
 export interface ScalarSearchResult {
@@ -447,6 +465,20 @@ const SIMPLIFY_EVAL_ABS_TOL = 1e-14;
 
 function paramNames(problem: ScalarSearchProblem, grammar: ScalarGrammar): readonly string[] {
   return problem.parameters ?? grammar.parameters ?? [];
+}
+
+/** Work between macrotask yields in the generation loop. */
+const MACROTASK_YIELD_MS = 10;
+
+/** Resolves on the macrotask queue (setImmediate where it exists, else setTimeout 0). */
+function yieldToMacrotask(): Promise<void> {
+  return new Promise<void>((resolve) => {
+    if (typeof setImmediate === 'function') {
+      setImmediate(resolve);
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
 }
 
 function positiveInteger(name: string, value: number): void {
@@ -945,6 +977,22 @@ function assertSearchInputs(
     }
     positiveInteger('earlyStop.generations', options.earlyStop.generations);
   }
+  if (
+    options.huberDelta !== undefined &&
+    !(Number.isFinite(options.huberDelta) && options.huberDelta > 0)
+  ) {
+    throw new RangeError(
+      `searchScalars: huberDelta must be a finite number > 0, got ${String(options.huberDelta)}`
+    );
+  }
+  if (
+    options.maxWallClockMs !== undefined &&
+    !(Number.isFinite(options.maxWallClockMs) && options.maxWallClockMs > 0)
+  ) {
+    throw new RangeError(
+      `searchScalars: maxWallClockMs must be a finite number > 0, got ${String(options.maxWallClockMs)}`
+    );
+  }
   if (options.bestLossFactor !== undefined && !Number.isFinite(options.bestLossFactor)) {
     throw new RangeError(
       `searchScalars: bestLossFactor must be a finite number, got ${String(options.bestLossFactor)}`
@@ -963,6 +1011,7 @@ function compareLoss(a: number, b: number): number {
 
 interface RankLoss {
   readonly name: NamedScalarLoss;
+  readonly huberDelta: number;
   readonly weights: Float64Array | undefined;
   readonly invalidRows: 'reject' | 'penalize';
 }
@@ -995,7 +1044,7 @@ function penalizedBatchLoss(
       invalid += 1;
       continue;
     }
-    terms.push(namedScalarLossTerm(rank.name, batch.values[i]!, observed[i]!, w));
+    terms.push(namedScalarLossTerm(rank.name, batch.values[i]!, observed[i]!, w, rank.huberDelta));
   }
   if (terms.length === 0 && invalid === 0) {
     return Number.POSITIVE_INFINITY;
@@ -1017,7 +1066,14 @@ function scoreBatch(batch: ScalarBatchResult, observed: Float64Array, rank: Rank
     loss:
       rank.invalidRows === 'penalize'
         ? penalizedBatchLoss(batch, observed, rank)
-        : rankScalarBatchLoss(rank.name, batch.values, batch.valid, observed, rank.weights),
+        : rankScalarBatchLoss(
+            rank.name,
+            batch.values,
+            batch.valid,
+            observed,
+            rank.weights,
+            rank.huberDelta
+          ),
     validRows,
   };
 }
@@ -1208,6 +1264,7 @@ async function evaluateNodes(
               maxIterations: fit.maxIterations ?? 8,
               rng: rng.fork('fit'),
               loss: rank.name,
+              huberDelta: rank.huberDelta,
               weights: rank.weights,
               bounds: fit.bounds,
               algorithm: fit.algorithm,
@@ -1731,6 +1788,7 @@ export async function* searchScalars(
       : normalizeComplexityWeights(options.complexityWeights, options.grammar.maxSize);
   const rank: RankLoss = {
     name: options.loss ?? 'l2',
+    huberDelta: options.huberDelta ?? HUBER_DELTA,
     weights: options.rowWeights,
     invalidRows: options.invalidRows ?? 'reject',
   };
@@ -1795,10 +1853,18 @@ export async function* searchScalars(
         earlyStreak = 0;
       }
     };
+    // Opt-in wall clock: read only when maxWallClockMs is set, so a run without it is untouched.
+    const deadline =
+      options.maxWallClockMs === undefined ? undefined : performance.now() + options.maxWallClockMs;
+    // Last macrotask yield (performance.now()), so timers and abort events can be delivered.
+    let lastMacrotask = performance.now();
     const betweenGenerations = (): ScalarSearchStopReason | null => {
       // When both fire on the same check, cancellation wins over early stop.
       if (options.signal?.aborted) {
         return 'cancelled';
+      }
+      if (deadline !== undefined && performance.now() >= deadline) {
+        return 'time-limit';
       }
       if (earlyStop !== undefined && earlyStreak >= earlyStop.generations) {
         return 'early-stop';
@@ -2044,7 +2110,14 @@ export async function* searchScalars(
       }
 
       yield report();
-      await Promise.resolve();
+      // A microtask never lets a timer callback run, so AbortSignal.timeout could not fire. Yield
+      // to the macrotask queue, at most once per MACROTASK_YIELD_MS of work.
+      if (performance.now() - lastMacrotask >= MACROTASK_YIELD_MS) {
+        await yieldToMacrotask();
+        lastMacrotask = performance.now();
+      } else {
+        await Promise.resolve();
+      }
       const stop = betweenGenerations();
       if (stop !== null) {
         return resultWith(stop);
@@ -2095,6 +2168,43 @@ export type ScalarSearchRunOptions = Omit<ScalarSearchOptions, 'rng'> & {
   readonly rng?: SeededRng;
 };
 
+const RUN_OPTION_KEY_MAP: Record<keyof ScalarSearchRunOptions, true> = {
+  grammar: true,
+  rng: true,
+  seed: true,
+  populationSize: true,
+  tournamentSize: true,
+  tournamentP: true,
+  optimizeProbability: true,
+  loss: true,
+  rowWeights: true,
+  invalidRows: true,
+  complexityWeights: true,
+  fit: true,
+  crossoverProbability: true,
+  simplify: true,
+  dimensions: true,
+  maxEvaluations: true,
+  maxCandidates: true,
+  seeds: true,
+  perturbationFactor: true,
+  modelSelection: true,
+  populations: true,
+  frequencyRecordTiming: true,
+  fractionReplaced: true,
+  annealing: true,
+  initialTemperature: true,
+  adaptiveParsimony: true,
+  adaptiveParsimonyScaling: true,
+  parallel: true,
+  signal: true,
+  earlyStop: true,
+  bestLossFactor: true,
+  maxWallClockMs: true,
+  huberDelta: true,
+};
+const RUN_OPTION_KEYS: readonly string[] = Object.keys(RUN_OPTION_KEY_MAP);
+
 /**
  * Consume {@link searchScalars} to its final {@link ScalarSearchResult} (SR-16).
  * A thin wrapper: when `seed` is set and `rng` is omitted it builds
@@ -2111,6 +2221,7 @@ export async function runScalarSearch(
   problem: ScalarSearchRunProblem,
   options: ScalarSearchRunOptions
 ): Promise<ScalarSearchResult> {
+  _onlyKeys('runScalarSearch', options, RUN_OPTION_KEYS, RangeError);
   const { seed, rng } = options;
   if (seed !== undefined && rng !== undefined) {
     throw new RangeError('runScalarSearch: pass seed or rng, not both');
