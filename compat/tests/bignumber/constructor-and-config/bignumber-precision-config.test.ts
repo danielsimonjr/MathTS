@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { all as mathjsAll, create as createMathjs } from 'mathjs';
 import { all, create, type CompatConfig } from '../../../src/index.js';
+import { requireMembers, runtimeRecord } from '../../helpers/runtime-surface.js';
 
 // The MathJS declarations omit the BigNumber constructor and zero-argument config overload.
 type PrecisionOracle = Omit<ReturnType<typeof createMathjs>, 'config'> & {
@@ -8,8 +9,17 @@ type PrecisionOracle = Omit<ReturnType<typeof createMathjs>, 'config'> & {
   config(): { precision: number };
   config(options: Partial<CompatConfig>): unknown;
 };
-const createOracle = (options: Partial<CompatConfig>): PrecisionOracle =>
-  createMathjs(mathjsAll, options) as unknown as PrecisionOracle;
+const createOracle = (options: unknown): PrecisionOracle =>
+  requireMembers<PrecisionOracle>(
+    Reflect.apply(createMathjs, undefined, [mathjsAll, options]),
+    'BigNumber',
+    'config'
+  );
+const createActual = (options: unknown): ReturnType<typeof create> =>
+  requireMembers<ReturnType<typeof create>>(
+    Reflect.apply(create, undefined, [all, options]),
+    'config'
+  );
 
 function outcome(run: () => unknown): unknown {
   try {
@@ -40,9 +50,9 @@ describe('compatibility BigNumber precision validation (#1852)', () => {
             }
           })
           .sort(([a], [b]) => a.localeCompare(b));
-      const expected = precisionErrors(reference as unknown as Record<string, unknown>);
+      const expected = precisionErrors(runtimeRecord(reference));
       expect(expected).toHaveLength(325);
-      expect(precisionErrors(actual as unknown as Record<string, unknown>)).toEqual(expected);
+      expect(precisionErrors(runtimeRecord(actual))).toEqual(expected);
 
       actual.config({ precision: 17 });
       reference.config({ precision: 17 });
@@ -55,8 +65,8 @@ describe('compatibility BigNumber precision validation (#1852)', () => {
   it.each(['x', '32', 0, -1, 2.5, 1e9 + 1, NaN, Infinity, null])(
     'matches deferred BigNumber use and failed precision updates for %s',
     (value) => {
-      const options = { precision: value } as unknown as Partial<CompatConfig>;
-      const actual = create(all, options);
+      const options = { precision: value };
+      const actual = createActual(options);
       const reference = createOracle(options);
       expect(actual.config().precision).toBe(reference.config().precision);
       expect(outcome(() => actual.bignumber(2).toString())).toEqual(
@@ -69,7 +79,9 @@ describe('compatibility BigNumber precision validation (#1852)', () => {
       const live = create(all, { precision: 32 });
       const oracle = createOracle({ precision: 32 });
       expect(live.BigNumber.precision).toBe(oracle.BigNumber.precision);
-      expect(outcome(() => live.config(options))).toEqual(outcome(() => oracle.config(options)));
+      expect(outcome(() => Reflect.apply(live.config, live, [options]))).toEqual(
+        outcome(() => Reflect.apply(oracle.config, oracle, [options]))
+      );
       expect(live.config().precision).toBe(oracle.config().precision);
       expect(live.BigNumber.precision).toBe(oracle.BigNumber.precision);
       live.config({ precision: 17 });

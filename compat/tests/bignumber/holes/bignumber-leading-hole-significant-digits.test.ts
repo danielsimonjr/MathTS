@@ -1,6 +1,7 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
+import { decimalInternals } from '../../helpers/decimal-internals.js';
 
 it('copies a missing leading word when the requested precision covers its intact tail', () => {
   for (const surface of [compat, compat.create(compat.all)]) {
@@ -21,7 +22,7 @@ it('copies a missing leading word when the requested precision covers its intact
       const boundary = 1 + 7 * (x.d!.length - 1);
       for (const precision of [undefined, boundary, boundary + 1]) {
         for (const mode of [0, 3, 6, 8]) {
-          const z = x.toSD(precision, mode) as unknown as typeof x;
+          const z = decimalInternals(x.toSD(precision, mode));
           const rz = y.toSD(precision, mode);
           expect([z.constructor === A, z.d, z.e, z.s, z.valueOf(), z.toJSON()]).toEqual([
             true,
@@ -76,7 +77,7 @@ it('rounds within the intact tail of a missing leading coefficient word', () => 
       const boundary = 1 + 7 * (x.d!.length - 1);
       for (let precision = 1; precision < boundary; precision++) {
         for (let mode = 0; mode <= 8; mode++) {
-          const z = x.toSD(precision, mode) as unknown as typeof x;
+          const z = decimalInternals(x.toSD(precision, mode));
           const expected = y.toSD(precision, mode);
           expect([z.valueOf(), z.constructor, z.d, z.e, z.s]).toEqual([
             expected.valueOf(),

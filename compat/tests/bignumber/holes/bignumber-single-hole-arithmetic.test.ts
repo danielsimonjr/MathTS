@@ -1,6 +1,7 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
+import { decimalInternals } from '../../helpers/decimal-internals.js';
 
 it('matches terminating arithmetic with one single-word hole and an intact operand', () => {
   const a = compat.create(compat.all);
@@ -12,7 +13,7 @@ it('matches terminating arithmetic with one single-word hole and an intact opera
     for (const src of ['2', '-2', '0', '-0', '2e2', '-2e-2', '2e30', '-2e-30']) {
       for (const arg of ['1.23456', '-1.23456', '0', '-0', 'Infinity', '-Infinity', 'NaN']) {
         for (const left of [true, false]) {
-          const x = (left ? new A(src) : a.bignumber(src)) as unknown as InstanceType<typeof A>;
+          const x = left ? new A(src) : a.bignumber(src);
           const y = left ? new B(src) : b.bignumber(src);
           if (x.d?.length !== 1) continue;
           delete x.d[0];
@@ -20,7 +21,7 @@ it('matches terminating arithmetic with one single-word hole and an intact opera
           const intact = left ? a.bignumber(arg) : new A(arg);
           const reference = left ? b.bignumber(arg) : new B(arg);
           for (const op of ['plus', 'minus', 'times', 'div'] as const) {
-            const v = (left ? x[op](intact) : intact[op](x)) as unknown as InstanceType<typeof A>;
+            const v = decimalInternals(left ? x[op](intact) : intact[op](x));
             const w = left ? y[op](reference) : reference[op](y);
             expect(
               [v.constructor === A, v.valueOf(), v.s, v.e, v.d],
@@ -44,11 +45,11 @@ it('applies owner bounds and preserves signs when both operands have a single mi
       for (const right of ['2', '-2', '0', '-0', '2e30', '-2e30', '2e-30', '-2e-30']) {
         const x = new A(left);
         const rx = new B(left);
-        const y = actual.bignumber(right) as unknown as InstanceType<typeof A>;
+        const y = decimalInternals(actual.bignumber(right));
         const ry = reference.bignumber(right);
         for (const v of [x, rx, y, ry]) delete v.d[0];
         for (const op of ['plus', 'minus', 'times', 'div'] as const) {
-          const z = x[op](y) as unknown as InstanceType<typeof A>;
+          const z = decimalInternals(x[op](y));
           const rz = rx[op](ry);
           expect([z.valueOf(), z.s, z.e, z.d, z.constructor === A]).toEqual([
             rz.valueOf(),
@@ -81,9 +82,7 @@ it('matches signed products for a leading coefficient hole followed by dense wor
         delete x.d![0];
         delete y.d[0];
         for (const right of ['2', '-2', '1.23e-58', '-7e58']) {
-          const actual = x.times(compatMath.bignumber(right)) as unknown as InstanceType<
-            typeof Actual
-          >;
+          const actual = decimalInternals(x.times(compatMath.bignumber(right)));
           const expected = y.times(referenceMath.bignumber(right));
           expect([
             actual.valueOf(),
@@ -113,9 +112,7 @@ it('matches arithmetic with a missing leading coefficient word and signed zero',
         delete expected.d[0];
         for (const zero of ['0', '-0']) {
           for (const operation of ['plus', 'minus', 'times'] as const) {
-            const result = actual[operation](compatMath.bignumber(zero)) as unknown as InstanceType<
-              typeof Actual
-            >;
+            const result = decimalInternals(actual[operation](compatMath.bignumber(zero)));
             const oracle = expected[operation](referenceMath.bignumber(zero));
             expect(
               [result.valueOf(), result.s, result.e, result.d, result.constructor === Actual],

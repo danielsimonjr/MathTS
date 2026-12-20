@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as compat from '../../src/index.js';
+import { requireMembers } from '../helpers/runtime-surface.js';
 
 type Unary = (value: unknown) => unknown;
 interface GammaSurface {
@@ -25,8 +26,8 @@ describe.each([
     mathjs.create(mathjs.all, { precision: 48 }),
   ],
 ] as const)('%s gamma signatures', (_name, api, oracle) => {
-  const actual = api as unknown as GammaSurface;
-  const expected = oracle as unknown as GammaSurface;
+  const actual = requireMembers<GammaSurface>(api, 'gamma', 'lgamma', 'typed');
+  const expected = requireMembers<GammaSurface>(oracle, 'gamma', 'lgamma', 'typed');
   for (const name of ['gamma', 'lgamma'] as const) {
     it(name, () => {
       const fn = actual[name];
@@ -77,7 +78,7 @@ function caught(call: () => unknown): Error {
 it('keeps saved gamma signatures bound to the current precision of their owner', () => {
   const instance = compat.create(compat.all, { precision: 5 });
   const oracle = mathjs.create(mathjs.all, { precision: 5 });
-  const api = instance as unknown as GammaSurface;
+  const api = requireMembers<GammaSurface>(instance, 'gamma', 'typed', 'bignumber');
   const gamma = api.typed.find(api.gamma, 'BigNumber');
   const foreign = mathjs.bignumber(101);
   for (const precision of [5, 27, 8]) {

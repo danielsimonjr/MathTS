@@ -21,12 +21,7 @@ import {
   combinationsWithRep,
 } from '../../../src/index.js';
 
-interface Loose {
-  evaluate(expr: string): unknown;
-  parse(expr: string): { evaluate(): unknown };
-  multinomial(a: unknown): unknown;
-}
-const math = create(all) as unknown as Loose;
+const math = create(all);
 const ev = (e: string): unknown => math.evaluate(e);
 const pv = (e: string): unknown => math.parse(e).evaluate();
 

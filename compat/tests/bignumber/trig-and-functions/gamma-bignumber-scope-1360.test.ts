@@ -9,9 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { create, all } from '../../../src/index.js';
 
 describe('#1360 gammaDist in a BigNumber scope', () => {
-  const math = create(all, { number: 'BigNumber' }) as unknown as {
-    evaluate(expr: string): { mean: number; variance: number };
-  };
+  const math = create(all, { number: 'BigNumber' });
   it('gammaDist(2, 2) is the rate distribution (it threw before)', () => {
     expect(math.evaluate('gammaDist(2, 2)')).toMatchObject({ mean: 1, variance: 0.5 });
   });

@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import * as oracleNamedExports from 'mathjs';
+import { requireMembers } from '../helpers/runtime-surface.js';
 import {
   create,
   all,
@@ -46,10 +47,10 @@ import {
 
 type Fn = (...args: unknown[]) => unknown;
 
-const oracleNamed = oracleNamedExports as unknown as {
+const oracleNamed = requireMembers<{
   bignumber(v: unknown): unknown;
   mad(...args: unknown[]): unknown;
-};
+}>(oracleNamedExports, 'bignumber', 'mad');
 const compatNamed = { bignumber: namedBignumber as (v: unknown) => unknown };
 
 afterEach(expectNativeConfigUnchanged);
@@ -164,14 +165,16 @@ describe('#1844 a compat instance reads relTol and absTol live', () => {
 
 describe('#1788 the kernel functions keep the instance contract', () => {
   it('results are values of the classes of the instance', () => {
-    const math = create(all) as unknown as SweepLib & {
-      BigNumber: new (v: unknown) => unknown;
-      Fraction: new (...v: unknown[]) => unknown;
-      Complex: new (...v: unknown[]) => unknown;
-      DenseMatrix: new (...v: unknown[]) => unknown;
-      SparseMatrix: new (...v: unknown[]) => unknown;
-      Unit: new (...v: unknown[]) => unknown;
-    };
+    const math = requireMembers<
+      SweepLib & {
+        BigNumber: new (v: unknown) => unknown;
+        Fraction: new (...v: unknown[]) => unknown;
+        Complex: new (...v: unknown[]) => unknown;
+        DenseMatrix: new (...v: unknown[]) => unknown;
+        SparseMatrix: new (...v: unknown[]) => unknown;
+        Unit: new (...v: unknown[]) => unknown;
+      }
+    >(create(all), 'BigNumber', 'Fraction', 'Complex', 'DenseMatrix', 'SparseMatrix', 'Unit');
     const call = (name: string, ...args: unknown[]): unknown =>
       (math[name] as (...a: unknown[]) => unknown)(...args);
     expect(call('compare', math.bignumber(1), math.bignumber(2))).toBeInstanceOf(math.BigNumber);
@@ -225,7 +228,7 @@ describe('#1788 the kernel functions keep the instance contract', () => {
   });
 
   it('builds the kernel on first use, once per instance', () => {
-    const math = create(all) as unknown as Record<string, (...a: unknown[]) => unknown>;
+    const math = requireMembers<Record<string, (...a: unknown[]) => unknown>>(create(all), 'add');
     // an instance that only adds never builds its kernel; the first compare does
     expect(math.add(1, 2)).toBe(3);
     expect(math.equal(1, 1)).toBe(true);

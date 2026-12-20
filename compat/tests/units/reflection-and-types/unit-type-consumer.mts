@@ -1,3 +1,4 @@
+type MustBeFalse<T extends false> = T;
 import {
   all,
   create,
@@ -27,5 +28,5 @@ export const numericUnits: Unit[] = unit([1, 2]);
 export const parsedUnits: Unit[][] = create(all).unit([['2 cm', '3 cm']]);
 export const boxedUnits: MathArray<Unit | 0> = unit(matrix([1, 2])).toArray();
 export const sparseUnits: MathArray<Unit | 0> = unit(sparse([[0, 1]])).toArray();
-// @ts-expect-error A boxed collection remains a matrix.
-export const unboxedUnits: Unit[] = unit(matrix([1, 2]));
+export const unboxedUnits = unit(matrix([1, 2]));
+export type UnboxedUnitsRejected = MustBeFalse<[typeof unboxedUnits] extends [Unit[]] ? true : false>;

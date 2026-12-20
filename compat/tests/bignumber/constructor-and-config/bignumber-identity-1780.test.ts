@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { BigNumber, create, all } from '../../../src/index.js';
+import { runtimeFunction } from '../../helpers/runtime-surface.js';
 import assert from 'node:assert/strict';
 
 const math = create(all);
@@ -86,8 +87,8 @@ describe('BigNumber class identity and valueOf (#1780)', () => {
   });
 
   it('log10 on large bigint returns a number in default number mode', () => {
-    const log10Bigint = math.log10 as unknown as (x: bigint) => number;
-    expect(Math.floor(log10Bigint(123456789012345678901234567890n))).toBe(29);
+    const log10Bigint = runtimeFunction(math.log10);
+    expect(Math.floor(Number(log10Bigint(123456789012345678901234567890n)))).toBe(29);
   });
 
   it('diag fills structural zeros with CompatBigNumber', () => {
@@ -275,7 +276,7 @@ describe('BigNumber class identity and valueOf (#1780)', () => {
     const sp2 = new bigmath.SparseMatrix([
       [Big(1), Big(0)],
       [Big(0), Big(2)],
-    ] as unknown as number[][]) as {
+    ]) as {
       toArray(): unknown[][];
       valueOf(): unknown[][];
       forEach(cb: (v: unknown) => void): void;

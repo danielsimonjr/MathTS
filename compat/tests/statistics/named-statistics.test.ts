@@ -38,7 +38,7 @@ describe('named statistics (#1855)', () => {
   it.each(['max', 'min', 'mode', 'sum'] as const)(
     'matches the default instance and the MathJS oracle for %s',
     (name) => {
-      const cases = (lib: Pick<typeof mathjs, 'matrix' | 'sparse'>) => [
+      const cases = (lib: { matrix(data: unknown): unknown; sparse(data: unknown): unknown }) => [
         [true, false],
         [[1, 2], 0.5],
         [null, 2],
@@ -46,14 +46,10 @@ describe('named statistics (#1855)', () => {
         [lib.sparse([[0, 1]]), 1],
       ];
       const expected = cases(mathjs).map((args) => outcome(mathjs[name], args));
-      expect(
-        cases(shim.default as unknown as typeof mathjs).map((args) =>
-          outcome(shim.default[name], args)
-        )
-      ).toEqual(expected);
-      expect(
-        cases(shim as unknown as typeof mathjs).map((args) => outcome(shim[name], args))
-      ).toEqual(expected);
+      expect(cases(shim.default).map((args) => outcome(shim.default[name], args))).toEqual(
+        expected
+      );
+      expect(cases(shim).map((args) => outcome(shim[name], args))).toEqual(expected);
     }
   );
 });

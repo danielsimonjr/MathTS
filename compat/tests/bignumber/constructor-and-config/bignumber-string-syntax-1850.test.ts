@@ -2,6 +2,7 @@ import * as oracleNamed from 'mathjs';
 import { all as oracleAll, create as createOracle, bignumber as oracleBignumber } from 'mathjs';
 import { describe, expect, it } from 'vitest';
 import { all, BigNumber, bignumber, create } from '../../../src/index.js';
+import { requireMembers } from '../../helpers/runtime-surface.js';
 
 function outcome(convert: (value: string) => { toString(): string }, value: string) {
   try {
@@ -48,10 +49,12 @@ describe('compatibility BigNumber string syntax (#1850)', () => {
 
 it('uses the same Decimal syntax and errors in named and instance constructors', () => {
   type DecimalCtor = new (...args: unknown[]) => { toString(): string };
-  const actual = [BigNumber, create(all).BigNumber] as unknown as DecimalCtor[];
+  const decimalCtor = (value: unknown): DecimalCtor =>
+    requireMembers<{ BigNumber: DecimalCtor }>({ BigNumber: value }, 'BigNumber').BigNumber;
+  const actual = [decimalCtor(BigNumber), decimalCtor(create(all).BigNumber)];
   const expected = [
-    (oracleNamed as unknown as { BigNumber: DecimalCtor }).BigNumber,
-    (createOracle(oracleAll) as unknown as { BigNumber: DecimalCtor }).BigNumber,
+    decimalCtor(Reflect.get(oracleNamed, 'BigNumber')),
+    decimalCtor(Reflect.get(createOracle(oracleAll), 'BigNumber')),
   ];
   const inputs = [
     [],
