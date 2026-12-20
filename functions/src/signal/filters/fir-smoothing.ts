@@ -19,7 +19,7 @@ import {
   vectorMatrixEntries,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { sinc } from './filter-design.js';
+import { sincScalar as sinc } from './filter-design.js';
 import { convDirect } from '../correlation/conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
 import { assertLoopOrder } from '../../shared/limits.js';

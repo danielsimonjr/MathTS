@@ -94,12 +94,34 @@ function unwrapInput(fn: string, x: unknown): unknown[] {
   return data;
 }
 
-function rfft1d(x: unknown[]): { re: number[]; im: number[] } {
-  const n = x.length;
+/** Validate an optional transform length `n` (numpy.fft: a non-negative integer). */
+function checkLength(fn: string, n: unknown): number | undefined {
+  if (n === undefined) return undefined;
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
+    throw new RangeError(`${fn}: n must be a non-negative integer (got ${String(n)})`);
+  }
+  assertAllocSize(fn, [n]);
+  return n;
+}
+
+/**
+ * numpy.fft length rule: pad `x` with zeros to `n`, or drop its trailing samples when `n`
+ * is smaller than the length.
+ */
+function resizeSignal(x: unknown[], n: number | undefined): unknown[] {
+  if (n === undefined || n === x.length) return x;
+  const out = x.slice(0, n);
+  while (out.length < n) out.push(0);
+  return out;
+}
+
+function rfft1d(x: unknown[], n?: number): { re: number[]; im: number[] } {
+  x = resizeSignal(x, n);
+  const len = x.length;
   // An empty signal has no bins. floor(0/2)+1 would give one bin and read past the end (#988).
-  if (n === 0) return { re: [], im: [] };
+  if (len === 0) return { re: [], im: [] };
   const full = transforms().fft(x) as unknown[];
-  const keep = Math.floor(n / 2) + 1;
+  const keep = Math.floor(len / 2) + 1;
   const re = new Array<number>(keep);
   const im = new Array<number>(keep);
   for (let i = 0; i < keep; i++) {
@@ -110,12 +132,12 @@ function rfft1d(x: unknown[]): { re: number[]; im: number[] } {
   return { re, im };
 }
 
-function rfftNd(x: unknown[]): { re: unknown[]; im: unknown[] } {
+function rfftNd(x: unknown[], n?: number): { re: unknown[]; im: unknown[] } {
   if (x.length > 0 && Array.isArray(x[0])) {
-    const parts = x.map((row) => rfftNd(row as unknown[]));
+    const parts = x.map((row) => rfftNd(row as unknown[], n));
     return { re: parts.map((p) => p.re), im: parts.map((p) => p.im) };
   }
-  return rfft1d(x);
+  return rfft1d(x, n);
 }
 
 /**
@@ -125,16 +147,22 @@ function rfftNd(x: unknown[]): { re: unknown[]; im: unknown[] } {
  * unwrapped; the result is always plain arrays.
  *
  * @param x Real input signal (1-D array, N-D nested array or Matrix)
+ * @param n Length of the transformed axis (numpy.fft.rfft `n`): the input is zero-padded or
+ *   cropped to `n` along its last axis. Default: the axis length.
  * @returns `{ re, im }`, with the last axis of length `floor(n/2)+1`
+ *
+ * @example
+ * rfft([1, 2, 3], 4); // re [6, -2, 2], im [0, -2, 0]
  */
-export function rfft(x: number[]): { re: number[]; im: number[] };
-export function rfft(x: number[][]): { re: number[][]; im: number[][] };
-export function rfft(x: unknown): { re: unknown; im: unknown };
-export function rfft(x: unknown): { re: unknown; im: unknown } {
+export function rfft(x: number[], n?: number): { re: number[]; im: number[] };
+export function rfft(x: number[][], n?: number): { re: number[][]; im: number[][] };
+export function rfft(x: unknown, n?: number): { re: unknown; im: unknown };
+export function rfft(x: unknown, n?: number): { re: unknown; im: unknown } {
+  const length = checkLength('rfft', n);
   const data = unwrapInput('rfft', x);
   // `arraySize` reads the first row only, so `validate` rejects a ragged array, as `fft` does.
   validate(data, arraySize(data));
-  return rfftNd(data);
+  return rfftNd(data, length);
 }
 
 /**
@@ -144,14 +172,21 @@ export function rfft(x: unknown): { re: unknown; im: unknown } {
  *
  * @param spec `{ re, im }` half-spectrum (bins `0..floor(n/2)`); each part is an array, a
  *   typed array or a Matrix
- * @param n Length of the reconstructed real signal
+ * @param n Length of the reconstructed real signal. Default (numpy.fft.irfft): `2 * (m - 1)`,
+ *   where `m` is the number of bins, which inverts `rfft` of an even-length signal.
  * @returns Real-valued signal of length `n`
  */
-export function irfft(spec: { re: unknown; im: unknown }, n: number): number[] {
-  // A length-0 signal has no samples. floor(0/2)+1 would build one NaN bin (#988).
-  if (n === 0) return [];
+export function irfft(spec: { re: unknown; im: unknown }, n?: number): number[] {
+  const checked = checkLength('irfft', n);
+  if (spec === null || typeof spec !== 'object') {
+    throw new TypeError('irfft: expected a { re, im } half-spectrum');
+  }
   const re = unwrapInput('irfft', spec.re) as number[];
   const im = unwrapInput('irfft', spec.im) as number[];
+  if (checked === undefined && re.length === 0) return [];
+  n = checked ?? 2 * (re.length - 1);
+  // A length-0 signal has no samples. floor(0/2)+1 would build one NaN bin (#988).
+  if (n === 0) return [];
   const halfLen = Math.floor(n / 2) + 1;
   const full: unknown[] = new Array(n);
   for (let i = 0; i < halfLen; i++) {

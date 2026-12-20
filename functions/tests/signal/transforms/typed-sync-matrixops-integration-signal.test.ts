@@ -21,7 +21,7 @@ import {
   spectrogram,
   windowFunction,
 } from '../../../src/index.js';
-import { fftCoreFloat64 } from '../../../src/signal/transforms/fft-core-f64.js';
+import { fftCoreFloat64, fftExactFloat64 } from '../../../src/signal/transforms/fft-core-f64.js';
 
 // Other files that run in the same process (bun test) read the shared pool: restore its
 // configuration (a later file calls initialize() to start it again).
@@ -197,19 +197,19 @@ describe('fft2d and spectrogram are synchronous', () => {
     const next = lcg(3);
     const x = Array.from({ length: 3 }, () => Array.from({ length: 5 }, next));
     const out = fft2d(x);
-    // 3x5 pads to 4x8.
-    const rows = Array.from({ length: 4 }, (_, r) => {
-      const re = new Float64Array(8);
-      if (r < 3) for (let c = 0; c < 5; c++) re[c] = x[r][c];
-      return fftCoreFloat64(re, new Float64Array(8), false);
-    });
-    for (let c = 0; c < 8; c++) {
-      const col = fftCoreFloat64(
+    // Since #1594 fft2d transforms at the input size (3x5), with no zero-padding.
+    expect(out.real.length).toBe(3);
+    expect(out.real[0].length).toBe(5);
+    const rows = Array.from({ length: 3 }, (_, r) =>
+      fftExactFloat64(Float64Array.from(x[r]), new Float64Array(5), false)
+    );
+    for (let c = 0; c < 5; c++) {
+      const col = fftExactFloat64(
         Float64Array.from(rows, (r) => r.real[c]),
         Float64Array.from(rows, (r) => r.imag[c]),
         false
       );
-      for (let r = 0; r < 4; r++) {
+      for (let r = 0; r < 3; r++) {
         expect(Object.is(out.real[r][c], col.real[r])).toBe(true);
         expect(Object.is(out.imag[r][c], col.imag[r])).toBe(true);
       }
