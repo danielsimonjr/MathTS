@@ -17,7 +17,7 @@ import {
   preserveZeroAddOrder,
 } from '@danielsimonjr/mathts-core/internal/decimal-fields';
 import { toCompatComplex } from '../complex/complex-prototype.js';
-import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
+import { isCompatFractionValue, compatFractionClass } from '../fraction/fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 
@@ -989,7 +989,7 @@ export function compatDecimalResult(
     return value;
   }
   if (isBigNumber(value)) return value;
-  if (isFraction(value) && !isMathjsFraction(value)) {
+  if (isFraction(value) && !isCompatFractionValue(value)) {
     const f = value as unknown as {
       numerator?: bigint;
       denominator?: bigint;

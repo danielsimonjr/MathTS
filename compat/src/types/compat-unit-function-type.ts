@@ -1,9 +1,9 @@
 import type { BigNumber, Complex, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { BridgeMatrix, unit } from '@danielsimonjr/mathts-functions';
 import type { CollectionMatrix, MathArray } from './collection-types.js';
-import type { MathjsFraction } from '../fraction/fraction-class.js';
+import type { CompatFractionValue } from '../fraction/fraction-class.js';
 
-type UnitMagnitude = number | BigNumber | MathjsFraction;
+type UnitMagnitude = number | BigNumber | CompatFractionValue;
 type UnitEntry = string | UnitMagnitude | bigint | UnitInstance;
 
 /** The compatibility unit builder, including input using an existing Unit. */

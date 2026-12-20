@@ -11,9 +11,9 @@ import {
   bignumber,
   replacer,
   reviver,
-  type MathjsFraction,
+  type CompatFractionValue,
 } from '../../src/index.js';
-import { isMathjsFraction } from '../../src/fraction/fraction-class.js';
+import { isCompatFractionValue } from '../../src/fraction/fraction-class.js';
 import { isSparseStructuralZero } from '../../src/matrix/sparse-structural-zero.js';
 import FractionJS from 'fraction.js';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
@@ -41,12 +41,12 @@ describe('#1779 Fraction type', () => {
   });
 
   it('toJSON uses string n and d', () => {
-    expect((new math.Fraction(0.375) as MathjsFraction).toJSON()).toEqual({
+    expect((new math.Fraction(0.375) as CompatFractionValue).toJSON()).toEqual({
       mathjs: 'Fraction',
       n: '3',
       d: '8',
     });
-    expect((new math.Fraction(-0.375) as MathjsFraction).toJSON()).toEqual({
+    expect((new math.Fraction(-0.375) as CompatFractionValue).toJSON()).toEqual({
       mathjs: 'Fraction',
       n: '-3',
       d: '8',
@@ -65,12 +65,12 @@ describe('#1779 fraction()', () => {
     equalFraction(math.fraction(1, 3), new FractionJS(1, 3));
     equalFraction(math.fraction(0.3), new FractionJS(0.3));
     equalFraction(math.fraction('1/3'), new FractionJS(1, 3));
-    equalFraction(math.fraction({ n: 1, d: 3 }) as MathjsFraction, new FractionJS(1, 3));
-    equalFraction(math.fraction(null) as MathjsFraction, new FractionJS(0));
+    equalFraction(math.fraction({ n: 1, d: 3 }) as CompatFractionValue, new FractionJS(1, 3));
+    equalFraction(math.fraction(null) as CompatFractionValue, new FractionJS(0));
   });
 
   it('approximates pi like mathjs', () => {
-    equalFraction(math.fraction(math.pi) as MathjsFraction, new FractionJS(11985110, 3814979));
+    equalFraction(math.fraction(math.pi) as CompatFractionValue, new FractionJS(11985110, 3814979));
   });
 
   it('rejects non-integer two-arg quotient', () => {
@@ -125,33 +125,33 @@ describe('#1779 fraction()', () => {
     equalFraction(
       (math.fraction(math.unit(0.5, 'cm')) as { toNumeric: (u: string) => unknown }).toNumeric(
         'cm'
-      ) as MathjsFraction,
+      ) as CompatFractionValue,
       new FractionJS(1, 2)
     );
     equalFraction(
       (
         math.fraction(math.unit(math.bignumber(0.5), 'cm')) as { toNumeric: (u: string) => unknown }
-      ).toNumeric('cm') as MathjsFraction,
+      ).toNumeric('cm') as CompatFractionValue,
       new FractionJS(1, 2)
     );
     equalFraction(
       (math.fraction(math.unit(10, 'inch')) as { toNumeric: (u: string) => unknown }).toNumeric(
         'cm'
-      ) as MathjsFraction,
+      ) as CompatFractionValue,
       new FractionJS(127, 5)
     );
   });
 
   it('maps arrays and matrices', () => {
-    const arr = math.fraction([0.2, 0.25, 0.125]) as MathjsFraction[];
+    const arr = math.fraction([0.2, 0.25, 0.125]) as CompatFractionValue[];
     expect(Array.isArray(arr)).toBe(true);
-    equalFraction(arr[0] as MathjsFraction, new FractionJS(1, 5));
-    equalFraction(arr[1] as MathjsFraction, new FractionJS(1, 4));
-    equalFraction(arr[2] as MathjsFraction, new FractionJS(1, 8));
+    equalFraction(arr[0] as CompatFractionValue, new FractionJS(1, 5));
+    equalFraction(arr[1] as CompatFractionValue, new FractionJS(1, 4));
+    equalFraction(arr[2] as CompatFractionValue, new FractionJS(1, 8));
 
     const mat = math.fraction(math.matrix([0.2, 0.25, 0.125])) as ReturnType<typeof math.matrix>;
-    const rows = mat.toArray() as MathjsFraction[];
-    equalFraction(rows[0] as MathjsFraction, new FractionJS(1, 5));
+    const rows = mat.toArray() as CompatFractionValue[];
+    equalFraction(rows[0] as CompatFractionValue, new FractionJS(1, 5));
   });
 });
 
@@ -166,16 +166,22 @@ describe('#1779 replacer', () => {
 
 describe('#1779 reviver', () => {
   it('revives v5 string and v4 number Fraction JSON to compat MathjsFraction', () => {
-    const v5 = JSON.parse('{"mathjs":"Fraction","n":"3","d":"8"}', math.reviver) as MathjsFraction;
+    const v5 = JSON.parse(
+      '{"mathjs":"Fraction","n":"3","d":"8"}',
+      math.reviver
+    ) as CompatFractionValue;
     expect(v5).toBeInstanceOf(math.Fraction);
-    expect(isMathjsFraction(v5)).toBe(true);
+    expect(isCompatFractionValue(v5)).toBe(true);
     equalFraction(v5, new FractionJS(3, 8));
 
-    const v4 = JSON.parse('{"mathjs":"Fraction","n":3,"d":8}', math.reviver) as MathjsFraction;
+    const v4 = JSON.parse('{"mathjs":"Fraction","n":3,"d":8}', math.reviver) as CompatFractionValue;
     expect(v4).toBeInstanceOf(math.Fraction);
     equalFraction(v4, new FractionJS(3, 8));
 
-    const neg = JSON.parse('{"mathjs":"Fraction","n":"-3","d":"8"}', reviver) as MathjsFraction;
+    const neg = JSON.parse(
+      '{"mathjs":"Fraction","n":"-3","d":"8"}',
+      reviver
+    ) as CompatFractionValue;
     expect(neg).toBeInstanceOf(math.Fraction);
     equalFraction(neg, new FractionJS(-3, 8));
   });
@@ -184,9 +190,9 @@ describe('#1779 reviver', () => {
 describe('#1779 core Fraction prototype isolation', () => {
   it('does not mutate native core Fraction instances or crash on compat predicates', () => {
     const coreFrac = new CoreFraction(1, 3);
-    expect(isMathjsFraction(coreFrac)).toBe(false);
-    expect(isMathjsFraction(null)).toBe(false);
-    expect(isMathjsFraction(42)).toBe(false);
+    expect(isCompatFractionValue(coreFrac)).toBe(false);
+    expect(isCompatFractionValue(null)).toBe(false);
+    expect(isCompatFractionValue(42)).toBe(false);
     expect(coreFrac.toString()).toBe('0.(3)');
     expect(CoreFraction.prototype.toJSON.name).toBe('toJSON');
     expect(math.isPositive(coreFrac)).toBe(true);
@@ -228,7 +234,7 @@ describe('#1779 unit with Fraction formatting', () => {
 
 describe('#1779 fraction helpers and edge cases', () => {
   it('covers fraction() null, non-finite, passthrough, and sparse matrix', () => {
-    equalFraction(math.fraction(null) as MathjsFraction, new FractionJS(0));
+    equalFraction(math.fraction(null) as CompatFractionValue, new FractionJS(0));
     expect(() => math.fraction(NaN)).toThrow(/cannot be represented as a fraction/);
     expect(() => math.fraction(Infinity)).toThrow(/cannot be represented as a fraction/);
 
@@ -248,9 +254,9 @@ describe('#1779 fraction helpers and edge cases', () => {
     expect(f.s * f.n).toBe(-3n);
     expect(f.d).toBe(4n);
     expect(Reflect.get(f, 'numerator')).toBeUndefined();
-    const fCompat = f as MathjsFraction & {
+    const fCompat = f as CompatFractionValue & {
       equals(y: unknown): boolean;
-      mul(y: unknown): MathjsFraction;
+      mul(y: unknown): CompatFractionValue;
     };
     expect(fCompat.equals(new CoreFraction(-3, 4))).toBe(true);
     expect(fCompat.equals(new CoreFraction(1, 4))).toBe(false);
@@ -268,10 +274,13 @@ describe('#1779 fraction helpers and edge cases', () => {
     expect(math.isInteger([math.fraction(2, 1), math.fraction(1, 2)])).toEqual([true, false]);
     expect(math.isZero([math.fraction(0, 1), math.fraction(1, 2)])).toEqual([true, false]);
 
-    equalFraction(math.fix(math.fraction(3, 2)) as MathjsFraction, new FractionJS(1));
-    equalFraction(math.fix(math.fraction(-3, 2)) as MathjsFraction, new FractionJS(-1));
-    equalFraction(math.fix(math.fraction(1, 3), 2) as MathjsFraction, new FractionJS(33, 100));
-    equalFraction(math.fix(math.fraction(1, 3), 2n) as MathjsFraction, new FractionJS(33, 100));
+    equalFraction(math.fix(math.fraction(3, 2)) as CompatFractionValue, new FractionJS(1));
+    equalFraction(math.fix(math.fraction(-3, 2)) as CompatFractionValue, new FractionJS(-1));
+    equalFraction(math.fix(math.fraction(1, 3), 2) as CompatFractionValue, new FractionJS(33, 100));
+    equalFraction(
+      math.fix(math.fraction(1, 3), 2n) as CompatFractionValue,
+      new FractionJS(33, 100)
+    );
     // #1787: a non-integer digit count throws the error of mathjs 15.3.0 (the oracle), the
     // RangeError of its bigint conversion; the earlier shim threw "Not an integer".
     const fixError = (L: typeof math | typeof mathjsOracle): string => {
@@ -284,27 +293,33 @@ describe('#1779 fraction helpers and edge cases', () => {
     };
     expect(fixError(math)).toBe(fixError(mathjsOracle));
     expect(fixError(math)).toMatch(/^RangeError: /);
-    const fixedArr = math.fix([math.fraction(3, 2), math.fraction(-3, 2)]) as MathjsFraction[];
-    equalFraction(fixedArr[0] as MathjsFraction, new FractionJS(1));
-    equalFraction(fixedArr[1] as MathjsFraction, new FractionJS(-1));
+    const fixedArr = math.fix([math.fraction(3, 2), math.fraction(-3, 2)]) as CompatFractionValue[];
+    equalFraction(fixedArr[0] as CompatFractionValue, new FractionJS(1));
+    equalFraction(fixedArr[1] as CompatFractionValue, new FractionJS(-1));
     expect(math.fix([1.5, -1.5], 0)).toEqual([1, -1]);
 
-    equalFraction(math.multiplyScalar(math.fraction(2, 3), 3) as MathjsFraction, new FractionJS(2));
-    equalFraction(math.multiplyScalar(3, math.fraction(2, 3)) as MathjsFraction, new FractionJS(2));
     equalFraction(
-      math.multiplyScalar(math.fraction(2, 3), math.fraction(3, 4)) as MathjsFraction,
+      math.multiplyScalar(math.fraction(2, 3), 3) as CompatFractionValue,
+      new FractionJS(2)
+    );
+    equalFraction(
+      math.multiplyScalar(3, math.fraction(2, 3)) as CompatFractionValue,
+      new FractionJS(2)
+    );
+    equalFraction(
+      math.multiplyScalar(math.fraction(2, 3), math.fraction(3, 4)) as CompatFractionValue,
       new FractionJS(1, 2)
     );
 
-    equalFraction(math.pow(math.fraction(2, 3), 2) as MathjsFraction, new FractionJS(4, 9));
-    equalFraction(math.pow(math.fraction(2, 3), -2) as MathjsFraction, new FractionJS(9, 4));
-    equalFraction(math.pow(math.fraction(2, 3), 0) as MathjsFraction, new FractionJS(1, 1));
+    equalFraction(math.pow(math.fraction(2, 3), 2) as CompatFractionValue, new FractionJS(4, 9));
+    equalFraction(math.pow(math.fraction(2, 3), -2) as CompatFractionValue, new FractionJS(9, 4));
+    equalFraction(math.pow(math.fraction(2, 3), 0) as CompatFractionValue, new FractionJS(1, 1));
     equalFraction(
-      math.pow(math.fraction(4, 9), math.fraction(1, 2)) as MathjsFraction,
+      math.pow(math.fraction(4, 9), math.fraction(1, 2)) as CompatFractionValue,
       new FractionJS(2, 3)
     );
     equalFraction(
-      math.pow(math.fraction(2, 3), math.fraction(2, 1)) as MathjsFraction,
+      math.pow(math.fraction(2, 3), math.fraction(2, 1)) as CompatFractionValue,
       new FractionJS(4, 9)
     );
 

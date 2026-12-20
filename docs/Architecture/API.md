@@ -1033,7 +1033,7 @@ math.chain(3).add(4).multiply(2).done(); // → 14
   and `Infinity_`/`NaN_` (aliased to `Infinity`/`NaN` inside `shims`). Re-exported
   types/values: `Complex`, `Fraction`, `BigNumber`, `I`, the `COMPLEX_*`/`FRACTION_*`/`BIGNUMBER_*`
   constants (core), `DenseMatrix`/`SparseMatrix` (matrix), `computePool` (parallel).
-- **Interfaces**: `MathJSConfig`, `MathInstance`, `Chain`.
+- **Interfaces**: `CompatConfig` (old name `MathJSConfig`, a `@deprecated` alias), `MathInstance`, `Chain`.
 
 ---
 

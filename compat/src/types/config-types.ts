@@ -28,7 +28,7 @@ export type FunctionsRuntimeConfig = ReturnType<typeof mathFunctions.config>;
  * `legacySubset`, ...), because `config()` returns the merged functions config: a
  * narrower type hid keys the returned object always carries.
  */
-export interface MathJSConfig extends Partial<FunctionsRuntimeConfig> {
+export interface CompatConfig extends Partial<FunctionsRuntimeConfig> {
   /** Numeric precision for BigNumber (default: 64) */
   precision?: number;
   /** Matrix type: 'Matrix' or 'Array' */
@@ -40,6 +40,13 @@ export interface MathJSConfig extends Partial<FunctionsRuntimeConfig> {
   /** Predictable random seed */
   randomSeed?: string | null;
 }
+
+/**
+ * Old name of {@link CompatConfig}.
+ *
+ * @deprecated Use {@link CompatConfig}.
+ */
+export type MathJSConfig = CompatConfig;
 /**
  * Options for `format`. The numeric fields are the native number formatter's
  * options. `fraction` is mathjs 15.3.0 `FormatOptions.fraction` (`types/index.d.ts`).

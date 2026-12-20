@@ -89,7 +89,7 @@ import { normalizeInstanceFormatOptions } from '../fraction/fraction-format-pari
 import { CompatComplexBase, toCompatComplex } from '../complex/complex-prototype.js';
 import { compatConstantReaders } from './instance-constants.js';
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
+import { isCompatFractionValue, compatFractionClass } from '../fraction/fraction-class.js';
 import { wireCompatInstanceApi, formatFractionNode } from './instance-api.js';
 import {
   applyCompatErrorBoundaries,
@@ -187,7 +187,7 @@ import {
   withSparseFactoryTolerance,
 } from '../matrix/compat-sparse-construction.js';
 import type {
-  MathJSConfig,
+  CompatConfig,
   FunctionsRuntimeConfig as RuntimeConfig,
 } from '../types/config-types.js';
 import * as baseShims from '../factories/shims.js';
@@ -248,7 +248,7 @@ function isCompleteFactoryBundle(factories: unknown): boolean {
  */
 export function createCompatInstance(
   factories: CompatFactoryInput | undefined,
-  config: Partial<MathJSConfig> = {},
+  config: Partial<CompatConfig> = {},
   isDefault = false,
   matrixOwners?: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
   resultSetOwner?: typeof instanceSymbols.ResultSet,
@@ -259,12 +259,12 @@ export function createCompatInstance(
   }
 
   const defaultsAtCreate = readCompatibilityDefaults();
-  const configBaseline: MathJSConfig = {
+  const configBaseline: CompatConfig = {
     ...defaultsAtCreate,
     ...config,
   };
   const createdWithCustomConfig = instanceConfigUsesOverlay(configBaseline, defaultsAtCreate);
-  const currentConfig: MathJSConfig = { ...configBaseline };
+  const currentConfig: CompatConfig = { ...configBaseline };
   const readSparseTolerances = () => currentConfig;
 
   const booleanTyped = internalFactories.factory_compatBridge.createCompatTyped();
@@ -424,7 +424,7 @@ export function createCompatInstance(
   // mathjs binds `create` of an instance to its factories (`create.bind(null,
   // factories)`): the first argument is the config, and a second one is ignored.
   function create(input?: CompatInstanceCreateInput): MathInstance {
-    return createCompatInstance(factories, input as Partial<MathJSConfig> | undefined);
+    return createCompatInstance(factories, input as Partial<CompatConfig> | undefined);
   }
 
   const originalSurface: Record<string, unknown> = { ...mathFunctions, ...instanceSymbols };
@@ -950,7 +950,7 @@ export function createCompatInstance(
       delete number.signatures['Unit,boolean'];
       return keepSurface(number, (...args: unknown[]) => {
         const [value] = args;
-        if (args.length === 1 && (isBigNumberLike(value) || isMathjsFraction(value))) {
+        if (args.length === 1 && (isBigNumberLike(value) || isCompatFractionValue(value))) {
           return mathFunctions.number(value);
         }
         return number(...args);

@@ -16212,6 +16212,12 @@
       "ChainDependencies": {
         "kind": "object"
       },
+      "CompatConfig": {
+        "kind": "type"
+      },
+      "CompatFractionValue": {
+        "kind": "type"
+      },
       "CompatMatrixValue": {
         "kind": "type"
       },
@@ -16917,6 +16923,9 @@
       "compareTextDependencies": {
         "kind": "object"
       },
+      "compatFractionToCoreFraction": {
+        "kind": "function"
+      },
       "compatVersion": {
         "kind": "string"
       },
@@ -16967,6 +16976,9 @@
       },
       "conjDependencies": {
         "kind": "object"
+      },
+      "coreFractionToCompatFraction": {
+        "kind": "function"
       },
       "coreFractionToMathjs": {
         "kind": "function"
@@ -18616,6 +18628,9 @@
         "kind": "function"
       },
       "isCollection": {
+        "kind": "function"
+      },
+      "isCompatFractionValue": {
         "kind": "function"
       },
       "isComplex": {

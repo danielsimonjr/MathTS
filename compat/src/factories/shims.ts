@@ -65,9 +65,9 @@ import type {
 
 import { compatFractionFnExport, type CompatFractionFn } from '../fraction/compat-fraction.js';
 import {
-  isMathjsFraction,
+  isCompatFractionValue,
   compatFractionClass,
-  type MathjsFraction,
+  type CompatFractionValue,
 } from '../fraction/fraction-class.js';
 import {
   add as _add,
@@ -337,7 +337,7 @@ const makeUnaryTrigFastPath = (scalarFn: TypedSource, fp: UnaryNumberFastPath): 
 };
 
 /** Bridges a mathjs fraction.js value into a MathTS core `Fraction` for matrix internals. */
-export function mathjsToCoreFraction(v: MathjsFraction): Fraction {
+export function compatFractionToCoreFraction(v: CompatFractionValue): Fraction {
   const s = typeof v.s === 'bigint' ? v.s : BigInt(v.s);
   const n = typeof v.n === 'bigint' ? v.n : BigInt(v.n);
   const d = typeof v.d === 'bigint' ? v.d : BigInt(v.d);
@@ -345,9 +345,23 @@ export function mathjsToCoreFraction(v: MathjsFraction): Fraction {
 }
 
 /** Bridges a MathTS core `Fraction` into the bundled mathjs fraction.js class. */
-export function coreFractionToMathjs(v: Fraction): MathjsFraction {
+export function coreFractionToCompatFraction(v: Fraction): CompatFractionValue {
   return new compatFractionClass(v.numerator, v.denominator);
 }
+
+/**
+ * Old name of {@link compatFractionToCoreFraction}.
+ *
+ * @deprecated Use {@link compatFractionToCoreFraction}.
+ */
+export const mathjsToCoreFraction = compatFractionToCoreFraction;
+
+/**
+ * Old name of {@link coreFractionToCompatFraction}.
+ *
+ * @deprecated Use {@link coreFractionToCompatFraction}.
+ */
+export const coreFractionToMathjs = coreFractionToCompatFraction;
 
 function namedFractionPredicate(
   fn: TypedSource,
@@ -605,8 +619,8 @@ export const isComplex_ = /* #__PURE__ */ Object.defineProperty(
  * @param x - The value to check.
  * @returns `true` if `x` is a Fraction.
  */
-export function isFraction_(x: unknown): x is Fraction | MathjsFraction {
-  return isFraction(x) || isMathjsFraction(x);
+export function isFraction_(x: unknown): x is Fraction | CompatFractionValue {
+  return isFraction(x) || isCompatFractionValue(x);
 }
 setFunctionMetadata(isFraction_, 'name', 'isFraction');
 

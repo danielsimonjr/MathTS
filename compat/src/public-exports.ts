@@ -33,9 +33,9 @@ import { lazyDefaultObject } from './instance/lazy-default-object.js';
 import { matrix as baseMatrix, sparse as baseSparse } from './factories/shims.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 import {
-  isMathjsFraction,
+  isCompatFractionValue,
   compatFractionClass,
-  type MathjsFraction,
+  type CompatFractionValue,
 } from './fraction/fraction-class.js';
 import { withNamedTypedErrors } from './errors/error-mapping.js';
 import { CompatSolveODE } from './parity/parity-g05.js';
@@ -81,7 +81,9 @@ import { namedRange } from './factories/named-dispatch-exports.js';
 import { withSparseFactoryTolerance } from './matrix/compat-sparse-construction.js';
 import { compatArgDefault, createDefaultCompatInstance } from './instance/instance-core.js';
 export { all, type MathInstance, type MathJsInstance } from './instance/instance-core.js';
-export type { MathJSConfig, MathJSConfig as ConfigOptions } from './types/config-types.js';
+export type { CompatConfig, CompatConfig as ConfigOptions } from './types/config-types.js';
+/** @deprecated Use {@link CompatConfig}. */
+export type { MathJSConfig } from './types/config-types.js';
 export type {
   CreateUnitOptions,
   Distribution,
@@ -435,10 +437,16 @@ export {
 } from '@danielsimonjr/mathts-core';
 
 /** mathjs 15.3.0 fraction.js constructor with metadata (#1779). */
-export { compatFractionClass as Fraction, isMathjsFraction, type MathjsFraction };
+export { compatFractionClass as Fraction, isCompatFractionValue, type CompatFractionValue };
+/**
+ * Old names of {@link CompatFractionValue} and {@link isCompatFractionValue}.
+ *
+ * @deprecated Use `CompatFractionValue` and `isCompatFractionValue`.
+ */
+export { isCompatFractionValue as isMathjsFraction, type CompatFractionValue as MathjsFraction };
 /** True for mathjs-tagged fraction.js values or MathTS core `Fraction` instances. */
-export function isFraction(value: unknown): value is MathjsFraction {
-  return isMathjsFraction(value) || isCoreFraction(value);
+export function isFraction(value: unknown): value is CompatFractionValue {
+  return isCompatFractionValue(value) || isCoreFraction(value);
 }
 
 type CompatDenseMatrix = import('@danielsimonjr/mathts-matrix').DenseMatrix;

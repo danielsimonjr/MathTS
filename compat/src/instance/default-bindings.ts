@@ -9,13 +9,13 @@ import { createCompatArg, createForeignScalarConverter } from '../parity/parity-
 import { createKernelArgumentConverter } from '../dispatch/kernel.js';
 import { sharedKernelFunction } from '../dispatch/shared-kernel.js';
 import { bindSparseCellZeroTest } from '../matrix/sparse-structural-zero.js';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 
 /** BigNumber ctor used for promotion in instance-scoped wrappers (#1780). */
 /** When false, wrapped calls skip `runWithConfig` (instance config unchanged since create). */
-export function instanceConfigUsesOverlay(current: MathJSConfig, baseline: MathJSConfig): boolean {
+export function instanceConfigUsesOverlay(current: CompatConfig, baseline: CompatConfig): boolean {
   const keys = new Set([...Object.keys(baseline), ...Object.keys(current)]) as Set<
-    keyof MathJSConfig
+    keyof CompatConfig
   >;
   for (const key of keys) {
     const a = current[key];

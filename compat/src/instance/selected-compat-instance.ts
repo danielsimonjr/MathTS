@@ -1,5 +1,5 @@
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 import type { CompatFactoryInput } from '../types/compat-types.js';
 import { selectedSelfScopedConstructors } from '../bignumber/compat-bignumber-instance.js';
 import { assertNoNullImport } from './create-factory-validation.js';
@@ -33,7 +33,7 @@ const selectedPredicates = Object.entries(factory_compatBridge.checks)
 /** Activate a selection of compatibility factories. */
 export function createSelectedCompatInstance(
   factories: CompatFactoryInput | undefined,
-  config: Partial<MathJSConfig> = {}
+  config: Partial<CompatConfig> = {}
 ) {
   assertNoNullImport(factories);
   const imported: Record<string, unknown> = {};
@@ -62,7 +62,7 @@ export function createSelectedCompatInstance(
   );
   const createSibling = Object.getOwnPropertyDescriptor(selected, 'create')?.value;
   if (typeof createSibling === 'function' && createSibling.name === 'bound create') {
-    const create = (options?: Partial<MathJSConfig>): unknown =>
+    const create = (options?: Partial<CompatConfig>): unknown =>
       createSelectedCompatInstance(factories, options);
     selected.create = create.bind(null);
   }

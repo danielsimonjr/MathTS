@@ -13,7 +13,7 @@ import {
   isUnit,
   type Fraction,
 } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction } from '../fraction/fraction-class.js';
+import { isCompatFractionValue } from '../fraction/fraction-class.js';
 
 type FactorLists = { numerators: string[]; denominators: string[] };
 
@@ -62,8 +62,8 @@ function shouldRecomputeUnitMagnitude(a: unknown, b: unknown): boolean {
   return (
     typeof a === 'bigint' ||
     typeof b === 'bigint' ||
-    isMathjsFraction(a) ||
-    isMathjsFraction(b) ||
+    isCompatFractionValue(a) ||
+    isCompatFractionValue(b) ||
     isCoreFraction(a) ||
     isCoreFraction(b)
   );
@@ -77,13 +77,13 @@ function shouldRecomputeUnitProduct(a: unknown, b: unknown): boolean {
 function magnitudeForNativeKernel(magnitude: unknown): number {
   if (typeof magnitude === 'number') return magnitude;
   if (typeof magnitude === 'bigint') return Number(magnitude);
-  if (isMathjsFraction(magnitude)) return magnitude.valueOf() as number;
+  if (isCompatFractionValue(magnitude)) return magnitude.valueOf() as number;
   if (isCoreFraction(magnitude)) return (magnitude as Fraction).valueOf() as number;
   return Number(magnitude);
 }
 
 function compatTypeOf(value: unknown): string {
-  if (isMathjsFraction(value) || isCoreFraction(value)) return 'Fraction';
+  if (isCompatFractionValue(value) || isCoreFraction(value)) return 'Fraction';
   if (isBigNumber(value)) return 'BigNumber';
   if (isComplex(value)) return 'Complex';
   return typeof value === 'number' ? 'number' : typeof value;
@@ -139,7 +139,7 @@ function patchedDenormalize(this: UnitLike, value: unknown, _prefixValue?: unkno
     );
   }
 
-  if (isMathjsFraction(res)) {
+  if (isCompatFractionValue(res)) {
     lastDenormalizedFraction = res;
   }
   return res;
@@ -161,7 +161,7 @@ function patchedFormat(this: UnitLike & { value?: unknown }, rawOptions?: unknow
     typeof options === 'object' &&
     options !== null &&
     (options as { fraction?: string }).fraction === 'decimal';
-  if (!isMathjsFraction(this.value) || useDecimal) {
+  if (!isCompatFractionValue(this.value) || useDecimal) {
     return nativeFormat.call(this, options);
   }
   lastDenormalizedFraction = null;
@@ -334,7 +334,7 @@ export function patchCompatUnitDenormalize(Unit: { prototype: object }, scalars:
   const nativePow = proto.pow;
   proto.pow = function (exponent) {
     const result = nativePow.call(this, exponent);
-    if (exponent !== 0.5 || !isMathjsFraction(this.value)) return result;
+    if (exponent !== 0.5 || !isCompatFractionValue(this.value)) return result;
 
     const exact = this.value.pow(exponent);
     if (exact === null) return result;

@@ -10,7 +10,7 @@ import {
   type CompatDecimalBigNumberCtor,
 } from '../bignumber/bignumber.js';
 import { fractionCompatConstantStringOptions } from '../fraction/fraction-format-parity.js';
-import { isMathjsFraction, compatFractionClass } from '../fraction/fraction-class.js';
+import { isCompatFractionValue, compatFractionClass } from '../fraction/fraction-class.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 /**
  * mathjs instance methods on `create(all)`: import, typed, compile, and
@@ -31,7 +31,7 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/f
 import { createCompatHelpEvaluate } from '../help/help-evaluate.js';
 import { createCompatHelpClass, createCompatTypedHelp } from '../help/compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';
-import type { MathJSConfig } from '../types/config-types.js';
+import type { CompatConfig } from '../types/config-types.js';
 import { parserToJSON } from '../expression/compat-parser-json.js';
 import { compatReplacer, compatReviver } from '../serialization/serialization.js';
 import { COMPAT_INTERNAL_NAMES } from './internal-names.generated.js';
@@ -363,7 +363,7 @@ function scrubDenylist(scope: Record<string, unknown>): void {
  */
 export function wireCompatInstanceApi(
   instance: Record<string, unknown>,
-  currentConfig: MathJSConfig,
+  currentConfig: CompatConfig,
   bindParser: boolean,
   bindParse: boolean,
   constants: Record<string, () => unknown> = {},
@@ -487,7 +487,7 @@ export function wireCompatInstanceApi(
   if (defaultRandom.size > 0) {
     const factories = createCompatRandomSources(
       currentConfig as Parameters<typeof factory_compatBridge.createCompatRandomSources>[0],
-      (event: string, callback: (current: MathJSConfig, previous: MathJSConfig) => void) =>
+      (event: string, callback: (current: CompatConfig, previous: CompatConfig) => void) =>
         emitter.on(event, (...args) => {
           callback(...(args as Parameters<typeof callback>));
         })
@@ -987,7 +987,7 @@ export function wireCompatInstanceApi(
     const instanceBigNumberCtor = instance.BigNumber as CompatDecimalBigNumberCtor;
     const coerceFractionConfig = (value: unknown): unknown => {
       if (currentConfig.number !== 'Fraction') return value;
-      if (isMathjsFraction(value)) return value;
+      if (isCompatFractionValue(value)) return value;
       if (isCoreFraction(value)) {
         return new compatFractionClass(value.numerator, value.denominator);
       }
