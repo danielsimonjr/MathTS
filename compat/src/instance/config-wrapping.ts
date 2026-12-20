@@ -7,7 +7,7 @@ import {
   promoteBooleanScalarsForBigNumber,
   type CompatDecimalBigNumberCtor,
 } from '../bignumber/bignumber.js';
-import { mathjsNames } from '../parity/parity-names.generated.js';
+import { compatNames } from '../parity/parity-names.generated.js';
 import type { UnaryNumberFastPath } from '../dispatch/number-fast-path.js';
 import { isBigNumber, mathTyped } from '@danielsimonjr/mathts-core';
 import { toMathjsError, withMathjsErrors } from '../errors/error-mapping.js';
@@ -194,8 +194,8 @@ export function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown
 ): T {
   const name = boundary.name;
   const projectExtension = name !== undefined && extensionErrorNames.has(name);
-  const publicFunction = name !== undefined && mathjsNames.has(name) && /^[a-z]/.test(name);
-  const projectErrors = projectExtension || (name !== undefined && mathjsNames.has(name));
+  const publicFunction = name !== undefined && compatNames.has(name) && /^[a-z]/.test(name);
+  const projectErrors = projectExtension || (name !== undefined && compatNames.has(name));
   const wrapped = function (this: unknown, a: unknown, b: unknown) {
     const construct = new.target;
     // The typed-error boundary of the wrapped native functions (#1787) covers the number

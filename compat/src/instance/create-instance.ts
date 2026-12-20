@@ -79,7 +79,7 @@ import {
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import { createCompatTrigOverrides } from '../complex/compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from '../dispatch/compat-signal-factories.js';
-import { mathjsNames } from '../parity/parity-names.generated.js';
+import { compatNames } from '../parity/parity-names.generated.js';
 // Keep the internal names ahead of the prototype layout in module evaluation order.
 import './internal-names.generated.js';
 import { createPrototypeLevels, definePrototypeAccessor } from './instance-layout.js';
@@ -745,7 +745,7 @@ export function createCompatInstance(
   // Layout (#1200): the mathjs-parity names are own keys of the instance; every other
   // name is on a prototype level below it (see instance-layout.ts). Both stay in V8
   // fast mode, so `math.x` is not a dictionary lookup.
-  const parityNames = mathjsNames;
+  const parityNames = compatNames;
   // Internal names of the functions namespace (#1216) are not surfaced: not own, not
   // inherited. A value that the caller supplies under such a name stays (#1250).
   const functionsNamespace = mathFunctions as Record<string, unknown>;

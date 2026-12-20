@@ -20,7 +20,7 @@
  */
 import { toMathjsTypedError } from './typed-errors.js';
 import { withTypedSurface } from '../function-metadata.js';
-import { mathjsNames } from '../parity/parity-names.generated.js';
+import { compatNames } from '../parity/parity-names.generated.js';
 import {
   AmbiguousUnitError,
   DimensionMismatchError,
@@ -356,7 +356,7 @@ export function applySelectedBundleErrorBoundaries(
     const { get: read } = descriptor;
     // Selected factories install lazy getters. Project public MathJS functions at that
     // boundary, while preserving data properties and the identity of class exports.
-    const factoryFunction = read !== undefined && /^[a-z]/.test(key) && mathjsNames.has(key);
+    const factoryFunction = read !== undefined && /^[a-z]/.test(key) && compatNames.has(key);
     // These solvers shape their own failures at the throw site. Catching around
     // a product would also translate exceptions thrown by a caller's dependency.
     const solver = key === 'inv' || key === 'lsolve' || key === 'sqrtm';

@@ -3,7 +3,7 @@
  * the relational parenthesis are the mathjs policy of the expression package's nodes.
  */
 
-import { mathjsNames } from './parity-names.generated.js';
+import { compatNames } from './parity-names.generated.js';
 
 type ToTexOptions = Record<string, unknown>;
 
@@ -20,7 +20,7 @@ type UnitLike = { isValuelessUnit: (name: string) => boolean };
 /** mathjs suppresses unit TeX only when the name is also on the mathjs instance. */
 function instanceNameBlocksUnitSymbol(name: string, math: Record<string, unknown>): boolean {
   if (typeof math[name] === 'undefined') return false;
-  return mathjsNames.has(name);
+  return compatNames.has(name);
 }
 
 function symbolUnitToTex(name: string): string {

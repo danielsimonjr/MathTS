@@ -20,7 +20,7 @@ import type {
 import type { instanceSymbols } from './instance-symbols.js';
 import type * as Arithmetic from '../types/compat-arithmetic-types.js';
 import type { PublicSin } from '@danielsimonjr/mathts-functions';
-import type { MathJsRuntimeName } from '../parity/parity-names.generated.js';
+import type { CompatRuntimeName } from '../parity/parity-names.generated.js';
 import type { CompatInternalName } from './internal-names.generated.js';
 import type { createChain } from './chain-create.js';
 import type { CompatConstantName } from './instance-constants.js';
@@ -353,7 +353,7 @@ type RuntimeOnlyName =
 /** Factory dependency names declared by MathJS, including consumer instance augmentations. */
 export type MathJsFunctionName =
   | 'uninitialized'
-  | Exclude<MathJsRuntimeName, RuntimeOnlyName>
+  | Exclude<CompatRuntimeName, RuntimeOnlyName>
   | Exclude<keyof MathJsInstance, keyof MathInstanceMembers>;
 
 /** The MathTS name for the public compatibility instance. */
