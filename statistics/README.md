@@ -5,7 +5,8 @@ standalone library covering descriptive statistics, probability distributions, h
 and combinatorics.
 
 The statistics package owns the reduction factories, descriptive measures, and selection algorithms.
-The `@danielsimonjr/mathts-statistics-kernels` workspace builds these sources for both public packages.
+The native kernels live in this package (`statistics/src/`) and are exported from the
+`@danielsimonjr/mathts-statistics/kernels` subpath, which the functions package imports.
 The statistics entry point also exports distributions and inference from `@danielsimonjr/mathts-functions`.
 This split prevents a circular dependency and preserves distribution identity.
 

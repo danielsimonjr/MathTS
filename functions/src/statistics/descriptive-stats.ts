@@ -2,7 +2,7 @@ import { studentTCDF as _studentTCDF } from './distributions/cdf-quantile.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
-import { spearman, _kendallTauCore } from '@danielsimonjr/mathts-statistics-kernels';
+import { spearman, _kendallTauCore } from '@danielsimonjr/mathts-statistics/kernels';
 export {
   spearman,
   kendallTau,
@@ -19,7 +19,7 @@ export {
   type NaNPolicyOptions,
   type DescribeResult,
   type HistogramResult,
-} from '@danielsimonjr/mathts-statistics-kernels';
+} from '@danielsimonjr/mathts-statistics/kernels';
 const mean = (x: number[]): number => _mean(x) as number;
 type Vec = readonly number[] | Float64Array;
 import { betaincScalar } from '../wasm/special/scalars.js';
