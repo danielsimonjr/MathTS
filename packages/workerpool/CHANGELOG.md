@@ -1,5 +1,12 @@
 # @danielsimonjr/mathts-workerpool
 
+## 0.6.1
+
+### Patch Changes
+
+- bba1053: Record the workerpool source refactors since `0.6.0` (the `#2757` splits of the pool, worker operations and numeric kernels) and the gpu `detect.ts` cast cleanup in `#2854` since `0.4.1`, so the release source-version check accepts both packages (Refs #1806).
+- 0101773: ComputePool: parallelConv, distanceMatrix, parallelStatProd, mean, std, min and max read their own DEFAULT_THRESHOLD_BY_OP entries; DispatchOptions accepts a per-call taskTimeout that reaches every worker task; a timed-out worker is killed after 1,000 ms instead of after the idle timeout. Correct stale source comments in the Bessel kernels and DualTensor.mul (Closes #2678, Closes #2679).
+
 ## 0.6.0
 
 ### Minor Changes
