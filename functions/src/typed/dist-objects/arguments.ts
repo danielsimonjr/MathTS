@@ -50,21 +50,3 @@ export function _numberArg(name: string, param: string, v: unknown): f64 {
   }
   throw new TypeError(`${name}: ${param} must be a number, got ${_typeName(v)}`);
 }
-
-/**
- * Throws a `TypeError` for each own key of `obj` that is not in `allowed`. An unknown key was
- * ignored (#940).
- *
- * @param name - The function name for the message.
- * @param obj - The options object.
- * @param allowed - The keys that the function reads.
- */
-export function _onlyKeys(name: string, obj: object, allowed: readonly string[]): void {
-  for (const key of Object.keys(obj)) {
-    if (!allowed.includes(key)) {
-      throw new TypeError(
-        `${name}: unknown option "${key}"; the options are ${allowed.join(', ')}`
-      );
-    }
-  }
-}
