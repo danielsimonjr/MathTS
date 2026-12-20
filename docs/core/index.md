@@ -20,7 +20,7 @@ The monorepo publishes **24** npm workspace packages. Commonly used entry points
 | `@danielsimonjr/mathts-numbers`    | Re-export of core numeric types                     |
 | `@danielsimonjr/mathts-units`      | Re-export of core `Unit` and unit registry          |
 
-Focused re-export packages (`parser`, `ast`, `evaluator`, `linalg`, `arithmetic`, `trigonometry`, `statistics`, `signal`) wrap a single implementation package. Lower-level pieces include `@danielsimonjr/mathts-gpu`, `@danielsimonjr/mathts-plot`, `@danielsimonjr/mathts-wasm` (AssemblyScript build), `@danielsimonjr/mathts-typed-function` (helper utilities), and `@danielsimonjr/mathts-workerpool` (`MathWorkerPool` wrapper). Core and functions depend on the published `typed-function` and `workerpool` forks via npm aliases, not via those workspace helper packages.
+Focused re-export packages (`parser`, `ast`, `evaluator`, `linalg`, `arithmetic`, `trigonometry`, `statistics`, `signal`) wrap a single implementation package. Lower-level pieces include `@danielsimonjr/mathts-gpu`, `@danielsimonjr/mathts-plot`, `@danielsimonjr/mathts-wasm` (AssemblyScript build), and `@danielsimonjr/mathts-typed-function` (helper utilities); the low-level worker pool lives in `@danielsimonjr/mathts-parallel` (`parallel/src/workerpool/`, the `MathWorkerPool` wrapper). Core and functions depend on the published `typed-function` and `workerpool` forks via npm aliases, not via those workspace helper packages.
 
 ## Usage Patterns
 

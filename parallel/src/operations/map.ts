@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 
-import { assertArrayData } from '@danielsimonjr/mathts-workerpool';
+import { assertArrayData } from '../workerpool/index.js';
 import { computePool, ComputePool } from '../ComputePool.js';
 import type { ParallelResult } from '../ComputePool.js';
 

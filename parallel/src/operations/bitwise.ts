@@ -5,7 +5,7 @@
  * applied in a chunked fashion so the work pattern mirrors the other
  * parallel ops (`elementwise`, `scale`, etc.). The actual chunk kernel
  * runs in-process: the MathWorkerPool kernel registry in
- * `@danielsimonjr/mathts-workerpool` is keyed on `Float64Array` buffers,
+ * The worker pool (`src/workerpool/`) is keyed on `Float64Array` buffers,
  * so cross-thread bitwise dispatch is intentionally out of scope here.
  *
  * The chunking still matters: it bounds peak-allocation pressure for

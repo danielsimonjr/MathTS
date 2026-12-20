@@ -14,7 +14,7 @@
  *   kernel (including the standalone sinPiScalar from core). No module-level constants.
  *   This is required because `typed/special/` serializes these into self-contained worker
  *   kernels via `Function.prototype.toString()` (the worker `eval`s the text in
- *   an isolated context — see `kernelSource` / `packages/workerpool/src/worker.ts`).
+ *   an isolated context — see `kernelSource` / `parallel/src/workerpool/worker.ts`).
  *   Numeric constants are therefore inlined as literals:
  *     Euler-gamma 0.5772156649015328606, 2/pi 0.63661977236758134308,
  *     1/pi 0.31830988618379067154, Bessel series/Temme-Steed/Hankel split at |x| = 4 and 17.

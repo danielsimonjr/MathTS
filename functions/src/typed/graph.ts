@@ -25,7 +25,7 @@
  *     `seed_k = (baseSeed ^ (k * 0x9E3779B97F4A7C15)) >>> 0`
  * - Graph serialisation: the adjacency matrix is plain `number[][]` and is
  *   passed directly.  Option B (main-thread fan-out) is used because registering
- *   a new worker handler would require modifying packages/workerpool/src/worker.ts
+ *   a new worker handler would require modifying parallel/src/workerpool/worker.ts
  *   which is outside this slice's scope.
  *
  * @packageDocumentation

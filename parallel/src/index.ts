@@ -24,7 +24,7 @@ export { WorkerPool } from './WorkerPool.js';
 
 // The sequential matmul kernel of the worker pool. The synchronous `matmul` of
 // @danielsimonjr/mathts-functions uses it at every size.
-export { matmulSequential, resolveDefaultWorkerScript } from '@danielsimonjr/mathts-workerpool';
+export { matmulSequential, resolveDefaultWorkerScript } from './workerpool/index.js';
 
 export type {
   ComputePoolConfig,
@@ -152,7 +152,60 @@ export type {
 // =============================================================================
 
 // Re-export workerpool types for advanced usage. Consolidated onto
-// `@danielsimonjr/mathts-workerpool`'s byte-identical definitions (this
-// package already depends on workerpool) instead of the former local
+// the worker pool's (`./workerpool/`) byte-identical definitions (this
+// package already contains the worker pool) instead of the former local
 // redeclaration — see docs/Architecture/duplicate-symbols.json.
-export type { PoolOptions, ExecOptions, PoolStats } from '@danielsimonjr/mathts-workerpool';
+export type { PoolOptions, ExecOptions, PoolStats } from './workerpool/index.js';
+
+// =============================================================================
+// Worker pool (formerly the separate `@danielsimonjr/mathts-workerpool` package)
+// =============================================================================
+
+// The low-level pool, its helpers and its types now live in `./workerpool/`.
+// Every name that package published stays available here. Its `ParallelResult` (which
+// adds `workersUsed`) cannot keep that name, because this package's own `ParallelResult`
+// keeps it; it is published as `WorkerParallelResult`, the alias `ComputePool` already uses.
+export {
+  DEFAULT_WORKER_CONFIG,
+  MIN_WORKER_CHUNK,
+  MathWorkerPool,
+  assertArrayData,
+  canUseSharedMemory,
+  canUseWasm,
+  chunkPairTyped,
+  chunkTyped,
+  createSharedBuffer,
+  createSharedFloat64Array,
+  forEachMultiIndex,
+  getCapabilities,
+  getPoolStats,
+  getWasmFeatures,
+  initWorkerWasm,
+  initializePool,
+  isSharedBuffer,
+  isWorkerWasmAvailable,
+  mathWorkerPool,
+  tensordotRange,
+  terminatePool,
+  toArrayData,
+  toFloat64Data,
+  toInt32Data,
+  transferArrayBuffer,
+  transferFloat64,
+  transferTypedArray,
+  viteDepsWorkerFallback,
+} from './workerpool/index.js';
+
+export type { ParallelResult as WorkerParallelResult } from './workerpool/index.js';
+
+export type {
+  EnhancedPoolStats,
+  Pool,
+  PoolMetrics,
+  TaskOptions,
+  TransferDescriptor,
+  TransferableLike,
+  WasmFeatureStatus,
+  WorkerPoolConfig,
+  WorkerpoolCapabilities,
+} from './workerpool/index.js';
