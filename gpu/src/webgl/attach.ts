@@ -18,7 +18,6 @@ interface MatrixHost {
   _status: string;
   /** matrix's WebGPU-only initialization (runtime-accessible private method). */
   _initializeOnce(options: { backend?: GpuBackendPreference }): Promise<boolean>;
-  _kind?: 'webgpu' | 'webgl2' | null;
   _lastError: Error | null;
   add(a: Float32Array, b: Float32Array, rows: number, cols: number): Promise<Float32Array>;
   matmul(a: Float32Array, b: Float32Array, M: number, K: number, N: number): Promise<Float32Array>;
@@ -48,7 +47,11 @@ export function attachMatrix(host: MatrixHost): boolean {
     configurable: true,
     get: () => host._status === 'ready' && backend.isReady,
   });
-  host._kind = 'webgl2';
+  // Shadow the prototype `kind` (which reports 'webgpu') while this host runs on WebGL2.
+  Object.defineProperty(host, 'kind', {
+    configurable: true,
+    get: () => (host._status === 'ready' && backend.isReady ? 'webgl2' : null),
+  });
   host._status = 'ready';
   host._lastError = null;
   return true;
@@ -137,7 +140,7 @@ export async function initializeMatrix(
   for (const op of ['add', 'matmul', 'transpose', 'scale'] as const) {
     if (Object.hasOwn(host, op)) delete (host as Partial<Record<typeof op, unknown>>)[op];
   }
-  host._kind = null;
+  if (Object.hasOwn(host, 'kind')) delete (host as { kind?: unknown }).kind;
   const prefer = options.backend ?? getGpuBackendPreference();
   if (prefer === 'cpu') return decline(host);
   if (prefer === 'webgl2') return attachMatrix(host) || decline(host);

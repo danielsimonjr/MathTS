@@ -76,8 +76,6 @@ export class GPUBackend {
   private workgroupSize: [number, number, number] = [16, 16, 1];
   private useGlobalContext: boolean;
   private _initPromise: Promise<boolean> | null = null;
-  /** Set by the WebGL2 tier's attachMatrix while this backend runs on WebGL2. */
-  _kind?: GPUBackendKind | null;
 
   constructor(options: GPUBackendOptions = {}) {
     this.threshold = options.threshold ?? DEFAULT_THRESHOLD;
@@ -100,7 +98,7 @@ export class GPUBackend {
 
   /** The GPU tier in use once ready ('webgpu' or 'webgl2'); null otherwise. */
   get kind(): GPUBackendKind | null {
-    return this.isReady ? (this._kind ?? 'webgpu') : null;
+    return this.isReady ? 'webgpu' : null;
   }
 
   /**
@@ -128,8 +126,11 @@ export class GPUBackend {
       return this._initPromise;
     }
     // The registered WebGL2 tier decides the GPU tier; otherwise WebGPU only.
-    const tier = (globalThis as typeof globalThis & { wgl2?: WebGL2Registry }).wgl2;
-    this._initPromise = tier ? tier.initializeMatrix(this, options) : this._initializeOnce(options);
+    this._initPromise =
+      (globalThis as typeof globalThis & { wgl2?: WebGL2Registry }).wgl2?.initializeMatrix(
+        this,
+        options
+      ) ?? this._initializeOnce(options);
     try {
       return await this._initPromise;
     } finally {

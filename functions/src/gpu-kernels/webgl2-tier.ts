@@ -19,9 +19,8 @@ export function tierDispatch<A extends unknown[], R>(
 ): Promise<R | null> {
   const tier = (globalThis as Record<string, unknown>).wgl2 as
     (TierRegistry & Record<string, unknown>) | undefined;
-  if (!tier) return webgpu(...args);
-  return tier.withWebGL2Fallback(
-    webgpu,
-    tier[kernel] as (backend: never, ...args: A) => R | null
+  return (
+    tier?.withWebGL2Fallback(webgpu, tier[kernel] as (backend: never, ...args: A) => R | null) ??
+    webgpu
   )(...args);
 }
