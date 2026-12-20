@@ -32,7 +32,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node build.mjs",
     "test": "bun test && vitest run --config vitest.kernels.config.ts",
     "test:watch": "vitest",
     "test:coverage": "node ../tools/test/statistics-coverage.mjs",
@@ -40,7 +40,7 @@
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
-    "build:prod": "node scripts/build.mjs --prod"
+    "build:prod": "node build.mjs --prod"
   },
   "tsdown": {
     "fixedExtension": false,

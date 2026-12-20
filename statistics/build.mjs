@@ -5,8 +5,8 @@
  * The facade declarations resolve the `@danielsimonjr/mathts-functions` peer through
  * `src/functions-peer-stub.d.ts` (see `tsconfig.dts.json`), because this package builds first.
  *
- *   node scripts/build.mjs          build
- *   node scripts/build.mjs --prod   build with minified bundles
+ *   node build.mjs          build
+ *   node build.mjs --prod   build with minified bundles
  */
 import { spawnSync } from 'node:child_process';
 
