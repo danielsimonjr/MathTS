@@ -8,6 +8,9 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 
+/** Non-Markdown documentation file types under docs/ that no build, test or gate reads. */
+const DOCS_ASSET_EXTENSIONS = ['.html', '.mermaid', '.mtsw', '.csv', '.tsv', '.txt'];
+
 /** Return whether a changed path counts as documentation-only for CI skipping. */
 export function isDocsOnlyPath(filePath) {
   const path = filePath.replace(/\\/g, '/').trim();
@@ -21,7 +24,12 @@ export function isDocsOnlyPath(filePath) {
     return false;
   }
 
-  return path.endsWith('.md');
+  if (path.endsWith('.md')) return true;
+
+  // Documentation assets under docs/: rendered pages, diagrams, workbook examples and
+  // report data tables. Code (.mjs, .ts), configuration and data that a gate or test
+  // reads (.json baselines, benchmark records, inventories) stay outside this list.
+  return path.startsWith('docs/') && DOCS_ASSET_EXTENSIONS.some((ext) => path.endsWith(ext));
 }
 
 /** Return whether every changed path in the pull request is documentation-only. */
@@ -65,7 +73,7 @@ export function isNonCodeChange(paths) {
 }
 
 /**
- * Return whether a non-code pull request changes Markdown that tests read, so the
+ * Return whether a non-code pull request changes documentation that tests read, so the
  * documentation gates must run. Changelog fragments and changesets are read only by
  * the release tools, not by any test.
  */

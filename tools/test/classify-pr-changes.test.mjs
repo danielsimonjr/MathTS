@@ -18,12 +18,57 @@ test('markdown anywhere is documentation', () => {
   assert.equal(isDocsOnlyPath('core/README.md'), true);
 });
 
-test('docs tree markdown is documentation, but non-markdown assets and changesets are not', () => {
+test('docs tree markdown is documentation, but code, data files and changesets are not', () => {
   assert.equal(isDocsOnlyPath('docs/Architecture/OVERVIEW.md'), true);
   assert.equal(isDocsOnlyPath('docs/benchmarks/wasm-public-call.json'), false);
   assert.equal(isDocsOnlyPath('docs/diagram.png'), false);
   assert.equal(isDocsOnlyPath('docs/guide.mdx'), false);
   assert.equal(isDocsOnlyPath('.changeset/brave-lions.md'), false);
+});
+
+test('non-markdown documentation assets under docs/ are documentation', () => {
+  for (const path of [
+    'docs/reference/functions.html',
+    'docs/Architecture/Workbook/mathts-architecture.mermaid',
+    'docs/Architecture/Workbook/package.json.txt',
+    'docs/Architecture/Workbook/schwarzschild_example.mtsw',
+    'docs/reports/2026-11-25-six-system-parity/data/pass1-gaps.csv',
+    'docs/reports/2026-12-01-native-collection-coverage/fixture-results.tsv',
+  ]) {
+    assert.equal(isDocsOnlyPath(path), true, path);
+  }
+  assert.equal(
+    isDocsOnlyChange([
+      'docs/api/functions.md',
+      'docs/reference/functions.html',
+      'changelog-fragments/docs.md',
+    ]),
+    true
+  );
+  assert.equal(isNonCodeChange(['docs/reference/functions.html', '.gitignore']), true);
+  assert.equal(needsDocsGates(['docs/reference/functions.html']), true);
+});
+
+test('documentation assets outside docs/, and code or data under docs/, are not documentation', () => {
+  for (const path of [
+    'examples/lightspeed.html',
+    'examples/lightspeed.mtsw',
+    'tools/benchmark/gpu/bench-3way.html',
+    'docs/Architecture/duplicate-baseline.json',
+    'docs/Architecture/functions-layers-baseline.json',
+    'docs/Architecture/Workbook/tsconfig.json',
+    'docs/benchmarks/wasm-public-call.json',
+    'docs/superpowers/optimization/build-inventory.mjs',
+    'docs/reports/2026-12-01-native-collection-coverage/inventory.mjs',
+  ]) {
+    assert.equal(isDocsOnlyPath(path), false, path);
+  }
+  assert.equal(isDocsOnlyChange(['docs/reference/functions.html', 'functions/src/a.ts']), false);
+  assert.equal(
+    isDocsOnlyChange(['docs/reference/functions.html', 'tools/generate-functions-reference.mjs']),
+    false
+  );
+  assert.equal(isDocsOnlyChange(['docs/reference/functions.html', '.changeset/patch.md']), false);
 });
 
 test('non-markdown license files are not documentation-only', () => {
