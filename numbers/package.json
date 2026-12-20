@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-numbers",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Numeric types and BigNumber kernels",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -51,7 +51,7 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.30.0"
+    "@danielsimonjr/mathts-core": "^0.31.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

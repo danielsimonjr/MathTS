@@ -1,3 +1,0 @@
-### Changed
-
-- Re-home 140 more `compat/tests` files to mirror the `compat/src` concern folders: the signature and unary tests move into `compat/tests/dispatch/` (`signatures/`, `unary-and-numeric/`, `operators-and-broadcast/`), the error tests into `compat/tests/errors/`, the expression tests into `compat/tests/expression/` (`parse-and-evaluate/`, `symbolic/`), the factory and named-export tests into `compat/tests/factories/` (`bundle-and-shims/`, `named/`), the Fraction tests into `compat/tests/fraction/`, and the shared mathjs oracle harness (`oracle.ts`, `sweep.ts` and their tests) into `compat/tests/parity/oracle-harness/`. Only import specifiers and path strings change; no file is renamed and the suite runs the same tests (#2757 PR #18).
