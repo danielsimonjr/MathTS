@@ -211,12 +211,11 @@ export class BackendManager {
     if (isDeterministic()) return jsBackend;
     const { preferredBackend, operationThresholds, wasmThreshold, gpuThreshold } = this.hints;
 
-    // Check preferred backend first
-    if (preferredBackend !== 'js' && backendRegistry.has(preferredBackend)) {
+    // Check preferred backend first. A registered backend is selectable only when
+    // it is ready (WASM module loaded / GPU device initialized); otherwise JS (#2677).
+    if (preferredBackend !== 'js') {
       const backend = backendRegistry.get(preferredBackend);
-      if (backend) {
-        return backend;
-      }
+      if (backend?.isReady()) return backend;
     }
 
     // Get operation-specific thresholds
@@ -230,14 +229,14 @@ export class BackendManager {
     }
 
     // Auto-select based on size thresholds
-    if (elementCount >= gpuThresh && backendRegistry.has('gpu')) {
+    if (elementCount >= gpuThresh) {
       const gpuBackend = backendRegistry.get('gpu');
-      if (gpuBackend) return gpuBackend;
+      if (gpuBackend?.isReady()) return gpuBackend;
     }
 
-    if (elementCount >= wasmThresh && backendRegistry.has('wasm')) {
+    if (elementCount >= wasmThresh) {
       const wasmBackend = backendRegistry.get('wasm');
-      if (wasmBackend) return wasmBackend;
+      if (wasmBackend?.isReady()) return wasmBackend;
     }
 
     // Fall back to JS backend

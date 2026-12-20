@@ -268,3 +268,69 @@ describe('Tensor elementwise API', () => {
     expect(Array.from(a.mul(b).data)).toEqual([4, 6, 6, 4]);
   });
 });
+
+describe('#2677 Tensor.transpose is a strided view', () => {
+  it('shares the buffer with its parent, like reshape', () => {
+    const t = seq([2, 3, 4]);
+    const tt = t.transpose();
+    expect(tt.buffer).toBe(t.buffer);
+    expect(tt.isContiguous()).toBe(false);
+    expect(t.transpose([0, 1, 2]).buffer).toBe(t.buffer);
+    expect(t.transpose([0, 1, 2]).isContiguous()).toBe(true);
+  });
+
+  it('writes through to the parent and sees parent writes', () => {
+    const t = seq([2, 3]);
+    const tt = t.transpose();
+    tt.buffer[tt.offset + tt.strides[0]!] = 42; // tt[1][0] is t[0][1]
+    expect(t.toNested()).toEqual([
+      [1, 42, 3],
+      [4, 5, 6],
+    ]);
+  });
+
+  it('permutes axis labels with the axes', () => {
+    const t = new Tensor(
+      [2, 3, 4],
+      Float64Array.from({ length: 24 }, (_, i) => i),
+      [new Index(2, { name: 'i' }), new Index(3, { name: 'j' }), new Index(4, { name: 'k' })]
+    );
+    expect(t.transpose([2, 0, 1]).axisLabels?.map((l) => l.name)).toEqual(['k', 'i', 'j']);
+    expect(t.transpose().axisLabels?.map((l) => l.name)).toEqual(['k', 'j', 'i']);
+  });
+
+  it('transposes a non-contiguous slice view, including a negative stride', () => {
+    const t = seq([3, 4]);
+    const s = t.slice([null, { step: -1 }]);
+    expect(s.isContiguous()).toBe(false);
+    const st = s.transpose();
+    expect(st.buffer).toBe(t.buffer);
+    expect(st.toNested()).toEqual([
+      [4, 8, 12],
+      [3, 7, 11],
+      [2, 6, 10],
+      [1, 5, 9],
+    ]);
+    const rows = t.slice([{ step: 2 }, null]);
+    expect(rows.transpose().toNested()).toEqual([
+      [1, 9],
+      [2, 10],
+      [3, 11],
+      [4, 12],
+    ]);
+  });
+
+  it('double transpose restores the logical values and shares storage', () => {
+    const t = seq([2, 3, 4]);
+    const back = t.transpose([1, 2, 0]).transpose([2, 0, 1]);
+    expect(back.buffer).toBe(t.buffer);
+    expect(Array.from(back.data)).toEqual(Array.from(t.data));
+  });
+
+  it('handles empty axes as a view', () => {
+    const t = new Tensor([0, 3], new Float64Array(0));
+    const tt = t.transpose();
+    expect(Array.from(tt.shape)).toEqual([3, 0]);
+    expect(tt.buffer).toBe(t.buffer);
+  });
+});

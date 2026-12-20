@@ -18,6 +18,7 @@
  */
 
 import { DenseMatrix } from '../../types/DenseMatrix.js';
+import { decompositionSource, type DecompositionMatrixInput } from '../as-packed.js';
 import { svd } from './svd.js';
 
 /**
@@ -33,32 +34,32 @@ export interface PinvOptions {
 }
 
 /**
- * Compute the Moore-Penrose pseudoinverse of a DenseMatrix.
+ * Compute the Moore-Penrose pseudoinverse.
+ *
+ * Accepts the same inputs as `lu` and `qr`: a `DenseMatrix`, a
+ * `SparseMatrix`, a boxed matrix, `number[][]`, a square `Float64Array`, or
+ * `{ data, rows, cols }`.
  *
  * @param A    - Input matrix (m × n).
  * @param opts - Optional rcond threshold (default 1e-10).
- * @returns    A⁺, the pseudoinverse of A (n × m).
+ * @returns    A⁺, the pseudoinverse of A (n × m), as a `DenseMatrix`.
  */
-export function pinv(A: DenseMatrix, opts?: PinvOptions): DenseMatrix {
+export function pinv(A: DecompositionMatrixInput, opts?: PinvOptions): DenseMatrix {
   const rcond = opts?.rcond ?? 1e-10;
-  const m = A.rows;
-  const n = A.cols;
+  const { rows: m, cols: n } = decompositionSource(A);
 
-  if (m === 0 || n === 0) {
-    // Empty matrix: pseudoinverse is n×m zero matrix.
-    return DenseMatrix.zeros(n, m);
-  }
+  if (m === 0 || n === 0) return DenseMatrix.zeros(n, m);
 
   // Full SVD: A = U · diag(S) · Vᵀ
   // U: m×m, V: n×n, S: min(m,n) values in descending order.
   const { U, S, V } = svd(A, { tolerance: 1e-12 });
 
   // Threshold singular values: keep s_i only when s_i > rcond · max(S).
-  const maxS = S.length > 0 ? S[0] : 0; // S is in descending order
+  const maxS = S[0] ?? 0; // S is in descending order
   const Sinv = S.map((s) => (s > rcond * maxS ? 1 / s : 0));
 
   // Build A⁺ = V · diag(Sinv) · Uᵀ   (shape: n × m)
-  const k = S.length; // min(m, n)
+  const k = S.length;
   const pinvData = new Float64Array(n * m);
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < m; j++) {

@@ -21,6 +21,8 @@
 import { describe, it, expect } from 'vitest';
 import { DenseMatrix } from '../../../src/types/DenseMatrix.js';
 import { pinv } from '../../../src/operations/svd/pinv.js';
+import { matrixPinv } from '../../../src/operations/index.js';
+import { SparseMatrix } from '../../../src/types/SparseMatrix.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -302,5 +304,57 @@ describe('pinv (Moore-Penrose pseudoinverse on DenseMatrix)', () => {
     expect(P.rows).toBe(1);
     expect(P.cols).toBe(1);
     expect(P.toFloat64Array()[0]).toBeCloseTo(0.2, 10);
+  });
+});
+
+// --- #2677 item 3: matrixPinv accepts the decomposition input types, like lu/qr ---
+describe('#2677 matrixPinv input types', () => {
+  const nested = [
+    [1, 2],
+    [3, 4],
+  ];
+  const reference = pinv(DenseMatrix.fromArray(nested)).toArray();
+
+  it('accepts number[][] and matches the DenseMatrix result', () => {
+    const P = matrixPinv(nested);
+    expect(P).toBeInstanceOf(DenseMatrix);
+    expect(P.toArray()).toEqual(reference);
+  });
+
+  it('accepts a SparseMatrix and matches the DenseMatrix result', () => {
+    const P = matrixPinv(SparseMatrix.fromDense(DenseMatrix.fromArray(nested)));
+    expect(P.toArray()).toEqual(reference);
+  });
+
+  it('accepts a packed { data, rows, cols } descriptor', () => {
+    const P = matrixPinv({ data: Float64Array.of(1, 2, 3, 4), rows: 2, cols: 2 });
+    expect(P.toArray()).toEqual(reference);
+  });
+
+  it('accepts a square Float64Array', () => {
+    const P = matrixPinv(Float64Array.of(1, 2, 3, 4));
+    expect(P.toArray()).toEqual(reference);
+  });
+
+  it('honors rcond for array input', () => {
+    const a = [
+      [1, 0],
+      [0, 1e-12],
+    ];
+    expect(matrixPinv(a, { rcond: 1e-10 }).toArray()).toEqual(
+      pinv(DenseMatrix.fromArray(a), { rcond: 1e-10 }).toArray()
+    );
+  });
+
+  it('does not modify the caller array or packed buffer', () => {
+    const input = [
+      [1, 2],
+      [3, 4],
+    ];
+    const packed = Float64Array.of(1, 2, 3, 4);
+    matrixPinv(input);
+    matrixPinv(packed);
+    expect(input).toEqual(nested);
+    expect(Array.from(packed)).toEqual([1, 2, 3, 4]);
   });
 });

@@ -358,17 +358,26 @@ export function applyWindowDispatch(samples: Float64Array, windowName: string): 
 
 /**
  * Welch's PSD with WASM acceleration above threshold.
+ *
+ * Without `options` the result uses the legacy convention (symmetric window, no
+ * detrending) and may run on the AS `welch_psd_f64` kernel when the policy allows it.
+ * With `options` the result uses the given window coefficients and detrending, which
+ * the kernel does not implement, so it runs on JS.
  */
 export function welchPSDDispatch(
   samples: Float64Array,
   frameLength: number,
   overlap: number,
-  windowName: string
+  windowName: string,
+  options?: { coefficients: number[]; detrend: 'constant' | false }
 ): Float64Array {
   const n = samples.length;
   const wt = windowTypeCode(windowName);
 
+  // The AS kernel applies a symmetric window and no detrending, so a call that asks
+  // for window coefficients or segment detrending (the SciPy convention) stays on JS.
   if (
+    options === undefined &&
     n >= WASM_SIGNAL_THRESHOLD &&
     n >= frameLength &&
     _isPow2(frameLength) &&
@@ -395,7 +404,7 @@ export function welchPSDDispatch(
       }
     }
   }
-  return welchPSDJS(samples, frameLength, overlap, wt);
+  return welchPSDJS(samples, frameLength, overlap, wt, options);
 }
 
 /**
