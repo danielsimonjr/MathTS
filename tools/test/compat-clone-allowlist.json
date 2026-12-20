@@ -1,0 +1,31 @@
+{
+  "files": {
+    "compat/src/complex/complex-js-inverse-hyperbolic.ts": "differs-by-design: complex.js 2.4.x inverse hyperbolic and log/sqrt formulas; the native Complex of core uses different formulas.",
+    "compat/src/complex/complex.ts": "differs-by-design: complex.js 2.4.x add/subtract/multiply/divide formulas; the native Complex differs by one unit in the last place and on signed zeros.",
+    "compat/src/expression/expression-bindings.ts": "differs-by-design: the help config() round-trip of functions/src/support/help.ts, bound to the compat instance evaluator for the mathjs unsafe expression scope.",
+    "compat/src/geometry/geometry-parity.ts": "differs-by-design: mathjs 15.3.0 distance and intersect; native geometry scales the distance sum and returns null for a line parallel to a plane (#2669 oracle).",
+    "compat/src/help/help-evaluate.ts": "differs-by-design: the help config() round-trip of functions/src/support/help.ts, extended to read the live compat instance config.",
+    "compat/src/instance/instance-api.ts": "differs-by-design: the mathjs 15.3.0 Parser, member for member; the native expression Parser type-checks its arguments and its getAll copies Object.prototype names.",
+    "compat/src/linear-algebra/det-inv.ts": "differs-by-design: mathjs 15.3.0 det (Bareiss, exact pivots) and inv (Gauss-Jordan with JavaScript > pivot comparison and === 0 singularity tests).",
+    "compat/src/linear-algebra/divide-pow.ts": "differs-by-design: mathjs 15.3.0 divide and pow on matrices, built on the mathjs inv and the mathjs matrix algorithms.",
+    "compat/src/linear-algebra/eigs-complex.ts": "differs-by-design: mathjs 15.3.0 eigs of a general matrix (balancing, Hessenberg, shifted QR, inverse iteration) with the mathjs convergence errors.",
+    "compat/src/linear-algebra/eigs-real-symmetric.ts": "differs-by-design: mathjs 15.3.0 Jacobi eigs of a real symmetric matrix, with the JavaScript BigNumber comparisons of mathjs.",
+    "compat/src/linear-algebra/eigs.ts": "differs-by-design: mathjs 15.3.0 eigs dispatch and result shape ({ values, eigenvectors }, removed vectors getter).",
+    "compat/src/linear-algebra/lup.ts": "differs-by-design: mathjs 15.3.0 lup; native lup differs on 36-42 of 378 cases (pivot choice, Fraction, empty matrix, error text; #2669 oracle).",
+    "compat/src/linear-algebra/matrix-functions.ts": "differs-by-design: mathjs 15.3.0 expm, sqrtm and norm, keeping the JavaScript operators mathjs applies to BigNumber and Fraction.",
+    "compat/src/linear-algebra/multiply.ts": "differs-by-design: mathjs 15.3.0 multiply with its summation order (the sign of -0) and sparse touch order.",
+    "compat/src/linear-algebra/products.ts": "differs-by-design: the mathjs dot/kron dimension checks around the delegated native kernels, and the mathjs slu reading of CSparse (TypeError for a singular matrix).",
+    "compat/src/linear-algebra/qr.ts": "differs-by-design: mathjs 15.3.0 qr; native qr differs on 41 of 438 cases (sign of a negative near-zero 1x1, SparseMatrix, empty and Fraction input; #2669 oracle).",
+    "compat/src/linear-algebra/scalar.ts": "differs-by-design: the complex.js scalar formulas and the mathjs scalar factories of the compat linear-algebra scope.",
+    "compat/src/linear-algebra/schur-sylvester.ts": "differs-by-design: mathjs 15.3.0 schur (unshifted QR iteration, 1e-4 stop, 102 steps) and sylvester on the two Schur forms.",
+    "compat/src/linear-algebra/solve.ts": "differs-by-design: mathjs 15.3.0 lsolve/usolve/lusolve; native solvers differ on 94-102 of 150 cases (near-zero pivots, NumericError, -0, error text; #2669 oracle).",
+    "compat/src/linear-algebra/sparse-swap-rows.ts": "differs-by-design: SparseMatrix._swapRows of mathjs, which inserts at the top of the column; the native sparse class keeps columns sorted by row.",
+    "compat/src/matrix/compat-matrix-factory.ts": "differs-by-design: the mathjs matrix/sparse factory routing and format check, with the compat type names in its argument errors.",
+    "compat/src/matrix/sparse-structural-zero.ts": "differs-by-design: the mathjs sparse structural-zero test of compat (#1582); native isStructuralZero applies the tolerances to strings and BigNumbers.",
+    "compat/src/ode/solveode.ts": "differs-by-design: mathjs 15.3.0 solveODE step control; native solveODE differs on 225 of 302 cases (#2669 oracle).",
+    "compat/src/parity/parity-1585.ts": "differs-by-design: mathjs 15.3.0 zeta, symbolicEqual and range adapters; the native functions stay more accurate.",
+    "compat/src/parity/parity-g06.ts": "differs-by-design: mathjs bernoulli keeps BigNumber and Fraction inputs, where the native bernoulli collapses to number.",
+    "compat/src/parity/parity-g09.ts": "differs-by-design: mathjs 15.3.0 indexed assignment return shape and zero-sized index validation (#1557).",
+    "compat/src/units/unit-parse.ts": "differs-by-design: the mathjs 15.3.0 Unit.parse grammar; core extends the grammar and throws UnitParseError."
+  }
+}

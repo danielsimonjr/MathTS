@@ -11,6 +11,7 @@
  *   3. node tools/test/check-code-docs.mjs     MUST doc-comment gate (build-free)
  *   4. node tools/test/check-cast-budget.mjs   source and test cast limits
  *   5. node tools/test/check-bundle-budget.mjs bundle sizes + tree-shake record
+ *   6. node tools/test/check-compat-clones.mjs renamed copies of native logic in compat/src
  *
  * The heavy gates (typecheck, tests, coverage) still run only in CI. check-bundle-budget
  * reads the built dist of `bun run build`, so run that first after a checkout or a
@@ -74,6 +75,7 @@ if (!existsSync(distMarker)) {
 }
 steps.push({ name: 'cast budget', args: ['node', 'tools/test/check-cast-budget.mjs'] });
 steps.push({ name: 'bundle budget', args: ['node', 'tools/test/check-bundle-budget.mjs'] });
+steps.push({ name: 'compat clones', args: ['node', 'tools/test/check-compat-clones.mjs'] });
 
 let failed = false;
 for (const step of steps) {
