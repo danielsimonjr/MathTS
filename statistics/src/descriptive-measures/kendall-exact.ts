@@ -44,7 +44,7 @@ export function kendallPExact(n: number, c: number): number {
         newArr[i] = running;
       }
       if (j <= cAdj) {
-        for (let i = j; i <= cAdj; i++) {
+        for (let i = cAdj; i >= j; i--) {
           newArr[i] -= newArr[i - j];
         }
       }
@@ -63,7 +63,7 @@ export function kendallPExact(n: number, c: number): number {
         newArr[i] = running / j;
       }
       if (j <= cAdj) {
-        for (let i = j; i <= cAdj; i++) {
+        for (let i = cAdj; i >= j; i--) {
           newArr[i] -= newArr[i - j];
         }
       }

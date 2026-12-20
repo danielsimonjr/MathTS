@@ -11,7 +11,7 @@ import { type f64 } from './shared.js';
  */
 export function multipleComparison(
   pValues: f64[],
-  method: 'bonferroni' | 'holm' | 'bh' = 'bh'
+  method: 'bonferroni' | 'holm' | 'bh' | 'by' = 'bh'
 ): f64[] {
   return multipleTest(pValues, method);
 }
