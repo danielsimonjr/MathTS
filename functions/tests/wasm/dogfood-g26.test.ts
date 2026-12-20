@@ -11,12 +11,12 @@ describe('G26 #712 sort on number[]', () => {
     expect(sort([3, 1, 2])).toEqual([1, 2, 3]);
   });
 
-  it('NaN follows factory compare order (P7-9 parity)', () => {
+  it('NaN sorts last (native sort, #1599)', () => {
     const a = [3, Number.NaN, 1];
     sort(a);
     expect(a[0]).toBe(1);
-    expect(Number.isNaN(a[1])).toBe(true);
-    expect(a[2]).toBe(3);
+    expect(a[1]).toBe(3);
+    expect(Number.isNaN(a[2])).toBe(true);
   });
 
   // The speed bound (within 1.5x of Float64Array.sort, issue #712) is the "sort-number" gate of

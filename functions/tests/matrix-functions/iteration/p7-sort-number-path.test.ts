@@ -10,9 +10,13 @@ function tokens(xs: unknown[]): string[] {
 }
 
 describe('P7-9 sort number path', () => {
-  it('sorts a seeded array ascending, bit-exact including -0/0 and NaN placement', () => {
+  it('sorts a seeded array ascending, bit-exact including -0/0, with NaN last (#1599)', () => {
     const a = [3, -0, 1, NaN, 0, 2, -1];
-    const expected = a.slice().sort(factory_compare as (x: number, y: number) => number);
+    const expected = a
+      .slice()
+      .sort(factory_compare as (x: number, y: number) => number)
+      .filter((v) => !Number.isNaN(v));
+    expected.push(NaN);
     const got = sort(a) as number[];
     expect(got).toBe(a);
     expect(tokens(got)).toEqual(tokens(expected));

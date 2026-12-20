@@ -8,6 +8,7 @@ import { matrixResult, matrixVector, type OutputMatrix } from '../../shared/vect
 type f64 = number;
 type i32 = number;
 import { linsolve } from './root-finding.js';
+import { pchipEndSlope as endSlope } from '../pchip-end-slope.js';
 
 // =============================================================================
 // Interpolation
@@ -150,8 +151,19 @@ function pchipValue(xData: ScientificVector, yData: ScientificVector, x: f64): f
       const w2 = h2 + 2 * h1;
       m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
     }
-    m[0] = delta[0];
-    m[n - 1] = delta[n - 2];
+    // Shape-preserving three-point end slopes (Fritsch-Carlson), as SciPy's
+    // PchipInterpolator and pchipInterp use; the one-sided secant was wrong (#1599).
+    m[0] = endSlope(xs[0], xs[1], xs[2], ys[0], ys[1], ys[2], delta[0], delta[1]);
+    m[n - 1] = endSlope(
+      xs[n - 1],
+      xs[n - 2],
+      xs[n - 3],
+      ys[n - 2],
+      ys[n - 1],
+      ys[n - 3],
+      delta[n - 2],
+      delta[n - 3]
+    );
   }
 
   const idx = bracket(xs, x, n - 1);
