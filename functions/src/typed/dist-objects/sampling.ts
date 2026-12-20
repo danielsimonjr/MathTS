@@ -7,7 +7,7 @@ import {
   type SampleNOptions,
   type Distribution,
 } from './types.js';
-import { _onlyKeys } from './arguments.js';
+import { _onlyKeys } from '../../shared/only-keys.js';
 
 /**
  * The largest count that `sample(n)` accepts: 2**26 = 67,108,864 values, a 512 MiB

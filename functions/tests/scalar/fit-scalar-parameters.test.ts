@@ -555,8 +555,9 @@ describe('named residual losses (shared with search ranking)', () => {
   it('l1 and huber terms are the fitter formulas, not a second copy', () => {
     expect(namedScalarLossTerm('l1', 10, 3, 2)).toBe(14);
     const small = 0.25;
-    expect(namedScalarLossTerm('huber', small, 0, 1)).toBe(small * small);
-    expect(namedScalarLossTerm('huber', 4, 0, 1)).toBe(2 * 4 - 1);
+    // Standard Huber (#1600): a^2/2 inside |a| <= d, d*(|a| - d/2) outside.
+    expect(namedScalarLossTerm('huber', small, 0, 1)).toBe(0.5 * small * small);
+    expect(namedScalarLossTerm('huber', 4, 0, 1)).toBe(4 - 0.5);
     expect(HUBER_DELTA).toBe(1);
   });
 

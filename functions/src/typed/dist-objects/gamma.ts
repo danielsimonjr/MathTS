@@ -3,7 +3,8 @@ import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/fa
 import { _lgamma, gammaincScalar } from '../../wasm/special/scalars.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
-import { _noIgnoredOptions, _numberArg, _onlyKeys } from './arguments.js';
+import { _noIgnoredOptions, _numberArg } from './arguments.js';
+import { _onlyKeys } from '../../shared/only-keys.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
 
 // =============================================================================
