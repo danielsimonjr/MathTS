@@ -68,3 +68,29 @@ describe('CAS series / multivariateTaylor', () => {
     expect(series('sin(x)', 'x', 0, 3).startsWith('x ')).toBe(true);
   });
 });
+
+describe('hilbertTransform — scipy.signal.hilbert imaginary part', () => {
+  // scipy 1.18.1: scipy.signal.hilbert(x).imag, for an even and an odd length.
+  // The odd length exercises the length-n DFT (Bluestein); zero-padding to the
+  // next power of two gives [-1.6213, -1.7249, -1.2071, -1.1036, 2.6213] instead.
+  const cases: [number[], number[]][] = [
+    [
+      [1, 2, 3, 4],
+      [1.0, -1.0, -1.0, 1.0],
+    ],
+    [
+      [1, 2, 3, 4, 5],
+      [
+        1.7013016167040798, -1.3763819204711736, -0.6498393924658127, -1.3763819204711734,
+        1.70130161670408,
+      ],
+    ],
+  ];
+  for (const [x, expected] of cases) {
+    it(`length ${x.length} matches scipy`, () => {
+      const h = hilbertTransform(x);
+      expect(h).toHaveLength(expected.length);
+      expected.forEach((v, i) => expect(h[i]).toBeCloseTo(v, 12));
+    });
+  }
+});

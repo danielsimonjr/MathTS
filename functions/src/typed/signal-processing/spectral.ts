@@ -204,34 +204,41 @@ export const hilbertTransform = /* @__PURE__ */ unaryVectorTransform(
   (x: number[]): number[] => {
     const samples = toSamples('hilbertTransform', x);
     const n: i32 = samples.length;
-    const N: i32 = nextPowerOf2(n);
+    if (n === 0) return [];
 
-    const real = new Float64Array(N);
-    const imag = new Float64Array(N);
+    // Length-n DFT (Bluestein for non-power-of-two n), the transform scipy.signal.hilbert
+    // uses. Zero-padding to the next power of two changes the frequency bins, so the
+    // imaginary part of the padded analytic signal is not the Hilbert transform of x.
+    const real = new Float64Array(n);
+    const imag = new Float64Array(n);
     for (let i: i32 = 0; i < n; i++) real[i] = samples[i];
 
-    const spectrum = fftCoreFloat64(real, imag, false);
+    const spectrum = fftExactFloat64(real, imag, false);
 
-    // Create analytic signal: multiply positive frequencies by 2, zero negative
-    const hReal = new Float64Array(N);
-    const hImag = new Float64Array(N);
+    // Create analytic signal: multiply positive frequencies by 2, keep DC (and the
+    // Nyquist bin when n is even), zero negative frequencies.
+    const hReal = new Float64Array(n);
+    const hImag = new Float64Array(n);
     hReal[0] = spectrum.real[0];
     hImag[0] = spectrum.imag[0];
-    if (N > 1) {
-      const half: i32 = N / 2;
-      for (let i: i32 = 1; i < half; i++) {
+    if (n > 1) {
+      const positiveEnd: i32 = n % 2 === 0 ? n / 2 : (n + 1) / 2;
+      for (let i: i32 = 1; i < positiveEnd; i++) {
         hReal[i] = 2 * spectrum.real[i];
         hImag[i] = 2 * spectrum.imag[i];
       }
-      hReal[half] = spectrum.real[half];
-      hImag[half] = spectrum.imag[half];
+      if (n % 2 === 0) {
+        const half: i32 = n / 2;
+        hReal[half] = spectrum.real[half];
+        hImag[half] = spectrum.imag[half];
+      }
       // Negative frequencies are zero
     }
 
-    const analytic = fftCoreFloat64(hReal, hImag, true);
+    const analytic = fftExactFloat64(hReal, hImag, true);
 
     // Return imaginary part (the Hilbert transform)
-    return Array.from(analytic.imag.slice(0, n));
+    return Array.from(analytic.imag);
   }
 );
 
