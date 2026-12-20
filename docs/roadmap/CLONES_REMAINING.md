@@ -3,11 +3,11 @@
 Measured on `main` at `9dc97c56` (`refactor(functions): P6-11 GPU chain lifecycle consolidation (#542)`), with
 `@danielsimonjr/repo-tools` **2.3.0** (`repo-tools clones`) and the tool defaults. This file is a
 measurement only, and it classifies no pair. Phase 7 is a runtime-speed phase
-([`docs/plans/PHASE_7_PERFORMANCE_PLAN.md`](../plans/PHASE_7_PERFORMANCE_PLAN.md)); a clone pair is worked
+([`docs/archive/plans/PHASE_7_PERFORMANCE_PLAN.md`](../archive/plans/PHASE_7_PERFORMANCE_PLAN.md)); a clone pair is worked
 there only when merging it makes code faster. The measurement procedure is documented in
-[`CLONES_PHASE_6_PLAN.md`](../plans/CLONES_PHASE_6_PLAN.md) and
-[`CLONES_REFACTOR_PLAN.md`](../plans/CLONES_REFACTOR_PLAN.md). The Phase 6 ledger (`40466a97`, 553 pairs) and its
-verdicts are in git history at `d68f3a78` and in [`CLONES_PHASE_6_PLAN.md`](../plans/CLONES_PHASE_6_PLAN.md).
+[`CLONES_PHASE_6_PLAN.md`](../archive/plans/CLONES_PHASE_6_PLAN.md) and
+[`CLONES_REFACTOR_PLAN.md`](../archive/plans/CLONES_REFACTOR_PLAN.md). The Phase 6 ledger (`40466a97`, 553 pairs) and its
+verdicts are in git history at `d68f3a78` and in [`CLONES_PHASE_6_PLAN.md`](../archive/plans/CLONES_PHASE_6_PLAN.md).
 
 **Tool version.** `repo-tools` 2.2.4, the `REPO_TOOLS_VERSION` pin in `.github/workflows/ci.yml`, has no
 `clones` subcommand (`repo-tools: unknown subcommand or option 'clones'`); its subcommands are `map`,

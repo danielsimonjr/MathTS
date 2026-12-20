@@ -1,42 +1,51 @@
-# Plan: Phase 6 clone pairs — merge or keep
+# Plan: remaining clone pairs — merge or keep
 
-**Status:** planning only. This file is the contract for the Phase 6 build PRs. It changes no runtime source.
-**Ledger:** [`docs/roadmap/CLONES_REMAINING.md`](../roadmap/CLONES_REMAINING.md), the Phase 6 measurement, committed with this plan.
-**Tree reviewed:** `40466a97` (`docs(roadmap): Sprint 5R close-out (#528)`), which is `main` at the time of this plan.
-**Tool:** `@danielsimonjr/repo-tools` 2.3.0, command `repo-tools clones`. The CI pin `REPO_TOOLS_VERSION: 2.2.4` has no `clones` subcommand (`repo-tools: unknown subcommand or option 'clones'`). That pin is for `repo-tools check` and stays as it is.
-**Procedure:** the clone-reduction loop in this file and [`CLONES_REFACTOR_PLAN.md`](./CLONES_REFACTOR_PLAN.md) (historical plan for `156e4ea8`, not rewritten).
+> **🗄️ Historical / completed.** This document records finished work and was moved to `docs/archive/` on 2026-12-20. It is kept for reference and is not current guidance.
+
+**Status:** planning only. This file is the contract for later implementation PRs. It does not change runtime source.
+**Ledger:** [`docs/roadmap/CLONES_REMAINING.md`](../../roadmap/CLONES_REMAINING.md), written by `156e4ea8` (`refactor: share same-algorithm clones and ledger every remaining pair (#473) (#494)`). That path is the clone ledger. There is no `docs/analysis/CLONES_REMAINING.md` and no differently named #473 look-alike ledger.
+**Tree reviewed:** `156e4ea8`, which is `main` at the time of this plan. The ledger's "After this follow-up" column is this tree. The counts below were re-measured; they match that column, and the tool also reports `parseErrors=5`, which the ledger does not.
+**Tool:** `@danielsimonjr/repo-tools` 2.3.0, command `repo-tools clones`.
 
 ## Judgment
 
-The rules are the ones `CLONES_REFACTOR_PLAN.md` used, so MERGE and KEEP mean the same thing in both plans.
+A pair is **MERGE** when both bodies share the control flow and the difference is an output template, a combiner invoked once per call, or a choice made outside the element loop. That is the case the ledger was too willing to call a look-alike: `setSymDifference` and `setUnion` share the empty-set preamble and differ only in the final `concat(...)`.
 
-A pair is **MERGE** when both bodies share the control flow and the difference is an output template, a combiner invoked once per call, or a choice made outside the element loop.
+A pair is **KEEP** when the differing expression is the numeric definition, a precision / NaN / pivot policy, a typed-dispatch signature, a callback or mode branch inside a measured hot loop, a sandbox or SHA-384 gate, a worker-bundle layering ban, or an AssemblyScript operator that is the kernel (including `@inline` per element). A boolean checked once after a cold loop, or a callback invoked once, is still MERGE. A boolean inside the element loop is KEEP.
 
-A pair is **KEEP** when the differing expression is the numeric definition, a precision / NaN / pivot policy, a typed-dispatch signature, a callback or mode branch inside a measured hot loop, a sandbox or SHA-384 gate, a layering ban from the dependency graph, or an AssemblyScript operator that is the kernel (including `@inline` per element). PR #454 measured a shared per-element callback 56% to 643% slower on the sub-threshold path. A boolean checked once per call is still MERGE. A boolean inside the element loop is KEEP.
+"Editing AssemblyScript rebuilds the binary" is a cost of a merge, not a reason to keep two copies of one loop. "The markup differs" is not a reason to keep two printers that walk the same children. "The formulas differ" is a reason only when the formula is what the loop computes.
 
-Phase 6 adds three rules.
-
-1. **A carried reason is checked against the current code.** 548 of the 553 pairs were in the `156e4ea8` report and carry a verdict from the previous plan. Fifteen of those KEEP reasons do not survive a reading of the current bodies; those pairs are MERGE here. [Verdicts that changed](#verdicts-that-changed) quotes each old reason and the code that answers it.
-2. **The residue left after a shared envelope is KEEP when the residue is the element loop.** PR-H (#504) moved the worker `sum` / `prod` / `norm` envelope into `reduceScalar`. The pairs still report (0.710 and 0.610) because the remaining bodies are the sequential loops, and folding those loops into one is the #454 loss. The same holds for every worker method that keeps a sequential `for` after its envelope moves.
-3. **A helper must be smaller than what it replaces.** When the shared region is about as large as the callback surface a helper would need, the pair is KEEP. `WASMBackend` `inverse` / `choleskyDecomposition` / `luDecomposition` is the case: about ten shared lines against five callbacks.
+Each implementation PR keeps the public name and the numeric result. The old names stay as wrappers. A mode flag inside a hot numeric loop is out of scope. Each published-package change carries a patch changeset. Do not edit `package.json` `"version"` by hand. Do not merge, tag, release, or publish. Leave PR #398 alone.
 
 ## Baseline
 
-Measured on `40466a97` with the tool defaults (there is no `repo-tools.config.json` in the repo; the ledger lists the flag values):
+Re-measured on `156e4ea8` with the tool defaults (no `repo-tools.config.json` in the repo):
+
+| Flag                | Value |
+| ------------------- | ----- |
+| `--min-nodes`       | 50    |
+| `--shingle`         | 6     |
+| `--near`            | 0.6   |
+| `--containment`     | 0.9   |
+| `--containment-min` | 20    |
+| `--rare`            | 60    |
+| `--min-shared`      | 3     |
 
 ```
-files=1230 parseErrors=0 units(minNodes=50)=2653
-nodes p50=109 p90=327 p99=827 max=3705
-exact groups=10 (units in them=39) text-identical groups=4
-near pairs=553 by jStruct: 0.9 or more: 109, 0.8 to 0.9: 159, 0.7 to 0.8: 90, 0.6 to 0.7: 171, below 0.6 (containment): 24
-units by folder: assembly/src=150 autograd/src=51 compat/src=9 core/src=227 expression/src=157 functions/src=1564 gpu/src=14 matrix/src=190 packages/typed-function=2 packages/workerpool=62 parallel/src=51 plot/src=36 tensor/src=58 workbook/src=82
+files=1219 parseErrors=5 units(minNodes=50)=2604
+nodes p50=110 p90=327 p99=827 max=3705
+exact groups=12 (units in them=43) text-identical groups=4
+near pairs=573 by jStruct: 0.9 or more: 112, 0.8 to 0.9: 164, 0.7 to 0.8: 91, 0.6 to 0.7: 181, below 0.6 (containment): 25
+units by folder: assembly/src=151 autograd/src=51 compat/src=9 core/src=228 expression/src=154 functions/src=1517 gpu/src=14 matrix/src=191 packages/typed-function=2 packages/workerpool=61 parallel/src=50 plot/src=36 tensor/src=58 workbook/src=82
 ```
 
-`109 + 159 + 90 + 171 + 24 = 553`. Two runs on the same tree wrote byte-identical `clones.json`, so a count that moves after a PR is the PR.
+`112 + 164 + 91 + 181 + 25 = 573`. Five files contain tree-sitter `ERROR` nodes. The scanner still extracts units from those files. Those five files are not a clone class.
+
+The 12 exact groups are also near pairs at `jStruct` 1. Their units: `_carlsonRC` (2), `_batchedMatmul` trio (3), `isSafeMethod` (3), `factory` (3), `mulberry32` (2), `Complex.tan`/`tanh` (2), `Complex.cot`/`coth` (2), `isBigNumber` (2), `setSymDifference`/`setUnion` (2), and three unary `Float64Array` groups (11 + 8 + 3). `43` units. The four text-identical groups are `isSafeMethod` (core ↔ functions), `mulberry32` ↔ `_workerMulberry32`, `factory` (expression ↔ functions), and `isBigNumber` (expression ↔ functions). Expression `isSafeMethod` is not text-identical: it casts `method as string`. Core `factory` is not text-identical: the generic constraint differs.
 
 ### Re-measure
 
-From the repo root, with `@danielsimonjr/repo-tools@2.3.0` installed outside the repo (`npm install @danielsimonjr/repo-tools@2.3.0` in a scratch directory):
+From the repo root, with `@danielsimonjr/repo-tools@2.3.0` installed outside the repo (a global install needs a writable prefix; `npm install @danielsimonjr/repo-tools@2.3.0` in a scratch directory works):
 
 ```bash
 repo-tools clones . --src \
@@ -45,707 +54,526 @@ repo-tools clones . --src \
   parser/src units/src numbers/src ast/src evaluator/src linalg/src \
   arithmetic/src trigonometry/src statistics/src signal/src \
   parallel/src workbook/src assembly/src compat/src gpu/src plot/src \
-  --out=../tmp/clones-phase-6
+  --out=../tmp/clones-baseline
 ```
 
-`--src` is one flag; it takes every following argument until the next flag. `--out` must be relative to the repo root, and its parent must be writable. Do not commit `inventory.jsonl` or `clones.json`.
+`--src` is one flag. It takes every following argument until the next flag. Repeating `--src=` is a usage error. `--out` must be relative to the repo root; an absolute path is rejected. The parent of that relative path must be writable. Do not commit `inventory.jsonl` or `clones.json`.
 
-Each build PR runs this command on its branch and pastes the `exact groups=` and `near pairs=` lines, before and after, into the PR description. It also lists every pair that appeared. A pair the PR creates is judged by the rules above in the PR, not deferred silently.
+Re-measure after each implementation PR. Do not predict a new total. The pairs this plan marks MERGE should leave the report or shrink under 50 nodes. The KEEP cliques should remain.
 
 ## Accounting
 
-| Verdict                       | Pairs |
-| ----------------------------- | ----: |
-| MERGE (11 build PRs, P6-1–11) |    20 |
-| KEEP                          |   533 |
-| Total near pairs              |   553 |
+| Verdict                | Pairs |
+| ---------------------- | ----: |
+| MERGE (nine later PRs) |    16 |
+| KEEP                   |   557 |
+| Total near pairs       |   573 |
 
-The [appendix](#appendix) lists every pair once with its verdict and reason. Exact-group pairs are listed at `j` 1.000. No KEEP pair shares a unit with a MERGE pair, so each PR's expected drop is exactly its own pairs.
+The appendix lists every pair once. Exact-group pairs are included at `jStruct` 1.
 
-| PR    | MERGE pair                                                     |     j | Previous verdict |
-| ----- | -------------------------------------------------------------- | ----: | ---------------- |
-| P6-1  | `rotateLeft` ↔ `rotateRight` (exact group 10)                  | 1.000 | new pair         |
-| P6-1  | `swapOperands` ↔ `deleteNode`                                  | 0.649 | new pair         |
-| P6-2  | `_xgcdBigNumber` ↔ `_xgcdFraction`                             | 0.846 | KEEP             |
-| P6-3  | `rosenbrockSolve` ↔ `rodasSolve`                               | 0.678 | KEEP             |
-| P6-4  | `gradL1` ↔ `gradHuber`                                         | 0.770 | KEEP             |
-| P6-5  | `Complex.tan` ↔ `tanh`                                         | 0.803 | KEEP             |
-| P6-5  | `Complex.cot` ↔ `coth`                                         | 0.706 | KEEP             |
-| P6-5  | `Complex.tan` ↔ `cot`                                          | 0.683 | new pair         |
-| P6-5  | `Complex.tanh` ↔ `coth`                                        | 0.636 | new pair         |
-| P6-6  | workerpool `exec` ↔ `execFunction`                             | 0.684 | KEEP             |
-| P6-7  | workerpool `runChunks` ↔ `reduce`                              | 0.680 | KEEP             |
-| P6-7  | workerpool `reduceScalar` ↔ `runChunks`                        | 0.664 | new pair         |
-| P6-7  | workerpool `sort` ↔ `reduce`                                   | 0.662 | KEEP             |
-| P6-7  | workerpool `sort` ↔ `runChunks`                                | 0.616 | KEEP             |
-| P6-8  | worker `tensordotChunk` ↔ `ComputePool` `tensordotChunkKernel` | 0.971 | KEEP             |
-| P6-9  | functions `asAllocHeader` ↔ matrix `allocAsTypedView`          | 0.727 | KEEP             |
-| P6-10 | functions ↔ matrix `WasmLoader.loadNodeWasm`                   | 0.952 | KEEP             |
-| P6-10 | functions ↔ matrix `WasmLoader.loadBrowserWasm`                | 0.919 | KEEP             |
-| P6-10 | functions ↔ matrix `WasmLoader.precompile`                     | 0.877 | KEEP             |
-| P6-11 | `chainGpuDispatchImpl` ↔ `chainReduceGpuDispatchImpl`          | 0.888 | KEEP             |
+| MERGE                                      | Pairs | Later PR |
+| ------------------------------------------ | ----: | -------- |
+| `setSymDifference` / `setUnion` flatten    |     1 | B        |
+| `AssignmentNode` string / HTML / TeX       |     3 | A        |
+| `ObjectNode` string / HTML                 |     1 | A        |
+| `unflattenl` / `unflattenr`                |     1 | C        |
+| `cleanUnivariatePoly` / `renderIntPoly`    |     1 | D        |
+| pageRank / betweenness / eigenvector shell |     3 | E        |
+| `Fraction.floor` / `ceil`                  |     1 | F        |
+| `flipRows` / `flipCols`                    |     1 | G        |
+| worker `sum` / `prod` / `norm`             |     3 | H        |
+| AssemblyScript Airy Ai / Bi series         |     1 | I        |
 
-By band, the MERGE pairs are 4 at `jStruct` 0.9 or more, 4 at 0.8 to 0.9, 3 at 0.7 to 0.8, 9 at 0.6 to 0.7, and none below 0.6.
+## What the ledger called a skip, and this plan merges
 
-### Exact groups (10)
+The ledger's class bullets ("different markup", "different jobs", "loop shell", "measured hot path", "an AssemblyScript edit rebuilds the binary") are the lenient skips. These sixteen pairs fail that test because the shared region is the algorithm and the difference is a template or a once-per-call choice.
 
-| Group | Units                                                                    | Verdict | Reason                                                                                                                                          |
-| ----: | ------------------------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-|     1 | 11 unary `Float64Array` overloads (`sign`, `cbrt`, `round`, …), 62 nodes | KEEP    | One `Math.*` call per element in a monomorphic loop. A shared loop is the #454 loss.                                                            |
-|     2 | 8 unary `Float64Array` overloads (`log10`, `log2`, `log1p`, …), 74 nodes | KEEP    | Same as group 1.                                                                                                                                |
-|     3 | `_batchedMatmul`, `_batchedMatmulGradA`, `_batchedMatmulGradB`           | KEEP    | `A@B`, `dY@Bᵀ`, `Aᵀ@dY` with different `m`/`k`/`n` and offsets, on the tape hot path.                                                           |
-|     4 | `isSafeMethod` in core, expression, functions                            | KEEP    | Sandbox predicate. Each package calls its own copy; the core copy is not on `internal`.                                                         |
-|     5 | `factory` in core, expression, functions                                 | KEEP    | The generic constraint differs. Core's `Record<string, unknown>` is TS2345 at the expression and functions call sites.                          |
-|     6 | `csc` / `sec` / `cot` `Float64Array` overloads                           | KEEP    | Same as group 1.                                                                                                                                |
-|     7 | `_carlsonRC` in AssemblyScript and in the JS bridge                      | KEEP    | The JS body is the fallback when the module is absent. AssemblyScript cannot import a TypeScript package.                                       |
-|     8 | `mulberry32` ↔ `_workerMulberry32`                                       | KEEP    | `workerpool` cannot import `core`. The roadmap's standing example of a KEEP the dependency graph forces. `worker-numerics.test.ts` pins parity. |
-|     9 | `isBigNumber` in expression and functions                                | KEEP    | Local guards. A cross-module re-export measured about 40% slower on the Tukey path; `is-guards-local.test.ts` forbids `export *`.               |
-|    10 | `rotateLeft` ↔ `rotateRight`                                             | MERGE   | P6-1.                                                                                                                                           |
-
-The four text-identical groups (`isSafeMethod` core ↔ functions, `mulberry32` ↔ `_workerMulberry32`, `factory` expression ↔ functions, `isBigNumber` expression ↔ functions) are members of groups 4, 8, 5, and 9 and are KEEP for the same reasons.
-
-## Verdicts that changed
-
-Against the `156e4ea8` plan: 15 pairs move from KEEP to MERGE, 2 move from MERGE to KEEP, 5 pairs are new (all MERGE), and 32 KEEP pairs keep the verdict with a rewritten reason.
-
-### KEEP to MERGE (15)
-
-| Pair (j)                                                                                | Old reason                                                                                                                                    | Why it does not hold now                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tensordotChunk` ↔ `tensordotChunkKernel` (0.971)                                       | `dist/worker.js` cannot import `core`, `parallel`, or `functions`; the bodies have drifted and a parity test is the pin.                      | The ban runs one way. `parallel` already imports `forEachMultiIndex` and `chunkTyped` from `workerpool`, so the kernel can live in `workerpool` and `parallel` can call it. The `ComputePool` doc comment already says the kernel is meant to be in one place. The drift is `Array.from` copies of readonly axes and buffer unwrapping; the loops and accumulation order match. No test names either kernel. |
-| `loadNodeWasm` (0.952), `loadBrowserWasm` (0.919), `precompile` (0.877)                 | `matrix` dynamically imports `./wasm/integrity.js`; `functions` statically calls `verifyWasmIntegrity`. Folding can skip the SHA-384 compare. | Both `integrity.ts` files are one `export { … } from '@danielsimonjr/mathts-core/internal'`. A diff of the method bodies leaves only that import and comments. Moved into `WasmModuleLoader`, the compare sits in the module that defines it, and no path loses it.                                                                                                                                          |
-| `chainGpuDispatchImpl` ↔ `chainReduceGpuDispatchImpl` (0.888)                           | A shared template can pop the wrong per-device error scope and read zeros.                                                                    | The LIFO hazard is concurrency, and both impls already run inside `serializeGpu` (lines 304 and 496). The hazard inside one call is an unbalanced push/pop, and today it is guarded by two hand-written copies of the `scopePushed` / `scopePopped` `finally` block. One lifecycle owning one push and one pop is the safer shape.                                                                           |
-| `_xgcdBigNumber` ↔ `_xgcdFraction` (0.846)                                              | BigNumber arithmetic against Fraction arithmetic; the loop is the same shape and the operations are not.                                      | The operations are the same; only the method names differ (`div`/`divide`, `minus`/`subtract`, `times`/`multiply`, `lt`/`lessThan`, `neg`/`negate`, `isInt`/`isInteger`). `mod`, `floor`, and `isZero` already match. No `number` path and no measured loop.                                                                                                                                                 |
-| `Complex.tan` ↔ `tanh` (0.803), `cot` ↔ `coth` (0.706)                                  | A helper that takes four trig callbacks is longer than the four-line methods.                                                                 | After #516 each method also carries the `HYPERBOLIC_OVERFLOW_ARG` branch. The helper needs two booleans, not callbacks: `tanh z = -i tan(iz)` swaps the doubled arguments and the output order; `cot` / `coth` flip the denominator and negate one part.                                                                                                                                                     |
-| `gradL1` ↔ `gradHuber` (0.770)                                                          | `sign(residual)` against `2*clamp(residual,-1,1)` inside the row loop; a callback there is the #454 loss.                                     | No callback is needed. The loss is chosen once per call, before the row loop, and each loss keeps its own monomorphic influence loop. The accumulation over free parameters is the same code.                                                                                                                                                                                                                |
-| `asAllocHeader` ↔ `allocAsTypedView` (0.727)                                            | One pins a header; the other pins a header plus a typed view.                                                                                 | Both pin a buffer, allocate the 12-byte header, and write `[buffer, dataStart, byteLength]` as little-endian `u32`s. The view is one constructor call after that, once per call.                                                                                                                                                                                                                             |
-| `exec` ↔ `execFunction` (0.684)                                                         | `exec` sends a named method plus a transfer list; `execFunction` sends a function value.                                                      | That is the argument list of one `pool.exec` call. The pool check, the timeout, and the `_recordExecution` bookkeeping are the same. Once per chunk, not per element.                                                                                                                                                                                                                                        |
-| `runChunks` ↔ `reduce` (0.680), `sort` ↔ `reduce` (0.662), `sort` ↔ `runChunks` (0.616) | The parallel envelope matches; arity, dtype, chunk task, or result shape differs, so this is outside the `sum`/`prod`/`norm` shell.           | "Outside the shell" scoped PR-H; it is not a difference. `sort` and `reduce` inline the `runChunks` envelope. The k-way merge, the partial fold, and `.flat()` run once per call after the chunks return: the combiner case PR-H already used.                                                                                                                                                               |
-| `rosenbrockSolve` ↔ `rodasSolve` (0.678)                                                | Different tableaus; the shared `_rk` shell already exists.                                                                                    | Neither solver calls `_rk` (that shell serves `_rk23` / `_rk45`). Validation, the Hairer initial step, the overshoot clamp, `F0` / `J`, the scaled RMS error norm, the accept test, step control, and the min/max clamp are the same. The tableau is the step body, run once per step beside an O(n³) factorization.                                                                                         |
-
-### MERGE to KEEP (2)
-
-`sum` ↔ `prod` (0.710) and `sum` ↔ `norm` (0.610) in `packages/workerpool/src/index.ts`. PR-H (#504) moved their envelope into `reduceScalar`. What still pairs is each sequential closure (`+=` from 0, `*=` from 1, or squares then `Math.sqrt`): the element loop. Rule 2.
-
-### New pairs (5)
-
-`rotateLeft` ↔ `rotateRight` (j 1.000, exact group 10), `swapOperands` ↔ `deleteNode` (0.649), `Complex.tan` ↔ `cot` (0.683), `Complex.tanh` ↔ `coth` (0.636), and `reduceScalar` ↔ `runChunks` (0.664). All five are MERGE.
-
-### Rewritten KEEP reasons (32)
-
-The verdict is unchanged. The old reason no longer described the current code, or it grouped the pair with a different case.
-
-- 20 worker per-element method pairs (`scale`, `bitwiseNot`, `unary`, `applyKernel`, `applyKernel2`, `elementwise`, `bitwiseBinary`, `bitwiseScalar`, `dot`, `distance`, `matmul`, `matvec`, `distanceMatrix`, `outer`). Their envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential loop over elements or rows, and the chunk task. Routing them through `runParallel` is optional cleanup and retires no pair (rule 2).
-- 3 worker-bundle pairs: `gammaSampleRng` ↔ `_workerGammaRandom`, `fftCoreFloat64` ↔ `fftFrameInPlace`, `gaussQuadSerial` ↔ `integrateChunk`. The old reason grouped them with `tensordot`. Unlike `tensordot`, these kernels live in `functions`, and `functions` does not depend on `workerpool`; `dist/worker.js` cannot import `functions`.
-- 3 substitution pairs with a reason specific to the axis: `condest` `luSolve` / `luSolveTranspose`, Gaussian-process `forwardSolve` / `backSolveTranspose`, and `tensor` `forwardSub` / `backSub`.
-- 3 `WASMBackend` pairs (`inverse`, `choleskyDecomposition`, `luDecomposition`). Rule 3.
-- 2 `ParallelMatrix` pairs (`dotProduct` / `sum`, `elementwise` / `scale`). The parallel shell is already `scatterBlocks` / `sumBlocks`; the residue is the element loop.
-- `compileFunctionNode` ↔ `compileArrayNode` (j 0.105). A containment false match, not a sandbox pair: the child-compile loop of `compileArrayNode` sits inside `compileFunctionNode`.
+| Ledger skip                                                                                               | Bodies                                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `setSymDifference` / `setUnion` "the result is `concat(diff, diff)` against `concat(symDiff, intersect)`" | Lines 52–59 and 69–76 are the same empty-set flatten. Line 60 vs line 77 is the only difference, and it runs once.                                                                                                                                                       |
+| `AssignmentNode` printers "different markup per output kind"                                              | `_toString` (302), `_toHTML` (349), and `_toTex` (383) each render object, index, and value, then apply `needParenthesis`, then join with `=`. The parenthesis glyphs and the `=` span differ.                                                                           |
+| `ObjectNode` `_toString` / `_toHTML`                                                                      | Both walk `hasOwnProperty` keys. The entry text and the braces differ. `_toTex` (225) is the same walk and is not a reported pair; the helper should take it as a third call.                                                                                            |
+| `unflattenl` / `unflattenr` "different jobs"                                                              | Same recursion and the same `isAssociative` test. Right pops and builds `[popped, current]`. Left shifts and builds `[current, shifted]`. Cold CAS tree walk.                                                                                                            |
+| `Fraction.floor` / `ceil` "remainder adjustment"                                                          | Shared `denominator === 1n` return and toward-zero bigint division. Floor subtracts `1n` when the value is negative and not exact. Ceil adds `1n` when it is positive and not exact. One comparison per call, no element loop.                                           |
+| `flipRows` / `flipCols` "different index maps"                                                            | Same allocation and the same `i, j` nest. The source index is `(m-1-i)*n+j` or `i*n+(n-1-j)`. Select the nest once, before the loops.                                                                                                                                    |
+| centrality "one base would branch on `ranks` vs `centrality`"                                             | `runCentralityRestarts` is already shared. What remains is reading `restarts` / `restartSeed` / `aggregation`, the `restarts === 1` path, and packing the single result. The kernels stay. The packer is a callback invoked once.                                        |
+| worker `sum` / `prod` / `norm` "measured hot path"                                                        | The parallel envelope matches (`shouldParallelize`, `chunkFloat64Array`, `exec` of one chunk task, reduce partials, `ParallelResult`). The sequential loops differ and stay as closures invoked once. `runChunks` (2289) is the existing precedent.                      |
+| Airy series "AssemblyScript"                                                                              | `_airyAiSeries` (396) and `_airyBiSeries` (423) share the series loop. The return is `AI0*f - AI_PRIME0*g` or `sqrt(3)*(AI0*f + AI_PRIME0*g)`. JS already did this: `airyScalar` checks `combine` once after the loop (`functions/src/wasm/special/scalars.ts` 509–512). |
 
 ## Pull requests
 
-Eleven PRs. Each branches from `main`, is mergeable alone, and lands on its own. They do not stack. P6-6, P6-7, and P6-8 edit different parts of `packages/workerpool/src/index.ts`; whichever lands later rebases. P6-9 and P6-10 edit different files in `core/src/`.
+Land them one at a time, each against `main`, and re-measure before the next. They do not stack. JS-only cold edits come first. The worker shell is gated on a measurement. The AssemblyScript edit is last because it rebuilds `mathts-as.wasm` and the SHA-384 manifest.
 
-Recommended order: the cold JavaScript edits first (P6-1 to P6-4), then the two gated hot-path edits (P6-5, P6-7) beside the small P6-6, then the cross-package and security-adjacent ones (P6-8 to P6-11).
+### PR-A — expression printers
 
-Every PR follows these rules.
+**Package:** `expression`. **Pairs retired:** 4 (three assignment, one object).
 
-- **Pins first.** The first commit adds the pinning tests the section names and is green against the old code. The refactor follows in a later commit, and the pins stay green unchanged.
-- **Same names, same numbers.** Public names and signatures stay, and numeric results stay bit-identical unless the section says otherwise. A mode flag inside a hot loop is out of scope.
-- **Changesets.** One patch changeset for each published package the PR changes. Do not edit `package.json` `"version"` by hand.
-- **Gates.** `bun run typecheck` (0 errors), `bun run lint`, the section's tests, `node tools/test/check-export-lock.mjs`, and, after `bun run build`, `node tools/test/check-bundle-budget.mjs`. When the budget reports drift this PR caused, refresh it with `--write` and commit the file in the same PR.
-- **Pre-commit.** When a package `src/` or `assembly/` file is staged, the hook runs `docs:deps` and `docs:functions` and stages `docs/api` and `docs/reference` (the `docs/Architecture` reports are not committed). `docs:functions` reads each package's built `dist` and refuses a stale one, so build the changed packages before committing. A test-only `.ts` change runs `docs:deps` for the file census. Every commit runs `check:file-census` and `check:duplicates:fast`. Commit what the hook regenerates. Do not use `--no-verify`.
-- **Re-measure** as described under [Re-measure](#re-measure).
-
-### P6-1 — scalar mutation: pick-and-replace and rotation side
-
-**Package:** `functions`. **File:** `functions/src/scalar-mutate.ts`. **Pairs retired:** 2, one of them exact group 10.
-
-Two module-private helpers:
+Add nothing public. Helpers stay inside the node factories so they can see the local `needParenthesis` (Assignment) and `hasOwnProperty` (Object).
 
 ```ts
-type OpNode = Extract<ScalarNode, { kind: 'op' }>;
-
-function replaceBinaryOp(
-  node: ScalarNode,
-  rng: SeededRng,
-  ctx: ScalarMutationContext,
-  replacement: (current: OpNode) => ScalarNode
-): ScalarNode | null;
-
-function rotateAt(opNode: ScalarNode, side: 0 | 1): ScalarNode | null;
+function renderAssignment(
+  render: (node: MathNode, options?: StringOptions) => string,
+  markup: { paren: (value: string) => string; eq: string }
+): string;
 ```
 
-`replaceBinaryOp` is the body that `swapOperands` (261) and `deleteNode` (348) share: `collectPaths` with the binary-op predicate, the empty check, `paths[rng.nextInt(paths.length)]`, `nodeAt`, the arity guard, `replaceAt(node, path, replacement(current))`, then `accepts(ctx.grammar, next) ? next : null`. `swapOperands` passes `(c) => ({ kind: 'op', op: c.op, args: [c.args[1], c.args[0]] })`. `deleteNode` passes `(c) => c.args[rng.nextInt(2)]`; that draw still comes after the path draw, so the RNG sequence does not change. The callback runs once per call.
+`_toString` passes `(value) => '(' + value + ')'` and `' = '`. `_toHTML` passes the existing parenthesis spans, including the class spelling `math-paranthesis`, and the existing `math-assignment-operator` span around `=`. `_toTex` passes `` (value) => `\\left(${value}\\right)` `` and `'='`. `needParenthesis(this, options && options.parenthesis, options && options.implicit)` stays the guard. `_toMathML` (372) stays a separate algorithm: a symbol left-hand side becomes `<mrow>`, anything else becomes escaped `toString()`.
 
-`rotateAt` replaces `rotateLeft` (366) and `rotateRight` (381), which are private. It keeps both guards. With `pivot = opNode.args[side]` and `other = opNode.args[1 - side]`:
+```ts
+function renderObjectEntries(
+  entry: (key: string, node: MathNode) => string,
+  separator: string,
+  wrap: (joined: string) => string
+): string;
+```
 
-- side 0 (today's `rotateLeft`): `inner = op(opNode.op, [pivot.args[1], other])`, result `op(pivot.op, [pivot.args[0], inner])`;
-- side 1 (today's `rotateRight`): `inner = op(opNode.op, [other, pivot.args[0]])`, result `op(pivot.op, [inner, pivot.args[1]])`.
+One `for...in` plus `hasOwnProperty`. `_toString` joins `key: value` with `', '` inside `{}`. `_toHTML` uses the property, colon, and separator spans and the curly parenthesis spans. `_toTex` uses `'\\mathbf{' + key + ':} & ' + ... + '\\\\'`, separator `'\n'`, and the `array` wrap. That third call is not a reported pair; it is the same walk.
 
-In `rotateTree` the coin becomes `const first = rng.next() < 0.5 ? 0 : 1` and the call `rotateAt(current, first) ?? rotateAt(current, first === 0 ? 1 : 0)`, which keeps the existing fallback when only one direction is possible.
+`RelationalNode._toHTML` (242) repeats the precedence walk that `renderRelational` (47) already performs for `_toString` and `_toTex`. Point `_toHTML` at `renderRelational` with the HTML parenthesis spans and `escape(operatorMap[cond])` in the join. That call retires no reported pair (`_toString` already uses the helper, so the detector does not pair them).
 
-**Public API and export lock:** `swapOperands`, `deleteNode`, and `rotateTree` keep their signatures. No export changes.
+Leave `AccessorNode`, `ArrayNode._toTex`, `ConditionalNode._toTex`, and every `toMathML`. Parenthesis, Block, FunctionAssignment, and Array string/HTML are under the 50-node cutoff; they are not part of this PR.
 
-**Risk.** A changed RNG draw order changes every seeded search result. A rotation with its operands swapped builds a valid tree with a different value, which only a golden test catches.
+**Risk.** HTML and TeX strings drift, including the `math-paranthesis` spelling. A helper that "fixes" that spelling changes snapshots.
 
-**Pins first** (add the ones `scalar-mutate.test.ts` does not already have): golden `rotateTree` output for both coin outcomes on a tree where both rotations apply, and on trees where only the left or only the right applies; `deleteNode` with a stubbed `nextInt` sequence, asserting which child survives; `swapOperands` on `-` and `/`.
-
-**Tests that stay green:**
+**Tests.** `expression/tests/AssignmentNode.test.ts`, `expression/tests/ObjectNode.test.ts`, `expression/tests/RelationalNode.test.ts`. Golden strings for assignment string, HTML, and TeX, including a parenthesized value and an indexed left-hand side. Golden HTML for a relational chain. `expression/tests/security/sandbox.test.ts` stays green; this PR does not touch `customs.ts`.
 
 ```bash
-cd functions && bunx vitest run tests/scalar-mutate.test.ts tests/scalar-search.test.ts tests/scalar-search-parallel.test.ts
-cd .. && bunx vitest run tests/integration/scalar-search-parallel.test.ts
+bunx vitest run expression/tests/AssignmentNode.test.ts expression/tests/ObjectNode.test.ts expression/tests/RelationalNode.test.ts expression/tests/security/sandbox.test.ts
 ```
 
-**Exit criteria.** Exact groups 10 → 9 (units in them 39 → 37). Near pairs 553 → 551: `jStruct` 0.9 or more −1, 0.6 to 0.7 −1. No pair involving `scalar-mutate.ts` remains or appears.
+### PR-B — set flatten
 
-### P6-2 — `xgcd` over a ring adapter
+**Package:** `functions`. **Pairs retired:** 1 exact group (2 units).
 
-**Package:** `functions`. **File:** `functions/src/arithmetic/xgcd.ts`. **Pairs retired:** 1.
-
-Inside the factory, where `BigNumber` and `Fraction` are in scope:
+New file `functions/src/set/flatten-pair.ts`:
 
 ```ts
-interface XgcdRing<T> {
-  from(v: 0 | 1): T;
-  isInt(v: T): boolean;
-  floorDiv(a: T, b: T): T; // a.div(b).floor() / a.divide(b).floor()
-  minus(a: T, b: T): T;
-  times(a: T, b: T): T;
-  lt(a: T, b: T): boolean;
-  neg(a: T): T;
+function flattenSetPair(
+  a1: MathArray | Matrix,
+  a2: MathArray | Matrix,
+  deps: {
+    size: (arr: MathArray | Matrix) => number[];
+    subset: (arr: number[], index: Index) => number;
+    Index: new (i: number) => Index;
+    flatten: (a: MathNumericType[]) => MathNumericType[];
+  },
+  combine: (b1: MathNumericType[], b2: MathNumericType[]) => MathNumericType[] | Matrix
+): MathNumericType[] | Matrix;
+```
+
+Empty side zero returns `flatten` of the other side, matching lines 52–57 and 69–74. Otherwise flatten both and call `combine` once. `createSetSymDifference` passes `(b1, b2) => concat(setDifference(b1, b2), setDifference(b2, b1))`. `createSetUnion` passes `(b1, b2) => concat(setSymDifference(b1, b2), setIntersect(b1, b2))`. The typed handlers stay the public surface.
+
+`setDifference` (53) and `setIntersect` (53) do not join this helper. Difference returns `[]` when `a1` is empty and `flatten` of `a1` when `a2` is empty, then sorts and `identify`s. Intersect returns `[]` when either side is empty. The difference empty path also casts `a1` to `Matrix` before `toArray()`; leave that behavior where it is.
+
+`functions/src/typed/set.ts` is a separate implementation. A green `typed-set.test.ts` does not cover `functions/src/set/setUnion.ts`.
+
+**Risk.** Calling `combine` per element, or routing difference and intersect through the empty-set policy, changes multiset results.
+
+**Tests.** A new `functions/tests/set-flatten-pair.test.ts` that builds `createSetUnion` and `createSetSymDifference` (or the live factory `math`) and checks both-empty, one-empty, overlap, and a nested array. The returned arrays must match the current `concat` lines.
+
+```bash
+bunx vitest run functions/tests/set-flatten-pair.test.ts
+```
+
+### PR-C — unflatten side
+
+**Package:** `functions`. **Pairs retired:** 1.
+
+In `functions/src/algebra/simplify/util.ts`, one function:
+
+```ts
+function unflatten(
+  node: MathNode & { args?: MathNode[] },
+  context: OperatorContext,
+  side: 'left' | 'right'
+): void;
+```
+
+Recurse on `node.args` with the same `side`. When `args.length > 2` and `isAssociative`, `right` pops and `makeNode([popped, current])`; `left` shifts and `makeNode([current, shifted])`. `unflattenl` and `unflattenr` remain as wrappers. `side` is not a per-node numeric callback.
+
+**Risk.** Swapping pop and shift changes associativity of flattened `+` and `*`.
+
+**Tests.** Existing simplify tests that build a left-heavy and a right-heavy tree. Add one case with three or more associative operands on each side if the suite does not already pin the child order.
+
+```bash
+bunx vitest run functions/tests --testNamePattern unflatten
+```
+
+If that pattern matches nothing, add the two tree cases next to the existing simplify tests and run that file.
+
+### PR-D — univariate printer
+
+**Package:** `functions`. **Pairs retired:** 1.
+
+New file `functions/src/typed/factorization/render-univariate.ts`:
+
+```ts
+interface UnivariateTerm {
+  zero: boolean;
+  negative: boolean;
+  absText: string;
+  absIsOne: boolean;
 }
 
-function _xgcdRing<T extends { isZero(): boolean; mod(b: T): T }>(
-  ring: XgcdRing<T>,
-  a: T,
-  b: T
-): unknown;
-```
-
-`_xgcdRing` is the current loop: build `zero` and `one` with `ring.from` on every call (as now), the integer check with the exact message `'Parameters in function xgcd must be integer numbers'`, `while (!b.isZero())`, and the final branch. `!a.isZero() ? lastx : 0` keeps the JS number `0`, and `config.matrix === 'Array' ? res : matrix(res)` stays. `_xgcdBigNumber` and `_xgcdFraction` stay as the typed-signature values, each one line over its adapter. `_xgcdFraction` keeps `if (!Fraction) throw new Error('Fraction is not available')`, and the Fraction signature is still registered only when `Fraction` is present.
-
-**Public API and export lock:** unchanged. The typed signatures `'BigNumber, BigNumber'` and `'Fraction, Fraction'` keep their names.
-
-**Risk.** The factory's BigNumber and Fraction paths have no test today: `factories-tier4.test.ts` calls `factory_xgcd` with numbers only, and the Fraction cases in `arithmetic-extended.test.ts` reach the typed `xgcd` in `functions/src/typed/arithmetic.ts`, not this factory.
-
-**Pins first.** A new test that builds `createXgcd` with core's `BigNumber` and `Fraction` (or uses `factory_xgcd` if its scope provides them) and checks, for both types: `(36163, 21199)` gives `[1247, -7, 12]`; a negative input normalizes the sign; `(a, 0)`; `(0, 0)` gives a second element that is the number `0`; a non-integer throws the exact message; `config.matrix` `'Array'` against `'Matrix'`.
-
-**Tests that stay green:**
-
-```bash
-cd functions && bunx vitest run tests/factories-tier4.test.ts tests/arithmetic-extended.test.ts tests/cov-arithmetic.test.ts <new pin file>
-```
-
-**Exit criteria.** Near pairs −1 (0.8 to 0.9). `_xgcdBigNumber` and `_xgcdFraction` drop under 50 nodes.
-
-### P6-3 — linearly implicit stiff driver
-
-**Package:** `functions`. **File:** `functions/src/numeric/solveODE.ts`. **Pairs retired:** 1.
-
-Module-private driver:
-
-```ts
-function _linearlyImplicitDriver(
-  name: 'Rosenbrock' | 'RODAS',
-  f: ForcingFunction,
-  tspan: unknown[],
-  y0raw: unknown[],
-  options: ODEOptions,
-  control: { growMax: number; shrinkMin: number; exponent: number },
-  step: (
-    t: number,
-    y: number[],
-    h: number,
-    F0: number[],
-    J: number[][]
-  ) => { yNew: number[]; err: number[] }
-): { t: number[]; y: number[][] };
-```
-
-The driver owns the `tspan` / `y0` validation (messages built from `name`: `The "Rosenbrock" stiff method requires numeric tspan`, `… requires plain-number state (y0)`), `dir`, `rtol` / `atol` / `maxIter` / `span`, the Hairer initial step or `firstStep`, the overshoot clamp, `F0 = _fArr(f, t, y)` and `J = _jacobianAt(f, t, y, F0, options)`, the scaled RMS norm of `err`, the accept test, `h *= Math.min(growMax, Math.max(shrinkMin, 0.9 * Math.pow(errNorm || 1e-10, exponent)))`, the min/max step clamp, and the `maxIter` error.
-
-- `rosenbrockSolve` passes `{ growMax: 4, shrinkMin: 0.25, exponent: -1 / 3 }` and a step that forms `W = I − hγJ`, runs the three stages, and returns `err[i] = (h / 6) * (k1[i] - 2 * k2[i] + k3[i])`.
-- `rodasSolve` passes `{ growMax: 6, shrinkMin: 0.2, exponent: -1 / 4 }` and a step that computes `fx = _fdTimeDerivative(f, t, y, F0)` first, forms `E = I/(γh) − J`, runs the six stages, and returns `err = k6`.
-
-The order of `f` evaluations is unchanged: the initial-step probe, then `F0`, the Jacobian, then (RODAS only) `fx`, then the stages. `stiffODESolver` keeps calling `rosenbrockSolve`, whose signature does not change.
-
-**Public API and export lock:** `rosenbrockSolve`, `rodasSolve`, and `createSolveODE` keep their signatures. No export changes.
-
-**Risk.** The error strings carry the method name, and no test pins them today. Moving the `fx` evaluation before the Jacobian would change call counts for a counting `f`.
-
-**Pins first.** Both methods' error strings (non-numeric `tspan`, non-number `y0`, `maxIter` reached); `t` and `y` arrays for one fixed stiff problem per method compared with `toEqual` (exact), so any reordering fails; and an `f` call count per method.
-
-**Tests that stay green:**
-
-```bash
-cd functions && bunx vitest run tests/solveode-jspath.test.ts tests/gap-stiff-rodas-oracle.test.ts tests/stiffodesolver-correct.test.ts tests/solveode-events.test.ts <new pin file>
-```
-
-**Exit criteria.** Near pairs −1 (0.6 to 0.7). If the two wrappers still report as a pair through their step bodies (three stages against six, different coefficients), the PR lists it; that residue is the tableau, which is the numeric definition, so it is KEEP.
-
-### P6-4 — robust-loss gradient
-
-**Package:** `functions`. **File:** `functions/src/fit-scalar.ts`. **Pairs retired:** 1.
-
-Replace `gradL1` (550) and `gradHuber` (570) with one closure-local function:
-
-```ts
-function gradRobust(batch: EvalBatch, loss: 'l1' | 'huber'): number[];
-```
-
-1. One pass over `frozenRows`: on the first row where `rowActive` fails, return `freeIdx.map(() => Number.POSITIVE_INFINITY)`. Otherwise store `r[j] = batch.values[row] - observed[row]`.
-2. The influence loop is chosen once, before it runs. For `'l1'`: `ws[j] = wAt(row) * (r[j] === 0 ? 0 : Math.sign(r[j]))`. For `'huber'`: `ws[j] = wAt(row) * (2 * Math.max(-1, Math.min(1, r[j])))`. Two monomorphic one-line loops, no callback.
-3. For each free parameter, `terms[j] = ws[j] * batch.grad[row * p + pi]`, then `g[fi] = pairwiseSum(terms)`.
-
-The product keeps its association: `w * s * g` is `(w * s) * g` today, and `ws[j] * g` is the same double. The result is bit-identical. `rowActive` and `wAt` are pure, so evaluating them once per row instead of once per row and parameter changes nothing; the early return still fires when any row is inactive, and an empty `freeIdx` still returns `[]`.
-
-In `runAttempt` the three `gradFn` arms (645–676) share one scatter wrapper: `gFull = new Array(p).fill(0)`, then `gFull[freeIdx[fi]] = gFree[fi]`. `l2` passes `gradL2`; `l1` and `huber` pass `gradRobust` with their tag; other losses keep `undefined`.
-
-**Public API and export lock:** unchanged; all of this is closure-local.
-
-**Risk.** Rewriting step 2 as a per-row callback is the #454 shape. A change in the product's association changes the last bit.
-
-**Pins first.** An exact (`toEqual`) gradient for L1 and for Huber on a small weighted fit with a zero residual, a residual beyond the Huber clamp, and one inactive row; and an exact BFGS result for each loss.
-
-**Tests that stay green:**
-
-```bash
-cd functions && bunx vitest run tests/fit-scalar-parameters.test.ts <new pin file>
-```
-
-**Exit criteria.** Near pairs −1 (0.7 to 0.8). `gradRobust` has one copy and does not pair with `gradL2`; if it does, the PR lists it.
-
-### P6-5 — complex tangent family
-
-**Package:** `core`. **File:** `core/src/types/complex.ts`. **Pairs retired:** 4.
-
-Module-private helper beside `HYPERBOLIC_OVERFLOW_ARG`:
-
-```ts
-function tanFamily(t: number, h: number, cot: boolean, hyperbolic: boolean): Complex {
-  let s: number;
-  let q: number;
-  if (Math.abs(h) > HYPERBOLIC_OVERFLOW_ARG) {
-    s = 2 * Math.sin(t) * Math.exp(-Math.abs(h));
-    q = Math.sign(h);
-  } else {
-    const d = cot ? Math.cosh(h) - Math.cos(t) : Math.cos(t) + Math.cosh(h);
-    s = Math.sin(t) / d;
-    q = Math.sinh(h) / d;
-  }
-  if (cot) {
-    if (hyperbolic) s = -s;
-    else q = -q;
-  }
-  return hyperbolic ? new Complex(q, s) : new Complex(s, q);
-}
-```
-
-`tan()` is `tanFamily(2re, 2im, false, false)`, `cot()` is `tanFamily(2re, 2im, true, false)`, `tanh()` is `tanFamily(2im, 2re, false, true)`, and `coth()` is `tanFamily(2im, 2re, true, true)`. Each result matches today's bits. Floating-point addition commutes exactly (`cos 2y + cosh 2x`), `-(a / d)` equals `(-a) / d`, and `-(2 * s * e)` equals `(-2) * s * e`. The only difference is the sign bit of a NaN, which JavaScript does not expose.
-
-**Public API and export lock:** the four methods keep their names; `Complex` keeps its kind.
-
-**Risk.** These are scalar hot paths that `functions` reaches through typed dispatch. Two predictable branches per call should cost nothing, but that is to be measured, not assumed.
-
-**Gate.** Warm at least five reps. Then time old and new alternately (ABBA) over 10⁶ random arguments, including some past the overflow threshold, for all four methods. Drop the PR if any method is slower by more than run-to-run noise.
-
-**Pins first.** Exact bits (via `Float64Array` / `Object.is`) of all four methods on a grid that crosses `HYPERBOLIC_OVERFLOW_ARG` in both signs, and includes `±0` parts and poles.
-
-**Tests that stay green:**
-
-```bash
-cd core && bun test --isolate --timeout 30000 tests/types/complex.test.ts tests/types/complex-coverage.test.ts tests/types/complex-oracle.test.ts <new pin file>
-cd ../functions && bunx vitest run tests/typed-complex.test.ts
-```
-
-**Exit criteria.** Near pairs −4: 0.8 to 0.9 −1, 0.7 to 0.8 −1, 0.6 to 0.7 −2. The four methods drop under 50 nodes.
-
-### P6-6 — timed worker exec
-
-**Package:** `packages/workerpool`. **File:** `packages/workerpool/src/index.ts`. **Pairs retired:** 1.
-
-Private method:
-
-```ts
-private async _timedExec<T>(
-  target: string,
-  params: unknown[],
-  execOptions: ExecOptions | undefined,
-  options: TaskOptions | undefined
-): Promise<T>;
-```
-
-The body is today's `exec` (712) after its options object: the `this.pool` check with the message `'WorkerPool not initialized. Call initialize() first.'`, `taskTimeout ?? this.config.taskTimeout`, `performance.now()`, `.timeout(timeout)`, and `_recordExecution` on success and on failure (rethrow). `exec` passes `(method, params, { on: options?.on, transfer: options?.transfer }, options)`. `execFunction` (740) passes `(fn as unknown as string, [arg], undefined, options)`. Today `execFunction` calls `pool.exec(fn, [arg])` with two arguments. `Pool.exec` in `@danielsimonjr/workerpool` 10.2.2 reads `options` only as a value, and its function branch is `this.exec('run', [String(method), params], options)`, so passing `undefined` is the same call.
-
-**Public API and export lock:** `exec` and `execFunction` keep their signatures. No export changes.
-
-**Risk.** Building the `{ on, transfer }` object before the pool check reads two optional fields earlier, with no side effect. Dropping a `_recordExecution` call on the failure path would skew `stats()`.
-
-**Pins first** (`execFunction` has no direct test): its result, the uninitialized throw, and a failing function counted in `totalTasksFailed`.
-
-**Tests that stay green:**
-
-```bash
-cd packages/workerpool && bun test --isolate --timeout 30000
-```
-
-**Exit criteria.** Near pairs −1 (0.6 to 0.7).
-
-### P6-7 — one parallel envelope in the worker pool
-
-**Package:** `packages/workerpool`. **File:** `packages/workerpool/src/index.ts`. **Pairs retired:** 4.
-
-Private method, replacing `runChunks` (2263):
-
-```ts
-private async runParallel<TChunk, TPart, TOut>(
+function renderDescendingUnivariate(
   length: number,
+  coeffAt: (power: number) => UnivariateTerm,
+  variable: string
+): string;
+```
+
+The loop is the descending-power printer now copied in `cleanUnivariatePoly` (45) and `renderIntPoly` (89): skip zeros, constant vs `v` vs `v^i`, elide a unit coefficient, leading sign against later `+` / `-` joiner, empty result `'0'`. `coeffAt` runs once per power.
+
+`cleanUnivariatePoly` `Math.round`s the number, then passes `zero`, `negative`, `String(abs)`, and `abs === 1`. `renderIntPoly` passes bigint facts: `c === 0n`, `c < 0n`, `(-c).toString()` or `c.toString()`, `abs === 1n`. The bigint path must not call `Number()`. `renderLinearFactor` stays separate.
+
+**Risk.** Routing a Hensel coefficient above `2^53` through `Number` silently rounds a factor string.
+
+**Tests.** Existing factor-string cases. One bigint polynomial whose coefficient is `2n ** 53n + 1n` renders that decimal, not a rounded number. One number polynomial still rounds (`1.6` prints as `2`).
+
+```bash
+bunx vitest run functions/tests --testNamePattern 'factor|univariate|renderIntPoly|cleanUnivariate'
+```
+
+### PR-E — centrality dispatch
+
+**Package:** `functions`. **Pairs retired:** 3.
+
+Next to `runCentralityRestarts` in `functions/src/typed/graph.ts`:
+
+```ts
+async function dispatchCentrality<R>(
+  opts: CentralityRestartOptions | undefined,
+  once: (seed: number) => R,
+  aggregate: (
+    vectors: Float64Array[],
+    aggregation: RestartAggregation
+  ) => Promise<unknown> | unknown,
+  packSingle: (value: R) => object
+): Promise<unknown>;
+```
+
+Read `restarts` (default 1), `restartSeed` (default 0), and `aggregation` (default `'mean'`). When `restarts === 1`, return `packSingle(once(0))`. Otherwise return `runCentralityRestarts(...)` with the existing `_splitSeed`. `pageRank` closes damping, `maxIter`, and `tol` inside `once` and packs `{ ranks }`. `betweennessCentrality` closes `directed` and `normalise` and packs `{ centrality }`. `eigenvectorCentrality` closes `maxIter` and `tol` and packs `{ centrality }`. `_pageRankOnce`, `_betweennessOnce`, `_eigenvectorOnce`, `_aggregateRanks`, `_aggregateBetweenness`, and `_aggregateEigenvector` stay. Do not branch on a result-field name inside the helper.
+
+`_aggregateEigenvector` (936) against `aggregateRestartVectors` is a different job (sign alignment, renormalize, extra result fields). That pair stays KEEP.
+
+**Risk.** The `restarts === 1` path must keep seed `0` and the field name (`ranks` vs `centrality`). A shared result object would change callers.
+
+**Tests.** `functions/tests/typed-graph-workers.test.ts`: `restarts: 1` and `restarts > 1`, and the result key.
+
+```bash
+bunx vitest run functions/tests/typed-graph-workers.test.ts
+```
+
+### PR-F — Fraction floor and ceil
+
+**Package:** `core`. **Pairs retired:** 1.
+
+On `Fraction` in `core/src/types/fraction.ts`:
+
+```ts
+private truncBound(toward: 'floor' | 'ceil'): Fraction
+```
+
+`denominator === 1n` returns `this`. `quot = this.numerator / this.denominator` stays bigint division toward zero. Exactness is `this.numerator % this.denominator === 0n`. Floor returns `quot` when `numerator >= 0n` or exact, otherwise `quot - 1n`. Ceil returns `quot` when `numerator <= 0n` or exact, otherwise `quot + 1n`. `floor` and `ceil` become one-line wrappers. Do not call `Math.floor`. `round` keeps calling `floor`.
+
+**Risk.** Using a number division, or flipping the sign test, changes negative non-integers (`-7/3` floors to `-3` and ceils to `-2`).
+
+**Tests.** `core/tests/types/fraction.test.ts` and `core/tests/types/fraction-coverage.test.ts`. Cases: positive non-integer, negative non-integer, exact fraction, denominator `1n` returns the same instance.
+
+```bash
+bunx vitest run core/tests/types/fraction.test.ts core/tests/types/fraction-coverage.test.ts
+```
+
+### PR-G — dense flip axis
+
+**Package:** `matrix`. **Pairs retired:** 1.
+
+In `matrix/src/operations/qr-family.ts`:
+
+```ts
+function flipDense(M: DenseMatrix, axis: 0 | 1): DenseMatrix;
+```
+
+Allocate once. `axis === 0` runs the row-reverse nest. `axis === 1` runs the column-reverse nest. The branch sits outside both loops. `flipRows` and `flipCols` pass a literal `0` or `1`. No per-element callback. Do not fold this into `tensor` `transposeSquare`: the index map is different, and `tensor` must not take a new dependency on this file for a one-line copy.
+
+**Risk.** An axis test inside the `i, j` loop, or a callback per element, on the LQ/QL copy.
+
+**Tests.** `matrix/tests/operations/qr-family.test.ts` (LQ/QL). One direct oracle: row-reverse and column-reverse of a non-square matrix match the current index formulas, including a 1×n and an m×1 matrix.
+
+```bash
+bunx vitest run matrix/tests/operations/qr-family.test.ts
+```
+
+### PR-H — worker scalar shell
+
+**Package:** `packages/workerpool`. **Pairs retired:** the three among `sum` (768), `prod` (806), and `norm` (1495), if the methods then drop under 50 nodes or stop pairing. Pairs of those methods with `scale`, `dot`, `bitwiseNot`, `applyKernel`, and `distance` stay KEEP.
+
+Private method beside `runChunks`:
+
+```ts
+private async reduceScalar(
+  data: Float64Array,
   options: TaskOptions | undefined,
   spec: {
-    sequential: () => TOut;
-    chunks: () => TChunk[];
-    send: (chunk: TChunk) => Promise<TPart>;
-    combine: (parts: TPart[]) => TOut;
+    sequential: () => number;
+    task: 'sumChunk' | 'prodChunk' | 'normChunk';
+    reducePartials: (parts: number[]) => number;
   }
-): Promise<ParallelResult<TOut>>;
+): Promise<ParallelResult<number>>
 ```
 
-The body is the envelope as it is now: `start`, `shouldParallelize(length, options)`, the sequential record (`result: spec.sequential()` before `duration`), then `chunks()`, then `stats()`, then `Promise.all(chunks.map((c) => spec.send(c)))`, then `result: spec.combine(parts)` before `duration`, `chunks.length`, and `workersUsed: Math.min(chunks.length, stats.totalWorkers)`. The calls happen in that order, as today.
+`sequential` is the whole sub-threshold loop, invoked once: sum starts at `0` and adds, prod starts at `1` and multiplies, norm sums squares and then `Math.sqrt`. Above `parallelThreshold` (default `10000`), chunk, `exec` the named task, then `reducePartials` once (sum of partials, product of partials, or `Math.sqrt` of the sum of partial squares). Do not pass a per-element operator. Do not import `core`, `parallel`, or `functions`.
 
-- `map` and `filter` call `runParallel` directly. Their `sequential` is `data.map(fn)` / `data.filter(predicate)`, `send` executes `'mapChunk'` / `'filterChunk'` with `[chunk, fnString]`, and `combine` is `.flat()`. `fn.toString()` is still taken once per call. `runChunks` is deleted.
-- `sort` (2184) passes `[...data].sort(compare)`, `sortChunk` with `[chunk, compare?.toString()]`, and `kWayMerge` as the combiner.
-- `reduce` (2319) passes `data.reduce(fn, initial)`, `reduceChunk` with `[chunk, fn.toString(), initial]`, and the partial fold `parts.reduce((acc, p) => fn(acc, p as unknown as T), initial)`.
-- `reduceScalar` (765) stays as the adapter that `sum`, `prod`, and `norm` call. It keeps `chunkFloat64Array` and `[chunk.buffer, 0, chunk.length]`.
+**Risk.** If `sequential`'s loop is rewritten as a callback per element, the sub-threshold path regresses the same way PR #454 measured. If the helper fails to inline, even a once-per-call closure can move a tight reduction.
 
-The array chunker is `this.chunkArray(data, options?.chunkSize ?? this.config.chunkSize)`, as now. No per-element callback is added: each `sequential` stays the closure it is, invoked once.
+**Gate.** Warm at least five reps, then alternate the old and new bodies, at `n = parallelThreshold - 1`, for `sum`, `prod`, and `norm`. Drop this PR when any of the three is slower by more than run-to-run noise. The sequential source in the closure must still be a monomorphic `for` loop.
 
-**Public API and export lock:** `map`, `filter`, `sort`, `reduce`, `sum`, `prod`, and `norm` keep their signatures. `runChunks` is private. No export changes.
-
-**Risk.** A per-call closure that fails to inline could move the sub-threshold path of `sum` / `prod` / `norm`.
-
-**Gate.** Warm at least five reps, then ABBA at `n = parallelThreshold - 1` for `sum`, `prod`, `norm`, `map`, and `reduce`. Drop the PR if any is slower by more than run-to-run noise.
-
-**Pins first.** `s2r-clones-workerpool-chunks-oracle.test.ts` exists. Confirm that it covers `sort` with and without a comparator above the threshold, `reduce` with a non-zero `initial`, and the `chunks` / `parallelized` / `workersUsed` fields on both paths. Add what is missing.
-
-**Tests that stay green:**
+**Tests.** The workerpool numeric tests, plus `packages/workerpool/tests/worker-numerics.test.ts` parity. Empty input: sum `0`, prod `1`, norm `0`.
 
 ```bash
-cd packages/workerpool && bun test --isolate --timeout 30000
+cd packages/workerpool && bunx vitest run
 ```
 
-That runs `index`, `worker-numerics`, `s2r-clones-workerpool-chunks-oracle`, `parallel-dispatch`, `bitwise-dispatch`, `dist-browser-safe`, and `fft-core`, among others.
+### PR-I — AssemblyScript Airy series
 
-**Exit criteria.** Near pairs −4 (all in 0.6 to 0.7). Deleting `runChunks` retires three of them. `sort` ↔ `reduce` retires if both drop under 50 nodes or stop pairing. If `sort` ↔ `reduce` or a new `map` ↔ `filter` pair still reports, the PR lists it: the remaining body is each method's own task and combiner over the shared envelope, and the reviewer decides by rule 2 whether it is residue (KEEP) or a further merge. The 20 worker per-element pairs stay; routing those methods through `runParallel` is optional and retires none.
+**Package:** `assembly`, which rebuilds the binary consumed by `functions` and `matrix`. **Pairs retired:** 1.
 
-### P6-8 — tensordot range kernel in the worker package
-
-**Packages:** `packages/workerpool`, `parallel`. **Pairs retired:** 1.
-
-New module `packages/workerpool/src/tensordot-range.ts`:
+In `assembly/src/special.ts`, one internal function:
 
 ```ts
-export function tensordotRange(
-  a: Float64Array,
-  aShape: readonly number[],
-  b: Float64Array,
-  bShape: readonly number[],
-  axesA: readonly number[],
-  axesB: readonly number[],
-  resultShape: readonly number[],
-  outStart: number,
-  outEnd: number
-): Float64Array;
+function _airySeries(x: f64, combine: i32): f64;
 ```
 
-The body is `tensordotChunkKernel` (`parallel/src/ComputePool.ts` 413) with `_tdRowMajorStrides` from `./worker-numerics.js` (pinned against core's `rowMajorStrides` by `worker-numerics.test.ts`) and `forEachMultiIndex` from `./multi-index.js`. It reads the readonly axes directly, with no `Array.from` copy. The loop order and the `acc +=` order stay. The module imports nothing outside `packages/workerpool/src/`, so `dist/worker.js` keeps its zero external imports.
+The loop body of `_airyAiSeries` stays, including the `1e-16` break and the `k <= 30` cap. After the loop, `combine == 0` returns `AI0 * f - AI_PRIME0 * g`. Otherwise return `Math.sqrt(3.0) * (AI0 * f + AI_PRIME0 * g)`. `_airyAiSeries` and `_airyBiSeries` become wrappers so `_airyAi` / `_airyBi` stay. No `new`, no array, no module-level heap slot: the stub runtime is a bump allocator and `heap_reset` would drop it. `AI_PRIME0` stays `0.25881940379280679841`.
 
-- `worker.ts` `tensordotChunk` (770) becomes the message adapter: `tensordotRange(new Float64Array(aBuffer), aShape, new Float64Array(bBuffer), bShape, axesA, axesB, resultShape, outStart, outEnd).buffer`. `_tdFlatIndex` goes if nothing else uses it.
-- `packages/workerpool/src/index.ts` adds `export { tensordotRange } from './tensordot-range.js';` beside `forEachMultiIndex`.
-- `parallel/src/ComputePool.ts` imports `tensordotRange` from `@danielsimonjr/mathts-workerpool` and calls it on the sequential path (line 1453). It deletes `tensordotChunkKernel`, `_flatIndex`, and any import that becomes unused.
+This is the only AssemblyScript pair whose loop is identical and whose branch is after the loop. The other 73 AssemblyScript–AssemblyScript pairs keep a different operator or a second payload inside the loop. The 22 AssemblyScript–JavaScript mirrors stay, including the exact `_carlsonRC` group: the JS body is the fallback, and AssemblyScript cannot import a TypeScript package.
 
-**Public API and export lock:** one addition, `@danielsimonjr/mathts-workerpool` `.` → `tensordotRange` (`function`). The precedent is `forEachMultiIndex` and `chunkTyped`, which the same entry exports so that `parallel` can share worker-side helpers. `tensordotChunkKernel` is not in the lock (`parallel` exports it from the module, not from its index). Update `tools/test/export-lock.json` in this PR.
+**Risk.** A numeric drift against `airyAiScalar` / `airyBiScalar`, or a hand-edited `wasm-manifest.json`. The build generates the manifest. Do not edit it by hand.
 
-**Risk.** A `Set` built from a readonly array and one built from an `Array.from` copy hold the same members, so the free-axis order cannot change. The worker adapter must still return a fresh `ArrayBuffer` of exactly `outEnd - outStart` doubles.
-
-**Pins first.** No test calls either kernel by name. Add a `parallel` test that runs `ComputePool.tensordot` above the threshold (worker path) and below it (sequential path) on the same inputs and compares the `Float64Array` bytes. Add a workerpool test of `tensordotRange` against a naive reference for a rank-3 by rank-2 contraction and a sub-range.
-
-**Tests that stay green:**
+**Tests.**
 
 ```bash
-cd packages/workerpool && bun test --isolate --timeout 30000
-cd ../../parallel && bun test --isolate --timeout 30000 tests/ComputePool.test.ts tests/ComputePool.coverage.test.ts tests/s2r-clones-compute-batch5-oracle.test.ts
+bun run build:wasm
+bun run test:wasm
+bunx vitest run functions/tests/special-as-wasm.test.ts functions/tests/special-scalars-airy-oracle.test.ts functions/tests/security/wasm-integrity.test.ts matrix/tests/security/wasm-integrity.test.ts
 ```
 
-**Bundle budget.** `packages/workerpool/dist/index.js` grows and `parallel/dist/index.js` shrinks by about the kernel's size. Refresh the budget for both.
-
-**Exit criteria.** Near pairs −1 (0.9 or more). `tensordotRange` has one copy.
-
-### P6-9 — AssemblyScript array header in core
-
-**Packages:** `core`, `matrix`, `functions`. **Pairs retired:** 1.
-
-New `core/src/wasm-as-header.ts`, exported from `core/src/internal.ts`:
-
-```ts
-export function allocAsHeader(
-  mod: {
-    __new(size: number, id: number): number;
-    __pin(ptr: number): number;
-    memory: WebAssembly.Memory;
-  },
-  byteLength: number,
-  typeId: number
-): { headerPtr: number; bufferPtr: number };
-```
-
-The body is `asAllocHeader` (`functions/src/wasm/bridges/common.ts` 180): pin a new `ArrayBuffer` (id 1), allocate the 12-byte header with `typeId`, pin it, and write `bufferPtr`, `bufferPtr`, and `byteLength` as little-endian `u32` at offsets 0, 4, and 8.
-
-- `matrix/src/backends/wasm/as-typed-array.ts` `allocAsTypedView` (35) calls it and then builds `new Ctor(module.memory.buffer, bufferPtr, length)`. Its return type does not change. Its exported constants stay, because `WASMBackend.ts` and `WasmLoader.ts` import them.
-- `functions/src/wasm/bridges/common.ts` deletes `asAllocHeader` and the `AS_ID_ARRAY_BUFFER` / `AS_HEADER_BYTES` constants (147, 151), which nothing else uses; `withAsF64` (250) calls `allocAsHeader`.
-
-**Public API and export lock:** one addition, `@danielsimonjr/mathts-core` `./internal` → `allocAsHeader` (`function`). The precedent is `WasmModuleLoader` and `verifyWasmIntegrity`, which are shared WASM plumbing on the same entry. Update `tools/test/export-lock.json` in this PR.
-
-**Risk.** The stub runtime never frees and `functions` calls `heap_reset` after each managed call. The helper allocates exactly what the two copies allocate, in the same order (buffer, then header), so heap growth does not change. No module state goes on the AssemblyScript heap.
-
-**Pins first.** `as-typed-array-header.test.ts` and `wasm-bridge-clones-pin.test.ts` exist. Confirm that they assert the three header words and the allocation order; add a direct `allocAsHeader` test in core against a stub `{ __new, __pin, memory }`.
-
-**Tests that stay green:**
-
-```bash
-cd core && bun test --isolate --timeout 30000 <new pin file>
-cd ../matrix && bun test --isolate --timeout 30000 tests/backends/as-typed-array-header.test.ts tests/s2r-clones-batch4-oracle.test.ts tests/backends/wasm-memory-bounded.test.ts
-cd ../functions && bunx vitest run tests/wasm-bridge-clones-pin.test.ts tests/wasm-heap-bounded.test.ts
-```
-
-**Exit criteria.** Near pairs −1 (0.7 to 0.8). The header write has one copy.
-
-### P6-10 — WASM load paths in `WasmModuleLoader`
-
-**Packages:** `core`, `functions`, `matrix`. **Pairs retired:** 3. This PR touches security invariant 1 (SHA-384 before instantiate).
-
-Move `precompile` (public), `loadNodeWasm`, and `loadBrowserWasm` (protected) from `functions/src/wasm/WasmLoader.ts` (306, 368, 400) and `matrix/src/backends/WasmLoader.ts` (592, 658, 691) into `WasmModuleLoader` in `core/src/wasm-loader.ts`. The abstract declarations of the two loaders (299–300) become concrete methods. `getDefaultWasmPath` stays abstract.
-
-- The bodies are the current ones. A diff of the two packages' copies shows only the integrity import (static against `await import('./wasm/integrity.js')`) and comments. In core they call `verifyWasmIntegrity` and `loadWasmManifest` from the same module.
-- Node file access stays lazy: `await import('fs')` and `await import('util')` with `promisify(readFile)`, as now. Core's `wasm-loader.ts` already reaches Node APIs only through `import()` (lines 58, 90–91, 175–177), which the dist browser-safety scan ignores, so `core`'s entries gain no static `node:` import.
-- `instance.exports as unknown as WasmModule` becomes `as unknown as TModule`.
-- The browser path keeps its rule: when a manifest exists, materialize the buffer and verify it before `WebAssembly.compile`. Stream only when there is no manifest.
-- Update the comment above the `./wasm-loader.js` re-export in `core/src/internal.ts`, CLAUDE.md "Security Invariants", and AGENTS.md invariant 1, so they name `WasmModuleLoader` as the class that runs the compare.
-
-**Public API and export lock:** unchanged. `WasmModuleLoader` keeps its kind, and each package's `WasmLoader` class and singleton keep their names. The lock records names and kinds, not methods.
-
-**Risk.** A path that compiles before it hashes. Losing the manifest check on the browser path to a streaming shortcut.
-
-**Pins first** in both packages: `precompile()` rejects a tampered binary on the Node path, and the browser path (stubbed `fetch`, with the Node check spoofed off) rejects a tampered binary when a manifest is present. Both must be green before the move.
-
-**Tests that stay green:**
-
-```bash
-cd functions && bunx vitest run tests/security/wasm-loader-pin.test.ts tests/security/wasm-integrity.test.ts tests/wasm-resolve.test.ts
-cd ../matrix && bun test --isolate --timeout 30000 tests/security/wasm-loader-pin.test.ts tests/security/wasm-integrity.test.ts tests/WasmLoader.test.ts tests/backends/WasmLoader-as.test.ts tests/backends/WasmLoader-browser.test.ts tests/backends/WasmLoader-pool.test.ts tests/wasm-resolve.test.ts
-cd .. && bun run test:wasm:integration
-bun run build && node tools/test/smoke-dist-node.mjs
-```
-
-**Bundle budget.** `core/dist/internal.js` grows, and `matrix/dist/index.js` and `functions/dist/index.js` shrink. Refresh the entries that move beyond tolerance.
-
-**Exit criteria.** Near pairs −3: 0.9 or more −2, 0.8 to 0.9 −1. One copy of each load path.
-
-### P6-11 — one GPU chain lifecycle
-
-**Package:** `functions`. **File:** `functions/src/gpu/elementwise-gpu.ts`. **Pairs retired:** 1.
-
-`chainGpuDispatchImpl` (307) and `chainReduceGpuDispatchImpl` (499) keep their gates and then call one lifecycle:
-
-```ts
-interface ChainTail<T> {
-  encoderLabel: 'elementwise-chain' | 'elementwise-chain-reduce';
-  stagingLabel: 'chain-staging' | 'reduce-staging';
-  readBytes: number;
-  extra?: { label: 'reduce-partials'; bytes: number };
-  encode(ctx: {
-    device: GPUDevice;
-    shaders: ShaderManager;
-    encoder: GPUCommandEncoder;
-    chainOut: GPUBuffer;
-    extra: GPUBuffer | undefined;
-    params: GPUBuffer;
-    staging: GPUBuffer;
-    workgroups: number;
-  }): void;
-  finish(mapped: Float32Array): T;
-}
-
-async function runChainLifecycle<T>(
-  ops: readonly string[],
-  xs: Float64Array | Float32Array,
-  options: GpuChainOptions | undefined,
-  tail: (sizes: { bytes: number; workgroups: number }) => ChainTail<T>
-): Promise<T | null>;
-```
-
-The lifecycle is the shared body: `getResources`, the three device-limit checks, `new Float32Array(xs)` (never `.from`), `pushErrorScope('validation')`, acquiring A, B, then `extra`, then staging, then params (today's order), writing the input and the IEEE uniform, one encoder, the ping-pong passes, `tail.encode` once, one `submit`, `popErrorScope`, the readback of `readBytes`, `tail.finish` once, the `catch` that returns `null`, and one copy of the `finally` block with its `scopePushed` / `scopePopped` comment and its releases in today's order. The chain tail copies `chainOut` to staging and returns the `Float32Array`. The reduce tail binds the reduction pipeline, copies the partials, and returns `reduceNumbers(parts, reduce)`.
-
-The wrappers keep their gates: `enabled`, `ops.length === 0`, `GPU_MIN_ELEMENTS`, `isGpuChainSupported`, and for reduce `GPU_REDUCE_OPS.includes(reduce)`. The exported dispatchers keep `serializeGpu`.
-
-**Public API and export lock:** `elementwiseChainGpuDispatch` and `elementwiseChainReduceGpuDispatch` keep their signatures. No export changes.
-
-**Risk.** An unbalanced error scope reads back zeros. A release that the `finally` skips leaks pool buffers.
-
-**Pins first.** Count `pushErrorScope` / `popErrorScope` on a stubbed device for: success, a below-threshold `null`, a device-limit `null` after `getResources`, and a throw between push and pop. Every case must end balanced, and every acquired buffer must be released once. There is no Node seam today: stub `navigator.gpu` in a Node test, or put the pin in `gpu-elementwise.browser.test.ts`, which CI runs on SwiftShader.
-
-**Tests that stay green:**
-
-```bash
-cd functions && bunx vitest run tests/gpu-elementwise.test.ts tests/gpu.test.ts
-cd .. && bun run test:browser   # the gpu-*.browser.test.ts files; CI runs them on SwiftShader
-```
-
-**Exit criteria.** Near pairs −1 (0.8 to 0.9).
-
-### Exit criteria, all PRs
-
-The counts assume each PR retires exactly its own pairs and creates none. The re-measure on each branch is the authority.
-
-| After | Retires | Near pairs | 0.9+ | 0.8–0.9 | 0.7–0.8 | 0.6–0.7 | <0.6 | Exact groups (units) |
-| ----- | ------: | ---------: | ---: | ------: | ------: | ------: | ---: | -------------------- |
-| base  |         |        553 |  109 |     159 |      90 |     171 |   24 | 10 (39)              |
-| P6-1  |       2 |        551 |  108 |     159 |      90 |     170 |   24 | 9 (37)               |
-| P6-2  |       1 |        550 |  108 |     158 |      90 |     170 |   24 | 9 (37)               |
-| P6-3  |       1 |        549 |  108 |     158 |      90 |     169 |   24 | 9 (37)               |
-| P6-4  |       1 |        548 |  108 |     158 |      89 |     169 |   24 | 9 (37)               |
-| P6-5  |       4 |        544 |  108 |     157 |      88 |     167 |   24 | 9 (37)               |
-| P6-6  |       1 |        543 |  108 |     157 |      88 |     166 |   24 | 9 (37)               |
-| P6-7  |       4 |        539 |  108 |     157 |      88 |     162 |   24 | 9 (37)               |
-| P6-8  |       1 |        538 |  107 |     157 |      88 |     162 |   24 | 9 (37)               |
-| P6-9  |       1 |        537 |  107 |     157 |      87 |     162 |   24 | 9 (37)               |
-| P6-10 |       3 |        534 |  105 |     156 |      87 |     162 |   24 | 9 (37)               |
-| P6-11 |       1 |        533 |  105 |     155 |      87 |     162 |   24 | 9 (37)               |
-
-Rows are cumulative in the recommended order. Each PR's own delta is the same whatever the order. Text-identical groups stay at 4. After the last PR, Phase 7 measures `main` again. Phase 7 is clean only if its plan finds no MERGE pair among what remains, including any pair these PRs created.
+`functions` and `matrix` copy the binary in their package build. A wasm-only edit is not done until that build has run, or `copy-wasm.mjs` fails closed.
 
 ## KEEP
 
-533 pairs. The reason given is the line that would change behavior or measured speed. Counts are reported pairs, not a Cartesian product. The buckets sum to 533 and fall into four classes: intentional copies (292), an operator inside a measured loop (164), different computations (63), and false positives (14).
+557 pairs. The reason is the line that would change behavior or measured speed. Counts are the reported pairs, not a Cartesian product (the 25 unary overloads form 243 reported pairs, not `C(25, 2) = 300`). The buckets below sum to 557.
 
-| Bucket                                                   | Class                       |   Pairs |
-| -------------------------------------------------------- | --------------------------- | ------: |
-| Unary `Float64Array` overloads                           | Intentional copy            |     255 |
-| AssemblyScript against JavaScript fallback               | Intentional copy            |      22 |
-| Worker-bundle layering                                   | Intentional copy            |       4 |
-| Sandbox and integrity paths                              | Intentional copy            |       5 |
-| Local guards and `factory` generics                      | Intentional copy            |       6 |
-| AssemblyScript operator loops                            | Operator in a measured loop |      73 |
-| Tape adjoints and batched contractions                   | Operator in a measured loop |      34 |
-| `JSBackend`, `Tensor`, and `DualTensor` element loops    | Operator in a measured loop |      20 |
-| Scalar ladder and compensated sums                       | Operator in a measured loop |       9 |
-| Worker-pool per-element methods                          | Operator in a measured loop |      24 |
-| Callback-shape and sparse loops                          | Operator in a measured loop |       4 |
-| Solvers, substitutions, and factorizations               | Different computation       |      19 |
-| Special functions, series, and typed numeric definitions | Different computation       |      20 |
-| Shells around an existing shared helper                  | Different computation       |      18 |
-| Small control-flow splits                                | Different computation       |       6 |
-| Containment false matches                                | False positive              |      12 |
-| Literal data                                             | False positive              |       2 |
-| **Total KEEP**                                           |                             | **533** |
+| Bucket                                          | Pairs |
+| ----------------------------------------------- | ----: |
+| Unary `Float64Array` overloads                  |   243 |
+| AssemblyScript against AssemblyScript           |    73 |
+| Worker-pool methods outside the scalar shell    |    34 |
+| Tape methods other than the batched matmul trio |    31 |
+| AssemblyScript against JavaScript               |    22 |
+| `JSBackend` element loops                       |    18 |
+| Unary overloads against `mapArray`              |    11 |
+| Containment false matches                       |    10 |
+| Special-function formulas                       |     8 |
+| Scalar promotion ladder                         |     6 |
+| Stiff solvers and Runge–Kutta tableaus          |     5 |
+| Parallel-backend shell                          |     4 |
+| Triangular substitution                         |     4 |
+| WASM dispatch ABI                               |     4 |
+| Worker layering                                 |     4 |
+| GPU async kernels                               |     3 |
+| Batched matmul contractions                     |     3 |
+| Compensated reductions                          |     3 |
+| `factory` generic                               |     3 |
+| `isBigNumber` locals                            |     3 |
+| Jacobi number against BigNumber                 |     3 |
+| Krylov algorithms                               |     3 |
+| Map / reduce callback shape                     |     3 |
+| NNLS gradients and two contained loops          |     3 |
+| Opposite solve axis                             |     3 |
+| Pivot cutoff and singular policy                |     3 |
+| Sandbox `isSafeMethod`                          |     3 |
+| Series, hyperbolic, or decimal sign             |     3 |
+| `WASMBackend` kernel envelope                   |     3 |
+| WASM loader integrity                           |     3 |
+| Complex `tan`/`tanh` and `cot`/`coth`           |     2 |
+| Control transpose, matadd, and `norm1` NaN      |     2 |
+| `sqrtm` / `logm` formulas                       |     2 |
+| `ParallelMatrix` job                            |     2 |
+| Sparse multiply against map                     |     2 |
+| `Tensor` / `DualTensor` add against sub         |     2 |
+| Typed `xgcd`                                    |     2 |
+| WASM header against instantiate                 |     2 |
+| Worker chunk arity                              |     2 |
+| CAS extra rewrite                               |     1 |
+| GPU chain against chain-reduce                  |     1 |
+| Bernoulli precision cache                       |     1 |
+| Eigenvector sign alignment                      |     1 |
+| Givens axis                                     |     1 |
+| Graph traversal order                           |     1 |
+| L1 against Huber influence                      |     1 |
+| `mapArray` against `mapBinaryF64`               |     1 |
+| Parallel-matrix multiply against matvec         |     1 |
+| Parser operator class                           |     1 |
+| Newton against Halley correction                |     1 |
+| Sandbox compile                                 |     1 |
+| Shader plan layout                              |     1 |
+| BigNumber shift policy                          |     1 |
+| Subset get against set                          |     1 |
+| WASM feature probe bytes                        |     1 |
+| `mulberry32` layering                           |     1 |
 
-### Intentional copies (292)
+### Unary Float64Array overloads (243 + 11 + 1)
 
-**Unary `Float64Array` overloads (255).** The 25 unary signatures in `functions/src/typed/arithmetic.ts` and `functions/src/typed/trigonometry.ts`, and their pairs with `mapArray` / `mapBinaryF64` in `functions/src/typed/parallel-map.ts`. Each is `shouldParallelize`, then `applyKernel` with its kernel string, else one monomorphic loop over one `Math.*` call. PR #454 measured the shared `mapArray` callback 56% to 643% slower on that path. Exact groups 1, 2, and 6 are in this bucket. A generator that emits one monomorphic loop per kernel would be a new design, not a clone PR.
+Twenty-five `Float64Array` signatures in `functions/src/typed/arithmetic.ts` and `functions/src/typed/trigonometry.ts`: `sign` 536, `cube` 660, `cbrt` 704, `log10` 774, `log2` 796, `log1p` 816, `expm1` 836, `round` 870, `floor` 891, `ceil` 912, `fix` 935, `sinh` 1189, `cosh` 1211, `tanh` 1231, `min` 1343, `max` 1366, `csc` 94, `sec` 116, `cot` 138, `asin` 170, `acos` 195, `atan` 215, `asinh` 279, `acosh` 299, `atanh` 319.
 
-**AssemblyScript against JavaScript fallback (22).** The JS function runs when the module is not loaded or the dispatch policy declines it, and AssemblyScript cannot import a TypeScript package. Carlson RC / RD / RF / RJ (exact group 7 is `_carlsonRC`), the incomplete and complete elliptic integrals, `erfi`, Hankel, Bessel J0 / J1 / Y0 / Y1 series, `sinIntegral`, `expIntegralEi`, Goertzel, chirp-Z, `_fftInterleaved`, `determinant` against `resultantJS`, and `_erfSeries` against `erfcSelfContained`.
+Each map overload is `shouldParallelize`, then `applyKernel` with that function's kernel string, else a loop that stores one `Math.*` or arithmetic expression. `min` and `max` are reductions (seed `Infinity` / `-Infinity`, scalar result, op name `'min'` / `'max'` passed to `shouldParallelize`). PR #454 measured a shared loop 56% to 643% slower on the sub-threshold path because the call site was megamorphic. `mapArray` (`functions/src/typed/parallel-map.ts` 38) is that shared callback; the 11 pairs against it are the 62-node exact group (`sign`, `cbrt`, `round`, `floor`, `ceil`, `fix`, `cosh`, `asin`, `acos`, `asinh`, `acosh`). `mapArray` against `mapBinaryF64` (56) is unary `applyKernel` against binary `applyKernel2`. A code generator that emits a monomorphic loop per kernel would be a new design, not one of these PRs.
 
-**Worker-bundle layering (4).** `mulberry32` ↔ `_workerMulberry32` (exact group 8; `workerpool` cannot import `core`). `gammaSampleRng` ↔ `_workerGammaRandom`, `fftCoreFloat64` ↔ `fftFrameInPlace`, and `gaussQuadSerial` ↔ `integrateChunk`: the source kernels live in `functions`, `dist/worker.js` cannot import `functions` (a cycle), and `functions` does not depend on `workerpool`. Parity tests pin them: `worker-numerics.test.ts`, `fft-core.test.ts`, `dist-objects-sampleN-oracle.test.ts`, `ComputePool.coverage.test.ts`.
+### AssemblyScript against AssemblyScript (73)
 
-**Sandbox and integrity paths (5).** The three `isSafeMethod` copies (exact group 4) are each package's sandbox predicate. `_getObjectProperty` / `_setObjectProperty` share only the index check; `getSafeProperty` and `setSafeProperty` stay separate calls. `getImports` ↔ `WASMBackend.loadAsModule` (j 0.232) is the import object against the integrity-checked instantiate.
+The operator or the second array is the body of the loop, or the two functions carry a different payload. `f64Add` / `f64Sub` / `f64Mul` / `f64Div` and `f64Min` / `f64Max` are `@inline` (`assembly/src/ops/f64-buffer.ts`); the comment says the inline keeps the loop in the export. Bitwise `i32` loops are the same shape with a different operator. Value sorts against index sorts (`_heapsort` / `_siftDown` / `_insertionSort` / `_introsort` and the `Idx` twins) swap an index array and compare through `cmpIdxStable`. `complex_array_abs` / `arg` / `abs_squared` are one expression in an 8-wide loop. `complex_array_mul` loads a second array; `complex_array_scale_complex` uses two scalars hoisted outside. `matrix_vector_multiply` writes the dot; `matrix_gemv` writes `alpha * dot + beta * y`, and `beta == 0` still reads `y` (`0 * NaN` is `NaN`). `determinant` mutates an `Array<f64>`; `detSquare` copies into a `Float64Array` first. `resultantValue` and `sylvesterDet` fill the same Sylvester matrix and then call those two determinants. Curve fits log a different variable. Bessel J0/J1 change the term divisor and the return scale inside the recurrence. Rebuilding the binary is extra cost on top of that, not the reason.
 
-**Local guards and `factory` generics (6).** The three `factory` copies (exact group 5) differ in the generic constraint, and core's is TS2345 at the other packages' call sites. `isBigNumber` in expression and functions (exact group 9) are local copies on the measured fast path, and core's shorter sibling pairs with each at 0.861.
+### AssemblyScript against JavaScript (22)
 
-### Operator inside a measured loop (164)
+The JS function is the fallback used when the module is not loaded or the policy declines it. AssemblyScript cannot import a TypeScript package. Includes the exact `_carlsonRC` group and the Carlson RJ/RD/RF, incomplete and complete elliptic, `erfi`, Hankel, Bessel J0/J1/Y0/Y1 series, `sinIntegral`, `expIntegralEi`, Goertzel, chirp-Z, `_fftInterleaved`, `determinant` against `resultantJS`, and `_erfSeries` against `erfcSelfContained`.
 
-**AssemblyScript operator loops (73).** The operator or the second array is the body of the loop: `@inline` `f64Add` / `f64Sub` / `f64Mul` / `f64Div` / `f64Min` / `f64Max`, the bitwise `i32` loops, value sorts against index sorts, the complex array loops, `matrix_vector_multiply` against `matrix_gemv` (where `beta == 0` still reads `y`), the two determinants and their Sylvester callers, curve fits on different variables, and Bessel J0 / J1 recurrences.
+### Worker pool methods other than the scalar shell (34 + 2 + 4 + 1)
 
-**Tape adjoints and batched contractions (34).** `autograd/src/tape.ts`. The unary methods share `tape.record` and differ in the forward value and the adjoint (`sin` is `dY*cos`, `log` divides by `x`, and so on). `add` / `sub` / `mul` are different element formulas, `sum` / `mean` differ by the `1/N` broadcast, the eigen backward passes use a symmetrizer against a gauge, and `svd` against `_eigSymmetric` is a different factorization. Exact group 3, the `_batchedMatmul` trio, is in this bucket.
+`MathWorkerPool` methods that only share the parallel envelope: `scale`, `bitwiseNot`, `unary`, `applyKernel`, `applyKernel2`, `dot`, `distance`, `elementwise`, `bitwiseBinary`, `bitwiseScalar`, `matmul`, `matvec`, `outer`, `distanceMatrix`, `sort`, `runChunks`, `reduce`, `exec`, `execFunction`, and the pairs of `sum` / `prod` / `norm` with those methods. Arity, dtype, result shape, or the chunk task differs. `exec` sends a named method plus a transfer list; `execFunction` sends a function value. `sort` is a k-way merge; `runChunks` maps or filters; `reduce` folds. `applyKernelChunk` / `applyKernel2Chunk` and `bitwiseChunk` / `bitwiseScalarChunk` are same-file arity splits in `worker.ts`.
 
-**`JSBackend`, `Tensor`, and `DualTensor` element loops (20).** `add`, `subtract`, `multiplyElementwise`, `divideElementwise`, `scale`, `abs`, and `transpose` share the `i, j` store; the stored expression differs. `Tensor` and `DualTensor` `add` / `sub` are `+` against `-`. A per-element callback is the measured loss.
+Layering, because `dist/worker.js` cannot import `core`, `parallel`, or `functions`: `tensordotChunk` ↔ `tensordotChunkKernel` (the bodies have drifted: `Set` against `Array.from`, typed arrays against buffers; the parity test is the pin), `gammaSampleRng` ↔ `_workerGammaRandom`, `fftCoreFloat64` ↔ `fftFrameInPlace`, `gaussQuadSerial` ↔ `integrateChunk` (a closure against a `compileFunctionSource` string). `mulberry32` ↔ `_workerMulberry32` is the same closure with a different name; `worker-numerics.test.ts` pins parity.
 
-**Scalar ladder and compensated sums (9).** `addScalar` / `subtractScalar` / `multiplyScalar` / `divideScalar` share the promotion ladder, and the arms are the operator. `norm2` / `scaledDistance`, `neumaierSum` / `neumaierCumsum`, and `pairwiseSum` / `pairwiseDot` differ in what each lane accumulates.
+### Tape, dual, and tensor arithmetic (31 + 3 + 2)
 
-**Worker-pool per-element methods (24).** `sum` / `prod` and `sum` / `norm` (rule 2, after PR-H). Twenty pairs among `scale`, `bitwiseNot`, `unary`, `applyKernel`, `applyKernel2`, `elementwise`, `bitwiseBinary`, `bitwiseScalar`, `dot`, `distance`, `matmul`, `matvec`, `distanceMatrix`, and `outer` (rule 2: the residue after P6-7 is each sequential loop). `applyKernelChunk` / `applyKernel2Chunk` and `bitwiseChunk` / `bitwiseScalarChunk` are arity splits inside the worker's element loop.
+`autograd/src/tape.ts` unary methods share `tape.record` and differ in the forward value and the adjoint: `sin` is `dY*cos`, `cos` is `-dY*sin`, `tan` is `dY/cos^2`, `sqrt` is `dY/(2*y)`, `exp` multiplies by the cached exp, `log` divides by `x`, `abs` uses the sign and writes `0` at exact `0`, `square` is `dY*2*x`, `scale` is `dY*k`. `mean` divides the broadcast by `N`; the #489 merge already shared the backward scatter, and the forward methods still differ. `add` / `sub` / `mul` are different element formulas. `_unaryElementwise` takes callbacks; putting `exp` on it is the hot-loop loss. `_eigSymBackward` uses a symmetrizer; `_eigGeneralBackward` uses a gauge. `_eigSymmetric` rejects an imaginary part; `_eigGeneral` also requires `cond_inf(V) <= 1e14`. `svd` against `_eigSymmetric` is a different factorization. The `_batchedMatmul` trio (3 pairs) contracts `A@B`, `dY@Bᵀ`, and `Aᵀ@dY` with different `m`/`k`/`n` and offsets. A stride GEMM would sit on the tape hot path.
 
-**Callback-shape and sparse loops (4).** `_reduce` / `_mapSlices`, `matAlgo13` / `matAlgo14` `_iterate` (dense-dense against scalar with reversed operands), and `recursiveMapWithIndex` / `recursiveMap` differ in the callback's arity inside the recursion. `SparseMatrix.multiplyElementwise` ↔ `mapNonZeros`: a per-nonzero callback measured +12.4% at 2000×2000, tried in #481 and reverted.
+`DualTensor.add` / `sub` and `Tensor.add` / `sub` are the same element loop with `+` against `-`.
 
-### Different computations (63)
+### JSBackend element loops (18)
 
-**Solvers, substitutions, and factorizations (19).** `makeILU0` / `makeIC0`; `_denseSolve` / `_inlineLuSolve` / `solveLinearSystem` (three pivot and singular policies); dense and sparse `lsolve` / `usolve` and `lsolveAll` / `usolveAll` (opposite directions); `condest` `luSolve` / `luSolveTranspose`, Gaussian-process `forwardSolve` / `backSolveTranspose`, and `tensor` `forwardSub` / `backSub` (opposite axis or diagonal policy); `applyGivensCols` / `applyGivensLeft`; `sqrtmSymmetric` / `sqrtmGeneral`; `solveAugmentedNormalEquations` / `linsolve`; `invertUnscaled` against `matrixInverse` and `_matInverse` (cutoffs `1e-12` against `1e-15`); `incompleteCholesky` / `_cholesky`; `cg` / `bicgstab`; `validateEigenvalues` / `logmEig`.
+`add`, `subtract`, `multiplyElementwise`, `divideElementwise`, `scale`, `abs`, and `transpose` in `matrix/src/backends/JSBackend.ts` share the `i, j` store. The stored expression differs. `transpose` also swaps the index and the shape. `negate` already calls `scale(a, -1)`. A per-element callback is the measured loss. Generating monomorphic loops is out of scope.
 
-**Special functions, series, and typed numeric definitions (20).** The term, seed, band, or kernel differs inside the loop: Bessel J0 / J1 series, Fresnel C / S, `erfc2` / `erfc3`, Ferrers and spheroidal continuations, `besselJScalar` / `besselYScalar`, `dct` / `dst`, Ricker / Morlet. `newton` / `halley` already share `iterateRoot`. BigNumber `sinh` / `tanh` and the two Taylor helpers, `Decimal.plus` / `minus`, the BigNumber shift policies, the typed `xgcd` `number` / `bigint` signatures (pre-floor against truncating division), number against BigNumber Jacobi, the Bernoulli precision cache, the two NNLS `gradient`s (fused against materialized residual), and `aggregateRestartVectors` / `_aggregateEigenvector` (sign alignment).
+### Scalar ladder and compensated sums (6 + 3)
 
-**Shells around an existing shared helper (18).** The shell is already shared and the remaining bodies are different kernels: `GPUMatrixBackend` `addAsync` / `scaleAsync` / `multiplyAsync`; `planRunShaderFromAdd` / `planRunShaderFromTranspose` (`RunShaderPlan`); the `functions` WASM dispatchers (`withAsF64` holds the marshalling); `ParallelBackend` `scale` / `multiply` / `transpose` / `sum` (`whenParallel`); `ParallelMatrix` (`scatterBlocks` / `sumBlocks`); the two `DenseMatrix, DenseMatrix` handlers in `parallel-matrix.ts` (multiply against matvec); and `WASMBackend` `inverse` / `choleskyDecomposition` / `luDecomposition` (rule 3).
+`addScalar`, `subtractScalar`, `multiplyScalar`, `divideScalar` (`core/src/arithmetic/scalar.ts`) share the promotion ladder. The number and bigint arms are the operator, and the promoted methods are `.add` / `.subtract` / `.multiply` / `.divide`. Hot path.
 
-**Small control-flow splits (6).** `parseShift` / `parseLeftHandOperators` (binary infix over `parseConversion` against postfix over `parseCustomNodes`), `control-equations` `transpose` / `matadd`, the two `norm1`s (NaN policy: `Math.max` against `>`), `SparseMatrix.multiplyElementwise` / `multiply`, `bfs` / `visit` (FIFO against recursive DFS, j 0.400), and `fullSimplify` / `_casSimplifyOne` (j 0.375).
+`norm2` scales one vector; `scaledDistance` scales `a[i] - b[i]`. `pairwiseSum` adds eight lanes of one array; `pairwiseDot` adds `a[i]*b[i]`. `neumaierSum` returns `sum+c`; `neumaierCumsum` writes every prefix `out[i] = sum+c`.
 
-### False positives (14)
+### Solvers, substitutions, and factorizations (5 + 4 + 3 + 3 + 3 + 2 + 1 + 3)
 
-**Containment false matches (12).** `jStruct` is below 0.6, and containment reported the pair because the smaller body is a loop that the larger function also contains. Sharing it would merge unrelated algorithms.
+`_denseSolve` (`solveDAE.ts` 184) returns a NaN vector when `|pivot| < 1e-300` and always swaps. `_inlineLuSolve` (`solveODE.ts` 137) has no cutoff and divides by the pivot; the comment records it 1.8×–8× faster than matrix LU for `n = 1–3`. `solveLinearSystem` (`fir-smoothing.ts` 26) throws below `1e-14`, skips a zero factor, and swaps only when `piv !== col`. A singular-policy branch on the stiff step is a mode flag in that loop. `rosenbrockSolve` / `rodasSolve` and `_rk23` / `_rk45` are different tableaus; the shared `_rk` shell already exists.
+
+`lsolve` / `usolve` and `lsolveAll` / `usolveAll`, dense and sparse: opposite column directions and CSC pointer walks, and a zero pivot throws. `condest` `luSolve` / `luSolveTranspose` and the Gaussian-process `forwardSolve` / `backSolveTranspose` walk opposite axes. `tensor` `forwardSub` does not divide by the diagonal; `backSub` divides by `U[i, i]`.
+
+`makeILU0` writes a unit lower factor and divides by `U`; `makeIC0` divides by `L` on both sweeps. `incompleteCholesky` is IC(0) on a sparsity pattern; `_cholesky` is dense and uses a different error string. `cg` and `bicgstab` are different recurrences.
+
+`invertUnscaled` cuts off at `1e-12` and skips a zero factor. `matrixInverse` and `_matInverse` use `1e-15`, always multiply the factor, and yield NaN on a non-finite entry. `solveAugmentedNormalEquations` mutates and returns null at `1e-14`; `linsolve` copies and throws at `1e-15`.
+
+`sqrtmSymmetric` gates eigenvalues at `-1e-8` and forms `Q*sqrt(D)*Qᵀ`. `sqrtmGeneral` rejects `|im| > 1e-7` or `re < -1e-7` and forms `Q*sqrt(D)*Q⁻¹`. `logm` `validateEigenvalues` rejects; `logmEig` builds the log.
+
+`applyGivensCols` rotates columns `(j, i)` / `(j, k)`. `applyGivensLeft` rotates rows `(i, j)` / `(k, j)`.
+
+`WASMBackend.inverse`, `choleskyDecomposition`, and `luDecomposition` (3 pairs) share a call envelope and run different kernels.
+
+### Typed numeric definitions (2 + 1 + 3 + 3 + 1 + 8 + 1 + 3)
+
+`xgcd` `number, number` (1013) floors through `Math.floor` before the loop. `bigint, bigint` (1028) uses truncating BigInt division and does not pre-floor. `_xgcdBigNumber` and `_xgcdFraction` are different arithmetic types.
+
+`rightArithShiftBigNumber`: an infinite shift of a negative is `-1`. `rightLogShiftBigNumber`: that case is `NaN`, and a negative is reduced mod `2^32`.
+
+`BigNumber.sinh` returns `(e^x - e^{-x})/2` and passes infinities through. `tanh` returns the ratio and maps infinities to the sign. `_atanTaylor` divides a copy of the term by `2n+1` and does not store that divisor back into `term`. `_alternatingEvenTaylor` folds the divisor and the negate into `term`. `Decimal.plus` / `minus` differ in the sign rules.
+
+`diag` / `diagBig`, `Sij1` / `x1`, `Sij1Big` / `x1Big`: number against BigNumber Jacobi, and a column rotation against the full diagonal update.
+
+`bernoulli` `bigint | Fraction` against `BigNumber`: the precision-reset cache exists only on the BigNumber path.
+
+`gradL1` is `sign(residual)` inside the row loop. `gradHuber` is `2*clamp(residual, -1, 1)`. A callback there is the #454 loss. The two `nnls` `gradient`s differ inside the product: line 94 fuses `Aᵀ(b−Ax)`; line 203 materializes `r = Ax−b` then `Aᵀr`, opposite sign, different rounding. The other two pairs in that count of 3 are containment, not a second algorithm to merge: `gradient` (94) against `lsqBounded` (189), and `bfgs` `matVec` against `lsqBounded`. `besselJ0Series` / `besselJ1Series` (the JS pair), `fresnelC` / `fresnelS`, `erfc2` / `erfc3`, `ferrersP` / `ferrersPContinued`, `spheroidalAngular` / `spheroidalAngularContinued`, `besselJScalar` / `besselYScalar`, `dct` / `dst`, `rickerWavelet` / `morletWavelet`: the term, the seed, the band, or the trig kernel differs inside the loop.
+
+### Security, generics, and local guards (3 + 3 + 3 + 3 + 2 + 1 + 1)
+
+`isSafeMethod` in `core/src/customs.ts` (exported, `method: string`), `expression/src/utils/customs.ts` (`method: unknown`, then `method as string`), and `functions/src/utils/customs.ts` (`method: string`, not exported). Sandbox predicate. The expression and functions copies are canonical in those packages. The core copy is not on `core`'s public index or `internal`.
+
+`factory`: core `TDeps extends Record<string, unknown>` returns `FactoryFunction<TResult>`. Expression uses `TDeps extends object`. Functions uses `TDeps extends Record<string, any> = any`. The comment at `expression/src/utils/factory.ts` 26–34 records that core's constraint is TS2345 at the call sites. Expression ↔ functions are text-identical except that generic line.
+
+`isBigNumber`: expression and functions are text-identical local copies. `expression/tests/is-guards-local.test.ts` and `functions/tests/is-guards-local.test.ts` forbid `export * from` core; a cross-module re-export measured about 40% slower on the Tukey path. Core's copy (`core/src/is.ts` 155) is the shorter sibling at `jStruct` 0.861.
+
+`loadNodeWasm` (`j` 0.952), `loadBrowserWasm` (0.919), and `precompile` (0.877): `matrix` dynamically imports `./wasm/integrity.js`; `functions` statically calls `verifyWasmIntegrity`. Folding them can skip the SHA-384 compare on one path. `asAllocHeader` pins a header; `allocAsTypedView` pins a header plus a typed view. `getImports` builds the import object; `WASMBackend.loadAsModule` is the integrity-checked instantiate.
+
+`_getObjectProperty` returns `getSafeProperty` and, on an empty index, `undefined`. `_setObjectProperty` clones and `setSafeProperty`, and on an empty index returns the object. The shared prelude is the index check. The sandbox calls stay separate.
+
+`compileFunctionNode` / `compileArrayNode`: the sandbox accessor path stays.
+
+### GPU, parallel shells, sparse, and small control-flow splits (28)
+
+`GPUMatrixBackend` `addAsync` / `scaleAsync` / `multiplyAsync`: different kernels and shapes. `chainGpuDispatchImpl` / `chainReduceGpuDispatchImpl`: a shared template can pop the wrong per-device error scope and read zeros (the WGSL LIFO gotcha). `planRunShaderFromAdd` / `planRunShaderFromTranspose`: different pipeline, buffer count, and bindings. `gpuOrJs` and `RunShaderPlan` already exist. `detectSIMD` / `detectBulkMemory` already share `testWasmFeature`; the remaining bodies are the probe bytes. Other detectors in that file have the same shape and are under the cutoff or unpaired.
+
+`ParallelBackend` `scale` / `multiply` / `transpose` / `sum`: the `whenParallel` shell matches; the pool method and the result shape do not. `ParallelMatrix.dotProduct` / `sum` and `elementwise` / `scale` likewise. The two `DenseMatrix, DenseMatrix` handlers in `matrix/src/parallel-matrix.ts` are multiply against matvec.
+
+`SparseMatrix.multiplyElementwise` against `mapNonZeros`: a per-nonzero callback measured +12.4% (2000×2000, about 40k nonzeros) and +4.4% (500×500); tried in #481 and reverted. `multiplyElementwise` against `multiply` is a different product.
+
+`control-equations` `transpose` writes `T[j][i] = A[i][j]`; `matadd` writes `C[i][j] = A[i][j] + s*B[i][j]`. `norm1` in that file uses `Math.max` (NaN propagates). `matrix` `common.ts` `norm1` uses `colSum > maxColSum` (NaN does not replace the max).
+
+`recursiveMapWithIndex` passes `index.slice(0, depth)`. `recursiveMap` calls a unary callback. `_reduce` folds to a scalar. `_mapSlices` invokes the callback on the whole slice when `dim <= 0`. `matAlgo13` `_iterate` is dense-dense `f(a[i], b[i])`. `matAlgo14` `_iterate` is a scalar with the operand order reversed.
+
+`welchPSDDispatch` / `bartlettPSDDispatch`, `polyMulDispatch` / `resultantDispatch`, `tridiagSolveDispatch` / `dividedDifferenceDispatch`, `runBinaryBitwiseWasm` / `runUnaryBitwiseWasm`: the exports, ABIs, and result types differ. `withAsF64` already holds the marshalling.
+
+`parseShift` (1003) is binary `<<` `>>` `>>>` over `parseConversion`, which special-cases inches inside the loop. `parseLeftHandOperators` (1404) is postfix `!` and `'` over `parseCustomNodes`, then `parseAccessors`. `parseAddSubtract` is a third loop with a percentage rewrite. One binary-infix helper would hide those.
+
+`fullSimplify` / `_casSimplifyOne`: the CAS path adds numeric eval and like-term combine. `bfs` / `visit`: FIFO against recursive DFS. `newton` / `halley`: `iterateRoot` is already shared; the corrections differ.
+
+### Complex closed forms and eigenvector aggregation (2 + 1)
+
+`Complex.tan` (480) is `d = cos(2x) + cosh(2y)`, then `(sin(2x)/d, sinh(2y)/d)`. `tanh` (538) is `d = cosh(2x) + cos(2y)`, then `(sinh(2x)/d, sin(2y)/d)`. `cot` (490) is `d = cosh(2y) - cos(2x)`, then `(sin(2x)/d, -sinh(2y)/d)`. `coth` (548) is `d = cosh(2x) - cos(2y)`, then `(sinh(2x)/d, -sin(2y)/d)`. A helper that takes four trig callbacks is longer than the four-line methods.
+
+`_aggregateEigenvector` sign-aligns restart vectors and renormalizes before it fills `centrality`, `centralityPerRestart`, and `restartStats`. `aggregateRestartVectors` averages without that alignment. That pair stays out of PR-E.
+
+### Containment false matches (10)
+
+The smaller body is a loop the larger function also contains. Sharing them would merge unrelated algorithms. `jStruct` is below 0.6 and containment is what reported the pair.
 
 | Pair                                       | jStruct | What is contained                      |
 | ------------------------------------------ | ------: | -------------------------------------- |
+| `flipCols` ↔ `transposeSquare`             |   0.515 | a dense index copy, different map      |
 | `vecRowMajor` ↔ `matrixExpm`               |   0.247 | the final copy loop of the exponential |
 | `_eigSymBackward` ↔ `transposeSquare`      |   0.221 | a transpose inside the adjoint         |
-| `nnls` `gradient` ↔ `lsqBounded`           |   0.220 | the gradient loop inside the solver    |
-| `bfgs` `matVec` ↔ `lsqBounded`             |   0.194 | a matrix-vector product                |
 | `luDecomposition` ↔ `transposeSquare`      |   0.176 | a transpose in the factorization       |
 | `_svdBackward` ↔ `transposeSquare`         |   0.138 | a transpose inside the adjoint         |
 | `qr` ↔ `transposeSquare`                   |   0.116 | a transpose in QR                      |
-| `compileFunctionNode` ↔ `compileArrayNode` |   0.105 | the child-compile loop                 |
 | `transposeSquare` ↔ `tensorSolve`          |   0.074 | a transpose in the solve               |
 | `eigGeneral` ↔ `gemmRows`                  |   0.036 | a GEMM-shaped nest                     |
 | `eigGeneral` ↔ `transposeSquare`           |   0.025 | a transpose in the general eig         |
 | `_intersect3dHelper` ↔ `createComplexEigs` |   0.022 | an unrelated numeric nest              |
 
-**Literal data (2).** `detectSIMD` / `detectBulkMemory` (j 1.000) already share `testWasmFeature`; what remains is two byte arrays. `_rk23` / `_rk45` (0.639) are Butcher tableaus; the shared `_rk` shell already runs them.
+`gradient` ↔ `lsqBounded` and `matVec` ↔ `lsqBounded` are the same kind of containment and are counted in the NNLS row above. `aggregateRestartVectors` ↔ `_aggregateEigenvector` (`j` 0.474) is the sign-alignment split named under PR-E.
 
-## Cross-cutting rules
+## Cross-cutting utilities
 
-Four shapes cover the merges. Each one leaves the numeric choice at the call site.
+Three shapes cover the merges. Each one leaves the numeric choice at the call site.
 
-1. **A callback invoked once per call.** `replaceBinaryOp`'s `replacement`, `runParallel`'s `sequential` / `chunks` / `send` / `combine`, `_linearlyImplicitDriver`'s `step`, and `runChainLifecycle`'s `tail`.
-2. **A choice made outside the element loop.** `rotateAt`'s `side`, `tanFamily`'s two booleans, and `gradRobust`'s `loss`, which selects one of two monomorphic loops.
-3. **An adapter over method names.** `XgcdRing` maps BigNumber and Fraction methods once per call.
-4. **One home for one ABI or one kernel.** `allocAsHeader` and the `WasmModuleLoader` load paths in core `/internal`, and `tensordotRange` in `workerpool`, where both bundles can reach it.
+1. **Render with a template.** `renderAssignment`, `renderObjectEntries`, and the existing `renderRelational`. The walk is shared. The glyphs are arguments. This does not extend to `AccessorNode` or to `toMathML`.
+2. **A combiner invoked once.** `flattenSetPair`'s `combine`, `dispatchCentrality`'s `packSingle` and `aggregate`, `renderDescendingUnivariate`'s `coeffAt`, and `reduceScalar`'s `sequential` plus `reducePartials`.
+3. **A choice outside the element loop.** `unflatten`'s `side`, `flipDense`'s `axis` selecting a whole nest, `truncBound`'s `toward` on one bigint quotient, and `_airySeries`'s `combine` after the series.
 
-Rejected as shared utilities, because each would hide a real difference or cost measured speed:
+Rejected as a shared utility, because each one hides a real difference:
 
-- A per-element callback for the `Float64Array` overloads, `JSBackend`, the tape adjoints, the AssemblyScript `@inline` operators, the worker sequential loops, or `SparseMatrix.mapNonZeros`.
-- One `factory` generic, one `isBigNumber` import, or one `isSafeMethod` on core `/internal`.
-- Moving `gammaSampleRng`, `fftCoreFloat64`, or `gaussQuadSerial` into `workerpool`. That would add a `functions` → `workerpool` edge and make the pool package the home of `functions` kernels.
-- A `WASMBackend` call-envelope helper with five callbacks (rule 3).
+- An elementwise callback for the `Float64Array` overloads, `JSBackend`, the tape adjoints, `f64Add` and its siblings, or `SparseMatrix.mapNonZeros`.
+- A Gauss–Jordan mode flag. `gaussJordanSolve` and `gaussJordanContinue` already stay split: continue skips a tiny pivot (`1e-15` in `expm`, `1e-30` in `logm`) instead of returning null.
+- One `factory` generic. Core's `Record<string, unknown>` breaks the call sites.
+- One `isBigNumber` import. The local copies are the measured fast path.
+- One `WasmLoader`. The integrity import is the SHA-384 gate.
+- One `isSafeMethod` moved onto `core/internal`. The package copies are the sandbox predicate those packages call.
 
 ## Observations that are not clone PRs
 
-- The former roadmap duplicated its "Phase 6 and up" section; that duplicate was removed when the roadmap doc was deleted. This plan is the live procedure.
-- `AccessorNode._toTex` (`expression/src/node/AccessorNode.ts` 250) still assigns the literal `"\\left(' + object + '\\right)"`, so a parenthesized object renders that text instead of TeX. The previous plan recorded it; it is under the 50-node cutoff and still open.
-- `GPUBackend.add` / `matmul` / `transpose` (`matrix/src/backends/GPUBackend.ts` 212, 222, 235) still skip `serializeGpu`, so a WebGPU validation error can read back zeros.
-- `ParallelMatrix.elementwise` (`parallel/src/ParallelMatrix.ts` 288) calls a per-element `op` callback on its sequential path (`add`, `subtract`, `elementMultiply`). That is the #454 shape on a hot path. It is not a clone pair, and it needs a measurement before any change.
-- Core's `deepMap` / `deepForEach` / `reduce` (`/internal`) are still typed for flat arrays while they recurse into nested ones.
-- After P6-7, the twenty worker per-element methods could route their envelopes through `runParallel`. That would remove code but retire no pair, so it is optional and not a Phase 6 PR.
+`AccessorNode._toTex` (`expression/src/node/AccessorNode.ts` 250) assigns the string literal `"'\\left(' + object + '\\right)"'`. The concatenation sits inside the quotes, so a parenthesized object renders that text instead of TeX. `_toHTML` and `_toTex` also drop the optional-chaining prefix that `_toString` (223–224) includes. These functions are under the 50-node cutoff, so they are not in the 573. A markup helper must not absorb them: folding `_toTex` in would either keep the bug or change TeX. Fix the literal and the missing prefix in their own change, with a golden string.
 
-## Constraints
-
-- This plan and the ledger are documentation only. Implementation is the Phase 6 build step, one PR at a time.
-- Each implementation PR carries a patch changeset for each published package it changes. This plan PR needs none.
-- No tag, no GitHub Release, and no publish. Do not set `RELEASES_ENABLED`. §7 stays shut.
-- Do not touch, merge, or close PR #398.
-- No force-push to shared branches.
-- Do not change `REPO_TOOLS_VERSION: 2.2.4` in `.github/workflows/ci.yml`.
+The ledger's other follow-ups stay follow-ups. `GPUBackend.add` / `matmul` / `transpose` still skip `serializeGpu`, so a WebGPU validation error can read back zeros. `core`'s `deepMap` / `deepForEach` / `reduce` (`/internal`) are still typed for flat arrays while they recurse into nested ones.
 
 ## Appendix
 
-Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is `jStruct`. The line is the function start in `40466a97`. A pair from an exact group is listed at `j` 1.000. 20 lines are MERGE and 533 are KEEP.
+Every remaining near pair. `j` is `jStruct`. The line is the function start in `156e4ea8`. A pair from an exact group is listed here at `j` 1. 16 lines are MERGE and 557 are KEEP.
 
-- `assembly/src/special.ts:617 _carlsonRC` ↔ `functions/src/wasm/special/wasm-bridge.ts:278 _carlsonRC` (j 1.000) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `assembly/src/special.ts:633 _carlsonRC` ↔ `functions/src/wasm/special/wasm-bridge.ts:278 _carlsonRC` (j 1.000) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `autograd/src/tape.ts:2302 _batchedMatmul` ↔ `autograd/src/tape.ts:2345 _batchedMatmulGradA` (j 1.000) — **KEEP.** Three contractions: A@B, dY@Bᵀ, Aᵀ@dY, with different m/k/n and offsets. A shared GEMM sits on the tape hot path.
 - `autograd/src/tape.ts:2302 _batchedMatmul` ↔ `autograd/src/tape.ts:2388 _batchedMatmulGradB` (j 1.000) — **KEEP.** Three contractions: A@B, dY@Bᵀ, Aᵀ@dY, with different m/k/n and offsets. A shared GEMM sits on the tape hot path.
 - `autograd/src/tape.ts:2345 _batchedMatmulGradA` ↔ `autograd/src/tape.ts:2388 _batchedMatmulGradB` (j 1.000) — **KEEP.** Three contractions: A@B, dY@Bᵀ, Aᵀ@dY, with different m/k/n and offsets. A shared GEMM sits on the tape hot path.
@@ -754,10 +582,12 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `core/src/factory.ts:83 factory` ↔ `expression/src/utils/factory.ts:94 factory` (j 1.000) — **KEEP.** Bodies match. The generic differs (Record<string, unknown> vs object vs Record<string, any>), and core's constraint is TS2345 at the call sites.
 - `core/src/factory.ts:83 factory` ↔ `functions/src/utils/factory.ts:104 factory` (j 1.000) — **KEEP.** Bodies match. The generic differs (Record<string, unknown> vs object vs Record<string, any>), and core's constraint is TS2345 at the call sites.
 - `core/src/numeric/rng.ts:27 mulberry32` ↔ `packages/workerpool/src/worker-numerics.ts:42 _workerMulberry32` (j 1.000) — **KEEP.** Same Mulberry32 closure. dist/worker.js cannot import core. worker-numerics.test.ts pins parity.
+- `core/src/types/complex.ts:480 tan` ↔ `core/src/types/complex.ts:538 tanh` (j 1.000) — **KEEP.** tan is (sin 2x, sinh 2y)/(cos 2x + cosh 2y). tanh swaps the doubled parts. A four-callback helper is longer than the bodies.
+- `core/src/types/complex.ts:490 cot` ↔ `core/src/types/complex.ts:548 coth` (j 1.000) — **KEEP.** cot is (sin 2x, -sinh 2y)/(cosh 2y - cos 2x). coth swaps the doubled parts and the minus.
 - `expression/src/utils/customs.ts:104 isSafeMethod` ↔ `functions/src/utils/customs.ts:102 isSafeMethod` (j 1.000) — **KEEP.** Sandbox predicate. Expression casts `method as string`. Functions types `method` as `string` and does not export the function.
 - `expression/src/utils/factory.ts:94 factory` ↔ `functions/src/utils/factory.ts:104 factory` (j 1.000) — **KEEP.** Bodies match. The generic differs (Record<string, unknown> vs object vs Record<string, any>), and core's constraint is TS2345 at the call sites.
 - `expression/src/utils/is.ts:291 isBigNumber` ↔ `functions/src/utils/is.ts:226 isBigNumber` (j 1.000) — **KEEP.** Local duck-test. A cross-module re-export measured about 40% slower on the Tukey path. The guard tests forbid export * from core.
-- `functions/src/scalar-mutate.ts:366 rotateLeft` ↔ `functions/src/scalar-mutate.ts:381 rotateRight` (j 1.000) — **MERGE.** P6-1. Mirror rotations. The pivot is `args[0]` or `args[1]` and the rebuilt pair is ordered to match. One `rotateAt(opNode, side)` picks the side once per call. Cold tree edit.
+- `functions/src/set/setSymDifference.ts:48 Array | Matrix, Array | Matrix` ↔ `functions/src/set/setUnion.ts:65 Array | Matrix, Array | Matrix` (j 1.000) — **MERGE.** PR-B. The empty-set flatten matches; only the final concat differs, and it runs once.
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/arithmetic.ts:704 Float64Array` (j 1.000) — **KEEP.** Monomorphic sign and cbrt loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/arithmetic.ts:870 Float64Array` (j 1.000) — **KEEP.** Monomorphic sign and round loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/arithmetic.ts:891 Float64Array` (j 1.000) — **KEEP.** Monomorphic sign and floor loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
@@ -845,37 +675,41 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `functions/src/typed/trigonometry.ts:215 Float64Array` ↔ `functions/src/typed/trigonometry.ts:319 Float64Array` (j 1.000) — **KEEP.** Monomorphic atan and atanh loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/trigonometry.ts:279 Float64Array` ↔ `functions/src/typed/trigonometry.ts:299 Float64Array` (j 1.000) — **KEEP.** Monomorphic asinh and acosh loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `matrix/src/backends/wasm/detect.ts:60 detectSIMD` ↔ `matrix/src/backends/wasm/detect.ts:115 detectBulkMemory` (j 1.000) — **KEEP.** Both already call testWasmFeature. The remaining body is the probe byte array.
-- `packages/workerpool/src/worker.ts:770 tensordotChunk` ↔ `parallel/src/ComputePool.ts:413 tensordotChunkKernel` (j 0.971) — **MERGE.** P6-8. The old reason covers one direction. `dist/worker.js` cannot import `parallel`, but `parallel` already imports `forEachMultiIndex` from `workerpool`, and the `ComputePool` comment says the kernel is exported to keep it in one place. The drift is `Array.from` copies of readonly axes and buffer unwrapping; loops and accumulation order match.
-- `functions/src/wasm/WasmLoader.ts:368 loadNodeWasm` ↔ `matrix/src/backends/WasmLoader.ts:658 loadNodeWasm` (j 0.952) — **MERGE.** P6-10. Both `integrity.js` modules re-export core's `verifyWasmIntegrity` and `loadWasmManifest` unchanged; static against dynamic import is the only difference. In `WasmModuleLoader` the SHA-384 compare sits in the module that defines it.
-- `functions/src/wasm/WasmLoader.ts:400 loadBrowserWasm` ↔ `matrix/src/backends/WasmLoader.ts:691 loadBrowserWasm` (j 0.919) — **MERGE.** P6-10. Both `integrity.js` modules re-export core's `verifyWasmIntegrity` and `loadWasmManifest` unchanged; static against dynamic import is the only difference. In `WasmModuleLoader` the SHA-384 compare sits in the module that defines it.
+- `packages/workerpool/src/worker.ts:770 tensordotChunk` ↔ `parallel/src/ComputePool.ts:413 tensordotChunkKernel` (j 0.971) — **KEEP.** dist/worker.js cannot import core, parallel, or functions. The worker copy is the bundle, and the bodies have drifted where a parity test pins them.
+- `functions/src/wasm/WasmLoader.ts:368 loadNodeWasm` ↔ `matrix/src/backends/WasmLoader.ts:658 loadNodeWasm` (j 0.952) — **KEEP.** matrix dynamically imports ./wasm/integrity.js; functions calls verifyWasmIntegrity statically. Folding can skip the SHA-384 compare.
+- `functions/src/wasm/WasmLoader.ts:400 loadBrowserWasm` ↔ `matrix/src/backends/WasmLoader.ts:691 loadBrowserWasm` (j 0.919) — **KEEP.** matrix dynamically imports ./wasm/integrity.js; functions calls verifyWasmIntegrity statically. Folding can skip the SHA-384 compare.
 - `matrix/src/backends/JSBackend.ts:123 abs` ↔ `matrix/src/backends/JSBackend.ts:177 transpose` (j 0.917) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
-- `assembly/src/special.ts:709 _carlsonRJ` ↔ `functions/src/wasm/special/wasm-bridge.ts:379 _carlsonRJ` (j 0.915) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `assembly/src/special.ts:783 _ellipticPiIncomplete` ↔ `functions/src/wasm/special/wasm-bridge.ts:459 _ellipticPiIncomplete` (j 0.909) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `assembly/src/sort.ts:116 _heapsort` ↔ `assembly/src/sort.ts:217 _heapsortIdx` (j 0.905) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
+- `assembly/src/special.ts:725 _carlsonRJ` ↔ `functions/src/wasm/special/wasm-bridge.ts:379 _carlsonRJ` (j 0.915) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `functions/src/typed/graph.ts:632 pageRank` ↔ `functions/src/typed/graph.ts:1011 eigenvectorCentrality` (j 0.915) — **MERGE.** PR-E. Shared restart shell. Kernels stay. packSingle runs once and keeps ranks versus centrality.
+- `assembly/src/special.ts:799 _ellipticPiIncomplete` ↔ `functions/src/wasm/special/wasm-bridge.ts:459 _ellipticPiIncomplete` (j 0.909) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `assembly/src/sort.ts:120 _heapsort` ↔ `assembly/src/sort.ts:222 _heapsortIdx` (j 0.905) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `autograd/src/tape.ts:836 sin` ↔ `autograd/src/tape.ts:858 cos` (j 0.900) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `matrix/src/backends/GPUMatrixBackend.ts:183 addAsync` ↔ `matrix/src/backends/GPUMatrixBackend.ts:282 multiplyAsync` (j 0.900) — **KEEP.** Different kernels and result shapes. gpuOrJs is already the shared never-throw shell.
-- `assembly/src/special.ts:772 _ellipticEIncomplete` ↔ `functions/src/wasm/special/wasm-bridge.ts:448 _ellipticEIncomplete` (j 0.898) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `functions/src/probability/util/gammaSample.ts:24 gammaSampleRng` ↔ `packages/workerpool/src/worker.ts:850 _workerGammaRandom` (j 0.891) — **KEEP.** `dist/worker.js` cannot import `functions` (that is a cycle). `functions` does not depend on `workerpool`; reading the worker copy would add that package edge and make the pool package the home of a `functions` kernel. The worker copy is the bundle; parity tests pin it (`fft-core.test.ts`, `dist-objects-sampleN-oracle.test.ts`, `ComputePool.coverage.test.ts`).
+- `assembly/src/special.ts:788 _ellipticEIncomplete` ↔ `functions/src/wasm/special/wasm-bridge.ts:448 _ellipticEIncomplete` (j 0.898) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `functions/src/probability/util/gammaSample.ts:24 gammaSampleRng` ↔ `packages/workerpool/src/worker.ts:850 _workerGammaRandom` (j 0.891) — **KEEP.** dist/worker.js cannot import core, parallel, or functions. The worker copy is the bundle, and the bodies have drifted where a parity test pins them.
 - `packages/workerpool/src/worker.ts:250 applyKernelChunk` ↔ `packages/workerpool/src/worker.ts:271 applyKernel2Chunk` (j 0.889) — **KEEP.** Same-file arity split: one array against two, or an array operand against a scalar.
-- `functions/src/gpu/elementwise-gpu.ts:307 chainGpuDispatchImpl` ↔ `functions/src/gpu/elementwise-gpu.ts:499 chainReduceGpuDispatchImpl` (j 0.888) — **MERGE.** P6-11. Same gates, limit checks, scope push, ping-pong encode, pop, readback and release. The reduce variant adds one gate, one buffer, one pass and a CPU fold, once per call. One lifecycle owns the push/pop pair; land the scope-balance pin first.
+- `functions/src/gpu/elementwise-gpu.ts:307 chainGpuDispatchImpl` ↔ `functions/src/gpu/elementwise-gpu.ts:499 chainReduceGpuDispatchImpl` (j 0.888) — **KEEP.** A shared command template can pop the wrong per-device error scope and read zeros.
 - `functions/src/numeric/krylov.ts:223 makeILU0` ↔ `functions/src/numeric/krylov.ts:244 makeIC0` (j 0.887) — **KEEP.** ILU0 writes a unit lower factor and divides by U. IC0 divides by L on both sweeps.
 - `core/src/numeric/stable.ts:132 norm2` ↔ `core/src/numeric/stable.ts:222 scaledDistance` (j 0.881) — **KEEP.** norm2 scales one vector's entries. scaledDistance scales a[i]-b[i]. Documented hot loop.
-- `assembly/src/special.ts:667 _carlsonRD` ↔ `functions/src/wasm/special/wasm-bridge.ts:329 _carlsonRD` (j 0.877) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `functions/src/wasm/WasmLoader.ts:306 precompile` ↔ `matrix/src/backends/WasmLoader.ts:592 precompile` (j 0.877) — **MERGE.** P6-10. Both `integrity.js` modules re-export core's `verifyWasmIntegrity` and `loadWasmManifest` unchanged; static against dynamic import is the only difference. In `WasmModuleLoader` the SHA-384 compare sits in the module that defines it.
+- `assembly/src/special.ts:683 _carlsonRD` ↔ `functions/src/wasm/special/wasm-bridge.ts:329 _carlsonRD` (j 0.877) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `functions/src/wasm/WasmLoader.ts:306 precompile` ↔ `matrix/src/backends/WasmLoader.ts:592 precompile` (j 0.877) — **KEEP.** matrix dynamically imports ./wasm/integrity.js; functions calls verifyWasmIntegrity statically. Folding can skip the SHA-384 compare.
 - `matrix/src/backends/GPUMatrixBackend.ts:183 addAsync` ↔ `matrix/src/backends/GPUMatrixBackend.ts:242 scaleAsync` (j 0.875) — **KEEP.** Different kernels and result shapes. gpuOrJs is already the shared never-throw shell.
 - `autograd/src/tape.ts:475 sum` ↔ `autograd/src/tape.ts:500 mean` (j 0.874) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `matrix/src/backends/WASMBackend.ts:779 inverse` ↔ `matrix/src/backends/WASMBackend.ts:894 choleskyDecomposition` (j 0.873) — **KEEP.** Shared part is about ten lines: square check, JS fallback, `allocCache` allocate and release. Buffer count and type (LU adds an `Int32Array` permutation, inverse an n·n+n work buffer), kernel arity, error string, failure value and result fields differ; a helper would need five callbacks.
-- `assembly/src/special.ts:762 _ellipticFIncomplete` ↔ `functions/src/wasm/special/wasm-bridge.ts:438 _ellipticFIncomplete` (j 0.872) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `matrix/src/backends/WASMBackend.ts:779 inverse` ↔ `matrix/src/backends/WASMBackend.ts:894 choleskyDecomposition` (j 0.873) — **KEEP.** Shared call envelope around different kernels (LU, inverse, Cholesky).
+- `assembly/src/special.ts:778 _ellipticFIncomplete` ↔ `functions/src/wasm/special/wasm-bridge.ts:438 _ellipticFIncomplete` (j 0.872) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `functions/src/numeric/solveDAE.ts:184 _denseSolve` ↔ `functions/src/numeric/solveODE.ts:137 _inlineLuSolve` (j 0.872) — **KEEP.** Pivot policy differs: NaN below 1e-300, no cutoff, or throw below 1e-14. A mode flag would sit on the stiff-step loop. Inline LU is the measured n=1–3 path.
+- `expression/src/node/AssignmentNode.ts:302 _toString` ↔ `expression/src/node/AssignmentNode.ts:349 _toHTML` (j 0.869) — **MERGE.** PR-A. Same object/index/value render and needParenthesis; the parenthesis glyphs and the '=' joiner differ.
 - `functions/src/algebra/solver/lsolveAll.ts:149 _denseForwardSubstitution` ↔ `functions/src/algebra/solver/usolveAll.ts:149 _denseBackwardSubstitution` (j 0.869) — **KEEP.** Opposite triangle direction, including the sparse CSC pointer walk. A zero pivot throws.
 - `functions/src/algebra/solver/lsolveAll.ts:218 _sparseForwardSubstitution` ↔ `functions/src/algebra/solver/usolveAll.ts:218 _sparseBackwardSubstitution` (j 0.867) — **KEEP.** Opposite triangle direction, including the sparse CSC pointer walk. A zero pivot throws.
-- `packages/workerpool/src/index.ts:955 scale` ↔ `packages/workerpool/src/index.ts:1143 bitwiseNot` (j 0.862) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `assembly/src/special.ts:396 _airyAiSeries` ↔ `assembly/src/special.ts:423 _airyBiSeries` (j 0.863) — **MERGE.** PR-I. The series loop matches. The Ai/Bi combination runs after the loop, as airyScalar already does.
+- `packages/workerpool/src/index.ts:960 scale` ↔ `packages/workerpool/src/index.ts:1148 bitwiseNot` (j 0.862) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `core/src/is.ts:155 isBigNumber` ↔ `expression/src/utils/is.ts:291 isBigNumber` (j 0.861) — **KEEP.** Local duck-test. A cross-module re-export measured about 40% slower on the Tukey path. The guard tests forbid export * from core.
 - `core/src/is.ts:155 isBigNumber` ↔ `functions/src/utils/is.ts:226 isBigNumber` (j 0.861) — **KEEP.** Local duck-test. A cross-module re-export measured about 40% slower on the Tukey path. The guard tests forbid export * from core.
 - `assembly/src/ops/complex-array.ts:120 complex_array_mul` ↔ `assembly/src/ops/complex-array.ts:165 complex_array_scale_complex` (j 0.855) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
-- `assembly/src/sort.ts:98 _siftDown` ↔ `assembly/src/sort.ts:200 _siftDownIdx` (j 0.852) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
-- `assembly/src/special.ts:544 _ellipticK` ↔ `functions/src/wasm/special/scalars.ts:333 ellipticKScalar` (j 0.849) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `functions/src/arithmetic/xgcd.ts:99 _xgcdBigNumber` ↔ `functions/src/arithmetic/xgcd.ts:153 _xgcdFraction` (j 0.846) — **MERGE.** P6-2. Same extended Euclid on two arbitrary-precision object types. The operations are the same; only the method names differ (`div`/`divide`, `minus`/`subtract`, `times`/`multiply`, `lt`/`lessThan`, `neg`/`negate`, `isInt`/`isInteger`). No number path and no measured loop.
+- `assembly/src/sort.ts:102 _siftDown` ↔ `assembly/src/sort.ts:205 _siftDownIdx` (j 0.852) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
+- `assembly/src/special.ts:560 _ellipticK` ↔ `functions/src/wasm/special/scalars.ts:333 ellipticKScalar` (j 0.849) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `functions/src/arithmetic/xgcd.ts:99 _xgcdBigNumber` ↔ `functions/src/arithmetic/xgcd.ts:153 _xgcdFraction` (j 0.846) — **KEEP.** BigNumber arithmetic against Fraction arithmetic. The loop is the same shape and the operations are not.
+- `packages/workerpool/src/index.ts:768 sum` ↔ `packages/workerpool/src/index.ts:806 prod` (j 0.846) — **MERGE.** PR-H. The parallel envelope matches. The sequential loop stays a closure invoked once. Gate on a sub-threshold measurement.
 - `functions/src/typed/arithmetic.ts:774 Float64Array` ↔ `functions/src/typed/trigonometry.ts:94 Float64Array` (j 0.842) — **KEEP.** Monomorphic log10 and csc loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:774 Float64Array` ↔ `functions/src/typed/trigonometry.ts:116 Float64Array` (j 0.842) — **KEEP.** Monomorphic log10 and sec loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:774 Float64Array` ↔ `functions/src/typed/trigonometry.ts:138 Float64Array` (j 0.842) — **KEEP.** Monomorphic log10 and cot loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
@@ -906,9 +740,9 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `matrix/src/backends/JSBackend.ts:60 subtract` ↔ `matrix/src/backends/JSBackend.ts:76 multiplyElementwise` (j 0.840) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `matrix/src/backends/JSBackend.ts:60 subtract` ↔ `matrix/src/backends/JSBackend.ts:92 divideElementwise` (j 0.840) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `matrix/src/backends/JSBackend.ts:76 multiplyElementwise` ↔ `matrix/src/backends/JSBackend.ts:92 divideElementwise` (j 0.840) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
-- `assembly/src/special.ts:640 _carlsonRF` ↔ `functions/src/wasm/special/wasm-bridge.ts:301 _carlsonRF` (j 0.839) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `assembly/src/special.ts:656 _carlsonRF` ↔ `functions/src/wasm/special/wasm-bridge.ts:301 _carlsonRF` (j 0.839) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `autograd/src/tape.ts:817 exp` ↔ `autograd/src/tape.ts:836 sin` (j 0.832) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `packages/workerpool/src/index.ts:955 scale` ↔ `packages/workerpool/src/index.ts:1633 applyKernel` (j 0.832) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `packages/workerpool/src/index.ts:960 scale` ↔ `packages/workerpool/src/index.ts:1659 applyKernel` (j 0.832) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `assembly/src/ops/special.ts:79 erfi` ↔ `functions/src/typed/special.ts:111 erfiScalar` (j 0.829) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `assembly/src/special.ts:101 _besselHankel` ↔ `functions/src/wasm/special/scalars.ts:132 besselHankel` (j 0.829) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `core/src/numeric/stable.ts:103 neumaierSum` ↔ `core/src/numeric/stable.ts:373 neumaierCumsum` (j 0.829) — **KEEP.** One compensated total (sum+c) against a prefix write out[i]=sum+c.
@@ -918,12 +752,14 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `autograd/src/tape.ts:798 log` ↔ `autograd/src/tape.ts:903 sqrt` (j 0.823) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `assembly/src/ops/polynomial.ts:140 resultantValue` ↔ `assembly/src/poly.ts:98 sylvesterDet` (j 0.821) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `autograd/src/tape.ts:798 log` ↔ `autograd/src/tape.ts:817 exp` (j 0.821) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `assembly/src/sort.ts:85 _insertionSort` ↔ `assembly/src/sort.ts:188 _insertionSortIdx` (j 0.820) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
+- `assembly/src/sort.ts:89 _insertionSort` ↔ `assembly/src/sort.ts:193 _insertionSortIdx` (j 0.820) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/polynomial.ts:87 determinant` ↔ `assembly/src/poly.ts:60 detSquare` (j 0.818) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
+- `functions/src/typed/graph.ts:831 betweennessCentrality` ↔ `functions/src/typed/graph.ts:1011 eigenvectorCentrality` (j 0.818) — **MERGE.** PR-E. Shared restart shell. Kernels stay. packSingle runs once and keeps ranks versus centrality.
 - `assembly/src/ops/matrix.ts:276 matrix_vector_multiply` ↔ `assembly/src/ops/matrix.ts:614 matrix_gemv` (j 0.814) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
+- `packages/workerpool/src/index.ts:768 sum` ↔ `packages/workerpool/src/index.ts:1495 norm` (j 0.813) — **MERGE.** PR-H. The parallel envelope matches. The sequential loop stays a closure invoked once. Gate on a sub-threshold measurement.
 - `packages/workerpool/src/worker.ts:311 bitwiseChunk` ↔ `packages/workerpool/src/worker.ts:353 bitwiseScalarChunk` (j 0.812) — **KEEP.** Same-file arity split: one array against two, or an array operand against a scalar.
-- `packages/workerpool/src/index.ts:1143 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1633 applyKernel` (j 0.810) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `core/src/types/complex.ts:483 tan` ↔ `core/src/types/complex.ts:549 tanh` (j 0.803) — **MERGE.** P6-5. `tanh z = -i tan(iz)`: the same closed form, including the #516 overflow branch, with the doubled parts swapped. A private helper with two booleans and no callback; bit-identical.
+- `packages/workerpool/src/index.ts:1148 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1659 applyKernel` (j 0.810) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `functions/src/algebra/simplify/util.ts:201 unflattenr` ↔ `functions/src/algebra/simplify/util.ts:225 unflattenl` (j 0.802) — **MERGE.** PR-C. Same recursion and associativity test; right pops, left shifts. Cold tree walk.
 - `assembly/src/ops/array.ts:89 array_argmin` ↔ `assembly/src/ops/array.ts:109 array_argmax` (j 0.800) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/arithmetic.ts:774 Float64Array` (j 0.800) — **KEEP.** Monomorphic sign and log10 loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/arithmetic.ts:796 Float64Array` (j 0.800) — **KEEP.** Monomorphic sign and log2 loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
@@ -1015,16 +851,16 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `functions/src/typed/trigonometry.ts:299 Float64Array` ↔ `functions/src/typed/trigonometry.ts:319 Float64Array` (j 0.800) — **KEEP.** Monomorphic acosh and atanh loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `assembly/src/ops/special.ts:117 sinIntegral` ↔ `functions/src/typed/special.ts:437 sinIntegralScalar` (j 0.798) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `assembly/src/special.ts:143 _besselJ1Series` ↔ `functions/src/wasm/special/scalars.ts:181 besselJ1Series` (j 0.797) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `matrix/src/operations/condest.ts:18 luSolve` ↔ `matrix/src/operations/condest.ts:47 luSolveTranspose` (j 0.794) — **KEEP.** Opposite order and axis. `luSolve` permutes `b`, runs unit-`L` forward and then `U` back with the divide; `luSolveTranspose` runs `Uᵀ` forward with the divide, then unit-`Lᵀ` back, then un-permutes. `[i*n+j]` against `[j*n+i]` is the kernel.
+- `matrix/src/operations/condest.ts:18 luSolve` ↔ `matrix/src/operations/condest.ts:47 luSolveTranspose` (j 0.794) — **KEEP.** Opposite axis. tensor backSub divides by the diagonal; forwardSub does not.
 - `matrix/src/backends/GPUMatrixBackend.ts:242 scaleAsync` ↔ `matrix/src/backends/GPUMatrixBackend.ts:282 multiplyAsync` (j 0.785) — **KEEP.** Different kernels and result shapes. gpuOrJs is already the shared never-throw shell.
 - `matrix/src/operations/givens.ts:28 applyGivensCols` ↔ `matrix/src/operations/schur.ts:60 applyGivensLeft` (j 0.783) — **KEEP.** Columns (j,i)/(j,k) against rows (i,j)/(k,j).
 - `assembly/src/ops/complex-array.ts:211 complex_array_abs` ↔ `assembly/src/ops/complex-array.ts:235 complex_array_abs_squared` (j 0.780) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/special.ts:129 _besselJ0Series` ↔ `functions/src/wasm/special/scalars.ts:164 besselJ0Series` (j 0.778) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `functions/src/algebra/solver/lsolve.ts:134 _denseForwardSubstitution` ↔ `functions/src/algebra/solver/usolve.ts:134 _denseBackwardSubstitution` (j 0.774) — **KEEP.** Opposite triangle direction, including the sparse CSC pointer walk. A zero pivot throws.
-- `functions/src/fit-scalar.ts:550 gradL1` ↔ `functions/src/fit-scalar.ts:570 gradHuber` (j 0.770) — **MERGE.** P6-4. Same weighted accumulation per free parameter. Compute the per-row influence (`sign` or `2*clamp`) in its own monomorphic loop, then share the accumulation. No callback in a loop, and `(w*s)*g` keeps its association.
+- `functions/src/fit-scalar.ts:550 gradL1` ↔ `functions/src/fit-scalar.ts:570 gradHuber` (j 0.770) — **KEEP.** sign(residual) against 2*clamp(residual,-1,1) inside the row loop. A callback there is the PR #454 loss.
 - `assembly/src/ops/f64-buffer.ts:7 f64Min` ↔ `assembly/src/ops/f64-buffer.ts:21 f64Max` (j 0.769) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
-- `packages/workerpool/src/index.ts:1193 matmul` ↔ `packages/workerpool/src/index.ts:1985 matvec` (j 0.766) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `packages/workerpool/src/index.ts:839 dot` ↔ `packages/workerpool/src/index.ts:1507 distance` (j 0.764) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `packages/workerpool/src/index.ts:1198 matmul` ↔ `packages/workerpool/src/index.ts:2011 matvec` (j 0.766) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:844 dot` ↔ `packages/workerpool/src/index.ts:1533 distance` (j 0.764) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `assembly/src/ops/curvefit.ts:31 logfit` ↔ `assembly/src/ops/curvefit.ts:55 powerfit` (j 0.762) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/bitwise.ts:23 bitAnd_i32_array` ↔ `assembly/src/ops/bitwise.ts:33 bitOr_i32_array` (j 0.760) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/bitwise.ts:23 bitAnd_i32_array` ↔ `assembly/src/ops/bitwise.ts:43 bitXor_i32_array` (j 0.760) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
@@ -1063,12 +899,13 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `assembly/src/ops/f64-buffer.ts:44 f64Sub` ↔ `assembly/src/ops/f64-buffer.ts:62 f64Div` (j 0.760) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/f64-buffer.ts:53 f64Mul` ↔ `assembly/src/ops/f64-buffer.ts:62 f64Div` (j 0.760) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/complex-array.ts:223 complex_array_arg` ↔ `assembly/src/ops/complex-array.ts:235 complex_array_abs_squared` (j 0.759) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
-- `assembly/src/special.ts:564 _ellipticE` ↔ `functions/src/wasm/special/scalars.ts:355 ellipticECompleteScalar` (j 0.759) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `assembly/src/special.ts:580 _ellipticE` ↔ `functions/src/wasm/special/scalars.ts:355 ellipticECompleteScalar` (j 0.759) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `assembly/src/ops/special.ts:93 expIntegralEi` ↔ `functions/src/typed/special.ts:455 expIntegralEiScalar` (j 0.758) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `autograd/src/tape.ts:1970 _eigSymBackward` ↔ `autograd/src/tape.ts:2049 _eigGeneralBackward` (j 0.757) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `assembly/src/sort.ts:130 _introsort` ↔ `assembly/src/sort.ts:235 _introsortIdx` (j 0.756) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
+- `assembly/src/sort.ts:134 _introsort` ↔ `assembly/src/sort.ts:240 _introsortIdx` (j 0.756) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `tensor/src/Tensor.ts:161 add` ↔ `tensor/src/Tensor.ts:172 sub` (j 0.755) — **KEEP.** Hot element loop. add stores +, sub stores -.
-- `packages/workerpool/src/index.ts:1193 matmul` ↔ `packages/workerpool/src/index.ts:1847 distanceMatrix` (j 0.754) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `functions/src/typed/graph.ts:632 pageRank` ↔ `functions/src/typed/graph.ts:831 betweennessCentrality` (j 0.754) — **MERGE.** PR-E. Shared restart shell. Kernels stay. packSingle runs once and keeps ranks versus centrality.
+- `packages/workerpool/src/index.ts:1198 matmul` ↔ `packages/workerpool/src/index.ts:1873 distanceMatrix` (j 0.754) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `assembly/src/ops/curvefit.ts:6 expfit` ↔ `assembly/src/ops/curvefit.ts:55 powerfit` (j 0.752) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `autograd/src/tape.ts:798 log` ↔ `autograd/src/tape.ts:836 sin` (j 0.752) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `assembly/src/ops/complex-array.ts:211 complex_array_abs` ↔ `assembly/src/ops/complex-array.ts:223 complex_array_arg` (j 0.750) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
@@ -1076,25 +913,25 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `autograd/src/tape.ts:817 exp` ↔ `autograd/src/tape.ts:858 cos` (j 0.748) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `autograd/src/tape.ts:798 log` ↔ `autograd/src/tape.ts:858 cos` (j 0.746) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `functions/src/wasm/poly/wasm-bridge.ts:109 polyMulDispatch` ↔ `functions/src/wasm/poly/wasm-bridge.ts:266 resultantDispatch` (j 0.745) — **KEEP.** The WASM-or-JS shell matches. The export, ABI, and result type differ. withAsF64 already holds the marshalling.
-- `parallel/src/ParallelMatrix.ts:388 dotProduct` ↔ `parallel/src/ParallelMatrix.ts:421 sum` (j 0.744) — **KEEP.** The parallel shell is already `scatterBlocks` / `sumBlocks`. The residue is the sequential element loop: `sum += a[i]*b[i]` against `sum += a[i]`, or `op(a[i], b[i])` against `a[i]*scalar`.
+- `parallel/src/ParallelMatrix.ts:388 dotProduct` ↔ `parallel/src/ParallelMatrix.ts:421 sum` (j 0.744) — **KEEP.** The parallel shell matches. The reduction (dot versus sum, elementwise versus scale) does not.
 - `functions/src/algebra/solver/lsolve.ts:184 _sparseForwardSubstitution` ↔ `functions/src/algebra/solver/usolve.ts:188 _sparseBackwardSubstitution` (j 0.742) — **KEEP.** Opposite triangle direction, including the sparse CSC pointer walk. A zero pivot throws.
 - `matrix/src/backends/gpu/run-shader.ts:32 planRunShaderFromAdd` ↔ `matrix/src/backends/gpu/run-shader.ts:82 planRunShaderFromTranspose` (j 0.742) — **KEEP.** Different pipeline, buffer count, and bindings. RunShaderPlan is already shared.
-- `packages/workerpool/src/index.ts:955 scale` ↔ `packages/workerpool/src/index.ts:1556 unary` (j 0.738) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `packages/workerpool/src/index.ts:1633 applyKernel` ↔ `packages/workerpool/src/index.ts:1683 applyKernel2` (j 0.732) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `expression/src/parse.ts:1031 parseShift` ↔ `expression/src/parse.ts:1441 parseLeftHandOperators` (j 0.731) — **KEEP.** Binary << >> >>> over parseConversion (inch special case inside the loop) against postfix ! and ' over parseCustomNodes.
+- `packages/workerpool/src/index.ts:960 scale` ↔ `packages/workerpool/src/index.ts:1582 unary` (j 0.738) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:1659 applyKernel` ↔ `packages/workerpool/src/index.ts:1709 applyKernel2` (j 0.732) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `expression/src/parse.ts:1003 parseShift` ↔ `expression/src/parse.ts:1404 parseLeftHandOperators` (j 0.731) — **KEEP.** Binary << >> >>> over parseConversion (inch special case inside the loop) against postfix ! and ' over parseCustomNodes.
 - `functions/src/numeric/solveDAE.ts:184 _denseSolve` ↔ `functions/src/signal/fir-smoothing.ts:26 solveLinearSystem` (j 0.728) — **KEEP.** Pivot policy differs: NaN below 1e-300, no cutoff, or throw below 1e-14. A mode flag would sit on the stiff-step loop. Inline LU is the measured n=1–3 path.
 - `functions/src/numeric/solveODE.ts:137 _inlineLuSolve` ↔ `functions/src/signal/fir-smoothing.ts:26 solveLinearSystem` (j 0.728) — **KEEP.** Pivot policy differs: NaN below 1e-300, no cutoff, or throw below 1e-14. A mode flag would sit on the stiff-step loop. Inline LU is the measured n=1–3 path.
 - `assembly/src/signal.ts:236 goertzel_f64` ↔ `functions/src/wasm/signal/wasm-bridge.ts:93 goertzelJS` (j 0.727) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `functions/src/wasm/bridges/common.ts:180 asAllocHeader` ↔ `matrix/src/backends/wasm/as-typed-array.ts:35 allocAsTypedView` (j 0.727) — **MERGE.** P6-9. The old reason is the extra step. Both pin a buffer, allocate the 12-byte header and write `[buffer, dataStart, byteLength]` as little-endian u32s; `allocAsTypedView` then builds one view, once per call. One AssemblyScript ABI layout in two packages; core `/internal` already holds the shared WASM plumbing.
+- `functions/src/wasm/bridges/common.ts:180 asAllocHeader` ↔ `matrix/src/backends/wasm/as-typed-array.ts:35 allocAsTypedView` (j 0.727) — **KEEP.** One pins a header. The other pins a header plus a typed view.
+- `packages/workerpool/src/index.ts:806 prod` ↔ `packages/workerpool/src/index.ts:1495 norm` (j 0.726) — **MERGE.** PR-H. The parallel envelope matches. The sequential loop stays a closure invoked once. Gate on a sub-threshold measurement.
 - `functions/src/numeric/control-equations.ts:79 transpose` ↔ `functions/src/numeric/control-equations.ts:87 matadd` (j 0.724) — **KEEP.** T[j][i]=A[i][j] against C[i][j]=A[i][j]+s*B[i][j].
 - `matrix/src/backends/JSBackend.ts:108 scale` ↔ `matrix/src/backends/JSBackend.ts:177 transpose` (j 0.723) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `autograd/src/tape.ts:836 sin` ↔ `autograd/src/tape.ts:880 tan` (j 0.720) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `assembly/src/special.ts:129 _besselJ0Series` ↔ `assembly/src/special.ts:143 _besselJ1Series` (j 0.718) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
+- `matrix/src/operations/qr-family.ts:53 flipRows` ↔ `matrix/src/operations/qr-family.ts:67 flipCols` (j 0.716) — **MERGE.** PR-G. Same allocation and i,j nest. Pick the row-reverse or column-reverse nest once, outside the loops.
 - `assembly/src/ops/matrix.ts:204 matrix_multiply` ↔ `assembly/src/ops/matrix.ts:583 matrix_gemm` (j 0.714) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `autograd/src/tape.ts:858 cos` ↔ `autograd/src/tape.ts:880 tan` (j 0.714) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `functions/src/wasm/interpolation/wasm-bridge.ts:117 tridiagSolveDispatch` ↔ `functions/src/wasm/interpolation/wasm-bridge.ts:206 dividedDifferenceDispatch` (j 0.714) — **KEEP.** The WASM-or-JS shell matches. The export, ABI, and result type differ. withAsF64 already holds the marshalling.
-- `packages/workerpool/src/index.ts:805 sum` ↔ `packages/workerpool/src/index.ts:822 prod` (j 0.710) — **KEEP.** PR-H (#504) already moved the envelope into `reduceScalar`. The residue is each sequential closure: `+=` from 0, `*=` from 1, or squares then `Math.sqrt`. That is the element loop.
-- `core/src/types/complex.ts:498 cot` ↔ `core/src/types/complex.ts:562 coth` (j 0.706) — **MERGE.** P6-5. `coth z = i cot(iz)`: the same closed form, including the overflow branch, with the doubled parts swapped and the minus on the other part. Same helper; bit-identical.
 - `matrix/src/backends/ParallelBackend.ts:180 transpose` ↔ `matrix/src/backends/ParallelBackend.ts:201 sum` (j 0.705) — **KEEP.** The whenParallel shell matches. The pool method and the result shape differ.
 - `assembly/src/ops/complex-array.ts:267 complex_array_exp` ↔ `assembly/src/ops/complex-array.ts:298 complex_array_sqrt` (j 0.703) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/poly.ts:331 cheb_fit_f64` ↔ `assembly/src/poly.ts:373 legendre_fit_f64` (j 0.703) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
@@ -1107,15 +944,17 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `matrix/src/backends/JSBackend.ts:60 subtract` ↔ `matrix/src/backends/JSBackend.ts:177 transpose` (j 0.699) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `matrix/src/backends/JSBackend.ts:76 multiplyElementwise` ↔ `matrix/src/backends/JSBackend.ts:177 transpose` (j 0.699) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `matrix/src/backends/JSBackend.ts:92 divideElementwise` ↔ `matrix/src/backends/JSBackend.ts:177 transpose` (j 0.699) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
+- `packages/workerpool/src/index.ts:768 sum` ↔ `packages/workerpool/src/index.ts:1148 bitwiseNot` (j 0.692) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:806 prod` ↔ `packages/workerpool/src/index.ts:1148 bitwiseNot` (j 0.692) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `autograd/src/tape.ts:230 scale` ↔ `autograd/src/tape.ts:922 square` (j 0.690) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `core/src/collection.ts:183 _reduce` ↔ `functions/src/matrix/mapSlices.ts:100 _mapSlices` (j 0.688) — **KEEP.** _reduce folds to a scalar at a flat leaf. _mapSlices invokes the callback on the whole slice when dim<=0.
+- `core/src/collection.ts:136 _reduce` ↔ `functions/src/matrix/mapSlices.ts:100 _mapSlices` (j 0.688) — **KEEP.** _reduce folds to a scalar at a flat leaf. _mapSlices invokes the callback on the whole slice when dim<=0.
+- `expression/src/node/AssignmentNode.ts:302 _toString` ↔ `expression/src/node/AssignmentNode.ts:383 _toTex` (j 0.687) — **MERGE.** PR-A. Same object/index/value render and needParenthesis; the parenthesis glyphs and the '=' joiner differ.
 - `matrix/src/backends/ParallelBackend.ts:124 scale` ↔ `matrix/src/backends/ParallelBackend.ts:180 transpose` (j 0.687) — **KEEP.** The whenParallel shell matches. The pool method and the result shape differ.
 - `core/src/numeric/stable.ts:46 pairwiseSum` ↔ `core/src/numeric/stable.ts:167 pairwiseDot` (j 0.686) — **KEEP.** Eight-lane leaf adds xs[i], or a[i]*b[i]. A multiply mode in that leaf is the known loss.
 - `matrix/src/operations/sqrtm.ts:91 sqrtmSymmetric` ↔ `matrix/src/operations/sqrtm.ts:185 sqrtmGeneral` (j 0.686) — **KEEP.** Eigenvalue gate -1e-8 and Q*sqrt(D)*Qᵀ, against |im|>1e-7 or re<-1e-7 and Q*sqrt(D)*Q⁻¹.
 - `autograd/src/tape.ts:836 sin` ↔ `autograd/src/tape.ts:903 sqrt` (j 0.685) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `packages/workerpool/src/index.ts:712 exec` ↔ `packages/workerpool/src/index.ts:740 execFunction` (j 0.684) — **MERGE.** P6-6. The old reason is the argument list of one call. Both check `this.pool`, read `taskTimeout`, time the call, and record success or failure in `_recordExecution`. Only the `pool.exec` arguments differ: a method name, params and `{ on, transfer }`, against a function value and `[arg]` with no options. Once per chunk, not per element.
-- `core/src/types/complex.ts:483 tan` ↔ `core/src/types/complex.ts:498 cot` (j 0.683) — **MERGE.** P6-5. Same doubled arguments and overflow branch. `cot` uses `cosh 2y - cos 2x` and negates the hyperbolic part. One boolean in the same helper.
-- `packages/workerpool/src/index.ts:887 elementwise` ↔ `packages/workerpool/src/index.ts:1683 applyKernel2` (j 0.682) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `packages/workerpool/src/index.ts:712 exec` ↔ `packages/workerpool/src/index.ts:740 execFunction` (j 0.684) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:892 elementwise` ↔ `packages/workerpool/src/index.ts:1709 applyKernel2` (j 0.682) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/arithmetic.ts:660 Float64Array` (j 0.681) — **KEEP.** Monomorphic sign and cube loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:660 Float64Array` ↔ `functions/src/typed/arithmetic.ts:704 Float64Array` (j 0.681) — **KEEP.** Monomorphic cube and cbrt loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:660 Float64Array` ↔ `functions/src/typed/arithmetic.ts:870 Float64Array` (j 0.681) — **KEEP.** Monomorphic cube and round loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
@@ -1129,11 +968,11 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `functions/src/typed/arithmetic.ts:660 Float64Array` ↔ `functions/src/typed/trigonometry.ts:299 Float64Array` (j 0.681) — **KEEP.** Monomorphic cube and acosh loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `autograd/src/tape.ts:858 cos` ↔ `autograd/src/tape.ts:903 sqrt` (j 0.680) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `functions/src/typed/special.ts:487 fresnelCScalar` ↔ `functions/src/typed/special.ts:509 fresnelSScalar` (j 0.680) — **KEEP.** The term divisor, seed, band, recurrence, or trig kernel differs inside the loop.
-- `packages/workerpool/src/index.ts:2263 runChunks` ↔ `packages/workerpool/src/index.ts:2319 reduce` (j 0.680) — **MERGE.** P6-7. `sort` and `reduce` inline the `runChunks` envelope. `kWayMerge`, the partial fold and `.flat()` are combiners invoked once per call. The old "outside the sum/prod/norm shell" note scoped PR-H; it is not a difference.
-- `functions/src/numeric/solveODE.ts:465 rosenbrockSolve` ↔ `functions/src/numeric/solveODE.ts:613 rodasSolve` (j 0.678) — **MERGE.** P6-3. The old reason is wrong: neither solver calls `_rk`. Same validation, Hairer initial step, overshoot clamp, `F0`/`J`, scaled RMS error norm, accept test, step control and min/max clamp. The stage body runs once per step beside an O(n³) factorization.
+- `packages/workerpool/src/index.ts:2289 runChunks` ↔ `packages/workerpool/src/index.ts:2345 reduce` (j 0.680) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `functions/src/numeric/solveODE.ts:465 rosenbrockSolve` ↔ `functions/src/numeric/solveODE.ts:613 rodasSolve` (j 0.678) — **KEEP.** Different tableaus. The shared _rk shell already exists.
 - `functions/src/matrix/subset.ts:240 _getObjectProperty` ↔ `functions/src/matrix/subset.ts:265 _setObjectProperty` (j 0.677) — **KEEP.** Empty index returns undefined versus the object. Then getSafeProperty versus clone plus setSafeProperty.
-- `functions/src/signal/fft-core-f64.ts:43 fftCoreFloat64` ↔ `packages/workerpool/src/fft-core.ts:35 fftFrameInPlace` (j 0.677) — **KEEP.** `dist/worker.js` cannot import `functions` (that is a cycle). `functions` does not depend on `workerpool`; reading the worker copy would add that package edge and make the pool package the home of a `functions` kernel. The worker copy is the bundle; parity tests pin it (`fft-core.test.ts`, `dist-objects-sampleN-oracle.test.ts`, `ComputePool.coverage.test.ts`).
-- `packages/workerpool/src/index.ts:1143 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1556 unary` (j 0.674) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `functions/src/signal/fft-core-f64.ts:43 fftCoreFloat64` ↔ `packages/workerpool/src/fft-core.ts:35 fftFrameInPlace` (j 0.677) — **KEEP.** dist/worker.js cannot import core, parallel, or functions. The worker copy is the bundle, and the bodies have drifted where a parity test pins them.
+- `packages/workerpool/src/index.ts:1148 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1582 unary` (j 0.674) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `assembly/src/special.ts:158 _besselY0Series` ↔ `functions/src/wasm/special/scalars.ts:195 besselY0Series` (j 0.672) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `functions/src/numeric/control-equations.ts:113 norm1` ↔ `matrix/src/operations/common.ts:255 norm1` (j 0.672) — **KEEP.** Math.max propagates NaN. The colSum > maxColSum update does not replace the max with NaN.
 - `matrix/src/backends/JSBackend.ts:108 scale` ↔ `matrix/src/backends/JSBackend.ts:123 abs` (j 0.671) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
@@ -1144,8 +983,7 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `autograd/src/tape.ts:798 log` ↔ `autograd/src/tape.ts:922 square` (j 0.667) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `autograd/src/tape.ts:817 exp` ↔ `autograd/src/tape.ts:1051 _unaryElementwise` (j 0.667) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `matrix/src/parallel-matrix.ts:415 DenseMatrix, DenseMatrix` ↔ `matrix/src/parallel-matrix.ts:937 DenseMatrix, DenseMatrix` (j 0.667) — **KEEP.** Two DenseMatrix handlers: multiply against matvec.
-- `packages/workerpool/src/index.ts:1556 unary` ↔ `packages/workerpool/src/index.ts:1633 applyKernel` (j 0.665) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `packages/workerpool/src/index.ts:765 reduceScalar` ↔ `packages/workerpool/src/index.ts:2263 runChunks` (j 0.664) — **MERGE.** P6-7. Same parallel envelope: threshold, chunk, `stats`, `Promise.all(exec)`, result record. Chunker, task arguments and combiner run once per call or once per chunk.
+- `packages/workerpool/src/index.ts:1582 unary` ↔ `packages/workerpool/src/index.ts:1659 applyKernel` (j 0.665) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `assembly/src/signal.ts:274 chirp_z_transform_f64` ↔ `functions/src/wasm/signal/wasm-bridge.ts:223 chirpZTransformJS` (j 0.663) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/trigonometry.ts:94 Float64Array` (j 0.662) — **KEEP.** Monomorphic sign and csc loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/trigonometry.ts:116 Float64Array` (j 0.662) — **KEEP.** Monomorphic sign and sec loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
@@ -1168,6 +1006,7 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `functions/src/typed/arithmetic.ts:1211 Float64Array` ↔ `functions/src/typed/trigonometry.ts:94 Float64Array` (j 0.662) — **KEEP.** Monomorphic cosh and csc loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:1211 Float64Array` ↔ `functions/src/typed/trigonometry.ts:116 Float64Array` (j 0.662) — **KEEP.** Monomorphic cosh and sec loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/arithmetic.ts:1211 Float64Array` ↔ `functions/src/typed/trigonometry.ts:138 Float64Array` (j 0.662) — **KEEP.** Monomorphic cosh and cot loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
+- `functions/src/typed/factorization/index.ts:45 cleanUnivariatePoly` ↔ `functions/src/typed/factorization/index.ts:89 renderIntPoly` (j 0.662) — **MERGE.** PR-D. Same descending-term printer. Rounding stays on the number path; bigint must not pass through Number.
 - `functions/src/typed/trigonometry.ts:94 Float64Array` ↔ `functions/src/typed/trigonometry.ts:170 Float64Array` (j 0.662) — **KEEP.** Monomorphic csc and asin loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/trigonometry.ts:94 Float64Array` ↔ `functions/src/typed/trigonometry.ts:195 Float64Array` (j 0.662) — **KEEP.** Monomorphic csc and acos loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/typed/trigonometry.ts:94 Float64Array` ↔ `functions/src/typed/trigonometry.ts:279 Float64Array` (j 0.662) — **KEEP.** Monomorphic csc and asinh loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
@@ -1182,43 +1021,46 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `functions/src/typed/trigonometry.ts:138 Float64Array` ↔ `functions/src/typed/trigonometry.ts:299 Float64Array` (j 0.662) — **KEEP.** Monomorphic cot and acosh loops. A shared callback is the PR #454 regression (56%–643% slower below threshold).
 - `functions/src/utils/bignumber/bitwise.ts:434 rightArithShiftBigNumber` ↔ `functions/src/utils/bignumber/bitwise.ts:484 rightLogShiftBigNumber` (j 0.662) — **KEEP.** An infinite shift of a negative is -1 on the arithmetic shift and NaN on the logical shift, which also reduces a negative mod 2^32.
 - `matrix/src/backends/ParallelBackend.ts:158 multiply` ↔ `matrix/src/backends/ParallelBackend.ts:180 transpose` (j 0.662) — **KEEP.** The whenParallel shell matches. The pool method and the result shape differ.
-- `packages/workerpool/src/index.ts:2184 sort` ↔ `packages/workerpool/src/index.ts:2319 reduce` (j 0.662) — **MERGE.** P6-7. `sort` and `reduce` inline the `runChunks` envelope. `kWayMerge`, the partial fold and `.flat()` are combiners invoked once per call. The old "outside the sum/prod/norm shell" note scoped PR-H; it is not a difference.
+- `packages/workerpool/src/index.ts:2210 sort` ↔ `packages/workerpool/src/index.ts:2345 reduce` (j 0.662) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `functions/src/typed/normal-equations-solve.ts:8 solveAugmentedNormalEquations` ↔ `functions/src/typed/numeric.ts:196 linsolve` (j 0.661) — **KEEP.** Mutate and return null at 1e-14, against copy and throw at 1e-15.
+- `packages/workerpool/src/index.ts:844 dot` ↔ `packages/workerpool/src/index.ts:1495 norm` (j 0.661) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `functions/src/ml/ols.ts:73 invertUnscaled` ↔ `functions/src/typed/matrix-ops.ts:490 matrixInverse` (j 0.658) — **KEEP.** Cutoff 1e-12 and skip a zero factor, against 1e-15, always multiply the factor, NaN on a non-finite entry.
 - `core/src/types/bignumber.ts:1432 _alternatingEvenTaylor` ↔ `core/src/types/bignumber.ts:1471 _atanTaylor` (j 0.657) — **KEEP.** atan divides a copy of the term by 2n+1 and does not write that divisor back. The alternating series folds the divisor and the negate into term.
 - `autograd/src/tape.ts:798 log` ↔ `autograd/src/tape.ts:880 tan` (j 0.656) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `functions/src/ml/ols.ts:73 invertUnscaled` ↔ `functions/src/typed/hypothesis.ts:2039 _matInverse` (j 0.656) — **KEEP.** Cutoff 1e-12 and skip a zero factor, against 1e-15, always multiply the factor, NaN on a non-finite entry.
 - `functions/src/type/local/Decimal.ts:349 plus` ↔ `functions/src/type/local/Decimal.ts:388 minus` (j 0.656) — **KEEP.** Decimal sign rules differ.
 - `assembly/src/special.ts:179 _besselY1Series` ↔ `functions/src/wasm/special/scalars.ts:217 besselY1Series` (j 0.655) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
+- `packages/workerpool/src/index.ts:768 sum` ↔ `packages/workerpool/src/index.ts:960 scale` (j 0.655) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:806 prod` ↔ `packages/workerpool/src/index.ts:960 scale` (j 0.655) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `matrix/src/backends/JSBackend.ts:44 add` ↔ `matrix/src/backends/JSBackend.ts:123 abs` (j 0.654) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `matrix/src/backends/JSBackend.ts:60 subtract` ↔ `matrix/src/backends/JSBackend.ts:123 abs` (j 0.654) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `matrix/src/backends/JSBackend.ts:76 multiplyElementwise` ↔ `matrix/src/backends/JSBackend.ts:123 abs` (j 0.654) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
 - `matrix/src/backends/JSBackend.ts:92 divideElementwise` ↔ `matrix/src/backends/JSBackend.ts:123 abs` (j 0.654) — **KEEP.** Same i,j store. The stored expression differs, and transpose also swaps the index and the shape. A per-element callback is the measured loss.
-- `packages/workerpool/src/index.ts:839 dot` ↔ `packages/workerpool/src/index.ts:1683 applyKernel2` (j 0.654) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `packages/workerpool/src/index.ts:887 elementwise` ↔ `packages/workerpool/src/index.ts:1556 unary` (j 0.654) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `packages/workerpool/src/index.ts:1012 bitwiseBinary` ↔ `packages/workerpool/src/index.ts:1081 bitwiseScalar` (j 0.654) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `packages/workerpool/src/index.ts:844 dot` ↔ `packages/workerpool/src/index.ts:1709 applyKernel2` (j 0.654) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:892 elementwise` ↔ `packages/workerpool/src/index.ts:1582 unary` (j 0.654) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:1017 bitwiseBinary` ↔ `packages/workerpool/src/index.ts:1086 bitwiseScalar` (j 0.654) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `autograd/src/tape.ts:230 scale` ↔ `autograd/src/tape.ts:817 exp` (j 0.653) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `functions/src/typed/signal.ts:578 dct` ↔ `functions/src/typed/signal.ts:622 dst` (j 0.652) — **KEEP.** The term divisor, seed, band, recurrence, or trig kernel differs inside the loop.
 - `functions/src/special/spheroidal.ts:159 spheroidalAngular` ↔ `functions/src/special/spheroidal.ts:234 spheroidalAngularContinued` (j 0.651) — **KEEP.** The term divisor, seed, band, recurrence, or trig kernel differs inside the loop.
 - `autograd/src/tape.ts:880 tan` ↔ `autograd/src/tape.ts:903 sqrt` (j 0.649) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `autograd/src/tape.ts:880 tan` ↔ `autograd/src/tape.ts:1001 reciprocal` (j 0.649) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `functions/src/scalar-mutate.ts:261 swapOperands` ↔ `functions/src/scalar-mutate.ts:348 deleteNode` (j 0.649) — **MERGE.** P6-1. Same pick: binary-op paths, one `nextInt`, `nodeAt`, the arity guard, `replaceAt`, the grammar check. The replacement is built once per call. Stubbed-`nextInt` tests pin the draw order.
-- `functions/src/stats/gaussian-process.ts:101 forwardSolve` ↔ `functions/src/stats/gaussian-process.ts:113 backSolveTranspose` (j 0.649) — **KEEP.** Opposite axis: `L[i][j]` walking up against `L[j][i]` walking down, inside the inner loop. The index form is the kernel.
+- `functions/src/stats/gaussian-process.ts:101 forwardSolve` ↔ `functions/src/stats/gaussian-process.ts:113 backSolveTranspose` (j 0.649) — **KEEP.** Opposite axis. tensor backSub divides by the diagonal; forwardSub does not.
 - `assembly/src/ops/complex-array.ts:120 complex_array_mul` ↔ `assembly/src/ops/complex-array.ts:137 complex_array_div` (j 0.647) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `matrix/src/types/SparseMatrix.ts:576 multiplyElementwise` ↔ `matrix/src/types/SparseMatrix.ts:878 mapNonZeros` (j 0.645) — **KEEP.** A per-nonzero callback measured +12.4% (2000×2000) and +4.4% (500×500). Tried in #481 and reverted.
 - `core/src/types/bignumber.ts:1100 sinh` ↔ `core/src/types/bignumber.ts:1126 tanh` (j 0.642) — **KEEP.** sinh returns (e^x-e^{-x})/2 and passes infinities through. tanh returns the ratio and maps infinities to the sign.
+- `packages/workerpool/src/index.ts:768 sum` ↔ `packages/workerpool/src/index.ts:844 dot` (j 0.642) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `autograd/src/tape.ts:817 exp` ↔ `autograd/src/tape.ts:1022 abs` (j 0.640) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `functions/src/numeric/solveODE.ts:1613 _rk23` ↔ `functions/src/numeric/solveODE.ts:1634 _rk45` (j 0.639) — **KEEP.** Different tableaus. The shared _rk shell already exists.
 - `assembly/src/signal.ts:50 _fftInterleaved` ↔ `functions/src/wasm/signal/wasm-bridge.ts:110 _fftInterleavedJS` (j 0.638) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
 - `autograd/src/tape.ts:798 log` ↔ `autograd/src/tape.ts:1022 abs` (j 0.637) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `matrix/src/backends/WASMBackend.ts:574 luDecomposition` ↔ `matrix/src/backends/WASMBackend.ts:779 inverse` (j 0.637) — **KEEP.** Shared part is about ten lines: square check, JS fallback, `allocCache` allocate and release. Buffer count and type (LU adds an `Int32Array` permutation, inverse an n·n+n work buffer), kernel arity, error string, failure value and result fields differ; a helper would need five callbacks.
+- `matrix/src/backends/WASMBackend.ts:574 luDecomposition` ↔ `matrix/src/backends/WASMBackend.ts:779 inverse` (j 0.637) — **KEEP.** Shared call envelope around different kernels (LU, inverse, Cholesky).
 - `assembly/src/ops/array.ts:316 array_axpby` ↔ `assembly/src/ops/f64-buffer.ts:35 f64Add` (j 0.636) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
-- `core/src/types/complex.ts:549 tanh` ↔ `core/src/types/complex.ts:562 coth` (j 0.636) — **MERGE.** P6-5. Same doubled arguments and overflow branch. `coth` uses `cosh 2x - cos 2y` and negates the trigonometric part. One boolean in the same helper.
 - `matrix/src/types/SparseMatrix.ts:576 multiplyElementwise` ↔ `matrix/src/types/SparseMatrix.ts:601 multiply` (j 0.636) — **KEEP.** Elementwise product against matrix product. The CSR walk is not the same multiply.
 - `assembly/src/ops/matrix.ts:297 vector_matrix_multiply` ↔ `assembly/src/ops/matrix.ts:441 matrix_sum_cols` (j 0.633) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
-- `functions/src/typed/integration.ts:389 gaussQuadSerial` ↔ `packages/workerpool/src/worker.ts:966 integrateChunk` (j 0.632) — **KEEP.** `dist/worker.js` cannot import `functions` (that is a cycle). `functions` does not depend on `workerpool`; reading the worker copy would add that package edge and make the pool package the home of a `functions` kernel. The worker copy is the bundle; parity tests pin it (`fft-core.test.ts`, `dist-objects-sampleN-oracle.test.ts`, `ComputePool.coverage.test.ts`).
+- `functions/src/typed/integration.ts:389 gaussQuadSerial` ↔ `packages/workerpool/src/worker.ts:966 integrateChunk` (j 0.632) — **KEEP.** dist/worker.js cannot import core, parallel, or functions. The worker copy is the bundle, and the bodies have drifted where a parity test pins them.
 - `functions/src/special/spheroidal.ts:35 ferrersP` ↔ `functions/src/special/spheroidal.ts:212 ferrersPContinued` (j 0.631) — **KEEP.** The term divisor, seed, band, recurrence, or trig kernel differs inside the loop.
 - `autograd/src/tape.ts:817 exp` ↔ `autograd/src/tape.ts:922 square` (j 0.630) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
+- `core/src/types/fraction.ts:573 floor` ↔ `core/src/types/fraction.ts:587 ceil` (j 0.630) — **MERGE.** PR-F. Same toward-zero bigint quotient. Floor subtracts 1n on a negative non-integer; ceil adds 1n on a positive one.
 - `functions/src/typed/arithmetic.ts:1013 number, number` ↔ `functions/src/typed/arithmetic.ts:1028 bigint, bigint` (j 0.630) — **KEEP.** The number path Math.floors both inputs and the quotient. The bigint path is truncating division and does not pre-floor.
 - `assembly/src/poly.ts:293 poly_fit_f64` ↔ `assembly/src/poly.ts:331 cheb_fit_f64` (j 0.629) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `functions/src/typed/arithmetic.ts:536 Float64Array` ↔ `functions/src/typed/parallel-map.ts:38 mapArray` (j 0.629) — **KEEP.** mapArray is the shared scalar callback sign must not call on the sub-threshold path (PR #454).
@@ -1233,10 +1075,12 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `functions/src/typed/parallel-map.ts:38 mapArray` ↔ `functions/src/typed/trigonometry.ts:279 Float64Array` (j 0.629) — **KEEP.** mapArray is the shared scalar callback asinh must not call on the sub-threshold path (PR #454).
 - `functions/src/typed/parallel-map.ts:38 mapArray` ↔ `functions/src/typed/trigonometry.ts:299 Float64Array` (j 0.629) — **KEEP.** mapArray is the shared scalar callback acosh must not call on the sub-threshold path (PR #454).
 - `functions/src/numeric/krylov.ts:197 incompleteCholesky` ↔ `functions/src/typed/dist-objects.ts:1281 _cholesky` (j 0.628) — **KEEP.** IC(0) on a sparsity pattern against a dense factorization, and the error strings differ.
-- `packages/workerpool/src/index.ts:887 elementwise` ↔ `packages/workerpool/src/index.ts:1012 bitwiseBinary` (j 0.627) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `packages/workerpool/src/index.ts:955 scale` ↔ `packages/workerpool/src/index.ts:1683 applyKernel2` (j 0.626) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `packages/workerpool/src/index.ts:768 sum` ↔ `packages/workerpool/src/index.ts:1659 applyKernel` (j 0.627) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:806 prod` ↔ `packages/workerpool/src/index.ts:1659 applyKernel` (j 0.627) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:892 elementwise` ↔ `packages/workerpool/src/index.ts:1017 bitwiseBinary` (j 0.627) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:960 scale` ↔ `packages/workerpool/src/index.ts:1709 applyKernel2` (j 0.626) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `assembly/src/ops/matrix.ts:276 matrix_vector_multiply` ↔ `assembly/src/ops/matrix.ts:422 matrix_sum_rows` (j 0.625) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
-- `packages/workerpool/src/index.ts:1193 matmul` ↔ `packages/workerpool/src/index.ts:2059 outer` (j 0.625) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `packages/workerpool/src/index.ts:1198 matmul` ↔ `packages/workerpool/src/index.ts:2085 outer` (j 0.625) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `autograd/src/tape.ts:133 add` ↔ `autograd/src/tape.ts:202 mul` (j 0.624) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `core/src/arithmetic/scalar.ts:56 addScalar` ↔ `core/src/arithmetic/scalar.ts:66 subtractScalar` (j 0.623) — **KEEP.** Same promotion ladder. The number/bigint operator and the promoted method name (.add/.subtract/.multiply/.divide) are the operation. Hot path.
 - `core/src/arithmetic/scalar.ts:56 addScalar` ↔ `core/src/arithmetic/scalar.ts:77 multiplyScalar` (j 0.623) — **KEEP.** Same promotion ladder. The number/bigint operator and the promoted method name (.add/.subtract/.multiply/.divide) are the operation. Hot path.
@@ -1247,18 +1091,20 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `assembly/src/ops/curvefit.ts:6 expfit` ↔ `assembly/src/ops/curvefit.ts:31 logfit` (j 0.622) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/special.ts:43 laguerreL` ↔ `assembly/src/ops/special.ts:60 legendreP` (j 0.621) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `autograd/src/tape.ts:903 sqrt` ↔ `autograd/src/tape.ts:922 square` (j 0.620) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
+- `expression/src/node/AssignmentNode.ts:349 _toHTML` ↔ `expression/src/node/AssignmentNode.ts:383 _toTex` (j 0.620) — **MERGE.** PR-A. Same object/index/value render and needParenthesis; the parenthesis glyphs and the '=' joiner differ.
+- `packages/workerpool/src/index.ts:1148 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1495 norm` (j 0.619) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `functions/src/type/matrix/utils/matAlgo13xDD.ts:120 _iterate` ↔ `functions/src/type/matrix/utils/matAlgo14xDs.ts:101 _iterate` (j 0.618) — **KEEP.** matAlgo13 is dense-dense f(a[i], b[i]). matAlgo14 is a scalar with the operand order reversed.
+- `packages/workerpool/src/index.ts:1495 norm` ↔ `packages/workerpool/src/index.ts:1533 distance` (j 0.618) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `autograd/src/tape.ts:1428 svd` ↔ `autograd/src/tape.ts:1583 _eigSymmetric` (j 0.617) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
-- `packages/workerpool/src/index.ts:1143 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1683 applyKernel2` (j 0.617) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
-- `packages/workerpool/src/index.ts:2184 sort` ↔ `packages/workerpool/src/index.ts:2263 runChunks` (j 0.616) — **MERGE.** P6-7. `sort` and `reduce` inline the `runChunks` envelope. `kWayMerge`, the partial fold and `.flat()` are combiners invoked once per call. The old "outside the sum/prod/norm shell" note scoped PR-H; it is not a difference.
+- `packages/workerpool/src/index.ts:1148 bitwiseNot` ↔ `packages/workerpool/src/index.ts:1709 applyKernel2` (j 0.617) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
+- `packages/workerpool/src/index.ts:2210 sort` ↔ `packages/workerpool/src/index.ts:2289 runChunks` (j 0.616) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `functions/src/signal/wavelets.ts:86 rickerWavelet` ↔ `functions/src/signal/wavelets.ts:99 morletWavelet` (j 0.615) — **KEEP.** The term divisor, seed, band, recurrence, or trig kernel differs inside the loop.
-- `parallel/src/ParallelMatrix.ts:288 elementwise` ↔ `parallel/src/ParallelMatrix.ts:356 scale` (j 0.615) — **KEEP.** The parallel shell is already `scatterBlocks` / `sumBlocks`. The residue is the sequential element loop: `sum += a[i]*b[i]` against `sum += a[i]`, or `op(a[i], b[i])` against `a[i]*scalar`.
+- `parallel/src/ParallelMatrix.ts:288 elementwise` ↔ `parallel/src/ParallelMatrix.ts:356 scale` (j 0.615) — **KEEP.** The parallel shell matches. The reduction (dot versus sum, elementwise versus scale) does not.
 - `core/src/array.ts:985 recursiveMapWithIndex` ↔ `core/src/array.ts:1003 recursiveMap` (j 0.614) — **KEEP.** The index walk passes index.slice(0, depth). recursiveMap calls the unary callback.
-- `packages/workerpool/src/index.ts:1012 bitwiseBinary` ↔ `packages/workerpool/src/index.ts:1683 applyKernel2` (j 0.612) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `packages/workerpool/src/index.ts:1017 bitwiseBinary` ↔ `packages/workerpool/src/index.ts:1709 applyKernel2` (j 0.612) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `functions/src/typed/arithmetic.ts:1343 Float64Array` ↔ `functions/src/typed/arithmetic.ts:1366 Float64Array` (j 0.610) — **KEEP.** Monomorphic min and max loops. A shared callback is the PR #454 regression (56%–643% slower below threshold). Both are reductions; the comparison and the seed differ (±Infinity).
-- `packages/workerpool/src/index.ts:805 sum` ↔ `packages/workerpool/src/index.ts:1490 norm` (j 0.610) — **KEEP.** PR-H (#504) already moved the envelope into `reduceScalar`. The residue is each sequential closure: `+=` from 0, `*=` from 1, or squares then `Math.sqrt`. That is the element loop.
-- `matrix/src/backends/WASMBackend.ts:574 luDecomposition` ↔ `matrix/src/backends/WASMBackend.ts:894 choleskyDecomposition` (j 0.609) — **KEEP.** Shared part is about ten lines: square check, JS fallback, `allocCache` allocate and release. Buffer count and type (LU adds an `Int32Array` permutation, inverse an n·n+n work buffer), kernel arity, error string, failure value and result fields differ; a helper would need five callbacks.
-- `packages/workerpool/src/index.ts:1847 distanceMatrix` ↔ `packages/workerpool/src/index.ts:1985 matvec` (j 0.609) — **KEEP.** The envelope is the one P6-7 moves into `runParallel`. What pairs is the residue: a sequential `for` loop over elements or rows, and the chunk task. Routed through `runParallel`, each method keeps that loop and stays at 50 nodes or more, still paired, as `sum`/`prod` still pair after PR-H (`map`/`filter` have no loop and are not units). Optional cleanup; it retires no pair.
+- `matrix/src/backends/WASMBackend.ts:574 luDecomposition` ↔ `matrix/src/backends/WASMBackend.ts:894 choleskyDecomposition` (j 0.609) — **KEEP.** Shared call envelope around different kernels (LU, inverse, Cholesky).
+- `packages/workerpool/src/index.ts:1873 distanceMatrix` ↔ `packages/workerpool/src/index.ts:2011 matvec` (j 0.609) — **KEEP.** The parallel envelope matches. Arity, dtype, chunk task, or result shape differs, so this is outside the sum/prod/norm shell.
 - `autograd/src/tape.ts:230 scale` ↔ `autograd/src/tape.ts:798 log` (j 0.608) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
 - `assembly/src/ops/array.ts:316 array_axpby` ↔ `assembly/src/ops/bitwise.ts:23 bitAnd_i32_array` (j 0.607) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/array.ts:316 array_axpby` ↔ `assembly/src/ops/bitwise.ts:33 bitOr_i32_array` (j 0.607) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
@@ -1269,16 +1115,18 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `assembly/src/ops/array.ts:316 array_axpby` ↔ `assembly/src/ops/f64-buffer.ts:53 f64Mul` (j 0.607) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `assembly/src/ops/array.ts:316 array_axpby` ↔ `assembly/src/ops/f64-buffer.ts:62 f64Div` (j 0.607) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `autograd/src/tape.ts:230 scale` ↔ `autograd/src/tape.ts:836 sin` (j 0.607) — **KEEP.** Shared tape.record shell. The forward value and the adjoint formula differ (or the factorization: symmetrizer versus gauge, imag rejection, SVD versus symmetric eig).
+- `expression/src/node/ObjectNode.ts:162 _toString` ↔ `expression/src/node/ObjectNode.ts:198 _toHTML` (j 0.606) — **MERGE.** PR-A. Same hasOwnProperty walk; the entry text and the braces differ.
 - `functions/src/matrix/eigs/realSymmetric.ts:102 diag` ↔ `functions/src/matrix/eigs/realSymmetric.ts:134 diagBig` (j 0.604) — **KEEP.** Same diagonal update. `diag` uses number arithmetic and `diagBig` uses BigNumber.
 - `functions/src/typed/parallel-map.ts:38 mapArray` ↔ `functions/src/typed/parallel-map.ts:56 mapBinaryF64` (j 0.603) — **KEEP.** Unary applyKernel against binary applyKernel2. The arity split is the kernel.
 - `functions/src/numeric/krylov.ts:287 cg` ↔ `functions/src/numeric/krylov.ts:530 bicgstab` (j 0.602) — **KEEP.** Different recurrences.
-- `tensor/src/operations/solve.ts:81 forwardSub` ↔ `tensor/src/operations/solve.ts:102 backSub` (j 0.602) — **KEEP.** Opposite axis. `backSub` divides by `U[i, i]`; `forwardSub` assumes the unit diagonal of `L` and does not divide.
+- `tensor/src/operations/solve.ts:81 forwardSub` ↔ `tensor/src/operations/solve.ts:102 backSub` (j 0.602) — **KEEP.** Opposite axis. tensor backSub divides by the diagonal; forwardSub does not.
 - `assembly/src/ops/special.ts:11 chebyshevT` ↔ `assembly/src/ops/special.ts:60 legendreP` (j 0.600) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `functions/src/matrix/eigs/realSymmetric.ts:208 Sij1Big` ↔ `functions/src/matrix/eigs/realSymmetric.ts:226 x1Big` (j 0.596) — **KEEP.** Number against BigNumber Jacobi, and a column rotation against the full diagonal update.
 - `functions/src/matrix/eigs/realSymmetric.ts:190 Sij1` ↔ `functions/src/matrix/eigs/realSymmetric.ts:269 x1` (j 0.577) — **KEEP.** Number against BigNumber Jacobi, and a column rotation against the full diagonal update.
 - `functions/src/probability/bernoulli.ts:83 bigint | Fraction` ↔ `functions/src/probability/bernoulli.ts:92 BigNumber` (j 0.556) — **KEEP.** The precision-reset cache exists only on the BigNumber Bernoulli path.
+- `matrix/src/operations/qr-family.ts:67 flipCols` ↔ `tensor/src/operations/cholesky.ts:45 transposeSquare` (j 0.515) — **KEEP.** Containment false match. The smaller loop appears inside an unrelated algorithm.
 - `assembly/src/ops/polynomial.ts:87 determinant` ↔ `functions/src/wasm/poly/wasm-bridge.ts:174 resultantJS` (j 0.486) — **KEEP.** JS is the fallback. AssemblyScript cannot import a TypeScript package. Folding them deletes the path that runs when the module is absent.
-- `functions/src/typed/aggregate-restart.ts:12 aggregateRestartVectors` ↔ `functions/src/typed/graph.ts:928 _aggregateEigenvector` (j 0.474) — **KEEP.** Eigenvector aggregation sign-aligns and renormalizes. The shared restart average does not.
+- `functions/src/typed/aggregate-restart.ts:12 aggregateRestartVectors` ↔ `functions/src/typed/graph.ts:936 _aggregateEigenvector` (j 0.474) — **KEEP.** Eigenvector aggregation sign-aligns and renormalizes. The shared restart average does not.
 - `assembly/src/special.ts:242 _besselJn` ↔ `assembly/src/special.ts:286 _besselYn` (j 0.407) — **KEEP.** The operator, the recurrence, or a second payload (index array, scalar versus array, mutating Array versus copied Float64Array) is the body of the loop. @inline on f64Add/Sub/Mul/Div and f64Min/Max keeps that loop in the caller.
 - `functions/src/graph/traversal-centrality.ts:44 bfs` ↔ `functions/src/graph/traversal-centrality.ts:89 visit` (j 0.400) — **KEEP.** FIFO against recursive DFS.
 - `functions/src/wasm/special/scalars.ts:265 besselJScalar` ↔ `functions/src/wasm/special/scalars.ts:311 besselYScalar` (j 0.397) — **KEEP.** The term divisor, seed, band, recurrence, or trig kernel differs inside the loop.
@@ -1293,7 +1141,7 @@ Every near pair in the ledger, highest `jStruct` first, with its verdict. `j` is
 - `matrix/src/backends/WASMBackend.ts:574 luDecomposition` ↔ `tensor/src/operations/cholesky.ts:45 transposeSquare` (j 0.176) — **KEEP.** Containment false match. The smaller loop appears inside an unrelated algorithm.
 - `autograd/src/tape.ts:1830 _svdBackward` ↔ `tensor/src/operations/cholesky.ts:45 transposeSquare` (j 0.138) — **KEEP.** Containment false match. The smaller loop appears inside an unrelated algorithm.
 - `matrix/src/operations/qr.ts:44 qr` ↔ `tensor/src/operations/cholesky.ts:45 transposeSquare` (j 0.116) — **KEEP.** Containment false match. The smaller loop appears inside an unrelated algorithm.
-- `expression/src/compiler/compile.ts:307 compileFunctionNode` ↔ `expression/src/compiler/compile.ts:456 compileArrayNode` (j 0.105) — **KEEP.** Containment false match (jStruct 0.105): the child-compile loop of `compileArrayNode` sits inside `compileFunctionNode`. #511 changed both bodies; the function-node compiler still owns the sandbox accessor path.
+- `expression/src/compiler/compile.ts:298 compileFunctionNode` ↔ `expression/src/compiler/compile.ts:444 compileArrayNode` (j 0.103) — **KEEP.** The sandbox accessor path stays in the function-node compiler.
 - `tensor/src/operations/cholesky.ts:45 transposeSquare` ↔ `tensor/src/operations/solve.ts:127 tensorSolve` (j 0.074) — **KEEP.** Containment false match. The smaller loop appears inside an unrelated algorithm.
 - `matrix/src/operations/eig.ts:158 eigGeneral` ↔ `parallel/src/gemm-rows.ts:19 gemmRows` (j 0.036) — **KEEP.** Containment false match. The smaller loop appears inside an unrelated algorithm.
 - `matrix/src/operations/eig.ts:158 eigGeneral` ↔ `tensor/src/operations/cholesky.ts:45 transposeSquare` (j 0.025) — **KEEP.** Containment false match. The smaller loop appears inside an unrelated algorithm.

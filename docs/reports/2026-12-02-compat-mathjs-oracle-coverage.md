@@ -13,10 +13,10 @@ are relative to MathJS's `test/unit-tests/` directory.
 
 ## Mixed public and private assertions
 
-| File                    | Disposition                                                                                                                                                                                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `utils/factory.test.js` | Covers public `factory` dependency projection, optional dependencies and metadata alongside private `isFactory` and `sortFactories`. The public cases run in [the named symbol parity suite](../../compat/tests/named-symbols-parity.test.ts). |
-| `utils/string.test.js`  | The public formatting cases run in [the named and instance format oracle suite](../../compat/tests/parity/public-format-oracle-1855.test.ts). The remaining cases exercise private suffix and HTML escape helpers.                             |
+| File                    | Disposition                                                                                                                                                                                                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `utils/factory.test.js` | Covers public `factory` dependency projection, optional dependencies and metadata alongside private `isFactory` and `sortFactories`. The public cases run in [the named symbol parity suite](../../compat/tests/factories/named/named-symbols-parity.test.ts). |
+| `utils/string.test.js`  | The public formatting cases run in [the named and instance format oracle suite](../../compat/tests/dispatch/unary-and-numeric/public-format-oracle-1855.test.ts). The remaining cases exercise private suffix and HTML escape helpers.                         |
 
 ## Private implementation tests with public setup
 

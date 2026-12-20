@@ -1,10 +1,12 @@
 # Plan: Completion (B9 for M2 and M5–M8, residual supplementary units, P6-5 Bun regression)
 
+> **🗄️ Historical / completed.** This document records finished work and was moved to `docs/archive/` on 2026-12-20. It is kept for reference and is not current guidance.
+
 **Status:** planning only. This file is the contract for the three implementation PRs below. It does not change runtime source.
 **Tree reviewed:** `9dc97c56` (`main`, P6-11, [#542](https://github.com/danielsimonjr/MathTS/pull/542)). Re-read a cited file if `main` has moved; the paths and line numbers below were checked on that commit.
-**Source of truth:** [`docs/reference/scalar-search.md`](../reference/scalar-search.md) for the scalar toolkit surface and the unit table / `ExactScale` in `core`. The speed gate is `tools/benchmark/core/complex-tan-family.bench.mjs`.
+**Source of truth:** [`docs/reference/scalar-search.md`](../../reference/scalar-search.md) for the scalar toolkit surface and the unit table / `ExactScale` in `core`. The speed gate is `tools/benchmark/core/complex-tan-family.bench.mjs`.
 **Follows:** Phases 1–5 ([#519](https://github.com/danielsimonjr/MathTS/pull/519)–[#528](https://github.com/danielsimonjr/MathTS/pull/528)) and the Phase 6 build PRs ([#532](https://github.com/danielsimonjr/MathTS/pull/532)–[#542](https://github.com/danielsimonjr/MathTS/pull/542)). Do not re-implement those PRs.
-**Does not include:** Phase 7. A separate planner owns [`docs/plans/CLONES_PHASE_7_PLAN.md`](./CLONES_PHASE_7_PLAN.md). This file does not write that plan, does not run `repo-tools clones`, and does not replace [`docs/roadmap/CLONES_REMAINING.md`](../roadmap/CLONES_REMAINING.md).
+**Does not include:** Phase 7. A separate planner owns [`docs/archive/plans/PHASE_7_PERFORMANCE_PLAN.md`](./PHASE_7_PERFORMANCE_PLAN.md). This file does not write that plan, does not run `repo-tools clones`, and does not replace [`docs/roadmap/CLONES_REMAINING.md`](../../roadmap/CLONES_REMAINING.md).
 
 ## Goal
 

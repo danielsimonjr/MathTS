@@ -59,7 +59,7 @@ Generated on Wed Nov 25, 2026 (America/Chicago). This review is read-only: nothi
 2. **The MathTS inventory** comes from three sources:
    - A runtime `import()` of every package entry point. This collects class prototype methods and the keys of the `compat` instance.
    - A ripgrep of `export` lines across every `*/src`.
-   - The docs: `docs/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md`, `docs/reference/scalar-search.md` and `docs/roadmap/GAP_ANALYSIS_2026-11-04.md`.
+   - The docs: `docs/archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md`, `docs/reference/scalar-search.md` and `docs/roadmap/GAP_ANALYSIS_2026-11-04.md`.
 3. **Name-level matching** ([`ref_name_match.csv`](2026-11-25-six-system-parity/data/ref_name_match.csv)) uses normalised lowercase alphanumeric names and is a **lower bound only**: NumPy 22%, SciPy 17%, MATLAB 19%, Mathematica 16% and MathCad 19% of in-scope names. Naming conventions differ too much across these systems for it to be the main measure.
 4. **The primary instrument is 274 curated capability rows** (`scripts/concepts.py`). Each row merges the equivalent names from every reference. `scripts/build_gaps.py` then does three checks:
    - It validates every cited reference name against the scraped inventories. 2405 of the 2624 cited names validated. The 219 that did not, mostly MATLAB Control/DSP/Image toolbox names and WL symbols outside the 45 guides, are **dropped from the counts**; they are listed in `out/build-issues.txt`.

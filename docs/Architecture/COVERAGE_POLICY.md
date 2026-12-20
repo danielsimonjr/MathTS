@@ -85,7 +85,7 @@ which DO have direct tests.
 
 **Why it isn't direct-tested:** synced from the upstream WASM bindings.
 Exercised through the active bridge files above plus the cross-package
-WASM integration suite invoked by `npm run test:wasm:integration`
+WASM integration suite invoked by `bun run test:wasm:integration`
 (122 passing / 16 skipped at the time of writing).
 
 ### `synced_expression_utils`
@@ -123,7 +123,7 @@ modules, which all have direct test files (`BigNumber.test.ts`,
 A vitest `*.test.ts` cannot meaningfully import an `.ts` file that
 uses AssemblyScript-only syntax — the file won't parse in TypeScript's
 compiler. Exercised end-to-end by the cross-package WASM integration
-suite at `tests/wasm/` invoked by `npm run test:wasm:integration`
+suite at `tests/wasm/` invoked by `bun run test:wasm:integration`
 (122 passing / 16 skipped).
 
 ### `type_only_barrels`
