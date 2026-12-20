@@ -18,7 +18,7 @@ interface Matrix<T = unknown> {
   map<U>(callback: (value: T) => U, skipZeros: boolean, recurse: boolean): Matrix<U>;
   size(): number[];
   valueOf(): T[];
-  create(data: T[], datatype?: string): Matrix<T>;
+  create<U>(data: U | U[], datatype?: string): Matrix<U>;
   datatype(): string | undefined;
 }
 
@@ -110,10 +110,7 @@ export function reduce<T, U>(
 
   if (isMatrix(mat)) {
     const reduced = _reduce((mat as Matrix<T>).valueOf(), dim, callback);
-    return (mat as Matrix<T>).create(
-      reduced as unknown as T[],
-      (mat as Matrix<T>).datatype()
-    ) as unknown as Matrix<U>;
+    return (mat as Matrix<T>).create(reduced, (mat as Matrix<T>).datatype());
   } else {
     return _reduce(mat as T[], dim, callback) as U[];
   }
@@ -141,7 +138,7 @@ function _reduce<T, U>(mat: T[], dim: number, callback: (acc: U | T, val: T) => 
       }
       return val as U;
     } else {
-      tran = _switch(mat as unknown as T[][]);
+      tran = _switch(mat as T[][]);
       ret = [];
       for (i = 0; i < tran.length; i++) {
         ret[i] = _reduce(tran[i], dim - 1, callback) as U;
@@ -151,7 +148,7 @@ function _reduce<T, U>(mat: T[], dim: number, callback: (acc: U | T, val: T) => 
   } else {
     ret = [];
     for (i = 0; i < mat.length; i++) {
-      ret[i] = _reduce(mat[i] as unknown as T[], dim - 1, callback) as U;
+      ret[i] = _reduce(mat[i] as T[], dim - 1, callback) as U;
     }
     return ret;
   }

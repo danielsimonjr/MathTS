@@ -128,7 +128,7 @@ export function createChain(
   ChainClass.prototype.constructor = chainNew;
   setFunctionMetadata(chainNew, 'name', 'Chain');
 
-  const constructor = chainNew as unknown as CompatChainCtor;
+  const constructor = chainNew as typeof chainNew & CompatChainCtor;
   constructor.fromJSON = (json) => chain(json.value) as CompatChainInstance & Chain;
   attachImportProxies(constructor, options?.on, chain, typed);
   constructor.createProxy = function (name, operation) {
@@ -142,7 +142,7 @@ export function createChain(
   };
 
   return {
-    chain: chain as unknown as CompatChainFactory,
+    chain: chain as typeof chain & CompatChainFactory,
     Chain: constructor,
   };
 }

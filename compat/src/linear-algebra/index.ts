@@ -21,8 +21,8 @@ import {
   type SparseCtor,
 } from './types.js';
 
-const DenseClass = compatMatrixConstructors.DenseMatrix as unknown as DenseCtor;
-const SparseClass = compatMatrixConstructors.SparseMatrix as unknown as SparseCtor;
+const DenseClass = compatMatrixConstructors.DenseMatrix as DenseCtor;
+const SparseClass = compatMatrixConstructors.SparseMatrix as SparseCtor;
 
 /** The names that the scope serves on the compat surface. */
 export const LINALG_NAMES = [

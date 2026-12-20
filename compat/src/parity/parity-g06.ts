@@ -1,5 +1,5 @@
 /**
- * G06 â€” mathjs-parity adapters over the typed surface (#1554).
+ * G06 — mathjs-parity adapters over the typed surface (#1554).
  *
  * The critical libraries keep their native behavior. These compat-only
  * adapters reproduce what mathjs 15.3.0 does differently at the compat
@@ -10,7 +10,7 @@
  */
 
 import { isBigNumberLike, isFractionLike, isOwnBigNumber, keepSurface } from './parity-g02.js';
-import type { Fraction as CompatFractionType } from '@danielsimonjr/mathts-core';
+import type { MathjsFraction as CompatFractionType } from '../fraction/fraction-class.js';
 import type { CompatBigNumberInstance as CompatBigNumberType } from '../bignumber/bignumber.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
@@ -25,7 +25,7 @@ type FractionCtor = new (n: bigint, d: bigint) => CompatFractionType;
 export const BERNOULLI_INDEX_ERROR = 'Bernoulli index must be nonnegative integer';
 
 // =============================================================================
-// #1554 â€” bernoulli keeps the index type
+// #1554 — bernoulli keeps the index type
 // =============================================================================
 
 /** Dependencies of the compat `bernoulli`, taken from the compat instance surface. */

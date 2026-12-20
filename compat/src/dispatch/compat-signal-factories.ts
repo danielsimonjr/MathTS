@@ -123,5 +123,5 @@ function wrapZpk2tfRoots<T>(zpk2tf: T): T {
       ...args.slice(2),
     ]);
   });
-  return wrapped as unknown as T;
+  return wrapped as T;
 }

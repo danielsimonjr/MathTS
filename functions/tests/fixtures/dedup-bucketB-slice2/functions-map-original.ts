@@ -19,7 +19,7 @@ import {
  */
 /**
  * The iterator type `Map` itself declares, derived from the installed TS lib
- * rather than hard-coded: older libs say `IterableIterator<[K, V]>`, TS >= 5.6
+ * rather than hard-coded: older libs say `MapIterator<[K, V]>`, TS >= 5.6
  * says `MapIterator<[K, V]>` (which additionally requires `[Symbol.dispose]`).
  * Deriving it keeps `implements Map<K, V>` honest on every TS version.
  */
@@ -41,14 +41,13 @@ export class ObjectWrappingMap<K = string, V = unknown> implements Map<K, V> {
    * implements interface 'Map'... '[Symbol.iterator]' is missing").
    */
   [Symbol.iterator](): MapEntryIterator<K, V> {
-    return this.entries() as MapEntryIterator<K, V>;
+    return this.entries();
   }
 
-  // @ts-expect-error: Implementation is compatible but TS can't infer it
-  keys(): IterableIterator<K> {
+  keys(): MapIterator<K> {
     return Object.keys(this.wrappedObject)
       .filter((key) => this.has(key as K))
-      .values() as IterableIterator<K>;
+      .values() as MapIterator<K>;
   }
 
   get(key: K): V | undefined {
@@ -66,13 +65,11 @@ export class ObjectWrappingMap<K = string, V = unknown> implements Map<K, V> {
     );
   }
 
-  // @ts-expect-error: Implementation is compatible but TS can't infer it
-  entries(): IterableIterator<[K, V]> {
-    return mapIterator(this.keys(), (key) => [key, this.get(key)!]) as IterableIterator<[K, V]>;
+  entries(): MapIterator<[K, V]> {
+    return mapIterator(this.keys(), (key) => [key, this.get(key)!]) as MapIterator<[K, V]>;
   }
 
-  // @ts-expect-error: Implementation is compatible but TS can't infer it
-  *values(): IterableIterator<V> {
+  *values(): MapIterator<V> {
     for (const key of this.keys()) {
       yield this.get(key)!;
     }
@@ -80,7 +77,7 @@ export class ObjectWrappingMap<K = string, V = unknown> implements Map<K, V> {
 
   forEach(callback: (value: V, key: K, map: Map<K, V>) => void): void {
     for (const key of this.keys()) {
-      callback(this.get(key)!, key, this as unknown as Map<K, V>);
+      callback(this.get(key)!, key, this);
     }
   }
 
@@ -136,7 +133,7 @@ export class PartitionedMap<K = unknown, V = unknown> implements Map<K, V> {
 
   /** See the note on `ObjectWrappingMap[Symbol.iterator]` — same fix. */
   [Symbol.iterator](): MapEntryIterator<K, V> {
-    return this.entries() as MapEntryIterator<K, V>;
+    return this.entries();
   }
 
   get(key: K): V | undefined {
@@ -156,26 +153,23 @@ export class PartitionedMap<K = unknown, V = unknown> implements Map<K, V> {
     return this.b.has(key) || this.a.has(key);
   }
 
-  // @ts-expect-error: Implementation is compatible but TS can't infer it
-  keys(): IterableIterator<K> {
+  keys(): MapIterator<K> {
     return new Set([...this.a.keys(), ...this.b.keys()])[Symbol.iterator]();
   }
 
-  // @ts-expect-error: Implementation is compatible but TS can't infer it
-  *values(): IterableIterator<V> {
+  *values(): MapIterator<V> {
     for (const key of this.keys()) {
       yield this.get(key)!;
     }
   }
 
-  // @ts-expect-error: Implementation is compatible but TS can't infer it
-  entries(): IterableIterator<[K, V]> {
-    return mapIterator(this.keys(), (key) => [key, this.get(key)!]) as IterableIterator<[K, V]>;
+  entries(): MapIterator<[K, V]> {
+    return mapIterator(this.keys(), (key) => [key, this.get(key)!]) as MapIterator<[K, V]>;
   }
 
   forEach(callback: (value: V, key: K, map: Map<K, V>) => void): void {
     for (const key of this.keys()) {
-      callback(this.get(key)!, key, this as unknown as Map<K, V>);
+      callback(this.get(key)!, key, this);
     }
   }
 
@@ -235,7 +229,7 @@ export function createMap<K = unknown, V = unknown>(
     return mapOrObject as Map<K, V>;
   }
   if (isObject(mapOrObject)) {
-    return new ObjectWrappingMap(mapOrObject as Record<string, V>) as unknown as Map<K, V>;
+    return new ObjectWrappingMap<K, V>(mapOrObject as Record<string, V>);
   }
 
   throw new Error('createMap can create maps from objects or Maps');

@@ -62,10 +62,10 @@ function getDefaultInstance(): Record<string, unknown> {
     all,
     moduleDefaults,
     false,
-    namedMatrixOwners as unknown as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
+    namedMatrixOwners as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
     instanceSymbols.ResultSet,
     instanceSymbols.BigNumber
-  ) as unknown as Record<string, unknown>;
+  ) as Record<string, unknown>;
   // The reviver reads Chain from its instance. Use the same owner as the named exports.
   defaultInstance.Chain = defaultChainConstructor;
   defaultInstance.chain = defaultChain;

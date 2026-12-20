@@ -103,7 +103,7 @@ const TRANSFORM_FACTORIES: readonly TransformFactory[] = [
   createSubsetTransform,
   createSumTransform,
   createVarianceTransform,
-] as unknown as readonly TransformFactory[];
+] as readonly TransformFactory[];
 
 type TransformSignatures = Record<string, (...args: never[]) => unknown>;
 

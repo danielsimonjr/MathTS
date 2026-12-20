@@ -141,58 +141,48 @@ function namedResult(fn: Fn): Fn {
   });
 }
 
-export const cross = /* #__PURE__ */ namedResult(
-  compatLinalg.cross
-) as unknown as typeof mathFunctions.cross;
+export const cross = /* #__PURE__ */ namedResult(compatLinalg.cross) as typeof mathFunctions.cross;
 export const ctranspose = /* #__PURE__ */ namedResult(
   compatLinalg.ctranspose
-) as unknown as typeof mathFunctions.ctranspose;
-export const det = compatLinalg.det as unknown as typeof shims.det;
-export const dot = compatLinalg.dot as unknown as typeof mathFunctions.dot;
-export const eigs = /* #__PURE__ */ namedResult(compatLinalg.eigs) as unknown as EigsFn;
+) as typeof mathFunctions.ctranspose;
+export const det = compatLinalg.det as typeof shims.det;
+export const dot = compatLinalg.dot as typeof mathFunctions.dot;
+export const eigs = /* #__PURE__ */ namedResult(compatLinalg.eigs) as EigsFn;
 export const expm: Fn = /* #__PURE__ */ namedResult(compatLinalg.expm);
-export const inv = /* #__PURE__ */ namedResult(
-  compatLinalg.inv
-) as unknown as typeof mathFunctions.inv;
-export const kron = /* #__PURE__ */ namedResult(
-  compatLinalg.kron
-) as unknown as typeof mathFunctions.kron;
+export const inv = /* #__PURE__ */ namedResult(compatLinalg.inv) as typeof mathFunctions.inv;
+export const kron = /* #__PURE__ */ namedResult(compatLinalg.kron) as typeof mathFunctions.kron;
 export const lsolve = /* #__PURE__ */ namedResult(
   compatLinalg.lsolve
-) as unknown as typeof mathFunctions.lsolve;
+) as typeof mathFunctions.lsolve;
 export const lsolveAll = /* #__PURE__ */ namedResult(
   compatLinalg.lsolveAll
-) as unknown as typeof mathFunctions.lsolveAll;
-export const lup = /* #__PURE__ */ namedResult(
-  compatLinalg.lup
-) as unknown as Decompose<LUDecomposition> & typeof mathFunctions.lup;
+) as typeof mathFunctions.lsolveAll;
+export const lup = /* #__PURE__ */ namedResult(compatLinalg.lup) as Decompose<LUDecomposition> &
+  typeof mathFunctions.lup;
 export const lusolve = /* #__PURE__ */ namedResult(
   compatLinalg.lusolve
-) as unknown as typeof mathFunctions.lusolve;
-export const qr = /* #__PURE__ */ namedResult(
-  compatLinalg.qr
-) as unknown as Decompose<QRDecomposition> & typeof mathFunctions.qr;
+) as typeof mathFunctions.lusolve;
+export const qr = /* #__PURE__ */ namedResult(compatLinalg.qr) as Decompose<QRDecomposition> &
+  typeof mathFunctions.qr;
 export const rotate = /* #__PURE__ */ namedResult(
   compatLinalg.rotate
-) as unknown as typeof mathFunctions.rotate;
+) as typeof mathFunctions.rotate;
 export const rotationMatrix = /* #__PURE__ */ namedResult(
   compatLinalg.rotationMatrix
-) as unknown as import('../types/collection-types.js').CompatRotationMatrix;
+) as import('../types/collection-types.js').CompatRotationMatrix;
 export const schur = /* #__PURE__ */ namedResult(
   compatLinalg.schur
 ) as Decompose<SchurDecomposition> & Fn;
-export const slu = /* #__PURE__ */ namedResult(compatLinalg.slu) as unknown as CompatSlu;
-export const sqrtm = /* #__PURE__ */ namedResult(
-  compatLinalg.sqrtm
-) as unknown as typeof mathFunctions.sqrtm;
+export const slu = /* #__PURE__ */ namedResult(compatLinalg.slu) as CompatSlu;
+export const sqrtm = /* #__PURE__ */ namedResult(compatLinalg.sqrtm) as typeof mathFunctions.sqrtm;
 export const sylvester: Fn = /* #__PURE__ */ namedResult(compatLinalg.sylvester);
-export const trace = compatLinalg.trace as unknown as typeof mathFunctions.trace;
+export const trace = compatLinalg.trace as typeof mathFunctions.trace;
 export const transpose = /* #__PURE__ */ namedResult(
   compatLinalg.transpose
-) as unknown as typeof shims.transpose;
+) as typeof shims.transpose;
 export const usolve = /* #__PURE__ */ namedResult(
   compatLinalg.usolve
-) as unknown as typeof mathFunctions.usolve;
+) as typeof mathFunctions.usolve;
 export const usolveAll = /* #__PURE__ */ namedResult(
   compatLinalg.usolveAll
-) as unknown as typeof mathFunctions.usolveAll;
+) as typeof mathFunctions.usolveAll;

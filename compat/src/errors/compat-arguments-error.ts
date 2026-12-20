@@ -31,5 +31,5 @@ export const CompatArgumentsError = /* #__PURE__ */ (() => {
   setFunctionMetadata(target, 'name', 'ArgumentsError');
   Object.defineProperty(target, 'length', { value: 4 });
   target.prototype = argumentsPrototype;
-  return target as unknown as typeof NativeArgumentsError;
+  return target as typeof target & typeof NativeArgumentsError;
 })();

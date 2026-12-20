@@ -17,7 +17,7 @@ interface NodeLike {
   toJSON(): Record<string, unknown>;
 }
 
-interface NodeClass {
+interface NodeClass extends Function {
   prototype: object;
   fromJSON(json: Record<string, unknown>): unknown;
 }
@@ -42,7 +42,7 @@ function nodeClassOf(classes: Record<string, unknown>, type: string): NodeClass 
   const candidate: unknown = classes[type];
   if (typeof candidate !== 'function') return undefined;
   return typeof (candidate as Partial<NodeClass>).fromJSON === 'function'
-    ? (candidate as unknown as NodeClass)
+    ? (candidate as NodeClass)
     : undefined;
 }
 
@@ -96,7 +96,7 @@ export function rebuildWithNodeClasses<T>(node: T, classes: Record<string, unkno
       return current;
     }
     const json = current.toJSON();
-    let changed = !(current instanceof (NodeCtor as unknown as new () => object));
+    let changed = !(current instanceof NodeCtor);
     const fields: Record<string, unknown> = {};
     for (const key of Object.keys(json)) {
       const entry = json[key];

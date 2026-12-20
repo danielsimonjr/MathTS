@@ -9,7 +9,7 @@ type Registry = {
 
 /** Normalize the arity of dispatchers built by a compat-owned typed registry. */
 export function withMathjsTypedArity<T extends (...args: never[]) => unknown>(typed: T): T {
-  const registry = typed as unknown as Registry;
+  const registry = typed as T & Registry;
   const createChild = registry.create;
   registry.create = function create(this: Registry) {
     return withMathjsTypedArity(createChild.call(this));

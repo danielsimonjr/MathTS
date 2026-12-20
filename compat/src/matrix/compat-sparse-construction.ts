@@ -134,7 +134,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       ? NativeSparseMatrix.fromJSON(json)
       : ownCompatMatrixResult(
           (
-            instanceSymbols.SparseMatrix as unknown as {
+            instanceSymbols.SparseMatrix as typeof instanceSymbols.SparseMatrix & {
               fromJSON(value: unknown): unknown;
             }
           ).fromJSON(json),
