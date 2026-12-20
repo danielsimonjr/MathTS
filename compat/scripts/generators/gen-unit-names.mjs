@@ -16,7 +16,7 @@ const OUTPUT_PATH = resolve(COMPAT_DIR, 'src/units/unit-names.generated.ts');
  * Read mathjs 15.3.0 unit names and prefix-group membership.
  * @returns Unit metadata from the installed mathjs devDependency.
  */
-export function mathjsUnitSurface() {
+export function compatUnitSurface() {
   const require = createRequire(resolve(COMPAT_DIR, 'package.json'));
   const mathjs = require('mathjs');
   const version = require('mathjs/package.json').version;
@@ -54,7 +54,7 @@ export function mathjsUnitSurface() {
  * @returns Generated TypeScript module text.
  */
 export function generate() {
-  const { version, unitNames, groups, unitPrefixGroup } = mathjsUnitSurface();
+  const { version, unitNames, groups, unitPrefixGroup } = compatUnitSurface();
   const groupLines = Object.keys(groups)
     .sort()
     .flatMap((groupName) => [
@@ -75,17 +75,17 @@ export function generate() {
     ' */',
     '',
     `/** Prefix names per mathjs ${version} \`Unit.PREFIXES\` group (non-empty keys). */`,
-    'export const MATHJS_PREFIX_GROUPS: Readonly<Record<string, readonly string[]>> = {',
+    'export const COMPAT_PREFIX_GROUPS: Readonly<Record<string, readonly string[]>> = {',
     ...groupLines,
     '};',
     '',
     `/** \`Unit.UNITS[name].prefixes\` group for each mathjs ${version} unit. */`,
-    'export const MATHJS_UNIT_PREFIX_GROUP: Readonly<Record<string, string>> = {',
+    'export const COMPAT_UNIT_PREFIX_GROUP: Readonly<Record<string, string>> = {',
     ...unitGroupLines,
     '};',
     '',
     `/** Sorted \`Unit.UNITS\` keys from mathjs ${version} \`create(all)\`. */`,
-    'export const MATHJS_UNIT_NAMES: readonly string[] = /* #__PURE__ */ Object.keys(MATHJS_UNIT_PREFIX_GROUP).sort();',
+    'export const COMPAT_UNIT_NAMES: readonly string[] = /* #__PURE__ */ Object.keys(COMPAT_UNIT_PREFIX_GROUP).sort();',
     '',
   ];
   return lines.join('\n');

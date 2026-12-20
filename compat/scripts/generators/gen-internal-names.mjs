@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isEntryPoint, runGenerator } from './generated-file.mjs';
-import { mathjsParityNames } from './gen-parity-names.mjs';
+import { compatParityNames } from './gen-parity-names.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const COMPAT_DIR = resolve(dirname(SCRIPT_PATH), '../..');
@@ -33,7 +33,7 @@ export async function generate() {
   const require = createRequire(resolve(COMPAT_DIR, 'package.json'));
   const entry = require.resolve('@danielsimonjr/mathts-functions');
   const functions = await import(pathToFileURL(entry).href);
-  const parity = new Set(mathjsParityNames().names);
+  const parity = new Set(compatParityNames().names);
   const names = Object.keys(functions)
     .filter((key) => INTERNAL_NAME_SHAPE.test(key) && !parity.has(key) && !KEEP.has(key))
     .sort();

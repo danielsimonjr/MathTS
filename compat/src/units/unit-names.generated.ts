@@ -7,7 +7,7 @@
  */
 
 /** Prefix names per mathjs 15.3.0 `Unit.PREFIXES` group (non-empty keys). */
-export const MATHJS_PREFIX_GROUPS: Readonly<Record<string, readonly string[]>> = {
+export const COMPAT_PREFIX_GROUPS: Readonly<Record<string, readonly string[]>> = {
   "BINARY_LONG": [
     "exa",
     "exi",
@@ -246,7 +246,7 @@ export const MATHJS_PREFIX_GROUPS: Readonly<Record<string, readonly string[]>> =
 };
 
 /** `Unit.UNITS[name].prefixes` group for each mathjs 15.3.0 unit. */
-export const MATHJS_UNIT_PREFIX_GROUP: Readonly<Record<string, string>> = {
+export const COMPAT_UNIT_PREFIX_GROUP: Readonly<Record<string, string>> = {
   "A": "SHORT",
   "Ah": "SHORT",
   "B": "BINARY_SHORT",
@@ -501,4 +501,4 @@ export const MATHJS_UNIT_PREFIX_GROUP: Readonly<Record<string, string>> = {
 };
 
 /** Sorted `Unit.UNITS` keys from mathjs 15.3.0 `create(all)`. */
-export const MATHJS_UNIT_NAMES: readonly string[] = /* #__PURE__ */ Object.keys(MATHJS_UNIT_PREFIX_GROUP).sort();
+export const COMPAT_UNIT_NAMES: readonly string[] = /* #__PURE__ */ Object.keys(COMPAT_UNIT_PREFIX_GROUP).sort();

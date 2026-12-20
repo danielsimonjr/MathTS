@@ -7,7 +7,7 @@
  */
 
 /** The own key names of the pinned MathJS runtime instance. */
-export type MathJsRuntimeName =
+export type CompatRuntimeName =
   | "AccessorNode"
   | "ArgumentsError"
   | "ArrayNode"
@@ -412,7 +412,7 @@ export type MathJsRuntimeName =
   | "zpk2tf";
 
 /** The own keys of the mathjs instance `create(all)`. */
-export const mathjsNames: ReadonlySet<string> = /* #__PURE__ */ new Set(
+export const compatNames: ReadonlySet<string> = /* #__PURE__ */ new Set(
 `AccessorNode
 ArgumentsError
 ArrayNode
@@ -818,7 +818,7 @@ zpk2tf`.split("\n")
 );
 
 /** The version-pinned mathjs physical constants, expressed in their display units. */
-export const MATHJS_UNIT_CONSTANTS = [
+export const COMPAT_UNIT_CONSTANTS = [
   ["atomicMass",1.6605390666e-27,"kg",null],
   ["avogadro",6.02214076e+23,"mol^-1",null],
   ["bohrMagneton",9.2740100783e-24,"J / T",null],

@@ -2,7 +2,7 @@ import { members } from '../../parity/runtime.js';
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as compat from '../../../src/index.js';
-import { MATHJS_UNIT_CONSTANTS } from '../../../src/parity/parity-names.generated.js';
+import { COMPAT_UNIT_CONSTANTS } from '../../../src/parity/parity-names.generated.js';
 
 describe('named physical constants', () => {
   type PhysicalConstant = {
@@ -16,7 +16,7 @@ describe('named physical constants', () => {
 
   const instance = members(compat.create(compat.all), 'speedOfLight') as typeof actual;
 
-  it.each(MATHJS_UNIT_CONSTANTS)('exports the MathJS value of %s', (name, _, unit) => {
+  it.each(COMPAT_UNIT_CONSTANTS)('exports the MathJS value of %s', (name, _, unit) => {
     expect(actual[name].toNumeric(unit) / expected[name].toNumeric(unit)).toBeCloseTo(1, 12);
     expect(compat.isUnit(actual[name])).toBe(true);
     expect(String(actual[name])).toBe(String(expected[name]));

@@ -4,7 +4,7 @@ import * as oracle from 'mathjs';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { all, create, type MathInstance } from '../../../src/index.js';
 import { COMPAT_INTERNAL_NAMES } from '../../../src/instance/internal-names.generated.js';
-import { mathjsNames } from '../../../src/parity/parity-names.generated.js';
+import { compatNames } from '../../../src/parity/parity-names.generated.js';
 
 const INTERNAL = new Set<string>(COMPAT_INTERNAL_NAMES);
 
@@ -88,13 +88,13 @@ describe('compat instance hides the internal names of the functions namespace (#
     for (const key of Object.keys(mathFunctions)) {
       if (!INTERNAL.has(key) && key !== 'default') expect(key in math).toBe(true);
     }
-    const missing = [...mathjsNames].filter((k) => !(k in math));
+    const missing = [...compatNames].filter((k) => !(k in math));
     expect(missing).toEqual([]);
   });
 
   it('keeps only mathjs parity names on the instance itself', () => {
     const math = runtimeRecord(create(all));
-    expect(Object.keys(math).sort()).toEqual([...mathjsNames].sort());
+    expect(Object.keys(math).sort()).toEqual([...compatNames].sort());
   });
 });
 

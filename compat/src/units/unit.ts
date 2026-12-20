@@ -19,14 +19,14 @@ import { Complex, isUnit } from '@danielsimonjr/mathts-core';
 import { bigintToNumber, deepMap, isCollection } from '@danielsimonjr/mathts-core/internal';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 import {
-  MATHJS_PREFIX_GROUPS,
-  MATHJS_UNIT_NAMES,
-  MATHJS_UNIT_PREFIX_GROUP,
+  COMPAT_PREFIX_GROUPS,
+  COMPAT_UNIT_NAMES,
+  COMPAT_UNIT_PREFIX_GROUP,
 } from './unit-names.generated.js';
 import { patchCompatUnitTypeConverters } from './patch-unit-converters.js';
 import { patchCompatUnitParity, type CompatUnitParityClass } from './patch-unit-parity.js';
 
-const MATHJS_UNIT_NAME_SET = new Set(MATHJS_UNIT_NAMES);
+const MATHJS_UNIT_NAME_SET = new Set(COMPAT_UNIT_NAMES);
 
 const MATHJS_UNIT_STATIC_KEYS = [
   'parse',
@@ -47,16 +47,16 @@ const MATHJS_UNIT_STATIC_KEYS = [
   'UNITS',
 ] as const;
 const MATHJS_PREFIX_GROUP_SETS = new Map(
-  Object.entries(MATHJS_PREFIX_GROUPS).map(([group, prefixes]) => [group, new Set(prefixes)])
+  Object.entries(COMPAT_PREFIX_GROUPS).map(([group, prefixes]) => [group, new Set(prefixes)])
 );
-const MATHJS_UNITS_LONGEST_FIRST = [...MATHJS_UNIT_NAMES].sort((a, b) => b.length - a.length);
+const MATHJS_UNITS_LONGEST_FIRST = [...COMPAT_UNIT_NAMES].sort((a, b) => b.length - a.length);
 
 /** True when `name` is a mathjs 15.3.0 valueless unit (base or allowed `prefix+base`). */
 export function isMathjsValuelessUnitName(name: string): boolean {
   if (MATHJS_UNIT_NAME_SET.has(name)) return true;
   for (const unit of MATHJS_UNITS_LONGEST_FIRST) {
     if (name.length <= unit.length || !name.endsWith(unit)) continue;
-    const group = MATHJS_UNIT_PREFIX_GROUP[unit];
+    const group = COMPAT_UNIT_PREFIX_GROUP[unit];
     const prefixes = group === undefined ? undefined : MATHJS_PREFIX_GROUP_SETS.get(group);
     if (prefixes?.has(name.slice(0, name.length - unit.length))) return true;
   }
@@ -82,7 +82,7 @@ const MATHJS_UNIT_CLONES: Readonly<Record<string, { from: string; value?: number
 };
 
 function mathjsMissingStubs(units: Record<string, unknown>): void {
-  for (const name of MATHJS_UNIT_NAMES) {
+  for (const name of COMPAT_UNIT_NAMES) {
     if (Object.hasOwn(units, name)) continue;
     const clone = Object.hasOwn(MATHJS_UNIT_CLONES, name) ? MATHJS_UNIT_CLONES[name] : undefined;
     const source = clone === undefined ? undefined : units[clone.from];

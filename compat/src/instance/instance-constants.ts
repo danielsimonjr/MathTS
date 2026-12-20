@@ -2,7 +2,7 @@ import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts
 import { BigNumber, compatDecimalResult } from '../bignumber/bignumber.js';
 import { evaluate, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { MATHJS_UNIT_CONSTANTS } from '../parity/parity-names.generated.js';
+import { COMPAT_UNIT_CONSTANTS } from '../parity/parity-names.generated.js';
 
 const mathConstants = [
   'E',
@@ -90,7 +90,7 @@ export function compatConstantReaders(
       config.number === 'BigNumber' ? new BigNumberCtor(number) : number
     );
   }
-  for (const [name, value, units, decimalValue] of MATHJS_UNIT_CONSTANTS) {
+  for (const [name, value, units, decimalValue] of COMPAT_UNIT_CONSTANTS) {
     if (!isDefault(name)) continue;
     let cached: InstanceType<typeof Unit> | undefined;
     let precise: InstanceType<typeof Unit> | undefined;

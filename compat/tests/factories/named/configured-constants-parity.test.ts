@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { all as oracleAll, create as createOracle } from 'mathjs';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import { all, create } from '../../../src/index.js';
-import { MATHJS_UNIT_CONSTANTS } from '../../../src/parity/parity-names.generated.js';
+import { COMPAT_UNIT_CONSTANTS } from '../../../src/parity/parity-names.generated.js';
 
 describe('mathjs 15.2 instance constants and configuration', () => {
   it('matches own names and configured scalar constants', () => {
@@ -59,7 +59,7 @@ describe('mathjs 15.2 instance constants and configuration', () => {
     const math = create(all);
     const oracle = createOracle(oracleAll);
     const constants = members(oracle, 'speedOfLight') as Record<string, typeof oracle.speedOfLight>;
-    for (const [name, , units] of MATHJS_UNIT_CONSTANTS) {
+    for (const [name, , units] of COMPAT_UNIT_CONSTANTS) {
       const expected = constants[name].toNumber(units);
       const direct = math[name];
       const evaluated = math.evaluate(name);
@@ -79,7 +79,7 @@ describe('mathjs 15.2 instance constants and configuration', () => {
     for (const precision of [10, 40]) {
       math.config({ number: 'BigNumber', precision });
       oracle.config({ number: 'BigNumber', precision });
-      for (const [name, , units] of MATHJS_UNIT_CONSTANTS) {
+      for (const [name, , units] of COMPAT_UNIT_CONSTANTS) {
         const expected = constants[name].toNumeric(units);
         const value = math[name].toNumeric(units);
         expect(value).toBeInstanceOf(BigNumber);
