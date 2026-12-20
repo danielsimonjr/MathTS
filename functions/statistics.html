@@ -44,7 +44,7 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Statistics</div>
-  <h1><span>Statistics</span> (110)</h1>
+  <h1><span>Statistics</span> (114)</h1>
   <p class="cat-desc">Scalar and array aggregations include <code>sum</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>variance</code>, <code>std</code>. Other exports include <code>prod</code>, <code>median</code>, <code>mode</code>, <code>corr</code>, <code>mad</code>, <code>quantileSeq</code>, <code>cumsum</code>.</p>
 </header>
 
@@ -459,6 +459,14 @@ cov(matrix[, , ddof][, { rowvar }])</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">maxSelect(arr, k)</div>
+  </div>
+</div>
+<div class="func-card" id="mean" data-name="mean">
+  <div class="func-name">mean</div>
+  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mean</div>
   </div>
 </div>
 <div class="func-card" id="meanCI" data-name="meanci">
@@ -881,6 +889,22 @@ cov(matrix[, , ddof][, { rowvar }])</div>
     <div class="example">spectralClustering(adjacency, k[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="std" data-name="std">
+  <div class="func-name">std</div>
+  <div class="func-desc"><strong>Welford</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">std</div>
+  </div>
+</div>
+<div class="func-card" id="sum" data-name="sum">
+  <div class="func-name">sum</div>
+  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sum</div>
+  </div>
+</div>
 <div class="func-card" id="theilSen" data-name="theilsen">
   <div class="func-name">theilSen</div>
   <div class="func-desc">Theil–Sen line <code>{ slope, intercept }</code>: slope is the median of all pairwise slopes, intercept <code>median(y) − slope·median(x)</code> (scipy)</div>
@@ -904,6 +928,14 @@ cov(matrix[, , ddof][, { rowvar }])</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">tTestPower(effectSize, nobs, alpha[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="variance" data-name="variance">
+  <div class="func-name">variance</div>
+  <div class="func-desc"><strong>Welford</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">variance</div>
   </div>
 </div>
 <div class="func-card" id="variation" data-name="variation">

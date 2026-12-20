@@ -44,7 +44,7 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Geometry</div>
-  <h1><span>Geometry</span> (83)</h1>
+  <h1><span>Geometry</span> (82)</h1>
   <p class="cat-desc">Geometric operations on 2D/3D/nD coordinate arrays.</p>
 </header>
 
@@ -140,15 +140,6 @@ h1 span { color: var(--accent); }
     <div class="example">closestPair(points)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number[][]</span></span></div>
-</div>
-<div class="func-card" id="conj" data-name="conj">
-  <div class="func-name">conj</div>
-  <div class="func-desc">Complex conjugate — negates the imaginary part</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">conj(z)</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, BigNumber, Complex, Array</span></span></div>
 </div>
 <div class="func-card" id="convexHull" data-name="convexhull">
   <div class="func-name">convexHull</div>
@@ -247,7 +238,7 @@ h1 span { color: var(--accent); }
     <div class="func-section-title">Syntax</div>
     <div class="example">distanceMatrix(points)</div>
   </div>
-  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel only when the worker pool is initialized and n² ≥ 50 000; otherwise sequential on the main thread</span></span></div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel only when the worker pool is initialized and n² reaches the <code>distanceMatrix</code> entry of <code>DEFAULT_THRESHOLD_BY_OP</code> (50 000); otherwise sequential on the main thread</span></span></div>
 </div>
 <div class="func-card" id="distanceND" data-name="distancend">
   <div class="func-name">distanceND</div>

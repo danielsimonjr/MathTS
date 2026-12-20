@@ -44,8 +44,8 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Signal Processing</div>
-  <h1><span>Signal Processing</span> (103)</h1>
-  <p class="cat-desc"><code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelConv</code>, and related <code>parallel*</code> helpers may return a <code>Promise</code>: <code>parallelFFT(number[])</code> is synchronous and returns the result object directly, while its <code>Float64Array</code> signature, <code>parallelIFFT</code>, <code>parallelConv</code> and the other <code>parallel*</code> helpers are async. The <code>'parallelFFT'</code> op is <code>'never'</code> in <code>ComputePool</code> (read by <code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelFFTMagnitude</code> and <code>parallelFFTPower</code>), so the radix-2 core runs inline. <code>parallelConv</code>'s own <code>'never'</code> entry (like <code>fft2d</code>'s, which is synchronous) is not consulted; instead <code>parallelConv</code> / <code>parallelXCorr</code> / <code>parallelAutoCorr</code> gate a worker <code>fftBatch</code> through a <strong>nameless</strong> <code>shouldParallelize(2·nextPow2(n + m − 1))</code> call, so those three DO engage workers once that argument reaches the 50,000-element global fallback (a padded length of 32,768 or more). Optional WebGPU FFT (<code>enableGpu()</code>, power-of-two n ≥ 262 144, <code>Float64Array</code> input only, f32 precision) is separate from the worker pool.</p>
+  <h1><span>Signal Processing</span> (105)</h1>
+  <p class="cat-desc"><code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelConv</code>, and related <code>parallel*</code> helpers may return a <code>Promise</code>: <code>parallelFFT(number[])</code> is synchronous and returns the result object directly, while its <code>Float64Array</code> signature, <code>parallelIFFT</code>, <code>parallelConv</code> and the other <code>parallel*</code> helpers are async. The <code>'parallelFFT'</code> op is <code>'never'</code> in <code>ComputePool</code> (read by <code>parallelFFT</code>, <code>parallelIFFT</code>, <code>parallelFFTMagnitude</code> and <code>parallelFFTPower</code>), so the radix-2 core runs inline. <code>fft2d</code> is synchronous, and its <code>thresholdByOp</code> key is deprecated. <code>parallelConv</code> / <code>parallelXCorr</code> / <code>parallelAutoCorr</code> gate a worker <code>fftBatch</code> through <code>shouldParallelize(2·nextPow2(n + m − 1), 'parallelConv')</code>, so those three engage workers once 2·paddedLength reaches the <code>parallelConv</code> entry of <code>DEFAULT_THRESHOLD_BY_OP</code> (65,536, a padded length of 32,768 or more). Optional WebGPU FFT (<code>enableGpu()</code>, power-of-two n ≥ 262 144, <code>Float64Array</code> input only, f32 precision) is separate from the worker pool.</p>
 </header>
 
 <input type="text" class="search-box" id="search" placeholder="Filter Signal Processing..." oninput="filterFuncs()">
@@ -447,7 +447,7 @@ h1 span { color: var(--accent); }
 </div>
 <div class="func-card" id="hilbertTransform" data-name="hilberttransform">
   <div class="func-name">hilbertTransform</div>
-  <div class="func-desc">Hilbert transform (JS)</div>
+  <div class="func-desc">Hilbert transform: imaginary part of the analytic signal, from the length-n DFT (matches <code>scipy.signal.hilbert(x).imag</code> for even and odd lengths; JS)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">hilbertTransform(x)</div>
@@ -629,6 +629,15 @@ h1 span { color: var(--accent); }
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel</span></span></div>
 </div>
+<div class="func-card" id="parallelFFT" data-name="parallelfft">
+  <div class="func-name">parallelFFT</div>
+  <div class="func-desc">FFT → <code>{ real, imag, originalLength }</code>; <code>real</code> / <code>imag</code> are zero-padded to the next power of two (<code>originalLength</code> is the input length); a <code>number[]</code> input is computed synchronously (no <code>Promise</code>), a <code>Float64Array</code> input returns a <code>Promise</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelFFT(x)</div>
+  </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel†, GPU‡</span></span></div>
+</div>
 <div class="func-card" id="parallelFFTMagnitude" data-name="parallelfftmagnitude">
   <div class="func-name">parallelFFTMagnitude</div>
   <div class="func-desc">FFT magnitude spectrum</div>
@@ -646,6 +655,15 @@ h1 span { color: var(--accent); }
     <div class="example">parallelFFTPower(x)</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel†</span></span></div>
+</div>
+<div class="func-card" id="parallelIFFT" data-name="parallelifft">
+  <div class="func-name">parallelIFFT</div>
+  <div class="func-desc">Inverse FFT → <code>{ real, imag }</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelIFFT(X)</div>
+  </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel†, GPU‡</span></span></div>
 </div>
 <div class="func-card" id="parallelXCorr" data-name="parallelxcorr">
   <div class="func-name">parallelXCorr</div>
