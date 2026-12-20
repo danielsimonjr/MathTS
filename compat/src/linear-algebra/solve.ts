@@ -42,7 +42,7 @@ const RIGHT_SIDE_DIMENSION_MISMATCH =
 
 /** Returns the right-hand side as a column DenseMatrix, as mathjs `solveValidation` does. */
 function createSolveValidation(DenseMatrix: DenseCtor) {
-  return function solveValidation(m: Dense | Sparse, b: unknown, copy: boolean): Dense {
+  return function solveValidation(m: Dense | Sparse, b: unknown, copy: boolean): Dense | undefined {
     const mSize = m.size();
     if (mSize.length !== 2) {
       throw new RangeError('Matrix must be two dimensional (size: ' + format(mSize) + ')');
@@ -118,7 +118,7 @@ function createSolveValidation(DenseMatrix: DenseCtor) {
       throw new RangeError(RIGHT_SIDE_DIMENSION_MISMATCH);
     }
     // mathjs falls off the end here; the typed signatures admit no other right-hand side.
-    return undefined as unknown as Dense;
+    return undefined;
   };
 }
 
@@ -167,7 +167,7 @@ function createSolve(fnName: 'lsolve' | 'usolve', forward: boolean): LinalgFacto
       const solveValidation = createSolveValidation(DenseMatrix);
 
       function denseSubstitution(m: Dense, b: unknown): Dense {
-        const bdata = solveValidation(m, b, true)._data as Scalar[][];
+        const bdata = solveValidation(m, b, true)!._data as Scalar[][];
         const rows = m._size[0];
         const columns = m._size[1];
         const x: Scalar[][] = [];
@@ -193,7 +193,7 @@ function createSolve(fnName: 'lsolve' | 'usolve', forward: boolean): LinalgFacto
       }
 
       function sparseSubstitution(m: Sparse, b: unknown): Dense {
-        const bdata = solveValidation(m, b, true)._data as Scalar[][];
+        const bdata = solveValidation(m, b, true)!._data as Scalar[][];
         const rows = m._size[0];
         const columns = m._size[1];
         const x: Scalar[][] = [];
@@ -296,7 +296,7 @@ function createSolveAll(fnName: 'lsolveAll' | 'usolveAll', forward: boolean): Li
         B.map((x) => newDense(DenseMatrix, { data: x.map((e) => [e]), size: [rows, 1] }));
 
       function denseSubstitution(m: Dense, b_: unknown): Dense[] {
-        const B = [(solveValidation(m, b_, true)._data as Scalar[][]).map((e) => e[0])];
+        const B = [(solveValidation(m, b_, true)!._data as Scalar[][]).map((e) => e[0])];
         const M = m._data as Scalar[][];
         const rows = m._size[0];
         const columns = m._size[1];
@@ -332,7 +332,7 @@ function createSolveAll(fnName: 'lsolveAll' | 'usolveAll', forward: boolean): Li
       }
 
       function sparseSubstitution(m: Sparse, b_: unknown): Dense[] {
-        const B = [(solveValidation(m, b_, true)._data as Scalar[][]).map((e) => e[0])];
+        const B = [(solveValidation(m, b_, true)!._data as Scalar[][]).map((e) => e[0])];
         const rows = m._size[0];
         const columns = m._size[1];
         const step = forward ? 1 : -1;
@@ -433,7 +433,7 @@ export const createLusolve: LinalgFactory = /* #__PURE__ */ factory(
       const l = toMatrix(lArg);
       const u = toMatrix(uArg);
       if (p) {
-        const column = solveValidation(l, b, true);
+        const column = solveValidation(l, b, true)!;
         column._data = csIpvec(p, column._data);
         b = column;
       }

@@ -111,7 +111,7 @@ interface MatrixDependencies {
   isZero: Test;
 }
 
-const nativeCreateMatrix = allFactories.createMatrix as unknown as LinalgFactory;
+const nativeCreateMatrix = allFactories.createMatrix as LinalgFactory;
 
 /**
  * mathjs 15.3.0 `matrix`: the factory port of the functions package, and for a SparseMatrix

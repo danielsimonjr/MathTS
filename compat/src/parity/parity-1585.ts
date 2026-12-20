@@ -15,7 +15,9 @@ interface ParityConfig {
 }
 
 type NumericValue =
-  number | ({ constructor: new (v: number) => unknown } & Record<string, unknown>);
+  | number
+  | { re: number; im: number }
+  | ({ constructor: new (v: number) => unknown } & Record<string, unknown>);
 
 type CompatTyped = { (...args: unknown[]): unknown };
 
@@ -45,14 +47,14 @@ interface ZetaDeps {
 /** Riemann zeta as implemented in mathjs 15.3.0 (`function/special/zeta.js`). */
 export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
   const { typed, config, equal, smallerEq, isBounded, isNegative, Complex, BigNumber, pi } = deps;
-  const multiply = deps.multiply as unknown as NumericOp;
-  const pow = deps.pow as unknown as NumericOp;
-  const divide = deps.divide as unknown as NumericOp;
-  const factorial = deps.factorial as unknown as NumericOp;
-  const gamma = deps.gamma as unknown as NumericOp;
-  const sin = deps.sin as unknown as NumericOp;
-  const subtract = deps.subtract as unknown as NumericOp;
-  const add = deps.add as unknown as NumericOp;
+  const multiply = deps.multiply as NumericOp;
+  const pow = deps.pow as NumericOp;
+  const divide = deps.divide as NumericOp;
+  const factorial = deps.factorial as NumericOp;
+  const gamma = deps.gamma as NumericOp;
+  const sin = deps.sin as NumericOp;
+  const subtract = deps.subtract as NumericOp;
+  const add = deps.add as NumericOp;
 
   function d(k: NumericValue, n: NumericValue): NumericValue {
     let S = k;
@@ -136,13 +138,13 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
     if (s.re === 1) return new Complex(NaN, NaN);
     if (s.re === Infinity && s.im === 0) return new Complex(1);
     if (s.im === Infinity || s.re === -Infinity) return new Complex(NaN, NaN);
-    const createValue = (value: number) => new Complex(value) as unknown as NumericValue;
+    const createValue = (value: number) => new Complex(value);
     return zetaCore(
-      s as unknown as NumericValue,
+      s,
       createValue,
       () => Math.round(1.3 * 15 + 0.9 * Math.abs(s.im)),
       () => s.re
-    ) as unknown as { re: number; im: number };
+    ) as { re: number; im: number };
   }
 
   const piNumber = typeof pi === 'number' ? pi : Math.PI;
@@ -185,15 +187,14 @@ interface SymbolicEqualDeps {
 export function createMathjsSymbolicEqual(deps: SymbolicEqualDeps): CompatTyped {
   const { typed, simplify } = deps;
   const OperatorNode =
-    deps.OperatorNode ??
-    (nativeParse('a-b') as unknown as { constructor: SymbolicOperatorNode }).constructor;
+    deps.OperatorNode ?? (nativeParse('a-b').constructor as SymbolicOperatorNode);
 
   // A string argument arrives as a node: the typed universe of the caller converts it.
   function symbolicEqual(e1: unknown, e2: unknown, options: Record<string, unknown> = {}): boolean {
     const diff = new OperatorNode('-', 'subtract', [e1, e2]);
     const simplified = simplify(diff, {}, options);
     return Boolean(
-      isConstantNode(simplified) && !(simplified as unknown as { value: unknown }).value
+      isConstantNode(simplified) && !(simplified as typeof simplified & { value: unknown }).value
     );
   }
 
@@ -256,7 +257,7 @@ export function createMathjsRangeEvaluate(
   typed: CompatTyped
 ): (...args: unknown[]) => unknown {
   return (
-    typed as unknown as (
+    typed as (
       name: string,
       sigs: Record<string, (args: unknown[]) => unknown>
     ) => (...args: unknown[]) => unknown

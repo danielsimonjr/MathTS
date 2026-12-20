@@ -8,10 +8,11 @@ import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { keepSurface } from '../parity/parity-g02.js';
 
 /** Keep native dispatch and typed-function metadata while returning compatibility-owned Complex values. */
-export function withCompatComplexResults<F extends (...args: never[]) => unknown>(fn: F): F {
+export function withCompatComplexResults<F extends (...args: never[]) => unknown>(fn: F): F;
+export function withCompatComplexResults(fn: (...args: never[]) => unknown) {
   return keepSurface(fn, function (this: unknown, ...args: unknown[]) {
     return toCompatComplex(Reflect.apply(fn, this, args));
-  }) as unknown as F;
+  });
 }
 
 /**

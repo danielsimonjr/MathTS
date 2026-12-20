@@ -15,6 +15,8 @@ import { COMPAT_MATRIX_WRAPPER, isCompatWrappedMatrix } from '../matrix/compat-m
 import {
   applyCompatLegacySubsetGet,
   forwardSubsetArgs,
+  isRuntimeIndex,
+  type RuntimeIndex,
   applySubsetGetMatrixShape,
 } from './parity-1785-surfaces.js';
 import {
@@ -22,19 +24,11 @@ import {
   broadcastTo,
   clone,
   isEmptyIndex,
-  isIndex,
   unsqueeze,
-  type Index,
   type NestedArray,
 } from '@danielsimonjr/mathts-core/internal';
 
 type UnaryLike = (...args: never[]) => unknown;
-
-/** Runtime Index used by subset: structural `Index` plus `size` / `isScalar`. */
-type RuntimeIndex = Index & {
-  isScalar: () => boolean;
-  size: () => number[];
-};
 
 /** The two Index methods `reshapeG09AssignmentRhsInPlace` actually reads. */
 export type G09AssignmentIndex = {
@@ -83,14 +77,6 @@ function isBridgeDenseMatrix(value: unknown): value is BridgeMatrixMutable {
   );
 }
 
-function isRuntimeIndex(value: unknown): value is RuntimeIndex {
-  if (!isIndex(value)) return false;
-  const obj = value as Index & { isScalar?: unknown; size?: unknown };
-  return typeof obj.isScalar === 'function' && typeof obj.size === 'function';
-}
-
-type ScalarIndexDims = { _dimensions?: number[] };
-
 function tryArraySubsetWithNullDefault(args: readonly unknown[]): unknown | undefined {
   if (args.length !== 4 || args[3] !== null || !Array.isArray(args[0])) {
     return undefined;
@@ -99,7 +85,7 @@ function tryArraySubsetWithNullDefault(args: readonly unknown[]): unknown | unde
   if (!isRuntimeIndex(index) || !index.isScalar()) {
     return undefined;
   }
-  const dims = (index as unknown as ScalarIndexDims)._dimensions;
+  const dims = index._dimensions;
   if (!Array.isArray(dims) || dims.length !== 1 || typeof dims[0] !== 'number') {
     return undefined;
   }

@@ -118,11 +118,11 @@ function patchedDenormalize(this: UnitLike, value: unknown, _prefixValue?: unkno
       ? this.units[0].unit.logarithmic
       : undefined;
   if (logOnly !== undefined) {
-    const native = patchedDenormalize.__native as (v: unknown, p?: unknown) => unknown;
+    const native = nativeDenormalize;
     return native.call(this, value, _prefixValue);
   }
 
-  const scalars = patchedDenormalize.__scalars as ScalarOps;
+  const scalars = unitScalars;
   let res: unknown = value;
   const UnitCtor = this as UnitLike & {
     constructor: { _getNumberConverter: (t: string) => (x: unknown) => unknown };
@@ -153,7 +153,7 @@ function formatMathjsFractionRatio(frac: { s: bigint; n: bigint; d: bigint }): s
 }
 
 function patchedFormat(this: UnitLike & { value?: unknown }, rawOptions?: unknown): string {
-  const nativeFormat = patchedFormat.__native as (opts?: unknown) => string;
+  const nativeFormat = nativeUnitFormat;
   // mathjs reads a number as the precision; the native Complex formatter reads only
   // `options.precision`, so `unit.format(12)` kept every digit of a complex magnitude (#1784).
   const options = typeof rawOptions === 'number' ? { precision: rawOptions } : rawOptions;
@@ -179,11 +179,12 @@ function patchedFormat(this: UnitLike & { value?: unknown }, rawOptions?: unknow
   return rendered;
 }
 
-patchedDenormalize.__native = null as unknown as (v: unknown, p?: unknown) => unknown;
-patchedDenormalize.__scalars = null as unknown as ScalarOps;
-patchedFormat.__native = null as unknown as (opts?: unknown) => string;
+let nativeDenormalize: (v: unknown, p?: unknown) => unknown;
+let unitScalars: ScalarOps;
+let nativeUnitFormat: (opts?: unknown) => string;
 
 type UnitMultiplyProto = {
+  skipAutomaticSimplification?: boolean;
   multiply: (other: unknown) => unknown;
   value: unknown;
   toString: () => string;
@@ -266,15 +267,11 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
   };
   const nativeDiv = proto.divide;
   proto.divide = function divideMathjs(other: unknown) {
-    const self = this as unknown as {
-      value: unknown | null;
-      clone: () => { value: unknown | null };
-    };
     const unitOther =
       typeof other === 'object' &&
       other !== null &&
       (other as { isUnit?: boolean }).isUnit === true;
-    const selfVal = self.value;
+    const selfVal = this.value;
     const otherMag = unitOther ? (other as { value: unknown | null }).value : other;
 
     if (
@@ -283,9 +280,9 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       otherMag !== undefined &&
       shouldRecomputeUnitMagnitude(selfVal, otherMag)
     ) {
-      const selfClone = (self as unknown as { clone(): { value: unknown | null } }).clone();
+      const selfClone = this.clone();
       const otherClone = unitOther
-        ? (other as unknown as { clone(): { value: unknown | null } }).clone()
+        ? (other as { clone(): { value: unknown | null } }).clone()
         : new (Unit as new (x: unknown) => { value: unknown | null })(other);
       selfClone.value = magnitudeForNativeKernel(selfVal);
       otherClone.value = magnitudeForNativeKernel(otherMag);
@@ -305,9 +302,7 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       }
       // A scalar divisor keeps the simplification flag of the dividend, as in mathjs.
       if (!unitOther) {
-        resUnit.skipAutomaticSimplification = (
-          self as unknown as { skipAutomaticSimplification?: boolean }
-        ).skipAutomaticSimplification;
+        resUnit.skipAutomaticSimplification = this.skipAutomaticSimplification;
       }
       return resUnit;
     }
@@ -349,12 +344,12 @@ export function patchCompatUnitDenormalize(Unit: { prototype: object }, scalars:
     return result;
   };
   const native = proto._denormalize;
-  patchedDenormalize.__native = native.bind(Unit.prototype);
-  patchedDenormalize.__scalars = scalars;
+  nativeDenormalize = native.bind(Unit.prototype);
+  unitScalars = scalars;
   proto._denormalize = patchedDenormalize;
 
   if (proto.format !== patchedFormat) {
-    patchedFormat.__native = proto.format;
+    nativeUnitFormat = proto.format;
     proto.format = patchedFormat;
   }
 }

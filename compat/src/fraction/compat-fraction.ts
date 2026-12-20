@@ -41,7 +41,7 @@ function mapCollection(value: unknown, convert: (entry: unknown) => unknown): un
 
 const typed = factory_compatBridge.createCompatTyped();
 type FractionConversion = Parameters<typeof typed.removeConversion>[0];
-const numericTypes = typed as unknown as {
+const numericTypes = typed as {
   _findType(name: string): { conversionsTo?: FractionConversion[] };
 };
 // MathJS has no implicit BigNumber or Fraction conversion into either numeric pair.

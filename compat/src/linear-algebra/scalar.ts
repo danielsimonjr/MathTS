@@ -402,8 +402,8 @@ export const createConj: LinalgFactory = /* #__PURE__ */ factory(
 );
 
 const nativeTrigFactories: Readonly<Record<'cos' | 'sin', LinalgFactory>> = {
-  cos: allFactories.createCos as unknown as LinalgFactory,
-  sin: allFactories.createSin as unknown as LinalgFactory,
+  cos: allFactories.createCos as LinalgFactory,
+  sin: allFactories.createSin as LinalgFactory,
 };
 
 /**

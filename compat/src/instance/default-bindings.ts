@@ -54,10 +54,7 @@ const isOwnBridgeMatrix = (x: unknown): boolean => {
   return proto === bridgeDenseProto || proto === bridgeSparseProto;
 };
 export const convertForeignScalar = createForeignScalarConverter({
-  FractionClass: mathjsFractionClass as unknown as new (
-    n: bigint,
-    d: bigint
-  ) => import('@danielsimonjr/mathts-core').Fraction,
+  FractionClass: mathjsFractionClass,
   BigNumberClass: CompatBigNumberCtor,
   ComplexClass: CompatComplex,
   denseFrom: mathFunctions.matrix as (nested: unknown) => unknown,

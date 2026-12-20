@@ -93,9 +93,10 @@ type SparseHelpers = {
   fraction: (value: unknown) => unknown;
 };
 
-type SparseConstructable = new (...args: unknown[]) => SparseInstance & {
-  storage(): string;
-  type?: string;
+type SparseConstructable = {
+  new (...args: unknown[]): SparseInstance & { storage(): string; type?: string };
+  fromJSON?: (json: unknown) => SparseInstance;
+  diagonal?: (...args: unknown[]) => SparseInstance;
 };
 
 const typed = factory_compatBridge.createCompatTyped();
@@ -544,7 +545,9 @@ function patchCompatSparseMatrixPrototype(
       arguments.length >= 2 &&
       replacement !== undefined &&
       isIndex(index) &&
-      (index as unknown as { isScalar: () => boolean }).isScalar() === true
+      'isScalar' in index &&
+      typeof index.isScalar === 'function' &&
+      index.isScalar() === true
     ) {
       let repSize: number[];
       if (
@@ -561,7 +564,7 @@ function patchCompatSparseMatrixPrototype(
       }
     }
     if (arguments.length === 1 && isIndex(index)) {
-      const runtime = index as unknown as { isScalar?: () => boolean; min?: () => number[] };
+      const runtime = index as { isScalar?: () => boolean; min?: () => number[] };
       if (runtime.isScalar?.() === true && typeof runtime.min === 'function') {
         return (this as { get: (i: number[]) => unknown }).get(runtime.min());
       }
@@ -666,7 +669,7 @@ export function wrapCompatSparseMatrixClass(
       const nativeArgs = dataArg !== data ? [dataArg, datatype, ...argArray.slice(2)] : argArray;
       const inst = Reflect.construct(target, nativeArgs, newTarget) as SparseInstance;
       if (isMatrixInput(data)) {
-        const source = data as unknown as SparseInstance;
+        const source = data as typeof data & SparseInstance;
         // The native constructor copies CSC storage only for `instanceof BridgeSparseMatrix`.
         // A compat-wrapped source has a different prototype, so the CSC path keeps the
         // caller's arrays. Copy them here (#1785).
@@ -703,12 +706,8 @@ export function wrapCompatSparseMatrixClass(
   wrapperProto = patchCompatSparseMatrixPrototype(NativeSparse, Wrapped);
   Object.defineProperty(Wrapped, MATRIX_RESULT_PROTOTYPE, { value: wrapperProto });
 
-  const nativeFromJSON = (
-    NativeSparse as unknown as { fromJSON?: (json: unknown) => SparseInstance }
-  ).fromJSON;
-  (Wrapped as unknown as { fromJSON: (json: unknown) => SparseInstance }).fromJSON = (
-    json: unknown
-  ) => {
+  const nativeFromJSON = NativeSparse.fromJSON;
+  Wrapped.fromJSON = (json: unknown) => {
     const matrix = typeof nativeFromJSON === 'function' ? nativeFromJSON(json) : new Wrapped(json);
     decorateSparseInstance(matrix, wrapperProto);
     const datatype = matrix._datatype;
@@ -718,15 +717,9 @@ export function wrapCompatSparseMatrixClass(
     return matrix;
   };
 
-  const nativeDiagonal = (
-    NativeSparse as unknown as {
-      diagonal?: (...args: unknown[]) => SparseInstance;
-    }
-  ).diagonal;
+  const nativeDiagonal = NativeSparse.diagonal;
   if (typeof nativeDiagonal === 'function') {
-    (Wrapped as unknown as { diagonal: (...args: unknown[]) => SparseInstance }).diagonal = (
-      ...args: unknown[]
-    ) => {
+    Wrapped.diagonal = (...args: unknown[]) => {
       const m = nativeDiagonal.apply(NativeSparse, args);
       const datatype = args[4];
       if (typeof datatype === 'string') {

@@ -72,7 +72,7 @@ export function deferSetFunction<T extends (...args: never[]) => unknown>(build:
   const resolve = () => (value ??= build());
   const target = function () {
     // The proxy traps calls and construction. This target supplies the prototype.
-  } as unknown as T;
+  } as T;
   const proxy = new Proxy(target, {
     apply: (_target, receiver, args) => Reflect.apply(resolve(), receiver, args),
     construct: (_target, args, newTarget) => Reflect.construct(resolve(), args, newTarget),

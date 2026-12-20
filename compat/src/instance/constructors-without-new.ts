@@ -86,7 +86,7 @@ export function namedMatrixTarget<T extends abstract new (...args: never[]) => o
     enumerable: false,
     configurable: configurablePrototype,
   });
-  return shell as unknown as T;
+  return shell as T;
 }
 
 /** Expose MathJS arity without changing the native function or its dispatch. */

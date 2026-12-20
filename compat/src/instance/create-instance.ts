@@ -255,7 +255,7 @@ export function createCompatInstance(
   bigNumberOwner?: typeof instanceSymbols.BigNumber
 ): MathInstance {
   if (!isCompleteFactoryBundle(factories)) {
-    return createSelectedCompatInstance(factories, config) as unknown as MathInstance;
+    return createSelectedCompatInstance(factories, config) as MathInstance;
   }
 
   const defaultsAtCreate = readCompatibilityDefaults();
@@ -748,7 +748,7 @@ export function createCompatInstance(
   const parityNames = mathjsNames;
   // Internal names of the functions namespace (#1216) are not surfaced: not own, not
   // inherited. A value that the caller supplies under such a name stays (#1250).
-  const functionsNamespace = mathFunctions as unknown as Record<string, unknown>;
+  const functionsNamespace = mathFunctions as Record<string, unknown>;
   const g08Overrides = applyG08CompatOverrides(
     {
       factory_asinh: internalFactories.factory_asinh,
@@ -871,10 +871,7 @@ export function createCompatInstance(
     bernoulli: createCompatBernoulli(mathFunctions.bernoulli as (...args: unknown[]) => unknown, {
       convert: convertForeignScalar,
       BigNumberClass: instanceBigNumberClass,
-      FractionClass: mathjsFractionClass as unknown as new (
-        n: bigint,
-        d: bigint
-      ) => import('@danielsimonjr/mathts-core').Fraction,
+      FractionClass: mathjsFractionClass,
       precision: () => currentConfig.precision ?? 64,
     }),
     erf: compatErf,
@@ -1790,7 +1787,7 @@ export function createCompatInstance(
     registerParser = undefined;
   };
 
-  return instance as unknown as MathInstance;
+  return instance as MathInstance;
 }
 
 /** Built-in constant factories that MathJS reinstalls on configuration events. */

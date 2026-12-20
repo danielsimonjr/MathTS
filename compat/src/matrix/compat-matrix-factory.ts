@@ -129,7 +129,7 @@ function createMatrixTyped(construct: MatrixFn = () => undefined): MatrixFn {
   const typed = factory_compatBridge.createCompatTyped();
   typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
   typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
-  installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+  installMathjsTypedErrors(typed as typeof typed & TypedRegistryLike);
   const fromData = (data: unknown, format: unknown, datatype: unknown) =>
     construct(data, format, datatype);
   const fromOne = (data: unknown) => construct(data);
@@ -246,7 +246,7 @@ export function createCompatSparseFactory(
   const { SparseMatrix } = ctors;
   const typed = /* #__PURE__ */ factory_compatBridge.createCompatTyped();
   typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
-  installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+  installMathjsTypedErrors(typed as typeof typed & TypedRegistryLike);
   typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
 
   function fromData(data: unknown, datatype?: string): unknown {

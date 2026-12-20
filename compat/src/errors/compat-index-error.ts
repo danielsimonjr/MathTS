@@ -28,5 +28,5 @@ export const CompatIndexError = /* #__PURE__ */ (() => {
   setFunctionMetadata(target, 'name', 'IndexError');
   Object.defineProperty(target, 'length', { value: 3 });
   target.prototype = indexPrototype;
-  return target as unknown as typeof NativeIndexError;
+  return target as typeof target & typeof NativeIndexError;
 })();

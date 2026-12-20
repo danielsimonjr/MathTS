@@ -71,10 +71,10 @@ export const compatMatrixConstructors = buildCompatMatrixWrappers(
     isSparseMatrix: (value: unknown) => checks.isSparseMatrix(value) || isSparseMatrix(value),
   },
   {
-    DenseMatrix: constructors.DenseMatrix as unknown as MatrixCtorForCompat,
-    SparseMatrix: constructors.SparseMatrix as unknown as MatrixCtorForCompat,
-    ImmutableDenseMatrix: constructors.ImmutableDenseMatrix as unknown as MatrixCtorForCompat,
-    FibonacciHeap: constructors.FibonacciHeap as unknown as MatrixCtorForCompat,
+    DenseMatrix: constructors.DenseMatrix as MatrixCtorForCompat,
+    SparseMatrix: constructors.SparseMatrix as MatrixCtorForCompat,
+    ImmutableDenseMatrix: constructors.ImmutableDenseMatrix as MatrixCtorForCompat,
+    FibonacciHeap: constructors.FibonacciHeap as MatrixCtorForCompat,
   },
   defaultSparseBignumber
 );

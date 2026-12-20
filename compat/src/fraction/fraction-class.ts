@@ -20,6 +20,7 @@ export type MathjsFraction = InstanceType<typeof FractionJS> & {
 /** Constructor for mathjs-shaped fraction.js values (`fromJSON`, installed prototype). */
 export type MathjsFractionConstructor = {
   new (...args: ConstructorParameters<typeof FractionJS>): MathjsFraction;
+  new (json: { n: string | number | bigint; d: string | number | bigint }): MathjsFraction;
   fromJSON(json: { n: string | number | bigint; d: string | number | bigint }): MathjsFraction;
 } & typeof FractionJS;
 
@@ -81,9 +82,7 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
     n: string | number | bigint;
     d: string | number | bigint;
   }) {
-    return new FractionClass(
-      json as unknown as ConstructorParameters<typeof FractionJS>[0]
-    ) as MathjsFraction;
+    return new FractionClass(json);
   };
 
   return FractionClass;

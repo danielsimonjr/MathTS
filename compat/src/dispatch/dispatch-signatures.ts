@@ -92,6 +92,7 @@ interface DecimalLike {
 }
 
 interface MatrixLike {
+  forEach(callback: (value: unknown) => void, skipZeros: boolean): void;
   size(): number[];
   toArray(): unknown[];
   valueOf(): unknown;
@@ -227,11 +228,7 @@ function vectorNormOr(fromArray: boolean): Replacement {
       ) {
         if (p === 0) return Number.POSITIVE_INFINITY;
         let sum: unknown = 0;
-        (
-          matrix as unknown as {
-            forEach(callback: (value: unknown) => void, skipZeros: boolean): void;
-          }
-        ).forEach((value) => {
+        matrix.forEach((value) => {
           sum = context.call('add', context.call('pow', context.call('abs', value), p), sum);
         }, true);
         return context.call('pow', sum, 1 / p);
