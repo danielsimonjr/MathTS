@@ -16,6 +16,7 @@
 import { describe, expect, it } from 'vitest';
 import { bignumber } from '@danielsimonjr/mathts-core';
 import { evaluate, fraction } from '../../../src/index.js';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import {
   betaDist,
   binomialDist,
@@ -59,7 +60,7 @@ const FACTORIES: [string, Factory, unknown[]][] = [
   ['chiSquaredDist', chiSquaredDist, [3]],
   ['exponentialDist', exponentialDist, [4]],
   ['fDist', fDist, [3, 7]],
-  ['gammaDist', gammaDist as unknown as Factory, [3, 4]],
+  ['gammaDist', gammaDist, [3, 4]],
   ['logNormalDist', logNormalDist, [0.5, 0.75]],
   ['poissonDist', poissonDist, [3.5]],
   ['tDist', tDist, [5]],
@@ -75,7 +76,7 @@ const FACTORIES: [string, Factory, unknown[]][] = [
   ['invGaussDist', invGaussDist, [2, 3]],
   [
     'multivariateNormal',
-    multivariateNormal as unknown as Factory,
+    multivariateNormal,
     [
       [1, 2],
       [
@@ -142,14 +143,16 @@ describe('#940 the other factories: an options object after the parameters is an
   );
   it('an expression call is checked too', () => {
     expect(() => evaluate('gammaDist(2, 2, {scale: 2})')).toThrow(/argument 3 would be ignored/);
-    expect((evaluate('gammaDist(2, {scale: 2})') as unknown as { mean: number }).mean).toBe(4);
-    expect((evaluate('normalDist(0, 1)') as unknown as { mean: number }).mean).toBe(0);
+    expect(Reflect.get(Object(evaluate('gammaDist(2, {scale: 2})')), 'mean')).toBe(4);
+    expect(Reflect.get(Object(evaluate('normalDist(0, 1)')), 'mean')).toBe(0);
   });
 });
 
 describe('#940 calls that stay valid', () => {
   it('a BigNumber parameter (the factories are in the expression scope)', () => {
-    expect(normalDist(bignumber(0) as unknown as number, 1).pdf(0)).toBe(0.3989422804014327);
+    expect(
+      (invokeRuntime(normalDist, bignumber(0), 1) as ReturnType<typeof normalDist>).pdf(0)
+    ).toBe(0.3989422804014327);
   });
   it('a call from Array.prototype.map gets (value, index, array): no error, same result', () => {
     expect([1, 2, 3].map(poissonDist).map((d) => d.mean)).toEqual([1, 2, 3]);
@@ -269,7 +272,7 @@ describe('#1384 a parameter with a numeric reading is stored as that number', ()
     expect(call(normalDist, '2', 1)).toMatchObject({ mean: 2, variance: 1 });
   });
   it('a BigNumber parameter is stored as a number', () => {
-    const d = normalDist(bignumber(1.5) as unknown as number, 2);
+    const d = invokeRuntime(normalDist, bignumber(1.5), 2) as ReturnType<typeof normalDist>;
     expect(typeof d.mean).toBe('number');
     expect(d.mean).toBe(1.5);
   });

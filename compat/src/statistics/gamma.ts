@@ -12,7 +12,7 @@ import {
   BigNumber as NativeBigNumber,
   type Complex as CoreComplex,
 } from '@danielsimonjr/mathts-core';
-import { gamma, lgamma } from '@danielsimonjr/mathts-functions';
+import { gamma } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { BigNumber, compatDecimalResult } from '../bignumber/bignumber.js';
 import { createDefaultCompatRegistry } from '../dispatch/compat-dispatch-registry.js';
@@ -47,7 +47,7 @@ function lanczosComplex(re: number, im: number): CoreComplex {
 }
 
 /** Build the MathJS gamma dispatcher using the owning decimal constructor and precision. */
-export function createCompatGamma(owner: typeof BigNumber): typeof gamma {
+export function createCompatGamma(owner: typeof BigNumber) {
   const typed = createDefaultCompatRegistry(owner) as ReturnType<
     typeof factory_compatBridge.createCompatTyped
   >;
@@ -95,20 +95,20 @@ export function createCompatGamma(owner: typeof BigNumber): typeof gamma {
         );
       },
     })
-  ) as unknown as typeof gamma;
+  );
 }
 
 /** Expose the compatibility log-gamma kernels through the MathJS scalar signatures. */
-export function createLgammaDispatcher(): typeof lgamma {
+export function createLgammaDispatcher() {
   const typed = createDefaultCompatRegistry() as ReturnType<
     typeof factory_compatBridge.createCompatTyped
   >;
-  const kernels = (factory_compatBridge.lgamma as unknown as typeof lgamma).signatures;
+  const kernels = factory_compatBridge.lgamma.signatures;
   return withNamedTypedErrors(
     typed('lgamma', {
       number: kernels.number,
       Complex: (value: unknown) => toCompatComplex(kernels.Complex(value)),
       BigNumber: kernels.BigNumber,
     })
-  ) as typeof lgamma;
+  );
 }

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { evaluate, kolmogorovSmirnov2Test, matrix, partitionSelect } from '../../../src/index.js';
+import { invokeMethod, invokeRuntime } from '../../helpers/runtime-call.js';
 
 /**
  * #1879 item 4: a function called from an expression must not change its argument (`partitionSelect`
@@ -33,24 +34,23 @@ describe('functions leave their arguments unchanged (#1879)', () => {
   it('M.map(sqrt) on a matrix in an expression passes the value to sqrt', () => {
     const scope: Record<string, unknown> = {};
     evaluate('M = [4, 9, 25]', scope, { unsafe: true });
-    expect((evaluate('M.map(sqrt)', scope) as unknown as { toArray(): unknown }).toArray()).toEqual(
-      [2, 3, 5]
-    );
+    expect(invokeMethod(evaluate('M.map(sqrt)', scope), 'toArray')).toEqual([2, 3, 5]);
   });
 });
 
 describe('kolmogorovSmirnov2Test terminates (#1874)', () => {
   it('rejects a nested array instead of looping', { timeout: 2000 }, () => {
     expect(() =>
-      kolmogorovSmirnov2Test(
+      invokeRuntime(
+        kolmogorovSmirnov2Test,
         [
           [4, 1],
           [1, 3],
-        ] as unknown as number[],
+        ],
         [1, 2]
       )
     ).toThrow(/kolmogorovSmirnov2Test: expects number data/);
-    expect(() => kolmogorovSmirnov2Test([1, 2], ['a', 'b'] as unknown as number[])).toThrow(
+    expect(() => invokeRuntime(kolmogorovSmirnov2Test, [1, 2], ['a', 'b'])).toThrow(
       /expects number data/
     );
   });

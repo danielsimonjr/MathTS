@@ -8,7 +8,7 @@ import * as stats from '../src/index.js';
  * suites; these tests assert the full surface is present and wired, and
  * spot-check a value through this package's entry point.
  */
-const s = stats as unknown as Record<string, unknown>;
+const s: Record<string, unknown> = Object.fromEntries(Object.entries(stats));
 
 describe('@danielsimonjr/mathts-statistics surface', () => {
   it('exposes descriptive statistics', () => {

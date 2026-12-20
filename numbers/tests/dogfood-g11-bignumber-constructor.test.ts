@@ -19,8 +19,7 @@ describe('@danielsimonjr/mathts-numbers BigNumber construction (#714)', () => {
   it('rejects a second argument instead of building an internal coefficient', () => {
     const x = new BigNumber(1);
     expect(x).toBeInstanceOf(BigNumber);
-    const Ctor = BigNumber as unknown as new (...args: unknown[]) => BigNumber;
-    expect(() => new Ctor(1, 2)).toThrow(TypeError);
+    expect(() => Reflect.construct(BigNumber, [1, 2])).toThrow(TypeError);
     const copy = new BigNumber(x);
     expect(copy).not.toBe(x);
     expect(copy.toString()).toBe('1');

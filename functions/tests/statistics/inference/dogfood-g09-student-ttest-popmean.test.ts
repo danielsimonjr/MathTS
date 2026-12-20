@@ -6,6 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { studentTTest, studentTTestPaired } from '../../../src/typed/hypothesis.js';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 
 const ABS = 1e-12;
 
@@ -25,8 +26,8 @@ describe('G09 #766 studentTTest popmean', () => {
 
   it('Float64Array sample honors popmean', () => {
     // The published parameter type is number[]; indexed access accepts a typed array at runtime.
-    const x = new Float64Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) as unknown as number[];
-    const result = studentTTest(x, 5.5);
+    const x = new Float64Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const result = invokeRuntime(studentTTest, x, 5.5) as ReturnType<typeof studentTTest>;
     expectAbs(result.statistic, 0);
     expectAbs(result.pValue, 1);
     expect(result.degreesOfFreedom).toBe(9);
@@ -92,9 +93,10 @@ describe('G09 #766 studentTTest popmean', () => {
     expectAbs(result.pValue, 0.021311641128756713);
     expectAbs(result.degreesOfFreedom, 4);
 
-    const typed = studentTTest(
-      new Float64Array([1, 2, 3]) as unknown as number[],
-      new Float64Array([4, 5, 6]) as unknown as number[]
+    const typed = invokeRuntime(
+      studentTTest,
+      new Float64Array([1, 2, 3]),
+      new Float64Array([4, 5, 6])
     );
     expect(typed).toEqual(result);
 

@@ -2,6 +2,7 @@
  * Issue #1045: the factory statistics functions accept typed arrays
  * the same way as plain arrays.
  */
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { adaptSparse } from '@danielsimonjr/mathts-matrix/internal';
@@ -57,8 +58,8 @@ describe('#1045 factory functions accept typed arrays', () => {
     expect(factory_median(t, 0)).toEqual(factory_median([3, 1, 2], 0));
     // `mad` and `mode` take no dimension: as in mathjs, the extra argument is one more value (#964).
     // The public types refuse these two calls, so they go through loosely typed handles.
-    const madOf = factory_mad as unknown as (...a: unknown[]) => unknown;
-    const modeOf = factory_mode as unknown as (...a: unknown[]) => unknown;
+    const madOf = (...a: unknown[]): unknown => invokeRuntime(factory_mad, ...a);
+    const modeOf = (...a: unknown[]): unknown => invokeRuntime(factory_mode, ...a);
     expect(madOf(t, 1)).toEqual(madOf([3, 1, 2], 1));
     expect(modeOf(new Float64Array([1, 1, 2]), 1)).toEqual(modeOf([1, 1, 2], 1));
   });

@@ -1,12 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import * as functions from '../../../src/index.js';
+import { runtimeExport } from '../../helpers/runtime-call.js';
 
 type Sf2 = (x: number, df: number) => number;
 type Sf3 = (x: number, d1: number, d2: number) => number;
-const api = functions as unknown as {
-  chiSquaredSF: Sf2;
-  fSF: Sf3;
-  mcnemar: (t: number[][], o?: { correction?: boolean }) => { chi2: number; pValue: number };
+const api = {
+  chiSquaredSF: runtimeExport(functions, 'chiSquaredSF') as Sf2,
+  fSF: runtimeExport(functions, 'fSF') as Sf3,
+  mcnemar: runtimeExport(functions, 'mcnemar') as (
+    t: number[][],
+    o?: { correction?: boolean }
+  ) => { chi2: number; pValue: number },
 };
 
 function rel(actual: number, expected: number): number {

@@ -1,0 +1,3 @@
+### Changed
+
+- Removed the last forced casts in `compat/src` (the foreign-fraction read in `compatDecimalResult`, the instance-precision getter lookup, and the gamma/lgamma dispatcher return types) and in the remaining `functions`, `numbers`, and `statistics` tests, and ratcheted `tools/test/cast-budget.json` down to the live counts (Refs #2691). Deliberate calls outside the declared overloads go through the typed `invokeRuntime`, `invokeMethod`, and `runtimeExport` test helpers, and the compat gamma/lgamma dispatchers now declare the typed-function result they actually return instead of the factory-substrate `TypedFunction` type.

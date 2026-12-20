@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { cov } from '@danielsimonjr/mathts-functions';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 
 // Oracle: NumPy 2.3.4. np.cov([1, 2, 3, 4]) = 1.6666666666666665 (one variable, ddof=1).
@@ -55,7 +56,7 @@ describe('cov of a 1-D array (#980)', () => {
       [3, 5],
       [5, 7],
     ];
-    const c = cov(typed as unknown as number[][]) as number[][];
+    const c = invokeRuntime(cov, typed) as number[][];
     expect(Array.isArray(c[0])).toBe(true);
     expect(c).toEqual(cov(plain));
   });

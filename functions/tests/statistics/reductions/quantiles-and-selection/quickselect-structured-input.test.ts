@@ -79,16 +79,16 @@ function metered(a: Float64Array, cap: number): Float64Array {
     get(target, prop) {
       if (isIndex(prop)) {
         if (++ops > cap) throw new Error(`work budget of ${cap} element operations exceeded`);
-        return (target as unknown as Record<string | symbol, number>)[prop];
+        return Reflect.get(target, prop) as number;
       }
-      const value = (target as unknown as Record<string | symbol, unknown>)[prop];
+      const value: unknown = Reflect.get(target, prop);
       return typeof value === 'function' ? value.bind(target) : value;
     },
     set(target, prop, value) {
       if (isIndex(prop) && ++ops > cap) {
         throw new Error(`work budget of ${cap} element operations exceeded`);
       }
-      (target as unknown as Record<string | symbol, unknown>)[prop] = value;
+      Reflect.set(target, prop, value);
       return true;
     },
   });

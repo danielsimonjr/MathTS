@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { invokeMethod, invokeRuntime } from '../../helpers/runtime-call.js';
 import type { SolveODESolution } from '@danielsimonjr/mathts-functions';
 import {
   mod,
@@ -162,19 +163,19 @@ describe('#899 — Distribution.sample(n)', () => {
   });
 
   it('sample(5) returns a Float64Array of length 5 (not one number)', () => {
-    const out = normalDist(0, 1).sample(5) as unknown as Float64Array;
+    const out = normalDist(0, 1).sample(5);
     expect(out).toBeInstanceOf(Float64Array);
     expect(out.length).toBe(5);
   });
 
   it('sample(1) returns a length-1 Float64Array, so the shape never depends on n', () => {
-    const out = normalDist(0, 1).sample(1) as unknown as Float64Array;
+    const out = normalDist(0, 1).sample(1);
     expect(out).toBeInstanceOf(Float64Array);
     expect(out.length).toBe(1);
   });
 
   it('sample(0) returns an empty Float64Array', () => {
-    const out = normalDist(0, 1).sample(0) as unknown as Float64Array;
+    const out = normalDist(0, 1).sample(0);
     expect(out.length).toBe(0);
   });
 
@@ -207,9 +208,9 @@ describe('#899 — Distribution.sample(n)', () => {
   });
 
   it('a second argument throws TypeError instead of being ignored', () => {
-    const d = normalDist(0, 1) as unknown as { sample: (n?: number, o?: unknown) => unknown };
-    expect(() => d.sample(5, { seed: 1 })).toThrow(TypeError);
-    expect(() => d.sample(5, { seed: 1 })).toThrow(/sampleN/);
+    const d = normalDist(0, 1);
+    expect(() => invokeMethod(d, 'sample', 5, { seed: 1 })).toThrow(TypeError);
+    expect(() => invokeMethod(d, 'sample', 5, { seed: 1 })).toThrow(/sampleN/);
   });
 
   it('every distribution factory returns n values from sample(n)', () => {
@@ -466,21 +467,19 @@ describe('#923 — mod(x, 0) returns x (mathjs rule), on every path', () => {
 
 describe('#923 — the public mod applies the rule to each element of an array or a matrix', () => {
   type Modulo = (a: unknown, b: unknown) => unknown;
-  const publicMod = mod as unknown as Modulo;
-  const factoryModulo = factory_mod as unknown as Modulo;
+  const publicMod: Modulo = (...args) => invokeRuntime(mod, ...args);
+  const factoryModulo: Modulo = (...args) => invokeRuntime(factory_mod, ...args);
   const toArray = (m: unknown): unknown => (m as { toArray(): unknown }).toArray();
 
   it('mod([10, 20], 0) returns [10, 20] on the public and the factory function', () => {
     expect(publicMod([10, 20], 0)).toEqual([10, 20]);
     expect(factoryModulo([10, 20], 0)).toEqual([10, 20]);
     // #1860: a matrix literal follows config.matrix: a matrix under the default 'Matrix'.
-    expect((evaluate('mod([10, 20], 0)') as unknown as { toArray(): unknown }).toArray()).toEqual([
-      10, 20,
-    ]);
+    expect(invokeMethod(evaluate('mod([10, 20], 0)'), 'toArray')).toEqual([10, 20]);
     expect(runWithConfig({ matrix: 'Array' }, () => evaluate('mod([10, 20], 0)'))).toEqual([
       10, 20,
     ]);
-    expect((arithmeticMod as unknown as Modulo)([10, 20], 0)).toEqual([10, 20]);
+    expect(invokeRuntime(arithmeticMod, [10, 20], 0)).toEqual([10, 20]);
   });
 
   it('takes an array and a scalar in either order, and two arrays of the same shape', () => {

@@ -1,3 +1,4 @@
+import { invokeRuntime } from '../../../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { evaluate, matrix, mean, median, parse, std, variance } from '../../../../src/index.js';
@@ -49,7 +50,7 @@ describe('native matrix dimension reductions', () => {
 
   it('keeps existing sparse expression representation without options', () => {
     const input = matrix(values, 'sparse');
-    const result = evaluate('mean(a, 1)', { a: input }) as unknown as {
+    const result = invokeRuntime(evaluate, 'mean(a, 1)', { a: input }) as {
       size(): number[];
       toArray(): unknown[];
     };
@@ -79,7 +80,10 @@ describe('native matrix dimension reductions', () => {
 
   it('retains callable transform metadata', () => {
     for (const name of ['mean', 'variance', 'std']) {
-      const fn = evaluate(name) as unknown as { name: string; signatures: Record<string, unknown> };
+      const fn = invokeRuntime(evaluate, name) as {
+        name: string;
+        signatures: Record<string, unknown>;
+      };
       expect(fn.name).toBe(name);
       expect(Object.keys(fn.signatures).length).toBeGreaterThan(0);
     }

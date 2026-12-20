@@ -37,7 +37,8 @@ describe.each(Object.entries(RUNNERS))('%s validates the bootstrap count (#1154)
   );
 
   it('rejects a string with a TypeError', async () => {
-    const opts = { bootstrap: '3' as unknown as number };
+    const opts: BootstrapOptions = {};
+    Reflect.set(opts, 'bootstrap', '3');
     await expect(run(opts)).rejects.toThrow(TypeError);
     await expect(run(opts)).rejects.toThrow(notInteger);
   });
