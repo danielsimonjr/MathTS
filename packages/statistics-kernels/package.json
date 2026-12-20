@@ -43,6 +43,7 @@
   "dependencies": {
     "@danielsimonjr/mathts-arithmetic": "^0.2.4",
     "@danielsimonjr/mathts-core": "^0.30.3",
+    "@danielsimonjr/mathts-geometry": "^0.1.0",
     "@danielsimonjr/mathts-matrix": "^0.13.1"
   },
   "devDependencies": {

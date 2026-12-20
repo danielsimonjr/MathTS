@@ -5,3 +5,4 @@
 ### Added
 
 - Branch tests for the statistics kernels, run together with the functions statistics suite so coverage measures the kernel source. `statistics-kernels` gets a line-coverage floor of 99 in `tools/test/coverage-floors.json`.
+- The statistics kernels import `unaryVectorTransform` from `@danielsimonjr/mathts-geometry/internal`, which owns the vector transforms after #2845. The copy that the statistics branch had added at `matrix/src/vector-transform.ts` is removed, so there is one definition.

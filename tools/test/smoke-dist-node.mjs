@@ -68,6 +68,7 @@ const CHECKS = {
     assert(typeof m.createMean === 'function', 'createMean is a function');
     assert(m.describe([1, 2, 3, 4]).mean === 2.5, 'describe([1,2,3,4]).mean === 2.5');
   },
+  geometry: (m) => assert(m.distance2D([0, 0], [3, 4]) === 5, 'distance2D'),
   statistics: (m) => assert(m.mean([1, 2, 3, 4]) === 2.5, 'mean([1,2,3,4]) === 2.5'),
   signal: (m) => {
     const out = m.convolve([1, 1], [1, 1]);

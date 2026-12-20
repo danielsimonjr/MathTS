@@ -127,9 +127,12 @@ export { typedComplex } from './complex.js';
 export {
   setCartesian,
   setDifference,
+  setDisjoint,
   setDistinct,
+  setEqual,
   setIntersect,
   setIsSubset,
+  setIsSuperset,
   setMultiplicity,
   setPowerset,
   setSize,

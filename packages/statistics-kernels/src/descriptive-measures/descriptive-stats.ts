@@ -14,7 +14,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  *   - `kurtosis` returns excess kurtosis (SciPy `fisher=true`) by default.
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
-import { unaryVectorTransform } from '@danielsimonjr/mathts-matrix/internal';
+import { unaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
 import { rankdata } from './moments.js';
 import {
   hasNaN,

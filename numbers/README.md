@@ -5,7 +5,7 @@ Standalone numeric types for [MathTS](https://github.com/danielsimonjr/mathts):
 
 A focused entry point over the numeric types in
 [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core).
-The implementation is re-exported, not duplicated.
+The package root re-exports the core types. The internal entry point provides decimal power and trigonometric kernels.
 
 ## Install
 

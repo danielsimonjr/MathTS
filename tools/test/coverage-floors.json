@@ -65,6 +65,10 @@
       "runner": "bun",
       "floor": 99
     },
+    "geometry": {
+      "runner": "bun",
+      "floor": 44
+    },
     "statistics": {
       "runner": "bun",
       "floor": 99

@@ -13,7 +13,7 @@ import {
 import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
-import { unaryVectorTransform, type OutputMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import { unaryVectorTransform, type OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
 
 type Vec = readonly number[] | Float64Array;
 const mean = (x: number[]): number => _mean(x) as number;
