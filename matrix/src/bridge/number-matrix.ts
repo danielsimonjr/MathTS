@@ -134,14 +134,9 @@ export function hasNaN(a: ArrayLike<number>): boolean {
   return false;
 }
 
-/** Check one coordinate without coercing strings or boxed numeric types. */
-function numberEntry(name: string, value: unknown, index: number): number {
-  if (typeof value !== 'number') {
-    throw new TypeError(
-      `${name}: expects number data, got a ${typeNameOf(value)} at index ${index}`
-    );
-  }
-  return value;
+/** Recognize native and boxed matrices before reading vector entries. */
+function isVectorMatrix(input: ArrayLike<unknown> | VectorMatrix): input is VectorMatrix {
+  return isNativeMatrix(input) || isMatrix(input);
 }
 
 /**
@@ -155,7 +150,7 @@ function numberEntry(name: string, value: unknown, index: number): number {
  * @throws A `TypeError` when `x` is not a vector or an element is not a number.
  */
 export function numberVector(name: string, x: ArrayLike<unknown> | VectorMatrix): number[] {
-  if (isNativeMatrix(x) || isMatrix(x)) x = vectorMatrixEntries(name, x as VectorMatrix);
+  if (isVectorMatrix(x)) x = vectorMatrixEntries(name, x);
   // `Array.from(5)` and `Array.from('')` are `[]`, so a number or an empty string would read as
   // an empty vector and give a silent wrong value (#1083).
   if (!isVectorInput(x)) {
@@ -169,7 +164,11 @@ export function numberVector(name: string, x: ArrayLike<unknown> | VectorMatrix)
   const src: ArrayLike<unknown> = Array.isArray(x) ? x : Array.from(x);
   const out = new Array<number>(src.length);
   for (let i = 0; i < src.length; i++) {
-    out[i] = numberEntry(name, src[i], i);
+    const v = src[i];
+    if (typeof v !== 'number') {
+      throw new TypeError(`${name}: expects number data, got a ${typeNameOf(v)} at index ${i}`);
+    }
+    out[i] = v;
   }
   return out;
 }
@@ -180,13 +179,10 @@ export type VectorMatrix = Extract<DecompositionMatrixInput, { toArray(): unknow
 /** A coordinate vector as an array, a boxed vector or a single row or column matrix. */
 export type ScientificVector = number[] | VectorMatrix;
 
-/** Check numeric coordinates without copying an ordinary array of numbers. */
+/** Convert matrices to coordinates. Callers handle all other inputs. */
 export function vectorCoordinates(name: string, input: ScientificVector): number[] {
-  if (Array.isArray(input)) {
-    for (let i = 0; i < input.length; i++) numberEntry(name, input[i], i);
-    return input;
-  }
-  return numberVector(name, input);
+  if (Array.isArray(input) || !isVectorMatrix(input)) return input;
+  return numberVector(name, vectorMatrixEntries(name, input));
 }
 
 /** Read a matrix vector, preserving its entries for the numerical rule of its caller. */

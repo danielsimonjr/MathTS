@@ -1,5 +1,9 @@
 import { euclidSnap } from '@danielsimonjr/mathts-arithmetic/internal';
-import { type ScientificVector, vectorCoordinates } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  numberVector,
+  type ScientificVector,
+  vectorCoordinates,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   binaryVectorTransform,
   optionalVectorTransform,
@@ -427,7 +431,7 @@ function lcmCoefficients(a: number[], b: number[]): number[] {
 /** Validate both operands before selecting the quotient or remainder. */
 function divisionTransform(name: string, part: 0 | 1) {
   return binaryVectorTransform(name, (a: number[], b: number[]) => {
-    const result = polyDivMod(vectorCoordinates(name, a), vectorCoordinates(name, b))[part];
+    const result = polyDivMod(numberVector(name, a), numberVector(name, b))[part];
     return result.length === 0 ? [0] : result;
   });
 }
@@ -470,7 +474,7 @@ export const polynomialRemainder = /* @__PURE__ */ divisionTransform('polynomial
  * ```
  */
 export function degree(coeffs: ScientificVector): number {
-  const trimmed = trimPoly(vectorCoordinates('degree', coeffs));
+  const trimmed = trimPoly(numberVector('degree', coeffs));
   if (trimmed.length === 1 && trimmed[0] === 0) return 0;
   return trimmed.length - 1;
 }
@@ -483,7 +487,7 @@ export function degree(coeffs: ScientificVector): number {
  */
 export const coefficientList = /* @__PURE__ */ unaryVectorTransform(
   'coefficientList',
-  (coeffs: number[]) => trimPoly(vectorCoordinates('coefficientList', coeffs))
+  (coeffs: number[]) => trimPoly(numberVector('coefficientList', coeffs))
 );
 
 /**
@@ -496,7 +500,7 @@ export const coefficientList = /* @__PURE__ */ unaryVectorTransform(
  * @returns Discriminant value
  */
 export function discriminant(coeffs: ScientificVector): f64 {
-  const t = trimPoly(vectorCoordinates('discriminant', coeffs));
+  const t = trimPoly(numberVector('discriminant', coeffs));
   const deg = t.length - 1;
 
   if (deg < 1) {
@@ -543,8 +547,8 @@ export function discriminant(coeffs: ScientificVector): f64 {
  * @returns Resultant value
  */
 export function resultant(p: ScientificVector, q: ScientificVector): f64 {
-  const pt = trimPoly(vectorCoordinates('resultant', p));
-  const qt = trimPoly(vectorCoordinates('resultant', q));
+  const pt = trimPoly(numberVector('resultant', p));
+  const qt = trimPoly(numberVector('resultant', q));
   const m = pt.length - 1;
   const n = qt.length - 1;
 
