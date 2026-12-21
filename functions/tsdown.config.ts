@@ -3,16 +3,7 @@ import { resolve, dirname } from 'node:path';
 import MagicString, { Bundle } from 'magic-string';
 import { defineConfig } from 'tsdown';
 
-const options = {
-  format: 'esm',
-  fixedExtension: false,
-  dts: false,
-  outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
-  sourcemap: true,
-} as const;
-
-const implementation = defineConfig({
-  ...options,
+export default defineConfig({
   // Separate chunks move the namespace initializer past activation and change
   // shared bindings. Present one module to the bundler and map each source.
   plugins: [
@@ -82,23 +73,18 @@ const implementation = defineConfig({
   entry: {
     index: 'src/index.ts',
     'subpath-evaluate': 'src/subpath-evaluate.ts',
+    dot: 'src/matrix-functions/dot-traversal.ts',
     'factories/internal': 'src/factories/internal.ts',
     'matrix/kron-arrays': 'src/matrix-functions/kron-arrays.ts',
+    'statistics/ordered-reductions': 'src/statistics/ordered-reductions.ts',
     'scalar-batch-parallel': 'src/scalar/scalar-batch-parallel.ts',
     'scalar-batch.worker': 'src/scalar/scalar-batch.worker.ts',
   },
-  // Strip output whitespace while preserving names and expressions for worker serialization.
-  minify: { compress: false, mangle: false, codegen: { removeWhitespace: true } },
+  format: 'esm',
+  fixedExtension: false,
+  dts: false,
+  // Source maps already identify each file. Omit region banners without rewriting worker kernels.
+  inputOptions: { experimental: { attachDebugInfo: 'none' } },
+  outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
+  sourcemap: true,
 });
-
-// Keep direct re-exports intact. Minification emits each name twice as an import and an export.
-export default defineConfig([
-  implementation,
-  {
-    ...options,
-    entry: {
-      dot: 'src/matrix-functions/dot-traversal.ts',
-      'statistics/ordered-reductions': 'src/statistics/ordered-reductions.ts',
-    },
-  },
-]);

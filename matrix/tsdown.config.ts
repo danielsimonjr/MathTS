@@ -6,6 +6,12 @@ const options = {
   format: 'esm',
   fixedExtension: false,
   dts: false,
+  // The internal entry loads both bundles. Compress expressions but keep names and formatted ESM.
+  minify: {
+    compress: { target: 'es2022', keepNames: { function: true, class: true } },
+    mangle: false,
+    codegen: { removeWhitespace: false, legalComments: 'inline' },
+  },
   outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
   sourcemap: true,
 } as const;
@@ -24,11 +30,5 @@ function importsPublicEntry(id: string, parentId: string | undefined, isResolved
 
 export default defineConfig([
   { ...options, entry: ['src/index.ts', 'src/sparse-elementwise-binary.ts'] },
-  {
-    ...options,
-    // Strip output whitespace while preserving names and expressions.
-    minify: { compress: false, mangle: false, codegen: { removeWhitespace: true } },
-    entry: ['src/internal.ts'],
-    deps: { neverBundle: importsPublicEntry },
-  },
+  { ...options, entry: ['src/internal.ts'], deps: { neverBundle: importsPublicEntry } },
 ]);
