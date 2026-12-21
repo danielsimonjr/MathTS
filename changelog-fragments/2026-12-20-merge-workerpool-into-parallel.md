@@ -1,3 +1,0 @@
-### Changed
-
-- **Merged `@danielsimonjr/mathts-workerpool` into `@danielsimonjr/mathts-parallel`:** the low-level worker pool (`MathWorkerPool`, transfer helpers, capability probes, numeric kernels, worker script and browser builds) moved from `packages/workerpool/` to `parallel/src/workerpool/`. `@danielsimonjr/mathts-parallel` now re-exports every public name of the former package (its `ParallelResult`, which adds `workersUsed`, is published as `WorkerParallelResult`, because parallel's own `ParallelResult` keeps that name), adds the `./worker` subpath and the `browser` export conditions, and depends on the `workerpool` fork directly. `packages/workerpool/` and the `@danielsimonjr/mathts-workerpool` workspace package are removed.

@@ -1,5 +1,14 @@
 # @danielsimonjr/mathts-evaluator
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-expression@0.15.1
+
 ## 0.3.0
 
 ### Minor Changes

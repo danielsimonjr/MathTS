@@ -1,5 +1,17 @@
 # @danielsimonjr/mathts-parallel
 
+## 0.13.0
+
+### Minor Changes
+
+- c833fdf: Merge `@danielsimonjr/mathts-workerpool` into `@danielsimonjr/mathts-parallel`. The low-level worker pool now lives in `parallel/src/workerpool/`, and `@danielsimonjr/mathts-parallel` exports every public name of the former package (its `ParallelResult` as `WorkerParallelResult`) plus its `./worker` subpath and `browser` export conditions. The `@danielsimonjr/mathts-workerpool` package is removed from the workspace.
+
+### Patch Changes
+
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+  - @danielsimonjr/mathts-core@0.32.0
+
 ## 0.12.3
 
 ### Patch Changes

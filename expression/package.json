@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-expression",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Expression parser and evaluator for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -51,7 +51,7 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.31.0"
+    "@danielsimonjr/mathts-core": "^0.32.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

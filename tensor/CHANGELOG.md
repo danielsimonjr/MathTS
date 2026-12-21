@@ -1,5 +1,18 @@
 # @danielsimonjr/mathts-tensor
 
+## 0.5.5
+
+### Patch Changes
+
+- Updated dependencies [168eddb]
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+- Updated dependencies [be27f48]
+- Updated dependencies [c67bc98]
+- Updated dependencies [50d2ca4]
+  - @danielsimonjr/mathts-matrix@0.15.0
+  - @danielsimonjr/mathts-core@0.32.0
+
 ## 0.5.4
 
 ### Patch Changes

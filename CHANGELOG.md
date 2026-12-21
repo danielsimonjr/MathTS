@@ -7,6 +7,102 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Unit support in numeric routines and clear dimension errors (#1603):**
+  - Added strip/re-attach Unit support to `linearInterp`, `cubicSpline` (and its returned interpolant), `romberg`, `quad`, `nintegrate`, `findRoot`, `curvefit`, and `norm`, converting inputs to the unit of the first element, returning quantities with the proper derived units (and plain numbers when dimensions cancel), and throwing clear `TypeError` / `DimensionError` messages on mixed Unit/number inputs, incompatible dimensions, valueless units, or inconsistent callback returns instead of string-concatenating (`"0 mNaN"`), returning silent `NaN`, or reporting `"infinite limits are not supported"`.
+  - Added dimensionless-Unit checking to native `log` (and `log10`/`log2`/`log1p`) so `evaluate('log(5 m)')` throws `DimensionError: Unit in function log must be dimensionless` while preserving mathjs 15.3.0 parity messages in `@danielsimonjr/mathts-compat`.
+
+### Fixed
+
+- `pad` (tensor): unknown modes no longer silently fall through to `reflect` and now throw; added NumPy-compatible `'wrap'` and `'symmetric'` modes (pad widths may exceed the axis size); non-constant modes on a zero-size axis now throw instead of returning garbage (#1602)
+
+### Fixed
+
+- **Statistics parity bugs (#1593):** the exact tie-free Kendall p-value no longer subtracts already-updated recurrence cells; `kolmogorovSmirnovTest` returns the exact two-sided Kolmogorov p-value; `multipleTest`/`multipleComparison` support the `'by'` (Benjamini-Yekutieli) correction and throw a `TypeError` for unknown methods; `glm` supports the `'binomial'` (logit) and `'normal'` (identity) families and throws a `TypeError` for unknown families or links; and `cov` throws a `TypeError` for a `ddof` that is not a non-negative integer.
+
+### Changed
+
+- Move probability, distributions, inference and regression into `@danielsimonjr/mathts-statistics` and remove its functions peer dependency. The functions package keeps the same exports. Both packages share numeric kernels from `@danielsimonjr/mathts-core/special` (#2898).
+- Preserve readable imports in the matrix, geometry and functions builds. The matrix internal entry imports both matrix classes from the public entry (#2898).
+- Preserve the empty vector when `concat` joins native 0 × 0 matrices (#1337).
+
+### Fixed
+
+- **Distribution quantile tails and chi-square sampling (#1592):**
+  - `chiSquaredDist`, `gammaDist`, `betaDist`, `fisherFDist` and `studentTDist` quantiles now use a shared bracketed inversion (`invertContinuousQuantile`) that expands its bracket outward, compares in the smaller tail and stops only at double-precision resolution. This fixes lower-tail chi-square quantiles (Newton diverged from `x = k`), gamma lower tails (absolute 1e-12 width), beta tails (Newton clamped to `[1e-15, 1 - 1e-15]`), and F and t tails (fixed ±1000 brackets).
+  - `chiSquaredDist(k).quantile` uses the `Gamma(k/2, scale 2)` identity.
+  - `chiSquaredDist(k).sample()` and `sampleN` draw `Gamma(k/2, scale 2)` instead of summing `ceil(k)` squared standard normals, so non-integer `k` now has mean `k`. Seeded chi-square `sampleN` streams change.
+
+### Fixed
+
+- **Special functions (#1596):**
+  - `fresnelC` and `fresnelS` integrate the tail on a deformed contour for |x| > 2.5, so `fresnelS(10)`, `fresnelC(5)` and `fresnelS(5)` match mpmath instead of diverging or losing digits to cancellation.
+  - `sinIntegral` and `cosIntegral` use the contour tail for |x| > 8, fixing `sinIntegral(60)`, `sinIntegral(100)` and `cosIntegral(30)`; both return their limits at +/-Infinity.
+  - `gamma` is finite up to 171.624 (for example `gamma(171.5)` and `gamma(171.6)`) and returns Infinity only beyond the double-precision overflow point, by splitting the Stirling power.
+  - `ellipticF`, `ellipticEIncomplete` and the incomplete `Pi` reduce amplitudes outside [-pi/2, pi/2] by quasi-periodicity, so `ellipticF(3, 0.5)` is about 3.5663. The Carlson RC/RF/RD/RJ forms iterate to 1e-16, which brings `carlsonRD`, `carlsonRJ` and `ellipticEIncomplete` to full double precision. The JavaScript and AssemblyScript kernels match.
+  - `hyp2f1` applies the Pfaff transformation for z < -0.5 and the z -> 1 - z connection formulas (including the logarithmic case) for z > 0.5, so `hyp2f1(1.5, 2.5, 4, 0.99)` is about 14.5204.
+  - `airyAi` and `airyBi` sum the power series in double-double precision for |x| <= 10, removing the cancellation error near x = 5, and `erfcx` evaluates its asymptotic tail as a continued fraction.
+
+### Fixed
+
+- **Signal parity bugs (#1595):** `dst` is now the orthonormal DST-II; `findPeaks` reports flat plateau maxima at their middle sample; IIR designs (`butter` and friends) accept the `highpass`/`lowpass` aliases and throw a `TypeError` for unknown `btype` names instead of producing NaN coefficients; `firls` uses closed-form band integrals; `firwinBandpass` scales the gain at the passband centre to 1; and `zpk2sos` accepts plain `{ re, im }` roots.
+
+### Fixed
+
+- **FFT-family size and mode arguments (#1594):**
+  - `fft2d` no longer zero-pads non-power-of-two inputs to the next power of two; the spectrum has the shape of the input, as `numpy.fft.fft2` and MATLAB `fft2`.
+  - `convolve(a, b, mode)` and `correlate(a, b, mode)` accept `'full'` (default), `'same'` and `'valid'`, sliced relative to the longer input as NumPy does, and throw a TypeError for another mode.
+  - `rfft(x, n)` zero-pads or crops the last axis to `n`; `irfft(spec, n?)` defaults `n` to `2 * (m - 1)`; both validate `n`.
+  - `sinc` accepts arrays, nested arrays, typed arrays and matrices and maps element-wise, keeping the shape.
+
+### Fixed
+
+- **`searchScalars` / `runScalarSearch` can be stopped by a timer or an `AbortSignal.timeout` (#1600):** the generation loop only awaited microtasks, so no timer callback ran and the signal never fired during a CPU-bound search. It now yields to the macrotask queue (at most once per 10 ms of work) so the signal is seen and the run ends with `stopReason: 'cancelled'`. New option `maxWallClockMs` (finite number > 0) stops the run between generations with the new `stopReason: 'time-limit'`; an owned worker pool is still terminated. Results are bit-identical when neither the option nor a signal is given.
+- **`'huber'` loss is the standard Huber loss (#1600):** it was exactly 2x LossFunctions.jl `HuberLoss`. It is now `a²/2` for `|a| <= d` and `d·(|a| − d/2)` above, in the search ranker, the fitter loss and the BFGS gradient. New option `huberDelta` (finite number > 0, default 1) on `searchScalars`/`runScalarSearch`, and on `fitScalarParameters`. Reported Huber losses are half of what they were (argmin unchanged), so thresholds compared with them (`earlyStop.loss`, `bestLossFactor`) with `loss: 'huber'` move accordingly.
+- **`runScalarSearch` rejects unknown options (#1600):** an option key it does not know (`timeoutInSeconds`, `denoise`) now throws a `RangeError` naming every unknown key instead of being ignored. The shared `_onlyKeys` helper moved to `functions/src/shared/only-keys.ts` (it now names all unknown keys, not just the first).
+
+### Fixed
+
+- **Numeric/array correctness (#1599):**
+  - `pchip` uses the Fritsch-Carlson three-point end slopes shared with `pchipInterp`, matching SciPy `PchipInterpolator`.
+  - Native `sort` orders numeric arrays and matrices with NaN last for `'asc'` and `'desc'`, as NumPy does. User comparators, `'natural'` order and non-numeric data are unchanged, and `@danielsimonjr/mathts-compat` keeps mathjs 15.3.0 ordering.
+  - `polyval(coeffs, x)` maps arrays, nested arrays, typed arrays and matrices element-wise and keeps their shape; a length-1 array now returns a length-1 array instead of a scalar.
+  - `continuedFraction` treats a remainder within `1e-10` relative of a nonzero integer as that integer, so `continuedFraction(3.245)` returns `[3, 4, 12, 4]`.
+  - `minimizeConstrained` returns the best finite point seen instead of NaN on infeasible problems, and `ConstrainedResult` gains `status`: `'optimal'`, `'infeasible'` or `'max-iterations'`.
+
+### Changed
+
+- **Breaking change (#2005).** Numeric results of `concat`, `kron`, `diff`, `gcd` and `nthRoot` preserve native matrix storage. Row correlations from `corr` use a native dense vector. For nonempty native matrices, `lyap`, `sqrtm`, `sylvester` and `pow` return native dense matrices. Replace boxed `size()` with dense `shape` or sparse `rows` and `cols`. Replace boxed `valueOf()` with `toArray()`. Use `toFlatArray()` for vectors. The boolean masks from `isPrime` and `equalText` stay boxed.
+
+### Changed
+
+- **Merged `@danielsimonjr/mathts-workerpool` into `@danielsimonjr/mathts-parallel`:** the low-level worker pool (`MathWorkerPool`, transfer helpers, capability probes, numeric kernels, worker script and browser builds) moved from `packages/workerpool/` to `parallel/src/workerpool/`. `@danielsimonjr/mathts-parallel` now re-exports every public name of the former package (its `ParallelResult`, which adds `workersUsed`, is published as `WorkerParallelResult`, because parallel's own `ParallelResult` keeps that name), adds the `./worker` subpath and the `browser` export conditions, and depends on the `workerpool` fork directly. `packages/workerpool/` and the `@danielsimonjr/mathts-workerpool` workspace package are removed.
+
+### Changed
+
+- **Merged `@danielsimonjr/mathts-statistics-kernels` into `@danielsimonjr/mathts-statistics`:** the native statistics kernels moved from `packages/statistics-kernels/src/` to `statistics/src/`, and their tests moved to `statistics/tests/native/`. `@danielsimonjr/mathts-statistics` exports them from the new `./kernels` subpath (`dist/native.js`), which `@danielsimonjr/mathts-functions` imports instead of the removed package. `@danielsimonjr/mathts-functions` is now a peer dependency of `@danielsimonjr/mathts-statistics`, so the two packages do not form a dependency cycle. The kernel suites still run under vitest and the facade suite under `bun test`; `tools/test/statistics-coverage.mjs` merges both coverage reports for the 99% statistics floor. `packages/statistics-kernels/` and the `@danielsimonjr/mathts-statistics-kernels` workspace package are removed, and the docs describe 25 public packages.
+
+### Fixed
+
+- **Linear-algebra parity bugs (#1601):** `jordanForm` builds correct generalized-eigenvector chains for defective matrices; `funm` accepts scalar callbacks that take or return plain numbers; `matrixRank` uses NumPy's relative default tolerance; `eigsh` grows the Lanczos basis until the selected Ritz pairs meet the residual tolerance; and `solveBanded` uses partial pivoting.
+
+### Added
+
+- **WebGL2 GPU backend (#2880):** `@danielsimonjr/mathts-gpu/webgl` adds a WebGL2 render-to-texture GPGPU backend (GLSL ES 3.00 kernels on `R32F`/`RG32F` textures) with capability detection, pooled float textures, context-loss handling and disposal. It covers the matrix GPU ops (`add`, `subtract`, element-wise multiply/divide, `scale`, `transpose`, `matmul`), the functions fused element-wise chains and `sum`/`max`/`min` reductions, and the Stockham FFT. `resolveGpuBackend()` implements the `WebGPU -> WebGL2 -> CPU` chain, and `setGpuBackendPreference()` forces a tier. Matrix `GPUBackend`/`GPUMatrixBackend` and the functions GPU dispatchers now fall back to WebGL2 when WebGPU is unavailable. The fallback takes part in matrix and functions dispatch once `@danielsimonjr/mathts-gpu/webgl` has been imported (it registers itself on `globalThis`); without that import, dispatch stays WebGPU then CPU. Refs #2881, #2882, #2883, #2884.
+
+### Fixed
+
+- `casSimplify` preserves signs in grouped expressions. Both `casSimplify` and `fullSimplify` preserve decimal literals. `collect` keeps symbolic coefficients (#1597).
+- Polynomial coefficient helpers reject strings and nonnumeric entries. Other vector functions retain their input handling (#1597).
+- `combine` requires two string arguments (#1597).
+- `zTransform` computes polynomial, geometric, sine and cosine transforms. Unsupported sequences raise a `RangeError` (#1597).
+
+### Fixed
+
+- **CAS calculus (#1598)**. `series` preserves poles, fractional powers and rational coefficients. `limit` checks jumps and common forms at infinity. The numerical fallback reuses sample magnitudes to keep the browser bundle within budget. `solve` includes complex roots above degree three.
+- **Integration (#1598)**. `integrate` uses the symbolic integrator and adaptive quadrature. `quad` and `nintegrate` accept infinite bounds. Both functions raise a `RangeError` for non-finite estimates on infinite intervals. Divergent definite integrals such as `1/x` on [0, 1] raise a `RangeError`.
+
 ### Changed
 
 - Recorded patch changesets for `@danielsimonjr/mathts-workerpool` and `@danielsimonjr/mathts-gpu`, whose sources changed after `0.6.0` and `0.4.1` without a version bump (#1806).

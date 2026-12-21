@@ -1,5 +1,23 @@
 # @danielsimonjr/mathts-geometry
 
+## 0.2.1
+
+### Patch Changes
+
+- 525734a: Expose numerical kernels at `@danielsimonjr/mathts-core/special`. Statistics now owns distributions, probability, inference and regression. Functions re-exports the same APIs. Statistics no longer requires functions as a peer.
+- 50d2ca4: Units fed to numeric routines (linearInterp, cubicSpline, romberg, quad, nintegrate, findRoot, curvefit, norm) now work with Unit inputs and return quantities with the right units, and log of a dimensioned Unit throws a clear DimensionError (#1603).
+- Updated dependencies [168eddb]
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+- Updated dependencies [be27f48]
+- Updated dependencies [c67bc98]
+- Updated dependencies [c833fdf]
+- Updated dependencies [50d2ca4]
+  - @danielsimonjr/mathts-matrix@0.15.0
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-parallel@0.13.0
+  - @danielsimonjr/mathts-trigonometry@0.2.6
+
 ## 0.2.0
 
 ### Minor Changes

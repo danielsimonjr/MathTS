@@ -1,5 +1,28 @@
 # @danielsimonjr/mathts-matrix
 
+## 0.15.0
+
+### Minor Changes
+
+- 168eddb: Add a WebGL2 backend to `@danielsimonjr/mathts-gpu`, published as the new `@danielsimonjr/mathts-gpu/webgl` subpath. It runs GLSL ES 3.00 kernels on `R32F`/`RG32F` float textures and covers the matrix GPU ops, the functions fused element-wise chains and `sum`/`max`/`min` reductions, and the Stockham FFT. `resolveGpuBackend()` implements the `WebGPU -> WebGL2 -> CPU` chain, and `setGpuBackendPreference()` forces a tier. Matrix `GPUBackend`/`GPUMatrixBackend` and the functions GPU dispatchers fall back to WebGL2 when WebGPU is unavailable, once `@danielsimonjr/mathts-gpu/webgl` has been imported.
+- be27f48: Breaking change (#2005). A matrix-package operand now gives a native numeric matrix instead of a boxed result in `concat`, `kron`, `gcd`, `nthRoot`, `lyap`, `sqrtm`, `sylvester` and `pow`. Matrix results of `corr` and `diff` also use native storage. Use dense `shape` or sparse `rows` and `cols` in place of `size()`. Use `toArray()` in place of boxed `valueOf()`. The boolean masks from `isPrime` and `equalText` stay boxed.
+
+### Patch Changes
+
+- 525734a: Expose numerical kernels at `@danielsimonjr/mathts-core/special`. Statistics now owns distributions, probability, inference and regression. Functions re-exports the same APIs. Statistics no longer requires functions as a peer.
+- c67bc98: Preserve signs, decimal values and symbolic coefficients in CAS expressions.
+  Reject strings and nonnumeric entries in polynomial coefficients. Require two strings for `combine`.
+  Compute one-sided Z-transforms for polynomials, geometric products, sines and cosines.
+  Report unsupported sequences with a RangeError.
+- 50d2ca4: Units fed to numeric routines (linearInterp, cubicSpline, romberg, quad, nintegrate, findRoot, curvefit, norm) now work with Unit inputs and return quantities with the right units, and log of a dimensioned Unit throws a clear DimensionError (#1603).
+- Updated dependencies [168eddb]
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+- Updated dependencies [c833fdf]
+  - @danielsimonjr/mathts-gpu@0.5.0
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-parallel@0.13.0
+
 ## 0.14.0
 
 ### Minor Changes
