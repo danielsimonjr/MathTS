@@ -1,3 +1,4 @@
+import { median, quantileSeq, kldivergence } from '../dependencies.js';
 import {
   createSpaClass,
   factoryScope,
@@ -14,14 +15,10 @@ import {
   createCsSpsolve,
   createIntersect,
   createMean,
-  createMedian,
-  type PublicMedian,
   createVariance,
   registerExactReductions,
   exactReductions,
   createVarianceDdof,
-  createQuantileSeq,
-  createKldivergence,
   typedMultinomial,
   createFreqz,
   createSetCartesian,
@@ -115,9 +112,7 @@ factoryScope.intersect = intersect;
 
 export const factory_mean = activate(createMean);
 
-export const median = createMedian(
-  factoryScope as Parameters<typeof createMedian>[0]
-) as PublicMedian;
+export { median };
 factoryScope.median = median;
 
 export const factory_variance = activate(createVariance);
@@ -131,14 +126,10 @@ registerExactReductions({
   varianceDdof: createVarianceDdof(factoryScope as Parameters<typeof createVarianceDdof>[0]),
 });
 
-export const quantileSeq = createQuantileSeq(
-  factoryScope as Parameters<typeof createQuantileSeq>[0]
-);
+export { quantileSeq };
 factoryScope.quantileSeq = quantileSeq;
 
-export const kldivergence = createKldivergence(
-  factoryScope as Parameters<typeof createKldivergence>[0]
-);
+export { kldivergence };
 factoryScope.kldivergence = kldivergence;
 
 factoryScope.multinomial = typedMultinomial;

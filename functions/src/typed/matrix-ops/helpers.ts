@@ -1,4 +1,3 @@
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { matMul as denseMatMul } from '@danielsimonjr/mathts-matrix';
 
 type i32 = number;
@@ -23,11 +22,4 @@ export function multiplyRows(A: number[][], B: number[][]): number[][] {
   return denseMatMul(A, B);
 }
 
-/** Assert that A is square, return dimension n. */
-export function assertSquare(A: number[][], name: string): i32 {
-  const m = A.length;
-  if (m === 0) throw new Error(`${name}: empty matrix`);
-  const n = A[0].length;
-  if (m !== n) throw notSquareError(`${name}: matrix must be square (got ${m}x${n})`);
-  return n;
-}
+export { assertSquare } from '@danielsimonjr/mathts-matrix/internal';

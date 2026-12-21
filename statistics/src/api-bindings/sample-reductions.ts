@@ -1,0 +1,51 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import * as kernels from '../descriptive-measures/cumulative-and-log-domain.js';
+import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  matrixVector,
+  vectorResult,
+  type VectorSignatures,
+} from '@danielsimonjr/mathts-geometry/internal';
+
+type Samples = readonly number[] | Float64Array;
+type SampleInput = Samples | VectorMatrix;
+
+function scan(name: string, kernel: (samples: Samples) => number[]) {
+  function run(x: Samples): number[];
+  function run(x: VectorMatrix): ReturnType<typeof vectorResult>;
+  function run(x: SampleInput) {
+    return matrixVector(x) ? vectorResult(x, kernel(vectorCoordinates(name, x))) : kernel(x);
+  }
+  return mathTyped<VectorSignatures>(name, { any: run }) as typeof run;
+}
+
+const cumulativeProduct = scan('cumprod', kernels.cumprod);
+const cumulativeMax = scan('cummax', kernels.cummax);
+const cumulativeMin = scan('cummin', kernels.cummin);
+const normalizedExponential = scan('softmax', kernels.softmax);
+
+function integrate(y: Samples, grid?: SampleInput | number): number[];
+function integrate(y: VectorMatrix, grid?: SampleInput | number): ReturnType<typeof vectorResult>;
+function integrate(y: SampleInput, grid?: SampleInput | number) {
+  const x = matrixVector(grid) ? vectorCoordinates('cumtrapz', grid) : grid;
+  if (!matrixVector(y)) return kernels.cumtrapz(y, x);
+  return vectorResult(y, kernels.cumtrapz(vectorCoordinates('cumtrapz', y), x));
+}
+const cumulativeIntegral = mathTyped<VectorSignatures>('cumtrapz', {
+  any: integrate,
+  'any, any': integrate,
+}) as typeof integrate;
+
+const logSumExp = mathTyped('logsumexp', {
+  any: (x: SampleInput) =>
+    kernels.logsumexp(matrixVector(x) ? vectorCoordinates('logsumexp', x) : x),
+}) as (x: SampleInput) => number;
+
+export {
+  cumulativeProduct as cumprod,
+  cumulativeMax as cummax,
+  cumulativeMin as cummin,
+  normalizedExponential as softmax,
+  cumulativeIntegral as cumtrapz,
+  logSumExp as logsumexp,
+};

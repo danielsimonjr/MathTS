@@ -1,3 +1,4 @@
+import './acceleration.js';
 export {
   normalQuantile,
   studentTCDF,

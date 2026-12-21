@@ -80,6 +80,8 @@ plot/                      # @danielsimonjr/mathts-plot - 2D/3D plotting (SVG/Ti
 
 arithmetic/                # @danielsimonjr/mathts-arithmetic - typed arithmetic and leaf factories (./internal)
 trigonometry/              # @danielsimonjr/mathts-trigonometry - typed trigonometry and leaf factories (./internal)
+statistics/                # @danielsimonjr/mathts-statistics - reductions, distributions, inference and probability
+
 # Focused re-export packages (thin entry points; no duplicated implementation):
 parser/                    # @danielsimonjr/mathts-parser - expression parser surface (re-exports expression)
 ast/                       # @danielsimonjr/mathts-ast - expression AST node constructors (re-exports expression)
@@ -87,7 +89,6 @@ evaluator/                 # @danielsimonjr/mathts-evaluator - compile/evaluate 
 units/                     # @danielsimonjr/mathts-units - Unit / dimensional analysis (re-exports core)
 numbers/                   # @danielsimonjr/mathts-numbers - Complex/Fraction/BigNumber (re-exports core)
 linalg/                    # @danielsimonjr/mathts-linalg - matrix decompositions (re-exports matrix)
-statistics/                # @danielsimonjr/mathts-statistics - statistics domain (re-exports functions)
 signal/                    # @danielsimonjr/mathts-signal - signal-processing domain (re-exports functions)
 ```
 
@@ -104,7 +105,8 @@ tensor      → core, matrix
 autograd    → core, tensor
 arithmetic → core, matrix, parallel
 trigonometry → core, matrix
-functions   → core, matrix, parallel, expression, gpu, arithmetic, trigonometry
+statistics  → arithmetic, core (including /special), geometry, matrix, parallel
+functions   → core, matrix, parallel, expression, gpu, arithmetic, trigonometry, geometry, statistics
 workbook    → core, functions, expression, plot
 compat      → core, matrix, parallel, functions
 plot        → core, functions, expression
@@ -117,7 +119,8 @@ core           ← expression, matrix, arithmetic, trigonometry, tensor, autogra
 parallel       ← matrix, arithmetic, functions, compat
 expression     ← functions, plot, workbook
 matrix         ← tensor, arithmetic, trigonometry, functions, compat
-arithmetic     ← functions
+arithmetic     ← statistics, functions
+statistics     ← functions, compat
 trigonometry   ← functions
 tensor         ← autograd
 gpu            ← matrix, functions
@@ -126,7 +129,7 @@ gpu            ← matrix, functions
 core       ← numbers, units
 expression ← parser, ast, evaluator
 matrix     ← linalg
-functions  ← statistics, signal
+functions  ← signal
 ```
 
 > Generated, always-current form: `docs/Architecture/DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the

@@ -7,8 +7,10 @@ and combinatorics.
 The statistics package owns the reduction factories, descriptive measures, and selection algorithms.
 The native kernels live in this package (`statistics/src/`) and are exported from the
 `@danielsimonjr/mathts-statistics/kernels` subpath, which the functions package imports.
-The statistics entry point also exports distributions and inference from `@danielsimonjr/mathts-functions`.
-This split prevents a circular dependency and preserves distribution identity.
+Statistics owns distribution objects, inference, regression, resampling and probability.
+These APIs use numeric primitives from `@danielsimonjr/mathts-core/special`.
+The functions package re-exports the same bindings and connects its optional WASM dispatchers.
+Standalone calls use the same JavaScript fallback kernels.
 
 The internal MathJS mode uses ordered reductions and the caller's dispatch rules.
 Native calls retain their existing precision and normalization rules.

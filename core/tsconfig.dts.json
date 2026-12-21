@@ -6,6 +6,7 @@
   },
   "include": [
     "src/index.ts",
+    "src/special.ts",
     "src/internal.ts",
     "src/factory-substrate.ts",
     "src/types/decimal-fields.ts",

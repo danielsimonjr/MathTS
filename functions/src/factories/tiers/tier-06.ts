@@ -1,3 +1,4 @@
+import { gamma } from '../dependencies.js';
 import {
   createCompareNatural,
   factoryScope,
@@ -11,7 +12,6 @@ import {
   createPartitionSelect,
   createRange,
   createDistance,
-  createGamma,
   createMax,
   createMin,
   createHypot,
@@ -76,7 +76,7 @@ export const distance = createDistance(factoryScope as Parameters<typeof createD
 factoryScope.distance = distance;
 
 // probability
-export const gamma = createGamma(factoryScope as Parameters<typeof createGamma>[0]);
+export { gamma };
 factoryScope.gamma = gamma;
 
 // statistics

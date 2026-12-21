@@ -5,6 +5,7 @@
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 335872,
+    "core/dist/special.js": 49152,
     "core/dist/internal.js": 344064,
     "core/dist/factory-substrate.js": 294912,
     "core/dist/types/decimal-fields.js": 3584,
@@ -18,10 +19,10 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 2031616,
-    "functions/dist/subpath-evaluate.js": 1540096,
+    "functions/dist/index.js": 1605632,
+    "functions/dist/subpath-evaluate.js": 1146880,
     "functions/dist/dot.js": 256,
-    "functions/dist/factories/internal.js": 704512,
+    "functions/dist/factories/internal.js": 573440,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
     "functions/package.json": 4352,
@@ -49,7 +50,8 @@
     "trigonometry/dist/internal.js": 21504,
     "trigonometry/package.json": 2304,
     "statistics/dist/index.js": 5120,
-    "statistics/package.json": 3072,
+    "statistics/dist/analysis.js": 303104,
+    "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
     "signal/dist/index.js": 768,
     "signal/package.json": 2304,
@@ -89,6 +91,10 @@
       "treeShake": false,
       "sentinel": "kilogram",
       "sentinelPresent": true
+    },
+    "core/dist/special.js": {
+      "export": "_lgamma",
+      "treeShake": true
     },
     "core/dist/internal.js": {
       "export": "ArgumentsError",
@@ -200,6 +206,10 @@
     },
     "statistics/dist/index.js": {
       "export": "acf",
+      "treeShake": true
+    },
+    "statistics/dist/analysis.js": {
+      "export": "activeRng",
       "treeShake": true
     },
     "statistics/dist/internal.js": {

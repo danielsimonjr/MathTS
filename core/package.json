@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-core",
   "version": "0.31.0",
-  "description": "MathTS core types, utilities and config",
+  "description": "MathTS numeric core",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -13,6 +13,11 @@
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./special": {
+      "import": "./dist/special.js",
+      "types": "./dist/special.d.ts",
+      "default": "./dist/special.js"
     },
     "./internal": {
       "import": "./dist/internal.js",
@@ -41,7 +46,7 @@
     "dev": "tsdown --watch --on-success \"bun run dts\"",
     "test": "bun test --isolate --timeout 30000",
     "test:watch": "vitest",
-    "test:coverage": "bun test --isolate --timeout 30000 --coverage",
+    "test:coverage": "bun run test --coverage",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
@@ -53,11 +58,7 @@
     "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"
   },
   "devDependencies": {
-    "@types/node": "^26.4.0",
-    "fast-check": "^4.9.0",
-    "tsdown": "^0.23.0",
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.0"
+    "tsdown": "^0.23.0"
   },
   "publishConfig": {
     "access": "public"

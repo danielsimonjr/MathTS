@@ -18,10 +18,13 @@ export {
   createEigs,
   defineRemovedVectorsGetter,
 } from './bridge/matrix-factories/eigs.js';
-export { createFlatten } from './bridge/matrix-factories/flatten.js';
+export { createFlatten } from './bridge/matrix-factories/collection-ops/flatten.js';
 export { createIdentity } from './bridge/matrix-factories/identity.js';
 export { createInv, createInvForCompat } from './bridge/matrix-factories/inv.js';
-export { createMapSlices, createCompatMapSlices } from './bridge/matrix-factories/mapSlices.js';
+export {
+  createMapSlices,
+  createCompatMapSlices,
+} from './bridge/matrix-factories/collection-ops/mapSlices.js';
 export {
   acceleratedInv,
   NATIVE_MATRIX_THRESHOLD,
@@ -33,8 +36,8 @@ export {
   pivotTolerance,
 } from './bridge/matrix-factories/pivot-tolerance.js';
 export { createQr } from './bridge/matrix-factories/qr.js';
-export { createReshape } from './bridge/matrix-factories/reshape.js';
-export { createSize } from './bridge/matrix-factories/size.js';
+export { createReshape } from './bridge/matrix-factories/collection-ops/reshape.js';
+export { createSize } from './bridge/matrix-factories/collection-ops/size.js';
 export {
   createSolveNumberOps,
   type SolveNumberOps,
@@ -100,3 +103,13 @@ export {
   type NumericOrUnit,
   type NumericOrUnitVector,
 } from './bridge/numeric-unit-adapters.js';
+export * from './bridge/matrix-factories/ordering/compare.js';
+export * from './bridge/matrix-factories/ordering/compareUnits.js';
+export * from './bridge/matrix-factories/ordering/complex-order.js';
+export * from './bridge/matrix-factories/ordering/larger.js';
+export * from './bridge/matrix-factories/collection-ops/map.js';
+export * from './bridge/matrix-factories/ordering/smaller.js';
+export * from './bridge/matrix-factories/ordering/smallerEq.js';
+export * from './bridge/matrix-factories/cholesky.js';
+export * from './bridge/matrix-factories/check-square.js';
+export * from './bridge/matrix-factories/native-det-eigs.js';

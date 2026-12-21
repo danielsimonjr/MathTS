@@ -9,14 +9,14 @@ the `@danielsimonjr/mathts-wasm` package) is the **sole WASM backend**.
 
 The figures in this section come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `bun run docs:deps`.
 
-- **1,909 TypeScript files**, all reachable from package entry points (0 unused files)
-- **321,228 lines of code**
-- **13,907 total exports** (6,849 re-exports) — 67 classes, 803 interfaces, 3,250 functions, 230 type guards, 2,479 constants, 0 enums; 604 type-only imports
+- **1,993 TypeScript files**, all reachable from package entry points (0 unused files)
+- **326,260 lines of code**
+- **14,519 total exports** (7,433 re-exports) — 71 classes, 822 interfaces, 3,332 functions, 232 type guards, 2,492 constants, 0 enums and 619 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
 - **1 runtime circular dependency** and **3 type-only circular dependencies** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 4 type-only (see the Verification table)
 - All 24 packages have a `build` script. 23 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
-- `tsconfig.base.json` sets `strict: true`. The eight packages `ast`, `evaluator`, `linalg`, `numbers`, `parser`, `signal`, `statistics` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
+- `tsconfig.base.json` sets `strict: true`. The seven packages `ast`, `evaluator`, `linalg`, `numbers`, `parser`, `signal` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
 - `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
 - `functions` ships TypeScript declarations (emitted via `tsc`).
 
@@ -29,7 +29,7 @@ gpu, parallel --> matrix
 core --> expression
 core, matrix --> trigonometry --> geometry
 core, matrix, parallel --> arithmetic
-arithmetic, core, geometry, matrix, functions (peer) --> statistics
+arithmetic, core (including /special), geometry, matrix, parallel --> statistics
 core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics --> functions
 matrix --> tensor --> autograd
 core, expression, functions --> plot
@@ -47,7 +47,10 @@ Arithmetic and trigonometry own typed operations and share their factory
 creators with functions through their internal entries. `geometry` owns the native geometry
 kernels, and `statistics` owns the native statistics kernels that functions and
 statistics use (exported as `@danielsimonjr/mathts-statistics/kernels`). `statistics` owns the reduction factories, descriptive measures and selection
-algorithms, and also exports distributions and inference from functions. `numbers` re-exports the
+algorithms. Its `./internal/analysis` entry supplies distributions, hypothesis tests,
+regression and probability to both public barrels. The scalar kernels use
+`@danielsimonjr/mathts-core/special`. The core root does not import this entry.
+The workspace dependency check includes peer and development dependencies. `numbers` re-exports the
 core numeric types at its root and owns the decimal power and trigonometric kernels that compat
 calls through `@danielsimonjr/mathts-numbers/internal`. The six focused re-export packages
 (`parser`, `ast`, `evaluator`, `units`, `linalg`, `signal`) remain leaves. Run `bun run docs:deps` for the full cross-package import table in
@@ -55,19 +58,19 @@ calls through `@danielsimonjr/mathts-numbers/internal`. The six focused re-expor
 
 ### Circular Dependencies
 
-The workspace package graph is acyclic. See the generated [dependency graph](DEPENDENCY_GRAPH.md)
+The workspace package graph is acyclic across runtime, optional, peer and development dependencies. See the generated [dependency graph](DEPENDENCY_GRAPH.md)
 for runtime and type-only cycles within individual packages.
 
 The module boundaries below keep the file-level graph free of these cycles.
 
-| Modules                                                                                       | Boundary                                                                                                                                                                                                                                                                     |
-| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `functions/src/shared/is.ts` and `functions/src/matrix-functions/iteration/map.ts`            | `functions/src/shared/is.ts` imports from core and matrix only. `isObjectWrappingMap` comes from `@danielsimonjr/mathts-core/internal` (`functions/src/support/native-chain.ts`, `functions/src/support/index.ts`), so the type guards and the map helpers stay independent. |
-| `expression/src/guards/is.ts`                                                                 | `expression/src/guards/is.ts` imports no map module, so the expression guards and map helpers stay independent.                                                                                                                                                              |
-| `functions/src/support/evaluate.ts`, `functions/src/typed/index.ts`, `functions/src/cas/`     | The package entry `functions/src/index.ts` re-exports the CAS barrel. `functions/src/typed/index.ts` does not re-export `cas`, so `typed/index.ts` and `cas` have no edge between them.                                                                                      |
-| `matrix/src/types/DenseMatrix.ts` and `matrix/src/types/SparseMatrix.ts`                      | `DenseMatrix` has no import of `SparseMatrix`. `toSparse()` returns the `Matrix` base type, and `SparseMatrix` registers itself with `DenseMatrix` at module load.                                                                                                           |
-| `matrix/src/backends/BackendManager.ts` and `matrix/src/backends/config.ts`                   | `OperationType` is defined in `config.ts`. `BackendManager.ts` imports `config.ts`, and `config.ts` imports only `Backend.ts`.                                                                                                                                               |
-| `compat/src/matrix/compat-matrix-model.ts`, the sparse wrapper, and the other matrix surfaces | The shared helpers live in `compat/src/matrix/compat-matrix-ownership.ts` and `compat/src/matrix/compat-matrix-promotion.ts`. The model imports those helpers, and the helpers do not import the model.                                                                      |
+| Modules                                                                                       | Boundary                                                                                                                                                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `functions/src/shared/is.ts` and `functions/src/matrix-functions/iteration/map.ts`            | Functions defines hot-loop guards locally. Matrix supplies the shared map and ordering factories. `isObjectWrappingMap` comes from `@danielsimonjr/mathts-core/internal` (`functions/src/support/native-chain.ts`, `functions/src/support/index.ts`), so the type guards and the map helpers stay independent. |
+| `expression/src/guards/is.ts`                                                                 | `expression/src/guards/is.ts` imports no map module, so the expression guards and map helpers stay independent.                                                                                                                                                                                                |
+| `functions/src/support/evaluate.ts`, `functions/src/typed/index.ts`, `functions/src/cas/`     | The package entry `functions/src/index.ts` re-exports the CAS barrel. `functions/src/typed/index.ts` does not re-export `cas`, so `typed/index.ts` and `cas` have no edge between them.                                                                                                                        |
+| `matrix/src/types/DenseMatrix.ts` and `matrix/src/types/SparseMatrix.ts`                      | `DenseMatrix` has no import of `SparseMatrix`. `toSparse()` returns the `Matrix` base type, and `SparseMatrix` registers itself with `DenseMatrix` at module load.                                                                                                                                             |
+| `matrix/src/backends/BackendManager.ts` and `matrix/src/backends/config.ts`                   | `OperationType` is defined in `config.ts`. `BackendManager.ts` imports `config.ts`, and `config.ts` imports only `Backend.ts`.                                                                                                                                                                                 |
+| `compat/src/matrix/compat-matrix-model.ts`, the sparse wrapper, and the other matrix surfaces | The shared helpers live in `compat/src/matrix/compat-matrix-ownership.ts` and `compat/src/matrix/compat-matrix-promotion.ts`. The model imports those helpers, and the helpers do not import the model.                                                                                                        |
 
 ## Core Systems
 

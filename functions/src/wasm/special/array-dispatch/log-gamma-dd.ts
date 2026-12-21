@@ -1,6 +1,6 @@
 import { wasmLoader } from '../../WasmLoader.js';
 import { makeUnaryArrayDispatch } from '../../bridges/common.js';
-import { lgammaScalar } from '../scalars.js';
+
 import { WASM_SPECIAL_THRESHOLD } from './threshold.js';
 
 // ---------------------------------------------------------------------------
@@ -11,12 +11,8 @@ import { WASM_SPECIAL_THRESHOLD } from './threshold.js';
 // kernel and the JS fallback.
 // ---------------------------------------------------------------------------
 
-/** JS fallback: lgamma(x) applied element-wise (`lgammaScalar`, the algorithm of the AS kernel, #1872). */
-export function lgammaJS(xs: Float64Array): Float64Array {
-  const out = new Float64Array(xs.length);
-  for (let i = 0; i < xs.length; i++) out[i] = lgammaScalar(xs[i]);
-  return out;
-}
+import { lgammaJS } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { lgammaJS };
 
 /**
  * Dispatch lgamma over an array — bridge at WASM_SPECIAL_THRESHOLD, AS only when

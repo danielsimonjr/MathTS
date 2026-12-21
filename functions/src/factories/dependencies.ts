@@ -517,3 +517,15 @@ export {
 } from '@danielsimonjr/mathts-expression';
 
 export { expressionTransforms } from './transform-registry.js';
+
+export {
+  gamma,
+  prod,
+  mode,
+  median,
+  cumsum as factory_cumsum,
+  quantileSeq,
+  kldivergence,
+  mad,
+  corr,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';

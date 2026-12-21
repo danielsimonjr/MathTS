@@ -376,6 +376,7 @@ function buildFile(manifest) {
   ];
   const trig = [];
   const arithmetic = [];
+  const statistics = [];
   const host = [
     ...common,
     'export type { ElementwiseLeaf, NumberTypedArray };',
@@ -414,16 +415,7 @@ function buildFile(manifest) {
     }
     const iface = `${capitalize(entry.name)}Callable`;
     const domain = entry.source.split('/')[1];
-    const lines = domain === 'trigonometry' ? trig : domain === 'arithmetic' ? arithmetic : host;
-    if (lines !== host) {
-      host.push(
-        `export type { ${iface}, Public${capitalize(entry.name)} } from '@danielsimonjr/mathts-${domain}/internal';`,
-        ''
-      );
-    }
-    if (lines !== host)
-      lines.push(`/** Scalar and collection call signatures for ${entry.name}. */`);
-    lines.push(`export interface ${iface} {`);
+    const lines = [`export interface ${iface} {`];
     const seen = new Set();
     const specific = [];
     const fallback = [];
@@ -447,8 +439,31 @@ function buildFile(manifest) {
       '  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;'
     );
     lines.push('}');
-    if (lines !== host) lines.push(`/** Public type of the typed ${entry.name} operation. */`);
-    lines.push(`export type Public${capitalize(entry.name)} = ${iface};`, '');
+    const alias = `export type Public${capitalize(entry.name)} = ${iface};`;
+    const target =
+      domain === 'trigonometry'
+        ? trig
+        : domain === 'arithmetic'
+          ? arithmetic
+          : domain === 'statistics'
+            ? statistics
+            : undefined;
+    if (target) {
+      target.push(
+        `/** Scalar and collection call signatures for ${entry.name}. */`,
+        ...lines,
+        `/** Public type of the typed ${entry.name} operation. */`,
+        alias,
+        ''
+      );
+    }
+    // Keep the collection overloads local in both packages without a reverse import.
+    if (!target || target === statistics) host.push(...lines, alias, '');
+    else
+      host.push(
+        `export type { ${iface}, Public${capitalize(entry.name)} } from '@danielsimonjr/mathts-${domain}/internal';`,
+        ''
+      );
   }
   host.push(
     'export interface EvaluateCallable {',
@@ -472,6 +487,20 @@ function buildFile(manifest) {
         'export type ExactData<T> = readonly T[] | readonly (readonly T[])[];',
         '',
         ...arithmetic,
+      ].join('\n'),
+    ]);
+  if (statistics.length)
+    outputs.push([
+      join(ROOT, '../statistics/src/api-bindings/overloads.generated.ts'),
+      [
+        common[0],
+        "import type { Complex, Fraction, BigNumber } from '@danielsimonjr/mathts-core';",
+        common[2],
+        "import type { NumberTypedArray, StatReduceOptions, MatrixValue } from '@danielsimonjr/mathts-matrix/internal';",
+        "import type { ExactData } from '@danielsimonjr/mathts-arithmetic/internal';",
+        'type Matrix = DenseMatrix | SparseMatrix;',
+        '',
+        ...statistics,
       ].join('\n'),
     ]);
   return outputs;

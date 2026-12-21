@@ -42,7 +42,6 @@ flowchart TB
     subgraph Functions["@danielsimonjr/mathts-functions"]
         Arith["arithmetic<br/>add, multiply, pow"]
         Algebra["algebra<br/>simplify, solve"]
-        Stats["statistics<br/>mean, std, variance"]
         Trig["trigonometry<br/>sin, cos, tan"]
         MatrixFn["matrix<br/>det, inv, eigs"]
         Signal["signal<br/>fft, ifft, conv"]
@@ -72,6 +71,10 @@ flowchart TB
     Pool --> Workers
     Workers --> Strategies
 
+    Stats["@danielsimonjr/mathts-statistics<br/>reductions, distributions, inference"]
+    Functions --> Stats
+    Stats --> Core
+    Stats --> Matrix
     Functions --> Core
     Functions --> Matrix
     

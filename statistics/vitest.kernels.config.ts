@@ -7,6 +7,10 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: /^@danielsimonjr\/mathts-statistics\/internal\/analysis$/,
+        replacement: new URL('./src/analysis.ts', import.meta.url).pathname,
+      },
+      {
         find: /^@danielsimonjr\/mathts-statistics\/kernels$/,
         replacement: new URL('./src/native.ts', import.meta.url).pathname,
       },
@@ -26,16 +30,10 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
-      // Only the kernel sources: the facade files (index, internal, partition-select-core) were
-      // never part of the kernels coverage floor, and bun reports index.ts itself. The
-      // declaration stub is build-time only.
+      // Measure the kernels and analysis code here. Bun covers the public facade.
+      // The coverage gate checks each group in the merged report.
       include: ['src/**/*.ts'],
-      exclude: [
-        'src/index.ts',
-        'src/internal.ts',
-        'src/partition-select-core.ts',
-        'src/functions-peer-stub.d.ts',
-      ],
+      exclude: ['src/index.ts', 'src/internal.ts', 'src/partition-select-core.ts'],
       reportsDirectory: 'coverage',
     },
   },

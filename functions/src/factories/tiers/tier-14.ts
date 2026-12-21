@@ -1,3 +1,4 @@
+import { mad, corr } from '../dependencies.js';
 import {
   arithmeticFactories,
   coreIsMatrix,
@@ -7,9 +8,6 @@ import {
   createEigs,
   type BridgeMatrix,
   createLusolve,
-  createCorr,
-  createMad,
-  type PublicMad,
   createStd,
   createSetSymDifference,
   createSimplify,
@@ -56,10 +54,10 @@ export const eigs = ((m: unknown, opts?: { eigenvectors?: boolean; matricize?: b
 export const lusolve = createLusolve(factoryScope as Parameters<typeof createLusolve>[0]);
 factoryScope.lusolve = lusolve;
 
-export const corr = createCorr(factoryScope as Parameters<typeof createCorr>[0]);
+export { corr };
 factoryScope.corr = corr;
 
-export const mad = createMad(factoryScope as Parameters<typeof createMad>[0]) as PublicMad;
+export { mad };
 factoryScope.mad = mad;
 
 export const factory_std = createStd(factoryScope as Parameters<typeof createStd>[0]);

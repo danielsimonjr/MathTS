@@ -2,8 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as stats from '../src/index.js';
 
 /**
- * @danielsimonjr/mathts-statistics combines native statistics with the
- * probability surface from `@danielsimonjr/mathts-functions`.
+ * @danielsimonjr/mathts-statistics owns its statistical and probability APIs.
  * Numerical correctness is covered by the functions package's oracle-pinned
  * suites; these tests assert the full surface is present and wired, and
  * spot-check a value through this package's entry point.
@@ -132,5 +131,15 @@ describe('@danielsimonjr/mathts-statistics surface', () => {
     )(50, 5, 10);
     expect(h.pdf(1)).toBeCloseTo(0.4313371972, 9);
     expect((s.combinations as (n: number, k: number) => number)(10, 3)).toBe(120);
+  });
+});
+
+describe('standalone factory and typed bindings', () => {
+  it('initializes the probability and reduction factories', () => {
+    expect(stats.factorial(5)).toBe(120);
+    expect(stats.gamma(5)).toBe(24);
+    expect(stats.median([3, 1, 2])).toBe(2);
+    expect(stats.mad([1, 2, 3])).toBe(1);
+    expect(stats.cummax(new Float64Array([2, 1, 4]))).toEqual([2, 2, 4]);
   });
 });

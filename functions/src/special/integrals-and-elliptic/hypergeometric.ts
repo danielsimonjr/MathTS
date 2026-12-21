@@ -106,7 +106,7 @@ export function hyp1f1(a: number, b: number, z: number): number {
   return hypergeometricSeries([a], [b], z);
 }
 
-import { lgammaScalar } from '../../wasm/special/log-gamma-dd.js';
+import { lgammaScalar } from '@danielsimonjr/mathts-core/special';
 
 /** True when `v` is zero or a negative integer, where 1/Gamma(v) is zero. */
 function isNonPositiveInteger(v: number): boolean {

@@ -1,7 +1,7 @@
 /**
  * Shared parallel array-evaluation helpers for the typed math surfaces.
  *
- * `kernelSource` builds a self-contained worker kernel string (used by typed/hypothesis-tests/kolmogorov-smirnov.ts).
+ * `kernelSource` builds a self-contained worker kernel string.
  * `mapBinaryF64` is the shared sequential/worker loop of the async `parallelFFTMagnitude`
  * and `parallelFFTPower`. The synchronous typed Float64Array signatures use `f64Unary`
  * (`matrix/src/bridge/f64-kernels.ts`) instead.
@@ -17,13 +17,7 @@ import { computePool, type OpName } from '@danielsimonjr/mathts-parallel';
 /** 64-bit float (default for decimals) */
 type f64 = number;
 
-/**
- * Build a self-contained kernel source string: dependency function
- * declarations followed by an expression that evaluates to `(x) => number`.
- */
-export function kernelSource(deps: Array<(...args: never[]) => unknown>, body: string): string {
-  return `(() => {\n${deps.map((d) => d.toString()).join('\n')}\nreturn (${body});\n})()`;
-}
+export { kernelSource } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Binary Float64Array map (e.g. FFT magnitude/power). Optional `parallelOp` selects

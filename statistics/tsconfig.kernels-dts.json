@@ -1,9 +1,0 @@
-{
-  "extends": ["./tsconfig.json", "../tsconfig.dts.base.json"],
-  "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
-    "skipLibCheck": true
-  },
-  "include": ["src/native.ts"]
-}

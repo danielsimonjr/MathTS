@@ -6,7 +6,8 @@
  * --coverage` for the facade (statistics) and vitest with v8 coverage for the kernels. Bun and
  * vitest line numbers are not comparable, so each suite keeps its own runner here, and the two
  * lcov reports are merged into `statistics/coverage/lcov.info` for the coverage-floor gate.
- * A line counts as hit when either report hits it.
+ * A line counts as hit when either report hits it. The floor check keeps the original
+ * kernels and facade separate from the analysis modules moved from functions.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

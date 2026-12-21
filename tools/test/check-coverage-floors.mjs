@@ -54,13 +54,17 @@ export function floorFromMeasured(measuredPercent) {
  * Reads an lcov file and checks its line coverage against a floor.
  * @param {string} lcovPath
  * @param {number} floor
+ * @param {((record: string) => boolean)} [include] select records for a separately measured group
  * @returns {{ ok: boolean, message?: string, measured?: number }}
  */
-export function checkLcovAgainstFloor(lcovPath, floor) {
+export function checkLcovAgainstFloor(lcovPath, floor, include) {
   if (!existsSync(lcovPath)) {
     return { ok: false, message: `missing ${lcovPath}` };
   }
-  const totals = parseLcovLineTotals(readFileSync(lcovPath, 'utf8'));
+  const report = readFileSync(lcovPath, 'utf8');
+  const totals = parseLcovLineTotals(
+    include ? report.split('end_of_record').filter(include).join('\n') : report
+  );
   const measured = linePercentFromTotals(totals);
   if (measured === null) {
     return { ok: false, message: `LF:0 in ${lcovPath} (coverage did not measure lines)` };
@@ -75,6 +79,22 @@ export function checkLcovAgainstFloor(lcovPath, floor) {
   return { ok: true, measured };
 }
 
+/**
+ * Keep the original statistics facade and kernel floor intact. Check the moved
+ * analysis modules separately against their own Vitest baseline. Every source
+ * record belongs to exactly one group, including future analysis modules.
+ */
+function statisticsGroups() {
+  const native = readFileSync(join(repoRoot, 'statistics/src/native.ts'), 'utf8');
+  const kernels = new Set(['index', 'internal', 'native', 'partition-select-core']);
+  for (const match of native.matchAll(/from ['"]\.\/(.+?)\.js['"]/g)) kernels.add(match[1]);
+  const isKernel = (record) => {
+    const source = record.replaceAll('\\', '/').match(/^SF:(?:.*\/)?src\/(.+)\.ts\r?$/m);
+    return source !== null && kernels.has(source[1]);
+  };
+  return { kernel: isKernel, analysis: (record) => !isKernel(record) };
+}
+
 /** Classifies a `test:coverage` script by what it measures: `vitest`, `bun`, or `script`. */
 export function runnerForScript(script) {
   // `--coverage` is what every measured runner passes (bun test --coverage, vitest run
@@ -86,17 +106,21 @@ export function runnerForScript(script) {
 
 /** Packages with a test:coverage script, keyed by workspace directory. */
 export function packagesWithCoverageScript() {
-  /** @type {Record<string, { runner: 'bun' | 'vitest', lcovRel: string }>} */
+  /** @type {Record<string, { runner: 'bun' | 'vitest', lcovRel: string, include?: (record: string) => boolean }>} */
   const out = {};
   for (const dir of workspaceDirs()) {
     const pkgPath = join(repoRoot, dir, 'package.json');
     const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
     const script = pkg.scripts?.['test:coverage'];
     if (!script) continue;
-    out[dir] = {
-      runner: runnerForScript(script),
-      lcovRel: join(dir, 'coverage/lcov.info'),
-    };
+    const lcovRel = join(dir, 'coverage/lcov.info');
+    if (dir === 'statistics') {
+      const groups = statisticsGroups();
+      out[dir] = { runner: 'bun', lcovRel, include: groups.kernel };
+      out['statistics-analysis'] = { runner: 'vitest', lcovRel, include: groups.analysis };
+    } else {
+      out[dir] = { runner: runnerForScript(script), lcovRel };
+    }
   }
   return out;
 }
@@ -128,7 +152,7 @@ export function measureFloors() {
       continue;
     }
     const lcovPath = join(repoRoot, meta.lcovRel);
-    const check = checkLcovAgainstFloor(lcovPath, 0);
+    const check = checkLcovAgainstFloor(lcovPath, 0, meta.include);
     const pct = check.measured;
     if (pct === undefined) {
       throw new Error(check.message ?? `no measurement for ${dir}`);
@@ -181,7 +205,7 @@ function main() {
       continue;
     }
     const lcovPath = join(repoRoot, live[dir].lcovRel);
-    const result = checkLcovAgainstFloor(lcovPath, row.floor);
+    const result = checkLcovAgainstFloor(lcovPath, row.floor, live[dir].include);
     if (!result.ok) {
       console.error(`FAIL: ${name}: ${result.message}`);
       failed = true;

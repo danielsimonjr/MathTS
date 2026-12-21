@@ -1,6 +1,5 @@
-import type { OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
-
 export {
+  type VectorSignatures,
   type OutputMatrix,
   matrixVector,
   vectorResult,
@@ -10,9 +9,3 @@ export {
   optionalVectorTransform,
   binaryVectorTransform,
 } from '@danielsimonjr/mathts-geometry/internal';
-
-/** Runtime signatures that share an implementation with separate matrix and array overloads. */
-export type VectorSignatures<Result = number[]> = Record<
-  string,
-  (...args: never[]) => Result | OutputMatrix
->;

@@ -33,16 +33,16 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
 ┌────────────────────────────────────────────────────────────────────────────┐
 │  App / adapters   │  workbook (43) · compat (182) · plot (22)              │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Function graph   │  functions (590)          expression (487)             │
-│                   │  statistics (28)                                       │
+│  Function graph   │  functions (535)          expression (487)             │
+│                   │  statistics (133)                                      │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Domain kernels   │  arithmetic (74) · trigonometry (33) · geometry (39)   │
+│  Domain kernels   │  arithmetic (74) · trigonometry (33) · geometry (41)   │
 │                   │  numbers (5)                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Numeric / accel  │  matrix (107) · tensor (27) · autograd (14) ·          │
+│  Numeric / accel  │  matrix (118) · tensor (27) · autograd (14) ·          │
 │                   │  parallel (13)                                         │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Core             │  core (174)  — types · typed-function · factory        │
+│  Core             │  core (187)  — types · typed-function · factory        │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Shared leaves    │  gpu (9, WebGPU foundation) · assembly (33, AS/WASM)   │
 ├────────────────────────────────────────────────────────────────────────────┤
@@ -187,7 +187,9 @@ export class GPUBackend           // experimental WebGPU compute (re-exports the
 ```
 
 The separate `/internal` entry exposes the matrix and linear algebra factories in
-`matrix/src/bridge/matrix-factories/`. They receive scalar operations through factory dependencies.
+`matrix/src/bridge/matrix-factories/`. The `ordering/` subdirectory holds comparison factories.
+The `collection-ops/` subdirectory holds mapping, flattening, reshape and size factories.
+The factories receive scalar operations through factory dependencies.
 Both the standalone arithmetic package and the functions host use the same bridge classes,
 sparse products and matrix input checks. The internal build imports native constructors and
 solvers from the already built public entry.
@@ -293,7 +295,7 @@ special functions. The host imports arithmetic, trigonometry and geometry from t
 //   numeric/     fsolve · minimize · quad · bspline · krylov · eigsh · interpn · monte · hermiteCubic …
 //   signal/      internal fft (conv) · fir · iir · spectral · wavelets
 // Public fft: factory matrix-functions/spectral/fft.ts; parallelFFT in typed/signal-processing/fft.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
-//   statistics/  fit · inference · mvn · power · timeseries
+//   statistics/  re-exports and optional WASM dispatcher registration
 //   ml/          ols · glm · logistic · kde · dbscan · regularized
 //   graph/       traversal · community · optimization
 //   special/     hypergeometric · jacobi · polygamma · polylog-struve-kelvin-barnes
@@ -420,9 +422,8 @@ Depends on `core`, `functions`, `expression`.
 
 Arithmetic uses the matrix factories for division, powers, norms and dot products.
 Its typed reductions handle numeric data directly and use scalar folds for exact inputs
-when loaded alone. During activation, functions registers the full reduction factories from
-`functions/src/statistics/` and installs the comparison and complex factories from
-`functions/src/relational/` and `functions/src/complex/` into the shared scope. This preserves
+when loaded alone. Statistics binds its reductions in `statistics/src/api-bindings/bindings.ts`.
+Functions extends the shared factory scope with comparison and complex operations. This preserves
 the identity of the typed exports across both entry points.
 
 ## Trigonometry
@@ -439,14 +440,18 @@ shapes, and spatial transforms including quaternions (`geometry/src/transforms/q
 
 ## Statistics
 
-`@danielsimonjr/mathts-statistics` (`statistics/`, 28 src files) depends on `arithmetic`, `core`,
-`geometry` and `matrix`, and on `functions` as a peer dependency. It owns the native statistics
-kernels (sum, mean, variance, std, median, mode, quantile methods, partition selection, correlation,
-cumulative sums, extreme values), formerly the separate `@danielsimonjr/mathts-statistics-kernels`
-package, and exports them from `@danielsimonjr/mathts-statistics/kernels`, which `functions` imports. It is not a thin re-export: it owns the reduction
-factories, descriptive measures and selection algorithms, and it also exports distributions and
-inference from `functions`. Its `./internal` entry exposes the MathJS statistics mode that
-`compat/src/statistics/statistics.ts` binds to the instance dispatch registry.
+`@danielsimonjr/mathts-statistics` depends on arithmetic, core, geometry, matrix and parallel.
+Its `/kernels` entry provides the reduction factories, descriptive measures and selection algorithms.
+Its `/internal/analysis` entry supplies the statistics and functions barrels with the same typed bindings.
+The package owns distributions, regression, correlation tests, hypothesis tests, resampling and multivariate statistics.
+The `/internal` entry provides the MathJS mode for compat.
+
+The core `/special` entry supplies scalar gamma, beta, error functions and their supporting algorithms.
+The core root remains independent of this entry.
+The coverage gate keeps the kernel and facade floor for their original files.
+It measures the analysis modules separately in the same LCOV report.
+Functions registers optional WASM dispatchers for sorting, log-gamma, erfc and fitting.
+Statistics uses the same JavaScript fallbacks when the host is absent.
 
 ## Numbers
 
@@ -492,7 +497,7 @@ core
     │     │     └── autograd ── (also → core)
     │     ├── arithmetic ── parallel
     │     └── trigonometry ── geometry ── parallel
-    │             └── statistics ── arithmetic · geometry  (functions is a peer)
+    │             └── statistics ── arithmetic · core/special · geometry · matrix · parallel
     ├── functions ── arithmetic · trigonometry · geometry · statistics
     │     │            · matrix · parallel · expression · gpu
     │     ├── signal              (re-exports functions)

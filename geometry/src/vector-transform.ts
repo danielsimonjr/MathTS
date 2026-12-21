@@ -138,3 +138,9 @@ export function binaryVectorTransform<Extra extends number[], Kernel extends Bin
     ((a: VectorMatrix, b: Parameters<Kernel>[1] | VectorMatrix, ...extra: Extra) => OutputMatrix) &
     ((a: Parameters<Kernel>[0], b: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }
+
+/** Runtime signatures that share an implementation with separate matrix and array overloads. */
+export type VectorSignatures<Result = number[]> = Record<
+  string,
+  (...args: never[]) => Result | OutputMatrix
+>;

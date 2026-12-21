@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-statistics",
   "version": "0.6.0",
-  "description": "Statistics & probability for MathTS — descriptive stats, distributions, hypothesis tests, and combinatorics, every function externally oracle-pinned (SciPy/NumPy/closed-form)",
+  "description": "MathTS statistics, probability distributions, hypothesis tests and combinatorics",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -24,6 +24,11 @@
       "import": "./dist/native.js",
       "types": "./dist/native.d.ts",
       "default": "./dist/native.js"
+    },
+    "./internal/analysis": {
+      "import": "./dist/analysis.js",
+      "types": "./dist/analysis.d.ts",
+      "default": "./dist/analysis.js"
     }
   },
   "files": [
@@ -32,7 +37,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node build.mjs",
+    "build": "tsdown && bun run dts",
     "test": "bun test && vitest run --config vitest.kernels.config.ts",
     "test:watch": "vitest",
     "test:coverage": "node ../tools/test/statistics-coverage.mjs",
@@ -40,25 +45,16 @@
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
-    "build:prod": "node build.mjs --prod"
-  },
-  "tsdown": {
-    "fixedExtension": false,
-    "dts": false,
-    "outputOptions": {
-      "comments": {
-        "legal": true,
-        "annotation": true,
-        "jsdoc": false
-      }
-    },
-    "sourcemap": true
+    "build:prod": "tsdown --minify && bun run dts",
+    "dts": "tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
     "@danielsimonjr/mathts-arithmetic": "^0.2.5",
     "@danielsimonjr/mathts-core": "^0.31.0",
     "@danielsimonjr/mathts-geometry": "^0.2.0",
-    "@danielsimonjr/mathts-matrix": "^0.14.0"
+    "@danielsimonjr/mathts-matrix": "^0.14.0",
+    "@danielsimonjr/mathts-parallel": "^0.12.3",
+    "seedrandom": "^3.0.5"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
@@ -102,8 +98,5 @@
   "sideEffects": false,
   "engines": {
     "node": ">=22.12"
-  },
-  "peerDependencies": {
-    "@danielsimonjr/mathts-functions": "^0.90.0"
   }
 }

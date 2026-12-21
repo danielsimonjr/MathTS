@@ -94,6 +94,7 @@ input-position param types). Trust the **export surface in
 
 | You want…                                                                                  | Look in                                                                                         |
 | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Statistical kernels, distributions, inference and regression                               | `statistics/src/` and `core/src/special-functions/` via `@danielsimonjr/mathts-core/special`    |
 | Vector transforms and fraction parts                                                       | `functions/src/shared/`                                                                         |
 | Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate`                 |
 | Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                                     |
@@ -272,7 +273,7 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   `camelCase`, constants `UPPER_SNAKE_CASE`.
 - **Commits:** Conventional Commits (`feat(matrix):`, `fix(workbook):`). Atomic.
 - **Re-export packages** (`parser/`, `ast/`, `evaluator/`, `units/`, `numbers/`,
-  `linalg/`, `statistics/`, `signal/`) contain
+  `linalg/`, `signal/`) contain
   **no implementation** — edit the source package they re-export, not these.
 - **Conflict-resistant shared files.** `compat/src/index.ts` is wiring only: the
   function re-export list lives in `compat/src/factories/function-reexports.ts` (one name

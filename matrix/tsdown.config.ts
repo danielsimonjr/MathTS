@@ -6,6 +6,12 @@ const options = {
   format: 'esm',
   fixedExtension: false,
   dts: false,
+  // The internal entry loads both bundles. Compress expressions but keep names and formatted ESM.
+  minify: {
+    compress: { target: 'es2022', keepNames: { function: true, class: true } },
+    mangle: false,
+    codegen: { removeWhitespace: false, legalComments: 'inline' },
+  },
   outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
   sourcemap: true,
 } as const;
