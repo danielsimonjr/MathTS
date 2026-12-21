@@ -364,11 +364,12 @@ describe('CAS: Series', () => {
     });
   });
 
-  describe('series (alias)', () => {
-    it('should be an alias for taylor', () => {
+  describe('series', () => {
+    it('renders exact fractions for the same coefficients as taylor', () => {
       const s = series('exp(x)', 'x', 0, 3);
       const t = taylor('exp(x)', 'x', 0, 3);
-      expect(s).toBe(t);
+      expect(s).toBe('1 + x + x^2/2 + x^3/6');
+      expect(t).toBe('1 + x + 0.5*x^2 + 0.1666666667*x^3');
     });
   });
 

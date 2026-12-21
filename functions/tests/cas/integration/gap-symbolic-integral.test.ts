@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { symbolicIntegral, evaluate } from '@danielsimonjr/mathts-functions';
+import { symbolicIntegral, evaluate, integrate } from '@danielsimonjr/mathts-functions';
 
 /**
  * Symbolic indefinite integration over the supported subset (polynomials, power rule,
@@ -11,7 +11,10 @@ import { symbolicIntegral, evaluate } from '@danielsimonjr/mathts-functions';
 const dF = (F: string, x: number, h = 1e-5) =>
   ((evaluate(F, { x: x + h }) as number) - (evaluate(F, { x: x - h }) as number)) / (2 * h);
 
-describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
+describe.each([
+  ['symbolicIntegral', symbolicIntegral],
+  ['integrate', (expr: string, variable = 'x') => String(integrate(expr, variable))],
+])('%s — d/dx ∫f = f over the supported subset', (_name, antiderivative) => {
   const cases = [
     'x^3',
     '2*x + 3',
@@ -28,7 +31,7 @@ describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
   ];
   for (const f of cases) {
     it(`∫(${f})`, () => {
-      const F = symbolicIntegral(f, 'x');
+      const F = antiderivative(f, 'x');
       expect(F.startsWith('integral(')).toBe(false); // supported
       for (const x of [0.7, 1.3, 2.1]) {
         expect(dF(F, x)).toBeCloseTo(evaluate(f, { x }) as number, 4);
@@ -37,7 +40,7 @@ describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
   }
 
   it('∫ln(x) = x·ln(x) − x', () => {
-    const F = symbolicIntegral('log(x)');
+    const F = antiderivative('log(x)');
     for (const x of [0.5, 1.5, 3]) expect(dF(F, x)).toBeCloseTo(Math.log(x), 4);
   });
 
@@ -52,7 +55,7 @@ describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
     ];
     for (const [f, fn] of cases) {
       it(`∫(${f})`, () => {
-        const F = symbolicIntegral(f, 'x');
+        const F = antiderivative(f, 'x');
         expect(F.startsWith('integral(')).toBe(false);
         for (const x of [0.3, 2.7, 3.4]) expect(dF(F, x)).toBeCloseTo(fn(x), 4);
       });
@@ -71,7 +74,7 @@ describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
     ];
     for (const [f, fn] of cases) {
       it(`∫(${f})`, () => {
-        const F = symbolicIntegral(f, 'x');
+        const F = antiderivative(f, 'x');
         expect(F.startsWith('integral(')).toBe(false);
         for (const x of [0.4, 1.1, 1.9]) expect(dF(F, x)).toBeCloseTo(fn(x), 4);
       });
@@ -90,7 +93,7 @@ describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
     ];
     for (const [f, fn] of cases) {
       it(`∫(${f})`, () => {
-        const F = symbolicIntegral(f, 'x');
+        const F = antiderivative(f, 'x');
         expect(F.startsWith('integral(')).toBe(false);
         for (const x of [0.3, 2.7, 3.4]) expect(dF(F, x)).toBeCloseTo(fn(x), 4);
       });
@@ -99,11 +102,11 @@ describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
 
   it('returns an unevaluated marker for out-of-scope integrands', () => {
     // non-linear inner argument (needs a general u-substitution / Risch)
-    expect(symbolicIntegral('sin(x^2)')).toBe('integral(sin(x^2), x)');
+    expect(antiderivative('sin(x^2)')).toBe('integral(sin(x^2), x)');
   });
 
   it('∫1/(x^3-2) is now Layer 3 (no marker) and differentiates back', () => {
-    const F = symbolicIntegral('1/(x^3 - 2)', 'x');
+    const F = antiderivative('1/(x^3 - 2)', 'x');
     expect(F.startsWith('integral(')).toBe(false);
     for (const x of [0.4, 0.9, -0.7]) {
       expect(dF(F, x)).toBeCloseTo(evaluate('1/(x^3 - 2)', { x }) as number, 4);
@@ -111,7 +114,7 @@ describe('symbolicIntegral — d/dx ∫f = f over the supported subset', () => {
   });
 
   it('handles a custom integration variable', () => {
-    const F = symbolicIntegral('t^2', 't');
+    const F = antiderivative('t^2', 't');
     const dFt = (val: number) =>
       ((evaluate(F, { t: val + 1e-5 }) as number) - (evaluate(F, { t: val - 1e-5 }) as number)) /
       2e-5;

@@ -56,6 +56,20 @@ function evaluateAt(dense: readonly number[], zr: number, zi: number): Evaluatio
   return { valueRe, valueIm, slopeRe, slopeIm, scale };
 }
 
+/** Polish a companion eigenvalue by Newton iteration and check its scaled residual. */
+export function refineComplexRoot(dense: readonly number[], z: Complex): Complex {
+  for (let i = 0; i < 8; i++) {
+    const e = evaluateAt(dense, z.re, z.im);
+    if ((e.valueRe === 0 && e.valueIm === 0) || (e.slopeRe === 0 && e.slopeIm === 0)) break;
+    const delta = new Complex(e.valueRe, e.valueIm).div(new Complex(e.slopeRe, e.slopeIm));
+    z = z.sub(delta);
+    if (delta.abs() <= Number.EPSILON * z.abs()) break;
+  }
+  if (!vanishesAt(dense, z.re, z.im))
+    throw new RangeError('solve: polynomial root did not converge');
+  return new Complex(...snapComplexRoot(dense, z.re, z.im));
+}
+
 /** True when the integer `n` is an exact zero of a polynomial with safe-integer coefficients. */
 function integerIsExactZero(dense: readonly number[], n: number): boolean {
   const point = BigInt(n);

@@ -4,6 +4,20 @@ import { solve, solveExact, evaluate, PolynomialDegreeError } from '../../../src
 import type { ExactSolution } from '../../../src/index.js';
 
 const solveWith = solve;
+
+/** The real pair comes first, followed by the non-real conjugate pair. */
+function quarticPairs(expr: string, re: number, im: number) {
+  const roots = solveWith(expr, 'x');
+  expect(roots).toHaveLength(4);
+  const pair = roots.slice(2);
+  for (const z of pair) {
+    if (!(z instanceof Complex)) throw new TypeError('Expected a complex root');
+    expect(z.re).toBeCloseTo(re, 12);
+    expect(Math.abs(z.im)).toBeCloseTo(im, 12);
+  }
+  expect(pair[0]).not.toEqual(pair[1]);
+  return roots.slice(0, 2);
+}
 const exact = (equation: string): ExactSolution => solveExact(equation, 'x');
 
 describe('#884 solve returns a finite solution set; solveExact returns the periodic one', () => {
@@ -273,11 +287,11 @@ describe('#884 solve returns a finite solution set; solveExact returns the perio
     });
 
     it('a polynomial of degree 4 with an irrational coefficient has its real roots', () => {
-      const r = solveWith('pi*x^4-1', 'x') as number[];
+      const r = quarticPairs('pi*x^4-1', 0, Math.PI ** -0.25);
       expect(r).toHaveLength(2);
       expect(r[1]).toBeCloseTo(Math.PI ** -0.25, 12);
       expect(r[0]).toBeCloseTo(-(Math.PI ** -0.25), 12);
-      expect(solveWith('x^4-e', 'x')).toHaveLength(2);
+      expect(quarticPairs('x^4-e', 0, Math.E ** 0.25)).toHaveLength(2);
     });
 
     it('a coefficient with pi is still a polynomial coefficient', () => {
@@ -531,15 +545,17 @@ describe('#884 solve returns a finite solution set; solveExact returns the perio
       expect(solveWith('sqrt(2)*sqrt(2)*x - 2', 'x')).toEqual([1]);
     });
 
-    it('degree 4 and above are real roots by Sturm isolation, not a scan window', () => {
+    it('degree 4 and above include Sturm roots and non-real roots', () => {
       expect(solveWith('x^4-5*x^2+4', 'x')).toEqual([-2, -1, 1, 2]);
       expect(solveWith('x^5-5*x^3+4*x', 'x')).toEqual([-2, -1, 0, 1, 2]);
-      expect(solveWith('x^4+1', 'x')).toEqual([]);
+      const nonReal = solveWith('x^4+1', 'x');
+      expect(nonReal).toHaveLength(4);
+      expect(nonReal.every((z) => z instanceof Complex)).toBe(true);
       expect(solveWith('(x-1)^2*(x+2)^2', 'x')).toEqual([-2, 1]);
     });
 
     it('a root far outside the old scan window is found', () => {
-      const r = solveWith('(x-5000)*(x^3+1)', 'x') as number[];
+      const r = quarticPairs('(x-5000)*(x^3+1)', 0.5, Math.sqrt(3) / 2);
       expect(r).toHaveLength(2);
       expect(r[0]).toBe(-1);
       expect(r[1]).toBeCloseTo(5000, 8);
@@ -563,7 +579,7 @@ describe('#884 solve returns a finite solution set; solveExact returns the perio
       const cubic = solveWith('x^3-1e18', 'x');
       expect(cubic[0]).toBeCloseTo(1e6, 6);
       expect(cubic).toHaveLength(3);
-      expect(solveWith('x^4-1e24', 'x')).toEqual([-1e6, 1e6]);
+      expect(quarticPairs('x^4-1e24', 0, 1e6)).toEqual([-1e6, 1e6]);
     });
 
     it('x^2-1e-18 and x^2-1e-20 are +-1e-9 and +-1e-10, not 0', () => {
@@ -612,7 +628,7 @@ describe('#884 solve returns a finite solution set; solveExact returns the perio
 
     it('does not snap a root of a quadratic or a quartic near an integer', () => {
       expect(solveWith('(x-1.000000001)*(x+3)', 'x')).toEqual([-3, 1.000000001]);
-      const quartic = solveWith('(x-1.000000001)*(x+3)*(x^2+1)', 'x');
+      const quartic = quarticPairs('(x-1.000000001)*(x+3)*(x^2+1)', 0, 1);
       expect(quartic).toEqual([-3, 1.000000001]);
     });
 
@@ -629,7 +645,7 @@ describe('#884 solve returns a finite solution set; solveExact returns the perio
     });
   });
 
-  describe('an identity has no finite list of solutions: it throws, and [] means no real root', () => {
+  describe('an identity has no finite list of solutions: it throws, and [] means no solution', () => {
     it('x^2-x^2, 0*x and x=x throw an error that names the identity', () => {
       for (const equation of ['x^2-x^2', '0*x', '0*x=0', 'x=x', '(x+1)^2=x^2+2*x+1', '5-5']) {
         expect(() => solveWith(equation, 'x'), equation).toThrow(/every value of x is a solution/);
@@ -637,10 +653,10 @@ describe('#884 solve returns a finite solution set; solveExact returns the perio
       }
     });
 
-    it('an equation with no real root gives [], so [] never means an identity', () => {
+    it('an equation with no solution gives [], so [] never means an identity', () => {
       expect(solveWith('1=2', 'x')).toEqual([]);
       expect(solveWith('x-x+1', 'x')).toEqual([]);
-      expect(solveWith('x^4+1', 'x')).toEqual([]);
+      expect(solveWith('x^4+1', 'x').filter((r) => typeof r === 'number')).toEqual([]);
     });
 
     it('a noise-level coefficient is zero: 0.1x^2-0.3x^2+0.2x^2 is an identity with x-x', () => {

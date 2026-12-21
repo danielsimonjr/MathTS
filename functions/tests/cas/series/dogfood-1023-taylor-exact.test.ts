@@ -19,7 +19,7 @@ describe('#1023 taylor with a singularity near the contour', () => {
   });
 
   it('series(log(1+x), x, 0, 4) has the alternating harmonic coefficients', () => {
-    expect(series('log(1+x)', 'x', 0, 4)).toBe('x - 0.5*x^2 + 0.3333333333*x^3 - 0.25*x^4');
+    expect(series('log(1+x)', 'x', 0, 4)).toBe('x - x^2/2 + x^3/3 - x^4/4');
   });
 
   it('seriesCoefficient(1/(1-x), x, 0, 3) is exactly 1', () => {

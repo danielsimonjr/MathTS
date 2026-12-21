@@ -1,4 +1,13 @@
-import { Complex } from '@danielsimonjr/mathts-core';
+import { laurentQuotient, jetCoefficients } from '../series/taylor-jet.js';
+import {
+  type AstNode,
+  callName,
+  constantValue,
+  operatorName,
+  parseTree,
+  polynomialCoefficients,
+} from './syntax-tree.js';
+import { Complex, Fraction } from '@danielsimonjr/mathts-core';
 import {
   taylorCoefficients,
   buildTerm,
@@ -6,7 +15,7 @@ import {
   formatCoeff,
   numericalDerivative,
 } from './helpers.js';
-import { partialDerivative } from './calculus.js';
+import { partialDerivative, unwrapParens } from './calculus.js';
 /** Double-precision numeric value used by the CAS. */
 type f64 = number;
 
@@ -140,8 +149,76 @@ export function multivariateTaylor(expr: string, vars: string[], x0: f64[], n: n
   return terms.join(' + ').replace(/\+ -/g, '- ') || '0';
 }
 
+/** Render a simple fraction only if it reproduces the jet to rounding accuracy. */
+function seriesTerm(c: number, base: string, power: number): string {
+  if (c === 0) return '';
+  const abs = Math.abs(c);
+  const f = Fraction.fromNumber(abs);
+  const rational = Math.abs(Number(f) - abs) <= 8 * Number.EPSILON * abs;
+  const numerator = rational ? String(f.numerator) : String(abs);
+  const denominator = rational && f.denominator !== 1n ? String(f.denominator) : '';
+  const term = Math.abs(power) === 1 ? base : `${base}^${Math.abs(power)}`;
+  const sign = c < 0 ? '-' : '';
+  if (power < 0) return sign + numerator + '/' + (denominator ? `(${denominator}*${term})` : term);
+  const product = power === 0 ? numerator : numerator === '1' ? term : numerator + '*' + term;
+  return sign + product + (denominator ? '/' + denominator : '');
+}
+
+/** A nonintegral power of a base that vanishes at the center. */
+function branchBase(tree: AstNode, variable: string, center: number): AstNode | undefined {
+  const args = tree.args;
+  if (!args?.length) return undefined;
+  const p =
+    callName(tree) === 'sqrt' ? 0.5 : operatorName(tree) === 'pow' ? constantValue(args[1]) : null;
+  return p !== null &&
+    !Number.isInteger(p) &&
+    jetCoefficients(args[0], variable, center, 0)?.[0] === 0
+    ? args[0]
+    : undefined;
+}
+
+/** Align powers before adding two principal parts, including cancellation. */
+function expansion(
+  node: AstNode,
+  variable: string,
+  center: number,
+  n: number
+): { order: number; coeffs: number[] } {
+  const tree = unwrapParens(node);
+  const op = operatorName(tree);
+  if ((op === 'add' || op === 'subtract') && tree.args?.length === 2) {
+    const [a, b] = tree.args.map((arg) => expansion(arg, variable, center, n));
+    const order = Math.max(a.order, b.order);
+    const coeffs = Array.from(
+      { length: order + n + 1 },
+      (_, k) =>
+        (a.coeffs[k - order + a.order] ?? 0) +
+        (op === 'add' ? 1 : -1) * (b.coeffs[k - order + b.order] ?? 0)
+    );
+    return { order, coeffs };
+  }
+  const pole = laurentQuotient(tree, variable, center, n);
+  if (pole) return pole;
+  const coeffs = jetCoefficients(tree, variable, center, n);
+  if (coeffs) return { order: 0, coeffs };
+  // Contour fitting assumes analyticity. Do not fit across an unsupported branch.
+  const singular = (node: AstNode): boolean => {
+    const t = unwrapParens(node);
+    return Boolean(
+      branchBase(t, variable, center) ||
+      (operatorName(t) === 'divide' &&
+        t.args &&
+        jetCoefficients(t.args[1], variable, center, 0)?.[0] === 0) ||
+      t.args?.some(singular)
+    );
+  };
+  if (singular(tree)) throw new RangeError('series: unsupported singularity at expansion point');
+  return { order: 0, coeffs: taylorCoefficients(tree.toString(), variable, center, n) };
+}
+
 /**
- * Power series expansion (alias for taylor).
+ * Expand through order n, including the principal part of a Laurent quotient.
+ * Preserve fractional powers at a branch point instead of fitting a Taylor polynomial.
  *
  * @param expr - Expression string
  * @param varName - Variable name
@@ -150,7 +227,21 @@ export function multivariateTaylor(expr: string, vars: string[], x0: f64[], n: n
  * @returns Power series as expression string
  */
 export function series(expr: string, varName: string, x0: f64 = 0, n: number = 5): string {
-  return taylor(expr, varName, x0, n);
+  x0 = realCenter('series', x0);
+  const parsed = parseTree(expr);
+  if (!parsed) throw new TypeError('series: invalid expression');
+  const tree = unwrapParens(parsed);
+  const branch = branchBase(tree, varName, x0);
+  if (branch && polynomialCoefficients(branch, varName)?.length === 2) return expr.trim();
+  const { order, coeffs } = expansion(tree, varName, x0, n);
+  const base = x0 === 0 ? varName : `(${varName} - ${x0})`;
+  return (
+    coeffs
+      .map((c, i) => seriesTerm(c, base, i - order))
+      .filter(Boolean)
+      .join(' + ')
+      .replace(/\+ -/g, '- ') || '0'
+  );
 }
 
 /**

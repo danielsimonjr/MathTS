@@ -21,7 +21,6 @@ import {
   linearRegression,
   skewness,
   kurtosis,
-  evaluate,
   integrate,
   fourierSeries,
   solve,
@@ -316,22 +315,12 @@ describe('combinations collection support', () => {
 });
 
 // ---------------------------------------------------------------------------
-// CAS: compile-once evaluation gives the same numbers as per-point evaluate
+// CAS: compiled numeric paths
 // ---------------------------------------------------------------------------
 
 describe('cas numeric paths (compiled once)', () => {
-  it('integrate (Simpson) matches an evaluate-based oracle', () => {
-    const n = 1000;
-    const a = 0;
-    const b = 2;
-    const h = (b - a) / n;
-    let sum =
-      (evaluate('x^3 + sin(x)', { x: a }) as number) +
-      (evaluate('x^3 + sin(x)', { x: b }) as number);
-    for (let i = 1; i < n; i++) {
-      sum += (i % 2 === 0 ? 2 : 4) * (evaluate('x^3 + sin(x)', { x: a + i * h }) as number);
-    }
-    expect(integrate('x^3 + sin(x)', 'x', a, b)).toBe((sum * h) / 3);
+  it('adaptive integrate matches the analytic integral', () => {
+    expect(integrate('x^3 + sin(x)', 'x', 0, 2)).toBeCloseTo(5 - Math.cos(2), 12);
   });
 
   it('fourierSeries of x recovers 2(-1)^(k+1)/k sine coefficients', () => {
