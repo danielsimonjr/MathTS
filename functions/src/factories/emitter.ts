@@ -1,5 +1,3 @@
-import { TinyEmitter } from 'tiny-emitter';
-
 /** Event methods (`on`, `off`, `once`, `emit`) that `mixin` adds to an object. */
 export interface EmitterMixin {
   on: (event: string, callback: (...args: unknown[]) => void, context?: unknown) => void;
@@ -8,21 +6,72 @@ export interface EmitterMixin {
   emit: (event: string, ...args: unknown[]) => void;
 }
 
+type EventCallback = (...args: unknown[]) => void;
+
+interface ListenerCallback {
+  (...args: unknown[]): void;
+  _?: EventCallback;
+}
+
+interface ListenerEntry {
+  fn: ListenerCallback;
+  ctx: unknown;
+}
+
 /**
  * Extend given object with emitter functions `on`, `off`, `once`, `emit`
  * @param obj - Object to extend with emitter functions
  * @return The object with emitter methods
  */
 export function mixin<T extends object>(obj: T): T & EmitterMixin {
-  // create event emitter
-  const emitter = new TinyEmitter();
+  const listeners = new Map<string, ListenerEntry[]>();
 
-  // bind methods to obj (we don't want to expose the emitter.e Array...)
-  const extendedObj = obj as T & EmitterMixin;
-  extendedObj.on = emitter.on.bind(emitter);
-  extendedObj.off = emitter.off.bind(emitter);
-  extendedObj.once = emitter.once.bind(emitter);
-  extendedObj.emit = emitter.emit.bind(emitter);
+  const on = (event: string, callback: EventCallback, context?: unknown): void => {
+    let entries = listeners.get(event);
+    if (!entries) {
+      entries = [];
+      listeners.set(event, entries);
+    }
+    entries.push({ fn: callback, ctx: context });
+  };
 
-  return extendedObj;
+  const off = (event: string, callback?: EventCallback): void => {
+    if (!callback) {
+      listeners.delete(event);
+      return;
+    }
+    const entries = listeners.get(event);
+    if (!entries) {
+      return;
+    }
+    const remaining = entries.filter((entry) => entry.fn !== callback && entry.fn._ !== callback);
+    if (remaining.length > 0) {
+      listeners.set(event, remaining);
+    } else {
+      listeners.delete(event);
+    }
+  };
+
+  const once = (event: string, callback: EventCallback, context?: unknown): void => {
+    const listener: ListenerCallback = (...args: unknown[]): void => {
+      off(event, listener);
+      callback.apply(context, args);
+    };
+    listener._ = callback;
+    on(event, listener, context);
+  };
+
+  const emit = (event: string, ...args: unknown[]): void => {
+    const entries = listeners.get(event);
+    if (!entries) {
+      return;
+    }
+    const snapshot = entries.slice();
+    for (const entry of snapshot) {
+      entry.fn.apply(entry.ctx, args);
+    }
+  };
+
+  const methods: EmitterMixin = { on, off, once, emit };
+  return Object.assign(obj, methods);
 }
