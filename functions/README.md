@@ -132,19 +132,18 @@ A native function returns the class of its matrix operand when the operation sup
 - For numeric `setCartesian`, `setDifference`, `setDistinct`, `setIntersect`, `setSymDifference` and `setUnion` results, the first matrix operand determines the result family. A matrix-package result uses one column for flat sets and two for Cartesian pairs. Results with non-number entries use boxed storage.
 - With a native matrix and a JavaScript number, `ceil`, `floor` and `fix` preserve the matrix class where the result can use it. A sparse operand can yield a dense result when signed zeros must be retained.
 - `lsolve`, `lusolve` and `usolve` return a native dense column for numeric solutions from native sparse coefficients. Boxed right-hand sides and exact or complex solutions retain their existing result classes.
-- `isPrime` returns a boxed boolean mask for a native sparse operand.
+- `concat`, `kron`, `diff`, `gcd`, `nthRoot` and `compareText` preserve native dense or sparse storage for numeric results. This includes a matrix of roots and either order of a matrix and a number in `gcd`.
+- `corr` returns a rank-one native dense vector of row correlations for a native matrix first operand. Two rank-one samples give a scalar. An Array first operand keeps its Array result.
+- `sqrtm`, `lyap`, `sylvester` and `pow` can fill in zero entries. They return native dense matrices for nonempty native inputs, including sparse inputs. An empty sparse matrix keeps its storage in `pow` and `sqrtm`.
 
-Read dimensions from dense `shape` or sparse `rows` and `cols`. Use `toArray()` to read entries from either class. Scalar and structured results retain their documented form.
+**Breaking change (#2005).** Numeric matrix results that previously used boxed storage now use the matrix package classes. Replace boxed `size()` calls with dense `shape` or sparse `rows` and `cols`. Replace boxed `valueOf()` calls with `toArray()`. Use `toFlatArray()` for a rank-one dense vector. Scalar and structured results retain their documented form.
 
 ### Exceptions
 
-Some factory paths still box matrix-package operands. The remaining cases are tracked in [#2005](https://github.com/danielsimonjr/MathTS/issues/2005).
-
-- Directed rounding with a matrix and a BigNumber precision argument, and `nthRoot` with two matrices.
-- `compareText` and `equalText`.
-- `concat`, `corr`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars for affected matrix-package operands.
-- Arithmetic on mixed matrix and Array operands where dispatch still produces a boxed result.
-- `matrixFromRows`, `matrixFromColumns`, `apply`, `mapSlices`, `diag`, `intersect` and `map`, as recorded in the collection difference fixtures.
+- `isPrime` and `equalText` return a boxed dense boolean mask for both native dense and native sparse operands. Numeric storage cannot distinguish booleans from numbers.
+- Directed rounding with a BigNumber precision can produce BigNumber entries. Those entries require exact storage.
+- Mixed Array and matrix calls can use the factory's boxed output when the operands have different storage. This affects `add`, `subtract`, `divide`, `mod`, `atan2`, `bitOr`, `bitXor`, `compare`, `dotDivide`, `dotPow`, `leftShift`, `rightArithShift`, `rightLogShift` and `nullish`.
+- `cross`, `flatten`, `matrixFromRows` and `matrixFromColumns` can return boxed results when the factory changes the vector layout. `apply`, `mapSlices`, `diag`, `intersect` and `map` can return Arrays. See the [collection differences](tests/fixtures/collection-differences.json) for the affected operand positions.
 
 ## Evaluator bundle sizes
 

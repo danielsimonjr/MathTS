@@ -33,9 +33,10 @@ describe('corr with mixed Array and matrix operands', () => {
         corr(boxed, array),
         evaluate('corr(left, right)', { left: boxed, right: array }),
       ]) {
-        if (boxed === dense) {
-          // The native dense adapter uses Arrays for rank-one results.
-          expect(result).toEqual([0.8, -0.8]);
+        if (boxed instanceof DenseMatrix || boxed instanceof SparseMatrix) {
+          expect(result).toBeInstanceOf(DenseMatrix);
+          expect(result).toMatchObject({ shape: [2] });
+          expect(result instanceof DenseMatrix && result.toFlatArray()).toEqual([0.8, -0.8]);
         } else {
           expect((result as { toArray(): unknown }).toArray()).toEqual([0.8, -0.8]);
         }

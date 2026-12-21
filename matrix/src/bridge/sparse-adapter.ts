@@ -104,8 +104,8 @@ export function cscToPublic(m: BridgeSparseMatrix): SparseMatrix | unknown[][] {
  * two-dimensional result of numbers becomes the public `DenseMatrix`. An empty two-dimensional
  * result (0 x 0, 0 x n or n x 0) has no entry, so it is a public `DenseMatrix` of the same size;
  * its nested array cannot show the size of an n x 0 result. Any other result (a boolean,
- * Complex, BigNumber or Fraction entry, or one dimension) is the nested `Array` of the same
- * values. The public class stores a `Float64Array`, and cannot hold such a result.
+ * Complex, BigNumber or Fraction entry, or one dimension) is the `Array` of the same
+ * values. The caller decides whether a list represents a numeric vector.
  */
 export function denseToPublic(m: BridgeDenseMatrix): DenseMatrix | unknown[] {
   const size = m.size();
@@ -115,6 +115,27 @@ export function denseToPublic(m: BridgeDenseMatrix): DenseMatrix | unknown[] {
     data.length > 0 &&
     data.every((row) => Array.isArray(row) && row.every((x) => typeof x === 'number'));
   return numeric2d ? DenseMatrix.fromArray(data as number[][]) : data;
+}
+
+/** Restore numeric factory results, including vectors. Keep boxed entries that need exact storage. */
+function numericMatrixResult(
+  result: BridgeDenseMatrix,
+  sparse: boolean,
+  diffInput?: unknown
+): DenseMatrix | SparseMatrix | BridgeDenseMatrix {
+  const data = denseToPublic(result);
+  if (Array.isArray(data)) {
+    if (result.size().length !== 1 || !data.every((v): v is number => typeof v === 'number'))
+      return result;
+    // The difference of a single row is [], which cannot carry the column count.
+    if (data.length === 0) {
+      if (isSparseMatrix(diffInput)) return SparseMatrix.zeros(0, diffInput.cols);
+      if (isDenseMatrix(diffInput) && diffInput.shape.length === 2)
+        return DenseMatrix.zeros(0, diffInput.cols);
+    }
+    return DenseMatrix.fromArray(data);
+  }
+  return sparse ? SparseMatrix.fromDense(data) : data;
 }
 
 function toPublicDeep(x: unknown, dense = false): unknown {
@@ -182,6 +203,8 @@ export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name
 export function adaptSparse(fn: (...args: never[]) => unknown, name: string) {
   const arrays = typedArrayMode(fn);
   const columnSolve = name === 'lsolve' || name === 'usolve' || name === 'lusolve';
+  const preserve = ['concat', 'diff', 'gcd', 'kron', 'nthRoot'].includes(name);
+  const numeric = preserve || ['corr', 'lyap', 'sqrtm', 'sylvester'].includes(name);
   const wrapped = function (this: unknown, ...args: unknown[]): unknown {
     let adapted: unknown[] | undefined;
     let converted: number[] | undefined;
@@ -212,15 +235,12 @@ export function adaptSparse(fn: (...args: never[]) => unknown, name: string) {
       for (let i = 0; i < adapted.length; i++) adapted[i] = toPlainArrays(adapted[i]);
     }
     if (adapted === undefined) return Reflect.apply(fn, this, args);
-    if (converted === undefined) {
-      const out = Reflect.apply(fn, this, adapted);
-      return denseIn ? toPublicDeep(out, true) : out;
-    }
+    if (!denseIn && !converted) return Reflect.apply(fn, this, adapted);
     let result: unknown;
     try {
       result = Reflect.apply(fn, this, adapted);
     } catch (e) {
-      if (rejectsConvertedArgument(e, name, converted!)) {
+      if (converted && rejectsConvertedArgument(e, name, converted)) {
         throw new TypeError(
           `${name} does not accept a SparseMatrix (CSR) for this signature. ` +
             `Convert the argument with toDense() first, for example ${name}(m.toDense(), ...).`,
@@ -229,9 +249,20 @@ export function adaptSparse(fn: (...args: never[]) => unknown, name: string) {
       }
       throw e;
     }
+    if (numeric && result instanceof BridgeDenseMatrix) {
+      return numericMatrixResult(
+        result,
+        preserve && !denseIn,
+        name === 'diff' ? args[0] : undefined
+      );
+    }
+    if (numeric && result instanceof BridgeSparseMatrix) {
+      const native = cscToPublic(result);
+      return Array.isArray(native) ? result : native;
+    }
     if (
       columnSolve &&
-      converted[0] === 0 &&
+      converted?.[0] === 0 &&
       !factoryChecks.isMatrix(args[1]) &&
       result instanceof BridgeDenseMatrix
     ) {

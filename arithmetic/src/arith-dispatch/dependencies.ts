@@ -13,7 +13,6 @@ export { modWithFloor } from '../arith-factories/integer/mod-with-floor.js';
 export { divideInverse } from './divide-inverse.js';
 export { exactReductions } from './exact-reductions.js';
 export { factoryImplementation, factorySignatures } from '../factory-scope/factory-signatures.js';
-export { matrixWithNumber, nativeRoundingResult } from './rounding-matrix-result.js';
 export {
   logReal,
   logRealBase,

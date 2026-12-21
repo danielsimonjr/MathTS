@@ -229,6 +229,7 @@ export const pow = mathTyped('pow', {
         ? SparseMatrix.fromDense(DenseMatrix.zeros(0, 0))
         : sparseOfSize([], [0, 0]);
     }
+    if (isSparseMatrix(a)) return DenseMatrix.fromArray(matrixPowNumber(a.toArray(), b));
     return denseOfSize(matrixPowRows(sparseToArray(a), b), [n, n]);
   },
   'Array, number': (a: unknown[], b: f64): unknown[][] => {
