@@ -89,6 +89,12 @@ describe('CAS #1598 against SymPy ' + oracle.sympy, () => {
       expect(integrate(expr, 'x', Infinity, 0)).toBeCloseTo(-expected, 10);
     });
   }
+  it('rejects non-finite estimates for divergent improper integrals', () => {
+    const identity = (x: number) => x;
+    expect(() => quad(identity, 0, Infinity)).toThrow(RangeError);
+    expect(() => nintegrate(identity, 0, Infinity)).toThrow(RangeError);
+  });
+
   it('maps left and two-sided infinite intervals and honors the panel budget', () => {
     expect(nintegrate(Math.exp, -Infinity, 0)).toBeCloseTo(1, 11);
     const f = (x: number) => Math.exp(-x * x);

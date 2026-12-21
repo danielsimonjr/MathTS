@@ -397,7 +397,7 @@ export function limit(expr: string, varName: string, value: f64, dir?: 'left' | 
   // Try direct evaluation first
   try {
     const direct = evalAt(expr, varName, value);
-    if (isFinite(direct) && !isNaN(direct)) return direct;
+    if (isFinite(direct)) return direct;
   } catch {
     // Fall through to numerical approach
   }
@@ -419,59 +419,57 @@ export function limit(expr: string, varName: string, value: f64, dir?: 'left' | 
     // The two samples nearest the point overflow to one infinity (exp(1/x)): the limit is it.
     const [nearA, nearB] = vals.slice(-2);
     if (nearA === nearB && (nearA === Infinity || nearA === -Infinity)) return nearA;
-    const valid = vals.filter((v) => isFinite(v) && !isNaN(v));
-    if (valid.length === 0) return NaN;
-    if (valid.length === 1) return valid[0];
-    const last = valid[valid.length - 1];
+    const valid = vals.filter(isFinite);
+    const count = valid.length;
+    if (count === 0) return NaN;
+    if (count === 1) return valid[0];
+    const sizes = valid.map(Math.abs);
+    const lastSize = sizes[count - 1];
+    const previousSize = sizes[count - 2];
     // Values that fall in size by a factor of 2 or more at every step go to 0: the nearest
     // sample is only the size of the function at 1e-10 (x*log(x) gives -2.3e-9 there).
     if (
-      valid.length >= 3 &&
-      valid.every(
-        (v, i) =>
-          v !== 0 &&
-          (i === 0 || LIMIT_VANISHING_STEP_FACTOR * Math.abs(v) <= Math.abs(valid[i - 1]))
-      )
+      count >= 3 &&
+      sizes.every((v, i) => v !== 0 && (i === 0 || LIMIT_VANISHING_STEP_FACTOR * v <= sizes[i - 1]))
     ) {
       return 0;
     }
     // Values that change sign twice or more and do not fall in size oscillate: no limit.
-    const largest = Math.max(...valid.map(Math.abs));
+    const largest = Math.max(...sizes);
     let signChanges = 0;
-    for (let i = 1; i < valid.length; i++) if (valid[i] * valid[i - 1] < 0) signChanges++;
+    for (let i = 1; i < count; i++) if (valid[i] * valid[i - 1] < 0) signChanges++;
     if (
       signChanges >= 2 &&
-      Math.max(Math.abs(last), Math.abs(valid[valid.length - 2])) >=
-        LIMIT_OSCILLATION_SIZE_RATIO * largest
+      Math.max(lastSize, previousSize) >= LIMIT_OSCILLATION_SIZE_RATIO * largest
     ) {
       return NaN;
     }
     // Values that grow at every step, by 100 times in all and at least 2 times in the last
     // step, diverge: the limit is infinite, and the last sample is only its size at 1e-10.
     if (
-      valid.length >= 3 &&
-      valid.every((v, i) => i === 0 || Math.abs(v) > Math.abs(valid[i - 1])) &&
-      Math.abs(last) >= 100 * Math.abs(valid[0]) &&
-      Math.abs(last) >= 2 * Math.abs(valid[valid.length - 2])
+      count >= 3 &&
+      sizes.every((v, i) => i === 0 || v > sizes[i - 1]) &&
+      lastSize >= 100 * sizes[0] &&
+      lastSize >= 2 * previousSize
     ) {
-      return last > 0 ? Infinity : -Infinity;
+      return valid[count - 1] > 0 ? Infinity : -Infinity;
     }
     // Values that move by one sign at every step, with steps that do not shrink, diverge
     // (log(x) moves by -4.6 for each factor of 100). A convergent sequence has shrinking steps.
-    if (valid.length >= 3) {
+    if (count >= 3) {
       const d = valid.slice(1).map((v, i) => v - valid[i]);
       const oneSign = d.every((s) => s > 0) || d.every((s) => s < 0);
       const notShrinking = d.every(
         (s, i) => i === 0 || Math.abs(s) >= LIMIT_DIVERGENT_STEP_RATIO * Math.abs(d[i - 1])
       );
-      const large = Math.abs(d[d.length - 1]) >= LIMIT_DIVERGENT_STEP_SIZE * Math.abs(last);
+      const large = Math.abs(d[d.length - 1]) >= LIMIT_DIVERGENT_STEP_SIZE * lastSize;
       if (oneSign && notShrinking && large) return d[0] > 0 ? Infinity : -Infinity;
     }
     // Converged values: take the sample that differs least from the one before it. The last
     // sample is not safe, because a difference of two close values (1 - cos(h)) rounds to 0.
-    let best = valid.length - 1;
+    let best = count - 1;
     let bestDiff = Math.abs(valid[best] - valid[best - 1]);
-    for (let i = valid.length - 2; i >= 1; i--) {
+    for (let i = count - 2; i >= 1; i--) {
       const diff = Math.abs(valid[i] - valid[i - 1]);
       if (diff < bestDiff) {
         best = i;

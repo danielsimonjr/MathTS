@@ -37,6 +37,7 @@ function finiteInterval(
   a: number,
   b: number
 ): [(x: number) => number, number, number] {
+  if (typeof a !== 'number' || typeof b !== 'number') return [f, a, b];
   if (a > b && (a === Infinity || b === -Infinity)) return finiteInterval((x) => -f(x), b, a);
   if (a < b && b === Infinity) {
     if (a === -Infinity)
@@ -83,6 +84,8 @@ export function quad(
  * lower limit's unit, a Unit-returning integrand is stripped to that unit, and the
  * result and error estimate carry integrand-unit times variable-unit (a plain
  * number when that product is dimensionless). Numeric bounds can include either infinity.
+ * For infinite bounds, a non-finite estimate raises RangeError. A finite estimate
+ * can still have `converged: false` when the quadrature budget runs out.
  */
 export function quad(
   f: (x: never) => unknown,
@@ -93,6 +96,9 @@ export function quad(
   const { aNum, bNum, xUnit } = normalizeLimits('quad', a, b);
   const adapter = createUnitCallbackAdapter('quad', f, xUnit, 'integrand');
   const r = quadNumeric(...finiteInterval(adapter.call, aNum, bNum), opts);
+  if ((!Number.isFinite(aNum) || !Number.isFinite(bNum)) && !Number.isFinite(r.value)) {
+    throw new RangeError('quad: the improper integral estimate is not finite');
+  }
   const yUnit = adapter.getYUnit() ?? null;
   if (xUnit === null && yUnit === null) return r;
   return {
