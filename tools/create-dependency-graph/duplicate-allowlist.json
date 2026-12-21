@@ -456,8 +456,8 @@
     },
     {
       "names": ["createMap"],
-      "filesGlob": ["matrix/src/bridge/matrix-factories/map.ts"],
-      "reason": "same name, different function: matrix/src/bridge/matrix-factories/map.ts's createMap is the mathjs `map` factory (element-wise map over Matrix/array); core/src/collections/map.ts's createMap builds a JS Map from entries. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["matrix/src/bridge/matrix-factories/collection-ops/map.ts"],
+      "reason": "same name, different function: matrix/src/bridge/matrix-factories/collection-ops/map.ts's createMap is the mathjs `map` factory (element-wise map over Matrix/array); core/src/collections/map.ts's createMap builds a JS Map from entries. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["createTypedFunction"],

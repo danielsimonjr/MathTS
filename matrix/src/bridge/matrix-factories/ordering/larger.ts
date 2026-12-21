@@ -6,13 +6,13 @@ import {
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { comparisonRows } from '../collection-binary.js';
-import { mixedOrderRows } from '../live-tolerance.js';
+import { comparisonRows } from '../../collection-binary.js';
+import { mixedOrderRows } from '../../live-tolerance.js';
 import { createCompareUnits } from './compareUnits.js';
 
-// Type definitions for smaller
+// Type definitions for larger
 interface BigNumberType {
-  lessThan(n: BigNumberType): boolean;
+  gt(n: BigNumberType): boolean;
 }
 
 interface FractionType {
@@ -35,7 +35,7 @@ interface SparseMatrixConstructor {
   new (...args: unknown[]): unknown;
 }
 
-interface SmallerDependencies {
+interface LargerDependencies {
   typed: TypedFunction;
   config: ConfigOptions;
   bignumber: BigNumberFactory;
@@ -45,25 +45,25 @@ interface SmallerDependencies {
   SparseMatrix: SparseMatrixConstructor;
 }
 
-interface SmallerNumberDependencies {
+interface LargerNumberDependencies {
   typed: TypedFunction;
   config: ConfigOptions;
 }
 
-const name = 'smaller';
+const name = 'larger';
 const dependencies = ['typed', 'config', 'bignumber', 'matrix', 'DenseMatrix', 'SparseMatrix'];
 
-export const createSmaller = /* #__PURE__ */ factory(
+export const createLarger = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed, config, bignumber, matrix, DenseMatrix, SparseMatrix }: SmallerDependencies) => {
+  ({ typed, config, bignumber, matrix, DenseMatrix, SparseMatrix }: LargerDependencies) => {
     const compareUnits = createCompareUnits({ typed });
 
     /**
-     * Test whether value x is smaller than y.
+     * Test whether value x is larger than y.
      *
-     * The function returns true when x is smaller than y and the relative
-     * difference between x and y is smaller than the configured relTol and absTol. The
+     * The function returns true when x is larger than y and the relative
+     * difference between x and y is larger than the configured relTol and absTol. The
      * function cannot be used to compare values smaller than approximately 2.22e-16.
      *
      * For matrices, the function is evaluated element wise.
@@ -71,42 +71,42 @@ export const createSmaller = /* #__PURE__ */ factory(
      *
      * Syntax:
      *
-     *    math.smaller(x, y)
+     *    math.larger(x, y)
      *
      * Examples:
      *
-     *    math.smaller(2, 3)            // returns true
-     *    math.smaller(5, 2 * 2)        // returns false
+     *    math.larger(2, 3)             // returns false
+     *    math.larger(5, 2 + 2)         // returns true
      *
      *    const a = math.unit('5 cm')
      *    const b = math.unit('2 inch')
-     *    math.smaller(a, b)            // returns true
+     *    math.larger(a, b)             // returns false
      *
      * See also:
      *
-     *    equal, unequal, smallerEq, smaller, smallerEq, compare
+     *    equal, unequal, smaller, smallerEq, largerEq, compare
      *
      * @param  {number | BigNumber | bigint | Fraction | boolean | Unit | string | Array | Matrix} x First value to compare
      * @param  {number | BigNumber | bigint | Fraction | boolean | Unit | string | Array | Matrix} y Second value to compare
-     * @return {boolean | Array | Matrix} Returns true when the x is smaller than y, else returns false
+     * @return {boolean | Array | Matrix} Returns true when the x is larger than y, else returns false
      */
-    function bignumSmaller(x: BigNumberType, y: BigNumberType): boolean {
-      return x.lessThan(y) && !bigNearlyEqual(x, y, config.relTol, config.absTol);
+    function bignumLarger(x: BigNumberType, y: BigNumberType): boolean {
+      return x.gt(y) && !bigNearlyEqual(x, y, config.relTol, config.absTol);
     }
 
     return typed(
       name,
-      createSmallerNumber({ typed, config }),
+      createLargerNumber({ typed, config }),
       {
-        'boolean, boolean': (x: boolean, y: boolean): boolean => x < y,
+        'boolean, boolean': (x: boolean, y: boolean): boolean => x > y,
 
-        'BigNumber, BigNumber': bignumSmaller,
+        'BigNumber, BigNumber': bignumLarger,
 
-        'bigint, bigint': (x: bigint, y: bigint): boolean => x < y,
+        'bigint, bigint': (x: bigint, y: bigint): boolean => x > y,
 
-        'Fraction, Fraction': (x: FractionType, y: FractionType): boolean => x.compare(y) === -1,
+        'Fraction, Fraction': (x: FractionType, y: FractionType): boolean => x.compare(y) === 1,
 
-        ...mixedOrderRows(bignumber, bignumSmaller),
+        ...mixedOrderRows(bignumber, bignumLarger),
         'Complex, Complex': unorderedComplex,
       },
       compareUnits,
@@ -115,13 +115,13 @@ export const createSmaller = /* #__PURE__ */ factory(
   }
 );
 
-export const createSmallerNumber = /* #__PURE__ */ factory(
+export const createLargerNumber = /* #__PURE__ */ factory(
   name,
   ['typed', 'config'],
-  ({ typed, config }: SmallerNumberDependencies) => {
+  ({ typed, config }: LargerNumberDependencies) => {
     return typed(name, {
       'number, number': function (x: number, y: number): boolean {
-        return x < y && !nearlyEqual(x, y, config.relTol, config.absTol);
+        return x > y && !nearlyEqual(x, y, config.relTol, config.absTol);
       },
     });
   }

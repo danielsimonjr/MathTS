@@ -9,7 +9,7 @@ import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate
 import { factoryChecks } from '@danielsimonjr/mathts-core/factory-substrate';
 const { isMatrix } = factoryChecks;
 
-import type { BridgeMatrix as Matrix } from '../bridge-matrix.js';
+import type { BridgeMatrix as Matrix } from '../../bridge-matrix.js';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 
 /** Callback applied to each slice (an array), returning a scalar. */

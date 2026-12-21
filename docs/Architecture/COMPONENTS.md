@@ -187,7 +187,9 @@ export class GPUBackend           // experimental WebGPU compute (re-exports the
 ```
 
 The separate `/internal` entry exposes the matrix and linear algebra factories in
-`matrix/src/bridge/matrix-factories/`. They receive scalar operations through factory dependencies.
+`matrix/src/bridge/matrix-factories/`. The `ordering/` subdirectory holds comparison factories.
+The `collection-ops/` subdirectory holds mapping, flattening, reshape and size factories.
+The factories receive scalar operations through factory dependencies.
 Both the standalone arithmetic package and the functions host use the same bridge classes,
 sparse products and matrix input checks. The internal build imports native constructors and
 solvers from the already built public entry.

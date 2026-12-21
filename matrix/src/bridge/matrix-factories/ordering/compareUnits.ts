@@ -1,7 +1,7 @@
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
-import { unitComparisonRow } from '../live-tolerance.js';
+import { unitComparisonRow } from '../../live-tolerance.js';
 
 interface CompareUnitsDependencies {
   typed: TypedFunction;
