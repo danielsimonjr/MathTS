@@ -72,7 +72,7 @@ function prepareSvdMatrix(t: Tensor, rowAxes: ReadonlyArray<number>): SvdPrep {
   return { matrix, rowDims, colDims, numRows, numCols };
 }
 
-/** Truncate the SVD result and build the output Tensors. Shared by sync + WASM paths. */
+/** Truncate the SVD result and build the output Tensors. Shared by `tensorSvd` and `tensorSvdWasm`. */
 function finishSvd(result: SVDResult, prep: SvdPrep, opts?: TensorSvdOpts): TensorSvdResult {
   const { rowDims, colDims, numRows, numCols } = prep;
   // result.U is (numRows × numRows), result.V is (numCols × numCols),
@@ -164,10 +164,12 @@ export function tensorSvd(
 }
 
 /**
- * Truncated tensor SVD routed through the AssemblyScript WASM SVD kernel
- * (`svdWasm`) — the same result as {@link tensorSvd} but accelerated for large
- * matricisations. Async because WASM instantiation is async; falls back to JS
- * inside `svdWasm` when no binary is available.
+ * Async JS shim for truncated tensor SVD via `svdWasm`.
+ *
+ * The AssemblyScript WASM SVD kernel was retired and removed (measured slower
+ * than JS); `svdWasm` is an async JS shim that delegates to the pure-JS `svd`
+ * implementation (in thin/economy form). Kept `async` for API compatibility —
+ * returns the same result as {@link tensorSvd}.
  */
 export async function tensorSvdWasm(
   t: Tensor,
