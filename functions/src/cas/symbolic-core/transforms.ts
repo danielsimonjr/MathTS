@@ -785,39 +785,114 @@ export function fourierSeries(
   return { a0, an, bn };
 }
 
+/** Return the other operand of an exact product with the index, in either order. */
+function indexMultiplier(node: AstNode, n: string): string | null {
+  const arg = unwrapParens(node);
+  if (arg.type === 'SymbolNode' && arg.name === n) return '1';
+  if (operatorName(arg) !== 'multiply' || !arg.args) return null;
+  const [a, b] = arg.args.map(unwrapParens);
+  for (const [index, factor] of [
+    [a, b],
+    [b, a],
+  ]) {
+    if (index.type === 'SymbolNode' && index.name === n && !containsSymbol(factor, n)) {
+      return factor.toString();
+    }
+  }
+  return null;
+}
+
+/** Read the base of a geometric sequence. Parentheses keep a negative base intact. */
+function geometricBase(node: AstNode, n: string): string | null {
+  const power = unwrapParens(node);
+  if (operatorName(power) !== 'pow' || !power.args) return null;
+  const [base, exponent] = power.args.map(unwrapParens);
+  if (exponent.type !== 'SymbolNode' || exponent.name !== n || containsSymbol(base, n)) return null;
+  if (base.type === 'SymbolNode' || base.type === 'ConstantNode') return base.toString();
+  return '(' + base.toString() + ')';
+}
+
+/** Render the transform of a^n times a polynomial with ascending coefficients. */
+function polynomialZ(coeffs: number[], a: string, z: string): string {
+  // The Eulerian numbers in row k sum to k!. Keep that sum finite in f64.
+  if (coeffs.length > 171) throw new RangeError('zTransform: polynomial degree exceeds 170');
+  const pole = '(' + z + ' - ' + a + ')';
+  const terms: string[] = [];
+  let row = [1n];
+  for (const [k, c] of coeffs.entries()) {
+    // Applying -z*d/dz to the previous transform gives the Eulerian recurrence.
+    // For k >= 1 the numerator is z * sum_j A(k,j) * a^(j+1) * z^(k-1-j).
+    if (k > 1) {
+      const prev = row;
+      row = Array.from(
+        { length: k },
+        (_, j) => BigInt(j + 1) * (prev[j] ?? 0n) + BigInt(k - j) * (prev[j - 1] ?? 0n)
+      );
+    }
+    if (c === 0) continue;
+    let term = z + '/' + pole;
+    if (k > 0) {
+      const parts = row.map((v, j) => {
+        const factors = [];
+        if (v !== 1n) factors.push(String(v));
+        if (a !== '1') factors.push(j === 0 ? a : a + '^' + (j + 1));
+        const power = k - 1 - j;
+        if (power > 0) factors.push(power === 1 ? z : z + '^' + power);
+        return factors.join('*') || '1';
+      });
+      const poly = k === 1 ? a : '(' + parts.join(' + ') + ')';
+      term = (poly === '1' ? z : z + '*' + poly) + '/' + pole + '^' + (k + 1);
+    }
+    terms.push(c === 1 ? term : c === -1 ? '-' + term : c + '*' + term);
+  }
+  return terms.join(' + ').replace(/\+ -/g, '- ') || '0';
+}
+
 /**
- * Compute the Z-transform of a sequence expression.
+ * Compute the one-sided Z-transform of a polynomial, a geometric sequence
+ * times a polynomial, or a sine or cosine with argument w*n.
  *
- * Uses table-based lookup for common sequences.
- *
- * @param expr - Expression in terms of n (sequence element)
+ * @param expr - Expression in terms of the sequence index
  * @param n - Sequence index variable
  * @param z - Z-domain variable
  * @returns Z-transform as an expression string
+ * @throws RangeError for unsupported expressions or polynomial degrees above 170.
  *
  * @example
- * zTransform('1', 'n', 'z')       // => 'z/(z - 1)'
- * zTransform('n', 'n', 'z')       // => 'z/(z - 1)^2'
+ * zTransform('n^2', 'n', 'z') // 'z*(z + 1)/(z - 1)^3'
  */
 export function zTransform(expr: string, n: string, z: string): string {
-  const trimmed = expr.trim();
-
-  // delta[n] or 1 when considered as unit step conceptually
-  if (trimmed === '1') return `${z}/(${z} - 1)`;
-
-  // n -> z/(z-1)^2
-  if (trimmed === n) return `${z}/(${z} - 1)^2`;
-
-  // a^n
-  const anMatch = trimmed.match(
-    new RegExp(`^([\\d.]+)\\^${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)
-  );
-  if (anMatch) {
-    const a = anMatch[1];
-    return `${z}/(${z} - ${a})`;
+  const tree = parseTree(expr);
+  const unsupported = () => new RangeError('zTransform: unsupported expression ' + expr);
+  if (!tree) throw unsupported();
+  const root = unwrapParens(tree);
+  const fn = callName(root);
+  if ((fn === 'sin' || fn === 'cos') && root.args?.length === 1) {
+    const w = indexMultiplier(root.args[0], n);
+    if (w === null) throw unsupported();
+    const cosine = 'cos(' + w + ')';
+    const numerator = fn === 'sin' ? z + '*sin(' + w + ')' : z + '*(' + z + ' - ' + cosine + ')';
+    return numerator + '/(' + z + '^2 - 2*' + z + '*' + cosine + ' + 1)';
   }
-
-  return `Z{${trimmed}}(${z})`;
+  const base = geometricBase(root, n);
+  if (base !== null) return polynomialZ([1], base, z);
+  if (operatorName(root) === 'multiply' && root.args) {
+    const [a, b] = root.args;
+    for (const [factor, rest] of [
+      [a, b],
+      [b, a],
+    ]) {
+      const geometric = geometricBase(factor, n);
+      if (geometric !== null) {
+        const coeffs = densePolynomialIn(rest, n);
+        if (!coeffs) throw unsupported();
+        return polynomialZ(coeffs, geometric, z);
+      }
+    }
+  }
+  const coeffs = densePolynomialIn(root, n);
+  if (!coeffs) throw unsupported();
+  return polynomialZ(coeffs, '1', z);
 }
 
 // =============================================================================

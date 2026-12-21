@@ -134,6 +134,11 @@ export function hasNaN(a: ArrayLike<number>): boolean {
   return false;
 }
 
+/** Recognize native and boxed matrices before reading vector entries. */
+function isVectorMatrix(input: ArrayLike<unknown> | VectorMatrix): input is VectorMatrix {
+  return isNativeMatrix(input) || isMatrix(input);
+}
+
 /**
  * Converts the vector input of a number-only function to a number array. A `Complex`,
  * `Fraction` or `BigNumber` element has no exact path in such a function, so the function
@@ -145,7 +150,7 @@ export function hasNaN(a: ArrayLike<number>): boolean {
  * @throws A `TypeError` when `x` is not a vector or an element is not a number.
  */
 export function numberVector(name: string, x: ArrayLike<unknown> | VectorMatrix): number[] {
-  if (isNativeMatrix(x) || isMatrix(x)) x = vectorMatrixEntries(name, x as VectorMatrix);
+  if (isVectorMatrix(x)) x = vectorMatrixEntries(name, x);
   // `Array.from(5)` and `Array.from('')` are `[]`, so a number or an empty string would read as
   // an empty vector and give a silent wrong value (#1083).
   if (!isVectorInput(x)) {
@@ -174,10 +179,9 @@ export type VectorMatrix = Extract<DecompositionMatrixInput, { toArray(): unknow
 /** A coordinate vector as an array, a boxed vector or a single row or column matrix. */
 export type ScientificVector = number[] | VectorMatrix;
 
-/** Read a numeric vector without changing its input. Preserve the existing array fast path. */
+/** Convert matrices to coordinates. Callers handle all other inputs. */
 export function vectorCoordinates(name: string, input: ScientificVector): number[] {
-  if (Array.isArray(input)) return input;
-  if (!isNativeMatrix(input) && !isMatrix(input)) return input as number[];
+  if (Array.isArray(input) || !isVectorMatrix(input)) return input;
   return numberVector(name, vectorMatrixEntries(name, input));
 }
 

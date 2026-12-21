@@ -205,11 +205,12 @@ describe('fourierSeries', () => {
 });
 
 describe('zTransform', () => {
-  it('unit, ramp, geometric, fallback', () => {
+  it('unit, ramp, geometric, square and unsupported sequence', () => {
     expect(zTransform('1', 'n', 'z')).toBe('z/(z - 1)');
     expect(zTransform('n', 'n', 'z')).toBe('z/(z - 1)^2');
     expect(zTransform('2^n', 'n', 'z')).toBe('z/(z - 2)');
-    expect(zTransform('n^2', 'n', 'z')).toBe('Z{n^2}(z)');
+    expect(zTransform('n^2', 'n', 'z')).toBe('z*(z + 1)/(z - 1)^3');
+    expect(() => zTransform('log(n)', 'n', 'z')).toThrow(/zTransform: unsupported expression/);
   });
 });
 

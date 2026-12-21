@@ -5,7 +5,7 @@ import {
   polyToString as idealPolyToString,
 } from '../polynomial/ideal.js';
 import { derivativeOfAdditiveTerms } from '../expression-adapters/string-derivative.js';
-import { tryPolynomialCanonicalForm } from '../polynomial/canonical-form.js';
+import { simplifyPolynomialText } from '../polynomial/canonical-form.js';
 
 type f64 = number;
 
@@ -59,6 +59,9 @@ export function reduce(expr: string): string {
  * @returns Combined expression string
  */
 export function combine(a: string, b: string): string {
+  if (arguments.length !== 2 || typeof a !== 'string' || typeof b !== 'string') {
+    throw new TypeError('combine expects two string expressions');
+  }
   return a.trim() + ' + ' + b.trim();
 }
 
@@ -113,32 +116,7 @@ export function powerExpand(expr: string): string {
  * @returns Fully simplified expression
  */
 export function fullSimplify(expr: string): string {
-  let result = expr.trim();
-
-  // Remove multiplication by 1
-  result = result.replace(/\b1\s*\*\s*/g, '');
-  result = result.replace(/\s*\*\s*1\b/g, '');
-
-  // Remove addition of 0
-  result = result.replace(/\b0\s*\+\s*/g, '');
-  result = result.replace(/\s*\+\s*0\b/g, '');
-
-  // x^0 => 1
-  result = result.replace(/\w+\^0\b/g, '1');
-
-  // x^1 => x
-  result = result.replace(/(\w+)\^1\b/g, '$1');
-
-  // 0*anything => 0
-  result = result.replace(/\b0\s*\*\s*[^+-]*/g, '0');
-
-  // Try numeric reduction
-  result = reduce(result);
-
-  const canonical = tryPolynomialCanonicalForm(result);
-  if (canonical) result = canonical;
-
-  return result;
+  return simplifyPolynomialText(expr.trim()) ?? reduce(expr);
 }
 
 /**

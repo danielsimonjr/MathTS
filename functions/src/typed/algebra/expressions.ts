@@ -1,4 +1,8 @@
-import { polyFromExpression, polyToString as idealPolyToString } from '../polynomial/ideal.js';
+import {
+  type Poly,
+  polyFromExpression,
+  polyToString as idealPolyToString,
+} from '../polynomial/ideal.js';
 import { renderPolynomial } from '../polynomial/render.js';
 import {
   PolynomialDegreeError,
@@ -74,8 +78,8 @@ export function variables(expr: string): string[] {
 }
 
 /**
- * Replace each constant subexpression that has no variable in it (`sqrt(2)`, `exp(1)`, `pi`,
- * `e`) with a placeholder name, so the polynomial reader sees an opaque factor.
+ * Replace constant calls, pi and e with names for the polynomial reader.
+ * Simplification can also treat calls with variable arguments as single factors.
  *
  * Each placeholder starts with a prefix that the input does not contain. Thus no name in the
  * input, and no source text that the caller writes back, can match a placeholder.
@@ -83,7 +87,10 @@ export function variables(expr: string): string[] {
  * @returns The rewritten text, a map from each placeholder to the source text it replaced, and
  *   a pattern that matches every placeholder
  */
-function abstractConstantCalls(expr: string): {
+export function abstractCalls(
+  expr: string,
+  includeVariableCalls = false
+): {
   text: string;
   atoms: Map<string, string>;
   placeholder: RegExp;
@@ -126,7 +133,11 @@ function abstractConstantCalls(expr: string): {
         .slice(i, close + 1)
         .replace(/\s+/g, ' ')
         .replace(/ ?([(),]) ?/g, '$1');
-      if (close < expr.length && !/["']/.test(call) && variables(call).length === 0) {
+      if (
+        close < expr.length &&
+        !/["']/.test(call) &&
+        (includeVariableCalls || variables(call).length === 0)
+      ) {
         text += place(call);
         i = close + 1;
         continue;
@@ -185,7 +196,7 @@ export function expand(expr: string): string {
     try {
       // A constant call such as sqrt(2) or exp(1) is one opaque factor: expand it as an extra
       // variable that sorts first, then write the call back.
-      const { text, atoms, placeholder } = abstractConstantCalls(expr);
+      const { text, atoms, placeholder } = abstractCalls(expr);
       if (atoms.size > 0) {
         try {
           const names = [...atoms.keys(), ...vars];
@@ -284,47 +295,30 @@ export function expand(expr: string): string {
  * @returns Expression with collected terms
  */
 export function collect(expr: string, variable: string): string {
-  // Normalize subtraction so negative terms are handled as "+ -coeff*var"
-  const normalized = expr.replace(/\s*-\s*/g, ' + -');
-  const terms = normalized.split(/\s*\+\s*/).filter((t) => t.trim() !== '');
-  const byPower = new Map<number, number>();
-
-  for (const term of terms) {
-    const trimmed = term.trim();
-    const powerRe = new RegExp('(-?\\d*\\.?\\d*)\\s*\\*?\\s*' + variable + '\\^(\\d+)');
-    const linearRe = new RegExp('(-?\\d*\\.?\\d*)\\s*\\*?\\s*' + variable + '(?!\\^)(?!\\w)');
-    const powerMatch = trimmed.match(powerRe);
-    const linearMatch = trimmed.match(linearRe);
-
-    if (powerMatch) {
-      const coeff =
-        powerMatch[1] === '' || powerMatch[1] === '+'
-          ? 1
-          : powerMatch[1] === '-'
-            ? -1
-            : parseFloat(powerMatch[1]);
-      const power = parseInt(powerMatch[2], 10);
-      byPower.set(power, (byPower.get(power) ?? 0) + coeff);
-    } else if (linearMatch) {
-      const coeff =
-        linearMatch[1] === '' || linearMatch[1] === '+'
-          ? 1
-          : linearMatch[1] === '-'
-            ? -1
-            : parseFloat(linearMatch[1]);
-      byPower.set(1, (byPower.get(1) ?? 0) + coeff);
-    } else {
-      const val = parseFloat(trimmed);
-      if (!isNaN(val)) {
-        byPower.set(0, (byPower.get(0) ?? 0) + val);
-      } else {
-        return expr;
-      }
-    }
+  const others = variables(expr).filter((name) => name !== variable);
+  let polynomial: Poly;
+  try {
+    polynomial = polyFromExpression(expr, [variable, ...others]);
+  } catch (error) {
+    if (error instanceof RangeError) throw error;
+    return expr;
   }
 
-  return renderPolynomial(
-    [...byPower].map(([power, coeff]) => ({ exps: [power], coeff: String(coeff) })),
-    [variable]
-  );
+  // The first exponent belongs to the collected variable. Each remaining
+  // exponent vector describes one term of its coefficient.
+  const groups = new Map<number, Poly>();
+  for (const {
+    powers: [power, ...powers],
+    coeff,
+  } of polynomial) {
+    const group = groups.get(power) ?? [];
+    group.push({ powers, coeff });
+    groups.set(power, group);
+  }
+  const terms = Array.from(groups, ([power, group]) => {
+    const text = idealPolyToString(group, others);
+    const coeff = power && group.length > 1 ? '(' + text + ')' : text;
+    return { exps: [power], coeff };
+  });
+  return renderPolynomial(terms, [variable]);
 }
