@@ -17,8 +17,11 @@ import { WASM_SPECIAL_THRESHOLD, acceleration, lgammaJS } from './acceleration.j
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '@danielsimonjr/mathts-core/special';
 import { gammaDist, type GammaDistOptions } from './distribution-objects.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
-import { kernelSource } from '../worker-support/parallel-map.js';
-import { numberLiteral, type KernelBuilder } from '../worker-support/worker-kernels.js';
+import {
+  kernelSource,
+  numberLiteral,
+  type KernelBuilder,
+} from '@danielsimonjr/mathts-core/internal';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

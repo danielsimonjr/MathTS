@@ -1,4 +1,4 @@
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from './native-matrix-rows.js';
 /**
  * Graph Laplacian of an adjacency matrix (bridge graph ↔ linear algebra — spectral
  * graph theory). Combinatorial `L = D − A` by default (D = diagonal degree matrix);

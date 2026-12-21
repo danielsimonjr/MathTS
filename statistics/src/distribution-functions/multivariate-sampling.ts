@@ -21,18 +21,19 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
+  cholesky,
+  assertAllocSize,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   matrixVector,
   matrixResult,
   type OutputMatrix,
-} from '../model-support/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
-import { cholesky } from '../model-support/cholesky.js';
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { createRng } from '../probability-laws/seeded.js';
 import { gammaSampleRng, normalSampleRng } from '../probability-laws/gamma-sample.js';
 import { lgammaNumber, notSquareError } from '@danielsimonjr/mathts-core/internal';
-import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 
 /** Options for the multivariate samplers (shared shape with mvnSample). */
 export interface SampleSeedOptions {

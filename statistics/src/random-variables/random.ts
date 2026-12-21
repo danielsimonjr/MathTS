@@ -4,10 +4,11 @@ import {
   collectionSize,
   dimensionNumber,
   type VectorMatrix,
+  assertAllocSize,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped, type IMatrix as Matrix } from '@danielsimonjr/mathts-core';
-import { assertAllocSize, assertLoopOrder } from '../worker-support/limits.js';
+import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import { activeRng, seedProcessRng } from '../probability-laws/live.js';
 import {
   DenseMatrix,

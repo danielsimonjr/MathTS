@@ -14,7 +14,7 @@ import { matrixRank } from './polynomial-rank.js';
 type f64 = number;
 type i32 = number;
 
-export { cholesky, type CholeskyResult } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { cholesky, type CholeskyResult } from '@danielsimonjr/mathts-matrix/internal';
 
 // =============================================================================
 // 5. Hessenberg Form — Householder Reduction

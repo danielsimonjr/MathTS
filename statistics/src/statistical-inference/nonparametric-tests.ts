@@ -12,8 +12,11 @@ import {
   vectorMatrixEntries,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector } from '../model-support/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  matrixVector,
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { medianOf as median } from '../statistical-models/robust-stats.js';
 
 type Vec = readonly number[] | Float64Array;

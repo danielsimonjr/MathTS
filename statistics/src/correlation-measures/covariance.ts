@@ -7,7 +7,13 @@
  * (#2682) because neither function calls a factory-built function.
  */
 import { divideByScale, powerOfTwoScaleOf, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+  matrixVector,
+  matrixResult,
+  type OutputMatrix,
+} from '@danielsimonjr/mathts-geometry/internal';
 import {
   collectionSize,
   numberVector,
@@ -15,11 +21,6 @@ import {
   vectorMatrixEntries,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
-import {
-  matrixVector,
-  matrixResult,
-  type OutputMatrix,
-} from '../model-support/vector-transform.js';
 
 type Vec = readonly number[] | Float64Array;
 

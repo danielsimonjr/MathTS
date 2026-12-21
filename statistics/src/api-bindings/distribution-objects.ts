@@ -31,7 +31,6 @@ import '@danielsimonjr/mathts-core';
 import '@danielsimonjr/mathts-parallel';
 import '@danielsimonjr/mathts-core/special';
 import '../probability-laws/error-beta-gamma.js';
-import '../worker-support/limits.js';
 import '../probability-laws/gamma-sample.js';
 export {
   DIST_WORKER_THRESHOLD,

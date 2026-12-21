@@ -6,7 +6,7 @@ import {
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { comparisonRows } from '@danielsimonjr/mathts-matrix/internal';
+import { comparisonRows } from '../collection-binary.js';
 import { createCompareUnits } from './compareUnits.js';
 
 // Type definitions for smallerEq

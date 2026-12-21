@@ -7,6 +7,7 @@ import {
   unaryCollectionCallback,
   deepMap,
   arraySize,
+  assertLoopOrder,
 } from '@danielsimonjr/mathts-core/internal';
 import {
   mathTyped,
@@ -22,7 +23,6 @@ import {
   fractionOf,
   integerOfFraction,
 } from './integers.js';
-import { assertLoopOrder } from '../worker-support/limits.js';
 import { binomialBigInt, rangeProductBigInt } from './bigint-binomial.js';
 import { binomialLoop, roundedLoop } from './rounded-loop.js';
 import {

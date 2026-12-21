@@ -1,6 +1,6 @@
 import { betaincClosedScalar, gammaincScalar } from '@danielsimonjr/mathts-core/special';
 import { erfcScalar } from '@danielsimonjr/mathts-core/special';
-import { assertLoopOrder, MAX_LOOP_ORDER } from '../worker-support/limits.js';
+import { assertLoopOrder, MAX_LOOP_ORDER } from '@danielsimonjr/mathts-core/internal';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */
 export const MAX_BINOMIAL_TEST_N = 100_000_000_000;

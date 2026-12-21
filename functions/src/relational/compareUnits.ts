@@ -1,1 +1,1 @@
-export { createCompareUnits } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createCompareUnits } from '@danielsimonjr/mathts-matrix/internal';

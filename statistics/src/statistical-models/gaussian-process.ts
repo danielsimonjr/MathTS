@@ -20,9 +20,12 @@
  * `alpha=α`.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  vectorCoordinates,
+  type VectorMatrix,
+  cholesky,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
-import { cholesky } from '../model-support/cholesky.js';
 
 /** Supported covariance kernels. */
 export type GPKernel = 'rbf' | 'matern32' | 'matern52';

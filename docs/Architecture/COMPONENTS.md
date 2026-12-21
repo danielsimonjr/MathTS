@@ -34,15 +34,15 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
 │  App / adapters   │  workbook (43) · compat (182) · plot (22)              │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Function graph   │  functions (535)          expression (487)             │
-│                   │  statistics (155)                                      │
+│                   │  statistics (133)                                      │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Domain kernels   │  arithmetic (74) · trigonometry (33) · geometry (39)   │
+│  Domain kernels   │  arithmetic (74) · trigonometry (33) · geometry (41)   │
 │                   │  numbers (5)                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Numeric / accel  │  matrix (107) · tensor (27) · autograd (14) ·          │
+│  Numeric / accel  │  matrix (118) · tensor (27) · autograd (14) ·          │
 │                   │  parallel (13)                                         │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Core             │  core (183)  — types · typed-function · factory        │
+│  Core             │  core (187)  — types · typed-function · factory        │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Shared leaves    │  gpu (9, WebGPU foundation) · assembly (33, AS/WASM)   │
 ├────────────────────────────────────────────────────────────────────────────┤

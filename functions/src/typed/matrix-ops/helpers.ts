@@ -22,4 +22,4 @@ export function multiplyRows(A: number[][], B: number[][]): number[][] {
   return denseMatMul(A, B);
 }
 
-export { assertSquare } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { assertSquare } from '@danielsimonjr/mathts-matrix/internal';

@@ -24,7 +24,7 @@ import { acf } from '@danielsimonjr/mathts-statistics/kernels';
 import { chiSquaredSF } from '../distribution-functions/cdf-quantile.js';
 import { ols } from './ols.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { unaryVectorTransform } from '../model-support/vector-transform.js';
+import { unaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
 import { numberVector, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 
 /**

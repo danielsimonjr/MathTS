@@ -8,7 +8,7 @@ import {
   matrixVector,
   vectorResult,
   type OutputMatrix,
-} from '../model-support/vector-transform.js';
+} from '@danielsimonjr/mathts-geometry/internal';
 
 type SampleArray = readonly number[] | Float64Array;
 type Vec = SampleArray | VectorMatrix;

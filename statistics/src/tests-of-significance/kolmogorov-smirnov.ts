@@ -2,9 +2,8 @@ import { mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { acceleration } from '../api-bindings/acceleration.js';
 import { erfcSelfContained } from '@danielsimonjr/mathts-core/special';
-import { kernelSource } from '../worker-support/parallel-map.js';
+import { kernelSource, assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import { kolmogorovSf } from './kolmogorov-distribution.js';
-import { assertLoopOrder } from '../worker-support/limits.js';
 import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
 import {
   type f64,

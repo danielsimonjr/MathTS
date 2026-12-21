@@ -1,4 +1,1 @@
-export {
-  createSmallerEq,
-  createSmallerEqNumber,
-} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createSmallerEq, createSmallerEqNumber } from '@danielsimonjr/mathts-matrix/internal';

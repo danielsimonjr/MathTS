@@ -1,1 +1,1 @@
-export { unorderedComplex } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { unorderedComplex } from '@danielsimonjr/mathts-matrix/internal';

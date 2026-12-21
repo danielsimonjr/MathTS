@@ -24,5 +24,11 @@ function importsPublicEntry(id: string, parentId: string | undefined, isResolved
 
 export default defineConfig([
   { ...options, entry: ['src/index.ts', 'src/sparse-elementwise-binary.ts'] },
-  { ...options, entry: ['src/internal.ts'], deps: { neverBundle: importsPublicEntry } },
+  {
+    ...options,
+    // Strip output whitespace while preserving names and expressions.
+    minify: { compress: false, mangle: false, codegen: { removeWhitespace: true } },
+    entry: ['src/internal.ts'],
+    deps: { neverBundle: importsPublicEntry },
+  },
 ]);

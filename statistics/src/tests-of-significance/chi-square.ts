@@ -1,14 +1,17 @@
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+  matrixVector,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
-import { assertLoopOrder } from '../worker-support/limits.js';
+import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import {
   assertNumberScalar,
   collectionSize,
   numberVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector } from '../model-support/vector-transform.js';
 import {
   type f64,
   type NoBootstrap,

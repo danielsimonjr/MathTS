@@ -209,7 +209,7 @@
       "treeShake": true
     },
     "statistics/dist/analysis.js": {
-      "export": "_onlyKeys",
+      "export": "activeRng",
       "treeShake": true
     },
     "statistics/dist/internal.js": {

@@ -1,6 +1,6 @@
 import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import { numberVector, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector } from '../model-support/vector-transform.js';
+import { matrixVector } from '@danielsimonjr/mathts-geometry/internal';
 import { type f64, _mean, _variance, _tPValue, type TTestResult } from './shared.js';
 
 // =============================================================================

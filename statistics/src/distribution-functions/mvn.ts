@@ -15,17 +15,18 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
+  cholesky,
+  assertAllocSize,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   matrixVector,
   matrixResult,
   type OutputMatrix,
-} from '../model-support/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { multivariateNormal } from '../api-bindings/distribution-objects.js';
-import { cholesky } from '../model-support/cholesky.js';
 import { createRng } from '../probability-laws/seeded.js';
-import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 
 /** A vector given either as a scalar (1-D case) or an array (k-D case). */
 export type MvnVector = number | readonly number[];

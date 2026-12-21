@@ -20,8 +20,8 @@
  * `workerKernel` is public.
  */
 
-import type { KernelBuilder } from '@danielsimonjr/mathts-statistics/internal/analysis';
-export { numberLiteral } from '@danielsimonjr/mathts-statistics/internal/analysis';
+import type { KernelBuilder } from '@danielsimonjr/mathts-core/internal';
+export { numberLiteral } from '@danielsimonjr/mathts-core/internal';
 const BUILDERS = new Map<string, KernelBuilder>();
 
 /** Add the kernel builders of one module. A name that is already present is an error. */

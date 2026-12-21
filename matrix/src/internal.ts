@@ -100,3 +100,13 @@ export {
   type NumericOrUnit,
   type NumericOrUnitVector,
 } from './bridge/numeric-unit-adapters.js';
+export * from './bridge/matrix-factories/compare.js';
+export * from './bridge/matrix-factories/compareUnits.js';
+export * from './bridge/matrix-factories/complex-order.js';
+export * from './bridge/matrix-factories/larger.js';
+export * from './bridge/matrix-factories/map.js';
+export * from './bridge/matrix-factories/smaller.js';
+export * from './bridge/matrix-factories/smallerEq.js';
+export * from './bridge/matrix-factories/cholesky.js';
+export * from './bridge/matrix-factories/check-square.js';
+export * from './bridge/matrix-factories/native-det-eigs.js';

@@ -18,12 +18,12 @@
  * @packageDocumentation
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector } from '../model-support/vector-transform.js';
+import { matrixVector } from '@danielsimonjr/mathts-geometry/internal';
 import { mean as _mean, std as _std } from '@danielsimonjr/mathts-arithmetic/internal';
 import { type VectorMatrix, vectorCoordinates } from '@danielsimonjr/mathts-matrix/internal';
 
 import { digamma as _digamma, lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
-import { secant } from '../model-support/open-root-finders.js';
+import { secant } from '@danielsimonjr/mathts-core/internal';
 
 /** Supported distribution families for {@link fitDistribution}. */
 export type DistributionName = 'normal' | 'exponential' | 'lognormal' | 'poisson' | 'gamma';

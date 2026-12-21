@@ -3,7 +3,7 @@ import {
   decompositionInputToNestedArray,
   type DecompositionMatrixInput,
   DenseMatrix,
-} from '@danielsimonjr/mathts-matrix';
+} from '../../index.js';
 import { assertSquare } from './check-square.js';
 // =============================================================================
 // 4. Cholesky Decomposition

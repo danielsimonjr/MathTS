@@ -1,5 +1,7 @@
 ---
 '@danielsimonjr/mathts-core': minor
+'@danielsimonjr/mathts-geometry': patch
+'@danielsimonjr/mathts-matrix': patch
 '@danielsimonjr/mathts-statistics': minor
 '@danielsimonjr/mathts-functions': patch
 ---

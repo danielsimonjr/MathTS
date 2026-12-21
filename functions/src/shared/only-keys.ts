@@ -1,1 +1,1 @@
-export { _onlyKeys } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { _onlyKeys } from '@danielsimonjr/mathts-core/internal';

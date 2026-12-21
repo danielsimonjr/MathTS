@@ -16,14 +16,12 @@
  * singular matrix — is handled correctly (a singular matrix has det 0), verified
  * against numpy.
  */
-import {
-  defineRemovedVectorsGetter,
-  determinantFromPivots,
-  isLargeNumericSquare,
-} from '@danielsimonjr/mathts-matrix/internal';
+import { defineRemovedVectorsGetter } from './eigs.js';
+import { determinantFromPivots } from './determinant-scale.js';
+import { isLargeNumericSquare } from './native-inverse.js';
 import { isFraction } from '@danielsimonjr/mathts-core/internal';
 import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
-import { DenseMatrix, lu, eig, balanceForEig } from '@danielsimonjr/mathts-matrix';
+import { DenseMatrix, lu, eig, balanceForEig } from '../../index.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 
 /** Sign of a permutation given as an image array P (P[i] = source row of output row i). */

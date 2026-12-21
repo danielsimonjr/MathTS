@@ -4,7 +4,7 @@ import {
   type ScientificVector,
   vectorCoordinates,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { unaryVectorTransform } from '../model-support/vector-transform.js';
+import { unaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { minFrom, quickSelectInPlace } from '@danielsimonjr/mathts-core/factory-substrate';
 import { type StatisticScalar as f64, type StatisticIndex as i32 } from './helpers.js';

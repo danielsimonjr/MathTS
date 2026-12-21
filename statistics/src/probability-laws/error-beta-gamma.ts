@@ -4,10 +4,14 @@ import { logSinPiForReflection } from './log-sin-pi.js';
 import { mathTyped, Complex } from '@danielsimonjr/mathts-core';
 import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
-import { gammaG, gammaP } from '@danielsimonjr/mathts-core/internal';
+import {
+  gammaG,
+  gammaP,
+  kernelSource,
+  numberLiteral,
+  type KernelBuilder,
+} from '@danielsimonjr/mathts-core/internal';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
-import { kernelSource } from '../worker-support/parallel-map.js';
-import { numberLiteral, type KernelBuilder } from '../worker-support/worker-kernels.js';
 import {
   digammaScalar,
   erfiScalar,

@@ -30,11 +30,13 @@ import { createGamma } from '../probability-laws/gamma.js';
 import { createBernoulli } from '../probability-laws/bernoulli.js';
 import { createFactorial } from '../probability-laws/factorial.js';
 import { createKldivergence } from '../probability-laws/kldivergence.js';
-import { createCompare } from '../ordering/compare.js';
-import { createLarger } from '../ordering/larger.js';
-import { createSmaller } from '../ordering/smaller.js';
-import { createSmallerEq } from '../ordering/smallerEq.js';
-import { createMap } from '../ordering/map.js';
+import {
+  createCompare,
+  createLarger,
+  createSmaller,
+  createSmallerEq,
+  createMap,
+} from '@danielsimonjr/mathts-matrix/internal';
 
 const scope: typeof factoryScope = { ...factoryScope };
 

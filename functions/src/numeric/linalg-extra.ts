@@ -176,7 +176,7 @@ function companionValue(coeffs: InputVector): number[][] | OutputMatrix {
   return matrixVector(coeffs) ? matrixResult(coeffs, C, [n, n]) : C;
 }
 
-export { laplacianMatrix } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { laplacianMatrix } from '@danielsimonjr/mathts-geometry/internal';
 
 /**
  * Natural log of the absolute determinant via LU (the `logabsdet` component of

@@ -1,13 +1,16 @@
-import { vertexStatistic } from '../model-support/vertex-results.js';
+import {
+  vertexStatistic,
+  nativeMatrixRows,
+  type NativeMatrixInput,
+  laplacianMatrix,
+} from '@danielsimonjr/mathts-geometry/internal';
 /**
  * Clustering (Wave D / remaining). `kmeans` (Lloyd) + `spectralClustering`, the
  * latter reusing the `laplacianMatrix` connector and the corrected `eigs`. k-means
  * uses a deterministic maximin (Gonzalez) seeding so results are reproducible.
  */
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
-import { correctEigs } from '../model-support/native-det-eigs.js';
-import { laplacianMatrix } from '../model-support/laplacian.js';
+import { correctEigs } from '@danielsimonjr/mathts-matrix/internal';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 const _eigs = (m: number[][]) =>

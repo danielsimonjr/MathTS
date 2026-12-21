@@ -1,13 +1,13 @@
 import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import { _lgamma } from '@danielsimonjr/mathts-core/special';
 import { erfcScalar } from '@danielsimonjr/mathts-core/special';
-import { assertLoopOrder } from '../worker-support/limits.js';
+import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import {
   numberVector,
   type ScientificVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector } from '../model-support/vector-transform.js';
+import { matrixVector } from '@danielsimonjr/mathts-geometry/internal';
 import {
   MAX_BINOMIAL_TEST_N,
   type f64,

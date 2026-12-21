@@ -1,4 +1,4 @@
-import type { VectorSignatures } from '../model-support/vector-transform.js';
+import type { VectorSignatures } from '@danielsimonjr/mathts-geometry/internal';
 /**
  * Elementwise / cumulative / log-domain primitives (Wave A of the gap analysis).
  *
@@ -21,7 +21,7 @@ import {
   numberVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { isMatrix } from '../model-support/is.js';
+import { isMatrix } from '@danielsimonjr/mathts-core/internal';
 import { sum as _sum } from '@danielsimonjr/mathts-arithmetic/internal';
 
 type Vec = readonly number[] | Float64Array;

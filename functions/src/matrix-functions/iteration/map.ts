@@ -1,4 +1,1 @@
-export {
-  createMap,
-  createMapWithSparseResult,
-} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createMap, createMapWithSparseResult } from '@danielsimonjr/mathts-matrix/internal';

@@ -19,7 +19,7 @@ import { skewness, kurtosis, rankdata } from '@danielsimonjr/mathts-statistics/k
 import { chiSquaredSF, fCDF, fSF } from '../distribution-functions/cdf-quantile.js';
 import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../api-bindings/densities.js';
 import { lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
-import { assertLoopOrder } from '../worker-support/limits.js';
+import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 
 type Vec = readonly number[] | Float64Array;
 const sampleVar = (x: number[]): number => _variance(x) as number; // default: unbiased (n−1)

@@ -9,8 +9,11 @@
  * (`typed/hypothesis-tests/multiple-comparison.ts`) with the same three corrections under the name used
  * by `statsmodels.stats.multitest.multipletests`.
  */
-import { optionalVectorTransform } from '../model-support/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  optionalVectorTransform,
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { chiSquaredSF } from '../distribution-functions/cdf-quantile.js';
 
 /** Result of {@link chi2Contingency}. */

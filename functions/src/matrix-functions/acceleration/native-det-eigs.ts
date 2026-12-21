@@ -2,4 +2,4 @@ export {
   acceleratedDet,
   correctEigs,
   correctEigsOfMatrix,
-} from '@danielsimonjr/mathts-statistics/internal/analysis';
+} from '@danielsimonjr/mathts-matrix/internal';

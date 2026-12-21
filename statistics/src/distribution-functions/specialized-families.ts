@@ -5,7 +5,7 @@
  */
 import { normalPDF as _normalPDF, normalCDF as _normalCDF } from '../api-bindings/densities.js';
 import { gammainc as _gammainc, lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
-import { quad } from '../model-support/adaptive-quad.js';
+import { quadNumeric } from '@danielsimonjr/mathts-geometry/internal';
 import { besselIScalar } from '@danielsimonjr/mathts-core/special';
 import { erfcx } from '../probability-laws/erfinv-erfcx-dawson.js';
 
@@ -92,7 +92,7 @@ export function owensT(h: number, a: number): number {
   }
   // exp(-h^2 / 2) is taken out of the integral (#1294). Inside it, the integrand is near
   // 1e-196 at h = 30 and every panel meets the absolute floor of quad, so digits are lost.
-  const integral = quad((x: number) => Math.exp((-h * h * x * x) / 2) / (1 + x * x), 0, a, {
+  const integral = quadNumeric((x: number) => Math.exp((-h * h * x * x) / 2) / (1 + x * x), 0, a, {
     tol: 1e-12,
   });
   return (Math.exp((-h * h) / 2) * integral.value) / (2 * Math.PI);

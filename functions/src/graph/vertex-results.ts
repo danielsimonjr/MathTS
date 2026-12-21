@@ -1,1 +1,1 @@
-export { vertexStatistic } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { vertexStatistic } from '@danielsimonjr/mathts-geometry/internal';

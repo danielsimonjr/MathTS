@@ -1,4 +1,1 @@
-export {
-  createSmaller,
-  createSmallerNumber,
-} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createSmaller, createSmallerNumber } from '@danielsimonjr/mathts-matrix/internal';

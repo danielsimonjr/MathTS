@@ -1,4 +1,12 @@
 /**
+ * Build a self-contained kernel source string: dependency function
+ * declarations followed by an expression that evaluates to `(x) => number`.
+ */
+export function kernelSource(deps: Array<(...args: never[]) => unknown>, body: string): string {
+  return `(() => {\n${deps.map((d) => d.toString()).join('\n')}\nreturn (${body});\n})()`;
+}
+
+/**
  * A builder: the least and the most number of parameters it takes, and the function that
  * makes the source. Only normalPDF and normalCDF have optional parameters (mu = 0, sigma = 1).
  */

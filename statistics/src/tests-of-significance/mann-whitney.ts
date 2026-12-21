@@ -1,8 +1,8 @@
 import { mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { WASM_SORT_THRESHOLD, acceleration } from '../api-bindings/acceleration.js';
-import { assertAllocSize, assertLoopOrder } from '../worker-support/limits.js';
-import { hasNaN, numberVector } from '@danielsimonjr/mathts-matrix/internal';
+import { assertAllocSize, hasNaN, numberVector } from '@danielsimonjr/mathts-matrix/internal';
+import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import {
   type f64,
   type NoBootstrap,

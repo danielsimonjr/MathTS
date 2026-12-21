@@ -1,7 +1,7 @@
 import { mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { acceleration } from '../api-bindings/acceleration.js';
-import { assertLoopOrder } from '../worker-support/limits.js';
+import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import {
   assertNumberScalar,
   vectorCoordinates,

@@ -8,4 +8,4 @@ export {
   unaryVectorTransform,
   optionalVectorTransform,
   binaryVectorTransform,
-} from '@danielsimonjr/mathts-statistics/internal/analysis';
+} from '@danielsimonjr/mathts-geometry/internal';

@@ -1,7 +1,7 @@
 import { mathTyped, neumaierCumsum } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { acceleration } from '../api-bindings/acceleration.js';
-import { assertAllocSize } from '../worker-support/limits.js';
+import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 import {
   type StatisticScalar as f64,
   type StatisticIndex as i32,

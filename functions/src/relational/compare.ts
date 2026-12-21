@@ -1,4 +1,1 @@
-export {
-  createCompare,
-  createCompareNumber,
-} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createCompare, createCompareNumber } from '@danielsimonjr/mathts-matrix/internal';

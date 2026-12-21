@@ -1,11 +1,10 @@
-import { isFraction } from '@danielsimonjr/mathts-core/internal';
+import { isFraction, _onlyKeys } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, gammaincScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
 import { invertContinuousQuantile } from './scalars.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _withSampleCount, _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
-import { _onlyKeys } from '../worker-support/only-keys.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
 
 // =============================================================================

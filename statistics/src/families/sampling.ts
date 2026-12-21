@@ -1,13 +1,13 @@
 import { isDeterministic, mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
-import { assertAllocSize } from '../worker-support/limits.js';
+import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 import {
   type f64,
   DIST_WORKER_THRESHOLD,
   type SampleNOptions,
   type Distribution,
 } from './types.js';
-import { _onlyKeys } from '../worker-support/only-keys.js';
+import { _onlyKeys } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * The largest count that `sample(n)` accepts: 2**26 = 67,108,864 values, a 512 MiB

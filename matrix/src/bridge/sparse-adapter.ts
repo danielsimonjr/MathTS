@@ -250,6 +250,11 @@ export function adaptSparse(fn: (...args: never[]) => unknown, name: string) {
       throw e;
     }
     if (numeric && result instanceof BridgeDenseMatrix) {
+      // concat can return a vector of size [0]. fromArray([]) would add a row (#1337).
+      if (name === 'concat') {
+        const size = result.size();
+        if (size.length === 1 && size[0] === 0) return [];
+      }
       return numericMatrixResult(
         result,
         preserve && !denseIn,

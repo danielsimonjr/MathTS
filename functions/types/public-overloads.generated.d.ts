@@ -45,11 +45,50 @@ export interface DetCallable {
 }
 export type PublicDet = DetCallable;
 
-export type { MedianCallable, PublicMedian } from '@danielsimonjr/mathts-statistics/internal';
+export interface MedianCallable {
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix): number;
+  (a: NumberTypedArray | Float32Array): number;
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): number;
+  (a: NumberTypedArray | Float32Array, b: StatReduceOptions): number;
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber): number | number[];
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
+  <T extends Fraction | BigNumber>(a: ExactData<T>): T;
+  (a: ExactData<bigint>): bigint | Fraction;
+  (first: bigint, ...rest: bigint[]): bigint | Fraction;
+  (first: number, ...rest: number[]): number;
+  <T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;
+  (a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown;
+  readonly name: string;
+  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
+}
+export type PublicMedian = MedianCallable;
 
-export type { ModeCallable, PublicMode } from '@danielsimonjr/mathts-statistics/internal';
+export interface ModeCallable {
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix): number[] | number;
+  (a: NumberTypedArray | Float32Array): number[] | number;
+  <T extends Fraction | BigNumber | Complex | bigint>(a: ExactData<T>): T[];
+  (first: number, ...rest: number[]): number[];
+  (first: number | string, ...rest: (number | string)[]): (number | string)[];
+  <T extends Fraction | BigNumber | Complex | bigint>(first: T, ...rest: T[]): T[];
+  (a: readonly unknown[] | Matrix | MatrixValue): unknown;
+  readonly name: string;
+  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
+}
+export type PublicMode = ModeCallable;
 
-export type { MadCallable, PublicMad } from '@danielsimonjr/mathts-statistics/internal';
+export interface MadCallable {
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix): number;
+  (a: NumberTypedArray | Float32Array): number;
+  <T extends Fraction | BigNumber>(a: ExactData<T>): T;
+  (a: ExactData<bigint>): bigint | Fraction;
+  (first: bigint, ...rest: bigint[]): bigint | Fraction;
+  (first: number, ...rest: number[]): number;
+  <T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;
+  (a: readonly unknown[] | Matrix | MatrixValue): unknown;
+  readonly name: string;
+  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
+}
+export type PublicMad = MadCallable;
 
 export interface ParallelFFTCallable {
   (a: readonly number[]): { real: Float64Array; imag: Float64Array; originalLength: number };
