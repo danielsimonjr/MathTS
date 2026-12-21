@@ -7,8 +7,9 @@ import { sinPiScalar } from './trigonometry.js';
  *
  * For a positive integer, the result is the exact product `(n - 1)!`. A non-positive integer
  * gives Infinity, and a non-finite integer gives NaN. The result overflows to Infinity for
- * an integer above 171 and for a value of 171.35 or more. Other values use the reflection
- * formula below 0.5, a Stirling series above 85, and the Lanczos approximation otherwise.
+ * an integer above 171 and for a value above 171.6243769563027, where the result exceeds the
+ * largest finite double. Other values use the reflection formula below 0.5, a Stirling series
+ * above 85, and the Lanczos approximation otherwise.
  */
 export function gammaNumber(n: number): number {
   let x: number;
@@ -31,8 +32,11 @@ export function gammaNumber(n: number): number {
     return Math.PI / (sinPiScalar(n) * gammaNumber(1 - n));
   }
 
-  if (n >= 171.35) {
-    return Infinity; // will overflow
+  // Gamma overflows doubles above this argument (Gamma(171.6243769563027) is just below
+  // Number.MAX_VALUE). The former cutoff 171.35 also returned Infinity for values whose
+  // Gamma is finite, such as Gamma(171.5) = 9.4834e307 (#1596 BUG-23).
+  if (n > 171.6243769563027) {
+    return Infinity;
   }
 
   if (n > 85.0) {
@@ -41,17 +45,18 @@ export function gammaNumber(n: number): number {
     const threeN = twoN * n;
     const fourN = threeN * n;
     const fiveN = fourN * n;
-    return (
-      Math.sqrt((2 * Math.PI) / n) *
-      Math.pow(n / Math.E, n) *
-      (1 +
-        1 / (12 * n) +
-        1 / (288 * twoN) -
-        139 / (51840 * threeN) -
-        571 / (2488320 * fourN) +
-        163879 / (209018880 * fiveN) +
-        5246819 / (75246796800 * fiveN * n))
-    );
+    const series =
+      1 +
+      1 / (12 * n) +
+      1 / (288 * twoN) -
+      139 / (51840 * threeN) -
+      571 / (2488320 * fourN) +
+      163879 / (209018880 * fiveN) +
+      5246819 / (75246796800 * fiveN * n);
+    // (n/e)^n overflows above n = 171.303 even though Gamma(n) is still finite, so the
+    // power is split into two square-root-sized factors that each stay finite.
+    const halfPow = Math.pow(n / Math.E, n / 2);
+    return Math.sqrt((2 * Math.PI) / n) * series * halfPow * halfPow;
   }
 
   --n;

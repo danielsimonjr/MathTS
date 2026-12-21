@@ -32,7 +32,7 @@ function _carlsonRC(x: number, y: number): number {
     const ave = (xx + 2.0 * yy) / 3.0;
     const dx = (ave - xx) / ave;
     const dy = (ave - yy) / ave;
-    if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10) {
+    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16) {
       // Taylor series for RC (Carlson 1995, eq. 2.7)
       const s = dx * dx * (3.0 + dx * (1.0 + dx * (0.75 + dx * (9.0 / 22.0))));
       return (1.0 + s) / Math.sqrt(ave);
@@ -58,7 +58,7 @@ function _carlsonRF(x: number, y: number, z: number): number {
     const dx = (ave - xx) / ave;
     const dy = (ave - yy) / ave;
     const dz = (ave - zz) / ave;
-    if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10 && Math.abs(dz) < 1e-10) {
+    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16 && Math.abs(dz) < 1e-16) {
       const e2 = dx * dy - dz * dz;
       const e3 = dx * dy * dz;
       return (
@@ -93,7 +93,7 @@ function _carlsonRD(x: number, y: number, z: number): number {
     const dx = (ave - xx) / ave;
     const dy = (ave - yy) / ave;
     const dz = (ave - zz) / ave;
-    if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10 && Math.abs(dz) < 1e-10) {
+    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16 && Math.abs(dz) < 1e-16) {
       const xy = dx * dy;
       const xz = dx * dz;
       const yz = dy * dz;
@@ -146,10 +146,10 @@ function _carlsonRJ(x: number, y: number, z: number, p: number): number {
     const dz = (ave - zz) / ave;
     const dp = (ave - pp) / ave;
     if (
-      Math.abs(dx) < 1e-10 &&
-      Math.abs(dy) < 1e-10 &&
-      Math.abs(dz) < 1e-10 &&
-      Math.abs(dp) < 1e-10
+      Math.abs(dx) < 1e-16 &&
+      Math.abs(dy) < 1e-16 &&
+      Math.abs(dz) < 1e-16 &&
+      Math.abs(dp) < 1e-16
     ) {
       const xyz = dx * dy + dy * dz + dz * dx;
       const p2 = dp * dp;
@@ -209,6 +209,50 @@ function _ellipticPiIncomplete(n: number, phi: number, m: number): number {
   const q = 1.0 - n * s2;
   if (y < 0 || q <= 0) return NaN;
   return s * _carlsonRF(c2, y, 1.0) + (n / 3.0) * s * s2 * _carlsonRJ(c2, y, 1.0, q);
+}
+
+// ---------------------------------------------------------------------------
+// Amplitude reduction for the incomplete elliptic integrals (#1596 BUG-24).
+//
+// The Carlson forms use sin(phi) and cos(phi), which are periodic, so without
+// reduction F(3, 0.5) came back as 0.1418 instead of 3.5663. The integrands of
+// F, E and Pi are even and pi-periodic in theta, so for k = round(phi/pi) and
+// phi' = phi - k*pi (in [-pi/2, pi/2]):
+//   F(phi, m)    = F(phi', m)    + 2k K(m)
+//   E(phi, m)    = E(phi', m)    + 2k E(m)
+//   Pi(n, phi,m) = Pi(n, phi', m) + 2k Pi(n, pi/2, m)
+// Amplitudes within [-pi/2, pi/2] are evaluated exactly as before.
+// ---------------------------------------------------------------------------
+
+function _completePeriod(value: number, k: number): number {
+  return k === 0 ? 0 : 2 * k * value;
+}
+
+function _ellipticFReduced(phi: number, m: number): number {
+  if (!(Math.abs(phi) > Math.PI / 2)) return _ellipticFIncomplete(phi, m);
+  const k = Math.round(phi / Math.PI);
+  return (
+    _ellipticFIncomplete(phi - k * Math.PI, m) +
+    _completePeriod(_ellipticFIncomplete(Math.PI / 2, m), k)
+  );
+}
+
+function _ellipticEReduced(phi: number, m: number): number {
+  if (!(Math.abs(phi) > Math.PI / 2)) return _ellipticEIncomplete(phi, m);
+  const k = Math.round(phi / Math.PI);
+  return (
+    _ellipticEIncomplete(phi - k * Math.PI, m) +
+    _completePeriod(_ellipticEIncomplete(Math.PI / 2, m), k)
+  );
+}
+
+function _ellipticPiReduced(n: number, phi: number, m: number): number {
+  if (!(Math.abs(phi) > Math.PI / 2)) return _ellipticPiIncomplete(n, phi, m);
+  const k = Math.round(phi / Math.PI);
+  return (
+    _ellipticPiIncomplete(n, phi - k * Math.PI, m) +
+    _completePeriod(_ellipticPiIncomplete(n, Math.PI / 2, m), k)
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -282,7 +326,7 @@ export function carlsonRJJS(
  */
 export function ellipticFIncompleteJS(phis: Float64Array, ms: Float64Array): Float64Array {
   const out = new Float64Array(phis.length);
-  for (let i = 0; i < phis.length; i++) out[i] = _ellipticFIncomplete(phis[i], ms[i]);
+  for (let i = 0; i < phis.length; i++) out[i] = _ellipticFReduced(phis[i], ms[i]);
   return out;
 }
 
@@ -296,7 +340,7 @@ export function ellipticFIncompleteJS(phis: Float64Array, ms: Float64Array): Flo
  */
 export function ellipticEIncompleteJS(phis: Float64Array, ms: Float64Array): Float64Array {
   const out = new Float64Array(phis.length);
-  for (let i = 0; i < phis.length; i++) out[i] = _ellipticEIncomplete(phis[i], ms[i]);
+  for (let i = 0; i < phis.length; i++) out[i] = _ellipticEReduced(phis[i], ms[i]);
   return out;
 }
 
@@ -314,7 +358,7 @@ export function ellipticPiIncompleteJS(
   ms: Float64Array
 ): Float64Array {
   const out = new Float64Array(ns.length);
-  for (let i = 0; i < ns.length; i++) out[i] = _ellipticPiIncomplete(ns[i], phis[i], ms[i]);
+  for (let i = 0; i < ns.length; i++) out[i] = _ellipticPiReduced(ns[i], phis[i], ms[i]);
   return out;
 }
 
@@ -352,7 +396,7 @@ export function carlsonRJScalar(x: number, y: number, z: number, p: number): num
  * The result is 0 if `phi` is 0, and NaN if `1 - m sin^2(phi) < 0`.
  */
 export function ellipticFIncompleteScalar(phi: number, m: number): number {
-  return _ellipticFIncomplete(phi, m);
+  return _ellipticFReduced(phi, m);
 }
 /**
  * Return the incomplete elliptic integral of the second kind E(phi | m).
@@ -360,7 +404,7 @@ export function ellipticFIncompleteScalar(phi: number, m: number): number {
  * The result is 0 if `phi` is 0, and NaN if `1 - m sin^2(phi) < 0`.
  */
 export function ellipticEIncompleteScalar(phi: number, m: number): number {
-  return _ellipticEIncomplete(phi, m);
+  return _ellipticEReduced(phi, m);
 }
 /**
  * Return the incomplete elliptic integral of the third kind Pi(n; phi | m).
@@ -369,7 +413,7 @@ export function ellipticEIncompleteScalar(phi: number, m: number): number {
  * `1 - n sin^2(phi) <= 0`.
  */
 export function ellipticPiIncompleteScalar(n: number, phi: number, m: number): number {
-  return _ellipticPiIncomplete(n, phi, m);
+  return _ellipticPiReduced(n, phi, m);
 }
 
 // ---------------------------------------------------------------------------

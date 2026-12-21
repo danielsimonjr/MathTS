@@ -8,8 +8,8 @@
 // exactly, so a last-bit difference of `Math.log2` between the engines does not reach the result.
 // ===========================================================================
 
-let _gOut0: f64 = 0.0;
-let _gOut1: f64 = 0.0;
+export let _gOut0: f64 = 0.0;
+export let _gOut1: f64 = 0.0;
 let _gOut2: f64 = 0.0;
 
 /** 2^k for an integer k in [−1022, 1023], exactly (the IEEE bit pattern). */
@@ -60,7 +60,7 @@ function gammaScale2(x: f64, e: f64): f64 {
 }
 
 /** (ah + al)·(bh + bl) as a double-double into _gOut0, _gOut1 (|ah| ≤ 2^995). */
-function gammaMulDD(ah: f64, al: f64, bh: f64, bl: f64): void {
+export function gammaMulDD(ah: f64, al: f64, bh: f64, bl: f64): void {
   const p = ah * bh;
   const e = gammaProdErr(ah, bh, p) + (ah * bl + al * bh);
   const h = p + e;
@@ -69,7 +69,7 @@ function gammaMulDD(ah: f64, al: f64, bh: f64, bl: f64): void {
 }
 
 /** (ah + al) + (bh + bl) as a double-double into _gOut0, _gOut1. */
-function gammaAddDD(ah: f64, al: f64, bh: f64, bl: f64): void {
+export function gammaAddDD(ah: f64, al: f64, bh: f64, bl: f64): void {
   const s = ah + bh;
   const e = gammaSumErr(ah, bh, s) + (al + bl);
   const h = s + e;
@@ -78,7 +78,7 @@ function gammaAddDD(ah: f64, al: f64, bh: f64, bl: f64): void {
 }
 
 /** (h + l)/c for a small integer c, as a double-double into _gOut0, _gOut1. */
-function gammaDivSmallDD(h: f64, l: f64, c: f64): void {
+export function gammaDivSmallDD(h: f64, l: f64, c: f64): void {
   const q = h / c;
   const p = c * q;
   // h − c·q exactly: h − p is exact (Sterbenz), and the product error is exact (Dekker).

@@ -98,7 +98,7 @@ function _carlsonRC(x: f64, y: f64): f64 {
     const ave: f64 = (xx + 2.0 * yy) / 3.0;
     const dx: f64 = (ave - xx) / ave;
     const dy: f64 = (ave - yy) / ave;
-    if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10) {
+    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16) {
       // Taylor series for RC (Carlson 1995, eq. 2.7)
       const s: f64 = dx * dx * (3.0 + dx * (1.0 + dx * (0.75 + dx * (9.0 / 22.0))));
       return (1.0 + s) / Math.sqrt(ave);
@@ -124,7 +124,7 @@ function _carlsonRF(x: f64, y: f64, z: f64): f64 {
     const dx: f64 = (ave - xx) / ave;
     const dy: f64 = (ave - yy) / ave;
     const dz: f64 = (ave - zz) / ave;
-    if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10 && Math.abs(dz) < 1e-10) {
+    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16 && Math.abs(dz) < 1e-16) {
       const e2: f64 = dx * dy - dz * dz;
       const e3: f64 = dx * dy * dz;
       return (1.0 + e2 * (-0.1 + e2 * (3.0 / 44.0) - e3 * (9.0 / 52.0)) + e3 / 14.0) /
@@ -158,7 +158,7 @@ function _carlsonRD(x: f64, y: f64, z: f64): f64 {
     const dx: f64 = (ave - xx) / ave;
     const dy: f64 = (ave - yy) / ave;
     const dz: f64 = (ave - zz) / ave;
-    if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10 && Math.abs(dz) < 1e-10) {
+    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16 && Math.abs(dz) < 1e-16) {
       const xy: f64 = dx * dy;
       const xz: f64 = dx * dz;
       const yz: f64 = dy * dz;
@@ -203,8 +203,8 @@ function _carlsonRJ(x: f64, y: f64, z: f64, p: f64): f64 {
     const dy: f64 = (ave - yy) / ave;
     const dz: f64 = (ave - zz) / ave;
     const dp: f64 = (ave - pp) / ave;
-    if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10 &&
-        Math.abs(dz) < 1e-10 && Math.abs(dp) < 1e-10) {
+    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16 &&
+        Math.abs(dz) < 1e-16 && Math.abs(dp) < 1e-16) {
       const xyz: f64 = dx * dy + dy * dz + dz * dx;
       const p2: f64 = dp * dp;
       const e2: f64 = xyz - 3.0 * p2;
@@ -230,6 +230,11 @@ function _carlsonRJ(x: f64, y: f64, z: f64, p: f64): f64 {
 // ===========================================================================
 
 function _ellipticFIncomplete(phi: f64, m: f64): f64 {
+  // Amplitude reduction (#1596 BUG-24): F/E(phi) = F/E(phi - k pi) + 2k F/E(pi/2), k = round(phi/pi).
+  if (Math.abs(phi) > Math.PI / 2.0) {
+    const k: f64 = Math.round(phi / Math.PI);
+    return _ellipticFIncomplete(phi - k * Math.PI, m) + 2.0 * k * _ellipticFIncomplete(Math.PI / 2.0, m);
+  }
   if (phi == 0.0) return 0.0;
   const s: f64 = Math.sin(phi);
   const c: f64 = Math.cos(phi);
@@ -240,6 +245,11 @@ function _ellipticFIncomplete(phi: f64, m: f64): f64 {
 }
 
 function _ellipticEIncomplete(phi: f64, m: f64): f64 {
+  // Amplitude reduction (#1596 BUG-24): F/E(phi) = F/E(phi - k pi) + 2k F/E(pi/2), k = round(phi/pi).
+  if (Math.abs(phi) > Math.PI / 2.0) {
+    const k: f64 = Math.round(phi / Math.PI);
+    return _ellipticEIncomplete(phi - k * Math.PI, m) + 2.0 * k * _ellipticEIncomplete(Math.PI / 2.0, m);
+  }
   if (phi == 0.0) return 0.0;
   const s: f64 = Math.sin(phi);
   const c: f64 = Math.cos(phi);
@@ -251,6 +261,10 @@ function _ellipticEIncomplete(phi: f64, m: f64): f64 {
 }
 
 function _ellipticPiIncomplete(n: f64, phi: f64, m: f64): f64 {
+  if (Math.abs(phi) > Math.PI / 2.0) {
+    const k: f64 = Math.round(phi / Math.PI);
+    return _ellipticPiIncomplete(n, phi - k * Math.PI, m) + 2.0 * k * _ellipticPiIncomplete(n, Math.PI / 2.0, m);
+  }
   if (phi == 0.0) return 0.0;
   const s: f64 = Math.sin(phi);
   const c: f64 = Math.cos(phi);

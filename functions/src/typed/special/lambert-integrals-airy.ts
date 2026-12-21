@@ -20,6 +20,83 @@ import {
 /** 64-bit float (default for decimals) */
 type f64 = number;
 
+// ---------------------------------------------------------------------------
+// Gauss-Legendre nodes for the contour integrals of the Fresnel and Si/Ci tails
+// (#1596 BUG-21, BUG-22). A function, not a module constant, so the worker
+// kernels that serialize these scalars stay self-contained.
+// ---------------------------------------------------------------------------
+
+/** Gauss-Legendre nodes and weights on [-1, 1] computed by Newton iteration on P_n. */
+function gaussLegendreRule(n: number): { nodes: number[]; weights: number[] } {
+  const nodes: number[] = new Array<number>(n).fill(0);
+  const weights: number[] = new Array<number>(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    let z = Math.cos((Math.PI * (i + 0.75)) / (n + 0.5));
+    let derivative = 0;
+    for (let iteration = 0; iteration < 100; iteration++) {
+      let p1 = 1;
+      let p2 = 0;
+      for (let j = 1; j <= n; j++) {
+        const p3 = p2;
+        p2 = p1;
+        p1 = ((2 * j - 1) * z * p2 - (j - 1) * p3) / j;
+      }
+      derivative = (n * (z * p1 - p2)) / (z * z - 1);
+      const previous = z;
+      z = previous - p1 / derivative;
+      if (Math.abs(z - previous) < 1e-16) break;
+    }
+    // Store in ascending order.
+    nodes[n - 1 - i] = z;
+    weights[n - 1 - i] = 2 / ((1 - z * z) * derivative * derivative);
+  }
+  return { nodes, weights };
+}
+
+/**
+ * Tail integrals for x >= 2.5 (Fresnel, kind 0) and x >= 8 (Si/Ci, kind 1), #1596 BUG-21/22.
+ * Both integrate a decaying contour tail with Gauss-Legendre on 12 quadratically spaced panels,
+ * because the power series lose digits to cancellation for large x.
+ *   Fresnel: contour t = x + s (1 + i)/sqrt(2); C + iS = (1 + i)/2 - integral exp(i pi t^2 / 2) dt.
+ *   Si/Ci:   contour t = x + i s; integral exp(i t)/t dt = -Ci - i (Si - pi/2).
+ * The returned pair is [fresnelC, fresnelS] or [Ci, Si].
+ */
+function contourTail(x: f64, kind: 0 | 1): [f64, f64] {
+  const { nodes, weights } = gaussLegendreRule(32);
+  const length = kind === 0 ? 40 / x + 1 : 45;
+  const panels = 12;
+  let real = 0;
+  let imag = 0;
+  for (let panel = 0; panel < panels; panel++) {
+    const a = length * (panel / panels) ** 2;
+    const b = length * ((panel + 1) / panels) ** 2;
+    const mid = (a + b) / 2;
+    const half = (b - a) / 2;
+    for (let k = 0; k < nodes.length; k++) {
+      const u = mid + half * nodes[k];
+      const w = weights[k] * half;
+      if (kind === 0) {
+        const tr = x + u * Math.SQRT1_2;
+        const ti = u * Math.SQRT1_2;
+        const magnitude = Math.exp(-Math.PI * tr * ti) * w;
+        const phase = (Math.PI * (tr * tr - ti * ti)) / 2;
+        const vr = magnitude * Math.cos(phase);
+        const vi = magnitude * Math.sin(phase);
+        real += (vr - vi) * Math.SQRT1_2;
+        imag += (vr + vi) * Math.SQRT1_2;
+      } else {
+        // exp(i t) = exp(-u) (cos x + i sin x); 1/t = (x - i u)/(x^2 + u^2); dt = i du
+        const magnitude = (Math.exp(-u) * w) / (x * x + u * u);
+        const er = magnitude * Math.cos(x);
+        const ei = magnitude * Math.sin(x);
+        real += -(ei * x - er * u);
+        imag += er * x + ei * u;
+      }
+    }
+  }
+  return kind === 0 ? [0.5 - real, 0.5 - imag] : [-real, Math.PI / 2 - imag];
+}
+
 /** Lambert W function (principal branch W_0). */
 function lambertWScalar(x: f64): f64 {
   if (x < -1 / Math.E) return NaN;
@@ -80,7 +157,7 @@ function cosIntegralScalar(x: f64): f64 {
   // x <= 4 cutoff handed moderate x to a divergent asymptotic series that
   // produced wildly wrong values (e.g. Ci(10) overflowed to ~1e20). Use the
   // convergent series across its reliable range.
-  if (x <= 35) {
+  if (x <= 8) {
     let sum: f64 = 0;
     let term: f64 = 1;
     for (let n = 1; n < 200; n++) {
@@ -90,41 +167,11 @@ function cosIntegralScalar(x: f64): f64 {
     }
     return euler + Math.log(x) + sum;
   }
+  if (x === Infinity) return 0;
 
-  // Auxiliary functions (DLMF §6.12.1):
-  //   f(x) ~ (1/x) Σ_{n>=0} (-1)^n (2n)!   / x^{2n}
-  //   g(x) ~ (1/x²) Σ_{n>=0} (-1)^n (2n+1)! / x^{2n}
-  // Both series are *divergent* — sum only to the smallest term (standard
-  // asymptotic practice). The successive-term ratios are (2n)(2n-1)/x² for f
-  // and (2n+1)(2n)/x² for g.
-  let f: f64 = 1,
-    g: f64 = 1;
-  let fn: f64 = 1,
-    gn: f64 = 1;
-  let fDone = false,
-    gDone = false;
-  for (let n = 1; n <= 60; n++) {
-    const fnNext = (fn * (-(2 * n) * (2 * n - 1))) / (x * x);
-    const gnNext = (gn * (-(2 * n + 1) * (2 * n))) / (x * x);
-    if (!fDone) {
-      if (Math.abs(fnNext) > Math.abs(fn)) fDone = true;
-      else {
-        fn = fnNext;
-        f += fn;
-      }
-    }
-    if (!gDone) {
-      if (Math.abs(gnNext) > Math.abs(gn)) gDone = true;
-      else {
-        gn = gnNext;
-        g += gn;
-      }
-    }
-    if (fDone && gDone) break;
-  }
-  f = f / x;
-  g = g / (x * x);
-  return f * Math.sin(x) - g * Math.cos(x);
+  // Above x = 8 the series loses digits to cancellation (Ci(30) was off by 1e-4
+  // relative, Ci(34.75) by 5%), so use the contour tail instead (#1596 BUG-22).
+  return contourTail(x, 1)[0];
 }
 
 /** Sine integral Si(x). */
@@ -133,6 +180,13 @@ function sinIntegralScalar(x: f64): f64 {
 
   const sign = x < 0 ? -1 : 1;
   const ax = Math.abs(x);
+
+  if (ax > 8) {
+    // The power series loses digits to cancellation for large x (Si(60) was
+    // 1.6e7), so use the contour tail instead (#1596 BUG-22).
+    if (ax === Infinity) return sign * (Math.PI / 2);
+    return sign * contourTail(ax, 1)[1];
+  }
 
   let sum: f64 = 0;
   let term: f64 = ax;
@@ -181,6 +235,12 @@ function logIntegralScalar(x: f64): f64 {
 function fresnelCScalar(x: f64): f64 {
   const ax = Math.abs(x);
   const sign = x < 0 ? -1 : 1;
+  if (ax > 2.5) {
+    // The power series is capped at 50 terms and loses digits to cancellation
+    // beyond x ~ 3 (C(5) was -0.028), so use the contour tail (#1596 BUG-21).
+    if (ax === Infinity) return sign * 0.5;
+    return sign * contourTail(ax, 0)[0];
+  }
 
   let sum: f64 = ax;
   let term: f64 = ax;
@@ -203,6 +263,11 @@ function fresnelCScalar(x: f64): f64 {
 function fresnelSScalar(x: f64): f64 {
   const ax = Math.abs(x);
   const sign = x < 0 ? -1 : 1;
+  if (ax > 2.5) {
+    // See fresnelCScalar (#1596 BUG-21).
+    if (ax === Infinity) return sign * 0.5;
+    return sign * contourTail(ax, 0)[1];
+  }
 
   const piHalf = Math.PI / 2;
   let term: f64 = (piHalf * ax * ax * ax) / 3;
@@ -377,16 +442,42 @@ export const airyBi = mathTyped('airyBi', {
 
 export default {
   lambertW: [0, 0, () => kernelSource([lambertWScalar], '(x) => lambertWScalar(x)')],
-  cosIntegral: [0, 0, () => kernelSource([cosIntegralScalar], '(x) => cosIntegralScalar(x)')],
-  sinIntegral: [0, 0, () => kernelSource([sinIntegralScalar], '(x) => sinIntegralScalar(x)')],
+  cosIntegral: [
+    0,
+    0,
+    () =>
+      kernelSource(
+        [gaussLegendreRule, contourTail, cosIntegralScalar],
+        '(x) => cosIntegralScalar(x)'
+      ),
+  ],
+  sinIntegral: [
+    0,
+    0,
+    () =>
+      kernelSource(
+        [gaussLegendreRule, contourTail, sinIntegralScalar],
+        '(x) => sinIntegralScalar(x)'
+      ),
+  ],
   logIntegral: [
     0,
     0,
     () => kernelSource([expIntegralEiScalar, logIntegralScalar], '(x) => logIntegralScalar(x)'),
   ],
   expIntegralEi: [0, 0, () => kernelSource([expIntegralEiScalar], '(x) => expIntegralEiScalar(x)')],
-  fresnelC: [0, 0, () => kernelSource([fresnelCScalar], '(x) => fresnelCScalar(x)')],
-  fresnelS: [0, 0, () => kernelSource([fresnelSScalar], '(x) => fresnelSScalar(x)')],
+  fresnelC: [
+    0,
+    0,
+    () =>
+      kernelSource([gaussLegendreRule, contourTail, fresnelCScalar], '(x) => fresnelCScalar(x)'),
+  ],
+  fresnelS: [
+    0,
+    0,
+    () =>
+      kernelSource([gaussLegendreRule, contourTail, fresnelSScalar], '(x) => fresnelSScalar(x)'),
+  ],
   airyAi: [
     0,
     0,
