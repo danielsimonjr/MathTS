@@ -69,6 +69,10 @@
       "runner": "bun",
       "floor": 99
     },
+    "statistics-analysis": {
+      "runner": "vitest",
+      "floor": 70
+    },
     "signal": {
       "runner": "bun",
       "floor": 99

@@ -24,6 +24,8 @@ import {
   sumNumberLeaves,
 } from '@danielsimonjr/mathts-statistics/kernels';
 
+export type * from './api-bindings/overloads.generated.js';
+
 type KernelResolver = (name: string) => unknown;
 type Dispatch = (resolve: KernelResolver, name: string, signatures: Signatures) => Fn;
 type Fn = (...args: unknown[]) => unknown;

@@ -376,6 +376,7 @@ function buildFile(manifest) {
   ];
   const trig = [];
   const arithmetic = [];
+  const statistics = [];
   const host = [
     ...common,
     'export type { ElementwiseLeaf, NumberTypedArray };',
@@ -414,7 +415,14 @@ function buildFile(manifest) {
     }
     const iface = `${capitalize(entry.name)}Callable`;
     const domain = entry.source.split('/')[1];
-    const lines = domain === 'trigonometry' ? trig : domain === 'arithmetic' ? arithmetic : host;
+    const lines =
+      domain === 'trigonometry'
+        ? trig
+        : domain === 'arithmetic'
+          ? arithmetic
+          : domain === 'statistics'
+            ? statistics
+            : host;
     if (lines !== host) {
       host.push(
         `export type { ${iface}, Public${capitalize(entry.name)} } from '@danielsimonjr/mathts-${domain}/internal';`,
@@ -472,6 +480,20 @@ function buildFile(manifest) {
         'export type ExactData<T> = readonly T[] | readonly (readonly T[])[];',
         '',
         ...arithmetic,
+      ].join('\n'),
+    ]);
+  if (statistics.length)
+    outputs.push([
+      join(ROOT, '../statistics/src/api-bindings/overloads.generated.ts'),
+      [
+        common[0],
+        "import type { Complex, Fraction, BigNumber } from '@danielsimonjr/mathts-core';",
+        common[2],
+        "import type { NumberTypedArray, StatReduceOptions, MatrixValue } from '@danielsimonjr/mathts-matrix/internal';",
+        "import type { ExactData } from '@danielsimonjr/mathts-arithmetic/internal';",
+        'type Matrix = DenseMatrix | SparseMatrix;',
+        '',
+        ...statistics,
       ].join('\n'),
     ]);
   return outputs;

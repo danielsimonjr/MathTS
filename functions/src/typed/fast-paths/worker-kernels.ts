@@ -20,22 +20,9 @@
  * `workerKernel` is public.
  */
 
-/**
- * A builder: the least and the most number of parameters it takes, and the function that
- * makes the source. Only normalPDF and normalCDF have optional parameters (mu = 0, sigma = 1).
- */
-type KernelBuilder = readonly [
-  required: number,
-  max: number,
-  build: (...params: number[]) => string,
-];
-
+import type { KernelBuilder } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { numberLiteral } from '@danielsimonjr/mathts-statistics/internal/analysis';
 const BUILDERS = new Map<string, KernelBuilder>();
-
-/** Write a number as a source literal. `String(-0)` is `'0'`, so -0 needs its own case. */
-export function numberLiteral(v: number): string {
-  return Object.is(v, -0) ? '-0' : String(v);
-}
 
 /** Add the kernel builders of one module. A name that is already present is an error. */
 export function registerWorkerKernels(builders: Record<string, KernelBuilder>): void {

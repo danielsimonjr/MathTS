@@ -42,7 +42,7 @@
         "core/src/type-guards/is.ts",
         "core/src/type-guards/factory-type-guards.ts",
         "expression/src/guards/is.ts",
-        "functions/src/shared/is.ts",
+        "statistics/src/model-support/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts",
         "packages/typed-function/src/index.ts"
       ],
@@ -456,8 +456,8 @@
     },
     {
       "names": ["createMap"],
-      "filesGlob": ["functions/src/matrix-functions/iteration/map.ts"],
-      "reason": "same name, different function: functions/src/matrix-functions/iteration/map.ts's createMap is the mathjs `map` factory (element-wise map over Matrix/array); core/src/collections/map.ts's createMap builds a JS Map from entries. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["statistics/src/ordering/map.ts"],
+      "reason": "same name, different function: statistics/src/ordering/map.ts's createMap is the mathjs `map` factory (element-wise map over Matrix/array); core/src/collections/map.ts's createMap builds a JS Map from entries. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["createTypedFunction"],
@@ -524,8 +524,8 @@
     },
     {
       "names": ["factorial"],
-      "filesGlob": ["functions/src/wasm/special/gamma-beta.ts"],
-      "reason": "intra-functions, distinct roles: functions/src/wasm/special/gamma-beta.ts's factorial(n: number) is the scalar primitive shared with the WASM special-function bridge; functions/src/factories/index.ts's is the mathjs `factorial` factory (BigNumber/Complex-aware), left canonical. Oracle-guarded (=120,=720) in gap-factory-core-parity.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["core/src/special-functions/gamma-beta.ts"],
+      "reason": "The core scalar factorial serves the special-function kernels. The statistics factorial uses typed dispatch for collections, BigNumber and exact values."
     },
     {
       "names": ["factory"],

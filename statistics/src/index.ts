@@ -4,7 +4,7 @@
  * Standalone **statistics & probability** library for MathTS — descriptive
  * statistics, probability distributions, hypothesis tests, and combinatorics,
  * as a focused package. Native reductions and descriptive measures share kernels
- * with the functions package. Inference and distributions use its public exports.
+ * with the functions package. This package owns inference and distributions.
  *
  * @packageDocumentation
  */
@@ -57,7 +57,7 @@ export {
   nanmedian,
   nanvariance,
   nanstd,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Parallel-first statistics (worker-pool accelerated reductions & selection)
@@ -87,7 +87,7 @@ export {
   minSelect,
   maxSelect,
   typedStatistics,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Probability distributions — objects (.pdf/.cdf/.quantile/.mean/.variance/.sample),
@@ -147,9 +147,12 @@ export {
   logisticPDF,
   logisticCDF,
   logisticQuantile,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export type { Distribution, SampleNOptions } from '@danielsimonjr/mathts-functions';
+export type {
+  Distribution,
+  SampleNOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Hypothesis tests — parametric, non-parametric, variance-homogeneity, GoF
@@ -176,7 +179,7 @@ export {
   studentizedRangeCDF,
   studentizedRangeQuantile,
   tukeyHSD,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Probability & combinatorics — counting, RNG, special functions
@@ -200,12 +203,10 @@ export {
   pickRandom,
   seedProbabilityRng,
   typedProbability,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Regression, time-series descriptives, log-domain & special functions
-// (already implemented in functions/, surfaced here for the stats/probability
-// audience — see docs/roadmap/STATISTICS_GAP_AUDIT_2026-07-06.md §0)
 // ---------------------------------------------------------------------------
 export {
   // regression / fitting
@@ -226,13 +227,21 @@ export {
   // special functions used across distributions
   beta,
   digamma,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Regression & inference, correlation tests, descriptive conveniences (waves B/C/D)
 // ---------------------------------------------------------------------------
-export { linregress, pearsonr, spearmanr, kendalltau } from '@danielsimonjr/mathts-functions';
-export type { LinRegressResult, CorrelationTestResult } from '@danielsimonjr/mathts-functions';
+export {
+  linregress,
+  pearsonr,
+  spearmanr,
+  kendalltau,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type {
+  LinRegressResult,
+  CorrelationTestResult,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Normality & repeated-measures tests + multiple-comparison correction (wave E)
@@ -243,12 +252,12 @@ export {
   friedmanTest,
   anova2,
   multipleComparison,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   NormalityTestResult,
   Anova2Effect,
   Anova2Result,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Additional common distributions (wave F)
@@ -261,8 +270,8 @@ export {
   gumbelDist,
   invGaussDist,
   multivariateNormal,
-} from '@danielsimonjr/mathts-functions';
-export type { MultivariateDistribution } from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type { MultivariateDistribution } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Confidence intervals, resampling, and multivariate statistics (waves G/H)
@@ -274,10 +283,10 @@ export {
   permutationTest,
   mahalanobis,
   hotellingT2,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   ConfidenceInterval,
   BootstrapCIOptions,
   PermutationOptions,
   HotellingResult,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';

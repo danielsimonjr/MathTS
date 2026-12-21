@@ -11,7 +11,10 @@ import {
   logNormalDist,
   tDist,
 } from '../../../src/typed/dist-objects.js';
-import { gammaSampleRng, normalSampleRng } from '../../../src/probability/gamma-sample.js';
+import {
+  gammaSampleRng,
+  normalSampleRng,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 const SEED = 0xdeadbeef;
 

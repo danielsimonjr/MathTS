@@ -1,4 +1,5 @@
 import { defineConfig } from 'tsdown';
+import { dirname, join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +12,7 @@ const { version } = JSON.parse(
 export default defineConfig({
   entry: {
     index: 'src/index.ts',
+    special: 'src/special.ts',
     internal: 'src/internal.ts',
     'factory-substrate': 'src/factory-substrate/index.ts',
     'types/decimal-fields': 'src/types/decimal-fields.ts',
@@ -34,6 +36,26 @@ export default defineConfig({
   // which never use those guards, and they land in the shared chunk those entries load.
   // The module only declares functions and interfaces, so it has no side effects.
   plugins: [
+    {
+      name: 'special-scalar-scope',
+      /** Load the scalar sections in one scope to preserve serialized function names. */
+      load(id) {
+        if (!id.replaceAll('\\', '/').endsWith('/src/special-functions/index.ts')) return;
+        const barrel = readFileSync(id, 'utf8');
+        const sections = barrel.matchAll(/^export \* from '\.\/([\w-]+)\.js';/gm);
+        return Array.from(sections, ([, name]) => {
+          const file = join(dirname(id), name + '.ts');
+          this.addWatchFile(file);
+          const source = readFileSync(file, 'utf8');
+          if (name === 'sin-pi-gamma') return source;
+          const start = source.indexOf('// ===');
+          if (start < 0 || source.slice(0, start).includes('export '))
+            throw new Error('Missing scalar section in ' + file);
+          return source.slice(start);
+        }).join('\n');
+      },
+    },
+
     {
       name: 'factory-type-guards-side-effect-free',
       transform: {

@@ -1102,13 +1102,13 @@ quaternion helpers in `geometry/src/transforms/quaternion.ts`). Per-package deta
 
 ## Statistics
 
-`@danielsimonjr/mathts-statistics` (0.6.0) depends on arithmetic, core, geometry and matrix, and on
-functions as a peer. It owns the native statistics kernels (exported from
+`@danielsimonjr/mathts-statistics` (0.6.0) depends on arithmetic, core, geometry, matrix and parallel.
+It imports numeric primitives from `@danielsimonjr/mathts-core/special`. It owns the native statistics kernels (exported from
 `@danielsimonjr/mathts-statistics/kernels`, formerly the separate `@danielsimonjr/mathts-statistics-kernels`
 package), the reduction factories, descriptive measures and selection algorithms
 (`mean`, `median`, `mode`, `variance`, `std`, `quantileSeq`, `describe`, `corr`,
 `corrcoef`, `cov`, `cumsum` and the other cumulative reductions, `kendallTau`, `histogram`)
-and also exports distributions and inference from functions (`normalDist` family, `anova`,
+and owns distributions and inference (`normalDist` family, `anova`,
 `chiSquareTest`, `bootstrapCI` and others). Its `./internal` entry carries the MathJS statistics
 mode that `compat/src/statistics/statistics.ts` binds. Per-package detail: `docs/api/statistics.md`.
 

@@ -142,6 +142,40 @@ export function diffRuntimeDeps(actual, expected, versions = {}) {
   return problems;
 }
 
+/**
+ * Check all workspace edges, including test tooling and peers that Turbo can omit.
+ * @param {string} [root] repository root
+ * @returns {string[]} cycle diagnostics
+ */
+export function workspaceCycles(root = repoRoot) {
+  const edges = new Map();
+  for (const dir of workspaceDirs(root)) {
+    const pkg = JSON.parse(readFileSync(join(root, dir, 'package.json'), 'utf8'));
+    edges.set(
+      pkg.name,
+      [...FIELDS, 'devDependencies'].flatMap((field) => Object.keys(pkg[field] ?? {}))
+    );
+  }
+  const problems = [];
+  const visited = new Set();
+  const stack = [];
+  function visit(name) {
+    if (!edges.has(name)) return;
+    const start = stack.indexOf(name);
+    if (start >= 0) {
+      problems.push('workspace cycle: ' + [...stack.slice(start), name].join(' -> '));
+      return;
+    }
+    if (visited.has(name)) return;
+    visited.add(name);
+    stack.push(name);
+    for (const dep of edges.get(name)) visit(dep);
+    stack.pop();
+  }
+  for (const name of edges.keys()) visit(name);
+  return problems;
+}
+
 // pathToFileURL, not new URL(argv[1], 'file:'): a Windows path such as C:\... is not a URL path.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const actual = collectRuntimeDepsLock();
@@ -155,7 +189,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   const expected = JSON.parse(readFileSync(LOCK_PATH, 'utf8'));
-  const problems = diffRuntimeDeps(actual, expected, workspaceVersions());
+  const problems = [
+    ...workspaceCycles(),
+    ...diffRuntimeDeps(actual, expected, workspaceVersions()),
+  ];
   if (problems.length > 0) {
     console.error(`FAIL: ${problems.length} runtime dependency drift(s):`);
     for (const p of problems) console.error(`  ${p}`);

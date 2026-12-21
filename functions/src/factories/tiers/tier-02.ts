@@ -1,10 +1,8 @@
+import { mode, prod } from '../dependencies.js';
 import {
   arithmeticFactories,
   createRandomInt,
   factoryScope,
-  createMode,
-  type PublicMode,
-  createProd,
   createBin,
   createHex,
   createOct,
@@ -27,8 +25,8 @@ export const divideScalar = arithmeticFactories.divideScalar;
 createRandomInt(factoryScope as Parameters<typeof createRandomInt>[0]);
 
 // statistics
-export const mode = createMode(factoryScope as Parameters<typeof createMode>[0]) as PublicMode;
-export const prod = createProd(factoryScope as Parameters<typeof createProd>[0]);
+export { mode };
+export { prod };
 
 // string (activated factories — superseded by typed/string; kept internal for factoryScope wiring)
 createBin(factoryScope as Parameters<typeof createBin>[0]);
