@@ -92,6 +92,8 @@ function accumulateTerm(byKey: TermMap, t: Term): void {
 function finishTerms(byKey: TermMap): Poly {
   const out: Poly = [];
   for (const { coeff, powers, magnitude } of byKey.values()) {
+    // Infinity compared with Infinity would silently discard the whole term.
+    if (!Number.isFinite(magnitude)) throw new RangeError('polynomial coefficient overflow');
     if (coeff !== 0 && Math.abs(coeff) > COEFFICIENT_NOISE_RATIO * magnitude) {
       out.push(makeTerm(coeff, powers, magnitude));
     }

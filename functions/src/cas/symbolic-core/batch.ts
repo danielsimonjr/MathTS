@@ -1,7 +1,8 @@
 // Real polynomial and rational CAS engines for casExpand and casFactor.
 import { expand as algebraExpand, factor as algebraFactor } from '../../typed/algebra.js';
 import { _casDerivativeOne } from './helpers.js';
-import { tryPolynomialCanonicalForm } from '../../typed/polynomial/canonical-form.js';
+import { simplifyPolynomialText } from '../../typed/polynomial/canonical-form.js';
+import { operatorName, parseTree } from './syntax-tree.js';
 import { _evalNumeric, type ParsedNode as MathNode } from './helpers.js';
 
 // =============================================================================
@@ -29,110 +30,22 @@ export const CAS_BATCH_THRESHOLD = 16;
  * @internal
  */
 function _casSimplifyOne(expr: string): string {
-  let r = expr.trim();
+  const original = expr.trim();
+  const text = simplifyPolynomialText(original) ?? original;
+  if (/^[\d\s+\-*/().^]+$/.test(text)) return _evalNumeric(text) ?? text;
 
-  // x^0 → 1, x^1 → x  (must precede coefficient stripping)
-  r = r.replace(/\b(\w+)\^0\b/g, '1');
-  r = r.replace(/\b(\w+)\^1\b/g, '$1');
-
-  // Remove multiplication by 1
-  r = r.replace(/\b1\s*\*\s*/g, '');
-  r = r.replace(/\s*\*\s*1\b/g, '');
-
-  // Remove addition of 0
-  r = r.replace(/\b0\s*\+\s*/g, '');
-  r = r.replace(/\s*\+\s*0\b/g, '');
-
-  // 0*anything → 0
-  r = r.replace(/\b0\s*\*\s*[^+-]*/g, '0');
-
-  // Evaluate pure-numeric expressions (digits, operators, parens)
-  const numericPattern = /^[\d\s+\-*/().^]+$/;
-  if (numericPattern.test(r)) {
-    const val = _evalNumeric(r);
-    if (val !== undefined) return val;
-  }
-
-  // Combine like terms: c1*x + c2*x → (c1+c2)*x, x + x → 2*x, etc.
-  // Simple single-variable, single-power pass.
-  r = _combineLikeTerms(r);
-
-  const canonical = tryPolynomialCanonicalForm(r);
-  if (canonical) r = canonical;
-
-  return r || '0';
-}
-
-/**
- * Combine like terms in a sum of monomials.  Only handles additive
- * combinations of terms matching `c*var` or standalone `var`.
- *
- * @internal
- */
-function _combineLikeTerms(expr: string): string {
-  // Normalise minus signs so every term is joined by +
-  const normalised = expr.replace(/\s*-\s*/g, ' + -');
-  const rawTerms = normalised.split(/\s*\+\s*/);
-
-  // Map from key (e.g. "x", "x^2") to summed coefficient
-  const termMap = new Map<string, number>();
-  const otherTerms: string[] = [];
-
-  for (const raw of rawTerms) {
-    const t = raw.trim();
-    if (!t) continue;
-
-    // Numeric literal
-    if (/^-?\d+(\.\d+)?$/.test(t)) {
-      termMap.set('__const__', (termMap.get('__const__') ?? 0) + Number(t));
-      continue;
-    }
-
-    // c*var^n or -c*var^n
-    const cvpMatch = t.match(/^(-?\d*\.?\d*)\s*\*?\s*(\w+)\^(\d+)$/);
-    if (cvpMatch) {
-      const c =
-        cvpMatch[1] === '' || cvpMatch[1] === '+'
-          ? 1
-          : cvpMatch[1] === '-'
-            ? -1
-            : Number(cvpMatch[1]);
-      const key = cvpMatch[2] + '^' + cvpMatch[3];
-      termMap.set(key, (termMap.get(key) ?? 0) + c);
-      continue;
-    }
-
-    // c*var or -c*var
-    const cvMatch = t.match(/^(-?\d*\.?\d*)\s*\*?\s*(\w+)$/);
-    if (cvMatch && !/^\d+$/.test(cvMatch[2])) {
-      const c =
-        cvMatch[1] === '' || cvMatch[1] === '+' ? 1 : cvMatch[1] === '-' ? -1 : Number(cvMatch[1]);
-      termMap.set(cvMatch[2], (termMap.get(cvMatch[2]) ?? 0) + c);
-      continue;
-    }
-
-    otherTerms.push(t);
-  }
-
-  const parts: string[] = [];
-
-  for (const [key, c] of termMap) {
-    if (Math.abs(c) < 1e-12) continue;
-    if (key === '__const__') {
-      parts.push(String(c));
-    } else if (Math.abs(c - 1) < 1e-12) {
-      parts.push(key);
-    } else if (Math.abs(c + 1) < 1e-12) {
-      parts.push('-' + key);
-    } else {
-      parts.push(c + '*' + key);
+  // Keep constants before non-polynomial terms, but only move a complete
+  // operand of the outermost addition. Never split a nested sum.
+  if (!text.includes('(')) return text || '0';
+  const tree = parseTree(text);
+  if (tree && operatorName(tree) === 'add' && tree.args?.[1]?.type === 'ConstantNode') {
+    const right = tree.args[1];
+    if (typeof right.value === 'number') {
+      const operand = text.replace(/\s*\+\s*[\d.]+(?:[eE][+-]?\d+)?$/, '');
+      if (operand !== text) return right.value === 0 ? operand : right.value + ' + ' + operand;
     }
   }
-
-  parts.push(...otherTerms);
-
-  if (parts.length === 0) return '0';
-  return parts.join(' + ').replace(/\+\s*-/g, '- ');
+  return text;
 }
 
 // ---------------------------------------------------------------------------

@@ -134,6 +134,16 @@ export function hasNaN(a: ArrayLike<number>): boolean {
   return false;
 }
 
+/** Check one coordinate without coercing strings or boxed numeric types. */
+function numberEntry(name: string, value: unknown, index: number): number {
+  if (typeof value !== 'number') {
+    throw new TypeError(
+      `${name}: expects number data, got a ${typeNameOf(value)} at index ${index}`
+    );
+  }
+  return value;
+}
+
 /**
  * Converts the vector input of a number-only function to a number array. A `Complex`,
  * `Fraction` or `BigNumber` element has no exact path in such a function, so the function
@@ -159,11 +169,7 @@ export function numberVector(name: string, x: ArrayLike<unknown> | VectorMatrix)
   const src: ArrayLike<unknown> = Array.isArray(x) ? x : Array.from(x);
   const out = new Array<number>(src.length);
   for (let i = 0; i < src.length; i++) {
-    const v = src[i];
-    if (typeof v !== 'number') {
-      throw new TypeError(`${name}: expects number data, got a ${typeNameOf(v)} at index ${i}`);
-    }
-    out[i] = v;
+    out[i] = numberEntry(name, src[i], i);
   }
   return out;
 }
@@ -174,11 +180,13 @@ export type VectorMatrix = Extract<DecompositionMatrixInput, { toArray(): unknow
 /** A coordinate vector as an array, a boxed vector or a single row or column matrix. */
 export type ScientificVector = number[] | VectorMatrix;
 
-/** Read a numeric vector without changing its input. Preserve the existing array fast path. */
+/** Check numeric coordinates without copying an ordinary array of numbers. */
 export function vectorCoordinates(name: string, input: ScientificVector): number[] {
-  if (Array.isArray(input)) return input;
-  if (!isNativeMatrix(input) && !isMatrix(input)) return input as number[];
-  return numberVector(name, vectorMatrixEntries(name, input));
+  if (Array.isArray(input)) {
+    for (let i = 0; i < input.length; i++) numberEntry(name, input[i], i);
+    return input;
+  }
+  return numberVector(name, input);
 }
 
 /** Read a matrix vector, preserving its entries for the numerical rule of its caller. */

@@ -424,6 +424,14 @@ function lcmCoefficients(a: number[], b: number[]): number[] {
   return quotient;
 }
 
+/** Validate both operands before selecting the quotient or remainder. */
+function divisionTransform(name: string, part: 0 | 1) {
+  return binaryVectorTransform(name, (a: number[], b: number[]) => {
+    const result = polyDivMod(vectorCoordinates(name, a), vectorCoordinates(name, b))[part];
+    return result.length === 0 ? [0] : result;
+  });
+}
+
 /**
  * Compute the quotient of polynomial division a / b.
  *
@@ -437,15 +445,7 @@ function lcmCoefficients(a: number[], b: number[]): number[] {
  * polynomialQuotient([-1, 0, 1], [-1, 1]); // [1, 1]
  * ```
  */
-export const polynomialQuotient = /* @__PURE__ */ binaryVectorTransform(
-  'polynomialQuotient',
-  quotientCoefficients
-);
-
-function quotientCoefficients(a: number[], b: number[]): number[] {
-  const [quotient] = polyDivMod(a, b);
-  return quotient.length === 0 ? [0] : quotient;
-}
+export const polynomialQuotient = /* @__PURE__ */ divisionTransform('polynomialQuotient', 0);
 
 /**
  * Compute the remainder of polynomial division a / b.
@@ -454,15 +454,7 @@ function quotientCoefficients(a: number[], b: number[]): number[] {
  * @param b - Divisor polynomial coefficients
  * @returns Remainder polynomial coefficients
  */
-export const polynomialRemainder = /* @__PURE__ */ binaryVectorTransform(
-  'polynomialRemainder',
-  remainderCoefficients
-);
-
-function remainderCoefficients(a: number[], b: number[]): number[] {
-  const [, remainder] = polyDivMod(a, b);
-  return remainder.length === 0 ? [0] : remainder;
-}
+export const polynomialRemainder = /* @__PURE__ */ divisionTransform('polynomialRemainder', 1);
 
 /**
  * Return the degree of a polynomial.
@@ -489,7 +481,10 @@ export function degree(coeffs: ScientificVector): number {
  * @param coeffs - Polynomial coefficients (index = power)
  * @returns Trimmed coefficient array
  */
-export const coefficientList = /* @__PURE__ */ unaryVectorTransform('coefficientList', trimPoly);
+export const coefficientList = /* @__PURE__ */ unaryVectorTransform(
+  'coefficientList',
+  (coeffs: number[]) => trimPoly(vectorCoordinates('coefficientList', coeffs))
+);
 
 /**
  * Compute the discriminant of a polynomial.
