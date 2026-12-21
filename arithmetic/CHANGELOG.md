@@ -1,5 +1,25 @@
 # @danielsimonjr/mathts-arithmetic
 
+## 0.3.0
+
+### Minor Changes
+
+- be27f48: Breaking change (#2005). A matrix-package operand now gives a native numeric matrix instead of a boxed result in `concat`, `kron`, `gcd`, `nthRoot`, `lyap`, `sqrtm`, `sylvester` and `pow`. Matrix results of `corr` and `diff` also use native storage. Use dense `shape` or sparse `rows` and `cols` in place of `size()`. Use `toArray()` in place of boxed `valueOf()`. The boolean masks from `isPrime` and `equalText` stay boxed.
+
+### Patch Changes
+
+- 50d2ca4: Units fed to numeric routines (linearInterp, cubicSpline, romberg, quad, nintegrate, findRoot, curvefit, norm) now work with Unit inputs and return quantities with the right units, and log of a dimensioned Unit throws a clear DimensionError (#1603).
+- Updated dependencies [168eddb]
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+- Updated dependencies [be27f48]
+- Updated dependencies [c67bc98]
+- Updated dependencies [c833fdf]
+- Updated dependencies [50d2ca4]
+  - @danielsimonjr/mathts-matrix@0.15.0
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-parallel@0.13.0
+
 ## 0.2.5
 
 ### Patch Changes

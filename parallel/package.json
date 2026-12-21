@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-parallel",
-  "version": "0.12.3",
+  "version": "0.13.0",
   "description": "WebWorker parallelization for MathTS computations",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -53,7 +53,7 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.31.0",
+    "@danielsimonjr/mathts-core": "^0.32.0",
     "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
   },
   "devDependencies": {

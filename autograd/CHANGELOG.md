@@ -1,5 +1,14 @@
 # @danielsimonjr/mathts-autograd
 
+## 0.7.3
+
+### Patch Changes
+
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-tensor@0.5.5
+
 ## 0.7.2
 
 ### Patch Changes

@@ -1,5 +1,48 @@
 # @danielsimonjr/mathts-functions
 
+## 0.91.0
+
+### Minor Changes
+
+- 168eddb: Add a WebGL2 backend to `@danielsimonjr/mathts-gpu`, published as the new `@danielsimonjr/mathts-gpu/webgl` subpath. It runs GLSL ES 3.00 kernels on `R32F`/`RG32F` float textures and covers the matrix GPU ops, the functions fused element-wise chains and `sum`/`max`/`min` reductions, and the Stockham FFT. `resolveGpuBackend()` implements the `WebGPU -> WebGL2 -> CPU` chain, and `setGpuBackendPreference()` forces a tier. Matrix `GPUBackend`/`GPUMatrixBackend` and the functions GPU dispatchers fall back to WebGL2 when WebGPU is unavailable, once `@danielsimonjr/mathts-gpu/webgl` has been imported.
+- be27f48: Breaking change (#2005). A matrix-package operand now gives a native numeric matrix instead of a boxed result in `concat`, `kron`, `gcd`, `nthRoot`, `lyap`, `sqrtm`, `sylvester` and `pow`. Matrix results of `corr` and `diff` also use native storage. Use dense `shape` or sparse `rows` and `cols` in place of `size()`. Use `toArray()` in place of boxed `valueOf()`. The boolean masks from `isPrime` and `equalText` stay boxed.
+
+### Patch Changes
+
+- d45bbbe: Fix statistics parity bugs (#1593): the exact tie-free Kendall p-value no longer subtracts already-updated recurrence cells; `kolmogorovSmirnovTest` returns the exact two-sided Kolmogorov p-value; `multipleTest`/`multipleComparison` support `'by'` and throw a TypeError for unknown methods; `glm` supports `'binomial'` (logit) and `'normal'` (identity) families and throws a TypeError for unknown families or links; `cov` throws a TypeError for a `ddof` that is not a non-negative integer.
+- 9bada1e: Fix numeric/array correctness bugs (#1599): `pchip` uses the shape-preserving three-point end slopes of `pchipInterp` and SciPy; native `sort` puts NaN last for ascending and descending numeric data (the mathjs compatibility layer keeps mathjs ordering); `polyval` evaluates arrays, nested arrays, typed arrays and matrices element-wise; `continuedFraction` stops at a remainder within rounding distance of an integer; and `minimizeConstrained` never returns NaN and reports `status` (`'optimal'`, `'infeasible'`, `'max-iterations'`).
+- c1d3ed6: Fix special-function bugs (#1596): `fresnelC`/`fresnelS` and `sinIntegral`/`cosIntegral` use contour tail integrals for large arguments instead of cancelling power series; `gamma` stays finite up to 171.624 and overflows only past the true double-precision limit; incomplete elliptic integrals `F`, `E` and `Pi` reduce amplitudes outside [-pi/2, pi/2], and the Carlson forms iterate to full double precision; `hyp2f1` uses the Pfaff and z -> 1 - z transformations near and beyond |z| = 0.5; `airyAi`/`airyBi` evaluate the power series in double-double precision for |x| <= 10, and `erfcx` uses a continued fraction in its tail.
+- 8a94522: Fix linear-algebra parity bugs (#1601): `jordanForm` builds correct generalized-eigenvector chains for defective matrices, `funm` accepts scalar callbacks that take or return plain numbers, `matrixRank` uses NumPy's relative default tolerance, `eigsh` grows the Lanczos basis until the selected Ritz pairs meet the residual tolerance, and `solveBanded` uses partial pivoting.
+- 364c1c4: Fix distribution quantile tails and the chi-square sampler (#1592): chi-square, gamma, beta, F and Student t quantiles now invert the CDF with a bracketed solver that expands its bracket and stops at full double precision, so tail quantiles are accurate instead of diverging or clamping; chi-square quantiles use the Gamma(k/2, scale 2) identity. `chiSquaredDist(k).sample()` and `sampleN` draw Gamma(k/2, scale 2) samples, which is correct for non-integer k; seeded chi-square `sampleN` streams therefore change.
+- 525734a: Expose numerical kernels at `@danielsimonjr/mathts-core/special`. Statistics now owns distributions, probability, inference and regression. Functions re-exports the same APIs. Statistics no longer requires functions as a peer.
+- 6eac9f6: Preserve poles and rational coefficients in series, resolve jumps and limits at infinity, and include complex polynomial roots. Use symbolic antiderivatives and adaptive quadrature for definite integrals with singular endpoints or infinite bounds.
+- c67bc98: Preserve signs, decimal values and symbolic coefficients in CAS expressions.
+  Reject strings and nonnumeric entries in polynomial coefficients. Require two strings for `combine`.
+  Compute one-sided Z-transforms for polynomials, geometric products, sines and cosines.
+  Report unsupported sequences with a RangeError.
+- 74fbe05: Fix FFT-family size and mode arguments (#1594): `fft2d` transforms each axis at its own length instead of padding to the next power of two; `convolve` and `correlate` accept `mode` (`'full'`, `'same'`, `'valid'`) with NumPy slicing; `rfft(x, n)` zero-pads or crops to `n`; `irfft(spec)` defaults `n` to `2 * (m - 1)`; and `sinc` maps arrays, nested arrays, typed arrays and matrices element-wise.
+- 7097e36: Fix signal parity bugs (#1595): `dst` is now the orthonormal DST-II, `findPeaks` reports plateau maxima, IIR designs accept `highpass`/`lowpass` aliases and throw a TypeError for unknown `btype` names, `firls` uses closed-form band integrals, `firwinBandpass` scales the passband centre gain to 1, and `zpk2sos` accepts plain `{ re, im }` roots.
+- ba6718d: Merge `@danielsimonjr/mathts-statistics-kernels` into `@danielsimonjr/mathts-statistics`. The native statistics kernels now live in `statistics/src/` and are exported from the new `@danielsimonjr/mathts-statistics/kernels` subpath, which `@danielsimonjr/mathts-functions` and the statistics facade import. `@danielsimonjr/mathts-statistics` depends on `@danielsimonjr/mathts-functions` as a peer dependency. The `@danielsimonjr/mathts-statistics-kernels` package is removed from the workspace.
+- 50d2ca4: Units fed to numeric routines (linearInterp, cubicSpline, romberg, quad, nintegrate, findRoot, curvefit, norm) now work with Unit inputs and return quantities with the right units, and log of a dimensioned Unit throws a clear DimensionError (#1603).
+- Updated dependencies [d45bbbe]
+- Updated dependencies [168eddb]
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+- Updated dependencies [be27f48]
+- Updated dependencies [c67bc98]
+- Updated dependencies [c833fdf]
+- Updated dependencies [ba6718d]
+- Updated dependencies [50d2ca4]
+  - @danielsimonjr/mathts-statistics@0.7.0
+  - @danielsimonjr/mathts-gpu@0.5.0
+  - @danielsimonjr/mathts-matrix@0.15.0
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-geometry@0.2.1
+  - @danielsimonjr/mathts-arithmetic@0.3.0
+  - @danielsimonjr/mathts-parallel@0.13.0
+  - @danielsimonjr/mathts-trigonometry@0.2.6
+  - @danielsimonjr/mathts-expression@0.15.1
+
 ## 0.90.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-trigonometry",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Typed trigonometric functions for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -39,8 +39,8 @@
     "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.31.0",
-    "@danielsimonjr/mathts-matrix": "^0.14.0"
+    "@danielsimonjr/mathts-core": "^0.32.0",
+    "@danielsimonjr/mathts-matrix": "^0.15.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

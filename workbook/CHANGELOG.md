@@ -1,5 +1,28 @@
 # @danielsimonjr/mathts-workbook
 
+## 0.6.6
+
+### Patch Changes
+
+- Updated dependencies [d45bbbe]
+- Updated dependencies [168eddb]
+- Updated dependencies [9bada1e]
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [8a94522]
+- Updated dependencies [364c1c4]
+- Updated dependencies [525734a]
+- Updated dependencies [6eac9f6]
+- Updated dependencies [be27f48]
+- Updated dependencies [c67bc98]
+- Updated dependencies [74fbe05]
+- Updated dependencies [7097e36]
+- Updated dependencies [ba6718d]
+- Updated dependencies [50d2ca4]
+  - @danielsimonjr/mathts-functions@0.91.0
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-plot@0.5.6
+  - @danielsimonjr/mathts-expression@0.15.1
+
 ## 0.6.5
 
 ### Patch Changes

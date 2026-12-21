@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-wasm
 
+## 0.5.3
+
+### Patch Changes
+
+- 23e8b13: Include the special-function kernel fixes from #2899 in the published WASM package (#1596). The Airy series uses double-double arithmetic from `lgamma`, and the Carlson elliptic integrals iterate to full double precision.
+
 ## 0.5.2
 
 ### Patch Changes

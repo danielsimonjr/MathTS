@@ -1,5 +1,28 @@
 # @danielsimonjr/mathts-statistics
 
+## 0.7.0
+
+### Minor Changes
+
+- 525734a: Expose numerical kernels at `@danielsimonjr/mathts-core/special`. Statistics now owns distributions, probability, inference and regression. Functions re-exports the same APIs. Statistics no longer requires functions as a peer.
+- ba6718d: Merge `@danielsimonjr/mathts-statistics-kernels` into `@danielsimonjr/mathts-statistics`. The native statistics kernels now live in `statistics/src/` and are exported from the new `@danielsimonjr/mathts-statistics/kernels` subpath, which `@danielsimonjr/mathts-functions` and the statistics facade import. `@danielsimonjr/mathts-statistics` depends on `@danielsimonjr/mathts-functions` as a peer dependency. The `@danielsimonjr/mathts-statistics-kernels` package is removed from the workspace.
+
+### Patch Changes
+
+- d45bbbe: Fix statistics parity bugs (#1593): the exact tie-free Kendall p-value no longer subtracts already-updated recurrence cells; `kolmogorovSmirnovTest` returns the exact two-sided Kolmogorov p-value; `multipleTest`/`multipleComparison` support `'by'` and throw a TypeError for unknown methods; `glm` supports `'binomial'` (logit) and `'normal'` (identity) families and throws a TypeError for unknown families or links; `cov` throws a TypeError for a `ddof` that is not a non-negative integer.
+- Updated dependencies [168eddb]
+- Updated dependencies [c1d3ed6]
+- Updated dependencies [525734a]
+- Updated dependencies [be27f48]
+- Updated dependencies [c67bc98]
+- Updated dependencies [c833fdf]
+- Updated dependencies [50d2ca4]
+  - @danielsimonjr/mathts-matrix@0.15.0
+  - @danielsimonjr/mathts-core@0.32.0
+  - @danielsimonjr/mathts-geometry@0.2.1
+  - @danielsimonjr/mathts-arithmetic@0.3.0
+  - @danielsimonjr/mathts-parallel@0.13.0
+
 ## 0.6.0
 
 ### Minor Changes
