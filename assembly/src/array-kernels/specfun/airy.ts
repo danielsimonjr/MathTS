@@ -1,3 +1,4 @@
+import { _gOut0, _gOut1, gammaAddDD, gammaDivSmallDD, gammaMulDD } from './lgamma';
 // ---------------------------------------------------------------------------
 // Airy scalars — power series + asymptotic expansion
 //
@@ -20,14 +21,9 @@
 // truncation) and diverge ~1e-7 from the JS value it is meant to mirror.
 export const AIRY_U_MAX: i32 = 12;
 
-// Ai(0)
-const AI0: f64 = 0.35502805388781723926;
-// −Ai′(0)
-const AI_PRIME0: f64 = 0.25881940379280679841;
 // |x| threshold for switching from the convergent series to the asymptotic
 // expansion. At 5.0 the series still resolves Ai/Bi to <~1e-9 (cancellation
 // stays bounded), while beyond it the asymptotic series is accurate.
-const XBIG: f64 = 5.0;
 
 // Next u_k from u_{k-1} via DLMF 9.7.2.
 // @inline
@@ -91,54 +87,67 @@ function _airyAsymptoteNeg(x: f64, isAi: bool): f64 {
     : (-Math.sin(theta) * P + Math.cos(theta) * Q) / (sp * axp);
 }
 
-function _airySeries(x: f64, combine: i32): f64 {
-  const x3: f64 = x * x * x;
-  let f: f64 = 1.0;
-  let g: f64 = x;
-  let fTerm: f64 = 1.0;
-  let gTerm: f64 = x;
-  let factF: f64 = 1.0; // (3k)!
-  let factG: f64 = 1.0; // (3k+1)!
-  let prodF: f64 = 1.0; // Π(3j-2)
-  let prodG: f64 = 1.0; // Π(3j-1)
-  for (let k: i32 = 1; k <= 30; k++) {
+// Double-double power series for |x| <= 10 (#1596 BUG-26), mirroring
+// airySeriesDoubleDouble in functions/src/wasm/special/airy.ts. Each value is a
+// (hi, lo) pair held in module-free locals through parallel arrays of length 2.
+
+function _airySeriesDD(x: f64, combine: i32): f64 {
+  gammaMulDD(x, 0.0, x, 0.0);
+  gammaMulDD(_gOut0, _gOut1, x, 0.0);
+  const x3h: f64 = _gOut0;
+  const x3l: f64 = _gOut1;
+  let fh: f64 = 1.0;
+  let fl: f64 = 0.0;
+  let gh: f64 = x;
+  let gl: f64 = 0.0;
+  let tfh: f64 = 1.0;
+  let tfl: f64 = 0.0;
+  let tgh: f64 = x;
+  let tgl: f64 = 0.0;
+  for (let k: i32 = 1; k <= 300; k++) {
     const kf: f64 = <f64>k;
-    factF *= (3.0 * kf - 2.0) * (3.0 * kf - 1.0) * (3.0 * kf);
-    factG *= (3.0 * kf - 1.0) * (3.0 * kf) * (3.0 * kf + 1.0);
-    prodF *= 3.0 * kf - 2.0;
-    prodG *= 3.0 * kf - 1.0;
-    fTerm *= x3;
-    gTerm *= x3;
-    const df: f64 = fTerm * prodF / factF;
-    const dg: f64 = gTerm * prodG / factG;
-    f += df;
-    g += dg;
-    if (Math.abs(df) < Math.abs(f) * 1e-16 && Math.abs(dg) < Math.abs(g) * 1e-16) break;
+    gammaMulDD(tfh, tfl, x3h, x3l);
+    gammaDivSmallDD(_gOut0, _gOut1, (3.0 * kf - 1.0) * (3.0 * kf));
+    tfh = _gOut0;
+    tfl = _gOut1;
+    gammaMulDD(tgh, tgl, x3h, x3l);
+    gammaDivSmallDD(_gOut0, _gOut1, 3.0 * kf * (3.0 * kf + 1.0));
+    tgh = _gOut0;
+    tgl = _gOut1;
+    gammaAddDD(fh, fl, tfh, tfl);
+    fh = _gOut0;
+    fl = _gOut1;
+    gammaAddDD(gh, gl, tgh, tgl);
+    gh = _gOut0;
+    gl = _gOut1;
+    if (Math.abs(tfh) < Math.abs(fh) * 1e-33 && Math.abs(tgh) < Math.abs(gh) * 1e-33) break;
   }
+  gammaMulDD(0.3550280538878172, 2.05233632436212e-17, fh, fl);
+  fh = _gOut0;
+  fl = _gOut1;
+  gammaMulDD(0.2588194037928068, -2.522243111610832e-17, gh, gl);
   if (combine == 0) {
-    return AI0 * f - AI_PRIME0 * g;
+    gammaAddDD(fh, fl, -_gOut0, -_gOut1);
+  } else {
+    gammaAddDD(fh, fl, _gOut0, _gOut1);
+    gammaMulDD(1.7320508075688772, 1.0035084221806903e-16, _gOut0, _gOut1);
   }
-  return Math.sqrt(3.0) * (AI0 * f + AI_PRIME0 * g);
+  return _gOut0 + _gOut1;
 }
 
-function _airyAiSeries(x: f64): f64 {
-  return _airySeries(x, 0);
-}
-
-function _airyBiSeries(x: f64): f64 {
-  return _airySeries(x, 1);
+function _airyDispatch(x: f64, ai: bool): f64 {
+  if (Math.abs(x) <= 10.0) return _airySeriesDD(x, ai ? 0 : 1);
+  if (x > 0.0) return _airyAsymptotePos(x, ai);
+  if (x < 0.0) return _airyAsymptoteNeg(x, ai);
+  return NaN;
 }
 
 export function _airyAi(x: f64): f64 {
-  if (x > XBIG) return _airyAsymptotePos(x, true);
-  if (x < -XBIG) return _airyAsymptoteNeg(x, true);
-  return _airyAiSeries(x);
+  return _airyDispatch(x, true);
 }
 
 export function _airyBi(x: f64): f64 {
-  if (x > XBIG) return _airyAsymptotePos(x, false);
-  if (x < -XBIG) return _airyAsymptoteNeg(x, false);
-  return _airyBiSeries(x);
+  return _airyDispatch(x, false);
 }
 
 // ===========================================================================

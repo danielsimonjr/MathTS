@@ -76,11 +76,101 @@ export function airyScalar(
   denomScale: number,
   combine: number
 ): f64 {
+  // ---------------------------------------------------------------------------
+  // Double-double arithmetic for the Airy power series (#1596 BUG-26).
+  //
+  // For x near 5 the two series of Ai(x) = Ai(0) f(x) - Ai'(0) g(x) are about
+  // 1.7e6 times larger than their difference, so double precision lost ~6 digits
+  // (relative error 6e-10 at x = 5). Each value is a pair [hi, lo] of doubles.
+  // ---------------------------------------------------------------------------
+
+  /** Exact sum of two doubles: [s, e] with s + e = a + b. */
+  function ddTwoSum(a: f64, b: f64): [f64, f64] {
+    const s = a + b;
+    const bb = s - a;
+    return [s, a - (s - bb) + (b - bb)];
+  }
+
+  /** Exact sum when |a| >= |b|. */
+  function ddQuickTwoSum(a: f64, b: f64): [f64, f64] {
+    const s = a + b;
+    return [s, b - (s - a)];
+  }
+
+  /** Exact product of two doubles (Dekker splitting). */
+  function ddTwoProd(a: f64, b: f64): [f64, f64] {
+    const p = a * b;
+    const split = 134217729;
+    const ca = split * a;
+    const ah = ca - (ca - a);
+    const al = a - ah;
+    const cb = split * b;
+    const bh = cb - (cb - b);
+    const bl = b - bh;
+    return [p, ah * bh - p + ah * bl + al * bh + al * bl];
+  }
+
+  function ddAdd(a: [f64, f64], b: [f64, f64]): [f64, f64] {
+    const [s, e] = ddTwoSum(a[0], b[0]);
+    const [t, f] = ddTwoSum(a[1], b[1]);
+    const [u, g] = ddQuickTwoSum(s, e + t);
+    return ddQuickTwoSum(u, g + f);
+  }
+
+  function ddMul(a: [f64, f64], b: [f64, f64]): [f64, f64] {
+    const [p, e] = ddTwoProd(a[0], b[0]);
+    return ddQuickTwoSum(p, e + a[0] * b[1] + a[1] * b[0]);
+  }
+
+  function ddDivDouble(a: [f64, f64], b: f64): [f64, f64] {
+    const q1 = a[0] / b;
+    const [p, e] = ddTwoProd(q1, b);
+    const [r, f] = ddTwoSum(a[0], -p);
+    const q2 = (r + (f + (a[1] - e))) / b;
+    return ddQuickTwoSum(q1, q2);
+  }
+
+  /**
+   * Ai(x) (combine 0) or Bi(x) (combine 1) from the power series in double-double
+   * precision, for |x| <= 10.
+   */
+  function airySeriesDoubleDouble(x: f64, combine: number): f64 {
+    // x^3 in double-double: the rounded double x*x*x is off by up to half an ulp, and
+    // that error grows with the term index and is magnified by the cancellation.
+    const x3 = ddMul(ddTwoProd(x, x), [x, 0]);
+    let f: [f64, f64] = [1, 0];
+    let g: [f64, f64] = [x, 0];
+    let termF: [f64, f64] = [1, 0];
+    let termG: [f64, f64] = [x, 0];
+    for (let k = 1; k <= 300; k++) {
+      termF = ddDivDouble(ddMul(termF, x3), (3 * k - 1) * (3 * k));
+      termG = ddDivDouble(ddMul(termG, x3), 3 * k * (3 * k + 1));
+      f = ddAdd(f, termF);
+      g = ddAdd(g, termG);
+      if (
+        Math.abs(termF[0]) < Math.abs(f[0]) * 1e-33 &&
+        Math.abs(termG[0]) < Math.abs(g[0]) * 1e-33
+      ) {
+        break;
+      }
+    }
+    // Ai(0) and -Ai'(0), each split into a double and its rounding remainder.
+    const ai0: [f64, f64] = [0.3550280538878172, 2.05233632436212e-17];
+    const aiPrime0: [f64, f64] = [0.2588194037928068, -2.522243111610832e-17];
+    const first = ddMul(ai0, f);
+    const second = ddMul(aiPrime0, g);
+    if (combine === 0) {
+      const r = ddAdd(first, [-second[0], -second[1]]);
+      return r[0] + r[1];
+    }
+    const sqrt3: [f64, f64] = [1.7320508075688772, 1.0035084221806903e-16];
+    const r = ddMul(sqrt3, ddAdd(first, second));
+    return r[0] + r[1];
+  }
+
   // 5.0 keeps the golden points x = +/-5 on the (accurate) series side.
-  const XBIG = 5.0;
-  const AI0 = 0.35502805388781723926;
-  const AI_PRIME0 = 0.25881940379280679841;
-  if (x > XBIG) {
+  if (Math.abs(x) <= 10) return airySeriesDoubleDouble(x, combine);
+  if (x > 0) {
     const xp = Math.pow(x, 0.25);
     const zeta = (2.0 / 3.0) * x * Math.sqrt(x);
     let p = 0.0,
@@ -97,7 +187,7 @@ export function airyScalar(
     }
     return (Math.exp(expSign * zeta) * p) / (denomScale * Math.sqrt(Math.PI) * xp);
   }
-  if (x < -XBIG) {
+  if (x < 0) {
     const ax = Math.abs(x);
     const axp = Math.pow(ax, 0.25);
     const zeta = (2.0 / 3.0) * ax * Math.sqrt(ax);
@@ -109,32 +199,7 @@ export function airyScalar(
         : -Math.sin(theta) * p + Math.cos(theta) * q;
     return num / (Math.sqrt(Math.PI) * axp);
   }
-  const x3 = x * x * x;
-  let f = 1.0,
-    g = x,
-    fTerm = 1.0,
-    gTerm = x;
-  let factF = 1.0,
-    factG = 1.0,
-    prodF = 1.0,
-    prodG = 1.0;
-  for (let k = 1; k <= 30; k++) {
-    factF *= (3 * k - 2) * (3 * k - 1) * (3 * k);
-    factG *= (3 * k - 1) * (3 * k) * (3 * k + 1);
-    prodF *= 3 * k - 2;
-    prodG *= 3 * k - 1;
-    fTerm *= x3;
-    gTerm *= x3;
-    const df = (fTerm * prodF) / factF,
-      dg = (gTerm * prodG) / factG;
-    f += df;
-    g += dg;
-    if (Math.abs(df) < Math.abs(f) * 1e-16 && Math.abs(dg) < Math.abs(g) * 1e-16) break;
-  }
-  if (combine === 0) {
-    return AI0 * f - AI_PRIME0 * g;
-  }
-  return Math.sqrt(3.0) * (AI0 * f + AI_PRIME0 * g);
+  return NaN;
 }
 
 /** Airy function of the first kind Ai(x). */

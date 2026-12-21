@@ -36,10 +36,21 @@ const ERFCX_OVERFLOW_NEG = -26.64;
 /** Above this, the asymptotic expansion of `erfcx` is used. */
 const ERFCX_ASYMPTOTIC_MIN = 25;
 
-/** Four-term asymptotic series of `erfcx(x)` for large positive x. */
+/**
+ * `erfcx(x)` for large positive x from the continued fraction (DLMF 7.9.2)
+ *
+ *   erfcx(x) = 1 / (x sqrt(pi)) / (1 + (1/2)/x^2 / (1 + 1/x^2 / (1 + (3/2)/x^2 / (1 + ...))))
+ *
+ * evaluated bottom-up. The former four-term asymptotic series was truncated at the
+ * 1e-11 level for x near 26 (#1596 BUG-26).
+ */
 function erfcxAsymptotic(x: number): number {
-  const u = 1 / (2 * x * x);
-  return (1 - u + 3 * u * u - 15 * u * u * u) / (x * SQRT_PI);
+  const inv2x2 = 1 / (2 * x * x);
+  let value = 1;
+  for (let k = 300; k >= 1; k--) {
+    value = 1 + (k * inv2x2) / value;
+  }
+  return 1 / (x * SQRT_PI * value);
 }
 
 /**
