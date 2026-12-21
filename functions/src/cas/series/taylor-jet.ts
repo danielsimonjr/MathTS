@@ -382,6 +382,45 @@ function jetOf(node: AstNode, variable: string, x0: number, len: number): Jet | 
   }
 }
 
+/**
+ * Divide after removing the denominator's leading zero coefficients. A zero of
+ * order m shifts the quotient by -m, so its term of order n needs denominator
+ * coefficients through n + 2m. Keep the magnitude bounds during division.
+ */
+export function laurentQuotient(tree: AstNode, variable: string, x0: number, n: number) {
+  const args = tree.args ?? [];
+  const op = operatorName(tree);
+  const exponent = op === 'pow' && args[1] ? constantValue(args[1]) : null;
+  const reciprocal =
+    exponent !== null && Number.isInteger(exponent) && exponent < 0 && exponent >= -1024;
+  if (op !== 'divide' && !reciprocal) return null;
+  const denominator = reciprocal ? args[0] : args[1];
+  const read = (len: number) => {
+    const jet = jetOf(denominator, variable, x0, len);
+    return jet && reciprocal ? intPowJet(jet, -Number(exponent)) : jet;
+  };
+  const initial = read(n + 5);
+  if (!initial) return null;
+  let order = initial.v.findIndex((v, i) => Math.abs(v) > JET_NOISE_RATIO * initial.m[i]);
+  if (order === 0) return null;
+  if (order < 0) {
+    const extended = read(n + 65);
+    if (!extended) return null;
+    order = extended.v.findIndex((v, i) => Math.abs(v) > JET_NOISE_RATIO * extended.m[i]);
+    if (order < 0) throw new RangeError('series: cannot determine the order of the pole');
+  }
+  const len = n + 1 + order;
+  const den = read(len + order + 4);
+  const num = reciprocal ? constJet(1, len) : jetOf(args[0], variable, x0, len + 4);
+  if (!den || !num) return null;
+  const q = finite(divJet(num, { v: den.v.slice(order), m: den.m.slice(order) }));
+  if (!q || q.v.length < len) throw new RangeError('series: cannot expand the quotient');
+  return {
+    order,
+    coeffs: q.v.slice(0, len).map((v, i) => (Math.abs(v) <= JET_NOISE_RATIO * q.m[i] ? 0 : v)),
+  };
+}
+
 /** Extra orders that a quotient may consume when it cancels leading zeros. */
 const JET_EXTRA_ORDERS = [0, 4, 16];
 

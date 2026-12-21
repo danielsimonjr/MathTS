@@ -380,7 +380,7 @@ function commonDenominator(coeffs: number[]): number | null {
  * safe integer. Returns `null` unless every coefficient is a rational with a small denominator
  * and the common denominator stays within {@link MAX_RATIONAL_DENOMINATOR}.
  */
-function scaleToSafeIntegers(coeffs: number[]): number[] | null {
+export function scaleToSafeIntegers(coeffs: number[]): number[] | null {
   const L = commonDenominator(coeffs);
   if (L === null) return null;
   // The convergent test above is relative, so a large non-integer (|c| ≳ 1e12) can pass as

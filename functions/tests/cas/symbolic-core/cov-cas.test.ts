@@ -107,9 +107,8 @@ describe('limit — infinity and directional branches', () => {
     expect(limit('1/x', 'x', -Infinity)).toBeCloseTo(0, 6);
   });
 
-  it('growing function at +Infinity returns large finite sample', () => {
-    // x^2 at x=1e8 = 1e16 (below the 1e100 Infinity cutoff)
-    expect(limit('x^2', 'x', Infinity)).toBe(1e16);
+  it('a growing polynomial diverges at +Infinity', () => {
+    expect(limit('x^2', 'x', Infinity)).toBe(Infinity);
   });
 
   it('large positive function at +Infinity returns Infinity', () => {

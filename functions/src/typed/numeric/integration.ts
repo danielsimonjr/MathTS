@@ -65,21 +65,5 @@ export function nintegrate(
   return quadValue('nintegrate', f as (x: QuadScalar) => QuadScalar, a, b, opts);
 }
 
-/**
- * Simpson's 1/3 rule (convenience alias).
- *
- * @param f - Function to integrate
- * @param a - Lower bound
- * @param b - Upper bound
- * @param n - Number of subintervals (even, default 100)
- * @returns Approximate integral
- */
-export function simpsons(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 100): f64 {
-  if (n % 2 !== 0) n += 1;
-  const h = (b - a) / n;
-  let sum = f(a) + f(b);
-  for (let i = 1; i < n; i++) {
-    sum += (i % 2 === 0 ? 2 : 4) * f(a + i * h);
-  }
-  return (h / 3) * sum;
-}
+/** Simpson's 1/3 rule (convenience alias). */
+export { simpson as simpsons } from '../integration.js';
