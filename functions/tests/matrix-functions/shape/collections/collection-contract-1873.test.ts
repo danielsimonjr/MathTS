@@ -130,6 +130,7 @@ type Representation = keyof typeof REPRESENTATIONS;
 
 /** Removes every matrix class from a value. A class instance of another type becomes its class name and its text. */
 function plain(value: unknown): unknown {
+  if (value instanceof DenseMatrix && value.shape.length === 1) return value.toFlatArray();
   if (typeof value === 'function') return 'function';
   if (
     value &&
@@ -243,6 +244,11 @@ function kindProblem(
   }
   if (representation.startsWith('native')) {
     if (!call.some(isTable)) return undefined;
+    if (name === 'isPrime' || name === 'equalText') {
+      return resultKind(result) === 'boxed dense' && sameValue(plain(result), expected, false)
+        ? undefined
+        : 'expected a boxed dense boolean mask';
+    }
     if (isBoxed(m, result)) return 'returns a boxed matrix for a matrix-package class';
     if (isTable(plain(expected)) && !isNative(result)) {
       return 'returns ' + (Array.isArray(result) ? 'an Array' : typeof result) + ' for a table';
@@ -301,6 +307,27 @@ async function check(name: string, call: Call, positions: number[]): Promise<str
     problems.push('returns a Promise but has no ASYNC_NO_EXPRESSION entry');
   }
   const expected = await rawExpected;
+  const preserve = [
+    'ceil',
+    'floor',
+    'fix',
+    'nthRoot',
+    'gcd',
+    'concat',
+    'diff',
+    'kron',
+    'setCartesian',
+    'setDifference',
+    'setDistinct',
+    'setIntersect',
+    'setSymDifference',
+    'setUnion',
+    'compareText',
+  ].includes(name);
+  const denseResult =
+    ['corr', 'lyap', 'pow', 'sqrtm', 'sylvester'].includes(name) ||
+    (['lsolve', 'lusolve', 'usolve'].includes(name) && positions.includes(0));
+  if ((preserve || denseResult) && !Array.isArray(expected)) problems.push('expected Array result');
   const explicit = perOperand.has(call);
   if (explicit && !expressionSkip.has(name) && !isAsync) {
     try {
@@ -376,6 +403,16 @@ async function check(name: string, call: Call, positions: number[]): Promise<str
     }
 
     const observed = plain(direct);
+    const nativeKind =
+      representation.startsWith('native') && physical.some(isTable)
+        ? denseResult
+          ? 'native dense'
+          : preserve
+            ? representation
+            : undefined
+        : undefined;
+    if (nativeKind && resultKind(direct) !== nativeKind)
+      problems.push(representation + ': expected ' + nativeKind + ', got ' + resultKind(direct));
     if (
       !sameValue(sameShape(observed, plain(reference), representation), plain(reference), sparse)
     ) {
@@ -431,7 +468,12 @@ async function check(name: string, call: Call, positions: number[]): Promise<str
       continue;
     }
     if (
-      !sameValue(plain(viaExpression), plain(direct), sparse) ||
+      (nativeKind && resultKind(viaExpression) !== nativeKind) ||
+      !sameValue(
+        plain(viaExpression),
+        plain(direct),
+        sparse && name !== 'isPrime' && name !== 'equalText'
+      ) ||
       isNative(viaExpression) !== isNative(direct) ||
       isBoxed(m, viaExpression) !== isBoxed(m, direct)
     ) {
@@ -458,10 +500,10 @@ const ANY_TYPED = ['clone', 'ctranspose', 'deepEqual', 'hasNumericValue'];
  * longer file needs a change of this list. A slice that deletes its file does not change it.
  */
 const PENDING_LIMITS: Record<string, number> = {
-  'C04-factory-signatures': 5,
-  'C05-set-functions': 6,
-  'C06-compare-text': 1,
-  'C07-sparse-adapter': 9,
+  'C04-factory-signatures': 0,
+  'C05-set-functions': 0,
+  'C06-compare-text': 0,
+  'C07-sparse-adapter': 0,
   'mathts-only': 189,
   'not-applicable': 3,
 };
@@ -562,6 +604,39 @@ describe('collection contract of the native API (#1873)', () => {
       await result;
     }
     expect(problems).toEqual([]);
+  });
+});
+
+describe('native vector results (#2005)', () => {
+  it('returns the first differences as a rank-one dense matrix', () => {
+    const args = [DenseMatrix.fromArray([1, 2, 4])];
+    for (const result of [fn(m, 'diff')(...args), scopedCall(m, 'diff', args)]) {
+      expect(result).toBeInstanceOf(DenseMatrix);
+      expect(result).toMatchObject({ shape: [2] });
+      expect(plain(result)).toEqual([1, 2]);
+    }
+  });
+
+  it('keeps the column count when diff removes the only row', () => {
+    const row = DenseMatrix.fromArray([[1, 2, 4]]);
+    for (const input of [row, SparseMatrix.fromDense(row)]) {
+      for (const result of [fn(m, 'diff')(input), scopedCall(m, 'diff', [input])]) {
+        expect(result).toBeInstanceOf(input.constructor);
+        expect(result).toMatchObject({ rows: 0, cols: 3 });
+        expect(plain(result)).toEqual([]);
+      }
+    }
+  });
+
+  it('preserves BigNumber entries for a scalar base and matrix of roots', () => {
+    const roots = DenseMatrix.fromArray([[2, 1]]);
+    for (const input of [roots, SparseMatrix.fromDense(roots)]) {
+      const args = [fn(m, 'bignumber')(4), input];
+      for (const result of [fn(m, 'nthRoot')(...args), scopedCall(m, 'nthRoot', args)]) {
+        expect(isBoxed(m, result)).toBe(true);
+        expect(plain(result)).toEqual([['BigNumber:2', 'BigNumber:4']]);
+      }
+    }
   });
 });
 

@@ -62,7 +62,7 @@ import {
   ceilBigNumberSnapped,
   directedDecimalRows,
   DIRECTED_FACTORY_KEYS,
-  nativeDirectedCollection,
+  FIX_FACTORY_KEYS,
   assertIntegerDecimals,
 } from './exp-log.js';
 
@@ -161,9 +161,6 @@ export const floor = mathTyped('floor', {
   }),
   ...directedDecimalRows('floor'),
   ...factorySignatures('floor', DIRECTED_FACTORY_KEYS),
-  'DenseMatrix,number': nativeDirectedCollection('floor', 'DenseMatrix,number'),
-  'SparseMatrix,number': nativeDirectedCollection('floor', 'SparseMatrix,number'),
-  'number,Matrix': nativeDirectedCollection('floor', 'number,Matrix'),
 });
 
 /**
@@ -183,9 +180,6 @@ export const ceil = mathTyped('ceil', {
   }),
   ...directedDecimalRows('ceil'),
   ...factorySignatures('ceil', DIRECTED_FACTORY_KEYS),
-  'DenseMatrix,number': nativeDirectedCollection('ceil', 'DenseMatrix,number'),
-  'SparseMatrix,number': nativeDirectedCollection('ceil', 'SparseMatrix,number'),
-  'number,Matrix': nativeDirectedCollection('ceil', 'number,Matrix'),
 });
 
 /**
@@ -208,38 +202,7 @@ export const fix = mathTyped('fix', {
     realOfCall: () => snappedNumbersOfCall('fix'),
   }),
   ...directedDecimalRows('fix'),
-  // The keys of the fix factory differ from those of ceil and floor: a number with a BigNumber
-  // count, a BigNumber with a number count, and one Matrix row for both storages.
-  ...factorySignatures('fix', [
-    'number,BigNumber',
-    'BigNumber,number',
-    'BigNumber,BigNumber',
-    'Fraction,number',
-    'Fraction,BigNumber',
-    'Unit,number,Unit',
-    'Unit,BigNumber,Unit',
-    'Array,number,Unit',
-    'Array,BigNumber,Unit',
-    'Matrix,number,Unit',
-    'Matrix,BigNumber,Unit',
-    'Array,Unit',
-    'Matrix,Unit',
-    'Unit,Unit',
-    'Array,number',
-    'Array,BigNumber',
-    'Matrix,number',
-    'Matrix,BigNumber',
-    'number,Array',
-    'Complex,Array',
-    'Fraction,Array',
-    'BigNumber,Array',
-    'number,Matrix',
-    'Complex,Matrix',
-    'Fraction,Matrix',
-    'BigNumber,Matrix',
-  ]),
-  'Matrix,number': nativeDirectedCollection('fix', 'Matrix,number'),
-  'number,Matrix': nativeDirectedCollection('fix', 'number,Matrix'),
+  ...factorySignatures('fix', FIX_FACTORY_KEYS),
 });
 
 // =============================================================================

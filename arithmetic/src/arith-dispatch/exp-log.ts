@@ -9,7 +9,6 @@ import {
 import {
   f64UnaryDispatched,
   unaryCollection,
-  boxedOfNative,
   fractionAsNumberRow,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -17,8 +16,6 @@ import {
   snapBig,
   snapNumber,
   factoryImplementation,
-  matrixWithNumber,
-  nativeRoundingResult,
   logReal,
   logRealBase,
   log10Real,
@@ -251,11 +248,11 @@ export function directedDecimalRows(kind: DirectedKind) {
 }
 
 /**
- * The signatures that `ceil` and `floor` take from their factory (#1860): a BigNumber or Fraction
+ * The signatures that `ceil`, `floor` and `fix` take from their factories (#1860): a BigNumber or Fraction
  * count, a valueless unit, and the collection forms. Their elements go back through the public
  * function.
  */
-export const DIRECTED_FACTORY_KEYS = [
+const roundingKeys = [
   'BigNumber,BigNumber',
   'Fraction,number',
   'Fraction,BigNumber',
@@ -270,10 +267,8 @@ export const DIRECTED_FACTORY_KEYS = [
   'Unit,Unit',
   'Array,number',
   'Array,BigNumber',
-  'SparseMatrix,number',
-  'SparseMatrix,BigNumber',
-  'DenseMatrix,number',
-  'DenseMatrix,BigNumber',
+] as const;
+const precisionKeys = [
   'number,Array',
   'Complex,Array',
   'Fraction,Array',
@@ -284,20 +279,24 @@ export const DIRECTED_FACTORY_KEYS = [
   'BigNumber,Matrix',
 ] as const;
 
-/** Apply the existing factory rounding rules, then restore native matrix storage. */
-export function nativeDirectedCollection(kind: DirectedKind, key: string) {
-  return mathTyped.referToSelf((self) => {
-    let applyFactory: ReturnType<typeof factoryImplementation> | undefined;
-    return (a: unknown, b: unknown): unknown => {
-      const result = (applyFactory ??= factoryImplementation(kind, key, self))(
-        boxedOfNative(a),
-        boxedOfNative(b)
-      );
-      const operand = matrixWithNumber(a, b);
-      return operand ? nativeRoundingResult(result, operand) : result;
-    };
-  });
-}
+export const DIRECTED_FACTORY_KEYS = [
+  ...roundingKeys,
+  'SparseMatrix,number',
+  'SparseMatrix,BigNumber',
+  'DenseMatrix,number',
+  'DenseMatrix,BigNumber',
+  ...precisionKeys,
+] as const;
+
+/** The fix factory uses one Matrix row for both storage classes. */
+export const FIX_FACTORY_KEYS = [
+  'number,BigNumber',
+  'BigNumber,number',
+  ...roundingKeys,
+  'Matrix,number',
+  'Matrix,BigNumber',
+  ...precisionKeys,
+] as const;
 
 /** Throws the mathjs TypeError for a decimal count that is not an integer. */
 export function assertIntegerDecimals(decimals: f64): void {

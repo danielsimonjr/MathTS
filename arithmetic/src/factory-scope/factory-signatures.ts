@@ -23,7 +23,11 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import type { ReferToSelf, TypedFunction } from '@danielsimonjr/mathts-core';
 import { factoryScope } from './scope.js';
-import { boxedOfNative } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  matrixWithNumber,
+  nativeRoundingResult,
+} from '../arith-dispatch/rounding-matrix-result.js';
+import { adaptSparse, boxedOfNative } from '@danielsimonjr/mathts-matrix/internal';
 
 /** An implementation of one signature, called with the arguments of the public function. */
 type Implementation = (...args: unknown[]) => unknown;
@@ -96,10 +100,20 @@ export function factorySignatures<const Keys extends readonly string[]>(
       let implementation: Implementation | undefined;
       // A factory implementation reads the boxed matrix layout, so a matrix-package argument is
       // boxed first (#1878: `fix(DenseMatrix, 2)` overflowed the stack). The class of the result
-      // follows the section 'Return class of a matrix result' of the functions package README; this helper
-      // is in its exception list until #2005 repairs it.
-      return (...args: never[]): unknown =>
-        (implementation ??= factoryImplementation(name, key, self))(...args.map(boxedOfNative));
+      // follows the section 'Return class of a matrix result' of the functions package README.
+      // A collection of roots needs the same input and output conversions as a full factory.
+      if (name === 'nthRoot') {
+        return (...args: never[]): unknown =>
+          (implementation ??= adaptSparse(factoryImplementation(name, key, self), name))(...args);
+      }
+      return (...args: never[]): unknown => {
+        const result = (implementation ??= factoryImplementation(name, key, self))(
+          ...args.map(boxedOfNative)
+        );
+        // The two-argument matrix and number signatures here round to a decimal precision.
+        const operand = args.length === 2 ? matrixWithNumber(args[0], args[1]) : undefined;
+        return operand ? nativeRoundingResult(result, operand) : result;
+      };
     });
   }
   return signatures as Record<Keys[number], ReferToSelf>;
