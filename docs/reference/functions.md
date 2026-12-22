@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1458** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1469** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1039,6 +1039,24 @@ Constructors returning objects with `pdf`, `cdf`, `quantile`, and
 | `randomInt([min, max])`  | Uniform random integer          |
 | `pickRandom(array[, n])` | Random element(s) from an array |
 
+### Quasi-Monte Carlo sampling
+
+Low-discrepancy sequence engines and space-filling diagnostics matching `scipy.stats.qmc` (SciPy 1.18.1), exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions`.
+
+| Function / Class                               | Description                                                                                                                                                                                           | Accel |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| `QMCEngine`                                    | Abstract base class for QMC samplers (`d`, `numGenerated`, `random(n)`, `integers(lBounds[, opts])`, `reset()`, `fastForward(n)`, seeded PRNG, optional `'random-cd'`/`'lloyd'`)                      | —     |
+| `Halton(d[, opts])`                            | Prime-base Van der Corput / Halton low-discrepancy sequence in `[0, 1)^d`; `opts.scramble` (default `true`) applies Owen (2017) random digit permutations                                             | —     |
+| `Sobol(d[, opts])`                             | Gray-code Sobol' sequence with embedded Joe & Kuo direction numbers (`d ≤ 256`, `bits` default `30`, up to `64`), LMS scrambling, and `randomBase2(m)`                                                | —     |
+| `LatinHypercube(d[, opts])`                    | Stratified Latin Hypercube Sampling (`strength: 1` classic/centered or `strength: 2` orthogonal-array LHS for `n = p²`, plus `'random-cd'` / `'lloyd'` optimization)                                  | —     |
+| `PoissonDisk(d[, opts])`                       | Bridson's blue-noise Poisson disk sampler with minimum Euclidean separation `radius`, `'volume'`/`'surface'` hypersphere candidates, custom bounds, and `fillSpace()`                                 | —     |
+| `MultivariateNormalQMC(mean[, cov][, opts])`   | QMC sampling from `N(mean, cov)` via inverse normal CDF or Box–Muller and Cholesky / symmetric-eigen covariance factorization (or `covRoot`); defaults to scrambled `Sobol`                           | —     |
+| `MultinomialQMC(pvals, nTrials[, opts])`       | QMC sampling from a multinomial distribution using a 1-D QMC engine (default scrambled `Sobol`); each sample row sums to `nTrials`                                                                    | —     |
+| `discrepancy(sample[, opts])`                  | Space-filling discrepancy on `[0, 1]^d`: `'CD'` (default), `'WD'`, `'MD'` (squared) and `'L2-star'` (unsquared), with `iterative: true` mode for incremental updates                                  | —     |
+| `updateDiscrepancy(xNew, sample, initialDisc)` | Exact O(n·d) incremental centered-discrepancy (`'CD'`) update when appending `xNew` to `sample`                                                                                                       | —     |
+| `geometricDiscrepancy(sample[, opts])`         | Geometric spacing criterion on `[0, 1]^d`: `'mindist'` (min non-zero distance) or `'mst'` (mean MST edge length) for `'euclidean'`, `'cityblock'`, `'chebyshev'`, `'sqeuclidean'`, or a custom metric | —     |
+| `scale(sample, lBounds, uBounds[, opts])`      | Affine scaling from `[0, 1]^d` to `[lBounds, uBounds]` (or inverse with `{ reverse: true }`); scalar bounds broadcast across dimensions                                                               | —     |
+
 ### Standalone CDF / PDF / quantile surface
 
 Free functions giving the SciPy-style standalone surface (`chi2.cdf(x, k)` → `chiSquaredCDF(x, k)`) and the quantile symmetry the density table lacked (`normalCDF` existed; `normalQuantile` did not). The CDF/quantile wrappers delegate to the `*Dist` objects and re-implement no distribution math — they surface the accurate incomplete-beta (`betainc`) / incomplete-gamma (`gammainc`) / `erfc` primitives that back those objects.
@@ -1691,63 +1709,35 @@ const { values, eigenvectors } = eigs(A); // eigenvectors: [{ value, vector }, .
 
 ## Matrix Construction & Manipulation
 
-| Function                                         | Description                                          |
-| ------------------------------------------------ | ---------------------------------------------------- |
-| `identity(n)`                                    | Identity matrix                                      |
-| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                  |
-| `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction  |
-| `range(start, end[, step[, includeEnd]])`        | Numeric range                                        |
-| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                            |
-| `matrixFromFunction(size, fn)`                   | Build matrix from a generator                        |
-| `concat(...)`                                    | Concatenate matrices                                 |
-| `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize              |
-| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                        |
-| `subset(A, index[, replacement])`                | Get/set a submatrix                                  |
-| `size(A)` / `count(A)`                           | Dimensions / element count                           |
-| `column(A, i)` / `row(A, i)`                     | Extract a column / row                               |
-| `diff(A[, axis])`                                | Discrete differences                                 |
-| `sort(A[, compare])`                             | Sort a one-dimensional collection                    |
-| `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning   |
-| `map` / `forEach` / `filter`                     | Functional iteration                                 |
-| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                   |
-| `getMatrixDataType(A)`                           | Detect element data type                             |
-| `indexFn(...ranges)`                             | Construct an `Index` object                          |
-| `linspace(start, stop[, num[, opts]])`           | Evenly spaced samples (`endpoint`, `retstep`)        |
-| `logspace(start, stop[, num[, opts]])`           | Logarithmically spaced powers (`base`, `endpoint`)   |
-| `geomspace(start, stop[, num[, opts]])`          | Geometrically spaced samples (positive or negative)  |
-| `arange(start[, stop[, step]])`                  | Half-open numeric range `[start, stop)` (NumPy)      |
-| `logpts(start, stop[, n])`                       | Mathcad-style positive logarithmic endpoint spacing  |
-| `freqspace(n[, flag])`                           | MATLAB 1-D (`'whole'`) / 2-D (`'meshgrid'`) freqs    |
-| `meshgrid(...vectors[, opts])` / `ndgrid(...)`   | N-D coordinate grids (`'xy'` / `'ij'`, dense/sparse) |
-| `indices(dimensions[, opts])`                    | N-D coordinate index arrays (dense or sparse)        |
-| `fromfunction(fn, shape)`                        | Evaluate `fn(...coords)` over a shape grid (NumPy)   |
-| `full(shape, value)` / `empty(shape)`            | Constant-filled / zero-filled shaped nested arrays   |
-| `fullLike(a, value)` / `onesLike(a)`             | Constant / ones arrays matching the shape of `a`     |
-| `zerosLike(a)` / `emptyLike(a)`                  | Zero-filled arrays matching the shape of `a`         |
-| `eye(n[, m[, k]])` / `tri(n[, m[, k]])`          | Offset identity and lower-triangular `n × m` arrays  |
-| `diagflat(v[, k])` / `diagMatrix(v[, k])`        | Square `(n + \|k\|)` diagonal builders / extraction  |
-| `repmat(a, ...reps)` / `repelem(a, ...counts)`   | MATLAB array tiling and elementwise repetition       |
-| `block(arrays)`                                  | Assemble nested arrays of blocks (`numpy.block`)     |
-| `array(a[, opts])` / `asarray(a[, opts])`        | Plain JS array coercion (copy vs. zero-copy view)    |
-| `asarrayChkfinite(a)`                            | Plain numeric array coercion rejecting NaN / ±Inf    |
-| `ascontiguousarray(a)`                           | Contiguous row-major `Float64Array` view or copy     |
-| `copyArray(a)` / `copy(a)`                       | Deep copy of nested arrays and TypedArrays           |
+| Function                                         | Description                                         |
+| ------------------------------------------------ | --------------------------------------------------- |
+| `identity(n)`                                    | Identity matrix                                     |
+| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                 |
+| `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction |
+| `range(start, end[, step[, includeEnd]])`        | Numeric range                                       |
+| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                           |
+| `matrixFromFunction(size, fn)`                   | Build matrix from a generator                       |
+| `concat(...)`                                    | Concatenate matrices                                |
+| `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize             |
+| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                       |
+| `subset(A, index[, replacement])`                | Get/set a submatrix                                 |
+| `size(A)` / `count(A)`                           | Dimensions / element count                          |
+| `column(A, i)` / `row(A, i)`                     | Extract a column / row                              |
+| `diff(A[, axis])`                                | Discrete differences                                |
+| `sort(A[, compare])`                             | Sort a one-dimensional collection                   |
+| `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning  |
+| `map` / `forEach` / `filter`                     | Functional iteration                                |
+| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                  |
+| `getMatrixDataType(A)`                           | Detect element data type                            |
+| `indexFn(...ranges)`                             | Construct an `Index` object                         |
 
 ### Details
 
 - `reshape` requires the new shape to contain exactly the same number of
   elements; `resize` may pad with a fill value or truncate.
-- `range` excludes the end point by default and accepts a non-unit `step`;
-  `arange` provides NumPy `[start, stop)` semantics without altering mathjs `range`.
-- `diag` is overloaded with mathjs shapes (`n × (n + |k|)` for vectors);
-  `diagMatrix` and `diagflat` follow NumPy's square `(n + |k|) × (n + |k|)` shape.
-- `eye(n, m, k)` adds diagonal offset support alongside mathjs `identity`.
-- `empty` and `emptyLike` deterministically return zero-filled numeric arrays because
-  JavaScript does not expose uninitialized memory.
-- NumPy dtype-casting and storage-order rows (`astype`, `asfortranarray`, `asanyarray`)
-  are intentionally omitted from `@danielsimonjr/mathts-functions`: `Tensor` dtype support
-  is tracked separately (`#1707`), MathTS uses row-major storage only, and plain arrays
-  have no ndarray subclass passthrough concept.
+- `range` excludes the end point by default and accepts a non-unit `step`.
+- `diag` is overloaded: given a vector it builds a diagonal matrix, given a
+  matrix it extracts the diagonal.
 - `subset` reads a submatrix, or — when a `replacement` argument is supplied —
   returns a copy with that region written; index it with an `Index` object
   built by `indexFn`.
@@ -3402,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1458 exports).
+> `@danielsimonjr/mathts-functions` (1469 exports).
 
 ### Functions by category
 
@@ -3816,7 +3806,7 @@ await terminatePool();
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (94):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -3836,6 +3826,7 @@ await terminatePool();
 `circvar` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
+`discrepancy` (statistics)
 `discreteUniformDist` (typed)
 `entropy` (typed)
 `exponentialCDF` (typed)
@@ -3850,6 +3841,7 @@ await terminatePool();
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
 `gevPDF` (statistics)
@@ -3887,6 +3879,7 @@ await terminatePool();
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
@@ -3903,6 +3896,7 @@ await terminatePool();
 `truncatedNormalMean` (statistics)
 `truncatedNormalPDF` (statistics)
 `uniformDist` (typed)
+`updateDiscrepancy` (statistics)
 `vonMisesPDF` (statistics)
 `weibullDist` (typed)
 `wishartSample` (statistics)
@@ -4016,55 +4010,29 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (58):
+**Matrix Construction & Manipulation** (30):
 `apply` (factories)
-`arange` (typed)
-`array` (typed)
-`asarray` (typed)
-`asarrayChkfinite` (typed)
-`ascontiguousarray` (typed)
-`block` (typed)
 `column` (factories)
 `concat` (factories)
-`copy` (typed)
-`copyArray` (typed)
 `count` (factories)
 `diag` (factories)
-`diagflat` (typed)
-`diagMatrix` (typed)
 `diff` (factories)
-`empty` (typed)
-`emptyLike` (typed)
-`eye` (typed)
 `filter` (factories)
 `flatten` (factories)
 `forEach` (factories)
-`freqspace` (typed)
-`fromfunction` (typed)
 `full` (typed)
-`fullLike` (typed)
-`geomspace` (typed)
 `getMatrixDataType` (factories)
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
-`indices` (typed)
-`linspace` (typed)
-`logpts` (typed)
-`logspace` (typed)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
-`meshgrid` (typed)
-`ndgrid` (typed)
 `ones` (factories)
-`onesLike` (typed)
 `partitionSelect` (factories)
 `range` (factories)
-`repelem` (typed)
-`repmat` (typed)
 `reshape` (factories)
 `resize` (factories)
 `row` (factories)
@@ -4072,9 +4040,7 @@ await terminatePool();
 `sort` (factories)
 `squeeze` (factories)
 `subset` (factories)
-`tri` (typed)
 `zeros` (factories)
-`zerosLike` (typed)
 
 **Algebra** (50):
 `apart` (typed)
@@ -4661,9 +4627,17 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (187):
+`arange` (typed)
+`array` (typed)
+`asarray` (typed)
+`asarrayChkfinite` (typed)
+`ascontiguousarray` (typed)
+`block` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`copy` (typed)
+`copyArray` (typed)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -4729,13 +4703,23 @@ await terminatePool();
 `createVariance` (factories)
 `createXgcd` (factories)
 `den` (typed)
+`diagflat` (typed)
+`diagMatrix` (typed)
 `eigSym3` (geometry)
+`empty` (typed)
+`emptyLike` (typed)
+`eye` (typed)
 `floorDivide` (typed)
+`freqspace` (typed)
+`fromfunction` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`fullLike` (typed)
+`geomspace` (typed)
 `importFactory` (support)
+`indices` (typed)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -4779,6 +4763,9 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`linspace` (typed)
+`logpts` (typed)
+`logspace` (typed)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4792,20 +4779,26 @@ await terminatePool();
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`meshgrid` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
+`ndgrid` (typed)
 `NoClosedFormError` (cas)
 `num` (typed)
+`onesLike` (typed)
 `parallelAxis` (geometry)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`repelem` (typed)
+`repmat` (typed)
 `rotateTensor` (geometry)
 `solveBoxLcp` (numeric)
+`tri` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4821,6 +4814,7 @@ await terminatePool();
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`zerosLike` (typed)
 
 ### Constants & values (73)
 
@@ -4898,16 +4892,23 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (16)
 
 `ArgumentsError`
 `Chain`
 `FibonacciHeap`
+`Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LatinHypercube`
 `MatrixIndex`
+`MultinomialQMC`
+`MultivariateNormalQMC`
 `Parser`
+`PoissonDisk`
+`QMCEngine`
+`Sobol`
 `Spa`
 
 ### Namespace aggregates (16)

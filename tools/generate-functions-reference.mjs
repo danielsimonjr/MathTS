@@ -217,6 +217,7 @@ const DOMAIN_SUPPLEMENT = {
     'normalQuantile',
     'paretoDist',
     'rayleighDist',
+    'scale',
     'studentTCDF',
     'studentTPDF',
     'studentTQuantile',

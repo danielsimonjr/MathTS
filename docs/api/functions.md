@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1458 exports).
+> `@danielsimonjr/mathts-functions` (1469 exports).
 
 ### Functions by category
 
@@ -1065,7 +1065,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (94):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -1085,6 +1085,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `circvar` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
+`discrepancy` (statistics)
 `discreteUniformDist` (typed)
 `entropy` (typed)
 `exponentialCDF` (typed)
@@ -1099,6 +1100,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
 `gevPDF` (statistics)
@@ -1136,6 +1138,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
@@ -1152,6 +1155,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `truncatedNormalMean` (statistics)
 `truncatedNormalPDF` (statistics)
 `uniformDist` (typed)
+`updateDiscrepancy` (statistics)
 `vonMisesPDF` (statistics)
 `weibullDist` (typed)
 `wishartSample` (statistics)
@@ -1265,55 +1269,29 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (58):
+**Matrix Construction & Manipulation** (30):
 `apply` (factories)
-`arange` (typed)
-`array` (typed)
-`asarray` (typed)
-`asarrayChkfinite` (typed)
-`ascontiguousarray` (typed)
-`block` (typed)
 `column` (factories)
 `concat` (factories)
-`copy` (typed)
-`copyArray` (typed)
 `count` (factories)
 `diag` (factories)
-`diagflat` (typed)
-`diagMatrix` (typed)
 `diff` (factories)
-`empty` (typed)
-`emptyLike` (typed)
-`eye` (typed)
 `filter` (factories)
 `flatten` (factories)
 `forEach` (factories)
-`freqspace` (typed)
-`fromfunction` (typed)
 `full` (typed)
-`fullLike` (typed)
-`geomspace` (typed)
 `getMatrixDataType` (factories)
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
-`indices` (typed)
-`linspace` (typed)
-`logpts` (typed)
-`logspace` (typed)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
-`meshgrid` (typed)
-`ndgrid` (typed)
 `ones` (factories)
-`onesLike` (typed)
 `partitionSelect` (factories)
 `range` (factories)
-`repelem` (typed)
-`repmat` (typed)
 `reshape` (factories)
 `resize` (factories)
 `row` (factories)
@@ -1321,9 +1299,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sort` (factories)
 `squeeze` (factories)
 `subset` (factories)
-`tri` (typed)
 `zeros` (factories)
-`zerosLike` (typed)
 
 **Algebra** (50):
 `apart` (typed)
@@ -1910,9 +1886,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (187):
+`arange` (typed)
+`array` (typed)
+`asarray` (typed)
+`asarrayChkfinite` (typed)
+`ascontiguousarray` (typed)
+`block` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`copy` (typed)
+`copyArray` (typed)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -1978,13 +1962,23 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createVariance` (factories)
 `createXgcd` (factories)
 `den` (typed)
+`diagflat` (typed)
+`diagMatrix` (typed)
 `eigSym3` (geometry)
+`empty` (typed)
+`emptyLike` (typed)
+`eye` (typed)
 `floorDivide` (typed)
+`freqspace` (typed)
+`fromfunction` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`fullLike` (typed)
+`geomspace` (typed)
 `importFactory` (support)
+`indices` (typed)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -2028,6 +2022,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`linspace` (typed)
+`logpts` (typed)
+`logspace` (typed)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -2041,20 +2038,26 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`meshgrid` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
+`ndgrid` (typed)
 `NoClosedFormError` (cas)
 `num` (typed)
+`onesLike` (typed)
 `parallelAxis` (geometry)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`repelem` (typed)
+`repmat` (typed)
 `rotateTensor` (geometry)
 `solveBoxLcp` (numeric)
+`tri` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -2070,6 +2073,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`zerosLike` (typed)
 
 ### Constants & values (73)
 
@@ -2147,16 +2151,23 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (16)
 
 `ArgumentsError`
 `Chain`
 `FibonacciHeap`
+`Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LatinHypercube`
 `MatrixIndex`
+`MultinomialQMC`
+`MultivariateNormalQMC`
 `Parser`
+`PoissonDisk`
+`QMCEngine`
+`Sobol`
 `Spa`
 
 ### Namespace aggregates (16)
