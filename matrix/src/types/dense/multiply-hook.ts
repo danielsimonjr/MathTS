@@ -13,7 +13,14 @@ export type DenseMultiplyHook = (
   flops: number
 ) => Float64Array | null;
 
+/**
+ * Predicate reporting whether accelerated dense matrix multiplication is ready
+ * to dispatch (WASM initialized, enabled in config, and deterministic mode off).
+ */
+export type DenseMultiplyReadyHook = () => boolean;
+
 let denseMultiplyHook: DenseMultiplyHook | null = null;
+let denseMultiplyReadyHook: DenseMultiplyReadyHook | null = null;
 
 /**
  * Register the backend dispatch hook used by `dense/arithmetic.ts` (`multiply`).
@@ -27,6 +34,29 @@ let denseMultiplyHook: DenseMultiplyHook | null = null;
  */
 export function registerDenseMultiplyHook(hook: DenseMultiplyHook | null): void {
   denseMultiplyHook = hook;
+}
+
+/**
+ * Register the readiness predicate paired with {@link registerDenseMultiplyHook}.
+ *
+ * Allows decomposition kernels (`lu`, `cholesky`, `qr`) to select their blocked
+ * WASM-GEMM path only when the WASM backend is ready, enabled, and not in
+ * deterministic mode — without importing `BackendManager` or `backends/`.
+ *
+ * @param hook - Predicate returning true when WASM GEMM is active, or `null` to clear.
+ */
+export function registerDenseMultiplyReadyHook(hook: DenseMultiplyReadyHook | null): void {
+  denseMultiplyReadyHook = hook;
+}
+
+/**
+ * Report whether accelerated dense matrix multiplication is currently active.
+ *
+ * @returns `true` when the WASM multiply backend is initialized, enabled, and
+ *   deterministic mode is disabled; `false` otherwise.
+ */
+export function isDenseMultiplyReady(): boolean {
+  return denseMultiplyReadyHook !== null && denseMultiplyReadyHook();
 }
 
 /**
