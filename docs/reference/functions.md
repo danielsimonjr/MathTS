@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1784** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1807** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1784 exports).
+> `@danielsimonjr/mathts-functions` (1807 exports).
 
 ### Functions by category
 
@@ -3861,7 +3861,7 @@ await terminatePool();
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (94):
+**Probability Distributions** (95):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -3934,6 +3934,7 @@ await terminatePool();
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`rng` (statistics)
 `scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
@@ -4743,7 +4744,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (377):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -4852,6 +4853,7 @@ await terminatePool();
 `cscd` (typed)
 `cyl2xyz` (typed)
 `dctn` (signal)
+`defaultRng` (statistics)
 `den` (typed)
 `dht` (signal)
 `diagflat` (typed)
@@ -5025,6 +5027,17 @@ await terminatePool();
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`rand` (statistics)
+`randi` (statistics)
+`randn` (statistics)
+`randomComplex` (statistics)
+`randomGeneratorState` (statistics)
+`randomInstance` (statistics)
+`randomPermutation` (statistics)
+`randomSeeding` (statistics)
+`randomVariate` (statistics)
+`randomWord` (statistics)
+`randperm` (statistics)
 `rceps` (signal)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
@@ -5195,9 +5208,10 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (28)
+### Classes & types (38)
 
 `ArgumentsError`
+`BitGenerator`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
@@ -5207,6 +5221,7 @@ await terminatePool();
 `DiaMatrix`
 `DokMatrix`
 `FibonacciHeap`
+`Generator`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`
@@ -5216,12 +5231,20 @@ await terminatePool();
 `LilMatrix`
 `LinearOperator`
 `MatrixIndex`
+`MRG32k3a`
+`MT19937`
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `Parser`
+`PCG64`
+`PCG64DXSM`
+`Philox`
 `PoissonDisk`
 `QMCEngine`
+`RandStream`
 `RepeatedMeasuresModel`
+`SeedSequence`
+`SFC64`
 `Sobol`
 `Spa`
 `SuperLU`

@@ -5433,6 +5433,12 @@
       "BiquadCoefficients": {
         "kind": "type"
       },
+      "BitGenerator": {
+        "kind": "function"
+      },
+      "BitGeneratorState": {
+        "kind": "type"
+      },
       "BlomqvistBetaOptions": {
         "kind": "type"
       },
@@ -5535,6 +5541,9 @@
       "ChirpOptions": {
         "kind": "type"
       },
+      "ChoiceOptions": {
+        "kind": "type"
+      },
       "CholeskyResult": {
         "kind": "type"
       },
@@ -5563,6 +5572,9 @@
         "kind": "type"
       },
       "CompiledScalarGradient": {
+        "kind": "type"
+      },
+      "ComplexBound": {
         "kind": "type"
       },
       "ComplexMatrix": {
@@ -5724,6 +5736,9 @@
       "DeconvolveResult": {
         "kind": "type"
       },
+      "DefaultRngInput": {
+        "kind": "type"
+      },
       "DelaunayResult": {
         "kind": "type"
       },
@@ -5826,6 +5841,9 @@
       "EmdResult": {
         "kind": "type"
       },
+      "EntropyInput": {
+        "kind": "type"
+      },
       "EppsSingletonOptions": {
         "kind": "type"
       },
@@ -5920,6 +5938,12 @@
         "kind": "type"
       },
       "FlignerOptions": {
+        "kind": "type"
+      },
+      "FloatArrayOutput": {
+        "kind": "type"
+      },
+      "FloatDtype": {
         "kind": "type"
       },
       "ForcingFunction": {
@@ -6041,6 +6065,9 @@
       },
       "GcrotmkOptions": {
         "kind": "type"
+      },
+      "Generator": {
+        "kind": "function"
       },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
@@ -6193,6 +6220,15 @@
         "kind": "type"
       },
       "IndicesOptions": {
+        "kind": "type"
+      },
+      "IntegerDtype": {
+        "kind": "type"
+      },
+      "IntegerTypedArray": {
+        "kind": "type"
+      },
+      "IntegersOptions": {
         "kind": "type"
       },
       "Interval": {
@@ -6387,6 +6423,18 @@
       "MASS_PROPERTY_SHAPES": {
         "kind": "object"
       },
+      "MRG32k3a": {
+        "kind": "function"
+      },
+      "MRG32k3aState": {
+        "kind": "type"
+      },
+      "MT19937": {
+        "kind": "function"
+      },
+      "MT19937State": {
+        "kind": "type"
+      },
       "MUTATE_CONSTANT_NEGATE_PROBABILITY": {
         "kind": "number"
       },
@@ -6460,6 +6508,9 @@
         "kind": "type"
       },
       "MathNode": {
+        "kind": "type"
+      },
+      "MatlabRandOptions": {
         "kind": "type"
       },
       "Matrix": {
@@ -6579,6 +6630,12 @@
       "MultivariateDistribution": {
         "kind": "type"
       },
+      "MultivariateHypergeometricMethod": {
+        "kind": "type"
+      },
+      "MultivariateNormalGenOptions": {
+        "kind": "type"
+      },
       "MultivariateNormalQMC": {
         "kind": "function"
       },
@@ -6589,6 +6646,9 @@
         "kind": "type"
       },
       "MultivariateStatDetail": {
+        "kind": "type"
+      },
+      "MutableTypedArray": {
         "kind": "type"
       },
       "MutationWeightKey": {
@@ -6607,6 +6667,9 @@
         "kind": "type"
       },
       "NelderMeadOptions": {
+        "kind": "type"
+      },
+      "NestedArray": {
         "kind": "type"
       },
       "NestedConvertibleTensor": {
@@ -6711,6 +6774,18 @@
       "PCAResult": {
         "kind": "type"
       },
+      "PCG64": {
+        "kind": "function"
+      },
+      "PCG64DXSM": {
+        "kind": "function"
+      },
+      "PCG64DXSMState": {
+        "kind": "type"
+      },
+      "PCG64State": {
+        "kind": "type"
+      },
       "PageRankOptions": {
         "kind": "type"
       },
@@ -6778,6 +6853,18 @@
         "kind": "type"
       },
       "PermutationType": {
+        "kind": "type"
+      },
+      "PermutedOptions": {
+        "kind": "type"
+      },
+      "Philox": {
+        "kind": "function"
+      },
+      "PhiloxOptions": {
+        "kind": "type"
+      },
+      "PhiloxState": {
         "kind": "type"
       },
       "PhysicsEvaluateOptions": {
@@ -6969,6 +7056,57 @@
       "QuantileTestResult": {
         "kind": "type"
       },
+      "RandStream": {
+        "kind": "function"
+      },
+      "RandStreamCreateOptions": {
+        "kind": "type"
+      },
+      "RandStreamOptions": {
+        "kind": "type"
+      },
+      "RandStreamState": {
+        "kind": "type"
+      },
+      "RandStreamType": {
+        "kind": "type"
+      },
+      "RandomComplexOptions": {
+        "kind": "type"
+      },
+      "RandomGeneratorStateSnapshot": {
+        "kind": "type"
+      },
+      "RandomInstanceOptions": {
+        "kind": "type"
+      },
+      "RandomInstanceResult": {
+        "kind": "type"
+      },
+      "RandomInstanceSpec": {
+        "kind": "type"
+      },
+      "RandomInstanceVariableSpec": {
+        "kind": "type"
+      },
+      "RandomOptions": {
+        "kind": "type"
+      },
+      "RandomPermutationOptions": {
+        "kind": "type"
+      },
+      "RandomPermutationResult": {
+        "kind": "type"
+      },
+      "RandomSize": {
+        "kind": "type"
+      },
+      "RandomVariateOptions": {
+        "kind": "type"
+      },
+      "RandomWordOptions": {
+        "kind": "type"
+      },
       "RanksumsOptions": {
         "kind": "type"
       },
@@ -7029,10 +7167,19 @@
       "RidgeOptions": {
         "kind": "type"
       },
+      "RngSettings": {
+        "kind": "type"
+      },
       "RombergOptions": {
         "kind": "type"
       },
       "RootsLegendreResult": {
+        "kind": "type"
+      },
+      "SFC64": {
+        "kind": "function"
+      },
+      "SFC64State": {
         "kind": "type"
       },
       "SWBootstrapResult": {
@@ -7042,6 +7189,9 @@
         "kind": "type"
       },
       "SampleSeedOptions": {
+        "kind": "type"
+      },
+      "SampleWithRng": {
         "kind": "type"
       },
       "ScalarBatchResult": {
@@ -7111,6 +7261,18 @@
         "kind": "type"
       },
       "SecantOptions": {
+        "kind": "type"
+      },
+      "SeedInput": {
+        "kind": "type"
+      },
+      "SeedSequence": {
+        "kind": "function"
+      },
+      "SeedSequenceOptions": {
+        "kind": "type"
+      },
+      "SeedSequenceState": {
         "kind": "type"
       },
       "SegmentClosestResult": {
@@ -7264,6 +7426,9 @@
         "kind": "type"
       },
       "SqrtCallable": {
+        "kind": "type"
+      },
+      "StandardExponentialOptions": {
         "kind": "type"
       },
       "StatPValueResult": {
@@ -7435,6 +7600,9 @@
         "kind": "type"
       },
       "VarianceTestResult": {
+        "kind": "type"
+      },
+      "VariateDistribution": {
         "kind": "type"
       },
       "VectorField": {
@@ -8629,6 +8797,9 @@
         "kind": "function"
       },
       "deepEqual": {
+        "kind": "function"
+      },
+      "defaultRng": {
         "kind": "function"
       },
       "degree": {
@@ -11397,13 +11568,46 @@
       "radical": {
         "kind": "function"
       },
+      "rand": {
+        "kind": "function"
+      },
+      "randi": {
+        "kind": "function"
+      },
+      "randn": {
+        "kind": "function"
+      },
       "random": {
+        "kind": "function"
+      },
+      "randomComplex": {
+        "kind": "function"
+      },
+      "randomGeneratorState": {
+        "kind": "function"
+      },
+      "randomInstance": {
         "kind": "function"
       },
       "randomInt": {
         "kind": "function"
       },
+      "randomPermutation": {
+        "kind": "function"
+      },
+      "randomSeeding": {
+        "kind": "function"
+      },
+      "randomVariate": {
+        "kind": "function"
+      },
+      "randomWord": {
+        "kind": "function"
+      },
       "randomizeTree": {
+        "kind": "function"
+      },
+      "randperm": {
         "kind": "function"
       },
       "range": {
@@ -11551,6 +11755,9 @@
         "kind": "function"
       },
       "rms": {
+        "kind": "function"
+      },
+      "rng": {
         "kind": "function"
       },
       "romberg": {
@@ -16828,6 +17035,12 @@
       "BinomialTestOptions": {
         "kind": "type"
       },
+      "BitGenerator": {
+        "kind": "function"
+      },
+      "BitGeneratorState": {
+        "kind": "type"
+      },
       "BlomqvistBetaOptions": {
         "kind": "type"
       },
@@ -16864,6 +17077,9 @@
       "ChatterjeeXiOptions": {
         "kind": "type"
       },
+      "ChoiceOptions": {
+        "kind": "type"
+      },
       "CoefTestModelInput": {
         "kind": "type"
       },
@@ -16871,6 +17087,9 @@
         "kind": "type"
       },
       "CombinePvaluesOptions": {
+        "kind": "type"
+      },
+      "ComplexBound": {
         "kind": "type"
       },
       "ConfidenceInterval": {
@@ -16903,6 +17122,9 @@
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "DefaultRngInput": {
+        "kind": "type"
+      },
       "DescribeResult": {
         "kind": "type"
       },
@@ -16925,6 +17147,9 @@
         "kind": "type"
       },
       "DunnettResult": {
+        "kind": "type"
+      },
+      "EntropyInput": {
         "kind": "type"
       },
       "EppsSingletonOptions": {
@@ -16962,6 +17187,15 @@
       },
       "FlignerOptions": {
         "kind": "type"
+      },
+      "FloatArrayOutput": {
+        "kind": "type"
+      },
+      "FloatDtype": {
+        "kind": "type"
+      },
+      "Generator": {
+        "kind": "function"
       },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
@@ -17041,6 +17275,15 @@
       "HotellingResult": {
         "kind": "type"
       },
+      "IntegerDtype": {
+        "kind": "type"
+      },
+      "IntegerTypedArray": {
+        "kind": "type"
+      },
+      "IntegersOptions": {
+        "kind": "type"
+      },
       "IntervalType": {
         "kind": "type"
       },
@@ -17069,6 +17312,18 @@
         "kind": "type"
       },
       "LogRankWeight": {
+        "kind": "type"
+      },
+      "MRG32k3a": {
+        "kind": "function"
+      },
+      "MRG32k3aState": {
+        "kind": "type"
+      },
+      "MT19937": {
+        "kind": "function"
+      },
+      "MT19937State": {
         "kind": "type"
       },
       "MannWhitneyMethod": {
@@ -17111,6 +17366,9 @@
         "kind": "type"
       },
       "MargmeanOptions": {
+        "kind": "type"
+      },
+      "MatlabRandOptions": {
         "kind": "type"
       },
       "MauchlyResult": {
@@ -17161,6 +17419,12 @@
       "MultivariateDistribution": {
         "kind": "type"
       },
+      "MultivariateHypergeometricMethod": {
+        "kind": "type"
+      },
+      "MultivariateNormalGenOptions": {
+        "kind": "type"
+      },
       "MultivariateNormalQMC": {
         "kind": "function"
       },
@@ -17171,6 +17435,12 @@
         "kind": "type"
       },
       "MultivariateStatDetail": {
+        "kind": "type"
+      },
+      "MutableTypedArray": {
+        "kind": "type"
+      },
+      "NestedArray": {
         "kind": "type"
       },
       "NormalityTestResult": {
@@ -17200,6 +17470,18 @@
       "OutlierOptions": {
         "kind": "type"
       },
+      "PCG64": {
+        "kind": "function"
+      },
+      "PCG64DXSM": {
+        "kind": "function"
+      },
+      "PCG64DXSMState": {
+        "kind": "type"
+      },
+      "PCG64State": {
+        "kind": "type"
+      },
       "PageTrendTestOptions": {
         "kind": "type"
       },
@@ -17219,6 +17501,18 @@
         "kind": "type"
       },
       "PermutationType": {
+        "kind": "type"
+      },
+      "PermutedOptions": {
+        "kind": "type"
+      },
+      "Philox": {
+        "kind": "function"
+      },
+      "PhiloxOptions": {
+        "kind": "type"
+      },
+      "PhiloxState": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -17257,6 +17551,57 @@
       "QuantileTestResult": {
         "kind": "type"
       },
+      "RandStream": {
+        "kind": "function"
+      },
+      "RandStreamCreateOptions": {
+        "kind": "type"
+      },
+      "RandStreamOptions": {
+        "kind": "type"
+      },
+      "RandStreamState": {
+        "kind": "type"
+      },
+      "RandStreamType": {
+        "kind": "type"
+      },
+      "RandomComplexOptions": {
+        "kind": "type"
+      },
+      "RandomGeneratorStateSnapshot": {
+        "kind": "type"
+      },
+      "RandomInstanceOptions": {
+        "kind": "type"
+      },
+      "RandomInstanceResult": {
+        "kind": "type"
+      },
+      "RandomInstanceSpec": {
+        "kind": "type"
+      },
+      "RandomInstanceVariableSpec": {
+        "kind": "type"
+      },
+      "RandomOptions": {
+        "kind": "type"
+      },
+      "RandomPermutationOptions": {
+        "kind": "type"
+      },
+      "RandomPermutationResult": {
+        "kind": "type"
+      },
+      "RandomSize": {
+        "kind": "type"
+      },
+      "RandomVariateOptions": {
+        "kind": "type"
+      },
+      "RandomWordOptions": {
+        "kind": "type"
+      },
       "RanksumsOptions": {
         "kind": "type"
       },
@@ -17284,10 +17629,34 @@
       "RescaleOptions": {
         "kind": "type"
       },
+      "RngSettings": {
+        "kind": "type"
+      },
+      "SFC64": {
+        "kind": "function"
+      },
+      "SFC64State": {
+        "kind": "type"
+      },
       "SampleNOptions": {
         "kind": "type"
       },
+      "SampleWithRng": {
+        "kind": "type"
+      },
       "ScaleOptions": {
+        "kind": "type"
+      },
+      "SeedInput": {
+        "kind": "type"
+      },
+      "SeedSequence": {
+        "kind": "function"
+      },
+      "SeedSequenceOptions": {
+        "kind": "type"
+      },
+      "SeedSequenceState": {
         "kind": "type"
       },
       "ShapeTestOptions": {
@@ -17318,6 +17687,9 @@
         "kind": "type"
       },
       "SphericityEpsilonResult": {
+        "kind": "type"
+      },
+      "StandardExponentialOptions": {
         "kind": "type"
       },
       "StatPValueResult": {
@@ -17369,6 +17741,9 @@
         "kind": "type"
       },
       "VarianceEquivalenceResult": {
+        "kind": "type"
+      },
+      "VariateDistribution": {
         "kind": "type"
       },
       "VerifyAssumptionsOptions": {
@@ -17567,6 +17942,9 @@
         "kind": "function"
       },
       "dagostinoTest": {
+        "kind": "function"
+      },
+      "defaultRng": {
         "kind": "function"
       },
       "describe": {
@@ -18103,10 +18481,43 @@
       "quickSelect": {
         "kind": "function"
       },
+      "rand": {
+        "kind": "function"
+      },
+      "randi": {
+        "kind": "function"
+      },
+      "randn": {
+        "kind": "function"
+      },
       "random": {
         "kind": "function"
       },
+      "randomComplex": {
+        "kind": "function"
+      },
+      "randomGeneratorState": {
+        "kind": "function"
+      },
+      "randomInstance": {
+        "kind": "function"
+      },
       "randomInt": {
+        "kind": "function"
+      },
+      "randomPermutation": {
+        "kind": "function"
+      },
+      "randomSeeding": {
+        "kind": "function"
+      },
+      "randomVariate": {
+        "kind": "function"
+      },
+      "randomWord": {
+        "kind": "function"
+      },
+      "randperm": {
         "kind": "function"
       },
       "rankdata": {
@@ -18137,6 +18548,9 @@
         "kind": "function"
       },
       "rms": {
+        "kind": "function"
+      },
+      "rng": {
         "kind": "function"
       },
       "scale": {
@@ -18631,6 +19045,12 @@
       "BinomialTestOptions": {
         "kind": "type"
       },
+      "BitGenerator": {
+        "kind": "function"
+      },
+      "BitGeneratorState": {
+        "kind": "type"
+      },
       "BlomqvistBetaOptions": {
         "kind": "type"
       },
@@ -18682,6 +19102,9 @@
       "ChiSquareResult": {
         "kind": "type"
       },
+      "ChoiceOptions": {
+        "kind": "type"
+      },
       "CircularOptions": {
         "kind": "type"
       },
@@ -18698,6 +19121,9 @@
         "kind": "type"
       },
       "CombinePvaluesOptions": {
+        "kind": "type"
+      },
+      "ComplexBound": {
         "kind": "type"
       },
       "ConfidenceInterval": {
@@ -18733,6 +19159,9 @@
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "DefaultRngInput": {
+        "kind": "type"
+      },
       "DescribeResult": {
         "kind": "type"
       },
@@ -18758,6 +19187,9 @@
         "kind": "type"
       },
       "DunnettResult": {
+        "kind": "type"
+      },
+      "EntropyInput": {
         "kind": "type"
       },
       "EppsSingletonOptions": {
@@ -18805,6 +19237,12 @@
       "FlignerOptions": {
         "kind": "type"
       },
+      "FloatArrayOutput": {
+        "kind": "type"
+      },
+      "FloatDtype": {
+        "kind": "type"
+      },
       "GPKernel": {
         "kind": "type"
       },
@@ -18822,6 +19260,9 @@
       },
       "GammaDistOptions": {
         "kind": "type"
+      },
+      "Generator": {
+        "kind": "function"
       },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
@@ -18901,6 +19342,15 @@
       "HotellingResult": {
         "kind": "type"
       },
+      "IntegerDtype": {
+        "kind": "type"
+      },
+      "IntegerTypedArray": {
+        "kind": "type"
+      },
+      "IntegersOptions": {
+        "kind": "type"
+      },
       "IntervalType": {
         "kind": "type"
       },
@@ -18964,6 +19414,18 @@
       "LoopShape": {
         "kind": "type"
       },
+      "MRG32k3a": {
+        "kind": "function"
+      },
+      "MRG32k3aState": {
+        "kind": "type"
+      },
+      "MT19937": {
+        "kind": "function"
+      },
+      "MT19937State": {
+        "kind": "type"
+      },
       "MWBootstrapResult": {
         "kind": "type"
       },
@@ -19010,6 +19472,9 @@
         "kind": "type"
       },
       "MargmeanOptions": {
+        "kind": "type"
+      },
+      "MatlabRandOptions": {
         "kind": "type"
       },
       "MauchlyResult": {
@@ -19072,6 +19537,12 @@
       "MultivariateDistribution": {
         "kind": "type"
       },
+      "MultivariateHypergeometricMethod": {
+        "kind": "type"
+      },
+      "MultivariateNormalGenOptions": {
+        "kind": "type"
+      },
       "MultivariateNormalQMC": {
         "kind": "function"
       },
@@ -19084,6 +19555,9 @@
       "MultivariateStatDetail": {
         "kind": "type"
       },
+      "MutableTypedArray": {
+        "kind": "type"
+      },
       "MvnCov": {
         "kind": "type"
       },
@@ -19094,6 +19568,9 @@
         "kind": "type"
       },
       "NaNPolicyOptions": {
+        "kind": "type"
+      },
+      "NestedArray": {
         "kind": "type"
       },
       "NormalityTestResult": {
@@ -19135,6 +19612,18 @@
       "PCAResult": {
         "kind": "type"
       },
+      "PCG64": {
+        "kind": "function"
+      },
+      "PCG64DXSM": {
+        "kind": "function"
+      },
+      "PCG64DXSMState": {
+        "kind": "type"
+      },
+      "PCG64State": {
+        "kind": "type"
+      },
       "PageTrendTestOptions": {
         "kind": "type"
       },
@@ -19154,6 +19643,18 @@
         "kind": "type"
       },
       "PermutationType": {
+        "kind": "type"
+      },
+      "PermutedOptions": {
+        "kind": "type"
+      },
+      "Philox": {
+        "kind": "function"
+      },
+      "PhiloxOptions": {
+        "kind": "type"
+      },
+      "PhiloxState": {
         "kind": "type"
       },
       "PickRandomOptions": {
@@ -19198,6 +19699,57 @@
       "QuantileTestResult": {
         "kind": "type"
       },
+      "RandStream": {
+        "kind": "function"
+      },
+      "RandStreamCreateOptions": {
+        "kind": "type"
+      },
+      "RandStreamOptions": {
+        "kind": "type"
+      },
+      "RandStreamState": {
+        "kind": "type"
+      },
+      "RandStreamType": {
+        "kind": "type"
+      },
+      "RandomComplexOptions": {
+        "kind": "type"
+      },
+      "RandomGeneratorStateSnapshot": {
+        "kind": "type"
+      },
+      "RandomInstanceOptions": {
+        "kind": "type"
+      },
+      "RandomInstanceResult": {
+        "kind": "type"
+      },
+      "RandomInstanceSpec": {
+        "kind": "type"
+      },
+      "RandomInstanceVariableSpec": {
+        "kind": "type"
+      },
+      "RandomOptions": {
+        "kind": "type"
+      },
+      "RandomPermutationOptions": {
+        "kind": "type"
+      },
+      "RandomPermutationResult": {
+        "kind": "type"
+      },
+      "RandomSize": {
+        "kind": "type"
+      },
+      "RandomVariateOptions": {
+        "kind": "type"
+      },
+      "RandomWordOptions": {
+        "kind": "type"
+      },
       "RanksumsOptions": {
         "kind": "type"
       },
@@ -19228,7 +19780,16 @@
       "Rng": {
         "kind": "type"
       },
+      "RngSettings": {
+        "kind": "type"
+      },
       "RoundedLoopParts": {
+        "kind": "type"
+      },
+      "SFC64": {
+        "kind": "function"
+      },
+      "SFC64State": {
         "kind": "type"
       },
       "STIRLING_EXACT_MAX_CELLS": {
@@ -19243,10 +19804,25 @@
       "SampleSeedOptions": {
         "kind": "type"
       },
+      "SampleWithRng": {
+        "kind": "type"
+      },
       "ScaleOptions": {
         "kind": "type"
       },
       "ScaledLineFit": {
+        "kind": "type"
+      },
+      "SeedInput": {
+        "kind": "type"
+      },
+      "SeedSequence": {
+        "kind": "function"
+      },
+      "SeedSequenceOptions": {
+        "kind": "type"
+      },
+      "SeedSequenceState": {
         "kind": "type"
       },
       "ShapeTestOptions": {
@@ -19280,6 +19856,9 @@
         "kind": "type"
       },
       "SphericityEpsilonResult": {
+        "kind": "type"
+      },
+      "StandardExponentialOptions": {
         "kind": "type"
       },
       "StatPValueResult": {
@@ -19346,6 +19925,9 @@
         "kind": "type"
       },
       "VarianceTestResult": {
+        "kind": "type"
+      },
+      "VariateDistribution": {
         "kind": "type"
       },
       "VerifyAssumptionsOptions": {
@@ -19638,6 +20220,9 @@
       },
       "default": {
         "kind": "missing"
+      },
+      "defaultRng": {
+        "kind": "function"
       },
       "describe": {
         "kind": "function"
@@ -20392,10 +20977,43 @@
       "quickSelect": {
         "kind": "function"
       },
+      "rand": {
+        "kind": "function"
+      },
+      "randi": {
+        "kind": "function"
+      },
+      "randn": {
+        "kind": "function"
+      },
       "random": {
         "kind": "function"
       },
+      "randomComplex": {
+        "kind": "function"
+      },
+      "randomGeneratorState": {
+        "kind": "function"
+      },
+      "randomInstance": {
+        "kind": "function"
+      },
       "randomInt": {
+        "kind": "function"
+      },
+      "randomPermutation": {
+        "kind": "function"
+      },
+      "randomSeeding": {
+        "kind": "function"
+      },
+      "randomVariate": {
+        "kind": "function"
+      },
+      "randomWord": {
+        "kind": "function"
+      },
+      "randperm": {
         "kind": "function"
       },
       "rangeProductBigInt": {
@@ -20444,6 +21062,9 @@
         "kind": "function"
       },
       "rms": {
+        "kind": "function"
+      },
+      "rng": {
         "kind": "function"
       },
       "roundedBell": {

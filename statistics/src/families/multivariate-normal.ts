@@ -1,6 +1,8 @@
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
-import { type f64, type MultivariateDistribution } from './types.js';
+import { type f64, type MultivariateDistribution, type SampleWithRng } from './types.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
+import { _resolveUniformRng } from './sampling.js';
+import { normalSampleRng } from '../probability-laws/gamma-sample.js';
 
 /**
  * Lower-triangular Cholesky factor L (Σ = LLᵀ) of a symmetric positive-definite
@@ -52,6 +54,32 @@ export function multivariateNormal(
   const L = _cholesky(cov);
   let logDet = 0;
   for (let i = 0; i < k; i++) logDet += 2 * Math.log(L[i][i]);
+
+  const drawOne = (uniform: () => number): number[] => {
+    const z = new Array<number>(k);
+    for (let i = 0; i < k; i++) z[i] = normalSampleRng(uniform);
+    const out = new Array<number>(k);
+    for (let i = 0; i < k; i++) {
+      let acc = mean[i];
+      for (let j = 0; j <= i; j++) acc += L[i][j] * z[j];
+      out[i] = acc;
+    }
+    return out;
+  };
+
+  function sampleWith(rng: SampleWithRng): number[];
+  function sampleWith(rng: SampleWithRng, n: number): number[][];
+  function sampleWith(rng: SampleWithRng, n?: number): number[] | number[][] {
+    const uniform = _resolveUniformRng(rng);
+    if (n === undefined) return drawOne(uniform);
+    if (!Number.isSafeInteger(n) || n < 0) {
+      throw new RangeError(`sampleWith: count must be a non-negative integer (got ${n})`);
+    }
+    const out: number[][] = new Array(n);
+    for (let i = 0; i < n; i++) out[i] = drawOne(uniform);
+    return out;
+  }
+
   return {
     mean,
     cov,
@@ -68,5 +96,6 @@ export function multivariateNormal(
       for (let i = 0; i < k; i++) quad += z[i] * z[i];
       return Math.exp(-0.5 * (k * Math.log(2 * Math.PI) + logDet + quad));
     },
+    sampleWith,
   };
 }
