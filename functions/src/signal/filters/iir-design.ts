@@ -1,20 +1,12 @@
 /**
- * Chebyshev I/II and elliptic (Cauer) IIR filter design, plus the supporting
- * `zpk2sos`/`sosfilt`/`bilinear`/`buttord` utilities. Extends the Butterworth
- * pipeline in `./filter-design.ts` with two more analog prototypes and
- * reuses its shared zpk→transfer-function plumbing (`analogToDigital`,
- * `polyFromRoots`). Matches `scipy.signal` — every coefficient set pinned
- * against `scipy.signal.{cheby1,cheby2,ellip,bilinear,buttord}` (see
- * `functions/tests/signal/filters/iir-design.test.ts`).
+ * Classical IIR filter prototypes (`cheb1ap`, `cheb2ap`, `ellipap`), digital &
+ * analog designers (`cheby1`, `cheby2`, `ellip`), order estimators (`buttord`,
+ * `cheb1ord`, `cheb2ord`, `ellipord`), bilinear transform (TF + ZPK + prewarp),
+ * and second-order section utilities (`zpk2sos`, `sosfilt`, `sosfiltZi`, `sosfiltState`).
  *
- * The elliptic prototype (`ellipap`) follows Orfanidis, "Lecture Notes on
- * Elliptic Filter Design" (the algorithm scipy itself implements): the filter
- * degree equation is solved in closed form via the theta-function nome
- * expansion (`ellipdeg`), and the "arc Jacobi sc" root (`arcJacSc1`) via the
- * descending Landen transformation (`arcJacSn`) — no numerical optimizer is
- * needed. Reuses the repo's existing AGM-based `ellipticKScalar` and
- * `jacobiSN`/`jacobiCN`/`jacobiDN` (Phase 5 special functions, `m = k²`
- * convention, matching scipy's `ellipk`/`ellipj`).
+ * Matches `scipy.signal` and MATLAB Signal Processing Toolbox conventions.
+ *
+ * @packageDocumentation
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import {
@@ -22,17 +14,29 @@ import {
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import { mathTyped, Complex, isComplex } from '@danielsimonjr/mathts-core';
+import { lfilter, lfilterState } from './filter-design.js';
 import {
-  analogToDigital,
+  bilinearZpk,
   cDiv,
   cMul,
   cScale,
-  polyFromRoots,
+  designFromAnalogProto,
+  parseIirDesignArgs,
+  polyAddAsc,
+  polyPowAsc,
   realPolyMul as polyMul,
+  toComplexRoot,
+  trimLeadingZeros,
+  validateIirOrder,
+  zpk2sosNearest,
   type AnalogProto,
+  type BaFilter,
+  type ComplexRootInput,
   type FilterBtype,
-} from './filter-design.js';
-import { lfilter } from './filter-design.js';
+  type IirDesignOptions,
+  type IirDesignResult,
+  type ZpkFilter,
+} from './filter-transforms.js';
 import { ellipticKScalar } from '../../wasm/special/scalars.js';
 import {
   jacobiCN,
@@ -54,9 +58,40 @@ import { assertLoopOrder } from '../../shared/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 
-// --- Chebyshev Type I prototype (scipy `cheb1ap`) ---------------------------
+/** Options for order estimators (`buttord`, `cheb1ord`, `cheb2ord`, `ellipord`). */
+export interface IirOrdOptions {
+  /** When `true`, frequencies are analog angular frequencies (rad/s); default `false` (digital). */
+  analog?: boolean;
+  /** Sampling frequency of the digital system (default normalized `fs = 2`, Nyquist = 1). */
+  fs?: number;
+}
 
-function cheb1ap(N: number, rp: number): AnalogProto {
+// ---------------------------------------------------------------------------
+// Chebyshev Type I prototype (`cheb1ap`) & filter design (`cheby1`)
+// ---------------------------------------------------------------------------
+
+/**
+ * Analog lowpass Chebyshev Type I filter prototype of order `N` with `rp` dB
+ * passband ripple, matching `scipy.signal.cheb1ap(N, rp)` and MATLAB `cheb1ap`.
+ *
+ * @param N - Filter order (non-negative integer)
+ * @param rp - Passband ripple in dB (positive)
+ * @returns `{ z, p, k }` with `z = []`, `N` poles, and gain `k`
+ */
+export function cheb1ap(N: number, rp: number): ZpkFilter {
+  if (typeof N !== 'number') {
+    throw new TypeError(`cheb1ap: order N must be a non-negative integer (got ${typeof N})`);
+  }
+  if (!Number.isInteger(N) || N < 0) {
+    throw new RangeError('cheb1ap: order N must be a non-negative integer');
+  }
+  assertLoopOrder('cheb1ap', 'N', N, 1000);
+  if (typeof rp !== 'number' || !Number.isFinite(rp) || !(rp > 0)) {
+    throw new RangeError('cheb1ap: rp (passband ripple, dB) must be positive and finite');
+  }
+  if (N === 0) {
+    return { z: [], p: [], k: Math.pow(10, -rp / 20) };
+  }
   const eps = Math.sqrt(Math.pow(10, 0.1 * rp) - 1);
   const mu = (1 / N) * Math.asinh(1 / eps);
   const p: Complex[] = [];
@@ -72,25 +107,102 @@ function cheb1ap(N: number, rp: number): AnalogProto {
 }
 
 /**
- * Chebyshev Type I digital IIR filter design — equiripple in the passband, `rp`
- * dB of ripple. `Wn` is the cutoff (scalar) or `[low, high]` band edges,
- * normalized to Nyquist. Matches `scipy.signal.cheby1(N, rp, Wn, btype)`.
+ * Chebyshev Type I digital and analog IIR filter design — equiripple in the
+ * passband (`rp` dB ripple), matching `scipy.signal.cheby1` and MATLAB `cheby1`.
+ *
+ * @param N - Filter order (positive integer)
+ * @param rp - Maximum passband ripple in dB (positive)
+ * @param Wn - Critical frequency (scalar) or `[low, high]` band edges
+ * @param btypeOrOpts - Optional band type string, `'s'`, or `{ btype?, analog?, output?, fs? }`
+ * @param optsOrDomain - Optional `{ analog?, output?, fs? }` or MATLAB `'s'`/`'z'` flag
+ * @returns `{ b, a }` (default), `{ z, p, k }` (`output: 'zpk'`), or `number[][]` (`output: 'sos'`)
  */
 export function cheby1(
   N: number,
   rp: number,
   Wn: number | readonly number[],
-  btype: FilterBtype = 'low'
-): { b: number[]; a: number[] } {
-  if (!Number.isInteger(N) || N < 1) throw new Error('cheby1: order N must be a positive integer');
-  assertLoopOrder('cheby1', 'N', N, 1000);
-  if (!(rp > 0)) throw new Error('cheby1: rp (passband ripple, dB) must be positive');
-  return analogToDigital(cheb1ap(N, rp), Wn, btype);
+  btype?: FilterBtype | string,
+  opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'
+): BaFilter;
+export function cheby1(
+  N: number,
+  rp: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba' }
+): BaFilter;
+export function cheby1(
+  N: number,
+  rp: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function cheby1(
+  N: number,
+  rp: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function cheby1(
+  N: number,
+  rp: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function cheby1(
+  N: number,
+  rp: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function cheby1(
+  N: number,
+  rp: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult;
+export function cheby1(
+  N: number,
+  rp: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult {
+  validateIirOrder('cheby1', N);
+  if (typeof rp !== 'number' || !Number.isFinite(rp) || !(rp > 0)) {
+    throw new RangeError('cheby1: rp (passband ripple, dB) must be positive');
+  }
+  const resolved = parseIirDesignArgs('cheby1', btypeOrOpts, optsOrDomain);
+  return designFromAnalogProto('cheby1', cheb1ap(N, rp), Wn, resolved);
 }
 
-// --- Chebyshev Type II prototype (scipy `cheb2ap`) --------------------------
+// ---------------------------------------------------------------------------
+// Chebyshev Type II prototype (`cheb2ap`) & filter design (`cheby2`)
+// ---------------------------------------------------------------------------
 
-function cheb2ap(N: number, rs: number): AnalogProto {
+/**
+ * Analog lowpass Chebyshev Type II filter prototype of order `N` with `rs` dB
+ * stopband attenuation, matching `scipy.signal.cheb2ap(N, rs)` and MATLAB `cheb2ap`.
+ *
+ * @param N - Filter order (non-negative integer)
+ * @param rs - Stopband attenuation in dB (positive)
+ * @returns `{ z, p, k }`
+ */
+export function cheb2ap(N: number, rs: number): ZpkFilter {
+  if (typeof N !== 'number') {
+    throw new TypeError(`cheb2ap: order N must be a non-negative integer (got ${typeof N})`);
+  }
+  if (!Number.isInteger(N) || N < 0) {
+    throw new RangeError('cheb2ap: order N must be a non-negative integer');
+  }
+  assertLoopOrder('cheb2ap', 'N', N, 1000);
+  if (typeof rs !== 'number' || !Number.isFinite(rs) || !(rs > 0)) {
+    throw new RangeError('cheb2ap: rs (stopband attenuation, dB) must be positive and finite');
+  }
+  if (N === 0) return { z: [], p: [], k: 1 };
+
   const de = 1 / Math.sqrt(Math.pow(10, 0.1 * rs) - 1);
   const mu = Math.asinh(1 / de) / N;
 
@@ -119,32 +231,99 @@ function cheb2ap(N: number, rs: number): AnalogProto {
 }
 
 /**
- * Chebyshev Type II digital IIR filter design — equiripple in the stopband,
- * `rs` dB of stopband attenuation, monotone passband. `Wn` is the cutoff
- * (scalar) or `[low, high]` band edges, normalized to Nyquist. Matches
- * `scipy.signal.cheby2(N, rs, Wn, btype)`.
+ * Chebyshev Type II digital and analog IIR filter design — equiripple in the
+ * stopband (`rs` dB attenuation), monotone passband. Matches `scipy.signal.cheby2`
+ * and MATLAB `cheby2`.
+ *
+ * @param N - Filter order (positive integer)
+ * @param rs - Minimum stopband attenuation in dB (positive)
+ * @param Wn - Stopband edge frequency (scalar) or `[low, high]` band edges
+ * @param btypeOrOpts - Optional band type string, `'s'`, or `{ btype?, analog?, output?, fs? }`
+ * @param optsOrDomain - Optional `{ analog?, output?, fs? }` or MATLAB `'s'`/`'z'` flag
+ * @returns `{ b, a }` (default), `{ z, p, k }` (`output: 'zpk'`), or `number[][]` (`output: 'sos'`)
  */
 export function cheby2(
   N: number,
   rs: number,
   Wn: number | readonly number[],
-  btype: FilterBtype = 'low'
-): { b: number[]; a: number[] } {
-  if (!Number.isInteger(N) || N < 1) throw new Error('cheby2: order N must be a positive integer');
-  assertLoopOrder('cheby2', 'N', N, 1000);
-  if (!(rs > 0)) throw new Error('cheby2: rs (stopband attenuation, dB) must be positive');
-  return analogToDigital(cheb2ap(N, rs), Wn, btype);
+  btype?: FilterBtype | string,
+  opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'
+): BaFilter;
+export function cheby2(
+  N: number,
+  rs: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba' }
+): BaFilter;
+export function cheby2(
+  N: number,
+  rs: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function cheby2(
+  N: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function cheby2(
+  N: number,
+  rs: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function cheby2(
+  N: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function cheby2(
+  N: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult;
+export function cheby2(
+  N: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult {
+  validateIirOrder('cheby2', N);
+  if (typeof rs !== 'number' || !Number.isFinite(rs) || !(rs > 0)) {
+    throw new RangeError('cheby2: rs (stopband attenuation, dB) must be positive');
+  }
+  const resolved = parseIirDesignArgs('cheby2', btypeOrOpts, optsOrDomain);
+  return designFromAnalogProto('cheby2', cheb2ap(N, rs), Wn, resolved);
 }
 
-// --- Elliptic (Cauer) prototype (scipy `ellipap`) ---------------------------
-// Orfanidis eq. (49): degree equation solved via the nome q of m1 = ck1².
+// ---------------------------------------------------------------------------
+// Elliptic (Cauer) prototype (`ellipap`) & filter design (`ellip`)
+// ---------------------------------------------------------------------------
 
 const ELLIPDEG_MMAX = 7;
 
-/** Solve `N·K(m)/K'(m) = K(m1)/K'(m1)` for `m`, in closed form via nomes. */
+/** Complete elliptic integral `K(1 - m)` accurate for tiny `m` (avoids catastrophic cancellation). */
+function ellipKm1(m: number): number {
+  if (m <= 0) return Infinity;
+  if (m < 1e-12) {
+    // Asymptotic expansion K(1 - m) = 0.5 * ln(16 / m) + O(m ln(1/m)).
+    const l = Math.log(16 / m);
+    return 0.5 * l + 0.125 * m * (l - 2);
+  }
+  return ellipticKScalar(1 - m);
+}
+
+/** Solve `N * K(m)/K'(m) = K(m1)/K'(m1)` for `m` via theta-function nome expansion. */
 function ellipdeg(N: number, m1: number): number {
   const K1 = ellipticKScalar(m1);
-  const K1p = ellipticKScalar(1 - m1); // K'(m1) = K(1 − m1)
+  const K1p = ellipKm1(m1);
   const q1 = Math.exp((-Math.PI * K1p) / K1);
   const q = Math.pow(q1, 1 / N);
   let num = 0;
@@ -154,12 +333,10 @@ function ellipdeg(N: number, m1: number): number {
   return 16 * q * Math.pow(num / den, 4);
 }
 
-/** `sqrt((1-kx)(1+kx))`, real modulus (Orfanidis eq. 56 helper). */
 function complementReal(kx: number): number {
   return Math.sqrt((1 - kx) * (1 + kx));
 }
 
-/** Complex-valued analogue of `complementReal`, used inside the Landen recursion. */
 function complementComplex(kx: Complex): Complex {
   const one = new Complex(1, 0);
   return one.sub(kx).mul(one.add(kx)).sqrt();
@@ -167,14 +344,9 @@ function complementComplex(kx: Complex): Complex {
 
 const ARC_JAC_SN_MAX_ITER = 100;
 
-/**
- * Inverse Jacobi elliptic sn: solve `w = sn(z, m)` for `z`, via the descending
- * Landen transformation (Orfanidis eq. 56). `w` may be complex; `m` is a real
- * modulus parameter in `[0, 1]`.
- */
 function arcJacSn(w: Complex, m: number): Complex {
   const k = Math.sqrt(m);
-  if (k > 1) throw new Error('arcJacSn: modulus out of range');
+  if (k > 1) throw new RangeError('arcJacSn: modulus out of range');
   if (k === 1) return w.atanh();
 
   const ks: number[] = [k];
@@ -185,12 +357,13 @@ function arcJacSn(w: Complex, m: number): Complex {
     const next = (1 - kp) / (1 + kp);
     ks.push(next);
     niter++;
-    if (niter > ARC_JAC_SN_MAX_ITER)
+    if (niter > ARC_JAC_SN_MAX_ITER) {
       throw new NumericError({
         reason: 'convergence',
         fn: 'ellip',
         message: 'arcJacSn: Landen transformation did not converge',
       });
+    }
     if (next < 1e-18) {
       ks[ks.length - 1] = 0;
       break;
@@ -209,19 +382,45 @@ function arcJacSn(w: Complex, m: number): Complex {
   return cScale(cScale(wn.asin(), 2 / Math.PI), K);
 }
 
-/** Real inverse Jacobi sc with complementary modulus (Orfanidis, `w = sc(z, 1-m)`). */
 function arcJacSc1(w: number, m: number): number {
   const z = arcJacSn(new Complex(0, w), m);
-  if (Math.abs(z.re) > 1e-9)
+  if (Math.abs(z.re) > 1e-9) {
     throw new NumericError({
       reason: 'convergence',
       fn: 'ellip',
       message: 'ellip: elliptic filter design failed to converge (arcJacSc1)',
     });
+  }
   return z.im;
 }
 
-function ellipap(N: number, rp: number, rs: number): AnalogProto {
+/**
+ * Analog lowpass elliptic (Cauer) filter prototype of order `N` with `rp` dB
+ * passband ripple and `rs` dB stopband attenuation, matching `scipy.signal.ellipap`
+ * and MATLAB `ellipap`.
+ *
+ * @param N - Filter order (non-negative integer)
+ * @param rp - Passband ripple in dB (positive)
+ * @param rs - Stopband attenuation in dB (positive)
+ * @returns `{ z, p, k }`
+ */
+export function ellipap(N: number, rp: number, rs: number): ZpkFilter {
+  if (typeof N !== 'number') {
+    throw new TypeError(`ellipap: order N must be a non-negative integer (got ${typeof N})`);
+  }
+  if (!Number.isInteger(N) || N < 0) {
+    throw new RangeError('ellipap: order N must be a non-negative integer');
+  }
+  assertLoopOrder('ellipap', 'N', N, 1000);
+  if (typeof rp !== 'number' || !Number.isFinite(rp) || !(rp > 0)) {
+    throw new RangeError('ellipap: rp (passband ripple, dB) must be positive and finite');
+  }
+  if (typeof rs !== 'number' || !Number.isFinite(rs) || !(rs > 0)) {
+    throw new RangeError('ellipap: rs (stopband attenuation, dB) must be positive and finite');
+  }
+  if (N === 0) {
+    return { z: [], p: [], k: Math.pow(10, -rp / 20) };
+  }
   if (N === 1) {
     const p = -Math.sqrt(1 / (Math.pow(10, 0.1 * rp) - 1));
     return { z: [], p: [new Complex(p, 0)], k: -p };
@@ -229,7 +428,9 @@ function ellipap(N: number, rp: number, rs: number): AnalogProto {
   const epsSq = Math.pow(10, 0.1 * rp) - 1;
   const eps = Math.sqrt(epsSq);
   const ck1Sq = epsSq / (Math.pow(10, 0.1 * rs) - 1);
-  if (ck1Sq <= 0) throw new Error('ellip: cannot design a filter with the given rp/rs');
+  if (ck1Sq <= 0 || ck1Sq >= 1) {
+    throw new RangeError('ellipap: cannot design a filter with the given rp/rs (require rs > rp)');
+  }
 
   const val0 = ellipticKScalar(ck1Sq);
   const m = ellipdeg(N, ck1Sq);
@@ -289,91 +490,145 @@ function ellipap(N: number, rp: number, rs: number): AnalogProto {
 }
 
 /**
- * Elliptic (Cauer) digital IIR filter design — equiripple in both passband
- * (`rp` dB) and stopband (`rs` dB); the steepest roll-off of the four classical
- * IIR families for a given order. `Wn` is the cutoff (scalar) or `[low, high]`
- * band edges, normalized to Nyquist. Matches `scipy.signal.ellip(N, rp, rs, Wn,
- * btype)` exactly (verified against `scipy.signal` 1.17.1 — see
- * `functions/tests/signal/filters/iir-design.test.ts`); this is a full port of scipy's
- * closed-form (nome-based) elliptic design, not an approximation.
+ * Elliptic (Cauer) digital and analog IIR filter design — equiripple in both
+ * passband (`rp` dB) and stopband (`rs` dB). Matches `scipy.signal.ellip` and
+ * MATLAB `ellip`.
+ *
+ * @param N - Filter order (positive integer)
+ * @param rp - Maximum passband ripple in dB (positive)
+ * @param rs - Minimum stopband attenuation in dB (positive)
+ * @param Wn - Passband edge frequency (scalar) or `[low, high]` band edges
+ * @param btypeOrOpts - Optional band type string, `'s'`, or `{ btype?, analog?, output?, fs? }`
+ * @param optsOrDomain - Optional `{ analog?, output?, fs? }` or MATLAB `'s'`/`'z'` flag
+ * @returns `{ b, a }` (default), `{ z, p, k }` (`output: 'zpk'`), or `number[][]` (`output: 'sos'`)
  */
 export function ellip(
   N: number,
   rp: number,
   rs: number,
   Wn: number | readonly number[],
-  btype: FilterBtype = 'low'
-): { b: number[]; a: number[] } {
-  if (!Number.isInteger(N) || N < 1) throw new Error('ellip: order N must be a positive integer');
-  if (!(rp > 0)) throw new Error('ellip: rp (passband ripple, dB) must be positive');
-  if (!(rs > 0)) throw new Error('ellip: rs (stopband attenuation, dB) must be positive');
-  return analogToDigital(ellipap(N, rp, rs), Wn, btype);
+  btype?: FilterBtype | string,
+  opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'
+): BaFilter;
+export function ellip(
+  N: number,
+  rp: number,
+  rs: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba' }
+): BaFilter;
+export function ellip(
+  N: number,
+  rp: number,
+  rs: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function ellip(
+  N: number,
+  rp: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function ellip(
+  N: number,
+  rp: number,
+  rs: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function ellip(
+  N: number,
+  rp: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function ellip(
+  N: number,
+  rp: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult;
+export function ellip(
+  N: number,
+  rp: number,
+  rs: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult {
+  validateIirOrder('ellip', N);
+  if (typeof rp !== 'number' || !Number.isFinite(rp) || !(rp > 0)) {
+    throw new RangeError('ellip: rp (passband ripple, dB) must be positive');
+  }
+  if (typeof rs !== 'number' || !Number.isFinite(rs) || !(rs > 0)) {
+    throw new RangeError('ellip: rs (stopband attenuation, dB) must be positive');
+  }
+  const resolved = parseIirDesignArgs('ellip', btypeOrOpts, optsOrDomain);
+  return designFromAnalogProto('ellip', ellipap(N, rp, rs), Wn, resolved);
 }
 
-// --- bilinear(b, a, fs): analog → digital transfer-function transform -------
+// ---------------------------------------------------------------------------
+// Bilinear (Tustin) transform — TF + ZPK + MATLAB prewarping `fp`
+// ---------------------------------------------------------------------------
 
-type Poly = number[]; // ascending powers of z: poly[i] is the coefficient of z^i
-
-function polyAdd(p: Poly, q: Poly): Poly {
-  const res = new Array<number>(Math.max(p.length, q.length)).fill(0);
-  for (let i = 0; i < p.length; i++) res[i] += p[i];
-  for (let i = 0; i < q.length; i++) res[i] += q[i];
-  return res;
-}
-function polyPow(p: Poly, n: number): Poly {
-  let res: Poly = [1];
-  for (let i = 0; i < n; i++) res = polyMul(res, p);
-  return res;
-}
-function trimLeadingZeros(coeffs: number[]): number[] {
-  let i = 0;
-  while (i < coeffs.length - 1 && coeffs[i] === 0) i++;
-  return coeffs.slice(i);
+/** Options for {@link bilinear}. */
+export interface BilinearOptions {
+  /** Prewarping frequency `fp` in Hz (`0 < fp < fs / 2`), matching MATLAB `bilinear(..., fp)`. */
+  fp?: number;
 }
 
-/**
- * Analog-to-digital bilinear (Tustin) transform of a transfer function: given
- * `H(s) = b(s)/a(s)` (coefficients highest-degree-first), substitutes
- * `s = 2·fs·(z−1)/(z+1)` to produce the digital `{ b, a }` (no pre-warping is
- * done — the caller pre-warps `fs`/critical frequencies if needed). Matches
- * `scipy.signal.bilinear(b, a, fs)`.
- */
-export const bilinear = /* @__PURE__ */ mathTyped('bilinear', {
-  'any, any, number': bilinearValue,
-}) as typeof bilinearValue;
-
-function bilinearValue(
+function bilinearTf(
   bIn: Vec | VectorMatrix,
   aIn: Vec | VectorMatrix,
-  fs: number
-): { b: number[]; a: number[] } {
+  fs: number,
+  fp?: number
+): BaFilter {
+  if (!(fs > 0) || !Number.isFinite(fs)) {
+    throw new RangeError(`bilinear: fs must be positive and finite (got ${fs})`);
+  }
+  let kappa = 2 * fs;
+  if (fp !== undefined) {
+    if (typeof fp !== 'number' || !Number.isFinite(fp) || !(fp > 0 && fp < fs / 2)) {
+      throw new RangeError(`bilinear: prewarp frequency fp must satisfy 0 < fp < fs/2 (got ${fp})`);
+    }
+    kappa = (2 * Math.PI * fp) / Math.tan((Math.PI * fp) / fs);
+  }
   const bTrim = trimLeadingZeros(
     numberVector('bilinear', matrixVector(bIn) ? vectorMatrixEntries('bilinear', bIn) : bIn)
   );
   const aTrim = trimLeadingZeros(
     numberVector('bilinear', matrixVector(aIn) ? vectorMatrixEntries('bilinear', aIn) : aIn)
   );
+  if (aTrim.length === 0 || aTrim[0] === 0) {
+    throw new RangeError('bilinear: denominator a must be non-empty with non-zero leading term');
+  }
   const Q = bTrim.length - 1;
   const P = aTrim.length - 1;
   const N = Math.max(P, Q);
-  const kappa = 2 * fs;
-  const zp1: Poly = [1, 1]; // (z + 1)
-  const zm1: Poly = [-kappa, kappa]; // kappa·(z − 1)
+  const zp1 = [1, 1]; // (z + 1)
+  const zm1 = [-kappa, kappa]; // kappa * (z - 1)
 
-  let numerator: Poly = [0];
+  let numerator: number[] = [0];
   for (let q = 0; q <= Q; q++) {
     const bq = bTrim[Q - q];
-    numerator = polyAdd(
+    numerator = polyAddAsc(
       numerator,
-      polyMul(polyPow(zp1, N - q), polyPow(zm1, q)).map((v) => v * bq)
+      polyMul(polyPowAsc(zp1, N - q), polyPowAsc(zm1, q)).map((v) => v * bq)
     );
   }
-  let denominator: Poly = [0];
+  let denominator: number[] = [0];
   for (let p = 0; p <= P; p++) {
     const ap = aTrim[P - p];
-    denominator = polyAdd(
+    denominator = polyAddAsc(
       denominator,
-      polyMul(polyPow(zp1, N - p), polyPow(zm1, p)).map((v) => v * ap)
+      polyMul(polyPowAsc(zp1, N - p), polyPowAsc(zm1, p)).map((v) => v * ap)
     );
   }
   const bDesc = numerator.slice().reverse();
@@ -382,21 +637,137 @@ function bilinearValue(
   return { b: bDesc.map((v) => v / a0), a: aDesc.map((v) => v / a0) };
 }
 
-// --- buttord(wp, ws, gpass, gstop): minimum Butterworth order ---------------
+function isComplexRootArray(x: unknown): boolean {
+  if (!Array.isArray(x)) return false;
+  return x.some((v) => isComplex(v) || (typeof v === 'object' && v !== null && 're' in v));
+}
+
+function isZpkProtoObj(
+  x: unknown
+): x is { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number } {
+  return (
+    typeof x === 'object' && x !== null && !Array.isArray(x) && 'z' in x && 'p' in x && 'k' in x
+  );
+}
+
+function bilinearDispatch(
+  arg1: unknown,
+  arg2: unknown,
+  arg3?: unknown,
+  arg4?: unknown,
+  arg5?: unknown
+): BaFilter | ZpkFilter {
+  // Form 1: bilinear({ z, p, k }, fs, fp?)
+  if (isZpkProtoObj(arg1)) {
+    const fs = arg2 as number;
+    const fp =
+      typeof arg3 === 'object' && arg3 !== null && 'fp' in arg3
+        ? (arg3 as BilinearOptions).fp
+        : (arg3 as number | undefined);
+    return bilinearZpk(
+      arg1.z.map((v) => toComplexRoot(v, 'bilinear')),
+      arg1.p.map((v) => toComplexRoot(v, 'bilinear')),
+      arg1.k,
+      fs,
+      fp
+    );
+  }
+  // Form 2: bilinear(z, p, k, fs, fp) (5 args)
+  if (arg5 !== undefined) {
+    const z = (arg1 as readonly ComplexRootInput[]).map((v) => toComplexRoot(v, 'bilinear'));
+    const p = (arg2 as readonly ComplexRootInput[]).map((v) => toComplexRoot(v, 'bilinear'));
+    return bilinearZpk(z, p, arg3 as number, arg4 as number, arg5 as number);
+  }
+  // Form 3: 4 args
+  if (arg4 !== undefined) {
+    // bilinear(b, a, fs, { fp })
+    if (typeof arg4 === 'object' && arg4 !== null && 'fp' in arg4) {
+      return bilinearTf(
+        arg1 as Vec | VectorMatrix,
+        arg2 as Vec | VectorMatrix,
+        arg3 as number,
+        (arg4 as BilinearOptions).fp
+      );
+    }
+    // bilinear(z, p, k, fs) when z is empty or roots are Complex / { re, im }
+    if (
+      (Array.isArray(arg1) && arg1.length === 0) ||
+      isComplexRootArray(arg1) ||
+      isComplexRootArray(arg2)
+    ) {
+      const z = (arg1 as readonly ComplexRootInput[]).map((v) => toComplexRoot(v, 'bilinear'));
+      const p = (arg2 as readonly ComplexRootInput[]).map((v) => toComplexRoot(v, 'bilinear'));
+      return bilinearZpk(z, p, arg3 as number, arg4 as number);
+    }
+    // Otherwise MATLAB prewarped TF form: bilinear(b, a, fs, fp)
+    return bilinearTf(
+      arg1 as Vec | VectorMatrix,
+      arg2 as Vec | VectorMatrix,
+      arg3 as number,
+      arg4 as number
+    );
+  }
+  // Form 4: bilinear(b, a, fs) (3 args, classic SciPy/MathTS)
+  return bilinearTf(arg1 as Vec | VectorMatrix, arg2 as Vec | VectorMatrix, arg3 as number);
+}
 
 /**
- * Band-stop order objective (`scipy.signal.band_stop_obj`, `type='butter'`):
- * the non-integer Butterworth order when passband edge `ind` is moved to `wp`,
- * with the other passband/stopband edges held fixed. Minimized over each
- * passband edge to find the order-minimizing bandstop geometry.
+ * Analog-to-digital bilinear (Tustin) transform, matching `scipy.signal.bilinear`,
+ * `scipy.signal.bilinear_zpk`, and MATLAB `bilinear`.
+ *
+ * Supported call forms:
+ * - `bilinear(b, a, fs)` — transfer function transform (`s = 2 fs (z - 1) / (z + 1)`)
+ * - `bilinear(b, a, fs, fp)` or `bilinear(b, a, fs, { fp })` — with MATLAB frequency prewarping at `fp` Hz
+ * - `bilinear({ z, p, k }, fs, fp?)` — zero-pole-gain form with optional prewarping
+ * - `bilinear(z, p, k, fs, fp?)` — positional ZPK form (5 args, or 4 args with empty/complex roots)
  */
-function bandStopObj(
+export const bilinear = /* @__PURE__ */ mathTyped('bilinear', {
+  'Object, number': bilinearDispatch,
+  'Object, number, number | Object': bilinearDispatch,
+  'any, any, number': bilinearDispatch,
+  'any, any, number, number | Object': bilinearDispatch,
+  'any, any, number, number, number': bilinearDispatch,
+}) as {
+  (
+    b: Vec | VectorMatrix,
+    a: Vec | VectorMatrix,
+    fs: number,
+    fpOrOpts?: number | BilinearOptions
+  ): BaFilter;
+  (
+    proto: { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number },
+    fs: number,
+    fpOrOpts?: number | BilinearOptions
+  ): ZpkFilter;
+  (
+    z: readonly ComplexRootInput[],
+    p: readonly ComplexRootInput[],
+    k: number,
+    fs: number,
+    fp: number
+  ): ZpkFilter;
+  (
+    z: readonly ComplexRootInput[],
+    p: readonly ComplexRootInput[],
+    k: number,
+    fs: number
+  ): ZpkFilter;
+};
+
+// ---------------------------------------------------------------------------
+// Minimum-order estimators: `buttord`, `cheb1ord`, `cheb2ord`, `ellipord`
+// ---------------------------------------------------------------------------
+
+type OrdFamily = 'butter' | 'cheby1' | 'cheby2' | 'ellip';
+
+function bandStopObjective(
   wp: number,
   ind: number,
   passb: readonly [number, number],
   stopb: readonly [number, number],
   gpass: number,
-  gstop: number
+  gstop: number,
+  family: OrdFamily
 ): number {
   const passbC: [number, number] = [passb[0], passb[1]];
   passbC[ind] = wp;
@@ -405,14 +776,23 @@ function bandStopObj(
   const nat = Math.min(Math.abs(nat0), Math.abs(nat1));
   const GSTOP = Math.pow(10, 0.1 * Math.abs(gstop));
   const GPASS = Math.pow(10, 0.1 * Math.abs(gpass));
-  return Math.log10((GSTOP - 1.0) / (GPASS - 1.0)) / (2 * Math.log10(nat));
+  if (family === 'butter') {
+    return Math.log10((GSTOP - 1.0) / (GPASS - 1.0)) / (2 * Math.log10(nat));
+  }
+  if (family === 'cheby1' || family === 'cheby2') {
+    return Math.acosh(Math.sqrt((GSTOP - 1.0) / (GPASS - 1.0))) / Math.acosh(nat);
+  }
+  // Elliptic band-stop objective: K(k^2) * K'(k1^2) / (K'(k^2) * K(k1^2)).
+  const k = 1 / nat;
+  const k1 = Math.sqrt((GPASS - 1.0) / (GSTOP - 1.0));
+  const kSq = k * k;
+  const k1Sq = k1 * k1;
+  return (ellipticKScalar(kSq) * ellipKm1(k1Sq)) / (ellipKm1(kSq) * ellipticKScalar(k1Sq));
 }
 
 /**
- * Bounded scalar minimizer — a faithful port of scipy's
- * `optimize.fminbound` / `_minimize_scalar_bounded` (Brent's method with
- * golden-section fallback, `xatol = 1e-5`, `maxiter = 500`). Reproduced exactly
- * so `buttord`'s bandstop passband-edge optimization matches scipy bit-for-bit.
+ * Bounded scalar minimizer (Brent's method with golden-section fallback,
+ * `xatol = 1e-5`, `maxfun = 500`), matching `scipy.optimize.fminbound`.
  */
 function fminbound(f: (x: number) => number, x1: number, x2: number): number {
   const xatol = 1e-5;
@@ -501,56 +881,88 @@ function fminbound(f: (x: number) => number, x1: number, x2: number): number {
   return xf;
 }
 
-/**
- * Minimum Butterworth filter order and the corresponding natural frequency
- * `Wn` (the "3 dB" frequency) meeting a passband/stopband spec, for a digital
- * lowpass, highpass, bandpass, or bandstop filter. Frequencies are normalized
- * to Nyquist (`0..1`); `gpass`/`gstop` are in dB. For lowpass/highpass, `wp`
- * and `ws` are scalars and `Wn` is a scalar; for bandpass/bandstop, `wp` and
- * `ws` are `[low, high]` pairs and `Wn` is the `[low, high]` natural-frequency
- * array. Matches `scipy.signal.buttord(wp, ws, gpass, gstop)`.
- *
- * Filter type follows scipy: scalar `wp < ws` → lowpass, `wp > ws` → highpass;
- * array with `wp[0] > ws[0]` (passband inside stopband) → bandpass, `wp[0] <
- * ws[0]` (stopband inside passband) → bandstop.
- */
-export function buttord(
-  wp: number,
-  ws: number,
-  gpass: number,
-  gstop: number
-): { N: number; Wn: number };
-export function buttord(
-  wp: readonly [number, number],
-  ws: readonly [number, number],
-  gpass: number,
-  gstop: number
-): { N: number; Wn: [number, number] };
-/**
- * Implementation of the `buttord` overloads.
- *
- * @throws Error if `wp` and `ws` are not both scalars or both `[low, high]` pairs.
- */
-export function buttord(
+function parseOrdOptions(
+  fn: string,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fsArg?: number
+): { analog: boolean; fs?: number } {
+  let analog = false;
+  let fs = fsArg;
+  if (typeof analogOrOpts === 'boolean') {
+    analog = analogOrOpts;
+  } else if (typeof analogOrOpts === 'object' && analogOrOpts !== null) {
+    if (analogOrOpts.analog !== undefined) analog = analogOrOpts.analog;
+    if (analogOrOpts.fs !== undefined) fs = analogOrOpts.fs;
+  } else if (analogOrOpts !== undefined) {
+    throw new TypeError(`${fn}: expected boolean or options object (got ${typeof analogOrOpts})`);
+  }
+  if (analog && fs !== undefined) {
+    throw new RangeError(`${fn}: fs cannot be specified for an analog filter`);
+  }
+  if (fs !== undefined && (typeof fs !== 'number' || !Number.isFinite(fs) || !(fs > 0))) {
+    throw new RangeError(`${fn}: fs must be a positive finite number (got ${fs})`);
+  }
+  return { analog, fs };
+}
+
+function computeFilterOrder(
+  fn: string,
+  family: OrdFamily,
   wp: number | readonly [number, number],
   ws: number | readonly [number, number],
   gpass: number,
-  gstop: number
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fsArg?: number
 ): { N: number; Wn: number | [number, number] } {
-  const wpArr = typeof wp === 'number' ? [wp] : [wp[0], wp[1]];
-  const wsArr = typeof ws === 'number' ? [ws] : [ws[0], ws[1]];
-  if (wpArr.length !== wsArr.length)
-    throw new Error('buttord: wp and ws must both be scalars or both be [low, high] pairs');
-  for (const v of [...wpArr, ...wsArr])
-    if (!(v > 0 && v < 1)) throw new Error('buttord: all edge frequencies must satisfy 0 < f < 1');
+  const { analog, fs } = parseOrdOptions(fn, analogOrOpts, fsArg);
+  if (typeof gpass !== 'number' || !Number.isFinite(gpass) || !(gpass > 0)) {
+    throw new RangeError(`${fn}: gpass must be a positive finite number`);
+  }
+  if (typeof gstop !== 'number' || !Number.isFinite(gstop) || !(gstop > gpass)) {
+    throw new RangeError(`${fn}: gstop must be a finite number greater than gpass`);
+  }
 
-  // filter_type: 1 low, 2 high, 3 stop, 4 pass (scipy _validate_wp_ws)
+  const readEdge = (val: unknown, label: string): number[] => {
+    if (typeof val === 'number') return [val];
+    if (
+      Array.isArray(val) &&
+      val.length === 2 &&
+      typeof val[0] === 'number' &&
+      typeof val[1] === 'number'
+    ) {
+      return [val[0], val[1]];
+    }
+    throw new TypeError(`${fn}: ${label} must be a number or a [low, high] numeric pair`);
+  };
+
+  let wpArr = readEdge(wp, 'wp');
+  let wsArr = readEdge(ws, 'ws');
+  if (wpArr.length !== wsArr.length) {
+    throw new RangeError(`${fn}: wp and ws must both be scalars or both be [low, high] pairs`);
+  }
+  if (!analog && fs !== undefined) {
+    wpArr = wpArr.map((v) => (2 * v) / fs);
+    wsArr = wsArr.map((v) => (2 * v) / fs);
+  }
+  for (const v of [...wpArr, ...wsArr]) {
+    if (!Number.isFinite(v)) throw new RangeError(`${fn}: edge frequencies must be finite`);
+    if (analog) {
+      if (!(v > 0)) throw new RangeError(`${fn}: analog edge frequencies must be positive`);
+    } else if (!(v > 0 && v < 1)) {
+      throw new RangeError(`${fn}: all edge frequencies must satisfy 0 < f < 1`);
+    }
+  }
+  if (wpArr.length === 2 && (!(wpArr[0] < wpArr[1]) || !(wsArr[0] < wsArr[1]))) {
+    throw new RangeError(`${fn}: band-edge pairs must satisfy f[0] < f[1]`);
+  }
+
+  // filter_type: 1 low, 2 high, 3 stop, 4 pass
   let filterType = 2 * (wpArr.length - 1) + 1;
   if (wpArr[0] >= wsArr[0]) filterType += 1;
 
-  // Pre-warp to analog frequencies.
-  const passb = wpArr.map((f) => Math.tan((Math.PI * f) / 2));
-  const stopb = wsArr.map((f) => Math.tan((Math.PI * f) / 2));
+  const passb = analog ? wpArr.slice() : wpArr.map((f) => Math.tan((Math.PI * f) / 2));
+  const stopb = analog ? wsArr.slice() : wsArr.map((f) => Math.tan((Math.PI * f) / 2));
 
   const GSTOP = Math.pow(10, 0.1 * Math.abs(gstop));
   const GPASS = Math.pow(10, 0.1 * Math.abs(gpass));
@@ -561,16 +973,15 @@ export function buttord(
   } else if (filterType === 2) {
     nat = passb[0] / stopb[0];
   } else if (filterType === 3) {
-    // Bandstop: optimize each passband edge to minimize the order.
     const sb: [number, number] = [stopb[0], stopb[1]];
     const pb0: [number, number] = [passb[0], passb[1]];
     const wp0 = fminbound(
-      (v) => bandStopObj(v, 0, pb0, sb, gpass, gstop),
+      (v) => bandStopObjective(v, 0, pb0, sb, gpass, gstop, family),
       passb[0],
       stopb[0] - 1e-12
     );
     const wp1 = fminbound(
-      (v) => bandStopObj(v, 1, pb0, sb, gpass, gstop),
+      (v) => bandStopObjective(v, 1, pb0, sb, gpass, gstop, family),
       stopb[1] + 1e-12,
       passb[1]
     );
@@ -580,152 +991,304 @@ export function buttord(
     const nat1 = (stopb[1] * (passb[0] - passb[1])) / (stopb[1] * stopb[1] - passb[0] * passb[1]);
     nat = Math.min(Math.abs(nat0), Math.abs(nat1));
   } else {
-    // Bandpass.
     const nat0 = (stopb[0] * stopb[0] - passb[0] * passb[1]) / (stopb[0] * (passb[0] - passb[1]));
     const nat1 = (stopb[1] * stopb[1] - passb[0] * passb[1]) / (stopb[1] * (passb[0] - passb[1]));
     nat = Math.min(Math.abs(nat0), Math.abs(nat1));
   }
 
-  const N = Math.ceil(Math.log10((GSTOP - 1.0) / (GPASS - 1.0)) / (2 * Math.log10(nat)));
-  const W0 = Math.pow(GPASS - 1.0, -1.0 / (2.0 * N));
+  const toOut = (w: number): number => {
+    const base = analog ? w : (Math.atan(w) * 2.0) / Math.PI;
+    return !analog && fs !== undefined ? (base * fs) / 2 : base;
+  };
 
-  const toDigital = (WN: number): number => (Math.atan(WN) * 2.0) / Math.PI;
-
-  if (filterType === 1) return { N, Wn: toDigital(W0 * passb[0]) };
-  if (filterType === 2) return { N, Wn: toDigital(passb[0] / W0) };
-  if (filterType === 3) {
-    const discr = Math.sqrt(Math.pow(passb[1] - passb[0], 2) + 4 * W0 * W0 * passb[0] * passb[1]);
-    const wn0 = (passb[1] - passb[0] + discr) / (2 * W0);
-    const wn1 = (passb[1] - passb[0] - discr) / (2 * W0);
-    const sorted = [Math.abs(wn0), Math.abs(wn1)].sort((x, y) => x - y);
-    return { N, Wn: [toDigital(sorted[0]), toDigital(sorted[1])] };
-  }
-  // Bandpass.
-  const w0s = [-W0, W0].map(
-    (s) =>
-      -s * ((passb[1] - passb[0]) / 2.0) +
-      Math.sqrt(((s * s) / 4.0) * Math.pow(passb[1] - passb[0], 2) + passb[0] * passb[1])
-  );
-  const sorted = w0s.map(Math.abs).sort((x, y) => x - y);
-  return { N, Wn: [toDigital(sorted[0]), toDigital(sorted[1])] };
-}
-
-// --- zpk2sos / sosfilt -------------------------------------------------------
-
-type ZpkRoot = number | Complex;
-
-function toComplex(x: ZpkRoot): Complex {
-  // `isComplex` reads the brand, so a root of a second copy of core keeps its parts (#1033).
-  if (isComplex(x)) return x;
-  // Plain `{ re, im }` objects (not Complex instances) are accepted too (#1595).
-  if (typeof x === 'object' && x !== null && typeof (x as { re?: unknown }).re === 'number') {
-    const parts = x as { re: number; im?: number };
-    return new Complex(parts.re, typeof parts.im === 'number' ? parts.im : 0);
-  }
-  if (typeof x !== 'number') {
-    throw new TypeError(
-      `zpk2sos: roots must be numbers, Complex instances or { re, im } objects (got ${typeof x})`
-    );
-  }
-  return new Complex(x, 0);
-}
-
-/**
- * Split a conjugate-symmetric root list into groups of 2 (a complex-conjugate
- * pair, or two real roots) with at most one group of 1 (a lone real root, when
- * the count is odd) — the grouping `zpk2sos` pairs zeros against poles with.
- */
-function groupConjugatePairs(rootsIn: readonly ZpkRoot[]): Complex[][] {
-  const roots = rootsIn.map(toComplex);
-  const n = roots.length;
-  const used = new Array<boolean>(n).fill(false);
-  const groups: Complex[][] = [];
-  const tol = 1e-6;
-  for (let i = 0; i < n; i++) {
-    if (used[i] || Math.abs(roots[i].im) <= tol) continue;
-    const mag = Math.max(1, Math.abs(roots[i].re), Math.abs(roots[i].im));
-    let match = -1;
-    for (let j = i + 1; j < n; j++) {
-      if (used[j]) continue;
-      if (
-        Math.abs(roots[j].re - roots[i].re) < tol * mag &&
-        Math.abs(roots[j].im + roots[i].im) < tol * mag
-      ) {
-        match = j;
-        break;
-      }
+  if (family === 'butter') {
+    const N = Math.ceil(Math.log10((GSTOP - 1.0) / (GPASS - 1.0)) / (2 * Math.log10(nat)));
+    const W0 = Math.pow(GPASS - 1.0, -1.0 / (2.0 * N));
+    if (filterType === 1) return { N, Wn: toOut(W0 * passb[0]) };
+    if (filterType === 2) return { N, Wn: toOut(passb[0] / W0) };
+    if (filterType === 3) {
+      const discr = Math.sqrt(Math.pow(passb[1] - passb[0], 2) + 4 * W0 * W0 * passb[0] * passb[1]);
+      const wn0 = (passb[1] - passb[0] + discr) / (2 * W0);
+      const wn1 = (passb[1] - passb[0] - discr) / (2 * W0);
+      const sorted = [Math.abs(wn0), Math.abs(wn1)].sort((x, y) => x - y);
+      return { N, Wn: [toOut(sorted[0]), toOut(sorted[1])] };
     }
-    if (match === -1)
-      throw new Error(
-        'zpk2sos: complex root has no matching conjugate (input must have real coefficients)'
-      );
-    used[i] = true;
-    used[match] = true;
-    groups.push([roots[i], roots[match]]);
+    const w0s = [-W0, W0].map(
+      (s) =>
+        -s * ((passb[1] - passb[0]) / 2.0) +
+        Math.sqrt(((s * s) / 4.0) * Math.pow(passb[1] - passb[0], 2) + passb[0] * passb[1])
+    );
+    const sorted = w0s.map(Math.abs).sort((x, y) => x - y);
+    return { N, Wn: [toOut(sorted[0]), toOut(sorted[1])] };
   }
-  const reals: Complex[] = [];
-  for (let i = 0; i < n; i++) if (!used[i]) reals.push(new Complex(roots[i].re, 0));
-  for (let i = 0; i + 1 < reals.length; i += 2) groups.push([reals[i], reals[i + 1]]);
-  if (reals.length % 2 === 1) groups.push([reals[reals.length - 1]]);
-  return groups;
-}
 
-/** Monic quadratic (or linear, padded with a trailing 0) coefficients from 1-2 roots. */
-function quadraticFromRoots(roots: Complex[]): [number, number, number] {
-  const poly = polyFromRoots(roots);
-  return poly.length === 2 ? [poly[0], poly[1], 0] : [poly[0], poly[1], poly[2]];
+  if (family === 'cheby1') {
+    const N = Math.ceil(Math.acosh(Math.sqrt((GSTOP - 1.0) / (GPASS - 1.0))) / Math.acosh(nat));
+    if (passb.length === 1) return { N, Wn: toOut(passb[0]) };
+    return { N, Wn: [toOut(passb[0]), toOut(passb[1])] };
+  }
+
+  if (family === 'cheby2') {
+    const vPassStop = Math.acosh(Math.sqrt((GSTOP - 1.0) / (GPASS - 1.0)));
+    const N = Math.ceil(vPassStop / Math.acosh(nat));
+    const newFreq = 1.0 / Math.cosh(vPassStop / N);
+    if (filterType === 1) return { N, Wn: toOut(passb[0] / newFreq) };
+    if (filterType === 2) return { N, Wn: toOut(passb[0] * newFreq) };
+    if (filterType === 3) {
+      const nat0 =
+        (newFreq / 2.0) * (passb[0] - passb[1]) +
+        Math.sqrt(
+          (newFreq * newFreq * Math.pow(passb[1] - passb[0], 2)) / 4.0 + passb[1] * passb[0]
+        );
+      const nat1 = (passb[1] * passb[0]) / nat0;
+      const sorted = [Math.abs(nat0), Math.abs(nat1)].sort((x, y) => x - y);
+      return { N, Wn: [toOut(sorted[0]), toOut(sorted[1])] };
+    }
+    const nat0 =
+      (1.0 / (2.0 * newFreq)) * (passb[0] - passb[1]) +
+      Math.sqrt(Math.pow(passb[1] - passb[0], 2) / (4.0 * newFreq * newFreq) + passb[1] * passb[0]);
+    const nat1 = (passb[0] * passb[1]) / nat0;
+    const sorted = [Math.abs(nat0), Math.abs(nat1)].sort((x, y) => x - y);
+    return { N, Wn: [toOut(sorted[0]), toOut(sorted[1])] };
+  }
+
+  // Elliptic (`ellipord`)
+  const k = 1 / nat;
+  const k1 = Math.sqrt((GPASS - 1.0) / (GSTOP - 1.0));
+  const kSq = k * k;
+  const k1Sq = k1 * k1;
+  const N = Math.ceil(
+    (ellipticKScalar(kSq) * ellipKm1(k1Sq)) / (ellipKm1(kSq) * ellipticKScalar(k1Sq))
+  );
+  if (passb.length === 1) return { N, Wn: toOut(passb[0]) };
+  return { N, Wn: [toOut(passb[0]), toOut(passb[1])] };
 }
 
 /**
- * Group zeros/poles/gain into cascaded second-order sections:
- * `[[b0,b1,b2,a0,a1,a2], …]`, each a monic-denominator biquad (`a0 = 1`) with
- * the overall gain folded into the first section's numerator. `z` is
- * zero-padded (roots at the origin) if shorter than `p`. Matches
- * `scipy.signal.zpk2sos` in effect (the two decompositions can differ in
- * pairing order, but the resulting cascaded transfer function is identical).
+ * Minimum Butterworth filter order and natural frequency `Wn` meeting a
+ * passband/stopband specification, matching `scipy.signal.buttord` and MATLAB `buttord`.
+ */
+export function buttord(
+  wp: number,
+  ws: number,
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number };
+export function buttord(
+  wp: readonly [number, number],
+  ws: readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: [number, number] };
+export function buttord(
+  wp: number | readonly [number, number],
+  ws: number | readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number | [number, number] } {
+  return computeFilterOrder('buttord', 'butter', wp, ws, gpass, gstop, analogOrOpts, fs);
+}
+
+/**
+ * Minimum Chebyshev Type I filter order and natural frequency `Wn` meeting a
+ * passband/stopband specification, matching `scipy.signal.cheb1ord` and MATLAB `cheb1ord`.
+ */
+export function cheb1ord(
+  wp: number,
+  ws: number,
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number };
+export function cheb1ord(
+  wp: readonly [number, number],
+  ws: readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: [number, number] };
+export function cheb1ord(
+  wp: number | readonly [number, number],
+  ws: number | readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number | [number, number] } {
+  return computeFilterOrder('cheb1ord', 'cheby1', wp, ws, gpass, gstop, analogOrOpts, fs);
+}
+
+/**
+ * Minimum Chebyshev Type II filter order and natural frequency `Wn` meeting a
+ * passband/stopband specification, matching `scipy.signal.cheb2ord` and MATLAB `cheb2ord`.
+ */
+export function cheb2ord(
+  wp: number,
+  ws: number,
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number };
+export function cheb2ord(
+  wp: readonly [number, number],
+  ws: readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: [number, number] };
+export function cheb2ord(
+  wp: number | readonly [number, number],
+  ws: number | readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number | [number, number] } {
+  return computeFilterOrder('cheb2ord', 'cheby2', wp, ws, gpass, gstop, analogOrOpts, fs);
+}
+
+/**
+ * Minimum elliptic (Cauer) filter order and natural frequency `Wn` meeting a
+ * passband/stopband specification, matching `scipy.signal.ellipord` and MATLAB `ellipord`.
+ */
+export function ellipord(
+  wp: number,
+  ws: number,
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number };
+export function ellipord(
+  wp: readonly [number, number],
+  ws: readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: [number, number] };
+export function ellipord(
+  wp: number | readonly [number, number],
+  ws: number | readonly [number, number],
+  gpass: number,
+  gstop: number,
+  analogOrOpts?: boolean | IirOrdOptions,
+  fs?: number
+): { N: number; Wn: number | [number, number] } {
+  return computeFilterOrder('ellipord', 'ellip', wp, ws, gpass, gstop, analogOrOpts, fs);
+}
+
+// ---------------------------------------------------------------------------
+// `zpk2sos`, `sosfilt`, and stateful SOS helpers (`sosfiltZi`, `sosfiltState`)
+// ---------------------------------------------------------------------------
+
+/**
+ * Group zeros, poles, and gain into cascaded second-order sections
+ * `[[b0, b1, b2, 1, a1, a2], ...]`, matching `scipy.signal.zpk2sos` nearest-pole
+ * pairing.
  */
 export const zpk2sos = /* @__PURE__ */ mathTyped('zpk2sos', {
   'any, any, number': zpk2sosValue,
 }) as typeof zpk2sosArray &
-  ((z: VectorMatrix, p: readonly ZpkRoot[] | VectorMatrix, k: number) => OutputMatrix) &
-  ((z: readonly ZpkRoot[], p: VectorMatrix, k: number) => OutputMatrix) &
+  ((z: VectorMatrix, p: readonly ComplexRootInput[] | VectorMatrix, k: number) => OutputMatrix) &
+  ((z: readonly ComplexRootInput[], p: VectorMatrix, k: number) => OutputMatrix) &
   typeof zpk2sosValue;
 
 function zpk2sosValue(
-  z: readonly ZpkRoot[] | VectorMatrix,
-  p: readonly ZpkRoot[] | VectorMatrix,
+  z: readonly ComplexRootInput[] | VectorMatrix,
+  p: readonly ComplexRootInput[] | VectorMatrix,
   k: number
 ) {
-  const zeros = matrixVector(z) ? (vectorMatrixEntries('zpk2sos', z) as ZpkRoot[]) : z;
-  const poles = matrixVector(p) ? (vectorMatrixEntries('zpk2sos', p) as ZpkRoot[]) : p;
+  const zeros = matrixVector(z) ? (vectorMatrixEntries('zpk2sos', z) as ComplexRootInput[]) : z;
+  const poles = matrixVector(p) ? (vectorMatrixEntries('zpk2sos', p) as ComplexRootInput[]) : p;
   const sections = zpk2sosArray(zeros, poles, k);
   const container = matrixVector(z) ? z : matrixVector(p) ? p : undefined;
   return container ? matrixResult(container, sections, [sections.length, 6]) : sections;
 }
 
-function zpk2sosArray(z: readonly ZpkRoot[], p: readonly ZpkRoot[], k: number): number[][] {
-  if (z.length > p.length)
-    throw new Error('zpk2sos: more zeros than poles (improper transfer function)');
-  const zPadded: ZpkRoot[] = z.slice();
-  while (zPadded.length < p.length) zPadded.push(0);
-
-  const zGroups = groupConjugatePairs(zPadded);
-  const pGroups = groupConjugatePairs(p);
-  if (zGroups.length !== pGroups.length)
-    throw new Error('zpk2sos: zero/pole group-count mismatch (roots must be conjugate-symmetric)');
-
-  const sos: number[][] = [];
-  for (let i = 0; i < pGroups.length; i++) {
-    const [b0, b1, b2] = quadraticFromRoots(zGroups[i]);
-    const [a0, a1, a2] = quadraticFromRoots(pGroups[i]);
-    const gain = i === 0 ? k : 1;
-    sos.push([b0 * gain, b1 * gain, b2 * gain, a0, a1, a2]);
-  }
-  return sos;
+function zpk2sosArray(
+  z: readonly ComplexRootInput[],
+  p: readonly ComplexRootInput[],
+  k: number
+): number[][] {
+  return zpk2sosNearest(z, p, k, false);
 }
 
 /**
- * Apply a cascade of second-order sections (`[[b0,b1,b2,a0,a1,a2], …]`, as
+ * Steady-state initial conditions for cascaded second-order sections (`scipy.signal.sosfilt_zi`),
+ * returning an `nSections x 2` matrix of delay states so a constant unit step has no transient.
+ */
+export function sosfiltZi(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): number[][] {
+  const sos: readonly (readonly number[])[] = nativeMatrixRows(sosInput);
+  const zi: number[][] = [];
+  let scale = 1;
+  for (const section of sos) {
+    if (section.length !== 6) {
+      throw new RangeError('sosfiltZi: each section must have 6 coefficients [b0,b1,b2,a0,a1,a2]');
+    }
+    const [b0, b1, b2, a0, a1, a2] = section;
+    if (a0 === 0) throw new RangeError('sosfiltZi: a0 must be non-zero');
+    const bn0 = b0 / a0;
+    const bn1 = b1 / a0;
+    const bn2 = b2 / a0;
+    const an1 = a1 / a0;
+    const an2 = a2 / a0;
+    // Closed-form 2x2 solve of (I - A^T) z = B for direct-form II transposed biquad:
+    // z[0] = (bn1 + bn2 - (an1 + an2) * bn0) / (1 + an1 + an2)
+    // z[1] = bn2 - an2 * (bn0 + z[0])
+    const denom = 1 + an1 + an2;
+    if (Math.abs(denom) < 1e-14) {
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'sosfiltZi',
+        message: 'sosfiltZi: section has a pole at z=1; steady-state zi is undefined',
+      });
+    }
+    const z0 = (bn1 + bn2 - (an1 + an2) * bn0) / denom;
+    const z1 = bn2 - an2 * (bn0 + z0);
+    zi.push([scale * z0, scale * z1]);
+    // DC gain of this section propagates the steady-state input level to the next section.
+    scale *= (bn0 + bn1 + bn2) / denom;
+  }
+  return zi;
+}
+
+/**
+ * Stateful cascaded second-order section filter returning `{ y, zf }`.
+ */
+export function sosfiltState(
+  sos: readonly (readonly number[])[],
+  x: number[],
+  zi?: readonly (readonly number[])[]
+): { y: number[]; zf: number[][] } {
+  let y = x.slice();
+  const zf: number[][] = [];
+  for (let s = 0; s < sos.length; s++) {
+    const section = sos[s];
+    if (section.length !== 6) {
+      throw new RangeError('sosfilt: each section must have 6 coefficients [b0,b1,b2,a0,a1,a2]');
+    }
+    const [b0, b1, b2, a0, a1, a2] = section;
+    const secZi = zi ? [zi[s][0], zi[s][1]] : undefined;
+    const res = lfilterState([b0, b1, b2], [a0, a1, a2], y, secZi);
+    y = res.y;
+    zf.push(res.zf);
+  }
+  return { y, zf };
+}
+
+/**
+ * Apply a cascade of second-order sections (`[[b0,b1,b2,a0,a1,a2], ...]`, as
  * produced by `zpk2sos`) to `x`, each biquad in direct-form-II transposed.
  * Matches `scipy.signal.sosfilt(sos, x)`.
  */
@@ -754,10 +1317,13 @@ function sosfiltArray(
   const sos: readonly (readonly number[])[] = nativeMatrixRows(sosInput);
   let y = numberVector('sosfilt', x);
   for (const section of sos) {
-    if (section.length !== 6)
-      throw new Error('sosfilt: each section must have 6 coefficients [b0,b1,b2,a0,a1,a2]');
+    if (section.length !== 6) {
+      throw new RangeError('sosfilt: each section must have 6 coefficients [b0,b1,b2,a0,a1,a2]');
+    }
     const [b0, b1, b2, a0, a1, a2] = section;
     y = lfilter([b0, b1, b2], [a0, a1, a2], y);
   }
   return y;
 }
+
+export type { AnalogProto };

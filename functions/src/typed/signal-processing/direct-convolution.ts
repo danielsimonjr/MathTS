@@ -1,6 +1,10 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  numberVector,
+  vectorMatrixEntries,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { crossCorrelationValues } from './helpers.js';
 import type { ConvMode } from '../../signal/correlation/conv.js';
 
@@ -43,12 +47,14 @@ function convolutionValues(a: number[], b: number[]): number[] {
   return result;
 }
 
+type SignalVecInput = readonly number[] | Float64Array | VectorMatrix;
+
 function binaryWithMode(name: string, kernel: (a: number[], b: number[]) => number[]) {
-  const run = (a: number[] | VectorMatrix, b: number[] | VectorMatrix, mode?: ConvMode) => {
+  const run = (a: SignalVecInput, b: SignalVecInput, mode?: ConvMode) => {
     const left = matrixVector(a);
     const right = matrixVector(b);
-    const av = left ? (vectorMatrixEntries(name, a) as number[]) : (a as number[]);
-    const bv = right ? (vectorMatrixEntries(name, b) as number[]) : (b as number[]);
+    const av = left ? numberVector(name, vectorMatrixEntries(name, a)) : numberVector(name, a);
+    const bv = right ? numberVector(name, vectorMatrixEntries(name, b)) : numberVector(name, b);
     const out = applyMode(kernel(av, bv), av.length, bv.length, mode, name);
     if (left) return vectorResult(a, out);
     return right ? vectorResult(b, out) : out;
@@ -57,9 +63,13 @@ function binaryWithMode(name: string, kernel: (a: number[], b: number[]) => numb
     'any, any': run,
     'any, any, string | undefined': run,
   }) as {
-    (a: number[], b: number[], mode?: ConvMode): number[];
-    (a: VectorMatrix, b: number[] | VectorMatrix, mode?: ConvMode): OutputMatrix;
-    (a: number[], b: VectorMatrix, mode?: ConvMode): OutputMatrix;
+    (
+      a: readonly number[] | Float64Array,
+      b: readonly number[] | Float64Array,
+      mode?: ConvMode
+    ): number[];
+    (a: VectorMatrix, b: SignalVecInput, mode?: ConvMode): OutputMatrix;
+    (a: readonly number[] | Float64Array, b: VectorMatrix, mode?: ConvMode): OutputMatrix;
   };
 }
 
