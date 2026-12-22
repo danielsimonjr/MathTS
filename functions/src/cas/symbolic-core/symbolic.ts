@@ -52,7 +52,32 @@ export {
   summation,
   symbolicProduct,
 } from './internal.js';
-export { assume, getAssumptions, clearAssumptions } from './internal.js';
+export {
+  assume,
+  assumeAlso,
+  assumeFunction,
+  getAssumptions,
+  clearAssumptions,
+  assumptionsOf,
+  withAssumptions,
+  $Assumptions,
+  Booleans,
+  NegativeIntegers,
+  NegativeRationals,
+  NegativeReals,
+  NonNegativeIntegers,
+  NonNegativeRationals,
+  NonNegativeReals,
+  NonPositiveIntegers,
+  NonPositiveRationals,
+  NonPositiveReals,
+  PositiveIntegers,
+  PositiveRationals,
+  PositiveReals,
+  type AssumeOptions,
+  type AssumptionDomain,
+  type AssumptionInput,
+} from './internal.js';
 export {
   asymptotic,
   groebnerBasis,

@@ -34,7 +34,14 @@ import {
 } from './algebra/operations.js';
 import './polynomial/canonical-form.js';
 
-import { trigExpand, trigReduce, trigToExp, expToTrig } from './algebra/trig-identities.js';
+import {
+  trigExpand,
+  trigReduce,
+  trigFactor,
+  trigToExp,
+  expToTrig,
+} from './algebra/trig-identities.js';
+import { frac } from './algebra/frac.js';
 import {
   tangentLine,
   reduce,
@@ -48,6 +55,7 @@ import {
   symbolicPartialDerivative,
   functionExpand,
 } from './algebra/utilities.js';
+export type { CombineTarget, CombineOptions } from './algebra/symbolic-simplify.js';
 
 export {
   variables,
@@ -72,8 +80,10 @@ export {
   differences,
   trigExpand,
   trigReduce,
+  trigFactor,
   trigToExp,
   expToTrig,
+  frac,
   tangentLine,
   reduce,
   combine,
@@ -119,8 +129,10 @@ export const typedAlgebra = {
   apart,
   trigExpand,
   trigReduce,
+  trigFactor,
   trigToExp,
   expToTrig,
+  frac,
 
   // Other
   tangentLine,

@@ -15,6 +15,7 @@ import {
   unaryExactRows,
 } from '../../combinatorics/integers.js';
 import { exactIntegerPair } from './helpers.js';
+import { polynomialDivisors } from '../algebra/exact-rational.js';
 
 /** Largest sieve limit for prime and primePi (a limit of 1e9 takes about 8 s). */
 const PRIME_SIEVE_MAX = 1_000_000_000;
@@ -251,27 +252,35 @@ export const primeFactors = mathTyped('primeFactors', {
 // =============================================================================
 
 /**
- * Return all positive divisors of n, sorted ascending.
+ * Return all positive divisors of a nonzero integer `n`, or all polynomial
+ * divisors of an integer polynomial expression string (`divisors('x^2 - 1')`),
+ * sorted ascending / by degree.
  *
- * @param n - Positive integer
+ * Negative integers return the positive divisors of `|n|` (matching MATLAB
+ * `divisors(-12)` -> `[1, 2, 3, 4, 6, 12]`). Zero throws because every
+ * nonzero integer divides 0.
+ *
+ * @param n - Nonzero integer, bigint, Fraction, BigNumber, or polynomial expression string
  * @returns Sorted array of divisors
- * @throws RangeError if `sqrt(n)` is above 2000000000
+ * @throws RangeError if `sqrt(|n|)` is above 2000000000
  *
  * @example
- * divisors(12) // => [1, 2, 3, 4, 6, 12]
- * divisors(7)  // => [1, 7]
+ * divisors(12)       // => [1, 2, 3, 4, 6, 12]
+ * divisors(-12)      // => [1, 2, 3, 4, 6, 12]
+ * divisors('x^2-1')  // => ['1', 'x - 1', 'x + 1', 'x^2 - 1']
  */
 const divisorsNumber = (n: number): number[] => {
-  if (n < 1 || !Number.isInteger(n)) {
-    throw new Error('divisors requires a positive integer');
+  if (n === 0 || !Number.isInteger(n)) {
+    throw new Error('divisors requires a nonzero integer');
   }
-  assertLoopOrder('divisors', 'sqrt(n)', Math.sqrt(n), DIVISOR_LOOP_MAX);
+  const absN = Math.abs(n);
+  assertLoopOrder('divisors', 'sqrt(n)', Math.sqrt(absN), DIVISOR_LOOP_MAX);
   const small: number[] = [];
   const large: number[] = [];
-  for (let i = 1; i * i <= n; i++) {
-    if (n % i === 0) {
+  for (let i = 1; i * i <= absN; i++) {
+    if (absN % i === 0) {
       small.push(i);
-      if (i !== n / i) large.push(n / i);
+      if (i !== absN / i) large.push(absN / i);
     }
   }
   return small.concat(large.reverse());
@@ -279,8 +288,17 @@ const divisorsNumber = (n: number): number[] => {
 
 export const divisors = mathTyped('divisors', {
   number: divisorsNumber,
+  string: (expr: string): string[] => polynomialDivisors(expr),
+  'string, string': (expr: string, variable: string): string[] =>
+    polynomialDivisors(expr, variable),
   // An exact argument keeps an exact result (#1860).
-  ...unaryExactRows('divisors', divisorsNumber, (n) => n >= 1n, divisorsBigInt, fractionsOf),
+  ...unaryExactRows(
+    'divisors',
+    divisorsNumber,
+    (n) => n !== 0n,
+    (n) => divisorsBigInt(n < 0n ? -n : n),
+    fractionsOf
+  ),
 });
 
 // =============================================================================

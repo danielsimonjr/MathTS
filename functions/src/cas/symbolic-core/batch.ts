@@ -1,7 +1,7 @@
 // Real polynomial and rational CAS engines for casExpand and casFactor.
 import { expand as algebraExpand, factor as algebraFactor } from '../../typed/algebra.js';
 import { _casDerivativeOne } from './helpers.js';
-import { simplifyPolynomialText } from '../../typed/polynomial/canonical-form.js';
+import { type CasSimplifyOptions, simplifyExprAst } from '../../typed/algebra/symbolic-simplify.js';
 import { operatorName, parseTree } from './syntax-tree.js';
 import { _evalNumeric, type ParsedNode as MathNode } from './helpers.js';
 
@@ -20,23 +20,27 @@ export const CAS_BATCH_THRESHOLD = 16;
 /**
  * Self-contained simplify kernel.
  *
- * Applies algebraic identity rules to a single expression string:
- * - Remove multiplication by 1
- * - Remove addition/subtraction of 0
- * - Collapse x^0 → 1, x^1 → x
- * - Evaluate pure-numeric sub-expressions
- * - Combine like-terms for simple polynomial patterns (2*x + x → 3*x)
+ * Applies algebraic, rational-GCD, trigonometric, exponential/logarithmic,
+ * exact-rational, and assumption-aware simplification rules over the AST.
  *
  * @internal
  */
-function _casSimplifyOne(expr: string): string {
+function _casSimplifyOne(expr: string, options?: CasSimplifyOptions): string {
   const original = expr.trim();
-  const text = simplifyPolynomialText(original) ?? original;
-  if (/^[\d\s+\-*/().^]+$/.test(text)) return _evalNumeric(text) ?? text;
+  if (original.length === 0) return original;
+  const text = simplifyExprAst(original, options);
+  // Keep pure integer/decimal arithmetic evaluation for expressions without rational fractions
+  if (/^[\d\s+\-*().^]+$/.test(text)) return _evalNumeric(text) ?? text;
 
   // Keep constants before non-polynomial terms, but only move a complete
   // operand of the outermost addition. Never split a nested sum.
-  if (!text.includes('(')) return text || '0';
+  if (
+    !text.includes('(') ||
+    options?.complexityFunction !== undefined ||
+    options?.excludedForms !== undefined
+  ) {
+    return text || '0';
+  }
   const tree = parseTree(text);
   if (tree && operatorName(tree) === 'add' && tree.args?.[1]?.type === 'ConstantNode') {
     const right = tree.args[1];
@@ -67,47 +71,52 @@ function _nodeToStr(expr: string | MathNode): string {
 /**
  * Simplify a single expression (CAS batch-capable variant).
  *
- * Named `casSimplify` to avoid ambiguity with the factory-generated
- * `simplify` from the mathjs compatibility layer.  Both perform algebraic
- * simplification; this one uses string-level pattern matching and supports
- * a batch-array overload for array inputs.
+ * Applies exact rational arithmetic, polynomial GCD cancellation (univariate
+ * and multivariate), trigonometric/hyperbolic identities, exp/log inverses,
+ * and assumption-aware simplification over the parsed AST.
  *
  * @param expr - Expression string or parsed MathNode
+ * @param options - Optional CAS simplification options (`assumptions`, `complexityFunction`, `excludedForms`, `transformationFunctions`, `timeConstraint`)
  * @returns Simplified expression string
  *
  * @example
- * casSimplify('x + x')   // => '2*x'
- * casSimplify('1*y')     // => 'y'
- * casSimplify('2 * 3')   // => '6'
+ * casSimplify('x + x')               // => '2*x'
+ * casSimplify('(x^2 - 1)/(x - 1)')   // => 'x + 1'
+ * casSimplify('sin(x)^2 + cos(x)^2') // => '1'
  */
-export function casSimplify(expr: string | MathNode): string;
+export function casSimplify(expr: string | MathNode, options?: CasSimplifyOptions): string;
 /**
  * Simplify an array of expressions (batch overload).
  *
  * Arrays are processed synchronously in-process.
  *
  * @param exprs - Array of expression strings (or MathNodes)
+ * @param options - Optional CAS simplification options
  * @returns Promise resolving to an array of simplified expression strings
  *
  * @example
  * await casSimplify(['x + x', '2 * 3']) // => ['2*x', '6']
  */
-export function casSimplify(exprs: Array<string | MathNode>): Promise<string[]>;
+export function casSimplify(
+  exprs: Array<string | MathNode>,
+  options?: CasSimplifyOptions
+): Promise<string[]>;
 /**
  * Implementation of the `casSimplify` overloads.
  *
  * One expression gives a string. An array gives a Promise of an array of strings.
  */
 export function casSimplify(
-  input: string | MathNode | Array<string | MathNode>
+  input: string | MathNode | Array<string | MathNode>,
+  options?: CasSimplifyOptions
 ): string | Promise<string[]> {
   if (!Array.isArray(input)) {
     // Single expression — synchronous path
-    return _casSimplifyOne(_nodeToStr(input));
+    return _casSimplifyOne(_nodeToStr(input), options);
   }
 
   const strs = input.map(_nodeToStr);
-  return Promise.resolve(strs.map(_casSimplifyOne));
+  return Promise.resolve(strs.map((s) => _casSimplifyOne(s, options)));
 }
 
 /**

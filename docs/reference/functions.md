@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1467** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1526** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1467 exports).
+> `@danielsimonjr/mathts-functions` (1526 exports).
 
 ### Functions by category
 
@@ -4240,7 +4240,7 @@ await terminatePool();
 `stiffODESolver` (typed)
 `valueAndDerivativeAt` (scalar)
 
-**Signal Processing** (105):
+**Signal Processing** (106):
 `autoCorrelation` (typed)
 `bandpassFilter` (typed)
 `bartlettPSD` (typed)
@@ -4282,6 +4282,7 @@ await terminatePool();
 `firwinBandpass` (signal)
 `flattopWindow` (signal)
 `fourier` (typed)
+`frac` (typed)
 `freqz` (factories)
 `gaussianWindow` (signal)
 `gaussPulse` (signal)
@@ -4627,11 +4628,21 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (175):
+**Other exports (uncategorized)** (219):
+`addSides` (cas)
+`applySides` (cas)
+`assumeAlso` (cas)
+`assumeFunction` (cas)
+`assumptionsOf` (cas)
+`between` (cas)
 `centeredInterval` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
+`coeffs` (cas)
+`coeffsWithTerms` (cas)
 `compile` (support)
+`complexityFunction` (cas)
+`compose` (cas)
 `computeUncertainty` (cas)
 `createAbs` (factories)
 `createAcos` (factories)
@@ -4699,12 +4710,26 @@ await terminatePool();
 `createXgcd` (factories)
 `den` (typed)
 `digits` (typed)
+`divideSides` (cas)
 `eigSym3` (geometry)
+`excludedForms` (cas)
+`expandDenominator` (cas)
+`expandNumerator` (cas)
 `floorDivide` (typed)
+`foxHReduce` (cas)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`functionAnalytic` (cas)
+`functionBijective` (cas)
+`functionContinuous` (cas)
+`functionConvexity` (cas)
+`functionDiscontinuities` (cas)
+`functionMeromorphic` (cas)
+`functionSurjective` (cas)
+`generateConditions` (cas)
+`horner` (cas)
 `importFactory` (support)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)
@@ -4751,10 +4776,12 @@ await terminatePool();
 `isRelationalNode` (support)
 `isResultSet` (support)
 `isSparseMatrix` (support)
+`isStrictInequality` (cas)
 `isString` (support)
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`lhs` (cas)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4768,26 +4795,43 @@ await terminatePool();
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`meijerGReduce` (cas)
+`multiplySides` (cas)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
 `NoClosedFormError` (cas)
 `num` (typed)
+`numden` (cas)
 `numeratorDenominator` (typed)
 `parallelAxis` (geometry)
+`partialFractionElements` (cas)
+`partialFractions` (cas)
+`polynomialExpressionQ` (cas)
 `precision` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`rationalExpressionQ` (cas)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`refine` (cas)
+`regionFunction` (cas)
+`rhs` (cas)
 `rotateTensor` (geometry)
 `setAccuracy` (typed)
 `setPrecision` (typed)
+`simplifyFraction` (cas)
 `solveBoxLcp` (numeric)
+`strictInequalities` (cas)
+`subexpr` (cas)
+`subtractSides` (cas)
+`timeConstraint` (cas)
+`transformationFunctions` (cas)
+`trigFactor` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4803,15 +4847,18 @@ await terminatePool();
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`withAssumptions` (cas)
 
-### Constants & values (82)
+### Constants & values (96)
 
+`$Assumptions`
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
 `avogadro`
 `bohrMagneton`
 `bohrRadius`
 `boltzmann`
+`Booleans`
 `CAS_BATCH_THRESHOLD`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
@@ -4863,8 +4910,17 @@ await terminatePool();
 `molarPlanckConstant`
 `molarVolume`
 `MUTATE_CONSTANT_NEGATE_PROBABILITY`
+`NegativeIntegers`
+`NegativeRationals`
+`NegativeReals`
 `neutronMass`
 `nodeOperations`
+`NonNegativeIntegers`
+`NonNegativeRationals`
+`NonNegativeReals`
+`NonPositiveIntegers`
+`NonPositiveRationals`
+`NonPositiveReals`
 `nuclearMagneton`
 `planckCharge`
 `planckConstant`
@@ -4872,6 +4928,9 @@ await terminatePool();
 `planckMass`
 `planckTemperature`
 `planckTime`
+`PositiveIntegers`
+`PositiveRationals`
+`PositiveReals`
 `protonMass`
 `quantumOfCirculation`
 `reducedPlanckConstant`

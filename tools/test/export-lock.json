@@ -4554,6 +4554,9 @@
   },
   "@danielsimonjr/mathts-functions": {
     ".": {
+      "$Assumptions": {
+        "kind": "object"
+      },
       "ARRAY_WORKER_THRESHOLD": {
         "kind": "number"
       },
@@ -4584,6 +4587,9 @@
       "AlphaShapeResult": {
         "kind": "type"
       },
+      "AnalysisDomain": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
@@ -4603,6 +4609,15 @@
         "kind": "type"
       },
       "AsinhCallable": {
+        "kind": "type"
+      },
+      "AssumeOptions": {
+        "kind": "type"
+      },
+      "AssumptionDomain": {
+        "kind": "type"
+      },
+      "AssumptionInput": {
         "kind": "type"
       },
       "AtanCallable": {
@@ -4638,6 +4653,9 @@
       "BiquadCoefficients": {
         "kind": "type"
       },
+      "Booleans": {
+        "kind": "object"
+      },
       "BootstrapCIOptions": {
         "kind": "type"
       },
@@ -4664,6 +4682,9 @@
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "CasSimplifyOptions": {
+        "kind": "type"
       },
       "CenteredInterval": {
         "kind": "function"
@@ -4701,7 +4722,22 @@
       "CircularOptions": {
         "kind": "type"
       },
+      "ClosedInterval": {
+        "kind": "type"
+      },
       "CochranQResult": {
+        "kind": "type"
+      },
+      "CoeffsMode": {
+        "kind": "type"
+      },
+      "CoeffsWithTermsResult": {
+        "kind": "type"
+      },
+      "CombineOptions": {
+        "kind": "type"
+      },
+      "CombineTarget": {
         "kind": "type"
       },
       "CompileScalarOptions": {
@@ -4717,6 +4753,9 @@
         "kind": "type"
       },
       "ComplexValue": {
+        "kind": "type"
+      },
+      "ComplexityFunction": {
         "kind": "type"
       },
       "ConfidenceInterval": {
@@ -4860,6 +4899,12 @@
       "ExactSolution": {
         "kind": "type"
       },
+      "ExcludedFormPattern": {
+        "kind": "type"
+      },
+      "ExcludedFormsSpec": {
+        "kind": "type"
+      },
       "ExpCallable": {
         "kind": "type"
       },
@@ -4896,6 +4941,12 @@
       "ForcingFunction": {
         "kind": "type"
       },
+      "FoxHForm": {
+        "kind": "type"
+      },
+      "FoxHParam": {
+        "kind": "type"
+      },
       "FrequencyResponse": {
         "kind": "type"
       },
@@ -4918,6 +4969,12 @@
         "kind": "type"
       },
       "FsolveOptions": {
+        "kind": "type"
+      },
+      "FunctionConvexityResult": {
+        "kind": "type"
+      },
+      "FunctionDiscontinuitiesResult": {
         "kind": "type"
       },
       "GAUSS_WORKER_THRESHOLD": {
@@ -4981,6 +5038,9 @@
         "kind": "type"
       },
       "GcdFunction": {
+        "kind": "type"
+      },
+      "GeneratedConditionsResult": {
         "kind": "type"
       },
       "GeometricDiscrepancyMethod": {
@@ -5056,6 +5116,9 @@
         "kind": "type"
       },
       "HungarianResult": {
+        "kind": "type"
+      },
+      "HypergeometricOrders": {
         "kind": "type"
       },
       "ImmutableDenseMatrix": {
@@ -5238,6 +5301,9 @@
       "MedianCallable": {
         "kind": "type"
       },
+      "MeijerGForm": {
+        "kind": "type"
+      },
       "MinCutResult": {
         "kind": "type"
       },
@@ -5298,6 +5364,15 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NegativeIntegers": {
+        "kind": "object"
+      },
+      "NegativeRationals": {
+        "kind": "object"
+      },
+      "NegativeReals": {
+        "kind": "object"
+      },
       "NelderMeadOptions": {
         "kind": "type"
       },
@@ -5312,6 +5387,24 @@
       },
       "NoClosedFormError": {
         "kind": "function"
+      },
+      "NonNegativeIntegers": {
+        "kind": "object"
+      },
+      "NonNegativeRationals": {
+        "kind": "object"
+      },
+      "NonNegativeReals": {
+        "kind": "object"
+      },
+      "NonPositiveIntegers": {
+        "kind": "object"
+      },
+      "NonPositiveRationals": {
+        "kind": "object"
+      },
+      "NonPositiveReals": {
+        "kind": "object"
       },
       "NormalityTestResult": {
         "kind": "type"
@@ -5391,6 +5484,12 @@
       "ParserScopeInstance": {
         "kind": "type"
       },
+      "PartialFractionDecomposition": {
+        "kind": "type"
+      },
+      "PartialFractionTerm": {
+        "kind": "type"
+      },
       "PermutationOptions": {
         "kind": "type"
       },
@@ -5417,6 +5516,15 @@
       },
       "PolynomialSizeError": {
         "kind": "function"
+      },
+      "PositiveIntegers": {
+        "kind": "object"
+      },
+      "PositiveRationals": {
+        "kind": "object"
+      },
+      "PositiveReals": {
+        "kind": "object"
       },
       "PrecisionInput": {
         "kind": "type"
@@ -5574,6 +5682,9 @@
       "RayHit": {
         "kind": "type"
       },
+      "RegionPredicate": {
+        "kind": "type"
+      },
       "RegularizedRegressionResult": {
         "kind": "type"
       },
@@ -5670,6 +5781,9 @@
       "ShapiroWilkResult": {
         "kind": "type"
       },
+      "SimplifyFractionOptions": {
+        "kind": "type"
+      },
       "SimplifyOptions": {
         "kind": "type"
       },
@@ -5742,6 +5856,12 @@
       "StringResult": {
         "kind": "type"
       },
+      "SubexprReplacement": {
+        "kind": "type"
+      },
+      "SubexprResult": {
+        "kind": "type"
+      },
       "SvdsOptions": {
         "kind": "type"
       },
@@ -5766,7 +5886,16 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "TimeConstraintSpec": {
+        "kind": "type"
+      },
       "TransferFunction": {
+        "kind": "type"
+      },
+      "TransformationFunctionsSpec": {
+        "kind": "type"
+      },
+      "TransformationStep": {
         "kind": "type"
       },
       "TukeyComparison": {
@@ -5853,6 +5982,9 @@
       "addScalar": {
         "kind": "function"
       },
+      "addSides": {
+        "kind": "function"
+      },
       "adfuller": {
         "kind": "function"
       },
@@ -5892,6 +6024,9 @@
       "apply": {
         "kind": "function"
       },
+      "applySides": {
+        "kind": "function"
+      },
       "arcLength": {
         "kind": "function"
       },
@@ -5914,6 +6049,15 @@
         "kind": "function"
       },
       "assume": {
+        "kind": "function"
+      },
+      "assumeAlso": {
+        "kind": "function"
+      },
+      "assumeFunction": {
+        "kind": "function"
+      },
+      "assumptionsOf": {
         "kind": "function"
       },
       "astar": {
@@ -6013,6 +6157,9 @@
         "kind": "function"
       },
       "betainc": {
+        "kind": "function"
+      },
+      "between": {
         "kind": "function"
       },
       "betweennessCentrality": {
@@ -6282,6 +6429,12 @@
       "coefficientList": {
         "kind": "function"
       },
+      "coeffs": {
+        "kind": "function"
+      },
+      "coeffsWithTerms": {
+        "kind": "function"
+      },
       "cohensD": {
         "kind": "function"
       },
@@ -6349,6 +6502,12 @@
         "kind": "function"
       },
       "complexSin": {
+        "kind": "function"
+      },
+      "complexityFunction": {
+        "kind": "function"
+      },
+      "compose": {
         "kind": "function"
       },
       "composition": {
@@ -6882,6 +7041,9 @@
       "divideScalar": {
         "kind": "function"
       },
+      "divideSides": {
+        "kind": "function"
+      },
       "divisorSigma": {
         "kind": "function"
       },
@@ -7056,6 +7218,9 @@
       "ewma": {
         "kind": "function"
       },
+      "excludedForms": {
+        "kind": "function"
+      },
       "exp": {
         "kind": "function"
       },
@@ -7069,6 +7234,12 @@
         "kind": "function"
       },
       "expand": {
+        "kind": "function"
+      },
+      "expandDenominator": {
+        "kind": "function"
+      },
+      "expandNumerator": {
         "kind": "function"
       },
       "expfit": {
@@ -7227,6 +7398,12 @@
       "fourierSeries": {
         "kind": "function"
       },
+      "foxHReduce": {
+        "kind": "function"
+      },
+      "frac": {
+        "kind": "function"
+      },
       "fraction": {
         "kind": "function"
       },
@@ -7278,7 +7455,28 @@
       "fullSimplify": {
         "kind": "function"
       },
+      "functionAnalytic": {
+        "kind": "function"
+      },
+      "functionBijective": {
+        "kind": "function"
+      },
+      "functionContinuous": {
+        "kind": "function"
+      },
+      "functionConvexity": {
+        "kind": "function"
+      },
+      "functionDiscontinuities": {
+        "kind": "function"
+      },
       "functionExpand": {
+        "kind": "function"
+      },
+      "functionMeromorphic": {
+        "kind": "function"
+      },
+      "functionSurjective": {
         "kind": "function"
       },
       "funm": {
@@ -7351,6 +7549,9 @@
         "kind": "function"
       },
       "generalizedEig": {
+        "kind": "function"
+      },
+      "generateConditions": {
         "kind": "function"
       },
       "geometricDiscrepancy": {
@@ -7531,6 +7732,9 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "horner": {
         "kind": "function"
       },
       "hotellingT2": {
@@ -7881,6 +8085,9 @@
       "isSquarefree": {
         "kind": "function"
       },
+      "isStrictInequality": {
+        "kind": "function"
+      },
       "isString": {
         "kind": "function"
       },
@@ -8089,6 +8296,9 @@
         "kind": "function"
       },
       "lgamma": {
+        "kind": "function"
+      },
+      "lhs": {
         "kind": "function"
       },
       "limit": {
@@ -8370,6 +8580,9 @@
       "medianSelect": {
         "kind": "function"
       },
+      "meijerGReduce": {
+        "kind": "function"
+      },
       "mertens": {
         "kind": "function"
       },
@@ -8476,6 +8689,9 @@
         "kind": "function"
       },
       "multiplyScalar": {
+        "kind": "function"
+      },
+      "multiplySides": {
         "kind": "function"
       },
       "multivariateNormal": {
@@ -8614,6 +8830,9 @@
         "kind": "function"
       },
       "number": {
+        "kind": "function"
+      },
+      "numden": {
         "kind": "function"
       },
       "numeratorDenominator": {
@@ -8787,6 +9006,12 @@
       "partialDerivative": {
         "kind": "function"
       },
+      "partialFractionElements": {
+        "kind": "function"
+      },
+      "partialFractions": {
+        "kind": "function"
+      },
       "partitionSelect": {
         "kind": "function"
       },
@@ -8905,6 +9130,9 @@
         "kind": "function"
       },
       "polymul": {
+        "kind": "function"
+      },
+      "polynomialExpressionQ": {
         "kind": "function"
       },
       "polynomialGCD": {
@@ -9093,6 +9321,9 @@
       "rankdata": {
         "kind": "function"
       },
+      "rationalExpressionQ": {
+        "kind": "function"
+      },
       "rationalNullspace": {
         "kind": "function"
       },
@@ -9129,7 +9360,13 @@
       "reducedPlanckConstant": {
         "kind": "object"
       },
+      "refine": {
+        "kind": "function"
+      },
       "reflectVector": {
+        "kind": "function"
+      },
+      "regionFunction": {
         "kind": "function"
       },
       "remez": {
@@ -9169,6 +9406,9 @@
         "kind": "function"
       },
       "rfftfreq": {
+        "kind": "function"
+      },
+      "rhs": {
         "kind": "function"
       },
       "ricePDF": {
@@ -9402,6 +9642,9 @@
       "simplifyCore": {
         "kind": "function"
       },
+      "simplifyFraction": {
+        "kind": "function"
+      },
       "simplifyScalar": {
         "kind": "function"
       },
@@ -9618,6 +9861,9 @@
       "stirlingS2": {
         "kind": "function"
       },
+      "strictInequalities": {
+        "kind": "function"
+      },
       "string": {
         "kind": "function"
       },
@@ -9660,6 +9906,9 @@
       "sturmSequence": {
         "kind": "function"
       },
+      "subexpr": {
+        "kind": "function"
+      },
       "subfactorial": {
         "kind": "function"
       },
@@ -9676,6 +9925,9 @@
         "kind": "function"
       },
       "subtractScalar": {
+        "kind": "function"
+      },
+      "subtractSides": {
         "kind": "function"
       },
       "sum": {
@@ -9756,6 +10008,9 @@
       "thomsonCrossSection": {
         "kind": "object"
       },
+      "timeConstraint": {
+        "kind": "function"
+      },
       "to": {
         "kind": "function"
       },
@@ -9789,6 +10044,9 @@
       "trace": {
         "kind": "function"
       },
+      "transformationFunctions": {
+        "kind": "function"
+      },
       "transpose": {
         "kind": "function"
       },
@@ -9808,6 +10066,9 @@
         "kind": "function"
       },
       "trigExpand": {
+        "kind": "function"
+      },
+      "trigFactor": {
         "kind": "function"
       },
       "trigReduce": {
@@ -10060,6 +10321,9 @@
         "kind": "function"
       },
       "wishartSample": {
+        "kind": "function"
+      },
+      "withAssumptions": {
         "kind": "function"
       },
       "workerKernel": {
