@@ -23,7 +23,7 @@ import {
   meanfailtime,
   distfcn,
   weibullDist,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface OlsRef {
   estimates: number[];

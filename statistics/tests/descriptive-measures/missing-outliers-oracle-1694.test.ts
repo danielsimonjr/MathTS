@@ -28,7 +28,7 @@ import {
   islocalmin,
   islocalmax2,
   islocalmin2,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface MissingOutlierFixtures {
   fillmissing: {

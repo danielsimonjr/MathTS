@@ -25,7 +25,7 @@ import {
   smoothdata,
   smoothdata2,
   trenddecomp,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface MovingFixtures {
   moving: {

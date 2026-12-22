@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import * as functionsBarrel from '@danielsimonjr/mathts-functions';
-import * as statisticsBarrel from '../src/index.js';
+import * as statisticsBarrel from '../../src/index.js';
 import {
   pdist,
   cdist,
@@ -75,7 +75,7 @@ import {
   HnswSearcher,
   hnswSearcher,
   type LinkageMethod,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface DendrogramFixture {
   icoord: number[][];

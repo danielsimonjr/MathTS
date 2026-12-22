@@ -59,7 +59,10 @@ interface GeneratorRef {
 }
 
 const REF: GeneratorRef = JSON.parse(
-  readFileSync(new URL('../../statistics/tests/random-gen-1682-ref.json', import.meta.url), 'utf8')
+  readFileSync(
+    new URL('../../statistics/tests/random-generators/random-gen-1682-ref.json', import.meta.url),
+    'utf8'
+  )
 );
 
 describe('@danielsimonjr/mathts-functions Generator API (#1682)', () => {

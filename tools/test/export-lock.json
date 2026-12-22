@@ -24496,6 +24496,9 @@
       "NestedArray": {
         "kind": "type"
       },
+      "NestedNumberArray": {
+        "kind": "type"
+      },
       "NetworkQueuePropertiesResult": {
         "kind": "type"
       },
@@ -26174,6 +26177,12 @@
         "kind": "function"
       },
       "logSinPiForReflection": {
+        "kind": "function"
+      },
+      "logSoftmax": {
+        "kind": "function"
+      },
+      "log_softmax": {
         "kind": "function"
       },
       "logisticCDF": {

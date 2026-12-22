@@ -58,7 +58,7 @@ import {
   random,
   randomInt,
   pickRandom,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface RefFixtures {
   meta: { numpy: string; scipy: string; issue: number; batch: string };

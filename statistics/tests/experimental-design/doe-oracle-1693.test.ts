@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import * as functionsBarrel from '@danielsimonjr/mathts-functions';
-import * as statisticsBarrel from '../src/index.js';
+import * as statisticsBarrel from '../../src/index.js';
 import {
   fullfact,
   fullFactorialDOE,
@@ -55,7 +55,7 @@ import {
   Weibull,
   montecarlo,
   fitlm,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface DoeFixtures {
   doe: {

@@ -17,7 +17,7 @@ import {
   taguchiTypes,
   mtaguchi,
   type TaguchiArrayName,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface QualityFixtures {
   qualityControl: {

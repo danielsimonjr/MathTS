@@ -30,7 +30,7 @@ import {
   groupfilter,
   accumarray,
   summary,
-} from '../src/index.js';
+} from '../../src/index.js';
 
 interface GroupHistFixtures {
   histcounts: {
