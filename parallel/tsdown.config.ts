@@ -18,7 +18,7 @@ const vendorWorkerpoolNodePlugin = {
   name: 'mathts-vendor-workerpool-node',
   resolveId(source: string) {
     if (source === '../../vendored-workerpool/cjs/index.js') {
-      return { id: '../vendored-workerpool/cjs/index.js', external: true };
+      return { id: './vendored-workerpool/cjs/index.js', external: true };
     }
     return null;
   },

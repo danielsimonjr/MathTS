@@ -25,7 +25,8 @@
   },
   "files": [
     "dist",
-    "vendored-workerpool",
+    "vendored-workerpool/LICENSE",
+    "vendored-workerpool/NOTICE",
     "README.md",
     "LICENSE"
   ],

@@ -8,11 +8,20 @@
 // This script runs strictly AFTER `tsc -p tsconfig.dts.json` and fails the build when a
 // declaration file still imports `workerpool`, has a triple-slash path reference, or names
 // the DOM `Transferable`.
-import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dist = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'dist');
+const pkgRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const dist = path.join(pkgRoot, 'dist');
 if (!existsSync(path.join(dist, 'index.d.ts'))) {
   throw new Error(
     `postbuild: expected ${dist}/index.d.ts to exist (run after the tsc declaration step)`
@@ -63,3 +72,14 @@ map.sources = map.sources.map((source) => {
   return source.slice('../'.length);
 });
 writeFileSync(copiedMap, JSON.stringify(map));
+
+// Copy the vendored CommonJS workerpool runtime into `dist/vendored-workerpool/` so
+// `ensure-js-sourcemaps.mjs` emits maps for every packed `.js` file and the build-only
+// `browser-bundle.js` stays out of the published tarball.
+const vendorSrc = path.join(pkgRoot, 'vendored-workerpool');
+const vendorDist = path.join(dist, 'vendored-workerpool');
+mkdirSync(vendorDist, { recursive: true });
+cpSync(path.join(vendorSrc, 'cjs'), path.join(vendorDist, 'cjs'), { recursive: true });
+for (const file of ['package.json', 'LICENSE', 'NOTICE']) {
+  copyFileSync(path.join(vendorSrc, file), path.join(vendorDist, file));
+}
