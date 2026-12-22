@@ -160,3 +160,18 @@ export {
 export { orth } from './linalg-svd-extra.js';
 
 export type { OrthOptions } from './linalg-svd-extra.js';
+
+export { createMesh, createSpace } from './elementwise-and-fitting/mesh-space.js';
+export type {
+  ParametricTriple,
+  MeshCallbackReturn,
+  MeshFunction,
+  MeshFunctionTuple,
+  SpaceCurveFunction,
+  SpaceCurveFunctionTuple,
+  CoordinateMap3D,
+  CreateMeshOptions,
+  CreateSpaceOptions,
+  MeshResult,
+  SpaceResult,
+} from './elementwise-and-fitting/mesh-space.js';

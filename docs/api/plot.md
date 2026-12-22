@@ -63,20 +63,36 @@ All `(x, y, opts?) => string` unless noted:
 
 ## Other 2D
 
-| Function    | Signature                                        | Description                                             |
-| ----------- | ------------------------------------------------ | ------------------------------------------------------- |
-| `histogram` | `(data, opts?: PlotOptions & {bins?}) => string` | Bins via `functions.histogram`, bars at centers         |
-| `heatmap`   | `(z, opts?) => string`                           | Viridis colormap over a 2-D grid                        |
-| `contour`   | `(z, opts?: PlotOptions & {levels?}) => string`  | Marching squares                                        |
-| `overlay`   | `(layers: Layer2D[], opts?) => string`           | Several mixed-type 2D layers on shared auto-scaled axes |
+| Function    | Signature                                                         | Description                                                                                                                |
+| ----------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `histogram` | `(data, opts?: PlotOptions & {bins?}) => string`                  | Bins via `functions.histogram`, bars at centers                                                                            |
+| `heatmap`   | `(z, opts?) => string`                                            | Viridis colormap over a 2-D grid                                                                                           |
+| `contour`   | `(z, opts?: PlotOptions & {levels?}) => string`                   | Marching squares                                                                                                           |
+| `overlay`   | `(layers: Layer2D[], opts?) => string`                            | Several mixed-type 2D layers on shared auto-scaled axes                                                                    |
+| `polar`     | `(theta, r, opts?) \| (fn, opts?) \| (series[], opts?) => string` | Polar plot (`r(θ)`) with radial rings, spoke labels (degrees/radians), negative-`r` reflection, `Unit` support, SVG & TikZ |
 
 ## 3D
 
-| Function    | Signature                            | Description                                          |
-| ----------- | ------------------------------------ | ---------------------------------------------------- |
-| `surface`   | `(z, opts?) => string`               | Wireframe/filled, painter's algorithm, `azim`/`elev` |
-| `scatter3d` | `(x, y, z, opts?: P3Opts) => string` | 3D scatter                                           |
-| `curve3d`   | `(x, y, z, opts?: P3Opts) => string` | Parametric 3D curve                                  |
+| Function    | Signature                                                      | Description                                                                           |
+| ----------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `surface`   | `(z \| MeshResult, opts?) => string`                           | Wireframe/filled, painter's algorithm, `azim`/`elev`; accepts 2-D `z` or `createMesh` |
+| `scatter3d` | `(x, y, z, opts?: P3Opts) \| (space, opts?: P3Opts) => string` | 3D scatter; accepts `(x, y, z)` or `createSpace`                                      |
+| `curve3d`   | `(x, y, z, opts?: P3Opts) \| (space, opts?: P3Opts) => string` | Parametric 3D curve; accepts `(x, y, z)` or `createSpace`                             |
+
+## Plot Data & Coordinate Helpers (Mathcad Parity)
+
+Re-exported from `@danielsimonjr/mathts-functions` / `@danielsimonjr/mathts-geometry` (angles in radians):
+
+| Function      | Signature                                                | Description                                                                            |
+| ------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `createMesh`  | `(f, options?) \| (f, s0, s1, t0?, t1?, sGrid?, tGrid?)` | `{ X, Y, Z }` surface matrices (`sGrid × tGrid`, explicit or parametric, `Unit`-aware) |
+| `createSpace` | `(F, options?) \| (F, t0, t1, tGrid?)`                   | `{ X, Y, Z }` parametric 3-D curve arrays (or 2-parameter surface, `Unit`-aware)       |
+| `pol2xy`      | `(r, theta) \| ([r, theta]) \| (points)`                 | Polar to Cartesian `[r cos θ, r sin θ]`                                                |
+| `xy2pol`      | `(x, y) \| ([x, y]) \| (points)`                         | Cartesian to polar `[hypot(x, y), atan2(y, x)]`                                        |
+| `cyl2xyz`     | `(r, theta, z) \| ([r, theta, z]) \| (points)`           | Cylindrical to Cartesian `[r cos θ, r sin θ, z]`                                       |
+| `xyz2cyl`     | `(x, y, z) \| ([x, y, z]) \| (points)`                   | Cartesian to cylindrical `[hypot(x, y), atan2(y, x), z]`                               |
+| `sph2xyz`     | `(r, theta, phi) \| ([r, theta, phi]) \| (points)`       | Spherical (Mathcad: `theta` azimuth, `phi` polar from `+z`) to Cartesian               |
+| `xyz2sph`     | `(x, y, z) \| ([x, y, z]) \| (points)`                   | Cartesian to spherical `[r, theta, phi]` (`phi = 0` at origin)                         |
 
 ## Utility
 
@@ -84,12 +100,16 @@ All `(x, y, opts?) => string` unless noted:
 
 ## Types
 
-| Type          | Definition                                                                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Data`        | `unknown`                                                                                                                                                                      |
-| `AxisSpec`    | `{ label?, scale?: 'linear' \| 'log' }`                                                                                                                                        |
-| `PlotOptions` | `{ title?, xLabel?, yLabel?, x?, y?, width?, height?, theme?, palette?, legend?, colorbar?, xTickLabels?, yTickLabels?, from?, to?, samples?, kind?, scope?, format?, tikz? }` |
-| `Layer2D`     | `{ type: 'line' \| 'scatter' \| 'bar' \| 'area' \| 'step' \| 'errorbar' \| 'quiver', x?, y, yerr?, u?, v?, label?, color? }`                                                   |
+| Type           | Definition                                                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Data`         | `unknown`                                                                                                                                                                      |
+| `AxisSpec`     | `{ label?, scale?: 'linear' \| 'log' }`                                                                                                                                        |
+| `PlotOptions`  | `{ title?, xLabel?, yLabel?, x?, y?, width?, height?, theme?, palette?, legend?, colorbar?, xTickLabels?, yTickLabels?, from?, to?, samples?, kind?, scope?, format?, tikz? }` |
+| `Layer2D`      | `{ type: 'line' \| 'scatter' \| 'bar' \| 'area' \| 'step' \| 'errorbar' \| 'quiver', x?, y, yerr?, u?, v?, label?, color? }`                                                   |
+| `PolarOptions` | `PlotOptions & { thetaMin?, thetaMax?, rings?, spokes?, angleUnits?, rMax?, rLabel?, markers? }`                                                                               |
+| `PolarSeries`  | `{ theta?, r?, fn?, thetaMin?, thetaMax?, samples?, label?, color?, lineWidth?, markers? }`                                                                                    |
+| `MeshResult`   | `{ X: number[][], Y: number[][], Z: number[][], xUnit?, yUnit?, zUnit? }`                                                                                                      |
+| `SpaceResult`  | `{ X: number[], Y: number[], Z: number[], xUnit?, yUnit?, zUnit? }`                                                                                                            |
 
 ## Constants
 
@@ -153,28 +173,37 @@ await renderToFile(svg, 'chart.png');
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-plot` (19 exports).
+> `@danielsimonjr/mathts-plot` (28 exports).
 
-### Functions (18)
+### Functions (27)
 
 `area`
 `bar`
 `contour`
+`createMesh`
+`createSpace`
 `curve3d`
+`cyl2xyz`
 `errorbar`
 `heatmap`
 `histogram`
 `line`
 `overlay`
 `plot`
+`pol2xy`
+`polar`
 `quiver`
 `scatter`
 `scatter3d`
+`sph2xyz`
 `step`
 `surface`
 `toTikZ`
 `update`
 `viridis`
+`xy2pol`
+`xyz2cyl`
+`xyz2sph`
 
 ### Constants & values (1)
 

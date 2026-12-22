@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1437 exports).
 
 ### Functions by category
 
@@ -1265,11 +1265,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (29):
+**Matrix Construction & Manipulation** (31):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
+`createMesh` (numeric)
+`createSpace` (numeric)
 `diag` (factories)
 `diff` (factories)
 `filter` (factories)
@@ -1602,7 +1604,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (88):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -1620,6 +1622,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `coordinateTransform` (typed)
 `cross3D` (typed)
 `curvature` (geometry)
+`cyl2xyz` (typed)
 `delaunay` (geometry)
 `delaunayTriangulation` (typed)
 `distance` (factories)
@@ -1653,6 +1656,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `orient3D` (geometry)
 `pointInPolygon` (typed)
 `pointInTriangle` (geometry)
+`pol2xy` (typed)
 `polygonArea` (typed)
 `polygonClip` (geometry)
 `polygonIsConvex` (geometry)
@@ -1681,10 +1685,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
+`sph2xyz` (typed)
 `sphericalVoronoi` (geometry)
 `triangleArea` (typed)
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
+`xy2pol` (typed)
+`xyz2cyl` (typed)
+`xyz2sph` (typed)
 
 **Graph Theory** (26):
 `adjacencyMatrix` (typed)

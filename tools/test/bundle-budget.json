@@ -70,7 +70,7 @@
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
-    "plot/dist/index.js": 38912,
+    "plot/dist/index.js": 58368,
     "plot/dist/render-file.js": 6656,
     "plot/package.json": 2560,
     "geometry/dist/index.js": 118784,

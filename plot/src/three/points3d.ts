@@ -136,11 +136,40 @@ function render(x: unknown, y: unknown, z: unknown, opts: P3Opts, mode: 'points'
   return emit({ width, height, bg: theme.bg, prims }, opts);
 }
 
-/** 3-D scatter of (x,y,z) point triples, projected to 2-D SVG. */
-export function scatter3d(x: unknown, y: unknown, z: unknown, opts: P3Opts = {}): string {
-  return render(x, y, z, opts, 'points');
+function isSpaceInput(v: unknown): v is { X: unknown; Y: unknown; Z: unknown } {
+  return typeof v === 'object' && v !== null && 'X' in v && 'Y' in v && 'Z' in v;
 }
-/** Parametric 3-D curve through (x,y,z) coordinate arrays. */
-export function curve3d(x: unknown, y: unknown, z: unknown, opts: P3Opts = {}): string {
-  return render(x, y, z, opts, 'line');
+
+function isP3Opts(v: unknown): v is P3Opts {
+  return typeof v === 'object' && v !== null && !Array.isArray(v) && !(v instanceof Float64Array);
+}
+
+/** 3-D scatter of `(x, y, z)` point triples or a `{ X, Y, Z }` object from `createSpace`, projected to 2-D SVG/TikZ. */
+export function scatter3d(space: { X: unknown; Y: unknown; Z: unknown }, opts?: P3Opts): string;
+export function scatter3d(x: unknown, y: unknown, z: unknown, opts?: P3Opts): string;
+export function scatter3d(
+  xOrSpace: unknown,
+  yOrOpts?: unknown,
+  z?: unknown,
+  opts: P3Opts = {}
+): string {
+  if (isSpaceInput(xOrSpace) && z === undefined) {
+    return render(xOrSpace.X, xOrSpace.Y, xOrSpace.Z, isP3Opts(yOrOpts) ? yOrOpts : {}, 'points');
+  }
+  return render(xOrSpace, yOrOpts, z, opts, 'points');
+}
+
+/** Parametric 3-D curve through `(x, y, z)` coordinate arrays or a `{ X, Y, Z }` object from `createSpace`. */
+export function curve3d(space: { X: unknown; Y: unknown; Z: unknown }, opts?: P3Opts): string;
+export function curve3d(x: unknown, y: unknown, z: unknown, opts?: P3Opts): string;
+export function curve3d(
+  xOrSpace: unknown,
+  yOrOpts?: unknown,
+  z?: unknown,
+  opts: P3Opts = {}
+): string {
+  if (isSpaceInput(xOrSpace) && z === undefined) {
+    return render(xOrSpace.X, xOrSpace.Y, xOrSpace.Z, isP3Opts(yOrOpts) ? yOrOpts : {}, 'line');
+  }
+  return render(xOrSpace, yOrOpts, z, opts, 'line');
 }

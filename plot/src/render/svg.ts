@@ -137,14 +137,16 @@ export function line(
     ['stroke-opacity', opacityAttr(opacity)],
   ]);
 }
-/** Make an SVG `<circle>` element. The `fill-opacity` attribute is added only when the opacity is below 1. Every attribute value is escaped with `escAttr`. */
+/** Make an SVG `<circle>` element. The `fill-opacity` attribute is added only when the opacity is below 1. Optional `stroke` and `w` draw a stroked ring (e.g. polar grid rings). Every attribute value is escaped with `escAttr`. */
 export function circle(
   cx: number,
   cy: number,
   r: number,
   fill: string,
   opacity?: number,
-  live?: string
+  live?: string,
+  stroke?: string,
+  w?: number
 ): string {
   return el('circle', [
     ['cx', r2(cx)],
@@ -152,6 +154,8 @@ export function circle(
     ['r', r],
     ['fill', fill],
     ['fill-opacity', opacityAttr(opacity)],
+    ['stroke', stroke],
+    ['stroke-width', stroke !== undefined ? (w ?? 1) : undefined],
     ['data-mathts-live', live],
   ]);
 }
@@ -223,7 +227,7 @@ function primSVG(p: Prim): string {
     case 'line':
       return line(p.x1, p.y1, p.x2, p.y2, p.stroke, p.w, p.opacity);
     case 'circle':
-      return circle(p.cx, p.cy, p.r, p.fill, p.opacity, p.live);
+      return circle(p.cx, p.cy, p.r, p.fill, p.opacity, p.live, p.stroke, p.w);
     case 'rect':
       return rect(p.x, p.y, p.w, p.h, p.fill);
     case 'polyline':
