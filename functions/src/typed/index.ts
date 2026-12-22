@@ -393,6 +393,12 @@ export * from './array-creation/index.js';
 // Sorting, searching, partitioning, unique, membership, and set operations (#1610).
 export * from './sorting-sets/index.js';
 
+// Wolfram Language list-processing and functional primitives (#1613).
+export * from './wolfram-lists/index.js';
+
+// Unified dispatchers for operations shared across array/list parity families.
+export { unifiedPartition as partition } from './unified-array-ops.js';
+
 // Numeric precision, machine-limit constants, predicates, real exponent, rational
 // decomposition, and numerical chopping (#1607, #1605), owned by @danielsimonjr/mathts-core.
 export {

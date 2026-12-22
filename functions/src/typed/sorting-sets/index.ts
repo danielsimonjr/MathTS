@@ -15,7 +15,7 @@ export {
   argsortArray as argsort,
   searchsortedArray as searchsorted,
   lexsort,
-  partitionArray as partition,
+  partitionArray,
   argpartitionArray as argpartition,
   type ArraySortKind,
   type ArraySortDirection,

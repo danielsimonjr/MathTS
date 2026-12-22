@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as fns from '../../src/index.js';
+import * as sortingSets from '../../src/typed/sorting-sets/index.js';
 import {
   argpartition,
   argsort,
@@ -981,9 +982,11 @@ describe('mathjs/compat preservation and parallel-PR isolation', () => {
     expect(setMultiplicity(2, [1, 2, 2, 4])).toBe(2);
   });
 
-  it('does not export ordering or deleteDuplicates (owned by #1663)', () => {
-    expect('ordering' in fns).toBe(false);
-    expect('deleteDuplicates' in fns).toBe(false);
+  it('does not export ordering or deleteDuplicates from sorting-sets (owned by #1663)', () => {
+    expect('ordering' in sortingSets).toBe(false);
+    expect('deleteDuplicates' in sortingSets).toBe(false);
+    expect(typeof fns.ordering).toBe('function');
+    expect(typeof fns.deleteDuplicates).toBe('function');
   });
 });
 
