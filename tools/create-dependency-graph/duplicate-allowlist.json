@@ -889,6 +889,19 @@
       "names": ["digits"],
       "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
+    },
+    {
+      "names": ["concatenate", "stack", "flip", "roll", "pad", "ravel", "repeat", "swapaxes"],
+      "filesGlob": ["functions/src/typed/array-manipulation/**", "tensor/src/operations/**"],
+      "reason": "#1611: Distinct data-model surfaces across two decoupled packages (@danielsimonjr/mathts-functions does not depend on @danielsimonjr/mathts-tensor). tensor/src/operations/** operates strictly on strided Tensor objects (preserving dtype and named Index labels and returning Tensor); functions/src/typed/array-manipulation/** operates on plain nested JS arrays, TypedArrays, Matrices, and duck-typed Tensors, returning plain nested JS arrays with full NumPy 2.5.5 option coverage (e.g. concatenate axis=null, ravel order='F', pad linear_ramp/mean/median/maximum/minimum/odd-reflect/callable). Guarded by NumPy 2.5.5 differential tests in functions/tests/typed/array-manipulation/array-manipulation-1611.test.ts."
+    },
+    {
+      "names": ["broadcastTo", "broadcastArrays"],
+      "filesGlob": [
+        "core/src/collections/array.ts",
+        "functions/src/typed/array-manipulation/broadcasting.ts"
+      ],
+      "reason": "#1611: core/src/collections/array.ts exports mathjs-internal broadcasting helpers on @danielsimonjr/mathts-core/internal (used by mathjs factory arithmetic; broadcastArrays(a) returns a unwrapped, no assertAllocSize guard, no 0-D scalar broadcast, no NumPy 0-vs-1 broadcast rule, no Matrix/TypedArray unwrapping). functions/src/typed/array-manipulation/broadcasting.ts exports the public NumPy 2.5.5-compliant broadcastTo and broadcastArrays on @danielsimonjr/mathts-functions. Guarded by functions/tests/typed/array-manipulation/array-manipulation-1611.test.ts."
     }
   ]
 }

@@ -254,7 +254,7 @@ export function inversePermutation(perm: PermutationInput): number[] | CyclesObj
  * @throws {TypeError} If `list` is not an array or `perm` is invalid
  * @throws {RangeError} If `perm` moves an index `>= list.length`
  */
-export function permute<T>(list: readonly T[], perm: PermutationInput): T[] {
+export function permuteList<T>(list: readonly T[], perm: PermutationInput): T[] {
   if (!Array.isArray(list)) {
     throw new TypeError('permute: list must be an array');
   }

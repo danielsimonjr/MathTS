@@ -234,7 +234,7 @@ export function deleteDuplicatesBy<T>(
  * @throws TypeError if `list` is not an array or `elements` is neither an array nor a `Map`.
  * @throws RangeError if a deletion count is `NaN` or a non-integer finite number.
  */
-export function deleteElements<T>(
+export function listDeleteElements<T>(
   list: readonly T[],
   elements: readonly unknown[] | ReadonlyMap<unknown, number>,
   maxPerElement?: number

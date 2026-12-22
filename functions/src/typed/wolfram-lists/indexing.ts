@@ -109,7 +109,7 @@ export function listLast(list: unknown, defaultValue?: unknown): unknown {
  * @returns New array containing all elements of `list` followed by `elem`.
  * @throws TypeError if `list` is not an array.
  */
-export function append<T, U = T>(list: readonly T[], elem: U): (T | U)[] {
+export function listAppend<T, U = T>(list: readonly T[], elem: U): (T | U)[] {
   const arr = assertArrayInput<T>('append', 'list', list);
   assertAllocSize('append', [arr.length + 1]);
   const out: (T | U)[] = arr.slice();
@@ -201,7 +201,7 @@ function resolveTargetParent(
  * @throws TypeError if `list` is not an array or `pos` is invalid.
  * @throws RangeError if any position is out of bounds.
  */
-export function insert<T = unknown>(
+export function listInsert<T = unknown>(
   list: readonly T[],
   elem: unknown,
   pos: WolframPositionSpec

@@ -570,6 +570,8 @@ export function numericArray(
 /**
  * Return the Wolfram-style head / type tag of any value, matching Wolfram `Head[expr]`.
  *
+ * Named `exprHead` to preserve MATLAB's array preview `head(a, k = 8)` (paired with `tail`).
+ *
  * - Arrays -> `'List'`
  * - Integer `number` / `bigint` -> `'Integer'`, finite non-integer `number` -> `'Real'`,
  *   `±Infinity` -> `'DirectedInfinity'`, `NaN` -> `'Indeterminate'`
@@ -582,7 +584,7 @@ export function numericArray(
  * @param expr - Value to inspect.
  * @returns Symbolic head name string.
  */
-export function head(expr: unknown): string {
+export function exprHead(expr: unknown): string {
   if (expr === null) return 'Null';
   if (expr === undefined) return 'Undefined';
   if (Array.isArray(expr)) return 'List';

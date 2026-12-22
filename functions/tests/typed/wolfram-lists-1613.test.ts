@@ -37,7 +37,7 @@ import {
   gather,
   gatherBy,
   groupBy,
-  head,
+  exprHead,
   insert,
   isNothing,
   isNumericArray,
@@ -883,23 +883,23 @@ describe('Wolfram list primitives (#1613 / FN-ARR-7)', () => {
       expect(upTo(Number.POSITIVE_INFINITY).count).toBe(Number.POSITIVE_INFINITY);
     });
 
-    it('head and length inspect Wolfram-style types and top-level lengths', () => {
-      expect(head([1, 2])).toBe('List');
-      expect(head(3)).toBe('Integer');
-      expect(head(3.5)).toBe('Real');
-      expect(head(Number.POSITIVE_INFINITY)).toBe('DirectedInfinity');
-      expect(head(Number.NaN)).toBe('Indeterminate');
-      expect(head('hi')).toBe('String');
-      expect(head(true)).toBe('Boolean');
-      expect(head(nothing)).toBe('Nothing');
-      expect(head(upTo(2))).toBe('UpTo');
-      expect(head(splice([1]))).toBe('Splice');
-      expect(head(threaded([1]))).toBe('Threaded');
-      expect(head(new Complex(1, 2))).toBe('Complex');
-      expect(head(new Fraction(1, 3))).toBe('Rational');
-      expect(head(new BigNumber(5))).toBe('BigNumber');
-      expect(head({ a: 1 })).toBe('Association');
-      expect(head(null)).toBe('Null');
+    it('exprHead and length inspect Wolfram-style types and top-level lengths', () => {
+      expect(exprHead([1, 2])).toBe('List');
+      expect(exprHead(3)).toBe('Integer');
+      expect(exprHead(3.5)).toBe('Real');
+      expect(exprHead(Number.POSITIVE_INFINITY)).toBe('DirectedInfinity');
+      expect(exprHead(Number.NaN)).toBe('Indeterminate');
+      expect(exprHead('hi')).toBe('String');
+      expect(exprHead(true)).toBe('Boolean');
+      expect(exprHead(nothing)).toBe('Nothing');
+      expect(exprHead(upTo(2))).toBe('UpTo');
+      expect(exprHead(splice([1]))).toBe('Splice');
+      expect(exprHead(threaded([1]))).toBe('Threaded');
+      expect(exprHead(new Complex(1, 2))).toBe('Complex');
+      expect(exprHead(new Fraction(1, 3))).toBe('Rational');
+      expect(exprHead(new BigNumber(5))).toBe('BigNumber');
+      expect(exprHead({ a: 1 })).toBe('Association');
+      expect(exprHead(null)).toBe('Null');
 
       expect(length([1, 2, 3])).toBe(3);
       expect(
@@ -1001,7 +1001,7 @@ describe('Wolfram list primitives (#1613 / FN-ARR-7)', () => {
         [3, 4],
       ]);
       expect(isNumericArray(f64)).toBe(true);
-      expect(head(f64)).toBe('NumericArray');
+      expect(exprHead(f64)).toBe('NumericArray');
       expect(length(f64)).toBe(2);
       expect(f64.type).toBe('Real64');
       expect(f64.shape).toEqual([2, 2]);

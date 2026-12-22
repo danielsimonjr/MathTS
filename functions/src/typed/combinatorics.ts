@@ -70,7 +70,7 @@ export {
   cycles,
   permutationCycles,
   inversePermutation,
-  permute,
+  permuteList,
   signature,
   findPermutation,
   hammingDistance,

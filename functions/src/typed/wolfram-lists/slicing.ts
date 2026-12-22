@@ -373,7 +373,7 @@ export function lengthWhile<T>(
  * @returns Array of non-empty runs (`[]` for empty input).
  * @throws TypeError if `list` is not an array or `sameTest` is provided and not a function.
  */
-export function split<T>(list: readonly T[], sameTest?: (prev: T, curr: T) => boolean): T[][] {
+export function listSplit<T>(list: readonly T[], sameTest?: (prev: T, curr: T) => boolean): T[][] {
   const arr = assertArrayInput<T>('split', 'list', list);
   if (sameTest !== undefined) {
     assertFunctionInput('split', 'sameTest', sameTest);
