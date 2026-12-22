@@ -1,6 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { mulberry32, boxMuller, createSeededRng } from '../../src/numeric/rng.js';
-import { createSeededRng as barrelCreate } from '../../src/index.js';
+import {
+  mulberry32,
+  boxMuller,
+  createSeededRng,
+  createSeededRngFromState,
+  type SeededRngState,
+} from '../../src/numeric/rng.js';
+import {
+  createSeededRng as barrelCreate,
+  createSeededRngFromState as barrelFromState,
+} from '../../src/index.js';
 import * as internal from '../../src/internal.js';
 import { rowMajorStrides } from '../../src/numeric/strides.js';
 
@@ -307,6 +316,98 @@ describe('createSeededRng', () => {
     for (const c of counts) {
       expect(c).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it('serializes and restores exact stream state, Box-Muller spare, and fork seed', () => {
+    expect(barrelFromState).toBe(createSeededRngFromState);
+
+    const a = createSeededRng(42);
+    for (let i = 0; i < 5; i++) a.next();
+    a.nextInt(17);
+    // Single normal() populates the Box-Muller spare.
+    const zFirst = a.normal();
+    expect(Number.isFinite(zFirst)).toBe(true);
+
+    const snap = a.serialize();
+    expect(snap).toEqual(a.getState());
+    expect(snap.version).toBe(1);
+    expect(snap.seed).toBe(42);
+    expect(snap.spare).not.toBeNull();
+
+    // JSON round-trip preserves exact state.
+    const parsed = JSON.parse(JSON.stringify(snap)) as SeededRngState;
+    const b = createSeededRngFromState(parsed);
+
+    expect(b.seed).toBe(42);
+    // Next normal() consumes the exact cached spare, then subsequent draws match bit-for-bit.
+    for (let i = 0; i < 12; i++) {
+      expect(Object.is(b.normal(), a.normal())).toBe(true);
+      expect(Object.is(b.next(), a.next())).toBe(true);
+      expect(b.nextInt(100)).toBe(a.nextInt(100));
+    }
+    // Fork child matches original seed fork.
+    expect(b.fork('island:0').next()).toBe(createSeededRng(42).fork('island:0').next());
+
+    // In-place restore rewinds the stream back to snap bit-for-bit.
+    const c = createSeededRng(42);
+    c.restore(parsed);
+    const d = createSeededRngFromState(parsed);
+    for (let i = 0; i < 10; i++) {
+      expect(Object.is(c.normal(), d.normal())).toBe(true);
+      expect(Object.is(c.next(), d.next())).toBe(true);
+    }
+
+    // String seed also survives serialize -> createSeededRngFromState.
+    const strA = createSeededRng('symbolic-regression');
+    strA.next();
+    strA.next();
+    const strSnap = strA.serialize();
+    const strB = createSeededRngFromState(strSnap);
+    expect(strB.seed).toBe(strA.seed);
+    expect(strB.next()).toBe(strA.next());
+    expect(strB.fork('fit').next()).toBe(strA.fork('fit').next());
+  });
+
+  it('validates snapshots strictly in restore and createSeededRngFromState', () => {
+    const rng = createSeededRng(7);
+    const valid = rng.serialize();
+
+    expect(() => Reflect.apply(createSeededRngFromState, undefined, [null])).toThrow(TypeError);
+    expect(() => Reflect.apply(createSeededRngFromState, undefined, [[]])).toThrow(TypeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, version: '1' }])
+    ).toThrow(TypeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, version: 2 }])
+    ).toThrow(RangeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, seed: '7' }])
+    ).toThrow(TypeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, seed: 1.5 }])
+    ).toThrow(RangeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, state: '0' }])
+    ).toThrow(TypeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, state: 2 ** 32 }])
+    ).toThrow(RangeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, spare: '0' }])
+    ).toThrow(TypeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [{ ...valid, spare: Number.NaN }])
+    ).toThrow(RangeError);
+    expect(() =>
+      Reflect.apply(createSeededRngFromState, undefined, [
+        { ...valid, spare: Number.POSITIVE_INFINITY },
+      ])
+    ).toThrow(RangeError);
+
+    // Mismatched seed in restore() throws RangeError without altering the stream.
+    const before = rng.serialize();
+    expect(() => rng.restore({ ...valid, seed: 8 })).toThrow(RangeError);
+    expect(rng.serialize()).toEqual(before);
   });
 });
 

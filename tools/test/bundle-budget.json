@@ -3,7 +3,7 @@
   "files": {
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
-    "core/dist/index.js": 352256,
+    "core/dist/index.js": 360448,
     "core/dist/special.js": 49152,
     "core/dist/internal.js": 352256,
     "core/dist/factory-substrate.js": 270336,
@@ -18,8 +18,8 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1638400,
-    "functions/dist/subpath-evaluate.js": 1146880,
+    "functions/dist/index.js": 1769472,
+    "functions/dist/subpath-evaluate.js": 1163264,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 573440,
     "functions/dist/matrix/kron-arrays.js": 768,
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2883584
+      "maxBytes": 2949120
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2883584
+      "maxBytes": 2949120
     }
   ]
 }

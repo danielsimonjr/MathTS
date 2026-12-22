@@ -13,6 +13,7 @@ import {
   createSimplify,
   createScalarNodeBridge,
   setScalarSimplifier,
+  setScalarTexRenderer,
 } from '../dependencies.js';
 import { type FactoryCallable, type ScalarValue, type SpectralResult } from './tier-01.js';
 import { _ConstantNode, _SymbolNode, _OperatorNode, _FunctionNode } from './tier-10.js';
@@ -85,4 +86,5 @@ const { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex } = createScalar
 
 export { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex };
 setScalarSimplifier((node) => simplifyScalar(node));
+setScalarTexRenderer((node) => scalarToTex(node));
 export type { MathNode, StringOptions, SimplifyOptions } from '../../scalar/scalar-node-bridge.js';

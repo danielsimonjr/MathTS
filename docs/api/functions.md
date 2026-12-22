@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1635 exports).
 
 ### Functions by category
 
@@ -1888,7 +1888,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (307):
+**Other exports (uncategorized)** (325):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -1904,6 +1904,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `atand` (typed)
 `bicg` (numeric)
 `bicgstabl` (numeric)
+`bindScalarParameters` (scalar)
 `block` (typed)
 `cart2pol` (typed)
 `cart2sph` (typed)
@@ -1914,6 +1915,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `colamd` (numeric)
 `colperm` (numeric)
 `compile` (support)
+`compileScalarVariableGradient` (scalar)
 `computeUncertainty` (cas)
 `copy` (typed)
 `copyArray` (typed)
@@ -1931,6 +1933,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createAtan` (factories)
 `createAtan2` (factories)
 `createAtanh` (factories)
+`createBreakConnectionMutation` (scalar)
 `createCbrt` (factories)
 `createCeil` (factories)
 `createCompare` (factories)
@@ -1948,6 +1951,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createExpm1` (factories)
 `createFix` (factories)
 `createFloor` (factories)
+`createFormConnectionMutation` (scalar)
 `createGcd` (factories)
 `createHypot` (factories)
 `createInstanceEvaluator` (support)
@@ -2002,13 +2006,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `emptyLike` (typed)
 `equilibrate` (numeric)
 `etree` (numeric)
+`evalDiffTreeArray` (scalar)
 `expmMultiply` (numeric)
+`extendOperators` (scalar)
+`extractExtraMappings` (scalar)
 `eye` (typed)
 `factorized` (numeric)
 `floorDivide` (typed)
 `freqspace` (typed)
 `fromDMS` (typed)
 `fromfunction` (typed)
+`frontToCsv` (scalar)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
@@ -2111,6 +2119,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`parseEquationCsv` (scalar)
 `pcg` (numeric)
 `pol2cart` (typed)
 `pol2xy` (typed)
@@ -2126,6 +2135,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `repelem` (typed)
 `repmat` (typed)
 `rotateTensor` (geometry)
+`scalarToEquationString` (scalar)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
@@ -2165,6 +2175,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
+`sympy2jax` (scalar)
+`sympy2torch` (scalar)
 `symrcm` (numeric)
 `tand` (typed)
 `tfqmr` (numeric)
@@ -2174,7 +2186,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `tocsr` (numeric)
 `todia` (numeric)
 `todok` (numeric)
+`toJaxSource` (scalar)
+`toJsSource` (scalar)
 `tolil` (numeric)
+`toOnnxGraph` (scalar)
+`toSympySource` (scalar)
+`toTensorFlowGraph` (scalar)
+`toTorchSource` (scalar)
 `tri` (typed)
 `unmesh` (numeric)
 `vec2Add` (geometry)
@@ -2197,7 +2215,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `xyz2sph` (typed)
 `zerosLike` (typed)
 
-### Constants & values (82)
+### Constants & values (84)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -2211,7 +2229,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
+`DEFAULT_BINARY_OPERATORS`
 `DEFAULT_MUTATION_WEIGHTS`
+`DEFAULT_UNARY_OPERATORS`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
 `EARTH_RADIUS_KM`
@@ -2282,7 +2302,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (31)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -2304,13 +2324,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `LinearOperator`
 `MatrixIndex`
 `MultinomialQMC`
+`MultitargetSymbolicRegressor`
 `MultivariateNormalQMC`
 `Parser`
 `PoissonDisk`
 `QMCEngine`
 `Sobol`
 `Spa`
+`StructuredLoggerSpec`
 `SuperLU`
+`SymbolicRegressor`
+`TensorBoardLoggerSpec`
 
 ### Namespace aggregates (16)
 

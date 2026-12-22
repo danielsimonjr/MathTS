@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1635** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1635 exports).
 
 ### Functions by category
 
@@ -4629,7 +4629,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (307):
+**Other exports (uncategorized)** (325):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -4645,6 +4645,7 @@ await terminatePool();
 `atand` (typed)
 `bicg` (numeric)
 `bicgstabl` (numeric)
+`bindScalarParameters` (scalar)
 `block` (typed)
 `cart2pol` (typed)
 `cart2sph` (typed)
@@ -4655,6 +4656,7 @@ await terminatePool();
 `colamd` (numeric)
 `colperm` (numeric)
 `compile` (support)
+`compileScalarVariableGradient` (scalar)
 `computeUncertainty` (cas)
 `copy` (typed)
 `copyArray` (typed)
@@ -4672,6 +4674,7 @@ await terminatePool();
 `createAtan` (factories)
 `createAtan2` (factories)
 `createAtanh` (factories)
+`createBreakConnectionMutation` (scalar)
 `createCbrt` (factories)
 `createCeil` (factories)
 `createCompare` (factories)
@@ -4689,6 +4692,7 @@ await terminatePool();
 `createExpm1` (factories)
 `createFix` (factories)
 `createFloor` (factories)
+`createFormConnectionMutation` (scalar)
 `createGcd` (factories)
 `createHypot` (factories)
 `createInstanceEvaluator` (support)
@@ -4743,13 +4747,17 @@ await terminatePool();
 `emptyLike` (typed)
 `equilibrate` (numeric)
 `etree` (numeric)
+`evalDiffTreeArray` (scalar)
 `expmMultiply` (numeric)
+`extendOperators` (scalar)
+`extractExtraMappings` (scalar)
 `eye` (typed)
 `factorized` (numeric)
 `floorDivide` (typed)
 `freqspace` (typed)
 `fromDMS` (typed)
 `fromfunction` (typed)
+`frontToCsv` (scalar)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
@@ -4852,6 +4860,7 @@ await terminatePool();
 `onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`parseEquationCsv` (scalar)
 `pcg` (numeric)
 `pol2cart` (typed)
 `pol2xy` (typed)
@@ -4867,6 +4876,7 @@ await terminatePool();
 `repelem` (typed)
 `repmat` (typed)
 `rotateTensor` (geometry)
+`scalarToEquationString` (scalar)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
@@ -4906,6 +4916,8 @@ await terminatePool();
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
+`sympy2jax` (scalar)
+`sympy2torch` (scalar)
 `symrcm` (numeric)
 `tand` (typed)
 `tfqmr` (numeric)
@@ -4915,7 +4927,13 @@ await terminatePool();
 `tocsr` (numeric)
 `todia` (numeric)
 `todok` (numeric)
+`toJaxSource` (scalar)
+`toJsSource` (scalar)
 `tolil` (numeric)
+`toOnnxGraph` (scalar)
+`toSympySource` (scalar)
+`toTensorFlowGraph` (scalar)
+`toTorchSource` (scalar)
 `tri` (typed)
 `unmesh` (numeric)
 `vec2Add` (geometry)
@@ -4938,7 +4956,7 @@ await terminatePool();
 `xyz2sph` (typed)
 `zerosLike` (typed)
 
-### Constants & values (82)
+### Constants & values (84)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -4952,7 +4970,9 @@ await terminatePool();
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
+`DEFAULT_BINARY_OPERATORS`
 `DEFAULT_MUTATION_WEIGHTS`
+`DEFAULT_UNARY_OPERATORS`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
 `EARTH_RADIUS_KM`
@@ -5023,7 +5043,7 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (31)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -5045,13 +5065,17 @@ await terminatePool();
 `LinearOperator`
 `MatrixIndex`
 `MultinomialQMC`
+`MultitargetSymbolicRegressor`
 `MultivariateNormalQMC`
 `Parser`
 `PoissonDisk`
 `QMCEngine`
 `Sobol`
 `Spa`
+`StructuredLoggerSpec`
 `SuperLU`
+`SymbolicRegressor`
+`TensorBoardLoggerSpec`
 
 ### Namespace aggregates (16)
 
