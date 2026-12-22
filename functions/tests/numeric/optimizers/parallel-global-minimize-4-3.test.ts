@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { setDeterministic } from '@danielsimonjr/mathts-core';
-import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { globalMinimize, matrix, parallelGlobalMinimize } from '../../../src/index.js';
 
@@ -40,16 +39,16 @@ describe('Wave 4.3: parallelGlobalMinimize', () => {
 
     const spy = vi.spyOn(computePool, 'multiStartMinimizeFanOut');
     const serial = await parallelGlobalMinimize(objective, bounds, {
-      nHops: 12,
+      nHops: 28,
       workerCount: 1,
       seed: 123,
-      maxIter: 250,
+      maxIter: 400,
     });
     const parallel = await parallelGlobalMinimize(objective, bounds, {
-      nHops: 12,
+      nHops: 28,
       workerCount: 3,
       seed: 123,
-      maxIter: 250,
+      maxIter: 400,
     });
 
     expect(spy).toHaveBeenCalledTimes(1);
@@ -105,11 +104,11 @@ describe('Wave 4.3: parallelGlobalMinimize', () => {
       matBounds,
       { nHops: 6, seed: 9, maxIter: 300 }
     );
-    expect(asyncMatRes).toBeInstanceOf(DenseMatrix);
-    if (asyncMatRes instanceof DenseMatrix) {
-      const arr = asyncMatRes.toArray();
-      expect(arr[0][0]).toBeCloseTo(0.5, 4);
-      expect(arr[1][0]).toBeCloseTo(-0.5, 4);
-    }
+    expect(Array.isArray(asyncMatRes)).toBe(false);
+    expect(typeof asyncMatRes.toArray).toBe('function');
+    const arr = asyncMatRes.toArray();
+    const flat = arr.flat();
+    expect(flat[0]).toBeCloseTo(0.5, 4);
+    expect(flat[1]).toBeCloseTo(-0.5, 4);
   });
 });

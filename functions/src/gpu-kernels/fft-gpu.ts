@@ -82,6 +82,8 @@ const WORKGROUP_SIZE = 64;
 const FFT_GPU_MIN_ELEMENTS = 262_144;
 
 const SHADER_KEY = 'fft:stockham';
+const BATCHED_SHADER_KEY = 'fft:stockham-batched';
+const TRANSPOSE_SHADER_KEY = 'fft:transpose';
 
 /**
  * One Stockham radix-2 pass.
@@ -129,12 +131,76 @@ const STOCKHAM_WGSL = `
   }
 `;
 
+/**
+ * Batched Stockham radix-2 pass over `batchSize` contiguous length-`n` frames (Wave 5.1).
+ * `params = (n, ns, inverse, batchSize)`. Bounds-checked against `batchSize * (n / 2)`.
+ */
+const BATCHED_STOCKHAM_WGSL = `
+  @group(0) @binding(0) var<storage, read> src: array<vec2<f32>>;
+  @group(0) @binding(1) var<storage, read_write> dst: array<vec2<f32>>;
+  @group(0) @binding(2) var<uniform> params: vec4<u32>; // n, ns, inverse, batchSize
+
+  fn cmul(a: vec2<f32>, b: vec2<f32>) -> vec2<f32> {
+    return vec2<f32>(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
+  }
+
+  @compute @workgroup_size(${WORKGROUP_SIZE})
+  fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let n = params.x;
+    let ns = params.y;
+    let half = n / 2u;
+    let totalHalf = half * params.w;
+    let g = gid.x;
+    if (g >= totalHalf) { return; }
+
+    let batch = g / half;
+    let i = g - batch * half;
+    let base = batch * n;
+
+    let sgn = select(-1.0, 1.0, params.z == 1u);
+    let angle = sgn * 2.0 * 3.14159265358979323846 * f32(i % ns) / f32(ns * 2u);
+    let tw = vec2<f32>(cos(angle), sin(angle));
+
+    let v0 = src[base + i];
+    let v1 = cmul(src[base + i + half], tw);
+
+    let idxD = base + (i / ns) * ns * 2u + (i % ns);
+    dst[idxD] = v0 + v1;
+    dst[idxD + ns] = v0 - v1;
+  }
+`;
+
+/**
+ * Complex 2D transpose shader (`rows x cols` -> `cols x rows`) for GPU 2D FFT (Wave 5.1).
+ * Bounds-checked against `rows * cols`.
+ */
+const TRANSPOSE_WGSL = `
+  @group(0) @binding(0) var<storage, read> src: array<vec2<f32>>;
+  @group(0) @binding(1) var<storage, read_write> dst: array<vec2<f32>>;
+  @group(0) @binding(2) var<uniform> params: vec4<u32>; // rows, cols, _, _
+
+  @compute @workgroup_size(${WORKGROUP_SIZE})
+  fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let rows = params.x;
+    let cols = params.y;
+    let total = rows * cols;
+    let idx = gid.x;
+    if (idx >= total) { return; }
+
+    let r = idx / cols;
+    let c = idx - r * cols;
+    dst[c * rows + r] = src[idx];
+  }
+`;
+
 interface Resources {
   device: GPUDevice;
   shaders: ShaderManager;
   pool: BufferPool;
-  /** Per-stage uniform buffers, keyed by `${n}:${inverse}` — `ns` differs per pass. */
+  /** Per-stage uniform buffers, keyed by `${n}:${inverse}:${batchSize}` — `ns` differs per pass. */
   stageUniforms: Map<string, GPUBuffer[]>;
+  /** Transpose uniform buffers keyed by `${rows}:${cols}`. */
+  transposeUniforms: Map<string, GPUBuffer>;
 }
 
 let resources: Resources | null = null;
@@ -151,9 +217,17 @@ async function getResources(options?: GPUContextOptions): Promise<Resources | nu
   const ctx = getGlobalGPUContext();
   const shaders = new ShaderManager(ctx);
   shaders.registerShader(SHADER_KEY, STOCKHAM_WGSL);
+  shaders.registerShader(BATCHED_SHADER_KEY, BATCHED_STOCKHAM_WGSL);
+  shaders.registerShader(TRANSPOSE_SHADER_KEY, TRANSPOSE_WGSL);
   shaders.precompileRegistered();
 
-  resources = { device, shaders, pool: new BufferPool(ctx), stageUniforms: new Map() };
+  resources = {
+    device,
+    shaders,
+    pool: new BufferPool(ctx),
+    stageUniforms: new Map(),
+    transposeUniforms: new Map(),
+  };
   return resources;
 }
 
@@ -161,6 +235,7 @@ async function getResources(options?: GPUContextOptions): Promise<Resources | nu
 export function resetGpuFft(): void {
   if (!resources) return;
   for (const bufs of resources.stageUniforms.values()) bufs.forEach((b) => b.destroy());
+  for (const b of resources.transposeUniforms.values()) b.destroy();
   resources.pool.destroy();
   resources = null;
 }
@@ -350,6 +425,242 @@ async function fftGpuDispatchImpl(
         await res.device.popErrorScope();
       } catch {
         /* device already gone — nothing to balance */
+      }
+    }
+    if (res) {
+      if (bufA) res.pool.release(bufA);
+      if (bufB) res.pool.release(bufB);
+      if (staging) res.pool.release(staging);
+    }
+  }
+}
+
+function stageUniformsForBatch(
+  res: Resources,
+  n: number,
+  inverse: boolean,
+  batchSize: number
+): GPUBuffer[] {
+  const key = `${n}:${inverse ? 1 : 0}:${batchSize}`;
+  const cached = res.stageUniforms.get(key);
+  if (cached) return cached;
+
+  const stages = Math.log2(n);
+  const bufs: GPUBuffer[] = [];
+  for (let s = 0, ns = 1; s < stages; s++, ns *= 2) {
+    const u = res.device.createBuffer({
+      size: 16,
+      usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+      label: `fft2d-stage-${s}`,
+    });
+    res.device.queue.writeBuffer(u, 0, new Uint32Array([n, ns, inverse ? 1 : 0, batchSize]));
+    bufs.push(u);
+  }
+  res.stageUniforms.set(key, bufs);
+  return bufs;
+}
+
+function transposeUniformFor(res: Resources, rows: number, cols: number): GPUBuffer {
+  const key = `${rows}:${cols}`;
+  const cached = res.transposeUniforms.get(key);
+  if (cached) return cached;
+
+  const u = res.device.createBuffer({
+    size: 16,
+    usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+    label: `fft2d-transpose-${rows}x${cols}`,
+  });
+  res.device.queue.writeBuffer(u, 0, new Uint32Array([rows, cols, 0, 0]));
+  res.transposeUniforms.set(key, u);
+  return u;
+}
+
+/**
+ * Run a 2D radix-2 FFT on the GPU with a single upload, on-GPU row passes,
+ * on-GPU transpose, on-GPU column passes, transpose back, and a single readback (Wave 5.1).
+ *
+ * Threshold semantics: `FFT_GPU_MIN_ELEMENTS` (`262_144`, e.g. `512 × 512`) counts
+ * total elements per single 2D transform (`rows * cols`), not across an external batch
+ * of independent small transforms. Both `rows` and `cols` must be powers of two.
+ *
+ * Never-throw contract: returns `null` whenever `enableGpu()` is off (unless
+ * `options.gpu === true`), `rows * cols < FFT_GPU_MIN_ELEMENTS`, either dimension is
+ * not a power of two, WebGPU is unavailable, or a device limit / validation error occurs.
+ */
+export function fft2dGpuDispatch(
+  real: Float64Array,
+  imag: Float64Array,
+  rows: number,
+  cols: number,
+  inverse = false,
+  options?: GpuFftOptions
+): Promise<GpuFftResult | null> {
+  // Cheap gates outside serializeGpu so CPU calls never wait behind an in-flight GPU pass.
+  if (!implicitGpuAllowed(options)) return Promise.resolve(null);
+  if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows <= 0 || cols <= 0) {
+    return Promise.resolve(null);
+  }
+  const total = rows * cols;
+  if (real.length !== total || imag.length !== total) return Promise.resolve(null);
+  if (total < FFT_GPU_MIN_ELEMENTS) return Promise.resolve(null);
+  if (!isPowerOf2(rows) || !isPowerOf2(cols)) return Promise.resolve(null);
+
+  return serializeGpu(() => fft2dGpuDispatchImpl(real, imag, rows, cols, inverse, options));
+}
+
+async function fft2dGpuDispatchImpl(
+  real: Float64Array,
+  imag: Float64Array,
+  rows: number,
+  cols: number,
+  inverse: boolean,
+  options?: GpuFftOptions
+): Promise<GpuFftResult | null> {
+  const total = rows * cols;
+  const bytes = total * 8; // vec2<f32>
+  const transposeWorkgroups = Math.ceil(total / WORKGROUP_SIZE);
+  const butterflyWorkgroups = Math.ceil(total / 2 / WORKGROUP_SIZE);
+
+  let res: Resources | undefined;
+  let bufA: GPUBuffer | undefined;
+  let bufB: GPUBuffer | undefined;
+  let staging: GPUBuffer | undefined;
+  let scopePushed = false;
+  let scopePopped = false;
+
+  try {
+    const r = await getResources(options);
+    if (!r) return null;
+    res = r;
+    const { device, shaders, pool } = r;
+
+    const limits = device.limits;
+    if (transposeWorkgroups > limits.maxComputeWorkgroupsPerDimension) return null;
+    if (bytes > limits.maxStorageBufferBindingSize) return null;
+    if (bytes > limits.maxBufferSize) return null;
+
+    const rowStages = cols > 1 ? stageUniformsForBatch(r, cols, inverse, rows) : [];
+    const colStages = rows > 1 ? stageUniformsForBatch(r, rows, inverse, cols) : [];
+    const transRowToCol = transposeUniformFor(r, rows, cols);
+    const transColToRow = transposeUniformFor(r, cols, rows);
+
+    const input = new Float32Array(total * 2);
+    for (let i = 0; i < total; i++) {
+      input[i * 2] = real[i];
+      input[i * 2 + 1] = imag[i];
+    }
+
+    device.pushErrorScope('validation');
+    scopePushed = true;
+
+    bufA = pool.acquireStorageBuffer(bytes, 'fft2d-a', true, true);
+    bufB = pool.acquireStorageBuffer(bytes, 'fft2d-b', true, true);
+    staging = pool.acquireStagingBuffer(bytes, 'fft2d-staging');
+
+    device.queue.writeBuffer(bufA, 0, input);
+
+    const fftPipeline = shaders.getRegisteredPipeline(BATCHED_SHADER_KEY);
+    const transPipeline = shaders.getRegisteredPipeline(TRANSPOSE_SHADER_KEY);
+    const encoder = device.createCommandEncoder({ label: 'fft2d-stockham' });
+
+    let src = bufA;
+    let dst = bufB;
+
+    // Pass 1: FFT along every row (length `cols`, batch `rows`)
+    for (let s = 0; s < rowStages.length; s++) {
+      const bindGroup = device.createBindGroup({
+        layout: fftPipeline.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: src } },
+          { binding: 1, resource: { buffer: dst } },
+          { binding: 2, resource: { buffer: rowStages[s] } },
+        ],
+      });
+      const pass = encoder.beginComputePass({ label: `fft2d-row-${s}` });
+      pass.setPipeline(fftPipeline);
+      pass.setBindGroup(0, bindGroup);
+      pass.dispatchWorkgroups(butterflyWorkgroups);
+      pass.end();
+      [src, dst] = [dst, src];
+    }
+
+    // Pass 2: Transpose (rows x cols) -> (cols x rows), then FFT along every column
+    if (colStages.length > 0) {
+      const bindTrans1 = device.createBindGroup({
+        layout: transPipeline.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: src } },
+          { binding: 1, resource: { buffer: dst } },
+          { binding: 2, resource: { buffer: transRowToCol } },
+        ],
+      });
+      const passT1 = encoder.beginComputePass({ label: 'fft2d-transpose-1' });
+      passT1.setPipeline(transPipeline);
+      passT1.setBindGroup(0, bindTrans1);
+      passT1.dispatchWorkgroups(transposeWorkgroups);
+      passT1.end();
+      [src, dst] = [dst, src];
+
+      for (let s = 0; s < colStages.length; s++) {
+        const bindGroup = device.createBindGroup({
+          layout: fftPipeline.getBindGroupLayout(0),
+          entries: [
+            { binding: 0, resource: { buffer: src } },
+            { binding: 1, resource: { buffer: dst } },
+            { binding: 2, resource: { buffer: colStages[s] } },
+          ],
+        });
+        const pass = encoder.beginComputePass({ label: `fft2d-col-${s}` });
+        pass.setPipeline(fftPipeline);
+        pass.setBindGroup(0, bindGroup);
+        pass.dispatchWorkgroups(butterflyWorkgroups);
+        pass.end();
+        [src, dst] = [dst, src];
+      }
+
+      const bindTrans2 = device.createBindGroup({
+        layout: transPipeline.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: src } },
+          { binding: 1, resource: { buffer: dst } },
+          { binding: 2, resource: { buffer: transColToRow } },
+        ],
+      });
+      const passT2 = encoder.beginComputePass({ label: 'fft2d-transpose-2' });
+      passT2.setPipeline(transPipeline);
+      passT2.setBindGroup(0, bindTrans2);
+      passT2.dispatchWorkgroups(transposeWorkgroups);
+      passT2.end();
+      [src, dst] = [dst, src];
+    }
+
+    encoder.copyBufferToBuffer(src, 0, staging, 0, bytes);
+    device.queue.submit([encoder.finish()]);
+
+    const validationError = await device.popErrorScope();
+    scopePopped = true;
+    if (validationError) return null;
+
+    await staging.mapAsync(GPUMapMode.READ, 0, bytes);
+    const packed = new Float32Array(staging.getMappedRange(0, bytes).slice(0));
+    staging.unmap();
+
+    const outRe = new Float64Array(total);
+    const outIm = new Float64Array(total);
+    const scale = inverse ? 1 / total : 1;
+    for (let i = 0; i < total; i++) {
+      outRe[i] = packed[i * 2] * scale;
+      outIm[i] = packed[i * 2 + 1] * scale;
+    }
+    return { real: outRe, imag: outIm };
+  } catch {
+    return null;
+  } finally {
+    if (res && scopePushed && !scopePopped) {
+      try {
+        await res.device.popErrorScope();
+      } catch {
+        /* device already gone */
       }
     }
     if (res) {

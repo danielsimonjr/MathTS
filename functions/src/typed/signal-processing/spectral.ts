@@ -10,6 +10,7 @@ import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftCoreFloat64, fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
 import { windowFunctionCore } from '../../signal/spectral/spectral-segments.js';
 import { windowFunction } from './windows.js';
+import { fft2dGpuDispatch, type GpuFftOptions } from '../../gpu-kernels/fft-gpu.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
@@ -126,6 +127,73 @@ export function fft2d(xInput: NativeMatrixInput<number[][]>): {
   }
 
   return { real: outReal, imag: outImag };
+}
+
+/**
+ * Asynchronous 2D FFT with opt-in WebGPU acceleration (Wave 5.1).
+ *
+ * Keeps synchronous {@link fft2d} untouched on JS. When `enableGpu()` is enabled
+ * (or `{ gpu: true }` is passed), both dimensions are powers of two, and
+ * `rows * cols >= 262_144` (elements per 2D transform), dispatches the entire
+ * 2D transform (row passes, transpose, column passes, transpose back) in a
+ * single WebGPU submission (`f32` precision, ~4e-7 peak-relative). In all other
+ * cases — or if WebGPU is unavailable or declines — falls back transparently to
+ * exact f64 {@link fft2d}.
+ *
+ * @param xInput - 2D real matrix (`number[][]` or `DenseMatrix`/`SparseMatrix`)
+ * @param options - Optional GPU dispatch options (`{ gpu?: boolean }`)
+ * @returns Promise of `{ real: number[][], imag: number[][] }`
+ */
+export async function fft2dAsync(
+  xInput: NativeMatrixInput<number[][]>,
+  options?: GpuFftOptions
+): Promise<{ real: number[][]; imag: number[][] }> {
+  const x: number[][] = nativeMatrixRows(xInput);
+  if (!Array.isArray(x)) throw new TypeError('fft2dAsync: expected a 2-D array');
+  const rows: i32 = x.length;
+  if (rows === 0) return { real: [], imag: [] };
+  const isRow = (row: unknown): boolean =>
+    Array.isArray(row) || (ArrayBuffer.isView(row) && !(row instanceof DataView));
+  const cols: i32 = isRow(x[0]) ? x[0].length : 0;
+  for (let r: i32 = 0; r < rows; r++) {
+    if (!isRow(x[r]) || Array.isArray(x[r][0])) {
+      throw new TypeError('fft2dAsync: expected a 2-D array');
+    }
+    if (x[r].length !== cols) {
+      throw new RangeError(
+        `fft2dAsync: every row must have ${cols} values (row ${r} has ${x[r].length})`
+      );
+    }
+  }
+  if (cols === 0) {
+    return { real: x.map(() => []), imag: x.map(() => []) };
+  }
+
+  const total = rows * cols;
+  if (total >= 262_144 && (rows & (rows - 1)) === 0 && (cols & (cols - 1)) === 0) {
+    const flatRe = new Float64Array(total);
+    const flatIm = new Float64Array(total);
+    for (let r: i32 = 0; r < rows; r++) {
+      const base = r * cols;
+      const row = x[r];
+      for (let c: i32 = 0; c < cols; c++) flatRe[base + c] = row[c];
+    }
+    const gpuRes = await fft2dGpuDispatch(flatRe, flatIm, rows, cols, false, options);
+    if (gpuRes) {
+      const outReal: number[][] = Array.from({ length: rows }, () => new Array<number>(cols));
+      const outImag: number[][] = Array.from({ length: rows }, () => new Array<number>(cols));
+      for (let r: i32 = 0; r < rows; r++) {
+        const base = r * cols;
+        for (let c: i32 = 0; c < cols; c++) {
+          outReal[r][c] = gpuRes.real[base + c];
+          outImag[r][c] = gpuRes.imag[base + c];
+        }
+      }
+      return { real: outReal, imag: outImag };
+    }
+  }
+
+  return fft2d(x);
 }
 
 // =============================================================================

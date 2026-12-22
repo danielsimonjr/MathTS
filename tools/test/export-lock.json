@@ -7647,6 +7647,9 @@
       "convolve": {
         "kind": "function"
       },
+      "convolveAsync": {
+        "kind": "function"
+      },
       "coordinateTransform": {
         "kind": "function"
       },
@@ -7663,6 +7666,9 @@
         "kind": "function"
       },
       "correlate": {
+        "kind": "function"
+      },
+      "correlateAsync": {
         "kind": "function"
       },
       "corrmtx": {
@@ -8479,6 +8485,9 @@
         "kind": "function"
       },
       "fft2d": {
+        "kind": "function"
+      },
+      "fft2dAsync": {
         "kind": "function"
       },
       "fftGpuDispatch": {
@@ -18341,7 +18350,13 @@
       "convolve": {
         "kind": "function"
       },
+      "convolveAsync": {
+        "kind": "function"
+      },
       "correlate": {
+        "kind": "function"
+      },
+      "correlateAsync": {
         "kind": "function"
       },
       "corrmtx": {
@@ -18384,6 +18399,9 @@
         "kind": "function"
       },
       "fft2d": {
+        "kind": "function"
+      },
+      "fft2dAsync": {
         "kind": "function"
       },
       "fftconvolve": {

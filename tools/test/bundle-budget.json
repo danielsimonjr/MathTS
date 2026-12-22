@@ -19,7 +19,7 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 1802240,
-    "functions/dist/subpath-evaluate.js": 1212416,
+    "functions/dist/subpath-evaluate.js": 1245184,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 581632,
     "functions/dist/matrix/kron-arrays.js": 768,
