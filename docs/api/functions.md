@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1634 exports).
 
 ### Functions by category
 
@@ -1065,7 +1065,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (94):
+**Probability Distributions** (107):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -1083,6 +1083,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `circmean` (statistics)
 `circstd` (statistics)
 `circvar` (statistics)
+`defaultRng` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
 `discrepancy` (statistics)
@@ -1134,10 +1135,22 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `pickRandom` (typed)
 `poissonDist` (typed)
 `poissonPMF` (typed)
+`rand` (statistics)
+`randi` (statistics)
+`randn` (statistics)
 `random` (typed)
+`randomComplex` (statistics)
+`randomGeneratorState` (statistics)
+`randomInstance` (statistics)
 `randomInt` (typed)
+`randomPermutation` (statistics)
+`randomSeeding` (statistics)
+`randomVariate` (statistics)
+`randomWord` (statistics)
+`randperm` (statistics)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`rng` (statistics)
 `scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
@@ -2282,9 +2295,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (37)
 
 `ArgumentsError`
+`BitGenerator`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
@@ -2294,6 +2308,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `DiaMatrix`
 `DokMatrix`
 `FibonacciHeap`
+`Generator`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`
@@ -2303,11 +2318,19 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `LilMatrix`
 `LinearOperator`
 `MatrixIndex`
+`MRG32k3a`
+`MT19937`
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `Parser`
+`PCG64`
+`PCG64DXSM`
+`Philox`
 `PoissonDisk`
 `QMCEngine`
+`RandStream`
+`SeedSequence`
+`SFC64`
 `Sobol`
 `Spa`
 `SuperLU`

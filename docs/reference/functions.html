@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1634** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -1563,6 +1563,36 @@
       | `random([min, max])`     | Uniform random number           |
       | `randomInt([min, max])`  | Uniform random integer          |
       | `pickRandom(array[, n])` | Random element(s) from an array |
+
+      ### Random Generator API & Samplers
+
+      Modern seeded random generator architecture matching `numpy.random` (NumPy 2.5.5, bit-exact `SeedSequence` and BitGenerators), MATLAB `RandStream`/`rng`/`rand`/`randn`/`randi`/`randperm`, and Wolfram `Random*` utilities, exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions`. Independent of the mathjs-pinned `random`/`randomInt`/`pickRandom` stream (`seedProbabilityRng`).
+
+      | Function / Class                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Accel |
+      | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+      | `defaultRng([seed])`                            | Construct a `Generator` backed by `PCG64` (NumPy 2.5.5 `default_rng` bit-exact); passes through an existing `Generator` or wraps any `BitGenerator`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | —     |
+      | `Generator(bitGenerator)`                       | Seeded sampler container with `.random()`, `.integers()` (with `endpoint` and `dtype`), `.bytes()`, `.choice()` (`replace`, `p`, `axis`, shape, `shuffle`), `.shuffle()`, `.permutation()`, `.permuted()`, `.spawn()`, and 35 continuous/discrete distribution sampler methods (normal, uniform, beta, binomial, chisquare, exponential, gamma, lognormal, multivariateNormal, poisson, standardT, dirichlet, f, geometric, gumbel, hypergeometric, laplace, logistic, logseries, multinomial, multivariateHypergeometric, negativeBinomial, noncentralChisquare, noncentralF, pareto [Lomax/Type II], power, rayleigh, standardCauchy, standardExponential, standardGamma, triangular, vonmises, wald, weibull, zipf) | —     |
+      | `BitGenerator`                                  | Abstract base class for pseudo-random bit generators (`.nextUint32()`, `.nextUint64()`, `.nextDouble()`, `.nextFloat32()`, `.randomRaw()`, `.spawn()`, `.state`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | —     |
+      | `SeedSequence([entropy, opts])`                 | NumPy 2.5.5 bit-exact entropy mixer (`.pool`, `.generateState(n, dtype)`, `.spawn(nChildren)`, `.spawnKey`, `.state`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | —     |
+      | `PCG64([seed])`                                 | NumPy 2.5.5 bit-exact 128-bit PCG-XSL-RR-128/64 BitGenerator with `.advance(delta)`, `.jumped(jumps)`, `.spawn()`, and `.state`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | —     |
+      | `PCG64DXSM([seed])`                             | NumPy 2.5.5 bit-exact 128-bit PCG-DXSM-128/64 BitGenerator with `.advance(delta)`, `.jumped(jumps)`, `.spawn()`, and `.state`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | —     |
+      | `MT19937([seed])`                               | NumPy 2.5.5 bit-exact Mersenne Twister 19937 with Haramoto `2^128` `.jumped(jumps)`, `.spawn()`, and `MT19937.fromLegacySeed(seed)` for MATLAB `twister`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —     |
+      | `Philox([seed, opts])`                          | NumPy 2.5.5 bit-exact Philox 4x64-10 counter-based BitGenerator with custom `counter`/`key`, `.advance(delta)`, `.jumped(jumps)`, `.spawn()`, and `.state`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | —     |
+      | `SFC64([seed])`                                 | NumPy 2.5.5 bit-exact Small Fast Chaotic 64-bit BitGenerator with `.spawn()` and `.state`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —     |
+      | `MRG32k3a([seed])`                              | L'Ecuyer's MRG32k3a combined multiple recursive BitGenerator (period `~2^191`) with exact `2^76`-step substream `.jumped(jumps)`, backing MATLAB `'combRecursive'`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | —     |
+      | `RandStream([type, opts])`                      | MATLAB-compatible random stream (`'twister'`/`'mt19937ar'`, `'combRecursive'`/`'mrg32k3a'`, `'philox'`, `'pcg64'`, `'pcg64dxsm'`, `'sfc64'`) with `.substream`, `.reset()`, `.getState()`/`.setState()`, `RandStream.create`, and `getGlobalStream`/`setGlobalStream`                                                                                                                                                                                                                                                                                                                                                                                                                                                  | —     |
+      | `rng([seedOrCmd, generatorType])`               | MATLAB global stream controller (`rng()`, `rng('default')`, `rng('shuffle')`, `rng(seed[, type])`, `rng(savedSettings)`) returning current/previous settings                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | —     |
+      | `rand([stream,] ...dims[, opts])`               | MATLAB uniform `(0, 1)` array builder (`rand(n)` is `n × n`; column-major filled; supports `'single'`/`'double'` and `like`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | —     |
+      | `randn([stream,] ...dims[, opts])`              | MATLAB standard normal `N(0, 1)` array builder following MATLAB dimension and column-major conventions                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | —     |
+      | `randi([stream,] imaxOrRange, ...dims[, opts])` | MATLAB 1-based inclusive integer array builder (`[1, imax]` or `[imin, imax]`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | —     |
+      | `randperm([stream,] n[, k])`                    | MATLAB 1-based random permutation of `1..n` (or `k` unique draws from `1..n` without replacement)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | —     |
+      | `randomVariate(dist[, shape, opts])`            | Wolfram `RandomVariate`: draw scalar or shaped variates from any MathTS `Distribution` or `MultivariateDistribution` using synchronous seeded `.sampleWith()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | —     |
+      | `randomComplex([range, shape, opts])`           | Wolfram `RandomComplex`: draw uniform `Complex` numbers on `[0, 1)+[0, 1)i`, `[0, zMax)`, or `[zMin, zMax)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | —     |
+      | `randomGeneratorState([target])`                | Wolfram `RandomGeneratorState`: capture an immutable state snapshot of the Wolfram stream, a `Generator`, or a `RandStream`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | —     |
+      | `randomPermutation(n[, count, opts])`           | Wolfram `RandomPermutation`: draw uniform permutation(s) of `1..n` with 1-based image list, canonical disjoint cycles, group order, and symmetric-group degree                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | —     |
+      | `randomSeeding(seed[, fn])`                     | Wolfram `RandomSeeding` / `BlockRandom`: reseed or restore the Wolfram stream, or evaluate `fn(gen)` under an isolated temporary seed with automatic state restoration                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | —     |
+      | `randomInstance(spec[, opts])`                  | Wolfram `RandomInstance`: sample a concrete variable realization satisfying domain intervals/distributions and constraint predicates                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | —     |
+      | `randomWord([count, opts])`                     | Wolfram `RandomWord`: sample random word(s) from a built-in English/scientific lexicon or custom dictionary with length and replacement controls                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | —     |
 
       ### Quasi-Monte Carlo sampling
 
@@ -3917,7 +3947,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1611 exports).
+      > `@danielsimonjr/mathts-functions` (1634 exports).
 
       ### Functions by category
 
@@ -4331,7 +4361,7 @@
       `weightedVariance` (statistics)
       `zscore` (statistics)
 
-      **Probability Distributions** (94):
+      **Probability Distributions** (107):
       `bernoulliPMF` (typed)
       `betaCDF` (statistics)
       `betaDist` (typed)
@@ -4349,6 +4379,7 @@
       `circmean` (statistics)
       `circstd` (statistics)
       `circvar` (statistics)
+      `defaultRng` (statistics)
       `dirichletPdf` (statistics)
       `dirichletSample` (statistics)
       `discrepancy` (statistics)
@@ -4400,10 +4431,22 @@
       `pickRandom` (typed)
       `poissonDist` (typed)
       `poissonPMF` (typed)
+      `rand` (statistics)
+      `randi` (statistics)
+      `randn` (statistics)
       `random` (typed)
+      `randomComplex` (statistics)
+      `randomGeneratorState` (statistics)
+      `randomInstance` (statistics)
       `randomInt` (typed)
+      `randomPermutation` (statistics)
+      `randomSeeding` (statistics)
+      `randomVariate` (statistics)
+      `randomWord` (statistics)
+      `randperm` (statistics)
       `rayleighDist` (typed)
       `ricePDF` (statistics)
+      `rng` (statistics)
       `scale` (statistics)
       `seedProbabilityRng` (typed)
       `skellamPMF` (statistics)
@@ -5548,9 +5591,10 @@
       `weakMixingAngle`
       `wienDisplacement`
 
-      ### Classes & types (27)
+      ### Classes & types (37)
 
       `ArgumentsError`
+      `BitGenerator`
       `BsrMatrix`
       `CenteredInterval`
       `Chain`
@@ -5560,6 +5604,7 @@
       `DiaMatrix`
       `DokMatrix`
       `FibonacciHeap`
+      `Generator`
       `Halton`
       `Help`
       `ImmutableDenseMatrix`
@@ -5569,11 +5614,19 @@
       `LilMatrix`
       `LinearOperator`
       `MatrixIndex`
+      `MRG32k3a`
+      `MT19937`
       `MultinomialQMC`
       `MultivariateNormalQMC`
       `Parser`
+      `PCG64`
+      `PCG64DXSM`
+      `Philox`
       `PoissonDisk`
       `QMCEngine`
+      `RandStream`
+      `SeedSequence`
+      `SFC64`
       `Sobol`
       `Spa`
       `SuperLU`

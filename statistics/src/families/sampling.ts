@@ -5,6 +5,7 @@ import {
   type f64,
   DIST_WORKER_THRESHOLD,
   type SampleNOptions,
+  type SampleWithRng,
   type Distribution,
 } from './types.js';
 import { _onlyKeys } from '@danielsimonjr/mathts-core/internal';
@@ -16,18 +17,41 @@ import { _onlyKeys } from '@danielsimonjr/mathts-core/internal';
  */
 const MAX_SAMPLE_COUNT = 2 ** 26;
 
+/** Resolve a `SampleWithRng` (either a `Generator` or a `() => number` closure) into a uniform function. */
+export function _resolveUniformRng(rng: SampleWithRng): () => number {
+  if (typeof rng === 'function') {
+    return rng;
+  }
+  if (
+    typeof rng === 'object' &&
+    rng !== null &&
+    'bitGenerator' in rng &&
+    typeof rng.bitGenerator === 'object' &&
+    rng.bitGenerator !== null &&
+    typeof rng.bitGenerator.nextDouble === 'function'
+  ) {
+    const bg = rng.bitGenerator;
+    return () => bg.nextDouble();
+  }
+  throw new TypeError('sampleWith: rng must be a Generator or () => number function');
+}
+
 /**
- * Adds the count form to a distribution's `sample`: `sample()` returns one draw,
- * `sample(n)` returns a `Float64Array` of `n` draws (`n = 0` gives an empty array;
- * `n` above {@link MAX_SAMPLE_COUNT} throws `RangeError`).
- * The batch form draws with `Math.random`, so it is not seeded; use `sampleN(n, { seed })`
- * for a reproducible batch. A second argument throws, because it would otherwise be ignored.
+ * Adds the count form to a distribution's `sample` and synchronous seeded `sampleWith`:
+ * `sample()` returns one draw, `sample(n)` returns a `Float64Array` of `n` draws (`n = 0`
+ * gives an empty array; `n` above {@link MAX_SAMPLE_COUNT} throws `RangeError`).
+ * The batch form draws with `Math.random`, so it is not seeded; use `sampleWith(rng, n)`
+ * for synchronous seeded draws or `sampleN(n, { seed })` for an async/worker batch.
+ * A second argument to `sample` still throws, because it would otherwise be ignored.
  */
 export function _withSampleCount(
-  d: Omit<Distribution, 'sample'> & { sample: () => f64 }
+  d: Omit<Distribution, 'sample' | 'sampleWith'> & { sample: () => f64 },
+  drawBatch?: (count: number, rng: () => number) => Float64Array
 ): Distribution {
   const drawOne = d.sample;
-  const sample = (n?: number, extra?: unknown): f64 | Float64Array => {
+  function sample(): f64;
+  function sample(n: number): Float64Array;
+  function sample(n?: number, extra?: unknown): f64 | Float64Array {
     if (extra !== undefined) {
       throw new TypeError('sample takes one count: use sampleN(n, { seed }) for a seeded batch');
     }
@@ -43,8 +67,35 @@ export function _withSampleCount(
     const values = new Float64Array(n);
     for (let i = 0; i < n; i++) values[i] = drawOne();
     return values;
-  };
-  return { ...d, sample: sample as Distribution['sample'] };
+  }
+
+  function sampleWith(rng: SampleWithRng): f64;
+  function sampleWith(rng: SampleWithRng, n: number): Float64Array;
+  function sampleWith(rng: SampleWithRng, n?: number): f64 | Float64Array {
+    const uniform = _resolveUniformRng(rng);
+    if (n === undefined) {
+      if (drawBatch !== undefined) {
+        return drawBatch(1, uniform)[0];
+      }
+      return d.quantile(uniform());
+    }
+    if (!Number.isSafeInteger(n) || n < 0) {
+      throw new RangeError(`sampleWith: count must be a non-negative integer (got ${n})`);
+    }
+    if (n > MAX_SAMPLE_COUNT) {
+      throw new RangeError(
+        `sampleWith: count ${n} is above the limit of 2**26 (${MAX_SAMPLE_COUNT}) values`
+      );
+    }
+    if (drawBatch !== undefined) {
+      return drawBatch(n, uniform);
+    }
+    const values = new Float64Array(n);
+    for (let i = 0; i < n; i++) values[i] = d.quantile(uniform());
+    return values;
+  }
+
+  return { ...d, sample, sampleWith };
 }
 
 // ======================================================================// Batch Sampling Helpers (Slice 5.12)

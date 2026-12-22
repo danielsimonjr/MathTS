@@ -106,47 +106,51 @@ export function gammaDist(
   }
   const scale = 1 / rate;
   let logNormalizer: number | undefined;
-  return _withSampleCount({
-    pdf: (x: f64) => {
-      if (x < 0) return 0;
-      if (x === 0) {
-        if (shape < 1) return Infinity;
-        if (shape === 1) return rate;
-        return 0;
-      }
-      logNormalizer ??= shape * Math.log(rate) - _lgamma(shape);
-      return Math.exp((shape - 1) * Math.log(x) - x * rate + logNormalizer);
-    },
-    cdf: (x: f64) => {
-      if (x <= 0) return 0;
-      return gammaincScalar(shape, x * rate);
-    },
-    quantile: (p: f64) => {
-      if (p !== p) return NaN;
-      if (p <= 0) return 0;
-      if (p >= 1) return Infinity;
-      // Bracketed inversion with a relative stopping rule and tail-accurate comparisons (#1592).
-      const guess = Math.max(shape * scale, Number.MIN_VALUE);
-      return invertContinuousQuantile(
-        p,
-        {
-          cdf: (x) => (x <= 0 ? 0 : gammaincScalar(shape, x * rate)),
-          sf: (x) => (x <= 0 ? 1 : gammaincpScalar(shape, x * rate)),
-        },
-        'positive',
-        { lo: 0, hi: guess }
-      );
-    },
-    mean: shape * scale,
-    variance: shape * scale * scale,
-    sample: () => _gammaRandom(shape) * scale,
-    sampleN: (n: number, opts?: SampleNOptions) =>
-      _sampleNDispatch('gamma', [shape, scale], n, opts, (count, rng) => {
-        const out = new Float64Array(count);
-        for (let i = 0; i < count; i++) {
-          out[i] = _gammaRandomRng(shape, rng) * scale;
+  const drawBatch = (count: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(count);
+    for (let i = 0; i < count; i++) {
+      out[i] = _gammaRandomRng(shape, rng) * scale;
+    }
+    return out;
+  };
+  return _withSampleCount(
+    {
+      pdf: (x: f64) => {
+        if (x < 0) return 0;
+        if (x === 0) {
+          if (shape < 1) return Infinity;
+          if (shape === 1) return rate;
+          return 0;
         }
-        return out;
-      }),
-  });
+        logNormalizer ??= shape * Math.log(rate) - _lgamma(shape);
+        return Math.exp((shape - 1) * Math.log(x) - x * rate + logNormalizer);
+      },
+      cdf: (x: f64) => {
+        if (x <= 0) return 0;
+        return gammaincScalar(shape, x * rate);
+      },
+      quantile: (p: f64) => {
+        if (p !== p) return NaN;
+        if (p <= 0) return 0;
+        if (p >= 1) return Infinity;
+        // Bracketed inversion with a relative stopping rule and tail-accurate comparisons (#1592).
+        const guess = Math.max(shape * scale, Number.MIN_VALUE);
+        return invertContinuousQuantile(
+          p,
+          {
+            cdf: (x) => (x <= 0 ? 0 : gammaincScalar(shape, x * rate)),
+            sf: (x) => (x <= 0 ? 1 : gammaincpScalar(shape, x * rate)),
+          },
+          'positive',
+          { lo: 0, hi: guess }
+        );
+      },
+      mean: shape * scale,
+      variance: shape * scale * scale,
+      sample: () => _gammaRandom(shape) * scale,
+      sampleN: (n: number, opts?: SampleNOptions) =>
+        _sampleNDispatch('gamma', [shape, scale], n, opts, drawBatch),
+    },
+    drawBatch
+  );
 }

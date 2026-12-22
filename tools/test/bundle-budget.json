@@ -19,7 +19,7 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 1671168,
-    "functions/dist/subpath-evaluate.js": 1146880,
+    "functions/dist/subpath-evaluate.js": 1163264,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 573440,
     "functions/dist/matrix/kron-arrays.js": 768,
@@ -51,11 +51,11 @@
     "geometry/dist/index.js": 114688,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 5632,
+    "statistics/dist/index.js": 6144,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
     "statistics/dist/native.js": 70656,
-    "statistics/dist/analysis.js": 335872,
+    "statistics/dist/analysis.js": 475136,
     "signal/dist/index.js": 768,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 112640,
@@ -209,7 +209,7 @@
       "treeShake": true
     },
     "statistics/dist/index.js": {
-      "export": "Halton",
+      "export": "BitGenerator",
       "treeShake": true
     },
     "statistics/dist/internal.js": {
@@ -221,7 +221,7 @@
       "treeShake": true
     },
     "statistics/dist/analysis.js": {
-      "export": "Halton",
+      "export": "BitGenerator",
       "treeShake": true
     },
     "signal/dist/index.js": {
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2883584
+      "maxBytes": 2949120
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2883584
+      "maxBytes": 2949120
     }
   ]
 }
