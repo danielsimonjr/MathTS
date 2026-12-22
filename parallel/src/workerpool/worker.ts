@@ -20,6 +20,8 @@ import {
   distanceMatrixRowsChunk,
   histogramChunk,
   quantileChunk,
+  kendallTauPairsChunk,
+  theilSenSlopesChunk,
 } from './chunks/reductions.js';
 import {
   elementwiseChunk,
@@ -44,6 +46,7 @@ import {
   findChunk,
   sortChunk,
   integrateChunk,
+  multiStartNelderMeadChunk,
 } from './chunks/generic.js';
 import { sampleChunk } from './chunks/distribution.js';
 
@@ -98,6 +101,8 @@ const workerMethods: Record<string, (...args: any[]) => any> = {
   // Statistics
   histogramChunk,
   quantileChunk,
+  kendallTauPairsChunk,
+  theilSenSlopesChunk,
 
   // Tensor contraction
   tensordotChunk,
@@ -107,6 +112,9 @@ const workerMethods: Record<string, (...args: any[]) => any> = {
 
   // Integration fan-out
   integrateChunk,
+
+  // Multi-start optimization fan-out (Wave 4.3)
+  multiStartNelderMeadChunk,
 };
 
 worker(workerMethods);

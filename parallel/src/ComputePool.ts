@@ -115,6 +115,9 @@ export type OpName =
   | 'erfc'
   | 'besselJ'
   | 'normalCDF'
+  // O(n^2) pairwise statistics (Wave 4.2)
+  | 'kendallTau'
+  | 'theilSen'
   // hypothesis tests
   | 'chiSquareTest'
   | 'kolmogorovSmirnovTest'
@@ -122,6 +125,8 @@ export type OpName =
   | 'shapiroWilkTest'
   // integration fan-out (Slice 5.10)
   | 'integrateChunk'
+  // multi-start optimization fan-out (Wave 4.3)
+  | 'multiStartNelderMeadChunk'
   // distribution batch sampling (Slice 5.12)
   | 'sampleChunk';
 
@@ -343,6 +348,10 @@ export const DEFAULT_THRESHOLD_BY_OP: ThresholdByOp = {
   // no shouldParallelize call consults it. Expensive (ms-scale) integrands are the
   // one case where the fan-out pays off.
   integrateChunk: 'never',
+  // Multi-start optimization fan-out (Wave 4.3) is CALLER-OPT-IN via
+  // `parallelGlobalMinimize(..., { workerCount })`, mirroring `integrateChunk`.
+  // Default posture is sequential so cheap objectives never pay worker overhead.
+  multiStartNelderMeadChunk: 'never',
   // Added 2026-07-05 (WS-2 addendum): the bitwise family gated via a NAMELESS
   // shouldParallelize(len) -> the untested global 50k. Benchmarked
   // (tools/benchmark/ws2-bitwise-ops.mjs, medians of 9 interleaved reps):
@@ -400,6 +409,12 @@ export const DEFAULT_THRESHOLD_BY_OP: ThresholdByOp = {
   // distribution batch sampling: per-sample cost (rejection/transcendental) amortises
   // worker overhead above 100 000 samples (Slice 5.12).
   sampleChunk: 100_000,
+
+  // O(n^2) pairwise statistics (Wave 4.2, #1803): balanced upper-triangular row bands
+  // amortise worker round-trip over O(n^2) pair work (2.25-6.13x on kendallTau at
+  // n=1000..5000 and 6.06-8.43x on theilSen at n=1000..2000 on Node 22).
+  kendallTau: 2_000,
+  theilSen: 1_000,
 };
 
 /**
@@ -1266,6 +1281,64 @@ export class ComputePool {
   }
 
   /**
+   * Fan-out multi-start Nelder-Mead minimization across up to `workerCount`
+   * workers (Wave 4.3).
+   *
+   * Partitions `starts` evenly across `Math.min(workerCount, starts.length)`
+   * worker tasks, runs absolute-step Nelder-Mead on each starting point inside
+   * a worker using the stringified objective closure `fnSource`, and returns
+   * the overall lowest-value `{ bestX, bestF }`.
+   *
+   * **Closure contract:** `fnSource` must be a self-contained
+   * `(x: number[]) => number` expression with no captured outer variables.
+   * Callers should validate `fnSource` with `validateClosureSource` first.
+   *
+   * @param fnSource - Stringified objective closure `(x: number[]) => number`
+   * @param starts - Initial starting coordinate vectors
+   * @param workerCount - Requested worker fan-out (> 1)
+   * @param opts - Nelder-Mead `tol`, `maxIter`, and `step` parameters
+   * @param force - Optional timeout override
+   * @returns Best minimizer `{ bestX, bestF }` across all starts
+   */
+  async multiStartMinimizeFanOut(
+    fnSource: string,
+    starts: number[][],
+    workerCount: number,
+    opts: { tol: number; maxIter: number; step: number },
+    force?: DispatchOptions
+  ): Promise<{ bestX: number[]; bestF: number }> {
+    this.assertActive();
+    if (starts.length === 0) {
+      return { bestX: [], bestF: Number.POSITIVE_INFINITY };
+    }
+    const buckets = Math.max(1, Math.min(Math.floor(workerCount), starts.length));
+    const tasks: Promise<{ bestX: number[]; bestF: number }>[] = [];
+    for (let k = 0; k < buckets; k++) {
+      const startIdx = Math.floor((k * starts.length) / buckets);
+      const endIdx = Math.floor(((k + 1) * starts.length) / buckets);
+      const chunk = starts.slice(startIdx, endIdx);
+      if (chunk.length === 0) continue;
+      tasks.push(
+        this.workerPool.exec<{ bestX: number[]; bestF: number }>(
+          'multiStartNelderMeadChunk',
+          [fnSource, chunk, opts.tol, opts.maxIter, opts.step],
+          timeoutOnly(force)
+        )
+      );
+    }
+    const results = await Promise.all(tasks);
+    let bestX = results[0].bestX;
+    let bestF = results[0].bestF;
+    for (let i = 1; i < results.length; i++) {
+      if (results[i].bestF < bestF) {
+        bestF = results[i].bestF;
+        bestX = results[i].bestX;
+      }
+    }
+    return { bestX, bestF };
+  }
+
+  /**
    * Fan-out distribution batch sampling across `workerCount` workers.
    *
    * Partitions `n` samples into `workerCount` equal chunks (last chunk absorbs
@@ -1398,6 +1471,60 @@ export class ComputePool {
       )!;
     }
     const result = await this.workerPool.distanceMatrix(points, n, dim, task);
+    return toParallelResult(result);
+  }
+
+  /**
+   * Count concordant (`P`) and discordant (`Q`) pairs for Kendall's rank
+   * correlation, dispatching across workers when `x.length` reaches
+   * `DEFAULT_THRESHOLD_BY_OP.kendallTau` (and deterministic mode is off).
+   *
+   * @param x - First numeric sample vector.
+   * @param y - Second numeric sample vector of equal length.
+   * @param force - Optional sequential/parallel dispatch override.
+   * @returns Parallel result carrying `{ P, Q }`.
+   */
+  async kendallTauPairs(
+    x: Float64Array,
+    y: Float64Array,
+    force?: DispatchOptions
+  ): Promise<ParallelResult<{ P: number; Q: number }>> {
+    this.assertActive();
+    x = toFloat64Data('kendallTauPairs', x);
+    y = toFloat64Data('kendallTauPairs', y);
+    const shouldPar = this.shouldParallelize(x.length, 'kendallTau', force);
+    if (shouldPar) {
+      await this.ensureInitializedForParallel(x.length, 'kendallTau', force);
+    }
+    const task = wt(shouldPar ? { forceParallel: true } : { forceSequential: true }, force);
+    const result = await this.workerPool.kendallTauPairs(x, y, task);
+    return toParallelResult(result);
+  }
+
+  /**
+   * Compute all pairwise Theil-Sen slopes `(y[j] - y[i]) / (x[j] - x[i])`,
+   * dispatching across workers when `x.length` reaches
+   * `DEFAULT_THRESHOLD_BY_OP.theilSen` (and deterministic mode is off).
+   *
+   * @param x - Predictor numeric vector.
+   * @param y - Response numeric vector of equal length.
+   * @param force - Optional sequential/parallel dispatch override.
+   * @returns Parallel result carrying the pairwise slopes `Float64Array`.
+   */
+  async theilSenSlopes(
+    x: Float64Array,
+    y: Float64Array,
+    force?: DispatchOptions
+  ): Promise<ParallelResult<Float64Array>> {
+    this.assertActive();
+    x = toFloat64Data('theilSenSlopes', x);
+    y = toFloat64Data('theilSenSlopes', y);
+    const shouldPar = this.shouldParallelize(x.length, 'theilSen', force);
+    if (shouldPar) {
+      await this.ensureInitializedForParallel(x.length, 'theilSen', force);
+    }
+    const task = wt(shouldPar ? { forceParallel: true } : { forceSequential: true }, force);
+    const result = await this.workerPool.theilSenSlopes(x, y, task);
     return toParallelResult(result);
   }
 

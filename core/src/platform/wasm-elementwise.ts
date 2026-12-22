@@ -74,15 +74,23 @@ const kernelName = (op: WasmElementwiseOp): string => `array_${op}_ptr`;
 let scratchMem: WebAssembly.Memory | null = null;
 let scratchBase = -1;
 
-function ensureScratch(mem: WebAssembly.Memory, need: number): number {
+/**
+ * Reserve at least `need` bytes in the shared pointer-ABI scratch region past static data + heap.
+ * Grows linear memory only when a larger request arrives; resets automatically on new `Memory`.
+ */
+export function ensureWasmScratch(mem: WebAssembly.Memory, need: number): number {
   if (scratchMem !== mem || scratchBase < 0) {
     scratchMem = mem;
-    scratchBase = mem.buffer.byteLength;
+    scratchBase = (mem.buffer.byteLength + 7) & ~7;
   }
   if (scratchBase + need > mem.buffer.byteLength) {
     mem.grow(Math.ceil((scratchBase + need - mem.buffer.byteLength) / 65536));
   }
   return scratchBase;
+}
+
+function ensureScratch(mem: WebAssembly.Memory, need: number): number {
+  return ensureWasmScratch(mem, need);
 }
 
 /**

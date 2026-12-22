@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1672 exports).
 
 ### Functions by category
 
@@ -1888,7 +1888,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (368):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -2157,6 +2157,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`parallelGlobalMinimize` (typed)
+`parallelKendallTau` (typed)
+`parallelTheilSen` (typed)
 `pcg` (numeric)
 `pol2cart` (typed)
 `pol2xy` (typed)
