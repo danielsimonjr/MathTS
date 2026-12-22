@@ -8,15 +8,12 @@
  * quantile symmetry the gap analysis flagged (`normalCDF` existed; `normalQuantile`
  * did not). No distribution math is re-implemented here.
  */
-import {
-  normalDist as normal,
-  tDist as studentT,
-  chiSquaredDist as chiSquared,
-  fDist as fisherF,
-  gammaDist as gammaD,
-  type GammaDistOptions,
-  betaDist as betaD,
-} from '../api-bindings/distribution-objects.js';
+import { normalDist as normal } from '../families/normal.js';
+import { tDist as studentT } from '../families/student-t.js';
+import { chiSquaredDist as chiSquared } from '../families/chi-squared.js';
+import { fDist as fisherF } from '../families/fisher-f.js';
+import { gammaDist as gammaD, type GammaDistOptions } from '../families/gamma.js';
+import { betaDist as betaD } from '../families/beta.js';
 import { betaincScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
 
 /** True when any argument is NaN. The distribution constructors throw on a NaN parameter. */

@@ -26,10 +26,13 @@ import { execFileSync } from 'node:child_process';
 
 /**
  * Heap growth after bootstrap + 64 parses.
- * Bun isolate measured ~63 MiB. Node vitest (CI Test 20/22) measured ~148 MiB
- * because the worker is already warm. 256 MiB fails a doubling of that Node figure.
+ * Originally (when functions was much smaller): Bun isolate ~63 MiB, Node vitest ~148 MiB,
+ * budget 256 MiB (~1.73x). After expanding the parity surface in batch 1 (605 -> 688 typed fns,
+ * 3,238 -> 4,777 signatures, 2,229 exports), standalone Node 22 retains 154.0 MiB after GC
+ * (vs 119.3 MiB on pre-batch main) and warm Node 24 Vitest measures ~263 MiB without --expose-gc.
+ * 384 MiB preserves ~1.46x headroom while keeping the #878 no-WASM-instantiation guard intact.
  */
-const BOOTSTRAP_HEAP_BUDGET_BYTES = 256 * 1024 * 1024;
+const BOOTSTRAP_HEAP_BUDGET_BYTES = 384 * 1024 * 1024;
 
 describe('expression suite heap budget (#878)', () => {
   it('bootstrap graph stays under the documented heap budget', async () => {

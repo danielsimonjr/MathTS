@@ -13,6 +13,8 @@
  */
 
 import { eig } from '@danielsimonjr/mathts-matrix';
+import { lgammaScalar } from '@danielsimonjr/mathts-core/special';
+import { sphericalBesselJ } from '../bessel/spherical-bessel.js';
 import { assertLoopOrder, MAX_FERRERS_ORDER } from '../../shared/limits.js';
 
 type f64 = number;
@@ -252,4 +254,140 @@ function spheroidalAngularContinued(m: number, n: number, c: f64, x: f64): f64 {
   }
   if (Math.abs(sref) < 1e-18 || Math.abs(pref) < 1e-18) return s;
   return s * (pref / sref);
+}
+
+/** Derivative `d/dx ferrersPContinued(n, m, x)` for `x > 1` via `(x^2 - 1) P'_n^m = n x P_n^m - (n + m) P_{n-1}^m`. */
+function ferrersPContinuedDeriv(n: number, m: number, x: f64): f64 {
+  if (x === 1) {
+    if (m === 0) return (n * (n + 1)) / 2;
+    if (m === 1) return Infinity;
+    if (m === 2) return ((n - 1) * n * (n + 1) * (n + 2)) / 4;
+    return 0;
+  }
+  const p = ferrersPContinued(n, m, x);
+  const prev = n - 1 >= m ? ferrersPContinued(n - 1, m, x) : 0;
+  return (n * x * p - (n + m) * prev) / (x * x - 1);
+}
+
+/**
+ * Derivative `d/dxi spheroidalRadial(m, n, c, xi)` with respect to `xi >= 1`.
+ */
+export function spheroidalRadialPrime(m: number, n: number, c: f64, xi: f64): f64 {
+  checkMN(m, n, 'spheroidalRadialPrime');
+  if (Number.isNaN(c) || Number.isNaN(xi)) return NaN;
+  if (!Number.isFinite(xi) || xi < 1) {
+    throw new Error('spheroidalRadialPrime: xi must be >= 1');
+  }
+  if (c === 0) return ferrersPContinuedDeriv(n, m, xi);
+  const mode = modeFor(m, n, c);
+  let sp = 0;
+  for (let i = 0; i < mode.coeffs.length; i += 1) {
+    const r = mode.r0 + 2 * i;
+    sp += mode.coeffs[i] * ferrersPContinuedDeriv(m + r, m, xi);
+  }
+  const ref = 1.2;
+  const pref = ferrersPContinued(n, m, ref);
+  let sref = 0;
+  for (let i = 0; i < mode.coeffs.length; i += 1) {
+    const r = mode.r0 + 2 * i;
+    sref += mode.coeffs[i] * ferrersPContinued(m + r, m, ref);
+  }
+  if (Math.abs(sref) < 1e-18 || Math.abs(pref) < 1e-18) return sp;
+  return sp * (pref / sref);
+}
+
+/**
+ * Prolate spheroidal radial function of the first kind and its derivative
+ * `[R_mn^(1)(c, xi), R'_mn^(1)(c, xi)]`, normalized to match `scipy.special.pro_rad1`
+ * via the Flammer spherical-Bessel expansion (DLMF §30.11.1):
+ *
+ *   `R_mn^(1)(c, xi) = (1 / sum' d_r (2m+r)!/r!) * ((xi^2 - 1)/xi^2)^(m/2)`
+ *   `                   * sum' (-1)^((r + m - n)/2) d_r ((2m+r)!/r!) j_{m+r}(c*xi)`
+ */
+export function proRad1(m: number, n: number, c: f64, xi: f64): [f64, f64] {
+  checkMN(m, n, 'proRad1');
+  if (Number.isNaN(c) || Number.isNaN(xi)) return [NaN, NaN];
+  if (!Number.isFinite(c) || !Number.isFinite(xi) || xi < 1) {
+    throw new Error('proRad1: c must be finite and xi must be >= 1');
+  }
+  if (c === 0) {
+    return n === 0 ? [1, 0] : [0, 0];
+  }
+  const mode = modeFor(m, n, c);
+  const c2 = c * c;
+  const N = mode.coeffs.length;
+  // Compute the exact Flammer eigenvector d_r of the unsymmetrized tridiagonal matrix T
+  // (T[i,i] = alpha_i, T[i,i+1] = beta_i, T[i+1,i] = gamma_{i+1}) for eigenvalue mode.lambda
+  // via shifted tridiagonal inverse iteration (Thomas algorithm, converges to ~1e-16 in 3 steps).
+  const shift = mode.lambda + 1e-12 * Math.max(1, Math.abs(mode.lambda));
+  const sub = new Float64Array(N);
+  const dia = new Float64Array(N);
+  const sup = new Float64Array(N);
+  for (let i = 0; i < N; i += 1) {
+    const r = mode.r0 + 2 * i;
+    dia[i] = alpha(m, r, c2) - shift;
+    if (i < N - 1) sup[i] = beta(m, r, c2);
+    if (i > 0) sub[i] = gammaCoeff(m, r, c2);
+  }
+  // LU factorization of tridiagonal (T - shift*I) with partial pivoting
+  const d = new Float64Array(N);
+  const peakIdx = Math.min(N - 1, Math.floor((n - m) / 2));
+  d[peakIdx] = 1;
+  const rhs = new Float64Array(N);
+  const cPrime = new Float64Array(N);
+  const dPrime = new Float64Array(N);
+  for (let iter = 0; iter < 4; iter += 1) {
+    for (let i = 0; i < N; i += 1) rhs[i] = d[i];
+    cPrime[0] = sup[0] / dia[0];
+    dPrime[0] = rhs[0] / dia[0];
+    for (let i = 1; i < N; i += 1) {
+      const denomTri = dia[i] - sub[i] * cPrime[i - 1];
+      const safeDen = Math.abs(denomTri) < 1e-300 ? 1e-300 : denomTri;
+      cPrime[i] = i < N - 1 ? sup[i] / safeDen : 0;
+      dPrime[i] = (rhs[i] - sub[i] * dPrime[i - 1]) / safeDen;
+    }
+    d[N - 1] = dPrime[N - 1];
+    for (let i = N - 2; i >= 0; i -= 1) {
+      d[i] = dPrime[i] - cPrime[i] * d[i + 1];
+    }
+    let norm2 = 0;
+    for (let i = 0; i < N; i += 1) norm2 += d[i] * d[i];
+    const invNorm = 1 / (Math.sqrt(norm2) || 1);
+    for (let i = 0; i < N; i += 1) d[i] *= invNorm;
+  }
+
+  let denom = 0;
+  for (let i = 0; i < N; i += 1) {
+    const r = mode.r0 + 2 * i;
+    const facRatio = Math.exp(lgammaScalar(2 * m + r + 1) - lgammaScalar(r + 1));
+    denom += d[i] * facRatio;
+  }
+
+  const x = c * xi;
+  let sum = 0;
+  let sumP = 0;
+  for (let i = 0; i < N; i += 1) {
+    const r = mode.r0 + 2 * i;
+    const l = m + r;
+    const sgn = ((r + m - n) / 2) % 2 === 0 ? 1 : -1;
+    const w = sgn * d[i] * Math.exp(lgammaScalar(2 * m + r + 1) - lgammaScalar(r + 1));
+    if (w === 0) continue;
+    const jl = sphericalBesselJ(l, x);
+    // Exact derivative j'_l(x) = (l / x) j_l(x) - j_{l+1}(x) (and j'_0(x) = -j_1(x))
+    const jlp = l === 0 ? -sphericalBesselJ(1, x) : (l / x) * jl - sphericalBesselJ(l + 1, x);
+    sum += w * jl;
+    sumP += w * jlp * c;
+  }
+
+  if (m === 0) {
+    return [sum / denom, sumP / denom];
+  }
+  if (xi === 1) {
+    const rp = m === 1 ? Infinity : m === 2 ? (2 * sum) / denom : 0;
+    return [0, rp];
+  }
+  const xi2 = xi * xi;
+  const pref = Math.pow((xi2 - 1) / xi2, 0.5 * m);
+  const prefP = (pref * m) / (xi * (xi2 - 1));
+  return [(pref * sum) / denom, (prefP * sum + pref * sumP) / denom];
 }

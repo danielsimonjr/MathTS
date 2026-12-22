@@ -40,8 +40,11 @@ import {
 } from '../wasm/poly/wasm-bridge.js';
 import { solveAugmentedNormalEquations } from './polynomial/normal-equations-solve.js';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
-import { binaryVectorTransform } from '../shared/vector-transform.js';
+import { binaryVectorTransform, type OutputMatrix } from '../shared/vector-transform.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
+import { polyFit as statisticsPolyFit } from '@danielsimonjr/mathts-statistics/internal/analysis';
+import type { PolyFitOptions, PolyFitResult } from './polynomial/polyfit.js';
+import type { RealVectorInput } from './polynomial/helpers.js';
 
 // =============================================================================
 // linearInterp - Linear Interpolation
@@ -568,7 +571,28 @@ function pchipInterpValue(
 }
 
 // =============================================================================
-export { polyFit } from '@danielsimonjr/mathts-statistics/internal/analysis';
+/**
+ * Least-squares polynomial fit (ascending power order `[a0, a1, ..., a_degree]`).
+ *
+ * The 3-argument form delegates directly to the WASM-accelerated `polyFit` kernel.
+ * Pass a 4th options object `{ w?, rcond?, full?, cov?, order?, normalize? }` for
+ * weighted fitting, SVD diagnostics, covariance estimation, descending order, or
+ * MATLAB-style centering/scaling (delegated to {@link polyfit}).
+ */
+export const polyFit = statisticsPolyFit as {
+  (
+    xs: RealVectorInput,
+    ys: RealVectorInput,
+    degree: number,
+    options: PolyFitOptions & ({ full: true } | { cov: true | 'unscaled' } | { normalize: true })
+  ): PolyFitResult;
+  (
+    xs: RealVectorInput,
+    ys: RealVectorInput,
+    degree: number,
+    options: PolyFitOptions
+  ): number[] | OutputMatrix | PolyFitResult;
+} & typeof statisticsPolyFit;
 
 type OrthogonalSeriesFitDeps = {
   name: 'chebyshevFit' | 'legendreFit';

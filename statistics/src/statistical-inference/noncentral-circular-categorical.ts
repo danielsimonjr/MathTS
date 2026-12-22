@@ -13,7 +13,8 @@ import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/in
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { chiSquaredCDF, chiSquaredSF, fCDF } from '../distribution-functions/cdf-quantile.js';
-import { chiSquaredDist, normalDist } from '../api-bindings/distribution-objects.js';
+import { chiSquaredDist } from '../families/chi-squared.js';
+import { normalDist } from '../families/normal.js';
 import { besselIScalar } from '@danielsimonjr/mathts-core/special';
 
 const TWO_PI = 2 * Math.PI;

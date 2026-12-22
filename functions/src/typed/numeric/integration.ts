@@ -1,7 +1,9 @@
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
-import { quadValue } from '../../numeric/quadrature/adaptive-quad.js';
+import {
+  quadValue,
+  type AdaptiveQuadOptions as QuadOptions,
+} from '../../numeric/quadrature/adaptive-quad.js';
 type f64 = number;
-type i32 = number;
 type QuadScalar = f64 | UnitInstance;
 
 // =============================================================================
@@ -19,48 +21,42 @@ type QuadScalar = f64 | UnitInstance;
  * @param f - Function to integrate
  * @param a - Lower bound
  * @param b - Upper bound
- * @param opts - Options (tol, maxDepth for max subdivisions, maxPanels for the most
- *   Gauss-Kronrod panels in total; default 100000)
+ * @param opts - Options (`tol`, `atol`, `maxDepth`, `maxPanels`, `limit`, `points`, `waypoints`, `weight`, `wvar`)
  * @returns Approximate integral
  * @throws RangeError when the result is not finite or the integral does not converge
  *   (a divergent integrand, a NaN integrand, or a `maxDepth` or `maxPanels` that leaves
  *   unresolved error)
  */
-export function nintegrate(
-  f: (x: f64) => f64,
-  a: f64,
-  b: f64,
-  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
-): f64;
+export function nintegrate(f: (x: f64) => f64, a: f64, b: f64, opts?: QuadOptions): f64;
 export function nintegrate(
   f: (x: UnitInstance) => UnitInstance,
   a: UnitInstance,
   b: UnitInstance,
-  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+  opts?: QuadOptions
 ): f64 | UnitInstance;
 export function nintegrate(
   f: (x: UnitInstance) => f64,
   a: UnitInstance,
   b: UnitInstance,
-  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+  opts?: QuadOptions
 ): f64 | UnitInstance;
 export function nintegrate(
   f: (x: f64) => UnitInstance,
   a: f64,
   b: f64,
-  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+  opts?: QuadOptions
 ): f64 | UnitInstance;
 export function nintegrate(
   f: (x: QuadScalar) => QuadScalar,
   a: QuadScalar,
   b: QuadScalar,
-  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+  opts?: QuadOptions
 ): f64 | UnitInstance;
 export function nintegrate(
   f: (x: never) => unknown,
   a: QuadScalar,
   b: QuadScalar,
-  opts?: { tol?: f64; maxDepth?: i32; maxPanels?: i32 }
+  opts?: QuadOptions
 ): f64 | UnitInstance {
   return quadValue('nintegrate', f as (x: QuadScalar) => QuadScalar, a, b, opts);
 }

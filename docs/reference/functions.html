@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1675** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **2235** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -580,17 +580,16 @@
         the matrix package's SIMD GEMM from 13,824 flops. That tier loads with
         `await backendManager.initialize()` from `@danielsimonjr/mathts-matrix`; the functions
         package's `loadWasm()` does not load it.
-      - **`GPU‡`** — optional WebGPU FFT / convolution path (`enableGpu()`): `parallelFFT` /
-        `parallelIFFT` and `fft2dAsync` (power-of-two n ≥ 262 144), and `convolveAsync` /
-        `correlateAsync` (padded length ≥ 1 048 576); falls back to JS otherwise.
+      - **`GPU‡`** — optional WebGPU FFT path for `parallelFFT` / `parallelIFFT` only
+        (`enableGpu()`, power-of-two n ≥ 262 144); falls back to JS otherwise.
       - **`WebGPU`** — the function runs on the GPU via WebGPU compute shaders for
         large inputs (32-bit float precision). **Browser-only** and **opt-in**
         (`enableGpu()`). Carried by the fused element-wise chain
         (`fuseUnaryChainAsync`), the fused chain+reduction (`fuseUnaryChainReduceAsync`),
-        the **FFT** (`fftGpuDispatch` / `fft2dGpuDispatch`; `parallelFFT`, `parallelIFFT`, and
-        `fft2dAsync` reach it when opted in), large 1-D FFT **convolution** (`convolveGpuDispatch`;
-        `convolveAsync` / `correlateAsync` reach it when opted in), and four standalone `gpu*`
-        matrix helpers — see [WebGPU: the opt-in f32 tier](#webgpu-the-opt-in-f32-tier).
+        the **FFT** (`fftGpuDispatch`; `parallelFFT` / `parallelIFFT` reach it when opted in),
+        and four standalone `gpu*` matrix helpers — see
+        [WebGPU: the opt-in f32 tier](#webgpu-the-opt-in-f32-tier). Only **two** typed-dispatch
+        exports (`parallelFFT`, `parallelIFFT`) use the GPU tier today (see below).
 
       Each acceleration falls back automatically to a pure-TypeScript implementation
       when the input is small, the worker pool is not initialized, or the WASM /
@@ -600,10 +599,8 @@
       > parallelized (vs threshold-disabled) and each op's threshold is the generated
       > report `docs/Architecture/parallel-pairing.md`
       > (`bun run docs:deps` writes it, and the repository does not commit it; data in
-      > `parallel-pairing.json`). Typed `matmul` is synchronous and uses the matrix package's
-      > WASM SIMD GEMM at flop ≥ 13,824 once `backendManager.initialize()` has run (without touching
-      > the worker pool); `matvec` is synchronous JS (`Accel —`); for workers call
-      > `computePool.matmul` / `computePool.matvec`. Factory
+      > `parallel-pairing.json`). Typed `matmul` /
+      > `matvec` are synchronous in-thread helpers that do not touch the pool (Accel `—` on those rows); for workers call `computePool.matmul` / `computePool.matvec`. Factory
       > `DenseMatrix` linear algebra (`det`, `inv`, LU/QR/Cholesky, …) lives in the
       > `matrix` package: public `lu`/`qr`/`cholesky` are JS; WASM GEMM is
       > `backendManager.multiply` — `wasm-pairing.md` (generated, not committed)
@@ -736,7 +733,7 @@
       | `norm(x[, p])`   | p-norm                                                                                                                          | number, Float64Array, DenseMatrix                 | —                      |
       | `dot(a, b)`      | Vector dot product                                                                                                              | Float64Array, array                               | —                      |
       | `outer(a, b)`    | Vector outer product                                                                                                            | Float64Array, array                               | —                      |
-      | `matmul`         | Row-major matrix product of flat Float64Arrays: `matmul(a, aRows, aCols, b, bCols)`                                             | Float64Array                                      | WASM (matrix, ≥13,824) |
+      | `matmul`         | Row-major matrix product of flat Float64Arrays: `matmul(a, aRows, aCols, b, bCols)`                                             | Float64Array                                      | —                      |
       | `matvec`         | Matrix–vector product of a flat row-major Float64Array: `matvec(matrix, rows, cols, vector)`                                    | Float64Array                                      | —                      |
 
       The package also provides scalar variants used internally and by
@@ -989,86 +986,86 @@
       synchronous result bit for bit.
       See [the migration guide](../migration-guide.md#worker-threads-for-special-functions-distributions-and-ffts).
 
-      | Function                                                        | Description                                                                                                                                                                                                            | Accel        |
-      | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-      | `erfc(x)`                                                       | Complementary error function `1 - erf(x)`                                                                                                                                                                              | —            |
-      | `erf(x)`                                                        | Error function                                                                                                                                                                                                         | —            |
-      | `erfi(x)`                                                       | Imaginary error function                                                                                                                                                                                               | —            |
-      | `beta(a, b)`                                                    | Beta function `Γ(a)·Γ(b)/Γ(a+b)`                                                                                                                                                                                       | —            |
-      | `betainc(a, b, x)`                                              | Incomplete beta function                                                                                                                                                                                               | —            |
-      | `gammainc(a, x)`                                                | Regularized lower incomplete gamma `P(a, x)`                                                                                                                                                                           | —            |
-      | `gammaincp(a, x)`                                               | Regularized upper incomplete gamma `Q(a, x)`                                                                                                                                                                           | —            |
-      | `digamma(x)`                                                    | Digamma `d/dx ln Γ(x)`                                                                                                                                                                                                 | —            |
-      | `gamma(x)`                                                      | Gamma function                                                                                                                                                                                                         | —            |
-      | `lgamma(x)`                                                     | Log-gamma (`typed` + factory); WASM only after `loadWasm()` at n ≥ 131 072                                                                                                                                             | WASM (131K)  |
-      | `besselJ0(x)` `besselJ1(x)` `besselJ(n, x)`                     | Bessel first kind; `n` may be a **real (non-integer) order** (Temme series for `x < 2`, Steed continued fraction beyond, ~1e-15; JS `Float64Array`, no WASM policy entry)                                              | —            |
-      | `besselY0(x)` `besselY1(x)` `besselY(n, x)`                     | Bessel second kind (`x > 0`); real (non-integer) order `n` via the same Temme/Steed scheme                                                                                                                             | —            |
-      | `besselI(n, x)` `besselK(n, x)`                                 | Modified Bessel functions                                                                                                                                                                                              | —            |
-      | `airyAi(x)` `airyBi(x)`                                         | Airy functions of the first / second kind (JS; no WASM policy entry)                                                                                                                                                   | —            |
-      | `ellipticK(m)` `ellipticE(m)`                                   | Complete elliptic integrals (JS; WASM dispatch refused; `workerKernel('ellipticK')` works)                                                                                                                             | —            |
-      | `fresnelC(x)` `fresnelS(x)`                                     | Fresnel integrals                                                                                                                                                                                                      | —            |
-      | `sinIntegral(x)` `cosIntegral(x)`                               | Sine / cosine integrals                                                                                                                                                                                                | —            |
-      | `expIntegralEi(x)`                                              | Exponential integral `Ei(x)`                                                                                                                                                                                           | —            |
-      | `logIntegral(x)`                                                | Logarithmic integral `li(x)`                                                                                                                                                                                           | —            |
-      | `lambertW(x[, branch])`                                         | Lambert W function                                                                                                                                                                                                     | —            |
-      | `chebyshevT(n, x)`                                              | Chebyshev polynomial (first kind); WASM `chebyshev_t_ptr` from 1,024 elements after `loadWasm()`                                                                                                                       | WASM (≥1024) |
-      | `hermiteH(n, x)`                                                | Hermite polynomial                                                                                                                                                                                                     | —            |
-      | `laguerreL(n, x)`                                               | Laguerre polynomial                                                                                                                                                                                                    | —            |
-      | `legendreP(n, x)`                                               | Legendre polynomial; WASM `legendre_p_ptr` from 1,024 elements after `loadWasm()`                                                                                                                                      | WASM (≥1024) |
-      | `zeta(s)`                                                       | Riemann zeta function                                                                                                                                                                                                  | —            |
-      | `carlsonRC(x, y)`                                               | Carlson degenerate symmetric elliptic integral R_C(x, y)                                                                                                                                                               | —            |
-      | `carlsonRF(x, y, z)`                                            | Carlson symmetric elliptic integral of the first kind R_F                                                                                                                                                              | —            |
-      | `carlsonRD(x, y, z)`                                            | Carlson symmetric elliptic integral of the second kind R_D                                                                                                                                                             | —            |
-      | `carlsonRJ(x, y, z, p)`                                         | Carlson symmetric elliptic integral of the third kind R_J                                                                                                                                                              | —            |
-      | `ellipticF(phi, m)`                                             | Incomplete elliptic integral of the first kind `F(φ, m)` (parameter `m = k²`)                                                                                                                                          | —            |
-      | `ellipticEIncomplete(phi, m)`                                   | Incomplete elliptic integral of the second kind `E(φ, m)`                                                                                                                                                              | —            |
-      | `ellipticPi(n, phi, m)`                                         | Incomplete elliptic integral of the third kind `Π(n, φ, m)`                                                                                                                                                            | —            |
-      | `erfcScalar(x)`                                                 | Scalar complementary error function `1 − erf(x)`                                                                                                                                                                       | —            |
-      | `hyp0f1(b, z)`                                                  | Confluent hypergeometric limit function `0F1(; b; z)`                                                                                                                                                                  | —            |
-      | `hyp1f1(a, b, z)`                                               | Kummer's confluent hypergeometric function `1F1(a; b; z)` (Kummer's M)                                                                                                                                                 | —            |
-      | `hyp2f1(a, b, c, z)`                                            | Gauss's hypergeometric function `2F1(a, b; c; z)` (requires `\|z\| < 1`)                                                                                                                                               | —            |
-      | `pFq(a[], b[], z)`                                              | Generic generalized hypergeometric function `pFq(a; b; z)`                                                                                                                                                             | —            |
-      | `polygamma(n, x)`                                               | Polygamma function `ψ^(n)(x)`, the n-th derivative of digamma                                                                                                                                                          | —            |
-      | `trigamma(x)`                                                   | Trigamma function `ψ'(x)` (= `polygamma(1, x)`)                                                                                                                                                                        | —            |
-      | `jacobiP(n, alpha, beta, x)`                                    | Jacobi polynomial `P_n^(alpha,beta)(x)`                                                                                                                                                                                | —            |
-      | `gegenbauerC(n, alpha, x)`                                      | Gegenbauer (ultraspherical) polynomial `C_n^(alpha)(x)`                                                                                                                                                                | —            |
-      | `jacobiSN(u, m)`                                                | Jacobi elliptic function `sn(u, m)` (parameter `m = k²`)                                                                                                                                                               | —            |
-      | `jacobiCN(u, m)`                                                | Jacobi elliptic function `cn(u, m)` (parameter `m = k²`)                                                                                                                                                               | —            |
-      | `jacobiDN(u, m)`                                                | Jacobi elliptic function `dn(u, m)` (parameter `m = k²`)                                                                                                                                                               | —            |
-      | `polylog(s, z)`                                                 | Polylogarithm `Li_s(z)` (series, requires `\|z\| < 1`)                                                                                                                                                                 | —            |
-      | `struveH(v, z)`                                                 | Struve function `H_v(z)` (power series, `z >= 0`)                                                                                                                                                                      | —            |
-      | `struveL(v, z)`                                                 | Modified Struve function `L_v(z)` (power series, `z >= 0`)                                                                                                                                                             | —            |
-      | `kelvinBer(x)` `kelvinBei(x)`                                   | Kelvin functions `ber(x)`, `bei(x)` (order 0)                                                                                                                                                                          | —            |
-      | `barnesG(z)`                                                    | Barnes G-function (real `z > 0`)                                                                                                                                                                                       | —            |
-      | `siegelZ(t)` `riemannSiegelZ(t)`                                | Riemann–Siegel Z-function `Z(t) = e^{iθ(t)} ζ(1/2 + it)` (real on the critical line)                                                                                                                                   | —            |
-      | `lerchPhi(z, s, a)`                                             | Lerch transcendent `Φ(z, s, a) = Σ z^k/(a+k)^s` (series, requires `\|z\| < 1`, `a > 0`)                                                                                                                                | —            |
-      | `parabolicCylinderD(nu, x)`                                     | Parabolic-cylinder function `D_ν(x)` (Whittaker form via `₁F₁`)                                                                                                                                                        | —            |
-      | `coulombF(L, eta, rho)`                                         | Regular Coulomb wave function `F_L(η, ρ)` (ascending power series)                                                                                                                                                     | —            |
-      | `coulombG(L, eta, rho)`                                         | Irregular Coulomb wave function `G_L(η, ρ)` (Steed continued fractions)                                                                                                                                                | —            |
-      | `coulombFG(L, eta, rho)`                                        | `{F, Fp, G, Gp}` bundle — both Coulomb functions + derivatives (Wronskian `F′G−FG′=1`)                                                                                                                                 | —            |
-      | `mathieuA(n, q)` `mathieuB(n, q)`                               | Mathieu characteristic values `a_n(q)` (even `ce_n`) / `b_n(q)` (odd `se_n`, `n ≥ 1`)                                                                                                                                  | —            |
-      | `mathieuCe(n, q, x)` `mathieuSe(n, q, x)`                       | Angular Mathieu functions `ce_n(x, q)` / `se_n(x, q)` (`x` in radians; `se_n`, `n ≥ 1`)                                                                                                                                | —            |
-      | `erfinv(y)` `erfcinv(y)`                                        | Inverse error function (`y ∈ [−1, 1]`) / inverse complementary error function (`y ∈ [0, 2]`); `erfinv(±1) = ±Infinity`, out of range gives NaN; the complementary branch is used for `\|y\| > ½` to avoid cancellation | —            |
-      | `erfcx(x)`                                                      | Scaled complementary error function `e^{x²}·erfc(x)`; stays finite for large positive `x` (asymptotic series) where `erfc` underflows and `e^{x²}` overflows                                                           | —            |
-      | `dawson(x)`                                                     | Dawson integral `F(x) = e^{−x²}∫₀ˣ e^{t²}dt` (odd; positive series for `\|x\| ≤ 25`, asymptotic beyond)                                                                                                                | —            |
-      | `expIntegralE1(x)`                                              | `E₁(x) = −Ei(−x)` for real `x > 0`; `x = 0` gives Infinity, `x < 0` gives NaN                                                                                                                                          | —            |
-      | `expn(n, x)`                                                    | Generalized exponential integral `E_n(x) = ∫₁^∞ e^{−xt}t^{−n}dt` (`n = 0` is `e^{−x}/x`; series plus upward recurrence for `x ≤ 1`, continued fraction for `x > 1`)                                                    | —            |
-      | `sinhIntegral(x)` `coshIntegral(x)`                             | Hyperbolic sine / cosine integrals `Shi(x)` (odd) and `Chi(x) = γ + ln x + ∫₀ˣ(cosh t − 1)/t dt` (`Chi(0) = −Infinity`, `x < 0` gives NaN)                                                                             | —            |
-      | `sphericalBesselJ(n, x)` `sphericalBesselY(n, x)`               | Spherical Bessel `j_n(x) = √(π/2x)·J_{n+½}(x)` and `y_n(x)`; at `x = 0`, `j₀ = 1`, `j_n = 0` (`n > 0`), `y_n = −Infinity`; negative `n` throws `RangeError`                                                            | —            |
-      | `sphericalBesselI(n, x)` `sphericalBesselK(n, x)`               | Modified spherical Bessel `i_n = √(π/2x)·I_{n+½}(x)` and `k_n = √(π/2x)·K_{n+½}(x)` (so `k₀(x) = (π/2)e^{−x}/x`)                                                                                                       | —            |
-      | `hankelH1(nu, x)` `hankelH2(nu, x)`                             | Hankel functions of real order, `H¹_ν = J_ν + iY_ν` and `H²_ν = J_ν − iY_ν` (`x > 0`); return a `Complex`                                                                                                              | —            |
-      | `besselJZeros(nu, k)`                                           | First `k` positive zeros of `J_ν(x)`, ascending (McMahon guess refined by Newton); `besselJZeros(0, 2)` is `[2.4048…, 5.5201…]`                                                                                        | —            |
-      | `wigner3j(j1, j2, j3, m1, m2, m3)`                              | Wigner 3j symbol (Racah formula); integer or half-integer arguments, anything not a multiple of ½ throws `RangeError`, selection-rule violations return 0                                                              | —            |
-      | `clebschGordan(j1, m1, j2, m2, J, M)`                           | Clebsch–Gordan coefficient `⟨j1 m1; j2 m2 \| J M⟩ = (−1)^{j1−j2+M}·√(2J+1)·wigner3j(j1, j2, J, m1, m2, −M)`                                                                                                            | —            |
-      | `wigner6j(j1, j2, j3, j4, j5, j6)`                              | Wigner 6j symbol `{j1 j2 j3; j4 j5 j6}` (Racah formula); `wigner6j(1, 1, 1, 1, 1, 1) = 1/6`                                                                                                                            | —            |
-      | `sphericalHarmonic(l, m, theta, phi)`                           | Spherical harmonic `Y_l^m(θ, φ)` as a `Complex`, **Condon–Shortley phase**, `θ` polar and `φ` azimuth; `\|m\| > l` gives 0                                                                                             | —            |
-      | `hurwitzZeta(s, a)`                                             | Hurwitz zeta `ζ(s, a) = Σ_{k≥0}(k + a)^{−s}` for `s > 1`, `a > 0` (Euler–Maclaurin: 10 leading terms + 8 Bernoulli corrections); NaN outside the domain                                                                | —            |
-      | `dirichletEta(s)`                                               | Dirichlet eta `η(s) = (1 − 2^{1−s})·ζ(s)` for all real `s` (Borwein alternating series); `η(1) = ln 2`                                                                                                                 | —            |
-      | `bernoulliPolynomial(n, x)` `eulerPolynomial(n, x)`             | Bernoulli polynomial `B_n(x)` (convention `B₁ = −½`) and Euler polynomial `E_n(x)`                                                                                                                                     | —            |
-      | `ferrersP(n, m, x)`                                             | Ferrers associated Legendre function `P_n^m(x)` on `[−1, 1]`, **including** the Condon–Shortley `(−1)^m` factor                                                                                                        | —            |
-      | `spheroidalLambda(m, n, c)` `spheroidalCharacteristic(m, n, c)` | Prolate-spheroidal angular characteristic value `λ_mn(c)` (the second name is an alias; `λ_mn(0) = n(n+1)`); integers with `0 ≤ m ≤ n`                                                                                 | —            |
-      | `spheroidalAngular(m, n, c, eta)`                               | Prolate angular function `S_mn(c, η)` on `η ∈ [−1, 1]` (`S_mn(0, η) = P_n^m(η)`)                                                                                                                                       | —            |
-      | `spheroidalRadial(m, n, c, xi)`                                 | Radial companion `R_mn^{(1)}(c, ξ)`, `ξ ≥ 1`: the angular series continued off `[−1, 1]`; **not** normalized to `j_n(cξ)` at infinity                                                                                  | —            |
+      | Function                                                        | Description                                                                                                                                                                                                            | Accel       |
+      | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+      | `erfc(x)`                                                       | Complementary error function `1 - erf(x)`                                                                                                                                                                              | —           |
+      | `erf(x)`                                                        | Error function                                                                                                                                                                                                         | —           |
+      | `erfi(x)`                                                       | Imaginary error function                                                                                                                                                                                               | —           |
+      | `beta(a, b)`                                                    | Beta function `Γ(a)·Γ(b)/Γ(a+b)`                                                                                                                                                                                       | —           |
+      | `betainc(a, b, x)`                                              | Incomplete beta function                                                                                                                                                                                               | —           |
+      | `gammainc(a, x)`                                                | Regularized lower incomplete gamma `P(a, x)`                                                                                                                                                                           | —           |
+      | `gammaincp(a, x)`                                               | Regularized upper incomplete gamma `Q(a, x)`                                                                                                                                                                           | —           |
+      | `digamma(x)`                                                    | Digamma `d/dx ln Γ(x)`                                                                                                                                                                                                 | —           |
+      | `gamma(x)`                                                      | Gamma function                                                                                                                                                                                                         | —           |
+      | `lgamma(x)`                                                     | Log-gamma (`typed` + factory); WASM only after `loadWasm()` at n ≥ 131 072                                                                                                                                             | WASM (131K) |
+      | `besselJ0(x)` `besselJ1(x)` `besselJ(n, x)`                     | Bessel first kind; `n` may be a **real (non-integer) order** (Temme series for `x < 2`, Steed continued fraction beyond, ~1e-15; JS `Float64Array`, no WASM policy entry)                                              | —           |
+      | `besselY0(x)` `besselY1(x)` `besselY(n, x)`                     | Bessel second kind (`x > 0`); real (non-integer) order `n` via the same Temme/Steed scheme                                                                                                                             | —           |
+      | `besselI(n, x)` `besselK(n, x)`                                 | Modified Bessel functions                                                                                                                                                                                              | —           |
+      | `airyAi(x)` `airyBi(x)`                                         | Airy functions of the first / second kind (JS; no WASM policy entry)                                                                                                                                                   | —           |
+      | `ellipticK(m)` `ellipticE(m)`                                   | Complete elliptic integrals (JS; WASM dispatch refused; `workerKernel('ellipticK')` works)                                                                                                                             | —           |
+      | `fresnelC(x)` `fresnelS(x)`                                     | Fresnel integrals                                                                                                                                                                                                      | —           |
+      | `sinIntegral(x)` `cosIntegral(x)`                               | Sine / cosine integrals                                                                                                                                                                                                | —           |
+      | `expIntegralEi(x)`                                              | Exponential integral `Ei(x)`                                                                                                                                                                                           | —           |
+      | `logIntegral(x)`                                                | Logarithmic integral `li(x)`                                                                                                                                                                                           | —           |
+      | `lambertW(x[, branch])`                                         | Lambert W function                                                                                                                                                                                                     | —           |
+      | `chebyshevT(n, x)`                                              | Chebyshev polynomial (first kind)                                                                                                                                                                                      | —           |
+      | `hermiteH(n, x)`                                                | Hermite polynomial                                                                                                                                                                                                     | —           |
+      | `laguerreL(n, x)`                                               | Laguerre polynomial                                                                                                                                                                                                    | —           |
+      | `legendreP(n, x)`                                               | Legendre polynomial                                                                                                                                                                                                    | —           |
+      | `zeta(s)`                                                       | Riemann zeta function                                                                                                                                                                                                  | —           |
+      | `carlsonRC(x, y)`                                               | Carlson degenerate symmetric elliptic integral R_C(x, y)                                                                                                                                                               | —           |
+      | `carlsonRF(x, y, z)`                                            | Carlson symmetric elliptic integral of the first kind R_F                                                                                                                                                              | —           |
+      | `carlsonRD(x, y, z)`                                            | Carlson symmetric elliptic integral of the second kind R_D                                                                                                                                                             | —           |
+      | `carlsonRJ(x, y, z, p)`                                         | Carlson symmetric elliptic integral of the third kind R_J                                                                                                                                                              | —           |
+      | `ellipticF(phi, m)`                                             | Incomplete elliptic integral of the first kind `F(φ, m)` (parameter `m = k²`)                                                                                                                                          | —           |
+      | `ellipticEIncomplete(phi, m)`                                   | Incomplete elliptic integral of the second kind `E(φ, m)`                                                                                                                                                              | —           |
+      | `ellipticPi(n, phi, m)`                                         | Incomplete elliptic integral of the third kind `Π(n, φ, m)`                                                                                                                                                            | —           |
+      | `erfcScalar(x)`                                                 | Scalar complementary error function `1 − erf(x)`                                                                                                                                                                       | —           |
+      | `hyp0f1(b, z)`                                                  | Confluent hypergeometric limit function `0F1(; b; z)`                                                                                                                                                                  | —           |
+      | `hyp1f1(a, b, z)`                                               | Kummer's confluent hypergeometric function `1F1(a; b; z)` (Kummer's M)                                                                                                                                                 | —           |
+      | `hyp2f1(a, b, c, z)`                                            | Gauss's hypergeometric function `2F1(a, b; c; z)` (requires `\|z\| < 1`)                                                                                                                                               | —           |
+      | `pFq(a[], b[], z)`                                              | Generic generalized hypergeometric function `pFq(a; b; z)`                                                                                                                                                             | —           |
+      | `polygamma(n, x)`                                               | Polygamma function `ψ^(n)(x)`, the n-th derivative of digamma                                                                                                                                                          | —           |
+      | `trigamma(x)`                                                   | Trigamma function `ψ'(x)` (= `polygamma(1, x)`)                                                                                                                                                                        | —           |
+      | `jacobiP(n, alpha, beta, x)`                                    | Jacobi polynomial `P_n^(alpha,beta)(x)`                                                                                                                                                                                | —           |
+      | `gegenbauerC(n, alpha, x)`                                      | Gegenbauer (ultraspherical) polynomial `C_n^(alpha)(x)`                                                                                                                                                                | —           |
+      | `jacobiSN(u, m)`                                                | Jacobi elliptic function `sn(u, m)` (parameter `m = k²`)                                                                                                                                                               | —           |
+      | `jacobiCN(u, m)`                                                | Jacobi elliptic function `cn(u, m)` (parameter `m = k²`)                                                                                                                                                               | —           |
+      | `jacobiDN(u, m)`                                                | Jacobi elliptic function `dn(u, m)` (parameter `m = k²`)                                                                                                                                                               | —           |
+      | `polylog(s, z)`                                                 | Polylogarithm `Li_s(z)` (series, requires `\|z\| < 1`)                                                                                                                                                                 | —           |
+      | `struveH(v, z)`                                                 | Struve function `H_v(z)` (power series, `z >= 0`)                                                                                                                                                                      | —           |
+      | `struveL(v, z)`                                                 | Modified Struve function `L_v(z)` (power series, `z >= 0`)                                                                                                                                                             | —           |
+      | `kelvinBer(x)` `kelvinBei(x)`                                   | Kelvin functions `ber(x)`, `bei(x)` (order 0)                                                                                                                                                                          | —           |
+      | `barnesG(z)`                                                    | Barnes G-function (real `z > 0`)                                                                                                                                                                                       | —           |
+      | `siegelZ(t)` `riemannSiegelZ(t)`                                | Riemann–Siegel Z-function `Z(t) = e^{iθ(t)} ζ(1/2 + it)` (real on the critical line)                                                                                                                                   | —           |
+      | `lerchPhi(z, s, a)`                                             | Lerch transcendent `Φ(z, s, a) = Σ z^k/(a+k)^s` (series, requires `\|z\| < 1`, `a > 0`)                                                                                                                                | —           |
+      | `parabolicCylinderD(nu, x)`                                     | Parabolic-cylinder function `D_ν(x)` (Whittaker form via `₁F₁`)                                                                                                                                                        | —           |
+      | `coulombF(L, eta, rho)`                                         | Regular Coulomb wave function `F_L(η, ρ)` (ascending power series)                                                                                                                                                     | —           |
+      | `coulombG(L, eta, rho)`                                         | Irregular Coulomb wave function `G_L(η, ρ)` (Steed continued fractions)                                                                                                                                                | —           |
+      | `coulombFG(L, eta, rho)`                                        | `{F, Fp, G, Gp}` bundle — both Coulomb functions + derivatives (Wronskian `F′G−FG′=1`)                                                                                                                                 | —           |
+      | `mathieuA(n, q)` `mathieuB(n, q)`                               | Mathieu characteristic values `a_n(q)` (even `ce_n`) / `b_n(q)` (odd `se_n`, `n ≥ 1`)                                                                                                                                  | —           |
+      | `mathieuCe(n, q, x)` `mathieuSe(n, q, x)`                       | Angular Mathieu functions `ce_n(x, q)` / `se_n(x, q)` (`x` in radians; `se_n`, `n ≥ 1`)                                                                                                                                | —           |
+      | `erfinv(y)` `erfcinv(y)`                                        | Inverse error function (`y ∈ [−1, 1]`) / inverse complementary error function (`y ∈ [0, 2]`); `erfinv(±1) = ±Infinity`, out of range gives NaN; the complementary branch is used for `\|y\| > ½` to avoid cancellation | —           |
+      | `erfcx(x)`                                                      | Scaled complementary error function `e^{x²}·erfc(x)`; stays finite for large positive `x` (asymptotic series) where `erfc` underflows and `e^{x²}` overflows                                                           | —           |
+      | `dawson(x)`                                                     | Dawson integral `F(x) = e^{−x²}∫₀ˣ e^{t²}dt` (odd; positive series for `\|x\| ≤ 25`, asymptotic beyond)                                                                                                                | —           |
+      | `expIntegralE1(x)`                                              | `E₁(x) = −Ei(−x)` for real `x > 0`; `x = 0` gives Infinity, `x < 0` gives NaN                                                                                                                                          | —           |
+      | `expn(n, x)`                                                    | Generalized exponential integral `E_n(x) = ∫₁^∞ e^{−xt}t^{−n}dt` (`n = 0` is `e^{−x}/x`; series plus upward recurrence for `x ≤ 1`, continued fraction for `x > 1`)                                                    | —           |
+      | `sinhIntegral(x)` `coshIntegral(x)`                             | Hyperbolic sine / cosine integrals `Shi(x)` (odd) and `Chi(x) = γ + ln x + ∫₀ˣ(cosh t − 1)/t dt` (`Chi(0) = −Infinity`, `x < 0` gives NaN)                                                                             | —           |
+      | `sphericalBesselJ(n, x)` `sphericalBesselY(n, x)`               | Spherical Bessel `j_n(x) = √(π/2x)·J_{n+½}(x)` and `y_n(x)`; at `x = 0`, `j₀ = 1`, `j_n = 0` (`n > 0`), `y_n = −Infinity`; negative `n` throws `RangeError`                                                            | —           |
+      | `sphericalBesselI(n, x)` `sphericalBesselK(n, x)`               | Modified spherical Bessel `i_n = √(π/2x)·I_{n+½}(x)` and `k_n = √(π/2x)·K_{n+½}(x)` (so `k₀(x) = (π/2)e^{−x}/x`)                                                                                                       | —           |
+      | `hankelH1(nu, x)` `hankelH2(nu, x)`                             | Hankel functions of real order, `H¹_ν = J_ν + iY_ν` and `H²_ν = J_ν − iY_ν` (`x > 0`); return a `Complex`                                                                                                              | —           |
+      | `besselJZeros(nu, k)`                                           | First `k` positive zeros of `J_ν(x)`, ascending (McMahon guess refined by Newton); `besselJZeros(0, 2)` is `[2.4048…, 5.5201…]`                                                                                        | —           |
+      | `wigner3j(j1, j2, j3, m1, m2, m3)`                              | Wigner 3j symbol (Racah formula); integer or half-integer arguments, anything not a multiple of ½ throws `RangeError`, selection-rule violations return 0                                                              | —           |
+      | `clebschGordan(j1, m1, j2, m2, J, M)`                           | Clebsch–Gordan coefficient `⟨j1 m1; j2 m2 \| J M⟩ = (−1)^{j1−j2+M}·√(2J+1)·wigner3j(j1, j2, J, m1, m2, −M)`                                                                                                            | —           |
+      | `wigner6j(j1, j2, j3, j4, j5, j6)`                              | Wigner 6j symbol `{j1 j2 j3; j4 j5 j6}` (Racah formula); `wigner6j(1, 1, 1, 1, 1, 1) = 1/6`                                                                                                                            | —           |
+      | `sphericalHarmonic(l, m, theta, phi)`                           | Spherical harmonic `Y_l^m(θ, φ)` as a `Complex`, **Condon–Shortley phase**, `θ` polar and `φ` azimuth; `\|m\| > l` gives 0                                                                                             | —           |
+      | `hurwitzZeta(s, a)`                                             | Hurwitz zeta `ζ(s, a) = Σ_{k≥0}(k + a)^{−s}` for `s > 1`, `a > 0` (Euler–Maclaurin: 10 leading terms + 8 Bernoulli corrections); NaN outside the domain                                                                | —           |
+      | `dirichletEta(s)`                                               | Dirichlet eta `η(s) = (1 − 2^{1−s})·ζ(s)` for all real `s` (Borwein alternating series); `η(1) = ln 2`                                                                                                                 | —           |
+      | `bernoulliPolynomial(n, x)` `eulerPolynomial(n, x)`             | Bernoulli polynomial `B_n(x)` (convention `B₁ = −½`) and Euler polynomial `E_n(x)`                                                                                                                                     | —           |
+      | `ferrersP(n, m, x)`                                             | Ferrers associated Legendre function `P_n^m(x)` on `[−1, 1]`, **including** the Condon–Shortley `(−1)^m` factor                                                                                                        | —           |
+      | `spheroidalLambda(m, n, c)` `spheroidalCharacteristic(m, n, c)` | Prolate-spheroidal angular characteristic value `λ_mn(c)` (the second name is an alias; `λ_mn(0) = n(n+1)`); integers with `0 ≤ m ≤ n`                                                                                 | —           |
+      | `spheroidalAngular(m, n, c, eta)`                               | Prolate angular function `S_mn(c, η)` on `η ∈ [−1, 1]` (`S_mn(0, η) = P_n^m(η)`)                                                                                                                                       | —           |
+      | `spheroidalRadial(m, n, c, xi)`                                 | Radial companion `R_mn^{(1)}(c, ξ)`, `ξ ≥ 1`: the angular series continued off `[−1, 1]`; **not** normalized to `j_n(cξ)` at infinity                                                                                  | —           |
 
       ### Details
 
@@ -1415,23 +1412,23 @@
 
       ### Regression & clustering
 
-      | Function                                      | Description                                                                                                                                                                                                                                                                                       |
-      | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-      | `linearRegression(x, y)`                      | Simple OLS fit; returns `{ slope, intercept, rValue, rSquared, pValue, stdErr }` (mirrors `scipy.stats.linregress`; needs ≥ 3 points)                                                                                                                                                             |
-      | `ols(X, y[, opts])`                           | Multiple linear regression on a design matrix (`opts.intercept` default true, prepends a column of ones); returns `{ coefficients, stderr, tValues, pValues, r2, adjR2, fStat, residuals }` — uses matrix WASM SIMD GEMM for wide `XᵀX`/`Xᵀy` (flop ≥ 13,824) after `backendManager.initialize()` |
-      | `ridge(X, y, alpha[, opts])`                  | L2-penalized (ridge) regression; closed form `β = (XᵀX + αI)⁻¹Xᵀy` on centered data; returns `{ coefficients, intercept }`; intercept never penalized; uses matrix WASM SIMD GEMM for wide `XᵀX`/`Xᵀy` (flop ≥ 13,824) after `backendManager.initialize()`                                        |
-      | `lasso(X, y, alpha[, opts])`                  | L1-penalized (lasso) regression via coordinate descent with soft-thresholding on standardized columns; drives coefficients to exactly 0 for large `alpha`; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                                      |
-      | `elasticNet(X, y, alpha, l1Ratio[, opts])`    | Combined L1+L2 (elastic net) regression via coordinate descent; `l1Ratio` mixes the lasso (`1`) and ridge (`0`) penalties; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                                                                      |
-      | `kmeans(data, k[, opts])`                     | Lloyd's k-means on row-vectors, deterministic maximin seeding; returns `{ labels, centroids, inertia, iterations, converged }` (`opts.maxIter` default 100); WASM `kmeans_assign_ptr` for `n·k·d ≥ 262,144` after `loadWasm()`                                                                    |
-      | `spectralClustering(adjacency, k[, opts])`    | Normalized-Laplacian spectral clustering of a weighted graph; returns a label per node                                                                                                                                                                                                            |
-      | `logisticRegression(X, y[, opts])`            | Binary logistic regression (`y ∈ {0,1}`) fit by IRLS/Newton on the Bernoulli log-likelihood; `opts.intercept` default true; returns `{ coefficients, intercept, predict, predictProba }` — the library's first classifier/GLM                                                                     |
-      | `glm(X, y, opts)`                             | Generalized linear model via IRLS/Fisher scoring; `opts.family` `'poisson'` (log link) or `'gamma'` (log or inverse link), `opts.intercept` default true (matches `ols`); returns `{ coefficients, fittedValues, deviance, iterations, predict }`; matches `statsmodels.GLM.fit`                  |
-      | `dbscan(points, eps, minPts)`                 | Density-based clustering (DBSCAN); Euclidean ε-neighborhoods; 0-based cluster ids, noise labeled `-1`; WASM `pairwise_sq_dist_ptr` for `n²·d ≥ 4,194,304` (`d ≥ 16`) after `loadWasm()`                                                                                                           |
-      | `knnClassify(train, labels, query, k)`        | k-nearest-neighbour classifier; majority vote of the `k` closest training points (Euclidean), ties broken by the single nearest point's label; WASM `pairwise_sq_dist_ptr` for `nTrain·nQuery·d ≥ 4,194,304` (`d ≥ 16`) after `loadWasm()`                                                        |
-      | `knnRegress(train, targets, query, k)`        | k-nearest-neighbour regressor; mean of the `k` closest training targets (Euclidean); WASM `pairwise_sq_dist_ptr` for `nTrain·nQuery·d ≥ 4,194,304` (`d ≥ 16`) after `loadWasm()`                                                                                                                  |
-      | `mvnPdf(x, mean, cov)`                        | Multivariate-normal density; handles the 1-D scalar case and the general k×k covariance case (thin wrapper over `multivariateNormal`); matches `scipy.stats.multivariate_normal.pdf`                                                                                                              |
-      | `mvnSample(mean, cov, n[, opts])`             | Draw `n` samples from a multivariate normal via Cholesky (`x = mean + L·z`); `opts.seed` for reproducible draws; returns an `n`-length array of length-k row vectors                                                                                                                              |
-      | `tTestPower(effectSize, nobs, alpha[, opts])` | Power of a two-sample t-test (equal group sizes) via the noncentral-t CDF; `opts.solveFor: 'nobs'` solves for the per-group sample size; the second argument is then the target power; matches `statsmodels.stats.power.tt_ind_solve_power`                                                       |
+      | Function                                      | Description                                                                                                                                                                                                                                                                      |
+      | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | `linearRegression(x, y)`                      | Simple OLS fit; returns `{ slope, intercept, rValue, rSquared, pValue, stdErr }` (mirrors `scipy.stats.linregress`; needs ≥ 3 points)                                                                                                                                            |
+      | `ols(X, y[, opts])`                           | Multiple linear regression on a design matrix (`opts.intercept` default true, prepends a column of ones); returns `{ coefficients, stderr, tValues, pValues, r2, adjR2, fStat, residuals }` — the general case `linearRegression` doesn't cover                                  |
+      | `ridge(X, y, alpha[, opts])`                  | L2-penalized (ridge) regression; closed form `β = (XᵀX + αI)⁻¹Xᵀy` on centered data; returns `{ coefficients, intercept }`; intercept never penalized                                                                                                                            |
+      | `lasso(X, y, alpha[, opts])`                  | L1-penalized (lasso) regression via coordinate descent with soft-thresholding on standardized columns; drives coefficients to exactly 0 for large `alpha`; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                     |
+      | `elasticNet(X, y, alpha, l1Ratio[, opts])`    | Combined L1+L2 (elastic net) regression via coordinate descent; `l1Ratio` mixes the lasso (`1`) and ridge (`0`) penalties; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                                                     |
+      | `kmeans(data, k[, opts])`                     | Lloyd's k-means on row-vectors, deterministic maximin seeding; returns `{ labels, centroids, inertia, iterations, converged }` (`opts.maxIter` default 100)                                                                                                                      |
+      | `spectralClustering(adjacency, k[, opts])`    | Normalized-Laplacian spectral clustering of a weighted graph; returns a label per node                                                                                                                                                                                           |
+      | `logisticRegression(X, y[, opts])`            | Binary logistic regression (`y ∈ {0,1}`) fit by IRLS/Newton on the Bernoulli log-likelihood; `opts.intercept` default true; returns `{ coefficients, intercept, predict, predictProba }` — the library's first classifier/GLM                                                    |
+      | `glm(X, y, opts)`                             | Generalized linear model via IRLS/Fisher scoring; `opts.family` `'poisson'` (log link) or `'gamma'` (log or inverse link), `opts.intercept` default true (matches `ols`); returns `{ coefficients, fittedValues, deviance, iterations, predict }`; matches `statsmodels.GLM.fit` |
+      | `dbscan(points, eps, minPts)`                 | Density-based clustering (DBSCAN); brute-force Euclidean ε-neighborhoods; 0-based cluster ids, noise labeled `-1`                                                                                                                                                                |
+      | `knnClassify(train, labels, query, k)`        | k-nearest-neighbour classifier; majority vote of the `k` closest training points (Euclidean), ties broken by the single nearest point's label                                                                                                                                    |
+      | `knnRegress(train, targets, query, k)`        | k-nearest-neighbour regressor; mean of the `k` closest training targets (Euclidean)                                                                                                                                                                                              |
+      | `mvnPdf(x, mean, cov)`                        | Multivariate-normal density; handles the 1-D scalar case and the general k×k covariance case (thin wrapper over `multivariateNormal`); matches `scipy.stats.multivariate_normal.pdf`                                                                                             |
+      | `mvnSample(mean, cov, n[, opts])`             | Draw `n` samples from a multivariate normal via Cholesky (`x = mean + L·z`); `opts.seed` for reproducible draws; returns an `n`-length array of length-k row vectors                                                                                                             |
+      | `tTestPower(effectSize, nobs, alpha[, opts])` | Power of a two-sample t-test (equal group sizes) via the noncentral-t CDF; `opts.solveFor: 'nobs'` solves for the per-group sample size; the second argument is then the target power; matches `statsmodels.stats.power.tt_ind_solve_power`                                      |
 
       ### Weighted statistics
 
@@ -1446,15 +1443,14 @@
 
       ### Robust & generalized means
 
-      | Function                      | Description                                                                                                                                                       | Types    | Accel    |
-      | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- |
-      | `pmean(x, p)`                 | Power mean `(Σxᵖ/n)^(1/p)`; `p = 0` geometric, `1` arithmetic, `−1` harmonic; non-integer `p` needs `x > 0`, an odd integer `p` keeps the sign of a negative mean | number[] | —        |
-      | `gstd(x[, { ddof }])`         | Geometric standard deviation `exp(std(ln x))`, `ddof` default 1 (scipy)                                                                                           | number[] | —        |
-      | `gzscore(x[, { ddof }])`      | Geometric z-scores `(ln x − mean(ln x)) / std(ln x)`                                                                                                              | number[] | —        |
-      | `theilSen(x, y)`              | Theil–Sen line `{ slope, intercept }`: slope is the median of all pairwise slopes, intercept `median(y) − slope·median(x)` (scipy)                                | number[] | —        |
-      | `parallelTheilSen(x, y)`      | Async worker-pool sibling of `theilSen` (uses named pool op `'theilSen'`, falls back to exact inline JS below cut or when pool is down)                           | number[] | parallel |
-      | `siegelSlopes(x, y)`          | Siegel repeated-medians line `{ slope, intercept }` (intercept `median(y − slope·x)`)                                                                             | number[] | —        |
-      | `partialCorrelation(x, y, z)` | Pearson correlation of `x` and `y` with `z` partialled out                                                                                                        | number[] | —        |
+      | Function                      | Description                                                                                                                                                       | Types    | Accel |
+      | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----- |
+      | `pmean(x, p)`                 | Power mean `(Σxᵖ/n)^(1/p)`; `p = 0` geometric, `1` arithmetic, `−1` harmonic; non-integer `p` needs `x > 0`, an odd integer `p` keeps the sign of a negative mean | number[] | —     |
+      | `gstd(x[, { ddof }])`         | Geometric standard deviation `exp(std(ln x))`, `ddof` default 1 (scipy)                                                                                           | number[] | —     |
+      | `gzscore(x[, { ddof }])`      | Geometric z-scores `(ln x − mean(ln x)) / std(ln x)`                                                                                                              | number[] | —     |
+      | `theilSen(x, y)`              | Theil–Sen line `{ slope, intercept }`: slope is the median of all pairwise slopes, intercept `median(y) − slope·median(x)` (scipy)                                | number[] | —     |
+      | `siegelSlopes(x, y)`          | Siegel repeated-medians line `{ slope, intercept }` (intercept `median(y − slope·x)`)                                                                             | number[] | —     |
+      | `partialCorrelation(x, y, z)` | Pearson correlation of `x` and `y` with `z` partialled out                                                                                                        | number[] | —     |
 
       ### Effect sizes
 
@@ -2608,33 +2604,33 @@
 
       ## Interpolation & Curve Fitting
 
-      | Function                                      | Description                                                                                                                                        | Accel          |
-      | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-      | `linearInterp(xs, ys, x)`                     | Piecewise linear interpolation                                                                                                                     | —              |
-      | `lagrangeInterp(xs, ys, x)`                   | Lagrange polynomial interpolation                                                                                                                  | —              |
-      | `cubicSpline(xs, ys)`                         | Natural cubic spline → evaluator                                                                                                                   | —              |
-      | `cspline(xs, ys)`                             | Cubic spline                                                                                                                                       | —              |
-      | `hermiteInterp(xs, ys, dys, x)`               | Hermite interpolation                                                                                                                              | —              |
-      | `pchipInterp(xs, ys, x)` / `pchip(xs, ys, x)` | Shape-preserving PCHIP at query `x`                                                                                                                | —              |
-      | `polyFit(xs, ys, degree)`                     | Least-squares polynomial fit (WASM `poly_fit_f64` from 1024 after `loadWasm()`)                                                                    | WASM           |
-      | `interpolate(xs, ys[, method])`               | General interpolation; returns an evaluator `(x) => number`                                                                                        | —              |
-      | `griddata(points, values, xi, yi)`            | Scattered-data interpolation to a grid                                                                                                             | —              |
-      | `rbfInterpolate(centers, values, query)`      | Radial basis function interpolation                                                                                                                | —              |
-      | `interpn(grids, values, query)`               | Regular-grid N-D multilinear interpolation (`scipy.interpolate.interpn`; WASM `interpn_linear_ptr` for `nQueries·2ᵈ ≥ 131,072` after `loadWasm()`) | WASM (≥131072) |
-      | `loess(xs, ys, x[, bandwidth])`               | LOESS local regression                                                                                                                             | —              |
-      | `chebyshevApprox(f, a, b, n)`                 | Chebyshev polynomial approximation                                                                                                                 | —              |
-      | `padeApproximant(coeffs, m, n)`               | Padé approximant                                                                                                                                   | —              |
-      | `bezierCurve(controlPoints, t)`               | Bézier curve evaluation                                                                                                                            | —              |
-      | `bspline(controlPoints, degree, t)`           | B-spline curve evaluation                                                                                                                          | —              |
-      | `bsplineFit(xs, ys[, opts])`                  | Fit a B-spline to data (`tck` tuple): interpolation (`s=0`) or least-squares smoothing (`s>0`)                                                     | —              |
-      | `bsplineEval(spline, xnew)`                   | Evaluate a fitted B-spline (de Boor's algorithm) at a point or array of points                                                                     | —              |
-      | `curvefit(model, xs, ys, p0)`                 | Nonlinear curve fitting                                                                                                                            | —              |
-      | `expfit(xs, ys)`                              | Exponential fit `a·exp(b·x)`                                                                                                                       | —              |
-      | `logfit(xs, ys)`                              | Logarithmic fit                                                                                                                                    | —              |
-      | `powerfit(xs, ys)`                            | Power-law fit                                                                                                                                      | —              |
-      | `newtonInterp(xs, ys, x)`                     | Newton divided-difference polynomial interpolation; throws on duplicate nodes                                                                      | —              |
-      | `chebyshevFit(xs, ys, degree)`                | Least-squares fit in the Chebyshev-T basis → coefficient array (WASM from 1024)                                                                    | WASM           |
-      | `legendreFit(xs, ys, degree)`                 | Least-squares fit in the Legendre-P basis → coefficient array (WASM from 1024)                                                                     | WASM           |
+      | Function                                      | Description                                                                                    | Accel |
+      | --------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----- |
+      | `linearInterp(xs, ys, x)`                     | Piecewise linear interpolation                                                                 | —     |
+      | `lagrangeInterp(xs, ys, x)`                   | Lagrange polynomial interpolation                                                              | —     |
+      | `cubicSpline(xs, ys)`                         | Natural cubic spline → evaluator                                                               | —     |
+      | `cspline(xs, ys)`                             | Cubic spline                                                                                   | —     |
+      | `hermiteInterp(xs, ys, dys, x)`               | Hermite interpolation                                                                          | —     |
+      | `pchipInterp(xs, ys, x)` / `pchip(xs, ys, x)` | Shape-preserving PCHIP at query `x`                                                            | —     |
+      | `polyFit(xs, ys, degree)`                     | Least-squares polynomial fit (WASM `poly_fit_f64` from 1024 after `loadWasm()`)                | WASM  |
+      | `interpolate(xs, ys[, method])`               | General interpolation; returns an evaluator `(x) => number`                                    | —     |
+      | `griddata(points, values, xi, yi)`            | Scattered-data interpolation to a grid                                                         | —     |
+      | `rbfInterpolate(centers, values, query)`      | Radial basis function interpolation                                                            | —     |
+      | `interpn(grids, values, query)`               | Regular-grid N-D multilinear interpolation (`scipy.interpolate.interpn`)                       | —     |
+      | `loess(xs, ys, x[, bandwidth])`               | LOESS local regression                                                                         | —     |
+      | `chebyshevApprox(f, a, b, n)`                 | Chebyshev polynomial approximation                                                             | —     |
+      | `padeApproximant(coeffs, m, n)`               | Padé approximant                                                                               | —     |
+      | `bezierCurve(controlPoints, t)`               | Bézier curve evaluation                                                                        | —     |
+      | `bspline(controlPoints, degree, t)`           | B-spline curve evaluation                                                                      | —     |
+      | `bsplineFit(xs, ys[, opts])`                  | Fit a B-spline to data (`tck` tuple): interpolation (`s=0`) or least-squares smoothing (`s>0`) | —     |
+      | `bsplineEval(spline, xnew)`                   | Evaluate a fitted B-spline (de Boor's algorithm) at a point or array of points                 | —     |
+      | `curvefit(model, xs, ys, p0)`                 | Nonlinear curve fitting                                                                        | —     |
+      | `expfit(xs, ys)`                              | Exponential fit `a·exp(b·x)`                                                                   | —     |
+      | `logfit(xs, ys)`                              | Logarithmic fit                                                                                | —     |
+      | `powerfit(xs, ys)`                            | Power-law fit                                                                                  | —     |
+      | `newtonInterp(xs, ys, x)`                     | Newton divided-difference polynomial interpolation; throws on duplicate nodes                  | —     |
+      | `chebyshevFit(xs, ys, degree)`                | Least-squares fit in the Chebyshev-T basis → coefficient array (WASM from 1024)                | WASM  |
+      | `legendreFit(xs, ys, degree)`                 | Least-squares fit in the Legendre-P basis → coefficient array (WASM from 1024)                 | WASM  |
 
       ### Details
 
@@ -2695,42 +2691,41 @@
 
       Root-finding, optimization, linear systems, and differential equations.
 
-      | Function                                                                                         | Description                                                                                                                                                                                                                                                                                                                                                 | Accel    |
-      | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-      | `findRoot(f, a, b[, opts])`                                                                      | Bracketed root-finding (bisection/Brent)                                                                                                                                                                                                                                                                                                                    | —        |
-      | `newton(f, x0[, opts])`                                                                          | Newton–Raphson root-finding (analytic or central-difference derivative)                                                                                                                                                                                                                                                                                     | —        |
-      | `secant(f, x0, x1[, opts])`                                                                      | Secant-method root-finding (no derivative required)                                                                                                                                                                                                                                                                                                         | —        |
-      | `halley(f, x0[, opts])`                                                                          | Halley's method root-finding (cubic convergence)                                                                                                                                                                                                                                                                                                            | —        |
+      | Function                                                                                         | Description                                                                                                                                                                                                                                                                                                                                                 | Accel |
+      | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+      | `findRoot(f, a, b[, opts])`                                                                      | Bracketed root-finding (bisection/Brent)                                                                                                                                                                                                                                                                                                                    | —     |
+      | `newton(f, x0[, opts])`                                                                          | Newton–Raphson root-finding (analytic or central-difference derivative)                                                                                                                                                                                                                                                                                     | —     |
+      | `secant(f, x0, x1[, opts])`                                                                      | Secant-method root-finding (no derivative required)                                                                                                                                                                                                                                                                                                         | —     |
+      | `halley(f, x0[, opts])`                                                                          | Halley's method root-finding (cubic convergence)                                                                                                                                                                                                                                                                                                            | —     |
       | `ridders(f, a, b[, opts])`                                                                       | Ridders' bracketed root-finding (`opts.tol`, `opts.maxIter`); `f(a)` and `f(b)` must differ in sign                                                                                                                                                                                                                                                         |
       | `fixedPoint(g, x0[, opts])`                                                                      | Fixed point of `g` by iteration `x ← g(x)`; `opts.aitken: true` applies Aitken Δ² extrapolation; `opts.tol`, `opts.maxIter`                                                                                                                                                                                                                                 |
-      | `fsolve(F, x0[, opts])`                                                                          | Nonlinear system solver `F(x) = 0` for `F: ℝⁿ → ℝⁿ` (damped Newton)                                                                                                                                                                                                                                                                                         | —        |
-      | `root(F, x0[, opts])`                                                                            | Alias of `fsolve`                                                                                                                                                                                                                                                                                                                                           | —        |
-      | `linsolve(A, b)`                                                                                 | Solve a linear system `Ax = b`                                                                                                                                                                                                                                                                                                                              | —        |
-      | `leastSquares(A, b)`                                                                             | Least-squares solution (normal equations, JS)                                                                                                                                                                                                                                                                                                               | —        |
-      | `nnls(A, b[, opts])`                                                                             | Non-negative least squares (Lawson–Hanson active-set); returns `{ x, residual }`                                                                                                                                                                                                                                                                            | —        |
-      | `lsqBounded(A, b, lower, upper[, opts])`                                                         | Box-constrained least squares (projected-gradient); returns `{ x, residual }`                                                                                                                                                                                                                                                                               | —        |
-      | `minimize(f, x0[, opts])`                                                                        | Local minimization                                                                                                                                                                                                                                                                                                                                          | —        |
-      | `minimizeScalar(f[, opts])`                                                                      | 1-D minimization via Brent's method (golden-section + parabolic interp)                                                                                                                                                                                                                                                                                     | —        |
-      | `maximize(f, x0[, opts])`                                                                        | Local maximization                                                                                                                                                                                                                                                                                                                                          | —        |
-      | `globalMinimize(f, bounds[, opts])`                                                              | Global minimization by basin-hopping (random restarts of the Nelder–Mead local search; `bounds` is `[[lo, hi], …]`, `opts.nHops` default 20; uses `Math.random`, so results are not reproducible)                                                                                                                                                           | —        |
-      | `parallelGlobalMinimize(f, bounds[, opts])`                                                      | Opt-in multi-start Nelder–Mead global minimizer (`opts.workerCount > 1` fans starts across `ComputePool` workers with deterministic seeded starts; serial fallback otherwise; objective must be closure-free)                                                                                                                                               | parallel |
-      | `linprog(c, A_ub, b_ub)`                                                                         | Linear programming (legacy positional form); returns `x`                                                                                                                                                                                                                                                                                                    | —        |
-      | `linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })`                                                 | LP via two-phase simplex — equality constraints + bounds; returns `{ x, fun, success, status }`                                                                                                                                                                                                                                                             | —        |
-      | `quadprog(Q, c, A, b[, opts])`                                                                   | Quadratic programming                                                                                                                                                                                                                                                                                                                                       | —        |
-      | `solveODE(f, tspan, y0[, opts])`                                                                 | ODE solver                                                                                                                                                                                                                                                                                                                                                  | —        |
-      | `solveODESystem(f, y0, tspan[, opts])`                                                           | System of ODEs (RK, JS)                                                                                                                                                                                                                                                                                                                                     | —        |
-      | `solveBVP(f, bc, mesh[, y0Guess])`                                                               | Boundary value problem solver for a general first-order system `y' = f(t,y)` via single shooting; `y0Guess` (default `[0, 0]`) sets the state dimension `n`; only the endpoints of `mesh` are used, and the solution is returned on a fixed 51-point grid (`dt = span / 50`) as `{ t, y }`                                                                  | —        |
-      | `solvePDE(...)`                                                                                  | 1-D heat-equation PDE solver (explicit Euler, fixed step; legacy)                                                                                                                                                                                                                                                                                           | —        |
-      | `solveParabolicPDE({ diffusion, advection?, source?, x0, x1, T, nx, u0, bcLeft, bcRight, ... })` | General 1-D parabolic PDE `u_t = D(x)·u_xx + c(x)·u_x + f(x,t,u)` via method-of-lines onto the BDF stiff solver; Dirichlet/Neumann BCs; returns `{ x, t, u[t][x] }` (O(h²) in space)                                                                                                                                                                        | —        |
-      | `solveDAE(f, g, tspan, y0[, z0][, opts])`                                                        | Semi-explicit **index-1 DAE** `y' = f(t,y,z)`, `0 = g(t,y,z)` via variable-step BDF(1–2) with a coupled Newton solve for `(y,z)` each step; consistent-`z0` solve; returns `{ t, y[t], z[t] }` (higher-index input detected via singular `∂g/∂z`)                                                                                                           | —        |
-      | `solveDDE(f, tspan, history, delays[, opts])`                                                    | Constant-delay **DDE** `y'(t) = f(t, y(t), [y(t−τ₁), …])` via the method of steps: adaptive BS23 + cubic-Hermite continuous extension (dense output), step capped at `min(τ)` so delayed args lie in computed history; lands on `t0 + kτ` breakpoints; `history` is `φ(t)` (or a constant), `delays` an array of positive τ; returns `{ t, y[t], yInterp }` | —        |
-      | `stiffODESolver(...)`                                                                            | Stiff-ODE solver                                                                                                                                                                                                                                                                                                                                            | —        |
-      | `odeAdaptiveStep(...)`                                                                           | Adaptive-step ODE integration                                                                                                                                                                                                                                                                                                                               | —        |
-      | `eventDetection(...)`                                                                            | ODE event detection                                                                                                                                                                                                                                                                                                                                         | —        |
-      | `cond(A)`                                                                                        | Condition number (SVD ratio, JS)                                                                                                                                                                                                                                                                                                                            | —        |
-      | `rank(A[, tol])`                                                                                 | Numerical rank: the number of singular values above `max(S)·max(m, n)·eps` (NumPy `matrix_rank`); an explicit `tol`, or a matrix with a non-finite entry, counts Gaussian-elimination pivots instead (JS)                                                                                                                                                   | —        |
-      | `nullspace(A)`                                                                                   | Null-space basis                                                                                                                                                                                                                                                                                                                                            | —        |
-      | `residue(b, a)`                                                                                  | Partial-fraction residues                                                                                                                                                                                                                                                                                                                                   | —        |
+      | `fsolve(F, x0[, opts])`                                                                          | Nonlinear system solver `F(x) = 0` for `F: ℝⁿ → ℝⁿ` (damped Newton)                                                                                                                                                                                                                                                                                         | —     |
+      | `root(F, x0[, opts])`                                                                            | Alias of `fsolve`                                                                                                                                                                                                                                                                                                                                           | —     |
+      | `linsolve(A, b)`                                                                                 | Solve a linear system `Ax = b`                                                                                                                                                                                                                                                                                                                              | —     |
+      | `leastSquares(A, b)`                                                                             | Least-squares solution (normal equations, JS)                                                                                                                                                                                                                                                                                                               | —     |
+      | `nnls(A, b[, opts])`                                                                             | Non-negative least squares (Lawson–Hanson active-set); returns `{ x, residual }`                                                                                                                                                                                                                                                                            | —     |
+      | `lsqBounded(A, b, lower, upper[, opts])`                                                         | Box-constrained least squares (projected-gradient); returns `{ x, residual }`                                                                                                                                                                                                                                                                               | —     |
+      | `minimize(f, x0[, opts])`                                                                        | Local minimization                                                                                                                                                                                                                                                                                                                                          | —     |
+      | `minimizeScalar(f[, opts])`                                                                      | 1-D minimization via Brent's method (golden-section + parabolic interp)                                                                                                                                                                                                                                                                                     | —     |
+      | `maximize(f, x0[, opts])`                                                                        | Local maximization                                                                                                                                                                                                                                                                                                                                          | —     |
+      | `globalMinimize(f, bounds[, opts])`                                                              | Global minimization by basin-hopping (random restarts of the Nelder–Mead local search; `bounds` is `[[lo, hi], …]`, `opts.nHops` default 20; uses `Math.random`, so results are not reproducible)                                                                                                                                                           | —     |
+      | `linprog(c, A_ub, b_ub)`                                                                         | Linear programming (legacy positional form); returns `x`                                                                                                                                                                                                                                                                                                    | —     |
+      | `linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })`                                                 | LP via two-phase simplex — equality constraints + bounds; returns `{ x, fun, success, status }`                                                                                                                                                                                                                                                             | —     |
+      | `quadprog(Q, c, A, b[, opts])`                                                                   | Quadratic programming                                                                                                                                                                                                                                                                                                                                       | —     |
+      | `solveODE(f, tspan, y0[, opts])`                                                                 | ODE solver                                                                                                                                                                                                                                                                                                                                                  | —     |
+      | `solveODESystem(f, y0, tspan[, opts])`                                                           | System of ODEs (RK, JS)                                                                                                                                                                                                                                                                                                                                     | —     |
+      | `solveBVP(f, bc, mesh[, y0Guess])`                                                               | Boundary value problem solver for a general first-order system `y' = f(t,y)` via single shooting; `y0Guess` (default `[0, 0]`) sets the state dimension `n`; only the endpoints of `mesh` are used, and the solution is returned on a fixed 51-point grid (`dt = span / 50`) as `{ t, y }`                                                                  | —     |
+      | `solvePDE(...)`                                                                                  | 1-D heat-equation PDE solver (explicit Euler, fixed step; legacy)                                                                                                                                                                                                                                                                                           | —     |
+      | `solveParabolicPDE({ diffusion, advection?, source?, x0, x1, T, nx, u0, bcLeft, bcRight, ... })` | General 1-D parabolic PDE `u_t = D(x)·u_xx + c(x)·u_x + f(x,t,u)` via method-of-lines onto the BDF stiff solver; Dirichlet/Neumann BCs; returns `{ x, t, u[t][x] }` (O(h²) in space)                                                                                                                                                                        | —     |
+      | `solveDAE(f, g, tspan, y0[, z0][, opts])`                                                        | Semi-explicit **index-1 DAE** `y' = f(t,y,z)`, `0 = g(t,y,z)` via variable-step BDF(1–2) with a coupled Newton solve for `(y,z)` each step; consistent-`z0` solve; returns `{ t, y[t], z[t] }` (higher-index input detected via singular `∂g/∂z`)                                                                                                           | —     |
+      | `solveDDE(f, tspan, history, delays[, opts])`                                                    | Constant-delay **DDE** `y'(t) = f(t, y(t), [y(t−τ₁), …])` via the method of steps: adaptive BS23 + cubic-Hermite continuous extension (dense output), step capped at `min(τ)` so delayed args lie in computed history; lands on `t0 + kτ` breakpoints; `history` is `φ(t)` (or a constant), `delays` an array of positive τ; returns `{ t, y[t], yInterp }` | —     |
+      | `stiffODESolver(...)`                                                                            | Stiff-ODE solver                                                                                                                                                                                                                                                                                                                                            | —     |
+      | `odeAdaptiveStep(...)`                                                                           | Adaptive-step ODE integration                                                                                                                                                                                                                                                                                                                               | —     |
+      | `eventDetection(...)`                                                                            | ODE event detection                                                                                                                                                                                                                                                                                                                                         | —     |
+      | `cond(A)`                                                                                        | Condition number (SVD ratio, JS)                                                                                                                                                                                                                                                                                                                            | —     |
+      | `rank(A[, tol])`                                                                                 | Numerical rank: the number of singular values above `max(S)·max(m, n)·eps` (NumPy `matrix_rank`); an explicit `tol`, or a matrix with a non-finite entry, counts Gaussian-elimination pivots instead (JS)                                                                                                                                                   | —     |
+      | `nullspace(A)`                                                                                   | Null-space basis                                                                                                                                                                                                                                                                                                                                            | —     |
+      | `residue(b, a)`                                                                                  | Partial-fraction residues                                                                                                                                                                                                                                                                                                                                   | —     |
 
       ### Optimization
 
@@ -2913,51 +2908,46 @@
       `parallelConv` / `parallelXCorr` / `parallelAutoCorr` gate a worker `fftBatch` through
       `shouldParallelize(2·nextPow2(n + m − 1), 'parallelConv')`, so those three engage workers
       once 2·paddedLength reaches the `parallelConv` entry of `DEFAULT_THRESHOLD_BY_OP` (65,536, a
-      padded length of 32,768 or more). Optional WebGPU paths (`enableGpu()`, f32 precision) are
-      separate from the worker pool: `parallelFFT` / `parallelIFFT` and `fft2dAsync` (power-of-two
-      n ≥ 262 144), and `convolveAsync` / `correlateAsync` (padded length ≥ 1 048 576). Welch and
-      Bartlett PSD stay JS-only (default frame length 256 is 1,024× below the 262,144-element GPU
-      FFT threshold).
+      padded length of 32,768 or more). Optional WebGPU FFT (`enableGpu()`, power-of-two
+      n ≥ 262 144, `Float64Array` input only, f32 precision) is separate from the worker pool.
 
-      | Function                                                                   | Description                                                                                                                                                                                                                                      | Accel           |
-      | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-      | `parallelFFT(x)`                                                           | FFT → `{ real, imag, originalLength }`; `real` / `imag` are zero-padded to the next power of two (`originalLength` is the input length); a `number[]` input is computed synchronously (no `Promise`), a `Float64Array` input returns a `Promise` | parallel†, GPU‡ |
-      | `parallelIFFT(X)`                                                          | Inverse FFT → `{ real, imag }`                                                                                                                                                                                                                   | parallel†, GPU‡ |
-      | `parallelFFTMagnitude(x)`                                                  | FFT magnitude spectrum                                                                                                                                                                                                                           | parallel†       |
-      | `parallelFFTPower(x)`                                                      | FFT power spectrum                                                                                                                                                                                                                               | parallel†       |
-      | `parallelConv(a, b)`                                                       | Convolution → `Promise<Float64Array>`                                                                                                                                                                                                            | parallel        |
-      | `parallelXCorr(a, b)`                                                      | Cross-correlation → `Promise<Float64Array>`                                                                                                                                                                                                      | parallel        |
-      | `parallelAutoCorr(a)`                                                      | Auto-correlation → `Promise<Float64Array>`                                                                                                                                                                                                       | parallel        |
-      | `fft(x)` / `ifft(X)`                                                       | Discrete Fourier transform / inverse                                                                                                                                                                                                             | —               |
-      | `fft2d(matrix)`                                                            | 2D FFT → `{ real, imag }` (each axis transformed at its own length; synchronous; for worker threads use `computePool.fftBatch`)                                                                                                                  | —               |
-      | `fft2dAsync(matrix[, opts])`                                               | Async 2D FFT → `Promise<{ real, imag }>` (single-upload WebGPU 2D Stockham + transpose for power-of-two `rows·cols ≥ 262,144` when `enableGpu()` is on; exact f64 JS fallback otherwise)                                                         | GPU‡            |
-      | `fourier(f)` / `invFourier(F)`                                             | Continuous Fourier transform                                                                                                                                                                                                                     | —               |
-      | `dct(x)` / `idct(X)`                                                       | Discrete cosine transform / inverse (JS loops)                                                                                                                                                                                                   | —               |
-      | `dst(x)` / `idst(X)`                                                       | Discrete sine transform / inverse (JS loops)                                                                                                                                                                                                     | —               |
-      | `dwt(x[, wavelet])`                                                        | Discrete wavelet transform → `{ approx, detail }` (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                    | —               |
-      | `idwt(approx, detail[, wavelet])`                                          | Inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                                   | —               |
-      | `wavedec(x[, wavelet, level])`                                             | Multilevel discrete wavelet decomposition (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                            | —               |
-      | `waverec(coeffs[, wavelet])`                                               | Multilevel inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                        | —               |
-      | `cwt(x, scales[, wavelet])`                                                | Continuous wavelet transform (Ricker/Morlet)                                                                                                                                                                                                     | —               |
-      | `hilbertTransform(x)`                                                      | Hilbert transform: imaginary part of the analytic signal, from the length-n DFT (matches `scipy.signal.hilbert(x).imag` for even and odd lengths; JS)                                                                                            | —               |
-      | `convolve(a, b)` / `correlate(a, b)`                                       | Convolution / correlation                                                                                                                                                                                                                        | —               |
-      | `convolveAsync(a, b[, mode, opts])` / `correlateAsync(a, b[, mode, opts])` | Async 1-D convolution / cross-correlation (WebGPU FFT convolution for padded length `≥ 1,048,576` when `enableGpu()` is on; exact f64 CPU fallback otherwise)                                                                                    | GPU‡            |
-      | `crossCorrelation(a, b)` / `autoCorrelation(a)`                            | Sync sliding dot products (not the async `parallel*` conv path)                                                                                                                                                                                  | —               |
-      | `lowpassFilter(x, fc[, order])`                                            | Windowed-sinc FIR low-pass filter; `fc` normalized to the sample rate (0 to 0.5), `order` default 31 (JS)                                                                                                                                        | —               |
-      | `highpassFilter(x, fc[, order])`                                           | Windowed-sinc FIR high-pass filter; same `fc` / `order` convention as `lowpassFilter` (JS)                                                                                                                                                       | —               |
-      | `bandpassFilter(x, f1, f2[, order])`                                       | Windowed-sinc FIR band-pass filter; `f1` / `f2` normalized to the sample rate (0 to 0.5), `order` default 31 (JS)                                                                                                                                | —               |
-      | `medfilt(x[, window])`                                                     | Median filter                                                                                                                                                                                                                                    | —               |
-      | `windowFunction(n, type)`                                                  | Window functions (Hamming, Hann, …)                                                                                                                                                                                                              | —               |
-      | `resample(x, num)` / `resample(x, newRate, oldRate)`                       | Signal resampling: the 2-argument form Fourier-resamples to that many samples (a positive integer, as in `scipy.signal.resample`); the 3-argument form linearly interpolates from `oldRate` to `newRate`                                         | —               |
-      | `decimate(x, q)`                                                           | Anti-aliased downsampling by integer factor `q` (Butterworth lowpass + `filtfilt`, then every `q`-th sample) — `scipy.signal.decimate`                                                                                                           | —               |
-      | `stft(x[, opts])`                                                          | Short-time Fourier transform (windowed overlapping frames → one exact `nperseg`-point DFT per frame, `nperseg` bins per row; default `nperseg` 256 clamped to the signal length) — `scipy.signal.stft`                                           | —               |
-      | `istft(S[, opts])`                                                         | Inverse STFT via overlap-add, normalized by the running sum of squared window values (COLA); `nperseg` defaults to the frame width of `S` — `scipy.signal.istft`                                                                                 | —               |
-      | `spectrogram(x[, opts])`                                                   | Magnitude spectrogram; each frame is zero-padded to the next power of two (bin `i` at `i / nfft`); default `windowSize` 256 clamped to the signal length                                                                                         | —               |
-      | `periodogram(x)`                                                           | Power spectral density estimate (JS)                                                                                                                                                                                                             | —               |
-      | `groupDelay(b, a, w)`                                                      | Filter group delay                                                                                                                                                                                                                               | —               |
-      | `unwrapPhase(phase)`                                                       | Remove 2π phase discontinuities                                                                                                                                                                                                                  | —               |
-      | `freqz(b, a)`                                                              | Digital filter frequency response                                                                                                                                                                                                                | —               |
-      | `zpk2tf(z, p, k)`                                                          | Zero-pole-gain → transfer function                                                                                                                                                                                                               | —               |
+      | Function                                             | Description                                                                                                                                                                                                                                      | Accel           |
+      | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+      | `parallelFFT(x)`                                     | FFT → `{ real, imag, originalLength }`; `real` / `imag` are zero-padded to the next power of two (`originalLength` is the input length); a `number[]` input is computed synchronously (no `Promise`), a `Float64Array` input returns a `Promise` | parallel†, GPU‡ |
+      | `parallelIFFT(X)`                                    | Inverse FFT → `{ real, imag }`                                                                                                                                                                                                                   | parallel†, GPU‡ |
+      | `parallelFFTMagnitude(x)`                            | FFT magnitude spectrum                                                                                                                                                                                                                           | parallel†       |
+      | `parallelFFTPower(x)`                                | FFT power spectrum                                                                                                                                                                                                                               | parallel†       |
+      | `parallelConv(a, b)`                                 | Convolution → `Promise<Float64Array>`                                                                                                                                                                                                            | parallel        |
+      | `parallelXCorr(a, b)`                                | Cross-correlation → `Promise<Float64Array>`                                                                                                                                                                                                      | parallel        |
+      | `parallelAutoCorr(a)`                                | Auto-correlation → `Promise<Float64Array>`                                                                                                                                                                                                       | parallel        |
+      | `fft(x)` / `ifft(X)`                                 | Discrete Fourier transform / inverse                                                                                                                                                                                                             | —               |
+      | `fft2d(matrix)`                                      | 2D FFT → `{ real, imag }` (rows and columns are zero-padded to powers of two; synchronous; for worker threads use `computePool.fftBatch`)                                                                                                        | —               |
+      | `fourier(f)` / `invFourier(F)`                       | Continuous Fourier transform                                                                                                                                                                                                                     | —               |
+      | `dct(x)` / `idct(X)`                                 | Discrete cosine transform / inverse (JS loops)                                                                                                                                                                                                   | —               |
+      | `dst(x)` / `idst(X)`                                 | Discrete sine transform / inverse (JS loops)                                                                                                                                                                                                     | —               |
+      | `dwt(x[, wavelet])`                                  | Discrete wavelet transform → `{ approx, detail }` (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                    | —               |
+      | `idwt(approx, detail[, wavelet])`                    | Inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                                   | —               |
+      | `wavedec(x[, wavelet, level])`                       | Multilevel discrete wavelet decomposition (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                            | —               |
+      | `waverec(coeffs[, wavelet])`                         | Multilevel inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                        | —               |
+      | `cwt(x, scales[, wavelet])`                          | Continuous wavelet transform (Ricker/Morlet)                                                                                                                                                                                                     | —               |
+      | `hilbertTransform(x)`                                | Hilbert transform: imaginary part of the analytic signal, from the length-n DFT (matches `scipy.signal.hilbert(x).imag` for even and odd lengths; JS)                                                                                            | —               |
+      | `convolve(a, b)` / `correlate(a, b)`                 | Convolution / correlation                                                                                                                                                                                                                        | —               |
+      | `crossCorrelation(a, b)` / `autoCorrelation(a)`      | Sync sliding dot products (not the async `parallel*` conv path)                                                                                                                                                                                  | —               |
+      | `lowpassFilter(x, fc[, order])`                      | Windowed-sinc FIR low-pass filter; `fc` normalized to the sample rate (0 to 0.5), `order` default 31 (JS)                                                                                                                                        | —               |
+      | `highpassFilter(x, fc[, order])`                     | Windowed-sinc FIR high-pass filter; same `fc` / `order` convention as `lowpassFilter` (JS)                                                                                                                                                       | —               |
+      | `bandpassFilter(x, f1, f2[, order])`                 | Windowed-sinc FIR band-pass filter; `f1` / `f2` normalized to the sample rate (0 to 0.5), `order` default 31 (JS)                                                                                                                                | —               |
+      | `medfilt(x[, window])`                               | Median filter                                                                                                                                                                                                                                    | —               |
+      | `windowFunction(n, type)`                            | Window functions (Hamming, Hann, …)                                                                                                                                                                                                              | —               |
+      | `resample(x, num)` / `resample(x, newRate, oldRate)` | Signal resampling: the 2-argument form Fourier-resamples to that many samples (a positive integer, as in `scipy.signal.resample`); the 3-argument form linearly interpolates from `oldRate` to `newRate`                                         | —               |
+      | `decimate(x, q)`                                     | Anti-aliased downsampling by integer factor `q` (Butterworth lowpass + `filtfilt`, then every `q`-th sample) — `scipy.signal.decimate`                                                                                                           | —               |
+      | `stft(x[, opts])`                                    | Short-time Fourier transform (windowed overlapping frames → one exact `nperseg`-point DFT per frame, `nperseg` bins per row; default `nperseg` 256 clamped to the signal length) — `scipy.signal.stft`                                           | —               |
+      | `istft(S[, opts])`                                   | Inverse STFT via overlap-add, normalized by the running sum of squared window values (COLA); `nperseg` defaults to the frame width of `S` — `scipy.signal.istft`                                                                                 | —               |
+      | `spectrogram(x[, opts])`                             | Magnitude spectrogram; each frame is zero-padded to the next power of two (bin `i` at `i / nfft`); default `windowSize` 256 clamped to the signal length                                                                                         | —               |
+      | `periodogram(x)`                                     | Power spectral density estimate (JS)                                                                                                                                                                                                             | —               |
+      | `groupDelay(b, a, w)`                                | Filter group delay                                                                                                                                                                                                                               | —               |
+      | `unwrapPhase(phase)`                                 | Remove 2π phase discontinuities                                                                                                                                                                                                                  | —               |
+      | `freqz(b, a)`                                        | Digital filter frequency response                                                                                                                                                                                                                | —               |
+      | `zpk2tf(z, p, k)`                                    | Zero-pole-gain → transfer function                                                                                                                                                                                                               | —               |
 
       ### numpy.fft-style helpers (vs `numpy.fft`)
 
@@ -3302,34 +3292,34 @@
 
       Algorithms over adjacency-matrix representations.
 
-      | Function                                | Description                                                                                                                                 |
-      | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-      | `adjacencyMatrix(edges, n[, directed])` | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes)                       |
-      | `shortestPath(adj, start, end)`         | Dijkstra shortest path (node sequence)                                                                                                      |
-      | `graphDistance(adj, start, end)`        | Shortest-path length                                                                                                                        |
-      | `minimumSpanningTree(adj)`              | MST (Prim) → edge list                                                                                                                      |
-      | `connectedComponents(adj)`              | Connected components                                                                                                                        |
-      | `stronglyConnectedComponents(adj)`      | SCCs (Kosaraju)                                                                                                                             |
-      | `topologicalSort(adj)`                  | Topological order (DAGs)                                                                                                                    |
-      | `isConnected(adj)`                      | Connectivity test                                                                                                                           |
-      | `pageRank(adj[, opts])`                 | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`; WASM `csr_pagerank_ptr` at `nnz ≥ 32,768` after `loadWasm()` |
-      | `betweennessCentrality(adj[, opts])`    | Brandes betweenness centrality — `async`                                                                                                    |
-      | `eigenvectorCentrality(adj[, opts])`    | Power-iteration eigenvector centrality — `async`; WASM `csr_eigenvector_centrality_ptr` at `nnz ≥ 32,768` after `loadWasm()`                |
-      | `bfs(adj, start)`                       | Breadth-first traversal order (ascending-index neighbor visitation)                                                                         |
-      | `dfs(adj, start)`                       | Depth-first traversal order (ascending-index neighbor visitation)                                                                           |
-      | `floydWarshall(adj)`                    | All-pairs shortest-path distances (negative weights okay)                                                                                   |
-      | `bellmanFord(adj, source)`              | Single-source shortest paths + negative-cycle detection                                                                                     |
-      | `closenessCentrality(adj)`              | Distance-based closeness centrality (networkx convention)                                                                                   |
-      | `harmonicCentrality(adj)`               | Distance-based harmonic centrality (networkx convention)                                                                                    |
-      | `maxFlow(capacity, source, sink)`       | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                                           |
-      | `minCut(capacity, source, sink)`        | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                                       |
-      | `astar(adj, start, goal, heuristic)`    | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                                                 |
-      | `hungarian(cost)`                       | Kuhn-Munkres optimal assignment (minimize) → `{ assignment, cost }`                                                                         |
-      | `graphColoring(adj)`                    | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                                             |
-      | `maxClique(adj)`                        | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                                                 |
-      | `louvainCommunities(adj)`               | Louvain modularity community detection → partition (array of vertex groups)                                                                 |
-      | `katzCentrality(adj, alpha[, beta])`    | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                                               |
-      | `isIsomorphic(graphA, graphB)`          | Graph isomorphism test (backtracking + degree-sequence pruning)                                                                             |
+      | Function                                | Description                                                                                                           |
+      | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+      | `adjacencyMatrix(edges, n[, directed])` | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes) |
+      | `shortestPath(adj, start, end)`         | Dijkstra shortest path (node sequence)                                                                                |
+      | `graphDistance(adj, start, end)`        | Shortest-path length                                                                                                  |
+      | `minimumSpanningTree(adj)`              | MST (Prim) → edge list                                                                                                |
+      | `connectedComponents(adj)`              | Connected components                                                                                                  |
+      | `stronglyConnectedComponents(adj)`      | SCCs (Kosaraju)                                                                                                       |
+      | `topologicalSort(adj)`                  | Topological order (DAGs)                                                                                              |
+      | `isConnected(adj)`                      | Connectivity test                                                                                                     |
+      | `pageRank(adj[, opts])`                 | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`                                         |
+      | `betweennessCentrality(adj[, opts])`    | Brandes betweenness centrality — `async`                                                                              |
+      | `eigenvectorCentrality(adj[, opts])`    | Power-iteration eigenvector centrality — `async`                                                                      |
+      | `bfs(adj, start)`                       | Breadth-first traversal order (ascending-index neighbor visitation)                                                   |
+      | `dfs(adj, start)`                       | Depth-first traversal order (ascending-index neighbor visitation)                                                     |
+      | `floydWarshall(adj)`                    | All-pairs shortest-path distances (negative weights okay)                                                             |
+      | `bellmanFord(adj, source)`              | Single-source shortest paths + negative-cycle detection                                                               |
+      | `closenessCentrality(adj)`              | Distance-based closeness centrality (networkx convention)                                                             |
+      | `harmonicCentrality(adj)`               | Distance-based harmonic centrality (networkx convention)                                                              |
+      | `maxFlow(capacity, source, sink)`       | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                     |
+      | `minCut(capacity, source, sink)`        | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                 |
+      | `astar(adj, start, goal, heuristic)`    | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                           |
+      | `hungarian(cost)`                       | Kuhn-Munkres optimal assignment (minimize) → `{ assignment, cost }`                                                   |
+      | `graphColoring(adj)`                    | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                       |
+      | `maxClique(adj)`                        | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                           |
+      | `louvainCommunities(adj)`               | Louvain modularity community detection → partition (array of vertex groups)                                           |
+      | `katzCentrality(adj, alpha[, beta])`    | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                         |
+      | `isIsomorphic(graphA, graphB)`          | Graph isomorphism test (backtracking + degree-sequence pruning)                                                       |
 
       ### Details
 
@@ -3470,7 +3460,6 @@
       | `multipleTest(pValues, method)`                        | `number[]`                           | Multiple-testing p-value adjustment (`'bonferroni'`/`'holm'`/`'bh'`), original order preserved; matches `statsmodels.stats.multitest.multipletests`; equivalent alias of `multipleComparison` (same algorithm) | —                   |
       | `multipleComparison(pValues[, method])`                | `number[]`                           | Multiple-testing p-value adjustment (`'bonferroni'`/`'holm'`/`'bh'`, default `'bh'`); equivalent alias of `multipleTest` (same algorithm, `statsmodels`-parity naming)                                         | —                   |
       | `kendallTauTest(x, y)`                                 | `KendallTauTestResult`               | Kendall's τ_b rank-correlation test: `{ tau, pValue }` via the normal approximation `z = τ/√(2(2n+5)/(9n(n−1)))`; same coefficient/p as `kendalltau`, `*Test`-convention field names                           | —                   |
-      | `parallelKendallTau(x, y)`                             | `Promise<KendallTauResult>`          | Async worker-pool sibling of `kendallTau` (uses named pool op `'kendallTau'`, falls back to exact inline JS below cut or when pool is down)                                                                    | parallel            |
       | `mcnemar(table[, opts])`                               | `McNemarResult`                      | McNemar's test on a 2×2 paired table; `chi2 = (\|b−c\| − correction)²/(b+c)` (continuity correction default on); matches `statsmodels` `mcnemar`                                                               | —                   |
       | `wilsonInterval(successes, n[, confidence])`           | `{ lower, upper }`                   | Wilson score interval for a binomial proportion; bounds exactly 0 and 1 at 0 and n successes; matches `statsmodels` `proportion_confint(method='wilson')`                                                      | —                   |
       | `newcombePairedInterval({ a, b, c, d }[, confidence])` | `{ diff, lower, upper }`             | Newcombe (1998) method 10 interval for the paired difference `(b − c)/n`, from two Wilson intervals and a continuity-corrected φ                                                                               | —                   |
@@ -3928,14 +3917,14 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1675 exports).
+      > `@danielsimonjr/mathts-functions` (2235 exports).
 
       ### Functions by category
 
       **Numerical accuracy — what we guarantee** (1):
       `fsum` (typed)
 
-      **Arithmetic** (43):
+      **Arithmetic** (44):
       `abs` (typed)
       `add` (typed)
       `addScalar` (factories)
@@ -3969,6 +3958,7 @@
       `nthRoots` (factories)
       `outer` (typed)
       `pow` (typed)
+      `quotient` (typed)
       `round` (typed)
       `sigmoid` (numeric)
       `sign` (typed)
@@ -4039,22 +4029,32 @@
       `rightLogShift` (typed)
       `xor` (typed)
 
-      **Special Functions** (99):
+      **Special Functions** (132):
+      `airy` (typed)
       `airyAi` (typed)
+      `airyAiPrime` (typed)
       `airyBi` (typed)
+      `airyBiPrime` (typed)
+      `airye` (typed)
+      `assocLegendreP` (typed)
       `barnesG` (special)
       `bernoulliPolynomial` (special)
       `besselI` (typed)
+      `besselIe` (typed)
       `besselJ` (typed)
       `besselJ0` (typed)
       `besselJ1` (typed)
+      `besselJe` (typed)
       `besselJZeros` (special)
       `besselK` (typed)
+      `besselKe` (typed)
       `besselY` (typed)
       `besselY0` (typed)
       `besselY1` (typed)
+      `besselYe` (typed)
       `beta` (typed)
       `betainc` (typed)
+      `betaincc` (typed)
       `carlsonRC` (typed)
       `carlsonRD` (typed)
       `carlsonRF` (typed)
@@ -4074,6 +4074,7 @@
       `ellipticF` (typed)
       `ellipticK` (typed)
       `ellipticPi` (typed)
+      `entr` (statistics)
       `erf` (factories)
       `erfc` (typed)
       `erfcinv` (special)
@@ -4091,6 +4092,7 @@
       `gamma` (factories)
       `gammainc` (typed)
       `gammaincp` (typed)
+      `gammaUpper` (typed)
       `gegenbauerC` (special)
       `hankelH1` (special)
       `hankelH2` (special)
@@ -4099,28 +4101,47 @@
       `hyp0f1` (special)
       `hyp1f1` (special)
       `hyp2f1` (special)
+      `igamma` (typed)
       `jacobiCN` (special)
       `jacobiDN` (special)
       `jacobiP` (special)
       `jacobiSN` (special)
+      `kelvin` (special)
       `kelvinBei` (special)
+      `kelvinBeip` (special)
       `kelvinBer` (special)
+      `kelvinBerp` (special)
+      `kelvinKei` (special)
+      `kelvinKeip` (special)
+      `kelvinKer` (special)
+      `kelvinKerp` (special)
+      `klDiv` (statistics)
       `laguerreL` (typed)
       `lambertW` (typed)
+      `legendre` (typed)
       `legendreP` (typed)
       `lerchPhi` (special)
       `lgamma` (typed)
+      `loggamma` (typed)
       `logIntegral` (typed)
       `mathieuA` (special)
       `mathieuB` (special)
       `mathieuCe` (special)
+      `mathieuCem` (special)
+      `mathieuCePrime` (special)
       `mathieuSe` (special)
+      `mathieuSem` (special)
+      `mathieuSePrime` (special)
       `parabolicCylinderD` (special)
+      `parabolicCylinderDPrime` (special)
+      `pbdv` (special)
       `pFq` (special)
       `polygamma` (special)
       `polylog` (special)
+      `proRad1` (special)
       `riemannSiegelZ` (special)
       `siegelZ` (special)
+      `sincUnnormalized` (typed)
       `sinhIntegral` (special)
       `sinIntegral` (typed)
       `sphericalBesselI` (special)
@@ -4132,17 +4153,20 @@
       `spheroidalCharacteristic` (special)
       `spheroidalLambda` (special)
       `spheroidalRadial` (special)
+      `spheroidalRadialPrime` (special)
       `struveH` (special)
       `struveL` (special)
       `trigamma` (special)
       `wigner3j` (special)
       `wigner6j` (special)
+      `wofz` (typed)
       `workerKernel` (typed)
       `zeta` (factories)
 
-      **Combinatorics & Number Theory** (84):
+      **Combinatorics & Number Theory** (85):
       `bellNumbers` (typed)
       `bernoulli` (typed)
+      `bernoulliNumbers` (typed)
       `bigOmega` (numbertheory)
       `binomialMod` (numbertheory)
       `carmichaelLambda` (typed)
@@ -4226,7 +4250,7 @@
       `vonMangoldt` (numbertheory)
       `zeckendorf` (numbertheory)
 
-      **Statistics** (115):
+      **Statistics** (114):
       `acf` (statistics)
       `adfuller` (statistics)
       `bootstrapCI` (typed)
@@ -4310,7 +4334,6 @@
       `parallelStatStd` (typed)
       `parallelStatSum` (typed)
       `parallelStatVariance` (typed)
-      `parallelTheilSen` (typed)
       `partialCorrelation` (statistics)
       `pearsonr` (statistics)
       `pmean` (statistics)
@@ -4343,10 +4366,12 @@
       `weightedVariance` (statistics)
       `zscore` (statistics)
 
-      **Probability Distributions** (94):
+      **Probability Distributions** (105):
+      `bdtr` (statistics)
       `bernoulliPMF` (typed)
       `betaCDF` (statistics)
       `betaDist` (typed)
+      `betaincinv` (statistics)
       `betaPDF` (typed)
       `betaQuantile` (statistics)
       `binomialDist` (typed)
@@ -4354,6 +4379,8 @@
       `cauchyCDF` (statistics)
       `cauchyPDF` (statistics)
       `cauchyQuantile` (statistics)
+      `cdf` (typed)
+      `chdtri` (statistics)
       `chiSquaredCDF` (statistics)
       `chiSquaredDist` (typed)
       `chiSquaredQuantile` (statistics)
@@ -4375,9 +4402,13 @@
       `fSF` (statistics)
       `gammaCDF` (statistics)
       `gammaDist` (typed)
+      `gammainccinv` (statistics)
+      `gammaincinv` (statistics)
       `gammaPDF` (typed)
       `gammaQuantile` (statistics)
       `gaussianKDE` (ml)
+      `gdtr` (statistics)
+      `gdtrix` (statistics)
       `geometricDiscrepancy` (statistics)
       `geometricPMF` (typed)
       `gevCDF` (statistics)
@@ -4398,6 +4429,7 @@
       `logNormalDist` (typed)
       `multivariateNormal` (typed)
       `nakagamiPDF` (statistics)
+      `nbdtr` (statistics)
       `negativeBinomialDist` (typed)
       `noncentralChi2CDF` (statistics)
       `noncentralChi2PDF` (typed)
@@ -4409,6 +4441,8 @@
       `normalQuantile` (statistics)
       `owensT` (statistics)
       `paretoDist` (typed)
+      `pdf` (typed)
+      `pdtr` (statistics)
       `pickRandom` (typed)
       `poissonDist` (typed)
       `poissonPMF` (typed)
@@ -4580,7 +4614,7 @@
       `subset` (factories)
       `zeros` (factories)
 
-      **Algebra** (50):
+      **Algebra** (51):
       `apart` (typed)
       `cancel` (typed)
       `coefficientList` (typed)
@@ -4602,6 +4636,7 @@
       `isolateRealRoots` (typed)
       `leafCount` (factories)
       `normalForm` (typed)
+      `poly1d` (typed)
       `polyadd` (typed)
       `polyder` (typed)
       `polymul` (typed)
@@ -4632,7 +4667,7 @@
       `trigToExp` (typed)
       `variables` (typed)
 
-      **Computer Algebra System (CAS)** (39):
+      **Computer Algebra System (CAS)** (42):
       `assume` (cas)
       `asymptotic` (cas)
       `casDerivative` (cas)
@@ -4648,6 +4683,7 @@
       `gradientSymbolic` (cas)
       `groebnerBasis` (cas)
       `implicitDiff` (cas)
+      `integral` (numeric)
       `integrate` (cas)
       `inverseLaplace` (cas)
       `inverseLaplaceTransform` (cas)
@@ -4668,7 +4704,9 @@
       `solveExact` (cas)
       `summation` (cas)
       `symbolicIntegral` (cas)
+      `symbolicProd` (cas)
       `symbolicProduct` (cas)
+      `symbolicSum` (cas)
       `taylor` (cas)
       `toRadicals` (cas)
       `zTransform` (cas)
@@ -4727,7 +4765,7 @@
       `powerfit` (typed)
       `rbfInterpolate` (typed)
 
-      **Numerical Methods** (51):
+      **Numerical Methods** (50):
       `bfgs` (numeric)
       `cond` (typed)
       `derivativeAt` (scalar)
@@ -4761,7 +4799,6 @@
       `nullspace` (typed)
       `numericJacobian` (typed)
       `odeAdaptiveStep` (typed)
-      `parallelGlobalMinimize` (typed)
       `propagateUncertainty` (cas)
       `quadprog` (typed)
       `rank` (typed)
@@ -4780,7 +4817,7 @@
       `stiffODESolver` (typed)
       `valueAndDerivativeAt` (scalar)
 
-      **Signal Processing** (108):
+      **Signal Processing** (105):
       `autoCorrelation` (typed)
       `bandpassFilter` (typed)
       `bartlettPSD` (typed)
@@ -4797,9 +4834,7 @@
       `cont2discrete` (signal)
       `conv2` (signal)
       `convolve` (typed)
-      `convolveAsync` (typed)
       `correlate` (typed)
-      `correlateAsync` (typed)
       `cosineWindow` (signal)
       `crossCorrelation` (typed)
       `csd` (signal)
@@ -4814,7 +4849,6 @@
       `exponentialWindow` (signal)
       `fft` (factories)
       `fft2d` (typed)
-      `fft2dAsync` (typed)
       `fftfreq` (signal)
       `fftn` (signal)
       `fftshift` (signal)
@@ -4890,7 +4924,7 @@
       `zpk2sos` (signal)
       `zpk2tf` (factories)
 
-      **Geometry** (82):
+      **Geometry** (84):
       `alphaShape` (geometry)
       `angle2D` (typed)
       `angle3D` (typed)
@@ -4965,16 +4999,18 @@
       `rayPlaneIntersect` (geometry)
       `rayTriangleIntersect` (geometry)
       `reflectVector` (typed)
+      `regions` (geometry)
       `rotateVector2D` (typed)
       `rotateVector3D` (typed)
       `segmentSegmentClosest` (geometry)
       `slerp` (geometry)
       `sphericalVoronoi` (geometry)
       `triangleArea` (typed)
+      `volume` (geometry)
       `voronoi` (geometry)
       `voronoiDiagram` (typed)
 
-      **Graph Theory** (27):
+      **Graph Theory** (26):
       `adjacencyMatrix` (typed)
       `astar` (graph)
       `bellmanFord` (graph)
@@ -4997,13 +5033,12 @@
       `maxFlow` (graph)
       `minCut` (graph)
       `minimumSpanningTree` (typed)
-      `nnz` (numeric)
       `pageRank` (typed)
       `shortestPath` (typed)
       `stronglyConnectedComponents` (typed)
       `topologicalSort` (typed)
 
-      **Hypothesis Tests** (40):
+      **Hypothesis Tests** (39):
       `andersonDarlingTest` (typed)
       `anova` (typed)
       `anova2` (typed)
@@ -5031,7 +5066,6 @@
       `multipleComparison` (typed)
       `multipleTest` (statistics)
       `newcombePairedInterval` (statistics)
-      `parallelKendallTau` (typed)
       `permutationTest` (typed)
       `powerDivergence` (statistics)
       `principalComponentAnalysis` (typed)
@@ -5068,7 +5102,8 @@
       `unit` (factories)
       `unitToRationalDimension` (scalar)
 
-      **Complex Number Utilities** (6):
+      **Complex Number Utilities** (7):
+      `angle` (typed)
       `arg` (typed)
       `complexCos` (numeric)
       `complexSin` (numeric)
@@ -5172,11 +5207,30 @@
       `terminateSignal` (typed)
       `terminateStatistics` (typed)
 
-      **Other exports (uncategorized)** (364):
+      **Other exports (uncategorized)** (792):
+      `absArg` (typed)
       `acosd` (typed)
       `acotd` (typed)
       `acscd` (typed)
+      `addboundary` (geometry)
+      `AffineTransform` (geometry)
+      `algebraicIntegerQ` (numbertheory)
+      `algebraicNumber` (numbertheory)
+      `algebraicNumberDenominator` (numbertheory)
+      `algebraicNumberNorm` (numbertheory)
+      `algebraicNumberPolynomial` (numbertheory)
+      `algebraicNumberTrace` (numbertheory)
+      `algebraicUnitQ` (numbertheory)
+      `alphaSpectrum` (geometry)
+      `alphaTriangulation` (geometry)
+      `angleBisector` (typed)
+      `anglePath` (typed)
+      `anglePath3D` (typed)
+      `angleVector` (typed)
       `arange` (typed)
+      `around` (typed)
+      `Around` (typed)
+      `AroundReplace` (typed)
       `array` (typed)
       `asarray` (typed)
       `asarrayChkfinite` (typed)
@@ -5186,31 +5240,85 @@
       `aslinearoperator` (numeric)
       `atan2d` (typed)
       `atand` (typed)
+      `Ball` (geometry)
+      `barycentricToCartesian` (geometry)
+      `baseDecode` (numbertheory)
+      `baseEncode` (numbertheory)
       `bicg` (numeric)
       `bicgstabl` (numeric)
+      `birnbaumImportance` (typed)
+      `bitClear` (numbertheory)
+      `bitFlip` (numbertheory)
+      `bitget` (typed)
+      `bitGet` (numbertheory)
+      `bitLength` (numbertheory)
       `bitrevorder` (signal)
+      `bitset` (typed)
+      `bitSet` (numbertheory)
+      `bitwiseCount` (typed)
       `block` (typed)
+      `blockRandom` (typed)
+      `boole` (typed)
+      `booleanPolygonOp` (geometry)
+      `BooleanRegion` (geometry)
+      `BootstrapMethod` (typed)
+      `boundary` (geometry)
+      `boundaryFacets` (geometry)
+      `boundaryshape` (geometry)
+      `BrayCurtisDistance` (geometry)
+      `byteArray` (numbertheory)
+      `CanberraDistance` (geometry)
+      `cantorStaircase` (typed)
       `cart2pol` (typed)
       `cart2sph` (typed)
+      `ccdf` (typed)
       `cceps` (signal)
       `cconv` (signal)
+      `ceilTo` (typed)
+      `cellularAutomaton` (numbertheory)
+      `censoredDist` (typed)
       `centeredInterval` (numeric)
+      `centralMomentGeneratingFunction` (typed)
       `cepstrumArray` (signal)
       `cgs` (numeric)
+      `champernowneNumber` (typed)
+      `characterCounts` (numbertheory)
+      `characteristicFunction` (typed)
+      `checkUnits` (typed)
       `chop` (typed)
+      `Circle` (geometry)
+      `circlePoints` (typed)
+      `circumcenter` (geometry)
+      `circumcircle` (geometry)
+      `cKDTree` (geometry)
       `codataUncertainty` (support)
       `colamd` (numeric)
       `colperm` (numeric)
       `compile` (support)
+      `compositeQ` (numbertheory)
       `computeUncertainty` (cas)
+      `conditioned` (typed)
+      `constantPrecision` (typed)
+      `constantUnit` (typed)
+      `conv` (typed)
+      `convert_temperature` (typed)
+      `convhulln` (geometry)
       `convmtx` (signal)
       `convn` (signal)
+      `convolveAsync` (typed)
+      `coprimeQ` (numbertheory)
       `copy` (typed)
       `copyArray` (typed)
+      `copysign` (typed)
+      `correlateAsync` (typed)
+      `CorrelationDistance` (geometry)
       `corrmtx` (signal)
       `cosd` (typed)
+      `CosineDistance` (geometry)
       `cospi` (typed)
       `cotd` (typed)
+      `covarianceFunction` (typed)
+      `coxModelFit` (typed)
       `cpt` (signal)
       `createAbs` (factories)
       `createAcos` (factories)
@@ -5278,62 +5386,140 @@
       `createUnaryPlus` (factories)
       `createVariance` (factories)
       `createXgcd` (factories)
+      `criticalAlpha` (geometry)
       `cscd` (typed)
+      `cubature` (numeric)
+      `cumulant` (typed)
+      `cumulativeSimpson` (numeric)
+      `CurrencyConvert` (typed)
       `cyl2xyz` (typed)
       `dctn` (signal)
+      `deconv` (typed)
+      `decrypt` (numbertheory)
+      `del2` (numeric)
+      `delaunayn` (geometry)
       `den` (typed)
       `dht` (signal)
       `diagflat` (typed)
       `diagMatrix` (typed)
       `diags` (numeric)
+      `differentiate` (numeric)
+      `differentiateHessian` (numeric)
+      `differentiateJacobian` (numeric)
+      `digitalSignature` (numbertheory)
+      `digitCount` (numbertheory)
       `digitrevorder` (signal)
       `digits` (typed)
+      `dihedralAngle` (typed)
+      `directedInfinity` (typed)
+      `dirichletCharacter` (numbertheory)
+      `dirichletL` (numbertheory)
+      `Disk` (geometry)
       `dissect` (numeric)
+      `distributed` (typed)
+      `distributionParameterAssumptions` (typed)
+      `distributionParameterQ` (typed)
+      `divisible` (numbertheory)
+      `divisorSum` (numbertheory)
+      `divmod` (typed)
       `dmperm` (numeric)
       `dmsList` (typed)
+      `Dodecahedron` (geometry)
       `dstn` (signal)
+      `edgeAttachments` (geometry)
+      `edges` (geometry)
+      `ediff1d` (numeric)
       `eigsSparse` (numeric)
       `eigSym3` (geometry)
       `emd` (signal)
       `empty` (typed)
       `emptyLike` (typed)
+      `encrypt` (numbertheory)
       `equilibrate` (numeric)
       `etree` (numeric)
+      `eulerMatrix` (typed)
+      `evaluateWithUnits` (typed)
+      `evenQ` (numbertheory)
+      `exp2` (typed)
+      `expectation` (typed)
       `expmMultiply` (numeric)
       `eye` (typed)
+      `fabs` (typed)
+      `faceNormal` (geometry)
+      `factorialMomentGeneratingFunction` (typed)
+      `factorIntegerPower` (numbertheory)
       `factorized` (numeric)
+      `featureEdges` (geometry)
       `fft2` (signal)
+      `fft2dAsync` (typed)
       `fftconvolve` (signal)
       `fftfilt` (signal)
       `fht` (signal)
       `fhtoffset` (signal)
       `filter2` (signal)
+      `find` (typed)
+      `findConstant` (typed)
+      `FindGeometricConjectures` (geometry)
+      `findUnits` (typed)
+      `fitLocScale` (typed)
+      `fixedQuad` (numeric)
+      `floatPower` (typed)
       `floorDivide` (typed)
+      `floorTo` (typed)
+      `fmod` (typed)
       `fourierParameters` (signal)
+      `fractionalPart` (typed)
+      `freeBoundary` (geometry)
       `freqspace` (typed)
+      `frexp` (typed)
+      `fromCharacterCode` (numbertheory)
+      `fromContinuedFraction` (numbertheory)
+      `fromDigits` (numbertheory)
       `fromDMS` (typed)
       `fromfunction` (typed)
+      `fromPolarCoordinates` (typed)
+      `fromRomanNumeral` (numbertheory)
+      `fromSphericalCoordinates` (typed)
       `frustumContainsPoint` (geometry)
       `frustumFromMatrix` (geometry)
       `frustumIntersectsAabb` (geometry)
       `frustumIntersectsSphere` (geometry)
       `fsst` (signal)
       `fullLike` (typed)
+      `functionInjective` (typed)
+      `functionSign` (typed)
       `functionSingularities` (cas)
       `funmMultiplyKrylov` (numeric)
       `fwht` (signal)
+      `gcdExtended` (numbertheory)
       `gcrotmk` (numeric)
+      `generateAsymmetricKeyPair` (numbertheory)
+      `GeometricScene` (geometry)
       `geomspace` (typed)
+      `getExchangeRates` (typed)
+      `getRandomGeneratorState` (typed)
+      `getUnitDef` (typed)
+      `getUnitSystem` (typed)
       `gudermannian` (typed)
+      `HalfLine` (geometry)
       `haversineFn` (typed)
+      `hazardFunction` (typed)
+      `heaviside` (typed)
+      `Hexahedron` (geometry)
       `hfft` (signal)
       `hfft2` (signal)
       `hfftn` (signal)
       `hht` (signal)
+      `holes` (geometry)
+      `hypotElementwise` (typed)
+      `i0` (typed)
+      `iccdf` (typed)
       `icceps` (signal)
+      `Icosahedron` (geometry)
       `icpt` (signal)
       `idctn` (signal)
       `idht` (signal)
+      `idivide` (typed)
       `idstn` (signal)
       `ifft2` (signal)
       `ifftn` (signal)
@@ -5343,17 +5529,39 @@
       `ihfft` (signal)
       `ihfft2` (signal)
       `ihfftn` (signal)
+      `ilogccdf` (typed)
+      `ilogcdf` (typed)
+      `ImplicitRegion` (geometry)
       `importFactory` (support)
+      `incenter` (geometry)
+      `IndependentPhysicalQuantity` (typed)
+      `IndependentUnitDimension` (typed)
       `indices` (typed)
       `inexactNumberQ` (typed)
+      `InfiniteLine` (geometry)
+      `InflationAdjust` (typed)
+      `inpolygon` (geometry)
+      `inShape` (geometry)
+      `integerExponent` (numbertheory)
+      `integerLength` (numbertheory)
+      `integerName` (numbertheory)
+      `integerPart` (typed)
+      `integerReverse` (numbertheory)
+      `integral2` (numeric)
+      `integral3` (numeric)
+      `integralInterpolant` (numeric)
       `intervalIntersection` (numeric)
       `intervalMemberQ` (numeric)
       `intervalUnion` (numeric)
+      `inverseCDF` (typed)
       `inverseGudermannian` (typed)
       `inverseHaversine` (typed)
+      `inverseSurvivalFunction` (typed)
       `irfft2` (signal)
       `irfftn` (signal)
       `isAccessorNode` (support)
+      `isAlgebraicNumber` (numbertheory)
+      `isAround` (typed)
       `isArray` (support)
       `isArrayNode` (support)
       `isAssignmentNode` (support)
@@ -5367,19 +5575,29 @@
       `isComplex` (support)
       `isConditionalNode` (support)
       `isConstantNode` (support)
+      `isCurrencyAmount` (typed)
       `isDate` (support)
       `isDenseMatrix` (support)
+      `isDistribution` (typed)
+      `isElementOf` (numbertheory)
+      `isf` (typed)
       `isFraction` (support)
       `isFunction` (support)
       `isFunctionAssignmentNode` (support)
       `isFunctionNode` (support)
       `isHelp` (support)
+      `ishole` (geometry)
+      `isIndependentPhysicalQuantity` (typed)
+      `isIndependentUnitDimension` (typed)
       `isIndex` (support)
       `isIndexNode` (support)
+      `isinterior` (geometry)
+      `isInterior` (geometry)
       `isInterval` (numeric)
       `isLinearOperator` (numeric)
       `isMap` (support)
       `isMatrix` (support)
+      `isMixedMagnitude` (typed)
       `isNode` (support)
       `isNull` (support)
       `isNumber` (support)
@@ -5389,11 +5607,16 @@
       `isOperatorNode` (support)
       `isParenthesisNode` (support)
       `isPartitionedMap` (support)
+      `isPrimitiveRoot` (numbertheory)
+      `isQuantityArray` (typed)
+      `isQuantityVariable` (typed)
       `isRange` (support)
       `isRangeNode` (support)
       `isRegExp` (support)
+      `isRegionObject` (geometry)
       `isRelationalNode` (support)
       `isResultSet` (support)
+      `issimplified` (geometry)
       `issparse` (numeric)
       `isSparseMatrix` (support)
       `isspmatrix` (numeric)
@@ -5402,13 +5625,29 @@
       `isSymbolNode` (support)
       `isUndefined` (support)
       `isUnit` (support)
+      `kroneckerDelta` (special)
+      `lambda2nu` (typed)
+      `ldexp` (typed)
+      `lebedevRule` (numeric)
       `lgmres` (numeric)
+      `likelihood` (typed)
       `linspace` (typed)
+      `ln0` (typed)
       `lobpcg` (numeric)
+      `locationEquivalenceTest` (typed)
+      `logaddexp` (typed)
+      `logaddexp2` (typed)
+      `logccdf` (typed)
+      `logcdf` (typed)
+      `logLikelihood` (typed)
+      `logpdf` (typed)
+      `logpmf` (typed)
       `logpts` (typed)
+      `logsf` (typed)
       `logspace` (typed)
       `lsmr` (numeric)
       `lsqr` (numeric)
+      `mantissaExponent` (numbertheory)
       `mat3Inverse` (geometry)
       `mat3Multiply` (geometry)
       `mat3MulVec` (geometry)
@@ -5422,52 +5661,235 @@
       `mat4Multiply` (geometry)
       `mat4Orthographic` (geometry)
       `mat4Perspective` (geometry)
+      `MeanAround` (typed)
+      `mersennePrimeExponent` (numbertheory)
+      `mersennePrimeExponentQ` (numbertheory)
       `meshgrid` (typed)
+      `MeshRegion` (geometry)
+      `mixedFractionParts` (typed)
+      `MixedMagnitude` (typed)
+      `mixedRadix` (numbertheory)
+      `mixtureDist` (typed)
+      `modf` (typed)
+      `momentConvert` (typed)
+      `momentGeneratingFunction` (typed)
+      `money` (typed)
+      `MonteCarloMethod` (typed)
+      `monteCarloTest` (typed)
       `nanmean` (typed)
       `nanmedian` (composite)
       `nanstd` (typed)
       `nanvariance` (typed)
       `ndgrid` (typed)
+      `nearestvertex` (geometry)
+      `newtonCotes` (numeric)
+      `newUnitSystem` (typed)
+      `nExpectation` (typed)
+      `nextafter` (typed)
       `nextFastLen` (signal)
       `nextpow2` (signal)
+      `nnlf` (typed)
+      `nnz` (numeric)
       `NoClosedFormError` (cas)
+      `NondimensionalizationTransform` (typed)
       `nonzeros` (numeric)
+      `nProbability` (typed)
+      `nquad` (numeric)
+      `nsidedpoly` (geometry)
+      `nsum` (numeric)
+      `nu2lambda` (typed)
       `nufft` (signal)
       `nufftn` (signal)
       `num` (typed)
+      `numberCompose` (numbertheory)
+      `numberDecompose` (numbertheory)
+      `numberDigit` (numbertheory)
+      `numberExpand` (numbertheory)
+      `numberFieldClassNumber` (numbertheory)
+      `numberFieldDiscriminant` (numbertheory)
+      `numberFieldFundamentalUnits` (numbertheory)
+      `numberFieldIntegralBasis` (numbertheory)
+      `numberFieldNormRepresentatives` (numbertheory)
+      `numberFieldRegulator` (numbertheory)
+      `numberFieldRootsOfUnity` (numbertheory)
+      `numberFieldSignature` (numbertheory)
+      `numboundaries` (geometry)
       `numeratorDenominator` (typed)
+      `numericalOrder` (typed)
+      `numRegions` (geometry)
+      `numsides` (geometry)
       `oaconvolve` (signal)
+      `oddQ` (numbertheory)
       `onenormest` (numeric)
       `onesLike` (typed)
+      `overlaps` (geometry)
+      `packbits` (typed)
       `parallelAxis` (geometry)
+      `parallelGlobalMinimize` (typed)
+      `parallelKendallTau` (typed)
+      `parallelTheilSen` (typed)
+      `partitionsQ` (numbertheory)
       `pcg` (numeric)
+      `perfectNumber` (numbertheory)
+      `PermutationMethod` (typed)
+      `planarAngle` (typed)
+      `pmf` (typed)
+      `pointDensity` (typed)
+      `pointInRingsStatus` (geometry)
+      `pointLocation` (geometry)
+      `pointOnSegment2D` (geometry)
+      `pointToSegmentDist2D` (geometry)
       `pol2cart` (typed)
       `pol2xy` (typed)
+      `poly` (typed)
+      `polybuffer` (geometry)
+      `polycompanion` (typed)
+      `polydiv` (typed)
+      `polyeig` (typed)
+      `polyfit` (typed)
+      `polyfromroots` (typed)
+      `Polygon` (geometry)
+      `polygonalNumber` (numbertheory)
+      `polygonAngle` (typed)
+      `polygrid2d` (typed)
+      `polygrid3d` (typed)
+      `Polyhedron` (geometry)
+      `polyhedronAngle` (typed)
+      `polyint` (typed)
+      `polyIntersect` (geometry)
+      `polyline` (typed)
+      `polymulx` (typed)
+      `polypow` (typed)
+      `polyroots` (typed)
+      `polyRotate` (geometry)
+      `polyScale` (geometry)
+      `polyshape` (geometry)
+      `polysub` (typed)
+      `polySubtract` (geometry)
+      `polytrim` (typed)
+      `polyUnion` (geometry)
+      `polyval2d` (typed)
+      `polyval3d` (typed)
+      `polyvalfromroots` (typed)
+      `polyvalm` (typed)
+      `polyvalnd` (typed)
+      `polyvander` (typed)
+      `polyvander2d` (typed)
+      `polyvander3d` (typed)
+      `polyXor` (geometry)
       `pow2` (signal)
       `precision` (typed)
+      `prepareUnitAxis` (typed)
       `prevFastLen` (signal)
+      `primes` (numbertheory)
+      `privateKey` (numbertheory)
+      `probability` (typed)
       `pspectrum` (signal)
+      `publicKey` (numbertheory)
+      `qmcQuad` (numeric)
       `qmr` (numeric)
+      `quad2d` (numeric)
+      `quadgk` (numeric)
+      `quadVec` (numeric)
+      `Quantity` (typed)
+      `QuantityArray` (typed)
+      `QuantityMagnitude` (typed)
+      `QuantityUnit` (typed)
+      `QuantityVariable` (typed)
+      `QuantityVariableCanonicalUnit` (typed)
+      `QuantityVariableDimensions` (typed)
+      `QuantityVariableIdentifier` (typed)
+      `QuantityVariablePhysicalQuantity` (typed)
       `quatConjugate` (geometry)
       `quatIntegrate` (geometry)
       `quatMultiply` (geometry)
       `quatNormalize` (geometry)
       `quatRotate` (geometry)
+      `quotientRemainder` (numbertheory)
+      `ramanujanTau` (numbertheory)
+      `ramanujanTauL` (numbertheory)
+      `ramanujanTauTheta` (numbertheory)
+      `ramanujanTauZ` (numbertheory)
+      `RandomPoint` (geometry)
+      `RandomPointConfiguration` (geometry)
+      `randomPrime` (numbertheory)
+      `randomStateDraw` (typed)
+      `rarerProbability` (typed)
+      `rat` (numbertheory)
+      `rationalApproximation` (numbertheory)
+      `ratios` (typed)
+      `rats` (numbertheory)
       `rceps` (signal)
+      `realAbs` (typed)
+      `realDigits` (numbertheory)
       `realExponent` (typed)
+      `realIfClose` (typed)
+      `reallog` (typed)
+      `realpow` (typed)
+      `realSign` (typed)
+      `realsqrt` (typed)
       `realValuedNumberQ` (typed)
+      `reciprocal` (typed)
+      `rectint` (geometry)
+      `Region` (geometry)
+      `RegionDifference` (geometry)
+      `RegionDimension` (geometry)
+      `RegionUnion` (geometry)
+      `RegularPolygon` (geometry)
+      `rem` (typed)
+      `removeUnit` (typed)
+      `removeUnitSystem` (typed)
       `repelem` (typed)
       `repmat` (typed)
+      `rescale` (typed)
+      `resetExchangeRates` (typed)
+      `rewrite` (typed)
       `rfft2` (signal)
       `rfftn` (signal)
+      `riddersDerivative` (numeric)
+      `riemannR` (numbertheory)
+      `ringCentroid` (geometry)
+      `ringPerimeter` (geometry)
+      `rint` (typed)
+      `ripleyK` (typed)
+      `rmboundary` (geometry)
+      `rmholes` (geometry)
+      `rmslivers` (geometry)
+      `rollPitchYawMatrix` (typed)
+      `romanNumeral` (numbertheory)
+      `romb` (numeric)
+      `rootOfUnityQ` (numbertheory)
+      `roots` (typed)
       `rotateTensor` (geometry)
+      `roundTo` (typed)
+      `rudinShapiro` (numbertheory)
+      `rvContinuous` (typed)
+      `rvDiscrete` (typed)
+      `rvHistogram` (typed)
+      `SASTriangle` (geometry)
+      `ScalingTransform` (geometry)
       `secd` (typed)
+      `separateUnits` (typed)
       `setAccuracy` (typed)
+      `setExchangeRates` (typed)
       `setPrecision` (typed)
-      `sincUnnormalized` (typed)
+      `setRandomGeneratorState` (typed)
+      `setUnitSystem` (typed)
+      `sf` (typed)
+      `shiftRegisterSequence` (numbertheory)
+      `signbit` (typed)
+      `SignedRegionDistance` (geometry)
+      `signedRingArea` (geometry)
+      `Simplex` (geometry)
+      `simpsonSamples` (numeric)
       `sind` (typed)
       `sinpi` (typed)
+      `smoothKernelDistribution` (typed)
+      `solidAngle` (typed)
       `solveBoxLcp` (numeric)
+      `sortboundaries` (geometry)
+      `sortregions` (geometry)
+      `spacing` (typed)
       `spalloc` (numeric)
       `sparseBlockDiag` (numeric)
       `sparseBmat` (numeric)
@@ -5481,6 +5903,7 @@
       `sparseKronsum` (numeric)
       `sparseMatrixPower` (numeric)
       `sparseVstack` (numeric)
+      `spatialRandomnessTest` (typed)
       `spaugment` (numeric)
       `spbandwidth` (numeric)
       `spdiags` (numeric)
@@ -5497,22 +5920,56 @@
       `sprank` (numeric)
       `spsolve` (numeric)
       `spsolveTriangular` (numeric)
+      `squaresR` (numbertheory)
       `stftmag2sig` (signal)
+      `surfaceArea` (geometry)
+      `survivalFunction` (typed)
+      `survivalModelFit` (typed)
       `symamd` (numeric)
       `symbfact` (numeric)
+      `symbolicUnits` (typed)
       `symmlq` (numeric)
       `symrcm` (numeric)
       `tand` (typed)
+      `TargetUnits` (typed)
       `tfqmr` (numeric)
+      `thueMorse` (numbertheory)
       `tobsr` (numeric)
+      `toCharacterCode` (numbertheory)
       `tocoo` (numeric)
       `tocsc` (numeric)
       `tocsr` (numeric)
       `todia` (numeric)
       `todok` (numeric)
       `tolil` (numeric)
+      `toPolarCoordinates` (typed)
+      `toSI` (typed)
+      `toSphericalCoordinates` (typed)
+      `toUnitSystem` (typed)
+      `trainClassifier` (typed)
+      `transformedDist` (typed)
+      `TransformedRegion` (geometry)
+      `translate` (geometry)
+      `TranslationTransform` (geometry)
+      `trapezoid` (numeric)
       `tri` (typed)
+      `Triangle` (geometry)
+      `triangleConstruct` (typed)
+      `triangulation` (geometry)
+      `triangulationIsConnected` (geometry)
+      `trunc` (typed)
+      `truncatedDist` (typed)
+      `truncTo` (typed)
+      `tsearchn` (geometry)
+      `turningdist` (geometry)
+      `UnitaryMatrix` (typed)
+      `UnitaryMatrixQ` (typed)
+      `unitInfo` (typed)
+      `unitize` (typed)
+      `unitSystems` (typed)
       `unmesh` (numeric)
+      `unpackbits` (typed)
+      `value` (typed)
       `vec2Add` (geometry)
       `vec2Dot` (geometry)
       `vec2Length` (geometry)
@@ -5528,7 +5985,13 @@
       `vec3Scale` (geometry)
       `vec3ScaleAndAdd` (geometry)
       `vec3Sub` (geometry)
+      `vectorAngle` (typed)
+      `verifyDigitalSignature` (numbertheory)
+      `vertexAttachments` (geometry)
+      `vertexNormal` (geometry)
       `vmd` (signal)
+      `voronoin` (geometry)
+      `withLocScale` (typed)
       `wvd` (signal)
       `xcorr2` (signal)
       `xspectrogram` (signal)
@@ -5538,21 +6001,38 @@
       `xyz2sph` (typed)
       `zerosLike` (typed)
 
-      ### Constants & values (82)
+      ### Constants & values (149)
 
+      `$UnitSystem`
       `ARRAY_WORKER_THRESHOLD`
       `atomicMass`
+      `atto`
       `avogadro`
+      `barrel`
+      `bbl`
+      `blob`
       `bohrMagneton`
       `bohrRadius`
       `boltzmann`
+      `Btu_th`
+      `BUILTIN_UNIT_SYSTEMS`
+      `calorie_IT`
+      `carat`
       `CAS_BATCH_THRESHOLD`
+      `centi`
       `CENTRALITY_WORKER_THRESHOLD`
       `classicalElectronRadius`
+      `complexInfinity`
       `conductanceQuantum`
       `coulomb`
       `coulombConstant`
+      `cryptographicEllipticCurveNames`
+      `CURRENCY_DIMENSION`
+      `CURRENCY_META`
+      `deci`
       `DEFAULT_MUTATION_WEIGHTS`
+      `degreeRad`
+      `deka`
       `deuteronMass`
       `DIST_WORKER_THRESHOLD`
       `EARTH_RADIUS_KM`
@@ -5560,26 +6040,43 @@
       `electricConstant`
       `electronMass`
       `elementaryCharge`
+      `eulerGamma`
       `EVALUATE_SCOPE_OMIT`
+      `exa`
+      `exbi`
       `faraday`
+      `femto`
+      `fermi`
       `fermiCoupling`
       `fineStructure`
       `firstRadiation`
+      `fluid_ounce_imp`
+      `gallon_imp`
       `gasConstant`
       `GAUSS_WORKER_THRESHOLD`
+      `gibi`
+      `giga`
       `GL4_A`
       `GL4_B`
       `GL4_C`
+      `glaisher`
+      `goldenAngle`
       `GPU_ELEMENTWISE_OPS`
       `GPU_MIN_ELEMENTS`
       `GPU_REDUCE_OPS`
       `gravitationConstant`
       `gravity`
       `hartreeEnergy`
+      `hecto`
+      `indeterminate`
       `inverseConductanceQuantum`
       `josephson`
+      `khinchin`
+      `kibi`
+      `kilo`
       `klitzing`
       `loschmidt`
+      `mach`
       `machineEpsilon`
       `machinePrecision`
       `magneticConstant`
@@ -5589,17 +6086,29 @@
       `maxMachineNumber`
       `maxNumber`
       `maxPrecision`
+      `mebi`
+      `mega`
+      `micro`
+      `micron`
+      `milli`
       `minMachineNumber`
       `minNumber`
       `minPrecision`
+      `mmHg`
       `molarMass`
       `molarMassC12`
       `molarPlanckConstant`
       `molarVolume`
       `MUTATE_CONSTANT_NEGATE_PROBABILITY`
+      `nano`
+      `nautical_mile`
       `neutronMass`
       `nodeOperations`
       `nuclearMagneton`
+      `pebi`
+      `peta`
+      `physical_constants`
+      `pico`
       `planckCharge`
       `planckConstant`
       `planckLength`
@@ -5608,37 +6117,69 @@
       `planckTime`
       `protonMass`
       `quantumOfCirculation`
+      `quecto`
+      `quetta`
+      `Rationals`
       `reducedPlanckConstant`
+      `ronna`
+      `ronto`
       `rydberg`
       `sackurTetrode`
       `scalar`
+      `scipyConstants`
       `secondRadiation`
       `simplifyUtil`
+      `slug`
       `spectralRadiance`
       `speedOfLight`
       `stefanBoltzmann`
+      `survey_foot`
+      `survey_mile`
+      `tebi`
+      `tera`
       `thomsonCrossSection`
+      `ton_TNT`
+      `troy_ounce`
+      `troy_pound`
+      `undefinedValue`
       `vacuumImpedance`
       `WASM_INTERP_THRESHOLD`
       `weakMixingAngle`
       `wienDisplacement`
+      `yobi`
+      `yocto`
+      `yotta`
+      `zebi`
+      `zepto`
+      `zetta`
 
-      ### Classes & types (27)
+      ### Classes & types (46)
 
+      `AlphaShape`
       `ArgumentsError`
       `BsrMatrix`
+      `CensoredData`
       `CenteredInterval`
       `Chain`
+      `ClassifierFunction`
+      `ConvexHull`
       `CooMatrix`
+      `Covariance`
       `CscMatrix`
       `CsrMatrix`
+      `Delaunay`
+      `DelaunayTriangulation`
+      `DenseOutput`
       `DiaMatrix`
       `DokMatrix`
       `FibonacciHeap`
       `Halton`
       `Help`
+      `HermiteDenseOutput`
       `ImmutableDenseMatrix`
+      `IntegralInterpolant`
       `Interval`
+      `KDTree`
       `LaplacianNd`
       `LatinHypercube`
       `LilMatrix`
@@ -5646,12 +6187,20 @@
       `MatrixIndex`
       `MultinomialQMC`
       `MultivariateNormalQMC`
+      `OdeSolution`
       `Parser`
       `PoissonDisk`
+      `Poly1d`
+      `PolynomialDenseOutput`
+      `Polyshape`
       `QMCEngine`
+      `RigidTransform`
+      `Rotation`
       `Sobol`
       `Spa`
       `SuperLU`
+      `Triangulation`
+      `Voronoi`
 
       ### Namespace aggregates (16)
 

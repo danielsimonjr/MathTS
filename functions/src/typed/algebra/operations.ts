@@ -32,4 +32,10 @@ export {
   together,
   apart,
 } from './polynomial-cas.js';
+export type {
+  PolyValOptions,
+  PolyDerOptions,
+  PolyDerBinaryOptions,
+  PolyDerQuotientResult,
+} from './polynomial-cas.js';
 export { differences } from './finite-differences.js';

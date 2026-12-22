@@ -104,8 +104,8 @@ export interface UnitSystemEntry {
 /** A unit system (e.g. `si`, `cgs`, `us`, `auto`), keyed by base-dimension. */
 export type UnitSystem = Record<string, UnitSystemEntry>;
 
-/** Names `Unit.setUnitSystem` accepts. These are the keys of the built-in system table. */
-export type UnitSystemName = 'si' | 'cgs' | 'us' | 'auto';
+/** Names `Unit.setUnitSystem` accepts for built-in unit systems. */
+export type UnitSystemName = 'si' | 'cgs' | 'us' | 'mks' | 'uscs' | 'auto';
 
 /** JSON serialization shape produced by `Unit#toJSON`. */
 export type UnitJSON = JsonTagged<

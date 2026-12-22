@@ -25,7 +25,7 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '@danielsimonjr/mathts-geometry/internal';
-import { multivariateNormal } from '../api-bindings/distribution-objects.js';
+import { multivariateNormal } from '../families/multivariate-normal.js';
 import { createRng } from '../probability-laws/seeded.js';
 
 /** A vector given either as a scalar (1-D case) or an array (k-D case). */

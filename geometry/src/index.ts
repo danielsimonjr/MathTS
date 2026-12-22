@@ -79,3 +79,24 @@ export {
 } from './polygons-predicates/curves.js';
 
 export * from './shapes.js';
+
+export * from './spatial/index.js';
+export * from './triangulation/index.js';
+export {
+  Rotation,
+  RigidTransform,
+  type RotationQuatOptions,
+  type RotationAngleOptions,
+  type RotationApplyOptions,
+  type RotationRandomOptions,
+  type AlignVectorsResult,
+} from './transforms/rotation.js';
+export {
+  AffineTransform,
+  ScalingTransform,
+  TranslationTransform,
+  type GeometricTransform,
+} from './transforms/affine-transforms.js';
+export * from './polyshape/index.js';
+export * from './regions/index.js';
+export { circumcircle } from './polygons-predicates/circumcircle.js';

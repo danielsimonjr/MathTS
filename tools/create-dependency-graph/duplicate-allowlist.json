@@ -878,6 +878,27 @@
       "reason": "#1690: Unrelated homonyms in distinct domains — matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
     },
     {
+      "names": ["polyline"],
+      "filesGlob": ["plot/src/render/svg.ts", "functions/src/typed/polynomial/power-series.ts"],
+      "reason": "#1614: Unrelated homonyms in distinct domains — plot/src/render/svg.ts renders an SVG <polyline> element, whereas functions/src/typed/polynomial/power-series.ts implements numpy.polynomial.polynomial.polyline(off, scl)."
+    },
+    {
+      "names": ["conv"],
+      "filesGlob": [
+        "functions/src/signal/correlation/conv.ts",
+        "functions/src/typed/polynomial/power-series.ts"
+      ],
+      "reason": "#1614: functions/src/signal/correlation/conv.ts holds an internal unexported signal-domain helper (owned by #1695), whereas functions/src/typed/polynomial/power-series.ts exports the public MATLAB-compatible conv(u, v, shape) with MATLAB u-sized 'same' (floor(len(v)/2) offset) and non-swapping 'valid' semantics."
+    },
+    {
+      "names": ["polyFit"],
+      "filesGlob": [
+        "statistics/src/statistical-models/poly-fit.ts",
+        "functions/src/typed/interpolation.ts"
+      ],
+      "reason": "#1614: functions/src/typed/interpolation.ts is a thin mathTyped dispatch wrapper (no independent implementation) that forwards 3-arg calls directly to statistics/src/statistical-models/poly-fit.ts (preserving its WASM fast path) and 4-arg options calls to functions/src/typed/polynomial/polyfit.ts."
+    },
+    {
       "names": ["fft2", "ifft2"],
       "filesGlob": [
         "functions/src/signal/fft-helpers.ts",
@@ -889,6 +910,21 @@
       "names": ["digits"],
       "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
+    },
+    {
+      "names": ["copysign", "ldexp", "signbit"],
+      "filesGlob": [
+        "arithmetic/src/ufuncs/float-bits.ts",
+        "core/src/numeric/number.ts",
+        "core/src/numeric/pow2-scale.ts",
+        "core/src/types/complex/elementary/helpers.ts"
+      ],
+      "reason": "#1605: arithmetic/src/ufuncs/float-bits.ts exports the polymorphic mathTyped public ufuncs (BigNumber, Fraction, bigint, Float64Array, Array, Matrix + broadcasting) while core keeps its low-level scalar number helpers for internal matrix scaling and complex elementary kernels."
+    },
+    {
+      "names": ["idivide"],
+      "filesGlob": ["arithmetic/src/ufuncs/division-rounding.ts", "tensor/src/dtype.ts"],
+      "reason": "#1605: arithmetic/src/ufuncs/division-rounding.ts exports the polymorphic mathTyped MATLAB idivide (fix/floor/ceil/round over scalars, BigNumber, Fraction, bigint, Arrays, Matrices), whereas tensor/src/dtype.ts defines dtype-typed integer division for Tensor instances."
     }
   ]
 }

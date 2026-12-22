@@ -5,9 +5,9 @@ import * as internal from '@danielsimonjr/mathts-arithmetic/internal';
 import { factory_sqrt } from '@danielsimonjr/mathts-functions/internal/factories';
 
 describe('arithmetic package identity', () => {
-  it('re-exports all 46 root bindings by reference', () => {
+  it('re-exports all 128 root bindings by reference', () => {
     const keys = Object.keys(domain) as (keyof typeof domain)[];
-    expect(keys).toHaveLength(46);
+    expect(keys).toHaveLength(128);
     for (const key of keys) expect(host[key]).toBe(domain[key]);
   });
   it('shares the factory creators and activated square root', () => {

@@ -150,5 +150,65 @@
   "ellipticPi": {
     "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
+  },
+  "wofz": {
+    "test": "functions/tests/special/complex-1627/complex-erf-faddeeva.test.ts",
+    "substring": "scipy"
+  },
+  "loggamma": {
+    "test": "functions/tests/special/complex-1627/elliptic-lambertw-gamma.test.ts",
+    "substring": "mpmath"
+  },
+  "gammaUpper": {
+    "test": "functions/tests/special/complex-1627/elliptic-lambertw-gamma.test.ts",
+    "substring": "mpmath"
+  },
+  "igamma": {
+    "test": "functions/tests/special/complex-1627/elliptic-lambertw-gamma.test.ts",
+    "substring": "mpmath"
+  },
+  "betaincc": {
+    "test": "functions/tests/special/complex-1627/elliptic-lambertw-gamma.test.ts",
+    "substring": "mpmath"
+  },
+  "besselJe": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
+  },
+  "besselYe": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
+  },
+  "besselIe": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
+  },
+  "besselKe": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
+  },
+  "legendre": {
+    "test": "functions/tests/special/complex-1627/kelvin-mathieu-pbdv-legendre.test.ts",
+    "substring": "scipy"
+  },
+  "assocLegendreP": {
+    "test": "functions/tests/special/complex-1627/kelvin-mathieu-pbdv-legendre.test.ts",
+    "substring": "scipy"
+  },
+  "airyAiPrime": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
+  },
+  "airyBiPrime": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
+  },
+  "airy": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
+  },
+  "airye": {
+    "test": "functions/tests/special/complex-1627/complex-bessel-airy.test.ts",
+    "substring": "scipy"
   }
 }

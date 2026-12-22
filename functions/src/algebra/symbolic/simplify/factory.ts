@@ -483,7 +483,16 @@ const buildSimplify =
               },
             }
           : options;
-      const builtRules: ParsedRule[] = _buildRules(selectedRules, options.context);
+      const effectiveRules = usesDefaultRules
+        ? [
+            ...selectedRules,
+            { l: 'sin(n)^2 + cos(n)^2', r: '1' },
+            { l: 'cosh(n)^2 - sinh(n)^2', r: '1' },
+            { l: 'sec(n)^2 - tan(n)^2', r: '1' },
+            { l: 'csc(n)^2 - cot(n)^2', r: '1' },
+          ]
+        : selectedRules;
+      const builtRules: ParsedRule[] = _buildRules(effectiveRules, options.context);
       const visited: Record<string, boolean> = {};
       let str = res.toString({ parenthesis: 'all' });
       while (!visited[str]) {

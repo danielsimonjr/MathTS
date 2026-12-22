@@ -1,51 +1,58 @@
 /**
- * Calculus connectors (Wave C / bridge C3).
+ * Calculus connectors (Wave C / bridge C3, extended in #1633).
  *
- * `hessian` is the missing second-order object between calculus, optimization, and
- * linear algebra — second-order optimizers and Laplace approximations need it.
- * Numeric central differences over any `f: ℝⁿ → ℝ` (no AD-compatibility required);
- * complements the symbolic `jacobian`/`gradientSymbolic` and the AD `gradientAt`.
+ * `gradient` supports 1-D and N-D sampled grids with `edgeOrder: 1 | 2`, `axis`, and
+ * uniform or per-axis spacings (matching `numpy.gradient`).
+ * `hessian` computes numeric central differences over any `f: ℝⁿ → ℝ` (no AD-compatibility
+ * required); complements the symbolic `jacobian`/`gradientSymbolic` and the AD `gradientAt`.
+ *
+ * @packageDocumentation
  */
+import {
+  gradientND,
+  type AxisSpacing,
+  type GradientOptions,
+} from '../differentiation/gradient-nd.js';
+import type { NDNumericArray, NDNumericInput } from '../differentiation/nd-array-utils.js';
+
 type Vec = readonly number[] | Float64Array;
 type ScalarField = (x: number[]) => number;
 
 /**
- * Numeric gradient of sampled data `y` over abscissae `x` (unit spacing, a scalar
- * `dx`, or an explicit grid). Central differences in the interior, one-sided at the
- * edges — matches `numpy.gradient`. Distinct from the AD `gradientAt` (this works on
- * sampled values, not a differentiable function).
+ * Numeric gradient of sampled data `y` over abscissae `x` (unit spacing, scalar `dx`,
+ * explicit 1-D grid, or per-axis N-D spacings with optional `{ edgeOrder, axis, spacing }`).
+ * Matches `numpy.gradient`. Distinct from the AD `gradientAt` (this works on sampled values,
+ * not a differentiable function).
+ *
+ * @param y - 1-D or N-D sampled values
+ * @param args - Optional spacing scalar(s)/coordinate vector(s) and/or trailing {@link GradientOptions}
+ * @returns 1-D gradient array, single-axis N-D gradient, or array of N-D partial derivatives
  */
-export function gradient(y: Vec, x?: Vec | number): number[] {
-  const a = Array.isArray(y) ? (y as number[]) : Array.from(y);
-  const n = a.length;
-  if (n < 2) throw new Error('gradient: need at least 2 samples');
-  const coord =
-    typeof x === 'number'
-      ? Array.from({ length: n }, (_, i) => i * x)
-      : x !== undefined
-        ? Array.isArray(x)
-          ? (x as number[])
-          : Array.from(x)
-        : Array.from({ length: n }, (_, i) => i);
-  const out = new Array<number>(n);
-  out[0] = (a[1] - a[0]) / (coord[1] - coord[0]);
-  out[n - 1] = (a[n - 1] - a[n - 2]) / (coord[n - 1] - coord[n - 2]);
-  // second-order central difference with (possibly) unequal spacing — numpy.gradient
-  for (let i = 1; i < n - 1; i++) {
-    const hd = coord[i] - coord[i - 1];
-    const hs = coord[i + 1] - coord[i];
-    out[i] =
-      (-hs / (hd * (hd + hs))) * a[i - 1] +
-      ((hs - hd) / (hd * hs)) * a[i] +
-      (hd / (hs * (hd + hs))) * a[i + 1];
-  }
-  return out;
+export function gradient(
+  y: Vec,
+  x?: AxisSpacing | GradientOptions,
+  opts?: GradientOptions
+): number[];
+export function gradient(
+  y: NDNumericInput,
+  ...args: (AxisSpacing | GradientOptions | undefined)[]
+): NDNumericArray | NDNumericArray[];
+export function gradient(
+  y: NDNumericInput,
+  ...args: (AxisSpacing | GradientOptions | undefined)[]
+): NDNumericArray | NDNumericArray[] {
+  return gradientND(y, ...args);
 }
 
 /**
  * Numeric Hessian (matrix of second partials) of `f` at `x` via central
  * differences. Symmetric by construction. `h` is the step (default 1e-4, a good
  * tradeoff between truncation and round-off for double precision).
+ *
+ * @param f - Scalar field `f: R^n -> R`
+ * @param x - Evaluation point
+ * @param h - Finite-difference step size (default `1e-4`)
+ * @returns Symmetric `n x n` Hessian matrix
  */
 export function hessian(f: ScalarField, x: readonly number[], h = 1e-4): number[][] {
   const n = x.length;
