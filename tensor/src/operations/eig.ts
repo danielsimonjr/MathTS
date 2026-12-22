@@ -106,7 +106,7 @@ function prepareEigMatrix(
   return { matrix2D, n };
 }
 
-/** Build eigenvalue/eigenvector Tensors from a matrix EigResult. Shared sync + WASM. */
+/** Build eigenvalue/eigenvector Tensors from a matrix EigResult. Shared by `tensorEig` and `tensorEigWasm`. */
 function finishEig(
   eigResult: EigResult,
   n: number,
@@ -165,10 +165,12 @@ export function tensorEig(
 }
 
 /**
- * Tensor eigendecomposition routed through the AssemblyScript WASM eig kernel
- * (`eigWasm`) — same result as {@link tensorEig}, accelerated for large
- * matricisations. Async (WASM instantiation); `eigWasm` falls back to JS when no
- * binary is available.
+ * Async JS shim for tensor eigendecomposition via `eigWasm`.
+ *
+ * The AssemblyScript WASM eig kernels were retired and removed (measured slower
+ * than JS); `eigWasm` is an async JS shim that delegates to the pure-JS `eig`
+ * implementation. Kept `async` for API compatibility — returns the same result
+ * as {@link tensorEig}.
  */
 export async function tensorEigWasm(
   t: Tensor,

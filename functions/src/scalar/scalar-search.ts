@@ -28,9 +28,11 @@ import type { AbortSignalLike } from '@danielsimonjr/mathts-core/internal';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
 import {
   enumerateScalars,
+  mapScalar,
   scalarCanonicalKey,
   scalarComplexity,
   scalarGrammarAccepts,
+  scalarSymbols,
   ScalarBuildError,
   type ScalarComplexityWeights,
   type ScalarGrammar,
@@ -52,7 +54,7 @@ import {
   resolveParallelTimeout,
   type ScalarPopulationParallelOptions,
 } from './scalar-batch-parallel.js';
-import { compileScalar, type ScalarBatchResult } from './scalar-compile.js';
+import { compileScalar, compileScalarGradient, type ScalarBatchResult } from './scalar-compile.js';
 import {
   crossoverSubtrees,
   simplifyConstants,
@@ -169,10 +171,12 @@ export interface ScalarSearchOptions {
   readonly complexityWeights?: ScalarComplexityWeights;
   /**
    * Refit knobs forwarded to {@link fitScalarParameters}. An omitted field is
-   * today's call: `restarts` 2, `maxIterations` 8, no bounds, the fitter's
-   * default algorithm, and `initial` set to the inherited vector (ones for the
-   * initial population). The values are forwarded, not reimplemented; a bad
-   * bound or length throws the fitter's `RangeError` before the first yield.
+   * today's call: `restarts` 2, `maxIterations` 8, unbounded `maxEvaluations`,
+   * `constants` `'named'`, no bounds, the fitter's default algorithm, and
+   * `initial` set to the inherited vector (ones for the initial population).
+   * The values are forwarded, not reimplemented; a bad option throws before
+   * the first yield (`TypeError` for an invalid `constants` or non-number
+   * `maxEvaluations`, `RangeError` for out-of-range numeric/bound values).
    */
   readonly fit?: ScalarFitOptions;
   /**
@@ -346,6 +350,23 @@ export interface ScalarFitOptions {
   readonly restarts?: number;
   /** Optimizer iterations per fit. Default 8. Must be an integer >= 0. */
   readonly maxIterations?: number;
+  /**
+   * Maximum number of objective/residual evaluations per refit across all
+   * attempts and restarts (finite integer >= 1). Default: unbounded.
+   */
+  readonly maxEvaluations?: number;
+  /**
+   * Which constants a refit optimizes.
+   *
+   * - `'named'` (default): optimize only the named parameters in
+   *   `problem.parameters ?? grammar.parameters`; numeric literal leaves stay
+   *   fixed unless perturbed by mutation (leaves the seed-7 pin unchanged).
+   * - `'all'`: also lift every numeric literal leaf in the candidate tree to
+   *   an independent temporary parameter initialized to its current value,
+   *   refit jointly with any named parameters, and write the fitted finite
+   *   values back as numeric literal leaves in the tree.
+   */
+  readonly constants?: 'named' | 'all';
   /**
    * One `[lo, hi]` pair per parameter. Endpoints are finite or `±Infinity`;
    * `lo` must not exceed `hi`, and the length must equal the parameter count.
@@ -801,6 +822,23 @@ function assertFitOptions(
       `searchScalars: fit.maxIterations must be an integer >= 0, got ${fit.maxIterations}`
     );
   }
+  if (fit.constants !== undefined && fit.constants !== 'named' && fit.constants !== 'all') {
+    throw new TypeError(
+      `searchScalars: fit.constants must be 'named' or 'all', got ${String(fit.constants)}`
+    );
+  }
+  if (fit.maxEvaluations !== undefined) {
+    if (typeof fit.maxEvaluations !== 'number') {
+      throw new TypeError(
+        `searchScalars: fit.maxEvaluations must be a positive integer, got ${String(fit.maxEvaluations)}`
+      );
+    }
+    if (!Number.isInteger(fit.maxEvaluations) || fit.maxEvaluations < 1) {
+      throw new RangeError(
+        `searchScalars: fit.maxEvaluations must be a positive integer, got ${fit.maxEvaluations}`
+      );
+    }
+  }
   if (
     fit.algorithm !== undefined &&
     fit.algorithm !== 'lm' &&
@@ -1199,6 +1237,173 @@ function scoreTrees(
   );
 }
 
+function hasNumericLeaf(node: ScalarNode): boolean {
+  if (node.kind === 'number') {
+    return true;
+  }
+  if (node.kind === 'symbol') {
+    return false;
+  }
+  if (node.kind === 'call') {
+    return hasNumericLeaf(node.arg);
+  }
+  for (const child of node.args) {
+    if (hasNumericLeaf(child)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+interface LiftedLeafConstants {
+  readonly liftedNode: ScalarNode;
+  readonly liftedNames: readonly string[];
+  readonly liftedInitial: readonly number[];
+  /** Indices into `liftedNames` that appear inside the exponent subtree of a `^` node. */
+  readonly exponentIndices: readonly number[];
+}
+
+/**
+ * Lifts every numeric literal leaf (`number` node) of `node` into an independent
+ * temporary symbol (`__c0`, `__c1`, ...) disjoint from `reserved`, recording
+ * each leaf's initial numeric value and whether it sits in a power exponent.
+ */
+function liftNumericLeaves(node: ScalarNode, reserved: ReadonlySet<string>): LiftedLeafConstants {
+  const liftedNames: string[] = [];
+  const liftedInitial: number[] = [];
+  const exponentIndices: number[] = [];
+  let nextIdx = 0;
+
+  function freshName(): string {
+    let candidate = `__c${nextIdx}`;
+    nextIdx += 1;
+    while (reserved.has(candidate)) {
+      candidate = `__c${nextIdx}`;
+      nextIdx += 1;
+    }
+    return candidate;
+  }
+
+  function walk(n: ScalarNode, inExponent: boolean): ScalarNode {
+    if (n.kind === 'number') {
+      if (!Number.isFinite(n.value)) {
+        return n;
+      }
+      const name = freshName();
+      const idx = liftedNames.length;
+      liftedNames.push(name);
+      liftedInitial.push(n.value);
+      if (inExponent) {
+        exponentIndices.push(idx);
+      }
+      return { kind: 'symbol', name };
+    }
+    if (n.kind === 'symbol') {
+      return n;
+    }
+    if (n.kind === 'call') {
+      const arg = walk(n.arg, inExponent);
+      return arg === n.arg ? n : { kind: 'call', fn: n.fn, arg };
+    }
+    const isPow = n.op === '^';
+    const newArgs = n.args.map((child, i) => walk(child, inExponent || (isPow && i === 1)));
+    const same = newArgs.every((child, i) => child === n.args[i]);
+    return same ? n : { kind: 'op', op: n.op, args: newArgs };
+  }
+
+  const liftedNode = walk(node, false);
+  return { liftedNode, liftedNames, liftedInitial, exponentIndices };
+}
+
+/**
+ * Replaces temporary lifted-constant symbols in `node` with numeric literal
+ * leaves holding their fitted values. Named parameters and variables are left
+ * untouched.
+ */
+function substituteLiftedLeaves(
+  node: ScalarNode,
+  valuesByName: ReadonlyMap<string, number>
+): ScalarNode {
+  return mapScalar(node, (n) => {
+    if (n.kind !== 'symbol') {
+      return n;
+    }
+    const value = valuesByName.get(n.name);
+    if (value === undefined) {
+      return n;
+    }
+    return { kind: 'number', value: Object.is(value, -0) ? 0 : value };
+  });
+}
+
+/**
+ * Identifies lifted exponent leaves whose partial derivative is non-finite on
+ * at least one primal-valid row at `start` (for example `x^2` when some rows
+ * have `x <= 0`). Holding those leaves fixed lets the remaining constants in
+ * the same tree optimize instead of poisoning the Jacobian with `NaN`.
+ */
+function findNonDifferentiableExponentIndices(
+  liftedNode: ScalarNode,
+  problem: ScalarSearchProblem,
+  allParamNames: readonly string[],
+  start: Float64Array,
+  namedCount: number,
+  exponentIndices: readonly number[],
+  weights: Float64Array | undefined
+): number[] {
+  const compiled = compileScalarGradient(liftedNode, {
+    variables: problem.variables,
+    parameters: allParamNames,
+  });
+  const batch = compiled.evaluate(problem.columns, start);
+  const p = allParamNames.length;
+  const n = problem.observed.length;
+  const bad: number[] = [];
+  for (const liftedIdx of exponentIndices) {
+    const pi = namedCount + liftedIdx;
+    for (let row = 0; row < n; row += 1) {
+      if (batch.valid[row] !== 1 || !Number.isFinite(batch.values[row]!)) {
+        continue;
+      }
+      if (!Number.isFinite(problem.observed[row]!)) {
+        continue;
+      }
+      if (weights !== undefined && weights[row]! === 0) {
+        continue;
+      }
+      if (!Number.isFinite(batch.grad[row * p + pi]!)) {
+        bad.push(pi);
+        break;
+      }
+    }
+  }
+  return bad;
+}
+
+function buildCombinedBounds(
+  namedBounds: readonly (readonly [number, number])[] | undefined,
+  namedCount: number,
+  allStart: Float64Array,
+  fixedIndices: readonly number[]
+): (readonly [number, number])[] | undefined {
+  if (namedBounds === undefined && fixedIndices.length === 0) {
+    return undefined;
+  }
+  const total = allStart.length;
+  const out: (readonly [number, number])[] = new Array(total);
+  for (let i = 0; i < total; i += 1) {
+    out[i] =
+      i < namedCount && namedBounds !== undefined
+        ? namedBounds[i]!
+        : [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
+  }
+  for (const idx of fixedIndices) {
+    const v = allStart[idx]!;
+    out[idx] = [v, v];
+  }
+  return out;
+}
+
 /**
  * Evaluates `nodes` (each with the parameters it inherited), then, with
  * probability `optimizeProbability` and in input order, refits the parameters of
@@ -1217,7 +1422,8 @@ async function evaluateNodes(
   rank: RankLoss,
   fit: ScalarFitOptions,
   weights: ScalarComplexityWeights,
-  dimensions?: ScalarDimensionFilter
+  dimensions?: ScalarDimensionFilter,
+  admit?: (node: ScalarNode) => boolean
 ): Promise<EvaluatedIndividual[]> {
   // The dimension check runs before the score, on the tree that will be scored.
   // The batch is still scored whole; the numeric result of a rejected tree is
@@ -1227,9 +1433,41 @@ async function evaluateNodes(
       ? undefined
       : nodes.map((node) => dimensionAccepts(node, dimensions, names));
   const firsts = await score(nodes, inherited);
+  const fitAllConstants = fit.constants === 'all';
+
+  const runFitSafe = (
+    targetNode: ScalarNode,
+    paramList: readonly string[],
+    startVec: Float64Array,
+    fitRng: SeededRng,
+    bounds: readonly (readonly [number, number])[] | undefined,
+    maxEvaluations: number | undefined
+  ) => {
+    try {
+      return fitScalarParameters(targetNode, problem.columns, problem.observed, problem.variables, {
+        parameters: paramList,
+        initial: startVec,
+        restarts: fit.restarts ?? 2,
+        maxIterations: fit.maxIterations ?? 8,
+        maxEvaluations,
+        rng: fitRng,
+        loss: rank.name,
+        huberDelta: rank.huberDelta,
+        weights: rank.weights,
+        bounds,
+        algorithm: fit.algorithm,
+      });
+    } catch (err) {
+      if (!(err instanceof RangeError && err.message.includes('no valid rows to fit'))) {
+        throw err;
+      }
+      return undefined;
+    }
+  };
+
   const out: EvaluatedIndividual[] = [];
   for (let i = 0; i < nodes.length; i += 1) {
-    const node = nodes[i]!;
+    let node = nodes[i]!;
     let parameters = inherited[i]!;
     const first = firsts[i]!;
     let loss = first.loss;
@@ -1241,8 +1479,11 @@ async function evaluateNodes(
       loss = Number.POSITIVE_INFINITY;
     }
     if (!rejected) {
+      const hasFittable = fitAllConstants
+        ? names.length > 0 || hasNumericLeaf(node)
+        : names.length > 0;
       const tryRefit =
-        names.length > 0 &&
+        hasFittable &&
         rng.next() < optimizeProbability &&
         (first.validRows > 0 || rank.invalidRows === 'penalize');
       if (tryRefit) {
@@ -1250,36 +1491,143 @@ async function evaluateNodes(
           fit.initial !== undefined ? Float64Array.from(fit.initial) : new Float64Array(parameters);
         const fitStart =
           fit.bounds !== undefined ? clampParametersToBounds(rawStart, fit.bounds) : rawStart;
-        let fitResult;
-        try {
-          fitResult = fitScalarParameters(
+
+        if (!fitAllConstants || !hasNumericLeaf(node)) {
+          const fitResult = runFitSafe(
             node,
-            problem.columns,
-            problem.observed,
-            problem.variables,
-            {
-              parameters: names,
-              initial: fitStart,
-              restarts: fit.restarts ?? 2,
-              maxIterations: fit.maxIterations ?? 8,
-              rng: rng.fork('fit'),
-              loss: rank.name,
-              huberDelta: rank.huberDelta,
-              weights: rank.weights,
-              bounds: fit.bounds,
-              algorithm: fit.algorithm,
-            }
+            names,
+            fitStart,
+            rng.fork('fit'),
+            fit.bounds,
+            fit.maxEvaluations
           );
-        } catch (err) {
-          if (!(err instanceof RangeError && err.message.includes('no valid rows to fit'))) {
-            throw err;
+          if (fitResult !== undefined) {
+            const fitted = scoreOnProblem(node, problem, names, fitResult.parameters, rank);
+            if (fitted.loss < loss) {
+              loss = fitted.loss;
+              parameters = fitResult.parameters;
+            }
           }
-        }
-        if (fitResult !== undefined) {
-          const fitted = scoreOnProblem(node, problem, names, fitResult.parameters, rank);
-          if (fitted.loss < loss) {
-            loss = fitted.loss;
-            parameters = fitResult.parameters;
+        } else {
+          const reserved = new Set<string>([
+            ...problem.variables,
+            ...names,
+            ...scalarSymbols(node),
+          ]);
+          const { liftedNode, liftedNames, liftedInitial, exponentIndices } = liftNumericLeaves(
+            node,
+            reserved
+          );
+          if (liftedNames.length === 0) {
+            if (names.length > 0) {
+              const fitResult = runFitSafe(
+                node,
+                names,
+                fitStart,
+                rng.fork('fit'),
+                fit.bounds,
+                fit.maxEvaluations
+              );
+              if (fitResult !== undefined) {
+                const fitted = scoreOnProblem(node, problem, names, fitResult.parameters, rank);
+                if (fitted.loss < loss) {
+                  loss = fitted.loss;
+                  parameters = fitResult.parameters;
+                }
+              }
+            }
+          } else {
+            const allParamNames = names.length === 0 ? liftedNames : [...names, ...liftedNames];
+            const allStart = new Float64Array(allParamNames.length);
+            allStart.set(fitStart, 0);
+            for (let k = 0; k < liftedInitial.length; k += 1) {
+              allStart[names.length + k] = liftedInitial[k]!;
+            }
+            const badExpIndices =
+              exponentIndices.length > 0
+                ? findNonDifferentiableExponentIndices(
+                    liftedNode,
+                    problem,
+                    allParamNames,
+                    allStart,
+                    names.length,
+                    exponentIndices,
+                    rank.weights
+                  )
+                : [];
+            const fitRng = rng.fork('fit');
+            const evalLiftedResult = (res: ReturnType<typeof runFitSafe>) => {
+              if (res === undefined) {
+                return null;
+              }
+              const valuesByName = new Map<string, number>();
+              for (let k = 0; k < liftedNames.length; k += 1) {
+                const v = res.parameters[names.length + k]!;
+                if (!Number.isFinite(v)) {
+                  return null;
+                }
+                valuesByName.set(liftedNames[k]!, v);
+              }
+              const candidateNode = substituteLiftedLeaves(liftedNode, valuesByName);
+              if (admit !== undefined && !admit(candidateNode)) {
+                return null;
+              }
+              if (dimensions !== undefined && !dimensionAccepts(candidateNode, dimensions, names)) {
+                return 'dimension-rejected' as const;
+              }
+              const candidateNamed = res.parameters.slice(0, names.length);
+              const fitted = scoreOnProblem(candidateNode, problem, names, candidateNamed, rank);
+              return { candidateNode, candidateNamed, loss: fitted.loss };
+            };
+
+            const initialBounds = buildCombinedBounds(
+              fit.bounds,
+              names.length,
+              allStart,
+              badExpIndices
+            );
+            const firstFit = runFitSafe(
+              liftedNode,
+              allParamNames,
+              allStart,
+              fitRng,
+              initialBounds,
+              fit.maxEvaluations
+            );
+            let outcome = evalLiftedResult(firstFit);
+            if (
+              outcome === 'dimension-rejected' &&
+              firstFit !== undefined &&
+              exponentIndices.length > badExpIndices.length
+            ) {
+              const remainingEvals =
+                fit.maxEvaluations === undefined
+                  ? undefined
+                  : fit.maxEvaluations - firstFit.evaluations;
+              if (remainingEvals === undefined || remainingEvals >= 1) {
+                const allExpIndices = exponentIndices.map((idx) => names.length + idx);
+                const retryBounds = buildCombinedBounds(
+                  fit.bounds,
+                  names.length,
+                  allStart,
+                  allExpIndices
+                );
+                const retryFit = runFitSafe(
+                  liftedNode,
+                  allParamNames,
+                  allStart,
+                  fitRng.fork('dim-retry'),
+                  retryBounds,
+                  remainingEvals
+                );
+                outcome = evalLiftedResult(retryFit);
+              }
+            }
+            if (outcome !== null && outcome !== 'dimension-rejected' && outcome.loss < loss) {
+              loss = outcome.loss;
+              node = outcome.candidateNode;
+              parameters = outcome.candidateNamed;
+            }
           }
         }
       }
@@ -1723,9 +2071,12 @@ function pickSelected(
  * elitist truncation already keeps one tree per key in the population with the same
  * loss-first order. Weights change reported complexity only, not which duplicate survives.
  * `fit`
- * forwards `restarts` (default 2), `maxIterations` (default 8), `bounds`,
+ * forwards `restarts` (default 2), `maxIterations` (default 8), optional
+ * `maxEvaluations` (unbounded by default), `constants` (`'named'` by default;
+ * `'all'` lifts every numeric literal leaf to an independent temporary parameter
+ * during refit and writes finite fitted values back into the tree), `bounds`,
  * `algorithm`, and `initial` (default the inherited vector) to the fitter; a bad
- * bound or length throws before the first yield. Omitted fields are today's call.
+ * option throws before the first yield. Omitted fields are today's call.
  * `crossoverProbability` defaults to 0 (no coin). A positive probability draws
  * the coin on the island stream and, on success, a second tournament parent.
  * `simplify` defaults to `'off'` (no simplifier runs). `'constants'` folds
@@ -1939,7 +2290,8 @@ export async function* searchScalars(
         rank,
         fit,
         complexityWeights,
-        dimensionsFilter
+        dimensionsFilter,
+        options.grammar.admit
       );
       evaluations += population.length;
       for (const ind of population) {
@@ -2075,7 +2427,8 @@ export async function* searchScalars(
             rank,
             fit,
             complexityWeights,
-            dimensionsFilter
+            dimensionsFilter,
+            options.grammar.admit
           )
         )
       );

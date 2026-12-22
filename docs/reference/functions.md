@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1437** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1448** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1039,6 +1039,24 @@ Constructors returning objects with `pdf`, `cdf`, `quantile`, and
 | `randomInt([min, max])`  | Uniform random integer          |
 | `pickRandom(array[, n])` | Random element(s) from an array |
 
+### Quasi-Monte Carlo sampling
+
+Low-discrepancy sequence engines and space-filling diagnostics matching `scipy.stats.qmc` (SciPy 1.18.1), exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions`.
+
+| Function / Class                               | Description                                                                                                                                                                                           | Accel |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| `QMCEngine`                                    | Abstract base class for QMC samplers (`d`, `numGenerated`, `random(n)`, `integers(lBounds[, opts])`, `reset()`, `fastForward(n)`, seeded PRNG, optional `'random-cd'`/`'lloyd'`)                      | —     |
+| `Halton(d[, opts])`                            | Prime-base Van der Corput / Halton low-discrepancy sequence in `[0, 1)^d`; `opts.scramble` (default `true`) applies Owen (2017) random digit permutations                                             | —     |
+| `Sobol(d[, opts])`                             | Gray-code Sobol' sequence with embedded Joe & Kuo direction numbers (`d ≤ 256`, `bits` default `30`, up to `64`), LMS scrambling, and `randomBase2(m)`                                                | —     |
+| `LatinHypercube(d[, opts])`                    | Stratified Latin Hypercube Sampling (`strength: 1` classic/centered or `strength: 2` orthogonal-array LHS for `n = p²`, plus `'random-cd'` / `'lloyd'` optimization)                                  | —     |
+| `PoissonDisk(d[, opts])`                       | Bridson's blue-noise Poisson disk sampler with minimum Euclidean separation `radius`, `'volume'`/`'surface'` hypersphere candidates, custom bounds, and `fillSpace()`                                 | —     |
+| `MultivariateNormalQMC(mean[, cov][, opts])`   | QMC sampling from `N(mean, cov)` via inverse normal CDF or Box–Muller and Cholesky / symmetric-eigen covariance factorization (or `covRoot`); defaults to scrambled `Sobol`                           | —     |
+| `MultinomialQMC(pvals, nTrials[, opts])`       | QMC sampling from a multinomial distribution using a 1-D QMC engine (default scrambled `Sobol`); each sample row sums to `nTrials`                                                                    | —     |
+| `discrepancy(sample[, opts])`                  | Space-filling discrepancy on `[0, 1]^d`: `'CD'` (default), `'WD'`, `'MD'` (squared) and `'L2-star'` (unsquared), with `iterative: true` mode for incremental updates                                  | —     |
+| `updateDiscrepancy(xNew, sample, initialDisc)` | Exact O(n·d) incremental centered-discrepancy (`'CD'`) update when appending `xNew` to `sample`                                                                                                       | —     |
+| `geometricDiscrepancy(sample[, opts])`         | Geometric spacing criterion on `[0, 1]^d`: `'mindist'` (min non-zero distance) or `'mst'` (mean MST edge length) for `'euclidean'`, `'cityblock'`, `'chebyshev'`, `'sqeuclidean'`, or a custom metric | —     |
+| `scale(sample, lBounds, uBounds[, opts])`      | Affine scaling from `[0, 1]^d` to `[lBounds, uBounds]` (or inverse with `{ reverse: true }`); scalar bounds broadcast across dimensions                                                               | —     |
+
 ### Standalone CDF / PDF / quantile surface
 
 Free functions giving the SciPy-style standalone surface (`chi2.cdf(x, k)` → `chiSquaredCDF(x, k)`) and the quantile symmetry the density table lacked (`normalCDF` existed; `normalQuantile` did not). The CDF/quantile wrappers delegate to the `*Dist` objects and re-implement no distribution math — they surface the accurate incomplete-beta (`betainc`) / incomplete-gamma (`gammainc`) / `erfc` primitives that back those objects.
@@ -1691,29 +1709,27 @@ const { values, eigenvectors } = eigs(A); // eigenvectors: [{ value, vector }, .
 
 ## Matrix Construction & Manipulation
 
-| Function                                         | Description                                                                                      |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `identity(n)`                                    | Identity matrix                                                                                  |
-| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                                                              |
-| `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction                                              |
-| `range(start, end[, step[, includeEnd]])`        | Numeric range                                                                                    |
-| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                                                                        |
-| `matrixFromFunction(size, fn)`                   | Build matrix from a generator                                                                    |
-| `createMesh(f, ...)`                             | Generate `{ X, Y, Z }` surface coordinate matrices (explicit or parametric, Unit-aware)          |
-| `createSpace(F, ...)`                            | Generate `{ X, Y, Z }` 3-D parametric curve vectors or 2-parameter surface matrices (Unit-aware) |
-| `concat(...)`                                    | Concatenate matrices                                                                             |
-| `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize                                                          |
-| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                                                                    |
-| `subset(A, index[, replacement])`                | Get/set a submatrix                                                                              |
-| `size(A)` / `count(A)`                           | Dimensions / element count                                                                       |
-| `column(A, i)` / `row(A, i)`                     | Extract a column / row                                                                           |
-| `diff(A[, axis])`                                | Discrete differences                                                                             |
-| `sort(A[, compare])`                             | Sort a one-dimensional collection                                                                |
-| `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning                                               |
-| `map` / `forEach` / `filter`                     | Functional iteration                                                                             |
-| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                                                               |
-| `getMatrixDataType(A)`                           | Detect element data type                                                                         |
-| `indexFn(...ranges)`                             | Construct an `Index` object                                                                      |
+| Function                                         | Description                                         |
+| ------------------------------------------------ | --------------------------------------------------- |
+| `identity(n)`                                    | Identity matrix                                     |
+| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                 |
+| `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction |
+| `range(start, end[, step[, includeEnd]])`        | Numeric range                                       |
+| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                           |
+| `matrixFromFunction(size, fn)`                   | Build matrix from a generator                       |
+| `concat(...)`                                    | Concatenate matrices                                |
+| `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize             |
+| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                       |
+| `subset(A, index[, replacement])`                | Get/set a submatrix                                 |
+| `size(A)` / `count(A)`                           | Dimensions / element count                          |
+| `column(A, i)` / `row(A, i)`                     | Extract a column / row                              |
+| `diff(A[, axis])`                                | Discrete differences                                |
+| `sort(A[, compare])`                             | Sort a one-dimensional collection                   |
+| `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning  |
+| `map` / `forEach` / `filter`                     | Functional iteration                                |
+| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                  |
+| `getMatrixDataType(A)`                           | Detect element data type                            |
+| `indexFn(...ranges)`                             | Construct an `Index` object                         |
 
 ### Details
 
@@ -2567,38 +2583,35 @@ const filtered = await parallelConv(signal, new Float64Array([0.25, 0.5, 0.25]))
 
 Geometric operations on 2D/3D/nD coordinate arrays.
 
-| Function                                                      | Description                                                                            | Accel                                                                                                                                                                      |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `angle2D(v1, v2)` / `angle3D(v1, v2)`                         | Angle between vectors                                                                  | —                                                                                                                                                                          |
-| `cross3D(a, b)` / `dot3D(a, b)`                               | 3D cross / dot product                                                                 | —                                                                                                                                                                          |
-| `triangleArea(a, b, c)`                                       | Triangle area                                                                          | —                                                                                                                                                                          |
-| `polygonArea(vertices)`                                       | Polygon area (shoelace)                                                                | —                                                                                                                                                                          |
-| `polygonPerimeter(vertices)`                                  | Polygon perimeter                                                                      | —                                                                                                                                                                          |
-| `area(shape)`                                                 | Area of a shape                                                                        | —                                                                                                                                                                          |
-| `centroid(polygon)`                                           | Centroid of a polygon                                                                  | —                                                                                                                                                                          |
-| `convexHull(points)`                                          | Convex hull, 2-D/3-D, structured result                                                | —                                                                                                                                                                          |
-| `pointInPolygon(point, polygon)`                              | Ray-casting containment test                                                           | —                                                                                                                                                                          |
-| `rotateVector2D(v, angle)` / `rotateVector3D(v, axis, angle)` | Vector rotation                                                                        | —                                                                                                                                                                          |
-| `reflectVector(v, normal)`                                    | Reflection across a plane                                                              | —                                                                                                                                                                          |
-| `projectVector(v, onto)`                                      | Vector projection                                                                      | —                                                                                                                                                                          |
-| `distance2D(a, b)` / `distance3D(a, b)` / `distanceND(a, b)`  | Euclidean distance                                                                     | —                                                                                                                                                                          |
-| `distancePointToLine2D(point, lineA, lineB)`                  | Point-to-line distance                                                                 | —                                                                                                                                                                          |
-| `manhattanDistance(a, b)`                                     | L1 distance                                                                            | —                                                                                                                                                                          |
-| `chebyshevDistance(a, b)`                                     | L∞ distance                                                                            | —                                                                                                                                                                          |
-| `minkowskiDistance(a, b, p)`                                  | Lp distance                                                                            | —                                                                                                                                                                          |
-| `distance(...)`                                               | mathjs-style distance                                                                  | —                                                                                                                                                                          |
-| `intersectLines2D(p1, d1, p2, d2)`                            | Line intersection                                                                      | —                                                                                                                                                                          |
-| `intersectSegments2D(a1, a2, b1, b2)`                         | Segment intersection                                                                   | —                                                                                                                                                                          |
-| `intersect(...)`                                              | mathjs-style intersection                                                              | —                                                                                                                                                                          |
-| `coordinateTransform(point, from, to)`                        | Coordinate-system conversion                                                           | —                                                                                                                                                                          |
-| `pol2xy(r, theta)` / `xy2pol(x, y)`                           | 2-D polar ↔ Cartesian conversion (angles in radians, scalar/tuple/batch)               | —                                                                                                                                                                          |
-| `cyl2xyz(r, theta, z)` / `xyz2cyl(x, y, z)`                   | 3-D cylindrical ↔ Cartesian conversion (angles in radians)                             | —                                                                                                                                                                          |
-| `sph2xyz(r, theta, phi)` / `xyz2sph(x, y, z)`                 | 3-D spherical ↔ Cartesian conversion (Mathcad: azimuth `theta`, polar `phi` from `+z`) | —                                                                                                                                                                          |
-| `delaunayTriangulation(points)`                               | Delaunay triangulation (JS)                                                            | —                                                                                                                                                                          |
-| `voronoiDiagram(points, bounds)`                              | Voronoi diagram inside `bounds`                                                        | —                                                                                                                                                                          |
-| `kdTree(points)` / `kdTreeNearest(tree, query)`               | k-d tree + nearest query                                                               | —                                                                                                                                                                          |
-| `nearestNeighbor(points, query)`                              | Nearest-neighbour search (k-d tree, JS)                                                | —                                                                                                                                                                          |
-| `distanceMatrix(points)`                                      | All-pairs Euclidean distance matrix (via `computePool.distanceMatrix`)                 | parallel only when the worker pool is initialized and n² reaches the `distanceMatrix` entry of `DEFAULT_THRESHOLD_BY_OP` (50 000); otherwise sequential on the main thread |
+| Function                                                      | Description                                                            | Accel                                                                                                                                                                      |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `angle2D(v1, v2)` / `angle3D(v1, v2)`                         | Angle between vectors                                                  | —                                                                                                                                                                          |
+| `cross3D(a, b)` / `dot3D(a, b)`                               | 3D cross / dot product                                                 | —                                                                                                                                                                          |
+| `triangleArea(a, b, c)`                                       | Triangle area                                                          | —                                                                                                                                                                          |
+| `polygonArea(vertices)`                                       | Polygon area (shoelace)                                                | —                                                                                                                                                                          |
+| `polygonPerimeter(vertices)`                                  | Polygon perimeter                                                      | —                                                                                                                                                                          |
+| `area(shape)`                                                 | Area of a shape                                                        | —                                                                                                                                                                          |
+| `centroid(polygon)`                                           | Centroid of a polygon                                                  | —                                                                                                                                                                          |
+| `convexHull(points)`                                          | Convex hull, 2-D/3-D, structured result                                | —                                                                                                                                                                          |
+| `pointInPolygon(point, polygon)`                              | Ray-casting containment test                                           | —                                                                                                                                                                          |
+| `rotateVector2D(v, angle)` / `rotateVector3D(v, axis, angle)` | Vector rotation                                                        | —                                                                                                                                                                          |
+| `reflectVector(v, normal)`                                    | Reflection across a plane                                              | —                                                                                                                                                                          |
+| `projectVector(v, onto)`                                      | Vector projection                                                      | —                                                                                                                                                                          |
+| `distance2D(a, b)` / `distance3D(a, b)` / `distanceND(a, b)`  | Euclidean distance                                                     | —                                                                                                                                                                          |
+| `distancePointToLine2D(point, lineA, lineB)`                  | Point-to-line distance                                                 | —                                                                                                                                                                          |
+| `manhattanDistance(a, b)`                                     | L1 distance                                                            | —                                                                                                                                                                          |
+| `chebyshevDistance(a, b)`                                     | L∞ distance                                                            | —                                                                                                                                                                          |
+| `minkowskiDistance(a, b, p)`                                  | Lp distance                                                            | —                                                                                                                                                                          |
+| `distance(...)`                                               | mathjs-style distance                                                  | —                                                                                                                                                                          |
+| `intersectLines2D(p1, d1, p2, d2)`                            | Line intersection                                                      | —                                                                                                                                                                          |
+| `intersectSegments2D(a1, a2, b1, b2)`                         | Segment intersection                                                   | —                                                                                                                                                                          |
+| `intersect(...)`                                              | mathjs-style intersection                                              | —                                                                                                                                                                          |
+| `coordinateTransform(point, from, to)`                        | Coordinate-system conversion                                           | —                                                                                                                                                                          |
+| `delaunayTriangulation(points)`                               | Delaunay triangulation (JS)                                            | —                                                                                                                                                                          |
+| `voronoiDiagram(points, bounds)`                              | Voronoi diagram inside `bounds`                                        | —                                                                                                                                                                          |
+| `kdTree(points)` / `kdTreeNearest(tree, query)`               | k-d tree + nearest query                                               | —                                                                                                                                                                          |
+| `nearestNeighbor(points, query)`                              | Nearest-neighbour search (k-d tree, JS)                                | —                                                                                                                                                                          |
+| `distanceMatrix(points)`                                      | All-pairs Euclidean distance matrix (via `computePool.distanceMatrix`) | parallel only when the worker pool is initialized and n² reaches the `distanceMatrix` entry of `DEFAULT_THRESHOLD_BY_OP` (50 000); otherwise sequential on the main thread |
 
 ### Geodesy & interpolation
 
@@ -3379,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1437 exports).
+> `@danielsimonjr/mathts-functions` (1448 exports).
 
 ### Functions by category
 
@@ -3793,7 +3806,7 @@ await terminatePool();
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (94):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -3813,6 +3826,7 @@ await terminatePool();
 `circvar` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
+`discrepancy` (statistics)
 `discreteUniformDist` (typed)
 `entropy` (typed)
 `exponentialCDF` (typed)
@@ -3827,6 +3841,7 @@ await terminatePool();
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
 `gevPDF` (statistics)
@@ -3864,6 +3879,7 @@ await terminatePool();
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
@@ -3880,6 +3896,7 @@ await terminatePool();
 `truncatedNormalMean` (statistics)
 `truncatedNormalPDF` (statistics)
 `uniformDist` (typed)
+`updateDiscrepancy` (statistics)
 `vonMisesPDF` (statistics)
 `weibullDist` (typed)
 `wishartSample` (statistics)
@@ -3993,13 +4010,11 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (31):
+**Matrix Construction & Manipulation** (29):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
-`createMesh` (numeric)
-`createSpace` (numeric)
 `diag` (factories)
 `diff` (factories)
 `filter` (factories)
@@ -4332,7 +4347,7 @@ await terminatePool();
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (88):
+**Geometry** (82):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -4350,7 +4365,6 @@ await terminatePool();
 `coordinateTransform` (typed)
 `cross3D` (typed)
 `curvature` (geometry)
-`cyl2xyz` (typed)
 `delaunay` (geometry)
 `delaunayTriangulation` (typed)
 `distance` (factories)
@@ -4384,7 +4398,6 @@ await terminatePool();
 `orient3D` (geometry)
 `pointInPolygon` (typed)
 `pointInTriangle` (geometry)
-`pol2xy` (typed)
 `polygonArea` (typed)
 `polygonClip` (geometry)
 `polygonIsConvex` (geometry)
@@ -4413,14 +4426,10 @@ await terminatePool();
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
-`sph2xyz` (typed)
 `sphericalVoronoi` (geometry)
 `triangleArea` (typed)
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
-`xy2pol` (typed)
-`xyz2cyl` (typed)
-`xyz2sph` (typed)
 
 **Graph Theory** (26):
 `adjacencyMatrix` (typed)
@@ -4617,7 +4626,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (167):
 `codataUncertainty` (support)
 `compile` (support)
 `createAbs` (factories)
@@ -4660,6 +4669,7 @@ await terminatePool();
 `createLog2` (factories)
 `createMax` (factories)
 `createMean` (factories)
+`createMesh` (numeric)
 `createMin` (factories)
 `createMod` (factories)
 `createNorm` (factories)
@@ -4672,6 +4682,7 @@ await terminatePool();
 `createSinh` (factories)
 `createSmaller` (factories)
 `createSmallerEq` (factories)
+`createSpace` (numeric)
 `createSqrt` (factories)
 `createSquare` (factories)
 `createStd` (factories)
@@ -4684,6 +4695,7 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cyl2xyz` (typed)
 `den` (typed)
 `eigSym3` (geometry)
 `floorDivide` (typed)
@@ -4755,6 +4767,7 @@ await terminatePool();
 `NoClosedFormError` (cas)
 `num` (typed)
 `parallelAxis` (geometry)
+`pol2xy` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
@@ -4762,6 +4775,7 @@ await terminatePool();
 `quatRotate` (geometry)
 `rotateTensor` (geometry)
 `solveBoxLcp` (numeric)
+`sph2xyz` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4777,6 +4791,9 @@ await terminatePool();
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`xy2pol` (typed)
+`xyz2cyl` (typed)
+`xyz2sph` (typed)
 
 ### Constants & values (73)
 
@@ -4854,16 +4871,23 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (16)
 
 `ArgumentsError`
 `Chain`
 `FibonacciHeap`
+`Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LatinHypercube`
 `MatrixIndex`
+`MultinomialQMC`
+`MultivariateNormalQMC`
 `Parser`
+`PoissonDisk`
+`QMCEngine`
+`Sobol`
 `Spa`
 
 ### Namespace aggregates (16)

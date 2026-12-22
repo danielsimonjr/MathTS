@@ -10,16 +10,16 @@
  *   same seed gives the same sequence and the process-wide sequence does not move. A frame
  *   whose overlay does not set `randomSeed` draws from the process-wide generator, as every
  *   other key of such an overlay falls back to `DEFAULT_CONFIG`.
- * - `null` seed: one shared generator seeded by `seedrandom` from the environment (not
- *   reproducible).
+ * - `null` seed: one shared generator seeded from environment entropy (not reproducible).
  *
- * A seeded generator is `seedrandom(String(seed))`, the generator mathjs uses, so a native
- * sequence equals the mathjs sequence of a freshly seeded instance.
+ * A seeded generator uses ARC4-drop[256] (`createArc4Rng(String(seed))`), bit-for-bit
+ * identical to `seedrandom@3.0.5` (the generator mathjs uses), so a native sequence equals
+ * the mathjs sequence of a freshly seeded instance.
  *
  * @packageDocumentation
  */
-import seedrandom from 'seedrandom';
 import { DEFAULT_CONFIG } from '@danielsimonjr/mathts-core/internal';
+import { createArc4Rng, createUnseededArc4Rng } from './arc4.js';
 
 /** A uniform generator on [0, 1). */
 export type Rng = () => number;
@@ -32,10 +32,10 @@ let unseeded: Rng | undefined;
 /** A new generator for `seed`; `null` gives the shared unseeded generator. */
 function makeRng(seed: Seed): Rng {
   if (seed === null || seed === undefined) {
-    unseeded ??= seedrandom();
+    unseeded ??= createUnseededArc4Rng();
     return unseeded;
   }
-  return seedrandom(String(seed));
+  return createArc4Rng(String(seed));
 }
 
 /** The seed the process-wide generator was last synchronised to, from the config. */

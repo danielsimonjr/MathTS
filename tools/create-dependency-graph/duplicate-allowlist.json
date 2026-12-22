@@ -864,6 +864,14 @@
       "names": ["ParseOptions"],
       "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parsing/parse.ts"],
       "reason": "Two native option bags share the spelling and must stay split. core/src/types/unit/unit-types.ts is Unit.parse ({ allowNoUnits?, affine? }) and stays on @danielsimonjr/mathts-core/internal. expression/src/parsing/parse.ts is { nodes?: Record<string, NodeConstructor> }, which is the mathjs 15.3.0 public ParseOptions (types/index.d.ts types that field as MathNode instances; the parser stores constructors). Compat publishes the expression bag. Merging them would type Unit.parse options as node constructors."
+    },
+    {
+      "names": ["scale"],
+      "filesGlob": [
+        "matrix/src/types/dense/arithmetic.ts",
+        "statistics/src/distribution-functions/qmc-discrepancy.ts"
+      ],
+      "reason": "#1690: Unrelated homonyms in distinct domains — matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
     }
   ]
 }
