@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1458 exports).
 
 ### Functions by category
 
@@ -1265,28 +1265,55 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (29):
+**Matrix Construction & Manipulation** (58):
 `apply` (factories)
+`arange` (typed)
+`array` (typed)
+`asarray` (typed)
+`asarrayChkfinite` (typed)
+`ascontiguousarray` (typed)
+`block` (typed)
 `column` (factories)
 `concat` (factories)
+`copy` (typed)
+`copyArray` (typed)
 `count` (factories)
 `diag` (factories)
+`diagflat` (typed)
+`diagMatrix` (typed)
 `diff` (factories)
+`empty` (typed)
+`emptyLike` (typed)
+`eye` (typed)
 `filter` (factories)
 `flatten` (factories)
 `forEach` (factories)
+`freqspace` (typed)
+`fromfunction` (typed)
+`full` (typed)
+`fullLike` (typed)
+`geomspace` (typed)
 `getMatrixDataType` (factories)
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
+`indices` (typed)
+`linspace` (typed)
+`logpts` (typed)
+`logspace` (typed)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
+`meshgrid` (typed)
+`ndgrid` (typed)
 `ones` (factories)
+`onesLike` (typed)
 `partitionSelect` (factories)
 `range` (factories)
+`repelem` (typed)
+`repmat` (typed)
 `reshape` (factories)
 `resize` (factories)
 `row` (factories)
@@ -1294,7 +1321,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sort` (factories)
 `squeeze` (factories)
 `subset` (factories)
+`tri` (typed)
 `zeros` (factories)
+`zerosLike` (typed)
 
 **Algebra** (50):
 `apart` (typed)

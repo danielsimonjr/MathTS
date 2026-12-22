@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1429** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1458** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -2216,35 +2216,63 @@
 
       ## Matrix Construction & Manipulation
 
-      | Function                                         | Description                                         |
-      | ------------------------------------------------ | --------------------------------------------------- |
-      | `identity(n)`                                    | Identity matrix                                     |
-      | `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                 |
-      | `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction |
-      | `range(start, end[, step[, includeEnd]])`        | Numeric range                                       |
-      | `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                           |
-      | `matrixFromFunction(size, fn)`                   | Build matrix from a generator                       |
-      | `concat(...)`                                    | Concatenate matrices                                |
-      | `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize             |
-      | `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                       |
-      | `subset(A, index[, replacement])`                | Get/set a submatrix                                 |
-      | `size(A)` / `count(A)`                           | Dimensions / element count                          |
-      | `column(A, i)` / `row(A, i)`                     | Extract a column / row                              |
-      | `diff(A[, axis])`                                | Discrete differences                                |
-      | `sort(A[, compare])`                             | Sort a one-dimensional collection                   |
-      | `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning  |
-      | `map` / `forEach` / `filter`                     | Functional iteration                                |
-      | `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                  |
-      | `getMatrixDataType(A)`                           | Detect element data type                            |
-      | `indexFn(...ranges)`                             | Construct an `Index` object                         |
+      | Function                                         | Description                                          |
+      | ------------------------------------------------ | ---------------------------------------------------- |
+      | `identity(n)`                                    | Identity matrix                                      |
+      | `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                  |
+      | `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction  |
+      | `range(start, end[, step[, includeEnd]])`        | Numeric range                                        |
+      | `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                            |
+      | `matrixFromFunction(size, fn)`                   | Build matrix from a generator                        |
+      | `concat(...)`                                    | Concatenate matrices                                 |
+      | `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize              |
+      | `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                        |
+      | `subset(A, index[, replacement])`                | Get/set a submatrix                                  |
+      | `size(A)` / `count(A)`                           | Dimensions / element count                           |
+      | `column(A, i)` / `row(A, i)`                     | Extract a column / row                               |
+      | `diff(A[, axis])`                                | Discrete differences                                 |
+      | `sort(A[, compare])`                             | Sort a one-dimensional collection                    |
+      | `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning   |
+      | `map` / `forEach` / `filter`                     | Functional iteration                                 |
+      | `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                   |
+      | `getMatrixDataType(A)`                           | Detect element data type                             |
+      | `indexFn(...ranges)`                             | Construct an `Index` object                          |
+      | `linspace(start, stop[, num[, opts]])`           | Evenly spaced samples (`endpoint`, `retstep`)        |
+      | `logspace(start, stop[, num[, opts]])`           | Logarithmically spaced powers (`base`, `endpoint`)   |
+      | `geomspace(start, stop[, num[, opts]])`          | Geometrically spaced samples (positive or negative)  |
+      | `arange(start[, stop[, step]])`                  | Half-open numeric range `[start, stop)` (NumPy)      |
+      | `logpts(start, stop[, n])`                       | Mathcad-style positive logarithmic endpoint spacing  |
+      | `freqspace(n[, flag])`                           | MATLAB 1-D (`'whole'`) / 2-D (`'meshgrid'`) freqs    |
+      | `meshgrid(...vectors[, opts])` / `ndgrid(...)`   | N-D coordinate grids (`'xy'` / `'ij'`, dense/sparse) |
+      | `indices(dimensions[, opts])`                    | N-D coordinate index arrays (dense or sparse)        |
+      | `fromfunction(fn, shape)`                        | Evaluate `fn(...coords)` over a shape grid (NumPy)   |
+      | `full(shape, value)` / `empty(shape)`            | Constant-filled / zero-filled shaped nested arrays   |
+      | `fullLike(a, value)` / `onesLike(a)`             | Constant / ones arrays matching the shape of `a`     |
+      | `zerosLike(a)` / `emptyLike(a)`                  | Zero-filled arrays matching the shape of `a`         |
+      | `eye(n[, m[, k]])` / `tri(n[, m[, k]])`          | Offset identity and lower-triangular `n × m` arrays  |
+      | `diagflat(v[, k])` / `diagMatrix(v[, k])`        | Square `(n + \|k\|)` diagonal builders / extraction  |
+      | `repmat(a, ...reps)` / `repelem(a, ...counts)`   | MATLAB array tiling and elementwise repetition       |
+      | `block(arrays)`                                  | Assemble nested arrays of blocks (`numpy.block`)     |
+      | `array(a[, opts])` / `asarray(a[, opts])`        | Plain JS array coercion (copy vs. zero-copy view)    |
+      | `asarrayChkfinite(a)`                            | Plain numeric array coercion rejecting NaN / ±Inf    |
+      | `ascontiguousarray(a)`                           | Contiguous row-major `Float64Array` view or copy     |
+      | `copyArray(a)` / `copy(a)`                       | Deep copy of nested arrays and TypedArrays           |
 
       ### Details
 
       - `reshape` requires the new shape to contain exactly the same number of
         elements; `resize` may pad with a fill value or truncate.
-      - `range` excludes the end point by default and accepts a non-unit `step`.
-      - `diag` is overloaded: given a vector it builds a diagonal matrix, given a
-        matrix it extracts the diagonal.
+      - `range` excludes the end point by default and accepts a non-unit `step`;
+        `arange` provides NumPy `[start, stop)` semantics without altering mathjs `range`.
+      - `diag` is overloaded with mathjs shapes (`n × (n + |k|)` for vectors);
+        `diagMatrix` and `diagflat` follow NumPy's square `(n + |k|) × (n + |k|)` shape.
+      - `eye(n, m, k)` adds diagonal offset support alongside mathjs `identity`.
+      - `empty` and `emptyLike` deterministically return zero-filled numeric arrays because
+        JavaScript does not expose uninitialized memory.
+      - NumPy dtype-casting and storage-order rows (`astype`, `asfortranarray`, `asanyarray`)
+        are intentionally omitted from `@danielsimonjr/mathts-functions`: `Tensor` dtype support
+        is tracked separately (`#1707`), MathTS uses row-major storage only, and plain arrays
+        have no ndarray subclass passthrough concept.
       - `subset` reads a submatrix, or — when a `replacement` argument is supplied —
         returns a copy with that region written; index it with an `Index` object
         built by `indexFn`.
@@ -3899,7 +3927,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1429 exports).
+      > `@danielsimonjr/mathts-functions` (1458 exports).
 
       ### Functions by category
 
@@ -4513,28 +4541,55 @@
       `usolveAll` (factories)
       `vander` (numeric)
 
-      **Matrix Construction & Manipulation** (29):
+      **Matrix Construction & Manipulation** (58):
       `apply` (factories)
+      `arange` (typed)
+      `array` (typed)
+      `asarray` (typed)
+      `asarrayChkfinite` (typed)
+      `ascontiguousarray` (typed)
+      `block` (typed)
       `column` (factories)
       `concat` (factories)
+      `copy` (typed)
+      `copyArray` (typed)
       `count` (factories)
       `diag` (factories)
+      `diagflat` (typed)
+      `diagMatrix` (typed)
       `diff` (factories)
+      `empty` (typed)
+      `emptyLike` (typed)
+      `eye` (typed)
       `filter` (factories)
       `flatten` (factories)
       `forEach` (factories)
+      `freqspace` (typed)
+      `fromfunction` (typed)
+      `full` (typed)
+      `fullLike` (typed)
+      `geomspace` (typed)
       `getMatrixDataType` (factories)
       `identity` (factories)
       `index` (factories)
       `indexFn` (factories)
+      `indices` (typed)
+      `linspace` (typed)
+      `logpts` (typed)
+      `logspace` (typed)
       `map` (factories)
       `mapSlices` (factories)
       `matrixFromColumns` (factories)
       `matrixFromFunction` (factories)
       `matrixFromRows` (factories)
+      `meshgrid` (typed)
+      `ndgrid` (typed)
       `ones` (factories)
+      `onesLike` (typed)
       `partitionSelect` (factories)
       `range` (factories)
+      `repelem` (typed)
+      `repmat` (typed)
       `reshape` (factories)
       `resize` (factories)
       `row` (factories)
@@ -4542,7 +4597,9 @@
       `sort` (factories)
       `squeeze` (factories)
       `subset` (factories)
+      `tri` (typed)
       `zeros` (factories)
+      `zerosLike` (typed)
 
       **Algebra** (50):
       `apart` (typed)

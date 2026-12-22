@@ -300,7 +300,7 @@
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2621440
+      "maxBytes": 2686976
     }
   ]
 }

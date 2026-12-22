@@ -347,3 +347,6 @@ export {
 } from './expression-adapters/sample-reductions.js';
 export { gradient } from './expression-adapters/sample-gradient.js';
 export { hessian, numericJacobian } from './expression-adapters/numeric-derivatives.js';
+
+// Array creation, coordinate grids, shaped fills, matrix builders, and coercion (#1604).
+export * from './array-creation/index.js';
