@@ -79,3 +79,193 @@ export {
 } from './polygons-predicates/curves.js';
 
 export * from './shapes.js';
+
+export type {
+  BallRegion,
+  BoundaryMeshRegion,
+  CSGOperation,
+  CSGRegionObject,
+  CSGTreeNode,
+  CircleRegion,
+  LinearFractionalTransformObject,
+  MeshCells,
+  MeshRegion,
+  PolygonRegion,
+  PolyhedronRegion,
+  Region,
+  RegionKind,
+  SphereRegion,
+  TriangleRegion,
+} from './regions/region-types.js';
+
+export {
+  affineHalfSpace,
+  affineSpace,
+  annulus,
+  boundaryMeshRegionQ,
+  boundedRegionQ,
+  canonicalizeRegion,
+  cone,
+  conicHullRegion,
+  constantRegionQ,
+  convexRegionQ,
+  csgRegion,
+  csgRegionQ,
+  csgRegionTree,
+  cuboid,
+  cylinder,
+  diskSegment,
+  ellipsoid,
+  emptyRegion,
+  filledTorus,
+  fullRegion,
+  halfPlane,
+  hyperplane,
+  infinitePlane,
+  inverseTransformedRegion,
+} from './regions/region-primitives.js';
+export type {
+  AffineHalfSpaceRegion,
+  AffineSpaceRegion,
+  AnnulusRegion,
+  ConeRegion,
+  ConicHullRegionObject,
+  CuboidRegion,
+  CylinderRegion,
+  DiskSegmentRegion,
+  EllipsoidRegion,
+  EmptyRegionObject,
+  FilledTorusRegion,
+  FullRegionObject,
+  HalfPlaneRegion,
+  HyperplaneRegion,
+  InfinitePlaneRegion,
+  InverseTransformedRegionObject,
+} from './regions/region-primitives.js';
+
+export {
+  aasTriangle,
+  asaTriangle,
+  canonicalizePolygon,
+  circleThrough,
+  circumscribedBall,
+  circumsphere,
+  collinearPoints,
+  coplanarPoints,
+  crossingCount,
+  crossingPolygon,
+  eulerAngles,
+  innerPolygon,
+  inscribedBall,
+  insphere,
+} from './regions/triangles-spheres-predicates.js';
+export type {
+  CrossingCountOptions,
+  EulerOrderSpec,
+} from './regions/triangles-spheres-predicates.js';
+
+export {
+  adjacentMeshCells,
+  arrayMesh,
+  augmentedPolyhedron,
+  beveledPolyhedron,
+  boundaryDiscretizeRegion,
+  boundaryMesh,
+  canonicalizePolyhedron,
+  concaveHullMesh,
+  connectedMeshComponents,
+  convexPolyhedronQ,
+  dimensionalMeshComponents,
+  discretizeRegion,
+  dualPolyhedron,
+  eulerCharacteristic,
+  findMeshDefects,
+  gradientFittedMesh,
+  innerPolyhedron,
+} from './regions/meshes-polyhedra.js';
+export type {
+  AdjacentMeshCellsOptions,
+  DiscretizeOptions,
+  DualPolyhedronOptions,
+  GradientFittedMeshOptions,
+  MeshCellSpec,
+  MeshDefectsResult,
+} from './regions/meshes-polyhedra.js';
+
+export { cantorMesh, findCurvePath, hilbertCurve, kochCurve } from './regions/fractals-curves.js';
+export type { FindCurvePathOptions } from './regions/fractals-curves.js';
+
+export {
+  binaryDistance,
+  canonicalWarpingDistance,
+  damerauLevenshteinDistance,
+  diceDissimilarity,
+  distanceTransform,
+  featureDistance,
+  geodesicClosing,
+  geodesicDilation,
+  geodesicErosion,
+  geodesicOpening,
+  geometricMeanFilter,
+  jaccardDissimilarity,
+} from './regions/distances-morphology.js';
+export type {
+  CanonicalWarpingOptions,
+  DistanceTransformMetric,
+  FeatureDistanceOptions,
+  GeodesicMorphologyOptions,
+} from './regions/distances-morphology.js';
+
+export {
+  astroAngularSeparation,
+  astroPosition,
+  geoBoundingBox,
+  geoBounds,
+  geoDestination,
+  geoDirection,
+  geoDisplacement,
+  geoPosition,
+  latitude,
+  latitudeLongitude,
+  longitude,
+} from './regions/geodesy-astro.js';
+export type {
+  AstroFrame,
+  AstroPositionObject,
+  AstroPositionOptions,
+  AstroSeparationOptions,
+  GeoBoundingBoxResult,
+  GeoDisplacementObject,
+  GeoModel,
+  GeoOptions,
+  GeoPositionInput,
+  GeoPositionObject,
+} from './regions/geodesy-astro.js';
+
+export {
+  annotation,
+  geometricAssertion,
+  geometricSolveValues,
+  geometricStep,
+  geometricTest,
+  geometricTransformation,
+  inverseFunction,
+  linearFractionalTransform,
+} from './regions/scene-transforms.js';
+export type {
+  AffineTransformSpec,
+  AnnotationObject,
+  GeometricAssertionObject,
+  GeometricAssertionOptions,
+  GeometricConstructionSpec,
+  GeometricPropertyName,
+  GeometricSceneState,
+  GeometricSolveOptions,
+  GeometricSolveScene,
+  GeometricStepObject,
+  GeometricTransformInput,
+  InverseFunctionOptions,
+  InvertibleTransformSpec,
+  LinearFractionalBlocks,
+  TransformedRegionObject,
+} from './regions/scene-transforms.js';

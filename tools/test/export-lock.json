@@ -5286,7 +5286,25 @@
       "AdfullerResult": {
         "kind": "type"
       },
+      "AdjacentMeshCellsOptions": {
+        "kind": "type"
+      },
+      "AffineHalfSpaceRegion": {
+        "kind": "type"
+      },
+      "AffineSpaceRegion": {
+        "kind": "type"
+      },
+      "AffineTransformSpec": {
+        "kind": "type"
+      },
       "AlphaShapeResult": {
+        "kind": "type"
+      },
+      "AnnotationObject": {
+        "kind": "type"
+      },
+      "AnnulusRegion": {
         "kind": "type"
       },
       "Anova2Effect": {
@@ -5322,6 +5340,18 @@
       "AsinhCallable": {
         "kind": "type"
       },
+      "AstroFrame": {
+        "kind": "type"
+      },
+      "AstroPositionObject": {
+        "kind": "type"
+      },
+      "AstroPositionOptions": {
+        "kind": "type"
+      },
+      "AstroSeparationOptions": {
+        "kind": "type"
+      },
       "Atan2dCallable": {
         "kind": "type"
       },
@@ -5335,6 +5365,9 @@
         "kind": "type"
       },
       "BSplineTuple": {
+        "kind": "type"
+      },
+      "BallRegion": {
         "kind": "type"
       },
       "BellmanFordResult": {
@@ -5373,6 +5406,9 @@
       "BoundaryDatum": {
         "kind": "type"
       },
+      "BoundaryMeshRegion": {
+        "kind": "type"
+      },
       "BoxLcpOptions": {
         "kind": "type"
       },
@@ -5390,6 +5426,18 @@
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "CSGOperation": {
+        "kind": "type"
+      },
+      "CSGRegionObject": {
+        "kind": "type"
+      },
+      "CSGTreeNode": {
+        "kind": "type"
+      },
+      "CanonicalWarpingOptions": {
+        "kind": "type"
       },
       "Cartesian2DCoordinates": {
         "kind": "type"
@@ -5436,6 +5484,9 @@
       "ChopInput": {
         "kind": "type"
       },
+      "CircleRegion": {
+        "kind": "type"
+      },
       "CircularOptions": {
         "kind": "type"
       },
@@ -5460,7 +5511,13 @@
       "ComplexValue": {
         "kind": "type"
       },
+      "ConeRegion": {
+        "kind": "type"
+      },
       "ConfidenceInterval": {
+        "kind": "type"
+      },
+      "ConicHullRegionObject": {
         "kind": "type"
       },
       "ConnectedComponentsOptions": {
@@ -5529,6 +5586,9 @@
       "CreateSpaceOptions": {
         "kind": "type"
       },
+      "CrossingCountOptions": {
+        "kind": "type"
+      },
       "CscCallable": {
         "kind": "type"
       },
@@ -5540,6 +5600,12 @@
       },
       "CsrMatrix": {
         "kind": "function"
+      },
+      "CuboidRegion": {
+        "kind": "type"
+      },
+      "CylinderRegion": {
+        "kind": "type"
       },
       "CylindricalCoordinates": {
         "kind": "type"
@@ -5616,6 +5682,15 @@
       "DiscretizeMethod": {
         "kind": "type"
       },
+      "DiscretizeOptions": {
+        "kind": "type"
+      },
+      "DiskSegmentRegion": {
+        "kind": "type"
+      },
+      "DistanceTransformMetric": {
+        "kind": "type"
+      },
       "Distribution": {
         "kind": "type"
       },
@@ -5635,6 +5710,9 @@
         "kind": "type"
       },
       "DualFn": {
+        "kind": "type"
+      },
+      "DualPolyhedronOptions": {
         "kind": "type"
       },
       "EARTH_RADIUS_KM": {
@@ -5673,16 +5751,25 @@
       "ElementwiseLeaf": {
         "kind": "type"
       },
+      "EllipsoidRegion": {
+        "kind": "type"
+      },
       "EmdOptions": {
         "kind": "type"
       },
       "EmdResult": {
         "kind": "type"
       },
+      "EmptyRegionObject": {
+        "kind": "type"
+      },
       "EquilibrateResult": {
         "kind": "type"
       },
       "EtreeMode": {
+        "kind": "type"
+      },
+      "EulerOrderSpec": {
         "kind": "type"
       },
       "EvaluateCallable": {
@@ -5706,6 +5793,9 @@
       "FTestResult": {
         "kind": "type"
       },
+      "FeatureDistanceOptions": {
+        "kind": "type"
+      },
       "Fft1DOptions": {
         "kind": "type"
       },
@@ -5717,6 +5807,12 @@
       },
       "FibonacciHeap": {
         "kind": "function"
+      },
+      "FilledTorusRegion": {
+        "kind": "type"
+      },
+      "FindCurvePathOptions": {
+        "kind": "type"
       },
       "FindPeaksOptions": {
         "kind": "type"
@@ -5776,6 +5872,9 @@
         "kind": "type"
       },
       "FsstResult": {
+        "kind": "type"
+      },
+      "FullRegionObject": {
         "kind": "type"
       },
       "FunctionSingularitiesOptions": {
@@ -5859,6 +5958,36 @@
       "GcrotmkOptions": {
         "kind": "type"
       },
+      "GeoBoundingBoxResult": {
+        "kind": "type"
+      },
+      "GeoDisplacementObject": {
+        "kind": "type"
+      },
+      "GeoModel": {
+        "kind": "type"
+      },
+      "GeoOptions": {
+        "kind": "type"
+      },
+      "GeoPositionInput": {
+        "kind": "type"
+      },
+      "GeoPositionObject": {
+        "kind": "type"
+      },
+      "GeodesicMorphologyOptions": {
+        "kind": "type"
+      },
+      "GeometricAssertionObject": {
+        "kind": "type"
+      },
+      "GeometricAssertionOptions": {
+        "kind": "type"
+      },
+      "GeometricConstructionSpec": {
+        "kind": "type"
+      },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
       },
@@ -5866,6 +5995,24 @@
         "kind": "type"
       },
       "GeometricDiscrepancyOptions": {
+        "kind": "type"
+      },
+      "GeometricPropertyName": {
+        "kind": "type"
+      },
+      "GeometricSceneState": {
+        "kind": "type"
+      },
+      "GeometricSolveOptions": {
+        "kind": "type"
+      },
+      "GeometricSolveScene": {
+        "kind": "type"
+      },
+      "GeometricStepObject": {
+        "kind": "type"
+      },
+      "GeometricTransformInput": {
         "kind": "type"
       },
       "GeomspaceOptions": {
@@ -5907,6 +6054,12 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "GradientFittedMeshOptions": {
+        "kind": "type"
+      },
+      "HalfPlaneRegion": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -5943,6 +6096,9 @@
       "HungarianResult": {
         "kind": "type"
       },
+      "HyperplaneRegion": {
+        "kind": "type"
+      },
       "ImmutableDenseMatrix": {
         "kind": "function"
       },
@@ -5955,6 +6111,9 @@
       "IndicesOptions": {
         "kind": "type"
       },
+      "InfinitePlaneRegion": {
+        "kind": "type"
+      },
       "Interval": {
         "kind": "function"
       },
@@ -5964,7 +6123,16 @@
       "IntervalLike": {
         "kind": "type"
       },
+      "InverseFunctionOptions": {
+        "kind": "type"
+      },
       "InverseRealTrigCallable": {
+        "kind": "type"
+      },
+      "InverseTransformedRegionObject": {
+        "kind": "type"
+      },
+      "InvertibleTransformSpec": {
         "kind": "type"
       },
       "IsSptriangularResult": {
@@ -6052,6 +6220,12 @@
         "kind": "type"
       },
       "LinRegressResult": {
+        "kind": "type"
+      },
+      "LinearFractionalBlocks": {
+        "kind": "type"
+      },
+      "LinearFractionalTransformObject": {
         "kind": "type"
       },
       "LinearOperator": {
@@ -6189,10 +6363,22 @@
       "MeshCallbackReturn": {
         "kind": "type"
       },
+      "MeshCellSpec": {
+        "kind": "type"
+      },
+      "MeshCells": {
+        "kind": "type"
+      },
+      "MeshDefectsResult": {
+        "kind": "type"
+      },
       "MeshFunction": {
         "kind": "type"
       },
       "MeshFunctionTuple": {
+        "kind": "type"
+      },
+      "MeshRegion": {
         "kind": "type"
       },
       "MeshResult": {
@@ -6411,6 +6597,12 @@
       "PolarResult": {
         "kind": "type"
       },
+      "PolygonRegion": {
+        "kind": "type"
+      },
+      "PolyhedronRegion": {
+        "kind": "type"
+      },
       "PolynomialDegreeError": {
         "kind": "function"
       },
@@ -6589,6 +6781,12 @@
         "kind": "type"
       },
       "RealVariantCallable": {
+        "kind": "type"
+      },
+      "Region": {
+        "kind": "type"
+      },
+      "RegionKind": {
         "kind": "type"
       },
       "RegularizedRegressionResult": {
@@ -6792,6 +6990,9 @@
       "SpbandwidthResult": {
         "kind": "type"
       },
+      "SphereRegion": {
+        "kind": "type"
+      },
       "SphericalCoordinates": {
         "kind": "type"
       },
@@ -6879,6 +7080,12 @@
       "TransferFunction": {
         "kind": "type"
       },
+      "TransformedRegionObject": {
+        "kind": "type"
+      },
+      "TriangleRegion": {
+        "kind": "type"
+      },
       "TrigMatrix": {
         "kind": "type"
       },
@@ -6957,6 +7164,9 @@
       "Zpk2tfFunction": {
         "kind": "type"
       },
+      "aasTriangle": {
+        "kind": "function"
+      },
       "abs": {
         "kind": "function"
       },
@@ -7008,6 +7218,15 @@
       "adjacencyMatrix": {
         "kind": "function"
       },
+      "adjacentMeshCells": {
+        "kind": "function"
+      },
+      "affineHalfSpace": {
+        "kind": "function"
+      },
+      "affineSpace": {
+        "kind": "function"
+      },
       "airyAi": {
         "kind": "function"
       },
@@ -7027,6 +7246,12 @@
         "kind": "function"
       },
       "angle3D": {
+        "kind": "function"
+      },
+      "annotation": {
+        "kind": "function"
+      },
+      "annulus": {
         "kind": "function"
       },
       "anova": {
@@ -7054,6 +7279,12 @@
         "kind": "function"
       },
       "array": {
+        "kind": "function"
+      },
+      "arrayMesh": {
+        "kind": "function"
+      },
+      "asaTriangle": {
         "kind": "function"
       },
       "asarray": {
@@ -7092,6 +7323,12 @@
       "astar": {
         "kind": "function"
       },
+      "astroAngularSeparation": {
+        "kind": "function"
+      },
+      "astroPosition": {
+        "kind": "function"
+      },
       "asymptotic": {
         "kind": "function"
       },
@@ -7112,6 +7349,9 @@
       },
       "atomicMass": {
         "kind": "object"
+      },
+      "augmentedPolyhedron": {
+        "kind": "function"
       },
       "autoCorrelation": {
         "kind": "function"
@@ -7197,6 +7437,9 @@
       "betweennessCentrality": {
         "kind": "function"
       },
+      "beveledPolyhedron": {
+        "kind": "function"
+      },
       "bezierCurve": {
         "kind": "function"
       },
@@ -7228,6 +7471,9 @@
         "kind": "function"
       },
       "bin": {
+        "kind": "function"
+      },
+      "binaryDistance": {
         "kind": "function"
       },
       "binomialDist": {
@@ -7284,6 +7530,18 @@
       "bootstrapCI": {
         "kind": "function"
       },
+      "boundaryDiscretizeRegion": {
+        "kind": "function"
+      },
+      "boundaryMesh": {
+        "kind": "function"
+      },
+      "boundaryMeshRegionQ": {
+        "kind": "function"
+      },
+      "boundedRegionQ": {
+        "kind": "function"
+      },
       "boundingBox": {
         "kind": "function"
       },
@@ -7303,6 +7561,21 @@
         "kind": "function"
       },
       "cancel": {
+        "kind": "function"
+      },
+      "canonicalWarpingDistance": {
+        "kind": "function"
+      },
+      "canonicalizePolygon": {
+        "kind": "function"
+      },
+      "canonicalizePolyhedron": {
+        "kind": "function"
+      },
+      "canonicalizeRegion": {
+        "kind": "function"
+      },
+      "cantorMesh": {
         "kind": "function"
       },
       "care": {
@@ -7446,6 +7719,9 @@
       "chop": {
         "kind": "function"
       },
+      "circleThrough": {
+        "kind": "function"
+      },
       "circmean": {
         "kind": "function"
       },
@@ -7453,6 +7729,12 @@
         "kind": "function"
       },
       "circulant": {
+        "kind": "function"
+      },
+      "circumscribedBall": {
+        "kind": "function"
+      },
+      "circumsphere": {
         "kind": "function"
       },
       "circvar": {
@@ -7507,6 +7789,9 @@
         "kind": "function"
       },
       "collect": {
+        "kind": "function"
+      },
+      "collinearPoints": {
         "kind": "function"
       },
       "colperm": {
@@ -7578,19 +7863,34 @@
       "concat": {
         "kind": "function"
       },
+      "concaveHullMesh": {
+        "kind": "function"
+      },
       "cond": {
         "kind": "function"
       },
       "conductanceQuantum": {
         "kind": "object"
       },
+      "cone": {
+        "kind": "function"
+      },
       "config": {
+        "kind": "function"
+      },
+      "conicHullRegion": {
         "kind": "function"
       },
       "conj": {
         "kind": "function"
       },
       "connectedComponents": {
+        "kind": "function"
+      },
+      "connectedMeshComponents": {
+        "kind": "function"
+      },
+      "constantRegionQ": {
         "kind": "function"
       },
       "cont2discrete": {
@@ -7611,6 +7911,12 @@
       "convexHull3D": {
         "kind": "function"
       },
+      "convexPolyhedronQ": {
+        "kind": "function"
+      },
+      "convexRegionQ": {
+        "kind": "function"
+      },
       "convmtx": {
         "kind": "function"
       },
@@ -7621,6 +7927,9 @@
         "kind": "function"
       },
       "coordinateTransform": {
+        "kind": "function"
+      },
+      "coplanarPoints": {
         "kind": "function"
       },
       "copy": {
@@ -7908,6 +8217,12 @@
       "crossCorrelation": {
         "kind": "function"
       },
+      "crossingCount": {
+        "kind": "function"
+      },
+      "crossingPolygon": {
+        "kind": "function"
+      },
       "crossoverSubtrees": {
         "kind": "function"
       },
@@ -7944,6 +8259,15 @@
       "csd": {
         "kind": "function"
       },
+      "csgRegion": {
+        "kind": "function"
+      },
+      "csgRegionQ": {
+        "kind": "function"
+      },
+      "csgRegionTree": {
+        "kind": "function"
+      },
       "cspline": {
         "kind": "function"
       },
@@ -7954,6 +8278,9 @@
         "kind": "function"
       },
       "cubicSpline": {
+        "kind": "function"
+      },
+      "cuboid": {
         "kind": "function"
       },
       "cummax": {
@@ -7986,7 +8313,13 @@
       "cyl2xyz": {
         "kind": "function"
       },
+      "cylinder": {
+        "kind": "function"
+      },
       "dagostinoTest": {
+        "kind": "function"
+      },
+      "damerauLevenshteinDistance": {
         "kind": "function"
       },
       "dare": {
@@ -8079,6 +8412,9 @@
       "diags": {
         "kind": "function"
       },
+      "diceDissimilarity": {
+        "kind": "function"
+      },
       "diff": {
         "kind": "function"
       },
@@ -8101,6 +8437,9 @@
         "kind": "function"
       },
       "digits": {
+        "kind": "function"
+      },
+      "dimensionalMeshComponents": {
         "kind": "function"
       },
       "directionalDerivative": {
@@ -8127,7 +8466,13 @@
       "discreteUniformDist": {
         "kind": "function"
       },
+      "discretizeRegion": {
+        "kind": "function"
+      },
       "discriminant": {
+        "kind": "function"
+      },
+      "diskSegment": {
         "kind": "function"
       },
       "dissect": {
@@ -8149,6 +8494,9 @@
         "kind": "function"
       },
       "distancePointToLine2D": {
+        "kind": "function"
+      },
+      "distanceTransform": {
         "kind": "function"
       },
       "divergence": {
@@ -8203,6 +8551,9 @@
         "kind": "function"
       },
       "dtw": {
+        "kind": "function"
+      },
+      "dualPolyhedron": {
         "kind": "function"
       },
       "durbinWatson": {
@@ -8265,6 +8616,9 @@
       "ellip": {
         "kind": "function"
       },
+      "ellipsoid": {
+        "kind": "function"
+      },
       "ellipticE": {
         "kind": "function"
       },
@@ -8287,6 +8641,9 @@
         "kind": "function"
       },
       "emptyLike": {
+        "kind": "function"
+      },
+      "emptyRegion": {
         "kind": "function"
       },
       "enableGpu": {
@@ -8335,6 +8692,12 @@
         "kind": "function"
       },
       "etree": {
+        "kind": "function"
+      },
+      "eulerAngles": {
+        "kind": "function"
+      },
+      "eulerCharacteristic": {
         "kind": "function"
       },
       "eulerNumbers": {
@@ -8439,6 +8802,9 @@
       "fareySequence": {
         "kind": "function"
       },
+      "featureDistance": {
+        "kind": "function"
+      },
       "fermiCoupling": {
         "kind": "object"
       },
@@ -8484,6 +8850,9 @@
       "fiedlerMatrix": {
         "kind": "function"
       },
+      "filledTorus": {
+        "kind": "function"
+      },
       "filter": {
         "kind": "function"
       },
@@ -8491,6 +8860,12 @@
         "kind": "function"
       },
       "filtfilt": {
+        "kind": "function"
+      },
+      "findCurvePath": {
+        "kind": "function"
+      },
+      "findMeshDefects": {
         "kind": "function"
       },
       "findPeaks": {
@@ -8628,6 +9003,9 @@
       "fullLike": {
         "kind": "function"
       },
+      "fullRegion": {
+        "kind": "function"
+      },
       "fullSimplify": {
         "kind": "function"
       },
@@ -8718,10 +9096,58 @@
       "generalizedEig": {
         "kind": "function"
       },
+      "geoBoundingBox": {
+        "kind": "function"
+      },
+      "geoBounds": {
+        "kind": "function"
+      },
+      "geoDestination": {
+        "kind": "function"
+      },
+      "geoDirection": {
+        "kind": "function"
+      },
+      "geoDisplacement": {
+        "kind": "function"
+      },
+      "geoPosition": {
+        "kind": "function"
+      },
+      "geodesicClosing": {
+        "kind": "function"
+      },
+      "geodesicDilation": {
+        "kind": "function"
+      },
+      "geodesicErosion": {
+        "kind": "function"
+      },
+      "geodesicOpening": {
+        "kind": "function"
+      },
+      "geometricAssertion": {
+        "kind": "function"
+      },
       "geometricDiscrepancy": {
         "kind": "function"
       },
+      "geometricMeanFilter": {
+        "kind": "function"
+      },
       "geometricPMF": {
+        "kind": "function"
+      },
+      "geometricSolveValues": {
+        "kind": "function"
+      },
+      "geometricStep": {
+        "kind": "function"
+      },
+      "geometricTest": {
+        "kind": "function"
+      },
+      "geometricTransformation": {
         "kind": "function"
       },
       "geomspace": {
@@ -8787,6 +9213,9 @@
       "gradientDescent": {
         "kind": "function"
       },
+      "gradientFittedMesh": {
+        "kind": "function"
+      },
       "gradientSymbolic": {
         "kind": "function"
       },
@@ -8827,6 +9256,9 @@
         "kind": "function"
       },
       "hadamardMatrix": {
+        "kind": "function"
+      },
+      "halfPlane": {
         "kind": "function"
       },
       "halfspaceIntersection": {
@@ -8907,6 +9339,9 @@
       "highpassFilter": {
         "kind": "function"
       },
+      "hilbertCurve": {
+        "kind": "function"
+      },
       "hilbertMatrix": {
         "kind": "function"
       },
@@ -8938,6 +9373,9 @@
         "kind": "function"
       },
       "hypergeometricDist": {
+        "kind": "function"
+      },
+      "hyperplane": {
         "kind": "function"
       },
       "hypot": {
@@ -9045,6 +9483,9 @@
       "inferScalarDimension": {
         "kind": "function"
       },
+      "infinitePlane": {
+        "kind": "function"
+      },
       "initializePool": {
         "kind": "function"
       },
@@ -9054,7 +9495,19 @@
       "initializeStatistics": {
         "kind": "function"
       },
+      "innerPolygon": {
+        "kind": "function"
+      },
+      "innerPolyhedron": {
+        "kind": "function"
+      },
+      "inscribedBall": {
+        "kind": "function"
+      },
       "insertNode": {
+        "kind": "function"
+      },
+      "insphere": {
         "kind": "function"
       },
       "integerDigits": {
@@ -9114,6 +9567,9 @@
       "inverseConductanceQuantum": {
         "kind": "object"
       },
+      "inverseFunction": {
+        "kind": "function"
+      },
       "inverseGammaCDF": {
         "kind": "function"
       },
@@ -9130,6 +9586,9 @@
         "kind": "function"
       },
       "inverseLaplaceTransform": {
+        "kind": "function"
+      },
+      "inverseTransformedRegion": {
         "kind": "function"
       },
       "invmod": {
@@ -9357,6 +9816,9 @@
       "istft": {
         "kind": "function"
       },
+      "jaccardDissimilarity": {
+        "kind": "function"
+      },
       "jackknife": {
         "kind": "function"
       },
@@ -9441,6 +9903,9 @@
       "knnRegress": {
         "kind": "function"
       },
+      "kochCurve": {
+        "kind": "function"
+      },
       "kolmogorovSmirnov2Test": {
         "kind": "function"
       },
@@ -9498,6 +9963,12 @@
       "lasso": {
         "kind": "function"
       },
+      "latitude": {
+        "kind": "function"
+      },
+      "latitudeLongitude": {
+        "kind": "function"
+      },
       "lcm": {
         "kind": "function"
       },
@@ -9550,6 +10021,9 @@
         "kind": "function"
       },
       "linearDiophantine": {
+        "kind": "function"
+      },
+      "linearFractionalTransform": {
         "kind": "function"
       },
       "linearInterp": {
@@ -9634,6 +10108,9 @@
         "kind": "function"
       },
       "lombScargle": {
+        "kind": "function"
+      },
+      "longitude": {
         "kind": "function"
       },
       "loschmidt": {
@@ -15349,7 +15826,64 @@
   },
   "@danielsimonjr/mathts-geometry": {
     ".": {
+      "AdjacentMeshCellsOptions": {
+        "kind": "type"
+      },
+      "AffineHalfSpaceRegion": {
+        "kind": "type"
+      },
+      "AffineSpaceRegion": {
+        "kind": "type"
+      },
+      "AffineTransformSpec": {
+        "kind": "type"
+      },
       "AlphaShapeResult": {
+        "kind": "type"
+      },
+      "AnnotationObject": {
+        "kind": "type"
+      },
+      "AnnulusRegion": {
+        "kind": "type"
+      },
+      "AstroFrame": {
+        "kind": "type"
+      },
+      "AstroPositionObject": {
+        "kind": "type"
+      },
+      "AstroPositionOptions": {
+        "kind": "type"
+      },
+      "AstroSeparationOptions": {
+        "kind": "type"
+      },
+      "BallRegion": {
+        "kind": "type"
+      },
+      "BoundaryMeshRegion": {
+        "kind": "type"
+      },
+      "CSGOperation": {
+        "kind": "type"
+      },
+      "CSGRegionObject": {
+        "kind": "type"
+      },
+      "CSGTreeNode": {
+        "kind": "type"
+      },
+      "CanonicalWarpingOptions": {
+        "kind": "type"
+      },
+      "CircleRegion": {
+        "kind": "type"
+      },
+      "ConeRegion": {
+        "kind": "type"
+      },
+      "ConicHullRegionObject": {
         "kind": "type"
       },
       "ConvexHullResult": {
@@ -15367,16 +15901,127 @@
       "Coord3Tuple": {
         "kind": "type"
       },
+      "CrossingCountOptions": {
+        "kind": "type"
+      },
+      "CuboidRegion": {
+        "kind": "type"
+      },
+      "CylinderRegion": {
+        "kind": "type"
+      },
       "DelaunayResult": {
+        "kind": "type"
+      },
+      "DiscretizeOptions": {
+        "kind": "type"
+      },
+      "DiskSegmentRegion": {
+        "kind": "type"
+      },
+      "DistanceTransformMetric": {
+        "kind": "type"
+      },
+      "DualPolyhedronOptions": {
         "kind": "type"
       },
       "EARTH_RADIUS_KM": {
         "kind": "number"
       },
+      "EllipsoidRegion": {
+        "kind": "type"
+      },
+      "EmptyRegionObject": {
+        "kind": "type"
+      },
+      "EulerOrderSpec": {
+        "kind": "type"
+      },
+      "FeatureDistanceOptions": {
+        "kind": "type"
+      },
+      "FilledTorusRegion": {
+        "kind": "type"
+      },
+      "FindCurvePathOptions": {
+        "kind": "type"
+      },
+      "FullRegionObject": {
+        "kind": "type"
+      },
+      "GeoBoundingBoxResult": {
+        "kind": "type"
+      },
+      "GeoDisplacementObject": {
+        "kind": "type"
+      },
+      "GeoModel": {
+        "kind": "type"
+      },
+      "GeoOptions": {
+        "kind": "type"
+      },
+      "GeoPositionInput": {
+        "kind": "type"
+      },
+      "GeoPositionObject": {
+        "kind": "type"
+      },
+      "GeodesicMorphologyOptions": {
+        "kind": "type"
+      },
+      "GeometricAssertionObject": {
+        "kind": "type"
+      },
+      "GeometricAssertionOptions": {
+        "kind": "type"
+      },
+      "GeometricConstructionSpec": {
+        "kind": "type"
+      },
+      "GeometricPropertyName": {
+        "kind": "type"
+      },
+      "GeometricSceneState": {
+        "kind": "type"
+      },
+      "GeometricSolveOptions": {
+        "kind": "type"
+      },
+      "GeometricSolveScene": {
+        "kind": "type"
+      },
+      "GeometricStepObject": {
+        "kind": "type"
+      },
+      "GeometricTransformInput": {
+        "kind": "type"
+      },
+      "GradientFittedMeshOptions": {
+        "kind": "type"
+      },
+      "HalfPlaneRegion": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
       "HullFace3D": {
+        "kind": "type"
+      },
+      "HyperplaneRegion": {
+        "kind": "type"
+      },
+      "InfinitePlaneRegion": {
+        "kind": "type"
+      },
+      "InverseFunctionOptions": {
+        "kind": "type"
+      },
+      "InverseTransformedRegionObject": {
+        "kind": "type"
+      },
+      "InvertibleTransformSpec": {
         "kind": "type"
       },
       "KDTreeNode": {
@@ -15386,6 +16031,12 @@
         "kind": "type"
       },
       "KernelOutput": {
+        "kind": "type"
+      },
+      "LinearFractionalBlocks": {
+        "kind": "type"
+      },
+      "LinearFractionalTransformObject": {
         "kind": "type"
       },
       "MASS_PROPERTY_SHAPES": {
@@ -15406,10 +16057,34 @@
       "Mat4DepthRange": {
         "kind": "type"
       },
+      "MeshCellSpec": {
+        "kind": "type"
+      },
+      "MeshCells": {
+        "kind": "type"
+      },
+      "MeshDefectsResult": {
+        "kind": "type"
+      },
+      "MeshRegion": {
+        "kind": "type"
+      },
+      "PolygonRegion": {
+        "kind": "type"
+      },
+      "PolyhedronRegion": {
+        "kind": "type"
+      },
       "ProcrustesResult": {
         "kind": "type"
       },
       "RayHit": {
+        "kind": "type"
+      },
+      "Region": {
+        "kind": "type"
+      },
+      "RegionKind": {
         "kind": "type"
       },
       "SegmentClosestResult": {
@@ -15418,11 +16093,32 @@
       "Shape": {
         "kind": "type"
       },
+      "SphereRegion": {
+        "kind": "type"
+      },
       "SphericalVoronoiResult": {
+        "kind": "type"
+      },
+      "TransformedRegionObject": {
+        "kind": "type"
+      },
+      "TriangleRegion": {
         "kind": "type"
       },
       "VoronoiResult": {
         "kind": "type"
+      },
+      "aasTriangle": {
+        "kind": "function"
+      },
+      "adjacentMeshCells": {
+        "kind": "function"
+      },
+      "affineHalfSpace": {
+        "kind": "function"
+      },
+      "affineSpace": {
+        "kind": "function"
       },
       "alphaShape": {
         "kind": "function"
@@ -15433,16 +16129,70 @@
       "angle3D": {
         "kind": "function"
       },
+      "annotation": {
+        "kind": "function"
+      },
+      "annulus": {
+        "kind": "function"
+      },
       "arcLength": {
         "kind": "function"
       },
       "area": {
         "kind": "function"
       },
+      "arrayMesh": {
+        "kind": "function"
+      },
+      "asaTriangle": {
+        "kind": "function"
+      },
+      "astroAngularSeparation": {
+        "kind": "function"
+      },
+      "astroPosition": {
+        "kind": "function"
+      },
+      "augmentedPolyhedron": {
+        "kind": "function"
+      },
       "barycentricCoordinates": {
         "kind": "function"
       },
+      "beveledPolyhedron": {
+        "kind": "function"
+      },
+      "binaryDistance": {
+        "kind": "function"
+      },
+      "boundaryDiscretizeRegion": {
+        "kind": "function"
+      },
+      "boundaryMesh": {
+        "kind": "function"
+      },
+      "boundaryMeshRegionQ": {
+        "kind": "function"
+      },
+      "boundedRegionQ": {
+        "kind": "function"
+      },
       "boundingBox": {
+        "kind": "function"
+      },
+      "canonicalWarpingDistance": {
+        "kind": "function"
+      },
+      "canonicalizePolygon": {
+        "kind": "function"
+      },
+      "canonicalizePolyhedron": {
+        "kind": "function"
+      },
+      "canonicalizeRegion": {
+        "kind": "function"
+      },
+      "cantorMesh": {
         "kind": "function"
       },
       "catmullRom": {
@@ -15454,7 +16204,34 @@
       "chebyshevDistance": {
         "kind": "function"
       },
+      "circleThrough": {
+        "kind": "function"
+      },
+      "circumscribedBall": {
+        "kind": "function"
+      },
+      "circumsphere": {
+        "kind": "function"
+      },
       "closestPair": {
+        "kind": "function"
+      },
+      "collinearPoints": {
+        "kind": "function"
+      },
+      "concaveHullMesh": {
+        "kind": "function"
+      },
+      "cone": {
+        "kind": "function"
+      },
+      "conicHullRegion": {
+        "kind": "function"
+      },
+      "connectedMeshComponents": {
+        "kind": "function"
+      },
+      "constantRegionQ": {
         "kind": "function"
       },
       "convexHull": {
@@ -15466,10 +16243,37 @@
       "convexHull3D": {
         "kind": "function"
       },
+      "convexPolyhedronQ": {
+        "kind": "function"
+      },
+      "convexRegionQ": {
+        "kind": "function"
+      },
       "coordinateTransform": {
         "kind": "function"
       },
+      "coplanarPoints": {
+        "kind": "function"
+      },
       "cross3D": {
+        "kind": "function"
+      },
+      "crossingCount": {
+        "kind": "function"
+      },
+      "crossingPolygon": {
+        "kind": "function"
+      },
+      "csgRegion": {
+        "kind": "function"
+      },
+      "csgRegionQ": {
+        "kind": "function"
+      },
+      "csgRegionTree": {
+        "kind": "function"
+      },
+      "cuboid": {
         "kind": "function"
       },
       "curvature": {
@@ -15478,10 +16282,28 @@
       "cyl2xyz": {
         "kind": "function"
       },
+      "cylinder": {
+        "kind": "function"
+      },
+      "damerauLevenshteinDistance": {
+        "kind": "function"
+      },
       "delaunay": {
         "kind": "function"
       },
       "delaunayTriangulation": {
+        "kind": "function"
+      },
+      "diceDissimilarity": {
+        "kind": "function"
+      },
+      "dimensionalMeshComponents": {
+        "kind": "function"
+      },
+      "discretizeRegion": {
+        "kind": "function"
+      },
+      "diskSegment": {
         "kind": "function"
       },
       "distance2D": {
@@ -15499,16 +16321,46 @@
       "distancePointToLine2D": {
         "kind": "function"
       },
+      "distanceTransform": {
+        "kind": "function"
+      },
       "dot3D": {
         "kind": "function"
       },
       "douglasPeucker": {
         "kind": "function"
       },
+      "dualPolyhedron": {
+        "kind": "function"
+      },
       "earClipping": {
         "kind": "function"
       },
       "eigSym3": {
+        "kind": "function"
+      },
+      "ellipsoid": {
+        "kind": "function"
+      },
+      "emptyRegion": {
+        "kind": "function"
+      },
+      "eulerAngles": {
+        "kind": "function"
+      },
+      "eulerCharacteristic": {
+        "kind": "function"
+      },
+      "featureDistance": {
+        "kind": "function"
+      },
+      "filledTorus": {
+        "kind": "function"
+      },
+      "findCurvePath": {
+        "kind": "function"
+      },
+      "findMeshDefects": {
         "kind": "function"
       },
       "frechetDistance": {
@@ -15526,6 +16378,63 @@
       "frustumIntersectsSphere": {
         "kind": "function"
       },
+      "fullRegion": {
+        "kind": "function"
+      },
+      "geoBoundingBox": {
+        "kind": "function"
+      },
+      "geoBounds": {
+        "kind": "function"
+      },
+      "geoDestination": {
+        "kind": "function"
+      },
+      "geoDirection": {
+        "kind": "function"
+      },
+      "geoDisplacement": {
+        "kind": "function"
+      },
+      "geoPosition": {
+        "kind": "function"
+      },
+      "geodesicClosing": {
+        "kind": "function"
+      },
+      "geodesicDilation": {
+        "kind": "function"
+      },
+      "geodesicErosion": {
+        "kind": "function"
+      },
+      "geodesicOpening": {
+        "kind": "function"
+      },
+      "geometricAssertion": {
+        "kind": "function"
+      },
+      "geometricMeanFilter": {
+        "kind": "function"
+      },
+      "geometricSolveValues": {
+        "kind": "function"
+      },
+      "geometricStep": {
+        "kind": "function"
+      },
+      "geometricTest": {
+        "kind": "function"
+      },
+      "geometricTransformation": {
+        "kind": "function"
+      },
+      "gradientFittedMesh": {
+        "kind": "function"
+      },
+      "halfPlane": {
+        "kind": "function"
+      },
       "halfspaceIntersection": {
         "kind": "function"
       },
@@ -15535,13 +16444,43 @@
       "haversine": {
         "kind": "function"
       },
+      "hilbertCurve": {
+        "kind": "function"
+      },
+      "hyperplane": {
+        "kind": "function"
+      },
       "inCircle": {
+        "kind": "function"
+      },
+      "infinitePlane": {
+        "kind": "function"
+      },
+      "innerPolygon": {
+        "kind": "function"
+      },
+      "innerPolyhedron": {
+        "kind": "function"
+      },
+      "inscribedBall": {
+        "kind": "function"
+      },
+      "insphere": {
         "kind": "function"
       },
       "intersectLines2D": {
         "kind": "function"
       },
       "intersectSegments2D": {
+        "kind": "function"
+      },
+      "inverseFunction": {
+        "kind": "function"
+      },
+      "inverseTransformedRegion": {
+        "kind": "function"
+      },
+      "jaccardDissimilarity": {
         "kind": "function"
       },
       "kdTree": {
@@ -15554,6 +16493,21 @@
         "kind": "function"
       },
       "kdTreeRadius": {
+        "kind": "function"
+      },
+      "kochCurve": {
+        "kind": "function"
+      },
+      "latitude": {
+        "kind": "function"
+      },
+      "latitudeLongitude": {
+        "kind": "function"
+      },
+      "linearFractionalTransform": {
+        "kind": "function"
+      },
+      "longitude": {
         "kind": "function"
       },
       "manhattanDistance": {

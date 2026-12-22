@@ -237,6 +237,7 @@ function allNumberJobs(values: string[]): Job[] {
  * argument is not checked.
  */
 const PLAIN_NOT_SCALAR: Record<string, string> = {
+  binaryDistance: 'discrete indicator distance (0 if equal, 1 otherwise) over arbitrary values',
   divergence: 'takes a vector field callback and a point',
   emptyLike: 'reads prototype shape only (NumPy empty_like); a 0-D scalar prototype yields 0',
   fullLike: 'reads prototype shape only (NumPy full_like); a 0-D scalar prototype yields fillValue',
