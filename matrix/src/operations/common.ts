@@ -302,7 +302,7 @@ export function scaleDense(a: DenseMatrix, e: number): DenseMatrix {
 }
 
 /** 1-norm of a matrix (max column sum of absolute values). */
-export function norm1(A: number[][]): number {
+export function matrixNorm1Raw(A: number[][]): number {
   const m = A.length;
   const n = A[0].length;
   let maxColSum = 0;

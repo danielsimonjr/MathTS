@@ -308,8 +308,19 @@ export const createQr = /* #__PURE__ */ factory(
         return _denseQR(m);
       },
 
+      'DenseMatrix, string | Object': function (m: DenseMatrix, modeOpt: unknown) {
+        return applyQrModeMatrix(m, modeOpt);
+      },
+
       SparseMatrix: function (m: SparseMatrix): QRResult {
         return _sparseQR(m);
+      },
+
+      'SparseMatrix, string | Object': function (m: SparseMatrix, modeOpt: unknown) {
+        const dense = m._size.some((d) => d === 0)
+          ? (zeros(m._size, 'dense') as DenseMatrix)
+          : (matrix(m.valueOf(), 'dense') as DenseMatrix);
+        return applyQrModeMatrix(dense, modeOpt);
       },
 
       Array: function (a: unknown[][]): QRArrayResult {
@@ -323,12 +334,114 @@ export const createQr = /* #__PURE__ */ factory(
           R: r.R.valueOf() as unknown[][],
         };
       },
+
+      'Array, string | Object': function (a: unknown[][], modeOpt: unknown) {
+        return applyQrModeArray(a, modeOpt);
+      },
     });
 
     // Attach _denseQRimpl to the typed function
     Object.assign(qrTyped, { _denseQRimpl });
 
     return qrTyped;
+
+    function resolveQrMode(opt: unknown): 'reduced' | 'complete' | 'r' | 'raw' {
+      const raw =
+        typeof opt === 'string'
+          ? opt
+          : typeof opt === 'object' && opt !== null && !Array.isArray(opt)
+            ? (opt as { mode?: unknown }).mode
+            : undefined;
+      if (raw === 'reduced' || raw === 'r' || raw === 'raw') return raw;
+      if (raw === 'complete' || raw === 'full' || raw === undefined) return 'complete';
+      throw new TypeError(
+        `qr: invalid mode "${String(raw)}" (expected 'reduced', 'complete', 'full', 'r', or 'raw')`
+      );
+    }
+
+    function applyQrModeArray(
+      a: unknown[][],
+      modeOpt: unknown
+    ): QRArrayResult | { R: unknown[][] } | { h: number[][]; tau: number[] } {
+      const mode = resolveQrMode(modeOpt);
+      if (mode === 'raw') {
+        const m = matrix(a) as DenseMatrix;
+        const size = m._size;
+        if (size.length !== 2) {
+          throw new RangeError('Matrix must be two dimensional (size: ' + format(size, {}) + ')');
+        }
+        const rows = size[0];
+        const cols = size[1];
+        const data = m._data as number[][];
+        const h = Array.from({ length: cols }, (_, j) =>
+          Array.from({ length: rows }, (_, i) => Number(data[i][j]))
+        );
+        const k = Math.min(rows, cols);
+        const tau = new Array<number>(k).fill(0);
+        for (let j = 0; j < k; j++) {
+          let scale = 0;
+          for (let i = j; i < rows; i++) {
+            const absV = Math.abs(h[j][i]);
+            if (absV > scale) scale = absV;
+          }
+          if (scale === 0) continue;
+          let tailSq = 0;
+          for (let i = j + 1; i < rows; i++) {
+            const t = h[j][i] / scale;
+            tailSq += t * t;
+          }
+          if (tailSq === 0) continue;
+          const dScaled = h[j][j] / scale;
+          const nrm = scale * Math.sqrt(dScaled * dScaled + tailSq);
+          const diag = h[j][j];
+          const beta = diag >= 0 ? -nrm : nrm;
+          const v0 = diag - beta;
+          const tauJ = (beta - diag) / beta;
+          tau[j] = tauJ;
+          h[j][j] = beta;
+          for (let i = j + 1; i < rows; i++) h[j][i] /= v0;
+          for (let c = j + 1; c < cols; c++) {
+            let dot = h[c][j];
+            for (let i = j + 1; i < rows; i++) dot += h[j][i] * h[c][i];
+            const fac = tauJ * dot;
+            h[c][j] -= fac;
+            for (let i = j + 1; i < rows; i++) h[c][i] -= fac * h[j][i];
+          }
+        }
+        return { h, tau };
+      }
+      const m = matrix(a) as DenseMatrix;
+      const r = _denseQR(m);
+      const Qall = r.Q.valueOf() as unknown[][];
+      const Rall = r.R.valueOf() as unknown[][];
+      if (mode === 'complete') return { Q: Qall, R: Rall };
+      const rows = m._size[0] ?? 0;
+      const cols = m._size[1] ?? 0;
+      const k = Math.min(rows, cols);
+      const Rred = Rall.slice(0, k);
+      if (mode === 'r') return { R: Rred };
+      const Qred = Qall.map((row) => row.slice(0, k));
+      return { Q: Qred, R: Rred };
+    }
+
+    function applyQrModeMatrix(
+      m: DenseMatrix,
+      modeOpt: unknown
+    ): QRResult | { R: DenseMatrix } | { h: DenseMatrix; tau: number[] } {
+      const mode = resolveQrMode(modeOpt);
+      if (mode === 'complete') return _denseQR(m);
+      const res = applyQrModeArray(m.valueOf() as unknown[][], mode);
+      if ('tau' in res) {
+        return { h: matrix(res.h, 'dense') as DenseMatrix, tau: res.tau };
+      }
+      if (!('Q' in res)) {
+        return { R: matrix(res.R, 'dense') as DenseMatrix };
+      }
+      return {
+        Q: matrix(res.Q, 'dense') as DenseMatrix,
+        R: matrix(res.R, 'dense') as DenseMatrix,
+      } as QRResult;
+    }
 
     /**
      * Householder needs square roots, so Fraction cells cannot stay in ℚ.

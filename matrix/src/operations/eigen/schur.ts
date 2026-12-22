@@ -385,53 +385,247 @@ export interface SchurResult {
 }
 
 /**
- * Options for the real Schur decomposition. They control the QR iteration.
+ * Complex Schur decomposition result: `A = (Q + i QIm) · (T + i TIm) · (Q + i QIm)ᴴ`.
+ */
+export interface ComplexSchurResult {
+  /** Real part of unitary matrix `Q`. */
+  Q: DenseMatrix;
+  /** Imaginary part of unitary matrix `Q`. */
+  QIm: DenseMatrix;
+  /** Real part of upper-triangular complex Schur matrix `T`. */
+  T: DenseMatrix;
+  /** Imaginary part of upper-triangular complex Schur matrix `T`. */
+  TIm: DenseMatrix;
+}
+
+/**
+ * Options for the real or complex Schur decomposition.
  */
 export interface SchurOptions {
   /** Maximum QR iterations (default: 1000). */
   maxIterations?: number;
   /** Deflation tolerance (default: 1e-12). */
   tolerance?: number;
+  /** `'real'` (default, quasi-upper-triangular) or `'complex'` (strictly upper-triangular). */
+  output?: 'real' | 'complex';
 }
 
 /**
- * Compute the real Schur decomposition of a square matrix:
- *   A = Q · T · Q^T
- *
- * T is quasi-upper-triangular (real Schur form): 1×1 diagonal blocks for
- * real eigenvalues and 2×2 blocks for complex-conjugate pairs. Q is
- * orthogonal.
- *
- * For matrices with all real eigenvalues, T is upper triangular with
- * eigenvalues on the diagonal. For matrices with complex-conjugate eigenvalue
- * pairs, the corresponding 2×2 diagonal block has the form
- *   [[a, b], [-b, a]]  (approximately)
- * and the complex pair is  a ± bi.
+ * Convert a real Schur pair `(Q, T)` (`n × n` nested real arrays) to complex Schur form
+ * `(QRe + i QIm, TRe + i TIm)` with `T` upper triangular and `Q` unitary.
+ * Used by both `matrixSchur(A, 'complex')` and `rsf2csf`.
+ */
+export function realSchurToComplexRaw(
+  Q: readonly (readonly number[])[],
+  T: readonly (readonly number[])[]
+): { QRe: number[][]; QIm: number[][]; TRe: number[][]; TIm: number[][] } {
+  const n = T.length;
+  const QRe = Q.map((r) => r.slice());
+  const QIm = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  const TRe = T.map((r) => r.slice());
+  const TIm = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+
+  for (let m = n - 1; m > 0; m--) {
+    const sub = TRe[m][m - 1];
+    const scale = Math.abs(TRe[m - 1][m - 1]) + Math.abs(TRe[m][m]);
+    if (Math.abs(sub) <= 1e-14 * Math.max(1, scale)) {
+      TRe[m][m - 1] = 0;
+      continue;
+    }
+    const k = m - 1;
+    // 2x2 real block [[a, b], [c, d]] at indices (k, m)
+    const a = TRe[k][k];
+    const b = TRe[k][m];
+    const c = TRe[m][k];
+    const d = TRe[m][m];
+    const tr = (a + d) / 2;
+    const disc = ((a - d) * (a - d)) / 4 + b * c;
+    // Compute first eigenvalue mu = muRe + i muIm (upper branch if complex)
+    let muRe: number;
+    let muIm: number;
+    if (disc < 0) {
+      muRe = tr;
+      muIm = Math.sqrt(-disc);
+    } else {
+      const s = Math.sqrt(disc);
+      muRe = tr + (a >= d ? s : -s);
+      muIm = 0;
+    }
+    // First column of unitary G is unit eigenvector v = [v0, v1] of (B - mu I) v = 0.
+    // From row 2: c * v0 + (d - mu) * v1 = 0  =>  v0 = -(d - mu) = (mu - d), v1 = c
+    // (or from row 1 if |a - mu| + |b| is larger).
+    let v0Re = muRe - d;
+    let v0Im = muIm;
+    let v1Re = c;
+    let v1Im = 0;
+    if (Math.hypot(v0Re, v0Im, v1Re, v1Im) < Math.hypot(b, muRe - a, muIm)) {
+      v0Re = b;
+      v0Im = 0;
+      v1Re = muRe - a;
+      v1Im = muIm;
+    }
+    const nrm = Math.hypot(v0Re, v0Im, v1Re, v1Im);
+    if (nrm === 0) continue;
+    // Unitary 2x2 matrix G = [[cRe + i cIm, -sRe + i sIm], [sRe + i sIm, cRe - i cIm]]
+    // where col 0 is [c, s] = [v0/nrm, v1/nrm] and col 1 is [-conj(s), conj(c)].
+    const cRe = v0Re / nrm;
+    const cIm = v0Im / nrm;
+    const sRe = v1Re / nrm;
+    const sIm = v1Im / nrm;
+
+    // Left multiply T[k..m, k..n-1] by G^H:
+    // G^H = [[conj(c), conj(s)], [-s, c]]
+    // row k' = conj(c)*row_k + conj(s)*row_m
+    // row m' = -s*row_k + c*row_m
+    for (let j = k; j < n; j++) {
+      const r0Re = TRe[k][j];
+      const r0Im = TIm[k][j];
+      const r1Re = TRe[m][j];
+      const r1Im = TIm[m][j];
+      // conj(c) * r0 = (cRe - i cIm)(r0Re + i r0Im)
+      const t0Re = cRe * r0Re + cIm * r0Im + (sRe * r1Re + sIm * r1Im);
+      const t0Im = cRe * r0Im - cIm * r0Re + (sRe * r1Im - sIm * r1Re);
+      // -s * r0 + c * r1
+      const t1Re = -(sRe * r0Re - sIm * r0Im) + (cRe * r1Re - cIm * r1Im);
+      const t1Im = -(sRe * r0Im + sIm * r0Re) + (cRe * r1Im + cIm * r1Re);
+      TRe[k][j] = t0Re;
+      TIm[k][j] = t0Im;
+      TRe[m][j] = t1Re;
+      TIm[m][j] = t1Im;
+    }
+
+    // Right multiply T[0..m, k..m] by G:
+    // col k' = col_k * c + col_m * s
+    // col m' = col_k * (-conj(s)) + col_m * conj(c)
+    for (let i = 0; i <= m; i++) {
+      const x0Re = TRe[i][k];
+      const x0Im = TIm[i][k];
+      const x1Re = TRe[i][m];
+      const x1Im = TIm[i][m];
+      const u0Re = x0Re * cRe - x0Im * cIm + (x1Re * sRe - x1Im * sIm);
+      const u0Im = x0Re * cIm + x0Im * cRe + (x1Re * sIm + x1Im * sRe);
+      const u1Re = -(x0Re * sRe + x0Im * sIm) + (x1Re * cRe + x1Im * cIm);
+      const u1Im = -(x0Im * sRe - x0Re * sIm) + (x1Im * cRe - x1Re * cIm);
+      TRe[i][k] = u0Re;
+      TIm[i][k] = u0Im;
+      TRe[i][m] = u1Re;
+      TIm[i][m] = u1Im;
+    }
+    TRe[m][k] = 0;
+    TIm[m][k] = 0;
+
+    // Right multiply Q[0..n-1, k..m] by G
+    for (let i = 0; i < n; i++) {
+      const x0Re = QRe[i][k];
+      const x0Im = QIm[i][k];
+      const x1Re = QRe[i][m];
+      const x1Im = QIm[i][m];
+      const u0Re = x0Re * cRe - x0Im * cIm + (x1Re * sRe - x1Im * sIm);
+      const u0Im = x0Re * cIm + x0Im * cRe + (x1Re * sIm + x1Im * sRe);
+      const u1Re = -(x0Re * sRe + x0Im * sIm) + (x1Re * cRe + x1Im * cIm);
+      const u1Im = -(x0Im * sRe - x0Re * sIm) + (x1Im * cRe - x1Re * cIm);
+      QRe[i][k] = u0Re;
+      QIm[i][k] = u0Im;
+      QRe[i][m] = u1Re;
+      QIm[i][m] = u1Im;
+    }
+    m--; // skip the upper row of this 2x2 block
+  }
+
+  return { QRe, QIm, TRe, TIm };
+}
+
+/**
+ * Compute the real (default) or complex Schur decomposition of a square matrix:
+ *   - real (`'real'`): `A = Q · T · Qᵀ`, `T` quasi-upper-triangular, `Q` orthogonal.
+ *   - complex (`'complex'`): `A = (Q + i QIm) · (T + i TIm) · (Q + i QIm)ᴴ`, `T` upper-triangular.
  *
  * @param A - Square `DenseMatrix`, nested `number[][]`, square `Float64Array`, or `{ data, rows, cols }`.
- * @param opts - Optional algorithm parameters.
- * @returns { Q, T } satisfying Q · T · Q^T ≈ A.
+ * @param opts - Optional algorithm parameters or `'real' | 'complex'`.
+ * @returns `{ Q, T }` (real) or `{ Q, QIm, T, TIm }` (complex).
  * @throws Error if A is not square.
- * @throws {TypeError} if `A` is not one of the accepted matrix shapes.
+ * @throws {TypeError} if `A` is not one of the accepted matrix shapes or `output` is invalid.
  */
-export function matrixSchur(A: DecompositionMatrixInput, opts?: SchurOptions): SchurResult {
+export function matrixSchur(
+  A: DecompositionMatrixInput,
+  opts?: 'real' | (SchurOptions & { output?: 'real' })
+): SchurResult;
+export function matrixSchur(
+  A: DecompositionMatrixInput,
+  opts: 'complex' | (SchurOptions & { output: 'complex' })
+): ComplexSchurResult;
+export function matrixSchur(
+  A: DecompositionMatrixInput,
+  opts?: SchurOptions | 'real' | 'complex'
+): SchurResult | ComplexSchurResult;
+export function matrixSchur(
+  A: DecompositionMatrixInput,
+  opts?: SchurOptions | 'real' | 'complex'
+): SchurResult | ComplexSchurResult {
+  let output: 'real' | 'complex' = 'real';
+  let maxIterations = 1000;
+  let tolerance = 1e-12;
+  if (typeof opts === 'string') {
+    if (opts !== 'real' && opts !== 'complex') {
+      throw new TypeError(`matrixSchur: output must be 'real' or 'complex' (got "${opts}")`);
+    }
+    output = opts;
+  } else if (opts !== undefined) {
+    if (opts.output !== undefined && opts.output !== 'real' && opts.output !== 'complex') {
+      throw new TypeError(
+        `matrixSchur: output must be 'real' or 'complex' (got "${String(opts.output)}")`
+      );
+    }
+    output = opts.output ?? 'real';
+    maxIterations = opts.maxIterations ?? 1000;
+    tolerance = opts.tolerance ?? 1e-12;
+  }
+
   const source = decompositionSource(A);
   const n = source.rows;
   if (n !== source.cols) {
     throw notSquareError(`matrixSchur: matrix must be square (got ${source.rows}×${source.cols})`);
   }
   if (n === 0) {
+    if (output === 'complex') {
+      return {
+        Q: DenseMatrix.zeros(0, 0),
+        QIm: DenseMatrix.zeros(0, 0),
+        T: DenseMatrix.zeros(0, 0),
+        TIm: DenseMatrix.zeros(0, 0),
+      };
+    }
     return {
       Q: DenseMatrix.zeros(0, 0),
       T: DenseMatrix.zeros(0, 0),
     };
   }
 
-  const maxIterations = opts?.maxIterations ?? 1000;
-  const tolerance = opts?.tolerance ?? 1e-12;
-
   const Aarr = source.copyRows(false);
   const { H, Q } = schurRaw(Aarr, maxIterations, tolerance);
+
+  if (output === 'complex') {
+    const csf = realSchurToComplexRaw(Q, H);
+    const n2 = n * n;
+    const qReData = new Float64Array(n2);
+    const qImData = new Float64Array(n2);
+    const tReData = new Float64Array(n2);
+    const tImData = new Float64Array(n2);
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        qReData[i * n + j] = csf.QRe[i][j];
+        qImData[i * n + j] = csf.QIm[i][j];
+        tReData[i * n + j] = csf.TRe[i][j];
+        tImData[i * n + j] = csf.TIm[i][j];
+      }
+    }
+    return {
+      Q: new DenseMatrix(n, n, qReData),
+      QIm: new DenseMatrix(n, n, qImData),
+      T: new DenseMatrix(n, n, tReData),
+      TIm: new DenseMatrix(n, n, tImData),
+    };
+  }
 
   const n2 = n * n;
   const qData = new Float64Array(n2);

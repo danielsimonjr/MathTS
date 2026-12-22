@@ -15,6 +15,7 @@
 export { characteristicPolynomial, rowReduce, matrixRank } from './matrix-ops/polynomial-rank.js';
 export {
   type CholeskyResult,
+  type CholeskyUpperArrayResult,
   cholesky,
   type HessenbergResult,
   hessenbergForm,

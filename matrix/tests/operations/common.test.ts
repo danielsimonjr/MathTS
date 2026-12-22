@@ -17,7 +17,7 @@ import {
   matSub,
   matScale,
   normInf,
-  norm1,
+  matrixNorm1Raw,
   householder,
   applyHouseholderLeft,
   applyHouseholderRight,
@@ -118,12 +118,12 @@ describe('operations/common — dense algebra', () => {
     ]);
   });
 
-  it('norm1 is max absolute column sum; normInf is max absolute entry', () => {
+  it('matrixNorm1Raw is max absolute column sum; normInf is max absolute entry', () => {
     const M = [
       [1, -7],
       [-3, 4],
     ];
-    expect(norm1(M)).toBe(11); // column 1: |−7|+|4| = 11
+    expect(matrixNorm1Raw(M)).toBe(11); // column 1: |−7|+|4| = 11
     expect(normInf(M)).toBe(7);
   });
 });

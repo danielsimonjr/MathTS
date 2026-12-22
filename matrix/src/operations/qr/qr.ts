@@ -23,68 +23,195 @@ import { ldexp, scaleDense, entryRange, withPow2Scale, ABS_CUTOFF_LO, SQUARED } 
  * Result of `qr`: the factors Q and R, where A = Q · R.
  */
 export interface QRResult {
-  /** Orthonormal Q factor. Reduced: (m × k); full: (m × m). */
+  /** Orthonormal Q factor. Reduced: (m × k); full/complete: (m × m). */
   Q: DenseMatrix;
-  /** Upper-triangular R factor. Reduced: (k × n); full: (m × n). */
+  /** Upper-triangular R factor. Reduced: (k × n); full/complete: (m × n). */
   R: DenseMatrix;
 }
+
+/**
+ * Result of `qr` when `mode: 'r'` is requested.
+ */
+export interface QRRResult {
+  /** Upper-triangular R factor of shape `(min(m, n) × n)`. */
+  R: DenseMatrix;
+}
+
+/**
+ * Result of `qr` when `mode: 'raw'` is requested (LAPACK `dgeqrf` / NumPy convention).
+ */
+export interface QRRawResult {
+  /**
+   * Column-major packed Householder factors `h` of shape `(n × m)`:
+   * row `j` holds column `j` of the transformed matrix (`h[j][i]` = `R[i, j]` for `i <= j`
+   * and Householder reflector tail entries for `i > j`, with implicit leading 1).
+   */
+  h: DenseMatrix;
+  /** Scaling factors `tau` of length `min(m, n)` for each Householder reflector `I - tau[j] v_j v_jᵀ`. */
+  tau: number[];
+}
+
+/**
+ * Supported modes for {@link qr}.
+ */
+export type QRMode = 'reduced' | 'full' | 'complete' | 'r' | 'raw';
 
 /**
  * Options for `qr`.
  */
 export interface QROptions {
-  /** 'reduced' (default, thin QR) or 'full'. */
-  mode?: 'reduced' | 'full';
+  /** `'reduced'` (default, thin QR), `'full'`/`'complete'` (square Q), `'r'` (R only), or `'raw'` (Householder `(h, tau)`). */
+  mode?: QRMode;
+}
+
+const VALID_QR_MODES = new Set<string>(['reduced', 'full', 'complete', 'r', 'raw']);
+
+/**
+ * Compute LAPACK `dgeqrf`-compatible Householder QR in raw `(h, tau)` format.
+ * `h` has shape `(n × m)` matching NumPy `np.linalg.qr(A, mode='raw')`.
+ */
+function qrRawKernel(aFlat: Float64Array, m: number, n: number): QRRawResult {
+  const k = Math.min(m, n);
+  // Store in column-major layout H[j * m + i] = A[i, j], so H is an (n × m) matrix!
+  const hData = new Float64Array(n * m);
+  for (let i = 0; i < m; i++) {
+    for (let j = 0; j < n; j++) {
+      hData[j * m + i] = aFlat[i * n + j];
+    }
+  }
+  const tau = new Array<number>(k).fill(0);
+
+  for (let j = 0; j < k; j++) {
+    const colBase = j * m;
+    // Compute 2-norm of tail H[j..m-1, j] using scaled sum of squares
+    let scale = 0;
+    for (let i = j; i < m; i++) {
+      const a = Math.abs(hData[colBase + i]);
+      if (a > scale) scale = a;
+    }
+    if (scale === 0) {
+      tau[j] = 0;
+      continue;
+    }
+    let tailSq = 0;
+    for (let i = j + 1; i < m; i++) {
+      const t = hData[colBase + i] / scale;
+      tailSq += t * t;
+    }
+    if (tailSq === 0) {
+      tau[j] = 0;
+      continue;
+    }
+    const diagScaled = hData[colBase + j] / scale;
+    const norm = scale * Math.sqrt(diagScaled * diagScaled + tailSq);
+    const diag = hData[colBase + j];
+    // LAPACK dlarfg convention: beta = -copysign(norm, diag)
+    const beta = diag >= 0 ? -norm : norm;
+    const v0 = diag - beta;
+    const tauJ = (beta - diag) / beta;
+    tau[j] = tauJ;
+    hData[colBase + j] = beta;
+    for (let i = j + 1; i < m; i++) {
+      hData[colBase + i] /= v0;
+    }
+
+    // Apply reflector H_j = I - tauJ * v * v^T to remaining columns c = j+1..n-1
+    for (let c = j + 1; c < n; c++) {
+      const cBase = c * m;
+      let dot = hData[cBase + j]; // v[0] = 1
+      for (let i = j + 1; i < m; i++) {
+        dot += hData[colBase + i] * hData[cBase + i];
+      }
+      const factor = tauJ * dot;
+      hData[cBase + j] -= factor;
+      for (let i = j + 1; i < m; i++) {
+        hData[cBase + i] -= factor * hData[colBase + i];
+      }
+    }
+  }
+
+  return { h: new DenseMatrix(n, m, hData), tau };
 }
 
 /**
  * Compute the QR decomposition of `A` such that `A = Q · R`.
  *
  * @param A    - `DenseMatrix`, nested `number[][]`, square `Float64Array`, or `{ data, rows, cols }`.
- * @param opts - Optional mode selector (`'reduced'` thin QR or `'full'` square Q).
+ * @param opts - Optional mode selector (`'reduced'`, `'full'`, `'complete'`, `'r'`, or `'raw'`).
  */
-export function qr(A: DecompositionMatrixInput, opts?: QROptions): QRResult {
+export function qr(
+  A: DecompositionMatrixInput,
+  opts?: { mode?: 'reduced' | 'full' | 'complete' }
+): QRResult;
+export function qr(A: DecompositionMatrixInput, opts: { mode: 'r' }): QRRResult;
+export function qr(A: DecompositionMatrixInput, opts: { mode: 'raw' }): QRRawResult;
+export function qr(
+  A: DecompositionMatrixInput,
+  opts?: QROptions
+): QRResult | QRRResult | QRRawResult;
+export function qr(
+  A: DecompositionMatrixInput,
+  opts?: QROptions
+): QRResult | QRRResult | QRRawResult {
   const dense = decompositionInputToDenseMatrix(A);
-  const mode = opts?.mode ?? 'reduced';
+  const mode: QRMode = opts?.mode ?? 'reduced';
+  if (!VALID_QR_MODES.has(mode)) {
+    throw new TypeError(
+      `qr: invalid mode "${String(mode)}" (expected 'reduced', 'full', 'complete', 'r', or 'raw')`
+    );
+  }
   const m = dense.rows;
   const n = dense.cols;
+  const k = Math.min(m, n);
 
   if (m === 0 || n === 0) {
-    if (mode === 'full') {
+    if (mode === 'r') {
+      return { R: DenseMatrix.zeros(k, n) };
+    }
+    if (mode === 'raw') {
+      return { h: DenseMatrix.zeros(n, m), tau: [] };
+    }
+    if (mode === 'full' || mode === 'complete') {
       return {
         Q: DenseMatrix.identity(m),
         R: DenseMatrix.zeros(m, n),
       };
     }
-    const k = Math.min(m, n);
     return {
       Q: DenseMatrix.zeros(m, k),
       R: DenseMatrix.zeros(k, n),
     };
   }
 
+  const aFlat = dense.toFloat64Array();
+  if (mode === 'raw') {
+    return qrRawKernel(aFlat, m, n);
+  }
+
+  const kernelMode: 'reduced' | 'full' =
+    mode === 'full' || mode === 'complete' ? 'full' : 'reduced';
+
   // Gram-Schmidt squares the entries, and its rank cutoffs are absolute, so the window
   // is [2^ABS_CUTOFF_LO, 2^SQUARED] (#1104). R is scaled back; Q is scale-free.
-  const aFlat = dense.toFloat64Array();
-  return withPow2Scale(entryRange(aFlat), ABS_CUTOFF_LO, SQUARED, (e) => {
-    if (e === 0) return qrKernel(aFlat, m, n, mode);
+  const fullResult = withPow2Scale(entryRange(aFlat), ABS_CUTOFF_LO, SQUARED, (e) => {
+    if (e === 0) return qrKernel(aFlat, m, n, kernelMode);
     const r = qrKernel(
       aFlat.map((v) => ldexp(v, e)),
       m,
       n,
-      mode
+      kernelMode
     );
     return { Q: r.Q, R: scaleDense(r.R, -e) };
   });
+
+  if (mode === 'r') {
+    return { R: fullResult.R };
+  }
+  return fullResult;
 }
 
 /** The Gram-Schmidt QR kernel on a row-major m×n array, without scaling. */
-function qrKernel(
-  aFlat: Float64Array,
-  m: number,
-  n: number,
-  mode: NonNullable<QROptions['mode']>
-): QRResult {
+function qrKernel(aFlat: Float64Array, m: number, n: number, mode: 'reduced' | 'full'): QRResult {
   const k = Math.min(m, n);
 
   // A column whose residual norm is below 1e-14 is dependent on the earlier columns. For

@@ -9,9 +9,9 @@
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 425984,
+    "matrix/dist/index.js": 622592,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 606208,
+    "matrix/dist/internal.js": 802816,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 303104,
@@ -40,10 +40,10 @@
     "ast/package.json": 2560,
     "evaluator/dist/index.js": 256,
     "evaluator/package.json": 2304,
-    "linalg/dist/index.js": 1280,
+    "linalg/dist/index.js": 2560,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
-    "arithmetic/dist/internal.js": 196608,
+    "arithmetic/dist/internal.js": 200704,
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 256,
     "trigonometry/dist/internal.js": 21504,
@@ -105,7 +105,7 @@
       "treeShake": true
     },
     "matrix/dist/index.js": {
-      "export": "BackendManager",
+      "export": "Adjugate",
       "treeShake": true
     },
     "matrix/dist/sparse-elementwise-binary.js": {
@@ -125,7 +125,7 @@
       "treeShake": true
     },
     "functions/dist/index.js": {
-      "export": "ArgumentsError",
+      "export": "Adjugate",
       "treeShake": true
     },
     "functions/dist/subpath-evaluate.js": {
@@ -181,7 +181,7 @@
       "treeShake": true
     },
     "linalg/dist/index.js": {
-      "export": "BsrMatrix",
+      "export": "Adjugate",
       "treeShake": true
     },
     "arithmetic/dist/index.js": {
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1769472
+      "maxBytes": 1802240
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1769472
+      "maxBytes": 1802240
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1769472
+      "maxBytes": 1802240
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2818048
+      "maxBytes": 2949120
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2818048
+      "maxBytes": 2949120
     }
   ]
 }

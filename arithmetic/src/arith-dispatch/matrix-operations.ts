@@ -132,9 +132,35 @@ export function matvec(
 }
 
 /**
- * Outer product of two vectors: a row-major `a.length x b.length` matrix.
+ * Outer product of two vectors.
+ *
+ * By default (or `{ shape: 'flat' }`), returns a row-major `Float64Array` of length
+ * `a.length * b.length` (backward-compatible fast path). With `{ shape: '2d' }`,
+ * returns a 2-D `number[][]` matrix of shape `[a.length, b.length]` (NumPy `numpy.outer`).
  */
-export function outer(a: Float64Array, b: Float64Array): Float64Array {
+export function outer(
+  a: ArrayLike<number>,
+  b: ArrayLike<number>,
+  opts: { shape: '2d' }
+): number[][];
+export function outer(
+  a: ArrayLike<number>,
+  b: ArrayLike<number>,
+  opts?: { shape?: 'flat' }
+): Float64Array;
+export function outer(
+  a: ArrayLike<number>,
+  b: ArrayLike<number>,
+  opts?: { shape?: 'flat' | '2d' }
+): Float64Array | number[][] {
+  if (opts?.shape === '2d') {
+    const out: number[][] = Array.from({ length: a.length }, (_, i) => {
+      const row = new Array<number>(b.length);
+      for (let j = 0; j < b.length; j++) row[j] = a[i] * b[j];
+      return row;
+    });
+    return out;
+  }
   const out = new Float64Array(a.length * b.length);
   for (let i = 0; i < a.length; i++) {
     for (let j = 0; j < b.length; j++) out[i * b.length + j] = a[i] * b[j];

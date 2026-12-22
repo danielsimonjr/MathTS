@@ -218,3 +218,6 @@ export { pad } from './operations/pad.js';
 export type { PadOptions } from './operations/pad.js';
 export { roll } from './operations/roll.js';
 export { flip } from './operations/flip.js';
+
+// Parity LINALG-1-p1 (#1703): Tensor-native page-wise, batched & Wolfram Array* operations
+export * from './operations/page-ops/index.js';
