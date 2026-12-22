@@ -127,8 +127,9 @@ Structure**. Don't duplicate it here — reference it.
 > dispatch is **AS→JS**. The legacy native-WASM path and its toolchain have been removed.
 >
 > - **`matrix`** loads it for consumers through `backendManager.initialize()` (SIMD
->   **matmul** on that manager path). Public `DenseMatrix.multiply` and `lu`/`qr`/`cholesky`
->   stay on JS unless a future benchmark wires them.
+>   **matmul** at ≥ 13,824 flops via `backendManager.multiply`, `DenseMatrix.multiply` /
+>   `matrix.multiply`, flat `matmul`, matrix `pow`, and `Tensor.matMul`). Public
+>   `lu`/`qr`/`cholesky` stay on JS unless a future benchmark wires them.
 > - **`functions`** ships the binary and AS bridges (bitwise, elementwise, interpolation,
 >   poly incl. fits, signal, sort incl. argsort/rank, special incl. Airy). A test proves each
 >   bridge runs its AS export once the module is loaded, but **nothing in the public API
