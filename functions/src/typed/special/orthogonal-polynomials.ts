@@ -9,6 +9,16 @@ import {
   MAX_RECURRENCE_ORDER,
   assertArrayWork,
 } from '../../shared/limits.js';
+import {
+  bernsteinBasisSymbolic,
+  orthopolyBinomialBigInt,
+  chebyshevTSymbolic,
+  chebyshevUSymbolic,
+  hermiteHSymbolic,
+  laguerreLSymbolic,
+  legendrePAssociatedSymbolic,
+  legendrePSymbolic,
+} from '../../shared/orthopoly-symbolic.js';
 import { numberLiteral, type registerWorkerKernels } from '../fast-paths/worker-kernels.js';
 
 /** 64-bit float (default for decimals) */
@@ -258,11 +268,150 @@ function assertPolynomialArrayWork(
   assertArrayWork(kind, n, xs.length, Math.ceil(steps), max);
 }
 
+/** Validate and extract a plain number array for orthogonal polynomial evaluation. */
+function assertNumberArray(name: string, arr: unknown[]): number[] {
+  const out = new Array<number>(arr.length);
+  for (let i = 0; i < arr.length; i++) {
+    const v = arr[i];
+    if (typeof v !== 'number') {
+      throw new TypeError(`${name}: array elements must be numbers, got ${typeof v} at index ${i}`);
+    }
+    out[i] = v;
+  }
+  return out;
+}
+
+/** Chebyshev polynomial of the second kind U_n(x). */
+function chebyshevUScalar(n: f64, x: f64): f64 {
+  if (!Number.isFinite(n) || n < 0) return NaN;
+  const ni = Math.round(n);
+  if (ni === 0) return 1;
+  if (ni === 1) return 2 * x;
+  if (ni > 4000000000) {
+    throw new RangeError(`chebyshevU: n = ${ni} exceeds the supported maximum of 4000000000`);
+  }
+  let prev = 1;
+  let curr = 2 * x;
+  for (let k = 2; k <= ni; k++) {
+    let next = 2 * x * curr - prev;
+    if (!Number.isFinite(next)) {
+      next = 2 * (x * curr - 0.5 * prev);
+      if (Number.isNaN(next)) return NaN;
+      if (!Number.isFinite(next)) return x < 0 && ni % 2 === 1 ? -Infinity : Infinity;
+    }
+    prev = curr;
+    curr = next;
+  }
+  return curr;
+}
+
+/** Generalized Laguerre polynomial L_n^(alpha)(x). */
+function laguerreLGeneralizedScalar(n: f64, alpha: f64, x: f64): f64 {
+  if (!Number.isFinite(n) || !Number.isFinite(alpha) || n < 0) return NaN;
+  if (!Number.isInteger(n)) {
+    throw new RangeError(`laguerreL: degree n must be a non-negative integer, got ${n}`);
+  }
+  if (n === 0) return 1;
+  if (n === 1) return 1 + alpha - x;
+  if (n > 1000000000) {
+    throw new RangeError(`laguerreL: n = ${n} exceeds the supported maximum of 1000000000`);
+  }
+  const big = Math.pow(2, 600);
+  const small = Math.pow(2, -600);
+  let prev = 1;
+  let curr = 1 + alpha - x;
+  let e = 0;
+  for (let k = 2; k <= n; k++) {
+    const next = ((2 * k - 1 + alpha - x) * curr - (k - 1 + alpha) * prev) / k;
+    if (Number.isNaN(next)) return NaN;
+    if (!Number.isFinite(next)) return x > 0 && n % 2 === 1 ? -Infinity : Infinity;
+    prev = curr;
+    curr = next;
+    if (Math.abs(curr) > big) {
+      prev *= small;
+      curr *= small;
+      e++;
+    }
+  }
+  for (let i = 0; i < e && curr !== 0 && Number.isFinite(curr); i++) curr *= big;
+  return curr;
+}
+
+/** Associated Legendre function P_n^m(x) with Condon-Shortley phase. */
+function legendrePAssociatedScalar(n: f64, m: f64, x: f64): f64 {
+  if (!Number.isFinite(n) || !Number.isFinite(m) || Number.isNaN(x)) return NaN;
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError(`legendreP: degree n must be a non-negative integer, got ${n}`);
+  }
+  if (!Number.isInteger(m)) {
+    throw new RangeError(`legendreP: order m must be an integer, got ${m}`);
+  }
+  const absM = Math.abs(m);
+  if (absM > n) return 0;
+  if (m === 0) return legendrePScalar(n, x);
+  if (Math.abs(x) > 1 && absM % 2 === 1) return NaN;
+
+  // P_m^m(x) = (-1)^m * (2m - 1)!! * (1 - x^2)^(m/2)
+  const oneMinusX2 = 1 - x * x;
+  const factor = Math.pow(oneMinusX2, absM / 2);
+  let dblFact = 1;
+  for (let i = 1; i <= absM; i++) {
+    dblFact *= 2 * i - 1;
+  }
+  const pmm = (absM % 2 === 1 ? -1 : 1) * dblFact * factor;
+
+  let res: number;
+  if (n === absM) {
+    res = pmm;
+  } else {
+    let pmmp1 = x * (2 * absM + 1) * pmm;
+    if (n === absM + 1) {
+      res = pmmp1;
+    } else {
+      let prev = pmm;
+      let curr = pmmp1;
+      for (let k = absM + 2; k <= n; k++) {
+        const next = ((2 * k - 1) * x * curr - (k + absM - 1) * prev) / (k - absM);
+        prev = curr;
+        curr = next;
+      }
+      res = curr;
+    }
+  }
+
+  if (m < 0) {
+    let ratio = 1;
+    for (let k = n - absM + 1; k <= n + absM; k++) ratio *= k;
+    res *= (absM % 2 === 1 ? -1 : 1) / ratio;
+  }
+  return res;
+}
+
+/** Bernstein basis polynomial B_{k,n}(x) = C(n, k) * x^k * (1 - x)^(n - k). */
+function bernsteinBasisScalar(n: f64, k: f64, x: f64): f64 {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError(`bernstein: degree n must be a non-negative integer, got ${n}`);
+  }
+  if (!Number.isInteger(k)) {
+    throw new RangeError(`bernstein: index k must be an integer, got ${k}`);
+  }
+  if (Number.isNaN(x)) return NaN;
+  if (k < 0 || k > n) return 0;
+  const coeff = Number(orthopolyBinomialBigInt(n, k));
+  const xPow = k === 0 ? 1 : Math.pow(x, k);
+  const omxPow = n - k === 0 ? 1 : Math.pow(1 - x, n - k);
+  return coeff * xPow * omxPow;
+}
+
 /**
  * Chebyshev polynomial of the first kind T_n(x).
  *
+ * Accepts a scalar `number`, a `Float64Array`, a plain `number[]`, or a
+ * symbolic variable/expression `string` (returning the exact expanded
+ * polynomial string).
+ *
  * @param n - Degree
- * @param x - Input value, or Float64Array of values
+ * @param x - Input value, array of values, or symbolic variable string
  * @returns T_n(x)
  */
 export const chebyshevT = mathTyped('chebyshevT', {
@@ -271,13 +420,46 @@ export const chebyshevT = mathTyped('chebyshevT', {
     assertPolynomialArrayWork('chebyshevT', n, x);
     return f64Unary(x, (v) => chebyshevTScalar(n, v));
   },
+  'number, Array': (n: f64, x: unknown[]): number[] => {
+    const nums = assertNumberArray('chebyshevT', x);
+    assertPolynomialArrayWork('chebyshevT', n, new Float64Array(nums));
+    return nums.map((v) => chebyshevTScalar(n, v));
+  },
+  'number, string': (n: f64, x: string): string => chebyshevTSymbolic(n, x),
+});
+
+/**
+ * Chebyshev polynomial of the second kind U_n(x).
+ *
+ * Accepts a scalar `number`, a `Float64Array`, a plain `number[]`, or a
+ * symbolic variable/expression `string`.
+ *
+ * @param n - Non-negative integer degree
+ * @param x - Input value, array of values, or symbolic variable string
+ * @returns U_n(x)
+ */
+export const chebyshevU = mathTyped('chebyshevU', {
+  'number, number': chebyshevUScalar,
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
+    assertPolynomialArrayWork('chebyshevT', n, x);
+    return f64Unary(x, (v) => chebyshevUScalar(n, v));
+  },
+  'number, Array': (n: f64, x: unknown[]): number[] => {
+    const nums = assertNumberArray('chebyshevU', x);
+    assertPolynomialArrayWork('chebyshevT', n, new Float64Array(nums));
+    return nums.map((v) => chebyshevUScalar(n, v));
+  },
+  'number, string': (n: f64, x: string): string => chebyshevUSymbolic(n, x),
 });
 
 /**
  * Hermite polynomial H_n(x) (physicist's convention).
  *
+ * Accepts a scalar `number`, a `Float64Array`, a plain `number[]`, or a
+ * symbolic variable/expression `string`.
+ *
  * @param n - Degree
- * @param x - Input value, or Float64Array of values
+ * @param x - Input value, array of values, or symbolic variable string
  * @returns H_n(x)
  */
 export const hermiteH = mathTyped('hermiteH', {
@@ -286,14 +468,26 @@ export const hermiteH = mathTyped('hermiteH', {
     assertPolynomialArrayWork('hermiteH', n, x);
     return f64Unary(x, (v) => hermiteHScalar(n, v));
   },
+  'number, Array': (n: f64, x: unknown[]): number[] => {
+    const nums = assertNumberArray('hermiteH', x);
+    assertPolynomialArrayWork('hermiteH', n, new Float64Array(nums));
+    return nums.map((v) => hermiteHScalar(n, v));
+  },
+  'number, string': (n: f64, x: string): string => hermiteHSymbolic(n, x),
 });
 
 /**
- * Laguerre polynomial L_n(x).
+ * Laguerre polynomial `L_n(x)` and generalized (associated) Laguerre
+ * polynomial `L_n^(alpha)(x)`.
+ *
+ * Accepts 2 arguments `(n, x)` for ordinary Laguerre or 3 arguments
+ * `(n, alpha, x)` for generalized Laguerre. `x` may be a `number`,
+ * `Float64Array`, plain `number[]`, or symbolic `string`.
  *
  * @param n - Degree
- * @param x - Input value, or Float64Array of values
- * @returns L_n(x)
+ * @param alphaOrX - Parameter alpha (3-arg) or input value (2-arg)
+ * @param x - Input value (3-arg)
+ * @returns `L_n(x)` or `L_n^(alpha)(x)`
  */
 export const laguerreL = mathTyped('laguerreL', {
   'number, number': laguerreLScalar,
@@ -301,14 +495,37 @@ export const laguerreL = mathTyped('laguerreL', {
     assertPolynomialArrayWork('laguerreL', n, x);
     return f64Unary(x, (v) => laguerreLScalar(n, v));
   },
+  'number, Array': (n: f64, x: unknown[]): number[] => {
+    const nums = assertNumberArray('laguerreL', x);
+    assertPolynomialArrayWork('laguerreL', n, new Float64Array(nums));
+    return nums.map((v) => laguerreLScalar(n, v));
+  },
+  'number, string': (n: f64, x: string): string => laguerreLSymbolic(n, 0, x),
+  'number, number, number': laguerreLGeneralizedScalar,
+  'number, number, Float64Array': (n: f64, alpha: f64, x: Float64Array): Float64Array => {
+    assertPolynomialArrayWork('laguerreL', n, x);
+    return f64Unary(x, (v) => laguerreLGeneralizedScalar(n, alpha, v));
+  },
+  'number, number, Array': (n: f64, alpha: f64, x: unknown[]): number[] => {
+    const nums = assertNumberArray('laguerreL', x);
+    assertPolynomialArrayWork('laguerreL', n, new Float64Array(nums));
+    return nums.map((v) => laguerreLGeneralizedScalar(n, alpha, v));
+  },
+  'number, number, string': (n: f64, alpha: f64, x: string): string =>
+    laguerreLSymbolic(n, alpha, x),
 });
 
 /**
- * Legendre polynomial P_n(x).
+ * Legendre polynomial `P_n(x)` and associated Legendre function `P_n^m(x)`.
+ *
+ * Accepts 2 arguments `(n, x)` for ordinary Legendre or 3 arguments
+ * `(n, m, x)` for associated Legendre (with Condon-Shortley phase). `x` may be
+ * a `number`, `Float64Array`, plain `number[]`, or symbolic `string`.
  *
  * @param n - Degree
- * @param x - Input value in [-1, 1], or Float64Array of values
- * @returns P_n(x)
+ * @param mOrX - Order m (3-arg) or input value (2-arg)
+ * @param x - Input value (3-arg)
+ * @returns `P_n(x)` or `P_n^m(x)`
  */
 export const legendreP = mathTyped('legendreP', {
   'number, number': legendrePScalar,
@@ -316,7 +533,119 @@ export const legendreP = mathTyped('legendreP', {
     assertPolynomialArrayWork('legendreP', n, x);
     return f64Unary(x, (v) => legendrePScalar(n, v));
   },
+  'number, Array': (n: f64, x: unknown[]): number[] => {
+    const nums = assertNumberArray('legendreP', x);
+    assertPolynomialArrayWork('legendreP', n, new Float64Array(nums));
+    return nums.map((v) => legendrePScalar(n, v));
+  },
+  'number, string': (n: f64, x: string): string => legendrePSymbolic(n, x),
+  'number, number, number': legendrePAssociatedScalar,
+  'number, number, Float64Array': (n: f64, m: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => legendrePAssociatedScalar(n, m, v)),
+  'number, number, Array': (n: f64, m: f64, x: unknown[]): number[] =>
+    assertNumberArray('legendreP', x).map((v) => legendrePAssociatedScalar(n, m, v)),
+  'number, number, string': (n: f64, m: f64, x: string): string =>
+    legendrePAssociatedSymbolic(n, m, x),
 });
+
+/** Evaluate the n-th degree Bernstein polynomial approximation of `f` at scalar `t`. */
+function bernsteinApproxScalar(f: (u: number) => number, n: f64, t: f64): f64 {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError(`bernstein: degree n must be a non-negative integer, got ${n}`);
+  }
+  if (Number.isNaN(t)) return NaN;
+  if (n === 0) return f(0);
+  let sum = 0;
+  for (let k = 0; k <= n; k++) {
+    sum += f(k / n) * bernsteinBasisScalar(n, k, t);
+  }
+  return sum;
+}
+
+/**
+ * Bernstein basis polynomial `B_{k,n}(x) = C(n, k) * x^k * (1 - x)^(n - k)`,
+ * or MATLAB-style Bernstein polynomial approximation `bernstein(f, n, t)`.
+ *
+ * - `bernstein(n, k, x)` evaluates the basis polynomial at a `number`,
+ *   `Float64Array`, `number[]`, or symbolic variable `string`.
+ * - `bernstein(f, n, t)` evaluates the `n`-th degree Bernstein approximation of
+ *   a callback `f: (u: number) => number` at `t`.
+ *
+ * @param nOrFn - Degree `n` (basis mode) or function `f` (approximation mode)
+ * @param kOrN - Basis index `k` (basis mode) or degree `n` (approximation mode)
+ * @param x - Evaluation point(s) or symbolic variable string
+ * @returns Evaluated value(s) or symbolic expression string
+ */
+export const bernstein = mathTyped('bernstein', {
+  'number, number, number': bernsteinBasisScalar,
+  'number, number, Float64Array': (n: f64, k: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => bernsteinBasisScalar(n, k, v)),
+  'number, number, Array': (n: f64, k: f64, x: unknown[]): number[] =>
+    assertNumberArray('bernstein', x).map((v) => bernsteinBasisScalar(n, k, v)),
+  'number, number, string': (n: f64, k: f64, x: string): string => bernsteinBasisSymbolic(n, k, x),
+  'function, number, number': (f: (u: number) => number, n: f64, t: f64): f64 =>
+    bernsteinApproxScalar(f, n, t),
+  'function, number, Float64Array': (
+    f: (u: number) => number,
+    n: f64,
+    t: Float64Array
+  ): Float64Array => f64Unary(t, (v) => bernsteinApproxScalar(f, n, v)),
+  'function, number, Array': (f: (u: number) => number, n: f64, t: unknown[]): number[] =>
+    assertNumberArray('bernstein', t).map((v) => bernsteinApproxScalar(f, n, v)),
+});
+
+/**
+ * Construct the Bernstein matrix of degree `n`.
+ *
+ * Matches MATLAB's `bernsteinMatrix(n, t)`: entry `(i, j)` is
+ * `B_{j,n}(t_i) = C(n, j) * t_i^j * (1 - t_i)^(n - j)` for `j = 0, ..., n`.
+ * When `t` is omitted, defaults to `[0, 1/n, 2/n, ..., 1]` (or `[0]` when
+ * `n = 0`), yielding an `(n + 1) x (n + 1)` matrix. Supports numeric vectors
+ * (`number[]`, `Float64Array`) and symbolic variables (`string`, `string[]`).
+ *
+ * @param n - Non-negative integer degree
+ * @param t - Optional evaluation points or symbolic variable(s)
+ * @returns Numeric `number[][]` or symbolic `string[][]` Bernstein matrix
+ */
+export function bernsteinMatrix(n: number): number[][];
+export function bernsteinMatrix(n: number, t: readonly number[] | Float64Array): number[][];
+export function bernsteinMatrix(n: number, t: string | readonly string[]): string[][];
+export function bernsteinMatrix(
+  n: number,
+  t?: readonly number[] | Float64Array | string | readonly string[]
+): number[][] | string[][] {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError(`bernsteinMatrix: degree n must be a non-negative integer, got ${n}`);
+  }
+  if (n > 200) {
+    throw new RangeError(`bernsteinMatrix: degree ${n} exceeds maximum of 200`);
+  }
+  if (t === undefined) {
+    const pts = n === 0 ? [0] : Array.from({ length: n + 1 }, (_, i) => i / n);
+    return pts.map((ti) => Array.from({ length: n + 1 }, (_, j) => bernsteinBasisScalar(n, j, ti)));
+  }
+  if (typeof t === 'string') {
+    return [Array.from({ length: n + 1 }, (_, j) => bernsteinBasisSymbolic(n, j, t))];
+  }
+  if (t instanceof Float64Array) {
+    const out: number[][] = new Array(t.length);
+    for (let i = 0; i < t.length; i++) {
+      out[i] = Array.from({ length: n + 1 }, (_, j) => bernsteinBasisScalar(n, j, t[i]));
+    }
+    return out;
+  }
+  if (!Array.isArray(t)) {
+    throw new TypeError(
+      'bernsteinMatrix: t must be a numeric array, Float64Array, string, or string[]'
+    );
+  }
+  if (t.length === 0) return [];
+  if (t.every((v) => typeof v === 'string')) {
+    return t.map((ti) => Array.from({ length: n + 1 }, (_, j) => bernsteinBasisSymbolic(n, j, ti)));
+  }
+  const nums = assertNumberArray('bernsteinMatrix', t);
+  return nums.map((ti) => Array.from({ length: n + 1 }, (_, j) => bernsteinBasisScalar(n, j, ti)));
+}
 
 export default {
   chebyshevT: [
@@ -324,6 +653,12 @@ export default {
     1,
     (n: number) =>
       kernelSource([chebyshevTScalar], `(x) => chebyshevTScalar(${numberLiteral(n)}, x)`),
+  ],
+  chebyshevU: [
+    1,
+    1,
+    (n: number) =>
+      kernelSource([chebyshevUScalar], `(x) => chebyshevUScalar(${numberLiteral(n)}, x)`),
   ],
   hermiteH: [
     1,

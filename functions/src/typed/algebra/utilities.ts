@@ -134,46 +134,65 @@ export function element<T>(arr: T[], index: number): T {
 }
 
 /**
- * Eliminate a variable from a system of polynomial equations (`"lhs = rhs"`
- * strings) by computing the ELIMINATION IDEAL: a lex Gröbner basis with the
- * eliminated variable ordered first, keeping the basis elements free of it.
+ * Eliminate one or more variables from a system of polynomial equations
+ * (`"lhs = rhs"` or bare polynomial `"expr"` treated as `"expr = 0"`) by
+ * computing the elimination ideal: a lex Gröbner basis with the eliminated
+ * variable(s) ordered first, keeping the basis elements free of them.
  * Returns the surviving relations as `"<poly> = 0"` strings.
  *
- * B-5: the former implementation returned decorative strings
- * (`"(A) - (B) [x eliminated]"`) — not equations — and echoed non-equation
- * input unchanged. It now performs real elimination and throws on input it
- * cannot parse as polynomial equations.
- *
- * @param system - Array of equation strings (`"lhs = rhs"` — the `=` is required)
- * @param variable - Variable to eliminate
+ * @param system - Array of equation or polynomial strings
+ * @param variable - Variable name or array of variable names to eliminate
  * @returns The eliminated system as `"<poly> = 0"` strings
  */
-export function eliminate(system: string[], variable: string): string[] {
+export function eliminate(system: string[], variable: string | string[]): string[] {
+  if (!Array.isArray(system) || system.length === 0) {
+    throw new TypeError('eliminate: system must be a non-empty array of equation strings');
+  }
+  const elimVars = Array.isArray(variable) ? variable : [variable];
+  if (elimVars.length === 0 || elimVars.some((v) => typeof v !== 'string' || v.trim() === '')) {
+    throw new TypeError('eliminate: variable must be a non-empty string or string array');
+  }
+  const elimSet = new Set(elimVars);
   // Discover the variable set from the equations themselves (AST symbols).
   const symbols = new Set<string>();
   const polysSrc: string[] = [];
   for (const eq of system) {
-    const parts = eq.split('=');
-    if (parts.length !== 2) {
-      throw new Error(`eliminate: '${eq}' is not an equation (expected exactly one '=')`);
+    if (typeof eq !== 'string' || eq.trim() === '') {
+      throw new TypeError('eliminate: every equation in system must be a non-empty string');
     }
-    const polySrc = `(${parts[0]}) - (${parts[1]})`;
+    let polySrc: string;
+    if (eq.includes('=')) {
+      const parts = eq.split('=');
+      if (parts.length !== 2) {
+        throw new Error(`eliminate: '${eq}' is not an equation (expected at most one '=')`);
+      }
+      polySrc = `(${parts[0]}) - (${parts[1]})`;
+    } else {
+      polySrc = eq.trim();
+    }
     polysSrc.push(polySrc);
     for (const m of polySrc.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) symbols.add(m[0]);
   }
-  if (!symbols.has(variable)) {
-    // Nothing to eliminate — the system is already free of the variable.
-    return polysSrc.map((s) => `${s} = 0`);
+  const activeElim = elimVars.filter((v) => symbols.has(v));
+  const otherVars = [...symbols].filter((s) => !elimSet.has(s)).sort();
+  const vars = [...activeElim, ...otherVars];
+  // Parse all polynomials up front so invalid syntax (e.g. 'not an equation') always throws.
+  const parsed = polysSrc.map((s) => polyFromExpression(s, vars.length > 0 ? vars : ['_']));
+  if (activeElim.length === 0) {
+    return parsed.map((p) => `${idealPolyToString(p, vars.length > 0 ? vars : ['_'])} = 0`);
   }
-  // Lex order with the eliminated variable FIRST (most significant), so the
-  // basis elements whose leading terms avoid it form the elimination ideal.
-  const vars = [variable, ...[...symbols].filter((s) => s !== variable).sort()];
-  const parsed = polysSrc.map((s) => polyFromExpression(s, vars));
   const basis = buchberger(parsed);
-  const survived = basis.filter((b) => b.every((t) => t.powers[0] === 0));
+  const survived = basis.filter((b) =>
+    b.every((t) => {
+      for (let i = 0; i < activeElim.length; i++) {
+        if (t.powers[i] !== 0) return false;
+      }
+      return true;
+    })
+  );
   if (survived.length === 0) {
     throw new Error(
-      `eliminate: no relations survive eliminating '${variable}' (system may be underdetermined)`
+      `eliminate: no relations survive eliminating '${elimVars.join(', ')}' (system may be underdetermined)`
     );
   }
   return survived.map((b) => `${idealPolyToString(b, vars)} = 0`);

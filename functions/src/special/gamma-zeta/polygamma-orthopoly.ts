@@ -25,6 +25,7 @@
 
 import { digamma } from '../../typed/special.js';
 import { assertLoopOrder, MAX_GEGENBAUER_ORDER, MAX_JACOBI_ORDER } from '../../shared/limits.js';
+import { gegenbauerCSymbolic, jacobiPSymbolic } from '../../shared/orthopoly-symbolic.js';
 
 /** Largest argument shift that `polygamma` runs (a shift of 2.5e9 took 24.2 s). */
 const MAX_POLYGAMMA_SHIFT = 2_000_000_000;
@@ -111,20 +112,7 @@ export function trigamma(x: number): number {
   return polygamma(1, x);
 }
 
-/**
- * Jacobi polynomial P_n^(alpha,beta)(x), evaluated via the standard
- * three-term recurrence (DLMF 18.9.2).
- *
- * @param n - Degree (nonnegative integer)
- * @param alpha - Parameter alpha (> -1)
- * @param beta - Parameter beta (> -1)
- * @param x - Evaluation point
- * @returns P_n^(alpha,beta)(x)
- *
- * @example
- * jacobiP(2, 1, 1, 0.5) // 0.1875
- */
-export function jacobiP(n: number, alpha: number, beta: number, x: number): number {
+function jacobiPScalar(n: number, alpha: number, beta: number, x: number): number {
   if (!Number.isInteger(n) || n < 0) {
     throw new Error('jacobiP: n must be a nonnegative integer');
   }
@@ -150,18 +138,51 @@ export function jacobiP(n: number, alpha: number, beta: number, x: number): numb
 }
 
 /**
- * Gegenbauer (ultraspherical) polynomial C_n^(alpha)(x), evaluated via the
- * standard three-term recurrence (DLMF 18.9.1).
+ * Jacobi polynomial P_n^(alpha,beta)(x), evaluated via the standard
+ * three-term recurrence (DLMF 18.9.2), or returned as an exact symbolic
+ * polynomial string when `x` is a variable string.
  *
  * @param n - Degree (nonnegative integer)
- * @param alpha - Parameter alpha (> -1/2, alpha != 0)
- * @param x - Evaluation point
- * @returns C_n^(alpha)(x)
+ * @param alpha - Parameter alpha (> -1)
+ * @param beta - Parameter beta (> -1)
+ * @param x - Evaluation point, numeric array, Float64Array, or symbolic variable string
+ * @returns P_n^(alpha,beta)(x)
  *
  * @example
- * gegenbauerC(2, 1, 1) // 3 (C_2^(1)(x) = 4x^2 - 1)
+ * jacobiP(2, 1, 1, 0.5) // 0.1875
+ * jacobiP(2, 1, 1, 'x') // '15*x^2/4 - 3/4'
  */
-export function gegenbauerC(n: number, alpha: number, x: number): number {
+export function jacobiP(n: number, alpha: number, beta: number, x: number): number;
+export function jacobiP(n: number, alpha: number, beta: number, x: Float64Array): Float64Array;
+export function jacobiP(n: number, alpha: number, beta: number, x: readonly number[]): number[];
+export function jacobiP(n: number, alpha: number, beta: number, x: string): string;
+export function jacobiP(
+  n: number,
+  alpha: number,
+  beta: number,
+  x: number | Float64Array | readonly number[] | string
+): number | Float64Array | number[] | string {
+  if (typeof x === 'string') return jacobiPSymbolic(n, alpha, beta, x);
+  if (typeof x === 'number') return jacobiPScalar(n, alpha, beta, x);
+  if (x instanceof Float64Array) {
+    const out = new Float64Array(x.length);
+    for (let i = 0; i < x.length; i++) out[i] = jacobiPScalar(n, alpha, beta, x[i]);
+    return out;
+  }
+  if (Array.isArray(x)) {
+    return x.map((v, i) => {
+      if (typeof v !== 'number') {
+        throw new TypeError(
+          `jacobiP: array elements must be numbers, got ${typeof v} at index ${i}`
+        );
+      }
+      return jacobiPScalar(n, alpha, beta, v);
+    });
+  }
+  throw new TypeError(`jacobiP: expected number, array, Float64Array, or string for x`);
+}
+
+function gegenbauerCScalar(n: number, alpha: number, x: number): number {
   if (!Number.isInteger(n) || n < 0) {
     throw new Error('gegenbauerC: n must be a nonnegative integer');
   }
@@ -179,4 +200,47 @@ export function gegenbauerC(n: number, alpha: number, x: number): number {
     cCurr = cNext;
   }
   return cCurr;
+}
+
+/**
+ * Gegenbauer (ultraspherical) polynomial C_n^(alpha)(x), evaluated via the
+ * standard three-term recurrence (DLMF 18.9.1), or returned as an exact
+ * symbolic polynomial string when `x` is a variable string.
+ *
+ * @param n - Degree (nonnegative integer)
+ * @param alpha - Parameter alpha (> -1/2, alpha != 0)
+ * @param x - Evaluation point, numeric array, Float64Array, or symbolic variable string
+ * @returns C_n^(alpha)(x)
+ *
+ * @example
+ * gegenbauerC(2, 1, 1)   // 3 (C_2^(1)(x) = 4x^2 - 1)
+ * gegenbauerC(2, 1, 'x') // '4*x^2 - 1'
+ */
+export function gegenbauerC(n: number, alpha: number, x: number): number;
+export function gegenbauerC(n: number, alpha: number, x: Float64Array): Float64Array;
+export function gegenbauerC(n: number, alpha: number, x: readonly number[]): number[];
+export function gegenbauerC(n: number, alpha: number, x: string): string;
+export function gegenbauerC(
+  n: number,
+  alpha: number,
+  x: number | Float64Array | readonly number[] | string
+): number | Float64Array | number[] | string {
+  if (typeof x === 'string') return gegenbauerCSymbolic(n, alpha, x);
+  if (typeof x === 'number') return gegenbauerCScalar(n, alpha, x);
+  if (x instanceof Float64Array) {
+    const out = new Float64Array(x.length);
+    for (let i = 0; i < x.length; i++) out[i] = gegenbauerCScalar(n, alpha, x[i]);
+    return out;
+  }
+  if (Array.isArray(x)) {
+    return x.map((v, i) => {
+      if (typeof v !== 'number') {
+        throw new TypeError(
+          `gegenbauerC: array elements must be numbers, got ${typeof v} at index ${i}`
+        );
+      }
+      return gegenbauerCScalar(n, alpha, v);
+    });
+  }
+  throw new TypeError(`gegenbauerC: expected number, array, Float64Array, or string for x`);
 }

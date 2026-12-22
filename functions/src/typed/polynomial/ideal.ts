@@ -453,19 +453,6 @@ function lcmPowers(a: number[], b: number[]): number[] {
   return out;
 }
 
-function sPoly(f: Poly, g: Poly): Poly {
-  const l = lcmPowers(f[0].powers, g[0].powers);
-  const mfPowers = new Array(l.length);
-  const mgPowers = new Array(l.length);
-  for (let i = 0; i < l.length; i++) {
-    mfPowers[i] = l[i] - f[0].powers[i];
-    mgPowers[i] = l[i] - g[0].powers[i];
-  }
-  const mf: Poly = [{ coeff: 1 / f[0].coeff, powers: mfPowers }];
-  const mg: Poly = [{ coeff: 1 / g[0].coeff, powers: mgPowers }];
-  return polySub(polyMul(mf, f), polyMul(mg, g));
-}
-
 /** Leading-coefficient-normalize (monic). */
 function monic(p: Poly): Poly {
   if (p.length === 0) return p;
@@ -477,17 +464,223 @@ function monic(p: Poly): Poly {
   return out;
 }
 
+/** Supported monomial orderings for multivariate polynomial division and Gröbner bases. */
+export type MonomialOrder = 'lex' | 'grlex' | 'grevlex';
+
+/** Options for Buchberger's algorithm ({@link buchberger}) and {@link groebnerBasis}. */
+export interface BuchbergerOptions {
+  /** Monomial ordering: `'lex'` (default), `'grlex'`, or `'grevlex'`. */
+  monomialOrder?: MonomialOrder;
+  /** Optional prime integer modulus `p >= 2` to compute the basis over `F_p`. */
+  modulus?: number;
+}
+
+/** Compare two exponent vectors under the chosen monomial ordering: positive when `a > b`. */
+export function comparePowers(a: number[], b: number[], order: MonomialOrder = 'lex'): number {
+  if (order === 'lex') return cmpPowers(a, b);
+  let da = 0;
+  let db = 0;
+  for (let i = 0; i < a.length; i++) {
+    da += a[i];
+    db += b[i];
+  }
+  if (da !== db) return da - db;
+  if (order === 'grlex') return cmpPowers(a, b);
+  // grevlex: compare from the last variable backwards; smaller exponent wins!
+  for (let i = a.length - 1; i >= 0; i--) {
+    if (a[i] !== b[i]) return b[i] - a[i];
+  }
+  return 0;
+}
+
+/** Check primality of a positive integer `p >= 2` for finite-field Gröbner bases. */
+function isPrimeInt(p: number): boolean {
+  if (!Number.isSafeInteger(p) || p < 2) return false;
+  if (p === 2 || p === 3) return true;
+  if (p % 2 === 0 || p % 3 === 0) return false;
+  for (let d = 5; d * d <= p; d += 6) {
+    if (p % d === 0 || p % (d + 2) === 0) return false;
+  }
+  return true;
+}
+
+/** Reduce an integer modulo prime `p` into `[0, p)`. */
+function modPNum(a: number, p: number): number {
+  const r = Math.round(a) % p;
+  return r < 0 ? r + p : r;
+}
+
+/** Multiplicative inverse of `a` mod prime `p` (`1 <= a < p`). */
+function invModPrime(a: number, p: number): number {
+  let t = 0;
+  let newT = 1;
+  let r = p;
+  let newR = modPNum(a, p);
+  if (newR === 0) throw new RangeError('Division by zero modulo prime');
+  while (newR !== 0) {
+    const q = Math.trunc(r / newR);
+    [t, newT] = [newT, t - q * newT];
+    [r, newR] = [newR, r - q * newR];
+  }
+  return t < 0 ? t + p : t;
+}
+
+/** Normalize a polynomial under an arbitrary monomial order (and optional prime modulus). */
+function normalizeWithOrder(p: Poly, order: MonomialOrder, modulus?: number): Poly {
+  if (modulus === undefined) {
+    const base = normalize(p);
+    if (order === 'lex') return base;
+    return base.sort((a, b) => comparePowers(b.powers, a.powers, order));
+  }
+  const byKey = new Map<string, { coeff: number; powers: number[] }>();
+  for (const t of p) {
+    if (!Number.isFinite(t.coeff) || Math.abs(t.coeff - Math.round(t.coeff)) > 1e-9) {
+      throw new RangeError(
+        `groebnerBasis: modulus ${modulus} requires integer polynomial coefficients`
+      );
+    }
+    const key = t.powers.join(',');
+    const prev = byKey.get(key);
+    const c = modPNum(t.coeff, modulus);
+    if (prev) {
+      prev.coeff = modPNum(prev.coeff + c, modulus);
+    } else {
+      byKey.set(key, { coeff: c, powers: [...t.powers] });
+    }
+  }
+  const out: Poly = [];
+  for (const { coeff, powers } of byKey.values()) {
+    if (coeff !== 0) out.push({ coeff, powers });
+  }
+  return out.sort((a, b) => comparePowers(b.powers, a.powers, order));
+}
+
+function polyMulOrdered(a: Poly, b: Poly, order: MonomialOrder, modulus?: number): Poly {
+  if (modulus === undefined) {
+    const prod = polyMul(a, b);
+    return order === 'lex' ? prod : prod.sort((x, y) => comparePowers(y.powers, x.powers, order));
+  }
+  const byKey = new Map<string, { coeff: number; powers: number[] }>();
+  for (const ta of a) {
+    for (const tb of b) {
+      const powers = new Array<number>(ta.powers.length);
+      for (let i = 0; i < ta.powers.length; i++) powers[i] = ta.powers[i] + tb.powers[i];
+      const key = powers.join(',');
+      const c = modPNum(ta.coeff * tb.coeff, modulus);
+      const prev = byKey.get(key);
+      if (prev) prev.coeff = modPNum(prev.coeff + c, modulus);
+      else byKey.set(key, { coeff: c, powers });
+      if (byKey.size > MAX_POLYNOMIAL_TERMS) throw new PolynomialSizeError();
+    }
+  }
+  const out: Poly = [];
+  for (const { coeff, powers } of byKey.values()) {
+    if (coeff !== 0) out.push({ coeff, powers });
+  }
+  return out.sort((x, y) => comparePowers(y.powers, x.powers, order));
+}
+
+function polySubOrdered(a: Poly, b: Poly, order: MonomialOrder, modulus?: number): Poly {
+  if (modulus === undefined) {
+    const diff = polySub(a, b);
+    return order === 'lex' ? diff : diff.sort((x, y) => comparePowers(y.powers, x.powers, order));
+  }
+  const negB = b.map((t) => ({ coeff: modPNum(-t.coeff, modulus), powers: [...t.powers] }));
+  return normalizeWithOrder([...a, ...negB], order, modulus);
+}
+
+function monicOrdered(p: Poly, order: MonomialOrder, modulus?: number): Poly {
+  if (p.length === 0) return p;
+  if (modulus === undefined) return monic(p);
+  const inv = invModPrime(p[0].coeff, modulus);
+  return normalizeWithOrder(
+    p.map((t) => ({ coeff: modPNum(t.coeff * inv, modulus), powers: [...t.powers] })),
+    order,
+    modulus
+  );
+}
+
+function sPolyOrdered(f: Poly, g: Poly, order: MonomialOrder, modulus?: number): Poly {
+  const l = lcmPowers(f[0].powers, g[0].powers);
+  const mfPowers = new Array<number>(l.length);
+  const mgPowers = new Array<number>(l.length);
+  for (let i = 0; i < l.length; i++) {
+    mfPowers[i] = l[i] - f[0].powers[i];
+    mgPowers[i] = l[i] - g[0].powers[i];
+  }
+  const cf = modulus === undefined ? 1 / f[0].coeff : invModPrime(f[0].coeff, modulus);
+  const cg = modulus === undefined ? 1 / g[0].coeff : invModPrime(g[0].coeff, modulus);
+  const mf: Poly = [{ coeff: cf, powers: mfPowers }];
+  const mg: Poly = [{ coeff: cg, powers: mgPowers }];
+  return polySubOrdered(
+    polyMulOrdered(mf, f, order, modulus),
+    polyMulOrdered(mg, g, order, modulus),
+    order,
+    modulus
+  );
+}
+
+function polyReduceOrdered(
+  p: Poly,
+  G: Poly[] | DivisorGeobucket,
+  order: MonomialOrder,
+  modulus?: number
+): Poly {
+  if (order === 'lex' && modulus === undefined) return polyReduce(p, G);
+  const rem: Poly = [];
+  let work = normalizeWithOrder(p, order, modulus);
+  let guard = 0;
+  const index = Array.isArray(G) ? new DivisorGeobucket(G) : G;
+  while (work.length > 0) {
+    if (++guard > 20_000) {
+      throw new Error('polyReduce: iteration cap exceeded (system too large for this CAS)');
+    }
+    const lt = work[0];
+    const g = index.find(lt.powers);
+    if (g) {
+      const powers = new Array<number>(lt.powers.length);
+      for (let i = 0; i < lt.powers.length; i++) {
+        powers[i] = lt.powers[i] - g[0].powers[i];
+      }
+      const scale =
+        modulus === undefined
+          ? lt.coeff / g[0].coeff
+          : modPNum(lt.coeff * invModPrime(g[0].coeff, modulus), modulus);
+      const factor: Poly = [{ coeff: scale, powers }];
+      work = polySubOrdered(work, polyMulOrdered(factor, g, order, modulus), order, modulus);
+    } else {
+      rem.push(lt);
+      work = work.slice(1);
+    }
+  }
+  return normalizeWithOrder(rem, order, modulus);
+}
+
 /**
  * Buchberger's algorithm with honest caps: returns the REDUCED Gröbner basis
- * (monic, minimal, fully inter-reduced) in lex order over the given variable
- * ordering, or throws if the caps are exceeded.
+ * (monic, minimal, fully inter-reduced) in the requested monomial order
+ * (`'lex'` by default, or `'grlex'` / `'grevlex'`), optionally modulo a prime
+ * integer `modulus`, or throws if the caps are exceeded.
  */
-export function buchberger(input: Poly[]): Poly[] {
+export function buchberger(input: Poly[], options?: BuchbergerOptions): Poly[] {
+  const order: MonomialOrder = options?.monomialOrder ?? 'lex';
+  if (order !== 'lex' && order !== 'grlex' && order !== 'grevlex') {
+    throw new TypeError(
+      `groebnerBasis: unknown monomialOrder '${String(order)}' (expected 'lex', 'grlex', or 'grevlex')`
+    );
+  }
+  const modulus = options?.modulus;
+  if (modulus !== undefined && !isPrimeInt(modulus)) {
+    throw new RangeError(
+      `groebnerBasis: modulus must be a prime integer >= 2, got ${String(modulus)}`
+    );
+  }
+
   let G: Poly[] = [];
   for (let i = 0; i < input.length; i++) {
-    const p = normalize(input[i]);
+    const p = normalizeWithOrder(input[i], order, modulus);
     if (p.length > 0) {
-      G.push(monic(p));
+      G.push(monicOrdered(p, order, modulus));
     }
   }
   if (G.length === 0) return [];
@@ -504,10 +697,10 @@ export function buchberger(input: Poly[]): Poly[] {
       throw new Error('groebnerBasis: system too large (iteration/basis cap exceeded)');
     }
     const [i, j] = pairs.shift()!;
-    const s = polyReduce(sPoly(G[i], G[j]), index);
+    const s = polyReduceOrdered(sPolyOrdered(G[i], G[j], order, modulus), index, order, modulus);
     if (s.length > 0) {
       const k = G.length;
-      const newPoly = monic(s);
+      const newPoly = monicOrdered(s, order, modulus);
       G.push(newPoly);
       index.insert(newPoly);
       for (let t = 0; t < k; t++) pairs.push([t, k]);
@@ -542,13 +735,13 @@ export function buchberger(input: Poly[]): Poly[] {
     for (let j = 0; j < G.length; j++) {
       if (i !== j) others.push(G[j]);
     }
-    const reduced = monic(polyReduce(G[i], others));
+    const reduced = monicOrdered(polyReduceOrdered(G[i], others, order, modulus), order, modulus);
     if (reduced.length > 0) reducedG.push(reduced);
   }
   G = reducedG;
 
-  // Deterministic order: by leading monomial, descending.
-  G.sort((a, b) => cmpPowers(b[0].powers, a[0].powers));
+  // Deterministic order: by leading monomial, descending under the chosen order.
+  G.sort((a, b) => comparePowers(b[0].powers, a[0].powers, order));
   return G;
 }
 

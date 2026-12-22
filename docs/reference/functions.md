@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1707** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1707 exports).
 
 ### Functions by category
 
@@ -3444,17 +3444,30 @@ await terminatePool();
 `unaryPlus` (typed)
 `xgcd` (typed)
 
-**Relational & Comparison** (13):
+**Relational & Comparison** (26):
+`all` (cas)
+`any` (cas)
 `compare` (typed)
 `compareNatural` (typed)
 `compareText` (typed)
 `compareUnits` (typed)
 `deepEqual` (typed)
+`eq` (cas)
 `equal` (typed)
 `equalScalar` (typed)
 `equalText` (typed)
+`ge` (cas)
+`gt` (cas)
+`isequaln` (cas)
+`isfinite` (cas)
+`isinf` (cas)
+`isnan` (cas)
 `larger` (typed)
 `largerEq` (typed)
+`le` (cas)
+`logical` (cas)
+`lt` (cas)
+`ne` (cas)
 `smaller` (typed)
 `smallerEq` (typed)
 `unequal` (typed)
@@ -3503,11 +3516,13 @@ await terminatePool();
 `rightLogShift` (typed)
 `xor` (typed)
 
-**Special Functions** (99):
+**Special Functions** (102):
 `airyAi` (typed)
 `airyBi` (typed)
 `barnesG` (special)
 `bernoulliPolynomial` (special)
+`bernstein` (typed)
+`bernsteinMatrix` (typed)
 `besselI` (typed)
 `besselJ` (typed)
 `besselJ0` (typed)
@@ -3524,6 +3539,7 @@ await terminatePool();
 `carlsonRF` (typed)
 `carlsonRJ` (typed)
 `chebyshevT` (typed)
+`chebyshevU` (typed)
 `clebschGordan` (special)
 `coshIntegral` (special)
 `cosIntegral` (typed)
@@ -3902,16 +3918,19 @@ await terminatePool();
 `wishartSample` (statistics)
 `zipfPMF` (statistics)
 
-**Linear Algebra** (106):
+**Linear Algebra** (118):
+`adjoint` (cas)
 `bicgstab` (numeric)
 `blockDiag` (composite)
 `care` (numeric)
 `cg` (numeric)
 `characteristicPolynomial` (typed)
+`chol` (cas)
 `cholesky` (typed)
 `choleskyDowndate` (composite)
 `choleskyUpdate` (composite)
 `circulant` (numeric)
+`colspace` (cas)
 `companion` (numeric)
 `cosm` (numeric)
 `cross` (factories)
@@ -3928,6 +3947,7 @@ await terminatePool();
 `dftMatrix` (composite)
 `disableGpu` (typed)
 `dlyap` (numeric)
+`eig` (cas)
 `eigs` (factories)
 `eigsh` (numeric)
 `elementwiseChainGpuDispatch` (typed)
@@ -3955,16 +3975,20 @@ await terminatePool();
 `inv` (factories)
 `invHilbertMatrix` (composite)
 `isGpuEnabled` (typed)
+`jordan` (cas)
 `jordanForm` (typed)
 `khatriRao` (composite)
 `kron` (factories)
 `laplacianMatrix` (numeric)
+`ldivide` (cas)
 `ldl` (numeric)
 `leslieMatrix` (composite)
 `logdet` (numeric)
+`logm` (cas)
 `lowRankApprox` (typed)
 `lsolve` (factories)
 `lsolveAll` (factories)
+`lu` (cas)
 `lup` (factories)
 `lusolve` (factories)
 `lyap` (factories)
@@ -3975,6 +3999,10 @@ await terminatePool();
 `matrixRank` (typed)
 `matrixSqrtm` (typed)
 `minres` (numeric)
+`mldivide` (cas)
+`mpower` (cas)
+`mrdivide` (cas)
+`mtimes` (cas)
 `norm2` (typed)
 `normFro` (typed)
 `orth` (numeric)
@@ -4010,8 +4038,10 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (31):
+**Matrix Construction & Manipulation** (34):
 `apply` (factories)
+`cat` (cas)
+`colon` (cas)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
@@ -4023,6 +4053,7 @@ await terminatePool();
 `forEach` (factories)
 `full` (typed)
 `getMatrixDataType` (factories)
+`horzcat` (cas)
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
@@ -4095,7 +4126,8 @@ await terminatePool();
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (39):
+**Computer Algebra System (CAS)** (98):
+`argnames` (cas)
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -4103,37 +4135,95 @@ await terminatePool();
 `casFactor` (cas)
 `casSimplify` (cas)
 `clearAssumptions` (cas)
+`Coefficient` (cas)
+`CoefficientArrays` (cas)
+`CoefficientList` (cas)
+`coeffs` (cas)
+`Collect` (cas)
+`Convergents` (cas)
 `curl` (cas)
+`CylindricalDecomposition` (cas)
+`Decompose` (cas)
 `directionalDerivative` (cas)
+`Discriminant` (cas)
 `divergence` (cas)
+`Eliminate` (cas)
+`Exists` (cas)
+`Exponent` (cas)
+`extractSymbolicPolynomial` (cas)
+`Factor` (cas)
+`FactorList` (cas)
+`FactorSquareFree` (cas)
+`FindInstance` (cas)
+`findSymType` (cas)
+`floatDigits` (cas)
+`fold` (cas)
+`ForAll` (cas)
+`formula` (cas)
 `fourierSeries` (cas)
+`getAssumptionBounds` (cas)
 `getAssumptions` (cas)
 `gradientSymbolic` (cas)
 `groebnerBasis` (cas)
+`GroebnerBasis` (cas)
+`has` (cas)
+`hasAssumption` (cas)
+`hasSymType` (cas)
 `implicitDiff` (cas)
+`inDomain` (cas)
 `integrate` (cas)
 `inverseLaplace` (cas)
 `inverseLaplaceTransform` (cas)
+`isAlways` (cas)
+`isSymType` (cas)
 `jacobian` (cas)
 `laplace` (cas)
 `laplacian` (cas)
 `limit` (cas)
+`LogicalExpand` (cas)
+`mapSymType` (cas)
 `minimalPolynomial` (cas)
 `multivariateTaylor` (cas)
+`NSolveValues` (cas)
 `odeGeneral` (cas)
 `partialDerivative` (cas)
 `piecewise` (cas)
 `PolynomialDegreeError` (cas)
+`PolynomialGCD` (cas)
 `PolynomialSizeError` (cas)
+`Resultant` (cas)
 `series` (cas)
 `seriesCoefficient` (cas)
 `solve` (cas)
+`Solve` (cas)
 `solveExact` (cas)
+`SolveValues` (cas)
 `summation` (cas)
+`sym` (cas)
 `symbolicIntegral` (cas)
 `symbolicProduct` (cas)
+`symChol` (cas)
+`symColspace` (cas)
+`symCond` (cas)
+`symCtranspose` (cas)
+`symDet` (cas)
+`symDiag` (cas)
+`symEig` (cas)
+`symExpm` (cas)
+`symFunm` (cas)
+`symIn` (cas)
+`symInv` (cas)
+`symJordan` (cas)
+`symLogm` (cas)
+`symLu` (cas)
+`symMatrix` (cas)
+`symMax` (cas)
+`symMin` (cas)
+`symRank` (cas)
+`syms` (cas)
 `taylor` (cas)
 `toRadicals` (cas)
+`vpa` (cas)
 `zTransform` (cas)
 
 **Numerical Integration** (24):
@@ -4938,8 +5028,9 @@ await terminatePool();
 `xyz2sph` (typed)
 `zerosLike` (typed)
 
-### Constants & values (82)
+### Constants & values (85)
 
+`Algebraics`
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
 `avogadro`
@@ -4967,6 +5058,7 @@ await terminatePool();
 `firstRadiation`
 `gasConstant`
 `GAUSS_WORKER_THRESHOLD`
+`GaussianIntegers`
 `GL4_A`
 `GL4_B`
 `GL4_C`
@@ -4976,6 +5068,7 @@ await terminatePool();
 `gravitationConstant`
 `gravity`
 `hartreeEnergy`
+`Integers`
 `inverseConductanceQuantum`
 `josephson`
 `klitzing`
@@ -5023,7 +5116,7 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (30)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -5052,6 +5145,9 @@ await terminatePool();
 `Sobol`
 `Spa`
 `SuperLU`
+`SymbolicMatrix`
+`SymExpr`
+`SymFunction`
 
 ### Namespace aggregates (16)
 

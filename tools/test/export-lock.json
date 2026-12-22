@@ -5286,6 +5286,9 @@
       "AdfullerResult": {
         "kind": "type"
       },
+      "Algebraics": {
+        "kind": "object"
+      },
       "AlphaShapeResult": {
         "kind": "type"
       },
@@ -5320,6 +5323,9 @@
         "kind": "type"
       },
       "AsinhCallable": {
+        "kind": "type"
+      },
+      "AssumptionBounds": {
         "kind": "type"
       },
       "Atan2dCallable": {
@@ -5385,6 +5391,9 @@
       "BsrMatrix": {
         "kind": "function"
       },
+      "BuchbergerOptions": {
+        "kind": "type"
+      },
       "CAS_BATCH_THRESHOLD": {
         "kind": "number"
       },
@@ -5436,6 +5445,21 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "Coefficient": {
+        "kind": "function"
+      },
+      "CoefficientArrays": {
+        "kind": "function"
+      },
+      "CoefficientList": {
+        "kind": "function"
+      },
+      "CoefficientTensor": {
+        "kind": "type"
+      },
+      "Collect": {
+        "kind": "function"
+      },
       "CompileScalarOptions": {
         "kind": "type"
       },
@@ -5468,6 +5492,9 @@
       },
       "ConvMode": {
         "kind": "type"
+      },
+      "Convergents": {
+        "kind": "function"
       },
       "ConvexHullResult": {
         "kind": "type"
@@ -5529,6 +5556,9 @@
       "CylindricalCoordinates": {
         "kind": "type"
       },
+      "CylindricalDecomposition": {
+        "kind": "function"
+      },
       "DAEConstraint": {
         "kind": "type"
       },
@@ -5562,6 +5592,9 @@
       "DMSTriple": {
         "kind": "type"
       },
+      "Decompose": {
+        "kind": "function"
+      },
       "DeconvolveResult": {
         "kind": "type"
       },
@@ -5589,6 +5622,9 @@
       "DiscretizeMethod": {
         "kind": "type"
       },
+      "Discriminant": {
+        "kind": "function"
+      },
       "Distribution": {
         "kind": "type"
       },
@@ -5600,6 +5636,12 @@
       },
       "DokMatrix": {
         "kind": "function"
+      },
+      "DomainName": {
+        "kind": "type"
+      },
+      "DomainValue": {
+        "kind": "type"
       },
       "DtwOptions": {
         "kind": "type"
@@ -5646,6 +5688,9 @@
       "ElementwiseLeaf": {
         "kind": "type"
       },
+      "Eliminate": {
+        "kind": "function"
+      },
       "EquilibrateResult": {
         "kind": "type"
       },
@@ -5661,19 +5706,46 @@
       "ExactSolution": {
         "kind": "type"
       },
+      "Exists": {
+        "kind": "function"
+      },
       "ExpCallable": {
         "kind": "type"
       },
       "ExpmMultiplyOptions": {
         "kind": "type"
       },
+      "Exponent": {
+        "kind": "function"
+      },
       "ExtraWindowName": {
+        "kind": "type"
+      },
+      "ExtractedSymbolicPoly": {
         "kind": "type"
       },
       "FTestResult": {
         "kind": "type"
       },
+      "Factor": {
+        "kind": "function"
+      },
+      "FactorList": {
+        "kind": "function"
+      },
+      "FactorListEntry": {
+        "kind": "type"
+      },
+      "FactorOptions": {
+        "kind": "type"
+      },
+      "FactorSquareFree": {
+        "kind": "function"
+      },
       "FibonacciHeap": {
+        "kind": "function"
+      },
+      "FindInstance": {
         "kind": "function"
       },
       "FindPeaksOptions": {
@@ -5696,6 +5768,9 @@
       },
       "FixedPointOptions": {
         "kind": "type"
+      },
+      "ForAll": {
+        "kind": "function"
       },
       "ForcingFunction": {
         "kind": "type"
@@ -5796,6 +5871,9 @@
       "GaussRule": {
         "kind": "type"
       },
+      "GaussianIntegers": {
+        "kind": "object"
+      },
       "GaussianKDEOptions": {
         "kind": "type"
       },
@@ -5856,6 +5934,9 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "GroebnerBasis": {
+        "kind": "function"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -5898,6 +5979,12 @@
       "IndicesOptions": {
         "kind": "type"
       },
+      "InstanceDomain": {
+        "kind": "type"
+      },
+      "Integers": {
+        "kind": "object"
+      },
       "Interval": {
         "kind": "function"
       },
@@ -5908,6 +5995,9 @@
         "kind": "type"
       },
       "InverseRealTrigCallable": {
+        "kind": "type"
+      },
+      "IsAlwaysOptions": {
         "kind": "type"
       },
       "IsSptriangularResult": {
@@ -6029,6 +6119,9 @@
       },
       "LogCallable": {
         "kind": "type"
+      },
+      "LogicalExpand": {
+        "kind": "function"
       },
       "LogisticRegressionOptions": {
         "kind": "type"
@@ -6156,6 +6249,9 @@
       "ModeCallable": {
         "kind": "type"
       },
+      "MonomialOrder": {
+        "kind": "type"
+      },
       "MonteCarloOptions": {
         "kind": "type"
       },
@@ -6201,7 +6297,13 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NSolveValues": {
+        "kind": "function"
+      },
       "NelderMeadOptions": {
+        "kind": "type"
+      },
+      "NestedCoefficientList": {
         "kind": "type"
       },
       "NestedConvertibleTensor": {
@@ -6351,6 +6453,12 @@
       "PolynomialDegreeError": {
         "kind": "function"
       },
+      "PolynomialGCD": {
+        "kind": "function"
+      },
+      "PolynomialGCDOptions": {
+        "kind": "type"
+      },
       "PolynomialSizeError": {
         "kind": "function"
       },
@@ -6498,6 +6606,9 @@
       "QuadResult": {
         "kind": "type"
       },
+      "QuantifierDomain": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -6524,6 +6635,9 @@
       },
       "RemezType": {
         "kind": "type"
+      },
+      "Resultant": {
+        "kind": "function"
       },
       "RidgeOptions": {
         "kind": "type"
@@ -6642,6 +6756,9 @@
       "SobolOptions": {
         "kind": "type"
       },
+      "Solve": {
+        "kind": "function"
+      },
       "SolveDAEOptions": {
         "kind": "type"
       },
@@ -6662,6 +6779,12 @@
       },
       "SolveResult": {
         "kind": "type"
+      },
+      "SolveValue": {
+        "kind": "type"
+      },
+      "SolveValues": {
+        "kind": "function"
       },
       "Spa": {
         "kind": "function"
@@ -6771,7 +6894,43 @@
       "SvdsResult": {
         "kind": "type"
       },
+      "SymEntryInput": {
+        "kind": "type"
+      },
+      "SymExpr": {
+        "kind": "function"
+      },
+      "SymFlag": {
+        "kind": "type"
+      },
+      "SymFunction": {
+        "kind": "function"
+      },
+      "SymInput": {
+        "kind": "type"
+      },
+      "SymMatrixInput": {
+        "kind": "type"
+      },
       "SymbfactResult": {
+        "kind": "type"
+      },
+      "SymbolicDomain": {
+        "kind": "type"
+      },
+      "SymbolicEigResult": {
+        "kind": "type"
+      },
+      "SymbolicJordanResult": {
+        "kind": "type"
+      },
+      "SymbolicLuResult": {
+        "kind": "type"
+      },
+      "SymbolicMatrix": {
+        "kind": "function"
+      },
+      "SymbolicSolveOptions": {
         "kind": "type"
       },
       "TTestPowerAlternative": {
@@ -6906,10 +7065,16 @@
       "adjacencyMatrix": {
         "kind": "function"
       },
+      "adjoint": {
+        "kind": "function"
+      },
       "airyAi": {
         "kind": "function"
       },
       "airyBi": {
+        "kind": "function"
+      },
+      "all": {
         "kind": "function"
       },
       "alphaShape": {
@@ -6933,6 +7098,9 @@
       "anova2": {
         "kind": "function"
       },
+      "any": {
+        "kind": "function"
+      },
       "apart": {
         "kind": "function"
       },
@@ -6949,6 +7117,9 @@
         "kind": "function"
       },
       "arg": {
+        "kind": "function"
+      },
+      "argnames": {
         "kind": "function"
       },
       "array": {
@@ -7045,6 +7216,12 @@
         "kind": "function"
       },
       "bernoulliPolynomial": {
+        "kind": "function"
+      },
+      "bernstein": {
+        "kind": "function"
+      },
+      "bernsteinMatrix": {
         "kind": "function"
       },
       "besselI": {
@@ -7236,6 +7413,9 @@
       "casSimplify": {
         "kind": "function"
       },
+      "cat": {
+        "kind": "function"
+      },
       "catalan": {
         "kind": "function"
       },
@@ -7293,6 +7473,9 @@
       "chebyshevT": {
         "kind": "function"
       },
+      "chebyshevU": {
+        "kind": "function"
+      },
       "chi2Contingency": {
         "kind": "function"
       },
@@ -7318,6 +7501,9 @@
         "kind": "function"
       },
       "chirpZTransform": {
+        "kind": "function"
+      },
+      "chol": {
         "kind": "function"
       },
       "cholesky": {
@@ -7377,6 +7563,9 @@
       "coefficientList": {
         "kind": "function"
       },
+      "coeffs": {
+        "kind": "function"
+      },
       "cohensD": {
         "kind": "function"
       },
@@ -7395,7 +7584,13 @@
       "collect": {
         "kind": "function"
       },
+      "colon": {
+        "kind": "function"
+      },
       "colperm": {
+        "kind": "function"
+      },
+      "colspace": {
         "kind": "function"
       },
       "column": {
@@ -8085,6 +8280,9 @@
       "egyptianFraction": {
         "kind": "function"
       },
+      "eig": {
+        "kind": "function"
+      },
       "eigSym3": {
         "kind": "function"
       },
@@ -8155,6 +8353,9 @@
         "kind": "function"
       },
       "entropy": {
+        "kind": "function"
+      },
+      "eq": {
         "kind": "function"
       },
       "equal": {
@@ -8262,6 +8463,9 @@
       "exponentialWindow": {
         "kind": "function"
       },
+      "extractSymbolicPolynomial": {
+        "kind": "function"
+      },
       "eye": {
         "kind": "function"
       },
@@ -8340,6 +8544,9 @@
       "findRoot": {
         "kind": "function"
       },
+      "findSymType": {
+        "kind": "function"
+      },
       "fineStructure": {
         "kind": "number"
       },
@@ -8379,6 +8586,9 @@
       "flattopWindow": {
         "kind": "function"
       },
+      "floatDigits": {
+        "kind": "function"
+      },
       "floor": {
         "kind": "function"
       },
@@ -8388,10 +8598,16 @@
       "floydWarshall": {
         "kind": "function"
       },
+      "fold": {
+        "kind": "function"
+      },
       "forEach": {
         "kind": "function"
       },
       "format": {
+        "kind": "function"
+      },
+      "formula": {
         "kind": "function"
       },
       "fourier": {
@@ -8544,6 +8760,9 @@
       "gcrotmk": {
         "kind": "function"
       },
+      "ge": {
+        "kind": "function"
+      },
       "gegenbauerC": {
         "kind": "function"
       },
@@ -8557,6 +8776,9 @@
         "kind": "function"
       },
       "geomspace": {
+        "kind": "function"
+      },
+      "getAssumptionBounds": {
         "kind": "function"
       },
       "getAssumptions": {
@@ -8649,6 +8871,9 @@
       "gstd": {
         "kind": "function"
       },
+      "gt": {
+        "kind": "function"
+      },
       "gudermannian": {
         "kind": "function"
       },
@@ -8685,7 +8910,16 @@
       "hartreeEnergy": {
         "kind": "object"
       },
+      "has": {
+        "kind": "function"
+      },
+      "hasAssumption": {
+        "kind": "function"
+      },
       "hasNumericValue": {
+        "kind": "function"
+      },
+      "hasSymType": {
         "kind": "function"
       },
       "hausdorffDistance": {
@@ -8737,6 +8971,9 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "horzcat": {
         "kind": "function"
       },
       "hotellingT2": {
@@ -8803,6 +9040,9 @@
         "kind": "function"
       },
       "inCircle": {
+        "kind": "function"
+      },
+      "inDomain": {
         "kind": "function"
       },
       "incompleteCholesky": {
@@ -8923,6 +9163,9 @@
         "kind": "function"
       },
       "isAccessorNode": {
+        "kind": "function"
+      },
+      "isAlways": {
         "kind": "function"
       },
       "isArray": {
@@ -9105,6 +9348,9 @@
       "isString": {
         "kind": "function"
       },
+      "isSymType": {
+        "kind": "function"
+      },
       "isSymbolNode": {
         "kind": "function"
       },
@@ -9118,6 +9364,18 @@
         "kind": "function"
       },
       "isZero": {
+        "kind": "function"
+      },
+      "isequaln": {
+        "kind": "function"
+      },
+      "isfinite": {
+        "kind": "function"
+      },
+      "isinf": {
+        "kind": "function"
+      },
+      "isnan": {
         "kind": "function"
       },
       "isolateRealRoots": {
@@ -9154,6 +9412,9 @@
         "kind": "function"
       },
       "jarqueBera": {
+        "kind": "function"
+      },
+      "jordan": {
         "kind": "function"
       },
       "jordanForm": {
@@ -9276,7 +9537,13 @@
       "lcm": {
         "kind": "function"
       },
+      "ldivide": {
+        "kind": "function"
+      },
       "ldl": {
+        "kind": "function"
+      },
+      "le": {
         "kind": "function"
       },
       "leafCount": {
@@ -9387,6 +9654,9 @@
       "logfit": {
         "kind": "function"
       },
+      "logical": {
+        "kind": "function"
+      },
       "logisticCDF": {
         "kind": "function"
       },
@@ -9397,6 +9667,9 @@
         "kind": "function"
       },
       "logisticRegression": {
+        "kind": "function"
+      },
+      "logm": {
         "kind": "function"
       },
       "logpts": {
@@ -9436,6 +9709,12 @@
         "kind": "function"
       },
       "lsqr": {
+        "kind": "function"
+      },
+      "lt": {
+        "kind": "function"
+      },
+      "lu": {
         "kind": "function"
       },
       "lucas": {
@@ -9481,6 +9760,9 @@
         "kind": "function"
       },
       "mapSlices": {
+        "kind": "function"
+      },
+      "mapSymType": {
         "kind": "function"
       },
       "massProperties": {
@@ -9669,6 +9951,9 @@
       "minres": {
         "kind": "function"
       },
+      "mldivide": {
+        "kind": "function"
+      },
       "mod": {
         "kind": "function"
       },
@@ -9706,6 +9991,15 @@
         "kind": "function"
       },
       "movingAverage": {
+        "kind": "function"
+      },
+      "mpower": {
+        "kind": "function"
+      },
+      "mrdivide": {
+        "kind": "function"
+      },
+      "mtimes": {
         "kind": "function"
       },
       "multiTaperPSD": {
@@ -9772,6 +10066,9 @@
         "kind": "function"
       },
       "ndgrid": {
+        "kind": "function"
+      },
+      "ne": {
         "kind": "function"
       },
       "nearestNeighbor": {
@@ -11082,6 +11379,63 @@
       "sylvester": {
         "kind": "function"
       },
+      "sym": {
+        "kind": "function"
+      },
+      "symChol": {
+        "kind": "function"
+      },
+      "symColspace": {
+        "kind": "function"
+      },
+      "symCond": {
+        "kind": "function"
+      },
+      "symCtranspose": {
+        "kind": "function"
+      },
+      "symDet": {
+        "kind": "function"
+      },
+      "symDiag": {
+        "kind": "function"
+      },
+      "symEig": {
+        "kind": "function"
+      },
+      "symExpm": {
+        "kind": "function"
+      },
+      "symFunm": {
+        "kind": "function"
+      },
+      "symIn": {
+        "kind": "function"
+      },
+      "symInv": {
+        "kind": "function"
+      },
+      "symJordan": {
+        "kind": "function"
+      },
+      "symLogm": {
+        "kind": "function"
+      },
+      "symLu": {
+        "kind": "function"
+      },
+      "symMatrix": {
+        "kind": "function"
+      },
+      "symMax": {
+        "kind": "function"
+      },
+      "symMin": {
+        "kind": "function"
+      },
+      "symRank": {
+        "kind": "function"
+      },
       "symamd": {
         "kind": "function"
       },
@@ -11104,6 +11458,9 @@
         "kind": "function"
       },
       "symrcm": {
+        "kind": "function"
+      },
+      "syms": {
         "kind": "function"
       },
       "tDist": {
@@ -11431,6 +11788,9 @@
         "kind": "function"
       },
       "voronoiDiagram": {
+        "kind": "function"
+      },
+      "vpa": {
         "kind": "function"
       },
       "wassersteinDistance": {

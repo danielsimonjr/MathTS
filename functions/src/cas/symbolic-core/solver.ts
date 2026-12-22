@@ -28,6 +28,7 @@ import {
 } from '../equation-solving/exact-roots.js';
 import { formatCoeff } from './helpers.js';
 import { _casDerivativeOne } from './helpers.js';
+import { solveParametricLinearQuadratic } from '../symbolic-solve/parametric-poly.js';
 
 /** Double-precision numeric value used by the CAS. */
 type f64 = number;
@@ -511,6 +512,8 @@ export function solve(equation: unknown, varName: string, options?: SolveOptions
     if (!containsSymbol(tree, varName)) {
       throw new Error(`solve: the equation does not contain the requested variable "${varName}"`);
     }
+    const parametric = solveParametricLinearQuadratic(expr, varName);
+    if (parametric !== null) return parametric;
     throw new Error(
       `solve: no closed-form solution found for "${equation}". ` +
         'Pass { numeric: true, range: [a, b] } to scan that range for real roots.'
