@@ -8,6 +8,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { DenseMatrix, matrixExpm } from '@danielsimonjr/mathts-matrix';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -524,7 +525,7 @@ function normalizeStateSpaceMatrices(
   const A = requireMatrix('statespace', 'A', AInput);
   const n = A.length;
   if (A[0].length !== n) {
-    throw new RangeError(`statespace: A must be square (got ${n}x${A[0].length})`);
+    throw notSquareError(`statespace: A must be square (got ${n}x${A[0].length})`);
   }
 
   let B: number[][];
