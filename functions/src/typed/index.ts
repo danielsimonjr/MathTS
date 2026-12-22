@@ -407,7 +407,7 @@ export {
   unifiedInsert as insert,
   unifiedDeleteElements as deleteElements,
   unifiedPermute as permute,
-} from './unified-array-ops.js';
+} from './unified/array-ops.js';
 
 // Numeric precision, machine-limit constants, predicates, real exponent, rational
 // decomposition, and numerical chopping (#1607, #1605), owned by @danielsimonjr/mathts-core.

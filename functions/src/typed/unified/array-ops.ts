@@ -21,7 +21,7 @@ import {
   permuteList,
   type CyclesObject,
   type PermutationInput,
-} from '../combinatorics/permutations.js';
+} from '../../combinatorics/permutations.js';
 import {
   isMatrixInput,
   isNumericTypedArray,
@@ -31,21 +31,25 @@ import {
   type NestedConvertibleTensor,
   type NestedValues,
   type NumericTypedArray,
-} from './array-creation/helpers.js';
-import { appendArray, deleteArrayElements, insertArray } from './array-manipulation/editing.js';
+} from '../array-creation/helpers.js';
+import { appendArray, deleteArrayElements, insertArray } from '../array-manipulation/editing.js';
 import type {
   ArrayManipulationInput,
   ArrayManipulationOutput,
-} from './array-manipulation/helpers.js';
-import { permuteArray } from './array-manipulation/reshaping.js';
-import { splitArray } from './array-manipulation/splitting.js';
-import type { SortableInput } from './sorting-sets/helpers.js';
-import { partitionArray, type ArrayPartitionOptions } from './sorting-sets/sort.js';
-import { listDeleteElements } from './wolfram-lists/grouping.js';
-import type { WolframPositionSpec } from './wolfram-lists/helpers.js';
-import { listAppend, listInsert } from './wolfram-lists/indexing.js';
-import { isUpTo, type UpToSpec } from './wolfram-lists/primitives.js';
-import { listPartition, listSplit, type WolframPartitionOptions } from './wolfram-lists/slicing.js';
+} from '../array-manipulation/helpers.js';
+import { permuteArray } from '../array-manipulation/reshaping.js';
+import { splitArray } from '../array-manipulation/splitting.js';
+import type { SortableInput } from '../sorting-sets/helpers.js';
+import { partitionArray, type ArrayPartitionOptions } from '../sorting-sets/sort.js';
+import { listDeleteElements } from '../wolfram-lists/grouping.js';
+import type { WolframPositionSpec } from '../wolfram-lists/helpers.js';
+import { listAppend, listInsert } from '../wolfram-lists/indexing.js';
+import { isUpTo, type UpToSpec } from '../wolfram-lists/primitives.js';
+import {
+  listPartition,
+  listSplit,
+  type WolframPartitionOptions,
+} from '../wolfram-lists/slicing.js';
 
 /** Decide whether a `partition(...)` call targets NumPy `partitionArray` or Wolfram `listPartition`. */
 function isNumpyPartitionCall(
@@ -118,10 +122,10 @@ function isWolframPathList(value: unknown): boolean {
  *
  * Exported publicly as `partition`.
  *
- * @param list - Input array, TypedArray, Matrix, or Tensor.
- * @param nOrKth - Block size / `upTo(k)` (Wolfram) or rank index / indices `kth` (NumPy).
- * @param dOrAxisOrOptions - Step offset `d` (Wolfram) or `axis` / {@link ArrayPartitionOptions} (NumPy).
- * @param options - Optional {@link WolframPartitionOptions} or {@link ArrayPartitionOptions}.
+ * @param input - Input array, TypedArray, Matrix, or Tensor.
+ * @param arg2 - Block size / `upTo(k)` (Wolfram) or rank index / indices `kth` (NumPy).
+ * @param arg3 - Step offset `d` (Wolfram) or `axis` / {@link ArrayPartitionOptions} (NumPy).
+ * @param arg4 - Optional {@link WolframPartitionOptions} or {@link ArrayPartitionOptions}.
  * @returns Partitioned sublists (Wolfram) or partitioned array copy (NumPy).
  * @throws TypeError if inputs or options have invalid types.
  * @throws RangeError if block size/step or axis/kth bounds are invalid.
@@ -195,8 +199,8 @@ export function unifiedPartition(
  * Exported publicly as `split`.
  *
  * @param input - Input list or N-D array (`ndim >= 1`).
- * @param specOrSameTest - Optional predicate `(prev, curr) => boolean`, section count, or split indices.
- * @param axis - Optional 0-based axis for NumPy array splitting (default `0`).
+ * @param arg2 - Optional predicate `(prev, curr) => boolean`, section count, or split indices.
+ * @param arg3 - Optional 0-based axis for NumPy array splitting (default `0`).
  * @returns Array of runs (Wolfram) or sub-arrays (NumPy).
  * @throws TypeError if arguments have invalid types.
  * @throws RangeError if section count does not evenly divide `shape[axis]` or `axis` is out of bounds.
