@@ -117,7 +117,7 @@ export function geometryArea(gm: PDEGeometry, faceID?: number | number[]): numbe
  * Add vertex coordinate(s) to a {@link PDEGeometry}, splitting any straight edge
  * on which an added vertex lies, and returning a new {@link DiscreteGeometry}.
  */
-export function addVertex(
+export function addGeometryVertex(
   gm: PDEGeometry,
   coordinates: readonly number[] | ReadonlyArray<readonly number[]>
 ): DiscreteGeometry {

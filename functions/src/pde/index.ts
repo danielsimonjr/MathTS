@@ -92,7 +92,7 @@ export {
   addFace,
   addGeometryCell,
   addGeometryCell as addCell,
-  addVertex,
+  addGeometryVertex,
   addVoid,
   cellEdges,
   cellFaces,

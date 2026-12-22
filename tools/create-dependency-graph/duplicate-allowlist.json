@@ -912,6 +912,51 @@
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
     },
     {
+      "names": ["all", "any"],
+      "filesGlob": [
+        "functions/src/cas/symbolic-toolbox/sym-operators.ts",
+        "tensor/src/operations/ndarray/public.ts"
+      ],
+      "reason": "#1624 / #1608: Distinct package surfaces and operand contracts — tensor/src/operations/ndarray/public.ts implements rank-N Tensor boolean reductions, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts exports unified NumPy/MATLAB scalar/array/symbolic all/any on @danielsimonjr/mathts-functions without altering compat's `all` factory bundle."
+    },
+    {
+      "names": ["isinf"],
+      "filesGlob": ["functions/src/cas/symbolic-toolbox/sym-operators.ts", "tensor/src/dtype.ts"],
+      "reason": "#1624 / #1608: Distinct package surfaces — tensor/src/dtype.ts implements Tensor elementwise isinf, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts implements unified NumPy/MATLAB scalar/array/Complex/symbolic isinf on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["lu"],
+      "filesGlob": [
+        "functions/src/cas/symbolic-matrix/symbolic-matrix.ts",
+        "matrix/src/operations/triangular/lu.ts"
+      ],
+      "reason": "#1624: functions/src/cas/symbolic-matrix/symbolic-matrix.ts exposes unified MATLAB symbolic+numeric lu on @danielsimonjr/mathts-functions, delegating all numeric matrices directly to @danielsimonjr/mathts-matrix's canonical lu while adding exact symbolic matrix dispatch for SymbolicMatrix and expression-string matrices."
+    },
+    {
+      "names": ["step"],
+      "filesGlob": ["plot/src/charts/marks2d.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms in distinct packages — plot/src/charts/marks2d.ts is the 2D step-chart plot mark on @danielsimonjr/mathts-plot, whereas functions/src/control/simulation.ts is the LTI system step response (scipy.signal.step / MATLAB step) on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["initial"],
+      "filesGlob": ["core/src/collections/array.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms on distinct entry points — core/src/collections/array.ts is the internal array helper returning all elements except the last on @danielsimonjr/mathts-core/internal, whereas functions/src/control/simulation.ts is the LTI state-space zero-input initial-condition response (MATLAB initial) on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["choose", "clip", "nonzero"],
+      "filesGlob": [
+        "functions/src/typed/array-ops/reductions-selection.ts",
+        "functions/src/typed/array-ops/extrema-rounding.ts",
+        "tensor/src/operations/ndarray/public.ts"
+      ],
+      "reason": "#1608 / #1708: Distinct package-surface APIs sharing NumPy names. @danielsimonjr/mathts-tensor exports Tensor-in/Tensor-out ndarray operations (e.g. nonzero(t: Tensor): Tensor[]) while @danielsimonjr/mathts-functions does not depend on tensor and exports general JS scalar/nested-array/TypedArray/Matrix/Complex/BigNumber/Fraction operations returning plain JS scalars and nested arrays."
+    },
+    {
+      "names": ["isreal", "isscalar"],
+      "filesGlob": ["functions/src/typed/array-ops/predicates-shape.ts", "tensor/src/dtype.ts"],
+      "reason": "#1608 / #1707: Distinct package-surface predicates sharing NumPy/MATLAB names. @danielsimonjr/mathts-tensor exposes Tensor/dtype predicates (e.g. scalar boolean isreal(x)), whereas @danielsimonjr/mathts-functions exports NumPy elementwise isreal (supporting Complex, BigNumber, Fraction, Matrix, nested arrays) and MATLAB 1x1 isscalar."
+    },
+    {
       "names": ["concatenate", "stack", "flip", "roll", "pad", "ravel", "repeat", "swapaxes"],
       "filesGlob": ["functions/src/typed/array-manipulation/**", "tensor/src/operations/**"],
       "reason": "#1611: Distinct data-model surfaces across two decoupled packages (@danielsimonjr/mathts-functions does not depend on @danielsimonjr/mathts-tensor). tensor/src/operations/** operates strictly on strided Tensor objects (preserving dtype and named Index labels and returning Tensor); functions/src/typed/array-manipulation/** operates on plain nested JS arrays, TypedArrays, Matrices, and duck-typed Tensors, returning plain nested JS arrays with full NumPy 2.5.5 option coverage (e.g. concatenate axis=null, ravel order='F', pad linear_ramp/mean/median/maximum/minimum/odd-reflect/callable). Guarded by NumPy 2.5.5 differential tests in functions/tests/typed/array-manipulation/array-manipulation-1611.test.ts."

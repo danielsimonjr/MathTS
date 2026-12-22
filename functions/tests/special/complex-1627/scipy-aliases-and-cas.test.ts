@@ -286,7 +286,7 @@ describe('#1627 CAS special-function derivatives, antiderivatives, expansions, i
   it('complexExpand, functionExpand, reduce, and fullSimplify cover Mathematica rows', () => {
     // complexExpand
     const e1 = complexExpand('exp(x + i*y)');
-    expect(e1).toBe('exp(x)*(cos(y) + i*sin(y))');
+    expect(e1).toBe('exp(x)*cos(y) + i*exp(x)*sin(y)');
     assertCxClose(
       evaluate(e1, { x: 1.2, y: 0.7 }),
       [Math.exp(1.2) * Math.cos(0.7), Math.exp(1.2) * Math.sin(0.7)],

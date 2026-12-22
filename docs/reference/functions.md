@@ -12,12 +12,13 @@ The generated index gives the source barrel for each function.
   run synchronously. Use the `parallel*` exports for worker execution.
 - **factories** exposes activated mathjs functions such as `det`, `inv` and `eigs`.
   Compat imports factory-only bindings from the internal factories entry point.
-- **geometry**, **graph**, **ml**, **numbertheory**, **numeric**, **scalar**,
-  **signal**, **special** and **statistics** group algorithms by domain.
+- **control**, **finance**, **geometry**, **graph**, **image**, **ml**,
+  **numbertheory**, **numeric**, **scalar**, **signal**, **special** and
+  **statistics** group algorithms by domain.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **2900** exports
+**Coverage**: the [export index](#complete-export-index) below lists **3456** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -2579,6 +2580,154 @@ const filtered = await parallelConv(signal, new Float64Array([0.25, 0.5, 0.25]))
 
 ---
 
+## Control Systems
+
+Continuous- and discrete-time Linear Time-Invariant (LTI) system models, conversions, block-diagram interconnections, frequency and time responses, stability margins, H₂ / H∞ norms, and classical/modern controller and estimator design (`scipy.signal`, MATLAB Control System Toolbox, and Wolfram Control Systems parity).
+
+### Models, Factories & Conversions
+
+| Function / Class                                                      | Description                                                                                                          |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `TransferFunctionModel` / `tf(num, den[, dtOrOpts])`                  | Immutable SISO/MIMO continuous (`dt = 0`) or discrete (`dt > 0`) transfer function model with arithmetic methods     |
+| `StateSpaceModel` / `ss(A, B, C, D[, dtOrOpts])`                      | Immutable SISO/MIMO continuous or discrete state-space model implementing `StateSpace` with names, delays & `dt`     |
+| `ZerosPolesGainModel` / `ZerosPolesGain` / `zpk(z, p, k[, dtOrOpts])` | Immutable SISO continuous or discrete zero-pole-gain model                                                           |
+| `lti(...args)` / `dlti(...args)`                                      | SciPy-compatible continuous (`dt = 0`) and discrete (`dt = 1` default) LTI model factories                           |
+| `isLtiModel(value)`                                                   | Type guard for `TransferFunctionModel`, `StateSpaceModel`, and `ZerosPolesGainModel`                                 |
+| `abcdNormalize(A, B, C, D)` / `abcd_normalize(...)`                   | Normalize and validate `(A, B, C, D)` state-space matrices into consistent 2D arrays (`scipy.signal.abcd_normalize`) |
+| `ss2zpk(A, B, C, D[, input])` / `zpk2ss(z, p, k)`                     | Convert between state-space realizations and zero-pole-gain form                                                     |
+
+### Block-Diagram Interconnections
+
+| Function                                                                           | Description                                                                                                   |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `seriesConnect(sys1, sys2[, out1, in2])` / `systemsModelSeriesConnect(...systems)` | Series (cascade) interconnection `sys2 * sys1` (named `seriesConnect` to preserve CAS Taylor series)          |
+| `parallel(sys1, sys2[, in1, in2, out1, out2])`                                     | Full or partial-channel parallel interconnection `sys1 + sys2`                                                |
+| `feedback(sys1[, sys2, sign])` / `systemsModelFeedbackConnect(sys1[, sys2, opts])` | Negative (sign = -1) or positive (sign = +1) feedback interconnection with algebraic-loop check               |
+| `connect(systems, specOrQ[, inputs, outputs])`                                     | Named-signal (with `sumBlocks` or static `sumblk`) and 1-based index-matrix `Q` block-diagram interconnection |
+
+### Structural, Modal & Norm Analysis
+
+| Function                                                          | Description                                                                                                 |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `ctrb(A, B)` / `controllabilityMatrix(sysOrA[, B])`               | Controllability matrix `[B, A B, ..., A^(n-1) B]`                                                           |
+| `obsv(A, C)` / `observabilityMatrix(sysOrA[, C])`                 | Observability matrix `[C; C A; ...; C A^(n-1)]`                                                             |
+| `pole(sys)` / `zero(sys)`                                         | System poles and zeros (transmission zeros for square MIMO with invertible `D`)                             |
+| `dcgain(sys)`                                                     | Steady-state gain (`H(0)` continuous, `H(1)` discrete; `±Infinity` for integrators)                         |
+| `damp(sysOrPoles[, dt])`                                          | Natural frequencies `wn`, damping ratios ζ, and time constants sorted by ascending `wn`                     |
+| `h2Norm(sys)` / `hinfNorm(sys[, tol])` / `ltiNorm(sys[, p, tol])` | H₂ (Lyapunov Gramian) and H∞ (Bruinsma–Steinbuch Hamiltonian) system norms (preserves vector/matrix `norm`) |
+
+### Frequency Responses & Stability Margins
+
+| Function                                                  | Description                                                                                                       |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `freqs(b, a[, worN])`                                     | Analog complex frequency response `B(jw) / A(jw)` (`scipy.signal.freqs`)                                          |
+| `freqresp(sys[, w, n])` / `dfreqresp(sys[, w, n, whole])` | Continuous `H(jw)` (`rad/s`) and discrete `H(e^{jw})` (`rad/sample`) complex frequency responses                  |
+| `bode(sys[, w, n])` / `dbode(sys[, w, n])`                | Bode magnitude (dB) and unwrapped phase (deg); `dbode` follows SciPy `w` in rad/sample → returned `w / dt`        |
+| `allmargin(sys)` / `margin(sys)`                          | Exact polynomial gain, phase, and delay stability margins and crossover frequencies for continuous & discrete LTI |
+
+### Time-Domain Simulation & Metrics
+
+| Function                                                                        | Description                                                                                                  |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `step(sys[, opts])` / `dstep(sys[, opts])`                                      | Continuous and discrete unit step responses                                                                  |
+| `impulse(sys[, opts])` / `dimpulse(sys[, opts])`                                | Continuous unit impulse and discrete unit pulse responses                                                    |
+| `initial(sys, x0[, optsOrT])`                                                   | Zero-input initial-condition response (`C exp(At) x0` continuous, `C A^k x0` discrete)                       |
+| `lsim(sys, u[, t, x0, opts])` / `dlsim(sys, u[, t, x0])`                        | Linear simulation with exact FOH (`interp = true`) / ZOH (`interp = false`) discretization and discrete loop |
+| `stateResponse(sys, u[, t, x0, opts])`                                          | Full state and output trajectory accepting sampled arrays or `(t) => u(t)` callbacks                         |
+| `stepinfo(yOrSys[, t, yfinal, yinit, opts])` / `lsiminfo(y[, t, yfinal, opts])` | MATLAB-convention rise time (10–90%), settling time (2%), overshoot, undershoot, peak, and extrema metrics   |
+
+### Controller & Estimator Design
+
+| Function                                                 | Description                                                                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `lqr(A, B, Q, R[, N])` / `dlqr(A, B, Q, R[, N])`         | Continuous and discrete Linear Quadratic Regulator `{ K, S, E }` (also accepts `(sys, Q, R[, N])`)            |
+| `placePoles(A, B, poles[, opts])` / `place_poles(...)`   | MIMO/SISO pole placement via Yang–Tits (`'YT'`) and Kautsky–Nichols–Van Dooren (`'KNV0'`) plus SISO Ackermann |
+| `place(A, B, poles)` / `stateFeedbackGains(sysOrA, ...)` | State-feedback gain matrix `K` placing `eig(A - B K) = poles`                                                 |
+| `kalmanEstimator(sys, Q, R[, N, G])`                     | Steady-state continuous or discrete Kalman estimator `{ estimator, L, P, M?, poles }`                         |
+
+### Details
+
+- All LTI models also expose chainable methods (`.toTf()`, `.toSs()`, `.toZpk()`, `.toDiscrete(dt, method)`, `.series(other)`, `.parallel(other)`, `.feedback(other, sign)`, `.poles()`, `.zeros()`, `.dcgain()`, `.damp()`, `.norm(p)`, `.bode()`, `.freqresp()`, `.step()`, `.impulse()`, `.lsim()`).
+- Existing low-level signal functions (`tf2ss`, `ss2tf`, `tf2zpk`, `zpk2tf`, `cont2discrete`, `stepResponse`, `impulseResponse`, `freqz`) and `care`/`dare`/`dlyap` remain unchanged.
+
+---
+
+## Image Processing
+
+Multidimensional spatial filtering, rank and edge-preserving filters, 2-D/3-D kernel and FIR filter design, Fourier and iterative deconvolution, saturating image arithmetic, contrast and histogram enhancement, local tone mapping, dehazing, noise synthesis, connected-component filtering, and Wolfram/Mathcad image utilities (lives in the `image` domain barrel).
+
+| Function                                                                                                                               | Description                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `padarray(input, padsize, padval?, direction?)`                                                                                        | N-D array padding with constant, `'replicate'`, `'symmetric'`, `'mirror'`, `'circular'` modes               |
+| `psf2otf(psf, outSize?)` / `otf2psf(otf, outSize?)`                                                                                    | Point-spread function to/from optical transfer function via centered N-D FFT                                |
+| `integralImage(image, orientation?)` / `integralImage3(volume)`                                                                        | 2-D upright/rotated and 3-D summed-area tables with leading zero row/column/slice                           |
+| `integralBoxFilter(J, size?, opts?)` / `integralBoxFilter3(J, size?, opts?)`                                                           | O(1)-per-pixel 2-D and 3-D box filtering from precomputed integral images                                   |
+| `centerOfMass(input, labels?, index?)`                                                                                                 | N-D center of mass (`scipy.ndimage.center_of_mass` parity)                                                  |
+| `convmtx2(H, m, n?)`                                                                                                                   | 2-D Toeplitz-block-Toeplitz convolution matrix (MATLAB column-major convention)                             |
+| `ndConvolve(input, weights, opts?)` / `convolveND`                                                                                     | N-D convolution with SciPy boundary modes (`reflect`, `constant`, `nearest`, `mirror`, `wrap`) and `origin` |
+| `ndCorrelate(input, weights, opts?)` / `correlateND`                                                                                   | N-D correlation (`scipy.ndimage.correlate` parity)                                                          |
+| `imfilter(image, kernel, opts?)`                                                                                                       | MATLAB-style N-D/RGB image filtering (`'corr'`/`'conv'`, `'same'`/`'full'`, boundary padding)               |
+| `gaussianFilter1d(input, sigma, opts?)` / `gaussianFilter(input, sigma, opts?)`                                                        | Separable N-D Gaussian smoothing and Hermite Gaussian derivatives (`scipy.ndimage` parity)                  |
+| `imgaussfilt(image, sigma?, opts?)` / `imgaussfilt3(volume, sigma?, opts?)`                                                            | 2-D (grayscale/RGB) and 3-D Gaussian smoothing with MATLAB defaults                                         |
+| `uniformFilter(input, size?, opts?)`                                                                                                   | Fast O(1)-per-element separable N-D uniform running-sum filter (`scipy.ndimage.uniform_filter`)             |
+| `imboxfilt(image, size?, opts?)` / `imboxfilt3(volume, size?, opts?)`                                                                  | Fast 2-D (grayscale/RGB) and 3-D box filtering with MATLAB defaults                                         |
+| `sobel(input, opts?)`                                                                                                                  | N-D Sobel derivative filter (`scipy.ndimage.sobel`) and Mathcad gradient magnitude mode                     |
+| `maxhessiannorm(image, opts?)` / `fibermetric(image, thickness?, opts?)`                                                               | Maximum Hessian Frobenius norm and multi-scale Frangi tubular vesselness filter                             |
+| `minimumFilter(input, sizeOrOpts?, opts?)` / `maximumFilter(input, sizeOrOpts?, opts?)`                                                | O(1)-amortized separable monotone-deque and general-footprint N-D min/max filters                           |
+| `medianFilter(input, sizeOrOpts?, opts?)`                                                                                              | N-D median filter (`scipy.ndimage.median_filter` parity)                                                    |
+| `medfilt2(image, size?, pad?)` / `medfilt3(volume, size?, pad?)`                                                                       | 2-D and 3-D median filtering with MATLAB defaults                                                           |
+| `ordfilt2(image, order, domain, opts?)` / `modefilt(image, size?, opts?)`                                                              | 2-D order-statistic filter and 2-D/3-D local statistical mode filter                                        |
+| `rangefilt(image, nhood?)` / `stdfilt(image, nhood?)` / `entropyfilt(image, nhood?)`                                                   | Local range, Bessel-corrected standard deviation, and 256-bin Shannon entropy filters                       |
+| `nlfilter(image, blockSize, fun)` / `roifilt2(...)` / `wiener2(image, nhood?, noise?)`                                                 | Sliding-block nonlinear filter, masked ROI filter, and adaptive local Wiener filter                         |
+| `imbilatfilt(image, deg?, sigma?, opts?)` / `imguidedfilter(image, guide?, opts?)`                                                     | Edge-preserving bilateral filter and O(N) He–Sun–Tang guided image filter                                   |
+| `imnlmfilt(image, opts?)`                                                                                                              | Non-Local Means (NLM) denoising filter                                                                      |
+| `imdiffuseest(image, opts?)` / `imdiffusefilt(image, opts?)`                                                                           | Perona–Malik anisotropic diffusion parameter estimation and filtering                                       |
+| `fspecial(type, p1?, p2?)` / `fspecial3(type, hsize?, param?)`                                                                         | Predefined 2-D (9 types) and 3-D (7 types) image filter kernels                                             |
+| `gabor(wavelength, orientation, opts?)` / `imgaborfilt(image, filterOrWl, ori?, opts?)`                                                | 2-D Gabor filter bank builder and magnitude/phase response filter                                           |
+| `freqz2(h, n1?, n2?)` / `fsamp2(Hd)` / `ftrans2(b, t?)` / `fwind1(Hd, w1, w2?)` / `fwind2(Hd, win)`                                    | 2-D FIR frequency response, frequency sampling, McClellan transform, and 1-D/2-D window design              |
+| `edgetaper(image, psf)`                                                                                                                | PSF-projection autocorrelation edge tapering before Fourier deconvolution                                   |
+| `deconvwnr(image, psf, nsr?)` / `deconvreg(image, psf, opts?)`                                                                         | Frequency-domain Wiener and constrained least-squares regularized deconvolution                             |
+| `deconvlucy(image, psf, opts?)` / `deconvblind(image, initPsf, opts?)`                                                                 | Accelerated Richardson–Lucy and simultaneous blind ML-EM deconvolution                                      |
+| `imadd` / `imsubtract` / `immultiply` / `imdivide` / `imabsdiff` / `imcomplement`                                                      | Saturating image arithmetic (`float64`, `uint8`, `uint16`, `int16`, …) and intensity complement             |
+| `imlincomb(terms, offset?, opts?)` / `imapplymatrix(M, image, C?, opts?)` / `intlut(image, lut)`                                       | Double-precision linear combinations, linear channel transforms, and LUT remapping                          |
+| `stretchlim(image, tol?)` / `imadjust(image, in?, out?, gamma?)` / `imadjustn(vol, in?, out?, gamma?)`                                 | Quantile contrast limits and 2-D/RGB/N-D power-law contrast adjustment                                      |
+| `decorrstretch(image, opts?)` / `imflatfield(image, sigma, mask?, opts?)` / `imsharpen(image, opts?)`                                  | Multi-band decorrelation stretch, flat-field shading correction, and unsharp masking                        |
+| `histeq(image, nOrHgram?)` / `adapthisteq(image, opts?)`                                                                               | Global histogram equalization/specification and CLAHE adaptive histogram equalization                       |
+| `imhistmatch(image, ref, nBins?)` / `imhistmatchn(vol, ref, nBins?)`                                                                   | 2-D/RGB and N-D reference histogram matching                                                                |
+| `locallapfilt(image, sigma, alpha, beta?, opts?)` / `localcontrast(image, thresh?, amt?)`                                              | Fast Aubry–Paris–Hasinoff–Kautz local Laplacian filtering and edge-aware local contrast                     |
+| `localtonemap(hdr, opts?)` / `imreducehaze(image, amt?, opts?)` / `imlocalbrighten(image, amt?, opts?)`                                | HDR log-luminance tone mapping, Dark Channel Prior dehazing, and low-light brightening                      |
+| `imnoise(image, type, opts?)` / `addnoise(image, type?, level?, opts?)`                                                                | Synthetic noise injection (Gaussian, localvar, Poisson, salt & pepper, speckle, uniform)                    |
+| `burstinterpolant(images, transforms?, scale?, opts?)`                                                                                 | Multi-frame super-resolution burst interpolation via robust Gaussian kernel splatting                       |
+| `bwareafilt(bw, rangeOrN, opts?)` / `bwpropfilt(bw, prop, rangeOrN, opts?)`                                                            | Connected-component binary object filtering by area and 13 region properties                                |
+| `binarize(image, spec?)` / `threshold(data, spec?)` / `edgeDetect(image, r?, t?, opts?)`                                               | Wolfram-style Otsu/Kapur/manual binarization, shrinkage thresholding, and Canny/Sobel/LoG edge detection    |
+| `imageAdjust(image, adj?, in?, out?)` / `imageRotate(image, theta?, opts?)` / `imagePeriodogram(image, opts?)` / `alphaChannel(image)` | Wolfram-style intensity adjustment, rotation, centered 2-D power spectrum, and alpha extraction             |
+
+### Details
+
+- All image functions operate on plain nested numeric arrays (`number[]`, `number[][]`, `number[][][]`, or arbitrary-rank `NDImage`), are 100% browser-safe with zero Node built-in dependencies, and throw `TypeError` on invalid input types.
+- Shared boundary modes map MATLAB aliases (`'symmetric'`, `'replicate'`, `'circular'`) directly onto `scipy.ndimage` modes (`'reflect'`, `'nearest'`, `'wrap'`), plus `'mirror'` and `'constant'`.
+- Existing 1-D signal convolution and correlation exports are preserved unchanged; N-D image convolution and correlation are exported as `ndConvolve` (`convolveND`) and `ndCorrelate` (`correlateND`).
+
+### Examples
+
+```typescript
+import { gaussianFilter, imfilter, imadd, edgeDetect } from '@danielsimonjr/mathts-functions';
+
+const smoothed = gaussianFilter(
+  [
+    [0, 0, 0],
+    [0, 1, 0],
+    [0, 0, 0],
+  ],
+  1.0,
+  { mode: 'reflect' }
+);
+const saturated = imadd([[250, 120]], 20, { dtype: 'uint8' }); // [[255, 140]]
+const edges = edgeDetect(smoothed as number[][], 1.0);
+```
+
+---
+
 ## Geometry
 
 Geometric operations on 2D/3D/nD coordinate arrays.
@@ -2767,34 +2916,55 @@ convexHull([
 
 Algorithms over adjacency-matrix representations.
 
-| Function                                | Description                                                                                                           |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `adjacencyMatrix(edges, n[, directed])` | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes) |
-| `shortestPath(adj, start, end)`         | Dijkstra shortest path (node sequence)                                                                                |
-| `graphDistance(adj, start, end)`        | Shortest-path length                                                                                                  |
-| `minimumSpanningTree(adj)`              | MST (Prim) → edge list                                                                                                |
-| `connectedComponents(adj)`              | Connected components                                                                                                  |
-| `stronglyConnectedComponents(adj)`      | SCCs (Kosaraju)                                                                                                       |
-| `topologicalSort(adj)`                  | Topological order (DAGs)                                                                                              |
-| `isConnected(adj)`                      | Connectivity test                                                                                                     |
-| `pageRank(adj[, opts])`                 | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`                                         |
-| `betweennessCentrality(adj[, opts])`    | Brandes betweenness centrality — `async`                                                                              |
-| `eigenvectorCentrality(adj[, opts])`    | Power-iteration eigenvector centrality — `async`                                                                      |
-| `bfs(adj, start)`                       | Breadth-first traversal order (ascending-index neighbor visitation)                                                   |
-| `dfs(adj, start)`                       | Depth-first traversal order (ascending-index neighbor visitation)                                                     |
-| `floydWarshall(adj)`                    | All-pairs shortest-path distances (negative weights okay)                                                             |
-| `bellmanFord(adj, source)`              | Single-source shortest paths + negative-cycle detection                                                               |
-| `closenessCentrality(adj)`              | Distance-based closeness centrality (networkx convention)                                                             |
-| `harmonicCentrality(adj)`               | Distance-based harmonic centrality (networkx convention)                                                              |
-| `maxFlow(capacity, source, sink)`       | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                     |
-| `minCut(capacity, source, sink)`        | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                 |
-| `astar(adj, start, goal, heuristic)`    | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                           |
-| `hungarian(cost)`                       | Kuhn-Munkres optimal assignment (minimize) → `{ assignment, cost }`                                                   |
-| `graphColoring(adj)`                    | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                       |
-| `maxClique(adj)`                        | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                           |
-| `louvainCommunities(adj)`               | Louvain modularity community detection → partition (array of vertex groups)                                           |
-| `katzCentrality(adj, alpha[, beta])`    | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                         |
-| `isIsomorphic(graphA, graphB)`          | Graph isomorphism test (backtracking + degree-sequence pruning)                                                       |
+| Function                                                                                                                                                                                                                                                                   | Description                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `adjacencyMatrix(edges, n[, directed])`                                                                                                                                                                                                                                    | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes)                                           |
+| `shortestPath(adj, start, end)`                                                                                                                                                                                                                                            | Dijkstra shortest path (node sequence)                                                                                                                          |
+| `graphDistance(adj, start, end)`                                                                                                                                                                                                                                           | Shortest-path length                                                                                                                                            |
+| `minimumSpanningTree(adj)`                                                                                                                                                                                                                                                 | MST (Prim) → edge list                                                                                                                                          |
+| `connectedComponents(adj)`                                                                                                                                                                                                                                                 | Connected components                                                                                                                                            |
+| `stronglyConnectedComponents(adj)`                                                                                                                                                                                                                                         | SCCs (Kosaraju)                                                                                                                                                 |
+| `topologicalSort(adj)`                                                                                                                                                                                                                                                     | Topological order (DAGs)                                                                                                                                        |
+| `isConnected(adj)`                                                                                                                                                                                                                                                         | Connectivity test                                                                                                                                               |
+| `pageRank(adj[, opts])`                                                                                                                                                                                                                                                    | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`                                                                                   |
+| `betweennessCentrality(adj[, opts])`                                                                                                                                                                                                                                       | Brandes betweenness centrality — `async`                                                                                                                        |
+| `eigenvectorCentrality(adj[, opts])`                                                                                                                                                                                                                                       | Power-iteration eigenvector centrality — `async`                                                                                                                |
+| `bfs(adj, start)`                                                                                                                                                                                                                                                          | Breadth-first traversal order (ascending-index neighbor visitation)                                                                                             |
+| `dfs(adj, start)`                                                                                                                                                                                                                                                          | Depth-first traversal order (ascending-index neighbor visitation)                                                                                               |
+| `floydWarshall(adj)`                                                                                                                                                                                                                                                       | All-pairs shortest-path distances (negative weights okay)                                                                                                       |
+| `bellmanFord(adj, source)`                                                                                                                                                                                                                                                 | Single-source shortest paths + negative-cycle detection                                                                                                         |
+| `closenessCentrality(adj)`                                                                                                                                                                                                                                                 | Distance-based closeness centrality (networkx convention)                                                                                                       |
+| `harmonicCentrality(adj)`                                                                                                                                                                                                                                                  | Distance-based harmonic centrality (networkx convention)                                                                                                        |
+| `maxFlow(capacity, source, sink)`                                                                                                                                                                                                                                          | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                                                               |
+| `minCut(capacity, source, sink)`                                                                                                                                                                                                                                           | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                                                           |
+| `astar(adj, start, goal, heuristic)`                                                                                                                                                                                                                                       | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                                                                     |
+| `hungarian(cost)`                                                                                                                                                                                                                                                          | Kuhn-Munkres optimal assignment on square or rectangular matrices (minimize) → `{ assignment, cost }`                                                           |
+| `graphColoring(adj)`                                                                                                                                                                                                                                                       | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                                                                 |
+| `maxClique(adj)`                                                                                                                                                                                                                                                           | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                                                                     |
+| `louvainCommunities(adj)`                                                                                                                                                                                                                                                  | Louvain modularity community detection → partition (array of vertex groups)                                                                                     |
+| `katzCentrality(adj, alpha[, beta])`                                                                                                                                                                                                                                       | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                                                                   |
+| `isIsomorphic(graphA, graphB)`                                                                                                                                                                                                                                             | Graph isomorphism test (backtracking + degree-sequence pruning)                                                                                                 |
+| `Graph` `Digraph` `graph(...)` `digraph(...)` `directedEdge(...)` `isGraphLike(x)`                                                                                                                                                                                         | Immutable undirected/directed graph objects with weighted edges, multigraphs, self-loops, node names, capacities, and annotations                               |
+| `adjacencyGraph(adj[, opts])` `adjacencyList(g[, node, d])` `directedGraph(g[, opts])` `isDirectedGraph(g)`                                                                                                                                                                | Graph conversions, neighbor/d-hop adjacency lists, and directedness test                                                                                        |
+| `addGraphNode(g, spec)` `addVertex(g, spec)` `addEdge(g, ...)` `edgeAdd(g, edges)` `rmNode(g, nodes)` `rmEdge(g, ...)`                                                                                                                                                     | Immutable vertex and edge insertion/removal (`Graph.prototype.addNode` also available)                                                                          |
+| `findNode(g, ref)` `findEdge(g[, s, t])` `flipEdge(g[, ...])` `reorderNodes(g, order)` `subgraph(g, nodes)`                                                                                                                                                                | Vertex/edge lookup, edge reversal, vertex permutation, and induced subgraphs                                                                                    |
+| `numNodes(g)` `numEdges(g)` `edgeCount(g[, s, t])` `vertexDegree(g[, v])` `graphDegree(g[, v])` `inDegree(g[, v])` `outDegree(g[, v])`                                                                                                                                     | Node/edge counts and total/in/out degree queries (`Graph.prototype.degree` also available)                                                                      |
+| `neighbors(g, v)` `predecessors(g, v)` `successors(g, v)` `inEdges(g, v)` `outEdges(g, v)`                                                                                                                                                                                 | Adjacent vertex and incident edge queries                                                                                                                       |
+| `isMultigraph(g)` `simplifyGraph(g[, opts])` `graphUnion(g1, g2, ...)` `booleanGraph(op, g1, g2)`                                                                                                                                                                          | Multigraph test, parallel-edge/self-loop simplification (`Graph.prototype.simplify`), graph union, and Boolean graph algebra                                    |
+| `annotationValue(g, target, key)` `setAnnotationValue(g, target, key, val)` `edgeCapacity(g[, u, v])` `setEdgeCapacity(g, ...)`                                                                                                                                            | Graph/vertex/edge annotations and network edge capacities                                                                                                       |
+| `breadthFirstOrder(g, start[, opts])` `depthFirstOrder(g, start[, opts])` `breadthFirstTree(g, start[, opts])` `depthFirstTree(g, start[, opts])`                                                                                                                          | SciPy `csgraph`-compatible BFS/DFS traversal orders with `-9999` predecessors and spanning trees                                                                |
+| `csgraphConnectedComponents(g[, opts])` `dijkstra(g[, opts])` `csgraphBellmanFord(g[, opts])` `johnson(g[, opts])` `csgraphShortestPath(g[, opts])`                                                                                                                        | SciPy `csgraph` weak/strong components and multi-source/all-pairs shortest-path solvers (distance cap, `minOnly`, `unweighted`, `'auto'\|'FW'\|'D'\|'BF'\|'J'`) |
+| `constructDistMatrix(g, pred[, opts])` `reconstructPath(g, pred[, directed])`                                                                                                                                                                                              | Distance matrix and predecessor-tree reconstruction from SciPy predecessor arrays                                                                               |
+| `isBipartiteGraph(g)` `isDAG(g)` `hasCycles(g[, opts])` `isCompleteGraph(g)`                                                                                                                                                                                               | Structural predicates (2-colorability, DAG check, cycle detection, completeness)                                                                                |
+| `condensation(g)` `transClosure(g[, opts])` `transReduction(g)`                                                                                                                                                                                                            | Strongly connected component condensation DAG, transitive closure, and transitive reduction                                                                     |
+| `incidence(g[, opts])` `incidenceMatrix(g[, opts])` `edgeConnectivity(g[, s, t])`                                                                                                                                                                                          | Oriented MATLAB and Mathematica node-edge incidence matrices, and global/local edge connectivity                                                                |
+| `globalClusteringCoefficient(g)` `graphAssortativity(g)` `graphDiameter(g[, opts])` `degreeCentrality(g[, opts])` `eccentricityCentrality(g[, opts])` `edgeBetweennessCentrality(g[, opts])`                                                                               | Global transitivity, Newman degree assortativity, graph diameter, and degree/eccentricity/edge-betweenness centralities                                         |
+| `isomorphism(g1, g2)` `nearest(g, src, maxDist[, opts])` `shortestPathTree(g, src[, targets, opts])` `connectedGraphComponents(g)`                                                                                                                                         | Vertex isomorphism permutation, distance-bounded neighbors, shortest-path tree, and component subgraphs                                                         |
+| `biconnectedComponents(g)` `bcTree(g)` `cycleBasis(g)` `dominatorVertexList(g, root)` `dominatorTreeGraph(g, root)` `matchPairs(cost, costUnmatched[, obj])`                                                                                                               | Tarjan biconnected components, block-cut tree, fundamental cycle basis, Cooper-Harvey-Kennedy dominators, and rectangular assignment with unmatched penalty     |
+| `allCycles(g[, opts])` `allPaths(g, s, t[, opts])` `findEulerianCycle(g)` `findHamiltonianCycle(g[, opts])` `isHamiltonianGraph(g[, opts])`                                                                                                                                | Simple cycle/path enumeration (Johnson/DFS), Hierholzer Eulerian cycles, and Held-Karp/Posa/MRV Hamiltonian cycles                                              |
+| `findIndependentVertexSet(g[, opts])` `findVertexCover(g[, opts])` `canonicalGraph(g[, opts])` `chromaticPolynomial(g[, k])`                                                                                                                                               | Exact branch-and-bound maximum independent set & minimum vertex cover, canonical graph labeling, and exact deletion-contraction chromatic polynomial            |
+| `isPlanarGraph(g)` `dualPlanarGraph(g)`                                                                                                                                                                                                                                    | Exact Demoucron–Malgrange–Pertuiset (DMP) planarity testing and combinatorial planar dual construction                                                          |
+| `randomGraph(spec[, opts])` `buckyballGraph()` `butterflyGraph(n[, b, opts])` `cayleyGraph(spec[, opts])` `circulantGraph(n, jumps[, opts])` `completeGraph(nOrParts[, opts])` `completeKaryTree(levels[, k, opts])` `cycleGraph(n[, opts])` `deBruijnGraph(m, n[, opts])` | Seeded random graph models (Erdős–Rényi, Bernoulli, Barabási–Albert, Watts–Strogatz) and classic named graph families                                           |
 
 ### Details
 
@@ -3386,13 +3556,89 @@ const spectrum = await parallelFFT(new Float64Array([1, 0, 0, 0]));
 await terminatePool();
 ```
 
+---
+
+## Finance & Actuarial
+
+Time-value-of-money (TVM), loan amortization, cash-flow valuation, interest-rate conversion, fixed-income bonds, option pricing with Greeks, business-day calendars, day-count conventions, and actuarial mortality tables.
+
+| Function                                                      | Returns                              | Description                                                                                                         | Accel |
+| ------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ----- |
+| `pv(rate, nper, pmt[, fv, type])`                             | scalar                               | Present value of constant periodic payments and optional future value                                               | —     |
+| `fv(rate, nper, pmt[, pv, type])`                             | scalar                               | Future value of constant periodic payments and optional present value                                               | —     |
+| `pmt(rate, nper, pv[, fv, type])`                             | scalar                               | Constant periodic payment for a loan or savings schedule                                                            | —     |
+| `ipmt(rate, per, nper, pv[, fv, type])`                       | scalar                               | Interest portion of the periodic payment at period `per`                                                            | —     |
+| `ppmt(rate, per, nper, pv[, fv, type])`                       | scalar                               | Principal portion of the periodic payment at period `per`                                                           | —     |
+| `nper(rate, pmt, pv[, fv, type])`                             | scalar                               | Number of compounding periods required to amortize or accumulate                                                    | —     |
+| `rate(nper, pmt, pv[, fv, type, guess])`                      | scalar                               | Periodic interest rate solved by safeguarded Newton–Raphson and Brent fallback                                      | —     |
+| `cumint(rate, nper, pv, start, end[, type])`                  | scalar                               | Cumulative interest paid over periods `start..end` in O(1) closed form                                              | —     |
+| `cumprn(rate, nper, pv, start, end[, type])`                  | scalar                               | Cumulative principal paid over periods `start..end` in O(1) closed form                                             | —     |
+| `cnper(rate, pv, fv)`                                         | scalar                               | Compounding periods for lump sum `pv` to reach `fv` at fixed `rate`                                                 | —     |
+| `crate(nper, pv, fv)`                                         | scalar                               | Fixed periodic rate for lump sum `pv` to reach `fv` over `nper` periods                                             | —     |
+| `npv(rate, values)`                                           | scalar                               | Net present value of regular periodic cash flows (Mathcad/Excel 1-based discounting)                                | —     |
+| `fvc(rate, values)`                                           | scalar                               | Future value of regular periodic cash flows at fixed `rate`                                                         | —     |
+| `fvadj(principal, schedule)`                                  | scalar                               | Future value of initial principal compounded across a schedule of periodic rates                                    | —     |
+| `irr(values[, guess])`                                        | scalar                               | Internal rate of return for a cash-flow series (requires a sign change)                                             | —     |
+| `mirr(values, financeRate, reinvestRate)`                     | scalar                               | Modified internal rate of return with separate financing and reinvestment rates                                     | —     |
+| `eff(nominalRate, npery)`                                     | scalar                               | Effective annual interest rate from nominal rate and periods per year                                               | —     |
+| `nom(effectiveRate, npery)`                                   | scalar                               | Nominal annual interest rate from effective rate and periods per year                                               | —     |
+| `EffectiveInterest(rateSpec[, q])`                            | scalar or array                      | Wolfram effective interest conversion at compounding interval `q` (`0` = continuous) or schedule CAGR               | —     |
+| `Annuity(payment, periods[, interval])`                       | `AnnuitySpec`                        | Wolfram ordinary annuity descriptor (discrete, continuous, perpetuity, or functional)                               | —     |
+| `AnnuityDue(payment, periods[, interval])`                    | `AnnuityDueSpec`                     | Wolfram annuity-due descriptor with payments at interval beginnings                                                 | —     |
+| `Cashflow(flows)`                                             | `CashflowSpec`                       | Wolfram timed cash-flow schedule descriptor or expanded annuity schedule                                            | —     |
+| `TimeValue(instrument, rate[, time])`                         | scalar                               | Wolfram time-value evaluator for lump sums, annuities, and cash-flow schedules                                      | —     |
+| `FinancialBond(params, ambient[, property])`                  | scalar or `BondMetrics`              | Bond pricing (clean/dirty), accrued interest, Macaulay/modified duration, convexity, and YTM                        | —     |
+| `FinancialDerivative(instrument, params, market[, property])` | scalar, array, or `DerivativeGreeks` | European Black–Scholes–Merton and American CRR binomial option pricing, Greeks, and implied volatility              | —     |
+| `BusinessDayQ(date[, options])`                               | flag                                 | Business-day predicate with US Federal, NYSE, UK, TARGET2, and custom holiday calendars                             | —     |
+| `DayCount(date1, date2[, spec, options])`                     | scalar                               | Financial day-count year fractions (ACT/ACT, ACT/360, ACT/365, 30/360 US, 30E/360) and calendar/business day counts | —     |
+| `MortalityData(query[, property])`                            | record, scalar, curve, or list       | Offline deterministic actuarial life tables (US period tables and analytical Gompertz–Makeham)                      | —     |
+
+### Details
+
+- **Sign conventions:** Mathcad/Excel TVM functions (`pv`, `fv`, `pmt`, `ipmt`, `ppmt`, `nper`, `rate`, `cumint`, `cumprn`, `npv`, `irr`, `mirr`) follow the standard cash-flow convention where outflows are negative and inflows are positive (`pv*(1+r)^n + pmt*(1+r*type)*((1+r)^n - 1)/r + fv = 0`). `cnper` and `crate` take `pv` and `fv` of the same sign. Wolfram `TimeValue` is linear in cash flows so positive inflows have positive time value.
+- **Numerical stability:** TVM compounding and annuity factors use `log1p` and `expm1` so rates arbitrarily close to zero (`1e-12` and below) converge smoothly to the zero-rate limits without catastrophic cancellation. `rate` and `irr` use safeguarded Newton–Raphson with geometric bracket scanning and Brent's method, throwing a `NumericError` when cash flows lack a sign change.
+- **Fixed income & derivatives:** `FinancialBond` handles annual, semiannual, quarterly, zero-coupon, and perpetual consol bonds, plus off-coupon settlement with accrued interest and exact analytical modified duration and convexity. `FinancialDerivative` provides exact Black–Scholes–Merton valuation and analytical Greeks (`Delta`, `Gamma`, `Theta`, `Vega`, `Rho`, `ImpliedVolatility`) for European vanilla and digital options, and Cox–Ross–Rubinstein binomial pricing and Greeks for American options.
+- **Calendars & actuarial data:** `BusinessDayQ` and `DayCount` run completely offline in UTC using exact civil-date arithmetic and Meeus/Jones/Butcher Easter calculations. `MortalityData` provides offline deterministic US period life tables (`Male`, `Female`, `Total`, ages `0..119`) and the analytical Gompertz–Makeham mortality law.
+
+### Background & History
+
+Time-value-of-money formulas trace back to compound interest tables of the 16th–17th centuries and actuarial annuities analyzed by Jan de Witt (1671) and Edmond Halley (1693). Modern option valuation builds on Fischer Black, Myron Scholes, and Robert Merton (1973) and the Cox–Ross–Rubinstein (1979) binomial lattice; parametric mortality modeling builds on Benjamin Gompertz (1825) and William Makeham (1860).
+
+### Examples
+
+```typescript
+import {
+  pmt,
+  irr,
+  Annuity,
+  TimeValue,
+  FinancialBond,
+  FinancialDerivative,
+  DayCount,
+  MortalityData,
+} from '@danielsimonjr/mathts-functions';
+
+pmt(0.06 / 12, 60, 10000); // -193.328...
+irr([-1000, 400, 400, 400]); // 0.09701...
+TimeValue(Annuity(1000, 10), 0.06, 0); // 7360.087...
+FinancialBond({ faceValue: 1000, coupon: 0.0575, maturity: 30 }, { interestRate: 0.06 });
+FinancialDerivative(
+  ['European', 'Call'],
+  { strikePrice: 100, expiration: 1 },
+  { currentPrice: 100, interestRate: 0.05, volatility: 0.2 },
+  'All'
+);
+DayCount('2024-01-01', '2024-07-01', 'ACT/360'); // 182 / 360
+MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
+```
+
 ## Complete export index
 
 <!-- BEGIN GENERATED EXPORT INDEX (tools/generate-functions-reference.mjs) -->
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2900 exports).
+> `@danielsimonjr/mathts-functions` (3456 exports).
 
 ### Functions by category
 
@@ -3445,17 +3691,30 @@ await terminatePool();
 `unaryPlus` (typed)
 `xgcd` (typed)
 
-**Relational & Comparison** (13):
+**Relational & Comparison** (26):
+`all` (cas)
+`any` (cas)
 `compare` (typed)
 `compareNatural` (typed)
 `compareText` (typed)
 `compareUnits` (typed)
 `deepEqual` (typed)
+`eq` (cas)
 `equal` (typed)
 `equalScalar` (typed)
 `equalText` (typed)
+`ge` (cas)
+`gt` (cas)
+`isequaln` (cas)
+`isfinite` (cas)
+`isinf` (cas)
+`isnan` (cas)
 `larger` (typed)
 `largerEq` (typed)
+`le` (cas)
+`logical` (cas)
+`lt` (cas)
+`ne` (cas)
 `smaller` (typed)
 `smallerEq` (typed)
 `unequal` (typed)
@@ -3504,7 +3763,7 @@ await terminatePool();
 `rightLogShift` (typed)
 `xor` (typed)
 
-**Special Functions** (132):
+**Special Functions** (135):
 `airy` (typed)
 `airyAi` (typed)
 `airyAiPrime` (typed)
@@ -3514,6 +3773,8 @@ await terminatePool();
 `assocLegendreP` (typed)
 `barnesG` (special)
 `bernoulliPolynomial` (special)
+`bernstein` (typed)
+`bernsteinMatrix` (typed)
 `besselI` (typed)
 `besselIe` (typed)
 `besselJ` (typed)
@@ -3535,6 +3796,7 @@ await terminatePool();
 `carlsonRF` (typed)
 `carlsonRJ` (typed)
 `chebyshevT` (typed)
+`chebyshevU` (typed)
 `clebschGordan` (special)
 `coshIntegral` (special)
 `cosIntegral` (typed)
@@ -3949,16 +4211,19 @@ await terminatePool();
 `wishartSample` (statistics)
 `zipfPMF` (statistics)
 
-**Linear Algebra** (110):
+**Linear Algebra** (121):
+`adjoint` (cas)
 `bicgstab` (numeric)
 `blockDiag` (composite)
 `care` (numeric)
 `cg` (numeric)
 `characteristicPolynomial` (typed)
+`chol` (cas)
 `cholesky` (typed)
 `choleskyDowndate` (composite)
 `choleskyUpdate` (composite)
 `circulant` (numeric)
+`colspace` (cas)
 `companion` (numeric)
 `cosm` (numeric)
 `cross` (factories)
@@ -3975,7 +4240,7 @@ await terminatePool();
 `dftMatrix` (composite)
 `disableGpu` (typed)
 `dlyap` (numeric)
-`eig` (numeric)
+`eig` (cas)
 `eigs` (factories)
 `eigsh` (numeric)
 `eigvals` (numeric)
@@ -4004,17 +4269,21 @@ await terminatePool();
 `inv` (factories)
 `invHilbertMatrix` (composite)
 `isGpuEnabled` (typed)
+`jordan` (cas)
 `jordanForm` (typed)
 `khatriRao` (composite)
 `kron` (factories)
 `laplacianMatrix` (numeric)
+`ldivide` (cas)
 `ldl` (numeric)
 `leslieMatrix` (composite)
 `logdet` (numeric)
+`logm` (cas)
 `lowRankApprox` (typed)
 `lsolve` (factories)
 `lsolveAll` (factories)
 `lstsq` (numeric)
+`lu` (cas)
 `lup` (factories)
 `lusolve` (factories)
 `lyap` (factories)
@@ -4025,6 +4294,10 @@ await terminatePool();
 `matrixRank` (typed)
 `matrixSqrtm` (typed)
 `minres` (numeric)
+`mldivide` (cas)
+`mpower` (cas)
+`mrdivide` (cas)
+`mtimes` (cas)
 `norm2` (typed)
 `normFro` (typed)
 `orth` (numeric)
@@ -4061,8 +4334,12 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (32):
+**Matrix Construction & Manipulation** (38):
 `apply` (factories)
+`arrayCat` (typed)
+`arrayHorzcat` (typed)
+`cat` (cas)
+`colon` (cas)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
@@ -4074,9 +4351,11 @@ await terminatePool();
 `forEach` (factories)
 `full` (typed)
 `getMatrixDataType` (factories)
+`horzcat` (cas)
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
+`listFold` (typed)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
@@ -4148,7 +4427,8 @@ await terminatePool();
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (42):
+**Computer Algebra System (CAS)** (102):
+`argnames` (cas)
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -4156,40 +4436,99 @@ await terminatePool();
 `casFactor` (cas)
 `casSimplify` (cas)
 `clearAssumptions` (cas)
+`Coefficient` (cas)
+`CoefficientArrays` (cas)
+`CoefficientList` (cas)
+`coeffs` (cas)
+`Collect` (cas)
+`Convergents` (cas)
 `curl` (cas)
+`CylindricalDecomposition` (cas)
+`Decompose` (cas)
 `directionalDerivative` (cas)
+`Discriminant` (cas)
 `divergence` (cas)
+`Eliminate` (cas)
+`Exists` (cas)
+`Exponent` (cas)
+`extractSymbolicPolynomial` (cas)
+`Factor` (cas)
+`FactorList` (cas)
+`FactorSquareFree` (cas)
+`FindInstance` (cas)
+`findSymType` (cas)
+`floatDigits` (cas)
+`fold` (cas)
+`ForAll` (cas)
+`formula` (cas)
 `fourierSeries` (cas)
+`getAssumptionBounds` (cas)
 `getAssumptions` (cas)
 `gradientSymbolic` (cas)
 `groebnerBasis` (cas)
+`GroebnerBasis` (cas)
+`has` (cas)
+`hasAssumption` (cas)
+`hasSymType` (cas)
 `implicitDiff` (cas)
+`inDomain` (cas)
 `integral` (numeric)
 `integrate` (cas)
 `inverseLaplace` (cas)
 `inverseLaplaceTransform` (cas)
+`isAlways` (cas)
+`isSymType` (cas)
 `jacobian` (cas)
 `laplace` (cas)
 `laplacian` (cas)
 `limit` (cas)
+`LogicalExpand` (cas)
+`mapSymType` (cas)
 `minimalPolynomial` (cas)
 `multivariateTaylor` (cas)
+`NSolveValues` (cas)
 `odeGeneral` (cas)
 `partialDerivative` (cas)
 `piecewise` (cas)
 `PolynomialDegreeError` (cas)
+`PolynomialGCD` (cas)
 `PolynomialSizeError` (cas)
+`Resultant` (cas)
 `series` (cas)
 `seriesCoefficient` (cas)
 `solve` (cas)
+`Solve` (cas)
 `solveExact` (cas)
+`SolveValues` (cas)
 `summation` (cas)
+`sym` (cas)
 `symbolicIntegral` (cas)
 `symbolicProd` (cas)
 `symbolicProduct` (cas)
 `symbolicSum` (cas)
+`symCat` (cas)
+`symChol` (cas)
+`symColspace` (cas)
+`symCond` (cas)
+`symCtranspose` (cas)
+`symDet` (cas)
+`symDiag` (cas)
+`symEig` (cas)
+`symExpm` (cas)
+`symFunm` (cas)
+`symIn` (cas)
+`symInv` (cas)
+`symJordan` (cas)
+`symLogm` (cas)
+`symLu` (cas)
+`symMatrix` (cas)
+`symMax` (cas)
+`symMin` (cas)
+`symRank` (cas)
+`syms` (cas)
 `taylor` (cas)
 `toRadicals` (cas)
+`vpa` (cas)
 `zTransform` (cas)
 
 **Numerical Integration** (24):
@@ -4246,7 +4585,8 @@ await terminatePool();
 `powerfit` (typed)
 `rbfInterpolate` (typed)
 
-**Numerical Methods** (50):
+**Numerical Methods** (51):
+`addGeometryVertex` (pde)
 `bfgs` (numeric)
 `cond` (typed)
 `derivativeAt` (scalar)
@@ -4340,7 +4680,7 @@ await terminatePool();
 `firwinBandpass` (signal)
 `flattopWindow` (signal)
 `fourier` (typed)
-`freqs` (signal)
+`frac` (typed)
 `freqz` (factories)
 `gaussianWindow` (signal)
 `gaussPulse` (signal)
@@ -4405,6 +4745,155 @@ await terminatePool();
 `windowFunction` (typed)
 `zpk2sos` (signal)
 `zpk2tf` (factories)
+
+**Control Systems** (53):
+`abcd_normalize` (control)
+`abcdNormalize` (control)
+`allmargin` (control)
+`bode` (control)
+`connect` (control)
+`controlFreqs` (control)
+`controllabilityMatrix` (control)
+`ctrb` (control)
+`damp` (control)
+`dbode` (control)
+`dcgain` (control)
+`dfreqresp` (control)
+`dimpulse` (control)
+`dlqr` (control)
+`dlsim` (control)
+`dlti` (control)
+`dstep` (control)
+`feedback` (control)
+`freqresp` (control)
+`freqs` (signal)
+`h2Norm` (control)
+`hinfNorm` (control)
+`impulse` (control)
+`initial` (control)
+`interp` (numeric)
+`isLtiModel` (control)
+`kalmanEstimator` (control)
+`lqr` (control)
+`lsim` (control)
+`lsiminfo` (control)
+`lti` (control)
+`ltiNorm` (control)
+`margin` (control)
+`observabilityMatrix` (control)
+`obsv` (control)
+`parallel` (control)
+`place` (control)
+`place_poles` (control)
+`placePoles` (control)
+`pole` (control)
+`seriesConnect` (control)
+`ss` (control)
+`ss2zpk` (control)
+`stateFeedbackGains` (control)
+`stateResponse` (control)
+`step` (control)
+`stepinfo` (control)
+`systemsModelFeedbackConnect` (control)
+`systemsModelSeriesConnect` (control)
+`tf` (control)
+`zero` (control)
+`zpk` (control)
+`zpk2ss` (control)
+
+**Image Processing** (92):
+`adapthisteq` (image)
+`addnoise` (image)
+`alphaChannel` (image)
+`binarize` (image)
+`burstinterpolant` (image)
+`bwareafilt` (image)
+`bwpropfilt` (image)
+`centerOfMass` (image)
+`convmtx2` (image)
+`convolveND` (image)
+`correlateND` (image)
+`deconvblind` (image)
+`deconvlucy` (image)
+`deconvreg` (image)
+`deconvwnr` (image)
+`decorrstretch` (image)
+`edgeDetect` (image)
+`edgetaper` (image)
+`entropyfilt` (image)
+`fibermetric` (image)
+`freqz2` (image)
+`fsamp2` (image)
+`fspecial` (image)
+`fspecial3` (image)
+`ftrans2` (image)
+`fwind1` (image)
+`fwind2` (image)
+`gabor` (image)
+`gaussianFilter` (image)
+`gaussianFilter1d` (image)
+`histeq` (image)
+`imabsdiff` (image)
+`imadd` (image)
+`imadjust` (image)
+`imadjustn` (image)
+`imageAdjust` (image)
+`imagePeriodogram` (image)
+`imageRotate` (image)
+`imapplymatrix` (image)
+`imbilatfilt` (image)
+`imboxfilt` (image)
+`imboxfilt3` (image)
+`imcomplement` (image)
+`imdiffuseest` (image)
+`imdiffusefilt` (image)
+`imdivide` (image)
+`imfilter` (image)
+`imflatfield` (image)
+`imgaborfilt` (image)
+`imgaussfilt` (image)
+`imgaussfilt3` (image)
+`imguidedfilter` (image)
+`imhistmatch` (image)
+`imhistmatchn` (image)
+`imlincomb` (image)
+`imlocalbrighten` (image)
+`immultiply` (image)
+`imnlmfilt` (image)
+`imnoise` (image)
+`imreducehaze` (image)
+`imsharpen` (image)
+`imsubtract` (image)
+`integralBoxFilter` (image)
+`integralBoxFilter3` (image)
+`integralImage` (image)
+`integralImage3` (image)
+`intlut` (image)
+`localcontrast` (image)
+`locallapfilt` (image)
+`localtonemap` (image)
+`maxhessiannorm` (image)
+`maximumFilter` (image)
+`medfilt2` (image)
+`medfilt3` (image)
+`medianFilter` (image)
+`minimumFilter` (image)
+`modefilt` (image)
+`ndConvolve` (image)
+`ndCorrelate` (image)
+`nlfilter` (image)
+`ordfilt2` (image)
+`otf2psf` (image)
+`padarray` (image)
+`psf2otf` (image)
+`rangefilt` (image)
+`roifilt2` (image)
+`sobel` (image)
+`stdfilt` (image)
+`stretchlim` (image)
+`threshold` (image)
+`uniformFilter` (image)
+`wiener2` (image)
 
 **Geometry** (84):
 `alphaShape` (geometry)
@@ -4492,33 +4981,131 @@ await terminatePool();
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
-**Graph Theory** (26):
+**Graph Theory** (124):
+`addEdge` (graph)
+`addGraphNode` (graph)
+`addGraphVertex` (graph)
+`addVertex` (composite)
+`adjacencyGraph` (graph)
+`adjacencyList` (graph)
 `adjacencyMatrix` (typed)
+`allCycles` (graph)
+`allPaths` (graph)
+`annotationValue` (graph)
 `astar` (graph)
+`bcTree` (graph)
 `bellmanFord` (graph)
 `betweennessCentrality` (typed)
 `bfs` (graph)
+`biconnectedComponents` (graph)
+`booleanGraph` (graph)
+`breadthFirstOrder` (graph)
+`breadthFirstTree` (graph)
+`buckyballGraph` (graph)
+`butterflyGraph` (graph)
+`canonicalGraph` (graph)
+`cayleyGraph` (graph)
+`chromaticPolynomial` (graph)
+`circulantGraph` (graph)
 `closenessCentrality` (graph)
+`completeGraph` (graph)
+`completeKaryTree` (graph)
+`condensation` (graph)
 `connectedComponents` (typed)
+`connectedGraphComponents` (graph)
+`constructDistMatrix` (graph)
+`csgraphBellmanFord` (graph)
+`csgraphConnectedComponents` (graph)
+`csgraphShortestPath` (graph)
+`cycleBasis` (graph)
+`cycleGraph` (graph)
+`deBruijnGraph` (graph)
+`degreeCentrality` (graph)
+`depthFirstOrder` (graph)
+`depthFirstTree` (graph)
 `dfs` (graph)
+`digraph` (graph)
+`Digraph` (graph)
+`dijkstra` (graph)
+`directedEdge` (graph)
+`directedGraph` (graph)
+`dominatorTreeGraph` (graph)
+`dominatorVertexList` (graph)
+`dualPlanarGraph` (graph)
+`eccentricityCentrality` (graph)
+`edgeAdd` (graph)
+`edgeBetweennessCentrality` (graph)
+`edgeCapacity` (graph)
+`edgeConnectivity` (graph)
+`edgeCount` (graph)
 `eigenvectorCentrality` (typed)
+`findEdge` (graph)
+`findEulerianCycle` (graph)
+`findHamiltonianCycle` (graph)
+`findIndependentVertexSet` (graph)
+`findNode` (graph)
+`findVertexCover` (graph)
+`flipEdge` (graph)
 `floydWarshall` (graph)
+`globalClusteringCoefficient` (graph)
+`graph` (graph)
+`graphAssortativity` (graph)
 `graphColoring` (graph)
+`graphDegree` (graph)
+`graphDiameter` (graph)
 `graphDistance` (typed)
+`graphUnion` (graph)
 `harmonicCentrality` (graph)
+`hasCycles` (graph)
 `hungarian` (graph)
+`incidence` (graph)
+`incidenceMatrix` (graph)
+`inDegree` (graph)
+`inEdges` (graph)
+`isBipartiteGraph` (graph)
+`isCompleteGraph` (graph)
 `isConnected` (typed)
+`isDAG` (graph)
+`isDirectedGraph` (graph)
+`isGraphLike` (graph)
+`isHamiltonianGraph` (graph)
 `isIsomorphic` (graph)
+`isMultigraph` (graph)
+`isomorphism` (graph)
+`isPlanarGraph` (graph)
+`johnson` (graph)
 `katzCentrality` (graph)
 `louvainCommunities` (graph)
+`matchPairs` (graph)
 `maxClique` (graph)
 `maxFlow` (graph)
 `minCut` (graph)
 `minimumSpanningTree` (typed)
+`nearest` (graph)
+`neighbors` (graph)
+`numEdges` (graph)
+`numNodes` (graph)
+`outDegree` (graph)
+`outEdges` (graph)
 `pageRank` (typed)
+`predecessors` (graph)
+`randomGraph` (graph)
+`reconstructPath` (graph)
+`reorderNodes` (graph)
+`rmEdge` (graph)
+`rmNode` (graph)
+`setAnnotationValue` (graph)
+`setEdgeCapacity` (graph)
 `shortestPath` (typed)
+`shortestPathTree` (graph)
+`simplifyGraph` (graph)
 `stronglyConnectedComponents` (typed)
+`subgraph` (graph)
+`successors` (graph)
 `topologicalSort` (typed)
+`transClosure` (graph)
+`transReduction` (graph)
+`vertexDegree` (graph)
 
 **Hypothesis Tests** (39):
 `andersonDarlingTest` (typed)
@@ -4605,8 +5192,9 @@ await terminatePool();
 `sparse` (factories)
 `string` (factories)
 
-**Type Checking & Utilities** (25):
+**Type Checking & Utilities** (27):
 `accuracy` (typed)
+`arrayLength` (typed)
 `bin` (typed)
 `chain` (support)
 `clone` (factories)
@@ -4625,6 +5213,7 @@ await terminatePool();
 `isPositive` (factories)
 `isPrime` (typed)
 `isZero` (factories)
+`matlabLength` (typed)
 `numeric` (factories)
 `oct` (typed)
 `print` (typed)
@@ -4689,7 +5278,37 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (1421):
+**Finance & Actuarial** (28):
+`Annuity` (finance)
+`AnnuityDue` (finance)
+`BusinessDayQ` (finance)
+`Cashflow` (finance)
+`cnper` (finance)
+`crate` (finance)
+`cumint` (finance)
+`cumprn` (finance)
+`DayCount` (finance)
+`eff` (finance)
+`EffectiveInterest` (finance)
+`FinancialBond` (finance)
+`FinancialDerivative` (finance)
+`fv` (finance)
+`fvadj` (finance)
+`fvc` (finance)
+`ipmt` (finance)
+`irr` (finance)
+`mirr` (finance)
+`MortalityData` (finance)
+`nom` (finance)
+`nper` (finance)
+`npv` (finance)
+`pmt` (finance)
+`ppmt` (finance)
+`pv` (finance)
+`rate` (finance)
+`TimeValue` (finance)
+
+**Other exports (uncategorized)** (1578):
 `abelianGroup` (typed)
 `absArg` (typed)
 `acosd` (typed)
@@ -4703,7 +5322,7 @@ await terminatePool();
 `addCell` (pde)
 `addFace` (pde)
 `addGeometryCell` (pde)
-`addVertex` (pde)
+`addSides` (cas)
 `addVoid` (pde)
 `adjugate` (numeric)
 `Adjugate` (numeric)
@@ -4716,13 +5335,16 @@ await terminatePool();
 `algebraicNumberPolynomial` (numbertheory)
 `algebraicNumberTrace` (numbertheory)
 `algebraicUnitQ` (numbertheory)
+`allclose` (typed)
 `allMatch` (typed)
 `allTrue` (typed)
+`allunique` (typed)
 `alphabeticSort` (typed)
 `alphaSpectrum` (geometry)
 `alphaTriangulation` (geometry)
 `alternatingGroup` (typed)
 `AnalyticGeometry` (pde)
+`anderson` (numeric)
 `angleBisector` (typed)
 `anglePath` (typed)
 `anglePath3D` (typed)
@@ -4733,6 +5355,7 @@ await terminatePool();
 `appendArray` (typed)
 `appendTo` (typed)
 `applyBoundaryCondition` (pde)
+`applySides` (cas)
 `aptknt` (numeric)
 `arange` (typed)
 `argpartition` (typed)
@@ -4742,6 +5365,8 @@ await terminatePool();
 `AroundReplace` (typed)
 `array` (typed)
 `ArrayDot` (numeric)
+`arrayEqual` (typed)
+`arrayEquiv` (typed)
 `ArrayExpand` (numeric)
 `ArrayFilter` (numeric)
 `ArrayResample` (numeric)
@@ -4757,6 +5382,9 @@ await terminatePool();
 `asind` (typed)
 `aslinearoperator` (numeric)
 `assembleFEMatrices` (pde)
+`assumeAlso` (cas)
+`assumeFunction` (cas)
+`assumptionsOf` (cas)
 `atan2d` (typed)
 `atand` (typed)
 `atleast1d` (typed)
@@ -4776,18 +5404,26 @@ await terminatePool();
 `barycentricToCartesian` (geometry)
 `baseDecode` (numbertheory)
 `baseEncode` (numbertheory)
+`bayesianMaximization` (numeric)
+`BayesianMaximization` (numeric)
+`BayesianMaximizationObject` (numeric)
+`bayesianMinimization` (numeric)
+`BayesianMinimization` (numeric)
+`BayesianMinimizationObject` (numeric)
 `bellY` (typed)
 `BernsteinBasis` (numeric)
 `bessel` (signal)
 `besselap` (signal)
 `besself` (signal)
 `BesselFilterModel` (signal)
+`between` (cas)
 `bicg` (numeric)
 `bicgstabl` (numeric)
 `Bicubic2D` (numeric)
 `BilateralFilter` (signal)
 `Binterp` (numeric)
 `birnbaumImportance` (typed)
+`bisect` (numeric)
 `bisplev` (numeric)
 `bisplrep` (numeric)
 `bitClear` (numbertheory)
@@ -4818,11 +5454,17 @@ await terminatePool();
 `boundary` (geometry)
 `boundaryFacets` (geometry)
 `boundaryshape` (geometry)
+`bracket` (numeric)
+`bracketMinimum` (numeric)
+`bracketRoot` (numeric)
 `BrayCurtisDistance` (geometry)
+`brenth` (numeric)
 `brk2knt` (numeric)
 `broadcastArrays` (typed)
 `broadcastShapes` (typed)
 `broadcastTo` (typed)
+`broyden1` (numeric)
+`broyden2` (numeric)
 `bsxfun` (typed)
 `Bulstoer` (numeric)
 `bunchKaufman` (numeric)
@@ -4839,7 +5481,6 @@ await terminatePool();
 `cart2pol` (typed)
 `cart2sph` (typed)
 `cases` (typed)
-`cat` (typed)
 `catenate` (typed)
 `ccdf` (typed)
 `cceps` (signal)
@@ -4868,16 +5509,18 @@ await terminatePool();
 `cheb1ord` (signal)
 `cheb2ap` (signal)
 `cheb2ord` (signal)
+`checkGrad` (numeric)
+`checkGradients` (numeric)
 `checkUnits` (typed)
 `cho_factor` (numeric)
 `cho_solve` (numeric)
 `cho_solve_banded` (numeric)
 `choFactor` (numeric)
-`chol` (numeric)
 `cholesky_banded` (numeric)
 `choleskyBanded` (numeric)
 `choleskyBatched` (numeric)
 `cholFlag` (numeric)
+`choose` (typed)
 `chop` (typed)
 `choSolve` (numeric)
 `choSolveBanded` (numeric)
@@ -4889,15 +5532,19 @@ await terminatePool();
 `cKDTree` (geometry)
 `clarkson_woodruff_transform` (numeric)
 `clarksonWoodruffTransform` (numeric)
+`clip` (typed)
 `clusteringTree` (typed)
 `codataUncertainty` (support)
+`coeffsWithTerms` (cas)
 `colamd` (numeric)
 `colperm` (numeric)
 `columnStack` (typed)
 `combinationTable` (typed)
 `compile` (support)
+`complexityFunction` (cas)
 `complexOde` (numeric)
 `ComponentExpand` (numeric)
+`compose` (cas)
 `composeList` (typed)
 `compositeQ` (numbertheory)
 `computeUncertainty` (cas)
@@ -5029,6 +5676,7 @@ await terminatePool();
 `cumulant` (typed)
 `cumulativeSimpson` (numeric)
 `CurrencyConvert` (typed)
+`curveFit` (numeric)
 `cycleIndexPolynomial` (typed)
 `cycles` (typed)
 `cyclicGroup` (typed)
@@ -5060,6 +5708,7 @@ await terminatePool();
 `deval` (numeric)
 `dFixedPoints` (numeric)
 `dht` (signal)
+`diagbroyden` (numeric)
 `diagflat` (typed)
 `diagMatrix` (typed)
 `diags` (numeric)
@@ -5086,6 +5735,7 @@ await terminatePool();
 `distributed` (typed)
 `distributionParameterAssumptions` (typed)
 `distributionParameterQ` (typed)
+`divideSides` (cas)
 `divisible` (numbertheory)
 `divisorSum` (numbertheory)
 `divmod` (typed)
@@ -5093,6 +5743,7 @@ await terminatePool();
 `dmsList` (typed)
 `Dodecahedron` (geometry)
 `dop853` (numeric)
+`dotLeftDivide` (typed)
 `dsplit` (typed)
 `dStabilityConditions` (numeric)
 `dstack` (typed)
@@ -5131,8 +5782,12 @@ await terminatePool();
 `evaluateWithUnits` (typed)
 `evaluationMonitor` (numeric)
 `evenQ` (numbertheory)
+`excitingmixing` (numeric)
+`excludedForms` (cas)
 `exp2` (typed)
+`expandDenominator` (cas)
 `expandDims` (typed)
+`expandNumerator` (cas)
 `expectation` (typed)
 `expmMultiply` (numeric)
 `expmv` (numeric)
@@ -5164,7 +5819,7 @@ await terminatePool();
 `filternorm` (signal)
 `filtic` (signal)
 `filtord` (signal)
-`find` (typed)
+`find` (numeric)
 `findBoundaryConditions` (pde)
 `findCell` (pde)
 `findCoefficients` (pde)
@@ -5174,9 +5829,12 @@ await terminatePool();
 `FindGeometricConjectures` (geometry)
 `findInitialConditions` (pde)
 `findList` (typed)
+`findMinimum` (numeric)
 `findNodes` (pde)
 `findPermutation` (typed)
+`findRootElementwise` (numeric)
 `findShortestTour` (typed)
+`findSubscripts` (typed)
 `findUnits` (typed)
 `finiteAbelianGroupCount` (typed)
 `finiteGroupCount` (typed)
@@ -5205,6 +5863,19 @@ await terminatePool();
 `floorDivide` (typed)
 `floorTo` (typed)
 `FluidFlowPDEComponent` (pde)
+`fmax` (typed)
+`fmin` (typed)
+`fminbnd` (numeric)
+`fminCg` (numeric)
+`fminCobyla` (numeric)
+`fmincon` (numeric)
+`fminLbfgsB` (numeric)
+`fminNcg` (numeric)
+`fminPowell` (numeric)
+`fminsearch` (numeric)
+`fminSlsqp` (numeric)
+`fminTnc` (numeric)
+`fminunc` (numeric)
 `fmod` (typed)
 `fn2fm` (numeric)
 `fnbrk` (numeric)
@@ -5220,9 +5891,9 @@ await terminatePool();
 `fnval` (numeric)
 `fnxtr` (numeric)
 `fnzeros` (numeric)
-`fold` (typed)
 `foldList` (typed)
 `fourierParameters` (signal)
+`foxHReduce` (cas)
 `fractionalPart` (typed)
 `franke` (numeric)
 `freeBoundary` (geometry)
@@ -5242,19 +5913,29 @@ await terminatePool();
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`fseminf` (numeric)
 `fsst` (signal)
 `fullLike` (typed)
+`functionAnalytic` (cas)
+`functionBijective` (cas)
+`functionContinuous` (cas)
+`functionConvexity` (cas)
+`functionDiscontinuities` (cas)
 `functionInjective` (typed)
+`functionMeromorphic` (cas)
 `functionSign` (typed)
 `functionSingularities` (cas)
+`functionSurjective` (cas)
 `funmMultiplyKrylov` (numeric)
 `fwht` (signal)
+`fzero` (numeric)
 `gather` (typed)
 `gatherBy` (typed)
 `gaussdesign` (signal)
 `gcdExtended` (numbertheory)
 `gcrotmk` (numeric)
 `generateAsymmetricKeyPair` (numbertheory)
+`generateConditions` (cas)
 `generateMesh` (pde)
 `generateSymmetricKey` (typed)
 `GeometricScene` (geometry)
@@ -5265,9 +5946,16 @@ await terminatePool();
 `geomspace` (typed)
 `getExchangeRates` (typed)
 `getRandomGeneratorState` (typed)
+`getScalarBinaryOperator` (scalar)
+`getScalarOperator` (scalar)
+`getScalarUnaryOperator` (scalar)
 `getUnitDef` (typed)
 `getUnitSystem` (typed)
+`getVariables` (typed)
+`golden` (numeric)
 `GradientFilter` (signal)
+`greater` (typed)
+`greaterEqual` (typed)
 `griddatan` (numeric)
 `griddedInterpolant` (numeric)
 `groupActionBase` (typed)
@@ -5288,9 +5976,14 @@ await terminatePool();
 `groupStabilizerChain` (typed)
 `gsvd` (numeric)
 `gudermannian` (typed)
+`guidedFilter` (numeric)
+`GuidedFilter` (numeric)
 `HalfLine` (geometry)
 `hammingDistance` (typed)
 `haradaNortonGroupHN` (typed)
+`hasScalarBinaryOperator` (scalar)
+`hasScalarUnaryOperator` (scalar)
+`hasVariables` (typed)
 `haversineFn` (typed)
 `hazardFunction` (typed)
 `head` (typed)
@@ -5307,7 +6000,7 @@ await terminatePool();
 `higmanSimsGroupHS` (typed)
 `hilbert` (signal)
 `holes` (geometry)
-`horzcat` (typed)
+`horner` (cas)
 `hsplit` (typed)
 `hstack` (typed)
 `hull` (pde)
@@ -5362,7 +6055,6 @@ await terminatePool();
 `integral2` (numeric)
 `integral3` (numeric)
 `integralInterpolant` (numeric)
-`interp` (numeric)
 `interp1` (numeric)
 `interp1d` (numeric)
 `interp2` (numeric)
@@ -5388,6 +6080,7 @@ await terminatePool();
 `isAccessorNode` (support)
 `isAlgebraicNumber` (numbertheory)
 `isallpass` (signal)
+`isapprox` (typed)
 `isAround` (typed)
 `isArray` (support)
 `isArrayNode` (support)
@@ -5398,8 +6091,12 @@ await terminatePool();
 `isBoolean` (support)
 `isCenteredInterval` (numeric)
 `isChain` (support)
+`isclose` (typed)
 `isCollection` (support)
+`iscolumn` (typed)
+`iscomplex` (typed)
 `isComplex` (support)
+`iscomplexobj` (typed)
 `isConditionalNode` (support)
 `isConstantNode` (support)
 `isCurrencyAmount` (typed)
@@ -5407,6 +6104,7 @@ await terminatePool();
 `isDenseMatrix` (support)
 `isDistribution` (typed)
 `isElementOf` (numbertheory)
+`isempty` (typed)
 `isf` (typed)
 `isfir` (signal)
 `isFraction` (support)
@@ -5426,12 +6124,15 @@ await terminatePool();
 `isLinearOperator` (numeric)
 `islinphase` (signal)
 `isMap` (support)
+`isMatlabMatrix` (typed)
+`ismatrix` (typed)
 `isMatrix` (support)
 `ismaxphase` (signal)
 `ismember` (typed)
 `ismembertol` (typed)
 `isminphase` (signal)
 `isMixedMagnitude` (typed)
+`isneginf` (typed)
 `isNode` (support)
 `isNothing` (typed)
 `isNull` (support)
@@ -5441,17 +6142,23 @@ await terminatePool();
 `isObjectNode` (support)
 `isObjectWrappingMap` (support)
 `isOperatorNode` (support)
+`isotonicRegression` (numeric)
 `isParenthesisNode` (support)
 `isPartitionedMap` (support)
+`isposinf` (typed)
 `isPrimitiveRoot` (numbertheory)
 `isQuantityArray` (typed)
 `isQuantityVariable` (typed)
 `isRange` (support)
 `isRangeNode` (support)
+`isreal` (typed)
+`isrealobj` (typed)
 `isRegExp` (support)
 `isRegionObject` (geometry)
 `isRelationalNode` (support)
 `isResultSet` (support)
+`isrow` (typed)
+`isscalar` (typed)
 `issimplified` (geometry)
 `issorted` (typed)
 `issortedrows` (typed)
@@ -5461,6 +6168,7 @@ await terminatePool();
 `isspmatrix` (numeric)
 `isSptriangular` (numeric)
 `isstable` (signal)
+`isStrictInequality` (cas)
 `isString` (support)
 `isSymbolNode` (support)
 `isThreaded` (typed)
@@ -5468,6 +6176,7 @@ await terminatePool();
 `isuniform` (typed)
 `isUnit` (support)
 `isUpTo` (typed)
+`isvector` (typed)
 `isZeroExact` (typed)
 `jankoGroupJ1` (typed)
 `jankoGroupJ2` (typed)
@@ -5484,19 +6193,28 @@ await terminatePool();
 `knt2brk` (numeric)
 `knt2mlt` (numeric)
 `kroneckerDelta` (special)
+`LaGuerre` (numeric)
+`laguerreRoots` (numeric)
 `lambda2nu` (typed)
 `LaplacianFilter` (signal)
 `last` (typed)
 `latc2tf` (signal)
 `latcfilt` (signal)
 `ldexp` (typed)
+`leastSquaresNonlinear` (numeric)
 `lebedevRule` (numeric)
+`leftDivide` (typed)
 `length` (typed)
 `lengthWhile` (typed)
+`less` (typed)
+`lessEqual` (typed)
 `lexicographicSort` (typed)
 `lexsort` (typed)
 `lgmres` (numeric)
+`lhs` (cas)
 `likelihood` (typed)
+`linearmixing` (numeric)
+`lineSearch` (numeric)
 `linspace` (typed)
 `linterp` (numeric)
 `list` (typed)
@@ -5527,7 +6245,11 @@ await terminatePool();
 `lsmr` (numeric)
 `lsoda` (numeric)
 `lspline` (numeric)
+`lsqcurvefit` (numeric)
+`lsqlin` (numeric)
+`lsqLinear` (numeric)
 `lsqminnorm` (numeric)
+`lsqnonlin` (numeric)
 `lsqr` (numeric)
 `lstsqFull` (numeric)
 `lu_factor` (numeric)
@@ -5563,12 +6285,17 @@ await terminatePool();
 `matrixNorm` (numeric)
 `matrixTranspose` (typed)
 `maxflat` (signal)
+`maximum` (typed)
 `MeanAround` (typed)
 `MeanShiftFilter` (signal)
+`meijerGReduce` (cas)
 `mersennePrimeExponent` (numbertheory)
 `mersennePrimeExponentQ` (numbertheory)
 `meshgrid` (typed)
 `MeshRegion` (geometry)
+`minerr` (numeric)
+`minimizeResult` (numeric)
+`minimum` (typed)
 `minors` (numeric)
 `Minors` (numeric)
 `mixedFractionParts` (typed)
@@ -5583,19 +6310,23 @@ await terminatePool();
 `MonteCarloMethod` (typed)
 `monteCarloTest` (typed)
 `moveaxis` (typed)
-`mpower` (numeric)
+`multigrid` (numeric)
+`multiplySides` (cas)
 `nand` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
+`nanToNum` (typed)
 `nanvariance` (typed)
 `ndgrid` (typed)
+`ndims` (typed)
 `nearestvertex` (geometry)
 `nest` (typed)
 `nestList` (typed)
 `NeumannValue` (pde)
 `newknt` (numeric)
 `newtonCotes` (numeric)
+`newtonKrylov` (numeric)
 `newUnitSystem` (typed)
 `nExpectation` (typed)
 `nextafter` (typed)
@@ -5606,6 +6337,7 @@ await terminatePool();
 `NoClosedFormError` (cas)
 `NondimensionalizationTransform` (typed)
 `noneTrue` (typed)
+`nonzero` (typed)
 `nonzeros` (numeric)
 `nor` (typed)
 `norm1` (numeric)
@@ -5620,6 +6352,7 @@ await terminatePool();
 `nufft` (signal)
 `nufftn` (signal)
 `num` (typed)
+`num2str` (typed)
 `numberCompose` (numbertheory)
 `numberDecompose` (numbertheory)
 `numberDigit` (numbertheory)
@@ -5633,6 +6366,7 @@ await terminatePool();
 `numberFieldRootsOfUnity` (numbertheory)
 `numberFieldSignature` (numbertheory)
 `numboundaries` (geometry)
+`numden` (cas)
 `numeratorDenominator` (typed)
 `numericalOrder` (typed)
 `numericalSort` (typed)
@@ -5640,6 +6374,7 @@ await terminatePool();
 `numol` (pde)
 `numRegions` (geometry)
 `numsides` (geometry)
+`numunique` (typed)
 `oaconvolve` (signal)
 `oddQ` (numbertheory)
 `ode` (numeric)
@@ -5659,6 +6394,7 @@ await terminatePool();
 `odextend` (numeric)
 `onenormest` (numeric)
 `onesLike` (typed)
+`OptimizeResult` (numeric)
 `optknt` (numeric)
 `ordeig` (numeric)
 `ordering` (typed)
@@ -5682,6 +6418,8 @@ await terminatePool();
 `parallelGlobalMinimize` (typed)
 `parallelKendallTau` (typed)
 `parallelTheilSen` (typed)
+`partialFractionElements` (cas)
+`partialFractions` (cas)
 `partition` (typed)
 `partitionArray` (typed)
 `partitionsQ` (numbertheory)
@@ -5732,6 +6470,7 @@ await terminatePool();
 `polyIntersect` (geometry)
 `polyline` (typed)
 `polymulx` (typed)
+`polynomialExpressionQ` (cas)
 `polypow` (typed)
 `polyroots` (typed)
 `polyRotate` (geometry)
@@ -5812,6 +6551,7 @@ await terminatePool();
 `rarerProbability` (typed)
 `rat` (numbertheory)
 `rationalApproximation` (numbertheory)
+`rationalExpressionQ` (cas)
 `ratios` (typed)
 `rats` (numbertheory)
 `ravel` (typed)
@@ -5833,11 +6573,14 @@ await terminatePool();
 `RectBivariateSpline` (numeric)
 `rectint` (geometry)
 `reducePDEModel` (pde)
+`refine` (cas)
 `Region` (geometry)
 `RegionDifference` (geometry)
 `RegionDimension` (geometry)
+`regionFunction` (cas)
 `RegionUnion` (geometry)
 `RegularPolygon` (geometry)
+`relax` (numeric)
 `rem` (typed)
 `removeUnit` (typed)
 `removeUnitSystem` (typed)
@@ -5855,6 +6598,7 @@ await terminatePool();
 `rewrite` (typed)
 `rfft2` (signal)
 `rfftn` (signal)
+`rhs` (cas)
 `riddersDerivative` (numeric)
 `riemannR` (numbertheory)
 `riffle` (typed)
@@ -5872,9 +6616,18 @@ await terminatePool();
 `romanNumeral` (numbertheory)
 `romb` (numeric)
 `rootOfUnityQ` (numbertheory)
+`rootResult` (numeric)
+`RootResults` (numeric)
 `roots` (typed)
+`rootScalar` (numeric)
+`rosen` (numeric)
+`rosenDer` (numeric)
+`rosenHess` (numeric)
+`rosenHessProd` (numeric)
 `rot90` (typed)
 `rotateTensor` (geometry)
+`roundOptions` (typed)
+`roundSignificant` (typed)
 `roundTo` (typed)
 `rpmak` (numeric)
 `rscvn` (numeric)
@@ -5891,8 +6644,10 @@ await terminatePool();
 `ScalingTransform` (geometry)
 `scan` (typed)
 `scatteredInterpolant` (numeric)
+`search` (typed)
 `searchsorted` (typed)
 `secd` (typed)
+`select` (typed)
 `selectFirst` (typed)
 `separateUnits` (typed)
 `sequenceReplace` (typed)
@@ -5909,11 +6664,13 @@ await terminatePool();
 `sf` (typed)
 `shiftdim` (typed)
 `shiftRegisterSequence` (numbertheory)
+`shortCircuitOr` (typed)
 `signature` (typed)
 `signbit` (typed)
 `SignedRegionDistance` (geometry)
 `signedRingArea` (geometry)
 `Simplex` (geometry)
+`simplifyFraction` (cas)
 `simpsonSamples` (numeric)
 `sind` (typed)
 `sinpi` (typed)
@@ -5960,6 +6717,8 @@ await terminatePool();
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
+`spherePoints` (numeric)
+`SpherePoints` (numeric)
 `spilu` (numeric)
 `splev` (numeric)
 `splice` (typed)
@@ -5986,10 +6745,19 @@ await terminatePool();
 `stepz` (signal)
 `stftmag2sig` (signal)
 `stmak` (numeric)
+`str2num` (typed)
+`str2vec` (typed)
+`strConcat` (typed)
+`strictInequalities` (cas)
+`strlen` (typed)
+`strSearch` (typed)
 `subdivide` (typed)
+`subexpr` (cas)
 `subsequences` (typed)
 `subsetMap` (typed)
 `substitutionSystem` (typed)
+`substr` (typed)
+`subtractSides` (cas)
 `surfaceArea` (geometry)
 `surfaceToSurfaceSettings` (pde)
 `survivalFunction` (typed)
@@ -5999,6 +6767,7 @@ await terminatePool();
 `svdsketch` (numeric)
 `svdvals` (numeric)
 `swapaxes` (typed)
+`swapbytes` (typed)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symbolicUnits` (typed)
@@ -6018,6 +6787,7 @@ await terminatePool();
 `threaded` (typed)
 `thueMorse` (numbertheory)
 `tile` (typed)
+`timeConstraint` (cas)
 `tobsr` (numeric)
 `toCharacterCode` (numbertheory)
 `tocoo` (numeric)
@@ -6026,6 +6796,7 @@ await terminatePool();
 `todia` (numeric)
 `todok` (numeric)
 `tolil` (numeric)
+`toms748` (numeric)
 `toPolarCoordinates` (typed)
 `toSI` (typed)
 `toSphericalCoordinates` (typed)
@@ -6034,6 +6805,7 @@ await terminatePool();
 `tpaps` (numeric)
 `traceOffset` (numeric)
 `trainClassifier` (typed)
+`transformationFunctions` (cas)
 `transformedDist` (typed)
 `TransformedRegion` (geometry)
 `translate` (geometry)
@@ -6044,6 +6816,7 @@ await terminatePool();
 `triangleConstruct` (typed)
 `triangulation` (geometry)
 `triangulationIsConnected` (geometry)
+`trigFactor` (typed)
 `trimdata` (typed)
 `trimZeros` (typed)
 `trunc` (typed)
@@ -6076,6 +6849,7 @@ await terminatePool();
 `vec2Normalize` (geometry)
 `vec2Scale` (geometry)
 `vec2ScaleAndAdd` (geometry)
+`vec2str` (typed)
 `vec2Sub` (geometry)
 `vec3Add` (geometry)
 `vec3Cross` (geometry)
@@ -6100,6 +6874,8 @@ await terminatePool();
 `voronoin` (geometry)
 `vsplit` (typed)
 `vstack` (typed)
+`where` (typed)
+`withAssumptions` (cas)
 `withLocScale` (typed)
 `wolframRange` (typed)
 `wvd` (signal)
@@ -6112,9 +6888,11 @@ await terminatePool();
 `yulewalk` (signal)
 `zerosLike` (typed)
 
-### Constants & values (150)
+### Constants & values (167)
 
+`$Assumptions`
 `$UnitSystem`
+`Algebraics`
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
 `atto`
@@ -6125,6 +6903,7 @@ await terminatePool();
 `bohrMagneton`
 `bohrRadius`
 `boltzmann`
+`Booleans`
 `Btu_th`
 `BUILTIN_UNIT_SYSTEMS`
 `calorie_IT`
@@ -6165,6 +6944,7 @@ await terminatePool();
 `gallon_imp`
 `gasConstant`
 `GAUSS_WORKER_THRESHOLD`
+`GaussianIntegers`
 `gibi`
 `giga`
 `GL4_A`
@@ -6180,6 +6960,7 @@ await terminatePool();
 `hartreeEnergy`
 `hecto`
 `indeterminate`
+`Integers`
 `inverseConductanceQuantum`
 `josephson`
 `khinchin`
@@ -6213,8 +6994,17 @@ await terminatePool();
 `MUTATE_CONSTANT_NEGATE_PROBABILITY`
 `nano`
 `nautical_mile`
+`NegativeIntegers`
+`NegativeRationals`
+`NegativeReals`
 `neutronMass`
 `nodeOperations`
+`NonNegativeIntegers`
+`NonNegativeRationals`
+`NonNegativeReals`
+`NonPositiveIntegers`
+`NonPositiveRationals`
+`NonPositiveReals`
 `nothing`
 `nuclearMagneton`
 `pebi`
@@ -6227,6 +7017,9 @@ await terminatePool();
 `planckMass`
 `planckTemperature`
 `planckTime`
+`PositiveIntegers`
+`PositiveRationals`
+`PositiveReals`
 `protonMass`
 `quantumOfCirculation`
 `quecto`
@@ -6265,16 +7058,18 @@ await terminatePool();
 `zepto`
 `zetta`
 
-### Classes & types (74)
+### Classes & types (89)
 
 `AAA`
 `AlphaShape`
 `ArgumentsError`
 `BarycentricInterpolator`
 `BezierSurface`
+`BFGS`
 `BivariateSpline`
 `BoundaryMeshRegion`
 `BPoly`
+`BroydenFirst`
 `BSpline`
 `BSplineSurface`
 `BsrMatrix`
@@ -6298,16 +7093,21 @@ await terminatePool();
 `FEMesh`
 `FEModel`
 `FibonacciHeap`
+`Graph`
 `Halton`
 `Help`
 `HermiteDenseOutput`
+`HessianUpdateStrategy`
 `ImmutableDenseMatrix`
 `IntegralInterpolant`
 `Interval`
+`InverseJacobian`
 `IvpSolution`
 `KDTree`
+`KrylovJacobian`
 `LaplacianNd`
 `LatinHypercube`
+`LbfgsInvHessProduct`
 `LilMatrix`
 `LinearNDInterpolator`
 `LinearOperator`
@@ -6335,12 +7135,20 @@ await terminatePool();
 `Rotation`
 `Sobol`
 `Spa`
+`SR1`
+`StateSpaceModel`
 `StationaryResults`
 `SuperLU`
+`SymbolicMatrix`
+`SymExpr`
+`SymFunction`
 `TimeDependentResults`
+`TransferFunctionModel`
 `Triangulation`
 `UnivariateSpline`
 `Voronoi`
+`ZerosPolesGain`
+`ZerosPolesGainModel`
 
 ### Namespace aggregates (16)
 

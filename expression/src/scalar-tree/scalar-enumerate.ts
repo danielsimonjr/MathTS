@@ -17,6 +17,7 @@ import {
   type ScalarNode,
   type ScalarOperator,
 } from './scalar-builder.js';
+import { hasScalarBinaryOperator, hasScalarUnaryOperator } from './scalar-operators.js';
 import { forEachScalar, scalarCanonicalKey, scalarDepth, scalarSize } from './scalar-structure.js';
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 
@@ -138,12 +139,12 @@ function nodeStructureOk(grammar: ScalarGrammar, node: ScalarNode): boolean {
     case 'symbol':
       return symbolAllowed(grammar, node.name);
     case 'call':
-      if (!grammar.unary.includes(node.fn)) {
+      if (!hasScalarUnaryOperator(node.fn) || !grammar.unary.includes(node.fn)) {
         return false;
       }
       return nodeStructureOk(grammar, node.arg);
     case 'op':
-      if (!grammar.binary.includes(node.op)) {
+      if (!hasScalarBinaryOperator(node.op) || !grammar.binary.includes(node.op)) {
         return false;
       }
       if (node.args.length !== 2) {

@@ -24,3 +24,5 @@ export {
   katzCentrality,
   isIsomorphic,
 } from './community-coloring.js';
+
+export * from './parity-1659/index.js';

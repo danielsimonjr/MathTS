@@ -48,6 +48,11 @@ import { polyGcdZ } from '../factorization/integer-poly.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { collapseIdenticalFactors } from './repeated-factors.js';
 import { variables } from './expressions.js';
+import {
+  cancelRationalExpr,
+  exactPartialFractions,
+  togetherRationalExpr,
+} from './exact-rational.js';
 
 type f64 = number;
 
@@ -1429,6 +1434,12 @@ export function cancel(expr: string): string {
     }
   }
 
+  // Multivariate (and general exact-Q) rational cancellation via exact polynomial GCD.
+  if (univariateVars.length >= 2) {
+    const mvCancelled = cancelRationalExpr(expr);
+    if (mvCancelled !== null) return mvCancelled;
+  }
+
   // Plain numeric fraction
   const fracMatch = expr.match(/^\s*(-?\d+)\s*\/\s*(-?\d+)\s*$/);
   if (fracMatch) {
@@ -1456,21 +1467,22 @@ export function cancel(expr: string): string {
     return cancel(`${a * d}/${b * c}`);
   }
 
+  // Fallback for rational-coefficient univariate fractions (e.g. (x^2/2 - 1/2)/(x - 1))
+  if (univariateVars.length === 1) {
+    const exactCancelled = cancelRationalExpr(expr);
+    if (exactCancelled !== null) return exactCancelled;
+  }
+
   return expr;
 }
 
 /**
  * Combine a sum of rational terms into a single fraction over a common
- * (not necessarily lowest) denominator.
+ * denominator.
  *
- * **Univariate rationals** (a single variable, e.g. `1/x + 1/(x+1)`) are
- * combined EXACTLY: the common denominator is the product of every term's
- * denominator, and the numerator is the exact polynomial sum
- * `Σ numᵢ · Π_{j≠i} denⱼ`, simplified via `polyFromExpression`/`polyToString`:
- * `together('1/x + 1/(x+1)')` → `'(2*x + 1)/((x)*((x+1)))'`.
- *
- * Everything else (no variable, i.e. purely numeric) falls back to the
- * original numeric-fraction addition below.
+ * **Univariate and multivariate rationals** (e.g. `1/x + 1/(x+1)`,
+ * `1/x + 1/y`) are combined EXACTLY over a common denominator.
+ * Purely numeric fractions (`1/2 + 1/3`) are reduced to lowest terms.
  *
  * @param expr - Expression string
  * @returns Combined expression
@@ -1495,9 +1507,12 @@ export function together(expr: string): string {
         return `(${numeratorStr})/(${denominatorStr})`;
       }
     } catch {
-      // Not a pure single-variable rational expression — fall back to the
-      // legacy numeric-only path below.
+      // Fall through to exact rational combiner
     }
+  }
+  if (univariateVars.length >= 2) {
+    const mvCombined = togetherRationalExpr(expr);
+    if (mvCombined !== null) return mvCombined;
   }
 
   const match = expr.match(/^\s*(-?\d+)\s*\/\s*(-?\d+)\s*\+\s*(-?\d+)\s*\/\s*(-?\d+)\s*$/);
@@ -1517,25 +1532,24 @@ export function together(expr: string): string {
 /**
  * Partial fraction decomposition.
  *
- * **Univariate rationals with a fully-factorable denominator** (distinct
- * rational roots only — repeated roots are out of scope) are decomposed via
- * the cover-up/residue method: `apart('1/(x^2-1)')` →
- * `'1/(2*(x - 1)) - 1/(2*(x + 1))'`. An improper fraction (numerator degree ≥
- * denominator degree) is first split into a polynomial quotient + proper
- * remainder via `polynomialQuotient`/`polynomialRemainder`.
+ * **Univariate rational functions over Q** are decomposed exactly via
+ * denominator factorization (`factorUnivariateZ`) and exact-Q Gauss-Jordan
+ * partial-fraction solving, handling distinct linear factors, repeated linear
+ * factors (`1/((x-1)^2*(x+2))`, `(x+3)/(x-1)^2`), irreducible quadratic and
+ * higher-degree factors (`(x^3+1)/((x-1)*(x^2+1))`), non-monic denominators,
+ * and improper rational functions.
  *
- * Everything else (no variable — i.e. purely numeric — multiple variables,
- * or a denominator that doesn't factor into distinct rational linear
- * factors) falls back to the original numeric-only path below.
+ * Purely numeric fractions (`7/3`) split into integer + proper remainder (`2 + 1/3`).
  *
  * @param expr - Expression string
+ * @param variable - Optional decomposition variable (inferred when omitted)
  * @returns Decomposed expression
  */
-export function apart(expr: string): string {
+export function apart(expr: string, variable?: string): string {
   const univariateVars = variables(expr);
   if (univariateVars.length === 1) {
     try {
-      const v = univariateVars[0];
+      const v = variable ?? univariateVars[0];
       const topTerms = splitTopLevelSum(expr);
       if (topTerms.length === 1) {
         const { nums, dens } = splitProductChain(topTerms[0]);
@@ -1555,12 +1569,20 @@ export function apart(expr: string): string {
               if (degree(r) === 0 && r[0] === 0) {
                 return idealPolyToString(denseToPoly(q), [v]);
               }
-              quotientPrefix = `${idealPolyToString(denseToPoly(q), [v])} + `;
-              Nint = r.map((c) => Math.round(c));
+              if (q.every(isNearInt) && r.every(isNearInt)) {
+                quotientPrefix = `${idealPolyToString(denseToPoly(q), [v])} + `;
+                Nint = r.map((c) => Math.round(c));
+              }
             }
 
             const { roots, remainder, repeated } = findRationalLinearFactors(Dint);
-            if (!repeated && degree(remainder) === 0 && roots.length === degree(Dint)) {
+            const hasQuotient = quotientPrefix !== '';
+            if (
+              !repeated &&
+              degree(remainder) === 0 &&
+              roots.length === degree(Dint) &&
+              hasQuotient === degree(N) >= degree(D)
+            ) {
               const Dprime = polyder(Dint);
               const termStrs = roots.map((root) => {
                 const nAtRoot = ratPolyval(Nint, root);
@@ -1578,9 +1600,14 @@ export function apart(expr: string): string {
         }
       }
     } catch {
-      // Not a pure single-variable rational expression, or the denominator
-      // doesn't factor into distinct rational linear factors — fall back to
-      // the legacy numeric-only path below.
+      // Fall through to exact-Q partial-fraction engine below
+    }
+    // Exact-Q engine: handles repeated linear factors, irreducible quadratics,
+    // higher-degree irreducibles, non-monic denominators, and rational coefficients.
+    try {
+      return exactPartialFractions(expr, variable).text;
+    } catch {
+      // Not a univariate rational function — fall through to numeric path
     }
   }
 

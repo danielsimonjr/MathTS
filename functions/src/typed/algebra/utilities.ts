@@ -5,7 +5,18 @@ import {
   polyToString as idealPolyToString,
 } from '../polynomial/ideal.js';
 import { derivativeOfAdditiveTerms } from '../expression-adapters/string-derivative.js';
-import { simplifyPolynomialText } from '../polynomial/canonical-form.js';
+import { type AssumptionInput } from './assumptions-store.js';
+import {
+  COMBINE_TARGETS,
+  type CasSimplifyOptions,
+  type CombineOptions,
+  type CombineTarget,
+  combineAst,
+  complexExpandAst,
+  functionExpandAst,
+  powerExpandAst,
+  simplifyExprAst,
+} from './symbolic-simplify.js';
 
 type f64 = number;
 
@@ -168,154 +179,72 @@ export function reduce(expr: string): string {
 }
 
 /**
- * Combine two expressions by addition.
+ * Combine terms of a target function family (`'log'`, `'ln'`, `'exp'`,
+ * `'power'`, `'sincos'`, `'sinhcosh'`, `'atan'`, `'gamma'`, `'trig'`, `'hyp'`,
+ * `'all'`, or an array of targets) matching MATLAB `combine(expr, target)`.
  *
- * @param a - First expression
- * @param b - Second expression
+ * For backwards compatibility, passing two arbitrary non-target expression
+ * strings `combine(a, b)` still returns `a.trim() + ' + ' + b.trim()`.
+ *
+ * @param expr - Expression string (or first summand for 2-expression addition)
+ * @param targetOrExpr - MATLAB target keyword / target array, or second expression string
+ * @param options - Optional MATLAB combine options (valid only with a target)
  * @returns Combined expression string
  */
-export function combine(a: string, b: string): string {
-  if (arguments.length !== 2 || typeof a !== 'string' || typeof b !== 'string') {
+export function combine(
+  expr: string,
+  target: CombineTarget | readonly CombineTarget[],
+  options?: CombineOptions
+): string;
+/** Combine two expression strings by addition (legacy 2-expression form). */
+export function combine(a: string, b: string): string;
+/** Implementation of `combine`. */
+export function combine(
+  a: string,
+  b: string | CombineTarget | readonly CombineTarget[],
+  options?: CombineOptions
+): string {
+  const isTargetArray = Array.isArray(b);
+  const isTargetString = typeof b === 'string' && COMBINE_TARGETS.has(b);
+  const hasOptions = options !== undefined;
+
+  if (typeof a !== 'string') {
     throw new TypeError('combine expects two string expressions');
+  }
+  if (isTargetArray) {
+    if (arguments.length > 3 || (hasOptions && (typeof options !== 'object' || options === null))) {
+      throw new TypeError('combine expects two string expressions');
+    }
+    return combineAst(a, b, options);
+  }
+  if (typeof b !== 'string') {
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (arguments.length === 3) {
+    if (isTargetString && typeof options === 'object' && options !== null) {
+      return combineAst(a, b as CombineTarget, options);
+    }
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (arguments.length !== 2) {
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (isTargetString) {
+    return combineAst(a, b as CombineTarget);
   }
   return a.trim() + ' + ' + b.trim();
 }
 
-/** Split an argument string `re ± i*im` (or pure imaginary `±i*im`) assuming real symbols. */
-function splitRealImag(arg: string): { re: string | null; im: string; sign: '+' | '-' } | null {
-  const s = arg.trim();
-  // Binary form: <re> (+|-) (i*<im> | <im>*i | i)
-  const binMatch = s.match(
-    /^([A-Za-z0-9_.()^*/]+)\s*([+-])\s*(?:i\s*\*\s*([A-Za-z0-9_.()^*/]+)|([A-Za-z0-9_.()^*/]+)\s*\*\s*i|(i))$/
-  );
-  if (binMatch) {
-    const re = binMatch[1].trim();
-    const sign: '+' | '-' = binMatch[2] === '-' ? '-' : '+';
-    const im = (binMatch[3] ?? binMatch[4] ?? '1').trim();
-    return { re, im, sign };
-  }
-  // Pure imaginary form: (-)? (i*<im> | <im>*i | i)
-  const imagMatch = s.match(
-    /^(-?)\s*(?:i\s*\*\s*([A-Za-z0-9_.()^*/]+)|([A-Za-z0-9_.()^*/]+)\s*\*\s*i|(i))$/
-  );
-  if (imagMatch) {
-    const sign: '+' | '-' = imagMatch[1] === '-' ? '-' : '+';
-    const im = (imagMatch[2] ?? imagMatch[3] ?? '1').trim();
-    return { re: null, im, sign };
-  }
-  return null;
-}
-
-/** Format `x^2` without redundant parens when `x` is a simple symbol or positive number. */
-function squareAtom(atom: string): string {
-  return /^[A-Za-z0-9_.]+$/.test(atom) ? `${atom}^2` : `(${atom})^2`;
-}
-
 /**
- * Replace top-level calls `fn(arg)` matching a set of names using balanced-parenthesis scanning.
- */
-function rewriteFunctionCalls(
-  input: string,
-  names: ReadonlySet<string>,
-  rewriter: (fn: string, arg: string) => string | null
-): string {
-  let out = '';
-  let idx = 0;
-  while (idx < input.length) {
-    const idMatch = /^[A-Za-z_][A-Za-z0-9_]*/.exec(input.slice(idx));
-    if (idMatch) {
-      const fn = idMatch[0];
-      const afterId = idx + fn.length;
-      if (names.has(fn) && input[afterId] === '(') {
-        let depth = 1;
-        let p = afterId + 1;
-        while (p < input.length && depth > 0) {
-          if (input[p] === '(') depth++;
-          else if (input[p] === ')') depth--;
-          p++;
-        }
-        if (depth === 0) {
-          const rawArg = input.slice(afterId + 1, p - 1);
-          const replaced = rewriter(fn, rawArg);
-          if (replaced !== null) {
-            out += replaced;
-            idx = p;
-            continue;
-          }
-        }
-      }
-      out += fn;
-      idx = afterId;
-    } else {
-      out += input[idx];
-      idx++;
-    }
-  }
-  return out;
-}
-
-const COMPLEX_EXPAND_FNS = new Set([
-  'exp',
-  'sin',
-  'cos',
-  'sinh',
-  'cosh',
-  'conj',
-  'abs',
-  're',
-  'im',
-]);
-
-/**
- * Expand complex-valued expressions assuming real variables, using Euler's formula,
- * complex trig/hyperbolic addition identities, and `i^2 = -1`.
+ * Expand complex-valued expressions into real and imaginary parts assuming
+ * variables (other than `complexVars`) are real (Mathematica `ComplexExpand`).
  *
  * @param expr - Expression string
+ * @param complexVars - Optional list of variables treated as complex rather than real
  * @returns Expanded expression
  */
-export function complexExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/i\^2/g, '(-1)');
-  result = result.replace(/i\s*\*\s*i/g, '(-1)');
-  result = rewriteFunctionCalls(result, COMPLEX_EXPAND_FNS, (fn, rawArg) => {
-    const split = splitRealImag(rawArg);
-    if (!split) return null;
-    const { re, im, sign } = split;
-    const oppSign: '+' | '-' = sign === '+' ? '-' : '+';
-    if (fn === 'exp') {
-      const trig = `cos(${im}) ${sign} i*sin(${im})`;
-      return re === null ? trig : `exp(${re})*(${trig})`;
-    }
-    if (fn === 'sin') {
-      if (re === null) return sign === '-' ? `-i*sinh(${im})` : `i*sinh(${im})`;
-      return `sin(${re})*cosh(${im}) ${sign} i*cos(${re})*sinh(${im})`;
-    }
-    if (fn === 'cos') {
-      if (re === null) return `cosh(${im})`;
-      return `cos(${re})*cosh(${im}) ${oppSign} i*sin(${re})*sinh(${im})`;
-    }
-    if (fn === 'sinh') {
-      if (re === null) return sign === '-' ? `-i*sin(${im})` : `i*sin(${im})`;
-      return `sinh(${re})*cos(${im}) ${sign} i*cosh(${re})*sin(${im})`;
-    }
-    if (fn === 'cosh') {
-      if (re === null) return `cos(${im})`;
-      return `cosh(${re})*cos(${im}) ${sign} i*sinh(${re})*sin(${im})`;
-    }
-    if (fn === 'conj') {
-      const imTerm = im === '1' ? 'i' : `i*${im}`;
-      if (re === null) return oppSign === '-' ? `-${imTerm}` : imTerm;
-      return `${re} ${oppSign} ${imTerm}`;
-    }
-    if (fn === 'abs') {
-      if (re === null) return `abs(${im})`;
-      return `sqrt(${squareAtom(re)} + ${squareAtom(im)})`;
-    }
-    if (fn === 're') return re ?? '0';
-    if (fn === 'im') return sign === '-' ? `-${im}` : im;
-    return null;
-  });
-  return result;
+export function complexExpand(expr: string, complexVars?: readonly string[]): string {
+  return complexExpandAst(expr, complexVars);
 }
 
 /**
@@ -334,62 +263,32 @@ export function normalForm(expr: string): string {
 }
 
 /**
- * Expand powers in an expression.
+ * Expand powers, roots, and logarithms over the parsed AST (Mathematica
+ * `PowerExpand`), respecting active or passed assumptions.
  *
  * @param expr - Expression string
+ * @param options - Optional local assumptions
  * @returns Expanded expression
  */
-export function powerExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/\((\w+)\s*\*\s*(\w+)\)\^(\d+)/g, '$1^$3 * $2^$3');
-  result = result.replace(
-    /\((\w+)\^(\d+)\)\^(\d+)/g,
-    (_: string, base: string, m: string, n: string) => base + '^' + parseInt(m) * parseInt(n)
-  );
-  return result;
-}
-
-function reducePythagoreanIdentities(expr: string): string {
-  let out = expr;
-  let prev = '';
-  while (out !== prev) {
-    prev = out;
-    out = out
-      .replace(/sin\(([^()]+)\)\s*\^\s*2\s*\+\s*cos\(\1\)\s*\^\s*2/g, '1')
-      .replace(/cos\(([^()]+)\)\s*\^\s*2\s*\+\s*sin\(\1\)\s*\^\s*2/g, '1')
-      .replace(/cosh\(([^()]+)\)\s*\^\s*2\s*-\s*sinh\(\1\)\s*\^\s*2/g, '1')
-      .replace(/sec\(([^()]+)\)\s*\^\s*2\s*-\s*tan\(\1\)\s*\^\s*2/g, '1')
-      .replace(/csc\(([^()]+)\)\s*\^\s*2\s*-\s*cot\(\1\)\s*\^\s*2/g, '1');
-  }
-  return out;
+export function powerExpand(expr: string, options?: { assumptions?: AssumptionInput }): string {
+  return powerExpandAst(expr, options);
 }
 
 /**
- * Full simplification -- polynomial canonicalization plus trig, hyperbolic,
- * logarithmic, and exponential inverse identities.
+ * Full symbolic simplification — applies exact rational arithmetic, polynomial
+ * canonicalization & GCD cancellation, trigonometric & hyperbolic identities,
+ * exp/log/sqrt inverses, and assumption-aware rules over the parsed AST.
  *
  * @param expr - Expression string
+ * @param options - Optional simplification options (assumptions, complexityFunction, etc.)
  * @returns Fully simplified expression
  */
-export function fullSimplify(expr: string): string {
-  let s = reducePythagoreanIdentities(expr.trim());
-  // Apply safe transcendental identities before polynomial canonicalization
-  s = s.replace(/cosh\(([^()]+)\)\^2\s*-\s*sinh\(\1\)\^2/g, '1');
-  s = s.replace(/\b(?:log|ln)\(exp\(([^()]+)\)\)/g, '$1');
-  s = s.replace(/\bexp\((?:log|ln)\(([^()]+)\)\)/g, '$1');
-  s = s.replace(/\bsin\(0\)/g, '0');
-  s = s.replace(/\bcos\(0\)/g, '1');
-  s = s.replace(/\bexp\(0\)/g, '1');
-  s = s.replace(/\b(?:log|ln)\(1\)/g, '0');
-  s = s.replace(/\berf\(0\)/g, '0');
-  s = s.replace(/\berfc\(0\)/g, '1');
-
-  const simplified = simplifyPolynomialText(s) ?? reduce(s);
-  const afterPyth = reducePythagoreanIdentities(simplified);
-  if (afterPyth !== simplified) {
-    return simplifyPolynomialText(afterPyth) ?? reduce(afterPyth);
+export function fullSimplify(expr: string, options?: CasSimplifyOptions): string {
+  if (typeof expr !== 'string') {
+    throw new TypeError(`fullSimplify expects a string expression, got ${typeof expr}`);
   }
-  return afterPyth;
+  const simplified = simplifyExprAst(expr, options, options?.assumptions === undefined);
+  return simplified === expr.trim() ? reduce(expr) : simplified;
 }
 
 /**
@@ -407,46 +306,65 @@ export function element<T>(arr: T[], index: number): T {
 }
 
 /**
- * Eliminate a variable from a system of polynomial equations (`"lhs = rhs"`
- * strings) by computing the ELIMINATION IDEAL: a lex Gröbner basis with the
- * eliminated variable ordered first, keeping the basis elements free of it.
+ * Eliminate one or more variables from a system of polynomial equations
+ * (`"lhs = rhs"` or bare polynomial `"expr"` treated as `"expr = 0"`) by
+ * computing the elimination ideal: a lex Gröbner basis with the eliminated
+ * variable(s) ordered first, keeping the basis elements free of them.
  * Returns the surviving relations as `"<poly> = 0"` strings.
  *
- * B-5: the former implementation returned decorative strings
- * (`"(A) - (B) [x eliminated]"`) — not equations — and echoed non-equation
- * input unchanged. It now performs real elimination and throws on input it
- * cannot parse as polynomial equations.
- *
- * @param system - Array of equation strings (`"lhs = rhs"` — the `=` is required)
- * @param variable - Variable to eliminate
+ * @param system - Array of equation or polynomial strings
+ * @param variable - Variable name or array of variable names to eliminate
  * @returns The eliminated system as `"<poly> = 0"` strings
  */
-export function eliminate(system: string[], variable: string): string[] {
+export function eliminate(system: string[], variable: string | string[]): string[] {
+  if (!Array.isArray(system) || system.length === 0) {
+    throw new TypeError('eliminate: system must be a non-empty array of equation strings');
+  }
+  const elimVars = Array.isArray(variable) ? variable : [variable];
+  if (elimVars.length === 0 || elimVars.some((v) => typeof v !== 'string' || v.trim() === '')) {
+    throw new TypeError('eliminate: variable must be a non-empty string or string array');
+  }
+  const elimSet = new Set(elimVars);
   // Discover the variable set from the equations themselves (AST symbols).
   const symbols = new Set<string>();
   const polysSrc: string[] = [];
   for (const eq of system) {
-    const parts = eq.split('=');
-    if (parts.length !== 2) {
-      throw new Error(`eliminate: '${eq}' is not an equation (expected exactly one '=')`);
+    if (typeof eq !== 'string' || eq.trim() === '') {
+      throw new TypeError('eliminate: every equation in system must be a non-empty string');
     }
-    const polySrc = `(${parts[0]}) - (${parts[1]})`;
+    let polySrc: string;
+    if (eq.includes('=')) {
+      const parts = eq.split('=');
+      if (parts.length !== 2) {
+        throw new Error(`eliminate: '${eq}' is not an equation (expected at most one '=')`);
+      }
+      polySrc = `(${parts[0]}) - (${parts[1]})`;
+    } else {
+      polySrc = eq.trim();
+    }
     polysSrc.push(polySrc);
     for (const m of polySrc.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) symbols.add(m[0]);
   }
-  if (!symbols.has(variable)) {
-    // Nothing to eliminate — the system is already free of the variable.
-    return polysSrc.map((s) => `${s} = 0`);
+  const activeElim = elimVars.filter((v) => symbols.has(v));
+  const otherVars = [...symbols].filter((s) => !elimSet.has(s)).sort();
+  const vars = [...activeElim, ...otherVars];
+  // Parse all polynomials up front so invalid syntax (e.g. 'not an equation') always throws.
+  const parsed = polysSrc.map((s) => polyFromExpression(s, vars.length > 0 ? vars : ['_']));
+  if (activeElim.length === 0) {
+    return parsed.map((p) => `${idealPolyToString(p, vars.length > 0 ? vars : ['_'])} = 0`);
   }
-  // Lex order with the eliminated variable FIRST (most significant), so the
-  // basis elements whose leading terms avoid it form the elimination ideal.
-  const vars = [variable, ...[...symbols].filter((s) => s !== variable).sort()];
-  const parsed = polysSrc.map((s) => polyFromExpression(s, vars));
   const basis = buchberger(parsed);
-  const survived = basis.filter((b) => b.every((t) => t.powers[0] === 0));
+  const survived = basis.filter((b) =>
+    b.every((t) => {
+      for (let i = 0; i < activeElim.length; i++) {
+        if (t.powers[i] !== 0) return false;
+      }
+      return true;
+    })
+  );
   if (survived.length === 0) {
     throw new Error(
-      `eliminate: no relations survive eliminating '${variable}' (system may be underdetermined)`
+      `eliminate: no relations survive eliminating '${elimVars.join(', ')}' (system may be underdetermined)`
     );
   }
   return survived.map((b) => `${idealPolyToString(b, vars)} = 0`);
@@ -477,102 +395,13 @@ export function symbolicPartialDerivative(expr: string, variable: string): strin
   }
 }
 
-/** Exact integer factorial as a string for `0 <= n <= 20` (exact in IEEE-754 double). */
-function exactSmallFactorial(n: number): string {
-  let acc = 1;
-  for (let k = 2; k <= n; k++) acc *= k;
-  return String(acc);
-}
-
-const FUNCTION_EXPAND_FNS = new Set([
-  'gamma',
-  'beta',
-  'factorial',
-  'erf',
-  'erfi',
-  'sec',
-  'csc',
-  'cot',
-  'sech',
-  'csch',
-  'coth',
-  'sinc',
-]);
-
 /**
- * Expand special function and elementary expressions using exact identities
- * (`gamma(5) -> '24'`, `gamma(1/2) -> 'sqrt(pi)'`, `gamma(x + 1) -> 'x*gamma(x)'`,
- * `beta(a, b) -> 'gamma(a)*gamma(b)/gamma(a + b)'`, `exp(a+b) -> 'exp(a)*exp(b)'`, etc.).
+ * Expand elementary and special function expressions over the parsed AST
+ * (Mathematica `FunctionExpand`).
  *
  * @param expr - Expression string
  * @returns Expanded expression
  */
 export function functionExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/exp\((\w+)\s*\+\s*(\w+)\)/g, 'exp($1)*exp($2)');
-  result = result.replace(/ln\((\w+)\s*\*\s*(\w+)\)/g, 'ln($1) + ln($2)');
-  result = result.replace(/ln\((\w+)\s*\/\s*(\w+)\)/g, 'ln($1) - ln($2)');
-  result = result.replace(/ln\((\w+)\^(\d+)\)/g, '$2*ln($1)');
-  result = rewriteFunctionCalls(result, FUNCTION_EXPAND_FNS, (fn, rawArg) => {
-    const arg = rawArg.trim();
-    if (fn === 'gamma') {
-      if (/^\d+$/.test(arg)) {
-        const n = Number(arg);
-        if (n >= 1 && n <= 21) return exactSmallFactorial(n - 1);
-      }
-      const compact = arg.replace(/\s+/g, '');
-      if (compact === '1/2' || compact === '0.5') return 'sqrt(pi)';
-      if (compact === '3/2' || compact === '1.5') return 'sqrt(pi)/2';
-      if (compact === '5/2' || compact === '2.5') return '3*sqrt(pi)/4';
-      if (compact === '-1/2' || compact === '-0.5') return '-2*sqrt(pi)';
-      const shiftPlus = arg.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*\+\s*1$/);
-      if (shiftPlus) return `${shiftPlus[1]}*gamma(${shiftPlus[1]})`;
-      return null;
-    }
-    if (fn === 'factorial') {
-      if (/^\d+$/.test(arg)) {
-        const n = Number(arg);
-        if (n >= 0 && n <= 20) return exactSmallFactorial(n);
-      }
-      return null;
-    }
-    if (fn === 'beta') {
-      // Split top-level comma
-      let depth = 0;
-      let commaIdx = -1;
-      for (let i = 0; i < arg.length; i++) {
-        if (arg[i] === '(') depth++;
-        else if (arg[i] === ')') depth--;
-        else if (arg[i] === ',' && depth === 0) {
-          commaIdx = i;
-          break;
-        }
-      }
-      if (commaIdx > 0) {
-        const a = arg.slice(0, commaIdx).trim();
-        const b = arg.slice(commaIdx + 1).trim();
-        if (a.length > 0 && b.length > 0) {
-          return `gamma(${a})*gamma(${b})/gamma(${a} + ${b})`;
-        }
-      }
-      return null;
-    }
-    if (fn === 'erf' || fn === 'erfi') {
-      const neg = arg.match(/^-\s*([A-Za-z_][A-Za-z0-9_]*)$/);
-      if (neg) return `-${fn}(${neg[1]})`;
-      return null;
-    }
-    if (fn === 'sec') return `1/cos(${arg})`;
-    if (fn === 'csc') return `1/sin(${arg})`;
-    if (fn === 'cot') return `cos(${arg})/sin(${arg})`;
-    if (fn === 'sech') return `1/cosh(${arg})`;
-    if (fn === 'csch') return `1/sinh(${arg})`;
-    if (fn === 'coth') return `cosh(${arg})/sinh(${arg})`;
-    if (fn === 'sinc') {
-      const wrapped = /^[A-Za-z0-9_.]+$/.test(arg) ? arg : `(${arg})`;
-      return `sin(pi*${wrapped})/(pi*${wrapped})`;
-    }
-    return null;
-  });
-  return result;
+  return functionExpandAst(expr);
 }

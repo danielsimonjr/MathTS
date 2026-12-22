@@ -23,6 +23,10 @@ import {
   type OptimizerPoint,
 } from '../../numeric/optimizers/inputs.js';
 import { nelderMead } from '../../numeric/optimizers/local-optimizers.js';
+import { minimizeResult, type MinimizeMethod } from '../../numeric/optimize/minimize-dispatch.js';
+import type { HessianUpdateStrategy } from '../../numeric/optimize/hessian-updates.js';
+import { OptimizeResult, type SciPyConstraint } from '../../numeric/optimize/results.js';
+import { assertKnownOptions, type BoxBoundsInput } from '../../numeric/optimize/validation.js';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
 import { validateClosureSource } from '../integration.js';
 type f64 = number;
@@ -33,7 +37,7 @@ type i32 = number;
 // =============================================================================
 
 /**
- * Options for optimization algorithms.
+ * Options for optimization algorithms ({@link minimize} and {@link maximize}).
  */
 export interface MinimizeOptions {
   /** Absolute tolerance (default 1e-8) */
@@ -42,7 +46,42 @@ export interface MinimizeOptions {
   maxIter?: i32;
   /** Initial simplex step size (default 0.1) */
   step?: f64;
+  /**
+   * Optimization method (`'Nelder-Mead'`, `'Powell'`, `'CG'`, `'BFGS'`, `'Newton-CG'`,
+   * `'L-BFGS-B'`, `'TNC'`, `'COBYLA'`, `'SLSQP'`, `'trust-ncg'`, `'dogleg'`,
+   * `'trust-exact'`, `'trust-constr'`). When omitted (and no bounds/constraints/derivatives
+   * are given), uses Nelder-Mead to preserve backward compatibility.
+   */
+  method?: MinimizeMethod;
+  /** Box constraints `[lo, hi][]` or `{ lb, ub }`. */
+  bounds?: BoxBoundsInput;
+  /** Equality / inequality constraints (`{ type: 'eq' | 'ineq', fun, jac? }[]`). */
+  constraints?: readonly SciPyConstraint[];
+  /** Analytic gradient `(x) => number[]`. */
+  jac?: (x: number[]) => number[];
+  /** Alias for `jac`. */
+  grad?: (x: number[]) => number[];
+  /** Analytic Hessian `(x) => number[][]` or {@link HessianUpdateStrategy}. */
+  hess?: ((x: number[]) => number[][]) | HessianUpdateStrategy;
+  /** Analytic Hessian-vector product `(x, p) => number[]`. */
+  hessp?: (x: number[], p: number[]) => number[];
+  /** When `true`, return a standardized {@link OptimizeResult} instead of bare coordinates. */
+  fullOutput?: boolean;
 }
+
+const MINIMIZE_ALLOWED = new Set([
+  'tol',
+  'maxIter',
+  'step',
+  'method',
+  'bounds',
+  'constraints',
+  'jac',
+  'grad',
+  'hess',
+  'hessp',
+  'fullOutput',
+]);
 
 type Objective = (x: number[]) => number;
 
@@ -66,59 +105,158 @@ function optimizerWithMatrixResult<Input, Options>(
   ) => T extends VectorMatrix ? OutputMatrix : number[];
 }
 
+function usesDispatch(opts: MinimizeOptions | undefined): boolean {
+  if (!opts) return false;
+  return (
+    opts.method !== undefined ||
+    opts.bounds !== undefined ||
+    opts.constraints !== undefined ||
+    opts.jac !== undefined ||
+    opts.grad !== undefined ||
+    opts.hess !== undefined ||
+    opts.hessp !== undefined
+  );
+}
+
+function minimizeCore(
+  f: (x: number[]) => f64,
+  x0: OptimizerPoint,
+  opts?: MinimizeOptions
+): OptimizeResult {
+  assertKnownOptions('minimize', opts, MINIMIZE_ALLOWED);
+  const start = optimizerPoint('minimize', x0);
+  if (usesDispatch(opts)) {
+    return minimizeResult(f, start, {
+      ...(opts?.method !== undefined ? { method: opts.method } : {}),
+      ...(opts?.bounds !== undefined ? { bounds: opts.bounds } : {}),
+      ...(opts?.constraints !== undefined ? { constraints: opts.constraints } : {}),
+      ...(opts?.jac !== undefined ? { jac: opts.jac } : {}),
+      ...(opts?.grad !== undefined ? { grad: opts.grad } : {}),
+      ...(opts?.hess !== undefined ? { hess: opts.hess } : {}),
+      ...(opts?.hessp !== undefined ? { hessp: opts.hessp } : {}),
+      ...(opts?.tol !== undefined ? { tol: opts.tol } : {}),
+      ...(opts?.maxIter !== undefined ? { maxIter: opts.maxIter } : {}),
+      ...(opts?.step !== undefined ? { step: opts.step } : {}),
+    });
+  }
+  const tol = opts?.tol ?? 1e-8;
+  const maxIter = opts?.maxIter ?? 1000;
+  const step = opts?.step ?? 0.1;
+  return new OptimizeResult(
+    nelderMead(f, start, {
+      tol,
+      maxIter,
+      step,
+      stepRule: 'absolute',
+      tolRule: 'absolute',
+    })
+  );
+}
+
 function minimizeArray(
   f: (x: number[]) => f64,
   x0: OptimizerPoint,
   opts?: MinimizeOptions
 ): number[] {
-  const tol = opts?.tol ?? 1e-8;
-  const maxIter = opts?.maxIter ?? 1000;
-  const step = opts?.step ?? 0.1;
-  return nelderMead(f, optimizerPoint('minimize', x0), {
-    tol,
-    maxIter,
-    step,
-    stepRule: 'absolute',
-    tolRule: 'absolute',
-  }).x;
+  return minimizeCore(f, x0, opts).x;
+}
+
+interface MinimizeFn {
+  <T extends OptimizerPoint>(
+    objective: Objective,
+    input: T,
+    opts?: MinimizeOptions & { fullOutput?: false }
+  ): T extends VectorMatrix ? OutputMatrix : number[];
+  (
+    objective: Objective,
+    input: OptimizerPoint,
+    opts: MinimizeOptions & { fullOutput: true }
+  ): OptimizeResult;
+}
+
+function runMinimize(
+  objective: Objective,
+  input: OptimizerPoint,
+  opts?: MinimizeOptions
+): number[] | OutputMatrix | OptimizeResult {
+  const res = minimizeCore(objective, input, opts);
+  if (opts?.fullOutput) return res;
+  return matrixVector(input) ? vectorResult(input, res.x) : res.x;
+}
+
+function runMaximize(
+  objective: Objective,
+  input: OptimizerPoint,
+  opts?: MinimizeOptions
+): number[] | OutputMatrix | OptimizeResult {
+  assertKnownOptions('maximize', opts, MINIMIZE_ALLOWED);
+  const userHess = opts?.hess;
+  const negHess =
+    typeof userHess === 'function'
+      ? (x: number[]) => userHess(x).map((row) => row.map((v) => -v))
+      : userHess;
+  const negOpts: MinimizeOptions | undefined = opts
+    ? {
+        ...opts,
+        ...(opts.jac ? { jac: (x: number[]) => opts.jac!(x).map((v) => -v) } : {}),
+        ...(opts.grad ? { grad: (x: number[]) => opts.grad!(x).map((v) => -v) } : {}),
+        ...(negHess !== undefined ? { hess: negHess } : {}),
+        ...(opts.hessp
+          ? { hessp: (x: number[], p: number[]) => opts.hessp!(x, p).map((v) => -v) }
+          : {}),
+      }
+    : undefined;
+  const res = minimizeCore((x) => -objective(x), input, negOpts);
+  if (opts?.fullOutput) {
+    return new OptimizeResult({
+      x: res.x,
+      fun: -res.fun,
+      success: res.success,
+      status: res.status,
+      message: res.message,
+      nit: res.nit,
+      nfev: res.nfev,
+      njev: res.njev,
+      nhev: res.nhev,
+      maxcv: res.maxcv,
+      method: res.method,
+    });
+  }
+  return matrixVector(input) ? vectorResult(input, res.x) : res.x;
 }
 
 /**
- * Minimize a function using the Nelder-Mead simplex method.
+ * Minimize a scalar function using Nelder-Mead (default) or any SciPy method
+ * (`method: 'BFGS' | 'L-BFGS-B' | 'Powell' | 'CG' | 'Newton-CG' | 'TNC' | 'COBYLA' | 'SLSQP' | 'trust-ncg' | 'dogleg' | 'trust-exact' | 'trust-constr'`).
  *
- * Delegates to {@link nelderMead} with an absolute simplex step and an absolute
- * tolerance on both the spread of the function values and the spread of the vertex
- * coordinates (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
- * and a full result object, use `nelderMead` directly.
+ * Returns coordinates (preserving matrix storage) by default; pass `{ fullOutput: true }`
+ * for a standardized {@link OptimizeResult}, or call {@link minimizeResult} directly.
  *
  * @param f - Objective function (n-dimensional input)
  * @param x0 - Initial coordinates as an array or matrix vector
- * @param opts - Options
- * @returns The minimizer, preserving the starting vector’s storage and orientation
+ * @param opts - Options (`method`, `bounds`, `constraints`, `jac`/`grad`, `hess`, `tol`, `maxIter`, `step`, `fullOutput`)
+ * @returns The minimizer coordinates (or {@link OptimizeResult} when `fullOutput: true`)
  *
  * @example
  * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
  */
-export const minimize = /* @__PURE__ */ optimizerWithMatrixResult(
-  'minimize',
-  minimizeArray,
-  vectorResult
-);
+export const minimize = /* @__PURE__ */ mathTyped('minimize', {
+  'function, any': runMinimize,
+  'function, any, any': runMinimize,
+}) as MinimizeFn;
 
 /**
- * Maximize a function using Nelder-Mead (negates objective).
+ * Maximize a function (negates the objective and delegates to {@link minimize}).
  *
  * @param f - Objective function
  * @param x0 - Initial coordinates as an array or matrix vector
- * @param opts - Options
- * @returns Approximate maximizer
+ * @param opts - Options (`method`, `bounds`, `constraints`, `jac`/`grad`, `tol`, `maxIter`, `step`, `fullOutput`)
+ * @returns Approximate maximizer (or {@link OptimizeResult} when `fullOutput: true`)
  */
-export const maximize = /* @__PURE__ */ optimizerWithMatrixResult(
-  'maximize',
-  (f: Objective, x0: OptimizerPoint, opts?: MinimizeOptions) =>
-    minimizeArray((x) => -f(x), x0, opts),
-  vectorResult
-);
+export const maximize = /* @__PURE__ */ mathTyped('maximize', {
+  'function, any': runMaximize,
+  'function, any, any': runMaximize,
+}) as MinimizeFn;
 
 function globalMinimizeArray(
   f: (x: number[]) => f64,
@@ -126,7 +264,7 @@ function globalMinimizeArray(
   opts?: MinimizeOptions & { nHops?: i32 }
 ): number[] {
   const bounds = optimizerBounds(boundsInput);
-  const nHops = opts?.nHops ?? 20;
+  const { nHops = 20, ...localOpts } = opts ?? {};
 
   // Random initial point within bounds
   function randomPoint(): number[] {
@@ -138,7 +276,7 @@ function globalMinimizeArray(
 
   for (let hop = 0; hop < nHops; hop++) {
     const x0 = hop === 0 ? bestX : randomPoint();
-    const localMin = minimizeArray(f, x0, { ...opts, maxIter: opts?.maxIter ?? 200 });
+    const localMin = minimizeArray(f, x0, { ...localOpts, maxIter: localOpts.maxIter ?? 200 });
     const fv = f(localMin);
     if (fv < bestF) {
       bestF = fv;

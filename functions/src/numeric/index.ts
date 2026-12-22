@@ -240,12 +240,10 @@ export type { ScalarSolveOptions, FixedPointOptions } from './root-finding/finit
 
 // Gap-analysis Wave D — named optimizers + nonlinear least squares.
 export { nelderMead, gradientDescent, levenbergMarquardt } from './optimizers/local-optimizers.js';
-export type {
-  OptimizeResult,
-  LMResult,
-  LMOptions,
-  NelderMeadOptions,
-} from './optimizers/local-optimizers.js';
+export type { LMResult, LMOptions, NelderMeadOptions } from './optimizers/local-optimizers.js';
+
+// Optimization front end, least squares, and root-finding parity (#1636).
+export * from './optimize/index.js';
 
 export {
   tril,
@@ -419,11 +417,9 @@ export * from './ode-1634/index.js';
 export * from './splines-and-interpolation/index.js';
 
 export {
-  eig,
   eigvals,
   svd,
   lstsq,
-  chol,
   cholFlag,
   choFactor,
   cho_factor,
@@ -481,7 +477,6 @@ export {
   vecnorm,
   expmv,
   lscov,
-  mpower,
   lstsqFull,
   lsqminnorm,
   cond1,

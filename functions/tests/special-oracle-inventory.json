@@ -151,6 +151,18 @@
     "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
   },
+  "bernstein": {
+    "test": "functions/tests/parity-1624-cas-core.test.ts",
+    "substring": "mpmath"
+  },
+  "bernsteinMatrix": {
+    "test": "functions/tests/parity-1624-cas-core.test.ts",
+    "substring": "mpmath"
+  },
+  "chebyshevU": {
+    "test": "functions/tests/parity-1624-cas-core.test.ts",
+    "substring": "mpmath"
+  },
   "wofz": {
     "test": "functions/tests/special/complex-1627/complex-erf-faddeeva.test.ts",
     "substring": "scipy"

@@ -538,6 +538,9 @@ export { hessian, numericJacobian } from './expression-adapters/numeric-derivati
 // Array creation, coordinate grids, shaped fills, matrix builders, and coercion (#1604).
 export * from './array-creation/index.js';
 
+// Elementwise selection, predicates, comparisons, rounding options, and string helpers (#1608).
+export * from './array-ops/index.js';
+
 // Sorting, searching, partitioning, unique, membership, and set operations (#1610).
 export * from './sorting-sets/index.js';
 

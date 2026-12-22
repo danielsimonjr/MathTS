@@ -4,36 +4,40 @@ import {
   isParenthesised,
   hasTopLevelComma,
 } from '../expression-adapters/call-rewrite.js';
+import { trigExpandAst, trigFactorAst, trigReduceAst } from './trig-ast.js';
 
 /**
- * Expand trigonometric expressions using angle addition formulas.
+ * Expand trigonometric and hyperbolic expressions using angle-addition,
+ * angle-subtraction, and integer multiple-angle formulas over the AST.
  *
  * @param expr - Expression string
  * @returns Expanded expression
  */
 export function trigExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/sin\(2\s*\*?\s*([a-zA-Z_]\w*)\)/g, '2*sin($1)*cos($1)');
-  result = result.replace(/cos\(2\s*\*?\s*([a-zA-Z_]\w*)\)/g, 'cos($1)^2 - sin($1)^2');
-  result = result.replace(/sin\((\w+)\s*\+\s*(\w+)\)/g, 'sin($1)*cos($2) + cos($1)*sin($2)');
-  result = result.replace(/cos\((\w+)\s*\+\s*(\w+)\)/g, 'cos($1)*cos($2) - sin($1)*sin($2)');
-  return result;
+  return trigExpandAst(expr);
 }
 
 /**
- * Reduce trigonometric expressions using product-to-sum formulas.
+ * Reduce trigonometric and hyperbolic products and integer powers into linear
+ * combinations of multiple-angle expressions (Mathematica `TrigReduce`).
  *
  * @param expr - Expression string
  * @returns Reduced expression
  */
 export function trigReduce(expr: string): string {
-  let result = expr;
-  result = result.replace(/sin\((\w+)\)\s*\*\s*cos\(\1\)/g, 'sin(2*$1)/2');
-  result = result.replace(/cos\((\w+)\)\s*\*\s*sin\(\1\)/g, 'sin(2*$1)/2');
-  result = result.replace(/cos\((\w+)\)\^2\s*-\s*sin\(\1\)\^2/g, 'cos(2*$1)');
-  result = result.replace(/sin\((\w+)\)\^2\s*\+\s*cos\(\1\)\^2/g, '1');
-  result = result.replace(/cos\((\w+)\)\^2\s*\+\s*sin\(\1\)\^2/g, '1');
-  return result;
+  return trigReduceAst(expr);
+}
+
+/**
+ * Factor trigonometric and hyperbolic expressions using sum-to-product
+ * identities and polynomial factorization over trigonometric atoms
+ * (Mathematica `TrigFactor`).
+ *
+ * @param expr - Expression string
+ * @returns Factored trigonometric expression
+ */
+export function trigFactor(expr: string): string {
+  return trigFactorAst(expr);
 }
 
 /**

@@ -49,6 +49,8 @@ export interface SystemFreqResponse {
   w: number[];
   /** Complex frequency response values. */
   h: Complex[];
+  /** Uppercase alias for complex frequency response values (`control` compatibility). */
+  H?: Complex[];
 }
 
 /** Options for {@link freqz_sos}, {@link phasez}, and {@link phasedelay}. */
@@ -275,7 +277,7 @@ export function freqs(
   b: RealVec | VectorMatrix,
   a: RealVec | VectorMatrix,
   worN: number | RealVec = 200
-): SystemFreqResponse {
+): SystemFreqResponse & { H: Complex[] } {
   const bv = readVec('freqs', b);
   const av = readVec('freqs', a);
   if (av.length === 0 || av.every((v) => v === 0)) {
@@ -288,7 +290,7 @@ export function freqs(
       throw new RangeError(`freqs: worN must be a non-negative integer (got ${worN})`);
     }
     assertAllocSize('freqs', [worN]);
-    if (worN === 0) return { w: [], h: [] };
+    if (worN === 0) return { w: [], h: [], H: [] };
     // Exact scipy.signal.findfreqs algorithm.
     let ep = polyRootsAberth(av);
     const tz = polyRootsAberth(bv);
@@ -322,7 +324,7 @@ export function freqs(
   }
 
   const h = w.map((omega) => cDiv(evalAnalogPoly(bv, omega), evalAnalogPoly(av, omega)));
-  return { w, h };
+  return { w, h, H: h };
 }
 
 /**

@@ -129,7 +129,7 @@ export {
 } from './sorting-text.js';
 
 export {
-  fold,
+  fold as listFold,
   foldList,
   nest,
   nestList,

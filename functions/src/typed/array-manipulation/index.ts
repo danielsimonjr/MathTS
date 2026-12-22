@@ -13,11 +13,11 @@
 
 export {
   concatenate,
-  cat,
+  cat as arrayCat,
   hstack,
   vstack,
   dstack,
-  horzcat,
+  horzcat as arrayHorzcat,
   vertcat,
   columnStack,
   stack,

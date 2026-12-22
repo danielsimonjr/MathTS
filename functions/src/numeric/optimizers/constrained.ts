@@ -23,6 +23,9 @@ import {
   type OptimizerPoint,
 } from './inputs.js';
 import { bfgs } from './bfgs.js';
+import { fmincon } from '../optimize/constrained-solvers.js';
+import type { LagrangeMultipliers } from '../optimize/results.js';
+import { assertKnownOptions } from '../optimize/validation.js';
 
 /** Options for {@link minimizeConstrained}. */
 export interface ConstrainedOptions {
@@ -32,6 +35,12 @@ export interface ConstrainedOptions {
   ineq?: ReadonlyArray<(x: number[]) => number>;
   /** Box constraints `[lo, hi]` per coordinate. */
   bounds?: OptimizerBounds;
+  /** Analytic objective gradient `(x) => number[]`. */
+  grad?: (x: number[]) => number[];
+  /** Analytic objective Hessian `(x) => number[][]`. */
+  hess?: (x: number[]) => number[][];
+  /** Algorithm: `'augmented-lagrangian'` (default), `'sqp'`, or `'interior-point'`. */
+  method?: 'augmented-lagrangian' | 'sqp' | 'interior-point';
   /** Feasibility tolerance on the maximum constraint violation (default 1e-8). */
   tol?: number;
   /** Maximum number of outer (multiplier) iterations (default 50). */
@@ -59,7 +68,21 @@ export interface ConstrainedResult {
    * either happened.
    */
   status: 'optimal' | 'infeasible' | 'max-iterations';
+  /** Optional Lagrange multipliers (populated by `'sqp'` and `'interior-point'` methods). */
+  lagrangeMultipliers?: LagrangeMultipliers;
 }
+
+const CONSTRAINED_ALLOWED = new Set([
+  'eq',
+  'ineq',
+  'bounds',
+  'grad',
+  'hess',
+  'method',
+  'tol',
+  'maxOuter',
+  'mu0',
+]);
 
 const INNER_TOL = 1e-10;
 const INNER_MAX_ITER = 500;
@@ -81,6 +104,7 @@ export function minimizeConstrained(
   initial: OptimizerPoint,
   opts: ConstrainedOptions = {}
 ): ConstrainedResult {
+  assertKnownOptions('minimizeConstrained', opts, CONSTRAINED_ALLOWED);
   const x0 = optimizerPoint('minimizeConstrained', initial);
   const eq = opts.eq ?? [];
   const ineq = opts.ineq ?? [];
@@ -88,7 +112,42 @@ export function minimizeConstrained(
   const maxOuter = opts.maxOuter ?? 50;
   const mu0 = opts.mu0 ?? 10;
   const bounds = opts.bounds === undefined ? undefined : optimizerBounds(opts.bounds);
-  const innerOpts = { tol: INNER_TOL, maxIter: INNER_MAX_ITER, ...(bounds ? { bounds } : {}) };
+  const method = opts.method ?? 'augmented-lagrangian';
+
+  if (method !== 'augmented-lagrangian' && method !== 'sqp' && method !== 'interior-point') {
+    throw new TypeError(`minimizeConstrained: unknown method "${String(method)}"`);
+  }
+
+  if (method === 'sqp' || method === 'interior-point') {
+    const res = fmincon(f, x0, {
+      eq,
+      ineq,
+      bounds,
+      grad: opts.grad,
+      hess: opts.hess,
+      algorithm: method,
+      tol,
+      maxIter: Math.max(maxOuter * 4, 200),
+    });
+    const viol = res.maxcv ?? 0;
+    const conv = res.success && viol <= tol;
+    return {
+      x: res.x,
+      fx: res.fun,
+      constraintViolation: viol,
+      outerIterations: res.nit,
+      converged: conv,
+      status: conv ? 'optimal' : viol > tol ? 'infeasible' : 'max-iterations',
+      ...(res.lagrangeMultipliers ? { lagrangeMultipliers: res.lagrangeMultipliers } : {}),
+    };
+  }
+
+  const innerOpts = {
+    tol: INNER_TOL,
+    maxIter: INNER_MAX_ITER,
+    ...(opts.grad && eq.length === 0 && ineq.length === 0 ? { grad: opts.grad } : {}),
+    ...(bounds ? { bounds } : {}),
+  };
 
   const violationAt = (x: number[]): number => {
     let v = 0;

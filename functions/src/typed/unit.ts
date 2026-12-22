@@ -165,7 +165,6 @@ export {
   constantUnit,
   precision,
   constantPrecision,
-  find,
   findConstant,
   convert_temperature,
   lambda2nu,

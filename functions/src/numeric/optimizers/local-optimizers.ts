@@ -8,19 +8,13 @@ import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
 import { solvePivoted } from '../matrix-numerics/solve-pivoted.js';
 import { centralDifferenceGradient, numericJacobian } from '../root-finding/numeric-jacobian.js';
+import { leastSquaresNonlinear, type RobustLoss } from '../optimize/least-squares.js';
+import { OptimizeResult } from '../optimize/results.js';
+import { assertKnownOptions, type BoxBoundsInput } from '../optimize/validation.js';
 
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
-/**
- * Result of `nelderMead` and `gradientDescent`: the best point `x`,
- * its value `fx`, the iteration count, and a convergence flag.
- */
-export interface OptimizeResult {
-  x: number[];
-  fx: number;
-  iterations: number;
-  converged: boolean;
-}
+export { OptimizeResult };
 
 /**
  * Options for {@link nelderMead}. Defaults use a relative simplex step and relative
@@ -43,6 +37,10 @@ export interface NelderMeadOptions {
   tolRule?: 'relative' | 'absolute';
 }
 
+const NELDER_MEAD_ALLOWED = new Set(['maxIter', 'tol', 'step', 'stepRule', 'tolRule']);
+const GRADIENT_DESCENT_ALLOWED = new Set(['grad', 'rate', 'maxIter', 'tol']);
+const LM_ALLOWED = new Set(['maxIter', 'tol', 'jacobian', 'jac', 'bounds', 'loss', 'fScale']);
+
 /**
  * Nelder–Mead downhill-simplex minimization of `f: ℝⁿ → ℝ` from `x0`. Derivative-free.
  * Matches `scipy.optimize.minimize(method='Nelder-Mead')` to the requested tolerance.
@@ -55,6 +53,7 @@ export function nelderMead(
   initial: readonly number[] | VectorMatrix,
   opts: NelderMeadOptions = {}
 ): OptimizeResult {
+  assertKnownOptions('nelderMead', opts, NELDER_MEAD_ALLOWED);
   const x0 = 'toArray' in initial ? vectorCoordinates('nelderMead', initial) : initial;
   const {
     maxIter = 2000,
@@ -140,7 +139,21 @@ export function nelderMead(
     }
   }
   const best = fv.map((_, i) => i).sort((i, j) => fv[i] - fv[j])[0];
-  return { x: simplex[best], fx: fv[best], iterations: iter, converged: iter < maxIter };
+  const success = iter < maxIter;
+  const fun = fv[best];
+  return {
+    x: simplex[best],
+    fun,
+    fx: fun,
+    success,
+    converged: success,
+    status: success ? 0 : 1,
+    message: success ? 'Optimization terminated successfully.' : 'Maximum iterations reached.',
+    nit: iter,
+    iterations: iter,
+    nfev: n + 1 + iter,
+    method: 'Nelder-Mead',
+  };
 }
 
 /**
@@ -154,6 +167,7 @@ export function gradientDescent(
   initial: readonly number[] | VectorMatrix,
   opts: { grad?: (x: number[]) => number[]; rate?: number; maxIter?: number; tol?: number } = {}
 ): OptimizeResult {
+  assertKnownOptions('gradientDescent', opts, GRADIENT_DESCENT_ALLOWED);
   const x0 = 'toArray' in initial ? vectorCoordinates('gradientDescent', initial) : initial;
   const { rate = 0.1, maxIter = 10000, tol = 1e-8 } = opts;
   const grad =
@@ -170,7 +184,21 @@ export function gradientDescent(
     while (t > 1e-15 && f(x.map((v, i) => v - t * g[i])) > fx - 0.5 * t * gnorm * gnorm) t *= 0.5;
     x = x.map((v, i) => v - t * g[i]);
   }
-  return { x, fx: f(x), iterations: iter, converged: iter < maxIter };
+  const success = iter < maxIter;
+  const fun = f(x);
+  return {
+    x,
+    fun,
+    fx: fun,
+    success,
+    converged: success,
+    status: success ? 0 : 1,
+    message: success ? 'Optimization terminated successfully.' : 'Maximum iterations reached.',
+    nit: iter,
+    iterations: iter,
+    nfev: iter + 1,
+    method: 'gradient-descent',
+  };
 }
 
 /**
@@ -193,21 +221,55 @@ export interface LMOptions {
    * difference via {@link numericJacobian} is used (`h = 1e-7`).
    */
   jacobian?: (x: number[]) => number[][];
+  /** Alias for `jacobian`. */
+  jac?: (x: number[]) => number[][];
+  /** Optional box constraints `[lo, hi][]` or `{ lb, ub }` (dispatches to TRF). */
+  bounds?: BoxBoundsInput;
+  /** Robust loss function (`'linear'` default, `'soft_l1'`, `'huber'`, `'cauchy'`, `'arctan'`). */
+  loss?: RobustLoss;
+  /** Soft margin scale for robust loss (default `1.0`). */
+  fScale?: number;
 }
 
 /**
  * Levenberg–Marquardt nonlinear least squares: minimize ½‖r(x)‖² for a vector
  * residual `r`. Uses `opts.jacobian` when provided, otherwise a forward-difference
  * {@link numericJacobian} (`h = 1e-7`). Damped normal equations `(JᵀJ + λI)δ = Jᵀr`
- * solved by pivoted Gaussian elimination. Mirrors `scipy.optimize.least_squares(method='lm')`.
+ * solved by pivoted Gaussian elimination. When `bounds` or a robust `loss` is supplied,
+ * delegates to trust-region reflective least squares ({@link leastSquaresNonlinear}).
+ * Mirrors `scipy.optimize.least_squares(method='lm')`.
  */
 export function levenbergMarquardt(
   residual: (x: number[]) => number[],
   initial: readonly number[] | VectorMatrix,
   opts: LMOptions = {}
 ): LMResult {
+  assertKnownOptions('levenbergMarquardt', opts, LM_ALLOWED);
   const x0 = 'toArray' in initial ? vectorCoordinates('levenbergMarquardt', initial) : initial;
-  const { maxIter = 200, tol = 1e-10, jacobian } = opts;
+  const { maxIter = 200, tol = 1e-10, bounds, loss, fScale } = opts;
+  const jacobian = opts.jacobian ?? opts.jac;
+
+  if (bounds !== undefined || (loss !== undefined && loss !== 'linear')) {
+    const res = leastSquaresNonlinear(residual, x0, {
+      bounds,
+      loss: loss ?? 'linear',
+      fScale: fScale ?? 1.0,
+      jac: jacobian,
+      method: 'trf',
+      ftol: tol,
+      xtol: tol,
+      gtol: tol,
+      maxNfev: maxIter * Math.max(5, x0.length * 3),
+    });
+    const rFinal = res.residuals ?? residual(res.x);
+    return {
+      x: res.x,
+      residualNorm: Math.sqrt(pairwiseDot(rFinal, rFinal)),
+      iterations: res.nit,
+      converged: res.success,
+    };
+  }
+
   const n = x0.length;
   let x = Array.from(x0);
   let lambda = 1e-3;

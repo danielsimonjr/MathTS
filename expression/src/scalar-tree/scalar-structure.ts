@@ -8,17 +8,15 @@
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import {
   ScalarBuildError,
-  SCALAR_FUNCTION_LOWERING,
   type LoweredScalarFn,
   type ScalarNode,
   type ScalarOperator,
 } from './scalar-builder.js';
-
-const LOWERED_FUNCTIONS: ReadonlySet<string> = new Set(Object.values(SCALAR_FUNCTION_LOWERING));
-
-function isLoweredScalarFn(fn: string): fn is LoweredScalarFn {
-  return LOWERED_FUNCTIONS.has(fn);
-}
+import {
+  getScalarBinaryOperator,
+  getScalarUnaryOperator,
+  hasScalarUnaryOperator,
+} from './scalar-operators.js';
 
 /**
  * Per-node weights for {@link scalarComplexity}.
@@ -70,14 +68,14 @@ function spell(value: number): string {
   return value.toString();
 }
 
-function assertPowerArity(args: readonly ScalarNode[]): void {
+function assertExactBinaryArity(op: string, args: readonly ScalarNode[]): void {
   if (args.length !== 2) {
-    throw new ScalarBuildError(`'^' needs exactly 2 args, got ${args.length}`);
+    throw new ScalarBuildError(`'${op}' needs exactly 2 args, got ${args.length}`);
   }
 }
 
 function assertCallFn(fn: string): LoweredScalarFn {
-  if (!isLoweredScalarFn(fn)) {
+  if (!hasScalarUnaryOperator(fn)) {
     throw new ScalarBuildError(`unknown scalar function '${String(fn)}'`);
   }
   return fn;
@@ -212,8 +210,12 @@ export function scalarDepth(node: ScalarNode): number {
   return 1 + maxChild;
 }
 
-function ownWeight(record: Readonly<Record<string, number>> | undefined, key: string): number {
-  return record !== undefined && hasOwnProperty(record, key) ? (record[key] ?? 1) : 1;
+function ownWeight(
+  record: Readonly<Record<string, number>> | undefined,
+  key: string,
+  fallback = 1
+): number {
+  return record !== undefined && hasOwnProperty(record, key) ? (record[key] ?? fallback) : fallback;
 }
 
 function symbolWeight(name: string, weights: ScalarComplexityWeights): number {
@@ -234,9 +236,9 @@ function nodeWeight(node: ScalarNode, weights: ScalarComplexityWeights): number 
     case 'symbol':
       return symbolWeight(node.name, weights);
     case 'call':
-      return ownWeight(weights.call, node.fn);
+      return ownWeight(weights.call, node.fn, getScalarUnaryOperator(node.fn)?.complexity ?? 1);
     case 'op':
-      return ownWeight(weights.op, node.op);
+      return ownWeight(weights.op, node.op, getScalarBinaryOperator(node.op)?.complexity ?? 1);
   }
 }
 
@@ -300,7 +302,7 @@ function collectFactors(node: ScalarNode): Factor[] {
     return out;
   }
   if (node.kind === 'op' && node.op === '^') {
-    assertPowerArity(node.args);
+    assertExactBinaryArity('^', node.args);
     const [base, expNode] = node.args;
     if (expNode.kind === 'number' && Number.isSafeInteger(expNode.value)) {
       const exponent = expNode.value;
@@ -344,7 +346,7 @@ function encodeCanonicalKey(node: ScalarNode): string {
     }
     case 'op': {
       if (node.op === '^') {
-        assertPowerArity(node.args);
+        assertExactBinaryArity('^', node.args);
         const [base, exp] = node.args;
         const obj = {
           k: '^',
@@ -358,6 +360,16 @@ function encodeCanonicalKey(node: ScalarNode): string {
           .map((arg) => encodeCanonicalKey(arg))
           .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
         const obj = { k: node.op, a: keys.map((k) => JSON.parse(k) as unknown) };
+        return JSON.stringify(obj);
+      }
+      const spec = getScalarBinaryOperator(node.op);
+      if (spec !== undefined && spec.exactArity) {
+        assertExactBinaryArity(node.op, node.args);
+        const obj = {
+          k: 'b',
+          f: node.op,
+          a: node.args.map((arg) => JSON.parse(encodeCanonicalKey(arg)) as unknown),
+        };
         return JSON.stringify(obj);
       }
       throw new ScalarBuildError(`scalar canonical: unexpected operator '${node.op}'`);
@@ -546,10 +558,17 @@ function canon(node: ScalarNode): ScalarNode {
         return fromProduct(factors);
       }
       if (op === '^') {
-        assertPowerArity(args);
+        assertExactBinaryArity('^', args);
         const base = canon(args[0]);
         const expCanon = canon(args[1]);
         return fromProduct(collectFactors({ kind: 'op', op: '^', args: [base, expCanon] }));
+      }
+      const spec = getScalarBinaryOperator(op);
+      if (spec !== undefined) {
+        if (spec.exactArity) {
+          assertExactBinaryArity(op, args);
+        }
+        return { kind: 'op', op, args: args.map((a) => canon(a)) };
       }
       throw new ScalarBuildError(`unknown scalar operator '${String(op)}'`);
     }

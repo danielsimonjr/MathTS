@@ -55,7 +55,36 @@ export {
   symbolicSum,
   symbolicProd,
 } from './internal.js';
-export { assume, getAssumptions, clearAssumptions } from './internal.js';
+export {
+  type AssumptionBounds,
+  type AssumeOptions,
+  type AssumptionDomain,
+  type AssumptionInput,
+  assume,
+  assumeAlso,
+  assumeFunction,
+  getAssumptions,
+  getAssumptionBounds,
+  hasAssumption,
+  clearAssumptions,
+  assumptionsOf,
+  withAssumptions,
+  $Assumptions,
+  Booleans,
+  NegativeIntegers,
+  NegativeRationals,
+  NegativeReals,
+  NonNegativeIntegers,
+  NonNegativeRationals,
+  NonNegativeReals,
+  NonPositiveIntegers,
+  NonPositiveRationals,
+  NonPositiveReals,
+  PositiveIntegers,
+  PositiveRationals,
+  PositiveReals,
+} from './internal.js';
+export type { BuchbergerOptions, MonomialOrder } from '../../typed/polynomial/ideal.js';
 export {
   asymptotic,
   groebnerBasis,

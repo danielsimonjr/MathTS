@@ -28,6 +28,7 @@ import type { AbortSignalLike } from '@danielsimonjr/mathts-core/internal';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
 import {
   enumerateScalars,
+  getScalarBinaryOperator,
   mapScalar,
   scalarCanonicalKey,
   scalarComplexity,
@@ -1576,7 +1577,7 @@ function liftNumericLeaves(node: ScalarNode, reserved: ReadonlySet<string>): Lif
       const arg = walk(n.arg, inExponent);
       return arg === n.arg ? n : { kind: 'call', fn: n.fn, arg };
     }
-    const isPow = n.op === '^';
+    const isPow = getScalarBinaryOperator(n.op)?.dimension.kind === 'power';
     const newArgs = n.args.map((child, i) => walk(child, inExponent || (isPow && i === 1)));
     const same = newArgs.every((child, i) => child === n.args[i]);
     return same ? n : { kind: 'op', op: n.op, args: newArgs };

@@ -21,9 +21,10 @@ const INTERNAL_NAME_SHAPE = /^(?:factory_|[A-Z][A-Z0-9_]*$)/;
 /**
  * Names with the internal shape that are API of the compat instance.
  * `EARTH_RADIUS_KM` is the default radius of `haversine`, a physical constant.
+ * `BFGS` and `SR1` are public SciPy-aligned `HessianUpdateStrategy` classes (#1636).
  * `AAA` is the Adaptive Antoulas-Anderson rational interpolator class (SciPy parity).
  */
-const KEEP = new Set(['EARTH_RADIUS_KM', 'AAA']);
+const KEEP = new Set(['EARTH_RADIUS_KM', 'BFGS', 'SR1', 'AAA']);
 
 /**
  * Renders the generated module from the built functions package.
