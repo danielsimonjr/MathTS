@@ -269,3 +269,75 @@ export type {
   LinearFractionalBlocks,
   TransformedRegionObject,
 } from './regions/scene-transforms.js';
+
+export {
+  solidRegionQ,
+  spatialObservationRegionQ,
+  sphere,
+  sphericalShell,
+  sssTriangle,
+  tetrahedron,
+  torus,
+  triangleCenter,
+  tube,
+  windingCount,
+  windingPolygon,
+} from './regions/p4-shapes-winding.js';
+export type {
+  SpatialRegionObject,
+  SphereSurfaceRegion,
+  SphericalShellRegion,
+  TetrahedronRegion,
+  TorusSurfaceRegion,
+  TriangleCenterName,
+  TriangleGeometry,
+  TriangleVertexCenterSpec,
+  TubeRegion,
+  WindingCountOptions,
+  WindingPolygonRegion,
+  WindingPolygonRule,
+} from './regions/p4-shapes-winding.js';
+
+export {
+  smoothMesh,
+  subdivisionRegion,
+  triangulateMesh,
+  truncatedPolyhedron,
+  uniformPolyhedron,
+} from './regions/p4-meshes-polyhedra.js';
+export type {
+  SmoothMeshOptions,
+  SpatialMeshCells,
+  SpatialMeshObject,
+  SpatialPolyhedronObject,
+  SubdivisionRegionObject,
+  SubdivisionScheme,
+  TriangulateMeshOptions,
+  UniformPolyhedronName,
+  UniformPolyhedronOptions,
+} from './regions/p4-meshes-polyhedra.js';
+
+export {
+  sokalSneathDissimilarity,
+  spatialBoundaryCorrection,
+  spatialPointSelect,
+  squaredEuclideanDistance,
+  transformationFunction,
+  transformationMatrix,
+  travelDistance,
+  travelTime,
+  unconstrainedParameters,
+  yuleDissimilarity,
+} from './regions/p4-spatial-distances-transforms.js';
+export type {
+  NamedTransformSpec,
+  SpatialBoundaryCorrectionMethod,
+  SpatialBoundaryCorrectionResult,
+  SpatialPointCollection,
+  TransformationFunctionObject,
+  TravelDistanceOptions,
+  TravelMode,
+  TravelTimeOptions,
+  TravelWaypoint,
+  UnconstrainedParametersObject,
+} from './regions/p4-spatial-distances-transforms.js';

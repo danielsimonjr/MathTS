@@ -48,7 +48,7 @@
     "trigonometry/dist/index.js": 512,
     "trigonometry/dist/internal.js": 46080,
     "trigonometry/package.json": 2048,
-    "geometry/dist/index.js": 114688,
+    "geometry/dist/index.js": 192512,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
     "statistics/dist/index.js": 5632,
