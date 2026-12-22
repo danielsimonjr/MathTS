@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1675 exports).
 
 ### Functions by category
 
@@ -949,29 +949,67 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (114):
+**Statistics** (176):
+`accelfactor` (statistics)
 `acf` (statistics)
+`addReplicates` (statistics)
+`addruns` (statistics)
 `adfuller` (statistics)
+`bbdesign` (statistics)
+`block` (typed)
 `bootstrapCI` (typed)
+`boxbehnken` (statistics)
+`boxwilson` (statistics)
+`candexch` (statistics)
+`candgen` (statistics)
+`capability` (statistics)
+`ccdesign` (statistics)
+`coefci` (statistics)
 `cohensD` (statistics)
+`controlrules` (statistics)
+`cordexch` (statistics)
 `corr` (factories)
 `corrcoef` (statistics)
 `cov` (statistics)
+`coxphfit` (statistics)
 `cummax` (typed)
 `cummin` (typed)
 `cumprod` (typed)
 `cumsum` (factories)
 `cumtrapz` (typed)
+`daugment` (statistics)
 `dbscan` (ml)
+`dcovary` (statistics)
 `describe` (statistics)
 `detrend` (statistics)
+`distfcn` (statistics)
+`doeBlock` (statistics)
+`doelabel` (statistics)
 `durbinWatson` (statistics)
 `ecdf` (statistics)
+`effects` (statistics)
+`effectsgraph` (statistics)
 `elasticNet` (ml)
 `energyDistance` (statistics)
 `etaSquared` (statistics)
 `ewma` (statistics)
+`ff2n` (statistics)
+`fitacclife` (statistics)
+`fitcox` (statistics)
 `fitDistribution` (statistics)
+`fitlm` (statistics)
+`foldover` (statistics)
+`fracfact` (statistics)
+`fracfactgen` (statistics)
+`fractalias` (statistics)
+`fractfact` (statistics)
+`fractionalFactorialDOE` (statistics)
+`fractionalFactorialTypes` (statistics)
+`fractresol` (statistics)
+`fractruns` (statistics)
+`fullfact` (statistics)
+`fullFactorialDOE` (statistics)
+`gagerr` (statistics)
 `gaussianProcessRegression` (statistics)
 `glassDelta` (statistics)
 `glm` (ml)
@@ -979,6 +1017,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gpRegression` (statistics)
 `gstd` (statistics)
 `gzscore` (statistics)
+`hazardratio` (statistics)
 `hedgesG` (statistics)
 `histogram` (statistics)
 `hmean` (statistics)
@@ -991,10 +1030,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `knnRegress` (ml)
 `kurtosis` (statistics)
 `lasso` (ml)
+`lhsdesign` (statistics)
+`lhsnorm` (statistics)
 `linearRegression` (statistics)
+`linhyptest` (statistics)
 `linregress` (statistics)
 `ljungBox` (statistics)
 `logisticRegression` (ml)
+`LogNormal` (statistics)
 `logsumexp` (typed)
 `mad` (factories)
 `mahalanobis` (typed)
@@ -1002,17 +1045,23 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `maxSelect` (typed)
 `mean` (typed)
 `meanCI` (typed)
+`meanfailtime` (statistics)
 `median` (factories)
 `medianSelect` (typed)
 `min` (typed)
 `minSelect` (typed)
+`mixtureDOE` (statistics)
 `mode` (factories)
 `moment` (statistics)
+`montecarlo` (statistics)
 `movingAverage` (statistics)
+`mtaguchi` (statistics)
 `mutualInformation` (statistics)
 `mvnPdf` (statistics)
 `mvnSample` (statistics)
+`Normal` (statistics)
 `ols` (ml)
+`optimalDOE` (statistics)
 `pacf` (statistics)
 `parallelStatCorr` (typed)
 `parallelStatCumsum` (typed)
@@ -1035,15 +1084,22 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `parallelStatVariance` (typed)
 `partialCorrelation` (statistics)
 `pearsonr` (statistics)
+`plackettburman` (statistics)
 `pmean` (statistics)
 `prod` (factories)
 `proportionCI` (typed)
 `ptp` (statistics)
 `quantileSeq` (factories)
+`quickscreen` (statistics)
 `quickSelect` (typed)
+`randomize` (statistics)
+`randomizeRunOrder` (statistics)
 `rankBiserial` (statistics)
 `rankdata` (statistics)
+`Residual` (statistics)
+`responseSurfaceDOE` (statistics)
 `ridge` (ml)
+`rowexch` (statistics)
 `sem` (statistics)
 `siegelSlopes` (statistics)
 `skewness` (statistics)
@@ -1053,12 +1109,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `spectralClustering` (ml)
 `std` (typed)
 `sum` (typed)
+`survival` (statistics)
+`taguchi` (statistics)
+`taguchiDOE` (statistics)
+`taguchiTypes` (statistics)
 `theilSen` (statistics)
 `trimmedMean` (statistics)
 `tTestPower` (statistics)
+`Uniform` (statistics)
 `variance` (typed)
 `variation` (statistics)
 `wassersteinDistance` (statistics)
+`Weibull` (statistics)
 `weightedMean` (statistics)
 `weightedMedian` (statistics)
 `weightedQuantile` (statistics)
@@ -1888,7 +1950,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (307):
+**Other exports (uncategorized)** (306):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -1904,7 +1966,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `atand` (typed)
 `bicg` (numeric)
 `bicgstabl` (numeric)
-`block` (typed)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `centeredInterval` (numeric)
@@ -2282,13 +2343,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (30)
 
+`AcceleratedLifeModel`
 `ArgumentsError`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
 `CooMatrix`
+`CoxModel`
 `CscMatrix`
 `CsrMatrix`
 `DiaMatrix`
@@ -2301,6 +2364,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `LaplacianNd`
 `LatinHypercube`
 `LilMatrix`
+`LinearModel`
 `LinearOperator`
 `MatrixIndex`
 `MultinomialQMC`

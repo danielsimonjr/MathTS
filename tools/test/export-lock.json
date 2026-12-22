@@ -5268,6 +5268,15 @@
       "AbsCallable": {
         "kind": "type"
       },
+      "AccelLifeDistribution": {
+        "kind": "type"
+      },
+      "AccelStressModel": {
+        "kind": "type"
+      },
+      "AcceleratedLifeModel": {
+        "kind": "function"
+      },
       "AcosCallable": {
         "kind": "type"
       },
@@ -5283,7 +5292,16 @@
       "AddCallable": {
         "kind": "type"
       },
+      "AddReplicatesOptions": {
+        "kind": "type"
+      },
+      "AddRunsOptions": {
+        "kind": "type"
+      },
       "AdfullerResult": {
+        "kind": "type"
+      },
+      "AliasEntry": {
         "kind": "type"
       },
       "AlphaShapeResult": {
@@ -5337,6 +5355,9 @@
       "BSplineTuple": {
         "kind": "type"
       },
+      "BbDesignOptions": {
+        "kind": "type"
+      },
       "BellmanFordResult": {
         "kind": "type"
       },
@@ -5373,10 +5394,16 @@
       "BoundaryDatum": {
         "kind": "type"
       },
+      "BoxBehnkenOptions": {
+        "kind": "type"
+      },
       "BoxLcpOptions": {
         "kind": "type"
       },
       "BoxLcpResult": {
+        "kind": "type"
+      },
+      "BoxWilsonOptions": {
         "kind": "type"
       },
       "BridgeMatrix": {
@@ -5391,10 +5418,34 @@
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "CandExchOptions": {
+        "kind": "type"
+      },
+      "CandExchResult": {
+        "kind": "type"
+      },
+      "CandGenOptions": {
+        "kind": "type"
+      },
+      "CandGenResult": {
+        "kind": "type"
+      },
+      "CapabilityOptions": {
+        "kind": "type"
+      },
+      "CapabilityResult": {
+        "kind": "type"
+      },
       "Cartesian2DCoordinates": {
         "kind": "type"
       },
       "Cartesian3DCoordinates": {
+        "kind": "type"
+      },
+      "CcDesignOptions": {
+        "kind": "type"
+      },
+      "CcdType": {
         "kind": "type"
       },
       "CenteredInterval": {
@@ -5436,6 +5487,9 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "CoefCiModelLike": {
+        "kind": "type"
+      },
       "CompileScalarOptions": {
         "kind": "type"
       },
@@ -5466,6 +5520,15 @@
       "ConstrainedResult": {
         "kind": "type"
       },
+      "ControlRuleName": {
+        "kind": "type"
+      },
+      "ControlRuleSpec": {
+        "kind": "type"
+      },
+      "ControlRulesResult": {
+        "kind": "type"
+      },
       "ConvMode": {
         "kind": "type"
       },
@@ -5493,6 +5556,12 @@
       "CoordinateMap3D": {
         "kind": "type"
       },
+      "CordExchOptions": {
+        "kind": "type"
+      },
+      "CordExchResult": {
+        "kind": "type"
+      },
       "CorrelationTestResult": {
         "kind": "type"
       },
@@ -5506,6 +5575,24 @@
         "kind": "type"
       },
       "CoulombFG": {
+        "kind": "type"
+      },
+      "CoxBaselineHazard": {
+        "kind": "type"
+      },
+      "CoxFitOptions": {
+        "kind": "type"
+      },
+      "CoxModel": {
+        "kind": "function"
+      },
+      "CoxPhFitResult": {
+        "kind": "type"
+      },
+      "CoxPhFitStats": {
+        "kind": "type"
+      },
+      "CoxTieMethod": {
         "kind": "type"
       },
       "CreateMeshOptions": {
@@ -5539,6 +5626,12 @@
         "kind": "type"
       },
       "DAESolution": {
+        "kind": "type"
+      },
+      "DAugmentResult": {
+        "kind": "type"
+      },
+      "DCovaryResult": {
         "kind": "type"
       },
       "DDEForcing": {
@@ -5589,6 +5682,9 @@
       "DiscretizeMethod": {
         "kind": "type"
       },
+      "DistFcnType": {
+        "kind": "type"
+      },
       "Distribution": {
         "kind": "type"
       },
@@ -5596,6 +5692,24 @@
         "kind": "type"
       },
       "DmpermResult": {
+        "kind": "type"
+      },
+      "DoeBlockOptions": {
+        "kind": "type"
+      },
+      "DoeBlockResult": {
+        "kind": "type"
+      },
+      "DoeLabelOptions": {
+        "kind": "type"
+      },
+      "DoeLabelResult": {
+        "kind": "type"
+      },
+      "DoeModelSpec": {
+        "kind": "type"
+      },
+      "DoeSeed": {
         "kind": "type"
       },
       "DokMatrix": {
@@ -5615,6 +5729,15 @@
       },
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
+      },
+      "EffectsGraphResult": {
+        "kind": "type"
+      },
+      "EffectsOptions": {
+        "kind": "type"
+      },
+      "EffectsResult": {
+        "kind": "type"
       },
       "EigenvectorOptions": {
         "kind": "type"
@@ -5673,6 +5796,9 @@
       "FTestResult": {
         "kind": "type"
       },
+      "Ff2nOptions": {
+        "kind": "type"
+      },
       "FibonacciHeap": {
         "kind": "function"
       },
@@ -5685,7 +5811,13 @@
       "FisherExactResult": {
         "kind": "type"
       },
+      "FitAccLifeOptions": {
+        "kind": "type"
+      },
       "FitDistributionResult": {
+        "kind": "type"
+      },
+      "FitLmOptions": {
         "kind": "type"
       },
       "FitScalarOptions": {
@@ -5697,7 +5829,34 @@
       "FixedPointOptions": {
         "kind": "type"
       },
+      "FoldoverOptions": {
+        "kind": "type"
+      },
       "ForcingFunction": {
+        "kind": "type"
+      },
+      "FormulaTerm": {
+        "kind": "type"
+      },
+      "FractAliasOptions": {
+        "kind": "type"
+      },
+      "FractAliasResult": {
+        "kind": "type"
+      },
+      "FractFactOptions": {
+        "kind": "type"
+      },
+      "FractionalFactorialDOEOptions": {
+        "kind": "type"
+      },
+      "FractionalFactorialDOEResult": {
+        "kind": "type"
+      },
+      "FractionalFactorialTypeInfo": {
+        "kind": "type"
+      },
+      "FractionalFactorialTypesFilter": {
         "kind": "type"
       },
       "FreqspaceFlag": {
@@ -5728,6 +5887,15 @@
         "kind": "type"
       },
       "FsolveOptions": {
+        "kind": "type"
+      },
+      "FullFactOptions": {
+        "kind": "type"
+      },
+      "FullFactorialDOEOptions": {
+        "kind": "type"
+      },
+      "FullFactorialDOEResult": {
         "kind": "type"
       },
       "FunctionSingularitiesOptions": {
@@ -5777,6 +5945,18 @@
       },
       "GPU_REDUCE_OPS": {
         "kind": "object"
+      },
+      "GageRRAnovaRow": {
+        "kind": "type"
+      },
+      "GageRROptions": {
+        "kind": "type"
+      },
+      "GageRRResult": {
+        "kind": "type"
+      },
+      "GageRRVarianceComponents": {
+        "kind": "type"
       },
       "GammaDistNamedOptions": {
         "kind": "type"
@@ -5856,6 +6036,9 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "HalfNormalEffectPoint": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -5866,6 +6049,12 @@
         "kind": "function"
       },
       "HaltonOptions": {
+        "kind": "type"
+      },
+      "HazardRatioOptions": {
+        "kind": "type"
+      },
+      "HazardRatioResult": {
         "kind": "type"
       },
       "Help": {
@@ -5896,6 +6085,9 @@
         "kind": "type"
       },
       "IndicesOptions": {
+        "kind": "type"
+      },
+      "InteractionSeries": {
         "kind": "type"
       },
       "Interval": {
@@ -5979,6 +6171,15 @@
       "LgmresOptions": {
         "kind": "type"
       },
+      "LhsCriterion": {
+        "kind": "type"
+      },
+      "LhsDesignOptions": {
+        "kind": "type"
+      },
+      "LhsNormOptions": {
+        "kind": "type"
+      },
       "LilMatrix": {
         "kind": "function"
       },
@@ -5988,7 +6189,34 @@
       "Limit2": {
         "kind": "type"
       },
+      "LinHypTestResult": {
+        "kind": "type"
+      },
       "LinRegressResult": {
+        "kind": "type"
+      },
+      "LinearModel": {
+        "kind": "function"
+      },
+      "LinearModelAnovaRow": {
+        "kind": "type"
+      },
+      "LinearModelAnovaTable": {
+        "kind": "type"
+      },
+      "LinearModelCoefficientRow": {
+        "kind": "type"
+      },
+      "LinearModelDiagnostics": {
+        "kind": "type"
+      },
+      "LinearModelPredictOptions": {
+        "kind": "type"
+      },
+      "LinearModelPredictionInterval": {
+        "kind": "type"
+      },
+      "LinearModelResiduals": {
         "kind": "type"
       },
       "LinearOperator": {
@@ -6030,6 +6258,9 @@
       "LogCallable": {
         "kind": "type"
       },
+      "LogNormal": {
+        "kind": "function"
+      },
       "LogisticRegressionOptions": {
         "kind": "type"
       },
@@ -6063,6 +6294,9 @@
       "MASS_PROPERTY_SHAPES": {
         "kind": "object"
       },
+      "MTaguchiResult": {
+        "kind": "type"
+      },
       "MUTATE_CONSTANT_NEGATE_PROBABILITY": {
         "kind": "number"
       },
@@ -6070,6 +6304,9 @@
         "kind": "type"
       },
       "MadCallable": {
+        "kind": "type"
+      },
+      "MainEffectSeries": {
         "kind": "type"
       },
       "MannWhitneyResult": {
@@ -6153,13 +6390,31 @@
       "MinimizeScalarResult": {
         "kind": "type"
       },
+      "MixtureDOEOptions": {
+        "kind": "type"
+      },
+      "MixtureDOEResult": {
+        "kind": "type"
+      },
+      "MixtureDOEType": {
+        "kind": "type"
+      },
       "ModeCallable": {
+        "kind": "type"
+      },
+      "MonteCarloDistSpec": {
         "kind": "type"
       },
       "MonteCarloOptions": {
         "kind": "type"
       },
       "MonteCarloResult": {
+        "kind": "type"
+      },
+      "MonteCarloSimOptions": {
+        "kind": "type"
+      },
+      "MonteCarloSimResult": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -6222,6 +6477,9 @@
       "NoClosedFormError": {
         "kind": "function"
       },
+      "Normal": {
+        "kind": "function"
+      },
       "NormalityTestResult": {
         "kind": "type"
       },
@@ -6270,6 +6528,15 @@
       "OneNormEstResult": {
         "kind": "type"
       },
+      "OptimalDOECriterion": {
+        "kind": "type"
+      },
+      "OptimalDOEOptions": {
+        "kind": "type"
+      },
+      "OptimalDOEResult": {
+        "kind": "type"
+      },
       "OptimizeResult": {
         "kind": "type"
       },
@@ -6306,8 +6573,14 @@
       "ParametricTriple": {
         "kind": "type"
       },
+      "ParetoEffectEntry": {
+        "kind": "type"
+      },
       "ParetoFrontError": {
         "kind": "function"
+      },
+      "ParsedWilkinsonFormula": {
+        "kind": "type"
       },
       "Parser": {
         "kind": "function"
@@ -6498,6 +6771,15 @@
       "QuadResult": {
         "kind": "type"
       },
+      "QuickScreenOptions": {
+        "kind": "type"
+      },
+      "RandomizeDesignOptions": {
+        "kind": "type"
+      },
+      "RandomizeRunOrderResult": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -6525,6 +6807,21 @@
       "RemezType": {
         "kind": "type"
       },
+      "Residual": {
+        "kind": "function"
+      },
+      "ResidualType": {
+        "kind": "type"
+      },
+      "ResponseSurfaceDOEOptions": {
+        "kind": "type"
+      },
+      "ResponseSurfaceDOEResult": {
+        "kind": "type"
+      },
+      "ResponseSurfaceMethod": {
+        "kind": "type"
+      },
       "RidgeOptions": {
         "kind": "type"
       },
@@ -6532,6 +6829,12 @@
         "kind": "type"
       },
       "RootsLegendreResult": {
+        "kind": "type"
+      },
+      "RowExchOptions": {
+        "kind": "type"
+      },
+      "RowExchResult": {
         "kind": "type"
       },
       "SWBootstrapResult": {
@@ -6756,6 +7059,9 @@
       "StiffODESolverOptions": {
         "kind": "type"
       },
+      "StressInput": {
+        "kind": "type"
+      },
       "StringOptions": {
         "kind": "type"
       },
@@ -6764,6 +7070,15 @@
       },
       "SuperLU": {
         "kind": "function"
+      },
+      "SurvivalConfType": {
+        "kind": "type"
+      },
+      "SurvivalOptions": {
+        "kind": "type"
+      },
+      "SurvivalResult": {
+        "kind": "type"
       },
       "SvdsOptions": {
         "kind": "type"
@@ -6781,6 +7096,36 @@
         "kind": "type"
       },
       "TTestResult": {
+        "kind": "type"
+      },
+      "TabularData": {
+        "kind": "type"
+      },
+      "TaguchiArrayName": {
+        "kind": "type"
+      },
+      "TaguchiDOEOptions": {
+        "kind": "type"
+      },
+      "TaguchiDOEResult": {
+        "kind": "type"
+      },
+      "TaguchiOptions": {
+        "kind": "type"
+      },
+      "TaguchiResponseRow": {
+        "kind": "type"
+      },
+      "TaguchiSNAnalysis": {
+        "kind": "type"
+      },
+      "TaguchiSNGoal": {
+        "kind": "type"
+      },
+      "TaguchiTypeInfo": {
+        "kind": "type"
+      },
+      "TaguchiTypesFilter": {
         "kind": "type"
       },
       "TanCallable": {
@@ -6809,6 +7154,9 @@
       },
       "UncertaintyPropagationResult": {
         "kind": "type"
+      },
+      "Uniform": {
+        "kind": "function"
       },
       "UnitDimensionOptions": {
         "kind": "type"
@@ -6843,6 +7191,9 @@
       "WASM_INTERP_THRESHOLD": {
         "kind": "number"
       },
+      "Weibull": {
+        "kind": "function"
+      },
       "WilcoxonResult": {
         "kind": "type"
       },
@@ -6856,6 +7207,9 @@
         "kind": "type"
       },
       "abs": {
+        "kind": "function"
+      },
+      "accelfactor": {
         "kind": "function"
       },
       "accuracy": {
@@ -6897,7 +7251,13 @@
       "addNode": {
         "kind": "function"
       },
+      "addReplicates": {
+        "kind": "function"
+      },
       "addScalar": {
+        "kind": "function"
+      },
+      "addruns": {
         "kind": "function"
       },
       "adfuller": {
@@ -7030,6 +7390,9 @@
         "kind": "function"
       },
       "barycentricCoordinates": {
+        "kind": "function"
+      },
+      "bbdesign": {
         "kind": "function"
       },
       "bellNumbers": {
@@ -7182,6 +7545,12 @@
       "boundingBox": {
         "kind": "function"
       },
+      "boxbehnken": {
+        "kind": "function"
+      },
+      "boxwilson": {
+        "kind": "function"
+      },
       "bspline": {
         "kind": "function"
       },
@@ -7198,6 +7567,15 @@
         "kind": "function"
       },
       "cancel": {
+        "kind": "function"
+      },
+      "candexch": {
+        "kind": "function"
+      },
+      "candgen": {
+        "kind": "function"
+      },
+      "capability": {
         "kind": "function"
       },
       "care": {
@@ -7252,6 +7630,9 @@
         "kind": "function"
       },
       "cbrt": {
+        "kind": "function"
+      },
+      "ccdesign": {
         "kind": "function"
       },
       "ceil": {
@@ -7374,6 +7755,9 @@
       "codataUncertainty": {
         "kind": "function"
       },
+      "coefci": {
+        "kind": "function"
+      },
       "coefficientList": {
         "kind": "function"
       },
@@ -7485,6 +7869,9 @@
       "continuedFraction": {
         "kind": "function"
       },
+      "controlrules": {
+        "kind": "function"
+      },
       "conv2": {
         "kind": "function"
       },
@@ -7507,6 +7894,9 @@
         "kind": "function"
       },
       "copyArray": {
+        "kind": "function"
+      },
+      "cordexch": {
         "kind": "function"
       },
       "corr": {
@@ -7570,6 +7960,9 @@
         "kind": "function"
       },
       "cov": {
+        "kind": "function"
+      },
+      "coxphfit": {
         "kind": "function"
       },
       "createAbs": {
@@ -7866,6 +8259,9 @@
       "dare": {
         "kind": "function"
       },
+      "daugment": {
+        "kind": "function"
+      },
       "dawson": {
         "kind": "function"
       },
@@ -7873,6 +8269,9 @@
         "kind": "function"
       },
       "dbscan": {
+        "kind": "function"
+      },
+      "dcovary": {
         "kind": "function"
       },
       "dct": {
@@ -8016,6 +8415,9 @@
       "distancePointToLine2D": {
         "kind": "function"
       },
+      "distfcn": {
+        "kind": "function"
+      },
       "divergence": {
         "kind": "function"
       },
@@ -8038,6 +8440,12 @@
         "kind": "function"
       },
       "dmsList": {
+        "kind": "function"
+      },
+      "doeBlock": {
+        "kind": "function"
+      },
+      "doelabel": {
         "kind": "function"
       },
       "dot": {
@@ -8077,6 +8485,12 @@
         "kind": "function"
       },
       "ecdf": {
+        "kind": "function"
+      },
+      "effects": {
+        "kind": "function"
+      },
+      "effectsgraph": {
         "kind": "function"
       },
       "efimovFactor": {
@@ -8304,6 +8718,9 @@
       "ferrersP": {
         "kind": "function"
       },
+      "ff2n": {
+        "kind": "function"
+      },
       "fft": {
         "kind": "function"
       },
@@ -8367,6 +8784,15 @@
       "fitScalarParameters": {
         "kind": "function"
       },
+      "fitacclife": {
+        "kind": "function"
+      },
+      "fitcox": {
+        "kind": "function"
+      },
+      "fitlm": {
+        "kind": "function"
+      },
       "fix": {
         "kind": "function"
       },
@@ -8388,6 +8814,9 @@
       "floydWarshall": {
         "kind": "function"
       },
+      "foldover": {
+        "kind": "function"
+      },
       "forEach": {
         "kind": "function"
       },
@@ -8400,10 +8829,34 @@
       "fourierSeries": {
         "kind": "function"
       },
+      "fracfact": {
+        "kind": "function"
+      },
+      "fracfactgen": {
+        "kind": "function"
+      },
+      "fractalias": {
+        "kind": "function"
+      },
+      "fractfact": {
+        "kind": "function"
+      },
       "fraction": {
         "kind": "function"
       },
+      "fractionalFactorialDOE": {
+        "kind": "function"
+      },
+      "fractionalFactorialTypes": {
+        "kind": "function"
+      },
       "fractionalMatrixPower": {
+        "kind": "function"
+      },
+      "fractresol": {
+        "kind": "function"
+      },
+      "fractruns": {
         "kind": "function"
       },
       "frechetDistance": {
@@ -8460,10 +8913,16 @@
       "full": {
         "kind": "function"
       },
+      "fullFactorialDOE": {
+        "kind": "function"
+      },
       "fullLike": {
         "kind": "function"
       },
       "fullSimplify": {
+        "kind": "function"
+      },
+      "fullfact": {
         "kind": "function"
       },
       "functionExpand": {
@@ -8488,6 +8947,9 @@
         "kind": "function"
       },
       "gTest": {
+        "kind": "function"
+      },
+      "gagerr": {
         "kind": "function"
       },
       "gamma": {
@@ -8695,6 +9157,9 @@
         "kind": "function"
       },
       "haversineFn": {
+        "kind": "function"
+      },
+      "hazardratio": {
         "kind": "function"
       },
       "hedgesG": {
@@ -9321,6 +9786,12 @@
       "lgmres": {
         "kind": "function"
       },
+      "lhsdesign": {
+        "kind": "function"
+      },
+      "lhsnorm": {
+        "kind": "function"
+      },
       "limit": {
         "kind": "function"
       },
@@ -9331,6 +9802,9 @@
         "kind": "function"
       },
       "linearRegression": {
+        "kind": "function"
+      },
+      "linhyptest": {
         "kind": "function"
       },
       "linprog": {
@@ -9609,6 +10083,9 @@
       "meanCI": {
         "kind": "function"
       },
+      "meanfailtime": {
+        "kind": "function"
+      },
       "medfilt": {
         "kind": "function"
       },
@@ -9669,6 +10146,9 @@
       "minres": {
         "kind": "function"
       },
+      "mixtureDOE": {
+        "kind": "function"
+      },
       "mod": {
         "kind": "function"
       },
@@ -9699,6 +10179,9 @@
       "monteCarloIntegrate": {
         "kind": "function"
       },
+      "montecarlo": {
+        "kind": "function"
+      },
       "moodMedianTest": {
         "kind": "function"
       },
@@ -9706,6 +10189,9 @@
         "kind": "function"
       },
       "movingAverage": {
+        "kind": "function"
+      },
+      "mtaguchi": {
         "kind": "function"
       },
       "multiTaperPSD": {
@@ -9912,6 +10398,9 @@
       "onesLike": {
         "kind": "function"
       },
+      "optimalDOE": {
+        "kind": "function"
+      },
       "or": {
         "kind": "function"
       },
@@ -10108,6 +10597,9 @@
         "kind": "function"
       },
       "pinv": {
+        "kind": "function"
+      },
+      "plackettburman": {
         "kind": "function"
       },
       "planckCharge": {
@@ -10344,6 +10836,9 @@
       "quickSelect": {
         "kind": "function"
       },
+      "quickscreen": {
+        "kind": "function"
+      },
       "qz": {
         "kind": "function"
       },
@@ -10354,6 +10849,12 @@
         "kind": "function"
       },
       "randomInt": {
+        "kind": "function"
+      },
+      "randomize": {
+        "kind": "function"
+      },
+      "randomizeRunOrder": {
         "kind": "function"
       },
       "randomizeTree": {
@@ -10443,6 +10944,9 @@
       "resolve": {
         "kind": "function"
       },
+      "responseSurfaceDOE": {
+        "kind": "function"
+      },
       "resultant": {
         "kind": "function"
       },
@@ -10525,6 +11029,9 @@
         "kind": "function"
       },
       "rowReduce": {
+        "kind": "function"
+      },
+      "rowexch": {
         "kind": "function"
       },
       "runScalarSearch": {
@@ -11070,6 +11577,9 @@
       "summation": {
         "kind": "function"
       },
+      "survival": {
+        "kind": "function"
+      },
       "svds": {
         "kind": "function"
       },
@@ -11110,6 +11620,15 @@
         "kind": "function"
       },
       "tTestPower": {
+        "kind": "function"
+      },
+      "taguchi": {
+        "kind": "function"
+      },
+      "taguchiDOE": {
+        "kind": "function"
+      },
+      "taguchiTypes": {
         "kind": "function"
       },
       "tan": {
@@ -15619,19 +16138,112 @@
   },
   "@danielsimonjr/mathts-statistics": {
     ".": {
+      "AccelLifeDistribution": {
+        "kind": "type"
+      },
+      "AccelStressModel": {
+        "kind": "type"
+      },
+      "AcceleratedLifeModel": {
+        "kind": "function"
+      },
+      "AddReplicatesOptions": {
+        "kind": "type"
+      },
+      "AddRunsOptions": {
+        "kind": "type"
+      },
+      "AliasEntry": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
       "Anova2Result": {
         "kind": "type"
       },
+      "BbDesignOptions": {
+        "kind": "type"
+      },
       "BootstrapCIOptions": {
+        "kind": "type"
+      },
+      "BoxBehnkenOptions": {
+        "kind": "type"
+      },
+      "BoxWilsonOptions": {
+        "kind": "type"
+      },
+      "CandExchOptions": {
+        "kind": "type"
+      },
+      "CandExchResult": {
+        "kind": "type"
+      },
+      "CandGenOptions": {
+        "kind": "type"
+      },
+      "CandGenResult": {
+        "kind": "type"
+      },
+      "CapabilityOptions": {
+        "kind": "type"
+      },
+      "CapabilityResult": {
+        "kind": "type"
+      },
+      "CcDesignOptions": {
+        "kind": "type"
+      },
+      "CcdType": {
+        "kind": "type"
+      },
+      "CoefCiModelLike": {
         "kind": "type"
       },
       "ConfidenceInterval": {
         "kind": "type"
       },
+      "ControlRuleName": {
+        "kind": "type"
+      },
+      "ControlRuleSpec": {
+        "kind": "type"
+      },
+      "ControlRulesResult": {
+        "kind": "type"
+      },
+      "CordExchOptions": {
+        "kind": "type"
+      },
+      "CordExchResult": {
+        "kind": "type"
+      },
       "CorrelationTestResult": {
+        "kind": "type"
+      },
+      "CoxBaselineHazard": {
+        "kind": "type"
+      },
+      "CoxFitOptions": {
+        "kind": "type"
+      },
+      "CoxModel": {
+        "kind": "function"
+      },
+      "CoxPhFitResult": {
+        "kind": "type"
+      },
+      "CoxPhFitStats": {
+        "kind": "type"
+      },
+      "CoxTieMethod": {
+        "kind": "type"
+      },
+      "DAugmentResult": {
+        "kind": "type"
+      },
+      "DCovaryResult": {
         "kind": "type"
       },
       "DIST_WORKER_THRESHOLD": {
@@ -15646,7 +16258,94 @@
       "DiscrepancyOptions": {
         "kind": "type"
       },
+      "DistFcnType": {
+        "kind": "type"
+      },
       "Distribution": {
+        "kind": "type"
+      },
+      "DoeBlockOptions": {
+        "kind": "type"
+      },
+      "DoeBlockResult": {
+        "kind": "type"
+      },
+      "DoeLabelOptions": {
+        "kind": "type"
+      },
+      "DoeLabelResult": {
+        "kind": "type"
+      },
+      "DoeModelSpec": {
+        "kind": "type"
+      },
+      "DoeSeed": {
+        "kind": "type"
+      },
+      "EffectsGraphResult": {
+        "kind": "type"
+      },
+      "EffectsOptions": {
+        "kind": "type"
+      },
+      "EffectsResult": {
+        "kind": "type"
+      },
+      "Ff2nOptions": {
+        "kind": "type"
+      },
+      "FitAccLifeOptions": {
+        "kind": "type"
+      },
+      "FitLmOptions": {
+        "kind": "type"
+      },
+      "FoldoverOptions": {
+        "kind": "type"
+      },
+      "FormulaTerm": {
+        "kind": "type"
+      },
+      "FractAliasOptions": {
+        "kind": "type"
+      },
+      "FractAliasResult": {
+        "kind": "type"
+      },
+      "FractFactOptions": {
+        "kind": "type"
+      },
+      "FractionalFactorialDOEOptions": {
+        "kind": "type"
+      },
+      "FractionalFactorialDOEResult": {
+        "kind": "type"
+      },
+      "FractionalFactorialTypeInfo": {
+        "kind": "type"
+      },
+      "FractionalFactorialTypesFilter": {
+        "kind": "type"
+      },
+      "FullFactOptions": {
+        "kind": "type"
+      },
+      "FullFactorialDOEOptions": {
+        "kind": "type"
+      },
+      "FullFactorialDOEResult": {
+        "kind": "type"
+      },
+      "GageRRAnovaRow": {
+        "kind": "type"
+      },
+      "GageRROptions": {
+        "kind": "type"
+      },
+      "GageRRResult": {
+        "kind": "type"
+      },
+      "GageRRVarianceComponents": {
         "kind": "type"
       },
       "GeometricDiscrepancyMethod": {
@@ -15658,10 +16357,19 @@
       "GeometricDiscrepancyOptions": {
         "kind": "type"
       },
+      "HalfNormalEffectPoint": {
+        "kind": "type"
+      },
       "Halton": {
         "kind": "function"
       },
       "HaltonOptions": {
+        "kind": "type"
+      },
+      "HazardRatioOptions": {
+        "kind": "type"
+      },
+      "HazardRatioResult": {
         "kind": "type"
       },
       "HistogramResult": {
@@ -15670,13 +16378,79 @@
       "HotellingResult": {
         "kind": "type"
       },
+      "InteractionSeries": {
+        "kind": "type"
+      },
       "LatinHypercube": {
         "kind": "function"
       },
       "LatinHypercubeOptions": {
         "kind": "type"
       },
+      "LhsCriterion": {
+        "kind": "type"
+      },
+      "LhsDesignOptions": {
+        "kind": "type"
+      },
+      "LhsNormOptions": {
+        "kind": "type"
+      },
+      "LinHypTestResult": {
+        "kind": "type"
+      },
       "LinRegressResult": {
+        "kind": "type"
+      },
+      "LinearModel": {
+        "kind": "function"
+      },
+      "LinearModelAnovaRow": {
+        "kind": "type"
+      },
+      "LinearModelAnovaTable": {
+        "kind": "type"
+      },
+      "LinearModelCoefficientRow": {
+        "kind": "type"
+      },
+      "LinearModelDiagnostics": {
+        "kind": "type"
+      },
+      "LinearModelPredictOptions": {
+        "kind": "type"
+      },
+      "LinearModelPredictionInterval": {
+        "kind": "type"
+      },
+      "LinearModelResiduals": {
+        "kind": "type"
+      },
+      "LogNormal": {
+        "kind": "function"
+      },
+      "MTaguchiResult": {
+        "kind": "type"
+      },
+      "MainEffectSeries": {
+        "kind": "type"
+      },
+      "MixtureDOEOptions": {
+        "kind": "type"
+      },
+      "MixtureDOEResult": {
+        "kind": "type"
+      },
+      "MixtureDOEType": {
+        "kind": "type"
+      },
+      "MonteCarloDistSpec": {
+        "kind": "type"
+      },
+      "MonteCarloSimOptions": {
+        "kind": "type"
+      },
+      "MonteCarloSimResult": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -15700,7 +16474,25 @@
       "MultivariateNormalQMCOptions": {
         "kind": "type"
       },
+      "Normal": {
+        "kind": "function"
+      },
       "NormalityTestResult": {
+        "kind": "type"
+      },
+      "OptimalDOECriterion": {
+        "kind": "type"
+      },
+      "OptimalDOEOptions": {
+        "kind": "type"
+      },
+      "OptimalDOEResult": {
+        "kind": "type"
+      },
+      "ParetoEffectEntry": {
+        "kind": "type"
+      },
+      "ParsedWilkinsonFormula": {
         "kind": "type"
       },
       "PermutationOptions": {
@@ -15730,6 +16522,36 @@
       "QMCSeed": {
         "kind": "type"
       },
+      "QuickScreenOptions": {
+        "kind": "type"
+      },
+      "RandomizeDesignOptions": {
+        "kind": "type"
+      },
+      "RandomizeRunOrderResult": {
+        "kind": "type"
+      },
+      "Residual": {
+        "kind": "function"
+      },
+      "ResidualType": {
+        "kind": "type"
+      },
+      "ResponseSurfaceDOEOptions": {
+        "kind": "type"
+      },
+      "ResponseSurfaceDOEResult": {
+        "kind": "type"
+      },
+      "ResponseSurfaceMethod": {
+        "kind": "type"
+      },
+      "RowExchOptions": {
+        "kind": "type"
+      },
+      "RowExchResult": {
+        "kind": "type"
+      },
       "SampleNOptions": {
         "kind": "type"
       },
@@ -15742,7 +16564,64 @@
       "SobolOptions": {
         "kind": "type"
       },
+      "StressInput": {
+        "kind": "type"
+      },
+      "SurvivalConfType": {
+        "kind": "type"
+      },
+      "SurvivalOptions": {
+        "kind": "type"
+      },
+      "SurvivalResult": {
+        "kind": "type"
+      },
+      "TabularData": {
+        "kind": "type"
+      },
+      "TaguchiArrayName": {
+        "kind": "type"
+      },
+      "TaguchiDOEOptions": {
+        "kind": "type"
+      },
+      "TaguchiDOEResult": {
+        "kind": "type"
+      },
+      "TaguchiOptions": {
+        "kind": "type"
+      },
+      "TaguchiResponseRow": {
+        "kind": "type"
+      },
+      "TaguchiSNAnalysis": {
+        "kind": "type"
+      },
+      "TaguchiSNGoal": {
+        "kind": "type"
+      },
+      "TaguchiTypeInfo": {
+        "kind": "type"
+      },
+      "TaguchiTypesFilter": {
+        "kind": "type"
+      },
+      "Uniform": {
+        "kind": "function"
+      },
+      "Weibull": {
+        "kind": "function"
+      },
+      "accelfactor": {
+        "kind": "function"
+      },
       "acf": {
+        "kind": "function"
+      },
+      "addReplicates": {
+        "kind": "function"
+      },
+      "addruns": {
         "kind": "function"
       },
       "andersonDarlingTest": {
@@ -15755,6 +16634,9 @@
         "kind": "function"
       },
       "bartlettTest": {
+        "kind": "function"
+      },
+      "bbdesign": {
         "kind": "function"
       },
       "bernoulli": {
@@ -15790,6 +16672,21 @@
       "bootstrapCI": {
         "kind": "function"
       },
+      "boxbehnken": {
+        "kind": "function"
+      },
+      "boxwilson": {
+        "kind": "function"
+      },
+      "candexch": {
+        "kind": "function"
+      },
+      "candgen": {
+        "kind": "function"
+      },
+      "capability": {
+        "kind": "function"
+      },
       "cauchyCDF": {
         "kind": "function"
       },
@@ -15797,6 +16694,9 @@
         "kind": "function"
       },
       "cauchyQuantile": {
+        "kind": "function"
+      },
+      "ccdesign": {
         "kind": "function"
       },
       "chiSquareTest": {
@@ -15811,10 +16711,19 @@
       "chiSquaredQuantile": {
         "kind": "function"
       },
+      "coefci": {
+        "kind": "function"
+      },
       "combinations": {
         "kind": "function"
       },
       "combinationsWithRep": {
+        "kind": "function"
+      },
+      "controlrules": {
+        "kind": "function"
+      },
+      "cordexch": {
         "kind": "function"
       },
       "corr": {
@@ -15824,6 +16733,9 @@
         "kind": "function"
       },
       "cov": {
+        "kind": "function"
+      },
+      "coxphfit": {
         "kind": "function"
       },
       "cummax": {
@@ -15844,6 +16756,12 @@
       "dagostinoTest": {
         "kind": "function"
       },
+      "daugment": {
+        "kind": "function"
+      },
+      "dcovary": {
+        "kind": "function"
+      },
       "describe": {
         "kind": "function"
       },
@@ -15859,7 +16777,22 @@
       "discreteUniformDist": {
         "kind": "function"
       },
+      "distfcn": {
+        "kind": "function"
+      },
+      "doeBlock": {
+        "kind": "function"
+      },
+      "doelabel": {
+        "kind": "function"
+      },
       "doubleFactorial": {
+        "kind": "function"
+      },
+      "effects": {
+        "kind": "function"
+      },
+      "effectsgraph": {
         "kind": "function"
       },
       "entropy": {
@@ -15895,10 +16828,58 @@
       "fallingFactorial": {
         "kind": "function"
       },
+      "ff2n": {
+        "kind": "function"
+      },
       "fisherExact": {
         "kind": "function"
       },
+      "fitacclife": {
+        "kind": "function"
+      },
+      "fitcox": {
+        "kind": "function"
+      },
+      "fitlm": {
+        "kind": "function"
+      },
+      "foldover": {
+        "kind": "function"
+      },
+      "fracfact": {
+        "kind": "function"
+      },
+      "fracfactgen": {
+        "kind": "function"
+      },
+      "fractalias": {
+        "kind": "function"
+      },
+      "fractfact": {
+        "kind": "function"
+      },
+      "fractionalFactorialDOE": {
+        "kind": "function"
+      },
+      "fractionalFactorialTypes": {
+        "kind": "function"
+      },
+      "fractresol": {
+        "kind": "function"
+      },
+      "fractruns": {
+        "kind": "function"
+      },
       "friedmanTest": {
+        "kind": "function"
+      },
+      "fullFactorialDOE": {
+        "kind": "function"
+      },
+      "fullfact": {
+        "kind": "function"
+      },
+      "gagerr": {
         "kind": "function"
       },
       "gamma": {
@@ -15926,6 +16907,9 @@
         "kind": "function"
       },
       "gumbelDist": {
+        "kind": "function"
+      },
+      "hazardratio": {
         "kind": "function"
       },
       "histogram": {
@@ -15991,7 +16975,16 @@
       "lgamma": {
         "kind": "function"
       },
+      "lhsdesign": {
+        "kind": "function"
+      },
+      "lhsnorm": {
+        "kind": "function"
+      },
       "linearRegression": {
+        "kind": "function"
+      },
+      "linhyptest": {
         "kind": "function"
       },
       "linregress": {
@@ -16033,6 +17026,9 @@
       "meanCI": {
         "kind": "function"
       },
+      "meanfailtime": {
+        "kind": "function"
+      },
       "median": {
         "kind": "function"
       },
@@ -16045,13 +17041,22 @@
       "minSelect": {
         "kind": "function"
       },
+      "mixtureDOE": {
+        "kind": "function"
+      },
       "mode": {
         "kind": "function"
       },
       "moment": {
         "kind": "function"
       },
+      "montecarlo": {
+        "kind": "function"
+      },
       "movingAverage": {
+        "kind": "function"
+      },
+      "mtaguchi": {
         "kind": "function"
       },
       "multinomial": {
@@ -16091,6 +17096,9 @@
         "kind": "function"
       },
       "normalQuantile": {
+        "kind": "function"
+      },
+      "optimalDOE": {
         "kind": "function"
       },
       "parallelStatCorr": {
@@ -16165,6 +17173,9 @@
       "pickRandom": {
         "kind": "function"
       },
+      "plackettburman": {
+        "kind": "function"
+      },
       "poissonDist": {
         "kind": "function"
       },
@@ -16195,10 +17206,19 @@
       "quickSelect": {
         "kind": "function"
       },
+      "quickscreen": {
+        "kind": "function"
+      },
       "random": {
         "kind": "function"
       },
       "randomInt": {
+        "kind": "function"
+      },
+      "randomize": {
+        "kind": "function"
+      },
+      "randomizeRunOrder": {
         "kind": "function"
       },
       "rankdata": {
@@ -16207,7 +17227,13 @@
       "rayleighDist": {
         "kind": "function"
       },
+      "responseSurfaceDOE": {
+        "kind": "function"
+      },
       "risingFactorial": {
+        "kind": "function"
+      },
+      "rowexch": {
         "kind": "function"
       },
       "scale": {
@@ -16267,7 +17293,19 @@
       "sum": {
         "kind": "function"
       },
+      "survival": {
+        "kind": "function"
+      },
       "tDist": {
+        "kind": "function"
+      },
+      "taguchi": {
+        "kind": "function"
+      },
+      "taguchiDOE": {
+        "kind": "function"
+      },
+      "taguchiTypes": {
         "kind": "function"
       },
       "trapzF64": {
@@ -16582,7 +17620,25 @@
       }
     },
     "./internal/analysis": {
+      "AccelLifeDistribution": {
+        "kind": "type"
+      },
+      "AccelStressModel": {
+        "kind": "type"
+      },
+      "AcceleratedLifeModel": {
+        "kind": "function"
+      },
+      "AddReplicatesOptions": {
+        "kind": "type"
+      },
+      "AddRunsOptions": {
+        "kind": "type"
+      },
       "AdfullerResult": {
+        "kind": "type"
+      },
+      "AliasEntry": {
         "kind": "type"
       },
       "Anova2Effect": {
@@ -16594,10 +17650,43 @@
       "AnovaResult": {
         "kind": "type"
       },
+      "BbDesignOptions": {
+        "kind": "type"
+      },
       "BootstrapCIOptions": {
         "kind": "type"
       },
       "BootstrapOptions": {
+        "kind": "type"
+      },
+      "BoxBehnkenOptions": {
+        "kind": "type"
+      },
+      "BoxWilsonOptions": {
+        "kind": "type"
+      },
+      "CandExchOptions": {
+        "kind": "type"
+      },
+      "CandExchResult": {
+        "kind": "type"
+      },
+      "CandGenOptions": {
+        "kind": "type"
+      },
+      "CandGenResult": {
+        "kind": "type"
+      },
+      "CapabilityOptions": {
+        "kind": "type"
+      },
+      "CapabilityResult": {
+        "kind": "type"
+      },
+      "CcDesignOptions": {
+        "kind": "type"
+      },
+      "CcdType": {
         "kind": "type"
       },
       "Chi2ContingencyOptions": {
@@ -16618,13 +17707,55 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "CoefCiModelLike": {
+        "kind": "type"
+      },
       "ConfidenceInterval": {
+        "kind": "type"
+      },
+      "ControlRuleName": {
+        "kind": "type"
+      },
+      "ControlRuleSpec": {
+        "kind": "type"
+      },
+      "ControlRulesResult": {
+        "kind": "type"
+      },
+      "CordExchOptions": {
+        "kind": "type"
+      },
+      "CordExchResult": {
         "kind": "type"
       },
       "CorrelationTestResult": {
         "kind": "type"
       },
       "CovLayoutOptions": {
+        "kind": "type"
+      },
+      "CoxBaselineHazard": {
+        "kind": "type"
+      },
+      "CoxFitOptions": {
+        "kind": "type"
+      },
+      "CoxModel": {
+        "kind": "function"
+      },
+      "CoxPhFitResult": {
+        "kind": "type"
+      },
+      "CoxPhFitStats": {
+        "kind": "type"
+      },
+      "CoxTieMethod": {
+        "kind": "type"
+      },
+      "DAugmentResult": {
+        "kind": "type"
+      },
+      "DCovaryResult": {
         "kind": "type"
       },
       "DIST_WORKER_THRESHOLD": {
@@ -16639,19 +17770,94 @@
       "DiscrepancyOptions": {
         "kind": "type"
       },
+      "DistFcnType": {
+        "kind": "type"
+      },
       "Distribution": {
         "kind": "type"
       },
       "DistributionName": {
         "kind": "type"
       },
+      "DoeBlockOptions": {
+        "kind": "type"
+      },
+      "DoeBlockResult": {
+        "kind": "type"
+      },
+      "DoeLabelOptions": {
+        "kind": "type"
+      },
+      "DoeLabelResult": {
+        "kind": "type"
+      },
+      "DoeModelSpec": {
+        "kind": "type"
+      },
+      "DoeSeed": {
+        "kind": "type"
+      },
+      "EffectsGraphResult": {
+        "kind": "type"
+      },
+      "EffectsOptions": {
+        "kind": "type"
+      },
+      "EffectsResult": {
+        "kind": "type"
+      },
       "FTestResult": {
+        "kind": "type"
+      },
+      "Ff2nOptions": {
         "kind": "type"
       },
       "FisherExactResult": {
         "kind": "type"
       },
+      "FitAccLifeOptions": {
+        "kind": "type"
+      },
       "FitDistributionResult": {
+        "kind": "type"
+      },
+      "FitLmOptions": {
+        "kind": "type"
+      },
+      "FoldoverOptions": {
+        "kind": "type"
+      },
+      "FormulaTerm": {
+        "kind": "type"
+      },
+      "FractAliasOptions": {
+        "kind": "type"
+      },
+      "FractAliasResult": {
+        "kind": "type"
+      },
+      "FractFactOptions": {
+        "kind": "type"
+      },
+      "FractionalFactorialDOEOptions": {
+        "kind": "type"
+      },
+      "FractionalFactorialDOEResult": {
+        "kind": "type"
+      },
+      "FractionalFactorialTypeInfo": {
+        "kind": "type"
+      },
+      "FractionalFactorialTypesFilter": {
+        "kind": "type"
+      },
+      "FullFactOptions": {
+        "kind": "type"
+      },
+      "FullFactorialDOEOptions": {
+        "kind": "type"
+      },
+      "FullFactorialDOEResult": {
         "kind": "type"
       },
       "GPKernel": {
@@ -16664,6 +17870,18 @@
         "kind": "type"
       },
       "GPPrediction": {
+        "kind": "type"
+      },
+      "GageRRAnovaRow": {
+        "kind": "type"
+      },
+      "GageRROptions": {
+        "kind": "type"
+      },
+      "GageRRResult": {
+        "kind": "type"
+      },
+      "GageRRVarianceComponents": {
         "kind": "type"
       },
       "GammaDistNamedOptions": {
@@ -16681,16 +17899,28 @@
       "GeometricDiscrepancyOptions": {
         "kind": "type"
       },
+      "HalfNormalEffectPoint": {
+        "kind": "type"
+      },
       "Halton": {
         "kind": "function"
       },
       "HaltonOptions": {
         "kind": "type"
       },
+      "HazardRatioOptions": {
+        "kind": "type"
+      },
+      "HazardRatioResult": {
+        "kind": "type"
+      },
       "HistogramResult": {
         "kind": "type"
       },
       "HotellingResult": {
+        "kind": "type"
+      },
+      "InteractionSeries": {
         "kind": "type"
       },
       "JarqueBeraResult": {
@@ -16720,10 +17950,46 @@
       "LatinHypercubeOptions": {
         "kind": "type"
       },
+      "LhsCriterion": {
+        "kind": "type"
+      },
+      "LhsDesignOptions": {
+        "kind": "type"
+      },
+      "LhsNormOptions": {
+        "kind": "type"
+      },
+      "LinHypTestResult": {
+        "kind": "type"
+      },
       "LinRegressResult": {
         "kind": "type"
       },
       "LineFit": {
+        "kind": "type"
+      },
+      "LinearModel": {
+        "kind": "function"
+      },
+      "LinearModelAnovaRow": {
+        "kind": "type"
+      },
+      "LinearModelAnovaTable": {
+        "kind": "type"
+      },
+      "LinearModelCoefficientRow": {
+        "kind": "type"
+      },
+      "LinearModelDiagnostics": {
+        "kind": "type"
+      },
+      "LinearModelPredictOptions": {
+        "kind": "type"
+      },
+      "LinearModelPredictionInterval": {
+        "kind": "type"
+      },
+      "LinearModelResiduals": {
         "kind": "type"
       },
       "LinregressResult": {
@@ -16732,10 +17998,19 @@
       "LjungBoxResult": {
         "kind": "type"
       },
+      "LogNormal": {
+        "kind": "function"
+      },
       "LoopShape": {
         "kind": "type"
       },
+      "MTaguchiResult": {
+        "kind": "type"
+      },
       "MWBootstrapResult": {
+        "kind": "type"
+      },
+      "MainEffectSeries": {
         "kind": "type"
       },
       "MannWhitneyResult": {
@@ -16745,6 +18020,24 @@
         "kind": "type"
       },
       "McNemarResult": {
+        "kind": "type"
+      },
+      "MixtureDOEOptions": {
+        "kind": "type"
+      },
+      "MixtureDOEResult": {
+        "kind": "type"
+      },
+      "MixtureDOEType": {
+        "kind": "type"
+      },
+      "MonteCarloDistSpec": {
+        "kind": "type"
+      },
+      "MonteCarloSimOptions": {
+        "kind": "type"
+      },
+      "MonteCarloSimResult": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -16786,6 +18079,9 @@
       "NaNPolicyOptions": {
         "kind": "type"
       },
+      "Normal": {
+        "kind": "function"
+      },
       "NormalityTestResult": {
         "kind": "type"
       },
@@ -16798,7 +18094,22 @@
       "OlsResult": {
         "kind": "type"
       },
+      "OptimalDOECriterion": {
+        "kind": "type"
+      },
+      "OptimalDOEOptions": {
+        "kind": "type"
+      },
+      "OptimalDOEResult": {
+        "kind": "type"
+      },
       "PCAResult": {
+        "kind": "type"
+      },
+      "ParetoEffectEntry": {
+        "kind": "type"
+      },
+      "ParsedWilkinsonFormula": {
         "kind": "type"
       },
       "PermutationOptions": {
@@ -16834,10 +18145,40 @@
       "QMCSeed": {
         "kind": "type"
       },
+      "QuickScreenOptions": {
+        "kind": "type"
+      },
+      "RandomizeDesignOptions": {
+        "kind": "type"
+      },
+      "RandomizeRunOrderResult": {
+        "kind": "type"
+      },
+      "Residual": {
+        "kind": "function"
+      },
+      "ResidualType": {
+        "kind": "type"
+      },
+      "ResponseSurfaceDOEOptions": {
+        "kind": "type"
+      },
+      "ResponseSurfaceDOEResult": {
+        "kind": "type"
+      },
+      "ResponseSurfaceMethod": {
+        "kind": "type"
+      },
       "Rng": {
         "kind": "type"
       },
       "RoundedLoopParts": {
+        "kind": "type"
+      },
+      "RowExchOptions": {
+        "kind": "type"
+      },
+      "RowExchResult": {
         "kind": "type"
       },
       "STIRLING_EXACT_MAX_CELLS": {
@@ -16867,6 +18208,18 @@
       "SobolOptions": {
         "kind": "type"
       },
+      "StressInput": {
+        "kind": "type"
+      },
+      "SurvivalConfType": {
+        "kind": "type"
+      },
+      "SurvivalOptions": {
+        "kind": "type"
+      },
+      "SurvivalResult": {
+        "kind": "type"
+      },
       "TTestPowerAlternative": {
         "kind": "type"
       },
@@ -16876,8 +18229,41 @@
       "TTestResult": {
         "kind": "type"
       },
+      "TabularData": {
+        "kind": "type"
+      },
+      "TaguchiArrayName": {
+        "kind": "type"
+      },
+      "TaguchiDOEOptions": {
+        "kind": "type"
+      },
+      "TaguchiDOEResult": {
+        "kind": "type"
+      },
+      "TaguchiOptions": {
+        "kind": "type"
+      },
+      "TaguchiResponseRow": {
+        "kind": "type"
+      },
+      "TaguchiSNAnalysis": {
+        "kind": "type"
+      },
+      "TaguchiSNGoal": {
+        "kind": "type"
+      },
+      "TaguchiTypeInfo": {
+        "kind": "type"
+      },
+      "TaguchiTypesFilter": {
+        "kind": "type"
+      },
       "TukeyComparison": {
         "kind": "type"
+      },
+      "Uniform": {
+        "kind": "function"
       },
       "VarianceTestResult": {
         "kind": "type"
@@ -16888,10 +18274,22 @@
       "WASM_SPECIAL_THRESHOLD": {
         "kind": "number"
       },
+      "Weibull": {
+        "kind": "function"
+      },
       "WilcoxonResult": {
         "kind": "type"
       },
+      "accelfactor": {
+        "kind": "function"
+      },
       "activeRng": {
+        "kind": "function"
+      },
+      "addReplicates": {
+        "kind": "function"
+      },
+      "addruns": {
         "kind": "function"
       },
       "adfuller": {
@@ -16910,6 +18308,9 @@
         "kind": "function"
       },
       "bartlettTest": {
+        "kind": "function"
+      },
+      "bbdesign": {
         "kind": "function"
       },
       "bellLoop": {
@@ -16957,6 +18358,21 @@
       "bootstrapCI": {
         "kind": "function"
       },
+      "boxbehnken": {
+        "kind": "function"
+      },
+      "boxwilson": {
+        "kind": "function"
+      },
+      "candexch": {
+        "kind": "function"
+      },
+      "candgen": {
+        "kind": "function"
+      },
+      "capability": {
+        "kind": "function"
+      },
       "catalanLoop": {
         "kind": "function"
       },
@@ -16967,6 +18383,9 @@
         "kind": "function"
       },
       "cauchyQuantile": {
+        "kind": "function"
+      },
+      "ccdesign": {
         "kind": "function"
       },
       "chi2Contingency": {
@@ -17005,6 +18424,9 @@
       "cochranQ": {
         "kind": "function"
       },
+      "coefci": {
+        "kind": "function"
+      },
       "cohensD": {
         "kind": "function"
       },
@@ -17017,6 +18439,12 @@
       "combinationsWithRep": {
         "kind": "function"
       },
+      "controlrules": {
+        "kind": "function"
+      },
+      "cordexch": {
+        "kind": "function"
+      },
       "corr": {
         "kind": "function"
       },
@@ -17024,6 +18452,9 @@
         "kind": "function"
       },
       "cov": {
+        "kind": "function"
+      },
+      "coxphfit": {
         "kind": "function"
       },
       "createBernoulli": {
@@ -17071,7 +18502,13 @@
       "dagostinoTest": {
         "kind": "function"
       },
+      "daugment": {
+        "kind": "function"
+      },
       "dawson": {
+        "kind": "function"
+      },
+      "dcovary": {
         "kind": "function"
       },
       "default": {
@@ -17095,8 +18532,17 @@
       "discreteUniformDist": {
         "kind": "function"
       },
+      "distfcn": {
+        "kind": "function"
+      },
       "distributionKernels": {
         "kind": "object"
+      },
+      "doeBlock": {
+        "kind": "function"
+      },
+      "doelabel": {
+        "kind": "function"
       },
       "doubleFactorial": {
         "kind": "function"
@@ -17108,6 +18554,12 @@
         "kind": "function"
       },
       "ecdf": {
+        "kind": "function"
+      },
+      "effects": {
+        "kind": "function"
+      },
+      "effectsgraph": {
         "kind": "function"
       },
       "energyDistance": {
@@ -17197,6 +18649,9 @@
       "fallingProductBigInt": {
         "kind": "function"
       },
+      "ff2n": {
+        "kind": "function"
+      },
       "fibonacciBigInt": {
         "kind": "function"
       },
@@ -17212,16 +18667,61 @@
       "fitLineScaled": {
         "kind": "function"
       },
+      "fitacclife": {
+        "kind": "function"
+      },
+      "fitcox": {
+        "kind": "function"
+      },
+      "fitlm": {
+        "kind": "function"
+      },
+      "foldover": {
+        "kind": "function"
+      },
+      "fracfact": {
+        "kind": "function"
+      },
+      "fracfactgen": {
+        "kind": "function"
+      },
+      "fractalias": {
+        "kind": "function"
+      },
+      "fractfact": {
+        "kind": "function"
+      },
       "fractionOf": {
+        "kind": "function"
+      },
+      "fractionalFactorialDOE": {
+        "kind": "function"
+      },
+      "fractionalFactorialTypes": {
         "kind": "function"
       },
       "fractionsOf": {
         "kind": "function"
       },
+      "fractresol": {
+        "kind": "function"
+      },
+      "fractruns": {
+        "kind": "function"
+      },
       "friedmanTest": {
         "kind": "function"
       },
+      "fullFactorialDOE": {
+        "kind": "function"
+      },
+      "fullfact": {
+        "kind": "function"
+      },
       "gTest": {
+        "kind": "function"
+      },
+      "gagerr": {
         "kind": "function"
       },
       "gamma": {
@@ -17282,6 +18782,9 @@
         "kind": "function"
       },
       "harmonicFraction": {
+        "kind": "function"
+      },
+      "hazardratio": {
         "kind": "function"
       },
       "hedgesG": {
@@ -17371,7 +18874,16 @@
       "lgammaJS": {
         "kind": "function"
       },
+      "lhsdesign": {
+        "kind": "function"
+      },
+      "lhsnorm": {
+        "kind": "function"
+      },
       "linearRegression": {
+        "kind": "function"
+      },
+      "linhyptest": {
         "kind": "function"
       },
       "linregress": {
@@ -17431,6 +18943,9 @@
       "meanCI": {
         "kind": "function"
       },
+      "meanfailtime": {
+        "kind": "function"
+      },
       "median": {
         "kind": "function"
       },
@@ -17446,10 +18961,19 @@
       "minSelect": {
         "kind": "function"
       },
+      "mixtureDOE": {
+        "kind": "function"
+      },
       "mode": {
         "kind": "function"
       },
+      "montecarlo": {
+        "kind": "function"
+      },
       "moodMedianTest": {
+        "kind": "function"
+      },
+      "mtaguchi": {
         "kind": "function"
       },
       "multinomial": {
@@ -17525,6 +19049,9 @@
         "kind": "function"
       },
       "ols": {
+        "kind": "function"
+      },
+      "optimalDOE": {
         "kind": "function"
       },
       "owensT": {
@@ -17611,6 +19138,9 @@
       "pickRandom": {
         "kind": "function"
       },
+      "plackettburman": {
+        "kind": "function"
+      },
       "pmean": {
         "kind": "function"
       },
@@ -17647,10 +19177,19 @@
       "quickSelect": {
         "kind": "function"
       },
+      "quickscreen": {
+        "kind": "function"
+      },
       "random": {
         "kind": "function"
       },
       "randomInt": {
+        "kind": "function"
+      },
+      "randomize": {
+        "kind": "function"
+      },
+      "randomizeRunOrder": {
         "kind": "function"
       },
       "rangeProductBigInt": {
@@ -17669,6 +19208,9 @@
         "kind": "function"
       },
       "reseedProcessRng": {
+        "kind": "function"
+      },
+      "responseSurfaceDOE": {
         "kind": "function"
       },
       "ricePDF": {
@@ -17690,6 +19232,9 @@
         "kind": "function"
       },
       "roundedWorkLoop": {
+        "kind": "function"
+      },
+      "rowexch": {
         "kind": "function"
       },
       "runsTest": {
@@ -17782,10 +19327,22 @@
       "sum": {
         "kind": "function"
       },
+      "survival": {
+        "kind": "function"
+      },
       "tDist": {
         "kind": "function"
       },
       "tTestPower": {
+        "kind": "function"
+      },
+      "taguchi": {
+        "kind": "function"
+      },
+      "taguchiDOE": {
+        "kind": "function"
+      },
+      "taguchiTypes": {
         "kind": "function"
       },
       "terminateStatistics": {

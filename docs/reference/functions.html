@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1675** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -1477,6 +1477,69 @@
       | Function                                                                     | Description                                                                                                                                                                                                                                               | Types                | Accel |
       | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ----- |
       | `gaussianProcessRegression(X, y[, options])` `gpRegression(X, y[, options])` | Gaussian-process regressor (alias pair). Options: `kernel` (`'rbf'` default, `'matern32'`, `'matern52'`), `lengthScale` (1), `signalVariance` (1), `noise` (1e-10). Returns `{ predict(Xstar) → { mean, variance, std }, logMarginalLikelihood, kernel }` | number[][], number[] | —     |
+
+      ### Linear regression models (`fitlm`, `LinearModel`, `linhyptest`)
+
+      | Function / Class                                | Description                                                                                                                                                                                                                               | Types                    | Accel |
+      | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ----- |
+      | `fitlm(X, y[, opts])` / `fitlm(table, formula)` | Fits an ordinary or weighted linear model via Householder QR with Wilkinson formula parsing (`y ~ x1 + x2 + x1:x2 + x1*x2 + x1^2 - 1`); returns a `LinearModel`                                                                           | number[][]/table, string | —     |
+      | `LinearModel`                                   | Fitted linear model exposing `coefficients` table (`estimate`, `se`, `tStat`, `pValue`), Type-III ANOVA table, `r2`/`adjR2`, `rmse`, `residuals`, `leverage`, `cooksDistance`, `predict()`, `predictInterval()`, `coefCI()`, `coefTest()` | class                    | —     |
+      | `linhyptest(b, covb[, c, H, dfe])`              | General linear hypothesis test `H0: H·b = c` (exact F-test for finite `dfe`, Wald chi-squared test for `dfe = Infinity`)                                                                                                                  | number[], number[][]     | —     |
+
+      ### Design of experiments (DOE)
+
+      | Function                                                                 | Description                                                                                                                                                                     | Types                         | Accel |
+      | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----- |
+      | `fullfact(levels[, opts])`                                               | Full factorial design matrix (MATLAB 1-based order, first factor varies fastest; optional `{ coded: true }` maps onto `[-1, 1]`)                                                | number[]                      | —     |
+      | `fullFactorialDOE(levels[, opts])`                                       | Structured full factorial DOE with `levelValues`, `replicates`, `centerPoints`, and seeded randomization                                                                        | number[]                      | —     |
+      | `ff2n(n[, opts])`                                                        | Two-level full factorial design (`2^n × n`, MATLAB `0/1` binary order; `{ coded: true }` gives `-1/+1`)                                                                         | number                        | —     |
+      | `fracfact(generators)` / `fractfact(n[, runs, opts])`                    | Two-level fractional factorial design from generator strings (`'a b c abc'`, MATLAB `fracfact`) or `(numFactors, numRuns)` (Mathcad `fractfact`)                                | string / number               | —     |
+      | `fracfactgen(effects[, k, res])`                                         | Minimum-aberration / estimable 2-level generator search over `GF(2)` (MATLAB `fracfactgen`)                                                                                     | number / string               | —     |
+      | `fractionalFactorialDOE(spec[, runs, opts])`                             | Structured fractional factorial DOE object with `generators`, `definingRelations`, `aliases`, and `resolution`                                                                  | number / string               | —     |
+      | `fractionalFactorialTypes([filter])`                                     | Catalog of standard Box–Hunter–Hunter minimum-aberration `2^(n-p)` fractional factorial designs                                                                                 | object                        | —     |
+      | `fractalias(spec[, runs, opts])`                                         | Exact `GF(2)` defining relation and alias (confounding) chains for a 2-level fractional factorial                                                                               | string / number               | —     |
+      | `fractresol(spec[, runs])`                                               | Exact resolution (shortest defining-relation word length; `Infinity` for full factorial)                                                                                        | string / number               | —     |
+      | `fractruns(numFactors[, resolution])`                                    | Minimum power-of-2 run count required for `numFactors` at target `resolution` (`3`, `4`, `5`, …)                                                                                | number                        | —     |
+      | `plackettburman(numFactors)` / `quickscreen(n[, opts])`                  | Orthogonal 2-level Plackett–Burman screening designs (Paley I/II & Sylvester Hadamard constructions); `quickscreen` adds optional replicates, center points, and natural bounds | number                        | —     |
+      | `foldover(design[, opts])`                                               | Full or column-subset foldover augmentation of a 2-level design to resolve confounding                                                                                          | number[][]                    | —     |
+      | `doeBlock(design, blocksOrGens[, opts])`                                 | Partitions a 2-level design into `2^b` orthogonal blocks (Mathcad `block`, renamed to avoid colliding with matrix block constructor)                                            | number[][]                    | —     |
+      | `bbdesign(n[, opts])` / `boxbehnken(n[, opts])`                          | Box–Behnken response surface design for `n ≥ 3` factors (`bbdesign(3)` = 15 rows; `boxbehnken` adds optional natural bounds and randomization)                                  | number                        | —     |
+      | `ccdesign(n[, opts])` / `boxwilson(n[, opts])`                           | Central Composite / Box–Wilson response surface design (`'circumscribed'`, `'inscribed'`, `'faced'`; rotatable/orthogonal/custom `alpha`)                                       | number                        | —     |
+      | `responseSurfaceDOE(n[, opts])`                                          | Unified RSM DOE builder (`method: 'ccd' \| 'boxbehnken'`) with natural bounds and metadata                                                                                      | number                        | —     |
+      | `mixtureDOE(q[, opts])`                                                  | Mixture designs on the unit simplex (`'simplex-lattice'`, `'simplex-centroid'`, `'axial'`, and McLean–Anderson `'extreme-vertices'`)                                            | number                        | —     |
+      | `candgen(k[, model, opts])` / `candexch(X, n[, opts])`                   | Candidate point/model-matrix generator and Fedorov D-optimal row-exchange selector                                                                                              | number / number[][]           | —     |
+      | `rowexch(k, n[, model, opts])` / `cordexch(k, n[, model, opts])`         | D-optimal designs via row exchange or Meyer–Nachtsheim coordinate exchange                                                                                                      | number, number                | —     |
+      | `daugment(start, n[, model, opts])` / `dcovary(k, covar[, model, opts])` | D-optimal augmentation of an existing design and D-optimal design with fixed per-run covariates                                                                                 | number[][], number            | —     |
+      | `optimalDOE(k, n[, opts])`                                               | Multi-criterion optimal DOE supporting `'D'`, `'A'`, `'I'`, and `'G'` optimality                                                                                                | number, number                | —     |
+      | `addReplicates(X[, reps, opts])` / `addruns(X, add[, opts])`             | Replicate an existing design or append center/explicit runs                                                                                                                     | number[][]                    | —     |
+      | `randomize(X[, opts])` / `randomizeRunOrder(X[, opts])`                  | Seeded Fisher–Yates run-order randomization (overall or within blocks)                                                                                                          | number[][]                    | —     |
+      | `doelabel(X[, names, opts])`                                             | Attaches factor names, run labels, and optional natural-unit decoding to a DOE matrix                                                                                           | number[][]                    | —     |
+      | `effects(X, y[, opts])` / `effectsgraph(X, y[, opts])`                   | Two-level main & interaction effects, SS, percent contribution, Lenth PSE/ME/SME, and plot-ready main/interaction/Pareto/half-normal coordinates                                | number[][], number[]          | —     |
+      | `coefci(modelOrEst[, ...])` / `Residual(a[, b, c])`                      | Regression coefficient confidence intervals (MATLAB `coefci`) and standalone regression residual computation (Mathcad `Residual`)                                               | LinearModel / number[]        | —     |
+      | `lhsdesign(n, p[, opts])` / `lhsnorm(mu, sigma, n[, opts])`              | Uniform and rank-correlated multivariate normal Latin Hypercube Sampling built on the QMC Latin Hypercube engine                                                                | number / number[], number[][] | —     |
+      | `montecarlo(specsOrFn, n[, ...])`                                        | Monte Carlo sample-matrix generator and model-propagation driver using `Normal`, `LogNormal`, `Uniform`, `Weibull` (or any distribution object) with `'random'` or `'lhs'`      | Distribution[] / function     | —     |
+      | `Normal` / `LogNormal` / `Uniform` / `Weibull`                           | Mathcad-compatible distribution specifiers for `montecarlo()` wrapping the normal, log-normal, uniform, and Weibull distribution factories                                      | number, number                | —     |
+
+      ### Industrial quality control & Taguchi designs
+
+      | Function                                              | Description                                                                                                                                                                                     | Types                       | Accel |
+      | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ----- |
+      | `capability(data, specs[, opts])`                     | Process capability (`Cp`, `Cpl`, `Cpu`, `Cpk`, `Cpm`), process performance (`Pp`, `Ppk`), pooled subgroup `sigmaWithin`, and normal out-of-spec defect probabilities                            | number[] / number[][]       | —     |
+      | `controlrules(rules, x, cl, se)`                      | Western Electric (`we1`–`we4`, `'we'`) and Nelson (`n1`–`n8`, `'nelson'`) SPC control chart violation rules                                                                                     | string / string[], number[] | —     |
+      | `gagerr(y, groups[, opts])` / `gagerr(cube)`          | Balanced two-way Measurement System Analysis Gage R&R via ANOVA (`'interaction'` or `'linear'`) or `'xbar-r'` range method, with `%Contribution`, `%StudyVar`, `%Tolerance`, and `ndc`          | number[] / number[][][]     | —     |
+      | `taguchi(spec[, opts])` / `taguchiDOE(spec[, opts])`  | Standard verified strength-2 Taguchi orthogonal arrays (`L4`–`L32`) and structured Taguchi DOE with Signal-to-Noise (`'larger-is-better'`, `'smaller-is-better'`, `'nominal-is-best'`) analysis | string / number / number[]  | —     |
+      | `taguchiTypes([filter])` / `mtaguchi(inner[, outer])` | Catalog of supported Taguchi orthogonal arrays and mixed-level / crossed (inner × outer array) Taguchi robust parameter design                                                                  | object / spec               | —     |
+
+      ### Survival & reliability analysis
+
+      | Function / Class                                               | Description                                                                                                                                                                                 | Types                   | Accel |
+      | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----- |
+      | `survival(times[, opts])`                                      | Non-parametric Kaplan–Meier survival curve with right-censoring, Nelson–Aalen cumulative hazard, Greenwood SE, and `'log-log'`/`'plain'`/`'log'` confidence bounds                          | number[]                | —     |
+      | `CoxModel` / `coxphfit(X, t[, opts])` / `fitcox(X, t[, opts])` | Cox Proportional Hazards regression via Newton–Raphson partial MLE with `'breslow'` (default) and `'efron'` ties, baseline hazard, concordance, and survival prediction                     | number[][], number[]    | —     |
+      | `hazardratio(model[, x1, x2, opts])`                           | Covariate contrast or per-unit hazard ratios `exp((x1 − x2)^T β)` with Wald confidence intervals and p-values                                                                               | CoxModel                | —     |
+      | `AcceleratedLifeModel` / `fitacclife(t, stress[, opts])`       | Right-censored parametric AFT/ALT MLE for `'weibull'`, `'lognormal'`, `'exponential'`, and `'loglogistic'` across `'arrhenius'`, `'inverse-power'`, `'exponential'`, `'eyring'`, `'linear'` | number[], number[]      | —     |
+      | `accelfactor(mdl, use, test)` / `meanfailtime(mdl, stress)`    | Acceleration factor `L(use) / L(test)` and predicted Mean Time To Failure (MTTF) for a fitted `AcceleratedLifeModel`                                                                        | AcceleratedLifeModel    | —     |
+      | `distfcn(model, fnType, values[, stress])`                     | Evaluates `'cdf'`, `'pdf'`, `'sf'`/`'survival'`, `'hazard'`, `'cumhazard'`, or `'icdf'`/`'quantile'` on an `AcceleratedLifeModel`, `CoxModel`, or `Distribution`                            | model, string, number[] | —     |
 
       ### Details
 
@@ -3917,7 +3980,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1611 exports).
+      > `@danielsimonjr/mathts-functions` (1675 exports).
 
       ### Functions by category
 
@@ -4215,29 +4278,67 @@
       `vonMangoldt` (numbertheory)
       `zeckendorf` (numbertheory)
 
-      **Statistics** (114):
+      **Statistics** (176):
+      `accelfactor` (statistics)
       `acf` (statistics)
+      `addReplicates` (statistics)
+      `addruns` (statistics)
       `adfuller` (statistics)
+      `bbdesign` (statistics)
+      `block` (typed)
       `bootstrapCI` (typed)
+      `boxbehnken` (statistics)
+      `boxwilson` (statistics)
+      `candexch` (statistics)
+      `candgen` (statistics)
+      `capability` (statistics)
+      `ccdesign` (statistics)
+      `coefci` (statistics)
       `cohensD` (statistics)
+      `controlrules` (statistics)
+      `cordexch` (statistics)
       `corr` (factories)
       `corrcoef` (statistics)
       `cov` (statistics)
+      `coxphfit` (statistics)
       `cummax` (typed)
       `cummin` (typed)
       `cumprod` (typed)
       `cumsum` (factories)
       `cumtrapz` (typed)
+      `daugment` (statistics)
       `dbscan` (ml)
+      `dcovary` (statistics)
       `describe` (statistics)
       `detrend` (statistics)
+      `distfcn` (statistics)
+      `doeBlock` (statistics)
+      `doelabel` (statistics)
       `durbinWatson` (statistics)
       `ecdf` (statistics)
+      `effects` (statistics)
+      `effectsgraph` (statistics)
       `elasticNet` (ml)
       `energyDistance` (statistics)
       `etaSquared` (statistics)
       `ewma` (statistics)
+      `ff2n` (statistics)
+      `fitacclife` (statistics)
+      `fitcox` (statistics)
       `fitDistribution` (statistics)
+      `fitlm` (statistics)
+      `foldover` (statistics)
+      `fracfact` (statistics)
+      `fracfactgen` (statistics)
+      `fractalias` (statistics)
+      `fractfact` (statistics)
+      `fractionalFactorialDOE` (statistics)
+      `fractionalFactorialTypes` (statistics)
+      `fractresol` (statistics)
+      `fractruns` (statistics)
+      `fullfact` (statistics)
+      `fullFactorialDOE` (statistics)
+      `gagerr` (statistics)
       `gaussianProcessRegression` (statistics)
       `glassDelta` (statistics)
       `glm` (ml)
@@ -4245,6 +4346,7 @@
       `gpRegression` (statistics)
       `gstd` (statistics)
       `gzscore` (statistics)
+      `hazardratio` (statistics)
       `hedgesG` (statistics)
       `histogram` (statistics)
       `hmean` (statistics)
@@ -4257,10 +4359,14 @@
       `knnRegress` (ml)
       `kurtosis` (statistics)
       `lasso` (ml)
+      `lhsdesign` (statistics)
+      `lhsnorm` (statistics)
       `linearRegression` (statistics)
+      `linhyptest` (statistics)
       `linregress` (statistics)
       `ljungBox` (statistics)
       `logisticRegression` (ml)
+      `LogNormal` (statistics)
       `logsumexp` (typed)
       `mad` (factories)
       `mahalanobis` (typed)
@@ -4268,17 +4374,23 @@
       `maxSelect` (typed)
       `mean` (typed)
       `meanCI` (typed)
+      `meanfailtime` (statistics)
       `median` (factories)
       `medianSelect` (typed)
       `min` (typed)
       `minSelect` (typed)
+      `mixtureDOE` (statistics)
       `mode` (factories)
       `moment` (statistics)
+      `montecarlo` (statistics)
       `movingAverage` (statistics)
+      `mtaguchi` (statistics)
       `mutualInformation` (statistics)
       `mvnPdf` (statistics)
       `mvnSample` (statistics)
+      `Normal` (statistics)
       `ols` (ml)
+      `optimalDOE` (statistics)
       `pacf` (statistics)
       `parallelStatCorr` (typed)
       `parallelStatCumsum` (typed)
@@ -4301,15 +4413,22 @@
       `parallelStatVariance` (typed)
       `partialCorrelation` (statistics)
       `pearsonr` (statistics)
+      `plackettburman` (statistics)
       `pmean` (statistics)
       `prod` (factories)
       `proportionCI` (typed)
       `ptp` (statistics)
       `quantileSeq` (factories)
+      `quickscreen` (statistics)
       `quickSelect` (typed)
+      `randomize` (statistics)
+      `randomizeRunOrder` (statistics)
       `rankBiserial` (statistics)
       `rankdata` (statistics)
+      `Residual` (statistics)
+      `responseSurfaceDOE` (statistics)
       `ridge` (ml)
+      `rowexch` (statistics)
       `sem` (statistics)
       `siegelSlopes` (statistics)
       `skewness` (statistics)
@@ -4319,12 +4438,18 @@
       `spectralClustering` (ml)
       `std` (typed)
       `sum` (typed)
+      `survival` (statistics)
+      `taguchi` (statistics)
+      `taguchiDOE` (statistics)
+      `taguchiTypes` (statistics)
       `theilSen` (statistics)
       `trimmedMean` (statistics)
       `tTestPower` (statistics)
+      `Uniform` (statistics)
       `variance` (typed)
       `variation` (statistics)
       `wassersteinDistance` (statistics)
+      `Weibull` (statistics)
       `weightedMean` (statistics)
       `weightedMedian` (statistics)
       `weightedQuantile` (statistics)
@@ -5154,7 +5279,7 @@
       `terminateSignal` (typed)
       `terminateStatistics` (typed)
 
-      **Other exports (uncategorized)** (307):
+      **Other exports (uncategorized)** (306):
       `acosd` (typed)
       `acotd` (typed)
       `acscd` (typed)
@@ -5170,7 +5295,6 @@
       `atand` (typed)
       `bicg` (numeric)
       `bicgstabl` (numeric)
-      `block` (typed)
       `cart2pol` (typed)
       `cart2sph` (typed)
       `centeredInterval` (numeric)
@@ -5548,13 +5672,15 @@
       `weakMixingAngle`
       `wienDisplacement`
 
-      ### Classes & types (27)
+      ### Classes & types (30)
 
+      `AcceleratedLifeModel`
       `ArgumentsError`
       `BsrMatrix`
       `CenteredInterval`
       `Chain`
       `CooMatrix`
+      `CoxModel`
       `CscMatrix`
       `CsrMatrix`
       `DiaMatrix`
@@ -5567,6 +5693,7 @@
       `LaplacianNd`
       `LatinHypercube`
       `LilMatrix`
+      `LinearModel`
       `LinearOperator`
       `MatrixIndex`
       `MultinomialQMC`
