@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1429** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1467** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1038,6 +1038,24 @@ Constructors returning objects with `pdf`, `cdf`, `quantile`, and
 | `random([min, max])`     | Uniform random number           |
 | `randomInt([min, max])`  | Uniform random integer          |
 | `pickRandom(array[, n])` | Random element(s) from an array |
+
+### Quasi-Monte Carlo sampling
+
+Low-discrepancy sequence engines and space-filling diagnostics matching `scipy.stats.qmc` (SciPy 1.18.1), exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions`.
+
+| Function / Class                               | Description                                                                                                                                                                                           | Accel |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| `QMCEngine`                                    | Abstract base class for QMC samplers (`d`, `numGenerated`, `random(n)`, `integers(lBounds[, opts])`, `reset()`, `fastForward(n)`, seeded PRNG, optional `'random-cd'`/`'lloyd'`)                      | —     |
+| `Halton(d[, opts])`                            | Prime-base Van der Corput / Halton low-discrepancy sequence in `[0, 1)^d`; `opts.scramble` (default `true`) applies Owen (2017) random digit permutations                                             | —     |
+| `Sobol(d[, opts])`                             | Gray-code Sobol' sequence with embedded Joe & Kuo direction numbers (`d ≤ 256`, `bits` default `30`, up to `64`), LMS scrambling, and `randomBase2(m)`                                                | —     |
+| `LatinHypercube(d[, opts])`                    | Stratified Latin Hypercube Sampling (`strength: 1` classic/centered or `strength: 2` orthogonal-array LHS for `n = p²`, plus `'random-cd'` / `'lloyd'` optimization)                                  | —     |
+| `PoissonDisk(d[, opts])`                       | Bridson's blue-noise Poisson disk sampler with minimum Euclidean separation `radius`, `'volume'`/`'surface'` hypersphere candidates, custom bounds, and `fillSpace()`                                 | —     |
+| `MultivariateNormalQMC(mean[, cov][, opts])`   | QMC sampling from `N(mean, cov)` via inverse normal CDF or Box–Muller and Cholesky / symmetric-eigen covariance factorization (or `covRoot`); defaults to scrambled `Sobol`                           | —     |
+| `MultinomialQMC(pvals, nTrials[, opts])`       | QMC sampling from a multinomial distribution using a 1-D QMC engine (default scrambled `Sobol`); each sample row sums to `nTrials`                                                                    | —     |
+| `discrepancy(sample[, opts])`                  | Space-filling discrepancy on `[0, 1]^d`: `'CD'` (default), `'WD'`, `'MD'` (squared) and `'L2-star'` (unsquared), with `iterative: true` mode for incremental updates                                  | —     |
+| `updateDiscrepancy(xNew, sample, initialDisc)` | Exact O(n·d) incremental centered-discrepancy (`'CD'`) update when appending `xNew` to `sample`                                                                                                       | —     |
+| `geometricDiscrepancy(sample[, opts])`         | Geometric spacing criterion on `[0, 1]^d`: `'mindist'` (min non-zero distance) or `'mst'` (mean MST edge length) for `'euclidean'`, `'cityblock'`, `'chebyshev'`, `'sqeuclidean'`, or a custom metric | —     |
+| `scale(sample, lBounds, uBounds[, opts])`      | Affine scaling from `[0, 1]^d` to `[lBounds, uBounds]` (or inverse with `{ reverse: true }`); scalar bounds broadcast across dimensions                                                               | —     |
 
 ### Standalone CDF / PDF / quantile surface
 
@@ -3374,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1467 exports).
 
 ### Functions by category
 
@@ -3788,7 +3806,7 @@ await terminatePool();
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (94):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -3808,6 +3826,7 @@ await terminatePool();
 `circvar` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
+`discrepancy` (statistics)
 `discreteUniformDist` (typed)
 `entropy` (typed)
 `exponentialCDF` (typed)
@@ -3822,6 +3841,7 @@ await terminatePool();
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
 `gevPDF` (statistics)
@@ -3859,6 +3879,7 @@ await terminatePool();
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
@@ -3875,6 +3896,7 @@ await terminatePool();
 `truncatedNormalMean` (statistics)
 `truncatedNormalPDF` (statistics)
 `uniformDist` (typed)
+`updateDiscrepancy` (statistics)
 `vonMisesPDF` (statistics)
 `weibullDist` (typed)
 `wishartSample` (statistics)
@@ -4521,7 +4543,8 @@ await terminatePool();
 `sparse` (factories)
 `string` (factories)
 
-**Type Checking & Utilities** (24):
+**Type Checking & Utilities** (25):
+`accuracy` (typed)
 `bin` (typed)
 `chain` (support)
 `clone` (factories)
@@ -4604,9 +4627,12 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (175):
+`centeredInterval` (numeric)
+`chop` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`computeUncertainty` (cas)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -4672,6 +4698,7 @@ await terminatePool();
 `createVariance` (factories)
 `createXgcd` (factories)
 `den` (typed)
+`digits` (typed)
 `eigSym3` (geometry)
 `floorDivide` (typed)
 `frustumContainsPoint` (geometry)
@@ -4679,6 +4706,10 @@ await terminatePool();
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
 `importFactory` (support)
+`inexactNumberQ` (typed)
+`intervalIntersection` (numeric)
+`intervalMemberQ` (numeric)
+`intervalUnion` (numeric)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -4687,6 +4718,7 @@ await terminatePool();
 `isBigNumber` (support)
 `isBlockNode` (support)
 `isBoolean` (support)
+`isCenteredInterval` (numeric)
 `isChain` (support)
 `isCollection` (support)
 `isComplex` (support)
@@ -4701,6 +4733,7 @@ await terminatePool();
 `isHelp` (support)
 `isIndex` (support)
 `isIndexNode` (support)
+`isInterval` (numeric)
 `isMap` (support)
 `isMatrix` (support)
 `isNode` (support)
@@ -4741,13 +4774,19 @@ await terminatePool();
 `nanvariance` (typed)
 `NoClosedFormError` (cas)
 `num` (typed)
+`numeratorDenominator` (typed)
 `parallelAxis` (geometry)
+`precision` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`realExponent` (typed)
+`realValuedNumberQ` (typed)
 `rotateTensor` (geometry)
+`setAccuracy` (typed)
+`setPrecision` (typed)
 `solveBoxLcp` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -4765,7 +4804,7 @@ await terminatePool();
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 
-### Constants & values (73)
+### Constants & values (82)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -4807,9 +4846,18 @@ await terminatePool();
 `josephson`
 `klitzing`
 `loschmidt`
+`machineEpsilon`
+`machinePrecision`
 `magneticConstant`
 `magneticFluxQuantum`
 `MASS_PROPERTY_SHAPES`
+`maxExtraPrecision`
+`maxMachineNumber`
+`maxNumber`
+`maxPrecision`
+`minMachineNumber`
+`minNumber`
+`minPrecision`
 `molarMass`
 `molarMassC12`
 `molarPlanckConstant`
@@ -4841,16 +4889,24 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (17)
 
 `ArgumentsError`
+`CenteredInterval`
 `Chain`
 `FibonacciHeap`
+`Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LatinHypercube`
 `MatrixIndex`
+`MultinomialQMC`
+`MultivariateNormalQMC`
 `Parser`
+`PoissonDisk`
+`QMCEngine`
+`Sobol`
 `Spa`
 
 ### Namespace aggregates (16)

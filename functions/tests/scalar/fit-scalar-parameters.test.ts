@@ -574,3 +574,152 @@ describe('named residual losses (shared with search ranking)', () => {
     expect(Object.is(fitted.loss, ranked)).toBe(true);
   });
 });
+
+describe('fitScalarParameters maxEvaluations budget (#1644)', () => {
+  const xs = new Float64Array([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5]);
+  const a0 = 1.7;
+  const b0 = 0.3;
+  const c0 = 0.4;
+  const ys = new Float64Array(xs.length);
+  for (let i = 0; i < xs.length; i++) {
+    ys[i] = a0 * Math.exp(-b0 * xs[i]!) + c0;
+  }
+
+  it.each(['lm', 'bfgs', 'nelder-mead'] as const)(
+    'never exceeds maxEvaluations across %s attempts and restarts',
+    (algorithm) => {
+      const node = expModelNode();
+      const baseLoss = fitScalarParameters(node, [xs], ys, ['x'], {
+        parameters: ['a', 'b', 'c'],
+        initial: [1, 1, 1],
+        algorithm,
+        restarts: 0,
+        maxIterations: 0,
+      }).loss;
+
+      for (const cap of [1, 3, 5, 10, 25]) {
+        const res = fitScalarParameters(node, [xs], ys, ['x'], {
+          parameters: ['a', 'b', 'c'],
+          initial: [1, 1, 1],
+          algorithm,
+          restarts: 3,
+          maxIterations: 50,
+          maxEvaluations: cap,
+          rng: createSeededRng(17),
+        });
+        expect(res.evaluations).toBeLessThanOrEqual(cap);
+        expect(res.evaluations).toBeGreaterThanOrEqual(1);
+        expect(Number.isFinite(res.loss)).toBe(true);
+        expect(res.loss).toBeLessThanOrEqual(baseLoss);
+        for (const v of res.parameters) {
+          expect(Number.isFinite(v)).toBe(true);
+        }
+      }
+    }
+  );
+
+  it('counts numerical gradient calls for custom loss under BFGS and keeps bounds', () => {
+    const node = expModelNode();
+    let customCalls = 0;
+    const res = fitScalarParameters(node, [xs], ys, ['x'], {
+      parameters: ['a', 'b', 'c'],
+      initial: [1, 1, 1],
+      bounds: [
+        [0.5, 3],
+        [0.05, 2],
+        [0, 1],
+      ],
+      algorithm: 'bfgs',
+      loss: (pred, obs, w) => {
+        customCalls += 1;
+        return w * (pred - obs) ** 2;
+      },
+      restarts: 2,
+      maxIterations: 40,
+      maxEvaluations: 6,
+      rng: createSeededRng(23),
+    });
+    expect(res.evaluations).toBeLessThanOrEqual(6);
+    expect(customCalls).toBeGreaterThan(0);
+    expect(res.parameters[0]).toBeGreaterThanOrEqual(0.5);
+    expect(res.parameters[0]).toBeLessThanOrEqual(3);
+    expect(res.parameters[1]).toBeGreaterThanOrEqual(0.05);
+    expect(res.parameters[1]).toBeLessThanOrEqual(2);
+    expect(res.parameters[2]).toBeGreaterThanOrEqual(0);
+    expect(res.parameters[2]).toBeLessThanOrEqual(1);
+  });
+
+  it('cap of 1 returns the starting point without extra evaluations', () => {
+    const node = expModelNode();
+    const res = fitScalarParameters(node, [xs], ys, ['x'], {
+      parameters: ['a', 'b', 'c'],
+      initial: [1, 1, 1],
+      algorithm: 'lm',
+      restarts: 3,
+      maxIterations: 20,
+      maxEvaluations: 1,
+      rng: createSeededRng(11),
+    });
+    expect(res.evaluations).toBe(1);
+    expect(Array.from(res.parameters)).toEqual([1, 1, 1]);
+    expect(res.converged).toBe(false);
+    expect(res.standardErrors).not.toBeNull();
+  });
+
+  it('a generous maxEvaluations converges identically to unbounded', () => {
+    const node = expModelNode();
+    const unbounded = fitScalarParameters(node, [xs], ys, ['x'], {
+      parameters: ['a', 'b', 'c'],
+      initial: [1, 1, 1],
+      restarts: 0,
+    });
+    const budgeted = fitScalarParameters(node, [xs], ys, ['x'], {
+      parameters: ['a', 'b', 'c'],
+      initial: [1, 1, 1],
+      restarts: 0,
+      maxEvaluations: 500,
+    });
+    expect(budgeted.converged).toBe(unbounded.converged);
+    expect(budgeted.evaluations).toBeLessThanOrEqual(500);
+    expect(budgeted.loss).toBeLessThan(1e-18);
+    for (let j = 0; j < 3; j++) {
+      expect(Math.abs(budgeted.parameters[j]! - unbounded.parameters[j]!)).toBeLessThan(1e-10);
+    }
+
+    const lin = scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]);
+    const linRes = fitScalarParameters(
+      lin,
+      [new Float64Array([1, 2, 3])],
+      new Float64Array([2, 4, 6]),
+      ['x'],
+      { parameters: ['a'], initial: [0.5], restarts: 0, maxEvaluations: 50 }
+    );
+    expect(linRes.converged).toBe(true);
+    expect(linRes.evaluations).toBeLessThanOrEqual(50);
+    expect(Math.abs(linRes.parameters[0]! - 2)).toBeLessThan(1e-12);
+  });
+
+  it('rejects invalid maxEvaluations values with TypeError / RangeError', () => {
+    const node = scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]);
+    const x = new Float64Array([1, 2]);
+    const y = new Float64Array([2, 4]);
+    for (const bad of [0, -1, -5, 1.5, Number.NaN, Number.POSITIVE_INFINITY, -Infinity]) {
+      expect(() =>
+        fitScalarParameters(node, [x], y, ['x'], {
+          parameters: ['a'],
+          restarts: 0,
+          maxEvaluations: bad,
+        })
+      ).toThrow(RangeError);
+    }
+    for (const wrongType of ['5', null, {}, true]) {
+      expect(() =>
+        invokeRuntime(fitScalarParameters, node, [x], y, ['x'], {
+          parameters: ['a'],
+          restarts: 0,
+          maxEvaluations: wrongType,
+        })
+      ).toThrow(TypeError);
+    }
+  });
+});

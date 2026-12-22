@@ -16,6 +16,7 @@
 
 import { Tensor } from '../Tensor.js';
 import { Index } from '../named-index.js';
+import { allocTypedArray } from '../dtype-core.js';
 
 /** Defines the start, stop, and step of a slice along one axis. */
 export interface SliceRange {
@@ -81,7 +82,7 @@ export function slice(t: Tensor, ranges: (SliceRange | null)[]): Tensor {
   const outSize = outShape.reduce((a, b) => a * b, 1);
 
   if (outSize === 0) {
-    return new Tensor(outShape, new Float64Array(0));
+    return new Tensor(outShape, allocTypedArray(t.dtype, 0), undefined, { dtype: t.dtype });
   }
 
   let offset = t.offset;
@@ -102,5 +103,9 @@ export function slice(t: Tensor, ranges: (SliceRange | null)[]): Tensor {
     });
   }
 
-  return new Tensor(outShape, t.buffer, outLabels, { offset, strides: outStrides });
+  return new Tensor(outShape, t.rawBuffer, outLabels, {
+    offset,
+    strides: outStrides,
+    dtype: t.dtype,
+  });
 }

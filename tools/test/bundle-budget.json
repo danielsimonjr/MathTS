@@ -4,7 +4,7 @@
     "statistics/dist/native.js": 70656,
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
-    "core/dist/index.js": 335872,
+    "core/dist/index.js": 352256,
     "core/dist/special.js": 49152,
     "core/dist/internal.js": 344064,
     "core/dist/factory-substrate.js": 294912,
@@ -15,7 +15,7 @@
     "matrix/dist/internal.js": 417792,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
-    "tensor/dist/index.js": 90112,
+    "tensor/dist/index.js": 155648,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
@@ -34,7 +34,7 @@
     "parser/package.json": 2560,
     "units/dist/index.js": 1024,
     "units/package.json": 2304,
-    "numbers/dist/index.js": 512,
+    "numbers/dist/index.js": 768,
     "numbers/dist/internal.js": 11520,
     "numbers/package.json": 2304,
     "ast/dist/index.js": 512,
@@ -49,8 +49,8 @@
     "trigonometry/dist/index.js": 256,
     "trigonometry/dist/internal.js": 21504,
     "trigonometry/package.json": 2304,
-    "statistics/dist/index.js": 5120,
-    "statistics/dist/analysis.js": 303104,
+    "statistics/dist/index.js": 5632,
+    "statistics/dist/analysis.js": 335872,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
     "signal/dist/index.js": 768,
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2621440
+      "maxBytes": 2686976
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2621440
+      "maxBytes": 2686976
     }
   ]
 }

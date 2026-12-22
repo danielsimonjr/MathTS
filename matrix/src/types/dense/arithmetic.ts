@@ -1,6 +1,7 @@
 import type { Matrix } from '../Matrix.js';
 import { contiguousDenseData } from './storage.js';
 import { gemmF64 } from './gemm-f64.js';
+import { tryDenseMultiply } from './multiply-hook.js';
 
 /**
  * Contiguous row-major view of a matrix's data. Using the flat Float64Array
@@ -91,6 +92,8 @@ export function multiply(a: Matrix<number>, b: Matrix<number>): Float64Array {
   const n = a.rows;
   const p = a.cols;
   const m = b.cols;
+  const accelerated = tryDenseMultiply(a, b, n * p * m);
+  if (accelerated !== null) return accelerated;
   const ad = flat(a);
   const bd = flat(b);
   return gemmF64(ad, bd, n, p, m);

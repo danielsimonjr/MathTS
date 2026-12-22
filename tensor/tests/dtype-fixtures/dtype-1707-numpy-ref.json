@@ -1,0 +1,1327 @@
+{
+  "numpy": "2.5.5",
+  "dtypes": [
+    "bool",
+    "int8",
+    "int16",
+    "int32",
+    "int64",
+    "uint8",
+    "uint16",
+    "uint32",
+    "uint64",
+    "float16",
+    "float32",
+    "float64",
+    "complex64",
+    "complex128"
+  ],
+  "dtypeMeta": {
+    "bool": {
+      "itemsize": 1,
+      "kind": "b",
+      "bits": 8
+    },
+    "int8": {
+      "itemsize": 1,
+      "kind": "i",
+      "bits": 8
+    },
+    "int16": {
+      "itemsize": 2,
+      "kind": "i",
+      "bits": 16
+    },
+    "int32": {
+      "itemsize": 4,
+      "kind": "i",
+      "bits": 32
+    },
+    "int64": {
+      "itemsize": 8,
+      "kind": "i",
+      "bits": 64
+    },
+    "uint8": {
+      "itemsize": 1,
+      "kind": "u",
+      "bits": 8
+    },
+    "uint16": {
+      "itemsize": 2,
+      "kind": "u",
+      "bits": 16
+    },
+    "uint32": {
+      "itemsize": 4,
+      "kind": "u",
+      "bits": 32
+    },
+    "uint64": {
+      "itemsize": 8,
+      "kind": "u",
+      "bits": 64
+    },
+    "float16": {
+      "itemsize": 2,
+      "kind": "f",
+      "bits": 16
+    },
+    "float32": {
+      "itemsize": 4,
+      "kind": "f",
+      "bits": 32
+    },
+    "float64": {
+      "itemsize": 8,
+      "kind": "f",
+      "bits": 64
+    },
+    "complex64": {
+      "itemsize": 8,
+      "kind": "c",
+      "bits": 64
+    },
+    "complex128": {
+      "itemsize": 16,
+      "kind": "c",
+      "bits": 128
+    }
+  },
+  "finfo": {
+    "float16": {
+      "dtype": "float16",
+      "bits": 16,
+      "eps": 0.0009765625,
+      "epsneg": 0.00048828125,
+      "max": 65504.0,
+      "min": -65504.0,
+      "tiny": 6.103515625e-5,
+      "smallestNormal": 6.103515625e-5,
+      "smallestSubnormal": 5.960464477539063e-8,
+      "maxexp": 16,
+      "minexp": -14,
+      "machep": -10,
+      "negep": -11,
+      "nexp": 5,
+      "nmant": 10,
+      "precision": 3,
+      "resolution": 0.0010004043579101562
+    },
+    "float32": {
+      "dtype": "float32",
+      "bits": 32,
+      "eps": 1.1920928955078125e-7,
+      "epsneg": 5.960464477539063e-8,
+      "max": 3.4028234663852886e38,
+      "min": -3.4028234663852886e38,
+      "tiny": 1.1754943508222875e-38,
+      "smallestNormal": 1.1754943508222875e-38,
+      "smallestSubnormal": 1.401298464324817e-45,
+      "maxexp": 128,
+      "minexp": -126,
+      "machep": -23,
+      "negep": -24,
+      "nexp": 8,
+      "nmant": 23,
+      "precision": 6,
+      "resolution": 9.999999974752427e-7
+    },
+    "float64": {
+      "dtype": "float64",
+      "bits": 64,
+      "eps": 2.220446049250313e-16,
+      "epsneg": 1.1102230246251565e-16,
+      "max": 1.7976931348623157e308,
+      "min": -1.7976931348623157e308,
+      "tiny": 2.2250738585072014e-308,
+      "smallestNormal": 2.2250738585072014e-308,
+      "smallestSubnormal": 5e-324,
+      "maxexp": 1024,
+      "minexp": -1022,
+      "machep": -52,
+      "negep": -53,
+      "nexp": 11,
+      "nmant": 52,
+      "precision": 15,
+      "resolution": 1e-15
+    },
+    "complex64": {
+      "dtype": "float32",
+      "bits": 32,
+      "eps": 1.1920928955078125e-7,
+      "epsneg": 5.960464477539063e-8,
+      "max": 3.4028234663852886e38,
+      "min": -3.4028234663852886e38,
+      "tiny": 1.1754943508222875e-38,
+      "smallestNormal": 1.1754943508222875e-38,
+      "smallestSubnormal": 1.401298464324817e-45,
+      "maxexp": 128,
+      "minexp": -126,
+      "machep": -23,
+      "negep": -24,
+      "nexp": 8,
+      "nmant": 23,
+      "precision": 6,
+      "resolution": 9.999999974752427e-7
+    },
+    "complex128": {
+      "dtype": "float64",
+      "bits": 64,
+      "eps": 2.220446049250313e-16,
+      "epsneg": 1.1102230246251565e-16,
+      "max": 1.7976931348623157e308,
+      "min": -1.7976931348623157e308,
+      "tiny": 2.2250738585072014e-308,
+      "smallestNormal": 2.2250738585072014e-308,
+      "smallestSubnormal": 5e-324,
+      "maxexp": 1024,
+      "minexp": -1022,
+      "machep": -52,
+      "negep": -53,
+      "nexp": 11,
+      "nmant": 52,
+      "precision": 15,
+      "resolution": 1e-15
+    }
+  },
+  "iinfo": {
+    "int8": {
+      "dtype": "int8",
+      "bits": 8,
+      "min": "-128",
+      "max": "127",
+      "kind": "i"
+    },
+    "int16": {
+      "dtype": "int16",
+      "bits": 16,
+      "min": "-32768",
+      "max": "32767",
+      "kind": "i"
+    },
+    "int32": {
+      "dtype": "int32",
+      "bits": 32,
+      "min": "-2147483648",
+      "max": "2147483647",
+      "kind": "i"
+    },
+    "int64": {
+      "dtype": "int64",
+      "bits": 64,
+      "min": "-9223372036854775808",
+      "max": "9223372036854775807",
+      "kind": "i"
+    },
+    "uint8": {
+      "dtype": "uint8",
+      "bits": 8,
+      "min": "0",
+      "max": "255",
+      "kind": "u"
+    },
+    "uint16": {
+      "dtype": "uint16",
+      "bits": 16,
+      "min": "0",
+      "max": "65535",
+      "kind": "u"
+    },
+    "uint32": {
+      "dtype": "uint32",
+      "bits": 32,
+      "min": "0",
+      "max": "4294967295",
+      "kind": "u"
+    },
+    "uint64": {
+      "dtype": "uint64",
+      "bits": 64,
+      "min": "0",
+      "max": "18446744073709551615",
+      "kind": "u"
+    },
+    "intp": {
+      "dtype": "int64",
+      "bits": 64,
+      "min": "-9223372036854775808",
+      "max": "9223372036854775807",
+      "kind": "i"
+    },
+    "uintp": {
+      "dtype": "uint64",
+      "bits": 64,
+      "min": "0",
+      "max": "18446744073709551615",
+      "kind": "u"
+    }
+  },
+  "promoteTypes": {
+    "bool": {
+      "bool": "bool",
+      "int8": "int8",
+      "int16": "int16",
+      "int32": "int32",
+      "int64": "int64",
+      "uint8": "uint8",
+      "uint16": "uint16",
+      "uint32": "uint32",
+      "uint64": "uint64",
+      "float16": "float16",
+      "float32": "float32",
+      "float64": "float64",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "int8": {
+      "bool": "int8",
+      "int8": "int8",
+      "int16": "int16",
+      "int32": "int32",
+      "int64": "int64",
+      "uint8": "int16",
+      "uint16": "int32",
+      "uint32": "int64",
+      "uint64": "float64",
+      "float16": "float16",
+      "float32": "float32",
+      "float64": "float64",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "int16": {
+      "bool": "int16",
+      "int8": "int16",
+      "int16": "int16",
+      "int32": "int32",
+      "int64": "int64",
+      "uint8": "int16",
+      "uint16": "int32",
+      "uint32": "int64",
+      "uint64": "float64",
+      "float16": "float32",
+      "float32": "float32",
+      "float64": "float64",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "int32": {
+      "bool": "int32",
+      "int8": "int32",
+      "int16": "int32",
+      "int32": "int32",
+      "int64": "int64",
+      "uint8": "int32",
+      "uint16": "int32",
+      "uint32": "int64",
+      "uint64": "float64",
+      "float16": "float64",
+      "float32": "float64",
+      "float64": "float64",
+      "complex64": "complex128",
+      "complex128": "complex128"
+    },
+    "int64": {
+      "bool": "int64",
+      "int8": "int64",
+      "int16": "int64",
+      "int32": "int64",
+      "int64": "int64",
+      "uint8": "int64",
+      "uint16": "int64",
+      "uint32": "int64",
+      "uint64": "float64",
+      "float16": "float64",
+      "float32": "float64",
+      "float64": "float64",
+      "complex64": "complex128",
+      "complex128": "complex128"
+    },
+    "uint8": {
+      "bool": "uint8",
+      "int8": "int16",
+      "int16": "int16",
+      "int32": "int32",
+      "int64": "int64",
+      "uint8": "uint8",
+      "uint16": "uint16",
+      "uint32": "uint32",
+      "uint64": "uint64",
+      "float16": "float16",
+      "float32": "float32",
+      "float64": "float64",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "uint16": {
+      "bool": "uint16",
+      "int8": "int32",
+      "int16": "int32",
+      "int32": "int32",
+      "int64": "int64",
+      "uint8": "uint16",
+      "uint16": "uint16",
+      "uint32": "uint32",
+      "uint64": "uint64",
+      "float16": "float32",
+      "float32": "float32",
+      "float64": "float64",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "uint32": {
+      "bool": "uint32",
+      "int8": "int64",
+      "int16": "int64",
+      "int32": "int64",
+      "int64": "int64",
+      "uint8": "uint32",
+      "uint16": "uint32",
+      "uint32": "uint32",
+      "uint64": "uint64",
+      "float16": "float64",
+      "float32": "float64",
+      "float64": "float64",
+      "complex64": "complex128",
+      "complex128": "complex128"
+    },
+    "uint64": {
+      "bool": "uint64",
+      "int8": "float64",
+      "int16": "float64",
+      "int32": "float64",
+      "int64": "float64",
+      "uint8": "uint64",
+      "uint16": "uint64",
+      "uint32": "uint64",
+      "uint64": "uint64",
+      "float16": "float64",
+      "float32": "float64",
+      "float64": "float64",
+      "complex64": "complex128",
+      "complex128": "complex128"
+    },
+    "float16": {
+      "bool": "float16",
+      "int8": "float16",
+      "int16": "float32",
+      "int32": "float64",
+      "int64": "float64",
+      "uint8": "float16",
+      "uint16": "float32",
+      "uint32": "float64",
+      "uint64": "float64",
+      "float16": "float16",
+      "float32": "float32",
+      "float64": "float64",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "float32": {
+      "bool": "float32",
+      "int8": "float32",
+      "int16": "float32",
+      "int32": "float64",
+      "int64": "float64",
+      "uint8": "float32",
+      "uint16": "float32",
+      "uint32": "float64",
+      "uint64": "float64",
+      "float16": "float32",
+      "float32": "float32",
+      "float64": "float64",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "float64": {
+      "bool": "float64",
+      "int8": "float64",
+      "int16": "float64",
+      "int32": "float64",
+      "int64": "float64",
+      "uint8": "float64",
+      "uint16": "float64",
+      "uint32": "float64",
+      "uint64": "float64",
+      "float16": "float64",
+      "float32": "float64",
+      "float64": "float64",
+      "complex64": "complex128",
+      "complex128": "complex128"
+    },
+    "complex64": {
+      "bool": "complex64",
+      "int8": "complex64",
+      "int16": "complex64",
+      "int32": "complex128",
+      "int64": "complex128",
+      "uint8": "complex64",
+      "uint16": "complex64",
+      "uint32": "complex128",
+      "uint64": "complex128",
+      "float16": "complex64",
+      "float32": "complex64",
+      "float64": "complex128",
+      "complex64": "complex64",
+      "complex128": "complex128"
+    },
+    "complex128": {
+      "bool": "complex128",
+      "int8": "complex128",
+      "int16": "complex128",
+      "int32": "complex128",
+      "int64": "complex128",
+      "uint8": "complex128",
+      "uint16": "complex128",
+      "uint32": "complex128",
+      "uint64": "complex128",
+      "float16": "complex128",
+      "float32": "complex128",
+      "float64": "complex128",
+      "complex64": "complex128",
+      "complex128": "complex128"
+    }
+  },
+  "canCastSafe": {
+    "bool": {
+      "bool": true,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": true,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "int8": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "int16": {
+      "bool": false,
+      "int8": false,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "int32": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": false,
+      "float64": true,
+      "complex64": false,
+      "complex128": true
+    },
+    "int64": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": false,
+      "float64": true,
+      "complex64": false,
+      "complex128": true
+    },
+    "uint8": {
+      "bool": false,
+      "int8": false,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": true,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "uint16": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": false,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "uint32": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": true,
+      "uint64": true,
+      "float16": false,
+      "float32": false,
+      "float64": true,
+      "complex64": false,
+      "complex128": true
+    },
+    "uint64": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": true,
+      "float16": false,
+      "float32": false,
+      "float64": true,
+      "complex64": false,
+      "complex128": true
+    },
+    "float16": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "float32": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "float64": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": false,
+      "float64": true,
+      "complex64": false,
+      "complex128": true
+    },
+    "complex64": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": false,
+      "float64": false,
+      "complex64": true,
+      "complex128": true
+    },
+    "complex128": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": false,
+      "float64": false,
+      "complex64": false,
+      "complex128": true
+    }
+  },
+  "canCastSameKind": {
+    "bool": {
+      "bool": true,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": true,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "int8": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "int16": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "int32": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "int64": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "uint8": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": true,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "uint16": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": true,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "uint32": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": true,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "uint64": {
+      "bool": false,
+      "int8": true,
+      "int16": true,
+      "int32": true,
+      "int64": true,
+      "uint8": true,
+      "uint16": true,
+      "uint32": true,
+      "uint64": true,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "float16": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "float32": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "float64": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": true,
+      "float32": true,
+      "float64": true,
+      "complex64": true,
+      "complex128": true
+    },
+    "complex64": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": false,
+      "float64": false,
+      "complex64": true,
+      "complex128": true
+    },
+    "complex128": {
+      "bool": false,
+      "int8": false,
+      "int16": false,
+      "int32": false,
+      "int64": false,
+      "uint8": false,
+      "uint16": false,
+      "uint32": false,
+      "uint64": false,
+      "float16": false,
+      "float32": false,
+      "float64": false,
+      "complex64": true,
+      "complex128": true
+    }
+  },
+  "resultTypeTriples": [
+    {
+      "inputs": ["int8", "uint8", "float16"],
+      "result": "float16"
+    },
+    {
+      "inputs": ["bool", "int8", "uint8"],
+      "result": "int16"
+    },
+    {
+      "inputs": ["int16", "uint16", "float16"],
+      "result": "float32"
+    },
+    {
+      "inputs": ["int16", "uint16", "float32"],
+      "result": "float32"
+    },
+    {
+      "inputs": ["int32", "float32", "complex64"],
+      "result": "complex128"
+    },
+    {
+      "inputs": ["int8", "uint8", "complex64"],
+      "result": "complex64"
+    },
+    {
+      "inputs": ["uint32", "int32", "float32"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["uint64", "int64", "float16"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["float16", "float32", "complex64"],
+      "result": "complex64"
+    },
+    {
+      "inputs": ["float64", "complex64", "int8"],
+      "result": "complex128"
+    },
+    {
+      "inputs": ["bool", "bool", "bool"],
+      "result": "bool"
+    }
+  ],
+  "commonTypeSingle": {
+    "int8": "float64",
+    "int16": "float64",
+    "int32": "float64",
+    "int64": "float64",
+    "uint8": "float64",
+    "uint16": "float64",
+    "uint32": "float64",
+    "uint64": "float64",
+    "float16": "float16",
+    "float32": "float32",
+    "float64": "float64",
+    "complex64": "complex64",
+    "complex128": "complex128"
+  },
+  "commonTypePairs": [
+    {
+      "inputs": ["float16", "float32"],
+      "result": "float32"
+    },
+    {
+      "inputs": ["float16", "float64"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["float32", "float64"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["int32", "float32"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["int32", "float16"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["int8", "float16"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["int8", "complex64"],
+      "result": "complex128"
+    },
+    {
+      "inputs": ["int32", "complex64"],
+      "result": "complex128"
+    },
+    {
+      "inputs": ["float16", "complex64"],
+      "result": "complex64"
+    },
+    {
+      "inputs": ["float32", "complex64"],
+      "result": "complex64"
+    },
+    {
+      "inputs": ["float64", "complex64"],
+      "result": "complex128"
+    },
+    {
+      "inputs": ["float32", "complex128"],
+      "result": "complex128"
+    },
+    {
+      "inputs": ["int64", "int32"],
+      "result": "float64"
+    },
+    {
+      "inputs": ["uint8", "uint16"],
+      "result": "float64"
+    }
+  ],
+  "float16": [
+    {
+      "in": 0.0,
+      "bits": 0,
+      "out": 0.0
+    },
+    {
+      "in": "-0",
+      "bits": 32768,
+      "out": "-0"
+    },
+    {
+      "in": 1.0,
+      "bits": 15360,
+      "out": 1.0
+    },
+    {
+      "in": -1.0,
+      "bits": 48128,
+      "out": -1.0
+    },
+    {
+      "in": 0.5,
+      "bits": 14336,
+      "out": 0.5
+    },
+    {
+      "in": 1.5,
+      "bits": 15872,
+      "out": 1.5
+    },
+    {
+      "in": 3.141592653589793,
+      "bits": 16968,
+      "out": 3.140625
+    },
+    {
+      "in": 65504.0,
+      "bits": 31743,
+      "out": 65504.0
+    },
+    {
+      "in": 65519.0,
+      "bits": 31743,
+      "out": 65504.0
+    },
+    {
+      "in": 65520.0,
+      "bits": 31744,
+      "out": "Infinity"
+    },
+    {
+      "in": -65520.0,
+      "bits": 64512,
+      "out": "-Infinity"
+    },
+    {
+      "in": 10000000000.0,
+      "bits": 31744,
+      "out": "Infinity"
+    },
+    {
+      "in": 6.103515625e-5,
+      "bits": 1024,
+      "out": 6.103515625e-5
+    },
+    {
+      "in": 6.097555160522461e-5,
+      "bits": 1023,
+      "out": 6.097555160522461e-5
+    },
+    {
+      "in": 5.960464477539063e-8,
+      "bits": 1,
+      "out": 5.960464477539063e-8
+    },
+    {
+      "in": 2.9802322387695312e-8,
+      "bits": 0,
+      "out": 0.0
+    },
+    {
+      "in": 3e-8,
+      "bits": 1,
+      "out": 5.960464477539063e-8
+    },
+    {
+      "in": 1e-10,
+      "bits": 0,
+      "out": 0.0
+    },
+    {
+      "in": -1e-10,
+      "bits": 32768,
+      "out": "-0"
+    },
+    {
+      "in": "Infinity",
+      "bits": 31744,
+      "out": "Infinity"
+    },
+    {
+      "in": "-Infinity",
+      "bits": 64512,
+      "out": "-Infinity"
+    },
+    {
+      "in": "NaN",
+      "bits": 32256,
+      "out": "NaN"
+    }
+  ],
+  "spacingFloat64": [
+    {
+      "x": 0.0,
+      "eps": 5e-324
+    },
+    {
+      "x": 5e-324,
+      "eps": 5e-324
+    },
+    {
+      "x": 2.2250738585072014e-308,
+      "eps": 5e-324
+    },
+    {
+      "x": 1e-309,
+      "eps": 5e-324
+    },
+    {
+      "x": 0.5,
+      "eps": 1.1102230246251565e-16
+    },
+    {
+      "x": 1.0,
+      "eps": 2.220446049250313e-16
+    },
+    {
+      "x": 2.0,
+      "eps": 4.440892098500626e-16
+    },
+    {
+      "x": 3.0,
+      "eps": 4.440892098500626e-16
+    },
+    {
+      "x": 10.0,
+      "eps": 1.7763568394002505e-15
+    },
+    {
+      "x": 10000000000.0,
+      "eps": 1.9073486328125e-6
+    },
+    {
+      "x": 1e-100,
+      "eps": 1.2689709186578246e-116
+    },
+    {
+      "x": 1e100,
+      "eps": 1.942668892225729e84
+    }
+  ],
+  "spacingFloat32": [
+    {
+      "x": 0.0,
+      "eps": 1.401298464324817e-45
+    },
+    {
+      "x": 1.401298464324817e-45,
+      "eps": 1.401298464324817e-45
+    },
+    {
+      "x": 1.1754943508222875e-38,
+      "eps": 1.401298464324817e-45
+    },
+    {
+      "x": 0.5,
+      "eps": 5.960464477539063e-8
+    },
+    {
+      "x": 1.0,
+      "eps": 1.1920928955078125e-7
+    },
+    {
+      "x": 2.0,
+      "eps": 2.384185791015625e-7
+    },
+    {
+      "x": 10.0,
+      "eps": 9.5367431640625e-7
+    },
+    {
+      "x": 10000000000.0,
+      "eps": 1024.0
+    }
+  ],
+  "spacingFloat16": [
+    {
+      "x": 0.0,
+      "eps": 5.960464477539063e-8
+    },
+    {
+      "x": 5.960464477539063e-8,
+      "eps": 5.960464477539063e-8
+    },
+    {
+      "x": 6.103515625e-5,
+      "eps": 5.960464477539063e-8
+    },
+    {
+      "x": 0.5,
+      "eps": 0.00048828125
+    },
+    {
+      "x": 1.0,
+      "eps": 0.0009765625
+    },
+    {
+      "x": 2.0,
+      "eps": 0.001953125
+    },
+    {
+      "x": 10.0,
+      "eps": 0.0078125
+    }
+  ],
+  "astypeWrap": {
+    "int32_to_int8": {
+      "in": [127, 128, -128, -129, 256, -256, 300],
+      "out": [127, -128, -128, 127, 0, 0, 44]
+    },
+    "int32_to_uint8": {
+      "in": [0, 255, 256, -1, -256, 300],
+      "out": [0, 255, 0, 255, 0, 44]
+    },
+    "int64_to_uint64": {
+      "in": ["-1", "0", "1", "-9223372036854775808"],
+      "out": ["18446744073709551615", "0", "1", "9223372036854775808"]
+    },
+    "uint64_to_int64": {
+      "in": ["0", "9223372036854775807", "9223372036854775808", "18446744073709551615"],
+      "out": ["0", "9223372036854775807", "-9223372036854775808", "-1"]
+    },
+    "float64_to_int32": {
+      "in": [1.9, -1.9, 0.0, -0.0, 2147483647.0, -2147483648.0],
+      "out": [1, -1, 0, 0, 2147483647, -2147483648]
+    }
+  },
+  "typecast": {
+    "f32_to_u32": {
+      "in": [1.0, -2.0, 0.0],
+      "out": [1065353216, 3221225472, 0]
+    },
+    "u16_to_u8": {
+      "in": [258, 772],
+      "out": [2, 1, 4, 3]
+    },
+    "u8_to_u16": {
+      "in": [2, 1, 4, 3],
+      "out": [258, 772]
+    },
+    "f64_to_u32": {
+      "in": [1.0, -2.5],
+      "out": [0, 1072693248, 0, 3221487616]
+    },
+    "f16_to_u16": {
+      "in": [1.0, -2.0, 0.5],
+      "out": [15360, 49152, 14336]
+    }
+  }
+}
