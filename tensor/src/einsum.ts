@@ -34,6 +34,7 @@ import type {
   TypedOperand,
 } from './kernel-types.js';
 import { broadcastShape } from './broadcasting.js';
+import { couldMeetWasmGemmThreshold, isWasmGemmReady, tryBinaryEinsumGemm } from './einsum-gemm.js';
 
 /**
  * Describes an einsum contraction for `Tensor.einsum`: contracted axis pairs and output (free) axes.
@@ -106,6 +107,68 @@ export interface EinsumPathResult {
   toString(): string;
 }
 
+function isFloat64DenseOperand(operand: DenseOperand): boolean {
+  return !('dtype' in operand) || (operand as { readonly dtype?: string }).dtype === 'float64';
+}
+
+function tryEinsumSpecGemm(
+  spec: EinsumSpec,
+  operands: ReadonlyArray<DenseOperand>,
+  freeSizes: ReadonlyArray<number>,
+  contractSizes: ReadonlyArray<number>,
+  inStrides: ReadonlyArray<ReadonlyArray<number>>,
+  sizeOf: (shape: ReadonlyArray<number>) => number
+): Float64Array | null {
+  const opA = operands[0]!;
+  const opB = operands[1]!;
+  if (
+    !isWasmGemmReady() ||
+    !isFloat64DenseOperand(opA) ||
+    !isFloat64DenseOperand(opB) ||
+    !couldMeetWasmGemmThreshold(sizeOf(opA.shape), sizeOf(opB.shape), sizeOf(freeSizes))
+  ) {
+    return null;
+  }
+
+  const nFree = freeSizes.length;
+  const nCon = contractSizes.length;
+  const labelsA = new Array<number>(opA.shape.length);
+  const labelsB = new Array<number>(opB.shape.length);
+  const outputLabels = new Array<number>(nFree);
+  const labelDims = new Array<number>(nFree + nCon);
+
+  for (let v = 0; v < nFree; v++) {
+    const fa = spec.free[v]!;
+    outputLabels[v] = v;
+    labelDims[v] = freeSizes[v]!;
+    if (fa.operand === 0) labelsA[fa.axis] = v;
+    else labelsB[fa.axis] = v;
+  }
+
+  for (let c = 0; c < nCon; c++) {
+    const [[oa, axa], [ob, axb]] = spec.contractions[c]!.pair;
+    if (oa === ob) return null;
+    const id = nFree + c;
+    labelDims[id] = contractSizes[c]!;
+    if (oa === 0) {
+      labelsA[axa] = id;
+      labelsB[axb] = id;
+    } else {
+      labelsA[axb] = id;
+      labelsB[axa] = id;
+    }
+  }
+
+  return tryBinaryEinsumGemm(
+    { shape: opA.shape, offset: 0, strides: inStrides[0]!, buffer: opA.data },
+    { shape: opB.shape, offset: 0, strides: inStrides[1]!, buffer: opB.data },
+    labelsA,
+    labelsB,
+    outputLabels,
+    labelDims
+  );
+}
+
 /** Evaluate a structured {@link EinsumSpec} contraction over dense float64 operands. */
 export function einsumSpecKernel<T>(
   Tensor: KernelConstructor<T>,
@@ -151,7 +214,6 @@ export function einsumSpecKernel<T>(
     }
     return sa;
   });
-  const out = new Float64Array(Tensor.sizeOf(freeSizes));
   for (let o = 0; o < nOps; o++) {
     if (operands[o]!.shape.length === 0) continue;
     const covered = new Set<number>();
@@ -167,6 +229,22 @@ export function einsumSpecKernel<T>(
       throw new Error(`Tensor.einsum: operand ${o} has axes not referenced by the spec`);
     }
   }
+
+  if (nOps === 2 && spec.contractions.length > 0 && spec.free.length > 0) {
+    const gemmOut = tryEinsumSpecGemm(
+      spec,
+      operands,
+      freeSizes,
+      contractSizes,
+      inStrides,
+      Tensor.sizeOf
+    );
+    if (gemmOut !== null) {
+      return new Tensor(freeSizes, gemmOut);
+    }
+  }
+
+  const out = new Float64Array(Tensor.sizeOf(freeSizes));
 
   const nFree = freeSizes.length;
   const nCon = contractSizes.length;
@@ -494,6 +572,40 @@ function executeDirectContraction<T extends TypedOperand>(
   const outDtype = promoteManyDtypes(operands.map((o) => o.dtype));
   const outShape = outputLabels.map((id) => labelDims[id]!);
   const outSize = TensorCtor.sizeOf(outShape);
+
+  if (
+    nOps === 2 &&
+    outSize > 0 &&
+    outDtype === 'float64' &&
+    operands[0]!.dtype === 'float64' &&
+    operands[1]!.dtype === 'float64' &&
+    isWasmGemmReady() &&
+    couldMeetWasmGemmThreshold(operands[0]!.size, operands[1]!.size, outSize)
+  ) {
+    const opA = operands[0]!;
+    const opB = operands[1]!;
+    const gemmOut = tryBinaryEinsumGemm(
+      {
+        shape: opA.shape,
+        offset: opA.offset,
+        strides: opA.strides,
+        buffer: opA.rawBuffer as Float64Array,
+      },
+      {
+        shape: opB.shape,
+        offset: opB.offset,
+        strides: opB.strides,
+        buffer: opB.rawBuffer as Float64Array,
+      },
+      inputLabels[0]!,
+      inputLabels[1]!,
+      outputLabels,
+      labelDims
+    );
+    if (gemmOut !== null) {
+      return new TensorCtor(outShape, gemmOut, undefined, { dtype: 'float64' });
+    }
+  }
 
   // Collect contracted (summed) labels: all labels appearing in inputs that are not in outputLabels.
   const outLabelSet = new Set<number>(outputLabels);
