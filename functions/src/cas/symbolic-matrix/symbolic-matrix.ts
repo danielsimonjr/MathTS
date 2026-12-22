@@ -13,6 +13,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import {
   eig as matrixEig,
   lu as matrixLu,
@@ -137,7 +138,7 @@ function assertSquareSym(rows: string[][], fnName: string): number {
   const n = rows.length;
   if (n === 0) return 0;
   if (rows[0].length !== n) {
-    throw new RangeError(`${fnName}: matrix must be square (got ${n}x${rows[0].length})`);
+    throw notSquareError(`${fnName}: matrix must be square (got ${n}x${rows[0].length})`);
   }
   return n;
 }
@@ -721,7 +722,7 @@ export function adjoint(
   const n = numRows.length;
   if (n === 0) return [];
   if (numRows[0].length !== n) {
-    throw new RangeError(`adjoint: matrix must be square (got ${n}x${numRows[0].length})`);
+    throw notSquareError(`adjoint: matrix must be square (got ${n}x${numRows[0].length})`);
   }
   if (n === 1) return [[1]];
   const out: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));

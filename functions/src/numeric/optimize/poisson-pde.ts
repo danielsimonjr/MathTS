@@ -6,6 +6,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { assertFiniteScalar, assertKnownOptions } from './validation.js';
 
 function assertSquareGrid(fnName: string, M: unknown, label: string): number[][] {
@@ -17,7 +18,7 @@ function assertSquareGrid(fnName: string, M: unknown, label: string): number[][]
   for (let i = 0; i < n; i++) {
     const row = M[i];
     if (!Array.isArray(row) || row.length !== n) {
-      throw new RangeError(`${fnName}: ${label} must be a square ${n} x ${n} matrix`);
+      throw notSquareError(`${fnName}: ${label} must be a square ${n} x ${n} matrix`);
     }
     const copy = new Array<number>(n);
     for (let j = 0; j < n; j++) {

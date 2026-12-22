@@ -6,6 +6,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import type {
   BodeResult,
   ControlComplexInput,
@@ -1038,7 +1039,7 @@ export class StateSpaceModel implements StateSpace {
     let fbSs: StateSpaceModel;
     if (other === undefined) {
       if (this.inputs !== this.outputs) {
-        throw new RangeError(
+        throw notSquareError(
           `feedback: unity feedback requires a square system (got ${this.outputs}x${this.inputs})`
         );
       }
@@ -1051,7 +1052,7 @@ export class StateSpaceModel implements StateSpace {
         throw new RangeError(`feedback: gain must be finite, got ${other}`);
       }
       if (this.inputs !== this.outputs) {
-        throw new RangeError(
+        throw notSquareError(
           `feedback: scalar feedback requires a square system (got ${this.outputs}x${this.inputs})`
         );
       }

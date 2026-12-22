@@ -10,7 +10,7 @@
  */
 
 import { isComplex } from '@danielsimonjr/mathts-core';
-import { complexDivideParts } from '@danielsimonjr/mathts-core/internal';
+import { complexDivideParts, notSquareError } from '@danielsimonjr/mathts-core/internal';
 import {
   DenseMatrix,
   eig,
@@ -251,7 +251,7 @@ export function assertSquareMat(A: readonly (readonly number[])[], name: string)
   const n = A.length;
   for (let i = 0; i < n; i++) {
     if (A[i].length !== n) {
-      throw new RangeError(`${name}: matrix must be square (got ${n}x${A[i].length})`);
+      throw notSquareError(`${name}: matrix must be square (got ${n}x${A[i].length})`);
     }
   }
   return n;

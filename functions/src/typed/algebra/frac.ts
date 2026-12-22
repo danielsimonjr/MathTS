@@ -7,12 +7,6 @@
  */
 
 import { BigNumber, Fraction, mathTyped } from '@danielsimonjr/mathts-core';
-import {
-  isDenseMatrix,
-  isSparseMatrix,
-  type DenseMatrix,
-  type SparseMatrix,
-} from '@danielsimonjr/mathts-matrix';
 import { inferIsInteger } from './assumptions-store.js';
 import { bigRat, extractExactRat, formatBigRat, tryParseExpr } from './expr-ast.js';
 
@@ -87,13 +81,9 @@ export const frac = mathTyped('frac', {
     }
     return out;
   },
-  Matrix: (m: DenseMatrix | SparseMatrix): DenseMatrix | SparseMatrix => {
-    if (isDenseMatrix(m)) {
-      return m.map((v: number) => fracNumber(v));
-    }
-    if (isSparseMatrix(m)) {
-      return m.map((v: number) => fracNumber(v));
-    }
-    throw new TypeError('frac: expected a Matrix');
-  },
+  Matrix: mathTyped.referToSelf(
+    (self) =>
+      (m: { map(fn: (v: unknown) => unknown): unknown }): unknown =>
+        m.map((v: unknown) => (typeof v === 'number' ? fracNumber(v) : self(v)))
+  ),
 });

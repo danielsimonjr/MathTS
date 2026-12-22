@@ -4,6 +4,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
@@ -241,7 +242,7 @@ export function extractSquareAdjacency(
       throw new TypeError(`${fn}: adjacency matrix row ${i} must be an array`);
     }
     if (row.length !== n) {
-      throw new RangeError(
+      throw notSquareError(
         `${fn}: adjacency matrix must be square (row ${i} has length ${row.length}, expected ${n})`
       );
     }
