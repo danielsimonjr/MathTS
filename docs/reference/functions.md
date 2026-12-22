@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1933** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1956** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1933 exports).
+> `@danielsimonjr/mathts-functions` (1956 exports).
 
 ### Functions by category
 
@@ -4689,21 +4689,38 @@ await terminatePool();
 `typeOf` (factories)
 `validateClosureSource` (typed)
 
-**Expression Evaluation** (41):
+**Expression Evaluation** (64):
 `addNode` (scalar)
 `compileExpr` (support)
 `compileScalar` (scalar)
 `compileScalarGradient` (scalar)
 `crossoverSubtrees` (scalar)
 `deleteNode` (scalar)
+`dwdMarginLoss` (scalar)
+`epsilonInsLoss` (scalar)
 `evaluate` (support)
 `evaluateScalar` (scalar)
+`expLoss` (scalar)
 `fitScalarParameters` (scalar)
 `frontToJson` (support)
 `frontToLatexTable` (support)
+`hingeLoss` (scalar)
+`huberLoss` (scalar)
 `identityMutation` (scalar)
 `inferScalarDimension` (scalar)
 `insertNode` (scalar)
+`l1DistLoss` (scalar)
+`l1EpsilonInsLoss` (scalar)
+`l1HingeLoss` (scalar)
+`l2DistLoss` (scalar)
+`l2EpsilonInsLoss` (scalar)
+`l2HingeLoss` (scalar)
+`l2MarginLoss` (scalar)
+`logCoshLoss` (scalar)
+`logitDistLoss` (scalar)
+`logitMarginLoss` (scalar)
+`lpDistLoss` (scalar)
+`modifiedHuberLoss` (scalar)
 `mutateConstant` (scalar)
 `mutateFeature` (scalar)
 `mutateOperator` (scalar)
@@ -4714,7 +4731,10 @@ await terminatePool();
 `ParetoFrontError` (scalar)
 `parse` (support)
 `parser` (support)
+`perceptronLoss` (scalar)
+`periodicLoss` (scalar)
 `physicsScope` (support)
+`quantileLoss` (scalar)
 `randomizeTree` (scalar)
 `replacer` (support)
 `reviver` (support)
@@ -4726,11 +4746,14 @@ await terminatePool();
 `scoreFront` (scalar)
 `searchScalars` (scalar)
 `selectFrontModel` (scalar)
+`sigmoidLoss` (scalar)
 `simplifyConstants` (scalar)
 `simplifyScalar` (factories)
+`smoothedL1HingeLoss` (scalar)
 `solveParameterDimensions` (scalar)
 `swapOperands` (scalar)
 `weightedMutation` (scalar)
+`zeroOneLoss` (scalar)
 
 **Parallel Execution Model** (12):
 `enableGpu` (typed)

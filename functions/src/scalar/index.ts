@@ -42,6 +42,10 @@ export type {
   ScalarDimensionFilter,
   ScalarEarlyStopOptions,
   ScalarFitOptions,
+  ScalarLossFunction,
+  ScalarLossFunctionExpression,
+  ScalarObjectiveDataset,
+  ScalarObjectiveExpression,
   ScalarSearchOptions,
   ScalarSearchProblem,
   ScalarSearchResult,
@@ -76,3 +80,40 @@ export type { DualFn, UnitValueAndDerivative } from './grad-forward.js';
 
 export { fitScalarParameters } from './fit-scalar.js';
 export type { FitScalarOptions, FitScalarResult } from './fit-scalar.js';
+
+export {
+  dwdMarginLoss,
+  epsilonInsLoss,
+  expLoss,
+  hingeLoss,
+  huberLoss,
+  l1DistLoss,
+  l1EpsilonInsLoss,
+  l1HingeLoss,
+  l2DistLoss,
+  l2EpsilonInsLoss,
+  l2HingeLoss,
+  l2MarginLoss,
+  logCoshLoss,
+  logitDistLoss,
+  logitMarginLoss,
+  lpDistLoss,
+  modifiedHuberLoss,
+  perceptronLoss,
+  periodicLoss,
+  quantileLoss,
+  sigmoidLoss,
+  smoothedL1HingeLoss,
+  zeroOneLoss,
+} from './scalar-losses.js';
+export type {
+  DistanceScalarLossName,
+  ElementwiseScalarLossFn,
+  MarginScalarLossName,
+  NamedScalarLoss,
+  NamedScalarLossName,
+  ParameterizedScalarLoss,
+  ScalarLossDescriptor,
+  ScalarLossOption,
+  ScalarLossReduction,
+} from './scalar-losses.js';

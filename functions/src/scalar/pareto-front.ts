@@ -1,12 +1,15 @@
 /**
- * Pareto hall of fame, log-loss scores, and model selection.
+ * Pareto hall of fame, log/linear-loss scores, and model selection.
  *
- * `scoreFront` on the log scale walks the array in the order given. It does not sort
- * and it does not drop rows. The first row scores `0`. Each later row with `loss > 0`
- * scores `-Math.log(loss / previousLoss) / (complexity - previousComplexity)`.
- * `loss <= 0` scores `+Infinity`. A zero complexity gap is IEEE division (`NaN` or an
- * infinity); there is no special case. On the linear scale every score is `null`, and a
- * zero loss does not become `+Infinity`. Any other `lossScale` throws `ParetoFrontError`.
+ * `scoreFront` walks the array in the order given. It does not sort and it does
+ * not drop rows. The first row scores `0`. On the `'log'` scale (default), each
+ * later row with `loss > 0` scores `-Math.log(loss / previousLoss) / (complexity - previousComplexity)`,
+ * and `loss <= 0` scores `+Infinity`. On the `'linear'` scale, each later row
+ * scores `-(loss - previousLoss) / (complexity - previousComplexity)` (PySR's
+ * `-dLoss / dComplexity`), which supports negative and zero losses directly
+ * without mapping `loss <= 0` to `+Infinity`. A zero complexity gap is IEEE
+ * division (`NaN` or an infinity); there is no special case. Any other
+ * `lossScale` throws `ParetoFrontError`.
  *
  * `selectFrontModel` defaults to `best` with factor `1.5`. `accuracy` is the minimum
  * loss. `score` is the maximum score. `best` keeps rows with `loss <= 1.5 * min(loss)`
@@ -38,16 +41,19 @@ export interface FrontCandidate<T = unknown> {
 }
 
 /**
- * A {@link FrontCandidate} plus a log-scale score.
- * `null` means the linear loss scale, where no score column is stored.
+ * A {@link FrontCandidate} plus a Pareto complexity-tradeoff score.
+ * `null` is accepted by {@link selectFrontModel} for unscored fronts (falling back to `'accuracy'`).
  * A numeric score may be `+Infinity`, `-Infinity`, or `NaN` (a zero complexity gap).
  *
  * @example
  * ```ts
  * import { paretoFront, scoreFront } from '@danielsimonjr/mathts-functions';
- * const front = paretoFront([{ loss: 0.5, complexity: 1, item: 'A' }]);
+ * const front = paretoFront([
+ *   { loss: 0.5, complexity: 1, item: 'A' },
+ *   { loss: 0.1, complexity: 3, item: 'B' },
+ * ]);
  * scoreFront(front)[0]!.score; // 0 (log scale)
- * scoreFront(front, { lossScale: 'linear' })[0]!.score; // null
+ * scoreFront(front, { lossScale: 'linear' })[1]!.score; // 0.2 (-dLoss / dComplexity)
  * ```
  */
 export interface ScoredCandidate<T = unknown> extends FrontCandidate<T> {
@@ -151,14 +157,17 @@ export function paretoFront<T>(candidates: readonly FrontCandidate<T>[]): FrontC
 }
 
 /**
- * Log-loss scores, in array order. Does not sort and does not drop rows.
+ * Pareto complexity-tradeoff scores, in array order. Does not sort and does not drop rows.
  *
- * `lossScale` defaults to `'log'`. On `'log'`, the first row scores `0`.
- * Each later row scores `-Math.log(loss / previousLoss) / (complexity - previousComplexity)`
- * when `loss > 0`. When `loss <= 0` (zero **or** negative), the score is `+Infinity`.
+ * `lossScale` defaults to `'log'`. The first row always scores `0`.
+ * On `'log'`, each later row scores
+ * `-Math.log(loss / previousLoss) / (complexity - previousComplexity)` when `loss > 0`,
+ * and `+Infinity` when `loss <= 0` (zero **or** negative).
+ * On `'linear'`, each later row scores
+ * `-(loss - previousLoss) / (complexity - previousComplexity)` (PySR's `-dLoss / dComplexity`),
+ * supporting zero and negative losses directly without mapping `loss <= 0` to `+Infinity`.
  * A zero complexity gap is left to IEEE division (`NaN`, `+Infinity`, or `-Infinity`);
- * there is no special case. On `'linear'`, every score is `null` and a zero loss
- * does **not** become `+Infinity`.
+ * there is no special case.
  *
  * Any other `lossScale` throws `ParetoFrontError`
  * (`scoreFront: lossScale must be 'log' or 'linear'`).
@@ -171,7 +180,7 @@ export function paretoFront<T>(candidates: readonly FrontCandidate<T>[]): FrontC
  *   { loss: 0.1, complexity: 3, item: 'D-front' },
  * ]);
  * scoreFront(front)[0]!.score; // 0
- * scoreFront(front, { lossScale: 'linear' })[0]!.score; // null
+ * scoreFront(front, { lossScale: 'linear' })[1]!.score; // 0.2
  * ```
  */
 export function scoreFront<T>(
@@ -181,15 +190,6 @@ export function scoreFront<T>(
   const lossScale = options?.lossScale ?? 'log';
   if (lossScale !== 'log' && lossScale !== 'linear') {
     throw new ParetoFrontError("scoreFront: lossScale must be 'log' or 'linear'");
-  }
-
-  if (lossScale === 'linear') {
-    return front.map((row) => ({
-      loss: row.loss,
-      complexity: row.complexity,
-      item: row.item,
-      score: null,
-    }));
   }
 
   const scored: ScoredCandidate<T>[] = [];
@@ -206,7 +206,9 @@ export function scoreFront<T>(
     }
     const prev = front[i - 1];
     let score: number;
-    if (row.loss > 0) {
+    if (lossScale === 'linear') {
+      score = (prev.loss - row.loss) / (row.complexity - prev.complexity);
+    } else if (row.loss > 0) {
       score = -Math.log(row.loss / prev.loss) / (row.complexity - prev.complexity);
     } else {
       score = Infinity;
@@ -285,8 +287,8 @@ function hasMixedScores<T>(rows: readonly ScoredCandidate<T>[]): boolean {
  * `'accuracy'` is the minimum loss. `'score'` is the maximum score.
  * `'best'` keeps rows with `loss <= bestLossFactor * min(loss)` (`bestLossFactor`
  * defaults to `1.5`) and then takes the maximum score among them.
- * If every `score` is `null`, `'score'` and `'best'` both fall back to `'accuracy'`
- * (as when the score column is absent on the linear scale).
+ * If every `score` is `null` (for example on an unscored front), `'score'` and
+ * `'best'` both fall back to `'accuracy'`.
  *
  * Ties on the chosen metric: lower complexity wins, then the earlier input index.
  * Score order treats `NaN` as worse than every other score, including `-Infinity`.
@@ -307,7 +309,7 @@ function hasMixedScores<T>(rows: readonly ScoredCandidate<T>[]): boolean {
  * const scored = scoreFront(front);
  * selectFrontModel(scored, 'accuracy').item; // 'D-front'
  * selectFrontModel(scored, 'best').item; // 'D-front'
- * selectFrontModel(scoreFront(front, { lossScale: 'linear' }), 'score').item; // null-score → accuracy fallback
+ * selectFrontModel(scoreFront(front, { lossScale: 'linear' }), 'score').item; // 'D-front'
  * ```
  */
 export function selectFrontModel<T>(

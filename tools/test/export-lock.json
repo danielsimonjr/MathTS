@@ -5910,6 +5910,9 @@
       "DistanceMetricName": {
         "kind": "type"
       },
+      "DistanceScalarLossName": {
+        "kind": "type"
+      },
       "DistanceVector": {
         "kind": "type"
       },
@@ -6001,6 +6004,9 @@
         "kind": "type"
       },
       "ElementwiseLeaf": {
+        "kind": "type"
+      },
+      "ElementwiseScalarLossFn": {
         "kind": "type"
       },
       "EmdOptions": {
@@ -6855,6 +6861,9 @@
       "MardiaTestOptions": {
         "kind": "type"
       },
+      "MarginScalarLossName": {
+        "kind": "type"
+      },
       "MarginalMeanEntry": {
         "kind": "type"
       },
@@ -7053,6 +7062,12 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NamedScalarLoss": {
+        "kind": "type"
+      },
+      "NamedScalarLossName": {
+        "kind": "type"
+      },
       "NeighborSearchResult": {
         "kind": "type"
       },
@@ -7225,6 +7240,9 @@
         "kind": "type"
       },
       "ParameterDimensionResult": {
+        "kind": "type"
+      },
+      "ParameterizedScalarLoss": {
         "kind": "type"
       },
       "ParametricTriple": {
@@ -7656,10 +7674,31 @@
       "ScalarFitOptions": {
         "kind": "type"
       },
+      "ScalarLossDescriptor": {
+        "kind": "type"
+      },
+      "ScalarLossFunction": {
+        "kind": "type"
+      },
+      "ScalarLossFunctionExpression": {
+        "kind": "type"
+      },
+      "ScalarLossOption": {
+        "kind": "type"
+      },
+      "ScalarLossReduction": {
+        "kind": "type"
+      },
       "ScalarMutationContext": {
         "kind": "type"
       },
       "ScalarMutationOperator": {
+        "kind": "type"
+      },
+      "ScalarObjectiveDataset": {
+        "kind": "type"
+      },
+      "ScalarObjectiveExpression": {
         "kind": "type"
       },
       "ScalarPopulationParallelOptions": {
@@ -9606,6 +9645,9 @@
       "durbinWatson": {
         "kind": "function"
       },
+      "dwdMarginLoss": {
+        "kind": "function"
+      },
       "dwt": {
         "kind": "function"
       },
@@ -9705,6 +9747,9 @@
       "eppsSingleton2Samp": {
         "kind": "function"
       },
+      "epsilonInsLoss": {
+        "kind": "function"
+      },
       "equal": {
         "kind": "function"
       },
@@ -9775,6 +9820,9 @@
         "kind": "function"
       },
       "expIntegralEi": {
+        "kind": "function"
+      },
+      "expLoss": {
         "kind": "function"
       },
       "expToTrig": {
@@ -10428,6 +10476,9 @@
       "hilbertTransform": {
         "kind": "function"
       },
+      "hingeLoss": {
+        "kind": "function"
+      },
       "histcounts": {
         "kind": "function"
       },
@@ -10447,6 +10498,9 @@
         "kind": "function"
       },
       "hotellingT2": {
+        "kind": "function"
+      },
+      "huberLoss": {
         "kind": "function"
       },
       "hungarian": {
@@ -11046,6 +11100,27 @@
       "kurtosistest": {
         "kind": "function"
       },
+      "l1DistLoss": {
+        "kind": "function"
+      },
+      "l1EpsilonInsLoss": {
+        "kind": "function"
+      },
+      "l1HingeLoss": {
+        "kind": "function"
+      },
+      "l2DistLoss": {
+        "kind": "function"
+      },
+      "l2EpsilonInsLoss": {
+        "kind": "function"
+      },
+      "l2HingeLoss": {
+        "kind": "function"
+      },
+      "l2MarginLoss": {
+        "kind": "function"
+      },
       "lagrangeInterp": {
         "kind": "function"
       },
@@ -11205,6 +11280,9 @@
       "log2": {
         "kind": "function"
       },
+      "logCoshLoss": {
+        "kind": "function"
+      },
       "logIntegral": {
         "kind": "function"
       },
@@ -11232,6 +11310,12 @@
       "logisticRegression": {
         "kind": "function"
       },
+      "logitDistLoss": {
+        "kind": "function"
+      },
+      "logitMarginLoss": {
+        "kind": "function"
+      },
       "logpts": {
         "kind": "function"
       },
@@ -11254,6 +11338,9 @@
         "kind": "function"
       },
       "lowpassFilter": {
+        "kind": "function"
+      },
+      "lpDistLoss": {
         "kind": "function"
       },
       "lsmr": {
@@ -11548,6 +11635,9 @@
         "kind": "function"
       },
       "mode": {
+        "kind": "function"
+      },
+      "modifiedHuberLoss": {
         "kind": "function"
       },
       "moebiusMu": {
@@ -12051,6 +12141,12 @@
       "pellSolve": {
         "kind": "function"
       },
+      "perceptronLoss": {
+        "kind": "function"
+      },
+      "periodicLoss": {
+        "kind": "function"
+      },
       "periodogram": {
         "kind": "function"
       },
@@ -12262,6 +12358,9 @@
         "kind": "function"
       },
       "quadprog": {
+        "kind": "function"
+      },
+      "quantileLoss": {
         "kind": "function"
       },
       "quantileSeq": {
@@ -12753,6 +12852,9 @@
       "sigmoid": {
         "kind": "function"
       },
+      "sigmoidLoss": {
+        "kind": "function"
+      },
       "sign": {
         "kind": "function"
       },
@@ -12868,6 +12970,9 @@
         "kind": "function"
       },
       "smoothdata2": {
+        "kind": "function"
+      },
+      "smoothedL1HingeLoss": {
         "kind": "function"
       },
       "softmax": {
@@ -13720,6 +13825,9 @@
         "kind": "function"
       },
       "zeckendorf": {
+        "kind": "function"
+      },
+      "zeroOneLoss": {
         "kind": "function"
       },
       "zeros": {
