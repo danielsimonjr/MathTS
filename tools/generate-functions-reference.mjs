@@ -328,6 +328,7 @@ const DOMAIN_SUPPLEMENT = {
   'Matrix Construction & Manipulation': ['apply', 'diag', 'index'],
   'Type Conversion': ['bigint', 'number', 'parseNumberWithConfig', 'string'],
   'Type Checking & Utilities': [
+    'accuracy',
     'config',
     'fuseUnaryChain',
     'help',

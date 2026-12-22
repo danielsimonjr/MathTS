@@ -126,7 +126,12 @@ const V8_MAX_BIGINT_BITS = 2 ** 30;
 const LOG2_10_LOWER = 3.3219;
 
 /** Extra significant digits that a transcendental method uses before its final rounding. */
-const GUARD_DIGITS = 10;
+export const BIGNUMBER_GUARD_DIGITS = 10;
+const GUARD_DIGITS = BIGNUMBER_GUARD_DIGITS;
+/** Minimum significant-digit precision accepted by BigNumber configuration and rounding. */
+export const BIGNUMBER_MIN_PRECISION = 1;
+/** Maximum significant-digit precision accepted by BigNumber configuration and rounding. */
+export const BIGNUMBER_MAX_PRECISION = 1e9;
 /** exp(x) gives Infinity (or 0) when |x| / ln(10) exceeds this decimal exponent. */
 const EXP_DECIMAL_LIMIT = 9e15;
 /** An exp argument with more integer digits than this is beyond EXP_DECIMAL_LIMIT * ln(10). */
@@ -351,7 +356,8 @@ const EXPONENT_LIMIT = 2 ** 53 - 2 ** 31;
  * to spare). Every order up to 9.007e15 that was finite before #1204 stays finite. A parsed order
  * from 9.007e15 + 1 to 2^53 - 1 (the `parse` cap) is now +-Infinity or 0.
  */
-const DEFAULT_EXPONENT_BOUND = 9.007e15;
+export const BIGNUMBER_DEFAULT_EXPONENT_BOUND = 9.007e15;
+const DEFAULT_EXPONENT_BOUND = BIGNUMBER_DEFAULT_EXPONENT_BOUND;
 
 const defaultConfig: BigNumberConfig = {
   precision: 64,

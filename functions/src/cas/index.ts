@@ -21,6 +21,7 @@ export { symbolicIntegral } from './integration/symbolic-integral.js';
 // belongs to the CAS layer.
 export {
   propagateUncertainty,
+  computeUncertainty,
   type UncertaintyExpression,
   type UncertaintyPropagationOptions,
   type UncertaintyPropagationResult,

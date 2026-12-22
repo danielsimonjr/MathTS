@@ -191,6 +191,9 @@
       "COMPLEX_ZERO": {
         "kind": "object"
       },
+      "ChopInput": {
+        "kind": "type"
+      },
       "Complex": {
         "kind": "function"
       },
@@ -326,6 +329,9 @@
       "LOG2E": {
         "kind": "number"
       },
+      "MACHINE_EPSILON": {
+        "kind": "number"
+      },
       "MATHTS_CONVERSIONS": {
         "kind": "object"
       },
@@ -334,6 +340,9 @@
       },
       "MAX_UNIT_STRING_LENGTH": {
         "kind": "number"
+      },
+      "MappableMatrix": {
+        "kind": "type"
       },
       "MathError": {
         "kind": "function"
@@ -398,6 +407,15 @@
       "PartitionedMap": {
         "kind": "function"
       },
+      "PrecisionInput": {
+        "kind": "type"
+      },
+      "PrecisionResult": {
+        "kind": "type"
+      },
+      "PrecisionScalar": {
+        "kind": "type"
+      },
       "REFUSED_UNIT_SPELLINGS": {
         "kind": "object"
       },
@@ -417,6 +435,9 @@
         "kind": "type"
       },
       "RangeMapCallback": {
+        "kind": "type"
+      },
+      "RationalInput": {
         "kind": "type"
       },
       "ReferTo": {
@@ -527,6 +548,9 @@
       "abs": {
         "kind": "function"
       },
+      "accuracy": {
+        "kind": "function"
+      },
       "addExactScales": {
         "kind": "function"
       },
@@ -540,6 +564,9 @@
         "kind": "function"
       },
       "boxMuller": {
+        "kind": "function"
+      },
+      "chop": {
         "kind": "function"
       },
       "clearExactScaleNumberCache": {
@@ -567,6 +594,9 @@
         "kind": "function"
       },
       "decimalExactScale": {
+        "kind": "function"
+      },
+      "digits": {
         "kind": "function"
       },
       "dim": {
@@ -634,6 +664,9 @@
       },
       "i": {
         "kind": "object"
+      },
+      "inexactNumberQ": {
+        "kind": "function"
       },
       "initTypedWasm": {
         "kind": "function"
@@ -713,11 +746,38 @@
       "isUnitValue": {
         "kind": "function"
       },
+      "machineEpsilon": {
+        "kind": "number"
+      },
+      "machinePrecision": {
+        "kind": "number"
+      },
       "math": {
         "kind": "object"
       },
       "mathTyped": {
         "kind": "function"
+      },
+      "maxExtraPrecision": {
+        "kind": "number"
+      },
+      "maxMachineNumber": {
+        "kind": "number"
+      },
+      "maxNumber": {
+        "kind": "object"
+      },
+      "maxPrecision": {
+        "kind": "number"
+      },
+      "minMachineNumber": {
+        "kind": "number"
+      },
+      "minNumber": {
+        "kind": "object"
+      },
+      "minPrecision": {
+        "kind": "number"
       },
       "mulberry32": {
         "kind": "function"
@@ -744,6 +804,9 @@
         "kind": "function"
       },
       "number": {
+        "kind": "function"
+      },
+      "numeratorDenominator": {
         "kind": "function"
       },
       "pairwiseDot": {
@@ -776,6 +839,9 @@
       "powerOfTwoScaleOf": {
         "kind": "function"
       },
+      "precision": {
+        "kind": "function"
+      },
       "ratioExactScale": {
         "kind": "function"
       },
@@ -786,6 +852,12 @@
         "kind": "function"
       },
       "readUnitScale": {
+        "kind": "function"
+      },
+      "realExponent": {
+        "kind": "function"
+      },
+      "realValuedNumberQ": {
         "kind": "function"
       },
       "registerNativeTypes": {
@@ -806,7 +878,13 @@
       "scaledDistance": {
         "kind": "function"
       },
+      "setAccuracy": {
+        "kind": "function"
+      },
       "setDeterministic": {
+        "kind": "function"
+      },
+      "setPrecision": {
         "kind": "function"
       },
       "squareSumsKeepDigits": {
@@ -4836,6 +4914,9 @@
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "CenteredInterval": {
+        "kind": "function"
+      },
       "CentralityRestartOptions": {
         "kind": "type"
       },
@@ -4861,6 +4942,9 @@
         "kind": "type"
       },
       "CholeskyResult": {
+        "kind": "type"
+      },
+      "ChopInput": {
         "kind": "type"
       },
       "CircularOptions": {
@@ -5235,6 +5319,12 @@
       "Interval": {
         "kind": "function"
       },
+      "IntervalInput": {
+        "kind": "type"
+      },
+      "IntervalLike": {
+        "kind": "type"
+      },
       "JarqueBeraResult": {
         "kind": "type"
       },
@@ -5347,6 +5437,9 @@
         "kind": "type"
       },
       "MannWhitneyResult": {
+        "kind": "type"
+      },
+      "MappableMatrix": {
         "kind": "type"
       },
       "MassProperties2D": {
@@ -5574,6 +5667,15 @@
       "PolynomialSizeError": {
         "kind": "function"
       },
+      "PrecisionInput": {
+        "kind": "type"
+      },
+      "PrecisionResult": {
+        "kind": "type"
+      },
+      "PrecisionScalar": {
+        "kind": "type"
+      },
       "Preconditioner": {
         "kind": "type"
       },
@@ -5707,6 +5809,9 @@
         "kind": "type"
       },
       "RationalDimension": {
+        "kind": "type"
+      },
+      "RationalInput": {
         "kind": "type"
       },
       "RationalNullspaceOptions": {
@@ -5962,6 +6067,9 @@
         "kind": "type"
       },
       "abs": {
+        "kind": "function"
+      },
+      "accuracy": {
         "kind": "function"
       },
       "acf": {
@@ -6306,6 +6414,9 @@
       "ceil": {
         "kind": "function"
       },
+      "centeredInterval": {
+        "kind": "function"
+      },
       "centroid": {
         "kind": "function"
       },
@@ -6370,6 +6481,9 @@
         "kind": "function"
       },
       "choleskyUpdate": {
+        "kind": "function"
+      },
+      "chop": {
         "kind": "function"
       },
       "circmean": {
@@ -6490,6 +6604,9 @@
         "kind": "function"
       },
       "compositionsGen": {
+        "kind": "function"
+      },
+      "computeUncertainty": {
         "kind": "function"
       },
       "concat": {
@@ -6955,6 +7072,9 @@
         "kind": "function"
       },
       "digitalRoot": {
+        "kind": "function"
+      },
+      "digits": {
         "kind": "function"
       },
       "directionalDerivative": {
@@ -7740,6 +7860,9 @@
       "indexFn": {
         "kind": "function"
       },
+      "inexactNumberQ": {
+        "kind": "function"
+      },
       "inferScalarDimension": {
         "kind": "function"
       },
@@ -7786,6 +7909,15 @@
         "kind": "function"
       },
       "interval": {
+        "kind": "function"
+      },
+      "intervalIntersection": {
+        "kind": "function"
+      },
+      "intervalMemberQ": {
+        "kind": "function"
+      },
+      "intervalUnion": {
         "kind": "function"
       },
       "inv": {
@@ -7854,6 +7986,9 @@
       "isCarmichael": {
         "kind": "function"
       },
+      "isCenteredInterval": {
+        "kind": "function"
+      },
       "isChain": {
         "kind": "function"
       },
@@ -7909,6 +8044,9 @@
         "kind": "function"
       },
       "isInteger": {
+        "kind": "function"
+      },
+      "isInterval": {
         "kind": "function"
       },
       "isIsomorphic": {
@@ -8316,6 +8454,12 @@
       "lyap": {
         "kind": "function"
       },
+      "machineEpsilon": {
+        "kind": "number"
+      },
+      "machinePrecision": {
+        "kind": "number"
+      },
       "mad": {
         "kind": "function"
       },
@@ -8436,8 +8580,20 @@
       "maxClique": {
         "kind": "function"
       },
+      "maxExtraPrecision": {
+        "kind": "number"
+      },
       "maxFlow": {
         "kind": "function"
+      },
+      "maxMachineNumber": {
+        "kind": "number"
+      },
+      "maxNumber": {
+        "kind": "object"
+      },
+      "maxPrecision": {
+        "kind": "number"
       },
       "maxSelect": {
         "kind": "function"
@@ -8471,6 +8627,15 @@
       },
       "minCut": {
         "kind": "function"
+      },
+      "minMachineNumber": {
+        "kind": "number"
+      },
+      "minNumber": {
+        "kind": "object"
+      },
+      "minPrecision": {
+        "kind": "number"
       },
       "minSelect": {
         "kind": "function"
@@ -8698,6 +8863,9 @@
         "kind": "function"
       },
       "number": {
+        "kind": "function"
+      },
+      "numeratorDenominator": {
         "kind": "function"
       },
       "numeric": {
@@ -9018,6 +9186,9 @@
       "powerfit": {
         "kind": "function"
       },
+      "precision": {
+        "kind": "function"
+      },
       "prevPrime": {
         "kind": "function"
       },
@@ -9192,7 +9363,13 @@
       "re": {
         "kind": "function"
       },
+      "realExponent": {
+        "kind": "function"
+      },
       "realRoots": {
+        "kind": "function"
+      },
+      "realValuedNumberQ": {
         "kind": "function"
       },
       "reduce": {
@@ -9390,6 +9567,9 @@
       "seriesCoefficient": {
         "kind": "function"
       },
+      "setAccuracy": {
+        "kind": "function"
+      },
       "setCartesian": {
         "kind": "function"
       },
@@ -9418,6 +9598,9 @@
         "kind": "function"
       },
       "setPowerset": {
+        "kind": "function"
+      },
+      "setPrecision": {
         "kind": "function"
       },
       "setSize": {
@@ -11455,6 +11638,9 @@
       "COMPLEX_ZERO": {
         "kind": "object"
       },
+      "ChopInput": {
+        "kind": "type"
+      },
       "Complex": {
         "kind": "function"
       },
@@ -11491,10 +11677,40 @@
       "IFraction": {
         "kind": "type"
       },
+      "MACHINE_EPSILON": {
+        "kind": "number"
+      },
+      "MappableMatrix": {
+        "kind": "type"
+      },
+      "PrecisionInput": {
+        "kind": "type"
+      },
+      "PrecisionResult": {
+        "kind": "type"
+      },
+      "PrecisionScalar": {
+        "kind": "type"
+      },
+      "RationalInput": {
+        "kind": "type"
+      },
       "RoundingMode": {
         "kind": "type"
       },
+      "accuracy": {
+        "kind": "function"
+      },
       "bignumber": {
+        "kind": "function"
+      },
+      "chop": {
+        "kind": "function"
+      },
+      "digits": {
+        "kind": "function"
+      },
+      "inexactNumberQ": {
         "kind": "function"
       },
       "isBigNumber": {
@@ -11504,6 +11720,51 @@
         "kind": "function"
       },
       "isFraction": {
+        "kind": "function"
+      },
+      "machineEpsilon": {
+        "kind": "number"
+      },
+      "machinePrecision": {
+        "kind": "number"
+      },
+      "maxExtraPrecision": {
+        "kind": "number"
+      },
+      "maxMachineNumber": {
+        "kind": "number"
+      },
+      "maxNumber": {
+        "kind": "object"
+      },
+      "maxPrecision": {
+        "kind": "number"
+      },
+      "minMachineNumber": {
+        "kind": "number"
+      },
+      "minNumber": {
+        "kind": "object"
+      },
+      "minPrecision": {
+        "kind": "number"
+      },
+      "numeratorDenominator": {
+        "kind": "function"
+      },
+      "precision": {
+        "kind": "function"
+      },
+      "realExponent": {
+        "kind": "function"
+      },
+      "realValuedNumberQ": {
+        "kind": "function"
+      },
+      "setAccuracy": {
+        "kind": "function"
+      },
+      "setPrecision": {
         "kind": "function"
       }
     },

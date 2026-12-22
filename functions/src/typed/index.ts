@@ -347,3 +347,35 @@ export {
 } from './expression-adapters/sample-reductions.js';
 export { gradient } from './expression-adapters/sample-gradient.js';
 export { hessian, numericJacobian } from './expression-adapters/numeric-derivatives.js';
+
+// Numeric precision, machine-limit constants, predicates, real exponent, rational
+// decomposition, and numerical chopping (#1607, #1605), owned by @danielsimonjr/mathts-core.
+export {
+  machineEpsilon,
+  machinePrecision,
+  maxMachineNumber,
+  minMachineNumber,
+  maxNumber,
+  minNumber,
+  minPrecision,
+  maxPrecision,
+  maxExtraPrecision,
+  precision,
+  accuracy,
+  setPrecision,
+  setAccuracy,
+  digits,
+  inexactNumberQ,
+  realValuedNumberQ,
+  realExponent,
+  numeratorDenominator,
+  chop,
+} from '@danielsimonjr/mathts-core';
+export type {
+  PrecisionScalar,
+  RationalInput,
+  MappableMatrix,
+  PrecisionInput,
+  PrecisionResult,
+  ChopInput,
+} from '@danielsimonjr/mathts-core';
