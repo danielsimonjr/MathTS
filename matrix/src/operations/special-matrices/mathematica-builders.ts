@@ -9,6 +9,7 @@
  */
 
 import { Complex, mulberry32 } from '@danielsimonjr/mathts-core';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { DenseMatrix } from '../../types/DenseMatrix.js';
 import { qr } from '../qr/qr.js';
 import { svd } from '../svd/svd.js';
@@ -421,7 +422,7 @@ export function SymmetricMatrix(
   const m = assertSymmetryMode('SymmetricMatrix', mode);
   const parsed = parseMatrix('SymmetricMatrix', A);
   if (parsed.rows !== parsed.cols) {
-    throw new RangeError(
+    throw notSquareError(
       `SymmetricMatrix: input must be square, got ${parsed.rows}×${parsed.cols}`
     );
   }
@@ -489,7 +490,7 @@ export function HermitianMatrix(
   const m = assertSymmetryMode('HermitianMatrix', mode);
   const parsed = parseMatrix('HermitianMatrix', A);
   if (parsed.rows !== parsed.cols) {
-    throw new RangeError(
+    throw notSquareError(
       `HermitianMatrix: input must be square, got ${parsed.rows}×${parsed.cols}`
     );
   }

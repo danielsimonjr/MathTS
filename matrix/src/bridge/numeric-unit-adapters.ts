@@ -18,7 +18,6 @@ import { collectionSize } from './collection-shape.js';
 import { denseOfSize, type BridgeDenseMatrix } from './dense-bridge.js';
 import {
   numberVector,
-  vectorCoordinates,
   vectorMatrixEntries,
   type ScientificVector,
   type VectorMatrix,
@@ -252,7 +251,7 @@ export function extractNumericOrUnitVector(
 ): { values: number[]; unit: UnitInstance | null } {
   const entries = readRawVectorEntries(fn, input);
   if (entries === null) {
-    return { values: vectorCoordinates(fn, input as ScientificVector), unit: null };
+    return { values: numberVector(fn, input), unit: null };
   }
   if (!entries.some(isUnitValue)) {
     return {
@@ -283,7 +282,7 @@ export function extractHeterogeneousUnitVector(
 ): { values: number[]; units: (UnitInstance | null)[]; hasUnits: boolean } {
   const entries = readRawVectorEntries(fn, input);
   if (entries === null) {
-    const plain = vectorCoordinates(fn, input as ScientificVector);
+    const plain = numberVector(fn, input);
     return { values: plain, units: plain.map(() => null), hasUnits: false };
   }
   if (!entries.some(isUnitValue)) {

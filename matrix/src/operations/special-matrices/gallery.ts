@@ -189,7 +189,7 @@ function galleryNeumann(nArg: unknown): number[][] {
     const n = assertPosInt("gallery('neumann')", 'n', nArg);
     const root = Math.round(Math.sqrt(n));
     if (root * root !== n) {
-      throw new RangeError(`gallery('neumann'): n must be a perfect square, got ${n}`);
+      throw new RangeError(`gallery('neumann'): n is not a perfect square, got ${n}`);
     }
     m1 = root;
     m2 = root;
