@@ -25,6 +25,7 @@ import { evaluate } from '../../support/evaluate.js';
 import { symbolicEqual, lusolve } from '../../factories/index.js';
 import { matrixPower } from '../../typed/matrix-ops.js';
 import { max as numericMax, min as numericMin } from '../../typed/index.js';
+import { mldivideNumeric, type DenseOrSparseMatrix } from '../../numeric/optimize/least-squares.js';
 import { getAssumptionBounds } from '../symbolic-core/assumptions.js';
 import {
   isSymbolicMatrixInput,
@@ -796,14 +797,22 @@ function solveNumericLeft(A: number[][], B: number[][]): number[][] {
 }
 
 /**
- * MATLAB `mldivide(A, B)` (`A \ B`): matrix left division solving `A * X = B`
- * (square exact via LU, overdetermined least-squares via normal equations, and
- * exact symbolic solve via `symInv(A) * B`).
+ * MATLAB `mldivide(A, B)` (`A \ B`): matrix left division solving `A * X = B`.
+ *
+ * - Symbolic matrices/expressions: exact symbolic solve via `symInv(A) * B` or
+ *   symbolic scalar quotient `B / A`.
+ * - Square non-singular numeric `A`: LU with partial pivoting.
+ * - Overdetermined / underdetermined / rank-deficient numeric `A`: QR / minimum-norm
+ *   least-squares solution (supports 1-D vector RHS, 2-D multi-RHS, `DenseMatrix`,
+ *   and `SparseMatrix`).
  *
  * @param a - Coefficient matrix or scalar `A`
  * @param b - Right-hand side vector, matrix, or scalar `B`
  * @returns Solution `X` satisfying `A * X = B`
  */
+export function mldivide(AInput: DenseOrSparseMatrix, BInput: readonly number[]): number[];
+export function mldivide(AInput: DenseOrSparseMatrix, BInput: DenseOrSparseMatrix): number[][];
+export function mldivide(a: unknown, b: unknown): unknown;
 export function mldivide(a: unknown, b: unknown): unknown {
   const aIsSymMat = isSymbolicMatrixInput(a);
   const bIsSymMat = isSymbolicMatrixInput(b);
@@ -823,21 +832,10 @@ export function mldivide(a: unknown, b: unknown): unknown {
       symScalarSimplify(`(${toExprString(b as SymInput)}) / (${toExprString(a as SymInput)})`)
     );
   }
-  const numA = isDenseMatrix(a) ? a.toArray() : a;
-  const numB = isDenseMatrix(b) ? b.toArray() : b;
-  if (isNumeric2D(numA)) {
-    if (Array.isArray(numB) && numB.length > 0 && typeof numB[0] === 'number') {
-      const colB = (numB as number[]).map((v) => [v]);
-      return solveNumericLeft(numA, colB).map((r) => r[0]);
-    }
-    if (isNumeric2D(numB)) {
-      return solveNumericLeft(numA, numB);
-    }
-  }
-  const sa = toNumericScalar(numA);
-  const sb = toNumericScalar(numB);
+  const sa = toNumericScalar(a);
+  const sb = toNumericScalar(b);
   if (sa !== null && sb !== null) return sb / sa;
-  throw new TypeError('mldivide: incompatible operands');
+  return mldivideNumeric(a, b);
 }
 
 /**

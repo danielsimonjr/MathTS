@@ -18,7 +18,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **2101** exports
+**Coverage**: the [export index](#complete-export-index) below lists **2172** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3638,7 +3638,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2101 exports).
+> `@danielsimonjr/mathts-functions` (2172 exports).
 
 ### Functions by category
 
@@ -5240,11 +5240,12 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `rate` (finance)
 `TimeValue` (finance)
 
-**Other exports (uncategorized)** (413):
+**Other exports (uncategorized)** (477):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
 `addSides` (cas)
+`anderson` (numeric)
 `applySides` (cas)
 `arange` (typed)
 `array` (typed)
@@ -5259,11 +5260,24 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `assumptionsOf` (cas)
 `atan2d` (typed)
 `atand` (typed)
+`bayesianMaximization` (numeric)
+`BayesianMaximization` (numeric)
+`BayesianMaximizationObject` (numeric)
+`bayesianMinimization` (numeric)
+`BayesianMinimization` (numeric)
+`BayesianMinimizationObject` (numeric)
 `between` (cas)
 `bicg` (numeric)
 `bicgstabl` (numeric)
+`bisect` (numeric)
 `bitrevorder` (signal)
 `block` (typed)
+`bracket` (numeric)
+`bracketMinimum` (numeric)
+`bracketRoot` (numeric)
+`brenth` (numeric)
+`broyden1` (numeric)
+`broyden2` (numeric)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `cceps` (signal)
@@ -5271,6 +5285,8 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `centeredInterval` (numeric)
 `cepstrumArray` (signal)
 `cgs` (numeric)
+`checkGrad` (numeric)
+`checkGradients` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
 `coeffsWithTerms` (cas)
@@ -5356,10 +5372,12 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `createVariance` (factories)
 `createXgcd` (factories)
 `cscd` (typed)
+`curveFit` (numeric)
 `cyl2xyz` (typed)
 `dctn` (signal)
 `den` (typed)
 `dht` (signal)
+`diagbroyden` (numeric)
 `diagflat` (typed)
 `diagMatrix` (typed)
 `diags` (numeric)
@@ -5377,6 +5395,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `emptyLike` (typed)
 `equilibrate` (numeric)
 `etree` (numeric)
+`excitingmixing` (numeric)
 `excludedForms` (cas)
 `expandDenominator` (cas)
 `expandNumerator` (cas)
@@ -5389,7 +5408,21 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `fht` (signal)
 `fhtoffset` (signal)
 `filter2` (signal)
+`find` (numeric)
+`findMinimum` (numeric)
+`findRootElementwise` (numeric)
 `floorDivide` (typed)
+`fminbnd` (numeric)
+`fminCg` (numeric)
+`fminCobyla` (numeric)
+`fmincon` (numeric)
+`fminLbfgsB` (numeric)
+`fminNcg` (numeric)
+`fminPowell` (numeric)
+`fminsearch` (numeric)
+`fminSlsqp` (numeric)
+`fminTnc` (numeric)
+`fminunc` (numeric)
 `fourierParameters` (signal)
 `foxHReduce` (cas)
 `freqspace` (typed)
@@ -5399,6 +5432,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`fseminf` (numeric)
 `fsst` (signal)
 `fullLike` (typed)
 `functionAnalytic` (cas)
@@ -5411,13 +5445,17 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `functionSurjective` (cas)
 `funmMultiplyKrylov` (numeric)
 `fwht` (signal)
+`fzero` (numeric)
 `gcrotmk` (numeric)
 `generateConditions` (cas)
 `geomspace` (typed)
 `getScalarBinaryOperator` (scalar)
 `getScalarOperator` (scalar)
 `getScalarUnaryOperator` (scalar)
+`golden` (numeric)
 `gudermannian` (typed)
+`guidedFilter` (numeric)
+`GuidedFilter` (numeric)
 `hasScalarBinaryOperator` (scalar)
 `hasScalarUnaryOperator` (scalar)
 `haversineFn` (typed)
@@ -5483,6 +5521,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `isObjectNode` (support)
 `isObjectWrappingMap` (support)
 `isOperatorNode` (support)
+`isotonicRegression` (numeric)
 `isParenthesisNode` (support)
 `isPartitionedMap` (support)
 `isRange` (support)
@@ -5499,13 +5538,22 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`LaGuerre` (numeric)
+`laguerreRoots` (numeric)
+`leastSquaresNonlinear` (numeric)
 `lgmres` (numeric)
 `lhs` (cas)
+`linearmixing` (numeric)
+`lineSearch` (numeric)
 `linspace` (typed)
 `lobpcg` (numeric)
 `logpts` (typed)
 `logspace` (typed)
 `lsmr` (numeric)
+`lsqcurvefit` (numeric)
+`lsqlin` (numeric)
+`lsqLinear` (numeric)
+`lsqnonlin` (numeric)
 `lsqr` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
@@ -5522,12 +5570,16 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `mat4Perspective` (geometry)
 `meijerGReduce` (cas)
 `meshgrid` (typed)
+`minerr` (numeric)
+`minimizeResult` (numeric)
+`multigrid` (numeric)
 `multiplySides` (cas)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
 `ndgrid` (typed)
+`newtonKrylov` (numeric)
 `nextFastLen` (signal)
 `nextpow2` (signal)
 `nnz` (numeric)
@@ -5541,6 +5593,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `oaconvolve` (signal)
 `onenormest` (numeric)
 `onesLike` (typed)
+`OptimizeResult` (numeric)
 `parallelAxis` (geometry)
 `partialFractionElements` (cas)
 `partialFractions` (cas)
@@ -5564,11 +5617,19 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `realValuedNumberQ` (typed)
 `refine` (cas)
 `regionFunction` (cas)
+`relax` (numeric)
 `repelem` (typed)
 `repmat` (typed)
 `rfft2` (signal)
 `rfftn` (signal)
 `rhs` (cas)
+`rootResult` (numeric)
+`RootResults` (numeric)
+`rootScalar` (numeric)
+`rosen` (numeric)
+`rosenDer` (numeric)
+`rosenHess` (numeric)
+`rosenHessProd` (numeric)
 `rotateTensor` (geometry)
 `secd` (typed)
 `setAccuracy` (typed)
@@ -5597,6 +5658,8 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
+`spherePoints` (numeric)
+`SpherePoints` (numeric)
 `spilu` (numeric)
 `splu` (numeric)
 `spnorm` (numeric)
@@ -5625,6 +5688,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `todia` (numeric)
 `todok` (numeric)
 `tolil` (numeric)
+`toms748` (numeric)
 `transformationFunctions` (cas)
 `tri` (typed)
 `trigFactor` (typed)
@@ -5757,9 +5821,11 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (35)
+### Classes & types (42)
 
 `ArgumentsError`
+`BFGS`
+`BroydenFirst`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
@@ -5772,10 +5838,14 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `Graph`
 `Halton`
 `Help`
+`HessianUpdateStrategy`
 `ImmutableDenseMatrix`
 `Interval`
+`InverseJacobian`
+`KrylovJacobian`
 `LaplacianNd`
 `LatinHypercube`
+`LbfgsInvHessProduct`
 `LilMatrix`
 `LinearOperator`
 `MatrixIndex`
@@ -5786,6 +5856,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `QMCEngine`
 `Sobol`
 `Spa`
+`SR1`
 `StateSpaceModel`
 `SuperLU`
 `SymbolicMatrix`
