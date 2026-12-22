@@ -55,7 +55,7 @@
     "dts": "tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"
+    "@danielsimonjr/mathts-typed-function": "^0.3.0"
   },
   "devDependencies": {
     "tsdown": "^0.23.0"

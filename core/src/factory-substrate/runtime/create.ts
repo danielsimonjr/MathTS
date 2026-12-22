@@ -1,4 +1,4 @@
-import typedFunction from 'typed-function';
+import { typed as typedFunction } from '@danielsimonjr/mathts-typed-function';
 import { ArgumentsError, DimensionError, IndexError } from '../../error/index.js';
 import { factory, isFactory, type FactoryFunction, type LegacyFactory } from './factory.js';
 import {

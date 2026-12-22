@@ -16,8 +16,7 @@
     "src/types/bignumber/bignumber.ts",
     "src/types/interfaces.ts",
     "src/typed-function/**/*.ts",
-    "src/function-registry/**/*.ts",
-    "src/typed-function/typed-function.d.ts"
+    "src/function-registry/**/*.ts"
   ],
   "exclude": ["node_modules", "dist", "tests"]
 }
