@@ -911,6 +911,16 @@
         "matrix/src/operations/triangular/lu.ts"
       ],
       "reason": "#1624: functions/src/cas/symbolic-matrix/symbolic-matrix.ts exposes unified MATLAB symbolic+numeric eig/lu on @danielsimonjr/mathts-functions, delegating all numeric matrices directly to @danielsimonjr/mathts-matrix's canonical eig/lu while adding exact symbolic matrix dispatch for SymbolicMatrix and expression-string matrices."
+    },
+    {
+      "names": ["step"],
+      "filesGlob": ["plot/src/charts/marks2d.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms in distinct packages — plot/src/charts/marks2d.ts is the 2D step-chart plot mark on @danielsimonjr/mathts-plot, whereas functions/src/control/simulation.ts is the LTI system step response (scipy.signal.step / MATLAB step) on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["initial"],
+      "filesGlob": ["core/src/collections/array.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms on distinct entry points — core/src/collections/array.ts is the internal array helper returning all elements except the last on @danielsimonjr/mathts-core/internal, whereas functions/src/control/simulation.ts is the LTI state-space zero-input initial-condition response (MATLAB initial) on @danielsimonjr/mathts-functions."
     }
   ]
 }

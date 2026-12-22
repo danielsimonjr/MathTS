@@ -46,6 +46,7 @@ const DEFAULT_BASELINE_PATH = join(
 );
 
 const DOMAINS = [
+  'control',
   'finance',
   'geometry',
   'graph',

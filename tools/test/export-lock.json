@@ -5268,6 +5268,9 @@
       "AStarResult": {
         "kind": "type"
       },
+      "AbcdMatrixInput": {
+        "kind": "type"
+      },
       "AbsCallable": {
         "kind": "type"
       },
@@ -5296,6 +5299,9 @@
         "kind": "object"
       },
       "AllCyclesOptions": {
+        "kind": "type"
+      },
+      "AllMarginResult": {
         "kind": "type"
       },
       "AllPathsOptions": {
@@ -5419,6 +5425,9 @@
         "kind": "type"
       },
       "BlockCutTreeResult": {
+        "kind": "type"
+      },
+      "BodeResult": {
         "kind": "type"
       },
       "BondAmbient": {
@@ -5595,6 +5604,9 @@
       "ComplexMatrix": {
         "kind": "type"
       },
+      "ComplexPoint": {
+        "kind": "type"
+      },
       "ComplexSplit": {
         "kind": "type"
       },
@@ -5605,6 +5617,12 @@
         "kind": "type"
       },
       "ConfidenceInterval": {
+        "kind": "type"
+      },
+      "ConnectIndexSpec": {
+        "kind": "type"
+      },
+      "ConnectNamedSpec": {
         "kind": "type"
       },
       "ConnectedComponentsOptions": {
@@ -5620,6 +5638,18 @@
         "kind": "type"
       },
       "ConstructDistMatrixOptions": {
+        "kind": "type"
+      },
+      "ContinuousLtiTuple": {
+        "kind": "type"
+      },
+      "ControlComplexInput": {
+        "kind": "type"
+      },
+      "ControlMatrixInput": {
+        "kind": "type"
+      },
+      "ControlVectorInput": {
         "kind": "type"
       },
       "ConvMode": {
@@ -5742,6 +5772,9 @@
       "DMSTriple": {
         "kind": "type"
       },
+      "DampResult": {
+        "kind": "type"
+      },
       "DayCount": {
         "kind": "function"
       },
@@ -5832,6 +5865,9 @@
       "DiscrepancyOptions": {
         "kind": "type"
       },
+      "DiscreteLtiTuple": {
+        "kind": "type"
+      },
       "DiscretizeMethod": {
         "kind": "type"
       },
@@ -5844,6 +5880,9 @@
       "DistributionName": {
         "kind": "type"
       },
+      "DltiSystem": {
+        "kind": "type"
+      },
       "DmpermResult": {
         "kind": "type"
       },
@@ -5854,6 +5893,9 @@
         "kind": "type"
       },
       "DomainValue": {
+        "kind": "type"
+      },
+      "DtOrOptions": {
         "kind": "type"
       },
       "DtwOptions": {
@@ -5985,6 +6027,9 @@
       "FamilyGraphOptions": {
         "kind": "type"
       },
+      "FeedbackConnectOptions": {
+        "kind": "type"
+      },
       "Fft1DOptions": {
         "kind": "type"
       },
@@ -6040,6 +6085,9 @@
         "kind": "type"
       },
       "FoxHParam": {
+        "kind": "type"
+      },
+      "FreqRespResult": {
         "kind": "type"
       },
       "FreqspaceFlag": {
@@ -6285,6 +6333,9 @@
       "HhtResult": {
         "kind": "type"
       },
+      "HinfNormResult": {
+        "kind": "type"
+      },
       "HistogramResult": {
         "kind": "type"
       },
@@ -6319,6 +6370,9 @@
         "kind": "type"
       },
       "IndicesOptions": {
+        "kind": "type"
+      },
+      "InputSignalFunction": {
         "kind": "type"
       },
       "InstanceDomain": {
@@ -6364,6 +6418,9 @@
         "kind": "type"
       },
       "KSTestResult": {
+        "kind": "type"
+      },
+      "KalmanEstimatorResult": {
         "kind": "type"
       },
       "KendallTauTestResult": {
@@ -6483,6 +6540,18 @@
       "LombScargleOptions": {
         "kind": "type"
       },
+      "LqrResult": {
+        "kind": "type"
+      },
+      "LsimInfoOptions": {
+        "kind": "type"
+      },
+      "LsimInfoResult": {
+        "kind": "type"
+      },
+      "LsimOptions": {
+        "kind": "type"
+      },
       "LsmrOptions": {
         "kind": "type"
       },
@@ -6501,6 +6570,24 @@
       "LsqrResult": {
         "kind": "type"
       },
+      "LtiModel": {
+        "kind": "type"
+      },
+      "LtiModelInput": {
+        "kind": "type"
+      },
+      "LtiModelType": {
+        "kind": "type"
+      },
+      "LtiNormType": {
+        "kind": "type"
+      },
+      "LtiSystem": {
+        "kind": "type"
+      },
+      "LtiSystemOptions": {
+        "kind": "type"
+      },
       "MASS_PROPERTY_SHAPES": {
         "kind": "object"
       },
@@ -6517,6 +6604,9 @@
         "kind": "type"
       },
       "MappableMatrix": {
+        "kind": "type"
+      },
+      "MarginResult": {
         "kind": "type"
       },
       "MassProperties2D": {
@@ -6738,6 +6828,9 @@
       "NormalizationType": {
         "kind": "type"
       },
+      "NormalizedStateSpace": {
+        "kind": "type"
+      },
       "NumberTypedArray": {
         "kind": "type"
       },
@@ -6859,6 +6952,15 @@
         "kind": "type"
       },
       "PickRandomOptions": {
+        "kind": "type"
+      },
+      "PlacePolesMethod": {
+        "kind": "type"
+      },
+      "PlacePolesOptions": {
+        "kind": "type"
+      },
+      "PlacePolesResult": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -7221,6 +7323,9 @@
       "SinhCallable": {
         "kind": "type"
       },
+      "SisoTimeResponseResult": {
+        "kind": "type"
+      },
       "Sobol": {
         "kind": "function"
       },
@@ -7338,7 +7443,19 @@
       "StateSpace": {
         "kind": "type"
       },
+      "StateSpaceModel": {
+        "kind": "function"
+      },
+      "StateSpaceRecord": {
+        "kind": "type"
+      },
       "StdCallable": {
+        "kind": "type"
+      },
+      "StepInfoOptions": {
+        "kind": "type"
+      },
+      "StepInfoResult": {
         "kind": "type"
       },
       "StftBoundary": {
@@ -7443,6 +7560,12 @@
       "TimeConstraintSpec": {
         "kind": "type"
       },
+      "TimeResponseOptions": {
+        "kind": "type"
+      },
+      "TimeResponseResult": {
+        "kind": "type"
+      },
       "TimeValue": {
         "kind": "function"
       },
@@ -7463,6 +7586,9 @@
       },
       "TransferFunction": {
         "kind": "type"
+      },
+      "TransferFunctionModel": {
+        "kind": "function"
       },
       "TransformationFunctionsSpec": {
         "kind": "type"
@@ -7533,6 +7659,9 @@
       "WASM_INTERP_THRESHOLD": {
         "kind": "number"
       },
+      "WeightMatrixInput": {
+        "kind": "type"
+      },
       "WilcoxonResult": {
         "kind": "type"
       },
@@ -7554,8 +7683,23 @@
       "ZPKValue": {
         "kind": "type"
       },
+      "ZerosPolesGain": {
+        "kind": "function"
+      },
+      "ZerosPolesGainModel": {
+        "kind": "function"
+      },
       "Zpk2tfFunction": {
         "kind": "type"
+      },
+      "ZpkRecord": {
+        "kind": "type"
+      },
+      "abcdNormalize": {
+        "kind": "function"
+      },
+      "abcd_normalize": {
+        "kind": "function"
       },
       "abs": {
         "kind": "function"
@@ -7642,6 +7786,9 @@
         "kind": "function"
       },
       "allPaths": {
+        "kind": "function"
+      },
+      "allmargin": {
         "kind": "function"
       },
       "alphaShape": {
@@ -7930,6 +8077,9 @@
         "kind": "function"
       },
       "blockDiag": {
+        "kind": "function"
+      },
+      "bode": {
         "kind": "function"
       },
       "bohmanWindow": {
@@ -8322,6 +8472,9 @@
       "conj": {
         "kind": "function"
       },
+      "connect": {
+        "kind": "function"
+      },
       "connectedComponents": {
         "kind": "function"
       },
@@ -8335,6 +8488,9 @@
         "kind": "function"
       },
       "continuedFraction": {
+        "kind": "function"
+      },
+      "controllabilityMatrix": {
         "kind": "function"
       },
       "conv2": {
@@ -8700,6 +8856,9 @@
       "ctranspose": {
         "kind": "function"
       },
+      "ctrb": {
+        "kind": "function"
+      },
       "cube": {
         "kind": "function"
       },
@@ -8751,6 +8910,9 @@
       "dagostinoTest": {
         "kind": "function"
       },
+      "damp": {
+        "kind": "function"
+      },
       "dare": {
         "kind": "function"
       },
@@ -8760,7 +8922,13 @@
       "dblquad": {
         "kind": "function"
       },
+      "dbode": {
+        "kind": "function"
+      },
       "dbscan": {
+        "kind": "function"
+      },
+      "dcgain": {
         "kind": "function"
       },
       "dct": {
@@ -8832,6 +9000,9 @@
       "deuteronMass": {
         "kind": "object"
       },
+      "dfreqresp": {
+        "kind": "function"
+      },
       "dfs": {
         "kind": "function"
       },
@@ -8881,6 +9052,9 @@
         "kind": "function"
       },
       "dijkstra": {
+        "kind": "function"
+      },
+      "dimpulse": {
         "kind": "function"
       },
       "directedEdge": {
@@ -8955,6 +9129,15 @@
       "divisors": {
         "kind": "function"
       },
+      "dlqr": {
+        "kind": "function"
+      },
+      "dlsim": {
+        "kind": "function"
+      },
+      "dlti": {
+        "kind": "function"
+      },
       "dlyap": {
         "kind": "function"
       },
@@ -8992,6 +9175,9 @@
         "kind": "function"
       },
       "dst": {
+        "kind": "function"
+      },
+      "dstep": {
         "kind": "function"
       },
       "dstn": {
@@ -9276,6 +9462,9 @@
       "fareySequence": {
         "kind": "function"
       },
+      "feedback": {
+        "kind": "function"
+      },
       "fermiCoupling": {
         "kind": "object"
       },
@@ -9445,6 +9634,12 @@
         "kind": "function"
       },
       "frechetDistance": {
+        "kind": "function"
+      },
+      "freqresp": {
+        "kind": "function"
+      },
+      "freqs": {
         "kind": "function"
       },
       "freqspace": {
@@ -9762,6 +9957,9 @@
       "gzscore": {
         "kind": "function"
       },
+      "h2Norm": {
+        "kind": "function"
+      },
       "hadamardMatrix": {
         "kind": "function"
       },
@@ -9859,6 +10057,9 @@
         "kind": "function"
       },
       "hilbertTransform": {
+        "kind": "function"
+      },
+      "hinfNorm": {
         "kind": "function"
       },
       "histogram": {
@@ -9972,6 +10173,9 @@
       "importFactory": {
         "kind": "function"
       },
+      "impulse": {
+        "kind": "function"
+      },
       "impulseResponse": {
         "kind": "function"
       },
@@ -10012,6 +10216,9 @@
         "kind": "function"
       },
       "inferScalarDimension": {
+        "kind": "function"
+      },
+      "initial": {
         "kind": "function"
       },
       "initializePool": {
@@ -10242,6 +10449,9 @@
       "isLinearOperator": {
         "kind": "function"
       },
+      "isLtiModel": {
+        "kind": "function"
+      },
       "isMap": {
         "kind": "function"
       },
@@ -10420,6 +10630,9 @@
         "kind": "function"
       },
       "kaiserWindow": {
+        "kind": "function"
+      },
+      "kalmanEstimator": {
         "kind": "function"
       },
       "katzCentrality": {
@@ -10692,6 +10905,15 @@
       "lowpassFilter": {
         "kind": "function"
       },
+      "lqr": {
+        "kind": "function"
+      },
+      "lsim": {
+        "kind": "function"
+      },
+      "lsiminfo": {
+        "kind": "function"
+      },
       "lsmr": {
         "kind": "function"
       },
@@ -10708,6 +10930,12 @@
         "kind": "function"
       },
       "lt": {
+        "kind": "function"
+      },
+      "lti": {
+        "kind": "function"
+      },
+      "ltiNorm": {
         "kind": "function"
       },
       "lu": {
@@ -10759,6 +10987,9 @@
         "kind": "function"
       },
       "mapSymType": {
+        "kind": "function"
+      },
+      "margin": {
         "kind": "function"
       },
       "massProperties": {
@@ -11235,6 +11466,12 @@
       "oaconvolve": {
         "kind": "function"
       },
+      "observabilityMatrix": {
+        "kind": "function"
+      },
+      "obsv": {
+        "kind": "function"
+      },
       "oct": {
         "kind": "function"
       },
@@ -11293,6 +11530,9 @@
         "kind": "function"
       },
       "parabolicCylinderD": {
+        "kind": "function"
+      },
+      "parallel": {
         "kind": "function"
       },
       "parallelAutoCorr": {
@@ -11466,6 +11706,15 @@
       "pinv": {
         "kind": "function"
       },
+      "place": {
+        "kind": "function"
+      },
+      "placePoles": {
+        "kind": "function"
+      },
+      "place_poles": {
+        "kind": "function"
+      },
       "planckCharge": {
         "kind": "object"
       },
@@ -11509,6 +11758,9 @@
         "kind": "function"
       },
       "polarDecomposition": {
+        "kind": "function"
+      },
+      "pole": {
         "kind": "function"
       },
       "polyFit": {
@@ -12024,6 +12276,9 @@
       "seriesCoefficient": {
         "kind": "function"
       },
+      "seriesConnect": {
+        "kind": "function"
+      },
       "setAccuracy": {
         "kind": "function"
       },
@@ -12411,7 +12666,19 @@
       "squeeze": {
         "kind": "function"
       },
+      "ss": {
+        "kind": "function"
+      },
       "ss2tf": {
+        "kind": "function"
+      },
+      "ss2zpk": {
+        "kind": "function"
+      },
+      "stateFeedbackGains": {
+        "kind": "function"
+      },
+      "stateResponse": {
         "kind": "function"
       },
       "std": {
@@ -12420,7 +12687,13 @@
       "stefanBoltzmann": {
         "kind": "object"
       },
+      "step": {
+        "kind": "function"
+      },
       "stepResponse": {
+        "kind": "function"
+      },
+      "stepinfo": {
         "kind": "function"
       },
       "stft": {
@@ -12618,6 +12891,12 @@
       "syms": {
         "kind": "function"
       },
+      "systemsModelFeedbackConnect": {
+        "kind": "function"
+      },
+      "systemsModelSeriesConnect": {
+        "kind": "function"
+      },
       "tDist": {
         "kind": "function"
       },
@@ -12649,6 +12928,9 @@
         "kind": "function"
       },
       "terminateStatistics": {
+        "kind": "function"
+      },
+      "tf": {
         "kind": "function"
       },
       "tf2ss": {
@@ -13065,6 +13347,9 @@
       "zeckendorf": {
         "kind": "function"
       },
+      "zero": {
+        "kind": "function"
+      },
       "zeros": {
         "kind": "function"
       },
@@ -13077,7 +13362,13 @@
       "zipfPMF": {
         "kind": "function"
       },
+      "zpk": {
+        "kind": "function"
+      },
       "zpk2sos": {
+        "kind": "function"
+      },
+      "zpk2ss": {
         "kind": "function"
       },
       "zpk2tf": {

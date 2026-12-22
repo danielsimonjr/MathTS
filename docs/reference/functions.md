@@ -18,7 +18,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1949** exports
+**Coverage**: the [export index](#complete-export-index) below lists **2004** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -2580,6 +2580,78 @@ const filtered = await parallelConv(signal, new Float64Array([0.25, 0.5, 0.25]))
 
 ---
 
+## Control Systems
+
+Continuous- and discrete-time Linear Time-Invariant (LTI) system models, conversions, block-diagram interconnections, frequency and time responses, stability margins, H₂ / H∞ norms, and classical/modern controller and estimator design (`scipy.signal`, MATLAB Control System Toolbox, and Wolfram Control Systems parity).
+
+### Models, Factories & Conversions
+
+| Function / Class                                                      | Description                                                                                                          |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `TransferFunctionModel` / `tf(num, den[, dtOrOpts])`                  | Immutable SISO/MIMO continuous (`dt = 0`) or discrete (`dt > 0`) transfer function model with arithmetic methods     |
+| `StateSpaceModel` / `ss(A, B, C, D[, dtOrOpts])`                      | Immutable SISO/MIMO continuous or discrete state-space model implementing `StateSpace` with names, delays & `dt`     |
+| `ZerosPolesGainModel` / `ZerosPolesGain` / `zpk(z, p, k[, dtOrOpts])` | Immutable SISO continuous or discrete zero-pole-gain model                                                           |
+| `lti(...args)` / `dlti(...args)`                                      | SciPy-compatible continuous (`dt = 0`) and discrete (`dt = 1` default) LTI model factories                           |
+| `isLtiModel(value)`                                                   | Type guard for `TransferFunctionModel`, `StateSpaceModel`, and `ZerosPolesGainModel`                                 |
+| `abcdNormalize(A, B, C, D)` / `abcd_normalize(...)`                   | Normalize and validate `(A, B, C, D)` state-space matrices into consistent 2D arrays (`scipy.signal.abcd_normalize`) |
+| `ss2zpk(A, B, C, D[, input])` / `zpk2ss(z, p, k)`                     | Convert between state-space realizations and zero-pole-gain form                                                     |
+
+### Block-Diagram Interconnections
+
+| Function                                                                           | Description                                                                                                   |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `seriesConnect(sys1, sys2[, out1, in2])` / `systemsModelSeriesConnect(...systems)` | Series (cascade) interconnection `sys2 * sys1` (named `seriesConnect` to preserve CAS Taylor series)          |
+| `parallel(sys1, sys2[, in1, in2, out1, out2])`                                     | Full or partial-channel parallel interconnection `sys1 + sys2`                                                |
+| `feedback(sys1[, sys2, sign])` / `systemsModelFeedbackConnect(sys1[, sys2, opts])` | Negative (sign = -1) or positive (sign = +1) feedback interconnection with algebraic-loop check               |
+| `connect(systems, specOrQ[, inputs, outputs])`                                     | Named-signal (with `sumBlocks` or static `sumblk`) and 1-based index-matrix `Q` block-diagram interconnection |
+
+### Structural, Modal & Norm Analysis
+
+| Function                                                          | Description                                                                                                 |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `ctrb(A, B)` / `controllabilityMatrix(sysOrA[, B])`               | Controllability matrix `[B, A B, ..., A^(n-1) B]`                                                           |
+| `obsv(A, C)` / `observabilityMatrix(sysOrA[, C])`                 | Observability matrix `[C; C A; ...; C A^(n-1)]`                                                             |
+| `pole(sys)` / `zero(sys)`                                         | System poles and zeros (transmission zeros for square MIMO with invertible `D`)                             |
+| `dcgain(sys)`                                                     | Steady-state gain (`H(0)` continuous, `H(1)` discrete; `±Infinity` for integrators)                         |
+| `damp(sysOrPoles[, dt])`                                          | Natural frequencies `wn`, damping ratios ζ, and time constants sorted by ascending `wn`                     |
+| `h2Norm(sys)` / `hinfNorm(sys[, tol])` / `ltiNorm(sys[, p, tol])` | H₂ (Lyapunov Gramian) and H∞ (Bruinsma–Steinbuch Hamiltonian) system norms (preserves vector/matrix `norm`) |
+
+### Frequency Responses & Stability Margins
+
+| Function                                                  | Description                                                                                                       |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `freqs(b, a[, worN])`                                     | Analog complex frequency response `B(jw) / A(jw)` (`scipy.signal.freqs`)                                          |
+| `freqresp(sys[, w, n])` / `dfreqresp(sys[, w, n, whole])` | Continuous `H(jw)` (`rad/s`) and discrete `H(e^{jw})` (`rad/sample`) complex frequency responses                  |
+| `bode(sys[, w, n])` / `dbode(sys[, w, n])`                | Bode magnitude (dB) and unwrapped phase (deg); `dbode` follows SciPy `w` in rad/sample → returned `w / dt`        |
+| `allmargin(sys)` / `margin(sys)`                          | Exact polynomial gain, phase, and delay stability margins and crossover frequencies for continuous & discrete LTI |
+
+### Time-Domain Simulation & Metrics
+
+| Function                                                                        | Description                                                                                                  |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `step(sys[, opts])` / `dstep(sys[, opts])`                                      | Continuous and discrete unit step responses                                                                  |
+| `impulse(sys[, opts])` / `dimpulse(sys[, opts])`                                | Continuous unit impulse and discrete unit pulse responses                                                    |
+| `initial(sys, x0[, optsOrT])`                                                   | Zero-input initial-condition response (`C exp(At) x0` continuous, `C A^k x0` discrete)                       |
+| `lsim(sys, u[, t, x0, opts])` / `dlsim(sys, u[, t, x0])`                        | Linear simulation with exact FOH (`interp = true`) / ZOH (`interp = false`) discretization and discrete loop |
+| `stateResponse(sys, u[, t, x0, opts])`                                          | Full state and output trajectory accepting sampled arrays or `(t) => u(t)` callbacks                         |
+| `stepinfo(yOrSys[, t, yfinal, yinit, opts])` / `lsiminfo(y[, t, yfinal, opts])` | MATLAB-convention rise time (10–90%), settling time (2%), overshoot, undershoot, peak, and extrema metrics   |
+
+### Controller & Estimator Design
+
+| Function                                                 | Description                                                                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `lqr(A, B, Q, R[, N])` / `dlqr(A, B, Q, R[, N])`         | Continuous and discrete Linear Quadratic Regulator `{ K, S, E }` (also accepts `(sys, Q, R[, N])`)            |
+| `placePoles(A, B, poles[, opts])` / `place_poles(...)`   | MIMO/SISO pole placement via Yang–Tits (`'YT'`) and Kautsky–Nichols–Van Dooren (`'KNV0'`) plus SISO Ackermann |
+| `place(A, B, poles)` / `stateFeedbackGains(sysOrA, ...)` | State-feedback gain matrix `K` placing `eig(A - B K) = poles`                                                 |
+| `kalmanEstimator(sys, Q, R[, N, G])`                     | Steady-state continuous or discrete Kalman estimator `{ estimator, L, P, M?, poles }`                         |
+
+### Details
+
+- All LTI models also expose chainable methods (`.toTf()`, `.toSs()`, `.toZpk()`, `.toDiscrete(dt, method)`, `.series(other)`, `.parallel(other)`, `.feedback(other, sign)`, `.poles()`, `.zeros()`, `.dcgain()`, `.damp()`, `.norm(p)`, `.bode()`, `.freqresp()`, `.step()`, `.impulse()`, `.lsim()`).
+- Existing low-level signal functions (`tf2ss`, `ss2tf`, `tf2zpk`, `zpk2tf`, `cont2discrete`, `stepResponse`, `impulseResponse`, `freqz`) and `care`/`dare`/`dlyap` remain unchanged.
+
+---
+
 ## Geometry
 
 Geometric operations on 2D/3D/nD coordinate arrays.
@@ -3490,7 +3562,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1949 exports).
+> `@danielsimonjr/mathts-functions` (2004 exports).
 
 ### Functions by category
 
@@ -4538,6 +4610,59 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
+**Control Systems** (51):
+`abcd_normalize` (control)
+`abcdNormalize` (control)
+`allmargin` (control)
+`bode` (control)
+`connect` (control)
+`controllabilityMatrix` (control)
+`ctrb` (control)
+`damp` (control)
+`dbode` (control)
+`dcgain` (control)
+`dfreqresp` (control)
+`dimpulse` (control)
+`dlqr` (control)
+`dlsim` (control)
+`dlti` (control)
+`dstep` (control)
+`feedback` (control)
+`freqresp` (control)
+`freqs` (control)
+`h2Norm` (control)
+`hinfNorm` (control)
+`impulse` (control)
+`initial` (control)
+`isLtiModel` (control)
+`kalmanEstimator` (control)
+`lqr` (control)
+`lsim` (control)
+`lsiminfo` (control)
+`lti` (control)
+`ltiNorm` (control)
+`margin` (control)
+`observabilityMatrix` (control)
+`obsv` (control)
+`parallel` (control)
+`place` (control)
+`place_poles` (control)
+`placePoles` (control)
+`pole` (control)
+`seriesConnect` (control)
+`ss` (control)
+`ss2zpk` (control)
+`stateFeedbackGains` (control)
+`stateResponse` (control)
+`step` (control)
+`stepinfo` (control)
+`systemsModelFeedbackConnect` (control)
+`systemsModelSeriesConnect` (control)
+`tf` (control)
+`zero` (control)
+`zpk` (control)
+`zpk2ss` (control)
+
 **Geometry** (82):
 `alphaShape` (geometry)
 `angle2D` (typed)
@@ -5457,7 +5582,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (31)
+### Classes & types (35)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -5486,10 +5611,14 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `QMCEngine`
 `Sobol`
 `Spa`
+`StateSpaceModel`
 `SuperLU`
 `SymbolicMatrix`
 `SymExpr`
 `SymFunction`
+`TransferFunctionModel`
+`ZerosPolesGain`
+`ZerosPolesGainModel`
 
 ### Namespace aggregates (16)
 

@@ -547,6 +547,7 @@ const DOMAIN_SUPPLEMENT = {
   Algebra: ['expand', 'factor', 'reduce', 'simplify', 'variables'],
   'Complex Number Utilities': ['conj', 're'],
   'Finance & Actuarial': ['rate'],
+  'Control Systems': ['freqs', 'parallel', 'step'],
 };
 
 /**
