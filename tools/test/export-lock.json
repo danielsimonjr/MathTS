@@ -4845,6 +4845,15 @@
       "ArgumentsError": {
         "kind": "function"
       },
+      "ArrayCoercionOptions": {
+        "kind": "type"
+      },
+      "ArrayConvertibleMatrix": {
+        "kind": "type"
+      },
+      "ArrayCreationInput": {
+        "kind": "type"
+      },
       "AsecCallable": {
         "kind": "type"
       },
@@ -5166,6 +5175,12 @@
       "ForcingFunction": {
         "kind": "type"
       },
+      "FreqspaceFlag": {
+        "kind": "type"
+      },
+      "FreqspaceMeshgridResult": {
+        "kind": "type"
+      },
       "FrequencyResponse": {
         "kind": "type"
       },
@@ -5262,6 +5277,9 @@
       "GeometricDiscrepancyOptions": {
         "kind": "type"
       },
+      "GeomspaceOptions": {
+        "kind": "type"
+      },
       "GlmFamily": {
         "kind": "type"
       },
@@ -5335,6 +5353,9 @@
         "kind": "type"
       },
       "ImportOptions": {
+        "kind": "type"
+      },
+      "IndicesOptions": {
         "kind": "type"
       },
       "Interval": {
@@ -5421,6 +5442,9 @@
       "LinregressResult": {
         "kind": "type"
       },
+      "LinspaceOptions": {
+        "kind": "type"
+      },
       "LjungBoxResult": {
         "kind": "type"
       },
@@ -5434,6 +5458,9 @@
         "kind": "type"
       },
       "LogisticRegressionResult": {
+        "kind": "type"
+      },
+      "LogspaceOptions": {
         "kind": "type"
       },
       "LombScargleOptions": {
@@ -5520,6 +5547,12 @@
       "MeshResult": {
         "kind": "type"
       },
+      "MeshgridIndexing": {
+        "kind": "type"
+      },
+      "MeshgridOptions": {
+        "kind": "type"
+      },
       "MinCutResult": {
         "kind": "type"
       },
@@ -5583,6 +5616,12 @@
       "NelderMeadOptions": {
         "kind": "type"
       },
+      "NestedConvertibleTensor": {
+        "kind": "type"
+      },
+      "NestedValues": {
+        "kind": "type"
+      },
       "NewtonOptions": {
         "kind": "type"
       },
@@ -5614,6 +5653,9 @@
         "kind": "type"
       },
       "NumericJacobianOptions": {
+        "kind": "type"
+      },
+      "NumericTypedArray": {
         "kind": "type"
       },
       "ODEMatrixSolution": {
@@ -6192,6 +6234,9 @@
       "apply": {
         "kind": "function"
       },
+      "arange": {
+        "kind": "function"
+      },
       "arcLength": {
         "kind": "function"
       },
@@ -6199,6 +6244,18 @@
         "kind": "function"
       },
       "arg": {
+        "kind": "function"
+      },
+      "array": {
+        "kind": "function"
+      },
+      "asarray": {
+        "kind": "function"
+      },
+      "asarrayChkfinite": {
+        "kind": "function"
+      },
+      "ascontiguousarray": {
         "kind": "function"
       },
       "asec": {
@@ -6370,6 +6427,9 @@
         "kind": "function"
       },
       "blackmanHarrisWindow": {
+        "kind": "function"
+      },
+      "block": {
         "kind": "function"
       },
       "blockDiag": {
@@ -6700,6 +6760,12 @@
         "kind": "function"
       },
       "coordinateTransform": {
+        "kind": "function"
+      },
+      "copy": {
+        "kind": "function"
+      },
+      "copyArray": {
         "kind": "function"
       },
       "corr": {
@@ -7116,6 +7182,12 @@
       "diag": {
         "kind": "function"
       },
+      "diagMatrix": {
+        "kind": "function"
+      },
+      "diagflat": {
+        "kind": "function"
+      },
       "diff": {
         "kind": "function"
       },
@@ -7299,6 +7371,12 @@
       "ellipticPi": {
         "kind": "function"
       },
+      "empty": {
+        "kind": "function"
+      },
+      "emptyLike": {
+        "kind": "function"
+      },
       "enableGpu": {
         "kind": "function"
       },
@@ -7402,6 +7480,9 @@
         "kind": "function"
       },
       "exponentialWindow": {
+        "kind": "function"
+      },
+      "eye": {
         "kind": "function"
       },
       "fCDF": {
@@ -7545,6 +7626,9 @@
       "frechetDistance": {
         "kind": "function"
       },
+      "freqspace": {
+        "kind": "function"
+      },
       "freqz": {
         "kind": "function"
       },
@@ -7558,6 +7642,9 @@
         "kind": "function"
       },
       "frobeniusNumber": {
+        "kind": "function"
+      },
+      "fromfunction": {
         "kind": "function"
       },
       "frontToJson": {
@@ -7582,6 +7669,12 @@
         "kind": "function"
       },
       "fsum": {
+        "kind": "function"
+      },
+      "full": {
+        "kind": "function"
+      },
+      "fullLike": {
         "kind": "function"
       },
       "fullSimplify": {
@@ -7666,6 +7759,9 @@
         "kind": "function"
       },
       "geometricPMF": {
+        "kind": "function"
+      },
+      "geomspace": {
         "kind": "function"
       },
       "getAssumptions": {
@@ -7918,6 +8014,9 @@
         "kind": "function"
       },
       "indexFn": {
+        "kind": "function"
+      },
+      "indices": {
         "kind": "function"
       },
       "inexactNumberQ": {
@@ -8421,6 +8520,9 @@
       "linsolve": {
         "kind": "function"
       },
+      "linspace": {
+        "kind": "function"
+      },
       "liouvilleLambda": {
         "kind": "function"
       },
@@ -8470,6 +8572,12 @@
         "kind": "function"
       },
       "logisticRegression": {
+        "kind": "function"
+      },
+      "logpts": {
+        "kind": "function"
+      },
+      "logspace": {
         "kind": "function"
       },
       "logsumexp": {
@@ -8682,6 +8790,9 @@
       "mertens": {
         "kind": "function"
       },
+      "meshgrid": {
+        "kind": "function"
+      },
       "min": {
         "kind": "function"
       },
@@ -8829,6 +8940,9 @@
       "narayana": {
         "kind": "function"
       },
+      "ndgrid": {
+        "kind": "function"
+      },
       "nearestNeighbor": {
         "kind": "function"
       },
@@ -8953,6 +9067,9 @@
         "kind": "function"
       },
       "ones": {
+        "kind": "function"
+      },
+      "onesLike": {
         "kind": "function"
       },
       "or": {
@@ -9447,7 +9564,13 @@
       "remez": {
         "kind": "function"
       },
+      "repelem": {
+        "kind": "function"
+      },
       "replacer": {
+        "kind": "function"
+      },
+      "repmat": {
         "kind": "function"
       },
       "resample": {
@@ -10113,6 +10236,9 @@
       "trapzF64": {
         "kind": "function"
       },
+      "tri": {
+        "kind": "function"
+      },
       "triangleArea": {
         "kind": "function"
       },
@@ -10402,6 +10528,9 @@
         "kind": "function"
       },
       "zeros": {
+        "kind": "function"
+      },
+      "zerosLike": {
         "kind": "function"
       },
       "zeta": {

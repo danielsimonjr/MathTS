@@ -1,0 +1,3 @@
+### Added
+
+- **Array creation and coordinate grids (`#1604` / `FN-ARR-1`):** added NumPy, MATLAB, and Mathcad array builders to `@danielsimonjr/mathts-functions`: numeric ranges (`linspace`, `logspace`, `geomspace`, `arange`, `logpts`, `freqspace`), coordinate grids (`meshgrid`, `ndgrid`, `indices`, `fromfunction`), shaped fills (`full`, `empty`, `fullLike`, `onesLike`, `zerosLike`, `emptyLike`), matrix & repetition builders (`eye`, `tri`, `diagflat`, `diagMatrix`, `repmat`, `repelem`, `block`), and array coercion/checks (`array`, `asarray`, `asarrayChkfinite`, `ascontiguousarray`, `copyArray` / `copy`), all guarded by `assertAllocSize` and leaving mathjs-compatible `identity`, `diag`, `range`, `ones`, and `zeros` unchanged.

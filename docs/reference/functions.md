@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1475** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1504** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1475 exports).
+> `@danielsimonjr/mathts-functions` (1504 exports).
 
 ### Functions by category
 
@@ -4010,7 +4010,7 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (29):
+**Matrix Construction & Manipulation** (30):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
@@ -4020,6 +4020,7 @@ await terminatePool();
 `filter` (factories)
 `flatten` (factories)
 `forEach` (factories)
+`full` (typed)
 `getMatrixDataType` (factories)
 `identity` (factories)
 `index` (factories)
@@ -4627,12 +4628,20 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (183):
+**Other exports (uncategorized)** (211):
+`arange` (typed)
+`array` (typed)
+`asarray` (typed)
+`asarrayChkfinite` (typed)
+`ascontiguousarray` (typed)
+`block` (typed)
 `centeredInterval` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
 `compile` (support)
 `computeUncertainty` (cas)
+`copy` (typed)
+`copyArray` (typed)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -4701,14 +4710,24 @@ await terminatePool();
 `createXgcd` (factories)
 `cyl2xyz` (typed)
 `den` (typed)
+`diagflat` (typed)
+`diagMatrix` (typed)
 `digits` (typed)
 `eigSym3` (geometry)
+`empty` (typed)
+`emptyLike` (typed)
+`eye` (typed)
 `floorDivide` (typed)
+`freqspace` (typed)
+`fromfunction` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`fullLike` (typed)
+`geomspace` (typed)
 `importFactory` (support)
+`indices` (typed)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
@@ -4758,6 +4777,9 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`linspace` (typed)
+`logpts` (typed)
+`logspace` (typed)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4771,13 +4793,16 @@ await terminatePool();
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`meshgrid` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
+`ndgrid` (typed)
 `NoClosedFormError` (cas)
 `num` (typed)
 `numeratorDenominator` (typed)
+`onesLike` (typed)
 `parallelAxis` (geometry)
 `pol2xy` (typed)
 `precision` (typed)
@@ -4788,11 +4813,14 @@ await terminatePool();
 `quatRotate` (geometry)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`repelem` (typed)
+`repmat` (typed)
 `rotateTensor` (geometry)
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `solveBoxLcp` (numeric)
 `sph2xyz` (typed)
+`tri` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4811,6 +4839,7 @@ await terminatePool();
 `xy2pol` (typed)
 `xyz2cyl` (typed)
 `xyz2sph` (typed)
+`zerosLike` (typed)
 
 ### Constants & values (82)
 
