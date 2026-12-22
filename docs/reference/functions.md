@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1669** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1682** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1682 exports).
 
 ### Functions by category
 
@@ -4629,7 +4629,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (378):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -4919,12 +4919,17 @@ await terminatePool();
 `rfft2` (signal)
 `rfftn` (signal)
 `rotateTensor` (geometry)
+`sbval` (numeric)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
+`SolidDisplacementCondition` (numeric)
+`SolidFixedCondition` (numeric)
+`SolidMechanicsStrain` (numeric)
+`SolidMechanicsStress` (numeric)
 `solveBoxLcp` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
@@ -4955,11 +4960,16 @@ await terminatePool();
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`statespace` (numeric)
+`StepMonitor` (numeric)
 `stftmag2sig` (signal)
+`Stiffb` (numeric)
+`Stiffr` (numeric)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
+`SystemModelSimulate` (numeric)
 `tand` (typed)
 `tfqmr` (numeric)
 `tobsr` (numeric)
@@ -4987,6 +4997,9 @@ await terminatePool();
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 `vmd` (signal)
+`VonMisesStress` (numeric)
+`WorkingPrecision` (numeric)
+`Wronskian` (cas)
 `wvd` (signal)
 `xcorr2` (signal)
 `xspectrogram` (signal)

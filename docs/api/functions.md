@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1682 exports).
 
 ### Functions by category
 
@@ -1888,7 +1888,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (378):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -2178,12 +2178,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rfft2` (signal)
 `rfftn` (signal)
 `rotateTensor` (geometry)
+`sbval` (numeric)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
+`SolidDisplacementCondition` (numeric)
+`SolidFixedCondition` (numeric)
+`SolidMechanicsStrain` (numeric)
+`SolidMechanicsStress` (numeric)
 `solveBoxLcp` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
@@ -2214,11 +2219,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`statespace` (numeric)
+`StepMonitor` (numeric)
 `stftmag2sig` (signal)
+`Stiffb` (numeric)
+`Stiffr` (numeric)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
+`SystemModelSimulate` (numeric)
 `tand` (typed)
 `tfqmr` (numeric)
 `tobsr` (numeric)
@@ -2246,6 +2256,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 `vmd` (signal)
+`VonMisesStress` (numeric)
+`WorkingPrecision` (numeric)
+`Wronskian` (cas)
 `wvd` (signal)
 `xcorr2` (signal)
 `xspectrogram` (signal)

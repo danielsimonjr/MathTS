@@ -6159,6 +6159,12 @@
       "MathNode": {
         "kind": "type"
       },
+      "MathcadODESolution": {
+        "kind": "type"
+      },
+      "MathcadStiffOptions": {
+        "kind": "type"
+      },
       "Matrix": {
         "kind": "type"
       },
@@ -6284,6 +6290,9 @@
       },
       "NoClosedFormError": {
         "kind": "function"
+      },
+      "NonlinearOdeSystemModel": {
+        "kind": "type"
       },
       "NormalityTestResult": {
         "kind": "type"
@@ -6427,6 +6436,9 @@
         "kind": "type"
       },
       "Preconditioner": {
+        "kind": "type"
+      },
+      "PrescribedDisplacement": {
         "kind": "type"
       },
       "ProcrustesResult": {
@@ -6615,6 +6627,9 @@
       "SampleSeedOptions": {
         "kind": "type"
       },
+      "SbvalOptions": {
+        "kind": "type"
+      },
       "ScalarBatchResult": {
         "kind": "type"
       },
@@ -6712,6 +6727,48 @@
         "kind": "function"
       },
       "SobolOptions": {
+        "kind": "type"
+      },
+      "SolidBoundaryPredicate": {
+        "kind": "type"
+      },
+      "SolidDisplacementCondition": {
+        "kind": "function"
+      },
+      "SolidDisplacementConditionOptions": {
+        "kind": "type"
+      },
+      "SolidDisplacementConditionSpec": {
+        "kind": "type"
+      },
+      "SolidFixedCondition": {
+        "kind": "function"
+      },
+      "SolidFixedConditionOptions": {
+        "kind": "type"
+      },
+      "SolidFixedConditionSpec": {
+        "kind": "type"
+      },
+      "SolidMechanicsMaterial": {
+        "kind": "type"
+      },
+      "SolidMechanicsStrain": {
+        "kind": "function"
+      },
+      "SolidMechanicsStrainOptions": {
+        "kind": "type"
+      },
+      "SolidMechanicsStrainResult": {
+        "kind": "type"
+      },
+      "SolidMechanicsStress": {
+        "kind": "function"
+      },
+      "SolidMechanicsStressOptions": {
+        "kind": "type"
+      },
+      "SolidMechanicsStressResult": {
         "kind": "type"
       },
       "SolveDAEOptions": {
@@ -6816,7 +6873,37 @@
       "StateSpace": {
         "kind": "type"
       },
+      "StateSpaceInputForcing": {
+        "kind": "type"
+      },
+      "StateSpaceOptions": {
+        "kind": "type"
+      },
+      "StateSpaceSolution": {
+        "kind": "type"
+      },
+      "StateSpaceSystemModel": {
+        "kind": "type"
+      },
       "StdCallable": {
+        "kind": "type"
+      },
+      "StepMonitor": {
+        "kind": "function"
+      },
+      "StepMonitorCallback": {
+        "kind": "type"
+      },
+      "StepMonitorEntry": {
+        "kind": "type"
+      },
+      "StepMonitorFactory": {
+        "kind": "type"
+      },
+      "StepMonitorRecorder": {
+        "kind": "type"
+      },
+      "StepMonitorSpec": {
         "kind": "type"
       },
       "StftBoundary": {
@@ -6840,6 +6927,12 @@
       "StiffODESolverOptions": {
         "kind": "type"
       },
+      "Stiffb": {
+        "kind": "function"
+      },
+      "Stiffr": {
+        "kind": "function"
+      },
       "StringOptions": {
         "kind": "type"
       },
@@ -6856,6 +6949,18 @@
         "kind": "type"
       },
       "SymbfactResult": {
+        "kind": "type"
+      },
+      "SystemModelInput": {
+        "kind": "type"
+      },
+      "SystemModelSimulate": {
+        "kind": "function"
+      },
+      "SystemModelSimulateOptions": {
+        "kind": "type"
+      },
+      "SystemModelSimulationResult": {
         "kind": "type"
       },
       "TTestPowerAlternative": {
@@ -6877,6 +6982,9 @@
         "kind": "type"
       },
       "TransferFunction": {
+        "kind": "type"
+      },
+      "TransferFunctionSystemModel": {
         "kind": "type"
       },
       "TrigMatrix": {
@@ -6927,6 +7035,15 @@
       "VmdResult": {
         "kind": "type"
       },
+      "VonMisesStress": {
+        "kind": "function"
+      },
+      "VonMisesStressInput": {
+        "kind": "type"
+      },
+      "VonMisesStressOptions": {
+        "kind": "type"
+      },
       "VoronoiResult": {
         "kind": "type"
       },
@@ -6937,6 +7054,24 @@
         "kind": "type"
       },
       "WindowOptions": {
+        "kind": "type"
+      },
+      "WorkingPrecision": {
+        "kind": "function"
+      },
+      "WorkingPrecisionFactory": {
+        "kind": "type"
+      },
+      "WorkingPrecisionSpec": {
+        "kind": "type"
+      },
+      "WorkingPrecisionValue": {
+        "kind": "type"
+      },
+      "Wronskian": {
+        "kind": "function"
+      },
+      "WronskianOptions": {
         "kind": "type"
       },
       "WvdOptions": {
@@ -10806,6 +10941,9 @@
       "sawtooth": {
         "kind": "function"
       },
+      "sbval": {
+        "kind": "function"
+      },
       "scalar": {
         "kind": "object"
       },
@@ -11236,6 +11374,9 @@
         "kind": "function"
       },
       "ss2tf": {
+        "kind": "function"
+      },
+      "statespace": {
         "kind": "function"
       },
       "std": {

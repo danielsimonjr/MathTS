@@ -4,7 +4,63 @@ export type {
   ODEOptions,
   ForcingFunction,
   SolveODEFunction,
+  StepMonitorCallback,
+  StepMonitorEntry,
+  StepMonitorRecorder,
+  StepMonitorSpec,
+  WorkingPrecisionSpec,
+  WorkingPrecisionValue,
 } from './ode/solveODE.js';
+
+export {
+  StepMonitor,
+  WorkingPrecision,
+  type StepMonitorFactory,
+  type WorkingPrecisionFactory,
+} from './ode/ode-options.js';
+
+export { sbval, statespace, Stiffb, Stiffr } from './ode/mathcad-ode.js';
+export type {
+  SbvalOptions,
+  StateSpaceInputForcing,
+  StateSpaceOptions,
+  StateSpaceSolution,
+  MathcadStiffOptions,
+  MathcadODESolution,
+} from './ode/mathcad-ode.js';
+
+export { SystemModelSimulate } from './ode/system-model-simulate.js';
+export type {
+  StateSpaceSystemModel,
+  TransferFunctionSystemModel,
+  NonlinearOdeSystemModel,
+  SystemModelInput,
+  SystemModelSimulateOptions,
+  SystemModelSimulationResult,
+} from './ode/system-model-simulate.js';
+
+export {
+  SolidDisplacementCondition,
+  SolidFixedCondition,
+  SolidMechanicsStrain,
+  SolidMechanicsStress,
+  VonMisesStress,
+} from './mechanics/solid-mechanics.js';
+export type {
+  SolidBoundaryPredicate,
+  PrescribedDisplacement,
+  SolidDisplacementConditionOptions,
+  SolidDisplacementConditionSpec,
+  SolidFixedConditionOptions,
+  SolidFixedConditionSpec,
+  SolidMechanicsStrainOptions,
+  SolidMechanicsStrainResult,
+  SolidMechanicsMaterial,
+  SolidMechanicsStressOptions,
+  SolidMechanicsStressResult,
+  VonMisesStressInput,
+  VonMisesStressOptions,
+} from './mechanics/solid-mechanics.js';
 
 export { clamp, sigmoid } from './elementwise-and-fitting/cumulative-and-log-domain.js';
 
