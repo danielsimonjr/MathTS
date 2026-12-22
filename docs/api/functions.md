@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1456 exports).
+> `@danielsimonjr/mathts-functions` (1467 exports).
 
 ### Functions by category
 
@@ -718,58 +718,32 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `smallerEq` (typed)
 `unequal` (typed)
 
-**Trigonometry** (54):
+**Trigonometry** (28):
 `acos` (typed)
-`acosd` (typed)
 `acosh` (typed)
 `acot` (typed)
-`acotd` (typed)
 `acoth` (factories)
 `acsc` (typed)
-`acscd` (typed)
 `acsch` (factories)
 `asec` (typed)
-`asecd` (typed)
 `asech` (factories)
 `asin` (typed)
-`asind` (typed)
 `asinh` (typed)
 `atan` (typed)
 `atan2` (typed)
-`atan2d` (typed)
-`atand` (typed)
 `atanh` (typed)
-`cart2pol` (typed)
-`cart2sph` (typed)
 `cos` (typed)
-`cosd` (typed)
 `cosh` (typed)
-`cospi` (typed)
 `cot` (typed)
-`cotd` (typed)
 `coth` (factories)
 `csc` (typed)
-`cscd` (typed)
 `csch` (factories)
-`dmsList` (typed)
-`fromDMS` (typed)
-`gudermannian` (typed)
-`haversineFn` (typed)
 `hypot` (typed)
-`inverseGudermannian` (typed)
-`inverseHaversine` (typed)
-`pol2cart` (typed)
 `sec` (typed)
-`secd` (typed)
 `sech` (factories)
 `sin` (typed)
-`sincUnnormalized` (typed)
-`sind` (typed)
 `sinh` (typed)
-`sinpi` (typed)
-`sph2cart` (typed)
 `tan` (typed)
-`tand` (typed)
 `tanh` (typed)
 `toDegrees` (typed)
 `toRadians` (typed)
@@ -1091,7 +1065,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (94):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -1111,6 +1085,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `circvar` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
+`discrepancy` (statistics)
 `discreteUniformDist` (typed)
 `entropy` (typed)
 `exponentialCDF` (typed)
@@ -1125,6 +1100,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
 `gevPDF` (statistics)
@@ -1162,6 +1138,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
@@ -1178,6 +1155,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `truncatedNormalMean` (statistics)
 `truncatedNormalPDF` (statistics)
 `uniformDist` (typed)
+`updateDiscrepancy` (statistics)
 `vonMisesPDF` (statistics)
 `weibullDist` (typed)
 `wishartSample` (statistics)
@@ -1374,7 +1352,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (40):
+**Computer Algebra System (CAS)** (39):
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -1386,7 +1364,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `directionalDerivative` (cas)
 `divergence` (cas)
 `fourierSeries` (cas)
-`functionSingularities` (cas)
 `getAssumptions` (cas)
 `gradientSymbolic` (cas)
 `groebnerBasis` (cas)
@@ -1908,9 +1885,21 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (186):
+`acosd` (typed)
+`acotd` (typed)
+`acscd` (typed)
+`asecd` (typed)
+`asind` (typed)
+`atan2d` (typed)
+`atand` (typed)
+`cart2pol` (typed)
+`cart2sph` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`cosd` (typed)
+`cospi` (typed)
+`cotd` (typed)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -1975,14 +1964,22 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cscd` (typed)
 `den` (typed)
+`dmsList` (typed)
 `eigSym3` (geometry)
 `floorDivide` (typed)
+`fromDMS` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`functionSingularities` (cas)
+`gudermannian` (typed)
+`haversineFn` (typed)
 `importFactory` (support)
+`inverseGudermannian` (typed)
+`inverseHaversine` (typed)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -2046,13 +2043,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `NoClosedFormError` (cas)
 `num` (typed)
 `parallelAxis` (geometry)
+`pol2cart` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
 `rotateTensor` (geometry)
+`secd` (typed)
+`sincUnnormalized` (typed)
+`sind` (typed)
+`sinpi` (typed)
 `solveBoxLcp` (numeric)
+`sph2cart` (typed)
+`tand` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -2145,16 +2149,23 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (16)
 
 `ArgumentsError`
 `Chain`
 `FibonacciHeap`
+`Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LatinHypercube`
 `MatrixIndex`
+`MultinomialQMC`
+`MultivariateNormalQMC`
 `Parser`
+`PoissonDisk`
+`QMCEngine`
+`Sobol`
 `Spa`
 
 ### Namespace aggregates (16)

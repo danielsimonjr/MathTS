@@ -9,6 +9,40 @@ export * from './distribution-functions/cdf-quantile.js';
 export * from './distribution-functions/fit-distribution.js';
 export * from './distribution-functions/multivariate-sampling.js';
 export * from './distribution-functions/mvn.js';
+export {
+  QMCEngine,
+  Halton,
+  Sobol,
+  LatinHypercube,
+  PoissonDisk,
+  MultivariateNormalQMC,
+  MultinomialQMC,
+  type QMCSeed,
+  type QMCOptimization,
+  type QMCEngineOptions,
+  type QMCIntegersOptions,
+  type HaltonOptions,
+  type SobolOptions,
+  type LatinHypercubeOptions,
+  type PoissonDiskHypersphere,
+  type PoissonDiskOptions,
+  type MultivariateNormalQMCOptions,
+  type MultivariateNormalQMCConfig,
+  type MultinomialQMCOptions,
+  type MultinomialQMCConfig,
+} from './distribution-functions/qmc.js';
+export {
+  discrepancy,
+  updateDiscrepancy,
+  geometricDiscrepancy,
+  scale,
+  type DiscrepancyMethod,
+  type DiscrepancyOptions,
+  type GeometricDiscrepancyMethod,
+  type GeometricDiscrepancyMetric,
+  type GeometricDiscrepancyOptions,
+  type ScaleOptions,
+} from './distribution-functions/qmc-discrepancy.js';
 export * from './distribution-functions/specialized-families.js';
 export * from './statistical-models/gaussian-process.js';
 export * from './statistical-models/linear-regression.js';

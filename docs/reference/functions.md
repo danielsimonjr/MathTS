@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1456** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1467** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -325,47 +325,29 @@ deepEqual([1, 2, 3], [1, 2, 3]); // true
 
 Functions support `number`, `Complex`, `BigNumber`, and synchronous `Float64Array`.
 
-| Function                         | Description                                                                             | Accel                   |
-| -------------------------------- | --------------------------------------------------------------------------------------- | ----------------------- |
-| `sin(x)`                         | Sine                                                                                    | WASM ([16384, 65536))   |
-| `cos(x)`                         | Cosine                                                                                  | WASM (≥16384)           |
-| `tan(x)`                         | Tangent                                                                                 | —                       |
-| `csc(x)` `cot(x)`                | Cosecant, cotangent                                                                     | —                       |
-| `sec(x)`                         | Secant                                                                                  | WASM ([16384, 1048576)) |
-| `asin(x)` `acos(x)` `atan(x)`    | Inverse sine, cosine, tangent                                                           | —                       |
-| `atan2(y, x)`                    | Two-argument arctangent                                                                 | —                       |
-| `acsc(x)` `asec(x)` `acot(x)`    | Inverse cosecant, secant, cotangent                                                     | —                       |
-| `sinh(x)` `cosh(x)` `tanh(x)`    | Hyperbolic sine, cosine, tangent                                                        | —                       |
-| `asinh(x)` `acosh(x)`            | Inverse hyperbolic sine, cosine                                                         | —                       |
-| `atanh(x)`                       | Inverse hyperbolic tangent                                                              | WASM (≥16384)           |
-| `csch(x)` `sech(x)` `coth(x)`    | Hyperbolic cosecant, secant, cotangent                                                  | —                       |
-| `acsch(x)` `asech(x)` `acoth(x)` | Inverse hyperbolic csc/sec/cot                                                          | —                       |
-| `sind(x)` `cosd(x)` `tand(x)`    | Degree-based sine, cosine, tangent (exact mod 360°; MATLAB / Mathematica `SinDegrees`…) | —                       |
-| `cscd(x)` `secd(x)` `cotd(x)`    | Degree-based cosecant, secant, cotangent (exact mod 360°)                               | —                       |
-| `asind(x)` `acosd(x)` `atand(x)` | Inverse sine, cosine, tangent in degrees                                                | —                       |
-| `acscd(x)` `asecd(x)` `acotd(x)` | Inverse cosecant, secant, cotangent in degrees                                          | —                       |
-| `atan2d(y, x)`                   | Two-argument arctangent in degrees `[-180, 180]`                                        | —                       |
-| `sinpi(x)` `cospi(x)`            | Exact `sin(πx)` and `cos(πx)` without rounding error near integers/half-integers        | —                       |
-| `toRadians(deg)`                 | Convert degrees to radians (scalars, arrays, `Float64Array`, and matrices)              | —                       |
-| `toDegrees(rad)`                 | Convert radians to degrees (scalars, arrays, `Float64Array`, and matrices)              | —                       |
-| `hypot(a, b, …)`                 | Hypotenuse `sqrt(Σ xᵢ²)`                                                                | —                       |
-| `cart2pol(x, y[, z])`            | Cartesian to polar `{ theta, rho }` or cylindrical `{ theta, rho, z }` (MATLAB)         | —                       |
-| `pol2cart(theta, rho[, z])`      | Polar or cylindrical to Cartesian `{ x, y }` or `{ x, y, z }` (MATLAB)                  | —                       |
-| `cart2sph(x, y, z)`              | Cartesian to spherical `{ azimuth, elevation, r }` (MATLAB convention)                  | —                       |
-| `sph2cart(az, el, r)`            | Spherical to Cartesian `{ x, y, z }` (MATLAB convention)                                | —                       |
-| `gudermannian(x)`                | Gudermannian function `gd(x) = atan(sinh(x))` without large-`                           | x                       | ` overflow | —   |
-| `inverseGudermannian(x)`         | Inverse Gudermannian `gd⁻¹(x) = asinh(tan(x))` on `[-π/2, π/2]`                         | —                       |
-| `haversineFn(z)`                 | Trigonometric haversine `sin(z/2)²` (distinct from geodesic distance)                   | —                       |
-| `inverseHaversine(y)`            | Inverse haversine `2·asin(√y)` on `[0, 1]`                                              | —                       |
-| `dmsList(angle)`                 | Convert decimal degrees (or DMS string) to `[deg, min, sec]` (Mathematica `DMSList`)    | —                       |
-| `fromDMS(dms)`                   | Convert `[d, m, s]`, scalar, or DMS string to decimal degrees (Mathematica `FromDMS`)   | —                       |
-| `sincUnnormalized(x)`            | Unnormalized cardinal sine `sin(x)/x` with `1` at `0` (Mathcad convention)              | —                       |
+| Function                         | Description                            | Accel                   |
+| -------------------------------- | -------------------------------------- | ----------------------- |
+| `sin(x)`                         | Sine                                   | WASM ([16384, 65536))   |
+| `cos(x)`                         | Cosine                                 | WASM (≥16384)           |
+| `tan(x)`                         | Tangent                                | —                       |
+| `csc(x)` `cot(x)`                | Cosecant, cotangent                    | —                       |
+| `sec(x)`                         | Secant                                 | WASM ([16384, 1048576)) |
+| `asin(x)` `acos(x)` `atan(x)`    | Inverse sine, cosine, tangent          | —                       |
+| `atan2(y, x)`                    | Two-argument arctangent                | —                       |
+| `acsc(x)` `asec(x)` `acot(x)`    | Inverse cosecant, secant, cotangent    | —                       |
+| `sinh(x)` `cosh(x)` `tanh(x)`    | Hyperbolic sine, cosine, tangent       | —                       |
+| `asinh(x)` `acosh(x)`            | Inverse hyperbolic sine, cosine        | —                       |
+| `atanh(x)`                       | Inverse hyperbolic tangent             | WASM (≥16384)           |
+| `csch(x)` `sech(x)` `coth(x)`    | Hyperbolic cosecant, secant, cotangent | —                       |
+| `acsch(x)` `asech(x)` `acoth(x)` | Inverse hyperbolic csc/sec/cot         | —                       |
+| `toRadians(deg)`                 | Convert degrees to radians             | —                       |
+| `toDegrees(rad)`                 | Convert radians to degrees             | —                       |
+| `hypot(a, b, …)`                 | Hypotenuse `sqrt(Σ xᵢ²)`               | —                       |
 
 ### Details
 
-- Standard trig arguments and results are in **radians**; use `sind`/`cosd`/…
-  for exact degree-based trigonometry, `sinpi`/`cospi` for exact π-scaled
-  trigonometry, or convert with `toRadians` and `toDegrees`.
+- All arguments and results are in **radians**; convert with `toRadians` and
+  `toDegrees`.
 - Reciprocal functions (`csc`, `sec`, `cot`) and their hyperbolic counterparts
   diverge at their poles and return `Infinity` or `NaN` there.
 - `atan2(y, x)` resolves the correct quadrant from the signs of both arguments;
@@ -1056,6 +1038,24 @@ Constructors returning objects with `pdf`, `cdf`, `quantile`, and
 | `random([min, max])`     | Uniform random number           |
 | `randomInt([min, max])`  | Uniform random integer          |
 | `pickRandom(array[, n])` | Random element(s) from an array |
+
+### Quasi-Monte Carlo sampling
+
+Low-discrepancy sequence engines and space-filling diagnostics matching `scipy.stats.qmc` (SciPy 1.18.1), exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions`.
+
+| Function / Class                               | Description                                                                                                                                                                                           | Accel |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| `QMCEngine`                                    | Abstract base class for QMC samplers (`d`, `numGenerated`, `random(n)`, `integers(lBounds[, opts])`, `reset()`, `fastForward(n)`, seeded PRNG, optional `'random-cd'`/`'lloyd'`)                      | —     |
+| `Halton(d[, opts])`                            | Prime-base Van der Corput / Halton low-discrepancy sequence in `[0, 1)^d`; `opts.scramble` (default `true`) applies Owen (2017) random digit permutations                                             | —     |
+| `Sobol(d[, opts])`                             | Gray-code Sobol' sequence with embedded Joe & Kuo direction numbers (`d ≤ 256`, `bits` default `30`, up to `64`), LMS scrambling, and `randomBase2(m)`                                                | —     |
+| `LatinHypercube(d[, opts])`                    | Stratified Latin Hypercube Sampling (`strength: 1` classic/centered or `strength: 2` orthogonal-array LHS for `n = p²`, plus `'random-cd'` / `'lloyd'` optimization)                                  | —     |
+| `PoissonDisk(d[, opts])`                       | Bridson's blue-noise Poisson disk sampler with minimum Euclidean separation `radius`, `'volume'`/`'surface'` hypersphere candidates, custom bounds, and `fillSpace()`                                 | —     |
+| `MultivariateNormalQMC(mean[, cov][, opts])`   | QMC sampling from `N(mean, cov)` via inverse normal CDF or Box–Muller and Cholesky / symmetric-eigen covariance factorization (or `covRoot`); defaults to scrambled `Sobol`                           | —     |
+| `MultinomialQMC(pvals, nTrials[, opts])`       | QMC sampling from a multinomial distribution using a 1-D QMC engine (default scrambled `Sobol`); each sample row sums to `nTrials`                                                                    | —     |
+| `discrepancy(sample[, opts])`                  | Space-filling discrepancy on `[0, 1]^d`: `'CD'` (default), `'WD'`, `'MD'` (squared) and `'L2-star'` (unsquared), with `iterative: true` mode for incremental updates                                  | —     |
+| `updateDiscrepancy(xNew, sample, initialDisc)` | Exact O(n·d) incremental centered-discrepancy (`'CD'`) update when appending `xNew` to `sample`                                                                                                       | —     |
+| `geometricDiscrepancy(sample[, opts])`         | Geometric spacing criterion on `[0, 1]^d`: `'mindist'` (min non-zero distance) or `'mst'` (mean MST edge length) for `'euclidean'`, `'cityblock'`, `'chebyshev'`, `'sqeuclidean'`, or a custom metric | —     |
+| `scale(sample, lBounds, uBounds[, opts])`      | Affine scaling from `[0, 1]^d` to `[lBounds, uBounds]` (or inverse with `{ reverse: true }`); scalar bounds broadcast across dimensions                                                               | —     |
 
 ### Standalone CDF / PDF / quantile surface
 
@@ -1924,7 +1924,6 @@ Symbolic calculus, transforms, and equation solving.
 | `casDerivative(expr, variable)` | Symbolic derivative w.r.t. `variable` (array overload fans out to the worker pool) |
 | `casExpand(expr)` | Expand products / powers, collecting like terms — delegates to the real `expand` engine (`(x+1)^2` → `x^2+2x+1`); array overload resolves to `string[]` (in-process) |
 | `casFactor(expr)` | Factor an expression — delegates to the real `factor` engine (`x^2-1` → `(x-1)*(x+1)`); array overload resolves to `string[]` (in-process) |
-| `functionSingularities(expr[, var, options])` | Find real poles, branch points, and logarithmic singularities of an elementary expression (rational, power, trig, hyperbolic, log, inverse trig, `gamma`), returning `{ variable, conditions, points, singularities }` |
 
 ### Details
 
@@ -2421,7 +2420,7 @@ n ≥ 262 144, `Float64Array` input only, f32 precision) is separate from the wo
 | `spectrogram(x[, opts])`                             | Magnitude spectrogram; each frame is zero-padded to the next power of two (bin `i` at `i / nfft`); default `windowSize` 256 clamped to the signal length                                                                                         | —               |
 | `periodogram(x)`                                     | Power spectral density estimate (JS)                                                                                                                                                                                                             | —               |
 | `groupDelay(b, a, w)`                                | Filter group delay                                                                                                                                                                                                                               | —               |
-| `unwrapPhase(phase[, options])`                      | Remove phase discontinuities (`{ discont, axis, period }`, default `period = 2π`, `discont = period/2`; supports 2-D arrays/matrices with `axis`)                                                                                                | —               |
+| `unwrapPhase(phase)`                                 | Remove 2π phase discontinuities                                                                                                                                                                                                                  | —               |
 | `freqz(b, a)`                                        | Digital filter frequency response                                                                                                                                                                                                                | —               |
 | `zpk2tf(z, p, k)`                                    | Zero-pole-gain → transfer function                                                                                                                                                                                                               | —               |
 
@@ -3393,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1456 exports).
+> `@danielsimonjr/mathts-functions` (1467 exports).
 
 ### Functions by category
 
@@ -3460,58 +3459,32 @@ await terminatePool();
 `smallerEq` (typed)
 `unequal` (typed)
 
-**Trigonometry** (54):
+**Trigonometry** (28):
 `acos` (typed)
-`acosd` (typed)
 `acosh` (typed)
 `acot` (typed)
-`acotd` (typed)
 `acoth` (factories)
 `acsc` (typed)
-`acscd` (typed)
 `acsch` (factories)
 `asec` (typed)
-`asecd` (typed)
 `asech` (factories)
 `asin` (typed)
-`asind` (typed)
 `asinh` (typed)
 `atan` (typed)
 `atan2` (typed)
-`atan2d` (typed)
-`atand` (typed)
 `atanh` (typed)
-`cart2pol` (typed)
-`cart2sph` (typed)
 `cos` (typed)
-`cosd` (typed)
 `cosh` (typed)
-`cospi` (typed)
 `cot` (typed)
-`cotd` (typed)
 `coth` (factories)
 `csc` (typed)
-`cscd` (typed)
 `csch` (factories)
-`dmsList` (typed)
-`fromDMS` (typed)
-`gudermannian` (typed)
-`haversineFn` (typed)
 `hypot` (typed)
-`inverseGudermannian` (typed)
-`inverseHaversine` (typed)
-`pol2cart` (typed)
 `sec` (typed)
-`secd` (typed)
 `sech` (factories)
 `sin` (typed)
-`sincUnnormalized` (typed)
-`sind` (typed)
 `sinh` (typed)
-`sinpi` (typed)
-`sph2cart` (typed)
 `tan` (typed)
-`tand` (typed)
 `tanh` (typed)
 `toDegrees` (typed)
 `toRadians` (typed)
@@ -3833,7 +3806,7 @@ await terminatePool();
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (94):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -3853,6 +3826,7 @@ await terminatePool();
 `circvar` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
+`discrepancy` (statistics)
 `discreteUniformDist` (typed)
 `entropy` (typed)
 `exponentialCDF` (typed)
@@ -3867,6 +3841,7 @@ await terminatePool();
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
 `gevPDF` (statistics)
@@ -3904,6 +3879,7 @@ await terminatePool();
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
@@ -3920,6 +3896,7 @@ await terminatePool();
 `truncatedNormalMean` (statistics)
 `truncatedNormalPDF` (statistics)
 `uniformDist` (typed)
+`updateDiscrepancy` (statistics)
 `vonMisesPDF` (statistics)
 `weibullDist` (typed)
 `wishartSample` (statistics)
@@ -4116,7 +4093,7 @@ await terminatePool();
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (40):
+**Computer Algebra System (CAS)** (39):
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -4128,7 +4105,6 @@ await terminatePool();
 `directionalDerivative` (cas)
 `divergence` (cas)
 `fourierSeries` (cas)
-`functionSingularities` (cas)
 `getAssumptions` (cas)
 `gradientSymbolic` (cas)
 `groebnerBasis` (cas)
@@ -4650,9 +4626,21 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (186):
+`acosd` (typed)
+`acotd` (typed)
+`acscd` (typed)
+`asecd` (typed)
+`asind` (typed)
+`atan2d` (typed)
+`atand` (typed)
+`cart2pol` (typed)
+`cart2sph` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`cosd` (typed)
+`cospi` (typed)
+`cotd` (typed)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -4717,14 +4705,22 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cscd` (typed)
 `den` (typed)
+`dmsList` (typed)
 `eigSym3` (geometry)
 `floorDivide` (typed)
+`fromDMS` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`functionSingularities` (cas)
+`gudermannian` (typed)
+`haversineFn` (typed)
 `importFactory` (support)
+`inverseGudermannian` (typed)
+`inverseHaversine` (typed)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -4788,13 +4784,20 @@ await terminatePool();
 `NoClosedFormError` (cas)
 `num` (typed)
 `parallelAxis` (geometry)
+`pol2cart` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
 `rotateTensor` (geometry)
+`secd` (typed)
+`sincUnnormalized` (typed)
+`sind` (typed)
+`sinpi` (typed)
 `solveBoxLcp` (numeric)
+`sph2cart` (typed)
+`tand` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4887,16 +4890,23 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (16)
 
 `ArgumentsError`
 `Chain`
 `FibonacciHeap`
+`Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LatinHypercube`
 `MatrixIndex`
+`MultinomialQMC`
+`MultivariateNormalQMC`
 `Parser`
+`PoissonDisk`
+`QMCEngine`
+`Sobol`
 `Spa`
 
 ### Namespace aggregates (16)

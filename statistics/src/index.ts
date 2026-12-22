@@ -290,3 +290,41 @@ export type {
   PermutationOptions,
   HotellingResult,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
+
+// ---------------------------------------------------------------------------
+// Quasi-Monte Carlo sampling & discrepancy measures (#1690 / STAT-9)
+// ---------------------------------------------------------------------------
+export {
+  QMCEngine,
+  Halton,
+  Sobol,
+  LatinHypercube,
+  PoissonDisk,
+  MultivariateNormalQMC,
+  MultinomialQMC,
+  discrepancy,
+  updateDiscrepancy,
+  geometricDiscrepancy,
+  scale,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type {
+  QMCSeed,
+  QMCOptimization,
+  QMCEngineOptions,
+  QMCIntegersOptions,
+  HaltonOptions,
+  SobolOptions,
+  LatinHypercubeOptions,
+  PoissonDiskHypersphere,
+  PoissonDiskOptions,
+  MultivariateNormalQMCOptions,
+  MultivariateNormalQMCConfig,
+  MultinomialQMCOptions,
+  MultinomialQMCConfig,
+  DiscrepancyMethod,
+  DiscrepancyOptions,
+  GeometricDiscrepancyMethod,
+  GeometricDiscrepancyMetric,
+  GeometricDiscrepancyOptions,
+  ScaleOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';

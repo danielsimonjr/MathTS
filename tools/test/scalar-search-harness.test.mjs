@@ -14,7 +14,14 @@ import {
   assertBundleRelativeImportsResolve,
 } from '../benchmark/scalar-search/bundle.mjs';
 import pinnedFixture from '../benchmark/scalar-search/pinned-rows.json' with { type: 'json' };
-import { measurePair, median, nodeBinary, parseArgs } from '../benchmark/scalar-search/lib.mjs';
+import {
+  COS_QUAD_NOISY_COEFFICIENTS,
+  cosQuadNoisyDataset,
+  measurePair,
+  median,
+  nodeBinary,
+  parseArgs,
+} from '../benchmark/scalar-search/lib.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -166,3 +173,39 @@ function nodeBinaryWithEnv(env) {
     else process.env.PERF_NODE = savedPerf;
   }
 }
+
+describe('cosQuadNoisyDataset()', () => {
+  test('is deterministic and evaluates x0^2 + 2.5071*cos(x3) - 0.3691 on noiseless rows', () => {
+    const a = cosQuadNoisyDataset({ rows: 50, seed: 42, noiseStd: 0 });
+    const b = cosQuadNoisyDataset({ rows: 50, seed: 42, noiseStd: 0 });
+    assert.equal(a.name, 'cos_quad_noisy');
+    assert.deepEqual(a.variables, ['x0', 'x1', 'x2', 'x3', 'x4']);
+    assert.equal(a.columns.length, 5);
+    assert.equal(a.observed.length, 50);
+    for (let i = 0; i < 50; i++) {
+      const expected =
+        a.columns[0][i] ** 2 +
+        COS_QUAD_NOISY_COEFFICIENTS.cos * Math.cos(a.columns[3][i]) +
+        COS_QUAD_NOISY_COEFFICIENTS.offset;
+      assert.equal(a.clean[i], expected);
+      assert.equal(a.observed[i], expected);
+      assert.equal(a.observed[i], b.observed[i]);
+    }
+  });
+
+  test('adds deterministic finite noise when noiseStd > 0 and rejects bad arguments', () => {
+    const noisy1 = cosQuadNoisyDataset({ rows: 100, seed: 0, noiseStd: 0.1 });
+    const noisy2 = cosQuadNoisyDataset({ rows: 100, seed: 0, noiseStd: 0.1 });
+    let sumSq = 0;
+    for (let i = 0; i < 100; i++) {
+      assert.ok(Number.isFinite(noisy1.observed[i]));
+      assert.equal(noisy1.observed[i], noisy2.observed[i]);
+      const diff = noisy1.observed[i] - noisy1.clean[i];
+      sumSq += diff * diff;
+    }
+    const rms = Math.sqrt(sumSq / 100);
+    assert.ok(rms > 0.05 && rms < 0.2, `expected noise RMS near 0.1, got ${rms}`);
+    assert.throws(() => cosQuadNoisyDataset({ rows: 0 }), RangeError);
+    assert.throws(() => cosQuadNoisyDataset({ noiseStd: -1 }), RangeError);
+  });
+});
