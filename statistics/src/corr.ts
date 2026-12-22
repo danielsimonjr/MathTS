@@ -9,6 +9,7 @@ import {
   squareSumsKeepDigits,
 } from '@danielsimonjr/mathts-core';
 import { typedArrayPairToNumbers } from './numeric-data.js';
+import { corrExtended, type CorrOptions } from './descriptive-measures/reduction-extensions.js';
 
 // Type definitions for corr
 interface MatrixType {
@@ -52,28 +53,7 @@ function buildCorr(
   { typed, matrix, sqrt, sum, subtract, multiply, divide }: CorrDependencies,
   selectedCorrelation?: (left: unknown[], right: unknown[]) => unknown
 ) {
-  /**
-   * Compute the correlation coefficient of a two list with values, For matrices, the matrix correlation coefficient is calculated.
-   *
-   * Syntax:
-   *
-   *     math.corr(A, B)
-   *
-   * Examples:
-   *
-   *     math.corr([1, 2, 3, 4, 5], [4, 5, 6, 7, 8])     // returns 1
-   *     math.corr([1, 2.2, 3, 4.8, 5], [4, 5.3, 6.6, 7, 8])     //returns 0.9569941688503644
-   *     math.corr([[1, 2.2, 3, 4.8, 5], [4, 5.3, 6.6, 7, 8]],[[1, 2.2, 3, 4.8, 5], [4, 5.3, 6.6, 7, 8]])   // returns [1,1]
-   *
-   * See also:
-   *
-   *     median, mean, min, max, sum, prod, std, variance
-   *
-   * @param {Array | Matrix} A The first array or matrix to compute correlation coefficient
-   * @param {Array | Matrix} B The second array or matrix to compute correlation coefficient
-   * @return {*} The correlation coefficient
-   */
-  return typed(name, {
+  const base = typed(name, {
     'Array, Array': function (A: unknown[], B: unknown[]): unknown {
       return _corr(A, B);
     },
@@ -99,6 +79,33 @@ function buildCorr(
       return Array.isArray(res) ? matrix(res) : res;
     },
   });
+  if (selectedCorrelation) return base;
+  const isCollection = (v: unknown): boolean =>
+    Array.isArray(v) ||
+    v instanceof Float64Array ||
+    (v !== null && typeof v === 'object' && 'toArray' in v);
+  const isPlainObj = (v: unknown): v is CorrOptions =>
+    v !== null &&
+    typeof v === 'object' &&
+    !Array.isArray(v) &&
+    !ArrayBuffer.isView(v) &&
+    !('toArray' in v);
+  const corrWithOptions = function corr(...args: unknown[]): unknown {
+    if (args.length === 1 && isCollection(args[0])) return corrExtended(args[0]);
+    if (args.length === 2 && isCollection(args[0]) && isPlainObj(args[1])) {
+      return corrExtended(args[0], undefined, args[1]);
+    }
+    if (
+      args.length === 3 &&
+      isCollection(args[0]) &&
+      isCollection(args[1]) &&
+      isPlainObj(args[2])
+    ) {
+      return corrExtended(args[0], args[1], args[2]);
+    }
+    return base(...args);
+  };
+  return Object.assign(corrWithOptions, base);
   /**
    * Calculate the correlation coefficient between two arrays or matrices.
    * @param {Array | Matrix} A

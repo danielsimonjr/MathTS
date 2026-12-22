@@ -885,6 +885,14 @@
       "names": ["digits"],
       "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
+    },
+    {
+      "names": ["xcorr"],
+      "filesGlob": [
+        "functions/src/signal/correlation/conv.ts",
+        "statistics/src/correlation-measures/correlation-extra.ts"
+      ],
+      "reason": "#1683: functions/src/signal/correlation/conv.ts defines a legacy unexported internal xcorr(x, h, mode) helper kept only for conv.ts and its direct test. statistics/src/correlation-measures/correlation-extra.ts exports the public MATLAB-compatible xcorr(x, y?, maxlag?, scale?) returning { values, lags }."
     }
   ]
 }

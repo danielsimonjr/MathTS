@@ -119,6 +119,15 @@ describe('Interpolation', () => {
     it('should work with 2 data points', () => {
       expect(pchipInterp([0, 1], [0, 1], 0.5)).toBeCloseTo(0.5, 10);
     });
+
+    it('matches SciPy PchipInterpolator near boundaries (#1683 row 3)', async () => {
+      const { pchip, Interpolation } = await import('@danielsimonjr/mathts-functions');
+      expect(pchip([0, 1, 2, 3], [0, 1, 0, 1], 0.5)).toBeCloseTo(0.75, 12);
+      expect(pchipInterp([0, 1, 2, 3], [0, 1, 0, 1], 0.5)).toBeCloseTo(0.75, 12);
+      const fn = Interpolation([0, 1, 2, 3], [0, 1, 0, 1], { method: 'pchip' });
+      expect(fn(0.5)).toBeCloseTo(0.75, 12);
+      expect(fn(2.5)).toBeCloseTo(0.25, 12);
+    });
   });
 
   describe('polyFit', () => {

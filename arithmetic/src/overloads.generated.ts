@@ -162,16 +162,23 @@ export type PublicLog10 = Log10Callable;
 /** Scalar and collection call signatures for mean. */
 export interface MeanCallable {
   (a: number[] | number[][]): number;
-  (a: number[] | number[][], b: StatReduceOptions): number;
+  (a: number[] | number[][], b: string): number;
+  (a: number[] | number[][], b: string, c: string): number;
+  (a: number[] | number[][], b: StatReduceOptions): number | number[];
   (a: number[] | number[][], b: number | BigNumber): number | number[];
+  (a: number[] | number[][], b: number | BigNumber, c: string): number | number[];
   (a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[];
   (a: NumberTypedArray): number;
+  (a: NumberTypedArray, b: string): number;
   (a: NumberTypedArray, b: StatReduceOptions): number;
   (a: Float32Array): number;
+  (a: Float32Array, b: string): number;
   (a: Float32Array, b: StatReduceOptions): number;
   (a: Matrix): number;
-  (a: Matrix, b: StatReduceOptions): number;
+  (a: Matrix, b: string): number;
+  (a: Matrix, b: StatReduceOptions): number | number[];
   (a: Matrix, b: number | BigNumber): number | number[];
+  (a: Matrix, b: number | BigNumber, c: string): number | number[];
   (a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
   (...values: bigint[]): Fraction;
   (...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number;
@@ -188,8 +195,8 @@ export type PublicMean = MeanCallable;
 export interface VarianceCallable {
   (a: number[] | number[][]): number;
   (a: number[] | number[][], b: string): number;
-  (a: number[] | number[][], b: StatReduceOptions): number;
-  (a: number[] | number[][], b: string, c: StatReduceOptions): number;
+  (a: number[] | number[][], b: StatReduceOptions): number | number[];
+  (a: number[] | number[][], b: string, c: StatReduceOptions): number | number[];
   (a: number[] | number[][], b: number | BigNumber): number | number[];
   (a: number[] | number[][], b: number | BigNumber, c: string): number | number[];
   (a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[];
@@ -203,8 +210,8 @@ export interface VarianceCallable {
   (a: Float32Array, b: string, c: StatReduceOptions): number;
   (a: Matrix): number;
   (a: Matrix, b: string): number;
-  (a: Matrix, b: StatReduceOptions): number;
-  (a: Matrix, b: string, c: StatReduceOptions): number;
+  (a: Matrix, b: StatReduceOptions): number | number[];
+  (a: Matrix, b: string, c: StatReduceOptions): number | number[];
   (a: Matrix, b: number | BigNumber): number | number[];
   (a: Matrix, b: number | BigNumber, c: string): number | number[];
   (a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
@@ -223,8 +230,8 @@ export type PublicVariance = VarianceCallable;
 export interface StdCallable {
   (a: number[] | number[][]): number;
   (a: number[] | number[][], b: string): number;
-  (a: number[] | number[][], b: StatReduceOptions): number;
-  (a: number[] | number[][], b: string, c: StatReduceOptions): number;
+  (a: number[] | number[][], b: StatReduceOptions): number | number[];
+  (a: number[] | number[][], b: string, c: StatReduceOptions): number | number[];
   (a: number[] | number[][], b: number | BigNumber): number | number[];
   (a: number[] | number[][], b: number | BigNumber, c: string): number | number[];
   (a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[];
@@ -238,7 +245,8 @@ export interface StdCallable {
   (a: Float32Array, b: string, c: StatReduceOptions): number;
   (a: Matrix): number;
   (a: Matrix, b: string): number;
-  (a: Matrix, b: StatReduceOptions): number;
+  (a: Matrix, b: StatReduceOptions): number | number[];
+  (a: Matrix, b: string, c: StatReduceOptions): number | number[];
   (a: Matrix, b: number | BigNumber): number | number[];
   (a: Matrix, b: number | BigNumber, c: string): number | number[];
   (a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];

@@ -535,7 +535,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         if (scan.sawNaN || scan.count === 0) return probs.map(() => NaN);
         const work = scan.count === values.length ? scan.work : scan.work.subarray(0, scan.count);
         let ordered = sorted;
-        if (!ordered && probs.length >= SORT_FROM_PROBS) {
+        if (!ordered && (probs.length >= SORT_FROM_PROBS || mode === 'harrell-davis')) {
           work.sort();
           ordered = true;
         }

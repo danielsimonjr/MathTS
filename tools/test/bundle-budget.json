@@ -11,7 +11,7 @@
     "core/package.json": 2304,
     "matrix/dist/index.js": 434176,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 606208,
+    "matrix/dist/internal.js": 622592,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 311296,
@@ -43,7 +43,7 @@
     "linalg/dist/index.js": 1280,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
-    "arithmetic/dist/internal.js": 196608,
+    "arithmetic/dist/internal.js": 200704,
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 512,
     "trigonometry/dist/internal.js": 46080,
@@ -51,11 +51,11 @@
     "geometry/dist/index.js": 114688,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 5632,
+    "statistics/dist/index.js": 7680,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
-    "statistics/dist/native.js": 70656,
-    "statistics/dist/analysis.js": 335872,
+    "statistics/dist/native.js": 102400,
+    "statistics/dist/analysis.js": 638976,
     "signal/dist/index.js": 1280,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 112640,
@@ -125,7 +125,7 @@
       "treeShake": true
     },
     "functions/dist/index.js": {
-      "export": "ArgumentsError",
+      "export": "AbsoluteCorrelation",
       "treeShake": true
     },
     "functions/dist/subpath-evaluate.js": {
@@ -209,7 +209,7 @@
       "treeShake": true
     },
     "statistics/dist/index.js": {
-      "export": "Halton",
+      "export": "AbsoluteCorrelation",
       "treeShake": true
     },
     "statistics/dist/internal.js": {
@@ -221,7 +221,7 @@
       "treeShake": true
     },
     "statistics/dist/analysis.js": {
-      "export": "Halton",
+      "export": "AbsoluteCorrelation",
       "treeShake": true
     },
     "signal/dist/index.js": {
@@ -270,13 +270,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1835008
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1835008
     },
     {
       "label": "functions barrel evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2949120
+      "maxBytes": 3080192
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2949120
+      "maxBytes": 3080192
     }
   ]
 }

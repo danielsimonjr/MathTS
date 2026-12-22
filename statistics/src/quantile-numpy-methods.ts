@@ -1,9 +1,10 @@
 import { readSkip } from '@danielsimonjr/mathts-matrix/internal';
 import { minFrom, quickSelectInPlace } from '@danielsimonjr/mathts-core/factory-substrate';
+import { betaincScalar } from '@danielsimonjr/mathts-core/special';
 
 /**
- * NumPy 2.x `method=` quantile definitions (Hyndman–Fan + legacy names).
- * Virtual-index recipes match `numpy/lib/_function_base_impl.py` (`_QuantileMethods`).
+ * NumPy 2.x + SciPy 1.18 `method=` quantile definitions (Hyndman–Fan, legacy, Harrell–Davis, and winsorizing round_*).
+ * Virtual-index recipes match `numpy/lib/_function_base_impl.py` (`_QuantileMethods`) and `scipy/stats/_quantile.py`.
  *
  * One plan serves every value type. {@link quantilePlan} turns a method, a sample size and a
  * probability into two order-statistic indexes and a weight. It does the arithmetic through a
@@ -24,7 +25,11 @@ export type NumpyQuantileMethod =
   | 'hazen'
   | 'weibull'
   | 'median_unbiased'
-  | 'normal_unbiased';
+  | 'normal_unbiased'
+  | 'harrell-davis'
+  | 'round_outward'
+  | 'round_inward'
+  | 'round_nearest';
 
 const ALL_METHODS: readonly NumpyQuantileMethod[] = [
   'linear',
@@ -40,9 +45,13 @@ const ALL_METHODS: readonly NumpyQuantileMethod[] = [
   'weibull',
   'median_unbiased',
   'normal_unbiased',
+  'harrell-davis',
+  'round_outward',
+  'round_inward',
+  'round_nearest',
 ];
 
-/** Legacy mathjs / R names mapped to NumPy method names. */
+/** Legacy mathjs / R names mapped to NumPy/SciPy method names. */
 const ALIASES: Record<string, NumpyQuantileMethod> = {
   interpolated_inverted_cdf: 'interpolated_inverted_cdf',
   // Excel PERCENTILE.INC / PERCENTILE.EXC (Hyndman–Fan types 7 and 6).
@@ -50,7 +59,7 @@ const ALIASES: Record<string, NumpyQuantileMethod> = {
   exclusive: 'weibull',
 };
 
-/** Parse a quantile `method` string (NumPy names and mathjs/R aliases) or throw. */
+/** Parse a quantile `method` string (NumPy/SciPy names and mathjs/R aliases) or throw. */
 export function assertNumpyQuantileMethod(mode: string): NumpyQuantileMethod {
   const mapped = (ALIASES[mode] ?? mode) as NumpyQuantileMethod;
   if (!ALL_METHODS.includes(mapped)) {
@@ -200,10 +209,53 @@ export function quantilePlan<T>(
       return continuous(ar.ratio(1, 3), ar.ratio(1, 3));
     case 'normal_unbiased':
       return continuous(ar.ratio(3, 8), ar.ratio(3, 8));
+    case 'round_outward': {
+      if (ar.cmp(p, half) < 0) return select(ar.floor(nP()));
+      const v = ar.sub(nP(), one);
+      const f = ar.floor(v);
+      return select(whole(v, f) ? f : f + 1);
+    }
+    case 'round_inward': {
+      if (ar.cmp(p, half) < 0) {
+        const v = nP();
+        const f = ar.floor(v);
+        return select(whole(v, f) ? f : f + 1);
+      }
+      return select(ar.floor(ar.sub(nP(), one)));
+    }
+    case 'round_nearest': {
+      const v = ar.cmp(p, half) < 0 ? nP() : ar.sub(nP(), one);
+      const f = ar.floor(v);
+      const c = ar.cmp(ar.sub(v, ar.ratio(f)), half);
+      return select(c < 0 ? f : c > 0 ? f + 1 : f % 2 === 0 ? f : f + 1);
+    }
     case 'linear':
     default:
       return interpolate(lastP(), false);
   }
+}
+
+/**
+ * Harrell–Davis quantile estimator (`scipy.stats.quantile(..., method='harrell-davis')`):
+ * `sum_{i=1}^n (I_{i/n}(a, b) - I_{(i-1)/n}(a, b)) * x_(i)` with `a = (n+1)p`, `b = (n+1)(1-p)`.
+ */
+export function harrellDavisQuantile(sorted: ArrayLike<number>, p: number): number {
+  const n = sorted.length;
+  if (n === 0) throw new Error('Cannot calculate quantile of an empty sequence');
+  if (p !== p) return NaN;
+  if (p < 0 || p > 1) throw new Error('N/prob must be non-negative');
+  if (p === 0 || n === 1) return sorted[0];
+  if (p === 1) return sorted[n - 1];
+  const a = (n + 1) * p;
+  const b = (n + 1) * (1 - p);
+  let prev = 0;
+  let total = 0;
+  for (let i = 1; i <= n; i++) {
+    const curr = i === n ? 1 : betaincScalar(a, b, i / n);
+    total += (curr - prev) * sorted[i - 1];
+    prev = curr;
+  }
+  return total;
 }
 
 /**
@@ -241,7 +293,7 @@ export function orderStatistics(
 }
 
 /**
- * Quantile of a sorted sample with a NumPy `method=` (values already sorted ascending).
+ * Quantile of a sorted sample with a NumPy/SciPy `method=` (values already sorted ascending).
  */
 export function quantileOfSorted(
   sorted: ArrayLike<number>,
@@ -249,6 +301,7 @@ export function quantileOfSorted(
   method: NumpyQuantileMethod
 ): number {
   if (p !== p) return NaN;
+  if (method === 'harrell-davis') return harrellDavisQuantile(sorted, p);
   const plan = quantilePlan(method, sorted.length, p, NUMBER_ARITH);
   const left = sorted[plan.leftIdx];
   return plan.leftIdx === plan.rightIdx
@@ -258,7 +311,7 @@ export function quantileOfSorted(
 
 /**
  * Quantile of `work` by selection, not by a full sort. `work` holds no NaN and is reordered.
- * Cost is O(n), as `median`.
+ * Cost is O(n), as `median` (except `'harrell-davis'`, which sorts `work` to weight all order statistics).
  */
 export function quantileOfUnsorted(
   work: Float64Array,
@@ -266,6 +319,10 @@ export function quantileOfUnsorted(
   method: NumpyQuantileMethod
 ): number {
   if (p !== p) return NaN;
+  if (method === 'harrell-davis') {
+    work.sort();
+    return harrellDavisQuantile(work, p);
+  }
   const plan = quantilePlan(method, work.length, p, NUMBER_ARITH);
   const [left, right] = orderStatistics(work, plan, false);
   return plan.leftIdx === plan.rightIdx ? left : blendNumber(left, right, plan.gamma);

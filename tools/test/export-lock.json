@@ -4194,6 +4194,9 @@
       "ElementwiseLeaf": {
         "kind": "type"
       },
+      "ExtremumIndexResult": {
+        "kind": "type"
+      },
       "FloatTyped": {
         "kind": "type"
       },
@@ -4211,6 +4214,9 @@
       },
       "NATIVE_MATRIX_THRESHOLD": {
         "kind": "number"
+      },
+      "NanFlag": {
+        "kind": "type"
       },
       "NumberTypedArray": {
         "kind": "type"
@@ -4461,6 +4467,9 @@
       "extractNumericOrUnitVector": {
         "kind": "function"
       },
+      "extremumWithIndexNumeric": {
+        "kind": "function"
+      },
       "f64Unary": {
         "kind": "function"
       },
@@ -4545,6 +4554,9 @@
       "orderedSparseDot": {
         "kind": "function"
       },
+      "parseReductionFlag": {
+        "kind": "function"
+      },
       "parseStatOptions": {
         "kind": "function"
       },
@@ -4555,6 +4567,9 @@
         "kind": "function"
       },
       "reduceNumericMatrix": {
+        "kind": "function"
+      },
+      "reduceVecdimNumeric": {
         "kind": "function"
       },
       "reductionError": {
@@ -4624,6 +4639,12 @@
         "kind": "function"
       },
       "vectorMatrixEntries": {
+        "kind": "function"
+      },
+      "weightedMeanNumeric": {
+        "kind": "function"
+      },
+      "weightedVarianceNumeric": {
         "kind": "function"
       },
       "wrapUnit": {
@@ -5268,6 +5289,9 @@
       "AbsCallable": {
         "kind": "type"
       },
+      "AbsoluteCorrelation": {
+        "kind": "function"
+      },
       "AcosCallable": {
         "kind": "type"
       },
@@ -5287,6 +5311,27 @@
         "kind": "type"
       },
       "AlphaShapeResult": {
+        "kind": "type"
+      },
+      "AlternativeHypothesis": {
+        "kind": "function"
+      },
+      "AlternativeHypothesisInput": {
+        "kind": "type"
+      },
+      "AlternativeHypothesisSpec": {
+        "kind": "type"
+      },
+      "AnomalyDetection": {
+        "kind": "function"
+      },
+      "AnomalyDetectionMethod": {
+        "kind": "type"
+      },
+      "AnomalyDetectionOptions": {
+        "kind": "type"
+      },
+      "AnomalyDetectionResult": {
         "kind": "type"
       },
       "Anova2Effect": {
@@ -5322,6 +5367,12 @@
       "AsinhCallable": {
         "kind": "type"
       },
+      "Association": {
+        "kind": "function"
+      },
+      "AssociationObject": {
+        "kind": "type"
+      },
       "Atan2dCallable": {
         "kind": "type"
       },
@@ -5331,13 +5382,31 @@
       "AtanhCallable": {
         "kind": "type"
       },
+      "AugmentedSymmetricPolynomial": {
+        "kind": "function"
+      },
       "BSplineFitOptions": {
         "kind": "type"
       },
       "BSplineTuple": {
         "kind": "type"
       },
+      "BarlowProschanImportance": {
+        "kind": "function"
+      },
+      "BayesMvsComponent": {
+        "kind": "type"
+      },
+      "BayesMvsResult": {
+        "kind": "type"
+      },
       "BellmanFordResult": {
+        "kind": "type"
+      },
+      "BesagL": {
+        "kind": "function"
+      },
+      "BesagLOptions": {
         "kind": "type"
       },
       "BetweennessOptions": {
@@ -5358,8 +5427,50 @@
       "BicgstablOptions": {
         "kind": "type"
       },
+      "BinnedStatistic2DOptions": {
+        "kind": "type"
+      },
+      "BinnedStatistic2DResult": {
+        "kind": "type"
+      },
+      "BinnedStatisticDDOptions": {
+        "kind": "type"
+      },
+      "BinnedStatisticDDResult": {
+        "kind": "type"
+      },
+      "BinnedStatisticKind": {
+        "kind": "type"
+      },
+      "BinnedStatisticOptions": {
+        "kind": "type"
+      },
+      "BinnedStatisticResult": {
+        "kind": "type"
+      },
+      "BinnedVariogramList": {
+        "kind": "function"
+      },
+      "BinnedVariogramOptions": {
+        "kind": "type"
+      },
+      "BinnedVariogramResult": {
+        "kind": "type"
+      },
       "BiquadCoefficients": {
         "kind": "type"
+      },
+      "BiweightLocation": {
+        "kind": "function"
+      },
+      "BiweightLocationOptions": {
+        "kind": "type"
+      },
+      "BiweightMidvariance": {
+        "kind": "function"
+      },
+      "BlomqvistBeta": {
+        "kind": "function"
       },
       "BootstrapCIOptions": {
         "kind": "type"
@@ -5373,10 +5484,43 @@
       "BoundaryDatum": {
         "kind": "type"
       },
+      "BoundsResult": {
+        "kind": "type"
+      },
+      "BoxCoxNormmaxMethod": {
+        "kind": "type"
+      },
+      "BoxCoxNormmaxOptions": {
+        "kind": "type"
+      },
+      "BoxCoxNormplotOptions": {
+        "kind": "type"
+      },
+      "BoxCoxNormplotResult": {
+        "kind": "type"
+      },
+      "BoxCoxOptions": {
+        "kind": "type"
+      },
+      "BoxCoxResult": {
+        "kind": "type"
+      },
       "BoxLcpOptions": {
         "kind": "type"
       },
       "BoxLcpResult": {
+        "kind": "type"
+      },
+      "BoxplotGraphOptions": {
+        "kind": "type"
+      },
+      "BoxplotGraphResult": {
+        "kind": "type"
+      },
+      "BoxplotOptions": {
+        "kind": "type"
+      },
+      "BoxplotSummary": {
         "kind": "type"
       },
       "BridgeMatrix": {
@@ -5402,6 +5546,12 @@
       },
       "CenteredInterval": {
         "kind": "function"
+      },
+      "CentralFeature": {
+        "kind": "function"
+      },
+      "CentralFeatureOptions": {
+        "kind": "type"
       },
       "CentralityRestartOptions": {
         "kind": "type"
@@ -5430,6 +5580,9 @@
       "ChirpOptions": {
         "kind": "type"
       },
+      "CholCovResult": {
+        "kind": "type"
+      },
       "CholeskyResult": {
         "kind": "type"
       },
@@ -5437,6 +5590,18 @@
         "kind": "type"
       },
       "CircularOptions": {
+        "kind": "type"
+      },
+      "ClusterDissimilarityFunction": {
+        "kind": "function"
+      },
+      "ClusteringMeasurements": {
+        "kind": "function"
+      },
+      "ClusteringMeasurementsOptions": {
+        "kind": "type"
+      },
+      "ClusteringMeasurementsResult": {
         "kind": "type"
       },
       "CochranQResult": {
@@ -5460,7 +5625,34 @@
       "ComplexValue": {
         "kind": "type"
       },
+      "ComponentMeasurementEntry": {
+        "kind": "type"
+      },
+      "ComponentMeasurements": {
+        "kind": "function"
+      },
+      "ComponentMeasurementsOptions": {
+        "kind": "type"
+      },
+      "ComponentProperty": {
+        "kind": "type"
+      },
       "ConfidenceInterval": {
+        "kind": "type"
+      },
+      "ConfidenceLevel": {
+        "kind": "function"
+      },
+      "ConfidenceLevelSpec": {
+        "kind": "type"
+      },
+      "ConfidenceTransform": {
+        "kind": "function"
+      },
+      "ConfidenceTransformName": {
+        "kind": "type"
+      },
+      "ConfidenceTransformSpec": {
         "kind": "type"
       },
       "ConnectedComponentsOptions": {
@@ -5502,6 +5694,9 @@
       "CoordinateMap3D": {
         "kind": "type"
       },
+      "CorrCovResult": {
+        "kind": "type"
+      },
       "CorrelationTestResult": {
         "kind": "type"
       },
@@ -5520,6 +5715,9 @@
       "CoulombFG": {
         "kind": "type"
       },
+      "Counts": {
+        "kind": "function"
+      },
       "CptOptions": {
         "kind": "type"
       },
@@ -5527,6 +5725,9 @@
         "kind": "type"
       },
       "CreateSpaceOptions": {
+        "kind": "type"
+      },
+      "CrosstabResult": {
         "kind": "type"
       },
       "CscCallable": {
@@ -5540,6 +5741,18 @@
       },
       "CsrMatrix": {
         "kind": "function"
+      },
+      "Cumulant": {
+        "kind": "function"
+      },
+      "CumulantOptions": {
+        "kind": "type"
+      },
+      "CustomConfidenceTransform": {
+        "kind": "type"
+      },
+      "CustomFitSpec": {
+        "kind": "type"
       },
       "CylindricalCoordinates": {
         "kind": "type"
@@ -5592,6 +5805,18 @@
       "DelaunayResult": {
         "kind": "type"
       },
+      "Dendrogram": {
+        "kind": "function"
+      },
+      "DendrogramNode": {
+        "kind": "type"
+      },
+      "DendrogramOptions": {
+        "kind": "type"
+      },
+      "DendrogramResult": {
+        "kind": "type"
+      },
       "DescribeResult": {
         "kind": "type"
       },
@@ -5614,6 +5839,9 @@
         "kind": "type"
       },
       "DiscretizeMethod": {
+        "kind": "type"
+      },
+      "DistanceMetricName": {
         "kind": "type"
       },
       "Distribution": {
@@ -5642,6 +5870,12 @@
       },
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
+      },
+      "EditDistance": {
+        "kind": "function"
+      },
+      "EditDistanceOptions": {
+        "kind": "type"
       },
       "EigenvectorOptions": {
         "kind": "type"
@@ -5679,13 +5913,28 @@
       "EmdResult": {
         "kind": "type"
       },
+      "EmptySpaceF": {
+        "kind": "function"
+      },
+      "EmptySpaceFOptions": {
+        "kind": "type"
+      },
       "EquilibrateResult": {
+        "kind": "type"
+      },
+      "ErrorMetricOptions": {
         "kind": "type"
       },
       "EtreeMode": {
         "kind": "type"
       },
       "EvaluateCallable": {
+        "kind": "type"
+      },
+      "EventSeries": {
+        "kind": "function"
+      },
+      "EventSeriesObject": {
         "kind": "type"
       },
       "ExactData": {
@@ -5703,6 +5952,9 @@
       "ExtraWindowName": {
         "kind": "type"
       },
+      "ExtremumWithIndexResult": {
+        "kind": "type"
+      },
       "FTestResult": {
         "kind": "type"
       },
@@ -5718,6 +5970,12 @@
       "FibonacciHeap": {
         "kind": "function"
       },
+      "FindFormula": {
+        "kind": "function"
+      },
+      "FindFormulaOptions": {
+        "kind": "type"
+      },
       "FindPeaksOptions": {
         "kind": "type"
       },
@@ -5727,7 +5985,19 @@
       "FisherExactResult": {
         "kind": "type"
       },
+      "FitBounds": {
+        "kind": "type"
+      },
       "FitDistributionResult": {
+        "kind": "type"
+      },
+      "FitFamilyName": {
+        "kind": "type"
+      },
+      "FitOptions": {
+        "kind": "type"
+      },
+      "FitResult": {
         "kind": "type"
       },
       "FitScalarOptions": {
@@ -5740,6 +6010,12 @@
         "kind": "type"
       },
       "ForcingFunction": {
+        "kind": "type"
+      },
+      "ForecastMethod": {
+        "kind": "type"
+      },
+      "FormulaCandidate": {
         "kind": "type"
       },
       "FreqspaceFlag": {
@@ -5907,6 +6183,12 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "GrpStatsResult": {
+        "kind": "type"
+      },
+      "GrpStatsSpec": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -5929,6 +6211,9 @@
         "kind": "type"
       },
       "HhtResult": {
+        "kind": "type"
+      },
+      "HistResult": {
         "kind": "type"
       },
       "HistogramResult": {
@@ -5954,6 +6239,21 @@
       },
       "IndicesOptions": {
         "kind": "type"
+      },
+      "InterpolatingFunction": {
+        "kind": "type"
+      },
+      "Interpolation": {
+        "kind": "function"
+      },
+      "InterpolationMethod": {
+        "kind": "type"
+      },
+      "InterpolationOptions": {
+        "kind": "type"
+      },
+      "InterquartileRange": {
+        "kind": "function"
       },
       "Interval": {
         "kind": "function"
@@ -5989,6 +6289,18 @@
         "kind": "type"
       },
       "KSTestResult": {
+        "kind": "type"
+      },
+      "KdeKernelName": {
+        "kind": "type"
+      },
+      "KdeOptions": {
+        "kind": "type"
+      },
+      "KdeResult": {
+        "kind": "type"
+      },
+      "KdeSupport": {
         "kind": "type"
       },
       "KendallTauTestResult": {
@@ -6064,6 +6376,9 @@
         "kind": "type"
       },
       "LinearOperatorLike": {
+        "kind": "type"
+      },
+      "LinkageMethod": {
         "kind": "type"
       },
       "LinprogOptions": {
@@ -6183,6 +6498,12 @@
       "MeanCallable": {
         "kind": "type"
       },
+      "MeanPointDensity": {
+        "kind": "function"
+      },
+      "MedianAbsDeviationOptions": {
+        "kind": "type"
+      },
       "MedianCallable": {
         "kind": "type"
       },
@@ -6206,6 +6527,9 @@
       },
       "MinCutResult": {
         "kind": "type"
+      },
+      "MinMax": {
+        "kind": "function"
       },
       "MinimizeOptions": {
         "kind": "type"
@@ -6262,6 +6586,12 @@
         "kind": "type"
       },
       "NDArrayInput": {
+        "kind": "type"
+      },
+      "NanFlagDimOptions": {
+        "kind": "type"
+      },
+      "NearCorrOptions": {
         "kind": "type"
       },
       "NelderMeadOptions": {
@@ -6378,7 +6708,28 @@
       "ParserScopeInstance": {
         "kind": "type"
       },
+      "PartialCorrOptions": {
+        "kind": "type"
+      },
+      "PartialCorrResult": {
+        "kind": "type"
+      },
+      "PartialCorrRows": {
+        "kind": "type"
+      },
+      "PartialCorrTail": {
+        "kind": "type"
+      },
+      "PartialCorrType": {
+        "kind": "type"
+      },
       "PcgOptions": {
+        "kind": "type"
+      },
+      "PercentileOfScoreKind": {
+        "kind": "type"
+      },
+      "PercentileOfScoreOptions": {
         "kind": "type"
       },
       "PeriodicSingularity": {
@@ -6394,6 +6745,9 @@
         "kind": "type"
       },
       "PickRandomOptions": {
+        "kind": "type"
+      },
+      "PointStatisticEstimator": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -6416,6 +6770,9 @@
       },
       "PolynomialSizeError": {
         "kind": "function"
+      },
+      "PrctileOptions": {
+        "kind": "type"
       },
       "PrecisionInput": {
         "kind": "type"
@@ -6567,6 +6924,15 @@
       "QuadResult": {
         "kind": "type"
       },
+      "QuantileOptions": {
+        "kind": "type"
+      },
+      "Quartiles": {
+        "kind": "function"
+      },
+      "QuartilesOptions": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -6594,14 +6960,29 @@
       "RegularizedRegressionResult": {
         "kind": "type"
       },
+      "ReliabilitySystemSpec": {
+        "kind": "type"
+      },
       "RemezType": {
         "kind": "type"
       },
       "RidgeOptions": {
         "kind": "type"
       },
+      "RobustCovMethod": {
+        "kind": "type"
+      },
+      "RobustCovOptions": {
+        "kind": "type"
+      },
+      "RobustCovResult": {
+        "kind": "type"
+      },
       "RombergOptions": {
         "kind": "type"
+      },
+      "RootMeanSquare": {
+        "kind": "function"
       },
       "RootsLegendreResult": {
         "kind": "type"
@@ -6685,6 +7066,12 @@
         "kind": "type"
       },
       "SegmentClosestResult": {
+        "kind": "type"
+      },
+      "SequenceCount": {
+        "kind": "function"
+      },
+      "SequenceCountOptions": {
         "kind": "type"
       },
       "Shape": {
@@ -6789,6 +7176,15 @@
       "SparseSolveTrans": {
         "kind": "type"
       },
+      "SpatialMedian": {
+        "kind": "function"
+      },
+      "SpatialMedianOptions": {
+        "kind": "type"
+      },
+      "SpatialRegionSpec": {
+        "kind": "type"
+      },
       "SpbandwidthResult": {
         "kind": "type"
       },
@@ -6867,6 +7263,12 @@
       "TTestResult": {
         "kind": "type"
       },
+      "TabulateOptions": {
+        "kind": "type"
+      },
+      "TabulateRow": {
+        "kind": "type"
+      },
       "TanCallable": {
         "kind": "type"
       },
@@ -6876,10 +7278,43 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "TimeSeries": {
+        "kind": "function"
+      },
+      "TimeSeriesForecast": {
+        "kind": "function"
+      },
+      "TimeSeriesForecastOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesForecastResult": {
+        "kind": "type"
+      },
+      "TimeSeriesObject": {
+        "kind": "type"
+      },
+      "TimeSeriesOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesResamplingMethod": {
+        "kind": "type"
+      },
+      "TopKOptions": {
+        "kind": "type"
+      },
+      "TopKResult": {
+        "kind": "type"
+      },
       "TransferFunction": {
         "kind": "type"
       },
       "TrigMatrix": {
+        "kind": "type"
+      },
+      "TrimmeanFlag": {
+        "kind": "type"
+      },
+      "TrimmeanOptions": {
         "kind": "type"
       },
       "TukeyComparison": {
@@ -6939,10 +7374,22 @@
       "WindowOptions": {
         "kind": "type"
       },
+      "WolframQuantileParams": {
+        "kind": "type"
+      },
       "WvdOptions": {
         "kind": "type"
       },
       "WvdResult": {
+        "kind": "type"
+      },
+      "XCorrOptions": {
+        "kind": "type"
+      },
+      "XCorrResult": {
+        "kind": "type"
+      },
+      "XCorrScale": {
         "kind": "type"
       },
       "XspectrogramResult": {
@@ -7134,6 +7581,9 @@
       "barycentricCoordinates": {
         "kind": "function"
       },
+      "bayes_mvs": {
+        "kind": "function"
+      },
       "bellNumbers": {
         "kind": "function"
       },
@@ -7230,6 +7680,15 @@
       "bin": {
         "kind": "function"
       },
+      "binned_statistic": {
+        "kind": "function"
+      },
+      "binned_statistic_2d": {
+        "kind": "function"
+      },
+      "binned_statistic_dd": {
+        "kind": "function"
+      },
       "binomialDist": {
         "kind": "function"
       },
@@ -7285,6 +7744,27 @@
         "kind": "function"
       },
       "boundingBox": {
+        "kind": "function"
+      },
+      "bounds": {
+        "kind": "function"
+      },
+      "boxcox": {
+        "kind": "function"
+      },
+      "boxcox_llf": {
+        "kind": "function"
+      },
+      "boxcox_normmax": {
+        "kind": "function"
+      },
+      "boxcox_normplot": {
+        "kind": "function"
+      },
+      "boxplot": {
+        "kind": "function"
+      },
+      "boxplotgraph": {
         "kind": "function"
       },
       "bspline": {
@@ -7432,6 +7912,9 @@
         "kind": "function"
       },
       "chirpZTransform": {
+        "kind": "function"
+      },
+      "cholcov": {
         "kind": "function"
       },
       "cholesky": {
@@ -7633,6 +8116,9 @@
         "kind": "function"
       },
       "corrcoef": {
+        "kind": "function"
+      },
+      "corrcov": {
         "kind": "function"
       },
       "correlate": {
@@ -7909,6 +8395,9 @@
         "kind": "function"
       },
       "crossoverSubtrees": {
+        "kind": "function"
+      },
+      "crosstab": {
         "kind": "function"
       },
       "csAmd": {
@@ -8520,6 +9009,9 @@
       "fisherExact": {
         "kind": "function"
       },
+      "fit": {
+        "kind": "function"
+      },
       "fitDistribution": {
         "kind": "function"
       },
@@ -8814,6 +9306,9 @@
       "groupDelay": {
         "kind": "function"
       },
+      "grpstats": {
+        "kind": "function"
+      },
       "gstd": {
         "kind": "function"
       },
@@ -8911,6 +9406,9 @@
         "kind": "function"
       },
       "hilbertTransform": {
+        "kind": "function"
+      },
+      "hist": {
         "kind": "function"
       },
       "histogram": {
@@ -9408,6 +9906,9 @@
       "kdTreeRadius": {
         "kind": "function"
       },
+      "kde": {
+        "kind": "function"
+      },
       "kelvinBei": {
         "kind": "function"
       },
@@ -9708,6 +10209,9 @@
       "mapSlices": {
         "kind": "function"
       },
+      "mape": {
+        "kind": "function"
+      },
       "massProperties": {
         "kind": "function"
       },
@@ -9822,7 +10326,13 @@
       "maxSelect": {
         "kind": "function"
       },
+      "maxWithIndex": {
+        "kind": "function"
+      },
       "maximize": {
+        "kind": "function"
+      },
+      "maxk": {
         "kind": "function"
       },
       "mcnemar": {
@@ -9841,6 +10351,9 @@
         "kind": "function"
       },
       "medianSelect": {
+        "kind": "function"
+      },
+      "median_abs_deviation": {
         "kind": "function"
       },
       "mertens": {
@@ -9867,6 +10380,9 @@
       "minSelect": {
         "kind": "function"
       },
+      "minWithIndex": {
+        "kind": "function"
+      },
       "minimalPolynomial": {
         "kind": "function"
       },
@@ -9885,6 +10401,9 @@
       "minimumSpanningTree": {
         "kind": "function"
       },
+      "mink": {
+        "kind": "function"
+      },
       "minkowskiDistance": {
         "kind": "function"
       },
@@ -9892,6 +10411,9 @@
         "kind": "function"
       },
       "minres": {
+        "kind": "function"
+      },
+      "mldivide": {
         "kind": "function"
       },
       "mod": {
@@ -9931,6 +10453,9 @@
         "kind": "function"
       },
       "movingAverage": {
+        "kind": "function"
+      },
+      "mrdivide": {
         "kind": "function"
       },
       "multiTaperPSD": {
@@ -9997,6 +10522,9 @@
         "kind": "function"
       },
       "ndgrid": {
+        "kind": "function"
+      },
+      "nearcorr": {
         "kind": "function"
       },
       "nearestNeighbor": {
@@ -10293,6 +10821,12 @@
       "partialDerivative": {
         "kind": "function"
       },
+      "partialcorr": {
+        "kind": "function"
+      },
+      "partialcorri": {
+        "kind": "function"
+      },
       "partitionSelect": {
         "kind": "function"
       },
@@ -10324,6 +10858,9 @@
         "kind": "function"
       },
       "pellSolve": {
+        "kind": "function"
+      },
+      "percentileofscore": {
         "kind": "function"
       },
       "periodogram": {
@@ -10455,6 +10992,9 @@
       "powerfit": {
         "kind": "function"
       },
+      "prctile": {
+        "kind": "function"
+      },
       "precision": {
         "kind": "function"
       },
@@ -10522,6 +11062,9 @@
         "kind": "function"
       },
       "quadprog": {
+        "kind": "function"
+      },
+      "quantile": {
         "kind": "function"
       },
       "quantileSeq": {
@@ -10734,6 +11277,15 @@
       "risingFactorial": {
         "kind": "function"
       },
+      "rms": {
+        "kind": "function"
+      },
+      "rmse": {
+        "kind": "function"
+      },
+      "robustcov": {
+        "kind": "function"
+      },
       "romberg": {
         "kind": "function"
       },
@@ -10792,6 +11344,9 @@
         "kind": "function"
       },
       "runsTest": {
+        "kind": "function"
+      },
+      "rvAbs": {
         "kind": "function"
       },
       "rydberg": {
@@ -11238,6 +11793,9 @@
       "ss2tf": {
         "kind": "function"
       },
+      "statsAbs": {
+        "kind": "function"
+      },
       "std": {
         "kind": "function"
       },
@@ -11373,6 +11931,9 @@
       "tTestPower": {
         "kind": "function"
       },
+      "tabulate": {
+        "kind": "function"
+      },
       "tan": {
         "kind": "function"
       },
@@ -11506,6 +12067,9 @@
         "kind": "function"
       },
       "tril": {
+        "kind": "function"
+      },
+      "trimmean": {
         "kind": "function"
       },
       "trimmedMean": {
@@ -11754,13 +12318,22 @@
       "wishartSample": {
         "kind": "function"
       },
+      "wolframQuantile": {
+        "kind": "function"
+      },
       "workerKernel": {
         "kind": "function"
       },
       "wvd": {
         "kind": "function"
       },
+      "xcorr": {
+        "kind": "function"
+      },
       "xcorr2": {
+        "kind": "function"
+      },
+      "xcov": {
         "kind": "function"
       },
       "xgcd": {
@@ -15895,23 +16468,245 @@
   },
   "@danielsimonjr/mathts-statistics": {
     ".": {
+      "AbsoluteCorrelation": {
+        "kind": "function"
+      },
+      "AlternativeHypothesis": {
+        "kind": "function"
+      },
+      "AlternativeHypothesisInput": {
+        "kind": "type"
+      },
+      "AlternativeHypothesisSpec": {
+        "kind": "type"
+      },
+      "AnomalyDetection": {
+        "kind": "function"
+      },
+      "AnomalyDetectionMethod": {
+        "kind": "type"
+      },
+      "AnomalyDetectionOptions": {
+        "kind": "type"
+      },
+      "AnomalyDetectionResult": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
       "Anova2Result": {
         "kind": "type"
       },
+      "Association": {
+        "kind": "function"
+      },
+      "AssociationObject": {
+        "kind": "type"
+      },
+      "AugmentedSymmetricPolynomial": {
+        "kind": "function"
+      },
+      "BarlowProschanImportance": {
+        "kind": "function"
+      },
+      "BayesMvsComponent": {
+        "kind": "type"
+      },
+      "BayesMvsResult": {
+        "kind": "type"
+      },
+      "BesagL": {
+        "kind": "function"
+      },
+      "BesagLOptions": {
+        "kind": "type"
+      },
+      "BinnedStatistic2DOptions": {
+        "kind": "type"
+      },
+      "BinnedStatistic2DResult": {
+        "kind": "type"
+      },
+      "BinnedStatisticDDOptions": {
+        "kind": "type"
+      },
+      "BinnedStatisticDDResult": {
+        "kind": "type"
+      },
+      "BinnedStatisticKind": {
+        "kind": "type"
+      },
+      "BinnedStatisticOptions": {
+        "kind": "type"
+      },
+      "BinnedStatisticResult": {
+        "kind": "type"
+      },
+      "BinnedVariogramList": {
+        "kind": "function"
+      },
+      "BinnedVariogramOptions": {
+        "kind": "type"
+      },
+      "BinnedVariogramResult": {
+        "kind": "type"
+      },
+      "BiweightLocation": {
+        "kind": "function"
+      },
+      "BiweightLocationOptions": {
+        "kind": "type"
+      },
+      "BiweightMidvariance": {
+        "kind": "function"
+      },
+      "BlomqvistBeta": {
+        "kind": "function"
+      },
       "BootstrapCIOptions": {
+        "kind": "type"
+      },
+      "BoundsResult": {
+        "kind": "type"
+      },
+      "BoxCoxNormmaxMethod": {
+        "kind": "type"
+      },
+      "BoxCoxNormmaxOptions": {
+        "kind": "type"
+      },
+      "BoxCoxNormplotOptions": {
+        "kind": "type"
+      },
+      "BoxCoxNormplotResult": {
+        "kind": "type"
+      },
+      "BoxCoxOptions": {
+        "kind": "type"
+      },
+      "BoxCoxResult": {
+        "kind": "type"
+      },
+      "BoxplotGraphOptions": {
+        "kind": "type"
+      },
+      "BoxplotGraphResult": {
+        "kind": "type"
+      },
+      "BoxplotOptions": {
+        "kind": "type"
+      },
+      "BoxplotSummary": {
+        "kind": "type"
+      },
+      "CentralFeature": {
+        "kind": "function"
+      },
+      "CentralFeatureOptions": {
+        "kind": "type"
+      },
+      "CholCovResult": {
+        "kind": "type"
+      },
+      "ClusterDissimilarityFunction": {
+        "kind": "function"
+      },
+      "ClusteringMeasurements": {
+        "kind": "function"
+      },
+      "ClusteringMeasurementsOptions": {
+        "kind": "type"
+      },
+      "ClusteringMeasurementsResult": {
+        "kind": "type"
+      },
+      "ComponentMeasurementEntry": {
+        "kind": "type"
+      },
+      "ComponentMeasurements": {
+        "kind": "function"
+      },
+      "ComponentMeasurementsOptions": {
+        "kind": "type"
+      },
+      "ComponentProperty": {
         "kind": "type"
       },
       "ConfidenceInterval": {
         "kind": "type"
       },
+      "ConfidenceLevel": {
+        "kind": "function"
+      },
+      "ConfidenceLevelSpec": {
+        "kind": "type"
+      },
+      "ConfidenceTransform": {
+        "kind": "function"
+      },
+      "ConfidenceTransformName": {
+        "kind": "type"
+      },
+      "ConfidenceTransformSpec": {
+        "kind": "type"
+      },
+      "CorrCovResult": {
+        "kind": "type"
+      },
+      "CorrOptions": {
+        "kind": "type"
+      },
+      "CorrRows": {
+        "kind": "type"
+      },
+      "CorrTail": {
+        "kind": "type"
+      },
+      "CorrType": {
+        "kind": "type"
+      },
+      "CorrWithPValuesResult": {
+        "kind": "type"
+      },
       "CorrelationTestResult": {
+        "kind": "type"
+      },
+      "Counts": {
+        "kind": "function"
+      },
+      "CovLayoutOptions": {
+        "kind": "type"
+      },
+      "CrosstabResult": {
+        "kind": "type"
+      },
+      "Cumulant": {
+        "kind": "function"
+      },
+      "CumulantOptions": {
+        "kind": "type"
+      },
+      "CustomConfidenceTransform": {
+        "kind": "type"
+      },
+      "CustomFitSpec": {
         "kind": "type"
       },
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "Dendrogram": {
+        "kind": "function"
+      },
+      "DendrogramNode": {
+        "kind": "type"
+      },
+      "DendrogramOptions": {
+        "kind": "type"
+      },
+      "DendrogramResult": {
+        "kind": "type"
       },
       "DescribeResult": {
         "kind": "type"
@@ -15922,7 +16717,73 @@
       "DiscrepancyOptions": {
         "kind": "type"
       },
+      "DistanceMetricName": {
+        "kind": "type"
+      },
       "Distribution": {
+        "kind": "type"
+      },
+      "DistributionName": {
+        "kind": "type"
+      },
+      "ECDFConfidenceInterval": {
+        "kind": "type"
+      },
+      "ECDFResult": {
+        "kind": "type"
+      },
+      "EditDistance": {
+        "kind": "function"
+      },
+      "EditDistanceOptions": {
+        "kind": "type"
+      },
+      "EmpiricalDistributionFunction": {
+        "kind": "type"
+      },
+      "EmptySpaceF": {
+        "kind": "function"
+      },
+      "EmptySpaceFOptions": {
+        "kind": "type"
+      },
+      "ErrorMetricOptions": {
+        "kind": "type"
+      },
+      "EventSeries": {
+        "kind": "function"
+      },
+      "EventSeriesObject": {
+        "kind": "type"
+      },
+      "ExtremumWithIndexResult": {
+        "kind": "type"
+      },
+      "FindFormula": {
+        "kind": "function"
+      },
+      "FindFormulaOptions": {
+        "kind": "type"
+      },
+      "FitBounds": {
+        "kind": "type"
+      },
+      "FitDistributionResult": {
+        "kind": "type"
+      },
+      "FitFamilyName": {
+        "kind": "type"
+      },
+      "FitOptions": {
+        "kind": "type"
+      },
+      "FitResult": {
+        "kind": "type"
+      },
+      "ForecastMethod": {
+        "kind": "type"
+      },
+      "FormulaCandidate": {
         "kind": "type"
       },
       "GeometricDiscrepancyMethod": {
@@ -15934,16 +16795,52 @@
       "GeometricDiscrepancyOptions": {
         "kind": "type"
       },
+      "GrpStatsResult": {
+        "kind": "type"
+      },
+      "GrpStatsSpec": {
+        "kind": "type"
+      },
       "Halton": {
         "kind": "function"
       },
       "HaltonOptions": {
         "kind": "type"
       },
+      "HistResult": {
+        "kind": "type"
+      },
       "HistogramResult": {
         "kind": "type"
       },
       "HotellingResult": {
+        "kind": "type"
+      },
+      "InterpolatingFunction": {
+        "kind": "type"
+      },
+      "Interpolation": {
+        "kind": "function"
+      },
+      "InterpolationMethod": {
+        "kind": "type"
+      },
+      "InterpolationOptions": {
+        "kind": "type"
+      },
+      "InterquartileRange": {
+        "kind": "function"
+      },
+      "KdeKernelName": {
+        "kind": "type"
+      },
+      "KdeOptions": {
+        "kind": "type"
+      },
+      "KdeResult": {
+        "kind": "type"
+      },
+      "KdeSupport": {
         "kind": "type"
       },
       "LatinHypercube": {
@@ -15953,6 +16850,27 @@
         "kind": "type"
       },
       "LinRegressResult": {
+        "kind": "type"
+      },
+      "LinkageMethod": {
+        "kind": "type"
+      },
+      "MadOptions": {
+        "kind": "type"
+      },
+      "MeanPointDensity": {
+        "kind": "function"
+      },
+      "MedianAbsDeviationOptions": {
+        "kind": "type"
+      },
+      "MinMax": {
+        "kind": "function"
+      },
+      "ModeInfoResult": {
+        "kind": "type"
+      },
+      "ModeOptions": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -15976,10 +16894,43 @@
       "MultivariateNormalQMCOptions": {
         "kind": "type"
       },
+      "NanFlagDimOptions": {
+        "kind": "type"
+      },
+      "NearCorrOptions": {
+        "kind": "type"
+      },
       "NormalityTestResult": {
         "kind": "type"
       },
+      "NumpyQuantileMethod": {
+        "kind": "type"
+      },
+      "PartialCorrOptions": {
+        "kind": "type"
+      },
+      "PartialCorrResult": {
+        "kind": "type"
+      },
+      "PartialCorrRows": {
+        "kind": "type"
+      },
+      "PartialCorrTail": {
+        "kind": "type"
+      },
+      "PartialCorrType": {
+        "kind": "type"
+      },
+      "PercentileOfScoreKind": {
+        "kind": "type"
+      },
+      "PercentileOfScoreOptions": {
+        "kind": "type"
+      },
       "PermutationOptions": {
+        "kind": "type"
+      },
+      "PointStatisticEstimator": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -15989,6 +16940,9 @@
         "kind": "type"
       },
       "PoissonDiskOptions": {
+        "kind": "type"
+      },
+      "PrctileOptions": {
         "kind": "type"
       },
       "QMCEngine": {
@@ -16006,16 +16960,109 @@
       "QMCSeed": {
         "kind": "type"
       },
+      "QuantileOptions": {
+        "kind": "type"
+      },
+      "Quartiles": {
+        "kind": "function"
+      },
+      "QuartilesOptions": {
+        "kind": "type"
+      },
+      "RankDataMethod": {
+        "kind": "type"
+      },
+      "ReliabilitySystemSpec": {
+        "kind": "type"
+      },
+      "RobustCovMethod": {
+        "kind": "type"
+      },
+      "RobustCovOptions": {
+        "kind": "type"
+      },
+      "RobustCovResult": {
+        "kind": "type"
+      },
+      "RootMeanSquare": {
+        "kind": "function"
+      },
       "SampleNOptions": {
         "kind": "type"
       },
       "ScaleOptions": {
         "kind": "type"
       },
+      "SequenceCount": {
+        "kind": "function"
+      },
+      "SequenceCountOptions": {
+        "kind": "type"
+      },
       "Sobol": {
         "kind": "function"
       },
       "SobolOptions": {
+        "kind": "type"
+      },
+      "SpatialMedian": {
+        "kind": "function"
+      },
+      "SpatialMedianOptions": {
+        "kind": "type"
+      },
+      "SpatialRegionSpec": {
+        "kind": "type"
+      },
+      "TabulateOptions": {
+        "kind": "type"
+      },
+      "TabulateRow": {
+        "kind": "type"
+      },
+      "TimeSeries": {
+        "kind": "function"
+      },
+      "TimeSeriesForecast": {
+        "kind": "function"
+      },
+      "TimeSeriesForecastOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesForecastResult": {
+        "kind": "type"
+      },
+      "TimeSeriesObject": {
+        "kind": "type"
+      },
+      "TimeSeriesOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesResamplingMethod": {
+        "kind": "type"
+      },
+      "TopKOptions": {
+        "kind": "type"
+      },
+      "TopKResult": {
+        "kind": "type"
+      },
+      "TrimmeanFlag": {
+        "kind": "type"
+      },
+      "TrimmeanOptions": {
+        "kind": "type"
+      },
+      "WolframQuantileParams": {
+        "kind": "type"
+      },
+      "XCorrOptions": {
+        "kind": "type"
+      },
+      "XCorrResult": {
+        "kind": "type"
+      },
+      "XCorrScale": {
         "kind": "type"
       },
       "acf": {
@@ -16031,6 +17078,9 @@
         "kind": "function"
       },
       "bartlettTest": {
+        "kind": "function"
+      },
+      "bayes_mvs": {
         "kind": "function"
       },
       "bernoulli": {
@@ -16054,6 +17104,15 @@
       "betaQuantile": {
         "kind": "function"
       },
+      "binned_statistic": {
+        "kind": "function"
+      },
+      "binned_statistic_2d": {
+        "kind": "function"
+      },
+      "binned_statistic_dd": {
+        "kind": "function"
+      },
       "binomialDist": {
         "kind": "function"
       },
@@ -16064,6 +17123,27 @@
         "kind": "function"
       },
       "bootstrapCI": {
+        "kind": "function"
+      },
+      "bounds": {
+        "kind": "function"
+      },
+      "boxcox": {
+        "kind": "function"
+      },
+      "boxcox_llf": {
+        "kind": "function"
+      },
+      "boxcox_normmax": {
+        "kind": "function"
+      },
+      "boxcox_normplot": {
+        "kind": "function"
+      },
+      "boxplot": {
+        "kind": "function"
+      },
+      "boxplotgraph": {
         "kind": "function"
       },
       "cauchyCDF": {
@@ -16087,6 +17167,9 @@
       "chiSquaredQuantile": {
         "kind": "function"
       },
+      "cholcov": {
+        "kind": "function"
+      },
       "combinations": {
         "kind": "function"
       },
@@ -16099,7 +17182,13 @@
       "corrcoef": {
         "kind": "function"
       },
+      "corrcov": {
+        "kind": "function"
+      },
       "cov": {
+        "kind": "function"
+      },
+      "crosstab": {
         "kind": "function"
       },
       "cummax": {
@@ -16138,6 +17227,9 @@
       "doubleFactorial": {
         "kind": "function"
       },
+      "ecdf": {
+        "kind": "function"
+      },
       "entropy": {
         "kind": "function"
       },
@@ -16174,6 +17266,12 @@
       "fisherExact": {
         "kind": "function"
       },
+      "fit": {
+        "kind": "function"
+      },
+      "fitDistribution": {
+        "kind": "function"
+      },
       "friedmanTest": {
         "kind": "function"
       },
@@ -16201,7 +17299,13 @@
       "gmean": {
         "kind": "function"
       },
+      "grpstats": {
+        "kind": "function"
+      },
       "gumbelDist": {
+        "kind": "function"
+      },
+      "hist": {
         "kind": "function"
       },
       "histogram": {
@@ -16226,6 +17330,9 @@
         "kind": "function"
       },
       "jsDivergence": {
+        "kind": "function"
+      },
+      "kde": {
         "kind": "function"
       },
       "kendallTau": {
@@ -16297,10 +17404,19 @@
       "mannWhitneyTest": {
         "kind": "function"
       },
+      "mape": {
+        "kind": "function"
+      },
       "max": {
         "kind": "function"
       },
       "maxSelect": {
+        "kind": "function"
+      },
+      "maxWithIndex": {
+        "kind": "function"
+      },
+      "maxk": {
         "kind": "function"
       },
       "mean": {
@@ -16315,10 +17431,22 @@
       "medianSelect": {
         "kind": "function"
       },
+      "median_abs_deviation": {
+        "kind": "function"
+      },
       "min": {
         "kind": "function"
       },
       "minSelect": {
+        "kind": "function"
+      },
+      "minWithIndex": {
+        "kind": "function"
+      },
+      "mink": {
+        "kind": "function"
+      },
+      "mldivide": {
         "kind": "function"
       },
       "mode": {
@@ -16328,6 +17456,9 @@
         "kind": "function"
       },
       "movingAverage": {
+        "kind": "function"
+      },
+      "mrdivide": {
         "kind": "function"
       },
       "multinomial": {
@@ -16349,6 +17480,9 @@
         "kind": "function"
       },
       "nanvariance": {
+        "kind": "function"
+      },
+      "nearcorr": {
         "kind": "function"
       },
       "negativeBinomialDist": {
@@ -16429,7 +17563,19 @@
       "paretoDist": {
         "kind": "function"
       },
+      "partialCorrelation": {
+        "kind": "function"
+      },
+      "partialcorr": {
+        "kind": "function"
+      },
+      "partialcorri": {
+        "kind": "function"
+      },
       "pearsonr": {
+        "kind": "function"
+      },
+      "percentileofscore": {
         "kind": "function"
       },
       "permutationTest": {
@@ -16450,6 +17596,9 @@
       "polyFit": {
         "kind": "function"
       },
+      "prctile": {
+        "kind": "function"
+      },
       "principalComponentAnalysis": {
         "kind": "function"
       },
@@ -16463,6 +17612,9 @@
         "kind": "function"
       },
       "ptp": {
+        "kind": "function"
+      },
+      "quantile": {
         "kind": "function"
       },
       "quantileSeq": {
@@ -16484,6 +17636,18 @@
         "kind": "function"
       },
       "risingFactorial": {
+        "kind": "function"
+      },
+      "rms": {
+        "kind": "function"
+      },
+      "rmse": {
+        "kind": "function"
+      },
+      "robustcov": {
+        "kind": "function"
+      },
+      "rvAbs": {
         "kind": "function"
       },
       "scale": {
@@ -16511,6 +17675,9 @@
         "kind": "function"
       },
       "spectralClustering": {
+        "kind": "function"
+      },
+      "statsAbs": {
         "kind": "function"
       },
       "std": {
@@ -16546,10 +17713,16 @@
       "tDist": {
         "kind": "function"
       },
+      "tabulate": {
+        "kind": "function"
+      },
       "trapzF64": {
         "kind": "function"
       },
       "triangularDist": {
+        "kind": "function"
+      },
+      "trimmean": {
         "kind": "function"
       },
       "trimmedMean": {
@@ -16583,6 +17756,15 @@
         "kind": "function"
       },
       "wilcoxon": {
+        "kind": "function"
+      },
+      "wolframQuantile": {
+        "kind": "function"
+      },
+      "xcorr": {
+        "kind": "function"
+      },
+      "xcov": {
         "kind": "function"
       },
       "zscore": {
@@ -16634,7 +17816,16 @@
       "DescribeResult": {
         "kind": "type"
       },
+      "HistogramOptions": {
+        "kind": "type"
+      },
       "HistogramResult": {
+        "kind": "type"
+      },
+      "IqrOptions": {
+        "kind": "type"
+      },
+      "KurtosisOptions": {
         "kind": "type"
       },
       "NUMBER_ARITH": {
@@ -16656,6 +17847,24 @@
         "kind": "type"
       },
       "QuantileSeqOptions": {
+        "kind": "type"
+      },
+      "RankDataMethod": {
+        "kind": "type"
+      },
+      "RankDataOptions": {
+        "kind": "type"
+      },
+      "SkewnessOptions": {
+        "kind": "type"
+      },
+      "StatsNanPolicy": {
+        "kind": "type"
+      },
+      "TrimmedMeanOptions": {
+        "kind": "type"
+      },
+      "ZScoreOptions": {
         "kind": "type"
       },
       "_kendallTauCore": {
@@ -16752,6 +17961,9 @@
         "kind": "function"
       },
       "gmean": {
+        "kind": "function"
+      },
+      "harrellDavisQuantile": {
         "kind": "function"
       },
       "histogram": {
@@ -16858,7 +18070,31 @@
       }
     },
     "./internal/analysis": {
+      "AbsoluteCorrelation": {
+        "kind": "function"
+      },
       "AdfullerResult": {
+        "kind": "type"
+      },
+      "AlternativeHypothesis": {
+        "kind": "function"
+      },
+      "AlternativeHypothesisInput": {
+        "kind": "type"
+      },
+      "AlternativeHypothesisSpec": {
+        "kind": "type"
+      },
+      "AnomalyDetection": {
+        "kind": "function"
+      },
+      "AnomalyDetectionMethod": {
+        "kind": "type"
+      },
+      "AnomalyDetectionOptions": {
+        "kind": "type"
+      },
+      "AnomalyDetectionResult": {
         "kind": "type"
       },
       "Anova2Effect": {
@@ -16870,10 +18106,115 @@
       "AnovaResult": {
         "kind": "type"
       },
+      "Association": {
+        "kind": "function"
+      },
+      "AssociationObject": {
+        "kind": "type"
+      },
+      "AugmentedSymmetricPolynomial": {
+        "kind": "function"
+      },
+      "BarlowProschanImportance": {
+        "kind": "function"
+      },
+      "BayesMvsComponent": {
+        "kind": "type"
+      },
+      "BayesMvsResult": {
+        "kind": "type"
+      },
+      "BesagL": {
+        "kind": "function"
+      },
+      "BesagLOptions": {
+        "kind": "type"
+      },
+      "BinnedStatistic2DOptions": {
+        "kind": "type"
+      },
+      "BinnedStatistic2DResult": {
+        "kind": "type"
+      },
+      "BinnedStatisticDDOptions": {
+        "kind": "type"
+      },
+      "BinnedStatisticDDResult": {
+        "kind": "type"
+      },
+      "BinnedStatisticKind": {
+        "kind": "type"
+      },
+      "BinnedStatisticOptions": {
+        "kind": "type"
+      },
+      "BinnedStatisticResult": {
+        "kind": "type"
+      },
+      "BinnedVariogramList": {
+        "kind": "function"
+      },
+      "BinnedVariogramOptions": {
+        "kind": "type"
+      },
+      "BinnedVariogramResult": {
+        "kind": "type"
+      },
+      "BiweightLocation": {
+        "kind": "function"
+      },
+      "BiweightLocationOptions": {
+        "kind": "type"
+      },
+      "BiweightMidvariance": {
+        "kind": "function"
+      },
+      "BlomqvistBeta": {
+        "kind": "function"
+      },
       "BootstrapCIOptions": {
         "kind": "type"
       },
       "BootstrapOptions": {
+        "kind": "type"
+      },
+      "BoundsResult": {
+        "kind": "type"
+      },
+      "BoxCoxNormmaxMethod": {
+        "kind": "type"
+      },
+      "BoxCoxNormmaxOptions": {
+        "kind": "type"
+      },
+      "BoxCoxNormplotOptions": {
+        "kind": "type"
+      },
+      "BoxCoxNormplotResult": {
+        "kind": "type"
+      },
+      "BoxCoxOptions": {
+        "kind": "type"
+      },
+      "BoxCoxResult": {
+        "kind": "type"
+      },
+      "BoxplotGraphOptions": {
+        "kind": "type"
+      },
+      "BoxplotGraphResult": {
+        "kind": "type"
+      },
+      "BoxplotOptions": {
+        "kind": "type"
+      },
+      "BoxplotSummary": {
+        "kind": "type"
+      },
+      "CentralFeature": {
+        "kind": "function"
+      },
+      "CentralFeatureOptions": {
         "kind": "type"
       },
       "Chi2ContingencyOptions": {
@@ -16888,23 +18229,113 @@
       "ChiSquareResult": {
         "kind": "type"
       },
+      "CholCovResult": {
+        "kind": "type"
+      },
       "CircularOptions": {
+        "kind": "type"
+      },
+      "ClusterDissimilarityFunction": {
+        "kind": "function"
+      },
+      "ClusteringMeasurements": {
+        "kind": "function"
+      },
+      "ClusteringMeasurementsOptions": {
+        "kind": "type"
+      },
+      "ClusteringMeasurementsResult": {
         "kind": "type"
       },
       "CochranQResult": {
         "kind": "type"
       },
+      "ComponentMeasurementEntry": {
+        "kind": "type"
+      },
+      "ComponentMeasurements": {
+        "kind": "function"
+      },
+      "ComponentMeasurementsOptions": {
+        "kind": "type"
+      },
+      "ComponentProperty": {
+        "kind": "type"
+      },
       "ConfidenceInterval": {
+        "kind": "type"
+      },
+      "ConfidenceLevel": {
+        "kind": "function"
+      },
+      "ConfidenceLevelSpec": {
+        "kind": "type"
+      },
+      "ConfidenceTransform": {
+        "kind": "function"
+      },
+      "ConfidenceTransformName": {
+        "kind": "type"
+      },
+      "ConfidenceTransformSpec": {
+        "kind": "type"
+      },
+      "CorrCovResult": {
+        "kind": "type"
+      },
+      "CorrOptions": {
+        "kind": "type"
+      },
+      "CorrRows": {
+        "kind": "type"
+      },
+      "CorrTail": {
+        "kind": "type"
+      },
+      "CorrType": {
+        "kind": "type"
+      },
+      "CorrWithPValuesResult": {
         "kind": "type"
       },
       "CorrelationTestResult": {
         "kind": "type"
       },
+      "Counts": {
+        "kind": "function"
+      },
       "CovLayoutOptions": {
+        "kind": "type"
+      },
+      "CrosstabResult": {
+        "kind": "type"
+      },
+      "Cumulant": {
+        "kind": "function"
+      },
+      "CumulantOptions": {
+        "kind": "type"
+      },
+      "CustomConfidenceTransform": {
+        "kind": "type"
+      },
+      "CustomFitSpec": {
         "kind": "type"
       },
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "Dendrogram": {
+        "kind": "function"
+      },
+      "DendrogramNode": {
+        "kind": "type"
+      },
+      "DendrogramOptions": {
+        "kind": "type"
+      },
+      "DendrogramResult": {
+        "kind": "type"
       },
       "DescribeResult": {
         "kind": "type"
@@ -16915,19 +18346,82 @@
       "DiscrepancyOptions": {
         "kind": "type"
       },
+      "DistanceMetricName": {
+        "kind": "type"
+      },
       "Distribution": {
         "kind": "type"
       },
       "DistributionName": {
         "kind": "type"
       },
+      "ECDFConfidenceInterval": {
+        "kind": "type"
+      },
+      "ECDFResult": {
+        "kind": "type"
+      },
+      "EditDistance": {
+        "kind": "function"
+      },
+      "EditDistanceOptions": {
+        "kind": "type"
+      },
+      "EmpiricalDistributionFunction": {
+        "kind": "type"
+      },
+      "EmptySpaceF": {
+        "kind": "function"
+      },
+      "EmptySpaceFOptions": {
+        "kind": "type"
+      },
+      "EntropyOptions": {
+        "kind": "type"
+      },
+      "ErrorMetricOptions": {
+        "kind": "type"
+      },
+      "EventSeries": {
+        "kind": "function"
+      },
+      "EventSeriesObject": {
+        "kind": "type"
+      },
+      "ExtremumWithIndexResult": {
+        "kind": "type"
+      },
       "FTestResult": {
+        "kind": "type"
+      },
+      "FindFormula": {
+        "kind": "function"
+      },
+      "FindFormulaOptions": {
         "kind": "type"
       },
       "FisherExactResult": {
         "kind": "type"
       },
+      "FitBounds": {
+        "kind": "type"
+      },
       "FitDistributionResult": {
+        "kind": "type"
+      },
+      "FitFamilyName": {
+        "kind": "type"
+      },
+      "FitOptions": {
+        "kind": "type"
+      },
+      "FitResult": {
+        "kind": "type"
+      },
+      "ForecastMethod": {
+        "kind": "type"
+      },
+      "FormulaCandidate": {
         "kind": "type"
       },
       "GPKernel": {
@@ -16957,10 +18451,19 @@
       "GeometricDiscrepancyOptions": {
         "kind": "type"
       },
+      "GrpStatsResult": {
+        "kind": "type"
+      },
+      "GrpStatsSpec": {
+        "kind": "type"
+      },
       "Halton": {
         "kind": "function"
       },
       "HaltonOptions": {
+        "kind": "type"
+      },
+      "HistResult": {
         "kind": "type"
       },
       "HistogramResult": {
@@ -16968,6 +18471,21 @@
       },
       "HotellingResult": {
         "kind": "type"
+      },
+      "InterpolatingFunction": {
+        "kind": "type"
+      },
+      "Interpolation": {
+        "kind": "function"
+      },
+      "InterpolationMethod": {
+        "kind": "type"
+      },
+      "InterpolationOptions": {
+        "kind": "type"
+      },
+      "InterquartileRange": {
+        "kind": "function"
       },
       "JarqueBeraResult": {
         "kind": "type"
@@ -16982,6 +18500,18 @@
         "kind": "type"
       },
       "KSTestResult": {
+        "kind": "type"
+      },
+      "KdeKernelName": {
+        "kind": "type"
+      },
+      "KdeOptions": {
+        "kind": "type"
+      },
+      "KdeResult": {
+        "kind": "type"
+      },
+      "KdeSupport": {
         "kind": "type"
       },
       "KendallTauTestResult": {
@@ -17002,6 +18532,9 @@
       "LineFit": {
         "kind": "type"
       },
+      "LinkageMethod": {
+        "kind": "type"
+      },
       "LinregressResult": {
         "kind": "type"
       },
@@ -17014,6 +18547,9 @@
       "MWBootstrapResult": {
         "kind": "type"
       },
+      "MadOptions": {
+        "kind": "type"
+      },
       "MannWhitneyResult": {
         "kind": "type"
       },
@@ -17021,6 +18557,21 @@
         "kind": "type"
       },
       "McNemarResult": {
+        "kind": "type"
+      },
+      "MeanPointDensity": {
+        "kind": "function"
+      },
+      "MedianAbsDeviationOptions": {
+        "kind": "type"
+      },
+      "MinMax": {
+        "kind": "function"
+      },
+      "ModeInfoResult": {
+        "kind": "type"
+      },
+      "ModeOptions": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -17059,13 +18610,25 @@
       "MvnVector": {
         "kind": "type"
       },
+      "NORMAL_MAD_SCALE": {
+        "kind": "number"
+      },
       "NaNPolicyOptions": {
+        "kind": "type"
+      },
+      "NanFlagDimOptions": {
+        "kind": "type"
+      },
+      "NearCorrOptions": {
         "kind": "type"
       },
       "NormalityTestResult": {
         "kind": "type"
       },
       "NormalizationType": {
+        "kind": "type"
+      },
+      "NumpyQuantileMethod": {
         "kind": "type"
       },
       "OlsOptions": {
@@ -17077,10 +18640,34 @@
       "PCAResult": {
         "kind": "type"
       },
+      "PartialCorrOptions": {
+        "kind": "type"
+      },
+      "PartialCorrResult": {
+        "kind": "type"
+      },
+      "PartialCorrRows": {
+        "kind": "type"
+      },
+      "PartialCorrTail": {
+        "kind": "type"
+      },
+      "PartialCorrType": {
+        "kind": "type"
+      },
+      "PercentileOfScoreKind": {
+        "kind": "type"
+      },
+      "PercentileOfScoreOptions": {
+        "kind": "type"
+      },
       "PermutationOptions": {
         "kind": "type"
       },
       "PickRandomOptions": {
+        "kind": "type"
+      },
+      "PointStatisticEstimator": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -17090,6 +18677,9 @@
         "kind": "type"
       },
       "PoissonDiskOptions": {
+        "kind": "type"
+      },
+      "PrctileOptions": {
         "kind": "type"
       },
       "ProportionZResult": {
@@ -17110,8 +18700,35 @@
       "QMCSeed": {
         "kind": "type"
       },
+      "QuantileOptions": {
+        "kind": "type"
+      },
+      "Quartiles": {
+        "kind": "function"
+      },
+      "QuartilesOptions": {
+        "kind": "type"
+      },
+      "RankDataMethod": {
+        "kind": "type"
+      },
+      "ReliabilitySystemSpec": {
+        "kind": "type"
+      },
       "Rng": {
         "kind": "type"
+      },
+      "RobustCovMethod": {
+        "kind": "type"
+      },
+      "RobustCovOptions": {
+        "kind": "type"
+      },
+      "RobustCovResult": {
+        "kind": "type"
+      },
+      "RootMeanSquare": {
+        "kind": "function"
       },
       "RoundedLoopParts": {
         "kind": "type"
@@ -17134,6 +18751,12 @@
       "ScaledLineFit": {
         "kind": "type"
       },
+      "SequenceCount": {
+        "kind": "function"
+      },
+      "SequenceCountOptions": {
+        "kind": "type"
+      },
       "ShapiroWilkResult": {
         "kind": "type"
       },
@@ -17143,6 +18766,15 @@
       "SobolOptions": {
         "kind": "type"
       },
+      "SpatialMedian": {
+        "kind": "function"
+      },
+      "SpatialMedianOptions": {
+        "kind": "type"
+      },
+      "SpatialRegionSpec": {
+        "kind": "type"
+      },
       "TTestPowerAlternative": {
         "kind": "type"
       },
@@ -17150,6 +18782,45 @@
         "kind": "type"
       },
       "TTestResult": {
+        "kind": "type"
+      },
+      "TabulateOptions": {
+        "kind": "type"
+      },
+      "TabulateRow": {
+        "kind": "type"
+      },
+      "TimeSeries": {
+        "kind": "function"
+      },
+      "TimeSeriesForecast": {
+        "kind": "function"
+      },
+      "TimeSeriesForecastOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesForecastResult": {
+        "kind": "type"
+      },
+      "TimeSeriesObject": {
+        "kind": "type"
+      },
+      "TimeSeriesOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesResamplingMethod": {
+        "kind": "type"
+      },
+      "TopKOptions": {
+        "kind": "type"
+      },
+      "TopKResult": {
+        "kind": "type"
+      },
+      "TrimmeanFlag": {
+        "kind": "type"
+      },
+      "TrimmeanOptions": {
         "kind": "type"
       },
       "TukeyComparison": {
@@ -17165,6 +18836,18 @@
         "kind": "number"
       },
       "WilcoxonResult": {
+        "kind": "type"
+      },
+      "WolframQuantileParams": {
+        "kind": "type"
+      },
+      "XCorrOptions": {
+        "kind": "type"
+      },
+      "XCorrResult": {
+        "kind": "type"
+      },
+      "XCorrScale": {
         "kind": "type"
       },
       "activeRng": {
@@ -17186,6 +18869,9 @@
         "kind": "function"
       },
       "bartlettTest": {
+        "kind": "function"
+      },
+      "bayes_mvs": {
         "kind": "function"
       },
       "bellLoop": {
@@ -17215,6 +18901,15 @@
       "betainc": {
         "kind": "function"
       },
+      "binned_statistic": {
+        "kind": "function"
+      },
+      "binned_statistic_2d": {
+        "kind": "function"
+      },
+      "binned_statistic_dd": {
+        "kind": "function"
+      },
       "binomialBigInt": {
         "kind": "function"
       },
@@ -17231,6 +18926,27 @@
         "kind": "function"
       },
       "bootstrapCI": {
+        "kind": "function"
+      },
+      "bounds": {
+        "kind": "function"
+      },
+      "boxcox": {
+        "kind": "function"
+      },
+      "boxcox_llf": {
+        "kind": "function"
+      },
+      "boxcox_normmax": {
+        "kind": "function"
+      },
+      "boxcox_normplot": {
+        "kind": "function"
+      },
+      "boxplot": {
+        "kind": "function"
+      },
+      "boxplotgraph": {
         "kind": "function"
       },
       "catalanLoop": {
@@ -17261,6 +18977,9 @@
         "kind": "function"
       },
       "chiSquaredSF": {
+        "kind": "function"
+      },
+      "cholcov": {
         "kind": "function"
       },
       "circmean": {
@@ -17296,7 +19015,13 @@
       "corr": {
         "kind": "function"
       },
+      "corrExtended": {
+        "kind": "function"
+      },
       "corrcoef": {
+        "kind": "function"
+      },
+      "corrcov": {
         "kind": "function"
       },
       "cov": {
@@ -17321,6 +19046,9 @@
         "kind": "function"
       },
       "createSelectedGamma": {
+        "kind": "function"
+      },
+      "crosstab": {
         "kind": "function"
       },
       "cummax": {
@@ -17479,6 +19207,9 @@
       "fisherExact": {
         "kind": "function"
       },
+      "fit": {
+        "kind": "function"
+      },
       "fitDistribution": {
         "kind": "function"
       },
@@ -17548,6 +19279,9 @@
       "gpRegression": {
         "kind": "function"
       },
+      "grpstats": {
+        "kind": "function"
+      },
       "gstd": {
         "kind": "function"
       },
@@ -17561,6 +19295,9 @@
         "kind": "function"
       },
       "hedgesG": {
+        "kind": "function"
+      },
+      "hist": {
         "kind": "function"
       },
       "histogram": {
@@ -17600,6 +19337,9 @@
         "kind": "function"
       },
       "jsDivergence": {
+        "kind": "function"
+      },
+      "kde": {
         "kind": "function"
       },
       "kendallTau": {
@@ -17686,16 +19426,28 @@
       "mad": {
         "kind": "function"
       },
+      "madWithOptions": {
+        "kind": "function"
+      },
       "mahalanobis": {
         "kind": "function"
       },
       "mannWhitneyTest": {
         "kind": "function"
       },
+      "mape": {
+        "kind": "function"
+      },
       "max": {
         "kind": "function"
       },
       "maxSelect": {
+        "kind": "function"
+      },
+      "maxWithIndex": {
+        "kind": "function"
+      },
+      "maxk": {
         "kind": "function"
       },
       "mcnemar": {
@@ -17716,16 +19468,34 @@
       "medianSelect": {
         "kind": "function"
       },
+      "median_abs_deviation": {
+        "kind": "function"
+      },
       "min": {
         "kind": "function"
       },
       "minSelect": {
         "kind": "function"
       },
+      "minWithIndex": {
+        "kind": "function"
+      },
+      "mink": {
+        "kind": "function"
+      },
+      "mldivide": {
+        "kind": "function"
+      },
       "mode": {
         "kind": "function"
       },
+      "modeWithOptions": {
+        "kind": "function"
+      },
       "moodMedianTest": {
+        "kind": "function"
+      },
+      "mrdivide": {
         "kind": "function"
       },
       "multinomial": {
@@ -17765,6 +19535,9 @@
         "kind": "function"
       },
       "nanvariance": {
+        "kind": "function"
+      },
+      "nearcorr": {
         "kind": "function"
       },
       "negativeBinomialDist": {
@@ -17872,10 +19645,19 @@
       "partialCorrelation": {
         "kind": "function"
       },
+      "partialcorr": {
+        "kind": "function"
+      },
+      "partialcorri": {
+        "kind": "function"
+      },
       "partitionsBigInt": {
         "kind": "function"
       },
       "pearsonr": {
+        "kind": "function"
+      },
+      "percentileofscore": {
         "kind": "function"
       },
       "permutationTest": {
@@ -17902,6 +19684,9 @@
       "powerDivergence": {
         "kind": "function"
       },
+      "prctile": {
+        "kind": "function"
+      },
       "principalComponentAnalysis": {
         "kind": "function"
       },
@@ -17915,6 +19700,9 @@
         "kind": "function"
       },
       "ptp": {
+        "kind": "function"
+      },
+      "quantile": {
         "kind": "function"
       },
       "quantileSeq": {
@@ -17956,6 +19744,15 @@
       "risingFactorialFraction": {
         "kind": "function"
       },
+      "rms": {
+        "kind": "function"
+      },
+      "rmse": {
+        "kind": "function"
+      },
+      "robustcov": {
+        "kind": "function"
+      },
       "roundedBell": {
         "kind": "function"
       },
@@ -17969,6 +19766,9 @@
         "kind": "function"
       },
       "runsTest": {
+        "kind": "function"
+      },
+      "rvAbs": {
         "kind": "function"
       },
       "scale": {
@@ -18019,6 +19819,9 @@
       "spectralClustering": {
         "kind": "function"
       },
+      "statsAbs": {
+        "kind": "function"
+      },
       "std": {
         "kind": "function"
       },
@@ -18058,10 +19861,16 @@
       "sum": {
         "kind": "function"
       },
+      "symmetricJacobiEigen": {
+        "kind": "function"
+      },
       "tDist": {
         "kind": "function"
       },
       "tTestPower": {
+        "kind": "function"
+      },
+      "tabulate": {
         "kind": "function"
       },
       "terminateStatistics": {
@@ -18074,6 +19883,9 @@
         "kind": "function"
       },
       "triangularDist": {
+        "kind": "function"
+      },
+      "trimmean": {
         "kind": "function"
       },
       "trimmedMean": {
@@ -18134,6 +19946,15 @@
         "kind": "function"
       },
       "wishartSample": {
+        "kind": "function"
+      },
+      "wolframQuantile": {
+        "kind": "function"
+      },
+      "xcorr": {
+        "kind": "function"
+      },
+      "xcov": {
         "kind": "function"
       },
       "zipfPMF": {

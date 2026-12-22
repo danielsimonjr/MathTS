@@ -4,9 +4,14 @@ import { rootOfSquaresLostDigits, rescaled } from '@danielsimonjr/mathts-core/fa
 import {
   numberVector,
   finiteNumbers,
+  flattenNumeric,
   normalizationFromSecondArg,
   normalizationFromStringAndOptions,
+  parseReductionFlag,
   reduceNumericMatrix,
+  reduceVecdimNumeric,
+  weightedMeanNumeric,
+  weightedVarianceNumeric,
   type StatReduceOptions,
   type NumericVectorInput,
   type VarianceRequest,
@@ -314,9 +319,35 @@ function meanWithOptions(
   dim: number | { valueOf(): number } | undefined,
   opts: StatReduceOptions
 ): number | number[] {
-  const { skipNaN } = normalizationFromSecondArg(opts);
-  const r = dim === undefined ? meanOfInput(input, skipNaN) : meanAlongData(input, dim, skipNaN);
-  return (r ?? exactWithOptions('mean', input, dim, skipNaN, exactMeanOf)) as number | number[];
+  const { skipNaN, weights, all, vecdim } = normalizationFromSecondArg(opts);
+  if (weights !== undefined) {
+    return weightedMeanNumeric(flattenNumeric(input, false), weights, skipNaN);
+  }
+  if (vecdim !== undefined) {
+    return reduceVecdimNumeric(input, vecdim, skipNaN, meanOfNumeric);
+  }
+  const effectiveDim = all ? undefined : dim;
+  const r =
+    effectiveDim === undefined
+      ? meanOfInput(input, skipNaN)
+      : meanAlongData(input, effectiveDim, skipNaN);
+  return (r ?? exactWithOptions('mean', input, effectiveDim, skipNaN, exactMeanOf)) as
+    number | number[];
+}
+
+function meanWithFlag(
+  input: unknown,
+  dim: number | { valueOf(): number } | undefined,
+  flag: string
+): number | number[] {
+  const { skipNaN, all } = parseReductionFlag(flag);
+  const effectiveDim = all ? undefined : dim;
+  const r =
+    effectiveDim === undefined
+      ? meanOfInput(input, skipNaN)
+      : meanAlongData(input, effectiveDim, skipNaN);
+  return (r ?? exactWithOptions('mean', input, effectiveDim, skipNaN, exactMeanOf)) as
+    number | number[];
 }
 
 /**
@@ -372,13 +403,25 @@ export const mean = mathTyped('mean', {
   // The number keys keep `number` as their public type. Exact data is not a number, so the
   // `unknown` fallback overloads in the manifest type it; the cast marks that split.
   Array: (arr: f64[]): f64 => (meanOfInput(arr, false) ?? exactMean(arr)) as f64,
-  'Array, Object': (arr: f64[], opts: StatReduceOptions): f64 =>
-    meanWithOptions(arr, undefined, opts) as f64,
+  'Array, string': (arr: f64[], flag: string): f64 => meanWithFlag(arr, undefined, flag) as f64,
+  'Array, string, string': (arr: f64[], first: string, second: string): f64 => {
+    const f1 = parseReductionFlag(first);
+    const f2 = parseReductionFlag(second);
+    return (meanOfInput(arr, f1.skipNaN || f2.skipNaN) ??
+      exactWithOptions('mean', arr, undefined, f1.skipNaN || f2.skipNaN, exactMeanOf)) as f64;
+  },
+  'Array, Object': (arr: f64[], opts: StatReduceOptions): number | number[] =>
+    meanWithOptions(arr, undefined, opts),
   'Array, number | BigNumber': (
     arr: f64[],
     dim: number | { valueOf(): number }
   ): number | number[] =>
     (meanAlongData(arr, dim, false) ?? exactMean(arr, dim)) as number | number[],
+  'Array, number | BigNumber, string': (
+    arr: f64[],
+    dim: number | { valueOf(): number },
+    flag: string
+  ): number | number[] => meanWithFlag(arr, dim, flag),
   'Array, number | BigNumber, Object': (
     arr: f64[],
     dim: number | { valueOf(): number },
@@ -386,28 +429,37 @@ export const mean = mathTyped('mean', {
   ): number | number[] => meanWithOptions(arr, dim, opts),
 
   Float64Array: (a: Float64Array): f64 => meanOfNumeric(a),
-  'Float64Array, Object': (a: Float64Array, opts: StatReduceOptions): f64 => {
-    const { skipNaN } = normalizationFromSecondArg(opts);
-    return meanOfNumeric(skipNaN ? finiteNumbers(a, true) : a);
-  },
+  'Float64Array, string': (a: Float64Array, flag: string): f64 =>
+    meanWithFlag(a, undefined, flag) as f64,
+  'Float64Array, Object': (a: Float64Array, opts: StatReduceOptions): f64 =>
+    meanWithOptions(a, undefined, opts) as f64,
   Float32Array: (a: Float32Array): f64 => meanOfNumeric(a),
-  'Float32Array, Object': (a: Float32Array, opts: StatReduceOptions): f64 => {
-    const { skipNaN } = normalizationFromSecondArg(opts);
-    return meanOfNumeric(skipNaN ? finiteNumbers(a, true) : a);
-  },
+  'Float32Array, string': (a: Float32Array, flag: string): f64 =>
+    meanWithFlag(a, undefined, flag) as f64,
+  'Float32Array, Object': (a: Float32Array, opts: StatReduceOptions): f64 =>
+    meanWithOptions(a, undefined, opts) as f64,
 
   Matrix: (m: unknown): f64 => {
     assertNonemptyMatrixReduction(m, 'the mean');
     return (meanOfInput(m, false) ?? exactMean(m)) as f64;
   },
-  'Matrix, Object': (m: unknown, opts: StatReduceOptions): f64 => {
+  'Matrix, string': (m: unknown, flag: string): f64 => {
     assertNonemptyMatrixReduction(m, 'the mean');
-    return meanWithOptions(m, undefined, opts) as f64;
+    return meanWithFlag(m, undefined, flag) as f64;
+  },
+  'Matrix, Object': (m: unknown, opts: StatReduceOptions): number | number[] => {
+    assertNonemptyMatrixReduction(m, 'the mean');
+    return meanWithOptions(m, undefined, opts);
   },
   'Matrix, number | BigNumber': (
     m: unknown,
     dim: number | { valueOf(): number }
   ): number | number[] => (meanAlongData(m, dim, false) ?? exactMean(m, dim)) as number | number[],
+  'Matrix, number | BigNumber, string': (
+    m: unknown,
+    dim: number | { valueOf(): number },
+    flag: string
+  ): number | number[] => meanWithFlag(m, dim, flag),
   'Matrix, number | BigNumber, Object': (
     m: unknown,
     dim: number | { valueOf(): number },
@@ -503,6 +555,36 @@ const UNBIASED: VarianceRequest = { kind: 'norm', norm: 'unbiased' };
 const exactVariance = (...args: unknown[]): unknown =>
   asAlongResult(args[0], exactReductions('variance').variance(...args));
 
+function varianceWithParsed(
+  name: 'variance' | 'std',
+  input: unknown,
+  dim: number | { valueOf(): number } | undefined,
+  parsed: ReturnType<typeof normalizationFromSecondArg>
+): number | number[] | undefined {
+  const { request, skipNaN, weights, all, vecdim } = parsed;
+  if (weights !== undefined) {
+    const v = weightedVarianceNumeric(flattenNumeric(input, false), weights, request, skipNaN);
+    return name === 'std' ? Math.sqrt(v) : v;
+  }
+  if (vecdim !== undefined) {
+    return reduceVecdimNumeric(input, vecdim, skipNaN, (xs) => {
+      const v = varianceOf(xs, request);
+      return name === 'std' ? Math.sqrt(v) : v;
+    });
+  }
+  const effectiveDim = all ? undefined : dim;
+  if (effectiveDim === undefined) {
+    const v = varianceWith(input, request, skipNaN);
+    return v === undefined ? undefined : name === 'std' ? Math.sqrt(v) : v;
+  }
+  const r = varianceAlongData(input, effectiveDim, request, skipNaN);
+  if (r === undefined) return undefined;
+  if (name === 'std') {
+    return Array.isArray(r) ? r.map((v) => Math.sqrt(v)) : Math.sqrt(r);
+  }
+  return r;
+}
+
 /**
  * Variance. The Float64Array signature is synchronous.
  *
@@ -513,18 +595,25 @@ const exactVariance = (...args: unknown[]): unknown =>
 export const variance = mathTyped('variance', {
   Array: (arr: f64[]): f64 => (varianceWith(arr, UNBIASED, false) ?? exactVariance(arr)) as f64,
   'Array, string': (arr: f64[], norm: string): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(norm);
-    return (varianceWith(arr, request, skipNaN) ?? exactVariance(arr, norm)) as f64;
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('variance', arr, undefined, parsed) ??
+      exactVarianceWith('variance', arr, undefined, parsed.request, parsed.skipNaN)) as f64;
   },
-  'Array, Object': (arr: f64[], arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (varianceWith(arr, request, skipNaN) ??
-      exactVarianceWith('variance', arr, undefined, request, skipNaN)) as f64;
+  'Array, Object': (arr: f64[], arg: StatReduceOptions): number | number[] => {
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('variance', arr, undefined, parsed) ??
+      exactVarianceWith('variance', arr, undefined, parsed.request, parsed.skipNaN)) as
+      number | number[];
   },
-  'Array, string, Object': (arr: f64[], norm: string, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromStringAndOptions(norm, arg);
-    return (varianceWith(arr, request, skipNaN) ??
-      exactVarianceWith('variance', arr, undefined, request, skipNaN)) as f64;
+  'Array, string, Object': (
+    arr: f64[],
+    norm: string,
+    arg: StatReduceOptions
+  ): number | number[] => {
+    const parsed = normalizationFromStringAndOptions(norm, arg);
+    return (varianceWithParsed('variance', arr, undefined, parsed) ??
+      exactVarianceWith('variance', arr, undefined, parsed.request, parsed.skipNaN)) as
+      number | number[];
   },
   'Array, number | BigNumber': (
     arr: f64[],
@@ -536,61 +625,70 @@ export const variance = mathTyped('variance', {
     dim: number | { valueOf(): number },
     norm: string
   ): number | number[] => {
-    const { request } = normalizationFromSecondArg(norm);
-    return (varianceAlongData(arr, dim, request, false) ?? exactVariance(arr, dim, norm)) as
-      number | number[];
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('variance', arr, dim, parsed) ??
+      exactVarianceWith('variance', arr, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
   'Array, number | BigNumber, Object': (
     arr: f64[],
     dim: number | { valueOf(): number },
     arg: StatReduceOptions
   ): number | number[] => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (varianceAlongData(arr, dim, request, skipNaN) ??
-      exactVarianceWith('variance', arr, dim, request, skipNaN)) as number | number[];
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('variance', arr, dim, parsed) ??
+      exactVarianceWith('variance', arr, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
 
   Float64Array: (a: Float64Array): f64 => varianceOf(a, UNBIASED),
   Float32Array: (a: Float32Array): f64 => varianceOf(a, UNBIASED),
   'Float64Array, string': (a: Float64Array, norm: string): f64 => {
-    const { request } = normalizationFromSecondArg(norm);
-    return varianceOf(a, request);
+    const { request, skipNaN } = normalizationFromSecondArg(norm);
+    return varianceOf(skipNaN ? finiteNumbers(a, true) : a, request);
   },
   'Float32Array, string': (a: Float32Array, norm: string): f64 => {
-    const { request } = normalizationFromSecondArg(norm);
-    return varianceOf(a, request);
-  },
-  'Float64Array, Object': (a: Float64Array, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
+    const { request, skipNaN } = normalizationFromSecondArg(norm);
     return varianceOf(skipNaN ? finiteNumbers(a, true) : a, request);
   },
-  'Float32Array, Object': (a: Float32Array, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return varianceOf(skipNaN ? finiteNumbers(a, true) : a, request);
-  },
-  'Float64Array, string, Object': (a: Float64Array, norm: string, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromStringAndOptions(norm, arg);
-    return varianceOf(skipNaN ? finiteNumbers(a, true) : a, request);
-  },
-  'Float32Array, string, Object': (a: Float32Array, norm: string, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromStringAndOptions(norm, arg);
-    return varianceOf(skipNaN ? finiteNumbers(a, true) : a, request);
-  },
+  'Float64Array, Object': (a: Float64Array, arg: StatReduceOptions): f64 =>
+    varianceWithParsed('variance', a, undefined, normalizationFromSecondArg(arg)) as f64,
+  'Float32Array, Object': (a: Float32Array, arg: StatReduceOptions): f64 =>
+    varianceWithParsed('variance', a, undefined, normalizationFromSecondArg(arg)) as f64,
+  'Float64Array, string, Object': (a: Float64Array, norm: string, arg: StatReduceOptions): f64 =>
+    varianceWithParsed(
+      'variance',
+      a,
+      undefined,
+      normalizationFromStringAndOptions(norm, arg)
+    ) as f64,
+  'Float32Array, string, Object': (a: Float32Array, norm: string, arg: StatReduceOptions): f64 =>
+    varianceWithParsed(
+      'variance',
+      a,
+      undefined,
+      normalizationFromStringAndOptions(norm, arg)
+    ) as f64,
 
   Matrix: (m: unknown): f64 => (varianceWith(m, UNBIASED, false) ?? exactVariance(m)) as f64,
   'Matrix, string': (m: unknown, norm: string): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(norm);
-    return (varianceWith(m, request, skipNaN) ?? exactVariance(m, norm)) as f64;
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('variance', m, undefined, parsed) ??
+      exactVarianceWith('variance', m, undefined, parsed.request, parsed.skipNaN)) as f64;
   },
-  'Matrix, Object': (m: unknown, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (varianceWith(m, request, skipNaN) ??
-      exactVarianceWith('variance', m, undefined, request, skipNaN)) as f64;
+  'Matrix, Object': (m: unknown, arg: StatReduceOptions): number | number[] => {
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('variance', m, undefined, parsed) ??
+      exactVarianceWith('variance', m, undefined, parsed.request, parsed.skipNaN)) as
+      number | number[];
   },
-  'Matrix, string, Object': (m: unknown, norm: string, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromStringAndOptions(norm, arg);
-    return (varianceWith(m, request, skipNaN) ??
-      exactVarianceWith('variance', m, undefined, request, skipNaN)) as f64;
+  'Matrix, string, Object': (
+    m: unknown,
+    norm: string,
+    arg: StatReduceOptions
+  ): number | number[] => {
+    const parsed = normalizationFromStringAndOptions(norm, arg);
+    return (varianceWithParsed('variance', m, undefined, parsed) ??
+      exactVarianceWith('variance', m, undefined, parsed.request, parsed.skipNaN)) as
+      number | number[];
   },
   'Matrix, number | BigNumber': (
     m: unknown,
@@ -602,18 +700,18 @@ export const variance = mathTyped('variance', {
     dim: number | { valueOf(): number },
     norm: string
   ): number | number[] => {
-    const { request } = normalizationFromSecondArg(norm);
-    return (varianceAlongData(m, dim, request, false) ?? exactVariance(m, dim, norm)) as
-      number | number[];
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('variance', m, dim, parsed) ??
+      exactVarianceWith('variance', m, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
   'Matrix, number | BigNumber, Object': (
     m: unknown,
     dim: number | { valueOf(): number },
     arg: StatReduceOptions
   ): number | number[] => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (varianceAlongData(m, dim, request, skipNaN) ??
-      exactVarianceWith('variance', m, dim, request, skipNaN)) as number | number[];
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('variance', m, dim, parsed) ??
+      exactVarianceWith('variance', m, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
   // variance(a, b, c, ...): the values as separate arguments, as in mathjs. The array form
   // computes the result, so an exact scalar type stays exact.
@@ -759,18 +857,25 @@ const stdSignatures = {
   Array: (arr: f64[]): f64 =>
     (sqrtNumber(varianceWith(arr, UNBIASED, false)) ?? exactStd(arr)) as f64,
   'Array, string': (arr: f64[], norm: string): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(norm);
-    return (sqrtNumber(varianceWith(arr, request, skipNaN)) ?? exactStd(arr, norm)) as f64;
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('std', arr, undefined, parsed) ??
+      exactVarianceWith('std', arr, undefined, parsed.request, parsed.skipNaN)) as f64;
   },
-  'Array, Object': (arr: f64[], arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (sqrtNumber(varianceWith(arr, request, skipNaN)) ??
-      exactVarianceWith('std', arr, undefined, request, skipNaN)) as f64;
+  'Array, Object': (arr: f64[], arg: StatReduceOptions): number | number[] => {
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('std', arr, undefined, parsed) ??
+      exactVarianceWith('std', arr, undefined, parsed.request, parsed.skipNaN)) as
+      number | number[];
   },
-  'Array, string, Object': (arr: f64[], norm: string, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromStringAndOptions(norm, arg);
-    return (sqrtNumber(varianceWith(arr, request, skipNaN)) ??
-      exactVarianceWith('std', arr, undefined, request, skipNaN)) as f64;
+  'Array, string, Object': (
+    arr: f64[],
+    norm: string,
+    arg: StatReduceOptions
+  ): number | number[] => {
+    const parsed = normalizationFromStringAndOptions(norm, arg);
+    return (varianceWithParsed('std', arr, undefined, parsed) ??
+      exactVarianceWith('std', arr, undefined, parsed.request, parsed.skipNaN)) as
+      number | number[];
   },
   'Array, number | BigNumber': (
     arr: f64[],
@@ -782,46 +887,38 @@ const stdSignatures = {
     dim: number | { valueOf(): number },
     norm: string
   ): number | number[] => {
-    const { request } = normalizationFromSecondArg(norm);
-    return (stdAlongData(arr, dim, request, false) ?? exactStd(arr, dim, norm)) as
-      number | number[];
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('std', arr, dim, parsed) ??
+      exactVarianceWith('std', arr, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
   'Array, number | BigNumber, Object': (
     arr: f64[],
     dim: number | { valueOf(): number },
     arg: StatReduceOptions
   ): number | number[] => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (stdAlongData(arr, dim, request, skipNaN) ??
-      exactVarianceWith('std', arr, dim, request, skipNaN)) as number | number[];
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('std', arr, dim, parsed) ??
+      exactVarianceWith('std', arr, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
 
   Float64Array: (a: Float64Array): f64 => Math.sqrt(varianceOf(a, UNBIASED)),
   Float32Array: (a: Float32Array): f64 => Math.sqrt(varianceOf(a, UNBIASED)),
   'Float64Array, string': (a: Float64Array, norm: string): f64 => {
-    const { request } = normalizationFromSecondArg(norm);
-    return Math.sqrt(varianceOf(a, request));
+    const { request, skipNaN } = normalizationFromSecondArg(norm);
+    return Math.sqrt(varianceOf(skipNaN ? finiteNumbers(a, true) : a, request));
   },
   'Float32Array, string': (a: Float32Array, norm: string): f64 => {
-    const { request } = normalizationFromSecondArg(norm);
-    return Math.sqrt(varianceOf(a, request));
-  },
-  'Float64Array, Object': (a: Float64Array, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
+    const { request, skipNaN } = normalizationFromSecondArg(norm);
     return Math.sqrt(varianceOf(skipNaN ? finiteNumbers(a, true) : a, request));
   },
-  'Float32Array, Object': (a: Float32Array, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return Math.sqrt(varianceOf(skipNaN ? finiteNumbers(a, true) : a, request));
-  },
-  'Float64Array, string, Object': (a: Float64Array, norm: string, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromStringAndOptions(norm, arg);
-    return Math.sqrt(varianceOf(skipNaN ? finiteNumbers(a, true) : a, request));
-  },
-  'Float32Array, string, Object': (a: Float32Array, norm: string, arg: StatReduceOptions): f64 => {
-    const { request, skipNaN } = normalizationFromStringAndOptions(norm, arg);
-    return Math.sqrt(varianceOf(skipNaN ? finiteNumbers(a, true) : a, request));
-  },
+  'Float64Array, Object': (a: Float64Array, arg: StatReduceOptions): f64 =>
+    varianceWithParsed('std', a, undefined, normalizationFromSecondArg(arg)) as f64,
+  'Float32Array, Object': (a: Float32Array, arg: StatReduceOptions): f64 =>
+    varianceWithParsed('std', a, undefined, normalizationFromSecondArg(arg)) as f64,
+  'Float64Array, string, Object': (a: Float64Array, norm: string, arg: StatReduceOptions): f64 =>
+    varianceWithParsed('std', a, undefined, normalizationFromStringAndOptions(norm, arg)) as f64,
+  'Float32Array, string, Object': (a: Float32Array, norm: string, arg: StatReduceOptions): f64 =>
+    varianceWithParsed('std', a, undefined, normalizationFromStringAndOptions(norm, arg)) as f64,
 
   Matrix: (m: unknown): f64 => {
     assertNonemptyMatrixReduction(m, 'variance');
@@ -829,14 +926,25 @@ const stdSignatures = {
   },
   'Matrix, string': (m: unknown, norm: string): f64 => {
     assertNonemptyMatrixReduction(m, 'variance');
-    const { request, skipNaN } = normalizationFromSecondArg(norm);
-    return (sqrtNumber(varianceWith(m, request, skipNaN)) ?? exactStd(m, norm)) as f64;
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('std', m, undefined, parsed) ??
+      exactVarianceWith('std', m, undefined, parsed.request, parsed.skipNaN)) as f64;
   },
-  'Matrix, Object': (m: unknown, arg: StatReduceOptions): f64 => {
+  'Matrix, Object': (m: unknown, arg: StatReduceOptions): number | number[] => {
     assertNonemptyMatrixReduction(m, 'variance');
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (sqrtNumber(varianceWith(m, request, skipNaN)) ??
-      exactVarianceWith('std', m, undefined, request, skipNaN)) as f64;
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('std', m, undefined, parsed) ??
+      exactVarianceWith('std', m, undefined, parsed.request, parsed.skipNaN)) as number | number[];
+  },
+  'Matrix, string, Object': (
+    m: unknown,
+    norm: string,
+    arg: StatReduceOptions
+  ): number | number[] => {
+    assertNonemptyMatrixReduction(m, 'variance');
+    const parsed = normalizationFromStringAndOptions(norm, arg);
+    return (varianceWithParsed('std', m, undefined, parsed) ??
+      exactVarianceWith('std', m, undefined, parsed.request, parsed.skipNaN)) as number | number[];
   },
   'Matrix, number | BigNumber': (
     m: unknown,
@@ -848,17 +956,18 @@ const stdSignatures = {
     dim: number | { valueOf(): number },
     norm: string
   ): number | number[] => {
-    const { request } = normalizationFromSecondArg(norm);
-    return (stdAlongData(m, dim, request, false) ?? exactStd(m, dim, norm)) as number | number[];
+    const parsed = normalizationFromSecondArg(norm);
+    return (varianceWithParsed('std', m, dim, parsed) ??
+      exactVarianceWith('std', m, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
   'Matrix, number | BigNumber, Object': (
     m: unknown,
     dim: number | { valueOf(): number },
     arg: StatReduceOptions
   ): number | number[] => {
-    const { request, skipNaN } = normalizationFromSecondArg(arg);
-    return (stdAlongData(m, dim, request, skipNaN) ??
-      exactVarianceWith('std', m, dim, request, skipNaN)) as number | number[];
+    const parsed = normalizationFromSecondArg(arg);
+    return (varianceWithParsed('std', m, dim, parsed) ??
+      exactVarianceWith('std', m, dim, parsed.request, parsed.skipNaN)) as number | number[];
   },
   // std(a, b, c, ...): the values as separate arguments, as in mathjs. The array form
   // computes the result, so an exact scalar type stays exact.
