@@ -9969,6 +9969,9 @@
       "parallelIFFT": {
         "kind": "function"
       },
+      "parallelKendallTau": {
+        "kind": "function"
+      },
       "parallelRomberg": {
         "kind": "function"
       },
@@ -10027,6 +10030,9 @@
         "kind": "function"
       },
       "parallelStatVariance": {
+        "kind": "function"
+      },
+      "parallelTheilSen": {
         "kind": "function"
       },
       "parallelXCorr": {
@@ -16093,6 +16099,9 @@
       "normalQuantile": {
         "kind": "function"
       },
+      "parallelKendallTau": {
+        "kind": "function"
+      },
       "parallelStatCorr": {
         "kind": "function"
       },
@@ -16148,6 +16157,9 @@
         "kind": "function"
       },
       "parallelStatVariance": {
+        "kind": "function"
+      },
+      "parallelTheilSen": {
         "kind": "function"
       },
       "paretoDist": {
@@ -17533,6 +17545,9 @@
       "pacf": {
         "kind": "function"
       },
+      "parallelKendallTau": {
+        "kind": "function"
+      },
       "parallelStatCorr": {
         "kind": "function"
       },
@@ -17588,6 +17603,9 @@
         "kind": "function"
       },
       "parallelStatVariance": {
+        "kind": "function"
+      },
+      "parallelTheilSen": {
         "kind": "function"
       },
       "paretoDist": {

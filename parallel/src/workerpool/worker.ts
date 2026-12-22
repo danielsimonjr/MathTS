@@ -20,6 +20,8 @@ import {
   distanceMatrixRowsChunk,
   histogramChunk,
   quantileChunk,
+  kendallTauPairsChunk,
+  theilSenSlopesChunk,
 } from './chunks/reductions.js';
 import {
   elementwiseChunk,
@@ -98,6 +100,8 @@ const workerMethods: Record<string, (...args: any[]) => any> = {
   // Statistics
   histogramChunk,
   quantileChunk,
+  kendallTauPairsChunk,
+  theilSenSlopesChunk,
 
   // Tensor contraction
   tensordotChunk,

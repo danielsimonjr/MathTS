@@ -115,6 +115,9 @@ export type OpName =
   | 'erfc'
   | 'besselJ'
   | 'normalCDF'
+  // O(n^2) pairwise statistics (Wave 4.2)
+  | 'kendallTau'
+  | 'theilSen'
   // hypothesis tests
   | 'chiSquareTest'
   | 'kolmogorovSmirnovTest'
@@ -400,6 +403,12 @@ export const DEFAULT_THRESHOLD_BY_OP: ThresholdByOp = {
   // distribution batch sampling: per-sample cost (rejection/transcendental) amortises
   // worker overhead above 100 000 samples (Slice 5.12).
   sampleChunk: 100_000,
+
+  // O(n^2) pairwise statistics (Wave 4.2, #1803): balanced upper-triangular row bands
+  // amortise worker round-trip over O(n^2) pair work (2.25-6.13x on kendallTau at
+  // n=1000..5000 and 6.06-8.43x on theilSen at n=1000..2000 on Node 22).
+  kendallTau: 2_000,
+  theilSen: 1_000,
 };
 
 /**
@@ -1398,6 +1407,60 @@ export class ComputePool {
       )!;
     }
     const result = await this.workerPool.distanceMatrix(points, n, dim, task);
+    return toParallelResult(result);
+  }
+
+  /**
+   * Count concordant (`P`) and discordant (`Q`) pairs for Kendall's rank
+   * correlation, dispatching across workers when `x.length` reaches
+   * `DEFAULT_THRESHOLD_BY_OP.kendallTau` (and deterministic mode is off).
+   *
+   * @param x - First numeric sample vector.
+   * @param y - Second numeric sample vector of equal length.
+   * @param force - Optional sequential/parallel dispatch override.
+   * @returns Parallel result carrying `{ P, Q }`.
+   */
+  async kendallTauPairs(
+    x: Float64Array,
+    y: Float64Array,
+    force?: DispatchOptions
+  ): Promise<ParallelResult<{ P: number; Q: number }>> {
+    this.assertActive();
+    x = toFloat64Data('kendallTauPairs', x);
+    y = toFloat64Data('kendallTauPairs', y);
+    const shouldPar = this.shouldParallelize(x.length, 'kendallTau', force);
+    if (shouldPar) {
+      await this.ensureInitializedForParallel(x.length, 'kendallTau', force);
+    }
+    const task = wt(shouldPar ? { forceParallel: true } : { forceSequential: true }, force);
+    const result = await this.workerPool.kendallTauPairs(x, y, task);
+    return toParallelResult(result);
+  }
+
+  /**
+   * Compute all pairwise Theil-Sen slopes `(y[j] - y[i]) / (x[j] - x[i])`,
+   * dispatching across workers when `x.length` reaches
+   * `DEFAULT_THRESHOLD_BY_OP.theilSen` (and deterministic mode is off).
+   *
+   * @param x - Predictor numeric vector.
+   * @param y - Response numeric vector of equal length.
+   * @param force - Optional sequential/parallel dispatch override.
+   * @returns Parallel result carrying the pairwise slopes `Float64Array`.
+   */
+  async theilSenSlopes(
+    x: Float64Array,
+    y: Float64Array,
+    force?: DispatchOptions
+  ): Promise<ParallelResult<Float64Array>> {
+    this.assertActive();
+    x = toFloat64Data('theilSenSlopes', x);
+    y = toFloat64Data('theilSenSlopes', y);
+    const shouldPar = this.shouldParallelize(x.length, 'theilSen', force);
+    if (shouldPar) {
+      await this.ensureInitializedForParallel(x.length, 'theilSen', force);
+    }
+    const task = wt(shouldPar ? { forceParallel: true } : { forceSequential: true }, force);
+    const result = await this.workerPool.theilSenSlopes(x, y, task);
     return toParallelResult(result);
   }
 
