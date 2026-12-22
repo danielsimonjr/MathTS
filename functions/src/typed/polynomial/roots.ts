@@ -16,6 +16,7 @@
  */
 
 import { Complex } from '@danielsimonjr/mathts-core';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { eig, eigvals, lstsq, svd } from '@danielsimonjr/mathts-matrix';
 import {
   nativeMatrixRows,
@@ -469,7 +470,7 @@ function extract2DSquareMatrix(input: unknown): number[][] | null {
     const rows = input.length;
     const cols = input[0].length;
     if (rows !== cols) {
-      throw new RangeError('poly: 2D input must be a square matrix');
+      throw notSquareError('poly: 2D input must be a square matrix');
     }
     const mat: number[][] = new Array(rows);
     for (let i = 0; i < rows; i++) {
@@ -504,7 +505,7 @@ function extract2DSquareMatrix(input: unknown): number[][] | null {
           const cols = sizeVal[1];
           if (typeof rows === 'number' && typeof cols === 'number') {
             if (rows !== cols) {
-              throw new RangeError('poly: 2D Matrix input must be square');
+              throw notSquareError('poly: 2D Matrix input must be square');
             }
             return nativeMatrixRows(input as NativeMatrixInput<readonly number[][]>).map((r) =>
               r.slice()
@@ -520,7 +521,7 @@ function extract2DSquareMatrix(input: unknown): number[][] | null {
       typeof input.cols === 'number'
     ) {
       if (input.rows !== input.cols) {
-        throw new RangeError('poly: 2D Matrix input must be square');
+        throw notSquareError('poly: 2D Matrix input must be square');
       }
       return nativeMatrixRows(input as NativeMatrixInput<readonly number[][]>).map((r) =>
         r.slice()
@@ -827,7 +828,7 @@ export function polyeig(
     const copy: number[][] = new Array(n);
     for (let i = 0; i < n; i++) {
       if (rows[i].length !== n) {
-        throw new RangeError(`polyeig: matrix ${idx} must be square`);
+        throw notSquareError(`polyeig: matrix ${idx} must be square`);
       }
       assertAllFinite('polyeig', rows[i]);
       copy[i] = rows[i].slice();

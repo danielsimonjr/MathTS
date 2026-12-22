@@ -437,14 +437,19 @@ heavisideHolder.fn = heaviside as ScalarOp;
 /**
  * Convert `true` to `1` and `false` to `0`, element-wise (Mathematica `Boole`).
  *
+ * A SparseMatrix stores numbers only, so it holds a boolean as `0` or `1` (the
+ * form of a sparse boolean result); its entries read as booleans by truth value.
+ *
  * @param x - Boolean, Array of booleans, or Matrix of booleans.
  * @returns `1` or `0` (or collection of the same shape).
  */
 export const boole = mathTyped('boole', {
   boolean: (x: boolean): number => (x ? 1 : 0),
   Array: (a: unknown[]): unknown[] => deepMapArray(a, (item) => boole(item as boolean)),
-  'DenseMatrix | SparseMatrix': (m: UfuncMatrixLike): unknown =>
+  DenseMatrix: (m: UfuncMatrixLike): unknown =>
     mapMatrixLeaves(m, (item) => boole(item as boolean)),
+  SparseMatrix: (m: UfuncMatrixLike): unknown =>
+    mapMatrixLeaves(m, (item) => boole(typeof item === 'number' ? item !== 0 : item)),
 });
 
 function unitizeNumber(x: f64): f64 {

@@ -12,6 +12,7 @@
 import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { normalQuantile } from '../distribution-functions/cdf-quantile.js';
 import { dawsonCx, erfcScalar, erfcxCx } from '@danielsimonjr/mathts-core/special';
+import { ERFCX_ASYMPTOTIC_MIN, erfcxReal } from './erfcx-real.js';
 
 const SQRT_PI = Math.sqrt(Math.PI);
 const TWO_OVER_SQRT_PI = 2 / SQRT_PI;
@@ -32,28 +33,6 @@ function erfScalarLocal(x: number): number {
   return TWO_OVER_SQRT_PI * sum;
 }
 
-/** Largest argument for which `e^{x²}` stays finite. */
-const ERFCX_OVERFLOW_NEG = -26.64;
-/** Above this, the asymptotic expansion of `erfcx` is used. */
-const ERFCX_ASYMPTOTIC_MIN = 25;
-
-/**
- * `erfcx(x)` for large positive x from the continued fraction (DLMF 7.9.2)
- *
- *   erfcx(x) = 1 / (x sqrt(pi)) / (1 + (1/2)/x^2 / (1 + 1/x^2 / (1 + (3/2)/x^2 / (1 + ...))))
- *
- * evaluated bottom-up. The former four-term asymptotic series was truncated at the
- * 1e-11 level for x near 26 (#1596 BUG-26).
- */
-function erfcxAsymptotic(x: number): number {
-  const inv2x2 = 1 / (2 * x * x);
-  let value = 1;
-  for (let k = 300; k >= 1; k--) {
-    value = 1 + (k * inv2x2) / value;
-  }
-  return 1 / (x * SQRT_PI * value);
-}
-
 /**
  * Scaled complementary error function `erfcx(x) = e^{x²} erfc(x)`.
  * Supports real `number` and `Complex` inputs.
@@ -72,10 +51,7 @@ export function erfcx(x: number | Complex): number | Complex {
   if (typeof x !== 'number') {
     throw new TypeError(`erfcx: expected number or Complex, got ${typeof x}`);
   }
-  if (Number.isNaN(x)) return NaN;
-  if (x < ERFCX_OVERFLOW_NEG) return Infinity;
-  if (x > ERFCX_ASYMPTOTIC_MIN) return erfcxAsymptotic(x);
-  return Math.exp(x * x) * erfcScalar(x);
+  return erfcxReal(x);
 }
 
 /** `erfcinv(z)` for `z ∈ (0, 1)`, Newton on `ln erfcx(x) − x² − ln z`. */

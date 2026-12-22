@@ -312,9 +312,13 @@ function trapezoidalIntegral(
   opts?: { axis?: number }
 ): NDNumericArray {
   // Preserve 1-D VectorMatrix flattening (including 1xN / Nx1 matrices) when no explicit axis is given.
+  // A scalar (or any non-array) goes through `numberVector` too, so its TypeError names `trapz` (#1083).
   const explicitAxis =
     opts?.axis !== undefined || (isPlainRecord(xOrDxOrOpts) && xOrDxOrOpts.axis !== undefined);
-  const yNorm = !explicitAxis && matrixVector(samples) ? numberVector('trapz', samples) : samples;
+  const yNorm =
+    !isNDArrayLike(samples) || (!explicitAxis && matrixVector(samples))
+      ? numberVector('trapz', samples)
+      : samples;
 
   // Unwrap VectorMatrix coordinate argument when provided positionally or inside options.
   let secondNorm = xOrDxOrOpts;

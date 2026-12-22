@@ -17,7 +17,12 @@ import {
 } from '../arith-dispatch/arithmetic-helpers.js';
 import { arraySize, broadcastTo } from '@danielsimonjr/mathts-core/internal';
 import { collectionSize, denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
-import { DenseMatrix, isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import {
+  DenseMatrix,
+  SparseMatrix,
+  isDenseMatrix,
+  isSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 
 /** Structural shape of any matrix object (native Dense/Sparse or boxed factory matrix). */
 export interface UfuncMatrixLike {
@@ -148,19 +153,23 @@ export function deepMapArray(arr: readonly unknown[], fn: (x: unknown) => unknow
  *
  * @param template - Original matrix operand.
  * @param nested - Nested output array.
- * @returns Native `DenseMatrix` when `template` is a numeric native `DenseMatrix` and entries are numbers,
- *   else a boxed `BridgeDenseMatrix` of matching size.
+ * @returns The native class of `template` (`DenseMatrix` or `SparseMatrix`) when it is a
+ *   two-dimensional native matrix and the entries are numbers, else a boxed `BridgeDenseMatrix`
+ *   of matching size.
  */
 export function wrapMatrixResult(template: UfuncMatrixLike, nested: unknown[]): unknown {
   const size = collectionSize(template);
+  const sparse = isSparseMatrix(template);
   if (
-    isDenseMatrix(template) &&
+    (sparse || isDenseMatrix(template)) &&
     size.length === 2 &&
     nested.every((row) => Array.isArray(row) && row.every((v) => typeof v === 'number'))
   ) {
-    return size[0] === 0 || size[1] === 0
-      ? DenseMatrix.zeros(size[0], size[1])
-      : DenseMatrix.fromArray(nested as number[][]);
+    const dense =
+      size[0] === 0 || size[1] === 0
+        ? DenseMatrix.zeros(size[0], size[1])
+        : DenseMatrix.fromArray(nested as number[][]);
+    return sparse ? SparseMatrix.fromDense(dense) : dense;
   }
   return denseOfSize(nested, size);
 }
@@ -302,17 +311,18 @@ export function broadcastBinaryPair(
       aCol && bCol
         ? computeBroadcastShape(collectionSize(a), collectionSize(b))
         : collectionSize(aMatrix ? a : b);
+    const sparse = isSparseMatrix(a) || isSparseMatrix(b);
     const wrap = (nested: unknown[]): unknown => {
       if (
-        (isDenseMatrix(a) || isDenseMatrix(b)) &&
-        !isSparseMatrix(a) &&
-        !isSparseMatrix(b) &&
+        (sparse || isDenseMatrix(a) || isDenseMatrix(b)) &&
         size.length === 2 &&
         nested.every((row) => Array.isArray(row) && row.every((v) => typeof v === 'number'))
       ) {
-        return size[0] === 0 || size[1] === 0
-          ? DenseMatrix.zeros(size[0], size[1])
-          : DenseMatrix.fromArray(nested as number[][]);
+        const dense =
+          size[0] === 0 || size[1] === 0
+            ? DenseMatrix.zeros(size[0], size[1])
+            : DenseMatrix.fromArray(nested as number[][]);
+        return sparse ? SparseMatrix.fromDense(dense) : dense;
       }
       return denseOfSize(nested, size);
     };

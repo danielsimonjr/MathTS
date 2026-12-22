@@ -123,6 +123,7 @@ const ALLOWED_ERRORS: RegExp[] = [
   /Root must be non-zero/, // nthRoot of the diagonal matrix
   /Dimension mismatch\. Matrix columns must match vector length/, // solver, 2x2 right-hand side
   /Partial pivoting threshold must be a number from 0 to 1/, // lusolve, slu: threshold 2
+  /bit position must be an integer in \[1, 53\]/, // bitget: bit position 0 of the diagonal matrix
 ];
 
 describe('issue #949: one SparseMatrix contract for the factory functions', () => {

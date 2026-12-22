@@ -172,7 +172,10 @@ describe('Issue #1662: rem, gcdExtended, quotientRemainder', () => {
     );
     expect(() => rem(5n, 0n)).toThrow(RangeError);
     expect(() => rem(new Fraction(1n, 1n), new Fraction(0n, 1n))).toThrow(RangeError);
-    expect(() => callRaw(rem, 5, 3n)).toThrow(TypeError);
+    // Mixed number/bigint follows the typed bigint -> number conversion, as `mod`, `fmod` and
+    // `gcd` do; an operand with no conversion is a TypeError.
+    expect(callRaw(rem, 5, 3n)).toBe(2);
+    expect(() => callRaw(rem, {}, 3)).toThrow(TypeError);
   });
 
   it('gcdExtended satisfies Bezout identity and matches SymPy gcdex oracle', () => {

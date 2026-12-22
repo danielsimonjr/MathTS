@@ -15,6 +15,7 @@
  */
 
 import { Complex } from '@danielsimonjr/mathts-core';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { matMul } from '@danielsimonjr/mathts-matrix';
 import type { VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -216,7 +217,7 @@ export function polyvalm(
   const n = rows.length;
   for (let i = 0; i < n; i++) {
     if (rows[i].length !== n) {
-      throw new RangeError('polyvalm: matrix A must be square');
+      throw notSquareError('polyvalm: matrix A must be square');
     }
   }
 

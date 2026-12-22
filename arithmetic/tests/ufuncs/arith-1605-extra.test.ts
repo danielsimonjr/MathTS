@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import {
   bitget,
@@ -274,6 +274,10 @@ describe('bits, packing, predicates, scaling, sequences, and function analysis',
     expect(
       (boole(denseOfSize([[true, false]], [1, 2])) as { toArray(): unknown }).toArray()
     ).toEqual([[1, 0]]);
+    // A SparseMatrix holds a boolean as 0 or 1 (the form of a sparse boolean result).
+    const sparseBool = boole(SparseMatrix.fromDense(DenseMatrix.fromArray([[1, 0, 2]])));
+    expect(sparseBool).toBeInstanceOf(SparseMatrix);
+    expect((sparseBool as { toArray(): unknown }).toArray()).toEqual([[1, 0, 1]]);
     expect(() => Reflect.apply(boole, undefined, [1])).toThrow(TypeError);
 
     // unitize

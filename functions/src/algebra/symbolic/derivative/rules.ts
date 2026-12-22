@@ -16,31 +16,75 @@ interface FuncNodeLike extends MathNode {
   name: string;
   args: MathNode[];
 }
+/**
+ * Special functions whose derivative rules MathTS added (#1709). The mathjs
+ * reference rule set has no rule for them and throws instead.
+ */
+const REFERENCE_UNSUPPORTED = new Set([
+  'gamma',
+  'lgamma',
+  'loggamma',
+  'digamma',
+  'erf',
+  'erfc',
+  'erfi',
+  'besselJ0',
+  'besselJ1',
+  'besselY0',
+  'besselY1',
+  'besselJ',
+  'besselY',
+  'besselI',
+  'besselK',
+  'lambertW',
+  'sinIntegral',
+  'cosIntegral',
+  'expIntegralEi',
+  'logIntegral',
+  'fresnelC',
+  'fresnelS',
+  'airyAi',
+  'airyBi',
+  'airyAiPrime',
+  'airyBiPrime',
+  'ellipticK',
+  'ellipticE',
+]);
+
+/** Options of {@link createRules}. */
+export interface DerivativeRuleOptions {
+  /** Use the mathjs reference rule set (no #1709 special-function rules). */
+  reference?: boolean;
+}
+
 /** Bind the recursive differentiation rules to the node constructors. */
-export function createRules({
-  typed,
-  config,
-  equal,
-  isZero,
-  numeric,
-  ConstantNode,
-  FunctionNode,
-  OperatorNode,
-  ParenthesisNode,
-  SymbolNode,
-}: Pick<
-  DerivativeDependencies,
-  | 'typed'
-  | 'config'
-  | 'equal'
-  | 'isZero'
-  | 'numeric'
-  | 'ConstantNode'
-  | 'FunctionNode'
-  | 'OperatorNode'
-  | 'ParenthesisNode'
-  | 'SymbolNode'
->) {
+export function createRules(
+  {
+    typed,
+    config,
+    equal,
+    isZero,
+    numeric,
+    ConstantNode,
+    FunctionNode,
+    OperatorNode,
+    ParenthesisNode,
+    SymbolNode,
+  }: Pick<
+    DerivativeDependencies,
+    | 'typed'
+    | 'config'
+    | 'equal'
+    | 'isZero'
+    | 'numeric'
+    | 'ConstantNode'
+    | 'FunctionNode'
+    | 'OperatorNode'
+    | 'ParenthesisNode'
+    | 'SymbolNode'
+  >,
+  { reference = false }: DerivativeRuleOptions = {}
+) {
   /**
    * Applies differentiation rules.
    *
@@ -86,6 +130,14 @@ export function createRules({
     ): MathNode {
       if (isConst(node)) {
         return createConstantNode(0);
+      }
+      if (reference && REFERENCE_UNSUPPORTED.has(node.name)) {
+        throw new Error(
+          'Cannot process function "' +
+            node.name +
+            '" in derivative: ' +
+            'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+        );
       }
 
       const arg0 = node.args[0];

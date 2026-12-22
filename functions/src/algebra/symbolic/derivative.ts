@@ -1,1 +1,1 @@
-export { createDerivative } from './derivative/factory.js';
+export { createDerivative, createReferenceDerivative } from './derivative/factory.js';

@@ -81,7 +81,7 @@ function resolveField(field: NumberFieldSpec, fnName: string): ResolvedField {
   // Verify squarefree: gcd(f, f') === 1.
   const deriv = polyDerivativeQ(monic);
   if (polyGcdQ(monic, deriv).length > 1) {
-    throw new RangeError(`${fnName}: defining polynomial must be squarefree`);
+    throw new RangeError(`${fnName}: defining polynomial is not squarefree`);
   }
 
   // Find smallest positive integer `scale` making monic(x / scale) * scale^d have integer coeffs.

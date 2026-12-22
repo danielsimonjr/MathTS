@@ -5,7 +5,7 @@ import {
   gammaincScalar,
   gammaincpScalar,
 } from '@danielsimonjr/mathts-core/special';
-import { erfcx } from '../../probability-laws/erfinv-erfcx-dawson.js';
+import { erfcxReal as erfcx } from '../../probability-laws/erfcx-real.js';
 import { type ContinuousTails, _normalQuantileStd, invertContinuousQuantile } from '../scalars.js';
 import { type f64 } from '../types.js';
 
