@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1634** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3286,7 +3286,7 @@ format(1 / 3, { precision: 4 }); // '0.3333'
 | `compileScalarGradient(node, options)`                             | Same tape as `compileScalar` plus exact ∂f/∂parameter per row (`grad` layout)                                                                                                                                                                                                                  |
 | `fitScalarParameters(node, columns, observed, variables, options)` | Fit `ScalarNode` parameters to columnar data (`FitScalarOptions` / `FitScalarResult`); default `l2` uses `levenbergMarquardt`                                                                                                                                                                  |
 | `paretoFront(candidates)`                                          | Pareto hall of fame (one survivor per complexity, ascending complexity)                                                                                                                                                                                                                        |
-| `scoreFront(front[, { lossScale }])`                               | Log-loss scores (`'log'` default) for a front                                                                                                                                                                                                                                                  |
+| `scoreFront(front[, { lossScale }])`                               | Pareto scores for a front: `'log'` (default) uses `-log(loss / prevLoss) / Δc`; `'linear'` uses PySR's `-Δloss / Δc`                                                                                                                                                                           |
 | `selectFrontModel(scored[, mode[, opts]])`                         | Pick `accuracy` / `score` / `best` champion (`ParetoFrontError` on bad input)                                                                                                                                                                                                                  |
 | `ParetoFrontError`                                                 | Thrown by `scoreFront` / `selectFrontModel` for invalid selection input                                                                                                                                                                                                                        |
 | `numericallyEquivalent(a, b, options)`                             | Sample two scalar trees; compare with `nearlyEqual` (evidence, not proof)                                                                                                                                                                                                                      |
@@ -3301,6 +3301,29 @@ format(1 / 3, { precision: 4 }); // '0.3333'
 | `reviver(key, value)`                                              | `JSON.parse` reviver — restores `Complex`, `Fraction`, non-finite numbers                                                                                                                                                                                                                      |
 | `replacer(key, value)`                                             | `JSON.stringify` replacer — serialises `Complex`, `Fraction`, non-finite numbers                                                                                                                                                                                                               |
 | `runScalarSearch(problem, options)`                                | Consume `searchScalars` to its final `ScalarSearchResult` (SR-16): builds `createSeededRng(seed)` when `seed` is set and `rng` omitted, reads a `columns` record in `variables` order; throws `RangeError` when both or neither of `seed`/`rng` are set. See `docs/reference/scalar-search.md` |
+| `l2DistLoss()`                                                     | LossFunctions.jl squared-error distance loss `(pred - obs)^2` for `fitScalarParameters` / `searchScalars`                                                                                                                                                                                      |
+| `l1DistLoss()`                                                     | LossFunctions.jl absolute-error distance loss `\|pred - obs\|`                                                                                                                                                                                                                                 |
+| `huberLoss([delta])`                                               | LossFunctions.jl Huber distance loss (`0.5 * r^2` inside `\|r\| <= delta`, `delta * (\|r\| - 0.5 * delta)` outside; default `delta = 1`)                                                                                                                                                       |
+| `lpDistLoss([p])`                                                  | LossFunctions.jl `LPDistLoss(p)` distance loss `\|pred - obs\|^p` (`p > 0`, default `2`)                                                                                                                                                                                                       |
+| `epsilonInsLoss([eps])`                                            | LossFunctions.jl `EpsilonInsLoss(eps)` (alias of `l1EpsilonInsLoss`): `max(0, \|pred - obs\| - eps)` (`eps > 0`, default `1`)                                                                                                                                                                  |
+| `l1EpsilonInsLoss([eps])`                                          | LossFunctions.jl `L1EpsilonInsLoss(eps)`: `max(0, \|pred - obs\| - eps)` (`eps > 0`, default `1`)                                                                                                                                                                                              |
+| `l2EpsilonInsLoss([eps])`                                          | LossFunctions.jl `L2EpsilonInsLoss(eps)`: `max(0, \|pred - obs\| - eps)^2` (`eps > 0`, default `1`)                                                                                                                                                                                            |
+| `logCoshLoss()`                                                    | LossFunctions.jl `LogCoshLoss`: `log(cosh(pred - obs))`                                                                                                                                                                                                                                        |
+| `logitDistLoss()`                                                  | LossFunctions.jl `LogitDistLoss`: `-log(4 * exp(r) / (1 + exp(r))^2)`                                                                                                                                                                                                                          |
+| `periodicLoss([c])`                                                | LossFunctions.jl `PeriodicLoss(c)`: `1 - cos(2 * pi * r / c)` (`c > 0`, default `1`)                                                                                                                                                                                                           |
+| `quantileLoss([tau])`                                              | LossFunctions.jl `QuantileLoss(tau)` pinball loss (`tau` in `(0, 1)`, default `0.5`)                                                                                                                                                                                                           |
+| `hingeLoss()`                                                      | LossFunctions.jl `HingeLoss` (alias of `l1HingeLoss`): `max(0, 1 - obs * pred)` for `obs` in `{-1, +1}`                                                                                                                                                                                        |
+| `l1HingeLoss()`                                                    | LossFunctions.jl `L1HingeLoss`: `max(0, 1 - obs * pred)` for `obs` in `{-1, +1}`                                                                                                                                                                                                               |
+| `l2HingeLoss()`                                                    | LossFunctions.jl `L2HingeLoss`: `max(0, 1 - obs * pred)^2` for `obs` in `{-1, +1}`                                                                                                                                                                                                             |
+| `smoothedL1HingeLoss([gamma])`                                     | LossFunctions.jl `SmoothedL1HingeLoss(gamma)` (`gamma > 0`, default `1`) for `obs` in `{-1, +1}`                                                                                                                                                                                               |
+| `modifiedHuberLoss()`                                              | LossFunctions.jl `ModifiedHuberLoss` for `obs` in `{-1, +1}`                                                                                                                                                                                                                                   |
+| `perceptronLoss()`                                                 | LossFunctions.jl `PerceptronLoss`: `max(0, -obs * pred)` for `obs` in `{-1, +1}`                                                                                                                                                                                                               |
+| `expLoss()`                                                        | LossFunctions.jl `ExpLoss`: `exp(-obs * pred)` for `obs` in `{-1, +1}`                                                                                                                                                                                                                         |
+| `sigmoidLoss()`                                                    | LossFunctions.jl `SigmoidLoss`: `1 - tanh(obs * pred)` for `obs` in `{-1, +1}`                                                                                                                                                                                                                 |
+| `dwdMarginLoss([q])`                                               | LossFunctions.jl `DWDMarginLoss(q)` (`q > 0`, default `1`) for `obs` in `{-1, +1}`                                                                                                                                                                                                             |
+| `l2MarginLoss()`                                                   | LossFunctions.jl `L2MarginLoss`: `(1 - obs * pred)^2` for `obs` in `{-1, +1}`                                                                                                                                                                                                                  |
+| `logitMarginLoss()`                                                | LossFunctions.jl `LogitMarginLoss`: `log(1 + exp(-obs * pred))` for `obs` in `{-1, +1}`                                                                                                                                                                                                        |
+| `zeroOneLoss()`                                                    | LossFunctions.jl `ZeroOneLoss`: `1` when `obs * pred < 0` else `0` for `obs` in `{-1, +1}` (derivative-free Nelder-Mead)                                                                                                                                                                       |
 
 ### Details
 
@@ -3392,7 +3415,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1634 exports).
 
 ### Functions by category
 
@@ -4572,21 +4595,38 @@ await terminatePool();
 `typeOf` (factories)
 `validateClosureSource` (typed)
 
-**Expression Evaluation** (41):
+**Expression Evaluation** (64):
 `addNode` (scalar)
 `compileExpr` (support)
 `compileScalar` (scalar)
 `compileScalarGradient` (scalar)
 `crossoverSubtrees` (scalar)
 `deleteNode` (scalar)
+`dwdMarginLoss` (scalar)
+`epsilonInsLoss` (scalar)
 `evaluate` (support)
 `evaluateScalar` (scalar)
+`expLoss` (scalar)
 `fitScalarParameters` (scalar)
 `frontToJson` (support)
 `frontToLatexTable` (support)
+`hingeLoss` (scalar)
+`huberLoss` (scalar)
 `identityMutation` (scalar)
 `inferScalarDimension` (scalar)
 `insertNode` (scalar)
+`l1DistLoss` (scalar)
+`l1EpsilonInsLoss` (scalar)
+`l1HingeLoss` (scalar)
+`l2DistLoss` (scalar)
+`l2EpsilonInsLoss` (scalar)
+`l2HingeLoss` (scalar)
+`l2MarginLoss` (scalar)
+`logCoshLoss` (scalar)
+`logitDistLoss` (scalar)
+`logitMarginLoss` (scalar)
+`lpDistLoss` (scalar)
+`modifiedHuberLoss` (scalar)
 `mutateConstant` (scalar)
 `mutateFeature` (scalar)
 `mutateOperator` (scalar)
@@ -4597,7 +4637,10 @@ await terminatePool();
 `ParetoFrontError` (scalar)
 `parse` (support)
 `parser` (support)
+`perceptronLoss` (scalar)
+`periodicLoss` (scalar)
 `physicsScope` (support)
+`quantileLoss` (scalar)
 `randomizeTree` (scalar)
 `replacer` (support)
 `reviver` (support)
@@ -4609,11 +4652,14 @@ await terminatePool();
 `scoreFront` (scalar)
 `searchScalars` (scalar)
 `selectFrontModel` (scalar)
+`sigmoidLoss` (scalar)
 `simplifyConstants` (scalar)
 `simplifyScalar` (factories)
+`smoothedL1HingeLoss` (scalar)
 `solveParameterDimensions` (scalar)
 `swapOperands` (scalar)
 `weightedMutation` (scalar)
+`zeroOneLoss` (scalar)
 
 **Parallel Execution Model** (12):
 `enableGpu` (typed)

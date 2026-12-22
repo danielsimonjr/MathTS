@@ -86,13 +86,41 @@ describe('paretoFront / scoreFront / selectFrontModel', () => {
     expect(selectFrontModel(scored, 'best', { bestLossFactor: 3 })).toBe(expectWinner('r2', 4));
   });
 
-  it('fixture S: linear scale null scores and accuracy fallback', () => {
+  it('fixture S: linear scale computes -dLoss/dComplexity scores (#1648)', () => {
     const linear = scoreFront(fixtureS, { lossScale: 'linear' });
-    expect(linear.map((r) => r.score)).toEqual([null, null, null, null, null]);
-    const r4 = linear.find((r) => r.item === 'r4')!;
-    expect(selectFrontModel(linear, 'score')).toBe(r4);
-    expect(selectFrontModel(linear, 'best')).toBe(r4);
-    expect(selectFrontModel(linear, 'accuracy')).toBe(r4);
+    const expected = [
+      0,
+      fixtureS[0].loss - fixtureS[1].loss,
+      fixtureS[1].loss - fixtureS[2].loss,
+      fixtureS[2].loss - fixtureS[3].loss,
+      fixtureS[3].loss - fixtureS[4].loss,
+    ];
+    for (let i = 0; i < expected.length; i++) {
+      expect(linear[i].score).toBe(expected[i]);
+    }
+    expect(selectFrontModel(linear, 'score')).toBe(linear[1]);
+    expect(selectFrontModel(linear, 'best')).toBe(linear[3]);
+    expect(selectFrontModel(linear, 'accuracy')).toBe(linear[4]);
+  });
+
+  it('linear scale handles zero and negative losses without mapping <=0 to +Infinity', () => {
+    const negFront = [row('a', 1, -1), row('b', 3, -3.5), row('c', 4, -4.25)];
+    const scoredNeg = scoreFront(negFront, { lossScale: 'linear' });
+    expect(scoredNeg.map((r) => r.score)).toEqual([0, 1.25, 0.75]);
+    expect(selectFrontModel(scoredNeg, 'score')).toBe(scoredNeg[1]);
+    expect(selectFrontModel(scoredNeg, 'accuracy')).toBe(scoredNeg[2]);
+
+    const zeroFront = [row('a', 1, 0.5), row('b', 3, 0)];
+    const scoredZero = scoreFront(zeroFront, { lossScale: 'linear' });
+    expect(scoredZero.map((r) => r.score)).toEqual([0, 0.25]);
+  });
+
+  it('unscored all-null rows still fall back to accuracy in selectFrontModel', () => {
+    const unscored = fixtureS.map((r) => scoredRow(r.item, r.complexity, r.loss, null));
+    const r4 = unscored[4];
+    expect(selectFrontModel(unscored, 'score')).toBe(r4);
+    expect(selectFrontModel(unscored, 'best')).toBe(r4);
+    expect(selectFrontModel(unscored, 'accuracy')).toBe(r4);
   });
 
   const fixtureI: FrontCandidate<unknown>[] = [

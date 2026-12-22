@@ -16,13 +16,13 @@ const MAX_PRECISION = 100;
 
 /**
  * A number in a {@link FrontJson} report. JSON has no `Infinity` or `NaN`:
- * `JSON.stringify` writes both as `null`, which would be read as the linear-scale
- * "no score" value. A finite value stays a number. A non-finite value is its
+ * `JSON.stringify` writes both as `null`, which would collide with an unscored
+ * (`null`) row. A finite value stays a number. A non-finite value is its
  * `String(value)` spelling, so the report survives `JSON.stringify` and `JSON.parse` unchanged.
  */
 export type FrontJsonNumber = number | 'Infinity' | '-Infinity' | 'NaN';
 
-/** One row of {@link frontToJson}. `score` is `null` only on the linear loss scale. */
+/** One row of {@link frontToJson}. `score` is `null` when a row is unscored. */
 export interface FrontJsonRow {
   readonly complexity: number;
   readonly loss: FrontJsonNumber;
@@ -81,8 +81,8 @@ function jsonNumber(value: number): FrontJsonNumber {
  *
  * Every equation cell is `$` + {@link scalarToTex} + `$`: the printer's output holds commands
  * such as `\cdot`, `\frac` and `\sin`, which LaTeX rejects outside math mode, and a `tabular`
- * cell is text mode. The infinity symbol is wrapped the same way. A `null` score (the linear
- * loss scale) is an empty cell. Loss and score are `toPrecision(precision)` text, so a value
+ * cell is text mode. The infinity symbol is wrapped the same way. A `null` score (an unscored
+ * row) is an empty cell. Loss and score are `toPrecision(precision)` text, so a value
  * far from 1 appears as `3.00000e-16`.
  *
  * @throws RangeError when `precision` is not an integer from 1 to 100, or a row's complexity is
