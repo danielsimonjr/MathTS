@@ -66,7 +66,11 @@ export type {
 export { dlyap, care, dare } from './matrix-numerics/control-equations.js';
 
 export { minimizeScalar } from './optimizers/minimize-scalar.js';
-export type { MinimizeScalarOptions, MinimizeScalarResult } from './optimizers/minimize-scalar.js';
+export type {
+  MinimizeScalarOptions,
+  MinimizeScalarResult,
+  UnitMinimizeScalarResult,
+} from './optimizers/minimize-scalar.js';
 
 export { quad } from './quadrature/adaptive-quad.js';
 export type { QuadOptions, QuadResult, UnitQuadResult } from './quadrature/adaptive-quad.js';
@@ -118,7 +122,11 @@ export type {
 } from './optimizers/global-optimizers.js';
 
 export { minimizeConstrained } from './optimizers/constrained.js';
-export type { ConstrainedOptions, ConstrainedResult } from './optimizers/constrained.js';
+export type {
+  ConstrainedOptions,
+  ConstrainedResult,
+  UnitConstrainedResult,
+} from './optimizers/constrained.js';
 
 export {
   rootsHermite,

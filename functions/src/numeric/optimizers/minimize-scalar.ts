@@ -11,6 +11,15 @@
  * @packageDocumentation
  */
 
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
+import {
+  createUnitCallbackAdapter,
+  isUnitValue,
+  normalizeLimits,
+  wrapUnit,
+  type NumericOrUnit,
+} from '@danielsimonjr/mathts-matrix/internal';
+
 type f64 = number;
 type i32 = number;
 
@@ -25,11 +34,12 @@ const EPS = 2.220446049250313e-16;
  */
 export interface MinimizeScalarOptions {
   /**
-   * Interval `[a, b]` to search over (bounded Brent). If omitted, defaults to
-   * `[-10, 10]` — a generic finite bracket; supply an explicit bracket for
-   * functions whose minimum may lie outside that range.
+   * Interval `[a, b]` to search over (bounded Brent). Accepts numbers or
+   * compatible `Unit` bounds. If omitted, defaults to `[-10, 10]` — a generic
+   * finite bracket; supply an explicit bracket for functions whose minimum may
+   * lie outside that range.
    */
-  bracket?: [f64, f64];
+  bracket?: [NumericOrUnit, NumericOrUnit];
   /** Convergence tolerance on the interval width (default 1e-8). */
   tol?: f64;
   /** Maximum iterations (default 100). */
@@ -37,7 +47,7 @@ export interface MinimizeScalarOptions {
 }
 
 /**
- * Result of {@link minimizeScalar}.
+ * Result of {@link minimizeScalar} for plain numeric inputs and objectives.
  */
 export interface MinimizeScalarResult {
   /** The minimizer. */
@@ -47,28 +57,22 @@ export interface MinimizeScalarResult {
 }
 
 /**
- * Minimize a scalar function `f: R -> R` over a bounded interval using
- * Brent's method (golden-section search + parabolic interpolation).
- *
- * If `opts.bracket` is not supplied, the default search interval is
- * `[-10, 10]`.
- *
- * @param f - Function to minimize
- * @param opts - Options (bracket, tol, maxIter)
- * @returns `{ x, fval }` — the minimizer and its function value
- *
- * @example
- * minimizeScalar(x => (x - 2) ** 2) // => { x: ~2, fval: ~0 }
- * minimizeScalar(Math.sin, { bracket: [0, 2 * Math.PI] }) // => { x: ~3pi/2, fval: ~-1 }
+ * Result of {@link minimizeScalar} when the search interval or objective carries physical Units.
  */
-export function minimizeScalar(
-  f: (x: f64) => f64,
-  opts?: MinimizeScalarOptions
-): MinimizeScalarResult {
-  const [a0, b0] = opts?.bracket ?? [-10, 10];
-  const tol = opts?.tol ?? 1e-8;
-  const maxIter = opts?.maxIter ?? 100;
+export interface UnitMinimizeScalarResult {
+  /** The minimizer, carrying the bracket's physical Unit when supplied. */
+  x: NumericOrUnit;
+  /** `f(x)` at the minimizer, carrying the objective's physical Unit when returned. */
+  fval: NumericOrUnit;
+}
 
+function minimizeScalarNumeric(
+  f: (x: f64) => f64,
+  a0: f64,
+  b0: f64,
+  tol: f64,
+  maxIter: i32
+): MinimizeScalarResult {
   let a = Math.min(a0, b0);
   let b = Math.max(a0, b0);
 
@@ -149,4 +153,116 @@ export function minimizeScalar(
   }
 
   return { x, fval: fx };
+}
+
+/**
+ * Minimize a scalar function `f: R -> R` over a bounded interval using
+ * Brent's method (golden-section search + parabolic interpolation).
+ *
+ * Accepts either `minimizeScalar(f, { bracket: [a, b], tol, maxIter })` or the
+ * positional bracket form `minimizeScalar(f, a, b, opts?)`. Both plain numbers
+ * and compatible physical Units are supported. If no bracket is supplied, the
+ * default search interval is `[-10, 10]`.
+ *
+ * @param f - Function to minimize
+ * @param optsOrA - Options object or positional lower bound
+ * @param b - Positional upper bound (when `optsOrA` is a lower bound)
+ * @param opts - Optional tolerances/iteration limit for positional form
+ * @returns `{ x, fval }` — the minimizer and its function value
+ *
+ * @example
+ * minimizeScalar(x => (x - 2) ** 2) // => { x: ~2, fval: ~0 }
+ * minimizeScalar(Math.sin, { bracket: [0, 2 * Math.PI] }) // => { x: ~3pi/2, fval: ~-1 }
+ */
+export function minimizeScalar(
+  f: (x: f64) => f64,
+  opts?: { bracket?: [f64, f64]; tol?: f64; maxIter?: i32 }
+): MinimizeScalarResult;
+export function minimizeScalar(
+  f: (x: f64) => f64,
+  a: f64,
+  b: f64,
+  opts?: Omit<MinimizeScalarOptions, 'bracket'>
+): MinimizeScalarResult;
+export function minimizeScalar(
+  f: (x: UnitInstance) => NumericOrUnit,
+  opts: { bracket: [UnitInstance, UnitInstance]; tol?: f64; maxIter?: i32 }
+): UnitMinimizeScalarResult;
+export function minimizeScalar(
+  f: (x: UnitInstance) => NumericOrUnit,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: Omit<MinimizeScalarOptions, 'bracket'>
+): UnitMinimizeScalarResult;
+export function minimizeScalar(
+  f: (x: f64) => UnitInstance,
+  opts?: { bracket?: [f64, f64]; tol?: f64; maxIter?: i32 }
+): UnitMinimizeScalarResult;
+export function minimizeScalar(
+  f: (x: f64) => UnitInstance,
+  a: f64,
+  b: f64,
+  opts?: Omit<MinimizeScalarOptions, 'bracket'>
+): UnitMinimizeScalarResult;
+export function minimizeScalar(
+  f: (x: NumericOrUnit) => NumericOrUnit,
+  optsOrA?: MinimizeScalarOptions | NumericOrUnit,
+  b?: NumericOrUnit,
+  opts?: MinimizeScalarOptions
+): MinimizeScalarResult | UnitMinimizeScalarResult;
+export function minimizeScalar(
+  f: (x: never) => unknown,
+  optsOrA?: MinimizeScalarOptions | NumericOrUnit,
+  b?: NumericOrUnit,
+  opts?: MinimizeScalarOptions
+): MinimizeScalarResult | UnitMinimizeScalarResult {
+  let aRaw: unknown;
+  let bRaw: unknown;
+  let resolvedOpts: MinimizeScalarOptions | undefined;
+
+  if (optsOrA === undefined) {
+    aRaw = -10;
+    bRaw = 10;
+    resolvedOpts = undefined;
+  } else if (typeof optsOrA === 'number' || isUnitValue(optsOrA)) {
+    if (b === undefined) {
+      throw new TypeError(
+        'minimizeScalar: positional bracket requires both lower and upper bounds'
+      );
+    }
+    aRaw = optsOrA;
+    bRaw = b;
+    resolvedOpts = opts;
+  } else if (typeof optsOrA === 'object' && optsOrA !== null && !Array.isArray(optsOrA)) {
+    resolvedOpts = optsOrA;
+    if (resolvedOpts.bracket !== undefined) {
+      if (!Array.isArray(resolvedOpts.bracket) || resolvedOpts.bracket.length !== 2) {
+        throw new RangeError('minimizeScalar: bracket must be a 2-element [a, b] pair');
+      }
+      [aRaw, bRaw] = resolvedOpts.bracket;
+    } else {
+      aRaw = -10;
+      bRaw = 10;
+    }
+  } else {
+    throw new TypeError(
+      'minimizeScalar: second argument must be an options object or a lower bound (number or Unit)'
+    );
+  }
+
+  const { aNum, bNum, xUnit } = normalizeLimits('minimizeScalar', aRaw, bRaw);
+  if (!Number.isFinite(aNum) || !Number.isFinite(bNum)) {
+    throw new RangeError('minimizeScalar: bracket limits must be finite');
+  }
+
+  const tol = resolvedOpts?.tol ?? 1e-8;
+  const maxIter = resolvedOpts?.maxIter ?? 100;
+  const adapter = createUnitCallbackAdapter('minimizeScalar', f, xUnit, 'objective');
+  const r = minimizeScalarNumeric(adapter.call, aNum, bNum, tol, maxIter);
+  const yUnit = adapter.getYUnit() ?? null;
+  if (xUnit === null && yUnit === null) return r;
+  return {
+    x: wrapUnit(r.x, xUnit),
+    fval: wrapUnit(r.fval, yUnit),
+  };
 }

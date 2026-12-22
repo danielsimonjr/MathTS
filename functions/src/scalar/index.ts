@@ -72,7 +72,7 @@ export type {
 
 // Forward-mode AD over the plain functions surface (Dual-number overloading).
 export { derivativeAt, valueAndDerivativeAt, gradientAt } from './grad-forward.js';
-export type { DualFn } from './grad-forward.js';
+export type { DualFn, UnitValueAndDerivative } from './grad-forward.js';
 
 export { fitScalarParameters } from './fit-scalar.js';
 export type { FitScalarOptions, FitScalarResult } from './fit-scalar.js';

@@ -1,13 +1,19 @@
-import { mathTyped } from '@danielsimonjr/mathts-core';
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { mathTyped, type UnitInstance } from '@danielsimonjr/mathts-core';
+import { DimensionError, NumericError } from '@danielsimonjr/mathts-core/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import {
+  createUnitVectorCallbackAdapter,
+  isUnitValue,
+  packUnitVectorResult,
+  type NumericOrUnit,
   type ScientificVector,
   type VectorMatrix,
+  unitToFiniteNumber,
   vectorCoordinates,
+  wrapUnitVector,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   matrixResult,
@@ -16,10 +22,12 @@ import {
   type OutputMatrix,
 } from '../../shared/vector-transform.js';
 import {
+  extractOptimizerPoint,
   optimizerBounds,
   optimizerPoint,
   type OptimizerBounds,
   type OptimizerPoint,
+  type UnitOptimizerPoint,
 } from '../../numeric/optimizers/inputs.js';
 import { nelderMead } from '../../numeric/optimizers/local-optimizers.js';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
@@ -38,11 +46,17 @@ export interface MinimizeOptions {
   tol?: f64;
   /** Maximum iterations (default 1000) */
   maxIter?: i32;
-  /** Initial simplex step size (default 0.1) */
-  step?: f64;
+  /** Initial simplex step size (default 0.1; accepts a compatible Unit when all coordinates share one dimension) */
+  step?: f64 | UnitInstance;
 }
 
 type Objective = (x: number[]) => number;
+
+/** Objective callback accepted by {@link minimize} and {@link maximize}. */
+type UnitObjective =
+  | ((x: number[]) => NumericOrUnit)
+  | ((x: UnitInstance[]) => NumericOrUnit)
+  | ((x: NumericOrUnit[]) => NumericOrUnit);
 
 /** Dispatch a callback optimizer and restore its coordinate result to matrix storage. */
 function optimizerWithMatrixResult<Input, Options>(
@@ -64,6 +78,55 @@ function optimizerWithMatrixResult<Input, Options>(
   ) => T extends VectorMatrix ? OutputMatrix : number[];
 }
 
+function resolveMinimizeStep(
+  name: string,
+  stepOpt: f64 | UnitInstance | undefined,
+  xUnits: readonly (UnitInstance | null)[]
+): f64 {
+  if (!isUnitValue(stepOpt)) return stepOpt ?? 0.1;
+  if (xUnits.length === 0 || xUnits.some((u) => u === null)) {
+    throw new DimensionError(
+      `${name}: step has a Unit (${stepOpt.formatUnits()}) but x0 contains plain numbers`
+    );
+  }
+  const firstUnit = xUnits[0]!;
+  for (let i = 1; i < xUnits.length; i++) {
+    if (!firstUnit.equalBase(xUnits[i]!)) {
+      throw new DimensionError(
+        `${name}: scalar Unit step cannot apply to coordinates with different dimensions`
+      );
+    }
+  }
+  return unitToFiniteNumber(name, stepOpt, firstUnit, 'step');
+}
+
+function runNelderMeadWithUnits(
+  name: string,
+  f: (x: never) => unknown,
+  x0Input: UnitOptimizerPoint,
+  opts: MinimizeOptions | undefined,
+  negate: boolean
+): NumericOrUnit[] | OutputMatrix {
+  const { values: x0, units: xUnits, hasUnits } = extractOptimizerPoint(name, x0Input);
+  const tol = opts?.tol ?? 1e-8;
+  const maxIter = opts?.maxIter ?? 1000;
+  const step = resolveMinimizeStep(name, opts?.step, xUnits);
+  const adapter = createUnitVectorCallbackAdapter(name, f, xUnits, 'objective');
+  const objective = negate ? (x: number[]) => -adapter.call(x) : adapter.call;
+  const result = nelderMead(objective, x0, {
+    tol,
+    maxIter,
+    step,
+    stepRule: 'absolute',
+    tolRule: 'absolute',
+  }).x;
+  if (hasUnits) {
+    const wrapped = wrapUnitVector(result, xUnits);
+    return matrixVector(x0Input) ? packUnitVectorResult(x0Input, wrapped) : wrapped;
+  }
+  return matrixVector(x0Input) ? vectorResult(x0Input, result) : result;
+}
+
 function minimizeArray(
   f: (x: number[]) => f64,
   x0: OptimizerPoint,
@@ -71,7 +134,7 @@ function minimizeArray(
 ): number[] {
   const tol = opts?.tol ?? 1e-8;
   const maxIter = opts?.maxIter ?? 1000;
-  const step = opts?.step ?? 0.1;
+  const step = typeof opts?.step === 'number' ? opts.step : 0.1;
   return nelderMead(f, optimizerPoint('minimize', x0), {
     tol,
     maxIter,
@@ -81,42 +144,67 @@ function minimizeArray(
   }).x;
 }
 
+interface MinimizeLike {
+  (f: (x: number[]) => number, x0: readonly number[], opts?: MinimizeOptions): number[];
+  (f: UnitObjective, x0: VectorMatrix, opts?: MinimizeOptions): OutputMatrix;
+  (
+    f: UnitObjective,
+    x0:
+      readonly UnitInstance[] | readonly NumericOrUnit[] | ReadonlyArray<readonly NumericOrUnit[]>,
+    opts?: MinimizeOptions
+  ): NumericOrUnit[];
+  (
+    f: UnitObjective,
+    x0: UnitOptimizerPoint,
+    opts?: MinimizeOptions
+  ): NumericOrUnit[] | OutputMatrix;
+}
+
 /**
  * Minimize a function using the Nelder-Mead simplex method.
  *
  * Delegates to {@link nelderMead} with an absolute simplex step and an absolute
  * tolerance on both the spread of the function values and the spread of the vertex
- * coordinates (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
- * and a full result object, use `nelderMead` directly.
+ * coordinates (defaults `step` 0.1, `maxIter` 1000). Accepts plain numbers or
+ * physical Units (homogeneous or heterogeneous per coordinate). For relative
+ * step/tolerance and a full result object, use `nelderMead` directly.
  *
  * @param f - Objective function (n-dimensional input)
  * @param x0 - Initial coordinates as an array or matrix vector
  * @param opts - Options
- * @returns The minimizer, preserving the starting vector’s storage and orientation
+ * @returns The minimizer, preserving the starting vector’s storage, orientation, and Units
  *
  * @example
  * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
  */
-export const minimize = /* @__PURE__ */ optimizerWithMatrixResult(
-  'minimize',
-  minimizeArray,
-  vectorResult
-);
+export const minimize = /* @__PURE__ */ mathTyped('minimize', {
+  'function, any': (f: (x: never) => unknown, x0: UnitOptimizerPoint) =>
+    runNelderMeadWithUnits('minimize', f, x0, undefined, false),
+  'function, any, any': (
+    f: (x: never) => unknown,
+    x0: UnitOptimizerPoint,
+    opts?: MinimizeOptions
+  ) => runNelderMeadWithUnits('minimize', f, x0, opts, false),
+}) as MinimizeLike;
 
 /**
- * Maximize a function using Nelder-Mead (negates objective).
+ * Maximize a function using Nelder-Mead (negates stripped objective).
+ * Accepts plain numbers or physical Units.
  *
  * @param f - Objective function
  * @param x0 - Initial coordinates as an array or matrix vector
  * @param opts - Options
  * @returns Approximate maximizer
  */
-export const maximize = /* @__PURE__ */ optimizerWithMatrixResult(
-  'maximize',
-  (f: Objective, x0: OptimizerPoint, opts?: MinimizeOptions) =>
-    minimizeArray((x) => -f(x), x0, opts),
-  vectorResult
-);
+export const maximize = /* @__PURE__ */ mathTyped('maximize', {
+  'function, any': (f: (x: never) => unknown, x0: UnitOptimizerPoint) =>
+    runNelderMeadWithUnits('maximize', f, x0, undefined, true),
+  'function, any, any': (
+    f: (x: never) => unknown,
+    x0: UnitOptimizerPoint,
+    opts?: MinimizeOptions
+  ) => runNelderMeadWithUnits('maximize', f, x0, opts, true),
+}) as MinimizeLike;
 
 function globalMinimizeArray(
   f: (x: number[]) => f64,
