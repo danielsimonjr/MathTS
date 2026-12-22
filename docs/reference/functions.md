@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1669** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1698** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1698 exports).
 
 ### Functions by category
 
@@ -4629,7 +4629,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (394):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -4960,8 +4960,16 @@ await terminatePool();
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
+`TakeLargestBy` (statistics)
+`TakeSmallest` (statistics)
+`TakeSmallestBy` (statistics)
 `tand` (typed)
 `tfqmr` (numeric)
+`tiecorrect` (statistics)
+`TimeObject` (statistics)
+`tmax` (statistics)
+`tmean` (statistics)
+`tmin` (statistics)
 `tobsr` (numeric)
 `tocoo` (numeric)
 `tocsc` (numeric)
@@ -4970,7 +4978,16 @@ await terminatePool();
 `todok` (numeric)
 `tolil` (numeric)
 `tri` (typed)
+`trim1` (statistics)
+`trimboth` (statistics)
+`TrimmedVariance` (statistics)
+`truncate` (statistics)
+`tsem` (statistics)
+`tstd` (statistics)
+`tvar` (statistics)
 `unmesh` (numeric)
+`VarianceEstimatorFunction` (statistics)
+`VariogramFunction` (statistics)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4987,6 +5004,13 @@ await terminatePool();
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 `vmd` (signal)
+`VSmooth` (statistics)
+`wasserstein_distance_nd` (statistics)
+`WatershedComponents` (statistics)
+`Weights` (statistics)
+`WilksW` (statistics)
+`WinsorizedMean` (statistics)
+`WinsorizedVariance` (statistics)
 `wvd` (signal)
 `xcorr2` (signal)
 `xspectrogram` (signal)
@@ -4994,7 +5018,12 @@ await terminatePool();
 `xy2pol` (typed)
 `xyz2cyl` (typed)
 `xyz2sph` (typed)
+`yeojohnson` (statistics)
+`yeojohnson_llf` (statistics)
+`yeojohnson_normmax` (statistics)
+`yeojohnson_normplot` (statistics)
 `zerosLike` (typed)
+`zmap` (statistics)
 
 ### Constants & values (82)
 

@@ -5595,6 +5595,9 @@
       "DescribeResult": {
         "kind": "type"
       },
+      "DescriptiveVector": {
+        "kind": "type"
+      },
       "DetCallable": {
         "kind": "type"
       },
@@ -6051,6 +6054,9 @@
       "Limit2": {
         "kind": "type"
       },
+      "LimitExtremumOptions": {
+        "kind": "type"
+      },
       "LinRegressResult": {
         "kind": "type"
       },
@@ -6264,6 +6270,9 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NanPolicy": {
+        "kind": "type"
+      },
       "NelderMeadOptions": {
         "kind": "type"
       },
@@ -6394,6 +6403,9 @@
         "kind": "type"
       },
       "PickRandomOptions": {
+        "kind": "type"
+      },
+      "PointCloudInput": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -6598,6 +6610,9 @@
         "kind": "type"
       },
       "RidgeOptions": {
+        "kind": "type"
+      },
+      "RobustVarianceOptions": {
         "kind": "type"
       },
       "RombergOptions": {
@@ -6867,6 +6882,18 @@
       "TTestResult": {
         "kind": "type"
       },
+      "TailProportion": {
+        "kind": "type"
+      },
+      "TakeLargestBy": {
+        "kind": "function"
+      },
+      "TakeSmallest": {
+        "kind": "function"
+      },
+      "TakeSmallestBy": {
+        "kind": "function"
+      },
       "TanCallable": {
         "kind": "type"
       },
@@ -6876,10 +6903,40 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "TimeObject": {
+        "kind": "function"
+      },
+      "TimeObjectInput": {
+        "kind": "type"
+      },
+      "TimeObjectOptions": {
+        "kind": "type"
+      },
+      "TimeObjectValue": {
+        "kind": "type"
+      },
       "TransferFunction": {
         "kind": "type"
       },
       "TrigMatrix": {
+        "kind": "type"
+      },
+      "TrimInclusive": {
+        "kind": "type"
+      },
+      "TrimLimits": {
+        "kind": "type"
+      },
+      "TrimTail": {
+        "kind": "type"
+      },
+      "TrimmedLimitOptions": {
+        "kind": "type"
+      },
+      "TrimmedVariance": {
+        "kind": "function"
+      },
+      "TruncatedDistribution": {
         "kind": "type"
       },
       "TukeyComparison": {
@@ -6909,13 +6966,46 @@
       "UnwrapPhaseOptions": {
         "kind": "type"
       },
+      "VSmooth": {
+        "kind": "function"
+      },
+      "VSmoothOptions": {
+        "kind": "type"
+      },
       "VarNormalization": {
         "kind": "type"
       },
       "VarianceCallable": {
         "kind": "type"
       },
+      "VarianceEstimatorCallback": {
+        "kind": "type"
+      },
+      "VarianceEstimatorFunction": {
+        "kind": "function"
+      },
+      "VarianceEstimatorName": {
+        "kind": "type"
+      },
+      "VarianceEstimatorOptions": {
+        "kind": "type"
+      },
+      "VarianceEstimatorSpec": {
+        "kind": "type"
+      },
       "VarianceTestResult": {
+        "kind": "type"
+      },
+      "VariogramFunction": {
+        "kind": "function"
+      },
+      "VariogramFunctionModel": {
+        "kind": "type"
+      },
+      "VariogramModelFamily": {
+        "kind": "type"
+      },
+      "VariogramParameters": {
         "kind": "type"
       },
       "VectorField": {
@@ -6933,11 +7023,44 @@
       "WASM_INTERP_THRESHOLD": {
         "kind": "number"
       },
+      "WatershedComponents": {
+        "kind": "function"
+      },
+      "WatershedMarkers": {
+        "kind": "type"
+      },
+      "WatershedMethod": {
+        "kind": "type"
+      },
+      "WatershedOptions": {
+        "kind": "type"
+      },
+      "WeightVectorInput": {
+        "kind": "type"
+      },
+      "Weights": {
+        "kind": "function"
+      },
+      "WeightsSpec": {
+        "kind": "type"
+      },
       "WilcoxonResult": {
         "kind": "type"
       },
+      "WilksInput": {
+        "kind": "type"
+      },
+      "WilksW": {
+        "kind": "function"
+      },
       "WindowOptions": {
         "kind": "type"
+      },
+      "WinsorizedMean": {
+        "kind": "function"
+      },
+      "WinsorizedVariance": {
+        "kind": "function"
       },
       "WvdOptions": {
         "kind": "type"
@@ -6949,6 +7072,21 @@
         "kind": "type"
       },
       "XwvdResult": {
+        "kind": "type"
+      },
+      "YeoJohnsonBracket": {
+        "kind": "type"
+      },
+      "YeoJohnsonNormplotResult": {
+        "kind": "type"
+      },
+      "YeoJohnsonOptions": {
+        "kind": "type"
+      },
+      "YeoJohnsonResult": {
+        "kind": "type"
+      },
+      "ZMapOptions": {
         "kind": "type"
       },
       "ZPKValue": {
@@ -11418,6 +11556,18 @@
       "thomsonCrossSection": {
         "kind": "object"
       },
+      "tiecorrect": {
+        "kind": "function"
+      },
+      "tmax": {
+        "kind": "function"
+      },
+      "tmean": {
+        "kind": "function"
+      },
+      "tmin": {
+        "kind": "function"
+      },
       "to": {
         "kind": "function"
       },
@@ -11508,10 +11658,19 @@
       "tril": {
         "kind": "function"
       },
+      "trim1": {
+        "kind": "function"
+      },
+      "trimboth": {
+        "kind": "function"
+      },
       "trimmedMean": {
         "kind": "function"
       },
       "triu": {
+        "kind": "function"
+      },
+      "truncate": {
         "kind": "function"
       },
       "truncatedNormalCDF": {
@@ -11523,10 +11682,19 @@
       "truncatedNormalPDF": {
         "kind": "function"
       },
+      "tsem": {
+        "kind": "function"
+      },
+      "tstd": {
+        "kind": "function"
+      },
       "tukeyHSD": {
         "kind": "function"
       },
       "tukeyWindow": {
+        "kind": "function"
+      },
+      "tvar": {
         "kind": "function"
       },
       "typeOf": {
@@ -11700,6 +11868,9 @@
       "wassersteinDistance": {
         "kind": "function"
       },
+      "wasserstein_distance_nd": {
+        "kind": "function"
+      },
       "wavedec": {
         "kind": "function"
       },
@@ -11784,6 +11955,18 @@
       "xyz2sph": {
         "kind": "function"
       },
+      "yeojohnson": {
+        "kind": "function"
+      },
+      "yeojohnson_llf": {
+        "kind": "function"
+      },
+      "yeojohnson_normmax": {
+        "kind": "function"
+      },
+      "yeojohnson_normplot": {
+        "kind": "function"
+      },
       "zTransform": {
         "kind": "function"
       },
@@ -11800,6 +11983,9 @@
         "kind": "function"
       },
       "zipfPMF": {
+        "kind": "function"
+      },
+      "zmap": {
         "kind": "function"
       },
       "zpk2sos": {
@@ -15916,6 +16102,9 @@
       "DescribeResult": {
         "kind": "type"
       },
+      "DescriptiveVector": {
+        "kind": "type"
+      },
       "DiscrepancyMethod": {
         "kind": "type"
       },
@@ -15952,6 +16141,9 @@
       "LatinHypercubeOptions": {
         "kind": "type"
       },
+      "LimitExtremumOptions": {
+        "kind": "type"
+      },
       "LinRegressResult": {
         "kind": "type"
       },
@@ -15976,10 +16168,16 @@
       "MultivariateNormalQMCOptions": {
         "kind": "type"
       },
+      "NanPolicy": {
+        "kind": "type"
+      },
       "NormalityTestResult": {
         "kind": "type"
       },
       "PermutationOptions": {
+        "kind": "type"
+      },
+      "PointCloudInput": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -16006,6 +16204,9 @@
       "QMCSeed": {
         "kind": "type"
       },
+      "RobustVarianceOptions": {
+        "kind": "type"
+      },
       "SampleNOptions": {
         "kind": "type"
       },
@@ -16016,6 +16217,129 @@
         "kind": "function"
       },
       "SobolOptions": {
+        "kind": "type"
+      },
+      "TailProportion": {
+        "kind": "type"
+      },
+      "TakeLargestBy": {
+        "kind": "function"
+      },
+      "TakeSmallest": {
+        "kind": "function"
+      },
+      "TakeSmallestBy": {
+        "kind": "function"
+      },
+      "TimeObject": {
+        "kind": "function"
+      },
+      "TimeObjectInput": {
+        "kind": "type"
+      },
+      "TimeObjectOptions": {
+        "kind": "type"
+      },
+      "TimeObjectValue": {
+        "kind": "type"
+      },
+      "TrimInclusive": {
+        "kind": "type"
+      },
+      "TrimLimits": {
+        "kind": "type"
+      },
+      "TrimTail": {
+        "kind": "type"
+      },
+      "TrimmedLimitOptions": {
+        "kind": "type"
+      },
+      "TrimmedVariance": {
+        "kind": "function"
+      },
+      "TruncatedDistribution": {
+        "kind": "type"
+      },
+      "VSmooth": {
+        "kind": "function"
+      },
+      "VSmoothOptions": {
+        "kind": "type"
+      },
+      "VarianceEstimatorCallback": {
+        "kind": "type"
+      },
+      "VarianceEstimatorFunction": {
+        "kind": "function"
+      },
+      "VarianceEstimatorName": {
+        "kind": "type"
+      },
+      "VarianceEstimatorOptions": {
+        "kind": "type"
+      },
+      "VarianceEstimatorSpec": {
+        "kind": "type"
+      },
+      "VariogramFunction": {
+        "kind": "function"
+      },
+      "VariogramFunctionModel": {
+        "kind": "type"
+      },
+      "VariogramModelFamily": {
+        "kind": "type"
+      },
+      "VariogramParameters": {
+        "kind": "type"
+      },
+      "WatershedComponents": {
+        "kind": "function"
+      },
+      "WatershedMarkers": {
+        "kind": "type"
+      },
+      "WatershedMethod": {
+        "kind": "type"
+      },
+      "WatershedOptions": {
+        "kind": "type"
+      },
+      "WeightVectorInput": {
+        "kind": "type"
+      },
+      "Weights": {
+        "kind": "function"
+      },
+      "WeightsSpec": {
+        "kind": "type"
+      },
+      "WilksInput": {
+        "kind": "type"
+      },
+      "WilksW": {
+        "kind": "function"
+      },
+      "WinsorizedMean": {
+        "kind": "function"
+      },
+      "WinsorizedVariance": {
+        "kind": "function"
+      },
+      "YeoJohnsonBracket": {
+        "kind": "type"
+      },
+      "YeoJohnsonNormplotResult": {
+        "kind": "type"
+      },
+      "YeoJohnsonOptions": {
+        "kind": "type"
+      },
+      "YeoJohnsonResult": {
+        "kind": "type"
+      },
+      "ZMapOptions": {
         "kind": "type"
       },
       "acf": {
@@ -16546,16 +16870,46 @@
       "tDist": {
         "kind": "function"
       },
+      "tiecorrect": {
+        "kind": "function"
+      },
+      "tmax": {
+        "kind": "function"
+      },
+      "tmean": {
+        "kind": "function"
+      },
+      "tmin": {
+        "kind": "function"
+      },
       "trapzF64": {
         "kind": "function"
       },
       "triangularDist": {
         "kind": "function"
       },
+      "trim1": {
+        "kind": "function"
+      },
+      "trimboth": {
+        "kind": "function"
+      },
       "trimmedMean": {
         "kind": "function"
       },
+      "truncate": {
+        "kind": "function"
+      },
+      "tsem": {
+        "kind": "function"
+      },
+      "tstd": {
+        "kind": "function"
+      },
       "tukeyHSD": {
+        "kind": "function"
+      },
+      "tvar": {
         "kind": "function"
       },
       "typedDistributions": {
@@ -16579,10 +16933,28 @@
       "variation": {
         "kind": "function"
       },
+      "wasserstein_distance_nd": {
+        "kind": "function"
+      },
       "weibullDist": {
         "kind": "function"
       },
       "wilcoxon": {
+        "kind": "function"
+      },
+      "yeojohnson": {
+        "kind": "function"
+      },
+      "yeojohnson_llf": {
+        "kind": "function"
+      },
+      "yeojohnson_normmax": {
+        "kind": "function"
+      },
+      "yeojohnson_normplot": {
+        "kind": "function"
+      },
+      "zmap": {
         "kind": "function"
       },
       "zscore": {
@@ -16909,6 +17281,9 @@
       "DescribeResult": {
         "kind": "type"
       },
+      "DescriptiveVector": {
+        "kind": "type"
+      },
       "DiscrepancyMethod": {
         "kind": "type"
       },
@@ -16996,6 +17371,9 @@
       "LatinHypercubeOptions": {
         "kind": "type"
       },
+      "LimitExtremumOptions": {
+        "kind": "type"
+      },
       "LinRegressResult": {
         "kind": "type"
       },
@@ -17062,6 +17440,9 @@
       "NaNPolicyOptions": {
         "kind": "type"
       },
+      "NanPolicy": {
+        "kind": "type"
+      },
       "NormalityTestResult": {
         "kind": "type"
       },
@@ -17081,6 +17462,9 @@
         "kind": "type"
       },
       "PickRandomOptions": {
+        "kind": "type"
+      },
+      "PointCloudInput": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -17111,6 +17495,9 @@
         "kind": "type"
       },
       "Rng": {
+        "kind": "type"
+      },
+      "RobustVarianceOptions": {
         "kind": "type"
       },
       "RoundedLoopParts": {
@@ -17152,10 +17539,85 @@
       "TTestResult": {
         "kind": "type"
       },
+      "TailProportion": {
+        "kind": "type"
+      },
+      "TakeLargestBy": {
+        "kind": "function"
+      },
+      "TakeSmallest": {
+        "kind": "function"
+      },
+      "TakeSmallestBy": {
+        "kind": "function"
+      },
+      "TimeObject": {
+        "kind": "function"
+      },
+      "TimeObjectInput": {
+        "kind": "type"
+      },
+      "TimeObjectOptions": {
+        "kind": "type"
+      },
+      "TimeObjectValue": {
+        "kind": "type"
+      },
+      "TrimInclusive": {
+        "kind": "type"
+      },
+      "TrimLimits": {
+        "kind": "type"
+      },
+      "TrimTail": {
+        "kind": "type"
+      },
+      "TrimmedLimitOptions": {
+        "kind": "type"
+      },
+      "TrimmedVariance": {
+        "kind": "function"
+      },
+      "TruncatedDistribution": {
+        "kind": "type"
+      },
       "TukeyComparison": {
         "kind": "type"
       },
+      "VSmooth": {
+        "kind": "function"
+      },
+      "VSmoothOptions": {
+        "kind": "type"
+      },
+      "VarianceEstimatorCallback": {
+        "kind": "type"
+      },
+      "VarianceEstimatorFunction": {
+        "kind": "function"
+      },
+      "VarianceEstimatorName": {
+        "kind": "type"
+      },
+      "VarianceEstimatorOptions": {
+        "kind": "type"
+      },
+      "VarianceEstimatorSpec": {
+        "kind": "type"
+      },
       "VarianceTestResult": {
+        "kind": "type"
+      },
+      "VariogramFunction": {
+        "kind": "function"
+      },
+      "VariogramFunctionModel": {
+        "kind": "type"
+      },
+      "VariogramModelFamily": {
+        "kind": "type"
+      },
+      "VariogramParameters": {
         "kind": "type"
       },
       "WASM_SORT_THRESHOLD": {
@@ -17164,7 +17626,55 @@
       "WASM_SPECIAL_THRESHOLD": {
         "kind": "number"
       },
+      "WatershedComponents": {
+        "kind": "function"
+      },
+      "WatershedMarkers": {
+        "kind": "type"
+      },
+      "WatershedMethod": {
+        "kind": "type"
+      },
+      "WatershedOptions": {
+        "kind": "type"
+      },
+      "WeightVectorInput": {
+        "kind": "type"
+      },
+      "Weights": {
+        "kind": "function"
+      },
+      "WeightsSpec": {
+        "kind": "type"
+      },
       "WilcoxonResult": {
+        "kind": "type"
+      },
+      "WilksInput": {
+        "kind": "type"
+      },
+      "WilksW": {
+        "kind": "function"
+      },
+      "WinsorizedMean": {
+        "kind": "function"
+      },
+      "WinsorizedVariance": {
+        "kind": "function"
+      },
+      "YeoJohnsonBracket": {
+        "kind": "type"
+      },
+      "YeoJohnsonNormplotResult": {
+        "kind": "type"
+      },
+      "YeoJohnsonOptions": {
+        "kind": "type"
+      },
+      "YeoJohnsonResult": {
+        "kind": "type"
+      },
+      "ZMapOptions": {
         "kind": "type"
       },
       "activeRng": {
@@ -18070,13 +18580,34 @@
       "theilSen": {
         "kind": "function"
       },
+      "tiecorrect": {
+        "kind": "function"
+      },
+      "tmax": {
+        "kind": "function"
+      },
+      "tmean": {
+        "kind": "function"
+      },
+      "tmin": {
+        "kind": "function"
+      },
       "trapzF64": {
         "kind": "function"
       },
       "triangularDist": {
         "kind": "function"
       },
+      "trim1": {
+        "kind": "function"
+      },
+      "trimboth": {
+        "kind": "function"
+      },
       "trimmedMean": {
+        "kind": "function"
+      },
+      "truncate": {
         "kind": "function"
       },
       "truncatedNormalCDF": {
@@ -18088,7 +18619,16 @@
       "truncatedNormalPDF": {
         "kind": "function"
       },
+      "tsem": {
+        "kind": "function"
+      },
+      "tstd": {
+        "kind": "function"
+      },
       "tukeyHSD": {
+        "kind": "function"
+      },
+      "tvar": {
         "kind": "function"
       },
       "typedDistributions": {
@@ -18124,6 +18664,9 @@
       "wassersteinDistance": {
         "kind": "function"
       },
+      "wasserstein_distance_nd": {
+        "kind": "function"
+      },
       "weibullDist": {
         "kind": "function"
       },
@@ -18136,7 +18679,22 @@
       "wishartSample": {
         "kind": "function"
       },
+      "yeojohnson": {
+        "kind": "function"
+      },
+      "yeojohnson_llf": {
+        "kind": "function"
+      },
+      "yeojohnson_normmax": {
+        "kind": "function"
+      },
+      "yeojohnson_normplot": {
+        "kind": "function"
+      },
       "zipfPMF": {
+        "kind": "function"
+      },
+      "zmap": {
         "kind": "function"
       },
       "zscore": {
