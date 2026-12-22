@@ -1,0 +1,17 @@
+export {
+  LinearModel,
+  fitlm,
+  linhyptest,
+  type LinHypTestResult,
+  type FormulaTerm,
+  type ParsedWilkinsonFormula,
+  type LinearModelCoefficientRow,
+  type LinearModelAnovaRow,
+  type LinearModelAnovaTable,
+  type LinearModelResiduals,
+  type LinearModelDiagnostics,
+  type LinearModelPredictionInterval,
+  type LinearModelPredictOptions,
+  type TabularData,
+  type FitLmOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';

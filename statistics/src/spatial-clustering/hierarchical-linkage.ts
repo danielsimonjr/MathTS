@@ -8,7 +8,7 @@ import {
 } from './distance-metrics.js';
 import {
   assertFiniteMatrix,
-  assertFiniteVector,
+  assertSpatialFiniteVector,
   condensedIndex,
   isArrayLike1D,
   validateSpatialMatrix,
@@ -622,7 +622,7 @@ export function optimalLeafOrdering(
       'optimalLeafOrdering: distance matrix and linkage matrix must have the same number of observations'
     );
   }
-  assertFiniteVector(condensed, 'optimalLeafOrdering', 'y');
+  assertSpatialFiniteVector(condensed, 'optimalLeafOrdering', 'y');
   const D = squareform(condensed, 'tomatrix', false);
 
   // Build leaf lists for every node 0..2n-2
@@ -864,7 +864,7 @@ export function linkage(
   }
 
   const n = numObsY(condensed);
-  assertFiniteVector(condensed, 'linkage', 'y');
+  assertSpatialFiniteVector(condensed, 'linkage', 'y');
 
   // Mutable working condensed distances over slot indices 0..n-1.
   // Slot `slot` currently holds cluster `clusterId[slot]` of size `clusterSize[slot]`.

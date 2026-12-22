@@ -179,7 +179,7 @@ export function validateSpatialMatrix(
  * @param fnName - Calling function name
  * @param paramName - Parameter label
  */
-export function assertFiniteVector(
+export function assertSpatialFiniteVector(
   vec: readonly number[],
   fnName: string,
   paramName: string

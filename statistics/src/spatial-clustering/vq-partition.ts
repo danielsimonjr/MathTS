@@ -6,7 +6,7 @@ import {
 } from './distance-metrics.js';
 import {
   assertFiniteMatrix,
-  assertFiniteVector,
+  assertSpatialFiniteVector,
   choleskyFactor,
   columnVariances,
   isArrayLike1D,
@@ -1066,7 +1066,7 @@ export function fitgmdist(
       }
       if (start.weights !== undefined) {
         weights = validateNumericVector(start.weights, 'fitgmdist', 'start.weights');
-        assertFiniteVector(weights, 'fitgmdist', 'start.weights');
+        assertSpatialFiniteVector(weights, 'fitgmdist', 'start.weights');
         if (weights.length !== k) {
           throw new RangeError(`fitgmdist: start.weights must have length ${k}`);
         }

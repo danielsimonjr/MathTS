@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1869** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1933** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1869 exports).
+> `@danielsimonjr/mathts-functions` (1933 exports).
 
 ### Functions by category
 
@@ -4746,10 +4746,13 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (433):
+**Other exports (uncategorized)** (494):
+`accelfactor` (statistics)
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
+`addReplicates` (statistics)
+`addruns` (statistics)
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
@@ -4761,14 +4764,21 @@ await terminatePool();
 `atan2d` (typed)
 `atand` (typed)
 `average` (statistics)
+`bbdesign` (statistics)
 `bicg` (numeric)
 `bicgstabl` (numeric)
 `bitrevorder` (signal)
 `block` (typed)
+`boxbehnken` (statistics)
+`boxwilson` (statistics)
 `braycurtis` (statistics)
 `canberra` (statistics)
+`candexch` (statistics)
+`candgen` (statistics)
+`capability` (statistics)
 `cart2pol` (typed)
 `cart2sph` (typed)
+`ccdesign` (statistics)
 `cceps` (signal)
 `cconv` (signal)
 `cdist` (statistics)
@@ -4779,16 +4789,19 @@ await terminatePool();
 `chop` (typed)
 `clusterdata` (statistics)
 `codataUncertainty` (support)
+`coefci` (statistics)
 `colamd` (numeric)
 `colperm` (numeric)
 `compile` (support)
 `complete` (statistics)
 `computeUncertainty` (cas)
+`controlrules` (statistics)
 `convmtx` (signal)
 `convn` (signal)
 `cophenet` (statistics)
 `copy` (typed)
 `copyArray` (typed)
+`cordexch` (statistics)
 `correlation` (statistics)
 `correspond` (statistics)
 `corrmtx` (signal)
@@ -4796,6 +4809,7 @@ await terminatePool();
 `cosine` (statistics)
 `cospi` (typed)
 `cotd` (typed)
+`coxphfit` (statistics)
 `cpt` (signal)
 `createAbs` (factories)
 `createAcos` (factories)
@@ -4866,6 +4880,8 @@ await terminatePool();
 `cscd` (typed)
 `cutTree` (statistics)
 `cyl2xyz` (typed)
+`daugment` (statistics)
+`dcovary` (statistics)
 `dctn` (signal)
 `defaultRng` (statistics)
 `den` (typed)
@@ -4879,9 +4895,14 @@ await terminatePool();
 `digits` (typed)
 `directedHausdorff` (statistics)
 `dissect` (numeric)
+`distfcn` (statistics)
 `dmperm` (numeric)
 `dmsList` (typed)
+`doeBlock` (statistics)
+`doelabel` (statistics)
 `dstn` (signal)
+`effects` (statistics)
+`effectsgraph` (statistics)
 `eigsSparse` (numeric)
 `eigSym3` (geometry)
 `emd` (signal)
@@ -4894,15 +4915,28 @@ await terminatePool();
 `factorized` (numeric)
 `fcluster` (statistics)
 `fclusterdata` (statistics)
+`ff2n` (statistics)
 `fft2` (signal)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
 `fhtoffset` (signal)
 `filter2` (signal)
+`fitacclife` (statistics)
+`fitcox` (statistics)
 `fitgmdist` (statistics)
+`fitlm` (statistics)
 `floorDivide` (typed)
+`foldover` (statistics)
 `fourierParameters` (signal)
+`fracfact` (statistics)
+`fracfactgen` (statistics)
+`fractalias` (statistics)
+`fractfact` (statistics)
+`fractionalFactorialDOE` (statistics)
+`fractionalFactorialTypes` (statistics)
+`fractresol` (statistics)
+`fractruns` (statistics)
 `freqspace` (typed)
 `fromDMS` (typed)
 `fromfunction` (typed)
@@ -4912,14 +4946,18 @@ await terminatePool();
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
 `fsst` (signal)
+`fullfact` (statistics)
+`fullFactorialDOE` (statistics)
 `fullLike` (typed)
 `functionSingularities` (cas)
 `funmMultiplyKrylov` (numeric)
 `fwht` (signal)
+`gagerr` (statistics)
 `gcrotmk` (numeric)
 `geomspace` (typed)
 `gudermannian` (typed)
 `haversineFn` (typed)
+`hazardratio` (statistics)
 `hfft` (signal)
 `hfft2` (signal)
 `hfftn` (signal)
@@ -5009,9 +5047,13 @@ await terminatePool();
 `leaders` (statistics)
 `leavesList` (statistics)
 `lgmres` (numeric)
+`lhsdesign` (statistics)
+`lhsnorm` (statistics)
+`linhyptest` (statistics)
 `linkage` (statistics)
 `linspace` (typed)
 `lobpcg` (numeric)
+`LogNormal` (statistics)
 `logpts` (typed)
 `logspace` (typed)
 `lsmr` (numeric)
@@ -5032,8 +5074,12 @@ await terminatePool();
 `maxdists` (statistics)
 `maxinconsts` (statistics)
 `maxRstat` (statistics)
+`meanfailtime` (statistics)
 `medianLinkage` (statistics)
 `meshgrid` (typed)
+`mixtureDOE` (statistics)
+`montecarlo` (statistics)
+`mtaguchi` (statistics)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
@@ -5044,6 +5090,7 @@ await terminatePool();
 `nnz` (numeric)
 `NoClosedFormError` (cas)
 `nonzeros` (numeric)
+`Normal` (statistics)
 `nufft` (signal)
 `nufftn` (signal)
 `num` (typed)
@@ -5054,10 +5101,12 @@ await terminatePool();
 `oaconvolve` (signal)
 `onenormest` (numeric)
 `onesLike` (typed)
+`optimalDOE` (statistics)
 `optimalLeafOrdering` (statistics)
 `parallelAxis` (geometry)
 `pcg` (numeric)
 `pdist` (statistics)
+`plackettburman` (statistics)
 `pol2cart` (typed)
 `pol2xy` (typed)
 `pow2` (signal)
@@ -5071,12 +5120,15 @@ await terminatePool();
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`quickscreen` (statistics)
 `rand` (statistics)
 `randi` (statistics)
 `randn` (statistics)
 `randomComplex` (statistics)
 `randomGeneratorState` (statistics)
 `randomInstance` (statistics)
+`randomize` (statistics)
+`randomizeRunOrder` (statistics)
 `randomPermutation` (statistics)
 `randomSeeding` (statistics)
 `randomVariate` (statistics)
@@ -5087,10 +5139,13 @@ await terminatePool();
 `realValuedNumberQ` (typed)
 `repelem` (typed)
 `repmat` (typed)
+`Residual` (statistics)
+`responseSurfaceDOE` (statistics)
 `rfft2` (signal)
 `rfftn` (signal)
 `rogerstanimoto` (statistics)
 `rotateTensor` (geometry)
+`rowexch` (statistics)
 `russellrao` (statistics)
 `secd` (typed)
 `setAccuracy` (typed)
@@ -5134,10 +5189,14 @@ await terminatePool();
 `sqeuclidean` (statistics)
 `squareform` (statistics)
 `stftmag2sig` (signal)
+`survival` (statistics)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
+`taguchi` (statistics)
+`taguchiDOE` (statistics)
+`taguchiTypes` (statistics)
 `tand` (typed)
 `tfqmr` (numeric)
 `tobsr` (numeric)
@@ -5150,6 +5209,7 @@ await terminatePool();
 `toMlabLinkage` (statistics)
 `toTree` (statistics)
 `tri` (typed)
+`Uniform` (statistics)
 `unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -5169,6 +5229,7 @@ await terminatePool();
 `vmd` (signal)
 `vq` (statistics)
 `ward` (statistics)
+`Weibull` (statistics)
 `weighted` (statistics)
 `whiten` (statistics)
 `wvd` (signal)
@@ -5266,8 +5327,9 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (42)
+### Classes & types (45)
 
+`AcceleratedLifeModel`
 `ArgumentsError`
 `BitGenerator`
 `BsrMatrix`
@@ -5275,6 +5337,7 @@ await terminatePool();
 `Chain`
 `ClusterNode`
 `CooMatrix`
+`CoxModel`
 `CscMatrix`
 `CsrMatrix`
 `DiaMatrix`
@@ -5291,6 +5354,7 @@ await terminatePool();
 `LaplacianNd`
 `LatinHypercube`
 `LilMatrix`
+`LinearModel`
 `LinearOperator`
 `MatrixIndex`
 `MRG32k3a`
