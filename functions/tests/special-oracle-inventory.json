@@ -163,14 +163,6 @@
     "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
     "substring": "scipy"
   },
-  "betaincinv": {
-    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
-    "substring": "scipy"
-  },
-  "gammaincinv": {
-    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
-    "substring": "scipy"
-  },
   "log_ndtr": {
     "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
     "substring": "scipy"
@@ -246,10 +238,6 @@
   "InverseEllipticNomeQ": {
     "test": "functions/tests/special/integrals-and-elliptic/parity-1628-elliptic-jacobi-weierstrass-oracle.test.ts",
     "substring": "mpmath"
-  },
-  "heaviside": {
-    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
-    "substring": "DLMF"
   },
   "bernstein": {
     "test": "functions/tests/parity-1624-cas-core.test.ts",
