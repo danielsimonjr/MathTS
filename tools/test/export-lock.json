@@ -5466,6 +5466,90 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "CombP2BooleanAstNode": {
+        "kind": "type"
+      },
+      "CombP2BooleanFormulaInput": {
+        "kind": "type"
+      },
+      "CombP2BooleanFunctionLike": {
+        "kind": "type"
+      },
+      "CombP2CyclesObject": {
+        "kind": "type"
+      },
+      "CombP2ElementPattern": {
+        "kind": "type"
+      },
+      "CombP2GroupInput": {
+        "kind": "type"
+      },
+      "CombP2LevelSpec": {
+        "kind": "type"
+      },
+      "CombP2MathDomain": {
+        "kind": "type"
+      },
+      "CombP2PermutationGroupObject": {
+        "kind": "type"
+      },
+      "CombP2PermutationGroupOptions": {
+        "kind": "type"
+      },
+      "CombP2PermutationInput": {
+        "kind": "type"
+      },
+      "CombP2PointTree": {
+        "kind": "type"
+      },
+      "CombP2ProofObject": {
+        "kind": "type"
+      },
+      "CombP2ProofObjectInput": {
+        "kind": "type"
+      },
+      "CombP2ProofProperty": {
+        "kind": "type"
+      },
+      "CombP2ProofStep": {
+        "kind": "type"
+      },
+      "CombP2ReplaceRule": {
+        "kind": "type"
+      },
+      "CombP2SporadicGroupObject": {
+        "kind": "type"
+      },
+      "CombP2SubsetOptions": {
+        "kind": "type"
+      },
+      "CombP2SubsetPattern": {
+        "kind": "type"
+      },
+      "CombP2SubsetReplaceOptions": {
+        "kind": "type"
+      },
+      "CombP2SubsetRule": {
+        "kind": "type"
+      },
+      "CombP2TuringInit": {
+        "kind": "type"
+      },
+      "CombP2TuringOptions": {
+        "kind": "type"
+      },
+      "CombP2TuringRuleSpec": {
+        "kind": "type"
+      },
+      "CombP2TuringStep": {
+        "kind": "type"
+      },
+      "CombP2TuringTransition": {
+        "kind": "type"
+      },
+      "CombP2UnateOptions": {
+        "kind": "type"
+      },
       "CompileScalarOptions": {
         "kind": "type"
       },
@@ -9714,6 +9798,9 @@
       "lyap": {
         "kind": "function"
       },
+      "lyonsGroupLy": {
+        "kind": "function"
+      },
       "machineEpsilon": {
         "kind": "number"
       },
@@ -9730,6 +9817,9 @@
         "kind": "object"
       },
       "mahalanobis": {
+        "kind": "function"
+      },
+      "majority": {
         "kind": "function"
       },
       "manhattanDistance": {
@@ -9793,6 +9883,21 @@
         "kind": "function"
       },
       "mathieuCe": {
+        "kind": "function"
+      },
+      "mathieuGroupM11": {
+        "kind": "function"
+      },
+      "mathieuGroupM12": {
+        "kind": "function"
+      },
+      "mathieuGroupM22": {
+        "kind": "function"
+      },
+      "mathieuGroupM23": {
+        "kind": "function"
+      },
+      "mathieuGroupM24": {
         "kind": "function"
       },
       "mathieuSe": {
@@ -9861,6 +9966,9 @@
       "maximize": {
         "kind": "function"
       },
+      "mcLaughlinGroupMcL": {
+        "kind": "function"
+      },
       "mcnemar": {
         "kind": "function"
       },
@@ -9877,6 +9985,9 @@
         "kind": "function"
       },
       "medianSelect": {
+        "kind": "function"
+      },
+      "memberQ": {
         "kind": "function"
       },
       "mertens": {
@@ -9955,6 +10066,9 @@
         "kind": "object"
       },
       "moment": {
+        "kind": "function"
+      },
+      "monsterGroupM": {
         "kind": "function"
       },
       "monteCarloIntegrate": {
@@ -10092,6 +10206,9 @@
       "noncentralTCDF": {
         "kind": "function"
       },
+      "noneMatch": {
+        "kind": "function"
+      },
       "nonzeros": {
         "kind": "function"
       },
@@ -10120,6 +10237,9 @@
         "kind": "function"
       },
       "not": {
+        "kind": "function"
+      },
+      "notElement": {
         "kind": "function"
       },
       "nthRoot": {
@@ -10162,6 +10282,9 @@
         "kind": "function"
       },
       "nuttallWindow": {
+        "kind": "function"
+      },
+      "oNanGroupON": {
         "kind": "function"
       },
       "oaconvolve": {
@@ -10374,6 +10497,42 @@
       "periodogram": {
         "kind": "function"
       },
+      "permutationCyclesQ": {
+        "kind": "function"
+      },
+      "permutationGroup": {
+        "kind": "function"
+      },
+      "permutationLength": {
+        "kind": "function"
+      },
+      "permutationList": {
+        "kind": "function"
+      },
+      "permutationListQ": {
+        "kind": "function"
+      },
+      "permutationMax": {
+        "kind": "function"
+      },
+      "permutationMin": {
+        "kind": "function"
+      },
+      "permutationOrder": {
+        "kind": "function"
+      },
+      "permutationPower": {
+        "kind": "function"
+      },
+      "permutationProduct": {
+        "kind": "function"
+      },
+      "permutationReplace": {
+        "kind": "function"
+      },
+      "permutationSupport": {
+        "kind": "function"
+      },
       "permutationTest": {
         "kind": "function"
       },
@@ -10537,6 +10696,9 @@
         "kind": "function"
       },
       "projectVector": {
+        "kind": "function"
+      },
+      "proofObject": {
         "kind": "function"
       },
       "propagateUncertainty": {
@@ -10713,6 +10875,9 @@
       "repelem": {
         "kind": "function"
       },
+      "replaceList": {
+        "kind": "function"
+      },
       "replacer": {
         "kind": "function"
       },
@@ -10773,6 +10938,9 @@
       "rightArithShift": {
         "kind": "function"
       },
+      "rightCosetRepresentative": {
+        "kind": "function"
+      },
       "rightLogShift": {
         "kind": "function"
       },
@@ -10830,6 +10998,9 @@
       "rowReduce": {
         "kind": "function"
       },
+      "rudvalisGroupRu": {
+        "kind": "function"
+      },
       "runScalarSearch": {
         "kind": "function"
       },
@@ -10844,6 +11015,12 @@
       },
       "sackurTetrode": {
         "kind": "number"
+      },
+      "satisfiabilityCount": {
+        "kind": "function"
+      },
+      "satisfiabilityInstances": {
+        "kind": "function"
       },
       "savgol": {
         "kind": "function"
@@ -11355,6 +11532,21 @@
       "subset": {
         "kind": "function"
       },
+      "subsetCases": {
+        "kind": "function"
+      },
+      "subsetCount": {
+        "kind": "function"
+      },
+      "subsetPosition": {
+        "kind": "function"
+      },
+      "subsetQ": {
+        "kind": "function"
+      },
+      "subsetReplace": {
+        "kind": "function"
+      },
       "subspaceAngles": {
         "kind": "function"
       },
@@ -11374,6 +11566,9 @@
         "kind": "function"
       },
       "summation": {
+        "kind": "function"
+      },
+      "suzukiGroupSuz": {
         "kind": "function"
       },
       "svds": {
@@ -11404,6 +11599,12 @@
         "kind": "function"
       },
       "symbolicProduct": {
+        "kind": "function"
+      },
+      "symmetricDifference": {
+        "kind": "function"
+      },
+      "symmetricGroup": {
         "kind": "function"
       },
       "symmlq": {
@@ -11460,8 +11661,14 @@
       "thomasSolve": {
         "kind": "function"
       },
+      "thompsonGroupTh": {
+        "kind": "function"
+      },
       "thomsonCrossSection": {
         "kind": "object"
+      },
+      "titsGroupT": {
+        "kind": "function"
       },
       "to": {
         "kind": "function"
@@ -11574,6 +11781,9 @@
       "tukeyWindow": {
         "kind": "function"
       },
+      "turingMachine": {
+        "kind": "function"
+      },
       "typeOf": {
         "kind": "function"
       },
@@ -11631,10 +11841,16 @@
       "unaryPlus": {
         "kind": "function"
       },
+      "unateQ": {
+        "kind": "function"
+      },
       "unequal": {
         "kind": "function"
       },
       "uniformDist": {
+        "kind": "function"
+      },
+      "uniqueElements": {
         "kind": "function"
       },
       "unit": {
@@ -11809,6 +12025,9 @@
         "kind": "function"
       },
       "xgcd": {
+        "kind": "function"
+      },
+      "xnor": {
         "kind": "function"
       },
       "xor": {

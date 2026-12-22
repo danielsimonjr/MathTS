@@ -18,8 +18,8 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1802240,
-    "functions/dist/subpath-evaluate.js": 1245184,
+    "functions/dist/index.js": 1900544,
+    "functions/dist/subpath-evaluate.js": 1310720,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 581632,
     "functions/dist/matrix/kron-arrays.js": 768,
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 1867776
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 1867776
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 1867776
     },
     {
       "label": "expression evaluate",
@@ -300,7 +300,7 @@
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2949120
+      "maxBytes": 3014656
     }
   ]
 }

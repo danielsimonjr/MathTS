@@ -37,3 +37,4 @@ export {
 } from './discrete/number-theory.js';
 export { lucasL, partitions, harmonicNumber } from './discrete/additional-sequences.js';
 export { integerDigits } from './discrete/digits.js';
+export * from '../combinatorics/p2-index.js';

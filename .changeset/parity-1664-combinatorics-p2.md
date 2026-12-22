@@ -1,0 +1,5 @@
+---
+'@danielsimonjr/mathts-functions': minor
+---
+
+Add combinatorics and discrete math parity part 2/2 (#1664 / `FN-COMB-1-p2`): permutation predicates and operations (`permutationCyclesQ`, `permutationListQ`, `permutationList`, `permutationSupport`, `permutationLength`, `permutationMin`, `permutationMax`, `permutationOrder`, `permutationPower`, `permutationProduct`, `permutationReplace`), permutation groups (`permutationGroup`, `symmetricGroup`, `rightCosetRepresentative` via deterministic Schreier-Sims BSGS), all 13 remaining sporadic and Tits simple groups (`mathieuGroupM11`..`mathieuGroupM24` with faithful 2-generator permutation representations, `mcLaughlinGroupMcL`, `suzukiGroupSuz`, `thompsonGroupTh`, `monsterGroupM`, `lyonsGroupLy`, `oNanGroupON`, `rudvalisGroupRu`, `titsGroupT`), set/pattern/subset functions (`memberQ`, `noneMatch`, `notElement`, `subsetQ`, `symmetricDifference`, `uniqueElements`, `subsetCases`, `subsetCount`, `subsetPosition`, `subsetReplace`, `replaceList`), Boolean logic & SAT (`majority`, `xnor`, `satisfiabilityCount`, `satisfiabilityInstances`, `unateQ`), and `turingMachine` / `proofObject`.
