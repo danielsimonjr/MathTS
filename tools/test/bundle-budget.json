@@ -9,16 +9,16 @@
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 237568,
+    "matrix/dist/index.js": 425984,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 417792,
+    "matrix/dist/internal.js": 606208,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 290816,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1638400,
+    "functions/dist/index.js": 1671168,
     "functions/dist/subpath-evaluate.js": 1146880,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 565248,
@@ -40,7 +40,7 @@
     "ast/package.json": 2560,
     "evaluator/dist/index.js": 256,
     "evaluator/package.json": 2304,
-    "linalg/dist/index.js": 512,
+    "linalg/dist/index.js": 1280,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
     "arithmetic/dist/internal.js": 196608,
@@ -181,7 +181,7 @@
       "treeShake": true
     },
     "linalg/dist/index.js": {
-      "export": "DenseMatrix",
+      "export": "BsrMatrix",
       "treeShake": true
     },
     "arithmetic/dist/index.js": {
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1769472
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1769472
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1769472
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2686976
+      "maxBytes": 2818048
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2752512
+      "maxBytes": 2818048
     }
   ]
 }

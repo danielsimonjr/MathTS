@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1504** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1584** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1504 exports).
+> `@danielsimonjr/mathts-functions` (1584 exports).
 
 ### Functions by category
 
@@ -4010,11 +4010,12 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (30):
+**Matrix Construction & Manipulation** (31):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
+`density` (numeric)
 `diag` (factories)
 `diff` (factories)
 `filter` (factories)
@@ -4628,16 +4629,22 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (211):
+**Other exports (uncategorized)** (280):
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
 `asarrayChkfinite` (typed)
 `ascontiguousarray` (typed)
+`aslinearoperator` (numeric)
+`bicg` (numeric)
+`bicgstabl` (numeric)
 `block` (typed)
 `centeredInterval` (numeric)
+`cgs` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
+`colamd` (numeric)
+`colperm` (numeric)
 `compile` (support)
 `computeUncertainty` (cas)
 `copy` (typed)
@@ -4712,11 +4719,19 @@ await terminatePool();
 `den` (typed)
 `diagflat` (typed)
 `diagMatrix` (typed)
+`diags` (numeric)
 `digits` (typed)
+`dissect` (numeric)
+`dmperm` (numeric)
+`eigsSparse` (numeric)
 `eigSym3` (geometry)
 `empty` (typed)
 `emptyLike` (typed)
+`equilibrate` (numeric)
+`etree` (numeric)
+`expmMultiply` (numeric)
 `eye` (typed)
+`factorized` (numeric)
 `floorDivide` (typed)
 `freqspace` (typed)
 `fromfunction` (typed)
@@ -4725,6 +4740,8 @@ await terminatePool();
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
 `fullLike` (typed)
+`funmMultiplyKrylov` (numeric)
+`gcrotmk` (numeric)
 `geomspace` (typed)
 `importFactory` (support)
 `indices` (typed)
@@ -4756,6 +4773,7 @@ await terminatePool();
 `isIndex` (support)
 `isIndexNode` (support)
 `isInterval` (numeric)
+`isLinearOperator` (numeric)
 `isMap` (support)
 `isMatrix` (support)
 `isNode` (support)
@@ -4772,14 +4790,21 @@ await terminatePool();
 `isRegExp` (support)
 `isRelationalNode` (support)
 `isResultSet` (support)
+`issparse` (numeric)
 `isSparseMatrix` (support)
+`isspmatrix` (numeric)
+`isSptriangular` (numeric)
 `isString` (support)
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`lgmres` (numeric)
 `linspace` (typed)
+`lobpcg` (numeric)
 `logpts` (typed)
 `logspace` (typed)
+`lsmr` (numeric)
+`lsqr` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4799,13 +4824,18 @@ await terminatePool();
 `nanstd` (typed)
 `nanvariance` (typed)
 `ndgrid` (typed)
+`nnz` (numeric)
 `NoClosedFormError` (cas)
+`nonzeros` (numeric)
 `num` (typed)
 `numeratorDenominator` (typed)
+`onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`pcg` (numeric)
 `pol2xy` (typed)
 `precision` (typed)
+`qmr` (numeric)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
@@ -4819,8 +4849,48 @@ await terminatePool();
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `solveBoxLcp` (numeric)
+`spalloc` (numeric)
+`sparseBlockDiag` (numeric)
+`sparseBmat` (numeric)
+`sparseConnectedComponents` (numeric)
+`sparseExpm` (numeric)
+`sparseEye` (numeric)
+`sparseFind` (numeric)
+`sparseHstack` (numeric)
+`sparseInv` (numeric)
+`sparseKron` (numeric)
+`sparseKronsum` (numeric)
+`sparseMatrixPower` (numeric)
+`sparseVstack` (numeric)
+`spaugment` (numeric)
+`spbandwidth` (numeric)
+`spdiags` (numeric)
+`spfun` (numeric)
 `sph2xyz` (typed)
+`spilu` (numeric)
+`splu` (numeric)
+`spnorm` (numeric)
+`spones` (numeric)
+`sprand` (numeric)
+`sprandn` (numeric)
+`sprandsym` (numeric)
+`sprank` (numeric)
+`spsolve` (numeric)
+`spsolveTriangular` (numeric)
+`symamd` (numeric)
+`symbfact` (numeric)
+`symmlq` (numeric)
+`symrcm` (numeric)
+`tfqmr` (numeric)
+`tobsr` (numeric)
+`tocoo` (numeric)
+`tocsc` (numeric)
+`tocsr` (numeric)
+`todia` (numeric)
+`todok` (numeric)
+`tolil` (numeric)
 `tri` (typed)
+`unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4926,17 +4996,26 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (27)
 
 `ArgumentsError`
+`BsrMatrix`
 `CenteredInterval`
 `Chain`
+`CooMatrix`
+`CscMatrix`
+`CsrMatrix`
+`DiaMatrix`
+`DokMatrix`
 `FibonacciHeap`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LaplacianNd`
 `LatinHypercube`
+`LilMatrix`
+`LinearOperator`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
@@ -4945,6 +5024,7 @@ await terminatePool();
 `QMCEngine`
 `Sobol`
 `Spa`
+`SuperLU`
 
 ### Namespace aggregates (16)
 
