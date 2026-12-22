@@ -4824,6 +4824,12 @@
       "AcscCallable": {
         "kind": "type"
       },
+      "Adams": {
+        "kind": "function"
+      },
+      "AdamsBDF": {
+        "kind": "function"
+      },
       "AddCallable": {
         "kind": "type"
       },
@@ -4908,11 +4914,32 @@
       "BridgeMatrix": {
         "kind": "type"
       },
+      "Bulstoer": {
+        "kind": "function"
+      },
+      "BvalfitOptions": {
+        "kind": "type"
+      },
+      "BvalfitResult": {
+        "kind": "type"
+      },
+      "BvpInitGuess": {
+        "kind": "type"
+      },
+      "BvpOptions": {
+        "kind": "type"
+      },
+      "BvpSolution": {
+        "kind": "type"
+      },
       "CAS_BATCH_THRESHOLD": {
         "kind": "number"
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "CanonicalOdeMethod": {
+        "kind": "type"
       },
       "CenteredInterval": {
         "kind": "function"
@@ -4963,6 +4990,9 @@
         "kind": "type"
       },
       "ComplexMatrix": {
+        "kind": "type"
+      },
+      "ComplexOdeIntegrator": {
         "kind": "type"
       },
       "ComplexValue": {
@@ -5052,8 +5082,29 @@
       "DEFAULT_MUTATION_WEIGHTS": {
         "kind": "object"
       },
+      "DFixedPointsOptions": {
+        "kind": "type"
+      },
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "DdeAdvancedOptions": {
+        "kind": "type"
+      },
+      "DdeAdvancedSolution": {
+        "kind": "type"
+      },
+      "DdeHistoryInput": {
+        "kind": "type"
+      },
+      "DdesdDelayInput": {
+        "kind": "type"
+      },
+      "DecicOptions": {
+        "kind": "type"
+      },
+      "DecicResult": {
+        "kind": "type"
       },
       "DeconvolveResult": {
         "kind": "type"
@@ -5067,6 +5118,9 @@
       "DetCallable": {
         "kind": "type"
       },
+      "DevalSource": {
+        "kind": "type"
+      },
       "DimensionInference": {
         "kind": "type"
       },
@@ -5074,6 +5128,12 @@
         "kind": "type"
       },
       "DiscrepancyOptions": {
+        "kind": "type"
+      },
+      "DiscreteStabilityClass": {
+        "kind": "type"
+      },
+      "DiscreteStabilityResult": {
         "kind": "type"
       },
       "DiscretizeMethod": {
@@ -5124,6 +5184,15 @@
       "EvaluateCallable": {
         "kind": "type"
       },
+      "EvaluationMonitorFn": {
+        "kind": "type"
+      },
+      "EvaluationMonitorHandle": {
+        "kind": "type"
+      },
+      "EvaluationMonitorRecord": {
+        "kind": "type"
+      },
       "ExactData": {
         "kind": "type"
       },
@@ -5158,6 +5227,9 @@
         "kind": "type"
       },
       "FitScalarResult": {
+        "kind": "type"
+      },
+      "FixedPointListOptions": {
         "kind": "type"
       },
       "FixedPointOptions": {
@@ -5346,10 +5418,19 @@
       "IntervalLike": {
         "kind": "type"
       },
+      "IvpSolution": {
+        "kind": "function"
+      },
+      "IvpSolutionLike": {
+        "kind": "type"
+      },
       "JarqueBeraResult": {
         "kind": "type"
       },
       "JordanResult": {
+        "kind": "type"
+      },
+      "JuliaPointsOptions": {
         "kind": "type"
       },
       "KDTreeNode": {
@@ -5475,10 +5556,19 @@
       "MassPropertyShapeRecord": {
         "kind": "type"
       },
+      "MassStateDependence": {
+        "kind": "type"
+      },
       "Mat4DepthRange": {
         "kind": "type"
       },
       "MathNode": {
+        "kind": "type"
+      },
+      "MathcadOdeResult": {
+        "kind": "type"
+      },
+      "MatlabOdeProblem": {
         "kind": "type"
       },
       "Matrix": {
@@ -5622,7 +5712,85 @@
       "ODEOptions": {
         "kind": "type"
       },
+      "ODEResults": {
+        "kind": "function"
+      },
       "ODESolution": {
+        "kind": "type"
+      },
+      "Ode15iOptions": {
+        "kind": "type"
+      },
+      "Ode15iResult": {
+        "kind": "type"
+      },
+      "OdeComplexInput": {
+        "kind": "type"
+      },
+      "OdeDelaySpec": {
+        "kind": "type"
+      },
+      "OdeEventFunction": {
+        "kind": "type"
+      },
+      "OdeEventOptions": {
+        "kind": "type"
+      },
+      "OdeEventSpec": {
+        "kind": "type"
+      },
+      "OdeEventsInput": {
+        "kind": "type"
+      },
+      "OdeJacobianFn": {
+        "kind": "type"
+      },
+      "OdeJacobianOptions": {
+        "kind": "type"
+      },
+      "OdeJacobianSpec": {
+        "kind": "type"
+      },
+      "OdeMassMatrixOptions": {
+        "kind": "type"
+      },
+      "OdeMassMatrixSpec": {
+        "kind": "type"
+      },
+      "OdeMethod": {
+        "kind": "type"
+      },
+      "OdeObjectOptions": {
+        "kind": "type"
+      },
+      "OdeRhs": {
+        "kind": "type"
+      },
+      "OdeSensitivityOptions": {
+        "kind": "type"
+      },
+      "OdeSensitivityResult": {
+        "kind": "type"
+      },
+      "OdeSolver": {
+        "kind": "function"
+      },
+      "OdeSolverOptions": {
+        "kind": "type"
+      },
+      "OdeStats": {
+        "kind": "type"
+      },
+      "OdeintFullResult": {
+        "kind": "type"
+      },
+      "OdeintInfo": {
+        "kind": "type"
+      },
+      "OdeintOptions": {
+        "kind": "type"
+      },
+      "OdesolveCallable": {
         "kind": "type"
       },
       "OlsOptions": {
@@ -5940,6 +6108,9 @@
       "ScaleOptions": {
         "kind": "type"
       },
+      "ScipyOdeIntegrator": {
+        "kind": "type"
+      },
       "ScoredCandidate": {
         "kind": "type"
       },
@@ -5985,6 +6156,12 @@
       "SolveDDEOptions": {
         "kind": "type"
       },
+      "SolveIvpOptions": {
+        "kind": "type"
+      },
+      "SolveIvpResult": {
+        "kind": "type"
+      },
       "SolveODEFunction": {
         "kind": "type"
       },
@@ -6025,6 +6202,9 @@
         "kind": "type"
       },
       "StdCallable": {
+        "kind": "type"
+      },
+      "StepInterpolant": {
         "kind": "type"
       },
       "StftOptions": {
@@ -6097,6 +6277,9 @@
         "kind": "type"
       },
       "VectorField": {
+        "kind": "type"
+      },
+      "VectorizedOdeRhs": {
         "kind": "type"
       },
       "VoronoiResult": {
@@ -6411,6 +6594,21 @@
       "buttord": {
         "kind": "function"
       },
+      "bvalfit": {
+        "kind": "function"
+      },
+      "bvp4c": {
+        "kind": "function"
+      },
+      "bvp5c": {
+        "kind": "function"
+      },
+      "bvpinit": {
+        "kind": "function"
+      },
+      "bvpxtend": {
+        "kind": "function"
+      },
       "cancel": {
         "kind": "function"
       },
@@ -6646,6 +6844,9 @@
         "kind": "function"
       },
       "complexExpand": {
+        "kind": "function"
+      },
+      "complexOde": {
         "kind": "function"
       },
       "complexSin": {
@@ -7041,6 +7242,12 @@
       "cyl2xyz": {
         "kind": "function"
       },
+      "dFixedPoints": {
+        "kind": "function"
+      },
+      "dStabilityConditions": {
+        "kind": "function"
+      },
       "dagostinoTest": {
         "kind": "function"
       },
@@ -7057,6 +7264,15 @@
         "kind": "function"
       },
       "dct": {
+        "kind": "function"
+      },
+      "ddensd": {
+        "kind": "function"
+      },
+      "ddesd": {
+        "kind": "function"
+      },
+      "decic": {
         "kind": "function"
       },
       "decimate": {
@@ -7106,6 +7322,9 @@
       },
       "deuteronMass": {
         "kind": "object"
+      },
+      "deval": {
+        "kind": "function"
       },
       "dfs": {
         "kind": "function"
@@ -7198,6 +7417,9 @@
         "kind": "function"
       },
       "dlyap": {
+        "kind": "function"
+      },
+      "dop853": {
         "kind": "function"
       },
       "dot": {
@@ -7359,6 +7581,9 @@
       "evaluateScalar": {
         "kind": "function"
       },
+      "evaluationMonitor": {
+        "kind": "function"
+      },
       "eventDetection": {
         "kind": "function"
       },
@@ -7507,6 +7732,9 @@
         "kind": "function"
       },
       "fixedPoint": {
+        "kind": "function"
+      },
+      "fixedPointList": {
         "kind": "function"
       },
       "flatten": {
@@ -8247,6 +8475,15 @@
       "jsDivergence": {
         "kind": "function"
       },
+      "juliaSetBoettcher": {
+        "kind": "function"
+      },
+      "juliaSetIterationCount": {
+        "kind": "function"
+      },
+      "juliaSetPoints": {
+        "kind": "function"
+      },
       "kaiserWindow": {
         "kind": "function"
       },
@@ -8490,6 +8727,9 @@
       "lowpassFilter": {
         "kind": "function"
       },
+      "lsoda": {
+        "kind": "function"
+      },
       "lsolve": {
         "kind": "function"
       },
@@ -8530,6 +8770,18 @@
         "kind": "object"
       },
       "mahalanobis": {
+        "kind": "function"
+      },
+      "mandelbrotSetBoettcher": {
+        "kind": "function"
+      },
+      "mandelbrotSetDistance": {
+        "kind": "function"
+      },
+      "mandelbrotSetIterationCount": {
+        "kind": "function"
+      },
+      "mandelbrotSetMemberQ": {
         "kind": "function"
       },
       "manhattanDistance": {
@@ -8943,10 +9195,55 @@
       "oct": {
         "kind": "function"
       },
+      "ode": {
+        "kind": "function"
+      },
+      "ode113": {
+        "kind": "function"
+      },
+      "ode15i": {
+        "kind": "function"
+      },
+      "ode23t": {
+        "kind": "function"
+      },
+      "ode23tb": {
+        "kind": "function"
+      },
+      "ode78": {
+        "kind": "function"
+      },
+      "ode89": {
+        "kind": "function"
+      },
       "odeAdaptiveStep": {
         "kind": "function"
       },
+      "odeDelay": {
+        "kind": "function"
+      },
+      "odeEvent": {
+        "kind": "function"
+      },
       "odeGeneral": {
+        "kind": "function"
+      },
+      "odeJacobian": {
+        "kind": "function"
+      },
+      "odeMassMatrix": {
+        "kind": "function"
+      },
+      "odeSensitivity": {
+        "kind": "function"
+      },
+      "odeint": {
+        "kind": "function"
+      },
+      "odesolve": {
+        "kind": "function"
+      },
+      "odextend": {
         "kind": "function"
       },
       "ols": {
@@ -9504,6 +9801,9 @@
       "risingFactorial": {
         "kind": "function"
       },
+      "rkfixed": {
+        "kind": "function"
+      },
       "romberg": {
         "kind": "function"
       },
@@ -9808,6 +10108,9 @@
         "kind": "function"
       },
       "solveExact": {
+        "kind": "function"
+      },
+      "solveIvp": {
         "kind": "function"
       },
       "solveODE": {

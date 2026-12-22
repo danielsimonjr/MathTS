@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1475** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1521** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1475 exports).
+> `@danielsimonjr/mathts-functions` (1521 exports).
 
 ### Functions by category
 
@@ -4627,11 +4627,20 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (183):
+**Other exports (uncategorized)** (226):
+`Adams` (numeric)
+`AdamsBDF` (numeric)
+`Bulstoer` (numeric)
+`bvalfit` (numeric)
+`bvp4c` (numeric)
+`bvp5c` (numeric)
+`bvpinit` (numeric)
+`bvpxtend` (numeric)
 `centeredInterval` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`complexOde` (numeric)
 `computeUncertainty` (cas)
 `createAbs` (factories)
 `createAcos` (factories)
@@ -4700,9 +4709,18 @@ await terminatePool();
 `createVariance` (factories)
 `createXgcd` (factories)
 `cyl2xyz` (typed)
+`ddensd` (numeric)
+`ddesd` (numeric)
+`decic` (numeric)
 `den` (typed)
+`deval` (numeric)
+`dFixedPoints` (numeric)
 `digits` (typed)
+`dop853` (numeric)
+`dStabilityConditions` (numeric)
 `eigSym3` (geometry)
+`evaluationMonitor` (numeric)
+`fixedPointList` (numeric)
 `floorDivide` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
@@ -4758,6 +4776,14 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`juliaSetBoettcher` (numeric)
+`juliaSetIterationCount` (numeric)
+`juliaSetPoints` (numeric)
+`lsoda` (numeric)
+`mandelbrotSetBoettcher` (numeric)
+`mandelbrotSetDistance` (numeric)
+`mandelbrotSetIterationCount` (numeric)
+`mandelbrotSetMemberQ` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4778,6 +4804,21 @@ await terminatePool();
 `NoClosedFormError` (cas)
 `num` (typed)
 `numeratorDenominator` (typed)
+`ode` (numeric)
+`ode113` (numeric)
+`ode15i` (numeric)
+`ode23t` (numeric)
+`ode23tb` (numeric)
+`ode78` (numeric)
+`ode89` (numeric)
+`odeDelay` (numeric)
+`odeEvent` (numeric)
+`odeint` (numeric)
+`odeJacobian` (numeric)
+`odeMassMatrix` (numeric)
+`odeSensitivity` (numeric)
+`odesolve` (numeric)
+`odextend` (numeric)
 `parallelAxis` (geometry)
 `pol2xy` (typed)
 `precision` (typed)
@@ -4788,10 +4829,12 @@ await terminatePool();
 `quatRotate` (geometry)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`rkfixed` (numeric)
 `rotateTensor` (geometry)
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `solveBoxLcp` (numeric)
+`solveIvp` (numeric)
 `sph2xyz` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -4897,7 +4940,7 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (20)
 
 `ArgumentsError`
 `CenteredInterval`
@@ -4907,10 +4950,13 @@ await terminatePool();
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`IvpSolution`
 `LatinHypercube`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
+`ODEResults`
+`OdeSolver`
 `Parser`
 `PoissonDisk`
 `QMCEngine`
