@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1663** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1606,25 +1606,85 @@ the CPU implementation rather than rejecting.
 
 ### Structured matrix constructors
 
-| Function                                 | Description                                                                                                                                                             |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tril(A[, k])`                           | Lower-triangular part of `A`, zeroing entries above the `k`-th diagonal (default `k = 0`)                                                                               |
-| `triu(A[, k])`                           | Upper-triangular part of `A`, zeroing entries below the `k`-th diagonal (default `k = 0`)                                                                               |
-| `vander(x[, n][, increasing])`           | Vandermonde matrix of `x`; column `j` is `xᵢ^(N-1-j)` (numpy `np.vander` convention, `N` defaults to `x.length`), or `xᵢ^j` when `increasing` is true                   |
-| `toeplitz(c[, r])`                       | Toeplitz matrix with first column `c` and first row `r` (defaults to `c`); constant along each diagonal                                                                 |
-| `circulant(c)`                           | Circulant matrix; each row is the previous one rotated right by one (connects to the FFT)                                                                               |
-| `companion(coeffs)`                      | Companion matrix of the polynomial `[a₀, …, aₙ]` (highest degree first, numpy `np.companion` convention); its eigenvalues are the polynomial's roots                    |
-| `laplacianMatrix(adjacency[, opts])`     | Graph Laplacian of an adjacency matrix; combinatorial `L = D − A` by default, or the symmetric normalized `L_sym = I − D^(−1/2) A D^(−1/2)` with `{ normalized: true }` |
-| `hilbertMatrix(n)` `invHilbertMatrix(n)` | Hilbert matrix `1/(i+j+1)` and its inverse from the exact integer closed form                                                                                           |
-| `hadamardMatrix(n)`                      | Sylvester Hadamard matrix of ±1 entries; `n` must be a power of 2 (`H·Hᵀ = n·I`), else `RangeError`                                                                     |
-| `pascalMatrix(n[, kind])`                | Pascal matrix, `kind` `'symmetric'` (default), `'lower'` or `'upper'`; determinant 1                                                                                    |
-| `dftMatrix(n[, { scale }])`              | DFT matrix `F_jk = exp(−2πi·jk/n)` as `Complex[][]`, `scale` `'none'` (default), `'sqrtn'` (unitary) or `'n'`                                                           |
-| `hankelMatrix(c[, r])`                   | Hankel matrix with first column `c` and optional last row `r` (`r[0]` ignored; default zeros)                                                                           |
-| `blockDiag(...blocks)`                   | Block-diagonal matrix from possibly rectangular blocks                                                                                                                  |
-| `khatriRao(A, B)`                        | Column-wise Kronecker (Khatri–Rao) product; both inputs need the same column count                                                                                      |
-| `fiedlerMatrix(a)`                       | Fiedler matrix `F_ij = \|a_i − a_j\|`                                                                                                                                   |
-| `leslieMatrix(f, s)`                     | Leslie population matrix: fecundities `f` in the first row, survival rates `s` on the subdiagonal (`s.length = f.length − 1`)                                           |
-| `helmertMatrix(n[, full])`               | Helmert matrix: the `(n−1) × n` orthonormal contrast rows, or the full `n × n` orthogonal matrix (first row `1/√n`) when `full` is true                                 |
+| Function                                                             | Description                                                                                                                                                             |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tril(A[, k])`                                                       | Lower-triangular part of `A`, zeroing entries above the `k`-th diagonal (default `k = 0`)                                                                               |
+| `triu(A[, k])`                                                       | Upper-triangular part of `A`, zeroing entries below the `k`-th diagonal (default `k = 0`)                                                                               |
+| `vander(x[, n][, increasing])`                                       | Vandermonde matrix of `x`; column `j` is `xᵢ^(N-1-j)` (numpy `np.vander` convention, `N` defaults to `x.length`), or `xᵢ^j` when `increasing` is true                   |
+| `toeplitz(c[, r])`                                                   | Toeplitz matrix with first column `c` and first row `r` (defaults to `c`; Hermitian conjugate upper triangle for complex 1-arg form, matching MATLAB/SciPy)             |
+| `circulant(c)`                                                       | Circulant matrix; each row is the previous one rotated right by one (connects to the FFT)                                                                               |
+| `companion(coeffs)`                                                  | Companion matrix of the polynomial `[a₀, …, aₙ]` (highest degree first, numpy `np.companion` convention); its eigenvalues are the polynomial's roots                    |
+| `laplacianMatrix(adjacency[, opts])`                                 | Graph Laplacian of an adjacency matrix; combinatorial `L = D − A` by default, or the symmetric normalized `L_sym = I − D^(−1/2) A D^(−1/2)` with `{ normalized: true }` |
+| `hilbertMatrix(n)` `invHilbertMatrix(n)`                             | Hilbert matrix `1/(i+j+1)` and its inverse from the exact integer closed form                                                                                           |
+| `hadamardMatrix(n)`                                                  | Sylvester Hadamard matrix of ±1 entries; `n` must be a power of 2 (`H·Hᵀ = n·I`), else `RangeError`                                                                     |
+| `pascalMatrix(n[, kind])`                                            | Pascal matrix, `kind` `'symmetric'` (default), `'lower'` or `'upper'`; determinant 1                                                                                    |
+| `invpascal(n[, kind])`                                               | Exact inverse of the `n × n` Pascal matrix (`'symmetric'`, `'lower'`, or `'upper'`), matching `scipy.linalg.invpascal`                                                  |
+| `dftMatrix(n[, { scale }])`                                          | DFT matrix `F_jk = exp(−2πi·jk/n)` as `Complex[][]`, `scale` `'none'` (default), `'sqrtn'` (unitary) or `'n'`                                                           |
+| `hankelMatrix(c[, r])`                                               | Hankel matrix with first column `c` and optional last row `r` (`r[0]` ignored; default zeros)                                                                           |
+| `blockDiag(...blocks)`                                               | Block-diagonal matrix from possibly rectangular blocks                                                                                                                  |
+| `khatriRao(A, B)`                                                    | Column-wise Kronecker (Khatri–Rao) product; both inputs need the same column count                                                                                      |
+| `fiedlerMatrix(a)`                                                   | Fiedler matrix `F_ij = \|a_i − a_j\|`                                                                                                                                   |
+| `fiedler_companion(a)` `fiedlerCompanion(a)`                         | Pentadiagonal Fiedler companion matrix for polynomial coefficients `a`, matching `scipy.linalg.fiedler_companion`                                                       |
+| `convolution_matrix(a, n[, mode])` `convolutionMatrix(a, n[, mode])` | Banded Toeplitz 1-D convolution matrix (`'full'`, `'same'`, `'valid'`), matching `scipy.linalg.convolution_matrix`                                                      |
+| `leslieMatrix(f, s)`                                                 | Leslie population matrix: fecundities `f` in the first row, survival rates `s` on the subdiagonal (`s.length = f.length − 1`)                                           |
+| `helmertMatrix(n[, full])`                                           | Helmert matrix: the `(n−1) × n` orthonormal contrast rows, or the full `n × n` orthogonal matrix (first row `1/√n`) when `full` is true                                 |
+| `magic(n)`                                                           | `n × n` magic square (odd Siamese, doubly even, singly even Strachey), matching MATLAB/Octave `magic(n)`                                                                |
+| `rosser()`                                                           | Classic 8×8 Rosser symmetric integer eigenvalue test matrix (MATLAB `rosser`)                                                                                           |
+| `wilkinson(n)`                                                       | Wilkinson's `n × n` symmetric tridiagonal eigenvalue test matrix (MATLAB `wilkinson(n)`)                                                                                |
+| `gallery(name, ...args)`                                             | Higham / MATLAB `gallery` test matrix collection (47 named families plus numeric `gallery(3)` and `gallery(5)`)                                                         |
+| `CauchyMatrix(x[, y])`                                               | Cauchy matrix `C_ij = 1 / (x_i + y_j)` (real or complex, rectangular supported)                                                                                         |
+| `JordanMatrix(blocksOrLambda[, size])`                               | Single Jordan block or block-diagonal Jordan normal-form matrix (real or complex)                                                                                       |
+| `PermutationMatrix(perm)`                                            | 0-1 orthogonal permutation matrix from 1-based (`1..n`) or 0-based (`0..n-1`) permutation vector                                                                        |
+| `ReflectionMatrix(v)`                                                | Householder reflection matrix `I − 2 (v vᴴ)/(vᴴ v)` across the hyperplane orthogonal to `v`                                                                             |
+| `ScalingMatrix(s[, v])`                                              | Diagonal scaling `diag(s)` or directional scaling `I + (s − 1)(v vᵀ)/(vᵀ v)` along `v`                                                                                  |
+| `ShearingMatrix(theta, v, n)`                                        | Unit-determinant shear `I + tan(theta)(v̂ n̂ᵀ)` along `v` normal to orthogonal `n`                                                                                        |
+| `SymmetricMatrix(A[, mode])`                                         | Construct a symmetric matrix from `A` (`'upper'`, `'lower'`, or `'average'`)                                                                                            |
+| `HermitianMatrix(A[, mode])`                                         | Construct a Hermitian matrix from `A` (`'upper'`, `'lower'`, or `'average'`)                                                                                            |
+| `LowerTriangularMatrix(A[, k])`                                      | Lower-triangular matrix from `A` zeroing entries above diagonal `k`                                                                                                     |
+| `UpperTriangularMatrix(A[, k])`                                      | Upper-triangular matrix from `A` zeroing entries below diagonal `k`                                                                                                     |
+| `OrthogonalMatrix(nOrA[, seed])`                                     | Haar-distributed `n × n` orthogonal matrix, nearest orthogonal polar factor `U·Vᵀ`, or tall QR `Q`                                                                      |
+| `BlockLowerTriangularMatrix(blocks)`                                 | Assemble a block lower-triangular matrix from ragged or full block rows                                                                                                 |
+| `BlockUpperTriangularMatrix(blocks)`                                 | Assemble a block upper-triangular matrix from ragged or full block rows                                                                                                 |
+
+### Image-kernel matrix builders
+
+| Function                                           | Description                                                                                                |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `BoxMatrix(r[, w])`                                | 2-D binary box kernel of half-width `r` in a `w₁ × w₂` window (Wolfram `BoxMatrix`)                        |
+| `CrossMatrix(r[, w])`                              | 2-D binary cross kernel with centered horizontal and vertical arms (Wolfram `CrossMatrix`)                 |
+| `DiamondMatrix(r[, w])`                            | 2-D binary diamond (L₁-ball) kernel (Wolfram `DiamondMatrix`)                                              |
+| `DiskMatrix(r[, w])`                               | 2-D binary disk/ellipse (L₂-ball) kernel using `(r + 0.5)` radius convention (Wolfram `DiskMatrix`)        |
+| `GaussianMatrix(spec[, derivatives][, options])`   | 2-D Gaussian or Gaussian-derivative kernel (`'Bessel'` Lindeberg discrete default or `'Gaussian'` sampled) |
+| `GaborMatrix(spec, k[, phi][, options])`           | 2-D real Gabor filter kernel `env(x) cos(k · x + phi)` with isotropic or wave-aligned anisotropic envelope |
+| `ShenCastanMatrix(spec[, derivatives][, options])` | 2-D separable Shen–Castan exponential (ISEF) smoothing or derivative kernel                                |
+
+### Matrix structure predicates
+
+| Function                                    | Description                                                                                                        |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `issymmetric(A[, skewOrTol][, tol])`        | MATLAB symmetry (`A = Aᵀ`) or `'skew'` (`A = −Aᵀ`) predicate (exact by default)                                    |
+| `ishermitian(A[, skewOrTol][, tol])`        | MATLAB Hermitian (`A = Aᴴ`) or `'skew'` (`A = −Aᴴ`) predicate (exact by default)                                   |
+| `isdiag(A[, tol])`                          | MATLAB diagonal matrix predicate (supports rectangular matrices)                                                   |
+| `istril(A[, tol])`                          | MATLAB lower-triangular matrix predicate (supports rectangular matrices)                                           |
+| `istriu(A[, tol])`                          | MATLAB upper-triangular matrix predicate (supports rectangular matrices)                                           |
+| `isbanded(A, lower, upper[, tol])`          | MATLAB bandedness predicate within `[lower, upper]` diagonals                                                      |
+| `SquareMatrixQ(expr)`                       | Wolfram predicate: `true` iff `expr` is a non-empty square 2-D matrix                                              |
+| `VectorQ(expr[, test])`                     | Wolfram predicate: `true` iff `expr` is a 1-D vector (and every element passes optional `test`)                    |
+| `SymmetricMatrixQ(A[, tol])`                | Wolfram symmetric matrix predicate (`A = Aᵀ`)                                                                      |
+| `AntisymmetricMatrixQ(A[, tol])`            | Wolfram skew-symmetric matrix predicate (`A = −Aᵀ`)                                                                |
+| `HermitianMatrixQ(A[, tol])`                | Wolfram Hermitian matrix predicate (`A = Aᴴ`)                                                                      |
+| `AntihermitianMatrixQ(A[, tol])`            | Wolfram skew-Hermitian matrix predicate (`A = −Aᴴ`)                                                                |
+| `DiagonalMatrixQ(A[, tolOrOptions])`        | Wolfram diagonal matrix predicate (optional `tol` or `{ tol, k }`)                                                 |
+| `LowerTriangularMatrixQ(A[, tolOrOptions])` | Wolfram lower-triangular matrix predicate (optional `tol` or `{ tol, k }`)                                         |
+| `UpperTriangularMatrixQ(A[, tolOrOptions])` | Wolfram upper-triangular matrix predicate (optional `tol` or `{ tol, k }`)                                         |
+| `OrthogonalMatrixQ(A[, tol])`               | Wolfram orthogonal matrix predicate (`AᵀA = I` or `AAᵀ = I`)                                                       |
+| `NormalMatrixQ(A[, tol])`                   | Wolfram normal matrix predicate (`AᴴA = AAᴴ`)                                                                      |
+| `PositiveDefiniteMatrixQ(A[, tol])`         | Wolfram positive-definite predicate (eigenvalues of `(A + Aᴴ)/2` strictly `> tol`)                                 |
+| `PositiveSemidefiniteMatrixQ(A[, tol])`     | Wolfram positive-semidefinite predicate (eigenvalues of `(A + Aᴴ)/2` all `>= −tol`)                                |
+| `NegativeDefiniteMatrixQ(A[, tol])`         | Wolfram negative-definite predicate (eigenvalues of `(A + Aᴴ)/2` strictly `< −tol`)                                |
+| `NegativeSemidefiniteMatrixQ(A[, tol])`     | Wolfram negative-semidefinite predicate (eigenvalues of `(A + Aᴴ)/2` all `<= tol`)                                 |
+| `IndefiniteMatrixQ(A[, tol])`               | Wolfram indefinite predicate (`(A + Aᴴ)/2` has both positive and negative eigenvalues)                             |
+| `DiagonalizableMatrixQ(A[, tol])`           | Wolfram diagonalizability over `ℂ` via normality, Jordan-block staircase defectivity, and eigenvector conditioning |
 
 ### Decompositions & matrix functions (gap analysis)
 
@@ -3392,7 +3452,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1663 exports).
 
 ### Functions by category
 
@@ -3902,10 +3962,16 @@ await terminatePool();
 `wishartSample` (statistics)
 `zipfPMF` (statistics)
 
-**Linear Algebra** (106):
+**Linear Algebra** (158):
+`AntihermitianMatrixQ` (numeric)
+`AntisymmetricMatrixQ` (numeric)
 `bicgstab` (numeric)
 `blockDiag` (composite)
+`BlockLowerTriangularMatrix` (numeric)
+`BlockUpperTriangularMatrix` (numeric)
+`BoxMatrix` (numeric)
 `care` (numeric)
+`CauchyMatrix` (numeric)
 `cg` (numeric)
 `characteristicPolynomial` (typed)
 `cholesky` (typed)
@@ -3913,8 +3979,11 @@ await terminatePool();
 `choleskyUpdate` (composite)
 `circulant` (numeric)
 `companion` (numeric)
+`convolution_matrix` (numeric)
+`convolutionMatrix` (numeric)
 `cosm` (numeric)
 `cross` (factories)
+`CrossMatrix` (numeric)
 `csAmd` (factories)
 `csChol` (factories)
 `csCounts` (factories)
@@ -3926,7 +3995,11 @@ await terminatePool();
 `dare` (numeric)
 `det` (factories)
 `dftMatrix` (composite)
+`DiagonalizableMatrixQ` (numeric)
+`DiagonalMatrixQ` (numeric)
+`DiamondMatrix` (numeric)
 `disableGpu` (typed)
+`DiskMatrix` (numeric)
 `dlyap` (numeric)
 `eigs` (factories)
 `eigsh` (numeric)
@@ -3934,11 +4007,16 @@ await terminatePool();
 `elementwiseChainReduceGpuDispatch` (typed)
 `expm` (typed)
 `fftGpuDispatch` (typed)
+`fiedler_companion` (numeric)
+`fiedlerCompanion` (numeric)
 `fiedlerMatrix` (composite)
 `fractionalMatrixPower` (composite)
 `funm` (numeric)
 `fuseUnaryChainAsync` (typed)
 `fuseUnaryChainReduceAsync` (typed)
+`GaborMatrix` (numeric)
+`gallery` (numeric)
+`GaussianMatrix` (numeric)
 `generalizedEig` (numeric)
 `gmres` (numeric)
 `gpuAdd` (typed)
@@ -3948,26 +4026,40 @@ await terminatePool();
 `hadamardMatrix` (composite)
 `hankelMatrix` (composite)
 `helmertMatrix` (composite)
+`HermitianMatrix` (numeric)
+`HermitianMatrixQ` (numeric)
 `hessenbergForm` (typed)
 `hilbertMatrix` (composite)
 `incompleteCholesky` (numeric)
 `incompleteLU` (numeric)
+`IndefiniteMatrixQ` (numeric)
 `inv` (factories)
 `invHilbertMatrix` (composite)
+`invpascal` (numeric)
+`isbanded` (numeric)
+`isdiag` (numeric)
 `isGpuEnabled` (typed)
+`ishermitian` (numeric)
+`issymmetric` (numeric)
+`istril` (numeric)
+`istriu` (numeric)
 `jordanForm` (typed)
+`JordanMatrix` (numeric)
 `khatriRao` (composite)
 `kron` (factories)
 `laplacianMatrix` (numeric)
 `ldl` (numeric)
 `leslieMatrix` (composite)
 `logdet` (numeric)
+`LowerTriangularMatrix` (numeric)
+`LowerTriangularMatrixQ` (numeric)
 `lowRankApprox` (typed)
 `lsolve` (factories)
 `lsolveAll` (factories)
 `lup` (factories)
 `lusolve` (factories)
 `lyap` (factories)
+`magic` (numeric)
 `matrixExpm` (typed)
 `matrixLog` (typed)
 `matrixLogm` (typed)
@@ -3975,30 +4067,46 @@ await terminatePool();
 `matrixRank` (typed)
 `matrixSqrtm` (typed)
 `minres` (numeric)
+`NegativeDefiniteMatrixQ` (numeric)
+`NegativeSemidefiniteMatrixQ` (numeric)
 `norm2` (typed)
+`NormalMatrixQ` (numeric)
 `normFro` (typed)
 `orth` (numeric)
+`OrthogonalMatrix` (numeric)
+`OrthogonalMatrixQ` (numeric)
 `pascalMatrix` (composite)
+`PermutationMatrix` (numeric)
 `pinv` (typed)
 `polarDecomposition` (typed)
+`PositiveDefiniteMatrixQ` (numeric)
+`PositiveSemidefiniteMatrixQ` (numeric)
 `qr` (factories)
 `qz` (numeric)
 `rationalNullspace` (typed)
+`ReflectionMatrix` (numeric)
 `resetGpuElementwise` (typed)
 `resetGpuFft` (typed)
+`rosser` (numeric)
 `rotate` (factories)
 `rotationMatrix` (factories)
 `rowReduce` (typed)
+`ScalingMatrix` (numeric)
 `schur` (factories)
+`ShearingMatrix` (numeric)
+`ShenCastanMatrix` (numeric)
 `signm` (composite)
 `singularValues` (typed)
 `sinm` (numeric)
 `slu` (factories)
 `solveBanded` (numeric)
 `sqrtm` (factories)
+`SquareMatrixQ` (numeric)
 `subspaceAngles` (composite)
 `svds` (numeric)
 `sylvester` (factories)
+`SymmetricMatrix` (numeric)
+`SymmetricMatrixQ` (numeric)
 `thomasSolve` (numeric)
 `toeplitz` (numeric)
 `toeplitzSolve` (numeric)
@@ -4006,9 +4114,13 @@ await terminatePool();
 `transpose` (typed)
 `tril` (numeric)
 `triu` (numeric)
+`UpperTriangularMatrix` (numeric)
+`UpperTriangularMatrixQ` (numeric)
 `usolve` (factories)
 `usolveAll` (factories)
 `vander` (numeric)
+`VectorQ` (numeric)
+`wilkinson` (numeric)
 
 **Matrix Construction & Manipulation** (31):
 `apply` (factories)
