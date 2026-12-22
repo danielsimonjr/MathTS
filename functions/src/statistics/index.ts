@@ -224,3 +224,5 @@ export type {
   DescribeResult,
   HistogramResult,
 } from './descriptive-stats.js';
+
+export * from './stochastic-processes.js';

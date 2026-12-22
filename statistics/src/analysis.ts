@@ -48,6 +48,7 @@ export * from './statistical-models/gaussian-process.js';
 export * from './statistical-models/linear-regression.js';
 export * from './statistical-models/robust-stats.js';
 export * from './statistical-models/timeseries-diagnostics.js';
+export * from './stochastic-processes/index.js';
 export * from './correlation-measures/covariance.js';
 export * from './correlation-measures/distances.js';
 export * from './counting/counts.js';

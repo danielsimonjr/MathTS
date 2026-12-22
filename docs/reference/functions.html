@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1701** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -1409,6 +1409,103 @@
       | `ljungBox(x, lags)`       | Ljung-Box portmanteau test for residual autocorrelation up to `lags`: `Q = n(n+2)Σρ_k²/(n−k)`, `pValue = 1 − chiSquaredCDF(Q, lags)`; matches `statsmodels.stats.diagnostic.acorr_ljungbox`; returns `{ statistic, pValue }`                                                                                                                                                                                                        |
       | `durbinWatson(residuals)` | Durbin-Watson statistic `Σ(eₜ−eₜ₋₁)² / Σeₜ²`; ~2 = no autocorrelation, <2 positive, >2 negative; matches `statsmodels.stats.stattools.durbin_watson`                                                                                                                                                                                                                                                                                |
       | `adfuller(x[, maxlag])`   | Augmented Dickey-Fuller unit-root test (constant-only model): OLS of `Δxₜ` on `[1, xₜ₋₁, Δxₜ₋₁, …]`; `statistic` = t-stat on the lagged level; default `maxlag = floor(12(n/100)^0.25)`, auto-clamped if the design is ill-posed; `pValue` is an **approximate** MacKinnon (1994)-style interpolation over a small built-in critical-value table (not the exact response-surface p-value); returns `{ statistic, pValue, usedLag }` |
+
+      ### Random processes, HMMs, queueing, point processes & time-series data
+
+      Frozen specification objects, exact closed-form moments/covariances/spectral densities, simulation (`RandomFunction`), Kalman filtering & RTS smoothing, HMM decoding/training, queueing metrics, spatial point processes, and immutable time/event-series containers exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions` (`#1691`).
+
+      | Function                                                      | Description                                                                                                                                   |
+      | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+      | `ARProcess([c, ]a, v[, init])`                                | Autoregressive `AR(p)` process specification with exact moments, autocovariances, spectral density, and stationarity                          |
+      | `MAProcess([c, ]b, v[, init])`                                | Moving-average `MA(q)` process specification with exact autocovariances, spectral density, and invertibility                                  |
+      | `ARMAProcess([c, ]a, b, v[, init])`                           | Stationary `ARMA(p, q)` process with exact `(p+1)×(p+1)` autocovariance solver and analytical spectral density                                |
+      | `ARIMAProcess([c, ]a, d, b, v[, init])`                       | Integrated `ARIMA(p, d, q)` process with differenced effective AR polynomial and spectral density                                             |
+      | `SARMAProcess([c, ]a, b, seasonal, v[, init])`                | Seasonal `SARMA(p, q)(P, Q)_s` process expanded to equivalent ARMA polynomials for exact autocovariance and PSD                               |
+      | `SARIMAProcess([c, ]a, d, b, seasonal, v[, init])`            | Seasonal `SARIMA(p, d, q)(P, D, Q)_s` process with seasonal and non-seasonal differencing                                                     |
+      | `FARIMAProcess([c, ]a, d, b, v[, init])`                      | Fractionally integrated `FARIMA(p, d, q)` long-memory process with exact ARFIMA Gamma-ratio autocovariances and PSD                           |
+      | `ARCHProcess(kappa, alpha[, init])`                           | Autoregressive conditional heteroscedasticity `ARCH(q)` process with exact unconditional variance and kurtosis                                |
+      | `GARCHProcess(kappa, alpha, beta[, init])`                    | Generalized `GARCH(p, q)` volatility process with exact unconditional variance, kurtosis, and Gaussian quasi-MLE                              |
+      | `TimeSeriesInvertibility(process)`                            | Tests whether a linear time-series process or MA polynomial is invertible (all MA roots strictly outside the unit circle)                     |
+      | `WienerProcess([mu, sigma, x0])`                              | Brownian motion `dXₜ = μ dt + σ dWₜ` with exact mean, variance, and covariance                                                                |
+      | `GeometricBrownianMotionProcess(mu, sigma[, x0])`             | Geometric Brownian motion `dXₜ = μ Xₜ dt + σ Xₜ dWₜ` with exact log-normal transition simulation and moments                                  |
+      | `OrnsteinUhlenbeckProcess(mu, sigma, theta[, x0])`            | Mean-reverting Ornstein-Uhlenbeck diffusion `dXₜ = θ(μ − Xₜ) dt + σ dWₜ` (stationary when `x0` omitted)                                       |
+      | `CoxIngersollRossProcess(mu, sigma, theta[, x0])`             | Non-negative CIR diffusion `dXₜ = θ(μ − Xₜ) dt + σ√Xₜ dWₜ` with Feller check and exact non-central χ² transitions                             |
+      | `BrownianBridgeProcess([sigma, ][t1, x1], [t2, x2])`          | Brownian bridge pinned at `(t₁, x₁)` and `(t₂, x₂)` with exact mean, covariance, and bridge simulation                                        |
+      | `ItoProcess(drift, diffusion[, x0, t0, output])`              | General Itô SDE `dXₜ = a(Xₜ, t) dt + b(Xₜ, t) dWₜ` supporting Euler-Maruyama and Milstein simulation                                          |
+      | `StratonovichProcess(drift, diffusion[, x0, t0, output])`     | Stratonovich SDE `dXₜ = a dt + b ∘ dWₜ` with automatic equivalent Itô drift and Heun predictor-corrector simulation                           |
+      | `FractionalBrownianMotionProcess([mu, sigma, ]h)`             | Fractional Brownian motion with Hurst index `h ∈ (0, 1)` and exact Cholesky simulation                                                        |
+      | `FractionalGaussianNoiseProcess([mu, sigma, ]h)`              | Stationary increments of fBm with exact autocovariance, spectral density, and Toeplitz Cholesky simulation                                    |
+      | `TelegraphProcess(rate[, x0])`                                | Two-state continuous-time telegraph process `Xₜ = x₀(-1)^{N(t)}` switching at Poisson rate `rate`                                             |
+      | `RandomWalkProcess([p, q])`                                   | Discrete-time 1D simple or lazy (`+1`/`-1`/`0`) random walk with exact moments and covariance                                                 |
+      | `PoissonProcess(mu)`                                          | Homogeneous Poisson counting process with rate `μ > 0`                                                                                        |
+      | `CompoundPoissonProcess(lambda, jumpDist)`                    | Compound Poisson process `∑_{i=1}^{N(t)} Yᵢ` with exact Campbell moments                                                                      |
+      | `InhomogeneousPoissonProcess(lambdaFn[, t0])`                 | Time-varying Poisson process with Gauss-Legendre cumulative intensity `Λ(t)`                                                                  |
+      | `RenewalProcess(renewalDist)`                                 | General renewal counting process with positive inter-arrival distribution `renewalDist`                                                       |
+      | `CompoundRenewalProcess(renewalDist, jumpDist)`               | Compound renewal jump process `∑_{i=1}^{N(t)} Yᵢ`                                                                                             |
+      | `BernoulliProcess(p)`                                         | i.i.d. Bernoulli(`p`) discrete-time sequence                                                                                                  |
+      | `BinomialProcess(p)`                                          | Cumulative Binomial(`t, p`) counting process                                                                                                  |
+      | `DiscreteMarkovProcess(init, P[, stateValues])`               | Finite-state discrete-time Markov chain with exact `Pⁿ` transitions and moments                                                               |
+      | `ContinuousMarkovProcess(init, Q[, rates])`                   | Finite-state continuous-time Markov chain with `P(t) = exp(Qt)` via Padé-13 `matrixExpm` and Gillespie simulation                             |
+      | `MarkovProcessProperties(mproc[, property])`                  | Tarjan SCC communicating classes, periods, ergodicity, stationary distribution, fundamental matrix, absorption & first-passage times          |
+      | `TransformedProcess(transform, processes)`                    | Derived stochastic process `Yₜ = transform(X₁(t), …, Xₖ(t), t)` over independent base processes                                               |
+      | `RandomFunction(proc, spec[, nPaths][, opts])`                | Seeded sample-path / ensemble / spatial point configuration simulator for all stochastic and point processes                                  |
+      | `KalmanFilter(model, measurements[, opts])`                   | Discrete-time linear-Gaussian Kalman filter with Joseph-form covariance updates, Gaussian log-likelihood, and RTS backward smoother           |
+      | `EstimatedProcess(data, procSpec[, opts])`                    | Parametric process estimator returning a fitted frozen process object (AR/MA/ARMA/ARIMA/SARMA/SARIMA/FARIMA/ARCH/GARCH/diffusions/Markov/HMM) |
+      | `FindProcessParameters(data, procSpec[, opts])`               | Returns fitted parameters, log-likelihood, AIC, BIC, convergence flag, and fitted process object                                              |
+      | `ProcessParameterQ(proc)`                                     | Predicate testing whether a stochastic process object has mathematically valid parameters                                                     |
+      | `ProcessParameterAssumptions(procOrKind)`                     | Structured parameter domain assumptions and validator predicate for any stochastic process family                                             |
+      | `HiddenMarkovProcess(init, trans, emissions[, opts])`         | Finite-state Hidden Markov Model with discrete emission matrix or continuous emission distributions                                           |
+      | `FindHiddenMarkovStates(obs, hmm[, method])`                  | Infers hidden states via log-space `'Viterbi'` or marginal `'PosteriorDecoding'`                                                              |
+      | `hmmdecode(seq, trans, emis[, opts])`                         | Scaled forward-backward posterior state probabilities, `logPSeq`, forward/backward tables, and scaling constants (MATLAB parity)              |
+      | `hmmestimate(seq, states[, opts])`                            | Maximum-likelihood transition and emission matrix estimator from labeled sequences with optional pseudocounts (MATLAB parity)                 |
+      | `hmmgenerate(length, trans, emis[, opts])`                    | Seeded HMM emission and hidden-state sequence generator (MATLAB parity)                                                                       |
+      | `hmmtrain(seqs, transGuess, emisGuess[, opts])`               | Baum-Welch EM parameter estimator for single or multiple observation sequences (MATLAB parity)                                                |
+      | `hmmviterbi(seq, trans, emis[, opts])`                        | Log-space Viterbi most-probable state sequence decoder (MATLAB parity)                                                                        |
+      | `ErlangB(c, a)`                                               | Exact Erlang B loss probability for `M/M/c/c` (overflow-free recursion + incomplete-gamma continuation for real `c`)                          |
+      | `ErlangC(c, a)`                                               | Exact Erlang C waiting probability `P(W_q > 0)` for `M/M/c` queues                                                                            |
+      | `QueueingProcess(arrival, service[, c, k, m])`                | Single-station queue specification (`M/M/1`, `M/M/c`, `M/M/c/k`, `M/M/c/k/m`, `M/G/1`, `G/M/1`, `G/G/1`)                                      |
+      | `QueueingNetworkProcess(gamma, r, mu[, c, totalJobs])`        | Open Jackson and closed Gordon-Newell queueing network process specifications                                                                 |
+      | `QueueProperties(target[, property])`                         | Exact steady-state queue and network metrics (utilization, blocking/waiting probabilities, `L`, `L_q`, `W`, `W_q`, Jackson & closed MVA)      |
+      | `PoissonPointProcess(mu[, d])`                                | Homogeneous spatial Poisson point process in `ℝᵈ` with exact Ripley's `K(r)`                                                                  |
+      | `InhomogeneousPoissonPointProcess(muFn[, d, maxIntensity])`   | Inhomogeneous spatial Poisson point process simulated via Lewis-Shedler thinning                                                              |
+      | `BinomialPointProcess(n, region)`                             | Fixed-count `n` i.i.d. uniform spatial point process in `region`                                                                              |
+      | `MaternPointProcess(mu, lambda, rm[, d])`                     | Matérn cluster point process with exact 2D Ripley's `K(r)` and edge-buffered cluster simulation                                               |
+      | `ThomasPointProcess(mu, lambda, sigma[, d])`                  | Thomas Gaussian cluster point process with exact 2D Ripley's `K(r)`                                                                           |
+      | `CauchyPointProcess(mu, lambda, b[, d])`                      | Cauchy heavy-tailed cluster point process with exact 2D Ripley's `K(r)`                                                                       |
+      | `NeymanScottPointProcess(mu, lambda, clusterDist[, d])`       | General Neyman-Scott cluster point process with arbitrary radial offspring distribution                                                       |
+      | `HardcorePointProcess(mu, rh[, d])`                           | Hard-core repulsive Gibbs point process with minimum separation `r_h`                                                                         |
+      | `StraussPointProcess(mu, gamma, rs[, d])`                     | Strauss pairwise-interaction Gibbs point process (`0 ≤ γ ≤ 1`)                                                                                |
+      | `StraussHardcorePointProcess(mu, gamma, rh, rs[, d])`         | Hybrid hard-core + Strauss pairwise-interaction Gibbs point process                                                                           |
+      | `PenttinenPointProcess(mu, gamma, rp[, d])`                   | Penttinen ball-overlap pairwise-interaction Gibbs point process                                                                               |
+      | `DiggleGatesPointProcess(mu, rho[, d])`                       | Diggle-Gates smooth sine-squared repulsion Gibbs point process                                                                                |
+      | `DiggleGrattonPointProcess(mu, kappa, delta, rho[, d])`       | Diggle-Gratton hard-core + power-law repulsion Gibbs point process                                                                            |
+      | `GibbsPointProcess(spec[, d])`                                | General Gibbs point process via `PairPotential`, `PairInteraction`, `Papangelou`, or `Density` with birth-death-move MH simulation            |
+      | `PointProcessEstimator(method[, opts])`                       | Estimator specification (`MaximumLikelihood`, `PseudoLikelihood`, `MinimumContrast`, `MethodOfMoments`) for point-process fitting             |
+      | `EstimatedPointProcess(points, spec[, opts])`                 | Parametric spatial point-process fitter returning a fitted point process object                                                               |
+      | `FindPointProcessParameters(points, spec[, opts])`            | Estimates spatial point-process parameters via MLE, Berman-Turner pseudolikelihood, or minimum contrast on Ripley's `K`                       |
+      | `PointProcessFitTest(points[, process][, optsOrProperty])`    | Spatial goodness-of-fit test (Clark-Evans nearest-neighbor, Quadrat χ², and Ripley's `K` / Besag `L` Monte Carlo envelope)                    |
+      | `PointProcessParameterQ(proc)`                                | Predicate testing whether a spatial point process has mathematically valid parameters                                                         |
+      | `PointProcessParameterAssumptions(procOrKind)`                | Structured parameter domain assumptions and validator predicate for spatial point processes                                                   |
+      | `MovingMap(fn, series, windowSpec[, padding])`                | Sliding count-window or duration-window map over time/event series with optional padding and multi-component reducers                         |
+      | `AdjustTimeSeriesForecast(modelOrForecast, newData[, steps])` | Updates linear time-series conditional innovations and emits `h`-step forecasts, exact standard errors, and 95% intervals                     |
+      | `CastColumns(table, casts)`                                   | Immutably converts column types ('number', 'integer', 'string', 'boolean', 'date', or custom) on row-oriented or columnar tables              |
+      | `Databin(idOrBin[, entriesOrRange][, keys])`                  | Immutable timestamped key-value event store with count/index/time slicing, key projection, and `EventSeries`/`TimeSeries` conversion          |
+      | `EventSeriesAccumulate(series[, reducer])`                    | Running cumulative sum (or custom binary accumulator) over an event/time series preserving timestamps                                         |
+      | `EventSeriesLookup(series, queryTime[, opts])`                | `O(log n)` binary-search temporal event lookup supporting 'nearest', 'before', 'after', 'exact', and `maxDistance`                            |
+      | `EventSeriesQ(x)`                                             | Non-throwing predicate testing whether `x` is a valid sorted `EventSeries` object                                                             |
+      | `FindAstroEvent(eventType, startDate[, opts])`                | Meeus ephemeris calculator for equinoxes, solstices, lunar phases, perihelion/aphelion, sunrise, sunset, and solar noon                       |
+      | `HolidayCalendar([calendarSpec])`                             | Business-day holiday schedule ('UnitedStates', 'NYSE', 'UnitedKingdom', 'TARGET', 'None', or custom) with holiday & business-day queries      |
+      | `MergingFunction([spec])`                                     | Frozen value-collision / aggregation strategy ('mean', 'sum', 'first', 'last', 'min', 'max', 'median', 'count', 'list', or custom)            |
+      | `MinimumTimeIncrement(series)`                                | Minimum consecutive timestamp increment `minᵢ (tᵢ₊₁ − tᵢ)`                                                                                    |
+      | `PivotToColumns(table, keyCol, valueCol[, opts])`             | Immutably pivots long-format row/columnar tables into wide format with optional `MergingFunction` aggregation and fill value                  |
+      | `PowerSpectralDensity(source, omega[, opts])`                 | Exact analytical PSD for stochastic processes or empirical windowed/Bartlett/Welch PSD with `1/(2π)` normalization                            |
+      | `RegularlySampledQ(series[, tol])`                            | Predicate testing whether all consecutive timestamp increments are positive and uniform within `tol`                                          |
+      | `RenameColumns(table, mapping)`                               | Immutably renames columns of row-oriented or columnar tables with duplicate collision checking                                                |
+      | `ResamplingMethod([method, opts])`                            | Frozen interpolation/resampling engine (`Linear`, `HoldFromLeft`, `HoldFromRight`, `Nearest`, natural cubic `Spline`, `ConstantValue`)        |
+      | `TimeObservationWindow(startOrSeries[, end, opts])`           | Frozen temporal interval `[start, end]` with `contains(t)` and `clip(series)` (or extracts bounds from an existing series)                    |
+      | `TimeSeriesAggregate(series, windowWidth[, agg, opts])`       | Aggregates series observations over fixed time bins with configurable origin, alignment (`left`/`right`/`center`), and aggregator             |
+      | `TimeSeriesEvents(series, criterion[, transformFn])`          | Extracts matching events from a time/event series using a predicate function or threshold bag (`gt`/`gte`/`lt`/`lte`/`eq`)                    |
+      | `TimeSeriesInsert(series, insertion[, mergingFn])`            | Immutably inserts `[time, value]` pair(s) or another series maintaining sorted order and resolving duplicate timestamps via `mergingFn`       |
 
       ### Regression & clustering
 
@@ -3917,7 +4014,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1611 exports).
+      > `@danielsimonjr/mathts-functions` (1701 exports).
 
       ### Functions by category
 
@@ -4215,41 +4312,89 @@
       `vonMangoldt` (numbertheory)
       `zeckendorf` (numbertheory)
 
-      **Statistics** (114):
+      **Statistics** (204):
       `acf` (statistics)
       `adfuller` (statistics)
+      `AdjustTimeSeriesForecast` (statistics)
+      `ARCHProcess` (statistics)
+      `ARIMAProcess` (statistics)
+      `ARMAProcess` (statistics)
+      `ARProcess` (statistics)
+      `BernoulliProcess` (statistics)
+      `BinomialPointProcess` (statistics)
+      `BinomialProcess` (statistics)
       `bootstrapCI` (typed)
+      `BrownianBridgeProcess` (statistics)
+      `CastColumns` (statistics)
+      `CauchyPointProcess` (statistics)
       `cohensD` (statistics)
+      `CompoundPoissonProcess` (statistics)
+      `CompoundRenewalProcess` (statistics)
+      `ContinuousMarkovProcess` (statistics)
       `corr` (factories)
       `corrcoef` (statistics)
       `cov` (statistics)
+      `CoxIngersollRossProcess` (statistics)
       `cummax` (typed)
       `cummin` (typed)
       `cumprod` (typed)
       `cumsum` (factories)
       `cumtrapz` (typed)
+      `Databin` (statistics)
       `dbscan` (ml)
       `describe` (statistics)
       `detrend` (statistics)
+      `DiggleGatesPointProcess` (statistics)
+      `DiggleGrattonPointProcess` (statistics)
+      `DiscreteMarkovProcess` (statistics)
       `durbinWatson` (statistics)
       `ecdf` (statistics)
       `elasticNet` (ml)
       `energyDistance` (statistics)
+      `ErlangB` (statistics)
+      `ErlangC` (statistics)
+      `EstimatedPointProcess` (statistics)
+      `EstimatedProcess` (statistics)
       `etaSquared` (statistics)
+      `EventSeriesAccumulate` (statistics)
+      `EventSeriesLookup` (statistics)
+      `EventSeriesQ` (statistics)
       `ewma` (statistics)
+      `FARIMAProcess` (statistics)
+      `FindAstroEvent` (statistics)
+      `FindHiddenMarkovStates` (statistics)
+      `FindPointProcessParameters` (statistics)
+      `FindProcessParameters` (statistics)
       `fitDistribution` (statistics)
+      `FractionalBrownianMotionProcess` (statistics)
+      `FractionalGaussianNoiseProcess` (statistics)
+      `GARCHProcess` (statistics)
       `gaussianProcessRegression` (statistics)
+      `GeometricBrownianMotionProcess` (statistics)
+      `GibbsPointProcess` (statistics)
       `glassDelta` (statistics)
       `glm` (ml)
       `gmean` (statistics)
       `gpRegression` (statistics)
       `gstd` (statistics)
       `gzscore` (statistics)
+      `HardcorePointProcess` (statistics)
       `hedgesG` (statistics)
+      `HiddenMarkovProcess` (statistics)
       `histogram` (statistics)
       `hmean` (statistics)
+      `hmmdecode` (statistics)
+      `hmmestimate` (statistics)
+      `hmmgenerate` (statistics)
+      `hmmtrain` (statistics)
+      `hmmviterbi` (statistics)
+      `HolidayCalendar` (statistics)
+      `InhomogeneousPoissonPointProcess` (statistics)
+      `InhomogeneousPoissonProcess` (statistics)
       `iqr` (statistics)
+      `ItoProcess` (statistics)
       `jackknife` (statistics)
+      `KalmanFilter` (statistics)
       `kendalltau` (statistics)
       `kendallTau` (statistics)
       `kmeans` (ml)
@@ -4264,21 +4409,29 @@
       `logsumexp` (typed)
       `mad` (factories)
       `mahalanobis` (typed)
+      `MAProcess` (statistics)
+      `MarkovProcessProperties` (statistics)
+      `MaternPointProcess` (statistics)
       `max` (typed)
       `maxSelect` (typed)
       `mean` (typed)
       `meanCI` (typed)
       `median` (factories)
       `medianSelect` (typed)
+      `MergingFunction` (statistics)
       `min` (typed)
+      `MinimumTimeIncrement` (statistics)
       `minSelect` (typed)
       `mode` (factories)
       `moment` (statistics)
       `movingAverage` (statistics)
+      `MovingMap` (statistics)
       `mutualInformation` (statistics)
       `mvnPdf` (statistics)
       `mvnSample` (statistics)
+      `NeymanScottPointProcess` (statistics)
       `ols` (ml)
+      `OrnsteinUhlenbeckProcess` (statistics)
       `pacf` (statistics)
       `parallelStatCorr` (typed)
       `parallelStatCumsum` (typed)
@@ -4301,15 +4454,37 @@
       `parallelStatVariance` (typed)
       `partialCorrelation` (statistics)
       `pearsonr` (statistics)
+      `PenttinenPointProcess` (statistics)
+      `PivotToColumns` (statistics)
       `pmean` (statistics)
+      `PointProcessEstimator` (statistics)
+      `PointProcessFitTest` (statistics)
+      `PointProcessParameterAssumptions` (statistics)
+      `PointProcessParameterQ` (statistics)
+      `PoissonPointProcess` (statistics)
+      `PoissonProcess` (statistics)
+      `PowerSpectralDensity` (statistics)
+      `ProcessParameterAssumptions` (statistics)
+      `ProcessParameterQ` (statistics)
       `prod` (factories)
       `proportionCI` (typed)
       `ptp` (statistics)
       `quantileSeq` (factories)
+      `QueueingNetworkProcess` (statistics)
+      `QueueingProcess` (statistics)
+      `QueueProperties` (statistics)
       `quickSelect` (typed)
+      `RandomFunction` (statistics)
+      `RandomWalkProcess` (statistics)
       `rankBiserial` (statistics)
       `rankdata` (statistics)
+      `RegularlySampledQ` (statistics)
+      `RenameColumns` (statistics)
+      `RenewalProcess` (statistics)
+      `ResamplingMethod` (statistics)
       `ridge` (ml)
+      `SARIMAProcess` (statistics)
+      `SARMAProcess` (statistics)
       `sem` (statistics)
       `siegelSlopes` (statistics)
       `skewness` (statistics)
@@ -4318,8 +4493,19 @@
       `spearmanr` (statistics)
       `spectralClustering` (ml)
       `std` (typed)
+      `StratonovichProcess` (statistics)
+      `StraussHardcorePointProcess` (statistics)
+      `StraussPointProcess` (statistics)
       `sum` (typed)
+      `TelegraphProcess` (statistics)
       `theilSen` (statistics)
+      `ThomasPointProcess` (statistics)
+      `TimeObservationWindow` (statistics)
+      `TimeSeriesAggregate` (statistics)
+      `TimeSeriesEvents` (statistics)
+      `TimeSeriesInsert` (statistics)
+      `TimeSeriesInvertibility` (statistics)
+      `TransformedProcess` (statistics)
       `trimmedMean` (statistics)
       `tTestPower` (statistics)
       `variance` (typed)
@@ -4329,6 +4515,7 @@
       `weightedMedian` (statistics)
       `weightedQuantile` (statistics)
       `weightedVariance` (statistics)
+      `WienerProcess` (statistics)
       `zscore` (statistics)
 
       **Probability Distributions** (94):
