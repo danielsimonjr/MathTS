@@ -33,18 +33,31 @@ export {
   jarqueBera,
   kruskalWallis,
   wilcoxon,
+  signedRankTest,
   fisherExact,
   studentizedRangeCDF,
   studentizedRangeQuantile,
   tukeyHSD,
+  ttestIndFromStats,
+  skewtest,
+  kurtosistest,
+  pairedZTest,
+  brownForsytheTest,
 } from './inference/hypothesis-tests.js';
 export type {
   FTestResult,
   JarqueBeraResult,
   KruskalResult,
   WilcoxonResult,
+  WilcoxonZeroMethod,
+  WilcoxonMethod,
+  WilcoxonOptions,
   FisherExactResult,
+  FisherExactOptions,
   TukeyComparison,
+  TTestFromStatsOptions,
+  ShapeTestOptions,
+  PairedZTestOptions,
 } from './inference/hypothesis-tests.js';
 
 export { movingAverage, ewma, detrend, acf } from './regression/timeseries-basics.js';
@@ -224,3 +237,13 @@ export type {
   DescribeResult,
   HistogramResult,
 } from './descriptive-stats.js';
+
+export * from './inference/contingency-tables.js';
+export * from './inference/exact-and-count-tests.js';
+export * from './inference/nonparametric-location-scale.js';
+export * from './inference/edf-and-gof-tests.js';
+export * from './inference/resampling-and-meta.js';
+export * from './association/association-tests.js';
+export * from './regression/anova-models.js';
+export * from './regression/manova-and-canonical.js';
+export * from './regression/repeated-measures.js';

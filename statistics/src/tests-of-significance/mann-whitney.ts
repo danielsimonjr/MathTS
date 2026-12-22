@@ -6,53 +6,100 @@ import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import {
   type f64,
   type NoBootstrap,
+  type TestAlternative,
   HYPOTHESIS_THRESHOLD,
   MW_BOOTSTRAP_MAX_WORK,
   _shuffle,
   _bootstrapSummary,
   _bootstrapCount,
   _normalCDF,
+  _assertAllowedOptionKeys,
+  _assertAlternative,
+  _zPValue,
   type MannWhitneyResult,
   type BootstrapOptions,
   type MWBootstrapResult,
 } from './shared.js';
+
+/** Method for computing the Mann-Whitney U p-value. */
+export type MannWhitneyMethod = 'auto' | 'exact' | 'asymptotic';
+
+/**
+ * Options for `mannWhitneyTest`, extending bootstrap resampling options with
+ * SciPy `mannwhitneyu` controls (`alternative`, `method`, `useContinuity`).
+ */
+export interface MannWhitneyOptions extends BootstrapOptions {
+  /** Alternative hypothesis: `'two-sided'` (default), `'less'`, or `'greater'`. */
+  alternative?: TestAlternative;
+  /** P-value method: `'auto'` (default), `'exact'`, or `'asymptotic'`. */
+  method?: MannWhitneyMethod;
+  /** Apply 0.5 continuity correction in the asymptotic approximation (default `true`). */
+  useContinuity?: boolean;
+}
+
+const MW_ALLOWED_KEYS = new Set([
+  'bootstrap',
+  'bootstrapSeed',
+  'alternative',
+  'method',
+  'useContinuity',
+]);
 
 // =============================================================================
 // Mann-Whitney exact null distribution (Phase 4, Task 2b)
 // =============================================================================
 
 /**
- * Exact two-sided Mann-Whitney p-value for group sizes `n1`, `n2` and observed
- * `U = min(U1, U2)` (no ties). Matches `scipy.stats.mannwhitneyu(..., method='exact')`.
- *
- * The null distribution of U for sizes `m <= n` is the Gaussian binomial coefficient
- * `[m+n choose m]_q = prod_{i=1..m} (1 - q^(n+i)) / (1 - q^i)`, and the coefficient of `q^u`
- * counts the arrangements that give `U = u`. Only the coefficients `0..U` are needed, and each
- * step reads lower indices only, so the series is cut at `U` without error. Each step is a
- * multiplication by `1 - q^(n+i)` and a division by `1 - q^i`, in place. The cost is
- * `min(n1, n2) * (U + 1)`, so a sample of 5 against one of 100 needs about 1,250 steps.
- *
- * `U` is <= n1*n2/2 by construction (it is the min of the two complementary U statistics), so
- * `P(U1 <= U) <= 0.5 <= P(U1 >= U)` by the symmetry of the null distribution about n1*n2/2.
- * The two-sided p is therefore `2 * P(U1 <= U)`, capped at 1.
+ * Exact lower-tail CDF `P(U1 <= k)` of the Mann-Whitney U null distribution for group sizes
+ * `n1`, `n2` (no ties). Uses the Gaussian binomial series `[n1+n2 choose n1]_q` truncated at
+ * `min(k, n1*n2 - k - 1)` by symmetry so it allocates at most `floor(n1*n2/2) + 1` entries.
  */
-function _mwExactPValue(n1: number, n2: number, U: number): f64 {
+function _mwExactCdf(n1: number, n2: number, kRaw: number): f64 {
+  const maxU = n1 * n2;
+  const k = Math.floor(kRaw);
+  if (k < 0) return 0;
+  if (k >= maxU) return 1;
+  // Use symmetry P(U1 <= k) = 1 - P(U1 <= maxU - k - 1) when k > maxU / 2.
+  if (k > maxU / 2) {
+    return Math.max(0, Math.min(1, 1 - _mwExactCdf(n1, n2, maxU - k - 1)));
+  }
   const m = Math.min(n1, n2);
   const n = Math.max(n1, n2);
-  const K = Math.floor(U);
-  assertAllocSize('mannWhitneyTest', [K + 1]);
-  const c = new Float64Array(K + 1);
+  assertAllocSize('mannWhitneyTest', [k + 1]);
+  const c = new Float64Array(k + 1);
   c[0] = 1;
-  let total = 1; // C(n + m, m): the number of arrangements, built with the same loop
+  let total = 1;
   for (let i = 1; i <= m; i++) {
     const L = n + i;
-    for (let k = K; k >= L; k--) c[k] -= c[k - L];
-    for (let k = i; k <= K; k++) c[k] += c[k - i];
+    for (let j = k; j >= L; j--) c[j] -= c[j - L];
+    for (let j = i; j <= k; j++) c[j] += c[j - i];
     total = (total * L) / i;
   }
   let cumLe = 0;
-  for (let k = 0; k <= K; k++) cumLe += c[k];
-  return Math.min(1, (2 * cumLe) / total);
+  for (let j = 0; j <= k; j++) cumLe += c[j];
+  return Math.max(0, Math.min(1, cumLe / total));
+}
+
+/**
+ * Exact Mann-Whitney p-value matching `scipy.stats.mannwhitneyu(..., method='exact')`
+ * for all three alternatives (`'two-sided'`, `'less'`, `'greater'`).
+ */
+function _mwExactPValue(
+  n1: number,
+  n2: number,
+  u1: number,
+  u2: number,
+  alternative: TestAlternative
+): f64 {
+  // SciPy uses sf(U) where U = U1 ('greater'), U2 ('less'), max(U1, U2) ('two-sided'),
+  // and by symmetry sf(u) = P(U1 >= u) = P(U1 <= n1*n2 - u) = cdf(n1*n2 - u).
+  if (alternative === 'greater') {
+    return _mwExactCdf(n1, n2, Math.floor(u2));
+  }
+  if (alternative === 'less') {
+    return _mwExactCdf(n1, n2, Math.floor(u1));
+  }
+  return Math.min(1, 2 * _mwExactCdf(n1, n2, Math.floor(Math.min(u1, u2))));
 }
 
 // =============================================================================
@@ -63,11 +110,11 @@ function _mwExactPValue(n1: number, n2: number, U: number): f64 {
  * Mann-Whitney U test (Wilcoxon rank-sum test).
  *
  * Non-parametric test for whether two independent samples are drawn
- * from the same distribution. The two-sided p-value matches
- * `scipy.stats.mannwhitneyu(x, y)` with its defaults (`method='auto'`,
- * `use_continuity=True`): the exact null distribution when there are no ties and a
- * sample has at most 8 values, otherwise the normal approximation with the tie correction
- * of the standard deviation and the continuity correction. `uStatistic` is `min(U1, U2)`.
+ * from the same distribution. Matches `scipy.stats.mannwhitneyu(x, y)` with
+ * support for `alternative` (`'two-sided'`, `'less'`, `'greater'`), `method`
+ * (`'auto'`, `'exact'`, `'asymptotic'`), and `useContinuity` (default `true`).
+ * For the default `'two-sided'` alternative, `uStatistic` is `min(U1, U2)`
+ * (preserving backwards compatibility); for one-sided alternatives, `uStatistic` is `U1`.
  *
  * Worker dispatch (Slice 3.10): When the combined sample has ≥ 4096 elements,
  * the sort stays on the main thread but the rank-sum for group 1 is computed
@@ -75,29 +122,53 @@ function _mwExactPValue(n1: number, n2: number, U: number): f64 {
  *
  * @param sample1 - First sample
  * @param sample2 - Second sample
- * @param opts    - Optional bootstrap settings
+ * @param opts    - Optional test and bootstrap settings
  * @returns Mann-Whitney test result
  *
  * @example
  * mannWhitneyTest([1, 2, 3], [4, 5, 6])
+ * mannWhitneyTest([1, 2, 3], [4, 5, 6], { alternative: 'less', method: 'exact' })
  * mannWhitneyTest(s1, s2, { bootstrap: 200, bootstrapSeed: 7 })
  */
 export async function mannWhitneyTest(
   sample1: f64[],
   sample2: f64[],
-  opts?: NoBootstrap
+  opts?: MannWhitneyOptions & NoBootstrap
 ): Promise<MannWhitneyResult>;
 export async function mannWhitneyTest(
   sample1: f64[],
   sample2: f64[],
-  opts?: BootstrapOptions
+  opts?: MannWhitneyOptions
 ): Promise<MannWhitneyResult | MWBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
 export async function mannWhitneyTest(
   sample1: f64[],
   sample2: f64[],
-  opts?: BootstrapOptions
+  opts?: MannWhitneyOptions
 ): Promise<MannWhitneyResult | MWBootstrapResult> {
+  _assertAllowedOptionKeys('mannWhitneyTest', opts, MW_ALLOWED_KEYS);
+  const alternative = _assertAlternative('mannWhitneyTest', opts?.alternative);
+  const methodRaw: unknown = opts?.method;
+  let method: MannWhitneyMethod = 'auto';
+  if (methodRaw !== undefined) {
+    if (methodRaw !== 'auto' && methodRaw !== 'exact' && methodRaw !== 'asymptotic') {
+      throw new TypeError(
+        `mannWhitneyTest: method must be 'auto', 'exact', or 'asymptotic' (got ${JSON.stringify(methodRaw)})`
+      );
+    }
+    method = methodRaw;
+  }
+  const useContinuityRaw: unknown = opts?.useContinuity;
+  let useContinuity = true;
+  if (useContinuityRaw !== undefined) {
+    if (typeof useContinuityRaw !== 'boolean') {
+      throw new TypeError(
+        `mannWhitneyTest: useContinuity must be a boolean (got ${typeof useContinuityRaw})`
+      );
+    }
+    useContinuity = useContinuityRaw;
+  }
+
   const B = _bootstrapCount('mannWhitneyTest', opts);
   sample1 = numberVector('mannWhitneyTest', sample1);
   sample2 = numberVector('mannWhitneyTest', sample2);
@@ -128,7 +199,6 @@ export async function mannWhitneyTest(
   for (const v of sample2) combined.push({ value: v, group: 2 });
 
   if (nTotal >= WASM_SORT_THRESHOLD) {
-    // Use WASM argsort on the value vector, then reorder.
     const vals = new Float64Array(nTotal);
     for (let k = 0; k < nTotal; k++) vals[k] = combined[k].value;
     const idx = acceleration.argsort(vals);
@@ -167,7 +237,6 @@ export async function mannWhitneyTest(
     const dotResult = await computePool.dot(ranksArr, indicator);
     R1 = dotResult.result;
   } else {
-    // --- Sequential fallback -------------------------------------------------
     R1 = 0;
     for (let k = 0; k < nTotal; k++) {
       if (combined[k].group === 1) R1 += ranksArr[k];
@@ -176,22 +245,31 @@ export async function mannWhitneyTest(
 
   const U1 = R1 - (n1 * (n1 + 1)) / 2;
   const U2 = n1 * n2 - U1;
-  const U = Math.min(U1, U2);
+  const U = alternative === 'two-sided' ? Math.min(U1, U2) : U1;
 
-  // p-value, with the method choice of `scipy.stats.mannwhitneyu(method='auto')`: the exact
-  // null distribution when there are no ties and a sample has at most 8 values, otherwise the
-  // normal approximation with the tie correction of sigma and the continuity correction.
+  const useExact = method === 'exact' || (method === 'auto' && !hasTies && Math.min(n1, n2) <= 8);
+
   let pValue: f64;
-  if (!hasTies && Math.min(n1, n2) <= 8) {
-    pValue = _mwExactPValue(n1, n2, U);
+  if (useExact) {
+    pValue = _mwExactPValue(n1, n2, U1, U2, alternative);
   } else {
     const sigma = Math.sqrt(((n1 * n2) / 12) * (nTotal + 1 - tieSum / (nTotal * (nTotal - 1))));
     // Every value tied gives sigma = 0 and no evidence against the null.
     if (!(sigma > 0)) {
       pValue = 1;
     } else {
-      const z = ((n1 * n2) / 2 - U - 0.5) / sigma;
-      pValue = Math.min(1, 2 * _normalCDF(-z)); // two-tailed
+      const mu = (n1 * n2) / 2;
+      const c = useContinuity ? 0.5 : 0;
+      if (alternative === 'two-sided') {
+        const z = (mu - Math.min(U1, U2) - c) / sigma;
+        pValue = Math.min(1, 2 * _normalCDF(-z));
+      } else if (alternative === 'greater') {
+        const z = (U1 - mu - c) / sigma;
+        pValue = _zPValue(z, 'greater');
+      } else {
+        const z = (U1 - mu + c) / sigma;
+        pValue = _zPValue(z, 'less');
+      }
     }
   }
 
@@ -205,12 +283,6 @@ export async function mannWhitneyTest(
 
   const rng = opts?.bootstrapSeed !== undefined ? _makeMulberry32(opts.bootstrapSeed) : Math.random;
 
-  /**
-   * Mann-Whitney U for one permutation. the pooled values are already sorted and
-   * `ranksArr` holds the tie-averaged rank of each pooled position, so shuffling
-   * a copy of the ranks (same rng draws as shuffling the values) and summing the
-   * first `n1` gives group 1's rank sum in O(n) with no re-sort.
-   */
   const rankPerm = new Float64Array(nTotal);
   function _mwUFromPermutation(): f64 {
     rankPerm.set(ranksArr);
@@ -219,7 +291,7 @@ export async function mannWhitneyTest(
     for (let k = 0; k < n1; k++) r1 += rankPerm[k];
     const u1 = r1 - (n1 * (n1 + 1)) / 2;
     const u2 = n1 * n2 - u1;
-    return Math.min(u1, u2);
+    return alternative === 'two-sided' ? Math.min(u1, u2) : u1;
   }
 
   const bootstrapStats = new Float64Array(B);
@@ -227,11 +299,15 @@ export async function mannWhitneyTest(
     bootstrapStats[idx] = _mwUFromPermutation();
   }
 
-  let countGe = 0;
+  let countExtreme = 0;
   for (let i2 = 0; i2 < B; i2++) {
-    if (bootstrapStats[i2] >= U) countGe++;
+    if (alternative === 'less') {
+      if (bootstrapStats[i2] <= U) countExtreme++;
+    } else {
+      if (bootstrapStats[i2] >= U) countExtreme++;
+    }
   }
-  const pValueEmpirical = countGe / B;
+  const pValueEmpirical = countExtreme / B;
   const { bootstrapMean, bootstrapStd } = _bootstrapSummary(bootstrapStats);
 
   return {

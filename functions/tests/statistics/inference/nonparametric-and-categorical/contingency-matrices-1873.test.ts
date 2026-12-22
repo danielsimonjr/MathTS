@@ -30,12 +30,13 @@ it('computes the two-sided Fisher probability and checks the table shape', () =>
       ])
     ).pValue
   ).toBeCloseTo(0.00275945618522, 12);
-  expect(() =>
+  expect(
     m.fisherExact(
       m.matrix([
         [1, 2, 3],
         [4, 5, 6],
       ])
-    )
-  ).toThrow(/2x2/);
+    ).pValue
+  ).toBeCloseTo(1, 12);
+  expect(() => m.fisherExact(m.matrix([[1, 2, 3]]))).toThrow(RangeError);
 });

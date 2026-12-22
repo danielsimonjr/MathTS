@@ -11,14 +11,18 @@ import { matrixVector } from '@danielsimonjr/mathts-geometry/internal';
 import {
   MAX_BINOMIAL_TEST_N,
   type f64,
+  type TestAlternative,
   _mean,
   _variance,
   _tPValue,
+  _assertAllowedOptionKeys,
+  _assertAlternative,
+  _zPValue,
   type TTestResult,
 } from './shared.js';
 
 // =============================================================================
-// Wave 4 — paired t-test, proportion z-test, binomial test
+// Wave 4 — paired t-test, proportion z-test, binomial test, paired z-test
 // =============================================================================
 
 /**
@@ -54,6 +58,64 @@ function pairedTTestValue(first: ScientificVector, second: ScientificVector): TT
   const df = n - 1;
   const t = dBar / (sd / Math.sqrt(n));
   return { statistic: t, pValue: _tPValue(t, df), degreesOfFreedom: df };
+}
+
+/** Options for {@link pairedZTest}. */
+export interface PairedZTestOptions {
+  /** Hypothesized mean of paired differences (default `0`). */
+  mu0?: number;
+  /** Alternative hypothesis: `'two-sided'` (default), `'less'`, or `'greater'`. */
+  alternative?: TestAlternative;
+}
+
+const PAIRED_Z_ALLOWED_KEYS = new Set(['mu0', 'alternative']);
+
+/**
+ * Paired Z-test for dependent samples with known population standard deviation `sigma`
+ * of the paired differences `d_i = x_i - y_i` (Mathematica `PairedZTest`).
+ *
+ * Computes `z = (mean(x - y) - mu0) / (sigma / sqrt(n))` and exact normal tail p-value.
+ *
+ * @param sample1 - First paired sample
+ * @param sample2 - Second paired sample (same length as `sample1`)
+ * @param sigma   - Known positive population standard deviation of paired differences
+ * @param opts    - Optional `{ mu0?: number; alternative?: 'two-sided' | 'less' | 'greater' }`
+ * @returns `{ statistic, pValue }`
+ */
+export function pairedZTest(
+  sample1: ScientificVector | Float64Array,
+  sample2: ScientificVector | Float64Array,
+  sigma: number,
+  opts?: PairedZTestOptions
+): ProportionZResult {
+  _assertAllowedOptionKeys('pairedZTest', opts, PAIRED_Z_ALLOWED_KEYS);
+  const alternative = _assertAlternative('pairedZTest', opts?.alternative);
+  const mu0Raw: unknown = opts?.mu0;
+  let mu0 = 0;
+  if (mu0Raw !== undefined) {
+    if (typeof mu0Raw !== 'number' || !Number.isFinite(mu0Raw)) {
+      throw new TypeError('pairedZTest: mu0 must be a finite number');
+    }
+    mu0 = mu0Raw;
+  }
+  if (typeof sigma !== 'number') {
+    throw new TypeError('pairedZTest: sigma must be a number');
+  }
+  if (Number.isNaN(sigma)) return { statistic: NaN, pValue: NaN };
+  if (!(sigma > 0 && Number.isFinite(sigma))) {
+    throw new RangeError('pairedZTest: sigma must be a positive finite number');
+  }
+  const a = numberVector('pairedZTest', sample1);
+  const b = numberVector('pairedZTest', sample2);
+  const n = a.length;
+  if (n < 1 || b.length !== n) {
+    throw new RangeError('pairedZTest: samples must be non-empty and of equal length');
+  }
+  let sumD = 0;
+  for (let i = 0; i < n; i++) sumD += a[i] - b[i];
+  const dBar = sumD / n;
+  const z = (dBar - mu0) / (sigma / Math.sqrt(n));
+  return { statistic: z, pValue: _zPValue(z, alternative) };
 }
 
 /** z-test result (statistic + two-tailed p-value). */
@@ -112,19 +174,38 @@ function _binomPmf(k: number, n: number, p: f64): f64 {
   return Math.exp(logC + k * Math.log(p) + (n - k) * Math.log(1 - p));
 }
 
+/** Options for {@link binomialTest}. */
+export interface BinomialTestOptions {
+  /** Alternative hypothesis: `'two-sided'` (default), `'less'`, or `'greater'`. */
+  alternative?: TestAlternative;
+}
+
+const BINOMIAL_TEST_ALLOWED_KEYS = new Set(['alternative']);
+
 /**
  * Exact binomial test — is the observed success count consistent with success
- * probability `p`? The two-tailed p-value is the total probability of all
- * outcomes no more likely than the observed one (scipy's method-of-small-p).
+ * probability `p`? Supports `'two-sided'` (default, scipy's method-of-small-p),
+ * `'less'` (`P(X <= successes)`), and `'greater'` (`P(X >= successes)`).
  * Pinned to `scipy.stats.binomtest`.
  *
- * @example binomialTest(8, 20, 0.5) // { pValue: 0.5034446716 }
+ * @example binomialTest(8, 20, 0.5) // { statistic: 0.4, pValue: 0.5034446716 }
+ * @example binomialTest(4, 6, 0.5, { alternative: 'greater' }) // { statistic: 0.6667, pValue: 0.34375 }
  */
 export function binomialTest(
   successes: number,
   n: number,
-  p: f64 = 0.5
+  p: f64 = 0.5,
+  optsOrAlt?: BinomialTestOptions | TestAlternative
 ): { statistic: f64; pValue: f64 } {
+  let alternative: TestAlternative = 'two-sided';
+  if (optsOrAlt !== undefined) {
+    if (typeof optsOrAlt === 'string') {
+      alternative = _assertAlternative('binomialTest', optsOrAlt);
+    } else {
+      _assertAllowedOptionKeys('binomialTest', optsOrAlt, BINOMIAL_TEST_ALLOWED_KEYS);
+      alternative = _assertAlternative('binomialTest', optsOrAlt.alternative);
+    }
+  }
   if (!Number.isInteger(successes) || !Number.isInteger(n) || successes < 0 || successes > n) {
     throw new Error('binomialTest: successes must be an integer in [0, n]');
   }
@@ -133,13 +214,6 @@ export function binomialTest(
   assertLoopOrder('binomialTest', 'n', n, MAX_BINOMIAL_TEST_N);
   const dObs = _binomPmf(successes, n, p);
   const rel = 1 + 1e-7;
-  // Each log-gamma pmf term carries a rounding error, so the n + 1 terms do
-  // not sum to exactly 1 (the sum is 0.9999999999998926 at n = 1000). Divide
-  // the included mass by the computed total: the common error cancels, and
-  // when every outcome is included the two sums are the same float, so p = 1.
-  // Every k with |k - n p| > sqrt(375 n) has pmf <= exp(-2 (k - n p)^2 / n) < e^-750
-  // (Hoeffding), which the log-gamma pmf rounds to exactly 0. The loop skips those terms,
-  // so the sums do not change.
   const half = Math.sqrt(375 * n) + 1;
   const centre = n * p;
   const lo = Math.max(0, Math.floor(centre - half));
@@ -149,7 +223,13 @@ export function binomialTest(
   for (let k = lo; k <= hi; k++) {
     const pk = _binomPmf(k, n, p);
     total += pk;
-    if (pk <= dObs * rel) included += pk;
+    if (alternative === 'two-sided') {
+      if (pk <= dObs * rel) included += pk;
+    } else if (alternative === 'less') {
+      if (k <= successes) included += pk;
+    } else {
+      if (k >= successes) included += pk;
+    }
   }
-  return { statistic: successes / n, pValue: included / total };
+  return { statistic: successes / n, pValue: Math.min(1, included / total) };
 }
