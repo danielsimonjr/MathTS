@@ -307,7 +307,7 @@ function chebyshevUScalar(n: f64, x: f64): f64 {
 
 /** Generalized Laguerre polynomial L_n^(alpha)(x). */
 function laguerreLGeneralizedScalar(n: f64, alpha: f64, x: f64): f64 {
-  if (!Number.isFinite(n) || !Number.isFinite(alpha) || n < 0) return NaN;
+  if (!Number.isFinite(n) || !Number.isFinite(alpha) || Number.isNaN(x) || n < 0) return NaN;
   if (!Number.isInteger(n)) {
     throw new RangeError(`laguerreL: degree n must be a non-negative integer, got ${n}`);
   }
@@ -389,13 +389,13 @@ function legendrePAssociatedScalar(n: f64, m: f64, x: f64): f64 {
 
 /** Bernstein basis polynomial B_{k,n}(x) = C(n, k) * x^k * (1 - x)^(n - k). */
 function bernsteinBasisScalar(n: f64, k: f64, x: f64): f64 {
+  if (!Number.isFinite(n) || !Number.isFinite(k) || Number.isNaN(x)) return NaN;
   if (!Number.isInteger(n) || n < 0) {
     throw new RangeError(`bernstein: degree n must be a non-negative integer, got ${n}`);
   }
   if (!Number.isInteger(k)) {
     throw new RangeError(`bernstein: index k must be an integer, got ${k}`);
   }
-  if (Number.isNaN(x)) return NaN;
   if (k < 0 || k > n) return 0;
   const coeff = Number(orthopolyBinomialBigInt(n, k));
   const xPow = k === 0 ? 1 : Math.pow(x, k);

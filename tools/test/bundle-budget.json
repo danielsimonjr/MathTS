@@ -18,10 +18,10 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1769472,
-    "functions/dist/subpath-evaluate.js": 1212416,
+    "functions/dist/index.js": 3211264,
+    "functions/dist/subpath-evaluate.js": 1769472,
     "functions/dist/dot.js": 256,
-    "functions/dist/factories/internal.js": 581632,
+    "functions/dist/factories/internal.js": 737280,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
     "functions/package.json": 4096,
@@ -125,7 +125,7 @@
       "treeShake": true
     },
     "functions/dist/index.js": {
-      "export": "ArgumentsError",
+      "export": "Annuity",
       "treeShake": true
     },
     "functions/dist/subpath-evaluate.js": {
@@ -270,37 +270,37 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1966080
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1966080
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1998848
     },
     {
       "label": "expression evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-expression';",
       "platform": "node",
-      "maxBytes": 335872
+      "maxBytes": 327680
     },
     {
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2883584
+      "maxBytes": 3670016
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2883584
+      "maxBytes": 3670016
     }
   ]
 }
