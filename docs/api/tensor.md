@@ -1,8 +1,11 @@
 # @danielsimonjr/mathts-tensor API Reference
 
-Rank-N, row-major `Float64Array`-backed dense tensors with einsum/broadcasting,
-decompositions routed through `matrix`, and an ITensor-inspired named-index
-labelling system for tensor-network-style contraction.
+Rank-N, row-major dense tensors supporting 14 NumPy 2.5.5-aligned dtypes
+(`'float64'` default, `'float32'`, `'float16'`, `'int8'`–`'int64'`,
+`'uint8'`–`'uint64'`, `'bool'`, `'complex64'`, `'complex128'`) with
+einsum/broadcasting, decompositions routed through `matrix`, and an
+ITensor-inspired named-index labelling system for tensor-network-style
+contraction.
 
 ## Installation
 
@@ -19,7 +22,16 @@ initialized and gated). Tensor decompositions call the JS `svd` / `eig` / `qr` /
 `tensorEigWasm` are async JS delegates.
 
 ```typescript
-import { Tensor, Index, idx } from '@danielsimonjr/mathts-tensor';
+import {
+  Tensor,
+  Index,
+  idx,
+  float32,
+  int32,
+  finfo,
+  iinfo,
+  eps,
+} from '@danielsimonjr/mathts-tensor';
 ```
 
 ## Classes
@@ -35,51 +47,72 @@ import { Tensor } from '@danielsimonjr/mathts-tensor';
 #### Constructor
 
 ```typescript
-new Tensor(shape: number[], data: Float64Array | Float32Array, axisLabels?: Index[], storage?: TensorStorage)
+new Tensor(shape: ReadonlyArray<number>, data: TensorTypedArray, axisLabels?: ReadonlyArray<Index>, storage?: TensorStorage)
 ```
+
+When `storage.dtype` is omitted, `Float64Array` is stored by reference,
+`Float32Array` is copied and widened to `float64`, and other array types throw
+`TypeError`. Passing `storage.dtype` stores the matching native TypedArray
+directly (`rawBuffer`).
 
 #### Properties
 
-| Property     | Type                    | Description                                                 |
-| ------------ | ----------------------- | ----------------------------------------------------------- |
-| `shape`      | `ReadonlyArray<number>` | Tensor shape                                                |
-| `data`       | `Float64Array`          | Logical row-major values (a copy for a non-contiguous view) |
-| `buffer`     | `Float64Array`          | Raw backing storage (shared with the parent for a view)     |
-| `offset`     | `number`                | Element offset of index `[0,…,0]` in `buffer`               |
-| `strides`    | `number[]`              | Per-axis strides in elements                                |
-| `dtype`      | `'float64'`             | Always `'float64'`                                          |
-| `axisLabels` | `ReadonlyArray<Index>?` | Optional named-index labels per axis                        |
+| Property     | Type                    | Description                                                                               |
+| ------------ | ----------------------- | ----------------------------------------------------------------------------------------- |
+| `shape`      | `ReadonlyArray<number>` | Tensor shape                                                                              |
+| `ndim`       | `number`                | Number of dimensions (`shape.length`)                                                     |
+| `size`       | `number`                | Total number of logical elements (`Tensor.sizeOf(shape)`)                                 |
+| `dtype`      | `TensorDtype`           | Canonical dtype tag (default `'float64'`)                                                 |
+| `itemsize`   | `number`                | Bytes per logical element (`1`, `2`, `4`, `8`, or `16`)                                   |
+| `nbytes`     | `number`                | Total byte size of logical elements (`size * itemsize`)                                   |
+| `data`       | `Float64Array`          | Logical row-major float64 values (throws `TypeError` for complex dtypes)                  |
+| `buffer`     | `Float64Array`          | Backing `Float64Array` (zero-copy for `'float64'`; throws `TypeError` for complex dtypes) |
+| `rawBuffer`  | `TensorTypedArray`      | Raw native TypedArray backing storage (shared with parent for views)                      |
+| `rawData`    | `TensorTypedArray`      | Contiguous native TypedArray of logical elements                                          |
+| `offset`     | `number`                | Element offset of index `[0,…,0]` in `rawBuffer`                                          |
+| `strides`    | `number[]`              | Per-axis strides in logical elements                                                      |
+| `axisLabels` | `ReadonlyArray<Index>?` | Optional named-index labels per axis                                                      |
 
 #### Static Methods
 
-| Method                     | Signature                                             | Description                                                       |
-| -------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
-| `sizeOf`                   | `(shape: number[]) => number`                         | Total element count                                               |
-| `rowMajorStrides`          | `(shape: number[]) => number[]`                       | Strides for a row-major layout                                    |
-| `fromNested`               | `(data: NestedArray, shape?: number[]) => Tensor`     | Build from nested arrays; shape inferred when omitted             |
-| `identity`                 | `(n: number) => Tensor`                               | Rank-2 identity                                                   |
-| `zeros` / `ones` / `empty` | `(...shape: number[]) => Tensor`                      | Filled tensors (`empty` is zero-filled); throws with no dimension |
-| `full`                     | `(shape: number[], value: number) => Tensor`          | Constant-filled tensor                                            |
-| `arange`                   | `(start: number, stop?: number, step = 1) => Tensor`  | NumPy half-open range (rank 1); zero step throws                  |
-| `fromDenseMatrix`          | `(m: DenseMatrix) => Tensor`                          | Rank-2 bridge from `matrix`                                       |
-| `broadcastShape`           | `(a: number[], b: number[]) => number[]`              | NumPy right-align broadcast rules                                 |
-| `einsum`                   | `(spec: EinsumSpec, ...operands: Tensor[]) => Tensor` | Einstein summation                                                |
+| Method                     | Signature                                                                   | Description                                                               |
+| -------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `sizeOf`                   | `(shape: ReadonlyArray<number>) => number`                                  | Total element count                                                       |
+| `rowMajorStrides`          | `(shape: ReadonlyArray<number>) => number[]`                                | Strides for a row-major layout                                            |
+| `fromArray`                | `(input, options?: TensorDtypeInput \| TensorFromArrayOptions) => Tensor`   | Build from nested arrays, TypedArrays, scalars, or Tensors (infers dtype) |
+| `fromNested`               | `(data: NestedArray, shape?: ReadonlyArray<number>, dtype?) => Tensor`      | Build from nested number arrays; shape inferred when omitted              |
+| `identity`                 | `(n: number, dtype?: TensorDtypeInput) => Tensor`                           | Rank-2 identity                                                           |
+| `eye`                      | `(n: number, m?: number, k = 0, dtype?: TensorDtypeInput) => Tensor`        | NumPy `eye` with diagonal offset `k` and optional `dtype`                 |
+| `zeros` / `ones` / `empty` | `(...shape) \| (shape, dtype?) \| (...shape, { dtype? }) => Tensor`         | Filled tensors (`empty` is zero-filled); throws with no dimension         |
+| `full`                     | `(shape: ReadonlyArray<number>, value, dtype?: TensorDtypeInput) => Tensor` | Constant-filled tensor                                                    |
+| `arange`                   | `(start, stop?, step = 1, dtype?) => Tensor`                                | NumPy half-open range (rank 1); zero step throws                          |
+| `linspace`                 | `(start, stop, num = 50, dtype?: TensorDtypeInput) => Tensor`               | NumPy evenly spaced closed-interval vector                                |
+| `fromDenseMatrix`          | `(m: DenseMatrix) => Tensor`                                                | Rank-2 bridge from `matrix`                                               |
+| `broadcastShape`           | `(a: number[], b: number[]) => number[]`                                    | NumPy right-align broadcast rules                                         |
+| `einsum`                   | `(spec: EinsumSpec, ...operands: Tensor[]) => Tensor`                       | Einstein summation                                                        |
 
-#### Conversion
+#### Conversion & Element Access
 
-| Method          | Signature           | Description                               |
-| --------------- | ------------------- | ----------------------------------------- |
-| `toNested`      | `() => NestedArray` | Convert to nested arrays                  |
-| `toDenseMatrix` | `() => DenseMatrix` | Rank-2 → DenseMatrix (throws if rank ≠ 2) |
+| Method          | Signature                                         | Description                                                                     |
+| --------------- | ------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `astype`        | `(dtype: TensorDtypeInput) => Tensor`             | Copy cast to target dtype (NumPy wrap/truncation semantics)                     |
+| `toArray`       | `() => NestedTensorValue`                         | Nested JS array preserving native `boolean` / `bigint` / `Complex` / `number`   |
+| `toTypedArray`  | `() => TensorTypedArray`                          | Fresh contiguous native TypedArray copy                                         |
+| `toNested`      | `() => NestedArray`                               | Convert to nested number arrays                                                 |
+| `toDenseMatrix` | `() => DenseMatrix`                               | Rank-2 → DenseMatrix (throws if rank ≠ 2)                                       |
+| `get`           | `(...indices: number[]) => TensorScalarValue`     | Read element at coordinates (supports negative indices)                         |
+| `set`           | `(indices: ReadonlyArray<number>, value) => void` | Write element at coordinates with dtype coercion                                |
+| `item`          | `() => TensorScalarValue`                         | Extract single scalar from size-1 tensor                                        |
+| `real` / `imag` | `() => Tensor`                                    | Real / imaginary components (`complex64` → `float32`, `complex128` → `float64`) |
 
 #### Arithmetic & Reductions
 
 | Method    | Signature                                  | Description                                                  |
 | --------- | ------------------------------------------ | ------------------------------------------------------------ |
-| `add`     | `(other: Tensor \| number) => Tensor`      | Element-wise addition (broadcasting)                         |
-| `sub`     | `(other: Tensor \| number) => Tensor`      | Element-wise subtraction                                     |
-| `mul`     | `(other: Tensor \| number) => Tensor`      | Element-wise multiplication                                  |
-| `div`     | `(other: Tensor \| number) => Tensor`      | Element-wise division (broadcasting, IEEE-754)               |
+| `add`     | `(other: Tensor \| number) => Tensor`      | Element-wise addition (broadcasting + NumPy dtype promotion) |
+| `sub`     | `(other: Tensor \| number) => Tensor`      | Element-wise subtraction (broadcasting + dtype promotion)    |
+| `mul`     | `(other: Tensor \| number) => Tensor`      | Element-wise multiplication (broadcasting + dtype promotion) |
+| `div`     | `(other: Tensor \| number) => Tensor`      | Element-wise true division (integer ÷ integer → `float64`)   |
 | `neg`     | `() => Tensor`                             | Element-wise negation                                        |
 | `map`     | `(f: (x, index) => number) => Tensor`      | Apply `f` to every element                                   |
 | `scale`   | `(k: number) => Tensor`                    | Scalar multiplication                                        |
@@ -184,10 +217,53 @@ reshaped back.
 | `roll`         | `(t, shifts, axes?) => Tensor`                 | Cyclic shift                                                                                   |
 | `flip`         | `(t, axes) => Tensor`                          | Reverse along axes                                                                             |
 
+## Dtypes, Promotion & Machine Limits
+
+Callable dtype constructors (which also act as `TensorDtypeInput` descriptors):
+
+- **Boolean:** `bool` (`'bool'`, `Uint8Array`, 1 byte)
+- **Signed integers:** `int8`, `int16`, `int32`, `int64` (`BigInt64Array`), `intp` (platform 64-bit → `'int64'`)
+- **Unsigned integers:** `uint8`, `uint16`, `uint32`, `uint64` (`BigUint64Array`), `uintp` (platform 64-bit → `'uint64'`)
+- **Floating point:** `float16` (IEEE-754 binary16 stored in `Uint16Array`), `float32` / `single`, `float64` / `double`, `longdouble` (mapped to IEEE-754 binary64 `'float64'`)
+- **Complex:** `complex64` (interleaved `Float32Array`), `complex128` (interleaved `Float64Array`), `clongdouble` (mapped to `'complex128'`)
+
+| Function       | Signature                                                                   | Description                                                                                     |
+| -------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `promoteTypes` | `(a: TensorDtypeInput, b: TensorDtypeInput) => TensorDtype`                 | NumPy 2.5.5 `promote_types`                                                                     |
+| `resultType`   | `(...inputs: ResultTypeInput[]) => TensorDtype`                             | NumPy 2.5.5 `result_type` over dtypes, Tensors, TypedArrays, and scalars                        |
+| `canCast`      | `(from, to, casting?: CastingRule) => boolean`                              | NumPy 2.5.5 `can_cast` (`'no' \| 'equiv' \| 'safe' \| 'same_kind' \| 'unsafe'`)                 |
+| `commonType`   | `(...inputs) => TensorDtype`                                                | NumPy 2.5.5 `common_type` (floating/complex common type; rejects `'bool'`)                      |
+| `finfo`        | `(dtype: TensorDtypeInput \| Tensor) => FloatInfo`                          | NumPy 2.5.5 floating-point machine limits (`bits`, `eps`, `epsneg`, `max`, `min`, `tiny`, …)    |
+| `iinfo`        | `(dtype: TensorDtypeInput \| Tensor) => IntInfo`                            | NumPy 2.5.5 integer machine limits (`number` for ≤32-bit, `bigint` for 64-bit)                  |
+| `eps`          | `(x?: number \| Complex \| TensorDtypeInput \| Tensor) => number \| Tensor` | MATLAB bit-level floating-point spacing (`2^-52` default; elementwise on float/complex Tensors) |
+| `realmax`      | `(dtype?: TensorDtypeInput \| Tensor) => number`                            | Largest finite float (`1.7976931348623157e+308` default)                                        |
+| `realmin`      | `(dtype?: TensorDtypeInput \| Tensor) => number`                            | Smallest positive normal float (`2.2250738585072014e-308` default)                              |
+| `flintmax`     | `(dtype?: TensorDtypeInput \| Tensor) => number`                            | Largest consecutive integer in float (`2^53` default, `2^24` single, `2^11` float16)            |
+| `intmax`       | `(dtype?: TensorDtypeInput \| Tensor) => number \| bigint`                  | Largest integer value (default `'int32'`: `2147483647`)                                         |
+| `intmin`       | `(dtype?: TensorDtypeInput \| Tensor) => number \| bigint`                  | Smallest integer value (default `'int32'`: `-2147483648`)                                       |
+| `cast`         | `(x, newType \| 'like', protoOrOpts?, opts?) => Tensor`                     | MATLAB `cast` (`{ saturate: true }` for saturating rounding/clamping)                           |
+| `typecast`     | `(x, targetDtype: TensorDtypeInput) => Tensor`                              | Little-endian raw byte reinterpretation without altering bits                                   |
+| `idivide`      | `(a, b, opt?: 'fix' \| 'floor' \| 'ceil' \| 'round') => Tensor`             | MATLAB saturating integer division with exact 64-bit bigint support                             |
+| `isinf`        | `(x) => boolean \| Tensor \| NestedBooleanArray`                            | Elementwise `±Infinity` test (returns `'bool'` `Tensor` for `Tensor` input)                     |
+| `allfinite`    | `(x) => boolean`                                                            | True iff every element is finite (`true` for empty and integer/bool inputs)                     |
+| `anynan`       | `(x) => boolean`                                                            | True iff any element is `NaN` (`false` for empty and integer/bool inputs)                       |
+| `isfloat`      | `(x: unknown) => boolean`                                                   | MATLAB floating-point class predicate                                                           |
+| `isinteger`    | `(x: unknown) => boolean`                                                   | MATLAB integer class predicate (`false` for plain JS `number`, `true` for int Tensors/`bigint`) |
+| `isreal`       | `(x: unknown) => boolean`                                                   | MATLAB real-storage predicate (`false` for `complex64`/`complex128` Tensors)                    |
+| `isscalar`     | `(x: unknown) => boolean`                                                   | NumPy 2.5.5 `isscalar` (`false` for rank-0 `Tensor`)                                            |
+| `shape`        | `(x: unknown) => number[]`                                                  | NumPy `shape` for Tensors, matrices, TypedArrays, nested arrays, and scalars (`[]`)             |
+| `ndim`         | `(x: unknown) => number`                                                    | NumPy `ndim` (`shape(x).length`)                                                                |
+
 ## Types
 
-`EinsumSpec`, `IndexOpts`, `NestedArray` (= core's `NestedArray<number>`), plus
-one options/result interface pair per decomposition/manipulation function.
+`TensorDtype`, `TensorDtypeAlias`, `TensorDtypeInput`, `TensorTypedArray`,
+`TensorStorage`, `TensorFromArrayOptions`, `TensorScalarValue`,
+`TensorScalarInput`, `NestedTensorValue`, `DtypeKind`, `CastingRule`,
+`DtypeDescriptor`, `DtypeConstructor`, `ComplexDtypeConstructor`, `FloatInfo`,
+`IntInfo`, `CastOptions`, `IdivideRounding`, `ResultTypeInput`,
+`NestedBooleanArray`, `EinsumSpec`, `IndexOpts`, `NestedArray` (= core's
+`NestedArray<number>`), plus one options/result interface pair per
+decomposition/manipulation function.
 
 ## Example
 

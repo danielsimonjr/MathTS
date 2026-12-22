@@ -50,7 +50,7 @@
  */
 
 import type { MatrixBackend, BackendType } from '../Backend.js';
-import { DenseMatrix } from '../../types/DenseMatrix.js';
+import { DenseMatrix, denseContiguousData } from '../../types/DenseMatrix.js';
 import { jsBackend } from '../JSBackend.js';
 import {
   UNIT_LO,
@@ -595,8 +595,8 @@ export class WASMBackend implements MatrixBackend {
     }
 
     const mod = this.wasmModule!;
-    const aAlloc = writeAsFloat64Array(this.allocCache, mod, a.toFloat64Array());
-    const bAlloc = writeAsFloat64Array(this.allocCache, mod, b.toFloat64Array());
+    const aAlloc = writeAsFloat64Array(this.allocCache, mod, denseContiguousData(a));
+    const bAlloc = writeAsFloat64Array(this.allocCache, mod, denseContiguousData(b));
     const rAlloc = allocAsFloat64Array(this.allocCache, mod, a.rows * b.cols);
     try {
       // Use the SIMD (f64x2) ptr kernel — ~4-5x the scalar matrix_multiply and the JS
