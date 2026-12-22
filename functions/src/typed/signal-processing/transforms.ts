@@ -1,4 +1,3 @@
-import { unaryVectorTransform } from '../../shared/vector-transform.js';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import {
   vectorCoordinates,
@@ -6,115 +5,156 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { dwtPeriodization } from '../../signal/wavelets/wavelet-filters.js';
+import { runDct1D, type DctOptions, type DctType } from '../../signal/dct-dst.js';
+import type { FftNorm } from '../../signal/nd-fft-core.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
 /** 32-bit signed integer */
 type i32 = number;
 
+type DctSignature = {
+  (
+    x: number[],
+    typeOrOpts?: DctType | DctOptions,
+    nOrOpts?: number | DctOptions,
+    axis?: number,
+    norm?: FftNorm
+  ): number[];
+  (
+    x: number[][],
+    typeOrOpts?: DctType | DctOptions,
+    nOrOpts?: number | DctOptions,
+    axis?: number,
+    norm?: FftNorm
+  ): number[][];
+  (
+    x: VectorMatrix,
+    typeOrOpts?: DctType | DctOptions,
+    nOrOpts?: number | DctOptions,
+    axis?: number,
+    norm?: FftNorm
+  ): OutputMatrix;
+  (
+    x: ScientificVector,
+    typeOrOpts?: DctType | DctOptions,
+    nOrOpts?: number | DctOptions,
+    axis?: number,
+    norm?: FftNorm
+  ): number[];
+  (
+    x: unknown,
+    typeOrOpts?: DctType | DctOptions,
+    nOrOpts?: number | DctOptions,
+    axis?: number,
+    norm?: FftNorm
+  ): unknown;
+};
+
+function makeDctTyped(name: string, kind: 'dct' | 'dst', inverse: boolean): DctSignature {
+  const run = (
+    x: unknown,
+    typeOrOpts?: DctType | DctOptions,
+    nOrOpts?: number | DctOptions,
+    axis?: number,
+    norm?: FftNorm
+  ): unknown => {
+    if (matrixVector(x)) {
+      const coords = vectorCoordinates(name, x as ScientificVector);
+      const out = runDct1D(name, coords, kind, inverse, 'ortho', typeOrOpts, nOrOpts, axis, norm);
+      return vectorResult(x, out as number[]);
+    }
+    return runDct1D(name, x, kind, inverse, 'ortho', typeOrOpts, nOrOpts, axis, norm);
+  };
+  return mathTyped(name, {
+    any: run,
+    'any, number | Object | undefined': run,
+    'any, number, number | Object | undefined': run,
+    'any, number, number, number | undefined': run,
+    'any, number, number, number, string | undefined': run,
+  }) as DctSignature;
+}
+
 // =============================================================================
-// Discrete Cosine Transform (DCT-II / DCT-III)
+// Discrete Cosine Transform (DCT I-IV)
 // =============================================================================
 
 /**
- * Discrete Cosine Transform (Type II).
+ * Discrete Cosine Transform (Types I–IV).
  *
- * @param x - Input signal
+ * Defaults to orthonormal Type II (`type = 2`, `norm = 'ortho'`), matching MATLAB `dct`
+ * and `scipy.fft.dct(x, type=2, norm='ortho')`. Pass `type` (`1 | 2 | 3 | 4`) or an
+ * options object `{ type?, n?, axis?, norm? }` for any SciPy normalization (`'backward'`,
+ * `'ortho'`, `'forward'`) or N-D axis transform.
+ *
+ * @param x - Input signal (1-D array, N-D nested array, TypedArray, or Matrix)
+ * @param typeOrOpts - DCT type (`1 | 2 | 3 | 4`) or `{ type?, n?, axis?, norm? }`
+ * @param nOrOpts - Transform length `n` or `{ n?, axis?, norm? }`
+ * @param axis - Axis along which to transform (default `-1`)
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`, default `'ortho'`)
  * @returns DCT coefficients
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  *
  * @example
- * dct([1, 2, 3, 4]) // DCT-II coefficients
+ * dct([1, 2, 3, 4]) // Orthonormal DCT-II coefficients
+ * dct([1, 2, 3, 4], { type: 1, norm: 'backward' }) // Unnormalized SciPy DCT-I
  */
-export const dct = /* @__PURE__ */ unaryVectorTransform('dct', (x: number[]): number[] => {
-  const samples = toSamples('dct', x);
-  const N: i32 = samples.length;
-
-  const result = new Array(N);
-  for (let k: i32 = 0; k < N; k++) {
-    let sum: f64 = 0;
-    for (let n: i32 = 0; n < N; n++) {
-      sum += samples[n] * Math.cos((Math.PI / N) * (n + 0.5) * k);
-    }
-    result[k] = sum * (k === 0 ? Math.sqrt(1 / N) : Math.sqrt(2 / N));
-  }
-  return result;
-});
+export const dct = /* @__PURE__ */ makeDctTyped('dct', 'dct', false);
 
 /**
- * Inverse Discrete Cosine Transform (Type III).
+ * Inverse Discrete Cosine Transform (Types I–IV).
+ *
+ * Defaults to orthonormal Type II inverse (Type III, `norm = 'ortho'`). Pass `type`
+ * (`1 | 2 | 3 | 4`) or `{ type?, n?, axis?, norm? }` to invert the matching {@link dct}.
  *
  * @param X - DCT coefficients
+ * @param typeOrOpts - DCT type (`1 | 2 | 3 | 4`) or `{ type?, n?, axis?, norm? }`
+ * @param nOrOpts - Transform length `n` or `{ n?, axis?, norm? }`
+ * @param axis - Axis along which to transform (default `-1`)
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`, default `'ortho'`)
  * @returns Reconstructed signal
  * @throws TypeError if `X` has an unsupported shape or contains an invalid sample
  */
-export const idct = /* @__PURE__ */ unaryVectorTransform('idct', (X: number[]): number[] => {
-  const coeffs = toSamples('idct', X);
-  const N: i32 = coeffs.length;
-
-  const result = new Array(N);
-  for (let n: i32 = 0; n < N; n++) {
-    let sum: f64 = coeffs[0] * Math.sqrt(1 / N);
-    for (let k: i32 = 1; k < N; k++) {
-      sum += coeffs[k] * Math.sqrt(2 / N) * Math.cos((Math.PI / N) * (n + 0.5) * k);
-    }
-    result[n] = sum;
-  }
-  return result;
-});
+export const idct = /* @__PURE__ */ makeDctTyped('idct', 'dct', true);
 
 // =============================================================================
-// Discrete Sine Transform (DST-II / DST-III)
+// Discrete Sine Transform (DST I-IV)
 // =============================================================================
 
 /**
- * Discrete Sine Transform (Type II).
+ * Discrete Sine Transform (Types I–IV).
+ *
+ * Defaults to orthonormal Type II (`type = 2`, `norm = 'ortho'`), matching
+ * `scipy.fft.dst(x, type=2, norm='ortho')`. Pass `type` (`1 | 2 | 3 | 4`) or
+ * `{ type?, n?, axis?, norm? }` for any SciPy normalization (`'backward'`, `'ortho'`,
+ * `'forward'`) or N-D axis transform.
  *
  * @param x - Input signal
+ * @param typeOrOpts - DST type (`1 | 2 | 3 | 4`) or `{ type?, n?, axis?, norm? }`
+ * @param nOrOpts - Transform length `n` or `{ n?, axis?, norm? }`
+ * @param axis - Axis along which to transform (default `-1`)
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`, default `'ortho'`)
  * @returns DST coefficients
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  */
-export const dst = /* @__PURE__ */ unaryVectorTransform('dst', (x: number[]): number[] => {
-  const samples = toSamples('dst', x);
-  const N: i32 = samples.length;
-
-  const result = new Array(N);
-  for (let k: i32 = 0; k < N; k++) {
-    let sum: f64 = 0;
-    for (let n: i32 = 0; n < N; n++) {
-      sum += samples[n] * Math.sin((Math.PI / N) * (n + 0.5) * (k + 1));
-    }
-    // Orthonormal DST-II: the last basis vector (k = N-1) has norm sqrt(N), so it
-    // takes 1/sqrt(N) instead of sqrt(2/N) (#1595).
-    result[k] = sum * (k === N - 1 ? Math.sqrt(1 / N) : Math.sqrt(2 / N));
-  }
-  return result;
-});
+export const dst = /* @__PURE__ */ makeDctTyped('dst', 'dst', false);
 
 /**
- * Inverse Discrete Sine Transform (Type III).
+ * Inverse Discrete Sine Transform (Types I–IV).
+ *
+ * Defaults to orthonormal Type II inverse (Type III, `norm = 'ortho'`). Pass `type`
+ * (`1 | 2 | 3 | 4`) or `{ type?, n?, axis?, norm? }` to invert the matching {@link dst}.
  *
  * @param X - DST coefficients
+ * @param typeOrOpts - DST type (`1 | 2 | 3 | 4`) or `{ type?, n?, axis?, norm? }`
+ * @param nOrOpts - Transform length `n` or `{ n?, axis?, norm? }`
+ * @param axis - Axis along which to transform (default `-1`)
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`, default `'ortho'`)
  * @returns Reconstructed signal
  * @throws TypeError if `X` has an unsupported shape or contains an invalid sample
  */
-export const idst = /* @__PURE__ */ unaryVectorTransform('idst', (X: number[]): number[] => {
-  const coeffs = toSamples('idst', X);
-  const N: i32 = coeffs.length;
-
-  const result = new Array(N);
-  for (let n: i32 = 0; n < N; n++) {
-    let sum: f64 = 0;
-    for (let k: i32 = 0; k < N; k++) {
-      const factor = k === N - 1 ? Math.sqrt(1 / N) : Math.sqrt(2 / N);
-      sum += coeffs[k] * factor * Math.sin((Math.PI / N) * (n + 0.5) * (k + 1));
-    }
-    result[n] = sum;
-  }
-  return result;
-});
+export const idst = /* @__PURE__ */ makeDctTyped('idst', 'dst', true);
 
 // =============================================================================
 // Discrete Wavelet Transform (Haar)

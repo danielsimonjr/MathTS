@@ -131,19 +131,98 @@ export function lfilterState(
   return { y, zf: z };
 }
 
+/** Result of {@link lfilter} when initial filter state `zi` is supplied. */
+export interface LfilterStateResult {
+  /** Filtered output samples. */
+  y: number[];
+  /** Final filter delay state of length `max(a.length, b.length) - 1`. */
+  zf: number[];
+}
+
+/** Options object form for the fourth argument of {@link lfilter}. */
+export interface LfilterOptions {
+  /** Initial filter delay state of length `max(a.length, b.length) - 1` (see {@link lfilterZi}). */
+  zi?: FilterInput;
+}
+
+function lfilterExtractVec(input: FilterInput): Vec {
+  return matrixVector(input) ? (vectorMatrixEntries('lfilter', input) as number[]) : input;
+}
+
+function lfilterRun(
+  b: FilterInput,
+  a: FilterInput,
+  x: FilterInput,
+  ziOrOpts?: FilterInput | LfilterOptions
+): number[] | OutputMatrix | LfilterStateResult | { y: OutputMatrix; zf: number[] } {
+  const bb = numberVector('lfilter', lfilterExtractVec(b));
+  const aa = numberVector('lfilter', lfilterExtractVec(a));
+  const xx = numberVector('lfilter', lfilterExtractVec(x));
+  if (aa.length === 0 || aa[0] === 0) {
+    throw new RangeError('lfilter: denominator a must be non-empty with a[0] !== 0');
+  }
+  if (ziOrOpts === undefined) {
+    const y = lfilterState(bb, aa, xx).y;
+    return matrixVector(x) ? vectorResult(x, y) : y;
+  }
+
+  let ziInput: FilterInput | undefined;
+  if (
+    typeof ziOrOpts === 'object' &&
+    ziOrOpts !== null &&
+    !Array.isArray(ziOrOpts) &&
+    !ArrayBuffer.isView(ziOrOpts) &&
+    !matrixVector(ziOrOpts) &&
+    'zi' in ziOrOpts
+  ) {
+    ziInput = ziOrOpts.zi;
+    if (ziInput === undefined) {
+      const y = lfilterState(bb, aa, xx).y;
+      return matrixVector(x) ? vectorResult(x, y) : y;
+    }
+  } else {
+    ziInput = ziOrOpts as FilterInput;
+  }
+
+  const ziVec = numberVector('lfilter', lfilterExtractVec(ziInput));
+  const expectedLen = Math.max(aa.length, bb.length) - 1;
+  if (ziVec.length !== expectedLen) {
+    throw new RangeError(
+      `lfilter: zi must have length max(len(a), len(b)) - 1 = ${expectedLen} (got ${ziVec.length})`
+    );
+  }
+  const { y, zf } = lfilterState(bb, aa, xx, ziVec);
+  return matrixVector(x) ? { y: vectorResult(x, y), zf } : { y, zf };
+}
+
 /**
  * Apply an IIR/FIR filter with coefficients `b` (numerator), `a` (denominator) to
  * `x` (direct form II transposed). `a[0]` normalizes. Matches `scipy.signal.lfilter`.
+ *
+ * When the optional 4th argument `zi` (or `{ zi }`) is provided, returns `{ y, zf }`
+ * with the final filter state `zf` for streaming continuity (matching `scipy.signal.lfilter(b, a, x, zi=zi)`).
+ * Without `zi`, returns the filtered signal `y` directly.
+ *
+ * @param b - Numerator filter coefficients
+ * @param a - Denominator filter coefficients (`a[0] !== 0`)
+ * @param x - Input signal vector
+ * @param ziOrOpts - Optional initial delay state `zi` (length `max(a.length, b.length) - 1`) or `{ zi }`
+ * @returns Filtered signal `y`, or `{ y, zf }` when `zi` is supplied
  */
-export const lfilter = /* @__PURE__ */ filterTransform('lfilter', lfilterValue);
-
-function lfilterValue(b: Vec, a: Vec, x: Vec): number[] {
-  return lfilterState(
-    numberVector('lfilter', b),
-    numberVector('lfilter', a),
-    numberVector('lfilter', x)
-  ).y;
-}
+export const lfilter = /* @__PURE__ */ mathTyped('lfilter', {
+  'any, any, any': lfilterRun,
+  'any, any, any, any': lfilterRun,
+}) as {
+  (b: FilterInput, a: FilterInput, x: Vec): number[];
+  (b: FilterInput, a: FilterInput, x: VectorMatrix): OutputMatrix;
+  (b: FilterInput, a: FilterInput, x: Vec, zi: FilterInput | LfilterOptions): LfilterStateResult;
+  (
+    b: FilterInput,
+    a: FilterInput,
+    x: VectorMatrix,
+    zi: FilterInput | LfilterOptions
+  ): { y: OutputMatrix; zf: number[] };
+};
 
 // --- IIR design shared plumbing (zpk analog prototype → frequency transform →
 // bilinear → transfer function). Reused by butter here and by cheby1/cheby2/ellip
