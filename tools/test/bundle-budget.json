@@ -18,7 +18,7 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1671168,
+    "functions/dist/index.js": 1769472,
     "functions/dist/subpath-evaluate.js": 1146880,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 565248,
@@ -300,7 +300,7 @@
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2883584
+      "maxBytes": 2949120
     }
   ]
 }

@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1692** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -2256,6 +2256,65 @@
       | `getMatrixDataType(A)`                           | Detect element data type                            |
       | `indexFn(...ranges)`                             | Construct an `Index` object                         |
 
+      ### List & Functional Primitives (Wolfram Language)
+
+      All 76 Mathematica / Wolfram Language list-processing and functional primitives (`#1613` / `FN-ARR-7`) are exported in camelCase using 0-based indexing (with negative indices counting from the end), leaving existing mathjs-compatible `count`, `range`, `map`, `filter`, `forEach`, `flatten`, `concat`, `reshape`, `subset`, `sort`, and `partitionSelect` untouched.
+
+      | Function                                                                       | Wolfram Name                           | Description                                                                        |
+      | ------------------------------------------------------------------------------ | -------------------------------------- | ---------------------------------------------------------------------------------- |
+      | `wolframRange(imax)` / `wolframRange(imin, imax[, step])`                      | `Range`                                | Inclusive arithmetic range (`1..imax` or `imin..imax` by `step`)                   |
+      | `subdivide(n)` / `subdivide([xmin,] xmax, n)`                                  | `Subdivide`                            | `n + 1` evenly spaced endpoints dividing `[xmin, xmax]` into `n` subintervals      |
+      | `powerRange(a, b[, r])`                                                        | `PowerRange`                           | Geometric progression `[a, a*r, a*r^2, ...]` up to `b` (default `r = 10`)          |
+      | `coordinateBoundsArray(bounds[, step])`                                        | `CoordinateBoundsArray`                | N-D grid of coordinate tuples over `[[min, max], ...]` intervals                   |
+      | `coordinateBoundingBoxArray(box[, step])`                                      | `CoordinateBoundingBoxArray`           | N-D grid of coordinate tuples from `[minCorner, maxCorner]`                        |
+      | `fold(fn, [init,] list)` / `foldList(fn, [init,] list)`                        | `Fold` / `FoldList`                    | Left fold returning final accumulator or all intermediate accumulator values       |
+      | `nest(fn, expr, n)` / `nestList(fn, expr, n)`                                  | `Nest` / `NestList`                    | Apply `fn` `n` times returning final iterate or all `n + 1` iterates               |
+      | `composeList(fns, x)`                                                          | `ComposeList`                          | Apply `[f1, f2, ...]` cumulatively to `x`                                          |
+      | `scan(fn, list[, level])`                                                      | `Scan`                                 | Visit elements for side effects, returning `undefined`                             |
+      | `mapApply(fn, list)`                                                           | `MapApply`                             | Spread each sublist as positional arguments to `fn` (`f @@@ list`)                 |
+      | `mapIndexed(fn, list[, level])`                                                | `MapIndexed`                           | Map `fn(value, path)` passing each element's 0-based index path                    |
+      | `mapAt(fn, list, pos)`                                                         | `MapAt`                                | Apply `fn` only at specified index / path(s) without mutating `list`               |
+      | `mapThread(fn, lists[, level])`                                                | `MapThread`                            | Thread `fn` across corresponding elements of equal-length lists at `level`         |
+      | `thread(lists)` / `thread(fn, args)`                                           | `Thread`                               | Zip lists or thread `fn` across lists with scalar and `threaded` broadcasting      |
+      | `elementwise(fn[, ...args])`                                                   | `Elementwise`                          | Lift `fn` elementwise across arbitrarily nested arrays with broadcasting           |
+      | `blockMap(fn, list, n[, d])`                                                   | `BlockMap`                             | Apply `fn` to 1-D or N-D partitioned blocks of size `n` with offset `d`            |
+      | `subsetMap(fn, list, positions)`                                               | `SubsetMap`                            | Transform the selected subset with `fn` and place updated items back in a copy     |
+      | `first(list[, def])` / `last(list[, def])`                                     | `First` / `Last`                       | First / last element (optional default when empty)                                 |
+      | `length(expr)` / `head(expr)`                                                  | `Length` / `Head`                      | Top-level element count (`0` for atoms) and symbolic head tag                      |
+      | `append(list, elem)` / `appendTo(list, elem)`                                  | `Append` / `AppendTo`                  | Non-mutating / in-place append                                                     |
+      | `prepend(list, elem)` / `prependTo(list, elem)`                                | `Prepend` / `PrependTo`                | Non-mutating / in-place prepend                                                    |
+      | `insert(list, elem, pos)` / `deleteAt(list, pos)`                              | `Insert` / `Delete`                    | Simultaneous non-mutating insert / delete at 0-based or negative position(s)       |
+      | `extract(list, pos[, transform])`                                              | `Extract`                              | Extract value(s) at single index, path, or `position()` output paths               |
+      | `replacePart(list, pos, val)` / `replacePart(list, rules)`                     | `ReplacePart`                          | Non-mutating positional replacement (honors `nothing` and `splice`)                |
+      | `flattenAt(list, pos)` / `catenate(lists)`                                     | `FlattenAt` / `Catenate`               | Flatten one level at position(s) / shallow-join a list of lists                    |
+      | `riffle(list, sep[, spec])`                                                    | `Riffle`                               | Intersperse scalar or cycling list separator(s) between elements                   |
+      | `partition(list, n[, d[, options]])`                                           | `Partition`                            | Partition into blocks of size `n` (or `upTo(n)`) with offset `d` and overhang pads |
+      | `takeDrop(list, spec)` / `takeList(list, specs)`                               | `TakeDrop` / `TakeList`                | Split into `[taken, dropped]` or sequential chunks (supports `upTo`)               |
+      | `takeWhile(list, pred)` / `lengthWhile(list, pred)`                            | `TakeWhile` / `LengthWhile`            | Longest prefix (or its length) satisfying `pred`                                   |
+      | `split(list[, sameTest])` / `splitBy(list, keyFn)`                             | `Split` / `SplitBy`                    | Split into contiguous runs of equal / same-key adjacent elements                   |
+      | `subsequences(list[, spec])`                                                   | `Subsequences`                         | All contiguous sublists matching a length specification                            |
+      | `gather(list[, sameTest])` / `gatherBy(list, keyFn)`                           | `Gather` / `GatherBy`                  | Group equal / same-key elements preserving first-appearance order                  |
+      | `groupBy(list, keyFn[, reducer])`                                              | `GroupBy`                              | Group elements into a `Map` keyed by `keyFn` with optional group reducer           |
+      | `deleteDuplicatesBy(list, keyFn)`                                              | `DeleteDuplicatesBy`                   | Remove elements with already-seen `keyFn` keys, keeping first occurrence           |
+      | `deleteElements(list, elems[, maxPerElem])`                                    | `DeleteElements`                       | Delete all or bounded (left/right) occurrences of target elements                  |
+      | `sequenceReplace(list, rules[, max])` / `sequenceSplit(list, pat[, max])`      | `SequenceReplace` / `SequenceSplit`    | Replace or split around contiguous sequence patterns                               |
+      | `countMatches(list, matcher[, level])`                                         | `Count`                                | Count elements matching a predicate, `RegExp`, or value at `level`                 |
+      | `cases(list, matcher[, level[, max]])` / `deleteCases(...)`                    | `Cases` / `DeleteCases`                | Extract or delete elements matching a predicate, `RegExp`, or value                |
+      | `firstCase(list, matcher[, def[, level]])` / `selectFirst(list, pred[, def])`  | `FirstCase` / `SelectFirst`            | First matching element or fallback default                                         |
+      | `position(list, matcher[, level[, max]])` / `firstPosition(...)`               | `Position` / `FirstPosition`           | 0-based index path(s) of matching elements                                         |
+      | `positionIndex(list)`                                                          | `PositionIndex`                        | `Map` from each distinct element to its sorted 0-based index array                 |
+      | `positionLargest(list[, n])` / `positionSmallest(list[, n])`                   | `PositionLargest` / `PositionSmallest` | Index(es) of maximum / minimum element(s) (supports `upTo`)                        |
+      | `reverseSort(list[, cmp])` / `reverseSortBy(list, keyFn)`                      | `ReverseSort` / `ReverseSortBy`        | Non-mutating descending sort / descending key-function sort                        |
+      | `numericalSort(list)` / `lexicographicSort(list)`                              | `NumericalSort` / `LexicographicSort`  | Numerical-magnitude sort / element-by-element lexicographic list sort              |
+      | `alphabeticSort(list[, locale])`                                               | `AlphabeticSort`                       | Locale-aware alphabetical string sort (`a < A < b < B`)                            |
+      | `characters(str)` / `characterRange(start, end)`                               | `Characters` / `CharacterRange`        | Unicode code-point character splitting and inclusive character ranges              |
+      | `findList(source, pattern[, max[, opts]])` / `readList(source[, type[, max]])` | `FindList` / `ReadList`                | Browser-safe in-memory line search and structured record parsing                   |
+      | `list(...items)` / `nothing` / `splice(items)`                                 | `List` / `Nothing` / `Splice`          | List constructor eliding `nothing` and expanding `splice` wrappers inline          |
+      | `upTo(n)` / `threaded(value[, level])`                                         | `UpTo` / `Threaded`                    | Bounded count spec and deepest-level broadcasting wrapper                          |
+      | `reap(fn[, tagFilter[, combine]])` / `sow(value[, tag])`                       | `Reap` / `Sow`                         | Stack-scoped dynamic value collection with tag filters and combiners               |
+      | `numericArray(input[, type[, method]])`                                        | `NumericArray`                         | Packed typed numeric container (`Integer8`..`Real64`) with shape and coercion      |
+      | `isNothing` / `isSplice` / `isUpTo` / `isThreaded` / `isNumericArray`          | —                                      | Type guards for Wolfram list wrapper and container tokens                          |
+
       ### Details
 
       - `reshape` requires the new shape to contain exactly the same number of
@@ -3917,7 +3976,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1611 exports).
+      > `@danielsimonjr/mathts-functions` (1692 exports).
 
       ### Functions by category
 
@@ -4535,37 +4594,117 @@
       `usolveAll` (factories)
       `vander` (numeric)
 
-      **Matrix Construction & Manipulation** (31):
+      **Matrix Construction & Manipulation** (111):
+      `alphabeticSort` (typed)
+      `append` (typed)
+      `appendTo` (typed)
       `apply` (factories)
+      `blockMap` (typed)
+      `cases` (typed)
+      `catenate` (typed)
+      `characterRange` (typed)
+      `characters` (typed)
       `column` (factories)
+      `composeList` (typed)
       `concat` (factories)
+      `coordinateBoundingBoxArray` (typed)
+      `coordinateBoundsArray` (typed)
       `count` (factories)
+      `countMatches` (typed)
+      `deleteAt` (typed)
+      `deleteCases` (typed)
+      `deleteDuplicatesBy` (typed)
+      `deleteElements` (typed)
       `density` (numeric)
       `diag` (factories)
       `diff` (factories)
+      `elementwise` (typed)
+      `extract` (typed)
       `filter` (factories)
+      `findList` (typed)
+      `first` (typed)
+      `firstCase` (typed)
+      `firstPosition` (typed)
       `flatten` (factories)
+      `flattenAt` (typed)
+      `fold` (typed)
+      `foldList` (typed)
       `forEach` (factories)
       `full` (typed)
+      `gather` (typed)
+      `gatherBy` (typed)
       `getMatrixDataType` (factories)
+      `groupBy` (typed)
+      `head` (typed)
       `identity` (factories)
       `index` (factories)
       `indexFn` (factories)
+      `insert` (typed)
+      `isNothing` (typed)
+      `isNumericArray` (typed)
+      `isSplice` (typed)
+      `isThreaded` (typed)
+      `isUpTo` (typed)
+      `last` (typed)
+      `length` (typed)
+      `lengthWhile` (typed)
+      `lexicographicSort` (typed)
+      `list` (typed)
       `map` (factories)
+      `mapApply` (typed)
+      `mapAt` (typed)
+      `mapIndexed` (typed)
       `mapSlices` (factories)
+      `mapThread` (typed)
       `matrixFromColumns` (factories)
       `matrixFromFunction` (factories)
       `matrixFromRows` (factories)
+      `nest` (typed)
+      `nestList` (typed)
+      `numericalSort` (typed)
+      `numericArray` (typed)
       `ones` (factories)
+      `partition` (typed)
       `partitionSelect` (factories)
+      `position` (typed)
+      `positionIndex` (typed)
+      `positionLargest` (typed)
+      `positionSmallest` (typed)
+      `powerRange` (typed)
+      `prepend` (typed)
+      `prependTo` (typed)
       `range` (factories)
+      `readList` (typed)
+      `reap` (typed)
+      `replacePart` (typed)
       `reshape` (factories)
       `resize` (factories)
+      `reverseSort` (typed)
+      `reverseSortBy` (typed)
+      `riffle` (typed)
       `row` (factories)
+      `scan` (typed)
+      `selectFirst` (typed)
+      `sequenceReplace` (typed)
+      `sequenceSplit` (typed)
       `size` (factories)
       `sort` (factories)
+      `sow` (typed)
+      `splice` (typed)
+      `split` (typed)
+      `splitBy` (typed)
       `squeeze` (factories)
+      `subdivide` (typed)
+      `subsequences` (typed)
       `subset` (factories)
+      `subsetMap` (typed)
+      `takeDrop` (typed)
+      `takeList` (typed)
+      `takeWhile` (typed)
+      `thread` (typed)
+      `threaded` (typed)
+      `upTo` (typed)
+      `wolframRange` (typed)
       `zeros` (factories)
 
       **Algebra** (50):
@@ -5463,7 +5602,7 @@
       `xyz2sph` (typed)
       `zerosLike` (typed)
 
-      ### Constants & values (82)
+      ### Constants & values (83)
 
       `ARRAY_WORKER_THRESHOLD`
       `atomicMass`
@@ -5524,6 +5663,7 @@
       `MUTATE_CONSTANT_NEGATE_PROBABILITY`
       `neutronMass`
       `nodeOperations`
+      `nothing`
       `nuclearMagneton`
       `planckCharge`
       `planckConstant`

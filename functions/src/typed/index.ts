@@ -390,6 +390,9 @@ export { hessian, numericJacobian } from './expression-adapters/numeric-derivati
 // Array creation, coordinate grids, shaped fills, matrix builders, and coercion (#1604).
 export * from './array-creation/index.js';
 
+// Wolfram Language list-processing and functional primitives (#1613).
+export * from './wolfram-lists/index.js';
+
 // Numeric precision, machine-limit constants, predicates, real exponent, rational
 // decomposition, and numerical chopping (#1607, #1605), owned by @danielsimonjr/mathts-core.
 export {
