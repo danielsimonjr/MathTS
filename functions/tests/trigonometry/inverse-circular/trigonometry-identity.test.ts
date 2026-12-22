@@ -5,9 +5,9 @@ import * as internal from '@danielsimonjr/mathts-trigonometry/internal';
 import { factory_atan2 } from '@danielsimonjr/mathts-functions/internal/factories';
 
 describe('trigonometry package identity', () => {
-  it('re-exports all 20 root bindings by reference', () => {
+  it('re-exports all 46 root bindings by reference', () => {
     const keys = Object.keys(domain) as (keyof typeof domain)[];
-    expect(keys).toHaveLength(20);
+    expect(keys).toHaveLength(46);
     for (const key of keys) expect(host[key]).toBe(domain[key]);
   });
   it('shares the factory creators and activated collection atan2', () => {
