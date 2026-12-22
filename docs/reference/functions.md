@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1429** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1509** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1288,6 +1288,33 @@ eigsh(A, k, {
 // => { eigenvalues, eigenvectors } — eigenvectors as columns of an n x k matrix
 ```
 
+### Sparse Linear Algebra, Ordering & Operators
+
+Matrix-free linear operators, direct sparse LU / ILUT factorizations, structural
+fill-reducing orderings, additional Krylov / sparse least-squares solvers, and
+sparse matrix actions / eigensolvers (re-exported from `@danielsimonjr/mathts-matrix`):
+
+| Function / Class                                                      | Description                                                                        |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `LinearOperator` / `aslinearoperator(A)` / `isLinearOperator(x)`      | Matrix-free linear operator with `matvec`/`rmatvec`/`matmat` and algebra           |
+| `LaplacianNd(gridShape[, opts])`                                      | N-D finite-difference Laplacian operator (`neumann`/`dirichlet`/`periodic`)        |
+| `splu(A[, opts])` / `spilu(A[, opts])` / `SuperLU`                    | Direct sparse LU (Gilbert–Peierls) and dual-threshold ILUTP preconditioner         |
+| `spsolve(A, b[, opts])` / `factorized(A[, opts])`                     | Direct sparse linear solve and cached LU solve closure                             |
+| `spsolveTriangular(A, b[, opts])`                                     | Sparse lower/upper triangular solve (`lower`, `unitDiagonal`)                      |
+| `spnorm(A[, ord])` / `sparseInv(A)` / `sparseMatrixPower(A, k)`       | Sparse norms (`'fro'`, `±1`, `±inf`), sparse inverse, and integer matrix power     |
+| `sparseExpm(A)` / `expmMultiply(A, B[, opts])`                        | Sparse Padé `exp(A)` and Al-Mohy–Higham action `exp(A) B` without forming `expm`   |
+| `funmMultiplyKrylov(f, A, b[, opts])` / `onenormest(A[, opts])`       | Restarted Krylov `f(t A) b` and Higham–Tisseur block 1-norm estimator              |
+| `bicg` / `bicgstabl` / `cgs` / `qmr` / `tfqmr` / `symmlq`             | Nonsymmetric and symmetric indefinite iterative Krylov solvers                     |
+| `lgmres` / `gcrotmk` / `pcg`                                          | Loose GMRES, subspace-recycling GCROT(m, k), and preconditioned CG                 |
+| `lsqr(A, b[, opts])` / `lsmr(A, b[, opts])`                           | Paige–Saunders / Fong–Saunders iterative sparse least squares (with `damp`)        |
+| `lobpcg(A, X[, opts])` / `eigsSparse(A[, k, opts])`                   | Block preconditioned symmetric generalized eigenproblem and nonsymmetric Arnoldi   |
+| `symrcm(A)` / `symamd(A)` / `colamd(A)` / `colperm(A)` / `dissect(A)` | Bandwidth- and fill-reducing sparse permutations (RCM, AMD, COLAMD, dissection)    |
+| `etree(A[, mode])` / `symbfact(A[, mode])`                            | Elimination tree (`'sym'` / `'col'`) and symbolic Cholesky factorization           |
+| `sprank(A)` / `dmperm(A)`                                             | Exact structural rank (Hopcroft–Karp) and Dulmage–Mendelsohn block decomposition   |
+| `spbandwidth(A)` / `isSptriangular(A)`                                | Exact lower/upper bandwidth and triangularity predicates                           |
+| `equilibrate(A)` / `spaugment(A[, c])` / `unmesh(E[, n])`             | Duff–Koster MC64 equilibration, augmented least-squares matrix, and mesh Laplacian |
+| `sparseConnectedComponents(A[, opts])`                                | Weak/strong connected components of a sparse adjacency matrix                      |
+
 Pinned: for `[[2, 1, 0], [1, 2, 1], [0, 1, 2]]`, the largest eigenvalue is
 `2 + √2 ≈ 3.41421356` and the smallest is `2 − √2 ≈ 0.58578644`.
 
@@ -1712,6 +1739,24 @@ const { values, eigenvectors } = eigs(A); // eigenvectors: [{ value, vector }, .
 | `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                  |
 | `getMatrixDataType(A)`                           | Detect element data type                            |
 | `indexFn(...ranges)`                             | Construct an `Index` object                         |
+
+### Sparse Formats & Constructors
+
+SciPy- and MATLAB-compatible sparse storage classes, format converters, and
+sparse structural builders (re-exported from `@danielsimonjr/mathts-matrix`):
+
+| Function / Class                                                                   | Description                                                                     |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `CsrMatrix` / `CscMatrix` / `CooMatrix`                                            | Compressed Sparse Row/Column and Coordinate (triplet) sparse classes            |
+| `DokMatrix` / `LilMatrix` / `DiaMatrix` / `BsrMatrix`                              | Dictionary-of-Keys, List-of-Lists, Diagonal, and Block Sparse Row classes       |
+| `tocsr` / `tocsc` / `tocoo` / `todok` / `tolil` / `todia` / `tobsr`                | Convert between sparse formats and dense/array inputs                           |
+| `issparse(x)` / `isspmatrix(x)`                                                    | Type guards for native sparse matrices across all seven formats                 |
+| `diags(diagonals[, offsets, shape])` / `spdiags(data, diags[, m, n])`              | Build sparse matrices from diagonals (0-indexed or SciPy/MATLAB column-aligned) |
+| `sparseEye(m[, n, k])` / `spalloc(m, n[, nzmax])` / `spones(A)`                    | Offset sparse identity, zero allocation, and pattern-ones replacement           |
+| `sprand(m, n, p[, seed])` / `sprandn(m, n, p[, seed])` / `sprandsym(n, p[, opts])` | Deterministic seeded random uniform, normal, and symmetric/SPD sparse matrices  |
+| `sparseBlockDiag` / `sparseKron` / `sparseKronsum`                                 | Sparse block-diagonal, Kronecker product, and Kronecker sum without densifying  |
+| `sparseHstack` / `sparseVstack` / `sparseBmat`                                     | Sparse horizontal, vertical, and 2-D block-grid concatenation                   |
+| `sparseFind(A)` / `nonzeros(A)` / `spfun(fn, A)` / `nnz(A)` / `density(A)`         | Extract non-zero triplets/values, map non-zeros, and query count/density        |
 
 ### Details
 
@@ -3374,7 +3419,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1509 exports).
 
 ### Functions by category
 
@@ -3880,16 +3925,22 @@ await terminatePool();
 `wishartSample` (statistics)
 `zipfPMF` (statistics)
 
-**Linear Algebra** (106):
+**Linear Algebra** (148):
+`aslinearoperator` (numeric)
+`bicg` (numeric)
 `bicgstab` (numeric)
+`bicgstabl` (numeric)
 `blockDiag` (composite)
 `care` (numeric)
 `cg` (numeric)
+`cgs` (numeric)
 `characteristicPolynomial` (typed)
 `cholesky` (typed)
 `choleskyDowndate` (composite)
 `choleskyUpdate` (composite)
 `circulant` (numeric)
+`colamd` (numeric)
+`colperm` (numeric)
 `companion` (numeric)
 `cosm` (numeric)
 `cross` (factories)
@@ -3905,18 +3956,27 @@ await terminatePool();
 `det` (factories)
 `dftMatrix` (composite)
 `disableGpu` (typed)
+`dissect` (numeric)
 `dlyap` (numeric)
+`dmperm` (numeric)
 `eigs` (factories)
 `eigsh` (numeric)
+`eigsSparse` (numeric)
 `elementwiseChainGpuDispatch` (typed)
 `elementwiseChainReduceGpuDispatch` (typed)
+`equilibrate` (numeric)
+`etree` (numeric)
 `expm` (typed)
+`expmMultiply` (numeric)
+`factorized` (numeric)
 `fftGpuDispatch` (typed)
 `fiedlerMatrix` (composite)
 `fractionalMatrixPower` (composite)
 `funm` (numeric)
+`funmMultiplyKrylov` (numeric)
 `fuseUnaryChainAsync` (typed)
 `fuseUnaryChainReduceAsync` (typed)
+`gcrotmk` (numeric)
 `generalizedEig` (numeric)
 `gmres` (numeric)
 `gpuAdd` (typed)
@@ -3933,16 +3993,22 @@ await terminatePool();
 `inv` (factories)
 `invHilbertMatrix` (composite)
 `isGpuEnabled` (typed)
+`isLinearOperator` (numeric)
+`isSptriangular` (numeric)
 `jordanForm` (typed)
 `khatriRao` (composite)
 `kron` (factories)
 `laplacianMatrix` (numeric)
 `ldl` (numeric)
 `leslieMatrix` (composite)
+`lgmres` (numeric)
+`lobpcg` (numeric)
 `logdet` (numeric)
 `lowRankApprox` (typed)
+`lsmr` (numeric)
 `lsolve` (factories)
 `lsolveAll` (factories)
+`lsqr` (numeric)
 `lup` (factories)
 `lusolve` (factories)
 `lyap` (factories)
@@ -3955,10 +4021,13 @@ await terminatePool();
 `minres` (numeric)
 `norm2` (typed)
 `normFro` (typed)
+`onenormest` (numeric)
 `orth` (numeric)
 `pascalMatrix` (composite)
+`pcg` (numeric)
 `pinv` (typed)
 `polarDecomposition` (typed)
+`qmr` (numeric)
 `qr` (factories)
 `qz` (numeric)
 `rationalNullspace` (typed)
@@ -3973,10 +4042,27 @@ await terminatePool();
 `sinm` (numeric)
 `slu` (factories)
 `solveBanded` (numeric)
+`sparseConnectedComponents` (numeric)
+`sparseExpm` (numeric)
+`sparseInv` (numeric)
+`sparseMatrixPower` (numeric)
+`spaugment` (numeric)
+`spbandwidth` (numeric)
+`spilu` (numeric)
+`splu` (numeric)
+`spnorm` (numeric)
+`sprank` (numeric)
+`spsolve` (numeric)
+`spsolveTriangular` (numeric)
 `sqrtm` (factories)
 `subspaceAngles` (composite)
 `svds` (numeric)
 `sylvester` (factories)
+`symamd` (numeric)
+`symbfact` (numeric)
+`symmlq` (numeric)
+`symrcm` (numeric)
+`tfqmr` (numeric)
 `thomasSolve` (numeric)
 `toeplitz` (numeric)
 `toeplitzSolve` (numeric)
@@ -3984,16 +4070,19 @@ await terminatePool();
 `transpose` (typed)
 `tril` (numeric)
 `triu` (numeric)
+`unmesh` (numeric)
 `usolve` (factories)
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (29):
+**Matrix Construction & Manipulation** (57):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
+`density` (numeric)
 `diag` (factories)
+`diags` (numeric)
 `diff` (factories)
 `filter` (factories)
 `flatten` (factories)
@@ -4002,11 +4091,15 @@ await terminatePool();
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
+`issparse` (numeric)
+`isspmatrix` (numeric)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
+`nnz` (numeric)
+`nonzeros` (numeric)
 `ones` (factories)
 `partitionSelect` (factories)
 `range` (factories)
@@ -4015,8 +4108,30 @@ await terminatePool();
 `row` (factories)
 `size` (factories)
 `sort` (factories)
+`spalloc` (numeric)
+`sparseBlockDiag` (numeric)
+`sparseBmat` (numeric)
+`sparseEye` (numeric)
+`sparseFind` (numeric)
+`sparseHstack` (numeric)
+`sparseKron` (numeric)
+`sparseKronsum` (numeric)
+`sparseVstack` (numeric)
+`spdiags` (numeric)
+`spfun` (numeric)
+`spones` (numeric)
+`sprand` (numeric)
+`sprandn` (numeric)
+`sprandsym` (numeric)
 `squeeze` (factories)
 `subset` (factories)
+`tobsr` (numeric)
+`tocoo` (numeric)
+`tocsc` (numeric)
+`tocsr` (numeric)
+`todia` (numeric)
+`todok` (numeric)
+`tolil` (numeric)
 `zeros` (factories)
 
 **Algebra** (50):
@@ -4841,17 +4956,27 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (19)
 
 `ArgumentsError`
+`BsrMatrix`
 `Chain`
+`CooMatrix`
+`CscMatrix`
+`CsrMatrix`
+`DiaMatrix`
+`DokMatrix`
 `FibonacciHeap`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LaplacianNd`
+`LilMatrix`
+`LinearOperator`
 `MatrixIndex`
 `Parser`
 `Spa`
+`SuperLU`
 
 ### Namespace aggregates (16)
 

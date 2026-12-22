@@ -274,7 +274,7 @@ package exports only `.`, and `transpose` is taken.
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-matrix` (163 exports).
+> `@danielsimonjr/mathts-matrix` (243 exports).
 
 ### Functions by category
 
@@ -310,11 +310,17 @@ package exports only `.`, and `transpose` is taken.
 `unaryMinus`
 `zeros`
 
-**Factory / uncategorized** (105):
+**Factory / uncategorized** (175):
+`aslinearoperator`
 `assertDenseMatrixSize`
 `balanceForEig`
+`bicg`
+`bicgstabl`
+`cgs`
 `cholesky`
 `clearFeatureCache`
+`colamd`
+`colperm`
 `cond`
 `condest`
 `createBackendManager`
@@ -325,14 +331,25 @@ package exports only `.`, and `transpose` is taken.
 `decompositionInputToDenseMatrix`
 `decompositionInputToNestedArray`
 `densifyForSolver`
+`density`
 `destroyGlobalGPU`
 `destroyGlobalGPUBackend`
 `detectGPUCapabilities`
 `detectWasmFeatures`
+`diags`
+`dissect`
+`dmperm`
 `eig`
+`eigsSparse`
 `eigvals`
 `eigvalsWasm`
 `eigWasm`
+`equilibrate`
+`etree`
+`expmMultiply`
+`factorized`
+`funmMultiplyKrylov`
+`gcrotmk`
 `getCachedFeatures`
 `getGlobalGPUBackend`
 `getGlobalGPUContext`
@@ -343,15 +360,23 @@ package exports only `.`, and `transpose` is taken.
 `initializeParallelMatrix`
 `isAtomicsAvailable`
 `isDenseMatrix`
+`isLinearOperator`
 `isMatrix`
 `isNativeMatrix`
 `isPackedMatrixDescriptor`
 `isSharedMemoryAvailable`
+`issparse`
 `isSparseMatrix`
+`isspmatrix`
+`isSptriangular`
 `isTypedScalar`
 `isWasmAvailable`
+`lgmres`
+`lobpcg`
 `lowRankApprox`
 `lq`
+`lsmr`
+`lsqr`
 `lstsq`
 `lu`
 `luSolve`
@@ -362,8 +387,11 @@ package exports only `.`, and `transpose` is taken.
 `matrixSchur`
 `matrixSqrtm`
 `nestedMatrixShape`
+`nnz`
+`nonzeros`
 `norm2`
 `normFro`
+`onenormest`
 `parallelDiag`
 `parallelDotMultiply`
 `parallelIdentity`
@@ -403,19 +431,61 @@ package exports only `.`, and `transpose` is taken.
 `parallelRandom`
 `parallelUnaryMinus`
 `parallelZeros`
+`pcg`
 `pinv`
 `powerIteration`
 `ql`
+`qmr`
 `qr`
 `qrPivoted`
 `readRightHandSide`
 `rq`
 `singularValues`
+`spalloc`
+`sparseBlockDiag`
+`sparseBmat`
+`sparseConnectedComponents`
+`sparseExpm`
+`sparseEye`
+`sparseFind`
+`sparseHstack`
+`sparseInv`
+`sparseKron`
+`sparseKronsum`
+`sparseMatrixPower`
+`sparseVstack`
+`spaugment`
+`spbandwidth`
+`spdiags`
 `spectralRadiusWasm`
+`spfun`
+`spilu`
+`splu`
+`spnorm`
+`spones`
+`sprand`
+`sprandn`
+`sprandsym`
+`sprank`
+`spsolve`
+`spsolveTriangular`
 `svd`
 `svdWasm`
+`symamd`
+`symbfact`
+`symmlq`
+`symrcm`
 `terminateParallelMatrix`
+`tfqmr`
+`tobsr`
+`tocoo`
+`tocsc`
+`tocsr`
+`todia`
+`todok`
+`tolil`
 `transposeNestedArray`
+`unmesh`
 
 ### Constants & values (12)
 
@@ -432,21 +502,31 @@ package exports only `.`, and `transpose` is taken.
 `parallelMatrixOperations`
 `wasmBackend`
 
-### Classes & types (15)
+### Classes & types (25)
 
 `BackendManager`
 `BackendRegistry`
 `BatchExecutor`
+`BsrMatrix`
 `BufferPool`
+`CooMatrix`
+`CscMatrix`
+`CsrMatrix`
 `DenseMatrix`
+`DiaMatrix`
+`DokMatrix`
 `GPUBackend`
 `GPUContext`
 `GPUMatrixBackend`
 `JSBackend`
+`LaplacianNd`
+`LilMatrix`
+`LinearOperator`
 `Matrix`
 `ParallelBackend`
 `ShaderManager`
 `SparseMatrix`
+`SuperLU`
 `SyncManager`
 `WASMBackend`
 

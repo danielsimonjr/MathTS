@@ -115,6 +115,7 @@ const DOMAIN_SUPPLEMENT = {
     'log10',
     'log1p',
     'log2',
+    'matvec',
     'multiply',
     'norm',
     'pow',
@@ -324,7 +325,7 @@ const DOMAIN_SUPPLEMENT = {
   'Interpolation & Curve Fitting': ['chebyshevFit', 'legendreFit', 'newtonInterp'],
   'Numerical Integration': ['simpsonF64', 'trapzF64'],
   'Relational & Comparison': ['compareUnits'],
-  'Matrix Construction & Manipulation': ['apply', 'diag', 'index'],
+  'Matrix Construction & Manipulation': ['apply', 'density', 'diag', 'index'],
   'Type Conversion': ['bigint', 'number', 'parseNumberWithConfig', 'string'],
   'Type Checking & Utilities': [
     'config',

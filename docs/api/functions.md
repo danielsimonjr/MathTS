@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1509 exports).
 
 ### Functions by category
 
@@ -1157,16 +1157,22 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `wishartSample` (statistics)
 `zipfPMF` (statistics)
 
-**Linear Algebra** (106):
+**Linear Algebra** (148):
+`aslinearoperator` (numeric)
+`bicg` (numeric)
 `bicgstab` (numeric)
+`bicgstabl` (numeric)
 `blockDiag` (composite)
 `care` (numeric)
 `cg` (numeric)
+`cgs` (numeric)
 `characteristicPolynomial` (typed)
 `cholesky` (typed)
 `choleskyDowndate` (composite)
 `choleskyUpdate` (composite)
 `circulant` (numeric)
+`colamd` (numeric)
+`colperm` (numeric)
 `companion` (numeric)
 `cosm` (numeric)
 `cross` (factories)
@@ -1182,18 +1188,27 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `det` (factories)
 `dftMatrix` (composite)
 `disableGpu` (typed)
+`dissect` (numeric)
 `dlyap` (numeric)
+`dmperm` (numeric)
 `eigs` (factories)
 `eigsh` (numeric)
+`eigsSparse` (numeric)
 `elementwiseChainGpuDispatch` (typed)
 `elementwiseChainReduceGpuDispatch` (typed)
+`equilibrate` (numeric)
+`etree` (numeric)
 `expm` (typed)
+`expmMultiply` (numeric)
+`factorized` (numeric)
 `fftGpuDispatch` (typed)
 `fiedlerMatrix` (composite)
 `fractionalMatrixPower` (composite)
 `funm` (numeric)
+`funmMultiplyKrylov` (numeric)
 `fuseUnaryChainAsync` (typed)
 `fuseUnaryChainReduceAsync` (typed)
+`gcrotmk` (numeric)
 `generalizedEig` (numeric)
 `gmres` (numeric)
 `gpuAdd` (typed)
@@ -1210,16 +1225,22 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `inv` (factories)
 `invHilbertMatrix` (composite)
 `isGpuEnabled` (typed)
+`isLinearOperator` (numeric)
+`isSptriangular` (numeric)
 `jordanForm` (typed)
 `khatriRao` (composite)
 `kron` (factories)
 `laplacianMatrix` (numeric)
 `ldl` (numeric)
 `leslieMatrix` (composite)
+`lgmres` (numeric)
+`lobpcg` (numeric)
 `logdet` (numeric)
 `lowRankApprox` (typed)
+`lsmr` (numeric)
 `lsolve` (factories)
 `lsolveAll` (factories)
+`lsqr` (numeric)
 `lup` (factories)
 `lusolve` (factories)
 `lyap` (factories)
@@ -1232,10 +1253,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `minres` (numeric)
 `norm2` (typed)
 `normFro` (typed)
+`onenormest` (numeric)
 `orth` (numeric)
 `pascalMatrix` (composite)
+`pcg` (numeric)
 `pinv` (typed)
 `polarDecomposition` (typed)
+`qmr` (numeric)
 `qr` (factories)
 `qz` (numeric)
 `rationalNullspace` (typed)
@@ -1250,10 +1274,27 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sinm` (numeric)
 `slu` (factories)
 `solveBanded` (numeric)
+`sparseConnectedComponents` (numeric)
+`sparseExpm` (numeric)
+`sparseInv` (numeric)
+`sparseMatrixPower` (numeric)
+`spaugment` (numeric)
+`spbandwidth` (numeric)
+`spilu` (numeric)
+`splu` (numeric)
+`spnorm` (numeric)
+`sprank` (numeric)
+`spsolve` (numeric)
+`spsolveTriangular` (numeric)
 `sqrtm` (factories)
 `subspaceAngles` (composite)
 `svds` (numeric)
 `sylvester` (factories)
+`symamd` (numeric)
+`symbfact` (numeric)
+`symmlq` (numeric)
+`symrcm` (numeric)
+`tfqmr` (numeric)
 `thomasSolve` (numeric)
 `toeplitz` (numeric)
 `toeplitzSolve` (numeric)
@@ -1261,16 +1302,19 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `transpose` (typed)
 `tril` (numeric)
 `triu` (numeric)
+`unmesh` (numeric)
 `usolve` (factories)
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (29):
+**Matrix Construction & Manipulation** (57):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
+`density` (numeric)
 `diag` (factories)
+`diags` (numeric)
 `diff` (factories)
 `filter` (factories)
 `flatten` (factories)
@@ -1279,11 +1323,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
+`issparse` (numeric)
+`isspmatrix` (numeric)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
+`nnz` (numeric)
+`nonzeros` (numeric)
 `ones` (factories)
 `partitionSelect` (factories)
 `range` (factories)
@@ -1292,8 +1340,30 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `row` (factories)
 `size` (factories)
 `sort` (factories)
+`spalloc` (numeric)
+`sparseBlockDiag` (numeric)
+`sparseBmat` (numeric)
+`sparseEye` (numeric)
+`sparseFind` (numeric)
+`sparseHstack` (numeric)
+`sparseKron` (numeric)
+`sparseKronsum` (numeric)
+`sparseVstack` (numeric)
+`spdiags` (numeric)
+`spfun` (numeric)
+`spones` (numeric)
+`sprand` (numeric)
+`sprandn` (numeric)
+`sprandsym` (numeric)
 `squeeze` (factories)
 `subset` (factories)
+`tobsr` (numeric)
+`tocoo` (numeric)
+`tocsc` (numeric)
+`tocsr` (numeric)
+`todia` (numeric)
+`todok` (numeric)
+`tolil` (numeric)
 `zeros` (factories)
 
 **Algebra** (50):
@@ -2118,17 +2188,27 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (19)
 
 `ArgumentsError`
+`BsrMatrix`
 `Chain`
+`CooMatrix`
+`CscMatrix`
+`CsrMatrix`
+`DiaMatrix`
+`DokMatrix`
 `FibonacciHeap`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LaplacianNd`
+`LilMatrix`
+`LinearOperator`
 `MatrixIndex`
 `Parser`
 `Spa`
+`SuperLU`
 
 ### Namespace aggregates (16)
 
