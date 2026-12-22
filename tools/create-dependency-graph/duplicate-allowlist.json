@@ -889,6 +889,19 @@
       "names": ["digits"],
       "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
+    },
+    {
+      "names": ["extrema"],
+      "filesGlob": ["core/src/numeric/stable.ts", "functions/src/image/p2-ndimage-filters.ts"],
+      "reason": "#1672: Distinct domain homonyms — core/src/numeric/stable.ts exports an internal 1-D slice min/max scan helper extrema(xs, start, end), whereas functions/src/image/p2-ndimage-filters.ts exports the public SciPy scipy.ndimage.extrema N-D labeled extrema finder returning { min, max, minPos, maxPos }."
+    },
+    {
+      "names": ["clip"],
+      "filesGlob": [
+        "tensor/src/operations/ndarray/public.ts",
+        "functions/src/image/p2-mathcad-matlab.ts"
+      ],
+      "reason": "#1672: Distinct domain homonyms — tensor/src/operations/ndarray/public.ts exports Tensor ndarray clip(x, min, max), whereas functions/src/image/p2-mathcad-matlab.ts exports Mathcad image-toolkit clip(img, minVal, maxVal) supporting ImageObject and nested 2-D/N-D image arrays."
     }
   ]
 }

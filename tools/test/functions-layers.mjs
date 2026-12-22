@@ -48,6 +48,7 @@ const DEFAULT_BASELINE_PATH = join(
 const DOMAINS = [
   'geometry',
   'graph',
+  'image',
   'ml',
   'numbertheory',
   'numeric',

@@ -12,6 +12,7 @@ const factoriesDir = resolve(root, 'functions/src/factories');
 const domains = [
   'geometry',
   'graph',
+  'image',
   'ml',
   'numbertheory',
   'numeric',
