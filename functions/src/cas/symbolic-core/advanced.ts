@@ -3,6 +3,7 @@ import {
   polyFromExpression,
   buchberger,
   polyToString as idealPolyToString,
+  type BuchbergerOptions,
 } from '../../typed/polynomial/ideal.js';
 import { renderPolynomial } from '../../typed/polynomial/render.js';
 import { gcdNumber } from '@danielsimonjr/mathts-core/internal';
@@ -80,27 +81,30 @@ export function asymptotic(
 /**
  * Compute a Groebner basis for a system of polynomial equations.
  *
- * Implements Buchberger's algorithm for small systems (up to 3 variables,
- * low degree). Polynomials are represented as expression strings set to 0.
- *
- * This is a simplified implementation that works with monomials represented
- * internally as coefficient maps.
+ * Implements Buchberger's algorithm for small systems. Polynomials are
+ * represented as expression strings set to 0. Supports monomial orderings
+ * `'lex'` (default), `'grlex'`, and `'grevlex'`, as well as optional prime
+ * `modulus` for bases over finite fields `F_p`.
  *
  * @param polys - Array of polynomial expression strings
  * @param vars - Variable names
+ * @param options - Optional `{ monomialOrder?: 'lex' | 'grlex' | 'grevlex', modulus?: number }`
  * @returns Array of Groebner basis polynomial strings
  *
  * @example
  * groebnerBasis(['x^2 + y - 1', 'x + y^2 - 1'], ['x', 'y'])
+ * groebnerBasis(['x^2 + y^2 - 1', 'x - y'], ['x', 'y'], { monomialOrder: 'grevlex' })
  */
-export function groebnerBasis(polys: string[], vars: string[]): string[] {
-  // B-5: real Buchberger over an EXACT AST-parsed representation. The former
-  // implementation returned the inputs "normalized" (no S-polynomials at all)
-  // through an evaluation-based coefficient extractor that could not tell x
-  // from x² — ⟨x²+y²−1, x−y⟩ came back containing x+y−1, which does not even
-  // vanish on the system's solutions. See typed/polynomial/ideal.ts.
+export function groebnerBasis(
+  polys: string[],
+  vars: string[],
+  options?: BuchbergerOptions
+): string[] {
+  if (!Array.isArray(polys) || !Array.isArray(vars)) {
+    throw new TypeError('groebnerBasis: polys and vars must be string arrays');
+  }
   const parsed = polys.map((s) => polyFromExpression(s, vars));
-  const basis = buchberger(parsed);
+  const basis = buchberger(parsed, options);
   return basis.map((b) => idealPolyToString(b, vars));
 }
 

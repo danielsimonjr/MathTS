@@ -203,22 +203,100 @@ export function jordanForm(AInput: NativeMatrixInput<number[][]>): JordanResult 
   const n = assertSquare(A, 'jordanForm');
   const { values, vectors } = eig(A, { computeVectors: true });
 
-  // Group eigenvalues by value (cluster nearby eigenvalues)
+  const scale = Math.max(1, ...A.flat().map((x) => Math.abs(x)));
   const tol = 1e-8;
-  const clusters: { value: f64; indices: i32[] }[] = [];
+  const coarseTol = 1e-4 * scale;
 
+  const verifyBlocks = (
+    lambda: f64,
+    blocks: Array<{ size: i32; vectors: number[][] }>,
+    expectedMult: i32
+  ): boolean => {
+    let count = 0;
+    for (const block of blocks) {
+      count += block.vectors.length;
+      for (let k = 0; k < block.vectors.length; k++) {
+        const vk = block.vectors[k];
+        const prev = k > 0 ? block.vectors[k - 1] : null;
+        let maxResid = 0;
+        let normV = 0;
+        for (let r = 0; r < n; r++) {
+          let av = 0;
+          for (let c = 0; c < n; c++) av += A[r][c] * vk[c];
+          const target = lambda * vk[r] + (prev ? prev[r] : 0);
+          maxResid = Math.max(maxResid, Math.abs(av - target));
+          normV = Math.max(normV, Math.abs(vk[r]), prev ? Math.abs(prev[r]) : 0);
+        }
+        if (maxResid > 1e-9 * scale * Math.max(1, normV)) return false;
+      }
+    }
+    return count === expectedMult;
+  };
+
+  // First group eigenvalues coarsely (defective blocks of size k split by O(eps^(1/k))).
+  const coarseClusters: { sumRe: f64; sumIm: f64; indices: i32[] }[] = [];
   for (let i = 0; i < values.length; i++) {
     const re = values[i].re;
+    const im = values[i].im;
     let found = false;
-    for (const cluster of clusters) {
-      if (Math.abs(cluster.value - re) < tol) {
-        cluster.indices.push(i);
+    for (const c of coarseClusters) {
+      const m = c.indices.length;
+      if (Math.hypot(c.sumRe / m - re, c.sumIm / m - im) < coarseTol) {
+        c.sumRe += re;
+        c.sumIm += im;
+        c.indices.push(i);
         found = true;
         break;
       }
     }
     if (!found) {
-      clusters.push({ value: re, indices: [i] });
+      coarseClusters.push({ sumRe: re, sumIm: im, indices: [i] });
+    }
+  }
+
+  // Refine each coarse cluster: accept cluster mean when it yields exact Jordan blocks
+  // (the trace/mean cancels O(eps^(1/k)) splitting back to O(eps)), otherwise split at `tol`.
+  const clusters: {
+    value: f64;
+    indices: i32[];
+    verifiedBlocks?: Array<{ size: i32; vectors: number[][] }>;
+  }[] = [];
+  for (const cc of coarseClusters) {
+    if (cc.indices.length === 1) {
+      clusters.push({ value: cc.sumRe, indices: cc.indices });
+      continue;
+    }
+    const meanRe = cc.sumRe / cc.indices.length;
+    const meanIm = cc.sumIm / cc.indices.length;
+    if (Math.abs(meanIm) < coarseTol) {
+      const AminusLI = cloneMatrix(A);
+      for (let i = 0; i < n; i++) AminusLI[i][i] -= meanRe;
+      const geoMult = n - matrixRankInternal(AminusLI, tol);
+      if (geoMult > 0 && geoMult < cc.indices.length) {
+        const blocks = buildJordanBlocks(A, meanRe, cc.indices.length, geoMult, n, tol);
+        if (verifyBlocks(meanRe, blocks, cc.indices.length)) {
+          clusters.push({ value: meanRe, indices: cc.indices, verifiedBlocks: blocks });
+          continue;
+        }
+      }
+    }
+    // Split into tight fine clusters at `tol`
+    const fine: { sumRe: f64; indices: i32[] }[] = [];
+    for (const idx of cc.indices) {
+      const re = values[idx].re;
+      let matched = false;
+      for (const f of fine) {
+        if (Math.abs(f.sumRe / f.indices.length - re) < tol) {
+          f.sumRe += re;
+          f.indices.push(idx);
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) fine.push({ sumRe: re, indices: [idx] });
+    }
+    for (const f of fine) {
+      clusters.push({ value: f.sumRe / f.indices.length, indices: f.indices });
     }
   }
 
@@ -233,6 +311,20 @@ export function jordanForm(AInput: NativeMatrixInput<number[][]>): JordanResult 
   for (const cluster of clusters) {
     const lambda = cluster.value;
     const algebraicMult = cluster.indices.length;
+
+    if (cluster.verifiedBlocks) {
+      for (const block of cluster.verifiedBlocks) {
+        for (let k = 0; k < block.size; k++) {
+          J[pos + k][pos + k] = lambda;
+          if (k < block.size - 1) {
+            J[pos + k][pos + k + 1] = 1; // superdiagonal 1s
+          }
+          Pcols.push(block.vectors[k]);
+        }
+        pos += block.size;
+      }
+      continue;
+    }
 
     // Compute geometric multiplicity: dim(null(A - lambda*I))
     const AminusLI = cloneMatrix(A);

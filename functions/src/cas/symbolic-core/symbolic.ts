@@ -52,7 +52,15 @@ export {
   summation,
   symbolicProduct,
 } from './internal.js';
-export { assume, getAssumptions, clearAssumptions } from './internal.js';
+export {
+  type AssumptionBounds,
+  assume,
+  getAssumptions,
+  getAssumptionBounds,
+  hasAssumption,
+  clearAssumptions,
+} from './internal.js';
+export type { BuchbergerOptions, MonomialOrder } from '../../typed/polynomial/ideal.js';
 export {
   asymptotic,
   groebnerBasis,

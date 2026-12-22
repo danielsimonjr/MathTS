@@ -28,6 +28,7 @@ import {
   isFraction,
   isUnitValue,
 } from '@danielsimonjr/mathts-core';
+import { isSymValue, makeSymValue, type SymValue } from '../shared/sym-brand.js';
 import type { UnitInstance as Unit } from '@danielsimonjr/mathts-core';
 
 // =============================================================================
@@ -112,8 +113,27 @@ export const not = mathTyped('not', {
 // and — logical AND
 // =============================================================================
 
+/** Combine operands into a symbolic conjunction when at least one operand is a `SymValue`. */
+function symbolicAnd(values: readonly unknown[]): boolean | SymValue {
+  const parts: string[] = [];
+  for (const v of values) {
+    if (isSymValue(v)) {
+      const t = v.expr.trim();
+      if (t === 'false' || t === '0') return false;
+      if (t === 'true' || t === '1') continue;
+      parts.push(t.includes('||') || t.includes('&&') ? `(${t})` : t);
+    } else if (!isTruthy(v)) {
+      return false;
+    }
+  }
+  if (parts.length === 0) return true;
+  if (parts.length === 1) return makeSymValue(parts[0]);
+  return makeSymValue(parts.join(' && '));
+}
+
 /**
- * Logical `and`. Returns true when both inputs are truthy (non-zero/non-empty).
+ * Logical `and`. Returns true when both inputs are truthy (non-zero/non-empty),
+ * or a symbolic conjunction when any operand is a symbolic expression (`SymExpr`).
  *
  * @example
  * ```typescript
@@ -124,7 +144,8 @@ export const not = mathTyped('not', {
  */
 export const and = mathTyped('and', {
   ...collectionBinaryRows('and'),
-  'any, any': (a: unknown, b: unknown): boolean => isTruthy(a) && isTruthy(b),
+  'any, any': (a: unknown, b: unknown): boolean | SymValue =>
+    isSymValue(a) || isSymValue(b) ? symbolicAnd([a, b]) : isTruthy(a) && isTruthy(b),
 
   'number, number': (a: number, b: number): boolean => isTruthyNumber(a) && isTruthyNumber(b),
 
@@ -147,8 +168,11 @@ export const and = mathTyped('and', {
   // Variadic: reduce-and over three or more arbitrary values.
   // Note: typed-function passes rest args as [[val1, val2, ...]], so rest[0]
   // is the flat array of remaining values.
-  'any, any, ...any': (a: unknown, b: unknown, ...rest: unknown[]): boolean => {
+  'any, any, ...any': (a: unknown, b: unknown, ...rest: unknown[]): boolean | SymValue => {
     const restArr = rest[0] as unknown[];
+    if (isSymValue(a) || isSymValue(b) || restArr.some(isSymValue)) {
+      return symbolicAnd([a, b, ...restArr]);
+    }
     return isTruthy(a) && isTruthy(b) && restArr.every(isTruthy);
   },
 });

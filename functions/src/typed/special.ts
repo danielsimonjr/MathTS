@@ -40,9 +40,12 @@ import besselKernels, {
 import ellipticKernels, { ellipticK, ellipticE } from './special/elliptic.js';
 import orthogonalKernels, {
   chebyshevT,
+  chebyshevU,
   hermiteH,
   laguerreL,
   legendreP,
+  bernstein,
+  bernsteinMatrix,
 } from './special/orthogonal-polynomials.js';
 import lambertKernels, {
   lambertW,
@@ -86,9 +89,12 @@ export {
   ellipticK,
   ellipticE,
   chebyshevT,
+  chebyshevU,
   hermiteH,
   laguerreL,
   legendreP,
+  bernstein,
+  bernsteinMatrix,
   lambertW,
   cosIntegral,
   sinIntegral,
@@ -139,9 +145,12 @@ export const typedSpecial = {
   ellipticK,
   ellipticE,
   chebyshevT,
+  chebyshevU,
   hermiteH,
   laguerreL,
   legendreP,
+  bernstein,
+  bernsteinMatrix,
   lambertW,
   erfi,
   cosIntegral,
