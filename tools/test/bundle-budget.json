@@ -15,7 +15,7 @@
     "matrix/dist/internal.js": 417792,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
-    "tensor/dist/index.js": 290816,
+    "tensor/dist/index.js": 303104,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
