@@ -5277,7 +5277,13 @@
       "AcotCallable": {
         "kind": "type"
       },
+      "AcousticPDEComponent": {
+        "kind": "function"
+      },
       "AcscCallable": {
+        "kind": "type"
+      },
+      "AdaptMeshResult": {
         "kind": "type"
       },
       "AddCallable": {
@@ -5291,6 +5297,9 @@
       },
       "AnalogProto": {
         "kind": "type"
+      },
+      "AnalyticGeometry": {
+        "kind": "function"
       },
       "Anova2Effect": {
         "kind": "type"
@@ -5406,6 +5415,12 @@
       "BoundaryDatum": {
         "kind": "type"
       },
+      "BoundaryMeshRegion": {
+        "kind": "function"
+      },
+      "BoundaryMeshRegionView": {
+        "kind": "type"
+      },
       "BoxLcpOptions": {
         "kind": "type"
       },
@@ -5511,6 +5526,9 @@
       "ConnectedComponentsResult": {
         "kind": "type"
       },
+      "ConservativeConvectionPDETerm": {
+        "kind": "function"
+      },
       "ConstrainedOptions": {
         "kind": "type"
       },
@@ -5519,6 +5537,9 @@
       },
       "ConvMode": {
         "kind": "type"
+      },
+      "ConvectionPDETerm": {
+        "kind": "function"
       },
       "ConvexHullResult": {
         "kind": "type"
@@ -5634,6 +5655,9 @@
       "DelaunayResult": {
         "kind": "type"
       },
+      "DerivativePDETerm": {
+        "kind": "function"
+      },
       "DescribeResult": {
         "kind": "type"
       },
@@ -5655,6 +5679,9 @@
       "DiaMatrix": {
         "kind": "function"
       },
+      "DiffusionPDETerm": {
+        "kind": "function"
+      },
       "DigitalFilter": {
         "kind": "function"
       },
@@ -5667,11 +5694,17 @@
       "DimensionInference": {
         "kind": "type"
       },
+      "DirichletCondition": {
+        "kind": "function"
+      },
       "DiscrepancyMethod": {
         "kind": "type"
       },
       "DiscrepancyOptions": {
         "kind": "type"
+      },
+      "DiscreteGeometry": {
+        "kind": "function"
       },
       "DiscretizeMethod": {
         "kind": "type"
@@ -5697,11 +5730,20 @@
       "DualFn": {
         "kind": "type"
       },
+      "DuckImplicitRegion": {
+        "kind": "type"
+      },
+      "DuckMeshRegion": {
+        "kind": "type"
+      },
       "EARTH_RADIUS_KM": {
         "kind": "number"
       },
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
+      },
+      "EigenResults": {
+        "kind": "function"
       },
       "EigenvectorOptions": {
         "kind": "type"
@@ -5729,6 +5771,12 @@
       },
       "EigshResult": {
         "kind": "type"
+      },
+      "ElectricCurrentPDEComponent": {
+        "kind": "function"
+      },
+      "ElectrostaticPDEComponent": {
+        "kind": "function"
       },
       "ElementwiseLeaf": {
         "kind": "type"
@@ -5764,6 +5812,27 @@
         "kind": "type"
       },
       "ExtraWindowName": {
+        "kind": "type"
+      },
+      "FEMesh": {
+        "kind": "function"
+      },
+      "FEMeshBoundaryEdge": {
+        "kind": "type"
+      },
+      "FEMeshBoundaryFace": {
+        "kind": "type"
+      },
+      "FEMeshData": {
+        "kind": "type"
+      },
+      "FEModel": {
+        "kind": "function"
+      },
+      "FEModelOptions": {
+        "kind": "type"
+      },
+      "FEModelView": {
         "kind": "type"
       },
       "FTestResult": {
@@ -5837,6 +5906,9 @@
       },
       "FixedPointOptions": {
         "kind": "type"
+      },
+      "FluidFlowPDEComponent": {
+        "kind": "function"
       },
       "ForcingFunction": {
         "kind": "type"
@@ -6018,6 +6090,9 @@
       "GradientFilterOptions": {
         "kind": "type"
       },
+      "GradientPDEResult": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -6029,6 +6104,12 @@
       },
       "HaltonOptions": {
         "kind": "type"
+      },
+      "HeatTransferPDEComponent": {
+        "kind": "function"
+      },
+      "HelmholtzPDEComponent": {
+        "kind": "function"
       },
       "Help": {
         "kind": "function"
@@ -6084,7 +6165,13 @@
       "ImportOptions": {
         "kind": "type"
       },
+      "Inactive": {
+        "kind": "function"
+      },
       "IndicesOptions": {
+        "kind": "type"
+      },
+      "InterpolatablePDEResult": {
         "kind": "type"
       },
       "Interval": {
@@ -6426,6 +6513,9 @@
       "NestedValues": {
         "kind": "type"
       },
+      "NeumannValue": {
+        "kind": "function"
+      },
       "NewtonOptions": {
         "kind": "type"
       },
@@ -6465,6 +6555,15 @@
       "NumericTypedArray": {
         "kind": "type"
       },
+      "NumolBCEntry": {
+        "kind": "type"
+      },
+      "NumolOptions": {
+        "kind": "type"
+      },
+      "NumolResult": {
+        "kind": "type"
+      },
       "ODEMatrixSolution": {
         "kind": "type"
       },
@@ -6493,6 +6592,219 @@
         "kind": "type"
       },
       "PCAResult": {
+        "kind": "type"
+      },
+      "PDEAcousticParams": {
+        "kind": "type"
+      },
+      "PDEAdaptOptions": {
+        "kind": "type"
+      },
+      "PDEAnalysisType": {
+        "kind": "type"
+      },
+      "PDEBCDescriptor": {
+        "kind": "type"
+      },
+      "PDEBCInput": {
+        "kind": "type"
+      },
+      "PDEBoundaryCondition": {
+        "kind": "type"
+      },
+      "PDEBoundaryConditionOptions": {
+        "kind": "type"
+      },
+      "PDEBoundaryConditionType": {
+        "kind": "type"
+      },
+      "PDEBoundaryMeshRegionOptions": {
+        "kind": "type"
+      },
+      "PDECoeffCallback": {
+        "kind": "type"
+      },
+      "PDECoeffValue": {
+        "kind": "type"
+      },
+      "PDECoefficientAssignment": {
+        "kind": "type"
+      },
+      "PDECoefficientsOptions": {
+        "kind": "type"
+      },
+      "PDEComponentDescriptor": {
+        "kind": "type"
+      },
+      "PDEDecsgResult": {
+        "kind": "type"
+      },
+      "PDEDimension": {
+        "kind": "type"
+      },
+      "PDEDirichletDescriptor": {
+        "kind": "type"
+      },
+      "PDEElectricCurrentParams": {
+        "kind": "type"
+      },
+      "PDEElectrostaticParams": {
+        "kind": "type"
+      },
+      "PDEFEMatrices": {
+        "kind": "type"
+      },
+      "PDEFarFieldBCInput": {
+        "kind": "type"
+      },
+      "PDEFluidFlowParams": {
+        "kind": "type"
+      },
+      "PDEGeometricOrder": {
+        "kind": "type"
+      },
+      "PDEGeometry": {
+        "kind": "function"
+      },
+      "PDEGeometryCell": {
+        "kind": "type"
+      },
+      "PDEGeometryData": {
+        "kind": "type"
+      },
+      "PDEGeometryEdge": {
+        "kind": "type"
+      },
+      "PDEGeometryFace": {
+        "kind": "type"
+      },
+      "PDEGeometryInput": {
+        "kind": "type"
+      },
+      "PDEGradientResult": {
+        "kind": "type"
+      },
+      "PDEHeatTransferParams": {
+        "kind": "type"
+      },
+      "PDEHelmholtzParams": {
+        "kind": "type"
+      },
+      "PDEICDescriptor": {
+        "kind": "type"
+      },
+      "PDEICInput": {
+        "kind": "type"
+      },
+      "PDEInactiveDescriptor": {
+        "kind": "type"
+      },
+      "PDEInitMeshResult": {
+        "kind": "type"
+      },
+      "PDEInitialCondition": {
+        "kind": "type"
+      },
+      "PDEInitialConditionOptions": {
+        "kind": "type"
+      },
+      "PDEInitialValue": {
+        "kind": "type"
+      },
+      "PDEInterpolant": {
+        "kind": "function"
+      },
+      "PDEJiggleOptions": {
+        "kind": "type"
+      },
+      "PDELoadDescriptor": {
+        "kind": "type"
+      },
+      "PDELoadInput": {
+        "kind": "type"
+      },
+      "PDELocation": {
+        "kind": "type"
+      },
+      "PDEMaterialProperties": {
+        "kind": "type"
+      },
+      "PDEMaterialPropertiesInput": {
+        "kind": "type"
+      },
+      "PDEMeshOptions": {
+        "kind": "type"
+      },
+      "PDEModel": {
+        "kind": "function"
+      },
+      "PDEModelView": {
+        "kind": "type"
+      },
+      "PDENeumannDescriptor": {
+        "kind": "type"
+      },
+      "PDEPeBCFun": {
+        "kind": "type"
+      },
+      "PDEPeFun": {
+        "kind": "type"
+      },
+      "PDEPeICFun": {
+        "kind": "type"
+      },
+      "PDEPeOptions": {
+        "kind": "type"
+      },
+      "PDEPeResult": {
+        "kind": "type"
+      },
+      "PDEPeriodicDescriptor": {
+        "kind": "type"
+      },
+      "PDERadiationInput": {
+        "kind": "type"
+      },
+      "PDERadiationSettings": {
+        "kind": "type"
+      },
+      "PDEReduceOptions": {
+        "kind": "type"
+      },
+      "PDERegionType": {
+        "kind": "type"
+      },
+      "PDERegionTypeInput": {
+        "kind": "type"
+      },
+      "PDEShapeDescriptor": {
+        "kind": "type"
+      },
+      "PDESolveOptions": {
+        "kind": "type"
+      },
+      "PDESolveResult": {
+        "kind": "type"
+      },
+      "PDEState": {
+        "kind": "type"
+      },
+      "PDESurfaceToSurfaceInput": {
+        "kind": "type"
+      },
+      "PDESurfaceToSurfaceSettings": {
+        "kind": "type"
+      },
+      "PDETermDescriptor": {
+        "kind": "type"
+      },
+      "PDEValResult": {
+        "kind": "type"
+      },
+      "PDEVariableSpec": {
+        "kind": "type"
+      },
+      "PDEVariablesInput": {
         "kind": "type"
       },
       "PadlenOptions": {
@@ -6536,6 +6848,9 @@
       },
       "PcgOptions": {
         "kind": "type"
+      },
+      "PeriodicBoundaryCondition": {
+        "kind": "function"
       },
       "PeriodicSingularity": {
         "kind": "type"
@@ -6749,6 +7064,12 @@
       },
       "RealVariantCallable": {
         "kind": "type"
+      },
+      "ReducedStructuralModel": {
+        "kind": "function"
+      },
+      "ReducedThermalModel": {
+        "kind": "function"
       },
       "RegularizedRegressionResult": {
         "kind": "type"
@@ -6990,6 +7311,9 @@
       "StateSpace": {
         "kind": "type"
       },
+      "StationaryResults": {
+        "kind": "function"
+      },
       "StdCallable": {
         "kind": "type"
       },
@@ -7052,6 +7376,9 @@
       },
       "TanhSinhOptions": {
         "kind": "type"
+      },
+      "TimeDependentResults": {
+        "kind": "function"
       },
       "TimeResponseResult": {
         "kind": "type"
@@ -7182,13 +7509,31 @@
       "acsch": {
         "kind": "function"
       },
+      "adaptmesh": {
+        "kind": "function"
+      },
       "add": {
+        "kind": "function"
+      },
+      "addCell": {
+        "kind": "function"
+      },
+      "addFace": {
+        "kind": "function"
+      },
+      "addGeometryCell": {
         "kind": "function"
       },
       "addNode": {
         "kind": "function"
       },
       "addScalar": {
+        "kind": "function"
+      },
+      "addVertex": {
+        "kind": "function"
+      },
+      "addVoid": {
         "kind": "function"
       },
       "adfuller": {
@@ -7228,6 +7573,9 @@
         "kind": "function"
       },
       "apply": {
+        "kind": "function"
+      },
+      "applyBoundaryCondition": {
         "kind": "function"
       },
       "arange": {
@@ -7273,6 +7621,9 @@
         "kind": "function"
       },
       "aslinearoperator": {
+        "kind": "function"
+      },
+      "assembleFEMatrices": {
         "kind": "function"
       },
       "assume": {
@@ -7573,6 +7924,18 @@
         "kind": "function"
       },
       "ceil": {
+        "kind": "function"
+      },
+      "cellEdges": {
+        "kind": "function"
+      },
+      "cellFaces": {
+        "kind": "function"
+      },
+      "cellIC": {
+        "kind": "function"
+      },
+      "cellLoad": {
         "kind": "function"
       },
       "centeredInterval": {
@@ -8058,6 +8421,9 @@
       "createNthRoot": {
         "kind": "function"
       },
+      "createPDEResults": {
+        "kind": "function"
+      },
       "createPow": {
         "kind": "function"
       },
@@ -8124,6 +8490,9 @@
       "createXgcd": {
         "kind": "function"
       },
+      "createpde": {
+        "kind": "function"
+      },
       "cross": {
         "kind": "function"
       },
@@ -8167,6 +8536,9 @@
         "kind": "function"
       },
       "csd": {
+        "kind": "function"
+      },
+      "csgdel": {
         "kind": "function"
       },
       "cspline": {
@@ -8238,6 +8610,9 @@
       "deconvolve": {
         "kind": "function"
       },
+      "decsg": {
+        "kind": "function"
+      },
       "deepEqual": {
         "kind": "function"
       },
@@ -8251,6 +8626,9 @@
         "kind": "function"
       },
       "delaunayTriangulation": {
+        "kind": "function"
+      },
+      "deleteCell": {
         "kind": "function"
       },
       "deleteNode": {
@@ -8448,6 +8826,15 @@
       "ecdf": {
         "kind": "function"
       },
+      "edgeBC": {
+        "kind": "function"
+      },
+      "edgeIC": {
+        "kind": "function"
+      },
+      "edgeLoad": {
+        "kind": "function"
+      },
       "efimovFactor": {
         "kind": "number"
       },
@@ -8592,7 +8979,16 @@
       "evaluate": {
         "kind": "function"
       },
+      "evaluateCGradient": {
+        "kind": "function"
+      },
+      "evaluateGradient": {
+        "kind": "function"
+      },
       "evaluateScalar": {
+        "kind": "function"
+      },
+      "evaluateSolution": {
         "kind": "function"
       },
       "eventDetection": {
@@ -8643,6 +9039,9 @@
       "exponentialWindow": {
         "kind": "function"
       },
+      "extrude": {
+        "kind": "function"
+      },
       "eye": {
         "kind": "function"
       },
@@ -8661,6 +9060,21 @@
       "fTest": {
         "kind": "function"
       },
+      "faceBC": {
+        "kind": "function"
+      },
+      "faceEdges": {
+        "kind": "function"
+      },
+      "faceIC": {
+        "kind": "function"
+      },
+      "faceLoad": {
+        "kind": "function"
+      },
+      "facesAttachedToEdges": {
+        "kind": "function"
+      },
       "factor": {
         "kind": "function"
       },
@@ -8673,10 +9087,19 @@
       "fallingFactorial": {
         "kind": "function"
       },
+      "farFieldBC": {
+        "kind": "function"
+      },
       "faraday": {
         "kind": "object"
       },
       "fareySequence": {
+        "kind": "function"
+      },
+      "fegeometry": {
+        "kind": "function"
+      },
+      "femodel": {
         "kind": "function"
       },
       "fermiCoupling": {
@@ -8740,6 +9163,24 @@
         "kind": "function"
       },
       "filtord": {
+        "kind": "function"
+      },
+      "findBoundaryConditions": {
+        "kind": "function"
+      },
+      "findCell": {
+        "kind": "function"
+      },
+      "findCoefficients": {
+        "kind": "function"
+      },
+      "findElements": {
+        "kind": "function"
+      },
+      "findInitialConditions": {
+        "kind": "function"
+      },
+      "findNodes": {
         "kind": "function"
       },
       "findPeaks": {
@@ -9000,10 +9441,25 @@
       "generalizedEig": {
         "kind": "function"
       },
+      "generateMesh": {
+        "kind": "function"
+      },
       "geometricDiscrepancy": {
         "kind": "function"
       },
       "geometricPMF": {
+        "kind": "function"
+      },
+      "geometryArea": {
+        "kind": "function"
+      },
+      "geometryFromEdges": {
+        "kind": "function"
+      },
+      "geometryFromMesh": {
+        "kind": "function"
+      },
+      "geometryIntersect": {
         "kind": "function"
       },
       "geomspace": {
@@ -9210,6 +9666,9 @@
       "hotellingT2": {
         "kind": "function"
       },
+      "hull": {
+        "kind": "function"
+      },
       "hungarian": {
         "kind": "function"
       },
@@ -9315,6 +9774,9 @@
       "importFactory": {
         "kind": "function"
       },
+      "importGeometry": {
+        "kind": "function"
+      },
       "impulseResponse": {
         "kind": "function"
       },
@@ -9357,6 +9819,9 @@
       "initializeStatistics": {
         "kind": "function"
       },
+      "initmesh": {
+        "kind": "function"
+      },
       "insertNode": {
         "kind": "function"
       },
@@ -9379,6 +9844,9 @@
         "kind": "function"
       },
       "interpolate": {
+        "kind": "function"
+      },
+      "interpolateSolution": {
         "kind": "function"
       },
       "intersect": {
@@ -9703,6 +10171,9 @@
         "kind": "function"
       },
       "jarqueBera": {
+        "kind": "function"
+      },
+      "jigglemesh": {
         "kind": "function"
       },
       "jordanForm": {
@@ -10098,6 +10569,9 @@
       "mat4Perspective": {
         "kind": "function"
       },
+      "materialProperties": {
+        "kind": "function"
+      },
       "mathieuA": {
         "kind": "function"
       },
@@ -10476,6 +10950,9 @@
       "numericallyEquivalent": {
         "kind": "function"
       },
+      "numol": {
+        "kind": "function"
+      },
       "nuttallWindow": {
         "kind": "function"
       },
@@ -10663,6 +11140,18 @@
         "kind": "function"
       },
       "pchipInterp": {
+        "kind": "function"
+      },
+      "pdeInterpolant": {
+        "kind": "function"
+      },
+      "pdepe": {
+        "kind": "function"
+      },
+      "pdesolve": {
+        "kind": "function"
+      },
+      "pdeval": {
         "kind": "function"
       },
       "peakWidths": {
@@ -11022,6 +11511,9 @@
       "reduce": {
         "kind": "function"
       },
+      "reducePDEModel": {
+        "kind": "function"
+      },
       "reducedPlanckConstant": {
         "kind": "object"
       },
@@ -11253,6 +11745,9 @@
       "setEqual": {
         "kind": "function"
       },
+      "setInitialConditions": {
+        "kind": "function"
+      },
       "setIntersect": {
         "kind": "function"
       },
@@ -11278,6 +11773,9 @@
         "kind": "function"
       },
       "setUnion": {
+        "kind": "function"
+      },
+      "setupRadiation": {
         "kind": "function"
       },
       "shapiroWilkTest": {
@@ -11424,6 +11922,9 @@
       "solveExact": {
         "kind": "function"
       },
+      "solveFEModel": {
+        "kind": "function"
+      },
       "solveODE": {
         "kind": "function"
       },
@@ -11437,6 +11938,12 @@
         "kind": "function"
       },
       "solveParameterDimensions": {
+        "kind": "function"
+      },
+      "solvepde": {
+        "kind": "function"
+      },
+      "solvepdeeig": {
         "kind": "function"
       },
       "sort": {
@@ -11512,6 +12019,9 @@
         "kind": "function"
       },
       "spearmanr": {
+        "kind": "function"
+      },
+      "specifyCoefficients": {
         "kind": "function"
       },
       "spectralClustering": {
@@ -11719,6 +12229,9 @@
         "kind": "function"
       },
       "summation": {
+        "kind": "function"
+      },
+      "surfaceToSurfaceSettings": {
         "kind": "function"
       },
       "svds": {
@@ -12076,6 +12589,15 @@
         "kind": "function"
       },
       "vec3Sub": {
+        "kind": "function"
+      },
+      "vertexBC": {
+        "kind": "function"
+      },
+      "vertexIC": {
+        "kind": "function"
+      },
+      "vertexLoad": {
         "kind": "function"
       },
       "vmd": {

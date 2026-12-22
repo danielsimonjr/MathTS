@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1746 exports).
+> `@danielsimonjr/mathts-functions` (1838 exports).
 
 ### Functions by category
 
@@ -1889,10 +1889,19 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (440):
+**Other exports (uncategorized)** (521):
 `acosd` (typed)
 `acotd` (typed)
+`AcousticPDEComponent` (pde)
 `acscd` (typed)
+`adaptmesh` (pde)
+`addCell` (pde)
+`addFace` (pde)
+`addGeometryCell` (pde)
+`addVertex` (pde)
+`addVoid` (pde)
+`AnalyticGeometry` (pde)
+`applyBoundaryCondition` (pde)
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
@@ -1901,6 +1910,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `asecd` (typed)
 `asind` (typed)
 `aslinearoperator` (numeric)
+`assembleFEMatrices` (pde)
 `atan2d` (typed)
 `atand` (typed)
 `bandpass` (signal)
@@ -1919,6 +1929,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cart2sph` (typed)
 `cceps` (signal)
 `cconv` (signal)
+`cellEdges` (pde)
+`cellFaces` (pde)
+`cellIC` (pde)
+`cellLoad` (pde)
 `centeredInterval` (numeric)
 `cepstrumArray` (signal)
 `cfirpm` (signal)
@@ -1933,6 +1947,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `colperm` (numeric)
 `compile` (support)
 `computeUncertainty` (cas)
+`ConservativeConvectionPDETerm` (pde)
+`ConvectionPDETerm` (pde)
 `convmtx` (signal)
 `convn` (signal)
 `copy` (typed)
@@ -1988,6 +2004,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createMod` (factories)
 `createNorm` (factories)
 `createNthRoot` (factories)
+`createpde` (pde)
+`createPDEResults` (pde)
 `createPow` (factories)
 `createRound` (factories)
 `createSec` (factories)
@@ -2010,23 +2028,35 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createVariance` (factories)
 `createXgcd` (factories)
 `cscd` (typed)
+`csgdel` (pde)
 `cyl2xyz` (typed)
 `dctn` (signal)
+`decsg` (pde)
+`deleteCell` (pde)
 `den` (typed)
+`DerivativePDETerm` (pde)
 `designfilt` (signal)
 `dht` (signal)
 `diagflat` (typed)
 `diagMatrix` (typed)
 `diags` (numeric)
+`DiffusionPDETerm` (pde)
 `digitalFilter` (signal)
 `digitrevorder` (signal)
 `digits` (typed)
+`DirichletCondition` (pde)
+`DiscreteGeometry` (pde)
 `dissect` (numeric)
 `dmperm` (numeric)
 `dmsList` (typed)
 `dstn` (signal)
+`edgeBC` (pde)
+`edgeIC` (pde)
+`edgeLoad` (pde)
 `eigsSparse` (numeric)
 `eigSym3` (geometry)
+`ElectricCurrentPDEComponent` (pde)
+`ElectrostaticPDEComponent` (pde)
 `ellipap` (signal)
 `ellipord` (signal)
 `emd` (signal)
@@ -2035,9 +2065,21 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `eqtflength` (signal)
 `equilibrate` (numeric)
 `etree` (numeric)
+`evaluateCGradient` (pde)
+`evaluateGradient` (pde)
+`evaluateSolution` (pde)
 `expmMultiply` (numeric)
+`extrude` (pde)
 `eye` (typed)
+`faceBC` (pde)
+`faceEdges` (pde)
+`faceIC` (pde)
+`faceLoad` (pde)
+`facesAttachedToEdges` (pde)
 `factorized` (numeric)
+`farFieldBC` (pde)
+`fegeometry` (pde)
+`femodel` (pde)
 `fft2` (signal)
 `fftconvolve` (signal)
 `fftfilt` (signal)
@@ -2047,6 +2089,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `filternorm` (signal)
 `filtic` (signal)
 `filtord` (signal)
+`findBoundaryConditions` (pde)
+`findCell` (pde)
+`findCoefficients` (pde)
+`findElements` (pde)
+`findInitialConditions` (pde)
+`findNodes` (pde)
 `fir1` (signal)
 `fir2` (signal)
 `fircls` (signal)
@@ -2056,6 +2104,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `firtype` (signal)
 `firwin2` (signal)
 `floorDivide` (typed)
+`FluidFlowPDEComponent` (pde)
 `fourierParameters` (signal)
 `freqspace` (typed)
 `freqz_sos` (signal)
@@ -2072,16 +2121,24 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `fwht` (signal)
 `gaussdesign` (signal)
 `gcrotmk` (numeric)
+`generateMesh` (pde)
+`geometryArea` (pde)
+`geometryFromEdges` (pde)
+`geometryFromMesh` (pde)
+`geometryIntersect` (pde)
 `geomspace` (typed)
 `GradientFilter` (signal)
 `gudermannian` (typed)
 `haversineFn` (typed)
+`HeatTransferPDEComponent` (pde)
+`HelmholtzPDEComponent` (pde)
 `hfft` (signal)
 `hfft2` (signal)
 `hfftn` (signal)
 `hht` (signal)
 `highpass` (signal)
 `hilbert` (signal)
+`hull` (pde)
 `icceps` (signal)
 `icpt` (signal)
 `idctn` (signal)
@@ -2099,10 +2156,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `iirfilter` (signal)
 `impinvar` (signal)
 `importFactory` (support)
+`importGeometry` (pde)
 `impz` (signal)
 `impzlength` (signal)
+`Inactive` (pde)
 `indices` (typed)
 `inexactNumberQ` (typed)
+`initmesh` (pde)
+`interpolateSolution` (pde)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
@@ -2166,6 +2227,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`jigglemesh` (pde)
 `kaiserord` (signal)
 `LaplacianFilter` (signal)
 `latc2tf` (signal)
@@ -2195,6 +2257,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`materialProperties` (pde)
 `maxflat` (signal)
 `MeanShiftFilter` (signal)
 `meshgrid` (typed)
@@ -2203,6 +2266,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nanstd` (typed)
 `nanvariance` (typed)
 `ndgrid` (typed)
+`NeumannValue` (pde)
 `nextFastLen` (signal)
 `nextpow2` (signal)
 `nnz` (numeric)
@@ -2212,11 +2276,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nufftn` (signal)
 `num` (typed)
 `numeratorDenominator` (typed)
+`numol` (pde)
 `oaconvolve` (signal)
 `onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
 `pcg` (numeric)
+`pdeInterpolant` (pde)
+`pdepe` (pde)
+`pdesolve` (pde)
+`pdeval` (pde)
+`PeriodicBoundaryCondition` (pde)
 `phasedelay` (signal)
 `phasez` (signal)
 `pol2cart` (typed)
@@ -2237,6 +2307,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rcosdesign` (signal)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`reducePDEModel` (pde)
 `repelem` (typed)
 `repmat` (typed)
 `residuez` (signal)
@@ -2246,11 +2317,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `scaleFilterSections` (signal)
 `secd` (typed)
 `setAccuracy` (typed)
+`setInitialConditions` (pde)
 `setPrecision` (typed)
+`setupRadiation` (pde)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
 `solveBoxLcp` (numeric)
+`solveFEModel` (pde)
+`solvepde` (pde)
+`solvepdeeig` (pde)
 `sos2ss` (signal)
 `sos2zp` (signal)
 `sosfiltfilt` (signal)
@@ -2270,6 +2346,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `spaugment` (numeric)
 `spbandwidth` (numeric)
 `spdiags` (numeric)
+`specifyCoefficients` (pde)
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
@@ -2287,6 +2364,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ss2zp` (signal)
 `stepz` (signal)
 `stftmag2sig` (signal)
+`surfaceToSurfaceSettings` (pde)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
@@ -2320,6 +2398,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`vertexBC` (pde)
+`vertexIC` (pde)
+`vertexLoad` (pde)
 `vmd` (signal)
 `wvd` (signal)
 `xcorr2` (signal)
@@ -2416,9 +2497,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (28)
+### Classes & types (39)
 
 `ArgumentsError`
+`BoundaryMeshRegion`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
@@ -2428,6 +2510,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `DiaMatrix`
 `DigitalFilter`
 `DokMatrix`
+`EigenResults`
+`FEMesh`
+`FEModel`
 `FibonacciHeap`
 `Halton`
 `Help`
@@ -2441,11 +2526,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `Parser`
+`PDEGeometry`
+`PDEInterpolant`
+`PDEModel`
 `PoissonDisk`
 `QMCEngine`
+`ReducedStructuralModel`
+`ReducedThermalModel`
 `Sobol`
 `Spa`
+`StationaryResults`
 `SuperLU`
+`TimeDependentResults`
 
 ### Namespace aggregates (16)
 

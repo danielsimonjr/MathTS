@@ -51,6 +51,7 @@ const DOMAINS = [
   'ml',
   'numbertheory',
   'numeric',
+  'pde',
   'scalar',
   'signal',
   'special',
