@@ -106,6 +106,41 @@ export {
 export type { SampleSeedOptions } from './distributions/multivariate-sampling.js';
 
 export {
+  QMCEngine,
+  Halton,
+  Sobol,
+  LatinHypercube,
+  PoissonDisk,
+  MultivariateNormalQMC,
+  MultinomialQMC,
+  discrepancy,
+  updateDiscrepancy,
+  geometricDiscrepancy,
+  scale,
+} from './distributions/qmc.js';
+export type {
+  QMCSeed,
+  QMCOptimization,
+  QMCEngineOptions,
+  QMCIntegersOptions,
+  HaltonOptions,
+  SobolOptions,
+  LatinHypercubeOptions,
+  PoissonDiskHypersphere,
+  PoissonDiskOptions,
+  MultivariateNormalQMCOptions,
+  MultivariateNormalQMCConfig,
+  MultinomialQMCOptions,
+  MultinomialQMCConfig,
+  DiscrepancyMethod,
+  DiscrepancyOptions,
+  GeometricDiscrepancyMethod,
+  GeometricDiscrepancyMetric,
+  GeometricDiscrepancyOptions,
+  ScaleOptions,
+} from './distributions/qmc.js';
+
+export {
   weightedMean,
   weightedVariance,
   weightedMedian,
