@@ -1,4 +1,4 @@
-import { invokeRuntime } from '../helpers/runtime-call.js';
+import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, expect, it } from 'vitest';
 import { createSeededRng } from '@danielsimonjr/mathts-core';
 import {
@@ -14,7 +14,7 @@ import {
   searchScalars,
   unitToRationalDimension,
   type ScalarSearchProblem,
-} from '../../src/index.js';
+} from '../../../src/index.js';
 
 const b = createScalarBuilder();
 
