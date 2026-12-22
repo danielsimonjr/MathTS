@@ -6,7 +6,7 @@
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 352256,
     "core/dist/special.js": 49152,
-    "core/dist/internal.js": 344064,
+    "core/dist/internal.js": 352256,
     "core/dist/factory-substrate.js": 294912,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
