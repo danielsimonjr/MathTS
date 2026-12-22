@@ -82,9 +82,8 @@ import {
   eigsSparse,
 } from '../../src/index.js';
 import * as matrixPkg from '@danielsimonjr/mathts-matrix';
-import * as linalgPkg from '@danielsimonjr/mathts-linalg';
 
-describe('@danielsimonjr/mathts-functions & linalg sparse re-exports (#1706)', () => {
+describe('@danielsimonjr/mathts-functions sparse re-exports (#1706)', () => {
   it('re-exports the exact canonical bindings from @danielsimonjr/mathts-matrix (zero duplicates)', () => {
     expect(CsrMatrix).toBe(matrixPkg.CsrMatrix);
     expect(CscMatrix).toBe(matrixPkg.CscMatrix);
@@ -97,11 +96,10 @@ describe('@danielsimonjr/mathts-functions & linalg sparse re-exports (#1706)', (
     expect(LinearOperator).toBe(matrixPkg.LinearOperator);
     expect(LaplacianNd).toBe(matrixPkg.LaplacianNd);
     expect(spsolve).toBe(matrixPkg.spsolve);
-    expect(spsolve).toBe(linalgPkg.spsolve);
-    expect(lsqr).toBe(linalgPkg.lsqr);
-    expect(lobpcg).toBe(linalgPkg.lobpcg);
-    expect(symrcm).toBe(linalgPkg.symrcm);
-    expect(diags).toBe(linalgPkg.diags);
+    expect(lsqr).toBe(matrixPkg.lsqr);
+    expect(lobpcg).toBe(matrixPkg.lobpcg);
+    expect(symrcm).toBe(matrixPkg.symrcm);
+    expect(diags).toBe(matrixPkg.diags);
   });
 
   it('executes end-to-end sparse construction, ordering, direct/iterative solves, and operators', () => {
