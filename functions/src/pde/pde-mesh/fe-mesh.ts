@@ -247,12 +247,12 @@ export class FEMesh {
     const nt = this.NumElements;
     if (this.Dimension === 2) {
       let total = 0;
-      const xs = this.Nodes[0];
-      const ys = this.Nodes[1];
+      const [xs, ys] = this.Nodes;
+      const [e0, e1, e2] = this.Elements;
       for (let e = 0; e < nt; e++) {
-        const i0 = this.Elements[0][e] - 1;
-        const i1 = this.Elements[1][e] - 1;
-        const i2 = this.Elements[2][e] - 1;
+        const i0 = e0[e] - 1;
+        const i1 = e1[e] - 1;
+        const i2 = e2[e] - 1;
         total += Math.abs(triSignedArea2D(xs[i0], ys[i0], xs[i1], ys[i1], xs[i2], ys[i2]));
       }
       return total;
@@ -288,12 +288,12 @@ export class FEMesh {
     const nt = this.NumElements;
     const q = new Array<number>(nt);
     if (this.Dimension === 2) {
-      const xs = this.Nodes[0];
-      const ys = this.Nodes[1];
+      const [xs, ys] = this.Nodes;
+      const [e0, e1, e2] = this.Elements;
       for (let e = 0; e < nt; e++) {
-        const i0 = this.Elements[0][e] - 1;
-        const i1 = this.Elements[1][e] - 1;
-        const i2 = this.Elements[2][e] - 1;
+        const i0 = e0[e] - 1;
+        const i1 = e1[e] - 1;
+        const i2 = e2[e] - 1;
         q[e] = triangleQuality2D(xs[i0], ys[i0], xs[i1], ys[i1], xs[i2], ys[i2]);
       }
       return q;
