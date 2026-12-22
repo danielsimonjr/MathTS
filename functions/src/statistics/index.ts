@@ -550,7 +550,7 @@ export type {
   LinearModelDiagnostics,
   LinearModelPredictionInterval,
   LinearModelPredictOptions,
-  TabularData,
+  LinearModelTabularData,
   FitLmOptions,
 } from './regression/linear-model.js';
 
@@ -726,3 +726,5 @@ export type {
   FitAccLifeOptions,
   StressInput,
 } from './survival.js';
+
+export * from './stochastic-processes.js';

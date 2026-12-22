@@ -761,7 +761,7 @@ export interface LinearModelPredictOptions {
 }
 
 /** Tabular data accepted by {@link fitlm} and {@link LinearModel.predict}. */
-export type TabularData =
+export type LinearModelTabularData =
   Record<string, readonly number[] | Float64Array> | readonly Record<string, number>[];
 
 /** Options for {@link fitlm}. */
@@ -952,7 +952,9 @@ export class LinearModel {
    * @param xNew - New predictor observations
    * @returns Predicted response vector
    */
-  predict(xNew: readonly (readonly number[])[] | readonly number[] | TabularData): number[] {
+  predict(
+    xNew: readonly (readonly number[])[] | readonly number[] | LinearModelTabularData
+  ): number[] {
     const design = this._buildNewDesign(xNew, 'LinearModel.predict');
     return matVecMul(design, this.estimates);
   }
@@ -965,7 +967,7 @@ export class LinearModel {
    * @returns `{ fitted, ci, se }`
    */
   predictInterval(
-    xNew: readonly (readonly number[])[] | readonly number[] | TabularData,
+    xNew: readonly (readonly number[])[] | readonly number[] | LinearModelTabularData,
     opts?: LinearModelPredictOptions
   ): LinearModelPredictionInterval {
     const alpha = opts?.alpha ?? 0.05;
@@ -1045,7 +1047,7 @@ export class LinearModel {
   }
 
   private _buildNewDesign(
-    xNew: readonly (readonly number[])[] | readonly number[] | TabularData,
+    xNew: readonly (readonly number[])[] | readonly number[] | LinearModelTabularData,
     fn: string
   ): number[][] {
     const cols = extractPredictorColumns(xNew, this.predictorNames, fn);
@@ -1219,9 +1221,14 @@ export function fitlm(
   yOrFormula: readonly number[] | Float64Array,
   opts?: FitLmOptions
 ): LinearModel;
-export function fitlm(data: TabularData, formula: string, opts?: FitLmOptions): LinearModel;
 export function fitlm(
-  xOrTable: readonly (readonly number[])[] | readonly number[] | Float64Array | TabularData,
+  data: LinearModelTabularData,
+  formula: string,
+  opts?: FitLmOptions
+): LinearModel;
+export function fitlm(
+  xOrTable:
+    readonly (readonly number[])[] | readonly number[] | Float64Array | LinearModelTabularData,
   yOrFormula: readonly number[] | Float64Array | string,
   opts?: FitLmOptions
 ): LinearModel {

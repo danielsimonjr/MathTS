@@ -12,6 +12,6 @@ export {
   type LinearModelDiagnostics,
   type LinearModelPredictionInterval,
   type LinearModelPredictOptions,
-  type TabularData,
+  type LinearModelTabularData,
   type FitLmOptions,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';

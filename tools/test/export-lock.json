@@ -5505,6 +5505,30 @@
   },
   "@danielsimonjr/mathts-functions": {
     ".": {
+      "ARCHProcess": {
+        "kind": "function"
+      },
+      "ARCHProcessSpec": {
+        "kind": "type"
+      },
+      "ARIMAProcess": {
+        "kind": "function"
+      },
+      "ARIMAProcessSpec": {
+        "kind": "type"
+      },
+      "ARMAProcess": {
+        "kind": "function"
+      },
+      "ARMAProcessSpec": {
+        "kind": "type"
+      },
+      "ARProcess": {
+        "kind": "function"
+      },
+      "ARProcessSpec": {
+        "kind": "type"
+      },
       "ARRAY_WORKER_THRESHOLD": {
         "kind": "number"
       },
@@ -5545,6 +5569,12 @@
         "kind": "type"
       },
       "AdfullerResult": {
+        "kind": "type"
+      },
+      "AdjustTimeSeriesForecast": {
+        "kind": "function"
+      },
+      "AdjustedForecastResult": {
         "kind": "type"
       },
       "AliasEntry": {
@@ -5598,6 +5628,9 @@
       "AnySparseMatrix": {
         "kind": "type"
       },
+      "AnyStochasticProcess": {
+        "kind": "type"
+      },
       "ArgumentsError": {
         "kind": "function"
       },
@@ -5628,6 +5661,12 @@
       "AssumptionTargetTest": {
         "kind": "type"
       },
+      "AstroEventResult": {
+        "kind": "type"
+      },
+      "AstroEventType": {
+        "kind": "type"
+      },
       "Atan2dCallable": {
         "kind": "type"
       },
@@ -5649,10 +5688,22 @@
       "BarnardExactOptions": {
         "kind": "type"
       },
+      "BaseLinearProcess": {
+        "kind": "type"
+      },
+      "BasePointProcess": {
+        "kind": "type"
+      },
       "BbDesignOptions": {
         "kind": "type"
       },
       "BellmanFordResult": {
+        "kind": "type"
+      },
+      "BernoulliProcess": {
+        "kind": "function"
+      },
+      "BernoulliProcessSpec": {
         "kind": "type"
       },
       "BetweennessOptions": {
@@ -5671,6 +5722,18 @@
         "kind": "type"
       },
       "BicgstablOptions": {
+        "kind": "type"
+      },
+      "BinomialPointProcess": {
+        "kind": "function"
+      },
+      "BinomialPointProcessSpec": {
+        "kind": "type"
+      },
+      "BinomialProcess": {
+        "kind": "function"
+      },
+      "BinomialProcessSpec": {
         "kind": "type"
       },
       "BinomialTestOptions": {
@@ -5736,6 +5799,12 @@
       "BridgeMatrix": {
         "kind": "type"
       },
+      "BrownianBridgeProcess": {
+        "kind": "function"
+      },
+      "BrownianBridgeProcessSpec": {
+        "kind": "type"
+      },
       "BrunnerMunzelOptions": {
         "kind": "type"
       },
@@ -5784,8 +5853,17 @@
       "Cartesian3DCoordinates": {
         "kind": "type"
       },
+      "CastColumns": {
+        "kind": "function"
+      },
       "CauchyMatrix": {
         "kind": "function"
+      },
+      "CauchyPointProcess": {
+        "kind": "function"
+      },
+      "CauchyPointProcessSpec": {
+        "kind": "type"
       },
       "CcDesignOptions": {
         "kind": "type"
@@ -5865,6 +5943,12 @@
       "CoefTestResult": {
         "kind": "type"
       },
+      "ColumnCastTarget": {
+        "kind": "type"
+      },
+      "ColumnarTable": {
+        "kind": "type"
+      },
       "CombinePvaluesOptions": {
         "kind": "type"
       },
@@ -5898,6 +5982,18 @@
       "ComplexVectorInput": {
         "kind": "type"
       },
+      "CompoundPoissonProcess": {
+        "kind": "function"
+      },
+      "CompoundPoissonProcessSpec": {
+        "kind": "type"
+      },
+      "CompoundRenewalProcess": {
+        "kind": "function"
+      },
+      "CompoundRenewalProcessSpec": {
+        "kind": "type"
+      },
       "ConfidenceInterval": {
         "kind": "type"
       },
@@ -5920,6 +6016,15 @@
         "kind": "type"
       },
       "ContingencyAssociationOptions": {
+        "kind": "type"
+      },
+      "ContinuousMarkovProcess": {
+        "kind": "function"
+      },
+      "ContinuousMarkovProcessSpec": {
+        "kind": "type"
+      },
+      "ContinuousOrMarkovProcess": {
         "kind": "type"
       },
       "ControlRuleName": {
@@ -5992,6 +6097,12 @@
         "kind": "type"
       },
       "CoxFitOptions": {
+        "kind": "type"
+      },
+      "CoxIngersollRossProcess": {
+        "kind": "function"
+      },
+      "CoxIngersollRossProcessSpec": {
         "kind": "type"
       },
       "CoxModel": {
@@ -6090,6 +6201,18 @@
       "DMSTriple": {
         "kind": "type"
       },
+      "Databin": {
+        "kind": "function"
+      },
+      "DatabinData": {
+        "kind": "type"
+      },
+      "DatabinEntry": {
+        "kind": "type"
+      },
+      "DatabinRangeSpec": {
+        "kind": "type"
+      },
       "DctOptions": {
         "kind": "type"
       },
@@ -6144,6 +6267,18 @@
       "DiamondMatrix": {
         "kind": "function"
       },
+      "DiggleGatesPointProcess": {
+        "kind": "function"
+      },
+      "DiggleGatesPointProcessSpec": {
+        "kind": "type"
+      },
+      "DiggleGrattonPointProcess": {
+        "kind": "function"
+      },
+      "DiggleGrattonPointProcessSpec": {
+        "kind": "type"
+      },
       "DimensionInference": {
         "kind": "type"
       },
@@ -6154,6 +6289,12 @@
         "kind": "type"
       },
       "DiscrepancyOptions": {
+        "kind": "type"
+      },
+      "DiscreteMarkovProcess": {
+        "kind": "function"
+      },
+      "DiscreteMarkovProcessSpec": {
         "kind": "type"
       },
       "DiscretizeMethod": {
@@ -6169,6 +6310,9 @@
         "kind": "function"
       },
       "DistFcnType": {
+        "kind": "type"
+      },
+      "DistLike": {
         "kind": "type"
       },
       "DistanceMetric": {
@@ -6291,11 +6435,38 @@
       "EquilibrateResult": {
         "kind": "type"
       },
+      "ErlangB": {
+        "kind": "function"
+      },
+      "ErlangC": {
+        "kind": "function"
+      },
+      "EstimatedPointProcess": {
+        "kind": "function"
+      },
+      "EstimatedProcess": {
+        "kind": "function"
+      },
       "EtreeMode": {
         "kind": "type"
       },
       "EvaluateCallable": {
         "kind": "type"
+      },
+      "EventSeriesAccumulate": {
+        "kind": "function"
+      },
+      "EventSeriesData": {
+        "kind": "type"
+      },
+      "EventSeriesLookup": {
+        "kind": "function"
+      },
+      "EventSeriesLookupOptions": {
+        "kind": "type"
+      },
+      "EventSeriesQ": {
+        "kind": "function"
       },
       "Exact2x2Result": {
         "kind": "type"
@@ -6319,6 +6490,12 @@
         "kind": "type"
       },
       "ExtraWindowName": {
+        "kind": "type"
+      },
+      "FARIMAProcess": {
+        "kind": "function"
+      },
+      "FARIMAProcessSpec": {
         "kind": "type"
       },
       "FClusterCriterion": {
@@ -6366,7 +6543,28 @@
       "FillOutliersMethod": {
         "kind": "type"
       },
+      "FindAstroEvent": {
+        "kind": "function"
+      },
+      "FindAstroEventOptions": {
+        "kind": "type"
+      },
+      "FindHiddenMarkovStates": {
+        "kind": "function"
+      },
       "FindPeaksOptions": {
+        "kind": "type"
+      },
+      "FindPointProcessParameters": {
+        "kind": "function"
+      },
+      "FindPointProcessParametersResult": {
+        "kind": "type"
+      },
+      "FindProcessParameters": {
+        "kind": "function"
+      },
+      "FindProcessParametersResult": {
         "kind": "type"
       },
       "FindRootOptions": {
@@ -6435,6 +6633,12 @@
       "FractFactOptions": {
         "kind": "type"
       },
+      "FractionalBrownianMotionProcess": {
+        "kind": "function"
+      },
+      "FractionalBrownianMotionProcessSpec": {
+        "kind": "type"
+      },
       "FractionalFactorialDOEOptions": {
         "kind": "type"
       },
@@ -6445,6 +6649,12 @@
         "kind": "type"
       },
       "FractionalFactorialTypesFilter": {
+        "kind": "type"
+      },
+      "FractionalGaussianNoiseProcess": {
+        "kind": "function"
+      },
+      "FractionalGaussianNoiseProcessSpec": {
         "kind": "type"
       },
       "FreqspaceFlag": {
@@ -6505,6 +6715,12 @@
         "kind": "type"
       },
       "FwhtOrdering": {
+        "kind": "type"
+      },
+      "GARCHProcess": {
+        "kind": "function"
+      },
+      "GARCHProcessSpec": {
         "kind": "type"
       },
       "GAUSS_WORKER_THRESHOLD": {
@@ -6606,6 +6822,12 @@
       "Generator": {
         "kind": "function"
       },
+      "GeometricBrownianMotionProcess": {
+        "kind": "function"
+      },
+      "GeometricBrownianMotionProcessSpec": {
+        "kind": "type"
+      },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
       },
@@ -6616,6 +6838,15 @@
         "kind": "type"
       },
       "GeomspaceOptions": {
+        "kind": "type"
+      },
+      "GibbsPointProcess": {
+        "kind": "function"
+      },
+      "GibbsPointProcessInput": {
+        "kind": "type"
+      },
+      "GibbsPointProcessSpec": {
         "kind": "type"
       },
       "GlmFamily": {
@@ -6699,6 +6930,30 @@
       "GroupTransformMethod": {
         "kind": "type"
       },
+      "HMMDecodeResult": {
+        "kind": "type"
+      },
+      "HMMEstimateOptions": {
+        "kind": "type"
+      },
+      "HMMEstimateResult": {
+        "kind": "type"
+      },
+      "HMMGenerateOptions": {
+        "kind": "type"
+      },
+      "HMMGenerateResult": {
+        "kind": "type"
+      },
+      "HMMOptions": {
+        "kind": "type"
+      },
+      "HMMTrainOptions": {
+        "kind": "type"
+      },
+      "HMMTrainResult": {
+        "kind": "type"
+      },
       "HalfNormalEffectPoint": {
         "kind": "type"
       },
@@ -6712,6 +6967,12 @@
         "kind": "function"
       },
       "HaltonOptions": {
+        "kind": "type"
+      },
+      "HardcorePointProcess": {
+        "kind": "function"
+      },
+      "HardcorePointProcessSpec": {
         "kind": "type"
       },
       "HazardRatioOptions": {
@@ -6736,6 +6997,12 @@
         "kind": "type"
       },
       "HhtResult": {
+        "kind": "type"
+      },
+      "HiddenMarkovProcess": {
+        "kind": "function"
+      },
+      "HiddenMarkovProcessSpec": {
         "kind": "type"
       },
       "HistBinMethod": {
@@ -6771,6 +7038,12 @@
       "HnswSearcherOptions": {
         "kind": "type"
       },
+      "HolidayCalendar": {
+        "kind": "function"
+      },
+      "HolidayCalendarSpec": {
+        "kind": "type"
+      },
       "HotellingResult": {
         "kind": "type"
       },
@@ -6793,6 +7066,18 @@
         "kind": "function"
       },
       "IndicesOptions": {
+        "kind": "type"
+      },
+      "InhomogeneousPoissonPointProcess": {
+        "kind": "function"
+      },
+      "InhomogeneousPoissonPointProcessSpec": {
+        "kind": "type"
+      },
+      "InhomogeneousPoissonProcess": {
+        "kind": "function"
+      },
+      "InhomogeneousPoissonProcessSpec": {
         "kind": "type"
       },
       "IntegerDtype": {
@@ -6829,6 +7114,12 @@
         "kind": "type"
       },
       "IsSptriangularResult": {
+        "kind": "type"
+      },
+      "ItoProcess": {
+        "kind": "function"
+      },
+      "ItoProcessSpec": {
         "kind": "type"
       },
       "JarqueBeraResult": {
@@ -6889,6 +7180,18 @@
         "kind": "type"
       },
       "KSTestResult": {
+        "kind": "type"
+      },
+      "KalmanFilter": {
+        "kind": "function"
+      },
+      "KalmanFilterOptions": {
+        "kind": "type"
+      },
+      "KalmanFilterResult": {
+        "kind": "type"
+      },
+      "KalmanStateSpaceModel": {
         "kind": "type"
       },
       "KendallTauTestResult": {
@@ -7002,6 +7305,9 @@
       "LinearModelResiduals": {
         "kind": "type"
       },
+      "LinearModelTabularData": {
+        "kind": "type"
+      },
       "LinearOperator": {
         "kind": "function"
       },
@@ -7012,6 +7318,9 @@
         "kind": "type"
       },
       "LinearOperatorLike": {
+        "kind": "type"
+      },
+      "LinearTimeSeriesProcess": {
         "kind": "type"
       },
       "LinkageMethod": {
@@ -7101,6 +7410,12 @@
       "LsqrResult": {
         "kind": "type"
       },
+      "MAProcess": {
+        "kind": "function"
+      },
+      "MAProcessSpec": {
+        "kind": "type"
+      },
       "MASS_PROPERTY_SHAPES": {
         "kind": "object"
       },
@@ -7182,6 +7497,12 @@
       "MargmeanOptions": {
         "kind": "type"
       },
+      "MarkovProcessProperties": {
+        "kind": "function"
+      },
+      "MarkovProcessPropertiesResult": {
+        "kind": "type"
+      },
       "MassProperties2D": {
         "kind": "type"
       },
@@ -7195,6 +7516,12 @@
         "kind": "type"
       },
       "Mat4DepthRange": {
+        "kind": "type"
+      },
+      "MaternPointProcess": {
+        "kind": "function"
+      },
+      "MaternPointProcessSpec": {
         "kind": "type"
       },
       "MathNode": {
@@ -7233,6 +7560,15 @@
       "MedianCallable": {
         "kind": "type"
       },
+      "MergingFunction": {
+        "kind": "function"
+      },
+      "MergingFunctionSpec": {
+        "kind": "type"
+      },
+      "MergingStrategyName": {
+        "kind": "type"
+      },
       "MeshCallbackReturn": {
         "kind": "type"
       },
@@ -7262,6 +7598,9 @@
       },
       "MinimizeScalarResult": {
         "kind": "type"
+      },
+      "MinimumTimeIncrement": {
+        "kind": "function"
       },
       "MixtureDOEOptions": {
         "kind": "type"
@@ -7315,6 +7654,15 @@
         "kind": "type"
       },
       "MovWindowSpec": {
+        "kind": "type"
+      },
+      "MovingMap": {
+        "kind": "function"
+      },
+      "MovingMapPadding": {
+        "kind": "type"
+      },
+      "MovingMapWindowSpec": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -7401,7 +7749,16 @@
       "NestedValues": {
         "kind": "type"
       },
+      "NetworkQueuePropertiesResult": {
+        "kind": "type"
+      },
       "NewtonOptions": {
+        "kind": "type"
+      },
+      "NeymanScottPointProcess": {
+        "kind": "function"
+      },
+      "NeymanScottPointProcessSpec": {
         "kind": "type"
       },
       "NnlsOptions": {
@@ -7432,6 +7789,9 @@
         "kind": "type"
       },
       "NormalizeOptions": {
+        "kind": "type"
+      },
+      "NormalizedSpatialRegion": {
         "kind": "type"
       },
       "NumberTypedArray": {
@@ -7498,6 +7858,12 @@
         "kind": "type"
       },
       "OrdinalAssociationOptions": {
+        "kind": "type"
+      },
+      "OrnsteinUhlenbeckProcess": {
+        "kind": "function"
+      },
+      "OrnsteinUhlenbeckProcessSpec": {
         "kind": "type"
       },
       "OrthOptions": {
@@ -7599,6 +7965,12 @@
       "PearsonCorrelationTestResult": {
         "kind": "type"
       },
+      "PenttinenPointProcess": {
+        "kind": "function"
+      },
+      "PenttinenPointProcessSpec": {
+        "kind": "type"
+      },
       "PeriodicSingularity": {
         "kind": "type"
       },
@@ -7632,6 +8004,42 @@
       "PickRandomOptions": {
         "kind": "type"
       },
+      "PivotToColumns": {
+        "kind": "function"
+      },
+      "PivotToColumnsOptions": {
+        "kind": "type"
+      },
+      "PointProcessEstimationOptions": {
+        "kind": "type"
+      },
+      "PointProcessEstimator": {
+        "kind": "function"
+      },
+      "PointProcessEstimatorMethod": {
+        "kind": "type"
+      },
+      "PointProcessEstimatorSpec": {
+        "kind": "type"
+      },
+      "PointProcessFitTest": {
+        "kind": "function"
+      },
+      "PointProcessFitTestOptions": {
+        "kind": "type"
+      },
+      "PointProcessFitTestResult": {
+        "kind": "type"
+      },
+      "PointProcessParameterAssumptions": {
+        "kind": "function"
+      },
+      "PointProcessParameterAssumptionsResult": {
+        "kind": "type"
+      },
+      "PointProcessParameterQ": {
+        "kind": "function"
+      },
       "PoissonDisk": {
         "kind": "function"
       },
@@ -7642,6 +8050,18 @@
         "kind": "type"
       },
       "PoissonMeansTestOptions": {
+        "kind": "type"
+      },
+      "PoissonPointProcess": {
+        "kind": "function"
+      },
+      "PoissonPointProcessSpec": {
+        "kind": "type"
+      },
+      "PoissonProcess": {
+        "kind": "function"
+      },
+      "PoissonProcessSpec": {
         "kind": "type"
       },
       "Polar2DCoordinates": {
@@ -7662,6 +8082,12 @@
       "PositiveSemidefiniteMatrixQ": {
         "kind": "function"
       },
+      "PowerSpectralDensity": {
+        "kind": "function"
+      },
+      "PowerSpectralDensityOptions": {
+        "kind": "type"
+      },
       "PrecisionInput": {
         "kind": "type"
       },
@@ -7672,6 +8098,21 @@
         "kind": "type"
       },
       "Preconditioner": {
+        "kind": "type"
+      },
+      "ProcessEstimationOptions": {
+        "kind": "type"
+      },
+      "ProcessParameterAssumptions": {
+        "kind": "function"
+      },
+      "ProcessParameterAssumptionsResult": {
+        "kind": "type"
+      },
+      "ProcessParameterQ": {
+        "kind": "function"
+      },
+      "ProcessSeedOptions": {
         "kind": "type"
       },
       "ProcrustesResult": {
@@ -7821,6 +8262,24 @@
       "QuantileTestResult": {
         "kind": "type"
       },
+      "QueueKind": {
+        "kind": "type"
+      },
+      "QueueProperties": {
+        "kind": "function"
+      },
+      "QueueingNetworkProcess": {
+        "kind": "function"
+      },
+      "QueueingNetworkProcessSpec": {
+        "kind": "type"
+      },
+      "QueueingProcess": {
+        "kind": "function"
+      },
+      "QueueingProcessSpec": {
+        "kind": "type"
+      },
       "QuickScreenOptions": {
         "kind": "type"
       },
@@ -7840,6 +8299,12 @@
         "kind": "type"
       },
       "RandomComplexOptions": {
+        "kind": "type"
+      },
+      "RandomFunction": {
+        "kind": "function"
+      },
+      "RandomFunctionOptions": {
         "kind": "type"
       },
       "RandomGeneratorStateSnapshot": {
@@ -7870,6 +8335,12 @@
         "kind": "type"
       },
       "RandomVariateOptions": {
+        "kind": "type"
+      },
+      "RandomWalkProcess": {
+        "kind": "function"
+      },
+      "RandomWalkProcessSpec": {
         "kind": "type"
       },
       "RandomWordOptions": {
@@ -7929,6 +8400,9 @@
       "RegularizedRegressionResult": {
         "kind": "type"
       },
+      "RegularlySampledQ": {
+        "kind": "function"
+      },
       "RelativeRiskResult": {
         "kind": "type"
       },
@@ -7941,8 +8415,23 @@
       "RemoveOutliersOptions": {
         "kind": "type"
       },
+      "RenameColumns": {
+        "kind": "function"
+      },
+      "RenewalProcess": {
+        "kind": "function"
+      },
+      "RenewalProcessSpec": {
+        "kind": "type"
+      },
       "RepeatedMeasuresModel": {
         "kind": "function"
+      },
+      "ResamplingMethod": {
+        "kind": "function"
+      },
+      "ResamplingMethodSpec": {
+        "kind": "type"
       },
       "RescaleOptions": {
         "kind": "type"
@@ -7978,6 +8467,36 @@
         "kind": "type"
       },
       "RowExchResult": {
+        "kind": "type"
+      },
+      "RowTable": {
+        "kind": "type"
+      },
+      "SARIMAProcess": {
+        "kind": "function"
+      },
+      "SARIMAProcessSpec": {
+        "kind": "type"
+      },
+      "SARIMASeasonalInput": {
+        "kind": "type"
+      },
+      "SARIMASeasonalSpec": {
+        "kind": "type"
+      },
+      "SARMAProcess": {
+        "kind": "function"
+      },
+      "SARMAProcessSpec": {
+        "kind": "type"
+      },
+      "SARMASeasonalInput": {
+        "kind": "type"
+      },
+      "SARMASeasonalSpec": {
+        "kind": "type"
+      },
+      "SDESpecOptions": {
         "kind": "type"
       },
       "SFC64": {
@@ -8112,6 +8631,9 @@
       "SegmentClosestResult": {
         "kind": "type"
       },
+      "SeriesInput": {
+        "kind": "type"
+      },
       "Shape": {
         "kind": "type"
       },
@@ -8140,6 +8662,9 @@
         "kind": "type"
       },
       "SinCallable": {
+        "kind": "type"
+      },
+      "SingleQueuePropertiesResult": {
         "kind": "type"
       },
       "SingularityKind": {
@@ -8244,6 +8769,15 @@
       "SparseSolveTrans": {
         "kind": "type"
       },
+      "SpatialPointData": {
+        "kind": "type"
+      },
+      "SpatialPointProcess": {
+        "kind": "type"
+      },
+      "SpatialRegion": {
+        "kind": "type"
+      },
       "SpatialSeed": {
         "kind": "type"
       },
@@ -8251,6 +8785,9 @@
         "kind": "type"
       },
       "SpearmanRhoOptions": {
+        "kind": "type"
+      },
+      "SpectralProcess": {
         "kind": "type"
       },
       "SphericalCoordinates": {
@@ -8320,6 +8857,27 @@
         "kind": "type"
       },
       "StiffODESolverOptions": {
+        "kind": "type"
+      },
+      "StochasticProcessRef": {
+        "kind": "type"
+      },
+      "StratonovichProcess": {
+        "kind": "function"
+      },
+      "StratonovichProcessSpec": {
+        "kind": "type"
+      },
+      "StraussHardcorePointProcess": {
+        "kind": "function"
+      },
+      "StraussHardcorePointProcessSpec": {
+        "kind": "type"
+      },
+      "StraussPointProcess": {
+        "kind": "function"
+      },
+      "StraussPointProcessSpec": {
         "kind": "type"
       },
       "StressInput": {
@@ -8421,13 +8979,64 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "TelegraphProcess": {
+        "kind": "function"
+      },
+      "TelegraphProcessSpec": {
+        "kind": "type"
+      },
+      "TemporalData": {
+        "kind": "type"
+      },
       "TestAlternative": {
         "kind": "type"
+      },
+      "ThomasPointProcess": {
+        "kind": "function"
+      },
+      "ThomasPointProcessSpec": {
+        "kind": "type"
+      },
+      "TimeObservationWindow": {
+        "kind": "function"
+      },
+      "TimeObservationWindowSpec": {
+        "kind": "type"
+      },
+      "TimeRangeSpec": {
+        "kind": "type"
+      },
+      "TimeSeriesAggregate": {
+        "kind": "function"
+      },
+      "TimeSeriesAggregateOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesData": {
+        "kind": "type"
+      },
+      "TimeSeriesEventThreshold": {
+        "kind": "type"
+      },
+      "TimeSeriesEvents": {
+        "kind": "function"
+      },
+      "TimeSeriesInsert": {
+        "kind": "function"
+      },
+      "TimeSeriesInvertibility": {
+        "kind": "function"
       },
       "ToeplitzResult": {
         "kind": "type"
       },
       "TransferFunction": {
+        "kind": "type"
+      },
+      "TransformedProcess": {
+        "kind": "function"
+      },
+      "TransformedProcessSpec": {
         "kind": "type"
       },
       "TrendDecompMethod": {
@@ -8557,6 +9166,12 @@
         "kind": "function"
       },
       "WeightedTauOptions": {
+        "kind": "type"
+      },
+      "WienerProcess": {
+        "kind": "function"
+      },
+      "WienerProcessSpec": {
         "kind": "type"
       },
       "WilcoxonMethod": {
@@ -10894,6 +11509,21 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "hmmdecode": {
+        "kind": "function"
+      },
+      "hmmestimate": {
+        "kind": "function"
+      },
+      "hmmgenerate": {
+        "kind": "function"
+      },
+      "hmmtrain": {
+        "kind": "function"
+      },
+      "hmmviterbi": {
         "kind": "function"
       },
       "hnswSearcher": {
@@ -18589,6 +19219,30 @@
   },
   "@danielsimonjr/mathts-statistics": {
     ".": {
+      "ARCHProcess": {
+        "kind": "function"
+      },
+      "ARCHProcessSpec": {
+        "kind": "type"
+      },
+      "ARIMAProcess": {
+        "kind": "function"
+      },
+      "ARIMAProcessSpec": {
+        "kind": "type"
+      },
+      "ARMAProcess": {
+        "kind": "function"
+      },
+      "ARMAProcessSpec": {
+        "kind": "type"
+      },
+      "ARProcess": {
+        "kind": "function"
+      },
+      "ARProcessSpec": {
+        "kind": "type"
+      },
       "AccelLifeDistribution": {
         "kind": "type"
       },
@@ -18602,6 +19256,12 @@
         "kind": "type"
       },
       "AddRunsOptions": {
+        "kind": "type"
+      },
+      "AdjustTimeSeriesForecast": {
+        "kind": "function"
+      },
+      "AdjustedForecastResult": {
         "kind": "type"
       },
       "AliasEntry": {
@@ -18640,6 +19300,9 @@
       "AnsariOptions": {
         "kind": "type"
       },
+      "AnyStochasticProcess": {
+        "kind": "type"
+      },
       "AssociationTestResult": {
         "kind": "type"
       },
@@ -18649,13 +19312,43 @@
       "AssumptionTargetTest": {
         "kind": "type"
       },
+      "AstroEventResult": {
+        "kind": "type"
+      },
+      "AstroEventType": {
+        "kind": "type"
+      },
       "BaringhausHenzeOptions": {
         "kind": "type"
       },
       "BarnardExactOptions": {
         "kind": "type"
       },
+      "BaseLinearProcess": {
+        "kind": "type"
+      },
+      "BasePointProcess": {
+        "kind": "type"
+      },
       "BbDesignOptions": {
+        "kind": "type"
+      },
+      "BernoulliProcess": {
+        "kind": "function"
+      },
+      "BernoulliProcessSpec": {
+        "kind": "type"
+      },
+      "BinomialPointProcess": {
+        "kind": "function"
+      },
+      "BinomialPointProcessSpec": {
+        "kind": "type"
+      },
+      "BinomialProcess": {
+        "kind": "function"
+      },
+      "BinomialProcessSpec": {
         "kind": "type"
       },
       "BinomialTestOptions": {
@@ -18686,6 +19379,12 @@
         "kind": "type"
       },
       "BoxWilsonOptions": {
+        "kind": "type"
+      },
+      "BrownianBridgeProcess": {
+        "kind": "function"
+      },
+      "BrownianBridgeProcessSpec": {
         "kind": "type"
       },
       "BrunnerMunzelOptions": {
@@ -18721,6 +19420,15 @@
       "CapabilityResult": {
         "kind": "type"
       },
+      "CastColumns": {
+        "kind": "function"
+      },
+      "CauchyPointProcess": {
+        "kind": "function"
+      },
+      "CauchyPointProcessSpec": {
+        "kind": "type"
+      },
       "CcDesignOptions": {
         "kind": "type"
       },
@@ -18754,10 +19462,28 @@
       "CoefTestResult": {
         "kind": "type"
       },
+      "ColumnCastTarget": {
+        "kind": "type"
+      },
+      "ColumnarTable": {
+        "kind": "type"
+      },
       "CombinePvaluesOptions": {
         "kind": "type"
       },
       "ComplexBound": {
+        "kind": "type"
+      },
+      "CompoundPoissonProcess": {
+        "kind": "function"
+      },
+      "CompoundPoissonProcessSpec": {
+        "kind": "type"
+      },
+      "CompoundRenewalProcess": {
+        "kind": "function"
+      },
+      "CompoundRenewalProcessSpec": {
         "kind": "type"
       },
       "ConfidenceInterval": {
@@ -18770,6 +19496,15 @@
         "kind": "type"
       },
       "ContingencyAssociationOptions": {
+        "kind": "type"
+      },
+      "ContinuousMarkovProcess": {
+        "kind": "function"
+      },
+      "ContinuousMarkovProcessSpec": {
+        "kind": "type"
+      },
+      "ContinuousOrMarkovProcess": {
         "kind": "type"
       },
       "ControlRuleName": {
@@ -18797,6 +19532,12 @@
         "kind": "type"
       },
       "CoxFitOptions": {
+        "kind": "type"
+      },
+      "CoxIngersollRossProcess": {
+        "kind": "function"
+      },
+      "CoxIngersollRossProcessSpec": {
         "kind": "type"
       },
       "CoxModel": {
@@ -18838,6 +19579,18 @@
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "Databin": {
+        "kind": "function"
+      },
+      "DatabinData": {
+        "kind": "type"
+      },
+      "DatabinEntry": {
+        "kind": "type"
+      },
+      "DatabinRangeSpec": {
+        "kind": "type"
+      },
       "DefaultRngInput": {
         "kind": "type"
       },
@@ -18859,6 +19612,18 @@
       "DetrendOptions": {
         "kind": "type"
       },
+      "DiggleGatesPointProcess": {
+        "kind": "function"
+      },
+      "DiggleGatesPointProcessSpec": {
+        "kind": "type"
+      },
+      "DiggleGrattonPointProcess": {
+        "kind": "function"
+      },
+      "DiggleGrattonPointProcessSpec": {
+        "kind": "type"
+      },
       "DirectedHausdorffResult": {
         "kind": "type"
       },
@@ -18868,6 +19633,12 @@
       "DiscrepancyOptions": {
         "kind": "type"
       },
+      "DiscreteMarkovProcess": {
+        "kind": "function"
+      },
+      "DiscreteMarkovProcessSpec": {
+        "kind": "type"
+      },
       "DiscretizeOptions": {
         "kind": "type"
       },
@@ -18875,6 +19646,9 @@
         "kind": "function"
       },
       "DistFcnType": {
+        "kind": "type"
+      },
+      "DistLike": {
         "kind": "type"
       },
       "DistanceMetric": {
@@ -18928,6 +19702,33 @@
       "EppsSingletonOptions": {
         "kind": "type"
       },
+      "ErlangB": {
+        "kind": "function"
+      },
+      "ErlangC": {
+        "kind": "function"
+      },
+      "EstimatedPointProcess": {
+        "kind": "function"
+      },
+      "EstimatedProcess": {
+        "kind": "function"
+      },
+      "EventSeriesAccumulate": {
+        "kind": "function"
+      },
+      "EventSeriesData": {
+        "kind": "type"
+      },
+      "EventSeriesLookup": {
+        "kind": "function"
+      },
+      "EventSeriesLookupOptions": {
+        "kind": "type"
+      },
+      "EventSeriesQ": {
+        "kind": "function"
+      },
       "Exact2x2Result": {
         "kind": "type"
       },
@@ -18935,6 +19736,12 @@
         "kind": "function"
       },
       "ExhaustiveSearcherOptions": {
+        "kind": "type"
+      },
+      "FARIMAProcess": {
+        "kind": "function"
+      },
+      "FARIMAProcessSpec": {
         "kind": "type"
       },
       "FClusterCriterion": {
@@ -18965,6 +19772,27 @@
         "kind": "type"
       },
       "FillOutliersMethod": {
+        "kind": "type"
+      },
+      "FindAstroEvent": {
+        "kind": "function"
+      },
+      "FindAstroEventOptions": {
+        "kind": "type"
+      },
+      "FindHiddenMarkovStates": {
+        "kind": "function"
+      },
+      "FindPointProcessParameters": {
+        "kind": "function"
+      },
+      "FindPointProcessParametersResult": {
+        "kind": "type"
+      },
+      "FindProcessParameters": {
+        "kind": "function"
+      },
+      "FindProcessParametersResult": {
         "kind": "type"
       },
       "FisherExactOptions": {
@@ -19012,6 +19840,12 @@
       "FractFactOptions": {
         "kind": "type"
       },
+      "FractionalBrownianMotionProcess": {
+        "kind": "function"
+      },
+      "FractionalBrownianMotionProcessSpec": {
+        "kind": "type"
+      },
       "FractionalFactorialDOEOptions": {
         "kind": "type"
       },
@@ -19024,6 +19858,12 @@
       "FractionalFactorialTypesFilter": {
         "kind": "type"
       },
+      "FractionalGaussianNoiseProcess": {
+        "kind": "function"
+      },
+      "FractionalGaussianNoiseProcessSpec": {
+        "kind": "type"
+      },
       "FullFactOptions": {
         "kind": "type"
       },
@@ -19031,6 +19871,12 @@
         "kind": "type"
       },
       "FullFactorialDOEResult": {
+        "kind": "type"
+      },
+      "GARCHProcess": {
+        "kind": "function"
+      },
+      "GARCHProcessSpec": {
         "kind": "type"
       },
       "GageRRAnovaRow": {
@@ -19051,6 +19897,12 @@
       "Generator": {
         "kind": "function"
       },
+      "GeometricBrownianMotionProcess": {
+        "kind": "function"
+      },
+      "GeometricBrownianMotionProcessSpec": {
+        "kind": "type"
+      },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
       },
@@ -19058,6 +19910,15 @@
         "kind": "type"
       },
       "GeometricDiscrepancyOptions": {
+        "kind": "type"
+      },
+      "GibbsPointProcess": {
+        "kind": "function"
+      },
+      "GibbsPointProcessInput": {
+        "kind": "type"
+      },
+      "GibbsPointProcessSpec": {
         "kind": "type"
       },
       "GmmClusterResult": {
@@ -19105,6 +19966,30 @@
       "GroupTransformMethod": {
         "kind": "type"
       },
+      "HMMDecodeResult": {
+        "kind": "type"
+      },
+      "HMMEstimateOptions": {
+        "kind": "type"
+      },
+      "HMMEstimateResult": {
+        "kind": "type"
+      },
+      "HMMGenerateOptions": {
+        "kind": "type"
+      },
+      "HMMGenerateResult": {
+        "kind": "type"
+      },
+      "HMMOptions": {
+        "kind": "type"
+      },
+      "HMMTrainOptions": {
+        "kind": "type"
+      },
+      "HMMTrainResult": {
+        "kind": "type"
+      },
       "HalfNormalEffectPoint": {
         "kind": "type"
       },
@@ -19114,10 +19999,22 @@
       "HaltonOptions": {
         "kind": "type"
       },
+      "HardcorePointProcess": {
+        "kind": "function"
+      },
+      "HardcorePointProcessSpec": {
+        "kind": "type"
+      },
       "HazardRatioOptions": {
         "kind": "type"
       },
       "HazardRatioResult": {
+        "kind": "type"
+      },
+      "HiddenMarkovProcess": {
+        "kind": "function"
+      },
+      "HiddenMarkovProcessSpec": {
         "kind": "type"
       },
       "HistBinMethod": {
@@ -19153,7 +20050,25 @@
       "HnswSearcherOptions": {
         "kind": "type"
       },
+      "HolidayCalendar": {
+        "kind": "function"
+      },
+      "HolidayCalendarSpec": {
+        "kind": "type"
+      },
       "HotellingResult": {
+        "kind": "type"
+      },
+      "InhomogeneousPoissonPointProcess": {
+        "kind": "function"
+      },
+      "InhomogeneousPoissonPointProcessSpec": {
+        "kind": "type"
+      },
+      "InhomogeneousPoissonProcess": {
+        "kind": "function"
+      },
+      "InhomogeneousPoissonProcessSpec": {
         "kind": "type"
       },
       "IntegerDtype": {
@@ -19172,6 +20087,12 @@
         "kind": "type"
       },
       "IsChangeOptions": {
+        "kind": "type"
+      },
+      "ItoProcess": {
+        "kind": "function"
+      },
+      "ItoProcessSpec": {
         "kind": "type"
       },
       "KMeans2Init": {
@@ -19208,6 +20129,18 @@
         "kind": "type"
       },
       "KMedoidsStart": {
+        "kind": "type"
+      },
+      "KalmanFilter": {
+        "kind": "function"
+      },
+      "KalmanFilterOptions": {
+        "kind": "type"
+      },
+      "KalmanFilterResult": {
+        "kind": "type"
+      },
+      "KalmanStateSpaceModel": {
         "kind": "type"
       },
       "KnnSearchOptions": {
@@ -19261,6 +20194,12 @@
       "LinearModelResiduals": {
         "kind": "type"
       },
+      "LinearModelTabularData": {
+        "kind": "type"
+      },
+      "LinearTimeSeriesProcess": {
+        "kind": "type"
+      },
       "LinkageMethod": {
         "kind": "type"
       },
@@ -19283,6 +20222,12 @@
         "kind": "type"
       },
       "LogRankWeight": {
+        "kind": "type"
+      },
+      "MAProcess": {
+        "kind": "function"
+      },
+      "MAProcessSpec": {
         "kind": "type"
       },
       "MRG32k3a": {
@@ -19345,11 +20290,35 @@
       "MargmeanOptions": {
         "kind": "type"
       },
+      "MarkovProcessProperties": {
+        "kind": "function"
+      },
+      "MarkovProcessPropertiesResult": {
+        "kind": "type"
+      },
+      "MaternPointProcess": {
+        "kind": "function"
+      },
+      "MaternPointProcessSpec": {
+        "kind": "type"
+      },
       "MatlabRandOptions": {
         "kind": "type"
       },
       "MauchlyResult": {
         "kind": "type"
+      },
+      "MergingFunction": {
+        "kind": "function"
+      },
+      "MergingFunctionSpec": {
+        "kind": "type"
+      },
+      "MergingStrategyName": {
+        "kind": "type"
+      },
+      "MinimumTimeIncrement": {
+        "kind": "function"
       },
       "MixtureDOEOptions": {
         "kind": "type"
@@ -19394,6 +20363,15 @@
         "kind": "type"
       },
       "MovWindowSpec": {
+        "kind": "type"
+      },
+      "MovingMap": {
+        "kind": "function"
+      },
+      "MovingMapPadding": {
+        "kind": "type"
+      },
+      "MovingMapWindowSpec": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -19441,6 +20419,15 @@
       "NestedArray": {
         "kind": "type"
       },
+      "NetworkQueuePropertiesResult": {
+        "kind": "type"
+      },
+      "NeymanScottPointProcess": {
+        "kind": "function"
+      },
+      "NeymanScottPointProcessSpec": {
+        "kind": "type"
+      },
       "Normal": {
         "kind": "function"
       },
@@ -19454,6 +20441,9 @@
         "kind": "type"
       },
       "NormalizeOptions": {
+        "kind": "type"
+      },
+      "NormalizedSpatialRegion": {
         "kind": "type"
       },
       "OddsRatioOptions": {
@@ -19472,6 +20462,12 @@
         "kind": "type"
       },
       "OrdinalAssociationOptions": {
+        "kind": "type"
+      },
+      "OrnsteinUhlenbeckProcess": {
+        "kind": "function"
+      },
+      "OrnsteinUhlenbeckProcessSpec": {
         "kind": "type"
       },
       "OutlierMethod": {
@@ -19516,6 +20512,12 @@
       "PearsonCorrelationTestResult": {
         "kind": "type"
       },
+      "PenttinenPointProcess": {
+        "kind": "function"
+      },
+      "PenttinenPointProcessSpec": {
+        "kind": "type"
+      },
       "PermutationOptions": {
         "kind": "type"
       },
@@ -19534,6 +20536,42 @@
       "PhiloxState": {
         "kind": "type"
       },
+      "PivotToColumns": {
+        "kind": "function"
+      },
+      "PivotToColumnsOptions": {
+        "kind": "type"
+      },
+      "PointProcessEstimationOptions": {
+        "kind": "type"
+      },
+      "PointProcessEstimator": {
+        "kind": "function"
+      },
+      "PointProcessEstimatorMethod": {
+        "kind": "type"
+      },
+      "PointProcessEstimatorSpec": {
+        "kind": "type"
+      },
+      "PointProcessFitTest": {
+        "kind": "function"
+      },
+      "PointProcessFitTestOptions": {
+        "kind": "type"
+      },
+      "PointProcessFitTestResult": {
+        "kind": "type"
+      },
+      "PointProcessParameterAssumptions": {
+        "kind": "function"
+      },
+      "PointProcessParameterAssumptionsResult": {
+        "kind": "type"
+      },
+      "PointProcessParameterQ": {
+        "kind": "function"
+      },
       "PoissonDisk": {
         "kind": "function"
       },
@@ -19544,6 +20582,39 @@
         "kind": "type"
       },
       "PoissonMeansTestOptions": {
+        "kind": "type"
+      },
+      "PoissonPointProcess": {
+        "kind": "function"
+      },
+      "PoissonPointProcessSpec": {
+        "kind": "type"
+      },
+      "PoissonProcess": {
+        "kind": "function"
+      },
+      "PoissonProcessSpec": {
+        "kind": "type"
+      },
+      "PowerSpectralDensity": {
+        "kind": "function"
+      },
+      "PowerSpectralDensityOptions": {
+        "kind": "type"
+      },
+      "ProcessEstimationOptions": {
+        "kind": "type"
+      },
+      "ProcessParameterAssumptions": {
+        "kind": "function"
+      },
+      "ProcessParameterAssumptionsResult": {
+        "kind": "type"
+      },
+      "ProcessParameterQ": {
+        "kind": "function"
+      },
+      "ProcessSeedOptions": {
         "kind": "type"
       },
       "ProportionCIMethod": {
@@ -19570,6 +20641,24 @@
       "QuantileTestResult": {
         "kind": "type"
       },
+      "QueueKind": {
+        "kind": "type"
+      },
+      "QueueProperties": {
+        "kind": "function"
+      },
+      "QueueingNetworkProcess": {
+        "kind": "function"
+      },
+      "QueueingNetworkProcessSpec": {
+        "kind": "type"
+      },
+      "QueueingProcess": {
+        "kind": "function"
+      },
+      "QueueingProcessSpec": {
+        "kind": "type"
+      },
       "QuickScreenOptions": {
         "kind": "type"
       },
@@ -19589,6 +20678,12 @@
         "kind": "type"
       },
       "RandomComplexOptions": {
+        "kind": "type"
+      },
+      "RandomFunction": {
+        "kind": "function"
+      },
+      "RandomFunctionOptions": {
         "kind": "type"
       },
       "RandomGeneratorStateSnapshot": {
@@ -19621,6 +20716,12 @@
       "RandomVariateOptions": {
         "kind": "type"
       },
+      "RandomWalkProcess": {
+        "kind": "function"
+      },
+      "RandomWalkProcessSpec": {
+        "kind": "type"
+      },
       "RandomWordOptions": {
         "kind": "type"
       },
@@ -19645,6 +20746,9 @@
       "RatioConfidenceInterval": {
         "kind": "type"
       },
+      "RegularlySampledQ": {
+        "kind": "function"
+      },
       "RelativeRiskResult": {
         "kind": "type"
       },
@@ -19654,8 +20758,23 @@
       "RemoveOutliersOptions": {
         "kind": "type"
       },
+      "RenameColumns": {
+        "kind": "function"
+      },
+      "RenewalProcess": {
+        "kind": "function"
+      },
+      "RenewalProcessSpec": {
+        "kind": "type"
+      },
       "RepeatedMeasuresModel": {
         "kind": "function"
+      },
+      "ResamplingMethod": {
+        "kind": "function"
+      },
+      "ResamplingMethodSpec": {
+        "kind": "type"
       },
       "RescaleOptions": {
         "kind": "type"
@@ -19682,6 +20801,36 @@
         "kind": "type"
       },
       "RowExchResult": {
+        "kind": "type"
+      },
+      "RowTable": {
+        "kind": "type"
+      },
+      "SARIMAProcess": {
+        "kind": "function"
+      },
+      "SARIMAProcessSpec": {
+        "kind": "type"
+      },
+      "SARIMASeasonalInput": {
+        "kind": "type"
+      },
+      "SARIMASeasonalSpec": {
+        "kind": "type"
+      },
+      "SARMAProcess": {
+        "kind": "function"
+      },
+      "SARMAProcessSpec": {
+        "kind": "type"
+      },
+      "SARMASeasonalInput": {
+        "kind": "type"
+      },
+      "SARMASeasonalSpec": {
+        "kind": "type"
+      },
+      "SDESpecOptions": {
         "kind": "type"
       },
       "SFC64": {
@@ -19711,10 +20860,16 @@
       "SeedSequenceState": {
         "kind": "type"
       },
+      "SeriesInput": {
+        "kind": "type"
+      },
       "ShapeTestOptions": {
         "kind": "type"
       },
       "SiegelTukeyOptions": {
+        "kind": "type"
+      },
+      "SingleQueuePropertiesResult": {
         "kind": "type"
       },
       "SmoothData2Options": {
@@ -19735,10 +20890,22 @@
       "SomersDResult": {
         "kind": "type"
       },
+      "SpatialPointData": {
+        "kind": "type"
+      },
+      "SpatialPointProcess": {
+        "kind": "type"
+      },
+      "SpatialRegion": {
+        "kind": "type"
+      },
       "SpatialSeed": {
         "kind": "type"
       },
       "SpearmanRhoOptions": {
+        "kind": "type"
+      },
+      "SpectralProcess": {
         "kind": "type"
       },
       "SphericityEpsilonResult": {
@@ -19757,6 +20924,27 @@
         "kind": "type"
       },
       "StatisticalPowerResult": {
+        "kind": "type"
+      },
+      "StochasticProcessRef": {
+        "kind": "type"
+      },
+      "StratonovichProcess": {
+        "kind": "function"
+      },
+      "StratonovichProcessSpec": {
+        "kind": "type"
+      },
+      "StraussHardcorePointProcess": {
+        "kind": "function"
+      },
+      "StraussHardcorePointProcessSpec": {
+        "kind": "type"
+      },
+      "StraussPointProcess": {
+        "kind": "function"
+      },
+      "StraussPointProcessSpec": {
         "kind": "type"
       },
       "StressInput": {
@@ -19813,7 +21001,58 @@
       "TaguchiTypesFilter": {
         "kind": "type"
       },
+      "TelegraphProcess": {
+        "kind": "function"
+      },
+      "TelegraphProcessSpec": {
+        "kind": "type"
+      },
+      "TemporalData": {
+        "kind": "type"
+      },
       "TestAlternative": {
+        "kind": "type"
+      },
+      "ThomasPointProcess": {
+        "kind": "function"
+      },
+      "ThomasPointProcessSpec": {
+        "kind": "type"
+      },
+      "TimeObservationWindow": {
+        "kind": "function"
+      },
+      "TimeObservationWindowSpec": {
+        "kind": "type"
+      },
+      "TimeRangeSpec": {
+        "kind": "type"
+      },
+      "TimeSeriesAggregate": {
+        "kind": "function"
+      },
+      "TimeSeriesAggregateOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesData": {
+        "kind": "type"
+      },
+      "TimeSeriesEventThreshold": {
+        "kind": "type"
+      },
+      "TimeSeriesEvents": {
+        "kind": "function"
+      },
+      "TimeSeriesInsert": {
+        "kind": "function"
+      },
+      "TimeSeriesInvertibility": {
+        "kind": "function"
+      },
+      "TransformedProcess": {
+        "kind": "function"
+      },
+      "TransformedProcessSpec": {
         "kind": "type"
       },
       "TrendDecompMethod": {
@@ -19862,6 +21101,12 @@
         "kind": "function"
       },
       "WeightedTauOptions": {
+        "kind": "type"
+      },
+      "WienerProcess": {
+        "kind": "function"
+      },
+      "WienerProcessSpec": {
         "kind": "type"
       },
       "WilcoxonMethod": {
@@ -20378,6 +21623,21 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "hmmdecode": {
+        "kind": "function"
+      },
+      "hmmestimate": {
+        "kind": "function"
+      },
+      "hmmgenerate": {
+        "kind": "function"
+      },
+      "hmmtrain": {
+        "kind": "function"
+      },
+      "hmmviterbi": {
         "kind": "function"
       },
       "hnswSearcher": {
@@ -21439,6 +22699,30 @@
       }
     },
     "./internal/analysis": {
+      "ARCHProcess": {
+        "kind": "function"
+      },
+      "ARCHProcessSpec": {
+        "kind": "type"
+      },
+      "ARIMAProcess": {
+        "kind": "function"
+      },
+      "ARIMAProcessSpec": {
+        "kind": "type"
+      },
+      "ARMAProcess": {
+        "kind": "function"
+      },
+      "ARMAProcessSpec": {
+        "kind": "type"
+      },
+      "ARProcess": {
+        "kind": "function"
+      },
+      "ARProcessSpec": {
+        "kind": "type"
+      },
       "AccelLifeDistribution": {
         "kind": "type"
       },
@@ -21455,6 +22739,12 @@
         "kind": "type"
       },
       "AdfullerResult": {
+        "kind": "type"
+      },
+      "AdjustTimeSeriesForecast": {
+        "kind": "function"
+      },
+      "AdjustedForecastResult": {
         "kind": "type"
       },
       "AliasEntry": {
@@ -21496,6 +22786,9 @@
       "AnsariOptions": {
         "kind": "type"
       },
+      "AnyStochasticProcess": {
+        "kind": "type"
+      },
       "AssociationTestResult": {
         "kind": "type"
       },
@@ -21505,13 +22798,43 @@
       "AssumptionTargetTest": {
         "kind": "type"
       },
+      "AstroEventResult": {
+        "kind": "type"
+      },
+      "AstroEventType": {
+        "kind": "type"
+      },
       "BaringhausHenzeOptions": {
         "kind": "type"
       },
       "BarnardExactOptions": {
         "kind": "type"
       },
+      "BaseLinearProcess": {
+        "kind": "type"
+      },
+      "BasePointProcess": {
+        "kind": "type"
+      },
       "BbDesignOptions": {
+        "kind": "type"
+      },
+      "BernoulliProcess": {
+        "kind": "function"
+      },
+      "BernoulliProcessSpec": {
+        "kind": "type"
+      },
+      "BinomialPointProcess": {
+        "kind": "function"
+      },
+      "BinomialPointProcessSpec": {
+        "kind": "type"
+      },
+      "BinomialProcess": {
+        "kind": "function"
+      },
+      "BinomialProcessSpec": {
         "kind": "type"
       },
       "BinomialTestOptions": {
@@ -21547,6 +22870,12 @@
       "BoxWilsonOptions": {
         "kind": "type"
       },
+      "BrownianBridgeProcess": {
+        "kind": "function"
+      },
+      "BrownianBridgeProcessSpec": {
+        "kind": "type"
+      },
       "BrunnerMunzelOptions": {
         "kind": "type"
       },
@@ -21578,6 +22907,15 @@
         "kind": "type"
       },
       "CapabilityResult": {
+        "kind": "type"
+      },
+      "CastColumns": {
+        "kind": "function"
+      },
+      "CauchyPointProcess": {
+        "kind": "function"
+      },
+      "CauchyPointProcessSpec": {
         "kind": "type"
       },
       "CcDesignOptions": {
@@ -21631,6 +22969,12 @@
       "CoefTestResult": {
         "kind": "type"
       },
+      "ColumnCastTarget": {
+        "kind": "type"
+      },
+      "ColumnarTable": {
+        "kind": "type"
+      },
       "CombinePvaluesMethod": {
         "kind": "type"
       },
@@ -21638,6 +22982,18 @@
         "kind": "type"
       },
       "ComplexBound": {
+        "kind": "type"
+      },
+      "CompoundPoissonProcess": {
+        "kind": "function"
+      },
+      "CompoundPoissonProcessSpec": {
+        "kind": "type"
+      },
+      "CompoundRenewalProcess": {
+        "kind": "function"
+      },
+      "CompoundRenewalProcessSpec": {
         "kind": "type"
       },
       "ConfidenceInterval": {
@@ -21650,6 +23006,15 @@
         "kind": "type"
       },
       "ContingencyAssociationOptions": {
+        "kind": "type"
+      },
+      "ContinuousMarkovProcess": {
+        "kind": "function"
+      },
+      "ContinuousMarkovProcessSpec": {
+        "kind": "type"
+      },
+      "ContinuousOrMarkovProcess": {
         "kind": "type"
       },
       "ControlRuleName": {
@@ -21680,6 +23045,12 @@
         "kind": "type"
       },
       "CoxFitOptions": {
+        "kind": "type"
+      },
+      "CoxIngersollRossProcess": {
+        "kind": "function"
+      },
+      "CoxIngersollRossProcessSpec": {
         "kind": "type"
       },
       "CoxModel": {
@@ -21721,6 +23092,18 @@
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "Databin": {
+        "kind": "function"
+      },
+      "DatabinData": {
+        "kind": "type"
+      },
+      "DatabinEntry": {
+        "kind": "type"
+      },
+      "DatabinRangeSpec": {
+        "kind": "type"
+      },
       "DefaultRngInput": {
         "kind": "type"
       },
@@ -21742,6 +23125,18 @@
       "DetrendOptions": {
         "kind": "type"
       },
+      "DiggleGatesPointProcess": {
+        "kind": "function"
+      },
+      "DiggleGatesPointProcessSpec": {
+        "kind": "type"
+      },
+      "DiggleGrattonPointProcess": {
+        "kind": "function"
+      },
+      "DiggleGrattonPointProcessSpec": {
+        "kind": "type"
+      },
       "DirectedHausdorffResult": {
         "kind": "type"
       },
@@ -21751,6 +23146,12 @@
       "DiscrepancyOptions": {
         "kind": "type"
       },
+      "DiscreteMarkovProcess": {
+        "kind": "function"
+      },
+      "DiscreteMarkovProcessSpec": {
+        "kind": "type"
+      },
       "DiscretizeOptions": {
         "kind": "type"
       },
@@ -21758,6 +23159,9 @@
         "kind": "function"
       },
       "DistFcnType": {
+        "kind": "type"
+      },
+      "DistLike": {
         "kind": "type"
       },
       "DistanceMetric": {
@@ -21814,6 +23218,33 @@
       "EppsSingletonOptions": {
         "kind": "type"
       },
+      "ErlangB": {
+        "kind": "function"
+      },
+      "ErlangC": {
+        "kind": "function"
+      },
+      "EstimatedPointProcess": {
+        "kind": "function"
+      },
+      "EstimatedProcess": {
+        "kind": "function"
+      },
+      "EventSeriesAccumulate": {
+        "kind": "function"
+      },
+      "EventSeriesData": {
+        "kind": "type"
+      },
+      "EventSeriesLookup": {
+        "kind": "function"
+      },
+      "EventSeriesLookupOptions": {
+        "kind": "type"
+      },
+      "EventSeriesQ": {
+        "kind": "function"
+      },
       "Exact2x2Result": {
         "kind": "type"
       },
@@ -21821,6 +23252,12 @@
         "kind": "function"
       },
       "ExhaustiveSearcherOptions": {
+        "kind": "type"
+      },
+      "FARIMAProcess": {
+        "kind": "function"
+      },
+      "FARIMAProcessSpec": {
         "kind": "type"
       },
       "FClusterCriterion": {
@@ -21854,6 +23291,27 @@
         "kind": "type"
       },
       "FillOutliersMethod": {
+        "kind": "type"
+      },
+      "FindAstroEvent": {
+        "kind": "function"
+      },
+      "FindAstroEventOptions": {
+        "kind": "type"
+      },
+      "FindHiddenMarkovStates": {
+        "kind": "function"
+      },
+      "FindPointProcessParameters": {
+        "kind": "function"
+      },
+      "FindPointProcessParametersResult": {
+        "kind": "type"
+      },
+      "FindProcessParameters": {
+        "kind": "function"
+      },
+      "FindProcessParametersResult": {
         "kind": "type"
       },
       "FisherExactOptions": {
@@ -21907,6 +23365,12 @@
       "FractFactOptions": {
         "kind": "type"
       },
+      "FractionalBrownianMotionProcess": {
+        "kind": "function"
+      },
+      "FractionalBrownianMotionProcessSpec": {
+        "kind": "type"
+      },
       "FractionalFactorialDOEOptions": {
         "kind": "type"
       },
@@ -21919,6 +23383,12 @@
       "FractionalFactorialTypesFilter": {
         "kind": "type"
       },
+      "FractionalGaussianNoiseProcess": {
+        "kind": "function"
+      },
+      "FractionalGaussianNoiseProcessSpec": {
+        "kind": "type"
+      },
       "FullFactOptions": {
         "kind": "type"
       },
@@ -21926,6 +23396,12 @@
         "kind": "type"
       },
       "FullFactorialDOEResult": {
+        "kind": "type"
+      },
+      "GARCHProcess": {
+        "kind": "function"
+      },
+      "GARCHProcessSpec": {
         "kind": "type"
       },
       "GPKernel": {
@@ -21964,6 +23440,12 @@
       "Generator": {
         "kind": "function"
       },
+      "GeometricBrownianMotionProcess": {
+        "kind": "function"
+      },
+      "GeometricBrownianMotionProcessSpec": {
+        "kind": "type"
+      },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
       },
@@ -21971,6 +23453,15 @@
         "kind": "type"
       },
       "GeometricDiscrepancyOptions": {
+        "kind": "type"
+      },
+      "GibbsPointProcess": {
+        "kind": "function"
+      },
+      "GibbsPointProcessInput": {
+        "kind": "type"
+      },
+      "GibbsPointProcessSpec": {
         "kind": "type"
       },
       "GmmClusterResult": {
@@ -22018,6 +23509,30 @@
       "GroupTransformMethod": {
         "kind": "type"
       },
+      "HMMDecodeResult": {
+        "kind": "type"
+      },
+      "HMMEstimateOptions": {
+        "kind": "type"
+      },
+      "HMMEstimateResult": {
+        "kind": "type"
+      },
+      "HMMGenerateOptions": {
+        "kind": "type"
+      },
+      "HMMGenerateResult": {
+        "kind": "type"
+      },
+      "HMMOptions": {
+        "kind": "type"
+      },
+      "HMMTrainOptions": {
+        "kind": "type"
+      },
+      "HMMTrainResult": {
+        "kind": "type"
+      },
       "HalfNormalEffectPoint": {
         "kind": "type"
       },
@@ -22027,10 +23542,22 @@
       "HaltonOptions": {
         "kind": "type"
       },
+      "HardcorePointProcess": {
+        "kind": "function"
+      },
+      "HardcorePointProcessSpec": {
+        "kind": "type"
+      },
       "HazardRatioOptions": {
         "kind": "type"
       },
       "HazardRatioResult": {
+        "kind": "type"
+      },
+      "HiddenMarkovProcess": {
+        "kind": "function"
+      },
+      "HiddenMarkovProcessSpec": {
         "kind": "type"
       },
       "HistBinMethod": {
@@ -22066,7 +23593,25 @@
       "HnswSearcherOptions": {
         "kind": "type"
       },
+      "HolidayCalendar": {
+        "kind": "function"
+      },
+      "HolidayCalendarSpec": {
+        "kind": "type"
+      },
       "HotellingResult": {
+        "kind": "type"
+      },
+      "InhomogeneousPoissonPointProcess": {
+        "kind": "function"
+      },
+      "InhomogeneousPoissonPointProcessSpec": {
+        "kind": "type"
+      },
+      "InhomogeneousPoissonProcess": {
+        "kind": "function"
+      },
+      "InhomogeneousPoissonProcessSpec": {
         "kind": "type"
       },
       "IntegerDtype": {
@@ -22085,6 +23630,12 @@
         "kind": "type"
       },
       "IsChangeOptions": {
+        "kind": "type"
+      },
+      "ItoProcess": {
+        "kind": "function"
+      },
+      "ItoProcessSpec": {
         "kind": "type"
       },
       "JarqueBeraResult": {
@@ -22133,6 +23684,18 @@
         "kind": "type"
       },
       "KSTestResult": {
+        "kind": "type"
+      },
+      "KalmanFilter": {
+        "kind": "function"
+      },
+      "KalmanFilterOptions": {
+        "kind": "type"
+      },
+      "KalmanFilterResult": {
+        "kind": "type"
+      },
+      "KalmanStateSpaceModel": {
         "kind": "type"
       },
       "KendallTauTestResult": {
@@ -22195,6 +23758,12 @@
       "LinearModelResiduals": {
         "kind": "type"
       },
+      "LinearModelTabularData": {
+        "kind": "type"
+      },
+      "LinearTimeSeriesProcess": {
+        "kind": "type"
+      },
       "LinkageMethod": {
         "kind": "type"
       },
@@ -22226,6 +23795,12 @@
         "kind": "type"
       },
       "LoopShape": {
+        "kind": "type"
+      },
+      "MAProcess": {
+        "kind": "function"
+      },
+      "MAProcessSpec": {
         "kind": "type"
       },
       "MRG32k3a": {
@@ -22294,6 +23869,18 @@
       "MargmeanOptions": {
         "kind": "type"
       },
+      "MarkovProcessProperties": {
+        "kind": "function"
+      },
+      "MarkovProcessPropertiesResult": {
+        "kind": "type"
+      },
+      "MaternPointProcess": {
+        "kind": "function"
+      },
+      "MaternPointProcessSpec": {
+        "kind": "type"
+      },
       "MatlabRandOptions": {
         "kind": "type"
       },
@@ -22305,6 +23892,18 @@
       },
       "McNemarResult": {
         "kind": "type"
+      },
+      "MergingFunction": {
+        "kind": "function"
+      },
+      "MergingFunctionSpec": {
+        "kind": "type"
+      },
+      "MergingStrategyName": {
+        "kind": "type"
+      },
+      "MinimumTimeIncrement": {
+        "kind": "function"
       },
       "MixtureDOEOptions": {
         "kind": "type"
@@ -22349,6 +23948,15 @@
         "kind": "type"
       },
       "MovWindowSpec": {
+        "kind": "type"
+      },
+      "MovingMap": {
+        "kind": "function"
+      },
+      "MovingMapPadding": {
+        "kind": "type"
+      },
+      "MovingMapWindowSpec": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -22414,6 +24022,15 @@
       "NestedArray": {
         "kind": "type"
       },
+      "NetworkQueuePropertiesResult": {
+        "kind": "type"
+      },
+      "NeymanScottPointProcess": {
+        "kind": "function"
+      },
+      "NeymanScottPointProcessSpec": {
+        "kind": "type"
+      },
       "Normal": {
         "kind": "function"
       },
@@ -22430,6 +24047,9 @@
         "kind": "type"
       },
       "NormalizeOptions": {
+        "kind": "type"
+      },
+      "NormalizedSpatialRegion": {
         "kind": "type"
       },
       "OddsRatioOptions": {
@@ -22454,6 +24074,12 @@
         "kind": "type"
       },
       "OrdinalAssociationOptions": {
+        "kind": "type"
+      },
+      "OrnsteinUhlenbeckProcess": {
+        "kind": "function"
+      },
+      "OrnsteinUhlenbeckProcessSpec": {
         "kind": "type"
       },
       "OutlierMethod": {
@@ -22501,6 +24127,12 @@
       "PearsonCorrelationTestResult": {
         "kind": "type"
       },
+      "PenttinenPointProcess": {
+        "kind": "function"
+      },
+      "PenttinenPointProcessSpec": {
+        "kind": "type"
+      },
       "PermutationOptions": {
         "kind": "type"
       },
@@ -22522,6 +24154,42 @@
       "PickRandomOptions": {
         "kind": "type"
       },
+      "PivotToColumns": {
+        "kind": "function"
+      },
+      "PivotToColumnsOptions": {
+        "kind": "type"
+      },
+      "PointProcessEstimationOptions": {
+        "kind": "type"
+      },
+      "PointProcessEstimator": {
+        "kind": "function"
+      },
+      "PointProcessEstimatorMethod": {
+        "kind": "type"
+      },
+      "PointProcessEstimatorSpec": {
+        "kind": "type"
+      },
+      "PointProcessFitTest": {
+        "kind": "function"
+      },
+      "PointProcessFitTestOptions": {
+        "kind": "type"
+      },
+      "PointProcessFitTestResult": {
+        "kind": "type"
+      },
+      "PointProcessParameterAssumptions": {
+        "kind": "function"
+      },
+      "PointProcessParameterAssumptionsResult": {
+        "kind": "type"
+      },
+      "PointProcessParameterQ": {
+        "kind": "function"
+      },
       "PoissonDisk": {
         "kind": "function"
       },
@@ -22532,6 +24200,39 @@
         "kind": "type"
       },
       "PoissonMeansTestOptions": {
+        "kind": "type"
+      },
+      "PoissonPointProcess": {
+        "kind": "function"
+      },
+      "PoissonPointProcessSpec": {
+        "kind": "type"
+      },
+      "PoissonProcess": {
+        "kind": "function"
+      },
+      "PoissonProcessSpec": {
+        "kind": "type"
+      },
+      "PowerSpectralDensity": {
+        "kind": "function"
+      },
+      "PowerSpectralDensityOptions": {
+        "kind": "type"
+      },
+      "ProcessEstimationOptions": {
+        "kind": "type"
+      },
+      "ProcessParameterAssumptions": {
+        "kind": "function"
+      },
+      "ProcessParameterAssumptionsResult": {
+        "kind": "type"
+      },
+      "ProcessParameterQ": {
+        "kind": "function"
+      },
+      "ProcessSeedOptions": {
         "kind": "type"
       },
       "ProportionCIMethod": {
@@ -22561,6 +24262,24 @@
       "QuantileTestResult": {
         "kind": "type"
       },
+      "QueueKind": {
+        "kind": "type"
+      },
+      "QueueProperties": {
+        "kind": "function"
+      },
+      "QueueingNetworkProcess": {
+        "kind": "function"
+      },
+      "QueueingNetworkProcessSpec": {
+        "kind": "type"
+      },
+      "QueueingProcess": {
+        "kind": "function"
+      },
+      "QueueingProcessSpec": {
+        "kind": "type"
+      },
       "QuickScreenOptions": {
         "kind": "type"
       },
@@ -22580,6 +24299,12 @@
         "kind": "type"
       },
       "RandomComplexOptions": {
+        "kind": "type"
+      },
+      "RandomFunction": {
+        "kind": "function"
+      },
+      "RandomFunctionOptions": {
         "kind": "type"
       },
       "RandomGeneratorStateSnapshot": {
@@ -22612,6 +24337,12 @@
       "RandomVariateOptions": {
         "kind": "type"
       },
+      "RandomWalkProcess": {
+        "kind": "function"
+      },
+      "RandomWalkProcessSpec": {
+        "kind": "type"
+      },
       "RandomWordOptions": {
         "kind": "type"
       },
@@ -22636,6 +24367,9 @@
       "RatioConfidenceInterval": {
         "kind": "type"
       },
+      "RegularlySampledQ": {
+        "kind": "function"
+      },
       "RelativeRiskResult": {
         "kind": "type"
       },
@@ -22645,8 +24379,23 @@
       "RemoveOutliersOptions": {
         "kind": "type"
       },
+      "RenameColumns": {
+        "kind": "function"
+      },
+      "RenewalProcess": {
+        "kind": "function"
+      },
+      "RenewalProcessSpec": {
+        "kind": "type"
+      },
       "RepeatedMeasuresModel": {
         "kind": "function"
+      },
+      "ResamplingMethod": {
+        "kind": "function"
+      },
+      "ResamplingMethodSpec": {
+        "kind": "type"
       },
       "RescaleOptions": {
         "kind": "type"
@@ -22679,6 +24428,36 @@
         "kind": "type"
       },
       "RowExchResult": {
+        "kind": "type"
+      },
+      "RowTable": {
+        "kind": "type"
+      },
+      "SARIMAProcess": {
+        "kind": "function"
+      },
+      "SARIMAProcessSpec": {
+        "kind": "type"
+      },
+      "SARIMASeasonalInput": {
+        "kind": "type"
+      },
+      "SARIMASeasonalSpec": {
+        "kind": "type"
+      },
+      "SARMAProcess": {
+        "kind": "function"
+      },
+      "SARMAProcessSpec": {
+        "kind": "type"
+      },
+      "SARMASeasonalInput": {
+        "kind": "type"
+      },
+      "SARMASeasonalSpec": {
+        "kind": "type"
+      },
+      "SDESpecOptions": {
         "kind": "type"
       },
       "SFC64": {
@@ -22720,6 +24499,9 @@
       "SeedSequenceState": {
         "kind": "type"
       },
+      "SeriesInput": {
+        "kind": "type"
+      },
       "ShapeTestOptions": {
         "kind": "type"
       },
@@ -22727,6 +24509,9 @@
         "kind": "type"
       },
       "SiegelTukeyOptions": {
+        "kind": "type"
+      },
+      "SingleQueuePropertiesResult": {
         "kind": "type"
       },
       "SmoothData2Options": {
@@ -22747,10 +24532,22 @@
       "SomersDResult": {
         "kind": "type"
       },
+      "SpatialPointData": {
+        "kind": "type"
+      },
+      "SpatialPointProcess": {
+        "kind": "type"
+      },
+      "SpatialRegion": {
+        "kind": "type"
+      },
       "SpatialSeed": {
         "kind": "type"
       },
       "SpearmanRhoOptions": {
+        "kind": "type"
+      },
+      "SpectralProcess": {
         "kind": "type"
       },
       "SphericityEpsilonResult": {
@@ -22769,6 +24566,27 @@
         "kind": "type"
       },
       "StatisticalPowerResult": {
+        "kind": "type"
+      },
+      "StochasticProcessRef": {
+        "kind": "type"
+      },
+      "StratonovichProcess": {
+        "kind": "function"
+      },
+      "StratonovichProcessSpec": {
+        "kind": "type"
+      },
+      "StraussHardcorePointProcess": {
+        "kind": "function"
+      },
+      "StraussHardcorePointProcessSpec": {
+        "kind": "type"
+      },
+      "StraussPointProcess": {
+        "kind": "function"
+      },
+      "StraussPointProcessSpec": {
         "kind": "type"
       },
       "StressInput": {
@@ -22834,7 +24652,58 @@
       "TaguchiTypesFilter": {
         "kind": "type"
       },
+      "TelegraphProcess": {
+        "kind": "function"
+      },
+      "TelegraphProcessSpec": {
+        "kind": "type"
+      },
+      "TemporalData": {
+        "kind": "type"
+      },
       "TestAlternative": {
+        "kind": "type"
+      },
+      "ThomasPointProcess": {
+        "kind": "function"
+      },
+      "ThomasPointProcessSpec": {
+        "kind": "type"
+      },
+      "TimeObservationWindow": {
+        "kind": "function"
+      },
+      "TimeObservationWindowSpec": {
+        "kind": "type"
+      },
+      "TimeRangeSpec": {
+        "kind": "type"
+      },
+      "TimeSeriesAggregate": {
+        "kind": "function"
+      },
+      "TimeSeriesAggregateOptions": {
+        "kind": "type"
+      },
+      "TimeSeriesData": {
+        "kind": "type"
+      },
+      "TimeSeriesEventThreshold": {
+        "kind": "type"
+      },
+      "TimeSeriesEvents": {
+        "kind": "function"
+      },
+      "TimeSeriesInsert": {
+        "kind": "function"
+      },
+      "TimeSeriesInvertibility": {
+        "kind": "function"
+      },
+      "TransformedProcess": {
+        "kind": "function"
+      },
+      "TransformedProcessSpec": {
         "kind": "type"
       },
       "TrendDecompMethod": {
@@ -22895,6 +24764,12 @@
         "kind": "function"
       },
       "WeightedTauOptions": {
+        "kind": "type"
+      },
+      "WienerProcess": {
+        "kind": "function"
+      },
+      "WienerProcessSpec": {
         "kind": "type"
       },
       "WilcoxonMethod": {
@@ -23624,6 +25499,21 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "hmmdecode": {
+        "kind": "function"
+      },
+      "hmmestimate": {
+        "kind": "function"
+      },
+      "hmmgenerate": {
+        "kind": "function"
+      },
+      "hmmtrain": {
+        "kind": "function"
+      },
+      "hmmviterbi": {
         "kind": "function"
       },
       "hnswSearcher": {
