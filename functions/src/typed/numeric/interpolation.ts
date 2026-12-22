@@ -9,6 +9,19 @@ type f64 = number;
 type i32 = number;
 import { linsolve } from './root-finding.js';
 import { pchipEndSlope as endSlope } from './pchip-end-slope.js';
+import {
+  buildCubicSplinePPoly,
+  type CubicSplineBC,
+} from '../../numeric/splines-and-interpolation/cubic-splines.js';
+import {
+  interp1d,
+  type Interp1dKind,
+  type Interp1dOptions,
+} from '../../numeric/splines-and-interpolation/interp1d.js';
+import {
+  griddata2DMethod,
+  type Griddata2DMethod,
+} from '../../numeric/splines-and-interpolation/scattered-nd.js';
 
 // =============================================================================
 // Interpolation
@@ -39,12 +52,25 @@ function bracket(xs: readonly number[], x: number, last: number): number {
 export const interpolate = /* @__PURE__ */ mathTyped('interpolate', {
   'any, any': interpolateValue,
   'any, any, string': interpolateValue,
+  'any, any, string, any': interpolateValue,
 }) as typeof interpolateValue;
 
 function interpolateValue(
   xData: ScientificVector,
   yData: ScientificVector,
-  method: 'linear' | 'lagrange' | 'spline' = 'linear'
+  method:
+    | 'linear'
+    | 'lagrange'
+    | 'spline'
+    | 'nearest'
+    | 'previous'
+    | 'next'
+    | 'pchip'
+    | 'makima'
+    | 'akima'
+    | 'cubic'
+    | 'quadratic' = 'linear',
+  options?: Interp1dOptions
 ): (x: f64) => f64 {
   const xs = vectorCoordinates('interpolate', xData);
   const ys = vectorCoordinates('interpolate', yData);
@@ -67,42 +93,34 @@ function interpolateValue(
       };
 
     case 'spline': {
-      // Natural cubic spline
-      const n = xs.length - 1;
-      const h: number[] = [];
-      for (let i = 0; i < n; i++) h[i] = xs[i + 1] - xs[i];
+      // Natural cubic spline via shared builder (preserves exact backward-compatible values)
+      const pp = buildCubicSplinePPoly(xs, ys, 'natural', true, 'interpolate');
+      return (x: f64) => pp.evaluate(x);
+    }
 
-      const alpha: number[] = [0];
-      for (let i = 1; i < n; i++) {
-        alpha[i] = (3 / h[i]) * (ys[i + 1] - ys[i]) - (3 / h[i - 1]) * (ys[i] - ys[i - 1]);
-      }
-      const l: number[] = [1];
-      const mu: number[] = [0];
-      const z: number[] = [0];
-      for (let i = 1; i < n; i++) {
-        l[i] = 2 * (xs[i + 1] - xs[i - 1]) - h[i - 1] * mu[i - 1];
-        mu[i] = h[i] / l[i];
-        z[i] = (alpha[i] - h[i - 1] * z[i - 1]) / l[i];
-      }
-      const c = new Array(n + 1).fill(0);
-      const bArr = new Array(n);
-      const d = new Array(n);
-      for (let j = n - 1; j >= 0; j--) {
-        c[j] = z[j] - mu[j] * c[j + 1];
-        bArr[j] = (ys[j + 1] - ys[j]) / h[j] - (h[j] * (c[j + 1] + 2 * c[j])) / 3;
-        d[j] = (c[j + 1] - c[j]) / (3 * h[j]);
-      }
-      const aArr = ys.slice(0, n);
-
-      return (x: f64) => {
-        const j = bracket(xs, x, n);
-        const dx = x - xs[j];
-        return aArr[j] + bArr[j] * dx + c[j] * dx * dx + d[j] * dx * dx * dx;
-      };
+    case 'nearest':
+    case 'previous':
+    case 'next':
+    case 'pchip':
+    case 'makima':
+    case 'akima':
+    case 'cubic':
+    case 'quadratic': {
+      const fn = interp1d(xs, ys, {
+        kind: method as Interp1dKind,
+        boundsError: options?.boundsError ?? options?.bounds_error ?? false,
+        fillValue: options?.fillValue ?? options?.fill_value ?? 'extrapolate',
+        assumeSorted: options?.assumeSorted ?? options?.assume_sorted,
+      });
+      return (x: f64) => fn(x);
     }
 
     case 'linear':
     default:
+      if (options !== undefined) {
+        const fn = interp1d(xs, ys, { ...options, kind: 'linear' });
+        return (x: f64) => fn(x);
+      }
       return (x: f64) => {
         const i = bracket(xs, x, xs.length - 1);
         const t = (x - xs[i]) / (xs[i + 1] - xs[i]);
@@ -112,11 +130,19 @@ function interpolateValue(
 }
 
 /**
- * Cubic spline interpolation (alias).
+ * Cubic spline interpolation (defaults to natural boundary conditions for backward
+ * compatibility; accepts an optional `bcType` such as `'cubic'` / `'not-a-knot'`,
+ * `'parabolic'`, `'clamped'`, `'periodic'`, or `'natural'`).
  */
 export const cspline = /* @__PURE__ */ mathTyped('cspline', {
   'any, any': (xs: ScientificVector, ys: ScientificVector) => interpolateValue(xs, ys, 'spline'),
-}) as (xs: ScientificVector, ys: ScientificVector) => (x: f64) => f64;
+  'any, any, any': (xs: ScientificVector, ys: ScientificVector, bcType: CubicSplineBC) => {
+    const xArr = vectorCoordinates('cspline', xs);
+    const yArr = vectorCoordinates('cspline', ys);
+    const pp = buildCubicSplinePPoly(xArr, yArr, bcType, undefined, 'cspline');
+    return (x: f64) => pp.evaluate(x);
+  },
+}) as (xs: ScientificVector, ys: ScientificVector, bcType?: CubicSplineBC) => (x: f64) => f64;
 
 /**
  * PCHIP interpolation (alias wrapping the value-returning function).
@@ -321,72 +347,123 @@ export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3):
 }
 
 /**
- * Scattered data gridding using inverse distance weighting.
+ * Scattered data gridding (`griddata`).
  *
- * @param pointsInput - Array of [x, y] data locations
+ * Defaults to inverse-distance weighting (`'idw'`, power 2) for backward compatibility.
+ * Also supports MATLAB/SciPy methods `'linear'` (Delaunay), `'nearest'`, `'cubic'`
+ * (Clough-Tocher), `'natural'` (Sibson natural neighbor), and `'v4'` (biharmonic spline).
+ *
+ * @param pointsInput - Array of `[x, y]` data locations
  * @param values - Corresponding values
  * @param xi - x-coordinates of grid
  * @param yi - y-coordinates of grid
- * @returns 2D array of interpolated values [yi.length][xi.length]
+ * @param method - `'idw'` (default), `'linear'`, `'nearest'`, `'cubic'`, `'natural'`, or `'v4'`
+ * @returns 2D array of interpolated values `[yi.length][xi.length]`
  */
 export const griddata = /* @__PURE__ */ mathTyped('griddata', {
   'any, any, any, any': griddataValue,
+  'any, any, any, any, string': griddataValue,
 }) as typeof griddataValue;
 
 function griddataValue(
   points: number[][],
   values: number[],
   xi: number[],
-  yi: number[]
+  yi: number[],
+  method?: Griddata2DMethod
 ): number[][];
 function griddataValue(
   points: NativeMatrixInput<number[][]>,
   values: ScientificVector,
   xi: ScientificVector,
-  yi: ScientificVector
+  yi: ScientificVector,
+  method?: Griddata2DMethod
 ): number[][] | OutputMatrix;
 function griddataValue(
   pointsInput: NativeMatrixInput<number[][]>,
   valuesInput: ScientificVector,
   xGrid: ScientificVector,
-  yGrid: ScientificVector
+  yGrid: ScientificVector,
+  method: Griddata2DMethod = 'idw'
 ): number[][] | OutputMatrix {
   const points: number[][] = nativeMatrixRows(pointsInput);
   const values = vectorCoordinates('griddata', valuesInput);
   const xi = vectorCoordinates('griddata', xGrid);
   const yi = vectorCoordinates('griddata', yGrid);
-  const result: number[][] = [];
-  const p = 2; // IDW power
 
-  for (let j = 0; j < yi.length; j++) {
-    const row: number[] = [];
-    for (let i = 0; i < xi.length; i++) {
-      let sumW = 0;
-      let sumWV = 0;
-      let exact = false;
-      let exactVal = 0;
-
-      for (let k = 0; k < points.length; k++) {
-        const dx = xi[i] - points[k][0];
-        const dy = yi[j] - points[k][1];
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 1e-15) {
-          exact = true;
-          exactVal = values[k];
-          break;
-        }
-        const w = 1 / Math.pow(d, p);
-        sumW += w;
-        sumWV += w * values[k];
-      }
-
-      row.push(exact ? exactVal : sumWV / sumW);
+  let result: number[][];
+  if (method !== 'idw') {
+    if (
+      method !== 'linear' &&
+      method !== 'nearest' &&
+      method !== 'cubic' &&
+      method !== 'natural' &&
+      method !== 'v4'
+    ) {
+      throw new RangeError(`griddata: unsupported method '${String(method)}'`);
     }
-    result.push(row);
+    result = griddata2DMethod(points, values, xi, yi, method);
+  } else {
+    result = [];
+    const p = 2; // IDW power
+
+    for (let j = 0; j < yi.length; j++) {
+      const row: number[] = [];
+      for (let i = 0; i < xi.length; i++) {
+        let sumW = 0;
+        let sumWV = 0;
+        let exact = false;
+        let exactVal = 0;
+
+        for (let k = 0; k < points.length; k++) {
+          const dx = xi[i] - points[k][0];
+          const dy = yi[j] - points[k][1];
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 1e-15) {
+            exact = true;
+            exactVal = values[k];
+            break;
+          }
+          const w = 1 / Math.pow(d, p);
+          sumW += w;
+          sumWV += w * values[k];
+        }
+
+        row.push(exact ? exactVal : sumWV / sumW);
+      }
+      result.push(row);
+    }
   }
 
   const matrix = [pointsInput, valuesInput, xGrid, yGrid].find(matrixVector);
   return matrix ? matrixResult(matrix, result, [yi.length, xi.length]) : result;
+}
+
+/** Options for polynomial tail and regularization in {@link rbfInterpolate}. */
+export interface RbfInterpolateOptions {
+  /** Polynomial tail degree (`-1` none [default], `0` constant, `1` affine, `2` quadratic). */
+  degree?: number;
+  /** Non-negative diagonal smoothing regularization parameter (default `0`). */
+  smoothing?: number;
+  /** Optional explicit shape parameter `epsilon` (defaults to inverse average pairwise distance). */
+  epsilon?: number;
+}
+
+/** Build monomial basis vector of total degree `<= degree` for a point `pt` in `R^d`. */
+function rbfPolyTerms(pt: readonly number[], degree: number): number[] {
+  if (degree < 0) return [];
+  const terms: number[] = [1];
+  if (degree >= 1) {
+    for (let k = 0; k < pt.length; k++) terms.push(pt[k]);
+  }
+  if (degree >= 2) {
+    for (let i = 0; i < pt.length; i++) {
+      for (let j = i; j < pt.length; j++) {
+        terms.push(pt[i] * pt[j]);
+      }
+    }
+  }
+  return terms;
 }
 
 /**
@@ -396,29 +473,45 @@ function griddataValue(
  * @param values - Data values
  * @param xiInput - Query points
  * @param kernel - RBF kernel: 'gaussian' | 'multiquadric' | 'thinplate' (default 'gaussian')
+ * @param options - Optional `{ degree, smoothing, epsilon }` for polynomial tail and smoothing
  * @returns Interpolated values at xi
  */
 export function rbfInterpolate(
   pointsInput: NativeMatrixInput<number[][]>,
   values: number[],
   xiInput: NativeMatrixInput<number[][]>,
-  kernel: 'gaussian' | 'multiquadric' | 'thinplate' = 'gaussian'
+  kernel: 'gaussian' | 'multiquadric' | 'thinplate' = 'gaussian',
+  options?: RbfInterpolateOptions
 ): number[] {
   const xi: number[][] = nativeMatrixRows(xiInput);
   const points: number[][] = nativeMatrixRows(pointsInput);
   const n = points.length;
   const dim = points[0].length;
 
-  // Compute average distance for epsilon
-  let sumDist = 0;
-  let count = 0;
-  for (let i = 0; i < Math.min(n, 50); i++) {
-    for (let j = i + 1; j < Math.min(n, 50); j++) {
-      sumDist += dist(points[i], points[j]);
-      count++;
+  function dist(a: number[], b: number[]): f64 {
+    let s = 0;
+    for (let k = 0; k < dim; k++) {
+      const dk = a[k] - b[k];
+      s += dk * dk;
     }
+    return Math.sqrt(s);
   }
-  const eps = count > 0 ? 1 / (sumDist / count) : 1;
+
+  let eps: number;
+  if (options?.epsilon !== undefined) {
+    eps = options.epsilon;
+  } else {
+    // Compute average distance for epsilon
+    let sumDist = 0;
+    let count = 0;
+    for (let i = 0; i < Math.min(n, 50); i++) {
+      for (let j = i + 1; j < Math.min(n, 50); j++) {
+        sumDist += dist(points[i], points[j]);
+        count++;
+      }
+    }
+    eps = count > 0 ? 1 / (sumDist / count) : 1;
+  }
 
   // RBF kernel function
   function phi(r: f64): f64 {
@@ -433,32 +526,58 @@ export function rbfInterpolate(
     }
   }
 
-  function dist(a: number[], b: number[]): f64 {
-    let s = 0;
-    for (let k = 0; k < dim; k++) {
-      const dk = a[k] - b[k];
-      s += dk * dk;
+  const degree = options?.degree ?? -1;
+  const smoothing = options?.smoothing ?? 0;
+
+  if (degree < 0) {
+    // Original pure-RBF path (100% backward compatible)
+    const A: number[][] = [];
+    for (let i = 0; i < n; i++) {
+      const row: number[] = [];
+      for (let j = 0; j < n; j++) {
+        row.push(phi(dist(points[i], points[j])) + (i === j ? smoothing : 0));
+      }
+      A.push(row);
     }
-    return Math.sqrt(s);
+
+    const weights = linsolve(A, values);
+
+    return xi.map((q) => {
+      let s = 0;
+      for (let j = 0; j < n; j++) {
+        s += weights[j] * phi(dist(q, points[j]));
+      }
+      return s;
+    });
   }
 
-  // Build interpolation matrix and solve
-  const A: number[][] = [];
+  // Augmented saddle-point system with polynomial tail of degree `degree`
+  const P = points.map((pt) => rbfPolyTerms(pt, degree));
+  const m = P[0].length;
+  const total = n + m;
+  const A: number[][] = Array.from({ length: total }, () => new Array<number>(total).fill(0));
+  const rhs = new Array<number>(total).fill(0);
   for (let i = 0; i < n; i++) {
-    const row: number[] = [];
+    rhs[i] = values[i];
     for (let j = 0; j < n; j++) {
-      row.push(phi(dist(points[i], points[j])));
+      A[i][j] = phi(dist(points[i], points[j])) + (i === j ? smoothing : 0);
     }
-    A.push(row);
+    for (let k = 0; k < m; k++) {
+      A[i][n + k] = P[i][k];
+      A[n + k][i] = P[i][k];
+    }
   }
 
-  const weights = linsolve(A, values);
+  const sol = linsolve(A, rhs);
 
-  // Evaluate at query points
   return xi.map((q) => {
     let s = 0;
     for (let j = 0; j < n; j++) {
-      s += weights[j] * phi(dist(q, points[j]));
+      s += sol[j] * phi(dist(q, points[j]));
+    }
+    const pq = rbfPolyTerms(q, degree);
+    for (let k = 0; k < m; k++) {
+      s += sol[n + k] * pq[k];
     }
     return s;
   });

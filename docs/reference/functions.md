@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **2003** exports
+**Coverage**: the [export index](#complete-export-index) below lists **2089** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2003 exports).
+> `@danielsimonjr/mathts-functions` (2089 exports).
 
 ### Functions by category
 
@@ -3690,7 +3690,7 @@ await terminatePool();
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (114):
+**Statistics** (115):
 `acf` (statistics)
 `adfuller` (statistics)
 `bootstrapCI` (typed)
@@ -3789,6 +3789,7 @@ await terminatePool();
 `siegelSlopes` (statistics)
 `skewness` (statistics)
 `softmax` (typed)
+`sorted` (numeric)
 `spearman` (statistics)
 `spearmanr` (statistics)
 `spectralClustering` (ml)
@@ -4631,7 +4632,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (682):
+**Other exports (uncategorized)** (755):
 `abelianGroup` (typed)
 `acosd` (typed)
 `acotd` (typed)
@@ -4645,6 +4646,7 @@ await terminatePool();
 `addGeometryCell` (pde)
 `addVertex` (pde)
 `addVoid` (pde)
+`Akima1DInterpolator` (numeric)
 `allMatch` (typed)
 `allTrue` (typed)
 `alternatingGroup` (typed)
@@ -4652,6 +4654,7 @@ await terminatePool();
 `anyMatch` (typed)
 `anyTrue` (typed)
 `applyBoundaryCondition` (pde)
+`aptknt` (numeric)
 `arange` (typed)
 `argpartition` (typed)
 `argsort` (typed)
@@ -4665,18 +4668,26 @@ await terminatePool();
 `assembleFEMatrices` (pde)
 `atan2d` (typed)
 `atand` (typed)
+`augknt` (numeric)
+`aveknt` (numeric)
 `axiomaticTheory` (typed)
 `babyMonsterGroupB` (typed)
 `bandpass` (signal)
 `bandstop` (signal)
+`barycentric_interpolate` (numeric)
 `bellY` (typed)
+`BernsteinBasis` (numeric)
 `bessel` (signal)
 `besselap` (signal)
 `besself` (signal)
 `BesselFilterModel` (signal)
 `bicg` (numeric)
 `bicgstabl` (numeric)
+`Bicubic2D` (numeric)
 `BilateralFilter` (signal)
+`Binterp` (numeric)
+`bisplev` (numeric)
+`bisplrep` (numeric)
 `bitrevorder` (signal)
 `block` (typed)
 `booleanConsecutiveFunction` (typed)
@@ -4688,6 +4699,7 @@ await terminatePool();
 `booleanMinterms` (typed)
 `booleanTable` (typed)
 `booleanVariables` (typed)
+`brk2knt` (numeric)
 `Bulstoer` (numeric)
 `buttap` (signal)
 `bvalfit` (numeric)
@@ -4707,6 +4719,7 @@ await terminatePool();
 `cepstrumArray` (signal)
 `cfirpm` (signal)
 `cgs` (numeric)
+`chbpnt` (numeric)
 `cheb1ap` (signal)
 `cheb1ord` (signal)
 `cheb2ap` (signal)
@@ -4809,13 +4822,19 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`csape` (numeric)
+`csapi` (numeric)
+`csaps` (numeric)
 `cscd` (typed)
+`cscvn` (numeric)
 `csgdel` (pde)
 `csort` (typed)
+`CubicSpline` (numeric)
 `cycleIndexPolynomial` (typed)
 `cycles` (typed)
 `cyclicGroup` (typed)
 `cyl2xyz` (typed)
+`datastats` (numeric)
 `dctn` (signal)
 `ddensd` (numeric)
 `ddesd` (numeric)
@@ -4865,6 +4884,7 @@ await terminatePool();
 `eqtflength` (signal)
 `equilibrate` (numeric)
 `equivalent` (typed)
+`EstimatedBackground` (numeric)
 `etree` (numeric)
 `evaluateCGradient` (pde)
 `evaluateGradient` (pde)
@@ -4916,7 +4936,22 @@ await terminatePool();
 `fixedPointList` (numeric)
 `floorDivide` (typed)
 `FluidFlowPDEComponent` (pde)
+`fn2fm` (numeric)
+`fnbrk` (numeric)
+`fnchg` (numeric)
+`fncmb` (numeric)
+`fnder` (numeric)
+`fndir` (numeric)
+`fnint` (numeric)
+`fnjmp` (numeric)
+`fnmin` (numeric)
+`fnrfn` (numeric)
+`fntlr` (numeric)
+`fnval` (numeric)
+`fnxtr` (numeric)
+`fnzeros` (numeric)
 `fourierParameters` (signal)
+`franke` (numeric)
 `freeQ` (typed)
 `freqspace` (typed)
 `freqz_sos` (signal)
@@ -4941,6 +4976,8 @@ await terminatePool();
 `geometryIntersect` (pde)
 `geomspace` (typed)
 `GradientFilter` (signal)
+`griddatan` (numeric)
+`griddedInterpolant` (numeric)
 `groupActionBase` (typed)
 `groupCentralizer` (typed)
 `groupElementFromWord` (typed)
@@ -4996,6 +5033,12 @@ await terminatePool();
 `indices` (typed)
 `inexactNumberQ` (typed)
 `initmesh` (pde)
+`interp` (numeric)
+`interp1` (numeric)
+`interp1d` (numeric)
+`interp2` (numeric)
+`interp3` (numeric)
+`interpft` (numeric)
 `interpolateSolution` (pde)
 `intersect1d` (typed)
 `intersectingQ` (typed)
@@ -5080,12 +5123,15 @@ await terminatePool();
 `juliaSetPoints` (numeric)
 `kaiserord` (signal)
 `karyTree` (typed)
+`knt2brk` (numeric)
+`knt2mlt` (numeric)
 `LaplacianFilter` (signal)
 `latc2tf` (signal)
 `latcfilt` (signal)
 `lexsort` (typed)
 `lgmres` (numeric)
 `linspace` (typed)
+`linterp` (numeric)
 `lobpcg` (numeric)
 `logpts` (typed)
 `logspace` (typed)
@@ -5096,7 +5142,10 @@ await terminatePool();
 `lp2lp` (signal)
 `lsmr` (numeric)
 `lsoda` (numeric)
+`lspline` (numeric)
 `lsqr` (numeric)
+`make_interp_spline` (numeric)
+`makima` (numeric)
 `mandelbrotSetBoettcher` (numeric)
 `mandelbrotSetDistance` (numeric)
 `mandelbrotSetIterationCount` (numeric)
@@ -5119,6 +5168,7 @@ await terminatePool();
 `maxflat` (signal)
 `MeanShiftFilter` (signal)
 `meshgrid` (typed)
+`mkpp` (numeric)
 `nand` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
@@ -5126,6 +5176,7 @@ await terminatePool();
 `nanvariance` (typed)
 `ndgrid` (typed)
 `NeumannValue` (pde)
+`newknt` (numeric)
 `nextFastLen` (signal)
 `nextpow2` (signal)
 `nnz` (numeric)
@@ -5156,10 +5207,13 @@ await terminatePool();
 `odextend` (numeric)
 `onenormest` (numeric)
 `onesLike` (typed)
+`optknt` (numeric)
 `ordering` (typed)
+`padecoef` (numeric)
 `parallelAxis` (geometry)
 `partition` (typed)
 `pcg` (numeric)
+`PchipInterpolator` (numeric)
 `pdeInterpolant` (pde)
 `pdepe` (pde)
 `pdesolve` (pde)
@@ -5176,9 +5230,12 @@ await terminatePool();
 `polystab` (signal)
 `possibleZeroQ` (typed)
 `pow2` (signal)
+`ppmak` (numeric)
+`ppval` (numeric)
 `precision` (typed)
 `prevFastLen` (signal)
 `pspectrum` (signal)
+`pspline` (numeric)
 `qmr` (numeric)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
@@ -5189,6 +5246,7 @@ await terminatePool();
 `rcosdesign` (signal)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`RectBivariateSpline` (numeric)
 `reducePDEModel` (pde)
 `repelem` (typed)
 `repmat` (typed)
@@ -5198,9 +5256,13 @@ await terminatePool();
 `rfftn` (signal)
 `rkfixed` (numeric)
 `rotateTensor` (geometry)
+`rpmak` (numeric)
+`rscvn` (numeric)
+`rsmak` (numeric)
 `rsort` (typed)
 `satisfiableQ` (typed)
 `scaleFilterSections` (signal)
+`scatteredInterpolant` (numeric)
 `searchsorted` (typed)
 `secd` (typed)
 `setAccuracy` (typed)
@@ -5213,6 +5275,7 @@ await terminatePool();
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
+`smooth` (numeric)
 `solveBoxLcp` (numeric)
 `solveFEModel` (pde)
 `solveIvp` (numeric)
@@ -5224,6 +5287,9 @@ await terminatePool();
 `sos2zp` (signal)
 `sosfiltfilt` (signal)
 `spalloc` (numeric)
+`spap2` (numeric)
+`spapi` (numeric)
+`spaps` (numeric)
 `sparseBlockDiag` (numeric)
 `sparseBmat` (numeric)
 `sparseConnectedComponents` (numeric)
@@ -5238,13 +5304,18 @@ await terminatePool();
 `sparseVstack` (numeric)
 `spaugment` (numeric)
 `spbandwidth` (numeric)
+`spcrv` (numeric)
 `spdiags` (numeric)
 `specifyCoefficients` (pde)
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
 `spilu` (numeric)
+`splev` (numeric)
+`spline` (numeric)
+`splrep` (numeric)
 `splu` (numeric)
+`spmak` (numeric)
 `spnorm` (numeric)
 `spones` (numeric)
 `sprand` (numeric)
@@ -5257,6 +5328,7 @@ await terminatePool();
 `ss2zp` (signal)
 `stepz` (signal)
 `stftmag2sig` (signal)
+`stmak` (numeric)
 `substitutionSystem` (typed)
 `surfaceToSurfaceSettings` (pde)
 `symamd` (numeric)
@@ -5276,6 +5348,7 @@ await terminatePool();
 `todok` (numeric)
 `tolil` (numeric)
 `TotalVariationFilter` (signal)
+`tpaps` (numeric)
 `tri` (typed)
 `union` (typed)
 `union1d` (typed)
@@ -5286,6 +5359,7 @@ await terminatePool();
 `uniquetol` (typed)
 `uniqueValues` (typed)
 `unmesh` (numeric)
+`unmkpp` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -5400,13 +5474,21 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (42)
+### Classes & types (54)
 
+`AAA`
 `ArgumentsError`
+`BarycentricInterpolator`
+`BezierSurface`
+`BivariateSpline`
 `BoundaryMeshRegion`
+`BPoly`
+`BSpline`
+`BSplineSurface`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
+`CloughTocher2DInterpolator`
 `CooMatrix`
 `CscMatrix`
 `CsrMatrix`
@@ -5425,6 +5507,7 @@ await terminatePool();
 `LaplacianNd`
 `LatinHypercube`
 `LilMatrix`
+`LinearNDInterpolator`
 `LinearOperator`
 `MatrixIndex`
 `MultinomialQMC`
@@ -5436,14 +5519,17 @@ await terminatePool();
 `PDEInterpolant`
 `PDEModel`
 `PoissonDisk`
+`PPoly`
 `QMCEngine`
 `ReducedStructuralModel`
 `ReducedThermalModel`
+`RegularGridInterpolator`
 `Sobol`
 `Spa`
 `StationaryResults`
 `SuperLU`
 `TimeDependentResults`
+`UnivariateSpline`
 
 ### Namespace aggregates (16)
 

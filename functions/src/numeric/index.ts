@@ -323,3 +323,4 @@ export type {
 } from './elementwise-and-fitting/mesh-space.js';
 
 export * from './ode-1634/index.js';
+export * from './splines-and-interpolation/index.js';

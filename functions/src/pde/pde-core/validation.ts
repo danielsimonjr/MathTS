@@ -9,24 +9,15 @@
  */
 
 import type { PDERegionType, PDERegionTypeInput } from './types.js';
-import { assertFiniteNumber } from '../../shared/validation.js';
+import { assertFiniteNumber, assertPositiveInt } from '../../shared/validation.js';
 
-export { assertFiniteNumber };
+export { assertFiniteNumber, assertPositiveInt };
 
 /** Assert that `value` is a strictly positive finite number. */
 export function assertPositiveNumber(fn: string, name: string, value: unknown): number {
   const n = assertFiniteNumber(fn, name, value);
   if (!(n > 0)) {
     throw new RangeError(`${fn}: ${name} must be > 0 (got ${n})`);
-  }
-  return n;
-}
-
-/** Assert that `value` is a positive integer `>= minVal`. */
-export function assertPositiveInt(fn: string, name: string, value: unknown, minVal = 1): number {
-  const n = assertFiniteNumber(fn, name, value);
-  if (!Number.isInteger(n) || n < minVal) {
-    throw new RangeError(`${fn}: ${name} must be an integer >= ${minVal} (got ${n})`);
   }
   return n;
 }

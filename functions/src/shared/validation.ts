@@ -37,3 +37,22 @@ export function assertFiniteNumber(fn: string, name: string, value: unknown): nu
   }
   return num;
 }
+
+/**
+ * Validate that `value` is a finite integer `>= minVal` (default `1`).
+ *
+ * @param fn - Caller function name for error messages.
+ * @param name - Parameter name for error messages.
+ * @param value - Value to validate.
+ * @param minVal - Inclusive minimum integer bound (default `1`).
+ * @returns The validated integer.
+ * @throws TypeError if `value` is not a number.
+ * @throws RangeError if `value` is not an integer or is `< minVal`.
+ */
+export function assertPositiveInt(fn: string, name: string, value: unknown, minVal = 1): number {
+  const num = assertFiniteNumber(fn, name, value);
+  if (!Number.isInteger(num) || num < minVal) {
+    throw new RangeError(`${fn}: ${name} must be an integer >= ${minVal} (got ${num})`);
+  }
+  return num;
+}
