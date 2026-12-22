@@ -14,7 +14,13 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  *   - `kurtosis` returns excess kurtosis (SciPy `fisher=true`) by default.
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
-import { unaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
+import { signalVectorFunction } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  histogramExtended,
+  zscoreExtended,
+  type HistCountsOptions,
+  type ZScoreOptions,
+} from './hist-detrend-ext.js';
 import { rankdata } from './moments.js';
 import {
   hasNaN,
@@ -142,12 +148,19 @@ export function sem(x: Vec | VectorMatrix): number {
 }
 
 /**
- * Z-scores: `(xᵢ − mean) / std`, using population std (SciPy `zscore` default,
- * `ddof=0`). Returns an array the same length as the input.
+ * Z-scores: `(xᵢ − mean) / std`, using population std by default (SciPy `zscore`
+ * default, `ddof = 0`). Pass `{ ddof: 1 }` for sample standard deviation (MATLAB
+ * default) and/or `{ skipNaN: true }` to omit NaN entries. Returns an array the
+ * same length as the input.
  */
-export const zscore = /* @__PURE__ */ unaryVectorTransform('zscore', zscoreValue);
+export const zscore = /* @__PURE__ */ signalVectorFunction<Vec, [ZScoreOptions?], number[]>(
+  'zscore',
+  ['any', 'any, Object | undefined'],
+  zscoreValue
+);
 
-function zscoreValue(x: Vec): number[] {
+function zscoreValue(x: Vec, opts?: ZScoreOptions): number[] {
+  if (opts !== undefined) return zscoreExtended(x, opts);
   const a = numberVector('zscore', x);
   if (a.length === 0) return []; // empty in → empty out (graceful)
   const m = mean(a);
@@ -391,9 +404,23 @@ export interface HistogramResult {
  */
 export function histogram(
   x: Vec | VectorMatrix,
-  bins = 10,
-  opts?: NaNPolicyOptions
+  bins: number | readonly number[] | HistCountsOptions = 10,
+  opts?: HistCountsOptions
 ): HistogramResult {
+  const hasExtOpt =
+    typeof bins !== 'number' ||
+    (opts !== undefined &&
+      opts !== null &&
+      typeof opts === 'object' &&
+      (opts.binMethod !== undefined ||
+        opts.normalization !== undefined ||
+        opts.binEdges !== undefined ||
+        opts.binLimits !== undefined ||
+        opts.binWidth !== undefined ||
+        opts.numBins !== undefined));
+  if (hasExtOpt) {
+    return histogramExtended(x, bins, opts);
+  }
   const skipNaN = skipOf(opts);
   let a = numberVector('histogram', x);
   if (a.some((v) => v !== v)) {
