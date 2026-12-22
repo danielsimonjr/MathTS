@@ -28,8 +28,11 @@
 
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import { centralDifferenceGradient } from '../root-finding/numeric-jacobian.js';
+import { assertKnownOptions } from '../optimize/validation.js';
 
 type f64 = number;
+
+const BFGS_ALLOWED = new Set(['grad', 'bounds', 'tol', 'maxIter']);
 
 /** Options for {@link bfgs}. */
 export interface BfgsOptions {
@@ -116,6 +119,7 @@ export function bfgs(
   initial: ScientificVector,
   opts: BfgsOptions = {}
 ): BfgsResult {
+  assertKnownOptions('bfgs', opts, BFGS_ALLOWED);
   const x0 = vectorCoordinates('bfgs', initial);
   const { grad, bounds, tol = 1e-8, maxIter = 500 } = opts;
   const gradOf = grad ?? ((x: number[]): number[] => numericGradient(f, x));

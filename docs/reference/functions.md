@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1475** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1547** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1475 exports).
+> `@danielsimonjr/mathts-functions` (1547 exports).
 
 ### Functions by category
 
@@ -4627,8 +4627,24 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (183):
+**Other exports (uncategorized)** (248):
+`anderson` (numeric)
+`bayesianMaximization` (numeric)
+`BayesianMaximization` (numeric)
+`BayesianMaximizationObject` (numeric)
+`bayesianMinimization` (numeric)
+`BayesianMinimization` (numeric)
+`BayesianMinimizationObject` (numeric)
+`bisect` (numeric)
+`bracket` (numeric)
+`bracketMinimum` (numeric)
+`bracketRoot` (numeric)
+`brenth` (numeric)
+`broyden1` (numeric)
+`broyden2` (numeric)
 `centeredInterval` (numeric)
+`checkGrad` (numeric)
+`checkGradients` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
 `compile` (support)
@@ -4699,15 +4715,37 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`curveFit` (numeric)
 `cyl2xyz` (typed)
 `den` (typed)
+`diagbroyden` (numeric)
 `digits` (typed)
 `eigSym3` (geometry)
+`excitingmixing` (numeric)
+`find` (numeric)
+`findMinimum` (numeric)
+`findRootElementwise` (numeric)
 `floorDivide` (typed)
+`fminbnd` (numeric)
+`fminCg` (numeric)
+`fminCobyla` (numeric)
+`fmincon` (numeric)
+`fminLbfgsB` (numeric)
+`fminNcg` (numeric)
+`fminPowell` (numeric)
+`fminsearch` (numeric)
+`fminSlsqp` (numeric)
+`fminTnc` (numeric)
+`fminunc` (numeric)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`fseminf` (numeric)
+`fzero` (numeric)
+`golden` (numeric)
+`guidedFilter` (numeric)
+`GuidedFilter` (numeric)
 `importFactory` (support)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)
@@ -4746,6 +4784,7 @@ await terminatePool();
 `isObjectNode` (support)
 `isObjectWrappingMap` (support)
 `isOperatorNode` (support)
+`isotonicRegression` (numeric)
 `isParenthesisNode` (support)
 `isPartitionedMap` (support)
 `isRange` (support)
@@ -4758,6 +4797,15 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`LaGuerre` (numeric)
+`laguerreRoots` (numeric)
+`leastSquaresNonlinear` (numeric)
+`linearmixing` (numeric)
+`lineSearch` (numeric)
+`lsqcurvefit` (numeric)
+`lsqlin` (numeric)
+`lsqLinear` (numeric)
+`lsqnonlin` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4771,13 +4819,19 @@ await terminatePool();
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`minerr` (numeric)
+`minimizeResult` (numeric)
+`mldivide` (numeric)
+`multigrid` (numeric)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
+`newtonKrylov` (numeric)
 `NoClosedFormError` (cas)
 `num` (typed)
 `numeratorDenominator` (typed)
+`OptimizeResult` (numeric)
 `parallelAxis` (geometry)
 `pol2xy` (typed)
 `precision` (typed)
@@ -4788,11 +4842,22 @@ await terminatePool();
 `quatRotate` (geometry)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`relax` (numeric)
+`rootResult` (numeric)
+`RootResults` (numeric)
+`rootScalar` (numeric)
+`rosen` (numeric)
+`rosenDer` (numeric)
+`rosenHess` (numeric)
+`rosenHessProd` (numeric)
 `rotateTensor` (geometry)
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `solveBoxLcp` (numeric)
 `sph2xyz` (typed)
+`spherePoints` (numeric)
+`SpherePoints` (numeric)
+`toms748` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4897,17 +4962,23 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (24)
 
 `ArgumentsError`
+`BFGS`
+`BroydenFirst`
 `CenteredInterval`
 `Chain`
 `FibonacciHeap`
 `Halton`
 `Help`
+`HessianUpdateStrategy`
 `ImmutableDenseMatrix`
 `Interval`
+`InverseJacobian`
+`KrylovJacobian`
 `LatinHypercube`
+`LbfgsInvHessProduct`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
@@ -4916,6 +4987,7 @@ await terminatePool();
 `QMCEngine`
 `Sobol`
 `Spa`
+`SR1`
 
 ### Namespace aggregates (16)
 

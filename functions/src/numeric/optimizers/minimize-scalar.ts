@@ -11,6 +11,10 @@
  * @packageDocumentation
  */
 
+import { bracket } from '../optimize/line-search.js';
+import { golden, goldenBounded } from '../optimize/scalar-roots.js';
+import { assertKnownOptions } from '../optimize/validation.js';
+
 type f64 = number;
 type i32 = number;
 
@@ -19,6 +23,8 @@ const GOLD = (3 - Math.sqrt(5)) / 2;
 
 /** Machine epsilon (IEEE-754 double). */
 const EPS = 2.220446049250313e-16;
+
+const MINIMIZE_SCALAR_ALLOWED = new Set(['bracket', 'bounds', 'method', 'tol', 'maxIter']);
 
 /**
  * Options for {@link minimizeScalar}.
@@ -30,6 +36,10 @@ export interface MinimizeScalarOptions {
    * functions whose minimum may lie outside that range.
    */
   bracket?: [f64, f64];
+  /** Alias for `bracket` (SciPy `minimize_scalar(bounds=...)`). */
+  bounds?: [f64, f64];
+  /** Method: `'bounded'` (default Brent on interval), `'brent'`, or `'golden'`. */
+  method?: 'bounded' | 'brent' | 'golden';
   /** Convergence tolerance on the interval width (default 1e-8). */
   tol?: f64;
   /** Maximum iterations (default 100). */
@@ -48,13 +58,13 @@ export interface MinimizeScalarResult {
 
 /**
  * Minimize a scalar function `f: R -> R` over a bounded interval using
- * Brent's method (golden-section search + parabolic interpolation).
+ * Brent's method (default) or golden-section search (`method: 'golden'`).
  *
- * If `opts.bracket` is not supplied, the default search interval is
- * `[-10, 10]`.
+ * If `opts.bracket` / `opts.bounds` is not supplied, the default search interval is
+ * `[-10, 10]` for `'bounded'`, or bracketed automatically for `'brent'`/`'golden'`.
  *
  * @param f - Function to minimize
- * @param opts - Options (bracket, tol, maxIter)
+ * @param opts - Options (bracket, bounds, method, tol, maxIter)
  * @returns `{ x, fval }` — the minimizer and its function value
  *
  * @example
@@ -65,9 +75,29 @@ export function minimizeScalar(
   f: (x: f64) => f64,
   opts?: MinimizeScalarOptions
 ): MinimizeScalarResult {
-  const [a0, b0] = opts?.bracket ?? [-10, 10];
+  assertKnownOptions('minimizeScalar', opts, MINIMIZE_SCALAR_ALLOWED);
+  const method = opts?.method ?? 'bounded';
+  if (method !== 'bounded' && method !== 'brent' && method !== 'golden') {
+    throw new TypeError(`minimizeScalar: unknown method "${String(method)}"`);
+  }
+  const interval = opts?.bracket ?? opts?.bounds;
   const tol = opts?.tol ?? 1e-8;
   const maxIter = opts?.maxIter ?? 100;
+
+  if (method === 'golden') {
+    if (interval) {
+      return goldenBounded(f, interval[0], interval[1], tol, Math.max(maxIter, 500));
+    }
+    const res = golden(f, { tol, maxiter: Math.max(maxIter, 500), fullOutput: true });
+    return { x: res.x, fval: res.fval };
+  }
+
+  let [a0, b0] = interval ?? [-10, 10];
+  if (method === 'brent' && !interval) {
+    const br = bracket(f, 0, 1);
+    a0 = br.xa;
+    b0 = br.xc;
+  }
 
   let a = Math.min(a0, b0);
   let b = Math.max(a0, b0);
