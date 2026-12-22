@@ -4,7 +4,7 @@
     "statistics/dist/native.js": 70656,
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
-    "core/dist/index.js": 352256,
+    "core/dist/index.js": 360448,
     "core/dist/special.js": 49152,
     "core/dist/internal.js": 344064,
     "core/dist/factory-substrate.js": 294912,
@@ -27,7 +27,7 @@
     "functions/dist/statistics/ordered-reductions.js": 256,
     "functions/package.json": 4352,
     "functions/dist/wasm/mathts-as.wasm": 73728,
-    "expression/dist/index.js": 401408,
+    "expression/dist/index.js": 409600,
     "expression/dist/internal.js": 2560,
     "expression/package.json": 2560,
     "parser/dist/index.js": 768,
@@ -288,7 +288,7 @@
       "label": "expression evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-expression';",
       "platform": "node",
-      "maxBytes": 319488
+      "maxBytes": 335872
     },
     {
       "label": "compat create(all)",

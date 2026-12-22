@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1475 exports).
+> `@danielsimonjr/mathts-functions` (1480 exports).
 
 ### Functions by category
 
@@ -1886,7 +1886,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (183):
+**Other exports (uncategorized)** (188):
 `centeredInterval` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
@@ -1967,6 +1967,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`getScalarBinaryOperator` (scalar)
+`getScalarOperator` (scalar)
+`getScalarUnaryOperator` (scalar)
+`hasScalarBinaryOperator` (scalar)
+`hasScalarUnaryOperator` (scalar)
 `importFactory` (support)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)

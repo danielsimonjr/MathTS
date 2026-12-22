@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1475** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1480** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1475 exports).
+> `@danielsimonjr/mathts-functions` (1480 exports).
 
 ### Functions by category
 
@@ -4627,7 +4627,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (183):
+**Other exports (uncategorized)** (188):
 `centeredInterval` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
@@ -4708,6 +4708,11 @@ await terminatePool();
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`getScalarBinaryOperator` (scalar)
+`getScalarOperator` (scalar)
+`getScalarUnaryOperator` (scalar)
+`hasScalarBinaryOperator` (scalar)
+`hasScalarUnaryOperator` (scalar)
 `importFactory` (support)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)

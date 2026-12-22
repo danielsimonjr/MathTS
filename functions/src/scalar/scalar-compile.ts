@@ -7,25 +7,15 @@
  * @packageDocumentation
  */
 
-import { DUAL_UNARY_RULES, type DualUnaryRule } from '@danielsimonjr/mathts-core';
-import type { LoweredScalarFn, ScalarNode, ScalarOperator } from '@danielsimonjr/mathts-expression';
+import {
+  getScalarBinaryOperator,
+  getScalarUnaryOperator,
+  hasScalarUnaryOperator,
+  type LoweredScalarFn,
+  type ScalarNode,
+  type ScalarOperator,
+} from '@danielsimonjr/mathts-expression';
 import { NUMERIC_LITERAL, ScalarEvalError } from './scalar-eval.js';
-
-const LOWERED_UNARY_RULES: Record<LoweredScalarFn, DualUnaryRule> = {
-  exp: DUAL_UNARY_RULES.exp,
-  log: DUAL_UNARY_RULES.log,
-  log10: DUAL_UNARY_RULES.log10,
-  log2: DUAL_UNARY_RULES.log2,
-  sin: DUAL_UNARY_RULES.sin,
-  cos: DUAL_UNARY_RULES.cos,
-  tan: DUAL_UNARY_RULES.tan,
-  sinh: DUAL_UNARY_RULES.sinh,
-  cosh: DUAL_UNARY_RULES.cosh,
-  tanh: DUAL_UNARY_RULES.tanh,
-  abs: DUAL_UNARY_RULES.abs,
-  sqrt: DUAL_UNARY_RULES.sqrt,
-  atan: DUAL_UNARY_RULES.atan,
-};
 
 type TapeInstr =
   | { readonly tag: 'const'; readonly dest: number; readonly value: number }
@@ -263,32 +253,9 @@ function setRegisterGradNaN(grad: Float64Array, reg: number, nParams: number): v
   }
 }
 
-/** ∂/∂base for `base^exp` when the base lane is live. */
-function powBasePartial(exp: number, base: number): number {
-  return exp * Math.pow(base, exp - 1);
-}
-
-/** ∂/∂exp for `base^exp` when the exponent lane is live (`value` is `Math.pow(base, exp)`). */
-function powExpPartial(value: number, base: number): number {
-  return value * Math.log(base);
-}
-
 function isFloat64ArrayColumn(col: unknown): col is Float64Array {
   if (col instanceof Float64Array) return true;
   return ArrayBuffer.isView(col) && (col as Float64Array).constructor.name === 'Float64Array';
-}
-
-function applyBinary(op: Exclude<ScalarOperator, '^'>, left: number, right: number): number {
-  switch (op) {
-    case '+':
-      return left + right;
-    case '-':
-      return left - right;
-    case '*':
-      return left * right;
-    case '/':
-      return left / right;
-  }
 }
 
 /**
@@ -367,10 +334,10 @@ function runRow(
           }
           break;
         }
+        const binSpec = getScalarBinaryOperator(instr.op)!;
         const left = scratch[instr.left];
         const right = scratch[instr.right];
-        const result =
-          instr.op === '^' ? Math.pow(left, right) : applyBinary(instr.op, left, right);
+        const result = binSpec.evaluate(left, right);
         valid = storeChecked(scratch, instr.dest, result, valid);
         if (grad !== undefined && nParams > 0) {
           if (!valid) {
@@ -380,53 +347,30 @@ function runRow(
           const destBase = instr.dest * nParams;
           const leftBase = instr.left * nParams;
           const rightBase = instr.right * nParams;
-          if (instr.op === '^') {
-            const base = left;
-            const exp = right;
-            const val = scratch[instr.dest];
-            for (let p = 0; p < nParams; p++) {
-              let g = 0;
-              const dl = grad[leftBase + p];
-              const dr = grad[rightBase + p];
-              if (dl !== 0) {
-                const factor = powBasePartial(exp, base);
-                if (!Number.isFinite(factor)) {
-                  grad[destBase + p] = Number.NaN;
-                  continue;
-                }
-                g += dl * factor;
+          const val = scratch[instr.dest];
+          let leftFactor: number | undefined;
+          let rightFactor: number | undefined;
+          for (let p = 0; p < nParams; p++) {
+            let g = 0;
+            const dl = grad[leftBase + p];
+            const dr = grad[rightBase + p];
+            if (dl !== 0) {
+              leftFactor ??= binSpec.gradientLeft(left, right, val);
+              if (!Number.isFinite(leftFactor)) {
+                grad[destBase + p] = Number.NaN;
+                continue;
               }
-              if (dr !== 0) {
-                const factor = powExpPartial(val, base);
-                if (!Number.isFinite(factor)) {
-                  grad[destBase + p] = Number.NaN;
-                  continue;
-                }
-                g += dr * factor;
-              }
-              grad[destBase + p] = g;
+              g += dl * leftFactor;
             }
-          } else {
-            for (let p = 0; p < nParams; p++) {
-              const gl = grad[leftBase + p];
-              const gr = grad[rightBase + p];
-              switch (instr.op) {
-                case '+':
-                  grad[destBase + p] = gl + gr;
-                  break;
-                case '-':
-                  grad[destBase + p] = gl - gr;
-                  break;
-                case '*':
-                  grad[destBase + p] = gl * right + left * gr;
-                  break;
-                case '/': {
-                  const denom = right * right;
-                  grad[destBase + p] = (gl * right - left * gr) / denom;
-                  break;
-                }
+            if (dr !== 0) {
+              rightFactor ??= binSpec.gradientRight(left, right, val);
+              if (!Number.isFinite(rightFactor)) {
+                grad[destBase + p] = Number.NaN;
+                continue;
               }
+              g += dr * rightFactor;
             }
+            grad[destBase + p] = g;
           }
         }
         break;
@@ -440,8 +384,8 @@ function runRow(
           break;
         }
         const x = scratch[instr.arg];
-        const rule = LOWERED_UNARY_RULES[instr.fn];
-        const result = rule.primal(x);
+        const spec = getScalarUnaryOperator(instr.fn)!;
+        const result = spec.evaluate(x);
         valid = storeChecked(scratch, instr.dest, result, valid);
         if (grad !== undefined && nParams > 0) {
           if (!valid) {
@@ -451,18 +395,19 @@ function runRow(
           const destBase = instr.dest * nParams;
           const argBase = instr.arg * nParams;
           const y = scratch[instr.dest];
+          let deriv: number | undefined;
           for (let p = 0; p < nParams; p++) {
             const al = grad[argBase + p];
             if (al === 0) {
               grad[destBase + p] = 0;
               continue;
             }
-            const d = rule.deriv(x, y);
-            if (!Number.isFinite(d)) {
+            deriv ??= spec.gradient(x, y);
+            if (!Number.isFinite(deriv)) {
               grad[destBase + p] = Number.NaN;
               continue;
             }
-            grad[destBase + p] = al * d;
+            grad[destBase + p] = al * deriv;
           }
         }
         break;
@@ -535,7 +480,7 @@ function compileNode(ctx: CompileCtx, node: ScalarNode): number {
       ctx.rootReg = dest;
       return dest;
     case 'call': {
-      if (!Object.prototype.hasOwnProperty.call(LOWERED_UNARY_RULES, canonical.fn)) {
+      if (!hasScalarUnaryOperator(canonical.fn)) {
         throw new ScalarEvalError(
           `${evalStylePrefix(ctx.messagePrefix)} unknown scalar function '${String(canonical.fn)}'.`
         );
@@ -547,20 +492,26 @@ function compileNode(ctx: CompileCtx, node: ScalarNode): number {
     }
     case 'op': {
       const { op, args } = canonical;
-      if (op === '^') {
+      const binSpec = getScalarBinaryOperator(op);
+      if (binSpec === undefined) {
+        throw new ScalarEvalError(
+          `${evalStylePrefix(ctx.messagePrefix)} unknown scalar operator '${String(op)}'.`
+        );
+      }
+      if (binSpec.exactArity) {
         if (args.length !== 2) {
           throw new ScalarEvalError(
-            `${evalStylePrefix(ctx.messagePrefix)} '^' needs exactly 2 args, got ${args.length}.`
+            `${evalStylePrefix(ctx.messagePrefix)} '${op}' needs exactly 2 args, got ${args.length}.`
           );
         }
         const left = compileNode(ctx, args[0]);
         const right = compileNode(ctx, args[1]);
-        ctx.tape.push({ tag: 'bin', dest, op: '^', left, right });
+        ctx.tape.push({ tag: 'bin', dest, op, left, right });
         ctx.rootReg = dest;
         return dest;
       }
       if (args.length === 0) {
-        const value = op === '*' || op === '/' ? 1 : 0;
+        const value = binSpec.emptyIdentity ?? 0;
         ctx.tape.push({ tag: 'const', dest, value });
         ctx.rootReg = dest;
         return dest;
@@ -809,7 +760,7 @@ export function compileScalar(node: ScalarNode, options: CompileScalarOptions): 
 /**
  * Compile `node` once for batch primal values and exact parameter gradients.
  * Shares the M3 register tape; adds one forward lane per parameter via
- * {@link DUAL_UNARY_RULES} and explicit `^` partials. Not reentrant.
+ * the unified scalar operator registry. Not reentrant.
  *
  * @example
  * ```ts

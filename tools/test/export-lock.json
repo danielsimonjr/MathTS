@@ -5886,6 +5886,18 @@
       "ScalarBatchResult": {
         "kind": "type"
       },
+      "ScalarBinaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorSpec": {
+        "kind": "type"
+      },
+      "ScalarBridgeTarget": {
+        "kind": "type"
+      },
       "ScalarComplexFunction": {
         "kind": "type"
       },
@@ -5905,6 +5917,9 @@
         "kind": "type"
       },
       "ScalarMutationOperator": {
+        "kind": "type"
+      },
+      "ScalarOperatorSpec": {
         "kind": "type"
       },
       "ScalarPopulationParallelOptions": {
@@ -5932,6 +5947,15 @@
         "kind": "type"
       },
       "ScalarSolveOptions": {
+        "kind": "type"
+      },
+      "ScalarUnaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorSpec": {
         "kind": "type"
       },
       "ScalarWarmupMaxSizeOptions": {
@@ -7677,6 +7701,15 @@
       "getMatrixDataType": {
         "kind": "function"
       },
+      "getScalarBinaryOperator": {
+        "kind": "function"
+      },
+      "getScalarOperator": {
+        "kind": "function"
+      },
+      "getScalarUnaryOperator": {
+        "kind": "function"
+      },
       "getWindow": {
         "kind": "function"
       },
@@ -7792,6 +7825,12 @@
         "kind": "object"
       },
       "hasNumericValue": {
+        "kind": "function"
+      },
+      "hasScalarBinaryOperator": {
+        "kind": "function"
+      },
+      "hasScalarUnaryOperator": {
         "kind": "function"
       },
       "hausdorffDistance": {
@@ -10781,11 +10820,38 @@
       "ResultSetJSON": {
         "kind": "type"
       },
+      "SCALAR_BINARY_OPERATORS": {
+        "kind": "object"
+      },
+      "SCALAR_BINARY_OPERATOR_NAMES": {
+        "kind": "object"
+      },
       "SCALAR_FUNCTIONS": {
         "kind": "object"
       },
       "SCALAR_FUNCTION_LOWERING": {
         "kind": "object"
+      },
+      "SCALAR_OPERATORS": {
+        "kind": "object"
+      },
+      "SCALAR_UNARY_OPERATORS": {
+        "kind": "object"
+      },
+      "SCALAR_UNARY_OPERATOR_NAMES": {
+        "kind": "object"
+      },
+      "ScalarBinaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorSpec": {
+        "kind": "type"
+      },
+      "ScalarBridgeTarget": {
+        "kind": "type"
       },
       "ScalarBuildError": {
         "kind": "function"
@@ -10806,6 +10872,18 @@
         "kind": "type"
       },
       "ScalarOperator": {
+        "kind": "type"
+      },
+      "ScalarOperatorSpec": {
+        "kind": "type"
+      },
+      "ScalarUnaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorSpec": {
         "kind": "type"
       },
       "Scope": {
@@ -11006,7 +11084,25 @@
       "getPrecedence": {
         "kind": "function"
       },
+      "getScalarBinaryOperator": {
+        "kind": "function"
+      },
+      "getScalarOperator": {
+        "kind": "function"
+      },
+      "getScalarOperatorByBridgeFn": {
+        "kind": "function"
+      },
+      "getScalarUnaryOperator": {
+        "kind": "function"
+      },
       "getStringSubset": {
+        "kind": "function"
+      },
+      "hasScalarBinaryOperator": {
+        "kind": "function"
+      },
+      "hasScalarUnaryOperator": {
         "kind": "function"
       },
       "isAssociativeWith": {
@@ -11177,10 +11273,37 @@
       "ResultSetJSON": {
         "kind": "type"
       },
+      "SCALAR_BINARY_OPERATORS": {
+        "kind": "type"
+      },
+      "SCALAR_BINARY_OPERATOR_NAMES": {
+        "kind": "type"
+      },
       "SCALAR_FUNCTIONS": {
         "kind": "type"
       },
       "SCALAR_FUNCTION_LOWERING": {
+        "kind": "type"
+      },
+      "SCALAR_OPERATORS": {
+        "kind": "type"
+      },
+      "SCALAR_UNARY_OPERATORS": {
+        "kind": "type"
+      },
+      "SCALAR_UNARY_OPERATOR_NAMES": {
+        "kind": "type"
+      },
+      "ScalarBinaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorSpec": {
+        "kind": "type"
+      },
+      "ScalarBridgeTarget": {
         "kind": "type"
       },
       "ScalarBuildError": {
@@ -11202,6 +11325,18 @@
         "kind": "type"
       },
       "ScalarOperator": {
+        "kind": "type"
+      },
+      "ScalarOperatorSpec": {
+        "kind": "type"
+      },
+      "ScalarUnaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorSpec": {
         "kind": "type"
       },
       "Scope": {
@@ -11402,7 +11537,25 @@
       "getPrecedence": {
         "kind": "function"
       },
+      "getScalarBinaryOperator": {
+        "kind": "type"
+      },
+      "getScalarOperator": {
+        "kind": "type"
+      },
+      "getScalarOperatorByBridgeFn": {
+        "kind": "type"
+      },
+      "getScalarUnaryOperator": {
+        "kind": "type"
+      },
       "getStringSubset": {
+        "kind": "type"
+      },
+      "hasScalarBinaryOperator": {
+        "kind": "type"
+      },
+      "hasScalarUnaryOperator": {
         "kind": "type"
       },
       "isAssociativeWith": {
@@ -11959,10 +12112,37 @@
       "ResultSetJSON": {
         "kind": "type"
       },
+      "SCALAR_BINARY_OPERATORS": {
+        "kind": "type"
+      },
+      "SCALAR_BINARY_OPERATOR_NAMES": {
+        "kind": "type"
+      },
       "SCALAR_FUNCTIONS": {
         "kind": "type"
       },
       "SCALAR_FUNCTION_LOWERING": {
+        "kind": "type"
+      },
+      "SCALAR_OPERATORS": {
+        "kind": "type"
+      },
+      "SCALAR_UNARY_OPERATORS": {
+        "kind": "type"
+      },
+      "SCALAR_UNARY_OPERATOR_NAMES": {
+        "kind": "type"
+      },
+      "ScalarBinaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarBinaryOperatorSpec": {
+        "kind": "type"
+      },
+      "ScalarBridgeTarget": {
         "kind": "type"
       },
       "ScalarBuildError": {
@@ -11984,6 +12164,18 @@
         "kind": "type"
       },
       "ScalarOperator": {
+        "kind": "type"
+      },
+      "ScalarOperatorSpec": {
+        "kind": "type"
+      },
+      "ScalarUnaryDimensionRule": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorName": {
+        "kind": "type"
+      },
+      "ScalarUnaryOperatorSpec": {
         "kind": "type"
       },
       "Scope": {
@@ -12184,7 +12376,25 @@
       "getPrecedence": {
         "kind": "type"
       },
+      "getScalarBinaryOperator": {
+        "kind": "type"
+      },
+      "getScalarOperator": {
+        "kind": "type"
+      },
+      "getScalarOperatorByBridgeFn": {
+        "kind": "type"
+      },
+      "getScalarUnaryOperator": {
+        "kind": "type"
+      },
       "getStringSubset": {
+        "kind": "type"
+      },
+      "hasScalarBinaryOperator": {
+        "kind": "type"
+      },
+      "hasScalarUnaryOperator": {
         "kind": "type"
       },
       "isAssociativeWith": {

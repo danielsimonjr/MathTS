@@ -63,6 +63,29 @@ export type { IndexLike } from './node/subset/stringSubset.js';
 
 // Scalar expression trees; callers build nodes directly (no formula string).
 export {
+  SCALAR_BINARY_OPERATOR_NAMES,
+  SCALAR_BINARY_OPERATORS,
+  SCALAR_OPERATORS,
+  SCALAR_UNARY_OPERATOR_NAMES,
+  SCALAR_UNARY_OPERATORS,
+  getScalarBinaryOperator,
+  getScalarOperator,
+  getScalarOperatorByBridgeFn,
+  getScalarUnaryOperator,
+  hasScalarBinaryOperator,
+  hasScalarUnaryOperator,
+} from './scalar-tree/scalar-operators.js';
+export type {
+  ScalarBinaryDimensionRule,
+  ScalarBinaryOperatorName,
+  ScalarBinaryOperatorSpec,
+  ScalarBridgeTarget,
+  ScalarOperatorSpec,
+  ScalarUnaryDimensionRule,
+  ScalarUnaryOperatorName,
+  ScalarUnaryOperatorSpec,
+} from './scalar-tree/scalar-operators.js';
+export {
   createScalarBuilder,
   SCALAR_FUNCTIONS,
   SCALAR_FUNCTION_LOWERING,
