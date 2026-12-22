@@ -5607,6 +5607,9 @@
       "ScalarDimensionFilter": {
         "kind": "type"
       },
+      "ScalarEarlyStopOptions": {
+        "kind": "type"
+      },
       "ScalarEvalError": {
         "kind": "function"
       },
@@ -5644,6 +5647,9 @@
         "kind": "type"
       },
       "ScalarSolveOptions": {
+        "kind": "type"
+      },
+      "ScalarWarmupMaxSizeOptions": {
         "kind": "type"
       },
       "ScaleOptions": {
