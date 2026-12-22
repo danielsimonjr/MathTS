@@ -277,10 +277,6 @@
         "functions/tests/parity"
       ]
     },
-    "plans": {
-      "reason": "Active plans stay in docs/plans. Completed and historical plans live in docs/archive/plans.",
-      "paths": ["docs/archive/plans", "docs/plans"]
-    },
     "powers-roots": {
       "reason": "The functions tests mirror the arithmetic factory folder for powers and roots.",
       "paths": [

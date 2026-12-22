@@ -223,15 +223,14 @@ MATLAB are feature references only. See
 
 ## 11. Planning ✅/🗄️
 
-| Doc                                                                                                        | Status                                                                   |
-| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [plans/DEPENDENCY_REDUCTION_PLAN.md](plans/DEPENDENCY_REDUCTION_PLAN.md)                                   | ✅ Active. DR-1…DR-13, third-party dependency reduction. Deletes itself. |
-| [archive/plans/CLONES_PHASE_6_PLAN.md](archive/plans/CLONES_PHASE_6_PLAN.md)                               | 🗄️ Completed. Phase 6 clone pairs (merge or keep).                       |
-| [archive/plans/CLONES_REFACTOR_PLAN.md](archive/plans/CLONES_REFACTOR_PLAN.md)                             | 🗄️ Completed. Remaining clone pairs (merge or keep).                     |
-| [archive/plans/COMPLETION_PLAN.md](archive/plans/COMPLETION_PLAN.md)                                       | 🗄️ Completed. Completion of B9 and the residual units.                   |
-| [archive/plans/CORE_SPRINT_PLAN.md](archive/plans/CORE_SPRINT_PLAN.md)                                     | 🗄️ Completed. Core sprint (speed, stability, security).                  |
-| [archive/plans/PHASE_7_PERFORMANCE_PLAN.md](archive/plans/PHASE_7_PERFORMANCE_PLAN.md)                     | 🗄️ Completed. Phase 7 runtime performance.                               |
-| [archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md](archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md) | 🗄️ SR-1…SR-17 merged.                                                    |
+| Doc                                                                                                        | Status                                                  |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [archive/plans/CLONES_PHASE_6_PLAN.md](archive/plans/CLONES_PHASE_6_PLAN.md)                               | 🗄️ Completed. Phase 6 clone pairs (merge or keep).      |
+| [archive/plans/CLONES_REFACTOR_PLAN.md](archive/plans/CLONES_REFACTOR_PLAN.md)                             | 🗄️ Completed. Remaining clone pairs (merge or keep).    |
+| [archive/plans/COMPLETION_PLAN.md](archive/plans/COMPLETION_PLAN.md)                                       | 🗄️ Completed. Completion of B9 and the residual units.  |
+| [archive/plans/CORE_SPRINT_PLAN.md](archive/plans/CORE_SPRINT_PLAN.md)                                     | 🗄️ Completed. Core sprint (speed, stability, security). |
+| [archive/plans/PHASE_7_PERFORMANCE_PLAN.md](archive/plans/PHASE_7_PERFORMANCE_PLAN.md)                     | 🗄️ Completed. Phase 7 runtime performance.              |
+| [archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md](archive/plans/SYMBOLIC_REGRESSION_EXPANSION_PLAN.md) | 🗄️ SR-1…SR-17 merged.                                   |
 
 Historical snapshots:
 

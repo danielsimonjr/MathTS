@@ -4,9 +4,9 @@
  * Utility helpers for typed-function integration in MathTS.
  * This package provides type test functions and signature utilities.
  *
- * NOTE: For creating typed functions, use typed-function directly:
+ * NOTE: For creating typed functions, import `typed` or `create` from this package:
  * ```typescript
- * import typed, { create } from 'typed-function';
+ * import { typed, create } from '@danielsimonjr/mathts-typed-function';
  * ```
  *
  * Or use @danielsimonjr/mathts-core which provides mathTyped pre-configured with MathTS types:
@@ -18,11 +18,19 @@
  */
 
 // =============================================================================
-// Re-export typed-function for convenience
+// Re-export vendored typed-function dispatcher (@danielsimonjr/typed-function@5.0.0-alpha.4)
 // =============================================================================
 
-export { default as typed, create } from 'typed-function';
-export type { TypedFunction } from 'typed-function';
+import typedDefault, { create as createTyped } from '../vendor/typed-function.mjs';
+import type { TypedFunction, VendorTypedInstance } from './vendor-types.js';
+
+/** Default typed-function dispatcher instance. */
+export const typed: VendorTypedInstance = typedDefault;
+
+/** Create a new isolated typed-function dispatcher instance. */
+export const create: () => VendorTypedInstance = createTyped;
+
+export type { TypedFunction };
 
 // =============================================================================
 // Symbol-based Type Identification (Issue 1)

@@ -40,7 +40,7 @@ it('uses matrix abscissae and returns a scalar log-sum-exp', () => {
 });
 
 it('logsumexp propagates a scalar NaN (scipy, #1627) and a NaN sample, and rejects text', () => {
-  expect(logsumexp(NaN)).toBeNaN();
+  expect(invokeRuntime(logsumexp, NaN)).toBeNaN();
   expect(() => invokeRuntime(logsumexp, 'abc')).toThrow(TypeError);
   expect(logsumexp([1, NaN, 2])).toBeNaN();
 });

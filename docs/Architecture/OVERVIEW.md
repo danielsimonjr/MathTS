@@ -70,6 +70,7 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-evaluator`      | `evaluator/`               | Focused re-export of compile and evaluate                                        | 1            |
 
 Versions are not listed here. Each package's `package.json` gives its version.
+The published packages' only third-party runtime dependency is `yaml` (`workbook`); `@webgpu/types` is a peer of `gpu` and `matrix`; dev tooling is intentionally external.
 
 ## Single Active Code Graph
 

@@ -1,31 +1,14 @@
 /**
- * Ambient type declarations for `workerpool` (danielsimonjr fork,
- * `github:danielsimonjr/workerpool`).
- *
- * The installed fork's `package.json` promises `types`/`exports["."].types`
- * pointing at generated files (`types/index.d.ts`, `dist/ts/index.d.ts`, ...),
- * but those are build outputs that are never committed to the fork's repo and
- * never generated on install (no `prepare` script runs for a `github:`
- * dependency) — so the package resolves as fully untyped at runtime.
- *
- * This file is the canonical (single-source-of-truth) shim. It is included in
- * the worker pool's own build (via `include` in
- * tsconfig.json) *and* copied into its published `dist/` by
- * `scripts/postbuild.mjs`, which also prepends a triple-slash reference to
- * the built `dist/index.d.ts` pointing at the copy (a bundling declaration emitter such as rollup-plugin-dts drops
- * triple-slash directives written directly in `src/`, so this has to happen
- * post-build). Downstream consumers — internal packages and published npm
- * consumers alike — get real ambient types for `workerpool` without needing
- * their own shim or a `paths` override.
+ * Ambient type declarations for the vendored `@danielsimonjr/workerpool@10.2.2`
+ * CommonJS runtime (`parallel/vendored-workerpool/cjs/index.js`).
  *
  * IMPORTANT: this file must stay a global *script* (no top-level `import`/
- * `export` statement) so `declare module 'workerpool' { ... }` is parsed as a
- * brand-new ambient module declaration rather than a *module augmentation*
- * (which requires `workerpool` to already resolve to a typed module — it
- * doesn't, see above — and fails with TS2665 "Invalid module name in
- * augmentation"). Do not `import`/`export` anything at the top level here.
+ * `export` statement) so the wildcard `declare module` below is parsed as a
+ * brand-new ambient module declaration rather than a module augmentation.
+ * Public consumer types live in `pool-types.ts` so no published `.d.ts` ever
+ * references `vendored-workerpool`.
  */
-declare module 'workerpool' {
+declare module '*/vendored-workerpool/cjs/index.js' {
   export interface ExecOptions<T = unknown> {
     on?: (payload: unknown) => void;
     transfer?: Transferable[];

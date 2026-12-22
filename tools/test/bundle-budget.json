@@ -1,7 +1,7 @@
 {
   "note": "Per-entry byte ceilings of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. A growth past a ceiling updates this file in the same PR; ordinary size wiggle changes no line (see ceilingFor).",
   "files": {
-    "packages/typed-function/dist/index.js": 4608,
+    "packages/typed-function/dist/index.js": 77824,
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 499712,
     "core/dist/special.js": 118784,
@@ -24,7 +24,7 @@
     "functions/dist/factories/internal.js": 638976,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
-    "functions/package.json": 4352,
+    "functions/package.json": 4096,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
     "expression/dist/internal.js": 2560,
@@ -58,8 +58,8 @@
     "statistics/dist/analysis.js": 622592,
     "signal/dist/index.js": 1280,
     "signal/package.json": 2304,
-    "parallel/dist/index.js": 112640,
-    "parallel/dist/worker.js": 27136,
+    "parallel/dist/index.js": 116736,
+    "parallel/dist/worker.js": 31744,
     "parallel/package.json": 2816,
     "workbook/dist/index.js": 51200,
     "workbook/package.json": 2304,
@@ -69,7 +69,7 @@
     "assembly/build/mathts-debug.js": 104448,
     "assembly/package.json": 3584,
     "compat/dist/index.js": 884736,
-    "compat/package.json": 2816,
+    "compat/package.json": 2560,
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
@@ -80,7 +80,7 @@
   "entries": {
     "packages/typed-function/dist/index.js": {
       "export": "NoMatchingSignatureError",
-      "treeShake": true
+      "treeShake": false
     },
     "core/dist/index.js": {
       "export": "AmbiguousUnitError",
@@ -230,7 +230,7 @@
     },
     "parallel/dist/index.js": {
       "export": "ComputePool",
-      "treeShake": true
+      "treeShake": false
     },
     "workbook/dist/index.js": {
       "export": "Session",
@@ -270,13 +270,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 2228224
+      "maxBytes": 2195456
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 2228224
+      "maxBytes": 2195456
     },
     {
       "label": "functions barrel evaluate",
@@ -300,7 +300,7 @@
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 3735552
+      "maxBytes": 3670016
     }
   ]
 }

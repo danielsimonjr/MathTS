@@ -22,6 +22,8 @@
     "assembly/src/ops/**",
     "assembly/src/env/**",
     "assembly/src/types/**",
+    "packages/typed-function/vendor/**",
+    "parallel/vendored-workerpool/**",
     "**/*.d.ts"
   ],
   "rules": {

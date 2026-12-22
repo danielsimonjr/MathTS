@@ -534,8 +534,12 @@
     },
     {
       "names": ["create"],
-      "filesGlob": ["compat/src/index.ts", "core/src/factory-substrate/runtime/create.ts"],
-      "reason": "three distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; core/src/factory-substrate/runtime/create.ts's builds a MathTSInstance from factories; core/src/factory-substrate/runtime/factory.ts's create (left canonical) is the core factory-registry constructor. Different contracts per package. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": [
+        "compat/src/index.ts",
+        "core/src/factory-substrate/runtime/create.ts",
+        "packages/typed-function/src/index.ts"
+      ],
+      "reason": "distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; core/src/factory-substrate/runtime/create.ts's builds a MathTSInstance from factories; core/src/factory-substrate/runtime/factory.ts's create (left canonical) is the core factory-registry constructor; packages/typed-function/src/index.ts's create returns an isolated vendored typed-function dispatcher instance (DR-9)."
     },
     {
       "names": ["createChain"],
