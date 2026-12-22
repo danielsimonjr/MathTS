@@ -399,6 +399,77 @@ export function guardWasmAborts<T extends object>(exports: T, text?: string): T 
   return guarded as T;
 }
 
+/** Internal registry entry linking a {@link WasmModuleLoader} instance to its loaded module. */
+interface RegisteredWasmLoader {
+  readonly loader: object;
+  readonly readField: () => unknown;
+}
+
+/** Constructed {@link WasmModuleLoader} instances in creation order (newest last). */
+const registeredWasmLoaders: RegisteredWasmLoader[] = [];
+
+/** Optional test or host override provider for {@link getLoadedWasmModule}. */
+let wasmModuleProviderOverride: (() => Record<string, unknown> | null) | null = null;
+
+function isRecordObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+/**
+ * Override the active WASM module provider used by shared bridges until the returned
+ * cleanup function is called.
+ *
+ * Passing a callback lets tests or standalone hosts supply a loaded AssemblyScript exports
+ * object (or `null` to simulate an unloaded tier) without constructing a full loader.
+ * Passing `null` clears any override layer and falls back to registered
+ * {@link WasmModuleLoader} instances.
+ *
+ * @param provider - Callback returning the loaded WASM exports object or `null`, or `null` to clear.
+ * @returns Cleanup function that restores the previous override layer.
+ */
+export function registerWasmModuleProvider(
+  provider: (() => Record<string, unknown> | null) | null
+): () => void {
+  const previous = wasmModuleProviderOverride;
+  wasmModuleProviderOverride = provider;
+  return () => {
+    wasmModuleProviderOverride = previous;
+  };
+}
+
+/**
+ * Return the currently loaded WebAssembly module exports, or `null` when no loader has
+ * loaded a module or reading it throws. Never throws.
+ *
+ * Checks any override from {@link registerWasmModuleProvider} first, then queries
+ * registered {@link WasmModuleLoader} instances from newest to oldest via their
+ * `getModule()` method when present (preserving spies that wrap `wasmLoader.getModule`)
+ * or their protected `wasmModule` field otherwise.
+ *
+ * @returns The loaded exports object, or `null` when unavailable.
+ */
+export function getLoadedWasmModule(): Record<string, unknown> | null {
+  if (wasmModuleProviderOverride !== null) {
+    try {
+      const mod = wasmModuleProviderOverride();
+      return isRecordObject(mod) ? mod : null;
+    } catch {
+      return null;
+    }
+  }
+  for (let i = registeredWasmLoaders.length - 1; i >= 0; i--) {
+    const entry = registeredWasmLoaders[i]!;
+    try {
+      const getter = Reflect.get(entry.loader, 'getModule');
+      const mod = typeof getter === 'function' ? getter.call(entry.loader) : entry.readField();
+      if (isRecordObject(mod)) return mod;
+    } catch {
+      // Ignore a throwing loader and fall through to the next loader or null.
+    }
+  }
+  return null;
+}
+
 /**
  * The functions loader supplies the module ABI and path resolution.
  * The Node and browser load paths
@@ -422,6 +493,7 @@ export abstract class WasmModuleLoader<TModule> {
 
   protected constructor() {
     this.isNode = typeof process !== 'undefined' && process.versions?.node !== undefined;
+    registeredWasmLoaders.push({ loader: this, readField: () => this.wasmModule });
   }
 
   /**

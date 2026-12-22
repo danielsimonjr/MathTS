@@ -1221,6 +1221,9 @@
       "DEFAULT_CONFIG": {
         "kind": "object"
       },
+      "DETERMINISTIC_WASM": {
+        "kind": "object"
+      },
       "DenseMatrix": {
         "kind": "type"
       },
@@ -1476,6 +1479,18 @@
       "WASM_ABORT_TEXT": {
         "kind": "string"
       },
+      "WASM_ELEMENTWISE_OPS": {
+        "kind": "object"
+      },
+      "WASM_ELEMENTWISE_THRESHOLD": {
+        "kind": "number"
+      },
+      "WasmBand": {
+        "kind": "type"
+      },
+      "WasmElementwiseOp": {
+        "kind": "type"
+      },
       "WasmManifest": {
         "kind": "type"
       },
@@ -1710,6 +1725,12 @@
       "e": {
         "kind": "number"
       },
+      "elementwiseChainDispatch": {
+        "kind": "function"
+      },
+      "elementwiseUnaryDispatch": {
+        "kind": "function"
+      },
       "endsWith": {
         "kind": "function"
       },
@@ -1795,6 +1816,9 @@
         "kind": "function"
       },
       "getJsonTypeKey": {
+        "kind": "function"
+      },
+      "getLoadedWasmModule": {
         "kind": "function"
       },
       "guardWasmAborts": {
@@ -2067,6 +2091,9 @@
       "orNumber": {
         "kind": "function"
       },
+      "overrideWasmPolicy": {
+        "kind": "function"
+      },
       "phi": {
         "kind": "number"
       },
@@ -2101,6 +2128,12 @@
         "kind": "function"
       },
       "reduce": {
+        "kind": "function"
+      },
+      "registerWasmModuleProvider": {
+        "kind": "function"
+      },
+      "resetElementwiseScratch": {
         "kind": "function"
       },
       "reshape": {
@@ -2293,6 +2326,12 @@
         "kind": "function"
       },
       "warnOnce": {
+        "kind": "function"
+      },
+      "wasmDispatchPolicy": {
+        "kind": "function"
+      },
+      "wasmPolicyAllows": {
         "kind": "function"
       },
       "withPow2Scale": {
