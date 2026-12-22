@@ -230,3 +230,77 @@ export function quantileChunk(
 
   return data[lower] * (1 - weight) + data[upper] * weight;
 }
+
+/**
+ * Count concordant (P) and discordant (Q) pairs for rows `i in [startI, endI)`
+ * with `j in [i + 1, n)` in Kendall's rank correlation.
+ *
+ * @param xBuffer - Contiguous Float64Array backing buffer for sample `x`.
+ * @param yBuffer - Contiguous Float64Array backing buffer for sample `y`.
+ * @param startI - Inclusive start outer index.
+ * @param endI - Exclusive end outer index.
+ * @returns Tuple `[P, Q]` of exact integer concordant and discordant counts.
+ */
+export function kendallTauPairsChunk(
+  xBuffer: ArrayBuffer,
+  yBuffer: ArrayBuffer,
+  startI: number,
+  endI: number
+): [number, number] {
+  const x = new Float64Array(xBuffer);
+  const y = new Float64Array(yBuffer);
+  const n = x.length;
+  let P = 0;
+  let Q = 0;
+  for (let i = startI; i < endI; i++) {
+    const xi = x[i];
+    const yi = y[i];
+    for (let j = i + 1; j < n; j++) {
+      const dx = x[j] - xi;
+      const dy = y[j] - yi;
+      if ((dx > 0 && dy > 0) || (dx < 0 && dy < 0)) P++;
+      else if ((dx > 0 && dy < 0) || (dx < 0 && dy > 0)) Q++;
+    }
+  }
+  return [P, Q];
+}
+
+/**
+ * Compute pairwise slopes `(y[j] - y[i]) / (x[j] - x[i])` for rows
+ * `i in [startI, endI)` and `j in [i + 1, n)` where `x[j] !== x[i]`,
+ * returning a compact transferred `ArrayBuffer` of `Float64Array` slopes.
+ *
+ * @param xBuffer - Contiguous Float64Array backing buffer for sample `x`.
+ * @param yBuffer - Contiguous Float64Array backing buffer for sample `y`.
+ * @param startI - Inclusive start outer index.
+ * @param endI - Exclusive end outer index.
+ * @returns Transferred ArrayBuffer holding the finite-dx pairwise slopes.
+ */
+export function theilSenSlopesChunk(
+  xBuffer: ArrayBuffer,
+  yBuffer: ArrayBuffer,
+  startI: number,
+  endI: number
+): unknown {
+  const x = new Float64Array(xBuffer);
+  const y = new Float64Array(yBuffer);
+  const n = x.length;
+  // Exact upper bound on number of pairs in [startI, endI):
+  // sum_{i=startI}^{endI-1} (n - 1 - i) = (endI - startI) * (2*n - 1 - startI - endI) / 2
+  const rows = endI - startI;
+  const maxPairs = rows > 0 ? Math.floor((rows * (2 * n - 1 - startI - endI)) / 2) : 0;
+  const out = new Float64Array(maxPairs);
+  let k = 0;
+  for (let i = startI; i < endI; i++) {
+    const xi = x[i];
+    const yi = y[i];
+    for (let j = i + 1; j < n; j++) {
+      const dx = x[j] - xi;
+      if (dx !== 0) {
+        out[k++] = (y[j] - yi) / dx;
+      }
+    }
+  }
+  const compact = k === maxPairs ? out : out.slice(0, k);
+  return transferBuffer(compact.buffer);
+}

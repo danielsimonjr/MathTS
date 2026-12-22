@@ -493,6 +493,8 @@ export {
   elliptic_pi_incomplete_f64,
 } from './array-kernels/special';
 
+export { chebyshev_t_ptr, legendre_p_ptr } from './array-kernels/special-tails';
+
 // =============================================================================
 // Sort kernels (Slice 5.7a): sort_f64, argsort_f64, rank_f64
 // =============================================================================
@@ -549,3 +551,21 @@ export {
   complex_array_add_inplace,
   complex_array_copy,
 } from './ops/complex-array';
+
+// =============================================================================
+// Wave 3 Pointer-ABI Kernels (Distance, SpMV/Centrality, InterpN)
+// =============================================================================
+
+export {
+  pairwise_sq_dist_ptr,
+  pairwise_sq_dist_self_ptr,
+  kmeans_assign_ptr,
+} from './ops/distance';
+
+export {
+  csr_matvec_ptr,
+  csr_pagerank_ptr,
+  csr_eigenvector_centrality_ptr,
+} from './ops/spmv';
+
+export { interpn_linear_ptr } from './ops/interpn';

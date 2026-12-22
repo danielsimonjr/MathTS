@@ -28,22 +28,30 @@ Rendered from `wasmDispatchPolicy()` as it was during the measurement (2026-11-1
 Node 26.13.0, win32 x64). The authority is
 `functions/src/wasm/policy.ts`; a kernel with no row stays on JavaScript after `loadWasm()`.
 
-| Policy key (AS export) | Band (`min` ≤ n, optional `max`) |
-| ---------------------- | -------------------------------- |
-| `array_abs_ptr`        | n ≥ 1_024                        |
-| `array_atanh_ptr`      | n ≥ 16_384                       |
-| `array_cos_ptr`        | n ≥ 16_384                       |
-| `array_log10_ptr`      | n ≥ 1_024                        |
-| `array_log1p_ptr`      | 1_024 ≤ n < 16_384               |
-| `array_log_ptr`        | n ≥ 16_384                       |
-| `array_sec_ptr`        | 16_384 ≤ n < 1_048_576           |
-| `array_sin_ptr`        | 16_384 ≤ n < 65_536              |
-| `cheb_fit_f64`         | n ≥ 1_024                        |
-| `fused_chain`          | n ≥ 1_024                        |
-| `legendre_fit_f64`     | n ≥ 1_024                        |
-| `lgamma_f64`           | n ≥ 131_072                      |
-| `poly_fit_f64`         | n ≥ 1_024                        |
-| `sort_f64`             | n ≥ 1_048_576                    |
+| Policy key (AS export)           | Band (`min` ≤ n, optional `max`) |
+| -------------------------------- | -------------------------------- |
+| `array_abs_ptr`                  | n ≥ 1_024                        |
+| `array_atanh_ptr`                | n ≥ 16_384                       |
+| `array_cos_ptr`                  | n ≥ 16_384                       |
+| `array_log10_ptr`                | n ≥ 1_024                        |
+| `array_log1p_ptr`                | 1_024 ≤ n < 16_384               |
+| `array_log_ptr`                  | n ≥ 16_384                       |
+| `array_sec_ptr`                  | 16_384 ≤ n < 1_048_576           |
+| `array_sin_ptr`                  | 16_384 ≤ n < 65_536              |
+| `cheb_fit_f64`                   | n ≥ 1_024                        |
+| `chebyshev_t_ptr`                | n ≥ 1_024                        |
+| `csr_eigenvector_centrality_ptr` | n ≥ 32_768                       |
+| `csr_matvec_ptr`                 | n ≥ 10_000                       |
+| `csr_pagerank_ptr`               | n ≥ 32_768                       |
+| `fused_chain`                    | n ≥ 1_024                        |
+| `interpn_linear_ptr`             | n ≥ 131_072                      |
+| `kmeans_assign_ptr`              | n ≥ 262_144                      |
+| `legendre_fit_f64`               | n ≥ 1_024                        |
+| `legendre_p_ptr`                 | n ≥ 1_024                        |
+| `lgamma_f64`                     | n ≥ 131_072                      |
+| `pairwise_sq_dist_ptr`           | n ≥ 4_194_304                    |
+| `poly_fit_f64`                   | n ≥ 1_024                        |
+| `sort_f64`                       | n ≥ 1_048_576                    |
 
 <!-- bench:end policy -->
 

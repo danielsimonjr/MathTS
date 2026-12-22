@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1675 exports).
 
 ### Functions by category
 
@@ -949,7 +949,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (114):
+**Statistics** (115):
 `acf` (statistics)
 `adfuller` (statistics)
 `bootstrapCI` (typed)
@@ -1033,6 +1033,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `parallelStatStd` (typed)
 `parallelStatSum` (typed)
 `parallelStatVariance` (typed)
+`parallelTheilSen` (typed)
 `partialCorrelation` (statistics)
 `pearsonr` (statistics)
 `pmean` (statistics)
@@ -1449,7 +1450,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `powerfit` (typed)
 `rbfInterpolate` (typed)
 
-**Numerical Methods** (50):
+**Numerical Methods** (51):
 `bfgs` (numeric)
 `cond` (typed)
 `derivativeAt` (scalar)
@@ -1483,6 +1484,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nullspace` (typed)
 `numericJacobian` (typed)
 `odeAdaptiveStep` (typed)
+`parallelGlobalMinimize` (typed)
 `propagateUncertainty` (cas)
 `quadprog` (typed)
 `rank` (typed)
@@ -1501,7 +1503,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `stiffODESolver` (typed)
 `valueAndDerivativeAt` (scalar)
 
-**Signal Processing** (105):
+**Signal Processing** (108):
 `autoCorrelation` (typed)
 `bandpassFilter` (typed)
 `bartlettPSD` (typed)
@@ -1518,7 +1520,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cont2discrete` (signal)
 `conv2` (signal)
 `convolve` (typed)
+`convolveAsync` (typed)
 `correlate` (typed)
+`correlateAsync` (typed)
 `cosineWindow` (signal)
 `crossCorrelation` (typed)
 `csd` (signal)
@@ -1533,6 +1537,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `exponentialWindow` (signal)
 `fft` (factories)
 `fft2d` (typed)
+`fft2dAsync` (typed)
 `fftfreq` (signal)
 `fftn` (signal)
 `fftshift` (signal)
@@ -1692,7 +1697,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
-**Graph Theory** (26):
+**Graph Theory** (27):
 `adjacencyMatrix` (typed)
 `astar` (graph)
 `bellmanFord` (graph)
@@ -1715,12 +1720,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `maxFlow` (graph)
 `minCut` (graph)
 `minimumSpanningTree` (typed)
+`nnz` (numeric)
 `pageRank` (typed)
 `shortestPath` (typed)
 `stronglyConnectedComponents` (typed)
 `topologicalSort` (typed)
 
-**Hypothesis Tests** (39):
+**Hypothesis Tests** (40):
 `andersonDarlingTest` (typed)
 `anova` (typed)
 `anova2` (typed)
@@ -1748,6 +1754,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `multipleComparison` (typed)
 `multipleTest` (statistics)
 `newcombePairedInterval` (statistics)
+`parallelKendallTau` (typed)
 `permutationTest` (typed)
 `powerDivergence` (statistics)
 `principalComponentAnalysis` (typed)
@@ -1888,7 +1895,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (364):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -2146,7 +2153,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ndgrid` (typed)
 `nextFastLen` (signal)
 `nextpow2` (signal)
-`nnz` (numeric)
 `NoClosedFormError` (cas)
 `nonzeros` (numeric)
 `nufft` (signal)

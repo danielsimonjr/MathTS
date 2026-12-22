@@ -334,9 +334,16 @@ export {
   WASM_ELEMENTWISE_THRESHOLD,
   elementwiseUnaryDispatch,
   elementwiseChainDispatch,
+  ensureWasmScratch,
   resetElementwiseScratch,
   type WasmElementwiseOp,
 } from './platform/wasm-elementwise.js';
+export {
+  WASM_PAIRWISE_MIN_DIM,
+  pairwiseSqDistWasm,
+  pairwiseSqDistSelfWasm,
+  kmeansAssignWasm,
+} from './platform/wasm-distance.js';
 export { importModule } from './platform/node-module-import.js';
 
 // Power-of-2 scaling for kernels that square their entries, shared by matrix and functions (#1104, #1122).

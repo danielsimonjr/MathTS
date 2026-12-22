@@ -3,11 +3,87 @@ import {
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import { mulberry32 } from '@danielsimonjr/mathts-core';
+import { isSparseMatrix, type SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import {
+  csrEigenvectorCentralityWasm,
+  csrPageRankWasm,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   aggregateRestartVectors,
   type RestartAggregation,
 } from '../fast-paths/aggregate-restart.js';
 import { runCentralityRestarts } from '../fast-paths/centrality-restarts.js';
+
+function _initRankVector(n: number, seed: number): Float64Array {
+  const rank = new Float64Array(n);
+  if (seed !== 0) {
+    const rng = mulberry32(seed);
+    let total = 0;
+    for (let i = 0; i < n; i++) {
+      rank[i] = rng();
+      total += rank[i];
+    }
+    for (let i = 0; i < n; i++) rank[i] /= total;
+  } else {
+    rank.fill(1 / n);
+  }
+  return rank;
+}
+
+function _pageRankSparseOnce(
+  sparse: SparseMatrix,
+  d: number,
+  maxIter: number,
+  tol: number,
+  seed: number
+): Float64Array | null {
+  const n = sparse.rows;
+  if (n === 0) return new Float64Array(0);
+  const { values, colIndices, rowPointers } = sparse.getCSR();
+  const outDegree = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const start = rowPointers[i];
+    const end = rowPointers[i + 1];
+    let deg = 0;
+    for (let k = start; k < end; k++) {
+      if (values[k] > 0) deg += values[k];
+    }
+    outDegree[i] = deg;
+  }
+  // Ensure positive-only CSR entries when passing to WASM (matching `adj[i][j] > 0`).
+  let hasNonPositive = false;
+  for (let k = 0; k < values.length; k++) {
+    if (!(values[k] > 0)) {
+      hasNonPositive = true;
+      break;
+    }
+  }
+  if (hasNonPositive) return null;
+  const initRank = _initRankVector(n, seed);
+  return csrPageRankWasm(values, colIndices, rowPointers, outDegree, initRank, n, d, maxIter, tol);
+}
+
+function _eigenvectorSparseOnce(
+  sparse: SparseMatrix,
+  maxIter: number,
+  tol: number,
+  seed: number
+): Float64Array | null {
+  const n = sparse.rows;
+  if (n === 0) return new Float64Array(0);
+  const { values, colIndices, rowPointers } = sparse.getCSR();
+  for (let k = 0; k < values.length; k++) {
+    if (!(values[k] > 0)) return null;
+  }
+  const initVec = new Float64Array(n);
+  if (seed !== 0) {
+    const rng = mulberry32(seed);
+    for (let i = 0; i < n; i++) initVec[i] = rng();
+  } else {
+    initVec.fill(1);
+  }
+  return csrEigenvectorCentralityWasm(values, colIndices, rowPointers, initVec, n, maxIter, tol);
+}
 
 // =============================================================================
 // Centrality Random-Restart Infrastructure (Slice 5.13)
@@ -229,13 +305,24 @@ export async function pageRank(
   adjInput: NativeMatrixInput<number[][]>,
   opts?: PageRankOptions & CentralityRestartOptions
 ): Promise<PageRankResult | PageRankRestartResult> {
-  const adj: number[][] = nativeMatrixRows(adjInput);
   const d = opts?.dampingFactor ?? 0.85;
   const maxIter = opts?.maxIter ?? 100;
   const tol = opts?.tol ?? 1e-6;
+  const sparse = isSparseMatrix(adjInput) ? adjInput : null;
+  let denseAdj: number[][] | null = null;
+  const getDense = (): number[][] => {
+    if (denseAdj === null) denseAdj = nativeMatrixRows(adjInput);
+    return denseAdj;
+  };
   return dispatchCentrality(
     opts,
-    (seed) => _pageRankOnce(adj, d, maxIter, tol, seed),
+    (seed) => {
+      if (sparse !== null) {
+        const fast = _pageRankSparseOnce(sparse, d, maxIter, tol, seed);
+        if (fast !== null) return fast;
+      }
+      return _pageRankOnce(getDense(), d, maxIter, tol, seed);
+    },
     _aggregateRanks,
     (ranks) => ({ ranks })
   ) as Promise<PageRankResult | PageRankRestartResult>;
@@ -587,12 +674,23 @@ export async function eigenvectorCentrality(
   adjInput: NativeMatrixInput<number[][]>,
   opts?: EigenvectorOptions & CentralityRestartOptions
 ): Promise<EigenvectorResult | EigenvectorRestartResult> {
-  const adj: number[][] = nativeMatrixRows(adjInput);
   const maxIter = opts?.maxIter ?? 100;
   const tol = opts?.tol ?? 1e-6;
+  const sparse = isSparseMatrix(adjInput) ? adjInput : null;
+  let denseAdj: number[][] | null = null;
+  const getDense = (): number[][] => {
+    if (denseAdj === null) denseAdj = nativeMatrixRows(adjInput);
+    return denseAdj;
+  };
   return dispatchCentrality(
     opts,
-    (seed) => _eigenvectorOnce(adj, maxIter, tol, seed),
+    (seed) => {
+      if (sparse !== null) {
+        const fast = _eigenvectorSparseOnce(sparse, maxIter, tol, seed);
+        if (fast !== null) return fast;
+      }
+      return _eigenvectorOnce(getDense(), maxIter, tol, seed);
+    },
     _aggregateEigenvector,
     (centrality) => ({ centrality })
   ) as Promise<EigenvectorResult | EigenvectorRestartResult>;
