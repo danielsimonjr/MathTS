@@ -889,6 +889,14 @@
       "names": ["digits"],
       "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
+    },
+    {
+      "names": ["normalize"],
+      "filesGlob": [
+        "functions/src/typed/polynomial/ideal.ts",
+        "statistics/src/descriptive-measures/group-ops.ts"
+      ],
+      "reason": "#1694: Unrelated homonyms in distinct domains — functions/src/typed/polynomial/ideal.ts exports an internal multivariate polynomial monic-normalization helper (not publicly exported), whereas statistics/src/descriptive-measures/group-ops.ts exports the public MATLAB-style statistical normalize(x, method) function."
     }
   ]
 }

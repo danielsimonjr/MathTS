@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1741** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1784** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1741 exports).
+> `@danielsimonjr/mathts-functions` (1784 exports).
 
 ### Functions by category
 
@@ -3690,9 +3690,12 @@ await terminatePool();
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (126):
+**Statistics** (169):
+`accumarray` (statistics)
 `acf` (statistics)
 `adfuller` (statistics)
+`allbetween` (statistics)
+`anymissing` (statistics)
 `bootstrapCI` (typed)
 `canoncorr` (statistics)
 `canonvars` (statistics)
@@ -3711,6 +3714,7 @@ await terminatePool();
 `dbscan` (ml)
 `describe` (statistics)
 `detrend` (statistics)
+`discretize` (statistics)
 `dummyvar` (statistics)
 `durbinWatson` (statistics)
 `ecdf` (statistics)
@@ -3719,19 +3723,37 @@ await terminatePool();
 `etaSquared` (statistics)
 `ewma` (statistics)
 `expectedFreq` (statistics)
+`fillmissing` (statistics)
+`fillmissing2` (statistics)
+`filloutliers` (statistics)
+`findgroups` (statistics)
 `fitDistribution` (statistics)
 `gaussianProcessRegression` (statistics)
 `glassDelta` (statistics)
 `glm` (ml)
 `gmean` (statistics)
 `gpRegression` (statistics)
+`groupcounts` (statistics)
+`groupfilter` (statistics)
 `groupmeans` (statistics)
+`groupsummary` (statistics)
+`grouptransform` (statistics)
 `gstd` (statistics)
 `gzscore` (statistics)
 `hedgesG` (statistics)
+`histcounts` (statistics)
+`histcounts2` (statistics)
 `histogram` (statistics)
 `hmean` (statistics)
 `iqr` (statistics)
+`isbetween` (statistics)
+`ischange` (statistics)
+`islocalmax` (statistics)
+`islocalmax2` (statistics)
+`islocalmin` (statistics)
+`islocalmin2` (statistics)
+`ismissing` (statistics)
+`isoutlier` (statistics)
 `jackknife` (statistics)
 `kendalltau` (statistics)
 `kendallTau` (statistics)
@@ -3758,10 +3780,21 @@ await terminatePool();
 `minSelect` (typed)
 `mode` (factories)
 `moment` (statistics)
+`movfun` (statistics)
 `movingAverage` (statistics)
+`movmad` (statistics)
+`movmax` (statistics)
+`movmean` (statistics)
+`movmedian` (statistics)
+`movmin` (statistics)
+`movprod` (statistics)
+`movstd` (statistics)
+`movsum` (statistics)
+`movvar` (statistics)
 `mutualInformation` (statistics)
 `mvnPdf` (statistics)
 `mvnSample` (statistics)
+`normalize` (statistics)
 `oddsRatio` (statistics)
 `ols` (ml)
 `pacf` (statistics)
@@ -3795,17 +3828,27 @@ await terminatePool();
 `rankBiserial` (statistics)
 `rankdata` (statistics)
 `relativeRisk` (statistics)
+`rescale` (statistics)
 `ridge` (ml)
+`rmmissing` (statistics)
+`rmoutliers` (statistics)
+`rms` (statistics)
 `sem` (statistics)
 `siegelSlopes` (statistics)
 `skewness` (statistics)
+`smoothdata` (statistics)
+`smoothdata2` (statistics)
 `softmax` (typed)
 `spearman` (statistics)
 `spearmanr` (statistics)
 `spectralClustering` (ml)
+`splitapply` (statistics)
+`standardizeMissing` (statistics)
 `std` (typed)
 `sum` (typed)
+`summary` (statistics)
 `theilSen` (statistics)
+`trenddecomp` (statistics)
 `trimmedMean` (statistics)
 `tTestPower` (statistics)
 `variance` (typed)
