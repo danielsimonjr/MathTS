@@ -1,0 +1,3 @@
+### Added
+
+- **Degree-based, pi-scaled, coordinate, and variant trigonometry (#1606):** added exact modulo-360° degree-based trigonometry (`sind`, `cosd`, `tand`, `cotd`, `secd`, `cscd`, `asind`, `acosd`, `atand`, `acotd`, `asecd`, `acscd`, `atan2d`), exact pi-scaled `sinpi` and `cospi`, collection/matrix support for `toRadians` and `toDegrees`, MATLAB-convention coordinate conversions (`cart2pol`, `pol2cart`, `cart2sph`, `sph2cart`), Mathematica/Mathcad trig variants (`gudermannian`, `inverseGudermannian`, `haversineFn`, `inverseHaversine`, `dmsList`, `fromDMS`, `sincUnnormalized`), `numpy.unwrap`-compatible `{ discont, axis, period }` options (including 2-D arrays and matrices) on `unwrapPhase`, and symbolic `functionSingularities` in the CAS layer.

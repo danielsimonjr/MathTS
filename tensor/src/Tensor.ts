@@ -100,6 +100,13 @@ import {
   type TensorScalarValue,
   type TensorTypedArray,
 } from './dtype-core.js';
+import {
+  absTensorKernel,
+  realUnaryTensorKernel,
+  resolveMathWasmOp,
+  secScalar,
+  tryWasmUnaryFloat64,
+} from './elementwise-wasm.js';
 
 export type {
   EinsumOptimizeMode,
@@ -1352,8 +1359,81 @@ export class Tensor {
     return new Tensor([...this.shape], out, this.axisLabels, { dtype: this._dtype });
   }
 
+  /**
+   * Element-wise absolute value. Routes contiguous `'float64'` tensors through
+   * the loaded WASM `array_abs_ptr` kernel inside its policy band (`n >= 1024`).
+   */
+  abs(): Tensor {
+    return absTensorKernel(Tensor, this);
+  }
+
+  /**
+   * Element-wise sine. Routes contiguous `'float64'` tensors through the loaded
+   * WASM `array_sin_ptr` kernel inside its policy band (`16384 <= n < 65536`).
+   */
+  sin(): Tensor {
+    return realUnaryTensorKernel(Tensor, this, 'sin', Math.sin);
+  }
+
+  /**
+   * Element-wise cosine. Routes contiguous `'float64'` tensors through the loaded
+   * WASM `array_cos_ptr` kernel inside its policy band (`n >= 16384`).
+   */
+  cos(): Tensor {
+    return realUnaryTensorKernel(Tensor, this, 'cos', Math.cos);
+  }
+
+  /**
+   * Element-wise natural logarithm. Routes contiguous `'float64'` tensors through
+   * the loaded WASM `array_log_ptr` kernel inside its policy band (`n >= 16384`).
+   */
+  log(): Tensor {
+    return realUnaryTensorKernel(Tensor, this, 'log', Math.log);
+  }
+
+  /**
+   * Element-wise base-10 logarithm. Routes contiguous `'float64'` tensors through
+   * the loaded WASM `array_log10_ptr` kernel inside its policy band (`n >= 1024`).
+   */
+  log10(): Tensor {
+    return realUnaryTensorKernel(Tensor, this, 'log10', Math.log10);
+  }
+
+  /**
+   * Element-wise `log(1 + x)`. Routes contiguous `'float64'` tensors through
+   * the loaded WASM `array_log1p_ptr` kernel inside its policy band (`1024 <= n < 16384`).
+   */
+  log1p(): Tensor {
+    return realUnaryTensorKernel(Tensor, this, 'log1p', Math.log1p);
+  }
+
+  /**
+   * Element-wise inverse hyperbolic tangent. Routes contiguous `'float64'` tensors
+   * through the loaded WASM `array_atanh_ptr` kernel inside its policy band (`n >= 16384`).
+   */
+  atanh(): Tensor {
+    return realUnaryTensorKernel(Tensor, this, 'atanh', Math.atanh);
+  }
+
+  /**
+   * Element-wise secant (`1 / cos(x)`). Routes contiguous `'float64'` tensors
+   * through the loaded WASM `array_sec_ptr` kernel inside its policy band (`16384 <= n < 1048576`).
+   */
+  sec(): Tensor {
+    return realUnaryTensorKernel(Tensor, this, 'sec', secScalar);
+  }
+
   /** Apply `f` to every element, returning a new tensor of the same shape (labels preserved). */
   map(f: (x: number, index: number) => number): Tensor {
+    if (this._dtype === 'float64' && this.isContiguous()) {
+      const wasmOp = resolveMathWasmOp(f);
+      if (wasmOp !== undefined) {
+        const wasmOut = tryWasmUnaryFloat64(wasmOp, this._rawBuffer as Float64Array);
+        if (wasmOut !== null) {
+          return new Tensor([...this.shape], wasmOut, this.axisLabels);
+        }
+      }
+    }
     const a = this.data;
     const out = new Float64Array(a.length);
     for (let i = 0; i < a.length; i++) out[i] = f(a[i], i);

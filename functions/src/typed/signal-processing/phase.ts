@@ -1,5 +1,17 @@
-import { unaryVectorTransform } from '../../shared/vector-transform.js';
-import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  matrixResult,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '../../shared/vector-transform.js';
+import {
+  collectionSize,
+  matrixRows,
+  vectorCoordinates,
+  vectorMatrixEntries,
+  type ScientificVector,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 
@@ -116,33 +128,114 @@ function floatMod(a: f64, b: f64): f64 {
 }
 
 /**
- * Unwrap phase angles by adding multiples of 2*pi, so no step between neighbours exceeds pi.
- *
- * This is `numpy.unwrap` with period 2*pi and `discont = pi`: each correction comes from the
- * raw difference of two neighbours, and the corrections add up in one pass, so the cost is
- * O(n) at any phase value. A step of exactly -pi becomes +pi when the raw step was positive.
- * Values equal `numpy.unwrap` to the last bit. A step that is NaN, infinite or overflows has
- * no wrapped value: that entry and every later entry are NaN, as in NumPy.
- *
- * @param phase - Vector of phase values in radians
- * @returns Unwrapped values with the input matrix shape and storage for matrix vectors
- * @throws TypeError for a nested Array; a matrix must be a vector
+ * Options for `unwrapPhase` matching `numpy.unwrap`.
  */
-export const unwrapPhase = /* @__PURE__ */ unaryVectorTransform('unwrapPhase', unwrapPhaseArray);
+export interface UnwrapPhaseOptions {
+  /**
+   * Maximum discontinuity threshold before unwrapping (default `period / 2`).
+   * Values smaller than `period / 2` behave as `period / 2`, matching `numpy.unwrap`.
+   */
+  discont?: number;
+  /**
+   * Axis along which to unwrap (`0` or `-1` for 1-D inputs; `0`, `1`, `-1`, or `-2` for 2-D inputs).
+   * Defaults to `-1` (the last axis) when options are provided.
+   */
+  axis?: number;
+  /**
+   * Range period over which the phase wraps (default `2 * Math.PI`).
+   */
+  period?: number;
+}
 
-function unwrapPhaseArray(phase: number[] | Float64Array): number[] {
-  // A nested array is not a phase signal: its rows would be read as strings and NaN.
-  if (Array.isArray(phase) && Array.isArray(phase[0])) {
-    throw new TypeError('unwrapPhase: phase must be a 1-D array or a typed array');
+/** Public call signatures for `unwrapPhase`. */
+export interface UnwrapPhaseCallable {
+  (phase: number[] | Float64Array, options?: UnwrapPhaseOptions): number[];
+  (phase: number[][], options: UnwrapPhaseOptions): number[][];
+  (phase: VectorMatrix, options?: UnwrapPhaseOptions): OutputMatrix;
+  readonly name: string;
+  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
+}
+
+/**
+ * Unwrap phase angles by adding multiples of `period`, so no step between neighbours exceeds
+ * `max(discont, period / 2)`.
+ *
+ * This matches `numpy.unwrap(phase, discont=..., axis=..., period=...)` with defaults
+ * `period = 2 * Math.PI` and `discont = period / 2`: each correction comes from the raw difference
+ * of two neighbours, and the corrections add up in one pass, so the cost is O(n) at any phase
+ * value. A step of exactly `-period/2` becomes `+period/2` when the raw step was positive.
+ * A step that is NaN, infinite or overflows has no wrapped value: that entry and every later
+ * entry are NaN, as in NumPy.
+ *
+ * When called with one argument (`unwrapPhase(phase)`), input validation is unchanged: nested
+ * arrays and non-vector matrices are rejected. Pass an options object (for example `{ axis: 1 }`
+ * or `{ period: 360 }`) to unwrap 2-D arrays or matrices along axis `0` (columns) or `1` (rows).
+ *
+ * @param phase - Phase values (1-D array, typed array, vector Matrix, or 2-D array/Matrix with options)
+ * @param options - Optional `{ discont, axis, period }` settings matching `numpy.unwrap`
+ * @returns Unwrapped phase values preserving array shape or matrix storage class
+ * @throws TypeError for invalid input or option types, or a nested Array without options
+ * @throws RangeError for invalid `period`, `discont`, out-of-bounds `axis`, or ragged 2-D input
+ */
+export const unwrapPhase: UnwrapPhaseCallable = /* @__PURE__ */ mathTyped('unwrapPhase', {
+  any: (phase: unknown) => unwrapPhaseImpl(phase, undefined),
+  'any, Object | undefined': (phase: unknown, options?: UnwrapPhaseOptions) =>
+    unwrapPhaseImpl(phase, options),
+}) as UnwrapPhaseCallable;
+
+function parseUnwrapOptions(options: UnwrapPhaseOptions | undefined): {
+  period: f64;
+  threshold: f64;
+  axis: number | undefined;
+} {
+  if (options === undefined) {
+    return { period: 2 * Math.PI, threshold: Math.PI, axis: undefined };
   }
-  // An array is read in place: a Float64Array copy of it costs more than the loop. Any other
-  // value goes through toSamples, which converts a typed array and rejects the rest by name.
-  const samples: ArrayLike<number> = Array.isArray(phase)
-    ? phase
-    : toSamples('unwrapPhase', phase, 'phase');
+  if (typeof options !== 'object' || options === null || Array.isArray(options)) {
+    throw new TypeError('unwrapPhase: options must be a plain object');
+  }
+
+  let period: f64 = 2 * Math.PI;
+  if (options.period !== undefined) {
+    if (typeof options.period !== 'number') {
+      throw new TypeError('unwrapPhase: period must be a number');
+    }
+    if (!Number.isFinite(options.period) || !(options.period > 0)) {
+      throw new RangeError('unwrapPhase: period must be a finite positive number');
+    }
+    period = options.period;
+  }
+
+  const half: f64 = period / 2;
+  let threshold: f64 = half;
+  if (options.discont !== undefined) {
+    if (typeof options.discont !== 'number') {
+      throw new TypeError('unwrapPhase: discont must be a number');
+    }
+    if (Number.isNaN(options.discont)) {
+      throw new RangeError('unwrapPhase: discont must not be NaN');
+    }
+    threshold = Math.max(options.discont, half);
+  }
+
+  let axis: number | undefined = undefined;
+  if (options.axis !== undefined) {
+    if (typeof options.axis !== 'number') {
+      throw new TypeError('unwrapPhase: axis must be an integer');
+    }
+    if (!Number.isInteger(options.axis)) {
+      throw new RangeError('unwrapPhase: axis must be an integer');
+    }
+    axis = options.axis;
+  }
+
+  return { period, threshold, axis };
+}
+
+function unwrap1D(samples: ArrayLike<number>, period: f64, threshold: f64): number[] {
   const n: i32 = samples.length;
   if (n === 0) return [];
-  const period: f64 = 2 * Math.PI;
+  const half: f64 = period / 2;
   const result: number[] = new Array<number>(n);
   let previous: f64 = samples[0];
   result[0] = previous;
@@ -151,14 +244,121 @@ function unwrapPhaseArray(phase: number[] | Float64Array): number[] {
     const current: f64 = samples[i];
     const diff: f64 = current - previous;
     previous = current;
-    // A step below pi keeps its value: its correction is exactly zero, so the remainder (a slow
-    // fmod) runs only for a step of pi or more, or a NaN step, whose correction is NaN.
-    if (!(Math.abs(diff) < Math.PI)) {
-      let wrapped: f64 = floatMod(diff + Math.PI, period) - Math.PI;
-      if (wrapped === -Math.PI && diff > 0) wrapped = Math.PI;
+    // A step below threshold keeps its value: its correction is zero, so the remainder (a slow
+    // fmod) runs only for a step >= threshold, or a NaN step, whose correction is NaN.
+    if (!(Math.abs(diff) < threshold)) {
+      let wrapped: f64 = floatMod(diff + half, period) - half;
+      if (wrapped === -half && diff > 0) wrapped = half;
       cumulative += wrapped - diff;
     }
     result[i] = current + cumulative;
   }
   return result;
+}
+
+function unwrap2DRows(
+  rows: readonly (readonly number[])[],
+  axis: number,
+  period: f64,
+  threshold: f64
+): number[][] {
+  const resolved = axis < 0 ? axis + 2 : axis;
+  if (resolved !== 0 && resolved !== 1) {
+    throw new RangeError(`unwrapPhase: axis ${axis} is out of bounds for 2-D input`);
+  }
+  const nRows = rows.length;
+  if (nRows === 0) return [];
+  const nCols = rows[0].length;
+  for (let r = 1; r < nRows; r++) {
+    if (rows[r].length !== nCols) {
+      throw new RangeError('unwrapPhase: 2-D phase array must be rectangular');
+    }
+  }
+  if (resolved === 1) {
+    const out: number[][] = new Array<number[]>(nRows);
+    for (let r = 0; r < nRows; r++) {
+      out[r] = unwrap1D(rows[r], period, threshold);
+    }
+    return out;
+  }
+  const out: number[][] = Array.from({ length: nRows }, () => new Array<number>(nCols));
+  const col = new Array<number>(nRows);
+  for (let c = 0; c < nCols; c++) {
+    for (let r = 0; r < nRows; r++) col[r] = rows[r][c];
+    const unwrapped = unwrap1D(col, period, threshold);
+    for (let r = 0; r < nRows; r++) out[r][c] = unwrapped[r];
+  }
+  return out;
+}
+
+function validate2DNumberArray(phase: readonly unknown[]): number[][] {
+  const out: number[][] = new Array<number[]>(phase.length);
+  for (let r = 0; r < phase.length; r++) {
+    const row = phase[r];
+    if (!Array.isArray(row)) {
+      throw new TypeError('unwrapPhase: 2-D phase array must contain numeric rows');
+    }
+    const numRow = new Array<number>(row.length);
+    for (let c = 0; c < row.length; c++) {
+      const v = row[c];
+      if (typeof v !== 'number') {
+        throw new TypeError('unwrapPhase: 2-D phase array entries must be numbers');
+      }
+      numRow[c] = v;
+    }
+    out[r] = numRow;
+  }
+  return out;
+}
+
+function unwrapPhaseImpl(
+  phase: unknown,
+  options: UnwrapPhaseOptions | undefined
+): number[] | number[][] | OutputMatrix {
+  const { period, threshold, axis } = parseUnwrapOptions(options);
+
+  if (matrixVector(phase)) {
+    const shape = collectionSize(phase);
+    if (options === undefined) {
+      const samples = vectorMatrixEntries('unwrapPhase', phase) as number[];
+      return vectorResult(phase, unwrap1D(samples, period, threshold));
+    }
+    if (shape.length === 1) {
+      if (axis !== undefined && axis !== 0 && axis !== -1) {
+        throw new RangeError(`unwrapPhase: axis ${axis} is out of bounds for 1-D input`);
+      }
+      const samples = vectorMatrixEntries('unwrapPhase', phase) as number[];
+      return vectorResult(phase, unwrap1D(samples, period, threshold));
+    }
+    if (shape.length === 2) {
+      const [nRows, nCols] = shape;
+      if (axis === undefined && (nRows === 1 || nCols === 1)) {
+        const samples = vectorMatrixEntries('unwrapPhase', phase) as number[];
+        return vectorResult(phase, unwrap1D(samples, period, threshold));
+      }
+      const rows = validate2DNumberArray(matrixRows('unwrapPhase', phase));
+      const unwrapped = unwrap2DRows(rows, axis ?? -1, period, threshold);
+      return matrixResult(phase, unwrapped, [nRows, nCols]);
+    }
+    throw new RangeError('unwrapPhase: only 1-D and 2-D matrices are supported');
+  }
+
+  if (Array.isArray(phase) && Array.isArray(phase[0])) {
+    if (options === undefined) {
+      throw new TypeError('unwrapPhase: phase must be a 1-D array or a typed array');
+    }
+    const rows = validate2DNumberArray(phase);
+    return unwrap2DRows(rows, axis ?? -1, period, threshold);
+  }
+
+  if (axis !== undefined && axis !== 0 && axis !== -1) {
+    throw new RangeError(`unwrapPhase: axis ${axis} is out of bounds for 1-D input`);
+  }
+
+  // An array is read in place: a Float64Array copy of it costs more than the loop. Any other
+  // value goes through toSamples, which converts a typed array and rejects the rest by name.
+  const samples: ArrayLike<number> = Array.isArray(phase)
+    ? (phase as number[])
+    : toSamples('unwrapPhase', phase, 'phase');
+  return unwrap1D(samples, period, threshold);
 }

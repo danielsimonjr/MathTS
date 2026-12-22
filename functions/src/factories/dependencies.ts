@@ -187,7 +187,7 @@ export {
 } from '@danielsimonjr/mathts-matrix/internal';
 export { MAX_LOOP_ORDER } from '../shared/limits.js';
 export { fractionPart } from '../shared/fraction-part.js';
-export { default as FractionJS } from 'fraction.js';
+export { parseFractionInput } from '../shared/fraction-parse.js';
 export {
   registerExactReductions,
   exactReductions,
