@@ -24,12 +24,12 @@ import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { load } from 'js-yaml';
+import { parse } from 'yaml';
 import { packageIdentity } from '../site-config.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOWS = join(REPO, '.github', 'workflows');
-const read = (name) => load(readFileSync(join(WORKFLOWS, name), 'utf8'));
+const read = (name) => parse(readFileSync(join(WORKFLOWS, name), 'utf8'));
 
 const site = read('site.yml');
 const publish = read('publish.yml');
