@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1467** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1554** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -719,6 +719,94 @@ Exact integer functions: the `bigint` entry points are marked in the Types colum
 | `hermiteNormalForm(A)` | Row-style Hermite normal form (upper triangular, exact `bigint` arithmetic)                              | number[][], bigint[][] | —     |
 | `smithNormalForm(A)`   | Smith normal form `{ D, invariants }`; `invariants` are the diagonal entries with each dividing the next | number[][], bigint[][] | —     |
 | `lll(basis[, delta])`  | LLL lattice-basis reduction of the row vectors (default `delta = 0.75`, float64 Gram–Schmidt)            | number[][]             | —     |
+
+### Number-theoretic predicates, remainders & primes
+
+| Function                             | Description                                                                                                            | Types                                        | Accel |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----- |
+| `evenQ(x)` `oddQ(x)`                 | Even / odd integer predicates (`EvenQ` / `OddQ`); `false` for non-integers, `NaN`, `±Infinity`                         | number, bigint, Fraction, BigNumber          | —     |
+| `compositeQ(x)`                      | Positive composite integer predicate (`n ≥ 4` and not prime)                                                           | number, bigint, Fraction, BigNumber          | —     |
+| `coprimeQ(...values)`                | Pairwise coprimality test (`gcd(v_i, v_j) = 1` for all `i < j`)                                                        | number, bigint                               | —     |
+| `divisible(n, m)`                    | Exact divisibility test (`n / m` is an integer; throws `RangeError` for `m = 0`)                                       | number, bigint, Fraction                     | —     |
+| `rem(x, y)`                          | Truncated remainder `x − trunc(x / y)·y` (sign of dividend `x`; MATLAB rem / Mathcad mod, preserving floored modulo)   | number, bigint, Fraction                     | —     |
+| `gcdExtended(a, b)`                  | Extended Euclidean algorithm `{ gcd, u, v }` with `a·u + b·v = gcd ≥ 0` (MATLAB multi-output GCD complement)           | number, bigint                               | —     |
+| `quotientRemainder(m, n)`            | Floored division `[q, r]` with `m = q·n + r` and `r` having the sign of `n`                                            | number, bigint                               | —     |
+| `primes(n)`                          | Ascending array of all primes `≤ floor(n)` via odd-only Sieve of Eratosthenes                                          | number                                       | —     |
+| `factorIntegerPower(n)`              | Express `n = base^exp` with maximal `exp ≥ 1` (`{ base: n, exp: 1 }` for non-powers; MATLAB factorIntegerPower)        | number, bigint                               | —     |
+| `isPrimitiveRoot(a, n)`              | Test whether `a` has multiplicative order `φ(n)` modulo `n`                                                            | number, bigint                               | —     |
+| `divisorSum(n[, form[, condition]])` | Sum `form(d)` over positive divisors `d \| n` matching `condition(d)`                                                  | number, bigint                               | —     |
+| `randomPrime(range[, options])`      | Uniform random prime(s) in `[2, imax]` or `[imin, imax]` using `createSeededRng`                                       | number, bigint                               | —     |
+| `Rationals` `isElementOf(x, domain)` | Rational domain descriptor `ℚ` and domain membership predicate (Wolfram Element without colliding with array indexing) | number, bigint, Fraction, Complex, Algebraic | —     |
+| `rootOfUnityQ(z[, tol])`             | Test whether `z^n = 1` for some `n ≥ 1` (exact for `AlgebraicNumber`, tolerance-checked for `Complex`)                 | number, bigint, Fraction, Complex, Algebraic | —     |
+
+### Continued fractions & rational approximations
+
+| Function                         | Description                                                                                                                          | Types                    | Accel |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ----- |
+| `fromContinuedFraction(terms)`   | Reconstruct exact `Fraction` from finite simple continued fraction, or quadratic irrational `number` from periodic `[..., [period]]` | number[], bigint[]       | —     |
+| `rationalApproximation(x[, dx])` | Simplest `Fraction` `p/q` within tolerance `dx` (default `1e-4`; exact dyadic rational at `dx = 0`; Wolfram Rationalize with dx)     | number, bigint, Fraction | —     |
+| `rat(x[, tol])` `rats(x[, len])` | MATLAB rounding continued fraction `{ n, d, terms, expression }` and fixed-width rational formatter `rats`                           | number, number[], 2D     | —     |
+
+### Digits, radices, numerals, encodings & bits
+
+| Function                                             | Description                                                                                                     | Types                        | Accel |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----- |
+| `fromDigits(input[, base])`                          | Reconstruct integer/real from digit array, `{ digits, exponent }`, base-`b` string, or `mixedRadix`             | number[], bigint[], string   | —     |
+| `realDigits(x[, base[, len[, startPos]]])`           | Extract `{ digits, exponent }` in base `b` (supports fractional digits and exact `Fraction` expansions)         | number, bigint, Fraction     | —     |
+| `mixedRadix(bases)`                                  | Mixed-radix base descriptor `{ bases, toDigits, fromDigits }` compatible with `fromDigits`                      | number[]                     | —     |
+| `digitCount(n[, base[, digit]])`                     | Count base-`b` digits (Wolfram ordering: `0` last) or non-overlapping digit-pattern occurrences                 | number, bigint               | —     |
+| `integerExponent(n[, base])` `integerLength(n[, b])` | Highest power of `b` dividing `n` (`Infinity` at `0`) / base-`b` digit count (`0` at `0`)                       | number, bigint               | —     |
+| `integerReverse(n[, base])`                          | Reverse base-`b` digits of `n`, preserving sign                                                                 | number, bigint               | —     |
+| `mantissaExponent(x[, base])`                        | Normalized `{ mantissa, exponent }` with `1/b ≤ \|mantissa\| < 1` and `x = mantissa · b^exponent`               | number                       | —     |
+| `numberDecompose(x, basis)` `numberCompose(c, b)`    | Greedy basis decomposition and inverse linear combination                                                       | number, number[]             | —     |
+| `numberExpand(x[, base])` `numberDigit(x, n[, b])`   | Positional place-value expansion / single digit at place `b^n`                                                  | number, bigint, Fraction     | —     |
+| `integerName(n[, format])`                           | English cardinal (`'Words'`) or `'Ordinal'` name for integers up to `10^66 − 1`                                 | number, bigint               | —     |
+| `romanNumeral(n)` `fromRomanNumeral(str)`            | Canonical subtractive Roman numeral conversion (`−3999..3999`, `'N'` for `0`) and strict parser                 | number, bigint, string       | —     |
+| `toCharacterCode(s[, enc])` `fromCharacterCode(c)`   | Convert between strings and `'Unicode'`, `'UTF-8'`, or `'ASCII'` code arrays                                    | string, number[]             | —     |
+| `characterCounts(str[, n])`                          | Frequency counts of Unicode code points or `n`-character substrings (sorted descending)                         | string                       | —     |
+| `byteArray(input)`                                   | Validated `Uint8Array` constructor from `0..255` integer array, `Uint8Array`, or Base64 string                  | number[], Uint8Array, string | —     |
+| `baseEncode(data[, enc])` `baseDecode(str[, enc])`   | Pure-ES2022 `'Base64'`, `'Base64URL'`, `'Base32'`, `'Base16'`/`'Hex'`, and `'Base85'` codecs                    | Uint8Array, number[], string | —     |
+| `bitSet(n, k)` `bitClear(n, k)` `bitFlip(n, k)`      | Exact two's-complement bit mutation at 0-based index `k` (arbitrary precision on `bigint`, safe beyond 32 bits) | number, bigint               | —     |
+| `bitGet(n, k)` `bitLength(n)`                        | Exact two's-complement bit extraction (`0 \| 1`) and Wolfram bit length (`bitLength(−1) = 0`)                   | number, bigint               | —     |
+
+### Sequences, automata, analytic number theory & L-functions
+
+| Function                                                     | Description                                                                                                               | Types           | Accel |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | --------------- | ----- |
+| `partitionsQ(n)`                                             | Distinct-part (odd-part) integer partition count `q(n)` via Euler pentagonal recurrence (OEIS A000009)                    | number, bigint  | —     |
+| `squaresR(d, n)`                                             | Sum-of-`d`-squares representation count `r_d(n)` (exact Jacobi formulas for `d = 2, 4, 6, 8`, exact `θ_3(q)^d` series)    | number, bigint  | —     |
+| `mersennePrimeExponent(n)` `mersennePrimeExponentQ(p)`       | `n`-th Mersenne prime exponent (`1..52`) and Lucas-Lehmer primality predicate for `2^p − 1`                               | number, bigint  | —     |
+| `perfectNumber(n)` `polygonalNumber([r,] n)`                 | `n`-th even perfect number (`bigint`) / `n`-th triangular or `r`-gonal number                                             | number, bigint  | —     |
+| `thueMorse(n)` `rudinShapiro(n)`                             | Thue–Morse (`0 \| 1`, A010060) and Rudin–Shapiro (`±1`, A020985) automatic sequences                                      | number, bigint  | —     |
+| `cellularAutomaton(rule, init[, steps])`                     | 1D elementary, general `(k, r)`, totalistic, and callback cellular automata (periodic or uniform background)              | number, object  | —     |
+| `shiftRegisterSequence(spec[, init[, len]])`                 | Maximal-length GF(2) LFSR m-sequences (`n = 1..32`) and custom mod-`k` feedback shift registers                           | number, object  | —     |
+| `riemannR(x)`                                                | Riemann prime-counting function `R(x)` via the Gram series                                                                | number          | —     |
+| `ramanujanTau(n)`                                            | Exact Ramanujan `τ(n)` (A000594) via Jacobi's identity in `BigInt`                                                        | number, bigint  | —     |
+| `ramanujanTauL(s)` `ramanujanTauTheta(t)` `ramanujanTauZ(t)` | Analytic continuation of `L_τ(s)` (rotated Lavrik formula), continuous phase `θ_τ(t)`, and real Hardy Z-function `Z_τ(t)` | number, Complex | —     |
+| `dirichletCharacter(k, j, n)` `dirichletL(k, j, s)`          | Dirichlet character `χ_{k,j}(n)` and analytic L-function `L(s, χ_{k,j})` via Hurwitz zeta / digamma                       | number, Complex | —     |
+
+### Algebraic numbers & number fields
+
+| Function                                                                               | Description                                                                                              | Types                             | Accel |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------- | ----- |
+| `algebraicNumber(minPoly[, coeffs])` `isAlgebraicNumber(v)`                            | Exact element of `K = ℚ(θ)` with ascending `Fraction` defining polynomial and coordinates                | RationalCoeff[]                   | —     |
+| `algebraicIntegerQ(x)` `algebraicUnitQ(x)`                                             | Exact algebraic integer and algebraic unit (`N = ±1`) predicates via minimal polynomial over `ℚ`         | AlgebraicNumber, number, Fraction | —     |
+| `algebraicNumberDenominator(x)`                                                        | Smallest positive integer `m` (`bigint`) such that `m·x` is an algebraic integer                         | AlgebraicNumber, number, Fraction | —     |
+| `algebraicNumberNorm(x)` `algebraicNumberTrace(x)` `algebraicNumberPolynomial(x[, v])` | Exact field norm `det(M_x)`, field trace `tr(M_x)`, and power-basis polynomial representation            | AlgebraicNumber, number, Fraction | —     |
+| `numberFieldSignature(field)`                                                          | Exact `[r1, r2]` embedding signature via rational Sturm sequence (any degree)                            | NumberFieldSpec                   | —     |
+| `numberFieldIntegralBasis(field)` `numberFieldDiscriminant(field)`                     | Exact `O_K` integral basis and field discriminant `d_K` via quadratic closed form and Zassenhaus Round 2 | NumberFieldSpec                   | —     |
+| `numberFieldRootsOfUnity(field)` `numberFieldFundamentalUnits(field)`                  | Torsion subgroup of `O_K^*` and fundamental units of real quadratic fields                               | NumberFieldSpec                   | —     |
+| `numberFieldRegulator(field)` `numberFieldClassNumber(field)`                          | Number field regulator `R_K` and exact ideal class number `h_K` (imaginary & real quadratic)             | NumberFieldSpec                   | —     |
+| `numberFieldNormRepresentatives(field, m)`                                             | Complete non-associate algebraic integers in `O_K` with exact field norm `m`                             | NumberFieldSpec, number, bigint   | —     |
+
+### Cryptography (Web Crypto)
+
+| Function                                                                        | Description                                                                                                   | Types                                 | Accel |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----- |
+| `cryptographicEllipticCurveNames`                                               | Frozen list of standard NIST, SECG, Edwards, Montgomery, and Brainpool curve names                            | readonly string[]                     | —     |
+| `publicKey(spec)` `privateKey(spec)` `generateAsymmetricKeyPair([options])`     | Portable JWK key wrappers and Web Crypto (`crypto.subtle`) ECDSA / RSA-OAEP / RSA-PSS / RSASSA key generation | object                                | —     |
+| `encrypt(key, data[, options])` `decrypt(key, encrypted)`                       | Web Crypto authenticated encryption (`PBKDF2-AES-GCM`, raw `AES-GCM`, hybrid `RSA-OAEP-AES-GCM`)              | string, Uint8Array, Public/PrivateKey | —     |
+| `digitalSignature(privKey, data[, opts])` `verifyDigitalSignature(pub, d, sig)` | Web Crypto signing and verification (`ECDSA`, `RSA-PSS`, `RSASSA-PKCS1-v1_5`)                                 | PrivateKey, PublicKey, string, bytes  | —     |
 
 ### Details
 
@@ -3392,7 +3480,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1467 exports).
+> `@danielsimonjr/mathts-functions` (1554 exports).
 
 ### Functions by category
 
@@ -3604,49 +3692,91 @@ await terminatePool();
 `workerKernel` (typed)
 `zeta` (factories)
 
-**Combinatorics & Number Theory** (84):
+**Combinatorics & Number Theory** (169):
+`algebraicIntegerQ` (numbertheory)
+`algebraicNumber` (numbertheory)
+`algebraicNumberDenominator` (numbertheory)
+`algebraicNumberNorm` (numbertheory)
+`algebraicNumberPolynomial` (numbertheory)
+`algebraicNumberTrace` (numbertheory)
+`algebraicUnitQ` (numbertheory)
+`baseDecode` (numbertheory)
+`baseEncode` (numbertheory)
 `bellNumbers` (typed)
 `bernoulli` (typed)
 `bigOmega` (numbertheory)
 `binomialMod` (numbertheory)
+`bitClear` (numbertheory)
+`bitFlip` (numbertheory)
+`bitGet` (numbertheory)
+`bitLength` (numbertheory)
+`bitSet` (numbertheory)
+`byteArray` (numbertheory)
 `carmichaelLambda` (typed)
 `catalan` (typed)
+`cellularAutomaton` (numbertheory)
+`characterCounts` (numbertheory)
 `chineseRemainder` (typed)
 `collatzSteps` (numbertheory)
 `combinations` (typed)
 `combinationsGen` (numbertheory)
 `combinationsWithRep` (typed)
+`compositeQ` (numbertheory)
 `composition` (typed)
 `compositionsGen` (numbertheory)
 `continuedFraction` (numbertheory)
+`coprimeQ` (numbertheory)
+`decrypt` (numbertheory)
 `delannoy` (numbertheory)
 `digitalRoot` (numbertheory)
+`digitalSignature` (numbertheory)
+`digitCount` (numbertheory)
 `digitSum` (numbertheory)
+`dirichletCharacter` (numbertheory)
+`dirichletL` (numbertheory)
 `discreteLog` (numbertheory)
+`divisible` (numbertheory)
 `divisors` (typed)
 `divisorSigma` (typed)
+`divisorSum` (numbertheory)
 `doubleFactorial` (typed)
 `egyptianFraction` (numbertheory)
+`encrypt` (numbertheory)
 `eulerianNumber` (numbertheory)
 `eulerNumbers` (numbertheory)
 `eulerPhi` (typed)
+`evenQ` (numbertheory)
 `factorial` (typed)
+`factorIntegerPower` (numbertheory)
 `fallingFactorial` (typed)
 `fareySequence` (numbertheory)
 `fibonacci` (typed)
 `frobeniusNumber` (numbertheory)
+`fromCharacterCode` (numbertheory)
+`fromContinuedFraction` (numbertheory)
+`fromDigits` (numbertheory)
+`fromRomanNumeral` (numbertheory)
 `gcd` (typed)
+`gcdExtended` (numbertheory)
+`generateAsymmetricKeyPair` (numbertheory)
 `grayCode` (numbertheory)
 `harmonicNumber` (typed)
 `hermiteNormalForm` (numbertheory)
 `integerDigits` (typed)
+`integerExponent` (numbertheory)
+`integerLength` (numbertheory)
+`integerName` (numbertheory)
 `integerNthRoot` (numbertheory)
 `integerPartitionsGen` (numbertheory)
+`integerReverse` (numbertheory)
 `integerSqrt` (numbertheory)
+`isAlgebraicNumber` (numbertheory)
 `isCarmichael` (numbertheory)
+`isElementOf` (numbertheory)
 `isPerfect` (numbertheory)
 `isPerfectPower` (numbertheory)
 `isPrimePower` (numbertheory)
+`isPrimitiveRoot` (numbertheory)
 `isSquarefree` (numbertheory)
 `jacobiSymbol` (typed)
 `kroneckerSymbol` (numbertheory)
@@ -3657,7 +3787,11 @@ await terminatePool();
 `lll` (numbertheory)
 `lucas` (typed)
 `lucasL` (typed)
+`mantissaExponent` (numbertheory)
+`mersennePrimeExponent` (numbertheory)
+`mersennePrimeExponentQ` (numbertheory)
 `mertens` (numbertheory)
+`mixedRadix` (numbertheory)
 `modPow` (numbertheory)
 `moebiusMu` (typed)
 `motzkin` (numbertheory)
@@ -3665,28 +3799,67 @@ await terminatePool();
 `multiplicativeOrder` (numbertheory)
 `narayana` (numbertheory)
 `nextPrime` (typed)
+`numberCompose` (numbertheory)
+`numberDecompose` (numbertheory)
+`numberDigit` (numbertheory)
+`numberExpand` (numbertheory)
+`numberFieldClassNumber` (numbertheory)
+`numberFieldDiscriminant` (numbertheory)
+`numberFieldFundamentalUnits` (numbertheory)
+`numberFieldIntegralBasis` (numbertheory)
+`numberFieldNormRepresentatives` (numbertheory)
+`numberFieldRegulator` (numbertheory)
+`numberFieldRootsOfUnity` (numbertheory)
+`numberFieldSignature` (numbertheory)
+`oddQ` (numbertheory)
 `partitions` (typed)
+`partitionsQ` (numbertheory)
 `pell` (numbertheory)
 `pellSolve` (numbertheory)
+`perfectNumber` (numbertheory)
 `permutations` (typed)
 `permutationsGen` (numbertheory)
+`polygonalNumber` (numbertheory)
 `prevPrime` (numbertheory)
 `prime` (typed)
 `primeFactors` (typed)
 `primePi` (typed)
+`primes` (numbertheory)
 `primitiveRoot` (numbertheory)
 `primorial` (numbertheory)
+`privateKey` (numbertheory)
+`publicKey` (numbertheory)
+`quotientRemainder` (numbertheory)
 `radical` (numbertheory)
+`ramanujanTau` (numbertheory)
+`ramanujanTauL` (numbertheory)
+`ramanujanTauTheta` (numbertheory)
+`ramanujanTauZ` (numbertheory)
+`randomPrime` (numbertheory)
+`rat` (numbertheory)
+`rationalApproximation` (numbertheory)
+`rats` (numbertheory)
+`realDigits` (numbertheory)
+`rem` (numbertheory)
+`riemannR` (numbertheory)
 `risingFactorial` (typed)
+`romanNumeral` (numbertheory)
+`rootOfUnityQ` (numbertheory)
+`rudinShapiro` (numbertheory)
 `schroder` (numbertheory)
+`shiftRegisterSequence` (numbertheory)
 `smallOmega` (numbertheory)
 `smithNormalForm` (numbertheory)
 `sqrtMod` (numbertheory)
+`squaresR` (numbertheory)
 `stirlingS1` (numbertheory)
 `stirlingS2` (typed)
 `subfactorial` (typed)
 `sumOfTwoSquares` (numbertheory)
+`thueMorse` (numbertheory)
+`toCharacterCode` (numbertheory)
 `tribonacci` (numbertheory)
+`verifyDigitalSignature` (numbertheory)
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
@@ -4804,7 +4977,7 @@ await terminatePool();
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 
-### Constants & values (82)
+### Constants & values (84)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -4818,6 +4991,7 @@ await terminatePool();
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
+`cryptographicEllipticCurveNames`
 `DEFAULT_MUTATION_WEIGHTS`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
@@ -4874,6 +5048,7 @@ await terminatePool();
 `planckTime`
 `protonMass`
 `quantumOfCirculation`
+`Rationals`
 `reducedPlanckConstant`
 `rydberg`
 `sackurTetrode`

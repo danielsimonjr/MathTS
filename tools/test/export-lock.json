@@ -4581,6 +4581,12 @@
       "AdfullerResult": {
         "kind": "type"
       },
+      "AlgebraicInput": {
+        "kind": "type"
+      },
+      "AlgebraicNumber": {
+        "kind": "type"
+      },
       "AlphaShapeResult": {
         "kind": "type"
       },
@@ -4605,6 +4611,12 @@
       "AsinhCallable": {
         "kind": "type"
       },
+      "AsymmetricAlgorithm": {
+        "kind": "type"
+      },
+      "AsymmetricKeyPair": {
+        "kind": "type"
+      },
       "AtanCallable": {
         "kind": "type"
       },
@@ -4615,6 +4627,9 @@
         "kind": "type"
       },
       "BSplineTuple": {
+        "kind": "type"
+      },
+      "BaseEncoding": {
         "kind": "type"
       },
       "BellmanFordResult": {
@@ -4665,6 +4680,15 @@
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "CellularAutomatonBackgroundInit": {
+        "kind": "type"
+      },
+      "CellularAutomatonRule": {
+        "kind": "type"
+      },
+      "CellularAutomatonRuleSpec": {
+        "kind": "type"
+      },
       "CenteredInterval": {
         "kind": "function"
       },
@@ -4673,6 +4697,9 @@
       },
       "Chain": {
         "kind": "function"
+      },
+      "CharacterEncoding": {
+        "kind": "type"
       },
       "Chi2ContingencyOptions": {
         "kind": "type"
@@ -4728,6 +4755,9 @@
       "ConstrainedResult": {
         "kind": "type"
       },
+      "ContinuedFractionTerm": {
+        "kind": "type"
+      },
       "ConvMode": {
         "kind": "type"
       },
@@ -4750,6 +4780,9 @@
         "kind": "type"
       },
       "CoulombFG": {
+        "kind": "type"
+      },
+      "CryptoHashAlgorithm": {
         "kind": "type"
       },
       "CscCallable": {
@@ -4795,6 +4828,12 @@
         "kind": "type"
       },
       "DetCallable": {
+        "kind": "type"
+      },
+      "DigitalSignatureObject": {
+        "kind": "type"
+      },
+      "DigitalSignatureOptions": {
         "kind": "type"
       },
       "DimensionInference": {
@@ -4849,6 +4888,12 @@
         "kind": "type"
       },
       "ElementwiseLeaf": {
+        "kind": "type"
+      },
+      "EncryptOptions": {
+        "kind": "type"
+      },
+      "EncryptedObject": {
         "kind": "type"
       },
       "EvaluateCallable": {
@@ -4980,7 +5025,13 @@
       "GaussianKDEResult": {
         "kind": "type"
       },
+      "GcdExtendedResult": {
+        "kind": "type"
+      },
       "GcdFunction": {
+        "kind": "type"
+      },
+      "GenerateAsymmetricKeyPairOptions": {
         "kind": "type"
       },
       "GeometricDiscrepancyMethod": {
@@ -5067,6 +5118,12 @@
       "ImportOptions": {
         "kind": "type"
       },
+      "IntegerNameFormat": {
+        "kind": "type"
+      },
+      "IntegerPowerFactor": {
+        "kind": "type"
+      },
       "Interval": {
         "kind": "function"
       },
@@ -5080,6 +5137,9 @@
         "kind": "type"
       },
       "JordanResult": {
+        "kind": "type"
+      },
+      "JsonWebKeyData": {
         "kind": "type"
       },
       "KDTreeNode": {
@@ -5190,6 +5250,9 @@
       "MannWhitneyResult": {
         "kind": "type"
       },
+      "MantissaExponentResult": {
+        "kind": "type"
+      },
       "MappableMatrix": {
         "kind": "type"
       },
@@ -5248,6 +5311,9 @@
         "kind": "type"
       },
       "MinimizeScalarResult": {
+        "kind": "type"
+      },
+      "MixedRadixBase": {
         "kind": "type"
       },
       "ModeCallable": {
@@ -5317,6 +5383,15 @@
         "kind": "type"
       },
       "NormalizationType": {
+        "kind": "type"
+      },
+      "NumberDomainDescriptor": {
+        "kind": "type"
+      },
+      "NumberDomainName": {
+        "kind": "type"
+      },
+      "NumberFieldSpec": {
         "kind": "type"
       },
       "NumberTypedArray": {
@@ -5391,6 +5466,9 @@
       "ParserScopeInstance": {
         "kind": "type"
       },
+      "PeriodicContinuedFraction": {
+        "kind": "type"
+      },
       "PermutationOptions": {
         "kind": "type"
       },
@@ -5428,6 +5506,9 @@
         "kind": "type"
       },
       "Preconditioner": {
+        "kind": "type"
+      },
+      "PrivateKeyObject": {
         "kind": "type"
       },
       "ProcrustesResult": {
@@ -5491,6 +5572,9 @@
         "kind": "type"
       },
       "PublicExp": {
+        "kind": "type"
+      },
+      "PublicKeyObject": {
         "kind": "type"
       },
       "PublicLog": {
@@ -5559,6 +5643,15 @@
       "QuadResult": {
         "kind": "type"
       },
+      "RandomPrimeOptions": {
+        "kind": "type"
+      },
+      "RatResult": {
+        "kind": "type"
+      },
+      "RationalCoeff": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -5571,7 +5664,13 @@
       "RationalNullspaceResult": {
         "kind": "type"
       },
+      "Rationals": {
+        "kind": "object"
+      },
       "RayHit": {
+        "kind": "type"
+      },
+      "RealDigitsResult": {
         "kind": "type"
       },
       "RegularizedRegressionResult": {
@@ -5668,6 +5767,9 @@
         "kind": "type"
       },
       "ShapiroWilkResult": {
+        "kind": "type"
+      },
+      "ShiftRegisterSpec": {
         "kind": "type"
       },
       "SimplifyOptions": {
@@ -5865,6 +5967,27 @@
       "airyBi": {
         "kind": "function"
       },
+      "algebraicIntegerQ": {
+        "kind": "function"
+      },
+      "algebraicNumber": {
+        "kind": "function"
+      },
+      "algebraicNumberDenominator": {
+        "kind": "function"
+      },
+      "algebraicNumberNorm": {
+        "kind": "function"
+      },
+      "algebraicNumberPolynomial": {
+        "kind": "function"
+      },
+      "algebraicNumberTrace": {
+        "kind": "function"
+      },
+      "algebraicUnitQ": {
+        "kind": "function"
+      },
       "alphaShape": {
         "kind": "function"
       },
@@ -5953,6 +6076,12 @@
         "kind": "function"
       },
       "barycentricCoordinates": {
+        "kind": "function"
+      },
+      "baseDecode": {
+        "kind": "function"
+      },
+      "baseEncode": {
         "kind": "function"
       },
       "bellNumbers": {
@@ -6060,10 +6189,25 @@
       "bitAnd": {
         "kind": "function"
       },
+      "bitClear": {
+        "kind": "function"
+      },
+      "bitFlip": {
+        "kind": "function"
+      },
+      "bitGet": {
+        "kind": "function"
+      },
+      "bitLength": {
+        "kind": "function"
+      },
       "bitNot": {
         "kind": "function"
       },
       "bitOr": {
+        "kind": "function"
+      },
+      "bitSet": {
         "kind": "function"
       },
       "bitXor": {
@@ -6109,6 +6253,9 @@
         "kind": "function"
       },
       "buttord": {
+        "kind": "function"
+      },
+      "byteArray": {
         "kind": "function"
       },
       "cancel": {
@@ -6165,6 +6312,9 @@
       "ceil": {
         "kind": "function"
       },
+      "cellularAutomaton": {
+        "kind": "function"
+      },
       "centeredInterval": {
         "kind": "function"
       },
@@ -6175,6 +6325,9 @@
         "kind": "function"
       },
       "chain": {
+        "kind": "function"
+      },
+      "characterCounts": {
         "kind": "function"
       },
       "characteristicPolynomial": {
@@ -6351,6 +6504,9 @@
       "complexSin": {
         "kind": "function"
       },
+      "compositeQ": {
+        "kind": "function"
+      },
       "composition": {
         "kind": "function"
       },
@@ -6400,6 +6556,9 @@
         "kind": "function"
       },
       "coordinateTransform": {
+        "kind": "function"
+      },
+      "coprimeQ": {
         "kind": "function"
       },
       "corr": {
@@ -6663,6 +6822,9 @@
       "crossoverSubtrees": {
         "kind": "function"
       },
+      "cryptographicEllipticCurveNames": {
+        "kind": "object"
+      },
       "csAmd": {
         "kind": "function"
       },
@@ -6756,6 +6918,9 @@
       "deconvolve": {
         "kind": "function"
       },
+      "decrypt": {
+        "kind": "function"
+      },
       "deepEqual": {
         "kind": "function"
       },
@@ -6819,10 +6984,16 @@
       "digamma": {
         "kind": "function"
       },
+      "digitCount": {
+        "kind": "function"
+      },
       "digitSum": {
         "kind": "function"
       },
       "digitalRoot": {
+        "kind": "function"
+      },
+      "digitalSignature": {
         "kind": "function"
       },
       "digits": {
@@ -6831,7 +7002,13 @@
       "directionalDerivative": {
         "kind": "function"
       },
+      "dirichletCharacter": {
+        "kind": "function"
+      },
       "dirichletEta": {
+        "kind": "function"
+      },
+      "dirichletL": {
         "kind": "function"
       },
       "dirichletPdf": {
@@ -6882,7 +7059,13 @@
       "divideScalar": {
         "kind": "function"
       },
+      "divisible": {
+        "kind": "function"
+      },
       "divisorSigma": {
+        "kind": "function"
+      },
+      "divisorSum": {
         "kind": "function"
       },
       "divisors": {
@@ -6993,6 +7176,9 @@
       "enableGpu": {
         "kind": "function"
       },
+      "encrypt": {
+        "kind": "function"
+      },
       "energyDistance": {
         "kind": "function"
       },
@@ -7048,6 +7234,9 @@
         "kind": "function"
       },
       "evaluateScalar": {
+        "kind": "function"
+      },
+      "evenQ": {
         "kind": "function"
       },
       "eventDetection": {
@@ -7111,6 +7300,9 @@
         "kind": "function"
       },
       "factor": {
+        "kind": "function"
+      },
+      "factorIntegerPower": {
         "kind": "function"
       },
       "factorial": {
@@ -7251,6 +7443,18 @@
       "frobeniusNumber": {
         "kind": "function"
       },
+      "fromCharacterCode": {
+        "kind": "function"
+      },
+      "fromContinuedFraction": {
+        "kind": "function"
+      },
+      "fromDigits": {
+        "kind": "function"
+      },
+      "fromRomanNumeral": {
+        "kind": "function"
+      },
       "frontToJson": {
         "kind": "function"
       },
@@ -7347,10 +7551,16 @@
       "gcd": {
         "kind": "function"
       },
+      "gcdExtended": {
+        "kind": "function"
+      },
       "gegenbauerC": {
         "kind": "function"
       },
       "generalizedEig": {
+        "kind": "function"
+      },
+      "generateAsymmetricKeyPair": {
         "kind": "function"
       },
       "geometricDiscrepancy": {
@@ -7632,10 +7842,22 @@
       "integerDigits": {
         "kind": "function"
       },
+      "integerExponent": {
+        "kind": "function"
+      },
+      "integerLength": {
+        "kind": "function"
+      },
+      "integerName": {
+        "kind": "function"
+      },
       "integerNthRoot": {
         "kind": "function"
       },
       "integerPartitionsGen": {
+        "kind": "function"
+      },
+      "integerReverse": {
         "kind": "function"
       },
       "integerSqrt": {
@@ -7710,6 +7932,9 @@
       "isAccessorNode": {
         "kind": "function"
       },
+      "isAlgebraicNumber": {
+        "kind": "function"
+      },
       "isArray": {
         "kind": "function"
       },
@@ -7762,6 +7987,9 @@
         "kind": "function"
       },
       "isDenseMatrix": {
+        "kind": "function"
+      },
+      "isElementOf": {
         "kind": "function"
       },
       "isFinite": {
@@ -7858,6 +8086,9 @@
         "kind": "function"
       },
       "isPrimePower": {
+        "kind": "function"
+      },
+      "isPrimitiveRoot": {
         "kind": "function"
       },
       "isRange": {
@@ -8229,6 +8460,9 @@
       "mannWhitneyTest": {
         "kind": "function"
       },
+      "mantissaExponent": {
+        "kind": "function"
+      },
       "map": {
         "kind": "function"
       },
@@ -8370,6 +8604,12 @@
       "medianSelect": {
         "kind": "function"
       },
+      "mersennePrimeExponent": {
+        "kind": "function"
+      },
+      "mersennePrimeExponentQ": {
+        "kind": "function"
+      },
       "mertens": {
         "kind": "function"
       },
@@ -8416,6 +8656,9 @@
         "kind": "function"
       },
       "minres": {
+        "kind": "function"
+      },
+      "mixedRadix": {
         "kind": "function"
       },
       "mod": {
@@ -8616,6 +8859,42 @@
       "number": {
         "kind": "function"
       },
+      "numberCompose": {
+        "kind": "function"
+      },
+      "numberDecompose": {
+        "kind": "function"
+      },
+      "numberDigit": {
+        "kind": "function"
+      },
+      "numberExpand": {
+        "kind": "function"
+      },
+      "numberFieldClassNumber": {
+        "kind": "function"
+      },
+      "numberFieldDiscriminant": {
+        "kind": "function"
+      },
+      "numberFieldFundamentalUnits": {
+        "kind": "function"
+      },
+      "numberFieldIntegralBasis": {
+        "kind": "function"
+      },
+      "numberFieldNormRepresentatives": {
+        "kind": "function"
+      },
+      "numberFieldRegulator": {
+        "kind": "function"
+      },
+      "numberFieldRootsOfUnity": {
+        "kind": "function"
+      },
+      "numberFieldSignature": {
+        "kind": "function"
+      },
       "numeratorDenominator": {
         "kind": "function"
       },
@@ -8632,6 +8911,9 @@
         "kind": "function"
       },
       "oct": {
+        "kind": "function"
+      },
+      "oddQ": {
         "kind": "function"
       },
       "odeAdaptiveStep": {
@@ -8793,6 +9075,9 @@
       "partitions": {
         "kind": "function"
       },
+      "partitionsQ": {
+        "kind": "function"
+      },
       "parzenWindow": {
         "kind": "function"
       },
@@ -8815,6 +9100,9 @@
         "kind": "function"
       },
       "pellSolve": {
+        "kind": "function"
+      },
+      "perfectNumber": {
         "kind": "function"
       },
       "periodogram": {
@@ -8901,6 +9189,9 @@
       "polygonPerimeter": {
         "kind": "function"
       },
+      "polygonalNumber": {
+        "kind": "function"
+      },
       "polylog": {
         "kind": "function"
       },
@@ -8952,6 +9243,9 @@
       "primePi": {
         "kind": "function"
       },
+      "primes": {
+        "kind": "function"
+      },
       "primitiveRoot": {
         "kind": "function"
       },
@@ -8962,6 +9256,9 @@
         "kind": "function"
       },
       "print": {
+        "kind": "function"
+      },
+      "privateKey": {
         "kind": "function"
       },
       "procrustes": {
@@ -8986,6 +9283,9 @@
         "kind": "object"
       },
       "ptp": {
+        "kind": "function"
+      },
+      "publicKey": {
         "kind": "function"
       },
       "qr": {
@@ -9066,16 +9366,34 @@
       "quickSelect": {
         "kind": "function"
       },
+      "quotientRemainder": {
+        "kind": "function"
+      },
       "qz": {
         "kind": "function"
       },
       "radical": {
         "kind": "function"
       },
+      "ramanujanTau": {
+        "kind": "function"
+      },
+      "ramanujanTauL": {
+        "kind": "function"
+      },
+      "ramanujanTauTheta": {
+        "kind": "function"
+      },
+      "ramanujanTauZ": {
+        "kind": "function"
+      },
       "random": {
         "kind": "function"
       },
       "randomInt": {
+        "kind": "function"
+      },
+      "randomPrime": {
         "kind": "function"
       },
       "randomizeTree": {
@@ -9093,10 +9411,19 @@
       "rankdata": {
         "kind": "function"
       },
+      "rat": {
+        "kind": "function"
+      },
+      "rationalApproximation": {
+        "kind": "function"
+      },
       "rationalNullspace": {
         "kind": "function"
       },
       "rationalize": {
+        "kind": "function"
+      },
+      "rats": {
         "kind": "function"
       },
       "rayPlaneIntersect": {
@@ -9112,6 +9439,9 @@
         "kind": "function"
       },
       "re": {
+        "kind": "function"
+      },
+      "realDigits": {
         "kind": "function"
       },
       "realExponent": {
@@ -9130,6 +9460,9 @@
         "kind": "object"
       },
       "reflectVector": {
+        "kind": "function"
+      },
+      "rem": {
         "kind": "function"
       },
       "remez": {
@@ -9180,6 +9513,9 @@
       "ridge": {
         "kind": "function"
       },
+      "riemannR": {
+        "kind": "function"
+      },
       "riemannSiegelZ": {
         "kind": "function"
       },
@@ -9192,10 +9528,16 @@
       "risingFactorial": {
         "kind": "function"
       },
+      "romanNumeral": {
+        "kind": "function"
+      },
       "romberg": {
         "kind": "function"
       },
       "root": {
+        "kind": "function"
+      },
+      "rootOfUnityQ": {
         "kind": "function"
       },
       "rootsChebyshevT": {
@@ -9241,6 +9583,9 @@
         "kind": "function"
       },
       "rowReduce": {
+        "kind": "function"
+      },
+      "rudinShapiro": {
         "kind": "function"
       },
       "runScalarSearch": {
@@ -9364,6 +9709,9 @@
         "kind": "function"
       },
       "shapiroWilkTest": {
+        "kind": "function"
+      },
+      "shiftRegisterSequence": {
         "kind": "function"
       },
       "shortestPath": {
@@ -9591,6 +9939,9 @@
       "squareWave": {
         "kind": "function"
       },
+      "squaresR": {
+        "kind": "function"
+      },
       "squeeze": {
         "kind": "function"
       },
@@ -9756,10 +10107,16 @@
       "thomsonCrossSection": {
         "kind": "object"
       },
+      "thueMorse": {
+        "kind": "function"
+      },
       "to": {
         "kind": "function"
       },
       "toBest": {
+        "kind": "function"
+      },
+      "toCharacterCode": {
         "kind": "function"
       },
       "toDegrees": {
@@ -9991,6 +10348,9 @@
         "kind": "function"
       },
       "vec3Sub": {
+        "kind": "function"
+      },
+      "verifyDigitalSignature": {
         "kind": "function"
       },
       "vonMangoldt": {
