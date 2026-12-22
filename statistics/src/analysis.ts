@@ -97,6 +97,12 @@ export {
   argsortF64JS,
   cmpNanLast,
 } from './api-bindings/acceleration.js';
+export * from './descriptive-measures/descriptive-p2-moments.js';
+export * from './correlation-measures/descriptive-p2-association.js';
+export * from './distribution-functions/descriptive-p2-distributions.js';
+export * from './statistical-models/descriptive-p2-smoothing.js';
+export * from './statistical-models/descriptive-p2-wolfram-utils.js';
+export * from './statistical-models/descriptive-p2-descriptors.js';
 export {
   mean,
   variance,
