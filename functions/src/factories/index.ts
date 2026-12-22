@@ -384,7 +384,7 @@ import {
   createStdTransform,
   createQuantileSeqTransform,
   createEigs,
-  createSchur,
+  createSchurForCompat,
   createZeta,
   createLgamma,
   notSquareError,
@@ -527,7 +527,7 @@ import {
   createSetIsSubset,
   createSetMultiplicity,
   createSetPowerset,
-  createQr,
+  createQrForCompat,
   createLup,
   createSetSymDifference,
   createCompatProd,
@@ -1330,10 +1330,10 @@ const createSelectedEigs: typeof createEigs = /* #__PURE__ */ factory(
   (deps: Record<string, unknown>) => createEigs(deps)
 );
 
-const createSelectedSchur: typeof createSchur = /* #__PURE__ */ factory(
+const createSelectedSchur: typeof createSchurForCompat = /* #__PURE__ */ factory(
   'schur',
-  [...createSchur.dependencies, 'identity', 'norm', 'subtract'],
-  (deps: Record<string, unknown>) => createSchur(deps)
+  [...createSchurForCompat.dependencies, 'identity', 'norm', 'subtract'],
+  (deps: Record<string, unknown>) => createSchurForCompat(deps)
 );
 
 const createSelectedZeta: typeof createZeta = /* #__PURE__ */ factory(
@@ -1661,7 +1661,7 @@ function compatFactoryExports(): {
   createRow: typeof createRow;
   createFibonacciHeapClass: typeof createFibonacciHeapClass;
   createSpaClass: typeof createSpaClass;
-  createQr: typeof createQr;
+  createQr: typeof createQrForCompat;
   createLup: typeof createLup;
   createMax: typeof createMax;
   createMin: typeof createMin;
@@ -2006,7 +2006,7 @@ function compatFactoryExports(): {
     createRow,
     createFibonacciHeapClass,
     createSpaClass,
-    createQr,
+    createQr: createQrForCompat,
     createLup,
     createMax,
     createMin,

@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import type { SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
 import { cg, bicgstab } from '../../numeric/matrix-numerics/krylov.js';
@@ -43,7 +44,7 @@ export function solveFEMLinearSystem(
 ): number[] {
   const n = A.rows;
   if (n !== A.cols) {
-    throw new Error(`solveFEMLinearSystem: matrix must be square (got ${A.rows}x${A.cols})`);
+    throw notSquareError(`solveFEMLinearSystem: matrix must be square (got ${A.rows}x${A.cols})`);
   }
   if (b.length !== n) {
     throw new Error(`solveFEMLinearSystem: RHS length ${b.length} does not match matrix size ${n}`);

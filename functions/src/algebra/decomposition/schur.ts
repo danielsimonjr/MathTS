@@ -44,10 +44,8 @@ interface Dependencies {
 const name = 'schur';
 const dependencies = ['typed', 'matrix', 'qr', 'multiply'];
 
-export const createSchur = /* #__PURE__ */ factory(
-  name,
-  dependencies,
-  ({ typed, matrix, qr, multiply }: Dependencies) => {
+function makeSchurFactory(forCompat: boolean) {
+  return factory(name, dependencies, ({ typed, matrix, qr, multiply }: Dependencies) => {
     /**
      *
      * Performs a real Schur decomposition of the real matrix A = UTU' where U is orthogonal
@@ -80,43 +78,50 @@ export const createSchur = /* #__PURE__ */ factory(
      * @param {Array | Matrix} A  Real square matrix A
      * @return {{U: Array | Matrix, T: Array | Matrix}} Object containing both matrix U and T of the Schur Decomposition A=UTU'
      */
-    return typed(name, {
-      Array: function (X: unknown[][]): SchurArrayResult {
-        const r = _schur(X);
-        return {
-          U: r.U.valueOf() as unknown[][],
-          T: r.T.valueOf() as unknown[][],
-        };
-      },
-
-      Matrix: function (X: Matrix): SchurResult {
-        return _schur(X.valueOf() as unknown[][]);
-      },
-
-      'Array, string': function (X: unknown[][], mode: string): SchurArrayResult {
-        if (mode === 'real') {
-          const r = _schur(X);
-          return {
-            U: r.U.valueOf() as unknown[][],
-            T: r.T.valueOf() as unknown[][],
-          };
-        }
-        if (mode === 'complex') {
-          const r = _schurComplex(X);
-          return {
-            U: r.U.valueOf() as unknown[][],
-            T: r.T.valueOf() as unknown[][],
-          };
-        }
-        throw new TypeError(`schur: mode must be 'real' or 'complex' (got "${mode}")`);
-      },
-
-      'Matrix, string': function (X: Matrix, mode: string): SchurResult {
-        if (mode === 'real') return _schur(X.valueOf() as unknown[][]);
-        if (mode === 'complex') return _schurComplex(X.valueOf() as unknown[][]);
-        throw new TypeError(`schur: mode must be 'real' or 'complex' (got "${mode}")`);
-      },
-    });
+    const arraySchurSig = function (X: unknown[][]): SchurArrayResult {
+      const r = _schur(X);
+      return {
+        U: r.U.valueOf() as unknown[][],
+        T: r.T.valueOf() as unknown[][],
+      };
+    };
+    const matrixSchurSig = function (X: Matrix): SchurResult {
+      return _schur(X.valueOf() as unknown[][]);
+    };
+    return typed(
+      name,
+      forCompat
+        ? {
+            Array: arraySchurSig,
+            Matrix: matrixSchurSig,
+          }
+        : {
+            Array: arraySchurSig,
+            Matrix: matrixSchurSig,
+            'Array, string': function (X: unknown[][], mode: string): SchurArrayResult {
+              if (mode === 'real') {
+                const r = _schur(X);
+                return {
+                  U: r.U.valueOf() as unknown[][],
+                  T: r.T.valueOf() as unknown[][],
+                };
+              }
+              if (mode === 'complex') {
+                const r = _schurComplex(X);
+                return {
+                  U: r.U.valueOf() as unknown[][],
+                  T: r.T.valueOf() as unknown[][],
+                };
+              }
+              throw new TypeError(`schur: mode must be 'real' or 'complex' (got "${mode}")`);
+            },
+            'Matrix, string': function (X: Matrix, mode: string): SchurResult {
+              if (mode === 'real') return _schur(X.valueOf() as unknown[][]);
+              if (mode === 'complex') return _schurComplex(X.valueOf() as unknown[][]);
+              throw new TypeError(`schur: mode must be 'real' or 'complex' (got "${mode}")`);
+            },
+          }
+    );
 
     /**
      * Compute the complex Schur decomposition of a real square matrix:
@@ -184,5 +189,11 @@ export const createSchur = /* #__PURE__ */ factory(
         },
       };
     }
-  }
-);
+  });
+}
+
+/** Native Schur decomposition factory including real/complex mode overloads. */
+export const createSchur = /* #__PURE__ */ makeSchurFactory(false);
+
+/** Compat-facing Schur decomposition factory matching mathjs 15.3.0 signatures. */
+export const createSchurForCompat = /* #__PURE__ */ makeSchurFactory(true);

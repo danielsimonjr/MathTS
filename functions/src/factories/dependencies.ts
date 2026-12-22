@@ -175,6 +175,7 @@ export {
   createInv,
   createInvForCompat,
   createQr,
+  createQrForCompat,
   createReshape,
   createSize,
   createTranspose,
@@ -484,7 +485,7 @@ export { createRationalize, createRuleEngineRationalize } from '../algebra/symbo
 export { createSetUnion } from '../set/setUnion.js';
 export { createSymbolicEqual } from '../algebra/symbolic/symbolicEqual.js';
 export { createRotationMatrix } from '../matrix-functions/builders/rotationMatrix.js';
-export { createSchur } from '../algebra/decomposition/schur.js';
+export { createSchur, createSchurForCompat } from '../algebra/decomposition/schur.js';
 export { createRotate } from '../matrix-functions/shape/rotate.js';
 export { createSylvester } from '../algebra/matrix-equations/sylvester.js';
 export { createLyap } from '../algebra/matrix-equations/lyap.js';

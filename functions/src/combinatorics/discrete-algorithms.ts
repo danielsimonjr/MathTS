@@ -6,6 +6,8 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+
 // =============================================================================
 // 1. ClusteringTree (Row 10 — Wolfram ClusteringTree / SciPy linkage)
 // =============================================================================
@@ -596,7 +598,7 @@ export function findShortestTour(
     for (let i = 0; i < n; i++) {
       const row = input[i];
       if (!Array.isArray(row) || row.length !== n) {
-        throw new RangeError('findShortestTour: distance matrix must be square');
+        throw notSquareError('findShortestTour: distance matrix must be square');
       }
       const clean = new Array<number>(n);
       for (let j = 0; j < n; j++) {

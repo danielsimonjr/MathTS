@@ -1,6 +1,7 @@
 import { type UnitInstance } from '@danielsimonjr/mathts-core';
 import {
   DimensionError,
+  notSquareError,
   NumericError,
   type Matrix as FactoryMatrix,
 } from '@danielsimonjr/mathts-core/internal';
@@ -390,7 +391,7 @@ function solveWithOpts(
 
   if (opts.RECT || m !== n) {
     if (!opts.RECT && m !== n) {
-      throw new RangeError(`linsolve: matrix must be square (got ${m} x ${n})`);
+      throw notSquareError(`linsolve: matrix must be square (got ${m} x ${n})`);
     }
     const solvedCols = cols.map((col) => lstsq(A, col));
     if (!return2D) return solvedCols[0];

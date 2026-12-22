@@ -4971,6 +4971,9 @@
       "createQr": {
         "kind": "function"
       },
+      "createQrForCompat": {
+        "kind": "function"
+      },
       "createReshape": {
         "kind": "function"
       },
