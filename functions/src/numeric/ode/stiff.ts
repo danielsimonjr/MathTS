@@ -127,17 +127,26 @@ function _jacobianAt(
 ): number[][] {
   const n = y.length;
   if (options.jac) {
-    const J = options.jac(t, y);
-    const ok =
-      Array.isArray(J) &&
-      J.length === n &&
-      J.every((row) => Array.isArray(row) && row.length === n);
-    if (!ok) {
-      throw new Error(
-        `The "jac" option must return an ${n}×${n} matrix (n = state dimension); got a mismatched shape`
-      );
+    const rawJac =
+      typeof options.jac === 'function'
+        ? options.jac(t, y)
+        : Array.isArray(options.jac)
+          ? options.jac
+          : typeof options.jac.jacobian === 'function'
+            ? options.jac.jacobian(t, y)
+            : options.jac.jacobian;
+    if (rawJac !== undefined) {
+      const ok =
+        Array.isArray(rawJac) &&
+        rawJac.length === n &&
+        rawJac.every((row) => Array.isArray(row) && row.length === n);
+      if (!ok) {
+        throw new Error(
+          `The "jac" option must return an ${n}×${n} matrix (n = state dimension); got a mismatched shape`
+        );
+      }
+      return rawJac;
     }
-    return J;
   }
   return _fdJacobian(f, t, y, f0);
 }

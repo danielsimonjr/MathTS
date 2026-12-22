@@ -321,3 +321,5 @@ export type {
   MeshResult,
   SpaceResult,
 } from './elementwise-and-fitting/mesh-space.js';
+
+export * from './ode-1634/index.js';
