@@ -9,7 +9,7 @@
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 425984,
+    "matrix/dist/index.js": 434176,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
     "matrix/dist/internal.js": 606208,
     "matrix/package.json": 2816,
