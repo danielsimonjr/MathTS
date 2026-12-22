@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1884 exports).
+> `@danielsimonjr/mathts-functions` (1912 exports).
 
 ### Functions by category
 
@@ -1269,7 +1269,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (31):
+**Matrix Construction & Manipulation** (32):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
@@ -1291,6 +1291,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
 `ones` (factories)
+`order` (typed)
 `partitionSelect` (factories)
 `range` (factories)
 `reshape` (factories)
@@ -1889,7 +1890,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (564):
+**Other exports (uncategorized)** (591):
 `acosd` (typed)
 `acotd` (typed)
 `AcousticPDEComponent` (pde)
@@ -1905,6 +1906,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `AnalyticGeometry` (pde)
 `applyBoundaryCondition` (pde)
 `arange` (typed)
+`argpartition` (typed)
+`argsort` (typed)
 `array` (typed)
 `asarray` (typed)
 `asarrayChkfinite` (typed)
@@ -2038,6 +2041,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createXgcd` (factories)
 `cscd` (typed)
 `csgdel` (pde)
+`csort` (typed)
 `cyl2xyz` (typed)
 `dctn` (signal)
 `ddensd` (numeric)
@@ -2182,6 +2186,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `inexactNumberQ` (typed)
 `initmesh` (pde)
 `interpolateSolution` (pde)
+`intersect1d` (typed)
+`intersectSet` (typed)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
@@ -2213,6 +2219,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isFunctionAssignmentNode` (support)
 `isFunctionNode` (support)
 `isHelp` (support)
+`isin` (typed)
 `isIndex` (support)
 `isIndexNode` (support)
 `isInterval` (numeric)
@@ -2221,6 +2228,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isMap` (support)
 `isMatrix` (support)
 `ismaxphase` (signal)
+`ismember` (typed)
+`ismembertol` (typed)
 `isminphase` (signal)
 `isNode` (support)
 `isNull` (support)
@@ -2236,6 +2245,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isRegExp` (support)
 `isRelationalNode` (support)
 `isResultSet` (support)
+`issorted` (typed)
+`issortedrows` (typed)
 `issparse` (numeric)
 `isSparseMatrix` (support)
 `isspmatrix` (numeric)
@@ -2253,6 +2264,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `LaplacianFilter` (signal)
 `latc2tf` (signal)
 `latcfilt` (signal)
+`lexsort` (typed)
 `lgmres` (numeric)
 `linspace` (typed)
 `lobpcg` (numeric)
@@ -2322,6 +2334,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`partition` (typed)
 `pcg` (numeric)
 `pdeInterpolant` (pde)
 `pdepe` (pde)
@@ -2352,16 +2365,21 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `repelem` (typed)
 `repmat` (typed)
 `residuez` (signal)
+`reverse` (typed)
 `rfft2` (signal)
 `rfftn` (signal)
 `rkfixed` (numeric)
 `rotateTensor` (geometry)
+`rsort` (typed)
 `scaleFilterSections` (signal)
+`searchsorted` (typed)
 `secd` (typed)
 `setAccuracy` (typed)
+`setdiff` (typed)
 `setInitialConditions` (pde)
 `setPrecision` (typed)
 `setupRadiation` (pde)
+`setxor` (typed)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
@@ -2370,6 +2388,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `solveIvp` (numeric)
 `solvepde` (pde)
 `solvepdeeig` (pde)
+`sortArray` (typed)
+`sortrows` (typed)
 `sos2ss` (signal)
 `sos2zp` (signal)
 `sosfiltfilt` (signal)
@@ -2425,6 +2445,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `tolil` (numeric)
 `TotalVariationFilter` (signal)
 `tri` (typed)
+`union` (typed)
+`union1d` (typed)
+`unique` (typed)
+`uniqueAll` (typed)
+`uniqueCounts` (typed)
+`uniqueInverse` (typed)
+`uniquetol` (typed)
+`uniqueValues` (typed)
 `unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)

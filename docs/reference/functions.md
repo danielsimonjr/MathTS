@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1884** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1912** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1884 exports).
+> `@danielsimonjr/mathts-functions` (1912 exports).
 
 ### Functions by category
 
@@ -4010,7 +4010,7 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (31):
+**Matrix Construction & Manipulation** (32):
 `apply` (factories)
 `column` (factories)
 `concat` (factories)
@@ -4032,6 +4032,7 @@ await terminatePool();
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
 `ones` (factories)
+`order` (typed)
 `partitionSelect` (factories)
 `range` (factories)
 `reshape` (factories)
@@ -4630,7 +4631,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (564):
+**Other exports (uncategorized)** (591):
 `acosd` (typed)
 `acotd` (typed)
 `AcousticPDEComponent` (pde)
@@ -4646,6 +4647,8 @@ await terminatePool();
 `AnalyticGeometry` (pde)
 `applyBoundaryCondition` (pde)
 `arange` (typed)
+`argpartition` (typed)
+`argsort` (typed)
 `array` (typed)
 `asarray` (typed)
 `asarrayChkfinite` (typed)
@@ -4779,6 +4782,7 @@ await terminatePool();
 `createXgcd` (factories)
 `cscd` (typed)
 `csgdel` (pde)
+`csort` (typed)
 `cyl2xyz` (typed)
 `dctn` (signal)
 `ddensd` (numeric)
@@ -4923,6 +4927,8 @@ await terminatePool();
 `inexactNumberQ` (typed)
 `initmesh` (pde)
 `interpolateSolution` (pde)
+`intersect1d` (typed)
+`intersectSet` (typed)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
@@ -4954,6 +4960,7 @@ await terminatePool();
 `isFunctionAssignmentNode` (support)
 `isFunctionNode` (support)
 `isHelp` (support)
+`isin` (typed)
 `isIndex` (support)
 `isIndexNode` (support)
 `isInterval` (numeric)
@@ -4962,6 +4969,8 @@ await terminatePool();
 `isMap` (support)
 `isMatrix` (support)
 `ismaxphase` (signal)
+`ismember` (typed)
+`ismembertol` (typed)
 `isminphase` (signal)
 `isNode` (support)
 `isNull` (support)
@@ -4977,6 +4986,8 @@ await terminatePool();
 `isRegExp` (support)
 `isRelationalNode` (support)
 `isResultSet` (support)
+`issorted` (typed)
+`issortedrows` (typed)
 `issparse` (numeric)
 `isSparseMatrix` (support)
 `isspmatrix` (numeric)
@@ -4994,6 +5005,7 @@ await terminatePool();
 `LaplacianFilter` (signal)
 `latc2tf` (signal)
 `latcfilt` (signal)
+`lexsort` (typed)
 `lgmres` (numeric)
 `linspace` (typed)
 `lobpcg` (numeric)
@@ -5063,6 +5075,7 @@ await terminatePool();
 `onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`partition` (typed)
 `pcg` (numeric)
 `pdeInterpolant` (pde)
 `pdepe` (pde)
@@ -5093,16 +5106,21 @@ await terminatePool();
 `repelem` (typed)
 `repmat` (typed)
 `residuez` (signal)
+`reverse` (typed)
 `rfft2` (signal)
 `rfftn` (signal)
 `rkfixed` (numeric)
 `rotateTensor` (geometry)
+`rsort` (typed)
 `scaleFilterSections` (signal)
+`searchsorted` (typed)
 `secd` (typed)
 `setAccuracy` (typed)
+`setdiff` (typed)
 `setInitialConditions` (pde)
 `setPrecision` (typed)
 `setupRadiation` (pde)
+`setxor` (typed)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
@@ -5111,6 +5129,8 @@ await terminatePool();
 `solveIvp` (numeric)
 `solvepde` (pde)
 `solvepdeeig` (pde)
+`sortArray` (typed)
+`sortrows` (typed)
 `sos2ss` (signal)
 `sos2zp` (signal)
 `sosfiltfilt` (signal)
@@ -5166,6 +5186,14 @@ await terminatePool();
 `tolil` (numeric)
 `TotalVariationFilter` (signal)
 `tri` (typed)
+`union` (typed)
+`union1d` (typed)
+`unique` (typed)
+`uniqueAll` (typed)
+`uniqueCounts` (typed)
+`uniqueInverse` (typed)
+`uniquetol` (typed)
+`uniqueValues` (typed)
 `unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)

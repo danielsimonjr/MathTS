@@ -5331,6 +5331,24 @@
       "ArrayCreationInput": {
         "kind": "type"
       },
+      "ArrayPartitionOptions": {
+        "kind": "type"
+      },
+      "ArraySearchSortedOptions": {
+        "kind": "type"
+      },
+      "ArraySearchSortedSide": {
+        "kind": "type"
+      },
+      "ArraySortDirection": {
+        "kind": "type"
+      },
+      "ArraySortKind": {
+        "kind": "type"
+      },
+      "ArraySortOptions": {
+        "kind": "type"
+      },
       "AsecCallable": {
         "kind": "type"
       },
@@ -6246,6 +6264,12 @@
       "InterpolatablePDEResult": {
         "kind": "type"
       },
+      "Intersect1dOptions": {
+        "kind": "type"
+      },
+      "Intersect1dResult": {
+        "kind": "type"
+      },
       "Interval": {
         "kind": "function"
       },
@@ -6259,6 +6283,30 @@
         "kind": "type"
       },
       "IsSptriangularResult": {
+        "kind": "type"
+      },
+      "IsinOptions": {
+        "kind": "type"
+      },
+      "IsmemberOptions": {
+        "kind": "type"
+      },
+      "IsmemberResult": {
+        "kind": "type"
+      },
+      "IsmembertolOptions": {
+        "kind": "type"
+      },
+      "IsmembertolResult": {
+        "kind": "type"
+      },
+      "IssortedDirection": {
+        "kind": "type"
+      },
+      "IssortedOptions": {
+        "kind": "type"
+      },
+      "IssortedrowsOptions": {
         "kind": "type"
       },
       "IvpSolution": {
@@ -6346,6 +6394,9 @@
         "kind": "type"
       },
       "LatticeFilterResult": {
+        "kind": "type"
+      },
+      "LexsortOptions": {
         "kind": "type"
       },
       "LfilterOptions": {
@@ -6477,10 +6528,22 @@
       "MathNode": {
         "kind": "type"
       },
+      "MathcadIndexOptions": {
+        "kind": "type"
+      },
       "MathcadOdeResult": {
         "kind": "type"
       },
       "MatlabOdeProblem": {
+        "kind": "type"
+      },
+      "MatlabSetBinaryResult": {
+        "kind": "type"
+      },
+      "MatlabSetDiffResult": {
+        "kind": "type"
+      },
+      "MatlabSetOptions": {
         "kind": "type"
       },
       "Matrix": {
@@ -6544,6 +6607,9 @@
         "kind": "type"
       },
       "MinimizeScalarResult": {
+        "kind": "type"
+      },
+      "MissingPlacement": {
         "kind": "type"
       },
       "ModeCallable": {
@@ -7248,6 +7314,9 @@
       "ResidueZResult": {
         "kind": "type"
       },
+      "ReverseOptions": {
+        "kind": "type"
+      },
       "RidgeOptions": {
         "kind": "type"
       },
@@ -7396,6 +7465,21 @@
         "kind": "type"
       },
       "SolveResult": {
+        "kind": "type"
+      },
+      "SortArrayResult": {
+        "kind": "type"
+      },
+      "SortableInput": {
+        "kind": "type"
+      },
+      "SortableOrScalarInput": {
+        "kind": "type"
+      },
+      "SortrowsOptions": {
+        "kind": "type"
+      },
+      "SortrowsResult": {
         "kind": "type"
       },
       "SosConvertOptions": {
@@ -7587,6 +7671,33 @@
       "UncertaintyPropagationResult": {
         "kind": "type"
       },
+      "UniqueAllResult": {
+        "kind": "type"
+      },
+      "UniqueCountsResult": {
+        "kind": "type"
+      },
+      "UniqueInverseResult": {
+        "kind": "type"
+      },
+      "UniqueOccurrence": {
+        "kind": "type"
+      },
+      "UniqueOptions": {
+        "kind": "type"
+      },
+      "UniqueResult": {
+        "kind": "type"
+      },
+      "UniqueSetOrder": {
+        "kind": "type"
+      },
+      "UniquetolOptions": {
+        "kind": "type"
+      },
+      "UniquetolResult": {
+        "kind": "type"
+      },
       "UnitDimensionOptions": {
         "kind": "type"
       },
@@ -7771,6 +7882,12 @@
         "kind": "function"
       },
       "arg": {
+        "kind": "function"
+      },
+      "argpartition": {
+        "kind": "function"
+      },
+      "argsort": {
         "kind": "function"
       },
       "array": {
@@ -8740,6 +8857,9 @@
         "kind": "function"
       },
       "csgdel": {
+        "kind": "function"
+      },
+      "csort": {
         "kind": "function"
       },
       "cspline": {
@@ -10080,10 +10200,16 @@
       "intersect": {
         "kind": "function"
       },
+      "intersect1d": {
+        "kind": "function"
+      },
       "intersectLines2D": {
         "kind": "function"
       },
       "intersectSegments2D": {
+        "kind": "function"
+      },
+      "intersectSet": {
         "kind": "function"
       },
       "interval": {
@@ -10353,16 +10479,31 @@
       "isfir": {
         "kind": "function"
       },
+      "isin": {
+        "kind": "function"
+      },
       "islinphase": {
         "kind": "function"
       },
       "ismaxphase": {
         "kind": "function"
       },
+      "ismember": {
+        "kind": "function"
+      },
+      "ismembertol": {
+        "kind": "function"
+      },
       "isminphase": {
         "kind": "function"
       },
       "isolateRealRoots": {
+        "kind": "function"
+      },
+      "issorted": {
+        "kind": "function"
+      },
+      "issortedrows": {
         "kind": "function"
       },
       "issparse": {
@@ -10573,6 +10714,9 @@
         "kind": "function"
       },
       "leveneTest": {
+        "kind": "function"
+      },
+      "lexsort": {
         "kind": "function"
       },
       "lfilter": {
@@ -11280,6 +11424,9 @@
       "or": {
         "kind": "function"
       },
+      "order": {
+        "kind": "function"
+      },
       "orient2D": {
         "kind": "function"
       },
@@ -11416,6 +11563,9 @@
         "kind": "function"
       },
       "partialDerivative": {
+        "kind": "function"
+      },
+      "partition": {
         "kind": "function"
       },
       "partitionSelect": {
@@ -11856,6 +12006,9 @@
       "resultant": {
         "kind": "function"
       },
+      "reverse": {
+        "kind": "function"
+      },
       "reviver": {
         "kind": "function"
       },
@@ -11946,6 +12099,9 @@
       "rowReduce": {
         "kind": "function"
       },
+      "rsort": {
+        "kind": "function"
+      },
       "runScalarSearch": {
         "kind": "function"
       },
@@ -11992,6 +12148,9 @@
         "kind": "function"
       },
       "searchScalars": {
+        "kind": "function"
+      },
+      "searchsorted": {
         "kind": "function"
       },
       "sec": {
@@ -12075,7 +12234,13 @@
       "setUnion": {
         "kind": "function"
       },
+      "setdiff": {
+        "kind": "function"
+      },
       "setupRadiation": {
+        "kind": "function"
+      },
+      "setxor": {
         "kind": "function"
       },
       "shapiroWilkTest": {
@@ -12250,6 +12415,12 @@
         "kind": "function"
       },
       "sort": {
+        "kind": "function"
+      },
+      "sortArray": {
+        "kind": "function"
+      },
+      "sortrows": {
         "kind": "function"
       },
       "sos2ss": {
@@ -12802,6 +12973,30 @@
         "kind": "function"
       },
       "uniformDist": {
+        "kind": "function"
+      },
+      "union": {
+        "kind": "function"
+      },
+      "union1d": {
+        "kind": "function"
+      },
+      "unique": {
+        "kind": "function"
+      },
+      "uniqueAll": {
+        "kind": "function"
+      },
+      "uniqueCounts": {
+        "kind": "function"
+      },
+      "uniqueInverse": {
+        "kind": "function"
+      },
+      "uniqueValues": {
+        "kind": "function"
+      },
+      "uniquetol": {
         "kind": "function"
       },
       "unit": {
