@@ -288,17 +288,94 @@ export function expand(expr: string): string {
 }
 
 /**
- * Collect like terms with respect to a variable.
+ * Collect like terms with respect to one or more variables (or a symbolic
+ * subexpression such as `'sin(x)'`).
+ *
+ * Keeps non-collected variables and function calls free of the collected
+ * variable as symbolic coefficients.
  *
  * @param expr - Expression string
- * @param variable - Variable to collect terms for
+ * @param variable - Variable name (or array of variable names) to collect terms for
  * @returns Expression with collected terms
  */
-export function collect(expr: string, variable: string): string {
-  const others = variables(expr).filter((name) => name !== variable);
+export function collect(expr: string, variable: string | readonly string[]): string {
+  if (typeof expr !== 'string') {
+    throw new TypeError(`collect expects a string expression, got ${typeof expr}`);
+  }
+  if (Array.isArray(variable)) {
+    if (variable.length === 0) return expr;
+    if (variable.length === 1) return collect(expr, variable[0]);
+    const [first, ...rest] = variable;
+    const allVars = variables(expr);
+    const others = allVars.filter((name) => name !== first);
+    let polynomial: Poly;
+    try {
+      polynomial = polyFromExpression(expr, [first, ...others]);
+    } catch (error) {
+      if (error instanceof RangeError) throw error;
+      return expr;
+    }
+    const groups = new Map<number, Poly>();
+    for (const {
+      powers: [power, ...powers],
+      coeff,
+    } of polynomial) {
+      const group = groups.get(power) ?? [];
+      group.push({ powers, coeff });
+      groups.set(power, group);
+    }
+    const terms = Array.from(groups, ([power, group]) => {
+      const rawText = idealPolyToString(group, others);
+      const text = collect(rawText, rest);
+      const needsParens = power > 0 && (group.length > 1 || /[+-]/.test(text.slice(1)));
+      const coeff = needsParens ? '(' + text + ')' : text;
+      return { exps: [power], coeff };
+    });
+    return renderPolynomial(terms, [first]);
+  }
+  if (typeof variable !== 'string') {
+    throw new TypeError(`collect expects a variable string or string[], got ${typeof variable}`);
+  }
+  const target = variable.trim();
+  if (target.length === 0) return expr;
+
+  // Subexpression target (e.g. collect('a*sin(x) + b*sin(x)', 'sin(x)'))
+  if (!/^[A-Za-z_]\w*$/.test(target)) {
+    let placeholder = '__col0__';
+    while (expr.includes(placeholder)) placeholder += '_';
+    const compactTarget = target.replace(/\s+/g, '');
+    const { text: absText, atoms, placeholder: atomRe } = abstractCalls(expr, true);
+    let targetKey: string | null = null;
+    for (const [k, v] of atoms.entries()) {
+      if (v.replace(/\s+/g, '') === compactTarget) {
+        targetKey = k;
+        break;
+      }
+    }
+    if (targetKey === null) return expr;
+    const collected = collect(absText, targetKey);
+    return collected.replace(atomRe, (name) => atoms.get(name) ?? name);
+  }
+
+  // Abstract function calls that do NOT depend on `target` as opaque coefficient atoms
+  const { text: abstracted, atoms, placeholder } = abstractCalls(expr, true);
+  let useAbstracted = false;
+  if (atoms.size > 0) {
+    let dependsOnTarget = false;
+    for (const src of atoms.values()) {
+      if (variables(src).includes(target)) {
+        dependsOnTarget = true;
+        break;
+      }
+    }
+    if (!dependsOnTarget) useAbstracted = true;
+  }
+
+  const workingExpr = useAbstracted ? abstracted : expr;
+  const others = variables(workingExpr).filter((name) => name !== target);
   let polynomial: Poly;
   try {
-    polynomial = polyFromExpression(expr, [variable, ...others]);
+    polynomial = polyFromExpression(workingExpr, [target, ...others]);
   } catch (error) {
     if (error instanceof RangeError) throw error;
     return expr;
@@ -320,5 +397,8 @@ export function collect(expr: string, variable: string): string {
     const coeff = power && group.length > 1 ? '(' + text + ')' : text;
     return { exps: [power], coeff };
   });
-  return renderPolynomial(terms, [variable]);
+  const rendered = renderPolynomial(terms, [target]);
+  return useAbstracted
+    ? rendered.replace(placeholder, (name) => atoms.get(name) ?? name)
+    : rendered;
 }

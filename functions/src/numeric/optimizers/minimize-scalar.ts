@@ -19,6 +19,9 @@ import {
   wrapUnit,
   type NumericOrUnit,
 } from '@danielsimonjr/mathts-matrix/internal';
+import { bracket } from '../optimize/line-search.js';
+import { golden, goldenBounded } from '../optimize/scalar-roots.js';
+import { assertKnownOptions } from '../optimize/validation.js';
 
 type f64 = number;
 type i32 = number;
@@ -28,6 +31,8 @@ const GOLD = (3 - Math.sqrt(5)) / 2;
 
 /** Machine epsilon (IEEE-754 double). */
 const EPS = 2.220446049250313e-16;
+
+const MINIMIZE_SCALAR_ALLOWED = new Set(['bracket', 'bounds', 'method', 'tol', 'maxIter']);
 
 /**
  * Options for {@link minimizeScalar}.
@@ -40,6 +45,10 @@ export interface MinimizeScalarOptions {
    * lie outside that range.
    */
   bracket?: [NumericOrUnit, NumericOrUnit];
+  /** Alias for `bracket` (SciPy `minimize_scalar(bounds=...)`). */
+  bounds?: [NumericOrUnit, NumericOrUnit];
+  /** Method: `'bounded'` (default Brent on interval), `'brent'`, or `'golden'`. */
+  method?: 'bounded' | 'brent' | 'golden';
   /** Convergence tolerance on the interval width (default 1e-8). */
   tol?: f64;
   /** Maximum iterations (default 100). */
@@ -176,7 +185,13 @@ function minimizeScalarNumeric(
  */
 export function minimizeScalar(
   f: (x: f64) => f64,
-  opts?: { bracket?: [f64, f64]; tol?: f64; maxIter?: i32 }
+  opts?: {
+    bracket?: [f64, f64];
+    bounds?: [f64, f64];
+    method?: 'bounded' | 'brent' | 'golden';
+    tol?: f64;
+    maxIter?: i32;
+  }
 ): MinimizeScalarResult;
 export function minimizeScalar(
   f: (x: f64) => f64,
@@ -186,7 +201,12 @@ export function minimizeScalar(
 ): MinimizeScalarResult;
 export function minimizeScalar(
   f: (x: UnitInstance) => NumericOrUnit,
-  opts: { bracket: [UnitInstance, UnitInstance]; tol?: f64; maxIter?: i32 }
+  opts: {
+    bracket: [UnitInstance, UnitInstance];
+    method?: 'bounded' | 'brent' | 'golden';
+    tol?: f64;
+    maxIter?: i32;
+  }
 ): UnitMinimizeScalarResult;
 export function minimizeScalar(
   f: (x: UnitInstance) => NumericOrUnit,
@@ -196,7 +216,13 @@ export function minimizeScalar(
 ): UnitMinimizeScalarResult;
 export function minimizeScalar(
   f: (x: f64) => UnitInstance,
-  opts?: { bracket?: [f64, f64]; tol?: f64; maxIter?: i32 }
+  opts?: {
+    bracket?: [f64, f64];
+    bounds?: [f64, f64];
+    method?: 'bounded' | 'brent' | 'golden';
+    tol?: f64;
+    maxIter?: i32;
+  }
 ): UnitMinimizeScalarResult;
 export function minimizeScalar(
   f: (x: f64) => UnitInstance,
@@ -235,11 +261,13 @@ export function minimizeScalar(
     resolvedOpts = opts;
   } else if (typeof optsOrA === 'object' && optsOrA !== null && !Array.isArray(optsOrA)) {
     resolvedOpts = optsOrA;
-    if (resolvedOpts.bracket !== undefined) {
-      if (!Array.isArray(resolvedOpts.bracket) || resolvedOpts.bracket.length !== 2) {
+    assertKnownOptions('minimizeScalar', resolvedOpts, MINIMIZE_SCALAR_ALLOWED);
+    const interval = resolvedOpts.bracket ?? resolvedOpts.bounds;
+    if (interval !== undefined) {
+      if (!Array.isArray(interval) || interval.length !== 2) {
         throw new RangeError('minimizeScalar: bracket must be a 2-element [a, b] pair');
       }
-      [aRaw, bRaw] = resolvedOpts.bracket;
+      [aRaw, bRaw] = interval;
     } else {
       aRaw = -10;
       bRaw = 10;
@@ -250,6 +278,19 @@ export function minimizeScalar(
     );
   }
 
+  if (resolvedOpts) {
+    assertKnownOptions('minimizeScalar', resolvedOpts, MINIMIZE_SCALAR_ALLOWED);
+  }
+  const method = resolvedOpts?.method ?? 'bounded';
+  if (method !== 'bounded' && method !== 'brent' && method !== 'golden') {
+    throw new TypeError(`minimizeScalar: unknown method "${String(method)}"`);
+  }
+  const hasExplicitInterval =
+    typeof optsOrA === 'number' ||
+    isUnitValue(optsOrA) ||
+    resolvedOpts?.bracket !== undefined ||
+    resolvedOpts?.bounds !== undefined;
+
   const { aNum, bNum, xUnit } = normalizeLimits('minimizeScalar', aRaw, bRaw);
   if (!Number.isFinite(aNum) || !Number.isFinite(bNum)) {
     throw new RangeError('minimizeScalar: bracket limits must be finite');
@@ -258,7 +299,24 @@ export function minimizeScalar(
   const tol = resolvedOpts?.tol ?? 1e-8;
   const maxIter = resolvedOpts?.maxIter ?? 100;
   const adapter = createUnitCallbackAdapter('minimizeScalar', f, xUnit, 'objective');
-  const r = minimizeScalarNumeric(adapter.call, aNum, bNum, tol, maxIter);
+  let r: MinimizeScalarResult;
+  if (method === 'golden') {
+    if (hasExplicitInterval) {
+      r = goldenBounded(adapter.call, aNum, bNum, tol, Math.max(maxIter, 500));
+    } else {
+      const res = golden(adapter.call, { tol, maxiter: Math.max(maxIter, 500), fullOutput: true });
+      r = { x: res.x, fval: res.fval };
+    }
+  } else {
+    let lo = aNum;
+    let hi = bNum;
+    if (method === 'brent' && !hasExplicitInterval) {
+      const br = bracket(adapter.call, 0, 1);
+      lo = br.xa;
+      hi = br.xc;
+    }
+    r = minimizeScalarNumeric(adapter.call, lo, hi, tol, maxIter);
+  }
   const yUnit = adapter.getYUnit() ?? null;
   if (xUnit === null && yUnit === null) return r;
   return {

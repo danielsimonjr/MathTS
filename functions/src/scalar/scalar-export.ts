@@ -28,7 +28,7 @@ const SAFE_JS_IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 const SAFE_PY_IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const SAFE_FUNC_REF = /^[A-Za-z_$][A-Za-z0-9_$.]*$/;
 
-const JS_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
+const JS_FN_MAP: Readonly<Partial<Record<LoweredScalarFn, string>>> = {
   exp: 'Math.exp',
   log: 'Math.log',
   log10: 'Math.log10',
@@ -44,7 +44,7 @@ const JS_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
   atan: 'Math.atan',
 };
 
-const SYMPY_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
+const SYMPY_FN_MAP: Readonly<Partial<Record<LoweredScalarFn, string>>> = {
   exp: 'exp',
   log: 'log',
   log10: 'log10',
@@ -60,7 +60,7 @@ const SYMPY_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
   atan: 'atan',
 };
 
-const JAX_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
+const JAX_FN_MAP: Readonly<Partial<Record<LoweredScalarFn, string>>> = {
   exp: 'jnp.exp',
   log: 'jnp.log',
   log10: 'jnp.log10',
@@ -76,7 +76,7 @@ const JAX_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
   atan: 'jnp.arctan',
 };
 
-const TORCH_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
+const TORCH_FN_MAP: Readonly<Partial<Record<LoweredScalarFn, string>>> = {
   exp: 'torch.exp',
   log: 'torch.log',
   log10: 'torch.log10',
@@ -92,7 +92,7 @@ const TORCH_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
   atan: 'torch.atan',
 };
 
-const TF_BINARY_OP: Readonly<Record<ScalarOperator, string>> = {
+const TF_BINARY_OP: Readonly<Partial<Record<ScalarOperator, string>>> = {
   '+': 'AddV2',
   '-': 'Sub',
   '*': 'Mul',
@@ -100,7 +100,7 @@ const TF_BINARY_OP: Readonly<Record<ScalarOperator, string>> = {
   '^': 'Pow',
 };
 
-const TF_UNARY_OP: Readonly<Record<Exclude<LoweredScalarFn, 'log10' | 'log2'>, string>> = {
+const TF_UNARY_OP: Readonly<Partial<Record<Exclude<LoweredScalarFn, 'log10' | 'log2'>, string>>> = {
   exp: 'Exp',
   log: 'Log',
   sin: 'Sin',
@@ -114,7 +114,7 @@ const TF_UNARY_OP: Readonly<Record<Exclude<LoweredScalarFn, 'log10' | 'log2'>, s
   atan: 'Atan',
 };
 
-const ONNX_BINARY_OP: Readonly<Record<ScalarOperator, string>> = {
+const ONNX_BINARY_OP: Readonly<Partial<Record<ScalarOperator, string>>> = {
   '+': 'Add',
   '-': 'Sub',
   '*': 'Mul',
@@ -122,19 +122,20 @@ const ONNX_BINARY_OP: Readonly<Record<ScalarOperator, string>> = {
   '^': 'Pow',
 };
 
-const ONNX_UNARY_OP: Readonly<Record<Exclude<LoweredScalarFn, 'log10' | 'log2'>, string>> = {
-  exp: 'Exp',
-  log: 'Log',
-  sin: 'Sin',
-  cos: 'Cos',
-  tan: 'Tan',
-  sinh: 'Sinh',
-  cosh: 'Cosh',
-  tanh: 'Tanh',
-  abs: 'Abs',
-  sqrt: 'Sqrt',
-  atan: 'Atan',
-};
+const ONNX_UNARY_OP: Readonly<Partial<Record<Exclude<LoweredScalarFn, 'log10' | 'log2'>, string>>> =
+  {
+    exp: 'Exp',
+    log: 'Log',
+    sin: 'Sin',
+    cos: 'Cos',
+    tan: 'Tan',
+    sinh: 'Sinh',
+    cosh: 'Cosh',
+    tanh: 'Tanh',
+    abs: 'Abs',
+    sqrt: 'Sqrt',
+    atan: 'Atan',
+  };
 
 /** Options for human-readable equation formatting. */
 export interface ScalarFormatOptions {
@@ -355,7 +356,7 @@ export function bindScalarParameters(
 interface EmitConfig {
   readonly fnName: string;
   readonly precision: number | undefined;
-  readonly fnMap: Readonly<Record<LoweredScalarFn, string>>;
+  readonly fnMap: Readonly<Partial<Record<LoweredScalarFn, string>>>;
   readonly extraMappings: Readonly<Record<string, string>>;
   readonly identPattern: RegExp | null;
   readonly powerEmit: (base: string, exp: string) => string;
@@ -387,6 +388,9 @@ function emitTree(node: ScalarNode, cfg: EmitConfig): string {
         return `${custom}(${arg})`;
       }
       const mapped = cfg.fnMap[node.fn];
+      if (mapped === undefined) {
+        throw new RangeError(`${cfg.fnName}: unsupported scalar function "${node.fn}"`);
+      }
       if (cfg.callEmit !== undefined) {
         return cfg.callEmit(node.fn, mapped, arg);
       }
@@ -416,7 +420,7 @@ function emitTree(node: ScalarNode, cfg: EmitConfig): string {
   }
 }
 
-const PLAIN_FN_MAP: Readonly<Record<LoweredScalarFn, string>> = {
+const PLAIN_FN_MAP: Readonly<Partial<Record<LoweredScalarFn, string>>> = {
   exp: 'exp',
   log: 'log',
   log10: 'log10',
@@ -698,8 +702,12 @@ export function toTensorFlowGraph(
           nodes.push({ name: outName, op: 'RealDiv', inputs: [logName, denom] });
           return outName;
         }
+        const tfUnaryOp = TF_UNARY_OP[n.fn];
+        if (tfUnaryOp === undefined) {
+          throw new RangeError(`toTFGraph: unsupported scalar function "${n.fn}"`);
+        }
         const outName = fresh(n.fn);
-        nodes.push({ name: outName, op: TF_UNARY_OP[n.fn], inputs: [argName] });
+        nodes.push({ name: outName, op: tfUnaryOp, inputs: [argName] });
         return outName;
       }
       case 'op': {
@@ -716,6 +724,9 @@ export function toTensorFlowGraph(
           return inner;
         }
         const tfOp = TF_BINARY_OP[n.op];
+        if (tfOp === undefined) {
+          throw new RangeError(`toTFGraph: unsupported scalar operator "${n.op}"`);
+        }
         let acc = lower(n.args[0]!);
         for (let i = 1; i < n.args.length; i += 1) {
           const rhs = lower(n.args[i]!);
@@ -799,10 +810,14 @@ export function toOnnxGraph(
           });
           return outName;
         }
+        const onnxUnaryOp = ONNX_UNARY_OP[n.fn];
+        if (onnxUnaryOp === undefined) {
+          throw new RangeError(`toONNXGraph: unsupported scalar function "${n.fn}"`);
+        }
         const outName = fresh(n.fn);
         nodes.push({
           name: `${outName}_node`,
-          opType: ONNX_UNARY_OP[n.fn],
+          opType: onnxUnaryOp,
           inputs: [argName],
           outputs: [outName],
         });
@@ -827,6 +842,9 @@ export function toOnnxGraph(
           return inner;
         }
         const onnxOp = ONNX_BINARY_OP[n.op];
+        if (onnxOp === undefined) {
+          throw new RangeError(`toONNXGraph: unsupported scalar operator "${n.op}"`);
+        }
         let acc = lower(n.args[0]!);
         for (let i = 1; i < n.args.length; i += 1) {
           const rhs = lower(n.args[i]!);

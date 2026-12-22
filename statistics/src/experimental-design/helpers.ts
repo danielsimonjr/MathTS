@@ -98,7 +98,12 @@ export function assertDoeFiniteNumber(fn: string, name: string, value: unknown):
  * @param max - Optional inclusive upper bound
  * @returns Validated positive integer
  */
-export function assertPositiveInt(fn: string, name: string, value: unknown, max?: number): number {
+export function assertDoePositiveInt(
+  fn: string,
+  name: string,
+  value: unknown,
+  max?: number
+): number {
   if (typeof value !== 'number') {
     throw new TypeError(`${fn}: ${name} must be a positive integer`);
   }
@@ -120,7 +125,7 @@ export function assertPositiveInt(fn: string, name: string, value: unknown, max?
  * @param max - Optional inclusive upper bound
  * @returns Validated non-negative integer
  */
-export function assertNonNegativeInt(
+export function assertDoeNonNegativeInt(
   fn: string,
   name: string,
   value: unknown,

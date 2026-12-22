@@ -36,9 +36,13 @@ describe('DUAL_UNARY_RULES', () => {
       'sqrt',
       'cbrt',
       'square',
+      'cube',
       'reciprocal',
       'abs',
       'sign',
+      'erf',
+      'erfc',
+      'gamma',
     ];
     expect(Object.keys(DUAL_UNARY_RULES).sort()).toEqual([...expected].sort());
   });
@@ -49,7 +53,47 @@ describe('DUAL_UNARY_RULES', () => {
     expect(DUAL_UNARY_RULES.sin.primal(0)).toBe(0);
     expect(DUAL_UNARY_RULES.cos.primal(0)).toBe(1);
     expect(DUAL_UNARY_RULES.square.primal(3)).toBe(9);
+    expect(DUAL_UNARY_RULES.cube.primal(-3)).toBe(-27);
     expect(DUAL_UNARY_RULES.reciprocal.primal(4)).toBe(0.25);
+    expect(DUAL_UNARY_RULES.erf.primal(0)).toBe(0);
+    expect(Object.is(DUAL_UNARY_RULES.erf.primal(-0), -0)).toBe(true);
+    expect(DUAL_UNARY_RULES.erf.primal(1)).toBeCloseTo(0.8427007929497149, 14);
+    expect(DUAL_UNARY_RULES.erf.primal(-2)).toBeCloseTo(-0.9953222650189527, 14);
+    expect(DUAL_UNARY_RULES.erfc.primal(0)).toBe(1);
+    expect(DUAL_UNARY_RULES.erfc.primal(1.5)).toBeCloseTo(0.03389485352468927, 14);
+    expect(DUAL_UNARY_RULES.erfc.primal(-1.5)).toBeCloseTo(1.9661051464753108, 14);
+    expect(DUAL_UNARY_RULES.gamma.primal(5)).toBe(24);
+    expect(DUAL_UNARY_RULES.gamma.primal(0.5)).toBeCloseTo(Math.sqrt(Math.PI), 14);
+    expect(DUAL_UNARY_RULES.gamma.primal(-0.5)).toBeCloseTo(-2 * Math.sqrt(Math.PI), 14);
+  });
+
+  it('handles non-finite and boundary inputs for erf, erfc, and gamma', () => {
+    expect(DUAL_UNARY_RULES.erf.primal(Number.NaN)).toBeNaN();
+    expect(DUAL_UNARY_RULES.erf.primal(Number.POSITIVE_INFINITY)).toBe(1);
+    expect(DUAL_UNARY_RULES.erf.primal(Number.NEGATIVE_INFINITY)).toBe(-1);
+    expect(DUAL_UNARY_RULES.erfc.primal(Number.NaN)).toBeNaN();
+    expect(DUAL_UNARY_RULES.erfc.primal(Number.POSITIVE_INFINITY)).toBe(0);
+    expect(DUAL_UNARY_RULES.erfc.primal(Number.NEGATIVE_INFINITY)).toBe(2);
+    expect(DUAL_UNARY_RULES.gamma.primal(Number.NaN)).toBeNaN();
+    expect(DUAL_UNARY_RULES.gamma.primal(Number.POSITIVE_INFINITY)).toBe(Number.POSITIVE_INFINITY);
+    expect(DUAL_UNARY_RULES.gamma.primal(Number.NEGATIVE_INFINITY)).toBeNaN();
+    expect(DUAL_UNARY_RULES.gamma.primal(0)).toBe(Number.POSITIVE_INFINITY);
+    expect(DUAL_UNARY_RULES.gamma.deriv(0, Number.POSITIVE_INFINITY)).toBeNaN();
+    expect(DUAL_UNARY_RULES.gamma.deriv(-1, Number.POSITIVE_INFINITY)).toBeNaN();
+    expect(DUAL_UNARY_RULES.gamma.deriv(Number.NaN, Number.NaN)).toBeNaN();
+    expect(DUAL_UNARY_RULES.gamma.deriv(Number.NEGATIVE_INFINITY, Number.NaN)).toBeNaN();
+    expect(DUAL_UNARY_RULES.gamma.deriv(Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY)).toBe(
+      Number.POSITIVE_INFINITY
+    );
+    // Negative non-integer gamma derivative exercises reflection formula and cosPi quadrants.
+    for (const x of [-0.2, -0.5, -0.8, -1.5, -2.3]) {
+      const h = 1e-6;
+      const y = DUAL_UNARY_RULES.gamma.primal(x);
+      const analytic = DUAL_UNARY_RULES.gamma.deriv(x, y);
+      const numeric =
+        (DUAL_UNARY_RULES.gamma.primal(x + h) - DUAL_UNARY_RULES.gamma.primal(x - h)) / (2 * h);
+      expect(Math.abs(analytic - numeric)).toBeLessThan(1e-5 * Math.max(1, Math.abs(analytic)));
+    }
   });
 
   it('reuses the computed output y for output-dependent derivatives', () => {
@@ -85,9 +129,13 @@ describe('DUAL_UNARY_RULES', () => {
     sqrt: 2.3,
     cbrt: 2.3,
     square: 1.4,
+    cube: 1.4,
     reciprocal: 1.4,
     abs: 1.4, // away from the kink at 0
     sign: 1.4, // derivative 0 a.e.; central diff is also 0 away from 0
+    erf: 0.7,
+    erfc: 1.3,
+    gamma: 2.4,
   };
 
   it('every rule matches its central-difference derivative (independent check)', () => {

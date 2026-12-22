@@ -5,7 +5,7 @@ import {
 } from './distance-metrics.js';
 import {
   assertFiniteMatrix,
-  invertSquareMatrix,
+  invertClusterSquareMatrix,
   makeSpatialRng,
   validateSpatialMatrix,
   validateNumericVector,
@@ -87,7 +87,7 @@ function normalizeSearcherMetricOpts(
   let VI = opts.VI;
   if (VI === undefined && opts.cov !== undefined) {
     const covMat = validateSpatialMatrix(opts.cov, fnName, 'cov');
-    VI = invertSquareMatrix(covMat, fnName);
+    VI = invertClusterSquareMatrix(covMat, fnName);
   }
   return { p: opts.p, w: opts.w, V, VI };
 }

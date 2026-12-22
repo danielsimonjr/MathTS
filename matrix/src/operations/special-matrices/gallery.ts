@@ -45,7 +45,7 @@ import {
   galleryKms,
   galleryKrylov,
   galleryLauchli,
-  parseShapeArg,
+  parseMatrixShapeArg,
 } from './gallery-core.js';
 import { wilkinson } from './matlab-constructors.js';
 
@@ -596,7 +596,7 @@ function galleryTridiag(arg1: unknown, arg2?: unknown, arg3?: unknown, arg4?: un
 
 /** `gallery('triw', n | [m, n], alpha=-1, k=n-1)`: Upper triangular matrix with `1`s on diag and `alpha` above. */
 function galleryTriw(dimsArg: unknown, alphaArg: unknown = -1, kArg?: unknown): number[][] {
-  const [m, n] = parseShapeArg("gallery('triw')", dimsArg);
+  const [m, n] = parseMatrixShapeArg("gallery('triw')", dimsArg);
   const alpha = requireFiniteNumber("gallery('triw')", 'alpha', alphaArg);
   const k =
     kArg === undefined ? Math.max(0, n - 1) : requireNonNegInt("gallery('triw')", 'k', kArg);

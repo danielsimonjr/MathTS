@@ -9,8 +9,8 @@
  * - {@link plackettburman}, {@link quickscreen}, {@link foldover}, {@link doeBlock}
  */
 import {
-  assertNonNegativeInt,
-  assertPositiveInt,
+  assertDoeNonNegativeInt,
+  assertDoePositiveInt,
   assertFiniteMatrix2D,
   makeInternalRng,
   type DoeSeed,
@@ -49,7 +49,7 @@ export function fullfact(levels: readonly number[], opts?: FullFactOptions): num
   const nLevels = new Array<number>(k);
   let totalRuns = 1;
   for (let j = 0; j < k; j++) {
-    const lv = assertPositiveInt('fullfact', `levels[${j}]`, levels[j]);
+    const lv = assertDoePositiveInt('fullfact', `levels[${j}]`, levels[j]);
     nLevels[j] = lv;
     totalRuns *= lv;
     if (totalRuns > MAX_FULLFACT_RUNS) {
@@ -158,11 +158,11 @@ export function fullFactorialDOE(
   const replicates =
     opts?.replicates === undefined
       ? 1
-      : assertPositiveInt('fullFactorialDOE', 'replicates', opts.replicates);
+      : assertDoePositiveInt('fullFactorialDOE', 'replicates', opts.replicates);
   const centerPoints =
     opts?.centerPoints === undefined
       ? 0
-      : assertNonNegativeInt('fullFactorialDOE', 'centerPoints', opts.centerPoints);
+      : assertDoeNonNegativeInt('fullFactorialDOE', 'centerPoints', opts.centerPoints);
 
   const design: number[][] = [];
   const codedDesign: number[][] = [];
@@ -230,7 +230,7 @@ export interface Ff2nOptions {
  * @returns `2^n x n` design matrix
  */
 export function ff2n(n: number, opts?: Ff2nOptions): number[][] {
-  const k = assertPositiveInt('ff2n', 'n', n, MAX_2LEVEL_FACTORS);
+  const k = assertDoePositiveInt('ff2n', 'n', n, MAX_2LEVEL_FACTORS);
   const rows = 1 << k;
   const coded = opts?.coded === true;
   const out: number[][] = new Array(rows);
@@ -585,15 +585,19 @@ export function fractionalFactorialTypes(
     definingRelations: [...entry.definingRelations],
   }));
   if (filter?.numFactors !== undefined) {
-    const nf = assertPositiveInt('fractionalFactorialTypes', 'numFactors', filter.numFactors);
+    const nf = assertDoePositiveInt('fractionalFactorialTypes', 'numFactors', filter.numFactors);
     list = list.filter((e) => e.numFactors === nf);
   }
   if (filter?.minResolution !== undefined) {
-    const mr = assertPositiveInt('fractionalFactorialTypes', 'minResolution', filter.minResolution);
+    const mr = assertDoePositiveInt(
+      'fractionalFactorialTypes',
+      'minResolution',
+      filter.minResolution
+    );
     list = list.filter((e) => e.resolution >= mr);
   }
   if (filter?.maxRuns !== undefined) {
-    const mx = assertPositiveInt('fractionalFactorialTypes', 'maxRuns', filter.maxRuns);
+    const mx = assertDoePositiveInt('fractionalFactorialTypes', 'maxRuns', filter.maxRuns);
     list = list.filter((e) => e.numRuns <= mx);
   }
   return list;
@@ -615,13 +619,13 @@ export function fracfactgen(
   k?: number,
   res = 3
 ): string[] {
-  const minRes = assertPositiveInt('fracfactgen', 'res', res);
+  const minRes = assertDoePositiveInt('fracfactgen', 'res', res);
 
   let nFactors: number;
   let requiredMasks: number[] = [];
 
   if (typeof effects === 'number') {
-    nFactors = assertPositiveInt('fracfactgen', 'effects', effects, MAX_2LEVEL_FACTORS);
+    nFactors = assertDoePositiveInt('fracfactgen', 'effects', effects, MAX_2LEVEL_FACTORS);
     for (let i = 0; i < nFactors; i++) requiredMasks.push(1 << i);
   } else {
     const tokens =
@@ -665,7 +669,7 @@ export function fracfactgen(
   const hasCustomInteractions = requiredMasks.some((m) => popcount32(m) >= 2);
 
   if (k !== undefined) {
-    assertPositiveInt('fracfactgen', 'k', k, MAX_2LEVEL_FACTORS);
+    assertDoePositiveInt('fracfactgen', 'k', k, MAX_2LEVEL_FACTORS);
     if (k > nFactors) {
       throw new RangeError(`fracfactgen: k (${k}) cannot exceed number of factors (${nFactors})`);
     }
@@ -855,7 +859,7 @@ export function fractalias(
   let options: FractAliasOptions | undefined;
 
   if (typeof generatorsOrFactors === 'number') {
-    const n = assertPositiveInt(
+    const n = assertDoePositiveInt(
       'fractalias',
       'numFactors',
       generatorsOrFactors,
@@ -880,7 +884,7 @@ export function fractalias(
   const maxOrder =
     options?.maxOrder === undefined
       ? Math.min(2, n)
-      : assertPositiveInt('fractalias', 'maxOrder', options.maxOrder, n);
+      : assertDoePositiveInt('fractalias', 'maxOrder', options.maxOrder, n);
   const factorNames =
     options?.factorNames !== undefined
       ? [...options.factorNames]
@@ -955,7 +959,7 @@ function enumerateCombinations(
 }
 
 function powerOfTwoExponent(fn: string, name: string, value: number): number {
-  const n = assertPositiveInt(fn, name, value);
+  const n = assertDoePositiveInt(fn, name, value);
   if ((n & (n - 1)) !== 0) {
     throw new RangeError(`${fn}: ${name} (${n}) must be a power of 2`);
   }
@@ -977,7 +981,7 @@ export function fractresol(
   numRuns?: number
 ): number {
   if (typeof generatorsOrFactors === 'number') {
-    const n = assertPositiveInt(
+    const n = assertDoePositiveInt(
       'fractresol',
       'numFactors',
       generatorsOrFactors,
@@ -1003,8 +1007,8 @@ export function fractresol(
  * @returns Minimum power-of-2 number of runs (`2^k`)
  */
 export function fractruns(numFactors: number, resolution = 3): number {
-  const n = assertPositiveInt('fractruns', 'numFactors', numFactors, MAX_2LEVEL_FACTORS);
-  const res = assertPositiveInt('fractruns', 'resolution', resolution);
+  const n = assertDoePositiveInt('fractruns', 'numFactors', numFactors, MAX_2LEVEL_FACTORS);
+  const res = assertDoePositiveInt('fractruns', 'resolution', resolution);
   if (res < 3) {
     throw new RangeError('fractruns: resolution must be at least 3');
   }
@@ -1063,7 +1067,7 @@ export function fractfact(
   let options: FractFactOptions | undefined;
 
   if (typeof nFactorsOrGen === 'number') {
-    const n = assertPositiveInt('fractfact', 'numFactors', nFactorsOrGen, MAX_2LEVEL_FACTORS);
+    const n = assertDoePositiveInt('fractfact', 'numFactors', nFactorsOrGen, MAX_2LEVEL_FACTORS);
     options = typeof numRunsOrOpts === 'object' ? numRunsOrOpts : opts;
     const targetRes = options?.resolution ?? 3;
     const runs = typeof numRunsOrOpts === 'number' ? numRunsOrOpts : fractruns(n, targetRes);
@@ -1084,7 +1088,7 @@ export function fractfact(
   const reps =
     options?.replicates === undefined
       ? 1
-      : assertPositiveInt('fractfact', 'replicates', options.replicates);
+      : assertDoePositiveInt('fractfact', 'replicates', options.replicates);
   const out: number[][] = [];
   for (let rep = 0; rep < reps; rep++) {
     for (const row of baseDesign) out.push(row.slice());
@@ -1167,7 +1171,12 @@ export function fractionalFactorialDOE(
       gens = parsed.terms.map((t) => t.raw);
     }
   } else {
-    const n = assertPositiveInt('fractionalFactorialDOE', 'numFactors', spec, MAX_2LEVEL_FACTORS);
+    const n = assertDoePositiveInt(
+      'fractionalFactorialDOE',
+      'numFactors',
+      spec,
+      MAX_2LEVEL_FACTORS
+    );
     options = typeof numRunsOrOpts === 'object' ? numRunsOrOpts : opts;
     if (typeof numRunsOrOpts === 'number') {
       const k = powerOfTwoExponent('fractionalFactorialDOE', 'numRuns', numRunsOrOpts);
@@ -1203,11 +1212,11 @@ export function fractionalFactorialDOE(
   const reps =
     options?.replicates === undefined
       ? 1
-      : assertPositiveInt('fractionalFactorialDOE', 'replicates', options.replicates);
+      : assertDoePositiveInt('fractionalFactorialDOE', 'replicates', options.replicates);
   const centers =
     options?.centerPoints === undefined
       ? 0
-      : assertNonNegativeInt('fractionalFactorialDOE', 'centerPoints', options.centerPoints);
+      : assertDoeNonNegativeInt('fractionalFactorialDOE', 'centerPoints', options.centerPoints);
 
   const design: number[][] = [];
   for (let r = 0; r < reps; r++) {
@@ -1362,7 +1371,7 @@ function buildHadamardMatrix(N: number): number[][] | null {
  * @returns Orthogonal `N x numFactors` screening matrix in `{-1, +1}`
  */
 export function plackettburman(numFactors: number): number[][] {
-  const k = assertPositiveInt('plackettburman', 'numFactors', numFactors, 127);
+  const k = assertDoePositiveInt('plackettburman', 'numFactors', numFactors, 127);
   let N = Math.floor(k / 4) * 4 + 4;
   let H: number[][] | null = null;
   while (H === null) {
@@ -1401,11 +1410,11 @@ export function quickscreen(numFactors: number, opts?: QuickScreenOptions): numb
   const reps =
     opts?.replicates === undefined
       ? 1
-      : assertPositiveInt('quickscreen', 'replicates', opts.replicates);
+      : assertDoePositiveInt('quickscreen', 'replicates', opts.replicates);
   const centers =
     opts?.centerPoints === undefined
       ? 0
-      : assertNonNegativeInt('quickscreen', 'centerPoints', opts.centerPoints);
+      : assertDoeNonNegativeInt('quickscreen', 'centerPoints', opts.centerPoints);
 
   let bounds: Array<[number, number]> | null = null;
   if (opts?.bounds !== undefined) {

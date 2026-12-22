@@ -25,10 +25,10 @@ type UnitSamples = readonly UnitInstance[] | readonly NumericOrUnit[];
 type UnitSampleInput = SampleInput | UnitSamples;
 
 /** Recursive numeric array type for ND `softmax` and `log_softmax`. */
-export type NestedNumberArray = number | readonly NestedNumberArray[];
+export type SampleNestedNumberArray = number | readonly SampleNestedNumberArray[];
 
 type Softmax1DInput = readonly number[] | Float64Array | VectorMatrix;
-type SoftmaxInput = Softmax1DInput | readonly NestedNumberArray[];
+type SoftmaxInput = Softmax1DInput | readonly SampleNestedNumberArray[];
 
 function scan(name: string, kernel: (samples: Samples) => number[]) {
   function run(x: Samples): number[];
@@ -50,7 +50,7 @@ function isAnyMatrix(x: unknown): x is VectorMatrix {
 }
 
 /** Return true if `x` is a nested array (contains at least one sub-array). */
-function isNestedArray(x: unknown): x is readonly NestedNumberArray[] {
+function isNestedArray(x: unknown): x is readonly SampleNestedNumberArray[] {
   return Array.isArray(x) && x.length > 0 && Array.isArray(x[0]);
 }
 
@@ -99,16 +99,19 @@ function inspectAndFlattenND(
 }
 
 /** Reshape a flat numeric buffer into a nested JS array of the given `shape`. */
-function reshapeNested(flat: readonly number[], shape: readonly number[]): NestedNumberArray[] {
+function reshapeNested(
+  flat: readonly number[],
+  shape: readonly number[]
+): SampleNestedNumberArray[] {
   let offset = 0;
-  const build = (depth: number): NestedNumberArray[] => {
+  const build = (depth: number): SampleNestedNumberArray[] => {
     const len = shape[depth];
     if (depth === shape.length - 1) {
       const slice = flat.slice(offset, offset + len);
       offset += len;
       return slice;
     }
-    const out: NestedNumberArray[] = new Array(len);
+    const out: SampleNestedNumberArray[] = new Array(len);
     for (let i = 0; i < len; i++) {
       out[i] = build(depth + 1);
     }
@@ -302,7 +305,7 @@ const normalizedExponential = mathTyped('softmax', {
 }) as {
   (x: readonly number[] | Float64Array, axis?: number | null): number[];
   (x: VectorMatrix, axis?: number | null): ReturnType<typeof baseSoftmax>;
-  (x: readonly NestedNumberArray[], axis?: number | null): NestedNumberArray[];
+  (x: readonly SampleNestedNumberArray[], axis?: number | null): SampleNestedNumberArray[];
 };
 
 /**
@@ -327,7 +330,10 @@ const logNormalizedExponential = mathTyped('log_softmax', {
     runNormalizedExp('log_softmax', x, undefined, logSoftmax1DKernel),
 }) as {
   (x: readonly number[] | Float64Array, axis?: number | null): number[];
-  (x: readonly NestedNumberArray[] | VectorMatrix, axis?: number | null): NestedNumberArray[];
+  (
+    x: readonly SampleNestedNumberArray[] | VectorMatrix,
+    axis?: number | null
+  ): SampleNestedNumberArray[];
 };
 
 /**
@@ -378,10 +384,32 @@ const cumulativeIntegral = mathTyped<VectorSignatures<NumericOrUnit[]>>('cumtrap
   'any, any': integrate,
 }) as typeof integrate;
 
+type LogSumExpFn = {
+  (x: SampleInput): number;
+  (
+    x: SampleInput | readonly unknown[],
+    options: kernels.LogSumExpOptions & { returnSign: true }
+  ): [kernels.NDArray, kernels.NDArray];
+  (x: SampleInput | readonly unknown[], options?: kernels.LogSumExpOptions): kernels.NDArray;
+};
+function runLogSumExpAny(
+  x: SampleInput | readonly unknown[],
+  options?: kernels.LogSumExpOptions
+): kernels.NDArray | [kernels.NDArray, kernels.NDArray] {
+  const input =
+    matrixVector(x) && options === undefined
+      ? vectorCoordinates('logsumexp', x)
+      : x !== null && typeof x === 'object' && 'toArray' in x && typeof x.toArray === 'function'
+        ? x.toArray()
+        : x;
+  return kernels.logsumexpUnknown(input, options);
+}
+
 const logSumExp = mathTyped('logsumexp', {
-  any: (x: SampleInput) =>
-    kernels.logsumexp(matrixVector(x) ? vectorCoordinates('logsumexp', x) : x),
-}) as (x: SampleInput) => number;
+  any: (x: SampleInput | readonly unknown[]) => runLogSumExpAny(x),
+  'any, any': (x: SampleInput | readonly unknown[], options: kernels.LogSumExpOptions) =>
+    runLogSumExpAny(x, options),
+}) as LogSumExpFn;
 
 export {
   cumulativeProduct as cumprod,

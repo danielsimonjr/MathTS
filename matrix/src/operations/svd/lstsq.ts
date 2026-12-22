@@ -15,39 +15,170 @@ import { readRightHandSide } from '../right-hand-side.js';
 import { decompositionInputToNestedArray, type DecompositionMatrixInput } from '../as-packed.js';
 import { applyReflector, columnPivotedQr, columnReflector } from '../qr/householder-kernels.js';
 import { SQUARED } from '../common.js';
+import { svd } from './svd.js';
 
 /** Machine epsilon for double precision (2^-52). */
 const LSTSQ_EPS = 2.220446049250313e-16;
 
 /**
+ * Options for {@link lstsq}.
+ */
+export interface LstsqOptions {
+  /**
+   * Relative singular-value cutoff (NumPy `rcond`): singular values `<= rcond * max(S)`
+   * are treated as zero. `null` or `undefined` uses `max(m, n) * eps`; `-1` uses `eps`.
+   */
+  rcond?: number | null;
+  /** SciPy alias for {@link rcond}. */
+  cond?: number | null;
+  /**
+   * When `true`, return a structured {@link LstsqResult} containing `{ x, residuals, rank, singularValues }`.
+   * Default `false` returns only the solution `x` (backward-compatible default).
+   */
+  fullOutput?: boolean;
+}
+
+/**
+ * Structured result returned by {@link lstsq} when `{ fullOutput: true }` is set
+ * (and by `lstsqFull`).
+ */
+export interface LstsqResult<T extends number[] | number[][] = number[] | number[][]> {
+  /** Least-squares minimum-norm solution `x`. */
+  x: T;
+  /**
+   * Sum of squared residuals `‖A x_j - b_j‖₂²` per RHS column when `m > n` and
+   * `rank === n`; empty array `[]` otherwise (matching NumPy `numpy.linalg.lstsq`).
+   */
+  residuals: number[];
+  /** Effective numerical rank of `A` under the cutoff. */
+  rank: number;
+  /** Singular values of `A` in descending order. */
+  singularValues: number[];
+}
+
+/** Solve least-squares using SVD with an explicit singular-value cutoff (NumPy/SciPy `gelsd` semantics). */
+function lstsqSvdCore(
+  rows: readonly (readonly number[])[],
+  bRows: readonly (readonly number[])[],
+  m: number,
+  n: number,
+  k: number,
+  rcond: number | null | undefined
+): { out: number[][]; rank: number; sv: number[]; residuals: number[] } {
+  const out = Array.from({ length: n }, () => new Array<number>(k).fill(0));
+  if (m === 0 || n === 0) {
+    return { out, rank: 0, sv: [], residuals: [] };
+  }
+  const { U, S, V } = svd(rows as number[][], { fullMatrices: false });
+  const maxS = S.length > 0 ? S[0] : 0;
+  let cutoff: number;
+  if (rcond === null || rcond === undefined) {
+    cutoff = LSTSQ_EPS * Math.max(m, n) * maxS;
+  } else if (rcond < 0) {
+    cutoff = LSTSQ_EPS * maxS;
+  } else {
+    cutoff = rcond * maxS;
+  }
+
+  let rank = 0;
+  for (let i = 0; i < S.length; i++) {
+    if (S[i] > cutoff) rank++;
+  }
+
+  // x = V * diag(1/s_i for s_i > cutoff) * U^T * b
+  const minMN = S.length;
+  for (let col = 0; col < k; col++) {
+    const utb = new Float64Array(minMN);
+    for (let l = 0; l < minMN; l++) {
+      if (S[l] <= cutoff) continue;
+      let dot = 0;
+      for (let i = 0; i < m; i++) {
+        dot += U[i][l] * bRows[i][col];
+      }
+      utb[l] = dot / S[l];
+    }
+    for (let j = 0; j < n; j++) {
+      let acc = 0;
+      for (let l = 0; l < minMN; l++) {
+        if (S[l] <= cutoff) continue;
+        acc += V[j][l] * utb[l];
+      }
+      out[j][col] = acc;
+    }
+  }
+
+  const residuals: number[] = [];
+  if (m > n && rank === n) {
+    for (let col = 0; col < k; col++) {
+      let rss = 0;
+      for (let i = 0; i < m; i++) {
+        let ax = 0;
+        for (let j = 0; j < n; j++) ax += rows[i][j] * out[j][col];
+        const diff = ax - bRows[i][col];
+        rss += diff * diff;
+      }
+      residuals.push(rss);
+    }
+  }
+
+  return { out, rank, sv: S, residuals };
+}
+
+/**
  * Least-squares solution of `A x ≈ b`.
  *
- * Uses column-pivoted Householder QR. The numerical rank is the number of diagonal
- * entries of R above `eps * max(m, n) * |R[0][0]|`. A rank-deficient or wide system
- * returns the minimum-norm solution. Rank is judged after pivoting, so a column that
- * is tiny next to the others is treated as zero, as in NumPy.
+ * Uses column-pivoted Householder QR by default (and SVD when `rcond`/`cond` or `fullOutput`
+ * is requested). A rank-deficient or wide system returns the minimum-norm solution, matching
+ * NumPy's `numpy.linalg.lstsq`.
  *
  * @param A - `DenseMatrix`, `SparseMatrix`, nested `number[][]`, square `Float64Array`, or `{ data, rows, cols }`.
- * @param b - Right-hand side, read by `readRightHandSide`: a vector with one entry per row of `A`
- *   (a 1-D array or a typed array of numbers), an `m x k` nested array, a `DenseMatrix` or a
- *   `SparseMatrix` (`m` rows: an `m x k` right side; one row and `m` columns: a vector), or an
- *   object with a `toArray` method (the bridge matrix of the functions package). An entry that is a numeric string, a
- *   boolean or a bigint is read as its number; `null` and `undefined` are 0.
- * @returns The `n`-vector `x` for a vector `b`, or the `n x k` nested array for a matrix `b`.
+ * @param b - Right-hand side vector or matrix.
+ * @param options - Optional `{ rcond?, cond?, fullOutput? }`.
+ * @returns The solution `x` (default), or `{ x, residuals, rank, singularValues }` when `fullOutput: true`.
  * @throws {RangeError} if `b` has the wrong length or any entry is not finite.
  * @throws {TypeError} if `A` or `b` is not rectangular, `b` is not a vector or a matrix, an
  *   entry of `b` has no conversion to number, or an entry is a BigNumber, Fraction or Complex.
  */
-export function lstsq(A: DecompositionMatrixInput, b: readonly number[] | Float64Array): number[];
-export function lstsq(A: DecompositionMatrixInput, b: readonly (readonly number[])[]): number[][];
 export function lstsq(
   A: DecompositionMatrixInput,
-  b: DenseMatrix | SparseMatrix
+  b: readonly number[] | Float64Array,
+  options: LstsqOptions & { fullOutput: true }
+): LstsqResult<number[]>;
+export function lstsq(
+  A: DecompositionMatrixInput,
+  b: readonly (readonly number[])[],
+  options: LstsqOptions & { fullOutput: true }
+): LstsqResult<number[][]>;
+export function lstsq(
+  A: DecompositionMatrixInput,
+  b: DenseMatrix | SparseMatrix,
+  options: LstsqOptions & { fullOutput: true }
+): LstsqResult<number[] | number[][]>;
+export function lstsq(
+  A: DecompositionMatrixInput,
+  b: readonly number[] | Float64Array,
+  options?: LstsqOptions & { fullOutput?: false }
+): number[];
+export function lstsq(
+  A: DecompositionMatrixInput,
+  b: readonly (readonly number[])[],
+  options?: LstsqOptions & { fullOutput?: false }
+): number[][];
+export function lstsq(
+  A: DecompositionMatrixInput,
+  b: DenseMatrix | SparseMatrix,
+  options?: LstsqOptions & { fullOutput?: false }
 ): number[] | number[][];
 export function lstsq(
   A: DecompositionMatrixInput,
-  b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix | SparseMatrix
-): number[] | number[][] {
+  b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix | SparseMatrix,
+  options?: LstsqOptions
+): number[] | number[][] | LstsqResult<number[] | number[][]>;
+export function lstsq(
+  A: DecompositionMatrixInput,
+  b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix | SparseMatrix,
+  options?: LstsqOptions
+): number[] | number[][] | LstsqResult<number[] | number[][]> {
   const rows = decompositionInputToNestedArray(A);
   const m = rows.length;
   // The nested data of a matrix with no rows is `[]`, so the column count of such a matrix
@@ -70,14 +201,43 @@ export function lstsq(
   }
   const k = rhs.kind === 'vector' ? 1 : rhs.cols;
 
+  // Validate finiteness and rectangularity up front
+  for (let i = 0; i < m; i++) {
+    if (rows[i].length !== n) throw new TypeError('lstsq: A must be a rectangular matrix');
+    for (let j = 0; j < n; j++) {
+      if (!Number.isFinite(rows[i][j])) throw new RangeError('lstsq: A has a non-finite entry');
+    }
+  }
+  for (let i = 0; i < m; i++) {
+    for (let j = 0; j < k; j++) {
+      if (!Number.isFinite(bRows[i][j])) {
+        throw new RangeError('lstsq: b has a non-finite entry');
+      }
+    }
+  }
+
+  const fullOutput = options?.fullOutput === true;
+  const rcondOpt = options?.rcond !== undefined ? options.rcond : options?.cond;
+  if (fullOutput || rcondOpt !== undefined) {
+    const solved = lstsqSvdCore(rows, bRows, m, n, k, rcondOpt);
+    const xOut = vectorRhs ? solved.out.map((r) => r[0] ?? 0) : solved.out;
+    if (fullOutput) {
+      return {
+        x: xOut,
+        residuals: solved.residuals,
+        rank: solved.rank,
+        singularValues: solved.sv,
+      };
+    }
+    return xOut;
+  }
+
   // Row-major working copies, scaled so the largest entry is 1 (undone on x).
   const R = new Float64Array(m * n);
   let sA = 0;
   for (let i = 0; i < m; i++) {
-    if (rows[i].length !== n) throw new TypeError('lstsq: A must be a rectangular matrix');
     for (let j = 0; j < n; j++) {
       const v = rows[i][j];
-      if (!Number.isFinite(v)) throw new RangeError('lstsq: A has a non-finite entry');
       R[i * n + j] = v;
       sA = Math.max(sA, Math.abs(v));
     }
@@ -88,9 +248,6 @@ export function lstsq(
   for (let i = 0; i < m; i++) {
     for (let j = 0; j < k; j++) {
       const v = bRows[i][j];
-      if (!Number.isFinite(v)) {
-        throw new RangeError('lstsq: b has a non-finite entry');
-      }
       Y[i * k + j] = v;
       sB = Math.max(sB, Math.abs(v));
       if (v !== 0) bMin = Math.min(bMin, Math.abs(v));

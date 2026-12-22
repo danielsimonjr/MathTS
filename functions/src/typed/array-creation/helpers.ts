@@ -3,6 +3,9 @@
  * for the array creation and grid builders (`#1604`).
  */
 import { assertAllocSize } from '../../shared/limits.js';
+import { assertNumber, assertFiniteNumber } from '../../shared/validation.js';
+
+export { assertNumber, assertFiniteNumber };
 
 /** Recursive nested plain JS array whose leaf elements have type `T`. */
 export type NestedValues<T> = T | NestedValues<T>[];
@@ -90,23 +93,6 @@ export function isOptionsRecord(value: unknown): value is Record<string, unknown
     !isMatrixInput(value) &&
     !isTensorInput(value)
   );
-}
-
-/** Validate that `value` is a primitive number. */
-export function assertNumber(fn: string, name: string, value: unknown): number {
-  if (typeof value !== 'number') {
-    throw new TypeError(`${fn}: ${name} must be a number`);
-  }
-  return value;
-}
-
-/** Validate that `value` is a finite primitive number. */
-export function assertFiniteNumber(fn: string, name: string, value: unknown): number {
-  const num = assertNumber(fn, name, value);
-  if (!Number.isFinite(num)) {
-    throw new RangeError(`${fn}: ${name} must be a finite number`);
-  }
-  return num;
 }
 
 /** Validate that `value` is a finite integer. */

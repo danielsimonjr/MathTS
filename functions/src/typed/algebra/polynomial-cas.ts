@@ -1,14 +1,30 @@
+import { Complex, isComplex, mathTyped } from '@danielsimonjr/mathts-core';
 import { euclidSnap } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   numberVector,
   type ScientificVector,
-  vectorCoordinates,
+  type VectorMatrix,
+  vectorMatrixEntries,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   binaryVectorTransform,
-  optionalVectorTransform,
+  matrixVector,
   unaryVectorTransform,
+  vectorResult,
+  type OutputMatrix,
 } from '../../shared/vector-transform.js';
+import {
+  assertAllowedOptions,
+  assertNumber,
+  convolveReal,
+  evalAscendingComplex,
+  isPlainOptionsObject,
+  makeComplex,
+  parseOrder,
+  readRealVector,
+  trimAscending,
+  type PolynomialOrder,
+} from '../polynomial/helpers.js';
 import {
   polyMulDispatch,
   polyDivModDispatch,
@@ -32,6 +48,11 @@ import { polyGcdZ } from '../factorization/integer-poly.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { collapseIdenticalFactors } from './repeated-factors.js';
 import { variables } from './expressions.js';
+import {
+  cancelRationalExpr,
+  exactPartialFractions,
+  togetherRationalExpr,
+} from './exact-rational.js';
 
 type f64 = number;
 
@@ -129,58 +150,133 @@ function determinant(matrix: number[][]): f64 {
   return det;
 }
 
+/** Options for {@link polyval}. */
+export interface PolyValOptions {
+  /** Coefficient ordering: `'ascending'` (default, MathTS / `numpy.polynomial.polynomial`) or `'descending'` (`numpy.polyval` / MATLAB). */
+  order?: PolynomialOrder;
+}
+
+/** Options for {@link polyder}. */
+export interface PolyDerOptions {
+  /** Derivative order (non-negative integer, default `1`). */
+  m?: number;
+  /** Scaling factor applied on each differentiation step (default `1`). */
+  scl?: number;
+  /** Axis along which to differentiate a 2-D coefficient array (`0` or `1`, default `0`). */
+  axis?: 0 | 1;
+  /** Coefficient ordering: `'ascending'` (default) or `'descending'`. */
+  order?: PolynomialOrder;
+}
+
+/** Options for the two-polynomial MATLAB form of {@link polyder}. */
+export interface PolyDerBinaryOptions {
+  /** When `true`, return the quotient derivative `{ numerator, denominator }` of `a / b`. */
+  quotient?: boolean;
+  /** Coefficient ordering: `'ascending'` (default) or `'descending'`. */
+  order?: PolynomialOrder;
+}
+
+/** Quotient derivative result of `polyder(a, b, { quotient: true })`. */
+export interface PolyDerQuotientResult {
+  /** Numerator polynomial `a'*b - a*b'`. */
+  numerator: number[];
+  /** Denominator polynomial `b^2`. */
+  denominator: number[];
+}
+
+const POLYVAL_ALLOWED_OPTIONS = new Set(['order']);
+const POLYDER_ALLOWED_OPTIONS = new Set(['m', 'scl', 'axis', 'order']);
+const POLYDER_BINARY_ALLOWED_OPTIONS = new Set(['quotient', 'order']);
+
 /**
- * Evaluate a polynomial at a given point using Horner's method.
+ * Evaluate a polynomial at a given point or array of points using Horner's method.
  *
- * Coefficients are ordered by ascending power: coeffs[i] is the
- * coefficient of x^i. E.g., [1, 2, 3] represents 1 + 2x + 3x^2.
+ * Coefficients are ordered by **ascending** power by default: `coeffs[i]` is the
+ * coefficient of `x^i` (matching `numpy.polynomial.polynomial.polyval`; e.g.,
+ * `[1, 2, 3]` represents `1 + 2x + 3x^2`). Pass `{ order: 'descending' }` for
+ * legacy `numpy.polyval` / MATLAB highest-power-first ordering.
  *
- * @param input - Coefficient vector (index = power)
- * @param x - Point at which to evaluate, or an array, nested array, typed array or Matrix of points
- * @returns The polynomial value at x, or an array of the same shape as x
+ * @param input - Coefficient vector (ascending power order by default)
+ * @param x - Point (`number` or `Complex`) or array, nested array, typed array, or Matrix of points
+ * @param options - Optional `{ order?: 'ascending' | 'descending' }`
+ * @returns The polynomial value at `x`, or an array/Matrix of the same shape as `x`
  *
  * @example
  * ```typescript
  * polyval([1, 2, 3], 2); // 1 + 2*2 + 3*4 = 17
- * polyval([1, 0, -1], 3); // 1 + 0 - 9 = -8
+ * polyval([1, 0, -1], [0, 3]); // [1, -8]
+ * polyval([3, 2, 1], 2, { order: 'descending' }); // 3*4 + 2*2 + 1 = 17
  * ```
  */
-export function polyval(input: ScientificVector, x: f64): f64;
-export function polyval(input: ScientificVector, x: readonly number[]): number[];
-export function polyval(input: ScientificVector, x: unknown): f64 | number[] | unknown;
-export function polyval(input: ScientificVector, x: unknown): f64 | number[] | unknown {
-  const coeffs = vectorCoordinates('polyval', input);
-  const scalar = (v: number): f64 => {
-    if (coeffs.length === 0) return 0;
-    let result: f64 = 0;
-    for (let i = coeffs.length - 1; i >= 0; i--) {
-      result = result * v + coeffs[i];
+export function polyval(input: ScientificVector, x: f64, options?: PolyValOptions): f64;
+export function polyval(input: ScientificVector, x: Complex, options?: PolyValOptions): Complex;
+export function polyval(
+  input: ScientificVector,
+  x: readonly number[] | Float64Array,
+  options?: PolyValOptions
+): number[];
+export function polyval(
+  input: ScientificVector,
+  x: unknown,
+  options?: PolyValOptions
+): f64 | Complex | number[] | unknown;
+export function polyval(
+  input: ScientificVector,
+  x: unknown,
+  options?: PolyValOptions
+): f64 | Complex | number[] | unknown {
+  let order: PolynomialOrder = 'ascending';
+  if (options !== undefined) {
+    if (!isPlainOptionsObject(options)) {
+      throw new TypeError('polyval: options must be an object');
     }
-    return result;
+    assertAllowedOptions('polyval', options, POLYVAL_ALLOWED_OPTIONS);
+    order = parseOrder('polyval', options.order, 'ascending');
+  }
+  const rawCoeffs = readRealVector('polyval', input);
+  const coeffs = order === 'descending' ? rawCoeffs.slice().reverse() : rawCoeffs;
+  const evalPoint = (v: unknown): f64 | Complex | unknown => {
+    if (typeof v === 'number') {
+      if (coeffs.length === 0) return 0;
+      let result: f64 = coeffs[coeffs.length - 1];
+      for (let i = coeffs.length - 2; i >= 0; i--) {
+        result = result * v + coeffs[i];
+      }
+      return result;
+    }
+    if (isComplex(v)) {
+      if (coeffs.length === 0) return makeComplex(0, 0);
+      const pairs = coeffs.map((re) => ({ re, im: 0 }));
+      const ev = evalAscendingComplex(pairs, v.re, v.im);
+      return makeComplex(ev.valRe, ev.valIm);
+    }
+    // Array, nested array, typed array and Matrix evaluation points are mapped element-wise and
+    // keep their shape, as numpy.polynomial.polynomial.polyval does (#1599). A length-1 array
+    // returns a length-1 array, not the scalar that numeric coercion used to give.
+    if (Array.isArray(v) || (ArrayBuffer.isView(v) && !(v instanceof DataView))) {
+      return Array.from(v as ArrayLike<unknown>, (item) => evalPoint(item));
+    }
+    const map = (v as { map?: unknown } | null)?.map;
+    if (typeof map === 'function') {
+      return (map as (this: unknown, fn: (item: unknown) => unknown) => unknown).call(v, (item) =>
+        evalPoint(item)
+      );
+    }
+    throw new TypeError('polyval: x must be a number, Complex, array, typed array, or Matrix');
   };
-  if (typeof x === 'number') return scalar(x);
-  // Array, nested array, typed array and Matrix evaluation points are mapped element-wise and
-  // keep their shape, as numpy.polynomial.polynomial.polyval does (#1599). A length-1 array
-  // returns a length-1 array, not the scalar that numeric coercion used to give.
-  if (Array.isArray(x) || (ArrayBuffer.isView(x) && !(x instanceof DataView))) {
-    return Array.from(x as ArrayLike<unknown>, (v) => polyval(input, v)) as number[];
-  }
-  const map = (x as { map?: unknown } | null)?.map;
-  if (typeof map === 'function') {
-    return (map as (this: unknown, fn: (v: unknown) => unknown) => unknown).call(x, (v) =>
-      polyval(input, v)
-    );
-  }
-  // Other scalars (a numeric string is not accepted): keep the previous arithmetic behaviour.
-  return scalar(x as number);
+  return evalPoint(x);
 }
 
 /**
- * Add two polynomials represented as coefficient arrays.
+ * Add two polynomials represented as coefficient arrays in **ascending** power order
+ * (`a[0] + a[1]*x + ...`), matching `numpy.polynomial.polynomial.polyadd`.
  *
- * @param a - First polynomial coefficients
- * @param b - Second polynomial coefficients
- * @returns Sum polynomial coefficients
+ * Note: legacy `numpy.polyadd` uses descending order; MathTS `polyadd` uses ascending
+ * order to stay consistent with `polyval`, `polymul`, `polysub`, and `polyder`.
+ *
+ * @param a - First polynomial coefficients (ascending power order)
+ * @param b - Second polynomial coefficients (ascending power order)
+ * @returns Sum polynomial coefficients (ascending power order)
  *
  * @example
  * ```typescript
@@ -199,15 +295,19 @@ function addCoefficients(a: number[], b: number[]): number[] {
 }
 
 /**
- * Multiply two polynomials (convolution of coefficient arrays).
+ * Multiply two polynomials in **ascending** power order (`a[0] + a[1]*x + ...`),
+ * matching `numpy.polynomial.polynomial.polymul`.
  *
- * @param a - First polynomial coefficients
- * @param b - Second polynomial coefficients
- * @returns Product polynomial coefficients
+ * Note: convolution is order-symmetric, so reversing both inputs reverses the output;
+ * trailing zero trimming follows the ascending convention.
  *
  * Multiplies through `polyMulDispatch` (the shared `polyMulJS` kernel, or the
  * WASM kernel at or above `WASM_POLY_THRESHOLD` coefficients when the policy
  * allows), then strips high-end zeros with `trimPoly`.
+ *
+ * @param a - First polynomial coefficients (ascending power order)
+ * @param b - Second polynomial coefficients (ascending power order)
+ * @returns Product polynomial coefficients (ascending power order)
  *
  * @example
  * ```typescript
@@ -226,36 +326,240 @@ export const polymul = /* @__PURE__ */ binaryVectorTransform(
   }
 );
 
+function differentiateAscending1D(coeffs: readonly number[], n = 1, scl = 1): number[] {
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
+    throw new RangeError('Derivative order must be a non-negative integer');
+  }
+  const scale = assertNumber('polyder', 'scl', scl);
+  let result = [...coeffs];
+  for (let k = 0; k < n; k++) {
+    if (result.length <= 1) return [0];
+    result = result.slice(1).map((c, i) => c * (i + 1) * scale);
+  }
+  return result;
+}
+
+function isVectorLike(value: unknown): boolean {
+  return (
+    matrixVector(value) ||
+    Array.isArray(value) ||
+    (ArrayBuffer.isView(value) && !(value instanceof DataView))
+  );
+}
+
+function polyderValue(
+  coeffs: unknown,
+  second?: unknown,
+  third?: unknown,
+  fourth?: unknown
+): number[] | number[][] | OutputMatrix | PolyDerQuotientResult {
+  // MATLAB product / quotient derivative form: polyder(a, b, { quotient?, order? }?)
+  if (second !== undefined && isVectorLike(second)) {
+    let quotient = false;
+    let order: PolynomialOrder = 'ascending';
+    if (third !== undefined) {
+      if (!isPlainOptionsObject(third)) {
+        throw new TypeError(
+          'polyder: third argument after two polynomials must be an options object'
+        );
+      }
+      assertAllowedOptions('polyder', third, POLYDER_BINARY_ALLOWED_OPTIONS);
+      if (third.quotient !== undefined) {
+        if (typeof third.quotient !== 'boolean') {
+          throw new TypeError('polyder: quotient option must be a boolean');
+        }
+        quotient = third.quotient;
+      }
+      order = parseOrder('polyder', third.order, 'ascending');
+    }
+    if (fourth !== undefined) {
+      throw new TypeError('polyder: too many arguments for two-polynomial derivative');
+    }
+    const rawA = readRealVector('polyder', coeffs);
+    const rawB = readRealVector('polyder', second);
+    const a = order === 'descending' ? rawA.slice().reverse() : rawA;
+    const b = order === 'descending' ? rawB.slice().reverse() : rawB;
+    const da = differentiateAscending1D(a, 1, 1);
+    const db = differentiateAscending1D(b, 1, 1);
+    const daB = convolveReal('polyder', da, b);
+    const aDb = convolveReal('polyder', a, db);
+    const len = Math.max(daB.length, aDb.length);
+    if (quotient) {
+      const num = new Array<number>(len);
+      for (let i = 0; i < len; i++) {
+        num[i] = (daB[i] ?? 0) - (aDb[i] ?? 0);
+      }
+      const den = convolveReal('polyder', b, b);
+      const tNum = trimAscending(num);
+      const tDen = trimAscending(den);
+      return order === 'descending'
+        ? { numerator: tNum.reverse(), denominator: tDen.reverse() }
+        : { numerator: tNum, denominator: tDen };
+    }
+    const prod = new Array<number>(len);
+    for (let i = 0; i < len; i++) {
+      prod[i] = (daB[i] ?? 0) + (aDb[i] ?? 0);
+    }
+    const trimmed = trimAscending(prod);
+    const out = order === 'descending' ? trimmed.reverse() : trimmed;
+    if (matrixVector(coeffs)) return vectorResult(coeffs, out);
+    if (matrixVector(second)) return vectorResult(second, out);
+    return out;
+  }
+
+  let m = 1;
+  let scl = 1;
+  let axis: 0 | 1 = 0;
+  let order: PolynomialOrder = 'ascending';
+
+  if (isPlainOptionsObject(second)) {
+    if (third !== undefined || fourth !== undefined) {
+      throw new TypeError('polyder: cannot pass extra positional arguments after options object');
+    }
+    assertAllowedOptions('polyder', second, POLYDER_ALLOWED_OPTIONS);
+    if (second.m !== undefined) {
+      if (typeof second.m !== 'number' || !Number.isInteger(second.m)) {
+        throw new TypeError('Derivative order must be a non-negative integer');
+      }
+      m = second.m;
+    }
+    if (second.scl !== undefined) scl = assertNumber('polyder', 'scl', second.scl);
+    if (second.axis !== undefined) {
+      if (second.axis !== 0 && second.axis !== 1) {
+        throw new RangeError('polyder: axis must be 0 or 1');
+      }
+      axis = second.axis;
+    }
+    order = parseOrder('polyder', second.order, 'ascending');
+  } else {
+    if (second !== undefined) {
+      if (typeof second !== 'number') {
+        throw new TypeError('Derivative order must be a non-negative integer');
+      }
+      m = second;
+    }
+    if (third !== undefined) scl = assertNumber('polyder', 'scl', third);
+    if (fourth !== undefined) {
+      if (fourth !== 0 && fourth !== 1) {
+        throw new RangeError('polyder: axis must be 0 or 1');
+      }
+      axis = fourth;
+    }
+  }
+
+  // 2D coefficient array along axis 0 or axis 1 (matching numpy.polynomial.polynomial.polyder).
+  if (
+    !matrixVector(coeffs) &&
+    Array.isArray(coeffs) &&
+    coeffs.length > 0 &&
+    Array.isArray(coeffs[0])
+  ) {
+    const rows = coeffs.length;
+    const firstRow = coeffs[0] as readonly unknown[];
+    const cols = firstRow.length;
+    const mat: number[][] = new Array(rows);
+    for (let i = 0; i < rows; i++) {
+      const row: unknown = coeffs[i];
+      if (!Array.isArray(row) || row.length !== cols) {
+        throw new TypeError('polyder: 2D coefficient array must be rectangular');
+      }
+      mat[i] = readRealVector('polyder', row);
+    }
+    if (axis === 0) {
+      const dCols: number[][] = new Array(cols);
+      for (let j = 0; j < cols; j++) {
+        const col = new Array<number>(rows);
+        for (let i = 0; i < rows; i++) col[i] = mat[i][j];
+        const asc = order === 'descending' ? col.slice().reverse() : col;
+        const der = differentiateAscending1D(asc, m, scl);
+        dCols[j] = order === 'descending' ? der.reverse() : der;
+      }
+      const outRows = dCols[0]?.length ?? 0;
+      return Array.from({ length: outRows }, (_, i) =>
+        Array.from({ length: cols }, (_, j) => dCols[j][i])
+      );
+    }
+    return mat.map((row) => {
+      const asc = order === 'descending' ? row.slice().reverse() : row;
+      const der = differentiateAscending1D(asc, m, scl);
+      return order === 'descending' ? der.reverse() : der;
+    });
+  }
+
+  if (axis !== 0) {
+    throw new RangeError('polyder: axis out of bounds for 1D coefficient vector');
+  }
+  const vec = matrixVector(coeffs)
+    ? (vectorMatrixEntries('polyder', coeffs) as number[])
+    : readRealVector('polyder', coeffs);
+  const asc = order === 'descending' ? vec.slice().reverse() : vec;
+  const der = differentiateAscending1D(asc, m, scl);
+  const out = order === 'descending' ? der.reverse() : der;
+  return matrixVector(coeffs) ? vectorResult(coeffs, out) : out;
+}
+
 /**
- * Compute the n-th derivative of a polynomial.
+ * Compute the `m`-th derivative of a polynomial in **ascending** power order
+ * (`c[0] + c[1]*x + ...`), matching `numpy.polynomial.polynomial.polyder`.
  *
- * @param coeffs - Polynomial coefficients (index = power)
- * @param n - Number of derivatives to take (default 1)
- * @returns Derivative polynomial coefficients
+ * Also supports:
+ * - Scaling factor `scl` applied at each differentiation step (`polyder(c, m, scl)`).
+ * - 2-D coefficient arrays along `axis` (`0` or `1`).
+ * - Options object `polyder(c, { m?, scl?, axis?, order? })`, including
+ *   `order: 'descending'` for legacy `numpy.polyder` / MATLAB `polyder`.
+ * - MATLAB product/quotient derivative forms: `polyder(a, b)` differentiates `a * b`,
+ *   and `polyder(a, b, { quotient: true })` returns `{ numerator, denominator }` for `d/dx(a / b)`.
+ *
+ * @param coeffs - Polynomial coefficients (1-D vector or 2-D array; ascending power order by default)
+ * @param mOrBOrOptions - Derivative order `m` (default `1`), second polynomial `b`, or options object
+ * @param sclOrOptions - Scaling factor `scl` (default `1`) or binary options `{ quotient?, order? }`
+ * @param axis - Axis for 2-D arrays (`0` or `1`, default `0`)
+ * @returns Derivative polynomial coefficients (or `{ numerator, denominator }` for quotient form)
  *
  * @example
  * ```typescript
  * polyder([1, 2, 3]); // [2, 6] => derivative of 1+2x+3x^2
- * polyder([1, 2, 3, 4], 2); // [6, 24] => second derivative
+ * polyder([1, 2, 3, 4], 2, 3); // [54, 216]
+ * polyder([1, 1], [2, 3]); // [5, 6] => d/dx((1+x)(2+3x))
  * ```
  */
-export const polyder = /* @__PURE__ */ optionalVectorTransform(
-  'polyder',
-  'number',
-  differentiateCoefficients
-);
-
-function differentiateCoefficients(coeffs: readonly number[], n: number = 1): number[] {
-  if (n < 0 || !Number.isInteger(n)) {
-    throw new Error('Derivative order must be a non-negative integer');
-  }
-  let result = [...coeffs];
-  for (let k = 0; k < n; k++) {
-    if (result.length <= 1) return [0];
-    result = result.slice(1).map((c, i) => c * (i + 1));
-  }
-  return result;
-}
+export const polyder = /* @__PURE__ */ mathTyped('polyder', {
+  any: polyderValue,
+  'any, any': polyderValue,
+  'any, any, any': polyderValue,
+  'any, any, any, number': polyderValue,
+}) as {
+  (coeffs: readonly number[] | Float64Array, m?: number, scl?: number): number[];
+  (coeffs: readonly number[] | Float64Array, options: PolyDerOptions): number[];
+  (coeffs: VectorMatrix, m?: number, scl?: number): OutputMatrix;
+  (coeffs: VectorMatrix, options: PolyDerOptions): OutputMatrix;
+  (
+    coeffs: readonly (readonly number[])[],
+    mOrOptions?: number | PolyDerOptions,
+    scl?: number,
+    axis?: 0 | 1
+  ): number[][];
+  (
+    a: readonly number[] | Float64Array,
+    b: readonly number[] | Float64Array,
+    options?: { quotient?: false; order?: PolynomialOrder }
+  ): number[];
+  (
+    a: readonly number[] | Float64Array | VectorMatrix,
+    b: readonly number[] | Float64Array | VectorMatrix,
+    options: { quotient: true; order?: PolynomialOrder }
+  ): PolyDerQuotientResult;
+  (
+    a: VectorMatrix,
+    b: readonly number[] | Float64Array | VectorMatrix,
+    options?: { quotient?: false; order?: PolynomialOrder }
+  ): OutputMatrix;
+  (
+    a: readonly number[] | Float64Array,
+    b: VectorMatrix,
+    options?: { quotient?: false; order?: PolynomialOrder }
+  ): OutputMatrix;
+};
 
 /**
  * Compute the GCD of two polynomials. The result is monic (leading coefficient = 1).
@@ -1130,6 +1434,12 @@ export function cancel(expr: string): string {
     }
   }
 
+  // Multivariate (and general exact-Q) rational cancellation via exact polynomial GCD.
+  if (univariateVars.length >= 2) {
+    const mvCancelled = cancelRationalExpr(expr);
+    if (mvCancelled !== null) return mvCancelled;
+  }
+
   // Plain numeric fraction
   const fracMatch = expr.match(/^\s*(-?\d+)\s*\/\s*(-?\d+)\s*$/);
   if (fracMatch) {
@@ -1157,21 +1467,22 @@ export function cancel(expr: string): string {
     return cancel(`${a * d}/${b * c}`);
   }
 
+  // Fallback for rational-coefficient univariate fractions (e.g. (x^2/2 - 1/2)/(x - 1))
+  if (univariateVars.length === 1) {
+    const exactCancelled = cancelRationalExpr(expr);
+    if (exactCancelled !== null) return exactCancelled;
+  }
+
   return expr;
 }
 
 /**
  * Combine a sum of rational terms into a single fraction over a common
- * (not necessarily lowest) denominator.
+ * denominator.
  *
- * **Univariate rationals** (a single variable, e.g. `1/x + 1/(x+1)`) are
- * combined EXACTLY: the common denominator is the product of every term's
- * denominator, and the numerator is the exact polynomial sum
- * `Σ numᵢ · Π_{j≠i} denⱼ`, simplified via `polyFromExpression`/`polyToString`:
- * `together('1/x + 1/(x+1)')` → `'(2*x + 1)/((x)*((x+1)))'`.
- *
- * Everything else (no variable, i.e. purely numeric) falls back to the
- * original numeric-fraction addition below.
+ * **Univariate and multivariate rationals** (e.g. `1/x + 1/(x+1)`,
+ * `1/x + 1/y`) are combined EXACTLY over a common denominator.
+ * Purely numeric fractions (`1/2 + 1/3`) are reduced to lowest terms.
  *
  * @param expr - Expression string
  * @returns Combined expression
@@ -1196,9 +1507,12 @@ export function together(expr: string): string {
         return `(${numeratorStr})/(${denominatorStr})`;
       }
     } catch {
-      // Not a pure single-variable rational expression — fall back to the
-      // legacy numeric-only path below.
+      // Fall through to exact rational combiner
     }
+  }
+  if (univariateVars.length >= 2) {
+    const mvCombined = togetherRationalExpr(expr);
+    if (mvCombined !== null) return mvCombined;
   }
 
   const match = expr.match(/^\s*(-?\d+)\s*\/\s*(-?\d+)\s*\+\s*(-?\d+)\s*\/\s*(-?\d+)\s*$/);
@@ -1218,25 +1532,24 @@ export function together(expr: string): string {
 /**
  * Partial fraction decomposition.
  *
- * **Univariate rationals with a fully-factorable denominator** (distinct
- * rational roots only — repeated roots are out of scope) are decomposed via
- * the cover-up/residue method: `apart('1/(x^2-1)')` →
- * `'1/(2*(x - 1)) - 1/(2*(x + 1))'`. An improper fraction (numerator degree ≥
- * denominator degree) is first split into a polynomial quotient + proper
- * remainder via `polynomialQuotient`/`polynomialRemainder`.
+ * **Univariate rational functions over Q** are decomposed exactly via
+ * denominator factorization (`factorUnivariateZ`) and exact-Q Gauss-Jordan
+ * partial-fraction solving, handling distinct linear factors, repeated linear
+ * factors (`1/((x-1)^2*(x+2))`, `(x+3)/(x-1)^2`), irreducible quadratic and
+ * higher-degree factors (`(x^3+1)/((x-1)*(x^2+1))`), non-monic denominators,
+ * and improper rational functions.
  *
- * Everything else (no variable — i.e. purely numeric — multiple variables,
- * or a denominator that doesn't factor into distinct rational linear
- * factors) falls back to the original numeric-only path below.
+ * Purely numeric fractions (`7/3`) split into integer + proper remainder (`2 + 1/3`).
  *
  * @param expr - Expression string
+ * @param variable - Optional decomposition variable (inferred when omitted)
  * @returns Decomposed expression
  */
-export function apart(expr: string): string {
+export function apart(expr: string, variable?: string): string {
   const univariateVars = variables(expr);
   if (univariateVars.length === 1) {
     try {
-      const v = univariateVars[0];
+      const v = variable ?? univariateVars[0];
       const topTerms = splitTopLevelSum(expr);
       if (topTerms.length === 1) {
         const { nums, dens } = splitProductChain(topTerms[0]);
@@ -1256,12 +1569,20 @@ export function apart(expr: string): string {
               if (degree(r) === 0 && r[0] === 0) {
                 return idealPolyToString(denseToPoly(q), [v]);
               }
-              quotientPrefix = `${idealPolyToString(denseToPoly(q), [v])} + `;
-              Nint = r.map((c) => Math.round(c));
+              if (q.every(isNearInt) && r.every(isNearInt)) {
+                quotientPrefix = `${idealPolyToString(denseToPoly(q), [v])} + `;
+                Nint = r.map((c) => Math.round(c));
+              }
             }
 
             const { roots, remainder, repeated } = findRationalLinearFactors(Dint);
-            if (!repeated && degree(remainder) === 0 && roots.length === degree(Dint)) {
+            const hasQuotient = quotientPrefix !== '';
+            if (
+              !repeated &&
+              degree(remainder) === 0 &&
+              roots.length === degree(Dint) &&
+              hasQuotient === degree(N) >= degree(D)
+            ) {
               const Dprime = polyder(Dint);
               const termStrs = roots.map((root) => {
                 const nAtRoot = ratPolyval(Nint, root);
@@ -1279,9 +1600,14 @@ export function apart(expr: string): string {
         }
       }
     } catch {
-      // Not a pure single-variable rational expression, or the denominator
-      // doesn't factor into distinct rational linear factors — fall back to
-      // the legacy numeric-only path below.
+      // Fall through to exact-Q partial-fraction engine below
+    }
+    // Exact-Q engine: handles repeated linear factors, irreducible quadratics,
+    // higher-degree irreducibles, non-monic denominators, and rational coefficients.
+    try {
+      return exactPartialFractions(expr, variable).text;
+    } catch {
+      // Not a univariate rational function — fall through to numeric path
     }
   }
 

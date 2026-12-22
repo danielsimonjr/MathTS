@@ -1,9 +1,17 @@
+import { Complex } from '@danielsimonjr/mathts-core';
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
-import { gammaincScalar } from '@danielsimonjr/mathts-core/special';
+import { _lgamma, gammaincScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
-import { _withSampleCount, _sampleNDispatch } from './sampling.js';
+import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
-import { _logFactorial } from './scalars.js';
+import { buildDistribution } from './family-core/distribution-builder.js';
+import { stirlingSecondTable } from './family-core/moments-engine.js';
+import {
+  invertDiscreteIsf,
+  invertDiscreteQuantile,
+  logGammaincScalar,
+  logGammaincpScalar,
+} from './family-core/tail-math.js';
 
 // ======================================================================// poissonDist
 // ======================================================================
@@ -23,6 +31,7 @@ export function poissonDist(lambda: f64): Distribution {
   _noIgnoredOptions('poissonDist', arguments, 1);
   lambda = _numberArg('poissonDist', 'lambda', lambda);
   if (lambda <= 0) throw prefixedDomainError('poissonDist', 'lambda must be positive');
+  const logLambda = Math.log(lambda);
   const drawBatch = (count: number, rng: () => number): Float64Array => {
     const out = new Float64Array(count);
     const L = Math.exp(-lambda);
@@ -37,44 +46,102 @@ export function poissonDist(lambda: f64): Distribution {
     }
     return out;
   };
-  return _withSampleCount(
-    {
-      pdf: (k: f64) => {
-        if (!Number.isInteger(k) || k < 0) return 0;
-        return Math.exp(k * Math.log(lambda) - lambda - _logFactorial(k));
-      },
-      cdf: (k: f64) => {
-        if (k < 0) return 0;
-        const kInt = Math.floor(k);
-        // P(X <= k) = Q(k+1, lambda) = 1 - P(k+1, lambda)
-        return 1 - gammaincScalar(kInt + 1, lambda);
-      },
-      quantile: (p: f64) => {
-        if (p !== p) return NaN;
-        if (p <= 0) return 0;
-        if (p >= 1) return Infinity;
-        let cumul = 0;
-        for (let k = 0; k < 1000; k++) {
-          cumul += Math.exp(k * Math.log(lambda) - lambda - _logFactorial(k));
-          if (cumul >= p) return k;
-        }
-        return Infinity;
-      },
-      mean: lambda,
-      variance: lambda,
-      sample: () => {
-        // Knuth's algorithm
-        const L = Math.exp(-lambda);
-        let k = 0;
-        let p = 1;
-        do {
-          k++;
-          p *= Math.random();
-        } while (p > L);
-        return k - 1;
-      },
-      sampleN: (n: number, opts?: SampleNOptions) => _sampleNDispatch(null, [], n, opts, drawBatch),
+
+  const logpmfFn = (k: f64): f64 => {
+    if (Number.isNaN(k)) return NaN;
+    if (!Number.isInteger(k) || k < 0) return -Infinity;
+    return k * logLambda - lambda - _lgamma(k + 1);
+  };
+  const pmfFn = (k: f64): f64 => {
+    if (Number.isNaN(k)) return NaN;
+    const lp = logpmfFn(k);
+    return lp === -Infinity ? 0 : Math.exp(lp);
+  };
+  // P(X <= k) = Q(k + 1, lambda), P(X > k) = P(k + 1, lambda)
+  const cdfFn = (k: f64): f64 => {
+    if (Number.isNaN(k)) return NaN;
+    if (k < 0) return 0;
+    if (k === Infinity) return 1;
+    return gammaincpScalar(Math.floor(k) + 1, lambda);
+  };
+  const sfFn = (k: f64): f64 => {
+    if (Number.isNaN(k)) return NaN;
+    if (k < 0) return 1;
+    if (k === Infinity) return 0;
+    return gammaincScalar(Math.floor(k) + 1, lambda);
+  };
+
+  return buildDistribution({
+    kind: 'discrete',
+    loc: 0,
+    scale: 1,
+    support: [0, Infinity],
+    pdf: pmfFn,
+    logpdf: logpmfFn,
+    cdf: cdfFn,
+    logcdf: (k: f64) => {
+      if (Number.isNaN(k)) return NaN;
+      if (k < 0) return -Infinity;
+      if (k === Infinity) return 0;
+      return logGammaincpScalar(Math.floor(k) + 1, lambda);
     },
-    drawBatch
-  );
+    sf: sfFn,
+    logsf: (k: f64) => {
+      if (Number.isNaN(k)) return NaN;
+      if (k < 0) return 0;
+      if (k === Infinity) return -Infinity;
+      return logGammaincScalar(Math.floor(k) + 1, lambda);
+    },
+    quantile: (p: f64) => {
+      if (Number.isNaN(p)) return NaN;
+      if (p <= 0) return 0;
+      if (p >= 1) return Infinity;
+      return invertDiscreteQuantile(p, cdfFn, 0, Infinity, lambda);
+    },
+    isf: (q: f64) => invertDiscreteIsf(q, sfFn, 0, Infinity, lambda),
+    mean: lambda,
+    variance: lambda,
+    skewness: 1 / Math.sqrt(lambda),
+    kurtosis: 1 / lambda,
+    mode: Math.floor(lambda),
+    rawMoment: (n: number) => {
+      // Touchard polynomial T_n(lambda) = sum_{k=1}^n S(n, k) * lambda^k
+      const S = stirlingSecondTable(n);
+      let sum = 0;
+      let powL = lambda;
+      for (let k = 1; k <= n; k++) {
+        sum += S[n][k] * powL;
+        powL *= lambda;
+      }
+      return sum;
+    },
+    characteristicFunction: (t: f64) => {
+      if (Number.isNaN(t)) return new Complex(NaN, NaN);
+      const re = lambda * (Math.cos(t) - 1);
+      const im = lambda * Math.sin(t);
+      const mag = Math.exp(re);
+      return new Complex(mag * Math.cos(im), mag * Math.sin(im));
+    },
+    mgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.exp(lambda * Math.expm1(t))),
+    fmgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.exp(lambda * (t - 1))),
+    cumulant: (n: number) => {
+      if (!Number.isInteger(n) || n < 1) {
+        throw new RangeError(`cumulant: order must be a positive integer (got ${n})`);
+      }
+      return lambda;
+    },
+    sample: () => {
+      // Knuth's algorithm
+      const L = Math.exp(-lambda);
+      let k = 0;
+      let p = 1;
+      do {
+        k++;
+        p *= Math.random();
+      } while (p > L);
+      return k - 1;
+    },
+    drawBatch,
+    sampleN: (n: number, opts?: SampleNOptions) => _sampleNDispatch(null, [], n, opts, drawBatch),
+  });
 }

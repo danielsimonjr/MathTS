@@ -9,7 +9,7 @@
  */
 
 import { airyBiScalar, besselYScalar } from '@danielsimonjr/mathts-core/special';
-import { airyBiPrimeScalar } from '../gamma-zeta/everyday-scalars.js';
+import { everydayAiryBiPrimeScalar } from '../gamma-zeta/everyday-scalars.js';
 import { assertLoopOrder } from '../../shared/limits.js';
 
 /** Largest zero index accepted by `BesselYZero`. */
@@ -34,7 +34,7 @@ function airyBiZeroMag(k: number): number {
   let t = Math.pow(t0, 2 / 3);
   for (let i = 0; i < 4; i++) {
     const f = airyBiScalar(-t);
-    const fp = -airyBiPrimeScalar(-t);
+    const fp = -everydayAiryBiPrimeScalar(-t);
     const dt = f / fp;
     t -= dt;
     if (Math.abs(dt) <= 1e-14 * t) break;

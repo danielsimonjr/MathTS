@@ -338,10 +338,10 @@ export function buildTerm(c: f64, varName: string, x0: f64, power: number): stri
 }
 
 // =============================================================================
-// Variable assumptions store (module-level state)
+// Variable assumptions store (module-level state shared with typed/algebra)
 // =============================================================================
 
-export const assumptions: Map<string, Set<string>> = new Map();
+export { assumptions } from '../../typed/algebra/assumptions-store.js';
 
 export { factorial as casFactorial, type MathNode as ParsedNode };
 

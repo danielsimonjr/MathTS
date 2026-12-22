@@ -4,7 +4,7 @@
  */
 import { svd } from '@danielsimonjr/mathts-matrix';
 import { numberVector, readSkip, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { solveLeastSquaresQR } from './hist-detrend-ext.js';
+import { solveDetrendLeastSquaresQR } from './hist-detrend-ext.js';
 import {
   medianOfSorted,
   movmean,
@@ -252,7 +252,7 @@ function smoothLoess1D(
         }
         nextFit[i] = den > 0 ? num / den : NaN;
       } else {
-        const coeffs = solveLeastSquaresQR(A, b);
+        const coeffs = solveDetrendLeastSquaresQR(A, b);
         nextFit[i] = coeffs[0];
       }
     }
@@ -366,7 +366,7 @@ function smoothSgolay1D(
       A[m] = row;
       b[m] = a[pts[m]];
     }
-    const coeffs = solveLeastSquaresQR(A, b);
+    const coeffs = solveDetrendLeastSquaresQR(A, b);
     out[i] = coeffs[0];
   }
   return out;
@@ -722,7 +722,7 @@ export function smoothdata2(
             }
             nextOut[r][c] = den > 0 ? num / den : NaN;
           } else {
-            nextOut[r][c] = solveLeastSquaresQR(design, rhs)[0];
+            nextOut[r][c] = solveDetrendLeastSquaresQR(design, rhs)[0];
           }
         }
       }

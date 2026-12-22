@@ -5,7 +5,7 @@
  */
 import {
   assertFiniteMatrix2D,
-  assertPositiveInt,
+  assertDoePositiveInt,
   buildModelMatrix,
   computeXtX,
   evaluateModelRow,
@@ -51,7 +51,7 @@ export function candgen(
   model: DoeModelSpec = 'linear',
   opts?: CandGenOptions
 ): CandGenResult {
-  const k = assertPositiveInt('candgen', 'numFactors', numFactors, 15);
+  const k = assertDoePositiveInt('candgen', 'numFactors', numFactors, 15);
   const terms = expandModelTerms('candgen', k, model);
   let maxDeg = 1;
   for (const row of terms) {
@@ -63,8 +63,8 @@ export function candgen(
   let candidates: number[][];
   if (opts?.levels !== undefined) {
     const levelCounts = Array.isArray(opts.levels)
-      ? opts.levels.map((lv, j) => assertPositiveInt('candgen', `levels[${j}]`, lv))
-      : new Array<number>(k).fill(assertPositiveInt('candgen', 'levels', opts.levels));
+      ? opts.levels.map((lv, j) => assertDoePositiveInt('candgen', `levels[${j}]`, lv))
+      : new Array<number>(k).fill(assertDoePositiveInt('candgen', 'levels', opts.levels));
     if (levelCounts.length !== k) {
       throw new RangeError(`candgen: levels array length (${levelCounts.length}) must equal ${k}`);
     }
@@ -154,15 +154,16 @@ export function candexch(
   const cand = assertFiniteMatrix2D('candexch', 'fxcand', fxcand, 1, 1);
   const M = cand.length;
   const p = cand[0].length;
-  const nRuns = assertPositiveInt('candexch', 'numRuns', numRuns);
+  const nRuns = assertDoePositiveInt('candexch', 'numRuns', numRuns);
   if (nRuns < p) {
     throw new RangeError(
       `candexch: numRuns (${nRuns}) must be at least the number of model terms (${p})`
     );
   }
-  const tries = opts?.tries === undefined ? 5 : assertPositiveInt('candexch', 'tries', opts.tries);
+  const tries =
+    opts?.tries === undefined ? 5 : assertDoePositiveInt('candexch', 'tries', opts.tries);
   const maxIter =
-    opts?.maxIter === undefined ? 50 : assertPositiveInt('candexch', 'maxIter', opts.maxIter);
+    opts?.maxIter === undefined ? 50 : assertDoePositiveInt('candexch', 'maxIter', opts.maxIter);
 
   let startRows: number[] | null = null;
   if (opts?.start !== undefined) {
@@ -372,8 +373,8 @@ export function cordexch(
   model: DoeModelSpec = 'linear',
   opts?: CordExchOptions
 ): CordExchResult {
-  const k = assertPositiveInt('cordexch', 'numFactors', numFactors, 20);
-  const nRuns = assertPositiveInt('cordexch', 'numRuns', numRuns);
+  const k = assertDoePositiveInt('cordexch', 'numFactors', numFactors, 20);
+  const nRuns = assertDoePositiveInt('cordexch', 'numRuns', numRuns);
   const terms = expandModelTerms('cordexch', k, model);
   const p = terms.length;
   if (nRuns < p) {
@@ -381,9 +382,10 @@ export function cordexch(
       `cordexch: numRuns (${nRuns}) must be at least the number of model terms (${p})`
     );
   }
-  const tries = opts?.tries === undefined ? 5 : assertPositiveInt('cordexch', 'tries', opts.tries);
+  const tries =
+    opts?.tries === undefined ? 5 : assertDoePositiveInt('cordexch', 'tries', opts.tries);
   const maxIter =
-    opts?.maxIter === undefined ? 50 : assertPositiveInt('cordexch', 'maxIter', opts.maxIter);
+    opts?.maxIter === undefined ? 50 : assertDoePositiveInt('cordexch', 'maxIter', opts.maxIter);
 
   const grids = buildFactorGrids('cordexch', k, terms, opts?.bounds, opts?.levels);
   let initDesign: number[][] | null = null;
@@ -447,7 +449,7 @@ export function daugment(
   const start = assertFiniteMatrix2D('daugment', 'startDesign', startDesign, 1, 1);
   const n0 = start.length;
   const k = start[0].length;
-  const nAdd = assertPositiveInt('daugment', 'numRuns', numRuns);
+  const nAdd = assertDoePositiveInt('daugment', 'numRuns', numRuns);
   const totalRuns = n0 + nAdd;
   const terms = expandModelTerms('daugment', k, model);
   const p = terms.length;
@@ -456,9 +458,10 @@ export function daugment(
       `daugment: combined runs (${totalRuns}) must be at least the number of model terms (${p})`
     );
   }
-  const tries = opts?.tries === undefined ? 5 : assertPositiveInt('daugment', 'tries', opts.tries);
+  const tries =
+    opts?.tries === undefined ? 5 : assertDoePositiveInt('daugment', 'tries', opts.tries);
   const maxIter =
-    opts?.maxIter === undefined ? 50 : assertPositiveInt('daugment', 'maxIter', opts.maxIter);
+    opts?.maxIter === undefined ? 50 : assertDoePositiveInt('daugment', 'maxIter', opts.maxIter);
 
   const grids = buildFactorGrids('daugment', k, terms, opts?.bounds, opts?.levels);
   const rng = makeInternalRng('daugment', opts?.seed);
@@ -521,7 +524,7 @@ export function dcovary(
   model: DoeModelSpec = 'linear',
   opts?: Omit<CordExchOptions, 'initDesign'>
 ): DCovaryResult {
-  const k = assertPositiveInt('dcovary', 'numFactors', numFactors, 20);
+  const k = assertDoePositiveInt('dcovary', 'numFactors', numFactors, 20);
   const covMat = assertFiniteMatrix2D('dcovary', 'covariates', covariates, 1, 1);
   const nRuns = covMat.length;
   const nCov = covMat[0].length;
@@ -533,9 +536,10 @@ export function dcovary(
       `dcovary: covariate row count (${nRuns}) must be at least the number of model terms (${p})`
     );
   }
-  const tries = opts?.tries === undefined ? 5 : assertPositiveInt('dcovary', 'tries', opts.tries);
+  const tries =
+    opts?.tries === undefined ? 5 : assertDoePositiveInt('dcovary', 'tries', opts.tries);
   const maxIter =
-    opts?.maxIter === undefined ? 50 : assertPositiveInt('dcovary', 'maxIter', opts.maxIter);
+    opts?.maxIter === undefined ? 50 : assertDoePositiveInt('dcovary', 'maxIter', opts.maxIter);
 
   const grids = buildFactorGrids(
     'dcovary',
@@ -643,8 +647,8 @@ export function optimalDOE(
   numRuns: number,
   opts?: OptimalDOEOptions
 ): OptimalDOEResult {
-  const k = assertPositiveInt('optimalDOE', 'numFactors', numFactors, 20);
-  const nRuns = assertPositiveInt('optimalDOE', 'numRuns', numRuns);
+  const k = assertDoePositiveInt('optimalDOE', 'numFactors', numFactors, 20);
+  const nRuns = assertDoePositiveInt('optimalDOE', 'numRuns', numRuns);
   const criterion: OptimalDOECriterion = opts?.criterion ?? 'D';
   if (criterion !== 'D' && criterion !== 'A' && criterion !== 'I' && criterion !== 'G') {
     throw new TypeError("optimalDOE: criterion must be 'D', 'A', 'I', or 'G'");
@@ -696,9 +700,11 @@ export function optimalDOE(
       );
     }
     const tries =
-      opts?.tries === undefined ? 5 : assertPositiveInt('optimalDOE', 'tries', opts.tries);
+      opts?.tries === undefined ? 5 : assertDoePositiveInt('optimalDOE', 'tries', opts.tries);
     const maxIter =
-      opts?.maxIter === undefined ? 30 : assertPositiveInt('optimalDOE', 'maxIter', opts.maxIter);
+      opts?.maxIter === undefined
+        ? 30
+        : assertDoePositiveInt('optimalDOE', 'maxIter', opts.maxIter);
     const rng = makeInternalRng('optimalDOE', opts?.seed);
 
     // Precompute moment matrix W = (1/M) * F^T F for I-optimality.
@@ -895,9 +901,9 @@ function buildFactorGrids(
     if (levels === undefined) {
       nLv = Math.max(2, maxDeg + 1);
     } else if (typeof levels === 'number') {
-      nLv = assertPositiveInt(fn, 'levels', levels);
+      nLv = assertDoePositiveInt(fn, 'levels', levels);
     } else if (Array.isArray(levels) && levels.length === k) {
-      nLv = assertPositiveInt(fn, `levels[${j}]`, levels[j]);
+      nLv = assertDoePositiveInt(fn, `levels[${j}]`, levels[j]);
     } else {
       throw new RangeError(`${fn}: levels must be a positive integer or length-${k} array`);
     }

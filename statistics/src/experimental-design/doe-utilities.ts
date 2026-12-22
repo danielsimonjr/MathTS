@@ -12,8 +12,8 @@ import {
   assertFiniteMatrix2D,
   assertDoeFiniteNumber,
   assertFiniteVector,
-  assertNonNegativeInt,
-  assertPositiveInt,
+  assertDoeNonNegativeInt,
+  assertDoePositiveInt,
   makeInternalRng,
   matVecMul,
   type DoeSeed,
@@ -49,7 +49,7 @@ export function addReplicates(
   opts?: AddReplicatesOptions
 ): number[][] {
   const mat = assertFiniteMatrix2D('addReplicates', 'design', design, 1, 1);
-  const extra = assertNonNegativeInt('addReplicates', 'numReplicates', numReplicates);
+  const extra = assertDoeNonNegativeInt('addReplicates', 'numReplicates', numReplicates);
   const addBlock = opts?.blockColumn === true;
   const out: number[][] = [];
   for (let rep = 0; rep <= extra; rep++) {
@@ -92,7 +92,7 @@ export function addruns(
   const out = mat.map((r) => r.slice());
 
   if (typeof runsToAdd === 'number') {
-    const nAdd = assertNonNegativeInt('addruns', 'runsToAdd', runsToAdd);
+    const nAdd = assertDoeNonNegativeInt('addruns', 'runsToAdd', runsToAdd);
     let template: number[];
     if (opts?.values !== undefined) {
       template = assertFiniteVector('addruns', 'values', opts.values, k);
@@ -386,7 +386,7 @@ export function effects(
   const maxOrder =
     opts?.maxOrder === undefined
       ? Math.min(2, k)
-      : assertPositiveInt('effects', 'maxOrder', opts.maxOrder, k);
+      : assertDoePositiveInt('effects', 'maxOrder', opts.maxOrder, k);
   const factorNames =
     opts?.factorNames !== undefined
       ? [...opts.factorNames]

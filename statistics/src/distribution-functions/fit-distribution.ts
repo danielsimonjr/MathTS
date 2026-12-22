@@ -24,9 +24,52 @@ import { type VectorMatrix, vectorCoordinates } from '@danielsimonjr/mathts-matr
 
 import { digamma as _digamma, lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
 import { secantNumeric } from '@danielsimonjr/mathts-core/internal';
+import { CensoredData } from '../survival-analysis/censored-data.js';
+import {
+  fitBernoulli,
+  fitBeta,
+  fitBinomial,
+  fitCauchy,
+  fitCensoredDistribution,
+  fitChi2,
+  fitGeometric,
+  fitGumbel,
+  fitInvGauss,
+  fitLaplace,
+  fitLogistic,
+  fitNegBinomial,
+  fitPareto,
+  fitRayleigh,
+  fitStudentT,
+  fitTriangular,
+  fitUniform,
+  fitWeibull,
+} from './fit-extended.js';
 
 /** Supported distribution families for {@link fitDistribution}. */
-export type DistributionName = 'normal' | 'exponential' | 'lognormal' | 'poisson' | 'gamma';
+export type DistributionName =
+  | 'normal'
+  | 'exponential'
+  | 'lognormal'
+  | 'poisson'
+  | 'gamma'
+  | 'uniform'
+  | 'beta'
+  | 'weibull'
+  | 'pareto'
+  | 'rayleigh'
+  | 'gumbel'
+  | 'invgauss'
+  | 'chi2'
+  | 't'
+  | 'cauchy'
+  | 'laplace'
+  | 'logistic'
+  | 'geometric'
+  | 'bernoulli'
+  | 'binomial'
+  | 'nbinom'
+  | 'triangular';
 
 /** Result of {@link fitDistribution}: fitted parameters + achieved log-likelihood. */
 export interface FitDistributionResult {
@@ -129,10 +172,10 @@ function fitGamma(data: readonly number[]): FitDistributionResult {
 }
 
 /**
- * Fit a distribution to `data` by maximum likelihood.
+ * Fit a distribution to `data` (or {@link CensoredData}) by maximum likelihood.
  *
- * @param name - Distribution family: 'normal' | 'exponential' | 'lognormal' | 'poisson' | 'gamma'
- * @param data - Sample data
+ * @param name - Distribution family name
+ * @param data - Sample data array, vector matrix, or {@link CensoredData}
  * @returns Fitted parameters and the log-likelihood achieved under them
  *
  * @example
@@ -148,8 +191,11 @@ export const fitDistribution = /* @__PURE__ */ mathTyped('fitDistribution', {
 
 function fitDistributionValue(
   name: DistributionName,
-  input: readonly number[] | VectorMatrix
+  input: readonly number[] | VectorMatrix | CensoredData
 ): FitDistributionResult {
+  if (input instanceof CensoredData) {
+    return fitCensoredDistribution(name, input);
+  }
   const data = matrixVector(input) ? vectorCoordinates('fitDistribution', input) : input;
   if (data.length === 0) {
     throw new Error('fitDistribution: data must be non-empty');
@@ -165,6 +211,40 @@ function fitDistributionValue(
       return fitPoisson(data);
     case 'gamma':
       return fitGamma(data);
+    case 'uniform':
+      return fitUniform(data);
+    case 'beta':
+      return fitBeta(data);
+    case 'weibull':
+      return fitWeibull(data);
+    case 'pareto':
+      return fitPareto(data);
+    case 'rayleigh':
+      return fitRayleigh(data);
+    case 'gumbel':
+      return fitGumbel(data);
+    case 'invgauss':
+      return fitInvGauss(data);
+    case 'chi2':
+      return fitChi2(data);
+    case 't':
+      return fitStudentT(data);
+    case 'cauchy':
+      return fitCauchy(data);
+    case 'laplace':
+      return fitLaplace(data);
+    case 'logistic':
+      return fitLogistic(data);
+    case 'geometric':
+      return fitGeometric(data);
+    case 'bernoulli':
+      return fitBernoulli(data);
+    case 'binomial':
+      return fitBinomial(data);
+    case 'nbinom':
+      return fitNegBinomial(data);
+    case 'triangular':
+      return fitTriangular(data);
     default: {
       const _exhaustive: never = name;
       throw new Error(`fitDistribution: unknown distribution '${_exhaustive as string}'`);

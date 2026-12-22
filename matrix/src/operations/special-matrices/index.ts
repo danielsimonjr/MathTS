@@ -89,6 +89,6 @@ export type {
   ScalarEntry,
   BoxedMatrixLike,
   ComplexOrRealMatrixInput,
-  RealVectorInput,
+  SpecialMatrixVectorInput,
   ComplexVectorInput,
 } from './matrix-input.js';

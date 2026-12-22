@@ -424,16 +424,23 @@ export function withIdentityValidation(fn: UnaryLike): (...args: unknown[]) => u
 // #1587 — erf under the BigNumber config
 // =============================================================================
 
-/** mathjs scope and instance `erf` reject BigNumber and Fraction (#1587). */
+/**
+ * mathjs scope and instance `erf` reject BigNumber, Fraction, and Complex (#1587, #1627).
+ * The typed metadata (`signatures`) comes from the mathjs-shaped erf of the compat
+ * bridge, so the wrapper reports the `number` and `Array | Matrix` signatures of
+ * mathjs rather than the native Fraction, BigNumber, and Complex extensions (#1709).
+ */
 export function createCompatErfExpression(native: UnaryLike): (...args: unknown[]) => unknown {
-  return keepSurface(native, (...args: unknown[]): unknown => {
+  return keepSurface(factory_compatBridge.erf, (...args: unknown[]): unknown => {
     try {
       const value = args[0];
       const rejectedType = isFractionLike(value)
         ? 'Fraction'
         : isBigNumberLike(value) || isOwnBigNumber(value)
           ? 'BigNumber'
-          : undefined;
+          : isComplexLike(value)
+            ? 'Complex'
+            : undefined;
       if (rejectedType) {
         // MathJS exposes erf with the dispatcher name 'name'.
         throw new TypeError(

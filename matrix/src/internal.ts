@@ -35,7 +35,7 @@ export {
   isBadLuFactorPivot,
   pivotTolerance,
 } from './bridge/matrix-factories/pivot-tolerance.js';
-export { createQr } from './bridge/matrix-factories/qr.js';
+export { createQr, createQrForCompat } from './bridge/matrix-factories/qr.js';
 export { createReshape } from './bridge/matrix-factories/collection-ops/reshape.js';
 export { createSize } from './bridge/matrix-factories/collection-ops/size.js';
 export {

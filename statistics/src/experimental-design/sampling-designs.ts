@@ -15,7 +15,7 @@ import {
   assertFiniteMatrix2D,
   assertDoeFiniteNumber,
   assertFiniteVector,
-  assertPositiveInt,
+  assertDoePositiveInt,
   makeInternalRng,
   type DoeSeed,
 } from './helpers.js';
@@ -57,8 +57,8 @@ export interface LhsDesignOptions {
  * @returns `n x p` matrix with entries in `(0, 1)`
  */
 export function lhsdesign(n: number, p: number, opts?: LhsDesignOptions): number[][] {
-  const nRows = assertPositiveInt('lhsdesign', 'n', n);
-  const nCols = assertPositiveInt('lhsdesign', 'p', p);
+  const nRows = assertDoePositiveInt('lhsdesign', 'n', n);
+  const nCols = assertDoePositiveInt('lhsdesign', 'p', p);
 
   const smooth = opts?.smooth ?? 'on';
   if (smooth !== 'on' && smooth !== 'off') {
@@ -71,7 +71,7 @@ export function lhsdesign(n: number, p: number, opts?: LhsDesignOptions): number
   const iterations =
     opts?.iterations === undefined
       ? 5
-      : assertPositiveInt('lhsdesign', 'iterations', opts.iterations);
+      : assertDoePositiveInt('lhsdesign', 'iterations', opts.iterations);
 
   const scramble = smooth === 'on';
   const totalIter = criterion === 'none' || nRows <= 1 ? 1 : iterations;
@@ -198,7 +198,7 @@ export function lhsnorm(
   if (covMat.length !== p || covMat[0].length !== p) {
     throw new RangeError(`lhsnorm: sigma must be a ${p}x${p} matrix matching mu length`);
   }
-  const nRows = assertPositiveInt('lhsnorm', 'n', n);
+  const nRows = assertDoePositiveInt('lhsnorm', 'n', n);
   const smooth = opts?.smooth ?? 'on';
   if (smooth !== 'on' && smooth !== 'off') {
     throw new TypeError("lhsnorm: smooth must be 'on' or 'off'");
@@ -279,7 +279,7 @@ function clampProb(p: number): number {
 // =============================================================================
 
 /** Distribution specifier returned by {@link Normal}, {@link LogNormal}, {@link Uniform}, {@link Weibull}. */
-export interface MonteCarloDistSpec extends Distribution {
+export interface MonteCarloDistSpec extends Omit<Distribution, 'kind'> {
   /** Distribution family tag (`'Normal'`, `'LogNormal'`, `'Uniform'`, `'Weibull'`). */
   readonly kind: 'Normal' | 'LogNormal' | 'Uniform' | 'Weibull';
   /** Underlying distribution parameter tuple. */
@@ -292,14 +292,9 @@ function wrapMonteCarloSpec(
   dist: Distribution
 ): MonteCarloDistSpec {
   return {
+    ...dist,
     kind,
     params,
-    pdf: dist.pdf,
-    cdf: dist.cdf,
-    quantile: dist.quantile,
-    mean: dist.mean,
-    variance: dist.variance,
-    sample: dist.sample,
     sampleN: (n: number, opts?: SampleNOptions) => dist.sampleN(n, opts),
   };
 }
@@ -392,7 +387,7 @@ export interface MonteCarloSimResult {
   quantiles: { p5: number; p25: number; p50: number; p75: number; p95: number };
 }
 
-function isDistLike(v: unknown): v is Distribution {
+function isDistLike(v: unknown): v is Distribution | MonteCarloDistSpec {
   return (
     v !== null &&
     typeof v === 'object' &&
@@ -402,7 +397,7 @@ function isDistLike(v: unknown): v is Distribution {
 }
 
 function drawMonteCarloMatrix(
-  specs: readonly Distribution[],
+  specs: readonly (Distribution | MonteCarloDistSpec)[],
   n: number,
   opts?: MonteCarloSimOptions
 ): number[][] {
@@ -417,7 +412,7 @@ function drawMonteCarloMatrix(
       );
     }
   }
-  const nRows = assertPositiveInt('montecarlo', 'n', n);
+  const nRows = assertDoePositiveInt('montecarlo', 'n', n);
   const sampling = opts?.sampling ?? 'random';
   if (sampling !== 'random' && sampling !== 'lhs') {
     throw new TypeError("montecarlo: sampling must be 'random' or 'lhs'");
@@ -471,20 +466,20 @@ function sortedQuantile(sorted: readonly number[], p: number): number {
  * @returns `number[][]` sample matrix or {@link MonteCarloSimResult}
  */
 export function montecarlo(
-  specs: readonly Distribution[],
+  specs: readonly (Distribution | MonteCarloDistSpec)[],
   n: number,
   opts?: MonteCarloSimOptions
 ): number[][];
 export function montecarlo(
   fn: (row: number[]) => number,
   n: number,
-  specs: readonly Distribution[],
+  specs: readonly (Distribution | MonteCarloDistSpec)[],
   opts?: MonteCarloSimOptions
 ): MonteCarloSimResult;
 export function montecarlo(
-  fnOrSpecs: readonly Distribution[] | ((row: number[]) => number),
+  fnOrSpecs: readonly (Distribution | MonteCarloDistSpec)[] | ((row: number[]) => number),
   n: number,
-  specsOrOpts?: readonly Distribution[] | MonteCarloSimOptions,
+  specsOrOpts?: readonly (Distribution | MonteCarloDistSpec)[] | MonteCarloSimOptions,
   opts?: MonteCarloSimOptions
 ): number[][] | MonteCarloSimResult {
   if (typeof fnOrSpecs === 'function') {

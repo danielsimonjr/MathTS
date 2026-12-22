@@ -10,7 +10,7 @@ import {
   assertFiniteMatrix2D,
   assertDoeFiniteNumber,
   assertFiniteVector,
-  assertPositiveInt,
+  assertDoePositiveInt,
   thinHouseholderQR,
   invertUpperTriangular,
   matVecMul,
@@ -356,7 +356,7 @@ export function fitacclife(
   }
 
   const maxIter =
-    opts?.maxIter === undefined ? 100 : assertPositiveInt('fitacclife', 'maxIter', opts.maxIter);
+    opts?.maxIter === undefined ? 100 : assertDoePositiveInt('fitacclife', 'maxIter', opts.maxIter);
   const tol =
     opts?.tol === undefined ? 1e-10 : assertDoeFiniteNumber('fitacclife', 'tol', opts.tol);
   if (tol <= 0) throw new RangeError('fitacclife: tol must be strictly positive');

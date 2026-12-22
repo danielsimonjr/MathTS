@@ -1,4 +1,14 @@
-import { mathTyped } from '@danielsimonjr/mathts-core';
+/**
+ * Digital & analog filter design and direct-form filtering:
+ * - `sinc`, `sincScalar` (normalized sinc)
+ * - `firwin` (full `scipy.signal.firwin`: multiband, `window`, `pass_zero`, `width`, `scale`, `fs`)
+ * - `lfilter` (direct-form II transposed with `zi`/`zf` and N-D `axis` support)
+ * - `filtic` (initial delay state from past outputs/inputs, `scipy.signal.lfiltic` / MATLAB `filtic`)
+ * - `buttap` and `butter` (analog/digital, `output: 'ba' | 'zpk' | 'sos'`, `fs`)
+ *
+ * @packageDocumentation
+ */
+import { Complex, mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import {
   assertAllocSize,
@@ -6,15 +16,55 @@ import {
   type VectorMatrix,
   vectorMatrixEntries,
 } from '@danielsimonjr/mathts-matrix/internal';
-/**
- * Digital filter design + application (Wave D / remaining). FIR window design
- * (`firwin`), IIR Butterworth design (`butter`), the direct-form filter (`lfilter`),
- * and the IIR design plumbing. Zero-phase filtering (`filtfilt`) and `lfilterZi` need
- * an inverse and live in `../signal-filter-extra.ts`. Matches
- * `scipy.signal`. `butter` reuses the core `Complex` type for the analog-pole bilinear-transform pipeline.
- */
-import { Complex } from '@danielsimonjr/mathts-core';
 import { assertLoopOrder } from '../../shared/limits.js';
+import {
+  axisStrides,
+  normalizeSignalAxis,
+  reshapeToNested,
+  shapeSize,
+  unwrapRealND,
+} from '../nd-fft-core.js';
+import { getWindow, kaiserWindow, type ExtraWindowName } from '../windows-waveforms/windows.js';
+import {
+  cAdd,
+  cSub,
+  cMul,
+  cDiv,
+  cScale,
+  realPolyMul,
+  polyFromRoots,
+  zpkToTf,
+  normalizeBtype,
+  designFromAnalogProto,
+  parseIirDesignArgs,
+  validateIirOrder,
+  type AnalogProto,
+  type BaFilter,
+  type FilterBtype,
+  type FilterOutput,
+  type IirDesignOptions,
+  type IirDesignResult,
+  type ZpkFilter,
+} from './filter-transforms.js';
+
+export {
+  cAdd,
+  cSub,
+  cMul,
+  cDiv,
+  cScale,
+  realPolyMul,
+  polyFromRoots,
+  zpkToTf,
+  normalizeBtype,
+  type AnalogProto,
+  type BaFilter,
+  type FilterBtype,
+  type FilterOutput,
+  type IirDesignOptions,
+  type IirDesignResult,
+  type ZpkFilter,
+};
 
 /** A real coefficient or sample vector. */
 export type Vec = readonly number[] | Float64Array;
@@ -45,7 +95,7 @@ export function filterTransform<Options = undefined>(
   };
 }
 
-/** Normalized sinc of one number: sin(pi x) / (pi x), with sinc(0) = 1 (numpy.sinc). */
+/** Normalized sinc of one number: `sin(pi x) / (pi x)`, with `sinc(0) = 1` (`numpy.sinc`). */
 export const sincScalar = (x: number): number =>
   x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x);
 
@@ -57,10 +107,6 @@ export const sincScalar = (x: number): number =>
  *
  * @param x - Number, array or Matrix
  * @returns sinc(x), element-wise for array and Matrix input
- *
- * @example
- * sinc(0.5); // 0.6366197723675814
- * sinc([-1.5, 0, 0.5]); // [-0.2122065907891938, 1, 0.6366197723675814]
  */
 export function sinc(x: number): number;
 export function sinc(x: number[]): number[];
@@ -78,28 +124,307 @@ export function sinc(x: unknown): unknown {
   throw new TypeError(`sinc: expected a number, array or Matrix (got ${typeof x})`);
 }
 
-/**
- * FIR lowpass filter coefficients by the windowed-sinc method (Hamming window,
- * normalized to unit DC gain) — `scipy.signal.firwin(numtaps, cutoff)` with the
- * default window. `cutoff` is normalized to Nyquist (1 = Nyquist).
- */
-export function firwin(numtaps: number, cutoff: number): number[] {
-  if (!Number.isInteger(numtaps) || numtaps < 2)
-    throw new Error('firwin: numtaps must be an integer >= 2');
-  assertAllocSize('firwin', [numtaps]);
-  const M = numtaps - 1;
-  const h = new Array<number>(numtaps);
-  for (let n = 0; n <= M; n++) {
-    const w = 0.54 - 0.46 * Math.cos((2 * Math.PI * n) / M); // Hamming
-    h[n] = cutoff * sincScalar(cutoff * (n - M / 2)) * w;
-  }
-  const s = h.reduce((a, b) => a + b, 0);
-  if (Math.abs(s) < 1e-12)
-    throw new Error('firwin: degenerate design — taps sum to ~0 (cutoff at/near 0)');
-  return h.map((v) => v / s); // scale to unit gain at DC
+// ---------------------------------------------------------------------------
+// Window & Kaiser helpers for FIR design
+// ---------------------------------------------------------------------------
+
+/** Window specification accepted by `firwin`, `fir1`, `firwin2`, and `fir2`. */
+export type FirWindowSpec =
+  string | readonly [string, ...number[]] | readonly number[] | Float64Array;
+
+/** SciPy `kaiser_atten(numtaps, width)`: approximate stopband attenuation in dB. */
+export function kaiserAtten(numtaps: number, width: number): number {
+  return 2.285 * (numtaps - 1) * Math.PI * width + 7.95;
 }
 
-/** Normalize (b, a) by a[0] and zero-pad both to length n = max(len a, len b). */
+/** SciPy `kaiser_beta(a)`: Kaiser shape parameter `beta` for stopband attenuation `a` (dB). */
+export function kaiserBeta(a: number): number {
+  if (a > 50) return 0.1102 * (a - 8.7);
+  if (a > 21) return 0.5842 * Math.pow(a - 21, 0.4) + 0.07886 * (a - 21);
+  return 0;
+}
+
+const KNOWN_WINDOWS = new Set<string>([
+  'kaiser',
+  'gaussian',
+  'tukey',
+  'blackmanharris',
+  'nuttall',
+  'flattop',
+  'bohman',
+  'parzen',
+  'cosine',
+  'exponential',
+  'hamming',
+  'hann',
+  'blackman',
+  'bartlett',
+  'rectangular',
+]);
+
+/** Symmetric triangular window matching `scipy.signal.windows.triang(M)`. */
+function triangWindow(M: number): number[] {
+  if (M === 1) return [1];
+  const half = Math.floor((M + 1) / 2);
+  const out = new Array<number>(M);
+  if (M % 2 === 1) {
+    for (let i = 0; i < half; i++) out[i] = (2 * (i + 1)) / (M + 1);
+    for (let i = half; i < M; i++) out[i] = out[M - 1 - i];
+  } else {
+    for (let i = 0; i < half; i++) out[i] = (2 * (i + 1) - 1) / M;
+    for (let i = half; i < M; i++) out[i] = out[M - 1 - i];
+  }
+  return out;
+}
+
+/**
+ * Evaluate a symmetric FIR window of length `numtaps` from a name, `[name, param]`
+ * tuple, or explicit numeric vector.
+ */
+export function resolveFirWindow(fn: string, numtaps: number, window: FirWindowSpec): number[] {
+  if (Array.isArray(window) || (ArrayBuffer.isView(window) && !(window instanceof DataView))) {
+    if (Array.isArray(window) && typeof window[0] === 'string') {
+      const wName = window[0].toLowerCase();
+      const param = window.length > 1 ? Number(window[1]) : undefined;
+      return resolveNamedWindow(fn, numtaps, wName, param);
+    }
+    const vals = Array.from(window as ArrayLike<unknown>, (v) => {
+      if (typeof v !== 'number') {
+        throw new TypeError(`${fn}: custom window entries must be numbers (got ${typeof v})`);
+      }
+      return v;
+    });
+    if (vals.length !== numtaps) {
+      throw new RangeError(
+        `${fn}: custom window length ${vals.length} must equal numtaps ${numtaps}`
+      );
+    }
+    return vals;
+  }
+  if (typeof window === 'string') {
+    return resolveNamedWindow(fn, numtaps, window.toLowerCase(), undefined);
+  }
+  throw new TypeError(`${fn}: window must be a string, [name, param] tuple, or numeric array`);
+}
+
+function resolveNamedWindow(
+  fn: string,
+  numtaps: number,
+  rawName: string,
+  param: number | undefined
+): number[] {
+  const aliases: Record<string, string> = {
+    boxcar: 'rectangular',
+    rect: 'rectangular',
+    rectwin: 'rectangular',
+    hanning: 'hann',
+    triang: 'triang',
+    triangular: 'triang',
+    blackmanharris: 'blackmanharris',
+    'blackman-harris': 'blackmanharris',
+    gauss: 'gaussian',
+  };
+  const name = aliases[rawName] ?? rawName;
+  if (name === 'triang') return triangWindow(numtaps);
+  if (numtaps === 1) return [1];
+  if (name === 'hamming') {
+    const M = numtaps - 1;
+    return Array.from({ length: numtaps }, (_, n) => 0.54 - 0.46 * Math.cos((2 * Math.PI * n) / M));
+  }
+  if (name === 'hann') {
+    const M = numtaps - 1;
+    return Array.from({ length: numtaps }, (_, n) => 0.5 - 0.5 * Math.cos((2 * Math.PI * n) / M));
+  }
+  if (name === 'blackman') {
+    const M = numtaps - 1;
+    return Array.from(
+      { length: numtaps },
+      (_, n) =>
+        0.42 - 0.5 * Math.cos((2 * Math.PI * n) / M) + 0.08 * Math.cos((4 * Math.PI * n) / M)
+    );
+  }
+  if (name === 'bartlett') {
+    const M = numtaps - 1;
+    return Array.from({ length: numtaps }, (_, n) => 1 - Math.abs((2 * n) / M - 1));
+  }
+  if (name === 'rectangular') return new Array<number>(numtaps).fill(1);
+  if (KNOWN_WINDOWS.has(name)) {
+    return getWindow(
+      name as ExtraWindowName | 'hamming' | 'hann' | 'blackman' | 'bartlett' | 'rectangular',
+      numtaps,
+      param
+    );
+  }
+  throw new RangeError(`${fn}: unknown window '${rawName}'`);
+}
+
+/** Options for {@link firwin}, matching `scipy.signal.firwin`. */
+export interface FirwinOptions {
+  /** Approximate width of transition region (uses Kaiser window when given). */
+  width?: number;
+  /** Window name, `[name, param]` tuple, or explicit length-`numtaps` array (default `'hamming'`). */
+  window?: FirWindowSpec;
+  /** Whether DC is in the passband: boolean or `'lowpass' | 'highpass' | 'bandpass' | 'bandstop'` (default `true`). */
+  pass_zero?: boolean | 'lowpass' | 'highpass' | 'bandpass' | 'bandstop';
+  /** CamelCase alias for `pass_zero`. */
+  passZero?: boolean | 'lowpass' | 'highpass' | 'bandpass' | 'bandstop';
+  /** Scale taps so frequency response is unity at the center of the first passband (default `true`). */
+  scale?: boolean;
+  /** Sampling frequency of the signal (default `2`, so Nyquist = `1`). */
+  fs?: number;
+}
+
+/**
+ * FIR filter design by the window method, matching `scipy.signal.firwin`.
+ *
+ * Supports scalar or multiband `cutoff` arrays, arbitrary windows (name, `[name, param]`,
+ * or numeric array), Kaiser `width`, `pass_zero` (`boolean` or band-type string),
+ * `scale`, and `fs`. The 2-argument call `firwin(numtaps, cutoff)` designs a Hamming
+ * lowpass filter with unit DC gain (identical to previous MathTS versions).
+ *
+ * @param numtaps - Length of the FIR filter (number of taps, integer >= 1)
+ * @param cutoff - Cutoff frequency or strictly increasing array of band-edge frequencies in `(0, fs/2)`
+ * @param opts - Optional `{ width?, window?, pass_zero?, passZero?, scale?, fs? }`
+ * @returns Array of `numtaps` FIR filter coefficients
+ */
+export function firwin(
+  numtaps: number,
+  cutoff: number | readonly number[],
+  opts?: FirwinOptions
+): number[] {
+  if (typeof numtaps !== 'number') {
+    throw new TypeError(`firwin: numtaps must be a positive integer (got ${typeof numtaps})`);
+  }
+  if (!Number.isInteger(numtaps) || numtaps < 1) {
+    throw new RangeError('firwin: numtaps must be an integer >= 1');
+  }
+  assertAllocSize('firwin', [numtaps]);
+
+  const fs = opts?.fs ?? 2;
+  if (typeof fs !== 'number' || !Number.isFinite(fs) || !(fs > 0)) {
+    throw new RangeError(`firwin: fs must be a positive finite number (got ${fs})`);
+  }
+  const nyq = fs / 2;
+
+  let cutoffArr: number[];
+  if (typeof cutoff === 'number') {
+    cutoffArr = [cutoff / nyq];
+  } else if (
+    Array.isArray(cutoff) ||
+    (ArrayBuffer.isView(cutoff) && !(cutoff instanceof DataView))
+  ) {
+    cutoffArr = Array.from(cutoff as ArrayLike<unknown>, (v) => {
+      if (typeof v !== 'number') {
+        throw new TypeError(`firwin: cutoff entries must be numbers (got ${typeof v})`);
+      }
+      return v / nyq;
+    });
+  } else {
+    throw new TypeError(`firwin: cutoff must be a number or numeric array (got ${typeof cutoff})`);
+  }
+
+  if (cutoffArr.length === 0) {
+    throw new RangeError('firwin: at least one cutoff frequency is required');
+  }
+  for (let i = 0; i < cutoffArr.length; i++) {
+    if (!Number.isFinite(cutoffArr[i]) || !(cutoffArr[i] > 0 && cutoffArr[i] < 1)) {
+      throw new RangeError(
+        `firwin: cutoff frequency must lie strictly between 0 and Nyquist (${nyq})`
+      );
+    }
+    if (i > 0 && !(cutoffArr[i] > cutoffArr[i - 1])) {
+      throw new RangeError('firwin: cutoff frequencies must be strictly increasing');
+    }
+  }
+
+  const rawPassZero = opts?.pass_zero !== undefined ? opts.pass_zero : (opts?.passZero ?? true);
+  let passZero: boolean;
+  if (typeof rawPassZero === 'boolean') {
+    passZero = rawPassZero;
+  } else if (rawPassZero === 'lowpass' || rawPassZero === 'bandstop') {
+    if (rawPassZero === 'lowpass' && cutoffArr.length !== 1) {
+      throw new RangeError('firwin: pass_zero="lowpass" requires a single cutoff frequency');
+    }
+    if (rawPassZero === 'bandstop' && cutoffArr.length !== 2) {
+      throw new RangeError('firwin: pass_zero="bandstop" requires two cutoff frequencies');
+    }
+    passZero = true;
+  } else if (rawPassZero === 'highpass' || rawPassZero === 'bandpass') {
+    if (rawPassZero === 'highpass' && cutoffArr.length !== 1) {
+      throw new RangeError('firwin: pass_zero="highpass" requires a single cutoff frequency');
+    }
+    if (rawPassZero === 'bandpass' && cutoffArr.length !== 2) {
+      throw new RangeError('firwin: pass_zero="bandpass" requires two cutoff frequencies');
+    }
+    passZero = false;
+  } else {
+    throw new TypeError(`firwin: invalid pass_zero value ${JSON.stringify(rawPassZero)}`);
+  }
+
+  const passNyquist = Boolean(cutoffArr.length & 1) !== passZero;
+  if (passNyquist && numtaps % 2 === 0) {
+    throw new RangeError(
+      'firwin: a filter with an even number of coefficients must have zero response at the Nyquist frequency'
+    );
+  }
+
+  // Build passband edge pairs [left, right] in normalized [0, 1].
+  const edges: number[] = [];
+  if (passZero) edges.push(0);
+  edges.push(...cutoffArr);
+  if (passNyquist) edges.push(1);
+
+  // Resolve window: width selects Kaiser window unless custom window provided.
+  let win: number[];
+  if (opts?.width !== undefined) {
+    if (typeof opts.width !== 'number' || !Number.isFinite(opts.width) || !(opts.width > 0)) {
+      throw new RangeError(`firwin: width must be a positive finite number (got ${opts.width})`);
+    }
+    const atten = kaiserAtten(numtaps, opts.width / nyq);
+    const beta = kaiserBeta(atten);
+    win = kaiserWindow(numtaps, beta);
+  } else {
+    win = resolveFirWindow('firwin', numtaps, opts?.window ?? 'hamming');
+  }
+
+  const alpha = 0.5 * (numtaps - 1);
+  const h = new Array<number>(numtaps).fill(0);
+  for (let b = 0; b < edges.length; b += 2) {
+    const left = edges[b];
+    const right = edges[b + 1];
+    for (let n = 0; n < numtaps; n++) {
+      const m = n - alpha;
+      h[n] += right * sincScalar(right * m) - left * sincScalar(left * m);
+    }
+  }
+  for (let n = 0; n < numtaps; n++) h[n] *= win[n];
+
+  const scale = opts?.scale ?? true;
+  if (scale) {
+    const left = edges[0];
+    const right = edges[1];
+    let scaleFreq: number;
+    if (left === 0) scaleFreq = 0;
+    else if (right === 1) scaleFreq = 1;
+    else scaleFreq = 0.5 * (left + right);
+    let s = 0;
+    for (let n = 0; n < numtaps; n++) {
+      s += h[n] * Math.cos(Math.PI * (n - alpha) * scaleFreq);
+    }
+    if (Math.abs(s) < 1e-12) {
+      throw new RangeError('firwin: degenerate design — response at scaling frequency is ~0');
+    }
+    for (let n = 0; n < numtaps; n++) h[n] /= s;
+  }
+
+  return h;
+}
+
+// ---------------------------------------------------------------------------
+// Direct-form II transposed filtering (`lfilter`, `filtic`)
+// ---------------------------------------------------------------------------
+
+/** Normalize `(b, a)` by `a[0]` and zero-pad both to length `n = max(len a, len b)`. */
 export function padCoeffs(b: number[], a: number[]): { b: number[]; a: number[]; n: number } {
   const n = Math.max(a.length, b.length);
   const a0 = a[0];
@@ -109,7 +434,7 @@ export function padCoeffs(b: number[], a: number[]): { b: number[]; a: number[];
 }
 
 /**
- * Direct-form II transposed filter with optional initial state `zi` (length n−1).
+ * Direct-form II transposed filter with optional initial state `zi` (length `n - 1`).
  * Returns the output and the final state — the building block for `lfilter`/`filtfilt`.
  */
 export function lfilterState(
@@ -131,6 +456,49 @@ export function lfilterState(
   return { y, zf: z };
 }
 
+/**
+ * Compute initial conditions for {@link lfilter} (direct-form II transposed) given
+ * past outputs `y` and optional past inputs `x`, matching MATLAB `filtic` and
+ * `scipy.signal.lfiltic`.
+ *
+ * Past samples are ordered most-recent first: `y = [y[-1], y[-2], ...]`,
+ * `x = [x[-1], x[-2], ...]`.
+ *
+ * @param b - Numerator filter coefficients
+ * @param a - Denominator filter coefficients (`a[0] !== 0`)
+ * @param y - Past output samples `[y[-1], y[-2], ...]`
+ * @param x - Optional past input samples `[x[-1], x[-2], ...]` (defaults to zeros)
+ * @returns Initial delay state `zi` of length `max(a.length, b.length) - 1`
+ */
+export function filtic(b: Vec, a: Vec, y: Vec, x?: Vec): number[] {
+  const bb = numberVector('filtic', b);
+  const aa = numberVector('filtic', a);
+  const yy = numberVector('filtic', y);
+  const xx = x === undefined ? [] : numberVector('filtic', x);
+  if (aa.length === 0 || aa[0] === 0) {
+    throw new RangeError('filtic: denominator a must be non-empty with a[0] !== 0');
+  }
+  const a0 = aa[0];
+  const bn = bb.map((v) => v / a0);
+  const an = aa.map((v) => v / a0);
+  const N = an.length - 1;
+  const M = bn.length - 1;
+  const K = Math.max(N, M);
+  const zi = new Array<number>(K).fill(0);
+
+  for (let m = K - 1; m >= 0; m--) {
+    let sum = 0;
+    for (let k = 0; k < M - m; k++) {
+      if (k < xx.length) sum += bn[m + 1 + k] * xx[k];
+    }
+    for (let k = 0; k < N - m; k++) {
+      if (k < yy.length) sum -= an[m + 1 + k] * yy[k];
+    }
+    zi[m] = sum;
+  }
+  return zi;
+}
+
 /** Result of {@link lfilter} when initial filter state `zi` is supplied. */
 export interface LfilterStateResult {
   /** Filtered output samples. */
@@ -141,50 +509,111 @@ export interface LfilterStateResult {
 
 /** Options object form for the fourth argument of {@link lfilter}. */
 export interface LfilterOptions {
-  /** Initial filter delay state of length `max(a.length, b.length) - 1` (see {@link lfilterZi}). */
-  zi?: FilterInput;
+  /** Initial filter delay state of length `max(a.length, b.length) - 1` along `axis`. */
+  zi?: FilterInput | readonly unknown[];
+  /** Axis along which to filter N-D arrays (default `-1`, last axis). */
+  axis?: number;
 }
 
 function lfilterExtractVec(input: FilterInput): Vec {
   return matrixVector(input) ? (vectorMatrixEntries('lfilter', input) as number[]) : input;
 }
 
+function isNestedNumericArray(x: unknown): boolean {
+  return Array.isArray(x) && x.length > 0 && Array.isArray(x[0]);
+}
+
+function lfilterND(bb: number[], aa: number[], x: unknown, axis: number, ziRaw?: unknown): unknown {
+  const buf = unwrapRealND('lfilter', x);
+  const ndim = buf.shape.length;
+  const ax = normalizeSignalAxis('lfilter', axis, ndim);
+  const len = buf.shape[ax];
+  const { outer, inner } = axisStrides(buf.shape, ax);
+  const stateLen = Math.max(aa.length, bb.length) - 1;
+
+  let ziBuf: ReturnType<typeof unwrapRealND> | undefined;
+  if (ziRaw !== undefined) {
+    ziBuf = unwrapRealND('lfilter', ziRaw);
+    const expectedShape = buf.shape.slice();
+    expectedShape[ax] = stateLen;
+    if (ziBuf.shape.length !== ndim || ziBuf.shape.some((d, idx) => d !== expectedShape[idx])) {
+      throw new RangeError(
+        `lfilter: zi shape [${ziBuf.shape.join(', ')}] must match [${expectedShape.join(', ')}]`
+      );
+    }
+  }
+
+  const outData = new Float64Array(buf.data.length);
+  const zfShape = buf.shape.slice();
+  zfShape[ax] = stateLen;
+  const zfData = ziBuf ? new Float64Array(shapeSize(zfShape)) : undefined;
+
+  const lane = new Array<number>(len);
+  const laneZi = ziBuf ? new Array<number>(stateLen) : undefined;
+  for (let o = 0; o < outer; o++) {
+    for (let i = 0; i < inner; i++) {
+      for (let k = 0; k < len; k++) {
+        lane[k] = buf.data[o * len * inner + k * inner + i];
+      }
+      if (ziBuf && laneZi) {
+        for (let k = 0; k < stateLen; k++) {
+          laneZi[k] = ziBuf.data[o * stateLen * inner + k * inner + i];
+        }
+      }
+      const { y, zf } = lfilterState(bb, aa, lane, laneZi);
+      for (let k = 0; k < len; k++) {
+        outData[o * len * inner + k * inner + i] = y[k];
+      }
+      if (zfData) {
+        for (let k = 0; k < stateLen; k++) {
+          zfData[o * stateLen * inner + k * inner + i] = zf[k];
+        }
+      }
+    }
+  }
+
+  const yNested = reshapeToNested(outData, buf.shape);
+  if (zfData) {
+    return { y: yNested, zf: reshapeToNested(zfData, zfShape) };
+  }
+  return yNested;
+}
+
 function lfilterRun(
   b: FilterInput,
   a: FilterInput,
-  x: FilterInput,
+  x: FilterInput | readonly unknown[],
   ziOrOpts?: FilterInput | LfilterOptions
-): number[] | OutputMatrix | LfilterStateResult | { y: OutputMatrix; zf: number[] } {
+): unknown {
   const bb = numberVector('lfilter', lfilterExtractVec(b));
   const aa = numberVector('lfilter', lfilterExtractVec(a));
-  const xx = numberVector('lfilter', lfilterExtractVec(x));
   if (aa.length === 0 || aa[0] === 0) {
     throw new RangeError('lfilter: denominator a must be non-empty with a[0] !== 0');
   }
-  if (ziOrOpts === undefined) {
-    const y = lfilterState(bb, aa, xx).y;
-    return matrixVector(x) ? vectorResult(x, y) : y;
-  }
 
-  let ziInput: FilterInput | undefined;
-  if (
+  const isOpts =
     typeof ziOrOpts === 'object' &&
     ziOrOpts !== null &&
     !Array.isArray(ziOrOpts) &&
     !ArrayBuffer.isView(ziOrOpts) &&
     !matrixVector(ziOrOpts) &&
-    'zi' in ziOrOpts
-  ) {
-    ziInput = ziOrOpts.zi;
-    if (ziInput === undefined) {
-      const y = lfilterState(bb, aa, xx).y;
-      return matrixVector(x) ? vectorResult(x, y) : y;
-    }
-  } else {
-    ziInput = ziOrOpts as FilterInput;
+    ('zi' in ziOrOpts || 'axis' in ziOrOpts);
+
+  const axis = isOpts ? (ziOrOpts as LfilterOptions).axis : undefined;
+  const ziInput = isOpts ? (ziOrOpts as LfilterOptions).zi : ziOrOpts;
+
+  // N-D nested array or explicit axis path.
+  if (isNestedNumericArray(x) || (axis !== undefined && !matrixVector(x))) {
+    return lfilterND(bb, aa, x, axis ?? -1, ziInput);
   }
 
-  const ziVec = numberVector('lfilter', lfilterExtractVec(ziInput));
+  const xx = numberVector('lfilter', lfilterExtractVec(x as FilterInput));
+  if (ziInput === undefined) {
+    const y = lfilterState(bb, aa, xx).y;
+    return matrixVector(x) ? vectorResult(x, y) : y;
+  }
+
+  const ziVec = numberVector('lfilter', lfilterExtractVec(ziInput as FilterInput));
   const expectedLen = Math.max(aa.length, bb.length) - 1;
   if (ziVec.length !== expectedLen) {
     throw new RangeError(
@@ -199,14 +628,14 @@ function lfilterRun(
  * Apply an IIR/FIR filter with coefficients `b` (numerator), `a` (denominator) to
  * `x` (direct form II transposed). `a[0]` normalizes. Matches `scipy.signal.lfilter`.
  *
- * When the optional 4th argument `zi` (or `{ zi }`) is provided, returns `{ y, zf }`
- * with the final filter state `zf` for streaming continuity (matching `scipy.signal.lfilter(b, a, x, zi=zi)`).
- * Without `zi`, returns the filtered signal `y` directly.
+ * When the optional 4th argument `zi` (or `{ zi, axis? }`) is provided, returns `{ y, zf }`
+ * with the final filter state `zf` for streaming continuity. Supports N-D nested arrays
+ * along any `axis` (default `-1`).
  *
  * @param b - Numerator filter coefficients
  * @param a - Denominator filter coefficients (`a[0] !== 0`)
- * @param x - Input signal vector
- * @param ziOrOpts - Optional initial delay state `zi` (length `max(a.length, b.length) - 1`) or `{ zi }`
+ * @param x - Input signal (1-D vector, Matrix, or N-D nested array)
+ * @param ziOrOpts - Optional initial state `zi` or `{ zi?, axis? }`
  * @returns Filtered signal `y`, or `{ y, zf }` when `zi` is supplied
  */
 export const lfilter = /* @__PURE__ */ mathTyped('lfilter', {
@@ -215,243 +644,58 @@ export const lfilter = /* @__PURE__ */ mathTyped('lfilter', {
 }) as {
   (b: FilterInput, a: FilterInput, x: Vec): number[];
   (b: FilterInput, a: FilterInput, x: VectorMatrix): OutputMatrix;
-  (b: FilterInput, a: FilterInput, x: Vec, zi: FilterInput | LfilterOptions): LfilterStateResult;
+  (b: FilterInput, a: FilterInput, x: number[][], opts?: { axis?: number }): number[][];
+  (
+    b: FilterInput,
+    a: FilterInput,
+    x: Vec,
+    zi: FilterInput | { zi: FilterInput; axis?: number }
+  ): LfilterStateResult;
+  (b: FilterInput, a: FilterInput, x: Vec, opts: { zi?: undefined; axis?: number }): number[];
   (
     b: FilterInput,
     a: FilterInput,
     x: VectorMatrix,
     zi: FilterInput | LfilterOptions
   ): { y: OutputMatrix; zf: number[] };
+  (b: FilterInput, a: FilterInput, x: unknown, ziOrOpts?: unknown): unknown;
 };
 
-// --- IIR design shared plumbing (zpk analog prototype → frequency transform →
-// bilinear → transfer function). Reused by butter here and by cheby1/cheby2/ellip
-// in signal/filters/iir-design.ts. -------------------------------------------
-
-export const cAdd = (p: Complex, q: Complex): Complex => p.add(q);
-export const cSub = (p: Complex, q: Complex): Complex => p.sub(q);
-export const cMul = (p: Complex, q: Complex): Complex => p.multiply(q);
-export const cDiv = (p: Complex, q: Complex): Complex => p.divide(q);
-/** Scale a Complex by a real number (`Complex.mul` only accepts `Scalar`, not `number`). */
-export const cScale = (p: Complex, s: number): Complex => cMul(p, new Complex(s, 0));
+// ---------------------------------------------------------------------------
+// Butterworth analog prototype & filter design
+// ---------------------------------------------------------------------------
 
 /**
- * Product of two real polynomials as coefficient arrays. The result has the coefficient order
- * of the inputs.
- *
- * @param p - The coefficients of the first polynomial.
- * @param q - The coefficients of the second polynomial.
- * @returns The `p.length + q.length - 1` coefficients of the product.
- *
- * @example
- * ```ts
- * realPolyMul([1, 1], [1, -1]); // [1, 0, -1]
- * ```
- */
-export function realPolyMul(p: readonly number[], q: readonly number[]): number[] {
-  const res = new Array<number>(p.length + q.length - 1).fill(0);
-  for (let i = 0; i < p.length; i++) for (let j = 0; j < q.length; j++) res[i + j] += p[i] * q[j];
-  return res;
-}
-
-/** Real polynomial coefficients (highest degree first) of ∏(x − rₖ). */
-export function polyFromRoots(roots: Complex[]): number[] {
-  let c: Complex[] = [new Complex(1, 0)];
-  for (const r of roots) {
-    const next: Complex[] = Array.from({ length: c.length + 1 }, () => new Complex(0, 0));
-    for (let i = 0; i < c.length; i++) {
-      next[i] = cAdd(next[i], c[i]);
-      next[i + 1] = cSub(next[i + 1], cMul(c[i], r));
-    }
-    c = next;
-  }
-  return c.map((z) => z.re); // imaginary parts cancel for conjugate-symmetric root sets
-}
-
-/** Analog lowpass prototype: zeros, poles, gain (cutoff normalized to 1 rad/s). */
-export interface AnalogProto {
-  z: Complex[];
-  p: Complex[];
-  k: number;
-}
-
-/** Filter band type: lowpass, highpass, bandpass or bandstop. */
-export type FilterBtype = 'low' | 'high' | 'bandpass' | 'bandstop';
-
-function relativeDegree(z: Complex[], p: Complex[]): number {
-  const degree = p.length - z.length;
-  if (degree < 0) throw new Error('Improper transfer function: fewer poles than zeros');
-  return degree;
-}
-
-/** s → s/wo (scipy `lp2lp_zpk`). */
-function lp2lpZpk(z: Complex[], p: Complex[], k: number, wo: number): AnalogProto {
-  const degree = relativeDegree(z, p);
-  return {
-    z: z.map((zv) => cScale(zv, wo)),
-    p: p.map((pv) => cScale(pv, wo)),
-    k: k * Math.pow(wo, degree),
-  };
-}
-
-/** Product of `term(r)` over the roots `r` of `roots`, starting from 1. */
-function productOf(roots: Complex[], term: (r: Complex) => Complex): Complex {
-  let prod = new Complex(1, 0);
-  for (const r of roots) prod = cMul(prod, term(r));
-  return prod;
-}
-
-/** s → wo/s (scipy `lp2hp_zpk`). */
-function lp2hpZpk(z: Complex[], p: Complex[], k: number, wo: number): AnalogProto {
-  const degree = relativeDegree(z, p);
-  const woC = new Complex(wo, 0);
-  const zHp = z.map((zv) => cDiv(woC, zv));
-  for (let i = 0; i < degree; i++) zHp.push(new Complex(0, 0));
-  const prodZ = productOf(z, (zv) => zv.negate());
-  const prodP = productOf(p, (pv) => pv.negate());
-  return { z: zHp, p: p.map((pv) => cDiv(woC, pv)), k: k * cDiv(prodZ, prodP).re };
-}
-
-/**
- * Lowpass-to-band quadratic root map shared by bandpass and bandstop transforms.
- * Each input root r yields r ± sqrt(r² − wo²); `sqrt` is evaluated twice per root
- * to preserve the legacy rounding order.
- *
- * @param mapped - Prototype roots after the band-specific real scaling (lp or hp)
- * @param wo2 - Squared center frequency ω₀² as a complex on the real axis
- */
-function bandQuadraticRoots(mapped: Complex[], wo2: Complex): Complex[] {
-  const plus = mapped.map((r) => cAdd(r, cSub(cMul(r, r), wo2).sqrt()));
-  const minus = mapped.map((r) => cSub(r, cSub(cMul(r, r), wo2).sqrt()));
-  return plus.concat(minus);
-}
-
-/** s → (s² + wo²)/(s·bw) (scipy `lp2bp_zpk`, "wideband" transform). */
-function lp2bpZpk(z: Complex[], p: Complex[], k: number, wo: number, bw: number): AnalogProto {
-  const degree = relativeDegree(z, p);
-  const wo2 = new Complex(wo * wo, 0);
-  const shift = (roots: Complex[]): Complex[] =>
-    bandQuadraticRoots(
-      roots.map((r) => cScale(r, bw / 2)),
-      wo2
-    );
-  const zBp = shift(z);
-  for (let i = 0; i < degree; i++) zBp.push(new Complex(0, 0));
-  return { z: zBp, p: shift(p), k: k * Math.pow(bw, degree) };
-}
-
-/** s → (s·bw)/(s² + wo²) (scipy `lp2bs_zpk`, "wideband" transform). */
-function lp2bsZpk(z: Complex[], p: Complex[], k: number, wo: number, bw: number): AnalogProto {
-  const degree = relativeDegree(z, p);
-  const wo2 = new Complex(wo * wo, 0);
-  const bw2 = new Complex(bw / 2, 0);
-  const shift = (roots: Complex[]): Complex[] =>
-    bandQuadraticRoots(
-      roots.map((r) => cDiv(bw2, r)),
-      wo2
-    );
-  const zBs = shift(z);
-  for (let i = 0; i < degree; i++) zBs.push(new Complex(0, wo));
-  for (let i = 0; i < degree; i++) zBs.push(new Complex(0, -wo));
-  const prodZ = productOf(z, (zv) => zv.negate());
-  const prodP = productOf(p, (pv) => pv.negate());
-  return { z: zBs, p: shift(p), k: k * cDiv(prodZ, prodP).re };
-}
-
-/** Tustin's bilinear transform of a zpk analog filter (scipy `bilinear_zpk`). */
-function bilinearZpk(z: Complex[], p: Complex[], k: number, fs: number): AnalogProto {
-  const degree = relativeDegree(z, p);
-  const fs2 = new Complex(2 * fs, 0);
-  const zZ = z.map((zv) => cDiv(cAdd(fs2, zv), cSub(fs2, zv)));
-  for (let i = 0; i < degree; i++) zZ.push(new Complex(-1, 0));
-  const prodZ = productOf(z, (zv) => cSub(fs2, zv));
-  const prodP = productOf(p, (pv) => cSub(fs2, pv));
-  return {
-    z: zZ,
-    p: p.map((pv) => cDiv(cAdd(fs2, pv), cSub(fs2, pv))),
-    k: k * cDiv(prodZ, prodP).re,
-  };
-}
-
-/** zpk → transfer-function coefficients (scipy `zpk2tf`). */
-export function zpkToTf(z: Complex[], p: Complex[], k: number): { b: number[]; a: number[] } {
-  return { b: polyFromRoots(z).map((v) => v * k), a: polyFromRoots(p) };
-}
-
-function validateWn(Wn: number | readonly number[], btype: FilterBtype): number[] {
-  const needsPair = btype === 'bandpass' || btype === 'bandstop';
-  const arr = Array.isArray(Wn) ? Wn.slice() : [Wn as number];
-  if (needsPair && arr.length !== 2)
-    throw new Error(`${btype} filter design requires Wn = [low, high]`);
-  if (!needsPair && arr.length !== 1)
-    throw new Error(`${btype} filter design requires a scalar Wn`);
-  for (const w of arr) {
-    if (!(w > 0 && w < 1)) throw new Error('Wn must satisfy 0 < Wn < 1 (normalized to Nyquist)');
-  }
-  if (needsPair && !(arr[0] < arr[1])) throw new Error('Wn[0] must be less than Wn[1]');
-  return arr;
-}
-
-/**
- * Canonicalize a filter type name. Accepts the SciPy/MATLAB aliases `lowpass`,
- * `highpass`, `band`, `band stop` and `stop`, and rejects anything else with a
- * TypeError instead of producing NaN coefficients (#1595).
- */
-export function normalizeBtype(btype: FilterBtype | string): FilterBtype {
-  const key = String(btype)
-    .toLowerCase()
-    .replace(/[\s_-]+/g, '');
-  const aliases: Record<string, FilterBtype> = {
-    low: 'low',
-    lowpass: 'low',
-    high: 'high',
-    highpass: 'high',
-    bandpass: 'bandpass',
-    band: 'bandpass',
-    bandstop: 'bandstop',
-    stop: 'bandstop',
-    bands: 'bandstop',
-  };
-  const canonical = aliases[key];
-  if (canonical === undefined) {
-    throw new TypeError(
-      `filter design: unknown btype ${JSON.stringify(btype)}; expected 'low', 'high', 'bandpass' or 'bandstop'`
-    );
-  }
-  return canonical;
-}
-
-/**
- * Digital IIR filter design pipeline shared by butter/cheby1/cheby2/ellip:
- * pre-warp `Wn` → frequency-transform the analog lowpass prototype (`proto`,
- * cutoff normalized to 1 rad/s) to the requested `btype` → bilinear transform →
- * zpk2tf. Matches `scipy.signal.iirfilter`'s internal pipeline (fs = 2 convention).
+ * Digital IIR filter design pipeline shared by butter/cheby1/cheby2/ellip
+ * (backward-compatible helper returning `{ b, a }`).
  */
 export function analogToDigital(
   proto: AnalogProto,
   Wn: number | readonly number[],
   btype: FilterBtype
-): { b: number[]; a: number[] } {
-  btype = normalizeBtype(btype);
-  const WnArr = validateWn(Wn, btype);
-  const fs = 2;
-  const warped = WnArr.map((w) => 2 * fs * Math.tan((Math.PI * w) / fs));
-  let { z, p, k } = proto;
-  if (btype === 'low') {
-    ({ z, p, k } = lp2lpZpk(z, p, k, warped[0]));
-  } else if (btype === 'high') {
-    ({ z, p, k } = lp2hpZpk(z, p, k, warped[0]));
-  } else {
-    const bw = warped[1] - warped[0];
-    const wo = Math.sqrt(warped[0] * warped[1]);
-    ({ z, p, k } = btype === 'bandpass' ? lp2bpZpk(z, p, k, wo, bw) : lp2bsZpk(z, p, k, wo, bw));
-  }
-  ({ z, p, k } = bilinearZpk(z, p, k, fs));
-  return zpkToTf(z, p, k);
+): BaFilter {
+  return designFromAnalogProto('iir', proto, Wn, {
+    btype: normalizeBtype(btype),
+    analog: false,
+    output: 'ba',
+  }) as BaFilter;
 }
 
-/** Analog Butterworth prototype poles (scipy `buttap`): all-pole, no zeros. */
-function buttap(N: number): AnalogProto {
+/**
+ * Analog lowpass Butterworth filter prototype of order `N` (normalized cutoff 1 rad/s),
+ * matching `scipy.signal.buttap(N)` and MATLAB `buttap(N)`.
+ *
+ * @param N - Filter order (non-negative integer)
+ * @returns `{ z, p, k }` with `z = []`, `N` unit-circle left-half-plane poles, and `k = 1`
+ */
+export function buttap(N: number): ZpkFilter {
+  if (typeof N !== 'number') {
+    throw new TypeError(`buttap: order N must be a non-negative integer (got ${typeof N})`);
+  }
+  if (!Number.isInteger(N) || N < 0) {
+    throw new RangeError('buttap: order N must be a non-negative integer');
+  }
+  assertLoopOrder('buttap', 'N', N, 1000);
   const p: Complex[] = [];
   for (let k = 0; k < N; k++) {
     const m = -N + 1 + 2 * k;
@@ -462,17 +706,64 @@ function buttap(N: number): AnalogProto {
 }
 
 /**
- * Butterworth IIR filter design — returns `{ b, a }` transfer-function coefficients.
- * `N` is the order, `Wn` the cutoff (scalar) or `[low, high]` band edges, normalized
- * to Nyquist (0..1). `btype` defaults to `'low'` (matches the original 2-arg call
- * unchanged). Matches `scipy.signal.butter(N, Wn, btype)`.
+ * Butterworth digital and analog IIR filter design, matching `scipy.signal.butter`
+ * and MATLAB `butter`.
+ *
+ * Supports `btype` (`'low'`, `'high'`, `'bandpass'`, `'bandstop'` and aliases),
+ * `analog` (`true` or MATLAB `'s'`), `output` (`'ba'` | `'zpk'` | `'sos'`), and `fs`.
+ *
+ * @param N - Filter order (positive integer)
+ * @param Wn - Critical frequency (scalar) or `[low, high]` band edges
+ * @param btypeOrOpts - Optional band type string, `'s'`, or `{ btype?, analog?, output?, fs? }`
+ * @param optsOrDomain - Optional `{ analog?, output?, fs? }` or MATLAB `'s'`/`'z'` flag
+ * @returns `{ b, a }` (default), `{ z, p, k }` (`output: 'zpk'`), or `number[][]` (`output: 'sos'`)
  */
 export function butter(
   N: number,
   Wn: number | readonly number[],
-  btype: FilterBtype = 'low'
-): { b: number[]; a: number[] } {
-  if (!Number.isInteger(N) || N < 1) throw new Error('butter: order N must be a positive integer');
-  assertLoopOrder('butter', 'N', N, 1000);
-  return analogToDigital(buttap(N), Wn, btype);
+  btype?: FilterBtype | string,
+  opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'
+): BaFilter;
+export function butter(
+  N: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba' }
+): BaFilter;
+export function butter(
+  N: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function butter(
+  N: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }
+): ZpkFilter;
+export function butter(
+  N: number,
+  Wn: number | readonly number[],
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function butter(
+  N: number,
+  Wn: number | readonly number[],
+  btype: FilterBtype | string,
+  opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }
+): number[][];
+export function butter(
+  N: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult;
+export function butter(
+  N: number,
+  Wn: number | readonly number[],
+  btypeOrOpts?: FilterBtype | string | IirDesignOptions,
+  optsOrDomain?: IirDesignOptions | 's' | 'z'
+): IirDesignResult {
+  validateIirOrder('butter', N);
+  const resolved = parseIirDesignArgs('butter', btypeOrOpts, optsOrDomain);
+  return designFromAnalogProto('butter', buttap(N), Wn, resolved);
 }

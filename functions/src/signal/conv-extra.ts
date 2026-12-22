@@ -51,19 +51,27 @@ function trimConvND(
   const starts = new Array<number>(ndim).fill(0);
   const outShape = full.shape.slice();
 
-  for (const ax of axes) {
-    const la = shapeA[ax];
-    const lb = shapeB[ax];
-    if (mode === 'same') {
+  if (mode === 'valid') {
+    const aCoversB = axes.every((ax) => shapeA[ax] >= shapeB[ax]);
+    const bCoversA = axes.every((ax) => shapeB[ax] >= shapeA[ax]);
+    if (!aCoversB && !bCoversA) {
+      return {
+        shape: outShape.map((d, idx) => (axes.includes(idx) ? 0 : d)),
+        data: new Float64Array(0),
+      };
+    }
+    for (const ax of axes) {
+      const hi = Math.max(shapeA[ax], shapeB[ax]);
+      const lo = Math.min(shapeA[ax], shapeB[ax]);
+      starts[ax] = lo - 1;
+      outShape[ax] = hi - lo + 1;
+    }
+  } else {
+    for (const ax of axes) {
+      const la = shapeA[ax];
+      const lb = shapeB[ax];
       starts[ax] = Math.floor((lb - 1) / 2);
       outShape[ax] = la;
-    } else {
-      // valid
-      if (lb > la) {
-        return { shape: outShape.map((d, idx) => (idx === ax ? 0 : d)), data: new Float64Array(0) };
-      }
-      starts[ax] = lb - 1;
-      outShape[ax] = la - lb + 1;
     }
   }
 

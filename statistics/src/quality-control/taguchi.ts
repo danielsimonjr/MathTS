@@ -5,7 +5,7 @@
  * Includes mathematically verified strength-2 orthogonal arrays:
  * `L4`, `L8`, `L9`, `L12`, `L16`, `L16b`, `L18`, `L25`, `L27`, `L32`.
  */
-import { assertFiniteMatrix2D, assertPositiveInt } from '../experimental-design/helpers.js';
+import { assertFiniteMatrix2D, assertDoePositiveInt } from '../experimental-design/helpers.js';
 import { plackettburman } from '../experimental-design/factorial-designs.js';
 
 /** Canonical Taguchi orthogonal array identifier. */
@@ -259,15 +259,15 @@ export function taguchiTypes(filter?: TaguchiTypesFilter): TaguchiTypeInfo[] {
     levels: [...info.levels],
   }));
   if (filter?.numFactors !== undefined) {
-    const nf = assertPositiveInt('taguchiTypes', 'numFactors', filter.numFactors);
+    const nf = assertDoePositiveInt('taguchiTypes', 'numFactors', filter.numFactors);
     list = list.filter((e) => e.maxFactors >= nf);
   }
   if (filter?.levels !== undefined) {
-    const lv = assertPositiveInt('taguchiTypes', 'levels', filter.levels);
+    const lv = assertDoePositiveInt('taguchiTypes', 'levels', filter.levels);
     list = list.filter((e) => e.levels.includes(lv));
   }
   if (filter?.maxRuns !== undefined) {
-    const mx = assertPositiveInt('taguchiTypes', 'maxRuns', filter.maxRuns);
+    const mx = assertDoePositiveInt('taguchiTypes', 'maxRuns', filter.maxRuns);
     list = list.filter((e) => e.numRuns <= mx);
   }
   return list;
@@ -285,7 +285,7 @@ function selectTaguchiForLevels(
     throw new RangeError(`${fn}: factorLevels must be a non-empty array of integers >= 2`);
   }
   const req = factorLevels.map((lv, j) => {
-    const v = assertPositiveInt(fn, `factorLevels[${j}]`, lv);
+    const v = assertDoePositiveInt(fn, `factorLevels[${j}]`, lv);
     if (v < 2) throw new RangeError(`${fn}: factorLevels[${j}] must be at least 2`);
     return v;
   });
@@ -342,11 +342,11 @@ function resolveTaguchiSpec(
     const keep =
       opts?.numFactors === undefined
         ? hit.maxFactors
-        : assertPositiveInt(fn, 'numFactors', opts.numFactors, hit.maxFactors);
+        : assertDoePositiveInt(fn, 'numFactors', opts.numFactors, hit.maxFactors);
     colMap = Array.from({ length: keep }, (_, i) => i);
   } else if (typeof spec === 'number') {
-    const k = assertPositiveInt(fn, 'numFactors', spec);
-    const lv = opts?.levels === undefined ? 2 : assertPositiveInt(fn, 'levels', opts.levels);
+    const k = assertDoePositiveInt(fn, 'numFactors', spec);
+    const lv = opts?.levels === undefined ? 2 : assertDoePositiveInt(fn, 'levels', opts.levels);
     const sel = selectTaguchiForLevels(fn, new Array<number>(k).fill(lv));
     info = sel.info;
     colMap = sel.columnMap;

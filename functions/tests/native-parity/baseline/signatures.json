@@ -2882,7 +2882,7 @@
       "note": "random(max) is uniform on [0, max); max = -3 gives an empty interval, and mathjs draws from (-3, 0] instead. NumPy documents Generator.uniform(low, high) with high < low as officially undefined",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-0.1899583593}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1.81850134}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -3233,11 +3233,11 @@
     {
       "fn": "solveODE",
       "sig": "function,Array,Array,Object",
-      "cls": "mathjs-throws-native-returns",
+      "cls": "both-throw",
       "sample": {
         "args": "x=>add(x,1), [1,2], [1,2], {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function map (expected: Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"Object\",\"v\":[[\"t\",{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.007905694},{\"k\":\"number\",\"v\":1.047434165},{\"k\":\"number\",\"v\":1.245076519},{..."
+        "native": "TypeError: solveODE: unknown option \"a\""
       }
     },
     {
@@ -3253,11 +3253,11 @@
     {
       "fn": "solveODE",
       "sig": "function,Array,BigNumber,Object",
-      "cls": "mathjs-throws-native-returns",
+      "cls": "both-throw",
       "sample": {
         "args": "x=>add(x,1), [1,2], bn(2), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function map (expected: Array or Matrix, actual: BigNumber, index: 0)",
-        "native": "{\"k\":\"Object\",\"v\":[[\"t\",{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1.01},{\"k\":\"BigNumber\",\"v\":1.06},{\"k\":\"BigNumber\",\"v\":1.31},{\"k\":\"BigNumb..."
+        "native": "TypeError: solveODE: unknown option \"a\""
       }
     },
     {
@@ -3273,11 +3273,11 @@
     {
       "fn": "solveODE",
       "sig": "function,Array,number,Object",
-      "cls": "mathjs-throws-native-returns",
+      "cls": "both-throw",
       "sample": {
         "args": "x=>add(x,1), [1,2], 2, {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function map (expected: Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"Object\",\"v\":[[\"t\",{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.01},{\"k\":\"number\",\"v\":1.06},{\"k\":\"number\",\"v\":1.31},{\"k\":\"number\",\"v\":2}]}..."
+        "native": "TypeError: solveODE: unknown option \"a\""
       }
     },
     {
@@ -3293,11 +3293,11 @@
     {
       "fn": "solveODE",
       "sig": "function,Matrix,BigNumber,Object",
-      "cls": "mathjs-throws-native-returns",
+      "cls": "both-throw",
       "sample": {
         "args": "x=>add(x,1), dense([1,2]), bn(2), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function map (expected: Array or Matrix, actual: BigNumber, index: 0)",
-        "native": "{\"k\":\"Object\",\"v\":[[\"t\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1.01},{\"k\":\"BigNumber\",\"v\":1.06},{\"k\":\"BigNumber\",\"v\":1.31},{\"k\":\"B..."
+        "native": "TypeError: solveODE: unknown option \"a\""
       }
     },
     {
@@ -3313,11 +3313,11 @@
     {
       "fn": "solveODE",
       "sig": "function,Matrix,Matrix,Object",
-      "cls": "mathjs-throws-native-returns",
+      "cls": "both-throw",
       "sample": {
         "args": "x=>add(x,1), dense([1,2]), dense([1,2]), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function map (expected: Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"Object\",\"v\":[[\"t\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.007905694},{\"k\":\"number\",\"v\":1.047434165},{\"k\":\"number\",\"v\":1.245076..."
+        "native": "TypeError: solveODE: unknown option \"a\""
       }
     },
     {
@@ -3333,11 +3333,11 @@
     {
       "fn": "solveODE",
       "sig": "function,Matrix,number,Object",
-      "cls": "mathjs-throws-native-returns",
+      "cls": "both-throw",
       "sample": {
         "args": "x=>add(x,1), dense([1,2]), 2, {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function map (expected: Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"Object\",\"v\":[[\"t\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.01},{\"k\":\"number\",\"v\":1.06},{\"k\":\"number\",\"v\":1.31},{\"k\":\"number\",\"v..."
+        "native": "TypeError: solveODE: unknown option \"a\""
       }
     },
     {

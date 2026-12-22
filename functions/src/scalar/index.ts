@@ -4,8 +4,25 @@
  * @packageDocumentation
  */
 
-// Scalar trees. `ln` lowers to natural `log`, `log` lowers to `log10`.
+// Scalar trees and unified operator registry. `ln` lowers to natural `log`, `log` lowers to `log10`.
 // A formula string is rejected.
+export {
+  getScalarBinaryOperator,
+  getScalarOperator,
+  getScalarUnaryOperator,
+  hasScalarBinaryOperator,
+  hasScalarUnaryOperator,
+} from '@danielsimonjr/mathts-expression';
+export type {
+  ScalarBinaryDimensionRule,
+  ScalarBinaryOperatorName,
+  ScalarBinaryOperatorSpec,
+  ScalarBridgeTarget,
+  ScalarOperatorSpec,
+  ScalarUnaryDimensionRule,
+  ScalarUnaryOperatorName,
+  ScalarUnaryOperatorSpec,
+} from '@danielsimonjr/mathts-expression';
 export { evaluateScalar, scalar, ScalarEvalError } from './scalar-eval.js';
 export type { ScalarScope } from './scalar-eval.js';
 export {

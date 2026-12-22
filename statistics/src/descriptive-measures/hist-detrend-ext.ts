@@ -122,7 +122,7 @@ export interface ZScoreOptions {
  * @param b - Right-hand side vector of length `m`.
  * @returns Solution vector `x` of length `p`.
  */
-export function solveLeastSquaresQR(
+export function solveDetrendLeastSquaresQR(
   A: readonly (readonly number[])[],
   b: readonly number[]
 ): number[] {
@@ -862,7 +862,7 @@ function fitPolyDetrendSegment(
     A[i] = row;
     rhs[i] = y[indices[i]];
   }
-  const coeffs = solveLeastSquaresQR(A, rhs);
+  const coeffs = solveDetrendLeastSquaresQR(A, rhs);
   const res = new Array<number>(m);
   for (let i = 0; i < m; i++) {
     let fit = 0;
@@ -1045,7 +1045,7 @@ export function detrendExtended(
     rhs[rowIdx] = a[i];
   }
 
-  const coeffs = solveLeastSquaresQR(A, rhs);
+  const coeffs = solveDetrendLeastSquaresQR(A, rhs);
   for (let rowIdx = 0; rowIdx < validIdx.length; rowIdx++) {
     let fit = 0;
     const row = A[rowIdx];

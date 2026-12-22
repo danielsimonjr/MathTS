@@ -1,6 +1,14 @@
 /* eslint-disable no-loss-of-precision -- special-function math constants (Airy, etc.)
    are written at full precision and round to the nearest IEEE-754 double. */
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathTyped, Complex, type BigNumber, type Fraction } from '@danielsimonjr/mathts-core';
+import {
+  airyAiPrimeScalar,
+  airyBiPrimeScalar,
+  airyCx,
+  airyeCx,
+  fresnelCx,
+  lambertWCx,
+} from '@danielsimonjr/mathts-core/special';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { kernelSource } from '../fast-paths/parallel-map.js';
 import type { registerWorkerKernels } from '../fast-paths/worker-kernels.js';
@@ -152,11 +160,6 @@ function cosIntegralScalar(x: f64): f64 {
   if (x <= 0) return NaN;
   const euler = 0.5772156649015329;
 
-  // The convergent power series (DLMF §6.6.4) is accurate in double precision up
-  // to roughly x ~ 35 before catastrophic cancellation degrades it; the older
-  // x <= 4 cutoff handed moderate x to a divergent asymptotic series that
-  // produced wildly wrong values (e.g. Ci(10) overflowed to ~1e20). Use the
-  // convergent series across its reliable range.
   if (x <= 8) {
     let sum: f64 = 0;
     let term: f64 = 1;
@@ -169,8 +172,6 @@ function cosIntegralScalar(x: f64): f64 {
   }
   if (x === Infinity) return 0;
 
-  // Above x = 8 the series loses digits to cancellation (Ci(30) was off by 1e-4
-  // relative, Ci(34.75) by 5%), so use the contour tail instead (#1596 BUG-22).
   return contourTail(x, 1)[0];
 }
 
@@ -182,8 +183,6 @@ function sinIntegralScalar(x: f64): f64 {
   const ax = Math.abs(x);
 
   if (ax > 8) {
-    // The power series loses digits to cancellation for large x (Si(60) was
-    // 1.6e7), so use the contour tail instead (#1596 BUG-22).
     if (ax === Infinity) return sign * (Math.PI / 2);
     return sign * contourTail(ax, 1)[1];
   }
@@ -236,8 +235,6 @@ function fresnelCScalar(x: f64): f64 {
   const ax = Math.abs(x);
   const sign = x < 0 ? -1 : 1;
   if (ax > 2.5) {
-    // The power series is capped at 50 terms and loses digits to cancellation
-    // beyond x ~ 3 (C(5) was -0.028), so use the contour tail (#1596 BUG-21).
     if (ax === Infinity) return sign * 0.5;
     return sign * contourTail(ax, 0)[0];
   }
@@ -256,15 +253,11 @@ function fresnelCScalar(x: f64): f64 {
   return sign * sum;
 }
 
-// Airy scalars airyUCoeffs / airyAsymPQ / airyAiScalar / airyBiScalar live
-// in ../../wasm/special/airy.ts (shared with the WASM-bridge JS fallbacks).
-
 /** Fresnel sine integral S(x). */
 function fresnelSScalar(x: f64): f64 {
   const ax = Math.abs(x);
   const sign = x < 0 ? -1 : 1;
   if (ax > 2.5) {
-    // See fresnelCScalar (#1596 BUG-21).
     if (ax === Infinity) return sign * 0.5;
     return sign * contourTail(ax, 0)[1];
   }
@@ -288,23 +281,32 @@ function fresnelSScalar(x: f64): f64 {
 // =============================================================================
 
 /**
- * Lambert W function.
+ * Lambert W function `W_k(z)` solving `w * exp(w) = z`.
  *
- * @param x - Input value (>= -1/e), or Float64Array of values
- * @param branch - Branch selector: 0 (default, principal branch W_0) or -1
- *   (lower real branch W_-1, defined for x in [-1/e, 0); NaN outside that range)
- * @returns W_branch(x)
+ * - Real `number` inputs: branch `0` (principal, `x >= -1/e`) and branch `-1` (`x in [-1/e, 0)`).
+ * - `Complex` inputs: arbitrary complex `z` and any integer branch `k` (`W_k(z)`).
  *
- * @example
- * lambertW(1) // ~0.5671 (omega constant)
- * lambertW(-0.3, -1) // ~-1.7813 (lower branch)
+ * @param x - Real number, `Complex`, or `Float64Array`
+ * @param branch - Branch index (`0` or `-1` for real `number`; any integer `k` for `Complex`)
+ * @returns `W_branch(x)`
  */
 export const lambertW = mathTyped('lambertW', {
   number: lambertWScalar,
+  bigint: (x: bigint): f64 => lambertWScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => lambertWScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => lambertWScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const r = lambertWCx({ re: z.re, im: z.im }, 0);
+    return new Complex(r.re, r.im);
+  },
   'number, number': (x: f64, branch: f64): f64 => {
     if (branch === 0) return lambertWScalar(x);
     if (branch === -1) return lambertWm1Scalar(x);
     throw new Error('lambertW: branch must be 0 or -1');
+  },
+  'Complex, number': (z: Complex, branch: f64): Complex => {
+    const r = lambertWCx({ re: z.re, im: z.im }, branch);
+    return new Complex(r.re, r.im);
   },
   Float64Array: (x: Float64Array): Float64Array => f64Unary(x, lambertWScalar),
 });
@@ -362,24 +364,34 @@ export const expIntegralEi = mathTyped('expIntegralEi', {
 // =============================================================================
 
 /**
- * Fresnel cosine integral C(x) = integral_0^x cos(pi*t^2/2) dt.
- *
- * @param x - Input value, or Float64Array of values
- * @returns C(x)
+ * Fresnel cosine integral `C(z) = integral_0^z cos(pi*t^2/2) dt`.
+ * Supports real numbers, `Complex`, and `Float64Array`.
  */
 export const fresnelC = mathTyped('fresnelC', {
   number: fresnelCScalar,
+  bigint: (x: bigint): f64 => fresnelCScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => fresnelCScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => fresnelCScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const [c] = fresnelCx({ re: z.re, im: z.im });
+    return new Complex(c.re, c.im);
+  },
   Float64Array: (x: Float64Array): Float64Array => f64Unary(x, fresnelCScalar),
 });
 
 /**
- * Fresnel sine integral S(x) = integral_0^x sin(pi*t^2/2) dt.
- *
- * @param x - Input value, or Float64Array of values
- * @returns S(x)
+ * Fresnel sine integral `S(z) = integral_0^z sin(pi*t^2/2) dt`.
+ * Supports real numbers, `Complex`, and `Float64Array`.
  */
 export const fresnelS = mathTyped('fresnelS', {
   number: fresnelSScalar,
+  bigint: (x: bigint): f64 => fresnelSScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => fresnelSScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => fresnelSScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const [, s] = fresnelCx({ re: z.re, im: z.im });
+    return new Complex(s.re, s.im);
+  },
   Float64Array: (x: Float64Array): Float64Array => f64Unary(x, fresnelSScalar),
 });
 
@@ -388,26 +400,18 @@ export const fresnelS = mathTyped('fresnelS', {
 // =============================================================================
 
 /**
- * Airy function of the first kind Ai(x).
- *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Airy kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
- *
- * Algorithm:
- *   - |x| ≤ 4.5: power series (DLMF §9.2.2) — ~1e-10 relative error
- *   - x > 4.5:   decaying asymptotic exp(−ζ)/... (DLMF §9.7.3) — ~1e-7
- *   - x < −4.5:  oscillatory asymptotic sin/cos (DLMF §9.7.5) — ~1e-7
- *
- * Reference values (DLMF §9.2):
- *   Ai(0) ≈ 0.355028053887817
- *   Ai(1) ≈ 0.135292416312881
- *   Ai(−1) ≈ 0.535560883292352
- *
- * @param x - Input value, or Float64Array of values
- * @returns Ai(x)
+ * Airy function of the first kind `Ai(z)`.
+ * Supports real numbers, `Complex`, and `Float64Array`.
  */
 export const airyAi = mathTyped('airyAi', {
   number: airyAiScalar,
+  bigint: (x: bigint): f64 => airyAiScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => airyAiScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => airyAiScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const [ai] = airyCx({ re: z.re, im: z.im });
+    return new Complex(ai.re, ai.im);
+  },
   Float64Array: (x: Float64Array): Float64Array => {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
       return airyAiDispatch(x);
@@ -417,26 +421,139 @@ export const airyAi = mathTyped('airyAi', {
 });
 
 /**
- * Airy function of the second kind Bi(x).
- *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Airy kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
- *
- * Reference values (DLMF §9.2):
- *   Bi(0) ≈ 0.614926627446001
- *   Bi(1) ≈ 1.207423594952871
- *   Bi(−1) ≈ 0.103997389496945
- *
- * @param x - Input value, or Float64Array of values
- * @returns Bi(x)
+ * Derivative of the Airy function of the first kind `Ai'(z)`.
+ * Supports real numbers, `Complex`, and `Float64Array`.
+ */
+export const airyAiPrime = mathTyped('airyAiPrime', {
+  number: airyAiPrimeScalar,
+  bigint: (x: bigint): f64 => airyAiPrimeScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => airyAiPrimeScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => airyAiPrimeScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const [, aip] = airyCx({ re: z.re, im: z.im });
+    return new Complex(aip.re, aip.im);
+  },
+  Float64Array: (x: Float64Array): Float64Array => f64Unary(x, airyAiPrimeScalar),
+});
+
+/**
+ * Airy function of the second kind `Bi(z)`.
+ * Supports real numbers, `Complex`, and `Float64Array`.
  */
 export const airyBi = mathTyped('airyBi', {
   number: airyBiScalar,
+  bigint: (x: bigint): f64 => airyBiScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => airyBiScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => airyBiScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const [, , bi] = airyCx({ re: z.re, im: z.im });
+    return new Complex(bi.re, bi.im);
+  },
   Float64Array: (x: Float64Array): Float64Array => {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
       return airyBiDispatch(x);
     }
     return f64Unary(x, airyBiScalar);
+  },
+});
+
+/**
+ * Derivative of the Airy function of the second kind `Bi'(z)`.
+ * Supports real numbers, `Complex`, and `Float64Array`.
+ */
+export const airyBiPrime = mathTyped('airyBiPrime', {
+  number: airyBiPrimeScalar,
+  bigint: (x: bigint): f64 => airyBiPrimeScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => airyBiPrimeScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => airyBiPrimeScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const [, , , bip] = airyCx({ re: z.re, im: z.im });
+    return new Complex(bip.re, bip.im);
+  },
+  Float64Array: (x: Float64Array): Float64Array => f64Unary(x, airyBiPrimeScalar),
+});
+
+/**
+ * Airy functions and their derivatives `[Ai(z), Ai'(z), Bi(z), Bi'(z)]`,
+ * matching `scipy.special.airy`.
+ */
+export const airy = mathTyped('airy', {
+  number: (x: f64): [f64, f64, f64, f64] => [
+    airyAiScalar(x),
+    airyAiPrimeScalar(x),
+    airyBiScalar(x),
+    airyBiPrimeScalar(x),
+  ],
+  bigint: (x: bigint): [f64, f64, f64, f64] => {
+    const v = Number(x);
+    return [airyAiScalar(v), airyAiPrimeScalar(v), airyBiScalar(v), airyBiPrimeScalar(v)];
+  },
+  Fraction: (x: Fraction): [f64, f64, f64, f64] => {
+    const v = x.valueOf();
+    return [airyAiScalar(v), airyAiPrimeScalar(v), airyBiScalar(v), airyBiPrimeScalar(v)];
+  },
+  BigNumber: (x: BigNumber): [f64, f64, f64, f64] => {
+    const v = x.toNumber();
+    return [airyAiScalar(v), airyAiPrimeScalar(v), airyBiScalar(v), airyBiPrimeScalar(v)];
+  },
+  Complex: (z: Complex): [Complex, Complex, Complex, Complex] => {
+    const [ai, aip, bi, bip] = airyCx({ re: z.re, im: z.im });
+    return [
+      new Complex(ai.re, ai.im),
+      new Complex(aip.re, aip.im),
+      new Complex(bi.re, bi.im),
+      new Complex(bip.re, bip.im),
+    ];
+  },
+});
+
+/**
+ * Exponentially scaled Airy functions `[Aie(z), Aipe(z), Bie(z), Bipe(z)]`,
+ * matching `scipy.special.airye`:
+ * - `Aie(z)  = exp(zeta) * Ai(z)`
+ * - `Aipe(z) = exp(zeta) * Ai'(z)`
+ * - `Bie(z)  = exp(-|Re(zeta)|) * Bi(z)`
+ * - `Bipe(z) = exp(-|Re(zeta)|) * Bi'(z)`
+ * where `zeta = (2/3) * z^(3/2)`.
+ */
+export const airye = mathTyped('airye', {
+  number: (x: f64): [f64, f64, f64, f64] => {
+    if (Number.isNaN(x)) return [NaN, NaN, NaN, NaN];
+    if (x < 0) {
+      // Matches scipy.special.airye for real negative floats: zeta is purely imaginary so
+      // exp(zeta)*Ai(x) is complex (NaN on the real path) while exp(-|Re(zeta)|) = 1 for Bi/Bi'.
+      return [NaN, NaN, airyBiScalar(x), airyBiPrimeScalar(x)];
+    }
+    const [aie, aipe, bie, bipe] = airyeCx({ re: x, im: 0 });
+    return [aie.re, aipe.re, bie.re, bipe.re];
+  },
+  bigint: (x: bigint): [f64, f64, f64, f64] => {
+    const v = Number(x);
+    if (v < 0) return [NaN, NaN, airyBiScalar(v), airyBiPrimeScalar(v)];
+    const [aie, aipe, bie, bipe] = airyeCx({ re: v, im: 0 });
+    return [aie.re, aipe.re, bie.re, bipe.re];
+  },
+  Fraction: (x: Fraction): [f64, f64, f64, f64] => {
+    const v = x.valueOf();
+    if (v < 0) return [NaN, NaN, airyBiScalar(v), airyBiPrimeScalar(v)];
+    const [aie, aipe, bie, bipe] = airyeCx({ re: v, im: 0 });
+    return [aie.re, aipe.re, bie.re, bipe.re];
+  },
+  BigNumber: (x: BigNumber): [f64, f64, f64, f64] => {
+    const v = x.toNumber();
+    if (Number.isNaN(v)) return [NaN, NaN, NaN, NaN];
+    if (v < 0) return [NaN, NaN, airyBiScalar(v), airyBiPrimeScalar(v)];
+    const [aie, aipe, bie, bipe] = airyeCx({ re: v, im: 0 });
+    return [aie.re, aipe.re, bie.re, bipe.re];
+  },
+  Complex: (z: Complex): [Complex, Complex, Complex, Complex] => {
+    const [aie, aipe, bie, bipe] = airyeCx({ re: z.re, im: z.im });
+    return [
+      new Complex(aie.re, aie.im),
+      new Complex(aipe.re, aipe.im),
+      new Complex(bie.re, bie.im),
+      new Complex(bipe.re, bipe.im),
+    ];
   },
 });
 

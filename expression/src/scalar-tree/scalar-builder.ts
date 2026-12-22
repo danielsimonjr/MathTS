@@ -13,13 +13,24 @@
  * @packageDocumentation
  */
 
-/** Operators on the scalar numeric path (`+ - * / ^`). */
-export type ScalarOperator = '+' | '-' | '*' | '/' | '^';
+import {
+  getScalarBinaryOperator,
+  hasScalarBinaryOperator,
+  hasScalarUnaryOperator,
+  type ScalarBinaryOperatorName,
+  type ScalarUnaryOperatorName,
+} from './scalar-operators.js';
+
+/** Operators on the scalar numeric path (`+ - * / ^ pow_abs`). */
+export type ScalarOperator = ScalarBinaryOperatorName;
 
 /**
  * Input names accepted by {@link ScalarBuilder.call} and by a
  * `transcendental` node. `ln` and `log` are in this set; the stored node uses
  * the lowered name from {@link SCALAR_FUNCTION_LOWERING}.
+ *
+ * The original 14 input names remain first in their exact legacy order; smooth
+ * and safe `*_abs` operators follow.
  */
 export const SCALAR_FUNCTION_LOWERING = {
   exp: 'exp',
@@ -36,36 +47,41 @@ export const SCALAR_FUNCTION_LOWERING = {
   abs: 'abs',
   sqrt: 'sqrt',
   atan: 'atan',
-} as const;
+  inv: 'inv',
+  square: 'square',
+  cube: 'cube',
+  cbrt: 'cbrt',
+  neg: 'neg',
+  asin: 'asin',
+  acos: 'acos',
+  asinh: 'asinh',
+  acosh: 'acosh',
+  atanh: 'atanh',
+  erf: 'erf',
+  erfc: 'erfc',
+  gamma: 'gamma',
+  log1p: 'log1p',
+  sqrt_abs: 'sqrt_abs',
+  log_abs: 'log_abs',
+  log2_abs: 'log2_abs',
+  log10_abs: 'log10_abs',
+  log1p_abs: 'log1p_abs',
+  acosh_abs: 'acosh_abs',
+} as const satisfies Record<string, ScalarUnaryOperatorName>;
 
 /** Names a caller may pass to {@link ScalarBuilder.call}. */
 export type ScalarFunctionName = keyof typeof SCALAR_FUNCTION_LOWERING;
 
 /** MathTS function stored on a built call node. */
-export type LoweredScalarFn = (typeof SCALAR_FUNCTION_LOWERING)[ScalarFunctionName];
+export type LoweredScalarFn = ScalarUnaryOperatorName;
 
 /**
  * Input names, in lowering-table order. Present so a consumer can see the
  * scalar set without parsing a formula.
  */
-export const SCALAR_FUNCTIONS: readonly ScalarFunctionName[] = [
-  'exp',
-  'ln',
-  'log',
-  'log2',
-  'log10',
-  'sin',
-  'cos',
-  'tan',
-  'sinh',
-  'cosh',
-  'tanh',
-  'abs',
-  'sqrt',
-  'atan',
-] as const;
-
-const LOWERED_FUNCTIONS: ReadonlySet<string> = new Set(Object.values(SCALAR_FUNCTION_LOWERING));
+export const SCALAR_FUNCTIONS: readonly ScalarFunctionName[] = Object.freeze(
+  Object.keys(SCALAR_FUNCTION_LOWERING) as ScalarFunctionName[]
+);
 
 /** A scalar node. Call `fn` is the lowered MathTS name. */
 export type ScalarNode =
@@ -81,8 +97,8 @@ export interface ScalarBuilder {
   /** A named leaf. Resolution of the name happens at evaluation. */
   symbol(name: string): ScalarNode;
   /**
-   * An operator node. `^` requires exactly two arguments. `+`, `-`, `*`, and
-   * `/` may be empty or n-ary; evaluation folds them left to right.
+   * An operator node. `^` and `pow_abs` require exactly two arguments.
+   * `+`, `-`, `*`, and `/` may be empty or n-ary; evaluation folds them left to right.
    */
   op(op: ScalarOperator, args: readonly ScalarNode[]): ScalarNode;
   /**
@@ -105,18 +121,8 @@ export class ScalarBuildError extends Error {
   }
 }
 
-const OPERATORS: ReadonlySet<string> = new Set(['+', '-', '*', '/', '^']);
-
-function isOperator(op: string): op is ScalarOperator {
-  return OPERATORS.has(op);
-}
-
 function isScalarFunctionName(fn: string): fn is ScalarFunctionName {
   return Object.prototype.hasOwnProperty.call(SCALAR_FUNCTION_LOWERING, fn);
-}
-
-function isLoweredScalarFn(fn: string): fn is LoweredScalarFn {
-  return LOWERED_FUNCTIONS.has(fn);
 }
 
 function isCanonicalNode(value: unknown): value is ScalarNode {
@@ -167,7 +173,8 @@ export function createScalarBuilder(): ScalarBuilder {
   }
 
   function op(operator: ScalarOperator, args: readonly ScalarNode[]): ScalarNode {
-    if (!isOperator(operator)) {
+    const spec = getScalarBinaryOperator(operator);
+    if (spec === undefined) {
       throw new ScalarBuildError(`unknown scalar operator '${String(operator)}'`);
     }
     if (!Array.isArray(args)) {
@@ -180,8 +187,8 @@ export function createScalarBuilder(): ScalarBuilder {
       }
       copied.push(arg);
     }
-    if (operator === '^' && copied.length !== 2) {
-      throw new ScalarBuildError(`'^' needs exactly 2 args, got ${copied.length}`);
+    if (spec.exactArity && copied.length !== 2) {
+      throw new ScalarBuildError(`'${operator}' needs exactly 2 args, got ${copied.length}`);
     }
     return { kind: 'op', op: operator, args: copied };
   }
@@ -199,7 +206,7 @@ export function createScalarBuilder(): ScalarBuilder {
         return symbol(record.name);
       case 'op': {
         const operator = record.op;
-        if (typeof operator !== 'string' || !isOperator(operator)) {
+        if (typeof operator !== 'string' || !hasScalarBinaryOperator(operator)) {
           throw new ScalarBuildError(`unknown scalar operator '${String(operator)}'`);
         }
         const args = record.args;
@@ -213,7 +220,7 @@ export function createScalarBuilder(): ScalarBuilder {
       }
       case 'call': {
         const fn = record.fn;
-        if (typeof fn !== 'string' || !isLoweredScalarFn(fn)) {
+        if (typeof fn !== 'string' || !hasScalarUnaryOperator(fn)) {
           throw new ScalarBuildError(
             `scalar call '${String(fn)}' must already use a lowered MathTS name`
           );

@@ -55,7 +55,7 @@ function parseIndexOrVector(fn: string, param: string, input: unknown): number[]
 }
 
 /** Parse `[m, n]` dimensions or a single non-negative integer `n` (meaning `n × n`). */
-export function parseShapeArg(fn: string, arg: unknown): [number, number] {
+export function parseMatrixShapeArg(fn: string, arg: unknown): [number, number] {
   if (typeof arg === 'number') {
     const n = requireNonNegInt(fn, 'n', arg);
     return [n, n];
@@ -307,7 +307,7 @@ export function galleryCondex(
 
 /** `gallery('cycol', [m, n] | n, k?)`: Matrix whose columns repeat cyclically every `k` columns. */
 export function galleryCycol(dimsArg: unknown, kArg?: unknown): number[][] {
-  const [m, n] = parseShapeArg("gallery('cycol')", dimsArg);
+  const [m, n] = parseMatrixShapeArg("gallery('cycol')", dimsArg);
   assertMatrixElements("gallery('cycol')", m, n);
   if (m === 0 || n === 0) return zeros2D(m, n);
   const k =
@@ -621,7 +621,7 @@ export function galleryKahan(
   thetaArg: unknown = 1.2,
   pertArg: unknown = 25
 ): number[][] {
-  const [m, n] = parseShapeArg("gallery('kahan')", dimsArg);
+  const [m, n] = parseMatrixShapeArg("gallery('kahan')", dimsArg);
   const theta = requireFiniteNumber("gallery('kahan')", 'theta', thetaArg);
   const pert = requireFiniteNumber("gallery('kahan')", 'pert', pertArg);
   assertMatrixElements("gallery('kahan')", m, n);

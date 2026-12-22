@@ -62,7 +62,8 @@ describe('Issue #1628: wofz, wrightOmega, BesselYZero, PrimeZetaP, StieltjesGamm
     it('handles NaN, Infinity, and rejects invalid types', () => {
       expect(wofz(NaN).re).toBeNaN();
       expect(wofz(new Complex(0, Infinity))).toEqual(new Complex(0, 0));
-      expect(() => invokeRuntime(wofz, 'bad')).toThrow(TypeError);
+      // Canonical mathTyped wofz from @danielsimonjr/mathts-statistics throws Error on failed string->number conversion.
+      expect(() => invokeRuntime(wofz, 'bad')).toThrow(Error);
     });
   });
 

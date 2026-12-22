@@ -313,12 +313,15 @@ export interface HungarianResult {
 
 /**
  * Optimal assignment minimizing total cost, via the Kuhn-Munkres
- * (Hungarian) algorithm on a square cost matrix. Uses the O(n^3)
- * Jonker-Volgenant-style potential/shortest-augmenting-path formulation
- * (1-indexed internally per the classical presentation).
+ * (Hungarian) algorithm on a square or rectangular `m x n` cost matrix.
+ * Uses the O(min(m,n)^2 * max(m,n)) potential/shortest-augmenting-path
+ * formulation (1-indexed internally per the classical presentation).
  *
- * @param costInput - Square cost matrix (`cost[i][j]` = cost of assigning row i
- *   to column j)
+ * When `m > n` (more rows than columns), unmatched rows receive `-1` in
+ * `assignment`. Matches `scipy.optimize.linear_sum_assignment`.
+ *
+ * @param costInput - Rectangular or square cost matrix (`cost[i][j]` = cost of
+ *   assigning row i to column j)
  * @returns `{ assignment, cost }`
  *
  * @example
@@ -329,38 +332,30 @@ export const hungarian = /* @__PURE__ */ mathTyped('hungarian', {
   any: hungarianValue,
 }) as typeof hungarianValue;
 
-function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResult {
-  const cost: number[][] = nativeMatrixRows(costInput);
-  const n = cost.length;
-  if (n === 0) {
-    return { assignment: [], cost: 0 };
-  }
-  for (const row of cost) {
-    if (row.length !== n) {
-      throw notSquareError('hungarian: cost matrix must be square');
-    }
-  }
-
-  // 1-indexed classical Hungarian algorithm (u/v potentials, shortest
-  // augmenting paths). a[j] = row assigned to column j (0 = unassigned).
+function solveRectangularHungarian(
+  cost: readonly (readonly number[])[],
+  rows: number,
+  cols: number
+): { assignment: number[]; cost: number } {
+  // Requires rows <= cols.
   const INF = Infinity;
-  const u = new Array(n + 1).fill(0);
-  const v = new Array(n + 1).fill(0);
-  const a = new Array(n + 1).fill(0); // a[j]: row matched to column j
-  const p = new Array(n + 1).fill(0); // parent column in the alternating tree
+  const u = new Array<number>(rows + 1).fill(0);
+  const v = new Array<number>(cols + 1).fill(0);
+  const a = new Array<number>(cols + 1).fill(0); // a[j]: row matched to column j
+  const p = new Array<number>(cols + 1).fill(0); // parent column in the alternating tree
 
-  for (let i = 1; i <= n; i++) {
+  for (let i = 1; i <= rows; i++) {
     a[0] = i;
     let j0 = 0;
-    const minv = new Array(n + 1).fill(INF);
-    const used = new Array(n + 1).fill(false);
+    const minv = new Array<number>(cols + 1).fill(INF);
+    const used = new Array<boolean>(cols + 1).fill(false);
 
     do {
       used[j0] = true;
       const i0 = a[j0];
       let delta = INF;
       let j1 = -1;
-      for (let j = 1; j <= n; j++) {
+      for (let j = 1; j <= cols; j++) {
         if (used[j]) continue;
         const cur = cost[i0 - 1][j - 1] - u[i0] - v[j];
         if (cur < minv[j]) {
@@ -372,7 +367,7 @@ function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResu
           j1 = j;
         }
       }
-      for (let j = 0; j <= n; j++) {
+      for (let j = 0; j <= cols; j++) {
         if (used[j]) {
           u[a[j]] += delta;
           v[j] -= delta;
@@ -391,9 +386,9 @@ function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResu
     }
   }
 
-  const assignment = new Array(n).fill(-1);
+  const assignment = new Array<number>(rows).fill(-1);
   let totalCost = 0;
-  for (let j = 1; j <= n; j++) {
+  for (let j = 1; j <= cols; j++) {
     const i = a[j];
     if (i > 0) {
       assignment[i - 1] = j - 1;
@@ -401,5 +396,42 @@ function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResu
     }
   }
 
+  return { assignment, cost: totalCost };
+}
+
+function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResult {
+  const cost: number[][] = nativeMatrixRows(costInput);
+  const rows = cost.length;
+  if (rows === 0) {
+    return { assignment: [], cost: 0 };
+  }
+  const cols = cost[0].length;
+  for (const row of cost) {
+    if (row.length !== cols) {
+      throw notSquareError('hungarian: cost matrix must be rectangular');
+    }
+  }
+  if (cols === 0) {
+    return { assignment: new Array<number>(rows).fill(-1), cost: 0 };
+  }
+
+  if (rows <= cols) {
+    return solveRectangularHungarian(cost, rows, cols);
+  }
+
+  // Transpose when rows > cols so solveRectangularHungarian receives cols <= rows.
+  const transposed: number[][] = Array.from({ length: cols }, (_, c) =>
+    Array.from({ length: rows }, (_, r) => cost[r][c])
+  );
+  const { assignment: colToRow, cost: totalCost } = solveRectangularHungarian(
+    transposed,
+    cols,
+    rows
+  );
+  const assignment = new Array<number>(rows).fill(-1);
+  for (let c = 0; c < cols; c++) {
+    const r = colToRow[c];
+    if (r >= 0) assignment[r] = c;
+  }
   return { assignment, cost: totalCost };
 }

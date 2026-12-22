@@ -612,17 +612,35 @@ export function directionalDerivative(
 /**
  * Compute the symbolic gradient vector of an expression.
  *
- * Returns an array of partial derivative values at the given point.
+ * - Without `scope`: returns an array of symbolic partial derivative expression strings
+ *   (matching MATLAB symbolic `gradient(f, vars)`).
+ * - With `scope`: evaluates each partial derivative numerically at the given point.
  *
  * @param expr - Expression string
  * @param vars - Variable names
- * @param scope - Variable values at which to evaluate
- * @returns Array of partial derivative values
+ * @param scope - Optional variable values at which to evaluate
+ * @returns Array of symbolic derivative strings (when `scope` is omitted) or numeric partial derivatives
  *
  * @example
- * gradientSymbolic('x^2 + y^2', ['x', 'y'], { x: 3, y: 4 }) // => [6, 8]
+ * gradientSymbolic('x^2 + y^2', ['x', 'y'])                  // => ['2 * x', '2 * y']
+ * gradientSymbolic('x^2 + y^2', ['x', 'y'], { x: 3, y: 4 })  // => [6, 8]
  */
-export function gradientSymbolic(expr: string, vars: string[], scope: Record<string, f64>): f64[] {
+export function gradientSymbolic(expr: string, vars: string[]): string[];
+export function gradientSymbolic(expr: string, vars: string[], scope: Record<string, f64>): f64[];
+export function gradientSymbolic(
+  expr: string,
+  vars: string[],
+  scope?: Record<string, f64>
+): string[] | f64[] {
+  if (typeof expr !== 'string') {
+    throw new TypeError('gradientSymbolic: expr must be a string');
+  }
+  if (!Array.isArray(vars) || !vars.every((v) => typeof v === 'string')) {
+    throw new TypeError('gradientSymbolic: vars must be an array of variable names');
+  }
+  if (scope === undefined) {
+    return vars.map((v) => _casDerivativeOne(expr, v));
+  }
   return vars.map((v) => partialDerivative(expr, v, scope));
 }
 

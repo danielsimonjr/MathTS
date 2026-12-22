@@ -29,7 +29,6 @@ import {
   erfcx,
   gammaQuantile,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
-import { MAX_CHEBYSHEV_ORDER } from '../../shared/limits.js';
 
 const HALF_LN_2PI = 0.5 * Math.log(2 * Math.PI);
 const PI_SQ_OVER_6 = (Math.PI * Math.PI) / 6;
@@ -258,7 +257,7 @@ export function betainccScalar(a: number, b: number, x: number): number {
  * @param y - Probability in `[0, 1]`
  * @returns `x` such that `betainc(a, b, x) = y`
  */
-export function betaincinvScalar(a: number, b: number, y: number): number {
+function betaincinvScalar(a: number, b: number, y: number): number {
   if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(y)) return NaN;
   if (!(a > 0) || !(b > 0) || y < 0 || y > 1) return NaN;
   if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
@@ -359,7 +358,7 @@ export function InverseBetaRegularized(
  * @param tail - `'lower'` (default) or `'upper'`
  * @returns `x >= 0` solving the incomplete gamma equation
  */
-export function gammaincinvScalar(a: number, y: number, tail: 'lower' | 'upper' = 'lower'): number {
+function gammaincinvScalar(a: number, y: number, tail: 'lower' | 'upper' = 'lower'): number {
   if (Number.isNaN(a) || Number.isNaN(y)) return NaN;
   if (!(a > 0) || !Number.isFinite(a) || y < 0 || y > 1) return NaN;
   if (tail === 'lower') {
@@ -885,7 +884,7 @@ function airyPrimeScalar(x: number, kind: 0 | 1): number {
  * @param x - Real argument
  * @returns `Ai'(x)`
  */
-export function airyAiPrimeScalar(x: number): number {
+export function everydayAiryAiPrimeScalar(x: number): number {
   return airyPrimeScalar(x, 0);
 }
 
@@ -895,7 +894,7 @@ export function airyAiPrimeScalar(x: number): number {
  * @param x - Real argument
  * @returns `Bi'(x)`
  */
-export function airyBiPrimeScalar(x: number): number {
+export function everydayAiryBiPrimeScalar(x: number): number {
   return airyPrimeScalar(x, 1);
 }
 
@@ -903,123 +902,9 @@ export function airyBiPrimeScalar(x: number): number {
 // Chebyshev Polynomial of the Second Kind U_n(x)
 // =============================================================================
 
-/**
- * Chebyshev polynomial of the second kind `U_n(x)` (DLMF §18.5).
- *
- * Supports non-negative integers via the 3-term recurrence `U_k(x) = 2x U_{k-1}(x) - U_{k-2}(x)`
- * (with overflow protection), negative integers via `U_{-1}(x) = 0`, `U_{-n}(x) = -U_{n-2}(x)`,
- * and non-integer real orders via `sin((n + 1) * acos(x)) / sqrt(1 - x^2)` (and hyperbolic continuation
- * for `x > 1`).
- *
- * @param n - Degree / order (real)
- * @param x - Real argument
- * @returns `U_n(x)`
- * @throws RangeError if integer `|n|` exceeds `MAX_CHEBYSHEV_ORDER`
- */
-export function chebyshevUScalar(n: number, x: number): number {
-  if (!Number.isFinite(n) || Number.isNaN(x)) return NaN;
-
-  if (!Number.isInteger(n)) {
-    if (x === 1) return n + 1;
-    if (x > -1 && x < 1) {
-      return Math.sin((n + 1) * Math.acos(x)) / Math.sqrt(1 - x * x);
-    }
-    if (x > 1) {
-      return Math.sinh((n + 1) * Math.acosh(x)) / Math.sqrt(x * x - 1);
-    }
-    return NaN;
-  }
-
-  if (n === -1) return 0;
-  if (n < -1) {
-    return -chebyshevUScalar(-n - 2, x);
-  }
-  if (n === 0) return 1;
-  if (n === 1) return x === 0 ? 0 : 2 * x;
-  if (n > MAX_CHEBYSHEV_ORDER) {
-    throw new RangeError(
-      `chebyshevU: n = ${n} exceeds the supported maximum of ${MAX_CHEBYSHEV_ORDER}`
-    );
-  }
-  if (!Number.isFinite(x)) {
-    if (x === Infinity) return Infinity;
-    return n % 2 === 1 ? -Infinity : Infinity;
-  }
-
-  let prev = 1;
-  let curr = 2 * x;
-  for (let k = 2; k <= n; k++) {
-    let next = 2 * x * curr - prev;
-    if (!Number.isFinite(next)) {
-      next = 2 * (x * curr - 0.5 * prev);
-      if (Number.isNaN(next)) return NaN;
-      if (!Number.isFinite(next)) {
-        return x < 0 && n % 2 === 1 ? -Infinity : Infinity;
-      }
-    }
-    prev = curr;
-    curr = next;
-  }
-  return curr === 0 ? 0 : curr;
-}
-
 // =============================================================================
 // Heaviside Step, Kronecker Delta, Levi-Civita Symbol
 // =============================================================================
-
-/**
- * Heaviside step function `H(x)` with configurable value at `x = 0` (Mathcad `Φ`, MATLAB/NumPy `heaviside`).
- *
- * Returns `0` for `x < 0`, `1` for `x > 0`, `h0` (default `0.5`) for `x === 0`, and `NaN` if `x` is `NaN`.
- *
- * @param x - Real input value
- * @param h0 - Value at `x === 0` (default `0.5`; pass `1` for Mathcad `Φ(0) = 1`)
- * @returns Step value
- */
-export function heavisideScalar(x: number, h0: number = 0.5): number {
-  if (Number.isNaN(x) || Number.isNaN(h0)) return NaN;
-  if (x < 0) return 0;
-  if (x > 0) return 1;
-  return h0;
-}
-
-/**
- * Kronecker delta `delta_{i, j, ...}` (Mathcad `δ`, MATLAB/Mathematica `KroneckerDelta`).
- *
- * - 1 argument `kroneckerDelta(i)`: returns `1` if `i === 0`, `0` otherwise.
- * - 2+ arguments `kroneckerDelta(i, j, ...)`: returns `1` if all arguments are equal, `0` otherwise.
- * - Propagates `NaN` if any argument is `NaN`.
- *
- * @param args - One or more numeric (`number` or `bigint`) indices
- * @returns `1`, `0`, or `NaN`
- * @throws TypeError if called with no arguments or a non-numeric argument
- */
-export function kroneckerDelta(...args: Array<number | bigint>): number {
-  if (args.length === 0) {
-    throw new TypeError('kroneckerDelta: expected at least one numeric argument');
-  }
-  for (let i = 0; i < args.length; i++) {
-    const v = args[i];
-    if (typeof v !== 'number' && typeof v !== 'bigint') {
-      throw new TypeError(`kroneckerDelta: expected number or bigint at argument ${i}`);
-    }
-    if (typeof v === 'number' && Number.isNaN(v)) return NaN;
-  }
-  if (args.length === 1) {
-    const v = args[0];
-    return v === 0 || v === 0n ? 1 : 0;
-  }
-  const first = args[0];
-  for (let i = 1; i < args.length; i++) {
-    const cur = args[i];
-    if (typeof first === 'bigint' && typeof cur === 'bigint') {
-      if (first !== cur) return 0;
-    } else if (Number(first) !== Number(cur)) {
-      return 0;
-    }
-  }
-  return 1;
-}
 
 /**
  * Levi-Civita totally antisymmetric permutation symbol `epsilon_{i_1, ..., i_n}` (Mathcad `ε`).

@@ -20,13 +20,13 @@
  */
 
 /** A single Fox H parameter pair `[value, positiveScale]`. */
-export type FoxHParam = readonly [number, number];
+export type NumericFoxHParam = readonly [number, number];
 
 /** Nested parameter pair `[leadingParams, trailingParams]` for `MeijerG`. */
 export type MeijerGParamPair = readonly [readonly number[], readonly number[]];
 
 /** Nested parameter pair `[leadingParams, trailingParams]` for `FoxH`. */
-export type FoxHParamPair = readonly [readonly FoxHParam[], readonly FoxHParam[]];
+export type FoxHParamPair = readonly [readonly NumericFoxHParam[], readonly NumericFoxHParam[]];
 
 /** Lanczos coefficients (g = 7) for complex log-gamma. */
 const LANCZOS_C = [
@@ -91,7 +91,7 @@ function complexLogGamma(zr: number, zi: number): [number, number] {
 }
 
 /** Validate a Fox H parameter list `Array<[number, number]>` with positive scaling factors. */
-function validateFoxHList(list: readonly FoxHParam[], fnName: string, label: string): void {
+function validateFoxHList(list: readonly NumericFoxHParam[], fnName: string, label: string): void {
   if (!Array.isArray(list)) {
     throw new TypeError(`${fnName}: ${label} must be an array of [param, scale] pairs`);
   }
@@ -115,7 +115,10 @@ function validateFoxHList(list: readonly FoxHParam[], fnName: string, label: str
 }
 
 /** Check whether any left pole `(a_i - 1 - k) / A_i` coincides with a right pole `(b_j + l) / B_j`. */
-function hasPoleCollision(an: readonly FoxHParam[], bm: readonly FoxHParam[]): boolean {
+function hasPoleCollision(
+  an: readonly NumericFoxHParam[],
+  bm: readonly NumericFoxHParam[]
+): boolean {
   for (const [a, A] of an) {
     for (const [b, B] of bm) {
       // Check small non-negative integers k, l where (a - 1 - k)/A === (b + l)/B
@@ -146,10 +149,10 @@ function hasPoleCollision(an: readonly FoxHParam[], bm: readonly FoxHParam[]): b
  * Unified Mellin–Barnes numerical evaluator for Fox H / Meijer G at real `z > 0`.
  */
 function evaluateFoxHMellinBarnes(
-  an: readonly FoxHParam[],
-  ap: readonly FoxHParam[],
-  bm: readonly FoxHParam[],
-  bq: readonly FoxHParam[],
+  an: readonly NumericFoxHParam[],
+  ap: readonly NumericFoxHParam[],
+  bm: readonly NumericFoxHParam[],
+  bq: readonly NumericFoxHParam[],
   z: number,
   fnName: string
 ): number {
@@ -192,10 +195,10 @@ function evaluateFoxHMellinBarnes(
   // H(z | (a_n; a_p) / (b_m; b_q)) = H(1/z | (1-b_m; 1-b_q) / (1-a_n; 1-a_p))
   if (mu < -1e-12 || (Math.abs(mu) <= 1e-12 && z > beta0 * (1 + 1e-12))) {
     return evaluateFoxHMellinBarnes(
-      bm.map(([b, B]): FoxHParam => [1 - b, B]),
-      bq.map(([b, B]): FoxHParam => [1 - b, B]),
-      an.map(([a, A]): FoxHParam => [1 - a, A]),
-      ap.map(([a, A]): FoxHParam => [1 - a, A]),
+      bm.map(([b, B]): NumericFoxHParam => [1 - b, B]),
+      bq.map(([b, B]): NumericFoxHParam => [1 - b, B]),
+      an.map(([a, A]): NumericFoxHParam => [1 - a, A]),
+      ap.map(([a, A]): NumericFoxHParam => [1 - a, A]),
       1 / z,
       fnName
     );
@@ -287,11 +290,15 @@ function evaluateFoxHMellinBarnes(
 }
 
 /** Validate an array of real numbers for `meijerG`. */
-function toUnitFoxHParams(arr: readonly number[], fnName: string, label: string): FoxHParam[] {
+function toUnitFoxHParams(
+  arr: readonly number[],
+  fnName: string,
+  label: string
+): NumericFoxHParam[] {
   if (!Array.isArray(arr)) {
     throw new TypeError(`${fnName}: ${label} must be an array of numbers`);
   }
-  const out: FoxHParam[] = [];
+  const out: NumericFoxHParam[] = [];
   for (let i = 0; i < arr.length; i++) {
     const v = arr[i];
     if (typeof v !== 'number') {

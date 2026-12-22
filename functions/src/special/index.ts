@@ -23,24 +23,45 @@ export {
   struveL,
   kelvinBer,
   kelvinBei,
+  kelvinKer,
+  kelvinKei,
+  kelvinBerp,
+  kelvinBeip,
+  kelvinKerp,
+  kelvinKeip,
+  kelvin,
   barnesG,
 } from './wave-and-other/polylog-struve-kelvin-barnes.js';
+export { kroneckerDelta } from './wave-and-other/kronecker-delta.js';
 export {
   siegelZ,
   riemannSiegelZ,
   lerchPhi,
   parabolicCylinderD,
+  parabolicCylinderDPrime,
+  pbdv,
   coulombF,
   coulombG,
   coulombFG,
 } from './wave-and-other/wave-functions.js';
 export type { CoulombFG } from './wave-and-other/wave-functions.js';
-export { mathieuA, mathieuB, mathieuCe, mathieuSe } from './wave-and-other/mathieu.js';
+export {
+  mathieuA,
+  mathieuB,
+  mathieuCe,
+  mathieuCePrime,
+  mathieuCem,
+  mathieuSe,
+  mathieuSePrime,
+  mathieuSem,
+} from './wave-and-other/mathieu.js';
 export {
   spheroidalLambda,
   spheroidalCharacteristic,
   spheroidalAngular,
   spheroidalRadial,
+  spheroidalRadialPrime,
+  proRad1,
   ferrersP,
 } from './wave-and-other/spheroidal.js';
 export { erfinv, erfcinv, erfcx, dawson } from './integrals-and-elliptic/erfinv-erfcx-dawson.js';
@@ -72,14 +93,13 @@ export {
   bernoulliPolynomial,
   eulerPolynomial,
 } from './gamma-zeta/hurwitz-eta-bernoulli-euler.js';
-export { wofz, wrightOmega } from './faddeeva.js';
+export { wrightOmega } from './faddeeva.js';
 export {
   eulergamma,
   catalanConstant,
   CATALAN,
   InverseBetaRegularized,
   InverseGammaRegularized,
-  kroneckerDelta,
   leviCivita,
 } from './gamma-zeta/everyday-scalars.js';
 export { PrimeZetaP, StieltjesGamma, ZetaZero } from './gamma-zeta/zeta-constants-zeros.js';
@@ -98,7 +118,7 @@ export {
 } from './integrals-and-elliptic/confluent-whittaker.js';
 export { meijerG, MeijerG, FoxH } from './integrals-and-elliptic/meijer-fox.js';
 export type {
-  FoxHParam,
+  NumericFoxHParam,
   MeijerGParamPair,
   FoxHParamPair,
 } from './integrals-and-elliptic/meijer-fox.js';

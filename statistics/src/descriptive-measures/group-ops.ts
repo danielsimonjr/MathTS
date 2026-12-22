@@ -509,19 +509,19 @@ export function normalize(
  * @param opts - Optional `{ inputMin?, inputMax? }` clamping bounds.
  * @returns Rescaled array matching the shape of `x`.
  */
-export function rescale(
+function rescaleMatlab(
   x: NumericVec,
   lower?: number,
   upper?: number,
   opts?: RescaleOptions
 ): number[];
-export function rescale(
+function rescaleMatlab(
   x: readonly (readonly number[])[],
   lower?: number,
   upper?: number,
   opts?: RescaleOptions
 ): number[][];
-export function rescale(
+function rescaleMatlab(
   x: NumericVec | readonly (readonly number[])[],
   lower = 0,
   upper = 1,
@@ -1158,7 +1158,7 @@ export function grouptransform(
     } else if (method === 'meancenter') {
       transformed = normalize1D(gVals, 'center', 'mean');
     } else if (method === 'rescale') {
-      transformed = rescale(gVals, 0, 1);
+      transformed = rescaleMatlab(gVals, 0, 1);
     } else if (method === 'meanfill') {
       const m = computeGroupStat(gVals, 'mean', true);
       transformed = gVals.map((v) => (Number.isNaN(v) ? m : v));

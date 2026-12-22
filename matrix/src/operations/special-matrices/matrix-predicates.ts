@@ -20,7 +20,7 @@ import { singularValues } from '../svd/svd.js';
 import {
   assertFiniteInt,
   requireNonNegInt,
-  assertTolerance,
+  assertMatrixTolerance,
   hasNaNMatrix,
   isAllFiniteMatrix,
   isBoxedMatrixLike,
@@ -64,7 +64,7 @@ function resolveQTol(fn: string, tol: unknown, scale: number): number {
   if (tol === undefined) {
     return DEFAULT_Q_TOL * Math.max(1, scale);
   }
-  return assertTolerance(fn, tol, DEFAULT_Q_TOL);
+  return assertMatrixTolerance(fn, tol, DEFAULT_Q_TOL);
 }
 
 /** Parse `(skewOrTol?, tol?)` for MATLAB `issymmetric` / `ishermitian`. */
@@ -74,19 +74,19 @@ function parseSkewAndTol(
   tolArg: unknown
 ): { skew: boolean; tol: number } {
   if (skewOrTol === undefined) {
-    return { skew: false, tol: assertTolerance(fn, tolArg, 0) };
+    return { skew: false, tol: assertMatrixTolerance(fn, tolArg, 0) };
   }
   if (typeof skewOrTol === 'number') {
     if (tolArg !== undefined) {
       throw new TypeError(`${fn}: unexpected third argument when second argument is numeric tol`);
     }
-    return { skew: false, tol: assertTolerance(fn, skewOrTol, 0) };
+    return { skew: false, tol: assertMatrixTolerance(fn, skewOrTol, 0) };
   }
   if (typeof skewOrTol === 'string') {
     if (skewOrTol !== 'nonskew' && skewOrTol !== 'skew') {
       throw new RangeError(`${fn}: skew flag must be 'nonskew' or 'skew', got '${skewOrTol}'`);
     }
-    return { skew: skewOrTol === 'skew', tol: assertTolerance(fn, tolArg, 0) };
+    return { skew: skewOrTol === 'skew', tol: assertMatrixTolerance(fn, tolArg, 0) };
   }
   throw new TypeError(
     `${fn}: second argument must be 'nonskew', 'skew', or a numeric tol, got ${typeNameOf(skewOrTol)}`
@@ -103,7 +103,7 @@ function parseTriangularArgs(
     return { tol: DEFAULT_Q_TOL * Math.max(1, scale), k: 0 };
   }
   if (typeof tolOrOpts === 'number') {
-    return { tol: assertTolerance(fn, tolOrOpts, DEFAULT_Q_TOL), k: 0 };
+    return { tol: assertMatrixTolerance(fn, tolOrOpts, DEFAULT_Q_TOL), k: 0 };
   }
   if (typeof tolOrOpts === 'object' && tolOrOpts !== null && !Array.isArray(tolOrOpts)) {
     const opts = tolOrOpts as { tol?: unknown; k?: unknown };
@@ -260,7 +260,7 @@ export function ishermitian(
  */
 export function isdiag(A: ComplexOrRealMatrixInput, tol: number = 0): boolean {
   const M = parseMatrix('isdiag', A);
-  const effTol = assertTolerance('isdiag', tol, 0);
+  const effTol = assertMatrixTolerance('isdiag', tol, 0);
   return checkBandedCore(M, 0, 0, effTol);
 }
 
@@ -274,7 +274,7 @@ export function isdiag(A: ComplexOrRealMatrixInput, tol: number = 0): boolean {
  */
 export function istril(A: ComplexOrRealMatrixInput, tol: number = 0): boolean {
   const M = parseMatrix('istril', A);
-  const effTol = assertTolerance('istril', tol, 0);
+  const effTol = assertMatrixTolerance('istril', tol, 0);
   return checkBandedCore(M, M.rows, 0, effTol);
 }
 
@@ -288,7 +288,7 @@ export function istril(A: ComplexOrRealMatrixInput, tol: number = 0): boolean {
  */
 export function istriu(A: ComplexOrRealMatrixInput, tol: number = 0): boolean {
   const M = parseMatrix('istriu', A);
-  const effTol = assertTolerance('istriu', tol, 0);
+  const effTol = assertMatrixTolerance('istriu', tol, 0);
   return checkBandedCore(M, 0, M.cols, effTol);
 }
 
@@ -311,7 +311,7 @@ export function isbanded(
   const M = parseMatrix('isbanded', A);
   const lo = requireNonNegInt('isbanded', 'lower', lower);
   const hi = requireNonNegInt('isbanded', 'upper', upper);
-  const effTol = assertTolerance('isbanded', tol, 0);
+  const effTol = assertMatrixTolerance('isbanded', tol, 0);
   return checkBandedCore(M, lo, hi, effTol);
 }
 
@@ -906,7 +906,8 @@ function isRealMatrixDiagonalizable(R: number[][], rankTol: number): boolean {
 export function DiagonalizableMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean {
   const M = parseMatrix('DiagonalizableMatrixQ', A);
   if (M.rows === 0 || M.rows !== M.cols || !isAllFiniteMatrix(M)) return false;
-  const effTol = tol === undefined ? 1e-10 : assertTolerance('DiagonalizableMatrixQ', tol, 1e-10);
+  const effTol =
+    tol === undefined ? 1e-10 : assertMatrixTolerance('DiagonalizableMatrixQ', tol, 1e-10);
   const n = M.rows;
   if (n === 1) return true;
 

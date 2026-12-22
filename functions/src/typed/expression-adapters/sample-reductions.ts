@@ -19,5 +19,5 @@ export {
   cummin,
   cumprod,
   cumtrapz,
-  type NestedNumberArray,
+  type SampleNestedNumberArray,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';

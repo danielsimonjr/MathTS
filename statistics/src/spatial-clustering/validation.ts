@@ -329,7 +329,7 @@ export function sampleCovarianceMatrix(X: readonly (readonly number[])[], ddof =
  * @param fnName - Calling function name for error reporting
  * @returns Matrix inverse (`d × d`)
  */
-export function invertSquareMatrix(
+export function invertClusterSquareMatrix(
   mat: readonly (readonly number[])[],
   fnName: string
 ): number[][] {

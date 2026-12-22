@@ -6,6 +6,13 @@ import {
 } from '../distribution-functions/cdf-quantile.js';
 import { wilsonInterval } from '../statistical-inference/proportion-intervals.js';
 import {
+  BootstrapMethod,
+  PermutationMethod,
+  type BootstrapIntervalType,
+  type PermutationType,
+} from '../distribution-api/resampling-methods.js';
+export type { PermutationType };
+import {
   numberVector,
   vectorCoordinates,
   type ScientificVector,
@@ -101,15 +108,15 @@ export function proportionCI(
 }
 
 /** Bootstrap interval construction method. */
-export type BootstrapCIMethod = 'percentile' | 'basic' | 'BCa';
+export type BootstrapCIMethod = BootstrapIntervalType;
 
 /** Options for `bootstrapCI`. */
 export interface BootstrapCIOptions {
   confidence?: number;
   resamples?: number;
   seed?: number;
-  /** Interval method: `'percentile'` (default), `'basic'`, or `'BCa'` (bias-corrected & accelerated). */
-  method?: BootstrapCIMethod;
+  /** Interval method: `'percentile'` (default), `'basic'`, `'BCa'`, or a {@link BootstrapMethod}. */
+  method?: BootstrapIntervalType | BootstrapMethod;
   /** Resample observations jointly across samples in multi-sample mode (default `false`). */
   paired?: boolean;
 }
@@ -203,8 +210,8 @@ function _jackknifeAcceleration(
 /**
  * Bootstrap confidence interval for an arbitrary statistic of one or more samples
  * (`scipy.stats.bootstrap`). Supports `'percentile'` (default), `'basic'`, and `'BCa'`
- * (bias-corrected and accelerated via jackknife) methods, plus multi-sample and `paired`
- * resampling. Deterministic when `seed` is given.
+ * (bias-corrected and accelerated via jackknife) methods, passing a {@link BootstrapMethod}
+ * instance, and multi-sample or `paired` resampling. Deterministic when `seed` is given.
  */
 export const bootstrapCI = /* @__PURE__ */ mathTyped('bootstrapCI', {
   'any, function': bootstrapCIValue,
@@ -214,37 +221,55 @@ export const bootstrapCI = /* @__PURE__ */ mathTyped('bootstrapCI', {
 function bootstrapCIValue(
   sample: ScientificVector | readonly ScientificVector[],
   statistic: (...samples: f64[][]) => f64,
-  opts: BootstrapCIOptions = {}
+  opts: BootstrapCIOptions | BootstrapMethod = {}
 ): ConfidenceInterval {
-  _assertAllowedOptionKeys('bootstrapCI', opts, BOOTSTRAP_ALLOWED_KEYS);
-  const confidence = opts.confidence ?? 0.95;
-  if (typeof confidence !== 'number' || !(confidence > 0 && confidence < 1)) {
-    throw new RangeError('bootstrapCI: confidence must be in (0, 1)');
+  let confidence: number;
+  let B: number;
+  let seed: number | undefined;
+  let method: BootstrapIntervalType = 'percentile';
+  let paired = false;
+
+  if (opts instanceof BootstrapMethod) {
+    confidence = 0.95;
+    B = opts.nResamples;
+    seed = opts.seed;
+    method = opts.method;
+  } else {
+    _assertAllowedOptionKeys('bootstrapCI', opts, BOOTSTRAP_ALLOWED_KEYS);
+    confidence = opts.confidence ?? 0.95;
+    if (typeof confidence !== 'number' || !(confidence > 0 && confidence < 1)) {
+      throw new RangeError('bootstrapCI: confidence must be in (0, 1)');
+    }
+    if (opts.method instanceof BootstrapMethod) {
+      B = opts.resamples ?? opts.method.nResamples;
+      seed = opts.seed ?? opts.method.seed;
+      method = opts.method.method;
+    } else {
+      B = opts.resamples ?? 2000;
+      seed = opts.seed;
+      const methodRaw: unknown = opts.method;
+      if (methodRaw !== undefined) {
+        if (methodRaw !== 'percentile' && methodRaw !== 'basic' && methodRaw !== 'BCa') {
+          throw new TypeError(
+            `bootstrapCI: method must be 'percentile', 'basic', or 'BCa' (got ${JSON.stringify(methodRaw)})`
+          );
+        }
+        method = methodRaw;
+      }
+    }
+    const pairedRaw: unknown = opts.paired;
+    if (pairedRaw !== undefined) {
+      if (typeof pairedRaw !== 'boolean') {
+        throw new TypeError(`bootstrapCI: paired must be a boolean (got ${typeof pairedRaw})`);
+      }
+      paired = pairedRaw;
+    }
   }
-  const B = opts.resamples ?? 2000;
   if (typeof B !== 'number' || !Number.isInteger(B) || B < 1) {
     throw new RangeError('bootstrapCI: resamples must be a positive integer');
   }
-  const methodRaw: unknown = opts.method;
-  let method: BootstrapCIMethod = 'percentile';
-  if (methodRaw !== undefined) {
-    if (methodRaw !== 'percentile' && methodRaw !== 'basic' && methodRaw !== 'BCa') {
-      throw new TypeError(
-        `bootstrapCI: method must be 'percentile', 'basic', or 'BCa' (got ${JSON.stringify(methodRaw)})`
-      );
-    }
-    method = methodRaw;
-  }
-  const pairedRaw: unknown = opts.paired;
-  let paired = false;
-  if (pairedRaw !== undefined) {
-    if (typeof pairedRaw !== 'boolean') {
-      throw new TypeError(`bootstrapCI: paired must be a boolean (got ${typeof pairedRaw})`);
-    }
-    paired = pairedRaw;
-  }
 
-  const rng = opts.seed !== undefined ? _makeMulberry32(opts.seed) : Math.random;
+  const rng = seed !== undefined ? _makeMulberry32(seed) : Math.random;
   const isMulti = _isMultiSampleInput(sample);
 
   let samples: f64[][];
@@ -343,9 +368,6 @@ function bootstrapCIValue(
   };
 }
 
-/** Permutation scheme for {@link permutationTest}. */
-export type PermutationType = 'independent' | 'samples' | 'pairings';
-
 /** Options for `permutationTest`. */
 export interface PermutationOptions {
   resamples?: number;
@@ -357,19 +379,27 @@ export interface PermutationOptions {
    * - `'pairings'`: permute observations within each sample independently (e.g. correlation tests).
    */
   permutationType?: PermutationType;
+  /** Optional {@link PermutationMethod} configuration object. */
+  method?: PermutationMethod;
   /** Alternative hypothesis: `'two-sided'` (default), `'less'`, or `'greater'`. */
   alternative?: TestAlternative;
 }
 
-const PERM_ALLOWED_KEYS = new Set(['resamples', 'seed', 'permutationType', 'alternative']);
+const PERM_ALLOWED_KEYS = new Set([
+  'resamples',
+  'seed',
+  'permutationType',
+  'alternative',
+  'method',
+]);
 
 /**
  * Permutation hypothesis test for an arbitrary statistic (`scipy.stats.permutation_test`).
  *
  * Supports both the 2-sample signature `permutationTest(a, b, statFn, opts?)` and the
  * general multi-sample signature `permutationTest([s1, s2, ...], statFn, opts?)`, with
- * `permutationType` (`'independent'`, `'samples'`, `'pairings'`) and `alternative`
- * (`'two-sided'`, `'less'`, `'greater'`). Deterministic when `seed` is given.
+ * `permutationType` (`'independent'`, `'samples'`, `'pairings'`), {@link PermutationMethod},
+ * and `alternative` (`'two-sided'`, `'less'`, `'greater'`). Deterministic when `seed` is given.
  */
 export const permutationTest = /* @__PURE__ */ mathTyped('permutationTest', {
   'any, function': permutationTestMultiValue,
@@ -380,29 +410,47 @@ export const permutationTest = /* @__PURE__ */ mathTyped('permutationTest', {
   (
     samples: readonly ScientificVector[],
     statistic: (...samples: f64[][]) => f64,
-    opts?: PermutationOptions
+    opts?: PermutationOptions | PermutationMethod
   ): { statistic: f64; pValue: f64 };
   (
     sampleA: ScientificVector,
     sampleB: ScientificVector,
     statistic: (x: f64[], y: f64[]) => f64,
-    opts?: PermutationOptions
+    opts?: PermutationOptions | PermutationMethod
   ): { statistic: f64; pValue: f64 };
 };
 
-function _parsePermutationOptions(opts: PermutationOptions | undefined): {
+function _parsePermutationOptions(opts: PermutationOptions | PermutationMethod | undefined): {
   B: number;
   rng: () => number;
   permutationType: PermutationType;
   alternative: TestAlternative;
 } {
-  _assertAllowedOptionKeys('permutationTest', opts, PERM_ALLOWED_KEYS);
-  const alternative = _assertAlternative('permutationTest', opts?.alternative);
-  const B = opts?.resamples ?? 2000;
+  let B: number;
+  let seed: number | undefined;
+  let ptRaw: unknown;
+  let alternative: TestAlternative;
+  if (opts instanceof PermutationMethod) {
+    B = opts.nResamples;
+    seed = opts.seed;
+    ptRaw = opts.permutationType;
+    alternative = 'two-sided';
+  } else {
+    _assertAllowedOptionKeys('permutationTest', opts, PERM_ALLOWED_KEYS);
+    alternative = _assertAlternative('permutationTest', opts?.alternative);
+    if (opts?.method instanceof PermutationMethod) {
+      B = opts.resamples ?? opts.method.nResamples;
+      seed = opts.seed ?? opts.method.seed;
+      ptRaw = opts.permutationType ?? opts.method.permutationType;
+    } else {
+      B = opts?.resamples ?? 2000;
+      seed = opts?.seed;
+      ptRaw = opts?.permutationType;
+    }
+  }
   if (typeof B !== 'number' || !Number.isInteger(B) || B < 1) {
     throw new RangeError('permutationTest: resamples must be a positive integer');
   }
-  const ptRaw: unknown = opts?.permutationType;
   let permutationType: PermutationType = 'independent';
   if (ptRaw !== undefined) {
     if (ptRaw !== 'independent' && ptRaw !== 'samples' && ptRaw !== 'pairings') {
@@ -412,7 +460,7 @@ function _parsePermutationOptions(opts: PermutationOptions | undefined): {
     }
     permutationType = ptRaw;
   }
-  const rng = opts?.seed !== undefined ? _makeMulberry32(opts.seed) : Math.random;
+  const rng = seed !== undefined ? _makeMulberry32(seed) : Math.random;
   return { B, rng, permutationType, alternative };
 }
 
@@ -533,7 +581,7 @@ function permutationTestTwoValue(
   sampleA: ScientificVector,
   sampleB: ScientificVector,
   statistic: (x: f64[], y: f64[]) => f64,
-  opts?: PermutationOptions
+  opts?: PermutationOptions | PermutationMethod
 ): { statistic: f64; pValue: f64 } {
   const a = vectorCoordinates('permutationTest', sampleA);
   const b = vectorCoordinates('permutationTest', sampleB);
@@ -543,7 +591,7 @@ function permutationTestTwoValue(
 function permutationTestMultiValue(
   samplesInput: readonly ScientificVector[],
   statistic: (...samples: f64[][]) => f64,
-  opts?: PermutationOptions
+  opts?: PermutationOptions | PermutationMethod
 ): { statistic: f64; pValue: f64 } {
   if (!Array.isArray(samplesInput) || samplesInput.length === 0) {
     throw new TypeError('permutationTest: samples must be a non-empty array of sample vectors');

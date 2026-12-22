@@ -875,7 +875,28 @@
         "matrix/src/types/dense/arithmetic.ts",
         "statistics/src/distribution-functions/qmc-discrepancy.ts"
       ],
-      "reason": "#1690: Unrelated homonyms in distinct domains — matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
+      "reason": "#1690: Unrelated homonyms in distinct domains \u2014 matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
+    },
+    {
+      "names": ["polyline"],
+      "filesGlob": ["plot/src/render/svg.ts", "functions/src/typed/polynomial/power-series.ts"],
+      "reason": "#1614: Unrelated homonyms in distinct domains \u2014 plot/src/render/svg.ts renders an SVG <polyline> element, whereas functions/src/typed/polynomial/power-series.ts implements numpy.polynomial.polynomial.polyline(off, scl)."
+    },
+    {
+      "names": ["conv"],
+      "filesGlob": [
+        "functions/src/signal/correlation/conv.ts",
+        "functions/src/typed/polynomial/power-series.ts"
+      ],
+      "reason": "#1614: functions/src/signal/correlation/conv.ts holds an internal unexported signal-domain helper (owned by #1695), whereas functions/src/typed/polynomial/power-series.ts exports the public MATLAB-compatible conv(u, v, shape) with MATLAB u-sized 'same' (floor(len(v)/2) offset) and non-swapping 'valid' semantics."
+    },
+    {
+      "names": ["polyFit"],
+      "filesGlob": [
+        "statistics/src/statistical-models/poly-fit.ts",
+        "functions/src/typed/interpolation.ts"
+      ],
+      "reason": "#1614: functions/src/typed/interpolation.ts is a thin mathTyped dispatch wrapper (no independent implementation) that forwards 3-arg calls directly to statistics/src/statistical-models/poly-fit.ts (preserving its WASM fast path) and 4-arg options calls to functions/src/typed/polynomial/polyfit.ts."
     },
     {
       "names": ["fft2", "ifft2"],
@@ -891,12 +912,85 @@
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
     },
     {
+      "names": ["all", "any"],
+      "filesGlob": [
+        "functions/src/cas/symbolic-toolbox/sym-operators.ts",
+        "tensor/src/operations/ndarray/public.ts"
+      ],
+      "reason": "#1624 / #1608: Distinct package surfaces and operand contracts \u2014 tensor/src/operations/ndarray/public.ts implements rank-N Tensor boolean reductions, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts exports unified NumPy/MATLAB scalar/array/symbolic all/any on @danielsimonjr/mathts-functions without altering compat's `all` factory bundle."
+    },
+    {
+      "names": ["isinf"],
+      "filesGlob": ["functions/src/cas/symbolic-toolbox/sym-operators.ts", "tensor/src/dtype.ts"],
+      "reason": "#1624 / #1608: Distinct package surfaces \u2014 tensor/src/dtype.ts implements Tensor elementwise isinf, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts implements unified NumPy/MATLAB scalar/array/Complex/symbolic isinf on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["lu"],
+      "filesGlob": [
+        "functions/src/cas/symbolic-matrix/symbolic-matrix.ts",
+        "matrix/src/operations/triangular/lu.ts"
+      ],
+      "reason": "#1624: functions/src/cas/symbolic-matrix/symbolic-matrix.ts exposes unified MATLAB symbolic+numeric lu on @danielsimonjr/mathts-functions, delegating all numeric matrices directly to @danielsimonjr/mathts-matrix's canonical lu while adding exact symbolic matrix dispatch for SymbolicMatrix and expression-string matrices."
+    },
+    {
+      "names": ["step"],
+      "filesGlob": ["plot/src/charts/marks2d.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms in distinct packages \u2014 plot/src/charts/marks2d.ts is the 2D step-chart plot mark on @danielsimonjr/mathts-plot, whereas functions/src/control/simulation.ts is the LTI system step response (scipy.signal.step / MATLAB step) on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["initial"],
+      "filesGlob": ["core/src/collections/array.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms on distinct entry points \u2014 core/src/collections/array.ts is the internal array helper returning all elements except the last on @danielsimonjr/mathts-core/internal, whereas functions/src/control/simulation.ts is the LTI state-space zero-input initial-condition response (MATLAB initial) on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["choose", "clip", "nonzero"],
+      "filesGlob": [
+        "functions/src/typed/array-ops/reductions-selection.ts",
+        "functions/src/typed/array-ops/extrema-rounding.ts",
+        "tensor/src/operations/ndarray/public.ts"
+      ],
+      "reason": "#1608 / #1708: Distinct package-surface APIs sharing NumPy names. @danielsimonjr/mathts-tensor exports Tensor-in/Tensor-out ndarray operations (e.g. nonzero(t: Tensor): Tensor[]) while @danielsimonjr/mathts-functions does not depend on tensor and exports general JS scalar/nested-array/TypedArray/Matrix/Complex/BigNumber/Fraction operations returning plain JS scalars and nested arrays."
+    },
+    {
+      "names": ["isreal", "isscalar"],
+      "filesGlob": ["functions/src/typed/array-ops/predicates-shape.ts", "tensor/src/dtype.ts"],
+      "reason": "#1608 / #1707: Distinct package-surface predicates sharing NumPy/MATLAB names. @danielsimonjr/mathts-tensor exposes Tensor/dtype predicates (e.g. scalar boolean isreal(x)), whereas @danielsimonjr/mathts-functions exports NumPy elementwise isreal (supporting Complex, BigNumber, Fraction, Matrix, nested arrays) and MATLAB 1x1 isscalar."
+    },
+    {
+      "names": ["concatenate", "stack", "flip", "roll", "pad", "ravel", "repeat", "swapaxes"],
+      "filesGlob": ["functions/src/typed/array-manipulation/**", "tensor/src/operations/**"],
+      "reason": "#1611: Distinct data-model surfaces across two decoupled packages (@danielsimonjr/mathts-functions does not depend on @danielsimonjr/mathts-tensor). tensor/src/operations/** operates strictly on strided Tensor objects (preserving dtype and named Index labels and returning Tensor); functions/src/typed/array-manipulation/** operates on plain nested JS arrays, TypedArrays, Matrices, and duck-typed Tensors, returning plain nested JS arrays with full NumPy 2.5.5 option coverage (e.g. concatenate axis=null, ravel order='F', pad linear_ramp/mean/median/maximum/minimum/odd-reflect/callable). Guarded by NumPy 2.5.5 differential tests in functions/tests/typed/array-manipulation/array-manipulation-1611.test.ts."
+    },
+    {
+      "names": ["broadcastTo", "broadcastArrays"],
+      "filesGlob": [
+        "core/src/collections/array.ts",
+        "functions/src/typed/array-manipulation/broadcasting.ts"
+      ],
+      "reason": "#1611: core/src/collections/array.ts exports mathjs-internal broadcasting helpers on @danielsimonjr/mathts-core/internal (used by mathjs factory arithmetic; broadcastArrays(a) returns a unwrapped, no assertAllocSize guard, no 0-D scalar broadcast, no NumPy 0-vs-1 broadcast rule, no Matrix/TypedArray unwrapping). functions/src/typed/array-manipulation/broadcasting.ts exports the public NumPy 2.5.5-compliant broadcastTo and broadcastArrays on @danielsimonjr/mathts-functions. Guarded by functions/tests/typed/array-manipulation/array-manipulation-1611.test.ts."
+    },
+    {
+      "names": ["copysign", "ldexp", "signbit"],
+      "filesGlob": [
+        "arithmetic/src/ufuncs/float-bits.ts",
+        "core/src/numeric/number.ts",
+        "core/src/numeric/pow2-scale.ts",
+        "core/src/types/complex/elementary/helpers.ts"
+      ],
+      "reason": "#1605: arithmetic/src/ufuncs/float-bits.ts exports the polymorphic mathTyped public ufuncs (BigNumber, Fraction, bigint, Float64Array, Array, Matrix + broadcasting) while core keeps its low-level scalar number helpers for internal matrix scaling and complex elementary kernels."
+    },
+    {
+      "names": ["idivide"],
+      "filesGlob": ["arithmetic/src/ufuncs/division-rounding.ts", "tensor/src/dtype.ts"],
+      "reason": "#1605: arithmetic/src/ufuncs/division-rounding.ts exports the polymorphic mathTyped MATLAB idivide (fix/floor/ceil/round over scalars, BigNumber, Fraction, bigint, Arrays, Matrices), whereas tensor/src/dtype.ts defines dtype-typed integer division for Tensor instances."
+    },
+    {
       "names": ["normalize"],
       "filesGlob": [
         "functions/src/typed/polynomial/ideal.ts",
         "statistics/src/descriptive-measures/group-ops.ts"
       ],
-      "reason": "#1694: Unrelated homonyms in distinct domains — functions/src/typed/polynomial/ideal.ts exports an internal multivariate polynomial monic-normalization helper (not publicly exported), whereas statistics/src/descriptive-measures/group-ops.ts exports the public MATLAB-style statistical normalize(x, method) function."
+      "reason": "#1694: Unrelated homonyms in distinct domains \u2014 functions/src/typed/polynomial/ideal.ts exports an internal multivariate polynomial monic-normalization helper (not publicly exported), whereas statistics/src/descriptive-measures/group-ops.ts exports the public MATLAB-style statistical normalize(x, method) function."
     },
     {
       "names": ["single"],
@@ -904,7 +998,7 @@
         "tensor/src/dtype.ts",
         "statistics/src/spatial-clustering/hierarchical-linkage.ts"
       ],
-      "reason": "#1689: Unrelated homonyms in distinct packages — tensor/src/dtype.ts exports the MATLAB float32 dtype constructor alias on @danielsimonjr/mathts-tensor, whereas statistics/src/spatial-clustering/hierarchical-linkage.ts exports the SciPy scipy.cluster.hierarchy.single agglomerative single-linkage clustering function on @danielsimonjr/mathts-statistics and @danielsimonjr/mathts-functions."
+      "reason": "#1689: Unrelated homonyms in distinct packages \u2014 tensor/src/dtype.ts exports the MATLAB float32 dtype constructor alias on @danielsimonjr/mathts-tensor, whereas statistics/src/spatial-clustering/hierarchical-linkage.ts exports the SciPy scipy.cluster.hierarchy.single agglomerative single-linkage clustering function on @danielsimonjr/mathts-statistics and @danielsimonjr/mathts-functions."
     }
   ]
 }

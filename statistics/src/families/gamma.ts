@@ -1,11 +1,23 @@
+import { Complex } from '@danielsimonjr/mathts-core';
 import { isFraction, _onlyKeys } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
-import { _lgamma, gammaincScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
+import {
+  _lgamma,
+  digammaScalar,
+  gammaincScalar,
+  gammaincpScalar,
+} from '@danielsimonjr/mathts-core/special';
 import { invertContinuousQuantile } from './scalars.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
-import { _withSampleCount, _sampleNDispatch } from './sampling.js';
+import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
+import { buildDistribution } from './family-core/distribution-builder.js';
+import {
+  invertContinuousSf,
+  logGammaincScalar,
+  logGammaincpScalar,
+} from './family-core/tail-math.js';
 
 // =============================================================================
 // gammaDist
@@ -105,7 +117,10 @@ export function gammaDist(
     }
   }
   const scale = 1 / rate;
-  let logNormalizer: number | undefined;
+  const logScale = Math.log(scale);
+  const logRate = Math.log(rate);
+  const lgShape = _lgamma(shape);
+  const logNormalizer = shape * logRate - lgShape;
   const drawBatch = (count: number, rng: () => number): Float64Array => {
     const out = new Float64Array(count);
     for (let i = 0; i < count; i++) {
@@ -113,44 +128,98 @@ export function gammaDist(
     }
     return out;
   };
-  return _withSampleCount(
-    {
-      pdf: (x: f64) => {
-        if (x < 0) return 0;
-        if (x === 0) {
-          if (shape < 1) return Infinity;
-          if (shape === 1) return rate;
-          return 0;
-        }
-        logNormalizer ??= shape * Math.log(rate) - _lgamma(shape);
-        return Math.exp((shape - 1) * Math.log(x) - x * rate + logNormalizer);
-      },
-      cdf: (x: f64) => {
-        if (x <= 0) return 0;
-        return gammaincScalar(shape, x * rate);
-      },
-      quantile: (p: f64) => {
-        if (p !== p) return NaN;
-        if (p <= 0) return 0;
-        if (p >= 1) return Infinity;
-        // Bracketed inversion with a relative stopping rule and tail-accurate comparisons (#1592).
-        const guess = Math.max(shape * scale, Number.MIN_VALUE);
-        return invertContinuousQuantile(
-          p,
-          {
-            cdf: (x) => (x <= 0 ? 0 : gammaincScalar(shape, x * rate)),
-            sf: (x) => (x <= 0 ? 1 : gammaincpScalar(shape, x * rate)),
-          },
-          'positive',
-          { lo: 0, hi: guess }
-        );
-      },
-      mean: shape * scale,
-      variance: shape * scale * scale,
-      sample: () => _gammaRandom(shape) * scale,
-      sampleN: (n: number, opts?: SampleNOptions) =>
-        _sampleNDispatch('gamma', [shape, scale], n, opts, drawBatch),
+
+  const cdfFn = (x: f64): f64 => {
+    if (Number.isNaN(x)) return NaN;
+    if (x <= 0) return 0;
+    return gammaincScalar(shape, x * rate);
+  };
+  const sfFn = (x: f64): f64 => {
+    if (Number.isNaN(x)) return NaN;
+    if (x <= 0) return 1;
+    return gammaincpScalar(shape, x * rate);
+  };
+  const tails = { cdf: cdfFn, sf: sfFn };
+
+  return buildDistribution({
+    kind: 'continuous',
+    loc: 0,
+    scale,
+    support: [0, Infinity],
+    pdf: (x: f64) => {
+      if (Number.isNaN(x)) return NaN;
+      if (x < 0) return 0;
+      if (x === 0) {
+        if (shape < 1) return Infinity;
+        if (shape === 1) return rate;
+        return 0;
+      }
+      return Math.exp((shape - 1) * Math.log(x) - x * rate + logNormalizer);
     },
-    drawBatch
-  );
+    logpdf: (x: f64) => {
+      if (Number.isNaN(x)) return NaN;
+      if (x < 0) return -Infinity;
+      if (x === 0) {
+        if (shape < 1) return Infinity;
+        if (shape === 1) return logRate;
+        return -Infinity;
+      }
+      return (shape - 1) * Math.log(x) - x * rate + logNormalizer;
+    },
+    cdf: cdfFn,
+    logcdf: (x: f64) => {
+      if (Number.isNaN(x)) return NaN;
+      if (x <= 0) return -Infinity;
+      return logGammaincScalar(shape, x * rate);
+    },
+    sf: sfFn,
+    logsf: (x: f64) => {
+      if (Number.isNaN(x)) return NaN;
+      if (x <= 0) return 0;
+      return logGammaincpScalar(shape, x * rate);
+    },
+    quantile: (p: f64) => {
+      if (Number.isNaN(p)) return NaN;
+      if (p <= 0) return 0;
+      if (p >= 1) return Infinity;
+      const guess = Math.max(shape * scale, Number.MIN_VALUE);
+      return invertContinuousQuantile(p, tails, 'positive', { lo: 0, hi: guess });
+    },
+    isf: (q: f64) => {
+      if (Number.isNaN(q) || q < 0 || q > 1) return NaN;
+      if (q === 0) return Infinity;
+      if (q === 1) return 0;
+      const guess = Math.max(shape * scale, Number.MIN_VALUE);
+      return invertContinuousSf(q, tails, 'positive', { lo: 0, hi: guess });
+    },
+    mean: shape * scale,
+    variance: shape * scale * scale,
+    skewness: 2 / Math.sqrt(shape),
+    kurtosis: 6 / shape,
+    mode: shape >= 1 ? (shape - 1) * scale : 0,
+    entropy: () => shape + logScale + lgShape + (1 - shape) * digammaScalar(shape),
+    rawMoment: (n: number) => Math.exp(n * logScale + _lgamma(shape + n) - lgShape),
+    characteristicFunction: (t: f64) => {
+      if (Number.isNaN(t)) return new Complex(NaN, NaN);
+      // (1 - i * scale * t)^(-shape) = (1 + (scale*t)^2)^(-shape/2) * exp(i * shape * atan(scale * t))
+      const st = scale * t;
+      const mag = Math.pow(1 + st * st, -0.5 * shape);
+      const angle = shape * Math.atan(st);
+      return new Complex(mag * Math.cos(angle), mag * Math.sin(angle));
+    },
+    mgf: (t: f64) => {
+      if (Number.isNaN(t)) return NaN;
+      return t < rate ? Math.pow(1 - scale * t, -shape) : Infinity;
+    },
+    cumulant: (n: number) => {
+      if (!Number.isInteger(n) || n < 1) {
+        throw new RangeError(`cumulant: order must be a positive integer (got ${n})`);
+      }
+      return shape * Math.exp(_lgamma(n) + n * logScale);
+    },
+    sample: () => _gammaRandom(shape) * scale,
+    drawBatch,
+    sampleN: (n: number, opts?: SampleNOptions) =>
+      _sampleNDispatch('gamma', [shape, scale], n, opts, drawBatch),
+  });
 }

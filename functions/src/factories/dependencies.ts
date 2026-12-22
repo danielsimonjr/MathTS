@@ -175,6 +175,7 @@ export {
   createInv,
   createInvForCompat,
   createQr,
+  createQrForCompat,
   createReshape,
   createSize,
   createTranspose,
@@ -295,7 +296,7 @@ export {
 export { createLgamma, createCompatLgamma } from '../probability/lgamma.js';
 export { createPickRandom } from '../probability/pickRandom.js';
 export { createRandom } from '../probability/random.js';
-export { createErf } from '../special/integrals-and-elliptic/erf.js';
+export { createErf, createCompatErf } from '../special/integrals-and-elliptic/erf.js';
 export { createFormat } from '../string/format.js';
 export { createPrint } from '../string/print.js';
 export {
@@ -479,12 +480,12 @@ export { createSetSymDifference } from '../set/setSymDifference.js';
 export { createRuleListSimplify, createSimplify } from '../algebra/symbolic/simplify.js';
 export { createScalarNodeBridge } from '../scalar/scalar-node-bridge.js';
 export { setScalarSimplifier, setScalarTexRenderer } from '../scalar/scalar-simplifier.js';
-export { createDerivative } from '../algebra/symbolic/derivative.js';
+export { createDerivative, createReferenceDerivative } from '../algebra/symbolic/derivative.js';
 export { createRationalize, createRuleEngineRationalize } from '../algebra/symbolic/rationalize.js';
 export { createSetUnion } from '../set/setUnion.js';
 export { createSymbolicEqual } from '../algebra/symbolic/symbolicEqual.js';
 export { createRotationMatrix } from '../matrix-functions/builders/rotationMatrix.js';
-export { createSchur } from '../algebra/decomposition/schur.js';
+export { createSchur, createSchurForCompat } from '../algebra/decomposition/schur.js';
 export { createRotate } from '../matrix-functions/shape/rotate.js';
 export { createSylvester } from '../algebra/matrix-equations/sylvester.js';
 export { createLyap } from '../algebra/matrix-equations/lyap.js';

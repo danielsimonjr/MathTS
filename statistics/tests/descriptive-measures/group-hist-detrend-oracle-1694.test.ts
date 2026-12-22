@@ -287,19 +287,26 @@ describe('STAT-12 (#1694) — histcounts, histcounts2, histogram, detrend, zscor
     ]);
 
     // rescale
-    expectCloseArr(rescale(n.x), n.range01, 1e-12);
-    expectCloseArr(rescale(n.x, -1, 1), n.rescaleM11, 1e-12);
+    expectCloseArr(rescale(n.x) as number[], n.range01, 1e-12);
+    expectCloseArr(rescale(n.x, -1, 1) as number[], n.rescaleM11, 1e-12);
     expectCloseArr(
-      rescale([0, 2, 5, 8, 12], 0, 1, { inputMin: 2, inputMax: 8 }),
+      rescale([0, 2, 5, 8, 12], 0, 1, { inputMin: 2, inputMax: 8 }) as number[],
       [0, 0, 0.5, 1, 1],
       1e-12
     );
     expect(rescale([7, 7, 7], 2, 5)).toEqual([2, 2, 2]);
+    // 1-arg rescale(x) follows #1605 Mathematica NaN-propagation; explicit numeric bounds follow MATLAB NaN-ignoring min/max.
     expect(
-      rescale([
-        [0, 5],
-        [10, NaN],
-      ])[1][0]
+      (
+        rescale(
+          [
+            [0, 5],
+            [10, NaN],
+          ],
+          0,
+          1
+        ) as number[][]
+      )[1][0]
     ).toBeCloseTo(1, 12);
 
     // rms including overflow/underflow safety

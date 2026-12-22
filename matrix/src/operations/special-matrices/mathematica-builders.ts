@@ -27,7 +27,7 @@ import {
   readScalarEntry,
   type ComplexOrRealMatrixInput,
   type ComplexVectorInput,
-  type RealVectorInput,
+  type SpecialMatrixVectorInput,
   type ParsedMatrix,
   type ScalarEntry,
   typeNameOf,
@@ -184,7 +184,7 @@ export function JordanMatrix(
  * @param perm - Permutation vector of integers (`1..n` or `0..n-1`).
  * @returns An `n × n` 0-1 orthogonal permutation matrix.
  */
-export function PermutationMatrix(perm: RealVectorInput): number[][] {
+export function PermutationMatrix(perm: SpecialMatrixVectorInput): number[][] {
   const vec = parseRealVector('PermutationMatrix', perm, { requireFinite: true });
   const n = vec.length;
   assertMatrixElements('PermutationMatrix', n, n);
@@ -289,7 +289,10 @@ export function ReflectionMatrix(v: ComplexVectorInput): number[][] | Complex[][
  * @param v - Optional nonzero direction vector for directional scaling.
  * @returns An `n × n` scaling matrix.
  */
-export function ScalingMatrix(s: RealVectorInput | number, v?: RealVectorInput): number[][] {
+export function ScalingMatrix(
+  s: SpecialMatrixVectorInput | number,
+  v?: SpecialMatrixVectorInput
+): number[][] {
   if (v === undefined) {
     if (typeof s === 'number') {
       throw new TypeError(
@@ -340,7 +343,11 @@ export function ScalingMatrix(s: RealVectorInput | number, v?: RealVectorInput):
  * @param n - Nonzero normal vector orthogonal to `v`.
  * @returns A unit-determinant shear matrix of size `v.length × v.length`.
  */
-export function ShearingMatrix(theta: number, v: RealVectorInput, n: RealVectorInput): number[][] {
+export function ShearingMatrix(
+  theta: number,
+  v: SpecialMatrixVectorInput,
+  n: SpecialMatrixVectorInput
+): number[][] {
   const angle = requireFiniteNumber('ShearingMatrix', 'theta', theta);
   const cosTheta = Math.cos(angle);
   if (Math.abs(cosTheta) < 1e-15) {

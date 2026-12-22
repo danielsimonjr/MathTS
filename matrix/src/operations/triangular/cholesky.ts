@@ -17,6 +17,13 @@ import {
   shouldUseBlockedWasm,
 } from '../blocked-gemm.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import {
+  parseCholeskyOptions,
+  type CholeskyOptions,
+  type CholeskyModeOption,
+} from './cholesky-options.js';
+
+export { parseCholeskyOptions, type CholeskyOptions, type CholeskyModeOption };
 
 /**
  * Result of `cholesky`: the lower-triangular factor of the decomposition.
@@ -24,6 +31,14 @@ import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 export interface CholeskyResult {
   /** Lower-triangular Cholesky factor L such that A = L · Lᵀ. */
   L: DenseMatrix;
+}
+
+/**
+ * Result of `cholesky` when upper-triangular form is requested (`upper: true` or `'upper'`).
+ */
+export interface CholeskyUpperResult {
+  /** Upper-triangular Cholesky factor U such that A = Uᵀ · U. */
+  U: DenseMatrix;
 }
 
 /**
@@ -49,7 +64,7 @@ function choleskyBlocked(w: Float64Array, lData: Float64Array, n: number): void 
           sum -= lData[ri + k] * lData[rj + k];
         }
         if (i === j) {
-          if (sum <= 0) {
+          if (sum <= 0 || Number.isNaN(sum)) {
             throw new Error('cholesky: matrix is not positive definite');
           }
           lData[ri + j] = Math.sqrt(sum);
@@ -106,18 +121,44 @@ function choleskyBlocked(w: Float64Array, lData: Float64Array, n: number): void 
 
 /**
  * Compute the Cholesky decomposition of the symmetric positive-definite
- * matrix A such that A = L · Lᵀ.
+ * matrix A such that `A = L · Lᵀ` (default / `'lower'`) or `A = Uᵀ · U` (`'upper'` / `{ upper: true }`).
  *
  * When `n >= 256` and the WASM multiply backend is active, runs a right-looking
  * blocked variant whose trailing updates dispatch through the synchronous WASM
  * SIMD GEMM.
  *
  * @param A - `DenseMatrix`, nested `number[][]`, square `Float64Array`, or `{ data, rows, cols }`.
- * @throws {Error} if `A` is not square.
- * @throws {Error} if `A` is not positive definite (non-positive diagonal pivot).
- * @throws {TypeError} if `A` is not one of the accepted matrix shapes.
+ * @param options - Optional `'upper' | 'lower'` or `{ upper?, lower?, checkFinite? }`.
+ * @throws {Error} if `A` is not square or not positive definite.
+ * @throws {RangeError} if `checkFinite` is enabled and `A` contains `NaN` or `±Infinity`.
+ * @throws {TypeError} if `A` is not one of the accepted matrix shapes or `options` is invalid.
  */
-export function cholesky(A: DecompositionMatrixInput): CholeskyResult {
+export function cholesky(
+  A: DecompositionMatrixInput,
+  options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean }
+): CholeskyResult;
+export function cholesky(
+  A: DecompositionMatrixInput,
+  options:
+    | 'upper'
+    | { upper: true; lower?: false; checkFinite?: boolean }
+    | { lower: false; upper?: true; checkFinite?: boolean }
+): CholeskyUpperResult;
+export function cholesky(
+  A: DecompositionMatrixInput,
+  options?: CholeskyModeOption
+): CholeskyResult | CholeskyUpperResult;
+export function cholesky(
+  A: DecompositionMatrixInput,
+  options?: CholeskyModeOption,
+  ...extra: never[]
+): CholeskyResult | CholeskyUpperResult {
+  if (extra.length > 0) {
+    throw new TypeError(
+      `cholesky: too many arguments (expected at most 2, got ${2 + extra.length})`
+    );
+  }
+  const { upper, checkFinite } = parseCholeskyOptions('cholesky', options);
   const dense = decompositionInputToDenseMatrix(A);
   const n = dense.rows;
   if (dense.cols !== n) {
@@ -125,6 +166,14 @@ export function cholesky(A: DecompositionMatrixInput): CholeskyResult {
   }
 
   const src = dense.toFloat64Array();
+  if (checkFinite) {
+    for (let idx = 0; idx < src.length; idx++) {
+      if (!Number.isFinite(src[idx])) {
+        throw new RangeError('cholesky: matrix contains non-finite entries');
+      }
+    }
+  }
+
   const lData = new Float64Array(n * n);
 
   if (shouldUseBlockedWasm(n)) {
@@ -137,7 +186,7 @@ export function cholesky(A: DecompositionMatrixInput): CholeskyResult {
           sum -= lData[i * n + k] * lData[j * n + k];
         }
         if (i === j) {
-          if (sum <= 0) {
+          if (sum <= 0 || Number.isNaN(sum)) {
             throw new Error('cholesky: matrix is not positive definite');
           }
           lData[i * n + j] = Math.sqrt(sum);
@@ -150,6 +199,16 @@ export function cholesky(A: DecompositionMatrixInput): CholeskyResult {
         }
       }
     }
+  }
+
+  if (upper) {
+    const uData = new Float64Array(n * n);
+    for (let i = 0; i < n; i++) {
+      for (let j = i; j < n; j++) {
+        uData[i * n + j] = lData[j * n + i];
+      }
+    }
+    return { U: new DenseMatrix(n, n, uData) };
   }
 
   return { L: new DenseMatrix(n, n, lData) };

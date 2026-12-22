@@ -9,8 +9,8 @@
  */
 import {
   assertDoeFiniteNumber,
-  assertNonNegativeInt,
-  assertPositiveInt,
+  assertDoeNonNegativeInt,
+  assertDoePositiveInt,
   makeInternalRng,
   type DoeSeed,
 } from './helpers.js';
@@ -48,14 +48,14 @@ function defaultBbCenter(n: number): number {
  * @returns Box-Behnken design matrix (`N x numFactors`) in `{-1, 0, +1}`
  */
 export function bbdesign(numFactors: number, opts?: BbDesignOptions): number[][] {
-  const n = assertPositiveInt('bbdesign', 'numFactors', numFactors, 20);
+  const n = assertDoePositiveInt('bbdesign', 'numFactors', numFactors, 20);
   if (n < 3) {
     throw new RangeError('bbdesign: numFactors must be at least 3');
   }
   const nc =
     opts?.center === undefined
       ? defaultBbCenter(n)
-      : assertNonNegativeInt('bbdesign', 'center', opts.center);
+      : assertDoeNonNegativeInt('bbdesign', 'center', opts.center);
 
   // Select BIBD / PBIBD factor blocks matching Box & Behnken (1960) and MATLAB bbdesign.
   let blocks: number[][];
@@ -180,7 +180,7 @@ function defaultCcdCenter(n: number, nFact: number): number {
  * @returns CCD matrix of shape `(n_f + 2*numFactors + nc) x numFactors`
  */
 export function ccdesign(numFactors: number, opts?: CcDesignOptions): number[][] {
-  const n = assertPositiveInt('ccdesign', 'numFactors', numFactors, 15);
+  const n = assertDoePositiveInt('ccdesign', 'numFactors', numFactors, 15);
   if (n < 2) {
     throw new RangeError('ccdesign: numFactors must be at least 2');
   }
@@ -193,7 +193,7 @@ export function ccdesign(numFactors: number, opts?: CcDesignOptions): number[][]
   const fracP =
     opts?.fraction === undefined
       ? 0
-      : assertNonNegativeInt('ccdesign', 'fraction', opts.fraction, n - 2);
+      : assertDoeNonNegativeInt('ccdesign', 'fraction', opts.fraction, n - 2);
 
   const factorial =
     fracP === 0
@@ -203,7 +203,7 @@ export function ccdesign(numFactors: number, opts?: CcDesignOptions): number[][]
 
   let nc: number;
   if (typeof opts?.center === 'number') {
-    nc = assertNonNegativeInt('ccdesign', 'center', opts.center);
+    nc = assertDoeNonNegativeInt('ccdesign', 'center', opts.center);
   } else if (opts?.center === 'orthogonal') {
     nc = Math.max(2, Math.ceil(n / 2) + 2);
   } else {
@@ -293,7 +293,7 @@ function postProcessRsm(
 ): number[][] {
   const k = base[0].length;
   const reps =
-    opts?.replicates === undefined ? 1 : assertPositiveInt(fn, 'replicates', opts.replicates);
+    opts?.replicates === undefined ? 1 : assertDoePositiveInt(fn, 'replicates', opts.replicates);
 
   let bounds: Array<[number, number]> | null = null;
   if (opts?.bounds !== undefined) {
@@ -415,7 +415,7 @@ export function responseSurfaceDOE(
   const reps =
     opts?.replicates === undefined
       ? 1
-      : assertPositiveInt('responseSurfaceDOE', 'replicates', opts.replicates);
+      : assertDoePositiveInt('responseSurfaceDOE', 'replicates', opts.replicates);
 
   const codedDesign: number[][] = [];
   for (let rep = 0; rep < reps; rep++) {
@@ -529,7 +529,7 @@ export interface MixtureDOEResult {
  * @returns Structured mixture DOE result
  */
 export function mixtureDOE(numComponents: number, opts?: MixtureDOEOptions): MixtureDOEResult {
-  const q = assertPositiveInt('mixtureDOE', 'numComponents', numComponents, 12);
+  const q = assertDoePositiveInt('mixtureDOE', 'numComponents', numComponents, 12);
   if (q < 2) {
     throw new RangeError('mixtureDOE: numComponents must be at least 2');
   }
@@ -560,7 +560,9 @@ export function mixtureDOE(numComponents: number, opts?: MixtureDOEOptions): Mix
 
   if (type === 'simplex-lattice') {
     degree =
-      opts?.degree === undefined ? 2 : assertPositiveInt('mixtureDOE', 'degree', opts.degree, 20);
+      opts?.degree === undefined
+        ? 2
+        : assertDoePositiveInt('mixtureDOE', 'degree', opts.degree, 20);
     const current = new Array<number>(q).fill(0);
     const recurse = (idx: number, remaining: number): void => {
       if (idx === q - 1) {
@@ -653,7 +655,7 @@ export function mixtureDOE(numComponents: number, opts?: MixtureDOEOptions): Mix
   const reps =
     opts?.replicates === undefined
       ? 1
-      : assertPositiveInt('mixtureDOE', 'replicates', opts.replicates);
+      : assertDoePositiveInt('mixtureDOE', 'replicates', opts.replicates);
   const design: number[][] = [];
   for (let rep = 0; rep < reps; rep++) {
     for (const row of points) design.push(row.slice());

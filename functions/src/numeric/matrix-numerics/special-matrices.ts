@@ -76,6 +76,6 @@ export {
   type ScalarEntry,
   type BoxedMatrixLike,
   type ComplexOrRealMatrixInput,
-  type RealVectorInput,
+  type SpecialMatrixVectorInput,
   type ComplexVectorInput,
 } from '@danielsimonjr/mathts-matrix';

@@ -2,8 +2,8 @@
   "description": "Native parity pass 2: documented option objects and argument forms of mathjs functions (format, print, simplify, derivative, rationalize, rounding with units, sort, eigs, solvers, norm, statistics, random, range, index/subset, concat, map/filter, matrix construction, fft, freqz, zpk2tf, solveODE, geometry, bin/oct/hex, numeric, typeOf, is*, strings). functions/tests/native-parity/options.test.ts.",
   "mathjsVersion": "15.3.0",
   "counts": {
-    "both-throw": 23,
-    "mathjs-throws-native-returns": 2,
+    "both-throw": 22,
+    "mathjs-throws-native-returns": 3,
     "ok": 489,
     "value-differs": 6
   },
@@ -188,10 +188,10 @@
     },
     {
       "key": "norm|matrix,-Infinity",
-      "cls": "both-throw",
+      "cls": "mathjs-throws-native-returns",
       "sample": {
         "mathjs": "Error: Unsupported parameter value -Infinity",
-        "native": "Error: Unsupported matrix norm p=-Infinity (use 'fro', 1, 2, or Infinity)"
+        "native": "{\"k\":\"number\",\"v\":3}"
       }
     },
     {
@@ -199,7 +199,7 @@
       "cls": "both-throw",
       "sample": {
         "mathjs": "Error: Unsupported parameter value 3",
-        "native": "Error: Unsupported matrix norm p=3 (use 'fro', 1, 2, or Infinity)"
+        "native": "Error: Unsupported matrix norm p=3 (use 'fro', 'nuc', 1, -1, 2, -2, Infinity, or -Infinity)"
       }
     },
     {

@@ -1,3 +1,4 @@
+import type { NestedArray } from '@danielsimonjr/mathts-core/internal';
 /**
  * Shared leaf types, shape helpers, and validation utilities for the NumPy/MATLAB/Wolfram
  * random generator subsystem (`@danielsimonjr/mathts-statistics`, issue #1682).
@@ -162,7 +163,7 @@ export type IntegerTypedArray =
   | Float64Array;
 
 /** Recursive nested array type for multi-dimensional sampling outputs. */
-export type NestedArray<T> = T | NestedArray<T>[];
+export type { NestedArray };
 
 /** Options for `Generator.random`, `Generator.standardNormal`, and `Generator.standardGamma`. */
 export interface RandomOptions {

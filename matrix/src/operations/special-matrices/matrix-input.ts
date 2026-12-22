@@ -49,7 +49,7 @@ export type ComplexOrRealMatrixInput =
   DecompositionMatrixInput | BoxedMatrixLike | ReadonlyArray<ReadonlyArray<ScalarEntry>>;
 
 /** Numeric 1-D vector input accepted by structured matrix constructors. */
-export type RealVectorInput =
+export type SpecialMatrixVectorInput =
   readonly number[] | Float64Array | DenseMatrix | SparseMatrix | BoxedMatrixLike;
 
 /** Real or complex 1-D vector input accepted by Toeplitz / Cauchy constructors. */
@@ -158,7 +158,7 @@ export function assertPosInt(fn: string, param: string, value: unknown): number 
 }
 
 /** Validate an optional non-negative finite tolerance parameter. */
-export function assertTolerance(fn: string, tol: unknown, defaultTol: number): number {
+export function assertMatrixTolerance(fn: string, tol: unknown, defaultTol: number): number {
   if (tol === undefined) return defaultTol;
   if (typeof tol !== 'number') {
     throw new TypeError(`${fn}: tol must be a number, got ${typeNameOf(tol)}`);

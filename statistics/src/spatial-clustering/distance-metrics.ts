@@ -7,7 +7,7 @@ import {
   assertFiniteMatrix,
   assertEqualVectorLength,
   columnVariances,
-  invertSquareMatrix,
+  invertClusterSquareMatrix,
   isArrayLike1D,
   makeSpatialRng,
   quadForm,
@@ -729,7 +729,7 @@ export function resolveDistanceMetric(
             `${fnName}: mahalanobis requires more observations (${referenceData.length}) than dimensions (${d}) when VI is not supplied`
           );
         }
-        vi = invertSquareMatrix(sampleCovarianceMatrix(referenceData, 1), fnName);
+        vi = invertClusterSquareMatrix(sampleCovarianceMatrix(referenceData, 1), fnName);
       }
       return (u, v) => {
         const diff = new Array<number>(d);

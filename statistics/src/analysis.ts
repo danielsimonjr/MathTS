@@ -15,6 +15,7 @@ export * from './statistical-models/anova-models.js';
 export * from './statistical-models/manova-and-canonical.js';
 export * from './statistical-models/repeated-measures.js';
 export * from './distribution-functions/cdf-quantile.js';
+export * from './distribution-functions/scipy-special-aliases.js';
 export * from './distribution-functions/fit-distribution.js';
 export * from './distribution-functions/multivariate-sampling.js';
 export * from './distribution-functions/mvn.js';
@@ -198,6 +199,7 @@ export {
   sigmoid,
   cummin as cumminArray,
   cummax as cummaxArray,
+  type LogSumExpOptions,
 } from './descriptive-measures/cumulative-and-log-domain.js';
 export * from './api-bindings/sample-reductions.js';
 export * from './probability-laws/gamma-sample.js';
@@ -313,7 +315,6 @@ export {
 } from './descriptive-measures/outliers-extrema.js';
 export {
   normalize,
-  rescale,
   discretize,
   findgroups,
   splitapply,
@@ -602,3 +603,6 @@ export {
   type FitAccLifeOptions,
   type StressInput,
 } from './survival-analysis/accelerated-life.js';
+export type { QuantileParams } from './quantile-numpy-methods.js';
+
+export { rescale } from '@danielsimonjr/mathts-arithmetic';

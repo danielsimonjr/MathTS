@@ -272,9 +272,10 @@ describe('signal-filter-extra — degenerate input guards', () => {
     expect(a[0]).toBeCloseTo(1, 6);
   });
 
-  it('firwin validates numtaps and rejects a degenerate (zero-sum) design', () => {
-    expect(() => firwin(1, 0.5)).toThrow(/numtaps|>= 2/i);
-    expect(() => firwin(5, 0)).toThrow(/degenerate|sum/i); // cutoff 0 → all taps 0 → 0/0
+  it('firwin validates numtaps and rejects invalid cutoff frequencies', () => {
+    expect(() => firwin(0, 0.5)).toThrow(/numtaps|>= 1/i);
+    expect(firwin(1, 0.5)).toEqual([1]); // matches scipy.signal.firwin(1, 0.5)
+    expect(() => firwin(5, 0)).toThrow(/between 0 and Nyquist|degenerate|sum/i);
     expect(firwin(5, 0.5).length).toBe(5); // happy path
   });
 

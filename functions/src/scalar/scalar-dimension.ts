@@ -8,7 +8,11 @@
  * @packageDocumentation
  */
 
-import type { ScalarNode } from '@danielsimonjr/mathts-expression';
+import {
+  getScalarBinaryOperator,
+  getScalarUnaryOperator,
+  type ScalarNode,
+} from '@danielsimonjr/mathts-expression';
 import {
   Fraction,
   isFraction,
@@ -50,23 +54,6 @@ type DimensionViolation =
   | 'transcendental-arg-not-dimensionless'
   | 'non-literal-exponent-on-dimensional-base'
   | 'unknown-symbol';
-
-const TRANSCENDENTAL_CALLS = new Set<string>([
-  'exp',
-  'log',
-  'log2',
-  'log10',
-  'sin',
-  'cos',
-  'tan',
-  'sinh',
-  'cosh',
-  'tanh',
-  'atan',
-]);
-
-/** `sqrt` scales a dimensional argument like `^` with the literal exponent 1/2. */
-const HALF = new Fraction(1n, 2n);
 
 const ZERO = new Fraction(0n, 1n);
 const ONE = new Fraction(1n, 1n);
@@ -320,25 +307,34 @@ function walkScalar(
     case 'call': {
       const arg = walkScalar(node.arg, [...path, 0], ctx);
       if (!arg.ok) return arg;
-      if (node.fn === 'abs') {
-        return { ok: true, forms: arg.forms };
+      const spec = getScalarUnaryOperator(node.fn);
+      if (spec === undefined) {
+        return violationResult('transcendental-arg-not-dimensionless', path);
       }
-      if (node.fn === 'sqrt') {
-        return { ok: true, forms: scaleForms(arg.forms, HALF) };
+      switch (spec.dimension.kind) {
+        case 'preserve':
+          return { ok: true, forms: arg.forms };
+        case 'scale':
+          return {
+            ok: true,
+            forms: scaleForms(
+              arg.forms,
+              new Fraction(spec.dimension.numerator, spec.dimension.denominator)
+            ),
+          };
+        case 'dimensionless':
+          if (!requireZero(arg.forms, ctx)) {
+            return violationResult('transcendental-arg-not-dimensionless', path);
+          }
+          return { ok: true, forms: zeroForms(nParams) };
       }
-      if (TRANSCENDENTAL_CALLS.has(node.fn)) {
-        if (!requireZero(arg.forms, ctx)) {
-          return violationResult('transcendental-arg-not-dimensionless', path);
-        }
-        return { ok: true, forms: zeroForms(nParams) };
-      }
-      return violationResult('transcendental-arg-not-dimensionless', path);
     }
 
     case 'op': {
-      if (node.op === '^') {
+      const spec = getScalarBinaryOperator(node.op);
+      if (spec?.dimension.kind === 'power') {
         if (node.args.length !== 2) {
-          throw new TypeError("inferScalarDimension: '^' needs exactly 2 args");
+          throw new TypeError(`inferScalarDimension: '${node.op}' needs exactly 2 args`);
         }
         if (ctx.mode === 'solve') {
           const involved = new Set<string>();
@@ -382,7 +378,7 @@ function walkScalar(
         return walkScalar(args[0], [...path, 0], ctx);
       }
 
-      if (node.op === '+' || node.op === '-') {
+      if (spec?.dimension.kind === 'same') {
         const first = walkScalar(args[0], [...path, 0], ctx);
         if (!first.ok) return first;
         for (let i = 1; i < args.length; i++) {
@@ -403,7 +399,9 @@ function walkScalar(
         acc = {
           ok: true,
           forms:
-            node.op === '*' ? addForms(acc.forms, next.forms) : subForms(acc.forms, next.forms),
+            spec?.dimension.kind === 'add'
+              ? addForms(acc.forms, next.forms)
+              : subForms(acc.forms, next.forms),
         };
       }
       return acc;

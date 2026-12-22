@@ -1,4 +1,3 @@
-import type { VectorSignatures } from '../../shared/vector-transform.js';
 /**
  * Nonlinear system solver: `fsolve` (damped Newton with a backtracking line
  * search) for `F: R^n -> R^n`. Complements the scalar open root-finders
@@ -27,6 +26,9 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { linsolve } from '../../typed/numeric.js';
+import { rootResult, type RootSystemMethod } from '../optimize/nonlinear-systems.js';
+import type { OptimizeResult } from '../optimize/results.js';
+import { assertKnownOptions } from '../optimize/validation.js';
 
 /** Residual map for `fsolve` — vector form, or scalar in 1-D when `x0` is a scalar number or Unit. */
 export type FsolveField =
@@ -56,9 +58,17 @@ type i32 = number;
 export interface FsolveOptions {
   /** Absolute tolerance on max|F_i(x)| for convergence (default 1e-10). */
   tol?: f64 | UnitInstance;
-  /** Maximum Newton iterations (default 100). */
+  /** Maximum iterations (default 100). */
   maxIter?: i32;
+  /** Analytic Jacobian `J(x)` (used by `'hybr'`, `'lm'`, `'dogleg'`). */
+  jac?: (x: number[]) => number[][];
+  /** Solver method (default `'hybr'` damped Newton). */
+  method?: RootSystemMethod;
+  /** When `true`, return a standardized {@link OptimizeResult} instead of bare `number[]`. */
+  fullOutput?: boolean;
 }
+
+const FSOLVE_ALLOWED = new Set(['tol', 'maxIter', 'jac', 'method', 'fullOutput']);
 
 /** Max-norm of a vector: `max_i |v_i|`. */
 function maxNorm(v: readonly number[]): number {
@@ -86,57 +96,48 @@ function resolveFsolveToleranceCheck(
   return (fx) => maxNorm(fx) < tol;
 }
 
+/** Public callable signature for {@link fsolve} and {@link root}. */
+export interface FsolveFn {
+  (
+    F: FsolveField,
+    x0: number | readonly number[],
+    opts?: FsolveOptions & { fullOutput?: false }
+  ): number[];
+  (
+    F: FsolveField,
+    x0: UnitInstance | readonly UnitInstance[] | readonly NumericOrUnit[],
+    opts?: FsolveOptions & { fullOutput?: false }
+  ): NumericOrUnit[];
+  (
+    F: FsolveField,
+    x0: number | readonly number[] | VectorMatrix,
+    opts: FsolveOptions & { fullOutput: true }
+  ): OptimizeResult;
+  (
+    F: FsolveField,
+    x0: VectorMatrix,
+    opts?: FsolveOptions & { fullOutput?: false }
+  ): ReturnType<typeof vectorResult>;
+}
+
 /**
- * Solve `F(x) = 0` for `F: R^n -> R^n` via damped Newton's method.
- *
- * At each iterate: compute `J = numericJacobian(F, x)`, solve the Newton
- * step `J * delta = -F(x)` via `linsolve`, then backtrack — try
- * `lambda = 1, 1/2, 1/4, ...` (up to ~20 halvings) and take the largest
- * `lambda` for which `||F(x + lambda*delta)||_2 < ||F(x)||_2`, falling back
- * to `lambda = 1` (a plain Newton step) if no halving improves the residual.
- * Update `x <- x + lambda*delta` and repeat until
- * `max_i |F_i(x)| < tol` (converged) or `maxIter` is exhausted.
+ * Solve `F(x) = 0` for `F: R^n -> R^n` via damped Newton's method (default `'hybr'`)
+ * or any selected {@link RootSystemMethod} (`'lm'`, `'dogleg'`, `'broyden1'`, `'broyden2'`,
+ * `'anderson'`, `'linearmixing'`, `'diagbroyden'`, `'excitingmixing'`, `'krylov'`, `'df-sane'`).
  *
  * @param F - Residual map `F(x) = 0`. For scalar `x0`, `F` is called as
  *   `F(x[0])` (SciPy-style 1-D). For array/matrix `x0`, `F(x)` must return a length-`n`
  *   residual vector (or a scalar when `n === 1`). Accepts plain numbers or Units.
  * @param x0 - Initial guess: a number/Unit for 1-D, or a length-`n` vector/matrix.
- * @param opts - Options (tol, maxIter)
- * @returns Approximate solution vector x with F(x) ~ 0
- * @throws {TypeError} If `x0` is empty or non-finite, or `F(x)` is not a length-`n` residual vector.
- * @throws If the residual is non-finite, the Jacobian is singular (`linsolve` fails),
- *   or Newton fails to converge within `maxIter` iterations. The convergence error
- *   includes the iteration count and the final `max |F_i|`.
- *
- * @example
- * fsolve((v) => [v[0] ** 2 - v[1], v[0] + v[1] - 2], [0.5, 0.5]) // => ~[1, 1]
- * fsolve((x) => x * x - 2, 1) // => ~[√2] (scalar 1-D)
+ * @param opts - Options (`tol`, `maxIter`, `jac`, `method`, `fullOutput`)
+ * @returns Approximate solution vector `x` (or {@link OptimizeResult} when `fullOutput: true`).
  */
-function solveSystem(
-  F: FsolveField,
-  x0: number | readonly number[],
-  opts?: FsolveOptions
-): number[];
-function solveSystem(
-  F: FsolveField,
-  x0: UnitInstance | readonly UnitInstance[] | readonly NumericOrUnit[],
-  opts?: FsolveOptions
-): NumericOrUnit[];
-function solveSystem(
-  F: FsolveField,
-  x0: VectorMatrix,
-  opts?: FsolveOptions
-): ReturnType<typeof vectorResult>;
-function solveSystem(
-  F: FsolveField,
-  x0: NumericOrUnit | readonly NumericOrUnit[] | VectorMatrix,
-  opts?: FsolveOptions
-): NumericOrUnit[] | ReturnType<typeof vectorResult>;
 function solveSystem(
   F: FsolveField,
   x0: NumericOrUnit | readonly NumericOrUnit[] | VectorMatrix,
   opts: FsolveOptions = {}
-): NumericOrUnit[] | ReturnType<typeof vectorResult> {
+): NumericOrUnit[] | OptimizeResult | ReturnType<typeof vectorResult> {
+  assertKnownOptions('fsolve', opts, FSOLVE_ALLOWED);
   const isMatrixInput = matrixVector(x0);
   let x: number[];
   let xUnits: (UnitInstance | null)[];
@@ -168,6 +169,7 @@ function solveSystem(
   assertFiniteGuess(x);
 
   const maxIter = opts.maxIter ?? 100;
+  const userJac = opts.jac;
   const adapter = createUnitResidualAdapter(
     'fsolve',
     F as (v: never) => unknown,
@@ -176,12 +178,7 @@ function solveSystem(
     x.length
   );
   const evalF = adapter.call;
-  let Fx = evalF(x);
-  if (!residualIsFinite(Fx)) {
-    throw new Error('fsolve: non-finite residual at the initial guess');
-  }
 
-  const isConverged = resolveFsolveToleranceCheck(opts.tol, adapter.getResUnits() ?? []);
   const finish = (sol: number[]): NumericOrUnit[] | ReturnType<typeof vectorResult> => {
     if (hasUnits) {
       const wrapped = wrapUnitVector(sol, xUnits);
@@ -190,10 +187,40 @@ function solveSystem(
     return isMatrixInput ? vectorResult(x0 as VectorMatrix, sol) : sol;
   };
 
+  if (opts.method !== undefined || opts.fullOutput) {
+    const numericTol = isUnitValue(opts.tol) ? undefined : opts.tol;
+    const res = rootResult(
+      isScalarInput ? (v: number) => evalF([v])[0] : (v: number[]) => evalF(v),
+      isScalarInput ? x[0] : x,
+      {
+        method: opts.method ?? 'hybr',
+        ...(userJac ? { jac: userJac } : {}),
+        ...(numericTol !== undefined ? { tol: numericTol } : {}),
+        ...(opts.maxIter !== undefined ? { maxIter: opts.maxIter } : {}),
+      }
+    );
+    if (opts.fullOutput) return res;
+    if (!res.success) {
+      throw new NumericError({
+        reason: 'convergence',
+        fn: 'fsolve',
+        message: `fsolve (${res.method ?? 'root'}): ${res.message}`,
+      });
+    }
+    return finish(res.x);
+  }
+
+  let Fx = evalF(x);
+  if (!residualIsFinite(Fx)) {
+    throw new Error('fsolve: non-finite residual at the initial guess');
+  }
+
+  const isConverged = resolveFsolveToleranceCheck(opts.tol, adapter.getResUnits() ?? []);
+
   for (let iter = 0; iter < maxIter; iter++) {
     if (isConverged(Fx)) return finish(x);
 
-    const J = numericJacobian(evalF, x);
+    const J = userJac ? userJac(x.slice()) : numericJacobian(evalF, x);
     const rhs = Fx.map((v) => -v);
 
     let delta: number[];
@@ -255,10 +282,10 @@ function solveSystem(
 }
 
 /** Solve a nonlinear system while preserving a matrix starting point's storage. */
-export const fsolve = mathTyped<VectorSignatures<NumericOrUnit[]>>('fsolve', {
+export const fsolve = mathTyped('fsolve', {
   'function, any': solveSystem,
   'function, any, any': solveSystem,
-}) as typeof solveSystem;
+}) as FsolveFn;
 
 /** Alias for `fsolve` — `root(F, x0)` solves `F(x) = 0`. */
 export const root = fsolve;

@@ -10,17 +10,12 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { sigmoid } from '@danielsimonjr/mathts-statistics/internal/analysis';
-import { MAX_CHEBYSHEV_ORDER, assertArrayWork } from '../../shared/limits.js';
+import { chebyshevU } from './orthogonal-polynomials.js';
 import {
-  airyAiPrimeScalar,
-  airyBiPrimeScalar,
-  betainccScalar,
-  betaincinvScalar,
+  everydayAiryAiPrimeScalar,
+  everydayAiryBiPrimeScalar,
   betalnScalar,
   binomScalar,
-  chebyshevUScalar,
-  gammaincinvScalar,
-  heavisideScalar,
   logNdtrScalar,
   logitScalar,
   spenceScalar,
@@ -49,24 +44,6 @@ function f64Binary(
   const out = new Float64Array(a.length);
   for (let i = 0; i < a.length; i++) {
     out[i] = fn(a[i], b[i]);
-  }
-  return out;
-}
-
-/** Apply a ternary scalar kernel elementwise over three equal-length `Float64Array`s. */
-function f64Ternary(
-  a: Float64Array,
-  b: Float64Array,
-  c: Float64Array,
-  fn: (x: number, y: number, z: number) => number,
-  name: string
-): Float64Array {
-  if (a.length !== b.length || a.length !== c.length) {
-    throw new RangeError(`${name}: Float64Array arguments must have the same length`);
-  }
-  const out = new Float64Array(a.length);
-  for (let i = 0; i < a.length; i++) {
-    out[i] = fn(a[i], b[i], c[i]);
   }
   return out;
 }
@@ -112,70 +89,6 @@ export const betaln = mathTyped('betaln', {
     f64Unary(as, (a) => betalnScalar(a, b)),
   'Float64Array, Float64Array': (as: Float64Array, bs: Float64Array): Float64Array =>
     f64Binary(as, bs, betalnScalar, 'betaln'),
-});
-
-/**
- * Complementary regularized incomplete beta `betaincc(a, b, x) = 1 - I_x(a, b) = I_{1 - x}(b, a)`
- * (`scipy.special.betaincc`). Preserves accuracy near `x = 1`.
- *
- * @param a - First positive shape parameter
- * @param b - Second positive shape parameter
- * @param x - Evaluation point in `[0, 1]` or `Float64Array`
- * @returns `1 - I_x(a, b)`
- */
-export const betaincc = mathTyped('betaincc', {
-  'number, number, number': betainccScalar,
-  'number, number, Float64Array': (a: number, b: number, xs: Float64Array): Float64Array =>
-    f64Unary(xs, (x) => betainccScalar(a, b, x)),
-  'Float64Array, Float64Array, Float64Array': (
-    as: Float64Array,
-    bs: Float64Array,
-    xs: Float64Array
-  ): Float64Array => f64Ternary(as, bs, xs, betainccScalar, 'betaincc'),
-});
-
-/**
- * Inverse of the regularized incomplete beta function `betaincinv(a, b, y)` solving
- * `betainc(a, b, x) = y` (`scipy.special.betaincinv`).
- *
- * @param a - First positive shape parameter
- * @param b - Second positive shape parameter
- * @param y - Probability in `[0, 1]` or `Float64Array`
- * @returns `x` in `[0, 1]` such that `betainc(a, b, x) = y`
- */
-export const betaincinv = mathTyped('betaincinv', {
-  'number, number, number': betaincinvScalar,
-  'number, number, Float64Array': (a: number, b: number, ys: Float64Array): Float64Array =>
-    f64Unary(ys, (y) => betaincinvScalar(a, b, y)),
-  'Float64Array, Float64Array, Float64Array': (
-    as: Float64Array,
-    bs: Float64Array,
-    ys: Float64Array
-  ): Float64Array => f64Ternary(as, bs, ys, betaincinvScalar, 'betaincinv'),
-});
-
-/**
- * Inverse of the regularized incomplete gamma function `gammaincinv(a, y, tail?)`.
- *
- * Solves `gammainc(a, x) = y` (`tail = 'lower'`, default) or `gammaincp(a, x) = y` (`tail = 'upper'`).
- *
- * @param a - Positive shape parameter
- * @param y - Probability in `[0, 1]` or `Float64Array`
- * @param tail - Optional `'lower'` (default) or `'upper'`
- * @returns `x >= 0`
- */
-export const gammaincinv = mathTyped('gammaincinv', {
-  'number, number': (a: number, y: number): number => gammaincinvScalar(a, y, 'lower'),
-  'number, number, string': (a: number, y: number, tail: string): number => {
-    if (tail !== 'lower' && tail !== 'upper') {
-      throw new RangeError(`gammaincinv: tail must be 'lower' or 'upper', got "${tail}"`);
-    }
-    return gammaincinvScalar(a, y, tail);
-  },
-  'number, Float64Array': (a: number, ys: Float64Array): Float64Array =>
-    f64Unary(ys, (y) => gammaincinvScalar(a, y, 'lower')),
-  'Float64Array, Float64Array': (as: Float64Array, ys: Float64Array): Float64Array =>
-    f64Binary(as, ys, (a, y) => gammaincinvScalar(a, y, 'lower'), 'gammaincinv'),
 });
 
 /**
@@ -282,27 +195,6 @@ export const ssinint = mathTyped('ssinint', {
   Float64Array: (xs: Float64Array): Float64Array => f64Unary(xs, ssinintScalar),
 });
 
-/**
- * Chebyshev polynomial of the second kind `U_n(x)` (Mathematica `ChebyshevU`, SciPy `eval_chebyu`,
- * Mathcad `Ucheb`, DLMF §18.5).
- *
- * @param n - Degree / real order
- * @param x - Real value or `Float64Array`
- * @returns `U_n(x)`
- */
-export const chebyshevU = mathTyped('chebyshevU', {
-  'number, number': chebyshevUScalar,
-  'number, Float64Array': (n: number, xs: Float64Array): Float64Array => {
-    if (Number.isInteger(n) && Math.abs(n) > 1 && Math.abs(n) <= MAX_CHEBYSHEV_ORDER) {
-      const steps = Math.abs(n) * xs.length;
-      if (steps > MAX_CHEBYSHEV_ORDER) {
-        assertArrayWork('chebyshevU', n, xs.length, steps, MAX_CHEBYSHEV_ORDER);
-      }
-    }
-    return f64Unary(xs, (v) => chebyshevUScalar(n, v));
-  },
-});
-
 /** Mathematica alias for {@link chebyshevU}. */
 export const ChebyshevU = chebyshevU;
 
@@ -319,8 +211,8 @@ export const Ucheb = chebyshevU;
  * @returns `Ai'(x)`
  */
 export const DAi = mathTyped('DAi', {
-  number: airyAiPrimeScalar,
-  Float64Array: (xs: Float64Array): Float64Array => f64Unary(xs, airyAiPrimeScalar),
+  number: everydayAiryAiPrimeScalar,
+  Float64Array: (xs: Float64Array): Float64Array => f64Unary(xs, everydayAiryAiPrimeScalar),
 });
 
 /**
@@ -330,8 +222,8 @@ export const DAi = mathTyped('DAi', {
  * @returns `Bi'(x)`
  */
 export const DBi = mathTyped('DBi', {
-  number: airyBiPrimeScalar,
-  Float64Array: (xs: Float64Array): Float64Array => f64Unary(xs, airyBiPrimeScalar),
+  number: everydayAiryBiPrimeScalar,
+  Float64Array: (xs: Float64Array): Float64Array => f64Unary(xs, everydayAiryBiPrimeScalar),
 });
 
 /**
@@ -393,21 +285,4 @@ export const ellipticNome = mathTyped('ellipticNome', {
 export const InverseEllipticNomeQ = mathTyped('InverseEllipticNomeQ', {
   number: inverseEllipticNomeQScalar,
   Float64Array: (qs: Float64Array): Float64Array => f64Unary(qs, inverseEllipticNomeQScalar),
-});
-
-/**
- * Heaviside step function `heaviside(x, h0 = 0.5)` (Mathcad `Φ`, MATLAB/NumPy `heaviside`).
- *
- * Returns `0` for `x < 0`, `1` for `x > 0`, and `h0` (default `0.5`) at `x === 0`.
- *
- * @param x - Real value or `Float64Array`
- * @param h0 - Value at `x === 0` (default `0.5`)
- * @returns Step value
- */
-export const heaviside = mathTyped('heaviside', {
-  number: (x: number): number => heavisideScalar(x, 0.5),
-  'number, number': heavisideScalar,
-  Float64Array: (xs: Float64Array): Float64Array => f64Unary(xs, (x) => heavisideScalar(x, 0.5)),
-  'Float64Array, number': (xs: Float64Array, h0: number): Float64Array =>
-    f64Unary(xs, (x) => heavisideScalar(x, h0)),
 });
