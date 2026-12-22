@@ -2,20 +2,18 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 /**
  * Descriptive-statistics composites (Wave A of the domain gap analysis).
  *
- * These are thin, exact compositions over primitives that already exist in the
- * package — `mean`, `std`, `variance`, `sum` (typed) and `quantileSeq` (factory).
- * Nothing here re-implements a reduction the library already provides; each
- * function is the missing *connector* identified in
- * `docs/roadmap/DOMAIN_FUNCTION_GAP_ANALYSIS_2026-06-30.md`.
- *
  * Conventions match NumPy/SciPy defaults (verified against an oracle):
  *   - `skewness`/`kurtosis` use population central moments (SciPy `bias=true`),
  *     with an opt-in sample bias correction.
  *   - `kurtosis` returns excess kurtosis (SciPy `fisher=true`) by default.
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
-import { optionalVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
-import { rankdata } from './moments.js';
+import {
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '@danielsimonjr/mathts-geometry/internal';
+import { rankdata, type StatsNanPolicy } from './moments.js';
 import {
   hasNaN,
   numberVector,
@@ -30,8 +28,13 @@ import { createIsNumeric } from '@danielsimonjr/mathts-core/factory-substrate';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
+import { assertNumpyQuantileMethod, type NumpyQuantileMethod } from '../quantile-numpy-methods.js';
 
-type Quantile = (data: readonly number[], p: number, opts?: { skipNaN?: boolean }) => number;
+type Quantile = (
+  data: readonly number[],
+  p: number,
+  opts?: { skipNaN?: boolean; method?: string }
+) => number;
 // Direct domain imports can precede package activation. Build only the missing dependencies.
 let localQuantile: Quantile | undefined;
 const _quantileSeq: Quantile = (...args) => {
@@ -49,12 +52,61 @@ const _quantileSeq: Quantile = (...args) => {
   return localQuantile(...args);
 };
 
+/** 2 * Φ⁻¹(0.75), the standard normal interquartile range (`scipy.stats.iqr(..., scale='normal')`). */
+const NORMAL_IQR_SCALE = 1.3489795003921634;
+
 /** Options of the functions that follow the NaN policy of `mean` and `median`. */
 export interface NaNPolicyOptions {
   /** Omit NaN values. `±Infinity` is kept. */
   skipNaN?: boolean;
   /** Pandas spelling of {@link NaNPolicyOptions.skipNaN}. */
   skipna?: boolean;
+}
+
+/** Options for {@link iqr} (`scipy.stats.iqr` parity). */
+export interface IqrOptions extends NaNPolicyOptions {
+  /** Lower and upper percentiles in `[0, 100]` (default `[25, 75]`). */
+  rng?: readonly [number, number];
+  /** Scale divisor: `'raw'` (1, default), `'normal'` (`2*Φ⁻¹(0.75)`), or a positive finite number. */
+  scale?: number | 'raw' | 'normal';
+  /** Quantile interpolation method (NumPy/SciPy method name). */
+  method?: NumpyQuantileMethod;
+  /** SciPy alias of {@link method}. */
+  interpolation?: NumpyQuantileMethod;
+  /** SciPy NaN policy: `'propagate'` (default), `'omit'`, or `'raise'`. */
+  nanPolicy?: StatsNanPolicy;
+  /** SciPy snake_case alias of {@link nanPolicy}. */
+  nan_policy?: StatsNanPolicy;
+}
+
+/** Options for {@link zscore}. */
+export interface ZScoreOptions extends NaNPolicyOptions {
+  /** Delta degrees of freedom for standard deviation (default `0`, population std). */
+  ddof?: number;
+  /** SciPy NaN policy: `'propagate'` (default), `'omit'`, or `'raise'`. */
+  nanPolicy?: StatsNanPolicy;
+  /** SciPy snake_case alias of {@link nanPolicy}. */
+  nan_policy?: StatsNanPolicy;
+}
+
+/** Options for {@link trimmedMean}. */
+export interface TrimmedMeanOptions extends NaNPolicyOptions {
+  /** If `true`, interpret `proportion` as MATLAB total percentage `[0, 100)` trimmed equally from both tails. */
+  percent?: boolean;
+  /** Tail count rounding mode: `'floor'` (default, SciPy), `'round'` (MATLAB default), or `'weighted'`. */
+  flag?: 'floor' | 'round' | 'weighted';
+  /** NaN handling policy (`'propagate' | 'omit' | 'raise'`). */
+  nanPolicy?: StatsNanPolicy;
+}
+
+/** Options for {@link histogram} (`numpy.histogram` / Mathcad `hist` parity). */
+export interface HistogramOptions extends NaNPolicyOptions {
+  /** Lower and upper bin range `[min, max]` when `bins` is an integer count. */
+  range?: readonly [number, number];
+  /** If `true`, normalize counts to a probability density (integral = 1). */
+  density?: boolean;
+  /** Optional observation weights (same length as input). */
+  weights?: readonly number[] | Float64Array;
 }
 
 function skipOf(opts: NaNPolicyOptions | undefined): boolean {
@@ -124,14 +176,84 @@ export function hmean(x: Vec | VectorMatrix): number {
   return a.length / sum(a.map((v) => 1 / v));
 }
 
-/** Interquartile range: `Q3 − Q1` via `quantileSeq`. */
-export function iqr(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number {
-  const skipNaN = skipOf(opts);
-  // quantileSeq has an exact path and reads a nested array, so iqr keeps its input as is.
+const IQR_OPTION_KEYS: ReadonlySet<string> = new Set([
+  'rng',
+  'scale',
+  'method',
+  'interpolation',
+  'nanPolicy',
+  'nan_policy',
+  'skipNaN',
+  'skipna',
+]);
+
+/** Interquartile range (`scipy.stats.iqr`): `Q(rng[1]) − Q(rng[0])`, optionally scaled. */
+export function iqr(x: Vec | VectorMatrix, opts?: IqrOptions): number {
+  let loPct = 25;
+  let hiPct = 75;
+  let divisor = 1;
+  let method: NumpyQuantileMethod = 'linear';
+  let skipNaN = false;
+  let raiseOnNaN = false;
+
+  if (opts !== null && typeof opts === 'object') {
+    for (const key of Object.keys(opts)) {
+      if (!IQR_OPTION_KEYS.has(key)) {
+        throw new TypeError(`iqr: unknown option "${key}"`);
+      }
+    }
+    if (opts.rng !== undefined) {
+      if (
+        !Array.isArray(opts.rng) ||
+        opts.rng.length !== 2 ||
+        typeof opts.rng[0] !== 'number' ||
+        typeof opts.rng[1] !== 'number' ||
+        !(opts.rng[0] >= 0 && opts.rng[0] <= 100 && opts.rng[1] >= 0 && opts.rng[1] <= 100) ||
+        opts.rng[0] > opts.rng[1]
+      ) {
+        throw new RangeError('iqr: rng must be a [low, high] pair in [0, 100] with low <= high');
+      }
+      loPct = opts.rng[0];
+      hiPct = opts.rng[1];
+    }
+    if (opts.scale !== undefined && opts.scale !== 'raw') {
+      if (opts.scale === 'normal') {
+        divisor = NORMAL_IQR_SCALE;
+      } else if (typeof opts.scale === 'number' && Number.isFinite(opts.scale) && opts.scale > 0) {
+        divisor = opts.scale;
+      } else {
+        throw new TypeError(
+          `iqr: scale must be 'raw', 'normal', or a positive finite number (got ${String(opts.scale)})`
+        );
+      }
+    }
+    if (
+      opts.method !== undefined &&
+      opts.interpolation !== undefined &&
+      opts.method !== opts.interpolation
+    ) {
+      throw new TypeError('iqr: method and interpolation disagree');
+    }
+    const rawMethod = opts.method ?? opts.interpolation;
+    if (rawMethod !== undefined) {
+      method = assertNumpyQuantileMethod(rawMethod);
+    }
+    const np = opts.nanPolicy ?? opts.nan_policy;
+    if (np !== undefined && np !== 'propagate' && np !== 'omit' && np !== 'raise') {
+      throw new TypeError(`iqr: invalid nanPolicy "${String(np)}"`);
+    }
+    const skip = readSkip(opts);
+    skipNaN = np === 'omit' || skip === true;
+    raiseOnNaN = np === 'raise';
+  }
+
   const a = ('toArray' in x ? x.toArray() : Array.isArray(x) ? x : Array.from(x)) as number[];
-  return (
-    (_quantileSeq(a, 0.75, { skipNaN }) as number) - (_quantileSeq(a, 0.25, { skipNaN }) as number)
-  );
+  if (raiseOnNaN && hasNaN(numberVector('iqr', x))) {
+    throw new RangeError('iqr: input contains NaN');
+  }
+  const hi = _quantileSeq(a, hiPct / 100, { skipNaN, method }) as number;
+  const lo = _quantileSeq(a, loPct / 100, { skipNaN, method }) as number;
+  return (hi - lo) / divisor;
 }
 
 /** Standard error of the mean: `sampleStd / √n`. */
@@ -141,36 +263,83 @@ export function sem(x: Vec | VectorMatrix): number {
   return stdSample(a) / Math.sqrt(a.length);
 }
 
-/**
- * Z-scores: `(xᵢ − mean) / std`, using population std (`ddof = 0`, SciPy `zscore` default)
- * or sample std when `{ ddof: 1 }` is passed (matching Mathematica `Standardize` / `scipy.stats.zscore(..., ddof=1)`).
- * Returns an array the same length as the input.
- */
-export const zscore = /* @__PURE__ */ optionalVectorTransform<{ ddof?: number }>(
-  'zscore',
-  'Object',
-  zscoreValue
-);
+const ZSCORE_OPTION_KEYS: ReadonlySet<string> = new Set([
+  'ddof',
+  'nanPolicy',
+  'nan_policy',
+  'skipNaN',
+  'skipna',
+]);
 
-function zscoreValue(x: Vec, opts?: { ddof?: number }): number[] {
+/**
+ * Z-scores: `(xᵢ − mean) / std`, using population std (`ddof=0`) by default
+ * (SciPy `zscore`). Pass `{ ddof: 1 }` for sample std (MATLAB default).
+ */
+export const zscore = /* @__PURE__ */ mathTyped('zscore', {
+  any: (x: Vec | VectorMatrix) => zscoreImpl(x),
+  'any, any': (x: Vec | VectorMatrix, opts: ZScoreOptions | undefined) => zscoreImpl(x, opts),
+}) as ((x: Vec, opts?: ZScoreOptions) => number[]) &
+  ((x: VectorMatrix, opts?: ZScoreOptions) => OutputMatrix);
+
+function zscoreImpl(x: Vec | VectorMatrix, opts?: ZScoreOptions): number[] | OutputMatrix {
+  let ddof = 0;
+  let policy: StatsNanPolicy = 'propagate';
+  if (opts !== undefined) {
+    if (
+      opts === null ||
+      typeof opts !== 'object' ||
+      Array.isArray(opts) ||
+      ArrayBuffer.isView(opts)
+    ) {
+      throw new TypeError('zscore: options must be a plain object');
+    }
+    for (const key of Object.keys(opts)) {
+      if (!ZSCORE_OPTION_KEYS.has(key)) {
+        throw new TypeError(`zscore: unknown option "${key}"`);
+      }
+    }
+    if (opts.ddof !== undefined) {
+      if (typeof opts.ddof !== 'number' || !Number.isInteger(opts.ddof) || opts.ddof < 0) {
+        throw new TypeError('zscore: ddof must be a non-negative integer');
+      }
+      ddof = opts.ddof;
+    }
+    const np = opts.nanPolicy ?? opts.nan_policy;
+    if (np !== undefined && np !== 'propagate' && np !== 'omit' && np !== 'raise') {
+      throw new TypeError(`zscore: invalid nanPolicy "${String(np)}"`);
+    }
+    const skip = readSkip(opts);
+    policy = np ?? (skip ? 'omit' : 'propagate');
+  }
   const a = numberVector('zscore', x);
-  if (a.length === 0) return []; // empty in → empty out (graceful)
-  const ddof = opts?.ddof ?? 0;
-  if (typeof ddof !== 'number' || !Number.isInteger(ddof) || ddof < 0) {
-    throw new RangeError(`zscore: ddof must be a non-negative integer, got ${String(ddof)}`);
+  if (a.length === 0) return matrixVector(x) ? vectorResult(x, []) : [];
+  let scores: number[];
+  if (hasNaN(a)) {
+    if (policy === 'raise') throw new RangeError('zscore: input contains NaN');
+    if (policy === 'propagate') {
+      scores = new Array<number>(a.length).fill(NaN);
+    } else {
+      const valid = a.filter((v) => !Number.isNaN(v));
+      if (valid.length <= ddof) {
+        scores = new Array<number>(a.length).fill(NaN);
+      } else {
+        const m = mean(valid);
+        const s = _std(valid, { ddof }) as number;
+        if (s === 0) throw new Error('zscore: standard deviation is zero (constant input)');
+        scores = a.map((v) => (Number.isNaN(v) ? NaN : (v - m) / s));
+      }
+    }
+  } else {
+    if (a.length <= ddof) {
+      scores = new Array<number>(a.length).fill(NaN);
+    } else {
+      const m = mean(a);
+      const s = ddof === 0 ? stdPop(a) : (_std(a, { ddof }) as number);
+      if (s === 0) throw new Error('zscore: standard deviation is zero (constant input)');
+      scores = a.map((v) => (v - m) / s);
+    }
   }
-  if (a.length <= ddof) {
-    throw new RangeError(`zscore: needs more than ddof (${ddof}) values, got ${a.length}`);
-  }
-  const m = mean(a);
-  const s =
-    ddof === 0
-      ? stdPop(a)
-      : ddof === 1
-        ? stdSample(a)
-        : Math.sqrt(a.reduce((acc, v) => acc + (v - m) * (v - m), 0) / (a.length - ddof));
-  if (s === 0) throw new Error('zscore: standard deviation is zero (constant input)');
-  return a.map((v) => (v - m) / s);
+  return matrixVector(x) ? vectorResult(x, scores) : scores;
 }
 
 /**
@@ -264,14 +433,72 @@ export function variation(x: Vec | VectorMatrix): number {
   return stdPop(a) / mean(a);
 }
 
-/** Trimmed mean — drop `proportion` of the sorted data from each tail. `scipy.stats.trim_mean`. */
-export function trimmedMean(x: Vec | VectorMatrix, proportion: number): number {
-  if (proportion < 0 || proportion >= 0.5) {
-    throw new Error('trimmedMean: proportion must be in [0, 0.5)');
+const TRIMMED_OPTION_KEYS: ReadonlySet<string> = new Set([
+  'percent',
+  'flag',
+  'nanPolicy',
+  'skipNaN',
+  'skipna',
+]);
+
+/** Trimmed mean — drop `proportion` of the sorted data from each tail (`scipy.stats.trim_mean`), or pass `{ percent: true }` for MATLAB total percent. */
+export function trimmedMean(
+  x: Vec | VectorMatrix,
+  proportion: number,
+  opts?: TrimmedMeanOptions
+): number {
+  let percent = false;
+  let flag: 'floor' | 'round' | 'weighted' = 'floor';
+  let skipNaN = false;
+  let raiseOnNaN = false;
+  if (opts !== undefined) {
+    if (opts === null || typeof opts !== 'object' || Array.isArray(opts)) {
+      throw new TypeError('trimmedMean: options must be a plain object');
+    }
+    for (const key of Object.keys(opts)) {
+      if (!TRIMMED_OPTION_KEYS.has(key))
+        throw new TypeError(`trimmedMean: unknown option "${key}"`);
+    }
+    if (opts.percent !== undefined) percent = opts.percent;
+    if (opts.flag !== undefined) {
+      if (opts.flag !== 'floor' && opts.flag !== 'round' && opts.flag !== 'weighted') {
+        throw new TypeError(`trimmedMean: unknown flag "${String(opts.flag)}"`);
+      }
+      flag = opts.flag;
+    }
+    if (opts.nanPolicy === 'raise') raiseOnNaN = true;
+    skipNaN = opts.nanPolicy === 'omit' || readSkip(opts) === true;
   }
-  const a = numberVector('trimmedMean', x).sort((p, q) => p - q);
-  const k = Math.floor(a.length * proportion);
-  return mean(a.slice(k, a.length - k));
+  const tailProp = percent ? proportion / 200 : proportion;
+  if (!(tailProp >= 0 && tailProp < 0.5)) {
+    throw new Error(
+      percent
+        ? 'trimmedMean: percent must be in [0, 100)'
+        : 'trimmedMean: proportion must be in [0, 0.5)'
+    );
+  }
+  let raw = numberVector('trimmedMean', x);
+  if (hasNaN(raw)) {
+    if (raiseOnNaN) throw new RangeError('trimmedMean: input contains NaN');
+    if (!skipNaN) return NaN;
+    raw = raw.filter((v) => !Number.isNaN(v));
+  }
+  if (raw.length === 0) return NaN;
+  const a = raw.slice().sort((p, q) => p - q);
+  const n = a.length;
+  const exactK = n * tailProp;
+  if (flag === 'weighted') {
+    const k = Math.floor(exactK);
+    const frac = exactK - k;
+    const remW = 1 - frac;
+    const totalW = n - 2 * exactK;
+    let acc = remW * (a[k] + a[n - 1 - k]);
+    for (let i = k + 1; i < n - 1 - k; i++) acc += a[i];
+    return acc / totalW;
+  }
+  const k = flag === 'round' ? Math.round(exactK) : Math.floor(exactK);
+  if (2 * k >= n) return NaN;
+  return mean(a.slice(k, n - k));
 }
 
 /** Summary statistics bundle (`scipy.stats.describe`): sample variance (ddof=1); biased Fisher skew/kurtosis. */
@@ -329,14 +556,14 @@ export function describe(
   }
   let a = numberVector('describe', x);
   if (a.length < 1) throw new Error('describe: input must be non-empty');
-  let hasNaN = false;
+  let hasNaNVal = false;
   for (const v of a) {
     if (v !== v) {
-      hasNaN = true;
+      hasNaNVal = true;
       break;
     }
   }
-  if (hasNaN) {
+  if (hasNaNVal) {
     const kept = skip ? a.filter((v) => v === v) : [];
     if (kept.length === 0) {
       return {
@@ -389,60 +616,148 @@ export function describe(
   };
 }
 
-/** Histogram counts and bin edges (`np.histogram`) — `bins` equal-width bins over [min, max]. */
+/** Histogram counts and bin edges (`np.histogram`) — `bins` equal-width bins or explicit bin edges. */
 export interface HistogramResult {
   counts: number[];
   edges: number[];
 }
 
+const HIST_OPTION_KEYS: ReadonlySet<string> = new Set([
+  'skipNaN',
+  'skipna',
+  'range',
+  'density',
+  'weights',
+]);
+
 /**
- * Count the values of `x` in `bins` equal-width bins from the minimum to the maximum.
+ * Count the values of `x` in `bins` equal-width bins or using an explicit bin-edge vector.
  *
- * The last bin includes the maximum. If all values are equal, the range is that value
- * plus and minus 0.5.
+ * The last bin includes the upper edge. If all values are equal (integer bins without range),
+ * the range is `[v - 0.5, v + 0.5]`. Supports `{ range, density, weights, skipNaN }`.
  *
- * NaN throws, as `numpy.histogram`. With `{ skipNaN: true }` or `{ skipna: true }`, NaN is omitted.
- * An infinite value throws, because the range is not finite.
- *
- * @throws Error if `x` is empty (after the NaN skip), has NaN, or has an infinite value; if `bins` is not a positive integer.
+ * @throws Error if `x` is empty (after the NaN skip), has NaN, or has an infinite value; if `bins` is invalid.
  */
 export function histogram(
   x: Vec | VectorMatrix,
-  bins = 10,
-  opts?: NaNPolicyOptions
+  bins: number | readonly number[] | Float64Array = 10,
+  opts?: HistogramOptions
 ): HistogramResult {
-  const skipNaN = skipOf(opts);
+  let skipNaN = false;
+  let range: readonly [number, number] | undefined;
+  let density = false;
+  let weights: number[] | undefined;
+  if (opts !== null && typeof opts === 'object') {
+    for (const key of Object.keys(opts)) {
+      if (!HIST_OPTION_KEYS.has(key)) throw new TypeError(`histogram: unknown option "${key}"`);
+    }
+    skipNaN = readSkip(opts) ?? false;
+    if (opts.range !== undefined) {
+      if (
+        !Array.isArray(opts.range) ||
+        opts.range.length !== 2 ||
+        !Number.isFinite(opts.range[0]) ||
+        !Number.isFinite(opts.range[1]) ||
+        opts.range[0] > opts.range[1]
+      ) {
+        throw new RangeError('histogram: range must be a finite [min, max] pair with min <= max');
+      }
+      range = opts.range;
+    }
+    if (opts.density !== undefined) density = opts.density;
+    if (opts.weights !== undefined) weights = numberVector('histogram weights', opts.weights);
+  }
   let a = numberVector('histogram', x);
+  if (weights !== undefined && weights.length !== a.length) {
+    throw new RangeError('histogram: weights must have the same length as input');
+  }
   if (a.some((v) => v !== v)) {
     if (!skipNaN) {
       throw new Error('histogram: input contains NaN; pass { skipNaN: true } to omit it');
     }
-    a = a.filter((v) => v === v);
+    const keptA: number[] = [];
+    const keptW: number[] | undefined = weights ? [] : undefined;
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] === a[i]) {
+        keptA.push(a[i]);
+        if (keptW && weights) keptW.push(weights[i]);
+      }
+    }
+    a = keptA;
+    weights = keptW;
   }
   if (a.length === 0) throw new Error('histogram: input must be non-empty');
-  if (!Number.isInteger(bins) || bins < 1)
-    throw new Error('histogram: bins must be a positive integer');
-  assertAllocSize('histogram', [bins + 1]);
-  let lo = a[0];
-  let hi = a[0];
-  for (const v of a) {
-    if (v < lo) lo = v;
-    if (v > hi) hi = v;
+
+  let edges: number[];
+  let numBins: number;
+  if (Array.isArray(bins) || bins instanceof Float64Array) {
+    edges = numberVector('histogram bins', bins);
+    if (edges.length < 2) {
+      throw new RangeError('histogram: bin edge array must contain at least 2 edges');
+    }
+    for (let i = 0; i < edges.length; i++) {
+      if (!Number.isFinite(edges[i])) {
+        throw new RangeError('histogram: bin edges must be finite');
+      }
+      if (i > 0 && edges[i] < edges[i - 1]) {
+        throw new RangeError('histogram: bin edges must increase monotonically');
+      }
+    }
+    numBins = edges.length - 1;
+  } else {
+    if (typeof bins !== 'number' || !Number.isInteger(bins) || bins < 1) {
+      throw new Error('histogram: bins must be a positive integer');
+    }
+    const binCount: number = bins;
+    assertAllocSize('histogram', [binCount + 1]);
+    let lo: number;
+    let hi: number;
+    if (range !== undefined) {
+      [lo, hi] = range;
+    } else {
+      lo = a[0];
+      hi = a[0];
+      for (const v of a) {
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+      if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
+        throw new Error('histogram: the range of the input is not finite');
+      }
+    }
+    if (lo === hi) {
+      lo -= 0.5;
+      hi += 0.5;
+    }
+    const width = (hi - lo) / binCount;
+    edges = Array.from({ length: binCount + 1 }, (_, i) => (i === binCount ? hi : lo + i * width));
+    numBins = binCount;
   }
-  if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
-    throw new Error('histogram: the range of the input is not finite');
+
+  const counts = new Array<number>(numBins).fill(0);
+  const firstEdge = edges[0];
+  const lastEdge = edges[numBins];
+  for (let idxVal = 0; idxVal < a.length; idxVal++) {
+    const v = a[idxVal];
+    if (v < firstEdge || v > lastEdge) continue;
+    let lo = 0;
+    let hi = numBins;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (v >= edges[mid]) lo = mid;
+      else hi = mid;
+    }
+    const binIdx = v === lastEdge ? numBins - 1 : lo;
+    counts[binIdx] += weights ? weights[idxVal] : 1;
   }
-  if (lo === hi) {
-    lo -= 0.5;
-    hi += 0.5;
-  }
-  const width = (hi - lo) / bins;
-  const edges = Array.from({ length: bins + 1 }, (_, i) => lo + i * width);
-  const counts = new Array<number>(bins).fill(0);
-  for (const v of a) {
-    let idx = Math.floor((v - lo) / width);
-    if (idx === bins) idx = bins - 1;
-    if (idx >= 0 && idx < bins) counts[idx]++;
+
+  if (density) {
+    let total = 0;
+    for (const c of counts) total += c;
+    for (let i = 0; i < numBins; i++) {
+      const w = edges[i + 1] - edges[i];
+      counts[i] = total > 0 && w > 0 ? counts[i] / (total * w) : 0;
+    }
   }
   return { counts, edges };
 }

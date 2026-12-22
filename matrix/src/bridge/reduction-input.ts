@@ -10,7 +10,10 @@ export type NumericVectorInput = number[] | FloatTyped;
 /** mathjs variance/std normalization strings. */
 export type VarianceNorm = 'unbiased' | 'uncorrected' | 'biased';
 
-/** Options for NumPy-style statistics (`ddof`, `skipNaN` / `skipna`). */
+/** MATLAB-style NaN handling flag for reductions. */
+export type NanFlag = 'omitnan' | 'includenan';
+
+/** Options for NumPy/MATLAB-style statistics (`ddof`, `skipNaN` / `skipna`, `nanFlag`, `weights`, `all`, `vecdim`, `returnIndex`). */
 export type StatReduceOptions = {
   /**
    * NumPy/pandas delta degrees of freedom. The divisor is `n - ddof`.
@@ -22,8 +25,18 @@ export type StatReduceOptions = {
   skipNaN?: boolean;
   /** Pandas spelling of {@link skipNaN}. */
   skipna?: boolean;
+  /** MATLAB NaN flag: `'omitnan'` or `'includenan'`. */
+  nanFlag?: NanFlag;
   /** mathjs normalization. Conflicts with `ddof` when they name different divisors. */
   normalization?: VarianceNorm;
+  /** Non-negative observation weights (MATLAB `'Weights'` / weighted reduction). */
+  weights?: readonly number[] | Float64Array;
+  /** Reduce over all elements (MATLAB `'all'`). */
+  all?: boolean;
+  /** Vector of zero-based axes to reduce over simultaneously (MATLAB `vecdim`). */
+  vecdim?: readonly number[];
+  /** For `min`/`max`: return `{ value, index }` instead of the value alone. */
+  returnIndex?: boolean;
 };
 
 /** Type guard for {@link FloatTyped} buffers. */
@@ -53,6 +66,17 @@ export function finiteNumbers(x: ArrayLike<number>, skipNaN: boolean): number[] 
 }
 
 const VARIANCE_NORMS: ReadonlySet<string> = new Set(['unbiased', 'uncorrected', 'biased']);
+const KNOWN_STAT_OPTION_KEYS: ReadonlySet<string> = new Set([
+  'ddof',
+  'skipNaN',
+  'skipna',
+  'nanFlag',
+  'normalization',
+  'weights',
+  'all',
+  'vecdim',
+  'returnIndex',
+]);
 
 /** True when `value` is one of the mathjs variance normalization strings. */
 export function isVarianceNorm(value: unknown): value is VarianceNorm {
@@ -60,24 +84,46 @@ export function isVarianceNorm(value: unknown): value is VarianceNorm {
 }
 
 /**
- * Read the NaN-skip option of `o`. `skipNaN` and `skipna` are aliases.
+ * Parse a MATLAB reduction flag string (`'omitnan'`, `'includenan'`, `'all'`).
+ * Throws a `TypeError` for any other string.
+ */
+export function parseReductionFlag(flag: string): { skipNaN: boolean; all: boolean } {
+  if (flag === 'omitnan') return { skipNaN: true, all: false };
+  if (flag === 'includenan') return { skipNaN: false, all: false };
+  if (flag === 'all') return { skipNaN: false, all: true };
+  throw new TypeError(
+    `Unknown reduction flag "${flag}". Expected "omitnan", "includenan", or "all".`
+  );
+}
+
+/**
+ * Read the NaN-skip option of `o`. `skipNaN`, `skipna`, and `nanFlag` are aliases.
  *
- * @returns The skip value, or `undefined` when neither name is set.
- * @throws TypeError if a value is not a boolean, or if the two names disagree.
+ * @returns The skip value, or `undefined` when none is set.
+ * @throws TypeError if a value is invalid or two spellings disagree.
  */
 export function readSkip(o: StatReduceOptions): boolean | undefined {
   const a = o.skipNaN;
   const b = o.skipna;
+  const nf = o.nanFlag;
   if (a !== undefined && typeof a !== 'boolean') {
     throw new TypeError('skipNaN must be a boolean');
   }
   if (b !== undefined && typeof b !== 'boolean') {
     throw new TypeError('skipna must be a boolean');
   }
+  if (nf !== undefined && nf !== 'omitnan' && nf !== 'includenan') {
+    throw new TypeError(`nanFlag must be "omitnan" or "includenan" (got ${JSON.stringify(nf)})`);
+  }
   if (a !== undefined && b !== undefined && a !== b) {
     throw new TypeError('skipNaN and skipna disagree');
   }
-  return a ?? b;
+  const fromFlag = nf === undefined ? undefined : nf === 'omitnan';
+  const fromBool = a ?? b;
+  if (fromBool !== undefined && fromFlag !== undefined && fromBool !== fromFlag) {
+    throw new TypeError('skipNaN/skipna and nanFlag disagree');
+  }
+  return fromBool ?? fromFlag;
 }
 
 /** Parse and validate the second-argument options object for typed stats. */
@@ -85,10 +131,15 @@ export function parseStatOptions(arg: unknown): StatReduceOptions {
   if (arg === null || arg === undefined || typeof arg !== 'object' || Array.isArray(arg)) {
     throw new TypeError(
       'Expected an options object with optional ddof (non-negative integer), normalization ' +
-        "('unbiased' | 'uncorrected' | 'biased'), and skipNaN/skipna (boolean)"
+        "('unbiased' | 'uncorrected' | 'biased'), skipNaN/skipna (boolean), nanFlag, weights, all, vecdim, or returnIndex"
     );
   }
   const o = arg as StatReduceOptions;
+  for (const key of Object.keys(o)) {
+    if (!KNOWN_STAT_OPTION_KEYS.has(key)) {
+      throw new TypeError(`Unknown statistical reduction option "${key}"`);
+    }
+  }
   const out: StatReduceOptions = {};
   if (o.ddof !== undefined) {
     if (typeof o.ddof !== 'number' || !Number.isInteger(o.ddof) || o.ddof < 0) {
@@ -107,7 +158,40 @@ export function parseStatOptions(arg: unknown): StatReduceOptions {
   }
   const skip = readSkip(o);
   if (skip !== undefined) out.skipNaN = skip;
-  if (out.ddof === undefined && out.skipNaN === undefined && out.normalization === undefined) {
+  if (o.weights !== undefined) {
+    if (!Array.isArray(o.weights) && !(o.weights instanceof Float64Array)) {
+      throw new TypeError('weights must be an array or Float64Array of non-negative numbers');
+    }
+    out.weights = o.weights;
+  }
+  if (o.all !== undefined) {
+    if (typeof o.all !== 'boolean') throw new TypeError('all must be a boolean');
+    out.all = o.all;
+  }
+  if (o.vecdim !== undefined) {
+    if (!Array.isArray(o.vecdim) || o.vecdim.length === 0) {
+      throw new TypeError('vecdim must be a non-empty array of non-negative integers');
+    }
+    for (const d of o.vecdim) {
+      if (typeof d !== 'number' || !Number.isInteger(d) || d < 0) {
+        throw new TypeError('vecdim entries must be non-negative integers');
+      }
+    }
+    out.vecdim = o.vecdim;
+  }
+  if (o.returnIndex !== undefined) {
+    if (typeof o.returnIndex !== 'boolean') throw new TypeError('returnIndex must be a boolean');
+    out.returnIndex = o.returnIndex;
+  }
+  if (
+    out.ddof === undefined &&
+    out.skipNaN === undefined &&
+    out.normalization === undefined &&
+    out.weights === undefined &&
+    out.all === undefined &&
+    out.vecdim === undefined &&
+    out.returnIndex === undefined
+  ) {
     throw new TypeError(
       'Expected an options object with optional ddof (non-negative integer), normalization ' +
         "('unbiased' | 'uncorrected' | 'biased'), and skipNaN/skipna (boolean)"
@@ -129,16 +213,32 @@ export function parseStatOptions(arg: unknown): StatReduceOptions {
 export type VarianceRequest = { kind: 'norm'; norm: VarianceNorm } | { kind: 'ddof'; ddof: number };
 
 /**
- * Map `{ ddof }`, a normalization string, or both to a variance request + skip flag.
+ * Map `{ ddof }`, a normalization or MATLAB NaN flag string, or both to a variance request + options.
  * A string alone keeps the mathjs divisor (`'unbiased'` on one value is 0).
  * An explicit `ddof` uses NumPy: divide by `n - ddof`, and return `NaN` when that is not positive.
  */
 export function normalizationFromSecondArg(
   arg: string | StatReduceOptions | undefined,
   defaultNorm: VarianceNorm = 'unbiased'
-): { request: VarianceRequest; skipNaN: boolean } {
+): {
+  request: VarianceRequest;
+  skipNaN: boolean;
+  weights?: readonly number[] | Float64Array;
+  all?: boolean;
+  vecdim?: readonly number[];
+  returnIndex?: boolean;
+} {
   if (arg === undefined) return { request: { kind: 'norm', norm: defaultNorm }, skipNaN: false };
   if (typeof arg === 'string') {
+    if (arg === 'omitnan') {
+      return { request: { kind: 'norm', norm: defaultNorm }, skipNaN: true };
+    }
+    if (arg === 'includenan') {
+      return { request: { kind: 'norm', norm: defaultNorm }, skipNaN: false };
+    }
+    if (arg === 'all') {
+      return { request: { kind: 'norm', norm: defaultNorm }, skipNaN: false, all: true };
+    }
     if (!isVarianceNorm(arg)) {
       throw new TypeError(
         `Unknown normalization "${arg}". Choose "unbiased" (default), "uncorrected", or "biased".`
@@ -147,12 +247,19 @@ export function normalizationFromSecondArg(
     return { request: { kind: 'norm', norm: arg }, skipNaN: false };
   }
   const opts = parseStatOptions(arg);
+  const base = {
+    skipNaN: opts.skipNaN === true,
+    weights: opts.weights,
+    all: opts.all,
+    vecdim: opts.vecdim,
+    returnIndex: opts.returnIndex,
+  };
   if (opts.ddof !== undefined) {
-    return { request: { kind: 'ddof', ddof: opts.ddof }, skipNaN: opts.skipNaN === true };
+    return { request: { kind: 'ddof', ddof: opts.ddof }, ...base };
   }
   return {
     request: { kind: 'norm', norm: opts.normalization ?? defaultNorm },
-    skipNaN: opts.skipNaN === true,
+    ...base,
   };
 }
 
@@ -164,7 +271,21 @@ export function normalizationFromStringAndOptions(
   norm: string,
   opts: StatReduceOptions | undefined,
   defaultNorm: VarianceNorm = 'unbiased'
-): { request: VarianceRequest; skipNaN: boolean } {
+): {
+  request: VarianceRequest;
+  skipNaN: boolean;
+  weights?: readonly number[] | Float64Array;
+  all?: boolean;
+  vecdim?: readonly number[];
+  returnIndex?: boolean;
+} {
+  if (norm === 'omitnan' || norm === 'includenan' || norm === 'all') {
+    const merged: StatReduceOptions = { ...opts };
+    if (norm === 'omitnan') merged.nanFlag = 'omitnan';
+    else if (norm === 'includenan') merged.nanFlag = 'includenan';
+    else merged.all = true;
+    return normalizationFromSecondArg(merged, defaultNorm);
+  }
   if (opts?.normalization !== undefined && opts.normalization !== norm) {
     throw new TypeError(
       `Conflicting variance options: normalization '${norm}' and '${opts.normalization}'. ` +
@@ -324,4 +445,179 @@ export function isFlatNumberArray(arr: unknown[]): arr is number[] {
     }
   }
   return true;
+}
+
+/**
+ * Reduce a numeric vector or 2-D matrix over a vector of zero-based axes (`vecdim`).
+ * Reducing over all axes produces a scalar; reducing over one axis matches `reduceNumericMatrix`.
+ */
+export function reduceVecdimNumeric(
+  input: unknown,
+  vecdim: readonly number[],
+  skipNaN: boolean,
+  reduce: (xs: ArrayLike<number>) => number
+): number | number[] {
+  const unique = [...new Set(vecdim)].sort((a, b) => a - b);
+  const grid = numberGrid(input);
+  if (grid) {
+    for (const d of unique) {
+      if (d > 1) throw new RangeError(`vecdim ${d} out of range for a 2-d matrix`);
+    }
+    if (unique.length === 2) {
+      return reduce(flattenNumeric(grid, skipNaN));
+    }
+    return reduceNumericMatrix(grid, unique[0], skipNaN, reduce);
+  }
+  const raw = unwrapStatsInput(input);
+  if (Array.isArray(raw) || isFloatTyped(raw)) {
+    for (const d of unique) {
+      if (d !== 0) throw new RangeError(`vecdim ${d} out of range for a 1-d vector`);
+    }
+    return reduce(flattenNumeric(raw, skipNaN));
+  }
+  throw new TypeError('expected a numeric vector or matrix');
+}
+
+/**
+ * Weighted arithmetic mean: `sum(w_i * x_i) / sum(w_i)`.
+ * Honors `skipNaN` by omitting observations where `x_i` or `w_i` is `NaN`.
+ */
+export function weightedMeanNumeric(
+  xs: ArrayLike<number>,
+  ws: ArrayLike<number>,
+  skipNaN: boolean
+): number {
+  if (xs.length !== ws.length) {
+    throw new RangeError(`weights length (${ws.length}) must match data length (${xs.length})`);
+  }
+  let sw = 0;
+  let swx = 0;
+  let seen = 0;
+  for (let i = 0; i < xs.length; i++) {
+    const x = xs[i];
+    const w = ws[i];
+    if (typeof w !== 'number') throw new TypeError('weights must contain numbers');
+    if (w < 0) throw new RangeError('weights must be non-negative');
+    if (Number.isNaN(x) || Number.isNaN(w)) {
+      if (skipNaN) continue;
+      return NaN;
+    }
+    sw += w;
+    swx += w * x;
+    seen++;
+  }
+  if (seen === 0 || sw === 0) return NaN;
+  return swx / sw;
+}
+
+/**
+ * Weighted variance supporting `ddof` / `normalization` and `skipNaN`.
+ *
+ * - Population / `ddof: 0` / `'uncorrected'`: `sum(w_i * (x_i - m)^2) / sum(w_i)` (matches MATLAB `var(x, w)`).
+ * - Sample / `ddof: 1` / `'unbiased'`: reliability-weights form `sum(w_i * (x_i - m)^2) / (sum(w) - sum(w^2)/sum(w))`.
+ * - `'biased'`: `sum(w_i * (x_i - m)^2) / (sum(w) + 1)`.
+ */
+export function weightedVarianceNumeric(
+  xs: ArrayLike<number>,
+  ws: ArrayLike<number>,
+  request: VarianceRequest,
+  skipNaN: boolean
+): number {
+  const m = weightedMeanNumeric(xs, ws, skipNaN);
+  if (Number.isNaN(m)) return NaN;
+  let sw = 0;
+  let sw2 = 0;
+  let ss = 0;
+  for (let i = 0; i < xs.length; i++) {
+    const x = xs[i];
+    const w = ws[i];
+    if (Number.isNaN(x) || Number.isNaN(w)) {
+      if (skipNaN) continue;
+      return NaN;
+    }
+    const d = x - m;
+    sw += w;
+    sw2 += w * w;
+    ss += w * d * d;
+  }
+  if (sw === 0) return NaN;
+  if (request.kind === 'ddof') {
+    if (request.ddof === 0) return ss / sw;
+    const denom = sw - (request.ddof * sw2) / sw;
+    return denom <= 0 ? NaN : ss / denom;
+  }
+  if (request.norm === 'uncorrected') return ss / sw;
+  if (request.norm === 'biased') return ss / (sw + 1);
+  const denom = sw - sw2 / sw;
+  return denom <= 0 ? NaN : ss / denom;
+}
+
+/** Result of an index-returning extremum (`min` / `max` with `{ returnIndex: true }`). */
+export interface ExtremumIndexResult {
+  value: number | number[];
+  index: number | number[];
+}
+
+function extremum1DWithIndex(
+  xs: ArrayLike<number>,
+  isMax: boolean,
+  skipNaN: boolean
+): { value: number; index: number } {
+  let bestVal = NaN;
+  let bestIdx = -1;
+  for (let i = 0; i < xs.length; i++) {
+    const v = xs[i];
+    if (Number.isNaN(v)) {
+      if (skipNaN) continue;
+      return { value: NaN, index: i };
+    }
+    if (bestIdx === -1 || (isMax ? v > bestVal : v < bestVal)) {
+      bestVal = v;
+      bestIdx = i;
+    }
+  }
+  return { value: bestVal, index: bestIdx };
+}
+
+/**
+ * Compute minimum or maximum value together with its 0-based index (MATLAB `[M, I] = max/min(...)`).
+ */
+export function extremumWithIndexNumeric(
+  input: unknown,
+  isMax: boolean,
+  dim: number | undefined,
+  skipNaN: boolean
+): ExtremumIndexResult {
+  const grid = numberGrid(input);
+  if (grid && dim !== undefined) {
+    if (!Number.isInteger(dim) || dim < 0 || dim > 1) {
+      throw new RangeError(`dim ${String(dim)} out of range for a 2-d matrix`);
+    }
+    if (dim === 1) {
+      const vals = new Array<number>(grid.length);
+      const idxs = new Array<number>(grid.length);
+      for (let r = 0; r < grid.length; r++) {
+        const res = extremum1DWithIndex(grid[r], isMax, skipNaN);
+        vals[r] = res.value;
+        idxs[r] = res.index;
+      }
+      return { value: vals, index: idxs };
+    }
+    const cols = grid[0].length;
+    const vals = new Array<number>(cols);
+    const idxs = new Array<number>(cols);
+    const col = new Array<number>(grid.length);
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < grid.length; r++) col[r] = grid[r][c];
+      const res = extremum1DWithIndex(col, isMax, skipNaN);
+      vals[c] = res.value;
+      idxs[c] = res.index;
+    }
+    return { value: vals, index: idxs };
+  }
+  const flat = flattenNumeric(input, false);
+  if (dim !== undefined && dim !== 0) {
+    throw new RangeError(`dim ${String(dim)} out of range for a 1-d vector`);
+  }
+  return extremum1DWithIndex(flat, isMax, skipNaN);
 }

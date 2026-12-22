@@ -9,9 +9,13 @@ type Matrix = DenseMatrix | SparseMatrix;
 export interface MedianCallable {
   (a: readonly number[] | readonly (readonly number[])[] | Matrix): number;
   (a: NumberTypedArray | Float32Array): number;
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: string): number;
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: string, c: string): number;
+  (a: NumberTypedArray | Float32Array, b: string): number;
   (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): number;
   (a: NumberTypedArray | Float32Array, b: StatReduceOptions): number;
   (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber): number | number[];
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber, c: string): number | number[];
   (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
   <T extends Fraction | BigNumber>(a: ExactData<T>): T;
   (a: ExactData<bigint>): bigint | Fraction;
@@ -29,6 +33,8 @@ export type PublicMedian = MedianCallable;
 export interface ModeCallable {
   (a: readonly number[] | readonly (readonly number[])[] | Matrix): number[] | number;
   (a: NumberTypedArray | Float32Array): number[] | number;
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): unknown;
+  (a: NumberTypedArray | Float32Array, b: StatReduceOptions): unknown;
   <T extends Fraction | BigNumber | Complex | bigint>(a: ExactData<T>): T[];
   (first: number, ...rest: number[]): number[];
   (first: number | string, ...rest: (number | string)[]): (number | string)[];
@@ -44,6 +50,8 @@ export type PublicMode = ModeCallable;
 export interface MadCallable {
   (a: readonly number[] | readonly (readonly number[])[] | Matrix): number;
   (a: NumberTypedArray | Float32Array): number;
+  (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): number;
+  (a: NumberTypedArray | Float32Array, b: StatReduceOptions): number;
   <T extends Fraction | BigNumber>(a: ExactData<T>): T;
   (a: ExactData<bigint>): bigint | Fraction;
   (first: bigint, ...rest: bigint[]): bigint | Fraction;

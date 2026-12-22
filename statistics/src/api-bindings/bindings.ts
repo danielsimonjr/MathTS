@@ -26,6 +26,11 @@ import {
   createPartitionSelect,
 } from '@danielsimonjr/mathts-statistics/kernels';
 import type { PublicMedian, PublicMode, PublicMad } from './overloads.generated.js';
+import type {
+  ModeOptions,
+  ModeInfoResult,
+  MadOptions,
+} from '../descriptive-measures/reduction-extensions.js';
 import { createGamma } from '../probability-laws/gamma.js';
 import { createBernoulli } from '../probability-laws/bernoulli.js';
 import { createFactorial } from '../probability-laws/factorial.js';
@@ -78,10 +83,20 @@ factoryScope.gamma = gamma;
 factoryScope.factorial = bind(createFactorial);
 factoryScope.bernoulli = bind(createBernoulli);
 export const median = bind(createMedian) as PublicMedian;
-export const mode = bind(createMode) as PublicMode;
+export const mode = bind(createMode) as PublicMode & {
+  (
+    a: readonly number[] | readonly (readonly number[])[] | Float64Array | Float32Array,
+    opts: ModeOptions
+  ): number | number[] | ModeInfoResult;
+};
 export const prod = bind(createProd);
 export const cumsum = bind(createCumSum);
 export const quantileSeq = bind(createQuantileSeq);
-export const mad = bind(createMad) as PublicMad;
+export const mad = bind(createMad) as PublicMad & {
+  (
+    a: readonly number[] | readonly (readonly number[])[] | Float64Array | Float32Array,
+    opts: MadOptions
+  ): number;
+};
 export const corr = bind(createCorr);
 export const kldivergence = bind(createKldivergence);

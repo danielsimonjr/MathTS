@@ -2,8 +2,10 @@ import { isFraction } from '@danielsimonjr/mathts-core';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { flattenForStatistics } from './numeric-data.js';
+import { madWithOptions, type MadOptions } from './descriptive-measures/reduction-extensions.js';
 import {
   type FloatTyped,
+  type VectorMatrix,
   reductionError as improveErrorMessage,
 } from '@danielsimonjr/mathts-matrix/internal';
 
@@ -28,42 +30,19 @@ export const createMad = /* #__PURE__ */ factory(
   dependencies,
   ({ typed, abs, map, median, subtract }: MadDependencies) => {
     /**
-     * Compute the median absolute deviation of a matrix or a list with values.
-     * The median absolute deviation is defined as the median of the absolute
-     * deviations from the median.
+     * Compute the median absolute deviation (or mean absolute deviation via `{ center: 'mean' }`)
+     * of a matrix or list of values. Pass `{ scale: 'normal' }` for SciPy normal-consistent scaling.
      *
-     * Syntax:
-     *
-     *     math.mad(a, b, c, ...)
-     *     math.mad(A)
-     *
-     * Examples:
-     *
-     *     math.mad(10, 20, 30)             // returns 10
-     *     math.mad([1, 2, 3])              // returns 1
-     *     math.mad([[1, 2, 3], [4, 5, 6]]) // returns 1.5
-     *
-     * `mad` takes no dimension argument: as in mathjs, an extra argument is one more value of the
-     * list, so `mad([1, 2, 3], 0)` reads 0 as a fourth value. A Matrix with another argument
-     * throws a TypeError.
-     *
-     * See also:
-     *
-     *     median, mean, std, abs
-     *
-     * @param {Array | Matrix} array
-     *                        A single matrix or multiple scalar values.
-     * @return {*} The median absolute deviation.
+     * @param {Array | Matrix} array A single matrix or multiple scalar values.
+     * @return {*} The median (or mean) absolute deviation.
      */
     return typed(name, {
-      // mad([a, b, c, d, ...])
-      // A number for a numeric input (NaN when empty). `gen-public-overloads` copies this
-      // annotation into the published `.d.ts` for `number[]`, `number[][]`, `Float64Array` and
-      // the public `Matrix` (numbers only). A BigNumber or Unit input, or a compat matrix
-      // (typed `unknown`), also reaches this signature and returns a BigNumber or a Unit; the
-      // public types send those inputs to the `unknown` rest overload.
       'Array | Matrix': (array: unknown[] | MatrixType): number => _mad(array) as number,
       'Float64Array | Float32Array': (array: FloatTyped): number => _mad(array) as number,
+      'Array | Matrix, Object': (array: unknown[] | MatrixType, opts: MadOptions): number =>
+        madWithOptions(array as readonly number[] | VectorMatrix, opts),
+      'Float64Array | Float32Array, Object': (array: FloatTyped, opts: MadOptions): number =>
+        madWithOptions(array as Float64Array, opts),
 
       // mad(a, b, c, d, ...)
       '...': function (args: unknown[]): unknown {

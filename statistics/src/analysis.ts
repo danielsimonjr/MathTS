@@ -104,6 +104,17 @@ export {
   argsortF64JS,
   cmpNanLast,
 } from './api-bindings/acceleration.js';
+export * from './descriptive-measures/quantile-extra.js';
+export type { NumpyQuantileMethod } from './quantile-numpy-methods.js';
+export type { RankDataMethod } from './descriptive-measures/moments.js';
+export * from './descriptive-measures/boxcox.js';
+export * from './descriptive-measures/binned-statistic.js';
+export * from './descriptive-measures/descriptive-extra.js';
+export * from './descriptive-measures/reduction-extensions.js';
+export * from './correlation-measures/correlation-extra.js';
+export * from './distribution-functions/fit-generic.js';
+export * from './statistical-models/spatial-and-clustering.js';
+export * from './statistical-models/timeseries-and-wolfram.js';
 export {
   mean,
   variance,

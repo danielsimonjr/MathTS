@@ -17,7 +17,7 @@
  */
 
 import { mathTyped, type UnitInstance } from '@danielsimonjr/mathts-core';
-import { pchipEndSlope } from './numeric/pchip-end-slope.js';
+import { pchipEvaluate } from './numeric/pchip-end-slope.js';
 import {
   convertQueryPoint,
   extractNumericOrUnitVector,
@@ -499,72 +499,7 @@ function pchipInterpValue(
   if (xs.length !== ys.length || xs.length < 2) {
     throw new Error('pchipInterp requires at least 2 data points with matching lengths');
   }
-
-  const n = xs.length;
-
-  // Compute slopes of secant lines
-  const delta: number[] = [];
-  for (let i = 0; i < n - 1; i++) {
-    delta[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]);
-  }
-
-  // Compute tangent slopes using Fritsch-Carlson method
-  const m: number[] = new Array(n);
-
-  if (n === 2) {
-    m[0] = delta[0];
-    m[1] = delta[0];
-  } else {
-    // Interior points
-    for (let i = 1; i < n - 1; i++) {
-      if (delta[i - 1] * delta[i] <= 0) {
-        m[i] = 0;
-      } else {
-        const h1 = xs[i] - xs[i - 1];
-        const h2 = xs[i + 1] - xs[i];
-        const w1 = 2 * h2 + h1;
-        const w2 = h2 + 2 * h1;
-        m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
-      }
-    }
-
-    // Endpoint slopes
-    m[0] = pchipEndSlope(xs[0], xs[1], xs[2], ys[0], ys[1], ys[2], delta[0], delta[1]);
-    m[n - 1] = pchipEndSlope(
-      xs[n - 1],
-      xs[n - 2],
-      xs[n - 3],
-      ys[n - 1],
-      ys[n - 2],
-      ys[n - 3],
-      delta[n - 2],
-      delta[n - 3]
-    );
-  }
-
-  // Find interval and evaluate cubic Hermite basis
-  let i: number;
-  if (x <= xs[0]) {
-    i = 0;
-  } else if (x >= xs[n - 1]) {
-    i = n - 2;
-  } else {
-    for (i = 0; i < n - 1; i++) {
-      if (x >= xs[i] && x <= xs[i + 1]) break;
-    }
-  }
-
-  const h = xs[i + 1] - xs[i];
-  const t = (x - xs[i]) / h;
-  const t2 = t * t;
-  const t3 = t2 * t;
-
-  const h00 = 2 * t3 - 3 * t2 + 1;
-  const h10 = t3 - 2 * t2 + t;
-  const h01 = -2 * t3 + 3 * t2;
-  const h11 = t3 - t2;
-
-  return h00 * ys[i] + h10 * h * m[i] + h01 * ys[i + 1] + h11 * h * m[i + 1];
+  return pchipEvaluate(xs, ys, x);
 }
 
 // =============================================================================

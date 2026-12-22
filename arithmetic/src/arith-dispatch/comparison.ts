@@ -2,11 +2,19 @@ import { type f64, type i32, type i64, unitCmp } from './arithmetic-helpers.js';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   collectionSize,
+  extremumWithIndexNumeric,
+  flattenNumeric,
+  parseReductionFlag,
+  parseStatOptions,
+  reduceNumericMatrix,
+  reduceVecdimNumeric,
   tolEqualBigNumber,
   tolEqualComplex,
   tolEqualNumber,
   collectionBinaryRows,
   unitsEqual,
+  type ExtremumIndexResult,
+  type StatReduceOptions,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   mathTyped,
@@ -241,6 +249,46 @@ function extremumSignatures(name: 'min' | 'max'): Record<string, (...args: never
   const pick = (a: f64, b: f64): f64 =>
     a !== a || b !== b ? NaN : (isMax ? b > a : b < a) ? b : a;
   const sign = isMax ? 1 : -1;
+  const reduceExtremum1D = (xs: ArrayLike<number>): number => {
+    let best = isMax ? -Infinity : Infinity;
+    let seen = false;
+    for (let i = 0; i < xs.length; i++) {
+      const v = xs[i];
+      if (Number.isNaN(v)) return NaN;
+      if (!seen || (isMax ? v > best : v < best)) {
+        best = v;
+        seen = true;
+      }
+    }
+    return seen ? best : NaN;
+  };
+  const extremumWithOpts = (
+    input: unknown,
+    dim: number | { valueOf(): number } | undefined,
+    opts: StatReduceOptions
+  ): number | number[] | ExtremumIndexResult => {
+    const parsed = parseStatOptions(opts);
+    const skipNaN = parsed.skipNaN === true;
+    const dimNum = dim === undefined ? undefined : typeof dim === 'number' ? dim : dim.valueOf();
+    if (parsed.returnIndex) {
+      return extremumWithIndexNumeric(input, isMax, parsed.all ? undefined : dimNum, skipNaN);
+    }
+    if (parsed.vecdim) return reduceVecdimNumeric(input, parsed.vecdim, skipNaN, reduceExtremum1D);
+    if (dimNum !== undefined && !parsed.all) {
+      return reduceNumericMatrix(input, dimNum, skipNaN, reduceExtremum1D);
+    }
+    return reduceExtremum1D(flattenNumeric(input, skipNaN));
+  };
+  const extremumWithFlag = (
+    input: unknown,
+    dim: number | { valueOf(): number } | undefined,
+    flag: string
+  ): number | number[] => {
+    const { skipNaN, all } = parseReductionFlag(flag);
+    if (dim !== undefined && !all)
+      return reduceNumericMatrix(input, dim, skipNaN, reduceExtremum1D);
+    return reduceExtremum1D(flattenNumeric(input, skipNaN));
+  };
   const signatures: Record<string, (...args: never[]) => unknown> = {
     'bigint, bigint': (a: i64, b: i64): i64 => ((isMax ? b > a : b < a) ? b : a),
     'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => (b.compare(a) * sign > 0 ? b : a),
@@ -258,6 +306,25 @@ function extremumSignatures(name: 'min' | 'max'): Record<string, (...args: never
     },
     'Array, number | BigNumber': (arr: unknown, dim: unknown): unknown => exact(arr, dim),
     'Matrix, number | BigNumber': (m: unknown, dim: unknown): unknown => exact(m, dim),
+    'Array | Matrix, string': (input: unknown, flag: string): unknown =>
+      extremumWithFlag(input, undefined, flag),
+    'Array | Matrix, string, string': (input: unknown, first: string, second: string): unknown => {
+      const f1 = parseReductionFlag(first);
+      const f2 = parseReductionFlag(second);
+      return reduceExtremum1D(flattenNumeric(input, f1.skipNaN || f2.skipNaN));
+    },
+    'Array | Matrix, number | BigNumber, string': (
+      input: unknown,
+      dim: number | { valueOf(): number },
+      flag: string
+    ): unknown => extremumWithFlag(input, dim, flag),
+    'Array | Matrix, Object': (input: unknown, opts: StatReduceOptions): unknown =>
+      extremumWithOpts(input, undefined, opts),
+    'Array | Matrix, number | BigNumber, Object': (
+      input: unknown,
+      dim: number | { valueOf(): number },
+      opts: StatReduceOptions
+    ): unknown => extremumWithOpts(input, dim, opts),
     'number | Fraction | BigNumber | bigint, number | Fraction | BigNumber | bigint, ...number | Fraction | BigNumber | bigint':
       (a: unknown, b: unknown, rest: unknown[]): unknown => {
         if (typeof a !== 'number' || typeof b !== 'number') return exact(a, b, ...rest);
@@ -274,6 +341,10 @@ function extremumSignatures(name: 'min' | 'max'): Record<string, (...args: never
     // All of the versions use the rule of core `extrema`: NaN propagates, and an equal later
     // value does not replace the first value.
     Float64Array: (a: Float64Array): f64 => (isMax ? extrema(a).max : extrema(a).min),
+    'Float64Array, string': (a: Float64Array, flag: string): number =>
+      extremumWithFlag(a, undefined, flag) as number,
+    'Float64Array, Object': (a: Float64Array, opts: StatReduceOptions): unknown =>
+      extremumWithOpts(a, undefined, opts),
   };
   for (const x of EXTREMUM_TYPES) {
     for (const y of EXTREMUM_TYPES) {
@@ -288,9 +359,20 @@ type ExtremumScalar = number | bigint | BigNumber | Fraction;
 /** Call signatures for minimum and maximum across scalars, collections and axes. */
 export interface ExtremumCall extends Omit<TypedFunction, never> {
   (data: Float64Array): number;
+  (data: Float64Array, flag: string): number;
+  (data: Float64Array, opts: StatReduceOptions): number | ExtremumIndexResult;
   <T extends ExtremumScalar>(first: T, ...rest: T[]): T;
   <T extends ExtremumScalar>(data: readonly T[] | readonly (readonly T[])[]): T;
   <T extends ExtremumScalar>(data: readonly (readonly T[])[], axis: number): T[];
+  (
+    data: readonly number[] | readonly (readonly number[])[],
+    flagOrOpts: string | StatReduceOptions
+  ): number | number[] | ExtremumIndexResult;
+  (
+    data: readonly number[] | readonly (readonly number[])[],
+    dimOrFlag: number | string,
+    flagOrOpts: string | StatReduceOptions
+  ): number | number[] | ExtremumIndexResult;
   (...args: unknown[]): unknown;
   readonly signatures: Readonly<Record<string, (...args: unknown[]) => unknown>>;
 }
