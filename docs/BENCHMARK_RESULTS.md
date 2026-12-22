@@ -39,8 +39,10 @@ Node 26.13.0, win32 x64). The authority is
 | `array_sec_ptr`        | 16_384 ≤ n < 1_048_576           |
 | `array_sin_ptr`        | 16_384 ≤ n < 65_536              |
 | `cheb_fit_f64`         | n ≥ 1_024                        |
+| `chebyshev_t_ptr`      | n ≥ 1_024                        |
 | `fused_chain`          | n ≥ 1_024                        |
 | `legendre_fit_f64`     | n ≥ 1_024                        |
+| `legendre_p_ptr`       | n ≥ 1_024                        |
 | `lgamma_f64`           | n ≥ 131_072                      |
 | `poly_fit_f64`         | n ≥ 1_024                        |
 | `sort_f64`             | n ≥ 1_048_576                    |
