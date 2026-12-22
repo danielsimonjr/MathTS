@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1584** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1611** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1584 exports).
+> `@danielsimonjr/mathts-functions` (1611 exports).
 
 ### Functions by category
 
@@ -4629,16 +4629,25 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (280):
+**Other exports (uncategorized)** (307):
+`acosd` (typed)
+`acotd` (typed)
+`acscd` (typed)
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
 `asarrayChkfinite` (typed)
 `ascontiguousarray` (typed)
+`asecd` (typed)
+`asind` (typed)
 `aslinearoperator` (numeric)
+`atan2d` (typed)
+`atand` (typed)
 `bicg` (numeric)
 `bicgstabl` (numeric)
 `block` (typed)
+`cart2pol` (typed)
+`cart2sph` (typed)
 `centeredInterval` (numeric)
 `cgs` (numeric)
 `chop` (typed)
@@ -4649,6 +4658,9 @@ await terminatePool();
 `computeUncertainty` (cas)
 `copy` (typed)
 `copyArray` (typed)
+`cosd` (typed)
+`cospi` (typed)
+`cotd` (typed)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -4715,6 +4727,7 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cscd` (typed)
 `cyl2xyz` (typed)
 `den` (typed)
 `diagflat` (typed)
@@ -4723,6 +4736,7 @@ await terminatePool();
 `digits` (typed)
 `dissect` (numeric)
 `dmperm` (numeric)
+`dmsList` (typed)
 `eigsSparse` (numeric)
 `eigSym3` (geometry)
 `empty` (typed)
@@ -4734,21 +4748,27 @@ await terminatePool();
 `factorized` (numeric)
 `floorDivide` (typed)
 `freqspace` (typed)
+`fromDMS` (typed)
 `fromfunction` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
 `fullLike` (typed)
+`functionSingularities` (cas)
 `funmMultiplyKrylov` (numeric)
 `gcrotmk` (numeric)
 `geomspace` (typed)
+`gudermannian` (typed)
+`haversineFn` (typed)
 `importFactory` (support)
 `indices` (typed)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
+`inverseGudermannian` (typed)
+`inverseHaversine` (typed)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -4833,6 +4853,7 @@ await terminatePool();
 `onesLike` (typed)
 `parallelAxis` (geometry)
 `pcg` (numeric)
+`pol2cart` (typed)
 `pol2xy` (typed)
 `precision` (typed)
 `qmr` (numeric)
@@ -4846,8 +4867,12 @@ await terminatePool();
 `repelem` (typed)
 `repmat` (typed)
 `rotateTensor` (geometry)
+`secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
+`sincUnnormalized` (typed)
+`sind` (typed)
+`sinpi` (typed)
 `solveBoxLcp` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
@@ -4866,6 +4891,7 @@ await terminatePool();
 `spbandwidth` (numeric)
 `spdiags` (numeric)
 `spfun` (numeric)
+`sph2cart` (typed)
 `sph2xyz` (typed)
 `spilu` (numeric)
 `splu` (numeric)
@@ -4881,6 +4907,7 @@ await terminatePool();
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
+`tand` (typed)
 `tfqmr` (numeric)
 `tobsr` (numeric)
 `tocoo` (numeric)

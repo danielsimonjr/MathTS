@@ -5322,6 +5322,9 @@
       "AsinhCallable": {
         "kind": "type"
       },
+      "Atan2dCallable": {
+        "kind": "type"
+      },
       "AtanCallable": {
         "kind": "type"
       },
@@ -5387,6 +5390,12 @@
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "Cartesian2DCoordinates": {
+        "kind": "type"
+      },
+      "Cartesian3DCoordinates": {
+        "kind": "type"
       },
       "CenteredInterval": {
         "kind": "function"
@@ -5517,6 +5526,9 @@
       "CsrMatrix": {
         "kind": "function"
       },
+      "CylindricalCoordinates": {
+        "kind": "type"
+      },
       "DAEConstraint": {
         "kind": "type"
       },
@@ -5543,6 +5555,12 @@
       },
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "DMSInput": {
+        "kind": "type"
+      },
+      "DMSTriple": {
+        "kind": "type"
       },
       "DeconvolveResult": {
         "kind": "type"
@@ -5712,6 +5730,15 @@
       "FsolveOptions": {
         "kind": "type"
       },
+      "FunctionSingularitiesOptions": {
+        "kind": "type"
+      },
+      "FunctionSingularitiesResult": {
+        "kind": "type"
+      },
+      "FunctionSingularity": {
+        "kind": "type"
+      },
       "FunmMultiplyKrylovOptions": {
         "kind": "type"
       },
@@ -5878,6 +5905,9 @@
         "kind": "type"
       },
       "IntervalLike": {
+        "kind": "type"
+      },
+      "InverseRealTrigCallable": {
         "kind": "type"
       },
       "IsSptriangularResult": {
@@ -6201,6 +6231,9 @@
       "NumberTypedArray": {
         "kind": "type"
       },
+      "NumericCollection": {
+        "kind": "type"
+      },
       "NumericEquivalence": {
         "kind": "type"
       },
@@ -6285,6 +6318,9 @@
       "PcgOptions": {
         "kind": "type"
       },
+      "PeriodicSingularity": {
+        "kind": "type"
+      },
       "PermcSpec": {
         "kind": "type"
       },
@@ -6304,6 +6340,9 @@
         "kind": "type"
       },
       "PoissonDiskOptions": {
+        "kind": "type"
+      },
+      "Polar2DCoordinates": {
         "kind": "type"
       },
       "PolarResult": {
@@ -6474,6 +6513,12 @@
       "RayHit": {
         "kind": "type"
       },
+      "RealTrigCallable": {
+        "kind": "type"
+      },
+      "RealVariantCallable": {
+        "kind": "type"
+      },
       "RegularizedRegressionResult": {
         "kind": "type"
       },
@@ -6585,6 +6630,9 @@
       "SinCallable": {
         "kind": "type"
       },
+      "SingularityKind": {
+        "kind": "type"
+      },
       "SinhCallable": {
         "kind": "type"
       },
@@ -6672,6 +6720,9 @@
       "SpbandwidthResult": {
         "kind": "type"
       },
+      "SphericalCoordinates": {
+        "kind": "type"
+      },
       "SphericalVoronoiResult": {
         "kind": "type"
       },
@@ -6744,6 +6795,9 @@
       "TransferFunction": {
         "kind": "type"
       },
+      "TrigMatrix": {
+        "kind": "type"
+      },
       "TukeyComparison": {
         "kind": "type"
       },
@@ -6763,6 +6817,12 @@
         "kind": "type"
       },
       "UnmeshResult": {
+        "kind": "type"
+      },
+      "UnwrapPhaseCallable": {
+        "kind": "type"
+      },
+      "UnwrapPhaseOptions": {
         "kind": "type"
       },
       "VarNormalization": {
@@ -6807,16 +6867,25 @@
       "acos": {
         "kind": "function"
       },
+      "acosd": {
+        "kind": "function"
+      },
       "acosh": {
         "kind": "function"
       },
       "acot": {
         "kind": "function"
       },
+      "acotd": {
+        "kind": "function"
+      },
       "acoth": {
         "kind": "function"
       },
       "acsc": {
+        "kind": "function"
+      },
+      "acscd": {
         "kind": "function"
       },
       "acsch": {
@@ -6897,10 +6966,16 @@
       "asec": {
         "kind": "function"
       },
+      "asecd": {
+        "kind": "function"
+      },
       "asech": {
         "kind": "function"
       },
       "asin": {
+        "kind": "function"
+      },
+      "asind": {
         "kind": "function"
       },
       "asinh": {
@@ -6922,6 +6997,12 @@
         "kind": "function"
       },
       "atan2": {
+        "kind": "function"
+      },
+      "atan2d": {
+        "kind": "function"
+      },
+      "atand": {
         "kind": "function"
       },
       "atanh": {
@@ -7135,6 +7216,12 @@
         "kind": "function"
       },
       "carmichaelLambda": {
+        "kind": "function"
+      },
+      "cart2pol": {
+        "kind": "function"
+      },
+      "cart2sph": {
         "kind": "function"
       },
       "casDerivative": {
@@ -7437,6 +7524,9 @@
       "cosIntegral": {
         "kind": "function"
       },
+      "cosd": {
+        "kind": "function"
+      },
       "cosh": {
         "kind": "function"
       },
@@ -7449,7 +7539,13 @@
       "cosm": {
         "kind": "function"
       },
+      "cospi": {
+        "kind": "function"
+      },
       "cot": {
+        "kind": "function"
+      },
+      "cotd": {
         "kind": "function"
       },
       "coth": {
@@ -7713,6 +7809,9 @@
       "csc": {
         "kind": "function"
       },
+      "cscd": {
+        "kind": "function"
+      },
       "csch": {
         "kind": "function"
       },
@@ -7936,6 +8035,9 @@
         "kind": "function"
       },
       "dmperm": {
+        "kind": "function"
+      },
+      "dmsList": {
         "kind": "function"
       },
       "dot": {
@@ -8325,6 +8427,9 @@
       "frobeniusNumber": {
         "kind": "function"
       },
+      "fromDMS": {
+        "kind": "function"
+      },
       "fromfunction": {
         "kind": "function"
       },
@@ -8362,6 +8467,9 @@
         "kind": "function"
       },
       "functionExpand": {
+        "kind": "function"
+      },
+      "functionSingularities": {
         "kind": "function"
       },
       "funm": {
@@ -8541,6 +8649,9 @@
       "gstd": {
         "kind": "function"
       },
+      "gudermannian": {
+        "kind": "function"
+      },
       "gumbelDist": {
         "kind": "function"
       },
@@ -8581,6 +8692,9 @@
         "kind": "function"
       },
       "haversine": {
+        "kind": "function"
+      },
+      "haversineFn": {
         "kind": "function"
       },
       "hedgesG": {
@@ -8785,6 +8899,12 @@
         "kind": "function"
       },
       "inverseGammaPDF": {
+        "kind": "function"
+      },
+      "inverseGudermannian": {
+        "kind": "function"
+      },
+      "inverseHaversine": {
         "kind": "function"
       },
       "inverseLaplace": {
@@ -10023,6 +10143,9 @@
       "poissonPMF": {
         "kind": "function"
       },
+      "pol2cart": {
+        "kind": "function"
+      },
       "pol2xy": {
         "kind": "function"
       },
@@ -10455,6 +10578,9 @@
       "secant": {
         "kind": "function"
       },
+      "secd": {
+        "kind": "function"
+      },
       "sech": {
         "kind": "function"
       },
@@ -10590,6 +10716,12 @@
       "sinc": {
         "kind": "function"
       },
+      "sincUnnormalized": {
+        "kind": "function"
+      },
+      "sind": {
+        "kind": "function"
+      },
       "singularValues": {
         "kind": "function"
       },
@@ -10600,6 +10732,9 @@
         "kind": "function"
       },
       "sinm": {
+        "kind": "function"
+      },
+      "sinpi": {
         "kind": "function"
       },
       "size": {
@@ -10753,6 +10888,9 @@
         "kind": "object"
       },
       "spfun": {
+        "kind": "function"
+      },
+      "sph2cart": {
         "kind": "function"
       },
       "sph2xyz": {
@@ -10975,6 +11113,9 @@
         "kind": "function"
       },
       "tan": {
+        "kind": "function"
+      },
+      "tand": {
         "kind": "function"
       },
       "tangentLine": {
@@ -14401,7 +14542,49 @@
   },
   "@danielsimonjr/mathts-trigonometry": {
     ".": {
+      "Atan2dCallable": {
+        "kind": "type"
+      },
+      "Cartesian2DCoordinates": {
+        "kind": "type"
+      },
+      "Cartesian3DCoordinates": {
+        "kind": "type"
+      },
+      "CylindricalCoordinates": {
+        "kind": "type"
+      },
+      "DMSInput": {
+        "kind": "type"
+      },
+      "DMSTriple": {
+        "kind": "type"
+      },
+      "InverseRealTrigCallable": {
+        "kind": "type"
+      },
+      "NumericCollection": {
+        "kind": "type"
+      },
+      "Polar2DCoordinates": {
+        "kind": "type"
+      },
+      "RealTrigCallable": {
+        "kind": "type"
+      },
+      "RealVariantCallable": {
+        "kind": "type"
+      },
+      "SphericalCoordinates": {
+        "kind": "type"
+      },
+      "TrigMatrix": {
+        "kind": "type"
+      },
       "acos": {
+        "kind": "function"
+      },
+      "acosd": {
         "kind": "function"
       },
       "acosh": {
@@ -14410,13 +14593,25 @@
       "acot": {
         "kind": "function"
       },
+      "acotd": {
+        "kind": "function"
+      },
       "acsc": {
+        "kind": "function"
+      },
+      "acscd": {
         "kind": "function"
       },
       "asec": {
         "kind": "function"
       },
+      "asecd": {
+        "kind": "function"
+      },
       "asin": {
+        "kind": "function"
+      },
+      "asind": {
         "kind": "function"
       },
       "asinh": {
@@ -14428,28 +14623,91 @@
       "atan2": {
         "kind": "function"
       },
+      "atan2d": {
+        "kind": "function"
+      },
+      "atand": {
+        "kind": "function"
+      },
       "atanh": {
+        "kind": "function"
+      },
+      "cart2pol": {
+        "kind": "function"
+      },
+      "cart2sph": {
         "kind": "function"
       },
       "cos": {
         "kind": "function"
       },
+      "cosd": {
+        "kind": "function"
+      },
+      "cospi": {
+        "kind": "function"
+      },
       "cot": {
+        "kind": "function"
+      },
+      "cotd": {
         "kind": "function"
       },
       "csc": {
         "kind": "function"
       },
+      "cscd": {
+        "kind": "function"
+      },
+      "dmsList": {
+        "kind": "function"
+      },
+      "fromDMS": {
+        "kind": "function"
+      },
+      "gudermannian": {
+        "kind": "function"
+      },
+      "haversineFn": {
+        "kind": "function"
+      },
       "hypot": {
+        "kind": "function"
+      },
+      "inverseGudermannian": {
+        "kind": "function"
+      },
+      "inverseHaversine": {
+        "kind": "function"
+      },
+      "pol2cart": {
         "kind": "function"
       },
       "sec": {
         "kind": "function"
       },
+      "secd": {
+        "kind": "function"
+      },
       "sin": {
         "kind": "function"
       },
+      "sincUnnormalized": {
+        "kind": "function"
+      },
+      "sind": {
+        "kind": "function"
+      },
+      "sinpi": {
+        "kind": "function"
+      },
+      "sph2cart": {
+        "kind": "function"
+      },
       "tan": {
+        "kind": "function"
+      },
+      "tand": {
         "kind": "function"
       },
       "toDegrees": {
@@ -14484,10 +14742,19 @@
       "AsinhCallable": {
         "kind": "type"
       },
+      "Atan2dCallable": {
+        "kind": "type"
+      },
       "AtanCallable": {
         "kind": "type"
       },
       "AtanhCallable": {
+        "kind": "type"
+      },
+      "Cartesian2DCoordinates": {
+        "kind": "type"
+      },
+      "Cartesian3DCoordinates": {
         "kind": "type"
       },
       "CosCallable": {
@@ -14497,6 +14764,24 @@
         "kind": "type"
       },
       "CscCallable": {
+        "kind": "type"
+      },
+      "CylindricalCoordinates": {
+        "kind": "type"
+      },
+      "DMSInput": {
+        "kind": "type"
+      },
+      "DMSTriple": {
+        "kind": "type"
+      },
+      "InverseRealTrigCallable": {
+        "kind": "type"
+      },
+      "NumericCollection": {
+        "kind": "type"
+      },
+      "Polar2DCoordinates": {
         "kind": "type"
       },
       "PublicAcos": {
@@ -14544,16 +14829,31 @@
       "PublicTan": {
         "kind": "type"
       },
+      "RealTrigCallable": {
+        "kind": "type"
+      },
+      "RealVariantCallable": {
+        "kind": "type"
+      },
       "SecCallable": {
         "kind": "type"
       },
       "SinCallable": {
         "kind": "type"
       },
+      "SphericalCoordinates": {
+        "kind": "type"
+      },
       "TanCallable": {
         "kind": "type"
       },
+      "TrigMatrix": {
+        "kind": "type"
+      },
       "acos": {
+        "kind": "function"
+      },
+      "acosd": {
         "kind": "function"
       },
       "acosh": {
@@ -14562,13 +14862,25 @@
       "acot": {
         "kind": "function"
       },
+      "acotd": {
+        "kind": "function"
+      },
       "acsc": {
+        "kind": "function"
+      },
+      "acscd": {
         "kind": "function"
       },
       "asec": {
         "kind": "function"
       },
+      "asecd": {
+        "kind": "function"
+      },
       "asin": {
+        "kind": "function"
+      },
+      "asind": {
         "kind": "function"
       },
       "asinh": {
@@ -14580,13 +14892,34 @@
       "atan2": {
         "kind": "function"
       },
+      "atan2d": {
+        "kind": "function"
+      },
+      "atand": {
+        "kind": "function"
+      },
       "atanh": {
+        "kind": "function"
+      },
+      "cart2pol": {
+        "kind": "function"
+      },
+      "cart2sph": {
         "kind": "function"
       },
       "cos": {
         "kind": "function"
       },
+      "cosd": {
+        "kind": "function"
+      },
+      "cospi": {
+        "kind": "function"
+      },
       "cot": {
+        "kind": "function"
+      },
+      "cotd": {
         "kind": "function"
       },
       "createAcos": {
@@ -14670,19 +15003,61 @@
       "csc": {
         "kind": "function"
       },
+      "cscd": {
+        "kind": "function"
+      },
+      "dmsList": {
+        "kind": "function"
+      },
       "factoryAtan2": {
+        "kind": "function"
+      },
+      "fromDMS": {
+        "kind": "function"
+      },
+      "gudermannian": {
+        "kind": "function"
+      },
+      "haversineFn": {
         "kind": "function"
       },
       "hypot": {
         "kind": "function"
       },
+      "inverseGudermannian": {
+        "kind": "function"
+      },
+      "inverseHaversine": {
+        "kind": "function"
+      },
+      "pol2cart": {
+        "kind": "function"
+      },
       "sec": {
+        "kind": "function"
+      },
+      "secd": {
         "kind": "function"
       },
       "sin": {
         "kind": "function"
       },
+      "sincUnnormalized": {
+        "kind": "function"
+      },
+      "sind": {
+        "kind": "function"
+      },
+      "sinpi": {
+        "kind": "function"
+      },
+      "sph2cart": {
+        "kind": "function"
+      },
       "tan": {
+        "kind": "function"
+      },
+      "tand": {
         "kind": "function"
       },
       "toDegrees": {

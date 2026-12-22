@@ -52,6 +52,34 @@ import type {
 } from '../overloads.generated.js';
 
 import { trigFromAngleUnit } from './trig-angle-unit.js';
+import {
+  sind,
+  cosd,
+  tand,
+  cotd,
+  secd,
+  cscd,
+  asind,
+  acosd,
+  atand,
+  acotd,
+  asecd,
+  acscd,
+  atan2d,
+  sinpi,
+  cospi,
+} from './degree-trig.js';
+import { cart2pol, pol2cart, cart2sph, sph2cart } from './coordinates.js';
+import {
+  gudermannian,
+  inverseGudermannian,
+  haversineFn,
+  inverseHaversine,
+  dmsList,
+  fromDMS,
+  sincUnnormalized,
+  type RealVariantCallable,
+} from './trig-variants.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -374,19 +402,32 @@ export const atanh = mathTyped('atanh', {
 // Utility Functions
 // =============================================================================
 
-/**
- * Convert degrees to radians
- */
-export const toRadians = mathTyped('toRadians', {
-  number: (deg: number) => (deg * Math.PI) / 180,
-});
+const toRadiansScalar = (deg: number): number => (deg * Math.PI) / 180;
+const toDegreesScalar = (rad: number): number => (rad * 180) / Math.PI;
 
 /**
- * Convert radians to degrees
+ * Convert degrees to radians.
+ *
+ * Supports `number`, `Fraction`, `Float64Array`, nested `Array`, and `Matrix` inputs.
  */
-export const toDegrees = mathTyped('toDegrees', {
-  number: (rad: number) => (rad * 180) / Math.PI,
-});
+export const toRadians: RealVariantCallable = /* @__PURE__ */ mathTyped('toRadians', {
+  ...fractionAsNumberRow(),
+  number: toRadiansScalar,
+  Float64Array: (a: Float64Array): Float64Array => f64Unary(a, toRadiansScalar),
+  'Array | Matrix': unaryCollection({ real: toRadiansScalar }),
+}) as RealVariantCallable;
+
+/**
+ * Convert radians to degrees.
+ *
+ * Supports `number`, `Fraction`, `Float64Array`, nested `Array`, and `Matrix` inputs.
+ */
+export const toDegrees: RealVariantCallable = /* @__PURE__ */ mathTyped('toDegrees', {
+  ...fractionAsNumberRow(),
+  number: toDegreesScalar,
+  Float64Array: (a: Float64Array): Float64Array => f64Unary(a, toDegreesScalar),
+  'Array | Matrix': unaryCollection({ real: toDegreesScalar }),
+}) as RealVariantCallable;
 
 /**
  * Hypotenuse (sqrt(a^2 + b^2)) without intermediate overflow
@@ -443,6 +484,18 @@ export const typedTrigonometry = {
   sec,
   cot,
 
+  // Degree-based forward
+  sind,
+  cosd,
+  tand,
+  cotd,
+  secd,
+  cscd,
+
+  // Pi-scaled
+  sinpi,
+  cospi,
+
   // Inverse
   asin,
   acos,
@@ -452,10 +505,34 @@ export const typedTrigonometry = {
   asec,
   acot,
 
+  // Degree-based inverse
+  asind,
+  acosd,
+  atand,
+  acotd,
+  asecd,
+  acscd,
+  atan2d,
+
   // Inverse hyperbolic
   asinh,
   acosh,
   atanh,
+
+  // Coordinate conversions
+  cart2pol,
+  pol2cart,
+  cart2sph,
+  sph2cart,
+
+  // Special variants & angle formats
+  gudermannian,
+  inverseGudermannian,
+  haversineFn,
+  inverseHaversine,
+  dmsList,
+  fromDMS,
+  sincUnnormalized,
 
   // Utility
   toRadians,
