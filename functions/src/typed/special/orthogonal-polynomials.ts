@@ -13,6 +13,10 @@ import {
   assertLoopOrder,
 } from '../../shared/limits.js';
 import { numberLiteral, type registerWorkerKernels } from '../fast-paths/worker-kernels.js';
+import {
+  chebyshevTDispatch,
+  legendrePDispatch,
+} from '../../wasm/special/array-dispatch/orthogonal-poly.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
@@ -272,7 +276,7 @@ export const chebyshevT = mathTyped('chebyshevT', {
   'number, number': chebyshevTScalar,
   'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
     assertPolynomialArrayWork('chebyshevT', n, x);
-    return f64Unary(x, (v) => chebyshevTScalar(n, v));
+    return chebyshevTDispatch(n, x, (deg, arr) => f64Unary(arr, (v) => chebyshevTScalar(deg, v)));
   },
 });
 
@@ -447,7 +451,7 @@ export const legendreP = mathTyped('legendreP', {
   'number, number': legendrePScalar,
   'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
     assertPolynomialArrayWork('legendreP', n, x);
-    return f64Unary(x, (v) => legendrePScalar(n, v));
+    return legendrePDispatch(n, x, (deg, arr) => f64Unary(arr, (v) => legendrePScalar(deg, v)));
   },
   'number, number, number': (n: f64, m: f64, x: f64): f64 => assocLegendreValue(n, m, x, false, 2),
   'number, number, Float64Array': (n: f64, m: f64, x: Float64Array): Float64Array =>

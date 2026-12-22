@@ -51,3 +51,4 @@ export {
   initializeStatistics,
   terminateStatistics,
 } from '../parallel-summaries/collection.js';
+export { parallelKendallTau, parallelTheilSen } from '../parallel-summaries/pairwise-stats.js';

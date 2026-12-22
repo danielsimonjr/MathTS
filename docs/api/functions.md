@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2229 exports).
+> `@danielsimonjr/mathts-functions` (2235 exports).
 
 ### Functions by category
 
@@ -1941,7 +1941,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (786):
+**Other exports (uncategorized)** (792):
 `absArg` (typed)
 `acosd` (typed)
 `acotd` (typed)
@@ -2039,10 +2039,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `convhulln` (geometry)
 `convmtx` (signal)
 `convn` (signal)
+`convolveAsync` (typed)
 `coprimeQ` (numbertheory)
 `copy` (typed)
 `copyArray` (typed)
 `copysign` (typed)
+`correlateAsync` (typed)
 `CorrelationDistance` (geometry)
 `corrmtx` (signal)
 `cosd` (typed)
@@ -2183,6 +2185,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `factorized` (numeric)
 `featureEdges` (geometry)
 `fft2` (signal)
+`fft2dAsync` (typed)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
@@ -2456,6 +2459,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `overlaps` (geometry)
 `packbits` (typed)
 `parallelAxis` (geometry)
+`parallelGlobalMinimize` (typed)
+`parallelKendallTau` (typed)
+`parallelTheilSen` (typed)
 `partitionsQ` (numbertheory)
 `pcg` (numeric)
 `perfectNumber` (numbertheory)

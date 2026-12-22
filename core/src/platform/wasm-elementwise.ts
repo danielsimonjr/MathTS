@@ -19,6 +19,7 @@
  * existing JS/parallel path).
  */
 
+import type { WasmMemoryHandle } from './platform-types.js';
 import { getLoadedWasmModule } from './wasm-loader.js';
 import { wasmPolicyAllows } from './wasm-policy.js';
 
@@ -77,12 +78,24 @@ let scratchBase = -1;
 function ensureScratch(mem: WebAssembly.Memory, need: number): number {
   if (scratchMem !== mem || scratchBase < 0) {
     scratchMem = mem;
-    scratchBase = mem.buffer.byteLength;
+    scratchBase = (mem.buffer.byteLength + 7) & ~7;
   }
   if (scratchBase + need > mem.buffer.byteLength) {
     mem.grow(Math.ceil((scratchBase + need - mem.buffer.byteLength) / 65536));
   }
   return scratchBase;
+}
+
+/**
+ * Reserve at least `need` bytes in the shared pointer-ABI scratch region past static data + heap.
+ * Grows linear memory only when a larger request arrives; resets automatically on new `Memory`.
+ *
+ * The parameter is typed {@link WasmMemoryHandle} so the published declaration does not name the
+ * `WebAssembly` namespace (consumers without the DOM lib or `@types/node` must still compile it).
+ * Inside this repository that alias is the real `WebAssembly.Memory`.
+ */
+export function ensureWasmScratch(mem: WasmMemoryHandle, need: number): number {
+  return ensureScratch(mem, need);
 }
 
 /**

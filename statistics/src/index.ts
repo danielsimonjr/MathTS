@@ -82,6 +82,8 @@ export {
   parallelStatQuantile,
   parallelStatPercentile,
   parallelStatHistogram,
+  parallelKendallTau,
+  parallelTheilSen,
   quickSelect,
   medianSelect,
   minSelect,
