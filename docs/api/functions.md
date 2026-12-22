@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1475 exports).
+> `@danielsimonjr/mathts-functions` (1567 exports).
 
 ### Functions by category
 
@@ -1886,6 +1886,89 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
+**PDE and Finite Element Methods** (81):
+`AcousticPDEComponent` (pde)
+`adaptmesh` (pde)
+`addCell` (pde)
+`addFace` (pde)
+`addGeometryCell` (pde)
+`addVertex` (pde)
+`addVoid` (pde)
+`AnalyticGeometry` (pde)
+`applyBoundaryCondition` (pde)
+`assembleFEMatrices` (pde)
+`cellEdges` (pde)
+`cellFaces` (pde)
+`cellIC` (pde)
+`cellLoad` (pde)
+`ConservativeConvectionPDETerm` (pde)
+`ConvectionPDETerm` (pde)
+`createpde` (pde)
+`createPDEResults` (pde)
+`csgdel` (pde)
+`decsg` (pde)
+`deleteCell` (pde)
+`DerivativePDETerm` (pde)
+`DiffusionPDETerm` (pde)
+`DirichletCondition` (pde)
+`DiscreteGeometry` (pde)
+`edgeBC` (pde)
+`edgeIC` (pde)
+`edgeLoad` (pde)
+`ElectricCurrentPDEComponent` (pde)
+`ElectrostaticPDEComponent` (pde)
+`evaluateCGradient` (pde)
+`evaluateGradient` (pde)
+`evaluateSolution` (pde)
+`extrude` (pde)
+`faceBC` (pde)
+`faceEdges` (pde)
+`faceIC` (pde)
+`faceLoad` (pde)
+`facesAttachedToEdges` (pde)
+`farFieldBC` (pde)
+`fegeometry` (pde)
+`femodel` (pde)
+`findBoundaryConditions` (pde)
+`findCell` (pde)
+`findCoefficients` (pde)
+`findElements` (pde)
+`findInitialConditions` (pde)
+`findNodes` (pde)
+`FluidFlowPDEComponent` (pde)
+`generateMesh` (pde)
+`geometryArea` (pde)
+`geometryFromEdges` (pde)
+`geometryFromMesh` (pde)
+`geometryIntersect` (pde)
+`HeatTransferPDEComponent` (pde)
+`HelmholtzPDEComponent` (pde)
+`hull` (pde)
+`importGeometry` (pde)
+`Inactive` (pde)
+`initmesh` (pde)
+`interpolateSolution` (pde)
+`jigglemesh` (pde)
+`materialProperties` (pde)
+`NeumannValue` (pde)
+`numol` (pde)
+`pdeInterpolant` (pde)
+`pdepe` (pde)
+`pdesolve` (pde)
+`pdeval` (pde)
+`PeriodicBoundaryCondition` (pde)
+`reducePDEModel` (pde)
+`setInitialConditions` (pde)
+`setupRadiation` (pde)
+`solveFEModel` (pde)
+`solvepde` (pde)
+`solvepdeeig` (pde)
+`specifyCoefficients` (pde)
+`surfaceToSurfaceSettings` (pde)
+`vertexBC` (pde)
+`vertexIC` (pde)
+`vertexLoad` (pde)
+
 **Other exports (uncategorized)** (183):
 `centeredInterval` (numeric)
 `chop` (typed)
@@ -2156,11 +2239,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (28)
 
 `ArgumentsError`
+`BoundaryMeshRegion`
 `CenteredInterval`
 `Chain`
+`EigenResults`
+`FEMesh`
+`FEModel`
 `FibonacciHeap`
 `Halton`
 `Help`
@@ -2171,10 +2258,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `Parser`
+`PDEGeometry`
+`PDEInterpolant`
+`PDEModel`
 `PoissonDisk`
 `QMCEngine`
+`ReducedStructuralModel`
+`ReducedThermalModel`
 `Sobol`
 `Spa`
+`StationaryResults`
+`TimeDependentResults`
 
 ### Namespace aggregates (16)
 

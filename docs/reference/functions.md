@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1475** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1567** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3386,13 +3386,83 @@ const spectrum = await parallelFFT(new Float64Array([1, 0, 0, 0]));
 await terminatePool();
 ```
 
+---
+
+## PDE and Finite Element Methods
+
+2-D and 3-D finite-element PDE modeling, CSG and discrete geometry, triangular and tetrahedral meshing, sparse assembly, stationary/transient/eigenvalue/adaptive/reduced-order solvers, 1-D parabolic-elliptic-hyperbolic solvers, and Wolfram PDE operator descriptors.
+
+### Models, Assembly, and Solvers
+
+| Function / Class                                                                  | Description                                                                                                                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createpde(N?)` / `PDEModel`                                                      | Create a general-form 2-D/3-D PDE model (`m u_tt + d u_t - ∇·(c ∇u) + a u = f`) for `N` coupled equations (`.solve()`, `.solveEig()`, `.assembleMatrices()`, `.reduce()`)         |
+| `femodel(options?)` / `FEModel`                                                   | Create a unified physics FE model (`thermalSteady`, `thermalTransient`, `structuralStatic`, `structuralModal`, `structuralTransient`, `electrostatic`, `dcConduction`, `general`) |
+| `specifyCoefficients(model, opts)` / `findCoefficients(model, ...)`               | Assign and query piecewise-heterogeneous `(m, d, c, a, f)` coefficients                                                                                                           |
+| `applyBoundaryCondition(model, type, ...)` / `findBoundaryConditions(model, ...)` | Assign and query Dirichlet, Neumann, mixed/Robin, and Periodic boundary conditions                                                                                                |
+| `setInitialConditions(model, u0, ...)` / `findInitialConditions(model, ...)`      | Assign and query initial displacement/field `u0` and initial velocity `ut0` (supports warm-starting from previous results)                                                        |
+| `assembleFEMatrices(model, nullspace?)`                                           | Assemble sparse `K, A, M, D, Q, H` matrices, `F, G, R` vectors, and nullspace/stiff-spring constrained system `(Kc, Fc, Mc, Dc, B, ud)`                                           |
+| `solvepde(model, tlist?)` / `solveFEModel(model, tlistOrRange?)`                  | Solve stationary elliptic (linear & nonlinear radiation), parabolic (TR-BDF2), hyperbolic (Newmark-β), thermal, structural, and electromagnetic FEM models                        |
+| `solvepdeeig(model, range)`                                                       | Solve generalized symmetric FEM eigenvalue problems `K u = λ D u` or modal `K u = ω² M u` over `[lambdaMin, lambdaMax]`                                                           |
+| `adaptmesh(modelOrGeom, ...)`                                                     | Adaptive 2-D FEM solver with gradient-jump error estimator, Dörfler marking, and conforming red-green refinement                                                                  |
+| `reducePDEModel(model, opts?)` / `ReducedStructuralModel` / `ReducedThermalModel` | Modal Galerkin model-order reduction (`K_r = Vᵀ K V`, `M_r = Vᵀ M V`) with static, modal, steady, transient, and nodal reconstruction                                             |
+
+### Physics Descriptors and Thermal Radiation
+
+| Function                                                                    | Description                                                                                                                                                       |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `materialProperties(opts)`                                                  | Validate thermal, isotropic linear-elastic (`YoungsModulus`, `PoissonsRatio`, `PlaneType`), and electromagnetic material properties                               |
+| `edgeBC(opts)` / `faceBC(opts)` / `vertexBC(opts)` / `farFieldBC(opts?)`    | Boundary condition descriptors for `FEModel` (temperature, heat flux, convection, radiation, fixed/roller/displacement, electric potential, Sommerfeld far-field) |
+| `edgeIC(opts)` / `faceIC(opts)` / `cellIC(opts)` / `vertexIC(opts)`         | Initial condition descriptors for `FEModel`                                                                                                                       |
+| `edgeLoad(opts)` / `faceLoad(opts)` / `cellLoad(opts)` / `vertexLoad(opts)` | Distributed, volumetric, and point load descriptors (heat, pressure, traction, force, gravity, charge density, current source)                                    |
+| `surfaceToSurfaceSettings(opts?)` / `setupRadiation(model, opts)`           | Enclosure radiation settings and Hottel crossed-strings / diffuse-reciprocity view-factor configuration                                                           |
+
+### Results, Interpolation, and Gradients
+
+| Function / Class                                                                      | Description                                                                                                                      |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `StationaryResults` / `TimeDependentResults` / `EigenResults` / `createPDEResults`    | Structured FEM result containers with `.evaluate()`, `.interpolateSolution()`, `.evaluateGradient()`, and `.evaluateCGradient()` |
+| `interpolateSolution(results, xq, yq, ...)` / `evaluateSolution(target, xq, yq, ...)` | Spatial-hash-accelerated P1/P2 barycentric interpolation on 2-D/3-D meshes (`NaN` outside domain)                                |
+| `pdeInterpolant(meshOrP, uOrT, u?)` / `PDEInterpolant`                                | Reusable finite-element interpolant with `.evaluate(...)`                                                                        |
+| `evaluateGradient(results, ...)` / `evaluateCGradient(results, ...)`                  | Element and area/volume-weighted nodal gradients `∇u` and flux vectors `c ∇u`                                                    |
+
+### Geometry and Meshing
+
+| Function / Class                                                                                         | Description                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `decsg(gd, sf?, ns?)` / `csgdel(dl, bt?, bl?)`                                                           | 2-D Constructive Solid Geometry decomposition (`+`, `-`, `*`) for rectangles, polygons, circles, ellipses, and internal border removal |
+| `fegeometry(source, elements?)` / `PDEGeometry` / `AnalyticGeometry` / `DiscreteGeometry`                | 2-D/3-D analytic and discrete geometry containers with exact area, volume, bounds, and containment queries                             |
+| `geometryFromEdges(modelOrDl, dl?)` / `geometryFromMesh(...)` / `importGeometry(...)`                    | Construct geometries from `dl` edge matrices, mesh arrays, ASCII STL, Binary STL, Wavefront OBJ, or `{ vertices, triangles }`          |
+| `BoundaryMeshRegion`                                                                                     | Wolfram 2-D/3-D boundary mesh region with exact perimeter/surface area, enclosed area/volume, containment, and `.toMesh()`             |
+| `addCell` / `addGeometryCell` / `addFace` / `addVertex` / `addVoid` / `deleteCell`                       | Immutable topological geometry editing operations                                                                                      |
+| `cellEdges` / `cellFaces` / `faceEdges` / `facesAttachedToEdges` / `findCell`                            | Topological adjacency and point-in-cell queries                                                                                        |
+| `extrude(gm, height)` / `hull(gmOrPoints)` / `geometryArea(gm, faceID?)` / `geometryIntersect(gm1, gm2)` | 2-D-to-3-D extrusion, 2-D/3-D convex hull, exact face area, and boolean intersection                                                   |
+| `FEMesh` / `generateMesh(target, opts?)` / `initmesh(g, opts?)` / `jigglemesh(...)`                      | 2-D P1/P2 triangular and 3-D P1/P2 tetrahedral meshing, legacy `{ p, e, t }`, and Laplacian quality smoothing                          |
+| `findNodes(mesh, query, ...)` / `findElements(mesh, query, ...)`                                         | Geometric (`box`, `radius`, `nearest`) and topological (`region`, `attached`) mesh entity queries                                      |
+
+### 1-D PDE / PDAE Solvers
+
+| Function                                              | Description                                                                                                                                                                                |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pdepe(m, pdefun, icfun, bcfun, xmesh, tspan, opts?)` | Coupled 1-D parabolic-elliptic PDE solver with slab (`m = 0`), cylindrical (`m = 1`), and spherical (`m = 2`) symmetry (Skeel-Berzins finite volume + adaptive BDF2 DAE)                   |
+| `pdeval(m, x, ui, xout)`                              | Symmetry-consistent Skeel-Berzins interpolation of `pdepe` solutions and spatial derivatives `∂u/∂x`                                                                                       |
+| `numol(...)` / `pdesolve(opts)`                       | Mathcad-compatible 1-D Method-of-Lines PDE/PDAE solvers supporting coupled algebraic constraints, Dirichlet/Neumann/Robin BCs, hyperbolic wave equations, and callable `(x, t)` evaluators |
+
+### Wolfram PDE Operators and Boundary Descriptors
+
+| Function                                                                                                                                                              | Description                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `DirichletCondition(val, pred?)` / `NeumannValue(val, pred?, q?)` / `PeriodicBoundaryCondition(...)` / `Inactive(head, ...args)`                                      | Symbolic/functional boundary condition descriptors and inert divergence/gradient operator wrapper            |
+| `DiffusionPDETerm` / `ConvectionPDETerm` / `ConservativeConvectionPDETerm` / `DerivativePDETerm`                                                                      | Elementary PDE term builders                                                                                 |
+| `HeatTransferPDEComponent` / `HelmholtzPDEComponent` / `AcousticPDEComponent` / `ElectrostaticPDEComponent` / `ElectricCurrentPDEComponent` / `FluidFlowPDEComponent` | Physics PDE operator components with `.toCoefficients()` adapter for direct numerical solving via `solvepde` |
+
 ## Complete export index
 
 <!-- BEGIN GENERATED EXPORT INDEX (tools/generate-functions-reference.mjs) -->
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1475 exports).
+> `@danielsimonjr/mathts-functions` (1567 exports).
 
 ### Functions by category
 
@@ -4627,6 +4697,89 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
+**PDE and Finite Element Methods** (81):
+`AcousticPDEComponent` (pde)
+`adaptmesh` (pde)
+`addCell` (pde)
+`addFace` (pde)
+`addGeometryCell` (pde)
+`addVertex` (pde)
+`addVoid` (pde)
+`AnalyticGeometry` (pde)
+`applyBoundaryCondition` (pde)
+`assembleFEMatrices` (pde)
+`cellEdges` (pde)
+`cellFaces` (pde)
+`cellIC` (pde)
+`cellLoad` (pde)
+`ConservativeConvectionPDETerm` (pde)
+`ConvectionPDETerm` (pde)
+`createpde` (pde)
+`createPDEResults` (pde)
+`csgdel` (pde)
+`decsg` (pde)
+`deleteCell` (pde)
+`DerivativePDETerm` (pde)
+`DiffusionPDETerm` (pde)
+`DirichletCondition` (pde)
+`DiscreteGeometry` (pde)
+`edgeBC` (pde)
+`edgeIC` (pde)
+`edgeLoad` (pde)
+`ElectricCurrentPDEComponent` (pde)
+`ElectrostaticPDEComponent` (pde)
+`evaluateCGradient` (pde)
+`evaluateGradient` (pde)
+`evaluateSolution` (pde)
+`extrude` (pde)
+`faceBC` (pde)
+`faceEdges` (pde)
+`faceIC` (pde)
+`faceLoad` (pde)
+`facesAttachedToEdges` (pde)
+`farFieldBC` (pde)
+`fegeometry` (pde)
+`femodel` (pde)
+`findBoundaryConditions` (pde)
+`findCell` (pde)
+`findCoefficients` (pde)
+`findElements` (pde)
+`findInitialConditions` (pde)
+`findNodes` (pde)
+`FluidFlowPDEComponent` (pde)
+`generateMesh` (pde)
+`geometryArea` (pde)
+`geometryFromEdges` (pde)
+`geometryFromMesh` (pde)
+`geometryIntersect` (pde)
+`HeatTransferPDEComponent` (pde)
+`HelmholtzPDEComponent` (pde)
+`hull` (pde)
+`importGeometry` (pde)
+`Inactive` (pde)
+`initmesh` (pde)
+`interpolateSolution` (pde)
+`jigglemesh` (pde)
+`materialProperties` (pde)
+`NeumannValue` (pde)
+`numol` (pde)
+`pdeInterpolant` (pde)
+`pdepe` (pde)
+`pdesolve` (pde)
+`pdeval` (pde)
+`PeriodicBoundaryCondition` (pde)
+`reducePDEModel` (pde)
+`setInitialConditions` (pde)
+`setupRadiation` (pde)
+`solveFEModel` (pde)
+`solvepde` (pde)
+`solvepdeeig` (pde)
+`specifyCoefficients` (pde)
+`surfaceToSurfaceSettings` (pde)
+`vertexBC` (pde)
+`vertexIC` (pde)
+`vertexLoad` (pde)
+
 **Other exports (uncategorized)** (183):
 `centeredInterval` (numeric)
 `chop` (typed)
@@ -4897,11 +5050,15 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (28)
 
 `ArgumentsError`
+`BoundaryMeshRegion`
 `CenteredInterval`
 `Chain`
+`EigenResults`
+`FEMesh`
+`FEModel`
 `FibonacciHeap`
 `Halton`
 `Help`
@@ -4912,10 +5069,17 @@ await terminatePool();
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `Parser`
+`PDEGeometry`
+`PDEInterpolant`
+`PDEModel`
 `PoissonDisk`
 `QMCEngine`
+`ReducedStructuralModel`
+`ReducedThermalModel`
 `Sobol`
 `Spa`
+`StationaryResults`
+`TimeDependentResults`
 
 ### Namespace aggregates (16)
 
