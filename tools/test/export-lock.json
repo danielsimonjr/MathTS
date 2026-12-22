@@ -5358,6 +5358,9 @@
       "BicgstablOptions": {
         "kind": "type"
       },
+      "BipartiteMatchingPermType": {
+        "kind": "type"
+      },
       "BiquadCoefficients": {
         "kind": "type"
       },
@@ -5440,6 +5443,9 @@
         "kind": "type"
       },
       "CochranQResult": {
+        "kind": "type"
+      },
+      "CohesiveSubgroupOptions": {
         "kind": "type"
       },
       "CompileScalarOptions": {
@@ -5643,6 +5649,9 @@
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
       },
+      "EdgeTaggedGraphOptions": {
+        "kind": "type"
+      },
       "EigenvectorOptions": {
         "kind": "type"
       },
@@ -5718,7 +5727,37 @@
       "FibonacciHeap": {
         "kind": "function"
       },
+      "FindEdgeCutOptions": {
+        "kind": "type"
+      },
+      "FindEdgeCutResult": {
+        "kind": "type"
+      },
+      "FindGraphPartitionOptions": {
+        "kind": "type"
+      },
+      "FindGraphPartitionResult": {
+        "kind": "type"
+      },
+      "FindMaximumCutOptions": {
+        "kind": "type"
+      },
+      "FindMaximumCutResult": {
+        "kind": "type"
+      },
+      "FindMinimumCostFlowOptions": {
+        "kind": "type"
+      },
+      "FindMinimumCostFlowResult": {
+        "kind": "type"
+      },
+      "FindPathLengthSpec": {
+        "kind": "type"
+      },
       "FindPeaksOptions": {
+        "kind": "type"
+      },
+      "FindPostmanTourResult": {
         "kind": "type"
       },
       "FindRootOptions": {
@@ -5907,6 +5946,84 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "GraphAutomorphismGroupResult": {
+        "kind": "type"
+      },
+      "GraphAutomorphismOptions": {
+        "kind": "type"
+      },
+      "GraphP2DistanceOptions": {
+        "kind": "type"
+      },
+      "GraphP2Edge": {
+        "kind": "type"
+      },
+      "GraphP2EdgeAggregation": {
+        "kind": "type"
+      },
+      "GraphP2EdgeContractOptions": {
+        "kind": "type"
+      },
+      "GraphP2EdgeIndexOptions": {
+        "kind": "type"
+      },
+      "GraphP2EdgeListOptions": {
+        "kind": "type"
+      },
+      "GraphP2EdgeRule": {
+        "kind": "type"
+      },
+      "GraphP2EdgeShapeCallback": {
+        "kind": "type"
+      },
+      "GraphP2EdgeShapePreset": {
+        "kind": "type"
+      },
+      "GraphP2EdgeSpec": {
+        "kind": "type"
+      },
+      "GraphP2GeneratorOptions": {
+        "kind": "type"
+      },
+      "GraphP2HighlightTarget": {
+        "kind": "type"
+      },
+      "GraphP2Input": {
+        "kind": "type"
+      },
+      "GraphP2IntersectionOptions": {
+        "kind": "type"
+      },
+      "GraphP2JohnsonOptions": {
+        "kind": "type"
+      },
+      "GraphP2JohnsonResult": {
+        "kind": "type"
+      },
+      "GraphP2LayoutMethod": {
+        "kind": "type"
+      },
+      "GraphP2LayoutOptions": {
+        "kind": "type"
+      },
+      "GraphP2LayoutResult": {
+        "kind": "type"
+      },
+      "GraphP2Node": {
+        "kind": "type"
+      },
+      "GraphP2Object": {
+        "kind": "type"
+      },
+      "GraphP2ProductType": {
+        "kind": "type"
+      },
+      "GraphP2ToAdjacencyOptions": {
+        "kind": "type"
+      },
+      "GraphP2VertexRef": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -5934,6 +6051,12 @@
       "HistogramResult": {
         "kind": "type"
       },
+      "HitsCentralityOptions": {
+        "kind": "type"
+      },
+      "HitsCentralityResult": {
+        "kind": "type"
+      },
       "HotellingResult": {
         "kind": "type"
       },
@@ -5950,6 +6073,9 @@
         "kind": "type"
       },
       "ImportOptions": {
+        "kind": "type"
+      },
+      "IncidenceGraphOptions": {
         "kind": "type"
       },
       "IndicesOptions": {
@@ -5998,6 +6124,9 @@
         "kind": "type"
       },
       "KernelOutput": {
+        "kind": "type"
+      },
+      "KirchhoffGraphOptions": {
         "kind": "type"
       },
       "KruskalResult": {
@@ -6064,6 +6193,9 @@
         "kind": "type"
       },
       "LinearOperatorLike": {
+        "kind": "type"
+      },
+      "LinkRankCentralityOptions": {
         "kind": "type"
       },
       "LinprogOptions": {
@@ -6174,6 +6306,9 @@
       "MaxFlowResult": {
         "kind": "type"
       },
+      "MaximumBipartiteMatchingOptions": {
+        "kind": "type"
+      },
       "McNemarOptions": {
         "kind": "type"
       },
@@ -6202,6 +6337,9 @@
         "kind": "type"
       },
       "MeshgridOptions": {
+        "kind": "type"
+      },
+      "MinCostEdgeFlow": {
         "kind": "type"
       },
       "MinCutResult": {
@@ -6844,6 +6982,9 @@
         "kind": "type"
       },
       "StringResult": {
+        "kind": "type"
+      },
+      "SubgraphIsomorphismOptions": {
         "kind": "type"
       },
       "SuperLU": {
@@ -8217,6 +8358,60 @@
       "ecdf": {
         "kind": "function"
       },
+      "edgeChromaticNumber": {
+        "kind": "function"
+      },
+      "edgeContract": {
+        "kind": "function"
+      },
+      "edgeCoverQ": {
+        "kind": "function"
+      },
+      "edgeCycleMatrix": {
+        "kind": "function"
+      },
+      "edgeDelete": {
+        "kind": "function"
+      },
+      "edgeIndex": {
+        "kind": "function"
+      },
+      "edgeLabels": {
+        "kind": "function"
+      },
+      "edgeList": {
+        "kind": "function"
+      },
+      "edgeQ": {
+        "kind": "function"
+      },
+      "edgeRules": {
+        "kind": "function"
+      },
+      "edgeShapeFunction": {
+        "kind": "function"
+      },
+      "edgeStyle": {
+        "kind": "function"
+      },
+      "edgeTaggedGraph": {
+        "kind": "function"
+      },
+      "edgeTaggedGraphQ": {
+        "kind": "function"
+      },
+      "edgeTags": {
+        "kind": "function"
+      },
+      "edgeTransitiveGraphQ": {
+        "kind": "function"
+      },
+      "edgeWeight": {
+        "kind": "function"
+      },
+      "edgeWeightedGraphQ": {
+        "kind": "function"
+      },
       "efimovFactor": {
         "kind": "number"
       },
@@ -8286,6 +8481,9 @@
       "empty": {
         "kind": "function"
       },
+      "emptyGraphQ": {
+        "kind": "function"
+      },
       "emptyLike": {
         "kind": "function"
       },
@@ -8346,6 +8544,9 @@
       "eulerPolynomial": {
         "kind": "function"
       },
+      "eulerianGraphQ": {
+        "kind": "function"
+      },
       "eulerianNumber": {
         "kind": "function"
       },
@@ -8401,6 +8602,9 @@
         "kind": "function"
       },
       "exponentialWindow": {
+        "kind": "function"
+      },
+      "expressionGraph": {
         "kind": "function"
       },
       "eye": {
@@ -8493,10 +8697,64 @@
       "filtfilt": {
         "kind": "function"
       },
+      "findEdgeCover": {
+        "kind": "function"
+      },
+      "findEdgeCut": {
+        "kind": "function"
+      },
+      "findEdgeIndependentPaths": {
+        "kind": "function"
+      },
+      "findFundamentalCycles": {
+        "kind": "function"
+      },
+      "findGraphPartition": {
+        "kind": "function"
+      },
+      "findHamiltonianPath": {
+        "kind": "function"
+      },
+      "findIndependentEdgeSet": {
+        "kind": "function"
+      },
+      "findIsomorphicSubgraph": {
+        "kind": "function"
+      },
+      "findKClan": {
+        "kind": "function"
+      },
+      "findKClub": {
+        "kind": "function"
+      },
+      "findKPlex": {
+        "kind": "function"
+      },
+      "findMaximumCut": {
+        "kind": "function"
+      },
+      "findMinimumCostFlow": {
+        "kind": "function"
+      },
+      "findPath": {
+        "kind": "function"
+      },
       "findPeaks": {
         "kind": "function"
       },
+      "findPostmanTour": {
+        "kind": "function"
+      },
       "findRoot": {
+        "kind": "function"
+      },
+      "findSubgraphIsomorphism": {
+        "kind": "function"
+      },
+      "findVertexCut": {
+        "kind": "function"
+      },
+      "findVertexIndependentPaths": {
         "kind": "function"
       },
       "fineStructure": {
@@ -8542,6 +8800,9 @@
         "kind": "function"
       },
       "floorDivide": {
+        "kind": "function"
+      },
+      "flowPolynomial": {
         "kind": "function"
       },
       "floydWarshall": {
@@ -8790,10 +9051,70 @@
       "gradientSymbolic": {
         "kind": "function"
       },
+      "graphAutomorphismGroup": {
+        "kind": "function"
+      },
+      "graphCenter": {
+        "kind": "function"
+      },
       "graphColoring": {
         "kind": "function"
       },
+      "graphComplement": {
+        "kind": "function"
+      },
+      "graphDensity": {
+        "kind": "function"
+      },
+      "graphDifference": {
+        "kind": "function"
+      },
+      "graphDisjointUnion": {
+        "kind": "function"
+      },
       "graphDistance": {
+        "kind": "function"
+      },
+      "graphHighlight": {
+        "kind": "function"
+      },
+      "graphHighlightStyle": {
+        "kind": "function"
+      },
+      "graphHub": {
+        "kind": "function"
+      },
+      "graphIntersection": {
+        "kind": "function"
+      },
+      "graphJoin": {
+        "kind": "function"
+      },
+      "graphLayout": {
+        "kind": "function"
+      },
+      "graphLinkEfficiency": {
+        "kind": "function"
+      },
+      "graphPeriphery": {
+        "kind": "function"
+      },
+      "graphPower": {
+        "kind": "function"
+      },
+      "graphProduct": {
+        "kind": "function"
+      },
+      "graphQ": {
+        "kind": "function"
+      },
+      "graphRadius": {
+        "kind": "function"
+      },
+      "graphReciprocity": {
+        "kind": "function"
+      },
+      "graphSum": {
         "kind": "function"
       },
       "gravitationConstant": {
@@ -8803,6 +9124,9 @@
         "kind": "object"
       },
       "grayCode": {
+        "kind": "function"
+      },
+      "gridGraph": {
         "kind": "function"
       },
       "griddata": {
@@ -8842,6 +9166,9 @@
         "kind": "function"
       },
       "hankelMatrix": {
+        "kind": "function"
+      },
+      "hararyGraph": {
         "kind": "function"
       },
       "harmonicCentrality": {
@@ -8916,6 +9243,9 @@
       "histogram": {
         "kind": "function"
       },
+      "hitsCentrality": {
+        "kind": "function"
+      },
       "hmean": {
         "kind": "function"
       },
@@ -8935,6 +9265,9 @@
         "kind": "function"
       },
       "hyp2f1": {
+        "kind": "function"
+      },
+      "hypercubeGraph": {
         "kind": "function"
       },
       "hypergeometricDist": {
@@ -9024,16 +9357,34 @@
       "inCircle": {
         "kind": "function"
       },
+      "incidenceGraph": {
+        "kind": "function"
+      },
+      "incidenceList": {
+        "kind": "function"
+      },
       "incompleteCholesky": {
         "kind": "function"
       },
       "incompleteLU": {
         "kind": "function"
       },
+      "independentEdgeSetQ": {
+        "kind": "function"
+      },
+      "independentVertexSetQ": {
+        "kind": "function"
+      },
       "index": {
         "kind": "function"
       },
+      "indexEdgeTaggedGraph": {
+        "kind": "function"
+      },
       "indexFn": {
+        "kind": "function"
+      },
+      "indexGraph": {
         "kind": "function"
       },
       "indices": {
@@ -9348,6 +9699,9 @@
       "isolateRealRoots": {
         "kind": "function"
       },
+      "isomorphicSubgraphQ": {
+        "kind": "function"
+      },
       "issparse": {
         "kind": "function"
       },
@@ -9381,6 +9735,9 @@
       "jarqueBera": {
         "kind": "function"
       },
+      "johnson": {
+        "kind": "function"
+      },
       "jordanForm": {
         "kind": "function"
       },
@@ -9388,6 +9745,21 @@
         "kind": "object"
       },
       "jsDivergence": {
+        "kind": "function"
+      },
+      "kCoreComponents": {
+        "kind": "function"
+      },
+      "kEdgeConnectedComponents": {
+        "kind": "function"
+      },
+      "kEdgeConnectedGraphQ": {
+        "kind": "function"
+      },
+      "kVertexConnectedComponents": {
+        "kind": "function"
+      },
+      "kVertexConnectedGraphQ": {
         "kind": "function"
       },
       "kaiserWindow": {
@@ -9426,6 +9798,9 @@
       "khatriRao": {
         "kind": "function"
       },
+      "kirchhoffGraph": {
+        "kind": "function"
+      },
       "kldivergence": {
         "kind": "function"
       },
@@ -9433,6 +9808,9 @@
         "kind": "object"
       },
       "kmeans": {
+        "kind": "function"
+      },
+      "knightTourGraph": {
         "kind": "function"
       },
       "knnClassify": {
@@ -9466,6 +9844,9 @@
         "kind": "function"
       },
       "lahNumber": {
+        "kind": "function"
+      },
+      "lambdaComponents": {
         "kind": "function"
       },
       "lambertW": {
@@ -9549,6 +9930,9 @@
       "limit": {
         "kind": "function"
       },
+      "lineGraph": {
+        "kind": "function"
+      },
       "linearDiophantine": {
         "kind": "function"
       },
@@ -9556,6 +9940,9 @@
         "kind": "function"
       },
       "linearRegression": {
+        "kind": "function"
+      },
+      "linkRankCentrality": {
         "kind": "function"
       },
       "linprog": {
@@ -9583,6 +9970,9 @@
         "kind": "function"
       },
       "lobpcg": {
+        "kind": "function"
+      },
+      "localClusteringCoefficient": {
         "kind": "function"
       },
       "loess": {
@@ -9636,6 +10026,9 @@
       "lombScargle": {
         "kind": "function"
       },
+      "loopFreeGraphQ": {
+        "kind": "function"
+      },
       "loschmidt": {
         "kind": "object"
       },
@@ -9667,6 +10060,9 @@
         "kind": "function"
       },
       "lucasL": {
+        "kind": "function"
+      },
+      "luccioSamiComponents": {
         "kind": "function"
       },
       "lup": {
@@ -9825,6 +10221,12 @@
       "maximize": {
         "kind": "function"
       },
+      "maximumBipartiteMatching": {
+        "kind": "function"
+      },
+      "maximum_bipartite_matching": {
+        "kind": "function"
+      },
       "mcnemar": {
         "kind": "function"
       },
@@ -9832,6 +10234,18 @@
         "kind": "function"
       },
       "meanCI": {
+        "kind": "function"
+      },
+      "meanClusteringCoefficient": {
+        "kind": "function"
+      },
+      "meanDegreeConnectivity": {
+        "kind": "function"
+      },
+      "meanGraphDistance": {
+        "kind": "function"
+      },
+      "meanNeighborDegree": {
         "kind": "function"
       },
       "medfilt": {
