@@ -6,7 +6,7 @@ import {
   isObjectNode,
   isOperatorNode,
 } from './simplify/guards.js';
-import FractionJS from 'fraction.js';
+import { parseFractionInput } from '../../shared/fraction-parse.js';
 import { isFraction, factory, safeNumberType } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsBigNumber as isBigNumber,
@@ -342,7 +342,7 @@ function buildSimplifyConstant(
   // ratio of large numbers, where mathjs keeps the decimal. fraction.js gives the numerator
   // and the denominator; a MathTS Fraction is built from that text.
   function _fractionOfNumber(n: number): FractionLike | null {
-    const exact = new FractionJS(n);
+    const exact = parseFractionInput(n);
     if (exact.valueOf() !== n || fraction === undefined) return null;
     return fraction(`${exact.s < 0n ? '-' : ''}${exact.n}/${exact.d}`);
   }

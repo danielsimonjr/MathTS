@@ -8,21 +8,77 @@
  */
 import FractionJS from 'fraction.js';
 
+/** Accepted inputs for the bundled mathjs 15.3.0 fraction.js constructor and methods. */
+export type CompatFractionInput =
+  | CompatFractionBase
+  | number
+  | bigint
+  | string
+  | [number | bigint | string, number | bigint | string]
+  | { n: number | bigint; d: number | bigint };
+
+/** Two-form arithmetic method signature on bundled fraction.js instances. */
+export type CompatFractionMethod = {
+  (numerator: number | bigint, denominator: number | bigint): CompatFractionValue;
+  (num: CompatFractionInput): CompatFractionValue;
+};
+
+/** Self-contained structural surface of a fraction.js v5 instance (keeps `fraction.js` out of emitted `.d.ts`). */
+export interface CompatFractionBase {
+  s: bigint;
+  n: bigint;
+  d: bigint;
+  abs(): CompatFractionValue;
+  neg(): CompatFractionValue;
+  add: CompatFractionMethod;
+  sub: CompatFractionMethod;
+  mul: CompatFractionMethod;
+  div: CompatFractionMethod;
+  pow: CompatFractionMethod;
+  log: CompatFractionMethod;
+  gcd: CompatFractionMethod;
+  lcm: CompatFractionMethod;
+  mod(): CompatFractionValue;
+  mod(num: CompatFractionInput): CompatFractionValue;
+  ceil(places?: number): CompatFractionValue;
+  floor(places?: number): CompatFractionValue;
+  round(places?: number): CompatFractionValue;
+  roundTo: CompatFractionMethod;
+  inverse(): CompatFractionValue;
+  simplify(eps?: number): CompatFractionValue;
+  equals(num: CompatFractionInput): boolean;
+  lt(num: CompatFractionInput): boolean;
+  lte(num: CompatFractionInput): boolean;
+  gt(num: CompatFractionInput): boolean;
+  gte(num: CompatFractionInput): boolean;
+  compare(num: CompatFractionInput): number;
+  divisible(num: CompatFractionInput): boolean;
+  valueOf(): number;
+  toString(decimalPlaces?: number): string;
+  toLatex(showMixed?: boolean): string;
+  toFraction(showMixed?: boolean): string;
+  toContinued(): bigint[];
+  clone(): CompatFractionValue;
+}
+
 /** fraction.js instance with mathjs 15.3.0 prototype fields (`type`, `toJSON`, bigint accessors). */
-export type CompatFractionValue = InstanceType<typeof FractionJS> & {
+export interface CompatFractionValue extends CompatFractionBase {
   readonly type: 'Fraction';
   readonly isFraction: true;
   readonly numerator: bigint;
   readonly denominator: bigint;
   toJSON(): { mathjs: 'Fraction'; n: string; d: string };
-};
+}
 
 /** Constructor for mathjs-shaped fraction.js values (`fromJSON`, installed prototype). */
-export type CompatFractionConstructor = {
-  new (...args: ConstructorParameters<typeof FractionJS>): CompatFractionValue;
+export interface CompatFractionConstructor {
+  new (): CompatFractionValue;
+  new (num: CompatFractionInput): CompatFractionValue;
   new (json: { n: string | number | bigint; d: string | number | bigint }): CompatFractionValue;
+  new (numerator: number | bigint, denominator: number | bigint): CompatFractionValue;
+  readonly prototype: CompatFractionValue;
   fromJSON(json: { n: string | number | bigint; d: string | number | bigint }): CompatFractionValue;
-} & typeof FractionJS;
+}
 
 const proto = FractionJS.prototype as CompatFractionValue;
 
@@ -71,7 +127,7 @@ export function installCompatFractionClass(): CompatFractionConstructor {
     configurable: true,
     value: function (this: CompatFractionValue, y: unknown): boolean {
       try {
-        return this.compare(y as ConstructorParameters<typeof FractionJS>[0]) === 0;
+        return this.compare(y as CompatFractionInput) === 0;
       } catch {
         const core = y as { numerator?: bigint; denominator?: bigint };
         if (core.numerator !== undefined && core.denominator !== undefined) {
@@ -93,8 +149,8 @@ export function installCompatFractionClass(): CompatFractionConstructor {
 }
 
 /** The fraction.js constructor after mathjs metadata is installed. */
-export type compatFractionClass = InstanceType<typeof FractionJS>;
-export const compatFractionClass = installCompatFractionClass();
+export type compatFractionClass = CompatFractionValue;
+export const compatFractionClass: CompatFractionConstructor = installCompatFractionClass();
 
 /** True for mathjs-tagged fraction.js instances from this bundle. */
 export function isCompatFractionValue(value: unknown): value is CompatFractionValue {

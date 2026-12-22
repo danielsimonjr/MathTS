@@ -15,8 +15,8 @@ export type {
 export type BigNumber = import('@danielsimonjr/mathts-core/factory-substrate').Decimal;
 /** The Complex type: the native Complex class from `@danielsimonjr/mathts-core`. */
 export type Complex = import('@danielsimonjr/mathts-core').Complex;
-/** The Fraction type from `fraction.js`. */
-export type Fraction = import('fraction.js').default;
+/** The Fraction type: the native Fraction class from `@danielsimonjr/mathts-core`. */
+export type Fraction = import('@danielsimonjr/mathts-core').Fraction;
 
 // Matrix-related types
 /** Minimum structural type of a SparseMatrix value. */

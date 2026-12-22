@@ -24,7 +24,7 @@ import {
   radixLiteralDecimalText,
   fractionNumDen,
   boxForScalarConversion,
-  FractionJS,
+  parseFractionInput,
   coreIsBigNumber,
   coreIsFraction,
   formatNumber,
@@ -389,7 +389,7 @@ const createSelectedFraction = /* #__PURE__ */ factory(
   ['typed', 'Fraction'],
   ({ typed, Fraction }: { typed: TypedBuilder; Fraction: typeof CoreFraction }) => {
     const fromFractionJsNotation = (value: string | number): CoreFraction => {
-      const { s, n, d } = new FractionJS(value);
+      const { s, n, d } = parseFractionInput(value);
       return new Fraction(s * n, d);
     };
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import FractionJS from 'fraction.js';
 import { simplify } from '../../../../src/index.js';
+import { parseFractionInput } from '../../../../src/shared/fraction-parse.js';
 
 // #1175: simplify printed a decimal as a ratio of two large numbers (66079.39738442015 became
 // 6.977852205e+9 / 1.05598e+5). _exactFraction accepted any number that a MathTS Fraction
@@ -45,12 +45,13 @@ describe('#1175 simplify keeps a decimal that has no small exact fraction', () =
     };
     for (let i = 0; i < 400; i++) {
       const v = Math.exp(12 * next());
-      // mathjs prints a ratio "n / d" exactly when fraction.js reproduces the number, and the
-      // decimal otherwise. A ratio of two large numbers has the value v too (6977852205 / 105598
-      // is 66079.39738442015), so the value alone cannot tell the two forms apart: pin the form.
+      // mathjs prints a ratio "n / d" exactly when the Farey parser (N=10^7) reproduces the
+      // number, and the decimal otherwise. A ratio of two large numbers has the value v too
+      // (6977852205 / 105598 is 66079.39738442015), so the value alone cannot tell the two
+      // forms apart: pin the form.
       const printed = text(String(v));
       expect(printed.includes('/'), `${v} printed as ${printed}`).toBe(
-        new FractionJS(v).valueOf() === v
+        parseFractionInput(v).valueOf() === v
       );
       expect(valueOfPrinted(printed), String(v)).toBe(v);
     }
