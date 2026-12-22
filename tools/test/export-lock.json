@@ -4983,7 +4983,22 @@
       "ConvexHullResult": {
         "kind": "type"
       },
+      "Coord2Input": {
+        "kind": "type"
+      },
+      "Coord2Tuple": {
+        "kind": "type"
+      },
+      "Coord3Input": {
+        "kind": "type"
+      },
+      "Coord3Tuple": {
+        "kind": "type"
+      },
       "CoordinateDescentOptions": {
+        "kind": "type"
+      },
+      "CoordinateMap3D": {
         "kind": "type"
       },
       "CorrelationTestResult": {
@@ -4999,6 +5014,12 @@
         "kind": "type"
       },
       "CoulombFG": {
+        "kind": "type"
+      },
+      "CreateMeshOptions": {
+        "kind": "type"
+      },
+      "CreateSpaceOptions": {
         "kind": "type"
       },
       "CscCallable": {
@@ -5487,6 +5508,18 @@
       "MedianCallable": {
         "kind": "type"
       },
+      "MeshCallbackReturn": {
+        "kind": "type"
+      },
+      "MeshFunction": {
+        "kind": "type"
+      },
+      "MeshFunctionTuple": {
+        "kind": "type"
+      },
+      "MeshResult": {
+        "kind": "type"
+      },
       "MinCutResult": {
         "kind": "type"
       },
@@ -5629,6 +5662,9 @@
         "kind": "type"
       },
       "ParameterDimensionResult": {
+        "kind": "type"
+      },
+      "ParametricTriple": {
         "kind": "type"
       },
       "ParetoFrontError": {
@@ -5968,6 +6004,15 @@
         "kind": "function"
       },
       "SpaceCoefficient": {
+        "kind": "type"
+      },
+      "SpaceCurveFunction": {
+        "kind": "type"
+      },
+      "SpaceCurveFunctionTuple": {
+        "kind": "type"
+      },
+      "SpaceResult": {
         "kind": "type"
       },
       "SphericalVoronoiResult": {
@@ -6831,6 +6876,9 @@
       "createMean": {
         "kind": "function"
       },
+      "createMesh": {
+        "kind": "function"
+      },
       "createMin": {
         "kind": "function"
       },
@@ -6865,6 +6913,9 @@
         "kind": "function"
       },
       "createSmallerEq": {
+        "kind": "function"
+      },
+      "createSpace": {
         "kind": "function"
       },
       "createSqrt": {
@@ -6985,6 +7036,9 @@
         "kind": "function"
       },
       "cwt": {
+        "kind": "function"
+      },
+      "cyl2xyz": {
         "kind": "function"
       },
       "dagostinoTest": {
@@ -9129,6 +9183,9 @@
       "poissonPMF": {
         "kind": "function"
       },
+      "pol2xy": {
+        "kind": "function"
+      },
       "polarDecomposition": {
         "kind": "function"
       },
@@ -9798,6 +9855,9 @@
       "speedOfLight": {
         "kind": "object"
       },
+      "sph2xyz": {
+        "kind": "function"
+      },
       "sphericalBesselI": {
         "kind": "function"
       },
@@ -10324,6 +10384,15 @@
         "kind": "function"
       },
       "xor": {
+        "kind": "function"
+      },
+      "xy2pol": {
+        "kind": "function"
+      },
+      "xyz2cyl": {
+        "kind": "function"
+      },
+      "xyz2sph": {
         "kind": "function"
       },
       "zTransform": {
@@ -13264,6 +13333,18 @@
       "ConvexHullResult": {
         "kind": "type"
       },
+      "Coord2Input": {
+        "kind": "type"
+      },
+      "Coord2Tuple": {
+        "kind": "type"
+      },
+      "Coord3Input": {
+        "kind": "type"
+      },
+      "Coord3Tuple": {
+        "kind": "type"
+      },
       "DelaunayResult": {
         "kind": "type"
       },
@@ -13370,6 +13451,9 @@
         "kind": "function"
       },
       "curvature": {
+        "kind": "function"
+      },
+      "cyl2xyz": {
         "kind": "function"
       },
       "delaunay": {
@@ -13522,6 +13606,9 @@
       "pointInTriangle": {
         "kind": "function"
       },
+      "pol2xy": {
+        "kind": "function"
+      },
       "polygonArea": {
         "kind": "function"
       },
@@ -13624,6 +13711,9 @@
       "slerp": {
         "kind": "function"
       },
+      "sph2xyz": {
+        "kind": "function"
+      },
       "sphericalVoronoi": {
         "kind": "function"
       },
@@ -13679,6 +13769,15 @@
         "kind": "function"
       },
       "voronoiDiagram": {
+        "kind": "function"
+      },
+      "xy2pol": {
+        "kind": "function"
+      },
+      "xyz2cyl": {
+        "kind": "function"
+      },
+      "xyz2sph": {
         "kind": "function"
       }
     },
@@ -22678,13 +22777,70 @@
       "AxisSpec": {
         "kind": "type"
       },
+      "Coord2Input": {
+        "kind": "type"
+      },
+      "Coord2Tuple": {
+        "kind": "type"
+      },
+      "Coord3Input": {
+        "kind": "type"
+      },
+      "Coord3Tuple": {
+        "kind": "type"
+      },
+      "CoordinateMap3D": {
+        "kind": "type"
+      },
+      "CreateMeshOptions": {
+        "kind": "type"
+      },
+      "CreateSpaceOptions": {
+        "kind": "type"
+      },
       "Data": {
         "kind": "type"
       },
       "Layer2D": {
         "kind": "type"
       },
+      "MeshCallbackReturn": {
+        "kind": "type"
+      },
+      "MeshFunction": {
+        "kind": "type"
+      },
+      "MeshFunctionTuple": {
+        "kind": "type"
+      },
+      "MeshResult": {
+        "kind": "type"
+      },
+      "ParametricTriple": {
+        "kind": "type"
+      },
       "PlotOptions": {
+        "kind": "type"
+      },
+      "PolarData": {
+        "kind": "type"
+      },
+      "PolarFunction": {
+        "kind": "type"
+      },
+      "PolarOptions": {
+        "kind": "type"
+      },
+      "PolarSeries": {
+        "kind": "type"
+      },
+      "SpaceCurveFunction": {
+        "kind": "type"
+      },
+      "SpaceCurveFunctionTuple": {
+        "kind": "type"
+      },
+      "SpaceResult": {
         "kind": "type"
       },
       "VERSION": {
@@ -22699,7 +22855,16 @@
       "contour": {
         "kind": "function"
       },
+      "createMesh": {
+        "kind": "function"
+      },
+      "createSpace": {
+        "kind": "function"
+      },
       "curve3d": {
+        "kind": "function"
+      },
+      "cyl2xyz": {
         "kind": "function"
       },
       "errorbar": {
@@ -22720,6 +22885,12 @@
       "plot": {
         "kind": "function"
       },
+      "pol2xy": {
+        "kind": "function"
+      },
+      "polar": {
+        "kind": "function"
+      },
       "quiver": {
         "kind": "function"
       },
@@ -22727,6 +22898,9 @@
         "kind": "function"
       },
       "scatter3d": {
+        "kind": "function"
+      },
+      "sph2xyz": {
         "kind": "function"
       },
       "step": {
@@ -22742,6 +22916,15 @@
         "kind": "function"
       },
       "viridis": {
+        "kind": "function"
+      },
+      "xy2pol": {
+        "kind": "function"
+      },
+      "xyz2cyl": {
+        "kind": "function"
+      },
+      "xyz2sph": {
         "kind": "function"
       }
     },

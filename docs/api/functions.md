@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1467 exports).
+> `@danielsimonjr/mathts-functions` (1475 exports).
 
 ### Functions by category
 
@@ -1886,7 +1886,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (175):
+**Other exports (uncategorized)** (183):
 `centeredInterval` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
@@ -1932,6 +1932,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createLog2` (factories)
 `createMax` (factories)
 `createMean` (factories)
+`createMesh` (numeric)
 `createMin` (factories)
 `createMod` (factories)
 `createNorm` (factories)
@@ -1944,6 +1945,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createSinh` (factories)
 `createSmaller` (factories)
 `createSmallerEq` (factories)
+`createSpace` (numeric)
 `createSqrt` (factories)
 `createSquare` (factories)
 `createStd` (factories)
@@ -1956,6 +1958,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cyl2xyz` (typed)
 `den` (typed)
 `digits` (typed)
 `eigSym3` (geometry)
@@ -2035,6 +2038,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `num` (typed)
 `numeratorDenominator` (typed)
 `parallelAxis` (geometry)
+`pol2xy` (typed)
 `precision` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
@@ -2047,6 +2051,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `solveBoxLcp` (numeric)
+`sph2xyz` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -2062,6 +2067,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`xy2pol` (typed)
+`xyz2cyl` (typed)
+`xyz2sph` (typed)
 
 ### Constants & values (82)
 

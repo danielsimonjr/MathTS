@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1467** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1475** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1467 exports).
+> `@danielsimonjr/mathts-functions` (1475 exports).
 
 ### Functions by category
 
@@ -4627,7 +4627,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (175):
+**Other exports (uncategorized)** (183):
 `centeredInterval` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
@@ -4673,6 +4673,7 @@ await terminatePool();
 `createLog2` (factories)
 `createMax` (factories)
 `createMean` (factories)
+`createMesh` (numeric)
 `createMin` (factories)
 `createMod` (factories)
 `createNorm` (factories)
@@ -4685,6 +4686,7 @@ await terminatePool();
 `createSinh` (factories)
 `createSmaller` (factories)
 `createSmallerEq` (factories)
+`createSpace` (numeric)
 `createSqrt` (factories)
 `createSquare` (factories)
 `createStd` (factories)
@@ -4697,6 +4699,7 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cyl2xyz` (typed)
 `den` (typed)
 `digits` (typed)
 `eigSym3` (geometry)
@@ -4776,6 +4779,7 @@ await terminatePool();
 `num` (typed)
 `numeratorDenominator` (typed)
 `parallelAxis` (geometry)
+`pol2xy` (typed)
 `precision` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
@@ -4788,6 +4792,7 @@ await terminatePool();
 `setAccuracy` (typed)
 `setPrecision` (typed)
 `solveBoxLcp` (numeric)
+`sph2xyz` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4803,6 +4808,9 @@ await terminatePool();
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`xy2pol` (typed)
+`xyz2cyl` (typed)
+`xyz2sph` (typed)
 
 ### Constants & values (82)
 
