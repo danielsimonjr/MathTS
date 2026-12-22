@@ -95,8 +95,50 @@ export type { MvnVector, MvnCov, MvnSampleOptions } from './distributions/mvn.js
 export { tTestPower } from './inference/power-analysis.js';
 export type { TTestPowerAlternative, TTestPowerOptions } from './inference/power-analysis.js';
 
-export { gaussianProcessRegression, gpRegression } from './regression/gaussian-process.js';
-export type { GPKernel, GPOptions, GPPrediction, GPModel } from './regression/gaussian-process.js';
+export { gaussianProcessRegression, gpRegression, fitrgp } from './regression/gaussian-process.js';
+export type {
+  GPKernel,
+  GPBasisFunction,
+  GPOptions,
+  GPPrediction,
+  GPModel,
+} from './regression/gaussian-process.js';
+
+export {
+  pca,
+  cmdscale,
+  mdscale,
+  pcacov,
+  pcares,
+  ppca,
+  rotatefactors,
+  factoran,
+  nnmf,
+  plsregress,
+} from './regression/multivariate-decomposition.js';
+export type {
+  PcaOptions,
+  PcaResult,
+  CmdScaleResult,
+  MdScaleCriterion,
+  MdScaleOptions,
+  MdScaleResult,
+  PcaCovResult,
+  PcaResResult,
+  PpcaOptions,
+  PpcaResult,
+  RotateFactorsMethod,
+  RotateFactorsOptions,
+  RotateFactorsResult,
+  FactoranOptions,
+  FactoranStats,
+  FactoranResult,
+  NnmfOptions,
+  NnmfResult,
+  PlsRegressOptions,
+  PlsRegressStats,
+  PlsRegressResult,
+} from './regression/multivariate-decomposition.js';
 
 export {
   dirichletSample,

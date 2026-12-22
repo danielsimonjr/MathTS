@@ -65,14 +65,20 @@ export interface ShapiroWilkResult {
 /**
  * Result of `principalComponentAnalysis`.
  *
- * `components` holds the principal directions, `explained` holds the fraction of the total
- * variance for each component, and `scores` holds the centered data projected onto the
- * components.
+ * `components` holds the principal directions (rows), `coeff` holds them as columns (MATLAB
+ * convention), `explained` holds the fraction of total variance for each component, `scores`
+ * holds the centered data projected onto the components, `latent` holds the covariance
+ * eigenvalues, `tsquared` holds Hotelling's T² statistic per observation, and `mu` holds the
+ * estimated variable means.
  */
 export interface PCAResult {
   components: f64[][];
+  coeff: f64[][];
   explained: f64[];
   scores: f64[][];
+  latent: f64[];
+  tsquared: f64[];
+  mu: f64[];
 }
 
 // =============================================================================
