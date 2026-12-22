@@ -90,3 +90,6 @@ export {
 } from './as-packed.js';
 export { readRightHandSide, type RightHandSide } from './right-hand-side.js';
 export { implicitNumber, isTypedScalar } from './entry-rule.js';
+
+// Sparse constructors, ordering, direct/iterative sparse solvers, and matrix-free operators (#1706)
+export * from './sparse-linalg/index.js';
