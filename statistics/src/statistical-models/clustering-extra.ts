@@ -11,7 +11,12 @@ import {
  */
 import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
 import { correctEigs } from '@danielsimonjr/mathts-matrix/internal';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import {
+  getLoadedWasmModule,
+  kmeansAssignWasm,
+  notSquareError,
+  wasmPolicyAllows,
+} from '@danielsimonjr/mathts-core/internal';
 
 import { correlation, cosine, hamming } from '../spatial-clustering/distance-metrics.js';
 import { kmeansPlusPlusSeeds } from '../spatial-clustering/vq-partition.js';
@@ -248,6 +253,24 @@ export function kmeans(
   const rng = makeSpatialRng(seed);
   const numRuns = explicitInit !== null || init === 'maximin' ? 1 : replicates;
 
+  // Flatten points once when the WASM squared-Euclidean k-means assignment path is eligible.
+  let xFlat: Float64Array | null = null;
+  let cFlat: Float64Array | null = null;
+  if (
+    distance === 'sqeuclidean' &&
+    d > 0 &&
+    wasmPolicyAllows('kmeans_assign_ptr', n * k * d) &&
+    getLoadedWasmModule() !== null
+  ) {
+    xFlat = new Float64Array(n * d);
+    for (let i = 0; i < n; i++) {
+      const row = data[i];
+      const off = i * d;
+      for (let j = 0; j < d; j++) xFlat[off + j] = row[j];
+    }
+    cFlat = new Float64Array(k * d);
+  }
+
   const runOnce = (): KMeansResult => {
     let centroids: number[][];
     if (explicitInit !== null) {
@@ -271,20 +294,40 @@ export function kmeans(
       iterations = iter + 1;
       let changed = false;
       let currentInertia = 0;
-      for (let i = 0; i < n; i++) {
-        let best = 0;
-        let bestD = Infinity;
+      let wasmAssigned: { labels: Int32Array; inertia: number } | null = null;
+      if (xFlat !== null && cFlat !== null) {
         for (let c = 0; c < k; c++) {
-          const dd = kmeansPointDist(data[i], centroids[c], distance);
-          if (dd < bestD) {
-            bestD = dd;
-            best = c;
+          const crow = centroids[c];
+          const off = c * d;
+          for (let j = 0; j < d; j++) cFlat[off + j] = crow[j];
+        }
+        wasmAssigned = kmeansAssignWasm(xFlat, cFlat, n, k, d);
+      }
+      if (wasmAssigned !== null) {
+        const nextLabels = wasmAssigned.labels;
+        currentInertia = wasmAssigned.inertia;
+        for (let i = 0; i < n; i++) {
+          if (labels[i] !== nextLabels[i]) {
+            labels[i] = nextLabels[i];
+            changed = true;
           }
         }
-        currentInertia += bestD;
-        if (labels[i] !== best) {
-          labels[i] = best;
-          changed = true;
+      } else {
+        for (let i = 0; i < n; i++) {
+          let best = 0;
+          let bestD = Infinity;
+          for (let c = 0; c < k; c++) {
+            const dd = kmeansPointDist(data[i], centroids[c], distance);
+            if (dd < bestD) {
+              bestD = dd;
+              best = c;
+            }
+          }
+          currentInertia += bestD;
+          if (labels[i] !== best) {
+            labels[i] = best;
+            changed = true;
+          }
         }
       }
       for (let c = 0; c < k; c++) {

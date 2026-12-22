@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2192 exports).
+> `@danielsimonjr/mathts-functions` (2198 exports).
 
 ### Functions by category
 
@@ -2028,7 +2028,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (721):
+**Other exports (uncategorized)** (727):
 `accelfactor` (statistics)
 `acosd` (typed)
 `acotd` (typed)
@@ -2113,10 +2113,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `convn` (signal)
 `convolution_matrix` (numeric)
 `convolutionMatrix` (numeric)
+`convolveAsync` (typed)
 `cophenet` (statistics)
 `copy` (typed)
 `copyArray` (typed)
 `cordexch` (statistics)
+`correlateAsync` (typed)
 `correlation` (statistics)
 `correspond` (statistics)
 `corrmtx` (signal)
@@ -2266,6 +2268,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `fclusterdata` (statistics)
 `ff2n` (statistics)
 `fft2` (signal)
+`fft2dAsync` (typed)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
@@ -2537,6 +2540,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `OrthogonalMatrix` (numeric)
 `OrthogonalMatrixQ` (numeric)
 `parallelAxis` (geometry)
+`parallelGlobalMinimize` (typed)
+`parallelKendallTau` (typed)
+`parallelTheilSen` (typed)
 `parseEquationCsv` (scalar)
 `pcg` (numeric)
 `pdist` (statistics)

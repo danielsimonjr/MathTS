@@ -65,6 +65,7 @@ import {
 import { scaleDense } from '../../operations/common.js';
 import { detectWasmFeatures, type WasmFeatures } from './detect.js';
 import { getConfig } from '../config.js';
+import { registerMatrixWasmModuleProvider } from './spmv-wasm.js';
 
 /** The message of the `Error` that an abort of the binary gives through this backend. */
 const AS_ABORT_TEXT = 'AS WASM abort';
@@ -472,6 +473,7 @@ export class WASMBackend implements MatrixBackend {
         return;
       }
       this.wasmModule = loaded;
+      registerMatrixWasmModuleProvider(() => this.wasmModule as Record<string, unknown> | null);
     } catch (error) {
       console.warn('Failed to load AssemblyScript WASM module, falling back to JS:', error);
       this.wasmModule = null;

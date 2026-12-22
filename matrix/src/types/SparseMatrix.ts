@@ -17,6 +17,7 @@ import { DenseMatrix, registerSparseMatrixFactory } from './DenseMatrix.js';
 import { sqrtOfSumSquares } from './dense/reduction.js';
 import { SPARSE_MATRIX_BRAND, defineMatrixBrand } from './type-marker.js';
 import { jsonTagged, notSquareError, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import { csrMatvecWasm } from '../backends/wasm/spmv-wasm.js';
 import {
   checkJsonTag,
   diagonalLayout,
@@ -801,6 +802,20 @@ export class SparseMatrix extends Matrix<number> {
 
     if (isSparseMatrix(other)) {
       return this.multiplySparse(other);
+    }
+
+    // Sparse × Dense column vector (matvec): dispatch through csr_matvec_ptr when loaded & allowed
+    if (other.cols === 1) {
+      const x = new Float64Array(this.cols);
+      for (let c = 0; c < this.cols; c++) x[c] = other.get(c, 0);
+      const y = csrMatvecWasm(this._data, this._colIndices, this._rowPointers, x, this.rows);
+      if (y !== null) {
+        const entries: Array<{ row: number; col: number; value: number }> = [];
+        for (let i = 0; i < this.rows; i++) {
+          if (y[i] !== 0) entries.push({ row: i, col: 0, value: y[i] });
+        }
+        return SparseMatrix.fromCOO(this.rows, 1, entries);
+      }
     }
 
     // Sparse × Dense

@@ -1,8 +1,10 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { crossCorrelationValues } from './helpers.js';
+import { crossCorrelationValues, nextPowerOf2 } from './helpers.js';
+import { fftCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';
 import type { ConvMode } from '../../signal/correlation/conv.js';
+import { convolveGpuDispatch, type GpuConvolveOptions } from '../../gpu-kernels/convolution-gpu.js';
 
 /**
  * Output slice of a full convolution or correlation for 'full', 'same' or 'valid'.
@@ -41,6 +43,35 @@ function convolutionValues(a: number[], b: number[]): number[] {
     for (let j = 0; j < nb; j++) result[i + j] += a[i] * b[j];
   }
   return result;
+}
+
+function fftConvolutionValues(a: number[], b: number[], correlateFlag: boolean): number[] {
+  const na = a.length;
+  const nb = b.length;
+  if (na === 0 || nb === 0) return [];
+  const fullLen = na + nb - 1;
+  const fftLen = nextPowerOf2(fullLen);
+  const padA = new Float64Array(fftLen);
+  const padB = new Float64Array(fftLen);
+  for (let i = 0; i < na; i++) padA[i] = a[i];
+  if (correlateFlag) {
+    const last = nb - 1;
+    for (let i = 0; i < nb; i++) padB[i] = b[last - i];
+  } else {
+    for (let i = 0; i < nb; i++) padB[i] = b[i];
+  }
+  const specA = fftCoreFloat64(padA, undefined, false);
+  const specB = fftCoreFloat64(padB, undefined, false);
+  const prodRe = new Float64Array(fftLen);
+  const prodIm = new Float64Array(fftLen);
+  for (let i = 0; i < fftLen; i++) {
+    prodRe[i] = specA.real[i] * specB.real[i] - specA.imag[i] * specB.imag[i];
+    prodIm[i] = specA.real[i] * specB.imag[i] + specA.imag[i] * specB.real[i];
+  }
+  const inv = fftCoreFloat64(prodRe, prodIm, true);
+  const out = new Array<number>(fullLen);
+  for (let i = 0; i < fullLen; i++) out[i] = inv.real[i];
+  return out;
 }
 
 function binaryWithMode(name: string, kernel: (a: number[], b: number[]) => number[]) {
@@ -100,3 +131,120 @@ export const convolve = /* @__PURE__ */ binaryWithMode('convolve', convolutionVa
  * @returns Cross-correlation result
  */
 export const correlate = /* @__PURE__ */ binaryWithMode('correlate', crossCorrelationValues);
+
+function toSignalNumbers(
+  name: string,
+  x: readonly number[] | Float64Array | VectorMatrix
+): number[] {
+  if (matrixVector(x)) return vectorMatrixEntries(name, x) as number[];
+  if (x instanceof Float64Array) return Array.from(x);
+  return [...x];
+}
+
+async function runAsyncConvolution(
+  name: 'convolveAsync' | 'correlateAsync',
+  correlateFlag: boolean,
+  a: readonly number[] | Float64Array | VectorMatrix,
+  b: readonly number[] | Float64Array | VectorMatrix,
+  mode: ConvMode = 'full',
+  options?: GpuConvolveOptions
+): Promise<number[] | OutputMatrix> {
+  const left = matrixVector(a);
+  const right = matrixVector(b);
+  const av = toSignalNumbers(name, a);
+  const bv = toSignalNumbers(name, b);
+
+  const gpuFull = await convolveGpuDispatch(av, bv, correlateFlag, options);
+  const full = gpuFull
+    ? Array.from(gpuFull)
+    : av.length * bv.length > 4096
+      ? fftConvolutionValues(av, bv, correlateFlag)
+      : correlateFlag
+        ? crossCorrelationValues(av, bv)
+        : convolutionValues(av, bv);
+  const out = applyMode(full, av.length, bv.length, mode, name);
+  if (left) return vectorResult(a, out);
+  return right ? vectorResult(b, out) : out;
+}
+
+/**
+ * Asynchronous 1D linear convolution with opt-in WebGPU FFT acceleration for
+ * large inputs (`padded FFT length >= 1,048,576`, Wave 5.2).
+ *
+ * Synchronous {@link convolve} stays JS. When `enableGpu()` is off, inputs are
+ * below the GPU threshold, or WebGPU is unavailable, falls back transparently
+ * to exact f64 CPU execution.
+ *
+ * @param a - First real signal (`number[]`, `Float64Array`, or vector Matrix)
+ * @param b - Second real signal (`number[]`, `Float64Array`, or vector Matrix)
+ * @param mode - `'full'` (default), `'same'`, or `'valid'`
+ * @param options - Optional GPU dispatch options (`{ gpu?: boolean }`)
+ * @returns Promise of the convolved signal (preserving matrix container type)
+ */
+export async function convolveAsync(
+  a: readonly number[] | Float64Array,
+  b: readonly number[] | Float64Array,
+  mode?: ConvMode,
+  options?: GpuConvolveOptions
+): Promise<number[]>;
+export async function convolveAsync(
+  a: VectorMatrix,
+  b: readonly number[] | Float64Array | VectorMatrix,
+  mode?: ConvMode,
+  options?: GpuConvolveOptions
+): Promise<OutputMatrix>;
+export async function convolveAsync(
+  a: readonly number[] | Float64Array,
+  b: VectorMatrix,
+  mode?: ConvMode,
+  options?: GpuConvolveOptions
+): Promise<OutputMatrix>;
+export async function convolveAsync(
+  a: readonly number[] | Float64Array | VectorMatrix,
+  b: readonly number[] | Float64Array | VectorMatrix,
+  mode: ConvMode = 'full',
+  options?: GpuConvolveOptions
+): Promise<number[] | OutputMatrix> {
+  return runAsyncConvolution('convolveAsync', false, a, b, mode, options);
+}
+
+/**
+ * Asynchronous 1D cross-correlation with opt-in WebGPU FFT acceleration for
+ * large inputs (`padded FFT length >= 1,048,576`, Wave 5.2).
+ *
+ * Synchronous {@link correlate} stays JS. When `enableGpu()` is off, inputs are
+ * below the GPU threshold, or WebGPU is unavailable, falls back transparently
+ * to exact f64 CPU execution.
+ *
+ * @param a - First real signal (`number[]`, `Float64Array`, or vector Matrix)
+ * @param b - Second real signal (`number[]`, `Float64Array`, or vector Matrix)
+ * @param mode - `'full'` (default), `'same'`, or `'valid'`
+ * @param options - Optional GPU dispatch options (`{ gpu?: boolean }`)
+ * @returns Promise of the cross-correlated signal (preserving matrix container type)
+ */
+export async function correlateAsync(
+  a: readonly number[] | Float64Array,
+  b: readonly number[] | Float64Array,
+  mode?: ConvMode,
+  options?: GpuConvolveOptions
+): Promise<number[]>;
+export async function correlateAsync(
+  a: VectorMatrix,
+  b: readonly number[] | Float64Array | VectorMatrix,
+  mode?: ConvMode,
+  options?: GpuConvolveOptions
+): Promise<OutputMatrix>;
+export async function correlateAsync(
+  a: readonly number[] | Float64Array,
+  b: VectorMatrix,
+  mode?: ConvMode,
+  options?: GpuConvolveOptions
+): Promise<OutputMatrix>;
+export async function correlateAsync(
+  a: readonly number[] | Float64Array | VectorMatrix,
+  b: readonly number[] | Float64Array | VectorMatrix,
+  mode: ConvMode = 'full',
+  options?: GpuConvolveOptions
+): Promise<number[] | OutputMatrix> {
+  return runAsyncConvolution('correlateAsync', true, a, b, mode, options);
+}

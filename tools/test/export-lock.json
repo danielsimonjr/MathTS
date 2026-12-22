@@ -1491,6 +1491,9 @@
       "WASM_ELEMENTWISE_THRESHOLD": {
         "kind": "number"
       },
+      "WASM_PAIRWISE_MIN_DIM": {
+        "kind": "number"
+      },
       "WasmBand": {
         "kind": "type"
       },
@@ -1740,6 +1743,9 @@
       "endsWith": {
         "kind": "function"
       },
+      "ensureWasmScratch": {
+        "kind": "function"
+      },
       "entryRange": {
         "kind": "function"
       },
@@ -1977,6 +1983,9 @@
       "kernelSource": {
         "kind": "function"
       },
+      "kmeansAssignWasm": {
+        "kind": "function"
+      },
       "largerEqNumber": {
         "kind": "function"
       },
@@ -2098,6 +2107,12 @@
         "kind": "function"
       },
       "overrideWasmPolicy": {
+        "kind": "function"
+      },
+      "pairwiseSqDistSelfWasm": {
+        "kind": "function"
+      },
+      "pairwiseSqDistWasm": {
         "kind": "function"
       },
       "phi": {
@@ -4669,6 +4684,15 @@
         "kind": "function"
       },
       "cscToPublic": {
+        "kind": "function"
+      },
+      "csrEigenvectorCentralityWasm": {
+        "kind": "function"
+      },
+      "csrMatvecWasm": {
+        "kind": "function"
+      },
+      "csrPageRankWasm": {
         "kind": "function"
       },
       "csrToCsc": {
@@ -8100,6 +8124,9 @@
       "ParallelFFTCallable": {
         "kind": "type"
       },
+      "ParallelGlobalMinimizeOptions": {
+        "kind": "type"
+      },
       "ParameterDimensionResult": {
         "kind": "type"
       },
@@ -10314,6 +10341,9 @@
       "convolve": {
         "kind": "function"
       },
+      "convolveAsync": {
+        "kind": "function"
+      },
       "coordinateTransform": {
         "kind": "function"
       },
@@ -10336,6 +10366,9 @@
         "kind": "function"
       },
       "correlate": {
+        "kind": "function"
+      },
+      "correlateAsync": {
         "kind": "function"
       },
       "correlation": {
@@ -11278,6 +11311,9 @@
         "kind": "function"
       },
       "fft2d": {
+        "kind": "function"
+      },
+      "fft2dAsync": {
         "kind": "function"
       },
       "fftGpuDispatch": {
@@ -13491,7 +13527,13 @@
       "parallelGaussQuad": {
         "kind": "function"
       },
+      "parallelGlobalMinimize": {
+        "kind": "function"
+      },
       "parallelIFFT": {
+        "kind": "function"
+      },
+      "parallelKendallTau": {
         "kind": "function"
       },
       "parallelRomberg": {
@@ -13552,6 +13594,9 @@
         "kind": "function"
       },
       "parallelStatVariance": {
+        "kind": "function"
+      },
+      "parallelTheilSen": {
         "kind": "function"
       },
       "parallelXCorr": {
@@ -22471,6 +22516,9 @@
       "pairedZTest": {
         "kind": "function"
       },
+      "parallelKendallTau": {
+        "kind": "function"
+      },
       "parallelStatCorr": {
         "kind": "function"
       },
@@ -22526,6 +22574,9 @@
         "kind": "function"
       },
       "parallelStatVariance": {
+        "kind": "function"
+      },
+      "parallelTheilSen": {
         "kind": "function"
       },
       "paretoDist": {
@@ -26437,6 +26488,9 @@
       "pairedZTest": {
         "kind": "function"
       },
+      "parallelKendallTau": {
+        "kind": "function"
+      },
       "parallelStatCorr": {
         "kind": "function"
       },
@@ -26492,6 +26546,9 @@
         "kind": "function"
       },
       "parallelStatVariance": {
+        "kind": "function"
+      },
+      "parallelTheilSen": {
         "kind": "function"
       },
       "paretoDist": {
@@ -27134,7 +27191,13 @@
       "convolve": {
         "kind": "function"
       },
+      "convolveAsync": {
+        "kind": "function"
+      },
       "correlate": {
+        "kind": "function"
+      },
+      "correlateAsync": {
         "kind": "function"
       },
       "corrmtx": {
@@ -27177,6 +27240,9 @@
         "kind": "function"
       },
       "fft2d": {
+        "kind": "function"
+      },
+      "fft2dAsync": {
         "kind": "function"
       },
       "fftconvolve": {
@@ -28305,6 +28371,9 @@
       "chebyshevT": {
         "kind": "function"
       },
+      "chebyshev_t_ptr": {
+        "kind": "function"
+      },
       "chineseRemainder": {
         "kind": "function"
       },
@@ -28560,6 +28629,15 @@
       "cosh_f64": {
         "kind": "function"
       },
+      "csr_eigenvector_centrality_ptr": {
+        "kind": "function"
+      },
+      "csr_matvec_ptr": {
+        "kind": "function"
+      },
+      "csr_pagerank_ptr": {
+        "kind": "function"
+      },
       "cube_f64": {
         "kind": "function"
       },
@@ -28632,6 +28710,9 @@
       "integerDigits": {
         "kind": "function"
       },
+      "interpn_linear_ptr": {
+        "kind": "function"
+      },
       "isFinite_f64": {
         "kind": "function"
       },
@@ -28639,6 +28720,9 @@
         "kind": "function"
       },
       "jacobiSymbol": {
+        "kind": "function"
+      },
+      "kmeans_assign_ptr": {
         "kind": "function"
       },
       "laguerreL": {
@@ -28651,6 +28735,9 @@
         "kind": "function"
       },
       "legendre_fit_f64": {
+        "kind": "function"
+      },
+      "legendre_p_ptr": {
         "kind": "function"
       },
       "lgamma_f64": {
@@ -28846,6 +28933,12 @@
         "kind": "function"
       },
       "padeApproximant": {
+        "kind": "function"
+      },
+      "pairwise_sq_dist_ptr": {
+        "kind": "function"
+      },
+      "pairwise_sq_dist_self_ptr": {
         "kind": "function"
       },
       "partitions": {
@@ -29306,6 +29399,9 @@
       "chebyshevT": {
         "kind": "function"
       },
+      "chebyshev_t_ptr": {
+        "kind": "function"
+      },
       "chineseRemainder": {
         "kind": "function"
       },
@@ -29561,6 +29657,15 @@
       "cosh_f64": {
         "kind": "function"
       },
+      "csr_eigenvector_centrality_ptr": {
+        "kind": "function"
+      },
+      "csr_matvec_ptr": {
+        "kind": "function"
+      },
+      "csr_pagerank_ptr": {
+        "kind": "function"
+      },
       "cube_f64": {
         "kind": "function"
       },
@@ -29633,6 +29738,9 @@
       "integerDigits": {
         "kind": "function"
       },
+      "interpn_linear_ptr": {
+        "kind": "function"
+      },
       "isFinite_f64": {
         "kind": "function"
       },
@@ -29640,6 +29748,9 @@
         "kind": "function"
       },
       "jacobiSymbol": {
+        "kind": "function"
+      },
+      "kmeans_assign_ptr": {
         "kind": "function"
       },
       "laguerreL": {
@@ -29652,6 +29763,9 @@
         "kind": "function"
       },
       "legendre_fit_f64": {
+        "kind": "function"
+      },
+      "legendre_p_ptr": {
         "kind": "function"
       },
       "lgamma_f64": {
@@ -29847,6 +29961,12 @@
         "kind": "function"
       },
       "padeApproximant": {
+        "kind": "function"
+      },
+      "pairwise_sq_dist_ptr": {
+        "kind": "function"
+      },
+      "pairwise_sq_dist_self_ptr": {
         "kind": "function"
       },
       "partitions": {

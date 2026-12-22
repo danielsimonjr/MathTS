@@ -72,6 +72,18 @@
     "symbol": "legendre_fit_f64"
   },
   {
+    "id": "chebyshev_t_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/special/special-tails-1-2.test.ts",
+    "symbol": "chebyshev_t_ptr"
+  },
+  {
+    "id": "legendre_p_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/special/special-tails-1-2.test.ts",
+    "symbol": "legendre_p_ptr"
+  },
+  {
     "id": "lgamma_f64",
     "tier": "wasm",
     "test": "functions/tests/wasm/special-as-wasm.test.ts",
@@ -82,6 +94,42 @@
     "tier": "wasm",
     "test": "functions/tests/wasm/sort-as-wasm.test.ts",
     "symbol": "sort_f64"
+  },
+  {
+    "id": "kmeans_assign_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/wave3/wave3-kernels.test.ts",
+    "symbol": "kmeans_assign_ptr"
+  },
+  {
+    "id": "pairwise_sq_dist_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/wave3/wave3-kernels.test.ts",
+    "symbol": "pairwise_sq_dist_ptr"
+  },
+  {
+    "id": "csr_matvec_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/wave3/wave3-kernels.test.ts",
+    "symbol": "csr_matvec_ptr"
+  },
+  {
+    "id": "csr_pagerank_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/wave3/wave3-kernels.test.ts",
+    "symbol": "csr_pagerank_ptr"
+  },
+  {
+    "id": "csr_eigenvector_centrality_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/wave3/wave3-kernels.test.ts",
+    "symbol": "csr_eigenvector_centrality_ptr"
+  },
+  {
+    "id": "interpn_linear_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/wave3/wave3-kernels.test.ts",
+    "symbol": "interpn_linear_ptr"
   },
   {
     "id": "multiply",

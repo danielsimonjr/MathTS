@@ -25,17 +25,33 @@ describe('wasm-policy in core/platform', () => {
       'array_sec_ptr',
       'array_sin_ptr',
       'cheb_fit_f64',
+      'chebyshev_t_ptr',
+      'csr_eigenvector_centrality_ptr',
+      'csr_matvec_ptr',
+      'csr_pagerank_ptr',
       'fused_chain',
+      'interpn_linear_ptr',
+      'kmeans_assign_ptr',
       'legendre_fit_f64',
+      'legendre_p_ptr',
       'lgamma_f64',
+      'pairwise_sq_dist_ptr',
       'poly_fit_f64',
       'sort_f64',
     ]);
+    expect(policy.chebyshev_t_ptr).toEqual({ min: 1024 });
+    expect(policy.legendre_p_ptr).toEqual({ min: 1024 });
     expect(policy.array_sin_ptr).toEqual({ min: 16384, max: 65536 });
     expect(policy.array_log1p_ptr).toEqual({ min: 1024, max: 16384 });
     expect(policy.array_sec_ptr).toEqual({ min: 16384, max: 1048576 });
     expect(policy.lgamma_f64).toEqual({ min: 131072 });
     expect(policy.sort_f64).toEqual({ min: 1048576 });
+    expect(policy.kmeans_assign_ptr).toEqual({ min: 262144 });
+    expect(policy.pairwise_sq_dist_ptr).toEqual({ min: 4194304 });
+    expect(policy.csr_matvec_ptr).toEqual({ min: 10000 });
+    expect(policy.csr_pagerank_ptr).toEqual({ min: 32768 });
+    expect(policy.csr_eigenvector_centrality_ptr).toEqual({ min: 32768 });
+    expect(policy.interpn_linear_ptr).toEqual({ min: 131072 });
   });
 
   it('enforces half-open [min, max) bounds and rejects unlisted kernels', () => {
