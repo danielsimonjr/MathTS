@@ -14,12 +14,23 @@ import { defineConfig } from 'tsdown';
  * Package Build Details section of CLAUDE.md): `fixedExtension: false`, `dts: false`
  * and the `outputOptions.comments` setting. Keep them in sync with `package.json`.
  */
+const vendorWorkerpoolNodePlugin = {
+  name: 'mathts-vendor-workerpool-node',
+  resolveId(source: string) {
+    if (source === '../../vendored-workerpool/cjs/index.js') {
+      return { id: '../vendored-workerpool/cjs/index.js', external: true };
+    }
+    return null;
+  },
+};
+
 export default defineConfig({
   entry: { index: 'src/index.ts', worker: 'src/workerpool/worker.ts' },
   format: 'esm',
   fixedExtension: false,
   dts: false,
   sourcemap: true,
+  plugins: [vendorWorkerpoolNodePlugin],
   outputOptions: {
     comments: {
       legal: true,

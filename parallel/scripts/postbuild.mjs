@@ -21,6 +21,7 @@ if (!existsSync(path.join(dist, 'index.d.ts'))) {
 
 const forbidden = [
   [/from\s+['"]workerpool['"]|import\(['"]workerpool['"]\)/, "imports 'workerpool'"],
+  [/vendored-workerpool/, "references 'vendored-workerpool'"],
   [/reference\s+path=/, 'has a triple-slash path reference'],
   [/(?<![\w.])Transferable\b/, "names the DOM 'Transferable'"],
 ];

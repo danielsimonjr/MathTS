@@ -18,8 +18,8 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1638400,
-    "functions/dist/subpath-evaluate.js": 1146880,
+    "functions/dist/index.js": 1671168,
+    "functions/dist/subpath-evaluate.js": 1163264,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 573440,
     "functions/dist/matrix/kron-arrays.js": 768,
@@ -58,8 +58,8 @@
     "statistics/dist/analysis.js": 335872,
     "signal/dist/index.js": 768,
     "signal/package.json": 2304,
-    "parallel/dist/index.js": 112640,
-    "parallel/dist/worker.js": 27136,
+    "parallel/dist/index.js": 116736,
+    "parallel/dist/worker.js": 32256,
     "parallel/package.json": 2816,
     "workbook/dist/index.js": 51200,
     "workbook/package.json": 2304,
@@ -230,7 +230,7 @@
     },
     "parallel/dist/index.js": {
       "export": "ComputePool",
-      "treeShake": true
+      "treeShake": false
     },
     "workbook/dist/index.js": {
       "export": "Session",
@@ -270,13 +270,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1769472
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1769472
     },
     {
       "label": "functions barrel evaluate",
@@ -294,7 +294,7 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2883584
+      "maxBytes": 2818048
     },
     {
       "label": "compat create(all) browser",

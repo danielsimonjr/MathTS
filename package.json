@@ -153,16 +153,12 @@
     "physics"
   ],
   "dependencies": {
-    "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
-    "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
+    "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"
   },
   "overrides": {
     "shell-quote": "^1.11.0",
     "source-map-js": "^1.2.2",
     "semver": "7.8.6",
     "vite": "8.3.8"
-  },
-  "patchedDependencies": {
-    "@danielsimonjr/workerpool@10.2.2": "patches/@danielsimonjr%2Fworkerpool@10.2.2.patch"
   }
 }

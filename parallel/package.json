@@ -25,6 +25,7 @@
   },
   "files": [
     "dist",
+    "vendored-workerpool",
     "README.md",
     "LICENSE"
   ],
@@ -53,8 +54,7 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.32.0",
-    "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
+    "@danielsimonjr/mathts-core": "^0.32.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

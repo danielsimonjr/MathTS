@@ -1,0 +1,8 @@
+Vendored from @danielsimonjr/workerpool@10.2.2 (Apache License 2.0).
+Tarball integrity (sha512):
+  sha512-2ku3pC7MzMWuAbLuS5AxUE3Dh2P75gf891Hi4RPoSkGtgo6ta7XlhOra19wtCea1ci6vcBx7MiMCt6oc9V2gBQ==
+Files vendored:
+  - cjs/ (Node workerpool src/js runtime modules)
+  - browser-bundle.js (prebuilt dist/workerpool.js browser bundle inlined by tsdown.browser.config.ts)
+  - LICENSE (Apache-2.0)
+Upstream project: https://github.com/josdejong/workerpool (forked at @danielsimonjr/workerpool)
