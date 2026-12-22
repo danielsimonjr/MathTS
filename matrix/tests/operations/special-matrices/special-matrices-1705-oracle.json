@@ -1,0 +1,1631 @@
+{
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "invpascal": [
+    {
+      "n": 1,
+      "kind": "symmetric",
+      "expected": [[1.0]]
+    },
+    {
+      "n": 1,
+      "kind": "lower",
+      "expected": [[1.0]]
+    },
+    {
+      "n": 1,
+      "kind": "upper",
+      "expected": [[1.0]]
+    },
+    {
+      "n": 2,
+      "kind": "symmetric",
+      "expected": [
+        [2.0, -1.0],
+        [-1.0, 1.0]
+      ]
+    },
+    {
+      "n": 2,
+      "kind": "lower",
+      "expected": [
+        [1.0, 0.0],
+        [-1.0, 1.0]
+      ]
+    },
+    {
+      "n": 2,
+      "kind": "upper",
+      "expected": [
+        [1.0, -1.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "n": 4,
+      "kind": "symmetric",
+      "expected": [
+        [4.0, -6.0, 4.0, -1.0],
+        [-6.0, 14.0, -11.0, 3.0],
+        [4.0, -11.0, 10.0, -3.0],
+        [-1.0, 3.0, -3.0, 1.0]
+      ]
+    },
+    {
+      "n": 4,
+      "kind": "lower",
+      "expected": [
+        [1.0, 0.0, 0.0, 0.0],
+        [-1.0, 1.0, 0.0, 0.0],
+        [1.0, -2.0, 1.0, 0.0],
+        [-1.0, 3.0, -3.0, 1.0]
+      ]
+    },
+    {
+      "n": 4,
+      "kind": "upper",
+      "expected": [
+        [1.0, -1.0, 1.0, -1.0],
+        [0.0, 1.0, -2.0, 3.0],
+        [0.0, 0.0, 1.0, -3.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "n": 5,
+      "kind": "symmetric",
+      "expected": [
+        [5.0, -10.0, 10.0, -5.0, 1.0],
+        [-10.0, 30.0, -35.0, 19.0, -4.0],
+        [10.0, -35.0, 46.0, -27.0, 6.0],
+        [-5.0, 19.0, -27.0, 17.0, -4.0],
+        [1.0, -4.0, 6.0, -4.0, 1.0]
+      ]
+    },
+    {
+      "n": 5,
+      "kind": "lower",
+      "expected": [
+        [1.0, 0.0, 0.0, 0.0, 0.0],
+        [-1.0, 1.0, 0.0, 0.0, 0.0],
+        [1.0, -2.0, 1.0, 0.0, 0.0],
+        [-1.0, 3.0, -3.0, 1.0, 0.0],
+        [1.0, -4.0, 6.0, -4.0, 1.0]
+      ]
+    },
+    {
+      "n": 5,
+      "kind": "upper",
+      "expected": [
+        [1.0, -1.0, 1.0, -1.0, 1.0],
+        [0.0, 1.0, -2.0, 3.0, -4.0],
+        [0.0, 0.0, 1.0, -3.0, 6.0],
+        [0.0, 0.0, 0.0, 1.0, -4.0],
+        [0.0, 0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "n": 7,
+      "kind": "symmetric",
+      "expected": [
+        [7.0, -21.0, 35.0, -35.0, 21.0, -7.0, 1.0],
+        [-21.0, 91.0, -175.0, 189.0, -119.0, 41.0, -6.0],
+        [35.0, -175.0, 371.0, -427.0, 281.0, -100.0, 15.0],
+        [-35.0, 189.0, -427.0, 517.0, -354.0, 130.0, -20.0],
+        [21.0, -119.0, 281.0, -354.0, 251.0, -95.0, 15.0],
+        [-7.0, 41.0, -100.0, 130.0, -95.0, 37.0, -6.0],
+        [1.0, -6.0, 15.0, -20.0, 15.0, -6.0, 1.0]
+      ]
+    },
+    {
+      "n": 7,
+      "kind": "lower",
+      "expected": [
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [-1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, -2.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+        [-1.0, 3.0, -3.0, 1.0, 0.0, 0.0, 0.0],
+        [1.0, -4.0, 6.0, -4.0, 1.0, 0.0, 0.0],
+        [-1.0, 5.0, -10.0, 10.0, -5.0, 1.0, 0.0],
+        [1.0, -6.0, 15.0, -20.0, 15.0, -6.0, 1.0]
+      ]
+    },
+    {
+      "n": 7,
+      "kind": "upper",
+      "expected": [
+        [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0],
+        [0.0, 1.0, -2.0, 3.0, -4.0, 5.0, -6.0],
+        [0.0, 0.0, 1.0, -3.0, 6.0, -10.0, 15.0],
+        [0.0, 0.0, 0.0, 1.0, -4.0, 10.0, -20.0],
+        [0.0, 0.0, 0.0, 0.0, 1.0, -5.0, 15.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -6.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "fiedler_companion": [
+    {
+      "coeffs": [2.0],
+      "expected": [],
+      "roots": []
+    },
+    {
+      "coeffs": [2.0, 6.0],
+      "expected": [[-3.0]],
+      "roots": [
+        {
+          "re": -3.0,
+          "im": 0.0
+        }
+      ]
+    },
+    {
+      "coeffs": [1.0, -3.0, 2.0],
+      "expected": [
+        [3.0, -2.0],
+        [1.0, 0.0]
+      ],
+      "roots": [
+        {
+          "re": 1.0,
+          "im": 0.0
+        },
+        {
+          "re": 2.0,
+          "im": 0.0
+        }
+      ]
+    },
+    {
+      "coeffs": [2.0, -4.0, 6.0, -8.0],
+      "expected": [
+        [2.0, -3.0, 1.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 4.0, 0.0]
+      ],
+      "roots": [
+        {
+          "re": 0.17468540428030543,
+          "im": -1.5468688872313967
+        },
+        {
+          "re": 0.17468540428030543,
+          "im": 1.5468688872313967
+        },
+        {
+          "re": 1.6506291914393885,
+          "im": 0.0
+        }
+      ]
+    },
+    {
+      "coeffs": [1.0, 2.0, 3.0, 4.0, 5.0],
+      "expected": [
+        [-2.0, -3.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, -4.0, 0.0, -5.0],
+        [0.0, 1.0, 0.0, 0.0]
+      ],
+      "roots": [
+        {
+          "re": -1.2878154795576484,
+          "im": -0.8578967583284913
+        },
+        {
+          "re": -1.2878154795576484,
+          "im": 0.8578967583284913
+        },
+        {
+          "re": 0.2878154795576478,
+          "im": -1.416093080171908
+        },
+        {
+          "re": 0.2878154795576478,
+          "im": 1.416093080171908
+        }
+      ]
+    },
+    {
+      "coeffs": [1.0, -1.0, 2.0, -2.0, 3.0, -3.0],
+      "expected": [
+        [1.0, -2.0, 1.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0],
+        [0.0, 2.0, 0.0, -3.0, 1.0],
+        [0.0, 1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 3.0, 0.0]
+      ],
+      "roots": [
+        {
+          "re": -0.6050003337060563,
+          "im": -1.1687708944803674
+        },
+        {
+          "re": -0.6050003337060563,
+          "im": 1.1687708944803674
+        },
+        {
+          "re": 0.6050003337060551,
+          "im": -1.1687708944803672
+        },
+        {
+          "re": 0.6050003337060551,
+          "im": 1.1687708944803672
+        },
+        {
+          "re": 0.9999999999999997,
+          "im": 0.0
+        }
+      ]
+    },
+    {
+      "coeffs": [1.0, 0.5, -1.5, 2.25, -0.75, 1.0, -2.0],
+      "expected": [
+        [-0.5, 1.5, 1.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.0, -2.25, 0.0, 0.75, 1.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, -1.0, 0.0, 2.0],
+        [0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+      ],
+      "roots": [
+        {
+          "re": -2.0133300200186017,
+          "im": 0.0
+        },
+        {
+          "re": -0.41061949996950015,
+          "im": -0.7706525479112347
+        },
+        {
+          "re": -0.41061949996950015,
+          "im": 0.7706525479112347
+        },
+        {
+          "re": 0.6996018873705405,
+          "im": -0.9504466216990195
+        },
+        {
+          "re": 0.6996018873705405,
+          "im": 0.9504466216990195
+        },
+        {
+          "re": 0.9353652452165232,
+          "im": 0.0
+        }
+      ]
+    }
+  ],
+  "fiedler_companion_complex": {
+    "coeffs": [
+      {
+        "re": 1.0,
+        "im": 1.0
+      },
+      {
+        "re": 2.0,
+        "im": -3.0
+      },
+      {
+        "re": -1.0,
+        "im": 4.0
+      },
+      {
+        "re": 5.0,
+        "im": 0.0
+      }
+    ],
+    "expected": [
+      [
+        {
+          "re": 0.5,
+          "im": 2.5
+        },
+        {
+          "re": -1.5,
+          "im": -2.5
+        },
+        {
+          "re": 1.0,
+          "im": 0.0
+        }
+      ],
+      [
+        {
+          "re": 1.0,
+          "im": 0.0
+        },
+        {
+          "re": 0.0,
+          "im": 0.0
+        },
+        {
+          "re": 0.0,
+          "im": 0.0
+        }
+      ],
+      [
+        {
+          "re": 0.0,
+          "im": 0.0
+        },
+        {
+          "re": -2.5,
+          "im": 2.5
+        },
+        {
+          "re": 0.0,
+          "im": 0.0
+        }
+      ]
+    ]
+  },
+  "convolution_matrix": [
+    {
+      "a": [1.0, 2.0, 3.0],
+      "n": 5,
+      "mode": "full",
+      "expected": [
+        [1.0, 0.0, 0.0, 0.0, 0.0],
+        [2.0, 1.0, 0.0, 0.0, 0.0],
+        [3.0, 2.0, 1.0, 0.0, 0.0],
+        [0.0, 3.0, 2.0, 1.0, 0.0],
+        [0.0, 0.0, 3.0, 2.0, 1.0],
+        [0.0, 0.0, 0.0, 3.0, 2.0],
+        [0.0, 0.0, 0.0, 0.0, 3.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0],
+      "n": 5,
+      "mode": "same",
+      "expected": [
+        [2.0, 1.0, 0.0, 0.0, 0.0],
+        [3.0, 2.0, 1.0, 0.0, 0.0],
+        [0.0, 3.0, 2.0, 1.0, 0.0],
+        [0.0, 0.0, 3.0, 2.0, 1.0],
+        [0.0, 0.0, 0.0, 3.0, 2.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0],
+      "n": 5,
+      "mode": "valid",
+      "expected": [
+        [3.0, 2.0, 1.0, 0.0, 0.0],
+        [0.0, 3.0, 2.0, 1.0, 0.0],
+        [0.0, 0.0, 3.0, 2.0, 1.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0, 4.0],
+      "n": 5,
+      "mode": "full",
+      "expected": [
+        [1.0, 0.0, 0.0, 0.0, 0.0],
+        [2.0, 1.0, 0.0, 0.0, 0.0],
+        [3.0, 2.0, 1.0, 0.0, 0.0],
+        [4.0, 3.0, 2.0, 1.0, 0.0],
+        [0.0, 4.0, 3.0, 2.0, 1.0],
+        [0.0, 0.0, 4.0, 3.0, 2.0],
+        [0.0, 0.0, 0.0, 4.0, 3.0],
+        [0.0, 0.0, 0.0, 0.0, 4.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0, 4.0],
+      "n": 5,
+      "mode": "same",
+      "expected": [
+        [2.0, 1.0, 0.0, 0.0, 0.0],
+        [3.0, 2.0, 1.0, 0.0, 0.0],
+        [4.0, 3.0, 2.0, 1.0, 0.0],
+        [0.0, 4.0, 3.0, 2.0, 1.0],
+        [0.0, 0.0, 4.0, 3.0, 2.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0, 4.0],
+      "n": 5,
+      "mode": "valid",
+      "expected": [
+        [4.0, 3.0, 2.0, 1.0, 0.0],
+        [0.0, 4.0, 3.0, 2.0, 1.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0, 4.0],
+      "n": 2,
+      "mode": "full",
+      "expected": [
+        [1.0, 0.0],
+        [2.0, 1.0],
+        [3.0, 2.0],
+        [4.0, 3.0],
+        [0.0, 4.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0, 4.0],
+      "n": 2,
+      "mode": "same",
+      "expected": [
+        [1.0, 0.0],
+        [2.0, 1.0],
+        [3.0, 2.0],
+        [4.0, 3.0]
+      ]
+    },
+    {
+      "a": [1.0, 2.0, 3.0, 4.0],
+      "n": 2,
+      "mode": "valid",
+      "expected": [
+        [2.0, 1.0],
+        [3.0, 2.0],
+        [4.0, 3.0]
+      ]
+    },
+    {
+      "a": [0.5, -1.5, 2.0, 0.25, -0.5],
+      "n": 4,
+      "mode": "full",
+      "expected": [
+        [0.5, 0.0, 0.0, 0.0],
+        [-1.5, 0.5, 0.0, 0.0],
+        [2.0, -1.5, 0.5, 0.0],
+        [0.25, 2.0, -1.5, 0.5],
+        [-0.5, 0.25, 2.0, -1.5],
+        [0.0, -0.5, 0.25, 2.0],
+        [0.0, 0.0, -0.5, 0.25],
+        [0.0, 0.0, 0.0, -0.5]
+      ]
+    },
+    {
+      "a": [0.5, -1.5, 2.0, 0.25, -0.5],
+      "n": 4,
+      "mode": "same",
+      "expected": [
+        [-1.5, 0.5, 0.0, 0.0],
+        [2.0, -1.5, 0.5, 0.0],
+        [0.25, 2.0, -1.5, 0.5],
+        [-0.5, 0.25, 2.0, -1.5],
+        [0.0, -0.5, 0.25, 2.0]
+      ]
+    },
+    {
+      "a": [0.5, -1.5, 2.0, 0.25, -0.5],
+      "n": 4,
+      "mode": "valid",
+      "expected": [
+        [0.25, 2.0, -1.5, 0.5],
+        [-0.5, 0.25, 2.0, -1.5]
+      ]
+    }
+  ],
+  "convolution_matrix_complex": {
+    "a": [
+      {
+        "re": 1.0,
+        "im": 2.0
+      },
+      {
+        "re": 3.0,
+        "im": -1.0
+      },
+      {
+        "re": 0.0,
+        "im": 4.0
+      }
+    ],
+    "n": 3,
+    "mode": "same",
+    "expected": [
+      [
+        {
+          "re": 3.0,
+          "im": -1.0
+        },
+        {
+          "re": 1.0,
+          "im": 2.0
+        },
+        {
+          "re": 0.0,
+          "im": 0.0
+        }
+      ],
+      [
+        {
+          "re": 0.0,
+          "im": 4.0
+        },
+        {
+          "re": 3.0,
+          "im": -1.0
+        },
+        {
+          "re": 1.0,
+          "im": 2.0
+        }
+      ],
+      [
+        {
+          "re": 0.0,
+          "im": 0.0
+        },
+        {
+          "re": 0.0,
+          "im": 4.0
+        },
+        {
+          "re": 3.0,
+          "im": -1.0
+        }
+      ]
+    ]
+  },
+  "toeplitz": {
+    "real1": [
+      [1.0, 2.0, 3.0, 4.0],
+      [2.0, 1.0, 2.0, 3.0],
+      [3.0, 2.0, 1.0, 2.0],
+      [4.0, 3.0, 2.0, 1.0]
+    ],
+    "real2Rect": [
+      [1.0, 4.0, 5.0, 6.0],
+      [2.0, 1.0, 4.0, 5.0],
+      [3.0, 2.0, 1.0, 4.0]
+    ],
+    "complex1Herm": [
+      [
+        {
+          "re": 1.0,
+          "im": 2.0
+        },
+        {
+          "re": 3.0,
+          "im": -4.0
+        },
+        {
+          "re": 5.0,
+          "im": 6.0
+        }
+      ],
+      [
+        {
+          "re": 3.0,
+          "im": 4.0
+        },
+        {
+          "re": 1.0,
+          "im": 2.0
+        },
+        {
+          "re": 3.0,
+          "im": -4.0
+        }
+      ],
+      [
+        {
+          "re": 5.0,
+          "im": -6.0
+        },
+        {
+          "re": 3.0,
+          "im": 4.0
+        },
+        {
+          "re": 1.0,
+          "im": 2.0
+        }
+      ]
+    ],
+    "complex2Rect": [
+      [
+        {
+          "re": 1.0,
+          "im": 2.0
+        },
+        {
+          "re": 7.0,
+          "im": -6.0
+        },
+        {
+          "re": 5.0,
+          "im": 1.0
+        }
+      ],
+      [
+        {
+          "re": 3.0,
+          "im": 4.0
+        },
+        {
+          "re": 1.0,
+          "im": 2.0
+        },
+        {
+          "re": 7.0,
+          "im": -6.0
+        }
+      ]
+    ]
+  },
+  "magic": {
+    "0": [],
+    "1": [[1]],
+    "2": [
+      [1, 3],
+      [4, 2]
+    ],
+    "3": [
+      [8, 1, 6],
+      [3, 5, 7],
+      [4, 9, 2]
+    ],
+    "4": [
+      [16, 2, 3, 13],
+      [5, 11, 10, 8],
+      [9, 7, 6, 12],
+      [4, 14, 15, 1]
+    ],
+    "5": [
+      [17, 24, 1, 8, 15],
+      [23, 5, 7, 14, 16],
+      [4, 6, 13, 20, 22],
+      [10, 12, 19, 21, 3],
+      [11, 18, 25, 2, 9]
+    ],
+    "6": [
+      [35, 1, 6, 26, 19, 24],
+      [3, 32, 7, 21, 23, 25],
+      [31, 9, 2, 22, 27, 20],
+      [8, 28, 33, 17, 10, 15],
+      [30, 5, 34, 12, 14, 16],
+      [4, 36, 29, 13, 18, 11]
+    ],
+    "7": [
+      [30, 39, 48, 1, 10, 19, 28],
+      [38, 47, 7, 9, 18, 27, 29],
+      [46, 6, 8, 17, 26, 35, 37],
+      [5, 14, 16, 25, 34, 36, 45],
+      [13, 15, 24, 33, 42, 44, 4],
+      [21, 23, 32, 41, 43, 3, 12],
+      [22, 31, 40, 49, 2, 11, 20]
+    ],
+    "8": [
+      [64, 2, 3, 61, 60, 6, 7, 57],
+      [9, 55, 54, 12, 13, 51, 50, 16],
+      [17, 47, 46, 20, 21, 43, 42, 24],
+      [40, 26, 27, 37, 36, 30, 31, 33],
+      [32, 34, 35, 29, 28, 38, 39, 25],
+      [41, 23, 22, 44, 45, 19, 18, 48],
+      [49, 15, 14, 52, 53, 11, 10, 56],
+      [8, 58, 59, 5, 4, 62, 63, 1]
+    ],
+    "10": [
+      [92, 99, 1, 8, 15, 67, 74, 51, 58, 40],
+      [98, 80, 7, 14, 16, 73, 55, 57, 64, 41],
+      [4, 81, 88, 20, 22, 54, 56, 63, 70, 47],
+      [85, 87, 19, 21, 3, 60, 62, 69, 71, 28],
+      [86, 93, 25, 2, 9, 61, 68, 75, 52, 34],
+      [17, 24, 76, 83, 90, 42, 49, 26, 33, 65],
+      [23, 5, 82, 89, 91, 48, 30, 32, 39, 66],
+      [79, 6, 13, 95, 97, 29, 31, 38, 45, 72],
+      [10, 12, 94, 96, 78, 35, 37, 44, 46, 53],
+      [11, 18, 100, 77, 84, 36, 43, 50, 27, 59]
+    ]
+  },
+  "rosser": {
+    "matrix": [
+      [611.0, 196.0, -192.0, 407.0, -8.0, -52.0, -49.0, 29.0],
+      [196.0, 899.0, 113.0, -192.0, -71.0, -43.0, -8.0, -44.0],
+      [-192.0, 113.0, 899.0, 196.0, 61.0, 49.0, 8.0, 52.0],
+      [407.0, -192.0, 196.0, 611.0, 8.0, 44.0, 59.0, -23.0],
+      [-8.0, -71.0, 61.0, 8.0, 411.0, -599.0, 208.0, 208.0],
+      [-52.0, -43.0, 49.0, 44.0, -599.0, 411.0, 208.0, 208.0],
+      [-49.0, -8.0, 8.0, 59.0, 208.0, 208.0, 99.0, -911.0],
+      [29.0, -44.0, 52.0, -23.0, 208.0, 208.0, -911.0, 99.0]
+    ],
+    "eigs": [
+      -1020.0490184299967, 6.467089340242302e-14, 0.09804864072185823, 999.9999999999995, 1000.0,
+      1019.9019513592785, 1020.0000000000003, 1020.049018429997
+    ]
+  },
+  "wilkinson": {
+    "1": {
+      "matrix": [[0.0]],
+      "eigs": [0.0]
+    },
+    "2": {
+      "matrix": [
+        [0.5, 1.0],
+        [1.0, 0.5]
+      ],
+      "eigs": [-0.5, 1.5]
+    },
+    "3": {
+      "matrix": [
+        [1.0, 1.0, 0.0],
+        [1.0, 0.0, 1.0],
+        [0.0, 1.0, 1.0]
+      ],
+      "eigs": [-1.0000000000000009, 0.9999999999999999, 2.0]
+    },
+    "4": {
+      "matrix": [
+        [1.5, 1.0, 0.0, 0.0],
+        [1.0, 0.5, 1.0, 0.0],
+        [0.0, 1.0, 0.5, 1.0],
+        [0.0, 0.0, 1.0, 1.5]
+      ],
+      "eigs": [-0.9142135623730946, 0.4999999999999998, 1.9142135623730951, 2.5]
+    },
+    "5": {
+      "matrix": [
+        [2.0, 1.0, 0.0, 0.0, 0.0],
+        [1.0, 1.0, 1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0, 2.0]
+      ],
+      "eigs": [
+        -1.1149075414767562, 0.3819660112501049, 1.2541016883650526, 2.618033988749895,
+        2.8608058531117035
+      ]
+    },
+    "7": {
+      "matrix": [
+        [3.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0]
+      ],
+      "eigs": [
+        -1.1248854197645741, 0.2679491924311232, 0.9999999999999999, 2.0, 2.363328237932683,
+        3.7320508075688776, 3.7615571818318907
+      ]
+    },
+    "21": {
+      "matrix": null,
+      "eigs": [
+        -1.1254415221199854, 0.25380581709667793, 0.9475343675292924, 1.7893213526950835,
+        2.130209219362506, 2.961058884185726, 3.0430992925788236, 3.9960482013836254,
+        4.0043540234408574, 4.999782477742903, 5.000244425001915, 6.000217522257097,
+        6.000234031584166, 7.003951798616375, 7.003952209528674, 8.038941115814275,
+        8.038941122829023, 9.210678647304919, 9.210678647361332, 10.746194182903322,
+        10.746194182903393
+      ]
+    }
+  },
+  "gallery": {
+    "hilb5": [
+      [1.0, 0.5, 0.3333333333333333, 0.25, 0.2],
+      [0.5, 0.3333333333333333, 0.25, 0.2, 0.16666666666666666],
+      [0.3333333333333333, 0.25, 0.2, 0.16666666666666666, 0.14285714285714285],
+      [0.25, 0.2, 0.16666666666666666, 0.14285714285714285, 0.125],
+      [0.2, 0.16666666666666666, 0.14285714285714285, 0.125, 0.1111111111111111]
+    ],
+    "fiedler": [
+      [0.0, 3.0, 8.0, 1.0],
+      [3.0, 0.0, 5.0, 2.0],
+      [8.0, 5.0, 0.0, 7.0],
+      [1.0, 2.0, 7.0, 0.0]
+    ],
+    "compan": [
+      [2.0, -3.0, 4.0],
+      [1.0, 0.0, 0.0],
+      [0.0, 1.0, 0.0]
+    ],
+    "chebvand_4_5": [
+      [1.0, 1.0, 1.0, 1.0, 1.0],
+      [0.0, 0.25, 0.5, 0.75, 1.0],
+      [-1.0, -0.875, -0.5, 0.125, 1.0],
+      [0.0, -0.6875, -1.0, -0.5625, 1.0]
+    ],
+    "chow_6_2_1_eigs": [1.0, 1.0, 1.0, 2.17157287525381, 5.000000000000001, 7.82842712474619],
+    "clement_6_eigs": [-5.0, -3.0, -1.0, 1.0, 3.0, 5.0],
+    "dramadah_6_1_det": 1.0,
+    "dramadah_6_2_det": 1.0,
+    "dramadah_6_3_det": 8.0,
+    "redheff_dets": {
+      "4": -1,
+      "6": -1,
+      "8": -2
+    },
+    "riemann_dets": {
+      "4": -4,
+      "5": 96
+    },
+    "gallery3_eigs": [1.0, 2.0, 3.0],
+    "gallery5_det": 0.0
+  },
+  "image_kernels": {
+    "gaussianBessel_3_1p5": [
+      [
+        0.0012105516018805784, 0.003549094254892155, 0.007520052499466631, 0.01023358536552916,
+        0.007520052499466631, 0.003549094254892155, 0.0012105516018805784
+      ],
+      [
+        0.003549094254892155, 0.010405231805517955, 0.022047284131368517, 0.030002817700067748,
+        0.022047284131368517, 0.010405231805517955, 0.003549094254892155
+      ],
+      [
+        0.007520052499466631, 0.022047284131368517, 0.04671522428856622, 0.06357192794342738,
+        0.04671522428856622, 0.022047284131368517, 0.007520052499466631
+      ],
+      [
+        0.01023358536552916, 0.030002817700067748, 0.06357192794342738, 0.08651119809422542,
+        0.06357192794342738, 0.030002817700067748, 0.01023358536552916
+      ],
+      [
+        0.007520052499466631, 0.022047284131368517, 0.04671522428856622, 0.06357192794342738,
+        0.04671522428856622, 0.022047284131368517, 0.007520052499466631
+      ],
+      [
+        0.003549094254892155, 0.010405231805517955, 0.022047284131368517, 0.030002817700067748,
+        0.022047284131368517, 0.010405231805517955, 0.003549094254892155
+      ],
+      [
+        0.0012105516018805784, 0.003549094254892155, 0.007520052499466631, 0.01023358536552916,
+        0.007520052499466631, 0.003549094254892155, 0.0012105516018805784
+      ]
+    ],
+    "gaussianSampled_2_1p2_d10": [
+      [
+        0.010183824610603453, 0.028860310315178554, 0.04084112453039839, 0.028860310315178554,
+        0.010183824610603453
+      ],
+      [
+        0.014430155157589277, 0.04089414062675251, 0.05787057282687747, 0.04089414062675251,
+        0.014430155157589277
+      ],
+      [0.0, 0.0, 0.0, 0.0, 0.0],
+      [
+        -0.014430155157589277, -0.04089414062675251, -0.05787057282687747, -0.04089414062675251,
+        -0.014430155157589277
+      ],
+      [
+        -0.010183824610603453, -0.028860310315178554, -0.04084112453039839, -0.028860310315178554,
+        -0.010183824610603453
+      ]
+    ],
+    "shenCastan_2_1p5": [
+      [
+        0.005308703452704564, 0.013628411249600915, 0.034986620526642004, 0.013628411249600915,
+        0.005308703452704564
+      ],
+      [
+        0.013628411249600915, 0.034986620526642004, 0.08981704422157734, 0.034986620526642004,
+        0.013628411249600915
+      ],
+      [
+        0.034986620526642004, 0.08981704422157734, 0.23057675509292913, 0.08981704422157734,
+        0.034986620526642004
+      ],
+      [
+        0.013628411249600915, 0.034986620526642004, 0.08981704422157734, 0.034986620526642004,
+        0.013628411249600915
+      ],
+      [
+        0.005308703452704564, 0.013628411249600915, 0.034986620526642004, 0.013628411249600915,
+        0.005308703452704564
+      ]
+    ],
+    "gabor_2_1_0p7_m0p4_0p3": [
+      [
+        0.0028364100323208063, 0.010177150677509376, 0.009951096619415845, 0.0009412440524934187,
+        -0.0009598521371622457
+      ],
+      [
+        0.012255830908628055, 0.05963429543618014, 0.0905590221228609, 0.041547613737577746,
+        0.004821608336703011
+      ],
+      [
+        0.009951096619415841, 0.07519953728338685, 0.15486274050016688, 0.09782913922361718,
+        0.019252609209795487
+      ],
+      [
+        -0.0030231987596641757, 0.010135870814156409, 0.05312270174150091, 0.04921830789352515,
+        0.013040971591923032
+      ],
+      [
+        -0.002378608808867886, -0.006717588230466332, -0.0028266203149730934, 0.0035593955592790527,
+        0.0018455704040021398
+      ]
+    ]
+  },
+  "mathematica_builders": {
+    "polarInput": [
+      [3.0, 1.0, -2.0],
+      [0.5, 4.0, 1.0],
+      [-1.0, 2.0, 5.0]
+    ],
+    "polarOrthogonal": [
+      [0.9831983754046677, 0.11522396455687431, -0.1415782207594724],
+      [-0.13126582539899265, 0.9852556834861398, -0.10972930894059768],
+      [0.1268473006569042, 0.1264700602911857, 0.9838267561750902]
+    ]
+  },
+  "predicates": [
+    {
+      "label": "identity3",
+      "isComplex": false,
+      "matrix": [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": true,
+      "lowerTriangular": true,
+      "upperTriangular": true,
+      "orthogonal": true,
+      "normal": true,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "symPD",
+      "isComplex": false,
+      "matrix": [
+        [4, 1, 0],
+        [1, 3, -1],
+        [0, -1, 2]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "symPSD",
+      "isComplex": false,
+      "matrix": [
+        [1, 1],
+        [1, 1]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "symND",
+      "isComplex": false,
+      "matrix": [
+        [-4, 1],
+        [1, -3]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": false,
+      "negativeDefinite": true,
+      "negativeSemidefinite": true,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "symNSD",
+      "isComplex": false,
+      "matrix": [
+        [-1, -1],
+        [-1, -1]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": false,
+      "negativeDefinite": false,
+      "negativeSemidefinite": true,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "zero2",
+      "isComplex": false,
+      "matrix": [
+        [0, 0],
+        [0, 0]
+      ],
+      "symmetric": true,
+      "antisymmetric": true,
+      "hermitian": true,
+      "antihermitian": true,
+      "diagonal": true,
+      "lowerTriangular": true,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": true,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "indef2",
+      "isComplex": false,
+      "matrix": [
+        [1, 0],
+        [0, -1]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": true,
+      "lowerTriangular": true,
+      "upperTriangular": true,
+      "orthogonal": true,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": false,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": true,
+      "diagonalizable": true
+    },
+    {
+      "label": "disk1",
+      "isComplex": false,
+      "matrix": [
+        [1, 1, 1],
+        [1, 1, 1],
+        [1, 1, 1]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "disk2",
+      "isComplex": false,
+      "matrix": [
+        [0, 1, 1, 1, 0],
+        [1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 0]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": false,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": true,
+      "diagonalizable": true
+    },
+    {
+      "label": "skewReal",
+      "isComplex": false,
+      "matrix": [
+        [0, 2, -1],
+        [-2, 0, 3],
+        [1, -3, 0]
+      ],
+      "symmetric": false,
+      "antisymmetric": true,
+      "hermitian": false,
+      "antihermitian": true,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": true,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "nonsymRealPD",
+      "isComplex": false,
+      "matrix": [
+        [2, 1],
+        [0, 2]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": false
+    },
+    {
+      "label": "nonsymSkewPertPD",
+      "isComplex": false,
+      "matrix": [
+        [1, 10],
+        [-10, 1]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "lowerTri",
+      "isComplex": false,
+      "matrix": [
+        [2, 0, 0],
+        [3, 4, 0],
+        [5, 6, 7]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": true,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "upperTri",
+      "isComplex": false,
+      "matrix": [
+        [2, 3, 5],
+        [0, 4, 6],
+        [0, 0, 7]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "defectiveJordan2",
+      "isComplex": false,
+      "matrix": [
+        [2, 1],
+        [0, 2]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": false
+    },
+    {
+      "label": "defectiveJordan3",
+      "isComplex": false,
+      "matrix": [
+        [3, 1, 0],
+        [0, 3, 1],
+        [0, 0, 3]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": false
+    },
+    {
+      "label": "diagNonNormal",
+      "isComplex": false,
+      "matrix": [
+        [1, 2],
+        [0, 3]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "rotation90",
+      "isComplex": false,
+      "matrix": [
+        [0, -1],
+        [1, 0]
+      ],
+      "symmetric": false,
+      "antisymmetric": true,
+      "hermitian": false,
+      "antihermitian": true,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": true,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": true,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "hermPD",
+      "isComplex": true,
+      "matrix": [
+        [
+          {
+            "re": 3,
+            "im": 0
+          },
+          {
+            "re": 1,
+            "im": 1
+          }
+        ],
+        [
+          {
+            "re": 1,
+            "im": -1
+          },
+          {
+            "re": 2,
+            "im": 0
+          }
+        ]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": true,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "antiherm",
+      "isComplex": true,
+      "matrix": [
+        [
+          {
+            "re": 0,
+            "im": 2
+          },
+          {
+            "re": 1,
+            "im": 3
+          }
+        ],
+        [
+          {
+            "re": -1,
+            "im": 3
+          },
+          {
+            "re": 0,
+            "im": -1
+          }
+        ]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": true,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": true,
+      "positiveDefinite": false,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": true,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "complexSymNotHerm",
+      "isComplex": true,
+      "matrix": [
+        [
+          {
+            "re": 1,
+            "im": 1
+          },
+          {
+            "re": 2,
+            "im": 3
+          }
+        ],
+        [
+          {
+            "re": 2,
+            "im": 3
+          },
+          {
+            "re": 4,
+            "im": 0
+          }
+        ]
+      ],
+      "symmetric": true,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": false,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": false,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "complexDefective",
+      "isComplex": true,
+      "matrix": [
+        [
+          {
+            "re": 1,
+            "im": 1
+          },
+          {
+            "re": 1,
+            "im": 0
+          }
+        ],
+        [
+          {
+            "re": 0,
+            "im": 0
+          },
+          {
+            "re": 1,
+            "im": 1
+          }
+        ]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": false
+    },
+    {
+      "label": "complexDiagNonNormal",
+      "isComplex": true,
+      "matrix": [
+        [
+          {
+            "re": 1,
+            "im": 1
+          },
+          {
+            "re": 1,
+            "im": 0
+          }
+        ],
+        [
+          {
+            "re": 0,
+            "im": 0
+          },
+          {
+            "re": 2,
+            "im": 1
+          }
+        ]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": true
+    },
+    {
+      "label": "nonHermComplexPD",
+      "isComplex": true,
+      "matrix": [
+        [
+          {
+            "re": 2,
+            "im": 0
+          },
+          {
+            "re": 0,
+            "im": 1
+          }
+        ],
+        [
+          {
+            "re": 0,
+            "im": 0
+          },
+          {
+            "re": 2,
+            "im": 0
+          }
+        ]
+      ],
+      "symmetric": false,
+      "antisymmetric": false,
+      "hermitian": false,
+      "antihermitian": false,
+      "diagonal": false,
+      "lowerTriangular": false,
+      "upperTriangular": true,
+      "orthogonal": false,
+      "normal": false,
+      "positiveDefinite": true,
+      "positiveSemidefinite": true,
+      "negativeDefinite": false,
+      "negativeSemidefinite": false,
+      "indefinite": false,
+      "diagonalizable": false
+    }
+  ]
+}
