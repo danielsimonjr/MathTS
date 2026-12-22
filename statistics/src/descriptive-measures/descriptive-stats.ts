@@ -14,7 +14,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  *   - `kurtosis` returns excess kurtosis (SciPy `fisher=true`) by default.
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
-import { unaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
+import { optionalVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
 import { rankdata } from './moments.js';
 import {
   hasNaN,
@@ -142,16 +142,33 @@ export function sem(x: Vec | VectorMatrix): number {
 }
 
 /**
- * Z-scores: `(xᵢ − mean) / std`, using population std (SciPy `zscore` default,
- * `ddof=0`). Returns an array the same length as the input.
+ * Z-scores: `(xᵢ − mean) / std`, using population std (`ddof = 0`, SciPy `zscore` default)
+ * or sample std when `{ ddof: 1 }` is passed (matching Mathematica `Standardize` / `scipy.stats.zscore(..., ddof=1)`).
+ * Returns an array the same length as the input.
  */
-export const zscore = /* @__PURE__ */ unaryVectorTransform('zscore', zscoreValue);
+export const zscore = /* @__PURE__ */ optionalVectorTransform<{ ddof?: number }>(
+  'zscore',
+  'Object',
+  zscoreValue
+);
 
-function zscoreValue(x: Vec): number[] {
+function zscoreValue(x: Vec, opts?: { ddof?: number }): number[] {
   const a = numberVector('zscore', x);
   if (a.length === 0) return []; // empty in → empty out (graceful)
+  const ddof = opts?.ddof ?? 0;
+  if (typeof ddof !== 'number' || !Number.isInteger(ddof) || ddof < 0) {
+    throw new RangeError(`zscore: ddof must be a non-negative integer, got ${String(ddof)}`);
+  }
+  if (a.length <= ddof) {
+    throw new RangeError(`zscore: needs more than ddof (${ddof}) values, got ${a.length}`);
+  }
   const m = mean(a);
-  const s = stdPop(a);
+  const s =
+    ddof === 0
+      ? stdPop(a)
+      : ddof === 1
+        ? stdSample(a)
+        : Math.sqrt(a.reduce((acc, v) => acc + (v - m) * (v - m), 0) / (a.length - ddof));
   if (s === 0) throw new Error('zscore: standard deviation is zero (constant input)');
   return a.map((v) => (v - m) / s);
 }

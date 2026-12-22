@@ -11,6 +11,7 @@
  */
 import { fftExactFloat64 } from './transforms/fft-core-f64.js';
 import { checkNonNegInt, unwrapRealND } from './nd-fft-core.js';
+import { getWindow, type WindowSpec } from './windows-waveforms/windows.js';
 
 /** Result of {@link rceps}: real cepstrum `y` and minimum-phase reconstruction `ym`. */
 export interface RcepsResult {
@@ -242,4 +243,149 @@ export function cepstrumArray(x: unknown, kind: CepstrumKind = 'power'): number[
     out[k] = inv.real[k] * inv.real[k] + inv.imag[k] * inv.imag[k];
   }
   return out;
+}
+
+/**
+ * Real cepstrum of a 1-D vector (or column-wise on a 2-D matrix), matching PTC Mathcad
+ * `cepstrum(v)`: `Re(IFFT(log(|FFT(v)|)))`.
+ *
+ * Delegates directly to {@link rceps}.
+ *
+ * @param v - 1-D real vector or 2-D real matrix (column-wise)
+ * @returns Real cepstrum with matching shape
+ */
+export function cepstrum(v: readonly number[] | Float64Array): number[];
+export function cepstrum(v: readonly (readonly number[])[]): number[][];
+export function cepstrum(v: unknown): number[] | number[][] {
+  const buf = unwrapRealND('cepstrum', v);
+  if (buf.shape.length === 1) {
+    return rceps(Array.from(buf.data)).y;
+  }
+  if (buf.shape.length === 2) {
+    const [rows, cols] = buf.shape;
+    if (rows === 0 || cols === 0) return Array.from({ length: rows }, () => []);
+    const out: number[][] = Array.from({ length: rows }, () => new Array<number>(cols));
+    const col = new Array<number>(rows);
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) col[r] = buf.data[r * cols + c];
+      const res = rceps(col).y;
+      for (let r = 0; r < rows; r++) out[r][c] = res[r];
+    }
+    return out;
+  }
+  throw new RangeError(`cepstrum: expected 1-D vector or 2-D matrix (got ${buf.shape.length}-D)`);
+}
+
+/**
+ * Complex cepstrum of a 1-D vector or column-wise on a 2-D matrix, matching PTC Mathcad
+ * `ccepstrum(A)`.
+ *
+ * Preserves unwrapped phase information (delegating to {@link cceps}).
+ *
+ * @param A - 1-D real vector or 2-D real matrix (column-wise)
+ * @returns Complex cepstrum values with matching shape
+ */
+export function ccepstrum(A: readonly number[] | Float64Array): number[];
+export function ccepstrum(A: readonly (readonly number[])[]): number[][];
+export function ccepstrum(A: unknown): number[] | number[][] {
+  const buf = unwrapRealND('ccepstrum', A);
+  if (buf.shape.length === 1) {
+    return cceps(Array.from(buf.data)).xhat;
+  }
+  if (buf.shape.length === 2) {
+    const [rows, cols] = buf.shape;
+    if (rows === 0 || cols === 0) return Array.from({ length: rows }, () => []);
+    const out: number[][] = Array.from({ length: rows }, () => new Array<number>(cols));
+    const col = new Array<number>(rows);
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) col[r] = buf.data[r * cols + c];
+      const res = cceps(col).xhat;
+      for (let r = 0; r < rows; r++) out[r][c] = res[r];
+    }
+    return out;
+  }
+  throw new RangeError(`ccepstrum: expected 1-D vector or 2-D matrix (got ${buf.shape.length}-D)`);
+}
+
+/** Options for {@link cepstrogramArray}. */
+export interface CepstrogramOptions {
+  /** Frame length `n` (positive integer; default `min(256, data.length)`). */
+  frameLength?: number;
+  /** Hop offset `d` between consecutive frames (positive integer; default `max(1, floor(frameLength / 2))`). */
+  hopLength?: number;
+  /** Window specification or explicit weights of length `frameLength` (default `'hann'`). */
+  window?: WindowSpec | readonly number[];
+  /** Cepstrum variant computed per frame: `'power'` (default), `'real'`, or `'complex'`. */
+  kind?: CepstrumKind;
+}
+
+/**
+ * Short-time cepstrogram array, matching Mathematica `CepstrogramArray[data, n, d, wfun]`.
+ *
+ * Partitions `data` into overlapping frames of length `frameLength` stepped by `hopLength`,
+ * applies the analysis window `window`, and evaluates {@link cepstrumArray} on each frame.
+ *
+ * @param data - 1-D real input signal
+ * @param opts - Optional {@link CepstrogramOptions}
+ * @returns 2-D array of shape `[numFrames, frameLength]`
+ */
+export function cepstrogramArray(data: unknown, opts?: CepstrogramOptions): number[][] {
+  const buf = unwrapRealND('cepstrogramArray', data);
+  if (buf.shape.length !== 1) {
+    throw new RangeError(
+      `cepstrogramArray: expected a 1-D real vector (got ${buf.shape.length}-D)`
+    );
+  }
+  const n = buf.shape[0];
+  if (n === 0) return [];
+  if (opts !== undefined && (typeof opts !== 'object' || opts === null || Array.isArray(opts))) {
+    throw new TypeError('cepstrogramArray: opts must be a plain object');
+  }
+
+  const frameLen = opts?.frameLength ?? Math.min(256, n);
+  if (typeof frameLen !== 'number' || !Number.isInteger(frameLen) || frameLen < 1) {
+    throw new RangeError(
+      `cepstrogramArray: frameLength must be a positive integer, got ${String(frameLen)}`
+    );
+  }
+  const hop = opts?.hopLength ?? Math.max(1, Math.floor(frameLen / 2));
+  if (typeof hop !== 'number' || !Number.isInteger(hop) || hop < 1) {
+    throw new RangeError(
+      `cepstrogramArray: hopLength must be a positive integer, got ${String(hop)}`
+    );
+  }
+  const kind: CepstrumKind = opts?.kind ?? 'power';
+  if (kind !== 'power' && kind !== 'real' && kind !== 'complex') {
+    throw new RangeError(
+      `cepstrogramArray: kind must be 'power', 'real', or 'complex' (got ${String(kind)})`
+    );
+  }
+
+  let win: number[];
+  const winOpt = opts?.window;
+  if (winOpt === undefined) {
+    win = getWindow('hann', frameLen, { sym: false });
+  } else if (Array.isArray(winOpt) && (winOpt.length === 0 || typeof winOpt[0] === 'number')) {
+    if (winOpt.length !== frameLen) {
+      throw new RangeError(
+        `cepstrogramArray: window array length (${winOpt.length}) must equal frameLength (${frameLen})`
+      );
+    }
+    win = winOpt as number[];
+  } else {
+    win = getWindow(winOpt as WindowSpec, frameLen, { sym: false });
+  }
+
+  const frames: number[][] = [];
+  const lastStart = Math.max(0, n - frameLen);
+  for (let start = 0; start <= lastStart; start += hop) {
+    const frame = new Array<number>(frameLen);
+    for (let i = 0; i < frameLen; i++) {
+      const idx = start + i;
+      frame[i] = (idx < n ? buf.data[idx] : 0) * win[i];
+    }
+    frames.push(cepstrumArray(frame, kind));
+    if (start === lastStart) break;
+  }
+  return frames;
 }

@@ -2,6 +2,7 @@ import { signalVectorFunction } from '../../shared/vector-transform.js';
 import { assertAllocSize } from '../../shared/limits.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
+import { resamplePoly, type ResamplePolyOptions } from '../../signal/filters/smoothing-extra.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
@@ -11,6 +12,12 @@ type i32 = number;
 // =============================================================================
 // Resample
 // =============================================================================
+
+/** Options for {@link resample} when passing `(x, up, down, opts)`. */
+export interface ResampleOptions extends ResamplePolyOptions {
+  /** Resampling method: `'linear'` (default for 3-arg call) or `'poly'` (anti-aliased polyphase FIR). */
+  method?: 'linear' | 'poly';
+}
 
 /**
  * Fourier resample to a target length (SciPy `signal.resample` for real inputs).
@@ -89,19 +96,22 @@ function resampleLinear(x: number[], newRate: f64, oldRate: f64): number[] {
  *
  * - `resample(x, num)` — SciPy Fourier method to `num` samples (real input).
  * - `resample(x, newRate, oldRate)` — linear interpolation between sample rates.
+ * - `resample(x, up, down, { method: 'poly', ... })` — anti-aliased polyphase FIR resampling
+ *   (delegating to {@link resamplePoly}).
  *
  * @param x - Input signal
- * @param newRate - Target length (2-arg) or target sample rate (3-arg)
- * @param oldRate - Original sample rate (linear mode only)
+ * @param newRate - Target length (2-arg), target sample rate (3-arg), or upsampling factor (`method: 'poly'`)
+ * @param oldRate - Original sample rate (linear mode) or downsampling factor (`method: 'poly'`)
+ * @param opts - Optional {@link ResampleOptions}
  * @returns Resampled signal
  */
 export const resample = /* @__PURE__ */ signalVectorFunction(
   'resample',
-  ['any, number', 'any, number, number | undefined'],
+  ['any, number', 'any, number, number | undefined', 'any, number, number, Object | undefined'],
   resampleArray
 );
 
-function resampleArray(x: number[], newRate: f64, oldRate?: f64): number[] {
+function resampleArray(x: number[], newRate: f64, oldRate?: f64, opts?: ResampleOptions): number[] {
   toSamples('resample', x, 'x');
   if (oldRate === undefined) {
     if (!Number.isFinite(newRate) || !Number.isInteger(newRate) || newRate < 1) {
@@ -111,6 +121,14 @@ function resampleArray(x: number[], newRate: f64, oldRate?: f64): number[] {
     }
     assertAllocSize('resample', [newRate]);
     return resampleFftToLength(x, newRate);
+  }
+  if (opts?.method === 'poly') {
+    return resamplePoly(x, newRate, oldRate, opts);
+  }
+  if (opts?.method !== undefined && opts.method !== 'linear') {
+    throw new RangeError(
+      `resample: method must be 'linear' or 'poly', got '${String(opts.method)}'`
+    );
   }
   if (!Number.isFinite(oldRate) || oldRate <= 0 || !Number.isFinite(newRate) || newRate <= 0) {
     throw new TypeError(
