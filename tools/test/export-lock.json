@@ -5586,6 +5586,9 @@
       "AdjustedForecastResult": {
         "kind": "type"
       },
+      "AlgebraicRoot": {
+        "kind": "type"
+      },
       "AliasEntry": {
         "kind": "type"
       },
@@ -5641,6 +5644,9 @@
         "kind": "type"
       },
       "ArgumentsError": {
+        "kind": "function"
+      },
+      "ArithmeticGeometricMean": {
         "kind": "function"
       },
       "ArrayCoercionOptions": {
@@ -5714,6 +5720,9 @@
       },
       "BernoulliProcessSpec": {
         "kind": "type"
+      },
+      "BesselYZero": {
+        "kind": "function"
       },
       "BetweennessOptions": {
         "kind": "type"
@@ -5829,6 +5838,9 @@
       "CAS_BATCH_THRESHOLD": {
         "kind": "number"
       },
+      "CATALAN": {
+        "kind": "number"
+      },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
       },
@@ -5906,6 +5918,9 @@
       },
       "ChatterjeeXiOptions": {
         "kind": "type"
+      },
+      "ChebyshevU": {
+        "kind": "function"
       },
       "Chi2ContingencyOptions": {
         "kind": "type"
@@ -6192,8 +6207,14 @@
       "DAESolution": {
         "kind": "type"
       },
+      "DAi": {
+        "kind": "function"
+      },
       "DAugmentResult": {
         "kind": "type"
+      },
+      "DBi": {
+        "kind": "function"
       },
       "DCovaryResult": {
         "kind": "type"
@@ -6290,6 +6311,24 @@
       },
       "DiamondMatrix": {
         "kind": "function"
+      },
+      "DifferenceRoot": {
+        "kind": "function"
+      },
+      "DifferenceRootObject": {
+        "kind": "type"
+      },
+      "DifferenceRootSpec": {
+        "kind": "type"
+      },
+      "DifferentialRoot": {
+        "kind": "function"
+      },
+      "DifferentialRootObject": {
+        "kind": "type"
+      },
+      "DifferentialRootSpec": {
+        "kind": "type"
       },
       "DiggleGatesPointProcess": {
         "kind": "function"
@@ -6443,6 +6482,9 @@
       },
       "ElementwiseScalarLossFn": {
         "kind": "type"
+      },
+      "EllipticTheta": {
+        "kind": "function"
       },
       "EmdOptions": {
         "kind": "type"
@@ -6661,6 +6703,15 @@
         "kind": "type"
       },
       "FormulaTerm": {
+        "kind": "type"
+      },
+      "FoxH": {
+        "kind": "function"
+      },
+      "FoxHParam": {
+        "kind": "type"
+      },
+      "FoxHParamPair": {
         "kind": "type"
       },
       "FractAliasOptions": {
@@ -7092,6 +7143,9 @@
       "HolidayCalendarSpec": {
         "kind": "type"
       },
+      "HolonomicCoeff": {
+        "kind": "type"
+      },
       "HotellingResult": {
         "kind": "type"
       },
@@ -7100,6 +7154,9 @@
       },
       "HungarianResult": {
         "kind": "type"
+      },
+      "HypergeometricU": {
+        "kind": "function"
       },
       "ImmutableDenseMatrix": {
         "kind": "function"
@@ -7155,8 +7212,20 @@
       "InvPascalKind": {
         "kind": "type"
       },
+      "InverseBetaRegularized": {
+        "kind": "function"
+      },
+      "InverseEllipticNomeQ": {
+        "kind": "function"
+      },
+      "InverseGammaRegularized": {
+        "kind": "function"
+      },
       "InverseRealTrigCallable": {
         "kind": "type"
+      },
+      "InverseWeierstrassP": {
+        "kind": "function"
       },
       "IsChangeOptions": {
         "kind": "type"
@@ -7169,6 +7238,9 @@
       },
       "ItoProcessSpec": {
         "kind": "type"
+      },
+      "JacobiAmplitude": {
+        "kind": "function"
       },
       "JarqueBeraResult": {
         "kind": "type"
@@ -7620,6 +7692,12 @@
       "MedianCallable": {
         "kind": "type"
       },
+      "MeijerG": {
+        "kind": "function"
+      },
+      "MeijerGParamPair": {
+        "kind": "type"
+      },
       "MergingFunction": {
         "kind": "function"
       },
@@ -7810,6 +7888,9 @@
         "kind": "type"
       },
       "NestedConvertibleTensor": {
+        "kind": "type"
+      },
+      "NestedNumberArray": {
         "kind": "type"
       },
       "NestedValues": {
@@ -8187,6 +8268,9 @@
       "Preconditioner": {
         "kind": "type"
       },
+      "PrimeZetaP": {
+        "kind": "function"
+      },
       "ProcessEstimationOptions": {
         "kind": "type"
       },
@@ -8370,6 +8454,12 @@
       "QuickScreenOptions": {
         "kind": "type"
       },
+      "RSolve": {
+        "kind": "function"
+      },
+      "RSolveResult": {
+        "kind": "type"
+      },
       "RandStream": {
         "kind": "function"
       },
@@ -8472,6 +8562,9 @@
       "RcepsResult": {
         "kind": "type"
       },
+      "ReIm": {
+        "kind": "function"
+      },
       "RealTrigCallable": {
         "kind": "type"
       },
@@ -8558,6 +8651,9 @@
       },
       "RombergOptions": {
         "kind": "type"
+      },
+      "Root": {
+        "kind": "function"
       },
       "RootsLegendreResult": {
         "kind": "type"
@@ -8991,6 +9087,9 @@
       "StftScaling": {
         "kind": "type"
       },
+      "StieltjesGamma": {
+        "kind": "function"
+      },
       "StiffODESolverOptions": {
         "kind": "type"
       },
@@ -9234,6 +9333,9 @@
       "TukeyComparison": {
         "kind": "type"
       },
+      "Ucheb": {
+        "kind": "function"
+      },
       "UncertaintyExpression": {
         "kind": "type"
       },
@@ -9342,6 +9444,9 @@
       "Weibull": {
         "kind": "function"
       },
+      "WeierstrassP": {
+        "kind": "function"
+      },
       "WeightedTauOptions": {
         "kind": "type"
       },
@@ -9383,6 +9488,9 @@
       },
       "ZScoreOptions": {
         "kind": "type"
+      },
+      "ZetaZero": {
+        "kind": "function"
       },
       "Zpk2tfFunction": {
         "kind": "type"
@@ -9448,6 +9556,9 @@
         "kind": "function"
       },
       "adjacencyMatrix": {
+        "kind": "function"
+      },
+      "agm": {
         "kind": "function"
       },
       "airyAi": {
@@ -9666,6 +9777,15 @@
       "betainc": {
         "kind": "function"
       },
+      "betaincc": {
+        "kind": "function"
+      },
+      "betaincinv": {
+        "kind": "function"
+      },
+      "betaln": {
+        "kind": "function"
+      },
       "betweennessCentrality": {
         "kind": "function"
       },
@@ -9703,6 +9823,9 @@
         "kind": "function"
       },
       "bindScalarParameters": {
+        "kind": "function"
+      },
+      "binom": {
         "kind": "function"
       },
       "binomialDist": {
@@ -9861,6 +9984,9 @@
       "catalan": {
         "kind": "function"
       },
+      "catalanConstant": {
+        "kind": "number"
+      },
       "catmullRom": {
         "kind": "function"
       },
@@ -9934,6 +10060,9 @@
         "kind": "function"
       },
       "chebyshevT": {
+        "kind": "function"
+      },
+      "chebyshevU": {
         "kind": "function"
       },
       "chi2Contingency": {
@@ -10911,6 +11040,15 @@
       "ellip": {
         "kind": "function"
       },
+      "ellipticCE": {
+        "kind": "function"
+      },
+      "ellipticCK": {
+        "kind": "function"
+      },
+      "ellipticCPi": {
+        "kind": "function"
+      },
       "ellipticE": {
         "kind": "function"
       },
@@ -10921,6 +11059,9 @@
         "kind": "function"
       },
       "ellipticK": {
+        "kind": "function"
+      },
+      "ellipticNome": {
         "kind": "function"
       },
       "ellipticPi": {
@@ -10998,10 +11139,16 @@
       "eulerPolynomial": {
         "kind": "function"
       },
+      "eulergamma": {
+        "kind": "number"
+      },
       "eulerianNumber": {
         "kind": "function"
       },
       "evalDiffTreeArray": {
+        "kind": "function"
+      },
+      "eval_chebyu": {
         "kind": "function"
       },
       "evaluate": {
@@ -11038,6 +11185,9 @@
         "kind": "function"
       },
       "expfit": {
+        "kind": "function"
+      },
+      "expit": {
         "kind": "function"
       },
       "expm": {
@@ -11433,6 +11583,9 @@
       "gammainc": {
         "kind": "function"
       },
+      "gammaincinv": {
+        "kind": "function"
+      },
       "gammaincp": {
         "kind": "function"
       },
@@ -11647,6 +11800,9 @@
         "kind": "function"
       },
       "hazardratio": {
+        "kind": "function"
+      },
+      "heaviside": {
         "kind": "function"
       },
       "hedgesG": {
@@ -12246,19 +12402,52 @@
       "jackknife": {
         "kind": "function"
       },
+      "jacobiAM": {
+        "kind": "function"
+      },
+      "jacobiCD": {
+        "kind": "function"
+      },
       "jacobiCN": {
+        "kind": "function"
+      },
+      "jacobiCS": {
+        "kind": "function"
+      },
+      "jacobiDC": {
         "kind": "function"
       },
       "jacobiDN": {
         "kind": "function"
       },
+      "jacobiDS": {
+        "kind": "function"
+      },
+      "jacobiNC": {
+        "kind": "function"
+      },
+      "jacobiND": {
+        "kind": "function"
+      },
+      "jacobiNS": {
+        "kind": "function"
+      },
       "jacobiP": {
+        "kind": "function"
+      },
+      "jacobiSC": {
+        "kind": "function"
+      },
+      "jacobiSD": {
         "kind": "function"
       },
       "jacobiSN": {
         "kind": "function"
       },
       "jacobiSymbol": {
+        "kind": "function"
+      },
+      "jacobiZeta": {
         "kind": "function"
       },
       "jacobian": {
@@ -12342,6 +12531,9 @@
       "kron": {
         "kind": "function"
       },
+      "kroneckerDelta": {
+        "kind": "function"
+      },
       "kroneckerSymbol": {
         "kind": "function"
       },
@@ -12349,6 +12541,9 @@
         "kind": "function"
       },
       "kuiperTest": {
+        "kind": "function"
+      },
+      "kummerU": {
         "kind": "function"
       },
       "kurtosis": {
@@ -12459,6 +12654,9 @@
       "leveneTest": {
         "kind": "function"
       },
+      "leviCivita": {
+        "kind": "function"
+      },
       "lfilter": {
         "kind": "function"
       },
@@ -12543,10 +12741,22 @@
       "logIntegral": {
         "kind": "function"
       },
+      "logNdtr": {
+        "kind": "function"
+      },
       "logNormalDist": {
         "kind": "function"
       },
       "logRankTest": {
+        "kind": "function"
+      },
+      "logSoftmax": {
+        "kind": "function"
+      },
+      "log_ndtr": {
+        "kind": "function"
+      },
+      "log_softmax": {
         "kind": "function"
       },
       "logdet": {
@@ -12565,6 +12775,9 @@
         "kind": "function"
       },
       "logisticRegression": {
+        "kind": "function"
+      },
+      "logit": {
         "kind": "function"
       },
       "logitDistLoss": {
@@ -12832,6 +13045,9 @@
         "kind": "function"
       },
       "medianSelect": {
+        "kind": "function"
+      },
+      "meijerG": {
         "kind": "function"
       },
       "mertens": {
@@ -14127,6 +14343,9 @@
       "sign": {
         "kind": "function"
       },
+      "signIm": {
+        "kind": "function"
+      },
       "signTest": {
         "kind": "function"
       },
@@ -14373,6 +14592,9 @@
       "speedOfLight": {
         "kind": "object"
       },
+      "spence": {
+        "kind": "function"
+      },
       "spfun": {
         "kind": "function"
       },
@@ -14476,6 +14698,9 @@
         "kind": "function"
       },
       "ss2tf": {
+        "kind": "function"
+      },
+      "ssinint": {
         "kind": "function"
       },
       "standardizeMissing": {
@@ -15054,6 +15279,12 @@
       "whiten": {
         "kind": "function"
       },
+      "whittakerM": {
+        "kind": "function"
+      },
+      "whittakerW": {
+        "kind": "function"
+      },
       "wienDisplacement": {
         "kind": "object"
       },
@@ -15084,7 +15315,13 @@
       "wishartSample": {
         "kind": "function"
       },
+      "wofz": {
+        "kind": "function"
+      },
       "workerKernel": {
+        "kind": "function"
+      },
+      "wrightOmega": {
         "kind": "function"
       },
       "wvd": {
@@ -15094,6 +15331,12 @@
         "kind": "function"
       },
       "xgcd": {
+        "kind": "function"
+      },
+      "xlog1py": {
+        "kind": "function"
+      },
+      "xlogy": {
         "kind": "function"
       },
       "xor": {

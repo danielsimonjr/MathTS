@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **2122** exports
+**Coverage**: the [export index](#complete-export-index) below lists **2192** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2122 exports).
+> `@danielsimonjr/mathts-functions` (2192 exports).
 
 ### Functions by category
 
@@ -4769,7 +4769,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (654):
+**Other exports (uncategorized)** (721):
 `accelfactor` (statistics)
 `acosd` (typed)
 `acotd` (typed)
@@ -4777,11 +4777,13 @@ await terminatePool();
 `addReplicates` (statistics)
 `addruns` (statistics)
 `AdjustTimeSeriesForecast` (statistics)
+`agm` (special)
 `AntihermitianMatrixQ` (numeric)
 `AntisymmetricMatrixQ` (numeric)
 `arange` (typed)
 `ARCHProcess` (statistics)
 `ARIMAProcess` (statistics)
+`ArithmeticGeometricMean` (special)
 `ARMAProcess` (statistics)
 `ARProcess` (statistics)
 `array` (typed)
@@ -4796,9 +4798,14 @@ await terminatePool();
 `average` (statistics)
 `bbdesign` (statistics)
 `BernoulliProcess` (statistics)
+`BesselYZero` (special)
+`betaincc` (typed)
+`betaincinv` (typed)
+`betaln` (typed)
 `bicg` (numeric)
 `bicgstabl` (numeric)
 `bindScalarParameters` (scalar)
+`binom` (typed)
 `BinomialPointProcess` (statistics)
 `BinomialProcess` (statistics)
 `bitrevorder` (signal)
@@ -4827,6 +4834,8 @@ await terminatePool();
 `centroidLinkage` (statistics)
 `cepstrumArray` (signal)
 `cgs` (numeric)
+`chebyshevU` (typed)
+`ChebyshevU` (typed)
 `chop` (typed)
 `clusterdata` (statistics)
 `codataUncertainty` (support)
@@ -4931,8 +4940,10 @@ await terminatePool();
 `cscd` (typed)
 `cutTree` (statistics)
 `cyl2xyz` (typed)
+`DAi` (typed)
 `Databin` (statistics)
 `daugment` (statistics)
+`DBi` (typed)
 `dcovary` (statistics)
 `dctn` (signal)
 `defaultRng` (statistics)
@@ -4946,6 +4957,8 @@ await terminatePool();
 `diags` (numeric)
 `DiamondMatrix` (numeric)
 `dice` (statistics)
+`DifferenceRoot` (special)
+`DifferentialRoot` (special)
 `DiggleGatesPointProcess` (statistics)
 `DiggleGrattonPointProcess` (statistics)
 `digitrevorder` (signal)
@@ -4964,6 +4977,11 @@ await terminatePool();
 `effectsgraph` (statistics)
 `eigsSparse` (numeric)
 `eigSym3` (geometry)
+`ellipticCE` (typed)
+`ellipticCK` (typed)
+`ellipticCPi` (typed)
+`ellipticNome` (typed)
+`EllipticTheta` (special)
 `emd` (signal)
 `empty` (typed)
 `emptyLike` (typed)
@@ -4973,10 +4991,12 @@ await terminatePool();
 `EstimatedPointProcess` (statistics)
 `EstimatedProcess` (statistics)
 `etree` (numeric)
+`eval_chebyu` (typed)
 `evalDiffTreeArray` (scalar)
 `EventSeriesAccumulate` (statistics)
 `EventSeriesLookup` (statistics)
 `EventSeriesQ` (statistics)
+`expit` (typed)
 `expmMultiply` (numeric)
 `extendOperators` (scalar)
 `extractExtraMappings` (scalar)
@@ -5005,6 +5025,7 @@ await terminatePool();
 `floorDivide` (typed)
 `foldover` (statistics)
 `fourierParameters` (signal)
+`FoxH` (special)
 `fracfact` (statistics)
 `fracfactgen` (statistics)
 `fractalias` (statistics)
@@ -5034,6 +5055,7 @@ await terminatePool();
 `GaborMatrix` (numeric)
 `gagerr` (statistics)
 `gallery` (numeric)
+`gammaincinv` (typed)
 `GARCHProcess` (statistics)
 `GaussianMatrix` (numeric)
 `gcrotmk` (numeric)
@@ -5044,6 +5066,7 @@ await terminatePool();
 `HardcorePointProcess` (statistics)
 `haversineFn` (typed)
 `hazardratio` (statistics)
+`heaviside` (typed)
 `HermitianMatrix` (numeric)
 `HermitianMatrixQ` (numeric)
 `hfft` (signal)
@@ -5058,6 +5081,7 @@ await terminatePool();
 `hmmviterbi` (statistics)
 `hnswSearcher` (statistics)
 `HolidayCalendar` (statistics)
+`HypergeometricU` (special)
 `icceps` (signal)
 `icpt` (signal)
 `idctn` (signal)
@@ -5080,8 +5104,12 @@ await terminatePool();
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
+`InverseBetaRegularized` (special)
+`InverseEllipticNomeQ` (typed)
+`InverseGammaRegularized` (special)
 `inverseGudermannian` (typed)
 `inverseHaversine` (typed)
+`InverseWeierstrassP` (special)
 `invpascal` (numeric)
 `irfft2` (signal)
 `irfftn` (signal)
@@ -5148,12 +5176,27 @@ await terminatePool();
 `isValidY` (statistics)
 `ItoProcess` (statistics)
 `jaccard` (statistics)
+`jacobiAM` (special)
+`JacobiAmplitude` (special)
+`jacobiCD` (special)
+`jacobiCS` (special)
+`jacobiDC` (special)
+`jacobiDS` (special)
+`jacobiNC` (special)
+`jacobiND` (special)
+`jacobiNS` (special)
+`jacobiSC` (special)
+`jacobiSD` (special)
+`jacobiZeta` (special)
 `JordanMatrix` (numeric)
 `KalmanFilter` (statistics)
 `kmeans2` (statistics)
 `kmedoids` (statistics)
+`kroneckerDelta` (special)
+`kummerU` (special)
 `leaders` (statistics)
 `leavesList` (statistics)
+`leviCivita` (special)
 `lgmres` (numeric)
 `lhsdesign` (statistics)
 `lhsnorm` (statistics)
@@ -5161,8 +5204,13 @@ await terminatePool();
 `linkage` (statistics)
 `linspace` (typed)
 `lobpcg` (numeric)
+`log_ndtr` (typed)
+`log_softmax` (typed)
+`logit` (typed)
+`logNdtr` (typed)
 `LogNormal` (statistics)
 `logpts` (typed)
+`logSoftmax` (typed)
 `logspace` (typed)
 `LowerTriangularMatrix` (numeric)
 `LowerTriangularMatrixQ` (numeric)
@@ -5190,6 +5238,8 @@ await terminatePool();
 `maxRstat` (statistics)
 `meanfailtime` (statistics)
 `medianLinkage` (statistics)
+`meijerG` (special)
+`MeijerG` (special)
 `MergingFunction` (statistics)
 `meshgrid` (typed)
 `MinimumTimeIncrement` (statistics)
@@ -5249,6 +5299,7 @@ await terminatePool();
 `PowerSpectralDensity` (statistics)
 `precision` (typed)
 `prevFastLen` (signal)
+`PrimeZetaP` (special)
 `ProcessParameterAssumptions` (statistics)
 `ProcessParameterQ` (statistics)
 `pspectrum` (signal)
@@ -5283,6 +5334,7 @@ await terminatePool();
 `realValuedNumberQ` (typed)
 `ReflectionMatrix` (numeric)
 `RegularlySampledQ` (statistics)
+`ReIm` (typed)
 `RenameColumns` (statistics)
 `RenewalProcess` (statistics)
 `repelem` (typed)
@@ -5293,9 +5345,11 @@ await terminatePool();
 `rfft2` (signal)
 `rfftn` (signal)
 `rogerstanimoto` (statistics)
+`Root` (special)
 `rosser` (numeric)
 `rotateTensor` (geometry)
 `rowexch` (statistics)
+`RSolve` (cas)
 `russellrao` (statistics)
 `SARIMAProcess` (statistics)
 `SARMAProcess` (statistics)
@@ -5307,6 +5361,7 @@ await terminatePool();
 `seuclidean` (statistics)
 `ShearingMatrix` (numeric)
 `ShenCastanMatrix` (numeric)
+`signIm` (typed)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `single` (statistics)
@@ -5329,6 +5384,7 @@ await terminatePool();
 `spaugment` (numeric)
 `spbandwidth` (numeric)
 `spdiags` (numeric)
+`spence` (typed)
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
@@ -5345,7 +5401,9 @@ await terminatePool();
 `sqeuclidean` (statistics)
 `squareform` (statistics)
 `SquareMatrixQ` (numeric)
+`ssinint` (typed)
 `stftmag2sig` (signal)
+`StieltjesGamma` (special)
 `StratonovichProcess` (statistics)
 `StraussHardcorePointProcess` (statistics)
 `StraussPointProcess` (statistics)
@@ -5387,6 +5445,7 @@ await terminatePool();
 `toTree` (statistics)
 `TransformedProcess` (statistics)
 `tri` (typed)
+`Ucheb` (typed)
 `Uniform` (statistics)
 `unmesh` (numeric)
 `UpperTriangularMatrix` (numeric)
@@ -5411,12 +5470,19 @@ await terminatePool();
 `vq` (statistics)
 `ward` (statistics)
 `Weibull` (statistics)
+`WeierstrassP` (special)
 `weighted` (statistics)
 `whiten` (statistics)
+`whittakerM` (special)
+`whittakerW` (special)
 `WienerProcess` (statistics)
 `wilkinson` (numeric)
+`wofz` (special)
+`wrightOmega` (special)
 `wvd` (signal)
 `xcorr2` (signal)
+`xlog1py` (typed)
+`xlogy` (typed)
 `xspectrogram` (signal)
 `xwvd` (signal)
 `xy2pol` (typed)
@@ -5424,8 +5490,9 @@ await terminatePool();
 `xyz2sph` (typed)
 `yule` (statistics)
 `zerosLike` (typed)
+`ZetaZero` (special)
 
-### Constants & values (84)
+### Constants & values (87)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -5434,6 +5501,8 @@ await terminatePool();
 `bohrRadius`
 `boltzmann`
 `CAS_BATCH_THRESHOLD`
+`CATALAN`
+`catalanConstant`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
 `conductanceQuantum`
@@ -5449,6 +5518,7 @@ await terminatePool();
 `electricConstant`
 `electronMass`
 `elementaryCharge`
+`eulergamma`
 `EVALUATE_SCOPE_OMIT`
 `faraday`
 `fermiCoupling`

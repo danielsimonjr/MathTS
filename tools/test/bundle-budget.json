@@ -3,25 +3,25 @@
   "files": {
     "packages/typed-function/dist/index.js": 77824,
     "packages/typed-function/package.json": 2304,
-    "core/dist/index.js": 352256,
+    "core/dist/index.js": 360448,
     "core/dist/special.js": 49152,
     "core/dist/internal.js": 352256,
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 434176,
+    "matrix/dist/index.js": 532480,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 606208,
+    "matrix/dist/internal.js": 720896,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 311296,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1769472,
-    "functions/dist/subpath-evaluate.js": 1212416,
+    "functions/dist/index.js": 2064384,
+    "functions/dist/subpath-evaluate.js": 1277952,
     "functions/dist/dot.js": 256,
-    "functions/dist/factories/internal.js": 581632,
+    "functions/dist/factories/internal.js": 589824,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
     "functions/package.json": 4096,
@@ -40,7 +40,7 @@
     "ast/package.json": 2560,
     "evaluator/dist/index.js": 256,
     "evaluator/package.json": 2304,
-    "linalg/dist/index.js": 1280,
+    "linalg/dist/index.js": 2304,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
     "arithmetic/dist/internal.js": 196608,
@@ -51,11 +51,11 @@
     "geometry/dist/index.js": 114688,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 7680,
+    "statistics/dist/index.js": 15616,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
-    "statistics/dist/native.js": 70656,
-    "statistics/dist/analysis.js": 557056,
+    "statistics/dist/native.js": 98304,
+    "statistics/dist/analysis.js": 1474560,
     "signal/dist/index.js": 1280,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 116736,
@@ -105,7 +105,7 @@
       "treeShake": true
     },
     "matrix/dist/index.js": {
-      "export": "BackendManager",
+      "export": "AntihermitianMatrixQ",
       "treeShake": true
     },
     "matrix/dist/sparse-elementwise-binary.js": {
@@ -125,7 +125,7 @@
       "treeShake": true
     },
     "functions/dist/index.js": {
-      "export": "ArgumentsError",
+      "export": "ARCHProcess",
       "treeShake": true
     },
     "functions/dist/subpath-evaluate.js": {
@@ -181,7 +181,7 @@
       "treeShake": true
     },
     "linalg/dist/index.js": {
-      "export": "BsrMatrix",
+      "export": "AntihermitianMatrixQ",
       "treeShake": true
     },
     "arithmetic/dist/index.js": {
@@ -209,7 +209,7 @@
       "treeShake": true
     },
     "statistics/dist/index.js": {
-      "export": "Halton",
+      "export": "ARCHProcess",
       "treeShake": true
     },
     "statistics/dist/internal.js": {
@@ -221,7 +221,7 @@
       "treeShake": true
     },
     "statistics/dist/analysis.js": {
-      "export": "Halton",
+      "export": "ARCHProcess",
       "treeShake": true
     },
     "signal/dist/index.js": {
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 1867776
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 1867776
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 1867776
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 3014656
+      "maxBytes": 3801088
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 3014656
+      "maxBytes": 3801088
     }
   ]
 }
