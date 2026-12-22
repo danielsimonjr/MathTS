@@ -121,3 +121,100 @@ export async function measurePair(a, b, reps, timeFn, warmup = 5) {
   }
   return { aMs: median(aMs), bMs: median(bMs) };
 }
+
+/**
+ * Planted coefficients for the `cos_quad_noisy` symbolic-regression benchmark
+ * (`y = x0^2 + 2.5071 * cos(x3) - 0.3691` plus deterministic noise; issue #1644).
+ */
+export const COS_QUAD_NOISY_COEFFICIENTS = Object.freeze({
+  cos: 2.5071,
+  offset: -0.3691,
+});
+
+function mulberry32(seed) {
+  let t = seed >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function nextStandardNormal(rand) {
+  let u1 = rand();
+  while (u1 <= 0) u1 = rand();
+  const u2 = rand();
+  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
+/**
+ * Deterministic `cos_quad_noisy` dataset: `y = x0^2 + 2.5071*cos(x3) - 0.3691`
+ * over five features `x0..x4` (three distractors `x1, x2, x4`) with optional
+ * additive Gaussian noise.
+ *
+ * @param {{ rows?: number, seed?: number, noiseStd?: number, domain?: [number, number] }} [opts]
+ * @returns {{
+ *   name: 'cos_quad_noisy',
+ *   variables: readonly ['x0', 'x1', 'x2', 'x3', 'x4'],
+ *   columns: Float64Array[],
+ *   clean: Float64Array,
+ *   observed: Float64Array,
+ *   coefficients: typeof COS_QUAD_NOISY_COEFFICIENTS,
+ *   grammar: {
+ *     variables: readonly ['x0', 'x1', 'x2', 'x3', 'x4'],
+ *     binary: readonly ['+', '-', '*', '/'],
+ *     unary: readonly ['exp', 'cos', 'sqrt'],
+ *     literals: readonly [1],
+ *     maxSize: number,
+ *   },
+ * }}
+ */
+export function cosQuadNoisyDataset(opts = {}) {
+  const rows = opts.rows ?? 100;
+  const seed = opts.seed ?? 0;
+  const noiseStd = opts.noiseStd ?? 0.1;
+  const [lo, hi] = opts.domain ?? [-3, 3];
+  if (!Number.isInteger(rows) || rows < 1) {
+    throw new RangeError(`cosQuadNoisyDataset: rows must be an integer >= 1, got ${rows}`);
+  }
+  if (!Number.isFinite(noiseStd) || noiseStd < 0) {
+    throw new RangeError(`cosQuadNoisyDataset: noiseStd must be finite >= 0, got ${noiseStd}`);
+  }
+  const variables = /** @type {const} */ (['x0', 'x1', 'x2', 'x3', 'x4']);
+  const rand = mulberry32(seed);
+  const columns = variables.map(() => {
+    const col = new Float64Array(rows);
+    for (let i = 0; i < rows; i++) {
+      col[i] = lo + (hi - lo) * rand();
+    }
+    return col;
+  });
+  const x0 = columns[0];
+  const x3 = columns[3];
+  const clean = new Float64Array(rows);
+  const observed = new Float64Array(rows);
+  for (let i = 0; i < rows; i++) {
+    const y =
+      x0[i] * x0[i] +
+      COS_QUAD_NOISY_COEFFICIENTS.cos * Math.cos(x3[i]) +
+      COS_QUAD_NOISY_COEFFICIENTS.offset;
+    clean[i] = y;
+    observed[i] = noiseStd === 0 ? y : y + noiseStd * nextStandardNormal(rand);
+  }
+  return {
+    name: 'cos_quad_noisy',
+    variables,
+    columns,
+    clean,
+    observed,
+    coefficients: COS_QUAD_NOISY_COEFFICIENTS,
+    grammar: {
+      variables,
+      binary: /** @type {const} */ (['+', '-', '*', '/']),
+      unary: /** @type {const} */ (['exp', 'cos', 'sqrt']),
+      literals: /** @type {const} */ ([1]),
+      maxSize: 20,
+    },
+  };
+}
