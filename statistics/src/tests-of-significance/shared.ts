@@ -323,3 +323,80 @@ export function _chiSquaredPValue(x: f64, df: f64): f64 {
 export function _fPValue(f: f64, d1: f64, d2: f64): f64 {
   return 1 - betaincClosedScalar((d1 * f) / (d1 * f + d2), d1 / 2, d2 / 2);
 }
+
+/**
+ * Alternative hypothesis direction shared across hypothesis tests:
+ * `'two-sided'` (default), `'less'`, or `'greater'`.
+ */
+export type TestAlternative = 'two-sided' | 'less' | 'greater';
+
+/**
+ * Validate that `opts` is either `undefined` or a plain object whose own enumerable keys
+ * are all contained in `allowed`. Rejects primitives, arrays, `null`, and unknown keys with
+ * a `TypeError` so invalid or misspelled options are never silently ignored.
+ */
+export function _assertAllowedOptionKeys(
+  fn: string,
+  opts: unknown,
+  allowed: ReadonlySet<string>
+): void {
+  if (opts === undefined) return;
+  if (
+    typeof opts !== 'object' ||
+    opts === null ||
+    Array.isArray(opts) ||
+    ArrayBuffer.isView(opts)
+  ) {
+    throw new TypeError(`${fn}: options must be a plain object`);
+  }
+  for (const key of Object.keys(opts)) {
+    if (!allowed.has(key)) {
+      throw new TypeError(
+        `${fn}: unknown option ${JSON.stringify(key)}; allowed options: ${[...allowed].join(', ')}`
+      );
+    }
+  }
+}
+
+/**
+ * Validate `alternative` option, defaulting to `'two-sided'` when `undefined`.
+ * Throws `TypeError` for non-string or unrecognized values.
+ */
+export function _assertAlternative(fn: string, alternative: unknown): TestAlternative {
+  if (alternative === undefined) return 'two-sided';
+  if (alternative === 'two-sided' || alternative === 'less' || alternative === 'greater') {
+    return alternative;
+  }
+  throw new TypeError(
+    `${fn}: alternative must be 'two-sided', 'less', or 'greater' (got ${JSON.stringify(alternative)})`
+  );
+}
+
+/**
+ * Exact normal survival/CDF p-value for a z-statistic under the given alternative,
+ * computed directly via `erfcScalar` to preserve precision in the far tails.
+ */
+export function _zPValue(z: f64, alternative: TestAlternative = 'two-sided'): f64 {
+  if (Number.isNaN(z)) return NaN;
+  if (alternative === 'less') return 0.5 * erfcScalar(-z / Math.SQRT2);
+  if (alternative === 'greater') return 0.5 * erfcScalar(z / Math.SQRT2);
+  return Math.min(1, erfcScalar(Math.abs(z) / Math.SQRT2));
+}
+
+/**
+ * Exact Student-t p-value for statistic `t` and degrees of freedom `df` under the given
+ * alternative, computed directly via the regularized incomplete beta tail.
+ */
+export function _tPValueAlt(t: f64, df: f64, alternative: TestAlternative = 'two-sided'): f64 {
+  if (Number.isNaN(t) || Number.isNaN(df) || !(df > 0)) return NaN;
+  if (!Number.isFinite(t)) {
+    if (alternative === 'two-sided') return 0;
+    if (alternative === 'greater') return t > 0 ? 0 : 1;
+    return t < 0 ? 0 : 1;
+  }
+  const twoSided = _tPValue(t, df);
+  if (alternative === 'two-sided') return twoSided;
+  const half = 0.5 * twoSided;
+  if (alternative === 'greater') return t >= 0 ? half : 1 - half;
+  return t <= 0 ? half : 1 - half;
+}

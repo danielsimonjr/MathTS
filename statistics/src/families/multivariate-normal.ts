@@ -1,6 +1,8 @@
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
-import { type f64, type MultivariateDistribution } from './types.js';
+import { type f64, type MultivariateDistribution, type SampleWithRng } from './types.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
+import { _resolveUniformRng } from './sampling.js';
+import { normalSampleRng } from '../probability-laws/gamma-sample.js';
 
 /**
  * Lower-triangular Cholesky factor L (Σ = LLᵀ) of a symmetric positive-definite
@@ -52,21 +54,51 @@ export function multivariateNormal(
   const L = _cholesky(cov);
   let logDet = 0;
   for (let i = 0; i < k; i++) logDet += 2 * Math.log(L[i][i]);
+  const drawOne = (uniform: () => number): number[] => {
+    const z = new Array<number>(k);
+    for (let i = 0; i < k; i++) z[i] = normalSampleRng(uniform);
+    const out = new Array<number>(k);
+    for (let i = 0; i < k; i++) {
+      let acc = mean[i];
+      for (let j = 0; j <= i; j++) acc += L[i][j] * z[j];
+      out[i] = acc;
+    }
+    return out;
+  };
+
+  function sampleWith(rng: SampleWithRng): number[];
+  function sampleWith(rng: SampleWithRng, n: number): number[][];
+  function sampleWith(rng: SampleWithRng, n?: number): number[] | number[][] {
+    const uniform = _resolveUniformRng(rng);
+    if (n === undefined) return drawOne(uniform);
+    if (!Number.isSafeInteger(n) || n < 0) {
+      throw new RangeError(`sampleWith: count must be a non-negative integer (got ${n})`);
+    }
+    const out: number[][] = new Array(n);
+    for (let i = 0; i < n; i++) out[i] = drawOne(uniform);
+    return out;
+  }
+
+  const logpdf = (x: number[]): f64 => {
+    if (x.length !== k) throw new Error('multivariateNormal.pdf: x must have length k');
+    // Solve L z = (x - mean); quadratic form = z^T z.
+    const z = new Array<number>(k).fill(0);
+    for (let i = 0; i < k; i++) {
+      let s = x[i] - mean[i];
+      for (let j = 0; j < i; j++) s -= L[i][j] * z[j];
+      z[i] = s / L[i][i];
+    }
+    let quad = 0;
+    for (let i = 0; i < k; i++) quad += z[i] * z[i];
+    return -0.5 * (k * Math.log(2 * Math.PI) + logDet + quad);
+  };
+
   return {
     mean,
     cov,
-    pdf: (x: number[]): f64 => {
-      if (x.length !== k) throw new Error('multivariateNormal.pdf: x must have length k');
-      // Solve L z = (x − mean); quadratic form = zᵀz.
-      const z = new Array<number>(k).fill(0);
-      for (let i = 0; i < k; i++) {
-        let s = x[i] - mean[i];
-        for (let j = 0; j < i; j++) s -= L[i][j] * z[j];
-        z[i] = s / L[i][i];
-      }
-      let quad = 0;
-      for (let i = 0; i < k; i++) quad += z[i] * z[i];
-      return Math.exp(-0.5 * (k * Math.log(2 * Math.PI) + logDet + quad));
-    },
+    pdf: (x: number[]): f64 => Math.exp(logpdf(x)),
+    logpdf,
+    entropy: (): f64 => 0.5 * (k * (1 + Math.log(2 * Math.PI)) + logDet),
+    sampleWith,
   };
 }

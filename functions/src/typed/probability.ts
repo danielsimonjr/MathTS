@@ -1,6 +1,8 @@
 export {
   bernoulli,
+  bernoulliNumbers,
   combinations,
+  type CombinationsOptions,
   combinationsWithRep,
   multinomial,
   permutations,

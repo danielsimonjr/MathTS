@@ -26,7 +26,9 @@ export {
   norm2,
   normFro,
   type SVDResult,
+  type SVDReturn,
   type SVDOptions,
+  type CondNorm,
 } from './svd/svd.js';
 
 // WASM-accelerated eigendecomposition
@@ -40,10 +42,17 @@ export { svdWasm } from './svd/svd-wasm.js';
 export { pinv as matrixPinv, type PinvOptions } from './svd/pinv.js';
 
 // QR decomposition (DenseMatrix primitive — Gram-Schmidt with re-orthogonalisation)
-export { qr, type QRResult, type QROptions } from './qr/qr.js';
+export {
+  qr,
+  type QRResult,
+  type QRRResult,
+  type QRRawResult,
+  type QRMode,
+  type QROptions,
+} from './qr/qr.js';
 
 // Linear least squares (column-pivoted Householder QR, minimum-norm for rank-deficient input)
-export { lstsq } from './svd/lstsq.js';
+export { lstsq, type LstsqOptions, type LstsqResult } from './svd/lstsq.js';
 
 // Densify a sparse matrix for the dense solvers, with one configurable size limit
 export { densifyForSolver, DEFAULT_SOLVER_MAX_ELEMENTS, type DensifyOptions } from './densify.js';
@@ -52,7 +61,13 @@ export { densifyForSolver, DEFAULT_SOLVER_MAX_ELEMENTS, type DensifyOptions } fr
 export { lu, luSolve, type LUResult } from './triangular/lu.js';
 
 // Cholesky decomposition (DenseMatrix primitive — right-looking algorithm)
-export { cholesky, type CholeskyResult } from './triangular/cholesky.js';
+export {
+  cholesky,
+  type CholeskyOptions,
+  type CholeskyModeOption,
+  type CholeskyResult,
+  type CholeskyUpperResult,
+} from './triangular/cholesky.js';
 
 // Matrix exponential (DenseMatrix primitive — Padé-13 scaling-and-squaring, Slice 5.9)
 export { matrixExpm, type ExpmOptions } from './matrix-function/expm.js';
@@ -64,7 +79,12 @@ export { matrixLogm, type LogmOptions } from './matrix-function/logm.js';
 export { matrixSqrtm, type SqrtmOptions } from './matrix-function/sqrtm.js';
 
 // Schur decomposition primitive (Slice 6.1)
-export { matrixSchur, type SchurResult, type SchurOptions } from './eigen/schur.js';
+export {
+  matrixSchur,
+  type SchurResult,
+  type ComplexSchurResult,
+  type SchurOptions,
+} from './eigen/schur.js';
 
 // Rank-revealing column-pivoted QR (DenseMatrix primitive — Businger-Golub pivoting)
 export { qrPivoted, type QRPivotedResult, type QRPivotedOptions } from './qr/qr-pivoted.js';
@@ -93,3 +113,9 @@ export { implicitNumber, isTypedScalar } from './entry-rule.js';
 
 // Sparse constructors, ordering, direct/iterative sparse solvers, and matrix-free operators (#1706)
 export * from './sparse-linalg/index.js';
+
+// Special matrix constructors, image kernels, and matrix structure predicates (#1705)
+export * from './special-matrices/index.js';
+// Linear algebra parity part 1: extended decompositions, updates, utilities & batched/page ops (#1703)
+export * from './decompositions-1703/index.js';
+export * from './batched-page/index.js';

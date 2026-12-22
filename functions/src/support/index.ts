@@ -83,6 +83,7 @@ export { frontToJson, frontToLatexTable } from './front-export.js';
 export type {
   FrontJson,
   FrontJsonNumber,
+  FrontJsonOptions,
   FrontJsonRow,
   FrontLatexTableOptions,
 } from './front-export.js';

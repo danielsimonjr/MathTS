@@ -42,6 +42,7 @@ import {
   devianceTest,
   x2fx,
 } from './regression-inference.js';
+import { LinearModelClass } from './linear-model.js';
 
 /** ANOVA table row returned by model `.anova()` methods. */
 export interface ModelAnovaRow {
@@ -638,6 +639,18 @@ function buildLinearModel(
  * const mdl = LinearModel.fit([[1], [2], [3], [4]], [3, 5, 7, 9]);
  * mdl.predict([[5]]) // [11]
  */
+function LinearModelCallable(
+  XInput: NativeMatrixInput<number[][]>,
+  yInput: ScientificVector,
+  options?: LinearModelOptions
+): LinearModelObject {
+  return buildLinearModel(XInput, yInput, options);
+}
+Object.defineProperty(LinearModelCallable, 'prototype', {
+  value: LinearModelClass.prototype,
+  writable: false,
+});
+
 export const LinearModel: ((
   XInput: NativeMatrixInput<number[][]>,
   yInput: ScientificVector,
@@ -648,7 +661,10 @@ export const LinearModel: ((
     yInput: ScientificVector,
     options?: LinearModelOptions
   ) => LinearModelObject;
-} = Object.assign(buildLinearModel, { fit: buildLinearModel });
+} = Object.assign(LinearModelCallable, { fit: buildLinearModel });
+
+/** Fitted linear model instance returned by {@link fitlm} or {@link LinearModel}. */
+export type LinearModel = LinearModelClass | LinearModelObject;
 
 // =============================================================================
 // 2. fitglm & GeneralizedLinearModel

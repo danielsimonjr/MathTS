@@ -3,10 +3,8 @@ import * as fnMod from '@danielsimonjr/mathts-functions';
 import * as mod from '../src/index.js';
 
 /**
- * Re-export of the signal typed-function domain from
- * `@danielsimonjr/mathts-functions`. Verifies that every signal symbol is
- * exported as a function and maintains strict reference identity (`===`) with
- * `@danielsimonjr/mathts-functions`.
+ * Re-export of the signal domain from `@danielsimonjr/mathts-functions`.
+ * Verifies every domain symbol is exported and reference-identical (`===`).
  */
 describe('@danielsimonjr/mathts-signal re-export surface', () => {
   it('exposes the signal operations with strict identity to mathts-functions', () => {
@@ -231,5 +229,109 @@ describe('@danielsimonjr/mathts-signal re-export surface', () => {
         functionsRecord[fn]
       );
     }
+  });
+
+  it('re-exports all 90 #1696 filtering and filter design symbols identically (===) from mathts-functions', () => {
+    const symbols1696 = [
+      'butter',
+      'convolve',
+      'correlate',
+      'filtfilt',
+      'fir1',
+      'firwin',
+      'freqz',
+      'lfilter',
+      'bandpass',
+      'bandstop',
+      'bessel',
+      'besselap',
+      'besself',
+      'BesselFilterModel',
+      'BilateralFilter',
+      'bilinear',
+      'buttap',
+      'cfirpm',
+      'cheb1ap',
+      'cheb1ord',
+      'cheb2ap',
+      'cheb2ord',
+      'cheby1',
+      'cheby2',
+      'cplxpair',
+      'designfilt',
+      'digitalFilter',
+      'ellip',
+      'ellipap',
+      'ellipord',
+      'eqtflength',
+      'fftconvolve',
+      'fftfilt',
+      'filternorm',
+      'filtic',
+      'filtord',
+      'fir2',
+      'fircls',
+      'fircls1',
+      'firls',
+      'firpm',
+      'firpmord',
+      'firtype',
+      'firwin2',
+      'freqs',
+      'freqz_sos',
+      'gaussdesign',
+      'GradientFilter',
+      'highpass',
+      'hilbert',
+      'iirdesign',
+      'iirfilter',
+      'impinvar',
+      'impz',
+      'impzlength',
+      'intfilt',
+      'isallpass',
+      'isfir',
+      'islinphase',
+      'ismaxphase',
+      'isminphase',
+      'isstable',
+      'kaiserord',
+      'LaplacianFilter',
+      'latc2tf',
+      'latcfilt',
+      'lowpass',
+      'lp2bp',
+      'lp2bs',
+      'lp2hp',
+      'lp2lp',
+      'maxflat',
+      'MeanShiftFilter',
+      'phasedelay',
+      'phasez',
+      'polyscale',
+      'polystab',
+      'rcosdesign',
+      'residuez',
+      'scaleFilterSections',
+      'sos2ss',
+      'sos2zp',
+      'sosfiltfilt',
+      'ss2sos',
+      'ss2zp',
+      'stepz',
+      'tf2latc',
+      'tf2sos',
+      'TotalVariationFilter',
+      'yulewalk',
+    ] as const;
+
+    const signalRec: Record<string, unknown> = mod;
+    const fnRec: Record<string, unknown> = fnMod;
+    expect(symbols1696.length).toBe(90);
+    for (const sym of symbols1696) {
+      expect(typeof signalRec[sym], `signal.${sym} should be a function`).toBe('function');
+      expect(signalRec[sym], `signal.${sym} === functions.${sym}`).toBe(fnRec[sym]);
+    }
+    expect(mod.DigitalFilter).toBe(fnMod.DigitalFilter);
   });
 });

@@ -113,7 +113,7 @@ export function assertNumberScalar(name: string, value: unknown): asserts value 
  * Tells if `x` can be read as a vector: an iterable object, or an array-like whose `length`
  * is a non-negative integer. `Array.from` reads a `length` of NaN or -1 as an empty vector.
  */
-function isVectorInput(x: unknown): boolean {
+function isVectorInput(x: unknown): x is ArrayLike<unknown> | Iterable<unknown> {
   if (typeof x !== 'object' || x === null) return false;
   if (Symbol.iterator in x) return true;
   const length = (x as { length?: unknown }).length;
@@ -135,7 +135,7 @@ export function hasNaN(a: ArrayLike<number>): boolean {
 }
 
 /** Recognize native and boxed matrices before reading vector entries. */
-function isVectorMatrix(input: ArrayLike<unknown> | VectorMatrix): input is VectorMatrix {
+function isVectorMatrix(input: unknown): input is VectorMatrix {
   return isNativeMatrix(input) || isMatrix(input);
 }
 
@@ -149,7 +149,7 @@ function isVectorMatrix(input: ArrayLike<unknown> | VectorMatrix): input is Vect
  * @returns A new array with the elements of `x`. The function does not change `x`.
  * @throws A `TypeError` when `x` is not a vector or an element is not a number.
  */
-export function numberVector(name: string, x: ArrayLike<unknown> | VectorMatrix): number[] {
+export function numberVector(name: string, x: unknown): number[] {
   if (isVectorMatrix(x)) x = vectorMatrixEntries(name, x);
   // `Array.from(5)` and `Array.from('')` are `[]`, so a number or an empty string would read as
   // an empty vector and give a silent wrong value (#1083).
@@ -188,7 +188,13 @@ export function vectorCoordinates(name: string, input: ScientificVector): number
 /** Read a matrix vector, preserving its entries for the numerical rule of its caller. */
 export function vectorMatrixEntries(name: string, input: VectorMatrix): unknown[] {
   const shape = collectionSize(input);
-  if (shape.length === 1) return input.toArray() as unknown[];
+  if (shape.length === 1) {
+    return isNativeDenseMatrix(input)
+      ? input.toFlatArray()
+      : isNativeMatrix(input)
+        ? (decompositionInputToNestedArray(input)[0] ?? [])
+        : (input.toArray() as unknown[]);
+  }
   if (shape.length !== 2 || (shape[0] !== 1 && shape[1] !== 1)) {
     throw new RangeError(`${name}: expected a vector, got matrix shape [${shape}]`);
   }

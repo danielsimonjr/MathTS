@@ -15,6 +15,7 @@ import { lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
 import { normalQuantile, studentTQuantile } from './cdf-quantile.js';
 import { exponentialDist } from '../api-bindings/distribution-objects.js';
 import type { Distribution, SampleNOptions } from '../families/types.js';
+import { buildDistribution } from '../families/family-core/distribution-builder.js';
 
 type NumericSequence = readonly number[] | Float64Array | VectorMatrix;
 
@@ -1031,16 +1032,6 @@ export function statsAbs(dist: Distribution): Distribution {
     ? Math.max(0, secondMoment - absMean * absMean)
     : NaN;
 
-  function sample(): number;
-  function sample(n: number): Float64Array;
-  function sample(n?: number): number | Float64Array {
-    if (n === undefined) return Math.abs(dist.sample());
-    const raw = dist.sample(n);
-    const out = new Float64Array(raw.length);
-    for (let i = 0; i < raw.length; i++) out[i] = Math.abs(raw[i]);
-    return out;
-  }
-
   const sampleN = async (n: number, opts?: SampleNOptions): Promise<Float64Array> => {
     const raw = await dist.sampleN(n, opts);
     const out = new Float64Array(raw.length);
@@ -1048,15 +1039,33 @@ export function statsAbs(dist: Distribution): Distribution {
     return out;
   };
 
-  return {
+  return buildDistribution({
+    kind: 'continuous',
+    support: [0, Number.POSITIVE_INFINITY],
     pdf,
+    logpdf: (y: number) => {
+      const p = pdf(y);
+      return p > 0 ? Math.log(p) : Number.NEGATIVE_INFINITY;
+    },
     cdf,
+    sf: (y: number) => (Number.isNaN(y) ? NaN : 1 - cdf(y)),
     quantile,
     mean: absMean,
     variance: absVariance,
-    sample,
+    skewness: NaN,
+    kurtosis: NaN,
+    mode: NaN,
+    sample: () => Math.abs(dist.sample()),
+    drawBatch: (count: number, rng: () => number) => {
+      const raw = dist.sampleWith
+        ? dist.sampleWith(rng, count)
+        : Float64Array.from({ length: count }, () => dist.quantile(rng()));
+      const out = new Float64Array(raw.length);
+      for (let i = 0; i < raw.length; i++) out[i] = Math.abs(raw[i]);
+      return out;
+    },
     sampleN,
-  };
+  });
 }
 
 /** Alias for {@link statsAbs} (`scipy.stats.abs` folded random-variable transform). */

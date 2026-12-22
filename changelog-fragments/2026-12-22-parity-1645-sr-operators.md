@@ -1,0 +1,6 @@
+### Added
+
+- **Unified scalar operator registry and smooth / safe `*_abs` symbolic regression operators (#1645):**
+  - Replaced the six duplicated scalar-operator tables across `expression/src/scalar-tree/` and `functions/src/scalar/` with one canonical registry (`expression/src/scalar-tree/scalar-operators.ts`, exported from `@danielsimonjr/mathts-expression` with lookup helpers re-exported from `@danielsimonjr/mathts-functions`) holding each operator's `name`, `arity`, `evaluate`, exact `gradient`, `tex`, SI `dimension` rule, AST `bridge` target, and default `complexity`.
+  - Added exact forward-mode derivative rules for `cube`, `erf`, `erfc`, and `gamma` (`gamma(x) * digamma(x)`) to `DUAL_UNARY_RULES` in `@danielsimonjr/mathts-core`.
+  - Added 20 unary scalar operators (`inv`, `square`, `cube`, `cbrt`, `neg`, `asin`, `acos`, `asinh`, `acosh`, `atanh`, `erf`, `erfc`, `gamma`, `log1p`, `sqrt_abs`, `log_abs`, `log2_abs`, `log10_abs`, `log1p_abs`, `acosh_abs`) and the binary operator `pow_abs(x, y) = |x|^y` across builder, enumerator, canonicalizer, evaluator, batch/gradient tape compilers, SI dimension inference/solver, mutation, bridge, and LaTeX export (`scalarToTex`), verified against a pinned SymPy 1.14.0 / SciPy 1.18.1 oracle while preserving the legacy `SCALAR_FUNCTIONS` order and seed-7 search pin bit-for-bit.

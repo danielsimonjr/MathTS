@@ -209,7 +209,7 @@ export function CountDistinctBy<T>(
 // ============================================================================
 
 /** Graph input for {@link FindKClique}: adjacency matrix or undirected edge list. */
-export type GraphInput =
+export type CliqueGraphInput =
   | readonly (readonly number[])[]
   | {
       vertices?: readonly (string | number)[];
@@ -234,7 +234,7 @@ export interface FindKCliqueOptions {
  * @returns Array of `k`-cliques (each a sorted list of vertices)
  */
 export function FindKClique(
-  graph: GraphInput,
+  graph: CliqueGraphInput,
   k: number,
   opts?: FindKCliqueOptions
 ): (string | number)[][] {

@@ -17,20 +17,20 @@ import { quaternionToRotationMatrix } from '../transforms/quaternion.js';
 import {
   type BallRegion,
   type CircleRegion,
-  type PolygonRegion,
-  type Region,
+  type PlanarPolygonRegionObject,
+  type GeometricRegionSpec,
   type SphereRegion,
   type TriangleRegion,
-  assertFiniteScalar,
+  assertRegionFiniteScalar,
   cross3,
   isPolygonRegion,
   isRegion,
   orthonormalBasis,
-  polygonSignedArea,
-  solveLinearSystem,
+  regionPolygonSignedArea,
+  solveRegionLinearSystem,
   toPoint,
   toPoints,
-  unitBallVolume,
+  regionUnitBallVolume,
   unitSphereArea,
   vecDist,
   vecDot,
@@ -122,9 +122,9 @@ function buildTriangleRegion(
  * @returns Resulting {@link TriangleRegion}
  */
 export function aasTriangle(alpha: number, beta: number, a: number): TriangleRegion {
-  assertFiniteScalar('aasTriangle', 'alpha', alpha);
-  assertFiniteScalar('aasTriangle', 'beta', beta);
-  assertFiniteScalar('aasTriangle', 'a', a);
+  assertRegionFiniteScalar('aasTriangle', 'alpha', alpha);
+  assertRegionFiniteScalar('aasTriangle', 'beta', beta);
+  assertRegionFiniteScalar('aasTriangle', 'a', a);
   if (!(alpha > 0) || !(beta > 0) || !(alpha + beta < Math.PI)) {
     throw new RangeError('aasTriangle: angles must satisfy alpha > 0, beta > 0, alpha + beta < pi');
   }
@@ -146,9 +146,9 @@ export function aasTriangle(alpha: number, beta: number, a: number): TriangleReg
  * @returns Resulting {@link TriangleRegion}
  */
 export function asaTriangle(alpha: number, c: number, beta: number): TriangleRegion {
-  assertFiniteScalar('asaTriangle', 'alpha', alpha);
-  assertFiniteScalar('asaTriangle', 'c', c);
-  assertFiniteScalar('asaTriangle', 'beta', beta);
+  assertRegionFiniteScalar('asaTriangle', 'alpha', alpha);
+  assertRegionFiniteScalar('asaTriangle', 'c', c);
+  assertRegionFiniteScalar('asaTriangle', 'beta', beta);
   if (!(alpha > 0) || !(beta > 0) || !(alpha + beta < Math.PI)) {
     throw new RangeError('asaTriangle: angles must satisfy alpha > 0, beta > 0, alpha + beta < pi');
   }
@@ -217,7 +217,7 @@ export function makeBallRegion(center: readonly number[], radius: number): BallR
       return c.map((v) => [v - radius, v + radius]);
     },
     measure(): number {
-      return unitBallVolume(d) * Math.pow(radius, d);
+      return regionUnitBallVolume(d) * Math.pow(radius, d);
     },
   };
 }
@@ -345,7 +345,7 @@ function simplexCircumsphere(
     Array.from({ length: m }, (_, c) => 2 * vecDot(U[r], U[c]))
   );
   const rhs = U.map((u) => vecDot(u, u));
-  const t = solveLinearSystem(G, rhs);
+  const t = solveRegionLinearSystem(G, rhs);
   if (t === null) return null;
   const center = pts[0].slice();
   for (let i = 0; i < m; i++) {
@@ -451,7 +451,7 @@ function extractPointsFromRegionOrList(fn: string, input: unknown): number[][] {
 
 function computeCircumBallCore(
   fn: string,
-  input: readonly (readonly number[])[] | Region
+  input: readonly (readonly number[])[] | GeometricRegionSpec
 ): { center: number[]; radius: number } {
   if (isRegion(input)) {
     if (input.kind === 'ball' || input.kind === 'sphere' || input.kind === 'circle') {
@@ -478,7 +478,9 @@ function computeCircumBallCore(
  * @param input - Point list `number[][]` or bounded {@link Region}
  * @returns Closed {@link BallRegion}
  */
-export function circumscribedBall(input: readonly (readonly number[])[] | Region): BallRegion {
+export function circumscribedBall(
+  input: readonly (readonly number[])[] | GeometricRegionSpec
+): BallRegion {
   const { center, radius } = computeCircumBallCore('circumscribedBall', input);
   return makeBallRegion(center, radius);
 }
@@ -491,7 +493,9 @@ export function circumscribedBall(input: readonly (readonly number[])[] | Region
  * @param input - Point list `number[][]` or bounded {@link Region}
  * @returns Boundary {@link SphereRegion}
  */
-export function circumsphere(input: readonly (readonly number[])[] | Region): SphereRegion {
+export function circumsphere(
+  input: readonly (readonly number[])[] | GeometricRegionSpec
+): SphereRegion {
   const { center, radius } = computeCircumBallCore('circumsphere', input);
   return makeSphereRegion(center, radius);
 }
@@ -510,7 +514,7 @@ function chebyshevCenter(
   // n_i · c + r = b_i  (for unit outward normals n_i, i = 0..d)
   if (m === d + 1) {
     const M: number[][] = normals.map((n) => [...n, 1]);
-    const sol = solveLinearSystem(M, rhs);
+    const sol = solveRegionLinearSystem(M, rhs);
     if (sol !== null && sol[d] >= -1e-12) {
       return { center: sol.slice(0, d), radius: Math.max(0, sol[d]) };
     }
@@ -528,7 +532,7 @@ function chebyshevCenter(
       if (depth === d + 1) {
         const M: number[][] = combo.map((idx) => [...normals[idx], 1]);
         const bVec = combo.map((idx) => rhs[idx]);
-        const sol = solveLinearSystem(M, bVec);
+        const sol = solveRegionLinearSystem(M, bVec);
         if (sol === null) return;
         const r = sol[d];
         if (r <= bestR) return;
@@ -574,7 +578,7 @@ function chebyshevCenter(
 
 function computeInscribedBallCore(
   fn: string,
-  input: readonly (readonly number[])[] | Region
+  input: readonly (readonly number[])[] | GeometricRegionSpec
 ): { center: number[]; radius: number } {
   if (isRegion(input)) {
     if (input.kind === 'ball' || input.kind === 'sphere' || input.kind === 'circle') {
@@ -614,7 +618,7 @@ function computeInscribedBallCore(
     const b = vecDist(A, C);
     const c = vecDist(A, B);
     const p = a + b + c;
-    const area = Math.abs(polygonSignedArea(pts));
+    const area = Math.abs(regionPolygonSignedArea(pts));
     if (p === 0 || area < 1e-14) {
       throw new RangeError(`${fn}: degenerate triangle`);
     }
@@ -654,7 +658,7 @@ function computeInscribedBallCore(
 
   // General 2-D convex polygon via Chebyshev center of edge half-planes
   if (d === 2 && pts.length >= 3) {
-    const sArea = polygonSignedArea(pts);
+    const sArea = regionPolygonSignedArea(pts);
     const ring = sArea >= 0 ? pts : pts.slice().reverse();
     const normals: number[][] = [];
     const rhs: number[] = [];
@@ -684,7 +688,9 @@ function computeInscribedBallCore(
  * @param input - Simplex vertices, polygon vertices, or bounded convex {@link Region}
  * @returns Closed {@link BallRegion}
  */
-export function inscribedBall(input: readonly (readonly number[])[] | Region): BallRegion {
+export function inscribedBall(
+  input: readonly (readonly number[])[] | GeometricRegionSpec
+): BallRegion {
   const { center, radius } = computeInscribedBallCore('inscribedBall', input);
   return makeBallRegion(center, radius);
 }
@@ -695,7 +701,9 @@ export function inscribedBall(input: readonly (readonly number[])[] | Region): B
  * @param input - Simplex vertices, polygon vertices, or bounded convex {@link Region}
  * @returns Boundary {@link SphereRegion}
  */
-export function insphere(input: readonly (readonly number[])[] | Region): SphereRegion {
+export function insphere(
+  input: readonly (readonly number[])[] | GeometricRegionSpec
+): SphereRegion {
   const { center, radius } = computeInscribedBallCore('insphere', input);
   return makeSphereRegion(center, radius);
 }
@@ -719,7 +727,7 @@ export function collinearPoints(
   points: readonly (readonly number[])[],
   tol: number = 1e-12
 ): boolean {
-  assertFiniteScalar('collinearPoints', 'tol', tol);
+  assertRegionFiniteScalar('collinearPoints', 'tol', tol);
   if (tol < 0) throw new RangeError(`collinearPoints: tol must be >= 0, got ${tol}`);
   const pts = toPoints('collinearPoints', points);
   if (pts.length <= 2) return true;
@@ -785,7 +793,7 @@ export function coplanarPoints(
   points: readonly (readonly number[])[],
   tol: number = 1e-12
 ): boolean {
-  assertFiniteScalar('coplanarPoints', 'tol', tol);
+  assertRegionFiniteScalar('coplanarPoints', 'tol', tol);
   if (tol < 0) throw new RangeError(`coplanarPoints: tol must be >= 0, got ${tol}`);
   const pts = toPoints('coplanarPoints', points);
   if (pts.length <= 3) return true;
@@ -830,7 +838,10 @@ export function coplanarPoints(
 // CrossingCount, CrossingPolygon, InnerPolygon, CanonicalizePolygon
 // =============================================================================
 
-function extractRing(fn: string, poly: readonly (readonly number[])[] | PolygonRegion): number[][] {
+function extractRing(
+  fn: string,
+  poly: readonly (readonly number[])[] | PlanarPolygonRegionObject
+): number[][] {
   if (isPolygonRegion(poly)) return poly.vertices.map((p) => p.slice());
   return toPoints(fn, poly, 2);
 }
@@ -848,7 +859,7 @@ function extractRing(fn: string, poly: readonly (readonly number[])[] | PolygonR
  * @returns Crossing count (non-negative integer) or signed winding number
  */
 export function crossingCount(
-  poly: readonly (readonly number[])[] | PolygonRegion,
+  poly: readonly (readonly number[])[] | PlanarPolygonRegionObject,
   point: readonly number[],
   opts?: CrossingCountOptions
 ): number {
@@ -892,7 +903,7 @@ export function makePolygonRegion(
   vertices: readonly (readonly number[])[],
   holes: readonly (readonly (readonly number[])[])[] = [],
   fillRule: 'nonzero' | 'evenodd' = 'nonzero'
-): PolygonRegion {
+): PlanarPolygonRegionObject {
   const ring = vertices.map((p) => [p[0], p[1]]);
   const holeRings = holes.map((h) => h.map((p) => [p[0], p[1]]));
   let xMin = Infinity;
@@ -942,8 +953,8 @@ export function makePolygonRegion(
   const computeArea = (): number => {
     if (isEmpty) return 0;
     if (fillRule === 'nonzero') {
-      let a = Math.abs(polygonSignedArea(ring));
-      for (const h of holeRings) a -= Math.abs(polygonSignedArea(h));
+      let a = Math.abs(regionPolygonSignedArea(ring));
+      for (const h of holeRings) a -= Math.abs(regionPolygonSignedArea(h));
       return Math.max(0, a);
     }
     // Exact sweep-line area of an even-odd polygon: collect all edge y-coordinates + pairwise intersection y's
@@ -1025,8 +1036,8 @@ export function makePolygonRegion(
  * @returns Resulting {@link PolygonRegion} with `fillRule: 'evenodd'`
  */
 export function crossingPolygon(
-  poly: readonly (readonly number[])[] | PolygonRegion
-): PolygonRegion {
+  poly: readonly (readonly number[])[] | PlanarPolygonRegionObject
+): PlanarPolygonRegionObject {
   const ring = extractRing('crossingPolygon', poly);
   return makePolygonRegion(ring, [], 'evenodd');
 }
@@ -1074,10 +1085,12 @@ function clipConvexByHalfPlane(
  * @param poly - 2-D vertex list or {@link PolygonRegion}
  * @returns Convex kernel {@link PolygonRegion}
  */
-export function innerPolygon(poly: readonly (readonly number[])[] | PolygonRegion): PolygonRegion {
+export function innerPolygon(
+  poly: readonly (readonly number[])[] | PlanarPolygonRegionObject
+): PlanarPolygonRegionObject {
   const raw = extractRing('innerPolygon', poly);
   if (raw.length < 3) return makePolygonRegion([]);
-  const sArea = polygonSignedArea(raw);
+  const sArea = regionPolygonSignedArea(raw);
   const ring = sArea >= 0 ? raw : raw.slice().reverse();
 
   // Start with bounding box enlarged slightly
@@ -1105,7 +1118,7 @@ export function innerPolygon(poly: readonly (readonly number[])[] | PolygonRegio
     if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-14) continue;
     kernel = clipConvexByHalfPlane(kernel, a, b);
   }
-  if (kernel.length < 3 || Math.abs(polygonSignedArea(kernel)) < 1e-14) {
+  if (kernel.length < 3 || Math.abs(regionPolygonSignedArea(kernel)) < 1e-14) {
     return makePolygonRegion([]);
   }
   return canonicalizePolygon(kernel);
@@ -1123,10 +1136,10 @@ export function innerPolygon(poly: readonly (readonly number[])[] | PolygonRegio
  * @returns Canonical {@link PolygonRegion}
  */
 export function canonicalizePolygon(
-  poly: readonly (readonly number[])[] | PolygonRegion,
+  poly: readonly (readonly number[])[] | PlanarPolygonRegionObject,
   tol: number = 1e-12
-): PolygonRegion {
-  assertFiniteScalar('canonicalizePolygon', 'tol', tol);
+): PlanarPolygonRegionObject {
+  assertRegionFiniteScalar('canonicalizePolygon', 'tol', tol);
   if (tol < 0) throw new RangeError(`canonicalizePolygon: tol must be >= 0, got ${tol}`);
 
   const cleanRing = (pts: readonly (readonly number[])[], wantCCW: boolean): number[][] => {
@@ -1171,7 +1184,7 @@ export function canonicalizePolygon(
     if (cur.length < 3) return [];
 
     // 3. Enforce orientation
-    const area = polygonSignedArea(cur);
+    const area = regionPolygonSignedArea(cur);
     if ((wantCCW && area < 0) || (!wantCCW && area > 0)) {
       cur.reverse();
     }

@@ -104,7 +104,11 @@ export {
   toeplitzSolve,
   ldl,
 } from './matrix-numerics/structured-solvers.js';
-export type { LDLResult } from './matrix-numerics/structured-solvers.js';
+export type {
+  LDLResult,
+  LDLUpperResult,
+  LDLOptions,
+} from './matrix-numerics/structured-solvers.js';
 
 export {
   funm,
@@ -117,15 +121,24 @@ export type {
   ComplexValue,
   ComplexMatrix,
   ScalarComplexFunction,
+  ScalarRealFunction,
 } from './matrix-numerics/complex-matrix-functions.js';
 
 export { dlyap, care, dare } from './matrix-numerics/control-equations.js';
 
 export { minimizeScalar } from './optimizers/minimize-scalar.js';
-export type { MinimizeScalarOptions, MinimizeScalarResult } from './optimizers/minimize-scalar.js';
+export type {
+  MinimizeScalarOptions,
+  MinimizeScalarResult,
+  UnitMinimizeScalarResult,
+} from './optimizers/minimize-scalar.js';
 
 export { quad } from './quadrature/adaptive-quad.js';
-export type { QuadOptions, QuadResult, UnitQuadResult } from './quadrature/adaptive-quad.js';
+export type {
+  AdaptiveQuadOptions as QuadOptions,
+  AdaptiveQuadResult as QuadResult,
+  UnitQuadResult,
+} from './quadrature/adaptive-quad.js';
 
 export { interpn } from './elementwise-and-fitting/interpn.js';
 export type { NDArrayInput } from './elementwise-and-fitting/interpn.js';
@@ -174,7 +187,11 @@ export type {
 } from './optimizers/global-optimizers.js';
 
 export { minimizeConstrained } from './optimizers/constrained.js';
-export type { ConstrainedOptions, ConstrainedResult } from './optimizers/constrained.js';
+export type {
+  ConstrainedOptions,
+  ConstrainedResult,
+  UnitConstrainedResult,
+} from './optimizers/constrained.js';
 
 export {
   rootsHermite,
@@ -192,8 +209,91 @@ export {
   clenshawCurtis,
   dblquad,
   tplquad,
+  integral2,
+  integral3,
+  quad2d,
+  nquad,
 } from './quadrature/rules-and-multiple-integrals.js';
-export type { TanhSinhOptions, Limit1, Limit2 } from './quadrature/rules-and-multiple-integrals.js';
+export type {
+  TanhSinhOptions,
+  Limit1,
+  Limit2,
+  NQuadRange,
+  NQuadOptionsInput,
+  MultiIntegralOptions,
+} from './quadrature/rules-and-multiple-integrals.js';
+
+export type { QuadWeight, QuadWeightParam } from './quadrature/adaptive-quad.js';
+
+export { quadVec, integral, quadgk } from './quadrature/quad-vec.js';
+export type {
+  QuadVecOutput,
+  QuadVecRule,
+  QuadVecNorm,
+  QuadVecOptions,
+  QuadVecResult,
+  IntegralOptions,
+  QuadgkOptions,
+} from './quadrature/quad-vec.js';
+
+export { fixedQuad, newtonCotes } from './quadrature/fixed-and-cotes.js';
+export type { NewtonCotesResult } from './quadrature/fixed-and-cotes.js';
+
+export { lebedevRule } from './quadrature/lebedev-rule.js';
+export type { LebedevRuleResult } from './quadrature/lebedev-rule.js';
+
+export { cubature } from './quadrature/cubature.js';
+export type { CubatureRule, CubatureOptions, CubatureResult } from './quadrature/cubature.js';
+
+export { qmcQuad } from './quadrature/qmc-quad.js';
+export type { QmcQuadEngineInput, QmcQuadOptions, QmcQuadResult } from './quadrature/qmc-quad.js';
+
+export { nsum } from './quadrature/nsum.js';
+export type { NsumOptions, NsumResult } from './quadrature/nsum.js';
+
+export { IntegralInterpolant, integralInterpolant } from './quadrature/integral-interpolant.js';
+export type { IntegralInterpolantOptions } from './quadrature/integral-interpolant.js';
+
+export {
+  trapezoid,
+  simpsonSamples,
+  cumulativeSimpson,
+  romb,
+} from './quadrature/sample-integrals.js';
+export type {
+  SampleIntegralOptions,
+  CumulativeSimpsonOptions,
+  RombOptions,
+} from './quadrature/sample-integrals.js';
+
+export { ediff1d } from './differentiation/finite-diff-nd.js';
+export type { DifferencesOptions, Ediff1dOptions } from './differentiation/finite-diff-nd.js';
+
+export { del2 } from './differentiation/gradient-nd.js';
+export type { AxisSpacing, GradientOptions } from './differentiation/gradient-nd.js';
+
+export type { NDNumericArray, NDNumericInput } from './differentiation/nd-array-utils.js';
+
+export {
+  riddersDerivative,
+  differentiate,
+  differentiateJacobian,
+  differentiateHessian,
+} from './differentiation/differentiate.js';
+export type {
+  RiddersDerivativeOptions,
+  RiddersDerivativeResult,
+  DifferentiateOptions,
+  DifferentiateResult,
+  DifferentiateMatrixResult,
+} from './differentiation/differentiate.js';
+
+export {
+  DenseOutput,
+  HermiteDenseOutput,
+  PolynomialDenseOutput,
+  OdeSolution,
+} from './differentiation/dense-output.js';
 
 export {
   finiteDifferenceCoefficients,
@@ -204,12 +304,10 @@ export type { ScalarSolveOptions, FixedPointOptions } from './root-finding/finit
 
 // Gap-analysis Wave D — named optimizers + nonlinear least squares.
 export { nelderMead, gradientDescent, levenbergMarquardt } from './optimizers/local-optimizers.js';
-export type {
-  OptimizeResult,
-  LMResult,
-  LMOptions,
-  NelderMeadOptions,
-} from './optimizers/local-optimizers.js';
+export type { LMResult, LMOptions, NelderMeadOptions } from './optimizers/local-optimizers.js';
+
+// Optimization front end, least squares, and root-finding parity (#1636).
+export * from './optimize/index.js';
 
 export {
   tril,
@@ -223,6 +321,7 @@ export {
   generalizedEig,
   qz,
 } from './linalg-extra.js';
+export type { VanderOptions } from './linalg-extra.js';
 
 export { orth } from './linalg-svd-extra.js';
 
@@ -377,3 +476,285 @@ export type {
   MeshResult,
   SpaceResult,
 } from './elementwise-and-fitting/mesh-space.js';
+
+export {
+  magic,
+  rosser,
+  wilkinson,
+  gallery,
+  invpascal,
+  fiedler_companion,
+  fiedlerCompanion,
+  convolution_matrix,
+  convolutionMatrix,
+  BoxMatrix,
+  CrossMatrix,
+  DiamondMatrix,
+  DiskMatrix,
+  GaussianMatrix,
+  GaborMatrix,
+  ShenCastanMatrix,
+  CauchyMatrix,
+  JordanMatrix,
+  PermutationMatrix,
+  ReflectionMatrix,
+  ScalingMatrix,
+  ShearingMatrix,
+  SymmetricMatrix,
+  HermitianMatrix,
+  LowerTriangularMatrix,
+  UpperTriangularMatrix,
+  OrthogonalMatrix,
+  BlockLowerTriangularMatrix,
+  BlockUpperTriangularMatrix,
+  issymmetric,
+  ishermitian,
+  isdiag,
+  istril,
+  istriu,
+  isbanded,
+  SquareMatrixQ,
+  VectorQ,
+  SymmetricMatrixQ,
+  AntisymmetricMatrixQ,
+  HermitianMatrixQ,
+  AntihermitianMatrixQ,
+  DiagonalMatrixQ,
+  LowerTriangularMatrixQ,
+  UpperTriangularMatrixQ,
+  OrthogonalMatrixQ,
+  NormalMatrixQ,
+  PositiveDefiniteMatrixQ,
+  PositiveSemidefiniteMatrixQ,
+  NegativeDefiniteMatrixQ,
+  NegativeSemidefiniteMatrixQ,
+  IndefiniteMatrixQ,
+  DiagonalizableMatrixQ,
+} from './matrix-numerics/special-matrices.js';
+export type {
+  InvPascalKind,
+  ConvolutionMode,
+  ToeplitzResult,
+  GalleryName,
+  KernelRadiusSpec,
+  KernelWidthSpec,
+  ScaleKernelSpec,
+  GaussianMatrixOptions,
+  GaborMatrixOptions,
+  ShenCastanMatrixOptions,
+  SymmetryMode,
+  JordanBlockSpec,
+  SkewFlag,
+  TriangularPredicateOptions,
+  ComplexEntry,
+  ScalarEntry,
+  BoxedMatrixLike,
+  ComplexOrRealMatrixInput,
+  SpecialMatrixVectorInput,
+  ComplexVectorInput,
+} from './matrix-numerics/special-matrices.js';
+export * from './ode-1634/index.js';
+export * from './splines-and-interpolation/index.js';
+
+export {
+  eigvals,
+  svd,
+  lstsq,
+  cholFlag,
+  choFactor,
+  cho_factor,
+  choSolve,
+  cho_solve,
+  choleskyBanded,
+  cholesky_banded,
+  choSolveBanded,
+  cho_solve_banded,
+  luFactor,
+  lu_factor,
+  planerot,
+  qrUpdate,
+  qrupdate,
+  qr_update,
+  qrInsert,
+  qrinsert,
+  qr_insert,
+  qrDelete,
+  qrdelete,
+  qr_delete,
+  ordeig,
+  rsf2csf,
+  cdf2rdf,
+  ordschur,
+  ordqz,
+  eigh,
+  eigvalsh,
+  svdvals,
+  svdappend,
+  svdsketch,
+  gsvd,
+  condeig,
+  eigsK,
+  balance,
+  bunchKaufman,
+  BunchKaufmanDecomposition,
+  coreNilpotentDecomposition,
+  CoreNilpotentDecomposition,
+  clarksonWoodruffTransform,
+  clarkson_woodruff_transform,
+  jordanDecomposition,
+  JordanDecomposition,
+  MatrixDecomposition,
+  decomposition,
+  adjugate,
+  Adjugate,
+  minors,
+  Minors,
+  permanent,
+  Permanent,
+  bandwidth,
+  rcond,
+  normest,
+  vecnorm,
+  expmv,
+  lscov,
+  lstsqFull,
+  lsqminnorm,
+  cond1,
+  conde,
+  condi,
+  norm1,
+  norme,
+  normi,
+  matrixNorm,
+  matrix_norm,
+  vectorNorm,
+  vector_norm,
+  traceOffset,
+  innerProduct,
+  outer2d,
+  Band,
+  CenterArray,
+  pagetranspose,
+  pagectranspose,
+  pageinv,
+  pagemldivide,
+  pagemrdivide,
+  pagenorm,
+  pageeig,
+  pagesvd,
+  detBatched,
+  invBatched,
+  solveBatched,
+  choleskyBatched,
+  eigBatched,
+  svdBatched,
+  crossBatched,
+  matmulBatched,
+  ArrayFilter,
+  ArrayRules,
+  ArrayDot,
+  ArrayResample,
+  Arrays,
+  ArraySymbol,
+  ArrayExpand,
+  ArraySimplify,
+  ComponentExpand,
+} from './matrix-numerics/linalg-1703.js';
+export type {
+  EigResult,
+  EigOptions,
+  SVDResult,
+  SVDOptions,
+  CondNorm,
+  QRResult,
+  QRRResult,
+  QRRawResult,
+  QRMode,
+  QROptions,
+  LstsqOptions,
+  LstsqResult,
+  CholeskyOptions,
+  CholeskyModeOption,
+  CholeskyUpperResult,
+  SchurResult,
+  ComplexSchurResult,
+  SchurOptions,
+  LinalgMatrixInput,
+  CholeskyTriangle,
+  CholFlagResult,
+  ChoFactorOptions,
+  ChoFactorResult,
+  ChoFactorInput,
+  ChoSolveOptions,
+  ChoBandedFactorInput,
+  LuFactorResult,
+  LuFactorOptions,
+  PlanerotResult,
+  QrUpdateResult,
+  QrWhich,
+  SchurEigenvalue,
+  ComplexMatrixParts,
+  Rsf2CsfResult,
+  Cdf2RdfResult,
+  OrdSchurResult,
+  OrdQzResult,
+  SchurSelect,
+  EighOptions,
+  EighResult,
+  SvdAppendOptions,
+  SvdAppendResult,
+  SvdSketchOptions,
+  SvdSketchResult,
+  GsvdResult,
+  CondeigOptions,
+  CondeigFullResult,
+  EigsSigma,
+  EigsKOptions,
+  EigsKResult,
+  BalanceOptions,
+  BalanceResult,
+  BunchKaufmanOptions,
+  BunchKaufmanResult,
+  CoreNilpotentResult,
+  ClarksonWoodruffOptions,
+  JordanDecompositionResult,
+  DecompositionType,
+  DecompositionOptions,
+  BandwidthResult,
+  ExpmvOptions,
+  LscovResult,
+  LscovAlgorithm,
+  LsqMinNormOptions,
+  LsqMinNormInfo,
+  MatrixNormOptions,
+  VectorNormOptions,
+  BandSpec,
+  TensorBoxLike,
+  PageArrayInput,
+  PageAxisOrder,
+  PageOrderOptions,
+  PageNormOptions,
+  PageEigOptions,
+  PageEigResult,
+  PageSvdOptions,
+  PageSvdResult,
+  CrossBatchedOptions,
+  ArrayFilterPadding,
+  ArrayFilterOptions,
+  ArrayRuleEntry,
+  ArrayRulesResult,
+  ArrayRulesOptions,
+  ArrayResampleMethod,
+  ArrayResampleOptions,
+  ArrayDomainName,
+  ArraySymmetryName,
+  ArrayDomainSpec,
+  ArraySymbolExpr,
+  ArrayZeroExpr,
+  ArrayLiteralExpr,
+  ArrayScaleExpr,
+  ArrayAddExpr,
+  ArrayDotExpr,
+  ArrayTransposeExpr,
+  SymbolicArrayExpr,
+} from './matrix-numerics/linalg-1703.js';

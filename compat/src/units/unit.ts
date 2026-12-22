@@ -361,8 +361,8 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       delete sources.Unit.UNITS[name];
     }
   }
-  // MathJS leaves these velocity aliases available for user-defined units.
-  for (const name of ['knot', 'knots', 'mph']) {
+  // MathJS leaves these velocity and USCS aliases available for user-defined units.
+  for (const name of ['knot', 'knots', 'mph', 'slug', 'slugs']) {
     delete sources.Unit.UNITS[name];
   }
   const builtinUnitKeys = new Set(Object.keys(sources.Unit.UNITS));

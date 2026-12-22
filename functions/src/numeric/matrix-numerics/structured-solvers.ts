@@ -334,27 +334,74 @@ export interface LDLResult {
   perm: number[];
 }
 
+/** Result of {@link ldl} in upper-triangular form (`options.upper === true`). */
+export interface LDLUpperResult {
+  /** Unit upper-triangular factor. */
+  U: number[][];
+  /** Block-diagonal factor (1x1 or 2x2 blocks along the diagonal). */
+  D: number[][];
+  /**
+   * Permutation such that `(P A Pᵀ)[i][j] = A[perm[i]][perm[j]]` and
+   * `U D Uᵀ = P A Pᵀ`.
+   */
+  perm: number[];
+}
+
+/** Options for {@link ldl}. */
+export interface LDLOptions {
+  /** When `true`, compute upper-triangular factorization `U D Uᵀ = P A Pᵀ` (default `false`). */
+  upper?: boolean;
+}
+
 /**
- * Bunch–Kaufman-pivoted LDLᵀ factorization of a symmetric (possibly
- * indefinite) matrix `A`, useful for symmetric systems `cholesky` can't
- * handle because they aren't positive-definite (e.g. KKT / saddle-point
+ * Bunch–Kaufman-pivoted LDLᵀ (or UDUᵀ when `options.upper === true`) factorization
+ * of a symmetric (possibly indefinite) matrix `A`, useful for symmetric systems
+ * `cholesky` can't handle because they aren't positive-definite (e.g. KKT / saddle-point
  * systems from constrained optimization).
  *
- * Reconstruction identity: `L D Lᵀ = P A Pᵀ`, where `P` is the permutation
- * matrix with `P[i][perm[i]] = 1`, i.e. `(P A Pᵀ)[i][j] = A[perm[i]][perm[j]]`.
- * `L` is unit lower-triangular; `D` is block-diagonal with 1x1 or 2x2 blocks
- * (2x2 blocks appear where a pivot would otherwise be too small relative to
- * the rest of its column, per the standard Bunch–Kaufman pivot selection).
+ * Reconstruction identity: `L D Lᵀ = P A Pᵀ` (or `U D Uᵀ = P A Pᵀ` when `upper: true`),
+ * where `P` is the permutation matrix with `P[i][perm[i]] = 1`, i.e.
+ * `(P A Pᵀ)[i][j] = A[perm[i]][perm[j]]`. `L` is unit lower-triangular (`U` unit
+ * upper-triangular); `D` is block-diagonal with 1x1 or 2x2 blocks (2x2 blocks appear
+ * where a pivot would otherwise be too small relative to the rest of its column, per
+ * the standard Bunch–Kaufman pivot selection).
  *
  * @example
  * const { L, D, perm } = ldl([[1, 2, 3], [2, 1, 4], [3, 4, 1]]);
  * // L D L^T reconstructs A with rows/cols permuted by perm.
  */
-export function ldl(AInput: NativeMatrixInput<number[][]>): LDLResult {
+export function ldl(AInput: NativeMatrixInput<number[][]>, options?: { upper?: false }): LDLResult;
+export function ldl(
+  AInput: NativeMatrixInput<number[][]>,
+  options: { upper: true }
+): LDLUpperResult;
+export function ldl(
+  AInput: NativeMatrixInput<number[][]>,
+  options?: LDLOptions
+): LDLResult | LDLUpperResult;
+export function ldl(
+  AInput: NativeMatrixInput<number[][]>,
+  options?: LDLOptions
+): LDLResult | LDLUpperResult {
   const A: number[][] = nativeMatrixRows(AInput);
   const n = A.length;
   for (const row of A) {
     if (row.length !== n) throw notSquareError('ldl: A must be a square matrix');
+  }
+
+  if (options?.upper === true) {
+    const revA = Array.from({ length: n }, (_, i) =>
+      Array.from({ length: n }, (_, j) => A[n - 1 - i][n - 1 - j])
+    );
+    const low = ldl(revA, { upper: false });
+    const U = Array.from({ length: n }, (_, i) =>
+      Array.from({ length: n }, (_, j) => low.L[n - 1 - i][n - 1 - j])
+    );
+    const D = Array.from({ length: n }, (_, i) =>
+      Array.from({ length: n }, (_, j) => low.D[n - 1 - i][n - 1 - j])
+    );
+    const perm = Array.from({ length: n }, (_, i) => n - 1 - low.perm[n - 1 - i]);
+    return { U, D, perm };
   }
 
   const W = A.map((row) => row.slice());

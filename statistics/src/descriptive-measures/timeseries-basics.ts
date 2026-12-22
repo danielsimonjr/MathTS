@@ -4,16 +4,14 @@
  * Bridges signal ↔ statistics (the statistical ACF, distinct from the signal-domain
  * `autoCorrelation`).
  */
-import {
-  mathTyped,
-  divideByScale,
-  powerOfTwoScaleOf,
-  SQUARES_SAFE_MIN,
-} from '@danielsimonjr/mathts-core';
+import { divideByScale, powerOfTwoScaleOf, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-
-import { unaryVectorTransform, type OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
+import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  signalVectorFunction,
+  unaryVectorTransform,
+} from '@danielsimonjr/mathts-geometry/internal';
+import { detrendExtended, type DetrendOptions } from './hist-detrend-ext.js';
 
 type Vec = readonly number[] | Float64Array;
 const mean = (x: number[]): number => _mean(x) as number;
@@ -63,27 +61,51 @@ function ewmaValue(x: Vec, alpha: number): number[] {
 }
 
 /**
- * Remove a trend from `x`. `'linear'` (default) subtracts the least-squares line;
- * `'constant'` subtracts the mean. Matches `scipy.signal.detrend`.
+ * Remove a polynomial or piecewise-polynomial trend from `x`.
+ *
+ * Defaults to `'linear'` (degree 1). Accepts `'constant'` (degree 0), `'linear'`
+ * (degree 1), any non-negative integer polynomial order `n`, optional `breakpoints`,
+ * and {@link DetrendOptions} (`continuous`, `samplePoints`, `skipNaN`). Matches
+ * `scipy.signal.detrend` and MATLAB `detrend`.
  */
-export const detrend = /* @__PURE__ */ mathTyped('detrend', {
-  any: (x: Vec | VectorMatrix) => Reflect.apply(detrendWithType, undefined, [x, 'linear']),
-  'any, string': (x: Vec | VectorMatrix, type: 'linear' | 'constant') =>
-    Reflect.apply(detrendWithType, undefined, [x, type]),
-}) as {
-  (x: Vec, type?: 'linear' | 'constant'): number[];
-  (x: VectorMatrix, type?: 'linear' | 'constant'): OutputMatrix;
-};
+export const detrend = /* @__PURE__ */ signalVectorFunction<
+  Vec,
+  [
+    ('linear' | 'constant' | number | DetrendOptions)?,
+    (readonly number[] | DetrendOptions)?,
+    DetrendOptions?,
+  ],
+  number[]
+>(
+  'detrend',
+  [
+    'any',
+    'any, string',
+    'any, number',
+    'any, Object',
+    'any, string, any',
+    'any, number, any',
+    'any, string, any, Object',
+    'any, number, any, Object',
+  ],
+  detrendValue
+);
 
-const detrendWithType = /* @__PURE__ */ unaryVectorTransform<
-  ['linear' | 'constant'],
-  typeof detrendValue
->('detrend', detrendValue, 'string');
-
-function detrendValue(x: Vec, type: 'linear' | 'constant' = 'linear'): number[] {
+function detrendValue(
+  x: Vec,
+  typeOrOrder: 'linear' | 'constant' | number | DetrendOptions = 'linear',
+  breakpointsOrOpts?: readonly number[] | DetrendOptions,
+  opts?: DetrendOptions
+): number[] {
+  if (typeof typeOrOrder === 'object' && typeOrOrder !== null) {
+    return detrendExtended(x, 'linear', typeOrOrder);
+  }
+  if (typeof typeOrOrder === 'number' || breakpointsOrOpts !== undefined || opts !== undefined) {
+    return detrendExtended(x, typeOrOrder, breakpointsOrOpts, opts);
+  }
   const a = numberVector('detrend', x);
   const n = a.length;
-  if (type === 'constant') {
+  if (typeOrOrder === 'constant') {
     const m = mean(a);
     return a.map((v) => v - m);
   }

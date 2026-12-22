@@ -55,11 +55,109 @@ export {
   variance,
   std,
   dot,
+  floorDivide,
   typedArithmetic,
+  copysign,
+  signbit,
+  ldexp,
+  frexp,
+  modf,
+  nextafter,
+  spacing,
+  fmod,
+  rem,
+  divmod,
+  idivide,
+  type IDivideRoundingMode,
+  quotient,
+  rint,
+  around,
+  trunc,
+  roundTo,
+  floorTo,
+  ceilTo,
+  truncTo,
+  integerPart,
+  fractionalPart,
+  mixedFractionParts,
+  exp2,
+  logaddexp,
+  logaddexp2,
+  reciprocal,
+  reallog,
+  realsqrt,
+  realpow,
+  ln0,
+  fabs,
+  realAbs,
+  realSign,
+  floatPower,
+  hypotElementwise,
+  i0,
+  absArg,
+  angle,
+  realIfClose,
+  bitget,
+  bitset,
+  bitwiseCount,
+  packbits,
+  unpackbits,
+  type BitOrder,
+  type PackbitsOptions,
+  type UnpackbitsOptions,
+  heaviside,
+  boole,
+  unitize,
+  rescale,
+  ratios,
+  cantorStaircase,
+  numericalOrder,
+  functionInjective,
+  functionSign,
+  type FunctionAnalysisOptions,
+  eulerGamma,
+  glaisher,
+  khinchin,
+  goldenAngle,
+  degreeRad,
+  champernowneNumber,
+  directedInfinity,
+  complexInfinity,
+  indeterminate,
+  undefinedValue,
+  type DirectedInfinityValue,
+  type IndeterminateValue,
+  type UndefinedValue,
+  fromPolarCoordinates,
+  toPolarCoordinates,
+  fromSphericalCoordinates,
+  toSphericalCoordinates,
+  vectorAngle,
+  planarAngle,
+  type PlanarAngleOrientation,
+  polygonAngle,
+  type PolygonAngleOptions,
+  dihedralAngle,
+  solidAngle,
+  polyhedronAngle,
+  type PolyhedronEdgeAngle,
+  eulerMatrix,
+  rollPitchYawMatrix,
+  angleVector,
+  anglePath,
+  type AnglePathOptions,
+  anglePath3D,
+  type AnglePath3DOptions,
+  angleBisector,
+  type GeometricRay,
+  circlePoints,
+  type CirclePointsOptions,
+  triangleConstruct,
+  type GeometricCircle,
+  type TriangleConstructType,
 } from '@danielsimonjr/mathts-arithmetic';
 export { num, den } from './exact/fraction-parts.js';
 export {
-  floorDivide,
   fsum,
   nanmean,
   nanvariance,
@@ -205,6 +303,56 @@ export {
   isolateRealRoots,
   realRoots,
 } from './polynomial/real-roots.js';
+export {
+  polysub,
+  polydiv,
+  polypow,
+  polymulx,
+  polytrim,
+  polyline,
+  polyint,
+  polycompanion,
+  conv,
+  deconv,
+  type PolyDivResult,
+  type PolyDivOptions,
+  type PolyIntOptions,
+  type ConvShape,
+  type DeconvMethod,
+  type DeconvOptions,
+  type DeconvResult,
+} from './polynomial/power-series.js';
+export {
+  polyroots,
+  roots,
+  polyfromroots,
+  poly,
+  polyeig,
+  type PolyEigResult,
+} from './polynomial/roots.js';
+export {
+  polyvalm,
+  polyvalnd,
+  polyval2d,
+  polyval3d,
+  polygrid2d,
+  polygrid3d,
+  polyvalfromroots,
+  polyvander,
+  polyvander2d,
+  polyvander3d,
+  type PolyValmOptions,
+  type NestedNumberArray,
+  type CoordInput,
+} from './polynomial/evaluation.js';
+export {
+  polyfit,
+  type PolyFitOptions,
+  type PolyFitStructure,
+  type PolyFitResult,
+} from './polynomial/polyfit.js';
+export { Poly1d, poly1d, type Poly1dOperand, type Poly1dDivResult } from './polynomial/poly1d.js';
+export type { PolynomialOrder, PolynomialScalar } from './polynomial/helpers.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
@@ -379,6 +527,9 @@ export const typedFunctions = {
 export {
   logsumexp,
   softmax,
+  log_softmax,
+  logSoftmax,
+  type SampleNestedNumberArray,
   cumprod,
   cummax,
   cummin,
@@ -389,6 +540,28 @@ export { hessian, numericJacobian } from './expression-adapters/numeric-derivati
 
 // Array creation, coordinate grids, shaped fills, matrix builders, and coercion (#1604).
 export * from './array-creation/index.js';
+
+// Elementwise selection, predicates, comparisons, rounding options, and string helpers (#1608).
+export * from './array-ops/index.js';
+
+// Sorting, searching, partitioning, unique, membership, and set operations (#1610).
+export * from './sorting-sets/index.js';
+
+// Wolfram Language list-processing and functional primitives (#1613).
+export * from './wolfram-lists/index.js';
+
+// Array stacking, splitting, reshaping, broadcasting, flipping, padding, and editing (#1611).
+export * from './array-manipulation/index.js';
+
+// Unified dispatchers for operations shared across array/list parity families.
+export {
+  unifiedPartition as partition,
+  unifiedSplit as split,
+  unifiedAppend as append,
+  unifiedInsert as insert,
+  unifiedDeleteElements as deleteElements,
+  unifiedPermute as permute,
+} from './unified/array-ops.js';
 
 // Numeric precision, machine-limit constants, predicates, real exponent, rational
 // decomposition, and numerical chopping (#1607, #1605), owned by @danielsimonjr/mathts-core.

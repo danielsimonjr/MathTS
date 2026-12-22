@@ -70,6 +70,11 @@ const COMPAT_EXPRESSION_HIDDEN_NAMES: ReadonlySet<string> = new Set([
   'SymbolNode',
   'Unit',
   'compatBlockResultSet',
+  // Native #1676 / #1709 extensions that mathjs does not define. Its embedded docs
+  // (`x = cos(angle)`) and parser corpus (`3i0`) use these names as free symbols and
+  // expect `Undefined symbol`; an imported value of the same name still wins.
+  'angle',
+  'i0',
 ]);
 import {
   createCompatExpressionBindings,

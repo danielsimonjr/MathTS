@@ -31,6 +31,7 @@ export * from './calculus.js';
 export * from './transforms.js';
 export * from './series.js';
 export * from './solver.js';
+export * from './symbolic-sum-prod.js';
 export * from './assumptions.js';
 export * from './advanced.js';
 export * from './batch.js';

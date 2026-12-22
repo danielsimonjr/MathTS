@@ -2,19 +2,23 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
-import { eig, svd, transposeNestedArray as transpose } from '@danielsimonjr/mathts-matrix';
+import {
+  jordanDecomposition,
+  svd,
+  transposeNestedArray as transpose,
+} from '@danielsimonjr/mathts-matrix';
 import {
   cloneRows as cloneMatrix,
   identityRows as eye,
   multiplyRows as matMul,
   assertSquare,
 } from './helpers.js';
-import { matrixRank } from './polynomial-rank.js';
 
-type f64 = number;
-type i32 = number;
-
-export { cholesky, type CholeskyResult } from '@danielsimonjr/mathts-matrix/internal';
+export {
+  cholesky,
+  type CholeskyResult,
+  type CholeskyUpperArrayResult,
+} from '@danielsimonjr/mathts-matrix/internal';
 
 // =============================================================================
 // 5. Hessenberg Form — Householder Reduction
@@ -200,215 +204,7 @@ export interface JordanResult {
  */
 export function jordanForm(AInput: NativeMatrixInput<number[][]>): JordanResult {
   const A: number[][] = nativeMatrixRows(AInput);
-  const n = assertSquare(A, 'jordanForm');
-  const { values, vectors } = eig(A, { computeVectors: true });
-
-  // Group eigenvalues by value (cluster nearby eigenvalues)
-  const tol = 1e-8;
-  const clusters: { value: f64; indices: i32[] }[] = [];
-
-  for (let i = 0; i < values.length; i++) {
-    const re = values[i].re;
-    let found = false;
-    for (const cluster of clusters) {
-      if (Math.abs(cluster.value - re) < tol) {
-        cluster.indices.push(i);
-        found = true;
-        break;
-      }
-    }
-    if (!found) {
-      clusters.push({ value: re, indices: [i] });
-    }
-  }
-
-  // Sort clusters by eigenvalue
-  clusters.sort((a, b) => a.value - b.value);
-
-  // Build Jordan form
-  const J: number[][] = Array.from({ length: n }, () => new Array(n).fill(0));
-  const Pcols: number[][] = []; // columns of P
-
-  let pos = 0;
-  for (const cluster of clusters) {
-    const lambda = cluster.value;
-    const algebraicMult = cluster.indices.length;
-
-    // Compute geometric multiplicity: dim(null(A - lambda*I))
-    const AminusLI = cloneMatrix(A);
-    for (let i = 0; i < n; i++) AminusLI[i][i] -= lambda;
-
-    const geoMult = n - matrixRankInternal(AminusLI, tol);
-
-    if (geoMult >= algebraicMult) {
-      // All eigenvectors exist — diagonal block
-      for (let k = 0; k < algebraicMult; k++) {
-        J[pos + k][pos + k] = lambda;
-        Pcols.push(vectors[cluster.indices[k]]);
-      }
-    } else {
-      // Need Jordan blocks — find generalized eigenvectors
-      const blocks = buildJordanBlocks(A, lambda, algebraicMult, geoMult, n, tol);
-      for (const block of blocks) {
-        for (let k = 0; k < block.size; k++) {
-          J[pos + k][pos + k] = lambda;
-          if (k < block.size - 1) {
-            J[pos + k][pos + k + 1] = 1; // superdiagonal 1s
-          }
-          Pcols.push(block.vectors[k]);
-        }
-        pos += block.size;
-      }
-      continue; // pos already advanced
-    }
-
-    pos += algebraicMult;
-  }
-
-  // Assemble P from columns
-  const P = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (_, j) => (j < Pcols.length ? Pcols[j][i] : i === j ? 1 : 0))
-  );
-
+  assertSquare(A, 'jordanForm');
+  const { J, P } = jordanDecomposition(A);
   return { J, P };
-}
-
-/**
- * Rank used by the Jordan-form null-space walk.
- *
- * The old body counted nonzero rows of `rowReduce` the same way as
- * {@link matrixRank} (one increment per row that holds an entry above `tol`).
- * Both live in this file, so the second copy delegates.
- */
-function matrixRankInternal(A: number[][], tol: f64): i32 {
-  return matrixRank(A, tol);
-}
-
-/**
- * Build the Jordan chains of a repeated real eigenvalue (#1601).
- *
- * Let `N = A - lambda*I` and `d_k = dim ker N^k`. The number of blocks of size at
- * least k is `d_k - d_(k-1)`. Chains are built from the longest blocks down: at
- * level k, the chain tops are vectors in `ker N^k` that are independent of
- * `ker N^(k-1)` together with the images `N v` of the tops already chosen at
- * higher levels. Each top `v` gives the chain `N^(k-1) v, ..., N v, v`, ordered so
- * that the eigenvector comes first and `A p_(j+1) = lambda p_(j+1) + p_j`.
- */
-function buildJordanBlocks(
-  A: number[][],
-  lambda: f64,
-  algebraicMult: i32,
-  _geoMult: i32,
-  n: i32,
-  tol: f64
-): Array<{ size: i32; vectors: number[][] }> {
-  const N = cloneMatrix(A);
-  for (let i = 0; i < n; i++) N[i][i] -= lambda;
-
-  const powers: number[][][] = [eye(n)];
-  const dims: number[] = [0];
-  const kernels: number[][][] = [[]];
-  for (let k = 1; k <= algebraicMult + 1; k++) {
-    powers.push(matMul(powers[k - 1], N));
-    const basis = nullSpaceBasis(powers[k], n);
-    kernels.push(basis);
-    dims.push(basis.length);
-    if (basis.length >= algebraicMult && k > 1 && dims[k] === dims[k - 1]) break;
-  }
-  let m = 1;
-  while (m < dims.length - 1 && dims[m] < algebraicMult) m++;
-
-  const blocks: Array<{ size: i32; vectors: number[][] }> = [];
-  // Tops chosen at levels above the current one, mapped down by powers of N.
-  let higherTops: Array<{ level: number; top: number[] }> = [];
-  for (let k = m; k >= 1; k--) {
-    const span: number[][] = [...kernels[k - 1]];
-    for (const h of higherTops) span.push(applyPower(N, h.top, h.level - k));
-    const independent = extendIndependent(span, kernels[k], n, tol);
-    const newTops: Array<{ level: number; top: number[] }> = [];
-    for (const top of independent) {
-      const chain: number[][] = [];
-      for (let j = k - 1; j >= 0; j--) chain.push(applyPower(N, top, j));
-      blocks.push({ size: k, vectors: chain });
-      newTops.push({ level: k, top });
-    }
-    higherTops = [...higherTops, ...newTops];
-  }
-  return blocks;
-}
-
-/** Apply `M` to `v`, `times` times. */
-function applyPower(M: number[][], v: number[], times: number): number[] {
-  let out = v.slice();
-  for (let t = 0; t < times; t++) {
-    out = M.map((row) => row.reduce((s, x, j) => s + x * out[j], 0));
-  }
-  return out;
-}
-
-/** Basis of the null space of the n x n matrix `M`, via reduced row echelon form. */
-function nullSpaceBasis(M: number[][], n: number): number[][] {
-  const R = M.map((row) => row.slice());
-  const scale = Math.max(1, ...M.flat().map((x) => Math.abs(x)));
-  const eps = 1e-10 * scale;
-  const pivotCols: number[] = [];
-  let row = 0;
-  for (let col = 0; col < n && row < n; col++) {
-    let best = row;
-    for (let r = row + 1; r < n; r++) if (Math.abs(R[r][col]) > Math.abs(R[best][col])) best = r;
-    if (Math.abs(R[best][col]) <= eps) continue;
-    [R[row], R[best]] = [R[best], R[row]];
-    const p = R[row][col];
-    for (let c = 0; c < n; c++) R[row][c] /= p;
-    for (let r = 0; r < n; r++) {
-      if (r === row) continue;
-      const f = R[r][col];
-      if (f !== 0) for (let c = 0; c < n; c++) R[r][c] -= f * R[row][c];
-    }
-    pivotCols.push(col);
-    row++;
-  }
-  const basis: number[][] = [];
-  for (let free = 0; free < n; free++) {
-    if (pivotCols.includes(free)) continue;
-    const v = new Array<number>(n).fill(0);
-    v[free] = 1;
-    pivotCols.forEach((pc, r) => {
-      v[pc] = -R[r][free];
-    });
-    basis.push(v);
-  }
-  return basis;
-}
-
-/**
- * Vectors from `candidates` that extend `span` to an independent set; returns only
- * the newly added vectors. Independence is tested with modified Gram-Schmidt.
- */
-function extendIndependent(
-  span: number[][],
-  candidates: number[][],
-  n: number,
-  _tol: number
-): number[][] {
-  const ortho: number[][] = [];
-  const addIfIndependent = (v: number[], keep: boolean): boolean => {
-    let w = v.slice();
-    const norm0 = Math.hypot(...w);
-    for (let pass = 0; pass < 2; pass++) {
-      for (const q of ortho) {
-        const d = q.reduce((s, x, i) => s + x * w[i], 0);
-        w = w.map((x, i) => x - d * q[i]);
-      }
-    }
-    const norm = Math.hypot(...w);
-    if (norm <= 1e-9 * Math.max(norm0, 1e-300) || norm0 === 0) return false;
-    ortho.push(w.map((x) => x / norm));
-    return keep;
-  };
-  for (const v of span) addIfIndependent(v, false);
-  const added: number[][] = [];
-  for (const v of candidates) if (addIfIndependent(v, true)) added.push(v);
-  void n;
-  return added;
 }

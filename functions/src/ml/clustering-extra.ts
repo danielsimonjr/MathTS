@@ -1,4 +1,7 @@
 export {
+  type KMeansDistance,
+  type KMeansInit,
+  type KMeansOptions,
   type KMeansResult,
   kmeans,
   spectralClustering,

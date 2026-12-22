@@ -32,6 +32,17 @@ interface EventSpec {
 /** One event, or an array of events, accepted by the `events` option. */
 type ODEEvents = EventFunction | EventSpec | Array<EventFunction | EventSpec>;
 
+/** Structural dense-output interpolant interface attached when `denseOutput: true`. */
+export interface DenseSolutionEvaluator {
+  readonly ts: readonly number[];
+  readonly tMin: number;
+  readonly tMax: number;
+  readonly ascending: boolean;
+  eval(t: number): number[];
+  evalMany(ts: readonly number[]): number[][];
+  evalDerivative(t: number): number[];
+}
+
 /**
  * Callback invoked after each accepted ODE integration step (Mathematica `StepMonitor` semantics).
  */
@@ -86,21 +97,75 @@ export interface WorkingPrecisionSpec {
  * Options for ODE solver
  */
 export interface ODEOptions {
-  method?: 'RK23' | 'RK45' | 'Rosenbrock' | 'RODAS' | 'BDF' | 'Radau' | 'Stiffb' | 'Stiffr';
+  method?:
+    | 'RK23'
+    | 'RK45'
+    | 'DOP853'
+    | 'Rosenbrock'
+    | 'RODAS'
+    | 'BDF'
+    | 'Radau'
+    | 'Stiffb'
+    | 'Stiffr'
+    | 'LSODA'
+    | 'Adams'
+    | 'AdamsBDF'
+    | 'TR'
+    | 'TRBDF2'
+    | 'ode23t'
+    | 'ode23tb'
+    | 'RK78'
+    | 'ode78'
+    | 'RK89'
+    | 'ode89'
+    | 'Bulstoer';
   /** Finite, strictly positive error tolerance. */
   tol?: number;
+  /** Relative error tolerance (scipy `solve_ivp` parity). */
+  rtol?: number;
+  /** Absolute error tolerance, scalar or per-component vector (scipy `solve_ivp` parity). */
+  atol?: number | number[];
   firstStep?: number | BigNumber | Unit;
   minStep?: number | BigNumber | Unit;
   maxStep?: number | BigNumber | Unit;
   minDelta?: number;
   maxDelta?: number;
   maxIter?: number;
+  /** Explicit output evaluation times within `tspan` (scipy `t_eval` parity). */
+  tEval?: number[];
+  /** When `true`, attach a continuous dense-output interpolant as `sol` (scipy `dense_output` parity). */
+  denseOutput?: boolean;
+  /** When `true`, `func(t, Y)` accepts a 2D column-batched state array for Jacobian evaluation. */
+  vectorized?: boolean;
   /**
    * Analytic Jacobian ∂fᵢ/∂yⱼ of the forcing function, used by the stiff methods (`Rosenbrock`,
-   * `RODAS`, `BDF`, `Radau`, `Stiffb`, `Stiffr`) in place of the default finite-difference
-   * Jacobian. Must return an n×n matrix (n = state dimension). Ignored by explicit RK methods.
+   * `RODAS`, `BDF`, `Radau`, `Stiffb`, `Stiffr`, `LSODA`, `TR`, `TRBDF2`) in place of finite differences.
+   * Must return an n×n matrix (n = state dimension). Ignored by explicit RK methods.
    */
-  jac?: (t: number, y: number[]) => number[][];
+  jac?:
+    | ((t: number, y: number[]) => number[][])
+    | number[][]
+    | {
+        jacobian?: ((t: number, y: number[]) => number[][]) | number[][];
+        sparsityPattern?: number[][];
+        vectorized?: boolean;
+      };
+  /** Binary sparsity pattern matrix (`n x n`) for compressed sparse finite-difference Jacobians. */
+  jacSparsity?: number[][];
+  /** Alias for `jacSparsity` (MATLAB naming). */
+  jacPattern?: number[][];
+  /** Mass matrix `M(t, y)` for solving `M(t, y) y' = f(t, y)`. */
+  massMatrix?:
+    | number[][]
+    | ((t: number, y: number[]) => number[][])
+    | {
+        massMatrix: number[][] | ((t: number, y: number[]) => number[][]);
+        stateDependence: 'none' | 'weak' | 'strong';
+        singular: 'yes' | 'no' | 'maybe';
+        constant: boolean;
+      };
+  /** Optional evaluation/step monitor callback (Mathematica `EvaluationMonitor` parity). */
+  evaluationMonitor?: (t: number, y: number[], info?: { step?: number; stage?: string }) => void;
   /**
    * Event detection (scipy `solve_ivp`-style). One event function `g(t, y)` or an array of them;
    * `solveODE` locates each zero crossing between accepted steps and reports it in `tEvents`/
@@ -130,10 +195,12 @@ export interface ODEOptions {
  * Solution result from ODE solver
  */
 export interface SolveODESolution<T = unknown> {
-  /** Times of the accepted steps, starting at `tspan[0]`. */
+  /** Times of the accepted steps (or `tEval` points), starting at `tspan[0]`. */
   t: T[];
   /** States: `y[i]` is the state vector (length of `y0`) at `t[i]`, so `y.length === t.length`. */
   y: T[];
+  /** Continuous dense-output interpolant (present when `denseOutput: true`). */
+  sol?: DenseSolutionEvaluator;
   /** Event crossing times, one array per event function (present only when `events` was given). */
   tEvents?: number[][];
   /** Event states, one array per event function, aligned with `tEvents`. */

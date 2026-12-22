@@ -5,7 +5,18 @@ import {
   polyToString as idealPolyToString,
 } from '../polynomial/ideal.js';
 import { derivativeOfAdditiveTerms } from '../expression-adapters/string-derivative.js';
-import { simplifyPolynomialText } from '../polynomial/canonical-form.js';
+import { type AssumptionInput } from './assumptions-store.js';
+import {
+  COMBINE_TARGETS,
+  type CasSimplifyOptions,
+  type CombineOptions,
+  type CombineTarget,
+  combineAst,
+  complexExpandAst,
+  functionExpandAst,
+  powerExpandAst,
+  simplifyExprAst,
+} from './symbolic-simplify.js';
 
 type f64 = number;
 
@@ -29,18 +40,134 @@ export function tangentLine(f: (x: number) => number, x0: f64): [f64, f64] {
   return [slope, intercept];
 }
 
+/** Format a real number cleanly for symbolic inequality / algebraic output. */
+function formatCleanNumber(v: number): string {
+  const clean = Object.is(v, -0) ? 0 : v;
+  const rounded = Math.round(clean);
+  if (Math.abs(clean - rounded) <= 1e-12 * Math.max(1, Math.abs(rounded))) {
+    return String(rounded);
+  }
+  return String(Number(clean.toPrecision(12)));
+}
+
+/** Flip a strict/non-strict comparison operator when multiplying an inequality by a negative number. */
+function flipComparisonOp(op: '<' | '<=' | '>' | '>='): '<' | '<=' | '>' | '>=' {
+  if (op === '<') return '>';
+  if (op === '<=') return '>=';
+  if (op === '>') return '<';
+  return '<=';
+}
+
+/** Try to reduce a 1-variable linear or quadratic polynomial inequality (`lhs < rhs`, etc.). */
+function tryReduceInequality(trimmed: string): string | null {
+  const match = trimmed.match(/^(.+?)\s*(<=|>=|<|>)\s*(.+)$/);
+  if (!match) return null;
+  const lhs = match[1].trim();
+  const rawOp = match[2];
+  const rhs = match[3].trim();
+  if (rawOp !== '<' && rawOp !== '<=' && rawOp !== '>' && rawOp !== '>=') return null;
+  // Reject chained inequalities (e.g. a < b < c) or non-single comparisons
+  if (/[<>]/.test(lhs) || /[<>]/.test(rhs)) return null;
+  const diffExpr = `(${lhs}) - (${rhs})`;
+  const varMatches = diffExpr.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [];
+  const vars = [...new Set(varMatches)].sort();
+  if (vars.length > 1) return null;
+
+  let poly: ReturnType<typeof polyFromExpression>;
+  try {
+    poly = polyFromExpression(diffExpr, vars.length === 1 ? vars : ['x']);
+  } catch {
+    return null;
+  }
+
+  let deg = 0;
+  for (const term of poly) {
+    const p = term.powers[0] ?? 0;
+    if (p > deg) deg = p;
+  }
+  if (deg > 2) return null;
+
+  const coeffs = [0, 0, 0];
+  for (const term of poly) {
+    const p = term.powers[0] ?? 0;
+    coeffs[p] += term.coeff;
+  }
+  const [c, b, a] = coeffs;
+  const v = vars[0] ?? 'x';
+  const tol = 1e-12;
+
+  // Degree 0: c op 0
+  if (Math.abs(a) <= tol && Math.abs(b) <= tol) {
+    const holds = rawOp === '<' ? c < 0 : rawOp === '<=' ? c <= 0 : rawOp === '>' ? c > 0 : c >= 0;
+    return holds ? 'true' : 'false';
+  }
+
+  // Degree 1: b*v + c op 0
+  if (Math.abs(a) <= tol) {
+    const op = b < 0 ? flipComparisonOp(rawOp) : rawOp;
+    const root = -c / b;
+    return `${v} ${op} ${formatCleanNumber(root)}`;
+  }
+
+  // Degree 2: a*v^2 + b*v + c op 0 -> normalize to a > 0
+  const op = a < 0 ? flipComparisonOp(rawOp) : rawOp;
+  const an = a < 0 ? -a : a;
+  const bn = a < 0 ? -b : b;
+  const cn = a < 0 ? -c : c;
+  const disc = bn * bn - 4 * an * cn;
+
+  if (disc < -tol) {
+    return op === '>' || op === '>=' ? 'true' : 'false';
+  }
+  if (Math.abs(disc) <= tol) {
+    const r = formatCleanNumber(-bn / (2 * an));
+    if (op === '>') return `${v} != ${r}`;
+    if (op === '>=') return 'true';
+    if (op === '<') return 'false';
+    return `${v} == ${r}`;
+  }
+
+  // Two distinct real roots r1 < r2
+  const sqrtDisc = Math.sqrt(disc);
+  const r1Num = (-bn - sqrtDisc) / (2 * an);
+  const r2Num = (-bn + sqrtDisc) / (2 * an);
+  let r1Str = formatCleanNumber(r1Num);
+  let r2Str = formatCleanNumber(r2Num);
+  // Preserve exact radicals for pure quadratics x^2 op k with positive non-square integer k
+  if (Math.abs(bn) <= tol) {
+    const k = -cn / an;
+    const kInt = Math.round(k);
+    if (kInt > 0 && Math.abs(k - kInt) <= tol) {
+      const sq = Math.round(Math.sqrt(kInt));
+      if (sq * sq !== kInt) {
+        r1Str = `-sqrt(${kInt})`;
+        r2Str = `sqrt(${kInt})`;
+      }
+    }
+  }
+  if (op === '<') return `${r1Str} < ${v} && ${v} < ${r2Str}`;
+  if (op === '<=') return `${r1Str} <= ${v} && ${v} <= ${r2Str}`;
+  if (op === '>') return `${v} < ${r1Str} || ${v} > ${r2Str}`;
+  return `${v} <= ${r1Str} || ${v} >= ${r2Str}`;
+}
+
 /**
- * Reduce an expression to its simplest form.
+ * Reduce an expression or single-variable polynomial inequality to its simplest form.
  *
- * @param expr - Expression string
+ * Evaluates pure numeric expressions and reduces 1-variable linear and quadratic
+ * inequalities (`x^2 < 4` -> `'-2 < x && x < 2'`, `2*x + 1 > 5` -> `'x > 2'`).
+ *
+ * @param expr - Expression or inequality string
  * @returns Reduced expression
  */
 export function reduce(expr: string): string {
   const trimmed = expr.trim();
+  const ineq = tryReduceInequality(trimmed);
+  if (ineq !== null) return ineq;
   try {
     if (/^[\d\s+\-*/().^]+$/.test(trimmed)) {
       const jsExpr = trimmed.replace(/\^/g, '**');
-      const result = Function('"use strict"; return (' + jsExpr + ')')();
+      const result: unknown = Function('"use strict"; return (' + jsExpr + ')')();
       if (typeof result === 'number' && isFinite(result)) {
         return String(result);
       }
@@ -52,30 +179,72 @@ export function reduce(expr: string): string {
 }
 
 /**
- * Combine two expressions by addition.
+ * Combine terms of a target function family (`'log'`, `'ln'`, `'exp'`,
+ * `'power'`, `'sincos'`, `'sinhcosh'`, `'atan'`, `'gamma'`, `'trig'`, `'hyp'`,
+ * `'all'`, or an array of targets) matching MATLAB `combine(expr, target)`.
  *
- * @param a - First expression
- * @param b - Second expression
+ * For backwards compatibility, passing two arbitrary non-target expression
+ * strings `combine(a, b)` still returns `a.trim() + ' + ' + b.trim()`.
+ *
+ * @param expr - Expression string (or first summand for 2-expression addition)
+ * @param targetOrExpr - MATLAB target keyword / target array, or second expression string
+ * @param options - Optional MATLAB combine options (valid only with a target)
  * @returns Combined expression string
  */
-export function combine(a: string, b: string): string {
-  if (arguments.length !== 2 || typeof a !== 'string' || typeof b !== 'string') {
+export function combine(
+  expr: string,
+  target: CombineTarget | readonly CombineTarget[],
+  options?: CombineOptions
+): string;
+/** Combine two expression strings by addition (legacy 2-expression form). */
+export function combine(a: string, b: string): string;
+/** Implementation of `combine`. */
+export function combine(
+  a: string,
+  b: string | CombineTarget | readonly CombineTarget[],
+  options?: CombineOptions
+): string {
+  const isTargetArray = Array.isArray(b);
+  const isTargetString = typeof b === 'string' && COMBINE_TARGETS.has(b);
+  const hasOptions = options !== undefined;
+
+  if (typeof a !== 'string') {
     throw new TypeError('combine expects two string expressions');
+  }
+  if (isTargetArray) {
+    if (arguments.length > 3 || (hasOptions && (typeof options !== 'object' || options === null))) {
+      throw new TypeError('combine expects two string expressions');
+    }
+    return combineAst(a, b, options);
+  }
+  if (typeof b !== 'string') {
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (arguments.length === 3) {
+    if (isTargetString && typeof options === 'object' && options !== null) {
+      return combineAst(a, b as CombineTarget, options);
+    }
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (arguments.length !== 2) {
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (isTargetString) {
+    return combineAst(a, b as CombineTarget);
   }
   return a.trim() + ' + ' + b.trim();
 }
 
 /**
- * Expand complex-valued expressions using i^2 = -1.
+ * Expand complex-valued expressions into real and imaginary parts assuming
+ * variables (other than `complexVars`) are real (Mathematica `ComplexExpand`).
  *
  * @param expr - Expression string
+ * @param complexVars - Optional list of variables treated as complex rather than real
  * @returns Expanded expression
  */
-export function complexExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/i\^2/g, '(-1)');
-  result = result.replace(/i\s*\*\s*i/g, '(-1)');
-  return result;
+export function complexExpand(expr: string, complexVars?: readonly string[]): string {
+  return complexExpandAst(expr, complexVars);
 }
 
 /**
@@ -94,29 +263,32 @@ export function normalForm(expr: string): string {
 }
 
 /**
- * Expand powers in an expression.
+ * Expand powers, roots, and logarithms over the parsed AST (Mathematica
+ * `PowerExpand`), respecting active or passed assumptions.
  *
  * @param expr - Expression string
+ * @param options - Optional local assumptions
  * @returns Expanded expression
  */
-export function powerExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/\((\w+)\s*\*\s*(\w+)\)\^(\d+)/g, '$1^$3 * $2^$3');
-  result = result.replace(
-    /\((\w+)\^(\d+)\)\^(\d+)/g,
-    (_: string, base: string, m: string, n: string) => base + '^' + parseInt(m) * parseInt(n)
-  );
-  return result;
+export function powerExpand(expr: string, options?: { assumptions?: AssumptionInput }): string {
+  return powerExpandAst(expr, options);
 }
 
 /**
- * Full simplification -- more aggressive than basic simplify.
+ * Full symbolic simplification — applies exact rational arithmetic, polynomial
+ * canonicalization & GCD cancellation, trigonometric & hyperbolic identities,
+ * exp/log/sqrt inverses, and assumption-aware rules over the parsed AST.
  *
  * @param expr - Expression string
+ * @param options - Optional simplification options (assumptions, complexityFunction, etc.)
  * @returns Fully simplified expression
  */
-export function fullSimplify(expr: string): string {
-  return simplifyPolynomialText(expr.trim()) ?? reduce(expr);
+export function fullSimplify(expr: string, options?: CasSimplifyOptions): string {
+  if (typeof expr !== 'string') {
+    throw new TypeError(`fullSimplify expects a string expression, got ${typeof expr}`);
+  }
+  const simplified = simplifyExprAst(expr, options, options?.assumptions === undefined);
+  return simplified === expr.trim() ? reduce(expr) : simplified;
 }
 
 /**
@@ -134,46 +306,65 @@ export function element<T>(arr: T[], index: number): T {
 }
 
 /**
- * Eliminate a variable from a system of polynomial equations (`"lhs = rhs"`
- * strings) by computing the ELIMINATION IDEAL: a lex Gröbner basis with the
- * eliminated variable ordered first, keeping the basis elements free of it.
+ * Eliminate one or more variables from a system of polynomial equations
+ * (`"lhs = rhs"` or bare polynomial `"expr"` treated as `"expr = 0"`) by
+ * computing the elimination ideal: a lex Gröbner basis with the eliminated
+ * variable(s) ordered first, keeping the basis elements free of them.
  * Returns the surviving relations as `"<poly> = 0"` strings.
  *
- * B-5: the former implementation returned decorative strings
- * (`"(A) - (B) [x eliminated]"`) — not equations — and echoed non-equation
- * input unchanged. It now performs real elimination and throws on input it
- * cannot parse as polynomial equations.
- *
- * @param system - Array of equation strings (`"lhs = rhs"` — the `=` is required)
- * @param variable - Variable to eliminate
+ * @param system - Array of equation or polynomial strings
+ * @param variable - Variable name or array of variable names to eliminate
  * @returns The eliminated system as `"<poly> = 0"` strings
  */
-export function eliminate(system: string[], variable: string): string[] {
+export function eliminate(system: string[], variable: string | string[]): string[] {
+  if (!Array.isArray(system) || system.length === 0) {
+    throw new TypeError('eliminate: system must be a non-empty array of equation strings');
+  }
+  const elimVars = Array.isArray(variable) ? variable : [variable];
+  if (elimVars.length === 0 || elimVars.some((v) => typeof v !== 'string' || v.trim() === '')) {
+    throw new TypeError('eliminate: variable must be a non-empty string or string array');
+  }
+  const elimSet = new Set(elimVars);
   // Discover the variable set from the equations themselves (AST symbols).
   const symbols = new Set<string>();
   const polysSrc: string[] = [];
   for (const eq of system) {
-    const parts = eq.split('=');
-    if (parts.length !== 2) {
-      throw new Error(`eliminate: '${eq}' is not an equation (expected exactly one '=')`);
+    if (typeof eq !== 'string' || eq.trim() === '') {
+      throw new TypeError('eliminate: every equation in system must be a non-empty string');
     }
-    const polySrc = `(${parts[0]}) - (${parts[1]})`;
+    let polySrc: string;
+    if (eq.includes('=')) {
+      const parts = eq.split('=');
+      if (parts.length !== 2) {
+        throw new Error(`eliminate: '${eq}' is not an equation (expected at most one '=')`);
+      }
+      polySrc = `(${parts[0]}) - (${parts[1]})`;
+    } else {
+      polySrc = eq.trim();
+    }
     polysSrc.push(polySrc);
     for (const m of polySrc.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) symbols.add(m[0]);
   }
-  if (!symbols.has(variable)) {
-    // Nothing to eliminate — the system is already free of the variable.
-    return polysSrc.map((s) => `${s} = 0`);
+  const activeElim = elimVars.filter((v) => symbols.has(v));
+  const otherVars = [...symbols].filter((s) => !elimSet.has(s)).sort();
+  const vars = [...activeElim, ...otherVars];
+  // Parse all polynomials up front so invalid syntax (e.g. 'not an equation') always throws.
+  const parsed = polysSrc.map((s) => polyFromExpression(s, vars.length > 0 ? vars : ['_']));
+  if (activeElim.length === 0) {
+    return parsed.map((p) => `${idealPolyToString(p, vars.length > 0 ? vars : ['_'])} = 0`);
   }
-  // Lex order with the eliminated variable FIRST (most significant), so the
-  // basis elements whose leading terms avoid it form the elimination ideal.
-  const vars = [variable, ...[...symbols].filter((s) => s !== variable).sort()];
-  const parsed = polysSrc.map((s) => polyFromExpression(s, vars));
   const basis = buchberger(parsed);
-  const survived = basis.filter((b) => b.every((t) => t.powers[0] === 0));
+  const survived = basis.filter((b) =>
+    b.every((t) => {
+      for (let i = 0; i < activeElim.length; i++) {
+        if (t.powers[i] !== 0) return false;
+      }
+      return true;
+    })
+  );
   if (survived.length === 0) {
     throw new Error(
-      `eliminate: no relations survive eliminating '${variable}' (system may be underdetermined)`
+      `eliminate: no relations survive eliminating '${elimVars.join(', ')}' (system may be underdetermined)`
     );
   }
   return survived.map((b) => `${idealPolyToString(b, vars)} = 0`);
@@ -205,16 +396,12 @@ export function symbolicPartialDerivative(expr: string, variable: string): strin
 }
 
 /**
- * Expand special function expressions.
+ * Expand elementary and special function expressions over the parsed AST
+ * (Mathematica `FunctionExpand`).
  *
  * @param expr - Expression string
  * @returns Expanded expression
  */
 export function functionExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/exp\((\w+)\s*\+\s*(\w+)\)/g, 'exp($1)*exp($2)');
-  result = result.replace(/ln\((\w+)\s*\*\s*(\w+)\)/g, 'ln($1) + ln($2)');
-  result = result.replace(/ln\((\w+)\s*\/\s*(\w+)\)/g, 'ln($1) - ln($2)');
-  result = result.replace(/ln\((\w+)\^(\d+)\)/g, '$2*ln($1)');
-  return result;
+  return functionExpandAst(expr);
 }

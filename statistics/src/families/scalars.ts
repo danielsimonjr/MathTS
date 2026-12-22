@@ -68,19 +68,6 @@ export function _gamma(x: f64): f64 {
 }
 
 /**
- * Log-factorial using Stirling for large n.
- */
-export function _logFactorial(n: number): f64 {
-  if (n <= 1) return 0;
-  if (n <= 20) {
-    let result = 0;
-    for (let i = 2; i <= n; i++) result += Math.log(i);
-    return result;
-  }
-  return 0.5 * Math.log(2 * Math.PI * n) + n * Math.log(n) - n + 1 / (12 * n);
-}
-
-/**
  * Continuous CDF given through its lower tail `cdf` and its upper tail `sf`. Both are
  * non-decreasing / non-increasing in x. Each tail is accurate where it is small, so the
  * inversion compares against the smaller of p and 1 - p and never loses the tail to

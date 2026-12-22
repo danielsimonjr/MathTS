@@ -7,20 +7,20 @@
  */
 
 import {
-  assertFiniteScalar,
+  assertRegionFiniteScalar,
   assertIntRange,
   cross3,
-  invertSquareMatrix,
+  invertRegionSquareMatrix,
   isMeshRegion,
   isPolygonRegion,
   isPolyhedronRegion,
   isRegion,
   orthonormalBasis,
-  solveLinearSystem,
+  solveRegionLinearSystem,
   squareMatrixDet,
   toPoint,
   toPoints,
-  unitBallVolume,
+  regionUnitBallVolume,
   vecDist,
   vecDot,
   vecNorm,
@@ -30,8 +30,8 @@ import {
   type CSGTreeNode,
   type LinearFractionalTransformObject,
   type MeshCells,
-  type MeshRegion,
-  type Region,
+  type DiscreteMeshRegionObject,
+  type GeometricRegionSpec,
 } from './region-types.js';
 import { canonicalizePolygon } from './triangles-spheres-predicates.js';
 import { canonicalizePolyhedron, createMeshRegion } from './meshes-polyhedra.js';
@@ -41,17 +41,17 @@ import { canonicalizePolyhedron, createMeshRegion } from './meshes-polyhedra.js'
 // =============================================================================
 
 /** Empty geometric region in `R^d` (`EmptyRegion[d]`). */
-export interface EmptyRegionObject extends Region {
+export interface EmptyRegionObject extends GeometricRegionSpec {
   readonly kind: 'empty';
 }
 
 /** Full Euclidean space `R^d` (`FullRegion[d]`). */
-export interface FullRegionObject extends Region {
+export interface FullRegionObject extends GeometricRegionSpec {
   readonly kind: 'full';
 }
 
 /** Affine subspace `p + span(directions)` in `R^d` (`AffineSpace`). */
-export interface AffineSpaceRegion extends Region {
+export interface AffineSpaceRegion extends GeometricRegionSpec {
   readonly kind: 'affineSpace';
   /** Base point on the affine subspace. */
   readonly origin: number[];
@@ -60,7 +60,7 @@ export interface AffineSpaceRegion extends Region {
 }
 
 /** Affine half-space `p + span(basis) + R_+ * ray` in `R^d` (`AffineHalfSpace`). */
-export interface AffineHalfSpaceRegion extends Region {
+export interface AffineHalfSpaceRegion extends GeometricRegionSpec {
   readonly kind: 'affineHalfSpace';
   /** Base point on the boundary affine space. */
   readonly origin: number[];
@@ -71,7 +71,7 @@ export interface AffineHalfSpaceRegion extends Region {
 }
 
 /** Half-plane in 2-D or 3-D (`HalfPlane`). */
-export interface HalfPlaneRegion extends Region {
+export interface HalfPlaneRegion extends GeometricRegionSpec {
   readonly kind: 'halfPlane';
   /** Point on the boundary line. */
   readonly origin: number[];
@@ -82,7 +82,7 @@ export interface HalfPlaneRegion extends Region {
 }
 
 /** Hyperplane `{ x in R^d : normal · x == offset }` (`Hyperplane`). */
-export interface HyperplaneRegion extends Region {
+export interface HyperplaneRegion extends GeometricRegionSpec {
   readonly kind: 'hyperplane';
   /** Normal vector `n`. */
   readonly normal: number[];
@@ -91,7 +91,7 @@ export interface HyperplaneRegion extends Region {
 }
 
 /** 2-D infinite plane embedded in `R^d` (`d >= 2`) (`InfinitePlane`). */
-export interface InfinitePlaneRegion extends Region {
+export interface InfinitePlaneRegion extends GeometricRegionSpec {
   readonly kind: 'infinitePlane';
   /** Point on the plane. */
   readonly origin: number[];
@@ -102,7 +102,7 @@ export interface InfinitePlaneRegion extends Region {
 }
 
 /** 2-D circular annulus (`Annulus`). */
-export interface AnnulusRegion extends Region {
+export interface AnnulusRegion extends GeometricRegionSpec {
   readonly kind: 'annulus';
   /** Center `[cx, cy]`. */
   readonly center: [number, number];
@@ -113,7 +113,7 @@ export interface AnnulusRegion extends Region {
 }
 
 /** 2-D circular or elliptical chord-bounded segment (`DiskSegment`). */
-export interface DiskSegmentRegion extends Region {
+export interface DiskSegmentRegion extends GeometricRegionSpec {
   readonly kind: 'diskSegment';
   /** Center `[cx, cy]`. */
   readonly center: [number, number];
@@ -124,7 +124,7 @@ export interface DiskSegmentRegion extends Region {
 }
 
 /** Axis-aligned `d`-dimensional box (`Cuboid`). */
-export interface CuboidRegion extends Region {
+export interface CuboidRegion extends GeometricRegionSpec {
   readonly kind: 'cuboid';
   /** Lower corner `pMin`. */
   readonly min: number[];
@@ -133,7 +133,7 @@ export interface CuboidRegion extends Region {
 }
 
 /** 3-D solid circular cylinder (`Cylinder`). */
-export interface CylinderRegion extends Region {
+export interface CylinderRegion extends GeometricRegionSpec {
   readonly kind: 'cylinder';
   /** Axis endpoints `[p1, p2]`. */
   readonly endpoints: [[number, number, number], [number, number, number]];
@@ -144,7 +144,7 @@ export interface CylinderRegion extends Region {
 }
 
 /** 3-D solid right circular cone (`Cone`). */
-export interface ConeRegion extends Region {
+export interface ConeRegion extends GeometricRegionSpec {
   readonly kind: 'cone';
   /** `[baseCenter, apex]`. */
   readonly endpoints: [[number, number, number], [number, number, number]];
@@ -155,7 +155,7 @@ export interface ConeRegion extends Region {
 }
 
 /** `d`-dimensional filled ellipsoid (`Ellipsoid`). */
-export interface EllipsoidRegion extends Region {
+export interface EllipsoidRegion extends GeometricRegionSpec {
   readonly kind: 'ellipsoid';
   /** Center in `R^d`. */
   readonly center: number[];
@@ -166,7 +166,7 @@ export interface EllipsoidRegion extends Region {
 }
 
 /** 3-D solid torus of revolution about the z-axis (`FilledTorus`). */
-export interface FilledTorusRegion extends Region {
+export interface FilledTorusRegion extends GeometricRegionSpec {
   readonly kind: 'filledTorus';
   /** Center `[cx, cy, cz]`. */
   readonly center: [number, number, number];
@@ -179,7 +179,7 @@ export interface FilledTorusRegion extends Region {
 }
 
 /** Polyhedral conic hull `p + span(affineBasis) + cone(rays)` (`ConicHullRegion`). */
-export interface ConicHullRegionObject extends Region {
+export interface ConicHullRegionObject extends GeometricRegionSpec {
   readonly kind: 'conicHull';
   /** Base apex / origin point `p`. */
   readonly origin: number[];
@@ -190,10 +190,10 @@ export interface ConicHullRegionObject extends Region {
 }
 
 /** Preimage region `{ p in R^n : f(p) in base }` (`InverseTransformedRegion`). */
-export interface InverseTransformedRegionObject extends Region {
+export interface InverseTransformedRegionObject extends GeometricRegionSpec {
   readonly kind: 'inverseTransformed';
   /** Target region in codomain. */
-  readonly base: Region;
+  readonly base: GeometricRegionSpec;
   /** Forward map `p -> f(p)`. */
   readonly transform: (p: readonly number[]) => number[];
 }
@@ -306,7 +306,7 @@ function nnlsResidual(rays: readonly (readonly number[])[], b: readonly number[]
         Array.from({ length: k }, (_, c) => vecDot(rays[pIdx[a]], rays[pIdx[c]]))
       );
       const rhs = pIdx.map((j) => vecDot(rays[j], b));
-      const sol = solveLinearSystem(G, rhs, 1e-14);
+      const sol = solveRegionLinearSystem(G, rhs, 1e-14);
       if (sol === null) {
         // Linearly dependent ray added; remove it and exit inner loop
         passive[bestJ] = false;
@@ -698,7 +698,7 @@ export function hyperplane(
   }
   let offset = 0;
   if (typeof offsetOrPoint === 'number') {
-    offset = assertFiniteScalar('hyperplane', 'offset', offsetOrPoint);
+    offset = assertRegionFiniteScalar('hyperplane', 'offset', offsetOrPoint);
   } else if (offsetOrPoint !== undefined) {
     const pt = toPoint('hyperplane', offsetOrPoint, d);
     offset = vecDot(n, pt);
@@ -844,13 +844,13 @@ export function annulus(
   let r1: number;
   let r2: number;
   if (typeof radii === 'number') {
-    const r = assertFiniteScalar('annulus', 'radius', radii);
+    const r = assertRegionFiniteScalar('annulus', 'radius', radii);
     if (r < 0) throw new RangeError(`annulus: radius must be >= 0, got ${r}`);
     r1 = r / 2;
     r2 = r;
   } else if (Array.isArray(radii) && radii.length === 2) {
-    r1 = assertFiniteScalar('annulus', 'rInner', radii[0]);
-    r2 = assertFiniteScalar('annulus', 'rOuter', radii[1]);
+    r1 = assertRegionFiniteScalar('annulus', 'rInner', radii[0]);
+    r2 = assertRegionFiniteScalar('annulus', 'rOuter', radii[1]);
     if (r1 < 0 || r2 < r1) {
       throw new RangeError(`annulus: radii must satisfy 0 <= rInner <= rOuter, got [${r1}, ${r2}]`);
     }
@@ -860,8 +860,8 @@ export function annulus(
   if (!Array.isArray(angles) || angles.length !== 2) {
     throw new TypeError('annulus: angles must be [theta1, theta2]');
   }
-  const t1 = assertFiniteScalar('annulus', 'theta1', angles[0]);
-  const t2 = assertFiniteScalar('annulus', 'theta2', angles[1]);
+  const t1 = assertRegionFiniteScalar('annulus', 'theta1', angles[0]);
+  const t2 = assertRegionFiniteScalar('annulus', 'theta2', angles[1]);
   const a0 = Math.min(t1, t2);
   const a1 = Math.max(t1, t2);
   const span = Math.min(2 * Math.PI, a1 - a0);
@@ -950,13 +950,13 @@ export function diskSegment(
   let rx: number;
   let ry: number;
   if (typeof radii === 'number') {
-    const r = assertFiniteScalar('diskSegment', 'radius', radii);
+    const r = assertRegionFiniteScalar('diskSegment', 'radius', radii);
     if (r < 0) throw new RangeError(`diskSegment: radius must be >= 0, got ${r}`);
     rx = r;
     ry = r;
   } else if (Array.isArray(radii) && radii.length === 2) {
-    rx = assertFiniteScalar('diskSegment', 'rx', radii[0]);
-    ry = assertFiniteScalar('diskSegment', 'ry', radii[1]);
+    rx = assertRegionFiniteScalar('diskSegment', 'rx', radii[0]);
+    ry = assertRegionFiniteScalar('diskSegment', 'ry', radii[1]);
     if (rx < 0 || ry < 0) {
       throw new RangeError(`diskSegment: radii must be >= 0, got [${rx}, ${ry}]`);
     }
@@ -966,8 +966,8 @@ export function diskSegment(
   if (!Array.isArray(angles) || angles.length !== 2) {
     throw new TypeError('diskSegment: angles must be [theta1, theta2]');
   }
-  const t1 = assertFiniteScalar('diskSegment', 'theta1', angles[0]);
-  const t2 = assertFiniteScalar('diskSegment', 'theta2', angles[1]);
+  const t1 = assertRegionFiniteScalar('diskSegment', 'theta1', angles[0]);
+  const t2 = assertRegionFiniteScalar('diskSegment', 'theta2', angles[1]);
   const a0 = Math.min(t1, t2);
   const a1 = Math.max(t1, t2);
   const span = Math.min(2 * Math.PI, a1 - a0);
@@ -1113,7 +1113,7 @@ export function cylinder(
   if (pts.length !== 2) {
     throw new RangeError(`cylinder: expected 2 endpoints, got ${pts.length}`);
   }
-  const r = assertFiniteScalar('cylinder', 'radius', radius);
+  const r = assertRegionFiniteScalar('cylinder', 'radius', radius);
   if (r < 0) throw new RangeError(`cylinder: radius must be >= 0, got ${r}`);
   const p1: [number, number, number] = [pts[0][0], pts[0][1], pts[0][2]];
   const p2: [number, number, number] = [pts[1][0], pts[1][1], pts[1][2]];
@@ -1183,7 +1183,7 @@ export function cone(
   if (pts.length !== 2) {
     throw new RangeError(`cone: expected 2 endpoints [base, apex], got ${pts.length}`);
   }
-  const r = assertFiniteScalar('cone', 'radius', radius);
+  const r = assertRegionFiniteScalar('cone', 'radius', radius);
   if (r < 0) throw new RangeError(`cone: radius must be >= 0, got ${r}`);
   const p1: [number, number, number] = [pts[0][0], pts[0][1], pts[0][2]];
   const p2: [number, number, number] = [pts[1][0], pts[1][1], pts[1][2]];
@@ -1258,7 +1258,7 @@ export function ellipsoid(
     const axes: number[] = [];
     let prod = 1;
     for (let i = 0; i < d; i++) {
-      const r = assertFiniteScalar('ellipsoid', `semiAxes[${i}]`, semiAxesOrMatrix[i]);
+      const r = assertRegionFiniteScalar('ellipsoid', `semiAxes[${i}]`, semiAxesOrMatrix[i]);
       if (r <= 0) throw new RangeError(`ellipsoid: semi-axes must be > 0, got ${r}`);
       axes.push(r);
       prod *= r;
@@ -1266,7 +1266,7 @@ export function ellipsoid(
     const shapeMatrix: number[][] = Array.from({ length: d }, (_, i) =>
       Array.from({ length: d }, (_, j) => (i === j ? axes[i] * axes[i] : 0))
     );
-    const vol = unitBallVolume(d) * prod;
+    const vol = regionUnitBallVolume(d) * prod;
     return {
       _type: 'Region',
       kind: 'ellipsoid',
@@ -1303,7 +1303,7 @@ export function ellipsoid(
     if (!Array.isArray(row) || row.length !== d) {
       throw new RangeError(`ellipsoid: shape matrix must be ${d}x${d}`);
     }
-    Sigma.push(row.map((v, j) => assertFiniteScalar('ellipsoid', `Sigma[${i}][${j}]`, v)));
+    Sigma.push(row.map((v, j) => assertRegionFiniteScalar('ellipsoid', `Sigma[${i}][${j}]`, v)));
   }
   for (let i = 0; i < d; i++) {
     for (let j = i + 1; j < d; j++) {
@@ -1322,7 +1322,7 @@ export function ellipsoid(
   }
   let detSqrt = 1;
   for (let i = 0; i < d; i++) detSqrt *= L[i][i];
-  const vol = unitBallVolume(d) * detSqrt;
+  const vol = regionUnitBallVolume(d) * detSqrt;
 
   return {
     _type: 'Region',
@@ -1372,13 +1372,13 @@ export function filledTorus(
   let r1: number;
   let r2: number;
   if (typeof radii === 'number') {
-    const r = assertFiniteScalar('filledTorus', 'radius', radii);
+    const r = assertRegionFiniteScalar('filledTorus', 'radius', radii);
     if (r < 0) throw new RangeError(`filledTorus: radius must be >= 0, got ${r}`);
     r1 = r / 2;
     r2 = r;
   } else if (Array.isArray(radii) && radii.length === 2) {
-    r1 = assertFiniteScalar('filledTorus', 'rInner', radii[0]);
-    r2 = assertFiniteScalar('filledTorus', 'rOuter', radii[1]);
+    r1 = assertRegionFiniteScalar('filledTorus', 'rInner', radii[0]);
+    r2 = assertRegionFiniteScalar('filledTorus', 'rOuter', radii[1]);
     if (r1 < 0 || r2 < r1) {
       throw new RangeError(
         `filledTorus: radii must satisfy 0 <= rInner <= rOuter, got [${r1}, ${r2}]`
@@ -1547,7 +1547,7 @@ const VALID_CSG_OPS = new Set<CSGOperation>([
 ]);
 
 /** Deterministic midpoint quadrature estimate for bounded CSG regions (1-D / 2-D / 3-D). */
-function estimateBoundedMeasure(reg: Region): number {
+function estimateBoundedMeasure(reg: GeometricRegionSpec): number {
   const b = reg.bounds();
   if (b.length === 0) return 0;
   const d = b.length;
@@ -1591,7 +1591,10 @@ function estimateBoundedMeasure(reg: Region): number {
  * @param regions - Non-empty array of {@link Region} objects sharing one embedding dimension
  * @returns Resulting {@link CSGRegionObject}
  */
-export function csgRegion(operation: CSGOperation, regions: readonly Region[]): CSGRegionObject {
+export function csgRegion(
+  operation: CSGOperation,
+  regions: readonly GeometricRegionSpec[]
+): CSGRegionObject {
   if (typeof operation !== 'string' || !VALID_CSG_OPS.has(operation)) {
     throw new RangeError(
       `csgRegion: operation must be 'Union', 'Intersection', 'Difference', or 'SymmetricDifference', got '${String(operation)}'`
@@ -1711,7 +1714,7 @@ export function csgRegionQ(val: unknown): val is CSGRegionObject {
  * @param reg - CSG or primitive {@link Region}
  * @returns Resulting {@link CSGTreeNode} with `{ op, region, children, depth, nodeCount, leafCount }`
  */
-export function csgRegionTree(reg: Region): CSGTreeNode {
+export function csgRegionTree(reg: GeometricRegionSpec): CSGTreeNode {
   if (!isRegion(reg)) {
     throw new TypeError('csgRegionTree: expected a Region');
   }
@@ -1789,7 +1792,7 @@ export function boundaryMeshRegionQ(val: unknown): boolean {
 // =============================================================================
 
 /** Deduplicate identical vertices and drop empty cell dimension entries in a MeshRegion. */
-function canonicalizeMesh(mesh: MeshRegion): MeshRegion {
+function canonicalizeMesh(mesh: DiscreteMeshRegionObject): DiscreteMeshRegionObject {
   const newVerts: number[][] = [];
   const remap = new Array<number>(mesh.vertices.length).fill(-1);
   for (let i = 0; i < mesh.vertices.length; i++) {
@@ -1845,7 +1848,7 @@ function canonicalizeMesh(mesh: MeshRegion): MeshRegion {
  * @param reg - Input {@link Region}
  * @returns Canonicalized {@link Region}
  */
-export function canonicalizeRegion(reg: Region): Region {
+export function canonicalizeRegion(reg: GeometricRegionSpec): GeometricRegionSpec {
   if (!isRegion(reg)) {
     throw new TypeError('canonicalizeRegion: expected a Region');
   }
@@ -1891,7 +1894,7 @@ export function canonicalizeRegion(reg: Region): Region {
   if (csgRegionQ(reg)) {
     const op = reg.operation;
     const d = reg.embeddingDimension;
-    const kids: Region[] = [];
+    const kids: GeometricRegionSpec[] = [];
     for (const ch of reg.children) {
       const c = canonicalizeRegion(ch);
       if ((op === 'Union' || op === 'Intersection') && csgRegionQ(c) && c.operation === op) {
@@ -1949,7 +1952,7 @@ export function canonicalizeRegion(reg: Region): Region {
  * @returns Resulting {@link InverseTransformedRegionObject}
  */
 export function inverseTransformedRegion(
-  reg: Region,
+  reg: GeometricRegionSpec,
   fn: ((p: readonly number[]) => number[]) | LinearFractionalTransformObject,
   inputDim?: number
 ): InverseTransformedRegionObject {
@@ -1983,7 +1986,7 @@ export function inverseTransformedRegion(
       const dScale = last[n];
       const A = M.slice(0, n).map((row) => row.slice(0, n).map((v) => v / dScale));
       const det = Math.abs(squareMatrixDet(A));
-      if (det > 1e-13 && invertSquareMatrix(M) !== null) {
+      if (det > 1e-13 && invertRegionSquareMatrix(M) !== null) {
         affineInv = fn.inverse();
         absDetA = det;
       }

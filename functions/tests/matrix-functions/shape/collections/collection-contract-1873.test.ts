@@ -244,10 +244,15 @@ function kindProblem(
   }
   if (representation.startsWith('native')) {
     if (!call.some(isTable)) return undefined;
-    if (name === 'isPrime' || name === 'equalText') {
+    if (name === 'isPrime' || name === 'equalText' || name === 'signbit') {
       return resultKind(result) === 'boxed dense' && sameValue(plain(result), expected, false)
         ? undefined
         : 'expected a boxed dense boolean mask';
+    }
+    if (name === 'absArg' || name === 'mixedFractionParts') {
+      return resultKind(result) === 'boxed dense' && sameValue(plain(result), expected, false)
+        ? undefined
+        : 'expected a boxed dense pair matrix';
     }
     if (isBoxed(m, result)) return 'returns a boxed matrix for a matrix-package class';
     if (isTable(plain(expected)) && !isNative(result)) {
@@ -472,7 +477,12 @@ async function check(name: string, call: Call, positions: number[]): Promise<str
       !sameValue(
         plain(viaExpression),
         plain(direct),
-        sparse && name !== 'isPrime' && name !== 'equalText'
+        sparse &&
+          name !== 'isPrime' &&
+          name !== 'equalText' &&
+          name !== 'signbit' &&
+          name !== 'absArg' &&
+          name !== 'mixedFractionParts'
       ) ||
       isNative(viaExpression) !== isNative(direct) ||
       isBoxed(m, viaExpression) !== isBoxed(m, direct)

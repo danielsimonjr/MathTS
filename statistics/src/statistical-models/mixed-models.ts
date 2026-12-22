@@ -43,7 +43,7 @@ import {
 import { type CoefTestResult, coefCI, coefTest } from './regression-inference.js';
 
 /** Tabular data representation accepted by formula-based {@link fitlme} and {@link fitglme}. */
-export type TabularData =
+export type MixedModelTabularData =
   readonly Record<string, number | string>[] | Record<string, readonly (number | string)[]>;
 
 /** Options for {@link fitlmematrix} and {@link fitlme}. */
@@ -382,7 +382,7 @@ function parseMixedFormula(formula: string, fn: string): ParsedMixedFormula {
   };
 }
 
-function extractColumn(data: TabularData, name: string, fn: string): (number | string)[] {
+function extractColumn(data: MixedModelTabularData, name: string, fn: string): (number | string)[] {
   if (Array.isArray(data)) {
     if (data.length === 0) throw new RangeError(`${fn}: data table must be non-empty`);
     return data.map((row, i) => {
@@ -415,7 +415,7 @@ function toNumericColumn(col: readonly (number | string)[], name: string, fn: st
 }
 
 function extractTabularDesign(
-  data: TabularData,
+  data: MixedModelTabularData,
   formula: string,
   fn: string
 ): {
@@ -863,7 +863,7 @@ export function fitlmematrix(
  * fitlme([[0], [1], [0], [1], [0], [1]], [1, 3, 2, 4, 5, 7], ['A', 'A', 'B', 'B', 'C', 'C'])
  */
 export function fitlme(
-  data: TabularData,
+  data: MixedModelTabularData,
   formula: string,
   options?: FitLmeOptions
 ): LinearMixedModelObject;
@@ -874,14 +874,14 @@ export function fitlme(
   options?: FitLmeOptions
 ): LinearMixedModelObject;
 export function fitlme(
-  dataOrX: TabularData | NativeMatrixInput<number[][]>,
+  dataOrX: MixedModelTabularData | NativeMatrixInput<number[][]>,
   formulaOrY: string | ScientificVector,
   groupOrOpts?: readonly (string | number)[] | FitLmeOptions,
   options?: FitLmeOptions
 ): LinearMixedModelObject {
   if (typeof formulaOrY === 'string') {
     const opts = (groupOrOpts && !Array.isArray(groupOrOpts) ? groupOrOpts : {}) as FitLmeOptions;
-    const extracted = extractTabularDesign(dataOrX as TabularData, formulaOrY, 'fitlme');
+    const extracted = extractTabularDesign(dataOrX as MixedModelTabularData, formulaOrY, 'fitlme');
     return fitlmematrix(extracted.X, extracted.y, extracted.Z, extracted.G, {
       ...opts,
       intercept: false,
@@ -1275,7 +1275,7 @@ function fitGlmeCore(
  * fitglme([[0], [1], [0], [1], [0], [1]], [0, 1, 0, 1, 1, 1], ['A', 'A', 'B', 'B', 'C', 'C'], { distribution: 'binomial' })
  */
 export function fitglme(
-  data: TabularData,
+  data: MixedModelTabularData,
   formula: string,
   options?: FitGlmeOptions
 ): GeneralizedLinearMixedModelObject;
@@ -1286,14 +1286,14 @@ export function fitglme(
   options?: FitGlmeOptions
 ): GeneralizedLinearMixedModelObject;
 export function fitglme(
-  dataOrX: TabularData | NativeMatrixInput<number[][]>,
+  dataOrX: MixedModelTabularData | NativeMatrixInput<number[][]>,
   formulaOrY: string | ScientificVector,
   groupOrOpts?: readonly (string | number)[] | FitGlmeOptions,
   options?: FitGlmeOptions
 ): GeneralizedLinearMixedModelObject {
   if (typeof formulaOrY === 'string') {
     const opts = (groupOrOpts && !Array.isArray(groupOrOpts) ? groupOrOpts : {}) as FitGlmeOptions;
-    const ext = extractTabularDesign(dataOrX as TabularData, formulaOrY, 'fitglme');
+    const ext = extractTabularDesign(dataOrX as MixedModelTabularData, formulaOrY, 'fitglme');
     return fitGlmeCore(
       ext.X,
       ext.y,
@@ -1476,13 +1476,17 @@ export const LinearMixedModel: typeof fitlme & {
   fitMatrix: typeof fitlmematrix;
 } = Object.assign(
   ((
-    dataOrX: TabularData | NativeMatrixInput<number[][]>,
+    dataOrX: MixedModelTabularData | NativeMatrixInput<number[][]>,
     formulaOrY: string | ScientificVector,
     groupOrOpts?: readonly (string | number)[] | FitLmeOptions,
     options?: FitLmeOptions
   ): LinearMixedModelObject => {
     if (typeof formulaOrY === 'string') {
-      return fitlme(dataOrX as TabularData, formulaOrY, groupOrOpts as FitLmeOptions | undefined);
+      return fitlme(
+        dataOrX as MixedModelTabularData,
+        formulaOrY,
+        groupOrOpts as FitLmeOptions | undefined
+      );
     }
     return fitlme(
       dataOrX as NativeMatrixInput<number[][]>,
@@ -1511,13 +1515,17 @@ export const GeneralizedLinearMixedModel: typeof fitglme & {
   fit: typeof fitglme;
 } = Object.assign(
   ((
-    dataOrX: TabularData | NativeMatrixInput<number[][]>,
+    dataOrX: MixedModelTabularData | NativeMatrixInput<number[][]>,
     formulaOrY: string | ScientificVector,
     groupOrOpts?: readonly (string | number)[] | FitGlmeOptions,
     options?: FitGlmeOptions
   ): GeneralizedLinearMixedModelObject => {
     if (typeof formulaOrY === 'string') {
-      return fitglme(dataOrX as TabularData, formulaOrY, groupOrOpts as FitGlmeOptions | undefined);
+      return fitglme(
+        dataOrX as MixedModelTabularData,
+        formulaOrY,
+        groupOrOpts as FitGlmeOptions | undefined
+      );
     }
     return fitglme(
       dataOrX as NativeMatrixInput<number[][]>,

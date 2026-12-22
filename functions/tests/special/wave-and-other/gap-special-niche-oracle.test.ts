@@ -62,9 +62,9 @@ describe('gap: niche special functions oracle (polylog, Struve, Kelvin, Barnes-G
       expect(polylog(2, 0)).toBe(0);
     });
 
-    it('throws for |z| >= 1 (analytic continuation out of scope)', () => {
-      expect(() => polylog(2, 1)).toThrow();
-      expect(() => polylog(2, -1.5)).toThrow();
+    it('analytically continues for |z| >= 1 (#1627, mpmath)', () => {
+      expect(relerr(polylog(2, 1) as number, 1.6449340668482264365)).toBeLessThan(1e-12);
+      expect(relerr(polylog(2, -1.5) as number, -1.1473806603755707541)).toBeLessThan(1e-12);
     });
   });
 

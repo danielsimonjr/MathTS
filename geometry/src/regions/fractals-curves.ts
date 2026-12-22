@@ -9,8 +9,8 @@
 import { createMeshRegion } from './meshes-polyhedra.js';
 import {
   type MeshCells,
-  type MeshRegion,
-  assertFiniteScalar,
+  type DiscreteMeshRegionObject,
+  assertRegionFiniteScalar,
   assertIntRange,
   toPoints,
   vecDist,
@@ -39,7 +39,7 @@ export interface FindCurvePathOptions {
  * @param d - Spatial dimension (`1`, `2`, or `3`; default `1`)
  * @returns Resulting {@link MeshRegion}
  */
-export function cantorMesh(n: number, d: number = 1): MeshRegion {
+export function cantorMesh(n: number, d: number = 1): DiscreteMeshRegionObject {
   const dim = assertIntRange('cantorMesh', 'd', d, 1, 3);
   const maxN = dim === 1 ? 12 : dim === 2 ? 6 : 4;
   const order = assertIntRange('cantorMesh', 'n', n, 0, maxN);
@@ -275,7 +275,7 @@ export function findCurvePath(
   if (n === 2) return [[0, 1]];
 
   const maxJumpRatio = opts?.maxJumpRatio ?? 3.5;
-  assertFiniteScalar('findCurvePath', 'maxJumpRatio', maxJumpRatio);
+  assertRegionFiniteScalar('findCurvePath', 'maxJumpRatio', maxJumpRatio);
   if (!(maxJumpRatio > 0)) {
     throw new RangeError(`findCurvePath: maxJumpRatio must be > 0, got ${maxJumpRatio}`);
   }

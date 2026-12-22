@@ -40,8 +40,16 @@ import {
 } from '../wasm/poly/wasm-bridge.js';
 import { solveAugmentedNormalEquations } from './polynomial/normal-equations-solve.js';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
-import { binaryVectorTransform } from '../shared/vector-transform.js';
+import { binaryVectorTransform, type OutputMatrix } from '../shared/vector-transform.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  buildCubicSplinePPoly,
+  type CubicSplineBC,
+  type CubicSplineOptions,
+} from '../numeric/splines-and-interpolation/cubic-splines.js';
+import { polyFit as statisticsPolyFit } from '@danielsimonjr/mathts-statistics/internal/analysis';
+import type { PolyFitOptions, PolyFitResult } from './polynomial/polyfit.js';
+import type { RealVectorInput } from './polynomial/helpers.js';
 
 // =============================================================================
 // linearInterp - Linear Interpolation
@@ -287,23 +295,28 @@ export { WASM_INTERP_THRESHOLD };
  */
 export const cubicSpline = /* @__PURE__ */ mathTyped('cubicSpline', {
   'any, any': cubicSplineValue,
+  'any, any, any': cubicSplineValue,
 }) as typeof cubicSplineValue;
 
 function cubicSplineValue(
   coordinates: ScientificVector,
-  values: ScientificVector
+  values: ScientificVector,
+  bcType?: CubicSplineBC | CubicSplineOptions
 ): (x: number) => number;
 function cubicSplineValue(
   coordinates: readonly UnitInstance[],
-  values: readonly UnitInstance[]
+  values: readonly UnitInstance[],
+  bcType?: CubicSplineBC | CubicSplineOptions
 ): (x: UnitInstance) => UnitInstance;
 function cubicSplineValue(
   coordinates: NumericOrUnitVector,
-  values: NumericOrUnitVector
+  values: NumericOrUnitVector,
+  bcType?: CubicSplineBC | CubicSplineOptions
 ): (x: NumericOrUnit) => NumericOrUnit;
 function cubicSplineValue(
   coordinates: NumericOrUnitVector,
-  values: NumericOrUnitVector
+  values: NumericOrUnitVector,
+  bcType?: CubicSplineBC | CubicSplineOptions
 ): (x: never) => NumericOrUnit {
   const { values: xs, unit: xUnit } = extractNumericOrUnitVector(
     'cubicSpline',
@@ -311,6 +324,24 @@ function cubicSplineValue(
     'x-coordinates'
   );
   const { values: ys, unit: yUnit } = extractNumericOrUnitVector('cubicSpline', values, 'y-values');
+
+  if (bcType !== undefined) {
+    let resolvedBC: CubicSplineBC;
+    let extrap: CubicSplineOptions['extrapolate'];
+    if (typeof bcType === 'string' || Array.isArray(bcType)) {
+      resolvedBC = bcType as CubicSplineBC;
+    } else {
+      const opts = bcType as CubicSplineOptions;
+      resolvedBC = opts.bcType ?? opts.bc_type ?? 'natural';
+      extrap = opts.extrapolate;
+    }
+    const pp = buildCubicSplinePPoly(xs, ys, resolvedBC, extrap, 'cubicSpline');
+    return (x: NumericOrUnit): NumericOrUnit => {
+      const xNum = convertQueryPoint('cubicSpline', x, xUnit, 'evaluation point x');
+      return wrapUnit(pp.evaluate(xNum), yUnit);
+    };
+  }
+
   if (xs.length !== ys.length || xs.length < 3) {
     throw new Error('cubicSpline requires at least 3 data points with matching lengths');
   }
@@ -503,7 +534,28 @@ function pchipInterpValue(
 }
 
 // =============================================================================
-export { polyFit } from '@danielsimonjr/mathts-statistics/internal/analysis';
+/**
+ * Least-squares polynomial fit (ascending power order `[a0, a1, ..., a_degree]`).
+ *
+ * The 3-argument form delegates directly to the WASM-accelerated `polyFit` kernel.
+ * Pass a 4th options object `{ w?, rcond?, full?, cov?, order?, normalize? }` for
+ * weighted fitting, SVD diagnostics, covariance estimation, descending order, or
+ * MATLAB-style centering/scaling (delegated to {@link polyfit}).
+ */
+export const polyFit = statisticsPolyFit as {
+  (
+    xs: RealVectorInput,
+    ys: RealVectorInput,
+    degree: number,
+    options: PolyFitOptions & ({ full: true } | { cov: true | 'unscaled' } | { normalize: true })
+  ): PolyFitResult;
+  (
+    xs: RealVectorInput,
+    ys: RealVectorInput,
+    degree: number,
+    options: PolyFitOptions
+  ): number[] | OutputMatrix | PolyFitResult;
+} & typeof statisticsPolyFit;
 
 type OrthogonalSeriesFitDeps = {
   name: 'chebyshevFit' | 'legendreFit';

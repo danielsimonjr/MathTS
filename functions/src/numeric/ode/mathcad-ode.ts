@@ -923,7 +923,7 @@ function runMathcadStiff(
     opts = (args[6] as MathcadStiffOptions | undefined) ?? {};
   } else if (maybeJ !== undefined && maybeJ !== null && typeof maybeJ === 'object') {
     opts = maybeJ as MathcadStiffOptions;
-    jac = opts.jac;
+    jac = typeof opts.jac === 'function' ? opts.jac : undefined;
   } else if (maybeJ !== undefined && maybeJ !== null) {
     throw new TypeError(`${fnName}: J must be a Jacobian function or options object`);
   }
@@ -935,7 +935,11 @@ function runMathcadStiff(
   };
   const fForcing: ForcingFunction = (t, y) => fVec(Number(t), y as number[]);
 
-  const sol = solver(fForcing, [x1, x2], y0, { tol: 1e-7, ...opts, jac });
+  const sol = solver(fForcing, [x1, x2], y0, {
+    tol: 1e-7,
+    ...opts,
+    ...(jac !== undefined ? { jac } : {}),
+  });
   const tGrid = new Array<number>(npoints + 1);
   const step = (x2 - x1) / npoints;
   for (let i = 0; i <= npoints; i++) {

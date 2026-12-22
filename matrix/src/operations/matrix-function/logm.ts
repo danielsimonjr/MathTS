@@ -29,7 +29,7 @@ import {
   transpose,
   matScale,
   normInf,
-  norm1,
+  matrixNorm1Raw,
   matInv,
   gaussJordanContinue,
   ldexpMatrix,
@@ -392,7 +392,7 @@ function logmSchur(A: number[][], tol: number): { logm: number[][]; residue: boo
 
   while (numSqrt < maxSqrt) {
     const MminI = M.map((row, i) => row.map((v, j) => v - (i === j ? 1 : 0)));
-    if (norm1(MminI) < tol) break;
+    if (matrixNorm1Raw(MminI) < tol) break;
 
     const sqrtM = sqrtmQuasiTriangular(M);
     if (sqrtM === null || !isFinite(normInf(sqrtM))) break;
@@ -403,7 +403,7 @@ function logmSchur(A: number[][], tol: number): { logm: number[][]; residue: boo
 
   // Padé quadrature on log(I + X) where X = M - I
   const MminI = M.map((row, i) => row.map((v, j) => v - (i === j ? 1 : 0)));
-  if (norm1(MminI) >= tol) return null; // did not converge
+  if (matrixNorm1Raw(MminI) >= tol) return null; // did not converge
 
   let logT = logPade(MminI);
 
@@ -631,7 +631,7 @@ function logmNewton(Aarr: number[][], tol: number): number[][] {
 
   while (numSqrt < maxSqrt) {
     const MminI = M.map((row, i) => row.map((v, j) => v - (i === j ? 1 : 0)));
-    if (norm1(MminI) < tol) break;
+    if (matrixNorm1Raw(MminI) < tol) break;
 
     const sqrtM = matrixSqrtNewtonInternal(M);
     if (!isFinite(normInf(sqrtM))) break;
@@ -643,7 +643,7 @@ function logmNewton(Aarr: number[][], tol: number): number[][] {
   let logM: number[][];
 
   const MminI = M.map((row, i) => row.map((v, j) => v - (i === j ? 1 : 0)));
-  if (norm1(MminI) < tol) {
+  if (matrixNorm1Raw(MminI) < tol) {
     logM = logPade(MminI);
   } else {
     logM = logmEig(Aarr);

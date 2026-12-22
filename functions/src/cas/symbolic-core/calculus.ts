@@ -1,6 +1,8 @@
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
+import { isUnitValue, type NumericOrUnit } from '@danielsimonjr/mathts-matrix/internal';
 import { quadValue } from '../../numeric/quadrature/adaptive-quad.js';
 import { type VectorField, numericJacobian } from '../../numeric/root-finding/numeric-jacobian.js';
-import { compileAt, evalAt, numericalDerivative } from './helpers.js';
+import { compileAt, compileAtValue, evalAt, numericalDerivative } from './helpers.js';
 import { symbolicIntegral } from '../integration/symbolic-integral.js';
 import { antiderivativeReciprocal } from '../integration/antiderivative.js';
 import {
@@ -27,13 +29,14 @@ type f64 = number;
  *
  * Use symbolicIntegral for indefinite integrals. Preserve the compact power rule
  * notation and return integral(expr, var) when no rule applies.
- * Both definite forms use adaptive Gauss-Kronrod quadrature.
+ * Both definite forms use adaptive Gauss-Kronrod quadrature and accept plain
+ * numbers or physical Units for bounds and integrand values.
  *
  * @param expr - Expression string or integrand function (see overload)
  * @param varNameOrA - Integration variable (symbolic) or lower bound (numeric `integrate(fn, a, b)`)
  * @param a - Lower bound for definite integral, or upper bound when first argument is a function
  * @param b - Upper bound for definite integral
- * @returns Symbolic antiderivative string or numerical result
+ * @returns Symbolic antiderivative string or numerical/Unit result
  * @throws RangeError for definite integrals when the integral does not converge or the result is not finite
  *
  * @example
@@ -41,43 +44,79 @@ type f64 = number;
  * integrate('sin(x)', 'x')       // => '-cos(x)'
  * integrate('x^2', 'x', 0, 1)   // => 0.3333...
  */
+export function integrate(expr: string, varName?: string): string;
+export function integrate(expr: string, varName: string, a: f64, b: f64): f64;
 export function integrate(
-  expr: string | ((x: f64) => f64),
-  varNameOrA?: string | f64,
-  a?: f64,
-  b?: f64
-): string | f64 {
+  expr: string,
+  varName: string,
+  a: UnitInstance,
+  b: UnitInstance
+): NumericOrUnit;
+export function integrate(
+  expr: string,
+  varName: string,
+  a: NumericOrUnit,
+  b: NumericOrUnit
+): NumericOrUnit;
+export function integrate(expr: (x: f64) => f64, a: f64, b: f64): f64;
+export function integrate(
+  expr: (x: UnitInstance) => NumericOrUnit,
+  a: UnitInstance,
+  b: UnitInstance
+): NumericOrUnit;
+export function integrate(expr: (x: f64) => UnitInstance, a: f64, b: f64): NumericOrUnit;
+export function integrate(
+  expr: (x: NumericOrUnit) => NumericOrUnit,
+  a: NumericOrUnit,
+  b: NumericOrUnit
+): NumericOrUnit;
+export function integrate(
+  expr: string | ((x: never) => unknown),
+  varNameOrA?: string | NumericOrUnit,
+  a?: NumericOrUnit,
+  b?: NumericOrUnit
+): string | NumericOrUnit {
   if (typeof expr === 'function') {
-    if (typeof varNameOrA !== 'number' || typeof a !== 'number') {
+    const loValid = typeof varNameOrA === 'number' || isUnitValue(varNameOrA);
+    const hiValid = typeof a === 'number' || isUnitValue(a);
+    if (!loValid || !hiValid) {
       throw new TypeError(
-        'integrate(fn, a, b) requires numeric bounds; integrate(expr, var) is symbolic — use quad(fn, a, b) for numeric quadrature'
+        'integrate(fn, a, b) requires numeric or Unit bounds; integrate(expr, var) is symbolic — use quad(fn, a, b) for numeric quadrature'
       );
     }
-    return quadValue('integrate', expr, varNameOrA, a);
+    return quadValue('integrate', expr as (x: NumericOrUnit) => NumericOrUnit, varNameOrA, a);
   }
   const varName = typeof varNameOrA === 'string' ? varNameOrA : 'x';
   const trimmed = expr.trim();
   if (a !== undefined && b !== undefined) {
-    // For f(x)/sqrt(c+m*x) use u=sqrt(c+m*x). The Jacobian cancels
-    // the pole before an interior node can round onto a nonzero endpoint.
-    const tree = parseTree(trimmed);
-    const root = tree && unwrapParens(tree);
-    if (root?.args && operatorName(root) === 'divide') {
-      const den = unwrapParens(root.args[1]);
-      if (den.args?.length === 1 && callName(den) === 'sqrt') {
-        const poly = polynomialCoefficients(den.args[0], varName);
-        if (poly?.length === 2 && poly[1] !== 0) {
-          const [c, m] = poly;
-          const lo = Math.sqrt(c + m * a);
-          const hi = Math.sqrt(c + m * b);
-          if ((lo === 0 || hi === 0) && lo >= 0 && hi >= 0) {
-            const f = compileAt(root.args[0].toString(), varName);
-            return quadValue('integrate', (u) => (2 * f((u * u - c) / m)) / m, lo, hi);
+    if (typeof a === 'number' && typeof b === 'number') {
+      // For f(x)/sqrt(c+m*x) use u=sqrt(c+m*x). The Jacobian cancels
+      // the pole before an interior node can round onto a nonzero endpoint.
+      const tree = parseTree(trimmed);
+      const root = tree && unwrapParens(tree);
+      if (root?.args && operatorName(root) === 'divide') {
+        const den = unwrapParens(root.args[1]);
+        if (den.args?.length === 1 && callName(den) === 'sqrt') {
+          const poly = polynomialCoefficients(den.args[0], varName);
+          if (poly?.length === 2 && poly[1] !== 0) {
+            const [c, m] = poly;
+            const lo = Math.sqrt(c + m * a);
+            const hi = Math.sqrt(c + m * b);
+            if ((lo === 0 || hi === 0) && lo >= 0 && hi >= 0) {
+              const f = compileAt(root.args[0].toString(), varName);
+              return quadValue('integrate', (u) => (2 * f((u * u - c) / m)) / m, lo, hi);
+            }
           }
         }
       }
     }
-    return quadValue('integrate', compileAt(trimmed, varName), a, b, { maxDepth: 80 });
+    return quadValue(
+      'integrate',
+      compileAtValue(trimmed, varName) as (x: NumericOrUnit) => NumericOrUnit,
+      a,
+      b,
+      { maxDepth: 80 }
+    );
   }
 
   const result = symbolicIntegral(trimmed, varName);
@@ -573,17 +612,35 @@ export function directionalDerivative(
 /**
  * Compute the symbolic gradient vector of an expression.
  *
- * Returns an array of partial derivative values at the given point.
+ * - Without `scope`: returns an array of symbolic partial derivative expression strings
+ *   (matching MATLAB symbolic `gradient(f, vars)`).
+ * - With `scope`: evaluates each partial derivative numerically at the given point.
  *
  * @param expr - Expression string
  * @param vars - Variable names
- * @param scope - Variable values at which to evaluate
- * @returns Array of partial derivative values
+ * @param scope - Optional variable values at which to evaluate
+ * @returns Array of symbolic derivative strings (when `scope` is omitted) or numeric partial derivatives
  *
  * @example
- * gradientSymbolic('x^2 + y^2', ['x', 'y'], { x: 3, y: 4 }) // => [6, 8]
+ * gradientSymbolic('x^2 + y^2', ['x', 'y'])                  // => ['2 * x', '2 * y']
+ * gradientSymbolic('x^2 + y^2', ['x', 'y'], { x: 3, y: 4 })  // => [6, 8]
  */
-export function gradientSymbolic(expr: string, vars: string[], scope: Record<string, f64>): f64[] {
+export function gradientSymbolic(expr: string, vars: string[]): string[];
+export function gradientSymbolic(expr: string, vars: string[], scope: Record<string, f64>): f64[];
+export function gradientSymbolic(
+  expr: string,
+  vars: string[],
+  scope?: Record<string, f64>
+): string[] | f64[] {
+  if (typeof expr !== 'string') {
+    throw new TypeError('gradientSymbolic: expr must be a string');
+  }
+  if (!Array.isArray(vars) || !vars.every((v) => typeof v === 'string')) {
+    throw new TypeError('gradientSymbolic: vars must be an array of variable names');
+  }
+  if (scope === undefined) {
+    return vars.map((v) => _casDerivativeOne(expr, v));
+  }
   return vars.map((v) => partialDerivative(expr, v, scope));
 }
 

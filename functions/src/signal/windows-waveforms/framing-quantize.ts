@@ -208,12 +208,12 @@ export function framesig(
 // =============================================================================
 
 /** Recursive N-D numeric array type. */
-export type NestedNumberArray = number | NestedNumberArray[];
+export type SignalNestedNumberArray = number | SignalNestedNumberArray[];
 
 /** Result of {@link shiftdata}, matching MATLAB `[x, perm, nshifts] = shiftdata(x, dim)`. */
 export interface ShiftDataResult {
   /** Shifted / permuted array with target dimension moved to axis 0. */
-  x: NestedNumberArray;
+  x: SignalNestedNumberArray;
   /** 1-based permutation vector applied (when `dim` was provided), or `null` when leading singletons were shifted. */
   perm: number[] | null;
   /** Number of leading singleton dimensions shifted (when `dim` was omitted; `0` otherwise). */
@@ -256,17 +256,17 @@ function flattenNd(
   }
 }
 
-function unflattenNd(flat: readonly number[], shape: readonly number[]): NestedNumberArray {
+function unflattenNd(flat: readonly number[], shape: readonly number[]): SignalNestedNumberArray {
   if (shape.length === 0) return flat[0];
   let offset = 0;
-  const build = (depth: number): NestedNumberArray => {
+  const build = (depth: number): SignalNestedNumberArray => {
     const dim = shape[depth];
     if (depth === shape.length - 1) {
       const leaf = flat.slice(offset, offset + dim);
       offset += dim;
       return leaf;
     }
-    const res: NestedNumberArray[] = new Array<NestedNumberArray>(dim);
+    const res: SignalNestedNumberArray[] = new Array<SignalNestedNumberArray>(dim);
     for (let i = 0; i < dim; i++) res[i] = build(depth + 1);
     return res;
   };
@@ -274,10 +274,10 @@ function unflattenNd(flat: readonly number[], shape: readonly number[]): NestedN
 }
 
 function permuteNd(
-  arr: NestedNumberArray,
+  arr: SignalNestedNumberArray,
   perm0: readonly number[],
   fn: string
-): NestedNumberArray {
+): SignalNestedNumberArray {
   const shape = getNdShape(arr, fn);
   const ndim = shape.length;
   if (perm0.length !== ndim) {
@@ -326,7 +326,7 @@ function permuteNd(
  * @param dim - Optional 1-based dimension to move to axis `0`
  * @returns `{ x, perm, nshifts }` suitable for passing to {@link unshiftdata}
  */
-export function shiftdata(x: NestedNumberArray, dim?: number): ShiftDataResult {
+export function shiftdata(x: SignalNestedNumberArray, dim?: number): ShiftDataResult {
   const shape = getNdShape(x, 'shiftdata');
   const ndim = shape.length;
 
@@ -366,10 +366,10 @@ export function shiftdata(x: NestedNumberArray, dim?: number): ShiftDataResult {
  * @returns Array restored to its original axis ordering
  */
 export function unshiftdata(
-  x: NestedNumberArray,
+  x: SignalNestedNumberArray,
   perm: readonly number[] | null,
   nshifts: number = 0
-): NestedNumberArray {
+): SignalNestedNumberArray {
   const shape = getNdShape(x, 'unshiftdata');
   const ndim = shape.length;
 
@@ -757,31 +757,6 @@ export function gaussn(n: number, opts?: NoiseGeneratorOptions): number[] {
     out[i++] = mean + std * r * Math.cos(theta);
     if (i < n) out[i++] = mean + std * r * Math.sin(theta);
   }
-  return out;
-}
-
-/**
- * Generate a vector of uniform white noise in `[-1, 1]`, matching PTC Mathcad `whiten(n)`.
- *
- * Pass `{ seed }` for deterministic reproducibility, or `{ min, max }` to customize range.
- *
- * @param n - Number of samples (non-negative integer)
- * @param opts - Optional `{ seed?, min?, max? }`
- * @returns Length-`n` uniform white noise vector
- */
-export function whiten(n: number, opts?: NoiseGeneratorOptions): number[] {
-  validateNoiseLen('whiten', n);
-  const min = opts?.min ?? -1;
-  const max = opts?.max ?? 1;
-  assertFinite('whiten', 'min', min);
-  assertFinite('whiten', 'max', max);
-  if (min > max) throw new RangeError(`whiten: min (${min}) must be <= max (${max})`);
-  if (n === 0) return [];
-
-  const rng = makeRng(opts?.seed);
-  const span = max - min;
-  const out = new Array<number>(n);
-  for (let i = 0; i < n; i++) out[i] = min + span * rng();
   return out;
 }
 

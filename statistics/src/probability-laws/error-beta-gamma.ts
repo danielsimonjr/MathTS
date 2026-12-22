@@ -29,11 +29,42 @@ import {
   LGAMMA_KERNEL_DEPS,
   gammaStirlingDD,
   lgammaScalar,
+  wofzCx,
+  erfcCx,
+  erfiCx,
+  cxLgamma,
+  gammaincScaledLowerScalar,
+  gammaincScaledUpperScalar,
+  gammaUpperScalar,
 } from '@danielsimonjr/mathts-core/special';
 import { WASM_SPECIAL_THRESHOLD, acceleration } from '../api-bindings/acceleration.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
+
+/** Complementary regularized incomplete beta `1 - I_x(a, b) = I_{1 - x}(b, a)`. */
+function betainccScalar(a: f64, b: f64, x: f64): f64 {
+  if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(x)) return NaN;
+  return betaincScalar(b, a, 1 - x);
+}
+
+/** Dispatch helper for `gammainc` tail mode strings. */
+function resolveGammaincTail(tail: string): (a: f64, x: f64) => f64 {
+  if (tail === 'lower') return gammaincScalar;
+  if (tail === 'upper') return gammaincpScalar;
+  if (tail === 'scaledlower') return gammaincScaledLowerScalar;
+  if (tail === 'scaledupper') return gammaincScaledUpperScalar;
+  throw new RangeError(
+    `gammainc: unknown tail "${tail}" (expected "lower", "upper", "scaledlower", or "scaledupper")`
+  );
+}
+
+/** Dispatch helper for `betainc` tail mode strings. */
+function resolveBetaincTail(tail: string): (a: f64, b: f64, x: f64) => f64 {
+  if (tail === 'lower') return betaincScalar;
+  if (tail === 'upper') return betainccScalar;
+  throw new RangeError(`betainc: unknown tail "${tail}" (expected "lower" or "upper")`);
+}
 
 // =============================================================================
 // Scalar Implementations
@@ -50,9 +81,42 @@ export { erfcScalar };
 // =============================================================================
 
 /**
+ * Faddeeva function `w(z) = exp(-z^2) * erfc(-i*z)`.
+ *
+ * Returns a `Complex` result for both real and complex inputs, matching `scipy.special.wofz`.
+ *
+ * @param z - Real or complex input
+ * @returns `w(z)` as a `Complex`
+ */
+export const wofz = mathTyped('wofz', {
+  number: (x: f64): Complex => {
+    const r = wofzCx({ re: x, im: 0 });
+    return new Complex(r.re, r.im);
+  },
+  bigint: (x: bigint): Complex => {
+    const r = wofzCx({ re: Number(x), im: 0 });
+    return new Complex(r.re, r.im);
+  },
+  Fraction: (x: Fraction): Complex => {
+    const r = wofzCx({ re: x.valueOf(), im: 0 });
+    return new Complex(r.re, r.im);
+  },
+  BigNumber: (x: BigNumber): Complex => {
+    const r = wofzCx({ re: x.toNumber(), im: 0 });
+    return new Complex(r.re, r.im);
+  },
+  Complex: (z: Complex): Complex => {
+    const r = wofzCx({ re: z.re, im: z.im });
+    return new Complex(r.re, r.im);
+  },
+});
+
+/**
  * Complementary error function: erfc(x) = 1 - erf(x).
  *
- * @param x - Input value, or Float64Array of values
+ * Supports real numbers, `Complex` values (via the Faddeeva function), and `Float64Array`.
+ *
+ * @param x - Input value, `Complex`, or `Float64Array` of values
  * @returns 1 - erf(x)
  *
  * @example
@@ -61,6 +125,13 @@ export { erfcScalar };
  */
 export const erfc = mathTyped('erfc', {
   number: erfcScalar,
+  bigint: (x: bigint): f64 => erfcScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => erfcScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => erfcScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const r = erfcCx({ re: z.re, im: z.im });
+    return new Complex(r.re, r.im);
+  },
   Float64Array: (x: Float64Array): Float64Array => {
     const wasm = acceleration.erfc?.(x);
     if (wasm) return wasm;
@@ -71,11 +142,20 @@ export const erfc = mathTyped('erfc', {
 /**
  * Imaginary error function: erfi(x) = -i * erf(ix).
  *
- * @param x - Input value, or Float64Array of values
+ * Supports real numbers, `Complex` values (via the Faddeeva function), and `Float64Array`.
+ *
+ * @param x - Input value, `Complex`, or `Float64Array` of values
  * @returns erfi(x)
  */
 export const erfi = mathTyped('erfi', {
   number: erfiScalar,
+  bigint: (x: bigint): f64 => erfiScalar(Number(x)),
+  Fraction: (x: Fraction): f64 => erfiScalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => erfiScalar(x.toNumber()),
+  Complex: (z: Complex): Complex => {
+    const r = erfiCx({ re: z.re, im: z.im });
+    return new Complex(r.re, r.im);
+  },
   Float64Array: (x: Float64Array): Float64Array => f64Unary(x, erfiScalar),
 });
 
@@ -176,6 +256,49 @@ export const lgamma = mathTyped('lgamma', {
 });
 
 /**
+ * Principal-branch logarithm of the Gamma function `log(Gamma(z))` matching
+ * `scipy.special.loggamma` and `mpmath.loggamma`.
+ *
+ * Unlike `lgamma` (which computes `log(|Gamma(x)|)` on negative real numbers),
+ * `loggamma` returns the complex principal branch (continuous from the upper
+ * half-plane) for negative non-integer real inputs and for `Complex` inputs.
+ *
+ * @param z - Real or complex input
+ * @returns Principal branch `log(Gamma(z))`
+ */
+export const loggamma = mathTyped('loggamma', {
+  number: (x: f64): f64 | Complex => {
+    if (Number.isNaN(x)) return NaN;
+    if (x > 0) return lgammaScalar(x);
+    if (!Number.isFinite(x)) return NaN;
+    if (Number.isInteger(x)) return Infinity;
+    const r = cxLgamma({ re: x, im: 0 });
+    return new Complex(r.re, r.im);
+  },
+  bigint: (x: bigint): f64 => lgammaOfBigint(x),
+  Fraction: (x: Fraction): f64 | Complex => {
+    const v = x.valueOf();
+    if (v > 0) return lgammaScalar(v);
+    if (Number.isInteger(v)) return Infinity;
+    const r = cxLgamma({ re: v, im: 0 });
+    return new Complex(r.re, r.im);
+  },
+  BigNumber: (x: BigNumber): f64 | Complex => {
+    const v = x.toNumber();
+    if (Number.isNaN(v)) return NaN;
+    if (v > 0) return lgammaScalar(v);
+    if (!Number.isFinite(v)) return NaN;
+    if (Number.isInteger(v)) return Infinity;
+    const r = cxLgamma({ re: v, im: 0 });
+    return new Complex(r.re, r.im);
+  },
+  Complex: (z: Complex): Complex => {
+    const r = cxLgamma({ re: z.re, im: z.im });
+    return new Complex(r.re, r.im);
+  },
+});
+
+/**
  * Beta function: B(a, b) = Gamma(a) * Gamma(b) / Gamma(a + b).
  *
  * @param a - First parameter (positive), or Float64Array of values
@@ -192,19 +315,28 @@ export const beta = mathTyped('beta', {
 });
 
 /**
- * Regularized lower incomplete gamma function P(a, x) = gamma(a, x) / Gamma(a).
+ * Regularized incomplete gamma function `P(a, x)` (default `'lower'`), with optional
+ * tail selector `'lower' | 'upper' | 'scaledlower' | 'scaledupper'` matching MATLAB's
+ * `gammainc` tail modes.
  *
  * @param a - Shape parameter (positive)
- * @param x - Integration upper limit, or Float64Array of limits
- * @returns P(a, x)
+ * @param x - Integration limit, or `Float64Array` of limits
+ * @param tail - Optional tail mode: `'lower'` (default), `'upper'`, `'scaledlower'`, or `'scaledupper'`
+ * @returns Incomplete gamma value(s)
  *
  * @example
  * gammainc(1, 1) // 1 - 1/e ~ 0.6321
+ * gammainc(2, 5, 'scaledupper')
  */
 export const gammainc = mathTyped('gammainc', {
   'number, number': gammaincScalar,
   'number, Float64Array': (a: f64, x: Float64Array): Float64Array =>
     f64Unary(x, (v) => gammaincScalar(a, v)),
+  'number, number, string': (a: f64, x: f64, tail: string): f64 => resolveGammaincTail(tail)(a, x),
+  'number, Float64Array, string': (a: f64, x: Float64Array, tail: string): Float64Array => {
+    const fn = resolveGammaincTail(tail);
+    return f64Unary(x, (v) => fn(a, v));
+  },
 });
 
 /**
@@ -221,17 +353,86 @@ export const gammaincp = mathTyped('gammaincp', {
 });
 
 /**
- * Regularized incomplete beta function I_x(a, b).
+ * Unregularized upper incomplete gamma function `Gamma(a, x) = int_x^inf t^(a - 1) e^(-t) dt`
+ * (Mathcad `Gamma(a, x)` / Mathematica `Gamma[a, x]`).
+ *
+ * Supports all real orders `a` (including `a <= 0` for `x > 0`).
+ *
+ * @param a - Order parameter
+ * @param x - Non-negative lower limit, or `Float64Array` of limits
+ * @returns `Gamma(a, x)`
+ */
+export const gammaUpper = mathTyped('gammaUpper', {
+  'number, number': gammaUpperScalar,
+  'number, Float64Array': (a: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => gammaUpperScalar(a, v)),
+});
+
+/**
+ * MATLAB-compatible alias for {@link gammaUpper}: unregularized upper incomplete gamma `Gamma(a, x)`.
+ *
+ * @param a - Order parameter
+ * @param x - Non-negative lower limit, or `Float64Array` of limits
+ * @returns `Gamma(a, x)`
+ */
+export const igamma = mathTyped('igamma', {
+  'number, number': gammaUpperScalar,
+  'number, Float64Array': (a: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => gammaUpperScalar(a, v)),
+});
+
+/**
+ * Regularized incomplete beta function `I_x(a, b)`, with optional `'lower' | 'upper'` tail mode.
  *
  * @param a - First parameter (positive)
  * @param b - Second parameter (positive)
- * @param x - Upper limit in [0, 1], or Float64Array of limits
- * @returns I_x(a, b)
+ * @param x - Limit in `[0, 1]`, or `Float64Array` of limits
+ * @param tail - Optional tail mode: `'lower'` (default) or `'upper'` (`1 - I_x(a, b) = I_{1 - x}(b, a)`)
+ * @returns `I_x(a, b)` or `1 - I_x(a, b)`
  */
 export const betainc = mathTyped('betainc', {
   'number, number, number': betaincScalar,
   'number, number, Float64Array': (a: f64, b: f64, x: Float64Array): Float64Array =>
     f64Unary(x, (v) => betaincScalar(a, b, v)),
+  'number, number, number, string': (a: f64, b: f64, x: f64, tail: string): f64 =>
+    resolveBetaincTail(tail)(a, b, x),
+  'number, number, Float64Array, string': (
+    a: f64,
+    b: f64,
+    x: Float64Array,
+    tail: string
+  ): Float64Array => {
+    const fn = resolveBetaincTail(tail);
+    return f64Unary(x, (v) => fn(a, b, v));
+  },
+});
+
+/**
+ * Complementary (upper) regularized incomplete beta function `1 - I_x(a, b) = I_{1 - x}(b, a)`.
+ *
+ * Computed directly via the symmetry identity to avoid cancellation near `x = 1`.
+ *
+ * @param a - First parameter (positive)
+ * @param b - Second parameter (positive)
+ * @param x - Limit in `[0, 1]`, or `Float64Array` of limits
+ * @returns `1 - I_x(a, b)`
+ */
+export const betaincc = mathTyped('betaincc', {
+  'number, number, number': betainccScalar,
+  'number, number, Float64Array': (a: f64, b: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => betainccScalar(a, b, v)),
+  'Float64Array, Float64Array, Float64Array': (
+    as: Float64Array,
+    bs: Float64Array,
+    xs: Float64Array
+  ): Float64Array => {
+    if (as.length !== bs.length || as.length !== xs.length) {
+      throw new RangeError(`betaincc: length mismatch (${as.length}, ${bs.length}, ${xs.length})`);
+    }
+    const out = new Float64Array(as.length);
+    for (let i = 0; i < as.length; i++) out[i] = betainccScalar(as[i], bs[i], xs[i]);
+    return out;
+  },
 });
 
 /**

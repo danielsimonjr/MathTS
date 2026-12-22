@@ -1,0 +1,18 @@
+export {
+  contingencyMargins,
+  expectedFreq,
+  crosstab,
+  contingencyAssociation,
+  oddsRatio,
+  relativeRisk,
+  type CrosstabValue,
+  type CrosstabOptions,
+  type CrosstabResult,
+  type TwoWayCrosstabResult,
+  type ContingencyAssociationMethod,
+  type ContingencyAssociationOptions,
+  type OddsRatioOptions,
+  type RatioConfidenceInterval,
+  type OddsRatioResult,
+  type RelativeRiskResult,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';

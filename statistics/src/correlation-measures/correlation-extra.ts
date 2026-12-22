@@ -11,7 +11,15 @@
  *
  * @packageDocumentation
  */
-import { cholesky, lu, luSolve, lstsq, transposeNestedArray } from '@danielsimonjr/mathts-matrix';
+import {
+  cholesky,
+  DenseMatrix,
+  lu,
+  luSolve,
+  lstsq,
+  SparseMatrix,
+  transposeNestedArray,
+} from '@danielsimonjr/mathts-matrix';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import {
   chiSquaredCDF,
@@ -1689,10 +1697,43 @@ export function BlomqvistBeta(
   return blomqvistPair(x, y);
 }
 
+/** Return payload from a registered symbolic divide hook. */
+export type DivideHookResult = { handled: true; value: unknown } | null;
+
+/** Hooks registered by `@danielsimonjr/mathts-functions` for symbolic `mldivide`/`mrdivide`. */
+export interface SymbolicDivideHooks {
+  mldivide?: (a: unknown, b: unknown) => DivideHookResult;
+  mrdivide?: (a: unknown, b: unknown) => DivideHookResult;
+}
+
+let symbolicDivideHooks: SymbolicDivideHooks = {};
+
+/**
+ * Register symbolic dispatch hooks for {@link mldivide} and {@link mrdivide}.
+ * Exported only via `@danielsimonjr/mathts-statistics/internal/analysis`.
+ */
+export function _registerDivideHandlers(hooks: SymbolicDivideHooks): void {
+  symbolicDivideHooks = { ...symbolicDivideHooks, ...hooks };
+}
+
+function unwrapMatrixLike(x: unknown): unknown {
+  if (x instanceof DenseMatrix || x instanceof SparseMatrix) {
+    return x.toArray();
+  }
+  return x;
+}
+
+function assertNonEmptyMatrix(fn: string, m: unknown): void {
+  if (Array.isArray(m) && (m.length === 0 || (Array.isArray(m[0]) && m[0].length === 0))) {
+    throw new TypeError(`${fn}: matrix must be non-empty`);
+  }
+}
+
 /**
  * MATLAB matrix left division `A \ B`: solves `A * X = B` via LU with partial pivoting
  * for square nonsingular `A`, and minimum-norm linear least squares (`lstsq`) for
- * rectangular or rank-deficient `A`.
+ * rectangular or rank-deficient `A`. Accepts `number`, nested arrays, `DenseMatrix`,
+ * `SparseMatrix`, and (when the CAS layer is loaded) symbolic operands.
  *
  * @param A - Scalar or `m x n` matrix
  * @param B - Scalar, length-`m` vector, or `m x k` matrix
@@ -1700,35 +1741,50 @@ export function BlomqvistBeta(
  */
 export function mldivide(A: number, B: number): number;
 export function mldivide(A: number, B: NumericSequence): number[];
-export function mldivide(A: number, B: NumericMatrix2D): number[][];
-export function mldivide(A: NumericMatrix2D, B: NumericSequence): number[];
-export function mldivide(A: NumericMatrix2D, B: NumericMatrix2D): number[][];
+export function mldivide(A: number, B: NumericMatrix2D | DenseMatrix | SparseMatrix): number[][];
 export function mldivide(
-  A: number | NumericMatrix2D,
-  B: number | NumericSequence | NumericMatrix2D
-): number | number[] | number[][] {
-  if (typeof A === 'number') {
-    if (typeof B === 'number') return B / A;
-    if (is2DArray(B)) {
-      return toRectMatrix('mldivide', B).map((row) => row.map((v) => v / A));
-    }
-    return numberVector('mldivide', B).map((v) => v / A);
+  A: NumericMatrix2D | DenseMatrix | SparseMatrix,
+  B: NumericSequence
+): number[];
+export function mldivide(
+  A: NumericMatrix2D | DenseMatrix | SparseMatrix,
+  B: NumericMatrix2D | DenseMatrix | SparseMatrix
+): number[][];
+export function mldivide(A: unknown, B: unknown): unknown;
+export function mldivide(A: unknown, B: unknown): unknown {
+  if (symbolicDivideHooks.mldivide) {
+    const res = symbolicDivideHooks.mldivide(A, B);
+    if (res !== null) return res.value;
   }
-  const matA = toRectMatrix('mldivide', A);
+  const uA = unwrapMatrixLike(A);
+  const uB = unwrapMatrixLike(B);
+  if (typeof uA === 'number') {
+    if (typeof uB === 'number') return uB / uA;
+    if (is2DArray(uB)) {
+      return toRectMatrix('mldivide', uB).map((row) => row.map((v) => v / uA));
+    }
+    return numberVector('mldivide', uB as NumericSequence).map((v) => v / uA);
+  }
+  assertNonEmptyMatrix('mldivide', uA);
+  if (!is2DArray(uA)) {
+    throw new TypeError('mldivide: left-hand side A must be a scalar or 2-D matrix');
+  }
+  const matA = toRectMatrix('mldivide', uA);
   const m = matA.length;
   const n = matA[0].length;
-  if (typeof B === 'number') {
+  if (typeof uB === 'number') {
     throw new TypeError(
       'mldivide: right-hand side B must be a vector or matrix when A is a matrix'
     );
   }
-  const isMatrixB = is2DArray(B);
+  assertNonEmptyMatrix('mldivide', uB);
+  const isMatrixB = is2DArray(uB);
   if (m === n) {
     // Try direct LU solve first for square nonsingular matrices.
     try {
       const fac = lu(matA);
       if (isMatrixB) {
-        const matB = toRectMatrix('mldivide', B);
+        const matB = toRectMatrix('mldivide', uB);
         if (matB.length !== m) {
           throw new RangeError(`mldivide: B row count (${matB.length}) must match A (${m})`);
         }
@@ -1740,7 +1796,7 @@ export function mldivide(
         }
         return Array.from({ length: n }, (_, i) => cols.map((col) => col[i]));
       }
-      const vecB = numberVector('mldivide', B);
+      const vecB = numberVector('mldivide', uB as NumericSequence);
       if (vecB.length !== m) {
         throw new RangeError(`mldivide: B length (${vecB.length}) must match A rows (${m})`);
       }
@@ -1752,13 +1808,13 @@ export function mldivide(
   }
 
   if (isMatrixB) {
-    const matB = toRectMatrix('mldivide', B);
+    const matB = toRectMatrix('mldivide', uB);
     if (matB.length !== m) {
       throw new RangeError(`mldivide: B row count (${matB.length}) must match A (${m})`);
     }
     return lstsq(matA, matB);
   }
-  const vecB = numberVector('mldivide', B);
+  const vecB = numberVector('mldivide', uB as NumericSequence);
   if (vecB.length !== m) {
     throw new RangeError(`mldivide: B length (${vecB.length}) must match A rows (${m})`);
   }
@@ -1767,6 +1823,8 @@ export function mldivide(
 
 /**
  * MATLAB matrix right division `A / B`: solves `X * B = A`, computed as `(B^T \ A^T)^T`.
+ * Accepts `number`, nested arrays, `DenseMatrix`, `SparseMatrix`, and (when the CAS layer
+ * is loaded) symbolic operands.
  *
  * @param A - Scalar, row vector (length `n`), or `m x n` matrix
  * @param B - Scalar or `k x n` matrix
@@ -1774,37 +1832,52 @@ export function mldivide(
  */
 export function mrdivide(A: number, B: number): number;
 export function mrdivide(A: NumericSequence, B: number): number[];
-export function mrdivide(A: NumericMatrix2D, B: number): number[][];
-export function mrdivide(A: NumericSequence, B: NumericMatrix2D): number[];
-export function mrdivide(A: NumericMatrix2D, B: NumericMatrix2D): number[][];
+export function mrdivide(A: NumericMatrix2D | DenseMatrix | SparseMatrix, B: number): number[][];
 export function mrdivide(
-  A: number | NumericSequence | NumericMatrix2D,
-  B: number | NumericMatrix2D
-): number | number[] | number[][] {
-  if (typeof B === 'number') {
-    if (typeof A === 'number') return A / B;
-    if (is2DArray(A)) {
-      return toRectMatrix('mrdivide', A).map((row) => row.map((v) => v / B));
-    }
-    return numberVector('mrdivide', A).map((v) => v / B);
+  A: NumericSequence,
+  B: NumericMatrix2D | DenseMatrix | SparseMatrix
+): number[];
+export function mrdivide(
+  A: NumericMatrix2D | DenseMatrix | SparseMatrix,
+  B: NumericMatrix2D | DenseMatrix | SparseMatrix
+): number[][];
+export function mrdivide(A: unknown, B: unknown): unknown;
+export function mrdivide(A: unknown, B: unknown): unknown {
+  if (symbolicDivideHooks.mrdivide) {
+    const res = symbolicDivideHooks.mrdivide(A, B);
+    if (res !== null) return res.value;
   }
-  if (typeof A === 'number') {
+  const uA = unwrapMatrixLike(A);
+  const uB = unwrapMatrixLike(B);
+  if (typeof uB === 'number') {
+    if (typeof uA === 'number') return uA / uB;
+    if (is2DArray(uA)) {
+      return toRectMatrix('mrdivide', uA).map((row) => row.map((v) => v / uB));
+    }
+    return numberVector('mrdivide', uA as NumericSequence).map((v) => v / uB);
+  }
+  if (typeof uA === 'number') {
     throw new TypeError('mrdivide: left-hand side A must be a vector or matrix when B is a matrix');
   }
-  const matB = toRectMatrix('mrdivide', B);
+  assertNonEmptyMatrix('mrdivide', uB);
+  if (!is2DArray(uB)) {
+    throw new TypeError('mrdivide: right-hand side B must be a scalar or 2-D matrix');
+  }
+  const matB = toRectMatrix('mrdivide', uB);
   const Bt = transposeNestedArray(matB);
-  if (is2DArray(A)) {
-    const matA = toRectMatrix('mrdivide', A);
+  assertNonEmptyMatrix('mrdivide', uA);
+  if (is2DArray(uA)) {
+    const matA = toRectMatrix('mrdivide', uA);
     if (matA[0].length !== matB[0].length) {
       throw new RangeError(
         `mrdivide: A column count (${matA[0].length}) must match B column count (${matB[0].length})`
       );
     }
     const At = transposeNestedArray(matA);
-    const Xt = mldivide(Bt, At);
+    const Xt = mldivide(Bt, At) as number[][];
     return transposeNestedArray(Xt);
   }
-  const vecA = numberVector('mrdivide', A);
+  const vecA = numberVector('mrdivide', uA as NumericSequence);
   if (vecA.length !== matB[0].length) {
     throw new RangeError(
       `mrdivide: A length (${vecA.length}) must match B column count (${matB[0].length})`

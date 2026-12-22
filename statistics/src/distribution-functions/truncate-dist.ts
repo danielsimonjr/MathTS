@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 import type { Distribution, SampleNOptions } from '../families/types.js';
+import { buildDistribution } from '../families/family-core/distribution-builder.js';
 
 const MAX_SAMPLE_LEN = 2 ** 26;
 
@@ -326,20 +327,6 @@ export function truncate(dist: Distribution, lb = -Infinity, ub = Infinity): Tru
     }
   }
 
-  function sample(): number;
-  function sample(n: number): Float64Array;
-  function sample(n?: number): number | Float64Array {
-    if (n === undefined) {
-      return quantile(Math.random());
-    }
-    checkSampleCount(n);
-    const out = new Float64Array(n);
-    for (let i = 0; i < n; i++) {
-      out[i] = quantile(Math.random());
-    }
-    return out;
-  }
-
   const sampleN = async (n: number, opts?: SampleNOptions): Promise<Float64Array> => {
     checkSampleCount(n);
     checkSampleNOptions(opts);
@@ -351,19 +338,33 @@ export function truncate(dist: Distribution, lb = -Infinity, ub = Infinity): Tru
     return out;
   };
 
+  const truncated = buildDistribution({
+    kind: 'continuous',
+    support: [lb, ub],
+    pdf,
+    logpdf,
+    cdf,
+    sf,
+    quantile,
+    mean: meanVal,
+    variance: varianceVal,
+    skewness: NaN,
+    kurtosis: NaN,
+    mode: NaN,
+    sample: () => quantile(Math.random()),
+    drawBatch: (count: number, rng: () => number) => {
+      const out = new Float64Array(count);
+      for (let i = 0; i < count; i++) out[i] = quantile(rng());
+      return out;
+    },
+    sampleN,
+  });
+
   return {
+    ...truncated,
     lb,
     ub,
     normalization: norm,
     base: dist,
-    pdf,
-    cdf,
-    sf,
-    logpdf,
-    quantile,
-    mean: meanVal,
-    variance: varianceVal,
-    sample,
-    sampleN,
   };
 }

@@ -88,23 +88,88 @@ export function generalizedEig(
 
 export { tril, triu } from '../matrix-functions/shape/triangular-part.js';
 
+/** Options for {@link vander}. */
+export interface VanderOptions {
+  /** Number of columns in the output (non-negative integer; defaults to `x.length`). */
+  N?: number;
+  /** Alias for {@link N}. */
+  n?: number;
+  /** If `true`, powers increase left-to-right `0 .. N-1`; if `false` (default), decrease `N-1 .. 0`. */
+  increasing?: boolean;
+}
+
+const VANDER_ALLOWED_OPTIONS = new Set(['N', 'n', 'increasing']);
+
 /**
  * Vandermonde matrix of `x`: column `j` is `xᵢ` to a power. With `increasing`
  * false (default, NumPy convention) column `j` is `xᵢ^(N-1-j)`; `N` defaults to
  * `x.length`.
+ *
+ * Accepts either positional arguments `vander(x, N?, increasing?)` or an options
+ * object `vander(x, { N?, increasing? })`.
  */
 export const vander = /* @__PURE__ */ mathTyped('vander', {
   any: vanderValue,
   'any, any': vanderValue,
   'any, any, boolean': vanderValue,
 }) as {
-  (x: Vec, n?: number, increasing?: boolean): number[][];
-  (x: VectorMatrix, n?: number, increasing?: boolean): OutputMatrix;
+  (x: Vec, n?: number | VanderOptions, increasing?: boolean): number[][];
+  (x: VectorMatrix, n?: number | VanderOptions, increasing?: boolean): OutputMatrix;
 };
 
-function vanderValue(x: InputVector, n?: number, increasing = false): number[][] | OutputMatrix {
+function vanderValue(
+  x: InputVector,
+  nOrOptions?: number | VanderOptions,
+  increasingArg?: boolean
+): number[][] | OutputMatrix {
   const v = entries('vander', x);
-  const N = n ?? v.length;
+  let rawN: unknown;
+  let increasing = false;
+
+  if (
+    typeof nOrOptions === 'object' &&
+    nOrOptions !== null &&
+    !Array.isArray(nOrOptions) &&
+    !ArrayBuffer.isView(nOrOptions)
+  ) {
+    if (increasingArg !== undefined) {
+      throw new TypeError('vander: cannot pass positional increasing flag after options object');
+    }
+    const opts = nOrOptions as Record<string, unknown>;
+    for (const key of Object.keys(opts)) {
+      if (!VANDER_ALLOWED_OPTIONS.has(key)) {
+        throw new TypeError(`vander: unknown option "${key}"`);
+      }
+    }
+    if (opts.N !== undefined && opts.n !== undefined && opts.N !== opts.n) {
+      throw new TypeError('vander: options N and n disagree');
+    }
+    rawN = opts.N !== undefined ? opts.N : opts.n;
+    if (opts.increasing !== undefined) {
+      if (typeof opts.increasing !== 'boolean') {
+        throw new TypeError('vander: increasing must be a boolean');
+      }
+      increasing = opts.increasing;
+    }
+  } else {
+    rawN = nOrOptions;
+    if (increasingArg !== undefined) {
+      if (typeof increasingArg !== 'boolean') {
+        throw new TypeError('vander: increasing must be a boolean');
+      }
+      increasing = increasingArg;
+    }
+  }
+
+  let N: number;
+  if (rawN === undefined) {
+    N = v.length;
+  } else if (typeof rawN === 'number' && Number.isInteger(rawN) && rawN >= 0) {
+    N = rawN;
+  } else {
+    throw new TypeError('vander: N must be a non-negative integer');
+  }
+
   assertAllocSize('vander', [v.length, N]);
   const result = v.map((xi) =>
     Array.from({ length: N }, (_, j) => Math.pow(xi, increasing ? j : N - 1 - j))
@@ -112,33 +177,7 @@ function vanderValue(x: InputVector, n?: number, increasing = false): number[][]
   return matrixVector(x) ? matrixResult(x, result, [v.length, N]) : result;
 }
 
-/**
- * Toeplitz matrix: first column `c`, first row `r` (defaults to `c`). Constant
- * along each diagonal. `T[i][j] = c[i-j]` for `i ≥ j`, else `r[j-i]`.
- */
-export const toeplitz = /* @__PURE__ */ mathTyped('toeplitz', {
-  any: toeplitzValue,
-  'any, any': toeplitzValue,
-}) as {
-  (c: Vec, r?: Vec): number[][];
-  (c: VectorMatrix, r?: InputVector): OutputMatrix;
-  (c: Vec, r: VectorMatrix): OutputMatrix;
-};
-
-function toeplitzValue(c: InputVector, r?: InputVector): number[][] | OutputMatrix {
-  const col = entries('toeplitz', c);
-  const row = r === undefined ? col : entries('toeplitz', r);
-  const m = col.length;
-  const n = row.length;
-  const result = Array.from({ length: m }, (_, i) =>
-    Array.from({ length: n }, (_, j) => (i >= j ? col[i - j] : row[j - i]))
-  );
-  return matrixVector(c)
-    ? matrixResult(c, result, [m, n])
-    : matrixVector(r)
-      ? matrixResult(r, result, [m, n])
-      : result;
-}
+export { toeplitz } from '@danielsimonjr/mathts-matrix';
 
 /** Circulant matrix: each row is the previous one rotated right by one. */
 export const circulant = /* @__PURE__ */ mathTyped('circulant', { any: circulantValue }) as {
@@ -171,7 +210,10 @@ function companionValue(coeffs: InputVector): number[][] | OutputMatrix {
   if (n < 1) throw new Error('companion: need at least 2 coefficients');
   if (a[0] === 0) throw new Error('companion: leading coefficient must be nonzero');
   const C: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
-  for (let j = 0; j < n; j++) C[0][j] = -a[j + 1] / a[0];
+  for (let j = 0; j < n; j++) {
+    const val = -a[j + 1] / a[0];
+    C[0][j] = val === 0 ? 0 : val;
+  }
   for (let i = 1; i < n; i++) C[i][i - 1] = 1;
   return matrixVector(coeffs) ? matrixResult(coeffs, C, [n, n]) : C;
 }

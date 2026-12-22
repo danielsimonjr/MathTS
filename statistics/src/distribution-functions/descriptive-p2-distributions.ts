@@ -25,7 +25,8 @@ import {
 } from '@danielsimonjr/mathts-core/special';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import type { Distribution, SampleNOptions } from '../families/types.js';
-import { _withSampleCount, _contSample } from '../families/sampling.js';
+import { _contSample } from '../families/sampling.js';
+import { buildDistribution } from '../families/family-core/distribution-builder.js';
 import { _normalQuantileStd } from '../families/scalars.js';
 import { normalDist } from '../families/normal.js';
 import { exponentialDist } from '../families/exponential.js';
@@ -78,7 +79,7 @@ function isCensoredSample(v: unknown): v is CensoredSample {
   return isPlainObject(v) && 'uncensored' in v;
 }
 
-function isDistribution(v: unknown): v is Distribution {
+function isDistribution(v: unknown): v is Distribution | ExtendedDistribution {
   return (
     v !== null &&
     typeof v === 'object' &&
@@ -549,7 +550,7 @@ export function estimated_cdf(sample: DistNumericSeq | CensoredSample): Estimate
 // ============================================================================
 
 /** Extended distribution object with SciPy-style `logpdf`, `sf`, `icdf`, `std`, `median`. */
-export interface ExtendedDistribution extends Distribution {
+export interface ExtendedDistribution extends Omit<Distribution, 'median'> {
   logpdf: (x: number) => number;
   sf: (x: number) => number;
   icdf: (p: number) => number;
@@ -573,22 +574,31 @@ function wrapExtended(
     for (let i = 0; i < n; i++) out[i] = _contSample(quantile, rng);
     return out;
   };
-  const base = _withSampleCount({
+  const logpdf = (x: number): number => {
+    const p = pdf(x);
+    return p > 0 ? Math.log(p) : -Infinity;
+  };
+  const sf = (x: number): number => 1 - cdf(x);
+  const base = buildDistribution({
+    kind: 'continuous',
+    support: [-Infinity, Infinity],
     pdf,
+    logpdf,
     cdf,
+    sf,
     quantile,
     mean,
     variance,
+    skewness: NaN,
+    kurtosis: NaN,
+    mode: NaN,
     sample: () => _contSample(quantile, Math.random),
     sampleN,
   });
   return {
     ...base,
-    logpdf: (x: number) => {
-      const p = pdf(x);
-      return p > 0 ? Math.log(p) : -Infinity;
-    },
-    sf: (x: number) => 1 - cdf(x),
+    logpdf,
+    sf,
     icdf: quantile,
     std: variance >= 0 ? Math.sqrt(variance) : NaN,
     median: quantile(0.5),
@@ -603,7 +613,7 @@ function wrapExtended(
  * @param dist - Source continuous {@link Distribution} `X`
  * @returns An {@link ExtendedDistribution} representing `Y = exp(X)`
  */
-export function statsExp(dist: Distribution): ExtendedDistribution {
+export function statsExp(dist: Distribution | ExtendedDistribution): ExtendedDistribution {
   if (!isDistribution(dist)) {
     throw new TypeError('statsExp: expected a Distribution object with pdf, cdf, and quantile');
   }
@@ -646,7 +656,7 @@ export const rvExp = statsExp;
  * @param dist - Source positive-support {@link Distribution} `X`
  * @returns An {@link ExtendedDistribution} representing `Y = ln(X)`
  */
-export function statsLog(dist: Distribution): ExtendedDistribution {
+export function statsLog(dist: Distribution | ExtendedDistribution): ExtendedDistribution {
   if (!isDistribution(dist)) {
     throw new TypeError('statsLog: expected a Distribution object with pdf, cdf, and quantile');
   }
@@ -696,13 +706,13 @@ export const rvLog = statsLog;
 // ============================================================================
 
 /** Options for {@link logrank}. */
-export interface LogRankOptions {
+export interface SurvivalLogRankOptions {
   /** Alternative hypothesis (`'two-sided'` default, `'less'`, or `'greater'`). */
   alternative?: 'two-sided' | 'less' | 'greater';
 }
 
 /** Result of {@link logrank} (`scipy.stats.logrank`). */
-export interface LogRankResult {
+export interface SurvivalLogRankResult {
   statistic: number;
   pValue: number;
 }
@@ -735,8 +745,8 @@ function unpackCensored(
 export function logrank(
   x: DistNumericSeq | CensoredSample,
   y: DistNumericSeq | CensoredSample,
-  opts?: LogRankOptions
-): LogRankResult {
+  opts?: SurvivalLogRankOptions
+): SurvivalLogRankResult {
   let alternative: 'two-sided' | 'less' | 'greater' = 'two-sided';
   if (opts !== undefined) {
     if (!isPlainObject(opts)) throw new TypeError('logrank: options must be a plain object');
@@ -1124,7 +1134,11 @@ export function mvsdist(data: DistNumericSeq): MvsDistResult {
  * @param n - Sample size (`n >= 1`)
  * @returns An {@link ExtendedDistribution} for the `r`-th order statistic
  */
-export function order_statistic(dist: Distribution, r: number, n: number): ExtendedDistribution {
+export function order_statistic(
+  dist: Distribution | ExtendedDistribution,
+  r: number,
+  n: number
+): ExtendedDistribution {
   if (!isDistribution(dist)) {
     throw new TypeError('order_statistic: expected a Distribution object');
   }
@@ -1224,7 +1238,7 @@ const SOBOL_KEYS: ReadonlySet<string> = new Set(['n', 'seed']);
  */
 export function sobol_indices(
   func: (x: readonly number[]) => number,
-  dists: readonly Distribution[],
+  dists: readonly (Distribution | ExtendedDistribution)[],
   opts?: SobolIndicesOptions
 ): SobolIndicesResult {
   if (typeof func !== 'function') {
@@ -1351,7 +1365,8 @@ export interface RiskImportanceOptions {
 
 function resolveReliabilities(
   fn: string,
-  reliabilitiesOrDists: readonly number[] | Float64Array | readonly Distribution[],
+  reliabilitiesOrDists:
+    readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[],
   t?: number
 ): number[] {
   if (
@@ -1364,7 +1379,7 @@ function resolveReliabilities(
         `${fn}: time t must be a finite non-negative number when passing distributions`
       );
     }
-    const dists = reliabilitiesOrDists as readonly Distribution[];
+    const dists = reliabilitiesOrDists as readonly (Distribution | ExtendedDistribution)[];
     return dists.map((d) => Math.max(0, Math.min(1, 1 - d.cdf(t))));
   }
   const probs = numberVector(fn, reliabilitiesOrDists as DistNumericSeq);
@@ -1507,7 +1522,8 @@ function reliabilityAtPin(
  */
 export function CriticalityFailureImportance(
   system: CoherentSystemSpec,
-  reliabilitiesOrDists: readonly number[] | Float64Array | readonly Distribution[],
+  reliabilitiesOrDists:
+    readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[],
   t?: number
 ): number[] {
   const R = resolveReliabilities('CriticalityFailureImportance', reliabilitiesOrDists, t);
@@ -1533,7 +1549,8 @@ export function CriticalityFailureImportance(
  */
 export function CriticalitySuccessImportance(
   system: CoherentSystemSpec,
-  reliabilitiesOrDists: readonly number[] | Float64Array | readonly Distribution[],
+  reliabilitiesOrDists:
+    readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[],
   t?: number
 ): number[] {
   const R = resolveReliabilities('CriticalitySuccessImportance', reliabilitiesOrDists, t);
@@ -1599,7 +1616,8 @@ function extractMinimalCutSets(fn: string, system: CoherentSystemSpec, n: number
  */
 export function FussellVeselyImportance(
   system: CoherentSystemSpec,
-  reliabilitiesOrDists: readonly number[] | Float64Array | readonly Distribution[],
+  reliabilitiesOrDists:
+    readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[],
   t?: number
 ): number[] {
   const R = resolveReliabilities('FussellVeselyImportance', reliabilitiesOrDists, t);
@@ -1652,7 +1670,8 @@ export function FussellVeselyImportance(
  */
 export function ImprovementImportance(
   system: CoherentSystemSpec,
-  reliabilitiesOrDists: readonly number[] | Float64Array | readonly Distribution[],
+  reliabilitiesOrDists:
+    readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[],
   t?: number
 ): number[] {
   const R = resolveReliabilities('ImprovementImportance', reliabilitiesOrDists, t);
@@ -1674,7 +1693,8 @@ export function ImprovementImportance(
  */
 export function RiskAchievementImportance(
   system: CoherentSystemSpec,
-  reliabilitiesOrDists: readonly number[] | Float64Array | readonly Distribution[],
+  reliabilitiesOrDists:
+    readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[],
   tOrOpts?: number | RiskImportanceOptions,
   optsArg?: RiskImportanceOptions
 ): number[] {
@@ -1707,7 +1727,8 @@ export function RiskAchievementImportance(
  */
 export function RiskReductionImportance(
   system: CoherentSystemSpec,
-  reliabilitiesOrDists: readonly number[] | Float64Array | readonly Distribution[],
+  reliabilitiesOrDists:
+    readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[],
   tOrOpts?: number | RiskImportanceOptions,
   optsArg?: RiskImportanceOptions
 ): number[] {

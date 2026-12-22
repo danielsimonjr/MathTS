@@ -82,18 +82,18 @@ export * from './shapes.js';
 
 export type {
   BallRegion,
-  BoundaryMeshRegion,
+  BoundaryMeshRegionObject,
   CSGOperation,
   CSGRegionObject,
   CSGTreeNode,
   CircleRegion,
+  DiscreteMeshRegionObject,
+  GeometricRegionSpec,
   LinearFractionalTransformObject,
   MeshCells,
-  MeshRegion,
-  PolygonRegion,
-  PolyhedronRegion,
-  Region,
+  PlanarPolygonRegionObject,
   RegionKind,
+  SolidPolyhedronRegionObject,
   SphereRegion,
   TriangleRegion,
 } from './regions/region-types.js';
@@ -185,11 +185,11 @@ export {
 } from './regions/meshes-polyhedra.js';
 export type {
   AdjacentMeshCellsOptions,
-  DiscretizeOptions,
   DualPolyhedronOptions,
   GradientFittedMeshOptions,
   MeshCellSpec,
   MeshDefectsResult,
+  RegionDiscretizeOptions,
 } from './regions/meshes-polyhedra.js';
 
 export { cantorMesh, findCurvePath, hilbertCurve, kochCurve } from './regions/fractals-curves.js';
@@ -341,3 +341,23 @@ export type {
   TravelWaypoint,
   UnconstrainedParametersObject,
 } from './regions/p4-spatial-distances-transforms.js';
+export * from './spatial/index.js';
+export * from './triangulation/index.js';
+export {
+  Rotation,
+  RigidTransform,
+  type RotationQuatOptions,
+  type RotationAngleOptions,
+  type RotationApplyOptions,
+  type RotationRandomOptions,
+  type AlignVectorsResult,
+} from './transforms/rotation.js';
+export {
+  AffineTransform,
+  ScalingTransform,
+  TranslationTransform,
+  type GeometricTransform,
+} from './transforms/affine-transforms.js';
+export * from './polyshape/index.js';
+export * from './regions/index.js';
+export { circumcircle } from './polygons-predicates/circumcircle.js';

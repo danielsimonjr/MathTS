@@ -108,14 +108,50 @@ describe('createScalarBuilder', () => {
     expect(() => scalar.from('ln(x) + 1')).toThrow(/formula string/);
   });
 
+  it('accepts smooth and safe *_abs scalar operators added in #1645', () => {
+    const x = scalar.symbol('x');
+    const y = scalar.symbol('y');
+    for (const fn of [
+      'inv',
+      'square',
+      'cube',
+      'cbrt',
+      'neg',
+      'asin',
+      'acos',
+      'asinh',
+      'acosh',
+      'atanh',
+      'erf',
+      'erfc',
+      'gamma',
+      'log1p',
+      'sqrt_abs',
+      'log_abs',
+      'log2_abs',
+      'log10_abs',
+      'log1p_abs',
+      'acosh_abs',
+    ] as const) {
+      expect(SCALAR_FUNCTIONS).toContain(fn);
+      const node = scalar.call(fn, x);
+      expect(node).toEqual({ kind: 'call', fn, arg: x });
+      expect(scalar.from(node)).toEqual(node);
+    }
+    const powAbs = scalar.op('pow_abs', [x, y]);
+    expect(powAbs).toEqual({ kind: 'op', op: 'pow_abs', args: [x, y] });
+    expect(scalar.from(powAbs)).toEqual(powAbs);
+    expect(() => scalar.op('pow_abs', [x])).toThrow(/exactly 2 args/);
+  });
+
   it('rejects unknown functions, a bad power arity, and non-scalar kinds', () => {
-    expect(() => scalar.call('cbrt' as 'ln', scalar.number(1))).toThrow(ScalarBuildError);
+    expect(() => scalar.call('besselj' as 'ln', scalar.number(1))).toThrow(ScalarBuildError);
     expect(() => scalar.op('^', [scalar.number(2)])).toThrow(/exactly 2 args/);
     expect(() => scalar.from({ kind: 'integral', over: { kind: 'symbol', name: 'x' } })).toThrow(
       /integral/
     );
     expect(() =>
-      scalar.from({ kind: 'transcendental', fn: 'log1p', arg: { kind: 'number', value: 1 } })
+      scalar.from({ kind: 'transcendental', fn: 'notAFunction', arg: { kind: 'number', value: 1 } })
     ).toThrow(/unknown scalar function/);
   });
 });

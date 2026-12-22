@@ -16,6 +16,7 @@
  */
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { normalQuantile } from '../distribution-functions/cdf-quantile.js';
+import type { LinkageMethod } from '../spatial-clustering/hierarchical-linkage.js';
 import { normalCDF } from '../api-bindings/densities.js';
 import { lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
 import { quantileOfSorted } from '../quantile-numpy-methods.js';
@@ -26,12 +27,12 @@ type Point = readonly number[];
 type PointSet = readonly Point[];
 
 /** Built-in distance metric names. */
-export type DistanceMetricName = 'euclidean' | 'manhattan' | 'chebyshev' | 'cosine';
+export type ClusterDistanceMetricName = 'euclidean' | 'manhattan' | 'chebyshev' | 'cosine';
 
 /** Options for {@link CentralFeature}. */
 export interface CentralFeatureOptions {
   /** Distance metric name (default `'euclidean'`) or custom distance function. */
-  metric?: DistanceMetricName | ((a: readonly number[], b: readonly number[]) => number);
+  metric?: ClusterDistanceMetricName | ((a: readonly number[], b: readonly number[]) => number);
 }
 
 /** Options for {@link SpatialMedian}. */
@@ -100,16 +101,12 @@ export interface BinnedVariogramResult {
   edges: number[];
 }
 
-/** Linkage methods for {@link Dendrogram} and {@link ClusterDissimilarityFunction}. */
-export type LinkageMethod =
-  'single' | 'complete' | 'average' | 'ward' | 'weighted' | 'centroid' | 'median';
-
 /** Options for {@link Dendrogram}. */
-export interface DendrogramOptions {
+export interface WolframDendrogramOptions {
   /** Linkage criterion (default `'single'`). */
   method?: LinkageMethod;
   /** Distance metric for observation matrix input (default `'euclidean'`). */
-  metric?: DistanceMetricName;
+  metric?: ClusterDistanceMetricName;
   /** True when input is already a square symmetric pairwise distance matrix. */
   precomputed?: boolean;
 }
@@ -129,7 +126,7 @@ export interface DendrogramNode {
 }
 
 /** Result of {@link Dendrogram}. */
-export interface DendrogramResult {
+export interface WolframDendrogramResult {
   /** SciPy-compatible `(n - 1) x 4` linkage matrix `[id1, id2, dist, size]`. */
   linkage: [number, number, number, number][];
   /** Root node of the hierarchical cluster tree. */
@@ -334,7 +331,7 @@ function validatePointSet(fn: string, pts: PointSet): number[][] {
 }
 
 function distFn(
-  metric: DistanceMetricName
+  metric: ClusterDistanceMetricName
 ): (a: readonly number[], b: readonly number[]) => number {
   switch (metric) {
     case 'euclidean':
@@ -964,7 +961,10 @@ export function BinnedVariogramList(
  * @param opts - Optional `{ method, metric, precomputed }`
  * @returns `{ linkage, root, leavesOrder }`
  */
-export function Dendrogram(data: PointSet, opts?: DendrogramOptions): DendrogramResult {
+export function Dendrogram(
+  data: PointSet,
+  opts?: WolframDendrogramOptions
+): WolframDendrogramResult {
   if (opts !== undefined) {
     if (opts === null || typeof opts !== 'object' || Array.isArray(opts)) {
       throw new TypeError('Dendrogram: options must be a plain object');
@@ -984,7 +984,7 @@ export function Dendrogram(data: PointSet, opts?: DendrogramOptions): Dendrogram
   if (!validMethods.has(method)) {
     throw new TypeError(`Dendrogram: unknown linkage method '${String(method)}'`);
   }
-  const metric: DistanceMetricName = opts?.metric ?? 'euclidean';
+  const metric: ClusterDistanceMetricName = opts?.metric ?? 'euclidean';
   const precomputed = opts?.precomputed ?? false;
   const pts = validatePointSet('Dendrogram', data);
   const n = pts.length;
@@ -1145,7 +1145,7 @@ export function Dendrogram(data: PointSet, opts?: DendrogramOptions): Dendrogram
  */
 export function ClusterDissimilarityFunction(
   method: 'single' | 'complete' | 'average' | 'ward' | 'centroid' | 'hausdorff' = 'average',
-  metric: DistanceMetricName = 'euclidean'
+  metric: ClusterDistanceMetricName = 'euclidean'
 ): (clusterA: PointSet, clusterB: PointSet) => number {
   const df = distFn(metric);
   const valid = new Set(['single', 'complete', 'average', 'ward', 'centroid', 'hausdorff']);

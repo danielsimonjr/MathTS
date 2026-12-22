@@ -384,7 +384,7 @@ import {
   createStdTransform,
   createQuantileSeqTransform,
   createEigs,
-  createSchur,
+  createSchurForCompat,
   createZeta,
   createLgamma,
   notSquareError,
@@ -527,7 +527,7 @@ import {
   createSetIsSubset,
   createSetMultiplicity,
   createSetPowerset,
-  createQr,
+  createQrForCompat,
   createLup,
   createSetSymDifference,
   createCompatProd,
@@ -623,6 +623,7 @@ import {
   createRationalize,
   createRuleEngineRationalize,
   createDerivative,
+  createReferenceDerivative,
   createSimplify,
   createRuleListSimplify,
   createSelectedSimplifyConstant,
@@ -636,6 +637,7 @@ import {
   createFreqz,
   createTyped,
   createCompatLgamma,
+  createCompatErf,
   createCompatSqrt,
   createConcatForCompat,
   createDiagForCompat,
@@ -1330,10 +1332,10 @@ const createSelectedEigs: typeof createEigs = /* #__PURE__ */ factory(
   (deps: Record<string, unknown>) => createEigs(deps)
 );
 
-const createSelectedSchur: typeof createSchur = /* #__PURE__ */ factory(
+const createSelectedSchur: typeof createSchurForCompat = /* #__PURE__ */ factory(
   'schur',
-  [...createSchur.dependencies, 'identity', 'norm', 'subtract'],
-  (deps: Record<string, unknown>) => createSchur(deps)
+  [...createSchurForCompat.dependencies, 'identity', 'norm', 'subtract'],
+  (deps: Record<string, unknown>) => createSchurForCompat(deps)
 );
 
 const createSelectedZeta: typeof createZeta = /* #__PURE__ */ factory(
@@ -1661,7 +1663,7 @@ function compatFactoryExports(): {
   createRow: typeof createRow;
   createFibonacciHeapClass: typeof createFibonacciHeapClass;
   createSpaClass: typeof createSpaClass;
-  createQr: typeof createQr;
+  createQr: typeof createQrForCompat;
   createLup: typeof createLup;
   createMax: typeof createMax;
   createMin: typeof createMin;
@@ -1837,7 +1839,7 @@ function compatFactoryExports(): {
     createConj,
     createCube,
     createEqualScalar,
-    createErf,
+    createErf: createCompatErf,
     createExp,
     createExpm1,
     createIm,
@@ -2006,7 +2008,7 @@ function compatFactoryExports(): {
     createRow,
     createFibonacciHeapClass,
     createSpaClass,
-    createQr,
+    createQr: createQrForCompat,
     createLup,
     createMax,
     createMin,
@@ -2132,7 +2134,7 @@ function compatFactoryExports(): {
     createSymbolicEqual,
     createRationalize,
     createRuleEngineRationalize,
-    createDerivative,
+    createDerivative: createReferenceDerivative,
     createSimplify,
     createRuleListSimplify,
     createSimplifyConstant: createSelectedSimplifyConstant,
@@ -2381,6 +2383,7 @@ export const factory_compatBridge = {
   createUnit: createCreateUnit({ typed: factoryScope.typed, Unit: compatConstructors.Unit }),
   sqrt: createCompatSqrt(factoryScope),
   lgamma: createCompatLgamma(factoryScope as Parameters<typeof createCompatLgamma>[0]),
+  erf: createCompatErf(factoryScope),
   fraction: createSelectedFraction(factoryScope as Parameters<typeof createSelectedFraction>[0]),
   toBest: createCompatToBest(factoryScope as Parameters<typeof createCompatToBest>[0]),
 };

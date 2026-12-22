@@ -17,7 +17,7 @@ export {
   SmithWatermanSimilarity,
   SortBy,
   TakeLargest,
-  type GraphInput,
+  type CliqueGraphInput,
   type FindKCliqueOptions,
   type GrowCutOptions,
   type OrderingByOptions,

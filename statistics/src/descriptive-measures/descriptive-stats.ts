@@ -13,7 +13,13 @@ import {
   vectorResult,
   type OutputMatrix,
 } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  histogramExtended,
+  type HistCountsOptions,
+  type ZScoreOptions,
+} from './hist-detrend-ext.js';
 import { rankdata, type StatsNanPolicy } from './moments.js';
+export type { ZScoreOptions };
 import {
   hasNaN,
   numberVector,
@@ -73,16 +79,6 @@ export interface IqrOptions extends NaNPolicyOptions {
   method?: NumpyQuantileMethod;
   /** SciPy alias of {@link method}. */
   interpolation?: NumpyQuantileMethod;
-  /** SciPy NaN policy: `'propagate'` (default), `'omit'`, or `'raise'`. */
-  nanPolicy?: StatsNanPolicy;
-  /** SciPy snake_case alias of {@link nanPolicy}. */
-  nan_policy?: StatsNanPolicy;
-}
-
-/** Options for {@link zscore}. */
-export interface ZScoreOptions extends NaNPolicyOptions {
-  /** Delta degrees of freedom for standard deviation (default `0`, population std). */
-  ddof?: number;
   /** SciPy NaN policy: `'propagate'` (default), `'omit'`, or `'raise'`. */
   nanPolicy?: StatsNanPolicy;
   /** SciPy snake_case alias of {@link nanPolicy}. */
@@ -640,9 +636,26 @@ const HIST_OPTION_KEYS: ReadonlySet<string> = new Set([
  */
 export function histogram(
   x: Vec | VectorMatrix,
-  bins: number | readonly number[] | Float64Array = 10,
-  opts?: HistogramOptions
+  bins: number | readonly number[] | Float64Array | HistCountsOptions = 10,
+  opts?: HistogramOptions & HistCountsOptions
 ): HistogramResult {
+  const hasExtOpt =
+    (typeof bins === 'object' &&
+      bins !== null &&
+      !Array.isArray(bins) &&
+      !(bins instanceof Float64Array)) ||
+    (opts !== undefined &&
+      opts !== null &&
+      typeof opts === 'object' &&
+      (opts.binMethod !== undefined ||
+        opts.normalization !== undefined ||
+        opts.binEdges !== undefined ||
+        opts.binLimits !== undefined ||
+        opts.binWidth !== undefined ||
+        opts.numBins !== undefined));
+  if (hasExtOpt) {
+    return histogramExtended(x, bins as number | readonly number[] | HistCountsOptions, opts);
+  }
   let skipNaN = false;
   let range: readonly [number, number] | undefined;
   let density = false;
@@ -651,7 +664,7 @@ export function histogram(
     for (const key of Object.keys(opts)) {
       if (!HIST_OPTION_KEYS.has(key)) throw new TypeError(`histogram: unknown option "${key}"`);
     }
-    skipNaN = readSkip(opts) ?? false;
+    skipNaN = readSkip({ skipNaN: opts.skipNaN, skipna: opts.skipna }) ?? false;
     if (opts.range !== undefined) {
       if (
         !Array.isArray(opts.range) ||

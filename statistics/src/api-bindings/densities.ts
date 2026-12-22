@@ -15,7 +15,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { WASM_SPECIAL_THRESHOLD, acceleration, lgammaJS } from './acceleration.js';
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '@danielsimonjr/mathts-core/special';
-import { gammaDist, type GammaDistOptions } from './distribution-objects.js';
+import { gammaDist, type GammaDistOptions } from '../families/gamma.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import {
   kernelSource,

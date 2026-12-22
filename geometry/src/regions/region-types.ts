@@ -35,7 +35,7 @@ export type RegionKind =
   | 'transformed';
 
 /** Base interface implemented by every geometric region in MathTS. */
-export interface Region {
+export interface GeometricRegionSpec {
   /** Runtime discriminator tag (`'Region'`). */
   readonly _type: 'Region';
   /** Concrete region kind. */
@@ -71,7 +71,7 @@ export interface MeshCells {
 }
 
 /** Explicit simplicial or polygonal mesh region (`MeshRegion`). */
-export interface MeshRegion extends Region {
+export interface DiscreteMeshRegionObject extends GeometricRegionSpec {
   readonly kind: 'mesh' | 'boundaryMesh';
   /** Shared vertex coordinates of shape `[numVertices][embeddingDimension]`. */
   readonly vertices: number[][];
@@ -80,12 +80,12 @@ export interface MeshRegion extends Region {
 }
 
 /** Boundary-only mesh region (`BoundaryMeshRegion`). */
-export interface BoundaryMeshRegion extends MeshRegion {
+export interface BoundaryMeshRegionObject extends DiscreteMeshRegionObject {
   readonly kind: 'boundaryMesh';
 }
 
 /** 2-D polygonal region (`Polygon`). */
-export interface PolygonRegion extends Region {
+export interface PlanarPolygonRegionObject extends GeometricRegionSpec {
   readonly kind: 'polygon';
   /** Outer ring vertices `[[x, y], ...]`. */
   readonly vertices: number[][];
@@ -96,7 +96,7 @@ export interface PolygonRegion extends Region {
 }
 
 /** 3-D closed or open polyhedron (`Polyhedron`). */
-export interface PolyhedronRegion extends Region {
+export interface SolidPolyhedronRegionObject extends GeometricRegionSpec {
   readonly kind: 'polyhedron';
   /** 3-D vertex coordinates `[[x, y, z], ...]`. */
   readonly vertices: number[][];
@@ -105,7 +105,7 @@ export interface PolyhedronRegion extends Region {
 }
 
 /** 2-D triangle region returned by {@link aasTriangle} and {@link asaTriangle}. */
-export interface TriangleRegion extends Region {
+export interface TriangleRegion extends GeometricRegionSpec {
   readonly kind: 'triangle';
   /** Triangle vertices `[A, B, C]`. */
   readonly vertices: [[number, number], [number, number], [number, number]];
@@ -118,7 +118,7 @@ export interface TriangleRegion extends Region {
 }
 
 /** 2-D circle boundary returned by {@link circleThrough}. */
-export interface CircleRegion extends Region {
+export interface CircleRegion extends GeometricRegionSpec {
   readonly kind: 'circle';
   /** Circle center `[cx, cy]`. */
   readonly center: [number, number];
@@ -127,7 +127,7 @@ export interface CircleRegion extends Region {
 }
 
 /** Closed `d`-dimensional ball (`Ball[center, r]`). */
-export interface BallRegion extends Region {
+export interface BallRegion extends GeometricRegionSpec {
   readonly kind: 'ball';
   /** Center coordinates in `R^d`. */
   readonly center: number[];
@@ -136,7 +136,7 @@ export interface BallRegion extends Region {
 }
 
 /** `(d - 1)`-dimensional sphere boundary (`Sphere[center, r]`). */
-export interface SphereRegion extends Region {
+export interface SphereRegion extends GeometricRegionSpec {
   readonly kind: 'sphere';
   /** Center coordinates in `R^d`. */
   readonly center: number[];
@@ -148,12 +148,12 @@ export interface SphereRegion extends Region {
 export type CSGOperation = 'Union' | 'Intersection' | 'Difference' | 'SymmetricDifference';
 
 /** Constructive Solid Geometry region (`CSGRegion`). */
-export interface CSGRegionObject extends Region {
+export interface CSGRegionObject extends GeometricRegionSpec {
   readonly kind: 'csg';
   /** Boolean set operator. */
   readonly operation: CSGOperation;
   /** Child operand regions. */
-  readonly children: readonly Region[];
+  readonly children: readonly GeometricRegionSpec[];
 }
 
 /** Tree representation returned by {@link csgRegionTree}. */
@@ -161,7 +161,7 @@ export interface CSGTreeNode {
   /** Operator name for internal CSG nodes or region kind for leaves. */
   readonly op: CSGOperation | RegionKind;
   /** Underlying region at this node. */
-  readonly region: Region;
+  readonly region: GeometricRegionSpec;
   /** Child subtrees (empty for leaf primitives). */
   readonly children: readonly CSGTreeNode[];
   /** Tree height (`0` for a leaf). */
@@ -191,29 +191,29 @@ export interface LinearFractionalTransformObject {
 }
 
 /** Runtime type guard for {@link Region} objects. */
-export function isRegion(val: unknown): val is Region {
+export function isRegion(val: unknown): val is GeometricRegionSpec {
   if (typeof val !== 'object' || val === null) return false;
   if (!('_type' in val) || !('kind' in val) || !('contains' in val)) return false;
   return (val as { _type: unknown })._type === 'Region';
 }
 
 /** Runtime type guard for {@link MeshRegion} objects. */
-export function isMeshRegion(val: unknown): val is MeshRegion {
+export function isMeshRegion(val: unknown): val is DiscreteMeshRegionObject {
   return isRegion(val) && (val.kind === 'mesh' || val.kind === 'boundaryMesh');
 }
 
 /** Runtime type guard for {@link PolyhedronRegion} objects. */
-export function isPolyhedronRegion(val: unknown): val is PolyhedronRegion {
+export function isPolyhedronRegion(val: unknown): val is SolidPolyhedronRegionObject {
   return isRegion(val) && val.kind === 'polyhedron';
 }
 
 /** Runtime type guard for {@link PolygonRegion} objects. */
-export function isPolygonRegion(val: unknown): val is PolygonRegion {
+export function isPolygonRegion(val: unknown): val is PlanarPolygonRegionObject {
   return isRegion(val) && val.kind === 'polygon';
 }
 
 /** Assert that a scalar parameter is a finite number. */
-export function assertFiniteScalar(fn: string, name: string, value: unknown): number {
+export function assertRegionFiniteScalar(fn: string, name: string, value: unknown): number {
   if (typeof value !== 'number') {
     throw new TypeError(`${fn}: ${name} must be a number, got ${typeof value}`);
   }
@@ -312,7 +312,7 @@ export function cross3(a: readonly number[], b: readonly number[]): [number, num
 }
 
 /** Volume of the unit `d`-ball: `pi^(d/2) / Gamma(d/2 + 1)`. */
-export function unitBallVolume(d: number): number {
+export function regionUnitBallVolume(d: number): number {
   if (d <= 0) return 1;
   // Exact recurrence: V_0 = 1, V_1 = 2, V_d = (2*pi/d) * V_{d-2}
   let v = d % 2 === 0 ? 1 : 2;
@@ -324,7 +324,7 @@ export function unitBallVolume(d: number): number {
 
 /** Surface area of the unit `(d - 1)`-sphere in `R^d`: `d * V_d`. */
 export function unitSphereArea(d: number): number {
-  return d * unitBallVolume(d);
+  return d * regionUnitBallVolume(d);
 }
 
 /** Modified Gram-Schmidt orthonormalization returning linearly independent unit basis vectors. */
@@ -354,7 +354,7 @@ export function orthonormalBasis(
 }
 
 /** Solve square linear system `A x = b` via Gaussian elimination with partial pivoting. Returns `null` if singular. */
-export function solveLinearSystem(
+export function solveRegionLinearSystem(
   A: readonly (readonly number[])[],
   b: readonly number[],
   tol: number = 1e-13
@@ -396,7 +396,7 @@ export function solveLinearSystem(
 }
 
 /** Invert a square matrix via Gauss-Jordan elimination with partial pivoting. Returns `null` if singular. */
-export function invertSquareMatrix(
+export function invertRegionSquareMatrix(
   A: readonly (readonly number[])[],
   tol: number = 1e-13
 ): number[][] | null {
@@ -472,7 +472,7 @@ export function squareMatrixDet(A: readonly (readonly number[])[]): number {
 }
 
 /** Signed area of a 2-D polygon ring (positive for counter-clockwise). */
-export function polygonSignedArea(ring: readonly (readonly number[])[]): number {
+export function regionPolygonSignedArea(ring: readonly (readonly number[])[]): number {
   const n = ring.length;
   if (n < 3) return 0;
   let sum = 0;

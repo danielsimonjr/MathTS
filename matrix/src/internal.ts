@@ -35,7 +35,7 @@ export {
   isBadLuFactorPivot,
   pivotTolerance,
 } from './bridge/matrix-factories/pivot-tolerance.js';
-export { createQr } from './bridge/matrix-factories/qr.js';
+export { createQr, createQrForCompat } from './bridge/matrix-factories/qr.js';
 export { createReshape } from './bridge/matrix-factories/collection-ops/reshape.js';
 export { createSize } from './bridge/matrix-factories/collection-ops/size.js';
 export {
@@ -89,17 +89,26 @@ export { assertInnerDimensions, sparseProduct, cscProduct } from './bridge/spars
 export * from './bridge/reduction-input.js';
 export { complexRows } from './bridge/complex-rows.js';
 export {
+  attachDerivativeUnit,
   attachIntegralUnit,
   convertQueryPoint,
+  convertToUnitScale,
   createUnitCallbackAdapter,
+  createUnitResidualAdapter,
+  createUnitVectorCallbackAdapter,
+  derivedUnitScale,
   extractHeterogeneousUnitVector,
   extractNumericOrUnitVector,
   isUnitValue,
   normalizeLimits,
+  normalizeScalarUnit,
+  normalizeUnitBounds,
+  packUnitVectorResult,
   unitToFiniteNumber,
   unitToNumber,
   valuelessUnit,
   wrapUnit,
+  wrapUnitVector,
   type NumericOrUnit,
   type NumericOrUnitVector,
 } from './bridge/numeric-unit-adapters.js';

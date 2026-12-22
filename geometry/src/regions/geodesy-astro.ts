@@ -6,7 +6,7 @@
  */
 
 import { EARTH_RADIUS_KM } from '../transforms/geodesy.js';
-import { assertFiniteScalar } from './region-types.js';
+import { assertRegionFiniteScalar } from './region-types.js';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -138,9 +138,10 @@ function isAstroPositionObject(val: unknown): val is AstroPositionObject {
 function parseGeoPos(fn: string, input: unknown): GeoPositionObject {
   if (isGeoPositionObject(input)) return input;
   if (Array.isArray(input) && (input.length === 2 || input.length === 3)) {
-    const lat = assertFiniteScalar(fn, 'latitude', input[0]);
-    const lon = assertFiniteScalar(fn, 'longitude', input[1]);
-    const elev = input.length === 3 ? assertFiniteScalar(fn, 'elevation', input[2]) : undefined;
+    const lat = assertRegionFiniteScalar(fn, 'latitude', input[0]);
+    const lon = assertRegionFiniteScalar(fn, 'longitude', input[1]);
+    const elev =
+      input.length === 3 ? assertRegionFiniteScalar(fn, 'elevation', input[2]) : undefined;
     return geoPosition(lat, lon, elev);
   }
   throw new TypeError(`${fn}: expected a GeoPosition or [lat, lon] tuple`);
@@ -173,11 +174,11 @@ export function geoPosition(
     if (latOrTuple.length !== 2 && latOrTuple.length !== 3) {
       throw new RangeError('geoPosition: coordinate tuple must have length 2 or 3');
     }
-    lat = assertFiniteScalar('geoPosition', 'latitude', latOrTuple[0]);
-    lon = assertFiniteScalar('geoPosition', 'longitude', latOrTuple[1]);
+    lat = assertRegionFiniteScalar('geoPosition', 'latitude', latOrTuple[0]);
+    lon = assertRegionFiniteScalar('geoPosition', 'longitude', latOrTuple[1]);
     elev =
       latOrTuple.length === 3
-        ? assertFiniteScalar('geoPosition', 'elevation', latOrTuple[2])
+        ? assertRegionFiniteScalar('geoPosition', 'elevation', latOrTuple[2])
         : undefined;
     if (lonOrDatum !== undefined) {
       if (lonOrDatum !== 'WGS84' && lonOrDatum !== 'sphere') {
@@ -186,11 +187,11 @@ export function geoPosition(
       model = lonOrDatum;
     }
   } else {
-    lat = assertFiniteScalar('geoPosition', 'latitude', latOrTuple);
-    lon = assertFiniteScalar('geoPosition', 'longitude', lonOrDatum);
+    lat = assertRegionFiniteScalar('geoPosition', 'latitude', latOrTuple);
+    lon = assertRegionFiniteScalar('geoPosition', 'longitude', lonOrDatum);
     elev =
       elevation !== undefined
-        ? assertFiniteScalar('geoPosition', 'elevation', elevation)
+        ? assertRegionFiniteScalar('geoPosition', 'elevation', elevation)
         : undefined;
     if (datum !== undefined) {
       if (datum !== 'WGS84' && datum !== 'sphere') {
@@ -603,8 +604,8 @@ export function geoDisplacement(
     if (arg1.length !== 2) {
       throw new RangeError('geoDisplacement: [distance, bearing] tuple must have length 2');
     }
-    dist = assertFiniteScalar('geoDisplacement', 'distance', arg1[0]);
-    brng = assertFiniteScalar('geoDisplacement', 'bearing', arg1[1]);
+    dist = assertRegionFiniteScalar('geoDisplacement', 'distance', arg1[0]);
+    brng = assertRegionFiniteScalar('geoDisplacement', 'bearing', arg1[1]);
     if (
       typeof arg2 === 'object' &&
       arg2 !== null &&
@@ -615,8 +616,8 @@ export function geoDisplacement(
       resolvedOpts = arg2 as GeoOptions;
     }
   } else {
-    dist = assertFiniteScalar('geoDisplacement', 'distance', arg1);
-    brng = assertFiniteScalar('geoDisplacement', 'bearing', arg2);
+    dist = assertRegionFiniteScalar('geoDisplacement', 'distance', arg1);
+    brng = assertRegionFiniteScalar('geoDisplacement', 'bearing', arg2);
   }
   if (dist < 0) throw new RangeError(`geoDisplacement: distance must be >= 0, got ${dist}`);
   const distM = resolvedOpts?.units === 'km' ? dist * 1000 : dist;
@@ -662,14 +663,14 @@ export function geoDestination(
     if (typeof bearingOrOpts === 'object' && bearingOrOpts !== null) {
       resolvedOpts = bearingOrOpts;
     }
-    const rawDist = assertFiniteScalar('geoDestination', 'distance', dispOrDist[0]);
+    const rawDist = assertRegionFiniteScalar('geoDestination', 'distance', dispOrDist[0]);
     if (rawDist < 0) throw new RangeError(`geoDestination: distance must be >= 0, got ${rawDist}`);
     distM = resolvedOpts?.units === 'km' ? rawDist * 1000 : rawDist;
-    brng = assertFiniteScalar('geoDestination', 'bearing', dispOrDist[1]);
+    brng = assertRegionFiniteScalar('geoDestination', 'bearing', dispOrDist[1]);
   } else {
-    const rawDist = assertFiniteScalar('geoDestination', 'distance', dispOrDist);
+    const rawDist = assertRegionFiniteScalar('geoDestination', 'distance', dispOrDist);
     if (rawDist < 0) throw new RangeError(`geoDestination: distance must be >= 0, got ${rawDist}`);
-    brng = assertFiniteScalar('geoDestination', 'bearing', bearingOrOpts);
+    brng = assertRegionFiniteScalar('geoDestination', 'bearing', bearingOrOpts);
     distM = resolvedOpts?.units === 'km' ? rawDist * 1000 : rawDist;
   }
 
@@ -790,14 +791,14 @@ export function astroPosition(
     if (lonOrTuple.length !== 2) {
       throw new RangeError('astroPosition: coordinate tuple must have length 2');
     }
-    rawLon = assertFiniteScalar('astroPosition', 'lon', lonOrTuple[0]);
-    rawLat = assertFiniteScalar('astroPosition', 'lat', lonOrTuple[1]);
+    rawLon = assertRegionFiniteScalar('astroPosition', 'lon', lonOrTuple[0]);
+    rawLat = assertRegionFiniteScalar('astroPosition', 'lat', lonOrTuple[1]);
     if (typeof latOrOpts === 'object' && latOrOpts !== null) {
       resolvedOpts = latOrOpts;
     }
   } else {
-    rawLon = assertFiniteScalar('astroPosition', 'lon', lonOrTuple);
-    rawLat = assertFiniteScalar('astroPosition', 'lat', latOrOpts);
+    rawLon = assertRegionFiniteScalar('astroPosition', 'lon', lonOrTuple);
+    rawLat = assertRegionFiniteScalar('astroPosition', 'lat', latOrOpts);
   }
 
   const scale = resolvedOpts?.units === 'rad' ? RAD2DEG : 1;
@@ -812,7 +813,7 @@ export function astroPosition(
   }
   const dist =
     resolvedOpts?.distance !== undefined
-      ? assertFiniteScalar('astroPosition', 'distance', resolvedOpts.distance)
+      ? assertRegionFiniteScalar('astroPosition', 'distance', resolvedOpts.distance)
       : undefined;
   const obj: AstroPositionObject =
     dist === undefined

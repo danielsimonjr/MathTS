@@ -93,8 +93,16 @@ export interface TabulateOptions {
   includeZeroCounts?: boolean;
 }
 
-/** Result of MATLAB-compatible {@link crosstab}. */
-export interface CrosstabResult<TR = unknown, TC = unknown> {
+/** Options for {@link rms}, supporting both MATLAB `nanFlag` and SciPy/pandas `skipNaN`/`skipna`. */
+export interface RmsOptions extends NanFlagDimOptions {
+  /** Omit NaN values (alias for `nanFlag: 'omitnan'`). */
+  skipNaN?: boolean;
+  /** Pandas spelling of `skipNaN`. */
+  skipna?: boolean;
+}
+
+/** Result of two-way MATLAB-compatible {@link crosstabTwoWay}. */
+export interface TwoWayCrosstabResult<TR = unknown, TC = unknown> {
   /** Contingency table (`rows x cols`) of joint counts. */
   table: number[][];
   /** Pearson's chi-square test statistic (uncorrected, matching MATLAB). */
@@ -538,31 +546,30 @@ function rms1D(xs: readonly number[], omitNaN: boolean): number {
   return scale * Math.sqrt(ss / scaled.length);
 }
 
+const RMS_OPTION_KEYS = new Set(['nanFlag', 'dim', 'axis', 'skipNaN', 'skipna']);
+
 /**
  * Root-mean-square level `sqrt(mean(x^2))` with overflow/underflow-safe power-of-2 scaling,
  * matching MATLAB `rms`.
  *
- * @param x - Numeric vector or 2D array
- * @param opts - Optional `{ nanFlag: 'includenan' | 'omitnan', dim / axis }`
- * @returns Scalar RMS (or per-axis array for 2D input)
+ * @param x - Numeric vector, VectorMatrix, or 2D array
+ * @param opts - Optional `{ nanFlag: 'includenan' | 'omitnan', skipNaN, skipna, dim / axis }`
+ * @returns Scalar RMS (`NaN` for empty input) or per-axis array for 2D input
  */
-export function rms(x: NumericSequence, opts?: NanFlagDimOptions): number;
-export function rms(x: NumericMatrix2D, opts?: NanFlagDimOptions): number[];
-export function rms(
-  x: NumericSequence | NumericMatrix2D,
-  opts?: NanFlagDimOptions
-): number | number[] {
+export function rms(x: NumericSequence, opts?: RmsOptions): number;
+export function rms(x: NumericMatrix2D, opts?: RmsOptions): number[];
+export function rms(x: NumericSequence | NumericMatrix2D, opts?: RmsOptions): number | number[] {
   if (opts !== undefined) {
     if (opts === null || typeof opts !== 'object' || Array.isArray(opts)) {
       throw new TypeError('rms: options must be a plain object');
     }
-    assertKeys('rms', opts, NANFLAG_DIM_KEYS);
+    assertKeys('rms', opts, RMS_OPTION_KEYS);
   }
   const nanFlag = opts?.nanFlag ?? 'includenan';
   if (nanFlag !== 'omitnan' && nanFlag !== 'includenan') {
     throw new TypeError("rms: nanFlag must be 'omitnan' or 'includenan'");
   }
-  const omitNaN = nanFlag === 'omitnan';
+  const omitNaN = nanFlag === 'omitnan' || opts?.skipNaN === true || opts?.skipna === true;
   if (is2DArray(x)) {
     const rows = extractRows2D('rms', x);
     const axis = opts?.axis ?? opts?.dim ?? 0;
@@ -571,7 +578,7 @@ export function rms(
     return slices.map((s) => rms1D(s, omitNaN));
   }
   const vec = numberVector('rms', x);
-  if (vec.length === 0) throw new RangeError('rms: input must be non-empty');
+  if (vec.length === 0) return NaN;
   return rms1D(vec, omitNaN);
 }
 
@@ -807,10 +814,10 @@ export function tabulate<T extends number | string>(
  * @param y - Second grouping vector (same length as `x`)
  * @returns `{ table, chi2, pValue, labels }`
  */
-export function crosstab<TR extends number | string, TC extends number | string>(
+export function crosstabTwoWay<TR extends number | string, TC extends number | string>(
   x: readonly TR[] | Float64Array,
   y: readonly TC[] | Float64Array
-): CrosstabResult<TR, TC> {
+): TwoWayCrosstabResult<TR, TC> {
   const xs: TR[] = x instanceof Float64Array ? (Array.from(x) as TR[]) : Array.from(x);
   const ys: TC[] = y instanceof Float64Array ? (Array.from(y) as TC[]) : Array.from(y);
   if (xs.length !== ys.length) {

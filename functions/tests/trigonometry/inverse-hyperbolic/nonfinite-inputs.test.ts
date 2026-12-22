@@ -59,6 +59,9 @@ const NOT_NAN_ALLOWLIST: Record<string, string> = {
   isZero: 'predicate: NaN is not zero',
   isPrime: 'predicate: NaN is not prime (pinned to false below)',
   range: 'a range with a NaN bound has no elements',
+  copysign: 'IEEE 754 copysign reads only the sign bit of y, so copysign(0.5, NaN) keeps |0.5|',
+  signbit: 'predicate: IEEE 754 sign bit of canonical NaN is false',
+  heaviside: 'NumPy heaviside(x, h0) ignores h0 when x !== 0, so heaviside(0.5, NaN) is 1',
 };
 
 /**
@@ -73,6 +76,9 @@ const THROWS_ON_NAN: Record<string, string[]> = {
   bitNot: ['Error'],
   bitOr: ['Error'],
   bitXor: ['Error'],
+  bitget: ['Error'],
+  bitset: ['Error', 'RangeError'],
+  bitwiseCount: ['Error'],
   carmichaelLambda: ['Error'],
   catalan: ['TypeError'],
   combinations: ['TypeError'],
@@ -237,28 +243,39 @@ function allNumberJobs(values: string[]): Job[] {
  * argument is not checked.
  */
 const PLAIN_NOT_SCALAR: Record<string, string> = {
+  arrayLength: 'MATLAB length returns array extent (1 for any scalar, including NaN)',
   binaryDistance: 'discrete indicator distance (0 if equal, 1 otherwise) over arbitrary values',
   divergence: 'takes a vector field callback and a point',
   emptyLike: 'reads prototype shape only (NumPy empty_like); a 0-D scalar prototype yields 0',
+  fmax: 'NumPy fmax ignores a single NaN operand (fmax(NaN, 2) === 2)',
+  fmin: 'NumPy fmin ignores a single NaN operand (fmin(NaN, 2) === 2)',
   fullLike: 'reads prototype shape only (NumPy full_like); a 0-D scalar prototype yields fillValue',
   graphDistance: 'takes an adjacency matrix',
   identityMutation: 'genetic operator; takes a genome',
   integerNthRoot: 'takes a bigint',
+  length: 'Wolfram Length of an atomic scalar is 0 regardless of numeric value',
+  matlabLength: 'MATLAB length returns array extent (1 for any scalar, including NaN)',
+  ndims: 'MATLAB ndims returns array dimensionality (2 for any scalar, including NaN)',
   onesLike: 'reads prototype shape only (NumPy ones_like); a 0-D scalar prototype yields 1',
   polygonArea: 'takes a vertex array',
   polygonPerimeter: 'takes a vertex array',
-  polyval: 'takes a coefficient array',
   replacer: 'JSON replacer; takes a key and a value',
   reviver: 'JSON reviver; takes a key and a value',
+  sow: 'returns its first value argument unchanged regardless of the second tag argument',
   trapzF64: 'takes a Float64Array',
+  where:
+    'NumPy 3-arg where selects x or y by condition truthiness (NaN is truthy; unselected branch is skipped)',
   zerosLike: 'reads prototype shape only (NumPy zeros_like); a 0-D scalar prototype yields 0',
 };
 
 /** Plain scalar exports that refuse a NaN argument, with the error classes each may throw. */
 const PLAIN_THROWS_ON_NAN: Record<string, string[]> = {
+  circshift: ['RangeError'],
+  ErlangB: ['RangeError'],
   clebschGordan: ['RangeError'],
   diric: ['RangeError'],
   integerSqrt: ['RangeError'],
+  shiftdim: ['RangeError'],
   truncatedNormalMean: ['RangeError'],
   udecode: ['RangeError'],
   uencode: ['RangeError'],

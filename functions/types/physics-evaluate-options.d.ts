@@ -3,4 +3,5 @@ export interface PhysicsEvaluateOptions {
   unsafe?: boolean;
   physics?: boolean;
   charge?: 'unit' | 'scalar';
+  digits?: number;
 }

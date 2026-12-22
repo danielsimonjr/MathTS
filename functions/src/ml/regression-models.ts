@@ -74,7 +74,7 @@ export {
   type PolyConfOptions,
   type PolyConfResult,
   type RegStatsResult,
-  type TabularData,
+  type MixedModelTabularData,
   type FitLmeOptions,
   type FitGlmeOptions,
   type FixedEffectStatRow,

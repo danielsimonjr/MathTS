@@ -59,6 +59,23 @@ describe.each([false, true])('domain operands, expression=%s', (expression) => {
       expect(call('subset', table, api.index!(0, 1))).toBe(0);
     }
   });
+  it('converts boolean cells to 0 and 1 in every storage', () => {
+    const cells = [
+      [true, false],
+      [false, true],
+    ];
+    const ones = [
+      [1, 0],
+      [0, 1],
+    ];
+    for (const input of [cells, api.matrix!(cells), api.sparse!(cells)])
+      expect(plain(call('boole', input))).toEqual(ones);
+    // A native SparseMatrix stores numbers only: a boolean is its 0 or 1.
+    const native = SparseMatrix.fromDense(DenseMatrix.fromArray(ones));
+    const result = call('boole', native);
+    expect(result).toBeInstanceOf(SparseMatrix);
+    expect(plain(result)).toEqual(ones);
+  });
   it('compares text cells and splits a duration among named units', () => {
     expect(plain(call('equalText', api.matrix!([['a', 'b']]), [['a', 'c']]))).toEqual([
       [true, false],

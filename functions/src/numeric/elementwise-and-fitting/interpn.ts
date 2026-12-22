@@ -5,6 +5,10 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
+import {
+  interpnWithOptions,
+  type RegularGridInterpolatorOptions,
+} from '../splines-and-interpolation/grid-nd.js';
 import { interpnLinearWasm } from '../../wasm/interpolation/interpn-wasm.js';
 /**
  * Regular-grid N-D multilinear interpolation — `scipy.interpolate.interpn`
@@ -108,26 +112,44 @@ function locateOnAxis(grid: readonly number[], x: number): AxisLocation {
  */
 export const interpn = /* @__PURE__ */ mathTyped('interpn', {
   'any, any, any': interpolateGrid,
+  'any, any, any, any': interpolateGrid,
 }) as {
   (
     grids: NativeMatrixInput<readonly (readonly number[])[]>,
     values: NDArrayInput | VectorMatrix,
-    query: readonly (readonly number[])[]
+    query: readonly (readonly number[])[],
+    options?: RegularGridInterpolatorOptions | RegularGridInterpolatorOptions['method']
   ): number[];
   (
     grids: NativeMatrixInput<readonly (readonly number[])[]>,
     values: NDArrayInput | VectorMatrix,
-    query: VectorMatrix
+    query: VectorMatrix,
+    options?: RegularGridInterpolatorOptions | RegularGridInterpolatorOptions['method']
   ): OutputMatrix;
 };
 
 function interpolateGrid(
   gridsInput: NativeMatrixInput<readonly (readonly number[])[]>,
   values: NDArrayInput | VectorMatrix,
-  queryInput: NativeMatrixInput<readonly (readonly number[])[]>
+  queryInput: NativeMatrixInput<readonly (readonly number[])[]>,
+  options?: RegularGridInterpolatorOptions | RegularGridInterpolatorOptions['method']
 ): number[] | OutputMatrix {
   const query: readonly (readonly number[])[] = nativeMatrixRows(queryInput);
   const grids: readonly (readonly number[])[] = nativeMatrixRows(gridsInput);
+  if (options !== undefined) {
+    const opts: RegularGridInterpolatorOptions =
+      typeof options === 'string' ? { method: options } : options;
+    const rawValues = matrixVector(values) ? (values.toArray() as NDArrayInput) : values;
+    const result = interpnWithOptions(grids, rawValues, query, opts);
+    return matrixVector(queryInput)
+      ? matrixResult(
+          queryInput,
+          result.map((v) => [v]),
+          [result.length, 1]
+        )
+      : result;
+  }
+
   if (grids.length === 0) throw new Error('interpn: at least one grid axis is required');
 
   for (const grid of grids) {
@@ -158,7 +180,7 @@ function interpolateGrid(
       }
       const locs = grids.map((g, d) => locateOnAxis(g, q[d]));
 
-      let result = 0;
+      let acc = 0;
       for (let corner = 0; corner < numCorners; corner++) {
         let weight = 1;
         let flatIndex = 0;
@@ -168,9 +190,9 @@ function interpolateGrid(
           weight *= bit ? t : 1 - t;
           flatIndex += (i + bit) * strides[d];
         }
-        if (weight !== 0) result += weight * flat[flatIndex];
+        if (weight !== 0) acc += weight * flat[flatIndex];
       }
-      return result;
+      return acc;
     });
   return matrixVector(queryInput)
     ? matrixResult(

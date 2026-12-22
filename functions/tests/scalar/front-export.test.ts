@@ -76,10 +76,22 @@ complexity & loss & score & equation \\
     );
   });
 
-  it('leaves the score cell empty on the linear loss scale, where scoreFront stores null', () => {
+  it('renders numeric -dLoss/dComplexity scores on the linear loss scale (#1648)', () => {
     const linear = searchedFront('linear');
-    expect(linear.map((row) => row.score)).toEqual([null, null, null]);
+    expect(linear.map((row) => row.score)).toEqual([0, 0.125, 0.0625]);
     expect(frontToLatexTable(linear)).toBe(
+      String.raw`\begin{tabular}{cccc}
+complexity & loss & score & equation \\
+1 & 0.500000 & 0.00000 & $ x$ \\
+3 & 0.250000 & 0.125000 & $ a+ y$ \\
+5 & 0.125000 & 0.0625000 & $ a\cdot y$ \\
+\end{tabular}`
+    );
+  });
+
+  it('leaves the score cell empty for unscored rows whose score is null', () => {
+    const unscored = searchedFront().map((row) => ({ ...row, score: null }));
+    expect(frontToLatexTable(unscored)).toBe(
       String.raw`\begin{tabular}{cccc}
 complexity & loss & score & equation \\
 1 & 0.500000 &  & $ x$ \\
@@ -237,12 +249,15 @@ describe('frontToJson', () => {
     expect(frontToJson(exact).rows[1]!.score).toBe('Infinity');
   });
 
-  it('writes a null score for the linear scale', () => {
+  it('writes numeric -dLoss/dComplexity scores for the linear scale (#1648)', () => {
     expect(frontToJson(searchedFront('linear')).rows.map((row) => row.score)).toEqual([
-      null,
-      null,
-      null,
+      0, 0.125, 0.0625,
     ]);
+  });
+
+  it('writes null for unscored rows whose score is null', () => {
+    const unscored = searchedFront().map((row) => ({ ...row, score: null }));
+    expect(frontToJson(unscored).rows.map((row) => row.score)).toEqual([null, null, null]);
   });
 
   it('gives commuted trees one key and two tex strings', () => {

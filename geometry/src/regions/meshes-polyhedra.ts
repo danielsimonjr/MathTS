@@ -12,19 +12,19 @@ import { earClipping } from '../polygons-predicates/polygon-ops.js';
 import { pointInTriangle } from '../polygons-predicates/predicates.js';
 import { convexHull3D } from '../shapes/convex-hull-3d.js';
 import {
-  type BoundaryMeshRegion,
+  type BoundaryMeshRegionObject,
   type MeshCells,
-  type MeshRegion,
-  type PolyhedronRegion,
-  type Region,
-  assertFiniteScalar,
+  type DiscreteMeshRegionObject,
+  type SolidPolyhedronRegionObject,
+  type GeometricRegionSpec,
+  assertRegionFiniteScalar,
   assertIntRange,
   cross3,
   isMeshRegion,
   isPolygonRegion,
   isPolyhedronRegion,
   isRegion,
-  polygonSignedArea,
+  regionPolygonSignedArea,
   toPoints,
   vecDist,
   vecDot,
@@ -41,7 +41,7 @@ export interface AdjacentMeshCellsOptions {
 }
 
 /** Options for {@link discretizeRegion} and {@link boundaryDiscretizeRegion}. */
-export interface DiscretizeOptions {
+export interface RegionDiscretizeOptions {
   /** Number of angular/grid subdivisions (default `24` for 2-D, `16` for 3-D). */
   resolution?: number;
 }
@@ -206,14 +206,14 @@ function edgeKey(a: number, b: number): string {
  */
 export function convexPolyhedronQ(
   poly:
-    | PolyhedronRegion
+    | SolidPolyhedronRegionObject
     | {
         readonly vertices: readonly (readonly number[])[];
         readonly faces: readonly (readonly number[])[];
       },
   tol: number = 1e-9
 ): boolean {
-  assertFiniteScalar('convexPolyhedronQ', 'tol', tol);
+  assertRegionFiniteScalar('convexPolyhedronQ', 'tol', tol);
   if (
     typeof poly !== 'object' ||
     poly === null ||
@@ -281,7 +281,7 @@ export function convexPolyhedronQ(
 export function createPolyhedronRegion(
   vertices: readonly (readonly number[])[],
   faces: readonly (readonly number[])[]
-): PolyhedronRegion {
+): SolidPolyhedronRegionObject {
   const verts = toPoints('createPolyhedronRegion', vertices, 3);
   const fCopy = faces.map((f) => {
     if (!Array.isArray(f) || f.length < 3) {
@@ -381,7 +381,7 @@ function cellMeasure(
     if (cell.length < 3) return 0;
     const emb = verts[cell[0]].length;
     if (emb === 2) {
-      return Math.abs(polygonSignedArea(cell.map((idx) => verts[idx])));
+      return Math.abs(regionPolygonSignedArea(cell.map((idx) => verts[idx])));
     }
     return faceNormalAndArea(verts, cell).area;
   }
@@ -500,7 +500,7 @@ export function createMeshRegion(
   cells: MeshCells,
   kind: 'mesh' | 'boundaryMesh' = 'mesh',
   embeddingDimension?: number
-): MeshRegion {
+): DiscreteMeshRegionObject {
   const verts = vertices.length > 0 ? toPoints('createMeshRegion', vertices) : [];
   const emb = embeddingDimension ?? (verts.length > 0 ? verts[0].length : 2);
   const cCopy = cloneCells(cells);
@@ -560,20 +560,20 @@ export function createBoundaryMeshRegion(
   vertices: readonly (readonly number[])[],
   cells: MeshCells,
   embeddingDimension?: number
-): BoundaryMeshRegion {
+): BoundaryMeshRegionObject {
   return createMeshRegion(
     vertices,
     cells,
     'boundaryMesh',
     embeddingDimension
-  ) as BoundaryMeshRegion;
+  ) as BoundaryMeshRegionObject;
 }
 
 // =============================================================================
 // Mesh Queries & Operations (Rows 2, 7, 14, 15, 27, 30, 44, 45, 52, 56, 74)
 // =============================================================================
 
-function ensureMesh(fn: string, mesh: unknown): MeshRegion {
+function ensureMesh(fn: string, mesh: unknown): DiscreteMeshRegionObject {
   if (isMeshRegion(mesh)) return mesh;
   if (isPolyhedronRegion(mesh)) {
     return createMeshRegion(mesh.vertices, { 2: mesh.faces }, 'boundaryMesh', 3);
@@ -581,7 +581,7 @@ function ensureMesh(fn: string, mesh: unknown): MeshRegion {
   throw new TypeError(`${fn}: expected a MeshRegion or PolyhedronRegion`);
 }
 
-function getMeshCellList(mesh: MeshRegion, dim: 0 | 1 | 2 | 3): number[][] {
+function getMeshCellList(mesh: DiscreteMeshRegionObject, dim: 0 | 1 | 2 | 3): number[][] {
   if (dim === 0) {
     return mesh.cells[0] ?? mesh.vertices.map((_, i) => [i]);
   }
@@ -599,7 +599,7 @@ function getMeshCellList(mesh: MeshRegion, dim: 0 | 1 | 2 | 3): number[][] {
  * @returns Sorted array of `[targetDim, idx]` adjacent cell specs
  */
 export function adjacentMeshCells(
-  mesh: MeshRegion | PolyhedronRegion,
+  mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject,
   cellSpec: MeshCellSpec,
   targetDim?: 0 | 1 | 2 | 3,
   opts?: AdjacentMeshCellsOptions
@@ -658,7 +658,7 @@ export function arrayMesh(
     | readonly (number | boolean)[]
     | readonly (readonly (number | boolean)[])[]
     | readonly (readonly (readonly (number | boolean)[])[])[]
-): MeshRegion {
+): DiscreteMeshRegionObject {
   if (!Array.isArray(arr)) {
     throw new TypeError('arrayMesh: expected a 1-D, 2-D, or 3-D array');
   }
@@ -758,7 +758,9 @@ export function arrayMesh(
  * @param mesh - Input {@link MeshRegion} or {@link PolyhedronRegion}
  * @returns Resulting {@link BoundaryMeshRegion} containing boundary facets and compacted vertices
  */
-export function boundaryMesh(mesh: MeshRegion | PolyhedronRegion): BoundaryMeshRegion {
+export function boundaryMesh(
+  mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject
+): BoundaryMeshRegionObject {
   if (isPolyhedronRegion(mesh)) {
     return createBoundaryMeshRegion(mesh.vertices, { 2: mesh.faces }, 3);
   }
@@ -924,9 +926,9 @@ function makeEllipsoidSurface(
  * @returns Resulting {@link BoundaryMeshRegion}
  */
 export function boundaryDiscretizeRegion(
-  reg: Region,
-  opts?: DiscretizeOptions
-): BoundaryMeshRegion {
+  reg: GeometricRegionSpec,
+  opts?: RegionDiscretizeOptions
+): BoundaryMeshRegionObject {
   if (!isRegion(reg)) throw new TypeError('boundaryDiscretizeRegion: expected a Region');
   if (!reg.bounded) {
     throw new RangeError(`boundaryDiscretizeRegion: region '${reg.kind}' is unbounded`);
@@ -938,7 +940,7 @@ export function boundaryDiscretizeRegion(
     return createBoundaryMeshRegion([], {}, reg.embeddingDimension);
   }
   if (isMeshRegion(reg)) {
-    return reg.kind === 'boundaryMesh' ? (reg as BoundaryMeshRegion) : boundaryMesh(reg);
+    return reg.kind === 'boundaryMesh' ? (reg as BoundaryMeshRegionObject) : boundaryMesh(reg);
   }
   if (isPolyhedronRegion(reg)) {
     return createBoundaryMeshRegion(reg.vertices, { 2: reg.faces }, 3);
@@ -1105,7 +1107,10 @@ export function boundaryDiscretizeRegion(
  * @param opts - Optional `{ resolution?: number }`
  * @returns Resulting {@link MeshRegion}
  */
-export function discretizeRegion(reg: Region, opts?: DiscretizeOptions): MeshRegion {
+export function discretizeRegion(
+  reg: GeometricRegionSpec,
+  opts?: RegionDiscretizeOptions
+): DiscreteMeshRegionObject {
   if (!isRegion(reg)) throw new TypeError('discretizeRegion: expected a Region');
   if (!reg.bounded) {
     throw new RangeError(`discretizeRegion: region '${reg.kind}' is unbounded`);
@@ -1330,13 +1335,13 @@ export function discretizeRegion(reg: Region, opts?: DiscretizeOptions): MeshReg
 export function concaveHullMesh(
   points: readonly (readonly number[])[],
   alpha?: number
-): MeshRegion {
+): DiscreteMeshRegionObject {
   const pts = toPoints('concaveHullMesh', points, 2);
   if (pts.length < 3) {
     throw new RangeError('concaveHullMesh: at least 3 2-D points are required');
   }
   if (alpha !== undefined) {
-    assertFiniteScalar('concaveHullMesh', 'alpha', alpha);
+    assertRegionFiniteScalar('concaveHullMesh', 'alpha', alpha);
     if (!(alpha > 0)) throw new RangeError(`concaveHullMesh: alpha must be > 0, got ${alpha}`);
     const res = alphaShape(pts, alpha);
     return createMeshRegion(pts, { 2: res.triangles.map((t) => [...t]) }, 'mesh', 2);
@@ -1373,7 +1378,9 @@ export function concaveHullMesh(
  * @param mesh - Input {@link MeshRegion} or {@link PolyhedronRegion}
  * @returns Array of connected {@link MeshRegion} components with compacted vertex indices
  */
-export function connectedMeshComponents(mesh: MeshRegion | PolyhedronRegion): MeshRegion[] {
+export function connectedMeshComponents(
+  mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject
+): DiscreteMeshRegionObject[] {
   const m = ensureMesh('connectedMeshComponents', mesh);
   const nVerts = m.vertices.length;
   if (nVerts === 0) return [];
@@ -1429,7 +1436,7 @@ export function connectedMeshComponents(mesh: MeshRegion | PolyhedronRegion): Me
     }
   }
 
-  const out: MeshRegion[] = [];
+  const out: DiscreteMeshRegionObject[] = [];
   for (const grp of groups.values()) {
     const sortedV = Array.from(grp.vSet).sort((a, b) => a - b);
     const remap = new Map<number, number>();
@@ -1456,10 +1463,12 @@ export function connectedMeshComponents(mesh: MeshRegion | PolyhedronRegion): Me
  * @param mesh - Input {@link MeshRegion} or {@link PolyhedronRegion}
  * @returns Array of pure-dimensional {@link MeshRegion}s in ascending dimension order
  */
-export function dimensionalMeshComponents(mesh: MeshRegion | PolyhedronRegion): MeshRegion[] {
+export function dimensionalMeshComponents(
+  mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject
+): DiscreteMeshRegionObject[] {
   const m = ensureMesh('dimensionalMeshComponents', mesh);
   const dims: readonly (0 | 1 | 2 | 3)[] = [0, 1, 2, 3];
-  const out: MeshRegion[] = [];
+  const out: DiscreteMeshRegionObject[] = [];
   for (const d of dims) {
     const list = m.cells[d];
     if (!list || list.length === 0) continue;
@@ -1489,7 +1498,7 @@ export function dimensionalMeshComponents(mesh: MeshRegion | PolyhedronRegion): 
  * @param reg - {@link MeshRegion}, {@link PolyhedronRegion}, or {@link Region}
  * @returns Integer Euler characteristic
  */
-export function eulerCharacteristic(reg: Region): number {
+export function eulerCharacteristic(reg: GeometricRegionSpec): number {
   if (!isRegion(reg)) throw new TypeError('eulerCharacteristic: expected a Region');
   if (reg.kind === 'empty') return 0;
   if (
@@ -1600,10 +1609,10 @@ export function eulerCharacteristic(reg: Region): number {
  * @returns Resulting {@link MeshDefectsResult}
  */
 export function findMeshDefects(
-  mesh: MeshRegion | PolyhedronRegion,
+  mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject,
   tol: number = 1e-12
 ): MeshDefectsResult {
-  assertFiniteScalar('findMeshDefects', 'tol', tol);
+  assertRegionFiniteScalar('findMeshDefects', 'tol', tol);
   const m = ensureMesh('findMeshDefects', mesh);
   const nVerts = m.vertices.length;
 
@@ -1721,7 +1730,7 @@ export function findMeshDefects(
 export function gradientFittedMesh(
   points: readonly (readonly number[])[],
   opts?: GradientFittedMeshOptions
-): MeshRegion {
+): DiscreteMeshRegionObject {
   const pts = toPoints('gradientFittedMesh', points);
   if (pts.length === 0) throw new RangeError('gradientFittedMesh: points must not be empty');
   const d = pts[0].length;
@@ -1810,7 +1819,7 @@ export function gradientFittedMesh(
 function parsePolyInput(
   fn: string,
   poly:
-    | PolyhedronRegion
+    | SolidPolyhedronRegionObject
     | {
         readonly vertices: readonly (readonly number[])[];
         readonly faces: readonly (readonly number[])[];
@@ -1848,14 +1857,14 @@ function parsePolyInput(
  */
 export function canonicalizePolyhedron(
   poly:
-    | PolyhedronRegion
+    | SolidPolyhedronRegionObject
     | {
         readonly vertices: readonly (readonly number[])[];
         readonly faces: readonly (readonly number[])[];
       },
   tol: number = 1e-12
-): PolyhedronRegion {
-  assertFiniteScalar('canonicalizePolyhedron', 'tol', tol);
+): SolidPolyhedronRegionObject {
+  assertRegionFiniteScalar('canonicalizePolyhedron', 'tol', tol);
   if (tol < 0) throw new RangeError(`canonicalizePolyhedron: tol must be >= 0, got ${tol}`);
   const { vertices, faces } = parsePolyInput('canonicalizePolyhedron', poly);
   if (vertices.length === 0 || faces.length === 0) {
@@ -2014,13 +2023,13 @@ function orderedFacesAroundVertex(
  */
 export function dualPolyhedron(
   poly:
-    | PolyhedronRegion
+    | SolidPolyhedronRegionObject
     | {
         readonly vertices: readonly (readonly number[])[];
         readonly faces: readonly (readonly number[])[];
       },
   opts?: DualPolyhedronOptions
-): PolyhedronRegion {
+): SolidPolyhedronRegionObject {
   const canon = canonicalizePolyhedron(poly);
   const { vertices, faces } = canon;
   if (vertices.length < 4 || faces.length < 4) {
@@ -2093,14 +2102,14 @@ export function dualPolyhedron(
  */
 export function augmentedPolyhedron(
   poly:
-    | PolyhedronRegion
+    | SolidPolyhedronRegionObject
     | {
         readonly vertices: readonly (readonly number[])[];
         readonly faces: readonly (readonly number[])[];
       },
   height?: number
-): PolyhedronRegion {
-  if (height !== undefined) assertFiniteScalar('augmentedPolyhedron', 'height', height);
+): SolidPolyhedronRegionObject {
+  if (height !== undefined) assertRegionFiniteScalar('augmentedPolyhedron', 'height', height);
   const canon = canonicalizePolyhedron(poly);
   const { vertices, faces } = canon;
   if (vertices.length < 4 || faces.length < 4) {
@@ -2144,14 +2153,14 @@ export function augmentedPolyhedron(
  */
 export function beveledPolyhedron(
   poly:
-    | PolyhedronRegion
+    | SolidPolyhedronRegionObject
     | {
         readonly vertices: readonly (readonly number[])[];
         readonly faces: readonly (readonly number[])[];
       },
   ratio: number = 0.2
-): PolyhedronRegion {
-  assertFiniteScalar('beveledPolyhedron', 'ratio', ratio);
+): SolidPolyhedronRegionObject {
+  assertRegionFiniteScalar('beveledPolyhedron', 'ratio', ratio);
   if (!(ratio > 0 && ratio < 0.5)) {
     throw new RangeError(`beveledPolyhedron: ratio must be in (0, 0.5), got ${ratio}`);
   }
@@ -2340,12 +2349,12 @@ function clipConvexPolyhedronByHalfSpace(
  */
 export function innerPolyhedron(
   poly:
-    | PolyhedronRegion
+    | SolidPolyhedronRegionObject
     | {
         readonly vertices: readonly (readonly number[])[];
         readonly faces: readonly (readonly number[])[];
       }
-): PolyhedronRegion {
+): SolidPolyhedronRegionObject {
   const canon = canonicalizePolyhedron(poly);
   const { vertices, faces } = canon;
   if (vertices.length < 4 || faces.length < 4) return createPolyhedronRegion([], []);

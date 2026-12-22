@@ -301,6 +301,10 @@ export const createChainClass = /* #__PURE__ */ factory(
       json: true,
       error: true,
       isChain: true, // conflicts with the property isChain of a Chain instance
+      // Conflicts with the own `value` field of every Chain instance: a lazy proxy on the
+      // prototype has a setter, so the constructor's `this.value = …` would write the shared
+      // proxy instead of the instance (the native `value` is scipy.constants.value, #1655).
+      value: true,
     };
 
     // create proxy for everything that is in math.js

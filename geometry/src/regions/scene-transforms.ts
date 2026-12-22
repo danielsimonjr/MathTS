@@ -7,15 +7,15 @@
  */
 
 import {
-  assertFiniteScalar,
+  assertRegionFiniteScalar,
   assertIntRange,
-  invertSquareMatrix,
+  invertRegionSquareMatrix,
   isMeshRegion,
   isPolygonRegion,
   isPolyhedronRegion,
   isRegion,
-  polygonSignedArea,
-  solveLinearSystem,
+  regionPolygonSignedArea,
+  solveRegionLinearSystem,
   squareMatrixDet,
   toPoint,
   toPoints,
@@ -23,10 +23,10 @@ import {
   vecDot,
   vecNorm,
   type LinearFractionalTransformObject,
-  type MeshRegion,
-  type PolygonRegion,
-  type PolyhedronRegion,
-  type Region,
+  type DiscreteMeshRegionObject,
+  type PlanarPolygonRegionObject,
+  type SolidPolyhedronRegionObject,
+  type GeometricRegionSpec,
 } from './region-types.js';
 import { circleThrough, collinearPoints, coplanarPoints } from './triangles-spheres-predicates.js';
 import { createMeshRegion, createPolyhedronRegion, convexPolyhedronQ } from './meshes-polyhedra.js';
@@ -217,10 +217,10 @@ export type GeometricTransformInput =
   | ((p: readonly number[]) => number[]);
 
 /** Forward-transformed general geometric region (`GeometricTransformation[reg, t]`). */
-export interface TransformedRegionObject extends Region {
+export interface TransformedRegionObject extends GeometricRegionSpec {
   readonly kind: 'transformed';
   /** Original pre-transformation region. */
-  readonly base: Region;
+  readonly base: GeometricRegionSpec;
   /** Forward point map `x -> T(x)`. */
   readonly forward: (p: readonly number[]) => number[];
   /** Inverse point map `y -> T^{-1}(y)`. */
@@ -337,7 +337,7 @@ function makeLFTFromHomogeneous(M: number[][]): LinearFractionalTransformObject 
     matrix: M.map((row) => row.slice()),
     apply: applyImpl,
     inverse(): LinearFractionalTransformObject {
-      const inv = invertSquareMatrix(M);
+      const inv = invertRegionSquareMatrix(M);
       if (inv === null) {
         throw new RangeError(
           'linearFractionalTransform.inverse: transformation matrix is singular'
@@ -379,11 +379,11 @@ export function linearFractionalTransform(
   spec: readonly (readonly number[])[] | LinearFractionalBlocks
 ): LinearFractionalTransformObject {
   if (isBlockSpec(spec)) {
-    const dScalar = assertFiniteScalar('linearFractionalTransform', 'd', spec.d);
+    const dScalar = assertRegionFiniteScalar('linearFractionalTransform', 'd', spec.d);
     if (typeof spec.a === 'number') {
-      const a = assertFiniteScalar('linearFractionalTransform', 'a', spec.a);
-      const b = assertFiniteScalar('linearFractionalTransform', 'b', spec.b);
-      const c = assertFiniteScalar('linearFractionalTransform', 'c', spec.c);
+      const a = assertRegionFiniteScalar('linearFractionalTransform', 'a', spec.a);
+      const b = assertRegionFiniteScalar('linearFractionalTransform', 'b', spec.b);
+      const c = assertRegionFiniteScalar('linearFractionalTransform', 'c', spec.c);
       return makeLFTFromHomogeneous([
         [a, b],
         [c, dScalar],
@@ -400,7 +400,7 @@ export function linearFractionalTransform(
         throw new RangeError(`linearFractionalTransform: block A must be ${dim}x${dim}`);
       }
       A.push(
-        row.map((v, j) => assertFiniteScalar('linearFractionalTransform', `a[${i}][${j}]`, v))
+        row.map((v, j) => assertRegionFiniteScalar('linearFractionalTransform', `a[${i}][${j}]`, v))
       );
     }
     const b = toPoint('linearFractionalTransform', spec.b, dim);
@@ -423,7 +423,9 @@ export function linearFractionalTransform(
     if (!Array.isArray(row) || row.length !== size) {
       throw new RangeError(`linearFractionalTransform: matrix must be square (${size}x${size})`);
     }
-    M.push(row.map((v, j) => assertFiniteScalar('linearFractionalTransform', `m[${i}][${j}]`, v)));
+    M.push(
+      row.map((v, j) => assertRegionFiniteScalar('linearFractionalTransform', `m[${i}][${j}]`, v))
+    );
   }
   return makeLFTFromHomogeneous(M);
 }
@@ -545,14 +547,14 @@ export function inverseFunction(
       ? assertIntRange('inverseFunction', 'maxIterations', opts.maxIterations, 1, 10000)
       : 100;
   const guess = opts?.initialGuess ?? 0;
-  assertFiniteScalar('inverseFunction', 'initialGuess', guess);
+  assertRegionFiniteScalar('inverseFunction', 'initialGuess', guess);
   let domain: [number, number] | null = null;
   if (opts?.domain !== undefined) {
     if (!Array.isArray(opts.domain) || opts.domain.length !== 2) {
       throw new TypeError('inverseFunction: domain must be [lo, hi]');
     }
-    const lo = assertFiniteScalar('inverseFunction', 'domain[0]', opts.domain[0]);
-    const hi = assertFiniteScalar('inverseFunction', 'domain[1]', opts.domain[1]);
+    const lo = assertRegionFiniteScalar('inverseFunction', 'domain[0]', opts.domain[0]);
+    const hi = assertRegionFiniteScalar('inverseFunction', 'domain[1]', opts.domain[1]);
     if (lo >= hi) throw new RangeError('inverseFunction: domain must satisfy lo < hi');
     domain = [lo, hi];
   }
@@ -757,7 +759,7 @@ function evaluateProperty(
       const a2 = y4 - y3;
       const b2 = x3 - x4;
       const c2 = a2 * x3 + b2 * y3;
-      const inter = solveLinearSystem(
+      const inter = solveRegionLinearSystem(
         [
           [a1, b1],
           [a2, b2],
@@ -891,13 +893,13 @@ function evaluateProperty(
       const pts = isPolygonRegion(objects)
         ? objects.vertices
         : toPoints('geometricAssertion', objects, 2);
-      return polygonSignedArea(pts) < -tol;
+      return regionPolygonSignedArea(pts) < -tol;
     }
     case 'Counterclockwise': {
       const pts = isPolygonRegion(objects)
         ? objects.vertices
         : toPoints('geometricAssertion', objects, 2);
-      return polygonSignedArea(pts) > tol;
+      return regionPolygonSignedArea(pts) > tol;
     }
     case 'Inside': {
       if (!Array.isArray(objects) || objects.length !== 2 || !isRegion(objects[1])) {
@@ -1047,7 +1049,7 @@ function executeConstruction(
       }
       // Altitude from A perpendicular to BC: (C - B) · (H - A) = 0
       // Altitude from B perpendicular to CA: (A - C) · (H - B) = 0
-      const sol = solveLinearSystem(
+      const sol = solveRegionLinearSystem(
         [
           [C[0] - B[0], C[1] - B[1]],
           [A[0] - C[0], A[1] - C[1]],
@@ -1073,7 +1075,7 @@ function executeConstruction(
       const a2 = p4[1] - p3[1];
       const b2 = p3[0] - p4[0];
       const c2 = a2 * p3[0] + b2 * p3[1];
-      const sol = solveLinearSystem(
+      const sol = solveRegionLinearSystem(
         [
           [a1, b1],
           [a2, b2],
@@ -1282,7 +1284,7 @@ export function geometricSolveValues<T>(
       for (let k = 0; k < j; k++) JtJ[j][k] = JtJ[k][j];
       JtJ[j][j] += lambda * Math.max(1, JtJ[j][j]);
     }
-    const delta = solveLinearSystem(JtJ, negJtr, 1e-15);
+    const delta = solveRegionLinearSystem(JtJ, negJtr, 1e-15);
     if (delta === null) {
       lambda *= 10;
       continue;
@@ -1327,7 +1329,7 @@ function normalizeTransform(t: GeometricTransformInput): NormalizedTransform {
       Math.abs(last[dim]) > 1e-13 && last.slice(0, dim).every((v) => Math.abs(v) <= 1e-13);
     let invFn: ((p: readonly number[]) => number[]) | null = null;
     let absDet: number | null = null;
-    if (invertSquareMatrix(M) !== null) {
+    if (invertRegionSquareMatrix(M) !== null) {
       const invObj = t.inverse();
       invFn = (p: readonly number[]): number[] => invObj.apply(p);
       if (isAffine) {
@@ -1351,11 +1353,11 @@ function normalizeTransform(t: GeometricTransformInput): NormalizedTransform {
         throw new RangeError(`geometricTransformation: matrix must be ${d}x${d}`);
       }
       return row.map((v, j) =>
-        assertFiniteScalar('geometricTransformation', `matrix[${i}][${j}]`, v)
+        assertRegionFiniteScalar('geometricTransformation', `matrix[${i}][${j}]`, v)
       );
     });
     const b = toPoint('geometricTransformation', t.translation, d);
-    const invA = invertSquareMatrix(A);
+    const invA = invertRegionSquareMatrix(A);
     const det = Math.abs(squareMatrixDet(A));
     return {
       forward: (p: readonly number[]): number[] => {
@@ -1391,9 +1393,11 @@ function normalizeTransform(t: GeometricTransformInput): NormalizedTransform {
       if (!Array.isArray(row) || row.length !== d) {
         throw new RangeError(`geometricTransformation: matrix must be ${d}x${d}`);
       }
-      return row.map((v, j) => assertFiniteScalar('geometricTransformation', `m[${i}][${j}]`, v));
+      return row.map((v, j) =>
+        assertRegionFiniteScalar('geometricTransformation', `m[${i}][${j}]`, v)
+      );
     });
-    const invA = invertSquareMatrix(A);
+    const invA = invertRegionSquareMatrix(A);
     const det = Math.abs(squareMatrixDet(A));
     return {
       forward: (p: readonly number[]): number[] => {
@@ -1425,21 +1429,25 @@ function normalizeTransform(t: GeometricTransformInput): NormalizedTransform {
  * @returns Transformed geometric object of the matching type
  */
 export function geometricTransformation(
-  target: MeshRegion,
+  target: DiscreteMeshRegionObject,
   transform: GeometricTransformInput
-): MeshRegion;
+): DiscreteMeshRegionObject;
 export function geometricTransformation(
-  target: PolygonRegion,
+  target: PlanarPolygonRegionObject,
   transform: GeometricTransformInput
-): PolygonRegion;
+): PlanarPolygonRegionObject;
 export function geometricTransformation(
-  target: PolyhedronRegion,
+  target: SolidPolyhedronRegionObject,
   transform: GeometricTransformInput
-): PolyhedronRegion;
+): SolidPolyhedronRegionObject;
 export function geometricTransformation(
-  target: Region,
+  target: GeometricRegionSpec,
   transform: GeometricTransformInput
-): TransformedRegionObject | MeshRegion | PolygonRegion | PolyhedronRegion;
+):
+  | TransformedRegionObject
+  | DiscreteMeshRegionObject
+  | PlanarPolygonRegionObject
+  | SolidPolyhedronRegionObject;
 export function geometricTransformation(
   target: readonly number[],
   transform: GeometricTransformInput
@@ -1449,9 +1457,9 @@ export function geometricTransformation(
   transform: GeometricTransformInput
 ): number[][];
 export function geometricTransformation(
-  target: Region | readonly number[] | readonly (readonly number[])[],
+  target: GeometricRegionSpec | readonly number[] | readonly (readonly number[])[],
   transform: GeometricTransformInput
-): Region | number[] | number[][] {
+): GeometricRegionSpec | number[] | number[][] {
   const norm = normalizeTransform(transform);
 
   // 1. Mesh / BoundaryMeshRegion -> transform vertices directly
@@ -1472,9 +1480,9 @@ export function geometricTransformation(
     const verts = target.vertices.map((v) => norm.forward(v));
     const holes = target.holes.map((h) => h.map((v) => norm.forward(v)));
     const area =
-      Math.abs(polygonSignedArea(verts)) -
-      holes.reduce((s, h) => s + Math.abs(polygonSignedArea(h)), 0);
-    const poly: PolygonRegion = {
+      Math.abs(regionPolygonSignedArea(verts)) -
+      holes.reduce((s, h) => s + Math.abs(regionPolygonSignedArea(h)), 0);
+    const poly: PlanarPolygonRegionObject = {
       _type: 'Region',
       kind: 'polygon',
       embeddingDimension: 2,

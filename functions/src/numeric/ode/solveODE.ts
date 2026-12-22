@@ -20,11 +20,19 @@ import { bdfSolve } from './bdf.js';
 import { radauSolve } from './radau.js';
 import { stiffbSolve } from './stiffb.js';
 import { _resolveStepMonitor, _resolveWorkingPrecision } from './ode-options.js';
+import { solveIvp, solveUnitAwareIvp } from '../ode-1634/solve-ivp.js';
+import type { OdeMethod, SolveIvpOptions } from '../ode-1634/types.js';
 
 export { _factorSolver } from './stiff.js';
-import type { ForcingFunction, ODEOptions, SolveODESolution } from './types.js';
+import type {
+  DenseSolutionEvaluator,
+  ForcingFunction,
+  ODEOptions,
+  SolveODESolution,
+} from './types.js';
 export { rosenbrockSolve, rodasSolve, bdfSolve, radauSolve, stiffbSolve };
 export type {
+  DenseSolutionEvaluator,
   ForcingFunction,
   ODEOptions,
   SolveODESolution,
@@ -198,6 +206,7 @@ function _rkDecayRate(f: ForcingFunction, t: unknown, y: unknown, tf: unknown): 
 export interface ODEMatrixSolution {
   t: Matrix;
   y: Matrix;
+  sol?: DenseSolutionEvaluator;
   tEvents?: number[][];
   yEvents?: unknown[][];
 }
@@ -624,13 +633,62 @@ export const createSolveODE = /* #__PURE__ */ factory(
       }
     }
 
+    const _ALLOWED_ODE_OPTIONS = new Set<string>([
+      'method',
+      'tol',
+      'rtol',
+      'atol',
+      'firstStep',
+      'minStep',
+      'maxStep',
+      'minDelta',
+      'maxDelta',
+      'maxIter',
+      'jac',
+      'jacSparsity',
+      'jacPattern',
+      'events',
+      'tEval',
+      'denseOutput',
+      'vectorized',
+      'massMatrix',
+      'evaluationMonitor',
+      'stepMonitor',
+      'StepMonitor',
+      'workingPrecision',
+      'WorkingPrecision',
+    ]);
+
+    const _EXTENDED_METHODS = new Set<string>([
+      'DOP853',
+      'LSODA',
+      'ADAMS',
+      'ADAMSBDF',
+      'TR',
+      'TRBDF2',
+      'ODE23T',
+      'ODE23TB',
+      'RK78',
+      'ODE78',
+      'RK89',
+      'ODE89',
+      'BULSTOER',
+    ]);
+
     function _solveODE(
       f: ForcingFunction,
       tspan: unknown[],
       y0: unknown[],
-      opt: ODEOptions
+      opt: ODEOptions,
+      isScalarState = false
     ): SolveODESolution {
+      for (const key of Object.keys(opt)) {
+        if (!_ALLOWED_ODE_OPTIONS.has(key)) {
+          throw new TypeError(`solveODE: unknown option "${key}"`);
+        }
+      }
       const method = opt.method ? opt.method : 'RK45';
+      const methodKey = method.toUpperCase();
       const methods: Record<
         string,
         | typeof _rk23
@@ -650,8 +708,10 @@ export const createSolveODE = /* #__PURE__ */ factory(
         STIFFB: stiffbSolve,
         STIFFR: rosenbrockSolve,
       };
-      const methodKey = method.toUpperCase();
-      if (methodKey in methods) {
+      const isLegacyMethod = methodKey in methods;
+      const isExtendedMethod = _EXTENDED_METHODS.has(methodKey);
+
+      if (isLegacyMethod || isExtendedMethod) {
         _checkTspan(tspan);
         if (opt.tol !== undefined) {
           if (typeof opt.tol !== 'number') throw new TypeError('"tol" must be a number');
@@ -668,8 +728,21 @@ export const createSolveODE = /* #__PURE__ */ factory(
             '"y0" must contain finite numbers (NaN and Infinity are not allowed)'
           );
         }
-        const methodOptions: ODEOptions = { ...opt }; // clone the options object
-        delete methodOptions.method; // delete the method as it won't be needed
+
+        const hasUnits = tspan.some(isUnit) || y0.some(isUnit);
+        const usesExtendedFeature =
+          isExtendedMethod ||
+          opt.tEval !== undefined ||
+          opt.denseOutput === true ||
+          opt.vectorized === true ||
+          opt.rtol !== undefined ||
+          opt.atol !== undefined ||
+          opt.jacSparsity !== undefined ||
+          opt.jacPattern !== undefined ||
+          opt.massMatrix !== undefined ||
+          opt.evaluationMonitor !== undefined;
+        const unitStiffOrExtended =
+          hasUnits && (isExtendedMethod || (methodKey !== 'RK23' && methodKey !== 'RK45'));
 
         let sol: SolveODESolution;
         if (typeof wp === 'number') {
@@ -678,6 +751,8 @@ export const createSolveODE = /* #__PURE__ */ factory(
               `solveODE: numeric WorkingPrecision (${wp}) requires an arbitrary-precision method ("RK23" or "RK45"); got "${method}"`
             );
           }
+          const methodOptions: ODEOptions = { ...opt };
+          delete methodOptions.method;
           const prevPrecision = BigNumberClass.precision;
           BigNumberClass.config({ precision: wp });
           try {
@@ -707,10 +782,101 @@ export const createSolveODE = /* #__PURE__ */ factory(
           } finally {
             BigNumberClass.config({ precision: prevPrecision });
           }
-        } else {
-          sol = methods[methodKey](f, tspan, y0, methodOptions);
-        }
+        } else if (usesExtendedFeature || unitStiffOrExtended) {
+          const ivpOpts: SolveIvpOptions = {
+            method: method as OdeMethod,
+            tol: opt.tol ?? (opt.rtol === undefined ? 1e-4 : undefined),
+            rtol: opt.rtol,
+            atol: opt.atol,
+            firstStep:
+              typeof opt.firstStep === 'number'
+                ? opt.firstStep
+                : isUnit(opt.firstStep)
+                  ? ((opt.firstStep as Unit).value as number)
+                  : undefined,
+            maxStep:
+              typeof opt.maxStep === 'number'
+                ? opt.maxStep
+                : isUnit(opt.maxStep)
+                  ? ((opt.maxStep as Unit).value as number)
+                  : undefined,
+            minStep:
+              typeof opt.minStep === 'number'
+                ? opt.minStep
+                : isUnit(opt.minStep)
+                  ? ((opt.minStep as Unit).value as number)
+                  : undefined,
+            maxIter: opt.maxIter,
+            tEval: opt.tEval,
+            denseOutput: opt.denseOutput,
+            vectorized: opt.vectorized,
+            jac: opt.jac,
+            jacSparsity: opt.jacSparsity,
+            jacPattern: opt.jacPattern,
+            massMatrix: opt.massMatrix,
+            evaluationMonitor: opt.evaluationMonitor,
+            events: opt.events,
+          };
 
+          if (hasUnits) {
+            const uRes = solveUnitAwareIvp(
+              (tArg: unknown, yArg: unknown) =>
+                f(tArg as MathNumericType, yArg as MathNumericType | MathArray),
+              tspan,
+              y0,
+              { ...ivpOpts, unwrapScalarState: isScalarState }
+            );
+            const out: SolveODESolution = { t: uRes.t, y: uRes.y };
+            if (opt.denseOutput) out.sol = uRes.sol;
+            if (uRes.raw.tEvents) {
+              out.tEvents = uRes.raw.tEvents;
+              out.yEvents = uRes.raw.yEvents;
+            }
+            return out;
+          }
+
+          if (
+            !tspan.every((v) => typeof v === 'number') ||
+            !y0.every((v) => typeof v === 'number')
+          ) {
+            throw new Error(
+              `solveODE: extended options and "${method}" require plain-number or Unit state`
+            );
+          }
+          const ivpFun = opt.vectorized
+            ? (tArg: number, yArg: number[][]): number[][] => {
+                const raw = f(tArg, yArg);
+                if (!Array.isArray(raw)) {
+                  throw new TypeError('solveODE: vectorized RHS must return a 2D number[][] array');
+                }
+                return raw.map((row) => {
+                  if (!Array.isArray(row)) {
+                    throw new TypeError(
+                      'solveODE: vectorized RHS must return a 2D number[][] array'
+                    );
+                  }
+                  return row.map((v) => {
+                    if (typeof v !== 'number') {
+                      throw new TypeError('solveODE: vectorized RHS entries must be numbers');
+                    }
+                    return v;
+                  });
+                });
+              }
+            : (tArg: number, yArg: number[]) => _fArr(f, tArg, yArg);
+          const res = solveIvp(ivpFun, tspan as number[], y0 as number[], ivpOpts);
+          const out: SolveODESolution = { t: res.t, y: res.y };
+          if (opt.denseOutput && res.sol) out.sol = res.sol;
+          if (res.tEvents) {
+            out.tEvents = res.tEvents;
+            out.yEvents = res.yEvents;
+          }
+          return out;
+        } else {
+          const methodOptions = { ...opt }; // clone the options object
+          delete methodOptions.method; // delete the method as it won't be needed
+          sol = methods[methodKey as keyof typeof methods](f, tspan, y0, methodOptions);
+        }
         // Event detection runs as a post-pass over the accepted-step trajectory, so it is
         // method-agnostic (explicit RK and stiff paths alike). Only engaged when requested.
         if (opt.events !== undefined) {
@@ -720,8 +886,8 @@ export const createSolveODE = /* #__PURE__ */ factory(
         return sol;
       } else {
         // throw an error indicating there is no such method
-        const methodsWithQuotes = Object.keys(methods).map((x) => `"${x}"`);
-        // generates a string of methods like: "BDF", "RK23" and "RK45"
+        const allMethodNames = [...Object.keys(methods), ..._EXTENDED_METHODS];
+        const methodsWithQuotes = allMethodNames.map((x) => `"${x}"`);
         const availableMethodsString = `${methodsWithQuotes.slice(0, -1).join(', ')} and ${methodsWithQuotes.slice(-1)}`;
         throw new Error(
           `Unavailable method "${method}". Available methods are ${availableMethodsString}`
@@ -771,10 +937,11 @@ export const createSolveODE = /* #__PURE__ */ factory(
       const tspan = Array.isArray(T) ? T : T.toArray();
       const state = Array.isArray(y0) ? y0 : y0.toArray();
       const sol = _solveODE(f, tspan, state, options);
-      const out: { t: Matrix; y: Matrix; tEvents?: number[][]; yEvents?: unknown[][] } = {
+      const out: ODEMatrixSolution = {
         t: matrix(sol.t),
         y: matrix(sol.y),
       };
+      if (sol.sol) out.sol = sol.sol;
       if (sol.tEvents) {
         out.tEvents = sol.tEvents;
         out.yEvents = sol.yEvents;
@@ -785,6 +952,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
     /** Unwrap a scalar-ODE solution (internal state `[v]` → `v`) for both `y` and `yEvents`. */
     function _unwrapScalarSol(sol: SolveODESolution): SolveODESolution {
       const out: SolveODESolution = { t: sol.t, y: sol.y.map((Y: unknown) => (Y as unknown[])[0]) };
+      if (sol.sol) out.sol = sol.sol;
       if (sol.tEvents) {
         out.tEvents = sol.tEvents;
         out.yEvents = sol.yEvents?.map((list) => list.map((Y: unknown) => (Y as unknown[])[0]));
@@ -800,8 +968,9 @@ export const createSolveODE = /* #__PURE__ */ factory(
       'function, Array, Matrix, Object': (
         f: ForcingFunction,
         T: unknown[],
-        y0: Matrix
-      ): SolveODESolution => _solveODE(f, T, y0.toArray() as unknown[], {}),
+        y0: Matrix,
+        options: ODEOptions
+      ): SolveODESolution => _solveODE(f, T, y0.toArray() as unknown[], options),
       'function, Array, Array': (f: ForcingFunction, T: unknown[], y0: unknown[]) =>
         _solveODE(f, T, y0, {}),
       'function, Matrix, Array | Matrix': _matrixSolveODE,
@@ -811,13 +980,13 @@ export const createSolveODE = /* #__PURE__ */ factory(
         f: ForcingFunction,
         T: unknown[],
         y0: number | BigNumber | Unit
-      ) => _unwrapScalarSol(_solveODE(f, T, [y0], {})),
+      ) => _unwrapScalarSol(_solveODE(f, T, [y0], {}, true)),
       'function, Matrix, number | BigNumber | Unit': (
         f: ForcingFunction,
         T: Matrix,
         y0: number | BigNumber | Unit
       ) => {
-        const sol = _solveODE(f, T.toArray(), [y0], {});
+        const sol = _solveODE(f, T.toArray(), [y0], {}, true);
         return { t: matrix(sol.t), y: matrix(sol.y.map((Y: unknown) => (Y as unknown[])[0])) };
       },
       'function, Array, number | BigNumber | Unit, Object': (
@@ -825,18 +994,19 @@ export const createSolveODE = /* #__PURE__ */ factory(
         T: unknown[],
         y0: number | BigNumber | Unit,
         options: ODEOptions
-      ) => _unwrapScalarSol(_solveODE(f, T, [y0], options)),
+      ) => _unwrapScalarSol(_solveODE(f, T, [y0], options, true)),
       'function, Matrix, number | BigNumber | Unit, Object': (
         f: ForcingFunction,
         T: Matrix,
         y0: number | BigNumber | Unit,
         options: ODEOptions
       ) => {
-        const sol = _solveODE(f, T.toArray(), [y0], options);
-        const out: { t: Matrix; y: Matrix; tEvents?: number[][]; yEvents?: unknown[][] } = {
+        const sol = _solveODE(f, T.toArray(), [y0], options, true);
+        const out: ODEMatrixSolution = {
           t: matrix(sol.t),
           y: matrix(sol.y.map((Y: unknown) => (Y as unknown[])[0])),
         };
+        if (sol.sol) out.sol = sol.sol;
         if (sol.tEvents) {
           out.tEvents = sol.tEvents;
           out.yEvents = sol.yEvents?.map((list) => list.map((Y: unknown) => (Y as unknown[])[0]));

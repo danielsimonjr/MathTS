@@ -21,64 +21,110 @@ import {
   type OutputMatrix,
 } from '../../shared/vector-transform.js';
 import { levenbergMarquardt } from '../../numeric/optimizers/local-optimizers.js';
+import {
+  curveFit,
+  type CurveFitOptions,
+  type CurveFitResult,
+} from '../../numeric/optimize/least-squares.js';
+import { assertKnownOptions } from '../../numeric/optimize/validation.js';
 type f64 = number;
 
 // =============================================================================
 // Curve Fitting
 // =============================================================================
 
+/** Options accepted by the optional 5th argument of {@link curvefit}. */
+export interface CurvefitOptions extends CurveFitOptions {
+  /** When `true`, return `{ popt, pcov, infodict, mesg, ier, success }` instead of bare parameters. */
+  fullOutput?: boolean;
+}
+
+const CURVEFIT_ALLOWED = new Set([
+  'sigma',
+  'absoluteSigma',
+  'bounds',
+  'method',
+  'jac',
+  'loss',
+  'fScale',
+  'tol',
+  'maxfev',
+  'fullOutput',
+]);
+
+/** Public callable signature for {@link curvefit}. */
+export interface CurvefitFn {
+  (
+    f: CurveModel,
+    xs: ScientificVector,
+    ys: ScientificVector,
+    p0: number[],
+    opts?: CurvefitOptions & { fullOutput?: false }
+  ): number[];
+  (
+    f: CurveModel,
+    xs: ScientificVector,
+    ys: ScientificVector,
+    p0: ScientificVector,
+    opts: CurvefitOptions & { fullOutput: true }
+  ): CurveFitResult;
+  (
+    f: CurveModel,
+    xs: ScientificVector,
+    ys: ScientificVector,
+    p0: VectorMatrix,
+    opts?: CurvefitOptions & { fullOutput?: false }
+  ): OutputMatrix;
+  (
+    f: CurveModel,
+    xs: ScientificVector,
+    ys: ScientificVector,
+    p0: ScientificVector,
+    opts?: CurvefitOptions & { fullOutput?: false }
+  ): number[] | OutputMatrix;
+  (
+    f: (x: UnitInstance, params: UnitInstance[]) => UnitInstance,
+    xs: readonly UnitInstance[],
+    ys: readonly UnitInstance[],
+    p0: readonly UnitInstance[]
+  ): UnitInstance[];
+  (
+    f: UnitCurveModel,
+    xs: NumericOrUnitVector,
+    ys: NumericOrUnitVector,
+    p0: NumericOrUnitVector
+  ): NumericOrUnit[] | OutputMatrix;
+}
+
 /**
- * Nonlinear curve fitting via {@link levenbergMarquardt} on `ys[i] − f(xᵢ, p)`.
+ * Nonlinear curve fitting via {@link levenbergMarquardt} on `ys[i] − f(xᵢ, p)` (default),
+ * or weighted/bounded/robust least squares ({@link curveFit}) when `opts` is provided.
  *
- * @param f - Model function f(x, params) => y
+ * @param f - Model function `f(x, params) => y`
  * @param xs - x data
  * @param ys - y data
  * @param p0 - Initial parameter guess
- * @returns Fitted parameters
+ * @param opts - Optional weighting (`sigma`, `absoluteSigma`), `bounds`, `method`, `loss`, `fullOutput`
+ * @returns Fitted parameters (or {@link CurveFitResult} when `opts.fullOutput` is `true`)
  */
 export const curvefit = /* @__PURE__ */ mathTyped('curvefit', {
   'function, any, any, any': curvefitValue,
-}) as typeof curvefitValue;
+  'function, any, any, any, Object | undefined': curvefitValue,
+}) as CurvefitFn;
 
 type CurveModel = (x: f64, params: number[]) => f64;
 type UnitCurveModel = (x: NumericOrUnit, params: NumericOrUnit[]) => NumericOrUnit;
 
 function curvefitValue(
-  f: CurveModel,
-  xs: ScientificVector,
-  ys: ScientificVector,
-  p0: number[]
-): number[];
-function curvefitValue(
-  f: CurveModel,
-  xs: ScientificVector,
-  ys: ScientificVector,
-  p0: VectorMatrix
-): OutputMatrix;
-function curvefitValue(
-  f: CurveModel,
-  xs: ScientificVector,
-  ys: ScientificVector,
-  p0: ScientificVector
-): number[] | OutputMatrix;
-function curvefitValue(
-  f: (x: UnitInstance, params: UnitInstance[]) => UnitInstance,
-  xs: readonly UnitInstance[],
-  ys: readonly UnitInstance[],
-  p0: readonly UnitInstance[]
-): UnitInstance[];
-function curvefitValue(
-  f: UnitCurveModel,
-  xs: NumericOrUnitVector,
-  ys: NumericOrUnitVector,
-  p0: NumericOrUnitVector
-): NumericOrUnit[] | OutputMatrix;
-function curvefitValue(
   f: (x: never, params: never) => unknown,
   xData: NumericOrUnitVector,
   yData: NumericOrUnitVector,
-  p0: NumericOrUnitVector
-): number[] | NumericOrUnit[] | OutputMatrix {
+  p0: NumericOrUnitVector,
+  opts?: CurvefitOptions
+): number[] | NumericOrUnit[] | OutputMatrix | CurveFitResult {
+  if (opts !== undefined) {
+    assertKnownOptions('curvefit', opts, CURVEFIT_ALLOWED);
+  }
   const { values: xs, unit: xUnit } = extractNumericOrUnitVector('curvefit', xData, 'xData');
   const { values: ys, unit: yUnit } = extractNumericOrUnitVector('curvefit', yData, 'yData');
   const {
@@ -89,6 +135,12 @@ function curvefitValue(
 
   if (xUnit === null && yUnit === null && !pHasUnits) {
     const model = f as CurveModel;
+    if (opts !== undefined) {
+      const { fullOutput, ...fitOpts } = opts;
+      const res = curveFit(model, xs, ys, initial, fitOpts);
+      if (fullOutput) return res;
+      return matrixVector(p0) ? vectorResult(p0, res.popt) : res.popt;
+    }
     const { x } = levenbergMarquardt(
       (p) =>
         xs.map((xi, i) => {
