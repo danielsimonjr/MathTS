@@ -115,6 +115,12 @@ export * from './correlation-measures/correlation-extra.js';
 export * from './distribution-functions/fit-generic.js';
 export * from './statistical-models/spatial-and-clustering.js';
 export * from './statistical-models/timeseries-and-wolfram.js';
+export * from './descriptive-measures/descriptive-p2-moments.js';
+export * from './correlation-measures/descriptive-p2-association.js';
+export * from './distribution-functions/descriptive-p2-distributions.js';
+export * from './statistical-models/descriptive-p2-smoothing.js';
+export * from './statistical-models/descriptive-p2-wolfram-utils.js';
+export * from './statistical-models/descriptive-p2-descriptors.js';
 export {
   mean,
   variance,
