@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1695 exports).
 
 ### Functions by category
 
@@ -1608,7 +1608,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (83):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -1687,6 +1687,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
+`sphere` (geometry)
 `sphericalVoronoi` (geometry)
 `triangleArea` (typed)
 `voronoi` (geometry)
@@ -1888,7 +1889,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (390):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -2184,6 +2185,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
+`smoothMesh` (geometry)
+`sokalSneathDissimilarity` (geometry)
+`solidRegionQ` (geometry)
 `solveBoxLcp` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
@@ -2198,12 +2202,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sparseKronsum` (numeric)
 `sparseMatrixPower` (numeric)
 `sparseVstack` (numeric)
+`spatialBoundaryCorrection` (geometry)
+`spatialObservationRegionQ` (geometry)
+`spatialPointSelect` (geometry)
 `spaugment` (numeric)
 `spbandwidth` (numeric)
 `spdiags` (numeric)
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
+`sphericalShell` (geometry)
 `spilu` (numeric)
 `splu` (numeric)
 `spnorm` (numeric)
@@ -2214,12 +2222,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`squaredEuclideanDistance` (geometry)
+`sssTriangle` (geometry)
 `stftmag2sig` (signal)
+`subdivisionRegion` (geometry)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
 `tand` (typed)
+`tetrahedron` (geometry)
 `tfqmr` (numeric)
 `tobsr` (numeric)
 `tocoo` (numeric)
@@ -2228,7 +2240,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `todia` (numeric)
 `todok` (numeric)
 `tolil` (numeric)
+`torus` (geometry)
+`transformationFunction` (geometry)
+`transformationMatrix` (geometry)
+`travelDistance` (geometry)
+`travelTime` (geometry)
 `tri` (typed)
+`triangleCenter` (geometry)
+`triangulateMesh` (geometry)
+`truncatedPolyhedron` (geometry)
+`tube` (geometry)
+`unconstrainedParameters` (geometry)
+`uniformPolyhedron` (geometry)
 `unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -2246,6 +2269,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 `vmd` (signal)
+`windingCount` (geometry)
+`windingPolygon` (geometry)
 `wvd` (signal)
 `xcorr2` (signal)
 `xspectrogram` (signal)
@@ -2253,6 +2278,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `xy2pol` (typed)
 `xyz2cyl` (typed)
 `xyz2sph` (typed)
+`yuleDissimilarity` (geometry)
 `zerosLike` (typed)
 
 ### Constants & values (82)

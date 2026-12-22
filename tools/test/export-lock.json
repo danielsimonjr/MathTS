@@ -6264,6 +6264,9 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NamedTransformSpec": {
+        "kind": "type"
+      },
       "NelderMeadOptions": {
         "kind": "type"
       },
@@ -6708,6 +6711,9 @@
       "SinhCallable": {
         "kind": "type"
       },
+      "SmoothMeshOptions": {
+        "kind": "type"
+      },
       "Sobol": {
         "kind": "function"
       },
@@ -6789,10 +6795,37 @@
       "SparseSolveTrans": {
         "kind": "type"
       },
+      "SpatialBoundaryCorrectionMethod": {
+        "kind": "type"
+      },
+      "SpatialBoundaryCorrectionResult": {
+        "kind": "type"
+      },
+      "SpatialMeshCells": {
+        "kind": "type"
+      },
+      "SpatialMeshObject": {
+        "kind": "type"
+      },
+      "SpatialPointCollection": {
+        "kind": "type"
+      },
+      "SpatialPolyhedronObject": {
+        "kind": "type"
+      },
+      "SpatialRegionObject": {
+        "kind": "type"
+      },
       "SpbandwidthResult": {
         "kind": "type"
       },
+      "SphereSurfaceRegion": {
+        "kind": "type"
+      },
       "SphericalCoordinates": {
+        "kind": "type"
+      },
+      "SphericalShellRegion": {
         "kind": "type"
       },
       "SphericalVoronoiResult": {
@@ -6846,6 +6879,12 @@
       "StringResult": {
         "kind": "type"
       },
+      "SubdivisionRegionObject": {
+        "kind": "type"
+      },
+      "SubdivisionScheme": {
+        "kind": "type"
+      },
       "SuperLU": {
         "kind": "function"
       },
@@ -6876,10 +6915,46 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "TetrahedronRegion": {
+        "kind": "type"
+      },
+      "TorusSurfaceRegion": {
+        "kind": "type"
+      },
       "TransferFunction": {
         "kind": "type"
       },
+      "TransformationFunctionObject": {
+        "kind": "type"
+      },
+      "TravelDistanceOptions": {
+        "kind": "type"
+      },
+      "TravelMode": {
+        "kind": "type"
+      },
+      "TravelTimeOptions": {
+        "kind": "type"
+      },
+      "TravelWaypoint": {
+        "kind": "type"
+      },
+      "TriangleCenterName": {
+        "kind": "type"
+      },
+      "TriangleGeometry": {
+        "kind": "type"
+      },
+      "TriangleVertexCenterSpec": {
+        "kind": "type"
+      },
+      "TriangulateMeshOptions": {
+        "kind": "type"
+      },
       "TrigMatrix": {
+        "kind": "type"
+      },
+      "TubeRegion": {
         "kind": "type"
       },
       "TukeyComparison": {
@@ -6892,6 +6967,15 @@
         "kind": "type"
       },
       "UncertaintyPropagationResult": {
+        "kind": "type"
+      },
+      "UnconstrainedParametersObject": {
+        "kind": "type"
+      },
+      "UniformPolyhedronName": {
+        "kind": "type"
+      },
+      "UniformPolyhedronOptions": {
         "kind": "type"
       },
       "UnitDimensionOptions": {
@@ -6934,6 +7018,15 @@
         "kind": "number"
       },
       "WilcoxonResult": {
+        "kind": "type"
+      },
+      "WindingCountOptions": {
+        "kind": "type"
+      },
+      "WindingPolygonRegion": {
+        "kind": "type"
+      },
+      "WindingPolygonRule": {
         "kind": "type"
       },
       "WindowOptions": {
@@ -11028,7 +11121,16 @@
       "smithNormalForm": {
         "kind": "function"
       },
+      "smoothMesh": {
+        "kind": "function"
+      },
       "softmax": {
+        "kind": "function"
+      },
+      "sokalSneathDissimilarity": {
+        "kind": "function"
+      },
+      "solidRegionQ": {
         "kind": "function"
       },
       "solve": {
@@ -11118,6 +11220,15 @@
       "sparseVstack": {
         "kind": "function"
       },
+      "spatialBoundaryCorrection": {
+        "kind": "function"
+      },
+      "spatialObservationRegionQ": {
+        "kind": "function"
+      },
+      "spatialPointSelect": {
+        "kind": "function"
+      },
       "spaugment": {
         "kind": "function"
       },
@@ -11154,6 +11265,9 @@
       "sph2xyz": {
         "kind": "function"
       },
+      "sphere": {
+        "kind": "function"
+      },
       "sphericalBesselI": {
         "kind": "function"
       },
@@ -11167,6 +11281,9 @@
         "kind": "function"
       },
       "sphericalHarmonic": {
+        "kind": "function"
+      },
+      "sphericalShell": {
         "kind": "function"
       },
       "sphericalVoronoi": {
@@ -11232,10 +11349,16 @@
       "squareWave": {
         "kind": "function"
       },
+      "squaredEuclideanDistance": {
+        "kind": "function"
+      },
       "squeeze": {
         "kind": "function"
       },
       "ss2tf": {
+        "kind": "function"
+      },
+      "sssTriangle": {
         "kind": "function"
       },
       "std": {
@@ -11302,6 +11425,9 @@
         "kind": "function"
       },
       "sturmSequence": {
+        "kind": "function"
+      },
+      "subdivisionRegion": {
         "kind": "function"
       },
       "subfactorial": {
@@ -11400,6 +11526,9 @@
       "terminateStatistics": {
         "kind": "function"
       },
+      "tetrahedron": {
+        "kind": "function"
+      },
       "tf2ss": {
         "kind": "function"
       },
@@ -11466,10 +11595,19 @@
       "topologicalSort": {
         "kind": "function"
       },
+      "torus": {
+        "kind": "function"
+      },
       "tplquad": {
         "kind": "function"
       },
       "trace": {
+        "kind": "function"
+      },
+      "transformationFunction": {
+        "kind": "function"
+      },
+      "transformationMatrix": {
         "kind": "function"
       },
       "transpose": {
@@ -11481,13 +11619,25 @@
       "trapzF64": {
         "kind": "function"
       },
+      "travelDistance": {
+        "kind": "function"
+      },
+      "travelTime": {
+        "kind": "function"
+      },
       "tri": {
         "kind": "function"
       },
       "triangleArea": {
         "kind": "function"
       },
+      "triangleCenter": {
+        "kind": "function"
+      },
       "triangularDist": {
+        "kind": "function"
+      },
+      "triangulateMesh": {
         "kind": "function"
       },
       "tribonacci": {
@@ -11521,6 +11671,12 @@
         "kind": "function"
       },
       "truncatedNormalPDF": {
+        "kind": "function"
+      },
+      "truncatedPolyhedron": {
+        "kind": "function"
+      },
+      "tube": {
         "kind": "function"
       },
       "tukeyHSD": {
@@ -11586,10 +11742,16 @@
       "unaryPlus": {
         "kind": "function"
       },
+      "unconstrainedParameters": {
+        "kind": "function"
+      },
       "unequal": {
         "kind": "function"
       },
       "uniformDist": {
+        "kind": "function"
+      },
+      "uniformPolyhedron": {
         "kind": "function"
       },
       "unit": {
@@ -11748,6 +11910,12 @@
       "wilsonInterval": {
         "kind": "function"
       },
+      "windingCount": {
+        "kind": "function"
+      },
+      "windingPolygon": {
+        "kind": "function"
+      },
       "windowFunction": {
         "kind": "function"
       },
@@ -11782,6 +11950,9 @@
         "kind": "function"
       },
       "xyz2sph": {
+        "kind": "function"
+      },
+      "yuleDissimilarity": {
         "kind": "function"
       },
       "zTransform": {
@@ -15406,6 +15577,9 @@
       "Mat4DepthRange": {
         "kind": "type"
       },
+      "NamedTransformSpec": {
+        "kind": "type"
+      },
       "ProcrustesResult": {
         "kind": "type"
       },
@@ -15418,10 +15592,100 @@
       "Shape": {
         "kind": "type"
       },
+      "SmoothMeshOptions": {
+        "kind": "type"
+      },
+      "SpatialBoundaryCorrectionMethod": {
+        "kind": "type"
+      },
+      "SpatialBoundaryCorrectionResult": {
+        "kind": "type"
+      },
+      "SpatialMeshCells": {
+        "kind": "type"
+      },
+      "SpatialMeshObject": {
+        "kind": "type"
+      },
+      "SpatialPointCollection": {
+        "kind": "type"
+      },
+      "SpatialPolyhedronObject": {
+        "kind": "type"
+      },
+      "SpatialRegionObject": {
+        "kind": "type"
+      },
+      "SphereSurfaceRegion": {
+        "kind": "type"
+      },
+      "SphericalShellRegion": {
+        "kind": "type"
+      },
       "SphericalVoronoiResult": {
         "kind": "type"
       },
+      "SubdivisionRegionObject": {
+        "kind": "type"
+      },
+      "SubdivisionScheme": {
+        "kind": "type"
+      },
+      "TetrahedronRegion": {
+        "kind": "type"
+      },
+      "TorusSurfaceRegion": {
+        "kind": "type"
+      },
+      "TransformationFunctionObject": {
+        "kind": "type"
+      },
+      "TravelDistanceOptions": {
+        "kind": "type"
+      },
+      "TravelMode": {
+        "kind": "type"
+      },
+      "TravelTimeOptions": {
+        "kind": "type"
+      },
+      "TravelWaypoint": {
+        "kind": "type"
+      },
+      "TriangleCenterName": {
+        "kind": "type"
+      },
+      "TriangleGeometry": {
+        "kind": "type"
+      },
+      "TriangleVertexCenterSpec": {
+        "kind": "type"
+      },
+      "TriangulateMeshOptions": {
+        "kind": "type"
+      },
+      "TubeRegion": {
+        "kind": "type"
+      },
+      "UnconstrainedParametersObject": {
+        "kind": "type"
+      },
+      "UniformPolyhedronName": {
+        "kind": "type"
+      },
+      "UniformPolyhedronOptions": {
+        "kind": "type"
+      },
       "VoronoiResult": {
+        "kind": "type"
+      },
+      "WindingCountOptions": {
+        "kind": "type"
+      },
+      "WindingPolygonRegion": {
+        "kind": "type"
+      },
+      "WindingPolygonRule": {
         "kind": "type"
       },
       "alphaShape": {
@@ -15733,13 +15997,82 @@
       "slerp": {
         "kind": "function"
       },
+      "smoothMesh": {
+        "kind": "function"
+      },
+      "sokalSneathDissimilarity": {
+        "kind": "function"
+      },
+      "solidRegionQ": {
+        "kind": "function"
+      },
+      "spatialBoundaryCorrection": {
+        "kind": "function"
+      },
+      "spatialObservationRegionQ": {
+        "kind": "function"
+      },
+      "spatialPointSelect": {
+        "kind": "function"
+      },
       "sph2xyz": {
+        "kind": "function"
+      },
+      "sphere": {
+        "kind": "function"
+      },
+      "sphericalShell": {
         "kind": "function"
       },
       "sphericalVoronoi": {
         "kind": "function"
       },
+      "squaredEuclideanDistance": {
+        "kind": "function"
+      },
+      "sssTriangle": {
+        "kind": "function"
+      },
+      "subdivisionRegion": {
+        "kind": "function"
+      },
+      "tetrahedron": {
+        "kind": "function"
+      },
+      "torus": {
+        "kind": "function"
+      },
+      "transformationFunction": {
+        "kind": "function"
+      },
+      "transformationMatrix": {
+        "kind": "function"
+      },
+      "travelDistance": {
+        "kind": "function"
+      },
+      "travelTime": {
+        "kind": "function"
+      },
       "triangleArea": {
+        "kind": "function"
+      },
+      "triangleCenter": {
+        "kind": "function"
+      },
+      "triangulateMesh": {
+        "kind": "function"
+      },
+      "truncatedPolyhedron": {
+        "kind": "function"
+      },
+      "tube": {
+        "kind": "function"
+      },
+      "unconstrainedParameters": {
+        "kind": "function"
+      },
+      "uniformPolyhedron": {
         "kind": "function"
       },
       "vec2Add": {
@@ -15793,6 +16126,12 @@
       "voronoiDiagram": {
         "kind": "function"
       },
+      "windingCount": {
+        "kind": "function"
+      },
+      "windingPolygon": {
+        "kind": "function"
+      },
       "xy2pol": {
         "kind": "function"
       },
@@ -15800,6 +16139,9 @@
         "kind": "function"
       },
       "xyz2sph": {
+        "kind": "function"
+      },
+      "yuleDissimilarity": {
         "kind": "function"
       }
     },

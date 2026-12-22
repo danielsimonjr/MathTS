@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1669** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1695** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1695 exports).
 
 ### Functions by category
 
@@ -4349,7 +4349,7 @@ await terminatePool();
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (83):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -4428,6 +4428,7 @@ await terminatePool();
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
+`sphere` (geometry)
 `sphericalVoronoi` (geometry)
 `triangleArea` (typed)
 `voronoi` (geometry)
@@ -4629,7 +4630,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (390):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -4925,6 +4926,9 @@ await terminatePool();
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
+`smoothMesh` (geometry)
+`sokalSneathDissimilarity` (geometry)
+`solidRegionQ` (geometry)
 `solveBoxLcp` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
@@ -4939,12 +4943,16 @@ await terminatePool();
 `sparseKronsum` (numeric)
 `sparseMatrixPower` (numeric)
 `sparseVstack` (numeric)
+`spatialBoundaryCorrection` (geometry)
+`spatialObservationRegionQ` (geometry)
+`spatialPointSelect` (geometry)
 `spaugment` (numeric)
 `spbandwidth` (numeric)
 `spdiags` (numeric)
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
+`sphericalShell` (geometry)
 `spilu` (numeric)
 `splu` (numeric)
 `spnorm` (numeric)
@@ -4955,12 +4963,16 @@ await terminatePool();
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`squaredEuclideanDistance` (geometry)
+`sssTriangle` (geometry)
 `stftmag2sig` (signal)
+`subdivisionRegion` (geometry)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
 `tand` (typed)
+`tetrahedron` (geometry)
 `tfqmr` (numeric)
 `tobsr` (numeric)
 `tocoo` (numeric)
@@ -4969,7 +4981,18 @@ await terminatePool();
 `todia` (numeric)
 `todok` (numeric)
 `tolil` (numeric)
+`torus` (geometry)
+`transformationFunction` (geometry)
+`transformationMatrix` (geometry)
+`travelDistance` (geometry)
+`travelTime` (geometry)
 `tri` (typed)
+`triangleCenter` (geometry)
+`triangulateMesh` (geometry)
+`truncatedPolyhedron` (geometry)
+`tube` (geometry)
+`unconstrainedParameters` (geometry)
+`uniformPolyhedron` (geometry)
 `unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -4987,6 +5010,8 @@ await terminatePool();
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 `vmd` (signal)
+`windingCount` (geometry)
+`windingPolygon` (geometry)
 `wvd` (signal)
 `xcorr2` (signal)
 `xspectrogram` (signal)
@@ -4994,6 +5019,7 @@ await terminatePool();
 `xy2pol` (typed)
 `xyz2cyl` (typed)
 `xyz2sph` (typed)
+`yuleDissimilarity` (geometry)
 `zerosLike` (typed)
 
 ### Constants & values (82)
