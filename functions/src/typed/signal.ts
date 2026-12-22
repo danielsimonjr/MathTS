@@ -43,7 +43,12 @@ export {
   crossCorrelation,
   autoCorrelation,
 } from './signal-processing/convolution.js';
-export { groupDelay, unwrapPhase } from './signal-processing/phase.js';
+export {
+  groupDelay,
+  unwrapPhase,
+  type UnwrapPhaseCallable,
+  type UnwrapPhaseOptions,
+} from './signal-processing/phase.js';
 export { dct, idct, dst, idst, dwt } from './signal-processing/transforms.js';
 export {
   fft2d,

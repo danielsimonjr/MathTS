@@ -46,8 +46,8 @@
     "arithmetic/dist/index.js": 512,
     "arithmetic/dist/internal.js": 196608,
     "arithmetic/package.json": 2304,
-    "trigonometry/dist/index.js": 256,
-    "trigonometry/dist/internal.js": 21504,
+    "trigonometry/dist/index.js": 512,
+    "trigonometry/dist/internal.js": 53248,
     "trigonometry/package.json": 2304,
     "statistics/dist/index.js": 5120,
     "statistics/dist/analysis.js": 303104,
@@ -270,13 +270,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1769472
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1769472
     },
     {
       "label": "functions barrel evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2621440
+      "maxBytes": 2686976
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2621440
+      "maxBytes": 2686976
     }
   ]
 }

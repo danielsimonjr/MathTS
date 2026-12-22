@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1456 exports).
 
 ### Functions by category
 
@@ -718,32 +718,58 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `smallerEq` (typed)
 `unequal` (typed)
 
-**Trigonometry** (28):
+**Trigonometry** (54):
 `acos` (typed)
+`acosd` (typed)
 `acosh` (typed)
 `acot` (typed)
+`acotd` (typed)
 `acoth` (factories)
 `acsc` (typed)
+`acscd` (typed)
 `acsch` (factories)
 `asec` (typed)
+`asecd` (typed)
 `asech` (factories)
 `asin` (typed)
+`asind` (typed)
 `asinh` (typed)
 `atan` (typed)
 `atan2` (typed)
+`atan2d` (typed)
+`atand` (typed)
 `atanh` (typed)
+`cart2pol` (typed)
+`cart2sph` (typed)
 `cos` (typed)
+`cosd` (typed)
 `cosh` (typed)
+`cospi` (typed)
 `cot` (typed)
+`cotd` (typed)
 `coth` (factories)
 `csc` (typed)
+`cscd` (typed)
 `csch` (factories)
+`dmsList` (typed)
+`fromDMS` (typed)
+`gudermannian` (typed)
+`haversineFn` (typed)
 `hypot` (typed)
+`inverseGudermannian` (typed)
+`inverseHaversine` (typed)
+`pol2cart` (typed)
 `sec` (typed)
+`secd` (typed)
 `sech` (factories)
 `sin` (typed)
+`sincUnnormalized` (typed)
+`sind` (typed)
 `sinh` (typed)
+`sinpi` (typed)
+`sph2cart` (typed)
 `tan` (typed)
+`tand` (typed)
 `tanh` (typed)
 `toDegrees` (typed)
 `toRadians` (typed)
@@ -1348,7 +1374,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (39):
+**Computer Algebra System (CAS)** (40):
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -1360,6 +1386,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `directionalDerivative` (cas)
 `divergence` (cas)
 `fourierSeries` (cas)
+`functionSingularities` (cas)
 `getAssumptions` (cas)
 `gradientSymbolic` (cas)
 `groebnerBasis` (cas)

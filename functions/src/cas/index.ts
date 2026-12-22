@@ -25,3 +25,12 @@ export {
   type UncertaintyPropagationOptions,
   type UncertaintyPropagationResult,
 } from './symbolic-core/propagate-uncertainty.js';
+
+export {
+  functionSingularities,
+  type FunctionSingularitiesOptions,
+  type FunctionSingularitiesResult,
+  type FunctionSingularity,
+  type PeriodicSingularity,
+  type SingularityKind,
+} from './symbolic-core/singularities.js';
