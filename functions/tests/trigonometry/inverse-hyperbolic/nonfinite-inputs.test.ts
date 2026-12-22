@@ -243,7 +243,6 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
   integerNthRoot: 'takes a bigint',
   polygonArea: 'takes a vertex array',
   polygonPerimeter: 'takes a vertex array',
-  polyval: 'takes a coefficient array',
   replacer: 'JSON replacer; takes a key and a value',
   reviver: 'JSON reviver; takes a key and a value',
   trapzF64: 'takes a Float64Array',

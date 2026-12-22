@@ -86,6 +86,12 @@ export {
   symbolicPartialDerivative,
   functionExpand,
 };
+export type {
+  PolyValOptions,
+  PolyDerOptions,
+  PolyDerBinaryOptions,
+  PolyDerQuotientResult,
+} from './algebra/operations.js';
 
 // =============================================================================
 // Combined Export

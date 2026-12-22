@@ -4461,7 +4461,13 @@
       "ConvMode": {
         "kind": "type"
       },
+      "ConvShape": {
+        "kind": "type"
+      },
       "ConvexHullResult": {
+        "kind": "type"
+      },
+      "CoordInput": {
         "kind": "type"
       },
       "CoordinateDescentOptions": {
@@ -4514,6 +4520,15 @@
       },
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "DeconvMethod": {
+        "kind": "type"
+      },
+      "DeconvOptions": {
+        "kind": "type"
+      },
+      "DeconvResult": {
+        "kind": "type"
       },
       "DeconvolveResult": {
         "kind": "type"
@@ -5022,6 +5037,9 @@
       "NelderMeadOptions": {
         "kind": "type"
       },
+      "NestedNumberArray": {
+        "kind": "type"
+      },
       "NewtonOptions": {
         "kind": "type"
       },
@@ -5133,8 +5151,59 @@
       "PolarResult": {
         "kind": "type"
       },
+      "Poly1d": {
+        "kind": "function"
+      },
+      "Poly1dDivResult": {
+        "kind": "type"
+      },
+      "Poly1dOperand": {
+        "kind": "type"
+      },
+      "PolyDerBinaryOptions": {
+        "kind": "type"
+      },
+      "PolyDerOptions": {
+        "kind": "type"
+      },
+      "PolyDerQuotientResult": {
+        "kind": "type"
+      },
+      "PolyDivOptions": {
+        "kind": "type"
+      },
+      "PolyDivResult": {
+        "kind": "type"
+      },
+      "PolyEigResult": {
+        "kind": "type"
+      },
+      "PolyFitOptions": {
+        "kind": "type"
+      },
+      "PolyFitResult": {
+        "kind": "type"
+      },
+      "PolyFitStructure": {
+        "kind": "type"
+      },
+      "PolyIntOptions": {
+        "kind": "type"
+      },
+      "PolyValOptions": {
+        "kind": "type"
+      },
+      "PolyValmOptions": {
+        "kind": "type"
+      },
       "PolynomialDegreeError": {
         "kind": "function"
+      },
+      "PolynomialOrder": {
+        "kind": "type"
+      },
+      "PolynomialScalar": {
+        "kind": "type"
       },
       "PolynomialSizeError": {
         "kind": "function"
@@ -5494,6 +5563,9 @@
         "kind": "type"
       },
       "UnitQuadResult": {
+        "kind": "type"
+      },
+      "VanderOptions": {
         "kind": "type"
       },
       "VarNormalization": {
@@ -6081,6 +6153,9 @@
       "continuedFraction": {
         "kind": "function"
       },
+      "conv": {
+        "kind": "function"
+      },
       "conv2": {
         "kind": "function"
       },
@@ -6448,6 +6523,9 @@
         "kind": "function"
       },
       "decimate": {
+        "kind": "function"
+      },
+      "deconv": {
         "kind": "function"
       },
       "deconvolve": {
@@ -8523,13 +8601,34 @@
       "polarDecomposition": {
         "kind": "function"
       },
+      "poly": {
+        "kind": "function"
+      },
+      "poly1d": {
+        "kind": "function"
+      },
       "polyFit": {
         "kind": "function"
       },
       "polyadd": {
         "kind": "function"
       },
+      "polycompanion": {
+        "kind": "function"
+      },
       "polyder": {
+        "kind": "function"
+      },
+      "polydiv": {
+        "kind": "function"
+      },
+      "polyeig": {
+        "kind": "function"
+      },
+      "polyfit": {
+        "kind": "function"
+      },
+      "polyfromroots": {
         "kind": "function"
       },
       "polygamma": {
@@ -8547,10 +8646,25 @@
       "polygonPerimeter": {
         "kind": "function"
       },
+      "polygrid2d": {
+        "kind": "function"
+      },
+      "polygrid3d": {
+        "kind": "function"
+      },
+      "polyint": {
+        "kind": "function"
+      },
+      "polyline": {
+        "kind": "function"
+      },
       "polylog": {
         "kind": "function"
       },
       "polymul": {
+        "kind": "function"
+      },
+      "polymulx": {
         "kind": "function"
       },
       "polynomialGCD": {
@@ -8568,7 +8682,43 @@
       "polynomialRoot": {
         "kind": "function"
       },
+      "polypow": {
+        "kind": "function"
+      },
+      "polyroots": {
+        "kind": "function"
+      },
+      "polysub": {
+        "kind": "function"
+      },
+      "polytrim": {
+        "kind": "function"
+      },
       "polyval": {
+        "kind": "function"
+      },
+      "polyval2d": {
+        "kind": "function"
+      },
+      "polyval3d": {
+        "kind": "function"
+      },
+      "polyvalfromroots": {
+        "kind": "function"
+      },
+      "polyvalm": {
+        "kind": "function"
+      },
+      "polyvalnd": {
+        "kind": "function"
+      },
+      "polyvander": {
+        "kind": "function"
+      },
+      "polyvander2d": {
+        "kind": "function"
+      },
+      "polyvander3d": {
         "kind": "function"
       },
       "pow": {
@@ -8833,6 +8983,9 @@
         "kind": "function"
       },
       "root": {
+        "kind": "function"
+      },
+      "roots": {
         "kind": "function"
       },
       "rootsChebyshevT": {

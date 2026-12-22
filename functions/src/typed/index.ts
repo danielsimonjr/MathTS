@@ -166,6 +166,56 @@ export {
   isolateRealRoots,
   realRoots,
 } from './polynomial/real-roots.js';
+export {
+  polysub,
+  polydiv,
+  polypow,
+  polymulx,
+  polytrim,
+  polyline,
+  polyint,
+  polycompanion,
+  conv,
+  deconv,
+  type PolyDivResult,
+  type PolyDivOptions,
+  type PolyIntOptions,
+  type ConvShape,
+  type DeconvMethod,
+  type DeconvOptions,
+  type DeconvResult,
+} from './polynomial/power-series.js';
+export {
+  polyroots,
+  roots,
+  polyfromroots,
+  poly,
+  polyeig,
+  type PolyEigResult,
+} from './polynomial/roots.js';
+export {
+  polyvalm,
+  polyvalnd,
+  polyval2d,
+  polyval3d,
+  polygrid2d,
+  polygrid3d,
+  polyvalfromroots,
+  polyvander,
+  polyvander2d,
+  polyvander3d,
+  type PolyValmOptions,
+  type NestedNumberArray,
+  type CoordInput,
+} from './polynomial/evaluation.js';
+export {
+  polyfit,
+  type PolyFitOptions,
+  type PolyFitStructure,
+  type PolyFitResult,
+} from './polynomial/polyfit.js';
+export { Poly1d, poly1d, type Poly1dOperand, type Poly1dDivResult } from './polynomial/poly1d.js';
+export type { PolynomialOrder, PolynomialScalar } from './polynomial/helpers.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';

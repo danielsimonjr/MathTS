@@ -156,6 +156,7 @@ export {
   generalizedEig,
   qz,
 } from './linalg-extra.js';
+export type { VanderOptions } from './linalg-extra.js';
 
 export { orth } from './linalg-svd-extra.js';
 

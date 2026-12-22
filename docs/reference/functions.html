@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1440** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1468** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -2131,25 +2131,25 @@
 
       ### Structured matrix constructors
 
-      | Function                                 | Description                                                                                                                                                             |
-      | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-      | `tril(A[, k])`                           | Lower-triangular part of `A`, zeroing entries above the `k`-th diagonal (default `k = 0`)                                                                               |
-      | `triu(A[, k])`                           | Upper-triangular part of `A`, zeroing entries below the `k`-th diagonal (default `k = 0`)                                                                               |
-      | `vander(x[, n][, increasing])`           | Vandermonde matrix of `x`; column `j` is `xᵢ^(N-1-j)` (numpy `np.vander` convention, `N` defaults to `x.length`), or `xᵢ^j` when `increasing` is true                   |
-      | `toeplitz(c[, r])`                       | Toeplitz matrix with first column `c` and first row `r` (defaults to `c`); constant along each diagonal                                                                 |
-      | `circulant(c)`                           | Circulant matrix; each row is the previous one rotated right by one (connects to the FFT)                                                                               |
-      | `companion(coeffs)`                      | Companion matrix of the polynomial `[a₀, …, aₙ]` (highest degree first, numpy `np.companion` convention); its eigenvalues are the polynomial's roots                    |
-      | `laplacianMatrix(adjacency[, opts])`     | Graph Laplacian of an adjacency matrix; combinatorial `L = D − A` by default, or the symmetric normalized `L_sym = I − D^(−1/2) A D^(−1/2)` with `{ normalized: true }` |
-      | `hilbertMatrix(n)` `invHilbertMatrix(n)` | Hilbert matrix `1/(i+j+1)` and its inverse from the exact integer closed form                                                                                           |
-      | `hadamardMatrix(n)`                      | Sylvester Hadamard matrix of ±1 entries; `n` must be a power of 2 (`H·Hᵀ = n·I`), else `RangeError`                                                                     |
-      | `pascalMatrix(n[, kind])`                | Pascal matrix, `kind` `'symmetric'` (default), `'lower'` or `'upper'`; determinant 1                                                                                    |
-      | `dftMatrix(n[, { scale }])`              | DFT matrix `F_jk = exp(−2πi·jk/n)` as `Complex[][]`, `scale` `'none'` (default), `'sqrtn'` (unitary) or `'n'`                                                           |
-      | `hankelMatrix(c[, r])`                   | Hankel matrix with first column `c` and optional last row `r` (`r[0]` ignored; default zeros)                                                                           |
-      | `blockDiag(...blocks)`                   | Block-diagonal matrix from possibly rectangular blocks                                                                                                                  |
-      | `khatriRao(A, B)`                        | Column-wise Kronecker (Khatri–Rao) product; both inputs need the same column count                                                                                      |
-      | `fiedlerMatrix(a)`                       | Fiedler matrix `F_ij = \|a_i − a_j\|`                                                                                                                                   |
-      | `leslieMatrix(f, s)`                     | Leslie population matrix: fecundities `f` in the first row, survival rates `s` on the subdiagonal (`s.length = f.length − 1`)                                           |
-      | `helmertMatrix(n[, full])`               | Helmert matrix: the `(n−1) × n` orthonormal contrast rows, or the full `n × n` orthogonal matrix (first row `1/√n`) when `full` is true                                 |
+      | Function                                            | Description                                                                                                                                                                                    |
+      | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | `tril(A[, k])`                                      | Lower-triangular part of `A`, zeroing entries above the `k`-th diagonal (default `k = 0`)                                                                                                      |
+      | `triu(A[, k])`                                      | Upper-triangular part of `A`, zeroing entries below the `k`-th diagonal (default `k = 0`)                                                                                                      |
+      | `vander(x[, n \| { N, increasing }][, increasing])` | Vandermonde matrix of `x`; column `j` is `xᵢ^(N-1-j)` (numpy `np.vander` convention, `N` defaults to `x.length`), or `xᵢ^j` when `increasing` is true; validates `N` as a non-negative integer |
+      | `toeplitz(c[, r])`                                  | Toeplitz matrix with first column `c` and first row `r` (defaults to `c`); constant along each diagonal                                                                                        |
+      | `circulant(c)`                                      | Circulant matrix; each row is the previous one rotated right by one (connects to the FFT)                                                                                                      |
+      | `companion(coeffs)`                                 | Companion matrix of the polynomial `[a₀, …, aₙ]` (highest degree first, numpy `np.companion` convention); its eigenvalues are the polynomial's roots                                           |
+      | `laplacianMatrix(adjacency[, opts])`                | Graph Laplacian of an adjacency matrix; combinatorial `L = D − A` by default, or the symmetric normalized `L_sym = I − D^(−1/2) A D^(−1/2)` with `{ normalized: true }`                        |
+      | `hilbertMatrix(n)` `invHilbertMatrix(n)`            | Hilbert matrix `1/(i+j+1)` and its inverse from the exact integer closed form                                                                                                                  |
+      | `hadamardMatrix(n)`                                 | Sylvester Hadamard matrix of ±1 entries; `n` must be a power of 2 (`H·Hᵀ = n·I`), else `RangeError`                                                                                            |
+      | `pascalMatrix(n[, kind])`                           | Pascal matrix, `kind` `'symmetric'` (default), `'lower'` or `'upper'`; determinant 1                                                                                                           |
+      | `dftMatrix(n[, { scale }])`                         | DFT matrix `F_jk = exp(−2πi·jk/n)` as `Complex[][]`, `scale` `'none'` (default), `'sqrtn'` (unitary) or `'n'`                                                                                  |
+      | `hankelMatrix(c[, r])`                              | Hankel matrix with first column `c` and optional last row `r` (`r[0]` ignored; default zeros)                                                                                                  |
+      | `blockDiag(...blocks)`                              | Block-diagonal matrix from possibly rectangular blocks                                                                                                                                         |
+      | `khatriRao(A, B)`                                   | Column-wise Kronecker (Khatri–Rao) product; both inputs need the same column count                                                                                                             |
+      | `fiedlerMatrix(a)`                                  | Fiedler matrix `F_ij = \|a_i − a_j\|`                                                                                                                                                          |
+      | `leslieMatrix(f, s)`                                | Leslie population matrix: fecundities `f` in the first row, survival rates `s` on the subdiagonal (`s.length = f.length − 1`)                                                                  |
+      | `helmertMatrix(n[, full])`                          | Helmert matrix: the `(n−1) × n` orthonormal contrast rows, or the full `n × n` orthogonal matrix (first row `1/√n`) when `full` is true                                                        |
 
       ### Decompositions & matrix functions (gap analysis)
 
@@ -2344,6 +2344,34 @@
       | `descartesSignChanges(coeffs)`                    | Sign changes of the coefficient sequence: an upper bound on the number of positive real roots                                                                                                       | number[] | —     |
       | `isolateRealRoots(coeffs[, { bound, minWidth }])` | Disjoint intervals `[lo, hi]` that each contain exactly one real root (Cauchy bound plus bisection by Sturm counts)                                                                                 | number[] | —     |
       | `realRoots(coeffs[, tol])`                        | All real roots, ascending: isolate with Sturm counts, then refine each interval (default `tol` 1e-10); repeated roots are reduced to the squarefree part first; zero polynomial throws `RangeError` | number[] | —     |
+
+      ### Polynomial roots, power-basis series, and multivariate evaluation
+
+      Power-basis series functions (`polyroots`, `polyfromroots`, `polysub`, `polydiv`, `polypow`, `polymulx`, `polytrim`, `polyline`, `polyint`, `polycompanion`, `polyval2d`, `polyval3d`, `polyvalnd`, `polygrid2d`, `polygrid3d`, `polyvalfromroots`, `polyvander`, `polyvander2d`, `polyvander3d`, `polyfit`) follow **ascending** power order (`c[0] + c[1]*x + ... + c[n]*x^n`, matching `numpy.polynomial.polynomial` and MathTS `polyval`/`polyadd`/`polymul`/`polyder`). Legacy NumPy/MATLAB helpers (`roots`, `poly`, `polyvalm`, `poly1d`, `Poly1d`, `deconv`) use **descending** power order (`p[0]*x^n + ... + p[n]`). `polyeig` takes matrices in ascending powers of `λ`.
+
+      | Function                                                                    | Description                                                                                                                                                      |
+      | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | `polyroots(c)`                                                              | All real and complex roots of any degree (ascending coefficients; balanced companion `eigvals` + complex Newton polish, Aberth-Ehrlich for complex coefficients) |
+      | `roots(p)`                                                                  | All real and complex roots of any degree (descending coefficients, NumPy/MATLAB convention)                                                                      |
+      | `polyfromroots(r)`                                                          | Monic polynomial from roots (ascending; real `number[]` when conjugate-closed, `Complex[]` otherwise)                                                            |
+      | `poly(rOrA)`                                                                | Monic polynomial from roots or characteristic polynomial `det(xI - A)` of a square matrix (descending)                                                           |
+      | `polyeig(A0, A1, ..., Ap)`                                                  | Polynomial eigenvalue problem `(A_0 + λ A_1 + ... + λ^p A_p) x = 0` returning `{ values, vectors, conditionNumbers }`, including singular pencils                |
+      | `polysub(a, b)`                                                             | Polynomial subtraction (ascending)                                                                                                                               |
+      | `polydiv(c1, c2[, { order }])`                                              | Polynomial long division returning `{ quotient, remainder }` (ascending default, or `{ order: 'descending' }`)                                                   |
+      | `polypow(c, pow[, maxpower])`                                               | Raise polynomial to non-negative integer power via binary exponentiation (ascending)                                                                             |
+      | `polymulx(c)`                                                               | Multiply polynomial by `x` (ascending)                                                                                                                           |
+      | `polytrim(c[, tol])`                                                        | Strip trailing coefficients with `\|c[i]\| <= tol` (ascending)                                                                                                   |
+      | `polyline(off, scl)`                                                        | Linear polynomial `off + scl * x` (`[off]` if `scl === 0`, else `[off, scl]`)                                                                                    |
+      | `polyint(c[, m, k, lbnd, scl, axis])`                                       | Polynomial integration with constants `k`, lower bound `lbnd`, scaling `scl`, 2-D `axis`, and options object `{ m?, k?, lbnd?, scl?, axis?, order? }`            |
+      | `polycompanion(c)`                                                          | Last-column Frobenius companion matrix (ascending, `numpy.polynomial.polynomial.polycompanion`)                                                                  |
+      | `polyvalm(p, A[, { order }])`                                               | Matrix polynomial evaluation `p(A)` via Horner's method (descending default, MATLAB `polyvalm`)                                                                  |
+      | `polyval2d(x, y, c)` `polyval3d(x, y, z, c)` `polyvalnd(pts, c)`            | Evaluate 2-D / 3-D / N-D power-basis polynomials at paired points (ascending)                                                                                    |
+      | `polygrid2d(x, y, c)` `polygrid3d(x, y, z, c)`                              | Evaluate 2-D / 3-D power-basis polynomials on Cartesian grids (ascending)                                                                                        |
+      | `polyvalfromroots(x, r[, tensor])`                                          | Evaluate monic polynomial `prod_k (x - r_k)` directly from roots                                                                                                 |
+      | `polyvander(x, deg)` `polyvander2d(x, y, deg)` `polyvander3d(x, y, z, deg)` | Ascending power-basis 1-D / 2-D / 3-D pseudo-Vandermonde matrices                                                                                                |
+      | `polyfit(x, y, deg[, options])`                                             | Column-scaled SVD polynomial least-squares fit with `w`, `rcond`, `full`, `cov` (`true \| 'unscaled'`), `order`, and MATLAB `normalize` (`mu`, `S`)              |
+      | `poly1d(c[, r, variable])` `Poly1d`                                         | Immutable 1-D descending polynomial class and factory (`.eval`, `.add`, `.sub`, `.mul`, `.div`, `.pow`, `.neg`, `.deriv`, `.integ`, `.roots`)                    |
+      | `conv(u, v[, shape])` `deconv(u, v[, options])`                             | MATLAB 1-D convolution (`'full' \| 'same' \| 'valid'`) and deconvolution (`'long-division'` or R2023b `'least-squares'` with `shape` and `regularizationFactor`) |
 
       ### Details
 
@@ -3917,7 +3945,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1440 exports).
+      > `@danielsimonjr/mathts-functions` (1468 exports).
 
       ### Functions by category
 
@@ -4566,13 +4594,15 @@
       `subset` (factories)
       `zeros` (factories)
 
-      **Algebra** (50):
+      **Algebra** (77):
       `apart` (typed)
       `cancel` (typed)
       `coefficientList` (typed)
       `collect` (typed)
       `combine` (typed)
       `complexExpand` (typed)
+      `conv` (typed)
+      `deconv` (typed)
       `degree` (typed)
       `derivative` (factories)
       `descartesSignChanges` (typed)
@@ -4588,21 +4618,46 @@
       `isolateRealRoots` (typed)
       `leafCount` (factories)
       `normalForm` (typed)
+      `poly` (typed)
+      `poly1d` (typed)
       `polyadd` (typed)
+      `polycompanion` (typed)
       `polyder` (typed)
+      `polydiv` (typed)
+      `polyeig` (typed)
+      `polyfit` (typed)
+      `polyfromroots` (typed)
+      `polygrid2d` (typed)
+      `polygrid3d` (typed)
+      `polyint` (typed)
+      `polyline` (typed)
       `polymul` (typed)
+      `polymulx` (typed)
       `polynomialGCD` (typed)
       `polynomialLCM` (typed)
       `polynomialQuotient` (typed)
       `polynomialRemainder` (typed)
       `polynomialRoot` (factories)
+      `polypow` (typed)
+      `polyroots` (typed)
+      `polysub` (typed)
+      `polytrim` (typed)
       `polyval` (typed)
+      `polyval2d` (typed)
+      `polyval3d` (typed)
+      `polyvalfromroots` (typed)
+      `polyvalm` (typed)
+      `polyvalnd` (typed)
+      `polyvander` (typed)
+      `polyvander2d` (typed)
+      `polyvander3d` (typed)
       `powerExpand` (typed)
       `rationalize` (factories)
       `realRoots` (typed)
       `reduce` (typed)
       `resolve` (factories)
       `resultant` (typed)
+      `roots` (typed)
       `simplify` (factories)
       `simplifyConstant` (factories)
       `simplifyCore` (factories)
@@ -5388,7 +5443,7 @@
       `weakMixingAngle`
       `wienDisplacement`
 
-      ### Classes & types (16)
+      ### Classes & types (17)
 
       `ArgumentsError`
       `Chain`
@@ -5403,6 +5458,7 @@
       `MultivariateNormalQMC`
       `Parser`
       `PoissonDisk`
+      `Poly1d`
       `QMCEngine`
       `Sobol`
       `Spa`

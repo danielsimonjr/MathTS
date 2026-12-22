@@ -414,7 +414,7 @@ const DOMAIN_SUPPLEMENT = {
     'tanh',
   ],
   'Combinatorics & Number Theory': ['gcd'],
-  Algebra: ['expand', 'factor', 'reduce', 'simplify', 'variables'],
+  Algebra: ['expand', 'factor', 'poly1d', 'reduce', 'simplify', 'variables'],
   'Complex Number Utilities': ['conj', 're'],
 };
 

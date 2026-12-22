@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1440 exports).
+> `@danielsimonjr/mathts-functions` (1468 exports).
 
 ### Functions by category
 
@@ -1300,13 +1300,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `subset` (factories)
 `zeros` (factories)
 
-**Algebra** (50):
+**Algebra** (77):
 `apart` (typed)
 `cancel` (typed)
 `coefficientList` (typed)
 `collect` (typed)
 `combine` (typed)
 `complexExpand` (typed)
+`conv` (typed)
+`deconv` (typed)
 `degree` (typed)
 `derivative` (factories)
 `descartesSignChanges` (typed)
@@ -1322,21 +1324,46 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isolateRealRoots` (typed)
 `leafCount` (factories)
 `normalForm` (typed)
+`poly` (typed)
+`poly1d` (typed)
 `polyadd` (typed)
+`polycompanion` (typed)
 `polyder` (typed)
+`polydiv` (typed)
+`polyeig` (typed)
+`polyfit` (typed)
+`polyfromroots` (typed)
+`polygrid2d` (typed)
+`polygrid3d` (typed)
+`polyint` (typed)
+`polyline` (typed)
 `polymul` (typed)
+`polymulx` (typed)
 `polynomialGCD` (typed)
 `polynomialLCM` (typed)
 `polynomialQuotient` (typed)
 `polynomialRemainder` (typed)
 `polynomialRoot` (factories)
+`polypow` (typed)
+`polyroots` (typed)
+`polysub` (typed)
+`polytrim` (typed)
 `polyval` (typed)
+`polyval2d` (typed)
+`polyval3d` (typed)
+`polyvalfromroots` (typed)
+`polyvalm` (typed)
+`polyvalnd` (typed)
+`polyvander` (typed)
+`polyvander2d` (typed)
+`polyvander3d` (typed)
 `powerExpand` (typed)
 `rationalize` (factories)
 `realRoots` (typed)
 `reduce` (typed)
 `resolve` (factories)
 `resultant` (typed)
+`roots` (typed)
 `simplify` (factories)
 `simplifyConstant` (factories)
 `simplifyCore` (factories)
@@ -2122,7 +2149,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (16)
+### Classes & types (17)
 
 `ArgumentsError`
 `Chain`
@@ -2137,6 +2164,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `MultivariateNormalQMC`
 `Parser`
 `PoissonDisk`
+`Poly1d`
 `QMCEngine`
 `Sobol`
 `Spa`
