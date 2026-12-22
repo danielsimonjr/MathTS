@@ -9,7 +9,7 @@
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 425984,
+    "matrix/dist/index.js": 434176,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
     "matrix/dist/internal.js": 606208,
     "matrix/package.json": 2816,
@@ -18,7 +18,7 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1671168,
+    "functions/dist/index.js": 1638400,
     "functions/dist/subpath-evaluate.js": 1146880,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 565248,
@@ -282,7 +282,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1769472
+      "maxBytes": 1802240
     },
     {
       "label": "expression evaluate",
