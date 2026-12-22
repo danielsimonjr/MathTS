@@ -61,7 +61,7 @@ import {
   type DtypeConstructor,
   type FloatInfo,
   type TensorDtype,
-} from '@danielsimonjr/mathts-tensor';
+} from '../src/index';
 
 interface OracleFixture {
   readonly numpy: string;
