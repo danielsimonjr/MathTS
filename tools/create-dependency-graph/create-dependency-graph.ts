@@ -36,7 +36,7 @@ import {
   writeFileSync,
   type Dirent,
 } from 'fs';
-import { dump as yamlDump } from 'js-yaml';
+import { stringify as yamlStringify } from 'yaml';
 import { basename, dirname, join, relative } from 'path';
 
 /**
@@ -4919,13 +4919,13 @@ async function main(): Promise<void> {
   console.log('Written: docs/Architecture/dependency-graph.json');
 
   // Write YAML output (more compact, ~40% smaller than JSON)
-  const yamlOutput = yamlDump(json, {
+  const yamlOutput = yamlStringify(json, {
     indent: 2,
     lineWidth: 120,
-    noRefs: true,
-    sortKeys: false,
-    quoteStyle: 'double',
-    forceQuotes: false,
+    aliasDuplicateObjects: false,
+    sortMapEntries: false,
+    singleQuote: false,
+    defaultStringType: 'PLAIN',
   });
   writeFileSync(join(OUTPUT_DIR, 'dependency-graph.yaml'), yamlOutput);
   console.log('Written: docs/Architecture/dependency-graph.yaml');
