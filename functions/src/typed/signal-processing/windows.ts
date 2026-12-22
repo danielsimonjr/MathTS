@@ -7,20 +7,33 @@ type i32 = number;
 // Window Functions
 // =============================================================================
 
+/** Options for {@link windowFunction}. */
+export interface WindowFunctionOptions {
+  /** Use the DFT-periodic window (period `n`) instead of symmetric (period `n - 1`). Default `false`. */
+  periodic?: boolean;
+  /** Symmetric window flag (inverse of `periodic`). Default `true`. */
+  sym?: boolean;
+}
+
 /**
  * Generate a window function of given type and length.
  *
- * Accepts `(length, type)` or SciPy-style `(type, length)`.
+ * Accepts `(length, type, opts?)` or SciPy-style `(type, length, opts?)`.
  *
- * Coefficients are the **symmetric** window (`scipy.signal.windows.*` with `sym=True`,
- * and `scipy.signal.get_window(type, n)`): the cosine period is `n - 1`, so the first
- * and last taps match. The periodic form (`sym=False`, period `n`) is not this function.
+ * Coefficients default to the **symmetric** window (`sym = true`, period `n - 1`), so the first
+ * and last taps match. Pass `{ periodic: true }` or `{ sym: false }` for the DFT-periodic form
+ * (period `n`).
  *
- * @param n - Window length
- * @param type - Window type: 'hamming' | 'hann' | 'blackman' | 'rectangular' | 'bartlett'
+ * @param n - Window length (or window type string in SciPy argument order)
+ * @param type - Window type: `'hamming' | 'hann' | 'blackman' | 'rectangular' | 'bartlett'` (or length when `n` is a string)
+ * @param opts - Optional `{ periodic?, sym? }` window symmetry configuration
  * @returns Window coefficients
  */
-export function windowFunction(n: i32 | string, type?: string | i32): number[] {
+export function windowFunction(
+  n: i32 | string,
+  type?: string | i32,
+  opts?: WindowFunctionOptions
+): number[] {
   let length: i32;
   let winType: string;
   if (typeof n === 'string') {
@@ -38,5 +51,22 @@ export function windowFunction(n: i32 | string, type?: string | i32): number[] {
     }
     winType = type;
   }
-  return windowFunctionCore(length, winType);
+  let periodic = false;
+  if (opts !== undefined) {
+    if (typeof opts !== 'object' || opts === null || Array.isArray(opts)) {
+      throw new TypeError('windowFunction: options must be a plain object');
+    }
+    if (opts.periodic !== undefined) {
+      if (typeof opts.periodic !== 'boolean') {
+        throw new TypeError('windowFunction: opts.periodic must be a boolean');
+      }
+      periodic = opts.periodic;
+    } else if (opts.sym !== undefined) {
+      if (typeof opts.sym !== 'boolean') {
+        throw new TypeError('windowFunction: opts.sym must be a boolean');
+      }
+      periodic = !opts.sym;
+    }
+  }
+  return windowFunctionCore(length, winType, periodic);
 }

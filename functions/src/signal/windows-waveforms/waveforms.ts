@@ -16,18 +16,36 @@ type Vec = readonly number[] | Float64Array;
 const TWO_PI = 2 * Math.PI;
 
 /** Frequency sweep method for {@link chirp}. */
-export type ChirpMethod = 'linear' | 'quadratic' | 'logarithmic' | 'hyperbolic';
+export type ChirpMethod =
+  'linear' | 'quadratic' | 'logarithmic' | 'hyperbolic' | 'lin' | 'quad' | 'log' | 'hyp';
 
 /** Options for {@link chirp}. */
 export interface ChirpOptions {
   /** Sweep law (default `'linear'`). */
   method?: ChirpMethod;
-  /** Phase offset in radians (default 0). */
+  /** Phase offset in radians by default, or degrees when `phiUnits: 'deg'` (default `0`). */
   phi?: number;
+  /** Units for `phi`: `'rad'` (default, backward-compatible) or `'deg'` (SciPy/MATLAB convention). */
+  phiUnits?: 'rad' | 'deg';
+  /**
+   * Quadratic sweep vertex placement (SciPy `vertex_zero`, default `true`).
+   * `true` places the parabola vertex at `t = 0`; `false` places it at `t = t1`.
+   */
+  vertexZero?: boolean;
+  /**
+   * MATLAB quadratic chirp shape (`'convex'` or `'concave'`).
+   * Overrides `vertexZero` when specified: for `f0 <= f1`, `'convex'` puts the vertex at `t = 0`
+   * and `'concave'` at `t = t1`; for `f0 > f1`, the mapping reverses.
+   */
+  shape?: 'convex' | 'concave';
 }
 
 /**
- * Cosine chirp sweeping from f0 at t = 0 to f1 at t = t1 (frequencies in Hz).
+ * Cosine chirp sweeping from `f0` at `t = 0` to `f1` at `t = t1` (frequencies in Hz).
+ *
+ * Supports linear, quadratic (both `vertexZero` and MATLAB `'convex'`/`'concave'` shapes),
+ * logarithmic, and hyperbolic sweeps, plus phase offset `phi` in radians (default) or degrees
+ * (`phiUnits: 'deg'`).
  *
  * @example
  * chirp([0], 1, 1, 10); // [1]
@@ -36,31 +54,62 @@ export const chirp = /* @__PURE__ */ signalVectorFunction(
   'chirp',
   ['any, number, number, number', 'any, number, number, number, Object | undefined'],
   (t: Vec, f0: number, t1: number, f1: number, opts?: ChirpOptions): number[] => {
-    if (!(t1 > 0)) throw new RangeError(`chirp: t1 must be > 0, got ${t1}`);
+    if (!Number.isFinite(f0) || !Number.isFinite(f1)) {
+      throw new RangeError('chirp: f0 and f1 must be finite numbers');
+    }
+    if (!Number.isFinite(t1) || !(t1 > 0)) {
+      throw new RangeError(`chirp: t1 must be finite and > 0, got ${t1}`);
+    }
     const method = opts?.method ?? 'linear';
-    const phi = opts?.phi ?? 0;
-    const cyclesAt = cyclePhase(method, f0, t1, f1);
+    const rawPhi = opts?.phi ?? 0;
+    if (typeof rawPhi !== 'number' || !Number.isFinite(rawPhi)) {
+      throw new RangeError(`chirp: phi must be a finite number, got ${String(rawPhi)}`);
+    }
+    const phiUnits = opts?.phiUnits ?? 'rad';
+    if (phiUnits !== 'rad' && phiUnits !== 'deg') {
+      throw new RangeError(`chirp: phiUnits must be 'rad' or 'deg', got ${String(phiUnits)}`);
+    }
+    const phi = phiUnits === 'deg' ? (rawPhi * Math.PI) / 180 : rawPhi;
+
+    let vertexZero = opts?.vertexZero ?? true;
+    if (opts?.shape !== undefined) {
+      if (opts.shape !== 'convex' && opts.shape !== 'concave') {
+        throw new RangeError(
+          `chirp: shape must be 'convex' or 'concave', got ${String(opts.shape)}`
+        );
+      }
+      vertexZero = f0 <= f1 ? opts.shape === 'convex' : opts.shape === 'concave';
+    }
+
+    const cyclesAt = cyclePhase(method, f0, t1, f1, vertexZero);
     return numberVector('chirp', t).map((x) => Math.cos(TWO_PI * cyclesAt(x) + phi));
   }
 );
 
-/** Integrated phase in cycles, f(t) being the instantaneous frequency. */
+/** Integrated phase in cycles, `f(t)` being the instantaneous frequency. */
 function cyclePhase(
   method: ChirpMethod,
   f0: number,
   t1: number,
-  f1: number
+  f1: number,
+  vertexZero: boolean
 ): (x: number) => number {
   switch (method) {
-    case 'linear': {
+    case 'linear':
+    case 'lin': {
       const k = (f1 - f0) / (2 * t1);
       return (x) => f0 * x + k * x * x;
     }
-    case 'quadratic': {
+    case 'quadratic':
+    case 'quad': {
       const beta = (f1 - f0) / (t1 * t1);
-      return (x) => f0 * x + (beta * x * x * x) / 3;
+      if (vertexZero) {
+        return (x) => f0 * x + (beta * x * x * x) / 3;
+      }
+      return (x) => f1 * x + (beta * (Math.pow(t1 - x, 3) - t1 * t1 * t1)) / 3;
     }
-    case 'logarithmic': {
+    case 'logarithmic':
+    case 'log': {
       if (f0 === 0 || f1 === 0 || Math.sign(f0) !== Math.sign(f1)) {
         throw new RangeError('chirp: logarithmic sweep needs non-zero f0, f1 of the same sign');
       }
@@ -68,13 +117,14 @@ function cyclePhase(
       const lnk = Math.log(f1 / f0);
       return (x) => (f0 * t1 * (Math.exp((x / t1) * lnk) - 1)) / lnk;
     }
-    case 'hyperbolic': {
-      if (f0 === f1) return (x) => f0 * x;
+    case 'hyperbolic':
+    case 'hyp': {
       if (f0 === 0 || f1 === 0) {
         throw new RangeError('chirp: hyperbolic sweep needs non-zero f0 and f1');
       }
-      const c = (f0 * f1 * t1) / (f0 - f1);
-      return (x) => c * Math.log(((f0 - f1) * x + f1 * t1) / (f1 * t1));
+      if (f0 === f1) return (x) => f0 * x;
+      const sing = (-f1 * t1) / (f0 - f1);
+      return (x) => -sing * f0 * Math.log(Math.abs(1 - x / sing));
     }
     default:
       throw new Error(`chirp: unknown method '${String(method)}'`);

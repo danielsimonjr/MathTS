@@ -60,9 +60,9 @@ export {
   periodogram,
 } from './signal-processing/spectral.js';
 export { lowpassFilter, highpassFilter, bandpassFilter } from './signal-processing/fir.js';
-export { resample } from './signal-processing/resample.js';
-export { medfilt } from './signal-processing/median.js';
-export { windowFunction } from './signal-processing/windows.js';
+export { resample, type ResampleOptions } from './signal-processing/resample.js';
+export { medfilt, type MedfiltOptions } from './signal-processing/median.js';
+export { windowFunction, type WindowFunctionOptions } from './signal-processing/windows.js';
 export {
   convolve,
   convolveAsync,
