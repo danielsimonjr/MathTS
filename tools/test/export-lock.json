@@ -5382,6 +5382,9 @@
       "BicgstablOptions": {
         "kind": "type"
       },
+      "BipartiteMatchingResult": {
+        "kind": "type"
+      },
       "BiquadCoefficients": {
         "kind": "type"
       },
@@ -5728,6 +5731,9 @@
         "kind": "type"
       },
       "FTestResult": {
+        "kind": "type"
+      },
+      "FamilyUndirectedOptions": {
         "kind": "type"
       },
       "Fft1DOptions": {
@@ -6213,6 +6219,15 @@
       "MeshCallbackReturn": {
         "kind": "type"
       },
+      "MeshConnectivityGraph": {
+        "kind": "function"
+      },
+      "MeshConnectivityGraphOptions": {
+        "kind": "type"
+      },
+      "MeshConnectivitySpec": {
+        "kind": "type"
+      },
       "MeshFunction": {
         "kind": "type"
       },
@@ -6231,6 +6246,9 @@
       "MinCutResult": {
         "kind": "type"
       },
+      "MinWeightFullBipartiteMatchingOptions": {
+        "kind": "type"
+      },
       "MinimizeOptions": {
         "kind": "type"
       },
@@ -6240,7 +6258,22 @@
       "MinimizeScalarResult": {
         "kind": "type"
       },
+      "MixedGraphQ": {
+        "kind": "function"
+      },
       "ModeCallable": {
+        "kind": "type"
+      },
+      "MoleculeAtomSpec": {
+        "kind": "type"
+      },
+      "MoleculeBondSpec": {
+        "kind": "type"
+      },
+      "MoleculeGraph": {
+        "kind": "function"
+      },
+      "MoleculeSpec": {
         "kind": "type"
       },
       "MonteCarloOptions": {
@@ -6248,6 +6281,15 @@
       },
       "MonteCarloResult": {
         "kind": "type"
+      },
+      "MorphologicalGraph": {
+        "kind": "function"
+      },
+      "MorphologicalGraphOptions": {
+        "kind": "type"
+      },
+      "MultigraphQ": {
+        "kind": "function"
       },
       "MultinomialQMC": {
         "kind": "function"
@@ -6288,7 +6330,25 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NearestNeighborGraph": {
+        "kind": "function"
+      },
+      "NearestNeighborGraphOptions": {
+        "kind": "type"
+      },
+      "NeighborhoodGraph": {
+        "kind": "function"
+      },
+      "NeighborhoodGraphOptions": {
+        "kind": "type"
+      },
       "NelderMeadOptions": {
+        "kind": "type"
+      },
+      "NestGraph": {
+        "kind": "function"
+      },
+      "NestGraphOptions": {
         "kind": "type"
       },
       "NestedConvertibleTensor": {
@@ -6363,6 +6423,39 @@
       "OrthOptions": {
         "kind": "type"
       },
+      "P3CsrMatrixInput": {
+        "kind": "type"
+      },
+      "P3EdgeAggregation": {
+        "kind": "type"
+      },
+      "P3EdgeInput": {
+        "kind": "type"
+      },
+      "P3EdgeLike": {
+        "kind": "type"
+      },
+      "P3Graph": {
+        "kind": "type"
+      },
+      "P3GraphEdge": {
+        "kind": "type"
+      },
+      "P3GraphInput": {
+        "kind": "type"
+      },
+      "P3GraphNode": {
+        "kind": "type"
+      },
+      "P3MatrixInput": {
+        "kind": "type"
+      },
+      "P3ToAdjacencyOptions": {
+        "kind": "type"
+      },
+      "P3VertexRef": {
+        "kind": "type"
+      },
       "PCAResult": {
         "kind": "type"
       },
@@ -6405,6 +6498,15 @@
       "ParserScopeInstance": {
         "kind": "type"
       },
+      "PathGraph": {
+        "kind": "function"
+      },
+      "PathGraphOptions": {
+        "kind": "type"
+      },
+      "PathGraphQ": {
+        "kind": "function"
+      },
       "PcgOptions": {
         "kind": "type"
       },
@@ -6417,11 +6519,20 @@
       "PermutationOptions": {
         "kind": "type"
       },
+      "PetersenGraph": {
+        "kind": "function"
+      },
       "PhysicsEvaluateOptions": {
         "kind": "type"
       },
       "PickRandomOptions": {
         "kind": "type"
+      },
+      "PlanarFaceList": {
+        "kind": "function"
+      },
+      "PlanarGraph": {
+        "kind": "function"
       },
       "PoissonDisk": {
         "kind": "function"
@@ -6594,6 +6705,18 @@
       "QuadResult": {
         "kind": "type"
       },
+      "RadialFamilyGraphOptions": {
+        "kind": "type"
+      },
+      "RadialityCentrality": {
+        "kind": "function"
+      },
+      "RadialityCentralityOptions": {
+        "kind": "type"
+      },
+      "RadialityMode": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -6621,8 +6744,17 @@
       "RegularizedRegressionResult": {
         "kind": "type"
       },
+      "RelationGraph": {
+        "kind": "function"
+      },
+      "RelationGraphOptions": {
+        "kind": "type"
+      },
       "RemezType": {
         "kind": "type"
+      },
+      "ReverseGraph": {
+        "kind": "function"
       },
       "RidgeOptions": {
         "kind": "type"
@@ -6719,6 +6851,24 @@
       },
       "ShapiroWilkResult": {
         "kind": "type"
+      },
+      "ShortestPathFunction": {
+        "kind": "function"
+      },
+      "ShortestPathFunctionOptions": {
+        "kind": "type"
+      },
+      "ShortestPathLookup": {
+        "kind": "type"
+      },
+      "SimpleGraph": {
+        "kind": "function"
+      },
+      "SimpleGraphP3Options": {
+        "kind": "type"
+      },
+      "SimpleGraphQ": {
+        "kind": "function"
       },
       "SimplifyOptions": {
         "kind": "type"
@@ -6840,7 +6990,16 @@
       "SqrtCallable": {
         "kind": "type"
       },
+      "StarGraph": {
+        "kind": "function"
+      },
       "StateSpace": {
+        "kind": "type"
+      },
+      "StatusCentrality": {
+        "kind": "function"
+      },
+      "StatusCentralityOptions": {
         "kind": "type"
       },
       "StdCallable": {
@@ -6894,6 +7053,12 @@
       "TTestResult": {
         "kind": "type"
       },
+      "TaggedNestGraph": {
+        "kind": "function"
+      },
+      "TaggedNestTarget": {
+        "kind": "type"
+      },
       "TanCallable": {
         "kind": "type"
       },
@@ -6903,13 +7068,43 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "TorusGraph": {
+        "kind": "function"
+      },
       "TransferFunction": {
         "kind": "type"
+      },
+      "TransitiveClosureGraph": {
+        "kind": "function"
+      },
+      "TransitiveClosureOptions": {
+        "kind": "type"
+      },
+      "TransitiveReductionGraph": {
+        "kind": "function"
+      },
+      "TreeGraph": {
+        "kind": "function"
+      },
+      "TreeGraphQ": {
+        "kind": "function"
       },
       "TrigMatrix": {
         "kind": "type"
       },
       "TukeyComparison": {
+        "kind": "type"
+      },
+      "TuranGraph": {
+        "kind": "function"
+      },
+      "TuttePolynomial": {
+        "kind": "function"
+      },
+      "TuttePolynomialResult": {
+        "kind": "type"
+      },
+      "TuttePolynomialTerm": {
         "kind": "type"
       },
       "UncertaintyExpression": {
@@ -6920,6 +7115,24 @@
       },
       "UncertaintyPropagationResult": {
         "kind": "type"
+      },
+      "UndirectedEdge": {
+        "kind": "function"
+      },
+      "UndirectedEdgeOptions": {
+        "kind": "type"
+      },
+      "UndirectedEdgeSpec": {
+        "kind": "type"
+      },
+      "UndirectedGraph": {
+        "kind": "function"
+      },
+      "UndirectedGraphOptions": {
+        "kind": "type"
+      },
+      "UndirectedGraphQ": {
+        "kind": "function"
       },
       "UnitDimensionOptions": {
         "kind": "type"
@@ -6948,6 +7161,123 @@
       "VectorField": {
         "kind": "type"
       },
+      "VertexAdd": {
+        "kind": "function"
+      },
+      "VertexAddSpec": {
+        "kind": "type"
+      },
+      "VertexCapacity": {
+        "kind": "function"
+      },
+      "VertexChromaticNumber": {
+        "kind": "function"
+      },
+      "VertexComponent": {
+        "kind": "function"
+      },
+      "VertexConnectivity": {
+        "kind": "function"
+      },
+      "VertexContract": {
+        "kind": "function"
+      },
+      "VertexContractOptions": {
+        "kind": "type"
+      },
+      "VertexCoordinates": {
+        "kind": "function"
+      },
+      "VertexCorrelationSimilarity": {
+        "kind": "function"
+      },
+      "VertexCosineSimilarity": {
+        "kind": "function"
+      },
+      "VertexCount": {
+        "kind": "function"
+      },
+      "VertexCoverQ": {
+        "kind": "function"
+      },
+      "VertexDelete": {
+        "kind": "function"
+      },
+      "VertexDiceSimilarity": {
+        "kind": "function"
+      },
+      "VertexEccentricity": {
+        "kind": "function"
+      },
+      "VertexInComponent": {
+        "kind": "function"
+      },
+      "VertexInComponentGraph": {
+        "kind": "function"
+      },
+      "VertexInDegree": {
+        "kind": "function"
+      },
+      "VertexIndex": {
+        "kind": "function"
+      },
+      "VertexJaccardSimilarity": {
+        "kind": "function"
+      },
+      "VertexLabels": {
+        "kind": "function"
+      },
+      "VertexList": {
+        "kind": "function"
+      },
+      "VertexNormals": {
+        "kind": "function"
+      },
+      "VertexOutComponent": {
+        "kind": "function"
+      },
+      "VertexOutComponentGraph": {
+        "kind": "function"
+      },
+      "VertexOutDegree": {
+        "kind": "function"
+      },
+      "VertexPropertyValues": {
+        "kind": "type"
+      },
+      "VertexQ": {
+        "kind": "function"
+      },
+      "VertexReplace": {
+        "kind": "function"
+      },
+      "VertexReplaceRules": {
+        "kind": "type"
+      },
+      "VertexShape": {
+        "kind": "function"
+      },
+      "VertexShapeFunction": {
+        "kind": "function"
+      },
+      "VertexShapeRenderer": {
+        "kind": "type"
+      },
+      "VertexSize": {
+        "kind": "function"
+      },
+      "VertexStyle": {
+        "kind": "function"
+      },
+      "VertexTransitiveGraphQ": {
+        "kind": "function"
+      },
+      "VertexWeight": {
+        "kind": "function"
+      },
+      "VertexWeightedGraphQ": {
+        "kind": "function"
+      },
       "VmdOptions": {
         "kind": "type"
       },
@@ -6959,6 +7289,30 @@
       },
       "WASM_INTERP_THRESHOLD": {
         "kind": "number"
+      },
+      "WeaklyConnectedGraphComponents": {
+        "kind": "function"
+      },
+      "WeaklyConnectedGraphQ": {
+        "kind": "function"
+      },
+      "WeightedAdjacencyGraph": {
+        "kind": "function"
+      },
+      "WeightedAdjacencyGraphOptions": {
+        "kind": "type"
+      },
+      "WeightedAdjacencyMatrix": {
+        "kind": "function"
+      },
+      "WeightedAdjacencyMatrixOptions": {
+        "kind": "type"
+      },
+      "WeightedGraphQ": {
+        "kind": "function"
+      },
+      "WheelGraph": {
+        "kind": "function"
       },
       "WilcoxonResult": {
         "kind": "type"
@@ -6976,6 +7330,12 @@
         "kind": "type"
       },
       "XwvdResult": {
+        "kind": "type"
+      },
+      "YenOptions": {
+        "kind": "type"
+      },
+      "YenResult": {
         "kind": "type"
       },
       "ZPKValue": {
@@ -9903,6 +10263,9 @@
       "minSelect": {
         "kind": "function"
       },
+      "min_weight_full_bipartite_matching": {
+        "kind": "function"
+      },
       "minimalPolynomial": {
         "kind": "function"
       },
@@ -10698,6 +11061,9 @@
       "realValuedNumberQ": {
         "kind": "function"
       },
+      "reconstruct_path": {
+        "kind": "function"
+      },
       "reduce": {
         "kind": "function"
       },
@@ -10741,6 +11107,9 @@
         "kind": "function"
       },
       "resultant": {
+        "kind": "function"
+      },
+      "reverse_cuthill_mckee": {
         "kind": "function"
       },
       "reviver": {
@@ -11313,6 +11682,9 @@
       "stronglyConnectedComponents": {
         "kind": "function"
       },
+      "structural_rank": {
+        "kind": "function"
+      },
       "struveH": {
         "kind": "function"
       },
@@ -11827,6 +12199,9 @@
         "kind": "function"
       },
       "xyz2sph": {
+        "kind": "function"
+      },
+      "yen": {
         "kind": "function"
       },
       "zTransform": {
