@@ -44,7 +44,7 @@ import {
   type ScalarPopulationEvalResult,
 } from '../../../functions/dist/scalar-batch-parallel.js';
 import pinnedFixture from './pinned-rows.json' with { type: 'json' };
-import { measurePair } from './lib.mjs';
+import { cosQuadNoisyDataset, measurePair } from './lib.mjs';
 
 const minReps = Number(process.env.SCALAR_BENCH_REPS ?? 5);
 if (!Number.isInteger(minReps) || minReps < 2) {
@@ -418,12 +418,59 @@ async function main(): Promise<void> {
     `\ncontrol (A/A, two distinct serial closures, n = 1e4): ratio ${controlRatio.toFixed(4)}`
   );
 
+  const cosQuad = cosQuadNoisyDataset({ rows: 100, seed: 0, noiseStd: 0.1 });
+  const x0Sym = b.symbol('x0');
+  const x3Sym = b.symbol('x3');
+  const cosQuadSeed = b.op('+', [
+    b.op('+', [b.op('*', [x0Sym, x0Sym]), b.op('*', [b.number(1), b.call('cos', x3Sym)])]),
+    b.number(-1),
+  ]);
+  const runCosQuad = async (constants: 'named' | 'all'): Promise<ScalarSearchResult> => {
+    const gen = searchScalars(
+      {
+        variables: cosQuad.variables,
+        columns: cosQuad.columns,
+        observed: cosQuad.observed,
+      },
+      {
+        grammar: cosQuad.grammar,
+        seeds: [cosQuadSeed],
+        rng: createSeededRng(7),
+        populationSize: 4,
+        tournamentSize: 2,
+        optimizeProbability: 1,
+        maxEvaluations: 4,
+        fit: { constants, restarts: 1, maxIterations: 12, maxEvaluations: 40 },
+      }
+    );
+    for (;;) {
+      const step = await gen.next();
+      if (step.done) return step.value;
+    }
+  };
+  const cosQuadNamed = await runCosQuad('named');
+  const cosQuadAll = await runCosQuad('all');
+  const cosQuadNamedMse =
+    Math.min(...cosQuadNamed.front.map((row) => row.loss)) / cosQuad.observed.length;
+  const cosQuadAllMse =
+    Math.min(...cosQuadAll.front.map((row) => row.loss)) / cosQuad.observed.length;
+  if (!(cosQuadAllMse < cosQuadNamedMse && cosQuadAllMse < 0.05)) {
+    throw new Error(
+      `scalar-search bench: cos_quad_noisy constants:'all' MSE (${cosQuadAllMse}) did not beat 'named' (${cosQuadNamedMse})`
+    );
+  }
+  console.log('\ncase 4  cos_quad_noisy (x0^2 + 2.5071*cos(x3) - 0.3691, n = 100, noise = 0.1)');
+  console.log(
+    `        named MSE ${cosQuadNamedMse.toFixed(6)}   all MSE ${cosQuadAllMse.toFixed(6)}`
+  );
+
   console.log(
     `\nSCALAR_SEARCH_BENCH_JSON ${JSON.stringify({
       engine: process.versions.bun ? 'bun' : 'node',
       case1Ms,
       case2Ms,
       case3,
+      case4: { cosQuadNamedMse, cosQuadAllMse },
       controlRatio,
     })}`
   );
