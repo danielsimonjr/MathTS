@@ -8,9 +8,9 @@
 
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { setDeterministic } from '@danielsimonjr/mathts-core';
-import { chebyshevT, legendreP } from '../../src/typed/special/orthogonal-polynomials.js';
-import { wasmLoader } from '../../src/wasm/WasmLoader.js';
-import { overrideWasmPolicy, wasmDispatchPolicy } from '../../src/wasm/policy.js';
+import { chebyshevT, legendreP } from '../../../src/typed/special/orthogonal-polynomials.js';
+import { wasmLoader } from '../../../src/wasm/WasmLoader.js';
+import { overrideWasmPolicy, wasmDispatchPolicy } from '../../../src/wasm/policy.js';
 
 function makeInputs(n: number): Float64Array {
   const xs = new Float64Array(n);
