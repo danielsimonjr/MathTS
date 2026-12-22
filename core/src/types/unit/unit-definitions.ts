@@ -142,6 +142,7 @@ export const DERIVED_UNITS: Record<string, UnitDef> = {
   shortton: tableUnit('shortton', dim({ mass: 1 })), // US short ton
   longton: tableUnit('longton', dim({ mass: 1 })), // UK long ton
   tonne: tableUnit('tonne', dim({ mass: 1 })), // metric ton
+  slug: tableUnit('slug', dim({ mass: 1 })), // USCS slug (lbf·s²/ft)
 
   // --- Time -----------------------------------------------------------------
   min: tableUnit('min', dim({ time: 1 })),

@@ -120,8 +120,12 @@ const TRIAL_PRIMES: readonly bigint[] = (() => {
 })();
 
 /**
- * The prime factorization of n >= 1 as a sorted list of [prime, exponent] pairs (empty for 1).
+ * The prime factorization of `n >= 1` as a sorted list of `[prime, exponent]` pairs (empty for 1).
  * Trial division by the primes below 1000, then Miller-Rabin and Pollard's rho.
+ *
+ * @param fn - Caller function name for error messages
+ * @param n - Positive integer to factorize
+ * @returns Sorted `[prime, exponent]` pairs
  * @throws RangeError when a composite factor resists {@link POLLARD_STEPS_MAX} rho steps
  */
 export function factorizeBigInt(fn: string, n: bigint): Array<[bigint, number]> {

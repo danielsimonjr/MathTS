@@ -878,6 +878,27 @@
       "reason": "#1690: Unrelated homonyms in distinct domains — matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
     },
     {
+      "names": ["polyline"],
+      "filesGlob": ["plot/src/render/svg.ts", "functions/src/typed/polynomial/power-series.ts"],
+      "reason": "#1614: Unrelated homonyms in distinct domains — plot/src/render/svg.ts renders an SVG <polyline> element, whereas functions/src/typed/polynomial/power-series.ts implements numpy.polynomial.polynomial.polyline(off, scl)."
+    },
+    {
+      "names": ["conv"],
+      "filesGlob": [
+        "functions/src/signal/correlation/conv.ts",
+        "functions/src/typed/polynomial/power-series.ts"
+      ],
+      "reason": "#1614: functions/src/signal/correlation/conv.ts holds an internal unexported signal-domain helper (owned by #1695), whereas functions/src/typed/polynomial/power-series.ts exports the public MATLAB-compatible conv(u, v, shape) with MATLAB u-sized 'same' (floor(len(v)/2) offset) and non-swapping 'valid' semantics."
+    },
+    {
+      "names": ["polyFit"],
+      "filesGlob": [
+        "statistics/src/statistical-models/poly-fit.ts",
+        "functions/src/typed/interpolation.ts"
+      ],
+      "reason": "#1614: functions/src/typed/interpolation.ts is a thin mathTyped dispatch wrapper (no independent implementation) that forwards 3-arg calls directly to statistics/src/statistical-models/poly-fit.ts (preserving its WASM fast path) and 4-arg options calls to functions/src/typed/polynomial/polyfit.ts."
+    },
+    {
       "names": ["fft2", "ifft2"],
       "filesGlob": [
         "functions/src/signal/fft-helpers.ts",
@@ -902,6 +923,21 @@
         "functions/src/typed/array-manipulation/broadcasting.ts"
       ],
       "reason": "#1611: core/src/collections/array.ts exports mathjs-internal broadcasting helpers on @danielsimonjr/mathts-core/internal (used by mathjs factory arithmetic; broadcastArrays(a) returns a unwrapped, no assertAllocSize guard, no 0-D scalar broadcast, no NumPy 0-vs-1 broadcast rule, no Matrix/TypedArray unwrapping). functions/src/typed/array-manipulation/broadcasting.ts exports the public NumPy 2.5.5-compliant broadcastTo and broadcastArrays on @danielsimonjr/mathts-functions. Guarded by functions/tests/typed/array-manipulation/array-manipulation-1611.test.ts."
+    },
+    {
+      "names": ["copysign", "ldexp", "signbit"],
+      "filesGlob": [
+        "arithmetic/src/ufuncs/float-bits.ts",
+        "core/src/numeric/number.ts",
+        "core/src/numeric/pow2-scale.ts",
+        "core/src/types/complex/elementary/helpers.ts"
+      ],
+      "reason": "#1605: arithmetic/src/ufuncs/float-bits.ts exports the polymorphic mathTyped public ufuncs (BigNumber, Fraction, bigint, Float64Array, Array, Matrix + broadcasting) while core keeps its low-level scalar number helpers for internal matrix scaling and complex elementary kernels."
+    },
+    {
+      "names": ["idivide"],
+      "filesGlob": ["arithmetic/src/ufuncs/division-rounding.ts", "tensor/src/dtype.ts"],
+      "reason": "#1605: arithmetic/src/ufuncs/division-rounding.ts exports the polymorphic mathTyped MATLAB idivide (fix/floor/ceil/round over scalars, BigNumber, Fraction, bigint, Arrays, Matrices), whereas tensor/src/dtype.ts defines dtype-typed integer division for Tensor instances."
     }
   ]
 }

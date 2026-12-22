@@ -21,7 +21,7 @@ import {
   normalizeOdeEvents,
   resolveTolerances,
   scanInterpolantEvents,
-  solveLinearSystem,
+  solveOdeLinearSystem,
   validateTEval,
   validateTspan,
   validateY0,
@@ -103,7 +103,7 @@ function solveMinNorm(A: readonly (readonly number[])[], b: readonly number[]): 
   const p = m > 0 ? A[0].length : 0;
   if (p === 0) return [];
   if (m === p) {
-    const direct = solveLinearSystem(A, b);
+    const direct = solveOdeLinearSystem(A, b);
     if (direct && direct.every(Number.isFinite)) return direct;
   }
   try {

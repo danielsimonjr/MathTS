@@ -17,7 +17,7 @@
  */
 
 import { buildHermiteSolution, IvpSolution, makeLobatto5Interpolant } from './dense-output.js';
-import { solveLinearSystem } from './specs.js';
+import { solveOdeLinearSystem } from './specs.js';
 import { solveIvp } from './solve-ivp.js';
 import type {
   BvalfitOptions,
@@ -1284,7 +1284,7 @@ export function bvalfit(
       }
     }
 
-    const dv = solveLinearSystem(
+    const dv = solveOdeLinearSystem(
       J,
       cur.residual.map((r) => -r)
     );

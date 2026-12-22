@@ -37,7 +37,7 @@ import {
   resolveTolerances,
   scanInterpolantEvents,
   selectInitialStep,
-  solveLinearSystem,
+  solveOdeLinearSystem,
   validateNoUnknownKeys,
   validateTEval,
   validateTspan,
@@ -401,7 +401,7 @@ export function runBdf(
   let yPrime0 = f0;
   if (config.massSpec && config.massSpec.singular !== 'yes') {
     const M0 = evaluateMassMatrix(config.massSpec, t0, y0);
-    const solved = solveLinearSystem(M0, f0);
+    const solved = solveOdeLinearSystem(M0, f0);
     if (solved && solved.every(Number.isFinite)) yPrime0 = solved;
   }
 
@@ -751,7 +751,7 @@ export function runRadau(
           return (RADAU_MU / h) * mij - J[i][j];
         })
       );
-      const errVec = solveLinearSystem(Merr, errRhs);
+      const errVec = solveOdeLinearSystem(Merr, errRhs);
       nlu++;
       const escale = yNew.map(
         (v, r) => config.atol[r] + Math.max(Math.abs(y[r]), Math.abs(v)) * config.rtol
@@ -857,7 +857,7 @@ function wrapExplicitMassMatrix(
   return (t: number, y: number[]): number[] => {
     const M = evaluateMassMatrix(massSpec, t, y);
     const rhs = f(t, y);
-    const res = solveLinearSystem(M, rhs);
+    const res = solveOdeLinearSystem(M, rhs);
     if (!res) {
       throw new RangeError(
         `solveIvp: mass matrix is singular at t=${t}; use an implicit solver (BDF, Radau, ode23t, or ode23tb)`

@@ -1,6 +1,7 @@
 /* eslint-disable no-loss-of-precision -- special-function math constants (Airy, etc.)
    are written at full precision and round to the nearest IEEE-754 double. */
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathTyped, Complex, type BigNumber, type Fraction } from '@danielsimonjr/mathts-core';
+import { ellipticECx, ellipticKCx } from '@danielsimonjr/mathts-core/special';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { kernelSource } from '../fast-paths/parallel-map.js';
 import type { registerWorkerKernels } from '../fast-paths/worker-kernels.js';
@@ -15,7 +16,7 @@ import {
 type f64 = number;
 
 // Complete elliptic integrals K(m) and E(m) — ellipticKScalar /
-// ellipticECompleteScalar — live in ../../wasm/special/elliptic.ts (shared with the
+// ellipticECompleteScalar — live in @danielsimonjr/mathts-core/special (shared with the
 // WASM-bridge JS fallbacks). The 2-arg Simpson form below is local to this module.
 
 /** Incomplete elliptic integral of the second kind E(phi, m) via Simpson's rule. */
@@ -40,26 +41,23 @@ function ellipticEScalar(phi: f64, m: f64): f64 {
 // =============================================================================
 
 /**
- * Complete elliptic integral of the first kind K(m).
+ * Complete elliptic integral of the first kind `K(m)`.
  *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; elliptic
- * kernels are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
+ * Supports all real `m < 1` (including `m < 0` via DLMF §19.7.3), complex `m`
+ * (via the complex AGM, branch cut along `(1, +inf)`), and `Float64Array`.
  *
- * Algorithm: AGM (arithmetic-geometric mean) — K = π / (2·agm(1, √(1−m))).
- * Converges quadratically; ~10 iterations for full f64 precision.
- *
- * Domain: m ∈ [0, 1).  K(1) = +∞.  m < 0 or m > 1 → NaN.
- *
- * Reference values (DLMF §19.6):
- *   K(0) = π/2 ≈ 1.5707963267948966
- *   K(0.5) ≈ 1.8540746773013719
- *   K(0.99) ≈ 3.6956373629898747
- *
- * @param m - Parameter (0 <= m < 1), or Float64Array of parameters
- * @returns K(m)
+ * @param m - Parameter (`m < 1` for real, arbitrary `Complex`, or `Float64Array`)
+ * @returns `K(m)`
  */
 export const ellipticK = mathTyped('ellipticK', {
   number: ellipticKScalar,
+  bigint: (m: bigint): f64 => ellipticKScalar(Number(m)),
+  Fraction: (m: Fraction): f64 => ellipticKScalar(m.valueOf()),
+  BigNumber: (m: BigNumber): f64 => ellipticKScalar(m.toNumber()),
+  Complex: (m: Complex): Complex => {
+    const r = ellipticKCx({ re: m.re, im: m.im });
+    return new Complex(r.re, r.im);
+  },
   Float64Array: (m: Float64Array): Float64Array => {
     if (m.length >= WASM_SPECIAL_THRESHOLD) {
       return ellipticKDispatch(m);
@@ -69,28 +67,25 @@ export const ellipticK = mathTyped('ellipticK', {
 });
 
 /**
- * Elliptic integral of the second kind E(phi, m) or complete form E(m).
+ * Elliptic integral of the second kind `E(phi, m)` or complete form `E(m)`.
  *
- * With one number argument, returns the complete integral E(m).
- * With a Float64Array, dispatches the complete integral E(m) across the array.
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; elliptic
- * kernels are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
+ * Supports all real `m <= 1` (including `m < 0` via DLMF §19.7.3), complex `m`
+ * (via the complex AGM, branch cut along `(1, +inf)`), and `Float64Array`.
  *
- * Algorithm: Carlson-Bulirsch AGM variant (complete form).
- * Domain: m ∈ [0, 1].  E(0) = π/2, E(1) = 1.  m < 0 or m > 1 → NaN.
- *
- * Reference values (DLMF §19.6):
- *   E(0) = π/2 ≈ 1.5707963267948966
- *   E(0.5) ≈ 1.3506438810476755
- *   E(1) = 1.0
- *
- * @param phi - Amplitude (radians), or Float64Array of m-values for complete form
- * @param m - Parameter (0 <= m <= 1)
- * @returns E(phi, m), or E(m) for the single-argument / array form
+ * @param phi - Amplitude (radians), or parameter `m` / `Complex` / `Float64Array` for complete form
+ * @param m - Parameter (for 2-arg incomplete form)
+ * @returns `E(phi, m)`, or `E(m)` for the single-argument / complex / array form
  */
 export const ellipticE = mathTyped('ellipticE', {
   'number, number': ellipticEScalar,
   number: ellipticECompleteScalar,
+  bigint: (m: bigint): f64 => ellipticECompleteScalar(Number(m)),
+  Fraction: (m: Fraction): f64 => ellipticECompleteScalar(m.valueOf()),
+  BigNumber: (m: BigNumber): f64 => ellipticECompleteScalar(m.toNumber()),
+  Complex: (m: Complex): Complex => {
+    const r = ellipticECx({ re: m.re, im: m.im });
+    return new Complex(r.re, r.im);
+  },
   Float64Array: (m: Float64Array): Float64Array => {
     if (m.length >= WASM_SPECIAL_THRESHOLD) {
       return ellipticEDispatch(m);

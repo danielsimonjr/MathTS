@@ -26,7 +26,7 @@ import {
   resolveTolerances,
   scanInterpolantEvents,
   selectInitialStep,
-  solveLinearSystem,
+  solveOdeLinearSystem,
   validateTEval,
   validateTspan,
   validateY0,
@@ -92,7 +92,7 @@ function initialDerivative(
   f0: readonly number[]
 ): number[] {
   if (!M) return f0.slice();
-  const solved = solveLinearSystem(M, f0);
+  const solved = solveOdeLinearSystem(M, f0);
   return solved ?? f0.slice();
 }
 

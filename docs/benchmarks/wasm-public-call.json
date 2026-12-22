@@ -45,11 +45,35 @@
     "legendre_fit_f64": {
       "min": 1024
     },
+    "chebyshev_t_ptr": {
+      "min": 1024
+    },
+    "legendre_p_ptr": {
+      "min": 1024
+    },
     "lgamma_f64": {
       "min": 131072
     },
     "sort_f64": {
       "min": 1048576
+    },
+    "kmeans_assign_ptr": {
+      "min": 262144
+    },
+    "pairwise_sq_dist_ptr": {
+      "min": 4194304
+    },
+    "csr_matvec_ptr": {
+      "min": 10000
+    },
+    "csr_pagerank_ptr": {
+      "min": 32768
+    },
+    "csr_eigenvector_centrality_ptr": {
+      "min": 32768
+    },
+    "interpn_linear_ptr": {
+      "min": 131072
     }
   },
   "runs": {

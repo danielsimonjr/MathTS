@@ -29,7 +29,10 @@ export const realRootsExpression = /* @__PURE__ */ mathTyped('realRoots', {
 });
 
 /** Evaluate numeric coefficient vectors and their scalar invariants in matrix expressions. */
-export const polyvalExpression = /* @__PURE__ */ mathTyped('polyval', { 'any, number': polyval });
+export const polyvalExpression = /* @__PURE__ */ mathTyped('polyval', {
+  'any, any': polyval,
+  'any, any, Object': polyval,
+});
 export const degreeExpression = /* @__PURE__ */ mathTyped('degree', { any: degree });
 export const discriminantExpression = /* @__PURE__ */ mathTyped('discriminant', {
   any: discriminant,

@@ -63,3 +63,5 @@ export {
 } from './diophantine.js';
 
 export { hermiteNormalForm, smithNormalForm, lll } from './integer-matrices.js';
+
+export * from './parity-1662/index.js';

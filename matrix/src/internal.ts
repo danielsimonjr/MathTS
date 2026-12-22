@@ -113,3 +113,8 @@ export * from './bridge/matrix-factories/ordering/smallerEq.js';
 export * from './bridge/matrix-factories/cholesky.js';
 export * from './bridge/matrix-factories/check-square.js';
 export * from './bridge/matrix-factories/native-det-eigs.js';
+export {
+  csrMatvecWasm,
+  csrPageRankWasm,
+  csrEigenvectorCentralityWasm,
+} from './backends/wasm/spmv-wasm.js';

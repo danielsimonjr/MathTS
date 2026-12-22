@@ -74,7 +74,11 @@ export { minimizeScalar } from './optimizers/minimize-scalar.js';
 export type { MinimizeScalarOptions, MinimizeScalarResult } from './optimizers/minimize-scalar.js';
 
 export { quad } from './quadrature/adaptive-quad.js';
-export type { QuadOptions, QuadResult, UnitQuadResult } from './quadrature/adaptive-quad.js';
+export type {
+  AdaptiveQuadOptions as QuadOptions,
+  AdaptiveQuadResult as QuadResult,
+  UnitQuadResult,
+} from './quadrature/adaptive-quad.js';
 
 export { interpn } from './elementwise-and-fitting/interpn.js';
 export type { NDArrayInput } from './elementwise-and-fitting/interpn.js';
@@ -141,8 +145,91 @@ export {
   clenshawCurtis,
   dblquad,
   tplquad,
+  integral2,
+  integral3,
+  quad2d,
+  nquad,
 } from './quadrature/rules-and-multiple-integrals.js';
-export type { TanhSinhOptions, Limit1, Limit2 } from './quadrature/rules-and-multiple-integrals.js';
+export type {
+  TanhSinhOptions,
+  Limit1,
+  Limit2,
+  NQuadRange,
+  NQuadOptionsInput,
+  MultiIntegralOptions,
+} from './quadrature/rules-and-multiple-integrals.js';
+
+export type { QuadWeight, QuadWeightParam } from './quadrature/adaptive-quad.js';
+
+export { quadVec, integral, quadgk } from './quadrature/quad-vec.js';
+export type {
+  QuadVecOutput,
+  QuadVecRule,
+  QuadVecNorm,
+  QuadVecOptions,
+  QuadVecResult,
+  IntegralOptions,
+  QuadgkOptions,
+} from './quadrature/quad-vec.js';
+
+export { fixedQuad, newtonCotes } from './quadrature/fixed-and-cotes.js';
+export type { NewtonCotesResult } from './quadrature/fixed-and-cotes.js';
+
+export { lebedevRule } from './quadrature/lebedev-rule.js';
+export type { LebedevRuleResult } from './quadrature/lebedev-rule.js';
+
+export { cubature } from './quadrature/cubature.js';
+export type { CubatureRule, CubatureOptions, CubatureResult } from './quadrature/cubature.js';
+
+export { qmcQuad } from './quadrature/qmc-quad.js';
+export type { QmcQuadEngineInput, QmcQuadOptions, QmcQuadResult } from './quadrature/qmc-quad.js';
+
+export { nsum } from './quadrature/nsum.js';
+export type { NsumOptions, NsumResult } from './quadrature/nsum.js';
+
+export { IntegralInterpolant, integralInterpolant } from './quadrature/integral-interpolant.js';
+export type { IntegralInterpolantOptions } from './quadrature/integral-interpolant.js';
+
+export {
+  trapezoid,
+  simpsonSamples,
+  cumulativeSimpson,
+  romb,
+} from './quadrature/sample-integrals.js';
+export type {
+  SampleIntegralOptions,
+  CumulativeSimpsonOptions,
+  RombOptions,
+} from './quadrature/sample-integrals.js';
+
+export { ediff1d } from './differentiation/finite-diff-nd.js';
+export type { DifferencesOptions, Ediff1dOptions } from './differentiation/finite-diff-nd.js';
+
+export { del2 } from './differentiation/gradient-nd.js';
+export type { AxisSpacing, GradientOptions } from './differentiation/gradient-nd.js';
+
+export type { NDNumericArray, NDNumericInput } from './differentiation/nd-array-utils.js';
+
+export {
+  riddersDerivative,
+  differentiate,
+  differentiateJacobian,
+  differentiateHessian,
+} from './differentiation/differentiate.js';
+export type {
+  RiddersDerivativeOptions,
+  RiddersDerivativeResult,
+  DifferentiateOptions,
+  DifferentiateResult,
+  DifferentiateMatrixResult,
+} from './differentiation/differentiate.js';
+
+export {
+  DenseOutput,
+  HermiteDenseOutput,
+  PolynomialDenseOutput,
+  OdeSolution,
+} from './differentiation/dense-output.js';
 
 export {
   finiteDifferenceCoefficients,
@@ -172,6 +259,7 @@ export {
   generalizedEig,
   qz,
 } from './linalg-extra.js';
+export type { VanderOptions } from './linalg-extra.js';
 
 export { orth } from './linalg-svd-extra.js';
 

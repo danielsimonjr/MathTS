@@ -9,6 +9,7 @@ import {
   interpnWithOptions,
   type RegularGridInterpolatorOptions,
 } from '../splines-and-interpolation/grid-nd.js';
+import { interpnLinearWasm } from '../../wasm/interpolation/interpn-wasm.js';
 /**
  * Regular-grid N-D multilinear interpolation — `scipy.interpolate.interpn`
  * (default `method='linear'`, `bounds_error=True`).
@@ -168,28 +169,31 @@ function interpolateGrid(
   strides[dims - 1] = 1;
   for (let d = dims - 2; d >= 0; d--) strides[d] = strides[d + 1] * shape[d + 1];
 
+  const wasmOut = interpnLinearWasm(grids, strides, flat, query);
   const numCorners = 1 << dims;
 
-  const result = query.map((q) => {
-    if (q.length !== dims) {
-      throw new Error(`interpn: query point has ${q.length} coordinates, expected ${dims}`);
-    }
-    const locs = grids.map((g, d) => locateOnAxis(g, q[d]));
-
-    let acc = 0;
-    for (let corner = 0; corner < numCorners; corner++) {
-      let weight = 1;
-      let flatIndex = 0;
-      for (let d = 0; d < dims; d++) {
-        const bit = (corner >> d) & 1;
-        const { i, t } = locs[d];
-        weight *= bit ? t : 1 - t;
-        flatIndex += (i + bit) * strides[d];
+  const result =
+    wasmOut ??
+    query.map((q) => {
+      if (q.length !== dims) {
+        throw new Error(`interpn: query point has ${q.length} coordinates, expected ${dims}`);
       }
-      if (weight !== 0) acc += weight * flat[flatIndex];
-    }
-    return acc;
-  });
+      const locs = grids.map((g, d) => locateOnAxis(g, q[d]));
+
+      let acc = 0;
+      for (let corner = 0; corner < numCorners; corner++) {
+        let weight = 1;
+        let flatIndex = 0;
+        for (let d = 0; d < dims; d++) {
+          const bit = (corner >> d) & 1;
+          const { i, t } = locs[d];
+          weight *= bit ? t : 1 - t;
+          flatIndex += (i + bit) * strides[d];
+        }
+        if (weight !== 0) acc += weight * flat[flatIndex];
+      }
+      return acc;
+    });
   return matrixVector(queryInput)
     ? matrixResult(
         queryInput,

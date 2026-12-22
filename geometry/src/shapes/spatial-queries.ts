@@ -73,7 +73,15 @@ function pointInPolygonValue(
   pointInput: ScientificVector,
   polygonInput: NativeMatrixInput<number[][]>
 ): boolean {
+  if (Array.isArray(pointInput) && pointInput.length > 0 && Array.isArray(pointInput[0])) {
+    throw new TypeError(
+      'pointInPolygon: first argument must be a single 2-D point [x, y]; use inpolygon for point lists'
+    );
+  }
   const point = vectorCoordinates('pointInPolygon', pointInput);
+  if (point.length !== 2 || typeof point[0] !== 'number' || typeof point[1] !== 'number') {
+    throw new TypeError('pointInPolygon: point must be a 2-D numeric coordinate pair [x, y]');
+  }
   const polygon: number[][] = nativeMatrixRows(polygonInput);
   const x: f64 = point[0];
   const y: f64 = point[1];
@@ -81,10 +89,10 @@ function pointInPolygonValue(
   let inside = false;
 
   for (let i: i32 = 0, j: i32 = n - 1; i < n; j = i++) {
-    const xi: f64 = polygon[i][0];
-    const yi: f64 = polygon[i][1];
-    const xj: f64 = polygon[j][0];
-    const yj: f64 = polygon[j][1];
+    const xi: f64 = polygon[i]![0]!;
+    const yi: f64 = polygon[i]![1]!;
+    const xj: f64 = polygon[j]![0]!;
+    const yj: f64 = polygon[j]![1]!;
 
     if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
       inside = !inside;

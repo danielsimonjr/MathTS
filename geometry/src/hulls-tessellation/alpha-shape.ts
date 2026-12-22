@@ -13,70 +13,63 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../native-matrix-rows.js';
-import { delaunay } from './delaunay.js';
-import { circumcircle } from '../polygons-predicates/circumcircle.js';
+import { type NativeMatrixInput } from '../native-matrix-rows.js';
+import { AlphaShape } from '../triangulation/alpha-shape-obj.js';
 
-/** Structured alpha-shape result. */
+/**
+ * Structured plain-object alpha-shape result (sandbox-safe for expression
+ * evaluation and accepted by `alphaSpectrum`, `alphaTriangulation`,
+ * `criticalAlpha`, `boundaryFacets`, `inShape`, `numRegions`, `surfaceArea`,
+ * and `volume`).
+ */
 export interface AlphaShapeResult {
-  /** Kept Delaunay triangles (circumradius ≤ 1/alpha), as index triples. */
+  /** Kept Delaunay triangles/tetrahedra (circumradius ≤ 1/alpha), as vertex index tuples. */
   triangles: number[][];
   /**
-   * Boundary edges of the alpha shape — the edges that belong to exactly one
-   * kept triangle — as index pairs `[i, j]` with `i < j`.
+   * Boundary facets of the alpha shape — edges `[i, j]` in 2-D or triangles in
+   * 3-D belonging to exactly one kept simplex.
    */
   edges: number[][];
-}
-
-/** Circumradius of triangle (a, b, c); `Infinity` for a degenerate triangle. */
-function circumradius(a: number[], b: number[], c: number[]): number {
-  const circle = circumcircle(a, b, c);
-  if (circle === null) return Infinity;
-  return Math.hypot(a[0] - circle.ux, a[1] - circle.uy);
+  /** Input point coordinates (`n x d`). */
+  points: number[][];
+  /** Active circumradius cutoff `R` (`1 / alpha` when called with inverse-radius `alpha`). */
+  alphaRadius: number;
+  /** Spatial dimension (`2` or `3`). */
+  dimension: number;
 }
 
 /**
- * Alpha shape of a set of 2-D points.
+ * Alpha shape of a set of 2-D or 3-D points.
  *
- * @param pointsInput - Array of `[x, y]` points (at least 3, not all collinear).
- * @param alpha - Positive alpha parameter; triangles with circumradius `≤ 1/alpha`
- *   are kept. Smaller `alpha` → looser shape (→ convex hull); larger `alpha` →
- *   tighter shape that can open holes/concavities.
- * @returns An {@link AlphaShapeResult} (kept triangles + boundary edges).
- * @throws When given fewer than 3 points, a non-2-D point set, or `alpha ≤ 0`.
+ * When `alpha` is provided, keeps simplices with circumradius `<= 1 / alpha`
+ * (preserving MathTS's inverse-radius convention; smaller `alpha` → looser
+ * shape, larger `alpha` → tighter shape). When `alpha` is omitted, uses the
+ * `'all-points'` critical alpha radius.
+ *
+ * Returns a plain {@link AlphaShapeResult} object (compatible with expression
+ * evaluation and accepted by `alphaSpectrum`, `alphaTriangulation`,
+ * `criticalAlpha`, `boundaryFacets`, `inShape`, `numRegions`, `surfaceArea`,
+ * and `volume`). For the class-based MATLAB API with methods directly on the
+ * object, construct `new AlphaShape(points, alphaRadius)`.
+ *
+ * @param pointsInput - Array of `[x, y]` or `[x, y, z]` points.
+ * @param alpha - Optional positive inverse-radius parameter (`circumradius <= 1/alpha`).
+ * @returns A plain {@link AlphaShapeResult} object.
+ * @throws When given fewer than `d + 1` points, invalid dimension, or `alpha <= 0`.
  */
 export function alphaShape(
   pointsInput: NativeMatrixInput<number[][]>,
-  alpha: number
+  alpha?: number
 ): AlphaShapeResult {
-  const points: number[][] = nativeMatrixRows(pointsInput);
-  if (!(alpha > 0)) throw new Error('alphaShape: alpha must be positive');
-  const { simplices: tris } = delaunay(points);
-  const threshold = 1 / alpha;
-
-  const triangles: number[][] = [];
-  const edgeCount = new Map<string, number>();
-  for (const t of tris) {
-    if (circumradius(points[t[0]], points[t[1]], points[t[2]]) > threshold) continue;
-    triangles.push([...t]);
-    const es: [number, number][] = [
-      [t[0], t[1]],
-      [t[1], t[2]],
-      [t[2], t[0]],
-    ];
-    for (const [u, v] of es) {
-      const key = `${Math.min(u, v)},${Math.max(u, v)}`;
-      edgeCount.set(key, (edgeCount.get(key) ?? 0) + 1);
-    }
-  }
-
-  // Boundary = edges belonging to exactly one kept triangle.
-  const edges: number[][] = [];
-  for (const [key, count] of edgeCount) {
-    if (count === 1) {
-      const [lo, hi] = key.split(',').map(Number);
-      edges.push([lo, hi]);
-    }
-  }
-  return { triangles, edges };
+  const shp =
+    alpha === undefined
+      ? new AlphaShape(pointsInput)
+      : AlphaShape.fromInverseRadius(pointsInput, alpha);
+  return {
+    triangles: shp.triangles,
+    edges: shp.edges,
+    points: shp.points,
+    alphaRadius: shp.alphaRadius,
+    dimension: shp.dimension,
+  };
 }

@@ -191,7 +191,8 @@ describe('#1799 DomainError at native throw sites', () => {
   });
 
   const prefixed: [string, Thunk, string][] = [
-    ['lerchPhi', () => f.lerchPhi(0.5, 1, -1), 'a must be > 0'],
+    // #1627 continues lerchPhi to every `a` except the poles a = 0, -1, -2, ….
+    ['lerchPhi', () => f.lerchPhi(0.5, 1, -1), 'a must not be a non-positive integer'],
     ['coulombF', () => f.coulombF(0, 1, -1), 'rho must be >= 0'],
     ['coulombG', () => f.coulombG(0, 1, 0), 'rho must be > 0 (G is singular at the origin)'],
     ['noncentralChi2CDF', () => f.noncentralChi2CDF(1, 0, 1), 'df must be positive'],

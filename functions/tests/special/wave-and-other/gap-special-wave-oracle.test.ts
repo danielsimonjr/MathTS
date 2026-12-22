@@ -96,9 +96,9 @@ describe('gap: advanced special functions oracle (siegelZ, lerchPhi, pcfd, coulo
       );
     });
 
-    it('throws for |z| >= 1 and for a <= 0', () => {
-      expect(() => lerchPhi(1, 2, 1)).toThrow();
-      expect(() => lerchPhi(-1.2, 2, 1)).toThrow();
+    it('analytically continues for |z| >= 1 and throws for a <= 0 (#1627, mpmath)', () => {
+      expect(relerr(lerchPhi(1, 2, 1) as number, 1.6449340668482264365)).toBeLessThan(1e-12);
+      expect(relerr(lerchPhi(-1.2, 2, 1) as number, 0.79783775713231771204)).toBeLessThan(1e-11);
       expect(() => lerchPhi(0.5, 2, 0)).toThrow();
     });
   });

@@ -16,10 +16,30 @@
  * @packageDocumentation
  */
 
+import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { complexDivideParts, complexInverseParts } from '@danielsimonjr/mathts-core/internal';
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  cxAbs,
+  cxAdd,
+  cxDiv,
+  cxExp,
+  cxGamma,
+  cxHurwitzZeta,
+  cxIsFinite,
+  cxIsNaN,
+  cxLogCutAbove,
+  cxMul,
+  cxNeg,
+  cxPow,
+  cxScale,
+  cxSub,
+  isNearInt,
+  type Cx as CoreCx,
+} from '@danielsimonjr/mathts-core/special';
 import { _lgamma, rgammaScalar } from '../../wasm/special/scalars.js';
-import { hyp1f1 } from '../integrals-and-elliptic/hypergeometric.js';
+import { hyp1f1, hyp2f1 } from '../integrals-and-elliptic/hypergeometric.js';
+import { polylog } from './polylog-struve-kelvin-barnes.js';
 import { MAX_SIEGEL_Z_T, assertLoopOrder } from '../../shared/limits.js';
 
 /** 64-bit float (default for decimals) */
@@ -337,83 +357,394 @@ export function riemannSiegelZ(t: f64): f64 {
 }
 
 // =============================================================================
-// Lerch transcendent
+// Lerch transcendent (full complex analytic continuation, DLMF §25.14)
 // =============================================================================
 
-/** Hard cap on Lerch series terms (|z| very close to 1 converges slowly). */
-const LERCH_MAX_TERMS = 200000;
+type ScalarOrComplex = number | Complex;
 
-/**
- * Lerch transcendent Φ(z, s, a) = Σ_{k≥0} z^k / (a + k)^s, evaluated by its
- * defining power series (DLMF 25.14.1), which converges for `|z| < 1` and any
- * real `s`, provided `a > 0` (so no denominator vanishes).
- *
- * Analytic continuation to `|z| ≥ 1` is out of scope and throws. The boundary
- * case Φ(1, s, a) = ζ(s, a) is the Hurwitz zeta, not implemented here.
- *
- * Cross-check: the polylogarithm satisfies `Li_s(z) = z · Φ(z, s, 1)`.
- *
- * Verified against `mpmath.lerchphi` (dps=30) to relative error < 1e-12 across
- * real `z ∈ (−1, 1)` and assorted `s`, `a`.
- *
- * @param z - Argument, must satisfy `|z| < 1`
- * @param s - Order (any real number)
- * @param a - Offset (real, `a > 0`)
- * @returns Φ(z, s, a)
- * @throws Error if `|z| >= 1`, or if `a + k <= 0` for some term (a <= 0)
- *
- * @example
- * lerchPhi(0.5, 2, 1) // ~1.1644810529 (= 2·Li_2(0.5))
- */
-export function lerchPhi(z: f64, s: f64, a: f64): f64 {
-  if (typeof z !== 'number' || typeof s !== 'number' || typeof a !== 'number') {
-    throw new TypeError('lerchPhi: expected three numeric scalars');
-  }
-  if (Math.abs(z) >= 1) {
-    throw new Error('lerchPhi: only |z| < 1 is supported (analytic continuation not implemented)');
-  }
-  if (a <= 0) {
-    throw prefixedDomainError('lerchPhi', 'a must be > 0');
-  }
+/** Hard cap on direct Lerch series terms for small |z|. */
+const LERCH_MAX_TERMS = 500;
 
-  let sum: f64 = 0;
-  let zk: f64 = 1;
+/** Precomputed binomial coefficients C(24, j) for the 24-term Levin t-transform. */
+const LEVIN_K = 24;
+const LEVIN_BINOM: readonly number[] = (() => {
+  const row = new Array<number>(LEVIN_K + 1);
+  row[0] = 1;
+  for (let j = 1; j <= LEVIN_K; j++) {
+    row[j] = (row[j - 1] * (LEVIN_K - j + 1)) / j;
+  }
+  return row;
+})();
+
+function toCoreCx(fn: string, v: unknown): CoreCx {
+  if (typeof v === 'number') return { re: v, im: 0 };
+  if (isComplex(v)) return { re: v.re, im: v.im };
+  throw new TypeError(`${fn}: expected number or Complex, got ${typeof v}`);
+}
+
+/** Direct power series `sum_{k>=0} z^k / (a + k)^s` for `|z| <= 0.65`. */
+function lerchDirectCx(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
+  const negS = cxNeg(s);
+  let sum: CoreCx = { re: 0, im: 0 };
+  let zk: CoreCx = { re: 1, im: 0 };
   for (let k = 0; k < LERCH_MAX_TERMS; k++) {
-    const term = zk / Math.pow(a + k, s);
-    sum += term;
-    if (k > 1 && Math.abs(term) < Math.abs(sum) * RELTOL) break;
-    zk *= z;
+    const ak: CoreCx = { re: a.re + k, im: a.im };
+    if (ak.re === 0 && ak.im === 0) return { re: Infinity, im: 0 };
+    const term = cxMul(zk, cxPow(ak, negS));
+    sum = cxAdd(sum, term);
+    if (k > 2 && cxAbs(term) <= RELTOL * Math.max(cxAbs(sum), 1e-300)) break;
+    zk = cxMul(zk, z);
   }
   return sum;
 }
 
-// =============================================================================
-// Parabolic cylinder function D_nu(x)
-// =============================================================================
+/**
+ * 10 direct terms + 24-term Levin t-transform for `|z| <= 1.05` away from `z = 1`.
+ */
+function lerchLevinCx(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
+  if (cxAbs(z) < 1e-15) return cxPow(a, cxNeg(s));
+  const negS = cxNeg(s);
+  let prefix: CoreCx = { re: 0, im: 0 };
+  let zk: CoreCx = { re: 1, im: 0 };
+  const directTerms = 10;
+  for (let k = 0; k < directTerms; k++) {
+    prefix = cxAdd(prefix, cxMul(zk, cxPow({ re: a.re + k, im: a.im }, negS)));
+    zk = cxMul(zk, z);
+  }
+  const aTerms = new Array<CoreCx>(LEVIN_K + 1);
+  const partial = new Array<CoreCx>(LEVIN_K + 1);
+  let acc: CoreCx = { re: 0, im: 0 };
+  let zPow = zk;
+  for (let n = 0; n <= LEVIN_K; n++) {
+    const t = cxMul(zPow, cxPow({ re: a.re + directTerms + n, im: a.im }, negS));
+    aTerms[n] = t;
+    acc = cxAdd(acc, t);
+    partial[n] = acc;
+    zPow = cxMul(zPow, z);
+  }
+  let numSum: CoreCx = { re: 0, im: 0 };
+  let denSum: CoreCx = { re: 0, im: 0 };
+  for (let j = 0; j <= LEVIN_K; j++) {
+    const sgn = (LEVIN_K - j) % 2 === 0 ? 1 : -1;
+    const scale = sgn * LEVIN_BINOM[j] * Math.pow((j + 1) / (LEVIN_K + 1), LEVIN_K - 1);
+    const wt = cxDiv({ re: scale, im: 0 }, aTerms[j]);
+    numSum = cxAdd(numSum, cxMul(wt, partial[j]));
+    denSum = cxAdd(denSum, wt);
+  }
+  return cxAdd(prefix, cxDiv(numSum, denSum));
+}
 
 /**
- * Parabolic cylinder function D_ν(x) (Whittaker's form), via the confluent
- * hypergeometric representation (Abramowitz & Stegun 19.3.1 / DLMF 12.4.1):
+ * Local expansion near `z = 1` (`|z - 1| < 0.35`, DLMF §25.14.3):
+ *   `Phi(z, s, a) = z^(-a) * [ Gamma(1-s)*(-ln z)^(s-1) + sum_{n=0}^inf zeta(s - n, a) * (ln z)^n / n! ]`
+ */
+function lerchNearOneCx(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
+  const mu = cxLogCutAbove(z);
+  const negMu = cxNeg(mu);
+  const lnNegMu = cxLogCutAbove(negMu);
+  const zNegA = cxExp(cxMul(cxNeg(a), mu));
+
+  // If s is near a positive integer, evaluate via 12-point Cauchy mean around s (removable pole)
+  if (isNearInt(s, 1e-4) && s.re > 0.5) {
+    const r = 0.04;
+    let acc: CoreCx = { re: 0, im: 0 };
+    for (let j = 0; j < 12; j++) {
+      const ang = (2 * Math.PI * j) / 12;
+      const sv: CoreCx = { re: s.re + r * Math.cos(ang), im: s.im + r * Math.sin(ang) };
+      acc = cxAdd(acc, lerchNearOneCx(z, sv, a));
+    }
+    return cxScale(acc, 1 / 12);
+  }
+
+  const oneMinusS: CoreCx = { re: 1 - s.re, im: -s.im };
+  const sMinus1: CoreCx = { re: s.re - 1, im: s.im };
+  const lead = cxMul(cxGamma(oneMinusS), cxExp(cxMul(sMinus1, lnNegMu)));
+  let sum = lead;
+  let muPow: CoreCx = { re: 1, im: 0 };
+  let fact = 1;
+  for (let n = 0; n <= 80; n++) {
+    if (n > 0) {
+      muPow = cxMul(muPow, mu);
+      fact *= n;
+    }
+    const zVal = cxHurwitzZeta({ re: s.re - n, im: s.im }, a);
+    const term = cxScale(cxMul(zVal, muPow), 1 / fact);
+    sum = cxAdd(sum, term);
+    if (n > 4 && cxAbs(term) <= RELTOL * Math.max(cxAbs(sum), 1e-300)) break;
+  }
+  return cxMul(zNegA, sum);
+}
+
+/**
+ * Rotated exponential-sinh contour integral for `Phi(z, s, a)` when `Im(a) != 0`, `|z| > 1.05`,
+ * `Re(s) > 0`, `Re(a) > 0`:
+ *   `Phi(z, s, a) = (1 / Gamma(s)) * int_0^inf t^(s - 1) * e^(-a*t) / (1 - z*e^(-t)) dt`
+ */
+function lerchIntegralComplexA(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
+  const onPosCut = Math.abs(z.im) < 1e-12 && z.re >= 1;
+  const theta = onPosCut ? -0.3 : 0;
+  const rot: CoreCx = { re: Math.cos(theta), im: Math.sin(theta) };
+  const sMinus1: CoreCx = { re: s.re - 1, im: s.im };
+  const negA = cxNeg(a);
+  const h = 0.04;
+  let acc: CoreCx = { re: 0, im: 0 };
+  for (let k = -140; k <= 140; k++) {
+    const y = k * h;
+    const arg = 0.5 * Math.PI * Math.sinh(y);
+    if (arg > 60 || arg < -60) continue;
+    const u = Math.exp(arg);
+    const du = u * 0.5 * Math.PI * Math.cosh(y);
+    const t = cxScale(rot, u);
+    const et = cxExp(cxNeg(t));
+    const denom = cxSub({ re: 1, im: 0 }, cxMul(z, et));
+    const num = cxMul(cxPow(t, sMinus1), cxExp(cxMul(negA, t)));
+    const term = cxScale(cxMul(cxDiv(num, denom), rot), du);
+    acc = cxAdd(acc, term);
+  }
+  return cxDiv(cxScale(acc, h), cxGamma(s));
+}
+
+/**
+ * Lerch functional inversion formula (DLMF §25.14.6) for `|z| > 1.05` and `0 < Re(a) <= 1`.
+ */
+function lerchInversionCx(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
+  // Shift Re(a) into (0, 1] via exact one-step recurrences
+  if (a.re <= 0) {
+    if (cxAbs(a) < 1e-14) return { re: Infinity, im: 0 };
+    return cxAdd(cxPow(a, cxNeg(s)), cxMul(z, lerchInversionCx(z, s, { re: a.re + 1, im: a.im })));
+  }
+  if (a.re > 1) {
+    const aMinus1: CoreCx = { re: a.re - 1, im: a.im };
+    return cxDiv(cxSub(lerchInversionCx(z, s, aMinus1), cxPow(aMinus1, cxNeg(s))), z);
+  }
+
+  // Exact special cases: a = 1 -> polylog(s, z) / z; s = 1 -> hyp2f1(1, a, a + 1, z) / a
+  if (Math.abs(a.re - 1) < 1e-13 && Math.abs(a.im) < 1e-13) {
+    const pl = polylog(new Complex(s.re, s.im), new Complex(z.re, z.im));
+    const plCx: CoreCx = isComplex(pl) ? { re: pl.re, im: pl.im } : { re: pl, im: 0 };
+    return cxDiv(plCx, z);
+  }
+  if (Math.abs(s.re - 1) < 1e-13 && Math.abs(s.im) < 1e-13) {
+    const h = hyp2f1(
+      new Complex(1, 0),
+      new Complex(a.re, a.im),
+      new Complex(a.re + 1, a.im),
+      new Complex(z.re, z.im)
+    );
+    const hCx: CoreCx = isComplex(h) ? { re: h.re, im: h.im } : { re: h, im: 0 };
+    return cxDiv(hCx, a);
+  }
+
+  // Complex a with Im(a) != 0 and Re(s) > 0: direct rotated contour integral
+  if (Math.abs(a.im) > 1e-13 && s.re > 0.05) {
+    return lerchIntegralComplexA(z, s, a);
+  }
+
+  // Schwarz reflection for Im(z) > 0 (keeps Im(z) <= 0 so branch cut matches mpmath on (1, +inf))
+  if (z.im > 0) {
+    const r = lerchInversionCx(
+      { re: z.re, im: -z.im },
+      { re: s.re, im: -s.im },
+      { re: a.re, im: -a.im }
+    );
+    return { re: r.re, im: -r.im };
+  }
+
+  const lnNegZ: CoreCx =
+    z.im === 0 && z.re > 0 ? { re: Math.log(z.re), im: Math.PI } : cxLogCutAbove(cxNeg(z));
+  const lnZ: CoreCx = { re: lnNegZ.re, im: lnNegZ.im - Math.PI };
+  // x0 = 1 + ln(z) / (2*pi*i) has Re(x0) in [0.5, 1] and Im(x0) < 0
+  const x0 = cxAdd({ re: 1, im: 0 }, cxDiv(lnZ, { re: 0, im: 2 * Math.PI }));
+  const oneMinusX0: CoreCx = { re: 1 - x0.re, im: -x0.im };
+
+  // w1 = exp(-2*pi*i*a), w2 = exp(2*pi*i*a) (both |w| = 1 for real a)
+  const twoPiIA: CoreCx = { re: -2 * Math.PI * a.im, im: 2 * Math.PI * a.re };
+  const w1 = cxExp(cxNeg(twoPiIA));
+  const w2 = cxExp(twoPiIA);
+  const lnTwoPi = Math.log(2 * Math.PI);
+
+  const evalAt = (sv: CoreCx): CoreCx => {
+    const sp1: CoreCx = { re: 1 - sv.re, im: -sv.im };
+    // e^(i*pi*(sp1/2 - 2*a*x0))
+    const arg1 = cxSub(cxScale(sp1, 0.5), cxScale(cxMul(a, x0), 2));
+    const phase1 = cxExp({ re: -Math.PI * arg1.im, im: Math.PI * arg1.re });
+    // e^(i*pi*(-sp1/2 + 2*a*(1 - x0)))
+    const arg2 = cxAdd(cxScale(sp1, -0.5), cxScale(cxMul(a, oneMinusX0), 2));
+    const phase2 = cxExp({ re: -Math.PI * arg2.im, im: Math.PI * arg2.re });
+
+    const p1 = cxMul(phase1, lerchLevinCx(w1, sp1, x0));
+    const p2 = cxMul(phase2, lerchLevinCx(w2, sp1, oneMinusX0));
+    const pref = cxDiv(cxGamma(sp1), cxExp(cxScale(sp1, lnTwoPi)));
+    return cxMul(pref, cxAdd(p1, p2));
+  };
+
+  // Removable pole of Gamma(1 - s) at positive integers s = 2, 3, ...: 16-point Cauchy mean
+  if (isNearInt(s, 1e-4) && s.re > 0.5) {
+    const r = 0.04;
+    let acc: CoreCx = { re: 0, im: 0 };
+    for (let j = 0; j < 16; j++) {
+      const ang = (2 * Math.PI * j) / 16;
+      const sv: CoreCx = { re: s.re + r * Math.cos(ang), im: s.im + r * Math.sin(ang) };
+      acc = cxAdd(acc, evalAt(sv));
+    }
+    return cxScale(acc, 1 / 16);
+  }
+  return evalAt(s);
+}
+
+/** Full complex Lerch transcendent `Phi(z, s, a)`. */
+function lerchPhiCx(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
+  if (
+    cxIsNaN(z) ||
+    cxIsNaN(s) ||
+    cxIsNaN(a) ||
+    !cxIsFinite(z) ||
+    !cxIsFinite(s) ||
+    !cxIsFinite(a)
+  ) {
+    return { re: NaN, im: NaN };
+  }
+  if (Math.abs(a.im) < 1e-14 && a.re <= 0 && Math.abs(a.re - Math.round(a.re)) < 1e-14) {
+    return { re: Infinity, im: 0 };
+  }
+  if (z.re === 0 && z.im === 0) return cxPow(a, cxNeg(s));
+
+  // Exact z = 1 -> Hurwitz zeta(s, a)
+  if (Math.abs(z.re - 1) < 1e-15 && Math.abs(z.im) < 1e-15) {
+    if (s.re <= 1 && Math.abs(s.im) < 1e-14) return { re: Infinity, im: 0 };
+    return cxHurwitzZeta(s, a);
+  }
+
+  const az = cxAbs(z);
+  if (az <= 0.65) {
+    return lerchDirectCx(z, s, a);
+  }
+  if (cxAbs(cxSub(z, { re: 1, im: 0 })) < 0.35) {
+    return lerchNearOneCx(z, s, a);
+  }
+  if (az <= 1.05) {
+    return lerchLevinCx(z, s, a);
+  }
+  return lerchInversionCx(z, s, a);
+}
+
+/**
+ * Lerch transcendent `Phi(z, s, a) = sum_{k>=0} z^k / (a + k)^s` with full complex
+ * analytic continuation across `C` (branch cut `[1, +inf)` matching `mpmath.lerchphi`
+ * and Mathematica `LerchPhi[z, s, a]`).
  *
- *   D_ν(x) = 2^{ν/2} e^{−x²/4} [ √π / Γ((1−ν)/2) · M(−ν/2; 1/2; x²/2)
- *                              − √(2π) x / Γ(−ν/2) · M((1−ν)/2; 3/2; x²/2) ]
- *
- * where M = ₁F₁ is Kummer's function (`hyp1f1`). The even/odd split makes this
- * valid for any real order ν and any real x (D_ν is entire in x); accuracy is
- * best for moderate |x| where the ₁F₁ series converges without heavy
- * cancellation.
- *
- * Verified against `mpmath.pcfd` (dps=30) to relative error < 1e-10 on a corpus
- * of real (ν, x) with |x| ≤ ~2.
- *
- * @param nu - Order (real)
- * @param x - Argument (real)
- * @returns D_ν(x)
- *
- * @example
- * parabolicCylinderD(0, 1) // ~0.7788007831 (= e^{-1/4})
+ * Returns a real `number` when all three inputs are real and `z <= 1`, `a > 0`;
+ * returns a `Complex` for `Complex` inputs or real `z > 1`.
+ */
+export function lerchPhi(z: f64, s: f64, a: f64): f64 | Complex;
+export function lerchPhi(z: ScalarOrComplex, s: ScalarOrComplex, a: ScalarOrComplex): Complex;
+export function lerchPhi(
+  z: ScalarOrComplex,
+  s: ScalarOrComplex,
+  a: ScalarOrComplex
+): f64 | Complex {
+  const zCx = toCoreCx('lerchPhi', z);
+  const sCx = toCoreCx('lerchPhi', s);
+  const aCx = toCoreCx('lerchPhi', a);
+  const allReal = typeof z === 'number' && typeof s === 'number' && typeof a === 'number';
+  if (allReal && (Number.isNaN(z) || Number.isNaN(s) || Number.isNaN(a))) return NaN;
+  if (allReal && a <= 0 && Number.isInteger(a)) {
+    throw prefixedDomainError('lerchPhi', 'a must not be a non-positive integer');
+  }
+  if (allReal && a > 0 && Math.abs(z) <= 0.65) {
+    let sum: f64 = 0;
+    let zk: f64 = 1;
+    for (let k = 0; k < LERCH_MAX_TERMS; k++) {
+      const term = zk / Math.pow(a + k, s);
+      sum += term;
+      if (k > 1 && Math.abs(term) < Math.abs(sum) * RELTOL) break;
+      zk *= z;
+    }
+    return sum;
+  }
+  const r = lerchPhiCx(zCx, sCx, aCx);
+  if (allReal && ((z <= 1 && a > 0) || Math.abs(r.im) <= 1e-14 * Math.max(Math.abs(r.re), 1))) {
+    return r.re;
+  }
+  return new Complex(r.re, r.im);
+}
+
+// =============================================================================
+// Parabolic cylinder function D_nu(x), D'_nu(x), and SciPy pbdv(nu, x)
+// =============================================================================
+
+/** Asymptotic expansion of `D_nu(x)` for large positive `x > 6` (DLMF §12.9.1). */
+function pcfdAsymPos(nu: f64, x: f64): f64 {
+  const inv2x2 = 1 / (2 * x * x);
+  let term = 1;
+  let sum = 1;
+  let prev = Infinity;
+  for (let k = 1; k <= 40; k++) {
+    const next = (-term * (nu - 2 * k + 2) * (nu - 2 * k + 1) * inv2x2) / k;
+    const mag = Math.abs(next);
+    if (mag > prev && k > 2) break;
+    term = next;
+    sum += term;
+    prev = mag;
+    if (mag <= RELTOL * Math.abs(sum)) break;
+  }
+  return Math.exp(-0.25 * x * x) * Math.pow(x, nu) * sum;
+}
+
+/** Asymptotic expansion of `D_nu(x)` for large negative `x < -6` (DLMF §12.9.3). */
+function pcfdAsymNeg(nu: f64, x: f64): f64 {
+  const ax = -x;
+  const inv2x2 = 1 / (2 * ax * ax);
+  // First (subdominant/oscillating sign) term: cos(pi*nu) * exp(-x^2/4) * |x|^nu * S_1
+  let t1 = 1;
+  let s1 = 1;
+  let prev1 = Infinity;
+  for (let k = 1; k <= 40; k++) {
+    const next = (-t1 * (nu - 2 * k + 2) * (nu - 2 * k + 1) * inv2x2) / k;
+    const mag = Math.abs(next);
+    if (mag > prev1 && k > 2) break;
+    t1 = next;
+    s1 += t1;
+    prev1 = mag;
+    if (mag <= RELTOL * Math.abs(s1)) break;
+  }
+  const part1 = Math.cos(Math.PI * nu) * Math.exp(-0.25 * ax * ax) * Math.pow(ax, nu) * s1;
+
+  // Dominant growing term (vanishes when nu is a non-negative integer because 1/Gamma(-nu) = 0):
+  const rg = rgammaScalar(-nu);
+  if (rg === 0) return part1;
+  let t2 = 1;
+  let s2 = 1;
+  let prev2 = Infinity;
+  for (let k = 1; k <= 40; k++) {
+    const next = (t2 * (nu + 2 * k - 1) * (nu + 2 * k) * inv2x2) / k;
+    const mag = Math.abs(next);
+    if (mag > prev2 && k > 2) break;
+    t2 = next;
+    s2 += t2;
+    prev2 = mag;
+    if (mag <= RELTOL * Math.abs(s2)) break;
+  }
+  const part2 = Math.sqrt(2 * Math.PI) * rg * Math.exp(0.25 * ax * ax) * Math.pow(ax, -nu - 1) * s2;
+  return part1 + part2;
+}
+
+/**
+ * Parabolic cylinder function `D_nu(x)` (Whittaker's form), valid across all real `(nu, x)`
+ * via confluent hypergeometric series (`|x| <= 6`) and DLMF §12.9 asymptotics (`|x| > 6`).
  */
 export function parabolicCylinderD(nu: f64, x: f64): f64 {
+  if (Number.isNaN(nu) || Number.isNaN(x)) return NaN;
+  if (!Number.isFinite(nu)) return NaN;
+  if (x === Infinity) return 0;
+  if (x === -Infinity) {
+    if (Number.isInteger(nu) && nu >= 0) return 0;
+    const rg = rgammaScalar(-nu);
+    return rg > 0 ? Infinity : rg < 0 ? -Infinity : 0;
+  }
+  if (x > 6 && x * x > 4 * Math.abs(nu) + 25) return pcfdAsymPos(nu, x);
+  if (x < -6 && x * x > 4 * Math.abs(nu) + 25) return pcfdAsymNeg(nu, x);
+
   const z = (x * x) / 2;
   const even = rgammaScalar((1 - nu) / 2) * hyp1f1(-nu / 2, 0.5, z);
   const odd = rgammaScalar(-nu / 2) * hyp1f1((1 - nu) / 2, 1.5, z);
@@ -422,6 +753,38 @@ export function parabolicCylinderD(nu: f64, x: f64): f64 {
     Math.exp(-(x * x) / 4) *
     (Math.sqrt(Math.PI) * even - Math.sqrt(2 * Math.PI) * x * odd)
   );
+}
+
+/**
+ * Derivative `D'_nu(x) = d/dx D_nu(x)` of the parabolic cylinder function (DLMF §12.8.2):
+ * uses `-0.5*x*D_nu(x) + nu*D_{nu-1}(x)` for `x >= 0` and `0.5*x*D_nu(x) - D_{nu+1}(x)` for `x < 0`
+ * to avoid catastrophic cancellation in both tails.
+ */
+export function parabolicCylinderDPrime(nu: f64, x: f64): f64 {
+  if (Number.isNaN(nu) || Number.isNaN(x)) return NaN;
+  if (!Number.isFinite(nu)) return NaN;
+  if (x === Infinity) return 0;
+  if (x === -Infinity) {
+    if (Number.isInteger(nu) && nu >= 0) return 0;
+    const rg = rgammaScalar(-nu);
+    return rg > 0 ? -Infinity : rg < 0 ? Infinity : 0;
+  }
+  const d = parabolicCylinderD(nu, x);
+  if (x >= 0) {
+    return nu === 0 ? -0.5 * x * d : -0.5 * x * d + nu * parabolicCylinderD(nu - 1, x);
+  }
+  return 0.5 * x * d - parabolicCylinderD(nu + 1, x);
+}
+
+/**
+ * Parabolic cylinder function and its derivative `[D_nu(x), D'_nu(x)]`,
+ * matching `scipy.special.pbdv(v, x)`.
+ */
+export function pbdv(nu: f64, x: f64): [f64, f64] {
+  if (Number.isNaN(nu) || Number.isNaN(x)) return [NaN, NaN];
+  const d = parabolicCylinderD(nu, x);
+  const dp = parabolicCylinderDPrime(nu, x);
+  return [d, dp];
 }
 
 // =============================================================================

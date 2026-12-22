@@ -651,14 +651,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2334 exports).
+> `@danielsimonjr/mathts-functions` (2900 exports).
 
 ### Functions by category
 
 **Numerical accuracy — what we guarantee** (1):
 `fsum` (typed)
 
-**Arithmetic** (43):
+**Arithmetic** (44):
 `abs` (typed)
 `add` (typed)
 `addScalar` (factories)
@@ -692,6 +692,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nthRoots` (factories)
 `outer` (typed)
 `pow` (typed)
+`quotient` (typed)
 `round` (typed)
 `sigmoid` (numeric)
 `sign` (typed)
@@ -762,22 +763,32 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rightLogShift` (typed)
 `xor` (typed)
 
-**Special Functions** (99):
+**Special Functions** (132):
+`airy` (typed)
 `airyAi` (typed)
+`airyAiPrime` (typed)
 `airyBi` (typed)
+`airyBiPrime` (typed)
+`airye` (typed)
+`assocLegendreP` (typed)
 `barnesG` (special)
 `bernoulliPolynomial` (special)
 `besselI` (typed)
+`besselIe` (typed)
 `besselJ` (typed)
 `besselJ0` (typed)
 `besselJ1` (typed)
+`besselJe` (typed)
 `besselJZeros` (special)
 `besselK` (typed)
+`besselKe` (typed)
 `besselY` (typed)
 `besselY0` (typed)
 `besselY1` (typed)
+`besselYe` (typed)
 `beta` (typed)
 `betainc` (typed)
+`betaincc` (typed)
 `carlsonRC` (typed)
 `carlsonRD` (typed)
 `carlsonRF` (typed)
@@ -797,6 +808,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ellipticF` (typed)
 `ellipticK` (typed)
 `ellipticPi` (typed)
+`entr` (statistics)
 `erf` (factories)
 `erfc` (typed)
 `erfcinv` (special)
@@ -814,6 +826,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gamma` (factories)
 `gammainc` (typed)
 `gammaincp` (typed)
+`gammaUpper` (typed)
 `gegenbauerC` (special)
 `hankelH1` (special)
 `hankelH2` (special)
@@ -822,28 +835,47 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `hyp0f1` (special)
 `hyp1f1` (special)
 `hyp2f1` (special)
+`igamma` (typed)
 `jacobiCN` (special)
 `jacobiDN` (special)
 `jacobiP` (special)
 `jacobiSN` (special)
+`kelvin` (special)
 `kelvinBei` (special)
+`kelvinBeip` (special)
 `kelvinBer` (special)
+`kelvinBerp` (special)
+`kelvinKei` (special)
+`kelvinKeip` (special)
+`kelvinKer` (special)
+`kelvinKerp` (special)
+`klDiv` (statistics)
 `laguerreL` (typed)
 `lambertW` (typed)
+`legendre` (typed)
 `legendreP` (typed)
 `lerchPhi` (special)
 `lgamma` (typed)
+`loggamma` (typed)
 `logIntegral` (typed)
 `mathieuA` (special)
 `mathieuB` (special)
 `mathieuCe` (special)
+`mathieuCem` (special)
+`mathieuCePrime` (special)
 `mathieuSe` (special)
+`mathieuSem` (special)
+`mathieuSePrime` (special)
 `parabolicCylinderD` (special)
+`parabolicCylinderDPrime` (special)
+`pbdv` (special)
 `pFq` (special)
 `polygamma` (special)
 `polylog` (special)
+`proRad1` (special)
 `riemannSiegelZ` (special)
 `siegelZ` (special)
+`sincUnnormalized` (typed)
 `sinhIntegral` (special)
 `sinIntegral` (typed)
 `sphericalBesselI` (special)
@@ -855,17 +887,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `spheroidalCharacteristic` (special)
 `spheroidalLambda` (special)
 `spheroidalRadial` (special)
+`spheroidalRadialPrime` (special)
 `struveH` (special)
 `struveL` (special)
 `trigamma` (special)
 `wigner3j` (special)
 `wigner6j` (special)
+`wofz` (typed)
 `workerKernel` (typed)
 `zeta` (factories)
 
-**Combinatorics & Number Theory** (84):
+**Combinatorics & Number Theory** (85):
 `bellNumbers` (typed)
 `bernoulli` (typed)
+`bernoulliNumbers` (typed)
 `bigOmega` (numbertheory)
 `binomialMod` (numbertheory)
 `carmichaelLambda` (typed)
@@ -1066,10 +1101,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (94):
+**Probability Distributions** (105):
+`bdtr` (statistics)
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
+`betaincinv` (statistics)
 `betaPDF` (typed)
 `betaQuantile` (statistics)
 `binomialDist` (typed)
@@ -1077,6 +1114,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cauchyCDF` (statistics)
 `cauchyPDF` (statistics)
 `cauchyQuantile` (statistics)
+`cdf` (typed)
+`chdtri` (statistics)
 `chiSquaredCDF` (statistics)
 `chiSquaredDist` (typed)
 `chiSquaredQuantile` (statistics)
@@ -1098,9 +1137,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `fSF` (statistics)
 `gammaCDF` (statistics)
 `gammaDist` (typed)
+`gammainccinv` (statistics)
+`gammaincinv` (statistics)
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`gdtr` (statistics)
+`gdtrix` (statistics)
 `geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
@@ -1121,6 +1164,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `logNormalDist` (typed)
 `multivariateNormal` (typed)
 `nakagamiPDF` (statistics)
+`nbdtr` (statistics)
 `negativeBinomialDist` (typed)
 `noncentralChi2CDF` (statistics)
 `noncentralChi2PDF` (typed)
@@ -1132,6 +1176,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `normalQuantile` (statistics)
 `owensT` (statistics)
 `paretoDist` (typed)
+`pdf` (typed)
+`pdtr` (statistics)
 `pickRandom` (typed)
 `poissonDist` (typed)
 `poissonPMF` (typed)
@@ -1308,7 +1354,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `subset` (factories)
 `zeros` (factories)
 
-**Algebra** (50):
+**Algebra** (51):
 `apart` (typed)
 `cancel` (typed)
 `coefficientList` (typed)
@@ -1330,6 +1376,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isolateRealRoots` (typed)
 `leafCount` (factories)
 `normalForm` (typed)
+`poly1d` (typed)
 `polyadd` (typed)
 `polyder` (typed)
 `polymul` (typed)
@@ -1360,7 +1407,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (39):
+**Computer Algebra System (CAS)** (42):
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -1376,6 +1423,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gradientSymbolic` (cas)
 `groebnerBasis` (cas)
 `implicitDiff` (cas)
+`integral` (numeric)
 `integrate` (cas)
 `inverseLaplace` (cas)
 `inverseLaplaceTransform` (cas)
@@ -1396,7 +1444,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `solveExact` (cas)
 `summation` (cas)
 `symbolicIntegral` (cas)
+`symbolicProd` (cas)
 `symbolicProduct` (cas)
+`symbolicSum` (cas)
 `taylor` (cas)
 `toRadicals` (cas)
 `zTransform` (cas)
@@ -1615,7 +1665,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (84):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -1690,12 +1740,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rayPlaneIntersect` (geometry)
 `rayTriangleIntersect` (geometry)
 `reflectVector` (typed)
+`regions` (geometry)
 `rotateVector2D` (typed)
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
 `sphericalVoronoi` (geometry)
 `triangleArea` (typed)
+`volume` (geometry)
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
@@ -1791,7 +1843,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `unit` (factories)
 `unitToRationalDimension` (scalar)
 
-**Complex Number Utilities** (6):
+**Complex Number Utilities** (7):
+`angle` (typed)
 `arg` (typed)
 `complexCos` (numeric)
 `complexSin` (numeric)
@@ -1895,8 +1948,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (994):
+**Other exports (uncategorized)** (1421):
 `abelianGroup` (typed)
+`absArg` (typed)
 `acosd` (typed)
 `acotd` (typed)
 `AcousticPDEComponent` (pde)
@@ -1904,6 +1958,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `Adams` (numeric)
 `AdamsBDF` (numeric)
 `adaptmesh` (pde)
+`addboundary` (geometry)
 `addCell` (pde)
 `addFace` (pde)
 `addGeometryCell` (pde)
@@ -1911,12 +1966,26 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `addVoid` (pde)
 `adjugate` (numeric)
 `Adjugate` (numeric)
+`AffineTransform` (geometry)
 `Akima1DInterpolator` (numeric)
+`algebraicIntegerQ` (numbertheory)
+`algebraicNumber` (numbertheory)
+`algebraicNumberDenominator` (numbertheory)
+`algebraicNumberNorm` (numbertheory)
+`algebraicNumberPolynomial` (numbertheory)
+`algebraicNumberTrace` (numbertheory)
+`algebraicUnitQ` (numbertheory)
 `allMatch` (typed)
 `allTrue` (typed)
 `alphabeticSort` (typed)
+`alphaSpectrum` (geometry)
+`alphaTriangulation` (geometry)
 `alternatingGroup` (typed)
 `AnalyticGeometry` (pde)
+`angleBisector` (typed)
+`anglePath` (typed)
+`anglePath3D` (typed)
+`angleVector` (typed)
 `anyMatch` (typed)
 `anyTrue` (typed)
 `append` (typed)
@@ -1927,6 +1996,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `arange` (typed)
 `argpartition` (typed)
 `argsort` (typed)
+`around` (typed)
+`Around` (typed)
+`AroundReplace` (typed)
 `array` (typed)
 `ArrayDot` (numeric)
 `ArrayExpand` (numeric)
@@ -1954,11 +2026,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `axiomaticTheory` (typed)
 `babyMonsterGroupB` (typed)
 `balance` (numeric)
+`Ball` (geometry)
 `Band` (numeric)
 `bandpass` (signal)
 `bandstop` (signal)
 `bandwidth` (numeric)
 `barycentric_interpolate` (numeric)
+`barycentricToCartesian` (geometry)
+`baseDecode` (numbertheory)
+`baseEncode` (numbertheory)
 `bellY` (typed)
 `BernsteinBasis` (numeric)
 `bessel` (signal)
@@ -1970,11 +2046,22 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `Bicubic2D` (numeric)
 `BilateralFilter` (signal)
 `Binterp` (numeric)
+`birnbaumImportance` (typed)
 `bisplev` (numeric)
 `bisplrep` (numeric)
+`bitClear` (numbertheory)
+`bitFlip` (numbertheory)
+`bitget` (typed)
+`bitGet` (numbertheory)
+`bitLength` (numbertheory)
 `bitrevorder` (signal)
+`bitset` (typed)
+`bitSet` (numbertheory)
+`bitwiseCount` (typed)
 `block` (typed)
 `blockMap` (typed)
+`blockRandom` (typed)
+`boole` (typed)
 `booleanConsecutiveFunction` (typed)
 `booleanConvert` (typed)
 `booleanCountingFunction` (typed)
@@ -1982,8 +2069,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `booleanMaxterms` (typed)
 `booleanMinimize` (typed)
 `booleanMinterms` (typed)
+`booleanPolygonOp` (geometry)
+`BooleanRegion` (geometry)
 `booleanTable` (typed)
 `booleanVariables` (typed)
+`BootstrapMethod` (typed)
+`boundary` (geometry)
+`boundaryFacets` (geometry)
+`boundaryshape` (geometry)
+`BrayCurtisDistance` (geometry)
 `brk2knt` (numeric)
 `broadcastArrays` (typed)
 `broadcastShapes` (typed)
@@ -1998,23 +2092,34 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `bvp5c` (numeric)
 `bvpinit` (numeric)
 `bvpxtend` (numeric)
+`byteArray` (numbertheory)
+`CanberraDistance` (geometry)
+`cantorStaircase` (typed)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `cases` (typed)
 `cat` (typed)
 `catenate` (typed)
+`ccdf` (typed)
 `cceps` (signal)
 `cconv` (signal)
 `cdf2rdf` (numeric)
+`ceilTo` (typed)
 `cellEdges` (pde)
 `cellFaces` (pde)
 `cellIC` (pde)
 `cellLoad` (pde)
+`cellularAutomaton` (numbertheory)
+`censoredDist` (typed)
 `CenterArray` (numeric)
 `centeredInterval` (numeric)
+`centralMomentGeneratingFunction` (typed)
 `cepstrumArray` (signal)
 `cfirpm` (signal)
 `cgs` (numeric)
+`champernowneNumber` (typed)
+`characterCounts` (numbertheory)
+`characteristicFunction` (typed)
 `characterRange` (typed)
 `characters` (typed)
 `chbpnt` (numeric)
@@ -2022,6 +2127,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cheb1ord` (signal)
 `cheb2ap` (signal)
 `cheb2ord` (signal)
+`checkUnits` (typed)
 `cho_factor` (numeric)
 `cho_solve` (numeric)
 `cho_solve_banded` (numeric)
@@ -2034,7 +2140,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `chop` (typed)
 `choSolve` (numeric)
 `choSolveBanded` (numeric)
+`Circle` (geometry)
+`circlePoints` (typed)
 `circshift` (typed)
+`circumcenter` (geometry)
+`circumcircle` (geometry)
+`cKDTree` (geometry)
 `clarkson_woodruff_transform` (numeric)
 `clarksonWoodruffTransform` (numeric)
 `clusteringTree` (typed)
@@ -2047,37 +2158,52 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `complexOde` (numeric)
 `ComponentExpand` (numeric)
 `composeList` (typed)
+`compositeQ` (numbertheory)
 `computeUncertainty` (cas)
 `concatenate` (typed)
 `cond1` (numeric)
 `conde` (numeric)
 `condeig` (numeric)
 `condi` (numeric)
+`conditioned` (typed)
 `conjunction` (typed)
 `ConservativeConvectionPDETerm` (pde)
+`constantPrecision` (typed)
+`constantUnit` (typed)
 `containsAll` (typed)
 `containsAny` (typed)
 `containsExactly` (typed)
 `containsNone` (typed)
 `containsOnly` (typed)
+`conv` (typed)
 `ConvectionPDETerm` (pde)
+`convert_temperature` (typed)
+`convhulln` (geometry)
 `convmtx` (signal)
 `convn` (signal)
+`convolveAsync` (typed)
 `conwayGroupCo1` (typed)
 `conwayGroupCo2` (typed)
 `conwayGroupCo3` (typed)
 `coordinateBoundingBoxArray` (typed)
 `coordinateBoundsArray` (typed)
+`coprimeQ` (numbertheory)
 `copy` (typed)
 `copyArray` (typed)
+`copysign` (typed)
 `copyto` (typed)
 `coreNilpotentDecomposition` (numeric)
 `CoreNilpotentDecomposition` (numeric)
+`correlateAsync` (typed)
+`CorrelationDistance` (geometry)
 `corrmtx` (signal)
 `cosd` (typed)
+`CosineDistance` (geometry)
 `cospi` (typed)
 `cotd` (typed)
 `countMatches` (typed)
+`covarianceFunction` (typed)
+`coxModelFit` (typed)
 `cplxpair` (signal)
 `cpt` (signal)
 `createAbs` (factories)
@@ -2148,6 +2274,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`criticalAlpha` (geometry)
 `crossBatched` (numeric)
 `csape` (numeric)
 `csapi` (numeric)
@@ -2156,7 +2283,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cscvn` (numeric)
 `csgdel` (pde)
 `csort` (typed)
+`cubature` (numeric)
 `CubicSpline` (numeric)
+`cumulant` (typed)
+`cumulativeSimpson` (numeric)
+`CurrencyConvert` (typed)
 `cycleIndexPolynomial` (typed)
 `cycles` (typed)
 `cyclicGroup` (typed)
@@ -2168,7 +2299,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `deBruijnSequence` (typed)
 `decic` (numeric)
 `decomposition` (numeric)
+`deconv` (typed)
+`decrypt` (numbertheory)
 `decsg` (pde)
+`del2` (numeric)
+`delaunayn` (geometry)
 `deleteAdjacentDuplicates` (typed)
 `deleteArrayElements` (typed)
 `deleteAt` (typed)
@@ -2187,27 +2322,47 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `diagflat` (typed)
 `diagMatrix` (typed)
 `diags` (numeric)
+`differentiate` (numeric)
+`differentiateHessian` (numeric)
+`differentiateJacobian` (numeric)
 `DiffusionPDETerm` (pde)
 `digitalFilter` (signal)
+`digitalSignature` (numbertheory)
+`digitCount` (numbertheory)
 `digitrevorder` (signal)
 `digits` (typed)
+`dihedralAngle` (typed)
 `dihedralGroup` (typed)
+`directedInfinity` (typed)
+`dirichletCharacter` (numbertheory)
 `DirichletCondition` (pde)
+`dirichletL` (numbertheory)
 `DiscreteGeometry` (pde)
 `disjointQ` (typed)
 `disjunction` (typed)
+`Disk` (geometry)
 `dissect` (numeric)
+`distributed` (typed)
+`distributionParameterAssumptions` (typed)
+`distributionParameterQ` (typed)
+`divisible` (numbertheory)
+`divisorSum` (numbertheory)
+`divmod` (typed)
 `dmperm` (numeric)
 `dmsList` (typed)
+`Dodecahedron` (geometry)
 `dop853` (numeric)
 `dsplit` (typed)
 `dStabilityConditions` (numeric)
 `dstack` (typed)
 `dstn` (signal)
 `duplicateFreeQ` (typed)
+`edgeAttachments` (geometry)
 `edgeBC` (pde)
 `edgeIC` (pde)
 `edgeLoad` (pde)
+`edges` (geometry)
+`ediff1d` (numeric)
 `eigBatched` (numeric)
 `eigh` (numeric)
 `eigsK` (numeric)
@@ -2222,32 +2377,44 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `emd` (signal)
 `empty` (typed)
 `emptyLike` (typed)
+`encrypt` (numbertheory)
 `eqtflength` (signal)
 `equilibrate` (numeric)
 `equivalent` (typed)
 `EstimatedBackground` (numeric)
 `etree` (numeric)
+`eulerMatrix` (typed)
 `evaluateCGradient` (pde)
 `evaluateGradient` (pde)
 `evaluateSolution` (pde)
+`evaluateWithUnits` (typed)
 `evaluationMonitor` (numeric)
+`evenQ` (numbertheory)
+`exp2` (typed)
 `expandDims` (typed)
+`expectation` (typed)
 `expmMultiply` (numeric)
 `expmv` (numeric)
 `exprHead` (typed)
 `extract` (typed)
 `extrude` (pde)
 `eye` (typed)
+`fabs` (typed)
 `faceBC` (pde)
 `faceEdges` (pde)
 `faceIC` (pde)
 `faceLoad` (pde)
+`faceNormal` (geometry)
 `facesAttachedToEdges` (pde)
+`factorialMomentGeneratingFunction` (typed)
+`factorIntegerPower` (numbertheory)
 `factorized` (numeric)
 `farFieldBC` (pde)
+`featureEdges` (geometry)
 `fegeometry` (pde)
 `femodel` (pde)
 `fft2` (signal)
+`fft2dAsync` (typed)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
@@ -2256,16 +2423,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `filternorm` (signal)
 `filtic` (signal)
 `filtord` (signal)
+`find` (typed)
 `findBoundaryConditions` (pde)
 `findCell` (pde)
 `findCoefficients` (pde)
+`findConstant` (typed)
 `findElements` (pde)
 `findEquationalProof` (typed)
+`FindGeometricConjectures` (geometry)
 `findInitialConditions` (pde)
 `findList` (typed)
 `findNodes` (pde)
 `findPermutation` (typed)
 `findShortestTour` (typed)
+`findUnits` (typed)
 `finiteAbelianGroupCount` (typed)
 `finiteGroupCount` (typed)
 `fir1` (signal)
@@ -2282,13 +2453,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `fischerGroupFi22` (typed)
 `fischerGroupFi23` (typed)
 `fischerGroupFi24Prime` (typed)
+`fitLocScale` (typed)
 `fixedPointList` (numeric)
+`fixedQuad` (numeric)
 `flattenAt` (typed)
 `flip` (typed)
 `fliplr` (typed)
 `flipud` (typed)
+`floatPower` (typed)
 `floorDivide` (typed)
+`floorTo` (typed)
 `FluidFlowPDEComponent` (pde)
+`fmod` (typed)
 `fn2fm` (numeric)
 `fnbrk` (numeric)
 `fnchg` (numeric)
@@ -2306,32 +2482,50 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `fold` (typed)
 `foldList` (typed)
 `fourierParameters` (signal)
+`fractionalPart` (typed)
 `franke` (numeric)
+`freeBoundary` (geometry)
 `freeQ` (typed)
 `freqspace` (typed)
 `freqz_sos` (signal)
+`frexp` (typed)
+`fromCharacterCode` (numbertheory)
+`fromContinuedFraction` (numbertheory)
+`fromDigits` (numbertheory)
 `fromDMS` (typed)
 `fromfunction` (typed)
+`fromPolarCoordinates` (typed)
+`fromRomanNumeral` (numbertheory)
+`fromSphericalCoordinates` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
 `fsst` (signal)
 `fullLike` (typed)
+`functionInjective` (typed)
+`functionSign` (typed)
 `functionSingularities` (cas)
 `funmMultiplyKrylov` (numeric)
 `fwht` (signal)
 `gather` (typed)
 `gatherBy` (typed)
 `gaussdesign` (signal)
+`gcdExtended` (numbertheory)
 `gcrotmk` (numeric)
+`generateAsymmetricKeyPair` (numbertheory)
 `generateMesh` (pde)
 `generateSymmetricKey` (typed)
+`GeometricScene` (geometry)
 `geometryArea` (pde)
 `geometryFromEdges` (pde)
 `geometryFromMesh` (pde)
 `geometryIntersect` (pde)
 `geomspace` (typed)
+`getExchangeRates` (typed)
+`getRandomGeneratorState` (typed)
+`getUnitDef` (typed)
+`getUnitSystem` (typed)
 `GradientFilter` (signal)
 `griddatan` (numeric)
 `griddedInterpolant` (numeric)
@@ -2353,13 +2547,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `groupStabilizerChain` (typed)
 `gsvd` (numeric)
 `gudermannian` (typed)
+`HalfLine` (geometry)
 `hammingDistance` (typed)
 `haradaNortonGroupHN` (typed)
 `haversineFn` (typed)
+`hazardFunction` (typed)
 `head` (typed)
 `HeatTransferPDEComponent` (pde)
+`heaviside` (typed)
 `heldGroupHe` (typed)
 `HelmholtzPDEComponent` (pde)
+`Hexahedron` (geometry)
 `hfft` (signal)
 `hfft2` (signal)
 `hfftn` (signal)
@@ -2367,14 +2565,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `highpass` (signal)
 `higmanSimsGroupHS` (typed)
 `hilbert` (signal)
+`holes` (geometry)
 `horzcat` (typed)
 `hsplit` (typed)
 `hstack` (typed)
 `hull` (pde)
+`hypotElementwise` (typed)
+`i0` (typed)
+`iccdf` (typed)
 `icceps` (signal)
+`Icosahedron` (geometry)
 `icpt` (signal)
 `idctn` (signal)
 `idht` (signal)
+`idivide` (typed)
 `idstn` (signal)
 `ifft2` (signal)
 `ifftn` (signal)
@@ -2386,19 +2590,37 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ihfftn` (signal)
 `iirdesign` (signal)
 `iirfilter` (signal)
+`ilogccdf` (typed)
+`ilogcdf` (typed)
 `impinvar` (signal)
+`ImplicitRegion` (geometry)
 `implies` (typed)
 `importFactory` (support)
 `importGeometry` (pde)
 `impz` (signal)
 `impzlength` (signal)
 `Inactive` (pde)
+`incenter` (geometry)
+`IndependentPhysicalQuantity` (typed)
+`IndependentUnitDimension` (typed)
 `indices` (typed)
 `inexactNumberQ` (typed)
+`InfiniteLine` (geometry)
+`InflationAdjust` (typed)
 `initmesh` (pde)
 `innerProduct` (numeric)
+`inpolygon` (geometry)
 `insert` (typed)
 `insertArray` (typed)
+`inShape` (geometry)
+`integerExponent` (numbertheory)
+`integerLength` (numbertheory)
+`integerName` (numbertheory)
+`integerPart` (typed)
+`integerReverse` (numbertheory)
+`integral2` (numeric)
+`integral3` (numeric)
+`integralInterpolant` (numeric)
 `interp` (numeric)
 `interp1` (numeric)
 `interp1d` (numeric)
@@ -2414,14 +2636,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `intervalUnion` (numeric)
 `intfilt` (signal)
 `invBatched` (numeric)
+`inverseCDF` (typed)
 `inverseGudermannian` (typed)
 `inverseHaversine` (typed)
 `inversePermutation` (typed)
+`inverseSurvivalFunction` (typed)
 `ipermute` (typed)
 `irfft2` (signal)
 `irfftn` (signal)
 `isAccessorNode` (support)
+`isAlgebraicNumber` (numbertheory)
 `isallpass` (signal)
+`isAround` (typed)
 `isArray` (support)
 `isArrayNode` (support)
 `isAssignmentNode` (support)
@@ -2435,17 +2661,26 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isComplex` (support)
 `isConditionalNode` (support)
 `isConstantNode` (support)
+`isCurrencyAmount` (typed)
 `isDate` (support)
 `isDenseMatrix` (support)
+`isDistribution` (typed)
+`isElementOf` (numbertheory)
+`isf` (typed)
 `isfir` (signal)
 `isFraction` (support)
 `isFunction` (support)
 `isFunctionAssignmentNode` (support)
 `isFunctionNode` (support)
 `isHelp` (support)
+`ishole` (geometry)
 `isin` (typed)
+`isIndependentPhysicalQuantity` (typed)
+`isIndependentUnitDimension` (typed)
 `isIndex` (support)
 `isIndexNode` (support)
+`isinterior` (geometry)
+`isInterior` (geometry)
 `isInterval` (numeric)
 `isLinearOperator` (numeric)
 `islinphase` (signal)
@@ -2455,6 +2690,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ismember` (typed)
 `ismembertol` (typed)
 `isminphase` (signal)
+`isMixedMagnitude` (typed)
 `isNode` (support)
 `isNothing` (typed)
 `isNull` (support)
@@ -2466,11 +2702,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isOperatorNode` (support)
 `isParenthesisNode` (support)
 `isPartitionedMap` (support)
+`isPrimitiveRoot` (numbertheory)
+`isQuantityArray` (typed)
+`isQuantityVariable` (typed)
 `isRange` (support)
 `isRangeNode` (support)
 `isRegExp` (support)
+`isRegionObject` (geometry)
 `isRelationalNode` (support)
 `isResultSet` (support)
+`issimplified` (geometry)
 `issorted` (typed)
 `issortedrows` (typed)
 `issparse` (numeric)
@@ -2501,15 +2742,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `karyTree` (typed)
 `knt2brk` (numeric)
 `knt2mlt` (numeric)
+`kroneckerDelta` (special)
+`lambda2nu` (typed)
 `LaplacianFilter` (signal)
 `last` (typed)
 `latc2tf` (signal)
 `latcfilt` (signal)
+`ldexp` (typed)
+`lebedevRule` (numeric)
 `length` (typed)
 `lengthWhile` (typed)
 `lexicographicSort` (typed)
 `lexsort` (typed)
 `lgmres` (numeric)
+`likelihood` (typed)
 `linspace` (typed)
 `linterp` (numeric)
 `list` (typed)
@@ -2518,8 +2764,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `listInsert` (typed)
 `listPartition` (typed)
 `listSplit` (typed)
+`ln0` (typed)
 `lobpcg` (numeric)
+`locationEquivalenceTest` (typed)
+`logaddexp` (typed)
+`logaddexp2` (typed)
+`logccdf` (typed)
+`logcdf` (typed)
+`logLikelihood` (typed)
+`logpdf` (typed)
+`logpmf` (typed)
 `logpts` (typed)
+`logsf` (typed)
 `logspace` (typed)
 `lowpass` (signal)
 `lp2bp` (signal)
@@ -2541,6 +2797,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mandelbrotSetDistance` (numeric)
 `mandelbrotSetIterationCount` (numeric)
 `mandelbrotSetMemberQ` (numeric)
+`mantissaExponent` (numbertheory)
 `mapApply` (typed)
 `mapAt` (typed)
 `mapIndexed` (typed)
@@ -2565,11 +2822,25 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `matrixNorm` (numeric)
 `matrixTranspose` (typed)
 `maxflat` (signal)
+`MeanAround` (typed)
 `MeanShiftFilter` (signal)
+`mersennePrimeExponent` (numbertheory)
+`mersennePrimeExponentQ` (numbertheory)
 `meshgrid` (typed)
+`MeshRegion` (geometry)
 `minors` (numeric)
 `Minors` (numeric)
+`mixedFractionParts` (typed)
+`MixedMagnitude` (typed)
+`mixedRadix` (numbertheory)
+`mixtureDist` (typed)
 `mkpp` (numeric)
+`modf` (typed)
+`momentConvert` (typed)
+`momentGeneratingFunction` (typed)
+`money` (typed)
+`MonteCarloMethod` (typed)
+`monteCarloTest` (typed)
 `moveaxis` (typed)
 `mpower` (numeric)
 `nand` (typed)
@@ -2578,14 +2849,21 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nanstd` (typed)
 `nanvariance` (typed)
 `ndgrid` (typed)
+`nearestvertex` (geometry)
 `nest` (typed)
 `nestList` (typed)
 `NeumannValue` (pde)
 `newknt` (numeric)
+`newtonCotes` (numeric)
+`newUnitSystem` (typed)
+`nExpectation` (typed)
+`nextafter` (typed)
 `nextFastLen` (signal)
 `nextpow2` (signal)
+`nnlf` (typed)
 `nnz` (numeric)
 `NoClosedFormError` (cas)
+`NondimensionalizationTransform` (typed)
 `noneTrue` (typed)
 `nonzeros` (numeric)
 `nor` (typed)
@@ -2593,14 +2871,36 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `norme` (numeric)
 `normest` (numeric)
 `normi` (numeric)
+`nProbability` (typed)
+`nquad` (numeric)
+`nsidedpoly` (geometry)
+`nsum` (numeric)
+`nu2lambda` (typed)
 `nufft` (signal)
 `nufftn` (signal)
 `num` (typed)
+`numberCompose` (numbertheory)
+`numberDecompose` (numbertheory)
+`numberDigit` (numbertheory)
+`numberExpand` (numbertheory)
+`numberFieldClassNumber` (numbertheory)
+`numberFieldDiscriminant` (numbertheory)
+`numberFieldFundamentalUnits` (numbertheory)
+`numberFieldIntegralBasis` (numbertheory)
+`numberFieldNormRepresentatives` (numbertheory)
+`numberFieldRegulator` (numbertheory)
+`numberFieldRootsOfUnity` (numbertheory)
+`numberFieldSignature` (numbertheory)
+`numboundaries` (geometry)
 `numeratorDenominator` (typed)
+`numericalOrder` (typed)
 `numericalSort` (typed)
 `numericArray` (typed)
 `numol` (pde)
+`numRegions` (geometry)
+`numsides` (geometry)
 `oaconvolve` (signal)
+`oddQ` (numbertheory)
 `ode` (numeric)
 `ode113` (numeric)
 `ode15i` (numeric)
@@ -2624,6 +2924,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ordqz` (numeric)
 `ordschur` (numeric)
 `outer2d` (numeric)
+`overlaps` (geometry)
+`packbits` (typed)
 `pad` (typed)
 `paddata` (typed)
 `padecoef` (numeric)
@@ -2636,18 +2938,24 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `pagesvd` (numeric)
 `pagetranspose` (numeric)
 `parallelAxis` (geometry)
+`parallelGlobalMinimize` (typed)
+`parallelKendallTau` (typed)
+`parallelTheilSen` (typed)
 `partition` (typed)
 `partitionArray` (typed)
+`partitionsQ` (numbertheory)
 `pcg` (numeric)
 `PchipInterpolator` (numeric)
 `pdeInterpolant` (pde)
 `pdepe` (pde)
 `pdesolve` (pde)
 `pdeval` (pde)
+`perfectNumber` (numbertheory)
 `PeriodicBoundaryCondition` (pde)
 `permanent` (numeric)
 `Permanent` (numeric)
 `permutationCycles` (typed)
+`PermutationMethod` (typed)
 `permute` (typed)
 `permuteArray` (typed)
 `permuteDims` (typed)
@@ -2655,11 +2963,54 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `phasedelay` (signal)
 `phasez` (signal)
 `piecewiseExpand` (typed)
+`planarAngle` (typed)
 `planerot` (numeric)
+`pmf` (typed)
+`pointDensity` (typed)
+`pointInRingsStatus` (geometry)
+`pointLocation` (geometry)
+`pointOnSegment2D` (geometry)
+`pointToSegmentDist2D` (geometry)
 `pol2cart` (typed)
 `pol2xy` (typed)
+`poly` (typed)
+`polybuffer` (geometry)
+`polycompanion` (typed)
+`polydiv` (typed)
+`polyeig` (typed)
+`polyfit` (typed)
+`polyfromroots` (typed)
+`Polygon` (geometry)
+`polygonalNumber` (numbertheory)
+`polygonAngle` (typed)
+`polygrid2d` (typed)
+`polygrid3d` (typed)
+`Polyhedron` (geometry)
+`polyhedronAngle` (typed)
+`polyint` (typed)
+`polyIntersect` (geometry)
+`polyline` (typed)
+`polymulx` (typed)
+`polypow` (typed)
+`polyroots` (typed)
+`polyRotate` (geometry)
 `polyscale` (signal)
+`polyScale` (geometry)
+`polyshape` (geometry)
 `polystab` (signal)
+`polysub` (typed)
+`polySubtract` (geometry)
+`polytrim` (typed)
+`polyUnion` (geometry)
+`polyval2d` (typed)
+`polyval3d` (typed)
+`polyvalfromroots` (typed)
+`polyvalm` (typed)
+`polyvalnd` (typed)
+`polyvander` (typed)
+`polyvander2d` (typed)
+`polyvander3d` (typed)
+`polyXor` (geometry)
 `position` (typed)
 `positionIndex` (typed)
 `positionLargest` (typed)
@@ -2670,11 +3021,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ppmak` (numeric)
 `ppval` (numeric)
 `precision` (typed)
+`prepareUnitAxis` (typed)
 `prepend` (typed)
 `prependTo` (typed)
 `prevFastLen` (signal)
+`primes` (numbertheory)
+`privateKey` (numbertheory)
+`probability` (typed)
 `pspectrum` (signal)
 `pspline` (numeric)
+`publicKey` (numbertheory)
+`qmcQuad` (numeric)
 `qmr` (numeric)
 `qr_delete` (numeric)
 `qr_insert` (numeric)
@@ -2685,64 +3042,143 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `qrInsert` (numeric)
 `qrupdate` (numeric)
 `qrUpdate` (numeric)
+`quad2d` (numeric)
+`quadgk` (numeric)
+`quadVec` (numeric)
+`Quantity` (typed)
+`QuantityArray` (typed)
+`QuantityMagnitude` (typed)
+`QuantityUnit` (typed)
+`QuantityVariable` (typed)
+`QuantityVariableCanonicalUnit` (typed)
+`QuantityVariableDimensions` (typed)
+`QuantityVariableIdentifier` (typed)
+`QuantityVariablePhysicalQuantity` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`quotientRemainder` (numbertheory)
+`ramanujanTau` (numbertheory)
+`ramanujanTauL` (numbertheory)
+`ramanujanTauTheta` (numbertheory)
+`ramanujanTauZ` (numbertheory)
+`RandomPoint` (geometry)
+`RandomPointConfiguration` (geometry)
+`randomPrime` (numbertheory)
+`randomStateDraw` (typed)
+`rarerProbability` (typed)
+`rat` (numbertheory)
+`rationalApproximation` (numbertheory)
+`ratios` (typed)
+`rats` (numbertheory)
 `ravel` (typed)
 `rceps` (signal)
 `rcond` (numeric)
 `rcosdesign` (signal)
 `readList` (typed)
+`realAbs` (typed)
+`realDigits` (numbertheory)
 `realExponent` (typed)
+`realIfClose` (typed)
+`reallog` (typed)
+`realpow` (typed)
+`realSign` (typed)
+`realsqrt` (typed)
 `realValuedNumberQ` (typed)
 `reap` (typed)
+`reciprocal` (typed)
 `RectBivariateSpline` (numeric)
+`rectint` (geometry)
 `reducePDEModel` (pde)
+`Region` (geometry)
+`RegionDifference` (geometry)
+`RegionDimension` (geometry)
+`RegionUnion` (geometry)
+`RegularPolygon` (geometry)
+`rem` (typed)
+`removeUnit` (typed)
+`removeUnitSystem` (typed)
 `repeat` (typed)
 `repelem` (typed)
 `replacePart` (typed)
 `repmat` (typed)
+`rescale` (typed)
+`resetExchangeRates` (typed)
 `residuez` (signal)
 `resizeArray` (typed)
 `reverse` (typed)
 `reverseSort` (typed)
 `reverseSortBy` (typed)
+`rewrite` (typed)
 `rfft2` (signal)
 `rfftn` (signal)
+`riddersDerivative` (numeric)
+`riemannR` (numbertheory)
 `riffle` (typed)
+`ringCentroid` (geometry)
+`ringPerimeter` (geometry)
+`rint` (typed)
+`ripleyK` (typed)
 `rkfixed` (numeric)
+`rmboundary` (geometry)
+`rmholes` (geometry)
+`rmslivers` (geometry)
 `roll` (typed)
 `rollaxis` (typed)
+`rollPitchYawMatrix` (typed)
+`romanNumeral` (numbertheory)
+`romb` (numeric)
+`rootOfUnityQ` (numbertheory)
+`roots` (typed)
 `rot90` (typed)
 `rotateTensor` (geometry)
+`roundTo` (typed)
 `rpmak` (numeric)
 `rscvn` (numeric)
 `rsf2csf` (numeric)
 `rsmak` (numeric)
 `rsort` (typed)
+`rudinShapiro` (numbertheory)
+`rvContinuous` (typed)
+`rvDiscrete` (typed)
+`rvHistogram` (typed)
+`SASTriangle` (geometry)
 `satisfiableQ` (typed)
 `scaleFilterSections` (signal)
+`ScalingTransform` (geometry)
 `scan` (typed)
 `scatteredInterpolant` (numeric)
 `searchsorted` (typed)
 `secd` (typed)
 `selectFirst` (typed)
+`separateUnits` (typed)
 `sequenceReplace` (typed)
 `sequenceSplit` (typed)
 `setAccuracy` (typed)
 `setdiff` (typed)
+`setExchangeRates` (typed)
 `setInitialConditions` (pde)
 `setPrecision` (typed)
+`setRandomGeneratorState` (typed)
+`setUnitSystem` (typed)
 `setupRadiation` (pde)
 `setxor` (typed)
+`sf` (typed)
 `shiftdim` (typed)
+`shiftRegisterSequence` (numbertheory)
 `signature` (typed)
-`sincUnnormalized` (typed)
+`signbit` (typed)
+`SignedRegionDistance` (geometry)
+`signedRingArea` (geometry)
+`Simplex` (geometry)
+`simpsonSamples` (numeric)
 `sind` (typed)
 `sinpi` (typed)
 `smooth` (numeric)
+`smoothKernelDistribution` (typed)
+`solidAngle` (typed)
 `solveBatched` (numeric)
 `solveBoxLcp` (numeric)
 `solveFEModel` (pde)
@@ -2750,11 +3186,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `solvepde` (pde)
 `solvepdeeig` (pde)
 `sortArray` (typed)
+`sortboundaries` (geometry)
+`sortregions` (geometry)
 `sortrows` (typed)
 `sos2ss` (signal)
 `sos2zp` (signal)
 `sosfiltfilt` (signal)
 `sow` (typed)
+`spacing` (typed)
 `spalloc` (numeric)
 `spap2` (numeric)
 `spapi` (numeric)
@@ -2771,6 +3210,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sparseKronsum` (numeric)
 `sparseMatrixPower` (numeric)
 `sparseVstack` (numeric)
+`spatialRandomnessTest` (typed)
 `spaugment` (numeric)
 `spbandwidth` (numeric)
 `spcrv` (numeric)
@@ -2797,6 +3237,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`squaresR` (numbertheory)
 `squeezeAxis` (typed)
 `ss2sos` (signal)
 `ss2zp` (signal)
@@ -2808,7 +3249,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `subsequences` (typed)
 `subsetMap` (typed)
 `substitutionSystem` (typed)
+`surfaceArea` (geometry)
 `surfaceToSurfaceSettings` (pde)
+`survivalFunction` (typed)
+`survivalModelFit` (typed)
 `svdappend` (numeric)
 `svdBatched` (numeric)
 `svdsketch` (numeric)
@@ -2816,6 +3260,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `swapaxes` (typed)
 `symamd` (numeric)
 `symbfact` (numeric)
+`symbolicUnits` (typed)
 `symmlq` (numeric)
 `symrcm` (numeric)
 `tail` (typed)
@@ -2823,26 +3268,48 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `takeList` (typed)
 `takeWhile` (typed)
 `tand` (typed)
+`TargetUnits` (typed)
 `tautologyQ` (typed)
 `tf2latc` (signal)
 `tf2sos` (signal)
 `tfqmr` (numeric)
 `thread` (typed)
 `threaded` (typed)
+`thueMorse` (numbertheory)
 `tile` (typed)
 `tobsr` (numeric)
+`toCharacterCode` (numbertheory)
 `tocoo` (numeric)
 `tocsc` (numeric)
 `tocsr` (numeric)
 `todia` (numeric)
 `todok` (numeric)
 `tolil` (numeric)
+`toPolarCoordinates` (typed)
+`toSI` (typed)
+`toSphericalCoordinates` (typed)
 `TotalVariationFilter` (signal)
+`toUnitSystem` (typed)
 `tpaps` (numeric)
 `traceOffset` (numeric)
+`trainClassifier` (typed)
+`transformedDist` (typed)
+`TransformedRegion` (geometry)
+`translate` (geometry)
+`TranslationTransform` (geometry)
+`trapezoid` (numeric)
 `tri` (typed)
+`Triangle` (geometry)
+`triangleConstruct` (typed)
+`triangulation` (geometry)
+`triangulationIsConnected` (geometry)
 `trimdata` (typed)
 `trimZeros` (typed)
+`trunc` (typed)
+`truncatedDist` (typed)
+`truncTo` (typed)
+`tsearchn` (geometry)
+`turningdist` (geometry)
 `union` (typed)
 `union1d` (typed)
 `unique` (typed)
@@ -2851,10 +3318,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `uniqueInverse` (typed)
 `uniquetol` (typed)
 `uniqueValues` (typed)
+`UnitaryMatrix` (typed)
+`UnitaryMatrixQ` (typed)
+`unitInfo` (typed)
+`unitize` (typed)
+`unitSystems` (typed)
 `unmesh` (numeric)
 `unmkpp` (numeric)
+`unpackbits` (typed)
 `unstack` (typed)
 `upTo` (typed)
+`value` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -2872,14 +3346,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3Sub` (geometry)
 `vecnorm` (numeric)
 `vector_norm` (numeric)
+`vectorAngle` (typed)
 `vectorNorm` (numeric)
+`verifyDigitalSignature` (numbertheory)
 `vertcat` (typed)
+`vertexAttachments` (geometry)
 `vertexBC` (pde)
 `vertexIC` (pde)
 `vertexLoad` (pde)
+`vertexNormal` (geometry)
 `vmd` (signal)
+`voronoin` (geometry)
 `vsplit` (typed)
 `vstack` (typed)
+`withLocScale` (typed)
 `wolframRange` (typed)
 `wvd` (signal)
 `xcorr2` (signal)
@@ -2891,21 +3371,38 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `yulewalk` (signal)
 `zerosLike` (typed)
 
-### Constants & values (83)
+### Constants & values (150)
 
+`$UnitSystem`
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
+`atto`
 `avogadro`
+`barrel`
+`bbl`
+`blob`
 `bohrMagneton`
 `bohrRadius`
 `boltzmann`
+`Btu_th`
+`BUILTIN_UNIT_SYSTEMS`
+`calorie_IT`
+`carat`
 `CAS_BATCH_THRESHOLD`
+`centi`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
+`complexInfinity`
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
+`cryptographicEllipticCurveNames`
+`CURRENCY_DIMENSION`
+`CURRENCY_META`
+`deci`
 `DEFAULT_MUTATION_WEIGHTS`
+`degreeRad`
+`deka`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
 `EARTH_RADIUS_KM`
@@ -2913,26 +3410,43 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `electricConstant`
 `electronMass`
 `elementaryCharge`
+`eulerGamma`
 `EVALUATE_SCOPE_OMIT`
+`exa`
+`exbi`
 `faraday`
+`femto`
+`fermi`
 `fermiCoupling`
 `fineStructure`
 `firstRadiation`
+`fluid_ounce_imp`
+`gallon_imp`
 `gasConstant`
 `GAUSS_WORKER_THRESHOLD`
+`gibi`
+`giga`
 `GL4_A`
 `GL4_B`
 `GL4_C`
+`glaisher`
+`goldenAngle`
 `GPU_ELEMENTWISE_OPS`
 `GPU_MIN_ELEMENTS`
 `GPU_REDUCE_OPS`
 `gravitationConstant`
 `gravity`
 `hartreeEnergy`
+`hecto`
+`indeterminate`
 `inverseConductanceQuantum`
 `josephson`
+`khinchin`
+`kibi`
+`kilo`
 `klitzing`
 `loschmidt`
+`mach`
 `machineEpsilon`
 `machinePrecision`
 `magneticConstant`
@@ -2942,18 +3456,30 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `maxMachineNumber`
 `maxNumber`
 `maxPrecision`
+`mebi`
+`mega`
+`micro`
+`micron`
+`milli`
 `minMachineNumber`
 `minNumber`
 `minPrecision`
+`mmHg`
 `molarMass`
 `molarMassC12`
 `molarPlanckConstant`
 `molarVolume`
 `MUTATE_CONSTANT_NEGATE_PROBABILITY`
+`nano`
+`nautical_mile`
 `neutronMass`
 `nodeOperations`
 `nothing`
 `nuclearMagneton`
+`pebi`
+`peta`
+`physical_constants`
+`pico`
 `planckCharge`
 `planckConstant`
 `planckLength`
@@ -2962,24 +3488,46 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `planckTime`
 `protonMass`
 `quantumOfCirculation`
+`quecto`
+`quetta`
+`Rationals`
 `reducedPlanckConstant`
+`ronna`
+`ronto`
 `rydberg`
 `sackurTetrode`
 `scalar`
+`scipyConstants`
 `secondRadiation`
 `simplifyUtil`
+`slug`
 `spectralRadiance`
 `speedOfLight`
 `stefanBoltzmann`
+`survey_foot`
+`survey_mile`
+`tebi`
+`tera`
 `thomsonCrossSection`
+`ton_TNT`
+`troy_ounce`
+`troy_pound`
+`undefinedValue`
 `vacuumImpedance`
 `WASM_INTERP_THRESHOLD`
 `weakMixingAngle`
 `wienDisplacement`
+`yobi`
+`yocto`
+`yotta`
+`zebi`
+`zepto`
+`zetta`
 
-### Classes & types (55)
+### Classes & types (74)
 
 `AAA`
+`AlphaShape`
 `ArgumentsError`
 `BarycentricInterpolator`
 `BezierSurface`
@@ -2989,12 +3537,19 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `BSpline`
 `BSplineSurface`
 `BsrMatrix`
+`CensoredData`
 `CenteredInterval`
 `Chain`
+`ClassifierFunction`
 `CloughTocher2DInterpolator`
+`ConvexHull`
 `CooMatrix`
+`Covariance`
 `CscMatrix`
 `CsrMatrix`
+`Delaunay`
+`DelaunayTriangulation`
+`DenseOutput`
 `DiaMatrix`
 `DigitalFilter`
 `DokMatrix`
@@ -3004,9 +3559,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `FibonacciHeap`
 `Halton`
 `Help`
+`HermiteDenseOutput`
 `ImmutableDenseMatrix`
+`IntegralInterpolant`
 `Interval`
 `IvpSolution`
+`KDTree`
 `LaplacianNd`
 `LatinHypercube`
 `LilMatrix`
@@ -3017,23 +3575,31 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `ODEResults`
+`OdeSolution`
 `OdeSolver`
 `Parser`
 `PDEGeometry`
 `PDEInterpolant`
 `PDEModel`
 `PoissonDisk`
+`Poly1d`
+`PolynomialDenseOutput`
+`Polyshape`
 `PPoly`
 `QMCEngine`
 `ReducedStructuralModel`
 `ReducedThermalModel`
 `RegularGridInterpolator`
+`RigidTransform`
+`Rotation`
 `Sobol`
 `Spa`
 `StationaryResults`
 `SuperLU`
 `TimeDependentResults`
+`Triangulation`
 `UnivariateSpline`
+`Voronoi`
 
 ### Namespace aggregates (16)
 

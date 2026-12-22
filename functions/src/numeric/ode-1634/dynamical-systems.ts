@@ -18,7 +18,7 @@
 
 import { Complex } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, eig } from '@danielsimonjr/mathts-matrix';
-import { solveLinearSystem } from './specs.js';
+import { solveOdeLinearSystem } from './specs.js';
 import type {
   OdeComplexInput,
   DiscreteStabilityClass,
@@ -149,7 +149,7 @@ function newtonFixedPointND(
       xP[j] = x[j];
     }
 
-    const dx = solveLinearSystem(
+    const dx = solveOdeLinearSystem(
       J,
       g.map((v) => -v)
     );

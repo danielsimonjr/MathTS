@@ -1964,6 +1964,174 @@ export class MathWorkerPool {
   }
 
   /**
+   * Partition outer indices `0..n-1` into up to `numWorkers` bands with
+   * approximately equal upper-triangular pair counts `(n - 1 - i)`.
+   */
+  private balancedPairRowBands(n: number, numWorkers: number): Array<[number, number]> {
+    const k = Math.max(1, Math.min(numWorkers, n - 1));
+    const totalPairs = (n * (n - 1)) / 2;
+    const bands: Array<[number, number]> = [];
+    let startI = 0;
+    for (let w = 0; w < k && startI < n - 1; w++) {
+      let endI: number;
+      if (w === k - 1) {
+        endI = n - 1;
+      } else {
+        const remainingFrac = 1 - (w + 1) / k;
+        const targetRemainingPairs = totalPairs * remainingFrac;
+        // Solve m*(m-1)/2 ~= targetRemainingPairs for m = n - endI
+        const m = Math.max(1, Math.round((1 + Math.sqrt(1 + 8 * targetRemainingPairs)) / 2));
+        endI = Math.min(n - 1, Math.max(startI + 1, n - m));
+      }
+      if (endI > startI) {
+        bands.push([startI, endI]);
+        startI = endI;
+      }
+    }
+    return bands;
+  }
+
+  /**
+   * Count concordant (`P`) and discordant (`Q`) pairs for Kendall's rank
+   * correlation across balanced upper-triangular row bands.
+   *
+   * @param x - First numeric sample vector.
+   * @param y - Second numeric sample vector of equal length.
+   * @param options - Optional task dispatch options.
+   * @returns Parallel result carrying `{ P, Q }`.
+   */
+  async kendallTauPairs(
+    x: Float64Array,
+    y: Float64Array,
+    options?: TaskOptions
+  ): Promise<ParallelResult<{ P: number; Q: number }>> {
+    x = toFloat64Data('kendallTauPairs', x);
+    y = toFloat64Data('kendallTauPairs', y);
+    const n = x.length;
+    const start = performance.now();
+
+    if (n < 2 || !this.shouldParallelize(n, options)) {
+      let P = 0;
+      let Q = 0;
+      for (let i = 0; i < n; i++) {
+        const xi = x[i];
+        const yi = y[i];
+        for (let j = i + 1; j < n; j++) {
+          const s = Math.sign(x[j] - xi) * Math.sign(y[j] - yi);
+          if (s > 0) P++;
+          else if (s < 0) Q++;
+        }
+      }
+      return {
+        result: { P, Q },
+        duration: performance.now() - start,
+        chunks: 1,
+        parallelized: false,
+        workersUsed: 0,
+      };
+    }
+
+    const numWorkers = Math.max(1, this.config.maxWorkers);
+    const bands = this.balancedPairRowBands(n, numWorkers);
+    const xBuf = exactBuffer(x);
+    const yBuf = exactBuffer(y);
+    const tasks: Promise<[number, number]>[] = bands.map(([startI, endI]) =>
+      this.exec<[number, number]>(
+        'kendallTauPairsChunk',
+        [xBuf, yBuf, startI, endI],
+        this.xo(options)
+      )
+    );
+
+    const partials = await Promise.all(tasks);
+    let P = 0;
+    let Q = 0;
+    for (const [p, q] of partials) {
+      P += p;
+      Q += q;
+    }
+
+    return {
+      result: { P, Q },
+      duration: performance.now() - start,
+      chunks: tasks.length,
+      parallelized: true,
+      workersUsed: tasks.length,
+    };
+  }
+
+  /**
+   * Compute all pairwise slopes `(y[j] - y[i]) / (x[j] - x[i])` where `x[j] !== x[i]`
+   * across balanced upper-triangular row bands, returning a single `Float64Array`
+   * in exact lexicographic `(i, j)` pair order.
+   *
+   * @param x - Predictor numeric vector.
+   * @param y - Response numeric vector of equal length.
+   * @param options - Optional task dispatch options.
+   * @returns Parallel result carrying the pairwise slopes `Float64Array`.
+   */
+  async theilSenSlopes(
+    x: Float64Array,
+    y: Float64Array,
+    options?: TaskOptions
+  ): Promise<ParallelResult<Float64Array>> {
+    x = toFloat64Data('theilSenSlopes', x);
+    y = toFloat64Data('theilSenSlopes', y);
+    const n = x.length;
+    const start = performance.now();
+
+    if (n < 2 || !this.shouldParallelize(n, options)) {
+      const maxPairs = (n * (n - 1)) / 2;
+      const out = new Float64Array(maxPairs);
+      let k = 0;
+      for (let i = 0; i < n; i++) {
+        const xi = x[i];
+        const yi = y[i];
+        for (let j = i + 1; j < n; j++) {
+          const dx = x[j] - xi;
+          if (dx !== 0) {
+            out[k++] = (y[j] - yi) / dx;
+          }
+        }
+      }
+      return {
+        result: k === maxPairs ? out : out.slice(0, k),
+        duration: performance.now() - start,
+        chunks: 1,
+        parallelized: false,
+        workersUsed: 0,
+      };
+    }
+
+    const numWorkers = Math.max(1, this.config.maxWorkers);
+    const bands = this.balancedPairRowBands(n, numWorkers);
+    const xBuf = exactBuffer(x);
+    const yBuf = exactBuffer(y);
+    const tasks: Promise<ArrayBuffer>[] = bands.map(([startI, endI]) =>
+      this.exec<ArrayBuffer>('theilSenSlopesChunk', [xBuf, yBuf, startI, endI], this.xo(options))
+    );
+
+    const buffers = await Promise.all(tasks);
+    const chunks = buffers.map((buf) => new Float64Array(buf));
+    let total = 0;
+    for (const c of chunks) total += c.length;
+    const result = new Float64Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      result.set(c, offset);
+      offset += c.length;
+    }
+
+    return {
+      result,
+      duration: performance.now() - start,
+      chunks: tasks.length,
+      parallelized: true,
+      workersUsed: tasks.length,
+    };
+  }
+
+  /**
    * Compute histogram in parallel
    */
   async histogram(

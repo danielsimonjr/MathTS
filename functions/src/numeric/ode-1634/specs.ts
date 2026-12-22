@@ -482,7 +482,7 @@ function inlineLuSolve(A: readonly (readonly number[])[], b: readonly number[]):
 }
 
 /** Solve `A x = b`, returning `null` if `A` is singular. */
-export function solveLinearSystem(
+export function solveOdeLinearSystem(
   A: readonly (readonly number[])[],
   b: readonly number[]
 ): number[] | null {

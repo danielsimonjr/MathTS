@@ -40,3 +40,4 @@ export * from './array-dispatch/bessel.js';
 export * from './array-dispatch/airy.js';
 export * from './array-dispatch/log-gamma-dd.js';
 export * from './array-dispatch/elliptic.js';
+export * from './array-dispatch/orthogonal-poly.js';

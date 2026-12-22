@@ -52,6 +52,7 @@ export {
 export { dct, idct, dst, idst, dwt } from './signal-processing/transforms.js';
 export {
   fft2d,
+  fft2dAsync,
   fourier,
   invFourier,
   hilbertTransform,
@@ -62,7 +63,12 @@ export { lowpassFilter, highpassFilter, bandpassFilter } from './signal-processi
 export { resample } from './signal-processing/resample.js';
 export { medfilt } from './signal-processing/median.js';
 export { windowFunction } from './signal-processing/windows.js';
-export { convolve, correlate } from './signal-processing/direct-convolution.js';
+export {
+  convolve,
+  convolveAsync,
+  correlate,
+  correlateAsync,
+} from './signal-processing/direct-convolution.js';
 export {
   welchPSD,
   bartlettPSD,
