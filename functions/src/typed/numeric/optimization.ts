@@ -1,5 +1,6 @@
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { createSeededRng, isDeterministic, mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { computePool } from '@danielsimonjr/mathts-parallel';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
@@ -27,6 +28,7 @@ import type { HessianUpdateStrategy } from '../../numeric/optimize/hessian-updat
 import { OptimizeResult, type SciPyConstraint } from '../../numeric/optimize/results.js';
 import { assertKnownOptions, type BoxBoundsInput } from '../../numeric/optimize/validation.js';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
+import { validateClosureSource } from '../integration.js';
 type f64 = number;
 type i32 = number;
 
@@ -303,6 +305,109 @@ export const globalMinimize = /* @__PURE__ */ optimizerWithMatrixResult(
       [values.length, 1]
     )
 );
+
+/**
+ * Options for {@link parallelGlobalMinimize}.
+ */
+export interface ParallelGlobalMinimizeOptions extends MinimizeOptions {
+  /** Number of independent multi-start Nelder-Mead restarts (default 20). */
+  nHops?: i32;
+  /**
+   * Number of worker tasks to fan multi-start restarts across (default `1`).
+   *
+   * - `1` (default): runs all starts serially on the main thread.
+   * - `> 1`: caller opt-in to distribute starts across `computePool` workers
+   *   when the pool is ready and deterministic mode is off. The objective `f`
+   *   must be a self-contained pure closure (checked by `validateClosureSource`).
+   */
+  workerCount?: i32;
+  /** Optional integer PRNG seed for reproducible multi-start initial points. */
+  seed?: i32;
+}
+
+/**
+ * Asynchronous multi-start global minimization with caller-opt-in Web Worker
+ * fan-out (`{ workerCount }`, Wave 4.3).
+ *
+ * Mirrors the opt-in worker contract of `parallelGaussQuad` / `parallelRomberg`:
+ * the synchronous {@link globalMinimize} is unchanged, and `parallelGlobalMinimize`
+ * distributes the `nHops` independent Nelder-Mead starts across up to
+ * `workerCount` workers only when `workerCount > 1`, `nHops >= 2`,
+ * `computePool.isReady()`, and deterministic mode is off. In all other cases it
+ * executes the exact same starting points serially on the main thread.
+ *
+ * @param f - Objective function `(x: number[]) => number` (must be self-contained when `workerCount > 1`)
+ * @param boundsInput - One `[lo, hi]` pair per dimension (nested array or matrix)
+ * @param opts - Multi-start, Nelder-Mead, optional `seed`, and `{ workerCount }` options
+ * @returns Promise of the minimizing coordinates (matching the bounds container type)
+ *
+ * @example
+ * await parallelGlobalMinimize((x) => (x[0] - 1) ** 2 + (x[1] + 2) ** 2, [[-5, 5], [-5, 5]], { nHops: 16, workerCount: 4, seed: 42 })
+ */
+export async function parallelGlobalMinimize(
+  f: (x: number[]) => f64,
+  boundsInput: ReadonlyArray<readonly [number, number]>,
+  opts?: ParallelGlobalMinimizeOptions
+): Promise<number[]>;
+export async function parallelGlobalMinimize(
+  f: (x: number[]) => f64,
+  boundsInput: VectorMatrix,
+  opts?: ParallelGlobalMinimizeOptions
+): Promise<OutputMatrix>;
+export async function parallelGlobalMinimize(
+  f: (x: number[]) => f64,
+  boundsInput: OptimizerBounds,
+  opts?: ParallelGlobalMinimizeOptions
+): Promise<number[] | OutputMatrix>;
+export async function parallelGlobalMinimize(
+  f: (x: number[]) => f64,
+  boundsInput: OptimizerBounds,
+  opts?: ParallelGlobalMinimizeOptions
+): Promise<number[] | OutputMatrix> {
+  const bounds = optimizerBounds(boundsInput);
+  const nHops = Math.max(1, Math.floor(opts?.nHops ?? 20));
+  const workerCount = opts?.workerCount ?? 1;
+  const tol = opts?.tol ?? 1e-8;
+  const maxIter = opts?.maxIter ?? 200;
+  const step = opts?.step ?? 0.1;
+
+  const nextRand = opts?.seed !== undefined ? createSeededRng(opts.seed).next : () => Math.random();
+  const starts: number[][] = new Array(nHops);
+  for (let hop = 0; hop < nHops; hop++) {
+    starts[hop] = bounds.map(([lo, hi]) => lo + nextRand() * (hi - lo));
+  }
+
+  let bestX: number[];
+  if (!isDeterministic() && workerCount > 1 && nHops >= 2 && computePool.isReady()) {
+    const fnSource = f.toString();
+    validateClosureSource(fnSource);
+    const res = await computePool.multiStartMinimizeFanOut(fnSource, starts, workerCount, {
+      tol,
+      maxIter,
+      step,
+    });
+    bestX = res.bestX;
+  } else {
+    bestX = starts[0];
+    let bestF = Number.POSITIVE_INFINITY;
+    for (let hop = 0; hop < nHops; hop++) {
+      const localMin = minimizeArray(f, starts[hop], { tol, maxIter, step });
+      const fv = f(localMin);
+      if (fv < bestF) {
+        bestF = fv;
+        bestX = localMin;
+      }
+    }
+  }
+
+  return matrixVector(boundsInput)
+    ? matrixResult(
+        boundsInput,
+        bestX.map((value) => [value]),
+        [bestX.length, 1]
+      )
+    : bestX;
+}
 
 /**
  * Pivot limit for the column-equilibrated normal equations of {@link leastSquares}.

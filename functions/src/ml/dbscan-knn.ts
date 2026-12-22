@@ -16,6 +16,13 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
+import {
+  WASM_PAIRWISE_MIN_DIM,
+  getLoadedWasmModule,
+  pairwiseSqDistSelfWasm,
+  pairwiseSqDistWasm,
+  wasmPolicyAllows,
+} from '@danielsimonjr/mathts-core/internal';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor
  * (Phase 3 Task 4 — ML primitives).
@@ -36,9 +43,33 @@ function euclidean(a: number[], b: number[]): number {
   return Math.sqrt(sum);
 }
 
+function flattenRows(rows: number[][], d: number): Float64Array {
+  const flat = new Float64Array(rows.length * d);
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const off = i * d;
+    for (let j = 0; j < d; j++) flat[off + j] = row[j];
+  }
+  return flat;
+}
+
 /** Indices of all points within `eps` of `points[i]` (brute-force, includes `i` itself). */
-function regionQuery(points: number[][], i: number, eps: number): number[] {
+function regionQuery(
+  points: number[][],
+  i: number,
+  eps: number,
+  sqDists: Float64Array | null,
+  epsSq: number
+): number[] {
   const neighbors: number[] = [];
+  if (sqDists !== null) {
+    const n = points.length;
+    const base = i * n;
+    for (let j = 0; j < n; j++) {
+      if (sqDists[base + j] <= epsSq) neighbors.push(j);
+    }
+    return neighbors;
+  }
   for (let j = 0; j < points.length; j++) {
     if (euclidean(points[i], points[j]) <= eps) neighbors.push(j);
   }
@@ -72,11 +103,23 @@ function dbscanValue(points: number[][], eps: number, minPts: number): number[] 
   const n = points.length;
   const labels = new Array<number>(n).fill(-2); // -2 = unvisited, -1 = noise, >= 0 = cluster id
   let clusterId = -1;
+  const d = n > 0 ? points[0].length : 0;
+  let sqDists: Float64Array | null = null;
+  if (
+    n > 0 &&
+    d >= WASM_PAIRWISE_MIN_DIM &&
+    eps >= 0 &&
+    wasmPolicyAllows('pairwise_sq_dist_ptr', n * n * d) &&
+    getLoadedWasmModule() !== null
+  ) {
+    sqDists = pairwiseSqDistSelfWasm(flattenRows(points, d), n, d);
+  }
+  const epsSq = eps * eps;
 
   for (let i = 0; i < n; i++) {
     if (labels[i] !== -2) continue; // already visited
 
-    const neighbors = regionQuery(points, i, eps);
+    const neighbors = regionQuery(points, i, eps, sqDists, epsSq);
     if (neighbors.length < minPts) {
       labels[i] = -1; // provisional noise; may be claimed as a border point later
       continue;
@@ -94,7 +137,7 @@ function dbscanValue(points: number[][], eps: number, minPts: number): number[] 
       if (labels[j] !== -2) continue; // already assigned to some cluster
       labels[j] = clusterId;
 
-      const jNeighbors = regionQuery(points, j, eps);
+      const jNeighbors = regionQuery(points, j, eps, sqDists, epsSq);
       if (jNeighbors.length >= minPts) {
         for (const k of jNeighbors) {
           if (labels[k] === -2 || labels[k] === -1) seeds.push(k);
@@ -109,6 +152,34 @@ function dbscanValue(points: number[][], eps: number, minPts: number): number[] 
 /** Indices of the `k` nearest rows in `train` to `q`, sorted nearest-first. */
 function kNearestIndices(train: number[][], q: number[], k: number): number[] {
   return rankNearest(train, q, k, euclidean);
+}
+
+/** Batch k-nearest indices for every row in `query` using SIMD WASM when eligible. */
+function batchKNearestIndices(train: number[][], query: number[][], k: number): number[][] {
+  const n = train.length;
+  const m = query.length;
+  const d = n > 0 ? train[0].length : 0;
+  if (
+    n > 0 &&
+    m > 0 &&
+    d >= WASM_PAIRWISE_MIN_DIM &&
+    wasmPolicyAllows('pairwise_sq_dist_ptr', m * n * d) &&
+    getLoadedWasmModule() !== null
+  ) {
+    const sqDists = pairwiseSqDistWasm(flattenRows(query, d), flattenRows(train, d), m, n, d);
+    if (sqDists !== null) {
+      const count = Math.min(k, n);
+      const out = new Array<number[]>(m);
+      for (let qi = 0; qi < m; qi++) {
+        const base = qi * n;
+        const idx = Array.from({ length: n }, (_, j) => j);
+        idx.sort((a, b) => sqDists[base + a] - sqDists[base + b] || a - b);
+        out[qi] = idx.slice(0, count);
+      }
+      return out;
+    }
+  }
+  return query.map((q) => kNearestIndices(train, q, k));
 }
 
 function nearestPredictor<T extends string | number>(
@@ -178,8 +249,8 @@ function knnClassifyValue(
   query: number[][],
   k: number
 ): (number | string)[] {
-  return query.map((q) => {
-    const idx = kNearestIndices(train, q, k);
+  const neighborLists = batchKNearestIndices(train, query, k);
+  return neighborLists.map((idx) => {
     const counts = new Map<number | string, number>();
     for (const i of idx) {
       const lbl = labels[i];
@@ -221,8 +292,8 @@ function knnRegressValue(
   query: number[][],
   k: number
 ): number[] {
-  return query.map((q) => {
-    const idx = kNearestIndices(train, q, k);
+  const neighborLists = batchKNearestIndices(train, query, k);
+  return neighborLists.map((idx) => {
     const sum = idx.reduce((acc, i) => acc + targets[i], 0);
     return sum / idx.length;
   });

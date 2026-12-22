@@ -34,6 +34,11 @@ export interface WasmBand {
  * cubic-spline tridiagonal solve 1.3-1.6, tan/atan/cot/exp/log2/expm1/sinh/tanh 0.94-1.57,
  * Bessel/Airy/elliptic/Carlson 0.93-1.30, erfc 0.98-1.00, argsort 0.92-1.13. apply_window
  * and rank have no public caller.
+ *
+ * Wave 1.2 (#1803, measured 2026-12-22 on Node 22, two runs, 1K/16K/131K):
+ * Kept on JS (did not beat 0.9 in both runs): hermiteH 0.98-1.03 (131K),
+ * laguerreL 0.92-0.97, erfi 0.86/0.94 (131K), expIntegralEi 0.87/0.91 (131K),
+ * logIntegral 1.00/0.95 (131K).
  */
 const WASM_DISPATCH_POLICY: Readonly<Record<string, WasmBand>> = {
   // Element-wise (public `abs`, `sin`, ... on a Float64Array).
@@ -53,12 +58,30 @@ const WASM_DISPATCH_POLICY: Readonly<Record<string, WasmBand>> = {
   poly_fit_f64: { min: 1024 },
   cheb_fit_f64: { min: 1024 },
   legendre_fit_f64: { min: 1024 },
+  // Orthogonal polynomial pointer-ABI array drivers (Wave 1.2, 2026-12-22, Node 22, two runs):
+  chebyshev_t_ptr: { min: 1024 }, // 1K 0.22/0.40 · 16K 0.29/0.39 · 131K 0.30/0.29
+  legendre_p_ptr: { min: 1024 }, // 1K 0.76/0.78 · 16K 0.65/0.65 · 131K 0.53/0.54
   // Only the largest measured size wins: sort (median, quantile) 0.78/0.81 and 0.77/0.79 at 1M;
   // 131K was 0.90-1.05.
   // lgamma (#1872, the double-double kernel shared with the JS scalar; two runs, 2026-11-30):
   // 1K 0.95/0.92, 16K 1.02/0.90, 131K 0.87/0.86, 1M 0.69/0.77. Faster in both runs from 131K.
   lgamma_f64: { min: 131072 },
   sort_f64: { min: 1048576 },
+  // Wave 3.1 (#1803, two runs on Node 22, 2026-12-22):
+  // kmeans_assign_ptr (metric n*k*d): 512K 0.415/0.458, 2.56M 0.427/0.476, 10.24M 0.381/0.366.
+  // pairwise_sq_dist_ptr (metric nA*nB*d, d >= 16): 8.4M 0.260/0.511, 33.5M 0.519/0.617.
+  kmeans_assign_ptr: { min: 262144 },
+  pairwise_sq_dist_ptr: { min: 4194304 },
+  // Wave 3.2 (#1803, two runs on Node 22, 2026-12-22):
+  // csr_matvec_ptr (metric nnz): 10K 0.705/0.805, 100K 0.625/0.610, 1M 0.801/0.868.
+  // csr_pagerank_ptr (metric nnz): 80K 0.458/0.514, 200K 0.593/0.714.
+  // csr_eigenvector_centrality_ptr (metric nnz): 80K 0.330/0.393, 200K 0.513/0.204.
+  csr_matvec_ptr: { min: 10000 },
+  csr_pagerank_ptr: { min: 32768 },
+  csr_eigenvector_centrality_ptr: { min: 32768 },
+  // Wave 3.3 (#1803, two runs on Node 22, 2026-12-22):
+  // interpn_linear_ptr (metric nQueries * 2^dims): 262K (3D) 0.544/0.598, 262K (4D) 0.743/0.574.
+  interpn_linear_ptr: { min: 131072 },
 };
 
 /**

@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2226 exports).
+> `@danielsimonjr/mathts-functions` (2232 exports).
 
 ### Functions by category
 
@@ -2253,7 +2253,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rate` (finance)
 `TimeValue` (finance)
 
-**Other exports (uncategorized)** (531):
+**Other exports (uncategorized)** (537):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -2317,8 +2317,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `computeUncertainty` (cas)
 `convmtx` (signal)
 `convn` (signal)
+`convolveAsync` (typed)
 `copy` (typed)
 `copyArray` (typed)
+`correlateAsync` (typed)
 `corrmtx` (signal)
 `cosd` (typed)
 `cospi` (typed)
@@ -2423,6 +2425,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `eye` (typed)
 `factorized` (numeric)
 `fft2` (signal)
+`fft2dAsync` (typed)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
@@ -2648,6 +2651,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `onesLike` (typed)
 `OptimizeResult` (numeric)
 `parallelAxis` (geometry)
+`parallelGlobalMinimize` (typed)
+`parallelKendallTau` (typed)
+`parallelTheilSen` (typed)
 `partialFractionElements` (cas)
 `partialFractions` (cas)
 `pcg` (numeric)

@@ -11,7 +11,12 @@ import {
  */
 import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
 import { correctEigs } from '@danielsimonjr/mathts-matrix/internal';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import {
+  getLoadedWasmModule,
+  kmeansAssignWasm,
+  notSquareError,
+  wasmPolicyAllows,
+} from '@danielsimonjr/mathts-core/internal';
 
 const _eigs = (m: number[][]) =>
   correctEigs(
@@ -78,22 +83,53 @@ export function kmeans(
   const labels = new Array<number>(n).fill(0);
   let iterations = 0;
   let converged = false;
+  // Flatten points once when the WASM k-means assignment path is eligible.
+  let xFlat: Float64Array | null = null;
+  let cFlat: Float64Array | null = null;
+  if (d > 0 && wasmPolicyAllows('kmeans_assign_ptr', n * k * d) && getLoadedWasmModule() !== null) {
+    xFlat = new Float64Array(n * d);
+    for (let i = 0; i < n; i++) {
+      const row = data[i];
+      const off = i * d;
+      for (let j = 0; j < d; j++) xFlat[off + j] = row[j];
+    }
+    cFlat = new Float64Array(k * d);
+  }
   for (let iter = 0; iter < maxIter; iter++) {
     iterations = iter + 1;
     let changed = false;
-    for (let i = 0; i < n; i++) {
-      let best = 0;
-      let bestD = Infinity;
+    let wasmAssigned: { labels: Int32Array; inertia: number } | null = null;
+    if (xFlat !== null && cFlat !== null) {
       for (let c = 0; c < k; c++) {
-        const dd = dist2(data[i], centroids[c]);
-        if (dd < bestD) {
-          bestD = dd;
-          best = c;
+        const crow = centroids[c];
+        const off = c * d;
+        for (let j = 0; j < d; j++) cFlat[off + j] = crow[j];
+      }
+      wasmAssigned = kmeansAssignWasm(xFlat, cFlat, n, k, d);
+    }
+    if (wasmAssigned !== null) {
+      const nextLabels = wasmAssigned.labels;
+      for (let i = 0; i < n; i++) {
+        if (labels[i] !== nextLabels[i]) {
+          labels[i] = nextLabels[i];
+          changed = true;
         }
       }
-      if (labels[i] !== best) {
-        labels[i] = best;
-        changed = true;
+    } else {
+      for (let i = 0; i < n; i++) {
+        let best = 0;
+        let bestD = Infinity;
+        for (let c = 0; c < k; c++) {
+          const dd = dist2(data[i], centroids[c]);
+          if (dd < bestD) {
+            bestD = dd;
+            best = c;
+          }
+        }
+        if (labels[i] !== best) {
+          labels[i] = best;
+          changed = true;
+        }
       }
     }
     for (let c = 0; c < k; c++) {

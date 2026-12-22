@@ -36,6 +36,10 @@ export type WasmModule = {
   // Pointer-style lgamma array kernel (Slice 5.8)
   lgamma_f64: (xsPtr: number, n: number, outPtr: number) => number;
 
+  // Pointer-ABI orthogonal polynomial array drivers (Wave 1.2, #1803)
+  chebyshev_t_ptr?: (order: number, inPtr: number, outPtr: number, n: number) => void;
+  legendre_p_ptr?: (order: number, inPtr: number, outPtr: number, n: number) => void;
+
   // AS-backend elementwise bitwise kernels. These are the only bitwise kernels
   // dispatched today; the bridge gates on the AS sentinel and falls back to JS
   // when the loaded binary is not the AS one.

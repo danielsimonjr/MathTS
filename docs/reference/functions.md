@@ -18,7 +18,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **2226** exports
+**Coverage**: the [export index](#complete-export-index) below lists **2232** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3638,7 +3638,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2226 exports).
+> `@danielsimonjr/mathts-functions` (2232 exports).
 
 ### Functions by category
 
@@ -5240,7 +5240,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `rate` (finance)
 `TimeValue` (finance)
 
-**Other exports (uncategorized)** (531):
+**Other exports (uncategorized)** (537):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -5304,8 +5304,10 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `computeUncertainty` (cas)
 `convmtx` (signal)
 `convn` (signal)
+`convolveAsync` (typed)
 `copy` (typed)
 `copyArray` (typed)
+`correlateAsync` (typed)
 `corrmtx` (signal)
 `cosd` (typed)
 `cospi` (typed)
@@ -5410,6 +5412,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `eye` (typed)
 `factorized` (numeric)
 `fft2` (signal)
+`fft2dAsync` (typed)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
@@ -5635,6 +5638,9 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `onesLike` (typed)
 `OptimizeResult` (numeric)
 `parallelAxis` (geometry)
+`parallelGlobalMinimize` (typed)
+`parallelKendallTau` (typed)
+`parallelTheilSen` (typed)
 `partialFractionElements` (cas)
 `partialFractions` (cas)
 `pcg` (numeric)
