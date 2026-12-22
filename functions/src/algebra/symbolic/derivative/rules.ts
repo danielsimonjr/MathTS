@@ -378,7 +378,377 @@ export function createRules({
             arg0.clone(),
           ]);
           break;
-        case 'gamma': // Needs digamma function, d/dx(gamma(x)) = gamma(x)digamma(x)
+        case 'gamma':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(gamma(x)) = gamma(x) * digamma(x)
+          funcDerivative = new OperatorNode('*', 'multiply', [
+            new FunctionNode('gamma', [arg0.clone()]),
+            new FunctionNode('digamma', [arg0.clone()]),
+          ]);
+          break;
+        case 'lgamma':
+        case 'loggamma':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(lgamma(x)) = digamma(x)
+          funcDerivative = new FunctionNode('digamma', [arg0.clone()]);
+          break;
+        case 'digamma':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(digamma(x)) = trigamma(x)
+          funcDerivative = new FunctionNode('trigamma', [arg0.clone()]);
+          break;
+        case 'erf':
+        case 'erfc':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(erf(x)) = 2 / sqrt(pi) * exp(-x^2); d/dx(erfc(x)) = -2 / sqrt(pi) * exp(-x^2)
+          negative = node.name === 'erfc';
+          funcDerivative = new OperatorNode('*', 'multiply', [
+            new OperatorNode('/', 'divide', [
+              createConstantNode(2),
+              new FunctionNode('sqrt', [new SymbolNode('pi')]),
+            ]),
+            new FunctionNode('exp', [
+              new OperatorNode('-', 'unaryMinus', [
+                new OperatorNode('^', 'pow', [arg0.clone(), createConstantNode(2)]),
+              ]),
+            ]),
+          ]);
+          break;
+        case 'erfi':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(erfi(x)) = 2 / sqrt(pi) * exp(x^2)
+          funcDerivative = new OperatorNode('*', 'multiply', [
+            new OperatorNode('/', 'divide', [
+              createConstantNode(2),
+              new FunctionNode('sqrt', [new SymbolNode('pi')]),
+            ]),
+            new FunctionNode('exp', [
+              new OperatorNode('^', 'pow', [arg0.clone(), createConstantNode(2)]),
+            ]),
+          ]);
+          break;
+        case 'besselJ0':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(J_0(x)) = -J_1(x)
+          negative = true;
+          funcDerivative = new FunctionNode('besselJ1', [arg0.clone()]);
+          break;
+        case 'besselJ1':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(J_1(x)) = J_0(x) - J_1(x) / x
+          funcDerivative = new OperatorNode('-', 'subtract', [
+            new FunctionNode('besselJ0', [arg0.clone()]),
+            new OperatorNode('/', 'divide', [
+              new FunctionNode('besselJ1', [arg0.clone()]),
+              arg0.clone(),
+            ]),
+          ]);
+          break;
+        case 'besselY0':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Y_0(x)) = -Y_1(x)
+          negative = true;
+          funcDerivative = new FunctionNode('besselY1', [arg0.clone()]);
+          break;
+        case 'besselY1':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Y_1(x)) = Y_0(x) - Y_1(x) / x
+          funcDerivative = new OperatorNode('-', 'subtract', [
+            new FunctionNode('besselY0', [arg0.clone()]),
+            new OperatorNode('/', 'divide', [
+              new FunctionNode('besselY1', [arg0.clone()]),
+              arg0.clone(),
+            ]),
+          ]);
+          break;
+        case 'besselJ':
+        case 'besselY':
+        case 'besselI':
+        case 'besselK': {
+          if (node.args.length === 2 && isConst(arg0)) {
+            const zArg = node.args[1];
+            const nuMinus = new OperatorNode('-', 'subtract', [
+              arg0.clone(),
+              createConstantNode(1),
+            ]);
+            const nuPlus = new OperatorNode('+', 'add', [arg0.clone(), createConstantNode(1)]);
+            const fnName = node.name;
+            const leftTerm = new FunctionNode(fnName, [nuMinus, zArg.clone()]);
+            const rightTerm = new FunctionNode(fnName, [nuPlus, zArg.clone()]);
+            const combineOp = fnName === 'besselJ' || fnName === 'besselY' ? '-' : '+';
+            const combineFn = fnName === 'besselJ' || fnName === 'besselY' ? 'subtract' : 'add';
+            const combined = new OperatorNode(combineOp, combineFn, [leftTerm, rightTerm]);
+            const halfComb = new OperatorNode('/', 'divide', [combined, createConstantNode(2)]);
+            const signedComb =
+              fnName === 'besselK' ? new OperatorNode('-', 'unaryMinus', [halfComb]) : halfComb;
+            return new OperatorNode('*', 'multiply', [_derivative(zArg, isConst), signedComb]);
+          }
+          throw new Error(
+            'Cannot process function "' +
+              node.name +
+              '" in derivative: ' +
+              'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+          );
+        }
+        case 'lambertW':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(W(x)) = W(x) / (x * (1 + W(x)))
+          funcDerivative = new OperatorNode('/', 'divide', [
+            new FunctionNode('lambertW', [arg0.clone()]),
+            new OperatorNode('*', 'multiply', [
+              arg0.clone(),
+              new OperatorNode('+', 'add', [
+                createConstantNode(1),
+                new FunctionNode('lambertW', [arg0.clone()]),
+              ]),
+            ]),
+          ]);
+          break;
+        case 'sinIntegral':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Si(x)) = sin(x) / x
+          funcDerivative = new OperatorNode('/', 'divide', [
+            new FunctionNode('sin', [arg0.clone()]),
+            arg0.clone(),
+          ]);
+          break;
+        case 'cosIntegral':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Ci(x)) = cos(x) / x
+          funcDerivative = new OperatorNode('/', 'divide', [
+            new FunctionNode('cos', [arg0.clone()]),
+            arg0.clone(),
+          ]);
+          break;
+        case 'expIntegralEi':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Ei(x)) = exp(x) / x
+          funcDerivative = new OperatorNode('/', 'divide', [
+            new FunctionNode('exp', [arg0.clone()]),
+            arg0.clone(),
+          ]);
+          break;
+        case 'logIntegral':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(li(x)) = 1 / log(x)
+          div = true;
+          funcDerivative = new FunctionNode('log', [arg0.clone()]);
+          break;
+        case 'fresnelC':
+        case 'fresnelS':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(C(x)) = cos(pi * x^2 / 2); d/dx(S(x)) = sin(pi * x^2 / 2)
+          funcDerivative = new FunctionNode(node.name === 'fresnelC' ? 'cos' : 'sin', [
+            new OperatorNode('/', 'divide', [
+              new OperatorNode('*', 'multiply', [
+                new SymbolNode('pi'),
+                new OperatorNode('^', 'pow', [arg0.clone(), createConstantNode(2)]),
+              ]),
+              createConstantNode(2),
+            ]),
+          ]);
+          break;
+        case 'airyAi':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Ai(x)) = Ai'(x)
+          funcDerivative = new FunctionNode('airyAiPrime', [arg0.clone()]);
+          break;
+        case 'airyBi':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Bi(x)) = Bi'(x)
+          funcDerivative = new FunctionNode('airyBiPrime', [arg0.clone()]);
+          break;
+        case 'airyAiPrime':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Ai'(x)) = x * Ai(x)
+          funcDerivative = new OperatorNode('*', 'multiply', [
+            arg0.clone(),
+            new FunctionNode('airyAi', [arg0.clone()]),
+          ]);
+          break;
+        case 'airyBiPrime':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dx(Bi'(x)) = x * Bi(x)
+          funcDerivative = new OperatorNode('*', 'multiply', [
+            arg0.clone(),
+            new FunctionNode('airyBi', [arg0.clone()]),
+          ]);
+          break;
+        case 'ellipticK':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dm(K(m)) = (E(m) - (1 - m) * K(m)) / (2 * m * (1 - m))
+          funcDerivative = new OperatorNode('/', 'divide', [
+            new OperatorNode('-', 'subtract', [
+              new FunctionNode('ellipticE', [arg0.clone()]),
+              new OperatorNode('*', 'multiply', [
+                new OperatorNode('-', 'subtract', [createConstantNode(1), arg0.clone()]),
+                new FunctionNode('ellipticK', [arg0.clone()]),
+              ]),
+            ]),
+            new OperatorNode('*', 'multiply', [
+              new OperatorNode('*', 'multiply', [createConstantNode(2), arg0.clone()]),
+              new OperatorNode('-', 'subtract', [createConstantNode(1), arg0.clone()]),
+            ]),
+          ]);
+          break;
+        case 'ellipticE':
+          if (node.args.length !== 1) {
+            throw new Error(
+              'Cannot process function "' +
+                node.name +
+                '" in derivative: ' +
+                'the function is not supported, undefined, or the number of arguments passed to it are not supported'
+            );
+          }
+          // d/dm(E(m)) = (E(m) - K(m)) / (2 * m)
+          funcDerivative = new OperatorNode('/', 'divide', [
+            new OperatorNode('-', 'subtract', [
+              new FunctionNode('ellipticE', [arg0.clone()]),
+              new FunctionNode('ellipticK', [arg0.clone()]),
+            ]),
+            new OperatorNode('*', 'multiply', [createConstantNode(2), arg0.clone()]),
+          ]);
+          break;
         default:
           throw new Error(
             'Cannot process function "' +

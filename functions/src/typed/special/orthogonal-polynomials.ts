@@ -3,11 +3,14 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { kernelSource } from '../fast-paths/parallel-map.js';
+import { lgammaScalar } from '@danielsimonjr/mathts-core/special';
 import {
   MAX_CHEBYSHEV_ORDER,
+  MAX_FERRERS_ORDER,
   MAX_LAGUERRE_ORDER,
   MAX_RECURRENCE_ORDER,
   assertArrayWork,
+  assertLoopOrder,
 } from '../../shared/limits.js';
 import { numberLiteral, type registerWorkerKernels } from '../fast-paths/worker-kernels.js';
 
@@ -304,11 +307,141 @@ export const laguerreL = mathTyped('laguerreL', {
 });
 
 /**
- * Legendre polynomial P_n(x).
+ * Associated Legendre function `P_n^m(x)` supporting:
+ * - `branchCut = 2` (default, Ferrers on `[-1, 1]` with Condon-Shortley phase `(-1)^m`)
+ * - `branchCut = 3` (Legendre type 3 on `(1, +inf)` with `(x^2 - 1)^(m/2)` and no `(-1)^m`)
+ * - negative integer `m` (`-|m|`)
+ * - `norm = true` (orthonormal scaling `sqrt((2n + 1)/2 * (n - m)! / (n + m)!)`)
+ */
+function assocLegendreValue(n: number, m: number, x: f64, norm: boolean, branchCut: 2 | 3): f64 {
+  if (Number.isNaN(x) || !Number.isFinite(n) || !Number.isFinite(m)) return NaN;
+  const ni = Math.round(n);
+  const mi = Math.round(m);
+  if (ni < 0) return NaN;
+  if (Math.abs(mi) > ni) return 0;
+  if (branchCut === 2 && Math.abs(x) > 1) return NaN;
+  if (branchCut === 3 && x < -1) return NaN;
+
+  assertLoopOrder('legendreP', 'n', ni, MAX_FERRERS_ORDER);
+  const am = Math.abs(mi);
+  const useOutside = branchCut === 3 && x > 1;
+  const rad = useOutside ? Math.sqrt(x * x - 1) : Math.sqrt(Math.max(0, 1 - x * x));
+  const csStep = useOutside ? 1 : -1;
+
+  let pmm = 1;
+  if (am > 0) {
+    let fact = 1;
+    for (let i = 1; i <= am; i++) {
+      pmm *= csStep * fact * rad;
+      fact += 2;
+    }
+  }
+  let val: f64;
+  if (ni === am) {
+    val = pmm;
+  } else {
+    let pmmp1 = x * (2 * am + 1) * pmm;
+    if (ni === am + 1) {
+      val = pmmp1;
+    } else {
+      let pnn = pmmp1;
+      for (let nn = am + 2; nn <= ni; nn++) {
+        pnn = ((2 * nn - 1) * x * pmmp1 - (nn + am - 1) * pmm) / (nn - am);
+        pmm = pmmp1;
+        pmmp1 = pnn;
+      }
+      val = pnn;
+    }
+  }
+
+  if (mi < 0) {
+    const sign = !useOutside && am % 2 === 1 ? -1 : 1;
+    const ratio = Math.exp(lgammaScalar(ni - am + 1) - lgammaScalar(ni + am + 1));
+    val = sign * ratio * val;
+  }
+
+  if (norm) {
+    const scale = Math.sqrt(
+      ((2 * ni + 1) / 2) * Math.exp(lgammaScalar(ni - mi + 1) - lgammaScalar(ni + mi + 1))
+    );
+    val *= scale;
+  }
+  return val;
+}
+
+/**
+ * Evaluate associated Legendre function `P_n^m(x)` and its 1st/2nd derivatives matching
+ * `scipy.special.assoc_legendre_p`.
+ */
+function assocLegendreWithDerivs(
+  n: number,
+  m: number,
+  x: f64,
+  norm: boolean,
+  branchCut: 2 | 3,
+  diffN: 0 | 1 | 2
+): f64 | f64[] {
+  const p = assocLegendreValue(n, m, x, norm, branchCut);
+  if (diffN === 0) return p;
+  if (Number.isNaN(p)) {
+    return diffN === 1 ? [NaN, NaN] : [NaN, NaN, NaN];
+  }
+  const ni = Math.round(n);
+  const mi = Math.round(m);
+  const am = Math.abs(mi);
+  const normScale = norm
+    ? Math.sqrt(
+        ((2 * ni + 1) / 2) * Math.exp(lgammaScalar(ni - mi + 1) - lgammaScalar(ni + mi + 1))
+      )
+    : 1;
+
+  // Endpoint x = +/-1 exact limits
+  if (Math.abs(x) === 1) {
+    const s = x < 0 ? -1 : 1;
+    let d1: f64;
+    let d2: f64;
+    if (am === 0) {
+      const p1 = (ni * (ni + 1)) / 2;
+      const p2 = ((ni - 1) * ni * (ni + 1) * (ni + 2)) / 8;
+      d1 = (s < 0 && (ni + 1) % 2 === 1 ? -1 : 1) * p1 * normScale;
+      d2 = (s < 0 && ni % 2 === 1 ? -1 : 1) * p2 * normScale;
+    } else if (am === 1) {
+      d1 = Infinity;
+      d2 = Infinity;
+    } else if (am === 2) {
+      const base1 = -((ni - 1) * ni * (ni + 1) * (ni + 2)) / 4;
+      const base2 = -((ni - 1) * ni * (ni + 1) * (ni + 2) * (ni * (ni + 1) - 6)) / 12;
+      const negFactor = mi < 0 ? Math.exp(lgammaScalar(ni - 2 + 1) - lgammaScalar(ni + 2 + 1)) : 1;
+      d1 = (s < 0 && (ni + 1) % 2 === 1 ? -1 : 1) * base1 * negFactor * normScale;
+      d2 = (s < 0 && ni % 2 === 1 ? -1 : 1) * base2 * negFactor * normScale;
+    } else {
+      d1 = 0;
+      d2 = 0;
+    }
+    return diffN === 1 ? [p, d1] : [p, d1, d2];
+  }
+
+  // Interior / outside-cut exact recurrence: (1 - x^2) P'_n^m = -n x P_n^m + (n + m) P_{n-1}^m
+  const oneMinusX2 = 1 - x * x;
+  const pUnnorm = norm ? assocLegendreValue(ni, mi, x, false, branchCut) : p;
+  const pPrevUnnorm = ni - 1 >= am ? assocLegendreValue(ni - 1, mi, x, false, branchCut) : 0;
+  const d1Unnorm = (-ni * x * pUnnorm + (ni + mi) * pPrevUnnorm) / oneMinusX2;
+  const d1 = d1Unnorm * normScale;
+  if (diffN === 1) return [p, d1];
+  // Legendre ODE: (1 - x^2) P'' = 2 x P' - (n(n+1) - m^2/(1 - x^2)) P
+  const d2Unnorm =
+    (2 * x * d1Unnorm - (ni * (ni + 1) - (mi * mi) / oneMinusX2) * pUnnorm) / oneMinusX2;
+  return [p, d1, d2Unnorm * normScale];
+}
+
+/**
+ * Legendre polynomial `P_n(x)` (2 arguments) or associated Legendre function `P_n^m(x)`
+ * (3 arguments, supporting `-n <= m <= n` with Condon-Shortley phase `(-1)^m`).
  *
- * @param n - Degree
- * @param x - Input value in [-1, 1], or Float64Array of values
- * @returns P_n(x)
+ * @param n - Degree (`n >= 0`)
+ * @param mOrX - Order `m` (3-arg form) or argument `x` (2-arg form)
+ * @param x - Argument `x in [-1, 1]` (3-arg form)
+ * @returns `P_n(x)` or `P_n^m(x)`
  */
 export const legendreP = mathTyped('legendreP', {
   'number, number': legendrePScalar,
@@ -316,7 +449,121 @@ export const legendreP = mathTyped('legendreP', {
     assertPolynomialArrayWork('legendreP', n, x);
     return f64Unary(x, (v) => legendrePScalar(n, v));
   },
+  'number, number, number': (n: f64, m: f64, x: f64): f64 => assocLegendreValue(n, m, x, false, 2),
+  'number, number, Float64Array': (n: f64, m: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => assocLegendreValue(n, m, v, false, 2)),
 });
+
+/** Normalization modes supported by MATLAB-compatible {@link legendre}. */
+export type LegendreNorm = 'unnorm' | 'sch' | 'norm';
+
+/**
+ * MATLAB-compatible associated Legendre vector `legendre(n, x, norm?)`,
+ * returning `[P_n^0(x), P_n^1(x), ..., P_n^n(x)]` for all orders `m = 0..n`.
+ *
+ * - `'unnorm'` (default): standard Ferrers `P_n^m(x)` with Condon-Shortley phase `(-1)^m`.
+ * - `'sch'`: Schmidt semi-normalized (`m = 0 -> P_n^0`; `m > 0 -> (-1)^m sqrt(2 (n-m)!/(n+m)!) P_n^m`).
+ * - `'norm'`: fully normalized (`(-1)^m sqrt((n + 1/2) (n-m)!/(n+m)!) P_n^m`).
+ */
+export function legendre(n: number, x: number, norm?: LegendreNorm): number[];
+export function legendre(
+  n: number,
+  x: Float64Array | readonly number[],
+  norm?: LegendreNorm
+): number[][];
+export function legendre(
+  n: number,
+  x: number | Float64Array | readonly number[],
+  norm: LegendreNorm = 'unnorm'
+): number[] | number[][] {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError(`legendre: degree n must be a non-negative integer, got ${n}`);
+  }
+  if (norm !== 'unnorm' && norm !== 'sch' && norm !== 'norm') {
+    throw new RangeError(
+      `legendre: unknown normalization "${String(norm)}" (expected "unnorm", "sch", or "norm")`
+    );
+  }
+  if (typeof x !== 'number') {
+    const len = x.length;
+    const rows: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(len));
+    for (let j = 0; j < len; j++) {
+      const col = legendre(n, x[j], norm);
+      for (let m = 0; m <= n; m++) rows[m][j] = col[m];
+    }
+    return rows;
+  }
+  const out = new Array<number>(n + 1);
+  if (Number.isNaN(x) || Math.abs(x) > 1) {
+    out.fill(NaN);
+    return out;
+  }
+  for (let m = 0; m <= n; m++) {
+    const raw = assocLegendreValue(n, m, x, false, 2);
+    if (norm === 'unnorm') {
+      out[m] = raw;
+    } else if (norm === 'sch') {
+      if (m === 0) {
+        out[m] = raw;
+      } else {
+        const sign = m % 2 === 1 ? -1 : 1;
+        const factor = Math.sqrt(2 * Math.exp(lgammaScalar(n - m + 1) - lgammaScalar(n + m + 1)));
+        out[m] = sign * factor * raw;
+      }
+    } else {
+      // MATLAB 'norm' keeps the Condon-Shortley phase (-1)^m already present in Ferrers `raw`.
+      const factor = Math.sqrt(
+        (n + 0.5) * Math.exp(lgammaScalar(n - m + 1) - lgammaScalar(n + m + 1))
+      );
+      out[m] = factor * raw;
+    }
+  }
+  return out;
+}
+
+/** Options for SciPy-compatible {@link assocLegendreP}. */
+export interface AssocLegendrePOptions {
+  /** Orthonormal scaling `sqrt((2n+1)/2 * (n-m)!/(n+m)!)`. Defaults to `false`. */
+  norm?: boolean;
+  /** Branch-cut convention: `2` = Ferrers on `[-1, 1]` (default), `3` = type-3 on `(1, +inf)`. */
+  branchCut?: 2 | 3;
+  /** Derivative order `0 | 1 | 2`. Returns scalar for `0`, `[P, P']` for `1`, `[P, P', P'']` for `2`. */
+  diffN?: 0 | 1 | 2;
+}
+
+/**
+ * SciPy-compatible associated Legendre function `assocLegendreP(n, m, x, options?)`
+ * matching `scipy.special.assoc_legendre_p`.
+ */
+export function assocLegendreP(
+  n: number,
+  m: number,
+  x: number,
+  options: AssocLegendrePOptions = {}
+): number | number[] {
+  if (typeof options !== 'object' || options === null) {
+    throw new TypeError('assocLegendreP: options must be an object');
+  }
+  const norm = Boolean(options.norm);
+  const branchCut = options.branchCut ?? 2;
+  const diffN = options.diffN ?? 0;
+  if (branchCut !== 2 && branchCut !== 3) {
+    throw new RangeError(`assocLegendreP: branchCut must be 2 or 3, got ${String(branchCut)}`);
+  }
+  if (diffN !== 0 && diffN !== 1 && diffN !== 2) {
+    throw new RangeError(`assocLegendreP: diffN must be 0, 1, or 2, got ${String(diffN)}`);
+  }
+  if (Number.isNaN(n) || Number.isNaN(m) || Number.isNaN(x)) {
+    return diffN === 0 ? NaN : new Array<number>(diffN + 1).fill(NaN);
+  }
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError(`assocLegendreP: degree n must be a non-negative integer, got ${n}`);
+  }
+  if (!Number.isInteger(m)) {
+    throw new RangeError(`assocLegendreP: order m must be an integer, got ${m}`);
+  }
+  return assocLegendreWithDerivs(n, m, x, norm, branchCut, diffN);
+}
 
 export default {
   chebyshevT: [

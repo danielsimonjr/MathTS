@@ -35,6 +35,7 @@ import {
 import './polynomial/canonical-form.js';
 
 import { trigExpand, trigReduce, trigToExp, expToTrig } from './algebra/trig-identities.js';
+import { rewrite, type RewriteTarget } from './algebra/rewrite.js';
 import {
   tangentLine,
   reduce,
@@ -49,6 +50,7 @@ import {
   functionExpand,
 } from './algebra/utilities.js';
 
+export type { RewriteTarget };
 export {
   variables,
   expand,
@@ -74,6 +76,7 @@ export {
   trigReduce,
   trigToExp,
   expToTrig,
+  rewrite,
   tangentLine,
   reduce,
   combine,
@@ -127,6 +130,7 @@ export const typedAlgebra = {
   trigReduce,
   trigToExp,
   expToTrig,
+  rewrite,
 
   // Other
   tangentLine,

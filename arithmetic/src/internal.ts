@@ -1,5 +1,6 @@
 // Typed operations, their factory creators and the helpers shared with the host.
 export * from './arith-dispatch/arithmetic.js';
+export * from './ufuncs/index.js';
 export type * from './overloads.generated.js';
 export { arithmeticFactories } from './factory-scope/activate.js';
 export { createAbs } from './arith-factories/basic-ops/abs.js';

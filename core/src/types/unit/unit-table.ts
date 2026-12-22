@@ -350,6 +350,7 @@ export const UNIT_ROWS: Readonly<Record<string, UnitRow>> = Object.freeze({
   oz: { base: 'MASS', prefixes: 'NONE', scale: 'pound/16' },
   lbm: { base: 'MASS', prefixes: 'NONE', scale: 'pound' },
   cwt: { base: 'MASS', prefixes: 'NONE', scale: '100*pound' },
+  slug: { base: 'MASS', prefixes: 'NONE', scale: 'lbf/foot' }, // USCS mass unit: 1 lbf·s²/ft
   s: { base: 'TIME', prefixes: 'SHORT', scale: '1' },
   min: { base: 'TIME', prefixes: 'NONE', scale: '60' },
   h: { base: 'TIME', prefixes: 'NONE', scale: '3600' },
@@ -582,6 +583,7 @@ export const UNIT_ROW_ALIASES: Readonly<Record<string, string>> = Object.freeze(
   sticks: 'stick',
   lb: 'lbm',
   lbs: 'lbm',
+  slugs: 'slug',
 
   kips: 'kip',
   kgf: 'kilogramforce',

@@ -1,4 +1,4 @@
-import { coerce1d } from './coerce.js';
+import { coerce1d, resolveUnitSeries } from './coerce.js';
 import { extent, linearScale, logScale, niceTicks } from './scale.js';
 import { THEMES, type Theme, fmt } from './svg.js';
 import type { Layer2D, PlotOptions } from './types.js';
@@ -7,6 +7,12 @@ import type { Prim, Scene } from './scene.js';
 import { emit } from './emit.js';
 
 const MARGIN = { top: 34, right: 20, bottom: 46, left: 64 };
+
+function formatAxisLabel(label: string | undefined, unit: string | null): string | undefined {
+  if (!unit) return label;
+  if (!label || label.trim() === '') return unit;
+  return `${label} (${unit})`;
+}
 
 /** Combined [min,max] of a coord across every layer that carries it. */
 function combinedExtent(layers: Layer2D[], pick: (l: Layer2D) => number[]): [number, number] {
@@ -40,15 +46,29 @@ export function build2DScene(layers: Layer2D[], opts: PlotOptions = {}): Scene {
   const height = opts.height ?? 320;
   const theme = THEMES[opts.theme ?? 'light'];
   try {
+    let xUnit: string | null = opts.xUnit ?? opts.x?.unit ?? null;
+    let yUnit: string | null = opts.yUnit ?? opts.y?.unit ?? null;
+    const resolvedLayers: Layer2D[] = layers.map((layer) => {
+      const rx = layer.x !== undefined ? resolveUnitSeries(layer.x, xUnit ?? undefined) : null;
+      if (rx && !xUnit && rx.unit) xUnit = rx.unit;
+      const ry = resolveUnitSeries(layer.y, yUnit ?? undefined);
+      if (!yUnit && ry.unit) yUnit = ry.unit;
+      return {
+        ...layer,
+        x: rx ? rx.data : layer.x,
+        y: ry.data,
+      };
+    });
+
     // "has data" is decided on the y-series alone (x may legitimately default to indices);
     // an empty/all-non-finite y for every layer means nothing is plottable.
-    const yAll = layers.flatMap((l) => coerce1d(l.y));
+    const yAll = resolvedLayers.flatMap((l) => coerce1d(l.y));
     if (yAll.length === 0) return noDataScene(width, height, theme);
 
-    const xdom = combinedExtent(layers, (l) =>
+    const xdom = combinedExtent(resolvedLayers, (l) =>
       l.x ? coerce1d(l.x) : coerce1d(l.y).map((_, i) => i)
     );
-    const ydom = combinedExtent(layers, (l) => coerce1d(l.y));
+    const ydom = combinedExtent(resolvedLayers, (l) => coerce1d(l.y));
     if (!Number.isFinite(xdom[0]) || !Number.isFinite(ydom[0]))
       return noDataScene(width, height, theme);
 
@@ -144,29 +164,31 @@ export function build2DScene(layers: Layer2D[], opts: PlotOptions = {}): Scene {
         anchor: 'middle',
         size: 14,
       });
-    if (opts.xLabel)
+    const xAxisLabel = formatAxisLabel(opts.xLabel ?? opts.x?.label, xUnit);
+    if (xAxisLabel)
       prims.push({
         k: 'text',
         x: MARGIN.left + (width - MARGIN.left - MARGIN.right) / 2,
         y: height - 8,
-        s: opts.xLabel,
+        s: xAxisLabel,
         fill: theme.fg,
         anchor: 'middle',
         size: 12,
       });
-    if (opts.yLabel)
+    const yAxisLabel = formatAxisLabel(opts.yLabel ?? opts.y?.label, yUnit);
+    if (yAxisLabel)
       prims.push({
         k: 'text',
         x: 16,
         y: MARGIN.top + (height - MARGIN.top - MARGIN.bottom) / 2,
-        s: opts.yLabel,
+        s: yAxisLabel,
         fill: theme.fg,
         anchor: 'middle',
         size: 12,
         rotate: -90,
       });
     // marks
-    layers.forEach((l, i) => prims.push(...renderLayer(l, frame, i)));
+    resolvedLayers.forEach((l, i) => prims.push(...renderLayer(l, frame, i)));
     // legend
     if (opts.legend && layers.some((l) => l.label)) {
       layers.forEach((l, i) => {

@@ -6,6 +6,7 @@ import {
   scalarCollectionSignatures,
   modKernels,
 } from './arithmetic-helpers.js';
+import { buildBinaryCollectionRows } from '../ufuncs/helpers.js';
 import {
   DimensionError,
   bigintToNumber,
@@ -260,12 +261,31 @@ export const mod = mathTyped('mod', {
   ),
 });
 
+function floorDivideNumber(a: f64, b: f64): f64 {
+  if (b === 0 || !Number.isFinite(a) || !Number.isFinite(b)) {
+    if (Number.isNaN(a) || Number.isNaN(b)) return NaN;
+    if (b === 0) return a === 0 ? NaN : Math.floor(a / b);
+    if (!Number.isFinite(a)) return NaN;
+    if (a === 0) return a / b;
+    return a > 0 === b > 0 ? 0 : -1;
+  }
+  // a − mod(a, b) is a multiple of b; its quotient is an integer up to rounding.
+  return Math.round((a - modWithFloor(a, b, floorNumberSnapped)) / b);
+}
+
+function floorDivideBigint(a: i64, b: i64): i64 {
+  if (b === 0n) throw new RangeError('floorDivide: division by zero');
+  const q = a / b;
+  return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
+}
+
+const floorDivideHolder: { fn?: ScalarOp } = {};
+
 /**
  * Floored integer division: the largest integer q with q·b ≤ a for b > 0 (the smallest with
  * q·b ≥ a for b < 0), so that `a = floorDivide(a, b) * b + mod(a, b)` with the floored `mod`
- * (the sign of the divisor). Two bigints give the exact bigint (`divide` of two bigints is the
- * exact Fraction since #1872), a Fraction or a BigNumber the integer of its type, two numbers a
- * number. A zero divisor: a RangeError for bigints, Infinity/NaN for numbers (floor of a / 0).
+ * (the sign of the divisor). Supports scalars, `Float64Array`, `Array`, and `Matrix` operands
+ * with NumPy-style broadcasting. A zero divisor: a RangeError for bigints, Infinity/NaN for numbers.
  *
  * @example
  * floorDivide(7n, 2n)   // 3n
@@ -273,19 +293,17 @@ export const mod = mathTyped('mod', {
  * floorDivide(7, -2)    // -4
  */
 export const floorDivide = mathTyped('floorDivide', {
-  'number, number': (a: f64, b: f64): f64 => {
-    if (b === 0 || !Number.isFinite(a) || !Number.isFinite(b)) return Math.floor(a / b);
-    // a − mod(a, b) is a multiple of b; its quotient is an integer up to rounding.
-    return Math.round((a - modWithFloor(a, b, floorNumberSnapped)) / b);
-  },
-  'bigint, bigint': (a: i64, b: i64): i64 => {
-    if (b === 0n) throw new RangeError('floorDivide: division by zero');
-    const q = a / b;
-    return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
-  },
+  'number, number': (a: f64, b: f64): f64 => floorDivideNumber(a, b),
+  'bigint, bigint': (a: i64, b: i64): i64 => floorDivideBigint(a, b),
+  'number, bigint': (n: f64, b: i64): i64 | f64 =>
+    Number.isInteger(n) ? floorDivideBigint(BigInt(n), b) : floorDivideNumber(n, bigintToNumber(b)),
+  'bigint, number': (b: i64, n: f64): i64 | f64 =>
+    Number.isInteger(n) ? floorDivideBigint(b, BigInt(n)) : floorDivideNumber(bigintToNumber(b), n),
   'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => a.divide(b).floor(),
   'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber => a.div(b).floor(),
+  ...buildBinaryCollectionRows(floorDivideHolder, floorDivideNumber, MOD_SCALAR_TYPES),
 });
+floorDivideHolder.fn = floorDivide as ScalarOp;
 modForNumberPath.fn = mod;
 
 /**

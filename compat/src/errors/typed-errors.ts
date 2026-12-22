@@ -858,7 +858,9 @@ export function toCompatTypedError(
   }
 
   if (index === 0 && options.name === 'erf' && name === 'name') {
-    expected = expected.filter((type) => type !== 'BigNumber' && type !== 'Fraction');
+    expected = expected.filter(
+      (type) => type !== 'BigNumber' && type !== 'Fraction' && type !== 'Complex'
+    );
   }
 
   let message: string;

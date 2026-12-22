@@ -638,10 +638,10 @@ describe('Elliptic K/E scalar reference values (DLMF §19.6)', () => {
     expect(r).toBe(Infinity);
   });
 
-  // Test 5: K(m < 0) = NaN
-  it('K(m < 0) returns NaN', () => {
+  // Test 5: K(-0.1) via imaginary-modulus transform (DLMF §19.7.5, #1627)
+  it('K(-0.1) ≈ 1.5335928197134569 (DLMF §19.7.5)', () => {
     const r = ellipticKJS(new Float64Array([-0.1]))[0];
-    expect(isNaN(r)).toBe(true);
+    expect(Math.abs(r - 1.533592819713457)).toBeLessThan(TOL_ELLIPTIC);
   });
 
   // Test 6: K(m > 1) = NaN
@@ -668,10 +668,10 @@ describe('Elliptic K/E scalar reference values (DLMF §19.6)', () => {
     expect(Math.abs(r - 1.0)).toBeLessThan(TOL_ELLIPTIC);
   });
 
-  // Test 10: E(m < 0) = NaN
-  it('E(m < 0) returns NaN', () => {
+  // Test 10: E(-0.5) via imaginary-modulus transform (DLMF §19.7.5, #1627)
+  it('E(-0.5) ≈ 1.7517712756948179 (DLMF §19.7.5)', () => {
     const r = ellipticEJS(new Float64Array([-0.5]))[0];
-    expect(isNaN(r)).toBe(true);
+    expect(Math.abs(r - 1.751771275694818)).toBeLessThan(TOL_ELLIPTIC);
   });
 
   // Test 11: E(m > 1) = NaN

@@ -13,12 +13,26 @@
 
 function _ellipticK(m: f64): f64 {
   if (isNaN(m)) return NaN;
-  if (m < 0.0 || m > 1.0) return NaN;
+  if (m > 1.0) return NaN;
   if (m == 1.0) return Infinity;
   if (m == 0.0) return Math.PI / 2.0;
+  if (m == -Infinity) return 0.0;
   let a: f64 = 1.0;
-  let b: f64 = Math.sqrt(1.0 - m);
-  for (let i: i32 = 0; i < 50; i++) {
+  let b: f64;
+  let invScale: f64 = 1.0;
+  if (m < 0.0) {
+    const p: f64 = -m;
+    const root: f64 = Math.sqrt(1.0 + p);
+    if (!isFinite(root)) {
+      const sp: f64 = Math.sqrt(p);
+      return (Math.log(p) + 4.0 * Math.LN2) / (2.0 * sp);
+    }
+    b = 1.0 / root;
+    invScale = root;
+  } else {
+    b = Math.sqrt(1.0 - m);
+  }
+  for (let i: i32 = 0; i < 60; i++) {
     const aNew: f64 = (a + b) / 2.0;
     const bNew: f64 = Math.sqrt(a * b);
     if (Math.abs(aNew - bNew) < 1e-16 * aNew) {
@@ -28,20 +42,32 @@ function _ellipticK(m: f64): f64 {
     a = aNew;
     b = bNew;
   }
-  return Math.PI / (2.0 * a);
+  return Math.PI / (2.0 * a * invScale);
 }
 
 function _ellipticE(m: f64): f64 {
   if (isNaN(m)) return NaN;
-  if (m < 0.0 || m > 1.0) return NaN;
+  if (m > 1.0) return NaN;
   if (m == 0.0) return Math.PI / 2.0;
   if (m == 1.0) return 1.0;
+  if (m == -Infinity) return Infinity;
   let a: f64 = 1.0;
-  let b: f64 = Math.sqrt(1.0 - m);
-  let c: f64 = Math.sqrt(m);
-  let sum: f64 = c * c; // 2^0 · c₀²
+  let b: f64;
+  let sum: f64;
+  let scale: f64 = 1.0;
+  if (m < 0.0) {
+    const p: f64 = -m;
+    const root: f64 = Math.sqrt(1.0 + p);
+    if (!isFinite(root)) return Math.sqrt(p);
+    b = 1.0 / root;
+    sum = p > 1e150 ? 1.0 : p / (1.0 + p);
+    scale = root;
+  } else {
+    b = Math.sqrt(1.0 - m);
+    sum = m;
+  }
   let pow2: f64 = 1.0;
-  for (let i: i32 = 0; i < 50; i++) {
+  for (let i: i32 = 0; i < 60; i++) {
     const aNew: f64 = (a + b) / 2.0;
     const bNew: f64 = Math.sqrt(a * b);
     const cNew: f64 = (a - b) / 2.0;
@@ -53,10 +79,9 @@ function _ellipticE(m: f64): f64 {
     }
     a = aNew;
     b = bNew;
-    c = cNew;
   }
   const k: f64 = Math.PI / (2.0 * a);
-  return k * (1.0 - 0.5 * sum);
+  return scale * k * (1.0 - 0.5 * sum);
 }
 
 // ===========================================================================

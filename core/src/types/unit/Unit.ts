@@ -3323,7 +3323,11 @@ const buildUnitClass =
     UNIT_SYSTEMS.us.POWER = { unit: UNITS.hp, prefix: PREFIXES.NONE[''] };
     UNIT_SYSTEMS.us.PRESSURE = { unit: UNITS.psi, prefix: PREFIXES.NONE[''] };
 
-    // Add additional unit systems here.
+    // Add additional unit systems here (native only; compat stays pinned to mathjs si/cgs/us/auto).
+    if (useExactScales) {
+      UNIT_SYSTEMS.mks = JSON.parse(JSON.stringify(UNIT_SYSTEMS.si));
+      UNIT_SYSTEMS.uscs = JSON.parse(JSON.stringify(UNIT_SYSTEMS.us));
+    }
 
     // Choose a unit system to seed the auto unit system.
     UNIT_SYSTEMS.auto = JSON.parse(JSON.stringify(UNIT_SYSTEMS.si));

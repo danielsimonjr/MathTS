@@ -10,7 +10,8 @@
  * @packageDocumentation
  */
 
-import { mathTyped, type Fraction } from '@danielsimonjr/mathts-core';
+import { Complex, mathTyped, type Fraction } from '@danielsimonjr/mathts-core';
+import { cxDiv, cxIsFinite, cxIsNaN, cxSin } from '@danielsimonjr/mathts-core/special';
 import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   f64Unary,
@@ -39,6 +40,11 @@ export interface RealVariantCallable {
   (x: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
+}
+
+/** Real- and complex-valued unary callable for `sincUnnormalized`. */
+export interface SincUnnormalizedCallable extends RealVariantCallable {
+  (x: Complex): Complex;
 }
 
 /** Degrees-minutes-seconds triple `[degrees, minutes, seconds]` returned by `dmsList`. */
@@ -104,7 +110,26 @@ function sincUnnormalizedScalar(x: number): number {
   if (Number.isNaN(x)) return NaN;
   if (x === 0) return 1;
   if (!Number.isFinite(x)) return 0;
+  if (Math.abs(x) < 1e-4) {
+    const x2 = x * x;
+    return 1 - x2 / 6 + (x2 * x2) / 120;
+  }
   return Math.sin(x) / x;
+}
+
+/**
+ * Complex unnormalized sinc function `sin(z) / z` with `sincUnnormalized(0) = 1`.
+ */
+function sincUnnormalizedComplex(z: Complex): Complex {
+  const c = { re: z.re, im: z.im };
+  if (cxIsNaN(c)) return new Complex(NaN, NaN);
+  if (c.re === 0 && c.im === 0) return new Complex(1, 0);
+  if (!cxIsFinite(c)) {
+    if (c.im === 0) return new Complex(0, 0);
+    return new Complex(NaN, NaN);
+  }
+  const r = cxDiv(cxSin(c), c);
+  return new Complex(r.re, r.im);
 }
 
 // =============================================================================
@@ -183,20 +208,25 @@ export const inverseHaversine: RealVariantCallable = /* @__PURE__ */ mathTyped('
 
 /**
  * Unnormalized cardinal sine function `sin(x) / x` with `sincUnnormalized(0) = 1`
- * (Mathcad `sinc` convention).
+ * (Mathcad `sinc` / Mathematica `Sinc[x]` convention).
  *
  * Named `sincUnnormalized` to leave the existing normalized NumPy-convention `sinc(x) = sin(pi*x)/(pi*x)`
- * untouched. Returns `0` at `±Infinity`.
+ * untouched. Supports real numbers, `Complex`, `Fraction`, `Float64Array`, `Array`, and `Matrix`,
+ * and returns `0` at `±Infinity`.
  *
- * @param x - Input value(s) in radians (`number`, `Fraction`, `Float64Array`, `Array`, or `Matrix`)
+ * @param x - Input value(s) in radians (`number`, `Complex`, `Fraction`, `Float64Array`, `Array`, or `Matrix`)
  * @returns `sin(x) / x`
  */
-export const sincUnnormalized: RealVariantCallable = /* @__PURE__ */ mathTyped('sincUnnormalized', {
-  ...fractionAsNumberRow(),
-  number: sincUnnormalizedScalar,
-  Float64Array: (a: Float64Array): Float64Array => f64Unary(a, sincUnnormalizedScalar),
-  'Array | Matrix': unaryCollection({ real: sincUnnormalizedScalar }),
-}) as RealVariantCallable;
+export const sincUnnormalized: SincUnnormalizedCallable = /* @__PURE__ */ mathTyped(
+  'sincUnnormalized',
+  {
+    ...fractionAsNumberRow(),
+    number: sincUnnormalizedScalar,
+    Complex: sincUnnormalizedComplex,
+    Float64Array: (a: Float64Array): Float64Array => f64Unary(a, sincUnnormalizedScalar),
+    'Array | Matrix': unaryCollection({ real: sincUnnormalizedScalar }),
+  }
+) as SincUnnormalizedCallable;
 
 // =============================================================================
 // Degrees-Minutes-Seconds (Mathematica DMSList / FromDMS)

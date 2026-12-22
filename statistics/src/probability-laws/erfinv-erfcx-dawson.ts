@@ -9,8 +9,9 @@
  * Scalar kernels only (number in, number out).
  */
 
+import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { normalQuantile } from '../distribution-functions/cdf-quantile.js';
-import { erfcScalar } from '@danielsimonjr/mathts-core/special';
+import { dawsonCx, erfcScalar, erfcxCx } from '@danielsimonjr/mathts-core/special';
 
 const SQRT_PI = Math.sqrt(Math.PI);
 const TWO_OVER_SQRT_PI = 2 / SQRT_PI;
@@ -55,12 +56,22 @@ function erfcxAsymptotic(x: number): number {
 
 /**
  * Scaled complementary error function `erfcx(x) = e^{x²} erfc(x)`.
+ * Supports real `number` and `Complex` inputs.
  *
  * @example
  * erfcx(0) // 1
  * erfcx(1) // 0.42758357615580705
  */
-export function erfcx(x: number): number {
+export function erfcx(x: number): number;
+export function erfcx(x: Complex): Complex;
+export function erfcx(x: number | Complex): number | Complex {
+  if (isComplex(x)) {
+    const r = erfcxCx({ re: x.re, im: x.im });
+    return new Complex(r.re, r.im);
+  }
+  if (typeof x !== 'number') {
+    throw new TypeError(`erfcx: expected number or Complex, got ${typeof x}`);
+  }
   if (Number.isNaN(x)) return NaN;
   if (x < ERFCX_OVERFLOW_NEG) return Infinity;
   if (x > ERFCX_ASYMPTOTIC_MIN) return erfcxAsymptotic(x);
@@ -129,6 +140,7 @@ export function erfcinv(y: number): number {
 
 /**
  * Dawson's integral `F(x) = e^{-x²} ∫₀ˣ e^{t²} dt`.
+ * Supports real `number` and `Complex` inputs.
  *
  * Uses the positive series `F(x) = e^{-x²} Σ x^{2n+1}/(n!(2n+1))` for |x| ≤ 25
  * (no cancellation) and a four-term asymptotic expansion beyond.
@@ -137,7 +149,16 @@ export function erfcinv(y: number): number {
  * dawson(0)  // 0
  * dawson(1)  // 0.5380795069127684
  */
-export function dawson(x: number): number {
+export function dawson(x: number): number;
+export function dawson(x: Complex): Complex;
+export function dawson(x: number | Complex): number | Complex {
+  if (isComplex(x)) {
+    const r = dawsonCx({ re: x.re, im: x.im });
+    return new Complex(r.re, r.im);
+  }
+  if (typeof x !== 'number') {
+    throw new TypeError(`dawson: expected number or Complex, got ${typeof x}`);
+  }
   if (Number.isNaN(x)) return NaN;
   const ax = Math.abs(x);
   let value: number;

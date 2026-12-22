@@ -43,7 +43,7 @@ import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-
 import { binaryVectorTransform, type OutputMatrix } from '../shared/vector-transform.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { polyFit as statisticsPolyFit } from '@danielsimonjr/mathts-statistics/internal/analysis';
-import { polyfit, type PolyFitOptions, type PolyFitResult } from './polynomial/polyfit.js';
+import type { PolyFitOptions, PolyFitResult } from './polynomial/polyfit.js';
 import type { RealVectorInput } from './polynomial/helpers.js';
 
 // =============================================================================
@@ -579,10 +579,7 @@ function pchipInterpValue(
  * weighted fitting, SVD diagnostics, covariance estimation, descending order, or
  * MATLAB-style centering/scaling (delegated to {@link polyfit}).
  */
-export const polyFit = /* @__PURE__ */ mathTyped('polyFit', {
-  'any, any, number': statisticsPolyFit,
-  'any, any, number, Object': polyfit,
-}) as typeof statisticsPolyFit & {
+export const polyFit = statisticsPolyFit as {
   (
     xs: RealVectorInput,
     ys: RealVectorInput,
@@ -595,7 +592,7 @@ export const polyFit = /* @__PURE__ */ mathTyped('polyFit', {
     degree: number,
     options: PolyFitOptions
   ): number[] | OutputMatrix | PolyFitResult;
-};
+} & typeof statisticsPolyFit;
 
 type OrthogonalSeriesFitDeps = {
   name: 'chebyshevFit' | 'legendreFit';

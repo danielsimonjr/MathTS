@@ -1,6 +1,21 @@
 /* eslint-disable no-loss-of-precision -- special-function math constants (Airy, etc.)
    are written at full precision and round to the nearest IEEE-754 double. */
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathTyped, Complex, type BigNumber, type Fraction } from '@danielsimonjr/mathts-core';
+import {
+  besselJCx,
+  besselYCx,
+  besselICx,
+  besselKCx,
+  besselJeCx,
+  besselYeCx,
+  besselIeCx,
+  besselKeCx,
+  besselJeScalar,
+  besselYeScalar,
+  besselIeScalar,
+  besselKeScalar,
+  type Cx,
+} from '@danielsimonjr/mathts-core/special';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { kernelSource } from '../fast-paths/parallel-map.js';
 import { numberLiteral, type registerWorkerKernels } from '../fast-paths/worker-kernels.js';
@@ -61,17 +76,30 @@ import {
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
+type RealScalarInput = number | bigint | Fraction | BigNumber;
 
-// ---------------------------------------------------------------------------
-// Bessel J0/J1/Y0/Y1 scalars (besselHankelReal, besselJYTemme, besselJ*Series/besselY*Series and
-// besselJ0/J1/Y0/Y1/J/Y scalars) live in ../../wasm/special/bessel.ts — single
-// source of truth shared with the WASM-bridge JS fallbacks. They stay
-// self-contained (inlined literals) so kernelSource can serialize them.
-// ---------------------------------------------------------------------------
+function toRealNumber(x: RealScalarInput): f64 {
+  if (typeof x === 'number') return x;
+  if (typeof x === 'bigint') return Number(x);
+  return x.toNumber();
+}
 
-// Modified Bessel K_nu for a real order: `besselKScalar` and `besselKReal` in
-// ../../wasm/special/gamma-beta.ts, next to the negative-order I that needs them. A kernel serializes a
-// function with its source, so a scalar must call its helpers in its own module.
+function toCx(v: number | Complex): Cx {
+  return typeof v === 'number' ? { re: v, im: 0 } : { re: v.re, im: v.im };
+}
+
+function fromCx(c: Cx): Complex {
+  return new Complex(c.re, c.im);
+}
+
+/** Validate MATLAB-compatible Bessel scale flag (`0 | false` unscaled, `1 | true` scaled). */
+function resolveBesselScale(name: string, scale: number | boolean): boolean {
+  if (typeof scale === 'boolean') return scale;
+  if (scale === 0) return false;
+  if (scale === 1) return true;
+  if (Number.isNaN(scale)) return false;
+  throw new RangeError(`${name}: scale must be 0, 1, false, or true (got ${scale})`);
+}
 
 // =============================================================================
 // Bessel Functions
@@ -80,14 +108,17 @@ type f64 = number;
 /**
  * Bessel function of the first kind, order 0: J0(x).
  *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Bessel kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
+ * Supports real numbers, `Complex` values, and `Float64Array`.
  *
- * @param x - Input value, or Float64Array of values
+ * @param x - Input value, `Complex`, or `Float64Array` of values
  * @returns J0(x)
  */
 export const besselJ0 = mathTyped('besselJ0', {
   number: besselJ0Scalar,
+  bigint: (x: bigint): f64 => besselJ0Scalar(Number(x)),
+  Fraction: (x: Fraction): f64 => besselJ0Scalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => besselJ0Scalar(x.toNumber()),
+  Complex: (z: Complex): Complex => fromCx(besselJCx({ re: 0, im: 0 }, toCx(z))),
   Float64Array: (x: Float64Array): Float64Array => {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
       return besselJ0Dispatch(x);
@@ -99,14 +130,17 @@ export const besselJ0 = mathTyped('besselJ0', {
 /**
  * Bessel function of the first kind, order 1: J1(x).
  *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Bessel kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
+ * Supports real numbers, `Complex` values, and `Float64Array`.
  *
- * @param x - Input value, or Float64Array of values
+ * @param x - Input value, `Complex`, or `Float64Array` of values
  * @returns J1(x)
  */
 export const besselJ1 = mathTyped('besselJ1', {
   number: besselJ1Scalar,
+  bigint: (x: bigint): f64 => besselJ1Scalar(Number(x)),
+  Fraction: (x: Fraction): f64 => besselJ1Scalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => besselJ1Scalar(x.toNumber()),
+  Complex: (z: Complex): Complex => fromCx(besselJCx({ re: 1, im: 0 }, toCx(z))),
   Float64Array: (x: Float64Array): Float64Array => {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
       return besselJ1Dispatch(x);
@@ -118,14 +152,17 @@ export const besselJ1 = mathTyped('besselJ1', {
 /**
  * Bessel function of the second kind, order 0: Y0(x).
  *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Bessel kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
+ * Supports real numbers, `Complex` values, and `Float64Array`.
  *
- * @param x - Input value (must be positive), or Float64Array of values
+ * @param x - Input value, `Complex`, or `Float64Array` of values
  * @returns Y0(x)
  */
 export const besselY0 = mathTyped('besselY0', {
   number: besselY0Scalar,
+  bigint: (x: bigint): f64 => besselY0Scalar(Number(x)),
+  Fraction: (x: Fraction): f64 => besselY0Scalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => besselY0Scalar(x.toNumber()),
+  Complex: (z: Complex): Complex => fromCx(besselYCx({ re: 0, im: 0 }, toCx(z))),
   Float64Array: (x: Float64Array): Float64Array => {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
       return besselY0Dispatch(x);
@@ -137,14 +174,17 @@ export const besselY0 = mathTyped('besselY0', {
 /**
  * Bessel function of the second kind, order 1: Y1(x).
  *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Bessel kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
+ * Supports real numbers, `Complex` values, and `Float64Array`.
  *
- * @param x - Input value (must be positive), or Float64Array of values
+ * @param x - Input value, `Complex`, or `Float64Array` of values
  * @returns Y1(x)
  */
 export const besselY1 = mathTyped('besselY1', {
   number: besselY1Scalar,
+  bigint: (x: bigint): f64 => besselY1Scalar(Number(x)),
+  Fraction: (x: Fraction): f64 => besselY1Scalar(x.valueOf()),
+  BigNumber: (x: BigNumber): f64 => besselY1Scalar(x.toNumber()),
+  Complex: (z: Complex): Complex => fromCx(besselYCx({ re: 1, im: 0 }, toCx(z))),
   Float64Array: (x: Float64Array): Float64Array => {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
       return besselY1Dispatch(x);
@@ -154,22 +194,46 @@ export const besselY1 = mathTyped('besselY1', {
 });
 
 /**
- * Bessel function of the first kind, J_nu(x), for a real order.
- *
- * The zero bound of J runs before the order limit, so a huge order with a small x gives 0 at
- * once. An order above 2500000000 that passes the bound throws a RangeError, and one call near
- * that limit takes up to about 20 s. The array form counts the total steps of its elements
- * (`assertBesselArrayWork`). J_nu(x) of a negative real order at x = 0 is a signed Infinity.
- *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Bessel kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
- *
- * @param n - Order (real)
- * @param x - Input value, or Float64Array of values
- * @returns J_n(x)
+ * Bessel function of the first kind `J_nu(z)` for real or complex order `nu` and argument `z`,
+ * with optional MATLAB-compatible scale flag (`0`/`false` unscaled, `1`/`true` for `exp(-|Im(z)|)*J_nu(z)`).
  */
 export const besselJ = mathTyped('besselJ', {
   'number, number': besselJScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselJScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselJScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselJScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselJCx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselJCx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselJCx(toCx(n), toCx(z))),
+  'number, number, number | boolean': (n: f64, x: f64, scale: f64 | boolean): f64 => {
+    if (Number.isNaN(n) || Number.isNaN(x) || (typeof scale === 'number' && Number.isNaN(scale))) {
+      return NaN;
+    }
+    return resolveBesselScale('besselJ', scale) ? besselJeScalar(n, x) : besselJScalar(n, x);
+  },
+  'number, Complex, number | boolean': (n: f64, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselJ', scale)
+      ? fromCx(besselJeCx(toCx(n), toCx(z)))
+      : fromCx(besselJCx(toCx(n), toCx(z)));
+  },
+  'Complex, number, number | boolean': (n: Complex, x: f64, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselJ', scale)
+      ? fromCx(besselJeCx(toCx(n), toCx(x)))
+      : fromCx(besselJCx(toCx(n), toCx(x)));
+  },
+  'Complex, Complex, number | boolean': (n: Complex, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselJ', scale)
+      ? fromCx(besselJeCx(toCx(n), toCx(z)))
+      : fromCx(besselJCx(toCx(n), toCx(z)));
+  },
   'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
     assertBesselArrayWork('besselJ', n, x);
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
@@ -177,25 +241,80 @@ export const besselJ = mathTyped('besselJ', {
     }
     return f64Unary(x, (v) => besselJScalar(n, v));
   },
+  'number, Float64Array, number | boolean': (
+    n: f64,
+    x: Float64Array,
+    scale: f64 | boolean
+  ): Float64Array => {
+    if (resolveBesselScale('besselJ', scale)) return f64Unary(x, (v) => besselJeScalar(n, v));
+    assertBesselArrayWork('besselJ', n, x);
+    if (x.length >= WASM_SPECIAL_THRESHOLD) return besselJDispatch(n, x);
+    return f64Unary(x, (v) => besselJScalar(n, v));
+  },
 });
 
 /**
- * Bessel function of the second kind, Y_nu(x), for a real order.
- *
- * The overflow bound of Y runs before the order limit: Y_n(x) below -1.8e308 is -Infinity at
- * once. An order above 2500000000 that passes the bound throws a RangeError, and one call near
- * that limit takes up to about 20 s. The array form counts the total steps of its elements
- * (`assertBesselArrayWork`).
- *
- * Float64Array paths at ≥ WASM_SPECIAL_THRESHOLD consult the bridge; Bessel kernels
- * are absent from `wasmPolicyAllows` (`functions/src/wasm/policy.ts`), so JS runs.
- *
- * @param n - Order (real)
- * @param x - Input value (must be positive), or Float64Array of values
- * @returns Y_n(x)
+ * Exponentially scaled Bessel function of the first kind `jve(nu, z) = exp(-|Im(z)|) * J_nu(z)`,
+ * matching `scipy.special.jve`.
+ */
+export const besselJe = mathTyped('besselJe', {
+  'number, number': besselJeScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselJeScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselJeScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselJeScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselJeCx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselJeCx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselJeCx(toCx(n), toCx(z))),
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => besselJeScalar(n, v)),
+});
+
+/**
+ * Bessel function of the second kind `Y_nu(z)` for real or complex order `nu` and argument `z`,
+ * with optional MATLAB-compatible scale flag (`0`/`false` unscaled, `1`/`true` for `exp(-|Im(z)|)*Y_nu(z)`).
  */
 export const besselY = mathTyped('besselY', {
   'number, number': besselYScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselYScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselYScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselYScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselYCx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselYCx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselYCx(toCx(n), toCx(z))),
+  'number, number, number | boolean': (n: f64, x: f64, scale: f64 | boolean): f64 => {
+    if (Number.isNaN(n) || Number.isNaN(x) || (typeof scale === 'number' && Number.isNaN(scale))) {
+      return NaN;
+    }
+    return resolveBesselScale('besselY', scale) ? besselYeScalar(n, x) : besselYScalar(n, x);
+  },
+  'number, Complex, number | boolean': (n: f64, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselY', scale)
+      ? fromCx(besselYeCx(toCx(n), toCx(z)))
+      : fromCx(besselYCx(toCx(n), toCx(z)));
+  },
+  'Complex, number, number | boolean': (n: Complex, x: f64, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselY', scale)
+      ? fromCx(besselYeCx(toCx(n), toCx(x)))
+      : fromCx(besselYCx(toCx(n), toCx(x)));
+  },
+  'Complex, Complex, number | boolean': (n: Complex, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselY', scale)
+      ? fromCx(besselYeCx(toCx(n), toCx(z)))
+      : fromCx(besselYCx(toCx(n), toCx(z)));
+  },
   'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
     assertBesselArrayWork('besselY', n, x);
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
@@ -203,45 +322,191 @@ export const besselY = mathTyped('besselY', {
     }
     return f64Unary(x, (v) => besselYScalar(n, v));
   },
+  'number, Float64Array, number | boolean': (
+    n: f64,
+    x: Float64Array,
+    scale: f64 | boolean
+  ): Float64Array => {
+    if (resolveBesselScale('besselY', scale)) return f64Unary(x, (v) => besselYeScalar(n, v));
+    assertBesselArrayWork('besselY', n, x);
+    if (x.length >= WASM_SPECIAL_THRESHOLD) return besselYDispatch(n, x);
+    return f64Unary(x, (v) => besselYScalar(n, v));
+  },
 });
 
 /**
- * Modified Bessel function of the first kind, I_nu(x), for a real order.
- *
- * A negative x gives (-1)^n I_n(|x|) for an integer order and NaN for any other order. The
- * work of one call is about nu + 2 m steps (m is the index of the largest term of the series);
- * a call above 2500000000 steps throws a RangeError, and the array form counts the total of its
- * elements (`besselIPlan`).
- *
- * @param n - Order (real)
- * @param x - Input value, or Float64Array of values
- * @returns I_nu(x)
+ * Exponentially scaled Bessel function of the second kind `yve(nu, z) = exp(-|Im(z)|) * Y_nu(z)`,
+ * matching `scipy.special.yve`.
+ */
+export const besselYe = mathTyped('besselYe', {
+  'number, number': besselYeScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselYeScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselYeScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselYeScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselYeCx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselYeCx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselYeCx(toCx(n), toCx(z))),
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => besselYeScalar(n, v)),
+});
+
+/**
+ * Modified Bessel function of the first kind `I_nu(z)` for real or complex order `nu` and argument `z`,
+ * with optional MATLAB-compatible scale flag (`0`/`false` unscaled, `1`/`true` for `exp(-|Re(z)|)*I_nu(z)`).
  */
 export const besselI = mathTyped('besselI', {
   'number, number': besselIScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselIScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselIScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselIScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselICx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselICx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselICx(toCx(n), toCx(z))),
+  'number, number, number | boolean': (n: f64, x: f64, scale: f64 | boolean): f64 => {
+    if (Number.isNaN(n) || Number.isNaN(x) || (typeof scale === 'number' && Number.isNaN(scale))) {
+      return NaN;
+    }
+    return resolveBesselScale('besselI', scale) ? besselIeScalar(n, x) : besselIScalar(n, x);
+  },
+  'number, Complex, number | boolean': (n: f64, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselI', scale)
+      ? fromCx(besselIeCx(toCx(n), toCx(z)))
+      : fromCx(besselICx(toCx(n), toCx(z)));
+  },
+  'Complex, number, number | boolean': (n: Complex, x: f64, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselI', scale)
+      ? fromCx(besselIeCx(toCx(n), toCx(x)))
+      : fromCx(besselICx(toCx(n), toCx(x)));
+  },
+  'Complex, Complex, number | boolean': (n: Complex, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselI', scale)
+      ? fromCx(besselIeCx(toCx(n), toCx(z)))
+      : fromCx(besselICx(toCx(n), toCx(z)));
+  },
   'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
+    assertBesselIArrayWork(n, x);
+    return f64Unary(x, (v) => besselIScalar(n, v));
+  },
+  'number, Float64Array, number | boolean': (
+    n: f64,
+    x: Float64Array,
+    scale: f64 | boolean
+  ): Float64Array => {
+    if (resolveBesselScale('besselI', scale)) return f64Unary(x, (v) => besselIeScalar(n, v));
     assertBesselIArrayWork(n, x);
     return f64Unary(x, (v) => besselIScalar(n, v));
   },
 });
 
 /**
- * Modified Bessel function of the second kind, K_nu(x), for a real order (K_(-nu) = K_nu).
- *
- * A value far outside the double range returns 0 or Infinity at once (`besselKGate`). Otherwise
- * the work of one call is about |nu| steps; an order above 2500000000 throws a RangeError, and
- * the array form counts the total of its elements.
- *
- * @param n - Order (real)
- * @param x - Input value (must be positive), or Float64Array of values
- * @returns K_n(x)
+ * Exponentially scaled modified Bessel function of the first kind `ive(nu, z) = exp(-|Re(z)|) * I_nu(z)`,
+ * matching `scipy.special.ive` and MATLAB `besseli(nu, z, 1)`.
+ */
+export const besselIe = mathTyped('besselIe', {
+  'number, number': besselIeScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselIeScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselIeScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselIeScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselIeCx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselIeCx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselIeCx(toCx(n), toCx(z))),
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => besselIeScalar(n, v)),
+});
+
+/**
+ * Modified Bessel function of the second kind `K_nu(z)` for real or complex order `nu` and argument `z`,
+ * with optional MATLAB-compatible scale flag (`0`/`false` unscaled, `1`/`true` for `exp(z)*K_nu(z)`).
  */
 export const besselK = mathTyped('besselK', {
   'number, number': besselKScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselKScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselKScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselKScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselKCx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselKCx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselKCx(toCx(n), toCx(z))),
+  'number, number, number | boolean': (n: f64, x: f64, scale: f64 | boolean): f64 => {
+    if (Number.isNaN(n) || Number.isNaN(x) || (typeof scale === 'number' && Number.isNaN(scale))) {
+      return NaN;
+    }
+    return resolveBesselScale('besselK', scale) ? besselKeScalar(n, x) : besselKScalar(n, x);
+  },
+  'number, Complex, number | boolean': (n: f64, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselK', scale)
+      ? fromCx(besselKeCx(toCx(n), toCx(z)))
+      : fromCx(besselKCx(toCx(n), toCx(z)));
+  },
+  'Complex, number, number | boolean': (n: Complex, x: f64, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselK', scale)
+      ? fromCx(besselKeCx(toCx(n), toCx(x)))
+      : fromCx(besselKCx(toCx(n), toCx(x)));
+  },
+  'Complex, Complex, number | boolean': (n: Complex, z: Complex, scale: f64 | boolean): Complex => {
+    if (typeof scale === 'number' && Number.isNaN(scale)) return new Complex(NaN, NaN);
+    return resolveBesselScale('besselK', scale)
+      ? fromCx(besselKeCx(toCx(n), toCx(z)))
+      : fromCx(besselKCx(toCx(n), toCx(z)));
+  },
   'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
     assertBesselKArrayWork(n, x);
     return f64Unary(x, (v) => besselKScalar(n, v));
   },
+  'number, Float64Array, number | boolean': (
+    n: f64,
+    x: Float64Array,
+    scale: f64 | boolean
+  ): Float64Array => {
+    if (resolveBesselScale('besselK', scale)) return f64Unary(x, (v) => besselKeScalar(n, v));
+    assertBesselKArrayWork(n, x);
+    return f64Unary(x, (v) => besselKScalar(n, v));
+  },
+});
+
+/**
+ * Exponentially scaled modified Bessel function of the second kind `kve(nu, z) = exp(z) * K_nu(z)`,
+ * matching `scipy.special.kve` and MATLAB `besselk(nu, z, 1)`.
+ */
+export const besselKe = mathTyped('besselKe', {
+  'number, number': besselKeScalar,
+  'bigint | Fraction | BigNumber, number': (n: RealScalarInput, x: f64): f64 =>
+    besselKeScalar(toRealNumber(n), x),
+  'number, bigint | Fraction | BigNumber': (n: f64, x: RealScalarInput): f64 =>
+    besselKeScalar(n, toRealNumber(x)),
+  'bigint | Fraction | BigNumber, bigint | Fraction | BigNumber': (
+    n: RealScalarInput,
+    x: RealScalarInput
+  ): f64 => besselKeScalar(toRealNumber(n), toRealNumber(x)),
+  'number, Complex': (n: f64, z: Complex): Complex => fromCx(besselKeCx(toCx(n), toCx(z))),
+  'Complex, number': (n: Complex, x: f64): Complex => fromCx(besselKeCx(toCx(n), toCx(x))),
+  'Complex, Complex': (n: Complex, z: Complex): Complex => fromCx(besselKeCx(toCx(n), toCx(z))),
+  'number, Float64Array': (n: f64, x: Float64Array): Float64Array =>
+    f64Unary(x, (v) => besselKeScalar(n, v)),
 });
 
 export default {

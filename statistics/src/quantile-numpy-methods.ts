@@ -241,15 +241,91 @@ export function orderStatistics(
 }
 
 /**
- * Quantile of a sorted sample with a NumPy `method=` (values already sorted ascending).
+ * Wolfram 4-parameter quantile interpolation specification `[[a, b], [c, d]]`.
+ *
+ * For sample size `n` and probability `p`, the 1-based position is `r = a + (n + b) * p`,
+ * blending `x[clamp(floor(r), 1, n)]` and `x[clamp(ceil(r), 1, n)]` with weight
+ * `c + d * (r - floor(r))`.
+ */
+export type QuantileParams = readonly [readonly [number, number], readonly [number, number]];
+
+/** Validate a Wolfram 4-parameter quantile specification `[[a, b], [c, d]]`. */
+export function assertQuantileParams(raw: unknown): QuantileParams {
+  if (
+    !Array.isArray(raw) ||
+    raw.length !== 2 ||
+    !Array.isArray(raw[0]) ||
+    !Array.isArray(raw[1]) ||
+    raw[0].length !== 2 ||
+    raw[1].length !== 2
+  ) {
+    throw new TypeError('Quantile parameters must be a 2x2 numeric array [[a, b], [c, d]]');
+  }
+  const a: unknown = raw[0][0];
+  const b: unknown = raw[0][1];
+  const c: unknown = raw[1][0];
+  const d: unknown = raw[1][1];
+  if (
+    typeof a !== 'number' ||
+    typeof b !== 'number' ||
+    typeof c !== 'number' ||
+    typeof d !== 'number' ||
+    !Number.isFinite(a) ||
+    !Number.isFinite(b) ||
+    !Number.isFinite(c) ||
+    !Number.isFinite(d)
+  ) {
+    throw new RangeError('Quantile parameters [[a, b], [c, d]] must be finite numbers');
+  }
+  return [
+    [a, b],
+    [c, d],
+  ];
+}
+
+/**
+ * Plan the quantile of `n` sorted observations at probability `p` under Wolfram's 4-parameter
+ * rule `[[a, b], [c, d]]`.
+ */
+export function quantilePlanFromParams<T>(
+  params: QuantileParams,
+  n: number,
+  p: T,
+  ar: QuantileArith<T>
+): QuantilePlan<T> {
+  if (n === 0) throw new Error('Cannot calculate quantile of an empty sequence');
+  const zero = ar.ratio(0);
+  const one = ar.ratio(1);
+  if (ar.cmp(p, zero) < 0 || ar.cmp(p, one) > 0) throw new Error('N/prob must be non-negative');
+  const [[a, b], [c, d]] = params;
+  const r = ar.add(ar.ratio(a), ar.mul(ar.ratio(n + b), p));
+  const f = ar.floor(r);
+  const whole = ar.cmp(r, ar.ratio(f)) === 0;
+  const last = n - 1;
+  const clamp = (idx: number): number => (idx < 0 ? 0 : idx > last ? last : idx);
+  const leftIdx = clamp(f - 1);
+  const rightIdx = clamp((whole ? f : f + 1) - 1);
+  if (leftIdx === rightIdx) return { leftIdx, rightIdx, gamma: zero };
+  const gamma = ar.add(ar.ratio(c), ar.mul(ar.ratio(d), ar.sub(r, ar.ratio(f))));
+  if (ar.cmp(gamma, zero) === 0) return { leftIdx, rightIdx: leftIdx, gamma: zero };
+  if (ar.cmp(gamma, one) === 0) return { leftIdx: rightIdx, rightIdx, gamma: zero };
+  return { leftIdx, rightIdx, gamma };
+}
+
+/**
+ * Quantile of a sorted sample with a NumPy `method=` or Wolfram `[[a, b], [c, d]]` params
+ * (values already sorted ascending).
  */
 export function quantileOfSorted(
   sorted: ArrayLike<number>,
   p: number,
-  method: NumpyQuantileMethod
+  method: NumpyQuantileMethod,
+  params?: QuantileParams
 ): number {
   if (p !== p) return NaN;
-  const plan = quantilePlan(method, sorted.length, p, NUMBER_ARITH);
+  const plan = params
+    ? quantilePlanFromParams(params, sorted.length, p, NUMBER_ARITH)
+    : quantilePlan(method, sorted.length, p, NUMBER_ARITH);
   const left = sorted[plan.leftIdx];
   return plan.leftIdx === plan.rightIdx
     ? left
@@ -263,17 +339,22 @@ export function quantileOfSorted(
 export function quantileOfUnsorted(
   work: Float64Array,
   p: number,
-  method: NumpyQuantileMethod
+  method: NumpyQuantileMethod,
+  params?: QuantileParams
 ): number {
   if (p !== p) return NaN;
-  const plan = quantilePlan(method, work.length, p, NUMBER_ARITH);
+  const plan = params
+    ? quantilePlanFromParams(params, work.length, p, NUMBER_ARITH)
+    : quantilePlan(method, work.length, p, NUMBER_ARITH);
   const [left, right] = orderStatistics(work, plan, false);
   return plan.leftIdx === plan.rightIdx ? left : blendNumber(left, right, plan.gamma);
 }
 
-/** Third argument to `quantileSeq`: NumPy-style `{ method, sorted }` or legacy forms. */
+/** Third argument to `quantileSeq`: NumPy-style `{ method, sorted }`, Wolfram `params`, or legacy forms. */
 export interface QuantileSeqOptions {
   method?: string;
+  /** Wolfram 4-parameter quantile rule `[[a, b], [c, d]]` (overrides `method` when set). */
+  params?: QuantileParams;
   sorted?: boolean;
   /** Omit NaN values, as `numpy.nanquantile`. `±Infinity` is kept. */
   skipNaN?: boolean;
@@ -286,11 +367,13 @@ export interface ParsedQuantileOptions {
   sorted: boolean;
   mode: NumpyQuantileMethod;
   skipNaN: boolean;
+  params?: QuantileParams;
 }
 
 /**
- * Normalize the optional arguments after the probability to `{ sorted, mode, skipNaN }`.
- * Accepted forms: nothing, `sorted`, `method`, `{ method, sorted, skipNaN }`, and `sorted, method`.
+ * Normalize the optional arguments after the probability to `{ sorted, mode, skipNaN, params }`.
+ * Accepted forms: nothing, `sorted`, `method`, `[[a, b], [c, d]]`, `{ method, params, sorted, skipNaN }`,
+ * and `sorted, method`.
  */
 export function parseQuantileThirdArg(third?: unknown, fourth?: string): ParsedQuantileOptions {
   if (typeof third === 'boolean') {
@@ -303,12 +386,16 @@ export function parseQuantileThirdArg(third?: unknown, fourth?: string): ParsedQ
   if (typeof third === 'string') {
     return { sorted: false, mode: assertNumpyQuantileMethod(third), skipNaN: false };
   }
-  if (third !== null && typeof third === 'object' && !Array.isArray(third)) {
+  if (Array.isArray(third)) {
+    return { sorted: false, mode: 'linear', skipNaN: false, params: assertQuantileParams(third) };
+  }
+  if (third !== null && typeof third === 'object') {
     const o = third as QuantileSeqOptions;
     return {
       sorted: o.sorted ?? false,
       mode: assertNumpyQuantileMethod(o.method ?? 'linear'),
       skipNaN: readSkip(o) ?? false,
+      params: o.params === undefined ? undefined : assertQuantileParams(o.params),
     };
   }
   return { sorted: false, mode: 'linear', skipNaN: false };

@@ -16,6 +16,7 @@ import {
   Fraction,
   type IMatrix as Matrix,
 } from '@danielsimonjr/mathts-core';
+import { lgammaScalar } from '@danielsimonjr/mathts-core/special';
 import { factorySignatures } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   factorialBigInt,
@@ -333,6 +334,64 @@ export const bernoulli = mathTyped('bernoulli', {
 });
 
 /**
+ * Return the array of Bernoulli numbers `[B_0, B_1, ..., B_n]` (matching `scipy.special.bernoulli`).
+ *
+ * @param n - Non-negative integer upper index
+ * @returns Array of length `n + 1` containing `[B_0, B_1, ..., B_n]`
+ */
+export function bernoulliNumbers(n: number): number[] {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError('Bernoulli index must be a non-negative integer');
+  }
+  const out = new Array<number>(n + 1);
+  for (let k = 0; k <= n; k++) {
+    out[k] = bernoulliNumber(k);
+  }
+  return out;
+}
+
+/**
+ * Options for `combinations(n, k, options)` matching `scipy.special.comb`.
+ */
+export interface CombinationsOptions {
+  /** When `false`, compute the floating-point gamma generalization `Gamma(n+1)/(Gamma(k+1)Gamma(n-k+1))`. Defaults to `true`. */
+  exact?: boolean;
+  /** When `true`, compute combinations with repetition `C(n + k - 1, k)`. Defaults to `false`. */
+  repetition?: boolean;
+}
+
+/** Floating-point binomial coefficient via `lgammaScalar` (matching `scipy.special.comb(..., exact=False)`). */
+function combinationsFloat(n: number, k: number, repetition: boolean): number {
+  if (Number.isNaN(n) || Number.isNaN(k)) return NaN;
+  if (k < 0 || n < 0) return 0;
+  if (k === 0) return 1;
+  let nEff = n;
+  if (repetition) {
+    if (n === 0) return 0;
+    nEff = n + k - 1;
+  } else if (k > n) {
+    return 0;
+  }
+  if (nEff === k) return 1;
+  if (Number.isInteger(nEff) && Number.isInteger(k) && nEff <= 50) {
+    return combinationsExact(nEff, k);
+  }
+  return Math.exp(lgammaScalar(nEff + 1) - lgammaScalar(k + 1) - lgammaScalar(nEff - k + 1));
+}
+
+/** Dispatch `combinations(n, k, options)` with `{ exact, repetition }`. */
+function combinationsWithOptions(n: number, k: number, rawOpts: Record<string, unknown>): number {
+  const exact = rawOpts.exact === undefined ? true : Boolean(rawOpts.exact);
+  const repetition = rawOpts.repetition === undefined ? false : Boolean(rawOpts.repetition);
+  if (!exact) return combinationsFloat(n, k, repetition);
+  if (repetition) {
+    if (n === 0 && k === 0) return 1;
+    return combinationsWithRepOfNumbers(n, k);
+  }
+  return combinationsExact(n, k);
+}
+
+/**
  * The BigNumber nearest to `numerator / denominator` at the configured precision. Both operands
  * are exact (a BigNumber of a bigint keeps every digit), and the division rounds once.
  */
@@ -381,14 +440,19 @@ function combinationsBigNumber(n: BigNumber, k: BigNumber): BigNumber {
  *
  * Two BigNumbers (or a BigNumber and a number) give the exact value as a BigNumber, rounded one
  * time to the precision. An Array or a Matrix of `n` (or of `k`) gives the collection of the results.
+ * An optional third options object `{ exact?: boolean; repetition?: boolean }` enables the
+ * floating-point gamma generalization (`exact: false`) and combinations with repetition (`repetition: true`).
  *
  * @example
  * combinations(5, 2)  // 10
  * combinations(7, 5)  // 21
  * combinations(10, 0) // 1
+ * combinations(5.5, 2, { exact: false }) // 12.375
  */
 export const combinations = mathTyped('combinations', {
   'number, number': (n: number, k: number): number => combinationsExact(n, k),
+  'number, number, Object': (n: number, k: number, options: Record<string, unknown>): number =>
+    combinationsWithOptions(n, k, options),
   'bigint | Fraction, number': (n: bigint | Fraction, k: number): number =>
     combinationsExact(scalarToNumber(n), k),
   // Exact inputs keep an exact result (#1860): two bigints give the bigint, and a Fraction gives a
