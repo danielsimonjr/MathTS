@@ -537,12 +537,13 @@
         run synchronously. Use the `parallel*` exports for worker execution.
       - **factories** exposes activated mathjs functions such as `det`, `inv` and `eigs`.
         Compat imports factory-only bindings from the internal factories entry point.
-      - **geometry**, **graph**, **ml**, **numbertheory**, **numeric**, **scalar**,
-        **signal**, **special** and **statistics** group algorithms by domain.
+      - **finance**, **geometry**, **graph**, **ml**, **numbertheory**, **numeric**,
+        **scalar**, **signal**, **special** and **statistics** group algorithms by
+        domain.
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1863** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1891** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -3932,13 +3933,89 @@
       await terminatePool();
       ```
 
+      ---
+
+      ## Finance & Actuarial
+
+      Time-value-of-money (TVM), loan amortization, cash-flow valuation, interest-rate conversion, fixed-income bonds, option pricing with Greeks, business-day calendars, day-count conventions, and actuarial mortality tables.
+
+      | Function                                                      | Returns                              | Description                                                                                                         | Accel |
+      | ------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ----- |
+      | `pv(rate, nper, pmt[, fv, type])`                             | scalar                               | Present value of constant periodic payments and optional future value                                               | —     |
+      | `fv(rate, nper, pmt[, pv, type])`                             | scalar                               | Future value of constant periodic payments and optional present value                                               | —     |
+      | `pmt(rate, nper, pv[, fv, type])`                             | scalar                               | Constant periodic payment for a loan or savings schedule                                                            | —     |
+      | `ipmt(rate, per, nper, pv[, fv, type])`                       | scalar                               | Interest portion of the periodic payment at period `per`                                                            | —     |
+      | `ppmt(rate, per, nper, pv[, fv, type])`                       | scalar                               | Principal portion of the periodic payment at period `per`                                                           | —     |
+      | `nper(rate, pmt, pv[, fv, type])`                             | scalar                               | Number of compounding periods required to amortize or accumulate                                                    | —     |
+      | `rate(nper, pmt, pv[, fv, type, guess])`                      | scalar                               | Periodic interest rate solved by safeguarded Newton–Raphson and Brent fallback                                      | —     |
+      | `cumint(rate, nper, pv, start, end[, type])`                  | scalar                               | Cumulative interest paid over periods `start..end` in O(1) closed form                                              | —     |
+      | `cumprn(rate, nper, pv, start, end[, type])`                  | scalar                               | Cumulative principal paid over periods `start..end` in O(1) closed form                                             | —     |
+      | `cnper(rate, pv, fv)`                                         | scalar                               | Compounding periods for lump sum `pv` to reach `fv` at fixed `rate`                                                 | —     |
+      | `crate(nper, pv, fv)`                                         | scalar                               | Fixed periodic rate for lump sum `pv` to reach `fv` over `nper` periods                                             | —     |
+      | `npv(rate, values)`                                           | scalar                               | Net present value of regular periodic cash flows (Mathcad/Excel 1-based discounting)                                | —     |
+      | `fvc(rate, values)`                                           | scalar                               | Future value of regular periodic cash flows at fixed `rate`                                                         | —     |
+      | `fvadj(principal, schedule)`                                  | scalar                               | Future value of initial principal compounded across a schedule of periodic rates                                    | —     |
+      | `irr(values[, guess])`                                        | scalar                               | Internal rate of return for a cash-flow series (requires a sign change)                                             | —     |
+      | `mirr(values, financeRate, reinvestRate)`                     | scalar                               | Modified internal rate of return with separate financing and reinvestment rates                                     | —     |
+      | `eff(nominalRate, npery)`                                     | scalar                               | Effective annual interest rate from nominal rate and periods per year                                               | —     |
+      | `nom(effectiveRate, npery)`                                   | scalar                               | Nominal annual interest rate from effective rate and periods per year                                               | —     |
+      | `EffectiveInterest(rateSpec[, q])`                            | scalar or array                      | Wolfram effective interest conversion at compounding interval `q` (`0` = continuous) or schedule CAGR               | —     |
+      | `Annuity(payment, periods[, interval])`                       | `AnnuitySpec`                        | Wolfram ordinary annuity descriptor (discrete, continuous, perpetuity, or functional)                               | —     |
+      | `AnnuityDue(payment, periods[, interval])`                    | `AnnuityDueSpec`                     | Wolfram annuity-due descriptor with payments at interval beginnings                                                 | —     |
+      | `Cashflow(flows)`                                             | `CashflowSpec`                       | Wolfram timed cash-flow schedule descriptor or expanded annuity schedule                                            | —     |
+      | `TimeValue(instrument, rate[, time])`                         | scalar                               | Wolfram time-value evaluator for lump sums, annuities, and cash-flow schedules                                      | —     |
+      | `FinancialBond(params, ambient[, property])`                  | scalar or `BondMetrics`              | Bond pricing (clean/dirty), accrued interest, Macaulay/modified duration, convexity, and YTM                        | —     |
+      | `FinancialDerivative(instrument, params, market[, property])` | scalar, array, or `DerivativeGreeks` | European Black–Scholes–Merton and American CRR binomial option pricing, Greeks, and implied volatility              | —     |
+      | `BusinessDayQ(date[, options])`                               | flag                                 | Business-day predicate with US Federal, NYSE, UK, TARGET2, and custom holiday calendars                             | —     |
+      | `DayCount(date1, date2[, spec, options])`                     | scalar                               | Financial day-count year fractions (ACT/ACT, ACT/360, ACT/365, 30/360 US, 30E/360) and calendar/business day counts | —     |
+      | `MortalityData(query[, property])`                            | record, scalar, curve, or list       | Offline deterministic actuarial life tables (US period tables and analytical Gompertz–Makeham)                      | —     |
+
+      ### Details
+
+      - **Sign conventions:** Mathcad/Excel TVM functions (`pv`, `fv`, `pmt`, `ipmt`, `ppmt`, `nper`, `rate`, `cumint`, `cumprn`, `npv`, `irr`, `mirr`) follow the standard cash-flow convention where outflows are negative and inflows are positive (`pv*(1+r)^n + pmt*(1+r*type)*((1+r)^n - 1)/r + fv = 0`). `cnper` and `crate` take `pv` and `fv` of the same sign. Wolfram `TimeValue` is linear in cash flows so positive inflows have positive time value.
+      - **Numerical stability:** TVM compounding and annuity factors use `log1p` and `expm1` so rates arbitrarily close to zero (`1e-12` and below) converge smoothly to the zero-rate limits without catastrophic cancellation. `rate` and `irr` use safeguarded Newton–Raphson with geometric bracket scanning and Brent's method, throwing a `NumericError` when cash flows lack a sign change.
+      - **Fixed income & derivatives:** `FinancialBond` handles annual, semiannual, quarterly, zero-coupon, and perpetual consol bonds, plus off-coupon settlement with accrued interest and exact analytical modified duration and convexity. `FinancialDerivative` provides exact Black–Scholes–Merton valuation and analytical Greeks (`Delta`, `Gamma`, `Theta`, `Vega`, `Rho`, `ImpliedVolatility`) for European vanilla and digital options, and Cox–Ross–Rubinstein binomial pricing and Greeks for American options.
+      - **Calendars & actuarial data:** `BusinessDayQ` and `DayCount` run completely offline in UTC using exact civil-date arithmetic and Meeus/Jones/Butcher Easter calculations. `MortalityData` provides offline deterministic US period life tables (`Male`, `Female`, `Total`, ages `0..119`) and the analytical Gompertz–Makeham mortality law.
+
+      ### Background & History
+
+      Time-value-of-money formulas trace back to compound interest tables of the 16th–17th centuries and actuarial annuities analyzed by Jan de Witt (1671) and Edmond Halley (1693). Modern option valuation builds on Fischer Black, Myron Scholes, and Robert Merton (1973) and the Cox–Ross–Rubinstein (1979) binomial lattice; parametric mortality modeling builds on Benjamin Gompertz (1825) and William Makeham (1860).
+
+      ### Examples
+
+      ```typescript
+      import {
+        pmt,
+        irr,
+        Annuity,
+        TimeValue,
+        FinancialBond,
+        FinancialDerivative,
+        DayCount,
+        MortalityData,
+      } from '@danielsimonjr/mathts-functions';
+
+      pmt(0.06 / 12, 60, 10000); // -193.328...
+      irr([-1000, 400, 400, 400]); // 0.09701...
+      TimeValue(Annuity(1000, 10), 0.06, 0); // 7360.087...
+      FinancialBond({ faceValue: 1000, coupon: 0.0575, maturity: 30 }, { interestRate: 0.06 });
+      FinancialDerivative(
+        ['European', 'Call'],
+        { strikePrice: 100, expiration: 1 },
+        { currentPrice: 100, interestRate: 0.05, volatility: 0.2 },
+        'All'
+      );
+      DayCount('2024-01-01', '2024-07-01', 'ACT/360'); // 182 / 360
+      MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
+      ```
+
       ## Complete export index
 
       <!-- BEGIN GENERATED EXPORT INDEX (tools/generate-functions-reference.mjs) -->
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1863 exports).
+      > `@danielsimonjr/mathts-functions` (1891 exports).
 
       ### Functions by category
 
@@ -5361,6 +5438,36 @@
       `terminatePool` (typed)
       `terminateSignal` (typed)
       `terminateStatistics` (typed)
+
+      **Finance & Actuarial** (28):
+      `Annuity` (finance)
+      `AnnuityDue` (finance)
+      `BusinessDayQ` (finance)
+      `Cashflow` (finance)
+      `cnper` (finance)
+      `crate` (finance)
+      `cumint` (finance)
+      `cumprn` (finance)
+      `DayCount` (finance)
+      `eff` (finance)
+      `EffectiveInterest` (finance)
+      `FinancialBond` (finance)
+      `FinancialDerivative` (finance)
+      `fv` (finance)
+      `fvadj` (finance)
+      `fvc` (finance)
+      `ipmt` (finance)
+      `irr` (finance)
+      `mirr` (finance)
+      `MortalityData` (finance)
+      `nom` (finance)
+      `nper` (finance)
+      `npv` (finance)
+      `pmt` (finance)
+      `ppmt` (finance)
+      `pv` (finance)
+      `rate` (finance)
+      `TimeValue` (finance)
 
       **Other exports (uncategorized)** (365):
       `acosd` (typed)

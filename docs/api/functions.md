@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1863 exports).
+> `@danielsimonjr/mathts-functions` (1891 exports).
 
 ### Functions by category
 
@@ -2074,6 +2074,36 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminatePool` (typed)
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
+
+**Finance & Actuarial** (28):
+`Annuity` (finance)
+`AnnuityDue` (finance)
+`BusinessDayQ` (finance)
+`Cashflow` (finance)
+`cnper` (finance)
+`crate` (finance)
+`cumint` (finance)
+`cumprn` (finance)
+`DayCount` (finance)
+`eff` (finance)
+`EffectiveInterest` (finance)
+`FinancialBond` (finance)
+`FinancialDerivative` (finance)
+`fv` (finance)
+`fvadj` (finance)
+`fvc` (finance)
+`ipmt` (finance)
+`irr` (finance)
+`mirr` (finance)
+`MortalityData` (finance)
+`nom` (finance)
+`nper` (finance)
+`npv` (finance)
+`pmt` (finance)
+`ppmt` (finance)
+`pv` (finance)
+`rate` (finance)
+`TimeValue` (finance)
 
 **Other exports (uncategorized)** (365):
 `acosd` (typed)

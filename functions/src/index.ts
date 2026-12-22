@@ -14,6 +14,7 @@ export * from './typed/index.js';
 export type * from './typed/public-type-exports.js';
 
 // Domain barrels
+export * from './finance/index.js';
 export * from './geometry/index.js';
 export * from './graph/index.js';
 export * from './ml/index.js';
