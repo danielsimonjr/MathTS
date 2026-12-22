@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1807 exports).
+> `@danielsimonjr/mathts-functions` (1869 exports).
 
 ### Functions by category
 
@@ -949,7 +949,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (169):
+**Statistics** (171):
 `accumarray` (statistics)
 `acf` (statistics)
 `adfuller` (statistics)
@@ -999,11 +999,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `grouptransform` (statistics)
 `gstd` (statistics)
 `gzscore` (statistics)
+`hamming` (statistics)
 `hedgesG` (statistics)
 `histcounts` (statistics)
 `histcounts2` (statistics)
 `histogram` (statistics)
 `hmean` (statistics)
+`inconsistent` (statistics)
 `iqr` (statistics)
 `isbetween` (statistics)
 `ischange` (statistics)
@@ -2003,7 +2005,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (377):
+**Other exports (uncategorized)** (433):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -2017,29 +2019,40 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `aslinearoperator` (numeric)
 `atan2d` (typed)
 `atand` (typed)
+`average` (statistics)
 `bicg` (numeric)
 `bicgstabl` (numeric)
 `bitrevorder` (signal)
 `block` (typed)
+`braycurtis` (statistics)
+`canberra` (statistics)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `cceps` (signal)
 `cconv` (signal)
+`cdist` (statistics)
 `centeredInterval` (numeric)
+`centroidLinkage` (statistics)
 `cepstrumArray` (signal)
 `cgs` (numeric)
 `chop` (typed)
+`clusterdata` (statistics)
 `codataUncertainty` (support)
 `colamd` (numeric)
 `colperm` (numeric)
 `compile` (support)
+`complete` (statistics)
 `computeUncertainty` (cas)
 `convmtx` (signal)
 `convn` (signal)
+`cophenet` (statistics)
 `copy` (typed)
 `copyArray` (typed)
+`correlation` (statistics)
+`correspond` (statistics)
 `corrmtx` (signal)
 `cosd` (typed)
+`cosine` (statistics)
 `cospi` (typed)
 `cotd` (typed)
 `cpt` (signal)
@@ -2110,16 +2123,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createVariance` (factories)
 `createXgcd` (factories)
 `cscd` (typed)
+`cutTree` (statistics)
 `cyl2xyz` (typed)
 `dctn` (signal)
 `defaultRng` (statistics)
 `den` (typed)
+`dendrogram` (statistics)
 `dht` (signal)
 `diagflat` (typed)
 `diagMatrix` (typed)
 `diags` (numeric)
+`dice` (statistics)
 `digitrevorder` (signal)
 `digits` (typed)
+`directedHausdorff` (statistics)
 `dissect` (numeric)
 `dmperm` (numeric)
 `dmsList` (typed)
@@ -2134,17 +2151,21 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `expmMultiply` (numeric)
 `eye` (typed)
 `factorized` (numeric)
+`fcluster` (statistics)
+`fclusterdata` (statistics)
 `fft2` (signal)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
 `fhtoffset` (signal)
 `filter2` (signal)
+`fitgmdist` (statistics)
 `floorDivide` (typed)
 `fourierParameters` (signal)
 `freqspace` (typed)
 `fromDMS` (typed)
 `fromfunction` (typed)
+`fromMlabLinkage` (statistics)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
@@ -2162,6 +2183,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `hfft2` (signal)
 `hfftn` (signal)
 `hht` (signal)
+`hnswSearcher` (statistics)
 `icceps` (signal)
 `icpt` (signal)
 `idctn` (signal)
@@ -2195,6 +2217,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isBoolean` (support)
 `isCenteredInterval` (numeric)
 `isChain` (support)
+`isClusterIsomorphic` (statistics)
 `isCollection` (support)
 `isComplex` (support)
 `isConditionalNode` (support)
@@ -2212,6 +2235,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isLinearOperator` (numeric)
 `isMap` (support)
 `isMatrix` (support)
+`isMonotonic` (statistics)
 `isNode` (support)
 `isNull` (support)
 `isNumber` (support)
@@ -2234,7 +2258,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`isValidDm` (statistics)
+`isValidIm` (statistics)
+`isValidLinkage` (statistics)
+`isValidY` (statistics)
+`jaccard` (statistics)
+`kmeans2` (statistics)
+`kmedoids` (statistics)
+`leaders` (statistics)
+`leavesList` (statistics)
 `lgmres` (numeric)
+`linkage` (statistics)
 `linspace` (typed)
 `lobpcg` (numeric)
 `logpts` (typed)
@@ -2254,6 +2288,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`maxdists` (statistics)
+`maxinconsts` (statistics)
+`maxRstat` (statistics)
+`medianLinkage` (statistics)
 `meshgrid` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
@@ -2269,17 +2307,23 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nufftn` (signal)
 `num` (typed)
 `numeratorDenominator` (typed)
+`numObsDm` (statistics)
+`numObsLinkage` (statistics)
+`numObsY` (statistics)
 `oaconvolve` (signal)
 `onenormest` (numeric)
 `onesLike` (typed)
+`optimalLeafOrdering` (statistics)
 `parallelAxis` (geometry)
 `pcg` (numeric)
+`pdist` (statistics)
 `pol2cart` (typed)
 `pol2xy` (typed)
 `pow2` (signal)
 `precision` (typed)
 `prevFastLen` (signal)
 `pspectrum` (signal)
+`pyVq` (statistics)
 `qmr` (numeric)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
@@ -2304,13 +2348,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `repmat` (typed)
 `rfft2` (signal)
 `rfftn` (signal)
+`rogerstanimoto` (statistics)
 `rotateTensor` (geometry)
+`russellrao` (statistics)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
+`seuclidean` (statistics)
 `sincUnnormalized` (typed)
 `sind` (typed)
+`single` (statistics)
 `sinpi` (typed)
+`sokalsneath` (statistics)
 `solveBoxLcp` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
@@ -2341,6 +2390,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`sqeuclidean` (statistics)
+`squareform` (statistics)
 `stftmag2sig` (signal)
 `symamd` (numeric)
 `symbfact` (numeric)
@@ -2355,6 +2406,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `todia` (numeric)
 `todok` (numeric)
 `tolil` (numeric)
+`toMlabLinkage` (statistics)
+`toTree` (statistics)
 `tri` (typed)
 `unmesh` (numeric)
 `vec2Add` (geometry)
@@ -2373,6 +2426,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 `vmd` (signal)
+`vq` (statistics)
+`ward` (statistics)
+`weighted` (statistics)
+`whiten` (statistics)
 `wvd` (signal)
 `xcorr2` (signal)
 `xspectrogram` (signal)
@@ -2380,6 +2437,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `xy2pol` (typed)
 `xyz2cyl` (typed)
 `xyz2sph` (typed)
+`yule` (statistics)
 `zerosLike` (typed)
 
 ### Constants & values (82)
@@ -2467,22 +2525,26 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (38)
+### Classes & types (42)
 
 `ArgumentsError`
 `BitGenerator`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
+`ClusterNode`
 `CooMatrix`
 `CscMatrix`
 `CsrMatrix`
 `DiaMatrix`
+`DisjointSet`
 `DokMatrix`
+`ExhaustiveSearcher`
 `FibonacciHeap`
 `Generator`
 `Halton`
 `Help`
+`HnswSearcher`
 `ImmutableDenseMatrix`
 `Interval`
 `LaplacianNd`

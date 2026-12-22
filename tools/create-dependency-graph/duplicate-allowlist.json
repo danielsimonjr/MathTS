@@ -897,6 +897,14 @@
         "statistics/src/descriptive-measures/group-ops.ts"
       ],
       "reason": "#1694: Unrelated homonyms in distinct domains — functions/src/typed/polynomial/ideal.ts exports an internal multivariate polynomial monic-normalization helper (not publicly exported), whereas statistics/src/descriptive-measures/group-ops.ts exports the public MATLAB-style statistical normalize(x, method) function."
+    },
+    {
+      "names": ["single"],
+      "filesGlob": [
+        "tensor/src/dtype.ts",
+        "statistics/src/spatial-clustering/hierarchical-linkage.ts"
+      ],
+      "reason": "#1689: Unrelated homonyms in distinct packages — tensor/src/dtype.ts exports the MATLAB float32 dtype constructor alias on @danielsimonjr/mathts-tensor, whereas statistics/src/spatial-clustering/hierarchical-linkage.ts exports the SciPy scipy.cluster.hierarchy.single agglomerative single-linkage clustering function on @danielsimonjr/mathts-statistics and @danielsimonjr/mathts-functions."
     }
   ]
 }
