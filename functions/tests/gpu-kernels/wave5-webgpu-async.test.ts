@@ -4,11 +4,11 @@
  * - Wave 5.2: `convolveAsync`, `correlateAsync` & `convolveGpuDispatch` (`CONVOLVE_GPU_MIN_ELEMENTS = 1_048_576`)
  *
  * Verifies exact TS/f64 equivalence, never-throw GPU gate/fallback contracts,
- * matrix container preservation, and `@danielsimonjr/mathts-signal` re-export identity.
+ * and matrix container preservation. The `@danielsimonjr/mathts-signal` re-export identity is
+ * asserted in `signal/tests/wave5-async-reexports.test.ts`, so this suite never reads the signal build.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
-import * as FunctionsPkg from '@danielsimonjr/mathts-functions';
 import {
   convolve,
   convolveAsync,
@@ -19,7 +19,6 @@ import {
   fft2d,
   fft2dAsync,
 } from '../../src/index.js';
-import * as SignalPkg from '../../../signal/src/index.js';
 import { fft2dGpuDispatch, resetGpuFft } from '../../src/gpu-kernels/fft-gpu.js';
 import {
   CONVOLVE_GPU_MIN_ELEMENTS,
@@ -35,10 +34,6 @@ describe('Wave 5 WebGPU async signal surfaces (#1803)', () => {
   });
 
   describe('Wave 5.1: fft2dAsync and fft2dGpuDispatch', () => {
-    it('re-exports identical fft2dAsync reference from @danielsimonjr/mathts-signal', () => {
-      expect(SignalPkg.fft2dAsync).toBe(FunctionsPkg.fft2dAsync);
-    });
-
     it('matches synchronous fft2d for power-of-two and non-power-of-two matrices', async () => {
       const matPow2 = [
         [1, 2, 3, 4],
@@ -110,11 +105,6 @@ describe('Wave 5 WebGPU async signal surfaces (#1803)', () => {
   });
 
   describe('Wave 5.2: convolveAsync, correlateAsync, and convolveGpuDispatch', () => {
-    it('re-exports identical convolveAsync and correlateAsync references from @danielsimonjr/mathts-signal', () => {
-      expect(SignalPkg.convolveAsync).toBe(FunctionsPkg.convolveAsync);
-      expect(SignalPkg.correlateAsync).toBe(FunctionsPkg.correlateAsync);
-    });
-
     it('matches synchronous convolve and correlate across all modes (full, same, valid)', async () => {
       const a = [1, -2, 3.5, 4, -1.25, 2];
       const b = [0.5, -1, 2];
