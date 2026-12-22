@@ -17,7 +17,10 @@
 
 import { isDeterministic } from '@danielsimonjr/mathts-core';
 import { denseContiguousData, isDenseMatrix } from '../types/DenseMatrix.js';
-import { registerDenseMultiplyHook } from '../types/dense/multiply-hook.js';
+import {
+  registerDenseMultiplyHook,
+  registerDenseMultiplyReadyHook,
+} from '../types/dense/multiply-hook.js';
 import { backendRegistry } from './Backend.js';
 import { getConfig } from './config.js';
 import { jsBackend } from './JSBackend.js';
@@ -26,6 +29,13 @@ import { wasmBackend } from './wasm/WASMBackend.js';
 backendRegistry.register(jsBackend);
 // WASMBackend loads the AssemblyScript binary directly.
 backendRegistry.register(wasmBackend);
+
+registerDenseMultiplyReadyHook(() => {
+  const { wasm } = getConfig().backends;
+  if (!wasm.enabled || wasm.preference === 'disable' || isDeterministic()) return false;
+  const backend = backendRegistry.get('wasm');
+  return Boolean(backend?.isReady());
+});
 
 registerDenseMultiplyHook((a, b, flops) => {
   if (flops <= 0) return null;

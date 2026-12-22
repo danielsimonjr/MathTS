@@ -17,6 +17,11 @@
 
 import { DenseMatrix } from '../../types/DenseMatrix.js';
 import { decompositionInputToDenseMatrix, type DecompositionMatrixInput } from '../as-packed.js';
+import {
+  BLOCKED_DECOMP_BLOCK_SIZE,
+  blockedGemmF64,
+  shouldUseBlockedWasm,
+} from '../blocked-gemm.js';
 import { ldexp, scaleDense, entryRange, withPow2Scale, ABS_CUTOFF_LO, SQUARED } from '../common.js';
 
 /**
@@ -38,7 +43,153 @@ export interface QROptions {
 }
 
 /**
+ * Replace column `col` of column-major `Qcm` with a unit vector orthogonal to
+ * all previously computed columns `0 .. col - 1` (used for rank-deficient columns).
+ */
+function orthonormalizeFallbackColumn(Qcm: Float64Array, m: number, col: number): void {
+  const colOff = col * m;
+  for (let trial = 0; trial < m; trial++) {
+    for (let i = 0; i < m; i++) Qcm[colOff + i] = i === trial ? 1 : 0;
+    for (let pass = 0; pass < 2; pass++) {
+      for (let q = 0; q < col; q++) {
+        const qOff = q * m;
+        let dot = 0;
+        for (let i = 0; i < m; i++) dot += Qcm[qOff + i] * Qcm[colOff + i];
+        for (let i = 0; i < m; i++) Qcm[colOff + i] -= dot * Qcm[qOff + i];
+      }
+    }
+    let n2 = 0;
+    for (let i = 0; i < m; i++) n2 += Qcm[colOff + i] * Qcm[colOff + i];
+    const nrm = Math.sqrt(n2);
+    if (nrm > 1e-12) {
+      for (let i = 0; i < m; i++) Qcm[colOff + i] /= nrm;
+      return;
+    }
+  }
+}
+
+/**
+ * Blocked classical Gram-Schmidt with re-orthogonalisation (BCGS2).
+ *
+ * Orthonormalises panels of width `nb` in place and projects the trailing
+ * columns `W[:, jEnd:n]` twice via synchronous WASM SIMD GEMM (`Q1ᵀ · W2` and
+ * `W2 -= Q1 · R12`), preserving full orthogonality and `A = Q · R`.
+ */
+function qrBlockedStep1(
+  aFlat: Float64Array,
+  Qcm: Float64Array,
+  R: Float64Array,
+  m: number,
+  n: number,
+  k: number,
+  rankCutoff: number
+): void {
+  const nb = BLOCKED_DECOMP_BLOCK_SIZE;
+  const W = new Float64Array(aFlat);
+
+  for (let jb = 0; jb < k; jb += nb) {
+    const b = Math.min(nb, k - jb);
+    const jEnd = jb + b;
+
+    // --- Orthonormalise panel W[:, jb:jEnd] via CGS2 ---
+    for (let c = 0; c < b; c++) {
+      const colIdx = jb + c;
+      const off = colIdx * m;
+      for (let i = 0; i < m; i++) {
+        Qcm[off + i] = W[i * n + colIdx];
+      }
+
+      // Pass 1 against prior columns inside this panel.
+      for (let q = jb; q < colIdx; q++) {
+        const qOff = q * m;
+        let dot = 0;
+        for (let i = 0; i < m; i++) dot += Qcm[qOff + i] * Qcm[off + i];
+        R[q * n + colIdx] = dot;
+        for (let i = 0; i < m; i++) Qcm[off + i] -= dot * Qcm[qOff + i];
+      }
+
+      // Pass 2 (re-orthogonalisation).
+      for (let q = jb; q < colIdx; q++) {
+        const qOff = q * m;
+        let dot = 0;
+        for (let i = 0; i < m; i++) dot += Qcm[qOff + i] * Qcm[off + i];
+        R[q * n + colIdx] += dot;
+        for (let i = 0; i < m; i++) Qcm[off + i] -= dot * Qcm[qOff + i];
+      }
+
+      let normSq = 0;
+      for (let i = 0; i < m; i++) normSq += Qcm[off + i] * Qcm[off + i];
+      const norm = Math.sqrt(normSq);
+
+      if (norm <= rankCutoff) {
+        R[colIdx * n + colIdx] = 0;
+        orthonormalizeFallbackColumn(Qcm, m, colIdx);
+      } else {
+        R[colIdx * n + colIdx] = norm;
+        const inv = 1 / norm;
+        for (let i = 0; i < m; i++) Qcm[off + i] *= inv;
+      }
+    }
+
+    // --- Project trailing columns W[:, jEnd:n] via two-pass GEMM ---
+    if (jEnd < n) {
+      const rem = n - jEnd;
+      // Columns jb..jEnd-1 of column-major Qcm form row-major Q1ᵀ (b × m).
+      const q1t = Qcm.slice(jb * m, jEnd * m);
+      const q1 = new Float64Array(m * b);
+      for (let i = 0; i < m; i++) {
+        const dst = i * b;
+        for (let c = 0; c < b; c++) {
+          q1[dst + c] = q1t[c * m + i];
+        }
+      }
+
+      const w2 = new Float64Array(m * rem);
+      for (let i = 0; i < m; i++) {
+        const src = i * n + jEnd;
+        const dst = i * rem;
+        for (let j = 0; j < rem; j++) {
+          w2[dst + j] = W[src + j];
+        }
+      }
+
+      // Pass 1: R12_1 = Q1ᵀ · W2; W2 -= Q1 · R12_1
+      const r1 = blockedGemmF64(q1t, b, m, w2, rem);
+      const p1 = blockedGemmF64(q1, m, b, r1, rem);
+      for (let idx = 0; idx < w2.length; idx++) {
+        w2[idx] -= p1[idx];
+      }
+
+      // Pass 2 (re-orthogonalisation): dR = Q1ᵀ · W2
+      const r2 = blockedGemmF64(q1t, b, m, w2, rem);
+      for (let c = 0; c < b; c++) {
+        const rOff = (jb + c) * n + jEnd;
+        const bOff = c * rem;
+        for (let j = 0; j < rem; j++) {
+          R[rOff + j] = r1[bOff + j] + r2[bOff + j];
+        }
+      }
+
+      if (jEnd < k) {
+        const p2 = blockedGemmF64(q1, m, b, r2, rem);
+        for (let i = 0; i < m; i++) {
+          const dst = i * n + jEnd;
+          const sOff = i * rem;
+          for (let j = 0; j < rem; j++) {
+            W[dst + j] = w2[sOff + j] - p2[sOff + j];
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
  * Compute the QR decomposition of `A` such that `A = Q · R`.
+ *
+ * When `min(m, n) >= 256` and the WASM multiply backend is active, runs a
+ * blocked CGS2 variant whose trailing column projections dispatch through
+ * the synchronous WASM SIMD GEMM.
  *
  * @param A    - `DenseMatrix`, nested `number[][]`, square `Float64Array`, or `{ data, rows, cols }`.
  * @param opts - Optional mode selector (`'reduced'` thin QR or `'full'` square Q).
@@ -104,78 +255,59 @@ function qrKernel(
 
   // ---------------------------------------------------------------------------
   // Step 1: Orthonormalise the first `k` columns of A via classical
-  // Gram-Schmidt with one re-orthogonalisation pass.
+  // Gram-Schmidt with one re-orthogonalisation pass (blocked WASM-GEMM when
+  // k >= 256 and WASM is ready).
   // ---------------------------------------------------------------------------
-  for (let j = 0; j < k; j++) {
-    // Copy column j of A (row-major aFlat) into column j of Qcm.
-    for (let i = 0; i < m; i++) {
-      Qcm[i + j * m] = aFlat[i * n + j];
-    }
-
-    // First Gram-Schmidt pass: orthogonalise against previously computed
-    // q columns and accumulate the inner-product into R.
-    for (let q = 0; q < j; q++) {
-      let dot = 0;
-      for (let i = 0; i < m; i++) dot += Qcm[i + q * m] * Qcm[i + j * m];
-      R[q * n + j] = dot;
-      for (let i = 0; i < m; i++) Qcm[i + j * m] -= dot * Qcm[i + q * m];
-    }
-
-    // Re-orthogonalisation pass for numerical stability. Add corrections
-    // into R as well (so A = Q·R holds to high precision).
-    for (let q = 0; q < j; q++) {
-      let dot = 0;
-      for (let i = 0; i < m; i++) dot += Qcm[i + q * m] * Qcm[i + j * m];
-      R[q * n + j] += dot;
-      for (let i = 0; i < m; i++) Qcm[i + j * m] -= dot * Qcm[i + q * m];
-    }
-
-    // Normalise and record the diagonal of R.
-    let norm = 0;
-    for (let i = 0; i < m; i++) norm += Qcm[i + j * m] * Qcm[i + j * m];
-    norm = Math.sqrt(norm);
-    R[j * n + j] = norm;
-
-    if (norm <= rankCutoff) {
-      // Rank-deficient column: choose a unit vector orthogonal to the
-      // previously computed q columns.  Try canonical basis vectors and
-      // re-orthogonalise.
-      for (let trial = 0; trial < m; trial++) {
-        // Reset to e_trial.
-        for (let i = 0; i < m; i++) Qcm[i + j * m] = i === trial ? 1 : 0;
-        // Orthogonalise against q_0 .. q_{j-1} (twice).
-        for (let pass = 0; pass < 2; pass++) {
-          for (let q = 0; q < j; q++) {
-            let dot = 0;
-            for (let i = 0; i < m; i++) dot += Qcm[i + q * m] * Qcm[i + j * m];
-            for (let i = 0; i < m; i++) Qcm[i + j * m] -= dot * Qcm[i + q * m];
-          }
-        }
-        let n2 = 0;
-        for (let i = 0; i < m; i++) n2 += Qcm[i + j * m] * Qcm[i + j * m];
-        const nrm = Math.sqrt(n2);
-        if (nrm > 1e-12) {
-          for (let i = 0; i < m; i++) Qcm[i + j * m] /= nrm;
-          break;
-        }
+  if (shouldUseBlockedWasm(k)) {
+    qrBlockedStep1(aFlat, Qcm, R, m, n, k, rankCutoff);
+  } else {
+    for (let j = 0; j < k; j++) {
+      // Copy column j of A (row-major aFlat) into column j of Qcm.
+      for (let i = 0; i < m; i++) {
+        Qcm[i + j * m] = aFlat[i * n + j];
       }
-      // R[j*n+j] stays at 0 for the rank-deficient column.
-    } else {
-      for (let i = 0; i < m; i++) Qcm[i + j * m] /= norm;
-    }
 
-    // Fill in R[j, j+1..n-1] by projecting the *remaining* columns of A
-    // through the current q_j.  This is the explicit upper triangular
-    // entries of R that classical GS would otherwise miss.
-    for (let c = j + 1; c < n; c++) {
-      let dot = 0;
-      for (let i = 0; i < m; i++) dot += Qcm[i + j * m] * aFlat[i * n + c];
-      // Subtract previously-applied projections from this entry.
-      // Actually we want R[j,c] = q_j · (A[:,c] - sum_{q<j} R[q,c] q_q).
-      // Easier: R[j,c] = q_j · A[:,c] directly works because q_j is
-      // orthogonal to q_0..q_{j-1}, so the projection components vanish
-      // under the dot product with q_j.
-      R[j * n + c] = dot;
+      // First Gram-Schmidt pass: orthogonalise against previously computed
+      // q columns and accumulate the inner-product into R.
+      for (let q = 0; q < j; q++) {
+        let dot = 0;
+        for (let i = 0; i < m; i++) dot += Qcm[i + q * m] * Qcm[i + j * m];
+        R[q * n + j] = dot;
+        for (let i = 0; i < m; i++) Qcm[i + j * m] -= dot * Qcm[i + q * m];
+      }
+
+      // Re-orthogonalisation pass for numerical stability. Add corrections
+      // into R as well (so A = Q·R holds to high precision).
+      for (let q = 0; q < j; q++) {
+        let dot = 0;
+        for (let i = 0; i < m; i++) dot += Qcm[i + q * m] * Qcm[i + j * m];
+        R[q * n + j] += dot;
+        for (let i = 0; i < m; i++) Qcm[i + j * m] -= dot * Qcm[i + q * m];
+      }
+
+      // Normalise and record the diagonal of R.
+      let norm = 0;
+      for (let i = 0; i < m; i++) norm += Qcm[i + j * m] * Qcm[i + j * m];
+      norm = Math.sqrt(norm);
+      R[j * n + j] = norm;
+
+      if (norm <= rankCutoff) {
+        // Rank-deficient column: choose a unit vector orthogonal to the
+        // previously computed q columns.
+        orthonormalizeFallbackColumn(Qcm, m, j);
+        // R[j*n+j] stays at 0 for the rank-deficient column.
+        R[j * n + j] = 0;
+      } else {
+        for (let i = 0; i < m; i++) Qcm[i + j * m] /= norm;
+      }
+
+      // Fill in R[j, j+1..n-1] by projecting the *remaining* columns of A
+      // through the current q_j.
+      for (let c = j + 1; c < n; c++) {
+        let dot = 0;
+        for (let i = 0; i < m; i++) dot += Qcm[i + j * m] * aFlat[i * n + c];
+        R[j * n + c] = dot;
+      }
     }
   }
 
