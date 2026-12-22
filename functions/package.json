@@ -72,7 +72,6 @@
     "@danielsimonjr/mathts-parallel": "^0.13.0",
     "@danielsimonjr/mathts-statistics": "^0.7.0",
     "@danielsimonjr/mathts-trigonometry": "^0.2.6",
-    "bignumber.js": "^11.1.5",
     "complex.js": "^2.2.5",
     "fraction.js": "^5.2.1",
     "tiny-emitter": "^2.1.0",
