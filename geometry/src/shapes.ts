@@ -38,3 +38,15 @@ export {
 } from './shapes/extended.js';
 export { type HullFace3D, convexHull3D } from './shapes/convex-hull-3d.js';
 export { distanceMatrix } from './shapes/distance-matrix.js';
+export {
+  pol2xy,
+  xy2pol,
+  cyl2xyz,
+  xyz2cyl,
+  sph2xyz,
+  xyz2sph,
+  type Coord2Tuple,
+  type Coord3Tuple,
+  type Coord2Input,
+  type Coord3Input,
+} from './shapes/coordinates.js';

@@ -40,6 +40,7 @@ export type {
 export { runScalarSearch, searchScalars } from './scalar-search.js';
 export type {
   ScalarDimensionFilter,
+  ScalarEarlyStopOptions,
   ScalarFitOptions,
   ScalarSearchOptions,
   ScalarSearchProblem,
@@ -47,6 +48,7 @@ export type {
   ScalarSearchRunOptions,
   ScalarSearchRunProblem,
   ScalarSearchStopReason,
+  ScalarWarmupMaxSizeOptions,
   SearchProgress,
 } from './scalar-search.js';
 export type { ScalarPopulationParallelOptions } from './scalar-batch-parallel.js';

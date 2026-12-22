@@ -170,6 +170,18 @@ export interface ScalarSearchOptions {
    */
   readonly complexityWeights?: ScalarComplexityWeights;
   /**
+   * Custom per-tree complexity function (`complexity_mapping`). Mutually exclusive
+   * with `complexityWeights` (passing both throws `RangeError` before the first
+   * yield). Every place that reads complexity — the hall of fame, the elitist
+   * truncation tie-break, constant `parsimony`, adaptive parsimony, and
+   * `earlyStop.when` — routes through this hook. Must return a finite number
+   * `>= 0` (`TypeError` for non-numbers, `RangeError` for non-finite or negative
+   * values; `-0` is normalized to `0`). `grammar.maxSize` and `warmupMaxSize`
+   * continue to bound raw node count (`scalarSize`), not custom complexity. Must
+   * be a pure function of the node for deterministic reproducibility.
+   */
+  readonly complexityOf?: (node: ScalarNode) => number;
+  /**
    * Refit knobs forwarded to {@link fitScalarParameters}. An omitted field is
    * today's call: `restarts` 2, `maxIterations` 8, unbounded `maxEvaluations`,
    * `constants` `'named'`, no bounds, the fitter's default algorithm, and
@@ -228,10 +240,25 @@ export interface ScalarSearchOptions {
    * scored `Infinity` (`'reject'`). The check draws no random numbers.
    */
   readonly dimensions?: ScalarDimensionFilter;
-  /** Cap on tree evaluations, the initial population included. */
-  readonly maxEvaluations: number;
+  /**
+   * Cap on tree evaluations, the initial population included. Required unless
+   * `iterations` is set; at least one of `maxEvaluations` or `iterations` must be
+   * provided.
+   */
+  readonly maxEvaluations?: number;
   /** Second cap on tree evaluations, reported as `'max-candidates'`. */
   readonly maxCandidates?: number;
+  /**
+   * Cap on outer evolution generations after the initial population (finite
+   * integer `>= 1`). Each generation runs `cyclesPerGeneration` offspring batches
+   * per island before migration and progress reporting, so an uncapped run with
+   * enough initial trees performs
+   * `(1 + iterations * cyclesPerGeneration) * populations * populationSize`
+   * evaluations and yields `1 + iterations` progress events. Reported as
+   * `stopReason: 'max-iterations'` when this cap binds before `maxEvaluations` or
+   * `maxCandidates`.
+   */
+  readonly iterations?: number;
   /**
    * Trees injected into the initial population (`seeds`). The grammar's structural
    * rules filter them, and so does `grammar.admit` when it is set.
@@ -251,6 +278,12 @@ export interface ScalarSearchOptions {
    */
   readonly populations?: number;
   /**
+   * Number of offspring batches each island breeds, evaluates, and merges before
+   * migration, annealing decay, early-stop checking, and progress reporting
+   * (`ncycles_per_iteration`). Finite integer `>= 1`. Default `1`.
+   */
+  readonly cyclesPerGeneration?: number;
+  /**
    * @internal Test hook only: when offspring complexities reach the adaptive-parsimony
    * window within a generation. Default `island-boundary` matches the sequential schedule.
    */
@@ -269,6 +302,15 @@ export interface ScalarSearchOptions {
   readonly annealing?: boolean;
   /** Starting temperature when `annealing` is on. Default 3.17. */
   readonly initialTemperature?: number;
+  /**
+   * Constant parsimony coefficient (`>= 0`, finite; default `0`). Adds
+   * `parsimony * complexity` to the loss used for **ranking** — tournament
+   * selection (including as the base cost under `adaptiveParsimony`), elitist
+   * population/migration truncation, and same-key hall survival — without
+   * changing the raw `ScoredCandidate.loss` reported on the front. Default `0`
+   * leaves the seed-7 pin bit-identical.
+   */
+  readonly parsimony?: number;
   /**
    * Rank tournament contestants by `loss * exp(adaptiveParsimonyScaling * f)`, where `f`
    * is the share of recent evaluations that had the contestant's complexity. Crowded
@@ -302,19 +344,26 @@ export interface ScalarSearchOptions {
    */
   readonly signal?: AbortSignalLike;
   /**
-   * Optional early stop (SR-15). Omitted: the search always runs to
-   * `max-evaluations` (or `'max-candidates'`). Set: after a generation whose best
-   * finite hall loss is `<= loss`, and that has stayed true for `generations`
-   * consecutive generations, the search returns `stopReason: 'early-stop'` after
-   * yielding that generation's progress. The streak is counted over the hall after
-   * the generation (the initial population included), and it resets when a
-   * generation leaves the best loss above `loss` — the best hall loss can only
-   * improve, so a reset happens only while the hall is still empty or the best
-   * loss has not yet reached `loss`. `loss` must be finite and `generations` an
-   * integer `>= 1` (`RangeError` otherwise). A run that never reaches `loss`
-   * still ends on `'max-evaluations'`.
+   * Optional early stop (SR-15, extended in #1650). Omitted: the search runs to
+   * its evaluation/iteration cap. Set: requires at least one of `loss` (finite)
+   * or `when` (`(loss, complexity) => boolean`). After each generation (the
+   * initial population included), the Pareto front rows of the hall of fame are
+   * checked: a row satisfies the rule when `(loss === undefined || row.loss <= loss)`
+   * and `(when === undefined || when(row.loss, row.complexity) === true)`. Once
+   * satisfied for `generations` (integer `>= 1`, default `1`) consecutive
+   * generations, the search yields that generation's progress and returns
+   * `stopReason: 'early-stop'`. Validated and frozen before the first yield.
    */
-  readonly earlyStop?: { readonly loss: number; readonly generations: number };
+  readonly earlyStop?: ScalarEarlyStopOptions;
+  /**
+   * Gradual `maxSize` warm-up (`warmup_maxsize_by`). Omitted: `grammar.maxSize`
+   * applies from generation 0 and the seed-7 pin is unchanged. Set: the effective
+   * raw-node limit (`scalarSize`) starts at `startSize` (default
+   * `Math.min(3, Math.floor(grammar.maxSize))`) for the initial population
+   * (generation 0) and ramps linearly over `generations` evolution generations to
+   * `grammar.maxSize`. Enforced through `scalarGrammarAccepts(grammar, node, effectiveMaxSize)`.
+   */
+  readonly warmupMaxSize?: ScalarWarmupMaxSizeOptions;
   /**
    * Factor forwarded to {@link selectFrontModel}'s `bestLossFactor` when
    * `modelSelection` is set (SR-16). Omitted: the factor `selectFrontModel`
@@ -342,6 +391,47 @@ export interface ScalarSearchOptions {
    * `HuberLoss(d)`). Used by both the ranker and the parameter refits.
    */
   readonly huberDelta?: number;
+}
+
+/**
+ * Optional early-stopping rule for {@link searchScalars}.
+ *
+ * At least one of `loss` or `when` must be provided. After each generation
+ * (including the initial population), the Pareto front rows of the hall of fame
+ * are inspected in ascending complexity order. Once a front row satisfies both
+ * `loss` (when set) and `when` (when set) for `generations` (default `1`)
+ * consecutive generations, the search returns `stopReason: 'early-stop'`.
+ */
+export interface ScalarEarlyStopOptions {
+  /** Finite loss threshold; a row satisfies it when `row.loss <= loss`. */
+  readonly loss?: number;
+  /** Consecutive generations the rule must hold before stopping. Integer `>= 1`. Default `1`. */
+  readonly generations?: number;
+  /**
+   * Custom predicate evaluated on each Pareto-front hall row `(loss, complexity)`
+   * after each generation. Must return `true` to satisfy the rule for that row.
+   */
+  readonly when?: (loss: number, complexity: number) => boolean;
+}
+
+/**
+ * Gradual `maxSize` warm-up schedule for {@link searchScalars}.
+ *
+ * The effective maximum raw node count (`scalarSize`) starts at `startSize`
+ * (default `Math.min(3, Math.floor(grammar.maxSize))`) at the initial population
+ * (generation 0) and grows linearly over `generations` evolution generations to
+ * `grammar.maxSize`:
+ * `Math.floor(startSize + (targetSize - startSize) * Math.min(1, generation / generations))`.
+ */
+export interface ScalarWarmupMaxSizeOptions {
+  /** Number of evolution generations to reach `grammar.maxSize`. Integer `>= 1`. */
+  readonly generations: number;
+  /**
+   * Starting effective `maxSize` at generation 0 (the initial population).
+   * Defaults to `Math.min(3, Math.floor(grammar.maxSize))`. Must be an integer
+   * in `[1, grammar.maxSize]`.
+   */
+  readonly startSize?: number;
 }
 
 /** Budget, bounds, and start-vector knobs for the search's parameter refits. */
@@ -398,7 +488,12 @@ export interface SearchProgress {
 
 /** Names the reasons a scalar search stops: limits, cancellation or early stop. */
 export type ScalarSearchStopReason =
-  'max-evaluations' | 'max-candidates' | 'cancelled' | 'early-stop' | 'time-limit';
+  | 'max-evaluations'
+  | 'max-candidates'
+  | 'max-iterations'
+  | 'cancelled'
+  | 'early-stop'
+  | 'time-limit';
 
 /** Final value of the async generator returned by {@link searchScalars}. */
 export interface ScalarSearchResult {
@@ -435,11 +530,14 @@ export function simplifyCandidateForTest(
  * Returns its Pareto front and the fitted parameters of each front member.
  * @internal Exported for unit tests; not part of the package barrel.
  */
-export function hallFrontForTest(individuals: readonly EvaluatedIndividual[]): {
+export function hallFrontForTest(
+  individuals: readonly EvaluatedIndividual[],
+  constantParsimony = 0
+): {
   front: ScoredCandidate<ScalarNode>[];
   fittedParameters: Float64Array[];
 } {
-  const hall = new HallOfFame();
+  const hall = new HallOfFame(constantParsimony);
   for (const ind of individuals) {
     hall.add(ind);
   }
@@ -466,7 +564,10 @@ const DEFAULT_CROSSOVER_PROBABILITY = 0;
 const DEFAULT_PERTURBATION_FACTOR = 0.25;
 const DEFAULT_FRACTION_REPLACED = 0.00036;
 const DEFAULT_INITIAL_TEMPERATURE = 3.17;
+const DEFAULT_PARSIMONY = 0;
 const DEFAULT_PARSIMONY_SCALING = 1040;
+const DEFAULT_CYCLES_PER_GENERATION = 1;
+const DEFAULT_WARMUP_START_SIZE = 3;
 
 /** Tries a mutation this often before an offspring falls back to a copy of its parent. */
 const MUTATION_ATTEMPTS = 10;
@@ -892,6 +993,143 @@ function assertFitOptions(
   }
 }
 
+function assertDataPlainObject(value: unknown, message: string): void {
+  if (!isDataPlainObject(value)) {
+    throw new RangeError(message);
+  }
+}
+
+interface NormalizedEarlyStop {
+  readonly loss: number | undefined;
+  readonly generations: number;
+  readonly when: ((loss: number, complexity: number) => boolean) | undefined;
+}
+
+const EARLY_STOP_KEYS: readonly string[] = ['loss', 'generations', 'when'];
+
+function normalizeEarlyStop(raw: ScalarEarlyStopOptions): NormalizedEarlyStop {
+  assertDataPlainObject(raw, `searchScalars: earlyStop must be a plain object, got ${String(raw)}`);
+  _onlyKeys('searchScalars: earlyStop', raw, EARLY_STOP_KEYS, RangeError);
+  const { loss, generations, when } = raw;
+  if (loss !== undefined) {
+    if (typeof loss !== 'number') {
+      throw new TypeError(
+        `searchScalars: earlyStop.loss must be a finite number, got ${typeof loss}`
+      );
+    }
+    if (!Number.isFinite(loss)) {
+      throw new RangeError(
+        `searchScalars: earlyStop.loss must be a finite number, got ${String(loss)}`
+      );
+    }
+  }
+  if (when !== undefined && typeof when !== 'function') {
+    throw new TypeError(`searchScalars: earlyStop.when must be a function, got ${typeof when}`);
+  }
+  if (loss === undefined && when === undefined) {
+    throw new RangeError('searchScalars: earlyStop requires at least one of loss or when');
+  }
+  if (generations !== undefined) {
+    if (typeof generations !== 'number') {
+      throw new TypeError(
+        `searchScalars: earlyStop.generations must be an integer >= 1, got ${typeof generations}`
+      );
+    }
+    positiveInteger('earlyStop.generations', generations);
+  }
+  return Object.freeze({
+    loss,
+    generations: generations ?? 1,
+    when,
+  });
+}
+
+interface NormalizedWarmupMaxSize {
+  readonly generations: number;
+  readonly startSize: number;
+  readonly targetMaxSize: number;
+}
+
+const WARMUP_MAX_SIZE_KEYS: readonly string[] = ['generations', 'startSize'];
+
+function normalizeWarmupMaxSize(
+  raw: ScalarWarmupMaxSizeOptions,
+  grammarMaxSize: number
+): NormalizedWarmupMaxSize {
+  assertDataPlainObject(
+    raw,
+    `searchScalars: warmupMaxSize must be a plain object, got ${String(raw)}`
+  );
+  _onlyKeys('searchScalars: warmupMaxSize', raw, WARMUP_MAX_SIZE_KEYS, RangeError);
+  const { generations, startSize } = raw;
+  if (typeof generations !== 'number') {
+    throw new TypeError(
+      `searchScalars: warmupMaxSize.generations must be an integer >= 1, got ${typeof generations}`
+    );
+  }
+  positiveInteger('warmupMaxSize.generations', generations);
+  if (!Number.isFinite(grammarMaxSize) || grammarMaxSize < 1) {
+    throw new RangeError(
+      `searchScalars: warmupMaxSize requires a finite grammar.maxSize >= 1, got ${grammarMaxSize}`
+    );
+  }
+  const targetMaxSize = Math.floor(grammarMaxSize);
+  if (startSize !== undefined) {
+    if (typeof startSize !== 'number') {
+      throw new TypeError(
+        `searchScalars: warmupMaxSize.startSize must be an integer in [1, ${targetMaxSize}], got ${typeof startSize}`
+      );
+    }
+    if (!Number.isInteger(startSize) || startSize < 1 || startSize > targetMaxSize) {
+      throw new RangeError(
+        `searchScalars: warmupMaxSize.startSize must be an integer in [1, ${targetMaxSize}], got ${startSize}`
+      );
+    }
+  }
+  return Object.freeze({
+    generations,
+    startSize: startSize ?? Math.min(DEFAULT_WARMUP_START_SIZE, targetMaxSize),
+    targetMaxSize,
+  });
+}
+
+function effectiveMaxSizeForGeneration(
+  generation: number,
+  warmup: NormalizedWarmupMaxSize | undefined
+): number | undefined {
+  if (warmup === undefined) {
+    return undefined;
+  }
+  if (generation >= warmup.generations || warmup.startSize >= warmup.targetMaxSize) {
+    return warmup.targetMaxSize;
+  }
+  const fraction = Math.max(0, generation) / warmup.generations;
+  return Math.floor(warmup.startSize + (warmup.targetMaxSize - warmup.startSize) * fraction);
+}
+
+type ComputeComplexity = (node: ScalarNode) => number;
+
+function makeComplexityComputer(
+  weights: ScalarComplexityWeights,
+  complexityOf: ((node: ScalarNode) => number) | undefined
+): ComputeComplexity {
+  if (complexityOf === undefined) {
+    return (node) => scalarComplexity(node, weights);
+  }
+  return (node) => {
+    const value = complexityOf(node);
+    if (typeof value !== 'number') {
+      throw new TypeError(`searchScalars: complexityOf must return a number, got ${typeof value}`);
+    }
+    if (!Number.isFinite(value) || value < 0) {
+      throw new RangeError(
+        `searchScalars: complexityOf must return a finite number >= 0, got ${value}`
+      );
+    }
+    return Object.is(value, -0) ? 0 : value;
+  };
+}
+
 function assertSearchInputs(
   problem: ScalarSearchProblem,
   options: ScalarSearchOptions,
@@ -930,19 +1168,65 @@ function assertSearchInputs(
   probability('optimizeProbability', optimizeProbability);
   probability('crossoverProbability', crossoverProbability);
   positiveInteger('populations', options.populations ?? 1);
+  if (options.cyclesPerGeneration !== undefined) {
+    if (typeof options.cyclesPerGeneration !== 'number') {
+      throw new TypeError(
+        `searchScalars: cyclesPerGeneration must be an integer >= 1, got ${typeof options.cyclesPerGeneration}`
+      );
+    }
+    positiveInteger('cyclesPerGeneration', options.cyclesPerGeneration);
+  }
   probability('fractionReplaced', options.fractionReplaced ?? DEFAULT_FRACTION_REPLACED);
   nonNegativeFinite(
     'initialTemperature',
     options.initialTemperature ?? DEFAULT_INITIAL_TEMPERATURE
   );
+  if (options.parsimony !== undefined) {
+    if (typeof options.parsimony !== 'number') {
+      throw new TypeError(
+        `searchScalars: parsimony must be a finite number >= 0, got ${typeof options.parsimony}`
+      );
+    }
+    nonNegativeFinite('parsimony', options.parsimony);
+  }
   nonNegativeFinite(
     'adaptiveParsimonyScaling',
     options.adaptiveParsimonyScaling ?? DEFAULT_PARSIMONY_SCALING
   );
-  if (Number.isNaN(options.maxEvaluations) || options.maxEvaluations < 0) {
-    throw new RangeError(
-      `searchScalars: maxEvaluations must be a number >= 0, got ${options.maxEvaluations}`
-    );
+  if (options.complexityOf !== undefined) {
+    if (typeof options.complexityOf !== 'function') {
+      throw new TypeError(
+        `searchScalars: complexityOf must be a function, got ${typeof options.complexityOf}`
+      );
+    }
+    if (options.complexityWeights !== undefined) {
+      throw new RangeError(
+        'searchScalars: complexityOf and complexityWeights are mutually exclusive'
+      );
+    }
+  }
+  if (options.maxEvaluations === undefined && options.iterations === undefined) {
+    throw new RangeError('searchScalars: one of maxEvaluations or iterations is required');
+  }
+  if (options.maxEvaluations !== undefined) {
+    if (typeof options.maxEvaluations !== 'number') {
+      throw new TypeError(
+        `searchScalars: maxEvaluations must be a number >= 0, got ${typeof options.maxEvaluations}`
+      );
+    }
+    if (Number.isNaN(options.maxEvaluations) || options.maxEvaluations < 0) {
+      throw new RangeError(
+        `searchScalars: maxEvaluations must be a number >= 0, got ${options.maxEvaluations}`
+      );
+    }
+  }
+  if (options.iterations !== undefined) {
+    if (typeof options.iterations !== 'number') {
+      throw new TypeError(
+        `searchScalars: iterations must be an integer >= 1, got ${typeof options.iterations}`
+      );
+    }
+    positiveInteger('iterations', options.iterations);
   }
   if (
     options.maxCandidates !== undefined &&
@@ -1001,19 +1285,6 @@ function assertSearchInputs(
     throw new RangeError(
       `searchScalars: dimensions must be a plain object, got ${String(options.dimensions)}`
     );
-  }
-  if (options.earlyStop !== undefined) {
-    if (!isDataPlainObject(options.earlyStop)) {
-      throw new RangeError(
-        `searchScalars: earlyStop must be a plain object, got ${String(options.earlyStop)}`
-      );
-    }
-    if (!Number.isFinite(options.earlyStop.loss)) {
-      throw new RangeError(
-        `searchScalars: earlyStop.loss must be a finite number, got ${String(options.earlyStop.loss)}`
-      );
-    }
-    positiveInteger('earlyStop.generations', options.earlyStop.generations);
   }
   if (
     options.huberDelta !== undefined &&
@@ -1197,13 +1468,13 @@ function individual(
   node: ScalarNode,
   loss: number,
   parameters: Float64Array,
-  weights: ScalarComplexityWeights
+  computeComplexity: ComputeComplexity
 ): EvaluatedIndividual {
   return {
     node,
     key: scalarCanonicalKey(node),
     loss,
-    complexity: scalarComplexity(node, weights),
+    complexity: computeComplexity(node),
     parameters,
   };
 }
@@ -1421,7 +1692,7 @@ async function evaluateNodes(
   rng: SeededRng,
   rank: RankLoss,
   fit: ScalarFitOptions,
-  weights: ScalarComplexityWeights,
+  computeComplexity: ComputeComplexity,
   dimensions?: ScalarDimensionFilter,
   admit?: (node: ScalarNode) => boolean
 ): Promise<EvaluatedIndividual[]> {
@@ -1636,7 +1907,7 @@ async function evaluateNodes(
         loss = scoreOnProblem(node, problem, names, parameters, rank).loss;
       }
     }
-    out.push(individual(node, loss, parameters, weights));
+    out.push(individual(node, loss, parameters, computeComplexity));
   }
   return out;
 }
@@ -1671,16 +1942,36 @@ export class ComplexityFrequency {
 }
 
 /**
+ * Effective loss used for ranking under constant `parsimony`:
+ * `loss + parsimony * complexity` when `parsimony > 0` and `loss` is finite,
+ * or raw `loss` when `parsimony === 0` (leaves the default path bit-identical).
+ */
+function rankingCost(ind: EvaluatedIndividual, constantParsimony: number): number {
+  if (constantParsimony === 0 || !Number.isFinite(ind.loss)) {
+    return ind.loss;
+  }
+  return ind.loss + constantParsimony * ind.complexity;
+}
+
+/**
  * @internal Exported for the unit tests, not the package barrel.
  *
- * Ordering key of a contestant under adaptive parsimony: `log(loss) + scaling * share`,
- * the logarithm of `loss * exp(scaling * share)`. Working in log space keeps the
+ * Ordering key of a contestant under adaptive parsimony:
+ * `log(cost) + scaling * share`, where `cost = loss + constantParsimony * complexity`
+ * (the logarithm of `cost * exp(scaling * share)`). Working in log space keeps the
  * order while `exp(1040 * share)` would overflow to `Infinity` for a share above 0.68
- * and turn a zero loss into `NaN`. A zero loss counts as the smallest positive double so
- * that two perfect trees are still told apart by how crowded their size is.
+ * and turn a zero loss into `NaN`. A zero cost counts as the smallest positive double
+ * so that two perfect trees are still told apart by how crowded their size is.
  */
-export function parsimonyKey(ind: EvaluatedIndividual, share: number, scaling: number): number {
-  return Math.log(Math.max(ind.loss, Number.MIN_VALUE)) + scaling * share;
+export function parsimonyKey(
+  ind: EvaluatedIndividual,
+  share: number,
+  scaling: number,
+  constantParsimony = 0
+): number {
+  return (
+    Math.log(Math.max(rankingCost(ind, constantParsimony), Number.MIN_VALUE)) + scaling * share
+  );
 }
 
 /**
@@ -1692,7 +1983,8 @@ export function tournamentSelect(
   rng: SeededRng,
   tournamentSize: number,
   tournamentP: number,
-  parsimony?: { readonly frequency: ComplexityFrequency; readonly scaling: number }
+  parsimony?: { readonly frequency: ComplexityFrequency; readonly scaling: number },
+  constantParsimony = 0
 ): EvaluatedIndividual {
   const n = population.length;
   const k = Math.min(tournamentSize, n);
@@ -1702,11 +1994,18 @@ export function tournamentSelect(
   }
   const contestants =
     parsimony === undefined
-      ? drawn.sort((a, b) => compareLoss(a.loss, b.loss))
+      ? drawn.sort((a, b) =>
+          compareLoss(rankingCost(a, constantParsimony), rankingCost(b, constantParsimony))
+        )
       : drawn
           .map((ind) => ({
             ind,
-            key: parsimonyKey(ind, parsimony.frequency.share(ind.complexity), parsimony.scaling),
+            key: parsimonyKey(
+              ind,
+              parsimony.frequency.share(ind.complexity),
+              parsimony.scaling,
+              constantParsimony
+            ),
           }))
           .sort((a, b) => compareLoss(a.key, b.key))
           .map((entry) => entry.ind);
@@ -1722,8 +2021,16 @@ export function tournamentSelect(
 }
 
 /** The best `size` distinct trees (by structure) of `merged`, best first. */
-function truncateDistinct(merged: EvaluatedIndividual[], size: number): EvaluatedIndividual[] {
-  merged.sort((a, b) => compareLoss(a.loss, b.loss) || a.complexity - b.complexity);
+function truncateDistinct(
+  merged: EvaluatedIndividual[],
+  size: number,
+  constantParsimony = 0
+): EvaluatedIndividual[] {
+  merged.sort(
+    (a, b) =>
+      compareLoss(rankingCost(a, constantParsimony), rankingCost(b, constantParsimony)) ||
+      a.complexity - b.complexity
+  );
   const seen = new Set<string>();
   const out: EvaluatedIndividual[] = [];
   for (const ind of merged) {
@@ -1755,7 +2062,12 @@ export interface Island {
  * islands. All donors are read before any island changes, so the order of the islands
  * does not favour one. A tree an island already holds is not migrated into it.
  */
-export function migrateIslands(islands: Island[], fractionReplaced: number, rng: SeededRng): void {
+export function migrateIslands(
+  islands: Island[],
+  fractionReplaced: number,
+  rng: SeededRng,
+  constantParsimony = 0
+): void {
   if (islands.length < 2 || fractionReplaced <= 0) {
     return;
   }
@@ -1781,7 +2093,11 @@ export function migrateIslands(islands: Island[], fractionReplaced: number, rng:
     }
     if (incoming.length > 0) {
       const survivors = island.population.slice(0, island.population.length - incoming.length);
-      island.population = truncateDistinct([...survivors, ...incoming], island.population.length);
+      island.population = truncateDistinct(
+        [...survivors, ...incoming],
+        island.population.length,
+        constantParsimony
+      );
     }
   }
 }
@@ -1792,9 +2108,14 @@ export function migrateIslands(islands: Island[], fractionReplaced: number, rng:
  * cannot enter when `admit` would reject them. `admit` must be a pure function of
  * the node — the search does not copy it.
  */
-function grammarAdmits(grammar: ScalarGrammar, node: ScalarNode): boolean {
+function grammarAdmits(
+  grammar: ScalarGrammar,
+  node: ScalarNode,
+  effectiveMaxSize?: number
+): boolean {
   return (
-    scalarGrammarAccepts(grammar, node) && (grammar.admit === undefined || grammar.admit(node))
+    scalarGrammarAccepts(grammar, node, effectiveMaxSize) &&
+    (grammar.admit === undefined || grammar.admit(node))
   );
 }
 
@@ -1880,6 +2201,7 @@ function simplifyPreservesRows(
 /** Context for {@link acceptCandidate}; one instance per seed or offspring parameter vector. */
 interface AcceptContext {
   readonly grammar: ScalarGrammar;
+  readonly effectiveMaxSize?: number;
   readonly mode: ScalarSearchOptions['simplify'];
   readonly problem: ScalarSearchProblem;
   readonly names: readonly string[];
@@ -1896,17 +2218,18 @@ interface AcceptContext {
  * Otherwise the unsimplified tree is checked and kept if it passes.
  */
 function acceptCandidate(candidate: ScalarNode, ctx: AcceptContext): ScalarNode | null {
-  const { grammar, mode, problem, names, parameters, rowWeights, onFallback } = ctx;
+  const { grammar, effectiveMaxSize, mode, problem, names, parameters, rowWeights, onFallback } =
+    ctx;
   if (mode === undefined || mode === 'off') {
-    return grammarAdmits(grammar, candidate) ? candidate : null;
+    return grammarAdmits(grammar, candidate, effectiveMaxSize) ? candidate : null;
   }
   const simplified = simplifyCandidate(candidate, mode, onFallback);
   const sameKey = scalarCanonicalKey(simplified) === scalarCanonicalKey(candidate);
   if (sameKey) {
-    if (grammarAdmits(grammar, simplified)) {
+    if (grammarAdmits(grammar, simplified, effectiveMaxSize)) {
       return simplified;
     }
-    if (grammarAdmits(grammar, candidate)) {
+    if (grammarAdmits(grammar, candidate, effectiveMaxSize)) {
       if (simplified !== candidate) {
         onFallback?.();
       }
@@ -1915,12 +2238,12 @@ function acceptCandidate(candidate: ScalarNode, ctx: AcceptContext): ScalarNode 
     return null;
   }
   if (
-    grammarAdmits(grammar, simplified) &&
+    grammarAdmits(grammar, simplified, effectiveMaxSize) &&
     simplifyPreservesRows(candidate, simplified, problem, names, parameters, rowWeights)
   ) {
     return simplified;
   }
-  if (grammarAdmits(grammar, candidate)) {
+  if (grammarAdmits(grammar, candidate, effectiveMaxSize)) {
     onFallback?.();
     return candidate;
   }
@@ -1968,19 +2291,28 @@ function initialTrees(
 /**
  * Best tree per complexity among stored individuals, with at most one stored tree
  * per {@link scalarCanonicalKey}. Same-key dedup runs in {@link HallOfFame.add}:
- * best loss, then smaller complexity, then the one recorded first; complexity
- * weights affect reported complexity only, not which duplicate survives.
+ * best ranking cost (`loss + parsimony * complexity`), then smaller complexity,
+ * then the one recorded first; complexity weights without constant parsimony affect
+ * reported complexity only, not which duplicate survives. Reported `ScoredCandidate.loss`
+ * is always the raw unpenalized loss.
  */
 class HallOfFame {
   private readonly byComplexity = new Map<number, EvaluatedIndividual>();
   private readonly byKey = new Map<string, EvaluatedIndividual>();
+  private readonly parsimony: number;
+
+  constructor(parsimony = 0) {
+    this.parsimony = parsimony;
+  }
 
   /** Whether `candidate` should replace `prev` as the survivor for their shared key. */
   private sameKeySurvivor(candidate: EvaluatedIndividual, prev: EvaluatedIndividual): boolean {
-    if (candidate.loss < prev.loss) {
+    const candidateCost = rankingCost(candidate, this.parsimony);
+    const prevCost = rankingCost(prev, this.parsimony);
+    if (candidateCost < prevCost) {
       return true;
     }
-    if (candidate.loss > prev.loss) {
+    if (candidateCost > prevCost) {
       return false;
     }
     if (candidate.complexity < prev.complexity) {
@@ -2096,9 +2428,18 @@ function pickSelected(
  * mid-draw: already aborted before the first yield the result carries an empty
  * front and `evaluations: 0`; aborted after a yield the last progress is returned
  * as the result, both with `stopReason: 'cancelled'`. `earlyStop` (opt-in) ends
- * the run with `stopReason: 'early-stop'` once the best finite hall loss has been
- * `<= loss` for `generations` consecutive generations (hall after the generation,
- * initial population included).
+ * the run with `stopReason: 'early-stop'` once a
+ * Pareto-front hall row satisfies `loss` (when set) and `when(loss, complexity)`
+ * (when set) for `generations` (default 1) consecutive generations (initial
+ * population included). `parsimony` (default 0) adds `parsimony * complexity`
+ * to ranking cost without changing reported `ScoredCandidate.loss`.
+ * `complexityOf` (mutually exclusive with `complexityWeights`) supplies a
+ * custom complexity function routed into the hall, truncation tie-break,
+ * constant/adaptive parsimony, and `earlyStop.when`. `iterations` caps outer
+ * evolution generations (reporting `'max-iterations'`), `cyclesPerGeneration`
+ * (default 1) runs multiple offspring batches per island before migrating, and
+ * `warmupMaxSize` linearly ramps the effective raw-node `maxSize` from
+ * `startSize` (default `min(3, grammar.maxSize)`) to `grammar.maxSize`.
  *
  * @throws {RangeError} A malformed problem or option, or a grammar that admits no tree.
  */
@@ -2122,12 +2463,11 @@ export async function* searchScalars(
     crossoverProbability
   );
   const earlyStop =
-    options.earlyStop === undefined
+    options.earlyStop === undefined ? undefined : normalizeEarlyStop(options.earlyStop);
+  const warmupMaxSize =
+    options.warmupMaxSize === undefined
       ? undefined
-      : Object.freeze({
-          loss: options.earlyStop.loss,
-          generations: options.earlyStop.generations,
-        });
+      : normalizeWarmupMaxSize(options.warmupMaxSize, options.grammar.maxSize);
   const names = paramNames(problem, options.grammar);
   if (options.fit !== undefined && !isPlainObject(options.fit)) {
     throw new RangeError(`searchScalars: fit must be a plain object, got ${String(options.fit)}`);
@@ -2137,6 +2477,7 @@ export async function* searchScalars(
     options.complexityWeights === undefined
       ? {}
       : normalizeComplexityWeights(options.complexityWeights, options.grammar.maxSize);
+  const computeComplexity = makeComplexityComputer(complexityWeights, options.complexityOf);
   const rank: RankLoss = {
     name: options.loss ?? 'l2',
     huberDelta: options.huberDelta ?? HUBER_DELTA,
@@ -2146,9 +2487,15 @@ export async function* searchScalars(
   assertFitOptions(fit, names.length, rank.name);
   const dimensionsFilter =
     options.dimensions === undefined ? undefined : normalizeDimensionFilter(options.dimensions);
-  const budget = Math.floor(Math.min(options.maxEvaluations, options.maxCandidates ?? Infinity));
+  const maxEvaluations = options.maxEvaluations ?? Number.POSITIVE_INFINITY;
+  const maxIterations = options.iterations;
+  const cyclesPerGeneration = options.cyclesPerGeneration ?? DEFAULT_CYCLES_PER_GENERATION;
+  const constantParsimony = options.parsimony ?? DEFAULT_PARSIMONY;
+  const budget = Math.floor(
+    Math.min(maxEvaluations, options.maxCandidates ?? Number.POSITIVE_INFINITY)
+  );
   const candidatesBind =
-    options.maxCandidates !== undefined && options.maxCandidates < options.maxEvaluations;
+    options.maxCandidates !== undefined && options.maxCandidates < maxEvaluations;
   let ownedPool: WorkerPool | undefined;
   const score = scoreTrees(
     problem,
@@ -2179,26 +2526,33 @@ export async function* searchScalars(
 
     let evaluations = 0;
     let simplifyFallbacks = 0;
-    const hallOfFame = new HallOfFame();
+    const hallOfFame = new HallOfFame(constantParsimony);
 
-    // SR-15: the best finite loss the hall has stored (hall.add skips non-finite
-    // losses) and the run of consecutive generations whose hall best is within the
-    // early-stop bound. The best can only improve, so the streak resets only while
-    // the bound has not been reached yet.
-    let bestLoss = Number.POSITIVE_INFINITY;
+    // SR-15 + #1650: track the consecutive-generation streak whose Pareto front
+    // satisfies `earlyStop` (`loss` threshold and/or `when(loss, complexity)`).
     let earlyStreak = 0;
-    const noteLosses = (individuals: readonly EvaluatedIndividual[]): void => {
-      for (const ind of individuals) {
-        if (ind.loss < bestLoss) {
-          bestLoss = ind.loss;
+    const earlyStopMet = (front: readonly ScoredCandidate<ScalarNode>[]): boolean => {
+      if (earlyStop === undefined || front.length === 0) {
+        return false;
+      }
+      if (earlyStop.when === undefined) {
+        return front[front.length - 1]!.loss <= earlyStop.loss!;
+      }
+      for (const row of front) {
+        if (earlyStop.loss !== undefined && !(row.loss <= earlyStop.loss)) {
+          continue;
+        }
+        if (earlyStop.when(row.loss, row.complexity) === true) {
+          return true;
         }
       }
+      return false;
     };
-    const noteEarlyStop = (): void => {
+    const noteEarlyStop = (front: readonly ScoredCandidate<ScalarNode>[]): void => {
       if (earlyStop === undefined) {
         return;
       }
-      if (bestLoss <= earlyStop.loss) {
+      if (earlyStopMet(front)) {
         earlyStreak += 1;
       } else {
         earlyStreak = 0;
@@ -2236,8 +2590,14 @@ export async function* searchScalars(
       };
     };
 
+    const initMaxSize = effectiveMaxSizeForGeneration(0, warmupMaxSize);
+    const initGrammar: ScalarGrammar =
+      initMaxSize !== undefined && initMaxSize < options.grammar.maxSize
+        ? { ...options.grammar, maxSize: initMaxSize }
+        : options.grammar;
     const seedAccept: AcceptContext = {
       grammar: options.grammar,
+      effectiveMaxSize: initMaxSize,
       mode: simplifyMode,
       problem,
       names,
@@ -2259,7 +2619,7 @@ export async function* searchScalars(
     }
 
     const trees = initialTrees(
-      options.grammar,
+      initGrammar,
       options.seeds,
       Math.min(populationSize * populations, budget),
       seedAccept
@@ -2289,7 +2649,7 @@ export async function* searchScalars(
         rng,
         rank,
         fit,
-        complexityWeights,
+        computeComplexity,
         dimensionsFilter,
         options.grammar.admit
       );
@@ -2298,10 +2658,8 @@ export async function* searchScalars(
         hallOfFame.add(ind);
         parsimony?.frequency.record(ind.complexity);
       }
-      noteLosses(population);
       islands.push({ rng, population });
     }
-    noteEarlyStop();
 
     const report = (): SearchProgress => {
       const { front, fittedParameters } = hallOfFame.front();
@@ -2315,7 +2673,9 @@ export async function* searchScalars(
       };
     };
 
-    yield report();
+    const initProgress = report();
+    noteEarlyStop(initProgress.front);
+    yield initProgress;
 
     // Between-generation checks: an abort or a met early-stop bound ends the run
     // on the progress just yielded; no further generation starts.
@@ -2324,145 +2684,165 @@ export async function* searchScalars(
       return resultWith(firstStop);
     }
 
-    while (evaluations < budget) {
+    let generation = 0;
+    while (evaluations < budget && (maxIterations === undefined || generation < maxIterations)) {
+      generation += 1;
+      const genMaxSize = effectiveMaxSizeForGeneration(generation, warmupMaxSize);
+      const genGrammar: ScalarGrammar =
+        genMaxSize !== undefined && genMaxSize < options.grammar.maxSize
+          ? { ...options.grammar, maxSize: genMaxSize }
+          : options.grammar;
       const mutationCtx: ScalarMutationContext = {
-        grammar: options.grammar,
+        grammar: genGrammar,
         perturbationFactor: options.perturbationFactor ?? DEFAULT_PERTURBATION_FACTOR,
         temperature,
       };
-      // The offspring counts depend only on the budget arithmetic, never on a score:
-      // every island takes `populationSize` offspring until the budget runs out. They
-      // are fixed up front so every island can breed here, in island-index order, and
-      // then score at the same time. Each island breeds from its own population with
-      // its own rng, so the draws match the sequential schedule.
-      const batches: {
-        island: Island;
-        nodes: ScalarNode[];
-        inherited: Float64Array[];
-        pendingComplexities: number[];
-      }[] = [];
-      let remaining = budget - evaluations;
-      for (const island of islands) {
-        const offspringCount = Math.min(populationSize, remaining);
-        if (offspringCount <= 0) {
-          break;
-        }
-        remaining -= offspringCount;
-        const nodes: ScalarNode[] = [];
-        const inherited: Float64Array[] = [];
-        const pending: number[] = [];
-        for (let i = 0; i < offspringCount; i += 1) {
-          const parent = tournamentSelect(
-            island.population,
-            island.rng,
-            tournamentSize,
-            tournamentP,
-            parsimony
-          );
-          let child: ScalarNode | null = null;
-          // Probability 0 skips the coin so the island stream matches today's
-          // mutation-only order. A positive probability draws once per offspring.
-          if (crossoverProbability > 0 && island.rng.next() < crossoverProbability) {
-            const mate = tournamentSelect(
+      const genAcceptBase: AcceptContext = {
+        ...seedAccept,
+        effectiveMaxSize: genMaxSize,
+      };
+
+      for (let cycle = 0; cycle < cyclesPerGeneration && evaluations < budget; cycle += 1) {
+        // The offspring counts depend only on the budget arithmetic, never on a score:
+        // every island takes `populationSize` offspring until the budget runs out. They
+        // are fixed up front so every island can breed here, in island-index order, and
+        // then score at the same time. Each island breeds from its own population with
+        // its own rng, so the draws match the sequential schedule.
+        const batches: {
+          island: Island;
+          nodes: ScalarNode[];
+          inherited: Float64Array[];
+          pendingComplexities: number[];
+        }[] = [];
+        let remaining = budget - evaluations;
+        for (const island of islands) {
+          const offspringCount = Math.min(populationSize, remaining);
+          if (offspringCount <= 0) {
+            break;
+          }
+          remaining -= offspringCount;
+          const nodes: ScalarNode[] = [];
+          const inherited: Float64Array[] = [];
+          const pending: number[] = [];
+          for (let i = 0; i < offspringCount; i += 1) {
+            const parent = tournamentSelect(
               island.population,
               island.rng,
               tournamentSize,
               tournamentP,
-              parsimony
+              parsimony,
+              constantParsimony
             );
-            const crossed = crossoverSubtrees(parent.node, mate.node, island.rng, mutationCtx);
-            if (crossed !== null) {
-              child = acceptCandidate(crossed, {
-                ...seedAccept,
-                parameters: parent.parameters,
-              });
+            let child: ScalarNode | null = null;
+            // Probability 0 skips the coin so the island stream matches today's
+            // mutation-only order. A positive probability draws once per offspring.
+            if (crossoverProbability > 0 && island.rng.next() < crossoverProbability) {
+              const mate = tournamentSelect(
+                island.population,
+                island.rng,
+                tournamentSize,
+                tournamentP,
+                parsimony,
+                constantParsimony
+              );
+              const crossed = crossoverSubtrees(parent.node, mate.node, island.rng, mutationCtx);
+              if (crossed !== null) {
+                child = acceptCandidate(crossed, {
+                  ...genAcceptBase,
+                  parameters: parent.parameters,
+                });
+              }
+            }
+            for (let attempt = 0; attempt < MUTATION_ATTEMPTS && child === null; attempt += 1) {
+              const candidate = mutate(parent.node, island.rng, mutationCtx);
+              if (candidate !== null) {
+                child = acceptCandidate(candidate, {
+                  ...genAcceptBase,
+                  parameters: parent.parameters,
+                });
+              }
+            }
+            nodes.push(child ?? parent.node);
+            inherited.push(new Float64Array(parent.parameters));
+            if (parsimony !== undefined) {
+              const complexity = computeComplexity(nodes[nodes.length - 1]!);
+              if (frequencyRecordTiming === 'per-offspring') {
+                parsimony.frequency.record(complexity);
+              } else {
+                pending.push(complexity);
+              }
             }
           }
-          for (let attempt = 0; attempt < MUTATION_ATTEMPTS && child === null; attempt += 1) {
-            const candidate = mutate(parent.node, island.rng, mutationCtx);
-            if (candidate !== null) {
-              child = acceptCandidate(candidate, {
-                ...seedAccept,
-                parameters: parent.parameters,
-              });
-            }
-          }
-          nodes.push(child ?? parent.node);
-          inherited.push(new Float64Array(parent.parameters));
-          if (parsimony !== undefined) {
-            const complexity = scalarComplexity(nodes[nodes.length - 1]!, complexityWeights);
-            if (frequencyRecordTiming === 'per-offspring') {
+          if (
+            parsimony !== undefined &&
+            frequencyRecordTiming === 'island-boundary' &&
+            pending.length > 0
+          ) {
+            // Staged flush at the island boundary: the sequential schedule records an
+            // island's offspring complexities only after that island finished breeding,
+            // so its own later tournaments must not see them.
+            for (const complexity of pending) {
               parsimony.frequency.record(complexity);
-            } else {
-              pending.push(complexity);
             }
           }
+          batches.push({ island, nodes, inherited, pendingComplexities: pending });
         }
-        if (
-          parsimony !== undefined &&
-          frequencyRecordTiming === 'island-boundary' &&
-          pending.length > 0
-        ) {
-          // Staged flush at the island boundary: the sequential schedule records an
-          // island's offspring complexities only after that island finished breeding,
-          // so its own later tournaments must not see them.
-          for (const complexity of pending) {
-            parsimony.frequency.record(complexity);
-          }
-        }
-        batches.push({ island, nodes, inherited, pendingComplexities: pending });
-      }
-      // The islands' score calls overlap inside this process; each island keeps its
-      // own rng, so the refit draws stay on the island's own stream.
-      const scored = await Promise.all(
-        batches.map((batch) =>
-          evaluateNodes(
-            batch.nodes,
-            batch.inherited,
-            score,
-            problem,
-            names,
-            optimizeProbability,
-            batch.island.rng,
-            rank,
-            fit,
-            complexityWeights,
-            dimensionsFilter,
-            options.grammar.admit
+        // The islands' score calls overlap inside this process; each island keeps its
+        // own rng, so the refit draws stay on the island's own stream.
+        const scored = await Promise.all(
+          batches.map((batch) =>
+            evaluateNodes(
+              batch.nodes,
+              batch.inherited,
+              score,
+              problem,
+              names,
+              optimizeProbability,
+              batch.island.rng,
+              rank,
+              fit,
+              computeComplexity,
+              dimensionsFilter,
+              options.grammar.admit
+            )
           )
-        )
-      );
-      // One island at a time, in island-index order: hall updates and population
-      // replacement. That order matches the sequential schedule for determinism;
-      // the hall keeps one row per canonical key at add time, so equal losses across
-      // islands rarely surface through front().
-      for (let b = 0; b < batches.length; b += 1) {
-        const offspring = scored[b]!;
-        evaluations += offspring.length;
-        for (const ind of offspring) {
-          hallOfFame.add(ind);
-          noteLosses([ind]);
-        }
-        if (parsimony !== undefined && frequencyRecordTiming === 'after-merge') {
-          for (const complexity of batches[b]!.pendingComplexities) {
-            parsimony.frequency.record(complexity);
-          }
-        }
-        batches[b]!.island.population = truncateDistinct(
-          [...batches[b]!.island.population, ...offspring],
-          populationSize
         );
+        // One island at a time, in island-index order: hall updates and population
+        // replacement. That order matches the sequential schedule for determinism;
+        // the hall keeps one row per canonical key at add time, so equal losses across
+        // islands rarely surface through front().
+        for (let b = 0; b < batches.length; b += 1) {
+          const offspring = scored[b]!;
+          evaluations += offspring.length;
+          for (const ind of offspring) {
+            hallOfFame.add(ind);
+          }
+          if (parsimony !== undefined && frequencyRecordTiming === 'after-merge') {
+            for (const complexity of batches[b]!.pendingComplexities) {
+              parsimony.frequency.record(complexity);
+            }
+          }
+          batches[b]!.island.population = truncateDistinct(
+            [...batches[b]!.island.population, ...offspring],
+            populationSize,
+            constantParsimony
+          );
+        }
       }
-      noteEarlyStop();
-      // After the last evaluation nothing breeds again, so migrating would change nothing.
-      if (evaluations < budget) {
-        migrateIslands(islands, fractionReplaced, migrationRng);
+
+      const genProgress = report();
+      noteEarlyStop(genProgress.front);
+      // After the last generation nothing breeds again, so migrating would change nothing.
+      const hasMoreGenerations =
+        evaluations < budget && (maxIterations === undefined || generation < maxIterations);
+      if (hasMoreGenerations) {
+        migrateIslands(islands, fractionReplaced, migrationRng, constantParsimony);
       }
       if (annealing) {
         temperature *= TEMPERATURE_DECAY;
       }
 
-      yield report();
+      yield genProgress;
       // A microtask never lets a timer callback run, so AbortSignal.timeout could not fire. Yield
       // to the macrotask queue, at most once per MACROTASK_YIELD_MS of work.
       if (performance.now() - lastMacrotask >= MACROTASK_YIELD_MS) {
@@ -2477,17 +2857,13 @@ export async function* searchScalars(
       }
     }
 
-    const last = report();
-    return {
-      front: last.front,
-      parameterNames: names,
-      fittedParameters: last.fittedParameters,
-      stopReason: candidatesBind ? 'max-candidates' : 'max-evaluations',
-      evaluations,
-      seed: options.rng.seed,
-      selected: last.selected,
-      simplifyFallbacks,
-    };
+    const stopReason: ScalarSearchStopReason =
+      evaluations >= budget
+        ? candidatesBind
+          ? 'max-candidates'
+          : 'max-evaluations'
+        : 'max-iterations';
+    return resultWith(stopReason);
   } finally {
     // A generator that is closed early lands here too, so no worker outlives its search.
     await ownedPool?.terminate();
@@ -2533,25 +2909,30 @@ const RUN_OPTION_KEY_MAP: Record<keyof ScalarSearchRunOptions, true> = {
   rowWeights: true,
   invalidRows: true,
   complexityWeights: true,
+  complexityOf: true,
   fit: true,
   crossoverProbability: true,
   simplify: true,
   dimensions: true,
   maxEvaluations: true,
   maxCandidates: true,
+  iterations: true,
   seeds: true,
   perturbationFactor: true,
   modelSelection: true,
   populations: true,
+  cyclesPerGeneration: true,
   frequencyRecordTiming: true,
   fractionReplaced: true,
   annealing: true,
   initialTemperature: true,
+  parsimony: true,
   adaptiveParsimony: true,
   adaptiveParsimonyScaling: true,
   parallel: true,
   signal: true,
   earlyStop: true,
+  warmupMaxSize: true,
   bestLossFactor: true,
   maxWallClockMs: true,
   huberDelta: true,

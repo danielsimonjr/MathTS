@@ -72,10 +72,7 @@
     "@danielsimonjr/mathts-parallel": "^0.13.0",
     "@danielsimonjr/mathts-statistics": "^0.7.0",
     "@danielsimonjr/mathts-trigonometry": "^0.2.6",
-    "complex.js": "^2.2.5",
-    "escape-latex": "^1.2.0",
     "fraction.js": "^5.2.1",
-    "tiny-emitter": "^2.1.0",
     "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"
   },
   "devDependencies": {
