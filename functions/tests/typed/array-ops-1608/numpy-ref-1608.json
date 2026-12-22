@@ -1,0 +1,239 @@
+{
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0"
+  },
+  "all": {
+    "scalar_0": false,
+    "scalar_5": true,
+    "scalar_nan": true,
+    "empty_1d": true,
+    "empty_2x0_axis0": [],
+    "empty_2x0_axis1": [true, true],
+    "empty_2x0_axis1_kd": [[true], [true]],
+    "m23_all": false,
+    "m23_axis0": [true, false, false],
+    "m23_axis1": [false, false],
+    "m23_axis_neg1": [false, false],
+    "m23_axis0_kd": [[true, false, false]],
+    "a3_axis_0_2": [false, true],
+    "a3_axis_0_2_kd": [[[false], [true]]],
+    "a3_axis_empty_tuple": [
+      [
+        [true, false],
+        [true, true]
+      ],
+      [
+        [false, false],
+        [true, true]
+      ]
+    ],
+    "a3_all_kd": [[[false]]],
+    "with_nan": true,
+    "with_zero_nan": false,
+    "complex_nonzero": true,
+    "complex_zero": false
+  },
+  "any": {
+    "scalar_0": false,
+    "scalar_5": true,
+    "scalar_nan": true,
+    "empty_1d": false,
+    "empty_2x0_axis0": [],
+    "empty_2x0_axis1": [false, false],
+    "m23_axis0": [true, true, true],
+    "m23_axis1": [true, true],
+    "a3_axis_0_2": [true, true],
+    "a3_axis_0_2_kd": [[[true], [true]]],
+    "a3_all_kd": [[[true]]],
+    "zeros_and_nan": true,
+    "all_zeros": false
+  },
+  "nonzero": {
+    "v1d": [[1, 3, 4]],
+    "m23": [
+      [0, 0, 1, 1],
+      [0, 1, 0, 2]
+    ],
+    "empty_1d": [[]],
+    "empty_2x0": [[], []],
+    "all_zero": [[], []]
+  },
+  "where": {
+    "1arg_m23": [
+      [0, 0, 1, 1],
+      [0, 1, 0, 2]
+    ],
+    "3arg_scalar": 10,
+    "3arg_1d": [1, 20, 3],
+    "3arg_broadcast": [
+      [1, 2, 3],
+      [0, 0, 0]
+    ],
+    "3arg_nan_cond": [-1, 20, 30]
+  },
+  "select": {
+    "basic": [1, 20, -1],
+    "priority": [100, 200],
+    "broadcast": [
+      [1, 2, 3],
+      [99, 99, 99]
+    ]
+  },
+  "choose": {
+    "basic_1d": [20, 1, 12],
+    "scalar_idx": 20,
+    "broadcast": [
+      [10, 99],
+      [99, 20]
+    ],
+    "wrap": [30, 10, 20],
+    "clip": [10, 20, 30]
+  },
+  "clip": {
+    "scalar": 3.0,
+    "inverted_bounds": 2.0,
+    "array_bounds": [1, 4, 8],
+    "broadcast_2d": [
+      [2, 4],
+      [8, 3]
+    ],
+    "min_only": [0, 0, 5],
+    "max_only": [-3, 0, 2],
+    "none_both": [1, 2, 3],
+    "nan_in_x": ["__NaN__", 3.0],
+    "nan_in_bounds": ["__NaN__", "__NaN__"],
+    "inf_vals": [-10.0, 10.0]
+  },
+  "extrema": {
+    "maximum_1d": [2, 5, 4],
+    "maximum_broadcast": [
+      [2, 5],
+      [3, 4]
+    ],
+    "maximum_nan": ["__NaN__", "__NaN__", 3.0],
+    "minimum_1d": [1, 3, 2],
+    "minimum_broadcast": [
+      [1, 4],
+      [2, 2]
+    ],
+    "minimum_nan": ["__NaN__", "__NaN__", 2.0],
+    "fmax_nan": [1.0, 1.0, "__NaN__", 3.0],
+    "fmin_nan": [1.0, 1.0, "__NaN__", 2.0],
+    "fmax_broadcast": [
+      [1.0, "__NaN__"],
+      [2.0, 2.0]
+    ],
+    "fmin_broadcast": [
+      [1.0, "__NaN__"],
+      [1.0, 2.0]
+    ]
+  },
+  "isclose": {
+    "basic": [true, false],
+    "tight": [true, true],
+    "asymmetry_a": true,
+    "asymmetry_b": true,
+    "asymmetry_rel_a": false,
+    "asymmetry_rel_b": true,
+    "infs": [true, true, false, false],
+    "nans_false": [true, false],
+    "nans_true": [true, true],
+    "broadcast": [
+      [true, false],
+      [false, false]
+    ],
+    "complex": [true, false, true, false, true]
+  },
+  "allclose": {
+    "true_case": true,
+    "false_case": false,
+    "nan_false": false,
+    "nan_true": true,
+    "empty": true,
+    "broadcast_true": true
+  },
+  "nan_to_num": {
+    "default": [0.0, 1.7976931348623157e308, -1.7976931348623157e308, 1.5, "__-0__"],
+    "custom": [-1.0, 999.0, -999.0, 2.0],
+    "complex": {
+      "__complex__": [0.0, 1000000.0]
+    }
+  },
+  "array_equal_equiv": {
+    "equal_same": true,
+    "equal_diff_shape": false,
+    "equal_nan_false": false,
+    "equal_nan_true": true,
+    "equal_complex_nan": true,
+    "equiv_broadcast_true": true,
+    "equiv_broadcast_false": false,
+    "equiv_incompat": false,
+    "equiv_scalar": true,
+    "equiv_nan": false
+  },
+  "predicates": {
+    "isinf": [true, false, false, false, false, true],
+    "isposinf": [false, false, false, false, false, true],
+    "isneginf": [true, false, false, false, false, false],
+    "isinf_complex": [true, true, true, false],
+    "iscomplex": [true, false, false, true],
+    "isreal": [false, true, true, false],
+    "iscomplexobj_c": true,
+    "iscomplexobj_r": false,
+    "isrealobj_c": false,
+    "isrealobj_r": true
+  },
+  "left_divide": {
+    "square_vec": [0.9999999999999994, -1.9999999999999984, -1.9999999999999984],
+    "square_mat": [
+      [0.9999999999999993, 3.9999999999999973],
+      [-1.9999999999999984, -6.666666666666661],
+      [-1.9999999999999984, -5.333333333333329]
+    ],
+    "tall_vec": [0.05000000000000091, 1.9999999999999993],
+    "tall_mat": [
+      [0.05000000000000091, 5.537128258524812e-16],
+      [1.9999999999999993, 0.9999999999999997]
+    ],
+    "wide_vec": [-0.05555555555555586, 0.1111111111111111, 0.277777777777778],
+    "rankdef_vec": [0.666666666666666, 0.666666666666667, 1.3333333333333328],
+    "dot_broadcast": [
+      [5.0, 4.0],
+      [15.0, 8.0]
+    ],
+    "dot_complex": {
+      "__complex__": [4.0, -3.0]
+    }
+  },
+  "swapbytes": {
+    "uint16": [256, 13330, 52651, 65535],
+    "int16": [256, -1, 13330, 128],
+    "uint32": [16777216, 2018915346, 4022250974],
+    "int32": [16777216, -1, 2018915346],
+    "float32": [4.600602988224807e-41, 1.1748486324899266e-41, -4.03314608963584e16],
+    "float64": [0.0, 3.03865e-319, 1.6126e-320, 6.40220503680652e297],
+    "int64": ["72057594037927936", "578437695752307201", "-1"],
+    "uint64": ["72057594037927936", "578437695752307201"]
+  },
+  "round_decimal_ref": {
+    "2.5_fromzero": 3.0,
+    "2.5_tozero": 2.0,
+    "2.5_even": 2.0,
+    "3.5_even": 4.0,
+    "-2.5_fromzero": -3.0,
+    "-2.5_tozero": -2.0,
+    "-2.5_even": -2.0,
+    "1.005_2_fromzero": 1.01,
+    "1.25_1_even": 1.2,
+    "1.35_1_even": 1.4
+  },
+  "sympy_exact": {
+    "frac_gt_true": true,
+    "frac_gt_false": false,
+    "frac_ge_true": true,
+    "frac_lt_true": true,
+    "frac_le_true": true
+  }
+}

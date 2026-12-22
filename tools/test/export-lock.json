@@ -4842,8 +4842,26 @@
       "AnovaResult": {
         "kind": "type"
       },
+      "AnyNumericTypedArray": {
+        "kind": "type"
+      },
       "ArgumentsError": {
         "kind": "function"
+      },
+      "ArrayApproxLevel": {
+        "kind": "type"
+      },
+      "ArrayApproxOptions": {
+        "kind": "type"
+      },
+      "ArrayChooseMode": {
+        "kind": "type"
+      },
+      "ArrayChooseOptions": {
+        "kind": "type"
+      },
+      "ArrayCloseOptions": {
+        "kind": "type"
       },
       "ArrayCoercionOptions": {
         "kind": "type"
@@ -4852,6 +4870,39 @@
         "kind": "type"
       },
       "ArrayCreationInput": {
+        "kind": "type"
+      },
+      "ArrayFindDirection": {
+        "kind": "type"
+      },
+      "ArrayFindOptions": {
+        "kind": "type"
+      },
+      "ArrayFindOrder": {
+        "kind": "type"
+      },
+      "ArrayFindSubscriptsResult": {
+        "kind": "type"
+      },
+      "ArrayNanToNumOptions": {
+        "kind": "type"
+      },
+      "ArrayOpsInput": {
+        "kind": "type"
+      },
+      "ArrayOpsScalar": {
+        "kind": "type"
+      },
+      "ArrayReductionOptions": {
+        "kind": "type"
+      },
+      "ArrayRoundOptions": {
+        "kind": "type"
+      },
+      "ArrayRoundTieBreaker": {
+        "kind": "type"
+      },
+      "ArrayRoundType": {
         "kind": "type"
       },
       "AsecCallable": {
@@ -5640,6 +5691,9 @@
       "NormalizationType": {
         "kind": "type"
       },
+      "Num2StrInput": {
+        "kind": "type"
+      },
       "NumberTypedArray": {
         "kind": "type"
       },
@@ -5674,6 +5728,9 @@
         "kind": "type"
       },
       "OptimizeResult": {
+        "kind": "type"
+      },
+      "OrderedNumericScalar": {
         "kind": "type"
       },
       "OrthOptions": {
@@ -6003,6 +6060,9 @@
       "ShapiroWilkResult": {
         "kind": "type"
       },
+      "ShortCircuitOperand": {
+        "kind": "type"
+      },
       "SimplifyOptions": {
         "kind": "type"
       },
@@ -6090,6 +6150,9 @@
       "SvdsResult": {
         "kind": "type"
       },
+      "SwapBytesDType": {
+        "kind": "type"
+      },
       "TTestPowerAlternative": {
         "kind": "type"
       },
@@ -6123,6 +6186,9 @@
       "UncertaintyPropagationResult": {
         "kind": "type"
       },
+      "UniqueMode": {
+        "kind": "type"
+      },
       "UnitDimensionOptions": {
         "kind": "type"
       },
@@ -6130,6 +6196,12 @@
         "kind": "type"
       },
       "VarNormalization": {
+        "kind": "type"
+      },
+      "VariableInspectableNode": {
+        "kind": "type"
+      },
+      "VariableQueryInput": {
         "kind": "type"
       },
       "VarianceCallable": {
@@ -6207,6 +6279,15 @@
       "airyBi": {
         "kind": "function"
       },
+      "all": {
+        "kind": "function"
+      },
+      "allclose": {
+        "kind": "function"
+      },
+      "allunique": {
+        "kind": "function"
+      },
       "alphaShape": {
         "kind": "function"
       },
@@ -6228,6 +6309,9 @@
       "anova2": {
         "kind": "function"
       },
+      "any": {
+        "kind": "function"
+      },
       "apart": {
         "kind": "function"
       },
@@ -6247,6 +6331,12 @@
         "kind": "function"
       },
       "array": {
+        "kind": "function"
+      },
+      "arrayEqual": {
+        "kind": "function"
+      },
+      "arrayEquiv": {
         "kind": "function"
       },
       "asarray": {
@@ -6594,6 +6684,9 @@
       "choleskyUpdate": {
         "kind": "function"
       },
+      "choose": {
+        "kind": "function"
+      },
       "chop": {
         "kind": "function"
       },
@@ -6622,6 +6715,9 @@
         "kind": "function"
       },
       "clenshawCurtis": {
+        "kind": "function"
+      },
+      "clip": {
         "kind": "function"
       },
       "clone": {
@@ -7281,6 +7377,9 @@
       "dotDivide": {
         "kind": "function"
       },
+      "dotLeftDivide": {
+        "kind": "function"
+      },
       "dotMultiply": {
         "kind": "function"
       },
@@ -7551,10 +7650,16 @@
       "filtfilt": {
         "kind": "function"
       },
+      "find": {
+        "kind": "function"
+      },
       "findPeaks": {
         "kind": "function"
       },
       "findRoot": {
+        "kind": "function"
+      },
+      "findSubscripts": {
         "kind": "function"
       },
       "fineStructure": {
@@ -7603,6 +7708,12 @@
         "kind": "function"
       },
       "floydWarshall": {
+        "kind": "function"
+      },
+      "fmax": {
+        "kind": "function"
+      },
+      "fmin": {
         "kind": "function"
       },
       "forEach": {
@@ -7773,6 +7884,9 @@
       "getMatrixDataType": {
         "kind": "function"
       },
+      "getVariables": {
+        "kind": "function"
+      },
       "getWindow": {
         "kind": "function"
       },
@@ -7842,6 +7956,12 @@
       "grayCode": {
         "kind": "function"
       },
+      "greater": {
+        "kind": "function"
+      },
+      "greaterEqual": {
+        "kind": "function"
+      },
       "griddata": {
         "kind": "function"
       },
@@ -7888,6 +8008,9 @@
         "kind": "object"
       },
       "hasNumericValue": {
+        "kind": "function"
+      },
+      "hasVariables": {
         "kind": "function"
       },
       "hausdorffDistance": {
@@ -8214,6 +8337,9 @@
       "isMap": {
         "kind": "function"
       },
+      "isMatlabMatrix": {
+        "kind": "function"
+      },
       "isMatrix": {
         "kind": "function"
       },
@@ -8307,10 +8433,58 @@
       "isZero": {
         "kind": "function"
       },
+      "isapprox": {
+        "kind": "function"
+      },
+      "isclose": {
+        "kind": "function"
+      },
+      "iscolumn": {
+        "kind": "function"
+      },
+      "iscomplex": {
+        "kind": "function"
+      },
+      "iscomplexobj": {
+        "kind": "function"
+      },
+      "isempty": {
+        "kind": "function"
+      },
+      "isequaln": {
+        "kind": "function"
+      },
+      "isinf": {
+        "kind": "function"
+      },
+      "ismatrix": {
+        "kind": "function"
+      },
+      "isneginf": {
+        "kind": "function"
+      },
       "isolateRealRoots": {
         "kind": "function"
       },
+      "isposinf": {
+        "kind": "function"
+      },
+      "isreal": {
+        "kind": "function"
+      },
+      "isrealobj": {
+        "kind": "function"
+      },
+      "isrow": {
+        "kind": "function"
+      },
+      "isscalar": {
+        "kind": "function"
+      },
       "istft": {
+        "kind": "function"
+      },
+      "isvector": {
         "kind": "function"
       },
       "jackknife": {
@@ -8466,6 +8640,9 @@
       "leastSquares": {
         "kind": "function"
       },
+      "leftDivide": {
+        "kind": "function"
+      },
       "leftShift": {
         "kind": "function"
       },
@@ -8478,10 +8655,19 @@
       "legendreSymbol": {
         "kind": "function"
       },
+      "length": {
+        "kind": "function"
+      },
       "lerchPhi": {
         "kind": "function"
       },
       "leslieMatrix": {
+        "kind": "function"
+      },
+      "less": {
+        "kind": "function"
+      },
+      "lessEqual": {
         "kind": "function"
       },
       "levenbergMarquardt": {
@@ -8769,6 +8955,9 @@
       "maximize": {
         "kind": "function"
       },
+      "maximum": {
+        "kind": "function"
+      },
       "mcnemar": {
         "kind": "function"
       },
@@ -8821,6 +9010,9 @@
         "kind": "function"
       },
       "minimizeScalar": {
+        "kind": "function"
+      },
+      "minimum": {
         "kind": "function"
       },
       "minimumEnclosingCircle": {
@@ -8925,6 +9117,9 @@
       "nakagamiPDF": {
         "kind": "function"
       },
+      "nanToNum": {
+        "kind": "function"
+      },
       "nanmean": {
         "kind": "function"
       },
@@ -8941,6 +9136,9 @@
         "kind": "function"
       },
       "ndgrid": {
+        "kind": "function"
+      },
+      "ndims": {
         "kind": "function"
       },
       "nearestNeighbor": {
@@ -8991,6 +9189,9 @@
       "noncentralTCDF": {
         "kind": "function"
       },
+      "nonzero": {
+        "kind": "function"
+      },
       "norm": {
         "kind": "function"
       },
@@ -9036,6 +9237,9 @@
       "num": {
         "kind": "function"
       },
+      "num2str": {
+        "kind": "function"
+      },
       "number": {
         "kind": "function"
       },
@@ -9049,6 +9253,9 @@
         "kind": "function"
       },
       "numericallyEquivalent": {
+        "kind": "function"
+      },
+      "numunique": {
         "kind": "function"
       },
       "nuttallWindow": {
@@ -9672,6 +9879,12 @@
       "round": {
         "kind": "function"
       },
+      "roundOptions": {
+        "kind": "function"
+      },
+      "roundSignificant": {
+        "kind": "function"
+      },
       "row": {
         "kind": "function"
       },
@@ -9720,6 +9933,9 @@
       "scoreFront": {
         "kind": "function"
       },
+      "search": {
+        "kind": "function"
+      },
       "searchScalars": {
         "kind": "function"
       },
@@ -9739,6 +9955,9 @@
         "kind": "function"
       },
       "segmentSegmentClosest": {
+        "kind": "function"
+      },
+      "select": {
         "kind": "function"
       },
       "selectFrontModel": {
@@ -9799,6 +10018,9 @@
         "kind": "function"
       },
       "shapiroWilkTest": {
+        "kind": "function"
+      },
+      "shortCircuitOr": {
         "kind": "function"
       },
       "shortestPath": {
@@ -10056,7 +10278,22 @@
       "stirlingS2": {
         "kind": "function"
       },
+      "str2num": {
+        "kind": "function"
+      },
+      "str2vec": {
+        "kind": "function"
+      },
+      "strConcat": {
+        "kind": "function"
+      },
+      "strSearch": {
+        "kind": "function"
+      },
       "string": {
+        "kind": "function"
+      },
+      "strlen": {
         "kind": "function"
       },
       "stronglyConnectedComponents": {
@@ -10110,6 +10347,9 @@
       "substitute": {
         "kind": "function"
       },
+      "substr": {
+        "kind": "function"
+      },
       "subtract": {
         "kind": "function"
       },
@@ -10129,6 +10369,9 @@
         "kind": "function"
       },
       "swapOperands": {
+        "kind": "function"
+      },
+      "swapbytes": {
         "kind": "function"
       },
       "sweepPoly": {
@@ -10410,6 +10653,9 @@
       "vec2Sub": {
         "kind": "function"
       },
+      "vec2str": {
+        "kind": "function"
+      },
       "vec3Add": {
         "kind": "function"
       },
@@ -10477,6 +10723,9 @@
         "kind": "function"
       },
       "welchPSD": {
+        "kind": "function"
+      },
+      "where": {
         "kind": "function"
       },
       "wienDisplacement": {
