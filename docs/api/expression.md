@@ -308,9 +308,9 @@ compiled.evaluate({ x: 2 }); // 4
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-expression` (103 exports).
+> `@danielsimonjr/mathts-expression` (114 exports).
 
-### Functions (77)
+### Functions (83)
 
 `compile`
 `compileExpression`
@@ -370,7 +370,13 @@ compiled.evaluate({ x: 2 }); // 4
 `getAssociativity`
 `getOperator`
 `getPrecedence`
+`getScalarBinaryOperator`
+`getScalarOperator`
+`getScalarOperatorByBridgeFn`
+`getScalarUnaryOperator`
 `getStringSubset`
+`hasScalarBinaryOperator`
+`hasScalarUnaryOperator`
 `isAssociativeWith`
 `mapScalar`
 `mathMLDocument`
@@ -390,7 +396,7 @@ compiled.evaluate({ x: 2 }); // 4
 `setStringSubset`
 `toMathMLSymbol`
 
-### Constants & values (8)
+### Constants & values (13)
 
 `defaultMathScope`
 `docs`
@@ -398,8 +404,13 @@ compiled.evaluate({ x: 2 }); // 4
 `EXPRESSION_SCOPE_OMIT`
 `keywords`
 `properties`
+`SCALAR_BINARY_OPERATOR_NAMES`
+`SCALAR_BINARY_OPERATORS`
 `SCALAR_FUNCTION_LOWERING`
 `SCALAR_FUNCTIONS`
+`SCALAR_OPERATORS`
+`SCALAR_UNARY_OPERATOR_NAMES`
+`SCALAR_UNARY_OPERATORS`
 
 ### Classes & types (18)
 

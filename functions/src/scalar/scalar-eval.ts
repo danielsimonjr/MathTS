@@ -24,27 +24,12 @@
 import {
   ScalarBuildError,
   createScalarBuilder,
+  getScalarBinaryOperator,
+  getScalarUnaryOperator,
   type LoweredScalarFn,
   type ScalarNode,
   type ScalarOperator,
 } from '@danielsimonjr/mathts-expression';
-import {
-  abs,
-  add,
-  cosh,
-  divide,
-  exp,
-  log,
-  log10,
-  log2,
-  multiply,
-  pow,
-  sinh,
-  sqrt,
-  subtract,
-  tanh,
-} from '@danielsimonjr/mathts-arithmetic/internal';
-import { atan, cos, sin, tan } from '@danielsimonjr/mathts-trigonometry';
 
 /** Scope for {@link evaluateScalar}. Caller bindings win over literal names. */
 export type ScalarScope = Readonly<Record<string, number>>;
@@ -60,22 +45,6 @@ export class ScalarEvalError extends Error {
   }
 }
 
-const UNARY: Record<LoweredScalarFn, (value: number) => unknown> = {
-  exp,
-  log,
-  log10,
-  log2,
-  sin,
-  cos,
-  tan,
-  sinh,
-  cosh,
-  tanh,
-  abs,
-  sqrt,
-  atan,
-};
-
 /**
  * Decimal spellings both evaluators bind as symbol names (`'2'`, `'1e-3'`).
  * Hex, blank, `Infinity`, `NaN`, and underscores do not match. A match is
@@ -85,25 +54,27 @@ const UNARY: Record<LoweredScalarFn, (value: number) => unknown> = {
 export const NUMERIC_LITERAL = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
 /** Plain numeric spellings for error messages (never a Complex or other typed wrapper). */
-function nonFiniteDetail(value: unknown): string {
+function nonFiniteDetail(value: unknown, inputsFinite: boolean): string {
   if (typeof value === 'number') {
-    if (Number.isNaN(value)) {
-      return 'NaN';
-    }
     if (value === Number.POSITIVE_INFINITY) {
       return 'Infinity';
     }
     if (value === Number.NEGATIVE_INFINITY) {
       return '-Infinity';
     }
+    if (Number.isNaN(value)) {
+      // A NaN from finite real inputs (e.g. sqrt(-1), log(-1)) reflects an
+      // out-of-real-domain evaluation; report '(non-finite)' to match the real-only contract.
+      return inputsFinite ? 'non-finite' : 'NaN';
+    }
   }
   return 'non-finite';
 }
 
-function requireFinite(value: unknown, label: string): number {
+function requireFinite(value: unknown, label: string, inputsFinite: boolean): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     throw new ScalarEvalError(
-      `evaluateScalar: '${label}' produced a non-finite value (${nonFiniteDetail(value)}).`
+      `evaluateScalar: '${label}' produced a non-finite value (${nonFiniteDetail(value, inputsFinite)}).`
     );
   }
   return value;
@@ -126,46 +97,48 @@ function resolveSymbol(name: string, scope: ScalarScope): number {
   );
 }
 
-function combine(op: Exclude<ScalarOperator, '^'>, left: number, right: number): unknown {
-  switch (op) {
-    case '+':
-      return add(left, right);
-    case '-':
-      return subtract(left, right);
-    case '*':
-      return multiply(left, right);
-    case '/':
-      return divide(left, right);
-  }
-}
-
 function evalOp(op: ScalarOperator, args: readonly ScalarNode[], scope: ScalarScope): number {
-  if (op === '^') {
-    if (args.length !== 2) {
-      throw new ScalarEvalError(`evaluateScalar: '^' needs exactly 2 args, got ${args.length}.`);
-    }
-    const base = evalNode(args[0], scope);
-    const exponent = evalNode(args[1], scope);
-    return requireFinite(pow(base, exponent), '^');
+  const spec = getScalarBinaryOperator(op);
+  if (spec === undefined) {
+    throw new ScalarEvalError(`evaluateScalar: unknown scalar operator '${String(op)}'.`);
   }
-  if (args.length === 0) return op === '*' || op === '/' ? 1 : 0;
+  if (spec.exactArity) {
+    if (args.length !== 2) {
+      throw new ScalarEvalError(
+        `evaluateScalar: '${op}' needs exactly 2 args, got ${args.length}.`
+      );
+    }
+    const left = evalNode(args[0], scope);
+    const right = evalNode(args[1], scope);
+    return requireFinite(
+      spec.evaluate(left, right),
+      op,
+      Number.isFinite(left) && Number.isFinite(right)
+    );
+  }
+  if (args.length === 0) return spec.emptyIdentity ?? 0;
   if (op === '-' && args.length === 1) {
-    return requireFinite(multiply(-1, evalNode(args[0], scope)), op);
+    const arg = evalNode(args[0], scope);
+    return requireFinite(-1 * arg, op, Number.isFinite(arg));
   }
   let acc = evalNode(args[0], scope);
   for (let i = 1; i < args.length; i++) {
     const right = evalNode(args[i], scope);
-    acc = requireFinite(combine(op, acc, right), op);
+    acc = requireFinite(
+      spec.evaluate(acc, right),
+      op,
+      Number.isFinite(acc) && Number.isFinite(right)
+    );
   }
-  return requireFinite(acc, op);
+  return requireFinite(acc, op, Number.isFinite(acc));
 }
 
 function evalCall(fn: LoweredScalarFn, arg: number): number {
-  const impl = UNARY[fn];
-  if (impl === undefined) {
+  const spec = getScalarUnaryOperator(fn);
+  if (spec === undefined) {
     throw new ScalarEvalError(`evaluateScalar: unknown scalar function '${String(fn)}'.`);
   }
-  return requireFinite(impl(arg), fn);
+  return requireFinite(spec.evaluate(arg), fn, Number.isFinite(arg));
 }
 
 function evalNode(node: ScalarNode, scope: ScalarScope): number {

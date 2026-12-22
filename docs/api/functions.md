@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2096 exports).
+> `@danielsimonjr/mathts-functions` (2101 exports).
 
 ### Functions by category
 
@@ -2253,7 +2253,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rate` (finance)
 `TimeValue` (finance)
 
-**Other exports (uncategorized)** (408):
+**Other exports (uncategorized)** (413):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -2427,7 +2427,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gcrotmk` (numeric)
 `generateConditions` (cas)
 `geomspace` (typed)
+`getScalarBinaryOperator` (scalar)
+`getScalarOperator` (scalar)
+`getScalarUnaryOperator` (scalar)
 `gudermannian` (typed)
+`hasScalarBinaryOperator` (scalar)
+`hasScalarUnaryOperator` (scalar)
 `haversineFn` (typed)
 `hfft` (signal)
 `hfft2` (signal)

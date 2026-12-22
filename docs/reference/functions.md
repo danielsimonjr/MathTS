@@ -18,7 +18,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **2096** exports
+**Coverage**: the [export index](#complete-export-index) below lists **2101** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3638,7 +3638,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2096 exports).
+> `@danielsimonjr/mathts-functions` (2101 exports).
 
 ### Functions by category
 
@@ -5240,7 +5240,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `rate` (finance)
 `TimeValue` (finance)
 
-**Other exports (uncategorized)** (408):
+**Other exports (uncategorized)** (413):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -5414,7 +5414,12 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `gcrotmk` (numeric)
 `generateConditions` (cas)
 `geomspace` (typed)
+`getScalarBinaryOperator` (scalar)
+`getScalarOperator` (scalar)
+`getScalarUnaryOperator` (scalar)
 `gudermannian` (typed)
+`hasScalarBinaryOperator` (scalar)
+`hasScalarUnaryOperator` (scalar)
 `haversineFn` (typed)
 `hfft` (signal)
 `hfft2` (signal)
