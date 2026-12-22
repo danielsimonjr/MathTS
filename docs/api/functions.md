@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1440 exports).
+> `@danielsimonjr/mathts-functions` (1550 exports).
 
 ### Functions by category
 
@@ -1606,7 +1606,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (84):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -1681,12 +1681,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rayPlaneIntersect` (geometry)
 `rayTriangleIntersect` (geometry)
 `reflectVector` (typed)
+`regions` (geometry)
 `rotateVector2D` (typed)
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
 `sphericalVoronoi` (geometry)
 `triangleArea` (typed)
+`volume` (geometry)
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
@@ -1885,9 +1887,29 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (257):
+`addboundary` (geometry)
+`AffineTransform` (geometry)
+`alphaSpectrum` (geometry)
+`alphaTriangulation` (geometry)
+`Ball` (geometry)
+`barycentricToCartesian` (geometry)
+`booleanPolygonOp` (geometry)
+`BooleanRegion` (geometry)
+`boundary` (geometry)
+`boundaryFacets` (geometry)
+`boundaryshape` (geometry)
+`BrayCurtisDistance` (geometry)
+`CanberraDistance` (geometry)
+`Circle` (geometry)
+`circumcenter` (geometry)
+`circumcircle` (geometry)
+`cKDTree` (geometry)
 `codataUncertainty` (support)
 `compile` (support)
+`convhulln` (geometry)
+`CorrelationDistance` (geometry)
+`CosineDistance` (geometry)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -1952,14 +1974,34 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`criticalAlpha` (geometry)
+`delaunayn` (geometry)
 `den` (typed)
+`Disk` (geometry)
+`Dodecahedron` (geometry)
+`edgeAttachments` (geometry)
+`edges` (geometry)
 `eigSym3` (geometry)
+`faceNormal` (geometry)
+`featureEdges` (geometry)
+`FindGeometricConjectures` (geometry)
 `floorDivide` (typed)
+`freeBoundary` (geometry)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`GeometricScene` (geometry)
+`HalfLine` (geometry)
+`Hexahedron` (geometry)
+`holes` (geometry)
+`Icosahedron` (geometry)
+`ImplicitRegion` (geometry)
 `importFactory` (support)
+`incenter` (geometry)
+`InfiniteLine` (geometry)
+`inpolygon` (geometry)
+`inShape` (geometry)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -1980,8 +2022,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isFunctionAssignmentNode` (support)
 `isFunctionNode` (support)
 `isHelp` (support)
+`ishole` (geometry)
 `isIndex` (support)
 `isIndexNode` (support)
+`isinterior` (geometry)
+`isInterior` (geometry)
 `isMap` (support)
 `isMatrix` (support)
 `isNode` (support)
@@ -1996,8 +2041,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isRange` (support)
 `isRangeNode` (support)
 `isRegExp` (support)
+`isRegionObject` (geometry)
 `isRelationalNode` (support)
 `isResultSet` (support)
+`issimplified` (geometry)
 `isSparseMatrix` (support)
 `isString` (support)
 `isSymbolNode` (support)
@@ -2016,20 +2063,70 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`MeshRegion` (geometry)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
+`nearestvertex` (geometry)
 `NoClosedFormError` (cas)
+`nsidedpoly` (geometry)
 `num` (typed)
+`numboundaries` (geometry)
+`numRegions` (geometry)
+`numsides` (geometry)
+`overlaps` (geometry)
 `parallelAxis` (geometry)
+`pointInRingsStatus` (geometry)
+`pointLocation` (geometry)
+`pointOnSegment2D` (geometry)
+`pointToSegmentDist2D` (geometry)
+`polybuffer` (geometry)
+`Polygon` (geometry)
+`Polyhedron` (geometry)
+`polyIntersect` (geometry)
+`polyRotate` (geometry)
+`polyScale` (geometry)
+`polyshape` (geometry)
+`polySubtract` (geometry)
+`polyUnion` (geometry)
+`polyXor` (geometry)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`RandomPoint` (geometry)
+`RandomPointConfiguration` (geometry)
+`rectint` (geometry)
+`Region` (geometry)
+`RegionDifference` (geometry)
+`RegionDimension` (geometry)
+`RegionUnion` (geometry)
+`RegularPolygon` (geometry)
+`ringCentroid` (geometry)
+`ringPerimeter` (geometry)
+`rmboundary` (geometry)
+`rmholes` (geometry)
+`rmslivers` (geometry)
 `rotateTensor` (geometry)
+`SASTriangle` (geometry)
+`ScalingTransform` (geometry)
+`SignedRegionDistance` (geometry)
+`signedRingArea` (geometry)
+`Simplex` (geometry)
 `solveBoxLcp` (numeric)
+`sortboundaries` (geometry)
+`sortregions` (geometry)
+`surfaceArea` (geometry)
+`TransformedRegion` (geometry)
+`translate` (geometry)
+`TranslationTransform` (geometry)
+`Triangle` (geometry)
+`triangulation` (geometry)
+`triangulationIsConnected` (geometry)
+`tsearchn` (geometry)
+`turningdist` (geometry)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -2045,6 +2142,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`vertexAttachments` (geometry)
+`vertexNormal` (geometry)
+`voronoin` (geometry)
 
 ### Constants & values (73)
 
@@ -2122,24 +2222,34 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (16)
+### Classes & types (26)
 
+`AlphaShape`
 `ArgumentsError`
 `Chain`
+`ConvexHull`
+`Delaunay`
+`DelaunayTriangulation`
 `FibonacciHeap`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`KDTree`
 `LatinHypercube`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `Parser`
 `PoissonDisk`
+`Polyshape`
 `QMCEngine`
+`RigidTransform`
+`Rotation`
 `Sobol`
 `Spa`
+`Triangulation`
+`Voronoi`
 
 ### Namespace aggregates (16)
 
