@@ -186,3 +186,5 @@ export type {
   MeshResult,
   SpaceResult,
 } from './elementwise-and-fitting/mesh-space.js';
+
+export * from './splines-and-interpolation/index.js';

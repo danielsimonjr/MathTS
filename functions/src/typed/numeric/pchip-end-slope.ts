@@ -1,4 +1,6 @@
-/** Helper: compute shape-preserving endpoint slope */
+import { pchipOneSidedEndSlope } from '../../numeric/splines-and-interpolation/helpers.js';
+
+/** Helper: compute shape-preserving Fritsch-Carlson 3-point endpoint slope. */
 export function pchipEndSlope(
   x0: number,
   x1: number,
@@ -11,13 +13,5 @@ export function pchipEndSlope(
 ): number {
   const h0 = x1 - x0;
   const h1 = _x2 - x1;
-  let slope = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1);
-
-  if (Math.sign(slope) !== Math.sign(d0)) {
-    slope = 0;
-  } else if (Math.sign(d0) !== Math.sign(d1) && Math.abs(slope) > 3 * Math.abs(d0)) {
-    slope = 3 * d0;
-  }
-
-  return slope;
+  return pchipOneSidedEndSlope(h0, h1, d0, d1);
 }

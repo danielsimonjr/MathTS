@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1504 exports).
+> `@danielsimonjr/mathts-functions` (1590 exports).
 
 ### Functions by category
 
@@ -949,7 +949,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (114):
+**Statistics** (115):
 `acf` (statistics)
 `adfuller` (statistics)
 `bootstrapCI` (typed)
@@ -1048,6 +1048,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `siegelSlopes` (statistics)
 `skewness` (statistics)
 `softmax` (typed)
+`sorted` (numeric)
 `spearman` (statistics)
 `spearmanr` (statistics)
 `spectralClustering` (ml)
@@ -1887,14 +1888,26 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (211):
+**Other exports (uncategorized)** (284):
+`Akima1DInterpolator` (numeric)
+`aptknt` (numeric)
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
 `asarrayChkfinite` (typed)
 `ascontiguousarray` (typed)
+`augknt` (numeric)
+`aveknt` (numeric)
+`barycentric_interpolate` (numeric)
+`BernsteinBasis` (numeric)
+`Bicubic2D` (numeric)
+`Binterp` (numeric)
+`bisplev` (numeric)
+`bisplrep` (numeric)
 `block` (typed)
+`brk2knt` (numeric)
 `centeredInterval` (numeric)
+`chbpnt` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
 `compile` (support)
@@ -1967,7 +1980,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`csape` (numeric)
+`csapi` (numeric)
+`csaps` (numeric)
+`cscvn` (numeric)
+`CubicSpline` (numeric)
 `cyl2xyz` (typed)
+`datastats` (numeric)
 `den` (typed)
 `diagflat` (typed)
 `diagMatrix` (typed)
@@ -1975,8 +1994,24 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `eigSym3` (geometry)
 `empty` (typed)
 `emptyLike` (typed)
+`EstimatedBackground` (numeric)
 `eye` (typed)
 `floorDivide` (typed)
+`fn2fm` (numeric)
+`fnbrk` (numeric)
+`fnchg` (numeric)
+`fncmb` (numeric)
+`fnder` (numeric)
+`fndir` (numeric)
+`fnint` (numeric)
+`fnjmp` (numeric)
+`fnmin` (numeric)
+`fnrfn` (numeric)
+`fntlr` (numeric)
+`fnval` (numeric)
+`fnxtr` (numeric)
+`fnzeros` (numeric)
+`franke` (numeric)
 `freqspace` (typed)
 `fromfunction` (typed)
 `frustumContainsPoint` (geometry)
@@ -1985,9 +2020,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `frustumIntersectsSphere` (geometry)
 `fullLike` (typed)
 `geomspace` (typed)
+`griddatan` (numeric)
+`griddedInterpolant` (numeric)
 `importFactory` (support)
 `indices` (typed)
 `inexactNumberQ` (typed)
+`interp` (numeric)
+`interp1` (numeric)
+`interp1d` (numeric)
+`interp2` (numeric)
+`interp3` (numeric)
+`interpft` (numeric)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
@@ -2036,9 +2079,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`knt2brk` (numeric)
+`knt2mlt` (numeric)
 `linspace` (typed)
+`linterp` (numeric)
 `logpts` (typed)
 `logspace` (typed)
+`lspline` (numeric)
+`make_interp_spline` (numeric)
+`makima` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -2053,18 +2102,26 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
 `meshgrid` (typed)
+`mkpp` (numeric)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
 `ndgrid` (typed)
+`newknt` (numeric)
 `NoClosedFormError` (cas)
 `num` (typed)
 `numeratorDenominator` (typed)
 `onesLike` (typed)
+`optknt` (numeric)
+`padecoef` (numeric)
 `parallelAxis` (geometry)
+`PchipInterpolator` (numeric)
 `pol2xy` (typed)
+`ppmak` (numeric)
+`ppval` (numeric)
 `precision` (typed)
+`pspline` (numeric)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
@@ -2072,14 +2129,31 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `quatRotate` (geometry)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`RectBivariateSpline` (numeric)
 `repelem` (typed)
 `repmat` (typed)
 `rotateTensor` (geometry)
+`rpmak` (numeric)
+`rscvn` (numeric)
+`rsmak` (numeric)
+`scatteredInterpolant` (numeric)
 `setAccuracy` (typed)
 `setPrecision` (typed)
+`smooth` (numeric)
 `solveBoxLcp` (numeric)
+`spap2` (numeric)
+`spapi` (numeric)
+`spaps` (numeric)
+`spcrv` (numeric)
 `sph2xyz` (typed)
+`splev` (numeric)
+`spline` (numeric)
+`splrep` (numeric)
+`spmak` (numeric)
+`stmak` (numeric)
+`tpaps` (numeric)
 `tri` (typed)
+`unmkpp` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -2185,25 +2259,37 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (29)
 
+`AAA`
 `ArgumentsError`
+`BarycentricInterpolator`
+`BezierSurface`
+`BivariateSpline`
+`BPoly`
+`BSpline`
+`BSplineSurface`
 `CenteredInterval`
 `Chain`
+`CloughTocher2DInterpolator`
 `FibonacciHeap`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
 `LatinHypercube`
+`LinearNDInterpolator`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
 `Parser`
 `PoissonDisk`
+`PPoly`
 `QMCEngine`
+`RegularGridInterpolator`
 `Sobol`
 `Spa`
+`UnivariateSpline`
 
 ### Namespace aggregates (16)
 
