@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1675 exports).
+> `@danielsimonjr/mathts-functions` (1710 exports).
 
 ### Functions by category
 
@@ -1895,7 +1895,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (364):
+**Other exports (uncategorized)** (389):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -1913,6 +1913,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `bicgstabl` (numeric)
 `bitrevorder` (signal)
 `block` (typed)
+`bsplineInsert` (numeric)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `cceps` (signal)
@@ -2046,6 +2047,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `funmMultiplyKrylov` (numeric)
 `fwht` (signal)
 `gcrotmk` (numeric)
+`generate_knots` (numeric)
 `geomspace` (typed)
 `gudermannian` (typed)
 `haversineFn` (typed)
@@ -2125,6 +2127,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`krogh_interpolate` (numeric)
 `lgmres` (numeric)
 `linspace` (typed)
 `lobpcg` (numeric)
@@ -2132,6 +2135,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `logspace` (typed)
 `lsmr` (numeric)
 `lsqr` (numeric)
+`LSQSphereBivariateSpline` (numeric)
+`make_lsq_spline` (numeric)
+`make_smoothing_spline` (numeric)
+`make_splprep` (numeric)
+`make_splrep` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -2176,9 +2184,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`rationalint` (numeric)
 `rceps` (signal)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`RectSphereBivariateSpline` (numeric)
 `repelem` (typed)
 `repmat` (typed)
 `rfft2` (signal)
@@ -2190,7 +2200,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
+`SmoothSphereBivariateSpline` (numeric)
 `solveBoxLcp` (numeric)
+`spalde` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
 `sparseBmat` (numeric)
@@ -2211,6 +2223,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sph2cart` (typed)
 `sph2xyz` (typed)
 `spilu` (numeric)
+`splantider` (numeric)
+`splder` (numeric)
+`Spline2` (numeric)
+`SplineClosed` (numeric)
+`SplineDegree` (numeric)
+`SplineKnots` (numeric)
+`SplineWeights` (numeric)
+`splinsert` (numeric)
+`splint` (numeric)
+`splprep` (numeric)
 `splu` (numeric)
 `spnorm` (numeric)
 `spones` (numeric)
@@ -2218,6 +2240,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sprandn` (numeric)
 `sprandsym` (numeric)
 `sprank` (numeric)
+`sproot` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
 `stftmag2sig` (signal)
@@ -2227,6 +2250,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `symrcm` (numeric)
 `tand` (typed)
 `tfqmr` (numeric)
+`Thiele` (numeric)
+`Thielecoeff` (numeric)
 `tobsr` (numeric)
 `tocoo` (numeric)
 `tocsc` (numeric)
@@ -2346,7 +2371,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (37)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -2358,20 +2383,30 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `DiaMatrix`
 `DokMatrix`
 `FibonacciHeap`
+`FloaterHormannInterpolator`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`
+`InterpolatedUnivariateSpline`
 `Interval`
+`KroghInterpolator`
 `LaplacianNd`
 `LatinHypercube`
 `LilMatrix`
 `LinearOperator`
+`LSQBivariateSpline`
+`LSQUnivariateSpline`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
+`NdBSpline`
+`NdPPoly`
+`NearestNDInterpolator`
+`P2BSpline`
 `Parser`
 `PoissonDisk`
 `QMCEngine`
+`SmoothBivariateSpline`
 `Sobol`
 `Spa`
 `SuperLU`

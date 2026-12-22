@@ -5763,6 +5763,12 @@
       "FixedPointOptions": {
         "kind": "type"
       },
+      "FloaterHormannInterpolator": {
+        "kind": "function"
+      },
+      "FloaterHormannOptions": {
+        "kind": "type"
+      },
       "ForcingFunction": {
         "kind": "type"
       },
@@ -5883,6 +5889,9 @@
       "GcrotmkOptions": {
         "kind": "type"
       },
+      "GenerateKnotsOptions": {
+        "kind": "type"
+      },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
       },
@@ -5979,6 +5988,12 @@
       "IndicesOptions": {
         "kind": "type"
       },
+      "InterpolatedUnivariateSpline": {
+        "kind": "function"
+      },
+      "InterpolatedUnivariateSplineOptions": {
+        "kind": "type"
+      },
       "Interval": {
         "kind": "function"
       },
@@ -6024,6 +6039,9 @@
       "KernelOutput": {
         "kind": "type"
       },
+      "KroghInterpolator": {
+        "kind": "function"
+      },
       "KruskalResult": {
         "kind": "type"
       },
@@ -6040,6 +6058,24 @@
         "kind": "type"
       },
       "LMResult": {
+        "kind": "type"
+      },
+      "LSQBivariateSpline": {
+        "kind": "function"
+      },
+      "LSQBivariateSplineOptions": {
+        "kind": "type"
+      },
+      "LSQSphereBivariateSpline": {
+        "kind": "function"
+      },
+      "LSQSphereBivariateSplineOptions": {
+        "kind": "type"
+      },
+      "LSQUnivariateSpline": {
+        "kind": "function"
+      },
+      "LSQUnivariateSplineOptions": {
         "kind": "type"
       },
       "LaplacianBoundaryCondition": {
@@ -6157,6 +6193,18 @@
         "kind": "type"
       },
       "MadCallable": {
+        "kind": "type"
+      },
+      "MakeLsqSplineOptions": {
+        "kind": "type"
+      },
+      "MakeSmoothingSplineOptions": {
+        "kind": "type"
+      },
+      "MakeSplprepOptions": {
+        "kind": "type"
+      },
+      "MakeSplrepOptions": {
         "kind": "type"
       },
       "MannWhitneyResult": {
@@ -6288,6 +6336,27 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NdBSpline": {
+        "kind": "function"
+      },
+      "NdBSplineEvalOptions": {
+        "kind": "type"
+      },
+      "NdBSplineOptions": {
+        "kind": "type"
+      },
+      "NdPPoly": {
+        "kind": "function"
+      },
+      "NdPPolyOptions": {
+        "kind": "type"
+      },
+      "NearestNDInterpolator": {
+        "kind": "function"
+      },
+      "NearestNDInterpolatorOptions": {
+        "kind": "type"
+      },
       "NelderMeadOptions": {
         "kind": "type"
       },
@@ -6361,6 +6430,36 @@
         "kind": "type"
       },
       "OrthOptions": {
+        "kind": "type"
+      },
+      "P2BSpline": {
+        "kind": "function"
+      },
+      "P2BSplineLike": {
+        "kind": "type"
+      },
+      "P2ComplexValue": {
+        "kind": "type"
+      },
+      "P2ExtrapolateMode": {
+        "kind": "type"
+      },
+      "P2MatrixInput": {
+        "kind": "type"
+      },
+      "P2NDNumericArray": {
+        "kind": "type"
+      },
+      "P2ParametricTckTuple": {
+        "kind": "type"
+      },
+      "P2TckInput": {
+        "kind": "type"
+      },
+      "P2TckTuple": {
+        "kind": "type"
+      },
+      "P2VectorInput": {
         "kind": "type"
       },
       "PCAResult": {
@@ -6618,6 +6717,12 @@
       "RealVariantCallable": {
         "kind": "type"
       },
+      "RectSphereBivariateSpline": {
+        "kind": "function"
+      },
+      "RectSphereBivariateSplineOptions": {
+        "kind": "type"
+      },
       "RegularizedRegressionResult": {
         "kind": "type"
       },
@@ -6735,6 +6840,18 @@
       "SinhCallable": {
         "kind": "type"
       },
+      "SmoothBivariateSpline": {
+        "kind": "function"
+      },
+      "SmoothBivariateSplineOptions": {
+        "kind": "type"
+      },
+      "SmoothSphereBivariateSpline": {
+        "kind": "function"
+      },
+      "SmoothSphereBivariateSplineOptions": {
+        "kind": "type"
+      },
       "Sobol": {
         "kind": "function"
       },
@@ -6828,6 +6945,48 @@
       "SpiluOptions": {
         "kind": "type"
       },
+      "Spline2": {
+        "kind": "function"
+      },
+      "Spline2Options": {
+        "kind": "type"
+      },
+      "Spline2Result": {
+        "kind": "type"
+      },
+      "SplineClosed": {
+        "kind": "function"
+      },
+      "SplineClosedOption": {
+        "kind": "type"
+      },
+      "SplineDegree": {
+        "kind": "function"
+      },
+      "SplineDegreeOption": {
+        "kind": "type"
+      },
+      "SplineInspectable": {
+        "kind": "type"
+      },
+      "SplineKnotMode": {
+        "kind": "type"
+      },
+      "SplineKnots": {
+        "kind": "function"
+      },
+      "SplineKnotsOption": {
+        "kind": "type"
+      },
+      "SplineWeights": {
+        "kind": "function"
+      },
+      "SplineWeightsOption": {
+        "kind": "type"
+      },
+      "SplprepOptions": {
+        "kind": "type"
+      },
       "SpluOptions": {
         "kind": "type"
       },
@@ -6902,6 +7061,15 @@
       },
       "TanhSinhOptions": {
         "kind": "type"
+      },
+      "Thiele": {
+        "kind": "function"
+      },
+      "ThieleOptions": {
+        "kind": "type"
+      },
+      "Thielecoeff": {
+        "kind": "function"
       },
       "TransferFunction": {
         "kind": "type"
@@ -7321,6 +7489,9 @@
         "kind": "function"
       },
       "bsplineFit": {
+        "kind": "function"
+      },
+      "bsplineInsert": {
         "kind": "function"
       },
       "butter": {
@@ -8754,6 +8925,9 @@
       "generalizedEig": {
         "kind": "function"
       },
+      "generate_knots": {
+        "kind": "function"
+      },
       "geometricDiscrepancy": {
         "kind": "function"
       },
@@ -9483,6 +9657,9 @@
       "kolmogorovSmirnovTest": {
         "kind": "function"
       },
+      "krogh_interpolate": {
+        "kind": "function"
+      },
       "kron": {
         "kind": "function"
       },
@@ -9730,6 +9907,18 @@
         "kind": "object"
       },
       "mahalanobis": {
+        "kind": "function"
+      },
+      "make_lsq_spline": {
+        "kind": "function"
+      },
+      "make_smoothing_spline": {
+        "kind": "function"
+      },
+      "make_splprep": {
+        "kind": "function"
+      },
+      "make_splrep": {
         "kind": "function"
       },
       "manhattanDistance": {
@@ -10668,6 +10857,9 @@
       "rationalNullspace": {
         "kind": "function"
       },
+      "rationalint": {
+        "kind": "function"
+      },
       "rationalize": {
         "kind": "function"
       },
@@ -11121,6 +11313,9 @@
       "sosfilt": {
         "kind": "function"
       },
+      "spalde": {
+        "kind": "function"
+      },
       "spalloc": {
         "kind": "function"
       },
@@ -11232,7 +11427,22 @@
       "spilu": {
         "kind": "function"
       },
+      "splantider": {
+        "kind": "function"
+      },
+      "splder": {
+        "kind": "function"
+      },
+      "splinsert": {
+        "kind": "function"
+      },
+      "splint": {
+        "kind": "function"
+      },
       "splitUnit": {
+        "kind": "function"
+      },
+      "splprep": {
         "kind": "function"
       },
       "splu": {
@@ -11254,6 +11464,9 @@
         "kind": "function"
       },
       "sprank": {
+        "kind": "function"
+      },
+      "sproot": {
         "kind": "function"
       },
       "spsolve": {

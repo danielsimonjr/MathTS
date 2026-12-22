@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1675** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1710** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3403,7 +3403,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1675 exports).
+> `@danielsimonjr/mathts-functions` (1710 exports).
 
 ### Functions by category
 
@@ -4647,7 +4647,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (364):
+**Other exports (uncategorized)** (389):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -4665,6 +4665,7 @@ await terminatePool();
 `bicgstabl` (numeric)
 `bitrevorder` (signal)
 `block` (typed)
+`bsplineInsert` (numeric)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `cceps` (signal)
@@ -4798,6 +4799,7 @@ await terminatePool();
 `funmMultiplyKrylov` (numeric)
 `fwht` (signal)
 `gcrotmk` (numeric)
+`generate_knots` (numeric)
 `geomspace` (typed)
 `gudermannian` (typed)
 `haversineFn` (typed)
@@ -4877,6 +4879,7 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`krogh_interpolate` (numeric)
 `lgmres` (numeric)
 `linspace` (typed)
 `lobpcg` (numeric)
@@ -4884,6 +4887,11 @@ await terminatePool();
 `logspace` (typed)
 `lsmr` (numeric)
 `lsqr` (numeric)
+`LSQSphereBivariateSpline` (numeric)
+`make_lsq_spline` (numeric)
+`make_smoothing_spline` (numeric)
+`make_splprep` (numeric)
+`make_splrep` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4928,9 +4936,11 @@ await terminatePool();
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`rationalint` (numeric)
 `rceps` (signal)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`RectSphereBivariateSpline` (numeric)
 `repelem` (typed)
 `repmat` (typed)
 `rfft2` (signal)
@@ -4942,7 +4952,9 @@ await terminatePool();
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
+`SmoothSphereBivariateSpline` (numeric)
 `solveBoxLcp` (numeric)
+`spalde` (numeric)
 `spalloc` (numeric)
 `sparseBlockDiag` (numeric)
 `sparseBmat` (numeric)
@@ -4963,6 +4975,16 @@ await terminatePool();
 `sph2cart` (typed)
 `sph2xyz` (typed)
 `spilu` (numeric)
+`splantider` (numeric)
+`splder` (numeric)
+`Spline2` (numeric)
+`SplineClosed` (numeric)
+`SplineDegree` (numeric)
+`SplineKnots` (numeric)
+`SplineWeights` (numeric)
+`splinsert` (numeric)
+`splint` (numeric)
+`splprep` (numeric)
 `splu` (numeric)
 `spnorm` (numeric)
 `spones` (numeric)
@@ -4970,6 +4992,7 @@ await terminatePool();
 `sprandn` (numeric)
 `sprandsym` (numeric)
 `sprank` (numeric)
+`sproot` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
 `stftmag2sig` (signal)
@@ -4979,6 +5002,8 @@ await terminatePool();
 `symrcm` (numeric)
 `tand` (typed)
 `tfqmr` (numeric)
+`Thiele` (numeric)
+`Thielecoeff` (numeric)
 `tobsr` (numeric)
 `tocoo` (numeric)
 `tocsc` (numeric)
@@ -5098,7 +5123,7 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (37)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -5110,20 +5135,30 @@ await terminatePool();
 `DiaMatrix`
 `DokMatrix`
 `FibonacciHeap`
+`FloaterHormannInterpolator`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`
+`InterpolatedUnivariateSpline`
 `Interval`
+`KroghInterpolator`
 `LaplacianNd`
 `LatinHypercube`
 `LilMatrix`
 `LinearOperator`
+`LSQBivariateSpline`
+`LSQUnivariateSpline`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
+`NdBSpline`
+`NdPPoly`
+`NearestNDInterpolator`
+`P2BSpline`
 `Parser`
 `PoissonDisk`
 `QMCEngine`
+`SmoothBivariateSpline`
 `Sobol`
 `Spa`
 `SuperLU`
