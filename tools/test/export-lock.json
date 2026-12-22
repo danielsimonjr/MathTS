@@ -18486,6 +18486,9 @@
       "chebyshevT": {
         "kind": "function"
       },
+      "chebyshev_t_ptr": {
+        "kind": "function"
+      },
       "chineseRemainder": {
         "kind": "function"
       },
@@ -18832,6 +18835,9 @@
         "kind": "function"
       },
       "legendre_fit_f64": {
+        "kind": "function"
+      },
+      "legendre_p_ptr": {
         "kind": "function"
       },
       "lgamma_f64": {
@@ -19487,6 +19493,9 @@
       "chebyshevT": {
         "kind": "function"
       },
+      "chebyshev_t_ptr": {
+        "kind": "function"
+      },
       "chineseRemainder": {
         "kind": "function"
       },
@@ -19833,6 +19842,9 @@
         "kind": "function"
       },
       "legendre_fit_f64": {
+        "kind": "function"
+      },
+      "legendre_p_ptr": {
         "kind": "function"
       },
       "lgamma_f64": {

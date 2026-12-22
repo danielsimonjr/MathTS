@@ -34,6 +34,11 @@ export interface WasmBand {
  * cubic-spline tridiagonal solve 1.3-1.6, tan/atan/cot/exp/log2/expm1/sinh/tanh 0.94-1.57,
  * Bessel/Airy/elliptic/Carlson 0.93-1.30, erfc 0.98-1.00, argsort 0.92-1.13. apply_window
  * and rank have no public caller.
+ *
+ * Wave 1.2 (#1803, measured 2026-12-22 on Node 22, two runs, 1K/16K/131K):
+ * Kept on JS (did not beat 0.9 in both runs): hermiteH 0.98-1.03 (131K),
+ * laguerreL 0.92-0.97, erfi 0.86/0.94 (131K), expIntegralEi 0.87/0.91 (131K),
+ * logIntegral 1.00/0.95 (131K).
  */
 const WASM_DISPATCH_POLICY: Readonly<Record<string, WasmBand>> = {
   // Element-wise (public `abs`, `sin`, ... on a Float64Array).
@@ -53,6 +58,9 @@ const WASM_DISPATCH_POLICY: Readonly<Record<string, WasmBand>> = {
   poly_fit_f64: { min: 1024 },
   cheb_fit_f64: { min: 1024 },
   legendre_fit_f64: { min: 1024 },
+  // Orthogonal polynomial pointer-ABI array drivers (Wave 1.2, 2026-12-22, Node 22, two runs):
+  chebyshev_t_ptr: { min: 1024 }, // 1K 0.22/0.40 · 16K 0.29/0.39 · 131K 0.30/0.29
+  legendre_p_ptr: { min: 1024 }, // 1K 0.76/0.78 · 16K 0.65/0.65 · 131K 0.53/0.54
   // Only the largest measured size wins: sort (median, quantile) 0.78/0.81 and 0.77/0.79 at 1M;
   // 131K was 0.90-1.05.
   // lgamma (#1872, the double-double kernel shared with the JS scalar; two runs, 2026-11-30):

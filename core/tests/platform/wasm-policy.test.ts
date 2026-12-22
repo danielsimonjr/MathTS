@@ -25,12 +25,16 @@ describe('wasm-policy in core/platform', () => {
       'array_sec_ptr',
       'array_sin_ptr',
       'cheb_fit_f64',
+      'chebyshev_t_ptr',
       'fused_chain',
       'legendre_fit_f64',
+      'legendre_p_ptr',
       'lgamma_f64',
       'poly_fit_f64',
       'sort_f64',
     ]);
+    expect(policy.chebyshev_t_ptr).toEqual({ min: 1024 });
+    expect(policy.legendre_p_ptr).toEqual({ min: 1024 });
     expect(policy.array_sin_ptr).toEqual({ min: 16384, max: 65536 });
     expect(policy.array_log1p_ptr).toEqual({ min: 1024, max: 16384 });
     expect(policy.array_sec_ptr).toEqual({ min: 16384, max: 1048576 });

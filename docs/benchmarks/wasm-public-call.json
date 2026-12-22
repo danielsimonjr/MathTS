@@ -45,6 +45,12 @@
     "legendre_fit_f64": {
       "min": 1024
     },
+    "chebyshev_t_ptr": {
+      "min": 1024
+    },
+    "legendre_p_ptr": {
+      "min": 1024
+    },
     "lgamma_f64": {
       "min": 131072
     },

@@ -493,6 +493,8 @@ export {
   elliptic_pi_incomplete_f64,
 } from './array-kernels/special';
 
+export { chebyshev_t_ptr, legendre_p_ptr } from './array-kernels/special-tails';
+
 // =============================================================================
 // Sort kernels (Slice 5.7a): sort_f64, argsort_f64, rank_f64
 // =============================================================================

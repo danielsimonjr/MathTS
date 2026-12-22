@@ -72,6 +72,18 @@
     "symbol": "legendre_fit_f64"
   },
   {
+    "id": "chebyshev_t_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/special-tails-1-2.test.ts",
+    "symbol": "chebyshev_t_ptr"
+  },
+  {
+    "id": "legendre_p_ptr",
+    "tier": "wasm",
+    "test": "functions/tests/wasm/special-tails-1-2.test.ts",
+    "symbol": "legendre_p_ptr"
+  },
+  {
     "id": "lgamma_f64",
     "tier": "wasm",
     "test": "functions/tests/wasm/special-as-wasm.test.ts",
