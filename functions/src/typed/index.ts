@@ -351,6 +351,9 @@ export { hessian, numericJacobian } from './expression-adapters/numeric-derivati
 // Array creation, coordinate grids, shaped fills, matrix builders, and coercion (#1604).
 export * from './array-creation/index.js';
 
+// Array stacking, splitting, reshaping, broadcasting, flipping, padding, and editing (#1611).
+export * from './array-manipulation/index.js';
+
 // Numeric precision, machine-limit constants, predicates, real exponent, rational
 // decomposition, and numerical chopping (#1607, #1605), owned by @danielsimonjr/mathts-core.
 export {

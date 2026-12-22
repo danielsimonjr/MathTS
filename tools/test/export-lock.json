@@ -5313,6 +5313,30 @@
       "ArrayCreationInput": {
         "kind": "type"
       },
+      "ArrayManipulationInput": {
+        "kind": "type"
+      },
+      "ArrayManipulationOutput": {
+        "kind": "type"
+      },
+      "ArrayManipulationScalar": {
+        "kind": "type"
+      },
+      "ArrayPadFunc": {
+        "kind": "type"
+      },
+      "ArrayPadMode": {
+        "kind": "type"
+      },
+      "ArrayPadOptions": {
+        "kind": "type"
+      },
+      "ArrayPadReflectType": {
+        "kind": "type"
+      },
+      "ArrayRavelOrder": {
+        "kind": "type"
+      },
       "AsecCallable": {
         "kind": "type"
       },
@@ -5482,6 +5506,9 @@
         "kind": "type"
       },
       "CoordinateMap3D": {
+        "kind": "type"
+      },
+      "CopytoOptions": {
         "kind": "type"
       },
       "CorrelationTestResult": {
@@ -5883,6 +5910,12 @@
       "IsSptriangularResult": {
         "kind": "type"
       },
+      "IsUniformOptions": {
+        "kind": "type"
+      },
+      "IsUniformResult": {
+        "kind": "type"
+      },
       "JarqueBeraResult": {
         "kind": "type"
       },
@@ -6246,6 +6279,15 @@
       "PCAResult": {
         "kind": "type"
       },
+      "PaddataOptions": {
+        "kind": "type"
+      },
+      "PaddataPattern": {
+        "kind": "type"
+      },
+      "PaddataSide": {
+        "kind": "type"
+      },
       "PageRankOptions": {
         "kind": "type"
       },
@@ -6480,6 +6522,9 @@
       "RemezType": {
         "kind": "type"
       },
+      "ResizeArrayOptions": {
+        "kind": "type"
+      },
       "RidgeOptions": {
         "kind": "type"
       },
@@ -6574,6 +6619,9 @@
         "kind": "type"
       },
       "ShapiroWilkResult": {
+        "kind": "type"
+      },
+      "ShiftdimResult": {
         "kind": "type"
       },
       "SimplifyOptions": {
@@ -6744,6 +6792,12 @@
       "TransferFunction": {
         "kind": "type"
       },
+      "TrimZerosMode": {
+        "kind": "type"
+      },
+      "TrimdataOptions": {
+        "kind": "type"
+      },
       "TukeyComparison": {
         "kind": "type"
       },
@@ -6867,6 +6921,9 @@
       "apart": {
         "kind": "function"
       },
+      "append": {
+        "kind": "function"
+      },
       "apply": {
         "kind": "function"
       },
@@ -6883,6 +6940,9 @@
         "kind": "function"
       },
       "array": {
+        "kind": "function"
+      },
+      "arraySplit": {
         "kind": "function"
       },
       "asarray": {
@@ -6925,6 +6985,15 @@
         "kind": "function"
       },
       "atanh": {
+        "kind": "function"
+      },
+      "atleast1d": {
+        "kind": "function"
+      },
+      "atleast2d": {
+        "kind": "function"
+      },
+      "atleast3d": {
         "kind": "function"
       },
       "atomicMass": {
@@ -7101,6 +7170,15 @@
       "boundingBox": {
         "kind": "function"
       },
+      "broadcastArrays": {
+        "kind": "function"
+      },
+      "broadcastShapes": {
+        "kind": "function"
+      },
+      "broadcastTo": {
+        "kind": "function"
+      },
       "bspline": {
         "kind": "function"
       },
@@ -7108,6 +7186,9 @@
         "kind": "function"
       },
       "bsplineFit": {
+        "kind": "function"
+      },
+      "bsxfun": {
         "kind": "function"
       },
       "butter": {
@@ -7147,6 +7228,9 @@
         "kind": "function"
       },
       "casSimplify": {
+        "kind": "function"
+      },
+      "cat": {
         "kind": "function"
       },
       "catalan": {
@@ -7248,6 +7332,9 @@
       "circmean": {
         "kind": "function"
       },
+      "circshift": {
+        "kind": "function"
+      },
       "circstd": {
         "kind": "function"
       },
@@ -7314,6 +7401,9 @@
       "column": {
         "kind": "function"
       },
+      "columnStack": {
+        "kind": "function"
+      },
       "combinations": {
         "kind": "function"
       },
@@ -7377,6 +7467,9 @@
       "concat": {
         "kind": "function"
       },
+      "concatenate": {
+        "kind": "function"
+      },
       "cond": {
         "kind": "function"
       },
@@ -7420,6 +7513,9 @@
         "kind": "function"
       },
       "copyArray": {
+        "kind": "function"
+      },
+      "copyto": {
         "kind": "function"
       },
       "corr": {
@@ -7800,6 +7896,9 @@
       "delaunayTriangulation": {
         "kind": "function"
       },
+      "deleteElements": {
+        "kind": "function"
+      },
       "deleteNode": {
         "kind": "function"
       },
@@ -7959,7 +8058,13 @@
       "douglasPeucker": {
         "kind": "function"
       },
+      "dsplit": {
+        "kind": "function"
+      },
       "dst": {
+        "kind": "function"
+      },
+      "dstack": {
         "kind": "function"
       },
       "dtw": {
@@ -8133,6 +8238,9 @@
       "expand": {
         "kind": "function"
       },
+      "expandDims": {
+        "kind": "function"
+      },
       "expfit": {
         "kind": "function"
       },
@@ -8275,6 +8383,15 @@
         "kind": "function"
       },
       "flattopWindow": {
+        "kind": "function"
+      },
+      "flip": {
+        "kind": "function"
+      },
+      "fliplr": {
+        "kind": "function"
+      },
+      "flipud": {
         "kind": "function"
       },
       "floor": {
@@ -8583,6 +8700,9 @@
       "haversine": {
         "kind": "function"
       },
+      "head": {
+        "kind": "function"
+      },
       "hedgesG": {
         "kind": "function"
       },
@@ -8625,7 +8745,16 @@
       "hmean": {
         "kind": "function"
       },
+      "horzcat": {
+        "kind": "function"
+      },
       "hotellingT2": {
+        "kind": "function"
+      },
+      "hsplit": {
+        "kind": "function"
+      },
+      "hstack": {
         "kind": "function"
       },
       "hungarian": {
@@ -8721,6 +8850,9 @@
       "initializeStatistics": {
         "kind": "function"
       },
+      "insert": {
+        "kind": "function"
+      },
       "insertNode": {
         "kind": "function"
       },
@@ -8794,6 +8926,9 @@
         "kind": "function"
       },
       "invmod": {
+        "kind": "function"
+      },
+      "ipermute": {
         "kind": "function"
       },
       "iqr": {
@@ -9010,6 +9145,9 @@
         "kind": "function"
       },
       "istft": {
+        "kind": "function"
+      },
+      "isuniform": {
         "kind": "function"
       },
       "jackknife": {
@@ -9450,6 +9588,9 @@
       "matrixSqrtm": {
         "kind": "function"
       },
+      "matrixTranspose": {
+        "kind": "function"
+      },
       "matvec": {
         "kind": "function"
       },
@@ -9583,6 +9724,9 @@
         "kind": "function"
       },
       "motzkin": {
+        "kind": "function"
+      },
+      "moveaxis": {
         "kind": "function"
       },
       "movingAverage": {
@@ -9816,6 +9960,12 @@
       "pacf": {
         "kind": "function"
       },
+      "pad": {
+        "kind": "function"
+      },
+      "paddata": {
+        "kind": "function"
+      },
       "padeApproximant": {
         "kind": "function"
       },
@@ -9976,6 +10126,12 @@
         "kind": "function"
       },
       "permutationsGen": {
+        "kind": "function"
+      },
+      "permute": {
+        "kind": "function"
+      },
+      "permuteDims": {
         "kind": "function"
       },
       "physicsScope": {
@@ -10254,6 +10410,9 @@
       "rationalize": {
         "kind": "function"
       },
+      "ravel": {
+        "kind": "function"
+      },
       "rayPlaneIntersect": {
         "kind": "function"
       },
@@ -10290,6 +10449,9 @@
       "remez": {
         "kind": "function"
       },
+      "repeat": {
+        "kind": "function"
+      },
       "repelem": {
         "kind": "function"
       },
@@ -10315,6 +10477,9 @@
         "kind": "function"
       },
       "resize": {
+        "kind": "function"
+      },
+      "resizeArray": {
         "kind": "function"
       },
       "resolve": {
@@ -10353,6 +10518,12 @@
       "risingFactorial": {
         "kind": "function"
       },
+      "roll": {
+        "kind": "function"
+      },
+      "rollaxis": {
+        "kind": "function"
+      },
       "romberg": {
         "kind": "function"
       },
@@ -10375,6 +10546,9 @@
         "kind": "function"
       },
       "rootsLegendre": {
+        "kind": "function"
+      },
+      "rot90": {
         "kind": "function"
       },
       "rotate": {
@@ -10525,6 +10699,9 @@
         "kind": "function"
       },
       "shapiroWilkTest": {
+        "kind": "function"
+      },
+      "shiftdim": {
         "kind": "function"
       },
       "shortestPath": {
@@ -10791,6 +10968,9 @@
       "spilu": {
         "kind": "function"
       },
+      "split": {
+        "kind": "function"
+      },
       "splitUnit": {
         "kind": "function"
       },
@@ -10839,7 +11019,13 @@
       "squeeze": {
         "kind": "function"
       },
+      "squeezeAxis": {
+        "kind": "function"
+      },
       "ss2tf": {
+        "kind": "function"
+      },
+      "stack": {
         "kind": "function"
       },
       "std": {
@@ -10938,6 +11124,9 @@
       "swapOperands": {
         "kind": "function"
       },
+      "swapaxes": {
+        "kind": "function"
+      },
       "sweepPoly": {
         "kind": "function"
       },
@@ -10972,6 +11161,9 @@
         "kind": "function"
       },
       "tTestPower": {
+        "kind": "function"
+      },
+      "tail": {
         "kind": "function"
       },
       "tan": {
@@ -11015,6 +11207,9 @@
       },
       "thomsonCrossSection": {
         "kind": "object"
+      },
+      "tile": {
+        "kind": "function"
       },
       "to": {
         "kind": "function"
@@ -11104,6 +11299,12 @@
         "kind": "function"
       },
       "tril": {
+        "kind": "function"
+      },
+      "trimZeros": {
+        "kind": "function"
+      },
+      "trimdata": {
         "kind": "function"
       },
       "trimmedMean": {
@@ -11202,6 +11403,9 @@
       "unmesh": {
         "kind": "function"
       },
+      "unstack": {
+        "kind": "function"
+      },
       "unwrapPhase": {
         "kind": "function"
       },
@@ -11280,6 +11484,9 @@
       "vec3Sub": {
         "kind": "function"
       },
+      "vertcat": {
+        "kind": "function"
+      },
       "vonMangoldt": {
         "kind": "function"
       },
@@ -11290,6 +11497,12 @@
         "kind": "function"
       },
       "voronoiDiagram": {
+        "kind": "function"
+      },
+      "vsplit": {
+        "kind": "function"
+      },
+      "vstack": {
         "kind": "function"
       },
       "wassersteinDistance": {

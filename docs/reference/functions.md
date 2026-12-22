@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1584** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1637** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1731,10 +1731,49 @@ const { values, eigenvectors } = eigs(A); // eigenvectors: [{ value, vector }, .
 | `getMatrixDataType(A)`                           | Detect element data type                            |
 | `indexFn(...ranges)`                             | Construct an `Index` object                         |
 
+### Array Manipulation (NumPy / MATLAB Parity)
+
+| Function                                                                                      | Description                                                                                                                                     |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `concatenate(arrays[, axis])` / `cat(axis, ...arrays)`                                        | Join arrays along a 0-based axis (`concatenate` supports `axis = null` flatten; `cat` promotes singletons)                                      |
+| `hstack(arrays)` / `vstack(arrays)` / `dstack(arrays)`                                        | Stack arrays horizontally, vertically, or depth-wise (axis `2`)                                                                                 |
+| `horzcat(...arrays)` / `vertcat(...arrays)`                                                   | Variadic horizontal / vertical concatenation (MATLAB style)                                                                                     |
+| `columnStack(arrays)` / `stack(arrays[, axis])`                                               | Stack 1-D/N-D inputs as columns or join equally shaped arrays along a new axis                                                                  |
+| `arraySplit(a, spec[, axis])` / `split(a, spec[, axis])`                                      | Split along `axis` (`arraySplit` allows unequal parts; `split` throws `RangeError` if unequal)                                                  |
+| `hsplit(a, spec)` / `vsplit(a, spec)` / `dsplit(a, spec)`                                     | Split horizontally, vertically (`>= 2-D`), or depth-wise (`>= 3-D`)                                                                             |
+| `unstack(a[, axis])`                                                                          | Split into sub-arrays along `axis`, removing that axis (inverse of `stack`)                                                                     |
+| `expandDims(a, axis)` / `squeezeAxis(a[, axis])`                                              | Insert length-1 axis/axes or drop length-1 axis/axes (validating size `1`)                                                                      |
+| `atleast1d(...)` / `atleast2d(...)` / `atleast3d(...)`                                        | Promote inputs to at least 1-D, 2-D, or 3-D arrays                                                                                              |
+| `ravel(a[, order])`                                                                           | Contiguous 1-D flatten in `'C'` (row-major), `'F'` (column-major), `'A'`, or `'K'` order                                                        |
+| `permute(a, order)` / `ipermute(a, order)`                                                    | Permute or inverse-permute axes using 0-based `order` (`permute` appends trailing singletons)                                                   |
+| `permuteDims(a[, axes])` / `matrixTranspose(a)`                                               | NumPy axis permutation (default reverses axes) / batched last-two-axes transpose (`>= 2-D`)                                                     |
+| `swapaxes(a, ax1, ax2)` / `moveaxis(a, src, dst)` / `rollaxis(a, ax[, start])`                | Interchange, relocate, or roll array axes                                                                                                       |
+| `shiftdim(a[, n])`                                                                            | Strip leading length-1 axes (`{ result, nshifts }`), circularly shift left (`n > 0`), or prepend (`n < 0`)                                      |
+| `broadcastShapes(...shapes)` / `broadcastTo(a, shape)` / `broadcastArrays(...arrays)`         | N-ary NumPy shape broadcasting and array expansion                                                                                              |
+| `bsxfun(fn, a, b)` / `copyto(dst, src[, whereOrOpts])`                                        | Broadcasted binary elementwise apply (MATLAB) / in-place masked broadcasted copy (NumPy)                                                        |
+| `flip(a[, axis])` / `fliplr(a)` / `flipud(a)` / `rot90(a[, k, axes])`                         | Reverse elements along axis/axes, left-right, up-down, or rotate 90° counter-clockwise                                                          |
+| `roll(a, shift[, axis])` / `circshift(a, k[, dim])`                                           | Circular shift along axis/flattened (NumPy) or first non-singleton / explicit axis (MATLAB)                                                     |
+| `repeat(a, repeats[, axis])` / `tile(a, reps)`                                                | Repeat elements along `axis`/flattened or right-aligned N-D tiling                                                                              |
+| `pad(a, width[, modeOrOpts, extraOpts])`                                                      | Full NumPy `pad` (`constant`, `edge`, `linear_ramp`, `maximum`, `mean`, `median`, `minimum`, `reflect`, `symmetric`, `wrap`, `empty`, callback) |
+| `paddata(a, m[, opts])` / `trimdata(a, m[, opts])`                                            | MATLAB target-extent padding (`pattern`/`side`/`fillValue`) and trimming (`side`)                                                               |
+| `resizeArray(a, shape[, opts])` / `trimZeros(a[, trim, axis])`                                | NumPy cyclic-repeat resize (or MATLAB `pattern`/`side` resize) / trim leading/trailing zeros (1-D & N-D)                                        |
+| `append(a, vals[, axis])` / `insert(a, obj, vals[, axis])` / `deleteElements(a, obj[, axis])` | Append, insert before indices/mask, or delete indices/mask (`delete` is a JS keyword)                                                           |
+| `head(a[, k])` / `tail(a[, k])` / `isuniform(v[, opts])`                                      | First/last `k` rows (default `8`) and uniform-spacing test (MATLAB)                                                                             |
+
 ### Details
 
 - `reshape` requires the new shape to contain exactly the same number of
-  elements; `resize` may pad with a fill value or truncate.
+  elements; `resize` may pad with a fill value or truncate. MathJS-compatible
+  `concat`, `squeeze`, `resize`, `reshape`, `flatten`, and `transpose` keep
+  their exact MathJS 15.3.0 signatures; use `concatenate`, `squeezeAxis`,
+  `resizeArray`, `ravel`, and `matrixTranspose` for NumPy/MATLAB extensions.
+- **Axis conventions & package boundary:** all native array-manipulation
+  functions in `@danielsimonjr/mathts-functions` use **0-based** axis indices
+  (subtract `1` from MATLAB's 1-based `dim`/`order` arguments for `cat`,
+  `permute`, `ipermute`, `circshift`, `paddata`, and `trimdata`) and operate on
+  plain nested arrays, TypedArrays, `Matrix`, and duck-typed `Tensor` inputs,
+  returning plain nested JS arrays. For strided multi-dtype `Tensor` storage
+  with named `Index` labels, use `@danielsimonjr/mathts-tensor`.
 - `range` excludes the end point by default and accepts a non-unit `step`.
 - `diag` is overloaded: given a vector it builds a diagonal matrix, given a
   matrix it extracts the diagonal.
@@ -3392,7 +3431,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1584 exports).
+> `@danielsimonjr/mathts-functions` (1637 exports).
 
 ### Functions by category
 
@@ -4010,37 +4049,91 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (31):
+**Matrix Construction & Manipulation** (85):
+`append` (typed)
 `apply` (factories)
+`arraySplit` (typed)
+`atleast1d` (typed)
+`atleast2d` (typed)
+`atleast3d` (typed)
+`broadcastArrays` (typed)
+`broadcastShapes` (typed)
+`broadcastTo` (typed)
+`bsxfun` (typed)
+`cat` (typed)
+`circshift` (typed)
 `column` (factories)
+`columnStack` (typed)
 `concat` (factories)
+`concatenate` (typed)
+`copyto` (typed)
 `count` (factories)
+`deleteElements` (typed)
 `density` (numeric)
 `diag` (factories)
 `diff` (factories)
+`dsplit` (typed)
+`dstack` (typed)
+`empty` (typed)
+`expandDims` (typed)
 `filter` (factories)
 `flatten` (factories)
+`flip` (typed)
+`fliplr` (typed)
+`flipud` (typed)
 `forEach` (factories)
 `full` (typed)
 `getMatrixDataType` (factories)
+`head` (typed)
+`horzcat` (typed)
+`hsplit` (typed)
+`hstack` (typed)
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
+`insert` (typed)
+`ipermute` (typed)
+`isuniform` (typed)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
+`matrixTranspose` (typed)
+`moveaxis` (typed)
 `ones` (factories)
+`pad` (typed)
+`paddata` (typed)
 `partitionSelect` (factories)
+`permute` (typed)
+`permuteDims` (typed)
 `range` (factories)
+`ravel` (typed)
+`repeat` (typed)
 `reshape` (factories)
 `resize` (factories)
+`resizeArray` (typed)
+`roll` (typed)
+`rollaxis` (typed)
+`rot90` (typed)
 `row` (factories)
+`shiftdim` (typed)
 `size` (factories)
 `sort` (factories)
+`split` (typed)
 `squeeze` (factories)
+`squeezeAxis` (typed)
+`stack` (typed)
 `subset` (factories)
+`swapaxes` (typed)
+`tail` (typed)
+`tile` (typed)
+`trimdata` (typed)
+`trimZeros` (typed)
+`unstack` (typed)
+`vertcat` (typed)
+`vsplit` (typed)
+`vstack` (typed)
 `zeros` (factories)
 
 **Algebra** (50):
@@ -4629,7 +4722,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (280):
+**Other exports (uncategorized)** (279):
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
@@ -4725,7 +4818,6 @@ await terminatePool();
 `dmperm` (numeric)
 `eigsSparse` (numeric)
 `eigSym3` (geometry)
-`empty` (typed)
 `emptyLike` (typed)
 `equilibrate` (numeric)
 `etree` (numeric)

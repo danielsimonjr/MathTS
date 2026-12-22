@@ -255,8 +255,10 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
 
 /** Plain scalar exports that refuse a NaN argument, with the error classes each may throw. */
 const PLAIN_THROWS_ON_NAN: Record<string, string[]> = {
+  circshift: ['RangeError'],
   clebschGordan: ['RangeError'],
   integerSqrt: ['RangeError'],
+  shiftdim: ['RangeError'],
   truncatedNormalMean: ['RangeError'],
   wigner3j: ['RangeError'],
   wigner6j: ['RangeError'],
