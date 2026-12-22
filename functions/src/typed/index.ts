@@ -538,6 +538,25 @@ export { hessian, numericJacobian } from './expression-adapters/numeric-derivati
 // Array creation, coordinate grids, shaped fills, matrix builders, and coercion (#1604).
 export * from './array-creation/index.js';
 
+// Sorting, searching, partitioning, unique, membership, and set operations (#1610).
+export * from './sorting-sets/index.js';
+
+// Wolfram Language list-processing and functional primitives (#1613).
+export * from './wolfram-lists/index.js';
+
+// Array stacking, splitting, reshaping, broadcasting, flipping, padding, and editing (#1611).
+export * from './array-manipulation/index.js';
+
+// Unified dispatchers for operations shared across array/list parity families.
+export {
+  unifiedPartition as partition,
+  unifiedSplit as split,
+  unifiedAppend as append,
+  unifiedInsert as insert,
+  unifiedDeleteElements as deleteElements,
+  unifiedPermute as permute,
+} from './unified/array-ops.js';
+
 // Numeric precision, machine-limit constants, predicates, real exponent, rational
 // decomposition, and numerical chopping (#1607, #1605), owned by @danielsimonjr/mathts-core.
 export {

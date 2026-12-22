@@ -17,7 +17,15 @@
 
 import { DenseMatrix } from '../../types/DenseMatrix.js';
 import { squareFunctionInput, type SquareFunctionInput } from './matrix-function-input.js';
-import { eye, matMul, matAdd, matSub, matScale, norm1, gaussJordanContinue } from '../common.js';
+import {
+  eye,
+  matMul,
+  matAdd,
+  matSub,
+  matScale,
+  matrixNorm1Raw,
+  gaussJordanContinue,
+} from '../common.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // ---------------------------------------------------------------------------
@@ -142,7 +150,7 @@ export function matrixExpm(input: SquareFunctionInput): DenseMatrix {
   const Aarr = A.toArray();
 
   // Determine scaling: find smallest s ≥ 0 with ||A/2^s||_1 ≤ θ_13
-  const nA = norm1(Aarr);
+  const nA = matrixNorm1Raw(Aarr);
   // An infinite scale would make the squaring loop unbounded.
   if (!Number.isFinite(nA)) {
     throw new Error(

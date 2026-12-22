@@ -17,18 +17,39 @@ const name = 'freqz';
 const dependencies = ['typed', 'add', 'multiply', 'Complex', 'divide', 'matrix'];
 
 /**
- * Frequency response result
+ * Frequency response result.
  */
 export interface FrequencyResponse {
+  /** Complex frequency response values. */
   h: Complex[] | Matrix;
+  /** Frequencies at which `h` was computed (rad/sample, or Hz when `fs` is provided). */
   w: number[] | Matrix;
 }
 
-type FrequencyVector = number[] | Matrix | { toArray(): unknown[] };
+/** Options for {@link freqz}, matching `scipy.signal.freqz` and MATLAB `freqz`. */
+export interface FreqzOptions {
+  /** Number of frequency points (default `512`) or explicit frequency vector. */
+  worN?: number | FrequencyVector;
+  /** When `true` (or `'whole'`), compute from `0` to `2*pi` (or `fs`); default `false` (`0` to `pi`). */
+  whole?: boolean | 'whole' | 'half';
+  /** Sampling frequency in Hz (default `2*pi`, returning rad/sample). */
+  fs?: number;
+  /** Include the endpoint `pi` (or `2*pi` when `whole`) in the generated grid (default `false`). */
+  includeNyquist?: boolean;
+}
 
-/** Call signatures of `freqz` (numerator `b`, denominator `a`, optional frequencies or point count `w`). */
+type FrequencyVector = number[] | Float64Array | Matrix | { toArray(): unknown[] };
+
+/** Call signatures of `freqz`. */
 interface FreqzOverloads {
-  (b: FrequencyVector, a: FrequencyVector, w?: FrequencyVector | number): FrequencyResponse;
+  (b: FrequencyVector, a?: FrequencyVector): FrequencyResponse;
+  (
+    b: FrequencyVector,
+    a: FrequencyVector,
+    wOrOpts?: FrequencyVector | number | FreqzOptions | 'whole' | 'half',
+    wholeOrFsOrOpts?: boolean | 'whole' | 'half' | number | FreqzOptions,
+    fs?: number
+  ): FrequencyResponse;
 }
 
 /** `freqz` with its precise call signatures; still a `TypedFunction`. */
@@ -39,37 +60,117 @@ export const createFreqz = /* #__PURE__ */ factory(
   dependencies,
   ({ typed, add, multiply, Complex, divide, matrix }: FreqzDependencies): FreqzFunction => {
     /**
-     * Calculates the frequency response of a filter given its numerator and denominator coefficients.
+     * Calculates the frequency response of a digital filter `H(e^{jw}) = B(e^{jw}) / A(e^{jw})`.
      *
-     * Syntax:
-     *    math.freqz(b, a)
-     *    math.freqz(b, a, w)
-     *
-     * Examples:
-     *   math.freqz([1, 2], [1, 2, 3], 4) // returns { h: [0.5 + 0i, 0.4768589245763655 + 0.2861153547458193i, 0.25000000000000006 + 0.75i, -0.770976571635189 + 0.4625859429811135i], w: [0, 0.7853981633974483, 1.5707963267948966, 2.356194490192345 ] }
-     *   math.freqz([1, 2], [1, 2, 3], [0, 1]) // returns { h: [0.5 + 0i, 0.45436781 + 0.38598051i], w: [0, 1] }
-     *
-     * See also:
-     *  zpk2tf
-     *
-     * @param {Array.<number>} b The numerator coefficients of the filter.
-     * @param {Array.<number>} a The denominator coefficients of the filter.
-     * @param {Array.<number>} [w] A vector of frequencies (in radians/sample) at which the frequency response is to be computed or the number of points to compute (if a number is not provided, the default is 512 points)
-     * @returns {Object} An object with two properties: h, a vector containing the complex frequency response, and w, a vector containing the normalized frequencies (in radians/sample) at which the response was computed.
-     *
-     *
+     * Supports MathJS / SciPy / MATLAB call forms:
+     * - `freqz(b, a)` — 512 points in `[0, pi)`
+     * - `freqz(b, a, n)` — `n` points in `[0, pi)`
+     * - `freqz(b, a, w)` — evaluate at explicit angular frequencies `w` (rad/sample)
+     * - `freqz(b, a, n, 'whole')` — `n` points in `[0, 2*pi)`
+     * - `freqz(b, a, n, fs)` / `freqz(b, a, w, fs)` — frequencies in Hz for sample rate `fs`
+     * - `freqz(b, a, n, 'whole', fs)` — full-circle response in Hz
+     * - `freqz(b, a, { worN?, whole?, fs?, includeNyquist? })` — options object
      */
-    // `Complex` is injected as the core class (not complex.js' callable factory), so it needs `new`.
     const mkComplex = (re: number, im: number): Complex => new Complex(re, im) as Complex;
 
     const vector = 'Array | Matrix';
     const freqz = typed(name, {
-      [`${vector}, ${vector}`]: response,
+      [`${vector}, ${vector}`]: (b: FrequencyVector, a: FrequencyVector) => response(b, a),
       [`${vector}, ${vector}, number`]: (b: FrequencyVector, a: FrequencyVector, count: number) =>
         response(b, a, Number(count)),
-      [`${vector}, ${vector}, ${vector}`]: response,
+      [`${vector}, ${vector}, ${vector}`]: (
+        b: FrequencyVector,
+        a: FrequencyVector,
+        w: FrequencyVector
+      ) => response(b, a, w),
+      [`${vector}, ${vector}, string`]: (b: FrequencyVector, a: FrequencyVector, range: string) =>
+        responseExtended(b, a, undefined, range),
+      [`${vector}, ${vector}, Object`]: (
+        b: FrequencyVector,
+        a: FrequencyVector,
+        opts: FreqzOptions
+      ) => responseExtended(b, a, undefined, opts),
+      [`${vector}, ${vector}, number | ${vector}, string | number | boolean | Object`]: (
+        b: FrequencyVector,
+        a: FrequencyVector,
+        worN: number | FrequencyVector,
+        arg4: string | number | boolean | FreqzOptions
+      ) => responseExtended(b, a, worN, arg4),
+      [`${vector}, ${vector}, number | ${vector}, string | boolean, number`]: (
+        b: FrequencyVector,
+        a: FrequencyVector,
+        worN: number | FrequencyVector,
+        wholeArg: string | boolean,
+        fs: number
+      ) => responseExtended(b, a, worN, wholeArg, fs),
     }) as FreqzFunction;
     return freqz;
+
+    function parseWholeFlag(value: unknown): boolean {
+      if (value === true || value === 'whole') return true;
+      if (value === false || value === 'half' || value === undefined) return false;
+      throw new TypeError(
+        `freqz: whole must be boolean, 'whole', or 'half' (got ${JSON.stringify(value)})`
+      );
+    }
+
+    function responseExtended(
+      b: FrequencyVector,
+      a: FrequencyVector,
+      worNIn?: number | FrequencyVector,
+      arg4?: string | number | boolean | FreqzOptions,
+      fsArg?: number
+    ): FrequencyResponse {
+      let worN = worNIn;
+      let whole = false;
+      let fs = fsArg;
+      let includeNyquist = false;
+
+      if (typeof arg4 === 'object' && arg4 !== null) {
+        if (arg4.worN !== undefined) worN = arg4.worN;
+        if (arg4.whole !== undefined) whole = parseWholeFlag(arg4.whole);
+        if (arg4.fs !== undefined) fs = arg4.fs;
+        if (arg4.includeNyquist !== undefined) includeNyquist = arg4.includeNyquist;
+      } else if (typeof arg4 === 'number') {
+        fs = arg4;
+      } else if (arg4 !== undefined) {
+        whole = parseWholeFlag(arg4);
+      }
+
+      if (fs !== undefined && (typeof fs !== 'number' || !Number.isFinite(fs) || !(fs > 0))) {
+        throw new RangeError(`freqz: fs must be a positive finite number (got ${fs})`);
+      }
+
+      const bArr = vectorEntries('b', b);
+      const aArr = vectorEntries('a', a);
+      const last = whole ? 2 * Math.PI : Math.PI;
+
+      let omega: number[];
+      let wOut: number[];
+      if (worN === undefined) {
+        omega = createBins(512, last, includeNyquist);
+        wOut = fs === undefined ? omega : omega.map((v) => (v * fs) / (2 * Math.PI));
+      } else if (typeof worN === 'number') {
+        if (!Number.isInteger(worN) || worN < 0) {
+          throw new RangeError('w must be a positive number');
+        }
+        assertAllocSize('freqz', [worN, 8]);
+        omega = createBins(worN, last, includeNyquist);
+        wOut = fs === undefined ? omega : omega.map((v) => (v * fs) / (2 * Math.PI));
+      } else {
+        const rawW = vectorEntries('w', worN);
+        wOut = rawW;
+        omega = fs === undefined ? rawW : rawW.map((f) => (2 * Math.PI * f) / fs);
+      }
+
+      const { h } = _freqz(bArr, aArr, omega);
+      const hasMatrix =
+        !Array.isArray(b) ||
+        !Array.isArray(a) ||
+        (worN !== undefined && typeof worN !== 'number' && !Array.isArray(worN));
+      if (!hasMatrix) return { h, w: wOut };
+      return { h: matrix(h), w: matrix(wOut) };
+    }
 
     function response(
       b: FrequencyVector,
@@ -78,11 +179,11 @@ export const createFreqz = /* #__PURE__ */ factory(
     ): FrequencyResponse {
       let bins: number[];
       if (frequencies === undefined) {
-        bins = createBins(512);
+        bins = createBins(512, Math.PI, false);
       } else if (typeof frequencies === 'number') {
         if (frequencies < 0) throw new Error('w must be a positive number');
         assertAllocSize('freqz', [frequencies, 8]);
-        bins = createBins(frequencies);
+        bins = createBins(frequencies, Math.PI, false);
       } else {
         bins = vectorEntries('w', frequencies);
       }
@@ -100,12 +201,6 @@ export const createFreqz = /* #__PURE__ */ factory(
         : { h: matrix(h), w: matrix(w) };
     }
 
-    /**
-     * Checks that a coefficient argument has one axis, as `freqz` reads it as a vector.
-     * @param label - The name of the argument, for the error message.
-     * @param x - The argument: an Array or a matrix.
-     * @throws A `RangeError` that shows the size when the argument is not a vector.
-     */
     function assertVector(label: string, x: unknown): void {
       const size = collectionSize(x);
       if (size.length !== 1) {
@@ -113,35 +208,21 @@ export const createFreqz = /* #__PURE__ */ factory(
       }
     }
 
-    /**
-     * The entries of a coefficient matrix, after the check that it is a vector. The check reads the
-     * size of the matrix, because the entries of a matrix with a zero axis do not show it.
-     * @param label - The name of the argument, for the error message.
-     * @param x - The coefficient matrix.
-     * @returns The entries of the vector.
-     */
     function vectorEntries(label: string, x: FrequencyVector): number[] {
       assertVector(label, x);
-      return Array.isArray(x) ? x : (x.toArray() as number[]);
+      if (Array.isArray(x)) return x;
+      if (x instanceof Float64Array) return Array.from(x);
+      return x.toArray() as number[];
     }
 
-    /**
-     * Internal frequency response calculation
-     * @param b - Numerator coefficients
-     * @param a - Denominator coefficients
-     * @param w - Frequency bins (radians/sample)
-     * @returns Frequency response with h (complex) and w (frequencies)
-     */
     function _freqz(b: number[], a: number[], w: number[]): { h: Complex[]; w: number[] } {
       const num: Complex[] = [];
       const den: Complex[] = [];
 
-      // Compute numerator and denominator at each frequency
       for (let i = 0; i < w.length; i++) {
         let sumNum: Complex = mkComplex(0, 0) as Complex;
         let sumDen: Complex = mkComplex(0, 0) as Complex;
 
-        // Sum b[j] * exp(-j*w[i]*1i) for numerator
         for (let j = 0; j < b.length; j++) {
           sumNum = add(
             sumNum,
@@ -149,7 +230,6 @@ export const createFreqz = /* #__PURE__ */ factory(
           ) as Complex;
         }
 
-        // Sum a[j] * exp(-j*w[i]*1i) for denominator
         for (let j = 0; j < a.length; j++) {
           sumDen = add(
             sumDen,
@@ -161,7 +241,6 @@ export const createFreqz = /* #__PURE__ */ factory(
         den.push(sumDen);
       }
 
-      // Compute frequency response H(w) = Num(w) / Den(w)
       const h: Complex[] = [];
       for (let i = 0; i < num.length; i++) {
         h.push(divide(num[i], den[i]) as Complex);
@@ -170,15 +249,12 @@ export const createFreqz = /* #__PURE__ */ factory(
       return { h, w };
     }
 
-    /**
-     * Create frequency bins from 0 to PI
-     * @param n - Number of frequency bins
-     * @returns Array of frequencies in radians/sample
-     */
-    function createBins(n: number): number[] {
-      const bins: number[] = [];
+    function createBins(n: number, last: number, includeEndpoint: boolean): number[] {
+      if (n === 0) return [];
+      const denom = includeEndpoint && n > 1 ? n - 1 : n;
+      const bins: number[] = new Array<number>(n);
       for (let i = 0; i < n; i++) {
-        bins.push((i / n) * Math.PI);
+        bins[i] = (i / denom) * last;
       }
       return bins;
     }

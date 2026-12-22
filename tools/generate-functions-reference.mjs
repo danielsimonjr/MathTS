@@ -371,7 +371,7 @@ const DOMAIN_SUPPLEMENT = {
   'Interpolation & Curve Fitting': ['chebyshevFit', 'legendreFit', 'newtonInterp'],
   'Numerical Integration': ['simpsonF64', 'trapzF64'],
   'Relational & Comparison': ['compareUnits'],
-  'Matrix Construction & Manipulation': ['apply', 'density', 'diag', 'full', 'index'],
+  'Matrix Construction & Manipulation': ['apply', 'density', 'diag', 'full', 'index', 'order'],
   'Type Conversion': ['bigint', 'number', 'parseNumberWithConfig', 'string'],
   'Type Checking & Utilities': [
     'accuracy',

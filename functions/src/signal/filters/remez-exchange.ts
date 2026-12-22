@@ -58,14 +58,42 @@ function freqEval(
   return p / d;
 }
 
-/** Desired magnitude on the grid (`eff`): constant per band, or `∝ freq` for a differentiator. */
-function eff(freq: number, fx: number[], lband: number, jtype: number): number {
+/** Desired magnitude on the grid (`eff`): constant or linearly interpolated per band, or `propto freq` for differentiators. */
+function eff(
+  freq: number,
+  fx: number[],
+  edge: number[],
+  lband: number,
+  jtype: number,
+  edgeDesired?: readonly number[]
+): number {
+  if (edgeDesired !== undefined) {
+    const f0 = edge[2 * lband - 1];
+    const f1 = edge[2 * lband];
+    const d0 = edgeDesired[2 * (lband - 1)];
+    const d1 = edgeDesired[2 * (lband - 1) + 1];
+    const d = f1 > f0 ? d0 + ((d1 - d0) * (freq - f0)) / (f1 - f0) : d0;
+    return d;
+  }
   return jtype !== 2 ? fx[lband] : fx[lband] * freq;
 }
 
 /** Weight on the grid (`wate`). */
-function wate(freq: number, fx: number[], wtx: number[], lband: number, jtype: number): number {
+function wate(
+  freq: number,
+  fx: number[],
+  edge: number[],
+  wtx: number[],
+  lband: number,
+  jtype: number,
+  edgeDesired?: readonly number[]
+): number {
   if (jtype !== 2) return wtx[lband];
+  if (edgeDesired !== undefined) {
+    const d = eff(freq, fx, edge, lband, jtype, edgeDesired);
+    if (d >= 0.0001 && freq > 0) return wtx[lband] / freq;
+    return wtx[lband];
+  }
   if (fx[lband] >= 0.0001) return wtx[lband] / freq;
   return wtx[lband];
 }
@@ -519,29 +547,32 @@ export function remezExchange(
   weight?: readonly number[],
   type: RemezType = 'bandpass',
   maxiter = 25,
-  gridDensity = 16
+  gridDensity = 16,
+  edgeDesired?: readonly number[]
 ): number[] {
   if (!Number.isInteger(numtaps) || numtaps < 1)
-    throw new Error('remez: numtaps must be a positive integer');
+    throw new RangeError('remez: numtaps must be a positive integer');
   if (bands.length < 2 || bands.length % 2 !== 0)
-    throw new Error('remez: bands must be a non-empty list of band-edge pairs');
+    throw new RangeError('remez: bands must be a non-empty list of band-edge pairs');
   const numbands = bands.length / 2;
-  if (desired.length !== numbands)
-    throw new Error('remez: desired must have length bands.length / 2 (one value per band)');
+  if (edgeDesired === undefined && desired.length !== numbands)
+    throw new RangeError('remez: desired must have length bands.length / 2 (one value per band)');
+  if (edgeDesired !== undefined && edgeDesired.length !== bands.length)
+    throw new RangeError('remez: edgeDesired must have the same length as bands');
   const w = weight ?? new Array<number>(numbands).fill(1);
   if (w.length !== numbands)
-    throw new Error('remez: weight must have length bands.length / 2 (one value per band)');
+    throw new RangeError('remez: weight must have length bands.length / 2 (one value per band)');
   for (let i = 0; i < bands.length; i++) {
     if (!(bands[i] >= 0 && bands[i] <= 0.5))
-      throw new Error('remez: band edges must be in [0, 0.5] (fs = 1, 0.5 = Nyquist)');
+      throw new RangeError('remez: band edges must be in [0, 0.5] (fs = 1, 0.5 = Nyquist)');
     if (i > 0 && bands[i] < bands[i - 1])
-      throw new Error('remez: bands must be monotonically non-decreasing');
+      throw new RangeError('remez: bands must be monotonically non-decreasing');
   }
   const jtype = type === 'bandpass' ? 1 : type === 'differentiator' ? 2 : 3;
 
   // 1-based working arrays (index 0 unused), mirroring pre_remez.
   const edge = [0, ...bands];
-  const fx = [0, ...desired];
+  const fx = [0, ...(edgeDesired ? new Array<number>(numbands).fill(0) : desired)];
   const wtx = [0, ...w];
 
   const dimsize = Math.ceil(numtaps / 2.0 + 2);
@@ -571,15 +602,15 @@ export function remezExchange(
     const fup = edge[l + 1];
     for (;;) {
       const temp = grid[j];
-      des[j] = eff(temp, fx, lband, jtype);
-      wt[j] = wate(temp, fx, wtx, lband, jtype);
-      if (++j > wrksize) throw new Error('remez: grid too dense / too many points');
+      des[j] = eff(temp, fx, edge, lband, jtype, edgeDesired);
+      wt[j] = wate(temp, fx, edge, wtx, lband, jtype, edgeDesired);
+      if (++j > wrksize) throw new RangeError('remez: grid too dense / too many points');
       grid[j] = temp + delf;
       if (grid[j] > fup) break;
     }
     grid[j - 1] = fup;
-    des[j - 1] = eff(fup, fx, lband, jtype);
-    wt[j - 1] = wate(fup, fx, wtx, lband, jtype);
+    des[j - 1] = eff(fup, fx, edge, lband, jtype, edgeDesired);
+    wt[j - 1] = wate(fup, fx, edge, wtx, lband, jtype, edgeDesired);
     ++lband;
     l += 2;
     if (lband > numbands) break;

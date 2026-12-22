@@ -12,7 +12,10 @@
 import { boxedOfNative } from '@danielsimonjr/mathts-matrix/internal';
 import { isMatrix } from '../shared/is.js';
 import { assertAllocSize } from '../shared/limits.js';
+import { shapeSize } from '../shared/validation.js';
 import { fftExactFloat64 } from './transforms/fft-core-f64.js';
+
+export { shapeSize };
 
 /** Normalization mode shared by all Fourier, cosine, sine, and Hartley transforms. */
 export type FftNorm = 'backward' | 'ortho' | 'forward';
@@ -214,13 +217,6 @@ export function inferShape(fn: string, arr: unknown[]): number[] {
 
   checkLevel(arr, 0);
   return shape;
-}
-
-/** Total element count of a shape. */
-export function shapeSize(shape: readonly number[]): number {
-  let total = 1;
-  for (let i = 0; i < shape.length; i++) total *= shape[i];
-  return total;
 }
 
 /** Read a scalar leaf as `{ re, im }` (accepts number or `{ re, im }` complex object). */

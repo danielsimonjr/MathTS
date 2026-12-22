@@ -249,19 +249,23 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
   graphDistance: 'takes an adjacency matrix',
   identityMutation: 'genetic operator; takes a genome',
   integerNthRoot: 'takes a bigint',
+  length: 'Wolfram Length of an atomic scalar is 0 regardless of numeric value',
   onesLike: 'reads prototype shape only (NumPy ones_like); a 0-D scalar prototype yields 1',
   polygonArea: 'takes a vertex array',
   polygonPerimeter: 'takes a vertex array',
   replacer: 'JSON replacer; takes a key and a value',
   reviver: 'JSON reviver; takes a key and a value',
+  sow: 'returns its first value argument unchanged regardless of the second tag argument',
   trapzF64: 'takes a Float64Array',
   zerosLike: 'reads prototype shape only (NumPy zeros_like); a 0-D scalar prototype yields 0',
 };
 
 /** Plain scalar exports that refuse a NaN argument, with the error classes each may throw. */
 const PLAIN_THROWS_ON_NAN: Record<string, string[]> = {
+  circshift: ['RangeError'],
   clebschGordan: ['RangeError'],
   integerSqrt: ['RangeError'],
+  shiftdim: ['RangeError'],
   truncatedNormalMean: ['RangeError'],
   wigner3j: ['RangeError'],
   wigner6j: ['RangeError'],

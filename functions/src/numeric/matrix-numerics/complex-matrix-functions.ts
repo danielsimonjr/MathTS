@@ -66,8 +66,14 @@ export interface ComplexMatrix {
   im: number[][];
 }
 
-/** A scalar analytic function to be applied to a matrix's spectrum. */
+/** A scalar analytic function taking and returning `{ re, im }`. */
 export type ScalarComplexFunction = (z: ComplexValue) => ComplexValue;
+
+/** A real-valued scalar callback (such as `Math.exp`) accepted by {@link funm}. */
+export type ScalarRealFunction = (x: number) => number;
+
+/** Internal callback union accepted by `adaptScalarFunction`. */
+type AnyScalarFunction = ScalarComplexFunction | ScalarRealFunction;
 
 // ---------------------------------------------------------------------------
 // Complex scalar / matrix arithmetic helpers
@@ -328,7 +334,7 @@ function cIsFinite(M: ComplexMatrix): boolean {
  * result, the callback is retried with the plain number `z.re`; numeric results
  * are lifted to `{ re: value, im: 0 }`.
  */
-function adaptScalarFunction(name: string, fn: ScalarComplexFunction): ScalarComplexFunction {
+function adaptScalarFunction(name: string, fn: AnyScalarFunction): ScalarComplexFunction {
   const lift = (r: unknown): ComplexValue | undefined => {
     if (typeof r === 'number') return { re: r, im: 0 };
     if (
@@ -392,7 +398,7 @@ function adaptScalarFunction(name: string, fn: ScalarComplexFunction): ScalarCom
  *
  * @param AInput - Square real matrix, as a plain 2-D array.
  * @param f - Scalar function to apply to the spectrum, e.g. `cos`, `sin`,
- *   `sqrt`, `exp`, `log`, extended to complex arguments.
+ *   `sqrt`, `exp`, `log`, extended to complex arguments or plain real callbacks like `Math.exp`.
  * @param fDerivs - Optional analytic derivatives of `f`: `fDerivs[k]` is
  *   `f^(k+1)`. Needed only for defective matrices; when omitted, derivatives
  *   are computed by finite differences (~1e-6 accuracy). Additive and
@@ -403,6 +409,21 @@ export function funm(
   AInput: NativeMatrixInput<number[][]>,
   f: ScalarComplexFunction,
   fDerivs?: ScalarComplexFunction[]
+): ComplexMatrix;
+export function funm(
+  AInput: NativeMatrixInput<number[][]>,
+  f: ScalarRealFunction,
+  fDerivs?: ScalarRealFunction[]
+): ComplexMatrix;
+export function funm(
+  AInput: NativeMatrixInput<number[][]>,
+  f: AnyScalarFunction,
+  fDerivs?: AnyScalarFunction[]
+): ComplexMatrix;
+export function funm(
+  AInput: NativeMatrixInput<number[][]>,
+  f: AnyScalarFunction,
+  fDerivs?: AnyScalarFunction[]
 ): ComplexMatrix {
   const A: number[][] = nativeMatrixRows(AInput);
   const n = A.length;
@@ -411,13 +432,13 @@ export function funm(
     if (row.length !== n)
       throw notSquareError(`funm: matrix must be square (got ${n}x${row.length})`);
   }
-  f = adaptScalarFunction('funm', f);
-  if (fDerivs) fDerivs = fDerivs.map((d) => adaptScalarFunction('funm', d));
+  const fAdapted = adaptScalarFunction('funm', f);
+  const derivsAdapted = fDerivs?.map((d) => adaptScalarFunction('funm', d));
 
   if (isDiagonal(A, n)) {
     const out = cZeros(n);
     for (let i = 0; i < n; i++) {
-      const fi = f({ re: A[i][i], im: 0 });
+      const fi = fAdapted({ re: A[i][i], im: 0 });
       out.re[i][i] = fi.re;
       out.im[i][i] = fi.im;
     }
@@ -449,7 +470,7 @@ export function funm(
         first = false;
         denom = cMul(denom, cSub(lambdaI, values[j]));
       }
-      cAccumulate(F, f(lambdaI), cMatScalarDiv(numerator, denom));
+      cAccumulate(F, fAdapted(lambdaI), cMatScalarDiv(numerator, denom));
     }
     return F;
   }
@@ -465,7 +486,7 @@ export function funm(
   const nodes: ComplexValue[] = [];
   const clusterIdx: number[] = [];
   const taylor: ComplexValue[][] = clusters.map((c) =>
-    taylorCoeffs(f, fDerivs, c.value, c.count - 1)
+    taylorCoeffs(fAdapted, derivsAdapted, c.value, c.count - 1)
   );
   clusters.forEach((c, ci) => {
     for (let r = 0; r < c.count; r++) {
