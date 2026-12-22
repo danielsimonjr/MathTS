@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1469** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1504** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1469 exports).
+> `@danielsimonjr/mathts-functions` (1504 exports).
 
 ### Functions by category
 
@@ -4544,7 +4544,8 @@ await terminatePool();
 `sparse` (factories)
 `string` (factories)
 
-**Type Checking & Utilities** (24):
+**Type Checking & Utilities** (25):
+`accuracy` (typed)
 `bin` (typed)
 `chain` (support)
 `clone` (factories)
@@ -4627,15 +4628,18 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (187):
+**Other exports (uncategorized)** (211):
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
 `asarrayChkfinite` (typed)
 `ascontiguousarray` (typed)
 `block` (typed)
+`centeredInterval` (numeric)
+`chop` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`computeUncertainty` (cas)
 `copy` (typed)
 `copyArray` (typed)
 `createAbs` (factories)
@@ -4678,6 +4682,7 @@ await terminatePool();
 `createLog2` (factories)
 `createMax` (factories)
 `createMean` (factories)
+`createMesh` (numeric)
 `createMin` (factories)
 `createMod` (factories)
 `createNorm` (factories)
@@ -4690,6 +4695,7 @@ await terminatePool();
 `createSinh` (factories)
 `createSmaller` (factories)
 `createSmallerEq` (factories)
+`createSpace` (numeric)
 `createSqrt` (factories)
 `createSquare` (factories)
 `createStd` (factories)
@@ -4702,9 +4708,11 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cyl2xyz` (typed)
 `den` (typed)
 `diagflat` (typed)
 `diagMatrix` (typed)
+`digits` (typed)
 `eigSym3` (geometry)
 `empty` (typed)
 `emptyLike` (typed)
@@ -4720,6 +4728,10 @@ await terminatePool();
 `geomspace` (typed)
 `importFactory` (support)
 `indices` (typed)
+`inexactNumberQ` (typed)
+`intervalIntersection` (numeric)
+`intervalMemberQ` (numeric)
+`intervalUnion` (numeric)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -4728,6 +4740,7 @@ await terminatePool();
 `isBigNumber` (support)
 `isBlockNode` (support)
 `isBoolean` (support)
+`isCenteredInterval` (numeric)
 `isChain` (support)
 `isCollection` (support)
 `isComplex` (support)
@@ -4742,6 +4755,7 @@ await terminatePool();
 `isHelp` (support)
 `isIndex` (support)
 `isIndexNode` (support)
+`isInterval` (numeric)
 `isMap` (support)
 `isMatrix` (support)
 `isNode` (support)
@@ -4787,17 +4801,25 @@ await terminatePool();
 `ndgrid` (typed)
 `NoClosedFormError` (cas)
 `num` (typed)
+`numeratorDenominator` (typed)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`pol2xy` (typed)
+`precision` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`realExponent` (typed)
+`realValuedNumberQ` (typed)
 `repelem` (typed)
 `repmat` (typed)
 `rotateTensor` (geometry)
+`setAccuracy` (typed)
+`setPrecision` (typed)
 `solveBoxLcp` (numeric)
+`sph2xyz` (typed)
 `tri` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -4814,9 +4836,12 @@ await terminatePool();
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`xy2pol` (typed)
+`xyz2cyl` (typed)
+`xyz2sph` (typed)
 `zerosLike` (typed)
 
-### Constants & values (73)
+### Constants & values (82)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -4858,9 +4883,18 @@ await terminatePool();
 `josephson`
 `klitzing`
 `loschmidt`
+`machineEpsilon`
+`machinePrecision`
 `magneticConstant`
 `magneticFluxQuantum`
 `MASS_PROPERTY_SHAPES`
+`maxExtraPrecision`
+`maxMachineNumber`
+`maxNumber`
+`maxPrecision`
+`minMachineNumber`
+`minNumber`
+`minPrecision`
 `molarMass`
 `molarMassC12`
 `molarPlanckConstant`
@@ -4892,9 +4926,10 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (16)
+### Classes & types (17)
 
 `ArgumentsError`
+`CenteredInterval`
 `Chain`
 `FibonacciHeap`
 `Halton`

@@ -27,7 +27,7 @@ const SKIP_REGEN = process.argv.includes('--no-regen');
 
 // Same generator `docs:deps` runs (`bun tools/….ts`). Do not use `npx tsx`:
 // this repo has no `tsx` dependency (Bun executes TypeScript), and `npx`
-// walks npm overrides (`js-yaml`) and dies with EOVERRIDE.
+// walks root `overrides` and dies with EOVERRIDE.
 const REGEN_COMMAND = 'bun tools/create-dependency-graph/create-dependency-graph.ts --root=.';
 
 function regenerateDuplicateSymbols() {

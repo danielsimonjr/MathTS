@@ -156,12 +156,23 @@ function nodeStructureOk(grammar: ScalarGrammar, node: ScalarNode): boolean {
 /**
  * Whether `node` satisfies the grammar's structural rules (operators, symbols,
  * size/depth budgets, argument limits, nesting). Does not invoke `admit`.
+ *
+ * When `effectiveMaxSize` is supplied, the size check enforces
+ * `scalarSize(node) <= Math.min(grammar.maxSize, effectiveMaxSize)` so callers
+ * can gradually ramp the effective size limit during warm-up without exceeding
+ * `grammar.maxSize`.
  */
-export function scalarGrammarAccepts(grammar: ScalarGrammar, node: ScalarNode): boolean {
+export function scalarGrammarAccepts(
+  grammar: ScalarGrammar,
+  node: ScalarNode,
+  effectiveMaxSize?: number
+): boolean {
   if (!nodeStructureOk(grammar, node)) {
     return false;
   }
-  if (!(scalarSize(node) <= grammar.maxSize)) {
+  const maxSize =
+    effectiveMaxSize === undefined ? grammar.maxSize : Math.min(grammar.maxSize, effectiveMaxSize);
+  if (!(scalarSize(node) <= maxSize)) {
     return false;
   }
   const maxDepth = grammar.maxDepth;

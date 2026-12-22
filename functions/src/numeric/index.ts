@@ -97,7 +97,18 @@ export type { BoxLcpOptions, BoxLcpResult } from './optimizers/box-lcp.js';
 export { rootsLegendre } from './quadrature/gauss-nodes.js';
 export type { RootsLegendreResult } from './quadrature/gauss-nodes.js';
 
-export { interval, Interval } from './elementwise-and-fitting/interval.js';
+export {
+  interval,
+  Interval,
+  isInterval,
+  centeredInterval,
+  CenteredInterval,
+  isCenteredInterval,
+  intervalUnion,
+  intervalIntersection,
+  intervalMemberQ,
+} from './elementwise-and-fitting/interval.js';
+export type { IntervalLike, IntervalInput } from './elementwise-and-fitting/interval.js';
 
 export { differentialEvolution, simulatedAnnealing } from './optimizers/global-optimizers.js';
 export type {
@@ -160,3 +171,18 @@ export {
 export { orth } from './linalg-svd-extra.js';
 
 export type { OrthOptions } from './linalg-svd-extra.js';
+
+export { createMesh, createSpace } from './elementwise-and-fitting/mesh-space.js';
+export type {
+  ParametricTriple,
+  MeshCallbackReturn,
+  MeshFunction,
+  MeshFunctionTuple,
+  SpaceCurveFunction,
+  SpaceCurveFunctionTuple,
+  CoordinateMap3D,
+  CreateMeshOptions,
+  CreateSpaceOptions,
+  MeshResult,
+  SpaceResult,
+} from './elementwise-and-fitting/mesh-space.js';
