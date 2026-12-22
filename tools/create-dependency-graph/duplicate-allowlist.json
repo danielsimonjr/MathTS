@@ -877,6 +877,14 @@
       "names": ["digits"],
       "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
+    },
+    {
+      "names": ["single"],
+      "filesGlob": [
+        "tensor/src/dtype.ts",
+        "statistics/src/spatial-clustering/hierarchical-linkage.ts"
+      ],
+      "reason": "#1689: Unrelated homonyms in distinct packages — tensor/src/dtype.ts exports the MATLAB float32 dtype constructor alias on @danielsimonjr/mathts-tensor, whereas statistics/src/spatial-clustering/hierarchical-linkage.ts exports the SciPy scipy.cluster.hierarchy.single agglomerative single-linkage clustering function on @danielsimonjr/mathts-statistics and @danielsimonjr/mathts-functions."
     }
   ]
 }

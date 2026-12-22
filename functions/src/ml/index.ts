@@ -27,4 +27,9 @@ export type { GlmFamily, GlmLink, GlmOptions, GlmResult } from './glm.js';
 
 export { kmeans, spectralClustering } from './clustering-extra.js';
 
-export type { KMeansResult } from './clustering-extra.js';
+export type {
+  KMeansDistance,
+  KMeansInit,
+  KMeansOptions,
+  KMeansResult,
+} from './clustering-extra.js';

@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1673** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -887,23 +887,23 @@ Factory `mad([1, 2, 3, 4, 5])` is **1** (median absolute deviation). `parallelSt
 
 ### Regression & clustering
 
-| Function                                      | Description                                                                                                                                                                                                                                                                      |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `linearRegression(x, y)`                      | Simple OLS fit; returns `{ slope, intercept, rValue, rSquared, pValue, stdErr }` (mirrors `scipy.stats.linregress`; needs ≥ 3 points)                                                                                                                                            |
-| `ols(X, y[, opts])`                           | Multiple linear regression on a design matrix (`opts.intercept` default true, prepends a column of ones); returns `{ coefficients, stderr, tValues, pValues, r2, adjR2, fStat, residuals }` — the general case `linearRegression` doesn't cover                                  |
-| `ridge(X, y, alpha[, opts])`                  | L2-penalized (ridge) regression; closed form `β = (XᵀX + αI)⁻¹Xᵀy` on centered data; returns `{ coefficients, intercept }`; intercept never penalized                                                                                                                            |
-| `lasso(X, y, alpha[, opts])`                  | L1-penalized (lasso) regression via coordinate descent with soft-thresholding on standardized columns; drives coefficients to exactly 0 for large `alpha`; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                     |
-| `elasticNet(X, y, alpha, l1Ratio[, opts])`    | Combined L1+L2 (elastic net) regression via coordinate descent; `l1Ratio` mixes the lasso (`1`) and ridge (`0`) penalties; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                                                     |
-| `kmeans(data, k[, opts])`                     | Lloyd's k-means on row-vectors, deterministic maximin seeding; returns `{ labels, centroids, inertia, iterations, converged }` (`opts.maxIter` default 100)                                                                                                                      |
-| `spectralClustering(adjacency, k[, opts])`    | Normalized-Laplacian spectral clustering of a weighted graph; returns a label per node                                                                                                                                                                                           |
-| `logisticRegression(X, y[, opts])`            | Binary logistic regression (`y ∈ {0,1}`) fit by IRLS/Newton on the Bernoulli log-likelihood; `opts.intercept` default true; returns `{ coefficients, intercept, predict, predictProba }` — the library's first classifier/GLM                                                    |
-| `glm(X, y, opts)`                             | Generalized linear model via IRLS/Fisher scoring; `opts.family` `'poisson'` (log link) or `'gamma'` (log or inverse link), `opts.intercept` default true (matches `ols`); returns `{ coefficients, fittedValues, deviance, iterations, predict }`; matches `statsmodels.GLM.fit` |
-| `dbscan(points, eps, minPts)`                 | Density-based clustering (DBSCAN); brute-force Euclidean ε-neighborhoods; 0-based cluster ids, noise labeled `-1`                                                                                                                                                                |
-| `knnClassify(train, labels, query, k)`        | k-nearest-neighbour classifier; majority vote of the `k` closest training points (Euclidean), ties broken by the single nearest point's label                                                                                                                                    |
-| `knnRegress(train, targets, query, k)`        | k-nearest-neighbour regressor; mean of the `k` closest training targets (Euclidean)                                                                                                                                                                                              |
-| `mvnPdf(x, mean, cov)`                        | Multivariate-normal density; handles the 1-D scalar case and the general k×k covariance case (thin wrapper over `multivariateNormal`); matches `scipy.stats.multivariate_normal.pdf`                                                                                             |
-| `mvnSample(mean, cov, n[, opts])`             | Draw `n` samples from a multivariate normal via Cholesky (`x = mean + L·z`); `opts.seed` for reproducible draws; returns an `n`-length array of length-k row vectors                                                                                                             |
-| `tTestPower(effectSize, nobs, alpha[, opts])` | Power of a two-sample t-test (equal group sizes) via the noncentral-t CDF; `opts.solveFor: 'nobs'` solves for the per-group sample size; the second argument is then the target power; matches `statsmodels.stats.power.tt_ind_solve_power`                                      |
+| Function                                      | Description                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `linearRegression(x, y)`                      | Simple OLS fit; returns `{ slope, intercept, rValue, rSquared, pValue, stdErr }` (mirrors `scipy.stats.linregress`; needs ≥ 3 points)                                                                                                                                                                                                                                                |
+| `ols(X, y[, opts])`                           | Multiple linear regression on a design matrix (`opts.intercept` default true, prepends a column of ones); returns `{ coefficients, stderr, tValues, pValues, r2, adjR2, fStat, residuals }` — the general case `linearRegression` doesn't cover                                                                                                                                      |
+| `ridge(X, y, alpha[, opts])`                  | L2-penalized (ridge) regression; closed form `β = (XᵀX + αI)⁻¹Xᵀy` on centered data; returns `{ coefficients, intercept }`; intercept never penalized                                                                                                                                                                                                                                |
+| `lasso(X, y, alpha[, opts])`                  | L1-penalized (lasso) regression via coordinate descent with soft-thresholding on standardized columns; drives coefficients to exactly 0 for large `alpha`; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                                                                                                                         |
+| `elasticNet(X, y, alpha, l1Ratio[, opts])`    | Combined L1+L2 (elastic net) regression via coordinate descent; `l1Ratio` mixes the lasso (`1`) and ridge (`0`) penalties; returns `{ coefficients, intercept }` (`opts.maxIter`/`opts.tol`)                                                                                                                                                                                         |
+| `kmeans(data, k[, opts])`                     | Lloyd's k-means on row-vectors; defaults to deterministic maximin seeding (`opts.init`: `'maximin'`, `'k-means++'`, `'random'`, or matrix), `opts.seed`, `opts.replicates`, `opts.thresh`, `opts.distance` (`'sqeuclidean'`, `'cityblock'`, `'cosine'`, `'correlation'`, `'hamming'`), `opts.maxIter` (default 100); returns `{ labels, centroids, inertia, iterations, converged }` |
+| `spectralClustering(adjacency, k[, opts])`    | Normalized-Laplacian spectral clustering of a weighted graph; returns a label per node                                                                                                                                                                                                                                                                                               |
+| `logisticRegression(X, y[, opts])`            | Binary logistic regression (`y ∈ {0,1}`) fit by IRLS/Newton on the Bernoulli log-likelihood; `opts.intercept` default true; returns `{ coefficients, intercept, predict, predictProba }` — the library's first classifier/GLM                                                                                                                                                        |
+| `glm(X, y, opts)`                             | Generalized linear model via IRLS/Fisher scoring; `opts.family` `'poisson'` (log link) or `'gamma'` (log or inverse link), `opts.intercept` default true (matches `ols`); returns `{ coefficients, fittedValues, deviance, iterations, predict }`; matches `statsmodels.GLM.fit`                                                                                                     |
+| `dbscan(points, eps, minPts)`                 | Density-based clustering (DBSCAN); brute-force Euclidean ε-neighborhoods; 0-based cluster ids, noise labeled `-1`                                                                                                                                                                                                                                                                    |
+| `knnClassify(train, labels, query, k)`        | k-nearest-neighbour classifier; majority vote of the `k` closest training points (Euclidean), ties broken by the single nearest point's label                                                                                                                                                                                                                                        |
+| `knnRegress(train, targets, query, k)`        | k-nearest-neighbour regressor; mean of the `k` closest training targets (Euclidean)                                                                                                                                                                                                                                                                                                  |
+| `mvnPdf(x, mean, cov)`                        | Multivariate-normal density; handles the 1-D scalar case and the general k×k covariance case (thin wrapper over `multivariateNormal`); matches `scipy.stats.multivariate_normal.pdf`                                                                                                                                                                                                 |
+| `mvnSample(mean, cov, n[, opts])`             | Draw `n` samples from a multivariate normal via Cholesky (`x = mean + L·z`); `opts.seed` for reproducible draws; returns an `n`-length array of length-k row vectors                                                                                                                                                                                                                 |
+| `tTestPower(effectSize, nobs, alpha[, opts])` | Power of a two-sample t-test (equal group sizes) via the noncentral-t CDF; `opts.solveFor: 'nobs'` solves for the per-group sample size; the second argument is then the target power; matches `statsmodels.stats.power.tt_ind_solve_power`                                                                                                                                          |
 
 ### Weighted statistics
 
@@ -952,6 +952,54 @@ Weights must be non-negative and not all zero; a length mismatch or negative wei
 | Function                                                                     | Description                                                                                                                                                                                                                                               | Types                | Accel |
 | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ----- |
 | `gaussianProcessRegression(X, y[, options])` `gpRegression(X, y[, options])` | Gaussian-process regressor (alias pair). Options: `kernel` (`'rbf'` default, `'matern32'`, `'matern52'`), `lengthScale` (1), `signalVariance` (1), `noise` (1e-10). Returns `{ predict(Xstar) → { mean, variance, std }, logMarginalLikelihood, kernel }` | number[][], number[] | —     |
+
+### Spatial distances, hierarchical clustering & vector quantization
+
+Spatial distance metrics, agglomerative hierarchical clustering, vector quantization, medoid/Gaussian-mixture clustering, and nearest-neighbor searchers matching `scipy.spatial.distance`, `scipy.cluster.hierarchy`, `scipy.cluster.vq` (SciPy 1.18.1), and MATLAB Statistics & Machine Learning Toolbox (`#1689`). Exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions`.
+
+| Function / Class                                                                                                                  | Description                                                                                                                                                               | Accel |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| `pdist(X[, metric, opts])`                                                                                                        | Pairwise distances between rows of `X` in row-major condensed upper-triangular form (`length = n(n-1)/2`); supports 20+ built-in metrics and custom callbacks             | —     |
+| `cdist(XA, XB[, metric, opts])`                                                                                                   | Cross-distance matrix (`mA × mB`) between every row of `XA` and `XB` under any supported metric or custom callback                                                        | —     |
+| `squareform(X[, force, checks])`                                                                                                  | Converts between a 1-D condensed distance vector and a 2-D symmetric square distance matrix                                                                               | —     |
+| `sqeuclidean(u, v[, w])`                                                                                                          | Squared Euclidean distance with optional non-negative weights                                                                                                             | —     |
+| `cosine(u, v[, w])`                                                                                                               | Cosine dissimilarity `1 - (u·v)/(‖u‖‖v‖)` clipped to `[0, 2]`                                                                                                             | —     |
+| `correlation(u, v[, w, centered])`                                                                                                | Pearson correlation distance (optionally weighted or uncentered)                                                                                                          | —     |
+| `hamming(u, v[, w])`                                                                                                              | Proportion of disagreeing coordinates between numeric or boolean vectors                                                                                                  | —     |
+| `jaccard(u, v[, w])`                                                                                                              | Jaccard-Needham boolean dissimilarity (`0` for all-zero vectors)                                                                                                          | —     |
+| `braycurtis(u, v[, w])`                                                                                                           | Bray-Curtis dissimilarity `Σ                                                                                                                                              | u-v   | / Σ | u+v | `   | —   |
+| `canberra(u, v[, w])`                                                                                                             | Canberra distance `Σ                                                                                                                                                      | u-v   | / ( | u   | +   | v   | )` (`0/0` terms ignored) | —   |
+| `dice(u, v[, w])`                                                                                                                 | Dice dissimilarity `(c_TF + c_FT) / (2c_TT + c_TF + c_FT)`                                                                                                                | —     |
+| `rogerstanimoto(u, v[, w])`                                                                                                       | Rogers-Tanimoto boolean dissimilarity                                                                                                                                     | —     |
+| `russellrao(u, v[, w])`                                                                                                           | Russell-Rao boolean dissimilarity `(n - c_TT) / n`                                                                                                                        | —     |
+| `seuclidean(u, v, V)`                                                                                                             | Standardized Euclidean distance scaled by variance vector `V`                                                                                                             | —     |
+| `sokalsneath(u, v[, w])`                                                                                                          | Sokal-Sneath boolean dissimilarity                                                                                                                                        | —     |
+| `yule(u, v[, w])`                                                                                                                 | Yule boolean dissimilarity `2 c_TF c_FT / (c_TT c_FF + c_TF c_FT)`                                                                                                        | —     |
+| `directedHausdorff(u, v[, seed])`                                                                                                 | Exact N-dimensional directed Hausdorff distance (Taha & Hanbury); returns `{ distance, index1, index2 }`                                                                  | —     |
+| `isValidDm(D[, tol, throwOnInvalid, name])`                                                                                       | Validates symmetric square distance matrix with zero diagonal                                                                                                             | —     |
+| `isValidY(y[, throwOnInvalid, name])`                                                                                             | Validates 1-D condensed distance vector length `n(n-1)/2`                                                                                                                 | —     |
+| `numObsDm(D)` · `numObsY(y)`                                                                                                      | Returns original observation count `n` from square or condensed distance matrix                                                                                           | —     |
+| `linkage(y[, method, metric, opts])`                                                                                              | Agglomerative hierarchical clustering (single, complete, average, weighted, centroid, median, ward, optional `optimalOrdering`); returns `(n-1) × 4` matrix `Z`           | —     |
+| `single(y)` · `complete(y)` · `average(y)` · `weighted(y)` · `centroidLinkage(y)` · `medianLinkage(y)` · `ward(y)`                | Shorthand hierarchical linkage constructors for each Lance-Williams criterion                                                                                             | —     |
+| `fcluster(Z, t[, criterionOrOpts])`                                                                                               | Forms 1-based flat clusters from `Z` (`'inconsistent'`, `'distance'`, `'maxclust'`, `'monocrit'`, `'maxclust_monocrit'`)                                                  | —     |
+| `fclusterdata(X, t[, opts])` · `clusterdata(X, cutoffOrOpts)`                                                                     | End-to-end hierarchical clustering from observation matrix `X` (SciPy and MATLAB conventions)                                                                             | —     |
+| `cophenet(Z[, Y])`                                                                                                                | Condensed cophenetic distances, plus cophenetic correlation `{ c, d }` when `Y` is given                                                                                  | —     |
+| `inconsistent(Z[, d])`                                                                                                            | Inconsistency statistics `[mean, std, count, coeff]` for every non-singleton link up to depth `d`                                                                         | —     |
+| `maxdists(Z)` · `maxinconsts(Z, R)` · `maxRstat(Z, R, i)`                                                                         | Subtree maxima of merge distances, inconsistency coefficients, or any column `i` of `R`                                                                                   | —     |
+| `ClusterNode` · `toTree(Z[, rd])`                                                                                                 | Binary cluster tree representation (id, left, right, dist, count, preOrder)                                                                                               | —     |
+| `DisjointSet`                                                                                                                     | Union-find disjoint-set structure (add, merge, connected, subset, subsetSize, subsets, nSubsets)                                                                          | —     |
+| `leavesList(Z)` · `leaders(Z, T)` · `cutTree(Z[, opts])`                                                                          | Dendrogram leaf order, flat-cluster root leaders `{ L, M }`, and multi-level 0-based tree cuts                                                                            | —     |
+| `dendrogram(Z[, opts])`                                                                                                           | Data-only dendrogram layout (`icoord`, `dcoord`, `ivl`, `leaves`, `colorList`, `leavesColorList`) with `'lastp'`/`'level'` truncation and sorting                         | —     |
+| `optimalLeafOrdering(Z, y[, metric, opts])`                                                                                       | Bar-Joseph et al. DP optimal leaf ordering minimizing adjacent leaf distance sum                                                                                          | —     |
+| `fromMlabLinkage(Z)` · `toMlabLinkage(Z)`                                                                                         | Converts between MATLAB 1-based 3-column and SciPy 0-based 4-column linkage matrices                                                                                      | —     |
+| `isValidLinkage(Z)` · `isValidIm(R)` · `isMonotonic(Z)` · `numObsLinkage(Z)` · `correspond(Z, Y)` · `isClusterIsomorphic(T1, T2)` | Linkage/inconsistency matrix validators, monotonicity, correspondence, and flat-partition isomorphism                                                                     | —     |
+| `whiten(obs[, checkFinite])`                                                                                                      | Divides each feature column by its population standard deviation (`ddof = 0`), leaving zero-variance columns unchanged                                                    | —     |
+| `vq(obs, codeBook[, checkFinite])` · `pyVq(obs, codeBook[, checkFinite])`                                                         | Vector quantization assigning each 1-D or 2-D observation to its nearest Euclidean centroid `{ code, dist }`                                                              | —     |
+| `kmeans2(data, kOrCentroids[, opts])`                                                                                             | SciPy `kmeans2` supporting `minit` (`'random'`, `'points'`, `'++'`, `'matrix'`) and `missing` (`'warn'`, `'raise'`, `'ignore'`)                                           | —     |
+| `kmedoids(X, k[, opts])`                                                                                                          | Medoid clustering via PAM (`'pam'`), alternating (`'small'`), or CLARA subsampling (`'large'`) under any metric                                                           | —     |
+| `fitgmdist(X, k[, opts])`                                                                                                         | EM Gaussian Mixture Model fitting (`'full'`/`'diagonal'`, `sharedCovariance`, `regularizationValue`, `replicates`, AIC/BIC, `pdf`, `posterior`, `mahalanobis`, `cluster`) | —     |
+| `ExhaustiveSearcher`                                                                                                              | Exact nearest-neighbor (`knnsearch` with `includeTies`) and radius (`rangesearch`) searcher for any spatial metric                                                        | —     |
+| `HnswSearcher` · `hnswSearcher(X[, opts])`                                                                                        | Hierarchical Navigable Small World (HNSW) approximate `knnsearch` / `rangesearch` graph index                                                                             | —     |
 
 ### Details
 
@@ -3392,7 +3440,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1673 exports).
 
 ### Functions by category
 
@@ -3690,29 +3738,48 @@ await terminatePool();
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (114):
+**Statistics** (172):
 `acf` (statistics)
 `adfuller` (statistics)
+`average` (statistics)
 `bootstrapCI` (typed)
+`braycurtis` (statistics)
+`canberra` (statistics)
+`cdist` (statistics)
+`centroidLinkage` (statistics)
+`clusterdata` (statistics)
 `cohensD` (statistics)
+`complete` (statistics)
+`cophenet` (statistics)
 `corr` (factories)
 `corrcoef` (statistics)
+`correlation` (statistics)
+`correspond` (statistics)
+`cosine` (statistics)
 `cov` (statistics)
 `cummax` (typed)
 `cummin` (typed)
 `cumprod` (typed)
 `cumsum` (factories)
 `cumtrapz` (typed)
+`cutTree` (statistics)
 `dbscan` (ml)
+`dendrogram` (statistics)
 `describe` (statistics)
 `detrend` (statistics)
+`dice` (statistics)
+`directedHausdorff` (statistics)
 `durbinWatson` (statistics)
 `ecdf` (statistics)
 `elasticNet` (ml)
 `energyDistance` (statistics)
 `etaSquared` (statistics)
 `ewma` (statistics)
+`fcluster` (statistics)
+`fclusterdata` (statistics)
 `fitDistribution` (statistics)
+`fitgmdist` (statistics)
+`fromMlabLinkage` (statistics)
 `gaussianProcessRegression` (statistics)
 `glassDelta` (statistics)
 `glm` (ml)
@@ -3720,19 +3787,34 @@ await terminatePool();
 `gpRegression` (statistics)
 `gstd` (statistics)
 `gzscore` (statistics)
+`hamming` (statistics)
 `hedgesG` (statistics)
 `histogram` (statistics)
 `hmean` (statistics)
+`hnswSearcher` (statistics)
+`inconsistent` (statistics)
 `iqr` (statistics)
+`isClusterIsomorphic` (statistics)
+`isMonotonic` (statistics)
+`isValidDm` (statistics)
+`isValidIm` (statistics)
+`isValidLinkage` (statistics)
+`isValidY` (statistics)
+`jaccard` (statistics)
 `jackknife` (statistics)
 `kendalltau` (statistics)
 `kendallTau` (statistics)
 `kmeans` (ml)
+`kmeans2` (statistics)
+`kmedoids` (statistics)
 `knnClassify` (ml)
 `knnRegress` (ml)
 `kurtosis` (statistics)
 `lasso` (ml)
+`leaders` (statistics)
+`leavesList` (statistics)
 `linearRegression` (statistics)
+`linkage` (statistics)
 `linregress` (statistics)
 `ljungBox` (statistics)
 `logisticRegression` (ml)
@@ -3740,10 +3822,14 @@ await terminatePool();
 `mad` (factories)
 `mahalanobis` (typed)
 `max` (typed)
+`maxdists` (statistics)
+`maxinconsts` (statistics)
+`maxRstat` (statistics)
 `maxSelect` (typed)
 `mean` (typed)
 `meanCI` (typed)
 `median` (factories)
+`medianLinkage` (statistics)
 `medianSelect` (typed)
 `min` (typed)
 `minSelect` (typed)
@@ -3753,7 +3839,11 @@ await terminatePool();
 `mutualInformation` (statistics)
 `mvnPdf` (statistics)
 `mvnSample` (statistics)
+`numObsDm` (statistics)
+`numObsLinkage` (statistics)
+`numObsY` (statistics)
 `ols` (ml)
+`optimalLeafOrdering` (statistics)
 `pacf` (statistics)
 `parallelStatCorr` (typed)
 `parallelStatCumsum` (typed)
@@ -3775,35 +3865,51 @@ await terminatePool();
 `parallelStatSum` (typed)
 `parallelStatVariance` (typed)
 `partialCorrelation` (statistics)
+`pdist` (statistics)
 `pearsonr` (statistics)
 `pmean` (statistics)
 `prod` (factories)
 `proportionCI` (typed)
 `ptp` (statistics)
+`pyVq` (statistics)
 `quantileSeq` (factories)
 `quickSelect` (typed)
 `rankBiserial` (statistics)
 `rankdata` (statistics)
 `ridge` (ml)
+`rogerstanimoto` (statistics)
+`russellrao` (statistics)
 `sem` (statistics)
+`seuclidean` (statistics)
 `siegelSlopes` (statistics)
+`single` (statistics)
 `skewness` (statistics)
 `softmax` (typed)
+`sokalsneath` (statistics)
 `spearman` (statistics)
 `spearmanr` (statistics)
 `spectralClustering` (ml)
+`sqeuclidean` (statistics)
+`squareform` (statistics)
 `std` (typed)
 `sum` (typed)
 `theilSen` (statistics)
+`toMlabLinkage` (statistics)
+`toTree` (statistics)
 `trimmedMean` (statistics)
 `tTestPower` (statistics)
 `variance` (typed)
 `variation` (statistics)
+`vq` (statistics)
+`ward` (statistics)
 `wassersteinDistance` (statistics)
+`weighted` (statistics)
 `weightedMean` (statistics)
 `weightedMedian` (statistics)
 `weightedQuantile` (statistics)
 `weightedVariance` (statistics)
+`whiten` (statistics)
+`yule` (statistics)
 `zscore` (statistics)
 
 **Probability Distributions** (94):
@@ -5023,20 +5129,24 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (31)
 
 `ArgumentsError`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
+`ClusterNode`
 `CooMatrix`
 `CscMatrix`
 `CsrMatrix`
 `DiaMatrix`
+`DisjointSet`
 `DokMatrix`
+`ExhaustiveSearcher`
 `FibonacciHeap`
 `Halton`
 `Help`
+`HnswSearcher`
 `ImmutableDenseMatrix`
 `Interval`
 `LaplacianNd`

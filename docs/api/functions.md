@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1673 exports).
 
 ### Functions by category
 
@@ -949,29 +949,48 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (114):
+**Statistics** (172):
 `acf` (statistics)
 `adfuller` (statistics)
+`average` (statistics)
 `bootstrapCI` (typed)
+`braycurtis` (statistics)
+`canberra` (statistics)
+`cdist` (statistics)
+`centroidLinkage` (statistics)
+`clusterdata` (statistics)
 `cohensD` (statistics)
+`complete` (statistics)
+`cophenet` (statistics)
 `corr` (factories)
 `corrcoef` (statistics)
+`correlation` (statistics)
+`correspond` (statistics)
+`cosine` (statistics)
 `cov` (statistics)
 `cummax` (typed)
 `cummin` (typed)
 `cumprod` (typed)
 `cumsum` (factories)
 `cumtrapz` (typed)
+`cutTree` (statistics)
 `dbscan` (ml)
+`dendrogram` (statistics)
 `describe` (statistics)
 `detrend` (statistics)
+`dice` (statistics)
+`directedHausdorff` (statistics)
 `durbinWatson` (statistics)
 `ecdf` (statistics)
 `elasticNet` (ml)
 `energyDistance` (statistics)
 `etaSquared` (statistics)
 `ewma` (statistics)
+`fcluster` (statistics)
+`fclusterdata` (statistics)
 `fitDistribution` (statistics)
+`fitgmdist` (statistics)
+`fromMlabLinkage` (statistics)
 `gaussianProcessRegression` (statistics)
 `glassDelta` (statistics)
 `glm` (ml)
@@ -979,19 +998,34 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gpRegression` (statistics)
 `gstd` (statistics)
 `gzscore` (statistics)
+`hamming` (statistics)
 `hedgesG` (statistics)
 `histogram` (statistics)
 `hmean` (statistics)
+`hnswSearcher` (statistics)
+`inconsistent` (statistics)
 `iqr` (statistics)
+`isClusterIsomorphic` (statistics)
+`isMonotonic` (statistics)
+`isValidDm` (statistics)
+`isValidIm` (statistics)
+`isValidLinkage` (statistics)
+`isValidY` (statistics)
+`jaccard` (statistics)
 `jackknife` (statistics)
 `kendalltau` (statistics)
 `kendallTau` (statistics)
 `kmeans` (ml)
+`kmeans2` (statistics)
+`kmedoids` (statistics)
 `knnClassify` (ml)
 `knnRegress` (ml)
 `kurtosis` (statistics)
 `lasso` (ml)
+`leaders` (statistics)
+`leavesList` (statistics)
 `linearRegression` (statistics)
+`linkage` (statistics)
 `linregress` (statistics)
 `ljungBox` (statistics)
 `logisticRegression` (ml)
@@ -999,10 +1033,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mad` (factories)
 `mahalanobis` (typed)
 `max` (typed)
+`maxdists` (statistics)
+`maxinconsts` (statistics)
+`maxRstat` (statistics)
 `maxSelect` (typed)
 `mean` (typed)
 `meanCI` (typed)
 `median` (factories)
+`medianLinkage` (statistics)
 `medianSelect` (typed)
 `min` (typed)
 `minSelect` (typed)
@@ -1012,7 +1050,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mutualInformation` (statistics)
 `mvnPdf` (statistics)
 `mvnSample` (statistics)
+`numObsDm` (statistics)
+`numObsLinkage` (statistics)
+`numObsY` (statistics)
 `ols` (ml)
+`optimalLeafOrdering` (statistics)
 `pacf` (statistics)
 `parallelStatCorr` (typed)
 `parallelStatCumsum` (typed)
@@ -1034,35 +1076,51 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `parallelStatSum` (typed)
 `parallelStatVariance` (typed)
 `partialCorrelation` (statistics)
+`pdist` (statistics)
 `pearsonr` (statistics)
 `pmean` (statistics)
 `prod` (factories)
 `proportionCI` (typed)
 `ptp` (statistics)
+`pyVq` (statistics)
 `quantileSeq` (factories)
 `quickSelect` (typed)
 `rankBiserial` (statistics)
 `rankdata` (statistics)
 `ridge` (ml)
+`rogerstanimoto` (statistics)
+`russellrao` (statistics)
 `sem` (statistics)
+`seuclidean` (statistics)
 `siegelSlopes` (statistics)
+`single` (statistics)
 `skewness` (statistics)
 `softmax` (typed)
+`sokalsneath` (statistics)
 `spearman` (statistics)
 `spearmanr` (statistics)
 `spectralClustering` (ml)
+`sqeuclidean` (statistics)
+`squareform` (statistics)
 `std` (typed)
 `sum` (typed)
 `theilSen` (statistics)
+`toMlabLinkage` (statistics)
+`toTree` (statistics)
 `trimmedMean` (statistics)
 `tTestPower` (statistics)
 `variance` (typed)
 `variation` (statistics)
+`vq` (statistics)
+`ward` (statistics)
 `wassersteinDistance` (statistics)
+`weighted` (statistics)
 `weightedMean` (statistics)
 `weightedMedian` (statistics)
 `weightedQuantile` (statistics)
 `weightedVariance` (statistics)
+`whiten` (statistics)
+`yule` (statistics)
 `zscore` (statistics)
 
 **Probability Distributions** (94):
@@ -2282,20 +2340,24 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (31)
 
 `ArgumentsError`
 `BsrMatrix`
 `CenteredInterval`
 `Chain`
+`ClusterNode`
 `CooMatrix`
 `CscMatrix`
 `CsrMatrix`
 `DiaMatrix`
+`DisjointSet`
 `DokMatrix`
+`ExhaustiveSearcher`
 `FibonacciHeap`
 `Halton`
 `Help`
+`HnswSearcher`
 `ImmutableDenseMatrix`
 `Interval`
 `LaplacianNd`
