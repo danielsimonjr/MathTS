@@ -16,6 +16,7 @@ export type * from './typed/public-type-exports.js';
 // Domain barrels
 export * from './geometry/index.js';
 export * from './graph/index.js';
+export * from './image/index.js';
 export * from './ml/index.js';
 export * from './numbertheory/index.js';
 export * from './numeric/index.js';

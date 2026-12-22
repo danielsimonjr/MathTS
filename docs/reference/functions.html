@@ -537,12 +537,12 @@
         run synchronously. Use the `parallel*` exports for worker execution.
       - **factories** exposes activated mathjs functions such as `det`, `inv` and `eigs`.
         Compat imports factory-only bindings from the internal factories entry point.
-      - **geometry**, **graph**, **ml**, **numbertheory**, **numeric**, **scalar**,
+      - **geometry**, **graph**, **image**, **ml**, **numbertheory**, **numeric**, **scalar**,
         **signal**, **special** and **statistics** group algorithms by domain.
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1475** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1567** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -3104,6 +3104,82 @@
 
       ---
 
+      ## Image Processing
+
+      Multidimensional spatial filtering, rank and edge-preserving filters, 2-D/3-D kernel and FIR filter design, Fourier and iterative deconvolution, saturating image arithmetic, contrast and histogram enhancement, local tone mapping, dehazing, noise synthesis, connected-component filtering, and Wolfram/Mathcad image utilities (lives in the `image` domain barrel).
+
+      | Function                                                                                                                               | Description                                                                                                 |
+      | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+      | `padarray(input, padsize, padval?, direction?)`                                                                                        | N-D array padding with constant, `'replicate'`, `'symmetric'`, `'mirror'`, `'circular'` modes               |
+      | `psf2otf(psf, outSize?)` / `otf2psf(otf, outSize?)`                                                                                    | Point-spread function to/from optical transfer function via centered N-D FFT                                |
+      | `integralImage(image, orientation?)` / `integralImage3(volume)`                                                                        | 2-D upright/rotated and 3-D summed-area tables with leading zero row/column/slice                           |
+      | `integralBoxFilter(J, size?, opts?)` / `integralBoxFilter3(J, size?, opts?)`                                                           | O(1)-per-pixel 2-D and 3-D box filtering from precomputed integral images                                   |
+      | `centerOfMass(input, labels?, index?)`                                                                                                 | N-D center of mass (`scipy.ndimage.center_of_mass` parity)                                                  |
+      | `convmtx2(H, m, n?)`                                                                                                                   | 2-D Toeplitz-block-Toeplitz convolution matrix (MATLAB column-major convention)                             |
+      | `ndConvolve(input, weights, opts?)` / `convolveND`                                                                                     | N-D convolution with SciPy boundary modes (`reflect`, `constant`, `nearest`, `mirror`, `wrap`) and `origin` |
+      | `ndCorrelate(input, weights, opts?)` / `correlateND`                                                                                   | N-D correlation (`scipy.ndimage.correlate` parity)                                                          |
+      | `imfilter(image, kernel, opts?)`                                                                                                       | MATLAB-style N-D/RGB image filtering (`'corr'`/`'conv'`, `'same'`/`'full'`, boundary padding)               |
+      | `gaussianFilter1d(input, sigma, opts?)` / `gaussianFilter(input, sigma, opts?)`                                                        | Separable N-D Gaussian smoothing and Hermite Gaussian derivatives (`scipy.ndimage` parity)                  |
+      | `imgaussfilt(image, sigma?, opts?)` / `imgaussfilt3(volume, sigma?, opts?)`                                                            | 2-D (grayscale/RGB) and 3-D Gaussian smoothing with MATLAB defaults                                         |
+      | `uniformFilter(input, size?, opts?)`                                                                                                   | Fast O(1)-per-element separable N-D uniform running-sum filter (`scipy.ndimage.uniform_filter`)             |
+      | `imboxfilt(image, size?, opts?)` / `imboxfilt3(volume, size?, opts?)`                                                                  | Fast 2-D (grayscale/RGB) and 3-D box filtering with MATLAB defaults                                         |
+      | `sobel(input, opts?)`                                                                                                                  | N-D Sobel derivative filter (`scipy.ndimage.sobel`) and Mathcad gradient magnitude mode                     |
+      | `maxhessiannorm(image, opts?)` / `fibermetric(image, thickness?, opts?)`                                                               | Maximum Hessian Frobenius norm and multi-scale Frangi tubular vesselness filter                             |
+      | `minimumFilter(input, sizeOrOpts?, opts?)` / `maximumFilter(input, sizeOrOpts?, opts?)`                                                | O(1)-amortized separable monotone-deque and general-footprint N-D min/max filters                           |
+      | `medianFilter(input, sizeOrOpts?, opts?)`                                                                                              | N-D median filter (`scipy.ndimage.median_filter` parity)                                                    |
+      | `medfilt2(image, size?, pad?)` / `medfilt3(volume, size?, pad?)`                                                                       | 2-D and 3-D median filtering with MATLAB defaults                                                           |
+      | `ordfilt2(image, order, domain, opts?)` / `modefilt(image, size?, opts?)`                                                              | 2-D order-statistic filter and 2-D/3-D local statistical mode filter                                        |
+      | `rangefilt(image, nhood?)` / `stdfilt(image, nhood?)` / `entropyfilt(image, nhood?)`                                                   | Local range, Bessel-corrected standard deviation, and 256-bin Shannon entropy filters                       |
+      | `nlfilter(image, blockSize, fun)` / `roifilt2(...)` / `wiener2(image, nhood?, noise?)`                                                 | Sliding-block nonlinear filter, masked ROI filter, and adaptive local Wiener filter                         |
+      | `imbilatfilt(image, deg?, sigma?, opts?)` / `imguidedfilter(image, guide?, opts?)`                                                     | Edge-preserving bilateral filter and O(N) He–Sun–Tang guided image filter                                   |
+      | `imnlmfilt(image, opts?)`                                                                                                              | Non-Local Means (NLM) denoising filter                                                                      |
+      | `imdiffuseest(image, opts?)` / `imdiffusefilt(image, opts?)`                                                                           | Perona–Malik anisotropic diffusion parameter estimation and filtering                                       |
+      | `fspecial(type, p1?, p2?)` / `fspecial3(type, hsize?, param?)`                                                                         | Predefined 2-D (9 types) and 3-D (7 types) image filter kernels                                             |
+      | `gabor(wavelength, orientation, opts?)` / `imgaborfilt(image, filterOrWl, ori?, opts?)`                                                | 2-D Gabor filter bank builder and magnitude/phase response filter                                           |
+      | `freqz2(h, n1?, n2?)` / `fsamp2(Hd)` / `ftrans2(b, t?)` / `fwind1(Hd, w1, w2?)` / `fwind2(Hd, win)`                                    | 2-D FIR frequency response, frequency sampling, McClellan transform, and 1-D/2-D window design              |
+      | `edgetaper(image, psf)`                                                                                                                | PSF-projection autocorrelation edge tapering before Fourier deconvolution                                   |
+      | `deconvwnr(image, psf, nsr?)` / `deconvreg(image, psf, opts?)`                                                                         | Frequency-domain Wiener and constrained least-squares regularized deconvolution                             |
+      | `deconvlucy(image, psf, opts?)` / `deconvblind(image, initPsf, opts?)`                                                                 | Accelerated Richardson–Lucy and simultaneous blind ML-EM deconvolution                                      |
+      | `imadd` / `imsubtract` / `immultiply` / `imdivide` / `imabsdiff` / `imcomplement`                                                      | Saturating image arithmetic (`float64`, `uint8`, `uint16`, `int16`, …) and intensity complement             |
+      | `imlincomb(terms, offset?, opts?)` / `imapplymatrix(M, image, C?, opts?)` / `intlut(image, lut)`                                       | Double-precision linear combinations, linear channel transforms, and LUT remapping                          |
+      | `stretchlim(image, tol?)` / `imadjust(image, in?, out?, gamma?)` / `imadjustn(vol, in?, out?, gamma?)`                                 | Quantile contrast limits and 2-D/RGB/N-D power-law contrast adjustment                                      |
+      | `decorrstretch(image, opts?)` / `imflatfield(image, sigma, mask?, opts?)` / `imsharpen(image, opts?)`                                  | Multi-band decorrelation stretch, flat-field shading correction, and unsharp masking                        |
+      | `histeq(image, nOrHgram?)` / `adapthisteq(image, opts?)`                                                                               | Global histogram equalization/specification and CLAHE adaptive histogram equalization                       |
+      | `imhistmatch(image, ref, nBins?)` / `imhistmatchn(vol, ref, nBins?)`                                                                   | 2-D/RGB and N-D reference histogram matching                                                                |
+      | `locallapfilt(image, sigma, alpha, beta?, opts?)` / `localcontrast(image, thresh?, amt?)`                                              | Fast Aubry–Paris–Hasinoff–Kautz local Laplacian filtering and edge-aware local contrast                     |
+      | `localtonemap(hdr, opts?)` / `imreducehaze(image, amt?, opts?)` / `imlocalbrighten(image, amt?, opts?)`                                | HDR log-luminance tone mapping, Dark Channel Prior dehazing, and low-light brightening                      |
+      | `imnoise(image, type, opts?)` / `addnoise(image, type?, level?, opts?)`                                                                | Synthetic noise injection (Gaussian, localvar, Poisson, salt & pepper, speckle, uniform)                    |
+      | `burstinterpolant(images, transforms?, scale?, opts?)`                                                                                 | Multi-frame super-resolution burst interpolation via robust Gaussian kernel splatting                       |
+      | `bwareafilt(bw, rangeOrN, opts?)` / `bwpropfilt(bw, prop, rangeOrN, opts?)`                                                            | Connected-component binary object filtering by area and 13 region properties                                |
+      | `binarize(image, spec?)` / `threshold(data, spec?)` / `edgeDetect(image, r?, t?, opts?)`                                               | Wolfram-style Otsu/Kapur/manual binarization, shrinkage thresholding, and Canny/Sobel/LoG edge detection    |
+      | `imageAdjust(image, adj?, in?, out?)` / `imageRotate(image, theta?, opts?)` / `imagePeriodogram(image, opts?)` / `alphaChannel(image)` | Wolfram-style intensity adjustment, rotation, centered 2-D power spectrum, and alpha extraction             |
+
+      ### Details
+
+      - All image functions operate on plain nested numeric arrays (`number[]`, `number[][]`, `number[][][]`, or arbitrary-rank `NDImage`), are 100% browser-safe with zero Node built-in dependencies, and throw `TypeError` on invalid input types.
+      - Shared boundary modes map MATLAB aliases (`'symmetric'`, `'replicate'`, `'circular'`) directly onto `scipy.ndimage` modes (`'reflect'`, `'nearest'`, `'wrap'`), plus `'mirror'` and `'constant'`.
+      - Existing 1-D signal convolution and correlation exports are preserved unchanged; N-D image convolution and correlation are exported as `ndConvolve` (`convolveND`) and `ndCorrelate` (`correlateND`).
+
+      ### Examples
+
+      ```typescript
+      import { gaussianFilter, imfilter, imadd, edgeDetect } from '@danielsimonjr/mathts-functions';
+
+      const smoothed = gaussianFilter(
+        [
+          [0, 0, 0],
+          [0, 1, 0],
+          [0, 0, 0],
+        ],
+        1.0,
+        { mode: 'reflect' }
+      );
+      const saturated = imadd([[250, 120]], 20, { dtype: 'uint8' }); // [[255, 140]]
+      const edges = edgeDetect(smoothed as number[][], 1.0);
+      ```
+
+      ---
+
       ## Geometry
 
       Geometric operations on 2D/3D/nD coordinate arrays.
@@ -3917,7 +3993,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1475 exports).
+      > `@danielsimonjr/mathts-functions` (1567 exports).
 
       ### Functions by category
 
@@ -4871,6 +4947,100 @@
       `windowFunction` (typed)
       `zpk2sos` (signal)
       `zpk2tf` (factories)
+
+      **Image Processing** (92):
+      `adapthisteq` (image)
+      `addnoise` (image)
+      `alphaChannel` (image)
+      `binarize` (image)
+      `burstinterpolant` (image)
+      `bwareafilt` (image)
+      `bwpropfilt` (image)
+      `centerOfMass` (image)
+      `convmtx2` (image)
+      `convolveND` (image)
+      `correlateND` (image)
+      `deconvblind` (image)
+      `deconvlucy` (image)
+      `deconvreg` (image)
+      `deconvwnr` (image)
+      `decorrstretch` (image)
+      `edgeDetect` (image)
+      `edgetaper` (image)
+      `entropyfilt` (image)
+      `fibermetric` (image)
+      `freqz2` (image)
+      `fsamp2` (image)
+      `fspecial` (image)
+      `fspecial3` (image)
+      `ftrans2` (image)
+      `fwind1` (image)
+      `fwind2` (image)
+      `gabor` (image)
+      `gaussianFilter` (image)
+      `gaussianFilter1d` (image)
+      `histeq` (image)
+      `imabsdiff` (image)
+      `imadd` (image)
+      `imadjust` (image)
+      `imadjustn` (image)
+      `imageAdjust` (image)
+      `imagePeriodogram` (image)
+      `imageRotate` (image)
+      `imapplymatrix` (image)
+      `imbilatfilt` (image)
+      `imboxfilt` (image)
+      `imboxfilt3` (image)
+      `imcomplement` (image)
+      `imdiffuseest` (image)
+      `imdiffusefilt` (image)
+      `imdivide` (image)
+      `imfilter` (image)
+      `imflatfield` (image)
+      `imgaborfilt` (image)
+      `imgaussfilt` (image)
+      `imgaussfilt3` (image)
+      `imguidedfilter` (image)
+      `imhistmatch` (image)
+      `imhistmatchn` (image)
+      `imlincomb` (image)
+      `imlocalbrighten` (image)
+      `immultiply` (image)
+      `imnlmfilt` (image)
+      `imnoise` (image)
+      `imreducehaze` (image)
+      `imsharpen` (image)
+      `imsubtract` (image)
+      `integralBoxFilter` (image)
+      `integralBoxFilter3` (image)
+      `integralImage` (image)
+      `integralImage3` (image)
+      `intlut` (image)
+      `localcontrast` (image)
+      `locallapfilt` (image)
+      `localtonemap` (image)
+      `maxhessiannorm` (image)
+      `maximumFilter` (image)
+      `medfilt2` (image)
+      `medfilt3` (image)
+      `medianFilter` (image)
+      `minimumFilter` (image)
+      `modefilt` (image)
+      `ndConvolve` (image)
+      `ndCorrelate` (image)
+      `nlfilter` (image)
+      `ordfilt2` (image)
+      `otf2psf` (image)
+      `padarray` (image)
+      `psf2otf` (image)
+      `rangefilt` (image)
+      `roifilt2` (image)
+      `sobel` (image)
+      `stdfilt` (image)
+      `stretchlim` (image)
+      `threshold` (image)
+      `uniformFilter` (image)
+      `wiener2` (image)
 
       **Geometry** (82):
       `alphaShape` (geometry)
