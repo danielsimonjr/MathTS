@@ -1419,7 +1419,7 @@
       "ScalarUnaryOp": {
         "kind": "type"
       },
-      "SecantOptions": {
+      "SecantNumericOptions": {
         "kind": "type"
       },
       "SparseMatrix": {
@@ -2181,7 +2181,7 @@
       "secNumber": {
         "kind": "function"
       },
-      "secant": {
+      "secantNumeric": {
         "kind": "function"
       },
       "sechNumber": {
@@ -4284,6 +4284,9 @@
       "assertSquare": {
         "kind": "function"
       },
+      "attachDerivativeUnit": {
+        "kind": "function"
+      },
       "attachIntegralUnit": {
         "kind": "function"
       },
@@ -4315,6 +4318,9 @@
         "kind": "function"
       },
       "convertQueryPoint": {
+        "kind": "function"
+      },
+      "convertToUnitScale": {
         "kind": "function"
       },
       "copyToNumberArray": {
@@ -4419,6 +4425,12 @@
       "createUnitCallbackAdapter": {
         "kind": "function"
       },
+      "createUnitResidualAdapter": {
+        "kind": "function"
+      },
+      "createUnitVectorCallbackAdapter": {
+        "kind": "function"
+      },
       "createUsolve": {
         "kind": "function"
       },
@@ -4447,6 +4459,9 @@
         "kind": "function"
       },
       "denseToPublic": {
+        "kind": "function"
+      },
+      "derivedUnitScale": {
         "kind": "function"
       },
       "determinantFromPivots": {
@@ -4533,6 +4548,12 @@
       "normalizeLimits": {
         "kind": "function"
       },
+      "normalizeScalarUnit": {
+        "kind": "function"
+      },
+      "normalizeUnitBounds": {
+        "kind": "function"
+      },
       "numberGrid": {
         "kind": "function"
       },
@@ -4543,6 +4564,9 @@
         "kind": "function"
       },
       "orderedSparseDot": {
+        "kind": "function"
+      },
+      "packUnitVectorResult": {
         "kind": "function"
       },
       "parseStatOptions": {
@@ -4627,6 +4651,9 @@
         "kind": "function"
       },
       "wrapUnit": {
+        "kind": "function"
+      },
+      "wrapUnitVector": {
         "kind": "function"
       }
     }
@@ -6534,6 +6561,9 @@
       "NumericJacobianOptions": {
         "kind": "type"
       },
+      "NumericSolveParabolicPDEOptions": {
+        "kind": "type"
+      },
       "NumericTypedArray": {
         "kind": "type"
       },
@@ -6595,6 +6625,9 @@
         "kind": "type"
       },
       "ParabolicBC": {
+        "kind": "type"
+      },
+      "ParabolicInitial": {
         "kind": "type"
       },
       "ParabolicPDESolution": {
@@ -7212,10 +7245,25 @@
       "UncertaintyPropagationResult": {
         "kind": "type"
       },
+      "UnitConstrainedResult": {
+        "kind": "type"
+      },
       "UnitDimensionOptions": {
         "kind": "type"
       },
+      "UnitMinimizeScalarResult": {
+        "kind": "type"
+      },
+      "UnitPDESolution": {
+        "kind": "type"
+      },
+      "UnitParabolicPDESolution": {
+        "kind": "type"
+      },
       "UnitQuadResult": {
+        "kind": "type"
+      },
+      "UnitValueAndDerivative": {
         "kind": "type"
       },
       "UnmeshResult": {

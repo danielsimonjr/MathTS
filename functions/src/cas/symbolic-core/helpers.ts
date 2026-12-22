@@ -113,6 +113,17 @@ export function compileAt(expr: string, varName: string): (x: f64) => f64 {
 }
 
 /**
+ * Compile `expr` once and return a single-variable evaluator preserving Units and numbers.
+ */
+export function compileAtValue(expr: string, varName: string): (x: unknown) => unknown {
+  let compiled: ReturnType<typeof compileExpr> | undefined;
+  return (x: unknown): unknown => {
+    compiled ??= compileExpr(expr);
+    return compiled.evaluate({ [varName]: x });
+  };
+}
+
+/**
  * Evaluate an expression with a scope of variable bindings.
  */
 export function evalWith(expr: string, scope: Record<string, f64>): f64 {

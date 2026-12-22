@@ -1,0 +1,210 @@
+{
+  "pint": "0.26.2",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "sympy": "1.14.0",
+  "cases": {
+    "integrate_identity": {
+      "value": 2.0,
+      "unit": "m^2"
+    },
+    "integrate_accel": {
+      "value": 6.0,
+      "unit": "m"
+    },
+    "integrate_spring": {
+      "value": 2.0,
+      "unit": "J"
+    },
+    "integrate_mixed_time": {
+      "value": 180.0,
+      "unit": "m"
+    },
+    "integrate_cubic_cm": {
+      "value": 9.000000000000002,
+      "unit": "m^3"
+    },
+    "integrate_dimensionless": {
+      "value": 0.6931471805599454,
+      "unit": null
+    },
+    "tanhSinh_singular": {
+      "value": 1.9999999999999984,
+      "unit": "m"
+    },
+    "trapz_work": {
+      "value": 1.5,
+      "unit": "J"
+    },
+    "trapz_mixed": {
+      "value": 6.0,
+      "unit": "J"
+    },
+    "trapz_dimensionless": {
+      "value": 4.0,
+      "unit": null
+    },
+    "cumtrapz_work": [
+      {
+        "value": 0.0,
+        "unit": "J"
+      },
+      {
+        "value": 1.5,
+        "unit": "J"
+      },
+      {
+        "value": 7.5,
+        "unit": "J"
+      }
+    ],
+    "cumtrapz_scalar_dx": [
+      {
+        "value": 0.0,
+        "unit": "m"
+      },
+      {
+        "value": 1.5,
+        "unit": "m"
+      },
+      {
+        "value": 4.0,
+        "unit": "m"
+      }
+    ],
+    "deriv_x_squared": {
+      "value": 6.0,
+      "unit": "m"
+    },
+    "deriv_kinematics": {
+      "value": 39.24,
+      "unit": "m/s"
+    },
+    "deriv_trig_rate": {
+      "value": 0.8775825618903728,
+      "unit": "s^-1"
+    },
+    "deriv_exp_decay": {
+      "value": -3.032653298563167,
+      "unit": "m/s"
+    },
+    "deriv_dimensionless": {
+      "value": 3.0,
+      "unit": null
+    },
+    "root_freefall": {
+      "value": 2.0192751093845933,
+      "unit": "s"
+    },
+    "root_linear_cm": {
+      "value": 0.5,
+      "unit": "m"
+    },
+    "root_cubic_vol": {
+      "value": 3.0,
+      "unit": "m"
+    },
+    "root_exp_time": {
+      "value": 1.0986122886681096,
+      "unit": "s"
+    },
+    "fsolve_2d_kinematics": [
+      {
+        "value": 1.4278431229270785,
+        "unit": "s"
+      },
+      {
+        "value": 14.007141035914639,
+        "unit": "m/s"
+      }
+    ],
+    "fsolve_1d_area": {
+      "value": 2.0000000000000004,
+      "unit": "m"
+    },
+    "min_scalar_spring_x": {
+      "value": 0.5,
+      "unit": "m"
+    },
+    "min_scalar_spring_f": {
+      "value": 2.0,
+      "unit": "J"
+    },
+    "min_scalar_quartic_x": {
+      "value": 2.249998626384857,
+      "unit": "m"
+    },
+    "minimize_2d_hetero": [
+      {
+        "value": 2.5000000000016147,
+        "unit": "s"
+      },
+      {
+        "value": 1.499999999999054,
+        "unit": "m"
+      }
+    ],
+    "minimize_2d_homo": [
+      {
+        "value": 2.000000000003703,
+        "unit": "m"
+      },
+      {
+        "value": 3.000000000000779,
+        "unit": "m"
+      }
+    ],
+    "min_constrained_eq_x": [
+      {
+        "value": 0.49999999999999967,
+        "unit": "m"
+      },
+      {
+        "value": 0.5,
+        "unit": "m"
+      }
+    ],
+    "min_constrained_eq_f": {
+      "value": 0.49999999999999967,
+      "unit": "m^2"
+    },
+    "min_constrained_ineq_x": [
+      {
+        "value": 0.9999999999999827,
+        "unit": "m"
+      },
+      {
+        "value": 0.9999999999999827,
+        "unit": "m"
+      }
+    ],
+    "min_constrained_ineq_f": {
+      "value": 2.0000000000000693,
+      "unit": "m^2"
+    },
+    "min_constrained_box_x": {
+      "value": 3.0,
+      "unit": "m"
+    },
+    "min_constrained_box_f": {
+      "value": 4.0,
+      "unit": "m^2"
+    },
+    "ode_exp_1s": {
+      "value": 2.7182818284645123,
+      "unit": "m"
+    },
+    "pde_heat_midpoint": {
+      "value": 90.6018055788923,
+      "unit": "K"
+    },
+    "parabolic_neumann_left": {
+      "value": 3.7270783885343794,
+      "unit": "K"
+    },
+    "parabolic_manufactured_mid": {
+      "value": 40.936537653899094,
+      "unit": "K"
+    }
+  }
+}

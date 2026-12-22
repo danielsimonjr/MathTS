@@ -54,11 +54,13 @@ import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import {
   attachIntegralUnit,
   createUnitCallbackAdapter,
+  extractNumericOrUnitVector,
   isUnitValue,
   normalizeLimits,
   type NumericOrUnit,
+  type NumericOrUnitVector,
+  type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { assertLoopOrder } from '../shared/limits.js';
 import { parameterName, readParameterList } from '@danielsimonjr/mathts-core/factory-substrate';
 
@@ -283,11 +285,21 @@ const GL_WEIGHTS: Record<number, number[]> = {
 // =============================================================================
 
 function trapezoidalIntegral(
-  samples: number[] | VectorMatrix,
-  coordinates?: number[] | VectorMatrix
-): number {
-  const y = numberVector('trapz', samples);
-  const x = coordinates && numberVector('trapz', coordinates);
+  samples: readonly number[] | VectorMatrix,
+  coordinates?: readonly number[] | VectorMatrix
+): number;
+function trapezoidalIntegral(
+  samples: NumericOrUnitVector,
+  coordinates?: NumericOrUnitVector
+): NumericOrUnit;
+function trapezoidalIntegral(
+  samples: NumericOrUnitVector,
+  coordinates?: NumericOrUnitVector
+): NumericOrUnit {
+  const { values: y, unit: yUnit } = extractNumericOrUnitVector('trapz', samples, 'y');
+  const xRes =
+    coordinates !== undefined ? extractNumericOrUnitVector('trapz', coordinates, 'x') : null;
+  const x = xRes?.values;
   if (y.length < 2) {
     throw new Error('trapz requires at least 2 data points');
   }
@@ -307,11 +319,13 @@ function trapezoidalIntegral(
       sum += ((y[i - 1] + y[i]) * (x[i] - x[i - 1])) / 2;
     }
   }
-  return sum;
+  return attachIntegralUnit(sum, yUnit, xRes?.unit ?? null);
 }
 
 /**
  * Numerical integration using the trapezoidal rule over a vector of samples.
+ * Accepts plain numeric arrays/matrices or physical Units, returning
+ * integrand-unit times abscissa-unit (or a plain number when dimensionless).
  *
  * @param y - Array of function values
  * @param x - Optional array of x-coordinates (defaults to uniform spacing h=1)
@@ -334,6 +348,8 @@ export { trapzF64 } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 /**
  * Numerical integration using Simpson's 1/3 rule (function form).
+ * Accepts plain numbers or physical Units, returning integrand-unit times
+ * variable-unit (or a plain number when dimensionless).
  *
  * @param f - Function to integrate
  * @param a - Lower bound
@@ -344,19 +360,55 @@ export { trapzF64 } from '@danielsimonjr/mathts-statistics/internal/analysis';
  * @example
  * simpson(x => x ** 2, 0, 1) // => ~0.3333
  */
-export function simpson(f: (x: number) => number, a: number, b: number, n: number = 100): number {
-  if (n % 2 !== 0) {
-    n += 1; // Simpson's rule requires even number of subintervals
+export function simpson(f: (x: number) => number, a: number, b: number, n?: number): number;
+export function simpson(
+  f: (x: UnitInstance) => UnitInstance,
+  a: UnitInstance,
+  b: UnitInstance,
+  n?: number
+): NumericOrUnit;
+export function simpson(
+  f: (x: UnitInstance) => number,
+  a: UnitInstance,
+  b: UnitInstance,
+  n?: number
+): NumericOrUnit;
+export function simpson(
+  f: (x: number) => UnitInstance,
+  a: number,
+  b: number,
+  n?: number
+): NumericOrUnit;
+export function simpson(
+  f: (x: NumericOrUnit) => NumericOrUnit,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  n?: number
+): NumericOrUnit;
+export function simpson(
+  f: (x: never) => unknown,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  n: number = 100
+): NumericOrUnit {
+  const { aNum, bNum, xUnit } = normalizeLimits('simpson', a, b);
+  if (!Number.isFinite(aNum) || !Number.isFinite(bNum)) {
+    throw new RangeError('simpson: limits must be finite');
   }
-  const h = (b - a) / n;
-  let sum = f(a) + f(b);
+  const adapter = createUnitCallbackAdapter('simpson', f, xUnit, 'integrand');
+  let intervals = n;
+  if (intervals % 2 !== 0) {
+    intervals += 1; // Simpson's rule requires even number of subintervals
+  }
+  const h = (bNum - aNum) / intervals;
+  let sum = adapter.call(aNum) + adapter.call(bNum);
 
-  for (let i = 1; i < n; i++) {
-    const x = a + i * h;
-    sum += i % 2 === 0 ? 2 * f(x) : 4 * f(x);
+  for (let i = 1; i < intervals; i++) {
+    const x = aNum + i * h;
+    sum += i % 2 === 0 ? 2 * adapter.call(x) : 4 * adapter.call(x);
   }
 
-  return (h / 3) * sum;
+  return attachIntegralUnit((h / 3) * sum, adapter.getYUnit() ?? null, xUnit);
 }
 
 /**

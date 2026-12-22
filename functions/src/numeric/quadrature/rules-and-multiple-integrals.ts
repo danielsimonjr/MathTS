@@ -12,7 +12,20 @@
  *
  * @packageDocumentation
  */
-import { quad, checkFiniteLimits, type QuadOptions, type QuadResult } from './adaptive-quad.js';
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
+import {
+  attachIntegralUnit,
+  createUnitCallbackAdapter,
+  normalizeLimits,
+  type NumericOrUnit,
+} from '@danielsimonjr/mathts-matrix/internal';
+import {
+  quad,
+  checkFiniteLimits,
+  type QuadOptions,
+  type QuadResult,
+  type UnitQuadResult,
+} from './adaptive-quad.js';
 
 /** Options for {@link tanhSinh}. */
 export interface TanhSinhOptions {
@@ -29,30 +42,15 @@ export type Limit2 = number | ((x: number, y: number) => number);
 
 const TANH_SINH_T_MAX = 6;
 
-/**
- * Tanh-sinh (double-exponential) quadrature of `f` over `[a, b]`.
- *
- * Substitution `x = m + h·tanh(π/2 · sinh t)` (`m` midpoint, `h` half-width),
- * trapezoid rule in `t` with step `2^{-k}`. Each level's error estimate is the
- * change from the previous level.
- *
- * @returns `{ value, error, converged }`. `converged` is true when the change
- * between two levels is within `tol`, and false when no node gave a finite
- * value.
- *
- * @example
- * tanhSinh((x) => 1 / Math.sqrt(1 - x * x), -1, 1).value // ~π
- * // converged is false at the default tol: the error is 1.35e-10, above 1e-12.
- */
-export function tanhSinh(
+function tanhSinhNumeric(
   f: (x: number) => number,
   a: number,
   b: number,
-  opts: TanhSinhOptions = {}
+  opts: TanhSinhOptions
 ): QuadResult {
   checkFiniteLimits(a, b, 'tanhSinh');
   if (a > b) {
-    const r = tanhSinh(f, b, a, opts);
+    const r = tanhSinhNumeric(f, b, a, opts);
     return { ...r, value: -r.value };
   }
   const tol = opts.tol ?? 1e-12;
@@ -102,6 +100,72 @@ export function tanhSinh(
     prev = value;
   }
   return { value, error, converged };
+}
+
+/**
+ * Tanh-sinh (double-exponential) quadrature of `f` over `[a, b]`.
+ *
+ * Substitution `x = m + h·tanh(π/2 · sinh t)` (`m` midpoint, `h` half-width),
+ * trapezoid rule in `t` with step `2^{-k}`. Each level's error estimate is the
+ * change from the previous level. Accepts plain numbers or physical Units.
+ *
+ * @returns `{ value, error, converged }`. `converged` is true when the change
+ * between two levels is within `tol`, and false when no node gave a finite
+ * value.
+ *
+ * @example
+ * tanhSinh((x) => 1 / Math.sqrt(1 - x * x), -1, 1).value // ~π
+ * // converged is false at the default tol: the error is 1.35e-10, above 1e-12.
+ */
+export function tanhSinh(
+  f: (x: number) => number,
+  a: number,
+  b: number,
+  opts?: TanhSinhOptions
+): QuadResult;
+export function tanhSinh(
+  f: (x: UnitInstance) => UnitInstance,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: TanhSinhOptions
+): UnitQuadResult;
+export function tanhSinh(
+  f: (x: UnitInstance) => number,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: TanhSinhOptions
+): UnitQuadResult;
+export function tanhSinh(
+  f: (x: number) => UnitInstance,
+  a: number,
+  b: number,
+  opts?: TanhSinhOptions
+): UnitQuadResult;
+export function tanhSinh(
+  f: (x: NumericOrUnit) => NumericOrUnit,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  opts?: TanhSinhOptions
+): QuadResult | UnitQuadResult;
+export function tanhSinh(
+  f: (x: never) => unknown,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  opts: TanhSinhOptions = {}
+): QuadResult | UnitQuadResult {
+  const { aNum, bNum, xUnit } = normalizeLimits('tanhSinh', a, b);
+  const adapter = createUnitCallbackAdapter('tanhSinh', f, xUnit, 'integrand');
+  const r = tanhSinhNumeric(adapter.call, aNum, bNum, opts);
+  if (adapter.getYUnit() === undefined && xUnit !== null) {
+    adapter.call(aNum);
+  }
+  const yUnit = adapter.getYUnit() ?? null;
+  if (xUnit === null && yUnit === null) return r;
+  return {
+    value: attachIntegralUnit(r.value, yUnit, xUnit),
+    error: attachIntegralUnit(r.error, yUnit, xUnit),
+    converged: r.converged,
+  };
 }
 
 /**
