@@ -60,7 +60,21 @@ import {
 } from '@danielsimonjr/mathts-matrix/internal';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { assertLoopOrder } from '../shared/limits.js';
+import { matrixVector } from '../shared/vector-transform.js';
 import { parameterName, readParameterList } from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  isNDArrayLike,
+  isPlainObject,
+  type NDNumericArray,
+  type NDNumericInput,
+} from '../numeric/differentiation/nd-array-utils.js';
+import {
+  romb,
+  simpsonSamples,
+  trapezoid,
+  type RombOptions,
+  type SampleIntegralOptions,
+} from '../numeric/quadrature/sample-integrals.js';
 
 /** Largest sub-interval count that `gaussQuad` runs (n = 1e9 of a trivial `f` took 26.1 s). */
 const MAX_GAUSS_QUAD_INTERVALS = 800_000_000;
@@ -283,47 +297,74 @@ const GL_WEIGHTS: Record<number, number[]> = {
 // =============================================================================
 
 function trapezoidalIntegral(
-  samples: number[] | VectorMatrix,
-  coordinates?: number[] | VectorMatrix
-): number {
-  const y = numberVector('trapz', samples);
-  const x = coordinates && numberVector('trapz', coordinates);
-  if (y.length < 2) {
-    throw new Error('trapz requires at least 2 data points');
-  }
-  if (x && x.length !== y.length) {
-    throw new Error('x and y arrays must have the same length');
+  samples: readonly number[] | Float64Array | VectorMatrix,
+  xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions,
+  opts?: { axis?: number }
+): number;
+function trapezoidalIntegral(
+  samples: NDNumericInput,
+  xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions,
+  opts?: { axis?: number }
+): NDNumericArray;
+function trapezoidalIntegral(
+  samples: NDNumericInput | VectorMatrix,
+  xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions,
+  opts?: { axis?: number }
+): NDNumericArray {
+  // Preserve 1-D VectorMatrix flattening (including 1xN / Nx1 matrices) when no explicit axis is given.
+  const explicitAxis =
+    opts?.axis !== undefined || (isPlainObject(xOrDxOrOpts) && xOrDxOrOpts.axis !== undefined);
+  const yNorm = !explicitAxis && matrixVector(samples) ? numberVector('trapz', samples) : samples;
+
+  // Unwrap VectorMatrix coordinate argument when provided positionally or inside options.
+  let secondNorm = xOrDxOrOpts;
+  if (!explicitAxis && xOrDxOrOpts !== undefined && typeof xOrDxOrOpts !== 'number') {
+    if (matrixVector(xOrDxOrOpts)) {
+      secondNorm = numberVector('trapz', xOrDxOrOpts);
+    } else if (
+      isPlainObject(xOrDxOrOpts) &&
+      xOrDxOrOpts.x !== undefined &&
+      matrixVector(xOrDxOrOpts.x)
+    ) {
+      secondNorm = { ...xOrDxOrOpts, x: numberVector('trapz', xOrDxOrOpts.x) };
+    }
   }
 
-  let sum = 0;
-  if (!x) {
-    // Uniform spacing (h = 1)
-    for (let i = 1; i < y.length; i++) {
-      sum += (y[i - 1] + y[i]) / 2;
-    }
-  } else {
-    // Non-uniform spacing
-    for (let i = 1; i < y.length; i++) {
-      sum += ((y[i - 1] + y[i]) * (x[i] - x[i - 1])) / 2;
-    }
+  // Backward-compatible minimum-length check for 1-D vector inputs.
+  if (
+    Array.isArray(yNorm) &&
+    (yNorm.length === 0 || typeof yNorm[0] === 'number') &&
+    yNorm.length < 2
+  ) {
+    throw new Error('trapz requires at least 2 data points');
   }
-  return sum;
+  if (yNorm instanceof Float64Array && yNorm.length < 2) {
+    throw new Error('trapz requires at least 2 data points');
+  }
+
+  return trapezoid(yNorm, secondNorm, opts);
 }
 
 /**
- * Numerical integration using the trapezoidal rule over a vector of samples.
+ * Numerical integration using the trapezoidal rule over a 1-D or N-D array of samples.
  *
- * @param y - Array of function values
- * @param x - Optional array of x-coordinates (defaults to uniform spacing h=1)
- * @returns Approximate integral
+ * Supports coordinate arrays `x`, scalar uniform spacing `dx`, and arbitrary `axis`
+ * (matching `numpy.trapezoid`).
+ *
+ * @param y - 1-D or N-D array, TypedArray, or Matrix of function values
+ * @param xOrDxOrOpts - Optional x-coordinates, scalar spacing `dx`, or `{ x, dx, axis }`
+ * @param opts - Optional `{ axis }` when `x` or `dx` is passed positionally
+ * @returns Approximate integral (scalar for 1-D input, or N-D array with `axis` reduced out)
  *
  * @example
- * trapz([1, 2, 3], [0, 1, 2]) // => 4
- * trapz([0, 1, 0])             // => 1 (uniform spacing)
+ * trapz([1, 2, 3], [0, 1, 2])                    // => 4
+ * trapz([1, 2, 3], 0.5)                          // => 2
+ * trapz([[1, 2, 3], [4, 5, 6]], { axis: 0 })     // => [2.5, 3.5, 4.5]
  */
 export const trapz = mathTyped('trapz', {
   any: trapezoidalIntegral,
   'any, any': trapezoidalIntegral,
+  'any, any, any': trapezoidalIntegral,
 }) as typeof trapezoidalIntegral;
 
 export { trapzF64 } from '@danielsimonjr/mathts-statistics/internal/analysis';
@@ -333,30 +374,72 @@ export { trapzF64 } from '@danielsimonjr/mathts-statistics/internal/analysis';
 // =============================================================================
 
 /**
- * Numerical integration using Simpson's 1/3 rule (function form).
+ * Numerical integration using Simpson's 1/3 rule.
  *
- * @param f - Function to integrate
- * @param a - Lower bound
- * @param b - Upper bound
- * @param n - Number of subintervals (must be even, default 100)
+ * Polymorphic over both forms:
+ * - Function form: `simpson(f, a, b, n = 100)` integrates callable `f` on `[a, b]`.
+ * - Sample-array form: `simpson(y, xOrDxOrOpts?, opts?)` integrates 1-D or N-D sampled data
+ *   along `axis` (odd and even sample counts, uniform `dx` or non-uniform `x`), matching
+ *   `scipy.integrate.simpson(y, x=None, dx=1.0, axis=-1)`.
+ *
+ * @param fOrY - Function `f(x)` to integrate, or 1-D/N-D array of sample values `y`
+ * @param aOrX - Lower bound `a` (function form) or optional `x`, scalar `dx`, or `{ x, dx, axis }` (sample form)
+ * @param bOrOpts - Upper bound `b` (function form) or optional `{ axis }` (sample form)
+ * @param n - Number of subintervals (function form only; rounded up to even, default `100`)
  * @returns Approximate integral
+ * @throws TypeError when the first argument is neither a function nor a numeric array/Matrix
  *
  * @example
- * simpson(x => x ** 2, 0, 1) // => ~0.3333
+ * simpson((x) => x ** 2, 0, 1)         // => ~0.3333
+ * simpson([0, 1, 4], [0, 1, 2])        // => ~2.6667
  */
-export function simpson(f: (x: number) => number, a: number, b: number, n: number = 100): number {
-  if (n % 2 !== 0) {
-    n += 1; // Simpson's rule requires even number of subintervals
-  }
-  const h = (b - a) / n;
-  let sum = f(a) + f(b);
+export function simpson(f: (x: number) => number, a: number, b: number, n?: number): number;
+export function simpson(
+  y: readonly number[] | Float64Array,
+  xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions,
+  opts?: { axis?: number }
+): number;
+export function simpson(
+  y: NDNumericInput,
+  xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions,
+  opts?: { axis?: number }
+): NDNumericArray;
+export function simpson(
+  fOrY: ((x: number) => number) | NDNumericInput,
+  aOrX?: number | NDNumericInput | SampleIntegralOptions,
+  bOrOpts?: number | { axis?: number },
+  n: number = 100
+): NDNumericArray {
+  if (typeof fOrY === 'function') {
+    if (typeof aOrX !== 'number' || typeof bOrOpts !== 'number') {
+      throw new TypeError('simpson(f, a, b, n): bounds a and b must be numbers');
+    }
+    let intervals = n;
+    if (intervals % 2 !== 0) {
+      intervals += 1; // Simpson's rule requires even number of subintervals
+    }
+    const h = (bOrOpts - aOrX) / intervals;
+    let sum = fOrY(aOrX) + fOrY(bOrOpts);
 
-  for (let i = 1; i < n; i++) {
-    const x = a + i * h;
-    sum += i % 2 === 0 ? 2 * f(x) : 4 * f(x);
+    for (let i = 1; i < intervals; i++) {
+      const x = aOrX + i * h;
+      sum += i % 2 === 0 ? 2 * fOrY(x) : 4 * fOrY(x);
+    }
+
+    return (h / 3) * sum;
   }
 
-  return (h / 3) * sum;
+  if (isNDArrayLike(fOrY)) {
+    return simpsonSamples(
+      fOrY,
+      aOrX as NDNumericInput | number | SampleIntegralOptions | undefined,
+      bOrOpts as { axis?: number } | undefined
+    );
+  }
+
+  throw new TypeError(
+    'simpson: first argument must be a function f(x) or a numeric array/Matrix of samples'
+  );
 }
 
 /**
@@ -617,6 +700,16 @@ export function romberg(
   options?: RombergOptions
 ): number;
 export function romberg(
+  y: readonly number[] | Float64Array,
+  dxOrOpts?: number | RombOptions,
+  opts?: { axis?: number }
+): number;
+export function romberg(
+  y: NDNumericInput,
+  dxOrOpts?: number | RombOptions,
+  opts?: { axis?: number }
+): NDNumericArray;
+export function romberg(
   f: (x: UnitInstance) => UnitInstance,
   a: UnitInstance,
   b: UnitInstance,
@@ -645,15 +738,23 @@ export function romberg(
   options?: RombergOptions
 ): NumericOrUnit;
 export function romberg(
-  f: (x: never) => unknown,
-  a: NumericOrUnit,
-  b: NumericOrUnit,
+  f: ((x: never) => unknown) | NDNumericInput,
+  a?: NumericOrUnit | RombOptions,
+  b?: NumericOrUnit | { axis?: number },
   tol: NumericOrUnit = 1e-12,
   options: RombergOptions = {}
-): NumericOrUnit {
+): NumericOrUnit | NDNumericArray {
+  if (typeof f !== 'function') {
+    if (isNDArrayLike(f)) {
+      return romb(f, a as number | RombOptions | undefined, b as { axis?: number } | undefined);
+    }
+    throw new TypeError(
+      'romberg: first argument must be a function f(x) or a numeric array/Matrix of 2^k + 1 samples'
+    );
+  }
   refuseWorkerCount('romberg', 'parallelRomberg', options);
 
-  const { aNum, bNum, xUnit } = normalizeLimits('romberg', a, b);
+  const { aNum, bNum, xUnit } = normalizeLimits('romberg', a as NumericOrUnit, b as NumericOrUnit);
   const adapter = createUnitCallbackAdapter('romberg', f, xUnit, 'integrand');
 
   const maxIter = 20;

@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1440** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1469** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1440 exports).
+> `@danielsimonjr/mathts-functions` (1469 exports).
 
 ### Functions by category
 
@@ -4093,7 +4093,7 @@ await terminatePool();
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (39):
+**Computer Algebra System (CAS)** (40):
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -4109,6 +4109,7 @@ await terminatePool();
 `gradientSymbolic` (cas)
 `groebnerBasis` (cas)
 `implicitDiff` (cas)
+`integral` (numeric)
 `integrate` (cas)
 `inverseLaplace` (cas)
 `inverseLaplaceTransform` (cas)
@@ -4626,7 +4627,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (182):
 `codataUncertainty` (support)
 `compile` (support)
 `createAbs` (factories)
@@ -4693,14 +4694,25 @@ await terminatePool();
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cubature` (numeric)
+`cumulativeSimpson` (numeric)
+`del2` (numeric)
 `den` (typed)
+`differentiate` (numeric)
+`differentiateHessian` (numeric)
+`differentiateJacobian` (numeric)
+`ediff1d` (numeric)
 `eigSym3` (geometry)
+`fixedQuad` (numeric)
 `floorDivide` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
 `importFactory` (support)
+`integral2` (numeric)
+`integral3` (numeric)
+`integralInterpolant` (numeric)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -4744,6 +4756,7 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`lebedevRule` (numeric)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -4761,16 +4774,27 @@ await terminatePool();
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
+`newtonCotes` (numeric)
 `NoClosedFormError` (cas)
+`nquad` (numeric)
+`nsum` (numeric)
 `num` (typed)
 `parallelAxis` (geometry)
+`qmcQuad` (numeric)
+`quad2d` (numeric)
+`quadgk` (numeric)
+`quadVec` (numeric)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`riddersDerivative` (numeric)
+`romb` (numeric)
 `rotateTensor` (geometry)
+`simpsonSamples` (numeric)
 `solveBoxLcp` (numeric)
+`trapezoid` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -4863,21 +4887,26 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (16)
+### Classes & types (21)
 
 `ArgumentsError`
 `Chain`
+`DenseOutput`
 `FibonacciHeap`
 `Halton`
 `Help`
+`HermiteDenseOutput`
 `ImmutableDenseMatrix`
+`IntegralInterpolant`
 `Interval`
 `LatinHypercube`
 `MatrixIndex`
 `MultinomialQMC`
 `MultivariateNormalQMC`
+`OdeSolution`
 `Parser`
 `PoissonDisk`
+`PolynomialDenseOutput`
 `QMCEngine`
 `Sobol`
 `Spa`

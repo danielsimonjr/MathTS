@@ -4347,6 +4347,9 @@
       "AtanhCallable": {
         "kind": "type"
       },
+      "AxisSpacing": {
+        "kind": "type"
+      },
       "BSplineFitOptions": {
         "kind": "type"
       },
@@ -4488,6 +4491,18 @@
       "CsdOptions": {
         "kind": "type"
       },
+      "CubatureOptions": {
+        "kind": "type"
+      },
+      "CubatureResult": {
+        "kind": "type"
+      },
+      "CubatureRule": {
+        "kind": "type"
+      },
+      "CumulativeSimpsonOptions": {
+        "kind": "type"
+      },
       "DAEConstraint": {
         "kind": "type"
       },
@@ -4521,10 +4536,25 @@
       "DelaunayResult": {
         "kind": "type"
       },
+      "DenseOutput": {
+        "kind": "function"
+      },
       "DescribeResult": {
         "kind": "type"
       },
       "DetCallable": {
+        "kind": "type"
+      },
+      "DifferencesOptions": {
+        "kind": "type"
+      },
+      "DifferentiateMatrixResult": {
+        "kind": "type"
+      },
+      "DifferentiateOptions": {
+        "kind": "type"
+      },
+      "DifferentiateResult": {
         "kind": "type"
       },
       "DimensionInference": {
@@ -4559,6 +4589,9 @@
       },
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
+      },
+      "Ediff1dOptions": {
+        "kind": "type"
       },
       "EigenvectorOptions": {
         "kind": "type"
@@ -4758,6 +4791,9 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "GradientOptions": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -4771,6 +4807,9 @@
         "kind": "type"
       },
       "Help": {
+        "kind": "function"
+      },
+      "HermiteDenseOutput": {
         "kind": "function"
       },
       "HessenbergResult": {
@@ -4795,6 +4834,15 @@
         "kind": "type"
       },
       "ImportOptions": {
+        "kind": "type"
+      },
+      "IntegralInterpolant": {
+        "kind": "function"
+      },
+      "IntegralInterpolantOptions": {
+        "kind": "type"
+      },
+      "IntegralOptions": {
         "kind": "type"
       },
       "Interval": {
@@ -4852,6 +4900,9 @@
         "kind": "function"
       },
       "LatinHypercubeOptions": {
+        "kind": "type"
+      },
+      "LebedevRuleResult": {
         "kind": "type"
       },
       "Limit1": {
@@ -4980,6 +5031,9 @@
       "MonteCarloResult": {
         "kind": "type"
       },
+      "MultiIntegralOptions": {
+        "kind": "type"
+      },
       "MultinomialQMC": {
         "kind": "function"
       },
@@ -5019,7 +5073,22 @@
       "NDArrayInput": {
         "kind": "type"
       },
+      "NDNumericArray": {
+        "kind": "type"
+      },
+      "NDNumericInput": {
+        "kind": "type"
+      },
+      "NQuadOptionsInput": {
+        "kind": "type"
+      },
+      "NQuadRange": {
+        "kind": "type"
+      },
       "NelderMeadOptions": {
+        "kind": "type"
+      },
+      "NewtonCotesResult": {
         "kind": "type"
       },
       "NewtonOptions": {
@@ -5038,6 +5107,12 @@
         "kind": "type"
       },
       "NormalizationType": {
+        "kind": "type"
+      },
+      "NsumOptions": {
+        "kind": "type"
+      },
+      "NsumResult": {
         "kind": "type"
       },
       "NumberTypedArray": {
@@ -5063,6 +5138,9 @@
       },
       "ODESolution": {
         "kind": "type"
+      },
+      "OdeSolution": {
+        "kind": "function"
       },
       "OlsOptions": {
         "kind": "type"
@@ -5134,6 +5212,9 @@
         "kind": "type"
       },
       "PolynomialDegreeError": {
+        "kind": "function"
+      },
+      "PolynomialDenseOutput": {
         "kind": "function"
       },
       "PolynomialSizeError": {
@@ -5265,10 +5346,43 @@
       "QMCSeed": {
         "kind": "type"
       },
+      "QmcQuadEngineInput": {
+        "kind": "type"
+      },
+      "QmcQuadOptions": {
+        "kind": "type"
+      },
+      "QmcQuadResult": {
+        "kind": "type"
+      },
       "QuadOptions": {
         "kind": "type"
       },
       "QuadResult": {
+        "kind": "type"
+      },
+      "QuadVecNorm": {
+        "kind": "type"
+      },
+      "QuadVecOptions": {
+        "kind": "type"
+      },
+      "QuadVecOutput": {
+        "kind": "type"
+      },
+      "QuadVecResult": {
+        "kind": "type"
+      },
+      "QuadVecRule": {
+        "kind": "type"
+      },
+      "QuadWeight": {
+        "kind": "type"
+      },
+      "QuadWeightParam": {
+        "kind": "type"
+      },
+      "QuadgkOptions": {
         "kind": "type"
       },
       "RationalDimension": {
@@ -5289,7 +5403,16 @@
       "RemezType": {
         "kind": "type"
       },
+      "RiddersDerivativeOptions": {
+        "kind": "type"
+      },
+      "RiddersDerivativeResult": {
+        "kind": "type"
+      },
       "RidgeOptions": {
+        "kind": "type"
+      },
+      "RombOptions": {
         "kind": "type"
       },
       "RombergOptions": {
@@ -5299,6 +5422,9 @@
         "kind": "type"
       },
       "SWBootstrapResult": {
+        "kind": "type"
+      },
+      "SampleIntegralOptions": {
         "kind": "type"
       },
       "SampleNOptions": {
@@ -6396,6 +6522,9 @@
       "ctranspose": {
         "kind": "function"
       },
+      "cubature": {
+        "kind": "function"
+      },
       "cube": {
         "kind": "function"
       },
@@ -6415,6 +6544,9 @@
         "kind": "function"
       },
       "cumtrapz": {
+        "kind": "function"
+      },
+      "cumulativeSimpson": {
         "kind": "function"
       },
       "curl": {
@@ -6457,6 +6589,9 @@
         "kind": "function"
       },
       "degree": {
+        "kind": "function"
+      },
+      "del2": {
         "kind": "function"
       },
       "delannoy": {
@@ -6511,6 +6646,15 @@
         "kind": "function"
       },
       "differentialEvolution": {
+        "kind": "function"
+      },
+      "differentiate": {
+        "kind": "function"
+      },
+      "differentiateHessian": {
+        "kind": "function"
+      },
+      "differentiateJacobian": {
         "kind": "function"
       },
       "digamma": {
@@ -6622,6 +6766,9 @@
         "kind": "function"
       },
       "ecdf": {
+        "kind": "function"
+      },
+      "ediff1d": {
         "kind": "function"
       },
       "efimovFactor": {
@@ -6892,6 +7039,9 @@
         "kind": "function"
       },
       "fixedPoint": {
+        "kind": "function"
+      },
+      "fixedQuad": {
         "kind": "function"
       },
       "flatten": {
@@ -7332,6 +7482,18 @@
       "integerSqrt": {
         "kind": "function"
       },
+      "integral": {
+        "kind": "function"
+      },
+      "integral2": {
+        "kind": "function"
+      },
+      "integral3": {
+        "kind": "function"
+      },
+      "integralInterpolant": {
+        "kind": "function"
+      },
       "integrate": {
         "kind": "function"
       },
@@ -7732,6 +7894,9 @@
         "kind": "function"
       },
       "leastSquares": {
+        "kind": "function"
+      },
+      "lebedevRule": {
         "kind": "function"
       },
       "leftShift": {
@@ -8187,6 +8352,9 @@
       "newton": {
         "kind": "function"
       },
+      "newtonCotes": {
+        "kind": "function"
+      },
       "newtonInterp": {
         "kind": "function"
       },
@@ -8242,6 +8410,12 @@
         "kind": "function"
       },
       "not": {
+        "kind": "function"
+      },
+      "nquad": {
+        "kind": "function"
+      },
+      "nsum": {
         "kind": "function"
       },
       "nthRoot": {
@@ -8631,10 +8805,22 @@
       "ptp": {
         "kind": "function"
       },
+      "qmcQuad": {
+        "kind": "function"
+      },
       "qr": {
         "kind": "function"
       },
       "quad": {
+        "kind": "function"
+      },
+      "quad2d": {
+        "kind": "function"
+      },
+      "quadVec": {
+        "kind": "function"
+      },
+      "quadgk": {
         "kind": "function"
       },
       "quadprog": {
@@ -8814,6 +9000,9 @@
       "ridders": {
         "kind": "function"
       },
+      "riddersDerivative": {
+        "kind": "function"
+      },
       "ridge": {
         "kind": "function"
       },
@@ -8827,6 +9016,9 @@
         "kind": "function"
       },
       "risingFactorial": {
+        "kind": "function"
+      },
+      "romb": {
         "kind": "function"
       },
       "romberg": {
@@ -9043,6 +9235,9 @@
         "kind": "function"
       },
       "simpsonF64": {
+        "kind": "function"
+      },
+      "simpsonSamples": {
         "kind": "function"
       },
       "simpsons": {
@@ -9421,6 +9616,9 @@
         "kind": "function"
       },
       "transpose": {
+        "kind": "function"
+      },
+      "trapezoid": {
         "kind": "function"
       },
       "trapz": {
