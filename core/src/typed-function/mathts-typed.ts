@@ -12,14 +12,150 @@
  * @packageDocumentation
  */
 
-import typed, { create } from 'typed-function';
-import type {
-  TypedFunction,
-  TypedInstance,
-  SignatureFunction,
-  ReferTo,
-  ReferToSelf,
-} from 'typed-function';
+import {
+  typed as vendoredTyped,
+  create as vendoredCreate,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-typed-function';
+
+/** Compiled signature implementation type returned by `typed.find`. */
+type SignatureFunction = (...args: unknown[]) => unknown;
+/** Reference descriptor resolving to other signatures on the same typed function. */
+interface ReferTo {
+  /** Descriptor payload inspected by typed-function during construction. */
+  referTo: {
+    /** Referenced signature strings. */
+    references: string[];
+    /** Builder invoked with the resolved signature implementations. */
+    callback: (...fns: SignatureFunction[]) => SignatureFunction;
+  };
+}
+/** Self-reference descriptor resolving to the typed function being constructed. */
+interface ReferToSelf {
+  /** Descriptor payload inspected by typed-function during construction. */
+  referToSelf: {
+    /** Builder invoked with the constructed typed function. */
+    callback: (self: TypedFunction) => SignatureFunction;
+  };
+}
+/** Compiled signature record stored on a typed function. */
+type CompiledSignature = TypedFunction['_typedFunctionData']['signatures'][number];
+/** Main typed-function dispatcher instance interface. */
+interface TypedInstance {
+  /** Create a named typed function from a signature map. */
+  (name: string, signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedFunction;
+  /** Create an anonymous typed function from a signature map. */
+  (signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedFunction;
+  /** Merge or construct a typed function from variadic arguments. */
+  (
+    ...args: Array<
+      | string
+      | Record<string, SignatureImpl | ReferTo | ReferToSelf>
+      | TypedFunction
+      | (SignatureImpl & { signature: string })
+    >
+  ): TypedFunction;
+  /** Create a new isolated typed-function instance. */
+  create: () => TypedInstance;
+  /** Add a single type to the registry. */
+  addType: (
+    type: {
+      name: string;
+      test: (x: unknown) => boolean;
+      isAny?: boolean;
+      index?: number;
+      conversionsTo?: ConversionDef[];
+    },
+    beforeObjectTest?: boolean
+  ) => void;
+  /** Add multiple types to the registry. */
+  addTypes: (
+    types: Array<{
+      name: string;
+      test: (x: unknown) => boolean;
+      isAny?: boolean;
+      index?: number;
+      conversionsTo?: ConversionDef[];
+    }>,
+    before?: string | boolean
+  ) => void;
+  /** Add a type conversion. */
+  addConversion: (conversion: ConversionDef, options?: { override?: boolean }) => void;
+  /** Add multiple type conversions. */
+  addConversions: (conversions: ConversionDef[], options?: { override?: boolean }) => void;
+  /** Remove a registered type conversion. */
+  removeConversion: (conversion: ConversionDef) => void;
+  /** Clear all types and conversions. */
+  clear: () => void;
+  /** Clear all conversions while keeping registered types. */
+  clearConversions: () => void;
+  /** Find the implementation function for a signature. */
+  find: (
+    fn: TypedFunction,
+    signature: string | string[],
+    options?: { exact?: boolean }
+  ) => SignatureFunction;
+  /** Find the full compiled signature object for a signature. */
+  findSignature: (
+    fn: TypedFunction,
+    signature: string | string[],
+    options?: { exact?: boolean }
+  ) => CompiledSignature;
+  /** Resolve which signature would be invoked for the given arguments. */
+  resolve: (fn: TypedFunction, args: ArrayLike<unknown>) => CompiledSignature | null;
+  /** Convert a value to a registered target type. */
+  convert: (value: unknown, typeName: string) => unknown;
+  /** Check whether a value is a typed function. */
+  isTypedFunction: (entity: unknown) => entity is TypedFunction;
+  /** Create a reference to other signatures. */
+  referTo: (...args: [...string[], (...fns: SignatureFunction[]) => SignatureImpl]) => ReferTo;
+  /** Create a reference to the typed function itself. */
+  referToSelf: (callback: (self: TypedFunction) => SignatureImpl) => ReferToSelf;
+  /** Create a mismatch error for invalid arguments. */
+  createError: (
+    name: string,
+    args: ArrayLike<unknown>,
+    signatures: CompiledSignature[]
+  ) => TypeError & {
+    data: {
+      category: 'wrongType' | 'tooFewArgs' | 'tooManyArgs' | 'mismatch';
+      fn: string;
+      index?: number;
+      actual?: string[];
+      expected?: string[];
+      expectedLength?: number;
+    };
+  };
+  /** Handler invoked when no signature matches. */
+  onMismatch: (name: string, args: ArrayLike<unknown>, signatures: CompiledSignature[]) => never;
+  /** Default mismatch error thrower. */
+  throwMismatchError: (
+    name: string,
+    args: ArrayLike<unknown>,
+    signatures: CompiledSignature[]
+  ) => never;
+  /** Counter of typed functions created by this instance. */
+  createCount: number;
+  /** Whether to warn about deprecated `this` usage inside signatures. */
+  warnAgainstDeprecatedThis: boolean;
+  /** Internal: find a registered type record by name. */
+  _findType: (name: string) => {
+    name: string;
+    test: (x: unknown) => boolean;
+    isAny?: boolean;
+    index?: number;
+    conversionsTo?: ConversionDef[];
+  };
+  /** Initialize optional WASM dispatch support. */
+  init: (options?: { preferWasm?: boolean; wasmPath?: string }) => Promise<boolean>;
+  /** Return whether WASM dispatch is active. */
+  isWasmEnabled: () => boolean;
+  /** Reset WASM initialization state (for testing). */
+  resetWasm: () => void;
+}
+
+const typed: TypedInstance = vendoredTyped;
+const create: () => TypedInstance = vendoredCreate;
 
 // WASM initialization state
 let wasmInitialized = false;

@@ -38,8 +38,9 @@
 
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '../../typed-function/number-input.js';
-import typedFunction from 'typed-function';
-import { factory } from './factory.js';
+import type { TypedInstance } from '../../typed-function/mathts-typed.js';
+import { typed as typedFunction } from '@danielsimonjr/mathts-typed-function';
+import { factory, type FactoryFunction } from './factory.js';
 import {
   isAccessorNode,
   isArray,
@@ -245,10 +246,15 @@ export const fractionToNumberConversion: {
  * @param dependencies Object with data types like Complex and BigNumber
  * @returns The typed function
  */
-export const createTyped = /* #__PURE__ */ factory(
+export const createTyped: FactoryFunction<TypedInstance> = /* #__PURE__ */ factory(
   'typed',
   dependencies,
-  function createTyped({ BigNumber, Complex, DenseMatrix, Fraction }: TypedDependencies) {
+  function createTyped({
+    BigNumber,
+    Complex,
+    DenseMatrix,
+    Fraction,
+  }: TypedDependencies): TypedInstance {
     // TODO: typed-function must be able to silently ignore signatures with unknown data types
 
     // get a new instance of typed-function

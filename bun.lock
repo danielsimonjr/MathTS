@@ -5,7 +5,6 @@
     "": {
       "name": "mathts",
       "dependencies": {
-        "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
         "workerpool": "npm:@danielsimonjr/workerpool@10.2.2",
       },
       "devDependencies": {
@@ -92,7 +91,6 @@
         "@danielsimonjr/mathts-numbers": "^0.3.1",
         "@danielsimonjr/mathts-parallel": "^0.13.0",
         "@danielsimonjr/mathts-statistics": "^0.7.0",
-        "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -109,7 +107,7 @@
       "name": "@danielsimonjr/mathts-core",
       "version": "0.32.0",
       "dependencies": {
-        "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
+        "@danielsimonjr/mathts-typed-function": "^0.3.0",
       },
       "devDependencies": {
         "tsdown": "^0.23.0",
@@ -156,7 +154,6 @@
         "@danielsimonjr/mathts-parallel": "^0.13.0",
         "@danielsimonjr/mathts-statistics": "^0.7.0",
         "@danielsimonjr/mathts-trigonometry": "^0.2.6",
-        "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -241,9 +238,6 @@
     "packages/typed-function": {
       "name": "@danielsimonjr/mathts-typed-function",
       "version": "0.3.0",
-      "dependencies": {
-        "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4",
-      },
       "devDependencies": {
         "tsdown": "^0.23.0",
         "typescript": "^7.0.2",
@@ -964,7 +958,7 @@
 
     "turbo": ["turbo@2.10.12", "", { "optionalDependencies": { "@turbo/darwin-64": "2.10.12", "@turbo/darwin-arm64": "2.10.12", "@turbo/linux-64": "2.10.12", "@turbo/linux-arm64": "2.10.12", "@turbo/windows-64": "2.10.12", "@turbo/windows-arm64": "2.10.12" }, "bin": "bin/turbo" }, "sha512-AswgMPnpOoaVZHrrSBejETzEbuIA69OVGwfkHwfrY0A23VjWXBANzgq9+OymWOHAIArB7D1+1z498WY8fGg1Jw=="],
 
-    "typed-function": ["@danielsimonjr/typed-function@5.0.0-alpha.4", "", {}, "sha512-8frL4OQGbB2v9NnKf4Uc92GBQZ9p9F8HbkfJlceiTEkpgJU7DWCC1x4evdxRdsW/tKyJkEqNQX9z3dueUEea1g=="],
+    "typed-function": ["typed-function@4.2.1", "", {}, "sha512-EGjWssW7Tsk4DGfE+5yluuljS1OGYWiI1J6e8puZz9nTMM51Oug8CD5Zo4gWMsOhq5BI+1bF+rWTm4Vbj3ivRA=="],
 
     "typed-function-upstream": ["typed-function@4.2.1", "", {}, "sha512-EGjWssW7Tsk4DGfE+5yluuljS1OGYWiI1J6e8puZz9nTMM51Oug8CD5Zo4gWMsOhq5BI+1bF+rWTm4Vbj3ivRA=="],
 
@@ -1001,8 +995,6 @@
     "@jridgewell/trace-mapping/@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.5.5", "", {}, "sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og=="],
 
     "mathjs/fraction.js": ["fraction.js@5.2.1", "", {}, "sha512-Ah6t/7YCYjrPUFUFsOsRLMXAdnYM+aQwmojD2Ayb/Ezr82SwES0vuyQ8qZ3QO8n9j7W14VJuVZZet8U3bhSdQQ=="],
-
-    "mathjs/typed-function": ["typed-function@4.2.1", "", {}, "sha512-EGjWssW7Tsk4DGfE+5yluuljS1OGYWiI1J6e8puZz9nTMM51Oug8CD5Zo4gWMsOhq5BI+1bF+rWTm4Vbj3ivRA=="],
 
     "tsdown/obug": ["obug@2.1.4", "", {}, "sha512-4a+OsYv9UktOJKE+l1A4OufDgdRF9PifWj+tJnHURo/P+WOxpG4GzUFL9qCalmWauao6ogiG+QvnCovwPoyAWA=="],
 

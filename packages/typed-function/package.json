@@ -18,6 +18,8 @@
   },
   "files": [
     "dist",
+    "vendor/LICENSE",
+    "vendor/NOTICE",
     "README.md",
     "LICENSE"
   ],
@@ -45,9 +47,7 @@
     },
     "sourcemap": true
   },
-  "dependencies": {
-    "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"
-  },
+  "dependencies": {},
   "devDependencies": {
     "tsdown": "^0.23.0",
     "typescript": "^7.0.2",

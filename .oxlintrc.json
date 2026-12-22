@@ -22,6 +22,7 @@
     "assembly/src/ops/**",
     "assembly/src/env/**",
     "assembly/src/types/**",
+    "packages/typed-function/vendor/**",
     "**/*.d.ts"
   ],
   "rules": {
