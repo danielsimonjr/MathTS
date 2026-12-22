@@ -1,6 +1,7 @@
 import { Complex } from '@danielsimonjr/mathts-core';
 import { arraySize, factory } from '@danielsimonjr/mathts-core/internal';
 import { fftCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';
+import { runBoxedFft1D, type Fft1DOptions, type FftNorm } from '../../signal/fft-axis-core.js';
 import { complexToInterleaved } from './complex-to-interleaved.js';
 import { isMatrix } from '../../shared/is.js';
 
@@ -71,7 +72,10 @@ interface Dependencies {
 const name = 'ifft';
 const dependencies = ['typed', 'fft', 'dotDivide', 'conj', 'complex'];
 
-function buildIfft({ typed, fft, dotDivide, conj, complex }: Dependencies, extended: boolean) {
+function buildIfft(
+  { typed, fft, dotDivide, conj, complex }: Dependencies,
+  boxedFft1D?: typeof runBoxedFft1D
+) {
   /** The inverse transform of a whole array or Matrix (every axis). */
   const inverse = function (arr: ComplexArrayND | Matrix): ComplexArrayND | Matrix {
     const size = isMatrix(arr) ? (arr as Matrix).size() : arraySize(arr);
@@ -145,7 +149,7 @@ function buildIfft({ typed, fft, dotDivide, conj, complex }: Dependencies, exten
    */
   return typed(name, {
     'Array | Matrix': inverse,
-    ...(extended && {
+    ...(boxedFft1D !== undefined && {
       // NumPy `ifft(a, n)`: the input is cropped or zero-padded to length `n` first, so the
       // result has `n` bins. One axis only; an N-dimensional input has no single length to set.
       'Array | Matrix, number': function (
@@ -165,17 +169,50 @@ function buildIfft({ typed, fft, dotDivide, conj, complex }: Dependencies, exten
         const out = inverse(sized as ComplexArrayND);
         return isMatrix(arr) ? (arr as Matrix).create(out as unknown[]) : out;
       },
+      'Array | Matrix, Object': function (
+        arr: ComplexArrayND | Matrix,
+        opts: Fft1DOptions
+      ): ComplexArrayND | Matrix {
+        const out = boxedFft1D('ifft', arr, true, complex, opts);
+        return isMatrix(arr) ? (arr as Matrix).create(out) : (out as ComplexArrayND);
+      },
+      'Array | Matrix, number, number | Object': function (
+        arr: ComplexArrayND | Matrix,
+        n: number,
+        axisOrOpts: number | Fft1DOptions
+      ): ComplexArrayND | Matrix {
+        const out = boxedFft1D('ifft', arr, true, complex, n, axisOrOpts);
+        return isMatrix(arr) ? (arr as Matrix).create(out) : (out as ComplexArrayND);
+      },
+      'Array | Matrix, number, number, string': function (
+        arr: ComplexArrayND | Matrix,
+        n: number,
+        axis: number,
+        norm: FftNorm
+      ): ComplexArrayND | Matrix {
+        const out = boxedFft1D('ifft', arr, true, complex, n, axis, norm);
+        return isMatrix(arr) ? (arr as Matrix).create(out) : (out as ComplexArrayND);
+      },
+      Float64Array: function (arr: Float64Array): unknown[] {
+        return boxedFft1D('ifft', arr, true, complex);
+      },
+      'Float64Array, number | Object': function (
+        arr: Float64Array,
+        nOrOpts: number | Fft1DOptions
+      ): unknown[] {
+        return boxedFft1D('ifft', arr, true, complex, nOrOpts);
+      },
     }),
   });
 }
 
 export const createIfft = /* #__PURE__ */ factory(name, dependencies, (deps: Dependencies) =>
-  buildIfft(deps, true)
+  buildIfft(deps, runBoxedFft1D)
 );
 
 export const createSelectedIfft = /* #__PURE__ */ factory(
   name,
   dependencies.filter((dependency) => dependency !== 'complex'),
   (deps: Omit<Dependencies, 'complex'>) =>
-    buildIfft({ ...deps, complex: (re, im) => new Complex(re, im) }, false)
+    buildIfft({ ...deps, complex: (re, im) => new Complex(re, im) }, undefined)
 );

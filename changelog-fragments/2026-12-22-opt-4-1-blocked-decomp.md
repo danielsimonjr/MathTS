@@ -1,0 +1,1 @@
+- perf(matrix): add right-looking blocked WASM-GEMM paths for `lu`, `cholesky`, and `qr` at leading dimension >= 256 (Refs #1803)

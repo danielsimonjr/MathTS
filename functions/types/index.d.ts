@@ -1,5 +1,5 @@
 import type { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
-import { Fraction } from 'fraction.js';
+import { Fraction } from '@danielsimonjr/mathts-core';
 
 export { Fraction };
 

@@ -1,22 +1,13 @@
-import type { VectorSignatures } from '../shared/vector-transform.js';
 /**
- * numpy.fft-style helpers built on top of the package's own exported `fft`/`ifft`
- * (the typed-function factories in `../matrix-functions/spectral/fft.ts` / `../matrix-functions/spectral/ifft.ts`, wired
- * as the public `fft`/`ifft` in `../factories/index.ts`). Those already handle
- * non-power-of-2 lengths correctly (via chirp-z transform), so the helpers here
- * never need to zero-pad.
+ * `numpy.fft` / `scipy.fft`-compatible Fourier transform helpers built on
+ * {@link fftExactFloat64} via the shared N-D engine in `./nd-fft-core.js`.
+ *
+ * Every transform handles arbitrary lengths (exact Bluestein chirp-z for
+ * non-power-of-two lengths, radix-2 for powers of two) and supports unified
+ * `n`/`s`, `axis`/`axes`, and `norm` (`'backward' | 'ortho' | 'forward'`) options.
  *
  * @packageDocumentation
  */
-import { createFft } from '../matrix-functions/spectral/fft.js';
-import { createIfft } from '../matrix-functions/spectral/ifft.js';
-import {
-  createDotDivide,
-  createExp,
-  createLog2,
-  factoryScope,
-} from '@danielsimonjr/mathts-arithmetic/internal';
-import { assertAllocSize } from '../shared/limits.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   DenseMatrix,
@@ -27,205 +18,164 @@ import {
 import {
   collectionSize,
   type VectorMatrix,
-  boxedOfNative,
   denseOfSize,
   sparseOfSize,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { isMatrix } from '../shared/is.js';
-import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
+import { isMatrix } from '../shared/is.js';
+import { assertAllocSize } from '../shared/limits.js';
 import {
   fftshiftVector as fftshiftGeneric,
   ifftshiftVector as ifftshiftGeneric,
 } from './transforms/fft.js';
+import {
+  inferShape,
+  normalizeSignalAxis,
+  parseFft1DArgs,
+  parseFftNDArgs,
+  runFftND,
+  runHfft1D,
+  runHfftND,
+  runIhfft1D,
+  runIhfftND,
+  runIrfft1D,
+  runIrfftND,
+  runRfft1D,
+  runRfftND,
+  unwrapToNestedArray,
+  type ComplexSplit,
+  type Fft1DOptions,
+  type FftNDOptions,
+  type FftNorm,
+} from './nd-fft-core.js';
 
-/** Minimal complex shape used to normalize typed-function outputs (number or Complex). */
-interface ComplexLike {
-  re: number;
-  im: number;
-}
-
-// `fft`/`ifft` are exported as the typed-function factory's inferred `unknown` result
-// (see `createFft`/`createIfft`'s callback return type) — narrow to callable once here.
-// Standalone domain imports need only the transform dependencies.
-type Transform = (input: unknown) => unknown;
-let localTransforms: { fft: Transform; ifft: Transform } | undefined;
-function transforms() {
-  if (factoryScope.fft && factoryScope.ifft)
-    return factoryScope as { fft: Transform; ifft: Transform };
-  if (!localTransforms) {
-    const deps = {
-      ...factoryScope,
-      exp: createExp(factoryScope as Parameters<typeof createExp>[0]),
-      log2: createLog2(factoryScope as Parameters<typeof createLog2>[0]),
-      dotDivide: createDotDivide(factoryScope as Parameters<typeof createDotDivide>[0]),
-      tau: 2 * Math.PI,
-      i: complex(0, 1),
-    };
-    const fft = createFft(deps as Parameters<typeof createFft>[0]);
-    const ifft = createIfft({ ...deps, fft } as Parameters<typeof createIfft>[0]);
-    localTransforms = { fft: fft as Transform, ifft: ifft as Transform };
-  }
-  return localTransforms;
-}
-const complex = (re: number, im: number) =>
-  (factoryScope.complex as (r: number, i: number) => unknown)(re, im);
-
-/** Normalize a value returned by the typed `fft`/`ifft` (plain number or Complex instance). */
-function toReIm(value: unknown): ComplexLike {
-  if (typeof value === 'number') {
-    return { re: value, im: 0 };
-  }
-  const c = value as ComplexLike;
-  return { re: c.re, im: c.im };
-}
-
-/** A Matrix becomes its nested-array data; a plain array passes through. */
-function unwrapInput(fn: string, x: unknown): unknown[] {
-  // A matrix of either family (a `@danielsimonjr/mathts-matrix` matrix is boxed first, #1878).
-  const boxed = boxedOfNative(x);
-  const data = isMatrix(boxed) ? (boxed as { valueOf(): unknown }).valueOf() : boxed;
-  if (ArrayBuffer.isView(data) && !(data instanceof DataView)) {
-    return Array.from(data as ArrayBufferView & ArrayLike<unknown>);
-  }
-  if (!Array.isArray(data)) {
-    throw new TypeError(`${fn}: expected an array or Matrix (got ${typeof data})`);
-  }
-  return data;
-}
-
-/** Validate an optional transform length `n` (numpy.fft: a non-negative integer). */
-function checkLength(fn: string, n: unknown): number | undefined {
-  if (n === undefined) return undefined;
-  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
-    throw new RangeError(`${fn}: n must be a non-negative integer (got ${String(n)})`);
-  }
-  assertAllocSize(fn, [n]);
-  return n;
-}
+export type { ComplexSplit, Fft1DOptions, FftNDOptions, FftNorm };
 
 /**
- * numpy.fft length rule: pad `x` with zeros to `n`, or drop its trailing samples when `n`
- * is smaller than the length.
- */
-function resizeSignal(x: unknown[], n: number | undefined): unknown[] {
-  if (n === undefined || n === x.length) return x;
-  const out = x.slice(0, n);
-  while (out.length < n) out.push(0);
-  return out;
-}
-
-function rfft1d(x: unknown[], n?: number): { re: number[]; im: number[] } {
-  x = resizeSignal(x, n);
-  const len = x.length;
-  // An empty signal has no bins. floor(0/2)+1 would give one bin and read past the end (#988).
-  if (len === 0) return { re: [], im: [] };
-  const full = transforms().fft(x) as unknown[];
-  const keep = Math.floor(len / 2) + 1;
-  const re = new Array<number>(keep);
-  const im = new Array<number>(keep);
-  for (let i = 0; i < keep; i++) {
-    const c = toReIm(full[i]);
-    re[i] = c.re;
-    im[i] = c.im;
-  }
-  return { re, im };
-}
-
-function rfftNd(x: unknown[], n?: number): { re: unknown[]; im: unknown[] } {
-  if (x.length > 0 && Array.isArray(x[0])) {
-    const parts = x.map((row) => rfftNd(row as unknown[], n));
-    return { re: parts.map((p) => p.re), im: parts.map((p) => p.im) };
-  }
-  return rfft1d(x, n);
-}
-
-/**
- * Real FFT: compute the full FFT of a real signal and keep only the first
- * `floor(n/2)+1` bins — the non-redundant half of the conjugate-symmetric spectrum.
- * A 2-D (or deeper) input transforms along its last axis, as NumPy does. A Matrix is
- * unwrapped; the result is always plain arrays.
+ * Real FFT: compute the 1-D discrete Fourier transform of a real signal along `axis`
+ * (default last axis) and keep only the non-redundant first `floor(n/2) + 1` bins.
  *
- * @param x Real input signal (1-D array, N-D nested array or Matrix)
- * @param n Length of the transformed axis (numpy.fft.rfft `n`): the input is zero-padded or
- *   cropped to `n` along its last axis. Default: the axis length.
- * @returns `{ re, im }`, with the last axis of length `floor(n/2)+1`
+ * Matches `numpy.fft.rfft` / `scipy.fft.rfft`. Accepts positional `(x, n?, axis?, norm?)`
+ * or an options object `(x, { n?, axis?, norm? })`. A Matrix is unwrapped; the result is
+ * always plain arrays.
+ *
+ * @param x - Real input signal (1-D array, N-D nested array, TypedArray, or Matrix)
+ * @param nOrOpts - Transform length `n` (zero-padded or cropped), or `{ n?, axis?, norm? }`
+ * @param axisOrOpts - Axis index (default `-1`), or `{ axis?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` with the transformed axis of length `floor(n/2) + 1`
  *
  * @example
- * rfft([1, 2, 3], 4); // re [6, -2, 2], im [0, -2, 0]
+ * rfft([1, 2, 3], 4); // { re: [6, -2, 2], im: [0, -2, 0] }
  */
-export function rfft(x: number[], n?: number): { re: number[]; im: number[] };
-export function rfft(x: number[][], n?: number): { re: number[][]; im: number[][] };
-export function rfft(x: unknown, n?: number): { re: unknown; im: unknown };
-export function rfft(x: unknown, n?: number): { re: unknown; im: unknown } {
-  const length = checkLength('rfft', n);
-  const data = unwrapInput('rfft', x);
-  // `arraySize` reads the first row only, so `validate` rejects a ragged array, as `fft` does.
-  validate(data, arraySize(data));
-  return rfftNd(data, length);
+export function rfft(
+  x: number[],
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): { re: number[]; im: number[] };
+export function rfft(
+  x: number[][],
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function rfft(
+  x: unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function rfft(
+  x: unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { n, axis, norm: resolvedNorm } = parseFft1DArgs('rfft', nOrOpts, axisOrOpts, norm);
+  return runRfft1D('rfft', x, n, axis, resolvedNorm);
 }
 
 /**
- * Inverse real FFT: reconstruct the full conjugate-symmetric spectrum of length `n`
- * from the non-redundant half produced by {@link rfft} (bins `n/2+1..n-1` are the
- * conjugates of bins `n/2-1..1`), inverse-FFT it, and return the real parts.
+ * Inverse real FFT: reconstruct a real signal along `axis` (default last axis) from
+ * the non-redundant Hermitian half-spectrum produced by {@link rfft}.
  *
- * @param spec `{ re, im }` half-spectrum (bins `0..floor(n/2)`); each part is an array, a
- *   typed array or a Matrix
- * @param n Length of the reconstructed real signal. Default (numpy.fft.irfft): `2 * (m - 1)`,
- *   where `m` is the number of bins, which inverts `rfft` of an even-length signal.
- * @returns Real-valued signal of length `n`
+ * Matches `numpy.fft.irfft` / `scipy.fft.irfft`. Accepts positional `(spec, n?, axis?, norm?)`
+ * or an options object `(spec, { n?, axis?, norm? })`.
+ *
+ * @param spec - Half-spectrum (`{ re, im }` or array of numbers / `{ re, im }` objects)
+ * @param nOrOpts - Reconstructed signal length (default `2 * (m - 1)`), or `{ n?, axis?, norm? }`
+ * @param axisOrOpts - Axis index (default `-1`), or `{ axis?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns Real-valued signal of length `n` along the transformed axis
  */
-export function irfft(spec: { re: unknown; im: unknown }, n?: number): number[] {
-  const checked = checkLength('irfft', n);
-  if (spec === null || typeof spec !== 'object') {
-    throw new TypeError('irfft: expected a { re, im } half-spectrum');
+export function irfft(
+  spec: { re: number[]; im: number[] },
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): number[];
+export function irfft(
+  spec: { re: number[][]; im: number[][] },
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): number[][];
+export function irfft(
+  spec: { re: unknown; im: unknown } | unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): number[];
+export function irfft(
+  spec: unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): unknown {
+  if (spec === null || (typeof spec !== 'object' && !Array.isArray(spec))) {
+    throw new TypeError('irfft: expected a { re, im } half-spectrum or array');
   }
-  const re = unwrapInput('irfft', spec.re) as number[];
-  const im = unwrapInput('irfft', spec.im) as number[];
-  if (checked === undefined && re.length === 0) return [];
-  n = checked ?? 2 * (re.length - 1);
-  // A length-0 signal has no samples. floor(0/2)+1 would build one NaN bin (#988).
-  if (n === 0) return [];
-  const halfLen = Math.floor(n / 2) + 1;
-  const full: unknown[] = new Array(n);
-  for (let i = 0; i < halfLen; i++) {
-    full[i] = complex(re[i], im[i]);
-  }
-  for (let i = halfLen; i < n; i++) {
-    const mirror = toReIm(full[n - i]);
-    full[i] = complex(mirror.re, -mirror.im);
-  }
-  const result = transforms().ifft(full) as unknown[];
-  return result.map((v) => toReIm(v).re);
+  const { n, axis, norm: resolvedNorm } = parseFft1DArgs('irfft', nOrOpts, axisOrOpts, norm);
+  return runIrfft1D('irfft', spec, n, axis, resolvedNorm);
 }
 
 /**
- * Roll the first axis, then every sub-array: with no `axes` argument `numpy.fft.fftshift` shifts
- * every axis of an N-D input, and a nested array or a 2-D Matrix is one.
+ * Roll the selected axes of a nested array (when `axisSet` is omitted, every axis rolls).
  */
-function shiftEveryAxis(x: unknown[], roll: (a: unknown[]) => unknown[]): unknown[] {
-  // NumPy has no ragged array. `arraySize` reads the first row only, so `validate` rejects one.
-  validate(x, arraySize(x));
-  return shiftAxes(x, roll);
-}
-
-/** The recursion of {@link shiftEveryAxis}, after the shape check. */
-function shiftAxes(x: unknown[], roll: (a: unknown[]) => unknown[]): unknown[] {
-  const rolled = roll(x);
+function shiftSelectedAxes(
+  x: unknown[],
+  roll: (a: unknown[]) => unknown[],
+  axisSet: ReadonlySet<number> | undefined,
+  depth: number
+): unknown[] {
+  const rolled = axisSet === undefined || axisSet.has(depth) ? roll(x) : x.slice();
   return rolled.some(Array.isArray)
-    ? rolled.map((row) => (Array.isArray(row) ? shiftAxes(row, roll) : row))
+    ? rolled.map((row) =>
+        Array.isArray(row) ? shiftSelectedAxes(row, roll, axisSet, depth + 1) : row
+      )
     : rolled;
 }
 
 function spectrumShift(name: string, roll: (data: unknown[]) => unknown[]) {
   function shift(
-    x: VectorMatrix
+    x: VectorMatrix,
+    axes?: number | readonly number[]
   ): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>;
-  function shift(x: number[]): number[];
-  function shift(x: unknown): unknown[];
-  function shift(x: unknown) {
-    const shifted = shiftEveryAxis(unwrapInput(name, x), roll);
+  function shift(x: number[], axes?: number | readonly number[]): number[];
+  function shift(x: unknown, axes?: number | readonly number[]): unknown[];
+  function shift(x: unknown, axes?: number | readonly number[]) {
+    const raw = unwrapToNestedArray(name, x);
+    const shape = inferShape(name, raw);
+    let axisSet: Set<number> | undefined;
+    if (axes !== undefined) {
+      const list = Array.isArray(axes) ? axes : [axes];
+      axisSet = new Set<number>();
+      for (const ax of list) {
+        axisSet.add(normalizeSignalAxis(name, ax, shape.length));
+      }
+    }
+    const shifted = shiftSelectedAxes(raw, roll, axisSet, 0);
     if (isNativeMatrix(x)) {
       const dense =
         x.rows && x.cols
@@ -239,22 +189,48 @@ function spectrumShift(name: string, roll: (data: unknown[]) => unknown[]) {
       ? sparseOfSize(shifted as unknown[][], dims)
       : denseOfSize(shifted, dims);
   }
-  return mathTyped<VectorSignatures<unknown[]>>(name, { any: shift }) as typeof shift;
+  return mathTyped<
+    Record<'any' | 'any, number | Array | undefined', (...args: never[]) => unknown>
+  >(name, {
+    any: shift,
+    'any, number | Array | undefined': shift,
+  }) as typeof shift;
 }
 
-/** Move zero frequency to the center along every axis, retaining a matrix's shape and storage. */
-export const fftshift = spectrumShift('fftshift', fftshiftGeneric);
+/**
+ * Move zero frequency to the center along the specified `axes` (default: all axes),
+ * retaining a Matrix's shape and storage. Matches `numpy.fft.fftshift`.
+ *
+ * @param x - Input array, nested array, TypedArray, or Matrix
+ * @param axes - Optional axis index or array of axis indices to shift (supports negative axes)
+ * @returns Shifted array or Matrix
+ */
+export const fftshift = /* #__PURE__ */ spectrumShift('fftshift', fftshiftGeneric);
 
-/** Undo the frequency shift along every axis, retaining a matrix's shape and storage. */
-export const ifftshift = spectrumShift('ifftshift', ifftshiftGeneric);
+/**
+ * Undo {@link fftshift} along the specified `axes` (default: all axes),
+ * retaining a Matrix's shape and storage. Matches `numpy.fft.ifftshift`.
+ *
+ * @param x - Input array, nested array, TypedArray, or Matrix
+ * @param axes - Optional axis index or array of axis indices to shift (supports negative axes)
+ * @returns Unshifted array or Matrix
+ */
+export const ifftshift = /* #__PURE__ */ spectrumShift('ifftshift', ifftshiftGeneric);
 
 /**
  * DFT sample frequencies: `[0, 1, ..., ceil(n/2)-1, -floor(n/2), ..., -1] / (n*d)`.
  *
- * @param n Number of samples
- * @param d Sample spacing (default 1)
+ * @param n - Number of samples
+ * @param d - Sample spacing (default `1`)
+ * @returns Sample frequency bins of length `n`
  */
 export function fftfreq(n: number, d: number = 1): number[] {
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
+    throw new RangeError(`fftfreq: n must be a non-negative integer (got ${String(n)})`);
+  }
+  if (typeof d !== 'number' || d === 0 || Number.isNaN(d)) {
+    throw new RangeError(`fftfreq: d must be a nonzero finite number (got ${String(d)})`);
+  }
   assertAllocSize('fftfreq', [n]);
   const result = new Array<number>(n);
   const posCount = Math.ceil(n / 2);
@@ -271,10 +247,17 @@ export function fftfreq(n: number, d: number = 1): number[] {
 /**
  * DFT sample frequencies matching {@link rfft} output: `[0, 1, ..., floor(n/2)] / (n*d)`.
  *
- * @param n Number of samples
- * @param d Sample spacing (default 1)
+ * @param n - Number of samples
+ * @param d - Sample spacing (default `1`)
+ * @returns Non-negative sample frequency bins of length `floor(n/2) + 1`
  */
 export function rfftfreq(n: number, d: number = 1): number[] {
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
+    throw new RangeError(`rfftfreq: n must be a non-negative integer (got ${String(n)})`);
+  }
+  if (typeof d !== 'number' || d === 0 || Number.isNaN(d)) {
+    throw new RangeError(`rfftfreq: d must be a nonzero finite number (got ${String(d)})`);
+  }
   assertAllocSize('rfftfreq', [n]);
   if (n === 0) return [];
   const half = Math.floor(n / 2);
@@ -285,20 +268,480 @@ export function rfftfreq(n: number, d: number = 1): number[] {
   return result;
 }
 
-/** Split a nested array of Complex bins into nested re and im arrays of the same shape. */
-function splitComplex(x: unknown, part: 're' | 'im'): unknown {
-  return Array.isArray(x) ? x.map((v) => splitComplex(v, part)) : toReIm(x)[part];
+/**
+ * N-dimensional discrete Fourier transform, matching `numpy.fft.fftn` / `scipy.fft.fftn`.
+ *
+ * Transforms over `axes` (default: all axes) with optional target shape `s` and normalization
+ * `norm`. Accepts real or complex (`{ re, im }` or Complex-entry) inputs, Matrices, and TypedArrays.
+ *
+ * @param x - Real or complex N-D input array or Matrix
+ * @param sOrOpts - Target lengths `s` per axis, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices to transform, or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` nested arrays of the transformed shape
+ */
+export function fftn(
+  x: number[],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[]; im: number[] };
+export function fftn(
+  x: number[][],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function fftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function fftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('fftn', sOrOpts, axesOrOpts, norm);
+  return runFftND('fftn', x, false, undefined, s, axes, resolvedNorm);
 }
 
 /**
- * N-D FFT over every axis, as NumPy `fftn`: a 1-D input equals `fft`, a 2-D input runs rows
- * and then columns. Delegates to the package's N-dimensional `fft`. A Matrix is unwrapped;
- * the result is always plain arrays.
+ * N-dimensional inverse discrete Fourier transform, matching `numpy.fft.ifftn` / `scipy.fft.ifftn`.
+ *
+ * @param x - Real or complex (`{ re, im }` or nested array) N-D input
+ * @param sOrOpts - Target lengths `s` per axis, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices to transform, or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` nested arrays of the inverse-transformed shape
  */
-export function fftn(x: number[]): { re: number[]; im: number[] };
-export function fftn(x: number[][]): { re: number[][]; im: number[][] };
-export function fftn(x: unknown): { re: unknown; im: unknown };
-export function fftn(x: unknown): { re: unknown; im: unknown } {
-  const full = transforms().fft(unwrapInput('fftn', x));
-  return { re: splitComplex(full, 're'), im: splitComplex(full, 'im') };
+export function ifftn(
+  x: number[] | ComplexSplit<number[]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[]; im: number[] };
+export function ifftn(
+  x: number[][] | ComplexSplit<number[][]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function ifftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function ifftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('ifftn', sOrOpts, axesOrOpts, norm);
+  return runFftND('ifftn', x, true, undefined, s, axes, resolvedNorm);
+}
+
+/**
+ * 2-dimensional discrete Fourier transform along the last two axes (default `[-2, -1]`),
+ * matching `numpy.fft.fft2` / `scipy.fft.fft2` / MATLAB `fft2`.
+ *
+ * @param x - Real or complex 2-D (or higher-rank) array or Matrix
+ * @param sOrOpts - Target `[rows, cols]` shape, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Two axis indices (default `[-2, -1]`), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` nested arrays of the 2-D spectrum
+ */
+export function fft2(
+  x: number[][] | ComplexSplit<number[][]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function fft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function fft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('fft2', sOrOpts, axesOrOpts, norm);
+  return runFftND('fft2', x, false, 2, s, axes, resolvedNorm);
+}
+
+/**
+ * 2-dimensional inverse discrete Fourier transform along the last two axes (default `[-2, -1]`),
+ * matching `numpy.fft.ifft2` / `scipy.fft.ifft2` / MATLAB `ifft2`.
+ *
+ * @param x - Real or complex 2-D (or higher-rank) spectrum
+ * @param sOrOpts - Target `[rows, cols]` shape, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Two axis indices (default `[-2, -1]`), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` nested arrays of the reconstructed 2-D signal
+ */
+export function ifft2(
+  x: number[][] | ComplexSplit<number[][]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function ifft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function ifft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('ifft2', sOrOpts, axesOrOpts, norm);
+  return runFftND('ifft2', x, true, 2, s, axes, resolvedNorm);
+}
+
+/**
+ * 2-dimensional real FFT, matching `numpy.fft.rfft2` / `scipy.fft.rfft2`.
+ * Performs a real FFT along the last transformed axis and complex FFT along the first.
+ *
+ * @param x - Real 2-D (or higher-rank) input array or Matrix
+ * @param sOrOpts - Target shape `s`, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default `[-2, -1]`), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` with the last transformed axis of length `floor(s[-1]/2) + 1`
+ */
+export function rfft2(
+  x: number[][],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function rfft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function rfft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('rfft2', sOrOpts, axesOrOpts, norm);
+  return runRfftND('rfft2', x, 2, s, axes, resolvedNorm);
+}
+
+/**
+ * 2-dimensional inverse real FFT, matching `numpy.fft.irfft2` / `scipy.fft.irfft2`.
+ *
+ * @param spec - Complex half-spectrum (`{ re, im }` or nested complex array)
+ * @param sOrOpts - Target output shape `s`, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default `[-2, -1]`), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns Real 2-D (or N-D) reconstructed array
+ */
+export function irfft2(
+  spec: ComplexSplit<number[][]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): number[][];
+export function irfft2(
+  spec: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown;
+export function irfft2(
+  spec: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('irfft2', sOrOpts, axesOrOpts, norm);
+  return runIrfftND('irfft2', spec, 2, s, axes, resolvedNorm);
+}
+
+/**
+ * N-dimensional real FFT, matching `numpy.fft.rfftn` / `scipy.fft.rfftn`.
+ *
+ * @param x - Real N-D input array or Matrix
+ * @param sOrOpts - Target shape `s` per axis, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default: all axes), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` with the last transformed axis of length `floor(s[-1]/2) + 1`
+ */
+export function rfftn(
+  x: number[],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[]; im: number[] };
+export function rfftn(
+  x: number[][],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function rfftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function rfftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('rfftn', sOrOpts, axesOrOpts, norm);
+  return runRfftND('rfftn', x, undefined, s, axes, resolvedNorm);
+}
+
+/**
+ * N-dimensional inverse real FFT, matching `numpy.fft.irfftn` / `scipy.fft.irfftn`.
+ *
+ * @param spec - Complex half-spectrum (`{ re, im }` or nested complex array)
+ * @param sOrOpts - Target output shape `s`, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default: all axes), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns Real N-D reconstructed nested array
+ */
+export function irfftn(
+  spec: ComplexSplit<number[]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): number[];
+export function irfftn(
+  spec: ComplexSplit<number[][]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): number[][];
+export function irfftn(
+  spec: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown;
+export function irfftn(
+  spec: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('irfftn', sOrOpts, axesOrOpts, norm);
+  return runIrfftND('irfftn', spec, undefined, s, axes, resolvedNorm);
+}
+
+/**
+ * 1-D Hermitian FFT of a signal with Hermitian symmetry (producing a real spectrum),
+ * matching `numpy.fft.hfft` / `scipy.fft.hfft`.
+ *
+ * @param x - Hermitian-symmetric input (non-redundant half as `{ re, im }` or array)
+ * @param nOrOpts - Output length (default `2 * (m - 1)`), or `{ n?, axis?, norm? }`
+ * @param axisOrOpts - Axis index (default `-1`), or `{ axis?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns Real-valued spectrum
+ */
+export function hfft(
+  x: number[] | ComplexSplit<number[]>,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): number[];
+export function hfft(
+  x: unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): unknown;
+export function hfft(
+  x: unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): unknown {
+  const { n, axis, norm: resolvedNorm } = parseFft1DArgs('hfft', nOrOpts, axisOrOpts, norm);
+  return runHfft1D('hfft', x, n, axis, resolvedNorm);
+}
+
+/**
+ * 1-D inverse Hermitian FFT of a real spectrum (producing the non-redundant half of a
+ * Hermitian-symmetric signal), matching `numpy.fft.ihfft` / `scipy.fft.ihfft`.
+ *
+ * @param x - Real input spectrum
+ * @param nOrOpts - Transform length along `axis`, or `{ n?, axis?, norm? }`
+ * @param axisOrOpts - Axis index (default `-1`), or `{ axis?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` Hermitian half-signal of length `floor(n/2) + 1`
+ */
+export function ihfft(
+  x: number[],
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): { re: number[]; im: number[] };
+export function ihfft(
+  x: unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function ihfft(
+  x: unknown,
+  nOrOpts?: number | Fft1DOptions,
+  axisOrOpts?: number | Fft1DOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { n, axis, norm: resolvedNorm } = parseFft1DArgs('ihfft', nOrOpts, axisOrOpts, norm);
+  return runIhfft1D('ihfft', x, n, axis, resolvedNorm);
+}
+
+/**
+ * 2-D Hermitian FFT of a Hermitian-symmetric input, matching `scipy.fft.hfft2`.
+ *
+ * @param x - Hermitian-symmetric 2-D (or higher-rank) input
+ * @param sOrOpts - Target real output shape `s`, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default `[-2, -1]`), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns Real 2-D (or N-D) spectrum
+ */
+export function hfft2(
+  x: number[][] | ComplexSplit<number[][]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): number[][];
+export function hfft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown;
+export function hfft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('hfft2', sOrOpts, axesOrOpts, norm);
+  return runHfftND('hfft2', x, 2, s, axes, resolvedNorm);
+}
+
+/**
+ * 2-D inverse Hermitian FFT of a real spectrum, matching `scipy.fft.ihfft2`.
+ *
+ * @param x - Real 2-D (or higher-rank) input
+ * @param sOrOpts - Target shape `s`, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default `[-2, -1]`), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` Hermitian half-signal
+ */
+export function ihfft2(
+  x: number[][],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function ihfft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function ihfft2(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('ihfft2', sOrOpts, axesOrOpts, norm);
+  return runIhfftND('ihfft2', x, 2, s, axes, resolvedNorm);
+}
+
+/**
+ * N-D Hermitian FFT of a Hermitian-symmetric input, matching `scipy.fft.hfftn`.
+ *
+ * @param x - Hermitian-symmetric N-D input
+ * @param sOrOpts - Target real output shape `s`, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default: all axes), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns Real N-D spectrum
+ */
+export function hfftn(
+  x: number[] | ComplexSplit<number[]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): number[];
+export function hfftn(
+  x: number[][] | ComplexSplit<number[][]>,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): number[][];
+export function hfftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown;
+export function hfftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): unknown {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('hfftn', sOrOpts, axesOrOpts, norm);
+  return runHfftND('hfftn', x, undefined, s, axes, resolvedNorm);
+}
+
+/**
+ * N-D inverse Hermitian FFT of a real spectrum, matching `scipy.fft.ihfftn`.
+ *
+ * @param x - Real N-D input
+ * @param sOrOpts - Target shape `s`, or `{ s?, axes?, norm? }`
+ * @param axesOrOpts - Axis indices (default: all axes), or `{ axes?, norm? }`
+ * @param norm - Normalization mode (`'backward' | 'ortho' | 'forward'`)
+ * @returns `{ re, im }` Hermitian half-signal
+ */
+export function ihfftn(
+  x: number[],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[]; im: number[] };
+export function ihfftn(
+  x: number[][],
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: number[][]; im: number[][] };
+export function ihfftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown };
+export function ihfftn(
+  x: unknown,
+  sOrOpts?: readonly number[] | FftNDOptions,
+  axesOrOpts?: readonly number[] | FftNDOptions,
+  norm?: FftNorm
+): { re: unknown; im: unknown } {
+  const { s, axes, norm: resolvedNorm } = parseFftNDArgs('ihfftn', sOrOpts, axesOrOpts, norm);
+  return runIhfftND('ihfftn', x, undefined, s, axes, resolvedNorm);
 }

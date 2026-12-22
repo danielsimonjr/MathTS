@@ -13,6 +13,12 @@ import {
 } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector } from '../../shared/vector-transform.js';
 import { assertAllocSize } from '../../shared/limits.js';
+import {
+  assertFiniteNumber,
+  assertNumber,
+  isNumericTypedArray,
+  type NumericTypedArray,
+} from '../array-creation/helpers.js';
 
 /** Power-order convention for polynomial coefficient arrays. */
 export type PolynomialOrder = 'ascending' | 'descending';
@@ -79,51 +85,7 @@ export function assertNonNegativeInt(fn: string, param: string, value: unknown):
   return value;
 }
 
-/** Validate that a parameter is a finite number. */
-export function assertFiniteNumber(fn: string, param: string, value: unknown): number {
-  if (typeof value !== 'number') {
-    throw new TypeError(`${fn}: ${param} must be a number`);
-  }
-  if (!Number.isFinite(value)) {
-    throw new RangeError(`${fn}: ${param} must be finite`);
-  }
-  return value;
-}
-
-/** Validate that a parameter is a number (NaN/Inf allowed where arithmetic propagates them). */
-export function assertNumber(fn: string, param: string, value: unknown): number {
-  if (typeof value !== 'number') {
-    throw new TypeError(`${fn}: ${param} must be a number`);
-  }
-  return value;
-}
-
-/** Type guard for numeric JavaScript TypedArrays (excludes BigInt arrays and DataView). */
-export type NumericTypedArray =
-  | Int8Array
-  | Uint8Array
-  | Uint8ClampedArray
-  | Int16Array
-  | Uint16Array
-  | Int32Array
-  | Uint32Array
-  | Float32Array
-  | Float64Array;
-
-/** Return true if `value` is a numeric TypedArray. */
-export function isNumericTypedArray(value: unknown): value is NumericTypedArray {
-  return (
-    value instanceof Float64Array ||
-    value instanceof Float32Array ||
-    value instanceof Int32Array ||
-    value instanceof Uint32Array ||
-    value instanceof Int16Array ||
-    value instanceof Uint16Array ||
-    value instanceof Int8Array ||
-    value instanceof Uint8Array ||
-    value instanceof Uint8ClampedArray
-  );
-}
+export { assertFiniteNumber, assertNumber, isNumericTypedArray, type NumericTypedArray };
 
 /** Read a 1D real vector from an Array, Float64Array, or VectorMatrix; rejects non-numeric elements. */
 export function readRealVector(fn: string, input: unknown): number[] {

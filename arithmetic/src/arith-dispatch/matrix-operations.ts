@@ -1,6 +1,12 @@
 import { type i32 } from './arithmetic-helpers.js';
-import { mathTyped } from '@danielsimonjr/mathts-core';
-import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import { isDeterministic, mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  DENSE_MATRIX_MAX_ELEMENTS,
+  DenseMatrix,
+  backendManager,
+  isDenseMatrix,
+  isSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 import { matmulSequential } from '@danielsimonjr/mathts-parallel';
 import { exactReductions } from './dependencies.js';
 
@@ -10,13 +16,23 @@ import { exactReductions } from './dependencies.js';
 
 /**
  * Matrix multiplication of row-major Float64Arrays: A (aRows x aCols) times B (aCols x bCols).
- * Synchronous at every size (`matmulSequential`). For worker threads above the measured
- * break-even, use `computePool.matmul` from `@danielsimonjr/mathts-parallel`.
+ *
+ * Synchronous at every size (returns a `Float64Array`, never a `Promise`):
+ * - At `aRows * aCols * bCols >= 13,824` multiply-adds (the `multiply` threshold configured in
+ *   `@danielsimonjr/mathts-matrix`), delegates to the AssemblyScript WASM SIMD GEMM kernel when
+ *   WASM is initialized (`await backendManager.initialize()`), enabled, and deterministic mode
+ *   (`isDeterministic()`) is off.
+ * - Below the threshold, when WASM is not initialized or disabled, or when deterministic mode is
+ *   on, runs `matmulSequential` directly with zero extra `DenseMatrix` wrapper allocations.
+ * - For asynchronous worker-thread parallelism (named op `'matmul'`, default threshold
+ *   `7,077,888` multiply-adds), use `computePool.matmul` from `@danielsimonjr/mathts-parallel`.
+ *
  * @param a First matrix as flat Float64Array (row-major)
  * @param aRows Number of rows in A
  * @param aCols Number of columns in A (must equal bRows)
  * @param b Second matrix as flat Float64Array (row-major)
  * @param bCols Number of columns in B
+ * @returns Row-major `Float64Array` of length `aRows * bCols` holding `A * B`
  * @throws Error when `a` or `b` does not hold the elements that its shape gives
  */
 export function matmul(
@@ -26,6 +42,25 @@ export function matmul(
   b: Float64Array,
   bCols: i32
 ): Float64Array {
+  if (
+    !isDeterministic() &&
+    aRows > 0 &&
+    aCols > 0 &&
+    bCols > 0 &&
+    a.length === aRows * aCols &&
+    b.length === aCols * bCols &&
+    Number.isInteger(aRows) &&
+    Number.isInteger(aCols) &&
+    Number.isInteger(bCols) &&
+    a.length <= DENSE_MATRIX_MAX_ELEMENTS &&
+    b.length <= DENSE_MATRIX_MAX_ELEMENTS &&
+    aRows <= DENSE_MATRIX_MAX_ELEMENTS / bCols &&
+    backendManager.selectBackend(aRows * aCols * bCols, 'multiply').type === 'wasm'
+  ) {
+    return new DenseMatrix(aRows, aCols, a)
+      .multiply(new DenseMatrix(aCols, bCols, b))
+      .toFloat64Array();
+  }
   return matmulSequential(a, aRows, aCols, b, bCols);
 }
 

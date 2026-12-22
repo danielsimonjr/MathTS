@@ -31,7 +31,23 @@ export function compareDepth(
   return a.index - b.index;
 }
 
-/** 3-D surface z[row][col], projected to 2-D SVG. Painter's algorithm for `filled`. */
+function isMeshInput(v: unknown): v is { X: unknown; Y: unknown; Z: unknown } {
+  return typeof v === 'object' && v !== null && 'X' in v && 'Y' in v && 'Z' in v;
+}
+
+function gridBounds(grid: number[][]): [number, number] {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const row of grid)
+    for (const v of row)
+      if (Number.isFinite(v)) {
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+  return [lo, hi];
+}
+
+/** 3-D surface from a 2-D grid `z[row][col]` or a `{ X, Y, Z }` mesh from `createMesh`, projected to 2-D SVG/TikZ. Painter's algorithm for `filled`. */
 export function surface(
   z: unknown,
   opts: Omit<PlotOptions, 'kind'> & {
@@ -43,10 +59,22 @@ export function surface(
   const width = opts.width ?? 520;
   const height = opts.height ?? 320;
   const theme = THEMES[opts.theme ?? 'light'];
-  const grid = coerce2d(z);
+  const mesh = isMeshInput(z);
+  const xGrid = mesh ? coerce2d(z.X) : null;
+  const yGrid = mesh ? coerce2d(z.Y) : null;
+  const grid = mesh ? coerce2d(z.Z) : coerce2d(z);
   const rows = grid.length;
   const cols = rows ? grid[0].length : 0;
-  if (rows < 2 || cols < 2) {
+  const meshValid =
+    !mesh ||
+    (xGrid !== null &&
+      yGrid !== null &&
+      xGrid.length === rows &&
+      yGrid.length === rows &&
+      rows > 0 &&
+      xGrid[0].length === cols &&
+      yGrid[0].length === cols);
+  if (rows < 2 || cols < 2 || !meshValid) {
     const scene: Scene = {
       width,
       height,
@@ -66,15 +94,12 @@ export function surface(
     return emit(scene, opts);
   }
   const cam: Camera = { azim: opts.azim ?? 45, elev: opts.elev ?? 25 };
-  let zlo = Infinity;
-  let zhi = -Infinity;
-  for (const row of grid)
-    for (const v of row)
-      if (Number.isFinite(v)) {
-        if (v < zlo) zlo = v;
-        if (v > zhi) zhi = v;
-      }
+  const [zlo, zhi] = gridBounds(grid);
   const zspan = zhi > zlo ? zhi - zlo : 1;
+  const [xlo, xhi] = xGrid !== null ? gridBounds(xGrid) : [0, 1];
+  const xspan = xhi > xlo ? xhi - xlo : 1;
+  const [ylo, yhi] = yGrid !== null ? gridBounds(yGrid) : [0, 1];
+  const yspan = yhi > ylo ? yhi - ylo : 1;
 
   // project every grid vertex into screen space; collect for bounds
   const proj: Array<Array<[number, number, number]>> = [];
@@ -85,8 +110,8 @@ export function surface(
   for (let r = 0; r < rows; r++) {
     const prow: Array<[number, number, number]> = [];
     for (let c = 0; c < cols; c++) {
-      const wx = (c / (cols - 1)) * 2 - 1;
-      const wy = (r / (rows - 1)) * 2 - 1;
+      const wx = xGrid !== null ? ((xGrid[r][c] - xlo) / xspan) * 2 - 1 : (c / (cols - 1)) * 2 - 1;
+      const wy = yGrid !== null ? ((yGrid[r][c] - ylo) / yspan) * 2 - 1 : (r / (rows - 1)) * 2 - 1;
       const wz = ((grid[r][c] - zlo) / zspan) * 2 - 1;
       const p = project([wx, wy, wz], cam);
       prow.push(p);

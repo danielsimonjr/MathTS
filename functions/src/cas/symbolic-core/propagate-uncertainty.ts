@@ -506,3 +506,13 @@ export function propagateUncertainty(
   }
   return { value, sigma, partials, ...found, curvature };
 }
+
+/**
+ * Alias for {@link propagateUncertainty}: computes first-order (linear)
+ * uncertainty propagation `σ² = ∇f(x)ᵀ Σ ∇f(x)` for a scalar expression or
+ * callback.
+ *
+ * Mirrors Wolfram Language `ComputeUncertainty` workflows without duplicating
+ * {@link propagateUncertainty}.
+ */
+export const computeUncertainty = propagateUncertainty;

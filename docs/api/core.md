@@ -376,16 +376,18 @@ The main ones:
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-core` (185 exports).
+> `@danielsimonjr/mathts-core` (205 exports).
 
-### Functions (105)
+### Functions (115)
 
 `abs`
+`accuracy`
 `addExactScales`
 `addScalar`
 `bignumber`
 `binaryExactScale`
 `boxMuller`
+`chop`
 `clearExactScaleNumberCache`
 `create`
 `createFactory`
@@ -395,6 +397,7 @@ The main ones:
 `createSeededRng`
 `createTypedFunction`
 `decimalExactScale`
+`digits`
 `dim`
 `divideByScale`
 `divideExactScales`
@@ -416,6 +419,7 @@ The main ones:
 `getUnitDef`
 `getUnitPrefix`
 `getUnitRow`
+`inexactNumberQ`
 `initTypedWasm`
 `irrationalPower`
 `isArray`
@@ -453,6 +457,7 @@ The main ones:
 `neumaierSum`
 `norm2`
 `number`
+`numeratorDenominator`
 `NumericError`
 `pairwiseDot`
 `pairwiseDotChecked`
@@ -462,16 +467,21 @@ The main ones:
 `powerExactScale`
 `powerOfTwoBelow`
 `powerOfTwoScaleOf`
+`precision`
 `ratioExactScale`
 `rationalPow`
 `readScaleExpression`
 `readUnitScale`
+`realExponent`
+`realValuedNumberQ`
 `registerNativeTypes`
 `round`
 `rowMajorStrides`
 `scaledDistance`
 `scaleForVariance`
+`setAccuracy`
 `setDeterministic`
+`setPrecision`
 `squareSumsKeepDigits`
 `stdFromSquaredDeviations`
 `subtractScalar`
@@ -486,7 +496,7 @@ The main ones:
 `unitRowExactScale`
 `unitRowValue`
 
-### Constants & values (63)
+### Constants & values (73)
 
 `ALL_UNITS`
 `AMBIGUOUS_UNIT_SPELLINGS`
@@ -523,10 +533,20 @@ The main ones:
 `LN2_EXACT_SCALE`
 `LOG10E`
 `LOG2E`
+`MACHINE_EPSILON`
+`machineEpsilon`
+`machinePrecision`
 `math`
 `MATHTS_CONVERSIONS`
 `MATHTS_TYPES`
 `MAX_UNIT_STRING_LENGTH`
+`maxExtraPrecision`
+`maxMachineNumber`
+`maxNumber`
+`maxPrecision`
+`minMachineNumber`
+`minNumber`
+`minPrecision`
 `NAMED_IRRATIONALS`
 `NAMED_SCALES`
 `phi`

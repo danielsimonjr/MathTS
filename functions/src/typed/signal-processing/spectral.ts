@@ -8,6 +8,7 @@ import {
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftCoreFloat64, fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
+import { windowFunctionCore } from '../../signal/spectral/spectral-segments.js';
 import { windowFunction } from './windows.js';
 
 /** 64-bit float (default for decimals) */
@@ -259,35 +260,76 @@ export const spectrogram = /* @__PURE__ */ signalVectorFunction(
 
 function spectrogramArray(
   x: number[],
-  opts?: { windowSize?: i32; hopSize?: i32; window?: string }
+  opts?: {
+    windowSize?: i32;
+    hopSize?: i32;
+    noverlap?: i32;
+    nfft?: i32;
+    fs?: f64;
+    onesided?: boolean;
+    periodic?: boolean;
+    window?: string | readonly number[];
+  }
 ): { magnitude: number[][]; frequencies: number[]; times: number[] } {
   const samples = toSamples('spectrogram', x);
   if (samples.length === 0) return { magnitude: [], frequencies: [], times: [] };
-  const windowSize: i32 = resolvePsdFrameLength(samples.length, opts?.windowSize);
-  const hopSize: i32 = opts?.hopSize ?? Math.max(1, Math.floor(windowSize / 2));
+  const customWin =
+    opts?.window !== undefined && typeof opts.window !== 'string' ? opts.window : undefined;
+  const windowSize: i32 =
+    opts?.windowSize ??
+    (customWin ? customWin.length : resolvePsdFrameLength(samples.length, undefined));
   if (!Number.isInteger(windowSize) || windowSize < 1) {
     throw new RangeError(
       `spectrogram: windowSize must be an integer of at least 1 (got ${windowSize})`
     );
   }
+  const hopSize: i32 =
+    opts?.hopSize ??
+    (opts?.noverlap !== undefined
+      ? windowSize - opts.noverlap
+      : Math.max(1, Math.floor(windowSize / 2)));
   if (!Number.isInteger(hopSize) || hopSize < 1) {
     throw new RangeError(`spectrogram: hopSize must be an integer of at least 1 (got ${hopSize})`);
   }
-  const winType = opts?.window ?? 'hann';
-  const nfft: i32 = nextPowerOf2(windowSize);
-  const nFreqs: i32 = Math.floor(nfft / 2) + 1;
+  const fs: f64 = opts?.fs ?? 1;
+  if (!(fs > 0) || !Number.isFinite(fs)) {
+    throw new RangeError(`spectrogram: fs must be positive and finite (got ${fs})`);
+  }
+  const nfftOpt = opts?.nfft;
+  if (nfftOpt !== undefined && (!Number.isInteger(nfftOpt) || nfftOpt < windowSize)) {
+    throw new RangeError(
+      `spectrogram: nfft must be an integer >= windowSize (${windowSize}), got ${nfftOpt}`
+    );
+  }
+  const nfft: i32 = nfftOpt ?? nextPowerOf2(windowSize);
+  const onesided = opts?.onesided ?? true;
+  const nFreqs: i32 = onesided ? Math.floor(nfft / 2) + 1 : nfft;
 
-  const win = windowFunction(windowSize, winType);
+  let win: number[];
+  if (customWin !== undefined) {
+    if (customWin.length !== windowSize) {
+      throw new RangeError(
+        `spectrogram: custom window length (${customWin.length}) must equal windowSize (${windowSize})`
+      );
+    }
+    win = Array.from(customWin);
+  } else {
+    const winType = typeof opts?.window === 'string' ? opts.window : 'hann';
+    win = opts?.periodic
+      ? windowFunctionCore(windowSize, winType, true)
+      : windowFunction(windowSize, winType);
+  }
   // A Hann window of length 2 is [0, 0]: every frame would have zero magnitude.
   let winPower: f64 = 0;
   for (let i: i32 = 0; i < windowSize; i++) winPower += win[i] * win[i];
   if (!(winPower > 0)) {
+    const winLabel = typeof opts?.window === 'string' ? opts.window : 'hann';
     throw new RangeError(
-      `spectrogram: the '${winType}' window of length ${windowSize} is all zeros; use another window or more samples`
+      `spectrogram: the '${winLabel}' window of length ${windowSize} is all zeros; use another window or more samples`
     );
   }
 
-  const frequencies: number[] = Array.from({ length: nFreqs }, (_, i) => i / nfft);
+  const frequencies: number[] = Array.from({ length: nFreqs }, (_, i) => (i * fs) / nfft);
 
   // Collect every frame start offset; each frame is an independent FFT.
   const starts: i32[] = [];
@@ -303,9 +345,10 @@ function spectrogramArray(
   }
 
   for (let f: i32 = 0; f < frameCount; f++) {
-    times[f] = starts[f] + windowSize / 2;
+    times[f] = (starts[f] + windowSize / 2) / fs;
   }
 
+  const useExact = (nfft & (nfft - 1)) !== 0;
   // Each frame is an independent FFT of nfft points.
   for (let f: i32 = 0; f < frameCount; f++) {
     const start: i32 = starts[f];
@@ -315,7 +358,9 @@ function spectrogramArray(
       real[i] = samples[start + i] * win[i];
     }
 
-    const result = fftCoreFloat64(real, imag, false);
+    const result = useExact
+      ? fftExactFloat64(real, imag, false)
+      : fftCoreFloat64(real, imag, false);
 
     const mag: number[] = new Array<number>(nFreqs);
     for (let i: i32 = 0; i < nFreqs; i++) {

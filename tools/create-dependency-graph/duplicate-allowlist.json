@@ -893,6 +893,19 @@
         "functions/src/typed/interpolation.ts"
       ],
       "reason": "#1614: functions/src/typed/interpolation.ts is a thin mathTyped dispatch wrapper (no independent implementation) that forwards 3-arg calls directly to statistics/src/statistical-models/poly-fit.ts (preserving its WASM fast path) and 4-arg options calls to functions/src/typed/polynomial/polyfit.ts."
+    },
+    {
+      "names": ["fft2", "ifft2"],
+      "filesGlob": [
+        "functions/src/signal/fft-helpers.ts",
+        "functions/src/signal/transforms/fft.ts"
+      ],
+      "reason": "#1695: functions/src/signal/transforms/fft.ts is the legacy internal power-of-2 ComplexNumber[][] toolkit kept only for conv.ts and its direct test (functions/tests/signal/transforms/fft.test.ts). functions/src/signal/fft-helpers.ts exports the public exact-length NumPy/SciPy fft2/ifft2 ({ re, im } with s/axes/norm) built on fftExactFloat64."
+    },
+    {
+      "names": ["digits"],
+      "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
+      "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
     }
   ]
 }

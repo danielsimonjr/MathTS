@@ -238,14 +238,18 @@ function allNumberJobs(values: string[]): Job[] {
  */
 const PLAIN_NOT_SCALAR: Record<string, string> = {
   divergence: 'takes a vector field callback and a point',
+  emptyLike: 'reads prototype shape only (NumPy empty_like); a 0-D scalar prototype yields 0',
+  fullLike: 'reads prototype shape only (NumPy full_like); a 0-D scalar prototype yields fillValue',
   graphDistance: 'takes an adjacency matrix',
   identityMutation: 'genetic operator; takes a genome',
   integerNthRoot: 'takes a bigint',
+  onesLike: 'reads prototype shape only (NumPy ones_like); a 0-D scalar prototype yields 1',
   polygonArea: 'takes a vertex array',
   polygonPerimeter: 'takes a vertex array',
   replacer: 'JSON replacer; takes a key and a value',
   reviver: 'JSON reviver; takes a key and a value',
   trapzF64: 'takes a Float64Array',
+  zerosLike: 'reads prototype shape only (NumPy zeros_like); a 0-D scalar prototype yields 0',
 };
 
 /** Plain scalar exports that refuse a NaN argument, with the error classes each may throw. */

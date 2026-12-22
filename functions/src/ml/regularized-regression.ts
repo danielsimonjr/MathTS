@@ -12,13 +12,24 @@
  * coordinate-descent lasso algorithm (Friedman, Hastie & Tibshirani 2010,
  * "Regularization Paths for Generalized Linear Models via Coordinate Descent").
  */
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  divideByScale,
+  isDeterministic,
+  mathTyped,
+  norm2,
+  powerOfTwoScaleOf,
+} from '@danielsimonjr/mathts-core';
+import {
+  DENSE_MATRIX_MAX_ELEMENTS,
+  DenseMatrix,
+  backendManager,
+  wasmBackend,
+} from '@danielsimonjr/mathts-matrix';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
-import { divideByScale, norm2, powerOfTwoScaleOf } from '@danielsimonjr/mathts-core';
 import { linsolve } from '../typed/numeric.js';
 
 /** Options for `ridge`. */
@@ -115,6 +126,57 @@ export const ridge = /* @__PURE__ */ mathTyped('ridge', {
   'any, any, number, any': ridgeValue,
 }) as typeof ridgeValue;
 
+function tryRidgeNormalEquationsGemm(
+  Xc: number[][],
+  yc: number[],
+  n: number,
+  p: number,
+  alpha: number
+): { XtX: number[][]; Xty: number[] } | null {
+  if (isDeterministic() || !wasmBackend.isReady()) return null;
+  if (backendManager.selectBackend(p * n * p, 'multiply').type !== 'wasm') return null;
+  const colsXy = p + 1;
+  if (
+    p * n > DENSE_MATRIX_MAX_ELEMENTS ||
+    n * colsXy > DENSE_MATRIX_MAX_ELEMENTS ||
+    p * colsXy > DENSE_MATRIX_MAX_ELEMENTS
+  ) {
+    return null;
+  }
+
+  const xtBuf = new Float64Array(p * n);
+  const xyBuf = new Float64Array(n * colsXy);
+  for (let i = 0; i < n; i++) {
+    const row = Xc[i];
+    const xyOff = i * colsXy;
+    for (let j = 0; j < p; j++) {
+      const v = row[j];
+      xtBuf[j * n + i] = v;
+      xyBuf[xyOff + j] = v;
+    }
+    xyBuf[xyOff + p] = yc[i];
+  }
+
+  const product = backendManager.multiply(
+    new DenseMatrix(p, n, xtBuf),
+    new DenseMatrix(n, colsXy, xyBuf)
+  );
+  const out = product.toFloat64Array();
+  const XtX: number[][] = Array.from({ length: p }, () => new Array<number>(p).fill(0));
+  const Xty = new Array<number>(p);
+  for (let j = 0; j < p; j++) {
+    const off = j * colsXy;
+    for (let k = j; k < p; k++) {
+      const v = out[off + k];
+      XtX[j][k] = v;
+      XtX[k][j] = v;
+    }
+    XtX[j][j] += alpha;
+    Xty[j] = out[off + p];
+  }
+  return { XtX, Xty };
+}
+
 function ridgeValue(
   XInput: NativeMatrixInput<number[][]>,
   response: ScientificVector,
@@ -130,17 +192,25 @@ function ridgeValue(
   const { Xc, yc, xMean, yMean } = center(X, y, n, p, useIntercept);
 
   // Normal equations: (XᵀX + αI) β = Xᵀy
-  const XtX: number[][] = Array.from({ length: p }, () => new Array<number>(p).fill(0));
-  const Xty = new Array<number>(p).fill(0);
-  for (let j = 0; j < p; j++) {
-    for (let k = j; k < p; k++) {
-      let s = 0;
-      for (let i = 0; i < n; i++) s += Xc[i][j] * Xc[i][k];
-      XtX[j][k] = s;
-      XtX[k][j] = s;
+  const gemm = tryRidgeNormalEquationsGemm(Xc, yc, n, p, alpha);
+  let XtX: number[][];
+  let Xty: number[];
+  if (gemm !== null) {
+    XtX = gemm.XtX;
+    Xty = gemm.Xty;
+  } else {
+    XtX = Array.from({ length: p }, () => new Array<number>(p).fill(0));
+    Xty = new Array<number>(p).fill(0);
+    for (let j = 0; j < p; j++) {
+      for (let k = j; k < p; k++) {
+        let s = 0;
+        for (let i = 0; i < n; i++) s += Xc[i][j] * Xc[i][k];
+        XtX[j][k] = s;
+        XtX[k][j] = s;
+      }
+      XtX[j][j] += alpha;
+      for (let i = 0; i < n; i++) Xty[j] += Xc[i][j] * yc[i];
     }
-    XtX[j][j] += alpha;
-    for (let i = 0; i < n; i++) Xty[j] += Xc[i][j] * yc[i];
   }
 
   const coefficients = linsolve(XtX, Xty);

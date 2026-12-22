@@ -111,13 +111,33 @@ describe('defaultTemplate', () => {
 // escapeLatex
 // ---------------------------------------------------------------------------
 describe('escapeLatex', () => {
+  const specialsTable: ReadonlyArray<readonly [label: string, input: string, expected: string]> = [
+    ['left brace', '{', '\\{'],
+    ['right brace', '}', '\\}'],
+    ['backslash', '\\', '\\textbackslash{}'],
+    ['hash', '#', '\\#'],
+    ['dollar', '$', '\\$'],
+    ['percent', '%', '\\%'],
+    ['ampersand', '&', '\\&'],
+    ['caret', '^', '\\textasciicircum{}'],
+    ['underscore', '_', '\\_'],
+    ['tilde', '~', '\\textasciitilde{}'],
+    ['en dash', '\u2013', '\\--'],
+    ['em dash', '\u2014', '\\---'],
+    ['space', ' ', '~'],
+    ['tab', '\t', '\\qquad{}'],
+    ['CRLF', '\r\n', '\\newline{}'],
+    ['LF', '\n', '\\newline{}'],
+  ];
+
   it('escapes special LaTeX characters', () => {
     // Underscores are LaTeX special characters
     const result = escapeLatex('a_b');
     expect(result).toContain('a');
     expect(result).toContain('b');
-    // The escape-latex library should have escaped the underscore
+    // The underscore must be escaped
     expect(result).not.toBe('a_b');
+    expect(result).toBe('a\\_b');
   });
 
   it('leaves normal alphanumeric strings unchanged', () => {
@@ -128,6 +148,41 @@ describe('escapeLatex', () => {
     const result = escapeLatex('50%');
     expect(result).toContain('%');
     expect(result).not.toBe('50%');
+    expect(result).toBe('50\\%');
+  });
+
+  for (const [label, input, expected] of specialsTable) {
+    it(`escapes ${label}`, () => {
+      expect(escapeLatex(input)).toBe(expected);
+    });
+  }
+
+  it('escapes a combined string containing every special character once', () => {
+    const combinedInput = specialsTable.map(([, input]) => input).join('');
+    const combinedExpected = specialsTable.map(([, , expected]) => expected).join('');
+    expect(escapeLatex(combinedInput)).toBe(combinedExpected);
+  });
+
+  it('preserves bare carriage return without turning it into a newline', () => {
+    expect(escapeLatex('\r')).toBe('\r');
+    expect(escapeLatex('a\rb')).toBe('a\rb');
+    expect(escapeLatex('\r\r\n')).toBe('\r\\newline{}');
+    expect(escapeLatex('\n\r')).toBe('\\newline{}\r');
+  });
+
+  it('matches CRLF as a single newline token rather than CR plus newline', () => {
+    expect(escapeLatex('line1\r\nline2')).toBe('line1\\newline{}line2');
+  });
+
+  it('returns an empty string unchanged', () => {
+    expect(escapeLatex('')).toBe('');
+  });
+
+  it('coerces non-string inputs with String()', () => {
+    expect(Reflect.apply(escapeLatex, undefined, [12345])).toBe('12345');
+    expect(Reflect.apply(escapeLatex, undefined, [null])).toBe('null');
+    expect(Reflect.apply(escapeLatex, undefined, [undefined])).toBe('undefined');
+    expect(Reflect.apply(escapeLatex, undefined, [{ toString: () => 'x_1 %' }])).toBe('x\\_1~\\%');
   });
 });
 
