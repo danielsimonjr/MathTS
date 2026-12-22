@@ -152,8 +152,7 @@
       "@danielsimonjr/mathts-core": "^0.30.3",
       "@danielsimonjr/mathts-geometry": "^0.2.0",
       "@danielsimonjr/mathts-matrix": "^0.13.1",
-      "@danielsimonjr/mathts-parallel": "^0.12.3",
-      "seedrandom": "^3.0.5"
+      "@danielsimonjr/mathts-parallel": "^0.12.3"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
