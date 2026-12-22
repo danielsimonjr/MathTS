@@ -25,6 +25,14 @@ import { evaluate } from '../../support/evaluate.js';
 import { symbolicEqual, lusolve } from '../../factories/index.js';
 import { matrixPower } from '../../typed/matrix-ops.js';
 import { max as numericMax, min as numericMin } from '../../typed/index.js';
+import {
+  arrayAll,
+  arrayAny,
+  type ArrayReductionOptions,
+} from '../../typed/array-ops/reductions-selection.js';
+import { arrayIsequaln } from '../../typed/array-ops/comparisons.js';
+import { arrayIsinf } from '../../typed/array-ops/predicates-shape.js';
+import type { ArrayOpsInput, NestedValues } from '../../typed/array-ops/helpers.js';
 import { mldivideNumeric, type DenseOrSparseMatrix } from '../../numeric/optimize/least-squares.js';
 import { getAssumptionBounds } from '../symbolic-core/assumptions.js';
 import {
@@ -37,6 +45,16 @@ import { SymExpr, toExprString, type SymInput } from './sym-core.js';
 
 function isSymbolicOperand(x: unknown): boolean {
   return isSymValue(x) || isSymMatrixValue(x) || typeof x === 'string';
+}
+
+function containsSymbolicValue(x: unknown): boolean {
+  if (isSymValue(x) || isSymMatrixValue(x)) return true;
+  if (Array.isArray(x)) {
+    for (let i = 0; i < x.length; i++) {
+      if (containsSymbolicValue(x[i])) return true;
+    }
+  }
+  return false;
 }
 
 function toNumericScalar(x: unknown): number | null {
@@ -197,23 +215,17 @@ export function ge(a: unknown, b: unknown): unknown {
  * @param rest - Optional additional values to compare against `a`
  * @returns `true` if all inputs are deeply equal with `NaN == NaN`
  */
+export function isequaln(a: ArrayOpsInput, b: ArrayOpsInput, ...rest: ArrayOpsInput[]): boolean;
+export function isequaln(a: unknown, b: unknown, ...rest: unknown[]): boolean;
 export function isequaln(a: unknown, b: unknown, ...rest: unknown[]): boolean {
+  if (a === undefined || b === undefined) {
+    throw new TypeError('isequaln: requires at least 2 arguments');
+  }
+  if (!containsSymbolicValue(a) && !containsSymbolicValue(b) && !rest.some(containsSymbolicValue)) {
+    return arrayIsequaln(a, b, ...rest);
+  }
   if (rest.length > 0) {
     return isequaln(a, b) && rest.every((item) => isequaln(a, item));
-  }
-  if (typeof a === 'number' && typeof b === 'number') {
-    return (Number.isNaN(a) && Number.isNaN(b)) || a === b;
-  }
-  if (isBigNumber(a) && isBigNumber(b)) {
-    return (a.isNaN() && b.isNaN()) || a.equals(b);
-  }
-  if (isComplex(a) && isComplex(b)) {
-    const reEq = (Number.isNaN(a.re) && Number.isNaN(b.re)) || a.re === b.re;
-    const imEq = (Number.isNaN(a.im) && Number.isNaN(b.im)) || a.im === b.im;
-    return reEq && imEq;
-  }
-  if (isFraction(a) && isFraction(b)) {
-    return a.equals(b);
   }
   if (isSymValue(a) || isSymValue(b)) {
     const sa = isSymValue(a) ? a.expr : toExprString(a as SymInput);
@@ -302,11 +314,13 @@ export function isfinite(x: unknown): unknown {
  * @returns Boolean or boolean array matching the shape of `x`
  */
 export function isinf(
-  x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue | string
+  x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue
 ): boolean;
+export function isinf(x: ArrayOpsInput): NestedValues<boolean>;
 export function isinf(x: unknown): unknown;
 export function isinf(x: unknown): unknown {
-  return mapPredicate(x, 'inf');
+  if (containsSymbolicValue(x)) return mapPredicate(x, 'inf');
+  return arrayIsinf(x);
 }
 
 /**
@@ -378,7 +392,7 @@ function reduceLogical1D(items: readonly unknown[], mode: 'all' | 'any'): boolea
   return new SymExpr(symParts.join(mode === 'all' ? ' && ' : ' || '));
 }
 
-function reduceLogical(x: unknown, mode: 'all' | 'any', dim?: number | 'all'): unknown {
+function reduceLogical(x: unknown, mode: 'all' | 'any', axis?: number | 'all' | null): unknown {
   const arr = unpackArrayLike(x);
   if (arr === null) return reduceLogical1D([x], mode);
   if (arr.length === 0) return mode === 'all';
@@ -387,11 +401,10 @@ function reduceLogical(x: unknown, mode: 'all' | 'any', dim?: number | 'all'): u
     return reduceLogical1D(arr, mode);
   }
   const rows = arr.map((r) => (r instanceof Float64Array ? Array.from(r) : (r as unknown[])));
-  if (dim === 'all') {
+  if (axis === undefined || axis === null || axis === 'all') {
     return reduceLogical1D(rows.flat(), mode);
   }
-  const axis = dim ?? 1; // MATLAB default for 2D matrices is column-wise (dim = 1)
-  if (axis === 1) {
+  if (axis === 0 || axis === -2) {
     const cols = rows[0]?.length ?? 0;
     const out: Array<boolean | SymExpr> = [];
     for (let j = 0; j < cols; j++) {
@@ -404,42 +417,86 @@ function reduceLogical(x: unknown, mode: 'all' | 'any', dim?: number | 'all'): u
     }
     return out;
   }
-  if (axis === 2) {
+  if (axis === 1 || axis === -1) {
     return rows.map((r) => reduceLogical1D(r, mode));
   }
-  throw new RangeError(`${mode}: dim must be 1, 2, or 'all', got ${String(dim)}`);
+  throw new RangeError(`${mode}: axis ${String(axis)} is out of bounds for 2-D symbolic array`);
 }
 
 /**
- * MATLAB `all(A, dim?)`: test whether all elements are nonzero/truthy.
+ * Test whether all elements along a given axis (or the entire array) evaluate to `true`,
+ * matching `numpy.all` for numeric/array inputs and building symbolic conjunctions
+ * (`SymExpr`) for symbolic inputs.
  *
- * - For 1D arrays, returns a scalar `boolean` (or `SymExpr` for symbolic arrays).
- * - For 2D matrices, defaults to `dim = 1` (column-wise, matching MATLAB); pass
- *   `dim = 2` for row-wise or `dim = 'all'` for whole-matrix reduction.
- * - Empty arrays return `true` (vacuous truth).
- *
- * @param x - Scalar, array, matrix, or symbolic array
- * @param dim - Optional 1-based dimension (`1`, `2`, or `'all'`)
- * @returns Reduced boolean, boolean array, or symbolic conjunction
+ * @param x - Scalar, nested array, TypedArray, Matrix, Tensor, or symbolic array
+ * @param axisOrOpts - 0-based axis index, axis tuple, `null` / `'all'` (all axes), or options
+ * @param options - Optional `{ axis, keepdims }` settings
+ * @returns Reduced boolean, nested boolean array, or symbolic conjunction
  */
-export function all(x: unknown, dim?: number | 'all'): unknown {
-  return reduceLogical(x, 'all', dim);
+export function all(
+  a: ArrayOpsInput,
+  axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions,
+  options?: ArrayReductionOptions
+): boolean | NestedValues<boolean>;
+export function all(
+  x: unknown,
+  axisOrOpts?: number | readonly number[] | null | 'all' | ArrayReductionOptions,
+  options?: ArrayReductionOptions
+): unknown;
+export function all(
+  x: unknown,
+  axisOrOpts?: number | readonly number[] | null | 'all' | ArrayReductionOptions,
+  options?: ArrayReductionOptions
+): unknown {
+  if (containsSymbolicValue(x)) {
+    const symAxis =
+      axisOrOpts === 'all' || axisOrOpts === null || typeof axisOrOpts === 'number'
+        ? axisOrOpts
+        : undefined;
+    return reduceLogical(x, 'all', symAxis);
+  }
+  if (axisOrOpts === 'all') {
+    return arrayAll(x, null, options);
+  }
+  return arrayAll(x, axisOrOpts, options);
 }
 
 /**
- * MATLAB `any(A, dim?)`: test whether any element is nonzero/truthy.
+ * Test whether any element along a given axis (or the entire array) evaluates to `true`,
+ * matching `numpy.any` for numeric/array inputs and building symbolic disjunctions
+ * (`SymExpr`) for symbolic inputs.
  *
- * - For 1D arrays, returns a scalar `boolean` (or `SymExpr` for symbolic arrays).
- * - For 2D matrices, defaults to `dim = 1` (column-wise, matching MATLAB); pass
- *   `dim = 2` for row-wise or `dim = 'all'` for whole-matrix reduction.
- * - Empty arrays return `false`.
- *
- * @param x - Scalar, array, matrix, or symbolic array
- * @param dim - Optional 1-based dimension (`1`, `2`, or `'all'`)
- * @returns Reduced boolean, boolean array, or symbolic disjunction
+ * @param x - Scalar, nested array, TypedArray, Matrix, Tensor, or symbolic array
+ * @param axisOrOpts - 0-based axis index, axis tuple, `null` / `'all'` (all axes), or options
+ * @param options - Optional `{ axis, keepdims }` settings
+ * @returns Reduced boolean, nested boolean array, or symbolic disjunction
  */
-export function any(x: unknown, dim?: number | 'all'): unknown {
-  return reduceLogical(x, 'any', dim);
+export function any(
+  a: ArrayOpsInput,
+  axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions,
+  options?: ArrayReductionOptions
+): boolean | NestedValues<boolean>;
+export function any(
+  x: unknown,
+  axisOrOpts?: number | readonly number[] | null | 'all' | ArrayReductionOptions,
+  options?: ArrayReductionOptions
+): unknown;
+export function any(
+  x: unknown,
+  axisOrOpts?: number | readonly number[] | null | 'all' | ArrayReductionOptions,
+  options?: ArrayReductionOptions
+): unknown {
+  if (containsSymbolicValue(x)) {
+    const symAxis =
+      axisOrOpts === 'all' || axisOrOpts === null || typeof axisOrOpts === 'number'
+        ? axisOrOpts
+        : undefined;
+    return reduceLogical(x, 'any', symAxis);
+  }
+  if (axisOrOpts === 'all') {
+    return arrayAny(x, null, options);
+  }
+  return arrayAny(x, axisOrOpts, options);
 }
 
 // =============================================================================

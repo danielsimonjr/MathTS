@@ -934,12 +934,23 @@ describe('Issue #1624: MATLAB relational, predicate, array, and matrix operators
           [1, 0],
           [1, 1],
         ],
-        1
+        0
       )
     ).toEqual([true, false]);
+    expect(
+      all(
+        [
+          [1, 0],
+          [1, 1],
+        ],
+        1
+      )
+    ).toEqual([false, true]);
+    expect(String(all([sym('x'), 1]))).toBe('x');
 
     expect(any([0, 0, 1])).toBe(true);
     expect(any([0, 0, 0])).toBe(false);
+    expect(String(any([sym('x'), 0]))).toBe('x');
 
     // Numeric & symbolic `and`
     expect(and(1, 0)).toBe(false);

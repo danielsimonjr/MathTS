@@ -14,6 +14,12 @@
  */
 
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import {
+  arrayFind,
+  type ArrayFindDirection,
+  type ArrayFindOptions,
+} from '../../typed/array-ops/reductions-selection.js';
+import type { ArrayOpsInput } from '../../typed/array-ops/helpers.js';
 import { numericJacobian } from '../root-finding/numeric-jacobian.js';
 import { fmincon } from './constrained-solvers.js';
 import { solveConvexQp } from './qp-solver.js';
@@ -1305,30 +1311,61 @@ export function minerr(
   };
 }
 
+type SolveBlockEquations = ((x: number[]) => number[]) | ReadonlyArray<(x: number[]) => number>;
+
+function isSolveBlockCall(first: unknown, second: unknown): first is SolveBlockEquations {
+  if (typeof first === 'function') return true;
+  if (Array.isArray(first)) {
+    if (first.length > 0 && typeof first[0] === 'function') return true;
+    if (first.length === 0 && Array.isArray(second)) return true;
+  }
+  return false;
+}
+
 /**
- * Mathcad `Find`: solve a system of nonlinear equations `F(x) = 0`, optionally subject to
- * inequality constraints `g(x) <= 0` and box `bounds`.
+ * Unified `find` supporting both:
+ * 1. **Mathcad `Find`**: solve a system of nonlinear equations `F(x) = 0`, optionally subject to
+ *    inequality constraints `g(x) <= 0` and box `bounds` (when the first argument is a function
+ *    or array of functions). Throws `NumericError` if no exact feasible solution satisfying
+ *    `||F(x)||_2 <= tol` is found.
+ * 2. **MATLAB `find`**: return linear indices of nonzero (truthy) elements of a scalar, array,
+ *    TypedArray, Matrix, or Tensor, with optional limit `k`, direction `'first' | 'last'`,
+ *    and `{ oneBased, order }` options.
  *
- * Unlike {@link minerr}, throws a `NumericError` if no exact feasible solution satisfying
- * `||F(x)||_2 <= tol` and all inequalities within `tol` is found.
- *
- * @param equations - Vector residual `F(x) => number[]` or array of scalar equations.
- * @param guess - Initial guess vector.
- * @param opts - Optional inequalities `ineq`, box `bounds`, `tol`, and `maxIter`.
- * @returns Solution vector `x`.
+ * @param first - Residual function(s) for solve-block mode, or array/scalar input for MATLAB mode.
+ * @param second - Initial guess vector (solve-block), or optional `k` / options (MATLAB).
+ * @param third - Optional {@link SolveBlockOptions} (solve-block), or direction / options (MATLAB).
+ * @param fourth - Optional {@link ArrayFindOptions} (MATLAB).
+ * @returns Solution vector `x` (solve-block) or array of linear indices (MATLAB).
  */
 export function find(
   equations: ((x: number[]) => number[]) | ReadonlyArray<(x: number[]) => number>,
   guess: readonly number[],
-  opts: SolveBlockOptions = {}
+  opts?: SolveBlockOptions
+): number[];
+export function find(
+  x: ArrayOpsInput,
+  k?: number | ArrayFindOptions,
+  direction?: ArrayFindDirection | ArrayFindOptions,
+  options?: ArrayFindOptions
+): number[];
+export function find(
+  first: unknown,
+  second?: unknown,
+  third?: unknown,
+  fourth?: unknown
 ): number[] {
-  const tol = opts.tol ?? 1e-8;
-  const res = minerr(equations, guess, opts);
-  if (res.err > tol) {
-    throw convergenceError(
-      'find',
-      `find: no solution found within tolerance ${tol} (residual norm = ${res.err})`
-    );
+  if (isSolveBlockCall(first, second)) {
+    const opts = (third ?? {}) as SolveBlockOptions;
+    const tol = opts.tol ?? 1e-8;
+    const res = minerr(first, second as readonly number[], opts);
+    if (res.err > tol) {
+      throw convergenceError(
+        'find',
+        `find: no solution found within tolerance ${tol} (residual norm = ${res.err})`
+      );
+    }
+    return res.x;
   }
-  return res.x;
+  return arrayFind(first, second, third, fourth);
 }
