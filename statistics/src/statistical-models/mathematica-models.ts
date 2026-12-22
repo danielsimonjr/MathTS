@@ -310,7 +310,7 @@ export interface TimeSeriesModelFitOptions {
 }
 
 /** Multi-step forecast result of {@link TimeSeriesModelFitObject}. */
-export interface TimeSeriesForecastResult {
+export interface TimeSeriesModelForecastResult {
   /** Point forecasts (length `steps`). */
   mean: number[];
   /** Forecast error variances (length `steps`). */
@@ -346,7 +346,7 @@ export interface TimeSeriesModelFitObject {
   /** In-sample one-step-ahead fitted values on the original scale. */
   fittedValues: number[];
   /** Produce `steps`-step-ahead forecasts with `100*(1 - alpha)%` intervals. */
-  forecast: (steps: number, alpha?: number) => TimeSeriesForecastResult;
+  forecast: (steps: number, alpha?: number) => TimeSeriesModelForecastResult;
   /** Shorthand returning point forecasts for `steps` steps ahead. */
   predict: (steps: number) => number[];
 }
@@ -1973,7 +1973,7 @@ export function TimeSeriesModelFit(
     return psi;
   };
 
-  const forecast = (steps: number, alpha = 0.05): TimeSeriesForecastResult => {
+  const forecast = (steps: number, alpha = 0.05): TimeSeriesModelForecastResult => {
     const hMax = smRequirePositiveInt('TimeSeriesModelFit.forecast', 'steps', steps);
     const aVal = smRequireFiniteScalar('TimeSeriesModelFit.forecast', 'alpha', alpha);
     if (!(aVal > 0 && aVal < 1)) {

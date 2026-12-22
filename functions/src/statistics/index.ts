@@ -687,7 +687,7 @@ export type {
   SmoothNumericSeq,
   SpatialPointCloud,
   DesignBasisTerm,
-  DesignMatrixOptions,
+  DesignMatrixBasisOptions,
   KSmoothOptions,
   SupSmoothOptions,
   MeanShiftOptions,

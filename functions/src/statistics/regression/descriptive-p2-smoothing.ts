@@ -14,7 +14,7 @@ export {
   type SmoothNumericSeq,
   type SpatialPointCloud,
   type DesignBasisTerm,
-  type DesignMatrixOptions,
+  type DesignMatrixBasisOptions,
   type KSmoothOptions,
   type SupSmoothOptions,
   type MeanShiftOptions,

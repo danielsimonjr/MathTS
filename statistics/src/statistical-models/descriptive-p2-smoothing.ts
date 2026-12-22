@@ -125,7 +125,7 @@ export type DesignBasisTerm =
   | { kind: 'interaction'; indices: readonly number[] };
 
 /** Options for {@link DesignMatrix}. */
-export interface DesignMatrixOptions {
+export interface DesignMatrixBasisOptions {
   /** Prepend a leading column of `1`s (default `true` when no explicit basis functions are given). */
   includeIntercept?: boolean;
   /** Polynomial degree when constructing a polynomial design matrix from raw predictors. */
@@ -143,12 +143,12 @@ const DESIGN_MATRIX_KEYS: ReadonlySet<string> = new Set(['includeIntercept', 'de
  * - `DesignMatrix(data, opts)` with `{ includeIntercept, degree }` for polynomial/linear design matrices
  *
  * @param data - 1-D predictor vector or `N x P` predictor matrix
- * @param basisOrOpts - Array of basis functions/terms or {@link DesignMatrixOptions}
+ * @param basisOrOpts - Array of basis functions/terms or {@link DesignMatrixBasisOptions}
  * @returns `N x M` numeric design matrix
  */
 export function DesignMatrix(
   data: SpatialPointCloud,
-  basisOrOpts?: readonly DesignBasisTerm[] | DesignMatrixOptions
+  basisOrOpts?: readonly DesignBasisTerm[] | DesignMatrixBasisOptions
 ): number[][] {
   const rows = normalizePoints('DesignMatrix', data);
   if (isDesignBasisArray(basisOrOpts)) {

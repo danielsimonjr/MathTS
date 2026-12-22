@@ -125,7 +125,7 @@ export {
   type LocalModelFitOptions,
   type LocalModelFitObject,
   type TimeSeriesModelFitOptions,
-  type TimeSeriesForecastResult,
+  type TimeSeriesModelForecastResult,
   type TimeSeriesModelFitObject,
   type DecisionTreeNode,
   type DecisionTreeOptions,
