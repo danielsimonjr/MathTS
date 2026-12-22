@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1675** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1765** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3403,7 +3403,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1675 exports).
+> `@danielsimonjr/mathts-functions` (1765 exports).
 
 ### Functions by category
 
@@ -4365,7 +4365,7 @@ await terminatePool();
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (83):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
@@ -4439,6 +4439,7 @@ await terminatePool();
 `quaternionToRotationMatrix` (geometry)
 `rayPlaneIntersect` (geometry)
 `rayTriangleIntersect` (geometry)
+`rectangle` (geometry)
 `reflectVector` (typed)
 `rotateVector2D` (typed)
 `rotateVector3D` (typed)
@@ -4647,7 +4648,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (364):
+**Other exports (uncategorized)** (451):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
@@ -4897,48 +4898,135 @@ await terminatePool();
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`maxCellMeasure` (geometry)
+`mengerMesh` (geometry)
+`meshCellCentroid` (geometry)
+`meshCellCount` (geometry)
+`meshCellHighlight` (geometry)
+`meshCellIndex` (geometry)
+`meshCellLabel` (geometry)
+`meshCellMarker` (geometry)
+`meshCellMeasure` (geometry)
+`meshCellQuality` (geometry)
+`meshCells` (geometry)
+`meshCellShapeFunction` (geometry)
+`meshCellStyle` (geometry)
+`meshCoordinates` (geometry)
 `meshgrid` (typed)
+`meshPrimitives` (geometry)
+`meshQualityGoal` (geometry)
+`meshRefinementFunction` (geometry)
+`meshRegionQ` (geometry)
+`midpoint` (geometry)
+`momentOfInertia` (geometry)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
 `ndgrid` (typed)
+`nearestFunction` (geometry)
+`nearestMeshCells` (geometry)
+`needlemanWunschSimilarity` (geometry)
+`negativelyOrientedPoints` (geometry)
 `nextFastLen` (signal)
 `nextpow2` (signal)
 `NoClosedFormError` (cas)
 `nonzeros` (numeric)
+`normalizedSquaredEuclideanDistance` (geometry)
 `nufft` (signal)
 `nufftn` (signal)
 `num` (typed)
 `numeratorDenominator` (typed)
 `oaconvolve` (signal)
+`octahedron` (geometry)
 `onenormest` (numeric)
 `onesLike` (typed)
+`outerPolygon` (geometry)
+`outerPolyhedron` (geometry)
 `parallelAxis` (geometry)
+`parallelepiped` (geometry)
+`parallelogram` (geometry)
+`parametricRegion` (geometry)
 `pcg` (numeric)
+`peanoCurve` (geometry)
+`perpendicularBisector` (geometry)
+`pointDensityFunction` (geometry)
+`pointStatisticFunction` (geometry)
 `pol2cart` (typed)
 `pol2xy` (typed)
+`polygonCoordinates` (geometry)
+`polyhedronCoordinates` (geometry)
+`polyhedronDecomposition` (geometry)
+`polyhedronGenus` (geometry)
+`positivelyOrientedPoints` (geometry)
 `pow2` (signal)
 `precision` (typed)
 `prevFastLen` (signal)
+`prism` (geometry)
 `pspectrum` (signal)
+`pyramid` (geometry)
 `qmr` (numeric)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`randomPolygon` (geometry)
+`randomPolyhedron` (geometry)
 `rceps` (signal)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`reconstructionMesh` (geometry)
+`reflectionTransform` (geometry)
+`regionBoundary` (geometry)
+`regionBounds` (geometry)
+`regionCongruent` (geometry)
+`regionConvert` (geometry)
+`regionDilation` (geometry)
+`regionDisjoint` (geometry)
+`regionDistanceFunction` (geometry)
+`regionEmbeddingDimension` (geometry)
+`regionEqual` (geometry)
+`regionErosion` (geometry)
+`regionFarthestDistance` (geometry)
+`regionFit` (geometry)
+`regionGaussianCurvature` (geometry)
+`regionHausdorffDistance` (geometry)
+`regionMaxCurvature` (geometry)
+`regionMeanCurvature` (geometry)
+`regionMemberFunction` (geometry)
+`regionMinCurvature` (geometry)
+`regionMoment` (geometry)
+`regionNearestFunction` (geometry)
+`regionProduct` (geometry)
+`regionQ` (geometry)
+`regionResize` (geometry)
+`regionSimilar` (geometry)
+`regionSymmetricDifference` (geometry)
+`regionWithin` (geometry)
+`remesh` (geometry)
+`repairMesh` (geometry)
 `repelem` (typed)
 `repmat` (typed)
+`rescalingTransform` (geometry)
 `rfft2` (signal)
 `rfftn` (signal)
+`ripleyRassonRegion` (geometry)
+`rogersTanimotoDissimilarity` (geometry)
+`rollPitchYawAngles` (geometry)
 `rotateTensor` (geometry)
+`russellRaoDissimilarity` (geometry)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
+`shearingTransform` (geometry)
+`shellRegion` (geometry)
+`shortestCurveDistance` (geometry)
+`sierpinskiCurve` (geometry)
+`sierpinskiMesh` (geometry)
+`simplePolygonQ` (geometry)
+`simplePolyhedronQ` (geometry)
+`simplifyMesh` (geometry)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
@@ -5098,7 +5186,7 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (29)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -5124,6 +5212,8 @@ await terminatePool();
 `Parser`
 `PoissonDisk`
 `QMCEngine`
+`RigidTransform`
+`RotationSpline`
 `Sobol`
 `Spa`
 `SuperLU`

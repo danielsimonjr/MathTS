@@ -6363,6 +6363,150 @@
       "OrthOptions": {
         "kind": "type"
       },
+      "P3AffineTransformObject": {
+        "kind": "type"
+      },
+      "P3BisectorRegion": {
+        "kind": "type"
+      },
+      "P3DualQuatOptions": {
+        "kind": "type"
+      },
+      "P3MeshCellEntry": {
+        "kind": "type"
+      },
+      "P3MeshCellMap": {
+        "kind": "type"
+      },
+      "P3MeshInput": {
+        "kind": "type"
+      },
+      "P3MeshObject": {
+        "kind": "type"
+      },
+      "P3MeshOptionDescriptor": {
+        "kind": "type"
+      },
+      "P3MeshPrimitive": {
+        "kind": "type"
+      },
+      "P3MeshRefinementPredicate": {
+        "kind": "type"
+      },
+      "P3MomentOfInertiaOptions": {
+        "kind": "type"
+      },
+      "P3NearestFn": {
+        "kind": "type"
+      },
+      "P3NearestFunctionOptions": {
+        "kind": "type"
+      },
+      "P3NearestMatch": {
+        "kind": "type"
+      },
+      "P3NearestMeshCellResult": {
+        "kind": "type"
+      },
+      "P3NearestMetric": {
+        "kind": "type"
+      },
+      "P3NearestQueryOptions": {
+        "kind": "type"
+      },
+      "P3NeedlemanWunschOptions": {
+        "kind": "type"
+      },
+      "P3ParallelepipedRegion": {
+        "kind": "type"
+      },
+      "P3ParallelogramRegion": {
+        "kind": "type"
+      },
+      "P3ParametricRegionObject": {
+        "kind": "type"
+      },
+      "P3ParametricRegionOptions": {
+        "kind": "type"
+      },
+      "P3PointDensityFn": {
+        "kind": "type"
+      },
+      "P3PointDensityOptions": {
+        "kind": "type"
+      },
+      "P3PointStatisticFn": {
+        "kind": "type"
+      },
+      "P3PointStatisticName": {
+        "kind": "type"
+      },
+      "P3PointStatisticOptions": {
+        "kind": "type"
+      },
+      "P3PolygonObject": {
+        "kind": "type"
+      },
+      "P3PolyhedronObject": {
+        "kind": "type"
+      },
+      "P3RandomPolygonOptions": {
+        "kind": "type"
+      },
+      "P3RandomPolyhedronOptions": {
+        "kind": "type"
+      },
+      "P3ReconstructionMeshOptions": {
+        "kind": "type"
+      },
+      "P3RectangleRegion": {
+        "kind": "type"
+      },
+      "P3RegionConvertTarget": {
+        "kind": "type"
+      },
+      "P3RegionDistanceFn": {
+        "kind": "type"
+      },
+      "P3RegionFitResult": {
+        "kind": "type"
+      },
+      "P3RegionFitShape": {
+        "kind": "type"
+      },
+      "P3RegionMemberFn": {
+        "kind": "type"
+      },
+      "P3RegionNearestFn": {
+        "kind": "type"
+      },
+      "P3RegionNumericOptions": {
+        "kind": "type"
+      },
+      "P3RegionObject": {
+        "kind": "type"
+      },
+      "P3RemeshOptions": {
+        "kind": "type"
+      },
+      "P3RepairMeshOptions": {
+        "kind": "type"
+      },
+      "P3RipleyRassonPolyhedron": {
+        "kind": "type"
+      },
+      "P3RipleyRassonRegion": {
+        "kind": "type"
+      },
+      "P3RotationInput": {
+        "kind": "type"
+      },
+      "P3SimplifyMeshOptions": {
+        "kind": "type"
+      },
+      "P3SpaceFillingCurveResult": {
+        "kind": "type"
+      },
       "PCAResult": {
         "kind": "type"
       },
@@ -6627,11 +6771,17 @@
       "RidgeOptions": {
         "kind": "type"
       },
+      "RigidTransform": {
+        "kind": "function"
+      },
       "RombergOptions": {
         "kind": "type"
       },
       "RootsLegendreResult": {
         "kind": "type"
+      },
+      "RotationSpline": {
+        "kind": "function"
       },
       "SWBootstrapResult": {
         "kind": "type"
@@ -9837,6 +9987,9 @@
       "max": {
         "kind": "function"
       },
+      "maxCellMeasure": {
+        "kind": "function"
+      },
       "maxClique": {
         "kind": "function"
       },
@@ -9879,10 +10032,64 @@
       "medianSelect": {
         "kind": "function"
       },
+      "mengerMesh": {
+        "kind": "function"
+      },
       "mertens": {
         "kind": "function"
       },
+      "meshCellCentroid": {
+        "kind": "function"
+      },
+      "meshCellCount": {
+        "kind": "function"
+      },
+      "meshCellHighlight": {
+        "kind": "function"
+      },
+      "meshCellIndex": {
+        "kind": "function"
+      },
+      "meshCellLabel": {
+        "kind": "function"
+      },
+      "meshCellMarker": {
+        "kind": "function"
+      },
+      "meshCellMeasure": {
+        "kind": "function"
+      },
+      "meshCellQuality": {
+        "kind": "function"
+      },
+      "meshCellShapeFunction": {
+        "kind": "function"
+      },
+      "meshCellStyle": {
+        "kind": "function"
+      },
+      "meshCells": {
+        "kind": "function"
+      },
+      "meshCoordinates": {
+        "kind": "function"
+      },
+      "meshPrimitives": {
+        "kind": "function"
+      },
+      "meshQualityGoal": {
+        "kind": "function"
+      },
+      "meshRefinementFunction": {
+        "kind": "function"
+      },
+      "meshRegionQ": {
+        "kind": "function"
+      },
       "meshgrid": {
+        "kind": "function"
+      },
+      "midpoint": {
         "kind": "function"
       },
       "min": {
@@ -9955,6 +10162,9 @@
         "kind": "object"
       },
       "moment": {
+        "kind": "function"
+      },
+      "momentOfInertia": {
         "kind": "function"
       },
       "monteCarloIntegrate": {
@@ -10035,10 +10245,22 @@
       "ndgrid": {
         "kind": "function"
       },
+      "nearestFunction": {
+        "kind": "function"
+      },
+      "nearestMeshCells": {
+        "kind": "function"
+      },
       "nearestNeighbor": {
         "kind": "function"
       },
+      "needlemanWunschSimilarity": {
+        "kind": "function"
+      },
       "negativeBinomialDist": {
+        "kind": "function"
+      },
+      "negativelyOrientedPoints": {
         "kind": "function"
       },
       "nelderMead": {
@@ -10119,6 +10341,9 @@
       "normalQuantile": {
         "kind": "function"
       },
+      "normalizedSquaredEuclideanDistance": {
+        "kind": "function"
+      },
       "not": {
         "kind": "function"
       },
@@ -10170,6 +10395,9 @@
       "oct": {
         "kind": "function"
       },
+      "octahedron": {
+        "kind": "function"
+      },
       "odeAdaptiveStep": {
         "kind": "function"
       },
@@ -10201,6 +10429,12 @@
         "kind": "function"
       },
       "outer": {
+        "kind": "function"
+      },
+      "outerPolygon": {
+        "kind": "function"
+      },
+      "outerPolyhedron": {
         "kind": "function"
       },
       "owensT": {
@@ -10317,6 +10551,15 @@
       "parallelXCorr": {
         "kind": "function"
       },
+      "parallelepiped": {
+        "kind": "function"
+      },
+      "parallelogram": {
+        "kind": "function"
+      },
+      "parametricRegion": {
+        "kind": "function"
+      },
       "paretoDist": {
         "kind": "function"
       },
@@ -10362,6 +10605,9 @@
       "peakWidths": {
         "kind": "function"
       },
+      "peanoCurve": {
+        "kind": "function"
+      },
       "pearsonr": {
         "kind": "function"
       },
@@ -10381,6 +10627,9 @@
         "kind": "function"
       },
       "permutationsGen": {
+        "kind": "function"
+      },
+      "perpendicularBisector": {
         "kind": "function"
       },
       "physicsScope": {
@@ -10416,10 +10665,16 @@
       "pmean": {
         "kind": "function"
       },
+      "pointDensityFunction": {
+        "kind": "function"
+      },
       "pointInPolygon": {
         "kind": "function"
       },
       "pointInTriangle": {
+        "kind": "function"
+      },
+      "pointStatisticFunction": {
         "kind": "function"
       },
       "poissonDist": {
@@ -10455,10 +10710,22 @@
       "polygonClip": {
         "kind": "function"
       },
+      "polygonCoordinates": {
+        "kind": "function"
+      },
       "polygonIsConvex": {
         "kind": "function"
       },
       "polygonPerimeter": {
+        "kind": "function"
+      },
+      "polyhedronCoordinates": {
+        "kind": "function"
+      },
+      "polyhedronDecomposition": {
+        "kind": "function"
+      },
+      "polyhedronGenus": {
         "kind": "function"
       },
       "polylog": {
@@ -10483,6 +10750,9 @@
         "kind": "function"
       },
       "polyval": {
+        "kind": "function"
+      },
+      "positivelyOrientedPoints": {
         "kind": "function"
       },
       "pow": {
@@ -10530,6 +10800,9 @@
       "print": {
         "kind": "function"
       },
+      "prism": {
+        "kind": "function"
+      },
       "procrustes": {
         "kind": "function"
       },
@@ -10555,6 +10828,9 @@
         "kind": "function"
       },
       "ptp": {
+        "kind": "function"
+      },
+      "pyramid": {
         "kind": "function"
       },
       "qmr": {
@@ -10650,6 +10926,12 @@
       "randomInt": {
         "kind": "function"
       },
+      "randomPolygon": {
+        "kind": "function"
+      },
+      "randomPolyhedron": {
+        "kind": "function"
+      },
       "randomizeTree": {
         "kind": "function"
       },
@@ -10698,6 +10980,12 @@
       "realValuedNumberQ": {
         "kind": "function"
       },
+      "reconstructionMesh": {
+        "kind": "function"
+      },
+      "rectangle": {
+        "kind": "function"
+      },
       "reduce": {
         "kind": "function"
       },
@@ -10707,7 +10995,94 @@
       "reflectVector": {
         "kind": "function"
       },
+      "reflectionTransform": {
+        "kind": "function"
+      },
+      "regionBoundary": {
+        "kind": "function"
+      },
+      "regionBounds": {
+        "kind": "function"
+      },
+      "regionCongruent": {
+        "kind": "function"
+      },
+      "regionConvert": {
+        "kind": "function"
+      },
+      "regionDilation": {
+        "kind": "function"
+      },
+      "regionDisjoint": {
+        "kind": "function"
+      },
+      "regionDistanceFunction": {
+        "kind": "function"
+      },
+      "regionEmbeddingDimension": {
+        "kind": "function"
+      },
+      "regionEqual": {
+        "kind": "function"
+      },
+      "regionErosion": {
+        "kind": "function"
+      },
+      "regionFarthestDistance": {
+        "kind": "function"
+      },
+      "regionFit": {
+        "kind": "function"
+      },
+      "regionGaussianCurvature": {
+        "kind": "function"
+      },
+      "regionHausdorffDistance": {
+        "kind": "function"
+      },
+      "regionMaxCurvature": {
+        "kind": "function"
+      },
+      "regionMeanCurvature": {
+        "kind": "function"
+      },
+      "regionMemberFunction": {
+        "kind": "function"
+      },
+      "regionMinCurvature": {
+        "kind": "function"
+      },
+      "regionMoment": {
+        "kind": "function"
+      },
+      "regionNearestFunction": {
+        "kind": "function"
+      },
+      "regionProduct": {
+        "kind": "function"
+      },
+      "regionQ": {
+        "kind": "function"
+      },
+      "regionResize": {
+        "kind": "function"
+      },
+      "regionSimilar": {
+        "kind": "function"
+      },
+      "regionSymmetricDifference": {
+        "kind": "function"
+      },
+      "regionWithin": {
+        "kind": "function"
+      },
+      "remesh": {
+        "kind": "function"
+      },
       "remez": {
+        "kind": "function"
+      },
+      "repairMesh": {
         "kind": "function"
       },
       "repelem": {
@@ -10720,6 +11095,9 @@
         "kind": "function"
       },
       "resample": {
+        "kind": "function"
+      },
+      "rescalingTransform": {
         "kind": "function"
       },
       "resetGpuElementwise": {
@@ -10776,7 +11154,16 @@
       "rightLogShift": {
         "kind": "function"
       },
+      "ripleyRassonRegion": {
+        "kind": "function"
+      },
       "risingFactorial": {
+        "kind": "function"
+      },
+      "rogersTanimotoDissimilarity": {
+        "kind": "function"
+      },
+      "rollPitchYawAngles": {
         "kind": "function"
       },
       "romberg": {
@@ -10837,6 +11224,9 @@
         "kind": "function"
       },
       "runsTest": {
+        "kind": "function"
+      },
+      "russellRaoDissimilarity": {
         "kind": "function"
       },
       "rydberg": {
@@ -10956,6 +11346,15 @@
       "shapiroWilkTest": {
         "kind": "function"
       },
+      "shearingTransform": {
+        "kind": "function"
+      },
+      "shellRegion": {
+        "kind": "function"
+      },
+      "shortestCurveDistance": {
+        "kind": "function"
+      },
       "shortestPath": {
         "kind": "function"
       },
@@ -10966,6 +11365,12 @@
         "kind": "function"
       },
       "siegelZ": {
+        "kind": "function"
+      },
+      "sierpinskiCurve": {
+        "kind": "function"
+      },
+      "sierpinskiMesh": {
         "kind": "function"
       },
       "sigmoid": {
@@ -10980,6 +11385,12 @@
       "signm": {
         "kind": "function"
       },
+      "simplePolygonQ": {
+        "kind": "function"
+      },
+      "simplePolyhedronQ": {
+        "kind": "function"
+      },
       "simplify": {
         "kind": "function"
       },
@@ -10990,6 +11401,9 @@
         "kind": "function"
       },
       "simplifyCore": {
+        "kind": "function"
+      },
+      "simplifyMesh": {
         "kind": "function"
       },
       "simplifyScalar": {
@@ -15451,11 +15865,161 @@
       "Mat4DepthRange": {
         "kind": "type"
       },
+      "P3AffineTransformObject": {
+        "kind": "type"
+      },
+      "P3BisectorRegion": {
+        "kind": "type"
+      },
+      "P3DualQuatOptions": {
+        "kind": "type"
+      },
+      "P3MeshCellEntry": {
+        "kind": "type"
+      },
+      "P3MeshCellMap": {
+        "kind": "type"
+      },
+      "P3MeshInput": {
+        "kind": "type"
+      },
+      "P3MeshObject": {
+        "kind": "type"
+      },
+      "P3MeshOptionDescriptor": {
+        "kind": "type"
+      },
+      "P3MeshPrimitive": {
+        "kind": "type"
+      },
+      "P3MeshRefinementPredicate": {
+        "kind": "type"
+      },
+      "P3MomentOfInertiaOptions": {
+        "kind": "type"
+      },
+      "P3NearestFn": {
+        "kind": "type"
+      },
+      "P3NearestFunctionOptions": {
+        "kind": "type"
+      },
+      "P3NearestMatch": {
+        "kind": "type"
+      },
+      "P3NearestMeshCellResult": {
+        "kind": "type"
+      },
+      "P3NearestMetric": {
+        "kind": "type"
+      },
+      "P3NearestQueryOptions": {
+        "kind": "type"
+      },
+      "P3NeedlemanWunschOptions": {
+        "kind": "type"
+      },
+      "P3ParallelepipedRegion": {
+        "kind": "type"
+      },
+      "P3ParallelogramRegion": {
+        "kind": "type"
+      },
+      "P3ParametricRegionObject": {
+        "kind": "type"
+      },
+      "P3ParametricRegionOptions": {
+        "kind": "type"
+      },
+      "P3PointDensityFn": {
+        "kind": "type"
+      },
+      "P3PointDensityOptions": {
+        "kind": "type"
+      },
+      "P3PointStatisticFn": {
+        "kind": "type"
+      },
+      "P3PointStatisticName": {
+        "kind": "type"
+      },
+      "P3PointStatisticOptions": {
+        "kind": "type"
+      },
+      "P3PolygonObject": {
+        "kind": "type"
+      },
+      "P3PolyhedronObject": {
+        "kind": "type"
+      },
+      "P3RandomPolygonOptions": {
+        "kind": "type"
+      },
+      "P3RandomPolyhedronOptions": {
+        "kind": "type"
+      },
+      "P3ReconstructionMeshOptions": {
+        "kind": "type"
+      },
+      "P3RectangleRegion": {
+        "kind": "type"
+      },
+      "P3RegionConvertTarget": {
+        "kind": "type"
+      },
+      "P3RegionDistanceFn": {
+        "kind": "type"
+      },
+      "P3RegionFitResult": {
+        "kind": "type"
+      },
+      "P3RegionFitShape": {
+        "kind": "type"
+      },
+      "P3RegionMemberFn": {
+        "kind": "type"
+      },
+      "P3RegionNearestFn": {
+        "kind": "type"
+      },
+      "P3RegionNumericOptions": {
+        "kind": "type"
+      },
+      "P3RegionObject": {
+        "kind": "type"
+      },
+      "P3RemeshOptions": {
+        "kind": "type"
+      },
+      "P3RepairMeshOptions": {
+        "kind": "type"
+      },
+      "P3RipleyRassonPolyhedron": {
+        "kind": "type"
+      },
+      "P3RipleyRassonRegion": {
+        "kind": "type"
+      },
+      "P3RotationInput": {
+        "kind": "type"
+      },
+      "P3SimplifyMeshOptions": {
+        "kind": "type"
+      },
+      "P3SpaceFillingCurveResult": {
+        "kind": "type"
+      },
       "ProcrustesResult": {
         "kind": "type"
       },
       "RayHit": {
         "kind": "type"
+      },
+      "RigidTransform": {
+        "kind": "function"
+      },
+      "RotationSpline": {
+        "kind": "function"
       },
       "SegmentClosestResult": {
         "kind": "type"
@@ -15646,6 +16210,63 @@
       "mat4Perspective": {
         "kind": "function"
       },
+      "maxCellMeasure": {
+        "kind": "function"
+      },
+      "mengerMesh": {
+        "kind": "function"
+      },
+      "meshCellCentroid": {
+        "kind": "function"
+      },
+      "meshCellCount": {
+        "kind": "function"
+      },
+      "meshCellHighlight": {
+        "kind": "function"
+      },
+      "meshCellIndex": {
+        "kind": "function"
+      },
+      "meshCellLabel": {
+        "kind": "function"
+      },
+      "meshCellMarker": {
+        "kind": "function"
+      },
+      "meshCellMeasure": {
+        "kind": "function"
+      },
+      "meshCellQuality": {
+        "kind": "function"
+      },
+      "meshCellShapeFunction": {
+        "kind": "function"
+      },
+      "meshCellStyle": {
+        "kind": "function"
+      },
+      "meshCells": {
+        "kind": "function"
+      },
+      "meshCoordinates": {
+        "kind": "function"
+      },
+      "meshPrimitives": {
+        "kind": "function"
+      },
+      "meshQualityGoal": {
+        "kind": "function"
+      },
+      "meshRefinementFunction": {
+        "kind": "function"
+      },
+      "meshRegionQ": {
+        "kind": "function"
+      },
+      "midpoint": {
+        "kind": "function"
+      },
       "minimumEnclosingCircle": {
         "kind": "function"
       },
@@ -15655,7 +16276,28 @@
       "minkowskiSum": {
         "kind": "function"
       },
+      "momentOfInertia": {
+        "kind": "function"
+      },
+      "nearestFunction": {
+        "kind": "function"
+      },
+      "nearestMeshCells": {
+        "kind": "function"
+      },
       "nearestNeighbor": {
+        "kind": "function"
+      },
+      "needlemanWunschSimilarity": {
+        "kind": "function"
+      },
+      "negativelyOrientedPoints": {
+        "kind": "function"
+      },
+      "normalizedSquaredEuclideanDistance": {
+        "kind": "function"
+      },
+      "octahedron": {
         "kind": "function"
       },
       "orient2D": {
@@ -15664,13 +16306,40 @@
       "orient3D": {
         "kind": "function"
       },
+      "outerPolygon": {
+        "kind": "function"
+      },
+      "outerPolyhedron": {
+        "kind": "function"
+      },
       "parallelAxis": {
+        "kind": "function"
+      },
+      "parallelepiped": {
+        "kind": "function"
+      },
+      "parallelogram": {
+        "kind": "function"
+      },
+      "parametricRegion": {
+        "kind": "function"
+      },
+      "peanoCurve": {
+        "kind": "function"
+      },
+      "perpendicularBisector": {
+        "kind": "function"
+      },
+      "pointDensityFunction": {
         "kind": "function"
       },
       "pointInPolygon": {
         "kind": "function"
       },
       "pointInTriangle": {
+        "kind": "function"
+      },
+      "pointStatisticFunction": {
         "kind": "function"
       },
       "pol2xy": {
@@ -15682,16 +16351,37 @@
       "polygonClip": {
         "kind": "function"
       },
+      "polygonCoordinates": {
+        "kind": "function"
+      },
       "polygonIsConvex": {
         "kind": "function"
       },
       "polygonPerimeter": {
         "kind": "function"
       },
+      "polyhedronCoordinates": {
+        "kind": "function"
+      },
+      "polyhedronDecomposition": {
+        "kind": "function"
+      },
+      "polyhedronGenus": {
+        "kind": "function"
+      },
+      "positivelyOrientedPoints": {
+        "kind": "function"
+      },
+      "prism": {
+        "kind": "function"
+      },
       "procrustes": {
         "kind": "function"
       },
       "projectVector": {
+        "kind": "function"
+      },
+      "pyramid": {
         "kind": "function"
       },
       "quatConjugate": {
@@ -15754,13 +16444,124 @@
       "quaternionToRotationMatrix": {
         "kind": "function"
       },
+      "randomPolygon": {
+        "kind": "function"
+      },
+      "randomPolyhedron": {
+        "kind": "function"
+      },
       "rayPlaneIntersect": {
         "kind": "function"
       },
       "rayTriangleIntersect": {
         "kind": "function"
       },
+      "reconstructionMesh": {
+        "kind": "function"
+      },
+      "rectangle": {
+        "kind": "function"
+      },
       "reflectVector": {
+        "kind": "function"
+      },
+      "reflectionTransform": {
+        "kind": "function"
+      },
+      "regionBoundary": {
+        "kind": "function"
+      },
+      "regionBounds": {
+        "kind": "function"
+      },
+      "regionCongruent": {
+        "kind": "function"
+      },
+      "regionConvert": {
+        "kind": "function"
+      },
+      "regionDilation": {
+        "kind": "function"
+      },
+      "regionDisjoint": {
+        "kind": "function"
+      },
+      "regionDistanceFunction": {
+        "kind": "function"
+      },
+      "regionEmbeddingDimension": {
+        "kind": "function"
+      },
+      "regionEqual": {
+        "kind": "function"
+      },
+      "regionErosion": {
+        "kind": "function"
+      },
+      "regionFarthestDistance": {
+        "kind": "function"
+      },
+      "regionFit": {
+        "kind": "function"
+      },
+      "regionGaussianCurvature": {
+        "kind": "function"
+      },
+      "regionHausdorffDistance": {
+        "kind": "function"
+      },
+      "regionMaxCurvature": {
+        "kind": "function"
+      },
+      "regionMeanCurvature": {
+        "kind": "function"
+      },
+      "regionMemberFunction": {
+        "kind": "function"
+      },
+      "regionMinCurvature": {
+        "kind": "function"
+      },
+      "regionMoment": {
+        "kind": "function"
+      },
+      "regionNearestFunction": {
+        "kind": "function"
+      },
+      "regionProduct": {
+        "kind": "function"
+      },
+      "regionQ": {
+        "kind": "function"
+      },
+      "regionResize": {
+        "kind": "function"
+      },
+      "regionSimilar": {
+        "kind": "function"
+      },
+      "regionSymmetricDifference": {
+        "kind": "function"
+      },
+      "regionWithin": {
+        "kind": "function"
+      },
+      "remesh": {
+        "kind": "function"
+      },
+      "repairMesh": {
+        "kind": "function"
+      },
+      "rescalingTransform": {
+        "kind": "function"
+      },
+      "ripleyRassonRegion": {
+        "kind": "function"
+      },
+      "rogersTanimotoDissimilarity": {
+        "kind": "function"
+      },
+      "rollPitchYawAngles": {
         "kind": "function"
       },
       "rotateTensor": {
@@ -15772,7 +16573,34 @@
       "rotateVector3D": {
         "kind": "function"
       },
+      "russellRaoDissimilarity": {
+        "kind": "function"
+      },
       "segmentSegmentClosest": {
+        "kind": "function"
+      },
+      "shearingTransform": {
+        "kind": "function"
+      },
+      "shellRegion": {
+        "kind": "function"
+      },
+      "shortestCurveDistance": {
+        "kind": "function"
+      },
+      "sierpinskiCurve": {
+        "kind": "function"
+      },
+      "sierpinskiMesh": {
+        "kind": "function"
+      },
+      "simplePolygonQ": {
+        "kind": "function"
+      },
+      "simplePolyhedronQ": {
+        "kind": "function"
+      },
+      "simplifyMesh": {
         "kind": "function"
       },
       "slerp": {
