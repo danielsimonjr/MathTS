@@ -74,13 +74,13 @@
   {
     "id": "chebyshev_t_ptr",
     "tier": "wasm",
-    "test": "functions/tests/wasm/special-tails-1-2.test.ts",
+    "test": "functions/tests/wasm/special/special-tails-1-2.test.ts",
     "symbol": "chebyshev_t_ptr"
   },
   {
     "id": "legendre_p_ptr",
     "tier": "wasm",
-    "test": "functions/tests/wasm/special-tails-1-2.test.ts",
+    "test": "functions/tests/wasm/special/special-tails-1-2.test.ts",
     "symbol": "legendre_p_ptr"
   },
   {
