@@ -1,13 +1,12 @@
 {
   "note": "Per-entry byte ceilings of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. A growth past a ceiling updates this file in the same PR; ordinary size wiggle changes no line (see ceilingFor).",
   "files": {
-    "statistics/dist/native.js": 70656,
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 335872,
     "core/dist/special.js": 49152,
     "core/dist/internal.js": 344064,
-    "core/dist/factory-substrate.js": 294912,
+    "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
     "matrix/dist/index.js": 425984,
@@ -15,14 +14,14 @@
     "matrix/dist/internal.js": 606208,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
-    "tensor/dist/index.js": 90112,
+    "tensor/dist/index.js": 155648,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 1605632,
     "functions/dist/subpath-evaluate.js": 1146880,
     "functions/dist/dot.js": 256,
-    "functions/dist/factories/internal.js": 573440,
+    "functions/dist/factories/internal.js": 565248,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
     "functions/package.json": 4352,
@@ -48,11 +47,15 @@
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 256,
     "trigonometry/dist/internal.js": 21504,
-    "trigonometry/package.json": 2304,
-    "statistics/dist/index.js": 5120,
-    "statistics/dist/analysis.js": 303104,
+    "trigonometry/package.json": 2048,
+    "geometry/dist/index.js": 110592,
+    "geometry/dist/internal.js": 27648,
+    "geometry/package.json": 2304,
+    "statistics/dist/index.js": 5632,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
+    "statistics/dist/native.js": 70656,
+    "statistics/dist/analysis.js": 335872,
     "signal/dist/index.js": 768,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 112640,
@@ -65,23 +68,16 @@
     "assembly/build/mathts-debug.wasm": 141312,
     "assembly/build/mathts-debug.js": 104448,
     "assembly/package.json": 3584,
-    "compat/dist/index.js": 917504,
+    "compat/dist/index.js": 884736,
     "compat/package.json": 2560,
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
     "plot/dist/index.js": 38912,
     "plot/dist/render-file.js": 6656,
-    "plot/package.json": 2560,
-    "geometry/dist/index.js": 118784,
-    "geometry/dist/internal.js": 28160,
-    "geometry/package.json": 2304
+    "plot/package.json": 2560
   },
   "entries": {
-    "statistics/dist/native.js": {
-      "export": "_kendallTauCore",
-      "treeShake": true
-    },
     "packages/typed-function/dist/index.js": {
       "export": "NoMatchingSignatureError",
       "treeShake": true
@@ -105,7 +101,7 @@
       "treeShake": true
     },
     "core/dist/types/decimal-fields.js": {
-      "export": "makeDecimalFieldsMutable",
+      "export": "decimalFieldDisplayValue",
       "treeShake": true
     },
     "matrix/dist/index.js": {
@@ -149,7 +145,7 @@
       "treeShake": true
     },
     "functions/dist/statistics/ordered-reductions.js": {
-      "export": "sumNumberLeaves",
+      "export": "countNumberLeaves",
       "treeShake": true
     },
     "expression/dist/index.js": {
@@ -185,7 +181,7 @@
       "treeShake": true
     },
     "linalg/dist/index.js": {
-      "export": "DenseMatrix",
+      "export": "BsrMatrix",
       "treeShake": true
     },
     "arithmetic/dist/index.js": {
@@ -204,16 +200,28 @@
       "export": "acos",
       "treeShake": true
     },
-    "statistics/dist/index.js": {
-      "export": "acf",
+    "geometry/dist/index.js": {
+      "export": "alphaShape",
       "treeShake": true
     },
-    "statistics/dist/analysis.js": {
-      "export": "activeRng",
+    "geometry/dist/internal.js": {
+      "export": "binaryVectorTransform",
+      "treeShake": true
+    },
+    "statistics/dist/index.js": {
+      "export": "Halton",
       "treeShake": true
     },
     "statistics/dist/internal.js": {
       "export": "bindCompatQuantile",
+      "treeShake": true
+    },
+    "statistics/dist/native.js": {
+      "export": "_kendallTauCore",
+      "treeShake": true
+    },
+    "statistics/dist/analysis.js": {
+      "export": "Halton",
       "treeShake": true
     },
     "signal/dist/index.js": {
@@ -255,14 +263,6 @@
     "plot/dist/render-file.js": {
       "export": "PlotRenderError",
       "treeShake": true
-    },
-    "geometry/dist/index.js": {
-      "export": "alphaShape",
-      "treeShake": true
-    },
-    "geometry/dist/internal.js": {
-      "export": "binaryVectorTransform",
-      "treeShake": true
     }
   },
   "bundles": [
@@ -300,7 +300,7 @@
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2752512
+      "maxBytes": 2818048
     }
   ]
 }

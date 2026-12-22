@@ -1,17 +1,20 @@
 /**
- * Tensor — rank-N, Float64Array-backed, row-major dense tensor. The
- * compute primitive behind @danielsimonjr/mathts-tensor. Construction,
- * elementwise, einsum, matMul, transpose, reshape live here.
+ * Tensor — rank-N, row-major dense tensor supporting 14 NumPy-aligned dtypes
+ * (`'float64'` default, `'float32'`, `'float16'`, `'int8'`..`'int64'`,
+ * `'uint8'`..`'uint64'`, `'bool'`, `'complex64'`, `'complex128'`).
  *
- * Element-wise and data-movement ops are straightforward O(n) loops (a
- * correctness baseline). Heavy ops delegate to the standard packages rather
- * than reinventing them: `matMul` uses matrix's backend-selected multiply
- * (SIMD-WASM for large inputs), and the decompositions (in `operations/`)
- * route through matrix's `svd`/`eig`/`lu`/`qr`/`cholesky`. Storage mirrors
- * DenseMatrix (Float64Array, row-major), generalised to arbitrary rank.
+ * The compute primitive behind `@danielsimonjr/mathts-tensor`. Construction,
+ * elementwise, einsum, matMul, transpose, reshape, and dtype conversion live
+ * here. The `'float64'` path preserves zero-copy `Float64Array` storage and
+ * zero-overhead fast paths for existing `Tensor` and `autograd` consumers.
+ *
+ * Heavy ops delegate to the standard packages rather than reinventing them:
+ * `matMul` uses matrix's backend-selected multiply (SIMD-WASM for large
+ * inputs), and the decompositions (in `operations/`) route through matrix's
+ * `svd`/`eig`/`lu`/`qr`/`cholesky`.
  */
 
-import { rowMajorStrides } from '@danielsimonjr/mathts-core';
+import { Complex, isComplex, rowMajorStrides } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, backendManager } from '@danielsimonjr/mathts-matrix';
 import {
   arraySize,
@@ -24,22 +27,66 @@ import { slice as sliceTensor, type SliceRange } from './operations/slice.js';
 import { broadcastShape, broadcastOp } from './broadcasting.js';
 import { reduceAxes } from './reductions.js';
 import { einsum, type EinsumSpec } from './einsum.js';
+import {
+  allocTypedArray,
+  convertContiguousTypedArray,
+  copyStridedToContiguous,
+  expectedTypedArrayName,
+  extractFloat64Data,
+  inferTypedArrayDtype,
+  isBigIntDtype,
+  isComplexDtype,
+  isFloatDtype,
+  isMatchingTypedArray,
+  itemsizeOf,
+  normalizeDtype,
+  promoteTwoDtypes,
+  readLogicalElement,
+  scalarToBool,
+  scalarToNumber,
+  slotsPerElement,
+  trueDivideDtype,
+  writeLogicalElement,
+  type NestedTensorValue,
+  type TensorDtype,
+  type TensorDtypeInput,
+  type TensorScalarInput,
+  type TensorScalarValue,
+  type TensorTypedArray,
+} from './dtype-core.js';
 
 export type { EinsumSpec } from './einsum.js';
+export type {
+  TensorDtype,
+  TensorDtypeAlias,
+  TensorDtypeInput,
+  TensorTypedArray,
+  TensorScalarValue,
+  TensorScalarInput,
+  NestedTensorValue,
+} from './dtype-core.js';
 
-/** Optional row-major view metadata (default: offset 0, C-contiguous strides). */
+/** Optional row-major view and dtype metadata (default: offset 0, C-contiguous strides, `'float64'`). */
 export interface TensorStorage {
   readonly offset?: number;
   readonly strides?: ReadonlyArray<number>;
+  /** Explicit dtype tag when supplying a native typed array other than `Float64Array`. */
+  readonly dtype?: TensorDtypeInput;
 }
 
-/** Storage dtype tag for {@link Tensor}; always `'float64'` today (#760). */
-export type TensorDtype = 'float64';
+/** Options accepted by {@link Tensor.fromArray}. */
+export interface TensorFromArrayOptions {
+  /** Target shape (inferred from nested arrays or typed-array length when omitted). */
+  readonly shape?: ReadonlyArray<number>;
+  /** Target dtype (inferred from input elements or typed-array class when omitted). */
+  readonly dtype?: TensorDtypeInput;
+  /** Optional per-axis named-index labels. */
+  readonly axisLabels?: ReadonlyArray<Index>;
+}
 
 /**
  * Consolidated onto `@danielsimonjr/mathts-core`'s generic `NestedArray<T>`,
- * specialised to `number` (Tensor is Float64Array-backed) — see
- * docs/Architecture/duplicate-symbols.json.
+ * specialised to `number` — see `docs/Architecture/duplicate-symbols.json`.
  */
 export type NestedArray = CoreNestedArray<number>;
 
@@ -88,48 +135,261 @@ function asTensorOperand(op: string, other: unknown): Tensor {
   throw new TypeError(`Tensor.${op}: operand must be a Tensor`);
 }
 
+function isDtypeOptionObject(value: unknown): value is { readonly dtype?: TensorDtypeInput } {
+  return typeof value === 'object' && value !== null && !Array.isArray(value) && 'dtype' in value;
+}
+
+function parseFactoryShapeAndDtype(
+  name: string,
+  args: ReadonlyArray<
+    | number
+    | ReadonlyArray<number>
+    | TensorDtypeInput
+    | { readonly dtype?: TensorDtypeInput }
+    | undefined
+  >
+): { shape: number[]; dtype: TensorDtype } {
+  if (args.length === 0) {
+    throw new TypeError(`Tensor.${name}: requires at least one dimension`);
+  }
+  const first = args[0];
+  if (Array.isArray(first)) {
+    const shape = [...first];
+    for (const d of shape) {
+      if (typeof d !== 'number' || !Number.isInteger(d) || d < 0) {
+        throw new RangeError(`Tensor.${name}: shape dimensions must be non-negative integers`);
+      }
+    }
+    const second = args[1];
+    const dtype =
+      second === undefined
+        ? 'float64'
+        : isDtypeOptionObject(second) && !('bits' in second)
+          ? second.dtype !== undefined
+            ? normalizeDtype(second.dtype)
+            : 'float64'
+          : normalizeDtype(second);
+    return { shape, dtype };
+  }
+
+  let end = args.length;
+  let dtype: TensorDtype = 'float64';
+  const last = args[args.length - 1];
+  if (typeof last !== 'number') {
+    if (isDtypeOptionObject(last) && !('bits' in last)) {
+      dtype = last.dtype !== undefined ? normalizeDtype(last.dtype) : 'float64';
+    } else {
+      dtype = normalizeDtype(last);
+    }
+    end = args.length - 1;
+  }
+  if (end === 0) {
+    throw new TypeError(`Tensor.${name}: requires at least one dimension`);
+  }
+  const shape: number[] = [];
+  for (let i = 0; i < end; i++) {
+    const d = args[i];
+    if (typeof d !== 'number' || !Number.isInteger(d) || d < 0) {
+      throw new RangeError(`Tensor.${name}: shape dimensions must be non-negative integers`);
+    }
+    shape.push(d);
+  }
+  return { shape, dtype };
+}
+
+function inferNestedShapeAndDtype(
+  data: unknown,
+  opName: string
+): { shape: number[]; leaves: TensorScalarInput[]; inferredDtype: TensorDtype } {
+  const leaves: TensorScalarInput[] = [];
+  let hasComplex = false;
+  let hasBigInt = false;
+  let hasNumber = false;
+  let hasBool = false;
+
+  const isScalarLeaf = (v: unknown): v is TensorScalarInput =>
+    typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean' || isComplex(v);
+
+  if (isScalarLeaf(data)) {
+    leaves.push(data);
+    const inferredDtype: TensorDtype = isComplex(data)
+      ? 'complex128'
+      : typeof data === 'bigint'
+        ? 'int64'
+        : typeof data === 'boolean'
+          ? 'bool'
+          : 'float64';
+    return { shape: [], leaves, inferredDtype };
+  }
+
+  if (!Array.isArray(data)) {
+    throw new TypeError(`${opName}: expected a scalar, array, TypedArray, or Tensor`);
+  }
+
+  const shape: number[] = [];
+  let probe: unknown = data;
+  while (Array.isArray(probe)) {
+    shape.push(probe.length);
+    if (probe.length === 0) break;
+    probe = probe[0];
+  }
+
+  const walk = (node: unknown, depth: number): void => {
+    if (depth === shape.length) {
+      if (!isScalarLeaf(node)) {
+        throw new TypeError(`${opName}: jagged array or non-scalar element at depth ${depth}`);
+      }
+      if (isComplex(node)) hasComplex = true;
+      else if (typeof node === 'bigint') hasBigInt = true;
+      else if (typeof node === 'boolean') hasBool = true;
+      else hasNumber = true;
+      leaves.push(node);
+      return;
+    }
+    if (!Array.isArray(node) || node.length !== shape[depth]) {
+      throw new TypeError(`${opName}: jagged nested array at depth ${depth}`);
+    }
+    for (let i = 0; i < node.length; i++) {
+      walk(node[i], depth + 1);
+    }
+  };
+  walk(data, 0);
+
+  let inferredDtype: TensorDtype = 'float64';
+  if (hasComplex) inferredDtype = 'complex128';
+  else if (hasNumber) inferredDtype = 'float64';
+  else if (hasBigInt) inferredDtype = 'int64';
+  else if (hasBool) inferredDtype = 'bool';
+  return { shape, leaves, inferredDtype };
+}
+
+type BinaryOpKind = 'add' | 'sub' | 'mul' | 'div';
+
+/** Smith's overflow-safe complex division `(ar + ai*i) / (br + bi*i)`. */
+function complexDiv(ar: number, ai: number, br: number, bi: number): [number, number] {
+  if (Math.abs(br) >= Math.abs(bi)) {
+    if (br === 0 && bi === 0) return [ar / 0, ai / 0];
+    const r = bi / br;
+    const denom = br + bi * r;
+    return [(ar + ai * r) / denom, (ai - ar * r) / denom];
+  }
+  const r = br / bi;
+  const denom = bi + br * r;
+  return [(ar * r + ai) / denom, (ai * r - ar) / denom];
+}
+
+function scalarResultDtype(lhs: TensorDtype, scalar: number, op: BinaryOpKind): TensorDtype {
+  if (op === 'div') {
+    return isFloatDtype(lhs) ? lhs : 'float64';
+  }
+  if (isFloatDtype(lhs)) return lhs;
+  if (lhs === 'bool') {
+    return Number.isInteger(scalar) ? 'int64' : 'float64';
+  }
+  return Number.isInteger(scalar) ? lhs : 'float64';
+}
+
+function evalScalarPair(
+  op: BinaryOpKind,
+  outDtype: TensorDtype,
+  aVal: TensorScalarValue,
+  bVal: TensorScalarValue
+): TensorScalarValue {
+  if (outDtype === 'bool') {
+    const ba = scalarToBool(aVal);
+    const bb = scalarToBool(bVal);
+    if (op === 'add') return ba || bb;
+    if (op === 'mul') return ba && bb;
+    throw new TypeError(`Tensor.${op}: operation '${op}' is not supported for bool dtype`);
+  }
+  if (isComplexDtype(outDtype)) {
+    const ar = isComplex(aVal) ? aVal.re : scalarToNumber(aVal);
+    const ai = isComplex(aVal) ? aVal.im : 0;
+    const br = isComplex(bVal) ? bVal.re : scalarToNumber(bVal);
+    const bi = isComplex(bVal) ? bVal.im : 0;
+    if (op === 'add') return new Complex(ar + br, ai + bi);
+    if (op === 'sub') return new Complex(ar - br, ai - bi);
+    if (op === 'mul') return new Complex(ar * br - ai * bi, ar * bi + ai * br);
+    const [qr, qi] = complexDiv(ar, ai, br, bi);
+    return new Complex(qr, qi);
+  }
+  if (isBigIntDtype(outDtype)) {
+    const ba = typeof aVal === 'bigint' ? aVal : BigInt(Math.trunc(scalarToNumber(aVal)));
+    const bb = typeof bVal === 'bigint' ? bVal : BigInt(Math.trunc(scalarToNumber(bVal)));
+    if (op === 'add') return ba + bb;
+    if (op === 'sub') return ba - bb;
+    if (op === 'mul') return ba * bb;
+  }
+  const na = scalarToNumber(aVal);
+  const nb = scalarToNumber(bVal);
+  if (op === 'add') return na + nb;
+  if (op === 'sub') return na - nb;
+  if (op === 'mul') return na * nb;
+  return na / nb;
+}
+
 /**
- * Dense N-dimensional array of float64 values in row-major (C) order.
- * A `Float64Array` is stored by reference: the constructor does not copy it.
- * A `Float32Array` is copied into a new `Float64Array`; each value widens
- * exactly, so the tensor never aliases the source. Any other type, such as an
- * `Int32Array`, a plain array or an array-like, throws
- * `TypeError: data must be a Float64Array`. The constructor throws when
- * `data.length` is not the product of `shape`, or when `axisLabels` is given
- * and its length is not the rank.
+ * Dense N-dimensional array in row-major (C) order supporting 14 numeric,
+ * boolean, and complex dtypes (default `'float64'`).
  *
- * A view (`slice` with a step, an offset or a negative step) shares the `buffer`
- * of its parent. `data` always returns the logical values; `buffer`, `offset`
- * and `strides` describe the raw storage.
+ * When constructed without an explicit `storage.dtype`:
+ * - A `Float64Array` is stored by reference (zero copy).
+ * - A `Float32Array` is copied and widened into a `Float64Array` (#941).
+ * - Any other typed array or array-like throws `TypeError: data must be a Float64Array`.
+ *
+ * When `storage.dtype` is specified (or via `Tensor.fromArray`, `Tensor.zeros`,
+ * `int32(...)`, `float32(...)`, `tensor.astype(...)`, etc.), the tensor stores
+ * its elements directly in the matching native TypedArray (`rawBuffer`).
+ *
+ * A view (`slice` with a step, an offset or a negative step, or `transpose`)
+ * shares `rawBuffer` with its parent.
  */
 export class Tensor {
   readonly shape: ReadonlyArray<number>;
-  /**
-   * Raw backing storage, shared with the parent tensor for a view. Index it with
-   * `offset` and `strides`. Use {@link Tensor.data} for the logical values.
-   */
-  readonly buffer: Float64Array;
-  /** Byte offset in elements from the start of `buffer` for the logical index [0,…,0]. */
+  /** Element offset from the start of `rawBuffer` for the logical index [0,…,0]. */
   readonly offset: number;
-  /** Per-axis strides in elements (defaults to row-major when omitted at construction). */
+  /** Per-axis strides in logical elements (defaults to row-major when omitted). */
   readonly strides: number[];
   /** Optional per-axis Index labels. When set, enables `contract`, `replaceIndex`, `axisOf`. */
   readonly axisLabels?: ReadonlyArray<Index>;
+  private readonly _dtype: TensorDtype;
+  private readonly _rawBuffer: TensorTypedArray;
   private readonly contiguousFlag: boolean;
 
   constructor(
     shape: ReadonlyArray<number>,
-    data: Float64Array | Float32Array,
+    data: TensorTypedArray,
     axisLabels?: ReadonlyArray<Index>,
     storage?: TensorStorage
   ) {
-    if (data instanceof Float32Array) {
-      data = Float64Array.from(data);
+    let resolvedDtype: TensorDtype = 'float64';
+    let rawData: TensorTypedArray;
+    if (storage?.dtype === undefined) {
+      if (data instanceof Float32Array) {
+        rawData = new Float64Array(data);
+      } else if (data instanceof Float64Array) {
+        rawData = data;
+      } else {
+        throw new TypeError('Tensor: data must be a Float64Array');
+      }
+    } else {
+      resolvedDtype = normalizeDtype(storage.dtype);
+      if (!isMatchingTypedArray(resolvedDtype, data)) {
+        throw new TypeError(
+          `Tensor: data for dtype '${resolvedDtype}' must be a ${expectedTypedArrayName(resolvedDtype)}`
+        );
+      }
+      rawData = data;
     }
-    if (!(data instanceof Float64Array)) {
-      throw new TypeError('Tensor: data must be a Float64Array');
-    }
+
     const size = Tensor.sizeOf(shape);
+    const slots = slotsPerElement(resolvedDtype);
+    if (slots === 2 && rawData.length % 2 !== 0) {
+      throw new Error(
+        `Tensor: complex dtype '${resolvedDtype}' requires an even backing length, got ${rawData.length}`
+      );
+    }
+    const logicalCapacity = rawData.length / slots;
     const offset = storage?.offset ?? 0;
     const strides =
       storage?.strides !== undefined ? [...storage.strides] : Tensor.rowMajorStrides(shape);
@@ -139,13 +399,13 @@ export class Tensor {
       );
     }
     if (storage?.strides === undefined && offset === 0) {
-      if (data.length !== size) {
+      if (logicalCapacity !== size) {
         throw new Error(
-          `Tensor: data length ${data.length} does not match shape [${shape}] (size ${size})`
+          `Tensor: data length ${rawData.length} does not match shape [${shape}] (size ${size})`
         );
       }
     } else {
-      Tensor.validateStorageBounds(shape, data.length, offset, strides);
+      Tensor.validateStorageBounds(shape, logicalCapacity, offset, strides);
     }
     if (axisLabels !== undefined && axisLabels.length !== shape.length) {
       throw new Error(
@@ -153,7 +413,8 @@ export class Tensor {
       );
     }
     this.shape = shape;
-    this.buffer = data;
+    this._dtype = resolvedDtype;
+    this._rawBuffer = rawData;
     this.offset = offset;
     this.strides = strides;
     const want = Tensor.rowMajorStrides(shape);
@@ -161,15 +422,71 @@ export class Tensor {
       offset === 0 &&
       strides.length === want.length &&
       strides.every((st, i) => st === want[i]) &&
-      data.length === Tensor.sizeOf(shape);
+      logicalCapacity === size;
     if (axisLabels !== undefined) {
       this.axisLabels = [...axisLabels];
     }
   }
 
-  /** All public tensors currently use float64 storage (#760). */
+  /** Canonical storage dtype of this tensor (defaults to `'float64'`). */
   get dtype(): TensorDtype {
-    return 'float64';
+    return this._dtype;
+  }
+
+  /** Number of tensor dimensions / axes (`this.shape.length`, NumPy `ndarray.ndim`). */
+  get ndim(): number {
+    return this.shape.length;
+  }
+
+  /** Total number of logical elements (`Tensor.sizeOf(this.shape)`, NumPy `ndarray.size`). */
+  get size(): number {
+    return Tensor.sizeOf(this.shape);
+  }
+
+  /** Size of one logical element in bytes (NumPy `ndarray.itemsize`). */
+  get itemsize(): number {
+    return itemsizeOf(this._dtype);
+  }
+
+  /** Total bytes consumed by logical elements (`this.size * this.itemsize`, NumPy `ndarray.nbytes`). */
+  get nbytes(): number {
+    return Tensor.sizeOf(this.shape) * itemsizeOf(this._dtype);
+  }
+
+  /**
+   * Raw native backing TypedArray, shared with the parent tensor for views.
+   * For complex dtypes this is an interleaved `[re0, im0, re1, im1, ...]` array.
+   * For `'float16'` this is a `Uint16Array` of IEEE-754 binary16 bit patterns.
+   */
+  get rawBuffer(): TensorTypedArray {
+    return this._rawBuffer;
+  }
+
+  /**
+   * Contiguous native TypedArray of logical elements. Returns `rawBuffer`
+   * directly when C-contiguous, or materializes a contiguous copy for views.
+   */
+  get rawData(): TensorTypedArray {
+    return this.isContiguous() ? this._rawBuffer : this.contiguous()._rawBuffer;
+  }
+
+  /**
+   * Backing `Float64Array` storage. For `'float64'` tensors this is the raw
+   * backing buffer itself (zero copy, shared by views). For other real/integer/
+   * boolean dtypes this returns a converted `Float64Array` view of the raw
+   * buffer. Throws `TypeError` for complex dtypes.
+   */
+  get buffer(): Float64Array {
+    if (this._dtype === 'float64') {
+      return this._rawBuffer as Float64Array;
+    }
+    if (isComplexDtype(this._dtype)) {
+      throw new TypeError(
+        `Tensor.buffer: complex dtype '${this._dtype}' cannot be viewed as a real Float64Array; ` +
+          `use rawBuffer, toArray(), real(), or imag() instead`
+      );
+    }
+    return convertContiguousTypedArray(this._dtype, this._rawBuffer, 'float64') as Float64Array;
   }
 
   private static validateStorageBounds(
@@ -200,9 +517,100 @@ export class Tensor {
     return rowMajorStrides(shape);
   }
 
+  /**
+   * Construct a {@link Tensor} from a nested JS array, TypedArray, scalar, or
+   * existing `Tensor`, with optional target `dtype`, `shape`, and `axisLabels`.
+   *
+   * When `dtype` is omitted, infers the dtype from a TypedArray/Tensor input,
+   * from leaf values (`Complex` → `'complex128'`, `bigint` → `'int64'`, all
+   * `boolean` → `'bool'`, otherwise `'float64'`), defaulting empty arrays to `'float64'`.
+   */
+  static fromArray(
+    input: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue,
+    options?: TensorDtypeInput | TensorFromArrayOptions
+  ): Tensor {
+    let targetDtypeInput: TensorDtypeInput | undefined;
+    let explicitShape: ReadonlyArray<number> | undefined;
+    let axisLabels: ReadonlyArray<Index> | undefined;
+
+    if (options !== undefined) {
+      if (
+        typeof options === 'string' ||
+        typeof options === 'function' ||
+        ('bits' in options && 'dtype' in options)
+      ) {
+        targetDtypeInput = options;
+      } else {
+        targetDtypeInput = options.dtype;
+        explicitShape = options.shape;
+        axisLabels = options.axisLabels;
+      }
+    }
+
+    if (input instanceof Tensor) {
+      const targetDtype =
+        targetDtypeInput !== undefined ? normalizeDtype(targetDtypeInput) : input.dtype;
+      const converted = input.astype(targetDtype);
+      const finalShape = explicitShape !== undefined ? [...explicitShape] : [...converted.shape];
+      if (Tensor.sizeOf(finalShape) !== converted.size) {
+        throw new Error(
+          `Tensor.fromArray: target shape [${finalShape}] does not match element count ${converted.size}`
+        );
+      }
+      return new Tensor(finalShape, converted._rawBuffer, axisLabels ?? converted.axisLabels, {
+        dtype: targetDtype,
+      });
+    }
+
+    const typedDtype = inferTypedArrayDtype(input);
+    if (typedDtype !== null) {
+      const targetDtype =
+        targetDtypeInput !== undefined ? normalizeDtype(targetDtypeInput) : typedDtype;
+      const src =
+        input instanceof Uint8ClampedArray ? new Uint8Array(input) : (input as TensorTypedArray);
+      const finalShape = explicitShape !== undefined ? [...explicitShape] : [src.length];
+      if (Tensor.sizeOf(finalShape) !== src.length) {
+        throw new Error(
+          `Tensor.fromArray: shape [${finalShape}] does not match typed array length ${src.length}`
+        );
+      }
+      const out = convertContiguousTypedArray(typedDtype, src, targetDtype);
+      return new Tensor(finalShape, out, axisLabels, { dtype: targetDtype });
+    }
+
+    const {
+      shape: inferredShape,
+      leaves,
+      inferredDtype,
+    } = inferNestedShapeAndDtype(input, 'Tensor.fromArray');
+    const targetDtype =
+      targetDtypeInput !== undefined ? normalizeDtype(targetDtypeInput) : inferredDtype;
+    const finalShape = explicitShape !== undefined ? [...explicitShape] : inferredShape;
+    const expectedSize = Tensor.sizeOf(finalShape);
+    if (leaves.length !== expectedSize) {
+      throw new Error(
+        `Tensor.fromArray: shape [${finalShape}] (size ${expectedSize}) does not match ${leaves.length} input element(s)`
+      );
+    }
+    const out = allocTypedArray(targetDtype, expectedSize);
+    for (let i = 0; i < expectedSize; i++) {
+      writeLogicalElement(targetDtype, out, i, leaves[i]!);
+    }
+    return new Tensor(finalShape, out, axisLabels, { dtype: targetDtype });
+  }
+
   static fromNested(data: NestedArray): Tensor;
   static fromNested(data: NestedArray, shape: ReadonlyArray<number>): Tensor;
-  static fromNested(data: NestedArray, shape?: ReadonlyArray<number>): Tensor {
+  static fromNested(
+    data: NestedArray,
+    shape: ReadonlyArray<number> | undefined,
+    dtype: TensorDtypeInput
+  ): Tensor;
+  static fromNested(
+    data: NestedArray,
+    shape?: ReadonlyArray<number>,
+    dtype?: TensorDtypeInput
+  ): Tensor {
     const resolvedShape: number[] =
       shape !== undefined
         ? [...shape]
@@ -220,14 +628,19 @@ export class Tensor {
             })();
 
     const size = Tensor.sizeOf(resolvedShape);
-    const out = new Float64Array(size);
+    const targetDtype = dtype !== undefined ? normalizeDtype(dtype) : 'float64';
+    const out = allocTypedArray(targetDtype, size);
     let cursor = 0;
     const walk = (node: NestedArray, depth: number): void => {
       if (depth === resolvedShape.length) {
         if (typeof node !== 'number') {
           throw new Error(`Tensor.fromNested: expected a number at depth ${depth}`);
         }
-        out[cursor++] = node;
+        if (targetDtype === 'float64') {
+          (out as Float64Array)[cursor++] = node;
+        } else {
+          writeLogicalElement(targetDtype, out, cursor++, node);
+        }
         return;
       }
       if (!Array.isArray(node) || node.length !== resolvedShape[depth]) {
@@ -237,39 +650,118 @@ export class Tensor {
     };
     walk(data, 0);
     if (cursor !== size) throw new Error(`Tensor.fromNested: filled ${cursor} of ${size}`);
-    return new Tensor(resolvedShape, out);
+    return new Tensor(resolvedShape, out, undefined, { dtype: targetDtype });
   }
 
-  static identity(n: number): Tensor {
-    const out = new Float64Array(n * n);
-    for (let i = 0; i < n; i++) out[i * n + i] = 1;
-    return new Tensor([n, n], out);
+  /** Construct an `n × n` identity tensor (defaults to `'float64'`). */
+  static identity(n: number, dtype?: TensorDtypeInput): Tensor {
+    return Tensor.eye(n, n, 0, dtype);
   }
 
-  static zeros(...shape: number[]): Tensor {
-    if (shape.length === 0) throw new TypeError('Tensor.zeros: requires at least one dimension');
+  /**
+   * Construct an `n × m` 2-D tensor with ones on the `k`-th diagonal and zeros
+   * elsewhere (NumPy `eye`). Defaults to `m = n`, `k = 0`, `dtype = 'float64'`.
+   */
+  static eye(n: number, m?: number, k = 0, dtype?: TensorDtypeInput): Tensor {
+    const cols = m ?? n;
+    if (!Number.isInteger(n) || n < 0 || !Number.isInteger(cols) || cols < 0) {
+      throw new RangeError(
+        `Tensor.eye: dimensions must be non-negative integers, got [${n}, ${cols}]`
+      );
+    }
+    if (!Number.isInteger(k)) {
+      throw new RangeError(`Tensor.eye: diagonal offset k must be an integer, got ${k}`);
+    }
+    const targetDtype = dtype !== undefined ? normalizeDtype(dtype) : 'float64';
+    const out = allocTypedArray(targetDtype, n * cols);
+    for (let i = 0; i < n; i++) {
+      const j = i + k;
+      if (j >= 0 && j < cols) {
+        if (targetDtype === 'float64') {
+          (out as Float64Array)[i * cols + j] = 1;
+        } else {
+          writeLogicalElement(targetDtype, out, i * cols + j, 1);
+        }
+      }
+    }
+    return new Tensor([n, cols], out, undefined, { dtype: targetDtype });
+  }
+
+  /** Construct a zero-filled tensor (defaults to `'float64'`). */
+  static zeros(shape: ReadonlyArray<number>, dtype?: TensorDtypeInput): Tensor;
+  static zeros(...shape: number[]): Tensor;
+  static zeros(...args: [...number[], { readonly dtype?: TensorDtypeInput }]): Tensor;
+  static zeros(
+    ...args: ReadonlyArray<
+      | number
+      | ReadonlyArray<number>
+      | TensorDtypeInput
+      | { readonly dtype?: TensorDtypeInput }
+      | undefined
+    >
+  ): Tensor {
+    const { shape, dtype } = parseFactoryShapeAndDtype('zeros', args);
     const size = Tensor.sizeOf(shape);
-    return new Tensor(shape, new Float64Array(size));
+    return new Tensor(shape, allocTypedArray(dtype, size), undefined, { dtype });
   }
 
-  static ones(...shape: number[]): Tensor {
-    if (shape.length === 0) throw new TypeError('Tensor.ones: requires at least one dimension');
+  /** Construct a ones-filled tensor (defaults to `'float64'`). */
+  static ones(shape: ReadonlyArray<number>, dtype?: TensorDtypeInput): Tensor;
+  static ones(...shape: number[]): Tensor;
+  static ones(...args: [...number[], { readonly dtype?: TensorDtypeInput }]): Tensor;
+  static ones(
+    ...args: ReadonlyArray<
+      | number
+      | ReadonlyArray<number>
+      | TensorDtypeInput
+      | { readonly dtype?: TensorDtypeInput }
+      | undefined
+    >
+  ): Tensor {
+    const { shape, dtype } = parseFactoryShapeAndDtype('ones', args);
     const size = Tensor.sizeOf(shape);
-    const out = new Float64Array(size);
-    out.fill(1);
-    return new Tensor(shape, out);
+    const out = allocTypedArray(dtype, size);
+    if (dtype === 'float64') {
+      (out as Float64Array).fill(1);
+    } else {
+      for (let i = 0; i < size; i++) writeLogicalElement(dtype, out, i, 1);
+    }
+    return new Tensor(shape, out, undefined, { dtype });
   }
 
-  static full(shape: ReadonlyArray<number>, value: number): Tensor {
+  /** Construct a tensor filled with `value` (defaults to `'float64'`). */
+  static full(
+    shape: ReadonlyArray<number>,
+    value: TensorScalarInput,
+    dtype?: TensorDtypeInput
+  ): Tensor {
+    const targetDtype = dtype !== undefined ? normalizeDtype(dtype) : 'float64';
     const size = Tensor.sizeOf(shape);
-    const out = new Float64Array(size);
-    out.fill(value);
-    return new Tensor([...shape], out);
+    const out = allocTypedArray(targetDtype, size);
+    if (targetDtype === 'float64' && typeof value === 'number') {
+      (out as Float64Array).fill(value);
+    } else {
+      for (let i = 0; i < size; i++) writeLogicalElement(targetDtype, out, i, value);
+    }
+    return new Tensor([...shape], out, undefined, { dtype: targetDtype });
   }
 
-  /** Uninitialized buffer (zero-filled in JS; documented f64-only). */
-  static empty(...shape: number[]): Tensor {
-    return Tensor.zeros(...shape);
+  /** Uninitialized buffer (zero-filled in JS; supports all dtypes, defaults to `'float64'`). */
+  static empty(shape: ReadonlyArray<number>, dtype?: TensorDtypeInput): Tensor;
+  static empty(...shape: number[]): Tensor;
+  static empty(...args: [...number[], { readonly dtype?: TensorDtypeInput }]): Tensor;
+  static empty(
+    ...args: ReadonlyArray<
+      | number
+      | ReadonlyArray<number>
+      | TensorDtypeInput
+      | { readonly dtype?: TensorDtypeInput }
+      | undefined
+    >
+  ): Tensor {
+    const { shape, dtype } = parseFactoryShapeAndDtype('empty', args);
+    const size = Tensor.sizeOf(shape);
+    return new Tensor(shape, allocTypedArray(dtype, size), undefined, { dtype });
   }
 
   /**
@@ -277,12 +769,27 @@ export class Tensor {
    * clamped at 0. A zero step throws. A step whose sign does not point from
    * start toward stop is an empty tensor, not an error.
    */
-  static arange(start: number, stop?: number, step = 1): Tensor {
+  static arange(stop: number, options?: { readonly dtype?: TensorDtypeInput }): Tensor;
+  static arange(start: number, stop: number, step?: number, dtype?: TensorDtypeInput): Tensor;
+  static arange(
+    start: number,
+    stopOrOpts?: number | { readonly dtype?: TensorDtypeInput },
+    step = 1,
+    dtype?: TensorDtypeInput
+  ): Tensor {
     let s = start;
-    let e = stop;
-    if (e === undefined) {
+    let e: number;
+    let resolvedDtype: TensorDtype = 'float64';
+    if (stopOrOpts === undefined) {
       e = start;
       s = 0;
+    } else if (typeof stopOrOpts === 'object') {
+      e = start;
+      s = 0;
+      if (stopOrOpts.dtype !== undefined) resolvedDtype = normalizeDtype(stopOrOpts.dtype);
+    } else {
+      e = stopOrOpts;
+      if (dtype !== undefined) resolvedDtype = normalizeDtype(dtype);
     }
     if (!Number.isFinite(s) || !Number.isFinite(e) || !Number.isFinite(step)) {
       throw new RangeError('Tensor.arange: start, stop, and step must be finite');
@@ -290,21 +797,80 @@ export class Tensor {
     if (step === 0) throw new RangeError('Tensor.arange: step must be non-zero');
     const quot = (e - s) / step;
     const len = quot > 0 ? Math.ceil(quot) : 0;
-    const out = new Float64Array(len);
-    for (let i = 0; i < len; i++) {
-      out[i] = s + i * step;
+    const out = allocTypedArray(resolvedDtype, len);
+    if (resolvedDtype === 'float64') {
+      const f64 = out as Float64Array;
+      for (let i = 0; i < len; i++) {
+        f64[i] = s + i * step;
+      }
+    } else {
+      for (let i = 0; i < len; i++) {
+        writeLogicalElement(resolvedDtype, out, i, s + i * step);
+      }
     }
-    return new Tensor([len], out);
+    return new Tensor([len], out, undefined, { dtype: resolvedDtype });
   }
 
   /**
-   * Logical element values in row-major order. For a C-contiguous tensor this is
-   * the backing `buffer` itself (writes show through). For a view it is a new
-   * dense copy: writes to it do not reach the tensor, and each read copies, so
-   * read it once into a local. Use `buffer`, `offset` and `strides` for raw storage.
+   * Return `num` evenly spaced values over the closed interval `[start, stop]`
+   * (NumPy `linspace`). Defaults to `num = 50`, `dtype = 'float64'`.
+   */
+  static linspace(start: number, stop: number, num = 50, dtype?: TensorDtypeInput): Tensor {
+    if (!Number.isFinite(start) || !Number.isFinite(stop)) {
+      throw new RangeError('Tensor.linspace: start and stop must be finite');
+    }
+    if (!Number.isInteger(num) || num < 0) {
+      throw new RangeError(`Tensor.linspace: num must be a non-negative integer, got ${num}`);
+    }
+    const targetDtype = dtype !== undefined ? normalizeDtype(dtype) : 'float64';
+    const out = allocTypedArray(targetDtype, num);
+    if (num === 0) {
+      return new Tensor([0], out, undefined, { dtype: targetDtype });
+    }
+    if (num === 1) {
+      writeLogicalElement(targetDtype, out, 0, start);
+      return new Tensor([1], out, undefined, { dtype: targetDtype });
+    }
+    const span = stop - start;
+    const denom = num - 1;
+    if (targetDtype === 'float64') {
+      const f64 = out as Float64Array;
+      f64[0] = start;
+      for (let i = 1; i < denom; i++) {
+        f64[i] = start + (span * i) / denom;
+      }
+      f64[denom] = stop;
+    } else {
+      writeLogicalElement(targetDtype, out, 0, start);
+      for (let i = 1; i < denom; i++) {
+        writeLogicalElement(targetDtype, out, i, start + (span * i) / denom);
+      }
+      writeLogicalElement(targetDtype, out, denom, stop);
+    }
+    return new Tensor([num], out, undefined, { dtype: targetDtype });
+  }
+
+  /**
+   * Logical element values in row-major order as a `Float64Array`.
+   * For a C-contiguous `'float64'` tensor this is the backing `buffer` itself
+   * (writes show through). For a view or non-`'float64'` real/integer/bool
+   * tensor it is a new dense `Float64Array` copy. Throws `TypeError` for
+   * complex dtypes — use `rawData`, `toArray()`, `real()`, or `imag()`.
    */
   get data(): Float64Array {
-    return this.isContiguous() ? this.buffer : this.contiguous().buffer;
+    if (this._dtype === 'float64') {
+      return this.isContiguous()
+        ? (this._rawBuffer as Float64Array)
+        : (this.contiguous()._rawBuffer as Float64Array);
+    }
+    return extractFloat64Data(
+      this._dtype,
+      this._rawBuffer,
+      this.shape,
+      this.offset,
+      this.strides,
+      this.isContiguous()
+    );
   }
 
   /** True when storage is a dense C-contiguous slab (no parent-buffer view aliasing). */
@@ -315,20 +881,167 @@ export class Tensor {
   /** Return a row-major C-contiguous copy when this tensor is a non-contiguous view. */
   contiguous(): Tensor {
     if (this.isContiguous()) return this;
-    const size = Tensor.sizeOf(this.shape);
-    const out = new Float64Array(size);
-    const rank = this.shape.length;
-    const coords = new Array<number>(rank).fill(0);
-    for (let flat = 0; flat < size; flat++) {
-      let idx = this.offset;
-      for (let k = 0; k < rank; k++) idx += coords[k]! * this.strides[k]!;
-      out[flat] = this.buffer[idx]!;
-      for (let k = rank - 1; k >= 0; k--) {
-        if (++coords[k]! < this.shape[k]!) break;
-        coords[k] = 0;
-      }
+    const out = copyStridedToContiguous(
+      this._dtype,
+      this._rawBuffer,
+      this.shape,
+      this.offset,
+      this.strides
+    );
+    return new Tensor([...this.shape], out, this.axisLabels, { dtype: this._dtype });
+  }
+
+  /**
+   * Return a new copy of this tensor cast to `dtype` (NumPy `ndarray.astype`).
+   *
+   * Integer conversions truncate floats toward zero and wrap modulo `2^bits`,
+   * matching NumPy 2.5.5. Casting complex to real discards the imaginary part.
+   */
+  astype(dtype: TensorDtypeInput): Tensor {
+    const target = normalizeDtype(dtype);
+    const srcBuf = this.rawData;
+    const outBuf = convertContiguousTypedArray(this._dtype, srcBuf, target);
+    return new Tensor([...this.shape], outBuf, this.axisLabels, { dtype: target });
+  }
+
+  /**
+   * Return a fresh C-contiguous native TypedArray copy holding this tensor's
+   * logical elements in its native `dtype` representation.
+   */
+  toTypedArray(): TensorTypedArray {
+    if (this.isContiguous()) {
+      return this._rawBuffer.slice();
     }
-    return new Tensor([...this.shape], out, this.axisLabels);
+    return copyStridedToContiguous(
+      this._dtype,
+      this._rawBuffer,
+      this.shape,
+      this.offset,
+      this.strides
+    );
+  }
+
+  /**
+   * Convert this tensor to nested JavaScript arrays (or a scalar for rank-0)
+   * preserving native element types (`boolean` for `'bool'`, `bigint` for
+   * `'int64'`/`'uint64'`, `Complex` for `'complex64'`/`'complex128'`, `number`
+   * for all other dtypes).
+   */
+  toArray(): NestedTensorValue {
+    const raw = this.rawData;
+    const rank = this.shape.length;
+    if (rank === 0) {
+      return readLogicalElement(this._dtype, raw, 0);
+    }
+    const strides = Tensor.rowMajorStrides(this.shape);
+    const build = (depth: number, offset: number): NestedTensorValue => {
+      const dim = this.shape[depth]!;
+      if (depth === rank - 1) {
+        const row: TensorScalarValue[] = [];
+        for (let i = 0; i < dim; i++) {
+          row.push(readLogicalElement(this._dtype, raw, offset + i));
+        }
+        return row;
+      }
+      const out: NestedTensorValue[] = [];
+      for (let i = 0; i < dim; i++) {
+        out.push(build(depth + 1, offset + i * strides[depth]!));
+      }
+      return out;
+    };
+    return build(0, 0);
+  }
+
+  private resolveFlatIndex(op: string, indices: ReadonlyArray<number>): number {
+    const rank = this.shape.length;
+    if (indices.length !== rank) {
+      throw new RangeError(
+        `Tensor.${op}: expected ${rank} index argument(s) for shape [${this.shape}], got ${indices.length}`
+      );
+    }
+    let flat = this.offset;
+    for (let k = 0; k < rank; k++) {
+      const rawIdx = indices[k]!;
+      const dim = this.shape[k]!;
+      if (!Number.isInteger(rawIdx)) {
+        throw new RangeError(`Tensor.${op}: index at axis ${k} must be an integer, got ${rawIdx}`);
+      }
+      const norm = rawIdx < 0 ? rawIdx + dim : rawIdx;
+      if (norm < 0 || norm >= dim) {
+        throw new RangeError(
+          `Tensor.${op}: index ${rawIdx} out of bounds for axis ${k} with size ${dim}`
+        );
+      }
+      flat += norm * this.strides[k]!;
+    }
+    return flat;
+  }
+
+  /**
+   * Read the logical element at `indices` (supports negative indexing).
+   * Returns `boolean` for `'bool'`, `bigint` for 64-bit integer dtypes,
+   * `Complex` for complex dtypes, and `number` for all other dtypes.
+   */
+  get(...indices: number[]): TensorScalarValue {
+    const flat = this.resolveFlatIndex('get', indices);
+    return readLogicalElement(this._dtype, this._rawBuffer, flat);
+  }
+
+  /**
+   * Mutate the logical element at `indices` (supports negative indexing),
+   * coercing `value` into this tensor's `dtype`.
+   */
+  set(indices: ReadonlyArray<number>, value: TensorScalarInput): void {
+    const flat = this.resolveFlatIndex('set', indices);
+    writeLogicalElement(this._dtype, this._rawBuffer, flat, value);
+  }
+
+  /**
+   * Extract the single scalar value from a size-1 tensor (NumPy `ndarray.item`).
+   * Throws an `Error` if `this.size !== 1`.
+   */
+  item(): TensorScalarValue {
+    if (this.size !== 1) {
+      throw new Error(
+        `Tensor.item: can only convert a tensor of size 1 to a scalar (got size ${this.size})`
+      );
+    }
+    return readLogicalElement(this._dtype, this._rawBuffer, this.offset);
+  }
+
+  /**
+   * Return the real part of this tensor. For `'complex64'` returns `'float32'`,
+   * for `'complex128'` returns `'float64'`, and for real dtypes returns a clone.
+   */
+  real(): Tensor {
+    if (!isComplexDtype(this._dtype)) {
+      return this.clone();
+    }
+    const realDtype = this._dtype === 'complex64' ? 'float32' : 'float64';
+    const src = this.rawData as Float32Array | Float64Array;
+    const size = this.size;
+    const out = realDtype === 'float32' ? new Float32Array(size) : new Float64Array(size);
+    for (let i = 0; i < size; i++) out[i] = src[i * 2]!;
+    return new Tensor([...this.shape], out, this.axisLabels, { dtype: realDtype });
+  }
+
+  /**
+   * Return the imaginary part of this tensor. For `'complex64'` returns
+   * `'float32'`, for `'complex128'` returns `'float64'`, and for real dtypes
+   * returns a zero-filled tensor of the same shape and dtype.
+   */
+  imag(): Tensor {
+    if (!isComplexDtype(this._dtype)) {
+      return new Tensor([...this.shape], allocTypedArray(this._dtype, this.size), this.axisLabels, {
+        dtype: this._dtype,
+      });
+    }
+    const realDtype = this._dtype === 'complex64' ? 'float32' : 'float64';
+    const src = this.rawData as Float32Array | Float64Array;
+    const size = this.size;
+    const out = realDtype === 'float32' ? new Float32Array(size) : new Float64Array(size);
+    for (let i = 0; i < size; i++) out[i] = src[i * 2 + 1]!;
+    return new Tensor([...this.shape], out, this.axisLabels, { dtype: realDtype });
   }
 
   toNested(): NestedArray {
@@ -367,7 +1080,7 @@ export class Tensor {
         `Tensor.toDenseMatrix: expected a rank-2 tensor, got rank ${this.shape.length}`
       );
     }
-    return new DenseMatrix(this.shape[0], this.shape[1], this.contiguous().buffer.slice());
+    return new DenseMatrix(this.shape[0], this.shape[1], this.data.slice());
   }
 
   private sameShape(other: Tensor): boolean {
@@ -376,7 +1089,80 @@ export class Tensor {
     );
   }
 
+  private typedBinaryOp(op: BinaryOpKind, operand: Tensor | number): Tensor {
+    if (typeof operand === 'number') {
+      const outDtype = scalarResultDtype(this._dtype, operand, op);
+      const src = this.rawData;
+      const size = this.size;
+      const out = allocTypedArray(outDtype, size);
+      for (let i = 0; i < size; i++) {
+        const aVal = readLogicalElement(this._dtype, src, i);
+        writeLogicalElement(outDtype, out, i, evalScalarPair(op, outDtype, aVal, operand));
+      }
+      return new Tensor([...this.shape], out, this.axisLabels, { dtype: outDtype });
+    }
+
+    const other = asTensorOperand(op, operand);
+    const outDtype =
+      op === 'div'
+        ? trueDivideDtype(this._dtype, other._dtype)
+        : promoteTwoDtypes(this._dtype, other._dtype);
+    if (outDtype === 'bool' && op === 'sub') {
+      throw new TypeError("Tensor.sub: subtraction is not supported for 'bool' dtype");
+    }
+    const aRaw = this.rawData;
+    const bRaw = other.rawData;
+
+    if (this.sameShape(other)) {
+      const size = this.size;
+      const out = allocTypedArray(outDtype, size);
+      for (let i = 0; i < size; i++) {
+        const aVal = readLogicalElement(this._dtype, aRaw, i);
+        const bVal = readLogicalElement(other._dtype, bRaw, i);
+        writeLogicalElement(outDtype, out, i, evalScalarPair(op, outDtype, aVal, bVal));
+      }
+      return new Tensor([...this.shape], out, this.axisLabels, { dtype: outDtype });
+    }
+
+    const outShape = Tensor.broadcastShape(this.shape, other.shape);
+    const rank = outShape.length;
+    const outSize = Tensor.sizeOf(outShape);
+    const aStrides = Tensor.rowMajorStrides(this.shape);
+    const bStrides = Tensor.rowMajorStrides(other.shape);
+    const aRankOffset = rank - this.shape.length;
+    const bRankOffset = rank - other.shape.length;
+    const aEff = new Array<number>(rank).fill(0);
+    const bEff = new Array<number>(rank).fill(0);
+    for (let i = 0; i < rank; i++) {
+      const ai = i - aRankOffset;
+      if (ai >= 0 && this.shape[ai] !== 1) aEff[i] = aStrides[ai]!;
+      const bi = i - bRankOffset;
+      if (bi >= 0 && other.shape[bi] !== 1) bEff[i] = bStrides[bi]!;
+    }
+    const out = allocTypedArray(outDtype, outSize);
+    const coords = new Array<number>(rank).fill(0);
+    for (let n = 0; n < outSize; n++) {
+      let aFlat = 0;
+      let bFlat = 0;
+      for (let k = 0; k < rank; k++) {
+        aFlat += coords[k]! * aEff[k]!;
+        bFlat += coords[k]! * bEff[k]!;
+      }
+      const aVal = readLogicalElement(this._dtype, aRaw, aFlat);
+      const bVal = readLogicalElement(other._dtype, bRaw, bFlat);
+      writeLogicalElement(outDtype, out, n, evalScalarPair(op, outDtype, aVal, bVal));
+      for (let k = rank - 1; k >= 0; k--) {
+        if (++coords[k]! < outShape[k]!) break;
+        coords[k] = 0;
+      }
+    }
+    return new Tensor(outShape, out, undefined, { dtype: outDtype });
+  }
+
   add(operand: Tensor | number): Tensor {
+    if (this._dtype !== 'float64' || (operand instanceof Tensor && operand._dtype !== 'float64')) {
+      return this.typedBinaryOp('add', operand);
+    }
     const a = this.data;
     if (typeof operand === 'number') {
       const out = new Float64Array(a.length);
@@ -384,6 +1170,9 @@ export class Tensor {
       return new Tensor(this.shape, out, this.axisLabels);
     }
     const other = asTensorOperand('add', operand);
+    if (other._dtype !== 'float64') {
+      return this.typedBinaryOp('add', other);
+    }
     if (this.sameShape(other)) {
       const b = other.data;
       const out = new Float64Array(a.length);
@@ -393,6 +1182,9 @@ export class Tensor {
     return Tensor.broadcastOp(this, other, 'add', (x, y) => x + y);
   }
   sub(operand: Tensor | number): Tensor {
+    if (this._dtype !== 'float64' || (operand instanceof Tensor && operand._dtype !== 'float64')) {
+      return this.typedBinaryOp('sub', operand);
+    }
     const a = this.data;
     if (typeof operand === 'number') {
       const out = new Float64Array(a.length);
@@ -400,6 +1192,9 @@ export class Tensor {
       return new Tensor(this.shape, out, this.axisLabels);
     }
     const other = asTensorOperand('sub', operand);
+    if (other._dtype !== 'float64') {
+      return this.typedBinaryOp('sub', other);
+    }
     if (this.sameShape(other)) {
       const b = other.data;
       const out = new Float64Array(a.length);
@@ -413,6 +1208,9 @@ export class Tensor {
       return this.scale(operand);
     }
     const other = asTensorOperand('mul', operand);
+    if (this._dtype !== 'float64' || other._dtype !== 'float64') {
+      return this.typedBinaryOp('mul', other);
+    }
     const a = this.data;
     if (this.sameShape(other)) {
       const b = other.data;
@@ -424,6 +1222,9 @@ export class Tensor {
   }
   /** Element-wise division; broadcasts like `mul`. Division by zero follows IEEE-754. */
   div(operand: Tensor | number): Tensor {
+    if (this._dtype !== 'float64' || (operand instanceof Tensor && operand._dtype !== 'float64')) {
+      return this.typedBinaryOp('div', operand);
+    }
     const a = this.data;
     if (typeof operand === 'number') {
       const out = new Float64Array(a.length);
@@ -431,6 +1232,9 @@ export class Tensor {
       return new Tensor(this.shape, out, this.axisLabels);
     }
     const other = asTensorOperand('div', operand);
+    if (other._dtype !== 'float64') {
+      return this.typedBinaryOp('div', other);
+    }
     if (this.sameShape(other)) {
       const b = other.data;
       const out = new Float64Array(a.length);
@@ -442,10 +1246,29 @@ export class Tensor {
 
   /** Element-wise negation. */
   neg(): Tensor {
-    const a = this.data;
-    const out = new Float64Array(a.length);
-    for (let i = 0; i < a.length; i++) out[i] = -a[i];
-    return new Tensor(this.shape, out, this.axisLabels);
+    if (this._dtype === 'float64') {
+      const a = this.data;
+      const out = new Float64Array(a.length);
+      for (let i = 0; i < a.length; i++) out[i] = -a[i];
+      return new Tensor(this.shape, out, this.axisLabels);
+    }
+    if (this._dtype === 'bool') {
+      throw new TypeError("Tensor.neg: unary negation is not supported for 'bool' dtype");
+    }
+    const src = this.rawData;
+    const size = this.size;
+    const out = allocTypedArray(this._dtype, size);
+    for (let i = 0; i < size; i++) {
+      const v = readLogicalElement(this._dtype, src, i);
+      if (isComplex(v)) {
+        writeLogicalElement(this._dtype, out, i, new Complex(-v.re, -v.im));
+      } else if (typeof v === 'bigint') {
+        writeLogicalElement(this._dtype, out, i, -v);
+      } else {
+        writeLogicalElement(this._dtype, out, i, -scalarToNumber(v));
+      }
+    }
+    return new Tensor([...this.shape], out, this.axisLabels, { dtype: this._dtype });
   }
 
   /** Apply `f` to every element, returning a new tensor of the same shape (labels preserved). */
@@ -456,10 +1279,12 @@ export class Tensor {
     return new Tensor(this.shape, out, this.axisLabels);
   }
 
-  /** Deep copy: independent data buffer; shape and axisLabels are carried over. */
+  /** Deep copy: independent data buffer; shape, dtype, and axisLabels are carried over. */
   clone(): Tensor {
     const c = this.contiguous();
-    return new Tensor([...this.shape], c.buffer.slice(), this.axisLabels);
+    return new Tensor([...this.shape], c._rawBuffer.slice(), this.axisLabels, {
+      dtype: this._dtype,
+    });
   }
 
   /** Visit each logical element and write `fn(current)` back through strides. */
@@ -467,16 +1292,37 @@ export class Tensor {
     const size = Tensor.sizeOf(this.shape);
     const rank = this.shape.length;
     if (size === 0) return;
+    if (this._dtype === 'float64') {
+      const buf = this._rawBuffer as Float64Array;
+      if (this.isContiguous()) {
+        for (let i = 0; i < size; i++) buf[i] = fn(buf[i]!);
+        return;
+      }
+      const coords = new Array<number>(rank).fill(0);
+      for (let flat = 0; flat < size; flat++) {
+        let idx = this.offset;
+        for (let k = 0; k < rank; k++) idx += coords[k]! * this.strides[k]!;
+        buf[idx] = fn(buf[idx]!);
+        for (let k = rank - 1; k >= 0; k--) {
+          if (++coords[k]! < this.shape[k]!) break;
+          coords[k] = 0;
+        }
+      }
+      return;
+    }
     if (this.isContiguous()) {
-      const buf = this.buffer;
-      for (let i = 0; i < size; i++) buf[i] = fn(buf[i]!);
+      for (let i = 0; i < size; i++) {
+        const cur = scalarToNumber(readLogicalElement(this._dtype, this._rawBuffer, i));
+        writeLogicalElement(this._dtype, this._rawBuffer, i, fn(cur));
+      }
       return;
     }
     const coords = new Array<number>(rank).fill(0);
     for (let flat = 0; flat < size; flat++) {
       let idx = this.offset;
       for (let k = 0; k < rank; k++) idx += coords[k]! * this.strides[k]!;
-      this.buffer[idx] = fn(this.buffer[idx]!);
+      const cur = scalarToNumber(readLogicalElement(this._dtype, this._rawBuffer, idx));
+      writeLogicalElement(this._dtype, this._rawBuffer, idx, fn(cur));
       for (let k = rank - 1; k >= 0; k--) {
         if (++coords[k]! < this.shape[k]!) break;
         coords[k] = 0;
@@ -510,9 +1356,15 @@ export class Tensor {
         `Tensor.${op}: cannot broadcast [${other.shape}] into [${this.shape}] in place`
       );
     }
-    if (this.sameShape(other) && this.isContiguous() && other.isContiguous()) {
-      const b = other.buffer;
-      const buf = this.buffer;
+    if (
+      this._dtype === 'float64' &&
+      other._dtype === 'float64' &&
+      this.sameShape(other) &&
+      this.isContiguous() &&
+      other.isContiguous()
+    ) {
+      const b = other._rawBuffer as Float64Array;
+      const buf = this._rawBuffer as Float64Array;
       for (let i = 0; i < buf.length; i++) buf[i] = combine(buf[i]!, b[i]!);
       return this;
     }
@@ -530,7 +1382,15 @@ export class Tensor {
           otherIdx += coords[k]! * other.strides[otherAxis]!;
         }
       }
-      this.buffer[selfIdx] = combine(this.buffer[selfIdx]!, other.buffer[otherIdx]!);
+      if (this._dtype === 'float64' && other._dtype === 'float64') {
+        const selfBuf = this._rawBuffer as Float64Array;
+        const otherBuf = other._rawBuffer as Float64Array;
+        selfBuf[selfIdx] = combine(selfBuf[selfIdx]!, otherBuf[otherIdx]!);
+      } else {
+        const cur = scalarToNumber(readLogicalElement(this._dtype, this._rawBuffer, selfIdx));
+        const rhs = scalarToNumber(readLogicalElement(other._dtype, other._rawBuffer, otherIdx));
+        writeLogicalElement(this._dtype, this._rawBuffer, selfIdx, combine(cur, rhs));
+      }
       for (let k = rank - 1; k >= 0; k--) {
         if (++coords[k]! < this.shape[k]!) break;
         coords[k] = 0;
@@ -539,8 +1399,28 @@ export class Tensor {
     return this;
   }
 
-  fill_(value: number): this {
-    this.writeEach(() => value);
+  fill_(value: TensorScalarInput): this {
+    const size = Tensor.sizeOf(this.shape);
+    if (size === 0) return this;
+    if (this._dtype === 'float64' && typeof value === 'number') {
+      this.writeEach(() => value);
+      return this;
+    }
+    const rank = this.shape.length;
+    if (this.isContiguous()) {
+      for (let i = 0; i < size; i++) writeLogicalElement(this._dtype, this._rawBuffer, i, value);
+      return this;
+    }
+    const coords = new Array<number>(rank).fill(0);
+    for (let flat = 0; flat < size; flat++) {
+      let idx = this.offset;
+      for (let k = 0; k < rank; k++) idx += coords[k]! * this.strides[k]!;
+      writeLogicalElement(this._dtype, this._rawBuffer, idx, value);
+      for (let k = rank - 1; k >= 0; k--) {
+        if (++coords[k]! < this.shape[k]!) break;
+        coords[k] = 0;
+      }
+    }
     return this;
   }
 
@@ -595,6 +1475,9 @@ export class Tensor {
   }
 
   scale(k: number): Tensor {
+    if (this._dtype !== 'float64') {
+      return this.typedBinaryOp('mul', k);
+    }
     const a = this.data;
     const out = new Float64Array(a.length);
     for (let i = 0; i < a.length; i++) out[i] = a[i] * k;
@@ -882,12 +1765,12 @@ export class Tensor {
     if (!this.isContiguous()) {
       return this.contiguous().reshape(resolved);
     }
-    return new Tensor(resolved, this.data, this.axisLabels);
+    return new Tensor(resolved, this._rawBuffer, this.axisLabels, { dtype: this._dtype });
   }
 
   /**
    * Permute the axes (default: reverse the axis order). Returns a zero-copy strided
-   * view that shares `buffer` with this tensor, as `slice` does; `axisLabels`,
+   * view that shares `rawBuffer` with this tensor, as `slice` does; `axisLabels`,
    * when present, are permuted with the axes. Use `contiguous()` or `clone()` for
    * independent row-major storage.
    */
@@ -910,14 +1793,15 @@ export class Tensor {
     }
     const outShape = p.map((axis) => this.shape[axis]);
     // A zero-copy strided view, as in NumPy: output axis k reads input axis p[k],
-    // so it takes that axis's stride. The view shares `buffer` with this tensor,
+    // so it takes that axis's stride. The view shares `rawBuffer` with this tensor,
     // including for a non-contiguous or negatively strided source (#2677).
     const outStrides = p.map((axis) => this.strides[axis]!);
     const outLabels =
       this.axisLabels === undefined ? undefined : p.map((axis) => this.axisLabels![axis]!);
-    return new Tensor(outShape, this.buffer, outLabels, {
+    return new Tensor(outShape, this._rawBuffer, outLabels, {
       offset: this.offset,
       strides: outStrides,
+      dtype: this._dtype,
     });
   }
 
@@ -1034,7 +1918,9 @@ export class Tensor {
     const pos = this.axisPosition(oldIndex, 'replaceIndex');
     const newLabels = [...this.axisLabels!];
     newLabels[pos] = newIndex;
-    return new Tensor([...this.shape], this.contiguous().buffer.slice(), newLabels);
+    return new Tensor([...this.shape], this.contiguous()._rawBuffer.slice(), newLabels, {
+      dtype: this._dtype,
+    });
   }
 
   /**
