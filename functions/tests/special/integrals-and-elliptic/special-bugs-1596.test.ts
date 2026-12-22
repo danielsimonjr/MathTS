@@ -169,29 +169,29 @@ describe('#1596 BUG-24 incomplete elliptic integrals beyond |phi| = pi/2', () =>
 
 describe('#1596 BUG-25 hyp2f1 near z = 1 and z = -1', () => {
   it('matches the issue repro', () => {
-    expect(relError(hyp2f1(1.5, 2.5, 4, 0.99), 14.5203580606713)).toBeLessThan(1e-12);
+    expect(relError(num(hyp2f1(1.5, 2.5, 4, 0.99)), 14.5203580606713)).toBeLessThan(1e-12);
   });
 
   it('matches mpmath over the sweep', () => {
     for (const row of ref.hyp2f1) {
-      expect(relError(hyp2f1(row.a, row.b, row.c, row.z), Number(row.v), 1e-300)).toBeLessThan(
+      expect(relError(num(hyp2f1(row.a, row.b, row.c, row.z)), Number(row.v), 1e-300)).toBeLessThan(
         1e-11
       );
     }
   });
 
-  it('still throws for |z| >= 1', () => {
-    expect(() => hyp2f1(1, 1, 2, 1)).toThrow(/\|z\| must be < 1/);
-    expect(() => hyp2f1(1, 1, 2, -1.5)).toThrow(/\|z\| must be < 1/);
+  it('analytically continues for |z| >= 1 (#1627)', () => {
+    expect(hyp2f1(1, 1, 2, 1)).toBe(Infinity);
+    expect(relError(num(hyp2f1(1, 1, 2, -1.5)), 0.6108604879161034)).toBeLessThan(1e-12);
   });
 
   it('keeps the elementary identities', () => {
     // 2F1(1, 1; 2; z) = -ln(1 - z) / z
     for (const z of [0.9, 0.99, -0.99]) {
-      expect(relError(hyp2f1(1, 1, 2, z), -Math.log(1 - z) / z)).toBeLessThan(1e-12);
+      expect(relError(num(hyp2f1(1, 1, 2, z)), -Math.log(1 - z) / z)).toBeLessThan(1e-12);
     }
     // 2F1(a, b; b; z) = (1 - z)^-a
-    expect(relError(hyp2f1(2.5, 3, 3, 0.95), Math.pow(0.05, -2.5))).toBeLessThan(1e-12);
+    expect(relError(num(hyp2f1(2.5, 3, 3, 0.95)), Math.pow(0.05, -2.5))).toBeLessThan(1e-12);
   });
 });
 

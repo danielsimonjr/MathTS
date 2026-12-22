@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1440** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1486** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1440 exports).
+> `@danielsimonjr/mathts-functions` (1486 exports).
 
 ### Functions by category
 
@@ -3503,22 +3503,32 @@ await terminatePool();
 `rightLogShift` (typed)
 `xor` (typed)
 
-**Special Functions** (99):
+**Special Functions** (132):
+`airy` (typed)
 `airyAi` (typed)
+`airyAiPrime` (typed)
 `airyBi` (typed)
+`airyBiPrime` (typed)
+`airye` (typed)
+`assocLegendreP` (typed)
 `barnesG` (special)
 `bernoulliPolynomial` (special)
 `besselI` (typed)
+`besselIe` (typed)
 `besselJ` (typed)
 `besselJ0` (typed)
 `besselJ1` (typed)
+`besselJe` (typed)
 `besselJZeros` (special)
 `besselK` (typed)
+`besselKe` (typed)
 `besselY` (typed)
 `besselY0` (typed)
 `besselY1` (typed)
+`besselYe` (typed)
 `beta` (typed)
 `betainc` (typed)
+`betaincc` (typed)
 `carlsonRC` (typed)
 `carlsonRD` (typed)
 `carlsonRF` (typed)
@@ -3538,6 +3548,7 @@ await terminatePool();
 `ellipticF` (typed)
 `ellipticK` (typed)
 `ellipticPi` (typed)
+`entr` (statistics)
 `erf` (factories)
 `erfc` (typed)
 `erfcinv` (special)
@@ -3555,6 +3566,7 @@ await terminatePool();
 `gamma` (factories)
 `gammainc` (typed)
 `gammaincp` (typed)
+`gammaUpper` (typed)
 `gegenbauerC` (special)
 `hankelH1` (special)
 `hankelH2` (special)
@@ -3563,28 +3575,47 @@ await terminatePool();
 `hyp0f1` (special)
 `hyp1f1` (special)
 `hyp2f1` (special)
+`igamma` (typed)
 `jacobiCN` (special)
 `jacobiDN` (special)
 `jacobiP` (special)
 `jacobiSN` (special)
+`kelvin` (special)
 `kelvinBei` (special)
+`kelvinBeip` (special)
 `kelvinBer` (special)
+`kelvinBerp` (special)
+`kelvinKei` (special)
+`kelvinKeip` (special)
+`kelvinKer` (special)
+`kelvinKerp` (special)
+`klDiv` (statistics)
 `laguerreL` (typed)
 `lambertW` (typed)
+`legendre` (typed)
 `legendreP` (typed)
 `lerchPhi` (special)
 `lgamma` (typed)
+`loggamma` (typed)
 `logIntegral` (typed)
 `mathieuA` (special)
 `mathieuB` (special)
 `mathieuCe` (special)
+`mathieuCem` (special)
+`mathieuCePrime` (special)
 `mathieuSe` (special)
+`mathieuSem` (special)
+`mathieuSePrime` (special)
 `parabolicCylinderD` (special)
+`parabolicCylinderDPrime` (special)
+`pbdv` (special)
 `pFq` (special)
 `polygamma` (special)
 `polylog` (special)
+`proRad1` (special)
 `riemannSiegelZ` (special)
 `siegelZ` (special)
+`sincUnnormalized` (special)
 `sinhIntegral` (special)
 `sinIntegral` (typed)
 `sphericalBesselI` (special)
@@ -3596,17 +3627,20 @@ await terminatePool();
 `spheroidalCharacteristic` (special)
 `spheroidalLambda` (special)
 `spheroidalRadial` (special)
+`spheroidalRadialPrime` (special)
 `struveH` (special)
 `struveL` (special)
 `trigamma` (special)
 `wigner3j` (special)
 `wigner6j` (special)
+`wofz` (typed)
 `workerKernel` (typed)
 `zeta` (factories)
 
-**Combinatorics & Number Theory** (84):
+**Combinatorics & Number Theory** (85):
 `bellNumbers` (typed)
 `bernoulli` (typed)
+`bernoulliNumbers` (typed)
 `bigOmega` (numbertheory)
 `binomialMod` (numbertheory)
 `carmichaelLambda` (typed)
@@ -3806,10 +3840,12 @@ await terminatePool();
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (94):
+**Probability Distributions** (103):
+`bdtr` (statistics)
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
+`betaincinv` (statistics)
 `betaPDF` (typed)
 `betaQuantile` (statistics)
 `binomialDist` (typed)
@@ -3817,6 +3853,7 @@ await terminatePool();
 `cauchyCDF` (statistics)
 `cauchyPDF` (statistics)
 `cauchyQuantile` (statistics)
+`chdtri` (statistics)
 `chiSquaredCDF` (statistics)
 `chiSquaredDist` (typed)
 `chiSquaredQuantile` (statistics)
@@ -3838,9 +3875,13 @@ await terminatePool();
 `fSF` (statistics)
 `gammaCDF` (statistics)
 `gammaDist` (typed)
+`gammainccinv` (statistics)
+`gammaincinv` (statistics)
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`gdtr` (statistics)
+`gdtrix` (statistics)
 `geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
@@ -3861,6 +3902,7 @@ await terminatePool();
 `logNormalDist` (typed)
 `multivariateNormal` (typed)
 `nakagamiPDF` (statistics)
+`nbdtr` (statistics)
 `negativeBinomialDist` (typed)
 `noncentralChi2CDF` (statistics)
 `noncentralChi2PDF` (typed)
@@ -3872,6 +3914,7 @@ await terminatePool();
 `normalQuantile` (statistics)
 `owensT` (statistics)
 `paretoDist` (typed)
+`pdtr` (statistics)
 `pickRandom` (typed)
 `poissonDist` (typed)
 `poissonPMF` (typed)
@@ -4093,7 +4136,7 @@ await terminatePool();
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (39):
+**Computer Algebra System (CAS)** (41):
 `assume` (cas)
 `asymptotic` (cas)
 `casDerivative` (cas)
@@ -4129,7 +4172,9 @@ await terminatePool();
 `solveExact` (cas)
 `summation` (cas)
 `symbolicIntegral` (cas)
+`symbolicProd` (cas)
 `symbolicProduct` (cas)
+`symbolicSum` (cas)
 `taylor` (cas)
 `toRadicals` (cas)
 `zTransform` (cas)
@@ -4626,7 +4671,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (160):
 `codataUncertainty` (support)
 `compile` (support)
 `createAbs` (factories)
@@ -4744,6 +4789,7 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`kroneckerDelta` (special)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)

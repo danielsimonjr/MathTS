@@ -30,11 +30,13 @@ export type Limit2 = number | ((x: number, y: number) => number);
 const TANH_SINH_T_MAX = 6;
 
 /**
- * Tanh-sinh (double-exponential) quadrature of `f` over `[a, b]`.
+ * Tanh-sinh (double-exponential) quadrature of `f` over `[a, b]` (finite or infinite).
  *
- * Substitution `x = m + h·tanh(π/2 · sinh t)` (`m` midpoint, `h` half-width),
- * trapezoid rule in `t` with step `2^{-k}`. Each level's error estimate is the
- * change from the previous level.
+ * For finite `[a, b]`, uses the substitution `x = m + h·tanh(π/2 · sinh t)`
+ * (`m` midpoint, `h` half-width) with trapezoid rule in `t` at step `2^{-k}`.
+ * Infinite limits are mapped onto `(0, 1)` or `(-1, 1)` via `x = a + t/(1 - t)`
+ * (`[a, ∞)`), `x = b - (1 - t)/t` (`(-∞, b]`), or `x = t/(1 - t²)` (`(-∞, ∞)`),
+ * throwing `RangeError` if the improper integral fails to converge to a finite value.
  *
  * @returns `{ value, error, converged }`. `converged` is true when the change
  * between two levels is within `tol`, and false when no node gave a finite
@@ -50,10 +52,52 @@ export function tanhSinh(
   b: number,
   opts: TanhSinhOptions = {}
 ): QuadResult {
-  checkFiniteLimits(a, b, 'tanhSinh');
+  if (Number.isNaN(a) || Number.isNaN(b)) {
+    throw new RangeError('tanhSinh: limits must not be NaN');
+  }
+  if (a === b) {
+    if (!Number.isFinite(a)) {
+      throw new RangeError('tanhSinh: equal infinite limits are undefined');
+    }
+    return { value: 0, error: 0, converged: true };
+  }
   if (a > b) {
     const r = tanhSinh(f, b, a, opts);
     return { ...r, value: -r.value };
+  }
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    let transformed: (t: number) => number;
+    let lo: number;
+    let hi: number;
+    if (a === -Infinity && b === Infinity) {
+      transformed = (t) => {
+        const d = 1 - t * t;
+        return (f(t / d) * (1 + t * t)) / (d * d);
+      };
+      lo = -1;
+      hi = 1;
+    } else if (b === Infinity) {
+      transformed = (t) => {
+        const d = 1 - t;
+        return f(a + t / d) / (d * d);
+      };
+      lo = 0;
+      hi = 1;
+    } else {
+      // a === -Infinity, b finite
+      transformed = (t) => f(b - (1 - t) / t) / (t * t);
+      lo = 0;
+      hi = 1;
+    }
+    const r = tanhSinh(transformed, lo, hi, opts);
+    if (
+      !Number.isFinite(r.value) ||
+      !Number.isFinite(r.error) ||
+      (!r.converged && r.error > 1e-3 * Math.max(1, Math.abs(r.value)))
+    ) {
+      throw new RangeError('tanhSinh: the improper integral did not converge to a finite value');
+    }
+    return r;
   }
   const tol = opts.tol ?? 1e-12;
   const maxLevel = opts.maxLevel ?? 10;

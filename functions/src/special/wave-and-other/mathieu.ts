@@ -314,20 +314,42 @@ export function mathieuB(n: number, q: f64): f64 {
   return characteristicValue('b', n, q);
 }
 
-/** Sum a mode's Fourier series with the given trig basis. */
-function evalSeries(mode: MathieuMode, x: f64, basis: (t: number) => number): f64 {
-  let s = 0;
+/** Sum a mode's Fourier series and its x-derivative simultaneously. */
+function evalSeriesAndDeriv(mode: MathieuMode, x: f64, sine: boolean): [f64, f64] {
+  let val = 0;
+  let deriv = 0;
   const { cls, coeffs } = mode;
   const first = harmonicAt(cls, 0);
-  for (let k = 0; k < coeffs.length; k++) s += coeffs[k] * basis((first + 2 * k) * x);
-  return s;
+  if (sine) {
+    for (let k = 0; k < coeffs.length; k++) {
+      const h = first + 2 * k;
+      const hx = h * x;
+      val += coeffs[k] * Math.sin(hx);
+      deriv += coeffs[k] * h * Math.cos(hx);
+    }
+  } else {
+    for (let k = 0; k < coeffs.length; k++) {
+      const h = first + 2 * k;
+      const hx = h * x;
+      val += coeffs[k] * Math.cos(hx);
+      deriv -= coeffs[k] * h * Math.sin(hx);
+    }
+  }
+  return [val, deriv];
 }
 
 /** `ce_n(x, q)`, or `se_n(x, q)` when `sine`, for a checked order; NaN for a NaN `q`. */
 function angular(fn: string, sine: boolean, n: number, q: f64, x: f64): f64 {
-  if (Number.isNaN(q)) return NaN;
+  if (Number.isNaN(q) || Number.isNaN(x)) return NaN;
   const { cls, m } = classOf(sine, n);
-  return evalSeries(solveMode(fn, cls, n, m, q), x, sine ? Math.sin : Math.cos);
+  return evalSeriesAndDeriv(solveMode(fn, cls, n, m, q), x, sine)[0];
+}
+
+/** `[f(x, q), f'(x, q)]` for `ce_n` or `se_n` (derivative with respect to `x` in radians). */
+function angularWithDeriv(fn: string, sine: boolean, n: number, q: f64, x: f64): [f64, f64] {
+  if (Number.isNaN(q) || Number.isNaN(x)) return [NaN, NaN];
+  const { cls, m } = classOf(sine, n);
+  return evalSeriesAndDeriv(solveMode(fn, cls, n, m, q), x, sine);
 }
 
 /**
@@ -345,6 +367,31 @@ export function mathieuCe(n: number, q: f64, x: f64): f64 {
 }
 
 /**
+ * Derivative `d/dx ce_n(x, q)` of the even angular Mathieu function with respect to `x` (radians).
+ *
+ * @param n - Nonnegative integer order.
+ * @param q - Mathieu parameter.
+ * @param x - Argument in radians.
+ */
+export function mathieuCePrime(n: number, q: f64, x: f64): f64 {
+  checkOrder(n, 0, MAX_MATHIEU_A_ORDER, 'mathieuCePrime');
+  return angularWithDeriv('mathieuCePrime', false, n, q, x)[1];
+}
+
+/**
+ * Even angular Mathieu function and its derivative `[ce_n(x, q), ce'_n(x, q)]`
+ * (radians; matches `scipy.special.mathieu_cem` with `x` in radians).
+ *
+ * @param n - Nonnegative integer order.
+ * @param q - Mathieu parameter.
+ * @param x - Argument in radians.
+ */
+export function mathieuCem(n: number, q: f64, x: f64): [f64, f64] {
+  checkOrder(n, 0, MAX_MATHIEU_A_ORDER, 'mathieuCem');
+  return angularWithDeriv('mathieuCem', false, n, q, x);
+}
+
+/**
  * Angular Mathieu function `se_n(x, q)` (sine-elliptic), `n ≥ 1`, summed from
  * its Fourier coefficients. Normalized so `(1/π)∫₀^{2π} se_n² = 1`; as `q → 0`,
  * `se_n → sin(nx)`.
@@ -356,4 +403,29 @@ export function mathieuCe(n: number, q: f64, x: f64): f64 {
 export function mathieuSe(n: number, q: f64, x: f64): f64 {
   checkOrder(n, 1, MAX_MATHIEU_B_ORDER, 'mathieuSe');
   return angular('mathieuSe', true, n, q, x);
+}
+
+/**
+ * Derivative `d/dx se_n(x, q)` of the odd angular Mathieu function with respect to `x` (radians).
+ *
+ * @param n - Integer order ≥ 1.
+ * @param q - Mathieu parameter.
+ * @param x - Argument in radians.
+ */
+export function mathieuSePrime(n: number, q: f64, x: f64): f64 {
+  checkOrder(n, 1, MAX_MATHIEU_B_ORDER, 'mathieuSePrime');
+  return angularWithDeriv('mathieuSePrime', true, n, q, x)[1];
+}
+
+/**
+ * Odd angular Mathieu function and its derivative `[se_n(x, q), se'_n(x, q)]`
+ * (radians; matches `scipy.special.mathieu_sem` with `x` in radians).
+ *
+ * @param n - Integer order ≥ 1.
+ * @param q - Mathieu parameter.
+ * @param x - Argument in radians.
+ */
+export function mathieuSem(n: number, q: f64, x: f64): [f64, f64] {
+  checkOrder(n, 1, MAX_MATHIEU_B_ORDER, 'mathieuSem');
+  return angularWithDeriv('mathieuSem', true, n, q, x);
 }

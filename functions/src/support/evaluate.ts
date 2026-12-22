@@ -58,6 +58,7 @@ import { type BridgeMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import * as activatedFactories from '../factories/index.js';
 import { expressionTransforms as transforms } from '../factories/transform-registry.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
+import { runWithConfig } from './config-api.js';
 
 /**
  * Symbols that build or evaluate other expressions, or that are the typed-function
@@ -376,11 +377,21 @@ function runEvaluate(
   options: PhysicsEvaluateOptions | undefined
 ): unknown {
   const physics = assertPhysicsOptions(options);
+  const digits = options?.digits;
+  if (digits !== undefined) {
+    if (typeof digits !== 'number' || !Number.isInteger(digits) || digits < 1) {
+      throw new RangeError('evaluate: digits must be a positive integer');
+    }
+  }
   const bound = physics === undefined ? scope : physicsScope(scope, physics);
   const inner = options?.unsafe === true ? { unsafe: true as const } : undefined;
   const runner = options?.unsafe === true ? unsafeRunner : safeRunner;
   // A collection evaluates each string with the same scope (mathjs).
-  return eachExpression(exprOrExprs, (expr) => runner(expr, bound, inner));
+  const exec = () => eachExpression(exprOrExprs, (expr) => runner(expr, bound, inner));
+  if (digits !== undefined) {
+    return runWithConfig({ number: 'BigNumber', precision: digits }, exec);
+  }
+  return exec();
 }
 
 /** A compiled expression: `evaluate(scope?)` runs it. */
@@ -458,6 +469,12 @@ export interface PhysicsEvaluateOptions {
    * Setting this without `physics: true` throws.
    */
   charge?: PhysicsCharge;
+  /**
+   * Per-call arbitrary-precision decimal digits (analogous to Mathematica `N[expr, digits]`).
+   * Evaluates under a synchronous `{ number: 'BigNumber', precision: digits }` overlay
+   * without mutating global config. Must be a positive integer.
+   */
+  digits?: number;
 }
 
 /** Options for {@link physicsScope}. */

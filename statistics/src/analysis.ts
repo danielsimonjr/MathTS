@@ -6,6 +6,7 @@ export * from './statistical-inference/nonparametric-tests.js';
 export * from './statistical-inference/power-analysis.js';
 export * from './statistical-inference/proportion-intervals.js';
 export * from './distribution-functions/cdf-quantile.js';
+export * from './distribution-functions/scipy-special-aliases.js';
 export * from './distribution-functions/fit-distribution.js';
 export * from './distribution-functions/multivariate-sampling.js';
 export * from './distribution-functions/mvn.js';
@@ -71,6 +72,7 @@ export {
   sigmoid,
   cummin as cumminArray,
   cummax as cummaxArray,
+  type LogSumExpOptions,
 } from './descriptive-measures/cumulative-and-log-domain.js';
 export * from './api-bindings/sample-reductions.js';
 export * from './probability-laws/gamma-sample.js';

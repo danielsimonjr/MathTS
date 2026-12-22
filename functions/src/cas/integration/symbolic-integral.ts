@@ -111,6 +111,57 @@ function linearSlope(u: string, x: string): number | null {
   }
 }
 
+/** True when `node` contains only arithmetic operators (`+`, `-`, `*`, `/`, `^`), constants, and symbols. */
+function isAlgebraicExpr(raw: Node): boolean {
+  const n = unwrap(raw);
+  if (n.type === 'ConstantNode' || n.type === 'SymbolNode') return true;
+  if (n.type === 'OperatorNode') {
+    const op = n.op ?? '';
+    if (op !== '+' && op !== '-' && op !== '*' && op !== '/' && op !== '^') return false;
+    return (n.args ?? []).every(isAlgebraicExpr);
+  }
+  return false;
+}
+
+/**
+ * If `u` is a pure quadratic `c * x^2` with nonzero numeric constant `c`,
+ * return `c`, otherwise return `null`.
+ */
+function pureQuadraticCoeff(u: string, x: string): number | null {
+  try {
+    if (!isAlgebraicExpr(parse(u))) return null;
+    const v0 = evaluate(u, { [x]: 0 });
+    const v1 = evaluate(u, { [x]: 1 });
+    const vm1 = evaluate(u, { [x]: -1 });
+    const v2 = evaluate(u, { [x]: 2 });
+    const vHalf = evaluate(u, { [x]: 0.5 });
+    if (
+      !Number.isFinite(v0) ||
+      !Number.isFinite(v1) ||
+      !Number.isFinite(vm1) ||
+      !Number.isFinite(v2) ||
+      !Number.isFinite(vHalf)
+    ) {
+      return null;
+    }
+    const c = v1;
+    if (Math.abs(c) <= 1e-12) return null;
+    const tol = 1e-10 * Math.max(1, Math.abs(c));
+    if (
+      Math.abs(v0) <= tol &&
+      Math.abs(vm1 - c) <= tol &&
+      Math.abs(v2 - 4 * c) <= tol &&
+      Math.abs(vHalf - 0.25 * c) <= tol
+    ) {
+      return c;
+    }
+    return null;
+  } catch (e) {
+    if (e instanceof Error && /undefined symbol/i.test(e.message)) return null;
+    throw e;
+  }
+}
+
 /** `sin(u)` or `cos(u)` with `u = a·x + b`: the function, the argument text and the slope `a`. */
 function trigOfLinear(raw: Node, x: string): { fn: 'sin' | 'cos'; u: string; a: number } | null {
   const node = unwrap(raw);
@@ -201,6 +252,39 @@ function integrateNode(raw: Node, x: string): string {
               return k === 1 ? `log(log(${x}))` : `${num(k)} * log(log(${x}))`;
             }
           }
+          // 1 / log(x) → logIntegral(x)
+          if (
+            den.type === 'FunctionNode' &&
+            (den.fn?.name === 'log' || den.fn?.name === 'ln') &&
+            (den.args ?? []).length === 1 &&
+            unwrap((den.args ?? [])[0] ?? den).type === 'SymbolNode' &&
+            unwrap((den.args ?? [])[0] ?? den).name === x
+          ) {
+            const k = evalConst(args[0].toString());
+            return k === 1 ? `logIntegral(${x})` : `${num(k)} * logIntegral(${x})`;
+          }
+        }
+        // sin(a*x)/x → sinIntegral(a*x), cos(a*x)/x → cosIntegral(a*x), exp(a*x)/x → expIntegralEi(a*x)
+        if (
+          args[1].type === 'SymbolNode' &&
+          args[1].name === x &&
+          args[0].type === 'FunctionNode'
+        ) {
+          const fn = args[0].fn?.name ?? args[0].name ?? '';
+          const inner = (args[0].args ?? [])[0];
+          if (
+            inner &&
+            (args[0].args ?? []).length === 1 &&
+            (fn === 'sin' || fn === 'cos' || fn === 'exp')
+          ) {
+            const us = inner.toString();
+            const a = linearSlope(us, x);
+            if (a !== null && Math.abs(evaluate(us, { [x]: 0 })) < 1e-12) {
+              const target =
+                fn === 'sin' ? 'sinIntegral' : fn === 'cos' ? 'cosIntegral' : 'expIntegralEi';
+              return `${target}(${us})`;
+            }
+          }
         }
         throw new NotIntegrable('general quotient');
       }
@@ -236,6 +320,27 @@ function integrateNode(raw: Node, x: string): string {
         throw new NotIntegrable('ln of non-trivial argument');
       }
       if (fn === 'sqrt') return integrateNode(parse(`(${us})^(0.5)`), x); // √u = u^½
+      // Special-function antiderivatives for pure quadratic arguments `c * x^2`
+      if (fn === 'exp' || fn === 'cos' || fn === 'sin') {
+        const q = pureQuadraticCoeff(us, x);
+        if (q !== null) {
+          if (fn === 'exp') {
+            if (q < 0) {
+              const a = -q;
+              if (Math.abs(a - 1) < 1e-12) return `sqrt(pi) / 2 * erf(${x})`;
+              const s = num(Math.sqrt(a));
+              return `sqrt(pi) / (2 * ${s}) * erf(${s} * ${x})`;
+            }
+            const a = q;
+            if (Math.abs(a - 1) < 1e-12) return `sqrt(pi) / 2 * erfi(${x})`;
+            const s = num(Math.sqrt(a));
+            return `sqrt(pi) / (2 * ${s}) * erfi(${s} * ${x})`;
+          }
+          if (Math.abs(q - Math.PI / 2) < 1e-12) {
+            return fn === 'cos' ? `fresnelC(${x})` : `fresnelS(${x})`;
+          }
+        }
+      }
       const a = linearSlope(us, x);
       if (a === null) throw new NotIntegrable(`non-linear argument of ${fn}`);
       const inv = a === 1 ? '' : ` / ${num(a)}`;
@@ -250,6 +355,18 @@ function integrateNode(raw: Node, x: string): string {
           return `cosh(${us})${inv}`;
         case 'cosh':
           return `sinh(${us})${inv}`;
+        case 'erf': {
+          const core = `(${us}) * erf(${us}) + exp(-(${us})^2) / sqrt(pi)`;
+          return a === 1 ? core : `(${core}) / ${num(a)}`;
+        }
+        case 'erfc': {
+          const core = `(${us}) * erfc(${us}) - exp(-(${us})^2) / sqrt(pi)`;
+          return a === 1 ? core : `(${core}) / ${num(a)}`;
+        }
+        case 'erfi': {
+          const core = `(${us}) * erfi(${us}) - exp((${us})^2) / sqrt(pi)`;
+          return a === 1 ? core : `(${core}) / ${num(a)}`;
+        }
         default:
           throw new NotIntegrable(`function ${fn}`);
       }

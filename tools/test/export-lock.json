@@ -853,10 +853,16 @@
       }
     },
     "./special": {
+      "Cx": {
+        "kind": "type"
+      },
       "LGAMMA_KERNEL_DEPS": {
         "kind": "object"
       },
       "_lgamma": {
+        "kind": "function"
+      },
+      "airyAiPrimeScalar": {
         "kind": "function"
       },
       "airyAiScalar": {
@@ -865,13 +871,22 @@
       "airyAsymPQ": {
         "kind": "function"
       },
+      "airyBiPrimeScalar": {
+        "kind": "function"
+      },
       "airyBiScalar": {
+        "kind": "function"
+      },
+      "airyCx": {
         "kind": "function"
       },
       "airyScalar": {
         "kind": "function"
       },
       "airyUCoeffs": {
+        "kind": "function"
+      },
+      "airyeCx": {
         "kind": "function"
       },
       "besselCF1": {
@@ -883,6 +898,9 @@
       "besselHankelReal": {
         "kind": "function"
       },
+      "besselICx": {
+        "kind": "function"
+      },
       "besselIPlan": {
         "kind": "function"
       },
@@ -890,6 +908,12 @@
         "kind": "function"
       },
       "besselIScalar": {
+        "kind": "function"
+      },
+      "besselIeCx": {
+        "kind": "function"
+      },
+      "besselIeScalar": {
         "kind": "function"
       },
       "besselJ0Scalar": {
@@ -902,6 +926,9 @@
         "kind": "function"
       },
       "besselJ1Series": {
+        "kind": "function"
+      },
+      "besselJCx": {
         "kind": "function"
       },
       "besselJRealOrder": {
@@ -922,6 +949,15 @@
       "besselJYTemme": {
         "kind": "function"
       },
+      "besselJeCx": {
+        "kind": "function"
+      },
+      "besselJeScalar": {
+        "kind": "function"
+      },
+      "besselKCx": {
+        "kind": "function"
+      },
       "besselKGate": {
         "kind": "function"
       },
@@ -929,6 +965,12 @@
         "kind": "function"
       },
       "besselKScalar": {
+        "kind": "function"
+      },
+      "besselKeCx": {
+        "kind": "function"
+      },
+      "besselKeScalar": {
         "kind": "function"
       },
       "besselUniformExponent": {
@@ -949,6 +991,9 @@
       "besselY1Series": {
         "kind": "function"
       },
+      "besselYCx": {
+        "kind": "function"
+      },
       "besselYLogBound": {
         "kind": "function"
       },
@@ -967,6 +1012,12 @@
       "besselYUpward": {
         "kind": "function"
       },
+      "besselYeCx": {
+        "kind": "function"
+      },
+      "besselYeScalar": {
+        "kind": "function"
+      },
       "betaScalar": {
         "kind": "function"
       },
@@ -982,16 +1033,130 @@
       "cosPiScalar": {
         "kind": "function"
       },
+      "cx": {
+        "kind": "function"
+      },
+      "cxAbs": {
+        "kind": "function"
+      },
+      "cxAdd": {
+        "kind": "function"
+      },
+      "cxConj": {
+        "kind": "function"
+      },
+      "cxCos": {
+        "kind": "function"
+      },
+      "cxCosPi": {
+        "kind": "function"
+      },
+      "cxCosh": {
+        "kind": "function"
+      },
+      "cxDigamma": {
+        "kind": "function"
+      },
+      "cxDiv": {
+        "kind": "function"
+      },
+      "cxExp": {
+        "kind": "function"
+      },
+      "cxGamma": {
+        "kind": "function"
+      },
+      "cxHurwitzZeta": {
+        "kind": "function"
+      },
+      "cxInv": {
+        "kind": "function"
+      },
+      "cxIsFinite": {
+        "kind": "function"
+      },
+      "cxIsNaN": {
+        "kind": "function"
+      },
+      "cxLgamma": {
+        "kind": "function"
+      },
+      "cxLog": {
+        "kind": "function"
+      },
+      "cxLogCutAbove": {
+        "kind": "function"
+      },
+      "cxMul": {
+        "kind": "function"
+      },
+      "cxNeg": {
+        "kind": "function"
+      },
+      "cxPow": {
+        "kind": "function"
+      },
+      "cxPowCut": {
+        "kind": "function"
+      },
+      "cxRgamma": {
+        "kind": "function"
+      },
+      "cxScale": {
+        "kind": "function"
+      },
+      "cxSin": {
+        "kind": "function"
+      },
+      "cxSinPi": {
+        "kind": "function"
+      },
+      "cxSinh": {
+        "kind": "function"
+      },
+      "cxSqrt": {
+        "kind": "function"
+      },
+      "cxSub": {
+        "kind": "function"
+      },
+      "cxTan": {
+        "kind": "function"
+      },
+      "cxZeta": {
+        "kind": "function"
+      },
+      "dawsonCx": {
+        "kind": "function"
+      },
       "digammaScalar": {
         "kind": "function"
       },
       "ellipticECompleteScalar": {
         "kind": "function"
       },
+      "ellipticECx": {
+        "kind": "function"
+      },
+      "ellipticKCx": {
+        "kind": "function"
+      },
+      "ellipticKECx": {
+        "kind": "function"
+      },
       "ellipticKScalar": {
         "kind": "function"
       },
+      "ellipticPiCompleteScalar": {
+        "kind": "function"
+      },
+      "erfCx": {
+        "kind": "function"
+      },
       "erfNumber": {
+        "kind": "function"
+      },
+      "erfcCx": {
         "kind": "function"
       },
       "erfcScalar": {
@@ -1000,10 +1165,19 @@
       "erfcSelfContained": {
         "kind": "function"
       },
+      "erfcxCx": {
+        "kind": "function"
+      },
+      "erfiCx": {
+        "kind": "function"
+      },
       "erfiScalar": {
         "kind": "function"
       },
       "factorial": {
+        "kind": "function"
+      },
+      "fresnelCx": {
         "kind": "function"
       },
       "gammaAddDD": {
@@ -1054,13 +1228,31 @@
       "gammaSumErr": {
         "kind": "function"
       },
+      "gammaUpperScalar": {
+        "kind": "function"
+      },
       "gammaincScalar": {
+        "kind": "function"
+      },
+      "gammaincScaledLowerScalar": {
+        "kind": "function"
+      },
+      "gammaincScaledUpperScalar": {
         "kind": "function"
       },
       "gammaincpScalar": {
         "kind": "function"
       },
       "incompleteBetaFraction": {
+        "kind": "function"
+      },
+      "isNearInt": {
+        "kind": "function"
+      },
+      "isNonPosInt": {
+        "kind": "function"
+      },
+      "lambertWCx": {
         "kind": "function"
       },
       "lgammaNumber": {
@@ -1079,6 +1271,9 @@
         "kind": "function"
       },
       "upperGammaQ": {
+        "kind": "function"
+      },
+      "wofzCx": {
         "kind": "function"
       }
     },
@@ -4341,6 +4536,9 @@
       "AsinhCallable": {
         "kind": "type"
       },
+      "AssocLegendrePOptions": {
+        "kind": "type"
+      },
       "AtanCallable": {
         "kind": "type"
       },
@@ -4432,6 +4630,9 @@
         "kind": "type"
       },
       "CochranQResult": {
+        "kind": "type"
+      },
+      "CombinationsOptions": {
         "kind": "type"
       },
       "CompileScalarOptions": {
@@ -4852,6 +5053,9 @@
         "kind": "function"
       },
       "LatinHypercubeOptions": {
+        "kind": "type"
+      },
+      "LegendreNorm": {
         "kind": "type"
       },
       "Limit1": {
@@ -5457,6 +5661,9 @@
       "SvdsResult": {
         "kind": "type"
       },
+      "SymbolicBound": {
+        "kind": "type"
+      },
       "TTestPowerAlternative": {
         "kind": "type"
       },
@@ -5565,10 +5772,22 @@
       "adjacencyMatrix": {
         "kind": "function"
       },
+      "airy": {
+        "kind": "function"
+      },
       "airyAi": {
         "kind": "function"
       },
+      "airyAiPrime": {
+        "kind": "function"
+      },
       "airyBi": {
+        "kind": "function"
+      },
+      "airyBiPrime": {
+        "kind": "function"
+      },
+      "airye": {
         "kind": "function"
       },
       "alphaShape": {
@@ -5619,6 +5838,9 @@
       "asinh": {
         "kind": "function"
       },
+      "assocLegendreP": {
+        "kind": "function"
+      },
       "assume": {
         "kind": "function"
       },
@@ -5661,6 +5883,9 @@
       "barycentricCoordinates": {
         "kind": "function"
       },
+      "bdtr": {
+        "kind": "function"
+      },
       "bellNumbers": {
         "kind": "function"
       },
@@ -5670,6 +5895,9 @@
       "bernoulli": {
         "kind": "function"
       },
+      "bernoulliNumbers": {
+        "kind": "function"
+      },
       "bernoulliPMF": {
         "kind": "function"
       },
@@ -5677,6 +5905,9 @@
         "kind": "function"
       },
       "besselI": {
+        "kind": "function"
+      },
+      "besselIe": {
         "kind": "function"
       },
       "besselJ": {
@@ -5691,7 +5922,13 @@
       "besselJZeros": {
         "kind": "function"
       },
+      "besselJe": {
+        "kind": "function"
+      },
       "besselK": {
+        "kind": "function"
+      },
+      "besselKe": {
         "kind": "function"
       },
       "besselY": {
@@ -5701,6 +5938,9 @@
         "kind": "function"
       },
       "besselY1": {
+        "kind": "function"
+      },
+      "besselYe": {
         "kind": "function"
       },
       "beta": {
@@ -5719,6 +5959,12 @@
         "kind": "function"
       },
       "betainc": {
+        "kind": "function"
+      },
+      "betaincc": {
+        "kind": "function"
+      },
+      "betaincinv": {
         "kind": "function"
       },
       "betweennessCentrality": {
@@ -5881,6 +6127,9 @@
         "kind": "function"
       },
       "characteristicPolynomial": {
+        "kind": "function"
+      },
+      "chdtri": {
         "kind": "function"
       },
       "cheby1": {
@@ -6690,6 +6939,9 @@
       "energyDistance": {
         "kind": "function"
       },
+      "entr": {
+        "kind": "function"
+      },
       "entropy": {
         "kind": "function"
       },
@@ -7005,7 +7257,16 @@
       "gammaQuantile": {
         "kind": "function"
       },
+      "gammaUpper": {
+        "kind": "function"
+      },
       "gammainc": {
+        "kind": "function"
+      },
+      "gammainccinv": {
+        "kind": "function"
+      },
+      "gammaincinv": {
         "kind": "function"
       },
       "gammaincp": {
@@ -7039,6 +7300,12 @@
         "kind": "function"
       },
       "gcd": {
+        "kind": "function"
+      },
+      "gdtr": {
+        "kind": "function"
+      },
+      "gdtrix": {
         "kind": "function"
       },
       "gegenbauerC": {
@@ -7270,6 +7537,9 @@
         "kind": "function"
       },
       "ifftshift": {
+        "kind": "function"
+      },
+      "igamma": {
         "kind": "function"
       },
       "iirNotch": {
@@ -7632,10 +7902,31 @@
       "kdTreeRadius": {
         "kind": "function"
       },
+      "kelvin": {
+        "kind": "function"
+      },
       "kelvinBei": {
         "kind": "function"
       },
+      "kelvinBeip": {
+        "kind": "function"
+      },
       "kelvinBer": {
+        "kind": "function"
+      },
+      "kelvinBerp": {
+        "kind": "function"
+      },
+      "kelvinKei": {
+        "kind": "function"
+      },
+      "kelvinKeip": {
+        "kind": "function"
+      },
+      "kelvinKer": {
+        "kind": "function"
+      },
+      "kelvinKerp": {
         "kind": "function"
       },
       "kendallTau": {
@@ -7648,6 +7939,9 @@
         "kind": "function"
       },
       "khatriRao": {
+        "kind": "function"
+      },
+      "klDiv": {
         "kind": "function"
       },
       "kldivergence": {
@@ -7672,6 +7966,9 @@
         "kind": "function"
       },
       "kron": {
+        "kind": "function"
+      },
+      "kroneckerDelta": {
         "kind": "function"
       },
       "kroneckerSymbol": {
@@ -7735,6 +8032,9 @@
         "kind": "function"
       },
       "leftShift": {
+        "kind": "function"
+      },
+      "legendre": {
         "kind": "function"
       },
       "legendreFit": {
@@ -7825,6 +8125,9 @@
         "kind": "function"
       },
       "logfit": {
+        "kind": "function"
+      },
+      "loggamma": {
         "kind": "function"
       },
       "logisticCDF": {
@@ -7956,7 +8259,19 @@
       "mathieuCe": {
         "kind": "function"
       },
+      "mathieuCePrime": {
+        "kind": "function"
+      },
+      "mathieuCem": {
+        "kind": "function"
+      },
       "mathieuSe": {
+        "kind": "function"
+      },
+      "mathieuSePrime": {
+        "kind": "function"
+      },
+      "mathieuSem": {
         "kind": "function"
       },
       "matmul": {
@@ -8169,6 +8484,9 @@
       "narayana": {
         "kind": "function"
       },
+      "nbdtr": {
+        "kind": "function"
+      },
       "nearestNeighbor": {
         "kind": "function"
       },
@@ -8325,6 +8643,9 @@
       "parabolicCylinderD": {
         "kind": "function"
       },
+      "parabolicCylinderDPrime": {
+        "kind": "function"
+      },
       "parallelAutoCorr": {
         "kind": "function"
       },
@@ -8445,10 +8766,16 @@
       "pascalMatrix": {
         "kind": "function"
       },
+      "pbdv": {
+        "kind": "function"
+      },
       "pchip": {
         "kind": "function"
       },
       "pchipInterp": {
+        "kind": "function"
+      },
+      "pdtr": {
         "kind": "function"
       },
       "peakWidths": {
@@ -8605,6 +8932,9 @@
         "kind": "function"
       },
       "print": {
+        "kind": "function"
+      },
+      "proRad1": {
         "kind": "function"
       },
       "procrustes": {
@@ -9060,6 +9390,9 @@
       "sinc": {
         "kind": "function"
       },
+      "sincUnnormalized": {
+        "kind": "function"
+      },
       "singularValues": {
         "kind": "function"
       },
@@ -9204,6 +9537,9 @@
       "spheroidalRadial": {
         "kind": "function"
       },
+      "spheroidalRadialPrime": {
+        "kind": "function"
+      },
       "splitUnit": {
         "kind": "function"
       },
@@ -9339,7 +9675,13 @@
       "symbolicPartialDerivative": {
         "kind": "function"
       },
+      "symbolicProd": {
+        "kind": "function"
+      },
       "symbolicProduct": {
+        "kind": "function"
+      },
+      "symbolicSum": {
         "kind": "function"
       },
       "tDist": {
@@ -9691,6 +10033,9 @@
         "kind": "function"
       },
       "wishartSample": {
+        "kind": "function"
+      },
+      "wofz": {
         "kind": "function"
       },
       "workerKernel": {
@@ -14071,6 +14416,9 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "CombinationsOptions": {
+        "kind": "type"
+      },
       "ConfidenceInterval": {
         "kind": "type"
       },
@@ -14183,6 +14531,9 @@
         "kind": "type"
       },
       "LjungBoxResult": {
+        "kind": "type"
+      },
+      "LogSumExpOptions": {
         "kind": "type"
       },
       "LoopShape": {
@@ -14365,10 +14716,16 @@
       "bartlettTest": {
         "kind": "function"
       },
+      "bdtr": {
+        "kind": "function"
+      },
       "bellLoop": {
         "kind": "function"
       },
       "bernoulli": {
+        "kind": "function"
+      },
+      "bernoulliNumbers": {
         "kind": "function"
       },
       "bernoulliPMF": {
@@ -14390,6 +14747,12 @@
         "kind": "function"
       },
       "betainc": {
+        "kind": "function"
+      },
+      "betaincc": {
+        "kind": "function"
+      },
+      "betaincinv": {
         "kind": "function"
       },
       "binomialBigInt": {
@@ -14420,6 +14783,9 @@
         "kind": "function"
       },
       "cauchyQuantile": {
+        "kind": "function"
+      },
+      "chdtri": {
         "kind": "function"
       },
       "chi2Contingency": {
@@ -14569,6 +14935,9 @@
       "enterSeedFrame": {
         "kind": "function"
       },
+      "entr": {
+        "kind": "function"
+      },
       "entropy": {
         "kind": "function"
       },
@@ -14695,13 +15064,28 @@
       "gammaSampleRng": {
         "kind": "function"
       },
+      "gammaUpper": {
+        "kind": "function"
+      },
       "gammainc": {
+        "kind": "function"
+      },
+      "gammainccinv": {
+        "kind": "function"
+      },
+      "gammaincinv": {
         "kind": "function"
       },
       "gammaincp": {
         "kind": "function"
       },
       "gaussianProcessRegression": {
+        "kind": "function"
+      },
+      "gdtr": {
+        "kind": "function"
+      },
+      "gdtrix": {
         "kind": "function"
       },
       "geometricDiscrepancy": {
@@ -14752,6 +15136,9 @@
       "hypergeometricDist": {
         "kind": "function"
       },
+      "igamma": {
+        "kind": "function"
+      },
       "initializeStatistics": {
         "kind": "function"
       },
@@ -14786,6 +15173,9 @@
         "kind": "function"
       },
       "kendalltau": {
+        "kind": "function"
+      },
+      "klDiv": {
         "kind": "function"
       },
       "kldivergence": {
@@ -14843,6 +15233,9 @@
         "kind": "function"
       },
       "logSinPiForReflection": {
+        "kind": "function"
+      },
+      "loggamma": {
         "kind": "function"
       },
       "logisticCDF": {
@@ -14942,6 +15335,9 @@
         "kind": "function"
       },
       "nanvariance": {
+        "kind": "function"
+      },
+      "nbdtr": {
         "kind": "function"
       },
       "negativeBinomialDist": {
@@ -15050,6 +15446,9 @@
         "kind": "function"
       },
       "partitionsBigInt": {
+        "kind": "function"
+      },
+      "pdtr": {
         "kind": "function"
       },
       "pearsonr": {
@@ -15311,6 +15710,9 @@
         "kind": "function"
       },
       "wishartSample": {
+        "kind": "function"
+      },
+      "wofz": {
         "kind": "function"
       },
       "zipfPMF": {
