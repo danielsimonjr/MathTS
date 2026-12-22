@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1611** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1681** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1611 exports).
+> `@danielsimonjr/mathts-functions` (1681 exports).
 
 ### Functions by category
 
@@ -4629,11 +4629,13 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (307):
+**Other exports (uncategorized)** (374):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
+`agm` (special)
 `arange` (typed)
+`ArithmeticGeometricMean` (special)
 `array` (typed)
 `asarray` (typed)
 `asarrayChkfinite` (typed)
@@ -4643,13 +4645,20 @@ await terminatePool();
 `aslinearoperator` (numeric)
 `atan2d` (typed)
 `atand` (typed)
+`BesselYZero` (special)
+`betaincc` (typed)
+`betaincinv` (typed)
+`betaln` (typed)
 `bicg` (numeric)
 `bicgstabl` (numeric)
+`binom` (typed)
 `block` (typed)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `centeredInterval` (numeric)
 `cgs` (numeric)
+`chebyshevU` (typed)
+`ChebyshevU` (typed)
 `chop` (typed)
 `codataUncertainty` (support)
 `colamd` (numeric)
@@ -4729,24 +4738,36 @@ await terminatePool();
 `createXgcd` (factories)
 `cscd` (typed)
 `cyl2xyz` (typed)
+`DAi` (typed)
+`DBi` (typed)
 `den` (typed)
 `diagflat` (typed)
 `diagMatrix` (typed)
 `diags` (numeric)
+`DifferenceRoot` (special)
+`DifferentialRoot` (special)
 `digits` (typed)
 `dissect` (numeric)
 `dmperm` (numeric)
 `dmsList` (typed)
 `eigsSparse` (numeric)
 `eigSym3` (geometry)
+`ellipticCE` (typed)
+`ellipticCK` (typed)
+`ellipticCPi` (typed)
+`ellipticNome` (typed)
+`EllipticTheta` (special)
 `empty` (typed)
 `emptyLike` (typed)
 `equilibrate` (numeric)
 `etree` (numeric)
+`eval_chebyu` (typed)
+`expit` (typed)
 `expmMultiply` (numeric)
 `eye` (typed)
 `factorized` (numeric)
 `floorDivide` (typed)
+`FoxH` (special)
 `freqspace` (typed)
 `fromDMS` (typed)
 `fromfunction` (typed)
@@ -4757,18 +4778,25 @@ await terminatePool();
 `fullLike` (typed)
 `functionSingularities` (cas)
 `funmMultiplyKrylov` (numeric)
+`gammaincinv` (typed)
 `gcrotmk` (numeric)
 `geomspace` (typed)
 `gudermannian` (typed)
 `haversineFn` (typed)
+`heaviside` (typed)
+`HypergeometricU` (special)
 `importFactory` (support)
 `indices` (typed)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
+`InverseBetaRegularized` (special)
+`InverseEllipticNomeQ` (typed)
+`InverseGammaRegularized` (special)
 `inverseGudermannian` (typed)
 `inverseHaversine` (typed)
+`InverseWeierstrassP` (special)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -4818,10 +4846,30 @@ await terminatePool();
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`jacobiAM` (special)
+`JacobiAmplitude` (special)
+`jacobiCD` (special)
+`jacobiCS` (special)
+`jacobiDC` (special)
+`jacobiDS` (special)
+`jacobiNC` (special)
+`jacobiND` (special)
+`jacobiNS` (special)
+`jacobiSC` (special)
+`jacobiSD` (special)
+`jacobiZeta` (special)
+`kroneckerDelta` (special)
+`kummerU` (special)
+`leviCivita` (special)
 `lgmres` (numeric)
 `linspace` (typed)
 `lobpcg` (numeric)
+`log_ndtr` (typed)
+`log_softmax` (typed)
+`logit` (typed)
+`logNdtr` (typed)
 `logpts` (typed)
+`logSoftmax` (typed)
 `logspace` (typed)
 `lsmr` (numeric)
 `lsqr` (numeric)
@@ -4838,6 +4886,8 @@ await terminatePool();
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`meijerG` (special)
+`MeijerG` (special)
 `meshgrid` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
@@ -4856,6 +4906,7 @@ await terminatePool();
 `pol2cart` (typed)
 `pol2xy` (typed)
 `precision` (typed)
+`PrimeZetaP` (special)
 `qmr` (numeric)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
@@ -4864,12 +4915,16 @@ await terminatePool();
 `quatRotate` (geometry)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`ReIm` (typed)
 `repelem` (typed)
 `repmat` (typed)
+`Root` (special)
 `rotateTensor` (geometry)
+`RSolve` (cas)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
+`signIm` (typed)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
@@ -4890,6 +4945,7 @@ await terminatePool();
 `spaugment` (numeric)
 `spbandwidth` (numeric)
 `spdiags` (numeric)
+`spence` (typed)
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
@@ -4903,6 +4959,8 @@ await terminatePool();
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`ssinint` (typed)
+`StieltjesGamma` (special)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
@@ -4917,6 +4975,7 @@ await terminatePool();
 `todok` (numeric)
 `tolil` (numeric)
 `tri` (typed)
+`Ucheb` (typed)
 `unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -4933,12 +4992,20 @@ await terminatePool();
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`WeierstrassP` (special)
+`whittakerM` (special)
+`whittakerW` (special)
+`wofz` (special)
+`wrightOmega` (special)
+`xlog1py` (typed)
+`xlogy` (typed)
 `xy2pol` (typed)
 `xyz2cyl` (typed)
 `xyz2sph` (typed)
 `zerosLike` (typed)
+`ZetaZero` (special)
 
-### Constants & values (82)
+### Constants & values (85)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -4947,6 +5014,8 @@ await terminatePool();
 `bohrRadius`
 `boltzmann`
 `CAS_BATCH_THRESHOLD`
+`CATALAN`
+`catalanConstant`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
 `conductanceQuantum`
@@ -4960,6 +5029,7 @@ await terminatePool();
 `electricConstant`
 `electronMass`
 `elementaryCharge`
+`eulergamma`
 `EVALUATE_SCOPE_OMIT`
 `faraday`
 `fermiCoupling`

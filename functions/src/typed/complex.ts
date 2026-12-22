@@ -199,6 +199,93 @@ export const re = mathTyped('re', {
 });
 
 // =============================================================================
+// ReIm — pair [Re(z), Im(z)] (Mathematica ReIm)
+// =============================================================================
+
+/**
+ * Return the pair `[re(z), im(z)]` of real and imaginary parts (Mathematica `ReIm`).
+ *
+ * For arrays and matrices, maps element-wise (each leaf becomes a `[re, im]` pair).
+ *
+ * @example
+ * ```typescript
+ * ReIm(new Complex(3, 4)) // [3, 4]
+ * ReIm(5)                 // [5, 0]
+ * ```
+ */
+export const ReIm = mathTyped('ReIm', {
+  number: (x: number): [number, number] => [x, 0],
+
+  bigint: (x: bigint): [bigint, number] => [x, 0],
+
+  Fraction: (x: Fraction): [Fraction, Fraction] => [x, new Fraction(0)],
+
+  BigNumber: (x: BigNumber): [BigNumber, BigNumber] => [x, new BigNumber(0)],
+
+  Complex: (x: Complex): [number, number] => [x.re, x.im],
+
+  Array: (x: unknown[]): unknown[] => deepMapArray(x, (item) => ReIm(item as number)),
+
+  Matrix: (x: { map(fn: (v: unknown) => unknown): unknown }): unknown =>
+    x.map((item) => ReIm(item as number)),
+});
+
+// =============================================================================
+// signIm — sign of the imaginary part (MATLAB Symbolic Math Toolbox signIm)
+// =============================================================================
+
+/** Scalar MATLAB `signIm(re + i*im)`: `sign(im)` when `im != 0`, `-sign(re)` when `im == 0`. */
+function signImScalar(rePart: number, imPart: number): number {
+  if (Number.isNaN(rePart) || Number.isNaN(imPart)) return NaN;
+  if (imPart > 0) return 1;
+  if (imPart < 0) return -1;
+  if (rePart < 0) return 1;
+  if (rePart > 0) return -1;
+  return 0;
+}
+
+/**
+ * Sign of the imaginary part of a complex number (MATLAB `signIm`).
+ *
+ * Follows MATLAB's exact convention:
+ * - For `Im(z) != 0`: returns `sign(Im(z))` (`1` if `Im(z) > 0`, `-1` if `Im(z) < 0`).
+ * - For real numbers (`Im(z) == 0`): returns `-sign(Re(z))` (`-1` if `z > 0`, `1` if `z < 0`, `0` if `z == 0`).
+ * - Propagates `NaN`.
+ *
+ * @example
+ * ```typescript
+ * signIm(new Complex(1, 2))  // 1
+ * signIm(new Complex(1, -2)) // -1
+ * signIm(3)                  // -1
+ * signIm(-3)                 // 1
+ * signIm(0)                  // 0
+ * ```
+ */
+export const signIm = mathTyped('signIm', {
+  number: (x: number): number => signImScalar(x, 0),
+
+  bigint: (x: bigint): number => (x < 0n ? 1 : x > 0n ? -1 : 0),
+
+  Fraction: (x: Fraction): number => {
+    const v = x.valueOf();
+    return signImScalar(v, 0);
+  },
+
+  BigNumber: (x: BigNumber): number => {
+    if (x.isNaN()) return NaN;
+    if (x.isZero()) return 0;
+    return x.isNegative() ? 1 : -1;
+  },
+
+  Complex: (x: Complex): number => signImScalar(x.re, x.im),
+
+  Array: (x: unknown[]): unknown[] => deepMapArray(x, (item) => signIm(item as number)),
+
+  Matrix: (x: { map(fn: (v: unknown) => unknown): unknown }): unknown =>
+    x.map((item) => signIm(item as number)),
+});
+
+// =============================================================================
 // Barrel export
 // =============================================================================
 
@@ -210,4 +297,6 @@ export const typedComplex = {
   conj,
   im,
   re,
+  ReIm,
+  signIm,
 };

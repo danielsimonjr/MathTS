@@ -150,5 +150,105 @@
   "ellipticPi": {
     "test": "functions/tests/wasm/special/typed-special-carlson.test.ts",
     "substring": "DLMF"
+  },
+  "binom": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "betaln": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "betaincc": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "betaincinv": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "gammaincinv": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "log_ndtr": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "logNdtr": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "logit": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "expit": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "xlogy": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "xlog1py": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "spence": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "ssinint": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "chebyshevU": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "ChebyshevU": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "eval_chebyu": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "Ucheb": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "scipy"
+  },
+  "DAi": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "DBi": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "ellipticCK": {
+    "test": "functions/tests/special/integrals-and-elliptic/parity-1628-elliptic-jacobi-weierstrass-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "ellipticCE": {
+    "test": "functions/tests/special/integrals-and-elliptic/parity-1628-elliptic-jacobi-weierstrass-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "ellipticCPi": {
+    "test": "functions/tests/special/integrals-and-elliptic/parity-1628-elliptic-jacobi-weierstrass-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "ellipticNome": {
+    "test": "functions/tests/special/integrals-and-elliptic/parity-1628-elliptic-jacobi-weierstrass-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "InverseEllipticNomeQ": {
+    "test": "functions/tests/special/integrals-and-elliptic/parity-1628-elliptic-jacobi-weierstrass-oracle.test.ts",
+    "substring": "mpmath"
+  },
+  "heaviside": {
+    "test": "functions/tests/special/gamma-zeta/parity-1628-everyday-scalars-oracle.test.ts",
+    "substring": "DLMF"
   }
 }
