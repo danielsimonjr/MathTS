@@ -338,7 +338,8 @@ function validateBandsDesired(
 function solveFirlsClosedForm(
   basis: FirBasis,
   bands: readonly number[],
-  desired: readonly number[]
+  desired: readonly number[],
+  weight?: readonly number[]
 ): number[] {
   const n = basis.nBasis;
   const freq = (k: number): number => (basis.type1 ? k : k + 0.5);
@@ -358,17 +359,20 @@ function solveFirlsClosedForm(
     const w0 = bands[band];
     const w1 = bands[band + 1];
     if (w1 === w0) continue;
+    const wt = weight ? weight[band >> 1] : 1;
     const d0 = desired[band];
     const slope = (desired[band + 1] - d0) / (w1 - w0);
     const c0 = d0 - slope * w0; // D(w) = c0 + slope*w
     for (let a = 0; a < n; a++) {
       const fa = freq(a);
-      b[a] += c0 * (intCos(fa, w1) - intCos(fa, w0)) + slope * (intWCos(fa, w1) - intWCos(fa, w0));
+      b[a] +=
+        wt * (c0 * (intCos(fa, w1) - intCos(fa, w0)) + slope * (intWCos(fa, w1) - intWCos(fa, w0)));
       for (let c = 0; c < n; c++) {
         const fc = freq(c);
         Q[a][c] +=
-          0.5 * (intCos(fa + fc, w1) - intCos(fa + fc, w0)) +
-          0.5 * (intCos(fa - fc, w1) - intCos(fa - fc, w0));
+          wt *
+          (0.5 * (intCos(fa + fc, w1) - intCos(fa + fc, w0)) +
+            0.5 * (intCos(fa - fc, w1) - intCos(fa - fc, w0)));
       }
     }
   }
@@ -376,32 +380,52 @@ function solveFirlsClosedForm(
 }
 
 /**
- * Least-squares linear-phase FIR design (`scipy.signal.firls`): `bands` is a
- * flat list of `[lo, hi]` band-edge pairs (normalized to Nyquist, 1 = Nyquist)
- * and `desired` the corresponding response values at those edges (linearly
- * interpolated within each band; gaps between bands are unconstrained
- * transition regions). Solves the normal equations of the cosine-basis
- * representation of a symmetric (Type I odd-length / Type II even-length)
- * linear-phase filter against a dense trapezoid-quadrature sampling of the
- * specified bands, then maps the fitted basis coefficients back to taps.
+ * Least-squares linear-phase FIR design (`scipy.signal.firls`):
+ * `bands` is a flat list of `[lo, hi]` band-edge pairs (normalized to Nyquist by
+ * default, `fs = 2`) and `desired` the corresponding response values at those edges.
+ * Optional `weight` assigns one non-negative weight per band (multiplying the
+ * squared-error integrand linearly, matching `scipy.signal.firls`) and optional
+ * `fs` scales the frequency grid.
  */
 export const firls = /* @__PURE__ */ mathTyped('firls', {
   'number, any, any': firlsValue,
+  'number, any, any, any': firlsValue,
+  'number, any, any, any, number': firlsValue,
 }) as typeof firlsArray &
-  ((n: number, bands: VectorMatrix, desired: readonly number[] | VectorMatrix) => OutputMatrix) &
-  ((n: number, bands: readonly number[], desired: VectorMatrix) => OutputMatrix) &
+  ((
+    n: number,
+    bands: VectorMatrix,
+    desired: readonly number[] | VectorMatrix,
+    weight?: readonly number[] | VectorMatrix,
+    fs?: number
+  ) => OutputMatrix) &
+  ((
+    n: number,
+    bands: readonly number[],
+    desired: VectorMatrix,
+    weight?: readonly number[] | VectorMatrix,
+    fs?: number
+  ) => OutputMatrix) &
   typeof firlsValue;
 
 function firlsValue(
   n: number,
   bands: readonly number[] | VectorMatrix,
-  desired: readonly number[] | VectorMatrix
+  desired: readonly number[] | VectorMatrix,
+  weight?: readonly number[] | VectorMatrix,
+  fs?: number
 ) {
   const edges = matrixVector(bands) ? (vectorMatrixEntries('firls', bands) as number[]) : bands;
   const response = matrixVector(desired)
     ? (vectorMatrixEntries('firls', desired) as number[])
     : desired;
-  const taps = firlsArray(n, edges, response);
+  const weights =
+    weight === undefined
+      ? undefined
+      : matrixVector(weight)
+        ? (vectorMatrixEntries('firls', weight) as number[])
+        : weight;
+  const taps = firlsArray(n, edges, response, weights, fs);
   if (matrixVector(bands)) return vectorResult(bands, taps);
   return matrixVector(desired) ? vectorResult(desired, taps) : taps;
 }
@@ -409,12 +433,30 @@ function firlsValue(
 function firlsArray(
   numtaps: number,
   bands: readonly number[],
-  desired: readonly number[]
+  desired: readonly number[],
+  weight?: readonly number[],
+  fs = 2
 ): number[] {
-  validateBandsDesired(numtaps, bands, desired);
+  if (typeof fs !== 'number' || !Number.isFinite(fs) || !(fs > 0)) {
+    throw new RangeError(`firls: fs must be a positive finite number (got ${fs})`);
+  }
+  const nyq = fs / 2;
+  const normBands = fs === 2 ? bands : bands.map((v) => v / nyq);
+  validateBandsDesired(numtaps, normBands, desired);
+  if (weight !== undefined) {
+    const numBands = normBands.length / 2;
+    if (weight.length !== numBands) {
+      throw new RangeError(`firls: weight must have length bands.length / 2 = ${numBands}`);
+    }
+    for (const w of weight) {
+      if (!(w > 0) || !Number.isFinite(w)) {
+        throw new RangeError(`firls: weights must be positive finite numbers (got ${w})`);
+      }
+    }
+  }
   assertLoopOrder('firls', 'numtaps', numtaps, 3001);
   const basis = makeBasis(numtaps);
-  const coeffs = solveFirlsClosedForm(basis, bands, desired);
+  const coeffs = solveFirlsClosedForm(basis, normBands, desired, weight);
   return coeffsToTaps(numtaps, basis, coeffs);
 }
 
@@ -422,46 +464,48 @@ function firlsArray(
  * Optimal equiripple FIR design (`scipy.signal.remez`) via the exact
  * Parks-McClellan / Remez exchange algorithm (delegates to `remezExchange`).
  *
- * **Convention note:** unlike `firls` above (which follows `scipy.signal.firls`
- * with `1 = Nyquist` and one `desired` value per band *edge*), `remez` follows
- * `scipy.signal.remez` exactly: band edges are normalized to `[0, 0.5]`
- * (`fs = 1`, `0.5 = Nyquist`), and `desired`/`weight` carry one value per band
- * (length `bands.length / 2`). `type` is `'bandpass'` (symmetric, the default),
- * `'differentiator'`, or `'hilbert'` (antisymmetric). Coefficients match
- * `scipy.signal.remez` to machine precision.
+ * Band edges are normalized to `[0, fs/2]` (default `fs = 1`, `0.5 = Nyquist`),
+ * and `desired`/`weight` carry one value per band (`bands.length / 2`).
+ * `type` is `'bandpass'` (symmetric, default), `'differentiator'`, or `'hilbert'`
+ * (antisymmetric).
  */
 export const remez = /* @__PURE__ */ mathTyped('remez', {
   'number, any, any': remezValue,
   'number, any, any, any': remezValue,
   'number, any, any, any, string': remezValue,
+  'number, any, any, any, string, number': remezValue,
 }) as {
   (
     numtaps: number,
     bands: readonly number[],
     desired: readonly number[],
     weight?: readonly number[],
-    type?: RemezType
+    type?: RemezType,
+    fs?: number
   ): number[];
   (
     numtaps: number,
     bands: VectorMatrix,
     desired: FilterVector,
     weight?: FilterVector,
-    type?: RemezType
+    type?: RemezType,
+    fs?: number
   ): OutputMatrix;
   (
     numtaps: number,
     bands: FilterVector,
     desired: VectorMatrix,
     weight?: FilterVector,
-    type?: RemezType
+    type?: RemezType,
+    fs?: number
   ): OutputMatrix;
   (
     numtaps: number,
     bands: FilterVector,
     desired: FilterVector,
     weight: VectorMatrix,
-    type?: RemezType
+    type?: RemezType,
+    fs?: number
   ): OutputMatrix;
 };
 
@@ -472,13 +516,19 @@ function remezValue(
   bands: FilterVector,
   desired: FilterVector,
   weight?: FilterVector,
-  type: RemezType = 'bandpass'
+  type: RemezType = 'bandpass',
+  fs = 1
 ): number[] | OutputMatrix {
+  if (typeof fs !== 'number' || !Number.isFinite(fs) || !(fs > 0)) {
+    throw new RangeError(`remez: fs must be a positive finite number (got ${fs})`);
+  }
   const entries = (v: FilterVector) =>
     matrixVector(v) ? numberVector('remez', vectorMatrixEntries('remez', v)) : v;
+  const rawBands = entries(bands);
+  const normBands = fs === 1 ? rawBands : rawBands.map((v) => v / fs);
   const taps = remezExchange(
     numtaps,
-    entries(bands),
+    normBands,
     entries(desired),
     weight === undefined ? undefined : entries(weight),
     type

@@ -9,7 +9,7 @@ import {
   type Image2D,
   assert2DImage,
   assertImagePositiveInt,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   flatTo2D,
 } from '../img-core/types.js';
 import { estimateNoiseSigma } from './edge-preserving.js';
@@ -140,7 +140,7 @@ export function imdiffusefilt(image: Image2D, options: ImdiffusefiltOptions = {}
 
   let gradThresh: number;
   if (options.gradientThreshold !== undefined) {
-    gradThresh = assertPositiveNumber(
+    gradThresh = assertImgPositiveNumber(
       'imdiffusefilt',
       'gradientThreshold',
       options.gradientThreshold

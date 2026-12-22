@@ -14,7 +14,7 @@ import {
   assert2DImage,
   assert3DImage,
   assertImageFiniteNumber,
-  computeStrides,
+  computeImgStrides,
   extractChannel,
   flatTo2D,
   flatTo3D,
@@ -81,7 +81,7 @@ export function uniform1dFlat(
   }
 
   const n = shape[axis]!;
-  const strides = computeStrides(shape);
+  const strides = computeImgStrides(shape);
   const stride = strides[axis]!;
   const outerStride = stride * n;
   const center = Math.floor(size / 2) + origin;

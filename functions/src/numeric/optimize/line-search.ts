@@ -9,9 +9,9 @@ import { createRng } from '../../probability/rng/seeded.js';
 import {
   SQRT_EPS,
   CBRT_EPS,
-  assertCallable,
-  assertFiniteScalar,
-  assertFiniteVector,
+  assertOptCallable,
+  assertOptFiniteScalar,
+  assertOptFiniteVector,
   assertKnownOptions,
   vecDot as dot,
   norm2,
@@ -67,9 +67,9 @@ export function bracket(
   xb = 1.0,
   opts: BracketOptions = {}
 ): BracketResult {
-  assertCallable('bracket', f, 'f');
-  assertFiniteScalar('bracket', xa, 'xa');
-  assertFiniteScalar('bracket', xb, 'xb');
+  assertOptCallable('bracket', f, 'f');
+  assertOptFiniteScalar('bracket', xa, 'xa');
+  assertOptFiniteScalar('bracket', xb, 'xb');
   assertKnownOptions('bracket', opts, BRACKET_ALLOWED);
 
   const growLimit = opts.growLimit ?? 110.0;
@@ -251,10 +251,10 @@ export function lineSearch(
   pk: readonly number[],
   opts: LineSearchOptions = {}
 ): LineSearchResult {
-  assertCallable('lineSearch', f, 'f');
-  assertCallable('lineSearch', fprime, 'fprime');
-  const x0 = assertFiniteVector('lineSearch', xk, 'xk');
-  const p = assertFiniteVector('lineSearch', pk, 'pk');
+  assertOptCallable('lineSearch', f, 'f');
+  assertOptCallable('lineSearch', fprime, 'fprime');
+  const x0 = assertOptFiniteVector('lineSearch', xk, 'xk');
+  const p = assertOptFiniteVector('lineSearch', pk, 'pk');
   if (x0.length !== p.length) {
     throw new RangeError(`lineSearch: pk length (${p.length}) must match xk length (${x0.length})`);
   }
@@ -458,9 +458,9 @@ export function checkGrad(
   x0: readonly number[],
   opts: CheckGradOptions = {}
 ): number {
-  assertCallable('checkGrad', func, 'func');
-  assertCallable('checkGrad', grad, 'grad');
-  const x = assertFiniteVector('checkGrad', x0, 'x0');
+  assertOptCallable('checkGrad', func, 'func');
+  assertOptCallable('checkGrad', grad, 'grad');
+  const x = assertOptFiniteVector('checkGrad', x0, 'x0');
   assertKnownOptions('checkGrad', opts, CHECK_GRAD_ALLOWED);
 
   const step = opts.epsilon ?? SQRT_EPS;
@@ -472,7 +472,7 @@ export function checkGrad(
     throw new TypeError(`checkGrad: direction must be 'all' or 'random'`);
   }
 
-  const analytic = assertFiniteVector('checkGrad', grad(x.slice()), 'grad(x0)');
+  const analytic = assertOptFiniteVector('checkGrad', grad(x.slice()), 'grad(x0)');
   if (analytic.length !== x.length) {
     throw new RangeError(
       `checkGrad: grad(x0) length (${analytic.length}) must match x0 length (${x.length})`
@@ -553,9 +553,9 @@ export function checkGradients(
   x0: readonly number[],
   opts: CheckGradientsOptions = {}
 ): CheckGradientsResult {
-  assertCallable('checkGradients', f, 'f');
-  assertCallable('checkGradients', grad, 'grad');
-  const x = assertFiniteVector('checkGradients', x0, 'x0');
+  assertOptCallable('checkGradients', f, 'f');
+  assertOptCallable('checkGradients', grad, 'grad');
+  const x = assertOptFiniteVector('checkGradients', x0, 'x0');
   assertKnownOptions('checkGradients', opts, CHECK_GRADIENTS_ALLOWED);
 
   const scheme = opts.finiteDifferenceType ?? 'central';
@@ -573,7 +573,7 @@ export function checkGradients(
   const n = x.length;
 
   if (typeof f0 === 'number') {
-    const analytic = assertFiniteVector('checkGradients', grad(x.slice()), 'grad(x0)');
+    const analytic = assertOptFiniteVector('checkGradients', grad(x.slice()), 'grad(x0)');
     if (analytic.length !== n) {
       throw new RangeError(
         `checkGradients: grad(x0) length (${analytic.length}) must match x0 length (${n})`

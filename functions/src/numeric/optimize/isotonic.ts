@@ -5,7 +5,7 @@
  * @packageDocumentation
  */
 
-import { assertFiniteVector, assertKnownOptions } from './validation.js';
+import { assertOptFiniteVector, assertKnownOptions } from './validation.js';
 
 /** Options for {@link isotonicRegression}. */
 export interface IsotonicRegressionOptions {
@@ -42,7 +42,7 @@ export function isotonicRegression(
   y: readonly number[],
   opts: IsotonicRegressionOptions = {}
 ): IsotonicRegressionResult {
-  const yArr = assertFiniteVector('isotonicRegression', y, 'y');
+  const yArr = assertOptFiniteVector('isotonicRegression', y, 'y');
   assertKnownOptions('isotonicRegression', opts, ISOTONIC_ALLOWED);
 
   const n = yArr.length;
@@ -53,7 +53,7 @@ export function isotonicRegression(
 
   let wArr: number[];
   if (opts.weights !== undefined) {
-    wArr = assertFiniteVector('isotonicRegression', opts.weights, 'weights');
+    wArr = assertOptFiniteVector('isotonicRegression', opts.weights, 'weights');
     if (wArr.length !== n) {
       throw new RangeError(
         `isotonicRegression: weights length (${wArr.length}) must match y length (${n})`

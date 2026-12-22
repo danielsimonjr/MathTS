@@ -14,7 +14,7 @@ import type {
   StepInfoOptions,
   StepInfoResult,
   TimeResponseOptions,
-  TimeResponseResult,
+  ControlTimeResponseResult,
 } from './types.js';
 import { toFiniteVector } from './linalg-helpers.js';
 import {
@@ -56,7 +56,7 @@ export function lsim(
   t?: ControlVectorInput,
   x0?: ControlVectorInput,
   opts?: LsimOptions
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'any', 'lsim');
   if (!model.isProper) {
     throw new RangeError('lsim: transfer function must be proper');
@@ -88,7 +88,7 @@ export function dlsim(
   u: ControlVectorInput | readonly (readonly number[])[],
   t?: ControlVectorInput,
   x0?: ControlVectorInput
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'discrete', 'dlsim');
   if (!model.isProper) {
     throw new RangeError('dlsim: transfer function must be proper');
@@ -108,7 +108,10 @@ export function dlsim(
  * @example
  * step(tf([1], [1, 1]), { t: [0, 1, 2, 5] });
  */
-export function step(system: LtiModelInput, opts: TimeResponseOptions = {}): TimeResponseResult {
+export function step(
+  system: LtiModelInput,
+  opts: TimeResponseOptions = {}
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'any', 'step');
   if (!model.isProper) {
     throw new RangeError('step: transfer function must be proper');
@@ -131,7 +134,10 @@ export function step(system: LtiModelInput, opts: TimeResponseOptions = {}): Tim
  * @param opts - Optional `{ t?, n?, x0?, input? }` (default `n = 100`, `input = 0`)
  * @returns `{ t, y, x }` time, output, and state trajectories
  */
-export function dstep(system: LtiModelInput, opts: TimeResponseOptions = {}): TimeResponseResult {
+export function dstep(
+  system: LtiModelInput,
+  opts: TimeResponseOptions = {}
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'discrete', 'dstep');
   if (!model.isProper) {
     throw new RangeError('dstep: transfer function must be proper');
@@ -151,7 +157,10 @@ export function dstep(system: LtiModelInput, opts: TimeResponseOptions = {}): Ti
  * @example
  * impulse(tf([1], [1, 1]), { t: [0, 1, 2] });
  */
-export function impulse(system: LtiModelInput, opts: TimeResponseOptions = {}): TimeResponseResult {
+export function impulse(
+  system: LtiModelInput,
+  opts: TimeResponseOptions = {}
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'any', 'impulse');
   if (!model.isProper) {
     throw new RangeError('impulse: transfer function must be proper');
@@ -178,7 +187,7 @@ export function impulse(system: LtiModelInput, opts: TimeResponseOptions = {}): 
 export function dimpulse(
   system: LtiModelInput,
   opts: TimeResponseOptions = {}
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'discrete', 'dimpulse');
   if (!model.isProper) {
     throw new RangeError('dimpulse: transfer function must be proper');
@@ -207,7 +216,7 @@ export function initial(
   system: LtiModelInput,
   x0: ControlVectorInput,
   optsOrT?: ControlVectorInput | Omit<TimeResponseOptions, 'x0' | 'input'>
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'any', 'initial');
   if (!model.isProper) {
     throw new RangeError('initial: transfer function must be proper');
@@ -244,7 +253,7 @@ export function stateResponse(
   t?: ControlVectorInput,
   x0?: ControlVectorInput,
   opts?: LsimOptions
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const model = toLtiModel(system, 'any', 'stateResponse');
   if (!model.isProper) {
     throw new RangeError('stateResponse: transfer function must be proper');

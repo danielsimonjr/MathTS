@@ -101,6 +101,7 @@ import {
   solve,
   SolveValues,
   sym,
+  symCat,
   symChol,
   symColspace,
   symCond,
@@ -1015,7 +1016,11 @@ describe('Issue #1624: MATLAB relational, predicate, array, and matrix operators
       [1, 2, 5],
       [3, 4, 6],
     ]);
-    expect(cat(1, [[1, 2]], [[3, 4]])).toEqual([
+    expect(cat(0, [[1, 2]], [[3, 4]])).toEqual([
+      [1, 2],
+      [3, 4],
+    ]);
+    expect(symCat(1, [[1, 2]], [[3, 4]])).toEqual([
       [1, 2],
       [3, 4],
     ]);

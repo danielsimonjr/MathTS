@@ -13,7 +13,7 @@ import {
   assert2DImage,
   assertImageFiniteNumber,
   assertImagePositiveInt,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   clampScalar,
   extractChannel,
   flatTo2D,
@@ -182,7 +182,7 @@ export function adapthisteq(image: Image2D, options: AdapthisteqOptions = {}): I
       `adapthisteq: distribution must be 'uniform', 'rayleigh', or 'exponential'`
     );
   }
-  const alpha = assertPositiveNumber('adapthisteq', 'alpha', options.alpha ?? 0.4);
+  const alpha = assertImgPositiveNumber('adapthisteq', 'alpha', options.alpha ?? 0.4);
 
   let minVal = Infinity;
   let maxVal = -Infinity;

@@ -13,6 +13,7 @@ import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mat
 import { isSymValue, type SymValue } from '../../shared/sym-brand.js';
 import { evaluate, parse } from '../../support/evaluate.js';
 import { expand, factor, variables } from '../../typed/algebra.js';
+import { fold as wolframFold } from '../../typed/wolfram-lists/functional.js';
 import { derivative as factoryDerivative } from '../../factories/index.js';
 import { assume, getAssumptions, type AssumptionBounds } from '../symbolic-core/assumptions.js';
 import { casSimplify } from '../symbolic-core/batch.js';
@@ -1080,30 +1081,31 @@ export function mapSymType(
  * @returns Folded result
  * @throws RangeError when `list` is empty
  */
-export function fold(fn: string, list: readonly SymInput[]): string;
-export function fold<T>(fn: (acc: T, item: T) => T, list: readonly T[]): T;
-export function fold<T>(
-  fn: string | ((acc: T, item: T) => T),
-  list: readonly (T | SymInput)[]
-): T | string {
-  if (!Array.isArray(list) || list.length === 0) {
-    throw new RangeError('fold: input list must be a non-empty array');
-  }
-  if (typeof fn === 'string') {
+export function unifiedFold(fn: string, list: readonly SymInput[]): string;
+export function unifiedFold<T, A>(
+  fn: (acc: A, value: T, index: number) => A,
+  init: A,
+  list: readonly T[]
+): A;
+export function unifiedFold<T>(fn: (acc: T, value: T, index: number) => T, list: readonly T[]): T;
+export function unifiedFold(
+  fn: string | ((acc: never, value: never, index: number) => unknown),
+  initOrList: unknown,
+  list?: unknown
+): unknown {
+  if (typeof fn === 'string' && arguments.length === 2) {
+    if (!Array.isArray(initOrList) || initOrList.length === 0) {
+      throw new RangeError('fold: input list must be a non-empty array');
+    }
     const fnName = fn.trim();
     if (fnName === '') throw new TypeError('fold: function name must be a non-empty string');
-    let acc = toExprString(list[0] as SymInput);
-    for (let i = 1; i < list.length; i++) {
-      acc = `${fnName}(${acc}, ${toExprString(list[i] as SymInput)})`;
+    let acc = toExprString(initOrList[0] as SymInput);
+    for (let i = 1; i < initOrList.length; i++) {
+      acc = `${fnName}(${acc}, ${toExprString(initOrList[i] as SymInput)})`;
     }
     return acc;
   }
-  if (typeof fn !== 'function') {
-    throw new TypeError('fold: first argument must be a function or symbolic function name string');
-  }
-  let acc = list[0] as T;
-  for (let i = 1; i < list.length; i++) {
-    acc = fn(acc, list[i] as T);
-  }
-  return acc;
+  return arguments.length >= 3
+    ? wolframFold(fn as never, initOrList as never, list as never)
+    : wolframFold(fn as never, initOrList as never);
 }

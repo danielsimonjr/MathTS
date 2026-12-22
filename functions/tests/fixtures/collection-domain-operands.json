@@ -1,4 +1,5 @@
 {
+  "boole": "boolean operands",
   "compile": "expression source strings",
   "equalText": "text operands",
   "evaluate": "expression source strings",

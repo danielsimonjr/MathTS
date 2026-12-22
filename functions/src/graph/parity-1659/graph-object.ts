@@ -15,7 +15,7 @@ import {
   aggregateWeights,
   assertGraphFiniteNumber,
   assertNodeInBounds,
-  assertNonNegativeInt,
+  assertGraphNonNegativeInt,
   extractSquareAdjacency,
   hasFiniteEdge,
   isGraphLike,
@@ -161,8 +161,8 @@ export function directedEdge(
   if (typeof to !== 'number' && typeof to !== 'string') {
     throw new TypeError('directedEdge: to must be a vertex index or name');
   }
-  if (typeof from === 'number') assertNonNegativeInt('directedEdge', 'from', from);
-  if (typeof to === 'number') assertNonNegativeInt('directedEdge', 'to', to);
+  if (typeof from === 'number') assertGraphNonNegativeInt('directedEdge', 'from', from);
+  if (typeof to === 'number') assertGraphNonNegativeInt('directedEdge', 'to', to);
   assertGraphFiniteNumber('directedEdge', 'weight', weight);
   if (options?.capacity !== undefined) {
     assertGraphFiniteNumber('directedEdge', 'capacity', options.capacity);
@@ -433,7 +433,7 @@ export class Graph implements GraphLike {
   ): Graph {
     const nextNodes: GraphNode[] = [...this.nodes];
     if (typeof spec === 'number') {
-      assertNonNegativeInt('addNode', 'count', spec);
+      assertGraphNonNegativeInt('addNode', 'count', spec);
       assertAllocSize('addNode', [nextNodes.length + spec]);
       for (let i = 0; i < spec; i++) {
         nextNodes.push(freezeNode(nextNodes.length, undefined, attributes));
@@ -483,7 +483,7 @@ export class Graph implements GraphLike {
 
     const ensureNode = (ref: GraphNodeRef): number => {
       if (typeof ref === 'number') {
-        assertNonNegativeInt('addEdge', 'node', ref);
+        assertGraphNonNegativeInt('addEdge', 'node', ref);
         if (ref >= nextNodes.length) {
           assertAllocSize('addEdge', [ref + 1]);
           while (nextNodes.length <= ref) {
@@ -1050,7 +1050,7 @@ function buildFromEdgesAndOptions(
   }
 
   if (opts.numNodes !== undefined) {
-    assertNonNegativeInt(fn, 'numNodes', opts.numNodes);
+    assertGraphNonNegativeInt(fn, 'numNodes', opts.numNodes);
     assertAllocSize(fn, [opts.numNodes]);
     if (opts.numNodes < nodes.length) {
       throw new RangeError(
@@ -1064,7 +1064,7 @@ function buildFromEdgesAndOptions(
 
   const ensureNode = (ref: GraphNodeRef): number => {
     if (typeof ref === 'number') {
-      assertNonNegativeInt(fn, 'node', ref);
+      assertGraphNonNegativeInt(fn, 'node', ref);
       if (ref >= nodes.length) {
         assertAllocSize(fn, [ref + 1]);
         while (nodes.length <= ref) {
@@ -1204,7 +1204,7 @@ function buildGraphInternal(fn: string, directed: boolean, args: readonly unknow
 
   // 2. Empty graph with `n` vertices: graph(n[, opts])
   if (typeof first === 'number') {
-    assertNonNegativeInt(fn, 'numNodes', first);
+    assertGraphNonNegativeInt(fn, 'numNodes', first);
     assertAllocSize(fn, [first]);
     const second = args[1];
     const opts: GraphConstructOptions = Array.isArray(second)

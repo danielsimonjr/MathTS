@@ -10,7 +10,7 @@ import {
   type Image3D,
   assertImageFiniteNumber,
   assertImagePositiveInt,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   flatTo2D,
   flatTo3D,
   normalizeAxisParam,
@@ -127,7 +127,7 @@ export function fspecial(
     }
 
     case 'disk': {
-      const r = assertPositiveNumber('fspecial', 'radius', param1 ?? 5);
+      const r = assertImgPositiveNumber('fspecial', 'radius', param1 ?? 5);
       const cr = Math.ceil(r);
       const size = 2 * cr + 1;
       const buf = new Float64Array(size * size);
@@ -151,7 +151,7 @@ export function fspecial(
       const dims = normalizeAxisParam('fspecial', 'hsize', param1 ?? [3, 3], 2);
       const h = assertImagePositiveInt('fspecial', 'hsize[0]', dims[0]);
       const w = assertImagePositiveInt('fspecial', 'hsize[1]', dims[1]);
-      const sigma = assertPositiveNumber('fspecial', 'sigma', param2 ?? 0.5);
+      const sigma = assertImgPositiveNumber('fspecial', 'sigma', param2 ?? 0.5);
       const twoS2 = 2 * sigma * sigma;
       const cy = (h - 1) / 2;
       const cx = (w - 1) / 2;
@@ -198,7 +198,7 @@ export function fspecial(
       const dims = normalizeAxisParam('fspecial', 'hsize', param1 ?? [5, 5], 2);
       const h = assertImagePositiveInt('fspecial', 'hsize[0]', dims[0]);
       const w = assertImagePositiveInt('fspecial', 'hsize[1]', dims[1]);
-      const sigma = assertPositiveNumber('fspecial', 'sigma', param2 ?? 0.5);
+      const sigma = assertImgPositiveNumber('fspecial', 'sigma', param2 ?? 0.5);
       const s2 = sigma * sigma;
       const s4 = s2 * s2;
       const cy = (h - 1) / 2;
@@ -387,9 +387,9 @@ export function fspecial3(
       const defaultSigma = [d / 4, h / 4, w / 4];
       const sigs =
         param !== undefined ? normalizeAxisParam('fspecial3', 'sigma', param, 3) : defaultSigma;
-      const sz = assertPositiveNumber('fspecial3', 'sigma[0]', sigs[0]);
-      const sy = assertPositiveNumber('fspecial3', 'sigma[1]', sigs[1]);
-      const sx = assertPositiveNumber('fspecial3', 'sigma[2]', sigs[2]);
+      const sz = assertImgPositiveNumber('fspecial3', 'sigma[0]', sigs[0]);
+      const sy = assertImgPositiveNumber('fspecial3', 'sigma[1]', sigs[1]);
+      const sx = assertImgPositiveNumber('fspecial3', 'sigma[2]', sigs[2]);
       const cz = (d - 1) / 2;
       const cy = (h - 1) / 2;
       const cx = (w - 1) / 2;
@@ -450,7 +450,7 @@ export function fspecial3(
       const d = assertImagePositiveInt('fspecial3', 'hsize[0]', dims[0]);
       const h = assertImagePositiveInt('fspecial3', 'hsize[1]', dims[1]);
       const w = assertImagePositiveInt('fspecial3', 'hsize[2]', dims[2]);
-      const sigma = assertPositiveNumber(
+      const sigma = assertImgPositiveNumber(
         'fspecial3',
         'sigma',
         typeof param === 'number' ? param : 0.5

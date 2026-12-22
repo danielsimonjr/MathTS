@@ -36,10 +36,32 @@ const cumulativeIntegral = mathTyped<VectorSignatures>('cumtrapz', {
   'any, any': integrate,
 }) as typeof integrate;
 
+type LogSumExpFn = {
+  (x: SampleInput): number;
+  (
+    x: SampleInput | readonly unknown[],
+    options: kernels.LogSumExpOptions & { returnSign: true }
+  ): [kernels.NDArray, kernels.NDArray];
+  (x: SampleInput | readonly unknown[], options?: kernels.LogSumExpOptions): kernels.NDArray;
+};
+function runLogSumExpAny(
+  x: SampleInput | readonly unknown[],
+  options?: kernels.LogSumExpOptions
+): kernels.NDArray | [kernels.NDArray, kernels.NDArray] {
+  const input =
+    matrixVector(x) && options === undefined
+      ? vectorCoordinates('logsumexp', x)
+      : x !== null && typeof x === 'object' && 'toArray' in x && typeof x.toArray === 'function'
+        ? x.toArray()
+        : x;
+  return kernels.logsumexpUnknown(input, options);
+}
+
 const logSumExp = mathTyped('logsumexp', {
-  any: (x: SampleInput) =>
-    kernels.logsumexp(matrixVector(x) ? vectorCoordinates('logsumexp', x) : x),
-}) as (x: SampleInput) => number;
+  any: (x: SampleInput | readonly unknown[]) => runLogSumExpAny(x),
+  'any, any': (x: SampleInput | readonly unknown[], options: kernels.LogSumExpOptions) =>
+    runLogSumExpAny(x, options),
+}) as LogSumExpFn;
 
 export {
   cumulativeProduct as cumprod,

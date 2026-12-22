@@ -13,7 +13,7 @@ import {
   assert2DImage,
   assertImageFiniteNumber,
   assertImagePositiveInt,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   clampScalar,
   extractChannel,
   flatTo2D,
@@ -312,8 +312,8 @@ export function locallapfilt(
   beta: number = 1,
   options: LocallapfiltOptions = {}
 ): Image2D | Image3D {
-  const sig = assertPositiveNumber('locallapfilt', 'sigma', sigma);
-  const alp = assertPositiveNumber('locallapfilt', 'alpha', alpha);
+  const sig = assertImgPositiveNumber('locallapfilt', 'sigma', sigma);
+  const alp = assertImgPositiveNumber('locallapfilt', 'alpha', alpha);
   const bet = assertImageFiniteNumber('locallapfilt', 'beta', beta);
   if (bet < 0) {
     throw new RangeError('locallapfilt: beta must be non-negative');
@@ -390,7 +390,7 @@ export function localcontrast(
   edgeThreshold: number = 0.3,
   amount: number = 0.5
 ): Image2D | Image3D {
-  const sigma = assertPositiveNumber('localcontrast', 'edgeThreshold', edgeThreshold);
+  const sigma = assertImgPositiveNumber('localcontrast', 'edgeThreshold', edgeThreshold);
   const amt = assertImageFiniteNumber('localcontrast', 'amount', amount);
   if (amt < -1 || amt > 1) {
     throw new RangeError('localcontrast: amount must be in [-1, 1]');
@@ -623,13 +623,13 @@ export function imreducehaze(
   const A = new Float64Array(numCh);
   if (options.atmosphericLight !== undefined) {
     if (typeof options.atmosphericLight === 'number') {
-      A.fill(assertPositiveNumber('imreducehaze', 'atmosphericLight', options.atmosphericLight));
+      A.fill(assertImgPositiveNumber('imreducehaze', 'atmosphericLight', options.atmosphericLight));
     } else if (
       Array.isArray(options.atmosphericLight) &&
       options.atmosphericLight.length === numCh
     ) {
       for (let ch = 0; ch < numCh; ch++) {
-        A[ch] = assertPositiveNumber(
+        A[ch] = assertImgPositiveNumber(
           'imreducehaze',
           `atmosphericLight[${ch}]`,
           options.atmosphericLight[ch]

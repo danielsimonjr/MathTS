@@ -133,7 +133,7 @@ export function isGraphLike(value: unknown): value is GraphLike {
  * @param value - Candidate number
  * @throws `RangeError` if `value` is not a non-negative safe integer
  */
-export function assertNonNegativeInt(fn: string, name: string, value: number): void {
+export function assertGraphNonNegativeInt(fn: string, name: string, value: number): void {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
     throw new RangeError(`${fn}: ${name} must be a non-negative integer`);
   }
@@ -147,7 +147,7 @@ export function assertNonNegativeInt(fn: string, name: string, value: number): v
  * @param value - Candidate number
  * @throws `RangeError` if `value` is not a positive safe integer
  */
-export function assertPositiveInt(fn: string, name: string, value: number): void {
+export function assertGraphPositiveInt(fn: string, name: string, value: number): void {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 1) {
     throw new RangeError(`${fn}: ${name} must be a positive integer`);
   }

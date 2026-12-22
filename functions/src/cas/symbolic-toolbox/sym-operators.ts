@@ -19,12 +19,19 @@ import {
   isComplex,
   isFraction,
 } from '@danielsimonjr/mathts-core';
-import { isDenseMatrix } from '@danielsimonjr/mathts-matrix';
+import { isDenseMatrix, mpower as matrixMpower } from '@danielsimonjr/mathts-matrix';
 import { isSymMatrixValue, isSymValue, type SymValue } from '../../shared/sym-brand.js';
 import { evaluate } from '../../support/evaluate.js';
 import { symbolicEqual, lusolve } from '../../factories/index.js';
-import { matrixPower } from '../../typed/matrix-ops.js';
 import { max as numericMax, min as numericMin } from '../../typed/index.js';
+import {
+  cat as arrayCat,
+  horzcat as arrayHorzcat,
+} from '../../typed/array-manipulation/stacking.js';
+import type {
+  ArrayManipulationInput,
+  ArrayManipulationOutput,
+} from '../../typed/array-manipulation/helpers.js';
 import {
   arrayAll,
   arrayAny,
@@ -529,7 +536,7 @@ function to2DArray(x: unknown): unknown[][] {
  * @param arrays - Operands to concatenate
  * @returns Concatenated array or `SymbolicMatrix`
  */
-export function cat(dim: number, ...arrays: unknown[]): unknown[] | SymbolicMatrix {
+export function symCat(dim: number, ...arrays: unknown[]): unknown[] | SymbolicMatrix {
   if (!Number.isInteger(dim) || dim < 1) {
     throw new RangeError(`cat: dim must be a positive integer, got ${dim}`);
   }
@@ -586,13 +593,45 @@ export function cat(dim: number, ...arrays: unknown[]): unknown[] | SymbolicMatr
 }
 
 /**
- * MATLAB `horzcat(A, B, ...)`: horizontal concatenation (`cat(2, A, B, ...)`).
+ * Unified 0-based `cat(axis, ...arrays)` supporting both numeric/array inputs
+ * (delegated to {@link arrayCat}) and symbolic matrices (delegated to 1-based {@link symCat}).
+ *
+ * @param axis - 0-based concatenation axis (`-2` → `0`, `-1` → `1` for 2-D symbolic matrices).
+ * @param arrays - Scalars, vectors, numeric arrays/matrices, or symbolic matrices.
+ * @returns Concatenated array, Matrix-like output, or `SymbolicMatrix`.
+ * @throws RangeError if `axis` is non-integer or out of range for symbolic matrices.
+ */
+export function unifiedCat(
+  axis: number,
+  ...arrays: unknown[]
+): ArrayManipulationOutput | unknown[] | SymbolicMatrix {
+  if (arrays.length > 0 && arrays.some((a) => isSymMatrixValue(a) || isSymbolicMatrixInput(a))) {
+    if (!Number.isInteger(axis)) {
+      throw new RangeError(`cat: axis must be an integer, got ${axis}`);
+    }
+    const resolvedAxis = axis < 0 ? 2 + axis : axis;
+    if (resolvedAxis < 0 || resolvedAxis > 2) {
+      throw new RangeError(`cat: axis ${axis} out of range for symbolic matrices`);
+    }
+    return symCat(resolvedAxis + 1, ...arrays);
+  }
+  return arrayCat(axis, ...(arrays as ArrayManipulationInput[]));
+}
+
+/**
+ * Unified horizontal concatenation `horzcat(A, B, ...)`, delegating symbolic matrices
+ * to {@link symCat}`(2, ...)` and numeric/array inputs to {@link arrayHorzcat}.
  *
  * @param arrays - Scalars, vectors, numeric matrices, or symbolic matrices
  * @returns Horizontally concatenated array or `SymbolicMatrix`
  */
-export function horzcat(...arrays: unknown[]): unknown[] | SymbolicMatrix {
-  return cat(2, ...arrays);
+export function unifiedHorzcat(
+  ...arrays: unknown[]
+): ArrayManipulationOutput | unknown[] | SymbolicMatrix {
+  if (arrays.length > 0 && arrays.some((a) => isSymMatrixValue(a) || isSymbolicMatrixInput(a))) {
+    return symCat(2, ...arrays);
+  }
+  return arrayHorzcat(...(arrays as ArrayManipulationInput[]));
 }
 
 /**
@@ -803,7 +842,7 @@ export function mtimes(a: unknown, b: unknown): unknown {
  * @param p - Exponent
  * @returns Matrix or scalar power
  */
-export function mpower(a: unknown, p: unknown): unknown {
+export function unifiedMpower(a: unknown, p: unknown): unknown {
   if (isSymbolicMatrixInput(a)) {
     if (typeof p !== 'number' || !Number.isInteger(p)) {
       throw new TypeError('mpower: symbolic matrix exponent must be an integer');
@@ -816,17 +855,10 @@ export function mpower(a: unknown, p: unknown): unknown {
       symScalarSimplify(`(${toExprString(a as SymInput)})^(${toExprString(p as SymInput)})`)
     );
   }
-  const numA = isDenseMatrix(a) ? a.toArray() : a;
-  if (isNumeric2D(numA)) {
-    if (typeof p !== 'number' || !Number.isInteger(p)) {
-      throw new TypeError('mpower: matrix exponent must be an integer');
-    }
-    return matrixPower(numA, p);
+  if (typeof p !== 'number') {
+    throw new TypeError('mpower: exponent must be a number');
   }
-  const sa = toNumericScalar(numA);
-  const sp = toNumericScalar(p);
-  if (sa !== null && sp !== null) return Math.pow(sa, sp);
-  throw new TypeError('mpower: incompatible operands');
+  return matrixMpower(a as Parameters<typeof matrixMpower>[0], p);
 }
 
 /** Solve square linear system `A * X = B` for numeric `number[][]` RHS `B`. */

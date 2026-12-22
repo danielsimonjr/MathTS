@@ -9,6 +9,7 @@ import {
   Graph,
   addEdge,
   addGraphNode,
+  addGraphVertex,
   addNode as scalarMutateAddNode,
   addVertex,
   adjacencyGraph,
@@ -63,7 +64,8 @@ describe('Graph / Digraph object model and operations (#1659)', () => {
       expect(addGraphNode).not.toBe(scalarMutateAddNode);
       expect(vertexDegree).not.toBe(polyDegree);
       expect(simplifyGraph).not.toBe(casSimplify);
-      expect(addVertex).toBe(addGraphNode);
+      expect(addGraphVertex).toBe(addGraphNode);
+      expect(addVertex(graph(), 2).numNodes()).toBe(2);
       expect(graphDegree).toBe(vertexDegree);
     });
   });

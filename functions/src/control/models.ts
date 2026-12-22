@@ -25,7 +25,7 @@ import type {
   StateSpace,
   StateSpaceRecord,
   TimeResponseOptions,
-  TimeResponseResult,
+  ControlTimeResponseResult,
 } from './types.js';
 import {
   cAbs,
@@ -39,7 +39,7 @@ import {
   ctrlPolyAdd,
   ctrlPolyMul,
   polyRootsReal,
-  polyScale,
+  ctrlPolyScale,
   ctrlPolySub,
   scaleMat,
   sortComplexPoints,
@@ -570,13 +570,13 @@ export class TransferFunctionModel {
     }
     if (this.isSiso) {
       return new TransferFunctionModel(
-        polyScale(this.num, k),
+        ctrlPolyScale(this.num, k),
         this.den.slice(),
         this.copyOptions()
       );
     }
     return new TransferFunctionModel(
-      this.numMatrix.map((row) => row.map((c) => polyScale(c, k))),
+      this.numMatrix.map((row) => row.map((c) => ctrlPolyScale(c, k))),
       this.denMatrix.map((row) => row.map((c) => c.slice())),
       this.copyOptions()
     );
@@ -627,7 +627,7 @@ export class TransferFunctionModel {
         throw new RangeError('parallel: scalar addition is only supported for SISO models');
       }
       return new TransferFunctionModel(
-        ctrlPolyAdd(this.num, polyScale(this.den, other)),
+        ctrlPolyAdd(this.num, ctrlPolyScale(this.den, other)),
         this.den.slice(),
         { dt: this.dt }
       );
@@ -661,7 +661,7 @@ export class TransferFunctionModel {
       const num = ctrlPolyMul(this.num, oTf.den);
       const den = ctrlPolySub(
         ctrlPolyMul(this.den, oTf.den),
-        polyScale(ctrlPolyMul(this.num, oTf.num), sign)
+        ctrlPolyScale(ctrlPolyMul(this.num, oTf.num), sign)
       );
       if (den.length === 1 && den[0] === 0) {
         throw new RangeError('feedback: algebraic loop is singular (zero closed-loop denominator)');
@@ -699,12 +699,12 @@ export class TransferFunctionModel {
   }
 
   /** Compute step response. */
-  step(opts: TimeResponseOptions = {}): TimeResponseResult {
+  step(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     return this.toSs().step(opts);
   }
 
   /** Compute impulse response. */
-  impulse(opts: TimeResponseOptions = {}): TimeResponseResult {
+  impulse(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     return this.toSs().impulse(opts);
   }
 
@@ -714,7 +714,7 @@ export class TransferFunctionModel {
     t?: ControlVectorInput,
     x0?: ControlVectorInput,
     opts?: LsimOptions
-  ): TimeResponseResult {
+  ): ControlTimeResponseResult {
     return this.toSs().lsim(u, t, x0, opts);
   }
 
@@ -1098,7 +1098,7 @@ export class StateSpaceModel implements StateSpace {
   }
 
   /** Compute step response. */
-  step(opts: TimeResponseOptions = {}): TimeResponseResult {
+  step(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     const n = opts.n ?? 100;
     const inputIdx = opts.input ?? 0;
     if (this.isDiscrete) {
@@ -1108,7 +1108,7 @@ export class StateSpaceModel implements StateSpace {
   }
 
   /** Compute impulse response. */
-  impulse(opts: TimeResponseOptions = {}): TimeResponseResult {
+  impulse(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     const n = opts.n ?? 100;
     const inputIdx = opts.input ?? 0;
     if (this.isDiscrete) {
@@ -1121,7 +1121,7 @@ export class StateSpaceModel implements StateSpace {
   initial(
     x0: ControlVectorInput,
     opts: Omit<TimeResponseOptions, 'x0' | 'input'> = {}
-  ): TimeResponseResult {
+  ): ControlTimeResponseResult {
     return initialRaw(this, this.dt, x0, opts.t, opts.n ?? 100);
   }
 
@@ -1131,7 +1131,7 @@ export class StateSpaceModel implements StateSpace {
     t?: ControlVectorInput,
     x0?: ControlVectorInput,
     opts?: LsimOptions
-  ): TimeResponseResult {
+  ): ControlTimeResponseResult {
     if (this.isDiscrete) {
       return dlsimRaw(this, this.dt, u, t, x0);
     }
@@ -1456,12 +1456,12 @@ export class ZerosPolesGainModel {
   }
 
   /** Compute step response. */
-  step(opts: TimeResponseOptions = {}): TimeResponseResult {
+  step(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     return this.toSs().step(opts);
   }
 
   /** Compute impulse response. */
-  impulse(opts: TimeResponseOptions = {}): TimeResponseResult {
+  impulse(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     return this.toSs().impulse(opts);
   }
 
@@ -1471,7 +1471,7 @@ export class ZerosPolesGainModel {
     t?: ControlVectorInput,
     x0?: ControlVectorInput,
     opts?: LsimOptions
-  ): TimeResponseResult {
+  ): ControlTimeResponseResult {
     return this.toSs().lsim(u, t, x0, opts);
   }
 

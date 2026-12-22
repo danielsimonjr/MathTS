@@ -415,10 +415,10 @@ export function traceMat(A: readonly (readonly number[])[]): number {
 // ---------------------------------------------------------------------------
 
 /** Solve `A x = b` for dense square `A` using partial-pivoted Gaussian elimination. */
-export function solveLinearSystem(
+export function ctrlSolveLinearSystem(
   A: readonly (readonly number[])[],
   b: readonly number[],
-  name = 'solveLinearSystem'
+  name = 'ctrlSolveLinearSystem'
 ): number[] {
   const n = A.length;
   if (n === 0) return [];
@@ -740,7 +740,7 @@ export function solveContinuousLyapunov(
         }
       }
 
-      const sol = solveLinearSystem(op, rhs, 'solveContinuousLyapunov');
+      const sol = ctrlSolveLinearSystem(op, rhs, 'solveContinuousLyapunov');
       for (let i = 0; i < r; i++) {
         for (let j = 0; j < c; j++) {
           Y[bk.start + i][bl.start + j] = sol[i * c + j];
@@ -784,7 +784,7 @@ export function ctrlPolySub(a: readonly number[], b: readonly number[]): number[
 }
 
 /** Scale a polynomial by a scalar. */
-export function polyScale(a: readonly number[], s: number): number[] {
+export function ctrlPolyScale(a: readonly number[], s: number): number[] {
   if (s === 0) return [0];
   return trimPoly(a.map((v) => v * s));
 }

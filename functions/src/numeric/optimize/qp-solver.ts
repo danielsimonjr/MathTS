@@ -19,7 +19,7 @@ import {
   vecDot as dot,
   optMatVec,
   vecNormInf as normInf,
-  solveLinear,
+  optSolveLinear,
 } from './validation.js';
 
 /** Input problem for {@link solveConvexQp}. */
@@ -91,7 +91,7 @@ function solveKkt(
     for (const reg of [0, 1e-12, 1e-9, 1e-6]) {
       const Hreg = H.map((row, i) => row.map((v, j) => v + (i === j ? reg : 0)));
       try {
-        return { x: solveLinear(Hreg, negC, 'solveKkt', 1e-14), lambda: [] };
+        return { x: optSolveLinear(Hreg, negC, 'solveKkt', 1e-14), lambda: [] };
       } catch {
         // try stronger regularization
       }
@@ -116,7 +116,7 @@ function solveKkt(
       rhs[iIndex(n, k)] = d[k];
     }
     try {
-      const sol = solveLinear(K, rhs, 'solveKkt', 1e-14);
+      const sol = optSolveLinear(K, rhs, 'solveKkt', 1e-14);
       if (sol.every(Number.isFinite)) {
         return { x: sol.slice(0, n), lambda: sol.slice(n) };
       }
@@ -194,7 +194,7 @@ function findFeasiblePoint(
       choleskySolve(AtA, AtR) ??
       (() => {
         try {
-          return solveLinear(AtA, AtR, 'findFeasiblePoint', 1e-14);
+          return optSolveLinear(AtA, AtR, 'findFeasiblePoint', 1e-14);
         } catch {
           return null;
         }

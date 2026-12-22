@@ -5,6 +5,8 @@ export type Data = unknown;
 export interface AxisSpec {
   label?: string;
   scale?: 'linear' | 'log';
+  /** Optional target display unit for this axis (e.g. `'m'`, `'km/h'`). */
+  unit?: string;
 }
 
 /** Options shared by all plot functions (each uses the subset it needs). */
@@ -12,6 +14,10 @@ export interface PlotOptions {
   title?: string;
   xLabel?: string;
   yLabel?: string;
+  /** Target display unit for the x-axis when plotting `Unit` or `QuantityArray` series. */
+  xUnit?: string;
+  /** Target display unit for the y-axis when plotting `Unit` or `QuantityArray` series. */
+  yUnit?: string;
   /** Heatmap: draw a viridis colorbar (default true when data present). */
   colorbar?: boolean;
   xTickLabels?: string[];

@@ -14,8 +14,8 @@ import { leastSquaresNonlinear } from './least-squares.js';
 import { OptimizeResult } from './results.js';
 import {
   SQRT_EPS,
-  assertCallable,
-  assertFiniteVector,
+  assertOptCallable,
+  assertOptFiniteVector,
   assertKnownOptions,
   vecDot as dot,
   optEyeMatrix,
@@ -23,7 +23,7 @@ import {
   norm2,
   vecNormInf as normInf,
   qrLeastSquares,
-  solveLinear,
+  optSolveLinear,
 } from './validation.js';
 
 /** Minimal Jacobian approximation interface shared by nonlinear system solvers. */
@@ -449,8 +449,8 @@ function nonlinSolveCore(
   jacobian: JacobianApproximation,
   opts: NonlinSolverOptions
 ): OptimizeResult {
-  assertCallable(methodName, F, 'F');
-  const start = assertFiniteVector(methodName, xin, 'xin');
+  assertOptCallable(methodName, F, 'F');
+  const start = assertOptFiniteVector(methodName, xin, 'xin');
   const fTol = opts.fTol ?? opts.tol ?? 6e-6;
   const maxIter = opts.maxIter ?? opts.iter ?? Math.max(200, 100 * start.length);
   const useLineSearch = (opts.lineSearch ?? 'armijo') !== 'none';
@@ -644,7 +644,7 @@ class AndersonJacobian implements JacobianApproximation {
 
     let gamma: number[];
     try {
-      gamma = solveLinear(G, rhs, 'anderson', 1e-14);
+      gamma = optSolveLinear(G, rhs, 'anderson', 1e-14);
     } catch {
       gamma = qrLeastSquares(G, rhs).x;
     }
@@ -1027,7 +1027,7 @@ function hybrNewtonCore(
     const rhs = fx.map((v) => -v);
     let delta: number[];
     try {
-      delta = solveLinear(J, rhs, 'root', 1e-14);
+      delta = optSolveLinear(J, rhs, 'root', 1e-14);
     } catch {
       // Fallback to minimum-norm QR step when Jacobian is near-singular.
       delta = qrLeastSquares(J, rhs).x;
@@ -1117,13 +1117,13 @@ export function rootResult(
   x0: number | readonly number[],
   opts: RootSystemOptions = {}
 ): OptimizeResult {
-  assertCallable('rootResult', F, 'F');
+  assertOptCallable('rootResult', F, 'F');
   assertKnownOptions('rootResult', opts, ROOT_RESULT_ALLOWED);
 
   const isScalar = typeof x0 === 'number';
   const start = isScalar
-    ? [assertFiniteVector('rootResult', [x0], 'x0')[0]]
-    : assertFiniteVector('rootResult', x0, 'x0');
+    ? [assertOptFiniteVector('rootResult', [x0], 'x0')[0]]
+    : assertOptFiniteVector('rootResult', x0, 'x0');
   const n = start.length;
   const evalVec = (pt: number[]): number[] => {
     const out = isScalar

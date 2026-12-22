@@ -62,6 +62,7 @@ interface Acceleration {
 
   erfc?: (x: Float64Array) => Float64Array | null;
   polyFit?: (xs: Float64Array, ys: Float64Array, degree: number) => Float64Array;
+  polyFitWithOptions?: (...args: never[]) => unknown;
   polyFitThreshold: number;
 }
 

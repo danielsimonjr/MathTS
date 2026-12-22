@@ -10,9 +10,9 @@
 
 import { createRng } from '../../probability/rng/seeded.js';
 import {
-  assertCallable,
+  assertOptCallable,
   assertKnownOptions,
-  choleskyFactor,
+  optCholeskyFactor,
   normalizeBounds,
   solveLower,
   solveUpperFromLowerT,
@@ -180,11 +180,11 @@ function fitGpSurrogate(
       (_, j) => kernel(X[i], X[j]) + (i === j ? Math.max(noise, 1e-8 * yVar) : 0)
     )
   );
-  let L = choleskyFactor(K);
+  let L = optCholeskyFactor(K);
   let jitter = Math.max(noise, 1e-6 * yVar);
   while (!L && jitter < 1e4) {
     for (let i = 0; i < m; i++) K[i][i] += jitter;
-    L = choleskyFactor(K);
+    L = optCholeskyFactor(K);
     jitter *= 10;
   }
 
@@ -224,7 +224,7 @@ export function bayesianMinimization(
   boundsInput: BoxBoundsInput,
   opts: BayesianOptOptions = {}
 ): BayesianMinimizationObject {
-  assertCallable('bayesianMinimization', f, 'f');
+  assertOptCallable('bayesianMinimization', f, 'f');
   assertKnownOptions('bayesianMinimization', opts, BAYESIAN_ALLOWED);
 
   const dim = Array.isArray(boundsInput)
@@ -351,7 +351,7 @@ export function bayesianMaximization(
   boundsInput: BoxBoundsInput,
   opts: BayesianOptOptions = {}
 ): BayesianMaximizationObject {
-  assertCallable('bayesianMaximization', f, 'f');
+  assertOptCallable('bayesianMaximization', f, 'f');
   const minRes = bayesianMinimization((x) => -f(x), boundsInput, opts);
   const negPred = minRes.predictor;
   return new BayesianMaximizationObject({

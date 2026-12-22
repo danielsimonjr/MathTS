@@ -42,6 +42,7 @@ import {
   expToTrig,
 } from './algebra/trig-identities.js';
 import { frac } from './algebra/frac.js';
+import { rewrite, type RewriteTarget } from './algebra/rewrite.js';
 import {
   tangentLine,
   reduce,
@@ -57,6 +58,7 @@ import {
 } from './algebra/utilities.js';
 export type { CombineTarget, CombineOptions } from './algebra/symbolic-simplify.js';
 
+export type { RewriteTarget };
 export {
   variables,
   expand,
@@ -84,6 +86,7 @@ export {
   trigToExp,
   expToTrig,
   frac,
+  rewrite,
   tangentLine,
   reduce,
   combine,
@@ -96,6 +99,12 @@ export {
   symbolicPartialDerivative,
   functionExpand,
 };
+export type {
+  PolyValOptions,
+  PolyDerOptions,
+  PolyDerBinaryOptions,
+  PolyDerQuotientResult,
+} from './algebra/operations.js';
 
 // =============================================================================
 // Combined Export
@@ -133,6 +142,7 @@ export const typedAlgebra = {
   trigToExp,
   expToTrig,
   frac,
+  rewrite,
 
   // Other
   tangentLine,

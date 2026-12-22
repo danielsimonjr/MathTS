@@ -22,6 +22,7 @@ export * from './image/index.js';
 export * from './ml/index.js';
 export * from './numbertheory/index.js';
 export * from './numeric/index.js';
+export * from './pde/index.js';
 export * from './scalar/index.js';
 export * from './signal/index.js';
 export * from './special/index.js';

@@ -1,0 +1,1304 @@
+{
+  "meta": {
+    "issue": 1663,
+    "sympy": "1.14.0",
+    "scipy": "1.18.1",
+    "oeis": ["A000001", "A000688", "A000108", "A001003", "A010060", "A003849"]
+  },
+  "bellPartial": [
+    {
+      "n": 0,
+      "k": 0,
+      "value": "1"
+    },
+    {
+      "n": 1,
+      "k": 0,
+      "value": "0"
+    },
+    {
+      "n": 1,
+      "k": 1,
+      "value": "2"
+    },
+    {
+      "n": 2,
+      "k": 0,
+      "value": "0"
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "value": "3"
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "value": "4"
+    },
+    {
+      "n": 3,
+      "k": 0,
+      "value": "0"
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "value": "5"
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "value": "18"
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "value": "8"
+    },
+    {
+      "n": 4,
+      "k": 0,
+      "value": "0"
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "value": "7"
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "value": "67"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "value": "72"
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "value": "16"
+    },
+    {
+      "n": 5,
+      "k": 0,
+      "value": "0"
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "value": "11"
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "value": "220"
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "value": "470"
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "value": "240"
+    },
+    {
+      "n": 5,
+      "k": 5,
+      "value": "32"
+    },
+    {
+      "n": 6,
+      "k": 0,
+      "value": "0"
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "value": "13"
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "value": "697"
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "value": "2625"
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "value": "2420"
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "value": "720"
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "value": "64"
+    }
+  ],
+  "bellComplete": [
+    {
+      "n": 0,
+      "value": "1"
+    },
+    {
+      "n": 1,
+      "value": "2"
+    },
+    {
+      "n": 2,
+      "value": "7"
+    },
+    {
+      "n": 3,
+      "value": "31"
+    },
+    {
+      "n": 4,
+      "value": "162"
+    },
+    {
+      "n": 5,
+      "value": "973"
+    },
+    {
+      "n": 6,
+      "value": "6539"
+    }
+  ],
+  "permutations": [
+    {
+      "array": [0, 1, 2, 3],
+      "cycles": [],
+      "inverse": [0, 1, 2, 3],
+      "signature": 1
+    },
+    {
+      "array": [1, 2, 0, 3],
+      "cycles": [[0, 1, 2]],
+      "inverse": [2, 0, 1, 3],
+      "signature": 1
+    },
+    {
+      "array": [2, 0, 3, 1],
+      "cycles": [[0, 2, 3, 1]],
+      "inverse": [1, 3, 0, 2],
+      "signature": -1
+    },
+    {
+      "array": [3, 2, 1, 0],
+      "cycles": [
+        [0, 3],
+        [1, 2]
+      ],
+      "inverse": [3, 2, 1, 0],
+      "signature": 1
+    },
+    {
+      "array": [4, 2, 0, 5, 1, 3],
+      "cycles": [
+        [0, 4, 1, 2],
+        [3, 5]
+      ],
+      "inverse": [2, 4, 1, 5, 0, 3],
+      "signature": 1
+    }
+  ],
+  "groups": {
+    "C6": {
+      "degree": 6,
+      "generators": [[[0, 1, 2, 3, 4, 5]]],
+      "order": "6",
+      "orbits": [[0, 1, 2, 3, 4, 5]],
+      "stabilizer0Order": "1",
+      "centralizerGen0Order": "6"
+    },
+    "D3": {
+      "degree": 3,
+      "generators": [[[0, 1, 2]], [[0, 2]]],
+      "order": "6",
+      "orbits": [[0, 1, 2]],
+      "stabilizer0Order": "2",
+      "centralizerGen0Order": "3"
+    },
+    "D4": {
+      "degree": 4,
+      "generators": [
+        [[0, 1, 2, 3]],
+        [
+          [0, 3],
+          [1, 2]
+        ]
+      ],
+      "order": "8",
+      "orbits": [[0, 1, 2, 3]],
+      "stabilizer0Order": "2",
+      "centralizerGen0Order": "4"
+    },
+    "D6": {
+      "degree": 6,
+      "generators": [
+        [[0, 1, 2, 3, 4, 5]],
+        [
+          [0, 5],
+          [1, 4],
+          [2, 3]
+        ]
+      ],
+      "order": "12",
+      "orbits": [[0, 1, 2, 3, 4, 5]],
+      "stabilizer0Order": "2",
+      "centralizerGen0Order": "6"
+    },
+    "A4": {
+      "degree": 4,
+      "generators": [[[0, 1, 2]], [[1, 2, 3]]],
+      "order": "12",
+      "orbits": [[0, 1, 2, 3]],
+      "stabilizer0Order": "3",
+      "centralizerGen0Order": "3"
+    },
+    "A5": {
+      "degree": 5,
+      "generators": [[[0, 1, 2]], [[0, 1, 2, 3, 4]]],
+      "order": "60",
+      "orbits": [[0, 1, 2, 3, 4]],
+      "stabilizer0Order": "12",
+      "centralizerGen0Order": "3"
+    },
+    "A6": {
+      "degree": 6,
+      "generators": [[[0, 1, 2]], [[1, 2, 3, 4, 5]]],
+      "order": "360",
+      "orbits": [[0, 1, 2, 3, 4, 5]],
+      "stabilizer0Order": "60"
+    },
+    "S4": {
+      "degree": 4,
+      "generators": [[[0, 1, 2, 3]], [[0, 1]]],
+      "order": "24",
+      "orbits": [[0, 1, 2, 3]],
+      "stabilizer0Order": "6",
+      "centralizerGen0Order": "4"
+    },
+    "S5": {
+      "degree": 5,
+      "generators": [[[0, 1, 2, 3, 4]], [[0, 1]]],
+      "order": "120",
+      "orbits": [[0, 1, 2, 3, 4]],
+      "stabilizer0Order": "24",
+      "centralizerGen0Order": "5"
+    },
+    "Ab_2_2": {
+      "degree": 4,
+      "generators": [[[0, 1]], [[2, 3]]],
+      "order": "4",
+      "orbits": [
+        [0, 1],
+        [2, 3]
+      ],
+      "stabilizer0Order": "2",
+      "centralizerGen0Order": "4"
+    },
+    "Ab_2_4": {
+      "degree": 6,
+      "generators": [[[0, 1]], [[2, 3, 4, 5]]],
+      "order": "8",
+      "orbits": [
+        [0, 1],
+        [2, 3, 4, 5]
+      ],
+      "stabilizer0Order": "4",
+      "centralizerGen0Order": "8"
+    },
+    "Ab_3_3_2": {
+      "degree": 8,
+      "generators": [[[0, 1, 2]], [[3, 4, 5]], [[6, 7]]],
+      "order": "18",
+      "orbits": [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7]
+      ],
+      "stabilizer0Order": "6",
+      "centralizerGen0Order": "18"
+    },
+    "F20": {
+      "degree": 5,
+      "generators": [[[0, 1, 2, 3, 4]], [[1, 2, 4, 3]]],
+      "order": "20",
+      "orbits": [[0, 1, 2, 3, 4]],
+      "stabilizer0Order": "4",
+      "centralizerGen0Order": "5"
+    },
+    "B4_signed": {
+      "degree": 8,
+      "generators": [
+        [
+          [0, 1],
+          [2, 3]
+        ],
+        [
+          [0, 2, 4, 6],
+          [1, 3, 5, 7]
+        ],
+        [
+          [0, 2],
+          [1, 3]
+        ]
+      ],
+      "order": "192",
+      "orbits": [[0, 1, 2, 3, 4, 5, 6, 7]],
+      "stabilizer0Order": "24"
+    },
+    "RubikSub": {
+      "degree": 10,
+      "generators": [
+        [
+          [0, 1, 2, 3],
+          [4, 5, 6, 7]
+        ],
+        [
+          [1, 5, 9, 6],
+          [2, 4, 8, 7]
+        ]
+      ],
+      "order": "1814400",
+      "orbits": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
+      "stabilizer0Order": "181440"
+    }
+  },
+  "boolean": [
+    {
+      "expr": "a && b",
+      "vars": ["a", "b"],
+      "truthTableAscending": [false, false, false, true],
+      "truthTableWolfram": [true, false, false, false],
+      "ruleIndex": "8",
+      "minterms": [3],
+      "maxterms": [0, 1, 2],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "a || b",
+      "vars": ["a", "b"],
+      "truthTableAscending": [false, true, true, true],
+      "truthTableWolfram": [true, true, true, false],
+      "ruleIndex": "14",
+      "minterms": [1, 2, 3],
+      "maxterms": [0],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "a -> b",
+      "vars": ["a", "b"],
+      "truthTableAscending": [true, true, false, true],
+      "truthTableWolfram": [true, false, true, true],
+      "ruleIndex": "11",
+      "minterms": [0, 1, 3],
+      "maxterms": [2],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "a <-> b",
+      "vars": ["a", "b"],
+      "truthTableAscending": [true, false, false, true],
+      "truthTableWolfram": [true, false, false, true],
+      "ruleIndex": "9",
+      "minterms": [0, 3],
+      "maxterms": [1, 2],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "Nand(a, b)",
+      "vars": ["a", "b"],
+      "truthTableAscending": [true, true, true, false],
+      "truthTableWolfram": [false, true, true, true],
+      "ruleIndex": "7",
+      "minterms": [0, 1, 2],
+      "maxterms": [3],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "Nor(a, b)",
+      "vars": ["a", "b"],
+      "truthTableAscending": [true, false, false, false],
+      "truthTableWolfram": [false, false, false, true],
+      "ruleIndex": "1",
+      "minterms": [0],
+      "maxterms": [1, 2, 3],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "(a && b) || (!a && c) || (b && c)",
+      "vars": ["a", "b", "c"],
+      "truthTableAscending": [false, true, false, true, false, false, true, true],
+      "truthTableWolfram": [true, true, false, false, true, false, true, false],
+      "ruleIndex": "202",
+      "minterms": [1, 3, 6, 7],
+      "maxterms": [0, 2, 4, 5],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "a ^ b ^ c",
+      "vars": ["a", "b", "c"],
+      "truthTableAscending": [false, true, true, false, true, false, false, true],
+      "truthTableWolfram": [true, false, false, true, false, true, true, false],
+      "ruleIndex": "150",
+      "minterms": [1, 2, 4, 7],
+      "maxterms": [0, 3, 5, 6],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "(a -> b) && (b -> c) -> (a -> c)",
+      "vars": ["a", "b", "c"],
+      "truthTableAscending": [true, true, true, true, true, true, true, true],
+      "truthTableWolfram": [true, true, true, true, true, true, true, true],
+      "ruleIndex": "255",
+      "minterms": [0, 1, 2, 3, 4, 5, 6, 7],
+      "maxterms": [],
+      "satisfiable": true,
+      "tautology": true
+    },
+    {
+      "expr": "a && !a",
+      "vars": ["a"],
+      "truthTableAscending": [false, false],
+      "truthTableWolfram": [false, false],
+      "ruleIndex": "0",
+      "minterms": [],
+      "maxterms": [0, 1],
+      "satisfiable": false,
+      "tautology": false
+    },
+    {
+      "expr": "(a && !b && c) || (a && b && c) || (!a && b && c) || (!a && !b && !c)",
+      "vars": ["a", "b", "c"],
+      "truthTableAscending": [true, false, false, true, false, true, false, true],
+      "truthTableWolfram": [true, false, true, false, true, false, false, true],
+      "ruleIndex": "169",
+      "minterms": [0, 3, 5, 7],
+      "maxterms": [1, 2, 4, 6],
+      "satisfiable": true,
+      "tautology": false
+    },
+    {
+      "expr": "(a && b) || (c && d)",
+      "vars": ["a", "b", "c", "d"],
+      "truthTableAscending": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "truthTableWolfram": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "ruleIndex": "63624",
+      "minterms": [3, 7, 11, 12, 13, 14, 15],
+      "maxterms": [0, 1, 2, 4, 5, 6, 8, 9, 10],
+      "satisfiable": true,
+      "tautology": false
+    }
+  ],
+  "abelianGroupCounts": [
+    {
+      "n": 1,
+      "count": "1"
+    },
+    {
+      "n": 2,
+      "count": "1"
+    },
+    {
+      "n": 3,
+      "count": "1"
+    },
+    {
+      "n": 4,
+      "count": "2"
+    },
+    {
+      "n": 5,
+      "count": "1"
+    },
+    {
+      "n": 6,
+      "count": "1"
+    },
+    {
+      "n": 7,
+      "count": "1"
+    },
+    {
+      "n": 8,
+      "count": "3"
+    },
+    {
+      "n": 9,
+      "count": "2"
+    },
+    {
+      "n": 10,
+      "count": "1"
+    },
+    {
+      "n": 11,
+      "count": "1"
+    },
+    {
+      "n": 12,
+      "count": "2"
+    },
+    {
+      "n": 13,
+      "count": "1"
+    },
+    {
+      "n": 14,
+      "count": "1"
+    },
+    {
+      "n": 15,
+      "count": "1"
+    },
+    {
+      "n": 16,
+      "count": "5"
+    },
+    {
+      "n": 17,
+      "count": "1"
+    },
+    {
+      "n": 18,
+      "count": "2"
+    },
+    {
+      "n": 19,
+      "count": "1"
+    },
+    {
+      "n": 20,
+      "count": "2"
+    },
+    {
+      "n": 21,
+      "count": "1"
+    },
+    {
+      "n": 22,
+      "count": "1"
+    },
+    {
+      "n": 23,
+      "count": "1"
+    },
+    {
+      "n": 24,
+      "count": "3"
+    },
+    {
+      "n": 25,
+      "count": "2"
+    },
+    {
+      "n": 26,
+      "count": "1"
+    },
+    {
+      "n": 27,
+      "count": "3"
+    },
+    {
+      "n": 28,
+      "count": "2"
+    },
+    {
+      "n": 29,
+      "count": "1"
+    },
+    {
+      "n": 30,
+      "count": "1"
+    },
+    {
+      "n": 31,
+      "count": "1"
+    },
+    {
+      "n": 32,
+      "count": "7"
+    },
+    {
+      "n": 33,
+      "count": "1"
+    },
+    {
+      "n": 34,
+      "count": "1"
+    },
+    {
+      "n": 35,
+      "count": "1"
+    },
+    {
+      "n": 36,
+      "count": "4"
+    },
+    {
+      "n": 37,
+      "count": "1"
+    },
+    {
+      "n": 38,
+      "count": "1"
+    },
+    {
+      "n": 39,
+      "count": "1"
+    },
+    {
+      "n": 40,
+      "count": "3"
+    },
+    {
+      "n": 41,
+      "count": "1"
+    },
+    {
+      "n": 42,
+      "count": "1"
+    },
+    {
+      "n": 43,
+      "count": "1"
+    },
+    {
+      "n": 44,
+      "count": "2"
+    },
+    {
+      "n": 45,
+      "count": "2"
+    },
+    {
+      "n": 46,
+      "count": "1"
+    },
+    {
+      "n": 47,
+      "count": "1"
+    },
+    {
+      "n": 48,
+      "count": "5"
+    },
+    {
+      "n": 49,
+      "count": "2"
+    },
+    {
+      "n": 50,
+      "count": "2"
+    },
+    {
+      "n": 51,
+      "count": "1"
+    },
+    {
+      "n": 52,
+      "count": "2"
+    },
+    {
+      "n": 53,
+      "count": "1"
+    },
+    {
+      "n": 54,
+      "count": "3"
+    },
+    {
+      "n": 55,
+      "count": "1"
+    },
+    {
+      "n": 56,
+      "count": "3"
+    },
+    {
+      "n": 57,
+      "count": "1"
+    },
+    {
+      "n": 58,
+      "count": "1"
+    },
+    {
+      "n": 59,
+      "count": "1"
+    },
+    {
+      "n": 60,
+      "count": "2"
+    },
+    {
+      "n": 61,
+      "count": "1"
+    },
+    {
+      "n": 62,
+      "count": "1"
+    },
+    {
+      "n": 63,
+      "count": "2"
+    },
+    {
+      "n": 64,
+      "count": "11"
+    },
+    {
+      "n": 72,
+      "count": "6"
+    },
+    {
+      "n": 96,
+      "count": "7"
+    },
+    {
+      "n": 128,
+      "count": "15"
+    },
+    {
+      "n": 256,
+      "count": "22"
+    },
+    {
+      "n": 360,
+      "count": "6"
+    },
+    {
+      "n": 1024,
+      "count": "42"
+    },
+    {
+      "n": 3600,
+      "count": "20"
+    }
+  ],
+  "polyaNecklaces": [
+    {
+      "n": 1,
+      "k": 2,
+      "cyclic": "2",
+      "dihedral": "3"
+    },
+    {
+      "n": 1,
+      "k": 3,
+      "cyclic": "3",
+      "dihedral": "6"
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "cyclic": "3",
+      "dihedral": "7"
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "cyclic": "6",
+      "dihedral": "27"
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "cyclic": "4",
+      "dihedral": "4"
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "cyclic": "11",
+      "dihedral": "10"
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "cyclic": "6",
+      "dihedral": "6"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "cyclic": "24",
+      "dihedral": "21"
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "cyclic": "8",
+      "dihedral": "8"
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "cyclic": "51",
+      "dihedral": "39"
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "cyclic": "14",
+      "dihedral": "13"
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "cyclic": "130",
+      "dihedral": "92"
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "cyclic": "20",
+      "dihedral": "18"
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "cyclic": "315",
+      "dihedral": "198"
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "cyclic": "36",
+      "dihedral": "30"
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "cyclic": "834",
+      "dihedral": "498"
+    }
+  ],
+  "clustering": {
+    "points": [
+      [0.0, 0.0],
+      [0.4, 0.3],
+      [3.0, 4.0],
+      [3.2, 4.5],
+      [10.0, 0.0],
+      [10.5, 1.2]
+    ],
+    "methods": {
+      "single": [
+        {
+          "clusterA": 0,
+          "clusterB": 1,
+          "distance": 0.5,
+          "size": 2
+        },
+        {
+          "clusterA": 2,
+          "clusterB": 3,
+          "distance": 0.5385164807134505,
+          "size": 2
+        },
+        {
+          "clusterA": 4,
+          "clusterB": 5,
+          "distance": 1.3,
+          "size": 2
+        },
+        {
+          "clusterA": 6,
+          "clusterB": 7,
+          "distance": 4.522167621838006,
+          "size": 4
+        },
+        {
+          "clusterA": 8,
+          "clusterB": 9,
+          "distance": 8.005623023850173,
+          "size": 6
+        }
+      ],
+      "complete": [
+        {
+          "clusterA": 0,
+          "clusterB": 1,
+          "distance": 0.5,
+          "size": 2
+        },
+        {
+          "clusterA": 2,
+          "clusterB": 3,
+          "distance": 0.5385164807134505,
+          "size": 2
+        },
+        {
+          "clusterA": 4,
+          "clusterB": 5,
+          "distance": 1.3,
+          "size": 2
+        },
+        {
+          "clusterA": 6,
+          "clusterB": 7,
+          "distance": 5.52177507691141,
+          "size": 4
+        },
+        {
+          "clusterA": 8,
+          "clusterB": 9,
+          "distance": 10.568348972285122,
+          "size": 6
+        }
+      ],
+      "average": [
+        {
+          "clusterA": 0,
+          "clusterB": 1,
+          "distance": 0.5,
+          "size": 2
+        },
+        {
+          "clusterA": 2,
+          "clusterB": 3,
+          "distance": 0.5385164807134505,
+          "size": 2
+        },
+        {
+          "clusterA": 4,
+          "clusterB": 5,
+          "distance": 1.3,
+          "size": 2
+        },
+        {
+          "clusterA": 6,
+          "clusterB": 7,
+          "distance": 5.02292862109975,
+          "size": 4
+        },
+        {
+          "clusterA": 8,
+          "clusterB": 9,
+          "distance": 9.068289747267023,
+          "size": 6
+        }
+      ],
+      "ward": [
+        {
+          "clusterA": 0,
+          "clusterB": 1,
+          "distance": 0.5,
+          "size": 2
+        },
+        {
+          "clusterA": 2,
+          "clusterB": 3,
+          "distance": 0.5385164807134505,
+          "size": 2
+        },
+        {
+          "clusterA": 4,
+          "clusterB": 5,
+          "distance": 1.3,
+          "size": 2
+        },
+        {
+          "clusterA": 6,
+          "clusterB": 7,
+          "distance": 7.102112361825881,
+          "size": 4
+        },
+        {
+          "clusterA": 8,
+          "clusterB": 9,
+          "distance": 14.284723775184919,
+          "size": 6
+        }
+      ],
+      "centroid": [
+        {
+          "clusterA": 0,
+          "clusterB": 1,
+          "distance": 0.5,
+          "size": 2
+        },
+        {
+          "clusterA": 2,
+          "clusterB": 3,
+          "distance": 0.5385164807134505,
+          "size": 2
+        },
+        {
+          "clusterA": 4,
+          "clusterB": 5,
+          "distance": 1.3,
+          "size": 2
+        },
+        {
+          "clusterA": 6,
+          "clusterB": 7,
+          "distance": 5.021951811795888,
+          "size": 4
+        },
+        {
+          "clusterA": 8,
+          "clusterB": 9,
+          "distance": 8.747571091451613,
+          "size": 6
+        }
+      ]
+    }
+  },
+  "tsp": {
+    "points": [
+      [0.0, 0.0],
+      [2.0, 0.5],
+      [4.0, 0.0],
+      [4.5, 3.0],
+      [2.5, 4.0],
+      [0.5, 3.5],
+      [1.5, 1.8]
+    ],
+    "optimalLength": 15.77749087617899
+  },
+  "hamming": [
+    {
+      "u": [1, 0, 1, 1, 0],
+      "v": [1, 1, 1, 0, 0],
+      "distance": 2,
+      "dissimilarity": 0.4
+    },
+    {
+      "u": [0, 0, 0, 0],
+      "v": [0, 0, 0, 0],
+      "distance": 0,
+      "dissimilarity": 0.0
+    },
+    {
+      "u": [1, 2, 3, 4],
+      "v": [4, 3, 2, 1],
+      "distance": 4,
+      "dissimilarity": 1.0
+    }
+  ],
+  "sporadic": {
+    "babyMonsterGroupB": {
+      "order": "4154781481226426191177580544000000",
+      "factorization": [
+        ["2", 41],
+        ["3", 13],
+        ["5", 6],
+        ["7", 2],
+        ["11", 1],
+        ["13", 1],
+        ["17", 1],
+        ["19", 1],
+        ["23", 1],
+        ["31", 1],
+        ["47", 1]
+      ]
+    },
+    "conwayGroupCo1": {
+      "order": "4157776806543360000",
+      "factorization": [
+        ["2", 21],
+        ["3", 9],
+        ["5", 4],
+        ["7", 2],
+        ["11", 1],
+        ["13", 1],
+        ["23", 1]
+      ]
+    },
+    "conwayGroupCo2": {
+      "order": "42305421312000",
+      "factorization": [
+        ["2", 18],
+        ["3", 6],
+        ["5", 3],
+        ["7", 1],
+        ["11", 1],
+        ["23", 1]
+      ]
+    },
+    "conwayGroupCo3": {
+      "order": "495766656000",
+      "factorization": [
+        ["2", 10],
+        ["3", 7],
+        ["5", 3],
+        ["7", 1],
+        ["11", 1],
+        ["23", 1]
+      ]
+    },
+    "fischerGroupFi22": {
+      "order": "64561751654400",
+      "factorization": [
+        ["2", 17],
+        ["3", 9],
+        ["5", 2],
+        ["7", 1],
+        ["11", 1],
+        ["13", 1]
+      ]
+    },
+    "fischerGroupFi23": {
+      "order": "4089470473293004800",
+      "factorization": [
+        ["2", 18],
+        ["3", 13],
+        ["5", 2],
+        ["7", 1],
+        ["11", 1],
+        ["13", 1],
+        ["17", 1],
+        ["23", 1]
+      ]
+    },
+    "fischerGroupFi24Prime": {
+      "order": "1255205709190661721292800",
+      "factorization": [
+        ["2", 21],
+        ["3", 16],
+        ["5", 2],
+        ["7", 3],
+        ["11", 1],
+        ["13", 1],
+        ["17", 1],
+        ["23", 1],
+        ["29", 1]
+      ]
+    },
+    "haradaNortonGroupHN": {
+      "order": "273030912000000",
+      "factorization": [
+        ["2", 14],
+        ["3", 6],
+        ["5", 6],
+        ["7", 1],
+        ["11", 1],
+        ["19", 1]
+      ]
+    },
+    "heldGroupHe": {
+      "order": "4030387200",
+      "factorization": [
+        ["2", 10],
+        ["3", 3],
+        ["5", 2],
+        ["7", 3],
+        ["17", 1]
+      ]
+    },
+    "higmanSimsGroupHS": {
+      "order": "44352000",
+      "factorization": [
+        ["2", 9],
+        ["3", 2],
+        ["5", 3],
+        ["7", 1],
+        ["11", 1]
+      ]
+    },
+    "jankoGroupJ1": {
+      "order": "175560",
+      "factorization": [
+        ["2", 3],
+        ["3", 1],
+        ["5", 1],
+        ["7", 1],
+        ["11", 1],
+        ["19", 1]
+      ]
+    },
+    "jankoGroupJ2": {
+      "order": "604800",
+      "factorization": [
+        ["2", 7],
+        ["3", 3],
+        ["5", 2],
+        ["7", 1]
+      ]
+    },
+    "jankoGroupJ3": {
+      "order": "50232960",
+      "factorization": [
+        ["2", 7],
+        ["3", 5],
+        ["5", 1],
+        ["17", 1],
+        ["19", 1]
+      ]
+    },
+    "jankoGroupJ4": {
+      "order": "86775571046077562880",
+      "factorization": [
+        ["2", 21],
+        ["3", 3],
+        ["5", 1],
+        ["7", 1],
+        ["11", 3],
+        ["23", 1],
+        ["29", 1],
+        ["31", 1],
+        ["37", 1],
+        ["43", 1]
+      ]
+    }
+  }
+}

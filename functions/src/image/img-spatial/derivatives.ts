@@ -11,7 +11,7 @@ import {
   type Image2D,
   type NDImage,
   assert2DImage,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   flatTo2D,
   flattenND,
   unflattenND,
@@ -175,7 +175,7 @@ function hessian2D(
  */
 export function maxhessiannorm(image: Image2D, options: MaxHessianNormOptions = {}): number {
   const { rows, cols, data } = assert2DImage('maxhessiannorm', image);
-  const sigma = assertPositiveNumber('maxhessiannorm', 'sigma', options.sigma ?? 1);
+  const sigma = assertImgPositiveNumber('maxhessiannorm', 'sigma', options.sigma ?? 1);
   const { dyy, dxy, dxx } = hessian2D(data, rows, cols, sigma);
   let maxNorm = 0;
   for (let i = 0; i < data.length; i++) {
@@ -215,16 +215,16 @@ export function fibermetric(
 
   let widths: number[];
   if (typeof thickness === 'number') {
-    widths = [assertPositiveNumber('fibermetric', 'thickness', thickness)];
+    widths = [assertImgPositiveNumber('fibermetric', 'thickness', thickness)];
   } else if (Array.isArray(thickness) && thickness.length > 0) {
-    widths = thickness.map((t, i) => assertPositiveNumber('fibermetric', `thickness[${i}]`, t));
+    widths = thickness.map((t, i) => assertImgPositiveNumber('fibermetric', `thickness[${i}]`, t));
   } else {
     throw new TypeError('fibermetric: thickness must be a positive number or non-empty array');
   }
 
   const sensitivity =
     options.structureSensitivity !== undefined
-      ? assertPositiveNumber('fibermetric', 'structureSensitivity', options.structureSensitivity)
+      ? assertImgPositiveNumber('fibermetric', 'structureSensitivity', options.structureSensitivity)
       : Math.max(1e-12, 0.01 * maxhessiannorm(image));
 
   const beta = 0.5;

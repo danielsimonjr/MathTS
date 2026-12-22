@@ -121,7 +121,10 @@ export function arrayShapeSize(shape: readonly number[]): number {
  *
  * @throws RangeError if shapes are not broadcast-compatible or exceed allocation limits.
  */
-export function broadcastShapes(fn: string, shapes: readonly (readonly number[])[]): number[] {
+export function broadcastArrayOpsShapes(
+  fn: string,
+  shapes: readonly (readonly number[])[]
+): number[] {
   let maxRank = 0;
   for (let i = 0; i < shapes.length; i++) {
     if (shapes[i].length > maxRank) maxRank = shapes[i].length;
@@ -304,7 +307,7 @@ export function broadcastMap<T>(
   operands: readonly FlatNdArray<unknown>[],
   kernel: (indices: readonly number[]) => T
 ): NestedValues<T> {
-  const targetShape = broadcastShapes(
+  const targetShape = broadcastArrayOpsShapes(
     fn,
     operands.map((op) => op.shape)
   );

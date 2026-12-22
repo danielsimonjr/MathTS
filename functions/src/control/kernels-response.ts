@@ -13,7 +13,7 @@ import type {
   ControlVectorInput,
   FreqRespResult,
   NormalizedStateSpace,
-  TimeResponseResult,
+  ControlTimeResponseResult,
 } from './types.js';
 import {
   cAbs,
@@ -376,7 +376,7 @@ export function lsimContinuousRaw(
   tInput: ControlVectorInput,
   x0Input?: ControlVectorInput,
   interp = true
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const t = toFiniteVector(tInput, 'lsim');
   const N = t.length;
   for (let k = 1; k < N; k++) {
@@ -476,7 +476,7 @@ export function dlsimRaw(
   uInput: ControlVectorInput | readonly (readonly number[])[],
   tInput?: ControlVectorInput,
   x0Input?: ControlVectorInput
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const n = sys.A.length;
   const p = sys.D.length;
   const m = p > 0 ? sys.D[0].length : 0;
@@ -522,7 +522,7 @@ export function stepContinuousRaw(
   n = 100,
   x0Input?: ControlVectorInput,
   inputIndex = 0
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const m = sys.D.length > 0 ? sys.D[0].length : 0;
   if (!Number.isInteger(inputIndex) || inputIndex < 0 || inputIndex >= m) {
     throw new RangeError(`step: input index ${inputIndex} out of range [0, ${m - 1}]`);
@@ -545,7 +545,7 @@ export function dstepRaw(
   n = 100,
   x0Input?: ControlVectorInput,
   inputIndex = 0
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const m = sys.D.length > 0 ? sys.D[0].length : 0;
   if (!Number.isInteger(inputIndex) || inputIndex < 0 || inputIndex >= m) {
     throw new RangeError(`dstep: input index ${inputIndex} out of range [0, ${m - 1}]`);
@@ -567,7 +567,7 @@ export function impulseContinuousRaw(
   n = 100,
   x0Input?: ControlVectorInput,
   inputIndex = 0
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const states = sys.A.length;
   const m = sys.D.length > 0 ? sys.D[0].length : 0;
   if (!Number.isInteger(inputIndex) || inputIndex < 0 || inputIndex >= m) {
@@ -589,7 +589,7 @@ export function dimpulseRaw(
   n = 100,
   x0Input?: ControlVectorInput,
   inputIndex = 0
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const m = sys.D.length > 0 ? sys.D[0].length : 0;
   if (!Number.isInteger(inputIndex) || inputIndex < 0 || inputIndex >= m) {
     throw new RangeError(`dimpulse: input index ${inputIndex} out of range [0, ${m - 1}]`);
@@ -610,7 +610,7 @@ export function initialRaw(
   x0Input: ControlVectorInput,
   tInput?: ControlVectorInput,
   n = 100
-): TimeResponseResult {
+): ControlTimeResponseResult {
   const states = sys.A.length;
   const m = sys.D.length > 0 ? sys.D[0].length : 0;
   const x0 = normalizeX0(x0Input, states, 'initial');

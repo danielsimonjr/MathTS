@@ -14,7 +14,12 @@ describe('hypergeometric functions', () => {
   it('pFq([1,2],[3],0.5) equals hyp2f1(1,2,3,0.5)', () => {
     expect(pFq([1, 2], [3], 0.5)).toBeCloseTo(1.5451774445, 8);
   });
-  it('hyp2f1 throws outside |z|<1', () => {
-    expect(() => hyp2f1(1, 2, 3, 1.5)).toThrow();
+  it('hyp2f1 analytically continues past z = 1 (mpmath)', () => {
+    const val = hyp2f1(1, 2, 3, 1.5);
+    expect(typeof val).toBe('object');
+    if (typeof val === 'object') {
+      expect(val.re).toBeCloseTo(-0.7172025061689375, 10);
+      expect(val.im).toBeCloseTo(-2.792526803190927, 10);
+    }
   });
 });

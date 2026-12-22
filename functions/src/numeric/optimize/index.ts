@@ -108,7 +108,7 @@ export {
   lsqLinear,
   lsqlin,
   minerr,
-  find,
+  unifiedFind as find,
 } from './least-squares.js';
 export type {
   RobustLoss,

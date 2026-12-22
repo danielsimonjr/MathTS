@@ -22,3 +22,4 @@ export {
   choleskyUpdate,
   choleskyDowndate,
 } from './linalg-extra2.js';
+export { unifiedAddVertex as addVertex } from './domain-unified.js';

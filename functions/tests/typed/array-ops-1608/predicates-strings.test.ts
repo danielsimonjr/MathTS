@@ -22,7 +22,8 @@ import {
   isrow,
   isscalar,
   isvector,
-  length,
+  arrayLength,
+  matlabLength,
   ndims,
   num2str,
   numunique,
@@ -45,7 +46,8 @@ const ref = loadOracleFixture();
 describe('Issue #1608: MATLAB shape & dimension predicates', () => {
   it('enforces consistent MATLAB axioms across scalars, 1-D, 2-D, 3-D, empty, trailing singletons, and Matrix', () => {
     // Scalar: 1x1
-    expect(length(5)).toBe(1);
+    expect(arrayLength(5)).toBe(1);
+    expect(matlabLength(5)).toBe(1);
     expect(ndims(5)).toBe(2);
     expect(isempty(5)).toBe(false);
     expect(isscalar(5)).toBe(true);
@@ -56,7 +58,7 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
     expect(isMatlabMatrix(5)).toBe(true);
 
     // 1-D vector [1, 2, 3]: 1x3
-    expect(length([1, 2, 3])).toBe(3);
+    expect(arrayLength([1, 2, 3])).toBe(3);
     expect(ndims([1, 2, 3])).toBe(2);
     expect(isempty([1, 2, 3])).toBe(false);
     expect(isscalar([1, 2, 3])).toBe(false);
@@ -72,7 +74,7 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
 
     // Column vector 3x1
     const col = [[1], [2], [3]];
-    expect(length(col)).toBe(3);
+    expect(arrayLength(col)).toBe(3);
     expect(iscolumn(col)).toBe(true);
     expect(isrow(col)).toBe(false);
     expect(isvector(col)).toBe(true);
@@ -89,7 +91,7 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
       [1, 2, 3],
       [4, 5, 6],
     ];
-    expect(length(mat)).toBe(3);
+    expect(arrayLength(mat)).toBe(3);
     expect(ndims(mat)).toBe(2);
     expect(isvector(mat)).toBe(false);
     expect(isrow(mat)).toBe(false);
@@ -99,7 +101,7 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
 
     // Empty arrays: [] (0x0) vs [[]] (1x0)
     expect(isempty([])).toBe(true);
-    expect(length([])).toBe(0);
+    expect(arrayLength([])).toBe(0);
     expect(ndims([])).toBe(2);
     expect(isscalar([])).toBe(false);
     expect(isvector([])).toBe(false);
@@ -108,7 +110,7 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
     expect(ismatrix([])).toBe(true);
 
     expect(isempty([[]])).toBe(true);
-    expect(length([[]])).toBe(0);
+    expect(arrayLength([[]])).toBe(0);
     expect(isrow([[]])).toBe(true);
     expect(isvector([[]])).toBe(true);
 
@@ -124,7 +126,7 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
       ],
     ];
     expect(ndims(arr3d)).toBe(3);
-    expect(length(arr3d)).toBe(2);
+    expect(arrayLength(arr3d)).toBe(2);
     expect(ismatrix(arr3d)).toBe(false);
     expect(isvector(arr3d)).toBe(false);
 
@@ -137,12 +139,12 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
     expect(ismatrix(trailingOne)).toBe(true);
 
     // Strings & TypedArrays
-    expect(length('hello')).toBe(5);
-    expect(length('')).toBe(0);
+    expect(arrayLength('hello')).toBe(5);
+    expect(arrayLength('')).toBe(0);
     expect(isempty('')).toBe(true);
     expect(isempty('a')).toBe(false);
     expect(isscalar('a')).toBe(true);
-    expect(length(new BigInt64Array([1n, 2n, 3n]))).toBe(3);
+    expect(arrayLength(new BigInt64Array([1n, 2n, 3n]))).toBe(3);
 
     // Non-array/non-scalar inputs
     expect(isscalar(null)).toBe(false);
@@ -150,7 +152,7 @@ describe('Issue #1608: MATLAB shape & dimension predicates', () => {
     expect(iscolumn(undefined)).toBe(false);
     expect(isvector({})).toBe(false);
     expect(ismatrix(null)).toBe(false);
-    expect(() => callRaw(length, null)).toThrow(TypeError);
+    expect(() => callRaw(arrayLength, null)).toThrow(TypeError);
     expect(() => callRaw(ndims, {})).toThrow(TypeError);
     expect(() => callRaw(isempty, undefined)).toThrow(TypeError);
     expect(() => ismatrix([[1, 2], [3]])).toThrow(RangeError);

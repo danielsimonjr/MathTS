@@ -11,7 +11,7 @@ import {
   type Image2D,
   type Image3D,
   type NDImage,
-  computeStrides,
+  computeImgStrides,
   extractChannel,
   flattenND,
   is3DColorImage,
@@ -74,7 +74,7 @@ export function correlate1dFlat(
   if (total === 0) return out;
 
   const n = shape[axis]!;
-  const strides = computeStrides(shape);
+  const strides = computeImgStrides(shape);
   const stride = strides[axis]!;
   const outerStride = stride * n;
   const center = Math.floor(kLen / 2) + origin;
@@ -125,8 +125,8 @@ export function ndCorrelateFlat(
   const out = new Float64Array(total);
   if (total === 0) return out;
 
-  const strides = computeStrides(shape);
-  const wStrides = computeStrides(wShape);
+  const strides = computeImgStrides(shape);
+  const wStrides = computeImgStrides(wShape);
   const wTotal = wData.length;
 
   // Validate origin bounds and compute center offset per axis
@@ -446,7 +446,7 @@ export function imfilter(image: NDImage, kernel: NDImage, options: ImfilterOptio
   }
   const out = new Float64Array(outTotal);
   const inStrides = flatIn.strides;
-  const outStrides = computeStrides(outShape);
+  const outStrides = computeImgStrides(outShape);
   const kStrides = flatK.strides;
   const outCoords = new Int32Array(ndim);
   const kCoords = new Int32Array(kLen * ndim);

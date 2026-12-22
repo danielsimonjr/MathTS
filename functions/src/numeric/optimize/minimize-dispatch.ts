@@ -20,8 +20,8 @@ import {
   trustNcg,
 } from './unconstrained.js';
 import {
-  assertCallable,
-  assertFiniteVector,
+  assertOptCallable,
+  assertOptFiniteVector,
   assertKnownOptions,
   type BoxBoundsInput,
 } from './validation.js';
@@ -110,8 +110,8 @@ export function minimizeResult(
   x0: readonly number[],
   opts: MinimizeDispatchOptions = {}
 ): OptimizeResult {
-  assertCallable('minimizeResult', f, 'f');
-  const start = assertFiniteVector('minimizeResult', x0, 'x0');
+  assertOptCallable('minimizeResult', f, 'f');
+  const start = assertOptFiniteVector('minimizeResult', x0, 'x0');
   assertKnownOptions('minimizeResult', opts, MINIMIZE_DISPATCH_ALLOWED);
 
   const rawMethod =
@@ -302,8 +302,8 @@ export function fminsearch(
   x0: readonly number[],
   opts: FminsearchOptions = {}
 ): number[] | OptimizeResult {
-  assertCallable('fminsearch', fun, 'fun');
-  const start = assertFiniteVector('fminsearch', x0, 'x0');
+  assertOptCallable('fminsearch', fun, 'fun');
+  const start = assertOptFiniteVector('fminsearch', x0, 'x0');
   assertKnownOptions('fminsearch', opts, FMINSEARCH_ALLOWED);
   const tol = opts.tol ?? 1e-4;
   const maxIter = opts.maxIter ?? 200 * start.length;

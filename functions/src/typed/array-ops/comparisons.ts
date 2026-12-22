@@ -22,7 +22,7 @@ import {
   assertOptionalBoolean,
   assertOptionalPlainOptions,
   broadcastMap,
-  broadcastShapes,
+  broadcastArrayOpsShapes,
   broadcastStrides,
   compareOrderedNumeric,
   describeValueType,
@@ -216,7 +216,7 @@ export function allclose(
   const fB = toFlatNd('allclose', b);
   const valsA = assertFlatNumericOrComplex('allclose', fA.data);
   const valsB = assertFlatNumericOrComplex('allclose', fB.data);
-  const targetShape = broadcastShapes('allclose', [fA.shape, fB.shape]);
+  const targetShape = broadcastArrayOpsShapes('allclose', [fA.shape, fB.shape]);
   const total = arrayShapeSize(targetShape);
   if (total === 0) return true;
   if (targetShape.length === 0) {
@@ -439,7 +439,7 @@ export function arrayEquiv(a1: ArrayOpsInput, a2: ArrayOpsInput): boolean {
   const f2 = toFlatNd('arrayEquiv', a2);
   let targetShape: number[];
   try {
-    targetShape = broadcastShapes('arrayEquiv', [f1.shape, f2.shape]);
+    targetShape = broadcastArrayOpsShapes('arrayEquiv', [f1.shape, f2.shape]);
   } catch {
     return false;
   }

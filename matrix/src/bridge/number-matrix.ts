@@ -188,7 +188,13 @@ export function vectorCoordinates(name: string, input: ScientificVector): number
 /** Read a matrix vector, preserving its entries for the numerical rule of its caller. */
 export function vectorMatrixEntries(name: string, input: VectorMatrix): unknown[] {
   const shape = collectionSize(input);
-  if (shape.length === 1) return input.toArray() as unknown[];
+  if (shape.length === 1) {
+    return isNativeDenseMatrix(input)
+      ? input.toFlatArray()
+      : isNativeMatrix(input)
+        ? (decompositionInputToNestedArray(input)[0] ?? [])
+        : (input.toArray() as unknown[]);
+  }
   if (shape.length !== 2 || (shape[0] !== 1 && shape[1] !== 1)) {
     throw new RangeError(`${name}: expected a vector, got matrix shape [${shape}]`);
   }

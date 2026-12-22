@@ -9,7 +9,7 @@ import {
   type Image2D,
   assert2DImage,
   assertImageFiniteNumber,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   flatTo2D,
 } from '../img-core/types.js';
 import { imfilter } from '../img-spatial/nd-convolve.js';
@@ -53,13 +53,13 @@ function buildSingleGabor(
   aspectRatio: number,
   bandwidth: number
 ): GaborFilter {
-  const wl = assertPositiveNumber('gabor', 'wavelength', wavelength);
+  const wl = assertImgPositiveNumber('gabor', 'wavelength', wavelength);
   if (wl < 2) {
     throw new RangeError('gabor: wavelength must be >= 2 pixels/cycle');
   }
   const orient = assertImageFiniteNumber('gabor', 'orientation', orientation);
-  const gamma = assertPositiveNumber('gabor', 'spatialAspectRatio', aspectRatio);
-  const bw = assertPositiveNumber('gabor', 'spatialFrequencyBandwidth', bandwidth);
+  const gamma = assertImgPositiveNumber('gabor', 'spatialAspectRatio', aspectRatio);
+  const bw = assertImgPositiveNumber('gabor', 'spatialFrequencyBandwidth', bandwidth);
 
   // MATLAB formula for sigmaX from bandwidth in octaves:
   // sigmaX = (wavelength / pi) * sqrt(ln(2)/2) * (2^bw + 1) / (2^bw - 1)

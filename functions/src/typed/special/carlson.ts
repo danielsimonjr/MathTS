@@ -1,6 +1,7 @@
 /* eslint-disable no-loss-of-precision -- special-function math constants (Airy, etc.)
    are written at full precision and round to the nearest IEEE-754 double. */
 import { mathTyped } from '@danielsimonjr/mathts-core';
+import { ellipticPiCompleteScalar } from '@danielsimonjr/mathts-core/special';
 import {
   WASM_SPECIAL_THRESHOLD,
   carlsonRCDispatch,
@@ -118,13 +119,7 @@ export const carlsonRJ = mathTyped('carlsonRJ', {
 });
 
 // =============================================================================
-// Incomplete Elliptic Integrals (Slice 6.4)
-//
-// Built atop Carlson R-forms (DLMF §19.25 Legendre–Carlson identities).
-// `ellipticE` already exists as the complete integral (1-arg) and as the
-// 2-arg form (phi, m) via Simpson quadrature.  The new `ellipticEIncomplete`
-// is added as a separate export to avoid naming conflicts and to clarify that
-// it uses the Carlson-based algorithm (higher accuracy than Simpson).
+// Incomplete & Complete Elliptic Integrals (Slice 6.4)
 // =============================================================================
 
 /**
@@ -138,8 +133,8 @@ export const carlsonRJ = mathTyped('carlsonRJ', {
  *
  * Reference values (DLMF §19.6): F(π/2, 0.5) = K(0.5) ≈ 1.8540746773013719.
  *
- * @param phi - Amplitude in [0, π/2]
- * @param m - Parameter in [0, 1)
+ * @param phi - Amplitude (radians)
+ * @param m - Parameter in (-∞, 1)
  */
 export const ellipticF = mathTyped('ellipticF', {
   'number, number': ellipticFIncompleteScalar,
@@ -158,10 +153,6 @@ export const ellipticF = mathTyped('ellipticF', {
  *   E(φ, m) = sin(φ)·RF(c², 1−m·s², 1) − (m/3)·s³·RD(c², 1−m·s², 1)
  *
  * Special cases: E(0, m) = 0; E(π/2, m) = E(m) (complete second kind).
- *
- * Named `ellipticEIncomplete` to distinguish from the existing `ellipticE`
- * export which handles both the complete form (1-arg) and the Simpson
- * 2-arg form.
  */
 export const ellipticEIncomplete = mathTyped('ellipticEIncomplete', {
   'number, number': ellipticEIncompleteScalar,
@@ -172,18 +163,25 @@ export const ellipticEIncomplete = mathTyped('ellipticEIncomplete', {
 });
 
 /**
- * Incomplete elliptic integral of the third kind Π(n, φ, m).
+ * Complete `Π(n, m)` (2 arguments) or incomplete `Π(n, φ, m)` (3 arguments)
+ * elliptic integral of the third kind.
  *
- * Π(n, φ, m) = ∫_0^φ dθ / ((1 − n·sin²θ)·√(1 − m·sin²θ))
+ * - Complete (2 args): `Π(n, m) = ∫_0^{π/2} dθ / ((1 − n·sin²θ)·√(1 − m·sin²θ))`
+ *   (supports `m < 1` including negative `m`, and Cauchy principal value for `n > 1`).
+ * - Incomplete (3 args): `Π(n, φ, m) = ∫_0^φ dθ / ((1 − n·sin²θ)·√(1 − m·sin²θ))`.
  *
- * Implemented via Carlson forms (DLMF §19.25.9):
- *   Π(n, φ, m) = sin(φ)·RF(c², 1−m·s², 1) + (n/3)·s³·RJ(c², 1−m·s², 1, 1−n·s²)
- *
- * Special cases: Π(n, 0, m) = 0; Π(n, π/2, m) = Π(n, m) (complete third kind).
- *
- * Reference: DLMF §19.6, Abramowitz & Stegun §17.7.
+ * Reference: DLMF §19.6, §19.25.9, §19.25.14.
  */
 export const ellipticPi = mathTyped('ellipticPi', {
+  'number, number': ellipticPiCompleteScalar,
+  'Float64Array, Float64Array': (ns: Float64Array, ms: Float64Array): Float64Array => {
+    const len = Math.min(ns.length, ms.length);
+    const out = new Float64Array(len);
+    for (let i = 0; i < len; i++) {
+      out[i] = ellipticPiCompleteScalar(ns[i], ms[i]);
+    }
+    return out;
+  },
   'number, number, number': ellipticPiIncompleteScalar,
   'Float64Array, Float64Array, Float64Array': (
     ns: Float64Array,

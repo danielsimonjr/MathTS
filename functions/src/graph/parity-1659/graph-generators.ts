@@ -18,8 +18,8 @@ import { assertAllocSize } from '../../shared/limits.js';
 import { Digraph, Graph } from './graph-object.js';
 import {
   assertGraphFiniteNumber,
-  assertNonNegativeInt,
-  assertPositiveInt,
+  assertGraphNonNegativeInt,
+  assertGraphPositiveInt,
   type GraphEdge,
   type GraphNode,
 } from './types.js';
@@ -82,8 +82,8 @@ function makeNodes(n: number): GraphNode[] {
 }
 
 function erdosRenyiGNM(n: number, m: number, directed: boolean, rng: SeededRng): Graph {
-  assertNonNegativeInt('randomGraph', 'n', n);
-  assertNonNegativeInt('randomGraph', 'm', m);
+  assertGraphNonNegativeInt('randomGraph', 'n', n);
+  assertGraphNonNegativeInt('randomGraph', 'm', m);
   const maxEdges = directed ? n * (n - 1) : (n * (n - 1)) / 2;
   if (m > maxEdges) {
     throw new RangeError(
@@ -135,7 +135,7 @@ function erdosRenyiGNM(n: number, m: number, directed: boolean, rng: SeededRng):
 }
 
 function bernoulliGNP(n: number, p: number, directed: boolean, rng: SeededRng): Graph {
-  assertNonNegativeInt('randomGraph', 'n', n);
+  assertGraphNonNegativeInt('randomGraph', 'n', n);
   assertGraphFiniteNumber('randomGraph', 'p', p);
   if (p < 0 || p > 1) {
     throw new RangeError('randomGraph: probability p must be in [0, 1]');
@@ -154,8 +154,8 @@ function bernoulliGNP(n: number, p: number, directed: boolean, rng: SeededRng): 
 }
 
 function barabasiAlbertGraph(n: number, m: number, rng: SeededRng): Graph {
-  assertPositiveInt('randomGraph', 'n', n);
-  assertPositiveInt('randomGraph', 'm', m);
+  assertGraphPositiveInt('randomGraph', 'n', n);
+  assertGraphPositiveInt('randomGraph', 'm', m);
   if (m >= n) {
     throw new RangeError(`randomGraph: barabasiAlbert requires 1 <= m < n (got m=${m}, n=${n})`);
   }
@@ -188,8 +188,8 @@ function barabasiAlbertGraph(n: number, m: number, rng: SeededRng): Graph {
 }
 
 function wattsStrogatzGraph(n: number, k: number, p: number, rng: SeededRng): Graph {
-  assertPositiveInt('randomGraph', 'n', n);
-  assertNonNegativeInt('randomGraph', 'k', k);
+  assertGraphPositiveInt('randomGraph', 'n', n);
+  assertGraphNonNegativeInt('randomGraph', 'k', k);
   assertGraphFiniteNumber('randomGraph', 'p', p);
   if (k >= n || k % 2 !== 0) {
     throw new RangeError(
@@ -371,8 +371,8 @@ export function butterflyGraph(
   base: number = 2,
   options: FamilyGraphOptions = {}
 ): Graph {
-  assertPositiveInt('butterflyGraph', 'n', n);
-  assertPositiveInt('butterflyGraph', 'base', base);
+  assertGraphPositiveInt('butterflyGraph', 'n', n);
+  assertGraphPositiveInt('butterflyGraph', 'base', base);
   if (base < 2) {
     throw new RangeError('butterflyGraph: base must be an integer >= 2');
   }
@@ -492,7 +492,7 @@ export function cayleyGraph(spec: CayleyGroupSpec, options: CayleyGraphOptions =
 
   if ('group' in spec) {
     if (spec.group === 'cyclic') {
-      assertPositiveInt('cayleyGraph', 'n', spec.n);
+      assertGraphPositiveInt('cayleyGraph', 'n', spec.n);
       assertAllocSize('cayleyGraph', [spec.n]);
       const nodes: GraphNode[] = Array.from({ length: spec.n }, (_, id) => ({
         id,
@@ -507,7 +507,7 @@ export function cayleyGraph(spec: CayleyGroupSpec, options: CayleyGraphOptions =
     }
 
     if (spec.group === 'dihedral') {
-      assertPositiveInt('cayleyGraph', 'n', spec.n);
+      assertGraphPositiveInt('cayleyGraph', 'n', spec.n);
       if (spec.n < 2) {
         throw new RangeError('cayleyGraph: dihedral group requires n >= 2');
       }
@@ -550,7 +550,7 @@ export function cayleyGraph(spec: CayleyGroupSpec, options: CayleyGraphOptions =
       }
       let total = 1;
       for (let i = 0; i < orders.length; i++) {
-        assertPositiveInt('cayleyGraph', `orders[${i}]`, orders[i]);
+        assertGraphPositiveInt('cayleyGraph', `orders[${i}]`, orders[i]);
         total *= orders[i];
         if (!Number.isSafeInteger(total) || total > DEFAULT_MAX_GROUP_ORDER) {
           throw new RangeError(
@@ -591,7 +591,7 @@ export function cayleyGraph(spec: CayleyGroupSpec, options: CayleyGraphOptions =
     }
 
     if (spec.group === 'symmetric') {
-      assertPositiveInt('cayleyGraph', 'n', spec.n);
+      assertGraphPositiveInt('cayleyGraph', 'n', spec.n);
       if (spec.n > 7) {
         throw new RangeError('cayleyGraph: symmetric group S_n capped at n <= 7 (5040 vertices)');
       }
@@ -621,7 +621,7 @@ export function cayleyGraph(spec: CayleyGroupSpec, options: CayleyGraphOptions =
   }
   for (const g of gens) validatePermutation('cayleyGraph', g, degree);
   const maxOrder = spec.maxOrder ?? DEFAULT_MAX_GROUP_ORDER;
-  assertPositiveInt('cayleyGraph', 'maxOrder', maxOrder);
+  assertGraphPositiveInt('cayleyGraph', 'maxOrder', maxOrder);
 
   const identity = Array.from({ length: degree }, (_, i) => i);
   const keyOf = (p: readonly number[]): string => p.join(',');
@@ -697,7 +697,7 @@ export function circulantGraph(
   jumps: number | readonly number[],
   options: FamilyGraphOptions = {}
 ): Graph {
-  assertNonNegativeInt('circulantGraph', 'n', n);
+  assertGraphNonNegativeInt('circulantGraph', 'n', n);
   assertAllocSize('circulantGraph', [n]);
   const directed = options.directed ?? false;
   const jumpList = Array.isArray(jumps) ? jumps : [jumps];
@@ -748,7 +748,7 @@ export function completeGraph(
   const directed = options.directed ?? false;
 
   if (typeof nOrParts === 'number') {
-    assertNonNegativeInt('completeGraph', 'n', nOrParts);
+    assertGraphNonNegativeInt('completeGraph', 'n', nOrParts);
     const n = nOrParts;
     assertAllocSize('completeGraph', [n, n]);
     const nodes = makeNodes(n);
@@ -768,7 +768,7 @@ export function completeGraph(
   const parts = nOrParts;
   let total = 0;
   for (let i = 0; i < parts.length; i++) {
-    assertNonNegativeInt('completeGraph', `parts[${i}]`, parts[i]);
+    assertGraphNonNegativeInt('completeGraph', `parts[${i}]`, parts[i]);
     total += parts[i];
   }
   assertAllocSize('completeGraph', [total, total]);
@@ -813,8 +813,8 @@ export function completeKaryTree(
   k: number = 2,
   options: FamilyGraphOptions = {}
 ): Graph {
-  assertPositiveInt('completeKaryTree', 'levels', levels);
-  assertPositiveInt('completeKaryTree', 'k', k);
+  assertGraphPositiveInt('completeKaryTree', 'levels', levels);
+  assertGraphPositiveInt('completeKaryTree', 'k', k);
   const directed = options.directed ?? false;
 
   const numNodes = k === 1 ? levels : (Math.pow(k, levels) - 1) / (k - 1);
@@ -845,7 +845,7 @@ export function completeKaryTree(
  * @returns Constructed {@link Graph} or {@link Digraph}
  */
 export function cycleGraph(n: number, options: FamilyGraphOptions = {}): Graph {
-  assertNonNegativeInt('cycleGraph', 'n', n);
+  assertGraphNonNegativeInt('cycleGraph', 'n', n);
   assertAllocSize('cycleGraph', [n]);
   const directed = options.directed ?? false;
   const nodes = makeNodes(n);
@@ -905,7 +905,7 @@ export function deBruijnGraph(
 ): Digraph {
   let symbols: string[];
   if (typeof alphabetOrSize === 'number') {
-    assertPositiveInt('deBruijnGraph', 'm', alphabetOrSize);
+    assertGraphPositiveInt('deBruijnGraph', 'm', alphabetOrSize);
     symbols = Array.from({ length: alphabetOrSize }, (_, i) => String(i));
   } else if (Array.isArray(alphabetOrSize) && alphabetOrSize.length >= 1) {
     symbols = alphabetOrSize.map((s) => {
@@ -920,7 +920,7 @@ export function deBruijnGraph(
   } else {
     throw new TypeError('deBruijnGraph: expected positive integer m or non-empty symbol array');
   }
-  assertPositiveInt('deBruijnGraph', 'n', n);
+  assertGraphPositiveInt('deBruijnGraph', 'n', n);
   const shift = options.shift ?? 'leftShift';
   if (shift !== 'leftShift' && shift !== 'rightShift') {
     throw new TypeError(`deBruijnGraph: shift must be 'leftShift' or 'rightShift'`);

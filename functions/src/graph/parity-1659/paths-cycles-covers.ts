@@ -19,8 +19,8 @@ import { csgraphConnectedComponents } from './csgraph.js';
 import { Digraph, Graph } from './graph-object.js';
 import { asGraphObject } from './graph-ops.js';
 import {
-  assertNonNegativeInt,
-  assertPositiveInt,
+  assertGraphNonNegativeInt,
+  assertGraphPositiveInt,
   extractSquareAdjacency,
   hasFiniteEdge,
   resolveDirected,
@@ -75,10 +75,10 @@ export function allCycles(input: GraphInput, options: AllCyclesOptions = {}): nu
 
   const minLen = options.minCycleLength ?? 1;
   const maxLen = options.maxCycleLength ?? Infinity;
-  assertPositiveInt('allCycles', 'minCycleLength', minLen);
-  if (maxLen !== Infinity) assertPositiveInt('allCycles', 'maxCycleLength', maxLen);
+  assertGraphPositiveInt('allCycles', 'minCycleLength', minLen);
+  if (maxLen !== Infinity) assertGraphPositiveInt('allCycles', 'maxCycleLength', maxLen);
   if (options.maxNumCycles !== undefined) {
-    assertNonNegativeInt('allCycles', 'maxNumCycles', options.maxNumCycles);
+    assertGraphNonNegativeInt('allCycles', 'maxNumCycles', options.maxNumCycles);
   }
   const hasExplicitCap = options.maxNumCycles !== undefined;
   const cap = options.maxNumCycles ?? DEFAULT_MAX_CYCLES;
@@ -292,10 +292,10 @@ export function allPaths(
   const directed = resolveDirected(extracted, options.directed, 'auto');
   const minLen = options.minPathLength ?? 0;
   const maxLen = options.maxPathLength ?? Infinity;
-  assertNonNegativeInt('allPaths', 'minPathLength', minLen);
-  if (maxLen !== Infinity) assertNonNegativeInt('allPaths', 'maxPathLength', maxLen);
+  assertGraphNonNegativeInt('allPaths', 'minPathLength', minLen);
+  if (maxLen !== Infinity) assertGraphNonNegativeInt('allPaths', 'maxPathLength', maxLen);
   if (options.maxNumPaths !== undefined) {
-    assertNonNegativeInt('allPaths', 'maxNumPaths', options.maxNumPaths);
+    assertGraphNonNegativeInt('allPaths', 'maxNumPaths', options.maxNumPaths);
   }
   const hasExplicitCap = options.maxNumPaths !== undefined;
   const cap = options.maxNumPaths ?? DEFAULT_MAX_PATHS;
@@ -490,7 +490,7 @@ export function findHamiltonianCycle(
   const n = adj.length;
   const directed = resolveDirected(extracted, options.directed, 'auto');
   const maxSteps = options.maxSteps ?? DEFAULT_MAX_SEARCH_STEPS;
-  assertPositiveInt('findHamiltonianCycle', 'maxSteps', maxSteps);
+  assertGraphPositiveInt('findHamiltonianCycle', 'maxSteps', maxSteps);
 
   if (n === 0) return [];
   if (n === 1) {
@@ -979,7 +979,7 @@ export function findIndependentVertexSet(
   const { adj } = extractSquareAdjacency('findIndependentVertexSet', input);
   const n = adj.length;
   const maxSteps = options.maxSteps ?? DEFAULT_MAX_SEARCH_STEPS;
-  assertPositiveInt('findIndependentVertexSet', 'maxSteps', maxSteps);
+  assertGraphPositiveInt('findIndependentVertexSet', 'maxSteps', maxSteps);
   if (n === 0) return [];
 
   // Complement adjacency matrix (undirected, loopless)
@@ -1014,7 +1014,7 @@ export function findVertexCover(
   const { adj } = extractSquareAdjacency('findVertexCover', input);
   const n = adj.length;
   const maxSteps = options.maxSteps ?? DEFAULT_MAX_SEARCH_STEPS;
-  assertPositiveInt('findVertexCover', 'maxSteps', maxSteps);
+  assertGraphPositiveInt('findVertexCover', 'maxSteps', maxSteps);
   if (n === 0) return [];
 
   const forcedCover = new Set<number>();
@@ -1073,7 +1073,7 @@ export function canonicalGraph(input: GraphInput, options: CanonicalGraphOptions
   const g = asGraphObject('canonicalGraph', input);
   const n = g.nodes.length;
   const maxNodes = options.maxSearchNodes ?? DEFAULT_MAX_CANONICAL_NODES;
-  assertPositiveInt('canonicalGraph', 'maxSearchNodes', maxNodes);
+  assertGraphPositiveInt('canonicalGraph', 'maxSearchNodes', maxNodes);
 
   if (n <= 1) return g.clone();
 

@@ -27,7 +27,7 @@ import {
   mulMat,
   polyFromRootsReal,
   polyRootsReal,
-  polyScale,
+  ctrlPolyScale,
   scaleMat,
   toComplexPoint,
   toFiniteVector,
@@ -415,7 +415,7 @@ export function zpkToTfRaw(
   }
   const zPts = zeros.map((v) => toComplexPoint(v, name));
   const pPts = poles.map((v) => toComplexPoint(v, name));
-  const num = polyScale(polyFromRootsReal(zPts, name), gain);
+  const num = ctrlPolyScale(polyFromRootsReal(zPts, name), gain);
   const den = polyFromRootsReal(pPts, name);
   return { num, den };
 }

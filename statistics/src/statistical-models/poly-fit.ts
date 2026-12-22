@@ -1,28 +1,11 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { binaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { acceleration } from '../api-bindings/acceleration.js';
 // polyFit - Least-Squares Polynomial Fitting (WASM-routed, Slice 5.4)
 // =============================================================================
 
-/**
- * Least-squares polynomial fit.
- *
- * Fits a polynomial of given degree to data points using Vandermonde + QR.
- * Returns coefficients [a0, a1, ..., a_degree] where p(x) = a0 + a1*x + ... + a_d*x^d.
- *
- * When acceleration.polyFit && xs.length >= acceleration.polyFitThreshold (1024), the hot-loop is dispatched
- * to the AssemblyScript WASM backend. Below the threshold, a normal-
- * equation / Gaussian-elimination path runs in pure JS.
- *
- * @param xs - x-coordinates
- * @param ys - y-values
- * @param degree - Polynomial degree (must be < number of data points)
- * @returns Array of coefficients [a0, a1, ..., a_degree]
- *
- * @example
- * polyFit([0, 1, 2, 3], [0, 1, 4, 9], 2) // => ~[0, 0, 1] (x^2)
- */
-export const polyFit = /* @__PURE__ */ binaryVectorTransform(
+const polyFitCore = /* @__PURE__ */ binaryVectorTransform(
   'polyFit',
   function (xs: number[], ys: number[], degree: number): number[] {
     if (xs.length !== ys.length || xs.length < degree + 1) {
@@ -99,3 +82,39 @@ export const polyFit = /* @__PURE__ */ binaryVectorTransform(
   },
   'number'
 );
+
+/**
+ * Least-squares polynomial fit.
+ *
+ * Fits a polynomial of given degree to data points (`[a0, a1, ..., a_degree]`).
+ * When `acceleration.polyFit && xs.length >= acceleration.polyFitThreshold` (1024),
+ * the 3-argument form dispatches to the AssemblyScript WASM backend.
+ * When `@danielsimonjr/mathts-functions` is loaded, passing a 4th options object
+ * `{ w?, rcond?, full?, cov?, order?, normalize? }` delegates to the full `polyfit`
+ * implementation.
+ *
+ * @param xs - x-coordinates
+ * @param ys - y-values
+ * @param degree - Polynomial degree (must be < number of data points)
+ * @param options - Optional fitting options (requires `@danielsimonjr/mathts-functions`)
+ * @returns Array of coefficients `[a0, a1, ..., a_degree]` (or fit result object with options)
+ *
+ * @example
+ * polyFit([0, 1, 2, 3], [0, 1, 4, 9], 2) // => ~[0, 0, 1] (x^2)
+ */
+export const polyFit = /* @__PURE__ */ mathTyped('polyFit', {
+  'any, any, number': polyFitCore,
+  'any, any, number, Object': (
+    xs: unknown,
+    ys: unknown,
+    degree: number,
+    options: Record<string, unknown>
+  ): unknown => {
+    if (acceleration.polyFitWithOptions) {
+      return Reflect.apply(acceleration.polyFitWithOptions, undefined, [xs, ys, degree, options]);
+    }
+    throw new Error('polyFit: options form requires @danielsimonjr/mathts-functions');
+  },
+}) as typeof polyFitCore & {
+  (xs: unknown, ys: unknown, degree: number, options: Record<string, unknown>): unknown;
+};

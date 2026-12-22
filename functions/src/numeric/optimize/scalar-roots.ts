@@ -15,8 +15,8 @@ import { RootResults } from './results.js';
 import {
   CBRT_EPS,
   MACHINE_EPS,
-  assertCallable,
-  assertFiniteScalar,
+  assertOptCallable,
+  assertOptFiniteScalar,
   assertKnownOptions,
   convergenceError,
 } from './validation.js';
@@ -57,9 +57,9 @@ function validateBracketEndpoints(
   a: number,
   b: number
 ): { a: number; b: number; fa: number; fb: number } {
-  assertCallable(name, f, 'f');
-  assertFiniteScalar(name, a, 'a');
-  assertFiniteScalar(name, b, 'b');
+  assertOptCallable(name, f, 'f');
+  assertOptFiniteScalar(name, a, 'a');
+  assertOptFiniteScalar(name, b, 'b');
   const fa = f(a);
   const fb = f(b);
   if (!Number.isFinite(fa) || !Number.isFinite(fb)) {
@@ -855,7 +855,7 @@ function openScalarCore(
   rtol: number,
   maxiter: number
 ): RootResults {
-  assertFiniteScalar('rootScalar', x0, 'x0');
+  assertOptFiniteScalar('rootScalar', x0, 'x0');
   let fcalls = 0;
   const evalF = (x: number): number => {
     fcalls++;
@@ -874,7 +874,7 @@ function openScalarCore(
     let p0 = x0;
     let p1 =
       x1In !== undefined
-        ? assertFiniteScalar('rootScalar', x1In, 'x1')
+        ? assertOptFiniteScalar('rootScalar', x1In, 'x1')
         : x0 * (1 + 1e-4) + (x0 >= 0 ? 1e-4 : -1e-4);
     let q0 = evalF(p0);
     let q1 = evalF(p1);
@@ -1061,7 +1061,7 @@ const ROOT_SCALAR_ALLOWED = new Set([
  * @returns A {@link RootResults} containing `root`, `iterations`, `functionCalls`, `converged`, `flag`, `method`.
  */
 export function rootScalar(f: (x: number) => number, opts: RootScalarOptions = {}): RootResults {
-  assertCallable('rootScalar', f, 'f');
+  assertOptCallable('rootScalar', f, 'f');
   assertKnownOptions('rootScalar', opts, ROOT_SCALAR_ALLOWED);
 
   const xtol = opts.xtol ?? DEFAULT_XTOL;
@@ -1171,7 +1171,7 @@ export function fzero(
   x0: number | readonly [number, number],
   opts: FzeroOptions = {}
 ): number | FzeroResult {
-  assertCallable('fzero', f, 'f');
+  assertOptCallable('fzero', f, 'f');
   assertKnownOptions('fzero', opts, FZERO_ALLOWED);
   const tol = opts.tol ?? 1e-12;
   const maxIter = opts.maxIter ?? 100;
@@ -1184,10 +1184,10 @@ export function fzero(
     if (x0.length !== 2) {
       throw new TypeError('fzero: bracket x0 must have length 2');
     }
-    a = assertFiniteScalar('fzero', x0[0], 'x0[0]');
-    b = assertFiniteScalar('fzero', x0[1], 'x0[1]');
+    a = assertOptFiniteScalar('fzero', x0[0], 'x0[0]');
+    b = assertOptFiniteScalar('fzero', x0[1], 'x0[1]');
   } else {
-    const start = assertFiniteScalar('fzero', x0, 'x0');
+    const start = assertOptFiniteScalar('fzero', x0, 'x0');
     const fx = f(start);
     searchCalls++;
     if (!Number.isFinite(fx)) {
@@ -1283,7 +1283,7 @@ export function golden(
   f: (x: number) => number,
   opts: GoldenOptions = {}
 ): number | { x: number; fval: number; funcCalls: number } {
-  assertCallable('golden', f, 'f');
+  assertOptCallable('golden', f, 'f');
   assertKnownOptions('golden', opts, GOLDEN_ALLOWED);
 
   const tol = opts.tol ?? Math.sqrt(MACHINE_EPS);
@@ -1302,17 +1302,17 @@ export function golden(
     funcCalls = br.funcCalls;
   } else if (opts.brack.length === 2) {
     const [b0, b1] = opts.brack;
-    assertFiniteScalar('golden', b0, 'brack[0]');
-    assertFiniteScalar('golden', b1, 'brack[1]');
+    assertOptFiniteScalar('golden', b0, 'brack[0]');
+    assertOptFiniteScalar('golden', b1, 'brack[1]');
     const br = bracket(f, b0, b1);
     xa = br.xa;
     xb = br.xb;
     xc = br.xc;
     funcCalls = br.funcCalls;
   } else if (opts.brack.length === 3) {
-    xa = assertFiniteScalar('golden', opts.brack[0], 'brack[0]');
-    xb = assertFiniteScalar('golden', opts.brack[1], 'brack[1]');
-    xc = assertFiniteScalar('golden', opts.brack[2], 'brack[2]');
+    xa = assertOptFiniteScalar('golden', opts.brack[0], 'brack[0]');
+    xb = assertOptFiniteScalar('golden', opts.brack[1], 'brack[1]');
+    xc = assertOptFiniteScalar('golden', opts.brack[2], 'brack[2]');
   } else {
     throw new TypeError('golden: brack must have length 2 or 3');
   }
@@ -1438,9 +1438,9 @@ export function fminbnd(
   x2: number,
   opts: FminbndOptions = {}
 ): number | { x: number; fval: number; exitflag: number; iterations: number; funcCount: number } {
-  assertCallable('fminbnd', f, 'f');
-  assertFiniteScalar('fminbnd', x1, 'x1');
-  assertFiniteScalar('fminbnd', x2, 'x2');
+  assertOptCallable('fminbnd', f, 'f');
+  assertOptFiniteScalar('fminbnd', x1, 'x1');
+  assertOptFiniteScalar('fminbnd', x2, 'x2');
   assertKnownOptions('fminbnd', opts, FMINBND_ALLOWED);
 
   const tol = opts.tol ?? 1e-8;
@@ -1581,16 +1581,16 @@ export function bracketMinimum(
   xm0Input: number | readonly number[],
   opts: BracketMinimumOptions = {}
 ): BracketMinimumResult {
-  assertCallable('bracketMinimum', f, 'f');
+  assertOptCallable('bracketMinimum', f, 'f');
   assertKnownOptions('bracketMinimum', opts, BRACKET_MIN_ALLOWED);
 
   const xm0Arr =
     typeof xm0Input === 'number'
-      ? [assertFiniteScalar('bracketMinimum', xm0Input, 'xm0')]
+      ? [assertOptFiniteScalar('bracketMinimum', xm0Input, 'xm0')]
       : Array.from(xm0Input);
   if (xm0Arr.length === 0) throw new TypeError('bracketMinimum: input must be non-empty');
   for (let i = 0; i < xm0Arr.length; i++)
-    assertFiniteScalar('bracketMinimum', xm0Arr[i], `xm0[${i}]`);
+    assertOptFiniteScalar('bracketMinimum', xm0Arr[i], `xm0[${i}]`);
 
   const n = xm0Arr.length;
   const factor = opts.factor ?? 2;
@@ -1715,15 +1715,16 @@ export function bracketRoot(
   xl0Input: number | readonly number[],
   opts: BracketRootOptions = {}
 ): BracketRootResult {
-  assertCallable('bracketRoot', f, 'f');
+  assertOptCallable('bracketRoot', f, 'f');
   assertKnownOptions('bracketRoot', opts, BRACKET_ROOT_EL_ALLOWED);
 
   const xl0Arr =
     typeof xl0Input === 'number'
-      ? [assertFiniteScalar('bracketRoot', xl0Input, 'xl0')]
+      ? [assertOptFiniteScalar('bracketRoot', xl0Input, 'xl0')]
       : Array.from(xl0Input);
   if (xl0Arr.length === 0) throw new TypeError('bracketRoot: xl0 must be non-empty');
-  for (let i = 0; i < xl0Arr.length; i++) assertFiniteScalar('bracketRoot', xl0Arr[i], `xl0[${i}]`);
+  for (let i = 0; i < xl0Arr.length; i++)
+    assertOptFiniteScalar('bracketRoot', xl0Arr[i], `xl0[${i}]`);
 
   const n = xl0Arr.length;
   const factor = opts.factor ?? 2;
@@ -1849,7 +1850,7 @@ export function findMinimum(
     | readonly (readonly [number, number])[],
   opts: ElementwiseSolveOptions = {}
 ): ElementwiseSolveResult {
-  assertCallable('findMinimum', f, 'f');
+  assertOptCallable('findMinimum', f, 'f');
   assertKnownOptions('findMinimum', opts, ELEMENTWISE_SOLVE_ALLOWED);
   const tol = opts.xatol ?? 1e-10;
   const maxiter = opts.maxiter ?? 200;
@@ -1934,7 +1935,7 @@ export function findRootElementwise(
     readonly [readonly number[], readonly number[]] | readonly (readonly [number, number])[],
   opts: ElementwiseSolveOptions = {}
 ): ElementwiseSolveResult {
-  assertCallable('findRootElementwise', f, 'f');
+  assertOptCallable('findRootElementwise', f, 'f');
   assertKnownOptions('findRootElementwise', opts, ELEMENTWISE_SOLVE_ALLOWED);
   const xtol = opts.xatol ?? DEFAULT_XTOL;
   const rtol = opts.xrtol ?? DEFAULT_RTOL;

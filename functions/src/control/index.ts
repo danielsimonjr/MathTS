@@ -37,7 +37,7 @@ export type {
   StepInfoOptions,
   StepInfoResult,
   TimeResponseOptions,
-  TimeResponseResult,
+  ControlTimeResponseResult,
   ZpkRecord,
 } from './types.js';
 
@@ -81,7 +81,7 @@ export {
   zero,
 } from './analysis.js';
 
-export { allmargin, bode, dbode, dfreqresp, freqresp, freqs, margin } from './frequency.js';
+export { allmargin, bode, dbode, dfreqresp, freqresp, controlFreqs, margin } from './frequency.js';
 
 export {
   dimpulse,

@@ -65,7 +65,8 @@ export {
 } from './comparisons.js';
 
 export {
-  length,
+  arrayLength,
+  arrayLength as matlabLength,
   ndims,
   isempty,
   isscalar,

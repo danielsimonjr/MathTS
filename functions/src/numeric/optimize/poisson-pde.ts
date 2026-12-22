@@ -7,7 +7,7 @@
  */
 
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
-import { assertFiniteScalar, assertKnownOptions } from './validation.js';
+import { assertOptFiniteScalar, assertKnownOptions } from './validation.js';
 
 function assertSquareGrid(fnName: string, M: unknown, label: string): number[][] {
   if (!Array.isArray(M) || M.length < 3 || !Array.isArray(M[0])) {
@@ -127,7 +127,7 @@ export function relax(
     eMat = assertSquareGrid('relax', e, 'e');
     fMat = assertSquareGrid('relax', f, 'f');
     uMat = assertSquareGrid('relax', u, 'u');
-    rjacVal = assertFiniteScalar('relax', rjac, 'rjac');
+    rjacVal = assertOptFiniteScalar('relax', rjac, 'rjac');
     optsObj = opts ?? {};
     assertKnownOptions('relax', optsObj, RELAX_ALLOWED);
     const n = aMat.length;

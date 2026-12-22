@@ -15,6 +15,7 @@
 
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import {
+  chol as matrixChol,
   eig as matrixEig,
   lu as matrixLu,
   DenseMatrix,
@@ -27,13 +28,7 @@ import {
   type SymValue,
 } from '../../shared/sym-brand.js';
 import { cancel, variables } from '../../typed/algebra.js';
-import {
-  cholesky,
-  jordanForm,
-  matrixLogm,
-  rowReduce,
-  type JordanResult,
-} from '../../typed/matrix-ops.js';
+import { jordanForm, matrixLogm, rowReduce, type JordanResult } from '../../typed/matrix-ops.js';
 import { derivative as factoryDerivative } from '../../factories/index.js';
 import { hasAssumption } from '../symbolic-core/assumptions.js';
 import { casSimplify } from '../symbolic-core/batch.js';
@@ -933,12 +928,12 @@ export function symEig(A: SymMatrixInput): SymbolicEigResult {
  * @param options - Optional numeric eigendecomposition options
  * @returns Numeric or symbolic eigendecomposition result
  */
-export function eig(
+export function unifiedEig(
   A: readonly (readonly number[])[] | DenseMatrix,
   options?: Parameters<typeof matrixEig>[1]
 ): ReturnType<typeof matrixEig>;
-export function eig(A: SymMatrixInput): SymbolicEigResult;
-export function eig(
+export function unifiedEig(A: SymMatrixInput): SymbolicEigResult;
+export function unifiedEig(
   A: readonly (readonly number[])[] | DenseMatrix | SymMatrixInput,
   options?: Parameters<typeof matrixEig>[1]
 ): ReturnType<typeof matrixEig> | SymbolicEigResult {
@@ -1060,25 +1055,20 @@ export function symChol(A: SymMatrixInput, triangle: 'upper' | 'lower' = 'upper'
  * @param triangle - `'upper'` (default, MATLAB convention) or `'lower'`
  * @returns Triangular Cholesky factor
  */
-export function chol(
-  A: readonly (readonly number[])[] | DenseMatrix,
+export function unifiedChol(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix;
+export function unifiedChol(A: SymMatrixInput, triangle?: 'upper' | 'lower'): string[][];
+export function unifiedChol(
+  A: Parameters<typeof matrixChol>[0],
   triangle?: 'upper' | 'lower'
-): number[][];
-export function chol(A: SymMatrixInput, triangle?: 'upper' | 'lower'): string[][];
-export function chol(
-  A: readonly (readonly number[])[] | DenseMatrix | SymMatrixInput,
+): number[][] | DenseMatrix;
+export function unifiedChol(
+  A: Parameters<typeof matrixChol>[0] | SymMatrixInput,
   triangle: 'upper' | 'lower' = 'upper'
-): number[][] | string[][] {
+): number[][] | DenseMatrix | string[][] {
   if (isSymbolicMatrixInput(A)) {
     return symChol(A, triangle);
   }
-  const numRows: number[][] = isDenseMatrix(A)
-    ? A.toArray()
-    : (A as readonly (readonly number[])[]).map((r) => [...r]);
-  const { L } = cholesky(numRows);
-  if (triangle === 'lower') return L;
-  const n = L.length;
-  return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => L[j][i]));
+  return matrixChol(A as Parameters<typeof matrixChol>[0], triangle);
 }
 
 /**

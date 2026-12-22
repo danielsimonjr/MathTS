@@ -13,7 +13,7 @@ import {
   type NDImage,
   assert2DImage,
   assertImageFiniteNumber,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   clampScalar,
   extractChannel,
   flatTo2D,
@@ -261,7 +261,11 @@ export function imadjust(
       (lowHighOut as readonly [number, number])[1]
     ),
   ];
-  const g = assertPositiveNumber('imadjust', 'gamma', typeof gamma === 'number' ? gamma : gamma[0]);
+  const g = assertImgPositiveNumber(
+    'imadjust',
+    'gamma',
+    typeof gamma === 'number' ? gamma : gamma[0]
+  );
   if (inRange[0] >= inRange[1]) {
     throw new RangeError('imadjust: lowHighIn must satisfy low < high');
   }
@@ -300,7 +304,7 @@ export function imadjustn(
     assertImageFiniteNumber('imadjustn', 'lowHighOut[0]', lowHighOut[0]),
     assertImageFiniteNumber('imadjustn', 'lowHighOut[1]', lowHighOut[1]),
   ];
-  const g = assertPositiveNumber('imadjustn', 'gamma', gamma);
+  const g = assertImgPositiveNumber('imadjustn', 'gamma', gamma);
   if (inRange[0] >= inRange[1]) {
     throw new RangeError('imadjustn: lowHighIn must satisfy low < high');
   }
@@ -450,10 +454,10 @@ export function decorrstretch(image: Image3D, options: DecorrstretchOptions = {}
   if (options.targetSigma === undefined) {
     targetSigma.set(origSigma);
   } else if (typeof options.targetSigma === 'number') {
-    targetSigma.fill(assertPositiveNumber('decorrstretch', 'targetSigma', options.targetSigma));
+    targetSigma.fill(assertImgPositiveNumber('decorrstretch', 'targetSigma', options.targetSigma));
   } else if (Array.isArray(options.targetSigma) && options.targetSigma.length === nb) {
     for (let b = 0; b < nb; b++) {
-      targetSigma[b] = assertPositiveNumber(
+      targetSigma[b] = assertImgPositiveNumber(
         'decorrstretch',
         `targetSigma[${b}]`,
         options.targetSigma[b]
@@ -641,7 +645,7 @@ export function imsharpen(
   image: Image2D | Image3D,
   options: ImsharpenOptions = {}
 ): Image2D | Image3D {
-  const radius = assertPositiveNumber('imsharpen', 'radius', options.radius ?? 1);
+  const radius = assertImgPositiveNumber('imsharpen', 'radius', options.radius ?? 1);
   const amount = assertImageFiniteNumber('imsharpen', 'amount', options.amount ?? 0.8);
   if (amount < 0) {
     throw new RangeError('imsharpen: amount must be non-negative');

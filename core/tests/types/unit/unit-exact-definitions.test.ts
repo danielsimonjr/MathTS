@@ -168,6 +168,7 @@ const DEFINITIONS: Record<string, Def> = {
   cwt: r(mul(q(100), pound)),
   stick: r(q(115, 1000)), // butter stick as mathjs states it (convention)
   stone: r(mul(q(14), pound)),
+  slug: r(div(lbf, foot)),
   s: r(q(1)),
   second: r(q(1)),
   sec: r(q(1)),

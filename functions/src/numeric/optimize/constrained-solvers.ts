@@ -16,8 +16,8 @@ import { fminbnd } from './scalar-roots.js';
 import { fminLbfgsB, fminunc } from './unconstrained.js';
 import {
   CBRT_EPS,
-  assertCallable,
-  assertFiniteVector,
+  assertOptCallable,
+  assertOptFiniteVector,
   assertKnownOptions,
   vecDot as dot,
   optEyeMatrix,
@@ -50,8 +50,8 @@ function flattenSciPyConstraints(
     if (!c || (c.type !== 'eq' && c.type !== 'ineq')) {
       throw new TypeError(`${fnName}: constraint[${cIdx}].type must be 'eq' or 'ineq'`);
     }
-    assertCallable(fnName, c.fun, `constraints[${cIdx}].fun`);
-    if (c.jac !== undefined) assertCallable(fnName, c.jac, `constraints[${cIdx}].jac`);
+    assertOptCallable(fnName, c.fun, `constraints[${cIdx}].fun`);
+    if (c.jac !== undefined) assertOptCallable(fnName, c.jac, `constraints[${cIdx}].jac`);
     const sample = c.fun(sampleX.slice());
     if (typeof sample === 'number') {
       const entry: FlatConstraint = {
@@ -148,14 +148,14 @@ export function fminSlsqp(
   x0: readonly number[],
   opts: FminSlsqpOptions = {}
 ): OptimizeResult {
-  assertCallable('fminSlsqp', func, 'func');
-  const start = assertFiniteVector('fminSlsqp', x0, 'x0');
+  assertOptCallable('fminSlsqp', func, 'func');
+  const start = assertOptFiniteVector('fminSlsqp', x0, 'x0');
   assertKnownOptions('fminSlsqp', opts, SLSQP_ALLOWED);
 
   const n = start.length;
   const bounds = normalizeBounds('fminSlsqp', opts.bounds, n);
   const userGrad = opts.fprime ?? opts.grad ?? opts.jac;
-  if (userGrad !== undefined) assertCallable('fminSlsqp', userGrad, 'fprime');
+  if (userGrad !== undefined) assertOptCallable('fminSlsqp', userGrad, 'fprime');
 
   const acc = opts.acc ?? opts.ftol ?? opts.tol ?? 1e-6;
   const maxIter = opts.iter ?? opts.maxiter ?? opts.maxIter ?? 100;
@@ -497,8 +497,8 @@ export function fminCobyla(
   x0: readonly number[],
   opts: FminCobylaOptions = {}
 ): OptimizeResult {
-  assertCallable('fminCobyla', func, 'func');
-  const start = assertFiniteVector('fminCobyla', x0, 'x0');
+  assertOptCallable('fminCobyla', func, 'func');
+  const start = assertOptFiniteVector('fminCobyla', x0, 'x0');
   assertKnownOptions('fminCobyla', opts, COBYLA_ALLOWED);
 
   const n = start.length;
@@ -674,7 +674,7 @@ export function trustConstr(
   x0: readonly number[],
   opts: TrustConstrOptions = {}
 ): OptimizeResult {
-  const start = assertFiniteVector('trustConstr', x0, 'x0');
+  const start = assertOptFiniteVector('trustConstr', x0, 'x0');
   const n = start.length;
   const userGrad = opts.grad ?? opts.jac;
   const gtol = opts.gtol ?? 1e-8;
@@ -788,8 +788,8 @@ export function fmincon(
   x0: readonly number[],
   opts: FminconOptions = {}
 ): OptimizeResult {
-  assertCallable('fmincon', fun, 'fun');
-  const start = assertFiniteVector('fmincon', x0, 'x0');
+  assertOptCallable('fmincon', fun, 'fun');
+  const start = assertOptFiniteVector('fmincon', x0, 'x0');
   assertKnownOptions('fmincon', opts, FMINCON_ALLOWED);
 
   const n = start.length;
@@ -853,7 +853,7 @@ export function fmincon(
     }
   }
   if (opts.nonlcon) {
-    assertCallable('fmincon', opts.nonlcon, 'nonlcon');
+    assertOptCallable('fmincon', opts.nonlcon, 'nonlcon');
     const sample = opts.nonlcon(start.slice());
     const nC = sample.c?.length ?? 0;
     const nCeq = sample.ceq?.length ?? 0;
@@ -1051,8 +1051,8 @@ export function fseminf(
   semiInfCons: readonly SemiInfiniteConstraint[],
   opts: FseminfOptions = {}
 ): OptimizeResult {
-  assertCallable('fseminf', fun, 'fun');
-  const start = assertFiniteVector('fseminf', x0, 'x0');
+  assertOptCallable('fseminf', fun, 'fun');
+  const start = assertOptFiniteVector('fseminf', x0, 'x0');
   if (!Array.isArray(semiInfCons)) {
     throw new TypeError('fseminf: semiInfCons must be an array of semi-infinite constraints');
   }
@@ -1060,7 +1060,7 @@ export function fseminf(
 
   for (let j = 0; j < semiInfCons.length; j++) {
     const sc = semiInfCons[j];
-    assertCallable('fseminf', sc?.fun, `semiInfCons[${j}].fun`);
+    assertOptCallable('fseminf', sc?.fun, `semiInfCons[${j}].fun`);
     if (
       !Array.isArray(sc.domain) ||
       sc.domain.length !== 2 ||

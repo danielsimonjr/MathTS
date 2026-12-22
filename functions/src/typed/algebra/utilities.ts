@@ -40,18 +40,134 @@ export function tangentLine(f: (x: number) => number, x0: f64): [f64, f64] {
   return [slope, intercept];
 }
 
+/** Format a real number cleanly for symbolic inequality / algebraic output. */
+function formatCleanNumber(v: number): string {
+  const clean = Object.is(v, -0) ? 0 : v;
+  const rounded = Math.round(clean);
+  if (Math.abs(clean - rounded) <= 1e-12 * Math.max(1, Math.abs(rounded))) {
+    return String(rounded);
+  }
+  return String(Number(clean.toPrecision(12)));
+}
+
+/** Flip a strict/non-strict comparison operator when multiplying an inequality by a negative number. */
+function flipComparisonOp(op: '<' | '<=' | '>' | '>='): '<' | '<=' | '>' | '>=' {
+  if (op === '<') return '>';
+  if (op === '<=') return '>=';
+  if (op === '>') return '<';
+  return '<=';
+}
+
+/** Try to reduce a 1-variable linear or quadratic polynomial inequality (`lhs < rhs`, etc.). */
+function tryReduceInequality(trimmed: string): string | null {
+  const match = trimmed.match(/^(.+?)\s*(<=|>=|<|>)\s*(.+)$/);
+  if (!match) return null;
+  const lhs = match[1].trim();
+  const rawOp = match[2];
+  const rhs = match[3].trim();
+  if (rawOp !== '<' && rawOp !== '<=' && rawOp !== '>' && rawOp !== '>=') return null;
+  // Reject chained inequalities (e.g. a < b < c) or non-single comparisons
+  if (/[<>]/.test(lhs) || /[<>]/.test(rhs)) return null;
+  const diffExpr = `(${lhs}) - (${rhs})`;
+  const varMatches = diffExpr.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [];
+  const vars = [...new Set(varMatches)].sort();
+  if (vars.length > 1) return null;
+
+  let poly: ReturnType<typeof polyFromExpression>;
+  try {
+    poly = polyFromExpression(diffExpr, vars.length === 1 ? vars : ['x']);
+  } catch {
+    return null;
+  }
+
+  let deg = 0;
+  for (const term of poly) {
+    const p = term.powers[0] ?? 0;
+    if (p > deg) deg = p;
+  }
+  if (deg > 2) return null;
+
+  const coeffs = [0, 0, 0];
+  for (const term of poly) {
+    const p = term.powers[0] ?? 0;
+    coeffs[p] += term.coeff;
+  }
+  const [c, b, a] = coeffs;
+  const v = vars[0] ?? 'x';
+  const tol = 1e-12;
+
+  // Degree 0: c op 0
+  if (Math.abs(a) <= tol && Math.abs(b) <= tol) {
+    const holds = rawOp === '<' ? c < 0 : rawOp === '<=' ? c <= 0 : rawOp === '>' ? c > 0 : c >= 0;
+    return holds ? 'true' : 'false';
+  }
+
+  // Degree 1: b*v + c op 0
+  if (Math.abs(a) <= tol) {
+    const op = b < 0 ? flipComparisonOp(rawOp) : rawOp;
+    const root = -c / b;
+    return `${v} ${op} ${formatCleanNumber(root)}`;
+  }
+
+  // Degree 2: a*v^2 + b*v + c op 0 -> normalize to a > 0
+  const op = a < 0 ? flipComparisonOp(rawOp) : rawOp;
+  const an = a < 0 ? -a : a;
+  const bn = a < 0 ? -b : b;
+  const cn = a < 0 ? -c : c;
+  const disc = bn * bn - 4 * an * cn;
+
+  if (disc < -tol) {
+    return op === '>' || op === '>=' ? 'true' : 'false';
+  }
+  if (Math.abs(disc) <= tol) {
+    const r = formatCleanNumber(-bn / (2 * an));
+    if (op === '>') return `${v} != ${r}`;
+    if (op === '>=') return 'true';
+    if (op === '<') return 'false';
+    return `${v} == ${r}`;
+  }
+
+  // Two distinct real roots r1 < r2
+  const sqrtDisc = Math.sqrt(disc);
+  const r1Num = (-bn - sqrtDisc) / (2 * an);
+  const r2Num = (-bn + sqrtDisc) / (2 * an);
+  let r1Str = formatCleanNumber(r1Num);
+  let r2Str = formatCleanNumber(r2Num);
+  // Preserve exact radicals for pure quadratics x^2 op k with positive non-square integer k
+  if (Math.abs(bn) <= tol) {
+    const k = -cn / an;
+    const kInt = Math.round(k);
+    if (kInt > 0 && Math.abs(k - kInt) <= tol) {
+      const sq = Math.round(Math.sqrt(kInt));
+      if (sq * sq !== kInt) {
+        r1Str = `-sqrt(${kInt})`;
+        r2Str = `sqrt(${kInt})`;
+      }
+    }
+  }
+  if (op === '<') return `${r1Str} < ${v} && ${v} < ${r2Str}`;
+  if (op === '<=') return `${r1Str} <= ${v} && ${v} <= ${r2Str}`;
+  if (op === '>') return `${v} < ${r1Str} || ${v} > ${r2Str}`;
+  return `${v} <= ${r1Str} || ${v} >= ${r2Str}`;
+}
+
 /**
- * Reduce an expression to its simplest form.
+ * Reduce an expression or single-variable polynomial inequality to its simplest form.
  *
- * @param expr - Expression string
+ * Evaluates pure numeric expressions and reduces 1-variable linear and quadratic
+ * inequalities (`x^2 < 4` -> `'-2 < x && x < 2'`, `2*x + 1 > 5` -> `'x > 2'`).
+ *
+ * @param expr - Expression or inequality string
  * @returns Reduced expression
  */
 export function reduce(expr: string): string {
   const trimmed = expr.trim();
+  const ineq = tryReduceInequality(trimmed);
+  if (ineq !== null) return ineq;
   try {
     if (/^[\d\s+\-*/().^]+$/.test(trimmed)) {
       const jsExpr = trimmed.replace(/\^/g, '**');
-      const result = Function('"use strict"; return (' + jsExpr + ')')();
+      const result: unknown = Function('"use strict"; return (' + jsExpr + ')')();
       if (typeof result === 'number' && isFinite(result)) {
         return String(result);
       }

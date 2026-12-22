@@ -112,7 +112,7 @@ function requireMatlabDims(fn: string, value: unknown): number[] {
  * @throws TypeError if `x` is `null`, `undefined`, or an unsupported object.
  * @throws RangeError if `x` is a ragged nested array.
  */
-export function length(x: ArrayOpsInput): number {
+export function arrayLength(x: ArrayOpsInput): number {
   const dims = requireMatlabDims('length', x);
   for (let i = 0; i < dims.length; i++) {
     if (dims[i] === 0) return 0;

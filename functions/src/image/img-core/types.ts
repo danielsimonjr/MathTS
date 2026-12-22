@@ -73,7 +73,7 @@ export interface ComplexNDImage {
 }
 
 /** Computes row-major strides for a given N-D shape. */
-export function computeStrides(shape: readonly number[]): number[] {
+export function computeImgStrides(shape: readonly number[]): number[] {
   const ndim = shape.length;
   const strides = new Array<number>(ndim);
   let stride = 1;
@@ -150,7 +150,7 @@ export function flattenND(fn: string, input: unknown): FlatND {
   if (total > 0) {
     fill(input, 0);
   }
-  return { data, shape, strides: computeStrides(shape) };
+  return { data, shape, strides: computeImgStrides(shape) };
 }
 
 /** Reconstructs a nested numeric array of the given `shape` from a flat row-major buffer. */
@@ -343,7 +343,7 @@ export function assertImageFiniteNumber(fn: string, name: string, value: unknown
 }
 
 /** Validates that a value is a finite positive number (`> 0`). */
-export function assertPositiveNumber(fn: string, name: string, value: unknown): number {
+export function assertImgPositiveNumber(fn: string, name: string, value: unknown): number {
   const v = assertImageFiniteNumber(fn, name, value);
   if (v <= 0) {
     throw new RangeError(`${fn}: ${name} must be positive`);

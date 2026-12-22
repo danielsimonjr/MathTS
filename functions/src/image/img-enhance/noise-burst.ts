@@ -10,7 +10,7 @@ import {
   type NDImage,
   assert2DImage,
   assertImageFiniteNumber,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   clampScalar,
   createImageRng,
   drawGaussian,
@@ -333,9 +333,9 @@ export function burstinterpolant(
   if (!Array.isArray(images) || images.length === 0) {
     throw new TypeError('burstinterpolant: images must be a non-empty array of 2-D frames');
   }
-  const sc = assertPositiveNumber('burstinterpolant', 'scale', scale);
-  const sigma = assertPositiveNumber('burstinterpolant', 'sigma', options.sigma ?? 0.5);
-  const robustness = assertPositiveNumber(
+  const sc = assertImgPositiveNumber('burstinterpolant', 'scale', scale);
+  const sigma = assertImgPositiveNumber('burstinterpolant', 'sigma', options.sigma ?? 0.5);
+  const robustness = assertImgPositiveNumber(
     'burstinterpolant',
     'robustness',
     options.robustness ?? 0.15

@@ -46,11 +46,14 @@ export {
   type SolveOptions,
   type SolveResult,
   type ExactSolution,
+  type SymbolicBound,
   solve,
   solveExact,
   implicitDiff,
   summation,
   symbolicProduct,
+  symbolicSum,
+  symbolicProd,
 } from './internal.js';
 export {
   type AssumptionBounds,

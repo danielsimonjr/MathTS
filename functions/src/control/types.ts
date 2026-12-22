@@ -204,7 +204,7 @@ export interface LsimOptions {
 }
 
 /** Output of time-domain simulation functions (`step`, `impulse`, `initial`, `lsim`, `dstep`, `dimpulse`, `dlsim`, `stateResponse`). */
-export interface TimeResponseResult {
+export interface ControlTimeResponseResult {
   /** Time vector. */
   t: number[];
   /** Output trajectory: `number[]` for SISO (or single-output), `number[][]` (`N x outputs`) for multi-output. */

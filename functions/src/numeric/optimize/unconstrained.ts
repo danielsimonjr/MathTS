@@ -20,8 +20,8 @@ import { fminbnd } from './scalar-roots.js';
 import {
   MACHINE_EPS,
   SQRT_EPS,
-  assertCallable,
-  assertFiniteVector,
+  assertOptCallable,
+  assertOptFiniteVector,
   assertKnownOptions,
   choleskySolve,
   vecDot as dot,
@@ -98,8 +98,8 @@ export function fminPowell(
   x0: readonly number[],
   opts: FminPowellOptions = {}
 ): OptimizeResult {
-  assertCallable('fminPowell', f, 'f');
-  const start = assertFiniteVector('fminPowell', x0, 'x0');
+  assertOptCallable('fminPowell', f, 'f');
+  const start = assertOptFiniteVector('fminPowell', x0, 'x0');
   assertKnownOptions('fminPowell', opts, POWELL_ALLOWED);
 
   const n = start.length;
@@ -119,7 +119,7 @@ export function fminPowell(
   let x = projectBounds(start, bounds);
   let fx = evalF(x);
   const direc: number[][] = opts.direc
-    ? opts.direc.map((d) => assertFiniteVector('fminPowell', d, 'direc'))
+    ? opts.direc.map((d) => assertOptFiniteVector('fminPowell', d, 'direc'))
     : optEyeMatrix(n, 1);
 
   const lineMin = (pt: number[], dir: number[], fAtPt: number): { x: number[]; fx: number } => {
@@ -272,13 +272,13 @@ export function fminCg(
   x0: readonly number[],
   opts: FminCgOptions = {}
 ): OptimizeResult {
-  assertCallable('fminCg', f, 'f');
-  const start = assertFiniteVector('fminCg', x0, 'x0');
+  assertOptCallable('fminCg', f, 'f');
+  const start = assertOptFiniteVector('fminCg', x0, 'x0');
   assertKnownOptions('fminCg', opts, CG_ALLOWED);
 
   const n = start.length;
   const userGrad = opts.grad ?? opts.jac;
-  if (userGrad !== undefined) assertCallable('fminCg', userGrad, 'grad');
+  if (userGrad !== undefined) assertOptCallable('fminCg', userGrad, 'grad');
   const gtol = opts.gtol ?? opts.tol ?? 1e-5;
   const maxiter = opts.maxiter ?? opts.maxIter ?? 200 * n;
   const c1 = opts.c1 ?? 1e-4;
@@ -418,15 +418,15 @@ export function fminNcg(
   x0: readonly number[],
   opts: FminNcgOptions = {}
 ): OptimizeResult {
-  assertCallable('fminNcg', f, 'f');
-  const start = assertFiniteVector('fminNcg', x0, 'x0');
+  assertOptCallable('fminNcg', f, 'f');
+  const start = assertOptFiniteVector('fminNcg', x0, 'x0');
   assertKnownOptions('fminNcg', opts, NCG_ALLOWED);
 
   const n = start.length;
   const userGrad = opts.grad ?? opts.jac;
-  if (userGrad !== undefined) assertCallable('fminNcg', userGrad, 'grad');
-  if (opts.hess !== undefined) assertCallable('fminNcg', opts.hess, 'hess');
-  if (opts.hessp !== undefined) assertCallable('fminNcg', opts.hessp, 'hessp');
+  if (userGrad !== undefined) assertOptCallable('fminNcg', userGrad, 'grad');
+  if (opts.hess !== undefined) assertOptCallable('fminNcg', opts.hess, 'hess');
+  if (opts.hessp !== undefined) assertOptCallable('fminNcg', opts.hessp, 'hessp');
 
   const xtol = opts.avextol ?? opts.tol ?? 1e-5;
   const gtol = opts.gtol ?? xtol;
@@ -599,14 +599,14 @@ export function fminLbfgsB(
   x0: readonly number[],
   opts: FminLbfgsBOptions = {}
 ): OptimizeResult {
-  assertCallable('fminLbfgsB', f, 'f');
-  const start = assertFiniteVector('fminLbfgsB', x0, 'x0');
+  assertOptCallable('fminLbfgsB', f, 'f');
+  const start = assertOptFiniteVector('fminLbfgsB', x0, 'x0');
   assertKnownOptions('fminLbfgsB', opts, LBFGSB_ALLOWED);
 
   const n = start.length;
   const bounds = normalizeBounds('fminLbfgsB', opts.bounds, n);
   const userGrad = opts.grad ?? opts.jac;
-  if (userGrad !== undefined) assertCallable('fminLbfgsB', userGrad, 'grad');
+  if (userGrad !== undefined) assertOptCallable('fminLbfgsB', userGrad, 'grad');
   const m = opts.m ?? 10;
   if (!Number.isInteger(m) || m < 1) {
     throw new RangeError('fminLbfgsB: m must be a positive integer');
@@ -881,14 +881,14 @@ export function fminTnc(
   x0: readonly number[],
   opts: FminTncOptions = {}
 ): OptimizeResult {
-  assertCallable('fminTnc', f, 'f');
-  const start = assertFiniteVector('fminTnc', x0, 'x0');
+  assertOptCallable('fminTnc', f, 'f');
+  const start = assertOptFiniteVector('fminTnc', x0, 'x0');
   assertKnownOptions('fminTnc', opts, TNC_ALLOWED);
 
   const n = start.length;
   const bounds = normalizeBounds('fminTnc', opts.bounds, n);
   const userGrad = opts.grad ?? opts.jac;
-  if (userGrad !== undefined) assertCallable('fminTnc', userGrad, 'grad');
+  if (userGrad !== undefined) assertOptCallable('fminTnc', userGrad, 'grad');
   const gtol = opts.gtol ?? opts.tol ?? 1e-6;
   const xtol = opts.xtol ?? 1e-10;
   const ftol = opts.ftol ?? 1e-12;
@@ -1052,7 +1052,7 @@ export function trustNcg(
   x0: readonly number[],
   opts: TrustRegionOptions = {}
 ): OptimizeResult {
-  const start = assertFiniteVector('trustNcg', x0, 'x0');
+  const start = assertOptFiniteVector('trustNcg', x0, 'x0');
   const n = start.length;
   const userGrad = opts.grad ?? opts.jac;
   const gtol = opts.gtol ?? opts.tol ?? 1e-5;
@@ -1187,7 +1187,7 @@ export function doglegMinimize(
   opts: TrustRegionOptions = {},
   exact = false
 ): OptimizeResult {
-  const start = assertFiniteVector('doglegMinimize', x0, 'x0');
+  const start = assertOptFiniteVector('doglegMinimize', x0, 'x0');
   const n = start.length;
   const userGrad = opts.grad ?? opts.jac;
   const gtol = opts.gtol ?? opts.tol ?? 1e-5;
@@ -1371,8 +1371,8 @@ export function fminunc(
   x0: readonly number[],
   opts: FminuncOptions = {}
 ): OptimizeResult {
-  assertCallable('fminunc', fun, 'fun');
-  const start = assertFiniteVector('fminunc', x0, 'x0');
+  assertOptCallable('fminunc', fun, 'fun');
+  const start = assertOptFiniteVector('fminunc', x0, 'x0');
   assertKnownOptions('fminunc', opts, FMINUNC_ALLOWED);
 
   const algorithm = opts.algorithm ?? (opts.hess || opts.hessp ? 'trust-region' : 'quasi-newton');

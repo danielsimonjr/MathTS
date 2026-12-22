@@ -25,7 +25,7 @@ import {
 } from './graph-object.js';
 import {
   assertGraphFiniteNumber,
-  assertNonNegativeInt,
+  assertGraphNonNegativeInt,
   extractSquareAdjacency,
   hasFiniteEdge,
   isGraphLike,
@@ -106,7 +106,7 @@ export function adjacencyList(
   const g = asGraphObject('adjacencyList', input);
   const full = g.toAdjacencyList();
   if (node === undefined) return full;
-  assertNonNegativeInt('adjacencyList', 'distance', distance);
+  assertGraphNonNegativeInt('adjacencyList', 'distance', distance);
   const start = resolveNodeIndex('adjacencyList', g, node);
   if (distance === 0) return [];
   if (distance === 1) return full[start].slice();
@@ -263,7 +263,7 @@ export function addGraphNode(
  * @param attributes - Optional vertex attributes
  * @returns New {@link Graph} or {@link Digraph}
  */
-export const addVertex = addGraphNode;
+export const addGraphVertex = addGraphNode;
 
 /**
  * Return a new graph with edge(s) added (MATLAB `addedge`).

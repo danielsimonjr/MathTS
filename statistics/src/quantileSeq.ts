@@ -12,9 +12,11 @@ import {
   quantileOfSorted,
   quantileOfUnsorted,
   quantilePlan,
+  quantilePlanFromParams,
   type NumpyQuantileMethod,
   type ParsedQuantileOptions,
   type QuantileArith,
+  type QuantileParams,
   type QuantilePlan,
   type QuantileSeqOptions,
 } from './quantile-numpy-methods.js';
@@ -233,6 +235,11 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         prob: Prob | bigint,
         options: QuantileSeqOptions
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(options)),
+      'Array | Matrix, number | BigNumber | bigint, Array': (
+        data: unknown[] | MatrixType,
+        prob: Prob | bigint,
+        params: QuantileParams
+      ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(params)),
       'Array | Matrix, number | BigNumber | bigint, boolean': (
         data: unknown[] | MatrixType,
         prob: Prob | bigint,
@@ -252,6 +259,13 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(options), dim, _quantileSeqProbNumber),
+      'Array | Matrix, number | BigNumber | bigint, Array, number': (
+        data: unknown[] | MatrixType,
+        prob: Prob | bigint,
+        params: QuantileParams,
+        dim: number
+      ): unknown =>
+        _quantileSeqDim(data, prob, parseQuantileThirdArg(params), dim, _quantileSeqProbNumber),
       'Array | Matrix, number | BigNumber | bigint, boolean, number': (
         data: unknown[] | MatrixType,
         prob: Prob | bigint,
@@ -299,6 +313,11 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         p: unknown[] | MatrixType,
         options: QuantileSeqOptions
       ): unknown => _quantileSeqProbCollection(data, p, parseQuantileThirdArg(options)),
+      'Array | Matrix, Array | Matrix, Array': (
+        data: unknown[] | MatrixType,
+        p: unknown[] | MatrixType,
+        params: QuantileParams
+      ): unknown => _quantileSeqProbCollection(data, p, parseQuantileThirdArg(params)),
       'Array | Matrix, Array | Matrix, boolean': (
         data: unknown[] | MatrixType,
         p: unknown[] | MatrixType,
@@ -324,6 +343,13 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
           dim,
           _quantileSeqProbCollection
         ),
+      'Array | Matrix, Array | Matrix, Array, number': (
+        data: unknown[] | MatrixType,
+        prob: unknown[] | MatrixType,
+        params: QuantileParams,
+        dim: number
+      ): unknown =>
+        _quantileSeqDim(data, prob, parseQuantileThirdArg(params), dim, _quantileSeqProbCollection),
       'Array | Matrix, Array | Matrix, boolean, number': (
         data: unknown[] | MatrixType,
         prob: unknown[] | MatrixType,
@@ -458,11 +484,14 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
     function planFor(
       method: NumpyQuantileMethod,
       n: number,
-      p: Prob
+      p: Prob,
+      params?: QuantileParams
     ): QuantilePlan<number | BigNumberType> {
+      const compute = <T>(val: T, ar: QuantileArith<T>): QuantilePlan<T> =>
+        params ? quantilePlanFromParams(params, n, val, ar) : quantilePlan(method, n, val, ar);
       return isBigNumberWithMethods(p)
-        ? quantilePlan(method, n, p as BigNumberType, bigNumberArith())
-        : quantilePlan(method, n, p as number, NUMBER_ARITH);
+        ? compute(p as BigNumberType, bigNumberArith())
+        : compute(p as number, NUMBER_ARITH);
     }
 
     /**
@@ -506,7 +535,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
      *
      * @param {Array | Float32Array | Float64Array} source - Input values
      * @param {Array} probs - Probabilities, each a number or a BigNumber
-     * @param {Object} options - Parsed options (sorted, method, skipNaN)
+     * @param {Object} options - Parsed options (sorted, method, skipNaN, params)
      * @return {Array} one quantile (number, BigNumber, Unit, ...) per probability
      * @private
      */
@@ -516,7 +545,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       options: Options,
       evenlySpaced = false
     ): unknown[] {
-      const { sorted, mode, skipNaN } = options;
+      const { sorted, mode, skipNaN, params } = options;
       // A flat array of numbers (the common case) is read as it is, with no flatten. A nested
       // array, or values that are not numbers, are flattened into a new array, and read again.
       let values: ArrayLike<unknown> = source;
@@ -542,10 +571,12 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         return probs.map((p) => {
           if (isNaNProb(p)) return p;
           if (isNumber(p)) {
-            return ordered ? quantileOfSorted(work, p, mode) : quantileOfUnsorted(work, p, mode);
+            return ordered
+              ? quantileOfSorted(work, p, mode, params)
+              : quantileOfUnsorted(work, p, mode, params);
           }
           // A BigNumber probability: exact BigNumber indexes, and numbers to blend.
-          const plan = planFor(mode, work.length, p);
+          const plan = planFor(mode, work.length, p, params);
           const [left, right] = orderStatistics(work, plan, ordered);
           return plan.leftIdx === plan.rightIdx ? left : blend(left, right, plan.gamma);
         });
@@ -566,14 +597,14 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       const bigintData = typeof flat[0] === 'bigint' && flat.every((x) => typeof x === 'bigint');
       return probs.map((p, i) => {
         if (isNaNProb(p)) return p;
+        const fracProb = evenlySpaced
+          ? new Fraction(i + 1, probs.length + 1)
+          : new Fraction(String(p));
         const plan = bigintData
-          ? quantilePlan(
-              mode,
-              flat.length,
-              evenlySpaced ? new Fraction(i + 1, probs.length + 1) : new Fraction(String(p)),
-              rationalArithmetic
-            )
-          : planFor(mode, flat.length, p);
+          ? params
+            ? quantilePlanFromParams(params, flat.length, fracProb, rationalArithmetic)
+            : quantilePlan(mode, flat.length, fracProb, rationalArithmetic)
+          : planFor(mode, flat.length, p, params);
         const { leftIdx, rightIdx } = plan;
         let left: unknown;
         let right: unknown;

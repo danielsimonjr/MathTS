@@ -18,7 +18,7 @@ import {
   ctrlPolyAdd,
   ctrlPolyMul,
   polyRootsReal,
-  polyScale,
+  ctrlPolyScale,
   ctrlPolySub,
   toFiniteVector,
   trimPoly,
@@ -56,7 +56,7 @@ import { feedback } from './interconnect.js';
  * @example
  * freqs([1], [1, 1], [0, 1, 10]);
  */
-export function freqs(
+export function controlFreqs(
   b: ControlVectorInput,
   a: ControlVectorInput,
   worN?: number | ControlVectorInput
@@ -261,7 +261,7 @@ function bilinearToWPlane(
       const k = pDeg - i; // z^k -> (1+s)^k (1-s)^(d-k)
       const c = poly[i];
       if (c === 0) continue;
-      const term = polyScale(ctrlPolyMul(powPlus[k], powMinus[d - k]), c);
+      const term = ctrlPolyScale(ctrlPolyMul(powPlus[k], powMinus[d - k]), c);
       acc = ctrlPolyAdd(acc, term);
     }
     return trimPoly(acc);

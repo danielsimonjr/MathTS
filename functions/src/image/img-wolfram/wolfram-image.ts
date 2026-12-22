@@ -14,7 +14,7 @@ import {
   type NDImage,
   assert2DImage,
   assertImageFiniteNumber,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   clampScalar,
   extractChannel,
   flatTo2D,
@@ -397,7 +397,7 @@ export function edgeDetect(
   options: EdgeDetectOptions = {}
 ): Image2D {
   const { rows, cols, data } = assert2DImage('edgeDetect', image);
-  const sigma = assertPositiveNumber('edgeDetect', 'radius', radius);
+  const sigma = assertImgPositiveNumber('edgeDetect', 'radius', radius);
   if (edgeThreshold !== undefined) {
     const t = assertImageFiniteNumber('edgeDetect', 'threshold', edgeThreshold);
     if (t < 0) throw new RangeError('edgeDetect: threshold must be non-negative');
@@ -598,7 +598,7 @@ export function imageAdjust(
         brightness = assertImageFiniteNumber('imageAdjust', 'brightness', adjustment[1]);
       }
       if (adjustment.length === 3) {
-        gamma = assertPositiveNumber('imageAdjust', 'gamma', adjustment[2]);
+        gamma = assertImgPositiveNumber('imageAdjust', 'gamma', adjustment[2]);
       }
     } else {
       throw new TypeError('imageAdjust: adjustment must be a number or [c, b?, g?] tuple');

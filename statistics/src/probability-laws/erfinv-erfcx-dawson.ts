@@ -9,8 +9,10 @@
  * Scalar kernels only (number in, number out).
  */
 
+import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { normalQuantile } from '../distribution-functions/cdf-quantile.js';
-import { erfcScalar } from '@danielsimonjr/mathts-core/special';
+import { dawsonCx, erfcScalar, erfcxCx } from '@danielsimonjr/mathts-core/special';
+import { ERFCX_ASYMPTOTIC_MIN, erfcxReal } from './erfcx-real.js';
 
 const SQRT_PI = Math.sqrt(Math.PI);
 const TWO_OVER_SQRT_PI = 2 / SQRT_PI;
@@ -31,40 +33,25 @@ function erfScalarLocal(x: number): number {
   return TWO_OVER_SQRT_PI * sum;
 }
 
-/** Largest argument for which `e^{x²}` stays finite. */
-const ERFCX_OVERFLOW_NEG = -26.64;
-/** Above this, the asymptotic expansion of `erfcx` is used. */
-const ERFCX_ASYMPTOTIC_MIN = 25;
-
-/**
- * `erfcx(x)` for large positive x from the continued fraction (DLMF 7.9.2)
- *
- *   erfcx(x) = 1 / (x sqrt(pi)) / (1 + (1/2)/x^2 / (1 + 1/x^2 / (1 + (3/2)/x^2 / (1 + ...))))
- *
- * evaluated bottom-up. The former four-term asymptotic series was truncated at the
- * 1e-11 level for x near 26 (#1596 BUG-26).
- */
-function erfcxAsymptotic(x: number): number {
-  const inv2x2 = 1 / (2 * x * x);
-  let value = 1;
-  for (let k = 300; k >= 1; k--) {
-    value = 1 + (k * inv2x2) / value;
-  }
-  return 1 / (x * SQRT_PI * value);
-}
-
 /**
  * Scaled complementary error function `erfcx(x) = e^{x²} erfc(x)`.
+ * Supports real `number` and `Complex` inputs.
  *
  * @example
  * erfcx(0) // 1
  * erfcx(1) // 0.42758357615580705
  */
-export function erfcx(x: number): number {
-  if (Number.isNaN(x)) return NaN;
-  if (x < ERFCX_OVERFLOW_NEG) return Infinity;
-  if (x > ERFCX_ASYMPTOTIC_MIN) return erfcxAsymptotic(x);
-  return Math.exp(x * x) * erfcScalar(x);
+export function erfcx(x: number): number;
+export function erfcx(x: Complex): Complex;
+export function erfcx(x: number | Complex): number | Complex {
+  if (isComplex(x)) {
+    const r = erfcxCx({ re: x.re, im: x.im });
+    return new Complex(r.re, r.im);
+  }
+  if (typeof x !== 'number') {
+    throw new TypeError(`erfcx: expected number or Complex, got ${typeof x}`);
+  }
+  return erfcxReal(x);
 }
 
 /** `erfcinv(z)` for `z ∈ (0, 1)`, Newton on `ln erfcx(x) − x² − ln z`. */
@@ -129,6 +116,7 @@ export function erfcinv(y: number): number {
 
 /**
  * Dawson's integral `F(x) = e^{-x²} ∫₀ˣ e^{t²} dt`.
+ * Supports real `number` and `Complex` inputs.
  *
  * Uses the positive series `F(x) = e^{-x²} Σ x^{2n+1}/(n!(2n+1))` for |x| ≤ 25
  * (no cancellation) and a four-term asymptotic expansion beyond.
@@ -137,7 +125,16 @@ export function erfcinv(y: number): number {
  * dawson(0)  // 0
  * dawson(1)  // 0.5380795069127684
  */
-export function dawson(x: number): number {
+export function dawson(x: number): number;
+export function dawson(x: Complex): Complex;
+export function dawson(x: number | Complex): number | Complex {
+  if (isComplex(x)) {
+    const r = dawsonCx({ re: x.re, im: x.im });
+    return new Complex(r.re, r.im);
+  }
+  if (typeof x !== 'number') {
+    throw new TypeError(`dawson: expected number or Complex, got ${typeof x}`);
+  }
   if (Number.isNaN(x)) return NaN;
   const ax = Math.abs(x);
   let value: number;

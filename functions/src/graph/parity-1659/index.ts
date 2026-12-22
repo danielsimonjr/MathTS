@@ -36,7 +36,7 @@ export {
 export {
   addEdge,
   addGraphNode,
-  addVertex,
+  addGraphVertex,
   adjacencyGraph,
   adjacencyList,
   annotationValue,

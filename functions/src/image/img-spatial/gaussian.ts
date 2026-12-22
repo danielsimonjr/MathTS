@@ -14,7 +14,7 @@ import {
   assert2DImage,
   assert3DImage,
   assertImageFiniteNumber,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   extractChannel,
   flatTo2D,
   flatTo3D,
@@ -156,7 +156,7 @@ export function gaussianFilter1d(
   if (typeof cval !== 'number') {
     throw new TypeError('gaussianFilter1d: cval must be a number');
   }
-  const truncate = assertPositiveNumber('gaussianFilter1d', 'truncate', options.truncate ?? 4.0);
+  const truncate = assertImgPositiveNumber('gaussianFilter1d', 'truncate', options.truncate ?? 4.0);
 
   let axis = options.axis ?? -1;
   if (typeof axis !== 'number' || !Number.isInteger(axis)) {
@@ -219,7 +219,7 @@ export function gaussianFilter(
   if (typeof cval !== 'number') {
     throw new TypeError('gaussianFilter: cval must be a number');
   }
-  const truncate = assertPositiveNumber('gaussianFilter', 'truncate', options.truncate ?? 4.0);
+  const truncate = assertImgPositiveNumber('gaussianFilter', 'truncate', options.truncate ?? 4.0);
 
   let axes: number[];
   if (options.axes !== undefined) {
@@ -319,8 +319,8 @@ export function imgaussfilt(
 
   const { rows, cols, data } = assert2DImage('imgaussfilt', image);
   const sigs = normalizeAxisParam('imgaussfilt', 'sigma', sigma, 2);
-  const sy = assertPositiveNumber('imgaussfilt', 'sigma[0]', sigs[0]);
-  const sx = assertPositiveNumber('imgaussfilt', 'sigma[1]', sigs[1]);
+  const sy = assertImgPositiveNumber('imgaussfilt', 'sigma[0]', sigs[0]);
+  const sx = assertImgPositiveNumber('imgaussfilt', 'sigma[1]', sigs[1]);
 
   let fSizes: number[];
   if (options.filterSize !== undefined) {
@@ -368,9 +368,9 @@ export function imgaussfilt3(
 ): Image3D {
   const { depth, rows, cols, data } = assert3DImage('imgaussfilt3', volume);
   const sigs = normalizeAxisParam('imgaussfilt3', 'sigma', sigma, 3);
-  const s0 = assertPositiveNumber('imgaussfilt3', 'sigma[0]', sigs[0]);
-  const s1 = assertPositiveNumber('imgaussfilt3', 'sigma[1]', sigs[1]);
-  const s2 = assertPositiveNumber('imgaussfilt3', 'sigma[2]', sigs[2]);
+  const s0 = assertImgPositiveNumber('imgaussfilt3', 'sigma[0]', sigs[0]);
+  const s1 = assertImgPositiveNumber('imgaussfilt3', 'sigma[1]', sigs[1]);
+  const s2 = assertImgPositiveNumber('imgaussfilt3', 'sigma[2]', sigs[2]);
 
   let fSizes: number[];
   if (options.filterSize !== undefined) {

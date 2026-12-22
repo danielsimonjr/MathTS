@@ -12,7 +12,7 @@ import {
   type Image2D,
   type Image3D,
   assert2DImage,
-  assertPositiveNumber,
+  assertImgPositiveNumber,
   extractChannel,
   flatTo2D,
   flattenND,
@@ -95,7 +95,7 @@ export function imbilatfilt(
   spatialSigma: number = 1,
   options: ImbilatfiltOptions = {}
 ): Image2D | Image3D {
-  const sSigma = assertPositiveNumber('imbilatfilt', 'spatialSigma', spatialSigma);
+  const sSigma = assertImgPositiveNumber('imbilatfilt', 'spatialSigma', spatialSigma);
   const nhoodSize = options.neighborhoodSize ?? 2 * Math.ceil(2 * sSigma) + 1;
   if (!Number.isInteger(nhoodSize) || nhoodSize < 1 || nhoodSize % 2 === 0) {
     throw new RangeError('imbilatfilt: neighborhoodSize must be a positive odd integer');
@@ -129,7 +129,7 @@ export function imbilatfilt(
     }
     const rangeVar =
       degreeOfSmoothing !== undefined
-        ? assertPositiveNumber('imbilatfilt', 'degreeOfSmoothing', degreeOfSmoothing)
+        ? assertImgPositiveNumber('imbilatfilt', 'degreeOfSmoothing', degreeOfSmoothing)
         : 0.01 * Math.pow(dynamicRange(flat.data), 2);
     const twoRangeVar = 2 * rangeVar;
     const out = new Float64Array(flat.data.length);
@@ -188,7 +188,7 @@ export function imbilatfilt(
   const { rows, cols, data } = assert2DImage('imbilatfilt', image);
   const rangeVar =
     degreeOfSmoothing !== undefined
-      ? assertPositiveNumber('imbilatfilt', 'degreeOfSmoothing', degreeOfSmoothing)
+      ? assertImgPositiveNumber('imbilatfilt', 'degreeOfSmoothing', degreeOfSmoothing)
       : 0.01 * Math.pow(dynamicRange(data), 2);
   const twoRangeVar = 2 * rangeVar;
   const out = new Float64Array(rows * cols);
@@ -296,7 +296,7 @@ export function imguidedfilter(
   }
   const eps =
     options.degreeOfSmoothing !== undefined
-      ? assertPositiveNumber('imguidedfilter', 'degreeOfSmoothing', options.degreeOfSmoothing)
+      ? assertImgPositiveNumber('imguidedfilter', 'degreeOfSmoothing', options.degreeOfSmoothing)
       : 0.01 * Math.pow(dynamicRange(g.data), 2);
 
   const { rows, cols } = p;
@@ -404,7 +404,7 @@ export function imnlmfilt(
   }
   const h =
     options.degreeOfSmoothing !== undefined
-      ? assertPositiveNumber('imnlmfilt', 'degreeOfSmoothing', options.degreeOfSmoothing)
+      ? assertImgPositiveNumber('imnlmfilt', 'degreeOfSmoothing', options.degreeOfSmoothing)
       : Math.max(1e-6, estimateNoiseSigma(data, rows, cols));
 
   const searchRad = Math.floor(searchSize / 2);

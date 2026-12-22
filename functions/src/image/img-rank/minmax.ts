@@ -10,7 +10,7 @@ import {
   type BoundaryMode,
   type CanonicalBoundaryMode,
   type NDImage,
-  computeStrides,
+  computeImgStrides,
   flattenND,
   normalizeAxisParam,
   unflattenND,
@@ -69,7 +69,7 @@ export function extremum1dFlat(
   }
 
   const n = shape[axis]!;
-  const strides = computeStrides(shape);
+  const strides = computeImgStrides(shape);
   const stride = strides[axis]!;
   const outerStride = stride * n;
   const center = Math.floor(size / 2) + origin;

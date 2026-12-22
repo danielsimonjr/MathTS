@@ -23,6 +23,17 @@ export {
   logisticPDF,
   logisticCDF,
   logisticQuantile,
+  betaincinv,
+  gammaincinv,
+  gammainccinv,
+  bdtr,
+  chdtri,
+  entr,
+  gdtr,
+  gdtrix,
+  klDiv,
+  nbdtr,
+  pdtr,
 } from './distributions/cdf-quantile.js';
 
 export { moment, skewness, kurtosis, rankdata } from './reductions/moments.js';

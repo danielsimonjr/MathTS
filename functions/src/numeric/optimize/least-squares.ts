@@ -13,6 +13,7 @@
  * @packageDocumentation
  */
 
+import { findConstant } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   arrayFind,
@@ -27,14 +28,14 @@ import { OptimizeResult } from './results.js';
 import {
   CBRT_EPS,
   SQRT_EPS,
-  assertCallable,
-  assertFiniteVector,
+  assertOptCallable,
+  assertOptFiniteVector,
   assertKnownOptions,
-  choleskyFactor,
+  optCholeskyFactor,
   choleskySolve,
   convergenceError,
   vecDot as dot,
-  invertSquareMatrix,
+  invertOptSquareMatrix,
   matTVec,
   optMatVec,
   norm2,
@@ -42,7 +43,7 @@ import {
   normalizeBounds,
   projectBounds,
   qrLeastSquares,
-  solveLinear,
+  optSolveLinear,
   solveLower,
   type BoxBoundsInput,
 } from './validation.js';
@@ -134,8 +135,8 @@ export function leastSquaresNonlinear(
   x0: readonly number[],
   opts: LeastSquaresNonlinearOptions = {}
 ): OptimizeResult {
-  assertCallable('leastSquaresNonlinear', fun, 'fun');
-  const start = assertFiniteVector('leastSquaresNonlinear', x0, 'x0');
+  assertOptCallable('leastSquaresNonlinear', fun, 'fun');
+  const start = assertOptFiniteVector('leastSquaresNonlinear', x0, 'x0');
   assertKnownOptions('leastSquaresNonlinear', opts, LSQ_NL_ALLOWED);
 
   const n = start.length;
@@ -324,7 +325,7 @@ export function leastSquaresNonlinear(
         let cand = choleskySolve(A, negG);
         if (!cand) {
           try {
-            cand = solveLinear(A, negG, 'leastSquaresNonlinear', 1e-14);
+            cand = optSolveLinear(A, negG, 'leastSquaresNonlinear', 1e-14);
           } catch {
             cand = null;
           }
@@ -361,7 +362,7 @@ export function leastSquaresNonlinear(
         let cand = choleskySolve(A, negG);
         if (!cand) {
           try {
-            cand = solveLinear(A, negG, 'leastSquaresNonlinear', 1e-14);
+            cand = optSolveLinear(A, negG, 'leastSquaresNonlinear', 1e-14);
           } catch {
             lambda *= 10;
             continue;
@@ -533,7 +534,7 @@ export function lsqnonlin(
   ub?: readonly (number | null | undefined)[],
   opts: LsqnonlinOptions = {}
 ): MatlabLsqResult {
-  const start = assertFiniteVector('lsqnonlin', x0, 'x0');
+  const start = assertOptFiniteVector('lsqnonlin', x0, 'x0');
   const n = start.length;
   const bounds: BoxBoundsInput | undefined =
     opts.bounds ??
@@ -650,10 +651,10 @@ export function curveFit(
   p0: readonly number[],
   opts: CurveFitOptions = {}
 ): CurveFitResult {
-  assertCallable('curveFit', f, 'f');
-  const xs = assertFiniteVector('curveFit', xdata, 'xdata');
-  const ys = assertFiniteVector('curveFit', ydata, 'ydata');
-  const start = assertFiniteVector('curveFit', p0, 'p0');
+  assertOptCallable('curveFit', f, 'f');
+  const xs = assertOptFiniteVector('curveFit', xdata, 'xdata');
+  const ys = assertOptFiniteVector('curveFit', ydata, 'ydata');
+  const start = assertOptFiniteVector('curveFit', p0, 'p0');
   if (xs.length !== ys.length) {
     throw new RangeError(
       `curveFit: xdata length (${xs.length}) must match ydata length (${ys.length})`
@@ -674,12 +675,12 @@ export function curveFit(
       if (S.length !== m || S.some((row) => row.length !== m)) {
         throw new RangeError(`curveFit: 2-D sigma must be ${m} x ${m}`);
       }
-      cholL = choleskyFactor(S);
+      cholL = optCholeskyFactor(S);
       if (!cholL) {
         throw new RangeError('curveFit: 2-D sigma covariance matrix must be positive definite');
       }
     } else {
-      const sVec = assertFiniteVector('curveFit', opts.sigma, 'sigma');
+      const sVec = assertOptFiniteVector('curveFit', opts.sigma, 'sigma');
       if (sVec.length !== m) {
         throw new RangeError(
           `curveFit: sigma length (${sVec.length}) must match ydata length (${m})`
@@ -740,7 +741,7 @@ export function curveFit(
   }
 
   let pcov: number[][];
-  const invJtJ = invertSquareMatrix(JtJ);
+  const invJtJ = invertOptSquareMatrix(JtJ);
   if (!invJtJ || (!absoluteSigma && m <= n)) {
     pcov = Array.from({ length: n }, () => new Array<number>(n).fill(Infinity));
   } else {
@@ -779,9 +780,9 @@ export function lsqcurvefit(
   ub?: readonly (number | null | undefined)[],
   opts: LsqnonlinOptions = {}
 ): MatlabLsqResult {
-  assertCallable('lsqcurvefit', f, 'f');
-  const xs = assertFiniteVector('lsqcurvefit', xdata, 'xdata');
-  const ys = assertFiniteVector('lsqcurvefit', ydata, 'ydata');
+  assertOptCallable('lsqcurvefit', f, 'f');
+  const xs = assertOptFiniteVector('lsqcurvefit', xdata, 'xdata');
+  const ys = assertOptFiniteVector('lsqcurvefit', ydata, 'ydata');
   if (xs.length !== ys.length) {
     throw new RangeError('lsqcurvefit: xdata and ydata must have the same length');
   }
@@ -857,7 +858,7 @@ export function lsqLinear(
   opts: LsqLinearOptions = {}
 ): OptimizeResult {
   const A = toDense2D('lsqLinear', AInput, 'A');
-  const b = assertFiniteVector('lsqLinear', bInput, 'b');
+  const b = assertOptFiniteVector('lsqLinear', bInput, 'b');
   assertKnownOptions('lsqLinear', opts, LSQ_LINEAR_ALLOWED);
 
   const m = A.length;
@@ -1031,7 +1032,7 @@ export function lsqlin(
   opts: LsqlinOptions = {}
 ): LsqlinResult {
   const C = toDense2D('lsqlin', CInput, 'C');
-  const d = assertFiniteVector('lsqlin', dInput, 'd');
+  const d = assertOptFiniteVector('lsqlin', dInput, 'd');
   assertKnownOptions('lsqlin', opts, LSQLIN_ALLOWED);
 
   const m = C.length;
@@ -1136,7 +1137,7 @@ export function mldivideNumeric(AInput: unknown, BInput: unknown): number[] | nu
     }
     if (m === n) {
       try {
-        return solveLinear(A, rhs, 'mldivide', 1e-13);
+        return optSolveLinear(A, rhs, 'mldivide', 1e-13);
       } catch {
         // Rank-deficient square system: fall back to minimum-norm QR least squares.
         return qrLeastSquares(A, rhs).x;
@@ -1149,7 +1150,7 @@ export function mldivideNumeric(AInput: unknown, BInput: unknown): number[] | nu
   if (BInput instanceof DenseMatrix || BInput instanceof SparseMatrix) {
     const raw = BInput.toArray();
     if (Array.isArray(raw) && raw.length > 0 && !Array.isArray(raw[0])) {
-      return solveOne(assertFiniteVector('mldivide', raw, 'b'));
+      return solveOne(assertOptFiniteVector('mldivide', raw, 'b'));
     }
     const B = toDense2D('mldivide', BInput, 'B');
     const k = B[0].length;
@@ -1170,7 +1171,7 @@ export function mldivideNumeric(AInput: unknown, BInput: unknown): number[] | nu
     return Array.from({ length: n }, (_, i) => Array.from({ length: k }, (_, c) => cols[c][i]));
   }
 
-  const bVec = assertFiniteVector('mldivide', BInput, 'b');
+  const bVec = assertOptFiniteVector('mldivide', BInput, 'b');
   return solveOne(bVec);
 }
 
@@ -1218,13 +1219,13 @@ export function minerr(
   guess: readonly number[],
   opts: SolveBlockOptions = {}
 ): MinerrResult {
-  const start = assertFiniteVector('minerr', guess, 'guess');
+  const start = assertOptFiniteVector('minerr', guess, 'guess');
   assertKnownOptions('minerr', opts, SOLVE_BLOCK_ALLOWED);
 
   const evalEq: (x: number[]) => number[] = Array.isArray(equations)
     ? (x) => (equations as ReadonlyArray<(v: number[]) => number>).map((fn) => fn(x))
     : (() => {
-        assertCallable('minerr', equations, 'equations');
+        assertOptCallable('minerr', equations, 'equations');
         return equations as (x: number[]) => number[];
       })();
 
@@ -1323,38 +1324,44 @@ function isSolveBlockCall(first: unknown, second: unknown): first is SolveBlockE
 }
 
 /**
- * Unified `find` supporting both:
- * 1. **Mathcad `Find`**: solve a system of nonlinear equations `F(x) = 0`, optionally subject to
+ * Unified `find` supporting:
+ * 1. **SciPy `scipy.constants.find`**: return matching CODATA constant names when called with no
+ *    arguments or a string query.
+ * 2. **Mathcad `Find`**: solve a system of nonlinear equations `F(x) = 0`, optionally subject to
  *    inequality constraints `g(x) <= 0` and box `bounds` (when the first argument is a function
  *    or array of functions). Throws `NumericError` if no exact feasible solution satisfying
  *    `||F(x)||_2 <= tol` is found.
- * 2. **MATLAB `find`**: return linear indices of nonzero (truthy) elements of a scalar, array,
+ * 3. **MATLAB `find`**: return linear indices of nonzero (truthy) elements of a scalar, array,
  *    TypedArray, Matrix, or Tensor, with optional limit `k`, direction `'first' | 'last'`,
  *    and `{ oneBased, order }` options.
  *
- * @param first - Residual function(s) for solve-block mode, or array/scalar input for MATLAB mode.
+ * @param first - Optional constant substring (SciPy), residual function(s) (solve-block), or array/scalar input (MATLAB).
  * @param second - Initial guess vector (solve-block), or optional `k` / options (MATLAB).
  * @param third - Optional {@link SolveBlockOptions} (solve-block), or direction / options (MATLAB).
  * @param fourth - Optional {@link ArrayFindOptions} (MATLAB).
- * @returns Solution vector `x` (solve-block) or array of linear indices (MATLAB).
+ * @returns Matching constant names (SciPy), solution vector `x` (solve-block), or linear indices (MATLAB).
  */
-export function find(
+export function unifiedFind(sub?: string): string[];
+export function unifiedFind(
   equations: ((x: number[]) => number[]) | ReadonlyArray<(x: number[]) => number>,
   guess: readonly number[],
   opts?: SolveBlockOptions
 ): number[];
-export function find(
+export function unifiedFind(
   x: ArrayOpsInput,
   k?: number | ArrayFindOptions,
   direction?: ArrayFindDirection | ArrayFindOptions,
   options?: ArrayFindOptions
 ): number[];
-export function find(
-  first: unknown,
+export function unifiedFind(
+  first?: unknown,
   second?: unknown,
   third?: unknown,
   fourth?: unknown
-): number[] {
+): string[] | number[] {
+  if (arguments.length === 0 || typeof first === 'string') {
+    return findConstant(first as string | undefined);
+  }
   if (isSolveBlockCall(first, second)) {
     const opts = (third ?? {}) as SolveBlockOptions;
     const tol = opts.tol ?? 1e-8;

@@ -63,7 +63,7 @@ export function assertKnownOptions(
  * @param fn - Candidate callback.
  * @param label - Parameter name for the error message.
  */
-export function assertCallable(fnName: string, fn: unknown, label = 'f'): void {
+export function assertOptCallable(fnName: string, fn: unknown, label = 'f'): void {
   if (typeof fn !== 'function') {
     throw new TypeError(`${fnName}: ${label} must be a function`);
   }
@@ -77,7 +77,7 @@ export function assertCallable(fnName: string, fn: unknown, label = 'f'): void {
  * @param label - Parameter name for the error message.
  * @returns The validated finite number.
  */
-export function assertFiniteScalar(fnName: string, x: unknown, label = 'x'): number {
+export function assertOptFiniteScalar(fnName: string, x: unknown, label = 'x'): number {
   if (typeof x !== 'number' || !Number.isFinite(x)) {
     throw new TypeError(`${fnName}: ${label} must be a finite number`);
   }
@@ -94,7 +94,7 @@ export function assertFiniteScalar(fnName: string, x: unknown, label = 'x'): num
  * @param allowEmpty - Whether an empty array is permitted (default `false`).
  * @returns Fresh finite `number[]`.
  */
-export function assertFiniteVector(
+export function assertOptFiniteVector(
   fnName: string,
   input: unknown,
   label = 'x0',
@@ -321,7 +321,7 @@ export function optEyeMatrix(n: number, scale = 1): number[][] {
  * @param pivotTol - Relative pivot cancellation tolerance (default `1e-14`).
  * @returns Solution vector `x`.
  */
-export function solveLinear(
+export function optSolveLinear(
   A: readonly (readonly number[])[],
   b: readonly number[],
   fnName = 'optimize',
@@ -338,7 +338,7 @@ export function solveLinear(
  * @param A - Symmetric matrix.
  * @returns Lower-triangular factor `L`, or `null` if not positive definite.
  */
-export function choleskyFactor(A: readonly (readonly number[])[]): number[][] | null {
+export function optCholeskyFactor(A: readonly (readonly number[])[]): number[][] | null {
   const n = A.length;
   const L: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
   for (let i = 0; i < n; i++) {
@@ -395,7 +395,7 @@ export function choleskySolve(
   A: readonly (readonly number[])[],
   b: readonly number[]
 ): number[] | null {
-  const L = choleskyFactor(A);
+  const L = optCholeskyFactor(A);
   if (!L) return null;
   return solveUpperFromLowerT(L, solveLower(L, b));
 }
@@ -404,7 +404,7 @@ export function choleskySolve(
  * Compute symmetric matrix inverse via Cholesky or pivoted elimination.
  * Returns `null` if `A` is singular.
  */
-export function invertSquareMatrix(A: readonly (readonly number[])[]): number[][] | null {
+export function invertOptSquareMatrix(A: readonly (readonly number[])[]): number[][] | null {
   const n = A.length;
   const inv: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
   for (let col = 0; col < n; col++) {
@@ -412,7 +412,7 @@ export function invertSquareMatrix(A: readonly (readonly number[])[]): number[][
     e[col] = 1;
     let x: number[];
     try {
-      x = solveLinear(A, e, 'invertSquareMatrix', 1e-14);
+      x = optSolveLinear(A, e, 'invertOptSquareMatrix', 1e-14);
     } catch {
       return null;
     }
@@ -539,7 +539,7 @@ export function qrLeastSquares(
       }
     }
     const yr = y.slice(0, rank);
-    const w = choleskySolve(G, yr) ?? solveLinear(G, yr, 'qrLeastSquares', 1e-14);
+    const w = choleskySolve(G, yr) ?? optSolveLinear(G, yr, 'qrLeastSquares', 1e-14);
     for (let c = 0; c < n; c++) {
       let s = 0;
       for (let i = 0; i < rank; i++) s += Rr[i][c] * w[i];

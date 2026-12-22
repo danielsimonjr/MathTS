@@ -12,7 +12,7 @@ import {
   type Image2D,
   type NDImage,
   assert2DImage,
-  computeStrides,
+  computeImgStrides,
   flatTo2D,
   flattenND,
   unflattenND,
@@ -46,7 +46,7 @@ export function fftNDFlat(
   }
 
   const ndim = shape.length;
-  const strides = computeStrides(shape);
+  const strides = computeImgStrides(shape);
 
   for (let axis = 0; axis < ndim; axis++) {
     const n = shape[axis]!;
@@ -98,7 +98,7 @@ export function circShiftFlat(
   const out = new Float64Array(total);
   if (total === 0) return out;
   const ndim = shape.length;
-  const strides = computeStrides(shape);
+  const strides = computeImgStrides(shape);
 
   const normShifts = new Int32Array(ndim);
   for (let d = 0; d < ndim; d++) {
@@ -184,8 +184,8 @@ export function psf2otf(psf: NDImage, outSize?: readonly number[]): ComplexNDIma
   let total = 1;
   for (const s of targetShape) total *= s;
   const padded = new Float64Array(total);
-  const psfStrides = computeStrides(paddedPsfShape);
-  const outStrides = computeStrides(targetShape);
+  const psfStrides = computeImgStrides(paddedPsfShape);
+  const outStrides = computeImgStrides(targetShape);
 
   // Copy PSF into top-left corner of padded buffer
   for (let i = 0; i < flat.data.length; i++) {
@@ -291,8 +291,8 @@ export function otf2psf(otf: ComplexNDImage | NDImage, outSize?: readonly number
   let outTotal = 1;
   for (const s of targetShape) outTotal *= s;
   const cropped = new Float64Array(outTotal);
-  const inStrides = computeStrides(otfShape);
-  const outStrides = computeStrides(targetShape);
+  const inStrides = computeImgStrides(otfShape);
+  const outStrides = computeImgStrides(targetShape);
 
   for (let i = 0; i < outTotal; i++) {
     let rem = i;

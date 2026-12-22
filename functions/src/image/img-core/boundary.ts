@@ -16,7 +16,7 @@ import {
   type BoundaryMode,
   type CanonicalBoundaryMode,
   type NDImage,
-  computeStrides,
+  computeImgStrides,
   flattenND,
   unflattenND,
 } from './types.js';
@@ -189,7 +189,7 @@ export function padarray(
   }
 
   const outData = new Float64Array(outTotal);
-  const outStrides = computeStrides(outShape);
+  const outStrides = computeImgStrides(outShape);
 
   // Precompute mapped coordinate lookup tables along each axis
   const lut: Int32Array[] = new Array<Int32Array>(ndim);

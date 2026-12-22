@@ -6,6 +6,7 @@ import {
   scalarCollectionSignatures,
   modKernels,
 } from './arithmetic-helpers.js';
+import { buildBinaryCollectionRows } from '../ufuncs/helpers.js';
 import {
   DimensionError,
   bigintToNumber,
@@ -260,12 +261,31 @@ export const mod = mathTyped('mod', {
   ),
 });
 
+function floorDivideNumber(a: f64, b: f64): f64 {
+  if (b === 0 || !Number.isFinite(a) || !Number.isFinite(b)) {
+    if (Number.isNaN(a) || Number.isNaN(b)) return NaN;
+    if (b === 0) return a === 0 ? NaN : Math.floor(a / b);
+    if (!Number.isFinite(a)) return NaN;
+    if (a === 0) return a / b;
+    return a > 0 === b > 0 ? 0 : -1;
+  }
+  // a − mod(a, b) is a multiple of b; its quotient is an integer up to rounding.
+  return Math.round((a - modWithFloor(a, b, floorNumberSnapped)) / b);
+}
+
+function floorDivideBigint(a: i64, b: i64): i64 {
+  if (b === 0n) throw new RangeError('floorDivide: division by zero');
+  const q = a / b;
+  return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
+}
+
+const floorDivideHolder: { fn?: ScalarOp } = {};
+
 /**
  * Floored integer division: the largest integer q with q·b ≤ a for b > 0 (the smallest with
  * q·b ≥ a for b < 0), so that `a = floorDivide(a, b) * b + mod(a, b)` with the floored `mod`
- * (the sign of the divisor). Two bigints give the exact bigint (`divide` of two bigints is the
- * exact Fraction since #1872), a Fraction or a BigNumber the integer of its type, two numbers a
- * number. A zero divisor: a RangeError for bigints, Infinity/NaN for numbers (floor of a / 0).
+ * (the sign of the divisor). Supports scalars, `Float64Array`, `Array`, and `Matrix` operands
+ * with NumPy-style broadcasting. A zero divisor: a RangeError for bigints, Infinity/NaN for numbers.
  *
  * @example
  * floorDivide(7n, 2n)   // 3n
@@ -273,19 +293,17 @@ export const mod = mathTyped('mod', {
  * floorDivide(7, -2)    // -4
  */
 export const floorDivide = mathTyped('floorDivide', {
-  'number, number': (a: f64, b: f64): f64 => {
-    if (b === 0 || !Number.isFinite(a) || !Number.isFinite(b)) return Math.floor(a / b);
-    // a − mod(a, b) is a multiple of b; its quotient is an integer up to rounding.
-    return Math.round((a - modWithFloor(a, b, floorNumberSnapped)) / b);
-  },
-  'bigint, bigint': (a: i64, b: i64): i64 => {
-    if (b === 0n) throw new RangeError('floorDivide: division by zero');
-    const q = a / b;
-    return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
-  },
+  'number, number': (a: f64, b: f64): f64 => floorDivideNumber(a, b),
+  'bigint, bigint': (a: i64, b: i64): i64 => floorDivideBigint(a, b),
+  'number, bigint': (n: f64, b: i64): i64 | f64 =>
+    Number.isInteger(n) ? floorDivideBigint(BigInt(n), b) : floorDivideNumber(n, bigintToNumber(b)),
+  'bigint, number': (b: i64, n: f64): i64 | f64 =>
+    Number.isInteger(n) ? floorDivideBigint(b, BigInt(n)) : floorDivideNumber(bigintToNumber(b), n),
   'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => a.divide(b).floor(),
   'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber => a.div(b).floor(),
+  ...buildBinaryCollectionRows(floorDivideHolder, floorDivideNumber, MOD_SCALAR_TYPES),
 });
+floorDivideHolder.fn = floorDivide as ScalarOp;
 modForNumberPath.fn = mod;
 
 /**
@@ -489,10 +507,25 @@ function matrixNorm(data: f64[][], p: f64 | string = 2): f64 {
     }
     return max;
   }
-  if (p === 2) {
-    // An infinite entry gives Infinity, also with a NaN entry; else a NaN entry gives NaN (the
-    // IEEE rule of `hypot`, #1259). The singular value iteration cannot read a non-finite entry
-    // (#1285).
+  if (p === -1) {
+    let min = Infinity;
+    for (let j = 0; j < cols; j++) {
+      let s = 0;
+      for (let i = 0; i < rows; i++) s += Math.abs(data[i][j]);
+      if (s < min) min = s;
+    }
+    return min;
+  }
+  if (p === -Infinity || p === '-inf') {
+    let min = Infinity;
+    for (let i = 0; i < rows; i++) {
+      let s = 0;
+      for (let j = 0; j < cols; j++) s += Math.abs(data[i][j]);
+      if (s < min) min = s;
+    }
+    return min;
+  }
+  if (p === 2 || p === -2 || p === 'nuc') {
     let nan = false;
     for (const row of data) {
       for (const x of row) {
@@ -501,11 +534,14 @@ function matrixNorm(data: f64[][], p: f64 | string = 2): f64 {
       }
     }
     if (nan) return NaN;
-    // spectral norm = largest singular value
     const sv = singularValues(data);
-    return sv.length > 0 ? Math.max(...sv) : 0;
+    if (sv.length === 0) return 0;
+    if (p === 'nuc') return pairwiseSum(sv);
+    return p === 2 ? sv[0] : sv[sv.length - 1];
   }
-  throw new Error(`Unsupported matrix norm p=${String(p)} (use 'fro', 1, 2, or Infinity)`);
+  throw new Error(
+    `Unsupported matrix norm p=${String(p)} (use 'fro', 'nuc', 1, -1, 2, -2, Infinity, or -Infinity)`
+  );
 }
 
 /** True when every leaf of a 1-D or 2-D array is a number. */
@@ -594,6 +630,70 @@ function unitArrayNorm(arr: unknown[], p?: f64 | string): unknown {
   return wrapped;
 }
 
+/** Normalize a single axis index into `[0, ndim)`. */
+function resolveNormAxis(axis: number, ndim: number): number {
+  const a = axis < 0 ? axis + ndim : axis;
+  if (!Number.isInteger(a) || a < 0 || a >= ndim) {
+    throw new RangeError(`norm: axis ${axis} is out of bounds for array of dimension ${ndim}`);
+  }
+  return a;
+}
+
+/** Compute axis-aware norm on a 1-D or 2-D array (NumPy `axis` / `keepdims` semantics). */
+function axisArrayNorm(
+  arr: unknown[],
+  p: f64 | string | undefined,
+  axis: number | number[] | undefined,
+  keepdims: boolean
+): unknown {
+  if (axis === undefined) {
+    const val = arrayNorm(arr, p);
+    if (!keepdims) return val;
+    return is2DArray(arr) ? [[val]] : [val];
+  }
+  if (Array.isArray(axis)) {
+    if (axis.length === 1) return axisArrayNorm(arr, p, axis[0], keepdims);
+    if (axis.length === 2 && is2DArray(arr)) {
+      const a0 = resolveNormAxis(axis[0], 2);
+      const a1 = resolveNormAxis(axis[1], 2);
+      if (a0 === a1) throw new RangeError('norm: duplicate axis');
+      const mat =
+        a0 === 0 ? arr : (arr[0] as unknown[]).map((_, j) => arr.map((r) => (r as unknown[])[j]));
+      const val = arrayNorm(mat, p);
+      return keepdims ? [[val]] : val;
+    }
+    throw new RangeError('norm: invalid axis tuple for array');
+  }
+  if (!is2DArray(arr)) {
+    resolveNormAxis(axis, 1);
+    const val = arrayNorm(arr, p);
+    return keepdims ? [val] : val;
+  }
+  const ax = resolveNormAxis(axis, 2);
+  const rows = arr as unknown[][];
+  const m = rows.length;
+  const n = rows[0].length;
+  if (ax === 1) {
+    const out = rows.map((row) => arrayNorm(row, p));
+    return keepdims ? out.map((v) => [v]) : out;
+  }
+  const out: unknown[] = [];
+  for (let j = 0; j < n; j++) {
+    const col: unknown[] = new Array(m);
+    for (let i = 0; i < m; i++) col[i] = rows[i][j];
+    out.push(arrayNorm(col, p));
+  }
+  return keepdims ? [out] : out;
+}
+
+/** Parse `{ ord?, p?, axis?, keepdims? }` option object for `norm`. */
+function optionsArrayNorm(arr: unknown[], opts: Record<string, unknown>): unknown {
+  const ord = (opts.ord ?? opts.p) as f64 | string | undefined;
+  const axis = opts.axis as number | number[] | undefined;
+  const keepdims = Boolean(opts.keepdims);
+  return axisArrayNorm(arr, ord, axis, keepdims);
+}
+
 /** The norm of a 1-D or 2-D array; see {@link norm}. */
 function arrayNorm(arr: unknown[], p?: f64 | string): unknown {
   if (hasUnitLeaf(arr)) return unitArrayNorm(arr, p);
@@ -632,8 +732,25 @@ export const norm = mathTyped('norm', {
   Array: (arr: unknown[]): unknown => arrayNorm(arr),
   'Array, number': (arr: unknown[], p: f64): unknown => arrayNorm(arr, p),
   'Array, string': (arr: unknown[], p: string): unknown => arrayNorm(arr, p),
+  'Array, Object': (arr: unknown[], opts: Record<string, unknown>): unknown =>
+    optionsArrayNorm(arr, opts),
+  'Array, number | string, number | Array': (
+    arr: unknown[],
+    p: f64 | string,
+    axis: number | number[]
+  ): unknown => axisArrayNorm(arr, p, axis, false),
+  'Array, number | string, number | Array, boolean': (
+    arr: unknown[],
+    p: f64 | string,
+    axis: number | number[],
+    keepdims: boolean
+  ): unknown => axisArrayNorm(arr, p, axis, keepdims),
   'DenseMatrix | SparseMatrix': (m: { toArray(): unknown }): unknown => boxedNorm(m),
   'DenseMatrix | SparseMatrix, number | string': boxedNorm,
+  'DenseMatrix | SparseMatrix, Object': (
+    m: { toArray(): unknown },
+    opts: Record<string, unknown>
+  ): unknown => optionsArrayNorm(m.toArray() as unknown[], opts),
 
   // Float64Array norm (Euclidean), synchronous. The worker version is computePool.norm.
   Float64Array: (a: Float64Array): f64 => {

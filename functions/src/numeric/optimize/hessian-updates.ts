@@ -8,7 +8,7 @@
 
 import type { InverseHessianOperatorLike } from './results.js';
 import {
-  assertFiniteVector,
+  assertOptFiniteVector,
   assertKnownOptions,
   vecDot as dot,
   optEyeMatrix,
@@ -93,7 +93,7 @@ export abstract class HessianUpdateStrategy {
     if (this.n === 0) {
       throw new Error('HessianUpdateStrategy.dot: strategy has not been initialized');
     }
-    const v = assertFiniteVector('HessianUpdateStrategy.dot', p, 'p');
+    const v = assertOptFiniteVector('HessianUpdateStrategy.dot', p, 'p');
     if (v.length !== this.n) {
       throw new RangeError(
         `HessianUpdateStrategy.dot: vector length (${v.length}) must match dimension (${this.n})`
@@ -168,8 +168,8 @@ export class BFGS extends HessianUpdateStrategy {
     if (this.n === 0) {
       throw new Error('BFGS.update: strategy has not been initialized');
     }
-    const s = assertFiniteVector('BFGS.update', deltaX, 'deltaX');
-    const yOrig = assertFiniteVector('BFGS.update', deltaGrad, 'deltaGrad');
+    const s = assertOptFiniteVector('BFGS.update', deltaX, 'deltaX');
+    const yOrig = assertOptFiniteVector('BFGS.update', deltaGrad, 'deltaGrad');
     if (s.length !== this.n || yOrig.length !== this.n) {
       throw new RangeError(`BFGS.update: vectors must have length ${this.n}`);
     }
@@ -284,8 +284,8 @@ export class SR1 extends HessianUpdateStrategy {
     if (this.n === 0) {
       throw new Error('SR1.update: strategy has not been initialized');
     }
-    const s = assertFiniteVector('SR1.update', deltaX, 'deltaX');
-    const y = assertFiniteVector('SR1.update', deltaGrad, 'deltaGrad');
+    const s = assertOptFiniteVector('SR1.update', deltaX, 'deltaX');
+    const y = assertOptFiniteVector('SR1.update', deltaGrad, 'deltaGrad');
     if (s.length !== this.n || y.length !== this.n) {
       throw new RangeError(`SR1.update: vectors must have length ${this.n}`);
     }
@@ -360,14 +360,14 @@ export class LbfgsInvHessProduct implements InverseHessianOperatorLike {
     const m = sk.length;
     const n = m > 0 ? sk[0].length : 0;
     this.sk = sk.map((row, idx) => {
-      const arr = assertFiniteVector('LbfgsInvHessProduct', row, `sk[${idx}]`, true);
+      const arr = assertOptFiniteVector('LbfgsInvHessProduct', row, `sk[${idx}]`, true);
       if (arr.length !== n) {
         throw new RangeError(`LbfgsInvHessProduct: sk[${idx}] length must equal ${n}`);
       }
       return arr;
     });
     this.yk = yk.map((row, idx) => {
-      const arr = assertFiniteVector('LbfgsInvHessProduct', row, `yk[${idx}]`, true);
+      const arr = assertOptFiniteVector('LbfgsInvHessProduct', row, `yk[${idx}]`, true);
       if (arr.length !== n) {
         throw new RangeError(`LbfgsInvHessProduct: yk[${idx}] length must equal ${n}`);
       }
@@ -390,7 +390,7 @@ export class LbfgsInvHessProduct implements InverseHessianOperatorLike {
    */
   matvec(x: readonly number[]): number[] {
     const n = this.shape[0];
-    const q = assertFiniteVector('LbfgsInvHessProduct.matvec', x, 'x', n === 0);
+    const q = assertOptFiniteVector('LbfgsInvHessProduct.matvec', x, 'x', n === 0);
     if (q.length !== n) {
       throw new RangeError(
         `LbfgsInvHessProduct.matvec: vector length (${q.length}) must match operator size (${n})`
