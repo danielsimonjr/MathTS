@@ -864,6 +864,11 @@
       "names": ["ParseOptions"],
       "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parsing/parse.ts"],
       "reason": "Two native option bags share the spelling and must stay split. core/src/types/unit/unit-types.ts is Unit.parse ({ allowNoUnits?, affine? }) and stays on @danielsimonjr/mathts-core/internal. expression/src/parsing/parse.ts is { nodes?: Record<string, NodeConstructor> }, which is the mathjs 15.3.0 public ParseOptions (types/index.d.ts types that field as MathNode instances; the parser stores constructors). Compat publishes the expression bag. Merging them would type Unit.parse options as node constructors."
+    },
+    {
+      "names": ["digits"],
+      "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
+      "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
     }
   ]
 }

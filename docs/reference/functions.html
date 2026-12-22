@@ -542,7 +542,7 @@
       - **composite** combines existing operations. **cas** supplies symbolic
         algorithms. **support** provides evaluation, configuration and utilities.
 
-      **Coverage**: the [export index](#complete-export-index) below lists **1429** exports
+      **Coverage**: the [export index](#complete-export-index) below lists **1456** exports
       (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
       type-conversion helpers in the generated index). The
       complete, always-current export list is the [export index](#complete-export-index)
@@ -2741,9 +2741,15 @@
       in this table in that its guarantee is over _containment_, not a single
       floating-point value.
 
-      | Function           | Description                                             |
-      | ------------------ | ------------------------------------------------------- |
-      | `interval(lo, hi)` | Construct an `Interval` `[lo, hi]`; throws if `lo > hi` |
+      | Function                                                | Description                                                                                                                                |
+      | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+      | `interval(lo, hi)`                                      | Construct an `Interval` `[lo, hi]`; throws if `lo > hi` or either endpoint is `NaN`                                                        |
+      | `centeredInterval(center[, radius])`                    | Construct a `CenteredInterval` `[center - radius, center + radius]` (default `radius = 0`); supports `.toInterval()` and fluent arithmetic |
+      | `isInterval(x)` / `isCenteredInterval(x)`               | Type guards for `Interval` and `CenteredInterval` instances                                                                                |
+      | `intervalUnion(...intervals)`                           | Coalesced, sorted set union of intervals / interval sets as disjoint `Interval[]` (merges overlapping and touching ends)                   |
+      | `intervalIntersection(...intervals)`                    | Exact set intersection of intervals / interval sets as sorted, disjoint `Interval[]` (`[]` when empty)                                     |
+      | `intervalMemberQ(iv, x)`                                | Whether real number `x` belongs to `iv`, or every point of sub-interval / union `x` is contained in `iv`                                   |
+      | `computeUncertainty(expr, values[, sigmas[, options]])` | Alias for `propagateUncertainty`: first-order linear uncertainty propagation `σ² = ∇fᵀ Σ ∇f`                                               |
 
       `Interval` instance methods (fluent):
 
@@ -3731,21 +3737,32 @@
 
       ## Type Checking & Utilities
 
-      | Function                                        | Description                                                                                                                                                                                                                                                                      |
-      | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-      | `typeOf(x)`                                     | Runtime type name                                                                                                                                                                                                                                                                |
-      | `clone(x)`                                      | Deep clone                                                                                                                                                                                                                                                                       |
-      | `numeric(x, type)`                              | Convert to a numeric type                                                                                                                                                                                                                                                        |
-      | `isNumeric(x)` / `hasNumericValue(x)`           | Numeric tests                                                                                                                                                                                                                                                                    |
-      | `isNaN(x)` / `isFinite(x)` / `isBounded(x)`     | Value tests                                                                                                                                                                                                                                                                      |
-      | `isZero(x)` / `isPositive(x)` / `isNegative(x)` | Sign tests                                                                                                                                                                                                                                                                       |
-      | `isInteger(x)`                                  | Integer test                                                                                                                                                                                                                                                                     |
-      | `isPrime(x)`                                    | Primality test                                                                                                                                                                                                                                                                   |
-      | `format(x[, opts])`                             | Format a value as a string                                                                                                                                                                                                                                                       |
-      | `print(template, values)`                       | Interpolate values into a template                                                                                                                                                                                                                                               |
-      | `bin(x)` / `hex(x)` / `oct(x)`                  | Binary / hex / octal string                                                                                                                                                                                                                                                      |
-      | `chain(value)`                                  | Start a chained-operation `Chain`                                                                                                                                                                                                                                                |
-      | `runWithConfig(overlay, fn)`                    | Run synchronous `fn` under a temporary config overlay (missing keys fall back to the defaults); restored in `finally`, even on throw; nested calls replace rather than merge; async continuations see the defaults; `config()` itself always reads the defaults, not the overlay |
+      | Function                                              | Description                                                                                                                                                                                                                                                                      |
+      | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | `typeOf(x)`                                           | Runtime type name                                                                                                                                                                                                                                                                |
+      | `clone(x)`                                            | Deep clone                                                                                                                                                                                                                                                                       |
+      | `numeric(x, type)`                                    | Convert to a numeric type                                                                                                                                                                                                                                                        |
+      | `isNumeric(x)` / `hasNumericValue(x)`                 | Numeric tests                                                                                                                                                                                                                                                                    |
+      | `isNaN(x)` / `isFinite(x)` / `isBounded(x)`           | Value tests                                                                                                                                                                                                                                                                      |
+      | `isZero(x)` / `isPositive(x)` / `isNegative(x)`       | Sign tests                                                                                                                                                                                                                                                                       |
+      | `isInteger(x)`                                        | Integer test                                                                                                                                                                                                                                                                     |
+      | `isPrime(x)`                                          | Primality test                                                                                                                                                                                                                                                                   |
+      | `format(x[, opts])`                                   | Format a value as a string                                                                                                                                                                                                                                                       |
+      | `print(template, values)`                             | Interpolate values into a template                                                                                                                                                                                                                                               |
+      | `bin(x)` / `hex(x)` / `oct(x)`                        | Binary / hex / octal string                                                                                                                                                                                                                                                      |
+      | `chain(value)`                                        | Start a chained-operation `Chain`                                                                                                                                                                                                                                                |
+      | `runWithConfig(overlay, fn)`                          | Run synchronous `fn` under a temporary config overlay (missing keys fall back to the defaults); restored in `finally`, even on throw; nested calls replace rather than merge; async continuations see the defaults; `config()` itself always reads the defaults, not the overlay |
+      | `machineEpsilon` / `machinePrecision`                 | IEEE-754 binary64 constants: `2^-52` (`Number.EPSILON`) and `53 * log10(2) ≈ 15.954589770191003` (`$MachineEpsilon` / `$MachinePrecision`)                                                                                                                                       |
+      | `maxMachineNumber` / `minMachineNumber`               | IEEE-754 binary64 range limits: `Number.MAX_VALUE` and smallest positive normal `2^-1022` (`$MaxMachineNumber` / `$MinMachineNumber`, MATLAB `realmax` / `realmin`)                                                                                                              |
+      | `maxNumber` / `minNumber`                             | Default `BigNumber` magnitude bounds (`9.999…e+9007000000000000` and `1e-9007000000000000`, analogous to `$MaxNumber` / `$MinNumber`)                                                                                                                                            |
+      | `minPrecision` / `maxPrecision` / `maxExtraPrecision` | `BigNumber` precision configuration bounds (`1`, `1e9`) and internal guard-digit budget (`10`)                                                                                                                                                                                   |
+      | `precision(x)` / `accuracy(x)`                        | Wolfram-style significant digits (`Precision[x]`) and decimal places (`Accuracy[x] = precision(x) - log10(                                                                                                                                                                       | x   | )`); `Infinity`for`bigint`/`Fraction`, `machinePrecision`for finite`number`, minimum across arrays/matrices                                                     |
+      | `setPrecision(x, p)` / `setAccuracy(x, a)`            | Convert `x` to target precision `p` or decimal accuracy `a` (exact `Fraction` for `Infinity`, `number` for `machinePrecision`, tracked `BigNumber` for finite targets)                                                                                                           |
+      | `digits([n])`                                         | MATLAB-style query/setter for global `BigNumber` precision (default `64`); returns current precision with no argument, or previous precision when updating                                                                                                                       |
+      | `inexactNumberQ(x)` / `realValuedNumberQ(x)`          | Predicates testing whether `x` is a finite floating-point number (`InexactNumberQ`) or an explicit finite real number (`RealValuedNumberQ`)                                                                                                                                      |
+      | `realExponent(x[, base])`                             | Unfloored real exponent `log_base(                                                                                                                                                                                                                                               | x   | )`(default`base = 10`; `0`for`                                                                                                                                  | x   | = 1`, `-Infinity`for`0`; overflow-safe for large `bigint`/`Fraction`/`BigNumber`) |
+      | `numeratorDenominator(x)`                             | Reduced `[numerator, denominator]` `bigint` pair for `Fraction`, `bigint`, `BigNumber` (exact decimal), or finite `number` (exact IEEE-754 dyadic)                                                                                                                               |
+      | `chop(x[, delta])`                                    | Replace inexact numbers with `                                                                                                                                                                                                                                                   | x   | < delta`(default`1e-10`) by `0`, recursively over `Complex`, `BigNumber`, typed arrays, nested arrays, and matrices; leaves exact `bigint`/`Fraction` unchanged |
 
       ### Details
 
@@ -3899,7 +3916,7 @@
 
       > **Generated** — do not edit by hand. Run `bun run docs:functions` after
       > adding or removing a public export. Complete index of every public name in
-      > `@danielsimonjr/mathts-functions` (1429 exports).
+      > `@danielsimonjr/mathts-functions` (1456 exports).
 
       ### Functions by category
 
@@ -4691,8 +4708,10 @@
       `powerfit` (typed)
       `rbfInterpolate` (typed)
 
-      **Numerical Methods** (50):
+      **Numerical Methods** (57):
       `bfgs` (numeric)
+      `centeredInterval` (numeric)
+      `computeUncertainty` (cas)
       `cond` (typed)
       `derivativeAt` (scalar)
       `differentialEvolution` (numeric)
@@ -4710,6 +4729,11 @@
       `halley` (numeric)
       `hessian` (typed)
       `interval` (numeric)
+      `intervalIntersection` (numeric)
+      `intervalMemberQ` (numeric)
+      `intervalUnion` (numeric)
+      `isCenteredInterval` (numeric)
+      `isInterval` (numeric)
       `leastSquares` (typed)
       `levenbergMarquardt` (numeric)
       `linprog` (typed)
@@ -5046,16 +5070,20 @@
       `sparse` (factories)
       `string` (factories)
 
-      **Type Checking & Utilities** (24):
+      **Type Checking & Utilities** (34):
+      `accuracy` (typed)
       `bin` (typed)
       `chain` (support)
+      `chop` (typed)
       `clone` (factories)
       `config` (support)
+      `digits` (typed)
       `format` (typed)
       `fuseUnaryChain` (typed)
       `hasNumericValue` (factories)
       `help` (support)
       `hex` (typed)
+      `inexactNumberQ` (typed)
       `isBounded` (factories)
       `isFinite` (factories)
       `isInteger` (factories)
@@ -5065,10 +5093,16 @@
       `isPositive` (factories)
       `isPrime` (typed)
       `isZero` (factories)
+      `numeratorDenominator` (typed)
       `numeric` (factories)
       `oct` (typed)
+      `precision` (typed)
       `print` (typed)
+      `realExponent` (typed)
+      `realValuedNumberQ` (typed)
       `runWithConfig` (support)
+      `setAccuracy` (typed)
+      `setPrecision` (typed)
       `typeOf` (factories)
       `validateClosureSource` (typed)
 
@@ -5290,7 +5324,7 @@
       `vec3ScaleAndAdd` (geometry)
       `vec3Sub` (geometry)
 
-      ### Constants & values (73)
+      ### Constants & values (82)
 
       `ARRAY_WORKER_THRESHOLD`
       `atomicMass`
@@ -5332,9 +5366,18 @@
       `josephson`
       `klitzing`
       `loschmidt`
+      `machineEpsilon`
+      `machinePrecision`
       `magneticConstant`
       `magneticFluxQuantum`
       `MASS_PROPERTY_SHAPES`
+      `maxExtraPrecision`
+      `maxMachineNumber`
+      `maxNumber`
+      `maxPrecision`
+      `minMachineNumber`
+      `minNumber`
+      `minPrecision`
       `molarMass`
       `molarMassC12`
       `molarPlanckConstant`
@@ -5366,9 +5409,10 @@
       `weakMixingAngle`
       `wienDisplacement`
 
-      ### Classes & types (9)
+      ### Classes & types (10)
 
       `ArgumentsError`
+      `CenteredInterval`
       `Chain`
       `FibonacciHeap`
       `Help`

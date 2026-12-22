@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1456 exports).
 
 ### Functions by category
 
@@ -1443,8 +1443,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `powerfit` (typed)
 `rbfInterpolate` (typed)
 
-**Numerical Methods** (50):
+**Numerical Methods** (57):
 `bfgs` (numeric)
+`centeredInterval` (numeric)
+`computeUncertainty` (cas)
 `cond` (typed)
 `derivativeAt` (scalar)
 `differentialEvolution` (numeric)
@@ -1462,6 +1464,11 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `halley` (numeric)
 `hessian` (typed)
 `interval` (numeric)
+`intervalIntersection` (numeric)
+`intervalMemberQ` (numeric)
+`intervalUnion` (numeric)
+`isCenteredInterval` (numeric)
+`isInterval` (numeric)
 `leastSquares` (typed)
 `levenbergMarquardt` (numeric)
 `linprog` (typed)
@@ -1798,16 +1805,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `sparse` (factories)
 `string` (factories)
 
-**Type Checking & Utilities** (24):
+**Type Checking & Utilities** (34):
+`accuracy` (typed)
 `bin` (typed)
 `chain` (support)
+`chop` (typed)
 `clone` (factories)
 `config` (support)
+`digits` (typed)
 `format` (typed)
 `fuseUnaryChain` (typed)
 `hasNumericValue` (factories)
 `help` (support)
 `hex` (typed)
+`inexactNumberQ` (typed)
 `isBounded` (factories)
 `isFinite` (factories)
 `isInteger` (factories)
@@ -1817,10 +1828,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isPositive` (factories)
 `isPrime` (typed)
 `isZero` (factories)
+`numeratorDenominator` (typed)
 `numeric` (factories)
 `oct` (typed)
+`precision` (typed)
 `print` (typed)
+`realExponent` (typed)
+`realValuedNumberQ` (typed)
 `runWithConfig` (support)
+`setAccuracy` (typed)
+`setPrecision` (typed)
 `typeOf` (factories)
 `validateClosureSource` (typed)
 
@@ -2042,7 +2059,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 
-### Constants & values (73)
+### Constants & values (82)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -2084,9 +2101,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `josephson`
 `klitzing`
 `loschmidt`
+`machineEpsilon`
+`machinePrecision`
 `magneticConstant`
 `magneticFluxQuantum`
 `MASS_PROPERTY_SHAPES`
+`maxExtraPrecision`
+`maxMachineNumber`
+`maxNumber`
+`maxPrecision`
+`minMachineNumber`
+`minNumber`
+`minPrecision`
 `molarMass`
 `molarMassC12`
 `molarPlanckConstant`
@@ -2118,9 +2144,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (10)
 
 `ArgumentsError`
+`CenteredInterval`
 `Chain`
 `FibonacciHeap`
 `Help`

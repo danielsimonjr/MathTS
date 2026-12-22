@@ -40,6 +40,30 @@ export {
   BIGNUMBER_E,
   BIGNUMBER_LN2,
   BIGNUMBER_LN10,
+
+  // Machine & arbitrary-precision constants (#1607)
+  MACHINE_EPSILON,
+  machineEpsilon,
+  machinePrecision,
+  maxMachineNumber,
+  minMachineNumber,
+  maxNumber,
+  minNumber,
+  minPrecision,
+  maxPrecision,
+  maxExtraPrecision,
+
+  // Precision, accuracy, numeric predicates, decomposition & chop (#1607, #1605)
+  precision,
+  accuracy,
+  setPrecision,
+  setAccuracy,
+  digits,
+  inexactNumberQ,
+  realValuedNumberQ,
+  realExponent,
+  numeratorDenominator,
+  chop,
 } from '@danielsimonjr/mathts-core';
 
 export type {
@@ -48,4 +72,10 @@ export type {
   IBigNumber,
   BigNumberConfig,
   RoundingMode,
+  PrecisionScalar,
+  RationalInput,
+  MappableMatrix,
+  PrecisionInput,
+  PrecisionResult,
+  ChopInput,
 } from '@danielsimonjr/mathts-core';
